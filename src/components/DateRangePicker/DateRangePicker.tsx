@@ -11,7 +11,7 @@ import { RangePickContext } from '../RangeCalendar/pickContext';
 import { InputAction } from '../Input/Input';
 import { named } from '../../internal/component';
 import { useFieldControl } from '../../internal/field';
-import { useLocale, useSettings } from '../../internal/provider';
+import { useLocale, useOwnLang, useSettings } from '../../internal/provider';
 import { useFormReset } from '../../internal/useFormReset';
 import * as icons from '../../material/builtin';
 import { isComposing } from '../../internal/ime';
@@ -110,7 +110,9 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   props = useFieldControl(props);   // the props a surrounding Field hands it, at any depth
   const sds = useSettings(words);
   const { value: _v, defaultValue: _d, onValueChange, open: _o, defaultOpen: _do, onOpenChange, onInvalidInput, min: minIn, max: maxIn, isDateDisabled, locale: localeProp, calendar, weekStartsOn, weekNumbers, size: _s, invalid: _i, disabled, readOnly, required: requiredProp, id, startLabel, endLabel, startName, endName, form, buttonLabel, months: _m, presets: presetsProp, autoFocus, className, ...rest } = props;
-  const locale = useLocale(localeProp);
+  // lang: the fields' dates are written in the locale prop's format, so read in its voice when it differs (F13), as
+  // DatePicker's field is.
+  const locale = useLocale(localeProp), lang = useOwnLang(localeProp);
   const system = calendarOf(calendar, 'DateRangePicker');
   const size = oneOf(SIZES, useControlSize(props.size), 'md');
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
@@ -195,7 +197,7 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   // A preset sets both ends and brings its start's month into view; the popup stays open to show it (RU11).
   const choose = (it: PresetItem) => { commit({ start: it.start, end: it.end }); if (it.start) setBase(system.start(it.start)); };
   const field = (which: 'start' | 'end') => (
-    <input type="text" inputMode="numeric" autoComplete="off" className="srp-input__field srp-date-range-picker__field"
+    <input type="text" inputMode="numeric" autoComplete="off" lang={lang} className="srp-input__field srp-date-range-picker__field"
       ref={which === 'start' ? startField : undefined} id={which === 'start' ? id : undefined}
       aria-label={which === 'start' ? startLabel || sds.labels.startDate : endLabel || sds.labels.endDate} aria-describedby={cn(describedBy, popId + '-format', rejected && popId + '-rejected')} aria-errormessage={invalid ? errorMessage : undefined} aria-required={required} aria-invalid={invalid || undefined}
       value={text[which]} placeholder={datePattern(locale)} disabled={disabled} readOnly={readOnly} required={requiredProp} form={form}

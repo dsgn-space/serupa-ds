@@ -28,7 +28,7 @@ export const Sizes: Story = {
 
 export const Icons: Story = {
   render: () => <Col>
-    <Input startIcon="search" aria-label="Search" placeholder="Search" />
+    <Input type="email" startIcon="mail" autoComplete="email" aria-label="Email" placeholder="you@example.com" />
     <Input type="url" endIcon="link" aria-label="Website" placeholder="https://" />
     <Input aria-label="Invite link" readOnly defaultValue="https://serupa.app/join/7f3k2" actions={<InputAction icon="content_copy" label="Copy invite link" />} />
   </Col>,
@@ -78,7 +78,7 @@ function ActionsDemo() {
   return <Col>
       <Input aria-label="Coupon code" value={code} onChange={(e) => setCode(e.target.value)} actions={<InputAction label="Apply" />} />
       <Input aria-label="Invite link" readOnly defaultValue="https://serupa.app/join/7f3k2" actions={<InputAction icon="content_copy" label="Copy invite link" />} />
-      <Input size="sm" aria-label="Filter" defaultValue="Bandung" actions={<InputAction icon="close" label="Clear filter" />} />
+      <Input size="sm" aria-label="Reference" defaultValue="INV-2026-0042" actions={<InputAction icon="close" label="Clear reference" />} />
       <Input size="lg" aria-label="Gift card number" defaultValue="GC-4417" actions={<InputAction label="Redeem" />} />
       <Input aria-label="Referral code" disabled defaultValue="ANA-2026" actions={<InputAction label="Check" />} />
     </Col>;

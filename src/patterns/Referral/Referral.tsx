@@ -146,7 +146,7 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
                 </div>
                 <form onSubmit={send} noValidate aria-label="Invite by email" className="flex flex-col items-start gap-3">
                   <Field label="Or invite by email" id="referral-emails" hint="Separate addresses with commas or new lines." error={problem ?? undefined} className="w-full">
-                    <Textarea rows={3} autoComplete="off" value={text} onChange={(e) => { setText(e.target.value); if (problem) setProblem(null); setFailed(false); }} />
+                    <Textarea rows={3} autoComplete="off" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} value={text} onChange={(e) => { setText(e.target.value); if (problem) setProblem(null); setFailed(false); }} />
                   </Field>
                   {failed ? <Alert tone="danger">Couldn’t send the invites. Try again; the addresses are still here.</Alert> : null}
                   <Button type="submit" loading={busy}>Send invites</Button>
