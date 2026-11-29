@@ -1288,3 +1288,19 @@ describe('Combobox held state', () => {
     expect(low).toEqual([]);
   });
 });
+
+test('mounting with a long option list renders once: neither the mount nor a render with the same options copies the labels it has seen', async () => {
+  // The labels seen are kept for a picked option a later answer leaves out. Filling them in a second render on
+  // mount, copying every label, made Combobox's stories slower to mount by a fifth here (Benchmarks, 29 Nov).
+  const options = Array.from({ length: 2000 }, (_, i) => ({ value: 'v' + i, label: 'Option ' + i }));
+  const Real = globalThis.Map, copies: number[] = [];
+  globalThis.Map = class extends Real<unknown, unknown> {
+    constructor(init?: Iterable<readonly [unknown, unknown]> | null) { super(init); if (init instanceof Real && init.size >= 2000) copies.push(init.size); }
+  };
+  try {
+    const screen = await render(<Combobox aria-label="Item" id="many" options={options} defaultValue="v5" />);
+    await screen.rerender(<Combobox aria-label="Item" id="many" options={options} defaultValue="v5" disabled />);
+    await screen.rerender(<Combobox aria-label="Item" id="many" options={options} defaultValue="v5" />);
+    expect([copies.length, el('many').value]).toEqual([0, 'Option 5']);
+  } finally { globalThis.Map = Real; }
+});

@@ -169,6 +169,12 @@ const Row = /* @__PURE__ */ React.memo(function Row(p: { o: Opt; id: string; ind
   );
 });
 
+/** Each option's label by value, added to `into` (a later option with the same value wins). */
+function labelsOf(opts: Opt[], into: Map<string, string>) {
+  for (const o of opts) into.set(o.value, o.label);
+  return into;
+}
+
 function ComboboxRender({ ref, ...given }: ComboboxProps & React.RefAttributes<HTMLInputElement>) {
   const nameRef = useNameCheck('Combobox', NAME_HOW.field);   // warns when it has no accessible name
   const props = useFieldControl(given as AnyProps);   // the props a surrounding Field hands it, at any depth
@@ -192,12 +198,15 @@ function ComboboxRender({ ref, ...given }: ComboboxProps & React.RefAttributes<H
   const source = props.loadOptions && loaded ? loaded : props.options;
   const opts: Opt[] = React.useMemo(() => toOpts(source), [source]);
   // Every option seen, by value, so a picked one keeps its label when a later answer doesn't include it.
-  // Kept as state, brought up to date while rendering when the options bring a new label (and used at once).
-  const [seenHeld, setSeen] = React.useState(() => new Map<string, string>());
+  // Kept as state, starting with the first options (so mounting renders once), and brought up to date while
+  // rendering when later options bring a new label (and used at once). A copy is made only then.
+  const [seenHeld, setSeen] = React.useState(() => labelsOf(opts, new Map<string, string>()));
   let seen = seenHeld;
-  const seenNext = new Map(seenHeld);
-  for (const o of opts) seenNext.set(o.value, o.label);
-  if (seenNext.size !== seenHeld.size || [...seenNext].some(([k, v]) => seenHeld.get(k) !== v)) { setSeen(seenNext); seen = seenNext; }
+  if (opts.some((o) => seenHeld.get(o.value) !== o.label)) {
+    const next = labelsOf(opts, new Map(seenHeld));
+    // Two options with one value and two labels never match the map: copy only when it holds something new.
+    if (opts.some((o) => next.get(o.value) !== seenHeld.get(o.value))) { setSeen(next); seen = next; }
+  }
   // Two options with one value: picking the second shows the first's label and marks both as selected (GR161).
   React.useEffect(() => {
     if (process.env.NODE_ENV !== 'production') {
