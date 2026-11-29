@@ -213,7 +213,7 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
 
   const upload = { label: 'Upload files', icon: 'upload', onSelect: () => onUpload?.() };
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -260,7 +260,7 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
             description="Choose the folder to move to.">
             <form onSubmit={move} noValidate className="flex flex-col gap-4">
               {moveFailed ? <Alert tone="danger">Couldn’t move {moving ? said(moving) : ''}. Try again.</Alert> : null}
-              <p className="m-0 text-text-muted">Fields marked * are required.</p>
+              <p className="m-0 text-fg-muted">Fields marked * are required.</p>
               <Field group label="Folder" error={moveError ?? undefined} required>
                 <TreeView aria-label="Folders" items={toItems(folders)} selectionMode="single" value={target ? [target] : []}
                   onValueChange={(v) => { setTarget(v[0] ?? ''); setMoveError(null); }} />

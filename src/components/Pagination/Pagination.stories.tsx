@@ -16,7 +16,7 @@ export const Playground: Story = {};
 export const Controlled: Story = {
   render: function Render() {
     const [page, setPage] = React.useState(6);
-    return <div className="flex flex-col gap-2 text-sm text-text"><Pagination count={12} page={page} onPageChange={setPage} /><span>Showing page {page} of 12</span></div>;
+    return <div className="flex flex-col gap-2 text-sm text-fg"><Pagination count={12} page={page} onPageChange={setPage} /><span>Showing page {page} of 12</span></div>;
   },
 };
 

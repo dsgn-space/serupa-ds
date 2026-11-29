@@ -1,541 +1,482 @@
 {
   "color": {
-    "surface-brand": {
+    "bg-sunken": {
+      "$type": "color",
+      "$value": "{color.zinc-50}",
+      "$description": "Alias. The page, and recessed areas inside a surface: wells, table headers, filled Cards, sidebars, SegmentedControl's track (zinc-50 light, zinc-950 dark). Cards (`bg`) sit lighter on it in both modes.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-sunken"
+        }
+      }
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Alias. Cards, panels and bars (white light, zinc-900 dark). The page behind them is `bg-sunken`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg"
+        }
+      }
+    },
+    "bg-hover": {
+      "$type": "color",
+      "$value": "{color.zinc-100}",
+      "$description": "Alias. A row, ghost button or other unfilled item under the pointer on `bg`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-hover"
+        }
+      }
+    },
+    "bg-pressed": {
+      "$type": "color",
+      "$value": "{color.zinc-200}",
+      "$description": "Alias. The same, held down.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-pressed"
+        }
+      }
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{color.zinc-100}",
+      "$description": "Alias. A disabled area on `bg`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-disabled"
+        }
+      }
+    },
+    "bg-raised": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Alias. Menus, popovers, dialogs, drawers and toasts: one step above `bg` in dark.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-raised"
+        }
+      }
+    },
+    "bg-raised-hover": {
+      "$type": "color",
+      "$value": "{color.zinc-100}",
+      "$description": "Alias. An item under the pointer, or the item the arrow keys are on, in a list on `bg-raised` (Menu, Select, Combobox options); also the Sidebar's current page.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-raised-hover"
+        }
+      }
+    },
+    "bg-raised-pressed": {
+      "$type": "color",
+      "$value": "{color.zinc-200}",
+      "$description": "Alias. The same, held down.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-raised-pressed"
+        }
+      }
+    },
+    "bg-control": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Alias. The fill of a field or control: inputs, selects, the FileUpload drop zone, the selected segment. White in light, zinc-800 in dark: in a dark Dialog or Popover it matches the panel, and its `border-control` edge shows it.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-control"
+        }
+      }
+    },
+    "bg-control-hover": {
+      "$type": "color",
+      "$value": "{color.zinc-100}",
+      "$description": "Alias. A control under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-control-hover"
+        }
+      }
+    },
+    "bg-control-pressed": {
+      "$type": "color",
+      "$value": "{color.zinc-200}",
+      "$description": "Alias. A control held down.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-control-pressed"
+        }
+      }
+    },
+    "bg-control-disabled": {
+      "$type": "color",
+      "$value": "{color.zinc-100}",
+      "$description": "Alias. A disabled or read-only field or control. Read-only keeps `border-control` and `fg`; disabled takes `fg-muted`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-control-disabled"
+        }
+      }
+    },
+    "bg-inverse": {
+      "$type": "color",
+      "$value": "{color.zinc-900}",
+      "$description": "Alias. A dark surface in light, light in dark: Tooltip, the inverse Toast.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-inverse"
+        }
+      }
+    },
+    "bg-neutral": {
+      "$type": "color",
+      "$value": "{color.zinc-100}",
+      "$description": "Alias. A plain gray fill: the gray Badge and IconTile, Avatar's fallback, the EmptyState icon, the off Tabs pill.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-neutral"
+        }
+      }
+    },
+    "bg-neutral-hover": {
+      "$type": "color",
+      "$value": "{color.zinc-200}",
+      "$description": "Alias. `bg-neutral` under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-neutral-hover"
+        }
+      }
+    },
+    "bg-neutral-pressed": {
+      "$type": "color",
+      "$value": "{color.zinc-300}",
+      "$description": "Alias. `bg-neutral` held down.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-neutral-pressed"
+        }
+      }
+    },
+    "bg-track": {
+      "$type": "color",
+      "$value": "{color.zinc-200}",
+      "$description": "Alias. The empty part of a Switch, Slider, Meter or Progress.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-track"
+        }
+      }
+    },
+    "bg-track-hover": {
+      "$type": "color",
+      "$value": "{color.zinc-300}",
+      "$description": "Alias. A Switch's track under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-track-hover"
+        }
+      }
+    },
+    "bg-track-pressed": {
+      "$type": "color",
+      "$value": "{color.zinc-500}",
+      "$description": "Alias. A Switch's track held down.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-track-pressed"
+        }
+      }
+    },
+    "bg-brand": {
       "$type": "color",
       "$value": "{color.blue-600}",
-      "$description": "Alias. Brand fill: primary buttons, checked boxes, the selected day, a Switch that's on, a Progress bar, with `text-on-brand` (white) on it. Light themes: brand 600 or 700, the lightest with 4.5:1 for white text. Dark themes: the same shade, lightened as far as 3:1 on a raised dark card asks and always a touch, 0.02 of OKLCH lightness, while white text keeps 4.5:1 (blue-600 #2563eb becomes #2b6af2), so a button is the same color in both modes. Yellow is the exception: yellow 500 in light and yellow 400 in dark, under yellow-950 text, since a yellow dark enough for white text reads as brown; Yellow Light's fill takes a `border-brand`. Brand text, links, icons and lines are `text-brand`. More contrast: brand 800 with white text in light, brand 300 with brand-950 text in dark.",
+      "$description": "Alias. The brand fill: primary buttons, checked boxes, the Slider's range. Text on it is `fg-on-brand`.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-brand"
+          "cssVar": "--bg-brand"
         }
       }
     },
-    "surface-brand-hover": {
+    "bg-brand-hover": {
       "$type": "color",
       "$value": "{color.blue-700}",
-      "$description": "Alias. `surface-brand` under the pointer: one step darker, in light and dark themes alike (a dark theme's is lightened as much as its `surface-brand`). More contrast: brand 900 in light, brand 200 in dark.",
+      "$description": "Alias. `bg-brand` under the pointer.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-brand-hover"
+          "cssVar": "--bg-brand-hover"
         }
       }
     },
-    "surface-brand-pressed": {
+    "bg-brand-pressed": {
       "$type": "color",
       "$value": "{color.blue-800}",
-      "$description": "Alias. `surface-brand` held down: one step past `surface-brand-hover`, darker in light and dark themes alike, so a held primary button reads as held without a shrink. More contrast: one step past its more-contrast hover where the scale goes on.",
+      "$description": "Alias. `bg-brand` held down.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-brand-pressed"
+          "cssVar": "--bg-brand-pressed"
         }
       }
     },
-    "border-brand": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0,
-          0,
-          0
-        ],
-        "hex": "#000000",
-        "alpha": 0
-      },
-      "$description": "Alias. A 1px edge just inside a `surface-brand` fill that has no text on it (a checked box, a Switch that's on, a Slider or Progress fill, a dot), for a theme whose fill is under 3:1 on the page: Yellow Light's bright yellow 500 takes a yellow 700 edge (4.9:1 on white, WCAG 1.4.11). Transparent in every other theme, where the fill passes by itself, so nothing is drawn.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--border-brand"
-        }
-      }
-    },
-    "surface-brand-subtle": {
+    "bg-brand-subtle": {
       "$type": "color",
       "$value": "{color.blue-50}",
-      "$description": "Alias. Brand tint for selected rows and badges (brand 50 light, brand 950 dark).",
+      "$description": "Alias. The brand tint, as decoration: the primary subtle Badge and IconTile, own Chat bubbles, mentions, marks. A selected item uses `bg-selected`.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-brand-subtle"
+          "cssVar": "--bg-brand-subtle"
         }
       }
     },
-    "surface-brand-subtle-hover": {
+    "bg-brand-subtle-hover": {
       "$type": "color",
       "$value": "{color.blue-100}",
-      "$description": "Alias. `surface-brand-subtle` under the pointer: one brand step past it (100 in light, 900 in dark).",
+      "$description": "Alias. The secondary Button and Input's text action under the pointer.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-brand-subtle-hover"
+          "cssVar": "--bg-brand-subtle-hover"
         }
       }
     },
-    "surface-brand-subtle-pressed": {
+    "bg-brand-subtle-pressed": {
       "$type": "color",
       "$value": "{color.blue-200}",
-      "$description": "Alias. Pressed state of a fill in `surface-brand-subtle` (a secondary button held down): two brand steps past it (200 in light, 800 in dark; 900 in Red, Orange, Pink and Rose Dark, where 800 takes `text-brand-hover` under 4.5:1). `text-brand-hover` keeps 4.5:1 on it.",
+      "$description": "Alias. The secondary Button and Input's text action held down.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-brand-subtle-pressed"
+          "cssVar": "--bg-brand-subtle-pressed"
         }
       }
     },
-    "text-on-brand": {
+    "bg-selected": {
       "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. Text and icons on `surface-brand` fills: white in light and dark themes, yellow 950 in Yellow Light and Yellow Dark, whose fills are bright (brand 950 in dark with more contrast, where the fill is brand 300).",
+      "$value": "{color.blue-50}",
+      "$description": "Alias. A selected or on item: a selected row or tag, the chosen option, a date range, the on ToggleButton. A state, kept apart from the brand tint.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--text-on-brand"
+          "cssVar": "--bg-selected"
         }
       }
     },
-    "text-brand": {
+    "bg-selected-hover": {
       "$type": "color",
-      "$value": "{color.blue-600}",
-      "$description": "Alias. Brand text, links, icons, lines and borders: what `surface-brand` is as a fill, 4.5:1 as text on `surface`, `surface-sunken` and the tints. Light themes: the same shade as `surface-brand`; dark themes: brand 400, which a dark page needs for text. More contrast: brand 800 / brand 300, 7:1+ on `surface` and `surface-brand-subtle`.",
+      "$value": "{color.blue-100}",
+      "$description": "Alias. A selected item under the pointer.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--text-brand"
+          "cssVar": "--bg-selected-hover"
         }
       }
     },
-    "text-brand-hover": {
+    "bg-selected-pressed": {
       "$type": "color",
-      "$value": "{color.blue-700}",
-      "$description": "Alias. `text-brand` on hover: a link or a secondary button's text under the pointer. One step past `text-brand` (darker in light themes, lighter in dark).",
+      "$value": "{color.blue-200}",
+      "$description": "Alias. A selected item held down.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--text-brand-hover"
+          "cssVar": "--bg-selected-pressed"
         }
       }
     },
-    "surface-secondary": {
+    "bg-success": {
       "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. Secondary button fill; hover fill for outline and ghost buttons.",
+      "$value": "{color.green-600}",
+      "$description": "Alias. The success fill. Text on it is `fg-on-status`.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-secondary"
+          "cssVar": "--bg-success"
         }
       }
     },
-    "surface-secondary-hover": {
+    "bg-success-hover": {
       "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. Hover state of `surface-secondary`.",
+      "$value": "{color.green-700}",
+      "$description": "Alias. `bg-success` under the pointer: one step darker.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-secondary-hover"
+          "cssVar": "--bg-success-hover"
         }
       }
     },
-    "surface-secondary-pressed": {
+    "bg-success-pressed": {
       "$type": "color",
-      "$value": "{color.zinc-300}",
-      "$description": "Alias. Pressed state of `surface-secondary`, a step past `surface-secondary-hover` (`surface-pressed` is the same gray as `surface-secondary-hover` in dark).",
+      "$value": "{color.green-800}",
+      "$description": "Alias. `bg-success` held down: two steps darker (the clickable solid Badge).",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-secondary-pressed"
+          "cssVar": "--bg-success-pressed"
         }
       }
     },
-    "surface-highlight": {
+    "bg-success-subtle": {
       "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "The keyboard-highlighted item in a list: Menu items, Combobox and TimePicker options, the Sidebar's current page. In light the same zinc-100 as `surface-secondary` (about 1.1:1 on `surface`); in dark it shares `surface-secondary`'s zinc-700 (1.7:1 on `surface`, 1.4:1 on `surface-raised`), with no bar by default (`surface-highlight-indicator`). Text on it keeps 4.5:1.",
+      "$value": "{color.green-50}",
+      "$description": "Alias. The success tint: Alert, the subtle Badge.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-highlight"
+          "cssVar": "--bg-success-subtle"
         }
       }
     },
-    "surface-pressed": {
+    "bg-success-subtle-hover": {
       "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. The fill while a row, tab, day or page button is held down (`:active`): one step past its hover. `text` keeps 7:1+ on it.",
+      "$value": "{color.green-100}",
+      "$description": "Alias. `bg-success-subtle` under the pointer.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-pressed"
+          "cssVar": "--bg-success-subtle-hover"
         }
       }
     },
-    "surface": {
+    "bg-warning": {
       "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. Card, panel and bar background (white light, zinc-900 dark). The page behind them is `background`.",
+      "$value": "{color.amber-600}",
+      "$description": "Alias. The warning fill. Text on it is `fg-on-status`.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface"
+          "cssVar": "--bg-warning"
         }
       }
     },
-    "background": {
+    "bg-warning-hover": {
       "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. The page itself: the <html> and <body> background, and a data-mode or data-theme section's. White in light, as `surface`; in dark zinc-950, a step below the zinc-900 cards, panels and bars on it, so they and every control (fields, buttons, SegmentedControl's track) sit lighter than the page.",
+      "$value": "{color.amber-700}",
+      "$description": "Alias. `bg-warning` under the pointer: one step darker.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--background"
+          "cssVar": "--bg-warning-hover"
         }
       }
     },
-    "surface-sunken": {
+    "bg-warning-pressed": {
       "$type": "color",
-      "$value": "{color.zinc-50}",
-      "$description": "Alias. Secondary panels, sidebars, table headers, filled Cards and wells: recessed, so a step below `surface` in both modes (zinc-50 under white in light, zinc-950 under zinc-900 in dark). A recess, so never the fill of something you press: controls use `control`.",
+      "$value": "{color.amber-800}",
+      "$description": "Alias. `bg-warning` held down: two steps darker (the clickable solid Badge).",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-sunken"
+          "cssVar": "--bg-warning-pressed"
         }
       }
     },
-    "control": {
+    "bg-warning-subtle": {
       "$type": "color",
-      "$value": "{color.zinc-50}",
-      "$description": "Alias. The fill of a control that is its own surface rather than a field: SegmentedControl's track, FileUpload's drop zone. zinc-50 in light, as `surface-sunken`; in dark a step above the zinc-950 page (zinc-900), so a control is never darker than the surface it sits on.",
+      "$value": "{color.amber-50}",
+      "$description": "Alias. The warning tint: Alert, the subtle Badge.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--control"
+          "cssVar": "--bg-warning-subtle"
         }
       }
     },
-    "control-hover": {
+    "bg-warning-subtle-hover": {
       "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. `control` under the pointer: one step up.",
+      "$value": "{color.amber-100}",
+      "$description": "Alias. `bg-warning-subtle` under the pointer.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--control-hover"
+          "cssVar": "--bg-warning-subtle-hover"
         }
       }
     },
-    "control-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. `control` while held down (FileUpload's drop zone): one step past `control-hover`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--control-pressed"
-        }
-      }
-    },
-    "control-raised": {
-      "$type": "color",
-      "$value": "{color.zinc-50}",
-      "$description": "Alias. `control` on a raised layer (a Dialog, Popover or Drawer): in dark the raised zinc-800, so the control is never darker than the layer under it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--control-raised"
-        }
-      }
-    },
-    "control-raised-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. `control-raised` under the pointer.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--control-raised-hover"
-        }
-      }
-    },
-    "control-raised-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. `control-raised` while held down.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--control-raised-pressed"
-        }
-      }
-    },
-    "control-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. A disabled control's fill.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--control-disabled"
-        }
-      }
-    },
-    "control-raised-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. A disabled control's fill on a raised layer.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--control-raised-disabled"
-        }
-      }
-    },
-    "surface-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. A row or item on `surface` under the pointer, a selected row, a striped row (List, Table, InlineEdit): a step off `surface` in every theme (zinc-100 light, the same as `surface-highlight`; zinc-800 dark). Gray text on it reads `text-secondary`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-hover"
-        }
-      }
-    },
-    "surface-raised-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. A List or InlineEdit row under the pointer or selected on a raised or floating surface (an elevated Card, a Popover, Dialog or Drawer): zinc-100 in light; in dark #333338, a step above zinc-800: zinc-800 and zinc-700 mixed half and half in sRGB (`color-mix(in srgb, zinc-800, zinc-700)`), so it sits between two palette steps rather than adding one, and muted text keeps 4.5:1 on it. Gray text on it reads `text-secondary`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-raised-hover"
-        }
-      }
-    },
-    "surface-raised-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. A row or item on a raised layer while held down (`:active`): one step past `surface-raised-hover` (zinc-200 light, zinc-600 dark).",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-raised-pressed"
-        }
-      }
-    },
-    "surface-raised": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. A raised card (Card `elevated`). One step up from `surface` in dark, where a shadow doesn't show.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-raised"
-        }
-      }
-    },
-    "field": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. Background of text inputs, selects and other form fields: white in light, zinc-800 in dark, a fill that sets a field apart from the page and cards around it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--field"
-        }
-      }
-    },
-    "field-readonly": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. Background of a read-only field: a step flatter than `field` (zinc-100 in light, zinc-900 in dark), so it reads as not editable while its `field-border` still outlines it. The same as `field-disabled`; gray text in it (a placeholder, an affix, a count) reads `text-secondary`, since `field-placeholder` is 4.4:1 on it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--field-readonly"
-        }
-      }
-    },
-    "field-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. A disabled field's fill: the same as `field-readonly` (zinc-100 in light, zinc-900 in dark); the muted text and `field-border-disabled` tell them apart.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--field-disabled"
-        }
-      }
-    },
-    "field-raised-readonly": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. `field-readonly` on a raised layer: in dark the layer's own zinc-800, as a readonly field sinks to the layer under it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--field-raised-readonly"
-        }
-      }
-    },
-    "field-raised-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. `field-disabled` on a raised layer.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--field-raised-disabled"
-        }
-      }
-    },
-    "text-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. The text, icon and mark of anything disabled, in place of fading it: the same neutral in every brand, so a disabled primary, danger or brand control reads as off, never as a faint version of itself. At least 3:1 on `surface-disabled` and the surfaces (4.5:1 with more contrast).",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--text-disabled"
-        }
-      }
-    },
-    "surface-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. The fill of a disabled control that has one (a checked box, a switch's track, a slider's fill, the selected segment): a neutral a step off the page, whatever its color when on.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-disabled"
-        }
-      }
-    },
-    "border-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-300}",
-      "$description": "Alias. The edge of a disabled control: a box, a track, a field's border.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--border-disabled"
-        }
-      }
-    },
-    "surface-highlight-indicator": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "The 2px bar at the start of the highlighted item in a dropdown list: Menu items, and Combobox, Select, TimePicker, MentionInput and CommandPalette options. By default it is the same color as `surface-highlight` in every theme (change both together), so no bar shows and the gray fill alone marks the item: under the 3:1 WCAG 1.4.11 asks, a deliberate design choice, as with `field-border`. The item is also the one the screen reader names and the one Enter picks. More contrast (`data-contrast=\"more\"` or the system setting) turns the bar `text`-dark, 3:1+ on `surface-highlight`, and forced colors outline the item in `Highlight`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-highlight-indicator"
-        }
-      }
-    },
-    "field-border": {
-      "$type": "color",
-      "$value": "{color.zinc-300}",
-      "$description": "Alias. Border of form fields (Input, Textarea, Select, Combobox, the pickers, Checkbox, Radio, PinInput) and SegmentedControl's track: a soft line, zinc-300 in light and zinc-700 in dark, a step lighter than the zinc-800 field. It is under the 3:1 WCAG 1.4.11 asks of a control's boundary, a deliberate design choice: the field also shows by its label above it, and in dark by its zinc-800 fill, hover and focus are stronger, and more contrast (`data-contrast=\"more\"` or the system setting) brings back a 3:1+ border. Other controls' edges use `border-strong`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--field-border"
-        }
-      }
-    },
-    "field-border-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-400}",
-      "$description": "Alias. Field border on hover: the resting `field-border` one gray step stronger (zinc-400 in light, zinc-600 in dark), so the field answers the pointer without taking the accent, which stays for focus.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--field-border-hover"
-        }
-      }
-    },
-    "field-border-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. Field border while held down (Checkbox's box, Radio's circle): `field-border-hover` one gray step stronger again (zinc-500 in light, zinc-500 in dark).",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--field-border-pressed"
-        }
-      }
-    },
-    "field-border-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. A disabled field's border: a step softer than `field-border` in light, so it reads as off.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--field-border-disabled"
-        }
-      }
-    },
-    "field-border-raised": {
-      "$type": "color",
-      "$value": "{color.zinc-300}",
-      "$description": "Alias. `field-border` on a raised layer: one step up in dark, as `field-raised` is.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--field-border-raised"
-        }
-      }
-    },
-    "field-border-raised-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-400}",
-      "$description": "Alias. `field-border-raised` under the pointer.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--field-border-raised-hover"
-        }
-      }
-    },
-    "field-border-raised-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. `field-border-raised` while held down.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--field-border-raised-pressed"
-        }
-      }
-    },
-    "field-border-raised-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. `field-border-disabled` on a raised layer.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--field-border-raised-disabled"
-        }
-      }
-    },
-    "field-raised": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. `field` on a raised or floating surface (Dialog, Drawer, Popover, an elevated Card, a bg-surface-raised or bg-surface-overlay panel), which set `--field` to it: white in light; in dark a step above the zinc-800 overlay (#333338, zinc-800 and zinc-700 mixed half and half, as `surface-raised-hover`), so a field in a dialog still stands out from it instead of matching it. `surface-raised-hover` and `surface-raised-pressed` already sit a step past it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--field-raised"
-        }
-      }
-    },
-    "field-border-invalid": {
+    "bg-danger": {
       "$type": "color",
       "$value": "{color.red-600}",
-      "$description": "Alias. An invalid field's border: `surface-danger` (red 600), 3:1+ on `field` and `surface`. Its own alias so a theme whose field fill is lighter can take a lighter red.",
+      "$description": "Alias. The danger fill. Text on it is `fg-on-status`.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--field-border-invalid"
+          "cssVar": "--bg-danger"
         }
       }
     },
-    "field-border-invalid-hover": {
+    "bg-danger-hover": {
       "$type": "color",
       "$value": "{color.red-700}",
-      "$description": "Alias. `field-border-invalid` under the pointer: one step stronger.",
+      "$description": "Alias. `bg-danger` under the pointer.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--field-border-invalid-hover"
+          "cssVar": "--bg-danger-hover"
         }
       }
     },
-    "field-border-invalid-pressed": {
+    "bg-danger-pressed": {
       "$type": "color",
       "$value": "{color.red-800}",
-      "$description": "Alias. `field-border-invalid` while held down.",
+      "$description": "Alias. `bg-danger` held down.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--field-border-invalid-pressed"
+          "cssVar": "--bg-danger-pressed"
         }
       }
     },
-    "field-placeholder": {
+    "bg-danger-subtle": {
       "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. Placeholder text in form fields, and the other muted text inside a field: a prefix or suffix, a character count, the Caps Lock hint (4.5:1+ on `field` and `field-readonly`). Placeholders are hints, never labels.",
+      "$value": "{color.red-50}",
+      "$description": "Alias. The danger tint: Alert, the subtle Badge.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--field-placeholder"
+          "cssVar": "--bg-danger-subtle"
         }
       }
     },
-    "field-raised-placeholder": {
+    "bg-danger-subtle-hover": {
       "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. `field-placeholder` in a field on a raised layer: in dark a step lighter, as zinc-400 is 4.07:1 on the zinc-700 `field-raised`.",
+      "$value": "{color.red-100}",
+      "$description": "Alias. `bg-danger-subtle` under the pointer.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--field-raised-placeholder"
+          "cssVar": "--bg-danger-subtle-hover"
+        }
+      }
+    },
+    "bg-info": {
+      "$type": "color",
+      "$value": "{color.sky-700}",
+      "$description": "Alias. The info fill. Text on it is `fg-on-status`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-info"
+        }
+      }
+    },
+    "bg-info-hover": {
+      "$type": "color",
+      "$value": "{color.sky-800}",
+      "$description": "Alias. `bg-info` under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-info-hover"
+        }
+      }
+    },
+    "bg-info-pressed": {
+      "$type": "color",
+      "$value": "{color.sky-900}",
+      "$description": "Alias. `bg-info` held down: two steps darker (the clickable solid Badge).",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-info-pressed"
+        }
+      }
+    },
+    "bg-info-subtle": {
+      "$type": "color",
+      "$value": "{color.sky-50}",
+      "$description": "Alias. The info tint: Alert, the subtle Badge.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-info-subtle"
+        }
+      }
+    },
+    "bg-info-subtle-hover": {
+      "$type": "color",
+      "$value": "{color.sky-100}",
+      "$description": "Alias. `bg-info-subtle` under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-info-subtle-hover"
         }
       }
     },
@@ -558,72 +499,143 @@
         }
       }
     },
-    "border-picture": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0,
-          0,
-          0
-        ],
-        "hex": "#000000",
-        "alpha": 0.102
-      },
-      "$description": "Alias. A hairline just inside a photo's edge (Image, Avatar), so a picture with a white or black background keeps its shape on a page of the same color: black at 10% in light themes, white at 10% in dark.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--border-picture"
-        }
-      }
-    },
-    "surface-inverse": {
+    "fg": {
       "$type": "color",
       "$value": "{color.zinc-900}",
-      "$description": "Alias. Contrasting blocks: tooltips, inverse banners.",
+      "$description": "Alias. Body text and headings.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-inverse"
+          "cssVar": "--fg"
         }
       }
     },
-    "text": {
-      "$type": "color",
-      "$value": "{color.zinc-900}",
-      "$description": "Alias. Body text and headings on `surface`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--text"
-        }
-      }
-    },
-    "text-muted": {
-      "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. Secondary text, captions, placeholders (4.5:1+ on `surface` in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--text-muted"
-        }
-      }
-    },
-    "text-secondary": {
+    "fg-secondary": {
       "$type": "color",
       "$value": "{color.zinc-600}",
-      "$description": "Alias. Secondary text inside a shaded row (`surface-hover`, `surface-raised-hover`: hovered, selected or striped), where `text-muted` would fall under 4.5:1 on zinc-100: zinc-600 in light, `text-muted`'s zinc-400 in dark. 4.5:1+ on either fill in every theme.",
+      "$description": "Alias. Secondary text: descriptions, labels of less importance.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--text-secondary"
+          "cssVar": "--fg-secondary"
         }
       }
     },
-    "text-inverse": {
+    "fg-muted": {
       "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. Text on `surface-inverse`.",
+      "$value": "{color.zinc-500}",
+      "$description": "Alias. The quietest text: hints, placeholders, disabled text. Below 4.5:1 on purpose as a placeholder on `bg-control` in dark (4.07:1) and on a light read-only fill (4.4:1).",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--text-inverse"
+          "cssVar": "--fg-muted"
+        }
+      }
+    },
+    "fg-inverse": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Alias. Text on `bg-inverse`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-inverse"
+        }
+      }
+    },
+    "fg-brand": {
+      "$type": "color",
+      "$value": "{color.blue-600}",
+      "$description": "Alias. Brand text: links, the secondary Button's label, selected tabs, brand icons.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-brand"
+        }
+      }
+    },
+    "fg-brand-hover": {
+      "$type": "color",
+      "$value": "{color.blue-700}",
+      "$description": "Alias. `fg-brand` under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-brand-hover"
+        }
+      }
+    },
+    "fg-brand-pressed": {
+      "$type": "color",
+      "$value": "{color.blue-800}",
+      "$description": "Alias. `fg-brand` held down: one step past hover.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-brand-pressed"
+        }
+      }
+    },
+    "fg-on-brand": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Alias. Text on `bg-brand`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-on-brand"
+        }
+      }
+    },
+    "fg-success": {
+      "$type": "color",
+      "$value": "{color.green-700}",
+      "$description": "Alias. Success text: messages, the outline Badge's label, icons.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-success"
+        }
+      }
+    },
+    "fg-warning": {
+      "$type": "color",
+      "$value": "{color.amber-700}",
+      "$description": "Alias. Warning text: messages, the outline Badge's label, icons.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-warning"
+        }
+      }
+    },
+    "fg-danger": {
+      "$type": "color",
+      "$value": "{color.red-700}",
+      "$description": "Alias. Danger text: messages, the outline Badge's label, icons.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-danger"
+        }
+      }
+    },
+    "fg-info": {
+      "$type": "color",
+      "$value": "{color.sky-700}",
+      "$description": "Alias. Info text: messages, the outline Badge's label, icons.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-info"
+        }
+      }
+    },
+    "fg-on-status": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Alias. Text on the four status fills. White on `bg-success` (3.3:1) and `bg-warning` (3.2:1) is below 4.5:1, accepted on purpose; from the hover step on it passes.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-on-status"
+        }
+      }
+    },
+    "fg-link-visited": {
+      "$type": "color",
+      "$value": "{color.violet-700}",
+      "$description": "Alias. A visited link in Prose.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-link-visited"
         }
       }
     },
@@ -640,50 +652,139 @@
     "border-strong": {
       "$type": "color",
       "$value": "{color.zinc-300}",
-      "$description": "Alias. Emphasized dividers and outlines. Form fields use `field-border` (softer by design; `border-strong` meets 3:1).",
+      "$description": "Alias. An edge or line that stands out more than `border` but isn't a control's outline: outline Badges and tags, Kbd, blockquote bars, connector lines. A soft edge on purpose.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--border-strong"
         }
       }
     },
-    "track": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. The empty part of a track: Switch off, Slider, Meter and Progress, at the level Apple's controls use (zinc-200 in light, zinc-700 in dark). The thumb, fill or edge on it carries the 3:1.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--track"
-        }
-      }
-    },
-    "track-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-300}",
-      "$description": "Alias. The empty part of a track under the pointer, a step darker than `track` (Switch off: zinc-300 in light, zinc-600 in dark). A fill, not an edge.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--track-hover"
-        }
-      }
-    },
-    "track-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. The empty part of a track while held down, a step past `track-hover` (Switch off: zinc-500 in light, zinc-400 in dark). A fill, not an edge.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--track-pressed"
-        }
-      }
-    },
     "border-raised": {
       "$type": "color",
       "$value": "{color.zinc-200}",
-      "$description": "Alias. The edge of a top-layer surface (Menu, Popover, Dialog, Drawer, Toast, the picker lists), and the lines inside it. In dark it is one step stronger than `border`, so a menu stands off the page.",
+      "$description": "Alias. The edge of anything floating above the page (Menu, Popover, Dialog, Drawer, Toast, picker lists) and the lines inside it: one step stronger than `border` in dark.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--border-raised"
+        }
+      }
+    },
+    "border-control": {
+      "$type": "color",
+      "$value": "{color.zinc-300}",
+      "$description": "Alias. The outline of a field or control, also when read-only or disabled.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--border-control"
+        }
+      }
+    },
+    "border-control-hover": {
+      "$type": "color",
+      "$value": "{color.zinc-400}",
+      "$description": "Alias. A control's outline under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--border-control-hover"
+        }
+      }
+    },
+    "border-control-pressed": {
+      "$type": "color",
+      "$value": "{color.zinc-500}",
+      "$description": "Alias. A control's outline held down or being typed in.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--border-control-pressed"
+        }
+      }
+    },
+    "border-brand": {
+      "$type": "color",
+      "$value": "{color.blue-600}",
+      "$description": "Alias. The brand edge, the shade of the brand fill: a checked control's edge (it blends into the fill), the secondary Button and the primary outline Badge.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--border-brand"
+        }
+      }
+    },
+    "border-success": {
+      "$type": "color",
+      "$value": "{color.green-600}",
+      "$description": "Alias. A success outline: the outline Badge. 3:1 or more.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--border-success"
+        }
+      }
+    },
+    "border-warning": {
+      "$type": "color",
+      "$value": "{color.amber-600}",
+      "$description": "Alias. A warning outline: the outline Badge. 3:1 or more.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--border-warning"
+        }
+      }
+    },
+    "border-danger": {
+      "$type": "color",
+      "$value": "{color.red-600}",
+      "$description": "Alias. A danger outline: the outline Badge, the destructive Button, an invalid field. 3:1 or more.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--border-danger"
+        }
+      }
+    },
+    "border-info": {
+      "$type": "color",
+      "$value": "{color.sky-700}",
+      "$description": "Alias. A info outline: the outline Badge. 3:1 or more.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--border-info"
+        }
+      }
+    },
+    "border-danger-hover": {
+      "$type": "color",
+      "$value": "{color.red-700}",
+      "$description": "Alias. An invalid field under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--border-danger-hover"
+        }
+      }
+    },
+    "border-danger-pressed": {
+      "$type": "color",
+      "$value": "{color.red-800}",
+      "$description": "Alias. An invalid field held down or being typed in.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--border-danger-pressed"
+        }
+      }
+    },
+    "picture-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.102
+      },
+      "$description": "Alias. A hairline just inside a photo's edge (Image, Avatar), so a picture with a white or black background keeps its shape on a page of the same color: black at 10% in light themes, white at 10% in dark.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--picture-edge"
         }
       }
     },
@@ -694,306 +795,6 @@
       "$extensions": {
         "com.serupa": {
           "cssVar": "--focus-ring"
-        }
-      }
-    },
-    "surface-success": {
-      "$type": "color",
-      "$value": "{color.green-600}",
-      "$description": "Alias. Success icons and fills (3:1): green-600 in light, a touch lighter in dark (#23a950), as every dark fill is (ADR-0026). For success text use `text-success`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-success"
-        }
-      }
-    },
-    "surface-success-subtle": {
-      "$type": "color",
-      "$value": "{color.green-50}",
-      "$description": "Alias. Success alert / badge background.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-success-subtle"
-        }
-      }
-    },
-    "text-success": {
-      "$type": "color",
-      "$value": "{color.green-700}",
-      "$description": "Alias. Success text on `surface`, `surface-sunken` and `surface-success-subtle` (4.5:1+ in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--text-success"
-        }
-      }
-    },
-    "surface-success-hover": {
-      "$type": "color",
-      "$value": "{color.green-500}",
-      "$description": "Alias. Hover / pressed state of `surface-success` fills; `text-on-success` stays 4.5:1+ on it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-success-hover"
-        }
-      }
-    },
-    "text-on-success": {
-      "$type": "color",
-      "$value": "{color.green-950}",
-      "$description": "Alias. Text and icons on `surface-success` fills (4.5:1+ in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--text-on-success"
-        }
-      }
-    },
-    "surface-success-subtle-hover": {
-      "$type": "color",
-      "$value": "{color.green-100}",
-      "$description": "Alias. Hover fill of an interactive `surface-success-subtle` surface; `text-success` stays 4.5:1+ on it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-success-subtle-hover"
-        }
-      }
-    },
-    "border-success": {
-      "$type": "color",
-      "$value": "{color.green-300}",
-      "$description": "Alias. Border of a success outline control or callout.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--border-success"
-        }
-      }
-    },
-    "surface-warning": {
-      "$type": "color",
-      "$value": "{color.amber-600}",
-      "$description": "Alias. Warning icons and fills: amber-600 in light, a touch lighter in dark (#e07d17); put dark text on it. For warning text use `text-warning`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-warning"
-        }
-      }
-    },
-    "surface-warning-subtle": {
-      "$type": "color",
-      "$value": "{color.amber-50}",
-      "$description": "Alias. Warning alert / badge background.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-warning-subtle"
-        }
-      }
-    },
-    "text-warning": {
-      "$type": "color",
-      "$value": "{color.amber-700}",
-      "$description": "Alias. Warning text on `surface`, `surface-sunken` and `surface-warning-subtle` (4.5:1+ in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--text-warning"
-        }
-      }
-    },
-    "surface-warning-hover": {
-      "$type": "color",
-      "$value": "{color.amber-500}",
-      "$description": "Alias. Hover / pressed state of `surface-warning` fills; `text-on-warning` stays 4.5:1+ on it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-warning-hover"
-        }
-      }
-    },
-    "text-on-warning": {
-      "$type": "color",
-      "$value": "{color.amber-950}",
-      "$description": "Alias. Text and icons on `surface-warning` fills (4.5:1+ in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--text-on-warning"
-        }
-      }
-    },
-    "surface-warning-subtle-hover": {
-      "$type": "color",
-      "$value": "{color.amber-100}",
-      "$description": "Alias. Hover fill of an interactive `surface-warning-subtle` surface; `text-warning` stays 4.5:1+ on it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-warning-subtle-hover"
-        }
-      }
-    },
-    "border-warning": {
-      "$type": "color",
-      "$value": "{color.amber-300}",
-      "$description": "Alias. Border of a warning outline control or callout.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--border-warning"
-        }
-      }
-    },
-    "surface-danger": {
-      "$type": "color",
-      "$value": "{color.red-600}",
-      "$description": "Alias. Errors, destructive buttons; white text on it (4.5:1+): red-600 in light, a touch lighter in dark (#e22e2c). For error text use `text-danger`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-danger"
-        }
-      }
-    },
-    "surface-danger-hover": {
-      "$type": "color",
-      "$value": "{color.red-700}",
-      "$description": "Alias. Hover / pressed state of `surface-danger`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-danger-hover"
-        }
-      }
-    },
-    "surface-danger-pressed": {
-      "$type": "color",
-      "$value": "{color.red-800}",
-      "$description": "Alias. Pressed state of `surface-danger`: one step past `surface-danger-hover`; `text-on-danger` keeps 4.5:1 on it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-danger-pressed"
-        }
-      }
-    },
-    "text-on-danger": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. Text and icons on `surface-danger` fills.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--text-on-danger"
-        }
-      }
-    },
-    "surface-danger-subtle": {
-      "$type": "color",
-      "$value": "{color.red-50}",
-      "$description": "Alias. Error alert / badge background.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-danger-subtle"
-        }
-      }
-    },
-    "text-danger": {
-      "$type": "color",
-      "$value": "{color.red-700}",
-      "$description": "Alias. Destructive text and icons on `surface`, `surface-danger-subtle` and its hover (5.3:1+ in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--text-danger"
-        }
-      }
-    },
-    "surface-danger-subtle-hover": {
-      "$type": "color",
-      "$value": "{color.red-100}",
-      "$description": "Alias. Hover fill for destructive secondary, outline and ghost buttons.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-danger-subtle-hover"
-        }
-      }
-    },
-    "border-danger": {
-      "$type": "color",
-      "$value": "{color.red-300}",
-      "$description": "Alias. Border of a destructive outline button.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--border-danger"
-        }
-      }
-    },
-    "surface-info": {
-      "$type": "color",
-      "$value": "{color.sky-700}",
-      "$description": "Alias. Informational icons and fills (3:1), with white `text-on-info` text: sky-700 in light, the same shade lightened only as far as 3:1 on a raised dark card in dark (#1e77b0). For info text use `text-info`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-info"
-        }
-      }
-    },
-    "surface-info-subtle": {
-      "$type": "color",
-      "$value": "{color.sky-50}",
-      "$description": "Alias. Info alert / badge background.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-info-subtle"
-        }
-      }
-    },
-    "text-info": {
-      "$type": "color",
-      "$value": "{color.sky-700}",
-      "$description": "Alias. Info text on `surface`, `surface-sunken` and `surface-info-subtle` (4.5:1+ in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--text-info"
-        }
-      }
-    },
-    "surface-info-hover": {
-      "$type": "color",
-      "$value": "{color.sky-800}",
-      "$description": "Alias. Hover / pressed state of `surface-info` fills; `text-on-info` stays 4.5:1+ on it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-info-hover"
-        }
-      }
-    },
-    "text-on-info": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. Text and icons on `surface-info` fills (4.5:1+ in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--text-on-info"
-        }
-      }
-    },
-    "surface-info-subtle-hover": {
-      "$type": "color",
-      "$value": "{color.sky-100}",
-      "$description": "Alias. Hover fill of an interactive `surface-info-subtle` surface; `text-info` stays 4.5:1+ on it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--surface-info-subtle-hover"
-        }
-      }
-    },
-    "border-info": {
-      "$type": "color",
-      "$value": "{color.sky-300}",
-      "$description": "Alias. Border of a info outline control or callout.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--border-info"
-        }
-      }
-    },
-    "text-link-visited": {
-      "$type": "color",
-      "$value": "{color.violet-700}",
-      "$description": "Alias. A visited link in reading content (Prose): a shade apart from primary, 4.5:1+ on `surface` and `surface-sunken` in every theme.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--text-link-visited"
         }
       }
     },

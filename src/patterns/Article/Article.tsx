@@ -87,9 +87,9 @@ export function Article({ title = 'Projects now open on what’s due this week',
   // The date in the page's language, and in UTC so a date-only ISO string is the same day everywhere.
   const date = formatDate(published, locale, { dateStyle: 'long' });
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <Navbar brand={<a href="#home" className="text-base font-semibold text-text no-underline">Acme</a>}>
+      <Navbar brand={<a href="#home" className="text-base font-semibold text-fg no-underline">Acme</a>}>
         <NavbarLink href="#product">Product</NavbarLink>
         <NavbarLink href="#blog" current>Blog</NavbarLink>
       </Navbar>
@@ -103,7 +103,7 @@ export function Article({ title = 'Projects now open on what’s due this week',
             <article lang={lang} aria-labelledby="article-title" className="flex min-w-0 flex-col gap-8 lg:col-span-3">
               <header className="flex flex-col gap-4">
                 <Heading level={1} size="3xl" id="article-title" className="text-balance">{title}</Heading>
-                {summary ? <p className="m-0 text-lg text-text-muted">{summary}</p> : null}
+                {summary ? <p className="m-0 text-lg text-fg-muted">{summary}</p> : null}
                 <div className="flex items-center gap-3">
                   <Avatar name={author.name} src={author.avatar} />
                   <div className="flex flex-col text-sm">
@@ -112,14 +112,14 @@ export function Article({ title = 'Projects now open on what’s due this week',
                         <div className="flex max-w-xs flex-col gap-2 text-sm">
                           <div className="flex items-center gap-3">
                             <Avatar name={author.name} src={author.avatar} alt="" />
-                            <span className="flex flex-col"><strong>{author.name}</strong>{author.role ? <span className="text-text-muted">{author.role}</span> : null}</span>
+                            <span className="flex flex-col"><strong>{author.name}</strong>{author.role ? <span className="text-fg-muted">{author.role}</span> : null}</span>
                           </div>
                           {author.bio ? <p className="m-0">{author.bio}</p> : null}
                           <Link href={author.href}>All posts by {author.name}</Link>
                         </div>
                       </HoverCard>
-                    ) : author.name}{author.role ? <span className="font-normal text-text-muted">, {author.role}</span> : null}</span>
-                    <span className="text-text-muted"><time dateTime={published}>{date}</time>{minutes ? ` · ${minutes} min read` : null}</span>
+                    ) : author.name}{author.role ? <span className="font-normal text-fg-muted">, {author.role}</span> : null}</span>
+                    <span className="text-fg-muted"><time dateTime={published}>{date}</time>{minutes ? ` · ${minutes} min read` : null}</span>
                   </div>
                 </div>
               </header>

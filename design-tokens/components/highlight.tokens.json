@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.surface-warning-subtle}",
+        "$value": "{color.bg-warning-subtle}",
         "$description": "Behind a match.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "A match's text (4.5:1 on bg).",
         "$extensions": {
           "com.serupa": {

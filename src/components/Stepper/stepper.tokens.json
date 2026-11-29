@@ -4,7 +4,7 @@
     "color": {
       "indicator-bg": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "An upcoming step's circle.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "indicator-text": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "An upcoming step's number.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "indicator-text-shaded": {
         "$type": "color",
-        "$value": "{color.text-secondary}",
+        "$value": "{color.fg-secondary}",
         "$description": "An upcoming step's number while its head is held down (4.5:1 on the washed fill).",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "wash-pressed": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The color washed over a step's indicator while its head is held down, at layer-pressed strength.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "bg-active": {
         "$type": "color",
-        "$value": "{color.surface-brand}",
+        "$value": "{color.bg-brand}",
         "$description": "The current and completed steps' circle.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "text-active": {
         "$type": "color",
-        "$value": "{color.text-on-brand}",
+        "$value": "{color.fg-on-brand}",
         "$description": "The number or check on them.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "bg-error": {
         "$type": "color",
-        "$value": "{color.surface-danger}",
+        "$value": "{color.bg-danger}",
         "$description": "A step with an error.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "text-error": {
         "$type": "color",
-        "$value": "{color.text-on-danger}",
+        "$value": "{color.fg-on-status}",
         "$description": "The mark on it.",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "warning-bg": {
         "$type": "color",
-        "$value": "{color.surface-warning-subtle}",
+        "$value": "{color.bg-warning-subtle}",
         "$description": "A step with a warning.",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "warning-border": {
         "$type": "color",
-        "$value": "{color.text-warning}",
+        "$value": "{color.border-warning}",
         "$description": "Its ring.",
         "$extensions": {
           "com.serupa": {
@@ -114,7 +114,7 @@
       },
       "warning-text": {
         "$type": "color",
-        "$value": "{color.text-warning}",
+        "$value": "{color.fg-warning}",
         "$description": "The mark on it.",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "title-color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "Step titles.",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "description-color": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The line under a title, and \"Optional\".",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "connector-complete": {
         "$type": "color",
-        "$value": "{color.surface-brand}",
+        "$value": "{color.bg-brand}",
         "$description": "The line after a completed step.",
         "$extensions": {
           "com.serupa": {

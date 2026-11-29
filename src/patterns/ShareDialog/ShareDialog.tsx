@@ -169,9 +169,9 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
   };
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center gap-3 border-b border-border bg-surface px-4 py-3">
+      <header className="flex flex-wrap items-center gap-3 border-b border-border bg-bg px-4 py-3">
         <p className="m-0 flex-1 text-base font-semibold">Acme Docs</p>
         {others.length ? (
           <AvatarGroup size="sm" max={3} aria-label={sharedWith(others.length, locale)}>
@@ -184,7 +184,7 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
         <Stack gap={4}>
           <OfflineBanner online={online} placement="inline">Sharing and changing who has access need a connection.</OfflineBanner>
           <Heading level={1}>{name}</Heading>
-          <p className="m-0 text-sm text-text-muted">{sharedWith(others.length, locale)} · {LINK[link]}</p>
+          <p className="m-0 text-sm text-fg-muted">{sharedWith(others.length, locale)} · {LINK[link]}</p>
           <p className="m-0">Goals for the quarter, who owns each, and what we’ll stop doing to make room.</p>
         </Stack>
       </Container>
@@ -215,7 +215,7 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
                 <li key={p.id} className="flex flex-wrap items-center gap-3 py-2">
                   {removed.has(p.id) ? (
                     <>
-                      <span className="min-w-0 flex-1 text-sm wrap-break-word text-text-muted">Removed {p.name}</span>
+                      <span className="min-w-0 flex-1 text-sm wrap-break-word text-fg-muted">Removed {p.name}</span>
                       <Button id={`undo-${p.id}`} size="sm" variant="ghost" aria-label={`Undo removing ${p.name}`} onClick={() => undo(p)}>Undo</Button>
                     </>
                   ) : (
@@ -223,9 +223,9 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
                       <Avatar size="sm" name={p.name} src={p.avatar} alt="" />
                       <div className="flex min-w-0 grow basis-40 flex-col">
                         <span className="font-medium wrap-break-word">{p.name}{p.you ? <Badge className="ms-2">You</Badge> : null}</span>
-                        {p.email !== p.name ? <span className="text-sm wrap-break-word text-text-muted">{p.email}</span> : null}
+                        {p.email !== p.name ? <span className="text-sm wrap-break-word text-fg-muted">{p.email}</span> : null}
                       </div>
-                      {p.access === 'owner' ? <span className="text-sm text-text-muted">Owner</span> : (
+                      {p.access === 'owner' ? <span className="text-sm text-fg-muted">Owner</span> : (
                         <div className="flex items-center gap-3">
                           <Select size="sm" aria-label={`Access for ${p.name}`} value={p.access} options={ACCESS}
                             onChange={(e) => change(p, e.target.value as ShareAccess)} className="w-32" />

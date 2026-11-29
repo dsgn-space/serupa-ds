@@ -143,7 +143,7 @@ describe('LoadMore', () => {
   });
 
   test('the summary and end text read 4.5:1 on the page in every theme', async () => {
-    await render(<div id="bg" style={{ background: 'var(--surface)' }}><LoadMore id="c" onLoadMore={() => {}} count={1} total={2} /><LoadMore id="d" onLoadMore={() => {}} hasMore={false} /></div>);
+    await render(<div id="bg" style={{ background: 'var(--bg)' }}><LoadMore id="c" onLoadMore={() => {}} count={1} total={2} /><LoadMore id="d" onLoadMore={() => {}} hasMore={false} /></div>);
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       for (const p of [el('c').querySelector('p')!, el('d').querySelector('p')!]) expect(contrast(css(p).color, css(el('bg')).backgroundColor), th).toBeGreaterThanOrEqual(4.5);

@@ -96,14 +96,14 @@ Each is an optional override: set it on the page, a container or one meter. The 
 <!-- token-table:start (made from meter.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--meter-track` | `track` | The empty part of the bar: the shared `track` gray, Apple's level (zinc-200 in light, zinc-700 in dark), with no edge. |
-| `--meter-track-border` | `track` | The bar's 1px edge: the track's own color by default, so no edge shows; set it to outline the bar. |
-| `--meter-fill` | `surface-brand` | The filled part, without low and high zones (3:1 on the track and the surface). |
-| `--meter-fill-optimum` | `surface-success` | The filled part in the best zone. |
-| `--meter-fill-suboptimal` | `surface-warning` | The filled part in the next zone. |
-| `--meter-fill-poor` | `surface-danger` | The filled part in the worst zone. |
-| `--meter-label-color` | `text` | The label. |
-| `--meter-value-color` | `text-muted` | The value at the end of the label row (4.5:1). |
+| `--meter-track` | `bg-track` | The empty part of the bar: the shared `track` gray, Apple's level (zinc-200 in light, zinc-700 in dark), with no edge. |
+| `--meter-track-border` | `bg-track` | The bar's 1px edge: the track's own color by default, so no edge shows; set it to outline the bar. |
+| `--meter-fill` | `bg-brand` | The filled part, without low and high zones (3:1 on the track and the surface). |
+| `--meter-fill-optimum` | `bg-success` | The filled part in the best zone. |
+| `--meter-fill-suboptimal` | `bg-warning` | The filled part in the next zone. |
+| `--meter-fill-poor` | `bg-danger` | The filled part in the worst zone. |
+| `--meter-label-color` | `fg` | The label. |
+| `--meter-value-color` | `fg-muted` | The value at the end of the label row (4.5:1). |
 | `--meter-fill-edge` | `border-brand` | The primary fill's 1px edge (Yellow Light; transparent where the fill is 3:1 on the page) |
 | `--meter-height-sm` | `spacing-1` | The bar's thickness, size sm (4px). |
 | `--meter-height-md` | `spacing-2` | The bar's thickness, size md (8px, the default). |

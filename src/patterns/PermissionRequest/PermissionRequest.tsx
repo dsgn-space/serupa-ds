@@ -71,9 +71,9 @@ export function PermissionRequest({ initial = 'before', request = demo, onAnswer
   };
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-surface px-4 py-3">
+      <header className="border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme Meet</p>
       </header>
       <Container as="main" size="prose" className="py-8 outline-none" id="main" tabIndex={-1}>
@@ -81,12 +81,12 @@ export function PermissionRequest({ initial = 'before', request = demo, onAnswer
           <OfflineBanner online={online} placement="inline">Asking the browser works offline. What it lets the app do may need a connection.</OfflineBanner>
           <div className="flex flex-col gap-2">
             <Heading level={1}>Weekly design review</Heading>
-            <p className="m-0 text-text-muted">Today, {callTime(locale)} · 6 people invited</p>
+            <p className="m-0 text-fg-muted">Today, {callTime(locale)} · 6 people invited</p>
           </div>
           <Card as="section" aria-labelledby="camera-title" className="flex flex-col gap-4">
             <Heading level={2} size="lg" id="camera-title">Camera</Heading>
             {step === 'granted' ? (
-              <div className="flex min-h-40 items-center justify-center gap-2 rounded-md bg-surface-sunken text-text-muted">
+              <div className="flex min-h-40 items-center justify-center gap-2 rounded-md bg-bg-sunken text-fg-muted">
                 <Icon name="videocam" /> <span>Your camera is on. Others see you when you join.</span>
               </div>
             ) : step === 'denied' ? (
@@ -111,7 +111,7 @@ export function PermissionRequest({ initial = 'before', request = demo, onAnswer
             <Button ref={join} variant={step === 'granted' ? 'primary' : 'secondary'} onClick={() => { setJoined(true); announce('You joined the call.'); }} disabled={joined}>
               {step === 'granted' ? 'Join call' : 'Join with audio only'}
             </Button>
-            {joined ? <span className="text-sm text-text-muted">You’re in the call.</span> : null}
+            {joined ? <span className="text-sm text-fg-muted">You’re in the call.</span> : null}
           </div>
         </Stack>
       </Container>

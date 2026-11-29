@@ -28,22 +28,22 @@
 // promises. "more:" names the more-contrast value of the alias.
 /** @type {[string, string, number][]} */
 const PAIRS_FOR_BRAND = [
-  ['text', 'surface-brand-subtle', 4.5], ['text-on-brand', 'surface-brand', 4.5], ['text-on-brand', 'surface-brand-hover', 4.5],
-  ['surface-brand', 'surface', 3], ['surface-brand', 'surface-sunken', 3], ['surface-brand', 'surface-raised', 3],
-  ['text-brand', 'surface', 4.5], ['text-brand', 'surface-sunken', 4.5], ['text-brand', 'surface-raised', 4.5],
-  ['text-brand-hover', 'surface', 4.5], ['text-brand-hover', 'surface-sunken', 4.5], ['text-brand-hover', 'surface-brand-subtle', 4.5], ['text-brand', 'surface-brand-subtle', 4.5],
-  ['text-on-brand', 'surface-brand-pressed', 4.5], ['text-brand-hover', 'surface-brand-subtle-hover', 4.5], ['text-brand-hover', 'surface-brand-subtle-pressed', 4.5], ['more:text-on-brand', 'more:surface-brand-pressed', 4.5],
-  ['text-link-visited', 'surface', 4.5], ['text-link-visited', 'surface-sunken', 4.5],
-  ['focus-ring', 'surface', 3], ['focus-ring', 'surface-raised', 3], ['focus-ring', 'surface-brand-subtle', 3], ['focus-ring', 'field', 3], ['text-brand', 'field', 4.5],
-  ['more:text-brand', 'surface', 7], ['more:text-brand', 'surface-brand-subtle', 7], ['more:text-brand-hover', 'surface', 7],
-  ['more:text-on-brand', 'more:surface-brand', 4.5], ['more:text-on-brand', 'more:surface-brand-hover', 4.5], ['more:focus-ring', 'surface', 3],
+  ['fg', 'bg-brand-subtle', 4.5], ['fg-on-brand', 'bg-brand', 4.5], ['fg-on-brand', 'bg-brand-hover', 4.5],
+  ['bg-brand', 'bg', 3], ['bg-brand', 'bg-sunken', 3], ['bg-brand', 'bg-raised', 3],
+  ['fg-brand', 'bg', 4.5], ['fg-brand', 'bg-sunken', 4.5], ['fg-brand', 'bg-raised', 4.5],
+  ['fg-brand-hover', 'bg', 4.5], ['fg-brand-hover', 'bg-sunken', 4.5], ['fg-brand-hover', 'bg-brand-subtle', 4.5], ['fg-brand', 'bg-brand-subtle', 4.5],
+  ['fg-on-brand', 'bg-brand-pressed', 4.5], ['fg-brand-hover', 'bg-brand-subtle-hover', 4.5], ['fg-brand-pressed', 'bg-brand-subtle-pressed', 4.5], ['bg-brand', 'bg', 3], ['border-brand', 'bg', 3], ['border-brand', 'bg-raised', 3], ['more:fg-on-brand', 'more:bg-brand-pressed', 4.5],
+  ['fg-link-visited', 'bg', 4.5], ['fg-link-visited', 'bg-sunken', 4.5],
+  ['focus-ring', 'bg', 3], ['focus-ring', 'bg-raised', 3], ['focus-ring', 'bg-brand-subtle', 3], ['focus-ring', 'bg-control', 3], ['fg-brand', 'bg-control', 4.5],
+  ['more:fg-brand', 'bg', 7], ['more:fg-brand', 'bg-brand-subtle', 7], ['more:fg-brand-hover', 'bg', 7],
+  ['more:fg-on-brand', 'more:bg-brand', 4.5], ['more:fg-on-brand', 'more:bg-brand-hover', 4.5], ['more:focus-ring', 'bg', 3],
 ];
 
 const STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 // Chroma at each step, as a share of the color's own (peaks at 600, like the shipped hues).
 const CHROMA = [0.06, 0.13, 0.24, 0.43, 0.67, 0.87, 1, 0.99, 0.81, 0.6, 0.37];
 // The aliases the brand sets; every other one is copied.
-export const BRAND_ALIASES = ['surface-brand', 'surface-brand-hover', 'surface-brand-pressed', 'surface-brand-subtle', 'surface-brand-subtle-hover', 'surface-brand-subtle-pressed', 'text-on-brand', 'text-brand', 'text-brand-hover', 'focus-ring', 'text-link-visited'];
+export const BRAND_ALIASES = ['bg-brand', 'bg-brand-hover', 'bg-brand-pressed', 'bg-brand-subtle', 'bg-brand-subtle-hover', 'bg-brand-subtle-pressed', 'bg-selected', 'bg-selected-hover', 'bg-selected-pressed', 'fg-on-brand', 'fg-brand', 'fg-brand-hover', 'fg-brand-pressed', 'border-brand', 'focus-ring', 'fg-link-visited'];
 
 // --- color math: sRGB hex <-> OKLCH (Björn Ottosson's OKLab), WCAG 2.2 contrast ---
 const toLin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
@@ -163,7 +163,7 @@ export function brandTheme({ name, color, tokens }) {
 
   for (const mode of ['light', 'dark']) {
     const b = base(mode);
-    const surface = hexAt(b.surface, b), overlay = hexAt(b['surface-raised'], b), raised = hexAt(b['surface-raised'], b), muted = hexAt(b['surface-sunken'], b), field = hexAt(b.field, b);
+    const surface = hexAt(b.bg, b), overlay = hexAt(b['bg-raised'], b), raised = hexAt(b['bg-raised'], b), muted = hexAt(b['bg-sunken'], b), field = hexAt(b['bg-control'], b);
     const light = mode === 'light';
     // White on every fill. Only a dark theme with more contrast, whose fill is a light shade, takes brand 950.
     const on = palette.get('white'), onMore = light ? on : S('950');
@@ -182,7 +182,7 @@ export function brandTheme({ name, color, tokens }) {
     const held = (s) => next(s) ?? s;
     // A link is brand text, on the page and on a muted panel (GR327: #16a34a passed on white, not on zinc-50).
     // It's text on the tints too: its own (a primary Badge, a selected tag) and the status ones (a link in an Alert).
-    const tints = [subtle, ...['surface-info-subtle', 'surface-success-subtle', 'surface-warning-subtle', 'surface-danger-subtle'].map((n) => hexAt(b[n], b))];
+    const tints = [subtle, ...['bg-info-subtle', 'bg-success-subtle', 'bg-warning-subtle', 'bg-danger-subtle'].map((n) => hexAt(b[n], b))];
     // In light the fill is the text shade too, so it carries white text; in dark the fill is worked out below. A text
     // action in a field (Input's Apply) is brand text too, so it needs 4.5:1 on the field.
     const okText = (s) => (!light || contrast(on, S(s)) >= 4.5) && contrast(S(s), surface) >= 4.5 && contrast(S(s), muted) >= 4.5 && contrast(S(s), overlay) >= 4.5 && contrast(S(s), raised) >= 4.5 && contrast(S(s), field) >= 4.5
@@ -210,15 +210,18 @@ export function brandTheme({ name, color, tokens }) {
     // A visited link stays a hue apart: violet, or fuchsia when the brand is violet-ish (as the violet theme does).
     const violetHue = oklchOf(palette.get('violet-600'))[2];
     const dist = Math.min(Math.abs(hue - violetHue), 360 - Math.abs(hue - violetHue));
-    const visited = dist < 30 ? (light ? '{fuchsia-700}' : '{fuchsia-300}') : b['text-link-visited'];
+    const visited = dist < 30 ? (light ? '{fuchsia-700}' : '{fuchsia-300}') : b['fg-link-visited'];
     picks[mode] = { primary, hover: next(primary), focus, more, moreHover: next(more), moreFocus, ...(light ? {} : { fill: fills[0], fillFrom: lp }) };
     Object.assign(b, {
-      'surface-brand': fills[0], 'surface-brand-hover': fills[1], 'surface-brand-pressed': fills[2],
-      'surface-brand-subtle': subtleVal, 'surface-brand-subtle-hover': subtleHoverVal, 'surface-brand-subtle-pressed': subtleHeldVal,
-      'text-on-brand': '{white}', 'text-brand': `{${name}-${primary}}`, 'text-brand-hover': `{${name}-${next(primary)}}`,
-      'focus-ring': `{${name}-${focus}}`, 'text-link-visited': visited,
-      'srp-more-surface-brand': `{${name}-${more}}`, 'srp-more-surface-brand-hover': `{${name}-${next(more)}}`, 'srp-more-surface-brand-pressed': `{${name}-${held(next(more))}}`,
-      'srp-more-text-on-brand': light ? '{white}' : `{${name}-950}`, 'srp-more-text-brand': `{${name}-${more}}`, 'srp-more-text-brand-hover': `{${name}-${next(more)}}`, 'srp-more-focus-ring': `{${name}-${moreFocus}}`,
+      'bg-brand': fills[0], 'bg-brand-hover': fills[1], 'bg-brand-pressed': fills[2],
+      'bg-brand-subtle': subtleVal, 'bg-brand-subtle-hover': subtleHoverVal, 'bg-brand-subtle-pressed': subtleHeldVal,
+      'bg-selected': subtleVal, 'bg-selected-hover': subtleHoverVal, 'bg-selected-pressed': subtleHeldVal,
+      'fg-on-brand': '{white}', 'fg-brand': `{${name}-${primary}}`, 'fg-brand-hover': `{${name}-${next(primary)}}`, 'fg-brand-pressed': `{${name}-${held(next(primary))}}`,
+      // The brand edge is the fill's own shade: in light the fill is the text shade, 4.5:1 on the page, so 3:1 is met.
+      'border-brand': fills[0], 'focus-ring': `{${name}-${focus}}`, 'fg-link-visited': visited,
+      'srp-more-bg-brand': `{${name}-${more}}`, 'srp-more-bg-brand-hover': `{${name}-${next(more)}}`, 'srp-more-bg-brand-pressed': `{${name}-${held(next(more))}}`,
+      'srp-more-fg-on-brand': light ? '{white}' : `{${name}-950}`, 'srp-more-fg-brand': `{${name}-${more}}`, 'srp-more-fg-brand-hover': `{${name}-${next(more)}}`, 'srp-more-fg-brand-pressed': `{${name}-${held(next(more))}}`,
+      'srp-more-border-brand': `{${name}-${more}}`, 'srp-more-focus-ring': `{${name}-${moreFocus}}`,
     });
     picks[mode].values = b;
   }
@@ -240,7 +243,7 @@ export function brandTheme({ name, color, tokens }) {
   const v = (x) => { const r = ref(x); return r ? `var(--${r})` : x; };
   const block = (sel, own) => `${sel} {\n${Object.entries(own).map(([k, x]) => `  --${k}: ${v(x)};\n`).join('')}}\n`;
   const L = picks.light.values, D = picks.dark.values;
-  const pair = Object.fromEntries(['surface-brand', 'surface-brand-hover', 'surface-brand-pressed', 'surface-brand-subtle', 'surface-brand-subtle-hover', 'surface-brand-subtle-pressed', 'text-on-brand', 'text-brand', 'text-brand-hover', 'focus-ring', 'text-link-visited', 'srp-more-surface-brand', 'srp-more-surface-brand-hover', 'srp-more-surface-brand-pressed', 'srp-more-text-on-brand', 'srp-more-text-brand', 'srp-more-text-brand-hover', 'srp-more-focus-ring']
+  const pair = Object.fromEntries([...BRAND_ALIASES, 'srp-more-bg-brand', 'srp-more-bg-brand-hover', 'srp-more-bg-brand-pressed', 'srp-more-fg-on-brand', 'srp-more-fg-brand', 'srp-more-fg-brand-hover', 'srp-more-fg-brand-pressed', 'srp-more-border-brand', 'srp-more-focus-ring']
     .map((k) => [k, `light-dark(${v(L[k])}, ${v(D[k])})`]));
   const css = [
     `/* ${name}: a Serupa theme from ${hexOf(parseHex(color))} (${name}-${seedStep}), made by serupa-brand. Load it after tokens.css, then\n`,

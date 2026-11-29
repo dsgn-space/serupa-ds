@@ -14,7 +14,7 @@
       },
       "bg": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "The background of variant=\"card\".",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "title": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "An item's title.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "description": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "An item's description (4.5:1 on bg and bg-hover).",
         "$extensions": {
           "com.serupa": {
@@ -44,8 +44,8 @@
       },
       "text-muted-shaded": {
         "$type": "color",
-        "$value": "{color.text-secondary}",
-        "$description": "Gray text (descriptions, trailing text, a leading icon) in a hovered or selected item, where `text-muted` would fall under 4.5:1 on the shaded fill.",
+        "$value": "{color.fg-secondary}",
+        "$description": "Gray text (descriptions, trailing text, a leading icon) in a hovered or selected item, where `fg-muted` would fall under 4.5:1 on the shaded fill.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--list-text-muted-shaded"
@@ -54,7 +54,7 @@
       },
       "avatar-bg-shaded": {
         "$type": "color",
-        "$value": "{color.surface-secondary-hover}",
+        "$value": "{color.bg-neutral-hover}",
         "$description": "An Avatar's fill in a hovered or selected item: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-hover}",
+        "$value": "{color.bg-hover}",
         "$description": "A link or button item on hover, and a selected item.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-pressed}",
+        "$value": "{color.bg-pressed}",
         "$description": "A link or button item while it's pressed (not while its trailing action is), one step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "indicator-selected": {
         "$type": "color",
-        "$value": "{color.surface-highlight-indicator}",
+        "$value": "{color.fg}",
         "$description": "The bar at the start of a selected item. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item.",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.text-disabled}",
+        "$value": "{color.fg-muted}",
         "$description": "Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast).",
         "$extensions": {
           "com.serupa": {

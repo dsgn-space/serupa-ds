@@ -25,13 +25,13 @@
 .srp-slider__input { flex: none; inline-size: var(--slider-input-width, var(--spacing-20)); cursor: auto; touch-action: auto; -webkit-user-select: auto; user-select: auto; }
 .srp-slider--size-sm { --srp-slider-track: var(--slider-track-height-sm, var(--spacing-1)); --srp-slider-thumb: var(--slider-thumb-size-sm, var(--spacing-4)); }
 .srp-slider--size-lg { --srp-slider-track: var(--slider-track-height-lg, var(--spacing-2)); --srp-slider-thumb: var(--slider-thumb-size-lg, var(--spacing-6)); }
-.srp-slider__track { position: relative; flex: auto; block-size: var(--srp-slider-track); border-radius: var(--slider-radius, var(--radius-pill)); background: var(--slider-track, var(--track)); }   /* Meter's and Progress's track: the fill and the thumb carry the 3:1 */
-.srp-slider__fill { position: absolute; inset-block: var(--spacing-0); border-radius: inherit; background: var(--slider-fill, var(--surface-brand)); }
+.srp-slider__track { position: relative; flex: auto; block-size: var(--srp-slider-track); border-radius: var(--slider-radius, var(--radius-pill)); background: var(--slider-track, var(--bg-track)); }   /* Meter's and Progress's track: the fill and the thumb carry the 3:1 */
+.srp-slider__fill { position: absolute; inset-block: var(--spacing-0); border-radius: inherit; background: var(--slider-fill, var(--bg-brand)); }
 .srp-slider__thumb {
   position: absolute; inset-block-start: var(--srp-slider-thumb-top); box-sizing: border-box; inline-size: var(--srp-slider-thumb); block-size: var(--srp-slider-thumb);
   margin-inline-start: calc(var(--spacing-0) - var(--srp-slider-half));
-  border: var(--slider-thumb-border-width, var(--border-width-2)) solid var(--slider-thumb-border, var(--surface-brand));
-  border-radius: var(--slider-radius, var(--radius-pill)); background: var(--slider-thumb-bg, var(--field));
+  border: var(--slider-thumb-border-width, var(--border-width-2)) solid var(--slider-thumb-border, var(--border-brand));
+  border-radius: var(--slider-radius, var(--radius-pill)); background: var(--slider-thumb-bg, var(--bg-control));
   box-shadow: var(--slider-thumb-shadow, var(--elevation-part));
   cursor: var(--cursor-grab); transition: scale var(--motion-change-sm) var(--ease-settle);
 }
@@ -54,14 +54,14 @@
 }
 /* Each mark is a zero-wide point on the track; its tick and label center on it in either direction. */
 .srp-slider__mark { position: absolute; inset-block: var(--spacing-0); inline-size: var(--spacing-0); display: flex; justify-content: center; }
-.srp-slider__tick { flex: none; inline-size: var(--border-width-2); background: var(--slider-mark, var(--field)); }
+.srp-slider__tick { flex: none; inline-size: var(--border-width-2); background: var(--slider-mark, var(--bg-control)); }
 /* Past the fill, on the light track, a cut in the field's color would barely show: the tick is a line in border-strong there. */
 .srp-slider__tick--off { background: var(--slider-mark-off, var(--border-strong)); }
 .srp-slider__mark-label {
   --srp-slider-under: calc(var(--sizing-full) + var(--srp-slider-half) - var(--srp-slider-track) / 2 + var(--spacing-1));
   position: absolute; inset-block-start: var(--srp-slider-under);
   inset-inline: var(--spacing-0); display: flex; justify-content: center; white-space: nowrap; column-gap: var(--slider-mark-label-gap, var(--spacing-2));
-  color: var(--slider-mark-label, var(--text-muted)); font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--text-xs--line-height);
+  color: var(--slider-mark-label, var(--fg-muted)); font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--text-xs--line-height);
 }
 /* Near an end, a label or the value chip moves inward by --srp-slider-nudge, so it stays inside the slider (GM2). */
 .srp-slider__mark-label > span, .srp-slider__value > span { flex: none; translate: var(--srp-slider-nudge, none); }
@@ -75,7 +75,7 @@
 }
 .srp-slider__value > span {
   flex: none; white-space: nowrap; padding: var(--spacing-0\.5) var(--spacing-1\.5); border-radius: var(--radius-control);
-  background: var(--slider-value-bg, var(--surface-inverse)); color: var(--slider-value-text, var(--text-inverse));
+  background: var(--slider-value-bg, var(--bg-inverse)); color: var(--slider-value-text, var(--fg-inverse));
   font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium);
   /* Digits of one width, so the bubble keeps its width while a drag changes the number (GR162). */
   font-variant-numeric: tabular-nums;
@@ -88,10 +88,10 @@
    track and the chip to its left. */
 .srp-slider--vertical { touch-action: pan-x; writing-mode: vertical-lr; direction: ltr; flex-direction: row-reverse; inline-size: var(--slider-length, var(--spacing-48)); }
 .srp-slider--vertical .srp-slider__mark-label > span, .srp-slider--vertical .srp-slider__value > span, .srp-slider--vertical .srp-slider__input { writing-mode: horizontal-tb; }
-.srp-slider:where([data-invalid]) .srp-slider__fill { background: var(--slider-invalid, var(--surface-danger)); }
-.srp-slider:where([data-invalid]) .srp-slider__thumb { border-color: var(--slider-invalid, var(--surface-danger)); }
+.srp-slider:where([data-invalid]) .srp-slider__fill { background: var(--slider-invalid, var(--bg-danger)); }
+.srp-slider:where([data-invalid]) .srp-slider__thumb { border-color: var(--slider-invalid, var(--bg-danger)); }
 .srp-slider:where([data-readonly]), .srp-slider:where([data-readonly]) .srp-slider__thumb { cursor: default; }
-.srp-slider:where([data-disabled]) { --slider-fill: var(--slider-text-disabled, var(--text-disabled)); --slider-thumb-border: var(--slider-text-disabled, var(--text-disabled)); --slider-track: var(--slider-fill-disabled, var(--surface-disabled)); --slider-thumb-shadow: var(--shadow-none); cursor: var(--cursor-disabled); }
+.srp-slider:where([data-disabled]) { --slider-fill: var(--slider-text-disabled, var(--fg-muted)); --slider-thumb-border: var(--slider-text-disabled, var(--fg-muted)); --slider-track: var(--slider-fill-disabled, var(--bg-disabled)); --slider-thumb-shadow: var(--shadow-none); cursor: var(--cursor-disabled); }
 .srp-slider:where([data-disabled]) .srp-slider__thumb { cursor: var(--cursor-disabled); }
 @media (prefers-reduced-motion: reduce) { .srp-slider__thumb, .srp-slider__value { transition: none; } }
 @media (forced-colors: active) {

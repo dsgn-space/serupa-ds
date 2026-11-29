@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.surface-raised}",
+        "$value": "{color.bg-raised}",
         "$description": "The shown link's background.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.fg-brand}",
         "$description": "The link's text (4.5:1 on its background).",
         "$extensions": {
           "com.serupa": {

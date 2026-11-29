@@ -99,10 +99,10 @@ Each is an optional override: set it on the page, a container or one breadcrumb.
 <!-- token-table:start (made from breadcrumb.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--breadcrumb-text` | `text-muted` | A link to a parent page (4.5:1 on surface). |
-| `--breadcrumb-text-hover` | `text` | A link on hover. |
-| `--breadcrumb-text-current` | `text` | The current page. |
-| `--breadcrumb-separator` | `text-muted` | The chevron or slash between items. |
+| `--breadcrumb-text` | `fg-muted` | A link to a parent page (4.5:1 on surface). |
+| `--breadcrumb-text-hover` | `fg` | A link on hover. |
+| `--breadcrumb-text-current` | `fg` | The current page. |
+| `--breadcrumb-separator` | `fg-muted` | The chevron or slash between items. |
 | `--breadcrumb-focus-ring` | `focus-ring` | The keyboard focus ring. |
 | `--breadcrumb-font-size` | `text-sm` | The text (14px). |
 | `--breadcrumb-weight-current` | `font-medium` | The current page's weight (500). |

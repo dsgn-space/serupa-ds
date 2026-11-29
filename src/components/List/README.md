@@ -164,7 +164,7 @@ It draws the rows in view and 4 more on each side (`overscan`); an empty `<li>` 
 | `as` | a component | the `configure({ link })` link, else `'a'` | Your router's link component; its props (such as `to`) go in `linkProps`. Set it once for the app with `configure({ link })`; `as` wins for one link. |
 | `linkProps` | object | none | Extra props for the link or button |
 | `selected` | boolean | `false` | Shaded (with a bar at its start when more contrast is asked for); `aria-current="true"` on a link (an `aria-current` in `linkProps`, such as `"page"` for the current page of a nav list, wins), `aria-pressed` on a button |
-| `disabled` | boolean | `false` | Draws a link or button row in `text-disabled` and stops it; with `selectionMode`, it can't be picked |
+| `disabled` | boolean | `false` | Draws a link or button row in `fg-muted` and stops it; with `selectionMode`, it can't be picked |
 | `value` | string | | With `selectionMode`: what `onSelectedChange` reports for this row |
 
 `className`, `ref` and everything else go to the `<li>`.
@@ -215,16 +215,16 @@ Each is an optional override: set it on the page, a container or one list. The l
 | Token | Default | Use |
 | --- | --- | --- |
 | `--list-border` | `border` | Lines between items, and the frame of variant="card". |
-| `--list-bg` | `surface` | The background of variant="card". |
-| `--list-title-color` | `text` | An item's title. |
-| `--list-description-color` | `text-muted` | An item's description (4.5:1 on bg and bg-hover). |
-| `--list-text-muted-shaded` | `text-secondary` | Gray text (descriptions, trailing text, a leading icon) in a hovered or selected item, where `text-muted` would fall under 4.5:1 on the shaded fill. |
-| `--list-avatar-bg-shaded` | `surface-secondary-hover` | An Avatar's fill in a hovered or selected item: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade. |
-| `--list-bg-hover` | `surface-hover` | A link or button item on hover, and a selected item. |
-| `--list-bg-pressed` | `surface-pressed` | A link or button item while it's pressed (not while its trailing action is), one step past hover. |
-| `--list-indicator-selected` | `surface-highlight-indicator` | The bar at the start of a selected item. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
+| `--list-bg` | `bg` | The background of variant="card". |
+| `--list-title-color` | `fg` | An item's title. |
+| `--list-description-color` | `fg-muted` | An item's description (4.5:1 on bg and bg-hover). |
+| `--list-text-muted-shaded` | `fg-secondary` | Gray text (descriptions, trailing text, a leading icon) in a hovered or selected item, where `fg-muted` would fall under 4.5:1 on the shaded fill. |
+| `--list-avatar-bg-shaded` | `bg-neutral-hover` | An Avatar's fill in a hovered or selected item: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade. |
+| `--list-bg-hover` | `bg-hover` | A link or button item on hover, and a selected item. |
+| `--list-bg-pressed` | `bg-pressed` | A link or button item while it's pressed (not while its trailing action is), one step past hover. |
+| `--list-indicator-selected` | `fg` | The bar at the start of a selected item. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--list-focus-ring` | `focus-ring` | The keyboard focus ring. |
-| `--list-text-disabled` | `text-disabled` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--list-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 
 **Type**
 

@@ -165,7 +165,7 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
   const section = 'flex flex-col gap-4';
   const h2 = 'm-0 text-lg font-semibold';
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -180,7 +180,7 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
               : loading ? <Card><Skeleton shape="text" lines={5} label="Loading order" /></Card> : <>
                 <section aria-labelledby="stage" className={section}>
                   <h2 id="stage" className="m-0 text-2xl font-semibold">{words.title}</h2>
-                  <p className="m-0 text-text-muted">{words.detail}</p>
+                  <p className="m-0 text-fg-muted">{words.detail}</p>
                   {order.delay && !order.cancelled ? <Alert tone="warning" title="It’s running late">{order.delay}</Alert> : null}
                   {order.cancelled ? null : <Stepper aria-label="Order progress" steps={STEPS} current={order.stage === 'delivered' ? STEPS.length : STAGES.indexOf(order.stage)} />}
                   <div className="flex flex-wrap items-center gap-3">
@@ -189,7 +189,7 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
                     {onCancel && canCancel(order) ? <Button variant="outline" destructive onClick={() => ask(true)} data-print="hide">Cancel order</Button> : null}
                   </div>
                   {!order.cancelled && !canCancel(order) && order.stage === 'shipped'
-                    ? <p className="m-0 text-sm text-text-muted">It has shipped, so it can’t be canceled. You can send it back once it arrives.</p> : null}
+                    ? <p className="m-0 text-sm text-fg-muted">It has shipped, so it can’t be canceled. You can send it back once it arrives.</p> : null}
                 </section>
 
                 <section aria-labelledby="happened" className={section}>

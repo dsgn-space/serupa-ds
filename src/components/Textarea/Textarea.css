@@ -9,14 +9,14 @@
 .srp-textarea {
   --srp-ta-px: var(--textarea-padding-x-md, var(--spacing-3));
   --srp-ta-py: var(--textarea-padding-y-md, var(--spacing-1\.5));
-  --srp-ta-bd: var(--textarea-border, var(--field-border));
+  --srp-ta-bd: var(--textarea-border, var(--border-control));
   /* The space above and below the text counts the border, so one row is as tall as an Input or a Button of the same
      size (24, 32, 44px): padding-y less the border width. */
   --srp-ta-pad: calc(var(--srp-ta-py) - var(--textarea-border-width, var(--border-width-1)));
   --srp-ta-ring: var(--textarea-focus-ring, var(--focus-ring));
   display: inline-flex; flex-direction: column;
   box-sizing: border-box; width: var(--sizing-full);
-  background: var(--textarea-bg, var(--field)); color: var(--textarea-text, var(--text));
+  background: var(--textarea-bg, var(--bg-control)); color: var(--textarea-text, var(--fg));
   border: var(--textarea-border-width, var(--border-width-1)) solid var(--srp-ta-bd);
   border-radius: var(--textarea-radius, var(--radius-control));
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height);
@@ -31,9 +31,9 @@
   color: inherit; font: inherit; letter-spacing: inherit; resize: vertical;
   position: relative;   /* its text paints over a positioned layer placed before it, such as MentionInput's mention tints */
 }
-.srp-textarea__field::placeholder { color: var(--textarea-placeholder, var(--field-placeholder)); opacity: var(--opacity-100); }
+.srp-textarea__field::placeholder { color: var(--textarea-placeholder, var(--fg-muted)); opacity: var(--opacity-100); }
 /* Filled in by the browser (an address): the box keeps its look, as Input's does (GR411). */
-.srp-textarea__field:autofill { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: var(--textarea-text, var(--text)); }
+.srp-textarea__field:autofill { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: var(--textarea-text, var(--fg)); }
 /* And it says so in more than the browser's colour (WCAG 1.4.1): the border doubles inward, so nothing moves, until
    people edit the text or focus the field, whose ring is the mark then. */
 .srp-textarea:has(.srp-textarea__field:autofill):not(:focus-within) { box-shadow: inset 0 0 0 var(--textarea-border-width, var(--border-width-1)) var(--srp-ta-bd); }
@@ -67,12 +67,12 @@
 }
 .srp-textarea__count {
   align-self: end;
-  color: var(--textarea-count, var(--text-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height);
+  color: var(--textarea-count, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height);
   font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; -webkit-user-select: none; user-select: none;
 }
 /* In a Field, the count sits at the end of the hint's or error's row: the wrap is the Field's [data-field-row] and
    the count its [data-field-end] (Field.css). */
-.srp-textarea__count--full { color: var(--textarea-count-full, var(--text)); }
+.srp-textarea__count--full { color: var(--textarea-count-full, var(--fg)); }
 /* actions: a row under the text, inside the box, with the buttons at the end; the count, when shown, starts it. */
 .srp-textarea__actions {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--textarea-actions-gap, var(--spacing-1));
@@ -81,18 +81,18 @@
   cursor: default;
 }
 .srp-textarea__actions .srp-textarea__count { align-self: center; margin-inline-end: auto; padding: var(--spacing-0); padding-inline-start: calc(var(--srp-ta-px) - var(--textarea-actions-padding, var(--spacing-1\.5))); }   /* its text lines up with the field's */
-@media (hover: hover) { .srp-textarea:hover:not([data-disabled], :has(.srp-textarea__field:disabled), [data-readonly], :focus-within) { --srp-ta-bd: var(--textarea-border-hover, var(--field-border-hover)); } }
+@media (hover: hover) { .srp-textarea:hover:not([data-disabled], :has(.srp-textarea__field:disabled), [data-readonly], :focus-within) { --srp-ta-bd: var(--textarea-border-hover, var(--border-control-hover)); } }
 /* Focus: like Input, the border and a ring hugging it take the focus color (2px in all), and a transparent outline
    that forced-colors mode draws, since box-shadow rings disappear there. */
 .srp-textarea:focus-within { transition-duration: var(--duration-0); --srp-ta-bd: var(--srp-ta-ring); box-shadow: 0 0 0 var(--textarea-border-width, var(--border-width-1)) var(--srp-ta-ring); outline: var(--focus-ring-width) solid transparent; outline-offset: var(--spacing-0); }
-.srp-textarea:where([data-invalid]) { --srp-ta-bd: var(--textarea-invalid, var(--field-border-invalid)); --srp-ta-ring: var(--textarea-invalid, var(--field-border-invalid)); }
-@media (hover: hover) { .srp-textarea:where([data-invalid]):hover:not([data-disabled], :has(.srp-textarea__field:disabled), [data-readonly], :focus-within) { --srp-ta-bd: var(--textarea-invalid, var(--field-border-invalid)); } }
+.srp-textarea:where([data-invalid]) { --srp-ta-bd: var(--textarea-invalid, var(--border-danger)); --srp-ta-ring: var(--textarea-invalid, var(--border-danger)); }
+@media (hover: hover) { .srp-textarea:where([data-invalid]):hover:not([data-disabled], :has(.srp-textarea__field:disabled), [data-readonly], :focus-within) { --srp-ta-bd: var(--textarea-invalid, var(--border-danger)); } }
 /* A native constraint that fails after people edit it or try to send the form: as Input (:user-invalid). */
-.srp-textarea:has(.srp-textarea__field:user-invalid) { --srp-ta-bd: var(--textarea-invalid, var(--field-border-invalid)); --srp-ta-ring: var(--textarea-invalid, var(--field-border-invalid)); }
-@media (hover: hover) { .srp-textarea:has(.srp-textarea__field:user-invalid):hover:not(:focus-within) { --srp-ta-bd: var(--textarea-invalid, var(--field-border-invalid)); } }
-.srp-textarea:where([data-readonly]) { background: var(--textarea-bg-readonly, var(--field-readonly)); --field-placeholder: var(--textarea-placeholder-readonly, var(--text-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
+.srp-textarea:has(.srp-textarea__field:user-invalid) { --srp-ta-bd: var(--textarea-invalid, var(--border-danger)); --srp-ta-ring: var(--textarea-invalid, var(--border-danger)); }
+@media (hover: hover) { .srp-textarea:has(.srp-textarea__field:user-invalid):hover:not(:focus-within) { --srp-ta-bd: var(--textarea-invalid, var(--border-danger)); } }
+.srp-textarea:where([data-readonly]) { background: var(--textarea-bg-readonly, var(--bg-control-disabled)); --fg-muted: var(--textarea-placeholder-readonly, var(--fg-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
 /* Disabled by the prop, or by a <fieldset disabled> around it (the native field follows that on its own). */
-.srp-textarea:where([data-disabled]), .srp-textarea:where(:has(.srp-textarea__field:disabled)) { --srp-ta-bd: var(--textarea-border-disabled, var(--border-disabled)); background: var(--textarea-bg-readonly, var(--field-readonly)); color: var(--textarea-text-disabled, var(--text-disabled)); cursor: var(--cursor-disabled); }
+.srp-textarea:where([data-disabled]), .srp-textarea:where(:has(.srp-textarea__field:disabled)) { --srp-ta-bd: var(--textarea-border-disabled, var(--border-control)); background: var(--textarea-bg-readonly, var(--bg-control-disabled)); color: var(--textarea-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 .srp-textarea:where([data-disabled]) .srp-textarea__field, .srp-textarea__field:where(:disabled) { cursor: var(--cursor-disabled); }
 /* iOS Safari zooms the page into a focused field whose text is under 16px, and stays zoomed. There the field's
    own text is 16px; the box keeps its height. (maximum-scale=1 would stop the zoom but also pinch zoom: WCAG 1.4.4.) */

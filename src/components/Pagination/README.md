@@ -115,15 +115,15 @@ Each is an optional override: set it on the page, a container or one pagination.
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--pagination-text` | `text` | A page number and the arrows. |
-| `--pagination-bg-hover` | `surface-secondary` | A page or arrow on hover. |
-| `--pagination-bg-pressed` | `surface-secondary-hover` | A page or arrow while it's pressed, one step past hover. |
-| `--pagination-bg-current` | `surface-brand` | The current page's background. |
-| `--pagination-text-current` | `text-on-brand` | The current page's number (4.5:1 on current-bg). |
-| `--pagination-ellipsis` | `text-muted` | The … between page ranges (4.5:1 on surface). |
+| `--pagination-text` | `fg` | A page number and the arrows. |
+| `--pagination-bg-hover` | `bg-neutral` | A page or arrow on hover. |
+| `--pagination-bg-pressed` | `bg-neutral-hover` | A page or arrow while it's pressed, one step past hover. |
+| `--pagination-bg-current` | `bg-brand` | The current page's background. |
+| `--pagination-text-current` | `fg-on-brand` | The current page's number (4.5:1 on current-bg). |
+| `--pagination-ellipsis` | `fg-muted` | The … between page ranges (4.5:1 on surface). |
 | `--pagination-focus-ring` | `focus-ring` | The keyboard focus ring. |
-| `--pagination-summary` | `text-muted` | The summary with total and pageSize, "21–30 of 245" (4.5:1 on surface). |
-| `--pagination-text-disabled` | `text-disabled` | Previous or next when there's no page that way (3:1 or more on the page). |
+| `--pagination-summary` | `fg-muted` | The summary with total and pageSize, "21–30 of 245" (4.5:1 on surface). |
+| `--pagination-text-disabled` | `fg-muted` | Previous or next when there's no page that way (3:1 or more on the page). |
 | `--pagination-edge-current` | `border-brand` | The current page's 1px edge inside its fill (Yellow Light; transparent where the fill is 3:1 on the page) |
 
 **Type**

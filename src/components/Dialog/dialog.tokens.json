@@ -4,7 +4,7 @@
     "color": {
       "row-bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-raised-hover}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "A List or InlineEdit row in the dialog, hovered or selected: a step up from its surface in dark",
         "$extensions": {
           "com.serupa": {
@@ -12,29 +12,9 @@
           }
         }
       },
-      "field-bg": {
-        "$type": "color",
-        "$value": "{color.field-raised}",
-        "$description": "The fill of a form field in the dialog: a step up from its surface in dark, so the field stands out from it",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--dialog-field-bg"
-          }
-        }
-      },
-      "field-placeholder": {
-        "$type": "color",
-        "$value": "{color.field-raised-placeholder}",
-        "$description": "Placeholder and other gray text in a form field in the dialog: `field-raised-placeholder`, lighter in dark so it keeps 4.5:1 on the raised field.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--dialog-field-placeholder"
-          }
-        }
-      },
       "bg": {
         "$type": "color",
-        "$value": "{color.surface-raised}",
+        "$value": "{color.bg-raised}",
         "$description": "The panel's background.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +24,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The panel's text: the body and the footer.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +44,7 @@
       },
       "title-color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The title.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +54,7 @@
       },
       "description-color": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The description under the title (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {

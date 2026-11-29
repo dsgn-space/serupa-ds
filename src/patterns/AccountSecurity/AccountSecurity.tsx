@@ -248,7 +248,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
 
   const part = 'grid grid-cols-1 gap-4 border-b border-border py-6 md:grid-cols-3 md:gap-8';
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -260,7 +260,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
           {deleted ? (
             <div className="flex flex-col gap-3">
               <Heading level={1} ref={goneHeading} tabIndex={-1} className="outline-none">Your account is deleted</Heading>
-              <p className="m-0 text-text-muted">Your projects, files and settings are gone, and you’re signed out everywhere.</p>
+              <p className="m-0 text-fg-muted">Your projects, files and settings are gone, and you’re signed out everywhere.</p>
               <Link href="#home">Go to the home page</Link>
             </div>
           ) : <>
@@ -285,7 +285,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
           <section aria-labelledby="two-step" className={part}>
             <div className="flex flex-col gap-1">
               <Heading level={2} size="lg" id="two-step">Two-step verification</Heading>
-              <p className="m-0 text-sm text-text-muted">A code from an app on your phone, as well as your password, when you sign in on a new device.</p>
+              <p className="m-0 text-sm text-fg-muted">A code from an app on your phone, as well as your password, when you sign in on a new device.</p>
             </div>
             <div className="flex flex-col items-start gap-3 md:col-span-2">
               <p className="m-0">{on ? <><Badge tone="success">On</Badge> With an authenticator app.</> : <><Badge>Off</Badge> Only your password protects this account.</>}</p>
@@ -297,7 +297,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
           <section aria-labelledby="devices" className={part}>
             <div className="flex flex-col gap-1">
               <Heading level={2} size="lg" id="devices" ref={devicesHeading} tabIndex={-1} className="outline-none">Where you’re signed in</Heading>
-              <p className="m-0 text-sm text-text-muted">If you don’t know a device, sign it out and change your password.</p>
+              <p className="m-0 text-sm text-fg-muted">If you don’t know a device, sign it out and change your password.</p>
             </div>
             <div className="flex min-w-0 flex-col gap-3 md:col-span-2">
               {loadFailed ? <EmptyLoadFailed title="Couldn’t load where you’re signed in" onRetry={() => onRetry?.()} headingLevel={3} /> : loading ? (
@@ -311,7 +311,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
                   <li key={d.id} className="flex flex-wrap items-center gap-3 py-3">
                     <div className="flex min-w-0 flex-1 flex-col">
                       <span className="font-medium">{d.name}{d.current ? <Badge tone="primary" className="ms-2">This device</Badge> : null}</span>
-                      <span className="text-sm text-text-muted">{d.place}, {d.current ? 'active now' : <>last active <RelativeTime date={d.lastActive} /></>}</span>
+                      <span className="text-sm text-fg-muted">{d.place}, {d.current ? 'active now' : <>last active <RelativeTime date={d.lastActive} /></>}</span>
                     </div>
                     {d.current ? null : <Button id={`sign-out-${d.id}`} size="sm" variant="outline" aria-label={`Sign out of ${d.name}`} onClick={() => signOut(d)}>Sign out</Button>}
                   </li>
@@ -325,7 +325,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
           <section aria-labelledby="delete-account" className={part}>
             <div className="flex flex-col gap-1">
               <Heading level={2} size="lg" id="delete-account">Delete your account</Heading>
-              <p className="m-0 text-sm text-text-muted">{scheduled ? 'You can still keep it.' : deleteAfter == null ? 'This can’t be undone.'
+              <p className="m-0 text-sm text-fg-muted">{scheduled ? 'You can still keep it.' : deleteAfter == null ? 'This can’t be undone.'
                 : `You have ${deleteAfter} ${deleteAfter === 1 ? 'day' : 'days'} to change your mind.`}</p>
             </div>
             <div className="flex flex-col items-start gap-3 md:col-span-2">

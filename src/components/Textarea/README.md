@@ -1,6 +1,6 @@
 # Textarea
 
-A multi-line text field, Input's sibling: a native `<textarea>` in a box. Three sizes with Input's text sizes and side padding, a height set in `rows`, a resize handle, and optional auto-resize, a character count and a row of actions under the text. Focus, invalid, read-only and disabled states look like Input's, and field colors come from the same alias tokens (`field`, `field-border`, `placeholder`), so text keeps 4.5:1 and the border 3:1 in every theme.
+A multi-line text field, Input's sibling: a native `<textarea>` in a box. Three sizes with Input's text sizes and side padding, a height set in `rows`, a resize handle, and optional auto-resize, a character count and a row of actions under the text. Focus, invalid, read-only and disabled states look like Input's, and field colors come from the same alias tokens (`field`, `border-control`, `placeholder`), so text keeps 4.5:1 and the border 3:1 in every theme.
 
 **Also called:** text box, multiline text field.
 
@@ -55,12 +55,12 @@ Drawn from the `Actions` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `field-border`, the browser's own resize handle at the bottom corner |
-| Hover | `field-border-hover` |
+| Rest | `field` background, 1px `border-control`, the browser's own resize handle at the bottom corner |
+| Hover | `border-control-hover` |
 | Focus | The border and a 1px ring hugging it in `focus-ring` (2px in all), like Input; a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
-| Read-only | `field-readonly` background, no hover change, no resize handle; still focusable and selectable |
-| Disabled | `field-readonly` background, `border-disabled` edge and `text-disabled` at full opacity, `not-allowed` cursor, no resize handle |
+| Read-only | `bg-control-disabled` background, no hover change, no resize handle; still focusable and selectable |
+| Disabled | `bg-control-disabled` background, `border-control` edge and `fg-muted` at full opacity, `not-allowed` cursor, no resize handle |
 | Printed | Grows to all of its text, `rows` lines at least, so nothing is cut off at the visible lines (where the browser has `field-sizing: content`) |
 
 ### Do and don't
@@ -78,7 +78,7 @@ Drawn from the `Actions` story.
 - The count is linked with `aria-describedby` (after any ids you pass), so screen readers read it when the field gets focus. It isn't announced on every keystroke, which would drown out the typing: with `maxLength` it's read out once when a few characters are left (10, or a fifth of a short limit) and once when the limit is reached, in the `charactersLeft` label's words. A form reset puts it back to the default text's count.
 - `maxLength` stops typing at the limit, counted in characters as people see them, the same way as the count: an emoji such as 👨‍👩‍👧 or 🇮🇩 is one, where the browser's own `maxlength` would count it as up to 8. Textarea applies the limit itself, so once the page is hydrated the `<textarea>` has no `maxlength` attribute. Server-rendered HTML keeps it, so the cap holds before the script runs. Text pasted past the limit is cut at the end of the paste (what comes after it stays), and an input method's text is cut once it's confirmed. Say the limit in the label or hint too ("Bio, up to 280 characters"), since the count only shows it visually.
 - A press anywhere on the box, such as on the actions row, focuses the field with the caret at the end, as Input's box does.
-- Text, the placeholder and the count keep 4.5:1 on `field`, and the focus ring and invalid border 3:1, in every theme (`Textarea.test.tsx`). The resting border is soft on purpose (`field-border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
+- Text, the placeholder and the count keep 4.5:1 on `field`, and the focus ring and invalid border 3:1, in every theme (`Textarea.test.tsx`). The resting border is soft on purpose (`border-control`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
 - A native constraint the value fails (`required`, `minLength`) is reported by the browser in its own language. Inside a `SerupaProvider` whose labels set `invalidValue` (`idLabels` does), the message is in the provider's words instead ("Isi kolom ini."). It's set when the browser checks the field and cleared on the next keystroke or value change. A message you set yourself with `setCustomValidity` stays. In English the browser's own message is kept.
 
 ### Keyboard
@@ -100,7 +100,7 @@ Drawn from the `Actions` story.
 | `resize` | `'vertical'` \| `'none'` | `'vertical'` | A handle to drag the height, or a fixed height |
 | `invalid` | boolean | `false` | A danger border and focus ring, and `aria-invalid` |
 | `actions` | ReactNode | | A row under the text, inside the box: buttons such as Attach or Send, at the end. With `showCount`, the count starts the row. A disabled Textarea disables them too |
-| `showCount` | boolean | `false` | A character count under the box, at its end (in a Field, on the row of the hint or error), in characters as people see them (an emoji is one): "32 / 280" with `maxLength`, "32" without. It turns from `text-muted` to `text` once `maxLength` is reached. The numbers are in the locale's digits, as Calendar's days are: "٣٢ / ٢٨٠" in Egyptian Arabic |
+| `showCount` | boolean | `false` | A character count under the box, at its end (in a Field, on the row of the hint or error), in characters as people see them (an emoji is one): "32 / 280" with `maxLength`, "32" without. It turns from `fg-muted` to `text` once `maxLength` is reached. The numbers are in the locale's digits, as Calendar's days are: "٣٢ / ٢٨٠" in Egyptian Arabic |
 
 Everything else (`value`, `defaultValue`, `onChange`, `placeholder`, `disabled`, `readOnly`, `required`, `name`, `id`, `aria-*`) and `ref` go to the `<textarea>`. `className` and `style` go to the box, so `className="w-96"` sets its width (full width by default). The box has `data-component="textarea"` and `data-size`. Inside a `<fieldset disabled>` the box takes the disabled look too, as the native field is disabled with it.
 
@@ -113,19 +113,19 @@ Each is an optional override: set it on the page, a container or one textarea. T
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--textarea-bg` | `field` | Background |
-| `--textarea-bg-readonly` | `field-readonly` | Background when read-only or disabled |
-| `--textarea-text` | `text` | The typed text |
-| `--textarea-border` | `field-border` | Border |
-| `--textarea-border-hover` | `field-border-hover` | Border on hover |
-| `--textarea-placeholder` | `field-placeholder` | Placeholder text |
-| `--textarea-placeholder-readonly` | `text-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `text-secondary`, since `field-placeholder` is 4.4:1 on the read-only fill. |
+| `--textarea-bg` | `bg-control` | Background |
+| `--textarea-bg-readonly` | `bg-control-disabled` | Background when read-only or disabled |
+| `--textarea-text` | `fg` | The typed text |
+| `--textarea-border` | `border-control` | Border |
+| `--textarea-border-hover` | `border-control-hover` | Border on hover |
+| `--textarea-placeholder` | `fg-muted` | Placeholder text |
+| `--textarea-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
 | `--textarea-focus-ring` | `focus-ring` | Border and ring while focused |
-| `--textarea-invalid` | `field-border-invalid` | Border and ring when invalid |
-| `--textarea-count` | `text-muted` | The character count under the box, as a Field hint. |
-| `--textarea-count-full` | `text` | The character count once it reaches `maxLength` |
-| `--textarea-border-disabled` | `border-disabled` | Disabled: the edge. |
-| `--textarea-text-disabled` | `text-disabled` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--textarea-invalid` | `border-danger` | Border and ring when invalid |
+| `--textarea-count` | `fg-muted` | The character count under the box, as a Field hint. |
+| `--textarea-count-full` | `fg` | The character count once it reaches `maxLength` |
+| `--textarea-border-disabled` | `border-control` | Disabled: the edge. |
+| `--textarea-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 
 **Spacing**
 

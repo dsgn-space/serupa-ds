@@ -3798,33 +3798,13 @@
         }
       }
     },
-    "overlay": {
+    "border-picture": {
       "$type": "color",
-      "$value": "{color.backdrop}",
-      "$description": "Deprecated: the old name of `backdrop`.",
+      "$value": "{color.picture-edge}",
+      "$description": "Deprecated: the old name of `picture-edge`.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--overlay"
-        }
-      }
-    },
-    "primary-edge": {
-      "$type": "color",
-      "$value": "{color.border-brand}",
-      "$description": "Deprecated: the old name of `border-brand`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--primary-edge"
-        }
-      }
-    },
-    "picture-edge": {
-      "$type": "color",
-      "$value": "{color.border-picture}",
-      "$description": "Deprecated: the old name of `border-picture`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--picture-edge"
+          "cssVar": "--border-picture"
         }
       }
     }
@@ -5598,7 +5578,7 @@
     "highlight-indicator-width": {
       "$type": "dimension",
       "$value": "{borders.border-width-0}",
-      "$description": "The width of the bar that `highlight-indicator` colors on a current or selected item: Sidebar's current page, Navbar's current link, and the selected row of List, TreeView and Table. 0 by default, so no bar is drawn and the fill alone marks the item, whatever fill it has (hovered, pressed or a component's own). 2px with more contrast (`data-contrast=\"more\"` or the system setting), where the bar is `text`-dark.",
+      "$description": "The width of the bar at the start of a current, selected or highlighted item, colored by the component's indicator token (`fg` by default): Sidebar's current page, Navbar's current link, the selected row of List, TreeView and Table, and the highlighted option of Menu, Select, Combobox and the other lists. 0 by default, so no bar is drawn and the fill alone marks the item, whatever fill it has (hovered, pressed or a component's own). 2px with more contrast (`data-contrast=\"more\"` or the system setting), where the bar is `fg`-dark.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--highlight-indicator-width"

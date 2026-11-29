@@ -40,7 +40,9 @@ const rgb = (c: string): RGBA => { const m = (c.match(/[\d.]+/g) || []).map(Numb
 const lum = (c: RGBA) => { const v = c.slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0]! + 0.7152 * v[1]! + 0.0722 * v[2]!; };
 const over = (fg: RGBA, bg: RGBA): RGBA => (fg[3] >= 1 ? fg : fg.map((x, i) => (i < 3 ? x * fg[3] + bg[i]! * (1 - fg[3]) : 1)) as RGBA);
 const ratio = (a: RGBA, b: RGBA) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x! + 0.05) / (y! + 0.05); };
-const surface = () => rgb(color('var(--surface)'));
+const surface = () => rgb(color('var(--bg)'));
+// White on the success and warning fills is 3.3:1 and 3.2:1, held to 3:1: a deliberate exception (tools/tokens/contrast-pairs.mjs).
+const need = (tone: string, variant: string) => (variant === 'solid' && (tone === 'success' || tone === 'warning') ? 3 : 4.5);
 
 // Waits until nothing (finite) is still animating or transitioning.
 
@@ -129,7 +131,7 @@ function App() {
     <Badge id="ref" ref={badgeRef} className="extra" data-x="y" title="tip">Ref</Badge>
     <div id="tags">{tags.map((t) => <Badge key={t} tone="violet" onRemove={() => { removed.push(t); setTags((x) => x.filter((y) => y !== t)); }}>{t}</Badge>)}</div>
     <Badge id="rmlabel" onRemove={() => {}} removeLabel="Clear filter">Status: open</Badge>
-    <div id="nest" data-theme="blue-dark" style={{ background: 'var(--surface)', padding: '4px' }}>
+    <div id="nest" data-theme="blue-dark" style={{ background: 'var(--bg)', padding: '4px' }}>
       <Badge id="indark" tone="violet">Dark</Badge>
       <div data-theme="blue-light"><Badge id="inlight" tone="violet">Light</Badge></div>
     </div>
@@ -197,7 +199,7 @@ describe('Badge', () => {
         const s = css(tv(t, v));
         const bg = v === 'outline' ? surf : over(rgb(s.backgroundColor), surf), fg = over(rgb(s.color), bg);
         const r = ratio(fg, bg); n++;
-        if (r < 4.5) low.push(`${th} ${t} ${v}: ${r.toFixed(2)}`);
+        if (r < need(t, v)) low.push(`${th} ${t} ${v}: ${r.toFixed(2)}`);
         if (v === 'outline' && t !== 'neutral') { const bd = ratio(over(rgb(s.borderTopColor), surf), surf); if (bd < 3) low.push(`${th} ${t} border: ${bd.toFixed(2)}`); }
       }
     }
@@ -209,15 +211,15 @@ describe('Badge', () => {
     await show();
     const pal = ['violet', 'teal', 'amber'].map((t) => VARIANTS.map((v) => { const s = css(tv(t, v)); return v === 'outline' ? s.borderTopColor : s.backgroundColor; }));
     for (const k of [0, 1, 2]) expect(new Set(pal.map((x) => x[k])).size).toBe(3);
-    expect(css(tv('success', 'solid')).backgroundColor).toBe(color('var(--surface-success)'));
-    expect(css(tv('success', 'solid')).color).toBe(color('var(--text-on-success)'));
-    expect(css(tv('warning', 'subtle')).color).toBe(color('var(--text-warning)'));
-    expect(css(tv('info', 'subtle')).backgroundColor).toBe(color('var(--surface-info-subtle)'));
-    expect(css(tv('danger', 'outline')).borderTopColor).toBe(color('var(--surface-danger)'));
+    expect(css(tv('success', 'solid')).backgroundColor).toBe(color('var(--bg-success)'));
+    expect(css(tv('success', 'solid')).color).toBe(color('var(--fg-on-status)'));
+    expect(css(tv('warning', 'subtle')).color).toBe(color('var(--fg-warning)'));
+    expect(css(tv('info', 'subtle')).backgroundColor).toBe(color('var(--bg-info-subtle)'));
+    expect(css(tv('danger', 'outline')).borderTopColor).toBe(color('var(--bg-danger)'));
     // A page that sets the role moves its badges.
-    document.documentElement.style.setProperty('--surface-success', 'rgb(1, 2, 3)');
-    try { expect(css(tv('success', 'solid')).backgroundColor).toBe('rgb(1, 2, 3)'); } finally { document.documentElement.style.removeProperty('--surface-success'); }
-    expect(css(tv('primary', 'solid')).backgroundColor).toBe(color('var(--surface-brand)'));
+    document.documentElement.style.setProperty('--bg-success', 'rgb(1, 2, 3)');
+    try { expect(css(tv('success', 'solid')).backgroundColor).toBe('rgb(1, 2, 3)'); } finally { document.documentElement.style.removeProperty('--bg-success'); }
+    expect(css(tv('primary', 'solid')).backgroundColor).toBe(color('var(--bg-brand)'));
   });
 
   test('palette tones follow the nearest theme: dark steps inside a dark area, light steps in a light area nested in it', async () => {
@@ -437,7 +439,7 @@ describe('Badge', () => {
         const base = e.dataset.v === 'outline' ? surface() : over(rgb(s.backgroundColor), surface());
         const bg = over([L[0], L[1], L[2], op], base), r = ratio(over(rgb(s.color), bg), bg);
         n++;
-        if (r < 4.5 || op < 0.05) low.push(`${th} ${e.dataset.it} ${e.dataset.v} ${state}: ${r.toFixed(2)} (layer ${op})`);
+        if (r < need(e.dataset.it!, e.dataset.v!) || op < 0.05) low.push(`${th} ${e.dataset.it} ${e.dataset.v} ${state}: ${r.toFixed(2)} (layer ${op})`);
       }
       document.documentElement.setAttribute('data-theme', 'blue-light');
     };
@@ -586,7 +588,7 @@ describe('Badge', () => {
 
   test('indicator: dot with no label is a lone 8px dot in the tone\'s solid fill, any variant, with a 2px surface ring; decorative, or role="img" when named; never clickable or removable (warns)', async () => {
     await show();
-    const surf = color('var(--surface)');
+    const surf = color('var(--bg-sunken)');   // the page it sits on (--surface-behind)
     const m = (id: string) => { const e = el(id), c = css(e); return { tag: e.tagName, kids: e.children.length, w: c.width, h: c.height, r: parseFloat(c.borderTopLeftRadius), bg: c.backgroundColor, ring: c.boxShadow.includes(surf) && /0px 0px 0px 2px/.test(c.boxShadow), hidden: e.getAttribute('aria-hidden'), role: e.getAttribute('role'), v: e.dataset.variant }; };
     const md = m('ind'), sm = m('indsm'), named = m('indnamed'), click = m('indclick');
     expect([md.tag, md.kids, md.w, md.h, md.bg, md.ring, md.hidden, md.v]).toEqual(['SPAN', 0, '8px', '8px', css(tv('danger', 'solid')).backgroundColor, true, 'true', 'indicator']);

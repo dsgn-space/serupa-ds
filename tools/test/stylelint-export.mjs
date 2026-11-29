@@ -19,7 +19,7 @@ const t = async (name, code, want) => {
 };
 
 R.push({ name: 'the config turns on the five rules it ships, and nothing else', ok: JSON.stringify(Object.keys(config.rules).sort()) === JSON.stringify(['serupa/no-raw-color', 'serupa/no-raw-cursor', 'serupa/no-raw-motion', 'serupa/no-raw-radius', 'serupa/no-raw-spacing']) && config.plugins.length === 5, detail: Object.keys(config.rules).join(', ') });
-await t('CSS written with tokens passes', `.card { color: var(--text); background: var(--surface-raised, #fff); border: var(--border-width-1, 1px) solid var(--border);
+await t('CSS written with tokens passes', `.card { color: var(--fg); background: var(--bg-raised, #fff); border: var(--border-width-1, 1px) solid var(--border);
   padding: var(--spacing-4) calc(var(--spacing-4) * 2); margin: 0 auto; gap: var(--spacing-2); inset: 0; border-radius: var(--rounded-md);
   outline-color: currentcolor; fill: transparent; background-image: url("data:image/svg+xml;utf8,<svg fill='red'/>"); width: 320px;
   --brand-ink: #123456; font-family: "Gray Sans", sans-serif; }

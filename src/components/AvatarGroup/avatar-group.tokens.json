@@ -4,7 +4,7 @@
     "color": {
       "ring": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "The ring around each avatar, which keeps the overlapping edges clear. Unset, it takes the fill behind the group (--surface-behind, which the page and every surface set), else surface.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "more-bg": {
         "$type": "color",
-        "$value": "{color.surface-secondary}",
+        "$value": "{color.bg-neutral}",
         "$description": "The \"+N\" avatar's background.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "more-color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The \"+N\" text (4.5:1 on more-bg).",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "more-bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-secondary-hover}",
+        "$value": "{color.bg-neutral-hover}",
         "$description": "The \"+N\" button's background on hover, with `showMore` or `onMore`.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "more-bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-secondary-pressed}",
+        "$value": "{color.bg-neutral-pressed}",
         "$description": "The \"+N\" button's background while it's held down, one step past hover.",
         "$extensions": {
           "com.serupa": {

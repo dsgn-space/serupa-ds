@@ -193,17 +193,17 @@ Each is an optional override: set it on the page, a container or one menu. The l
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--menu-bg` | `surface-raised` | The menu's background. |
+| `--menu-bg` | `bg-raised` | The menu's background. |
 | `--menu-border` | `border-raised` | The menu's border. |
-| `--menu-item-text` | `text` | An item's label. |
-| `--menu-item-bg-active` | `surface-highlight` | The highlighted item's background (hover and keyboard). |
-| `--menu-item-indicator` | `surface-highlight-indicator` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
-| `--menu-item-bg-pressed` | `surface-pressed` | An item's background while it's pressed, one step past the highlight. A destructive item keeps its danger tint. |
-| `--menu-muted` | `text-muted` | Icons, shortcuts and group labels (4.5:1 on surface; the highlighted item's shortcut turns to item-color). |
-| `--menu-danger` | `text-danger` | A destructive item's label and icon. |
-| `--menu-danger-bg-active` | `surface-danger-subtle` | A highlighted destructive item's background. |
+| `--menu-item-text` | `fg` | An item's label. |
+| `--menu-item-bg-active` | `bg-raised-hover` | The highlighted item's background (hover and keyboard). |
+| `--menu-item-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
+| `--menu-item-bg-pressed` | `bg-pressed` | An item's background while it's pressed, one step past the highlight. A destructive item keeps its danger tint. |
+| `--menu-muted` | `fg-muted` | Icons, shortcuts and group labels (4.5:1 on surface; the highlighted item's shortcut turns to item-color). |
+| `--menu-danger` | `fg-danger` | A destructive item's label and icon. |
+| `--menu-danger-bg-active` | `bg-danger-subtle` | A highlighted destructive item's background. |
 | `--menu-separator` | `border` | The line between groups. |
-| `--menu-text-disabled` | `text-disabled` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--menu-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--menu-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 
 **Shadow**

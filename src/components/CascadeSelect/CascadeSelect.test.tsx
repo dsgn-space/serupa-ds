@@ -294,7 +294,7 @@ describe('CascadeSelect', () => {
     await userEvent.keyboard('{ArrowDown}{ArrowUp} ');
     expect([document.activeElement === button(), button().disabled, button().getAttribute('aria-readonly'), button().getAttribute('aria-expanded'), panel().hidden, opened,
       new FormData(document.getElementById('f') as HTMLFormElement).get('area'), button().textContent]).toEqual([true, false, 'true', 'false', true, [], 'denpasar-selatan', expect.stringContaining('Denpasar Selatan')]);
-    expect([css(button()).backgroundColor, css(button()).cursor]).toEqual([color('var(--field-readonly)'), 'default']);
+    expect([css(button()).backgroundColor, css(button()).cursor]).toEqual([color('var(--bg-control-disabled)'), 'default']);
   });
 
   test('a form gets the last value under name, and a reset brings back defaultValue', async () => {
@@ -332,17 +332,17 @@ describe('CascadeSelect', () => {
 
   test('contrast in every theme: text and placeholder 4.5:1 on the field, chevron 3:1, the soft border 1.3:1; option text, level names and notes 4.5:1 on the panel and on the highlight; the check 3:1', () => {
     expect(lowContrast([
-      ['text', 'var(--text)', 'var(--field)', 4.5],
-      ['placeholder', 'var(--field-placeholder)', 'var(--field)', 4.5],
-      ['chevron', 'var(--text-muted)', 'var(--field)', 3],
-      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--field-border)', 'var(--field)', 1.3],
-      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--field-border)', 'var(--surface)', 1.3],
-      ['option', 'var(--text)', 'var(--surface-raised)', 4.5],
-      ['level', 'var(--text-muted)', 'var(--surface-raised)', 4.5],
-      ['highlighted', 'var(--text)', 'var(--surface-brand-subtle)', 4.5],
-      ['hovered', 'var(--text)', 'var(--surface-sunken)', 4.5],
-      ['check', 'var(--text-brand)', 'var(--surface-raised)', 3],
-      ['focus', 'var(--focus-ring)', 'var(--surface-raised)', 3],
+      ['text', 'var(--fg)', 'var(--bg-control)', 4.5],
+      ['placeholder', 'var(--fg-muted)', 'var(--bg-control)', 4.5],
+      ['chevron', 'var(--fg-muted)', 'var(--bg-control)', 3],
+      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3],
+      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg)', 1.3],
+      ['option', 'var(--fg)', 'var(--bg-raised)', 4.5],
+      ['level', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
+      ['highlighted', 'var(--fg)', 'var(--bg-brand-subtle)', 4.5],
+      ['hovered', 'var(--fg)', 'var(--bg-sunken)', 4.5],
+      ['check', 'var(--fg-brand)', 'var(--bg-raised)', 3],
+      ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
 
@@ -376,7 +376,7 @@ describe('CascadeSelect held state', () => {
     const b = page.getByRole('option', { name: 'Bali' }).element() as HTMLElement;
     // Its icon or text keeps 3:1 (4.5:1 for an option's text) on the held fill in every theme.
     const low = await press(b, async () => {
-      await expect.poll(() => css(b).backgroundColor).toBe(color('var(--surface-pressed)'));
+      await expect.poll(() => css(b).backgroundColor).toBe(color('var(--bg-pressed)'));
       const out: string[] = [];
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);

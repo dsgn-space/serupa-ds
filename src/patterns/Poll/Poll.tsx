@@ -109,7 +109,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
   React.useEffect(() => { if (!voting && shown.current) results.current?.focus(); }, [voting]);
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -142,7 +142,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
                 <h2 id="poll-results" ref={results} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">
                   {closed ? 'Results' : 'Results so far'}
                 </h2>
-                <p className="m-0 text-text-muted">{votesWords(total)} in all.{vote ? ` You voted for “${options.find((o) => o.id === vote)?.label}”.` : ''}</p>
+                <p className="m-0 text-fg-muted">{votesWords(total)} in all.{vote ? ` You voted for “${options.find((o) => o.id === vote)?.label}”.` : ''}</p>
                 <ul className="m-0 flex w-full list-none flex-col gap-4 p-0">
                   {rows.map((r) => (
                     <li key={r.id}>

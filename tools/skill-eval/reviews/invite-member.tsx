@@ -45,7 +45,7 @@ export function TeamMembers({ members, onInvite, onRemove }: {
         </TableBody>
       </Table>
       {open && (
-        <div className="fixed inset-0 bg-surface p-4" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 bg-bg p-4" onClick={() => setOpen(false)}>
           <div onClick={(e) => e.stopPropagation()}>
             <h2>Invite</h2>
             <Field label="Email">

@@ -7,7 +7,7 @@
 .srp-sortable-list {
   display: flex; flex-direction: column; gap: var(--sortable-list-gap, var(--spacing-2));
   margin: var(--spacing-0); padding: var(--spacing-0); list-style: none;
-  font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--sortable-list-text, var(--text));
+  font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--sortable-list-text, var(--fg));
 }
 /* A row scrolls sideways inside itself rather than widening the page (WCAG 1.4.10); the block padding leaves room for
    the raised row's shadow and the focus ring, which the scroll box would clip. */
@@ -17,7 +17,7 @@
   position: relative; display: flex; align-items: center; gap: var(--sortable-list-item-gap, var(--spacing-2));
   padding: var(--sortable-list-item-padding-y, var(--spacing-2)) var(--sortable-list-item-padding-x, var(--spacing-3));
   padding-inline-start: var(--sortable-list-item-padding-start, var(--spacing-2));
-  background: var(--sortable-list-item-bg, var(--surface)); --surface-behind: var(--sortable-list-item-bg, var(--surface));
+  background: var(--sortable-list-item-bg, var(--bg)); --surface-behind: var(--sortable-list-item-bg, var(--bg));
   border: var(--border-width-1) solid var(--sortable-list-item-border, var(--border)); border-radius: var(--sortable-list-item-radius, var(--radius-control));
   transition: box-shadow var(--motion-hover) var(--ease-move), border-color var(--motion-hover) var(--ease-move), translate var(--motion-change-sm) var(--ease-move);
 }
@@ -35,7 +35,7 @@
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   min-width: var(--sortable-list-handle-size, var(--spacing-6)); min-height: var(--sortable-list-handle-size, var(--spacing-6));
   margin: var(--spacing-0); padding: var(--spacing-0); border: 0; border-radius: var(--radius-inner);
-  background: transparent; color: var(--sortable-list-handle, var(--text-muted)); cursor: var(--cursor-grab); touch-action: none;
+  background: transparent; color: var(--sortable-list-handle, var(--fg-muted)); cursor: var(--cursor-grab); touch-action: none;
 }
 .srp-sortable-list__handle .srp-icon { font-size: var(--spacing-5); }
 /* Touch (EQ1): the handle takes a press 44px high, as Apple and Material ask, without moving anything; the width
@@ -44,12 +44,12 @@
   .srp-sortable-list__handle { position: relative; isolation: isolate; }
   .srp-sortable-list__handle::after { --srp-under: calc(var(--z-10) * -1); --srp-reach-block: min(var(--spacing-0), calc((100% - var(--spacing-11)) / 2)); content: ""; position: absolute; z-index: var(--srp-under); inset-block: var(--srp-reach-block); inset-inline: var(--spacing-0); }
 }
-.srp-sortable-list__item:where([data-dragging]) .srp-sortable-list__handle { cursor: var(--cursor-grabbing); color: var(--sortable-list-handle-active, var(--text)); }
-@media (hover: hover) { .srp-sortable-list__handle:hover { color: var(--sortable-list-handle-active, var(--text)); background: var(--sortable-list-handle-bg-hover, var(--surface-secondary)); } }
+.srp-sortable-list__item:where([data-dragging]) .srp-sortable-list__handle { cursor: var(--cursor-grabbing); color: var(--sortable-list-handle-active, var(--fg)); }
+@media (hover: hover) { .srp-sortable-list__handle:hover { color: var(--sortable-list-handle-active, var(--fg)); background: var(--sortable-list-handle-bg-hover, var(--bg-neutral)); } }
 /* Hover and press fade at motion-hover, as on every control that stays put (foundations.md, Motion). */
 .srp-sortable-list__handle { transition: background-color var(--motion-hover) var(--ease-move), color var(--motion-hover) var(--ease-move); }
 @media (prefers-reduced-motion: reduce) { .srp-sortable-list__handle { transition: none; } }
-.srp-sortable-list__handle:active { background: var(--sortable-list-handle-bg-pressed, var(--surface-secondary-hover)); color: var(--sortable-list-handle-active, var(--text)); }
+.srp-sortable-list__handle:active { background: var(--sortable-list-handle-bg-pressed, var(--bg-neutral-hover)); color: var(--sortable-list-handle-active, var(--fg)); }
 .srp-sortable-list__handle:focus-visible { outline: var(--focus-ring-width) solid var(--sortable-list-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
 .srp-sortable-list--sorting { cursor: var(--cursor-grabbing); -webkit-user-select: none; user-select: none; }
 .srp-sortable-list__content { flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }   /* a long word wraps inside its row (RF1) */

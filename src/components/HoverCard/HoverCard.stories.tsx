@@ -15,7 +15,7 @@ const Person = () => { const name = useName('Dewi Lestari'); return (
       <Avatar name={name} size="lg" />
       <div className="flex flex-col">
         <strong>{name}</strong>
-        <span className="text-text-muted">Design lead, Payments</span>
+        <span className="text-fg-muted">Design lead, Payments</span>
       </div>
     </div>
     <p className="m-0">Owns the checkout and invoice screens. In Jakarta, usually online 9 to 5 WIB.</p>

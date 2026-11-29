@@ -95,7 +95,7 @@ export function ActivityFeed({ events, onLoadMore, hasMore, total, title = 'Acti
             </li>
           ))}
         </ul>
-      ) : events.length === 0 ? <p className="text-sm text-text-muted">{emptyText}</p> : (
+      ) : events.length === 0 ? <p className="text-sm text-fg-muted">{emptyText}</p> : (
         <Timeline>
           {events.map((e) => (
             // The time and the detail sit in the avatar's text column, so a sentence that wraps, its time and its
@@ -105,7 +105,7 @@ export function ActivityFeed({ events, onLoadMore, hasMore, total, title = 'Acti
                 <Avatar size="xs" name={e.actor.name} src={e.actor.avatar} alt="" />
                 <span className="flex min-w-0 flex-col">
                   <span><strong className="font-semibold">{e.actor.name}</strong> {line(e)}</span>
-                  <RelativeTime date={e.date} className="text-sm text-text-muted" />
+                  <RelativeTime date={e.date} className="text-sm text-fg-muted" />
                   {e.detail != null && e.detail !== '' ? <span className="mt-1 text-sm">{e.detail}</span> : null}
                 </span>
               </span>} />

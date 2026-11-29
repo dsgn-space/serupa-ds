@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.surface-secondary}",
+        "$value": "{color.bg-neutral}",
         "$description": "The background behind initials and the fallback icon.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The initials and the fallback icon (4.5:1 on the background).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "ring": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "The ring that separates the status dot from the picture. Unset, it takes the fill behind the avatar (--surface-behind, which the page and every surface set), else surface.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "status-online": {
         "$type": "color",
-        "$value": "{color.surface-success}",
+        "$value": "{color.bg-success}",
         "$description": "The status dot for status=\"online\".",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "status-busy": {
         "$type": "color",
-        "$value": "{color.surface-danger}",
+        "$value": "{color.bg-danger}",
         "$description": "The status dot for status=\"busy\".",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "status-away": {
         "$type": "color",
-        "$value": "{color.surface-warning}",
+        "$value": "{color.bg-warning}",
         "$description": "The status dot for status=\"away\".",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "edge": {
         "$type": "color",
-        "$value": "{color.border-picture}",
+        "$value": "{color.picture-edge}",
         "$description": "The hairline just inside the photo's edge, so a face on white keeps its shape on a white page.",
         "$extensions": {
           "com.serupa": {

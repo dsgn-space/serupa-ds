@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "The tile's background, as an outline Card's.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "label-text": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The label and the period (4.5:1 on the card).",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "value-text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The number (4.5:1 on the card).",
         "$extensions": {
           "com.serupa": {

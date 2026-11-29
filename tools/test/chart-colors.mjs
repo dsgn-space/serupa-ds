@@ -62,7 +62,7 @@ t('8 series, a 5-step sequential ramp and a 7-step diverging one, in order', ser
   && series.every((n, i) => n === `chart-${i + 1}`) && seq.every((n, i) => n === `chart-seq-${i + 1}`) && div.every((n, i) => n === `chart-div-${i + 1}`));
 
 for (const th of THEMES) {
-  const c = (n) => resolve(n, th), page = c('surface');
+  const c = (n) => resolve(n, th), page = c('bg');
   const near = series.map((n, i) => [n, series[(i + 1) % series.length], ratio(c(n), c(series[(i + 1) % series.length]))]);
   const sides = series.map((n) => lum(c(n)) > lum(page));
   const close = near.filter(([a, b]) => !apart(c(a), c(b)));

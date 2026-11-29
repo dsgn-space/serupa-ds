@@ -104,7 +104,7 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -125,7 +125,7 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
             ) : (
               <form onSubmit={send} noValidate aria-label="Contact us" className="flex flex-col gap-4">
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-text-muted">Fields marked * are required.</p>
+                <p className="m-0 text-fg-muted">Fields marked * are required.</p>
                 <Field label="Name" id="contact-name" error={problems.name} required>
                   <Input autoComplete="name" value={m.name} onChange={(e) => edit({ name: e.target.value })} />
                 </Field>

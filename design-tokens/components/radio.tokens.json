@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.field}",
+        "$value": "{color.bg-control}",
         "$description": "The circle while unchecked",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "bg-disabled": {
         "$type": "color",
-        "$value": "{color.field-readonly}",
+        "$value": "{color.bg-control-disabled}",
         "$description": "The circle when disabled and unchecked: a disabled field's fill, at or above the surface in dark rather than sunk below it",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "bg-checked": {
         "$type": "color",
-        "$value": "{color.surface-brand}",
+        "$value": "{color.bg-brand}",
         "$description": "Fill and border when checked",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "bg-checked-hover": {
         "$type": "color",
-        "$value": "{color.surface-brand-hover}",
+        "$value": "{color.bg-brand-hover}",
         "$description": "The same, on hover",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "bg-checked-pressed": {
         "$type": "color",
-        "$value": "{color.surface-brand-pressed}",
+        "$value": "{color.bg-brand-pressed}",
         "$description": "The checked circle's fill while held down, one step past bg-checked-hover.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-secondary}",
+        "$value": "{color.bg-control-pressed}",
         "$description": "The unchecked circle's background while held down.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.field-border}",
+        "$value": "{color.border-control}",
         "$description": "Border while unchecked",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "border-hover": {
         "$type": "color",
-        "$value": "{color.field-border-hover}",
+        "$value": "{color.border-control-hover}",
         "$description": "Border on hover",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "border-pressed": {
         "$type": "color",
-        "$value": "{color.field-border-pressed}",
+        "$value": "{color.border-control-pressed}",
         "$description": "The unchecked circle's border while held down, one step past border-hover.",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "dot-color": {
         "$type": "color",
-        "$value": "{color.text-on-brand}",
+        "$value": "{color.fg-on-brand}",
         "$description": "The dot",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "label-color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The label",
         "$extensions": {
           "com.serupa": {
@@ -114,7 +114,7 @@
       },
       "description-color": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The description",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "invalid": {
         "$type": "color",
-        "$value": "{color.field-border-invalid}",
+        "$value": "{color.border-danger}",
         "$description": "Border and focus ring when invalid",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "card-bg": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "A card radio's background.",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "card-border-hover": {
         "$type": "color",
-        "$value": "{color.field-border-hover}",
+        "$value": "{color.border-control-hover}",
         "$description": "A card's border under the pointer.",
         "$extensions": {
           "com.serupa": {
@@ -174,7 +174,7 @@
       },
       "card-border-checked": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.border-brand}",
         "$description": "A checked card's border, 2px.",
         "$extensions": {
           "com.serupa": {
@@ -184,7 +184,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border-disabled}",
+        "$value": "{color.border-control}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {
@@ -194,7 +194,7 @@
       },
       "fill-disabled": {
         "$type": "color",
-        "$value": "{color.surface-disabled}",
+        "$value": "{color.bg-disabled}",
         "$description": "Disabled: the fill, whatever its color when enabled.",
         "$extensions": {
           "com.serupa": {
@@ -204,7 +204,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.text-disabled}",
+        "$value": "{color.fg-muted}",
         "$description": "Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast).",
         "$extensions": {
           "com.serupa": {

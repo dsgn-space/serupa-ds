@@ -51,7 +51,7 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ brand: state.brand, mode: state.mode })); } catch (e) {} }
   function resolved() { return state.mode === 'auto' ? (media && media.matches ? 'dark' : 'light') : state.mode; }
   function info() { return { brand: state.brand, mode: state.mode, theme: state.brand + '-' + resolved() }; }
-  // <meta name="theme-color"> (a phone's bars) is the body's fill (surface-page), or the token value before the CSS; a page's own stays.
+  // <meta name="theme-color"> (a phone's bars) is the body's fill (bg-sunken), or the token value before the CSS; a page's own stays.
   // <meta name="color-scheme"> is the mode it shows, so a dark page's canvas (and its scrollbars and form controls) is
   // dark from the first paint, before tokens.css sets color-scheme; a page's own stays (dark-mode guide).
   var tint, scheme;

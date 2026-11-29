@@ -259,9 +259,9 @@ describe('FileUpload', () => {
       document.documentElement.setAttribute('data-theme', th);
       await userEvent.unhover(zone);
       await expect.poll(() => zone.matches(':hover')).toBe(false);
-      expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--field-border)')]);
+      expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--border-control)')]);
       await userEvent.hover(zone, { position: { x: 8, y: 8 } });
-      expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--field-border-hover)')]);
+      expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--border-control-hover)')]);
     }
     still.remove(); document.documentElement.setAttribute('data-theme', 'blue-light');
   });
@@ -386,7 +386,7 @@ describe('FileUpload', () => {
     const el = q(many);
     await userEvent.upload(input(el), file('photo.png', 'image/png', 10));
     await userEvent.upload(input(el), file('x.txt', 'text/plain', 1));
-    const prevBg = document.body.style.background; document.body.style.background = 'var(--surface)';
+    const prevBg = document.body.style.background; document.body.style.background = 'var(--bg)';
     const still = document.createElement('style'); still.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }'; document.head.appendChild(still);
     const low: string[] = []; let n = 0;
     for (const th of THEMES) {

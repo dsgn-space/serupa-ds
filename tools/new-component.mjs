@@ -47,11 +47,11 @@ const meta = {
 export default meta;
 
 // ${TODO}: take A, in one line: what it is and what it's best at.
-const A = () => <div className="p-4 rounded-md bg-surface-muted">A</div>;
+const A = () => <div className="p-4 rounded-md bg-bg-sunken">A</div>;
 // ${TODO}: take B, different in kind from A.
-const B = () => <div className="p-2 rounded-sm bg-surface-muted">B</div>;
+const B = () => <div className="p-2 rounded-sm bg-bg-sunken">B</div>;
 // ${TODO}: take C, or delete it and its option when two are enough.
-const C = () => <div className="p-6 rounded-lg bg-surface-muted">C</div>;
+const C = () => <div className="p-6 rounded-lg bg-bg-sunken">C</div>;
 
 export const Pick: StoryObj<{ direction: Direction }> = { render: ({ direction }) => ({ A: <A />, B: <B />, C: <C /> })[direction] };
 `);
@@ -95,14 +95,14 @@ export type { ${name}Props } from './${name}';
 .srp-${kebab} {
   padding: var(--${kebab}-padding, var(--spacing-4));
   border-radius: var(--${kebab}-radius, var(--rounded-md));
-  background: var(--${kebab}-bg, var(--surface));
-  color: var(--${kebab}-text, var(--text));
+  background: var(--${kebab}-bg, var(--bg));
+  color: var(--${kebab}-text, var(--fg));
 }
 }
 `,
   [`${kebab}.tokens.json`]: JSON.stringify({ [camel]: {
     $description: `${name}'s component tokens. Each one is an optional override: set the CSS variable (--${kebab}-<name>) on the page, a container or one ${name}, and every ${name} inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults.`,
-    color: { bg: token('color', '{color.surface}', 'The background.', `--${kebab}-bg`), text: token('color', '{color.text}', 'The text (4.5:1 on bg).', `--${kebab}-text`) },
+    color: { bg: token('color', '{color.bg}', 'The background.', `--${kebab}-bg`), text: token('color', '{color.fg}', 'The text (4.5:1 on bg).', `--${kebab}-text`) },
     radius: { radius: token('dimension', '{radius.rounded-md}', 'The corners (6px).', `--${kebab}-radius`) },
     spacing: { padding: token('dimension', '{spacing.spacing-4}', 'Space inside, on every side (16px).', `--${kebab}-padding`) },
   } }, null, 2) + '\n',
@@ -213,8 +213,8 @@ Each is an optional override: set it on the page, a container or one ${name}. Th
 <!-- token-table:start (made from ${kebab}.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| \`--${kebab}-bg\` | \`surface\` | The background. |
-| \`--${kebab}-text\` | \`text\` | The text (4.5:1 on bg). |
+| \`--${kebab}-bg\` | \`bg\` | The background. |
+| \`--${kebab}-text\` | \`fg\` | The text (4.5:1 on bg). |
 | \`--${kebab}-radius\` | \`rounded-md\` | The corners (6px). |
 | \`--${kebab}-padding\` | \`spacing-4\` | Space inside, on every side (16px). |
 <!-- token-table:end -->
@@ -223,7 +223,7 @@ Each is an optional override: set it on the page, a container or one ${name}. Th
 <html>
 <head><meta charset="utf-8"><title>${name} — preview</title>
 <style>
-  body { margin: 0; padding: 16px; background: var(--surface); color: var(--text); font-family: var(--font-sans); }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font-family: var(--font-sans); }
 </style>
 </head>
 <body>

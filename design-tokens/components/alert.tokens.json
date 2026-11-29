@@ -4,7 +4,7 @@
     "color": {
       "bg-info": {
         "$type": "color",
-        "$value": "{color.surface-info-subtle}",
+        "$value": "{color.bg-info-subtle}",
         "$description": "The background of a info alert.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "icon-info": {
         "$type": "color",
-        "$value": "{color.text-info}",
+        "$value": "{color.fg-info}",
         "$description": "The icon and the border tint of a info alert (3:1 on its background).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "bg-success": {
         "$type": "color",
-        "$value": "{color.surface-success-subtle}",
+        "$value": "{color.bg-success-subtle}",
         "$description": "The background of a success alert.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "icon-success": {
         "$type": "color",
-        "$value": "{color.surface-success}",
+        "$value": "{color.bg-success}",
         "$description": "The icon and the border tint of a success alert (3:1 on its background).",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "bg-warning": {
         "$type": "color",
-        "$value": "{color.surface-warning-subtle}",
+        "$value": "{color.bg-warning-subtle}",
         "$description": "The background of a warning alert.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "icon-warning": {
         "$type": "color",
-        "$value": "{color.surface-warning}",
+        "$value": "{color.bg-warning}",
         "$description": "The icon and the border tint of a warning alert (3:1 on its background).",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "bg-danger": {
         "$type": "color",
-        "$value": "{color.surface-danger-subtle}",
+        "$value": "{color.bg-danger-subtle}",
         "$description": "The background of a danger alert.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "icon-danger": {
         "$type": "color",
-        "$value": "{color.surface-danger}",
+        "$value": "{color.bg-danger}",
         "$description": "The icon and the border tint of a danger alert (3:1 on its background).",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "bg-neutral": {
         "$type": "color",
-        "$value": "{color.surface-sunken}",
+        "$value": "{color.bg-sunken}",
         "$description": "The background of a neutral alert.",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "icon-neutral": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The icon and the border tint of a neutral alert (3:1 on its background).",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "title-color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The title.",
         "$extensions": {
           "com.serupa": {
@@ -114,7 +114,7 @@
       },
       "text-color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The message (4.5:1 on every tone's background).",
         "$extensions": {
           "com.serupa": {

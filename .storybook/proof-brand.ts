@@ -23,7 +23,7 @@ export function proofCss(tokens: Tokens): string {
     .filter((t) => t.value && typeof t.value === 'object' && /^\{[a-z]+(-\d+)?\}$/.test(String((t.value as Record<string, string>)[`blue-${m}`])))
     .map((t) => `  --${t.name}: ${swap((t.value as Record<string, string>)[`blue-${m}`])};`).join('\n');
   const radii = tokens.radius.tokens.map((t) => t.name).filter((n) => n !== 'rounded-full' && n !== 'radius-pill').map((n) => `  --${n}: 0;`).join('\n');
-  const hard = (x: number, y: number, a: number) => `${x}px ${y}px 0 0 rgb(from var(--text) r g b / ${a})`;
+  const hard = (x: number, y: number, a: number) => `${x}px ${y}px 0 0 rgb(from var(--fg) r g b / ${a})`;
   return `[data-theme="proof-light"], [data-theme="proof-dark"] {
   --font-sans: Georgia, "Times New Roman", ui-serif, serif;
 ${radii}

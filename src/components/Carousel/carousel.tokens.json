@@ -14,7 +14,7 @@
       },
       "dot-hover": {
         "$type": "color",
-        "$value": "{color.field-border-hover}",
+        "$value": "{color.border-control-hover}",
         "$description": "A dot under the pointer, a step past dot, as a field's border darkens (text-muted is dot's own gray).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "dot-pressed": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "A dot while it's held down, a step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "dot-active": {
         "$type": "color",
-        "$value": "{color.surface-brand}",
+        "$value": "{color.bg-brand}",
         "$description": "The current slide's dot.",
         "$extensions": {
           "com.serupa": {

@@ -10,9 +10,8 @@
   width: var(--popover-width, var(--container-3xs)); max-width: calc(var(--sizing-full) - var(--spacing-4)); max-height: calc(var(--sizing-dvh) - var(--spacing-4));
   margin: var(--spacing-0); padding: var(--popover-padding, var(--space-content)); overflow-y: auto; overscroll-behavior: contain;
   border: var(--popover-border-width, var(--border-width-1)) solid var(--popover-border, var(--border-raised)); border-radius: var(--popover-radius, var(--radius-surface));
-  background: var(--popover-bg, var(--surface-raised)); --surface-behind: var(--popover-bg, var(--surface-raised)); --border: var(--popover-divider, var(--border-raised)); color: var(--popover-text, var(--text));
-  --srp-row-hover: var(--popover-row-bg-hover, var(--surface-raised-hover));   /* a List or InlineEdit row in it, hovered or selected */
-  --field: var(--popover-field-bg, var(--field-raised)); --field-placeholder: var(--popover-field-placeholder, var(--field-raised-placeholder));   /* its form fields, a step up from it in dark */
+  background: var(--popover-bg, var(--bg-raised)); --surface-behind: var(--popover-bg, var(--bg-raised)); --border: var(--popover-divider, var(--border-raised)); color: var(--popover-text, var(--fg));
+  --srp-row-hover: var(--popover-row-bg-hover, var(--bg-raised-hover));   /* a List or InlineEdit row in it, hovered or selected */
   box-shadow: var(--popover-shadow, var(--elevation-overlay));
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: start;
   transform-origin: var(--srp-layer-origin, top);
@@ -60,5 +59,5 @@
   @starting-style { .srp-popover--sheet:not([hidden]):not([data-instant]) { scale: none; translate: var(--spacing-0) var(--sizing-full); } }
 }
 .srp-popover__body { display: block; }
-.srp-popover__title { text-wrap: balance; margin: var(--spacing-0) var(--spacing-0) var(--popover-gap, var(--spacing-2)); color: var(--popover-title-color, var(--text)); font-size: var(--popover-title-size, var(--text-sm)); font-weight: var(--popover-title-weight, var(--font-semibold)); }
+.srp-popover__title { text-wrap: balance; margin: var(--spacing-0) var(--spacing-0) var(--popover-gap, var(--spacing-2)); color: var(--popover-title-color, var(--fg)); font-size: var(--popover-title-size, var(--text-sm)); font-weight: var(--popover-title-weight, var(--font-semibold)); }
 }

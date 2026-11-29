@@ -265,7 +265,7 @@ describe('Accordion', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       for (const [sel, min] of [['.srp-accordion__trigger', 4.5], ['.srp-accordion__content', 4.5], ['.srp-accordion__icon', 3]] as const) {
-        const r = contrast(css(el('adef').querySelector(sel)).color, 'var(--surface)'); n++;
+        const r = contrast(css(el('adef').querySelector(sel)).color, 'var(--bg)'); n++;
         if (r < min) low.push(`${th} ${sel}: ${r.toFixed(2)}`);
       }
     }
@@ -337,7 +337,7 @@ describe('Accordion', () => {
     await render(<Accordion id="pr" variant="card"><AccordionItem value="a" title="One">A</AccordionItem><AccordionItem value="b" title="Two" disabled>B</AccordionItem></Accordion>);
     const t = trigger('pr', 1);
     expect(css(t).backgroundColor).toBe('rgba(0, 0, 0, 0)');
-    await press(t, () => expect.poll(() => css(t).backgroundColor).toBe(color('var(--surface-pressed)')));
+    await press(t, () => expect.poll(() => css(t).backgroundColor).toBe(color('var(--bg-pressed)')));
     const d = trigger('pr', 2);
     await press(d, () => expect(css(d).backgroundColor).toBe('rgba(0, 0, 0, 0)'));
   });

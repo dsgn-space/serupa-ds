@@ -59,7 +59,7 @@ function Shell({ collapsed = false, adaptive = false }: { collapsed?: boolean; a
     <AppShell
       sidebarFrom={adaptive ? 'md' : 'sm'}
       header={<Navbar sticky
-        brand={<a href="#home" className="text-base font-semibold text-text no-underline">Acme</a>}
+        brand={<a href="#home" className="text-base font-semibold text-fg no-underline">Acme</a>}
         actions={<><Button variant="ghost" size="sm" startIcon="search" aria-keyshortcuts="Control+K Meta+K" onClick={() => setSearching(true)}>Search</Button>
           <Button variant="ghost" size="sm">Docs</Button><Me /></>}>
         <NavbarLink href="#dashboard" current>Dashboard</NavbarLink>

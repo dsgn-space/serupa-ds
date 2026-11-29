@@ -101,9 +101,9 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
   const count = loading ? 'Loading activity' : found.length === 1 ? '1 event' : `${formatNumber(found.length, locale)} events`;
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-surface px-4 py-3">
+      <header className="border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
@@ -121,7 +121,7 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
                   options={[{ value: 'all', label: 'All types' }, ...KINDS]} />
               </Field>
             </div>
-            <p role="status" className="m-0 text-sm text-text-muted">{count}</p>
+            <p role="status" className="m-0 text-sm text-fg-muted">{count}</p>
 
             {loading ? (
               <Table caption="Events" hideCaption loading>

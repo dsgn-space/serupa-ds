@@ -56,7 +56,7 @@ describe('Breadcrumb', () => {
 
   test('links are muted text-sm, text-colored and underlined on hover; the current page is text, font-medium', async () => {
     await render(<Home />);
-    const a = q('#bdef a'), muted = color('var(--text-muted)'), text = color('var(--text)');
+    const a = q('#bdef a'), muted = color('var(--fg-muted)'), text = color('var(--fg)');
     expect([css(a).color, css(a).textDecorationLine, css(a).fontSize]).toEqual([muted, 'none', '14px']);
     await userEvent.hover(a);
     await expect.poll(() => [css(a).color, css(a).textDecorationLine]).toEqual([text, 'underline']);
@@ -171,7 +171,7 @@ describe('Breadcrumb', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       for (const sel of ['#bdef a', '#bdef [aria-current]', '#bslash .srp-breadcrumb__separator']) {
-        const r = contrast(css(q(sel)).color, 'var(--surface)'); n++;
+        const r = contrast(css(q(sel)).color, 'var(--bg)'); n++;
         if (r < 4.5) low.push(`${th} ${sel}: ${r.toFixed(2)}`);
       }
     }

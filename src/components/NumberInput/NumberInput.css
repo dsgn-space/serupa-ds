@@ -12,13 +12,13 @@
 .srp-number-input__step {
   display: inline-flex; align-items: center; justify-content: center; padding: var(--number-input-stepper-padding, var(--spacing-1));
   border: var(--spacing-0); border-radius: var(--number-input-stepper-radius, var(--radius-inner)); background: transparent;
-  color: var(--number-input-stepper, var(--text-muted)); cursor: var(--cursor-interactive); touch-action: manipulation;
+  color: var(--number-input-stepper, var(--fg-muted)); cursor: var(--cursor-interactive); touch-action: manipulation;
   transition: background-color var(--motion-hover) var(--ease-move), color var(--motion-hover) var(--ease-move);
 }
 .srp-number-input__step .srp-icon { font-size: var(--srp-input-icon); }
-@media (hover: hover) { .srp-number-input__step:hover:not(:disabled) { background: var(--number-input-stepper-bg-hover, var(--surface-raised-hover)); color: var(--number-input-stepper-hover, var(--text)); } }
-.srp-number-input__step:active:not(:disabled) { background: var(--number-input-stepper-bg-pressed, var(--surface-raised-pressed)); color: var(--number-input-stepper-hover, var(--text)); }
-.srp-number-input__step:disabled { color: var(--number-input-text-disabled, var(--text-disabled)); cursor: var(--cursor-disabled); }
+@media (hover: hover) { .srp-number-input__step:hover:not(:disabled) { background: var(--number-input-stepper-bg-hover, var(--bg-raised-hover)); color: var(--number-input-stepper-hover, var(--fg)); } }
+.srp-number-input__step:active:not(:disabled) { background: var(--number-input-stepper-bg-pressed, var(--bg-raised-pressed)); color: var(--number-input-stepper-hover, var(--fg)); }
+.srp-number-input__step:disabled { color: var(--number-input-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 .srp-input:where([data-readonly]) .srp-number-input__step:disabled { cursor: default; }   /* read-only is not disabled: the plain arrow, as on every read-only control */
 .srp-input:where([data-disabled]) .srp-number-input__step:disabled, .srp-input:where(:has(.srp-input__field:disabled)) .srp-number-input__step:disabled { opacity: var(--opacity-100); }
 @media (prefers-reduced-motion: reduce) { .srp-number-input__step { transition: none; } }

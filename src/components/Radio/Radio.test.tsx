@@ -81,16 +81,16 @@ describe('Radio', () => {
       .toEqual(['INPUT:radio', 'LABEL', 'radio', 'none', '16px', '1px', '14px', true]);
     expect(parseFloat(s.borderTopLeftRadius)).toBeGreaterThanOrEqual(8);
     expect(mid('a')).toBeLessThan(1);
-    await expect.poll(() => css(input('a')).borderTopColor).toBe(color('var(--field-border)'));
+    await expect.poll(() => css(input('a')).borderTopColor).toBe(color('var(--border-control)'));
   });
 
   test('controlled: the group\'s value checks its radio (a radio\'s defaultChecked is ignored); checked: a primary fill with a centered 6px dot in on-primary', async () => {
     await render(<Grid><Letters changes={[]} /></Grid>);
-    const prim = color('var(--surface-brand)');
+    const prim = color('var(--bg-brand)');
     expect([input('a').checked, input('b').checked]).toEqual([false, true]);
     // The fill eases in over 100ms (motion-press).
     await expect.poll(() => [css(input('b')).backgroundColor, css(input('b')).borderTopColor]).toEqual([prim, color('var(--border-brand)')]);   // the border is the fill's edge: transparent over it, but in Yellow Light
-    expect([css(dot('b')).visibility, css(dot('a')).visibility, dot('b').getBoundingClientRect().width, css(dot('b')).backgroundColor]).toEqual(['visible', 'hidden', 6, color('var(--text-on-brand)')]);
+    expect([css(dot('b')).visibility, css(dot('a')).visibility, dot('b').getBoundingClientRect().width, css(dot('b')).backgroundColor]).toEqual(['visible', 'hidden', 6, color('var(--fg-on-brand)')]);
     const dr = dot('b').getBoundingClientRect(), ir = input('b').getBoundingClientRect();
     expect(Math.abs(dr.left + dr.width / 2 - (ir.left + ir.width / 2)) + Math.abs(dr.top + dr.height / 2 - (ir.top + ir.height / 2))).toBeLessThan(0.5);
   });
@@ -173,7 +173,7 @@ describe('Radio', () => {
     await render(<Grid><Letters changes={[]} /><Solo /></Grid>);
     const d = wrap('b').querySelector(':scope > span + span > span:last-child')!;
     expect(input('b').getAttribute('aria-describedby')).toBe(d.id);
-    expect(css(d).color).toBe(color('var(--text-muted)'));
+    expect(css(d).color).toBe(color('var(--fg-muted)'));
     await expect.element(page.getByRole('radio', { name: 'Bravo', exact: true })).toBeInTheDocument();
     await expect.element(page.getByRole('radio', { name: 'Bare', exact: true })).toBeInTheDocument();
     expect(wrap('bare').className).toMatch(/srp-radio--bare/);
@@ -185,13 +185,13 @@ describe('Radio', () => {
     expect([g.getAttribute('aria-invalid'), g.getAttribute('aria-required'), input('x1').required]).toEqual(['true', 'true', true]);
     expect(g.className).toMatch(/srp-radio-group--invalid/);
     expect(wrap('x1').className).toMatch(/srp-radio--invalid/);
-    await expect.poll(() => css(input('x1')).borderTopColor).toBe(color('var(--field-border-invalid)'));
+    await expect.poll(() => css(input('x1')).borderTopColor).toBe(color('var(--border-danger)'));
   });
 
   test('disabled group: every radio disabled, disabled-text, not-allowed; the unchecked one on field-readonly (zinc-900 in dark, not the page\'s recess); clicks do nothing', async () => {
     await render(<Grid><RadioGroup id="dis" aria-label="Disabled" disabled defaultValue="p"><Radio id="p" value="p">P</Radio><Radio id="q" value="q">Q</Radio></RadioGroup></Grid>);
     expect([input('p').matches(':disabled'), input('q').matches(':disabled'), disabledLook(wrap('q')), css(wrap('q')).cursor]).toEqual([true, true, 'neutral', 'not-allowed']);
-    await expect.poll(() => css(input('q')).backgroundColor).toBe(color('var(--field-readonly)'));
+    await expect.poll(() => css(input('q')).backgroundColor).toBe(color('var(--bg-control-disabled)'));
     document.documentElement.setAttribute('data-theme', 'blue-dark');
     expect(css(input('q')).backgroundColor).toBe(color('var(--zinc-900)'));
     document.documentElement.setAttribute('data-theme', 'blue-light');
@@ -241,9 +241,9 @@ describe('Radio', () => {
   test('hover: field-border-hover; invalid keeps the danger border', async () => {
     await render(<Grid><Numbers /><Invalid /></Grid>);
     await userEvent.hover(input('x2'));
-    await expect.poll(() => css(input('x2')).borderTopColor).toBe(color('var(--field-border-invalid)'));
+    await expect.poll(() => css(input('x2')).borderTopColor).toBe(color('var(--border-danger)'));
     await userEvent.hover(input('n1'));
-    await expect.poll(() => css(input('n1')).borderTopColor).toBe(color('var(--field-border-hover)'));
+    await expect.poll(() => css(input('n1')).borderTopColor).toBe(color('var(--border-control-hover)'));
   });
 
   test('in a Field group: a fieldset and legend described by the hint and error; the error makes the RadioGroup invalid; a disabled Field group disables its radios', async () => {
@@ -263,15 +263,15 @@ describe('Radio', () => {
 
   test('contrast in every theme: label and description 4.5:1; checked fill, dot, focus ring and invalid border 3:1, the soft border 1.3:1', () => {
     expect(lowContrast([
-      ['label', 'var(--text)', 'var(--surface)', 4.5],
-      ['description', 'var(--text-muted)', 'var(--surface)', 4.5],
-      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--field-border)', 'var(--field)', 1.3],
-      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--field-border)', 'var(--surface)', 1.3],
-      ['checked fill, or its edge where the theme has one', () => edged('var(--surface-brand)'), 'var(--surface)', 3],
-      ['dot on fill', 'var(--text-on-brand)', 'var(--surface-brand)', 3],
-      ['dot on hover fill', 'var(--text-on-brand)', 'var(--surface-brand-hover)', 3],
-      ['focus', 'var(--focus-ring)', 'var(--surface)', 3],
-      ['invalid', 'var(--field-border-invalid)', 'var(--surface)', 3],
+      ['label', 'var(--fg)', 'var(--bg)', 4.5],
+      ['description', 'var(--fg-muted)', 'var(--bg)', 4.5],
+      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3],
+      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg)', 1.3],
+      ['checked fill, or its edge where the theme has one', () => edged('var(--bg-brand)'), 'var(--bg)', 3],
+      ['dot on fill', 'var(--fg-on-brand)', 'var(--bg-brand)', 3],
+      ['dot on hover fill', 'var(--fg-on-brand)', 'var(--bg-brand-hover)', 3],
+      ['focus', 'var(--focus-ring)', 'var(--bg)', 3],
+      ['invalid', 'var(--border-danger)', 'var(--bg)', 3],
     ])).toEqual([]);
   });
 
@@ -282,9 +282,9 @@ describe('Radio', () => {
     </RadioGroup>);
     const [a, b] = page.getByRole('radio').elements().map((i) => i.closest('label') as HTMLElement);
     await userEvent.hover(a!);
-    await expect.poll(() => css(a!).borderTopColor).toBe(color('var(--surface-brand)'));
+    await expect.poll(() => css(a!).borderTopColor).toBe(color('var(--bg-brand)'));
     await userEvent.hover(b!);
-    await expect.poll(() => css(b!).borderTopColor).toBe(color('var(--field-border-hover)'));   // an unchecked one still answers
+    await expect.poll(() => css(b!).borderTopColor).toBe(color('var(--border-control-hover)'));   // an unchecked one still answers
   });
 
   test('variant card: a bordered card pressed as a whole, a 2px primary border once checked, the focus ring round the card; the arrows still move the choice', async () => {
@@ -301,7 +301,7 @@ describe('Radio', () => {
     expect(page.getByRole('radiogroup').element().className).toMatch(/srp-radio-group--card/);
     const shell = css(card(b!));
     expect([shell.borderTopWidth, shell.paddingTop, shell.borderTopLeftRadius]).toEqual(['1px', '16px', '8px']);
-    expect(css(card(a!)).borderTopColor).toBe(color('var(--text-brand)'));
+    expect(css(card(a!)).borderTopColor).toBe(color('var(--fg-brand)'));
     expect(css(card(a!)).boxShadow).toContain('0px 0px 0px 1px');
     expect(css(card(a!)).backgroundColor).toBe(css(card(b!)).backgroundColor);
     expect(css(card(b!)).borderTopColor).toBe(color('var(--border)'));
@@ -324,18 +324,18 @@ describe('Radio', () => {
 
   test('variant card: a checked card\'s border 3:1 on the card and the page, in every theme', () => {
     expect(lowContrast([
-      ['checked card border', 'var(--text-brand)', 'var(--surface)', 3],
+      ['checked card border', 'var(--fg-brand)', 'var(--bg)', 3],
     ])).toEqual([]);
   });
 
-  test('pressed: while the row is held the circle takes its held colors, a step past hover (unchecked: a secondary fill and a field-border-pressed edge; checked: primary-pressed), and stays full size; not when disabled (ED1)', async () => {
+  test('pressed: while the row is held the circle takes its held colors, a step past hover (unchecked: the held control fill and a border-control-pressed edge; checked: primary-pressed), and stays full size; not when disabled (ED1)', async () => {
     await render(<RadioGroup aria-label="Press" defaultValue="c"><Radio id="pr" value="a">Press me</Radio><Radio id="pq" value="b" disabled>Off</Radio><Radio id="pk" value="c">On</Radio></RadioGroup>);
     const input = (id: string) => document.getElementById(id) as HTMLElement;
     const dot = (id: string) => input(id).parentElement as HTMLElement;   // the control around the input
     const look = (id: string) => [css(input(id)).backgroundColor, css(input(id)).borderTopColor, css(dot(id)).scale.replace('none', '1')];
     const rest = look('pq');
-    expect(await press(dot('pk').closest('label')!, () => look('pk'))).toEqual([color('var(--surface-brand-pressed)'), color('var(--border-brand)'), '1']);
-    expect(await press(dot('pr').closest('label')!, () => look('pr'))).toEqual([color('var(--surface-secondary)'), color('var(--field-border-pressed)'), '1']);
+    expect(await press(dot('pk').closest('label')!, () => look('pk'))).toEqual([color('var(--bg-brand-pressed)'), color('var(--border-brand)'), '1']);
+    expect(await press(dot('pr').closest('label')!, () => look('pr'))).toEqual([color('var(--bg-control-pressed)'), color('var(--border-control-pressed)'), '1']);
     expect(await press(dot('pq').closest('label')!, () => look('pq'))).toEqual(rest);
   });
 

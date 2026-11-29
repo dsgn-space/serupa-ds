@@ -233,21 +233,21 @@ describe('FilterBar', () => {
     const still = document.createElement('style'); still.textContent = '*, *::before, *::after { transition: none !important; }'; document.head.appendChild(still);
     expect(css(li).borderTopColor).toBe(color('var(--border-strong)'));
     await userEvent.hover(edit);
-    expect([css(edit).textDecorationLine, css(li).backgroundColor]).toEqual(['none', color('var(--surface-hover)')]);
+    expect([css(edit).textDecorationLine, css(li).backgroundColor]).toEqual(['none', color('var(--bg-hover)')]);
     await userEvent.click(edit);
     await expect.element(page.getByRole('dialog', { name: 'Owner' })).toBeVisible();
     await userEvent.unhover(edit);
-    expect([css(edit).color, css(li).backgroundColor]).toEqual([color('var(--text)'), color('var(--surface-pressed)')]);
+    expect([css(edit).color, css(li).backgroundColor]).toEqual([color('var(--fg)'), color('var(--bg-pressed)')]);
     await userEvent.keyboard('{Escape}');
     still.remove();
   });
 
   test('chip text 4.5:1 on the chip, the count 4.5:1 on the page, in every theme', () => {
     expect(lowContrast([
-      ['chip text', 'var(--text)', 'var(--surface)', 4.5],
-      ['chip text, open', 'var(--text)', 'var(--surface-pressed)', 4.5],
-      ['count', 'var(--text-muted)', 'var(--surface)', 4.5],
-      ['focus', 'var(--focus-ring)', 'var(--surface)', 3],
+      ['chip text', 'var(--fg)', 'var(--bg)', 4.5],
+      ['chip text, open', 'var(--fg)', 'var(--bg-pressed)', 4.5],
+      ['count', 'var(--fg-muted)', 'var(--bg)', 4.5],
+      ['focus', 'var(--focus-ring)', 'var(--bg)', 3],
     ])).toEqual([]);
   });
 

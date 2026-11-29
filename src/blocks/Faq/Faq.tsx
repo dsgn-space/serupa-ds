@@ -117,7 +117,7 @@ export function Faq({ groups, headingLevel = 2, searchable, contact, defaultOpen
   const stuck = contact ? (
     <section aria-labelledby={id + '-stuck'} className="flex flex-col gap-2 border-t border-border pt-6">
       <Heading level={level} size="base" id={id + '-stuck'}>{w.stuck}</Heading>
-      <div className="flex flex-col items-start gap-3 text-sm text-text-muted">{contact}</div>
+      <div className="flex flex-col items-start gap-3 text-sm text-fg-muted">{contact}</div>
     </section>
   ) : null;
   return (
@@ -128,7 +128,7 @@ export function Faq({ groups, headingLevel = 2, searchable, contact, defaultOpen
           <Field label={w.search}>
             <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} />
           </Field>
-          <p role="status" className="m-0 text-sm text-text-muted">{q ? w.results(count, all.length, locale) : ''}</p>
+          <p role="status" className="m-0 text-sm text-fg-muted">{q ? w.results(count, all.length, locale) : ''}</p>
         </div>
       ) : null}
       {count === 0 ? <p className="m-0">{w.noMatch(q)}</p> : shown.map((g) => (

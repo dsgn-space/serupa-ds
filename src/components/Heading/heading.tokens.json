@@ -4,7 +4,7 @@
     "color": {
       "color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The heading's color.",
         "$extensions": {
           "com.serupa": {

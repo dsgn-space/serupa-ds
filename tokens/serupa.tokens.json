@@ -808,10 +808,212 @@
     }
   },
   "color": {
-    "surface-brand": {
+    "bg-sunken": {
+      "$type": "color",
+      "$value": "{color.zinc-50}",
+      "$description": "Alias. The page, and recessed areas inside a surface: wells, table headers, filled Cards, sidebars, SegmentedControl's track (zinc-50 light, zinc-950 dark). Cards (`bg`) sit lighter on it in both modes.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-950}"
+        }
+      }
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Alias. Cards, panels and bars (white light, zinc-900 dark). The page behind them is `bg-sunken`.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-900}"
+        }
+      }
+    },
+    "bg-hover": {
+      "$type": "color",
+      "$value": "{color.zinc-100}",
+      "$description": "Alias. A row, ghost button or other unfilled item under the pointer on `bg`.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-800}"
+        }
+      }
+    },
+    "bg-pressed": {
+      "$type": "color",
+      "$value": "{color.zinc-200}",
+      "$description": "Alias. The same, held down.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-700}"
+        }
+      }
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{color.zinc-100}",
+      "$description": "Alias. A disabled area on `bg`.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-800}"
+        }
+      }
+    },
+    "bg-raised": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Alias. Menus, popovers, dialogs, drawers and toasts: one step above `bg` in dark.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-800}"
+        }
+      }
+    },
+    "bg-raised-hover": {
+      "$type": "color",
+      "$value": "{color.zinc-100}",
+      "$description": "Alias. An item under the pointer, or the item the arrow keys are on, in a list on `bg-raised` (Menu, Select, Combobox options); also the Sidebar's current page.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-700}"
+        }
+      }
+    },
+    "bg-raised-pressed": {
+      "$type": "color",
+      "$value": "{color.zinc-200}",
+      "$description": "Alias. The same, held down.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-600}"
+        }
+      }
+    },
+    "bg-control": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Alias. The fill of a field or control: inputs, selects, the FileUpload drop zone, the selected segment. White in light, zinc-800 in dark: in a dark Dialog or Popover it matches the panel, and its `border-control` edge shows it.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-800}"
+        }
+      }
+    },
+    "bg-control-hover": {
+      "$type": "color",
+      "$value": "{color.zinc-100}",
+      "$description": "Alias. A control under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-700}"
+        }
+      }
+    },
+    "bg-control-pressed": {
+      "$type": "color",
+      "$value": "{color.zinc-200}",
+      "$description": "Alias. A control held down.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-600}"
+        }
+      }
+    },
+    "bg-control-disabled": {
+      "$type": "color",
+      "$value": "{color.zinc-100}",
+      "$description": "Alias. A disabled or read-only field or control. Read-only keeps `border-control` and `fg`; disabled takes `fg-muted`.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-900}"
+        }
+      }
+    },
+    "bg-inverse": {
+      "$type": "color",
+      "$value": "{color.zinc-900}",
+      "$description": "Alias. A dark surface in light, light in dark: Tooltip, the inverse Toast.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{white}"
+        }
+      }
+    },
+    "bg-neutral": {
+      "$type": "color",
+      "$value": "{color.zinc-100}",
+      "$description": "Alias. A plain gray fill: the gray Badge and IconTile, Avatar's fallback, the EmptyState icon, the off Tabs pill.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-700}"
+        }
+      }
+    },
+    "bg-neutral-hover": {
+      "$type": "color",
+      "$value": "{color.zinc-200}",
+      "$description": "Alias. `bg-neutral` under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-600}"
+        }
+      }
+    },
+    "bg-neutral-pressed": {
+      "$type": "color",
+      "$value": "{color.zinc-300}",
+      "$description": "Alias. `bg-neutral` held down.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-500}"
+        }
+      }
+    },
+    "bg-track": {
+      "$type": "color",
+      "$value": "{color.zinc-200}",
+      "$description": "Alias. The empty part of a Switch, Slider, Meter or Progress.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-700}",
+          "contrastMore": {
+            "light": "{zinc-500}",
+            "dark": "{zinc-400}"
+          }
+        }
+      }
+    },
+    "bg-track-hover": {
+      "$type": "color",
+      "$value": "{color.zinc-300}",
+      "$description": "Alias. A Switch's track under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-600}",
+          "contrastMore": {
+            "light": "{zinc-600}",
+            "dark": "{zinc-300}"
+          }
+        }
+      }
+    },
+    "bg-track-pressed": {
+      "$type": "color",
+      "$value": "{color.zinc-500}",
+      "$description": "Alias. A Switch's track held down.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-400}",
+          "contrastMore": {
+            "light": "{zinc-700}",
+            "dark": "{zinc-300}"
+          }
+        }
+      }
+    },
+    "bg-brand": {
       "$type": "color",
       "$value": "{color.blue-600}",
-      "$description": "Alias. Brand fill: primary buttons, checked boxes, the selected day, a Switch that's on, a Progress bar, with `text-on-brand` (white) on it. Light themes: brand 600 or 700, the lightest with 4.5:1 for white text. Dark themes: the same shade, lightened as far as 3:1 on a raised dark card asks and always a touch, 0.02 of OKLCH lightness, while white text keeps 4.5:1 (blue-600 #2563eb becomes #2b6af2), so a button is the same color in both modes. Yellow is the exception: yellow 500 in light and yellow 400 in dark, under yellow-950 text, since a yellow dark enough for white text reads as brown; Yellow Light's fill takes a `border-brand`. Brand text, links, icons and lines are `text-brand`. More contrast: brand 800 with white text in light, brand 300 with brand-950 text in dark.",
+      "$description": "Alias. The brand fill: primary buttons, checked boxes, the Slider's range. Text on it is `fg-on-brand`.",
       "$extensions": {
         "com.serupa": {
           "themes": {
@@ -954,10 +1156,10 @@
         }
       }
     },
-    "surface-brand-hover": {
+    "bg-brand-hover": {
       "$type": "color",
       "$value": "{color.blue-700}",
-      "$description": "Alias. `surface-brand` under the pointer: one step darker, in light and dark themes alike (a dark theme's is lightened as much as its `surface-brand`). More contrast: brand 900 in light, brand 200 in dark.",
+      "$description": "Alias. `bg-brand` under the pointer.",
       "$extensions": {
         "com.serupa": {
           "themes": {
@@ -1100,10 +1302,10 @@
         }
       }
     },
-    "surface-brand-pressed": {
+    "bg-brand-pressed": {
       "$type": "color",
       "$value": "{color.blue-800}",
-      "$description": "Alias. `surface-brand` held down: one step past `surface-brand-hover`, darker in light and dark themes alike, so a held primary button reads as held without a shrink. More contrast: one step past its more-contrast hover where the scale goes on.",
+      "$description": "Alias. `bg-brand` held down.",
       "$extensions": {
         "com.serupa": {
           "themes": {
@@ -1246,99 +1448,10 @@
         }
       }
     },
-    "border-brand": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0,
-          0,
-          0
-        ],
-        "hex": "#000000",
-        "alpha": 0
-      },
-      "$description": "Alias. A 1px edge just inside a `surface-brand` fill that has no text on it (a checked box, a Switch that's on, a Slider or Progress fill, a dot), for a theme whose fill is under 3:1 on the page: Yellow Light's bright yellow 500 takes a yellow 700 edge (4.9:1 on white, WCAG 1.4.11). Transparent in every other theme, where the fill passes by itself, so nothing is drawn.",
-      "$extensions": {
-        "com.serupa": {
-          "themes": {
-            "blue-dark": "#00000000",
-            "red-light": "#00000000",
-            "red-dark": "#00000000",
-            "orange-light": "#00000000",
-            "orange-dark": "#00000000",
-            "amber-light": "#00000000",
-            "amber-dark": "#00000000",
-            "yellow-light": "{yellow-700}",
-            "yellow-dark": "#00000000",
-            "lime-light": "#00000000",
-            "lime-dark": "#00000000",
-            "green-light": "#00000000",
-            "green-dark": "#00000000",
-            "emerald-light": "#00000000",
-            "emerald-dark": "#00000000",
-            "teal-light": "#00000000",
-            "teal-dark": "#00000000",
-            "cyan-light": "#00000000",
-            "cyan-dark": "#00000000",
-            "sky-light": "#00000000",
-            "sky-dark": "#00000000",
-            "indigo-light": "#00000000",
-            "indigo-dark": "#00000000",
-            "violet-light": "#00000000",
-            "violet-dark": "#00000000",
-            "purple-light": "#00000000",
-            "purple-dark": "#00000000",
-            "fuchsia-light": "#00000000",
-            "fuchsia-dark": "#00000000",
-            "pink-light": "#00000000",
-            "pink-dark": "#00000000",
-            "rose-light": "#00000000",
-            "rose-dark": "#00000000"
-          },
-          "contrastMore": {
-            "blue-light": "#00000000",
-            "blue-dark": "#00000000",
-            "red-light": "#00000000",
-            "red-dark": "#00000000",
-            "orange-light": "#00000000",
-            "orange-dark": "#00000000",
-            "amber-light": "#00000000",
-            "amber-dark": "#00000000",
-            "yellow-light": "#00000000",
-            "yellow-dark": "#00000000",
-            "lime-light": "#00000000",
-            "lime-dark": "#00000000",
-            "green-light": "#00000000",
-            "green-dark": "#00000000",
-            "emerald-light": "#00000000",
-            "emerald-dark": "#00000000",
-            "teal-light": "#00000000",
-            "teal-dark": "#00000000",
-            "cyan-light": "#00000000",
-            "cyan-dark": "#00000000",
-            "sky-light": "#00000000",
-            "sky-dark": "#00000000",
-            "indigo-light": "#00000000",
-            "indigo-dark": "#00000000",
-            "violet-light": "#00000000",
-            "violet-dark": "#00000000",
-            "purple-light": "#00000000",
-            "purple-dark": "#00000000",
-            "fuchsia-light": "#00000000",
-            "fuchsia-dark": "#00000000",
-            "pink-light": "#00000000",
-            "pink-dark": "#00000000",
-            "rose-light": "#00000000",
-            "rose-dark": "#00000000"
-          }
-        }
-      }
-    },
-    "surface-brand-subtle": {
+    "bg-brand-subtle": {
       "$type": "color",
       "$value": "{color.blue-50}",
-      "$description": "Alias. Brand tint for selected rows and badges (brand 50 light, brand 950 dark).",
+      "$description": "Alias. The brand tint, as decoration: the primary subtle Badge and IconTile, own Chat bubbles, mentions, marks. A selected item uses `bg-selected`.",
       "$extensions": {
         "com.serupa": {
           "themes": {
@@ -1379,10 +1492,10 @@
         }
       }
     },
-    "surface-brand-subtle-hover": {
+    "bg-brand-subtle-hover": {
       "$type": "color",
       "$value": "{color.blue-100}",
-      "$description": "Alias. `surface-brand-subtle` under the pointer: one brand step past it (100 in light, 900 in dark).",
+      "$description": "Alias. The secondary Button and Input's text action under the pointer.",
       "$extensions": {
         "com.serupa": {
           "themes": {
@@ -1423,10 +1536,142 @@
         }
       }
     },
-    "surface-brand-subtle-pressed": {
+    "bg-brand-subtle-pressed": {
       "$type": "color",
       "$value": "{color.blue-200}",
-      "$description": "Alias. Pressed state of a fill in `surface-brand-subtle` (a secondary button held down): two brand steps past it (200 in light, 800 in dark; 900 in Red, Orange, Pink and Rose Dark, where 800 takes `text-brand-hover` under 4.5:1). `text-brand-hover` keeps 4.5:1 on it.",
+      "$description": "Alias. The secondary Button and Input's text action held down.",
+      "$extensions": {
+        "com.serupa": {
+          "themes": {
+            "blue-dark": "{blue-800}",
+            "red-light": "{red-200}",
+            "red-dark": "{red-800}",
+            "orange-light": "{orange-200}",
+            "orange-dark": "{orange-800}",
+            "amber-light": "{amber-200}",
+            "amber-dark": "{amber-800}",
+            "yellow-light": "{yellow-200}",
+            "yellow-dark": "{yellow-800}",
+            "lime-light": "{lime-200}",
+            "lime-dark": "{lime-800}",
+            "green-light": "{green-200}",
+            "green-dark": "{green-800}",
+            "emerald-light": "{emerald-200}",
+            "emerald-dark": "{emerald-800}",
+            "teal-light": "{teal-200}",
+            "teal-dark": "{teal-800}",
+            "cyan-light": "{cyan-200}",
+            "cyan-dark": "{cyan-800}",
+            "sky-light": "{sky-200}",
+            "sky-dark": "{sky-800}",
+            "indigo-light": "{indigo-200}",
+            "indigo-dark": "{indigo-800}",
+            "violet-light": "{violet-200}",
+            "violet-dark": "{violet-800}",
+            "purple-light": "{purple-200}",
+            "purple-dark": "{purple-800}",
+            "fuchsia-light": "{fuchsia-200}",
+            "fuchsia-dark": "{fuchsia-800}",
+            "pink-light": "{pink-200}",
+            "pink-dark": "{pink-800}",
+            "rose-light": "{rose-200}",
+            "rose-dark": "{rose-800}"
+          }
+        }
+      }
+    },
+    "bg-selected": {
+      "$type": "color",
+      "$value": "{color.blue-50}",
+      "$description": "Alias. A selected or on item: a selected row or tag, the chosen option, a date range, the on ToggleButton. A state, kept apart from the brand tint.",
+      "$extensions": {
+        "com.serupa": {
+          "themes": {
+            "blue-dark": "{blue-950}",
+            "red-light": "{red-50}",
+            "red-dark": "{red-950}",
+            "orange-light": "{orange-50}",
+            "orange-dark": "{orange-950}",
+            "amber-light": "{amber-50}",
+            "amber-dark": "{amber-950}",
+            "yellow-light": "{yellow-50}",
+            "yellow-dark": "{yellow-950}",
+            "lime-light": "{lime-50}",
+            "lime-dark": "{lime-950}",
+            "green-light": "{green-50}",
+            "green-dark": "{green-950}",
+            "emerald-light": "{emerald-50}",
+            "emerald-dark": "{emerald-950}",
+            "teal-light": "{teal-50}",
+            "teal-dark": "{teal-950}",
+            "cyan-light": "{cyan-50}",
+            "cyan-dark": "{cyan-950}",
+            "sky-light": "{sky-50}",
+            "sky-dark": "{sky-950}",
+            "indigo-light": "{indigo-50}",
+            "indigo-dark": "{indigo-950}",
+            "violet-light": "{violet-50}",
+            "violet-dark": "{violet-950}",
+            "purple-light": "{purple-50}",
+            "purple-dark": "{purple-950}",
+            "fuchsia-light": "{fuchsia-50}",
+            "fuchsia-dark": "{fuchsia-950}",
+            "pink-light": "{pink-50}",
+            "pink-dark": "{pink-950}",
+            "rose-light": "{rose-50}",
+            "rose-dark": "{rose-950}"
+          }
+        }
+      }
+    },
+    "bg-selected-hover": {
+      "$type": "color",
+      "$value": "{color.blue-100}",
+      "$description": "Alias. A selected item under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "themes": {
+            "blue-dark": "{blue-900}",
+            "red-light": "{red-100}",
+            "red-dark": "{red-900}",
+            "orange-light": "{orange-100}",
+            "orange-dark": "{orange-900}",
+            "amber-light": "{amber-100}",
+            "amber-dark": "{amber-900}",
+            "yellow-light": "{yellow-100}",
+            "yellow-dark": "{yellow-900}",
+            "lime-light": "{lime-100}",
+            "lime-dark": "{lime-900}",
+            "green-light": "{green-100}",
+            "green-dark": "{green-900}",
+            "emerald-light": "{emerald-100}",
+            "emerald-dark": "{emerald-900}",
+            "teal-light": "{teal-100}",
+            "teal-dark": "{teal-900}",
+            "cyan-light": "{cyan-100}",
+            "cyan-dark": "{cyan-900}",
+            "sky-light": "{sky-100}",
+            "sky-dark": "{sky-900}",
+            "indigo-light": "{indigo-100}",
+            "indigo-dark": "{indigo-900}",
+            "violet-light": "{violet-100}",
+            "violet-dark": "{violet-900}",
+            "purple-light": "{purple-100}",
+            "purple-dark": "{purple-900}",
+            "fuchsia-light": "{fuchsia-100}",
+            "fuchsia-dark": "{fuchsia-900}",
+            "pink-light": "{pink-100}",
+            "pink-dark": "{pink-900}",
+            "rose-light": "{rose-100}",
+            "rose-dark": "{rose-900}"
+          }
+        }
+      }
+    },
+    "bg-selected-pressed": {
+      "$type": "color",
+      "$value": "{color.blue-200}",
+      "$description": "Alias. A selected item held down.",
       "$extensions": {
         "com.serupa": {
           "themes": {
@@ -1467,90 +1712,365 @@
         }
       }
     },
-    "text-on-brand": {
+    "bg-success": {
       "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. Text and icons on `surface-brand` fills: white in light and dark themes, yellow 950 in Yellow Light and Yellow Dark, whose fills are bright (brand 950 in dark with more contrast, where the fill is brand 300).",
+      "$value": "{color.green-600}",
+      "$description": "Alias. The success fill. Text on it is `fg-on-status`.",
       "$extensions": {
         "com.serupa": {
-          "themes": {
-            "blue-dark": "{white}",
-            "red-light": "{white}",
-            "red-dark": "{white}",
-            "orange-light": "{white}",
-            "orange-dark": "{white}",
-            "amber-light": "{white}",
-            "amber-dark": "{white}",
-            "yellow-light": "{yellow-950}",
-            "yellow-dark": "{yellow-950}",
-            "lime-light": "{white}",
-            "lime-dark": "{white}",
-            "green-light": "{white}",
-            "green-dark": "{white}",
-            "emerald-light": "{white}",
-            "emerald-dark": "{white}",
-            "teal-light": "{white}",
-            "teal-dark": "{white}",
-            "cyan-light": "{white}",
-            "cyan-dark": "{white}",
-            "sky-light": "{white}",
-            "sky-dark": "{white}",
-            "indigo-light": "{white}",
-            "indigo-dark": "{white}",
-            "violet-light": "{white}",
-            "violet-dark": "{white}",
-            "purple-light": "{white}",
-            "purple-dark": "{white}",
-            "fuchsia-light": "{white}",
-            "fuchsia-dark": "{white}",
-            "pink-light": "{white}",
-            "pink-dark": "{white}",
-            "rose-light": "{white}",
-            "rose-dark": "{white}"
-          },
+          "dark": "#16a34a",
           "contrastMore": {
-            "blue-light": "{white}",
-            "blue-dark": "{blue-950}",
-            "red-light": "{white}",
-            "red-dark": "{red-950}",
-            "orange-light": "{white}",
-            "orange-dark": "{orange-950}",
-            "amber-light": "{white}",
-            "amber-dark": "{amber-950}",
-            "yellow-light": "{white}",
-            "yellow-dark": "{yellow-950}",
-            "lime-light": "{white}",
-            "lime-dark": "{lime-950}",
-            "green-light": "{white}",
-            "green-dark": "{green-950}",
-            "emerald-light": "{white}",
-            "emerald-dark": "{emerald-950}",
-            "teal-light": "{white}",
-            "teal-dark": "{teal-950}",
-            "cyan-light": "{white}",
-            "cyan-dark": "{cyan-950}",
-            "sky-light": "{white}",
-            "sky-dark": "{sky-950}",
-            "indigo-light": "{white}",
-            "indigo-dark": "{indigo-950}",
-            "violet-light": "{white}",
-            "violet-dark": "{violet-950}",
-            "purple-light": "{white}",
-            "purple-dark": "{purple-950}",
-            "fuchsia-light": "{white}",
-            "fuchsia-dark": "{fuchsia-950}",
-            "pink-light": "{white}",
-            "pink-dark": "{pink-950}",
-            "rose-light": "{white}",
-            "rose-dark": "{rose-950}"
+            "light": "{green-700}",
+            "dark": "#16a34a"
+          },
+          "lift": {
+            "dark": {
+              "from": "{color.green-600}",
+              "by": 0
+            }
           }
         }
       }
     },
-    "text-brand": {
+    "bg-success-hover": {
+      "$type": "color",
+      "$value": "{color.green-700}",
+      "$description": "Alias. `bg-success` under the pointer: one step darker.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#15803d",
+          "lift": {
+            "dark": {
+              "from": "{color.green-700}",
+              "by": 0
+            }
+          }
+        }
+      }
+    },
+    "bg-success-pressed": {
+      "$type": "color",
+      "$value": "{color.green-800}",
+      "$description": "Alias. `bg-success` held down: two steps darker (the clickable solid Badge).",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#166534",
+          "lift": {
+            "dark": {
+              "from": "{color.green-800}",
+              "by": 0
+            }
+          }
+        }
+      }
+    },
+    "bg-success-subtle": {
+      "$type": "color",
+      "$value": "{color.green-50}",
+      "$description": "Alias. The success tint: Alert, the subtle Badge.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{green-950}"
+        }
+      }
+    },
+    "bg-success-subtle-hover": {
+      "$type": "color",
+      "$value": "{color.green-100}",
+      "$description": "Alias. `bg-success-subtle` under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{green-900}"
+        }
+      }
+    },
+    "bg-warning": {
+      "$type": "color",
+      "$value": "{color.amber-600}",
+      "$description": "Alias. The warning fill. Text on it is `fg-on-status`.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#d97706",
+          "contrastMore": {
+            "light": "{amber-700}",
+            "dark": "#d97706"
+          },
+          "lift": {
+            "dark": {
+              "from": "{color.amber-600}",
+              "by": 0
+            }
+          }
+        }
+      }
+    },
+    "bg-warning-hover": {
+      "$type": "color",
+      "$value": "{color.amber-700}",
+      "$description": "Alias. `bg-warning` under the pointer: one step darker.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#b45309",
+          "lift": {
+            "dark": {
+              "from": "{color.amber-700}",
+              "by": 0
+            }
+          }
+        }
+      }
+    },
+    "bg-warning-pressed": {
+      "$type": "color",
+      "$value": "{color.amber-800}",
+      "$description": "Alias. `bg-warning` held down: two steps darker (the clickable solid Badge).",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#92400e",
+          "lift": {
+            "dark": {
+              "from": "{color.amber-800}",
+              "by": 0
+            }
+          }
+        }
+      }
+    },
+    "bg-warning-subtle": {
+      "$type": "color",
+      "$value": "{color.amber-50}",
+      "$description": "Alias. The warning tint: Alert, the subtle Badge.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{amber-950}"
+        }
+      }
+    },
+    "bg-warning-subtle-hover": {
+      "$type": "color",
+      "$value": "{color.amber-100}",
+      "$description": "Alias. `bg-warning-subtle` under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{amber-900}"
+        }
+      }
+    },
+    "bg-danger": {
+      "$type": "color",
+      "$value": "{color.red-600}",
+      "$description": "Alias. The danger fill. Text on it is `fg-on-status`.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#e22e2c",
+          "lift": {
+            "dark": {
+              "from": "{color.red-600}",
+              "by": 0.0175
+            }
+          }
+        }
+      }
+    },
+    "bg-danger-hover": {
+      "$type": "color",
+      "$value": "{color.red-700}",
+      "$description": "Alias. `bg-danger` under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#bf2422",
+          "lift": {
+            "dark": {
+              "from": "{color.red-700}",
+              "by": 0.0175
+            }
+          }
+        }
+      }
+    },
+    "bg-danger-pressed": {
+      "$type": "color",
+      "$value": "{color.red-800}",
+      "$description": "Alias. `bg-danger` held down.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#9f2220",
+          "lift": {
+            "dark": {
+              "from": "{color.red-800}",
+              "by": 0.0175
+            }
+          }
+        }
+      }
+    },
+    "bg-danger-subtle": {
+      "$type": "color",
+      "$value": "{color.red-50}",
+      "$description": "Alias. The danger tint: Alert, the subtle Badge.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{red-950}"
+        }
+      }
+    },
+    "bg-danger-subtle-hover": {
+      "$type": "color",
+      "$value": "{color.red-100}",
+      "$description": "Alias. `bg-danger-subtle` under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{red-900}"
+        }
+      }
+    },
+    "bg-info": {
+      "$type": "color",
+      "$value": "{color.sky-700}",
+      "$description": "Alias. The info fill. Text on it is `fg-on-status`.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#1e77b0",
+          "contrastMore": {
+            "light": "{sky-800}",
+            "dark": "#1e77b0"
+          },
+          "lift": {
+            "dark": {
+              "from": "{color.sky-700}",
+              "by": 0.0455
+            }
+          }
+        }
+      }
+    },
+    "bg-info-hover": {
+      "$type": "color",
+      "$value": "{color.sky-800}",
+      "$description": "Alias. `bg-info` under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#1d6693",
+          "lift": {
+            "dark": {
+              "from": "{color.sky-800}",
+              "by": 0.0455
+            }
+          }
+        }
+      }
+    },
+    "bg-info-pressed": {
+      "$type": "color",
+      "$value": "{color.sky-900}",
+      "$description": "Alias. `bg-info` held down: two steps darker (the clickable solid Badge).",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#1d577c",
+          "lift": {
+            "dark": {
+              "from": "{color.sky-900}",
+              "by": 0.0455
+            }
+          }
+        }
+      }
+    },
+    "bg-info-subtle": {
+      "$type": "color",
+      "$value": "{color.sky-50}",
+      "$description": "Alias. The info tint: Alert, the subtle Badge.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{sky-950}"
+        }
+      }
+    },
+    "bg-info-subtle-hover": {
+      "$type": "color",
+      "$value": "{color.sky-100}",
+      "$description": "Alias. `bg-info-subtle` under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{sky-900}"
+        }
+      }
+    },
+    "backdrop": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0941,
+          0.0941,
+          0.1059
+        ],
+        "hex": "#18181b",
+        "alpha": 0.502
+      },
+      "$description": "Alias. The dimmed backdrop behind dialogs and drawers (zinc-900 at 50% in light themes, zinc-950 at 70% in dark).",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#09090bb3"
+        }
+      }
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.zinc-900}",
+      "$description": "Alias. Body text and headings.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-50}",
+          "contrastMore": {
+            "light": "{zinc-950}",
+            "dark": "{white}"
+          }
+        }
+      }
+    },
+    "fg-secondary": {
+      "$type": "color",
+      "$value": "{color.zinc-600}",
+      "$description": "Alias. Secondary text: descriptions, labels of less importance.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-300}",
+          "contrastMore": {
+            "light": "{zinc-700}",
+            "dark": "{zinc-300}"
+          }
+        }
+      }
+    },
+    "fg-muted": {
+      "$type": "color",
+      "$value": "{color.zinc-500}",
+      "$description": "Alias. The quietest text: hints, placeholders, disabled text. Below 4.5:1 on purpose as a placeholder on `bg-control` in dark (4.07:1) and on a light read-only fill (4.4:1).",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-400}",
+          "contrastMore": {
+            "light": "{zinc-700}",
+            "dark": "{zinc-300}"
+          }
+        }
+      }
+    },
+    "fg-inverse": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Alias. Text on `bg-inverse`.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-900}"
+        }
+      }
+    },
+    "fg-brand": {
       "$type": "color",
       "$value": "{color.blue-600}",
-      "$description": "Alias. Brand text, links, icons, lines and borders: what `surface-brand` is as a fill, 4.5:1 as text on `surface`, `surface-sunken` and the tints. Light themes: the same shade as `surface-brand`; dark themes: brand 400, which a dark page needs for text. More contrast: brand 800 / brand 300, 7:1+ on `surface` and `surface-brand-subtle`.",
+      "$description": "Alias. Brand text: links, the secondary Button's label, selected tabs, brand icons.",
       "$extensions": {
         "com.serupa": {
           "themes": {
@@ -1627,10 +2147,10 @@
         }
       }
     },
-    "text-brand-hover": {
+    "fg-brand-hover": {
       "$type": "color",
       "$value": "{color.blue-700}",
-      "$description": "Alias. `text-brand` on hover: a link or a secondary button's text under the pointer. One step past `text-brand` (darker in light themes, lighter in dark).",
+      "$description": "Alias. `fg-brand` under the pointer.",
       "$extensions": {
         "com.serupa": {
           "themes": {
@@ -1707,573 +2227,273 @@
         }
       }
     },
-    "surface-secondary": {
+    "fg-brand-pressed": {
       "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. Secondary button fill; hover fill for outline and ghost buttons.",
+      "$value": "{color.blue-800}",
+      "$description": "Alias. `fg-brand` held down: one step past hover.",
       "$extensions": {
         "com.serupa": {
-          "dark": "{zinc-700}"
+          "themes": {
+            "blue-dark": "{blue-200}",
+            "red-light": "{red-900}",
+            "red-dark": "{red-200}",
+            "orange-light": "{orange-900}",
+            "orange-dark": "{orange-200}",
+            "amber-light": "{amber-900}",
+            "amber-dark": "{amber-200}",
+            "yellow-light": "{yellow-900}",
+            "yellow-dark": "{yellow-200}",
+            "lime-light": "{lime-900}",
+            "lime-dark": "{lime-200}",
+            "green-light": "{green-900}",
+            "green-dark": "{green-200}",
+            "emerald-light": "{emerald-900}",
+            "emerald-dark": "{emerald-200}",
+            "teal-light": "{teal-900}",
+            "teal-dark": "{teal-200}",
+            "cyan-light": "{cyan-900}",
+            "cyan-dark": "{cyan-200}",
+            "sky-light": "{sky-900}",
+            "sky-dark": "{sky-200}",
+            "indigo-light": "{indigo-800}",
+            "indigo-dark": "{indigo-200}",
+            "violet-light": "{violet-800}",
+            "violet-dark": "{violet-200}",
+            "purple-light": "{purple-800}",
+            "purple-dark": "{purple-200}",
+            "fuchsia-light": "{fuchsia-900}",
+            "fuchsia-dark": "{fuchsia-200}",
+            "pink-light": "{pink-900}",
+            "pink-dark": "{pink-200}",
+            "rose-light": "{rose-900}",
+            "rose-dark": "{rose-200}"
+          },
+          "contrastMore": {
+            "blue-light": "{blue-900}",
+            "blue-dark": "{blue-200}",
+            "red-light": "{red-950}",
+            "red-dark": "{red-200}",
+            "orange-light": "{orange-950}",
+            "orange-dark": "{orange-200}",
+            "amber-light": "{amber-950}",
+            "amber-dark": "{amber-200}",
+            "yellow-light": "{yellow-950}",
+            "yellow-dark": "{yellow-200}",
+            "lime-light": "{lime-950}",
+            "lime-dark": "{lime-200}",
+            "green-light": "{green-950}",
+            "green-dark": "{green-200}",
+            "emerald-light": "{emerald-900}",
+            "emerald-dark": "{emerald-200}",
+            "teal-light": "{teal-900}",
+            "teal-dark": "{teal-200}",
+            "cyan-light": "{cyan-950}",
+            "cyan-dark": "{cyan-200}",
+            "sky-light": "{sky-900}",
+            "sky-dark": "{sky-200}",
+            "indigo-light": "{indigo-800}",
+            "indigo-dark": "{indigo-200}",
+            "violet-light": "{violet-900}",
+            "violet-dark": "{violet-200}",
+            "purple-light": "{purple-900}",
+            "purple-dark": "{purple-200}",
+            "fuchsia-light": "{fuchsia-950}",
+            "fuchsia-dark": "{fuchsia-200}",
+            "pink-light": "{pink-900}",
+            "pink-dark": "{pink-200}",
+            "rose-light": "{rose-950}",
+            "rose-dark": "{rose-200}"
+          }
         }
       }
     },
-    "surface-secondary-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. Hover state of `surface-secondary`.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-600}"
-        }
-      }
-    },
-    "surface-secondary-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-300}",
-      "$description": "Alias. Pressed state of `surface-secondary`, a step past `surface-secondary-hover` (`surface-pressed` is the same gray as `surface-secondary-hover` in dark).",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-500}"
-        }
-      }
-    },
-    "surface-highlight": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "The keyboard-highlighted item in a list: Menu items, Combobox and TimePicker options, the Sidebar's current page. In light the same zinc-100 as `surface-secondary` (about 1.1:1 on `surface`); in dark it shares `surface-secondary`'s zinc-700 (1.7:1 on `surface`, 1.4:1 on `surface-raised`), with no bar by default (`surface-highlight-indicator`). Text on it keeps 4.5:1.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-700}"
-        }
-      }
-    },
-    "surface-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. The fill while a row, tab, day or page button is held down (`:active`): one step past its hover. `text` keeps 7:1+ on it.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-700}"
-        }
-      }
-    },
-    "surface": {
+    "fg-on-brand": {
       "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. Card, panel and bar background (white light, zinc-900 dark). The page behind them is `background`.",
+      "$description": "Alias. Text on `bg-brand`.",
       "$extensions": {
         "com.serupa": {
-          "dark": "{zinc-900}"
-        }
-      }
-    },
-    "background": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. The page itself: the <html> and <body> background, and a data-mode or data-theme section's. White in light, as `surface`; in dark zinc-950, a step below the zinc-900 cards, panels and bars on it, so they and every control (fields, buttons, SegmentedControl's track) sit lighter than the page.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-950}"
-        }
-      }
-    },
-    "surface-sunken": {
-      "$type": "color",
-      "$value": "{color.zinc-50}",
-      "$description": "Alias. Secondary panels, sidebars, table headers, filled Cards and wells: recessed, so a step below `surface` in both modes (zinc-50 under white in light, zinc-950 under zinc-900 in dark). A recess, so never the fill of something you press: controls use `control`.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-950}"
-        }
-      }
-    },
-    "control": {
-      "$type": "color",
-      "$value": "{color.zinc-50}",
-      "$description": "Alias. The fill of a control that is its own surface rather than a field: SegmentedControl's track, FileUpload's drop zone. zinc-50 in light, as `surface-sunken`; in dark a step above the zinc-950 page (zinc-900), so a control is never darker than the surface it sits on.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-900}"
-        }
-      }
-    },
-    "control-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. `control` under the pointer: one step up.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-800}"
-        }
-      }
-    },
-    "control-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. `control` while held down (FileUpload's drop zone): one step past `control-hover`.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-700}"
-        }
-      }
-    },
-    "control-raised": {
-      "$type": "color",
-      "$value": "{color.zinc-50}",
-      "$description": "Alias. `control` on a raised layer (a Dialog, Popover or Drawer): in dark the raised zinc-800, so the control is never darker than the layer under it.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-800}"
-        }
-      }
-    },
-    "control-raised-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. `control-raised` under the pointer.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-700}"
-        }
-      }
-    },
-    "control-raised-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. `control-raised` while held down.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-600}"
-        }
-      }
-    },
-    "control-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. A disabled control's fill.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-900}"
-        }
-      }
-    },
-    "control-raised-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. A disabled control's fill on a raised layer.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-800}"
-        }
-      }
-    },
-    "surface-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. A row or item on `surface` under the pointer, a selected row, a striped row (List, Table, InlineEdit): a step off `surface` in every theme (zinc-100 light, the same as `surface-highlight`; zinc-800 dark). Gray text on it reads `text-secondary`.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-800}"
-        }
-      }
-    },
-    "surface-raised-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. A List or InlineEdit row under the pointer or selected on a raised or floating surface (an elevated Card, a Popover, Dialog or Drawer): zinc-100 in light; in dark #333338, a step above zinc-800: zinc-800 and zinc-700 mixed half and half in sRGB (`color-mix(in srgb, zinc-800, zinc-700)`), so it sits between two palette steps rather than adding one, and muted text keeps 4.5:1 on it. Gray text on it reads `text-secondary`.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-700}"
-        }
-      }
-    },
-    "surface-raised-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. A row or item on a raised layer while held down (`:active`): one step past `surface-raised-hover` (zinc-200 light, zinc-600 dark).",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-600}"
-        }
-      }
-    },
-    "surface-raised": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. A raised card (Card `elevated`). One step up from `surface` in dark, where a shadow doesn't show.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-800}"
-        }
-      }
-    },
-    "field": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. Background of text inputs, selects and other form fields: white in light, zinc-800 in dark, a fill that sets a field apart from the page and cards around it.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-800}"
-        }
-      }
-    },
-    "field-readonly": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. Background of a read-only field: a step flatter than `field` (zinc-100 in light, zinc-900 in dark), so it reads as not editable while its `field-border` still outlines it. The same as `field-disabled`; gray text in it (a placeholder, an affix, a count) reads `text-secondary`, since `field-placeholder` is 4.4:1 on it.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-900}"
-        }
-      }
-    },
-    "field-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. A disabled field's fill: the same as `field-readonly` (zinc-100 in light, zinc-900 in dark); the muted text and `field-border-disabled` tell them apart.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-900}"
-        }
-      }
-    },
-    "field-raised-readonly": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. `field-readonly` on a raised layer: in dark the layer's own zinc-800, as a readonly field sinks to the layer under it.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-800}"
-        }
-      }
-    },
-    "field-raised-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. `field-disabled` on a raised layer.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-800}"
-        }
-      }
-    },
-    "text-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. The text, icon and mark of anything disabled, in place of fading it: the same neutral in every brand, so a disabled primary, danger or brand control reads as off, never as a faint version of itself. At least 3:1 on `surface-disabled` and the surfaces (4.5:1 with more contrast).",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-400}",
+          "themes": {
+            "blue-dark": "{white}",
+            "red-light": "{white}",
+            "red-dark": "{white}",
+            "orange-light": "{white}",
+            "orange-dark": "{white}",
+            "amber-light": "{white}",
+            "amber-dark": "{white}",
+            "yellow-light": "{yellow-950}",
+            "yellow-dark": "{yellow-950}",
+            "lime-light": "{white}",
+            "lime-dark": "{white}",
+            "green-light": "{white}",
+            "green-dark": "{white}",
+            "emerald-light": "{white}",
+            "emerald-dark": "{white}",
+            "teal-light": "{white}",
+            "teal-dark": "{white}",
+            "cyan-light": "{white}",
+            "cyan-dark": "{white}",
+            "sky-light": "{white}",
+            "sky-dark": "{white}",
+            "indigo-light": "{white}",
+            "indigo-dark": "{white}",
+            "violet-light": "{white}",
+            "violet-dark": "{white}",
+            "purple-light": "{white}",
+            "purple-dark": "{white}",
+            "fuchsia-light": "{white}",
+            "fuchsia-dark": "{white}",
+            "pink-light": "{white}",
+            "pink-dark": "{white}",
+            "rose-light": "{white}",
+            "rose-dark": "{white}"
+          },
           "contrastMore": {
-            "light": "{zinc-700}",
-            "dark": "{zinc-300}"
+            "blue-light": "{white}",
+            "blue-dark": "{blue-950}",
+            "red-light": "{white}",
+            "red-dark": "{red-950}",
+            "orange-light": "{white}",
+            "orange-dark": "{orange-950}",
+            "amber-light": "{white}",
+            "amber-dark": "{amber-950}",
+            "yellow-light": "{white}",
+            "yellow-dark": "{yellow-950}",
+            "lime-light": "{white}",
+            "lime-dark": "{lime-950}",
+            "green-light": "{white}",
+            "green-dark": "{green-950}",
+            "emerald-light": "{white}",
+            "emerald-dark": "{emerald-950}",
+            "teal-light": "{white}",
+            "teal-dark": "{teal-950}",
+            "cyan-light": "{white}",
+            "cyan-dark": "{cyan-950}",
+            "sky-light": "{white}",
+            "sky-dark": "{sky-950}",
+            "indigo-light": "{white}",
+            "indigo-dark": "{indigo-950}",
+            "violet-light": "{white}",
+            "violet-dark": "{violet-950}",
+            "purple-light": "{white}",
+            "purple-dark": "{purple-950}",
+            "fuchsia-light": "{white}",
+            "fuchsia-dark": "{fuchsia-950}",
+            "pink-light": "{white}",
+            "pink-dark": "{pink-950}",
+            "rose-light": "{white}",
+            "rose-dark": "{rose-950}"
           }
         }
       }
     },
-    "surface-disabled": {
+    "fg-success": {
       "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. The fill of a disabled control that has one (a checked box, a switch's track, a slider's fill, the selected segment): a neutral a step off the page, whatever its color when on.",
+      "$value": "{color.green-700}",
+      "$description": "Alias. Success text: messages, the outline Badge's label, icons.",
       "$extensions": {
         "com.serupa": {
-          "dark": "{zinc-800}"
-        }
-      }
-    },
-    "border-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-300}",
-      "$description": "Alias. The edge of a disabled control: a box, a track, a field's border.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-700}"
-        }
-      }
-    },
-    "surface-highlight-indicator": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "The 2px bar at the start of the highlighted item in a dropdown list: Menu items, and Combobox, Select, TimePicker, MentionInput and CommandPalette options. By default it is the same color as `surface-highlight` in every theme (change both together), so no bar shows and the gray fill alone marks the item: under the 3:1 WCAG 1.4.11 asks, a deliberate design choice, as with `field-border`. The item is also the one the screen reader names and the one Enter picks. More contrast (`data-contrast=\"more\"` or the system setting) turns the bar `text`-dark, 3:1+ on `surface-highlight`, and forced colors outline the item in `Highlight`.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-700}",
+          "dark": "{green-300}",
           "contrastMore": {
-            "light": "{zinc-950}",
-            "dark": "{white}"
+            "light": "{green-900}",
+            "dark": "{green-200}"
           }
         }
       }
     },
-    "field-border": {
+    "fg-warning": {
       "$type": "color",
-      "$value": "{color.zinc-300}",
-      "$description": "Alias. Border of form fields (Input, Textarea, Select, Combobox, the pickers, Checkbox, Radio, PinInput) and SegmentedControl's track: a soft line, zinc-300 in light and zinc-700 in dark, a step lighter than the zinc-800 field. It is under the 3:1 WCAG 1.4.11 asks of a control's boundary, a deliberate design choice: the field also shows by its label above it, and in dark by its zinc-800 fill, hover and focus are stronger, and more contrast (`data-contrast=\"more\"` or the system setting) brings back a 3:1+ border. Other controls' edges use `border-strong`.",
+      "$value": "{color.amber-700}",
+      "$description": "Alias. Warning text: messages, the outline Badge's label, icons.",
       "$extensions": {
         "com.serupa": {
-          "dark": "{zinc-600}",
+          "dark": "{amber-300}",
           "contrastMore": {
-            "light": "{zinc-700}",
-            "dark": "{zinc-300}"
+            "light": "{amber-900}",
+            "dark": "{amber-200}"
           }
         }
       }
     },
-    "field-border-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-400}",
-      "$description": "Alias. Field border on hover: the resting `field-border` one gray step stronger (zinc-400 in light, zinc-600 in dark), so the field answers the pointer without taking the accent, which stays for focus.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-500}",
-          "contrastMore": {
-            "light": "{zinc-900}",
-            "dark": "{zinc-100}"
-          }
-        }
-      }
-    },
-    "field-border-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. Field border while held down (Checkbox's box, Radio's circle): `field-border-hover` one gray step stronger again (zinc-500 in light, zinc-500 in dark).",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-400}",
-          "contrastMore": {
-            "light": "{zinc-950}",
-            "dark": "{zinc-50}"
-          }
-        }
-      }
-    },
-    "field-border-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. A disabled field's border: a step softer than `field-border` in light, so it reads as off.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-700}"
-        }
-      }
-    },
-    "field-border-raised": {
-      "$type": "color",
-      "$value": "{color.zinc-300}",
-      "$description": "Alias. `field-border` on a raised layer: one step up in dark, as `field-raised` is.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-500}",
-          "contrastMore": {
-            "light": "{zinc-700}",
-            "dark": "{zinc-300}"
-          }
-        }
-      }
-    },
-    "field-border-raised-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-400}",
-      "$description": "Alias. `field-border-raised` under the pointer.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-400}",
-          "contrastMore": {
-            "light": "{zinc-900}",
-            "dark": "{zinc-100}"
-          }
-        }
-      }
-    },
-    "field-border-raised-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. `field-border-raised` while held down.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-300}",
-          "contrastMore": {
-            "light": "{zinc-950}",
-            "dark": "{zinc-50}"
-          }
-        }
-      }
-    },
-    "field-border-raised-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. `field-border-disabled` on a raised layer.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-600}"
-        }
-      }
-    },
-    "field-raised": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. `field` on a raised or floating surface (Dialog, Drawer, Popover, an elevated Card, a bg-surface-raised or bg-surface-overlay panel), which set `--field` to it: white in light; in dark a step above the zinc-800 overlay (#333338, zinc-800 and zinc-700 mixed half and half, as `surface-raised-hover`), so a field in a dialog still stands out from it instead of matching it. `surface-raised-hover` and `surface-raised-pressed` already sit a step past it.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-700}"
-        }
-      }
-    },
-    "field-border-invalid": {
-      "$type": "color",
-      "$value": "{color.red-600}",
-      "$description": "Alias. An invalid field's border: `surface-danger` (red 600), 3:1+ on `field` and `surface`. Its own alias so a theme whose field fill is lighter can take a lighter red.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{red-500}"
-        }
-      }
-    },
-    "field-border-invalid-hover": {
+    "fg-danger": {
       "$type": "color",
       "$value": "{color.red-700}",
-      "$description": "Alias. `field-border-invalid` under the pointer: one step stronger.",
+      "$description": "Alias. Danger text: messages, the outline Badge's label, icons.",
       "$extensions": {
         "com.serupa": {
-          "dark": "{red-400}"
-        }
-      }
-    },
-    "field-border-invalid-pressed": {
-      "$type": "color",
-      "$value": "{color.red-800}",
-      "$description": "Alias. `field-border-invalid` while held down.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{red-300}"
-        }
-      }
-    },
-    "field-placeholder": {
-      "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. Placeholder text in form fields, and the other muted text inside a field: a prefix or suffix, a character count, the Caps Lock hint (4.5:1+ on `field` and `field-readonly`). Placeholders are hints, never labels.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-400}",
+          "dark": "{red-300}",
           "contrastMore": {
-            "light": "{zinc-600}",
-            "dark": "{zinc-300}"
+            "light": "{red-900}",
+            "dark": "{red-200}"
           }
         }
       }
     },
-    "field-raised-placeholder": {
+    "fg-info": {
       "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. `field-placeholder` in a field on a raised layer: in dark a step lighter, as zinc-400 is 4.07:1 on the zinc-700 `field-raised`.",
+      "$value": "{color.sky-700}",
+      "$description": "Alias. Info text: messages, the outline Badge's label, icons.",
       "$extensions": {
         "com.serupa": {
-          "dark": "{zinc-300}",
+          "dark": "{sky-300}",
           "contrastMore": {
-            "light": "{zinc-600}",
-            "dark": "{zinc-300}"
+            "light": "{sky-900}",
+            "dark": "{sky-200}"
           }
         }
       }
     },
-    "backdrop": {
+    "fg-on-status": {
       "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.0941,
-          0.0941,
-          0.1059
-        ],
-        "hex": "#18181b",
-        "alpha": 0.502
-      },
-      "$description": "Alias. The dimmed backdrop behind dialogs and drawers (zinc-900 at 50% in light themes, zinc-950 at 70% in dark).",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "#09090bb3"
-        }
-      }
-    },
-    "border-picture": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0,
-          0,
-          0
-        ],
-        "hex": "#000000",
-        "alpha": 0.102
-      },
-      "$description": "Alias. A hairline just inside a photo's edge (Image, Avatar), so a picture with a white or black background keeps its shape on a page of the same color: black at 10% in light themes, white at 10% in dark.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "#ffffff1a"
-        }
-      }
-    },
-    "surface-inverse": {
-      "$type": "color",
-      "$value": "{color.zinc-900}",
-      "$description": "Alias. Contrasting blocks: tooltips, inverse banners.",
+      "$value": "{color.white}",
+      "$description": "Alias. Text on the four status fills. White on `bg-success` (3.3:1) and `bg-warning` (3.2:1) is below 4.5:1, accepted on purpose; from the hover step on it passes.",
       "$extensions": {
         "com.serupa": {
           "dark": "{white}"
         }
       }
     },
-    "text": {
+    "fg-link-visited": {
       "$type": "color",
-      "$value": "{color.zinc-900}",
-      "$description": "Alias. Body text and headings on `surface`.",
+      "$value": "{color.violet-700}",
+      "$description": "Alias. A visited link in Prose.",
       "$extensions": {
         "com.serupa": {
-          "dark": "{zinc-50}",
-          "contrastMore": {
-            "light": "{zinc-950}",
-            "dark": "{white}"
+          "themes": {
+            "blue-dark": "{violet-300}",
+            "red-light": "{violet-700}",
+            "red-dark": "{violet-300}",
+            "orange-light": "{violet-700}",
+            "orange-dark": "{violet-300}",
+            "amber-light": "{violet-700}",
+            "amber-dark": "{violet-300}",
+            "yellow-light": "{violet-700}",
+            "yellow-dark": "{violet-300}",
+            "lime-light": "{violet-700}",
+            "lime-dark": "{violet-300}",
+            "green-light": "{violet-700}",
+            "green-dark": "{violet-300}",
+            "emerald-light": "{violet-700}",
+            "emerald-dark": "{violet-300}",
+            "teal-light": "{violet-700}",
+            "teal-dark": "{violet-300}",
+            "cyan-light": "{violet-700}",
+            "cyan-dark": "{violet-300}",
+            "sky-light": "{violet-700}",
+            "sky-dark": "{violet-300}",
+            "indigo-light": "{fuchsia-700}",
+            "indigo-dark": "{fuchsia-300}",
+            "violet-light": "{fuchsia-700}",
+            "violet-dark": "{fuchsia-300}",
+            "purple-light": "{fuchsia-700}",
+            "purple-dark": "{fuchsia-300}",
+            "fuchsia-light": "{violet-700}",
+            "fuchsia-dark": "{violet-300}",
+            "pink-light": "{violet-700}",
+            "pink-dark": "{violet-300}",
+            "rose-light": "{violet-700}",
+            "rose-dark": "{violet-300}"
           }
-        }
-      }
-    },
-    "text-muted": {
-      "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. Secondary text, captions, placeholders (4.5:1+ on `surface` in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-400}",
-          "contrastMore": {
-            "light": "{zinc-700}",
-            "dark": "{zinc-300}"
-          }
-        }
-      }
-    },
-    "text-secondary": {
-      "$type": "color",
-      "$value": "{color.zinc-600}",
-      "$description": "Alias. Secondary text inside a shaded row (`surface-hover`, `surface-raised-hover`: hovered, selected or striped), where `text-muted` would fall under 4.5:1 on zinc-100: zinc-600 in light, `text-muted`'s zinc-400 in dark. 4.5:1+ on either fill in every theme.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-300}",
-          "contrastMore": {
-            "light": "{zinc-700}",
-            "dark": "{zinc-300}"
-          }
-        }
-      }
-    },
-    "text-inverse": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. Text on `surface-inverse`.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-900}"
         }
       }
     },
@@ -2294,54 +2514,12 @@
     "border-strong": {
       "$type": "color",
       "$value": "{color.zinc-300}",
-      "$description": "Alias. Emphasized dividers and outlines. Form fields use `field-border` (softer by design; `border-strong` meets 3:1).",
+      "$description": "Alias. An edge or line that stands out more than `border` but isn't a control's outline: outline Badges and tags, Kbd, blockquote bars, connector lines. A soft edge on purpose.",
       "$extensions": {
         "com.serupa": {
           "dark": "{zinc-700}",
           "contrastMore": {
             "light": "{zinc-600}",
-            "dark": "{zinc-300}"
-          }
-        }
-      }
-    },
-    "track": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. The empty part of a track: Switch off, Slider, Meter and Progress, at the level Apple's controls use (zinc-200 in light, zinc-700 in dark). The thumb, fill or edge on it carries the 3:1.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-700}",
-          "contrastMore": {
-            "light": "{zinc-500}",
-            "dark": "{zinc-400}"
-          }
-        }
-      }
-    },
-    "track-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-300}",
-      "$description": "Alias. The empty part of a track under the pointer, a step darker than `track` (Switch off: zinc-300 in light, zinc-600 in dark). A fill, not an edge.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-600}",
-          "contrastMore": {
-            "light": "{zinc-600}",
-            "dark": "{zinc-300}"
-          }
-        }
-      }
-    },
-    "track-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. The empty part of a track while held down, a step past `track-hover` (Switch off: zinc-500 in light, zinc-400 in dark). A fill, not an edge.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-400}",
-          "contrastMore": {
-            "light": "{zinc-700}",
             "dark": "{zinc-300}"
           }
         }
@@ -2350,10 +2528,211 @@
     "border-raised": {
       "$type": "color",
       "$value": "{color.zinc-200}",
-      "$description": "Alias. The edge of a top-layer surface (Menu, Popover, Dialog, Drawer, Toast, the picker lists), and the lines inside it. In dark it is one step stronger than `border`, so a menu stands off the page.",
+      "$description": "Alias. The edge of anything floating above the page (Menu, Popover, Dialog, Drawer, Toast, picker lists) and the lines inside it: one step stronger than `border` in dark.",
       "$extensions": {
         "com.serupa": {
           "dark": "{zinc-700}"
+        }
+      }
+    },
+    "border-control": {
+      "$type": "color",
+      "$value": "{color.zinc-300}",
+      "$description": "Alias. The outline of a field or control, also when read-only or disabled.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-500}",
+          "contrastMore": {
+            "light": "{zinc-700}",
+            "dark": "{zinc-300}"
+          }
+        }
+      }
+    },
+    "border-control-hover": {
+      "$type": "color",
+      "$value": "{color.zinc-400}",
+      "$description": "Alias. A control's outline under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-400}",
+          "contrastMore": {
+            "light": "{zinc-900}",
+            "dark": "{zinc-100}"
+          }
+        }
+      }
+    },
+    "border-control-pressed": {
+      "$type": "color",
+      "$value": "{color.zinc-500}",
+      "$description": "Alias. A control's outline held down or being typed in.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{zinc-300}",
+          "contrastMore": {
+            "light": "{zinc-950}",
+            "dark": "{zinc-50}"
+          }
+        }
+      }
+    },
+    "border-brand": {
+      "$type": "color",
+      "$value": "{color.blue-600}",
+      "$description": "Alias. The brand edge, the shade of the brand fill: a checked control's edge (it blends into the fill), the secondary Button and the primary outline Badge.",
+      "$extensions": {
+        "com.serupa": {
+          "themes": {
+            "blue-dark": "#2b6af2",
+            "red-light": "{red-700}",
+            "red-dark": "#d13832",
+            "orange-light": "{orange-700}",
+            "orange-dark": "#c94817",
+            "amber-light": "{amber-700}",
+            "amber-dark": "#bb5915",
+            "yellow-light": "{yellow-700}",
+            "yellow-dark": "{yellow-400}",
+            "lime-light": "{lime-700}",
+            "lime-dark": "#538219",
+            "green-light": "{green-700}",
+            "green-dark": "#1f8643",
+            "emerald-light": "{emerald-700}",
+            "emerald-dark": "#18815f",
+            "teal-light": "{teal-700}",
+            "teal-dark": "#1e7e76",
+            "cyan-light": "{cyan-700}",
+            "cyan-dark": "#1b7b97",
+            "sky-light": "{sky-700}",
+            "sky-dark": "#1e77b0",
+            "indigo-light": "{indigo-600}",
+            "indigo-dark": "#5d5afa",
+            "violet-light": "{violet-600}",
+            "violet-dark": "#8648fa",
+            "purple-light": "{purple-600}",
+            "purple-dark": "#9a3cf2",
+            "fuchsia-light": "{fuchsia-700}",
+            "fuchsia-dark": "#b636c3",
+            "pink-light": "{pink-700}",
+            "pink-dark": "#d02f6b",
+            "rose-light": "{rose-700}",
+            "rose-dark": "#d4304d"
+          },
+          "contrastMore": {
+            "blue-light": "{blue-800}",
+            "blue-dark": "{blue-300}",
+            "red-light": "{red-900}",
+            "red-dark": "{red-300}",
+            "orange-light": "{orange-900}",
+            "orange-dark": "{orange-300}",
+            "amber-light": "{amber-900}",
+            "amber-dark": "{amber-300}",
+            "yellow-light": "{yellow-900}",
+            "yellow-dark": "{yellow-300}",
+            "lime-light": "{lime-900}",
+            "lime-dark": "{lime-300}",
+            "green-light": "{green-900}",
+            "green-dark": "{green-300}",
+            "emerald-light": "{emerald-800}",
+            "emerald-dark": "{emerald-300}",
+            "teal-light": "{teal-800}",
+            "teal-dark": "{teal-300}",
+            "cyan-light": "{cyan-900}",
+            "cyan-dark": "{cyan-300}",
+            "sky-light": "{sky-800}",
+            "sky-dark": "{sky-300}",
+            "indigo-light": "{indigo-700}",
+            "indigo-dark": "{indigo-300}",
+            "violet-light": "{violet-800}",
+            "violet-dark": "{violet-300}",
+            "purple-light": "{purple-800}",
+            "purple-dark": "{purple-300}",
+            "fuchsia-light": "{fuchsia-900}",
+            "fuchsia-dark": "{fuchsia-300}",
+            "pink-light": "{pink-800}",
+            "pink-dark": "{pink-300}",
+            "rose-light": "{rose-900}",
+            "rose-dark": "{rose-300}"
+          }
+        }
+      }
+    },
+    "border-success": {
+      "$type": "color",
+      "$value": "{color.green-600}",
+      "$description": "Alias. A success outline: the outline Badge. 3:1 or more.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{green-500}"
+        }
+      }
+    },
+    "border-warning": {
+      "$type": "color",
+      "$value": "{color.amber-600}",
+      "$description": "Alias. A warning outline: the outline Badge. 3:1 or more.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{amber-500}"
+        }
+      }
+    },
+    "border-danger": {
+      "$type": "color",
+      "$value": "{color.red-600}",
+      "$description": "Alias. A danger outline: the outline Badge, the destructive Button, an invalid field. 3:1 or more.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{red-500}"
+        }
+      }
+    },
+    "border-info": {
+      "$type": "color",
+      "$value": "{color.sky-700}",
+      "$description": "Alias. A info outline: the outline Badge. 3:1 or more.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{sky-500}"
+        }
+      }
+    },
+    "border-danger-hover": {
+      "$type": "color",
+      "$value": "{color.red-700}",
+      "$description": "Alias. An invalid field under the pointer.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{red-400}"
+        }
+      }
+    },
+    "border-danger-pressed": {
+      "$type": "color",
+      "$value": "{color.red-800}",
+      "$description": "Alias. An invalid field held down or being typed in.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "{red-300}"
+        }
+      }
+    },
+    "picture-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.102
+      },
+      "$description": "Alias. A hairline just inside a photo's edge (Image, Avatar), so a picture with a white or black background keeps its shape on a page of the same color: black at 10% in light themes, white at 10% in dark.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#ffffff1a"
         }
       }
     },
@@ -2433,430 +2812,6 @@
             "pink-dark": "{pink-300}",
             "rose-light": "{rose-700}",
             "rose-dark": "{rose-300}"
-          }
-        }
-      }
-    },
-    "surface-success": {
-      "$type": "color",
-      "$value": "{color.green-600}",
-      "$description": "Alias. Success icons and fills (3:1): green-600 in light, a touch lighter in dark (#23a950), as every dark fill is (ADR-0026). For success text use `text-success`.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "#23a950",
-          "contrastMore": {
-            "light": "{green-700}",
-            "dark": "{green-300}"
-          },
-          "lift": {
-            "dark": {
-              "from": "{color.green-600}",
-              "by": 0.02
-            }
-          }
-        }
-      }
-    },
-    "surface-success-subtle": {
-      "$type": "color",
-      "$value": "{color.green-50}",
-      "$description": "Alias. Success alert / badge background.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{green-950}"
-        }
-      }
-    },
-    "text-success": {
-      "$type": "color",
-      "$value": "{color.green-700}",
-      "$description": "Alias. Success text on `surface`, `surface-sunken` and `surface-success-subtle` (4.5:1+ in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{green-300}",
-          "contrastMore": {
-            "light": "{green-900}",
-            "dark": "{green-200}"
-          }
-        }
-      }
-    },
-    "surface-success-hover": {
-      "$type": "color",
-      "$value": "{color.green-500}",
-      "$description": "Alias. Hover / pressed state of `surface-success` fills; `text-on-success` stays 4.5:1+ on it.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "#2ecc64",
-          "lift": {
-            "dark": {
-              "from": "{color.green-500}",
-              "by": 0.02
-            }
-          }
-        }
-      }
-    },
-    "text-on-success": {
-      "$type": "color",
-      "$value": "{color.green-950}",
-      "$description": "Alias. Text and icons on `surface-success` fills (4.5:1+ in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{green-950}",
-          "contrastMore": {
-            "light": "{white}",
-            "dark": "{green-950}"
-          }
-        }
-      }
-    },
-    "surface-success-subtle-hover": {
-      "$type": "color",
-      "$value": "{color.green-100}",
-      "$description": "Alias. Hover fill of an interactive `surface-success-subtle` surface; `text-success` stays 4.5:1+ on it.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{green-900}"
-        }
-      }
-    },
-    "border-success": {
-      "$type": "color",
-      "$value": "{color.green-300}",
-      "$description": "Alias. Border of a success outline control or callout.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{green-800}"
-        }
-      }
-    },
-    "surface-warning": {
-      "$type": "color",
-      "$value": "{color.amber-600}",
-      "$description": "Alias. Warning icons and fills: amber-600 in light, a touch lighter in dark (#e07d17); put dark text on it. For warning text use `text-warning`.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "#e07d17",
-          "contrastMore": {
-            "light": "{amber-700}",
-            "dark": "{amber-300}"
-          },
-          "lift": {
-            "dark": {
-              "from": "{color.amber-600}",
-              "by": 0.02
-            }
-          }
-        }
-      }
-    },
-    "surface-warning-subtle": {
-      "$type": "color",
-      "$value": "{color.amber-50}",
-      "$description": "Alias. Warning alert / badge background.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{amber-950}"
-        }
-      }
-    },
-    "text-warning": {
-      "$type": "color",
-      "$value": "{color.amber-700}",
-      "$description": "Alias. Warning text on `surface`, `surface-sunken` and `surface-warning-subtle` (4.5:1+ in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{amber-300}",
-          "contrastMore": {
-            "light": "{amber-900}",
-            "dark": "{amber-200}"
-          }
-        }
-      }
-    },
-    "surface-warning-hover": {
-      "$type": "color",
-      "$value": "{color.amber-500}",
-      "$description": "Alias. Hover / pressed state of `surface-warning` fills; `text-on-warning` stays 4.5:1+ on it.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "#fca41d",
-          "lift": {
-            "dark": {
-              "from": "{color.amber-500}",
-              "by": 0.02
-            }
-          }
-        }
-      }
-    },
-    "text-on-warning": {
-      "$type": "color",
-      "$value": "{color.amber-950}",
-      "$description": "Alias. Text and icons on `surface-warning` fills (4.5:1+ in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{amber-950}",
-          "contrastMore": {
-            "light": "{white}",
-            "dark": "{amber-950}"
-          }
-        }
-      }
-    },
-    "surface-warning-subtle-hover": {
-      "$type": "color",
-      "$value": "{color.amber-100}",
-      "$description": "Alias. Hover fill of an interactive `surface-warning-subtle` surface; `text-warning` stays 4.5:1+ on it.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{amber-900}"
-        }
-      }
-    },
-    "border-warning": {
-      "$type": "color",
-      "$value": "{color.amber-300}",
-      "$description": "Alias. Border of a warning outline control or callout.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{amber-800}"
-        }
-      }
-    },
-    "surface-danger": {
-      "$type": "color",
-      "$value": "{color.red-600}",
-      "$description": "Alias. Errors, destructive buttons; white text on it (4.5:1+): red-600 in light, a touch lighter in dark (#e22e2c). For error text use `text-danger`.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "#e22e2c",
-          "lift": {
-            "dark": {
-              "from": "{color.red-600}",
-              "by": 0.0175
-            }
-          }
-        }
-      }
-    },
-    "surface-danger-hover": {
-      "$type": "color",
-      "$value": "{color.red-700}",
-      "$description": "Alias. Hover / pressed state of `surface-danger`.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "#bf2422",
-          "lift": {
-            "dark": {
-              "from": "{color.red-700}",
-              "by": 0.0175
-            }
-          }
-        }
-      }
-    },
-    "surface-danger-pressed": {
-      "$type": "color",
-      "$value": "{color.red-800}",
-      "$description": "Alias. Pressed state of `surface-danger`: one step past `surface-danger-hover`; `text-on-danger` keeps 4.5:1 on it.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "#9f2220",
-          "lift": {
-            "dark": {
-              "from": "{color.red-800}",
-              "by": 0.0175
-            }
-          }
-        }
-      }
-    },
-    "text-on-danger": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. Text and icons on `surface-danger` fills.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{white}"
-        }
-      }
-    },
-    "surface-danger-subtle": {
-      "$type": "color",
-      "$value": "{color.red-50}",
-      "$description": "Alias. Error alert / badge background.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{red-950}"
-        }
-      }
-    },
-    "text-danger": {
-      "$type": "color",
-      "$value": "{color.red-700}",
-      "$description": "Alias. Destructive text and icons on `surface`, `surface-danger-subtle` and its hover (5.3:1+ in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{red-300}",
-          "contrastMore": {
-            "light": "{red-900}",
-            "dark": "{red-200}"
-          }
-        }
-      }
-    },
-    "surface-danger-subtle-hover": {
-      "$type": "color",
-      "$value": "{color.red-100}",
-      "$description": "Alias. Hover fill for destructive secondary, outline and ghost buttons.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{red-900}"
-        }
-      }
-    },
-    "border-danger": {
-      "$type": "color",
-      "$value": "{color.red-300}",
-      "$description": "Alias. Border of a destructive outline button.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{red-800}"
-        }
-      }
-    },
-    "surface-info": {
-      "$type": "color",
-      "$value": "{color.sky-700}",
-      "$description": "Alias. Informational icons and fills (3:1), with white `text-on-info` text: sky-700 in light, the same shade lightened only as far as 3:1 on a raised dark card in dark (#1e77b0). For info text use `text-info`.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "#1e77b0",
-          "contrastMore": {
-            "light": "{sky-800}",
-            "dark": "{sky-300}"
-          },
-          "lift": {
-            "dark": {
-              "from": "{color.sky-700}",
-              "by": 0.0455
-            }
-          }
-        }
-      }
-    },
-    "surface-info-subtle": {
-      "$type": "color",
-      "$value": "{color.sky-50}",
-      "$description": "Alias. Info alert / badge background.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{sky-950}"
-        }
-      }
-    },
-    "text-info": {
-      "$type": "color",
-      "$value": "{color.sky-700}",
-      "$description": "Alias. Info text on `surface`, `surface-sunken` and `surface-info-subtle` (4.5:1+ in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{sky-300}",
-          "contrastMore": {
-            "light": "{sky-900}",
-            "dark": "{sky-200}"
-          }
-        }
-      }
-    },
-    "surface-info-hover": {
-      "$type": "color",
-      "$value": "{color.sky-800}",
-      "$description": "Alias. Hover / pressed state of `surface-info` fills; `text-on-info` stays 4.5:1+ on it.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "#1d6693",
-          "lift": {
-            "dark": {
-              "from": "{color.sky-800}",
-              "by": 0.0455
-            }
-          }
-        }
-      }
-    },
-    "text-on-info": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. Text and icons on `surface-info` fills (4.5:1+ in every theme).",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{white}"
-        }
-      }
-    },
-    "surface-info-subtle-hover": {
-      "$type": "color",
-      "$value": "{color.sky-100}",
-      "$description": "Alias. Hover fill of an interactive `surface-info-subtle` surface; `text-info` stays 4.5:1+ on it.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{sky-900}"
-        }
-      }
-    },
-    "border-info": {
-      "$type": "color",
-      "$value": "{color.sky-300}",
-      "$description": "Alias. Border of a info outline control or callout.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{sky-800}"
-        }
-      }
-    },
-    "text-link-visited": {
-      "$type": "color",
-      "$value": "{color.violet-700}",
-      "$description": "Alias. A visited link in reading content (Prose): a shade apart from primary, 4.5:1+ on `surface` and `surface-sunken` in every theme.",
-      "$extensions": {
-        "com.serupa": {
-          "themes": {
-            "blue-dark": "{violet-300}",
-            "red-light": "{violet-700}",
-            "red-dark": "{violet-300}",
-            "orange-light": "{violet-700}",
-            "orange-dark": "{violet-300}",
-            "amber-light": "{violet-700}",
-            "amber-dark": "{violet-300}",
-            "yellow-light": "{violet-700}",
-            "yellow-dark": "{violet-300}",
-            "lime-light": "{violet-700}",
-            "lime-dark": "{violet-300}",
-            "green-light": "{violet-700}",
-            "green-dark": "{violet-300}",
-            "emerald-light": "{violet-700}",
-            "emerald-dark": "{violet-300}",
-            "teal-light": "{violet-700}",
-            "teal-dark": "{violet-300}",
-            "cyan-light": "{violet-700}",
-            "cyan-dark": "{violet-300}",
-            "sky-light": "{violet-700}",
-            "sky-dark": "{violet-300}",
-            "indigo-light": "{fuchsia-700}",
-            "indigo-dark": "{fuchsia-300}",
-            "violet-light": "{fuchsia-700}",
-            "violet-dark": "{fuchsia-300}",
-            "purple-light": "{fuchsia-700}",
-            "purple-dark": "{fuchsia-300}",
-            "fuchsia-light": "{violet-700}",
-            "fuchsia-dark": "{violet-300}",
-            "pink-light": "{violet-700}",
-            "pink-dark": "{violet-300}",
-            "rose-light": "{violet-700}",
-            "rose-dark": "{violet-300}"
           }
         }
       }
@@ -6923,383 +6878,521 @@
         }
       }
     },
-    "surface-page": {
+    "background": {
       "$type": "color",
-      "$value": "{color.background}",
-      "$description": "Deprecated: the old name of `background`.",
-      "$deprecated": "Renamed `background` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-sunken}",
+      "$description": "Deprecated: the old name of `bg-sunken`.",
+      "$deprecated": "Renamed `bg-sunken` in 21.0.0. Removed in 22.0.0."
     },
-    "surface-muted": {
+    "border-disabled": {
       "$type": "color",
-      "$value": "{color.surface-sunken}",
-      "$description": "Deprecated: the old name of `surface-sunken`.",
-      "$deprecated": "Renamed `surface-sunken` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.border-control}",
+      "$description": "Deprecated: the old name of `border-control`.",
+      "$deprecated": "Renamed `border-control` in 21.0.0. Removed in 22.0.0."
     },
-    "pressed": {
+    "border-picture": {
       "$type": "color",
-      "$value": "{color.surface-pressed}",
-      "$description": "Deprecated: the old name of `surface-pressed`.",
-      "$deprecated": "Renamed `surface-pressed` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.picture-edge}",
+      "$description": "Deprecated: the old name of `picture-edge`.",
+      "$deprecated": "Renamed `picture-edge` in 21.0.0. Removed in 22.0.0."
     },
-    "surface-hover-raised": {
+    "control": {
       "$type": "color",
-      "$value": "{color.surface-raised-hover}",
-      "$description": "Deprecated: the old name of `surface-raised-hover`.",
-      "$deprecated": "Renamed `surface-raised-hover` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-sunken}",
+      "$description": "Deprecated: the old name of `bg-sunken`.",
+      "$deprecated": "Renamed `bg-sunken` in 21.0.0. Removed in 22.0.0."
     },
-    "disabled-surface": {
+    "control-disabled": {
       "$type": "color",
-      "$value": "{color.surface-disabled}",
-      "$description": "Deprecated: the old name of `surface-disabled`.",
-      "$deprecated": "Renamed `surface-disabled` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-control-disabled}",
+      "$description": "Deprecated: the old name of `bg-control-disabled`.",
+      "$deprecated": "Renamed `bg-control-disabled` in 21.0.0. Removed in 22.0.0."
     },
-    "highlight": {
+    "control-hover": {
       "$type": "color",
-      "$value": "{color.surface-highlight}",
-      "$description": "Deprecated: the old name of `surface-highlight`.",
-      "$deprecated": "Renamed `surface-highlight` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-control-hover}",
+      "$description": "Deprecated: the old name of `bg-control-hover`.",
+      "$deprecated": "Renamed `bg-control-hover` in 21.0.0. Removed in 22.0.0."
     },
-    "highlight-indicator": {
+    "control-pressed": {
       "$type": "color",
-      "$value": "{color.surface-highlight-indicator}",
-      "$description": "Deprecated: the old name of `surface-highlight-indicator`.",
-      "$deprecated": "Renamed `surface-highlight-indicator` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-control-pressed}",
+      "$description": "Deprecated: the old name of `bg-control-pressed`.",
+      "$deprecated": "Renamed `bg-control-pressed` in 21.0.0. Removed in 22.0.0."
     },
-    "secondary": {
+    "control-raised": {
       "$type": "color",
-      "$value": "{color.surface-secondary}",
-      "$description": "Deprecated: the old name of `surface-secondary`.",
-      "$deprecated": "Renamed `surface-secondary` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-sunken}",
+      "$description": "Deprecated: the old name of `bg-sunken`.",
+      "$deprecated": "Renamed `bg-sunken` in 21.0.0. Removed in 22.0.0."
     },
-    "secondary-hover": {
+    "control-raised-disabled": {
       "$type": "color",
-      "$value": "{color.surface-secondary-hover}",
-      "$description": "Deprecated: the old name of `surface-secondary-hover`.",
-      "$deprecated": "Renamed `surface-secondary-hover` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-control-disabled}",
+      "$description": "Deprecated: the old name of `bg-control-disabled`.",
+      "$deprecated": "Renamed `bg-control-disabled` in 21.0.0. Removed in 22.0.0."
     },
-    "secondary-pressed": {
+    "control-raised-hover": {
       "$type": "color",
-      "$value": "{color.surface-secondary-pressed}",
-      "$description": "Deprecated: the old name of `surface-secondary-pressed`.",
-      "$deprecated": "Renamed `surface-secondary-pressed` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-control-hover}",
+      "$description": "Deprecated: the old name of `bg-control-hover`.",
+      "$deprecated": "Renamed `bg-control-hover` in 21.0.0. Removed in 22.0.0."
     },
-    "overlay": {
+    "control-raised-pressed": {
       "$type": "color",
-      "$value": "{color.backdrop}",
-      "$description": "Deprecated: the old name of `backdrop`.",
-      "$deprecated": "Renamed `backdrop` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-control-pressed}",
+      "$description": "Deprecated: the old name of `bg-control-pressed`.",
+      "$deprecated": "Renamed `bg-control-pressed` in 21.0.0. Removed in 22.0.0."
     },
-    "primary": {
+    "field": {
       "$type": "color",
-      "$value": "{color.surface-brand}",
-      "$description": "Deprecated: the old name of `surface-brand`.",
-      "$deprecated": "Renamed `surface-brand` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-control}",
+      "$description": "Deprecated: the old name of `bg-control`.",
+      "$deprecated": "Renamed `bg-control` in 21.0.0. Removed in 22.0.0."
     },
-    "primary-hover": {
+    "field-border": {
       "$type": "color",
-      "$value": "{color.surface-brand-hover}",
-      "$description": "Deprecated: the old name of `surface-brand-hover`.",
-      "$deprecated": "Renamed `surface-brand-hover` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.border-control}",
+      "$description": "Deprecated: the old name of `border-control`.",
+      "$deprecated": "Renamed `border-control` in 21.0.0. Removed in 22.0.0."
     },
-    "primary-pressed": {
+    "field-border-disabled": {
       "$type": "color",
-      "$value": "{color.surface-brand-pressed}",
-      "$description": "Deprecated: the old name of `surface-brand-pressed`.",
-      "$deprecated": "Renamed `surface-brand-pressed` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.border-control}",
+      "$description": "Deprecated: the old name of `border-control`.",
+      "$deprecated": "Renamed `border-control` in 21.0.0. Removed in 22.0.0."
     },
-    "primary-subtle": {
+    "field-border-hover": {
       "$type": "color",
-      "$value": "{color.surface-brand-subtle}",
-      "$description": "Deprecated: the old name of `surface-brand-subtle`.",
-      "$deprecated": "Renamed `surface-brand-subtle` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.border-control-hover}",
+      "$description": "Deprecated: the old name of `border-control-hover`.",
+      "$deprecated": "Renamed `border-control-hover` in 21.0.0. Removed in 22.0.0."
     },
-    "primary-subtle-pressed": {
-      "$type": "color",
-      "$value": "{color.surface-brand-subtle-pressed}",
-      "$description": "Deprecated: the old name of `surface-brand-subtle-pressed`.",
-      "$deprecated": "Renamed `surface-brand-subtle-pressed` in 20.0.0. Removed in 21.0.0."
-    },
-    "on-primary": {
-      "$type": "color",
-      "$value": "{color.text-on-brand}",
-      "$description": "Deprecated: the old name of `text-on-brand`.",
-      "$deprecated": "Renamed `text-on-brand` in 20.0.0. Removed in 21.0.0."
-    },
-    "primary-text": {
-      "$type": "color",
-      "$value": "{color.text-brand}",
-      "$description": "Deprecated: the old name of `text-brand`.",
-      "$deprecated": "Renamed `text-brand` in 20.0.0. Removed in 21.0.0."
-    },
-    "primary-text-hover": {
-      "$type": "color",
-      "$value": "{color.text-brand-hover}",
-      "$description": "Deprecated: the old name of `text-brand-hover`.",
-      "$deprecated": "Renamed `text-brand-hover` in 20.0.0. Removed in 21.0.0."
-    },
-    "primary-edge": {
-      "$type": "color",
-      "$value": "{color.border-brand}",
-      "$description": "Deprecated: the old name of `border-brand`.",
-      "$deprecated": "Renamed `border-brand` in 20.0.0. Removed in 21.0.0."
-    },
-    "surface-control": {
-      "$type": "color",
-      "$value": "{color.control}",
-      "$description": "Deprecated: the old name of `control`.",
-      "$deprecated": "Renamed `control` in 20.0.0. Removed in 21.0.0."
-    },
-    "placeholder": {
-      "$type": "color",
-      "$value": "{color.field-placeholder}",
-      "$description": "Deprecated: the old name of `field-placeholder`.",
-      "$deprecated": "Renamed `field-placeholder` in 20.0.0. Removed in 21.0.0."
-    },
-    "text-muted-shaded": {
-      "$type": "color",
-      "$value": "{color.text-secondary}",
-      "$description": "Deprecated: the old name of `text-secondary`.",
-      "$deprecated": "Renamed `text-secondary` in 20.0.0. Removed in 21.0.0."
-    },
-    "disabled-text": {
-      "$type": "color",
-      "$value": "{color.text-disabled}",
-      "$description": "Deprecated: the old name of `text-disabled`.",
-      "$deprecated": "Renamed `text-disabled` in 20.0.0. Removed in 21.0.0."
-    },
-    "disabled-border": {
-      "$type": "color",
-      "$value": "{color.border-disabled}",
-      "$description": "Deprecated: the old name of `border-disabled`.",
-      "$deprecated": "Renamed `border-disabled` in 20.0.0. Removed in 21.0.0."
-    },
-    "border-overlay": {
-      "$type": "color",
-      "$value": "{color.border-raised}",
-      "$description": "Deprecated: the old name of `border-raised`.",
-      "$deprecated": "Renamed `border-raised` in 20.0.0. Removed in 21.0.0."
-    },
-    "picture-edge": {
-      "$type": "color",
-      "$value": "{color.border-picture}",
-      "$description": "Deprecated: the old name of `border-picture`.",
-      "$deprecated": "Renamed `border-picture` in 20.0.0. Removed in 21.0.0."
-    },
-    "link-visited": {
-      "$type": "color",
-      "$value": "{color.text-link-visited}",
-      "$description": "Deprecated: the old name of `text-link-visited`.",
-      "$deprecated": "Renamed `text-link-visited` in 20.0.0. Removed in 21.0.0."
-    },
-    "success": {
-      "$type": "color",
-      "$value": "{color.surface-success}",
-      "$description": "Deprecated: the old name of `surface-success`.",
-      "$deprecated": "Renamed `surface-success` in 20.0.0. Removed in 21.0.0."
-    },
-    "success-hover": {
-      "$type": "color",
-      "$value": "{color.surface-success-hover}",
-      "$description": "Deprecated: the old name of `surface-success-hover`.",
-      "$deprecated": "Renamed `surface-success-hover` in 20.0.0. Removed in 21.0.0."
-    },
-    "success-subtle": {
-      "$type": "color",
-      "$value": "{color.surface-success-subtle}",
-      "$description": "Deprecated: the old name of `surface-success-subtle`.",
-      "$deprecated": "Renamed `surface-success-subtle` in 20.0.0. Removed in 21.0.0."
-    },
-    "success-subtle-hover": {
-      "$type": "color",
-      "$value": "{color.surface-success-subtle-hover}",
-      "$description": "Deprecated: the old name of `surface-success-subtle-hover`.",
-      "$deprecated": "Renamed `surface-success-subtle-hover` in 20.0.0. Removed in 21.0.0."
-    },
-    "success-text": {
-      "$type": "color",
-      "$value": "{color.text-success}",
-      "$description": "Deprecated: the old name of `text-success`.",
-      "$deprecated": "Renamed `text-success` in 20.0.0. Removed in 21.0.0."
-    },
-    "on-success": {
-      "$type": "color",
-      "$value": "{color.text-on-success}",
-      "$description": "Deprecated: the old name of `text-on-success`.",
-      "$deprecated": "Renamed `text-on-success` in 20.0.0. Removed in 21.0.0."
-    },
-    "success-border": {
-      "$type": "color",
-      "$value": "{color.border-success}",
-      "$description": "Deprecated: the old name of `border-success`.",
-      "$deprecated": "Renamed `border-success` in 20.0.0. Removed in 21.0.0."
-    },
-    "warning": {
-      "$type": "color",
-      "$value": "{color.surface-warning}",
-      "$description": "Deprecated: the old name of `surface-warning`.",
-      "$deprecated": "Renamed `surface-warning` in 20.0.0. Removed in 21.0.0."
-    },
-    "warning-hover": {
-      "$type": "color",
-      "$value": "{color.surface-warning-hover}",
-      "$description": "Deprecated: the old name of `surface-warning-hover`.",
-      "$deprecated": "Renamed `surface-warning-hover` in 20.0.0. Removed in 21.0.0."
-    },
-    "warning-subtle": {
-      "$type": "color",
-      "$value": "{color.surface-warning-subtle}",
-      "$description": "Deprecated: the old name of `surface-warning-subtle`.",
-      "$deprecated": "Renamed `surface-warning-subtle` in 20.0.0. Removed in 21.0.0."
-    },
-    "warning-subtle-hover": {
-      "$type": "color",
-      "$value": "{color.surface-warning-subtle-hover}",
-      "$description": "Deprecated: the old name of `surface-warning-subtle-hover`.",
-      "$deprecated": "Renamed `surface-warning-subtle-hover` in 20.0.0. Removed in 21.0.0."
-    },
-    "warning-text": {
-      "$type": "color",
-      "$value": "{color.text-warning}",
-      "$description": "Deprecated: the old name of `text-warning`.",
-      "$deprecated": "Renamed `text-warning` in 20.0.0. Removed in 21.0.0."
-    },
-    "on-warning": {
-      "$type": "color",
-      "$value": "{color.text-on-warning}",
-      "$description": "Deprecated: the old name of `text-on-warning`.",
-      "$deprecated": "Renamed `text-on-warning` in 20.0.0. Removed in 21.0.0."
-    },
-    "warning-border": {
-      "$type": "color",
-      "$value": "{color.border-warning}",
-      "$description": "Deprecated: the old name of `border-warning`.",
-      "$deprecated": "Renamed `border-warning` in 20.0.0. Removed in 21.0.0."
-    },
-    "danger": {
-      "$type": "color",
-      "$value": "{color.surface-danger}",
-      "$description": "Deprecated: the old name of `surface-danger`.",
-      "$deprecated": "Renamed `surface-danger` in 20.0.0. Removed in 21.0.0."
-    },
-    "danger-hover": {
-      "$type": "color",
-      "$value": "{color.surface-danger-hover}",
-      "$description": "Deprecated: the old name of `surface-danger-hover`.",
-      "$deprecated": "Renamed `surface-danger-hover` in 20.0.0. Removed in 21.0.0."
-    },
-    "danger-subtle": {
-      "$type": "color",
-      "$value": "{color.surface-danger-subtle}",
-      "$description": "Deprecated: the old name of `surface-danger-subtle`.",
-      "$deprecated": "Renamed `surface-danger-subtle` in 20.0.0. Removed in 21.0.0."
-    },
-    "danger-subtle-hover": {
-      "$type": "color",
-      "$value": "{color.surface-danger-subtle-hover}",
-      "$description": "Deprecated: the old name of `surface-danger-subtle-hover`.",
-      "$deprecated": "Renamed `surface-danger-subtle-hover` in 20.0.0. Removed in 21.0.0."
-    },
-    "danger-text": {
-      "$type": "color",
-      "$value": "{color.text-danger}",
-      "$description": "Deprecated: the old name of `text-danger`.",
-      "$deprecated": "Renamed `text-danger` in 20.0.0. Removed in 21.0.0."
-    },
-    "on-danger": {
-      "$type": "color",
-      "$value": "{color.text-on-danger}",
-      "$description": "Deprecated: the old name of `text-on-danger`.",
-      "$deprecated": "Renamed `text-on-danger` in 20.0.0. Removed in 21.0.0."
-    },
-    "danger-border": {
+    "field-border-invalid": {
       "$type": "color",
       "$value": "{color.border-danger}",
       "$description": "Deprecated: the old name of `border-danger`.",
-      "$deprecated": "Renamed `border-danger` in 20.0.0. Removed in 21.0.0."
+      "$deprecated": "Renamed `border-danger` in 21.0.0. Removed in 22.0.0."
     },
-    "info": {
+    "field-border-invalid-hover": {
       "$type": "color",
-      "$value": "{color.surface-info}",
-      "$description": "Deprecated: the old name of `surface-info`.",
-      "$deprecated": "Renamed `surface-info` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.border-danger-hover}",
+      "$description": "Deprecated: the old name of `border-danger-hover`.",
+      "$deprecated": "Renamed `border-danger-hover` in 21.0.0. Removed in 22.0.0."
     },
-    "info-hover": {
+    "field-border-invalid-pressed": {
       "$type": "color",
-      "$value": "{color.surface-info-hover}",
-      "$description": "Deprecated: the old name of `surface-info-hover`.",
-      "$deprecated": "Renamed `surface-info-hover` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.border-danger-pressed}",
+      "$description": "Deprecated: the old name of `border-danger-pressed`.",
+      "$deprecated": "Renamed `border-danger-pressed` in 21.0.0. Removed in 22.0.0."
     },
-    "info-subtle": {
+    "field-border-pressed": {
       "$type": "color",
-      "$value": "{color.surface-info-subtle}",
-      "$description": "Deprecated: the old name of `surface-info-subtle`.",
-      "$deprecated": "Renamed `surface-info-subtle` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.border-control-pressed}",
+      "$description": "Deprecated: the old name of `border-control-pressed`.",
+      "$deprecated": "Renamed `border-control-pressed` in 21.0.0. Removed in 22.0.0."
     },
-    "info-subtle-hover": {
+    "field-border-raised": {
       "$type": "color",
-      "$value": "{color.surface-info-subtle-hover}",
-      "$description": "Deprecated: the old name of `surface-info-subtle-hover`.",
-      "$deprecated": "Renamed `surface-info-subtle-hover` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.border-control}",
+      "$description": "Deprecated: the old name of `border-control`.",
+      "$deprecated": "Renamed `border-control` in 21.0.0. Removed in 22.0.0."
     },
-    "info-text": {
+    "field-border-raised-disabled": {
       "$type": "color",
-      "$value": "{color.text-info}",
-      "$description": "Deprecated: the old name of `text-info`.",
-      "$deprecated": "Renamed `text-info` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.border-control}",
+      "$description": "Deprecated: the old name of `border-control`.",
+      "$deprecated": "Renamed `border-control` in 21.0.0. Removed in 22.0.0."
     },
-    "on-info": {
+    "field-border-raised-hover": {
       "$type": "color",
-      "$value": "{color.text-on-info}",
-      "$description": "Deprecated: the old name of `text-on-info`.",
-      "$deprecated": "Renamed `text-on-info` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.border-control-hover}",
+      "$description": "Deprecated: the old name of `border-control-hover`.",
+      "$deprecated": "Renamed `border-control-hover` in 21.0.0. Removed in 22.0.0."
     },
-    "info-border": {
+    "field-border-raised-pressed": {
       "$type": "color",
-      "$value": "{color.border-info}",
-      "$description": "Deprecated: the old name of `border-info`.",
-      "$deprecated": "Renamed `border-info` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.border-control-pressed}",
+      "$description": "Deprecated: the old name of `border-control-pressed`.",
+      "$deprecated": "Renamed `border-control-pressed` in 21.0.0. Removed in 22.0.0."
     },
-    "danger-pressed": {
+    "field-disabled": {
       "$type": "color",
-      "$value": "{color.surface-danger-pressed}",
-      "$description": "Deprecated: the old name of `surface-danger-pressed`.",
-      "$deprecated": "Renamed `surface-danger-pressed` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-control-disabled}",
+      "$description": "Deprecated: the old name of `bg-control-disabled`.",
+      "$deprecated": "Renamed `bg-control-disabled` in 21.0.0. Removed in 22.0.0."
     },
-    "surface-overlay": {
+    "field-placeholder": {
       "$type": "color",
-      "$value": "{color.surface-raised}",
-      "$description": "Deprecated: the old name of `surface-raised`.",
-      "$deprecated": "Renamed `surface-raised` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.fg-muted}",
+      "$description": "Deprecated: the old name of `fg-muted`.",
+      "$deprecated": "Renamed `fg-muted` in 21.0.0. Removed in 22.0.0."
     },
-    "border-elevated": {
+    "field-raised": {
       "$type": "color",
-      "$value": "{color.border-raised}",
-      "$description": "Deprecated: the old name of `border-raised`.",
-      "$deprecated": "Renamed `border-raised` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-control}",
+      "$description": "Deprecated: the old name of `bg-control`.",
+      "$deprecated": "Renamed `bg-control` in 21.0.0. Removed in 22.0.0."
     },
-    "border-control": {
+    "field-raised-disabled": {
       "$type": "color",
-      "$value": "{color.border-strong}",
-      "$description": "Deprecated: the old name of `border-strong`.",
-      "$deprecated": "Renamed `border-strong` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-control-disabled}",
+      "$description": "Deprecated: the old name of `bg-control-disabled`.",
+      "$deprecated": "Renamed `bg-control-disabled` in 21.0.0. Removed in 22.0.0."
     },
-    "border-control-hover": {
+    "field-raised-placeholder": {
       "$type": "color",
-      "$value": "{color.field-border-hover}",
-      "$description": "Deprecated: the old name of `field-border-hover`.",
-      "$deprecated": "Renamed `field-border-hover` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.fg-muted}",
+      "$description": "Deprecated: the old name of `fg-muted`.",
+      "$deprecated": "Renamed `fg-muted` in 21.0.0. Removed in 22.0.0."
     },
-    "field-hover": {
+    "field-raised-readonly": {
       "$type": "color",
-      "$value": "{color.surface-raised-hover}",
-      "$description": "Deprecated: the old name of `surface-raised-hover`.",
-      "$deprecated": "Renamed `surface-raised-hover` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-control-disabled}",
+      "$description": "Deprecated: the old name of `bg-control-disabled`.",
+      "$deprecated": "Renamed `bg-control-disabled` in 21.0.0. Removed in 22.0.0."
     },
-    "field-pressed": {
+    "field-readonly": {
       "$type": "color",
-      "$value": "{color.surface-raised-pressed}",
-      "$description": "Deprecated: the old name of `surface-raised-pressed`.",
-      "$deprecated": "Renamed `surface-raised-pressed` in 20.0.0. Removed in 21.0.0."
+      "$value": "{color.bg-control-disabled}",
+      "$description": "Deprecated: the old name of `bg-control-disabled`.",
+      "$deprecated": "Renamed `bg-control-disabled` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{color.bg}",
+      "$description": "Deprecated: the old name of `bg`.",
+      "$deprecated": "Renamed `bg` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-brand": {
+      "$type": "color",
+      "$value": "{color.bg-brand}",
+      "$description": "Deprecated: the old name of `bg-brand`.",
+      "$deprecated": "Renamed `bg-brand` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-brand-hover": {
+      "$type": "color",
+      "$value": "{color.bg-brand-hover}",
+      "$description": "Deprecated: the old name of `bg-brand-hover`.",
+      "$deprecated": "Renamed `bg-brand-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-brand-pressed": {
+      "$type": "color",
+      "$value": "{color.bg-brand-pressed}",
+      "$description": "Deprecated: the old name of `bg-brand-pressed`.",
+      "$deprecated": "Renamed `bg-brand-pressed` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-brand-subtle": {
+      "$type": "color",
+      "$value": "{color.bg-brand-subtle}",
+      "$description": "Deprecated: the old name of `bg-brand-subtle`.",
+      "$deprecated": "Renamed `bg-brand-subtle` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-brand-subtle-hover": {
+      "$type": "color",
+      "$value": "{color.bg-brand-subtle-hover}",
+      "$description": "Deprecated: the old name of `bg-brand-subtle-hover`.",
+      "$deprecated": "Renamed `bg-brand-subtle-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-brand-subtle-pressed": {
+      "$type": "color",
+      "$value": "{color.bg-brand-subtle-pressed}",
+      "$description": "Deprecated: the old name of `bg-brand-subtle-pressed`.",
+      "$deprecated": "Renamed `bg-brand-subtle-pressed` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-danger": {
+      "$type": "color",
+      "$value": "{color.bg-danger}",
+      "$description": "Deprecated: the old name of `bg-danger`.",
+      "$deprecated": "Renamed `bg-danger` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-danger-hover": {
+      "$type": "color",
+      "$value": "{color.bg-danger-hover}",
+      "$description": "Deprecated: the old name of `bg-danger-hover`.",
+      "$deprecated": "Renamed `bg-danger-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-danger-pressed": {
+      "$type": "color",
+      "$value": "{color.bg-danger-pressed}",
+      "$description": "Deprecated: the old name of `bg-danger-pressed`.",
+      "$deprecated": "Renamed `bg-danger-pressed` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-danger-subtle": {
+      "$type": "color",
+      "$value": "{color.bg-danger-subtle}",
+      "$description": "Deprecated: the old name of `bg-danger-subtle`.",
+      "$deprecated": "Renamed `bg-danger-subtle` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-danger-subtle-hover": {
+      "$type": "color",
+      "$value": "{color.bg-danger-subtle-hover}",
+      "$description": "Deprecated: the old name of `bg-danger-subtle-hover`.",
+      "$deprecated": "Renamed `bg-danger-subtle-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-disabled": {
+      "$type": "color",
+      "$value": "{color.bg-disabled}",
+      "$description": "Deprecated: the old name of `bg-disabled`.",
+      "$deprecated": "Renamed `bg-disabled` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-highlight": {
+      "$type": "color",
+      "$value": "{color.bg-raised-hover}",
+      "$description": "Deprecated: the old name of `bg-raised-hover`.",
+      "$deprecated": "Renamed `bg-raised-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-hover": {
+      "$type": "color",
+      "$value": "{color.bg-hover}",
+      "$description": "Deprecated: the old name of `bg-hover`.",
+      "$deprecated": "Renamed `bg-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-info": {
+      "$type": "color",
+      "$value": "{color.bg-info}",
+      "$description": "Deprecated: the old name of `bg-info`.",
+      "$deprecated": "Renamed `bg-info` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-info-hover": {
+      "$type": "color",
+      "$value": "{color.bg-info-hover}",
+      "$description": "Deprecated: the old name of `bg-info-hover`.",
+      "$deprecated": "Renamed `bg-info-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-info-subtle": {
+      "$type": "color",
+      "$value": "{color.bg-info-subtle}",
+      "$description": "Deprecated: the old name of `bg-info-subtle`.",
+      "$deprecated": "Renamed `bg-info-subtle` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-info-subtle-hover": {
+      "$type": "color",
+      "$value": "{color.bg-info-subtle-hover}",
+      "$description": "Deprecated: the old name of `bg-info-subtle-hover`.",
+      "$deprecated": "Renamed `bg-info-subtle-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-inverse": {
+      "$type": "color",
+      "$value": "{color.bg-inverse}",
+      "$description": "Deprecated: the old name of `bg-inverse`.",
+      "$deprecated": "Renamed `bg-inverse` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-pressed": {
+      "$type": "color",
+      "$value": "{color.bg-pressed}",
+      "$description": "Deprecated: the old name of `bg-pressed`.",
+      "$deprecated": "Renamed `bg-pressed` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-raised": {
+      "$type": "color",
+      "$value": "{color.bg-raised}",
+      "$description": "Deprecated: the old name of `bg-raised`.",
+      "$deprecated": "Renamed `bg-raised` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-raised-hover": {
+      "$type": "color",
+      "$value": "{color.bg-raised-hover}",
+      "$description": "Deprecated: the old name of `bg-raised-hover`.",
+      "$deprecated": "Renamed `bg-raised-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-raised-pressed": {
+      "$type": "color",
+      "$value": "{color.bg-raised-pressed}",
+      "$description": "Deprecated: the old name of `bg-raised-pressed`.",
+      "$deprecated": "Renamed `bg-raised-pressed` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-secondary": {
+      "$type": "color",
+      "$value": "{color.bg-neutral}",
+      "$description": "Deprecated: the old name of `bg-neutral`.",
+      "$deprecated": "Renamed `bg-neutral` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-secondary-hover": {
+      "$type": "color",
+      "$value": "{color.bg-neutral-hover}",
+      "$description": "Deprecated: the old name of `bg-neutral-hover`.",
+      "$deprecated": "Renamed `bg-neutral-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-secondary-pressed": {
+      "$type": "color",
+      "$value": "{color.bg-neutral-pressed}",
+      "$description": "Deprecated: the old name of `bg-neutral-pressed`.",
+      "$deprecated": "Renamed `bg-neutral-pressed` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-success": {
+      "$type": "color",
+      "$value": "{color.bg-success}",
+      "$description": "Deprecated: the old name of `bg-success`.",
+      "$deprecated": "Renamed `bg-success` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-success-hover": {
+      "$type": "color",
+      "$value": "{color.bg-success-hover}",
+      "$description": "Deprecated: the old name of `bg-success-hover`.",
+      "$deprecated": "Renamed `bg-success-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-success-subtle": {
+      "$type": "color",
+      "$value": "{color.bg-success-subtle}",
+      "$description": "Deprecated: the old name of `bg-success-subtle`.",
+      "$deprecated": "Renamed `bg-success-subtle` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-success-subtle-hover": {
+      "$type": "color",
+      "$value": "{color.bg-success-subtle-hover}",
+      "$description": "Deprecated: the old name of `bg-success-subtle-hover`.",
+      "$deprecated": "Renamed `bg-success-subtle-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-sunken": {
+      "$type": "color",
+      "$value": "{color.bg-sunken}",
+      "$description": "Deprecated: the old name of `bg-sunken`.",
+      "$deprecated": "Renamed `bg-sunken` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-warning": {
+      "$type": "color",
+      "$value": "{color.bg-warning}",
+      "$description": "Deprecated: the old name of `bg-warning`.",
+      "$deprecated": "Renamed `bg-warning` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-warning-hover": {
+      "$type": "color",
+      "$value": "{color.bg-warning-hover}",
+      "$description": "Deprecated: the old name of `bg-warning-hover`.",
+      "$deprecated": "Renamed `bg-warning-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-warning-subtle": {
+      "$type": "color",
+      "$value": "{color.bg-warning-subtle}",
+      "$description": "Deprecated: the old name of `bg-warning-subtle`.",
+      "$deprecated": "Renamed `bg-warning-subtle` in 21.0.0. Removed in 22.0.0."
+    },
+    "surface-warning-subtle-hover": {
+      "$type": "color",
+      "$value": "{color.bg-warning-subtle-hover}",
+      "$description": "Deprecated: the old name of `bg-warning-subtle-hover`.",
+      "$deprecated": "Renamed `bg-warning-subtle-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.fg}",
+      "$description": "Deprecated: the old name of `fg`.",
+      "$deprecated": "Renamed `fg` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-brand": {
+      "$type": "color",
+      "$value": "{color.fg-brand}",
+      "$description": "Deprecated: the old name of `fg-brand`.",
+      "$deprecated": "Renamed `fg-brand` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-brand-hover": {
+      "$type": "color",
+      "$value": "{color.fg-brand-hover}",
+      "$description": "Deprecated: the old name of `fg-brand-hover`.",
+      "$deprecated": "Renamed `fg-brand-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-danger": {
+      "$type": "color",
+      "$value": "{color.fg-danger}",
+      "$description": "Deprecated: the old name of `fg-danger`.",
+      "$deprecated": "Renamed `fg-danger` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-disabled": {
+      "$type": "color",
+      "$value": "{color.fg-muted}",
+      "$description": "Deprecated: the old name of `fg-muted`.",
+      "$deprecated": "Renamed `fg-muted` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-info": {
+      "$type": "color",
+      "$value": "{color.fg-info}",
+      "$description": "Deprecated: the old name of `fg-info`.",
+      "$deprecated": "Renamed `fg-info` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-inverse": {
+      "$type": "color",
+      "$value": "{color.fg-inverse}",
+      "$description": "Deprecated: the old name of `fg-inverse`.",
+      "$deprecated": "Renamed `fg-inverse` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-link-visited": {
+      "$type": "color",
+      "$value": "{color.fg-link-visited}",
+      "$description": "Deprecated: the old name of `fg-link-visited`.",
+      "$deprecated": "Renamed `fg-link-visited` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-muted": {
+      "$type": "color",
+      "$value": "{color.fg-muted}",
+      "$description": "Deprecated: the old name of `fg-muted`.",
+      "$deprecated": "Renamed `fg-muted` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-on-brand": {
+      "$type": "color",
+      "$value": "{color.fg-on-brand}",
+      "$description": "Deprecated: the old name of `fg-on-brand`.",
+      "$deprecated": "Renamed `fg-on-brand` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-on-danger": {
+      "$type": "color",
+      "$value": "{color.fg-on-status}",
+      "$description": "Deprecated: the old name of `fg-on-status`.",
+      "$deprecated": "Renamed `fg-on-status` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-on-info": {
+      "$type": "color",
+      "$value": "{color.fg-on-status}",
+      "$description": "Deprecated: the old name of `fg-on-status`.",
+      "$deprecated": "Renamed `fg-on-status` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-on-success": {
+      "$type": "color",
+      "$value": "{color.fg-on-status}",
+      "$description": "Deprecated: the old name of `fg-on-status`.",
+      "$deprecated": "Renamed `fg-on-status` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-on-warning": {
+      "$type": "color",
+      "$value": "{color.fg-on-status}",
+      "$description": "Deprecated: the old name of `fg-on-status`.",
+      "$deprecated": "Renamed `fg-on-status` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-secondary": {
+      "$type": "color",
+      "$value": "{color.fg-secondary}",
+      "$description": "Deprecated: the old name of `fg-secondary`.",
+      "$deprecated": "Renamed `fg-secondary` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-success": {
+      "$type": "color",
+      "$value": "{color.fg-success}",
+      "$description": "Deprecated: the old name of `fg-success`.",
+      "$deprecated": "Renamed `fg-success` in 21.0.0. Removed in 22.0.0."
+    },
+    "text-warning": {
+      "$type": "color",
+      "$value": "{color.fg-warning}",
+      "$description": "Deprecated: the old name of `fg-warning`.",
+      "$deprecated": "Renamed `fg-warning` in 21.0.0. Removed in 22.0.0."
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{color.bg-track}",
+      "$description": "Deprecated: the old name of `bg-track`.",
+      "$deprecated": "Renamed `bg-track` in 21.0.0. Removed in 22.0.0."
+    },
+    "track-hover": {
+      "$type": "color",
+      "$value": "{color.bg-track-hover}",
+      "$description": "Deprecated: the old name of `bg-track-hover`.",
+      "$deprecated": "Renamed `bg-track-hover` in 21.0.0. Removed in 22.0.0."
+    },
+    "track-pressed": {
+      "$type": "color",
+      "$value": "{color.bg-track-pressed}",
+      "$description": "Deprecated: the old name of `bg-track-pressed`.",
+      "$deprecated": "Renamed `bg-track-pressed` in 21.0.0. Removed in 22.0.0."
     }
   },
   "spacing": {
@@ -8821,7 +8914,7 @@
     "highlight-indicator-width": {
       "$type": "dimension",
       "$value": "{borders.border-width-0}",
-      "$description": "The width of the bar that `highlight-indicator` colors on a current or selected item: Sidebar's current page, Navbar's current link, and the selected row of List, TreeView and Table. 0 by default, so no bar is drawn and the fill alone marks the item, whatever fill it has (hovered, pressed or a component's own). 2px with more contrast (`data-contrast=\"more\"` or the system setting), where the bar is `text`-dark.",
+      "$description": "The width of the bar at the start of a current, selected or highlighted item, colored by the component's indicator token (`fg` by default): Sidebar's current page, Navbar's current link, the selected row of List, TreeView and Table, and the highlighted option of Menu, Select, Combobox and the other lists. 0 by default, so no bar is drawn and the fill alone marks the item, whatever fill it has (hovered, pressed or a component's own). 2px with more contrast (`data-contrast=\"more\"` or the system setting), where the bar is `fg`-dark.",
       "$extensions": {
         "com.serupa": {
           "contrastMore": "{border-width-2}"

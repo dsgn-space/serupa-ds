@@ -4,7 +4,7 @@
     "color": {
       "muted": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The links (4.5:1 on the page).",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "title": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The title, and a link under the pointer (4.5:1).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "current": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The current section's link (4.5:1).",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "line-current": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.border-brand}",
         "$description": "The line beside the current section's link (3:1).",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "panel": {
         "$type": "color",
-        "$value": "{color.surface-raised}",
+        "$value": "{color.bg-raised}",
         "$description": "The rail's panel, over the page.",
         "$extensions": {
           "com.serupa": {

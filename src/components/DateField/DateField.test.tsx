@@ -262,7 +262,7 @@ describe('DateField', () => {
   });
 
   test('its labels read 4.5:1 on the surface in every theme', async () => {
-    await render(<div id="s" style={{ background: 'var(--surface)' }}><DateField aria-label="Date" /></div>);
+    await render(<div id="s" style={{ background: 'var(--bg)' }}><DateField aria-label="Date" /></div>);
     const label = el('s').querySelector('label')!;
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);

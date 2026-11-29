@@ -167,7 +167,7 @@ npx serupa-usage src
 | `brands/<brand>.css` | One brand other than blue (`brands/violet.css`): its light and dark themes, about 0.6 KB gzipped. Load it after `tokens.css` for each brand the app uses. `brands/all.css` holds every one, for an app where people switch brands. |
 | `dist/base.css` | Page defaults (font, colors, focus style, reduced motion, print), all inside `:where()` so any class wins. When printing, filled controls (Button, Badge, Progress, checked boxes) keep their colors, toasts, tooltips and open menus and pickers are left out, `data-print="hide"` leaves out anything marked only for the screen, and `data-print-urls` on a container prints each outside link's address after it. |
 | `dist/components.css` | The component styles (`srp-*`), about 530 KB (70 KB gzipped, 53 KB with Brotli). |
-| `dist/utilities.css` | The utility classes: layout, spacing, sizing, type, the role colors (`bg-primary`, `text-text-muted`), borders, shadows, motion and interaction. No palette steps, masks, gradients, filters or rotate and scale: write those in your own CSS from the tokens (`var(--red-500)`). |
+| `dist/utilities.css` | The utility classes: layout, spacing, sizing, type, the role colors (`bg-bg-brand`, `text-fg-muted`), borders, shadows, motion and interaction. No palette steps, masks, gradients, filters or rotate and scale: write those in your own CSS from the tokens (`var(--red-500)`). |
 | `dist/bundle.css` | `components.css` + `utilities.css`. |
 | `dist/index.js`, `dist/index.d.ts` | The components as ES modules, with types. |
 | `dist/serupa.iife.js` | The components for a plain page (`window.Serupa`). |
@@ -258,7 +258,7 @@ function Cards({ items }: { items: { id: string; title: string }[] }) {
 
 Every utility class works on its own, with no framework or build step, and every class whose value is on a scale reads it from its token: `p-4` is `var(--spacing-4)`, `duration-300` is `var(--duration-300)`. Change a token on a page and its classes follow. Three deliberate exceptions: breakpoints (CSS can't read variables inside `@media`), shadow classes (they write the token's shape out so a color class can recolor it), and `rounded-full` (9999px). Border and divide style classes (`border-dashed`) only change a line that a width class draws, so the system needs no CSS reset.
 
-The palette has 19 color families with 11 shades each (`50`–`950`) plus `white` and `black`, and alias tokens that give colors a role (`primary`, `text`, `border`…). Build with the aliases; they change per theme.
+The palette has 19 color families with 11 shades each (`50`–`950`) plus `white` and `black`, and alias tokens that give colors a job (`bg-brand`, `fg`, `border`…). Build with the aliases; they change per theme.
 
 ## Components
 
@@ -534,7 +534,7 @@ Text, links, the button and the callouts pass WCAG 2.2 AA (4.5:1) in every theme
 
 ## Editor autocomplete
 
-The package carries [VS Code custom data](https://code.visualstudio.com/api/extension-guides/custom-data-extension) for the utility classes and the tokens. With it, VS Code offers every utility class in `class="…"` with what it sets, the themes in `data-theme`, and every token where a stylesheet sets one (`:root { --surface-brand: … }`). Add this to the project's `.vscode/settings.json`:
+The package carries [VS Code custom data](https://code.visualstudio.com/api/extension-guides/custom-data-extension) for the utility classes and the tokens. With it, VS Code offers every utility class in `class="…"` with what it sets, the themes in `data-theme`, and every token where a stylesheet sets one (`:root { --bg-brand: … }`). Add this to the project's `.vscode/settings.json`:
 
 ```json
 {

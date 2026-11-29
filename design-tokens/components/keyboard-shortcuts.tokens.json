@@ -4,7 +4,7 @@
     "color": {
       "heading": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "A group's heading (4.5:1 on the dialog).",
         "$extensions": {
           "com.serupa": {

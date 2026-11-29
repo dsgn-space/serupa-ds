@@ -127,7 +127,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
   };
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -149,7 +149,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
             </div>
             {list.length ? (
               <>
-                <p id="compare-rows" role="status" className="m-0 text-sm text-text-muted">
+                <p id="compare-rows" role="status" className="m-0 text-sm text-fg-muted">
                   {showDiff ? `${formatNumber(rows.length, locale)} of ${formatNumber(features.length, locale)} features differ` : `All ${formatNumber(features.length, locale)} features`}
                 </p>
                 <Table caption="The products side by side, a feature in each row" hideCaption layout="fixed" pinStart>
@@ -161,7 +161,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
                           <span className="flex flex-col gap-2 font-normal">
                             <Image src={p.image} alt="" ratio="square" rounded />
                             <Link href={p.href} className="font-semibold">{p.name}</Link>
-                            <span className="text-lg font-semibold text-text">{money(p.price)}</span>
+                            <span className="text-lg font-semibold text-fg">{money(p.price)}</span>
                           </span>
                         </TableHeaderCell>
                       ))}
@@ -173,7 +173,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
                         <TableHeaderCell scope="row">{f.label}</TableHeaderCell>
                         {list.map((p) => {
                           const v = p.values[f.key];
-                          return <TableCell key={p.id} className={v === null || v === undefined ? 'text-text-muted' : undefined}>{valueWords(v, f, locale)}</TableCell>;
+                          return <TableCell key={p.id} className={v === null || v === undefined ? 'text-fg-muted' : undefined}>{valueWords(v, f, locale)}</TableCell>;
                         })}
                       </TableRow>
                     ))}

@@ -105,7 +105,7 @@ export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, reci
   const h2 = 'm-0 text-lg font-semibold outline-none';
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme Bank</p>
@@ -121,7 +121,7 @@ export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, reci
               <form onSubmit={review} noValidate aria-labelledby="send-form" className="flex flex-col gap-4">
                 <h2 id="send-form" ref={heading} tabIndex={-1} className={h2}>Who and how much</h2>
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-text-muted">Fields marked * are required.</p>
+                <p className="m-0 text-fg-muted">Fields marked * are required.</p>
                 <Field label="Send to" group error={problems.to} required>
                   <RadioGroup id="send-to" name="send-to" variant="card" value={to} onValueChange={(v: string) => { setTo(v); setFailed(false); }}>
                     {recipients.map((r) => <Radio key={r.id} value={r.id} description={r.bank}>{r.name}</Radio>)}
@@ -146,7 +146,7 @@ export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, reci
                 <h2 id="send-review" ref={heading} tabIndex={-1} className={h2}>Check and send</h2>
                 <p className="m-0">Nothing has moved yet. Once you send, it can’t be stopped.</p>
                 <DescriptionList layout="split" className="w-full max-w-md">
-                  <DescriptionItem term="To">{who.name}<span className="block text-sm text-text-muted">{who.bank}</span></DescriptionItem>
+                  <DescriptionItem term="To">{who.name}<span className="block text-sm text-fg-muted">{who.bank}</span></DescriptionItem>
                   <DescriptionItem term="You send">{money(amount!)}</DescriptionItem>
                   <DescriptionItem term="Fee">{money(q.fee)}</DescriptionItem>
                   <DescriptionItem term="Leaves your account">{money(q.total)}</DescriptionItem>

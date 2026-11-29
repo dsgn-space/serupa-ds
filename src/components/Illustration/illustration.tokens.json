@@ -4,7 +4,7 @@
     "color": {
       "line": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The outlines (3:1 on the surface behind).",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "fill": {
         "$type": "color",
-        "$value": "{color.surface-secondary}",
+        "$value": "{color.bg-neutral}",
         "$description": "The shapes' soft fill.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "accent": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.fg-brand}",
         "$description": "The one detail that says what happened: the lens, the check, the slash (3:1 on the surface behind).",
         "$extensions": {
           "com.serupa": {

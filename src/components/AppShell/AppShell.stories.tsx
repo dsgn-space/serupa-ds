@@ -23,7 +23,7 @@ const sidebar = (collapsed = false) => <Sidebar aria-label="Workspace" collapsed
 </Sidebar>;
 const content = <Stack gap={4}>
   <Heading level={1}>Projects</Heading>
-  <p className="m-0 text-text-muted">Twelve active projects in the Acme workspace.</p>
+  <p className="m-0 text-fg-muted">Twelve active projects in the Acme workspace.</p>
 </Stack>;
 
 const meta = {
@@ -49,7 +49,7 @@ export const MutedForCards: Story = {
     children: <Stack gap={6}>
       <Heading level={1}>Dashboard</Heading>
       <Grid columns={{ base: 1, sm: 2, lg: 3 }} gap={4}>
-        {['Revenue', 'Orders', 'Visitors'].map((t) => <Card key={t} as="section" aria-label={t}><p className="m-0 text-sm text-text-muted">{t}</p><p className="m-0 text-2xl font-semibold">1,204</p></Card>)}
+        {['Revenue', 'Orders', 'Visitors'].map((t) => <Card key={t} as="section" aria-label={t}><p className="m-0 text-sm text-fg-muted">{t}</p><p className="m-0 text-2xl font-semibold">1,204</p></Card>)}
       </Grid>
     </Stack>,
   },
@@ -72,7 +72,7 @@ export const WithBottomNav: Story = {
 };
 
 /** No sidebar and padded={false}: a header, a full-width main for content that brings its own padding, and the footer. */
-export const NoSidebar: Story = { name: 'No sidebar', args: { sidebar: undefined, padded: false, mainId: 'shell-nosidebar', children: <div className="bg-surface-sunken p-6">{content}</div> } };
+export const NoSidebar: Story = { name: 'No sidebar', args: { sidebar: undefined, padded: false, mainId: 'shell-nosidebar', children: <div className="bg-bg-sunken p-6">{content}</div> } };
 
 /** The stress story: a long page title and a long footer wrap inside main and the footer, and the Sidebar stays put beside them. */
 export const LongText: Story = {

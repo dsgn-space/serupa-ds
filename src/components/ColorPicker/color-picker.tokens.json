@@ -4,7 +4,7 @@
     "color": {
       "text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The picker's text.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "ring": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.border-brand}",
         "$description": "The ring around the picked swatch (3:1).",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "invalid": {
         "$type": "color",
-        "$value": "{color.surface-danger}",
+        "$value": "{color.bg-danger}",
         "$description": "The swatches' border while invalid (3:1), so the error shows on the swatches as well as in the Field's message.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "contrast": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The contrast line (4.5:1).",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "contrast-low": {
         "$type": "color",
-        "$value": "{color.text-warning}",
+        "$value": "{color.fg-warning}",
         "$description": "The contrast line below `minContrast` (4.5:1).",
         "$extensions": {
           "com.serupa": {

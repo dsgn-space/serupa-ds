@@ -422,8 +422,8 @@ describe('Button', () => {
     expect(parseFloat(g('pb').borderTopLeftRadius)).toBeGreaterThan(1000);
     expect(g('pb').height).toBe('44px');
     expect(g('one').backgroundColor).toBe(probe(null, 'backgroundColor', 'var(--emerald-600)'));
-    expect(g('plainb').backgroundColor).toBe(color('var(--surface-brand)'));
-    expect(g('nested').backgroundColor).toBe(probe('violet-dark', 'backgroundColor', 'var(--surface-brand)'));
+    expect(g('plainb').backgroundColor).toBe(color('var(--bg-brand)'));
+    expect(g('nested').backgroundColor).toBe(probe('violet-dark', 'backgroundColor', 'var(--bg-brand)'));
     expect(g('nested-d').borderTopColor).toBe(probe('violet-dark', 'borderTopColor', 'var(--border-danger)'));
   });
 
@@ -442,7 +442,7 @@ describe('Button', () => {
     // Its own hue still (not the theme's blue), one step darker in both themes so white text keeps contrast.
     expect([ll! < l! - 0.05, dl! < l! - 0.05, Math.abs(lh! - h!) < 2, Math.abs(dh! - h!) < 2]).toEqual([true, true, true, true]);
     expect(await hovered('both')).toBe(color('var(--emerald-800)'));
-    expect(await hovered('plainh')).toBe(color('var(--surface-brand-hover)'));
+    expect(await hovered('plainh')).toBe(color('var(--bg-brand-hover)'));
     await userEvent.unhover(el('plainh'));
   });
 
@@ -490,8 +490,8 @@ describe('Button micro-interactions', () => {
     take();
     const rest = getComputedStyle(el('press')).backgroundColor;
     const held = await hold(el('press'), () => { const s = getComputedStyle(el('press')); return { bg: s.backgroundColor, scale: s.scale }; }, { ms: 1500 });
-    expect(held.bg).toBe(color('var(--surface-brand-subtle-pressed)'));
-    expect(held.bg).not.toBe(color('var(--surface-brand-subtle)'));
+    expect(held.bg).toBe(color('var(--bg-brand-subtle-pressed)'));
+    expect(held.bg).not.toBe(color('var(--bg-brand-subtle)'));
     expect(still).toContain(held.scale);
     await eased(el('press'));
     expect([getComputedStyle(el('press')).backgroundColor === held.bg, rest === held.bg]).toEqual([false, false]);
@@ -521,12 +521,12 @@ describe('Button micro-interactions', () => {
     const variants = ['primary', 'outline', 'secondary', 'ghost'] as const;
     await render(<div id="vs" style={vars({ transition: 'none' })}>{variants.flatMap((v) => [false, true].map((d) => <Button key={v + d} id={`h-${v}${d ? '-d' : ''}`} variant={v} destructive={d} style={vars({ transition: 'none' })}>Save</Button>))}</div>);
     const want: Record<string, string> = {
-      primary: 'var(--surface-brand-pressed)', outline: 'var(--surface-secondary-hover)', secondary: 'var(--surface-brand-subtle-pressed)', ghost: 'var(--surface-secondary-hover)',
-      'primary-d': 'var(--surface-danger-pressed)', 'outline-d': 'var(--surface-danger-subtle-hover)', 'secondary-d': 'var(--surface-danger-subtle-hover)', 'ghost-d': 'var(--surface-danger-subtle-hover)',
+      primary: 'var(--bg-brand-pressed)', outline: 'var(--bg-neutral-hover)', secondary: 'var(--bg-brand-subtle-pressed)', ghost: 'var(--bg-neutral-hover)',
+      'primary-d': 'var(--bg-danger-pressed)', 'outline-d': 'var(--bg-danger-subtle-hover)', 'secondary-d': 'var(--bg-danger-subtle-hover)', 'ghost-d': 'var(--bg-danger-subtle-hover)',
     };
     const hover: Record<string, string> = {
-      primary: 'var(--surface-brand-hover)', outline: 'var(--surface-secondary)', secondary: 'var(--surface-brand-subtle)', ghost: 'var(--surface-secondary)',
-      'primary-d': 'var(--surface-danger-hover)', 'outline-d': 'var(--surface-danger-subtle)', 'secondary-d': 'var(--surface-danger-subtle)', 'ghost-d': 'var(--surface-danger-subtle)',
+      primary: 'var(--bg-brand-hover)', outline: 'var(--bg-neutral)', secondary: 'var(--bg-brand-subtle)', ghost: 'var(--bg-neutral)',
+      'primary-d': 'var(--bg-danger-hover)', 'outline-d': 'var(--bg-danger-subtle)', 'secondary-d': 'var(--bg-danger-subtle)', 'ghost-d': 'var(--bg-danger-subtle)',
     };
     const bad: string[] = [];
     for (const th of THEMES) {
@@ -579,7 +579,7 @@ describe('Button micro-interactions', () => {
     take();
     el('press').focus();
     await userEvent.keyboard('{Enter>}');
-    await expect.poll(() => getComputedStyle(el('press')).backgroundColor).toBe(color('var(--surface-brand-subtle-pressed)'));
+    await expect.poll(() => getComputedStyle(el('press')).backgroundColor).toBe(color('var(--bg-brand-subtle-pressed)'));
     expect(el('press').hasAttribute('data-pressed')).toBe(true);
     await userEvent.keyboard('{/Enter}');
     expect(el('press').hasAttribute('data-pressed')).toBe(false);
@@ -758,7 +758,7 @@ describe('loading ring', () => {
 describe('Button disabled', () => {
   test('a disabled label reads at least 3:1 in every variant and theme, as disabled fields do, and 4.5:1 with more contrast; nothing is faded with opacity', async () => {
     const VARIANTS = ['primary', 'secondary', 'outline', 'ghost', 'link'] as const;
-    await render(<div id="dis" style={{ background: 'var(--surface)', padding: 8 }}>
+    await render(<div id="dis" style={{ background: 'var(--bg)', padding: 8 }}>
       {VARIANTS.flatMap((v) => [<Button key={v} variant={v} disabled>Save</Button>, <Button key={v + 'd'} variant={v} destructive disabled>Delete</Button>])}
       <Button href="#x" disabled>Docs</Button>
     </div>);

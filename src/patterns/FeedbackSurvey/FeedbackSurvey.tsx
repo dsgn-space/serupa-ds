@@ -102,7 +102,7 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
   React.useEffect(() => { if (sent) thanks.current?.focus(); }, [sent]);
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -119,7 +119,7 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
               </section>
             ) : (
               <form onSubmit={send} noValidate aria-label="Survey" className="flex flex-col gap-6">
-                <p className="m-0 text-text-muted">Fields marked * are required.</p>
+                <p className="m-0 text-fg-muted">Fields marked * are required.</p>
                 <Field label="How would you rate it?" error={problems.rating} required>
                   <Rating ref={rating} value={answers.rating} onValueChange={(v) => { edit({ rating: v }); setProblems((p) => ({ ...p, rating: undefined })); }} invalid={!!problems.rating} size="lg" />
                 </Field>

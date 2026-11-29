@@ -9,7 +9,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { PROJECT, read, report, done } from './lib.mjs';
 import { parseChangeset } from '../changesets.mjs';
-import { COMPONENT_TOKENS_REMOVED_16, DEPTH_TOKENS_16, EASINGS_16, EASINGS_NEAREST_16, migrate, MOTION_TOKENS_16, packageNameChange, TOKENS_15, TOKENS_20, TRANSFORMS, transformsAfter } from '../../bin/serupa-migrate.mjs';
+import { COMPONENT_TOKENS_REMOVED_16, DEPTH_TOKENS_16, EASINGS_16, EASINGS_NEAREST_16, migrate, MOTION_TOKENS_16, packageNameChange, TOKENS_15, TOKENS_20, TOKENS_21, SPLIT_21, TRANSFORMS, transformsAfter } from '../../bin/serupa-migrate.mjs';
 import { majorsIn, nextMajor, upcomingMajor } from '../../docs/upgrades.ts';
 
 const R = [];
@@ -106,19 +106,32 @@ one('15.0.0: a migration note naming `--border-raised` in its own code span keep
     t(`the ${Object.keys(TOKENS_15).length} old token names serupa-migrate renames are gone from the component CSS (15.0.0)`, Object.keys(TOKENS_15).length === 20 && !left.length, left.join(', '));
   }
 }
-// 20.0.0: the color tokens name the thing first. Every old name tokens.json keeps as a deprecated alias is one
-// serupa-migrate renames, to the token the alias points at; and the component CSS reads only the new names.
+// 20.0.0: the color tokens named the thing first. 21.0.0 removed those names: the component CSS reads none of them.
 {
-  const tok = JSON.parse(fs.readFileSync(path.join(PROJECT, 'tokens.json'), 'utf8'));
-  const deprecated = tok.color.tokens.filter((x) => /in 20\.0\.0\. Removed in 21\.0\.0/.test(x.$deprecated ?? ''));
-  const wrong = deprecated.filter((x) => TOKENS_20[x.name] == null || x.value !== `{${TOKENS_20[x.name]}}`);
-  t(`serupa-migrate renames each of the ${deprecated.length} color tokens renamed in 20.0.0, to the token its alias names`, deprecated.length === Object.keys(TOKENS_20).length && !wrong.length, wrong.map((x) => x.name).join(', '));
   const css = fs.readdirSync(path.join(PROJECT, 'src', 'components')).map((c) => path.join(PROJECT, 'src', 'components', c, `${c}.css`)).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
-  const left = Object.keys(TOKENS_20).filter((a) => new RegExp(`(?<![\\w-])--${a}(?![\\w-])`).test(css));
-  t('the component CSS reads none of the color token names 20.0.0 renamed', !left.length, left.join(', '));
+  const tok = JSON.parse(fs.readFileSync(path.join(PROJECT, 'tokens.json'), 'utf8'));
+  // A few 20.0.0 old names are tokens again in 21.0.0 (border-control, picture-edge): those are read as the new ones.
+  const live = new Set(tok.color.tokens.map((x) => x.name));
+  const left20 = Object.keys(TOKENS_20).filter((a) => !live.has(a) && new RegExp(`(?<![\\w-])--${a}(?![\\w-])`).test(css));
+  t('the component CSS reads none of the color token names 20.0.0 renamed', !left20.length, left20.join(', '));
+  // 21.0.0: bg-, fg- and border-. Every old name tokens.json keeps as a deprecated alias is one serupa-migrate renames,
+  // to the token the alias points at; a name whose uses went two ways also says where; and the CSS reads only new names.
+  const deprecated = tok.color.tokens.filter((x) => /in 21\.0\.0\. Removed in 22\.0\.0/.test(x.$deprecated ?? ''));
+  const wrong = deprecated.filter((x) => TOKENS_21[x.name] == null || x.value !== `{${TOKENS_21[x.name]}}`);
+  t(`serupa-migrate renames each of the ${deprecated.length} color tokens renamed in 21.0.0, to the token its alias names`, deprecated.length === Object.keys(TOKENS_21).length && !wrong.length, wrong.map((x) => x.name).join(', '));
+  t('each name 21.0.0 split two ways is one it renames', Object.keys(SPLIT_21).every((n) => TOKENS_21[n]));
+  const left = Object.keys(TOKENS_21).filter((a) => new RegExp(`(?<![\\w-])--${a}(?![\\w-])`).test(css));
+  t('the component CSS reads none of the color token names 21.0.0 renamed', !left.length, left.join(', '));
 }
 one('20.0.0: a color token read, set by a theme of the project\'s own, or referenced, takes its new name; a longer name that ends the same is left', '.a { color: var(--primary-text); background: var(--surface-muted); border-color: var(--my-primary); } :root { --primary: #0f766e; } {"$value": "{color.surface-overlay}"}', '.a { color: var(--text-brand); background: var(--surface-sunken); border-color: var(--my-primary); } :root { --surface-brand: #0f766e; } {"$value": "{color.surface-raised}"}', 'x.css', 20);
-one('20.0.0: the utility classes take the new names, with their variants and opacity; a name in its own code span is left', '<div className="bg-primary hover:bg-primary-hover text-danger-text md:border-border-control/50" /> `bg-primary`', '<div className="bg-surface-brand hover:bg-surface-brand-hover text-text-danger md:border-border-strong/50" /> `bg-primary`', 'a.tsx', 20);
+one('20.0.0: the utility classes take the new names, with their variants and opacity; a name in its own code span is left', '<div className="bg-primary hover:bg-primary-hover text-danger-text md:border-border-control/50" /> `bg-primary`', '<div className="bg-surface-brand hover:bg-surface-brand-hover text-text-danger md:border-border-strong/50" /> `bg-primary`', 'a.tsx', 20, '19.0.0');
+one('21.0.0: a color token read, set by a theme of the project\'s own, or referenced, takes its bg-, fg- or border- name; a longer name that ends the same is left', '.a { color: var(--text-muted); background: var(--surface-raised); border-color: var(--field-border); outline-color: var(--my-text); } :root { --surface: #fff; } {"$value": "{color.field}"}', '.a { color: var(--fg-muted); background: var(--bg-raised); border-color: var(--border-control); outline-color: var(--my-text); } :root { --bg: #fff; } {"$value": "{color.bg-control}"}', 'x.css', 21);
+one('21.0.0: the utility classes take the new names, with their variants and opacity; a name in its own code span is left', '<div className="bg-surface-raised hover:bg-surface-raised-hover text-text-muted md:border-field-border/50" /> `bg-surface`', '<div className="bg-bg-raised hover:bg-bg-raised-hover text-fg-muted md:border-border-control/50" /> `bg-surface`', 'a.tsx', 21);
+one('19.0.0 to 21.0.0: a name 20.0.0 renamed takes 21.0.0\'s name on top', '.a { color: var(--primary-text); background: var(--surface-muted); }', '.a { color: var(--fg-brand); background: var(--bg-sunken); }', 'x.css', 21);
+{
+  const r = migrate('.a { background: var(--control); }\n.b { color: var(--text-brand); }', 'x.css', transformsAfter('20.0.0'));
+  t('21.0.0: a name whose uses went two ways is renamed and listed, with the other name', r.text === '.a { background: var(--bg-sunken); }\n.b { color: var(--fg-brand); }' && r.notes.length === 2 && r.notes[0].line === 1 && /bg-control/.test(r.notes[0].message) && r.notes[1].line === 2 && /border-brand/.test(r.notes[1].message), JSON.stringify(r));
+}
 {
   const r = migrate('.c { border-color: var(--border-raised); }', 'x.css', transformsAfter(null));
   t('with no --from, 15.0.0\'s border-raised rule leaves --border-raised, a token again from 20.0.0', r.text === '.c { border-color: var(--border-raised); }', r.text);
@@ -154,7 +167,7 @@ one('16.0.0: the ease-toggle class and token reference are ease-move; the name i
   const themes = JSON.parse(fs.readFileSync(path.join(PROJECT, 'tokens.json'), 'utf8')).color.themes.map((x) => x.id);
   // tokens.css has blue; every other brand is in brands/ (17.0.0).
   const css = ['tokens.css', 'brands/all.css'].map((f) => fs.readFileSync(path.join(PROJECT, f), 'utf8')).join('\n');
-  t('teal and emerald are both themes, each in its own ramp', 'teal-light teal-dark emerald-light emerald-dark'.split(' ').every((id) => themes.includes(id)) && /\[data-theme="teal-light"\][^}]*--surface-brand: var\(--teal-700\)/.test(css) && /\[data-theme="emerald-light"\][^}]*--surface-brand: var\(--emerald-700\)/.test(css), '');
+  t('teal and emerald are both themes, each in its own ramp', 'teal-light teal-dark emerald-light emerald-dark'.split(' ').every((id) => themes.includes(id)) && /\[data-theme="teal-light"\][^}]*--bg-brand: var\(--teal-700\)/.test(css) && /\[data-theme="emerald-light"\][^}]*--bg-brand: var\(--emerald-700\)/.test(css), '');
 }
 // 16.0.0: the easing tokens are the roles. Each raw curve becomes the role with its curve, or the one that does its
 // job (listed, since the curve changes); a bare ease-in-out is the CSS keyword in a style file and prose elsewhere.

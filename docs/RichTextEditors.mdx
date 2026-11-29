@@ -70,15 +70,15 @@ Draw the box around the toolbar and the editable area with the field tokens, so 
 
 ```css
 [data-editor] {
-  border: var(--border-width-1) solid var(--field-border);
+  border: var(--border-width-1) solid var(--border-control);
   border-radius: var(--radius-control);
-  background: var(--field);
-  color: var(--text);
+  background: var(--bg-control);
+  color: var(--fg);
 }
-@media (hover: hover) { [data-editor]:hover { border-color: var(--field-border-hover); } }
+@media (hover: hover) { [data-editor]:hover { border-color: var(--border-control-hover); } }
 [data-editor]:focus-within { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
 [data-editor] .ProseMirror { min-height: var(--spacing-32); padding: var(--spacing-2) var(--spacing-3); outline: none; }
-[data-editor] .ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--field-placeholder); float: inline-start; height: 0; pointer-events: none; }
+[data-editor] .ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--fg-muted); float: inline-start; height: 0; pointer-events: none; }
 ```
 
 The ring goes around the whole box while the focus is anywhere in it, toolbar included, so it's clear which field the buttons work on. The editable area draws no ring of its own.
@@ -89,7 +89,7 @@ The ring goes around the whole box while the focus is anywhere in it, toolbar in
 - **Keyboard:** Tab goes from the toolbar to the text and on out of the field. Keep the editor's own shortcuts (Ctrl+B, Ctrl+I) and put them in each button's `aria-keyshortcuts` and a [Tooltip](?path=/docs/components-overlays-tooltip--docs). Don't take Tab for indenting outside a list, which traps keyboard users in the field; indent with toolbar buttons instead, or with Tab only while the cursor is in a list.
 - **State:** each ToggleButton's `pressed` follows the selection, so `aria-pressed` says what's on where the cursor is.
 - **Output:** sanitize the HTML before you show it anywhere else, and show it inside `Prose`, so what people wrote reads the same as it did while they wrote it.
-- **Read only:** for a field shown read only, show the HTML inside `Prose` with the box's read-only background (`var(--field-readonly)`), not a disabled editor: people can still reach and read it.
+- **Read only:** for a field shown read only, show the HTML inside `Prose` with the box's read-only background (`var(--bg-control-disabled)`), not a disabled editor: people can still reach and read it.
 
 ## When not to use
 

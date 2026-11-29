@@ -8,7 +8,7 @@ Shows one icon as an inline SVG: from Material Symbols, always in the **Rounded*
 import { Icon, Button, IconButton } from '@diki-stwn/serupa-ds';
 
 <Icon name="home" />                       // 24px, decorative
-<Icon name="warning" size={20} style={{ color: 'var(--surface-warning)' }} />
+<Icon name="warning" size={20} style={{ color: 'var(--bg-warning)' }} />
 <Icon name="error" aria-label="Error" />   // meaningful: announced as "Error"
 <Button startIcon="add">New project</Button>
 <IconButton icon="settings" label="Settings" />
@@ -103,7 +103,7 @@ Every icon is the 24px design (Material Symbols' optical size 24), scaled.
 
 ### Color
 
-Icons take the text color (`currentColor`). Set it with an alias, never a palette color: `text` or `text-muted` for neutral icons, and `success`, `warning`, `danger` or `info` for status icons. Icons that carry meaning need 3:1 contrast against their background.
+Icons take the text color (`currentColor`). Set it with an alias, never a palette color: `text` or `fg-muted` for neutral icons, and `success`, `warning`, `danger` or `info` for status icons. Icons that carry meaning need 3:1 contrast against their background.
 
 ### Common icons
 

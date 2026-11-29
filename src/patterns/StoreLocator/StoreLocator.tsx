@@ -123,9 +123,9 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
   };
 
   return (
-    <div className="min-h-screen bg-surface-sunken text-text">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#help">Help</Link>
       </header>
@@ -146,7 +146,7 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
               {noLocation ? <Alert tone="warning">Couldn’t get your location. Your browser may have been asked not to share it; search by town or postcode instead.</Alert> : null}
               <Switch checked={openOnly} onCheckedChange={setOpenOnly}>Open now only</Switch>
             </div>
-            <p id="store-count" role="status" className="m-0 text-sm text-text-muted">
+            <p id="store-count" role="status" className="m-0 text-sm text-fg-muted">
               {shown.length === 1 ? '1 shop' : `${formatNumber(shown.length, locale)} shops`}{here && shown.length ? ', nearest first' : ''}
             </p>
             {shown.length ? (
@@ -157,12 +157,12 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
                     <Card as="li" key={s.id} aria-labelledby={`store-${s.id}`} className="flex flex-col gap-3">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <h2 id={`store-${s.id}`} className="m-0 text-lg font-semibold">{s.name}</h2>
-                        {here ? <span className="text-text-muted">{km(s)} km away</span> : null}
+                        {here ? <span className="text-fg-muted">{km(s)} km away</span> : null}
                       </div>
                       <p className="m-0">{s.address}</p>
                       <p className="m-0 flex flex-wrap items-center gap-2">
                         <Badge tone={st.open ? 'success' : 'neutral'}>{st.open ? 'Open now' : 'Closed now'}</Badge>
-                        <span className="text-text-muted">{st.words}</span>
+                        <span className="text-fg-muted">{st.words}</span>
                       </p>
                       {/* The week's hours fold away under the system's disclosure (its chevron, focus ring and motion), not the
                           browser's own triangle. Today is in bold at the list's size: emphasis is for a total, and its larger

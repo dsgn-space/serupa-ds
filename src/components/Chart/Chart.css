@@ -9,7 +9,7 @@
 .srp-chart {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
   gap: var(--chart-gap-size, var(--spacing-2)) var(--spacing-3);
-  margin: 0; min-inline-size: 0; color: var(--chart-text, var(--text));
+  margin: 0; min-inline-size: 0; color: var(--chart-text, var(--fg));
   /* Numbers the parts share, in one place: the grid's columns, the line's drawn length (its pathLength is 1), the
      dash of the hover cursor, the ring around a marker (half a focus width) and when the markers come in. */
   --srp-chart-start: 1; --srp-chart-end: 2; --srp-chart-all: 1 / -1; --srp-chart-span: span 2;
@@ -46,7 +46,7 @@
 /* A donut's slices, a gap of the gap color between neighbours, and the total in the middle. */
 .srp-chart__slice:not([fill]) { fill: var(--srp-chart-color); }
 .srp-chart__slice { stroke: var(--chart-separator, var(--surface-behind, var(--chart-gap))); stroke-width: var(--stroke-width-2); stroke-linejoin: round; }
-.srp-chart__total { fill: var(--chart-text, var(--text)); font-size: var(--text-sm); font-weight: var(--font-semibold); font-variant-numeric: tabular-nums; }
+.srp-chart__total { fill: var(--chart-text, var(--fg)); font-size: var(--text-sm); font-weight: var(--font-semibold); font-variant-numeric: tabular-nums; }
 .srp-chart__key-value { font-variant-numeric: tabular-nums; }
 /* A heatmap's cells: each in its step of the sequential or the diverging ramp, with the gap color between them, so
    neighbours never touch. A missing value is an empty cell with a dashed edge. */
@@ -78,16 +78,16 @@
   display: grid; grid-template-columns: auto auto auto; gap: var(--spacing-0\.5) var(--spacing-2); align-items: center;
   padding: var(--spacing-2) var(--spacing-3); max-inline-size: min(var(--container-3xs), var(--sizing-full));
   border: var(--border-width-1) solid var(--chart-tip-border, var(--border-raised)); border-radius: var(--chart-tip-radius, var(--radius-control));
-  background: var(--chart-tip-bg, var(--surface-raised)); color: var(--chart-tip-text, var(--text));
+  background: var(--chart-tip-bg, var(--bg-raised)); color: var(--chart-tip-text, var(--fg));
   box-shadow: var(--chart-tip-shadow, var(--elevation-raised));
   font-size: var(--text-xs); line-height: var(--leading-4); overflow-wrap: anywhere;
 }
 .srp-chart__tip-title { grid-column: var(--srp-chart-all); font-weight: var(--font-semibold); }
 .srp-chart__tip-row { display: contents; }
-.srp-chart__tip-name { color: var(--chart-tip-muted, var(--text-muted)); }
+.srp-chart__tip-name { color: var(--chart-tip-muted, var(--fg-muted)); }
 .srp-chart__tip-row:not(:has(.srp-chart__tip-name)) .srp-chart__tip-value { grid-column: var(--srp-chart-span); }
 .srp-chart__tip-value { font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
-.srp-chart__tip-row--focus > * { font-weight: var(--font-semibold); color: var(--chart-tip-text, var(--text)); }
+.srp-chart__tip-row--focus > * { font-weight: var(--font-semibold); color: var(--chart-tip-text, var(--fg)); }
 .srp-chart__swatch { display: inline-block; flex: none; overflow: visible; }
 
 .srp-chart__legend { display: flex; flex-wrap: wrap; gap: var(--spacing-1) var(--spacing-4); margin: 0; padding: 0; list-style: none; font-size: var(--text-xs); line-height: var(--leading-4); color: var(--chart-label-text, var(--chart-label)); }

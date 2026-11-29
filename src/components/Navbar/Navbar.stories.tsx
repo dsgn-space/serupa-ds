@@ -22,7 +22,7 @@ const meta = {
   subcomponents: { NavbarLink, NavbarMenu, NavbarMenuGroup, NavbarMenuLink },
   parameters: { layout: 'fullscreen' },
   args: {
-    brand: <a href="#" className="text-base font-semibold text-text no-underline">Acme</a>,
+    brand: <a href="#" className="text-base font-semibold text-fg no-underline">Acme</a>,
     actions: <><Button variant="ghost" size="sm">Docs</Button><Me /></>,
     children: links,
   },
@@ -40,7 +40,7 @@ export const SignedOut: Story = { args: { actions: <><Button variant="ghost" siz
 export const Overflow: Story = {
   args: {
     // A long name in the brand link: TruncatedText cuts it and shows it whole on hover and on the link's focus.
-    brand: <a href="#" className="text-base font-semibold text-text no-underline"><TruncatedText>Acme Corporation International</TruncatedText></a>,
+    brand: <a href="#" className="text-base font-semibold text-fg no-underline"><TruncatedText>Acme Corporation International</TruncatedText></a>,
     children: [...links, <NavbarLink key="s" href="#">Settings and billing</NavbarLink>, <NavbarLink key="w" href="#">Donaudampfschifffahrtsgesellschaftskapitänskajüte</NavbarLink>],
   },
   render: (args) => <div style={{ maxWidth: 360 }}><Navbar {...args} /></div>,
@@ -48,7 +48,7 @@ export const Overflow: Story = {
 
 export const Sizes: Story = {
   render: (args) => <div className="flex flex-col gap-4">
-    {(['prose', 'md', 'lg', 'xl', '2xl', 'full'] as const).map((size) => <Navbar key={size} {...args} size={size} aria-label={`Main, ${size}`} brand={<a href="#" className="text-base font-semibold text-text no-underline">size="{size}"</a>} />)}
+    {(['prose', 'md', 'lg', 'xl', '2xl', 'full'] as const).map((size) => <Navbar key={size} {...args} size={size} aria-label={`Main, ${size}`} brand={<a href="#" className="text-base font-semibold text-fg no-underline">size="{size}"</a>} />)}
   </div>,
 };
 

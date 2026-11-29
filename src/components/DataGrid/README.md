@@ -117,15 +117,15 @@ Each is an optional override: set it on the page, a container or one DataGrid. T
 <!-- token-table:start (made from data-grid.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--data-grid-bg` | `surface` | The cells' background. |
-| `--data-grid-text` | `text` | The cells' text (4.5:1 on bg, header-bg and selected-bg). |
+| `--data-grid-bg` | `bg` | The cells' background. |
+| `--data-grid-text` | `fg` | The cells' text (4.5:1 on bg, header-bg and selected-bg). |
 | `--data-grid-border` | `border` | The frame's border. |
 | `--data-grid-line` | `border` | The lines between cells. |
-| `--data-grid-header-bg` | `surface-sunken` | The header row's background. |
-| `--data-grid-header-text` | `text-muted` | The header row's text (4.5:1 on header-bg). |
-| `--data-grid-bg-selected` | `surface-brand-subtle` | The selected range's background. |
+| `--data-grid-header-bg` | `bg-sunken` | The header row's background. |
+| `--data-grid-header-text` | `fg-muted` | The header row's text (4.5:1 on header-bg). |
+| `--data-grid-bg-selected` | `bg-selected` | The selected range's background. |
 | `--data-grid-focus-ring` | `focus-ring` | The ring inside the active cell (3:1 on bg and selected-bg). |
-| `--data-grid-input-bg` | `field` | A cell's background while it's edited. |
+| `--data-grid-input-bg` | `bg-control` | A cell's background while it's edited. |
 | `--data-grid-font-size` | `text-sm` | The cells' text (14px). |
 | `--data-grid-header-weight` | `font-medium` | The header text's weight (500). |
 | `--data-grid-font-size-lg` | `text-base` | The cells' text with size lg (16px). |

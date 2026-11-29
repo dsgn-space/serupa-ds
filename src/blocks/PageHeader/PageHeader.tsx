@@ -74,7 +74,7 @@ export function PageHeader({ breadcrumb, title, description, primary, secondary 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-1">
           {headingRef ? <Heading level={1} ref={headingRef} tabIndex={-1} className="outline-none">{title}</Heading> : <Heading level={1}>{title}</Heading>}
-          {description != null ? <p className="m-0 max-w-prose text-text-muted">{description}</p> : null}
+          {description != null ? <p className="m-0 max-w-prose text-fg-muted">{description}</p> : null}
         </div>
         {primary || secondary.length ? (
           <div className="flex flex-wrap items-center gap-2">

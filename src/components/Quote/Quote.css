@@ -9,7 +9,7 @@
   margin: 0;
   padding-inline-start: var(--quote-indent, var(--spacing-4));
   border-inline-start: var(--quote-border-width, var(--border-width-4)) solid var(--quote-border, var(--border-strong));
-  color: var(--quote-text, var(--text));
+  color: var(--quote-text, var(--fg));
   overflow-wrap: break-word;
 }
 /* The words keep a reading measure, about 65 characters a line as Prose and Text measure do, in a wide column too;
@@ -21,6 +21,6 @@
 .srp-quote__by { display: flex; align-items: center; gap: var(--quote-gap, var(--spacing-3)); min-inline-size: 0; }
 .srp-quote__who { display: flex; flex-direction: column; min-inline-size: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .srp-quote__author { font-weight: var(--quote-author-weight, var(--font-semibold)); }
-.srp-quote__source { color: var(--quote-source, var(--text-muted)); }
+.srp-quote__source { color: var(--quote-source, var(--fg-muted)); }
 @media (forced-colors: active) { .srp-quote { border-inline-start-color: CanvasText; } }
 }

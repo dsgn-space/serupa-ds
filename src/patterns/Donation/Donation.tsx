@@ -106,7 +106,7 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, min = 2, fee
   React.useEffect(() => { if (given) answer.current?.focus(); }, [given]);
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme Schools</p>
@@ -128,7 +128,7 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, min = 2, fee
           ) : (
             <form onSubmit={give} noValidate aria-label="Your gift" className="flex flex-col gap-4 pt-6">
               <ErrorSummary key={tries} errors={errors} />
-              <p className="m-0 text-text-muted">Fields marked * are required.</p>
+              <p className="m-0 text-fg-muted">Fields marked * are required.</p>
               <Field label="How often?" group>
                 <RadioGroup name="donate-often" orientation="horizontal" value={d.monthly} onValueChange={(v: string) => edit({ monthly: v })}>
                   <Radio value="once">Once</Radio>

@@ -74,7 +74,7 @@ Each is an optional override: set it on the page, a container or one element. Th
 | Token | Default | Use |
 | --- | --- | --- |
 | `--divider-color` | `border` | The line. |
-| `--divider-label-color` | `text-muted` | A label in the line (4.5:1 on surface). |
+| `--divider-label-color` | `fg-muted` | A label in the line (4.5:1 on surface). |
 | `--divider-on-dark` | `white` | surface="dark": the label, and the line at half strength, over dark media. |
 | `--divider-on-light` | `black` | surface="light": the label, and the line at half strength, over light media. |
 | `--divider-width` | `border-width-1` | The line's thickness (1px). |

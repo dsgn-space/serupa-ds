@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.field}",
+        "$value": "{color.bg-control}",
         "$description": "The button's background.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The chosen path and the options (4.5:1).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "placeholder": {
         "$type": "color",
-        "$value": "{color.field-placeholder}",
+        "$value": "{color.fg-muted}",
         "$description": "The placeholder (4.5:1 on bg).",
         "$extensions": {
           "com.serupa": {
@@ -34,8 +34,8 @@
       },
       "placeholder-readonly": {
         "$type": "color",
-        "$value": "{color.text-secondary}",
-        "$description": "Gray text in a read-only field (the placeholder, an affix, a count): `text-secondary`, since `field-placeholder` is 4.4:1 on the read-only fill.",
+        "$value": "{color.fg-secondary}",
+        "$description": "Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--cascade-select-placeholder-readonly"
@@ -44,7 +44,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.field-border}",
+        "$value": "{color.border-control}",
         "$description": "The button's outline (3:1).",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "border-hover": {
         "$type": "color",
-        "$value": "{color.field-border-hover}",
+        "$value": "{color.border-control-hover}",
         "$description": "Its outline under the pointer.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "invalid": {
         "$type": "color",
-        "$value": "{color.field-border-invalid}",
+        "$value": "{color.border-danger}",
         "$description": "The outline when invalid.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "bg-disabled": {
         "$type": "color",
-        "$value": "{color.field-readonly}",
+        "$value": "{color.bg-control-disabled}",
         "$description": "The button's background when read-only or disabled.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "icon": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The chevron (3:1).",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "Level names, notes and the children chevrons (4.5:1 on the panel).",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "check": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.fg-brand}",
         "$description": "The chosen last step's check (3:1).",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "panel-bg": {
         "$type": "color",
-        "$value": "{color.surface-raised}",
+        "$value": "{color.bg-raised}",
         "$description": "The panel's background.",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "option-hover": {
         "$type": "color",
-        "$value": "{color.surface-highlight}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "An option under the pointer, as Combobox's and Menu's.",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "option-bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-pressed}",
+        "$value": "{color.bg-pressed}",
         "$description": "An option's background while it's held down, one step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -174,7 +174,7 @@
       },
       "option-on": {
         "$type": "color",
-        "$value": "{color.surface-brand-subtle}",
+        "$value": "{color.bg-selected}",
         "$description": "The highlighted option in each column.",
         "$extensions": {
           "com.serupa": {
@@ -184,7 +184,7 @@
       },
       "option-indicator": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.border-brand}",
         "$description": "The 2px bar at the start of each option on the chosen path (3:1 on option-on).",
         "$extensions": {
           "com.serupa": {
@@ -194,7 +194,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border-disabled}",
+        "$value": "{color.border-control}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {
@@ -204,7 +204,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.text-disabled}",
+        "$value": "{color.fg-muted}",
         "$description": "Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast).",
         "$extensions": {
           "com.serupa": {

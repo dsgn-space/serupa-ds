@@ -4,7 +4,7 @@
     "color": {
       "text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The list's text.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "term": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The terms (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "details": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The details (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {

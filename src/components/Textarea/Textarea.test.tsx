@@ -127,7 +127,7 @@ describe('Textarea', () => {
   test('hover: field-border-hover', async () => {
     await setup();
     await userEvent.hover(el('sm'));
-    await expect.poll(() => box('sm').bc).toBe(color('var(--field-border-hover)'));
+    await expect.poll(() => box('sm').bc).toBe(color('var(--border-control-hover)'));
     expect(box('sm').bc).not.toBe(box('lg').bc);
     await away();
   });
@@ -185,7 +185,7 @@ describe('Textarea', () => {
   test('showCount: the count sits under the box, at its end, in 12px text-muted like a hint; the resize handle is the browser\'s own', async () => {
     await render(<div style={{ width: '300px' }}><Textarea id="out" aria-label="Bio" showCount maxLength={280} defaultValue="Hello" /></div>, { wrapper: EnUS });
     const b = el('out').parentElement!.getBoundingClientRect(), c = count('out'), r = c.getBoundingClientRect();
-    expect([r.top >= b.bottom, Math.round(r.right), css(c).fontSize, css(c).color]).toEqual([true, Math.round(b.right), '12px', color('var(--text-muted)')]);
+    expect([r.top >= b.bottom, Math.round(r.right), css(c).fontSize, css(c).color]).toEqual([true, Math.round(b.right), '12px', color('var(--fg-muted)')]);
     if (server.browser !== 'firefox') expect(getComputedStyle(el('out'), '::-webkit-resizer').backgroundImage).toBe('none');
   });
 
@@ -266,7 +266,7 @@ describe('Textarea', () => {
 
   test('invalid: aria-invalid, a danger border and a danger focus ring', async () => {
     await setup();
-    const d = color('var(--surface-danger)');
+    const d = color('var(--bg-danger)');
     expect(el('inv').getAttribute('aria-invalid')).toBe('true');
     await expect.poll(() => box('inv').bc).toBe(d);
     el('inv').focus();
@@ -286,7 +286,7 @@ describe('Textarea', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const pairs: Array<[string, string, string, number]> = [['text', 'var(--text)', 'var(--field)', 4.5], ['placeholder', 'var(--field-placeholder)', 'var(--field)', 4.5], ['count', 'var(--text-muted)', 'var(--field)', 4.5], ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--field-border)', 'var(--field)', 1.3], ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--field-border)', 'var(--surface)', 1.3], ['focus', 'var(--focus-ring)', 'var(--surface)', 3], ['invalid', 'var(--field-border-invalid)', 'var(--field)', 3]];
+      const pairs: Array<[string, string, string, number]> = [['text', 'var(--fg)', 'var(--bg-control)', 4.5], ['placeholder', 'var(--fg-muted)', 'var(--bg-control)', 4.5], ['count', 'var(--fg-muted)', 'var(--bg-control)', 4.5], ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3], ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg)', 1.3], ['focus', 'var(--focus-ring)', 'var(--bg)', 3], ['invalid', 'var(--border-danger)', 'var(--bg-control)', 3]];
       for (const [n, fg, bg, need] of pairs) { const r = contrast(fg, bg); if (r < need) low.push(`${th} ${n} ${r.toFixed(2)}`); }
     }
     expect(low).toEqual([]);

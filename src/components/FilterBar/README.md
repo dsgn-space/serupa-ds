@@ -95,12 +95,12 @@ Each is an optional override: set it on the page, a container or one FilterBar. 
 <!-- token-table:start (made from filter-bar.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--filter-bar-text` | `text` | Chip text (4.5:1 on chip-bg). |
-| `--filter-bar-muted` | `text-muted` | The results count (4.5:1 on the page). |
-| `--filter-bar-chip-bg` | `surface` | A chip's background. |
+| `--filter-bar-text` | `fg` | Chip text (4.5:1 on chip-bg). |
+| `--filter-bar-muted` | `fg-muted` | The results count (4.5:1 on the page). |
+| `--filter-bar-chip-bg` | `bg` | A chip's background. |
 | `--filter-bar-chip-border` | `border-strong` | A chip's outline: the light one a tag and an outline Badge have (its words mark the chip). |
-| `--filter-bar-chip-bg-hover` | `surface-hover` | A chip's fill under the pointer. |
-| `--filter-bar-chip-open` | `surface-pressed` | A chip's fill while held and while its editor is open (its text keeps 4.5:1 on it). |
+| `--filter-bar-chip-bg-hover` | `bg-hover` | A chip's fill under the pointer. |
+| `--filter-bar-chip-open` | `bg-pressed` | A chip's fill while held and while its editor is open (its text keeps 4.5:1 on it). |
 | `--filter-bar-focus-ring` | `focus-ring` | The ring around a focused chip. |
 | `--filter-bar-chip-radius` | `radius-control` | A chip's corners (6px). |
 | `--filter-bar-gap` | `spacing-2` | Space between chips, buttons and the count (8px). |

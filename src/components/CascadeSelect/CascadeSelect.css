@@ -11,7 +11,7 @@
 .srp-cascade-select {
   --srp-cs-h: var(--cascade-select-height-md, var(--control-height-md));
   --srp-cs-px: var(--cascade-select-padding-x, var(--spacing-3));
-  --srp-cs-bd: var(--cascade-select-border, var(--field-border));
+  --srp-cs-bd: var(--cascade-select-border, var(--border-control));
   --srp-cs-ring: var(--cascade-select-focus-ring, var(--focus-ring));
   --srp-cs-offset: var(--spacing-1);
   position: relative; display: inline-flex; inline-size: var(--sizing-full); min-inline-size: var(--spacing-0); vertical-align: middle;
@@ -22,28 +22,28 @@
 .srp-cascade-select__button {
   display: flex; align-items: center; gap: var(--spacing-2); box-sizing: border-box; inline-size: var(--sizing-full); min-block-size: var(--srp-cs-h); margin: var(--spacing-0);
   padding-block: var(--spacing-0); padding-inline: var(--srp-cs-px) var(--spacing-2); border: var(--border-width-1) solid var(--srp-cs-bd); border-radius: var(--cascade-select-radius, var(--radius-control));
-  background: var(--cascade-select-bg, var(--field)); color: var(--cascade-select-text, var(--text)); font: inherit; text-align: start; cursor: var(--cursor-interactive); touch-action: manipulation;
+  background: var(--cascade-select-bg, var(--bg-control)); color: var(--cascade-select-text, var(--fg)); font: inherit; text-align: start; cursor: var(--cursor-interactive); touch-action: manipulation;
   transition: border-color var(--motion-hover) var(--ease-move);
 }
-@media (hover: hover) { .srp-cascade-select__button:hover:not(:disabled, [aria-readonly="true"], :focus-visible, [aria-expanded="true"]) { --srp-cs-bd: var(--cascade-select-border-hover, var(--field-border-hover)); border-color: var(--srp-cs-bd); } }
+@media (hover: hover) { .srp-cascade-select__button:hover:not(:disabled, [aria-readonly="true"], :focus-visible, [aria-expanded="true"]) { --srp-cs-bd: var(--cascade-select-border-hover, var(--border-control-hover)); border-color: var(--srp-cs-bd); } }
 /* Focus, as Select and Input: the border and a ring hugging it take the focus color (2px in all), and a transparent
    outline shows in forced colors. It stays while the panel is open, as a Select's does; invalid, both are danger. */
 .srp-cascade-select__button:is(:focus-visible, [aria-expanded="true"]) {
   --srp-cs-bd: var(--srp-cs-ring); transition-duration: var(--duration-0);
   box-shadow: 0 0 0 var(--border-width-1) var(--srp-cs-bd); outline: var(--focus-ring-width) solid transparent; outline-offset: var(--spacing-0);
 }
-.srp-cascade-select:where([data-invalid]) { --srp-cs-bd: var(--cascade-select-invalid, var(--field-border-invalid)); --srp-cs-ring: var(--cascade-select-invalid, var(--field-border-invalid)); }
-.srp-cascade-select:where([data-readonly]) .srp-cascade-select__button { background: var(--cascade-select-bg-disabled, var(--field-readonly)); cursor: default; --field-placeholder: var(--cascade-select-placeholder-readonly, var(--text-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
-.srp-cascade-select:where([data-disabled]) .srp-cascade-select__button { --srp-cs-bd: var(--cascade-select-border-disabled, var(--border-disabled)); background: var(--cascade-select-bg-disabled, var(--field-readonly)); color: var(--cascade-select-text-disabled, var(--text-disabled)); cursor: var(--cursor-disabled); }
+.srp-cascade-select:where([data-invalid]) { --srp-cs-bd: var(--cascade-select-invalid, var(--border-danger)); --srp-cs-ring: var(--cascade-select-invalid, var(--border-danger)); }
+.srp-cascade-select:where([data-readonly]) .srp-cascade-select__button { background: var(--cascade-select-bg-disabled, var(--bg-control-disabled)); cursor: default; --fg-muted: var(--cascade-select-placeholder-readonly, var(--fg-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
+.srp-cascade-select:where([data-disabled]) .srp-cascade-select__button { --srp-cs-bd: var(--cascade-select-border-disabled, var(--border-control)); background: var(--cascade-select-bg-disabled, var(--bg-control-disabled)); color: var(--cascade-select-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 .srp-cascade-select__value { flex: auto; min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.srp-cascade-select__value:where([data-empty]) { color: var(--cascade-select-placeholder, var(--field-placeholder)); }
-.srp-cascade-select__chevron { flex: none; color: var(--cascade-select-icon, var(--text-muted)); font-size: var(--srp-cs-icon, var(--spacing-4)); }   /* 14, 16 or 20px by size, 8px inside the end edge, as Select's chevron */
+.srp-cascade-select__value:where([data-empty]) { color: var(--cascade-select-placeholder, var(--fg-muted)); }
+.srp-cascade-select__chevron { flex: none; color: var(--cascade-select-icon, var(--fg-muted)); font-size: var(--srp-cs-icon, var(--spacing-4)); }   /* 14, 16 or 20px by size, 8px inside the end edge, as Select's chevron */
 
 .srp-cascade-select__panel {
   box-sizing: border-box; position: fixed; inset: auto; z-index: var(--cascade-select-z-index, var(--z-popover));
   display: flex; max-inline-size: calc(var(--sizing-screen-w) - var(--spacing-4) - var(--spacing-4)); margin: var(--spacing-0); padding: var(--spacing-1); overflow-x: auto; overscroll-behavior-inline: contain;
   border: var(--border-width-1) solid var(--cascade-select-panel-border, var(--border-raised)); border-radius: var(--cascade-select-panel-radius, var(--radius-surface));
-  background: var(--cascade-select-panel-bg, var(--surface-raised)); --surface-behind: var(--cascade-select-panel-bg, var(--surface-raised)); --border: var(--cascade-select-panel-divider, var(--border-raised)); color: var(--cascade-select-text, var(--text)); box-shadow: var(--cascade-select-panel-shadow, var(--elevation-overlay));
+  background: var(--cascade-select-panel-bg, var(--bg-raised)); --surface-behind: var(--cascade-select-panel-bg, var(--bg-raised)); --border: var(--cascade-select-panel-divider, var(--border-raised)); color: var(--cascade-select-text, var(--fg)); box-shadow: var(--cascade-select-panel-shadow, var(--elevation-overlay));
   cursor: default; transform-origin: var(--srp-layer-origin, top);
 }
 /* Motion, as DatePicker's popup: in from @starting-style, out with a fade kept in the top layer; gone at once when
@@ -62,7 +62,7 @@
 }
 .srp-cascade-select__column { display: flex; flex-direction: column; flex: none; inline-size: var(--cascade-select-column-width, var(--spacing-56)); }
 .srp-cascade-select__column + .srp-cascade-select__column { border-inline-start: var(--border-width-1) solid var(--cascade-select-divider, var(--border)); }
-.srp-cascade-select__level { display: flex; align-items: center; gap: var(--spacing-1); padding: var(--spacing-1) var(--spacing-2); color: var(--cascade-select-muted, var(--text-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); }
+.srp-cascade-select__level { display: flex; align-items: center; gap: var(--spacing-1); padding: var(--spacing-1) var(--spacing-2); color: var(--cascade-select-muted, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); }
 .srp-cascade-select__back { display: none; align-items: center; justify-content: center; inline-size: var(--spacing-6); block-size: var(--spacing-6); padding: var(--spacing-0); border: var(--spacing-0); border-radius: var(--radius-inner); background: transparent; color: inherit; cursor: var(--cursor-interactive); touch-action: manipulation; font-size: var(--spacing-4); }
 .srp-cascade-select__list { display: flex; flex-direction: column; max-block-size: var(--cascade-select-column-height, var(--spacing-72)); overflow-y: auto; overscroll-behavior-block: contain; padding: var(--spacing-1); outline: none; border-radius: var(--radius-inner); }
 .srp-cascade-select__list:focus-visible { outline: var(--focus-ring-width) solid var(--cascade-select-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
@@ -71,19 +71,19 @@
   cursor: var(--cursor-interactive); overflow-wrap: anywhere; touch-action: manipulation;
 }
 @media (pointer: coarse) { .srp-cascade-select__option { min-block-size: var(--spacing-11); } }   /* 44px to pick on a touch screen, as Menu's items */
-@media (hover: hover) { .srp-cascade-select__option:hover:not([aria-disabled="true"]) { background: var(--cascade-select-option-hover, var(--surface-highlight)); } }
-.srp-cascade-select__option:active:not([aria-disabled="true"]) { background: var(--cascade-select-option-bg-pressed, var(--surface-pressed)); }
+@media (hover: hover) { .srp-cascade-select__option:hover:not([aria-disabled="true"]) { background: var(--cascade-select-option-hover, var(--bg-raised-hover)); } }
+.srp-cascade-select__option:active:not([aria-disabled="true"]) { background: var(--cascade-select-option-bg-pressed, var(--bg-pressed)); }
 /* The chosen path: a tint and a 2px primary bar at the start (right in rtl), at the weight of the others so a long
    name wraps the same once picked. */
 .srp-cascade-select__option { --srp-bar: var(--border-width-2); }
 .srp-cascade-select__option:dir(rtl) { --srp-bar: calc(var(--border-width-2) * -1); }
-.srp-cascade-select__option--on { background: var(--cascade-select-option-on, var(--surface-brand-subtle)); box-shadow: inset var(--srp-bar) 0 0 var(--cascade-select-option-indicator, var(--text-brand)); }
+.srp-cascade-select__option--on { background: var(--cascade-select-option-on, var(--bg-selected)); box-shadow: inset var(--srp-bar) 0 0 var(--cascade-select-option-indicator, var(--border-brand)); }
 .srp-cascade-select__option:focus-visible { outline: var(--focus-ring-width) solid var(--cascade-select-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
-.srp-cascade-select__option[aria-disabled="true"], .srp-cascade-select__option[aria-disabled="true"] * { color: var(--cascade-select-text-disabled, var(--text-disabled)); cursor: var(--cursor-disabled); }
+.srp-cascade-select__option[aria-disabled="true"], .srp-cascade-select__option[aria-disabled="true"] * { color: var(--cascade-select-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 .srp-cascade-select__label { flex: auto; min-inline-size: var(--spacing-0); }
-.srp-cascade-select__more, .srp-cascade-select__check { flex: none; font-size: var(--spacing-4); color: var(--cascade-select-muted, var(--text-muted)); }
-.srp-cascade-select__check { color: var(--cascade-select-check, var(--text-brand)); }
-.srp-cascade-select__note { padding: var(--spacing-3) var(--spacing-2); color: var(--cascade-select-muted, var(--text-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
+.srp-cascade-select__more, .srp-cascade-select__check { flex: none; font-size: var(--spacing-4); color: var(--cascade-select-muted, var(--fg-muted)); }
+.srp-cascade-select__check { color: var(--cascade-select-check, var(--fg-brand)); }
+.srp-cascade-select__note { padding: var(--spacing-3) var(--spacing-2); color: var(--cascade-select-muted, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
 /* One column at a time on a phone (narrower than 640px, as DateRangePicker): the focused one, with Back to the one before. */
 @media (max-width: 639.98px) {
   .srp-cascade-select__panel { inline-size: min(var(--spacing-80), calc(var(--sizing-screen-w) - var(--spacing-4) - var(--spacing-4))); }

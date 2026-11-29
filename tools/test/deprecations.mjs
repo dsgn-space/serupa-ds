@@ -112,6 +112,8 @@ export const tooSoon = (name, changelog, pending, today) => {
 // still needs its migration note and, where a script can make it, its serupa-migrate change.
 // On 21 Nov 2026 Diki made 17.0.0 the last major of that kind: "suspendedThrough": "17.0.0" keeps it off for the
 // majors up to 17.0.0 and brings it back for every major after it, with no one having to remember to.
+// On 29 Nov 2026 Diki had the smaller color token set ship at once as 21.0.0, a day after 20.0.0, removing the names
+// 20.0.0 deprecated: "suspendedThrough": "21.0.0".
 export const windowOnFor = (policy, version) => {
   const major = (v) => Number(String(v).split('.')[0]);
   if (policy.deprecationWindow === false) return false;

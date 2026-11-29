@@ -212,7 +212,7 @@ export function ComponentStatus({ status }: { status: keyof typeof STATUS_TEXT }
 export function ComponentSince({ name }: { name: string }) {
   const text = sinceText((since as Record<string, Since>)[name]);
   if (!text) return null;
-  return <div className="sb-since" style={{ font: '14px/20px var(--font-sans)', color: 'var(--text-muted)' }}><Markdown>{text}</Markdown></div>;
+  return <div className="sb-since" style={{ font: '14px/20px var(--font-sans)', color: 'var(--fg-muted)' }}><Markdown>{text}</Markdown></div>;
 }
 
 const ROOT = readme;
@@ -313,12 +313,12 @@ export function TokenTable({ group, preview }: { group: string; preview?: 'space
   const g = T[group];
   const show = (t: Token) => {
     const v = `var(--${t.name.replace(/[\\.]/g, '\\$&')})`;   // --spacing-0\.5: a dot in a custom property's name is escaped in CSS
-    if (preview === 'space') return <div style={{ height: 12, width: v, background: 'var(--surface-brand)', borderRadius: 2 }} />;
-    if (preview === 'radius') return <div style={{ height: 40, width: 40, border: '2px solid var(--text-brand)', borderRadius: v }} />;
+    if (preview === 'space') return <div style={{ height: 12, width: v, background: 'var(--bg-brand)', borderRadius: 2 }} />;
+    if (preview === 'radius') return <div style={{ height: 40, width: 40, border: '2px solid var(--fg-brand)', borderRadius: v }} />;
     // The tile sits in a muted well with room around it, so its shadow shows (and isn't clipped by the cell) on
     // every row, not only on the striped ones.
-    if (preview === 'shadow') return <div style={{ display: 'inline-block', padding: 16, borderRadius: 8, background: 'var(--surface-sunken)' }}><div style={{ height: 40, width: 64, background: 'var(--surface)', boxShadow: t.name.startsWith('text-') ? undefined : v, textShadow: t.name.startsWith('text-') ? v : undefined, borderRadius: 6, display: 'grid', placeItems: 'center' }}>{t.name.startsWith('text-') ? 'Aa' : ''}</div></div>;
-    if (preview === 'duration' && /^(duration|delay)-/.test(t.name)) return <span className="srp-sb-pulse" style={{ display: 'inline-block', height: 12, width: 12, borderRadius: 6, background: 'var(--surface-brand)', animationDuration: `calc(${v} * 2 + 200ms)` }} />;
+    if (preview === 'shadow') return <div style={{ display: 'inline-block', padding: 16, borderRadius: 8, background: 'var(--bg-sunken)' }}><div style={{ height: 40, width: 64, background: 'var(--bg)', boxShadow: t.name.startsWith('text-') ? undefined : v, textShadow: t.name.startsWith('text-') ? v : undefined, borderRadius: 6, display: 'grid', placeItems: 'center' }}>{t.name.startsWith('text-') ? 'Aa' : ''}</div></div>;
+    if (preview === 'duration' && /^(duration|delay)-/.test(t.name)) return <span className="srp-sb-pulse" style={{ display: 'inline-block', height: 12, width: 12, borderRadius: 6, background: 'var(--bg-brand)', animationDuration: `calc(${v} * 2 + 200ms)` }} />;
     return null;
   };
   return <div data-token-sheet={group}>
@@ -342,7 +342,7 @@ export function Palette() {
         dark one still show their edge (as an image's outline does). */}
     {Object.entries(fam).map(([f, list]) => <div key={f} style={{ display: 'grid', gridTemplateColumns: '80px repeat(11, 1fr)', gap: 4, alignItems: 'start', fontSize: 12 }}>
       <strong style={{ lineHeight: '36px' }}>{f}</strong>
-      {list.map((t) => <div key={t.name} title={`--${t.name}: ${val(t.value)}`}><div style={{ height: 36, borderRadius: 6, background: `var(--${t.name})`, boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent)' }} /><div>{t.name.split('-')[1]}</div><code style={{ fontSize: 10 }}>{val(t.value)}</code></div>)}
+      {list.map((t) => <div key={t.name} title={`--${t.name}: ${val(t.value)}`}><div style={{ height: 36, borderRadius: 6, background: `var(--${t.name})`, boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent)' }} /><div>{t.name.split('-')[1]}</div><code style={{ fontSize: 10 }}>{val(t.value)}</code></div>)}
     </div>)}
   </div></Wide>;
 }
@@ -410,9 +410,9 @@ export function IconGallery() {
   };
   const custom = customIcons.filter((n) => !term || n.includes(term));
   const material = (all ?? []).filter((d) => !term || d.name.includes(term));
-  const tile = { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, padding: '12px 4px', border: '1px solid var(--border)', borderRadius: 8, background: 'var(--surface)', color: 'var(--text)', cursor: 'var(--cursor-interactive)', font: 'inherit' } as const;
+  const tile = { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, padding: '12px 4px', border: '1px solid var(--border)', borderRadius: 8, background: 'var(--bg)', color: 'var(--fg)', cursor: 'var(--cursor-interactive)', font: 'inherit' } as const;
   const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(112px, 1fr))', gap: 8 } as const;
-  const label = { fontSize: 12, color: 'var(--text-muted)', overflowWrap: 'anywhere', textAlign: 'center' } as const;
+  const label = { fontSize: 12, color: 'var(--fg-muted)', overflowWrap: 'anywhere', textAlign: 'center' } as const;
   const heading = { margin: '0 0 8px', fontSize: 16, fontWeight: 600 } as const;
   const tileFor = (n: string, icon: React.ReactNode) => <button key={n} type="button" onClick={() => copy(n)} title={`<Icon name="${n}" />`} style={tile}>
     {icon}
@@ -422,14 +422,14 @@ export function IconGallery() {
   // sb-unstyled: keeps Storybook's docs styles off the buttons.
   return <div className="sb-unstyled" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
     <div style={{ maxWidth: 320 }}><SearchInput aria-label="Find an icon" placeholder="Find an icon, such as arrow" value={q} onChange={(e) => setQ(e.target.value)} /></div>
-    <p role="status" style={{ margin: 0, minHeight: 20, color: 'var(--text-muted)' }}>{copied ? <>Copied <code>{copied}</code></> : 'Click an icon to copy its name.'}</p>
+    <p role="status" style={{ margin: 0, minHeight: 20, color: 'var(--fg-muted)' }}>{copied ? <>Copied <code>{copied}</code></> : 'Click an icon to copy its name.'}</p>
     {custom.length ? <section>
       <h3 style={heading}>Your custom icons</h3>
       <div style={grid}>{custom.map((n) => tileFor(n, <Icon name={n} />))}</div>
     </section> : null}
     <section>
       <h3 style={heading}>Material Symbols{all ? ` (${material.length})` : ''}</h3>
-      {!all ? <p style={{ margin: 0, color: 'var(--text-muted)' }}>Loading the icons…</p> : material.length ? <div style={grid}>{material.slice(0, limit).map((d) => tileFor(d.name, <Icon icon={d} />))}</div> : <p style={{ margin: 0 }}>No icon matches.</p>}
+      {!all ? <p style={{ margin: 0, color: 'var(--fg-muted)' }}>Loading the icons…</p> : material.length ? <div style={grid}>{material.slice(0, limit).map((d) => tileFor(d.name, <Icon icon={d} />))}</div> : <p style={{ margin: 0 }}>No icon matches.</p>}
       {material.length > limit ? <div style={{ marginTop: 8 }}><Button variant="secondary" size="sm" onClick={() => setLimit(limit + 480)}>Show more ({material.length - limit} left)</Button></div> : null}
     </section>
   </div>;
@@ -446,7 +446,7 @@ export function OtherNames() {
   const rows = otherNames.filter((r) => !term || r.other.toLowerCase().includes(term) || r.name.toLowerCase().includes(term));
   return <div className="sb-unstyled" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
     <div style={{ maxWidth: 320 }}><SearchInput aria-label="Find a name" placeholder="Find a name, such as snackbar" value={q} onChange={(e) => setQ(e.target.value)} /></div>
-    <p role="status" style={{ margin: 0, color: 'var(--text-muted)' }}>{rows.length ? `${rows.length} of ${otherNames.length} names` : 'No component goes by that name. Try the tables above, or the sidebar search.'}</p>
+    <p role="status" style={{ margin: 0, color: 'var(--fg-muted)' }}>{rows.length ? `${rows.length} of ${otherNames.length} names` : 'No component goes by that name. Try the tables above, or the sidebar search.'}</p>
     {rows.length ? <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 14 }}>
       <thead><tr><th style={cell}>You may know it as</th><th style={cell}>In Serupa</th></tr></thead>
       <tbody>{rows.map((r) => <tr key={`${r.other}-${r.name}`}>
@@ -464,7 +464,7 @@ export function IconSizes() {
   // across a row however many lines a use takes.
   return <div className="sb-unstyled" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(8rem, 1fr))', gap: 24, alignItems: 'start' }}>
     {sizes.map(([step, s, use]) => <div key={s} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, textAlign: 'center', fontSize: 12 }}>
-      <span style={{ display: 'flex', alignItems: 'flex-end', height: 40 }}><Icon name="favorite" size={step} /></span><strong>{code(`\`${step}\``)} {s}px</strong><span style={{ color: 'var(--text-muted)' }}>{code(use).map((x) => typeof x === 'string' ? x : React.cloneElement(x, { style: { whiteSpace: 'nowrap' } }))}</span>
+      <span style={{ display: 'flex', alignItems: 'flex-end', height: 40 }}><Icon name="favorite" size={step} /></span><strong>{code(`\`${step}\``)} {s}px</strong><span style={{ color: 'var(--fg-muted)' }}>{code(use).map((x) => typeof x === 'string' ? x : React.cloneElement(x, { style: { whiteSpace: 'nowrap' } }))}</span>
     </div>)}
   </div>;
 }
@@ -497,15 +497,15 @@ export function LabelTable() {
 /* eslint-enable jsx-a11y-x/no-redundant-roles, jsx-a11y-x/no-interactive-element-to-noninteractive-role */
 
 const LEVELS: [string, string, string, string][] = [
-  ['Page', 'background', 'transparent', 'none'], ['Resting', 'surface', 'border', 'shadow-xs'], ['Raised', 'surface-raised', 'border', 'shadow-md'],
-  ['Floating', 'surface-raised', 'border-raised', 'shadow-lg'], ['Modal', 'surface-raised', 'border-raised', 'shadow-xl'],
+  ['Page', 'bg-sunken', 'transparent', 'none'], ['Resting', 'bg', 'border', 'shadow-xs'], ['Raised', 'bg-raised', 'border', 'shadow-md'],
+  ['Floating', 'bg-raised', 'border-raised', 'shadow-lg'], ['Modal', 'bg-raised', 'border-raised', 'shadow-xl'],
 ];
 /** The elevation levels drawn with their tokens, on a light and a dark page side by side. */
 export function ElevationLevels() {
   return <div data-token-sheet="elevation-levels" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16, margin: '16px 0 24px' }}>
-    {(['light', 'dark'] as const).map((mode) => <div key={mode} data-theme={`blue-${mode}`} style={{ background: 'var(--background)', color: 'var(--text)', padding: 24, borderRadius: 8, border: '1px solid var(--border)', display: 'grid', gap: 16 }}>
+    {(['light', 'dark'] as const).map((mode) => <div key={mode} data-theme={`blue-${mode}`} style={{ background: 'var(--bg-sunken)', color: 'var(--fg)', padding: 24, borderRadius: 8, border: '1px solid var(--border)', display: 'grid', gap: 16 }}>
       {LEVELS.map(([name, bg, edge, shadow]) => <div key={name} style={{ background: `var(--${bg})`, border: `1px solid ${edge === 'transparent' ? 'transparent' : `var(--${edge})`}`, boxShadow: shadow === 'none' ? 'none' : `var(--${shadow})`, borderRadius: 8, padding: '12px 16px', fontSize: 14 }}>
-        <strong>{name}</strong> <span style={{ color: 'var(--text-muted)' }}>{mode}: <code>{bg}</code>{shadow !== 'none' && <>, <code>{shadow}</code></>}</span>
+        <strong>{name}</strong> <span style={{ color: 'var(--fg-muted)' }}>{mode}: <code>{bg}</code>{shadow !== 'none' && <>, <code>{shadow}</code></>}</span>
       </div>)}
     </div>)}
   </div>;
@@ -605,7 +605,7 @@ export function TokenExplorer() {
       {select('Component', component, setComponent, 'All components', components.map((n) => [n, n]))}
     </div>
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
-      <p role="status" style={{ margin: 0, color: 'var(--text-muted)' }}>
+      <p role="status" style={{ margin: 0, color: 'var(--fg-muted)' }}>
         {hits.length === all.length ? `${all.length} tokens.` : `${hits.length} of ${all.length} tokens match.`}
         {one ? ` Colors show ${themes[0].name}${more ? ' with more contrast' : ''}.` : themes.length < T.color.themes.length ? ` Colors show ${themes.length} themes.` : ''}
       </p>
@@ -615,12 +615,12 @@ export function TokenExplorer() {
     {hits.length ? <Table size="sm" caption="Design tokens" hideCaption className="sb-doc-table--stack" role="table">
       <TableHead role="rowgroup"><TableRow role="row"><TableHeaderCell role="columnheader" style={{ minWidth: '15rem' }}>Token</TableHeaderCell><TableHeaderCell role="columnheader">{valueHead}</TableHeaderCell><TableHeaderCell role="columnheader" style={{ minWidth: '9rem' }}>Used by</TableHeaderCell><TableHeaderCell role="columnheader" style={{ minWidth: '14rem' }}>Use</TableHeaderCell></TableRow></TableHead>
       <TableBody role="rowgroup">{hits.slice(0, limit).map((t) => <TableRow key={t.css} role="row">
-        <TableCell role="cell" style={atTop}><div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><code style={{ overflowWrap: 'break-word', minWidth: 0 }}>{t.css}</code><CopyButton value={asVar(t.css)} iconOnly size="sm" variant="ghost">{`Copy ${asVar(t.css)}`}</CopyButton></div><div style={{ color: 'var(--text-muted)', fontSize: 12 }}>{t.group}</div></TableCell>
+        <TableCell role="cell" style={atTop}><div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><code style={{ overflowWrap: 'break-word', minWidth: 0 }}>{t.css}</code><CopyButton value={asVar(t.css)} iconOnly size="sm" variant="ghost">{`Copy ${asVar(t.css)}`}</CopyButton></div><div style={{ color: 'var(--fg-muted)', fontSize: 12 }}>{t.group}</div></TableCell>
         <TableCell role="cell" data-label={valueHead} style={atTop}>{t.themed
           ? one ? <div style={{ whiteSpace: 'nowrap' }}>{shown(themedValue(t.themed, themes[0].id, more))}</div>
-          : themes.map((th) => <div key={th.id} style={{ whiteSpace: 'nowrap' }}><span style={{ color: 'var(--text-muted)' }}>{th.name}: </span>{shown(themedValue(t.themed!, th.id, more))}</div>)
+          : themes.map((th) => <div key={th.id} style={{ whiteSpace: 'nowrap' }}><span style={{ color: 'var(--fg-muted)' }}>{th.name}: </span>{shown(themedValue(t.themed!, th.id, more))}</div>)
           : <div style={{ overflowWrap: 'anywhere' }}>{shown({ value: t.value! })}</div>}</TableCell>
-        <TableCell role="cell" data-label="Used by" style={atTop}>{t.usedBy.length ? t.usedBy.map((n, i) => <React.Fragment key={n}>{i ? ', ' : ''}<a href={`?path=/docs/${docsId[n] || `components-${n.toLowerCase()}`}--docs`} target="_top">{n}</a></React.Fragment>) : <span style={{ color: 'var(--text-muted)' }}>No component</span>}</TableCell>
+        <TableCell role="cell" data-label="Used by" style={atTop}>{t.usedBy.length ? t.usedBy.map((n, i) => <React.Fragment key={n}>{i ? ', ' : ''}<a href={`?path=/docs/${docsId[n] || `components-${n.toLowerCase()}`}--docs`} target="_top">{n}</a></React.Fragment>) : <span style={{ color: 'var(--fg-muted)' }}>No component</span>}</TableCell>
         <TableCell role="cell" data-label="Use" style={atTop}>{code(t.usage)}</TableCell>
       </TableRow>)}</TableBody>
     </Table> : <p style={{ margin: 0 }}>No token matches.</p>}

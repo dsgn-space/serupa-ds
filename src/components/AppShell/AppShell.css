@@ -6,18 +6,18 @@
    below its width. main is plain or muted; the rest stays on --app-shell-bg.
    --------------------------------------------------------------- */
 @layer srp.components {
-.srp-app-shell { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; grid-template-areas: "header header" "side main" "side footer" "bottom bottom"; min-block-size: var(--sizing-dvh); background: var(--app-shell-bg, var(--surface)); color: var(--app-shell-text, var(--text)); }
+.srp-app-shell { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; grid-template-areas: "header header" "side main" "side footer" "bottom bottom"; min-block-size: var(--sizing-dvh); background: var(--app-shell-bg, var(--bg)); color: var(--app-shell-text, var(--fg)); }
 .srp-app-shell > * { grid-column: header; }
 .srp-app-shell > .srp-app-shell__side { grid-area: side; position: sticky; inset-block-start: var(--srp-navbar-offset, var(--spacing-0)); align-self: stretch; block-size: calc(var(--sizing-dvh) - var(--srp-navbar-offset)); }
 /* Without --srp-navbar-offset that block-size is invalid at computed-value time, so it falls back to auto and the sidebar stretches down beside main and the footer. */
 .srp-app-shell > .srp-app-shell__main { grid-area: main; min-width: var(--spacing-0); outline: none; }
 .srp-app-shell > .srp-app-shell__footer { grid-area: footer; }
 .srp-app-shell > .srp-app-shell__bottom { grid-area: bottom; }
-.srp-app-shell--muted .srp-app-shell__main { background: var(--app-shell-bg-muted, var(--surface-sunken)); --surface-behind: var(--app-shell-bg-muted, var(--surface-sunken)); }
+.srp-app-shell--muted .srp-app-shell__main { background: var(--app-shell-bg-muted, var(--bg-sunken)); --surface-behind: var(--app-shell-bg-muted, var(--bg-sunken)); }
 /* main's padding at each width, which the footer's sides follow, so its text starts where main's content does. */
 .srp-app-shell { --srp-app-shell-pad: var(--app-shell-padding, var(--spacing-4)); }
 .srp-app-shell__main--padded { padding: var(--srp-app-shell-pad); }
-.srp-app-shell__footer { border-block-start: var(--border-width-1) solid var(--app-shell-border, var(--border)); padding-block: var(--app-shell-footer-padding, var(--spacing-6)); padding-inline: var(--app-shell-footer-padding, var(--srp-app-shell-pad, var(--spacing-6))); color: var(--app-shell-footer-text, var(--text-muted)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.srp-app-shell__footer { border-block-start: var(--border-width-1) solid var(--app-shell-border, var(--border)); padding-block: var(--app-shell-footer-padding, var(--spacing-6)); padding-inline: var(--app-shell-footer-padding, var(--srp-app-shell-pad, var(--spacing-6))); color: var(--app-shell-footer-text, var(--fg-muted)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 @media (min-width: 640px) { .srp-app-shell { --srp-app-shell-pad: var(--app-shell-padding-sm, var(--spacing-6)); } }
 @media (min-width: 1024px) { .srp-app-shell { --srp-app-shell-pad: var(--app-shell-padding-lg, var(--spacing-8)); } }
 @media (max-width: 639.98px) { .srp-app-shell > .srp-app-shell__side--from-sm { display: none; } }

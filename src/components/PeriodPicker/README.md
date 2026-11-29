@@ -55,21 +55,21 @@ Drawn from the `Months` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `field-border`, the icon in `text-muted` |
+| Rest | `field` background, 1px `border-control`, the icon in `fg-muted` |
 | Placeholder | "Choose a month" (or `placeholder`) in the `placeholder` color |
-| Hover | `field-border-hover`; a period under the pointer is `secondary`, as in Calendar |
+| Hover | `border-control-hover`; a period under the pointer is `secondary`, as in Calendar |
 | Focus | Like the other fields: the border and a 1px ring hugging it take the `focus-ring` color (danger when invalid), and stay while the popup is open; a period in the popup gets an outline |
 | Open | The popup under the button (above it when there's no room), fading in |
 | Invalid | `danger` border, and `aria-invalid` |
-| Read-only | `field-readonly` background; it doesn't open |
-| Disabled | `field-readonly` background, `border-disabled` edge and `text-disabled` at full opacity, `not-allowed` cursor; it doesn't open |
+| Read-only | `bg-control-disabled` background; it doesn't open |
+| Disabled | `bg-control-disabled` background, `border-control` edge and `fg-muted` at full opacity, `not-allowed` cursor; it doesn't open |
 
 ## Accessibility
 
 - **Role and name:** the button is a `combobox` with `aria-haspopup="dialog"` and `aria-expanded`, named by a Field, a `<label>` or `aria-label`, and it reads the chosen period in words. The popup is a `dialog`; its grid is named by the year over it, which is announced when it changes. Each period is a button named in full ("February 2025", "Q1 2025"), the chosen one's cell is `aria-selected`, the current one is `aria-current="date"`, and ones outside `min` and `max` are `aria-disabled`.
 - **Long values:** a period or placeholder that doesn't fit (a long month name in a narrow field) ends in an ellipsis and shows whole on hover and on the button's keyboard focus ([TruncatedText](../TruncatedText/README.md)); the button reads all of it.
 - **Keyboard:** see the table. Focus moves into the grid when it opens, onto the chosen period (else the current one), and back to the button when it closes. In right-to-left text the left and right arrows swap.
-- **Contrast:** text and placeholder keep 4.5:1 on `field`, the icon 3:1; periods and the year 4.5:1 on the popup, the chosen one on `primary` and the current one in `primary`, in every theme (`PeriodPicker.test.tsx`). The resting border is soft on purpose (`field-border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
+- **Contrast:** text and placeholder keep 4.5:1 on `field`, the icon 3:1; periods and the year 4.5:1 on the popup, the chosen one on `primary` and the current one in `primary`, in every theme (`PeriodPicker.test.tsx`). The resting border is soft on purpose (`border-control`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
 - **What's still yours:** a name for it (Field, `<label>` or `aria-label`), and the error text when a required period is missing.
 
 ### Keyboard
@@ -118,25 +118,25 @@ Each is an optional override: set it on the page, a container or one PeriodPicke
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--period-picker-bg` | `field` | The button's background. |
-| `--period-picker-text` | `text` | The chosen period on the button, and the popup's text (4.5:1 on both backgrounds). |
-| `--period-picker-placeholder` | `field-placeholder` | The placeholder on the button. |
-| `--period-picker-placeholder-readonly` | `text-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `text-secondary`, since `field-placeholder` is 4.4:1 on the read-only fill. |
-| `--period-picker-border` | `field-border` | The button's outline (3:1 on the page). |
-| `--period-picker-border-hover` | `field-border-hover` | The button's outline on hover. |
-| `--period-picker-invalid` | `field-border-invalid` | The outline and focus ring when invalid. |
-| `--period-picker-bg-disabled` | `field-readonly` | The button's background when read-only or disabled. |
-| `--period-picker-icon` | `text-muted` | The calendar icon on the button. |
+| `--period-picker-bg` | `bg-control` | The button's background. |
+| `--period-picker-text` | `fg` | The chosen period on the button, and the popup's text (4.5:1 on both backgrounds). |
+| `--period-picker-placeholder` | `fg-muted` | The placeholder on the button. |
+| `--period-picker-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
+| `--period-picker-border` | `border-control` | The button's outline (3:1 on the page). |
+| `--period-picker-border-hover` | `border-control-hover` | The button's outline on hover. |
+| `--period-picker-invalid` | `border-danger` | The outline and focus ring when invalid. |
+| `--period-picker-bg-disabled` | `bg-control-disabled` | The button's background when read-only or disabled. |
+| `--period-picker-icon` | `fg-muted` | The calendar icon on the button. |
 | `--period-picker-focus-ring` | `focus-ring` | The focus ring, on the button and on a period. |
-| `--period-picker-panel-bg` | `surface-raised` | The popup's background. |
+| `--period-picker-panel-bg` | `bg-raised` | The popup's background. |
 | `--period-picker-panel-border` | `border-raised` | The popup's outline. |
-| `--period-picker-period-bg-hover` | `surface-secondary` | A period under the pointer, as in Calendar: a step lighter than the panel in dark, before pressed. |
-| `--period-picker-period-bg-pressed` | `surface-secondary-hover` | A period while pressed. |
-| `--period-picker-current` | `text-brand` | This month, quarter or year (4.5:1 on panel-bg). |
-| `--period-picker-bg-selected` | `surface-brand` | The chosen period's fill. |
-| `--period-picker-text-selected` | `text-on-brand` | The chosen period's text (4.5:1 on selected-bg). |
-| `--period-picker-border-disabled` | `border-disabled` | Disabled: the edge. |
-| `--period-picker-text-disabled` | `text-disabled` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--period-picker-period-bg-hover` | `bg-neutral` | A period under the pointer, as in Calendar: a step lighter than the panel in dark, before pressed. |
+| `--period-picker-period-bg-pressed` | `bg-neutral-hover` | A period while pressed. |
+| `--period-picker-current` | `fg-brand` | This month, quarter or year (4.5:1 on panel-bg). |
+| `--period-picker-bg-selected` | `bg-brand` | The chosen period's fill. |
+| `--period-picker-text-selected` | `fg-on-brand` | The chosen period's text (4.5:1 on selected-bg). |
+| `--period-picker-border-disabled` | `border-control` | Disabled: the edge. |
+| `--period-picker-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--period-picker-panel-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 | `--period-picker-edge-selected` | `border-brand` | The selected period's 1px edge inside its fill (Yellow Light; transparent where the fill is 3:1 on the page) |
 

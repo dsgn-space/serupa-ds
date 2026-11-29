@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "The drawing box's background.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "bg-readonly": {
         "$type": "color",
-        "$value": "{color.field-readonly}",
+        "$value": "{color.bg-control-disabled}",
         "$description": "The drawing box's background while read-only: a step flatter, as a read-only field's, so a saved signature reads as not editable.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.field-border}",
+        "$value": "{color.border-control}",
         "$description": "The drawing box's outline: the field's border, as a Textarea has. The line marks where to sign (3:1).",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "border-invalid": {
         "$type": "color",
-        "$value": "{color.surface-danger}",
+        "$value": "{color.border-danger}",
         "$description": "The drawing box's outline while the signature is invalid (3:1).",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "ink": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The drawn strokes and the typed name (4.5:1 on bg).",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "line": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The line to sign on (3:1 on bg).",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "hint": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The how-to text under the switch (4.5:1).",
         "$extensions": {
           "com.serupa": {

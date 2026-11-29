@@ -83,13 +83,13 @@ Each is an optional override: set it on the page, a container or one SignaturePa
 <!-- token-table:start (made from signature-pad.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--signature-pad-bg` | `surface` | The drawing box's background. |
-| `--signature-pad-bg-readonly` | `field-readonly` | The drawing box's background while read-only: a step flatter, as a read-only field's, so a saved signature reads as not editable. |
-| `--signature-pad-border` | `field-border` | The drawing box's outline: the field's border, as a Textarea has. The line marks where to sign (3:1). |
-| `--signature-pad-border-invalid` | `surface-danger` | The drawing box's outline while the signature is invalid (3:1). |
-| `--signature-pad-ink` | `text` | The drawn strokes and the typed name (4.5:1 on bg). |
-| `--signature-pad-line` | `text-muted` | The line to sign on (3:1 on bg). |
-| `--signature-pad-hint` | `text-muted` | The how-to text under the switch (4.5:1). |
+| `--signature-pad-bg` | `bg` | The drawing box's background. |
+| `--signature-pad-bg-readonly` | `bg-control-disabled` | The drawing box's background while read-only: a step flatter, as a read-only field's, so a saved signature reads as not editable. |
+| `--signature-pad-border` | `border-control` | The drawing box's outline: the field's border, as a Textarea has. The line marks where to sign (3:1). |
+| `--signature-pad-border-invalid` | `border-danger` | The drawing box's outline while the signature is invalid (3:1). |
+| `--signature-pad-ink` | `fg` | The drawn strokes and the typed name (4.5:1 on bg). |
+| `--signature-pad-line` | `fg-muted` | The line to sign on (3:1 on bg). |
+| `--signature-pad-hint` | `fg-muted` | The how-to text under the switch (4.5:1). |
 | `--signature-pad-radius` | `radius-control` | The drawing box's corners. |
 | `--signature-pad-gap` | `spacing-2` | The space between the switch, the how-to text, the box and the buttons. |
 | `--signature-pad-height` | `spacing-40` | The drawing box's height (160px). |

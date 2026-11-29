@@ -129,9 +129,9 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
   };
 
   return (
-    <div className="min-h-screen bg-surface-sunken text-text">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="lg" className="py-8 outline-none" ref={mainRef} id="main">
@@ -153,7 +153,7 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                       options={[{ value: '', label: 'All orders' }, ...(Object.keys(STATES) as OrderState[]).map((k) => ({ value: k, label: STATES[k].label }))]} />
                   </Field>
                 </div>
-                <p id="order-count" role="status" className="m-0 text-sm text-text-muted">
+                <p id="order-count" role="status" className="m-0 text-sm text-fg-muted">
                   {found.length === orders.length ? `${n(orders.length)} orders` : `${n(found.length)} of ${n(orders.length)} orders`}
                 </p>
                 {!found.length ? (
@@ -168,7 +168,7 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                             <h2 data-order-heading tabIndex={-1} className="m-0 text-base font-semibold outline-none">Order {o.number}</h2>
                             <Badge tone={STATES[o.state].tone}>{STATES[o.state].label}</Badge>
                           </div>
-                          <p className="m-0 text-sm text-text-muted">
+                          <p className="m-0 text-sm text-fg-muted">
                             Placed <FormattedDate value={o.placed} /> · <FormattedNumber value={o.total} format="currency" currency={currency} />
                           </p>
                           <p className="m-0 wrap-break-word">{itemWords(o.items, (k) => `${n(k)} more`)}</p>

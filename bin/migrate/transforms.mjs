@@ -238,6 +238,58 @@ export const TOKENS_20 = {
   'border-control-hover': 'field-border-hover', 'field-hover': 'surface-raised-hover',
   'field-pressed': 'surface-raised-pressed',
 };
+// 21.0.0 cuts the color tokens to a smaller set named for their job: bg- for a fill, fg- for text and icons,
+// border- for an edge (surface-raised is bg-raised, text-muted fg-muted, field-border border-control). Each old name and
+// its new one; the old names stay, deprecated, until 22.0.0. A name whose uses went two ways maps to the common one,
+// and serupa-migrate lists each place it changed, with the other (SPLIT_21).
+export const TOKENS_21 = {
+  'background': 'bg-sunken', 'border-disabled': 'border-control', 'border-picture': 'picture-edge',
+  'control': 'bg-sunken', 'control-disabled': 'bg-control-disabled', 'control-hover': 'bg-control-hover',
+  'control-pressed': 'bg-control-pressed', 'control-raised': 'bg-sunken',
+  'control-raised-disabled': 'bg-control-disabled', 'control-raised-hover': 'bg-control-hover',
+  'control-raised-pressed': 'bg-control-pressed', 'field': 'bg-control', 'field-border': 'border-control',
+  'field-border-disabled': 'border-control', 'field-border-hover': 'border-control-hover',
+  'field-border-invalid': 'border-danger', 'field-border-invalid-hover': 'border-danger-hover',
+  'field-border-invalid-pressed': 'border-danger-pressed', 'field-border-pressed': 'border-control-pressed',
+  'field-border-raised': 'border-control', 'field-border-raised-disabled': 'border-control',
+  'field-border-raised-hover': 'border-control-hover', 'field-border-raised-pressed': 'border-control-pressed',
+  'field-disabled': 'bg-control-disabled', 'field-placeholder': 'fg-muted', 'field-raised': 'bg-control',
+  'field-raised-disabled': 'bg-control-disabled', 'field-raised-placeholder': 'fg-muted',
+  'field-raised-readonly': 'bg-control-disabled', 'field-readonly': 'bg-control-disabled', 'surface': 'bg',
+  'surface-brand': 'bg-brand', 'surface-brand-hover': 'bg-brand-hover', 'surface-brand-pressed': 'bg-brand-pressed',
+  'surface-brand-subtle': 'bg-brand-subtle', 'surface-brand-subtle-hover': 'bg-brand-subtle-hover',
+  'surface-brand-subtle-pressed': 'bg-brand-subtle-pressed', 'surface-danger': 'bg-danger',
+  'surface-danger-hover': 'bg-danger-hover', 'surface-danger-pressed': 'bg-danger-pressed',
+  'surface-danger-subtle': 'bg-danger-subtle', 'surface-danger-subtle-hover': 'bg-danger-subtle-hover',
+  'surface-disabled': 'bg-disabled', 'surface-highlight': 'bg-raised-hover', 'surface-hover': 'bg-hover',
+  'surface-info': 'bg-info', 'surface-info-hover': 'bg-info-hover', 'surface-info-subtle': 'bg-info-subtle',
+  'surface-info-subtle-hover': 'bg-info-subtle-hover', 'surface-inverse': 'bg-inverse',
+  'surface-pressed': 'bg-pressed', 'surface-raised': 'bg-raised', 'surface-raised-hover': 'bg-raised-hover',
+  'surface-raised-pressed': 'bg-raised-pressed', 'surface-secondary': 'bg-neutral',
+  'surface-secondary-hover': 'bg-neutral-hover', 'surface-secondary-pressed': 'bg-neutral-pressed',
+  'surface-success': 'bg-success', 'surface-success-hover': 'bg-success-hover',
+  'surface-success-subtle': 'bg-success-subtle', 'surface-success-subtle-hover': 'bg-success-subtle-hover',
+  'surface-sunken': 'bg-sunken', 'surface-warning': 'bg-warning', 'surface-warning-hover': 'bg-warning-hover',
+  'surface-warning-subtle': 'bg-warning-subtle', 'surface-warning-subtle-hover': 'bg-warning-subtle-hover',
+  'text': 'fg', 'text-brand': 'fg-brand', 'text-brand-hover': 'fg-brand-hover', 'text-danger': 'fg-danger',
+  'text-disabled': 'fg-muted', 'text-info': 'fg-info', 'text-inverse': 'fg-inverse',
+  'text-link-visited': 'fg-link-visited', 'text-muted': 'fg-muted', 'text-on-brand': 'fg-on-brand',
+  'text-on-danger': 'fg-on-status', 'text-on-info': 'fg-on-status', 'text-on-success': 'fg-on-status',
+  'text-on-warning': 'fg-on-status', 'text-secondary': 'fg-secondary', 'text-success': 'fg-success',
+  'text-warning': 'fg-warning', 'track': 'bg-track', 'track-hover': 'bg-track-hover',
+  'track-pressed': 'bg-track-pressed',
+};
+// The 20.0.0 old names that are 21.0.0 tokens again.
+const AGAIN_21 = ['border-control', 'border-control-hover', 'picture-edge'];
+export const SPLIT_21 = {
+  'control': '`--bg-sunken`, the track of a SegmentedControl; the fill of a drop zone or field is `--bg-control`',
+  'control-raised': '`--bg-sunken`; the fill of a drop zone or field in a Dialog is `--bg-control`',
+  'surface-brand-subtle': '`--bg-brand-subtle`, the brand tint as decoration; a selected item is `--bg-selected`',
+  'surface-brand-subtle-hover': '`--bg-brand-subtle-hover`; a selected item under the pointer is `--bg-selected-hover`',
+  'surface-brand-subtle-pressed': '`--bg-brand-subtle-pressed`; a selected item held down is `--bg-selected-pressed`',
+  'text-brand': '`--fg-brand`, brand text and icons; a brand edge (an outline, a ring, a bar) is `--border-brand`',
+  'text-brand-hover': '`--fg-brand-hover`; a brand edge is `--border-brand`, which doesn\'t change on hover',
+};
 // The utility class families made from every color token (tools/utilities/families.mjs: bg-surface-brand).
 const COLOR_CLASSES = 'text|decoration|bg|border|divide|outline|shadow|ring-offset|ring|accent|caret|scrollbar-thumb|scrollbar-track|fill|stroke';
 
@@ -786,11 +838,13 @@ export const TRANSFORMS = [
   },
   {
     // Safe to run before upgrading: 19.x has only the old names, and 20.x has both.
-    version: '20.0.0', id: 'token-names-thing-first', exts: ALL,
+    // From 21.0.0 three of the old names are tokens again (border-control, its hover, picture-edge), so with no --from
+    // those are left.
+    version: '20.0.0', id: 'token-names-thing-first', exts: ALL, withFrom: true,
     title: 'Color tokens name the thing first: `--primary` is `--surface-brand`, `--primary-text` `--text-brand`, `--surface-muted` `--surface-sunken`, `--danger-text` `--text-danger`, and 59 more (the CSS variable, `color.<name>` and the utility classes: `bg-primary` is `bg-surface-brand`)',
-    run(src) {
+    run(src, file, listOnly = false) {
       let count = 0;
-      const names = Object.keys(TOKENS_20).sort((a, b) => b.length - a.length).join('|');
+      const names = Object.keys(TOKENS_20).filter((n) => !listOnly || !AGAIN_21.includes(n)).sort((a, b) => b.length - a.length).join('|');
       // The CSS variable, where it's read and where a theme of the project's own sets it, and a token reference
       // ({color.primary}); a longer name that only ends the same (--my-primary, --button-primary) is left.
       let text = src.replace(new RegExp(`(?<![\\w-])(--|(?<![\\w.])color\\.)(${names})(?![\\w-])`, 'g'), (m, pre, name, at, all) => {
@@ -804,6 +858,30 @@ export const TRANSFORMS = [
         count++; return head + TOKENS_20[name];
       });
       return { text, count, notes: [] };
+    },
+  },
+  {
+    version: '21.0.0', id: 'token-names-bg-fg-border', exts: ALL,
+    title: 'Color tokens are bg-, fg- and border-: `--surface` is `--bg`, `--text` `--fg`, `--surface-raised` `--bg-raised`, `--text-muted` `--fg-muted`, `--field` `--bg-control`, `--field-border` `--border-control`, and 80 more (the CSS variable, `color.<name>` and the utility classes: `bg-surface-raised` is `bg-bg-raised`)',
+    run(src) {
+      let count = 0;
+      const notes = [];
+      const names = Object.keys(TOKENS_21).sort((a, b) => b.length - a.length).join('|');
+      const renamed = (name, at, all) => {
+        count++;
+        if (SPLIT_21[name]) notes.push({ line: lineOf(all, at), message: `\`${name}\` is now ${SPLIT_21[name]}: check which this one is` });
+        return TOKENS_21[name];
+      };
+      // As 20.0.0's: the CSS variable and a token reference; a longer name that only ends the same is left.
+      let text = src.replace(new RegExp(`(?<![\\w-])(--|(?<![\\w.])color\\.)(${names})(?![\\w-])`, 'g'), (m, pre, name, at, all) => {
+        if (all[at - 1] === '`' && all[at + m.length] === '`') return m;
+        return pre + renamed(name, at, all);
+      });
+      text = text.replace(new RegExp(`(?<![\\w$./-])((?:[a-z0-9@[\\]-]+:)*(?:${COLOR_CLASSES})-)(${names})(?![\\w-])`, 'g'), (m, head, name, at, all) => {
+        if (!inClasses(all, at)) return m;
+        return head + renamed(name, at, all);
+      });
+      return { text, count, notes };
     },
   },
 ];

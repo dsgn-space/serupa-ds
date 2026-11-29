@@ -171,9 +171,9 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
   };
 
   return (
-    <div className="min-h-screen bg-surface-sunken text-text">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-surface px-4 py-3">
+      <header className="border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
@@ -201,10 +201,10 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
                     <Avatar size="sm" name={m.name} src={m.avatar} alt="" />
                     <div className="flex min-w-0 grow basis-40 flex-col">
                       <span className="font-medium">{m.name}{m.you ? <Badge className="ms-2">You</Badge> : null}</span>
-                      <span className="text-sm wrap-break-word text-text-muted">{m.email}</span>
+                      <span className="text-sm wrap-break-word text-fg-muted">{m.email}</span>
                     </div>
                     {r === 'owner' ? (
-                      <span className="text-sm text-text-muted">Owner, can’t be removed</span>
+                      <span className="text-sm text-fg-muted">Owner, can’t be removed</span>
                     ) : (
                       <div className="flex items-center gap-3">
                         <Select size="sm" aria-label={`Role for ${m.name}`} value={r} options={options}
@@ -227,7 +227,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
                   <li key={i.email} className="flex flex-wrap items-center gap-3 py-3">
                     <div className="flex min-w-0 grow basis-40 flex-col">
                       <span className="wrap-break-word">{i.email}</span>
-                      <span className="text-sm text-text-muted">Invited as {roleName(i.role)}, not joined yet</span>
+                      <span className="text-sm text-fg-muted">Invited as {roleName(i.role)}, not joined yet</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Button size="sm" variant="outline" aria-label={`Resend the invite to ${i.email}`} onClick={() => resend(i)}>Resend</Button>
@@ -236,7 +236,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
                   </li>
                 ))}
               </ul>
-            ) : <p className="m-0 text-text-muted">No invites waiting.</p>}
+            ) : <p className="m-0 text-fg-muted">No invites waiting.</p>}
           </Card>
 
           </>}
@@ -244,7 +244,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
           <Dialog open={inviting} onOpenChange={ask} title="Invite people" description="They get an email with a link to join. It works for 7 days.">
             <form onSubmit={send} noValidate className="flex flex-col gap-4">
               {failed ? <Alert tone="danger">Couldn’t send the invites. Try again.</Alert> : null}
-              <p className="m-0 text-text-muted">Fields marked * are required.</p>
+              <p className="m-0 text-fg-muted">Fields marked * are required.</p>
               <Field label="Email addresses" id="invite-emails" hint="Separate them with commas or new lines." error={problem ?? undefined} required>
                 <Textarea rows={3} value={text} onChange={(e) => { setText(e.target.value); if (problem) setProblem(null); }} autoComplete="off" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
               </Field>

@@ -4,7 +4,7 @@
     "color": {
       "icon": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The \"?\" of variant help (3:1+ on surface).",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "info-icon": {
         "$type": "color",
-        "$value": "{color.surface-info}",
+        "$value": "{color.fg-info}",
         "$description": "The \"i\" of variant info (3:1+ on surface).",
         "$extensions": {
           "com.serupa": {

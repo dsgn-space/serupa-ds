@@ -38,7 +38,7 @@ const demoVerify = (code: string) => code === '123456';
 /** The sign-in page: a skip link, then main with the step's form, in the middle of the screen (Center). */
 export function SignIn({ start = 'password', failed, check = demoCheck, verify = demoVerify, online }: SignInProps) {
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <Center as="main" id="main" vertical className="outline-none">
         <Stack gap={6}>

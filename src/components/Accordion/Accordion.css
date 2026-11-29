@@ -6,7 +6,7 @@
 @layer srp.components {
 .srp-accordion { --srp-accordion-turn: 180deg; font-family: var(--font-sans); }
 .srp-accordion__item { border-bottom: var(--accordion-border-width, var(--border-width-1)) solid var(--accordion-border, var(--border)); }
-.srp-accordion--card { overflow: hidden; border: var(--accordion-border-width, var(--border-width-1)) solid var(--accordion-border, var(--border)); border-radius: var(--accordion-radius, var(--radius-surface)); background: var(--accordion-bg, var(--surface)); --surface-behind: var(--accordion-bg, var(--surface)); }
+.srp-accordion--card { overflow: hidden; border: var(--accordion-border-width, var(--border-width-1)) solid var(--accordion-border, var(--border)); border-radius: var(--accordion-radius, var(--radius-surface)); background: var(--accordion-bg, var(--bg)); --surface-behind: var(--accordion-bg, var(--bg)); }
 /* Set straight in a Card with no padding, the card is the frame: no second border inside its own. */
 .srp-card--padding-none > .srp-accordion--card { border: var(--spacing-0); border-radius: var(--srp-card-inner-radius); }
 .srp-accordion--card > .srp-accordion__item:last-child { border-bottom: var(--spacing-0); }
@@ -16,21 +16,21 @@
 .srp-accordion__trigger {
   box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4); width: var(--sizing-full);
   padding: var(--accordion-padding-y, var(--space-content)) var(--spacing-0); border: var(--spacing-0); background: transparent; cursor: var(--cursor-interactive); touch-action: manipulation;
-  color: var(--accordion-title-color, var(--text)); font-family: inherit; font-size: var(--accordion-title-size, var(--text-sm)); line-height: var(--text-sm--line-height); font-weight: var(--accordion-title-weight, var(--font-medium)); text-align: start;
+  color: var(--accordion-title-color, var(--fg)); font-family: inherit; font-size: var(--accordion-title-size, var(--text-sm)); line-height: var(--text-sm--line-height); font-weight: var(--accordion-title-weight, var(--font-medium)); text-align: start;
   border-radius: var(--radius-inner);
 }
 .srp-accordion--card .srp-accordion__trigger { padding-inline: var(--accordion-padding-x, var(--spacing-4)); border-radius: var(--spacing-0); }
 @media (hover: hover) { .srp-accordion__trigger:hover:not(:disabled) .srp-accordion__title { text-decoration: underline; text-underline-offset: var(--underline-offset-2); } }
 /* Pressed: one step past hover, as rows, tabs and days are while held. Instant, so the press answers within a frame. */
-.srp-accordion__trigger:active:not(:disabled, [aria-disabled="true"]) { background: var(--accordion-trigger-bg-pressed, var(--surface-pressed)); }
+.srp-accordion__trigger:active:not(:disabled, [aria-disabled="true"]) { background: var(--accordion-trigger-bg-pressed, var(--bg-pressed)); }
 .srp-accordion__trigger:focus-visible { outline: var(--focus-ring-width) solid var(--accordion-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
 .srp-accordion--card .srp-accordion__trigger:focus-visible { outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
-.srp-accordion__trigger:disabled { color: var(--accordion-text-disabled, var(--text-disabled)); cursor: var(--cursor-disabled); }
+.srp-accordion__trigger:disabled { color: var(--accordion-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 .srp-accordion__trigger:disabled .srp-accordion__icon.srp-icon { color: inherit; }   /* the chevron fades with the title */
 .srp-accordion__trigger[aria-disabled="true"] { cursor: default; }
 /* A word longer than the line (a German compound, a URL) breaks instead of pushing the page sideways (WCAG 1.4.10). */
 .srp-accordion__title { text-wrap: balance; min-width: var(--spacing-0); overflow-wrap: anywhere; }
-.srp-accordion__icon.srp-icon { flex-shrink: 0; color: var(--accordion-icon-color, var(--text-muted)); font-size: var(--accordion-icon-size, var(--spacing-5)); transition: rotate var(--accordion-duration, var(--motion-change-md)) var(--ease-move); }
+.srp-accordion__icon.srp-icon { flex-shrink: 0; color: var(--accordion-icon-color, var(--fg-muted)); font-size: var(--accordion-icon-size, var(--spacing-5)); transition: rotate var(--accordion-duration, var(--motion-change-md)) var(--ease-move); }
 .srp-accordion__item:where([data-state="open"]) > .srp-accordion__heading .srp-accordion__icon { rotate: var(--srp-accordion-turn); }
 /* Motion (EH2): the content unfolds on the compositor while Accordion.tsx grows or shrinks the panel's height over
    the same time (the one layout animated on purpose, so what's below slides instead of jumping). Open: shown at once, then it fades in and (unless reduced motion asks
@@ -57,7 +57,7 @@
 .srp-accordion__panel:where(.srp-accordion__item:not([data-state="open"]) > *):has(> .srp-accordion__clip > .srp-accordion__content[hidden="until-found"]) { visibility: visible; content-visibility: visible; transition: none; }
 .srp-accordion__content[hidden="until-found"] { padding-block: var(--spacing-0); }
 .srp-accordion__clip { min-height: var(--spacing-0); overflow: hidden; }
-.srp-accordion__content { overflow-wrap: anywhere; padding-bottom: var(--accordion-padding-y, var(--space-content)); color: var(--accordion-content-color, var(--text-muted)); font-size: var(--accordion-content-size, var(--text-sm)); line-height: var(--text-sm--line-height); }
+.srp-accordion__content { overflow-wrap: anywhere; padding-bottom: var(--accordion-padding-y, var(--space-content)); color: var(--accordion-content-color, var(--fg-muted)); font-size: var(--accordion-content-size, var(--text-sm)); line-height: var(--text-sm--line-height); }
 .srp-accordion--card .srp-accordion__content { padding-inline: var(--accordion-padding-x, var(--spacing-4)); }
 @media (prefers-reduced-motion: reduce) { .srp-accordion__icon.srp-icon { transition: none; } }
 }

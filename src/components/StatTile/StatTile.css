@@ -10,7 +10,7 @@
   gap: var(--stat-tile-gap, var(--spacing-2));
   min-width: var(--spacing-0);
   padding: var(--stat-tile-padding, var(--spacing-5));
-  background: var(--stat-tile-bg, var(--surface)); --surface-behind: var(--stat-tile-bg, var(--surface));
+  background: var(--stat-tile-bg, var(--bg)); --surface-behind: var(--stat-tile-bg, var(--bg));
   border: var(--stat-tile-border-width, var(--border-width-1)) solid var(--stat-tile-border, var(--border));
   border-radius: var(--stat-tile-radius, var(--radius-container));
   box-shadow: var(--stat-tile-shadow, var(--elevation-rest));
@@ -21,10 +21,10 @@
   break-inside: avoid;
 }
 .srp-stat-tile__label, .srp-stat-tile__value, .srp-stat-tile__change { margin: var(--spacing-0); }
-.srp-stat-tile__label, .srp-stat-tile__change { color: var(--stat-tile-label-text, var(--text-muted)); font-size: var(--stat-tile-label-size, var(--text-sm)); }
+.srp-stat-tile__label, .srp-stat-tile__change { color: var(--stat-tile-label-text, var(--fg-muted)); font-size: var(--stat-tile-label-size, var(--text-sm)); }
 .srp-stat-tile__label { overflow-wrap: anywhere; }
 .srp-stat-tile__value {
-  color: var(--stat-tile-value-text, var(--text));
+  color: var(--stat-tile-value-text, var(--fg));
   font-size: var(--stat-tile-value-size, var(--text-2xl));
   line-height: var(--stat-tile-value-line-height, var(--text-2xl--line-height));
   font-weight: var(--stat-tile-value-weight, var(--font-semibold));

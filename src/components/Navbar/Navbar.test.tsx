@@ -93,7 +93,7 @@ describe('Navbar', () => {
     await userEvent.hover(el('lp'));
     // Under the pointer a link takes the text color and the hover fill, zinc-100 in light like the current page's;
     // only the current page draws the bar, with more contrast.
-    await expect.poll(() => [css(el('lp')).backgroundColor, css(el('lp')).color, css(el('lp')).boxShadow]).toEqual([color('var(--surface-hover)'), active.color, 'none']);
+    await expect.poll(() => [css(el('lp')).backgroundColor, css(el('lp')).color, css(el('lp')).boxShadow]).toEqual([color('var(--bg-hover)'), active.color, 'none']);
     await userEvent.hover(cur);
     await expect.poll(() => css(cur).backgroundColor).not.toBe(active.bg);
     await away();
@@ -260,11 +260,11 @@ describe('Navbar', () => {
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);
         window.scrollTo(0, 0);
-        await expect.poll(() => css(n).backgroundColor, { message: th }).toBe(paint('surface'));
+        await expect.poll(() => css(n).backgroundColor, { message: th }).toBe(paint('bg'));
         window.scrollTo(0, 600);
         // Without scroll-driven animations (Firefox), the bar stays the page's surface.
-        await expect.poll(() => css(n).backgroundColor, { message: th }).toBe(paint(lifts ? 'surface-raised' : 'surface'));
-        if (th.endsWith('dark')) expect(paint('surface-raised'), th).not.toBe(paint('surface'));
+        await expect.poll(() => css(n).backgroundColor, { message: th }).toBe(paint(lifts ? 'bg-raised' : 'bg'));
+        if (th.endsWith('dark')) expect(paint('bg-raised'), th).not.toBe(paint('bg'));
       }
     } finally { window.scrollTo(0, 0); }
   }));
@@ -525,7 +525,7 @@ describe('Navbar', () => {
   test('pressed: a link held down fills with pressed at once, with no fade in (ED1)', async () => {
     await render(<Main />);
     await press(el('lp'), () => {
-      expect([css(el('lp')).backgroundColor, css(el('lp')).transitionDuration.split(',')[0]!.trim()]).toEqual([color('var(--surface-pressed)'), '0s']);
+      expect([css(el('lp')).backgroundColor, css(el('lp')).transitionDuration.split(',')[0]!.trim()]).toEqual([color('var(--bg-pressed)'), '0s']);
     });
   });
 });
@@ -590,7 +590,7 @@ describe('NavbarMenu (RU14)', () => {
     await withMoreContrast(() => expect(css(alerts).boxShadow).toMatch(/\) 2px 0px 0px 0px inset$/));
     await userEvent.hover(dash);
     // The panel floats, so the link pointed at takes the raised hover step, and never the current link's bar.
-    await expect.poll(() => [css(dash).backgroundColor, css(dash).boxShadow]).toEqual([color('var(--surface-raised-hover)'), 'none']);
+    await expect.poll(() => [css(dash).backgroundColor, css(dash).boxShadow]).toEqual([color('var(--bg-raised-hover)'), 'none']);
     document.documentElement.dir = 'rtl';
     try { await withMoreContrast(() => expect(css(alerts).boxShadow).toMatch(/\) -2px 0px 0px 0px inset$/)); } finally { document.documentElement.dir = ''; }
     await away();

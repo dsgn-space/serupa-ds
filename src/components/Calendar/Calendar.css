@@ -14,26 +14,26 @@
   /* Space between the weeks, so the rows read apart and a range is a band per week. */
   --srp-cal-row-gap: var(--calendar-row-gap, var(--spacing-1));
   display: inline-flex; flex-direction: column; gap: var(--calendar-gap, var(--spacing-2)); max-inline-size: var(--sizing-full);
-  font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--calendar-day-color, var(--text));
+  font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--calendar-day-color, var(--fg));
 }
 /* Touch (EQ1): at least 44px days, as Apple and Material ask, still shrinking to a seventh of a narrow screen. */
 @media (pointer: coarse) { .srp-calendar { --srp-cal-day: min(max(var(--calendar-day-size, var(--control-height-md)), var(--spacing-11)), round(down, calc((100vw - var(--spacing-12) - var(--srp-cal-weeks, var(--spacing-0))) / 7), var(--border-width-1))); } }   /* stylelint-disable-line serupa/no-raw-value -- as above */
 .srp-calendar__header { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); }
-.srp-calendar__title { flex: auto; margin: var(--spacing-0); text-align: center; color: var(--calendar-title-color, var(--text)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--calendar-title-weight, var(--font-semibold)); }
+.srp-calendar__title { flex: auto; margin: var(--spacing-0); text-align: center; color: var(--calendar-title-color, var(--fg)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--calendar-title-weight, var(--font-semibold)); }
 /* monthYearPicker: the month and year menus where the title was, native selects with the field's look. */
 /* In a box narrower than the menus' natural width (Safari draws native selects wider) the calendar stops at the box's
    edge and the menus shrink, rather than pushing it out. */
 .srp-calendar__menus { display: flex; flex: auto; justify-content: center; gap: var(--spacing-1); min-inline-size: var(--spacing-0); }
 .srp-calendar__menu {
   min-inline-size: var(--spacing-0); text-overflow: ellipsis;
-  height: var(--control-height-sm); padding-block: var(--spacing-0); padding-inline: var(--spacing-2); border: var(--border-width-1) solid var(--calendar-menu-border, var(--field-border));
-  border-radius: var(--radius-control); background: var(--calendar-menu-bg, var(--field)); color: var(--calendar-title-color, var(--text));
+  height: var(--control-height-sm); padding-block: var(--spacing-0); padding-inline: var(--spacing-2); border: var(--border-width-1) solid var(--calendar-menu-border, var(--border-control));
+  border-radius: var(--radius-control); background: var(--calendar-menu-bg, var(--bg-control)); color: var(--calendar-title-color, var(--fg));
   font: inherit; font-weight: var(--calendar-title-weight, var(--font-semibold)); cursor: var(--cursor-interactive); touch-action: manipulation;
 }
 .srp-calendar__menu:focus { outline: none; }
 .srp-calendar__menu:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
 .srp-calendar__grid { border-collapse: collapse; border-spacing: var(--spacing-0); }
-.srp-calendar__grid th { width: var(--srp-cal-day); height: var(--srp-cal-day); padding: var(--spacing-0); color: var(--calendar-weekday-color, var(--text-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); text-align: center; }
+.srp-calendar__grid th { width: var(--srp-cal-day); height: var(--srp-cal-day); padding: var(--spacing-0); color: var(--calendar-weekday-color, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); text-align: center; }
 .srp-calendar__grid td { padding: var(--spacing-0); text-align: center; }
 .srp-calendar__grid tbody tr + tr td { padding-block-start: var(--srp-cal-row-gap); }
 /* The heading (Calendar.tsx): the month and year as a button that opens the year's months, and there the year, which
@@ -41,12 +41,12 @@
 .srp-calendar__heading {
   display: inline-flex; flex: auto; align-items: center; justify-content: center; gap: var(--spacing-1); height: var(--control-height-sm);
   margin: var(--spacing-0); padding-block: var(--spacing-0); padding-inline: var(--spacing-2); border: var(--spacing-0); border-radius: var(--radius-control);
-  background: transparent; color: var(--calendar-title-color, var(--text)); font: inherit; font-weight: var(--calendar-title-weight, var(--font-semibold));
+  background: transparent; color: var(--calendar-title-color, var(--fg)); font: inherit; font-weight: var(--calendar-title-weight, var(--font-semibold));
   white-space: nowrap; cursor: var(--cursor-interactive); touch-action: manipulation; transition: background-color var(--motion-hover) var(--ease-move);
 }
-.srp-calendar__heading-icon { color: var(--calendar-weekday-color, var(--text-muted)); font-size: var(--spacing-4); }
-@media (hover: hover) { button.srp-calendar__heading:hover { background: var(--calendar-day-bg-hover, var(--surface-secondary)); } }
-button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed, var(--surface-secondary-hover)); }
+.srp-calendar__heading-icon { color: var(--calendar-weekday-color, var(--fg-muted)); font-size: var(--spacing-4); }
+@media (hover: hover) { button.srp-calendar__heading:hover { background: var(--calendar-day-bg-hover, var(--bg-neutral)); } }
+button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed, var(--bg-neutral-hover)); }
 .srp-calendar__heading--static { cursor: default; }
 .srp-calendar__heading:focus { outline: none; }
 .srp-calendar__heading:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--focus-ring)); outline-offset: var(--spacing-0); }
@@ -64,51 +64,51 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
   margin: var(--spacing-0); padding: var(--spacing-0); border: var(--spacing-0); border-radius: var(--calendar-day-radius, var(--radius-control));
   background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: var(--cursor-interactive); touch-action: manipulation;
 }
-@media (hover: hover) { .srp-calendar__period:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--surface-secondary)); } }
-.srp-calendar__period:active:not([aria-disabled="true"], [data-selected]) { background: var(--calendar-day-bg-pressed, var(--surface-secondary-hover)); }
+@media (hover: hover) { .srp-calendar__period:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--bg-neutral)); } }
+.srp-calendar__period:active:not([aria-disabled="true"], [data-selected]) { background: var(--calendar-day-bg-pressed, var(--bg-neutral-hover)); }
 .srp-calendar__period:focus { outline: none; }
 .srp-calendar__period:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--focus-ring)); outline-offset: var(--spacing-0); }
-.srp-calendar__period:where([data-today]) { position: relative; color: var(--calendar-today-color, var(--text-brand)); font-weight: var(--calendar-today-weight, var(--font-normal)); }
-@media (hover: hover) { .srp-calendar__period:where([data-today]):hover:not([aria-disabled="true"]) { color: var(--calendar-today-color-hover, var(--text)); } }
-.srp-calendar__period:where([data-selected]) { background: var(--calendar-bg-selected, var(--surface-brand)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--calendar-edge-selected, var(--border-brand)); color: var(--calendar-color-selected, var(--text-on-brand)); }
-@media (hover: hover) { .srp-calendar__period:where([data-selected]):hover:not([aria-disabled="true"]) { background: var(--calendar-bg-selected, var(--surface-brand)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--calendar-edge-selected, var(--border-brand)); color: var(--calendar-color-selected, var(--text-on-brand)); } }
-.srp-calendar__period:where([data-disabled]) { color: var(--calendar-text-disabled, var(--text-disabled)); text-decoration: line-through; cursor: var(--cursor-disabled); }
+.srp-calendar__period:where([data-today]) { position: relative; color: var(--calendar-today-color, var(--fg-brand)); font-weight: var(--calendar-today-weight, var(--font-normal)); }
+@media (hover: hover) { .srp-calendar__period:where([data-today]):hover:not([aria-disabled="true"]) { color: var(--calendar-today-color-hover, var(--fg)); } }
+.srp-calendar__period:where([data-selected]) { background: var(--calendar-bg-selected, var(--bg-brand)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--calendar-edge-selected, var(--border-brand)); color: var(--calendar-color-selected, var(--fg-on-brand)); }
+@media (hover: hover) { .srp-calendar__period:where([data-selected]):hover:not([aria-disabled="true"]) { background: var(--calendar-bg-selected, var(--bg-brand)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--calendar-edge-selected, var(--border-brand)); color: var(--calendar-color-selected, var(--fg-on-brand)); } }
+.srp-calendar__period:where([data-disabled]) { color: var(--calendar-text-disabled, var(--fg-muted)); text-decoration: line-through; cursor: var(--cursor-disabled); }
 /* weekNumbers: a narrow column of week numbers before the days, which take its width off their share of a narrow screen. */
 .srp-calendar--weeks { --srp-cal-weeks: var(--calendar-week-width, var(--spacing-7)); }
-.srp-calendar__grid .srp-calendar__week { width: var(--srp-cal-weeks); color: var(--calendar-week-color, var(--text-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-normal); font-variant-numeric: tabular-nums; text-align: center; }
+.srp-calendar__grid .srp-calendar__week { width: var(--srp-cal-weeks); color: var(--calendar-week-color, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-normal); font-variant-numeric: tabular-nums; text-align: center; }
 .srp-calendar__grid tbody tr + tr th.srp-calendar__week { padding-block-start: var(--srp-cal-row-gap); }
 .srp-calendar__day {
   display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: var(--srp-cal-day); height: var(--srp-cal-day);
   margin: var(--spacing-0); padding: var(--spacing-0); border: var(--spacing-0); border-radius: var(--calendar-day-radius, var(--radius-control));
   background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: var(--cursor-interactive); touch-action: manipulation;
 }
-@media (hover: hover) { .srp-calendar__day:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--surface-secondary)); } }
-.srp-calendar__day:active:not([aria-disabled="true"], [data-selected], .srp-calendar__day--in-range) { background: var(--calendar-day-bg-pressed, var(--surface-secondary-hover)); }
+@media (hover: hover) { .srp-calendar__day:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--bg-neutral)); } }
+.srp-calendar__day:active:not([aria-disabled="true"], [data-selected], .srp-calendar__day--in-range) { background: var(--calendar-day-bg-pressed, var(--bg-neutral-hover)); }
 .srp-calendar__day:focus { outline: none; }
 .srp-calendar__day:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--focus-ring)); outline-offset: var(--spacing-0); }
-.srp-calendar__day:where([data-outside]) { color: var(--calendar-outside-color, var(--text-muted)); }
-@media (hover: hover) { .srp-calendar__day:where([data-outside]):hover:not([aria-disabled="true"]) { color: var(--calendar-outside-color-hover, var(--text)); } }   /* muted text would drop under 4.5:1 on the hover fill */
-.srp-calendar__day:where([data-today]) { position: relative; color: var(--calendar-today-color, var(--text-brand)); font-weight: var(--calendar-today-weight, var(--font-normal)); }
+.srp-calendar__day:where([data-outside]) { color: var(--calendar-outside-color, var(--fg-muted)); }
+@media (hover: hover) { .srp-calendar__day:where([data-outside]):hover:not([aria-disabled="true"]) { color: var(--calendar-outside-color-hover, var(--fg)); } }   /* muted text would drop under 4.5:1 on the hover fill */
+.srp-calendar__day:where([data-today]) { position: relative; color: var(--calendar-today-color, var(--fg-brand)); font-weight: var(--calendar-today-weight, var(--font-normal)); }
 /* More than color (1.4.1): a dot under today's number, in its color, so it shows on the hover fill and the selected fill too. */
 .srp-calendar__day:where([data-today])::after, .srp-calendar__period:where([data-today])::after {
   content: ""; position: absolute; inset-block-end: var(--spacing-1); inset-inline: var(--spacing-0); margin-inline: auto;
   width: var(--spacing-1); height: var(--spacing-1); border-radius: var(--rounded-full); background: currentColor;
 }
-@media (hover: hover) { .srp-calendar__day:where([data-today]):hover:not([aria-disabled="true"]) { color: var(--calendar-today-color-hover, var(--text)); } }   /* primary is under 4.5:1 on the hover fill in two dark brands; today keeps its aria-current */
-.srp-calendar__day:where([data-selected]) { background: var(--calendar-bg-selected, var(--surface-brand)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--calendar-edge-selected, var(--border-brand)); color: var(--calendar-color-selected, var(--text-on-brand)); }
-@media (hover: hover) { .srp-calendar__day:where([data-selected]):hover:not([aria-disabled="true"]) { background: var(--calendar-bg-selected, var(--surface-brand)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--calendar-edge-selected, var(--border-brand)); color: var(--calendar-color-selected, var(--text-on-brand)); } }
-.srp-calendar__day:where([data-disabled]) { color: var(--calendar-text-disabled, var(--text-disabled)); text-decoration: line-through; cursor: var(--cursor-disabled); }
+@media (hover: hover) { .srp-calendar__day:where([data-today]):hover:not([aria-disabled="true"]) { color: var(--calendar-today-color-hover, var(--fg)); } }   /* primary is under 4.5:1 on the hover fill in two dark brands; today keeps its aria-current */
+.srp-calendar__day:where([data-selected]) { background: var(--calendar-bg-selected, var(--bg-brand)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--calendar-edge-selected, var(--border-brand)); color: var(--calendar-color-selected, var(--fg-on-brand)); }
+@media (hover: hover) { .srp-calendar__day:where([data-selected]):hover:not([aria-disabled="true"]) { background: var(--calendar-bg-selected, var(--bg-brand)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--calendar-edge-selected, var(--border-brand)); color: var(--calendar-color-selected, var(--fg-on-brand)); } }
+.srp-calendar__day:where([data-disabled]) { color: var(--calendar-text-disabled, var(--fg-muted)); text-decoration: line-through; cursor: var(--cursor-disabled); }
 /* Two months side by side (RangeCalendar): the first hides its Next button and the second its Previous, so one pair
    turns both; stacked on a narrow screen, each keeps both. */
 @media (min-width: 640px) { .srp-calendar--paired-next .srp-calendar__nav--next, .srp-calendar--paired-previous .srp-calendar__nav--prev { visibility: hidden; } }
 /* Ranges (DateRangePicker): days between the ends get a subtle fill; the ends are selected days. */
-.srp-calendar__day--in-range { border-radius: var(--spacing-0); background: var(--calendar-range-bg, var(--surface-brand-subtle)); color: var(--calendar-range-color, var(--text)); }
+.srp-calendar__day--in-range { border-radius: var(--spacing-0); background: var(--calendar-range-bg, var(--bg-selected)); color: var(--calendar-range-color, var(--fg)); }
 /* The ends join the band: square on the side it runs to, round on the outer side. A ring in the band sits over its
    neighbours. */
 .srp-calendar__day--range-start { border-start-end-radius: var(--spacing-0); border-end-end-radius: var(--spacing-0); }
 .srp-calendar__day--range-end { border-start-start-radius: var(--spacing-0); border-end-start-radius: var(--spacing-0); }
 .srp-calendar__day:focus-visible { position: relative; z-index: var(--z-10); }
-@media (hover: hover) { .srp-calendar__day--in-range:hover:not([aria-disabled="true"]) { background: var(--calendar-range-bg, var(--surface-brand-subtle)); color: var(--calendar-range-color, var(--text)); } }
+@media (hover: hover) { .srp-calendar__day--in-range:hover:not([aria-disabled="true"]) { background: var(--calendar-range-bg, var(--bg-selected)); color: var(--calendar-range-color, var(--fg)); } }
 @media (forced-colors: active) { .srp-calendar__day:where([data-selected]), .srp-calendar__period:where([data-selected]) { background: Highlight; color: HighlightText; forced-color-adjust: none; } .srp-calendar__day:where([data-today]) { text-decoration: underline; } .srp-calendar__day--in-range { border: var(--border-width-1) dashed Highlight; } }
 /* Presets (RU11): shortcuts in a column after the days, past a divider, each a button as tall as a day. The one the
    value matches is pressed and filled like a range; one that can't be picked is faded. On a narrow screen they wrap
@@ -123,16 +123,16 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
   margin: var(--spacing-0); padding: var(--spacing-0) var(--spacing-3); border: var(--spacing-0); border-radius: var(--calendar-day-radius, var(--radius-control));
   background: transparent; color: inherit; font: inherit; text-align: start; white-space: nowrap; cursor: var(--cursor-interactive); touch-action: manipulation;
 }
-@media (hover: hover) { .srp-calendar__preset:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--surface-secondary)); } }
+@media (hover: hover) { .srp-calendar__preset:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--bg-neutral)); } }
 /* Hover and press fade at motion-hover, as on every control that stays put (foundations.md, Motion). */
 .srp-calendar__preset { transition: background-color var(--motion-hover) var(--ease-move); }
 @media (prefers-reduced-motion: reduce) { .srp-calendar__preset, .srp-calendar__heading { transition: none; } }
-.srp-calendar__preset:active:not([aria-disabled="true"], [aria-pressed="true"]) { background: var(--calendar-day-bg-pressed, var(--surface-secondary-hover)); }
+.srp-calendar__preset:active:not([aria-disabled="true"], [aria-pressed="true"]) { background: var(--calendar-day-bg-pressed, var(--bg-neutral-hover)); }
 .srp-calendar__preset:focus { outline: none; }
 .srp-calendar__preset:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--focus-ring)); outline-offset: var(--spacing-0); }
-.srp-calendar__preset[aria-pressed="true"] { background: var(--calendar-range-bg, var(--surface-brand-subtle)); color: var(--calendar-range-color, var(--text)); font-weight: var(--font-medium); }
-@media (hover: hover) { .srp-calendar__preset[aria-pressed="true"]:hover { background: var(--calendar-range-bg, var(--surface-brand-subtle)); } }
-.srp-calendar__preset[aria-disabled="true"] { color: var(--calendar-text-disabled, var(--text-disabled)); cursor: var(--cursor-disabled); }
+.srp-calendar__preset[aria-pressed="true"] { background: var(--calendar-range-bg, var(--bg-selected)); color: var(--calendar-range-color, var(--fg)); font-weight: var(--font-medium); }
+@media (hover: hover) { .srp-calendar__preset[aria-pressed="true"]:hover { background: var(--calendar-range-bg, var(--bg-selected)); } }
+.srp-calendar__preset[aria-disabled="true"] { color: var(--calendar-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 @media (max-width: 639.98px) {
   .srp-calendar--presets { display: inline-flex; }
   .srp-calendar__presets { flex-direction: row; flex-wrap: wrap; padding-inline-start: var(--spacing-0); padding-block-start: var(--spacing-2); border-inline-start: var(--spacing-0); border-block-start: var(--border-width-1) solid var(--calendar-presets-border, var(--border)); }

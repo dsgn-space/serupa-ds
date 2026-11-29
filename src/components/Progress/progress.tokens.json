@@ -4,7 +4,7 @@
     "color": {
       "track": {
         "$type": "color",
-        "$value": "{color.track}",
+        "$value": "{color.bg-track}",
         "$description": "The empty part of the bar: the shared `track` gray, Apple's level (zinc-200 in light, zinc-700 in dark), with no edge.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "track-border": {
         "$type": "color",
-        "$value": "{color.track}",
+        "$value": "{color.bg-track}",
         "$description": "The bar's 1px edge: the track's own color by default, so no edge shows; set it to outline the bar.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "ring-track": {
         "$type": "color",
-        "$value": "{color.track}",
+        "$value": "{color.bg-track}",
         "$description": "The ring's empty part: the shared `track` gray, as the bar's (zinc-200 in light, zinc-700 in dark). The arc runs along the page on both sides, so it keeps 3:1 there.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "fill": {
         "$type": "color",
-        "$value": "{color.surface-brand}",
+        "$value": "{color.bg-brand}",
         "$description": "The done part, tone=\"primary\" (the default; 3:1 on the track and the surface).",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "fill-success": {
         "$type": "color",
-        "$value": "{color.surface-success}",
+        "$value": "{color.bg-success}",
         "$description": "The done part, tone=\"success\".",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "fill-warning": {
         "$type": "color",
-        "$value": "{color.surface-warning}",
+        "$value": "{color.bg-warning}",
         "$description": "The done part, tone=\"warning\".",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "fill-danger": {
         "$type": "color",
-        "$value": "{color.surface-danger}",
+        "$value": "{color.bg-danger}",
         "$description": "The done part, tone=\"danger\".",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "label-color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The label above the bar.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "value-color": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The value (45%) next to the label or inside the ring (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {

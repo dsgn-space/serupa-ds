@@ -16,13 +16,13 @@ t('THEMES names the themes tokens.css draws, in its order', JSON.stringify(THEME
 
 const b = await browser();
 const page = await b.newPage();
-await page.goto(writePage('testing-export.html', '<div id="card" style="background:var(--surface);color:var(--text);transition:background 2s;width:100px;height:40px">Card</div>',
+await page.goto(writePage('testing-export.html', '<div id="card" style="background:var(--bg);color:var(--fg);transition:background 2s;width:100px;height:40px">Card</div>',
   { htmlAttrs: 'data-brand="violet" data-mode="light"' }));
 const seen = [];
 await forEachTheme(page, async () => {
   seen.push(await page.evaluate(() => ({
     theme: document.documentElement.getAttribute('data-theme'),
-    look: getComputedStyle(document.documentElement).getPropertyValue('--surface-brand').trim() + ' ' + getComputedStyle(document.getElementById('card')).backgroundColor,
+    look: getComputedStyle(document.documentElement).getPropertyValue('--bg-brand').trim() + ' ' + getComputedStyle(document.getElementById('card')).backgroundColor,
     transition: getComputedStyle(document.getElementById('card')).transitionDuration,
     dark: matchMedia('(prefers-color-scheme: dark)').matches,
   })));

@@ -8,7 +8,7 @@
 .srp-save-status {
   display: inline-grid; grid-template-areas: "face"; align-items: center;
   min-height: var(--text-sm--line-height); font-size: var(--text-sm); line-height: var(--text-sm--line-height);
-  color: var(--save-status-text, var(--text-muted));
+  color: var(--save-status-text, var(--fg-muted));
 }
 /* Each status is a face in the one cell. A new one (not the first) fades in over motion-change-sm while the old one fades out over
    motion-exit-sm; with motion allowed they also scale from and to 90% through a 4px blur, as CopyButton's icons do (KW19). */
@@ -26,6 +26,6 @@
 }
 .srp-save-status__icon { flex: none; font-size: var(--save-status-icon-size, var(--spacing-4)); }
 .srp-save-status__text { min-width: var(--spacing-0); overflow-wrap: anywhere; }
-.srp-save-status__face--saved .srp-save-status__icon { color: var(--save-status-saved, var(--surface-success)); }
-.srp-save-status__face--error { color: var(--save-status-error, var(--text-danger)); }
+.srp-save-status__face--saved .srp-save-status__icon { color: var(--save-status-saved, var(--fg-success)); }
+.srp-save-status__face--error { color: var(--save-status-error, var(--fg-danger)); }
 }

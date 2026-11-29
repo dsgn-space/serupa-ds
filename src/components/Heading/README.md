@@ -58,7 +58,7 @@ Each is an optional override: set it on the page, a container or one heading. Th
 <!-- token-table:start (made from heading.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--heading-text` | `text` | The heading's color. |
+| `--heading-text` | `fg` | The heading's color. |
 | `--heading-weight` | `font-semibold` | The weight of every level (600). |
 | `--heading-size-1` | `text-3xl` | The size of a level 1 heading (text-3xl). |
 | `--heading-size-2` | `text-2xl` | The size of a level 2 heading (text-2xl). |

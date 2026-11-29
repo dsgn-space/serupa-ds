@@ -71,7 +71,7 @@ const meta = {
   title: 'Blocks/Table toolbar',
   component: Projects,
   parameters: { layout: 'fullscreen' },
-  decorators: [(Story) => <div className="min-h-screen bg-surface text-text"><SkipLink /><main id="main" className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6 outline-none"><Heading level={1}>Projects</Heading><Story /></main></div>],
+  decorators: [(Story) => <div className="min-h-screen bg-bg text-fg"><SkipLink /><main id="main" className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6 outline-none"><Heading level={1}>Projects</Heading><Story /></main></div>],
 } satisfies Meta<typeof Projects>;
 export default meta;
 type Story = StoryObj<typeof meta>;

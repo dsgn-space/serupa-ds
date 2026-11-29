@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "The cells' background.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The cells' text (4.5:1 on bg, header-bg and selected-bg).",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "header-bg": {
         "$type": "color",
-        "$value": "{color.surface-sunken}",
+        "$value": "{color.bg-sunken}",
         "$description": "The header row's background.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "header-text": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The header row's text (4.5:1 on header-bg).",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "bg-selected": {
         "$type": "color",
-        "$value": "{color.surface-brand-subtle}",
+        "$value": "{color.bg-selected}",
         "$description": "The selected range's background.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "input-bg": {
         "$type": "color",
-        "$value": "{color.field}",
+        "$value": "{color.bg-control}",
         "$description": "A cell's background while it's edited.",
         "$extensions": {
           "com.serupa": {

@@ -5,8 +5,8 @@
 //   serupa/no-raw-value             values come from tokens: no number outside a var() but 0, 1em and fr shares, and
 //                                   no pointer, not-allowed, grab or grabbing cursor that a cursor token names
 //   serupa/color-through-component-token
-//                                   a shared color (an alias like --text, or a palette step like --blue-600) is read only
-//                                   as a component token's default, var(--card-text, var(--text)), so every color can be
+//                                   a shared color (an alias like --fg, or a palette step like --blue-600) is read only
+//                                   as a component token's default, var(--card-text, var(--fg)), so every color can be
 //                                   overridden per component. Option allowPalette: palette steps are fine (Badge's tones)
 //   serupa/focus-ring-outline       a focus ring is an outline (focus-ring-width, focus-ring-offset), not a box-shadow
 //                                   ring, whose gap paints in one color and shows as a band on a tinted background.
@@ -26,7 +26,7 @@
 //                                   border-width one, so the outline scale (and its contrast-more step) reaches it
 //   serupa/no-accent-on-current    where a selector marks an item as the selected, current or active one (aria-selected,
 //                                   aria-current, --selected, --current, --active, --highlighted), no declaration reads
-//                                   the accent (primary and its steps): the fill (--surface-highlight) marks a row, a neutral
+//                                   the accent (primary and its steps): the fill (--bg-raised-hover) marks a row, a neutral
 //                                   line a tab, and the accent is kept for focus and for a chosen value. Option known:
 //                                   ['calendar-bg-selected', …], the component tokens of filled picks that stay accent
 //   serupa/own-block                a component's CSS styles its own blocks' elements (srp-block__element) only. Another
@@ -253,17 +253,17 @@ const outlineWidth = rule('serupa/outline-width-token', {
 // subject, so a selected parent's child (a tick inside a selected option) is the child's own business.
 const CURRENT = /\[aria-(?:selected|current)|--(?:selected|current|active|highlighted)(?![a-z0-9-])/;
 const noAccent = rule('serupa/no-accent-on-current', {
-  rejected: (n, token) => `var(--${n}) is the accent on a selected or current item${token ? ` (the default of --${token})` : ''}: mark it with the fill (--surface-highlight), --surface-highlight-indicator for a bar, or --text for a line; the accent is for focus`,
+  rejected: (n, token) => `var(--${n}) is the accent on a selected or current item${token ? ` (the default of --${token})` : ''}: mark it with the fill (--bg-raised-hover or --bg-selected), or --fg for a bar or line; the accent is for focus`,
 }, (root, flag, m, opts) => {
   const known = new Set(opts.known || []);
   const name = (n) => (n.nodes[0]?.value || '').replace(/^--/, '');
-  // top: the component token a nested default is read through, var(--tabs-indicator, var(--old-name, var(--surface-brand))).
+  // top: the component token a nested default is read through, var(--tabs-indicator, var(--old-name, var(--bg-brand))).
   const read = (decl, nodes, top) => {
     for (const n of nodes) {
       if (n.type !== 'function') continue;
       if (n.value !== 'var') { read(decl, n.nodes, top); continue; }
       const v = name(n);
-      if (/^(?:surface-brand|text-brand|border-brand|primary)(?:-|$)/.test(v)) { if (!known.has(top)) flag(decl, m.rejected(v, top), `--${v}`); } else read(decl, n.nodes.slice(1), top || v);
+      if (/^(?:bg-brand|fg-brand|border-brand)(?:-|$)/.test(v)) { if (!known.has(top)) flag(decl, m.rejected(v, top), `--${v}`); } else read(decl, n.nodes.slice(1), top || v);
     }
   };
   root.walkRules((r) => {

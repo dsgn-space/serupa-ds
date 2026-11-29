@@ -66,7 +66,7 @@ const meta = {
   title: 'Blocks/Settings section',
   component: Settings,
   parameters: { layout: 'fullscreen' },
-  decorators: [(Story) => <div className="min-h-screen bg-surface text-text"><SkipLink /><main id="main" className="mx-auto flex max-w-5xl flex-col px-4 py-6 outline-none"><Heading level={1}>Settings</Heading><Story /></main></div>],
+  decorators: [(Story) => <div className="min-h-screen bg-bg text-fg"><SkipLink /><main id="main" className="mx-auto flex max-w-5xl flex-col px-4 py-6 outline-none"><Heading level={1}>Settings</Heading><Story /></main></div>],
 } satisfies Meta<typeof Settings>;
 export default meta;
 type Story = StoryObj<typeof meta>;

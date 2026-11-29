@@ -279,7 +279,7 @@ describe('SegmentedControl', () => {
       await settled();
       const bg = css(e).backgroundColor;
       const pairs: Array<[string, string, string, number]> = [
-        ['outline on page, soft by design like a field\'s', css(e).borderTopColor, 'var(--surface)', 1.3],
+        ['outline on page, soft by design like a field\'s', css(e).borderTopColor, 'var(--bg)', 1.3],
         ['label on bg', css(seg('per', 'day')).color, bg, 4.5],
         ['selected label', css(e.querySelector('[aria-checked=true]')).color, css(indi).backgroundColor, 4.5],
         ['selection outline on bg, soft by design', css(indi).borderTopColor, bg, 1.2],
@@ -289,13 +289,13 @@ describe('SegmentedControl', () => {
     expect(low).toEqual([]);
     expect(n).toBe(24);
     // The outline is a form field's, and more contrast brings back 3:1, as for fields.
-    expect(css(e).borderTopColor).toBe(color('var(--field-border)'));
+    expect(css(e).borderTopColor).toBe(color('var(--border-control)'));
     document.documentElement.setAttribute('data-contrast', 'more');
     try {
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);
         void css(e).color; await settled();
-        const r = contrast(css(e).borderTopColor, 'var(--surface)');
+        const r = contrast(css(e).borderTopColor, 'var(--bg)');
         if (r < 3) low.push(`more contrast, ${th} ${r.toFixed(2)}`);
       }
     } finally { document.documentElement.removeAttribute('data-contrast'); }
@@ -327,7 +327,7 @@ describe('SegmentedControl', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const r = contrast(css(el('bad')).borderTopColor, 'var(--surface)'); if (r < 3) low.push(`${th}: ${r.toFixed(2)}`);
+      const r = contrast(css(el('bad')).borderTopColor, 'var(--bg)'); if (r < 3) low.push(`${th}: ${r.toFixed(2)}`);
     }
     document.documentElement.removeAttribute('data-theme');
     expect(low).toEqual([]);
@@ -350,7 +350,7 @@ describe('SegmentedControl', () => {
     const look = (id: string) => [css(seg(id)).backgroundColor, css(seg(id)).color, css(seg(id)).scale.replace('none', '1')];
     const rest = look('sr');
     const held = await press(seg('sp'), () => look('sp'));
-    expect([held[0] === rest[0], held[1], held[2]]).toEqual([false, color('var(--text)'), '1']);
+    expect([held[0] === rest[0], held[1], held[2]]).toEqual([false, color('var(--fg)'), '1']);
     expect(await press(seg('sr'), () => look('sr'))).toEqual(rest);
   });
   test('a segment picked by a press held as long as a finger holds it: the indicator comes to rest on the whole segment', async () => {
@@ -479,7 +479,7 @@ describe('SegmentedControl', () => {
     host.innerHTML = renderToString(<SegmentedControl id="ssr" aria-label="View" options={[{ value: 'a', label: 'List' }, { value: 'b', label: 'Board' }]} defaultValue="b" />);
     document.body.append(host);
     try {
-      expect([el('ssr').firstElementChild!.tagName, css(seg('ssr', 'b')).backgroundColor, css(seg('ssr', 'a')).backgroundColor]).toEqual(['BUTTON', color('var(--surface)'), 'rgba(0, 0, 0, 0)']);
+      expect([el('ssr').firstElementChild!.tagName, css(seg('ssr', 'b')).backgroundColor, css(seg('ssr', 'a')).backgroundColor]).toEqual(['BUTTON', color('var(--bg)'), 'rgba(0, 0, 0, 0)']);
     } finally { host.remove(); }
   });
   test('L8E85 in a Field, a level down (a row with a note after it): the label, hint, error, required and disabled still reach it', async () => {

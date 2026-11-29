@@ -126,7 +126,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
             <IconTile icon={a.icon} tone={connectedNow ? 'primary' : 'neutral'} />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <Heading level={3} size="base">{a.name}</Heading>
-              <p className="m-0 text-sm text-text-muted">{a.description}</p>
+              <p className="m-0 text-sm text-fg-muted">{a.description}</p>
             </div>
             {connectedNow ? <Badge tone="success">Connected</Badge> : null}
           </div>
@@ -146,14 +146,14 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
     <section aria-labelledby={`integrations-${title.toLowerCase()}`} className="flex flex-col gap-4">
       <Heading level={2} size="lg" id={`integrations-${title.toLowerCase()}`}>{title} ({formatNumber(items.length, locale)})</Heading>
       {items.length ? <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">{items.map(card)}</ul>
-        : <p className="m-0 text-text-muted">{none}</p>}
+        : <p className="m-0 text-fg-muted">{none}</p>}
     </section>
   );
 
   return (
-    <div className="min-h-screen bg-surface-sunken text-text">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-surface px-4 py-3">
+      <header className="border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
@@ -170,7 +170,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
             <Field label="Search integrations" className="max-w-md">
               <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} clearLabel="Clear the search" />
             </Field>
-            <p role="status" className="m-0 text-sm text-text-muted">{found.length === 1 ? '1 app' : `${formatNumber(found.length, locale)} apps`}</p>
+            <p role="status" className="m-0 text-sm text-fg-muted">{found.length === 1 ? '1 app' : `${formatNumber(found.length, locale)} apps`}</p>
             {found.length ? <>
               {list('Connected', connected, 'None of these are connected.')}
               {list('Available', available, 'Every one of these is connected.')}

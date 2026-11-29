@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "The bar's background.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "A link's icon and label (4.5:1 on bg).",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "text-hover": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "A link under the pointer (not the current one, which keeps its own color).",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "icon-bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-secondary}",
+        "$value": "{color.bg-neutral}",
         "$description": "The pill behind the icon under the pointer (not on the current item, which keeps its own fill).",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "icon-bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-secondary-hover}",
+        "$value": "{color.bg-neutral-hover}",
         "$description": "The pill behind an item's icon while the item is held down, one step past hover (not on the current item, which keeps its own fill).",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "text-active": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.fg-brand}",
         "$description": "The current page's icon and label (4.5:1 on bg).",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "icon-bg-active": {
         "$type": "color",
-        "$value": "{color.surface-brand-subtle}",
+        "$value": "{color.bg-selected}",
         "$description": "The pill behind the current page's icon.",
         "$extensions": {
           "com.serupa": {

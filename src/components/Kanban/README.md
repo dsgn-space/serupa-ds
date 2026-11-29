@@ -117,17 +117,17 @@ Each is an optional override: set it on the page, a container or one Kanban. The
 <!-- token-table:start (made from kanban.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--kanban-text` | `text` | Titles and card text (4.5:1 on the column and the card). |
-| `--kanban-muted` | `text-muted` | Counts, handles and the empty column's words (4.5:1 on the column). |
-| `--kanban-column-bg` | `surface-sunken` | A column's background. |
-| `--kanban-card-bg` | `surface` | A card's background. |
+| `--kanban-text` | `fg` | Titles and card text (4.5:1 on the column and the card). |
+| `--kanban-muted` | `fg-muted` | Counts, handles and the empty column's words (4.5:1 on the column). |
+| `--kanban-column-bg` | `bg-sunken` | A column's background. |
+| `--kanban-card-bg` | `bg` | A card's background. |
 | `--kanban-card-border` | `border` | A card's outline. |
-| `--kanban-card-border-active` | `text-brand` | The border of the card being moved, as in SortableList. |
-| `--kanban-target-border` | `text-brand` | The outline of the column a moving card would land in (3:1). |
-| `--kanban-over` | `text-danger` | A count over its column's limit (4.5:1 on the column). |
-| `--kanban-handle-active` | `surface-brand-subtle` | A picked-up card's handle. |
-| `--kanban-handle-bg-hover` | `surface-secondary` | The drag handle's background on hover, as SortableList's. |
-| `--kanban-handle-bg-pressed` | `surface-secondary-hover` | The drag handle's background while held down, a step past its hover. |
+| `--kanban-card-border-active` | `border-brand` | The border of the card being moved, as in SortableList. |
+| `--kanban-target-border` | `border-brand` | The outline of the column a moving card would land in (3:1). |
+| `--kanban-over` | `fg-danger` | A count over its column's limit (4.5:1 on the column). |
+| `--kanban-handle-active` | `bg-selected` | A picked-up card's handle. |
+| `--kanban-handle-bg-hover` | `bg-neutral` | The drag handle's background on hover, as SortableList's. |
+| `--kanban-handle-bg-pressed` | `bg-neutral-hover` | The drag handle's background while held down, a step past its hover. |
 | `--kanban-focus-ring` | `focus-ring` | The ring around a focused handle. |
 | `--kanban-column-radius` | `radius-surface` | A column's corners (8px). |
 | `--kanban-card-radius` | `radius-control` | A card's corners (6px). |

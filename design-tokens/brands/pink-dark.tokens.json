@@ -1,6 +1,6 @@
 {
   "color": {
-    "surface-brand": {
+    "bg-brand": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
@@ -11,14 +11,14 @@
         ],
         "hex": "#d02f6b"
       },
-      "$description": "Alias. Brand fill: primary buttons, checked boxes, the selected day, a Switch that's on, a Progress bar, with `text-on-brand` (white) on it. Light themes: brand 600 or 700, the lightest with 4.5:1 for white text. Dark themes: the same shade, lightened as far as 3:1 on a raised dark card asks and always a touch, 0.02 of OKLCH lightness, while white text keeps 4.5:1 (blue-600 #2563eb becomes #2b6af2), so a button is the same color in both modes. Yellow is the exception: yellow 500 in light and yellow 400 in dark, under yellow-950 text, since a yellow dark enough for white text reads as brown; Yellow Light's fill takes a `border-brand`. Brand text, links, icons and lines are `text-brand`. More contrast: brand 800 with white text in light, brand 300 with brand-950 text in dark.",
+      "$description": "Alias. The brand fill: primary buttons, checked boxes, the Slider's range. Text on it is `fg-on-brand`.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-brand"
+          "cssVar": "--bg-brand"
         }
       }
     },
-    "surface-brand-hover": {
+    "bg-brand-hover": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
@@ -29,14 +29,14 @@
         ],
         "hex": "#ae2b5b"
       },
-      "$description": "Alias. `surface-brand` under the pointer: one step darker, in light and dark themes alike (a dark theme's is lightened as much as its `surface-brand`). More contrast: brand 900 in light, brand 200 in dark.",
+      "$description": "Alias. `bg-brand` under the pointer.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-brand-hover"
+          "cssVar": "--bg-brand-hover"
         }
       }
     },
-    "surface-brand-pressed": {
+    "bg-brand-pressed": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
@@ -47,60 +47,118 @@
         ],
         "hex": "#932950"
       },
-      "$description": "Alias. `surface-brand` held down: one step past `surface-brand-hover`, darker in light and dark themes alike, so a held primary button reads as held without a shrink. More contrast: one step past its more-contrast hover where the scale goes on.",
+      "$description": "Alias. `bg-brand` held down.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-brand-pressed"
+          "cssVar": "--bg-brand-pressed"
         }
       }
     },
-    "surface-brand-subtle": {
+    "bg-brand-subtle": {
       "$type": "color",
       "$value": "{color.pink-950}",
-      "$description": "Alias. Brand tint for selected rows and badges (brand 50 light, brand 950 dark).",
+      "$description": "Alias. The brand tint, as decoration: the primary subtle Badge and IconTile, own Chat bubbles, mentions, marks. A selected item uses `bg-selected`.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-brand-subtle"
+          "cssVar": "--bg-brand-subtle"
         }
       }
     },
-    "surface-brand-subtle-hover": {
+    "bg-brand-subtle-hover": {
       "$type": "color",
       "$value": "{color.pink-900}",
-      "$description": "Alias. `surface-brand-subtle` under the pointer: one brand step past it (100 in light, 900 in dark).",
+      "$description": "Alias. The secondary Button and Input's text action under the pointer.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-brand-subtle-hover"
+          "cssVar": "--bg-brand-subtle-hover"
         }
       }
     },
-    "surface-brand-subtle-pressed": {
+    "bg-brand-subtle-pressed": {
+      "$type": "color",
+      "$value": "{color.pink-800}",
+      "$description": "Alias. The secondary Button and Input's text action held down.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-brand-subtle-pressed"
+        }
+      }
+    },
+    "bg-selected": {
+      "$type": "color",
+      "$value": "{color.pink-950}",
+      "$description": "Alias. A selected or on item: a selected row or tag, the chosen option, a date range, the on ToggleButton. A state, kept apart from the brand tint.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-selected"
+        }
+      }
+    },
+    "bg-selected-hover": {
       "$type": "color",
       "$value": "{color.pink-900}",
-      "$description": "Alias. Pressed state of a fill in `surface-brand-subtle` (a secondary button held down): two brand steps past it (200 in light, 800 in dark; 900 in Red, Orange, Pink and Rose Dark, where 800 takes `text-brand-hover` under 4.5:1). `text-brand-hover` keeps 4.5:1 on it.",
+      "$description": "Alias. A selected item under the pointer.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--surface-brand-subtle-pressed"
+          "cssVar": "--bg-selected-hover"
         }
       }
     },
-    "text-brand": {
+    "bg-selected-pressed": {
+      "$type": "color",
+      "$value": "{color.pink-900}",
+      "$description": "Alias. A selected item held down.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-selected-pressed"
+        }
+      }
+    },
+    "fg-brand": {
       "$type": "color",
       "$value": "{color.pink-400}",
-      "$description": "Alias. Brand text, links, icons, lines and borders: what `surface-brand` is as a fill, 4.5:1 as text on `surface`, `surface-sunken` and the tints. Light themes: the same shade as `surface-brand`; dark themes: brand 400, which a dark page needs for text. More contrast: brand 800 / brand 300, 7:1+ on `surface` and `surface-brand-subtle`.",
+      "$description": "Alias. Brand text: links, the secondary Button's label, selected tabs, brand icons.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--text-brand"
+          "cssVar": "--fg-brand"
         }
       }
     },
-    "text-brand-hover": {
+    "fg-brand-hover": {
       "$type": "color",
       "$value": "{color.pink-300}",
-      "$description": "Alias. `text-brand` on hover: a link or a secondary button's text under the pointer. One step past `text-brand` (darker in light themes, lighter in dark).",
+      "$description": "Alias. `fg-brand` under the pointer.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--text-brand-hover"
+          "cssVar": "--fg-brand-hover"
+        }
+      }
+    },
+    "fg-brand-pressed": {
+      "$type": "color",
+      "$value": "{color.pink-200}",
+      "$description": "Alias. `fg-brand` held down: one step past hover.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-brand-pressed"
+        }
+      }
+    },
+    "border-brand": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8157,
+          0.1843,
+          0.4196
+        ],
+        "hex": "#d02f6b"
+      },
+      "$description": "Alias. The brand edge, the shade of the brand fill: a checked control's edge (it blends into the fill), the secondary Button and the primary outline Badge.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--border-brand"
         }
       }
     },
