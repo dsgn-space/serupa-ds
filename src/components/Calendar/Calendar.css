@@ -21,8 +21,11 @@
 .srp-calendar__header { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); }
 .srp-calendar__title { flex: auto; margin: var(--spacing-0); text-align: center; color: var(--calendar-title-color, var(--text)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--calendar-title-weight, var(--font-semibold)); }
 /* monthYearPicker: the month and year menus where the title was, native selects with the field's look. */
-.srp-calendar__menus { display: flex; flex: auto; justify-content: center; gap: var(--spacing-1); }
+/* The menus take the width the week leaves them and never widen the calendar: their own width doesn't count toward it
+   (contain), and each may shrink below its natural width (Safari draws native selects wider). */
+.srp-calendar__menus { display: flex; flex: auto; justify-content: center; gap: var(--spacing-1); contain: inline-size; }
 .srp-calendar__menu {
+  min-inline-size: var(--spacing-0); text-overflow: ellipsis;
   height: var(--control-height-sm); padding-block: var(--spacing-0); padding-inline: var(--spacing-2); border: var(--border-width-1) solid var(--calendar-menu-border, var(--field-border));
   border-radius: var(--radius-control); background: var(--calendar-menu-bg, var(--field)); color: var(--calendar-title-color, var(--text));
   font: inherit; font-weight: var(--calendar-title-weight, var(--font-semibold)); cursor: var(--cursor-interactive); touch-action: manipulation;

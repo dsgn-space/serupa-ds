@@ -29,8 +29,14 @@ const STICKS_OUT = () => {
     return true;
   });
   // The outermost ones: their children stick out because they do.
-  return out.filter((e) => !out.includes(e.parentElement)).slice(0, 3)
-    .map((e) => `${[e.parentElement, e].filter((x) => x && x !== document.body).map(name).join(' > ')} (${Math.round(e.getBoundingClientRect().width)}px)`).join(', ');
+  const say = (list) => list.slice(0, 3).map((e) => `${[e.parentElement, e].filter((x) => x && x !== document.body).map(name).join(' > ')} (${Math.round(e.getBoundingClientRect().width)}px)`).join(', ');
+  const outer = out.filter((e) => !out.includes(e.parentElement));
+  if (outer.length) return say(outer);
+  // None is past the edge in the layout (WebKit's /foundations/colors on 29 Nov 2026 named nothing): name the widest
+  // boxes instead, scrolled ones too, so the report still says where to look.
+  const widest = [...document.querySelectorAll('body *')].filter((e) => e.scrollWidth > document.documentElement.clientWidth)
+    .sort((a, b) => b.scrollWidth - a.scrollWidth).filter((e, i, all) => !all.slice(0, i).some((p) => p.contains(e) && p.scrollWidth === e.scrollWidth));
+  return widest.length ? 'nothing past the edge; widest content: ' + widest.slice(0, 3).map((e) => `${name(e)} (${e.scrollWidth}px)`).join(', ') : 'nothing wider than the screen inside the page; the page itself is';
 };
 
 const R = [];
