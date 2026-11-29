@@ -382,6 +382,12 @@ describe('Calendar: long jumps and midnight (EM1)', () => {
     expect(cal('.srp-calendar__header').scrollWidth).toBeLessThanOrEqual(cal('.srp-calendar__header').clientWidth);
   });
 
+  test('monthYearPicker where the menus are wider than the week (Safari draws its native selects wider: here, a wider arrow area): the menus shrink to fit rather than pushing the calendar out of its box', async () => {
+    await render(<div id="calbox" style={{ width: 264 }}><style>{'#calbox .srp-calendar__menu { padding-inline-end: 48px; }'}</style><Calendar data-testid="cal" monthYearPicker defaultMonth={new Date(2026, 8, 1)} locale="en-US" /></div>);
+    const box = document.getElementById('calbox')!;
+    expect([(page.getByTestId('cal').element() as HTMLElement).getBoundingClientRect().width <= 264, box.scrollWidth <= 264, menus().every((m) => m.getBoundingClientRect().right <= box.getBoundingClientRect().right + 1)]).toEqual([true, true, true]);
+  });
+
   test('monthYearPicker inside a form: a reset leaves the Month and Year menus on the month the grid shows (GR87)', async () => {
     await render(<form id="f87"><Calendar data-testid="cal" monthYearPicker defaultMonth={new Date(2026, 5, 1)} locale="en-US" /></form>);
     const f = document.getElementById('f87') as HTMLFormElement, shown = () => [menus()[0]!.selectedOptions[0]!.text, menus()[1]!.value, title()];

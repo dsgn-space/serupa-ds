@@ -13,7 +13,7 @@
   --srp-cal-day: min(var(--calendar-day-size, var(--control-height-md)), round(down, calc((100vw - var(--spacing-12) - var(--srp-cal-weeks, var(--spacing-0))) / 7), var(--border-width-1)));   /* stylelint-disable-line serupa/no-raw-value -- the screen's width and a week's seven days: no token measures either */
   /* Space between the weeks, so the rows read apart and a range is a band per week. */
   --srp-cal-row-gap: var(--calendar-row-gap, var(--spacing-1));
-  display: inline-flex; flex-direction: column; gap: var(--calendar-gap, var(--spacing-2));
+  display: inline-flex; flex-direction: column; gap: var(--calendar-gap, var(--spacing-2)); max-inline-size: var(--sizing-full);
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--calendar-day-color, var(--text));
 }
 /* Touch (EQ1): at least 44px days, as Apple and Material ask, still shrinking to a seventh of a narrow screen. */
@@ -21,8 +21,11 @@
 .srp-calendar__header { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); }
 .srp-calendar__title { flex: auto; margin: var(--spacing-0); text-align: center; color: var(--calendar-title-color, var(--text)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--calendar-title-weight, var(--font-semibold)); }
 /* monthYearPicker: the month and year menus where the title was, native selects with the field's look. */
-.srp-calendar__menus { display: flex; flex: auto; justify-content: center; gap: var(--spacing-1); }
+/* In a box narrower than the menus' natural width (Safari draws native selects wider) the calendar stops at the box's
+   edge and the menus shrink, rather than pushing it out. */
+.srp-calendar__menus { display: flex; flex: auto; justify-content: center; gap: var(--spacing-1); min-inline-size: var(--spacing-0); }
 .srp-calendar__menu {
+  min-inline-size: var(--spacing-0); text-overflow: ellipsis;
   height: var(--control-height-sm); padding-block: var(--spacing-0); padding-inline: var(--spacing-2); border: var(--border-width-1) solid var(--calendar-menu-border, var(--field-border));
   border-radius: var(--radius-control); background: var(--calendar-menu-bg, var(--field)); color: var(--calendar-title-color, var(--text));
   font: inherit; font-weight: var(--calendar-title-weight, var(--font-semibold)); cursor: var(--cursor-interactive); touch-action: manipulation;

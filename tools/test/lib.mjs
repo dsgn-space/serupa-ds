@@ -153,8 +153,11 @@ export async function openUrl(page, url) {
     try { await page.goto(url); return ''; }
     catch (err) {
       const interrupted = /interrupted by another navigation|NS_BINDING_ABORTED/.test(String(err && err.message));
-      if (err.name !== 'TimeoutError' && !interrupted) throw err;
-      if (attempt === 2) return interrupted ? `the page kept navigating away as it opened, twice (${url})` : `the page did not open in 30 s, twice (${url})`;
+      // Firefox under a heavy run has also failed one load outright with NS_ERROR_FAILURE (the docs site's
+      // /components/button at 320px, Cross-browser on 29 Nov 2026): tried once more like a timeout.
+      const failed = /NS_ERROR_FAILURE/.test(String(err && err.message));
+      if (err.name !== 'TimeoutError' && !interrupted && !failed) throw err;
+      if (attempt === 2) return interrupted ? `the page kept navigating away as it opened, twice (${url})` : failed ? `the browser failed to load the page, twice (${url})` : `the page did not open in 30 s, twice (${url})`;
       if (interrupted) await page.waitForLoadState('load').catch(() => {});
     }
   }
