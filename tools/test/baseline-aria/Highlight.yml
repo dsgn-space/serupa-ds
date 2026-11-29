@@ -17,7 +17,8 @@
   - text: on every order this week.
 
 # InOptions
-- textbox "Filter cities": sa
+- searchbox "Filter cities": sa
+- button "Clear search"
 - listbox "Cities":
   - option "São Paulo":
     - mark: Sã
@@ -38,7 +39,8 @@
 - text: ", Poland"
 
 # SearchResults
-- textbox "Search cities": sa
+- searchbox "Search cities": sa
+- button "Clear search"
 - list:
   - listitem:
     - mark: Sã

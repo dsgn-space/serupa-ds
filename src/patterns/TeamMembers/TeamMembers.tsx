@@ -246,7 +246,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
               {failed ? <Alert tone="danger">Couldn’t send the invites. Try again.</Alert> : null}
               <p className="m-0 text-text-muted">Fields marked * are required.</p>
               <Field label="Email addresses" id="invite-emails" hint="Separate them with commas or new lines." error={problem ?? undefined} required>
-                <Textarea rows={3} value={text} onChange={(e) => { setText(e.target.value); if (problem) setProblem(null); }} autoComplete="off" />
+                <Textarea rows={3} value={text} onChange={(e) => { setText(e.target.value); if (problem) setProblem(null); }} autoComplete="off" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
               </Field>
               <Field label="Role" id="invite-role" hint={ROLES.find((x) => x.value === role)!.hint.replace(/^./, (c) => c.toUpperCase()) + '.'}>
                 <Select value={role} options={options} onChange={(e) => setRole(e.target.value as TeamRole)} />

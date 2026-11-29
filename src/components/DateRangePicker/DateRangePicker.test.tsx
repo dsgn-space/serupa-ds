@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { THEMES, contrast, disabledLook } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
+import { SerupaProvider } from '../../internal/provider';
 import { DateRangePicker, type DateRange } from './DateRangePicker';
 
 // DateRangePicker loads the months the first time its popup opens (ADR-0027): the first open shows them a moment after
@@ -45,6 +46,14 @@ function Ctl(props: { changes: string[]; setRef: { set?: (r: DateRange) => void 
 }
 
 describe('DateRangePicker', () => {
+  test('its dates, written in a locale prop of their own, are read in that language, as DatePicker\'s are (F13); the page\'s own locale adds no lang', async () => {
+    const r = await render(<SerupaProvider locale="en-US">
+      <DateRangePicker locale="id-ID" defaultValue={{ start: new Date(2026, 0, 5), end: new Date(2026, 0, 9) }} />
+      <DateRangePicker locale="en-US" defaultValue={{ start: new Date(2026, 0, 5), end: new Date(2026, 0, 9) }} />
+    </SerupaProvider>);
+    const fields = r.container.querySelectorAll('input[type="text"]');
+    expect([...fields].map((f) => f.getAttribute('lang'))).toEqual(['id-ID', 'id-ID', null, null]);
+  });
   test('the calendar doesn\'t float on once its field has scrolled out of view: it hides, and comes back joined to the field when it scrolls back', async () => {
     await page.viewport(800, 600);
     await render(<div><div style={{ height: '200px' }} /><DateRangePicker data-testid="sc" locale="en-US" defaultValue={{ start: new Date(2026, 10, 5), end: null }} /><div style={{ height: '3000px' }} /></div>);

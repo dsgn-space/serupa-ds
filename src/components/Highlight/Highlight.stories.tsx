@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Highlight } from './Highlight';
-import { Input } from '../Input/Input';
+import { SearchInput } from '../SearchInput/SearchInput';
 
 const meta = {
   title: 'Components/Content/Highlight',
@@ -24,7 +24,7 @@ export const SearchResults: Story = {
     const [q, setQ] = React.useState('sa');
     return (
       <div style={{ maxWidth: 320, display: 'grid', gap: 12 }}>
-        <Input aria-label="Search cities" value={q} onChange={(e) => setQ(e.target.value)} />
+        <SearchInput aria-label="Search cities" value={q} onChange={(e) => setQ(e.target.value)} />
         <ul style={{ margin: 0, paddingInlineStart: 20, display: 'grid', gap: 4 }}>
           {CITIES.map((c) => <li key={c}><Highlight query={q}>{c}</Highlight></li>)}
         </ul>
@@ -39,7 +39,7 @@ export const InOptions: Story = {
     const [q, setQ] = React.useState('sa');
     return (
       <div style={{ maxWidth: 200, display: 'grid', gap: 12 }}>
-        <Input aria-label="Filter cities" value={q} onChange={(e) => setQ(e.target.value)} />
+        <SearchInput aria-label="Filter cities" value={q} onChange={(e) => setQ(e.target.value)} />
         <ul role="listbox" aria-label="Cities" style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 4 }}>
           {CITIES.map((c) => (
             <li key={c} role="option" aria-selected={false} style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
