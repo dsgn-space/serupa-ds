@@ -108,9 +108,9 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
   }, [stopped]);
 
   return (
-    <div className="min-h-screen bg-surface-sunken text-text">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#shop">Go to the shop</Link>
       </header>
@@ -137,7 +137,7 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
                     </Switch>
                   ))}
                 </div>
-                <p className="m-0 text-sm text-text-muted">Receipts, delivery updates and security alerts always come, as they’re about your orders and your account.</p>
+                <p className="m-0 text-sm text-fg-muted">Receipts, delivery updates and security alerts always come, as they’re about your orders and your account.</p>
                 {failed ? <Alert tone="danger">Couldn’t save your choices. Try again; they’re still set as you left them.</Alert> : null}
                 <div className="flex flex-wrap gap-x-2 gap-y-3">
                   <Button type="submit" loading={busy}>Save choices</Button>

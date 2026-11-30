@@ -159,7 +159,7 @@ export function MethodDetails({ method, a, set, error, card }: {
   error: (k: keyof PaymentAnswers) => React.ReactNode; card: React.ReactNode;
 }) {
   if (!method) return null;
-  const note = (text: React.ReactNode) => <p className="m-0 text-sm text-text-muted">{text}</p>;
+  const note = (text: React.ReactNode) => <p className="m-0 text-sm text-fg-muted">{text}</p>;
   switch (method.kind) {
     case 'card': {
       const saved = method.savedCards ?? [];
@@ -249,7 +249,7 @@ export function PayNext({ method, a, total, totalText, instructions, onExpired, 
   if (expiredNow) {
     return (
       <div className="flex flex-col items-start gap-3">
-        <p className="m-0 text-text-danger">The time to pay has run out, so the order is canceled. Nothing was charged.</p>
+        <p className="m-0 text-fg-danger">The time to pay has run out, so the order is canceled. Nothing was charged.</p>
         <Button onClick={onChooseAnother}>Choose another way to pay</Button>
       </div>
     );

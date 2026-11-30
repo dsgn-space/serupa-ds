@@ -183,7 +183,7 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
 
   const h2 = 'm-0 text-lg font-semibold';
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme People</p>
@@ -205,7 +205,7 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
                     </Field>
                     <section aria-labelledby="dates" className="flex flex-col gap-4">
                       <h2 id="dates" className={h2}>Dates</h2>
-                      <p className="m-0 text-sm text-text-muted">Choose your first day away, then your last. Weekends and holidays are struck through and aren’t counted.</p>
+                      <p className="m-0 text-sm text-fg-muted">Choose your first day away, then your last. Weekends and holidays are struck through and aren’t counted.</p>
                       <RangeCalendar ref={calendar} aria-labelledby="dates" aria-describedby={shownProblem ? 'leave-problem' : undefined} months={2}
                         month={month} onMonthChange={setMonth} min={today} isDateDisabled={closed} value={range}
                         onValueChange={(_, { iso }) => { setFailed(false); setRange(iso); }} />
@@ -253,11 +253,11 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
                                 <span className="font-medium">{dayWords(locale, r.start, r.end)}</span>
                                 <Badge tone={STATUS[r.status].tone}>{STATUS[r.status].label}</Badge>
                               </span>
-                              <span className="text-sm text-text-muted">{KINDS.find((k) => k.value === r.kind)!.label}, {count(r.days)}</span>
+                              <span className="text-sm text-fg-muted">{KINDS.find((k) => k.value === r.kind)!.label}, {count(r.days)}</span>
                             </li>
                           ))}
                         </ul>
-                      ) : <p className="m-0 text-text-muted">No requests yet.</p>}
+                      ) : <p className="m-0 text-fg-muted">No requests yet.</p>}
                     </section>
                   </div>
                 </div>

@@ -10,7 +10,7 @@
 .srp-image {
   --srp-image-ratio: auto;
   position: relative; display: inline-block; box-sizing: border-box; max-width: var(--sizing-full);
-  aspect-ratio: var(--srp-image-ratio); overflow: hidden; vertical-align: middle; background: var(--image-bg, var(--surface-sunken));
+  aspect-ratio: var(--srp-image-ratio); overflow: hidden; vertical-align: middle; background: var(--image-bg, var(--bg-sunken));
 }
 .srp-image--ratio-square { --srp-image-ratio: var(--aspect-square); }
 .srp-image--ratio-4-3 { --srp-image-ratio: 4 / 3; }
@@ -37,7 +37,7 @@
    three frames wide slides on translate (the compositor) from its last third on the frame to its first. Right to left, it
    sweeps from the right. It's ::before, so the remove button stays above it. */
 .srp-image--loading::before {
-  --srp-image-glint: color-mix(in srgb, var(--image-shine, var(--surface)) var(--opacity-60), transparent);
+  --srp-image-glint: color-mix(in srgb, var(--image-shine, var(--bg)) var(--opacity-60), transparent);
   --srp-image-sweep: calc(var(--sizing-full) * 2 / 3);
   content: "";
   position: absolute;
@@ -54,7 +54,7 @@
    frame is kept; with no size of its own the frame is at least --image-min-size wide, so the fallback shows (GJ1). */
 .srp-image--error { min-width: var(--image-min-size, var(--spacing-12)); }
 .srp-image--error .srp-image__img { visibility: hidden; }
-.srp-image__fallback { position: absolute; inset: var(--spacing-0); display: flex; align-items: center; justify-content: center; color: var(--image-fallback-color, var(--text-muted)); }
+.srp-image__fallback { position: absolute; inset: var(--spacing-0); display: flex; align-items: center; justify-content: center; color: var(--image-fallback-color, var(--fg-muted)); }
 .srp-image__fallback .srp-icon { font-size: var(--image-fallback-icon, var(--spacing-6)); }
 .srp-image__view { display: block; width: var(--sizing-full); margin: var(--spacing-0); padding: var(--spacing-0); border: var(--spacing-0); border-radius: inherit; background: transparent; cursor: zoom-in; }
 .srp-image__view:focus { outline: none; }
@@ -66,7 +66,7 @@
    wider or taller than the picture. */
 .srp-image--loaded:not(.srp-image--contain) .srp-image__img {
   border-radius: inherit;
-  outline: var(--outline-width-1) solid var(--image-edge, var(--border-picture)); outline-offset: calc(var(--spacing-0) - var(--outline-width-1));
+  outline: var(--outline-width-1) solid var(--image-edge, var(--picture-edge)); outline-offset: calc(var(--spacing-0) - var(--outline-width-1));
 }
 /* dim: in a dark color scheme, a layer of --image-dim at 20% over a loaded picture darkens it a shade (light-dark(), so it
    follows the frame's color-scheme: a *-dark theme, a data-mode or the screen's). The remove button stays above it. */
@@ -82,7 +82,7 @@
 .srp-image__stage {
   position: relative; display: block; overflow: hidden; aspect-ratio: var(--srp-image-ratio);
   width: min(var(--sizing-full), var(--srp-image-w), calc(var(--srp-image-full-max) * (var(--srp-image-ratio))));
-  border-radius: var(--image-radius, var(--radius-surface)); background: var(--image-bg, var(--surface-sunken));
+  border-radius: var(--image-radius, var(--radius-surface)); background: var(--image-bg, var(--bg-sunken));
 }
 .srp-image__stage.srp-image--loaded { background: transparent; }
 .srp-image__full { position: relative; display: block; width: var(--sizing-full); height: var(--sizing-full); object-fit: contain; }

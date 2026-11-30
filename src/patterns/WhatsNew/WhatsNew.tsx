@@ -96,7 +96,7 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
   }, [shown]);
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme Boards</p>
@@ -111,7 +111,7 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-6">
             <SegmentedControl aria-label="Show" value={kind} onValueChange={(v) => { setKind(v); setShown(months); }}
               options={[{ value: 'all', label: 'All' }, { value: 'new', label: 'New' }, { value: 'improved', label: 'Improved' }, { value: 'fixed', label: 'Fixed' }]} />
-            <p role="status" id="changes-count" className="m-0 text-sm text-text-muted">{count === 1 ? 'Showing 1 change' : `Showing ${formatNumber(count, locale)} changes`}</p>
+            <p role="status" id="changes-count" className="m-0 text-sm text-fg-muted">{count === 1 ? 'Showing 1 change' : `Showing ${formatNumber(count, locale)} changes`}</p>
           </div>
           <div className="flex flex-col gap-8 pt-6">
             {visible.map((g) => (
@@ -122,7 +122,7 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge tone={KINDS[c.kind].tone}>{KINDS[c.kind].label}</Badge>
                       {c.date > lastSeen ? <Badge tone="primary" variant="outline">Since your last visit</Badge> : null}
-                      <time dateTime={c.date} className="text-sm text-text-muted">{dayName(c.date)}</time>
+                      <time dateTime={c.date} className="text-sm text-fg-muted">{dayName(c.date)}</time>
                     </div>
                     <h3 id={`change-${c.id}-title`} tabIndex={-1} className="m-0 text-base font-semibold outline-none">{c.title}</h3>
                     <p className="m-0">{c.body}</p>
@@ -131,7 +131,7 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
                 ))}
               </section>
             ))}
-            {!visible.length ? <p className="m-0 text-text-muted">No changes of this kind yet.</p> : null}
+            {!visible.length ? <p className="m-0 text-fg-muted">No changes of this kind yet.</p> : null}
             {groups.length > shown ? <div><Button variant="secondary" onClick={more}>Show older months</Button></div> : null}
           </div>
           </>)}

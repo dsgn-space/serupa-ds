@@ -78,7 +78,7 @@ export function PriceEstimate({ currency = 'USD', plans = demoPlans, extras = de
   const query = new URLSearchParams({ plan: planId, seats: String(e.seats), billing: yearly ? 'yearly' : 'monthly', ...(chosen.length ? { extras: extras.filter((x) => chosen.includes(x.id)).map((x) => x.id).join(',') } : {}) });
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme Boards</p>
@@ -138,7 +138,7 @@ export function PriceEstimate({ currency = 'USD', plans = demoPlans, extras = de
                   <Button href={`${trialHref}?${query.toString()}`}>Start a 14-day trial</Button>
                   <Link href="#sales">Talk to sales</Link>
                 </div>
-                <p className="m-0 text-sm text-text-muted">The trial is free and needs no card. You choose the plan when it ends.</p>
+                <p className="m-0 text-sm text-fg-muted">The trial is free and needs no card. You choose the plan when it ends.</p>
               </Card>
             </section>
           </div>

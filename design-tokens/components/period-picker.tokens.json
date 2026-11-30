@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.field}",
+        "$value": "{color.bg-control}",
         "$description": "The button's background.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The chosen period on the button, and the popup's text (4.5:1 on both backgrounds).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "placeholder": {
         "$type": "color",
-        "$value": "{color.field-placeholder}",
+        "$value": "{color.fg-muted}",
         "$description": "The placeholder on the button.",
         "$extensions": {
           "com.serupa": {
@@ -34,8 +34,8 @@
       },
       "placeholder-readonly": {
         "$type": "color",
-        "$value": "{color.text-secondary}",
-        "$description": "Gray text in a read-only field (the placeholder, an affix, a count): `text-secondary`, since `field-placeholder` is 4.4:1 on the read-only fill.",
+        "$value": "{color.fg-secondary}",
+        "$description": "Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--period-picker-placeholder-readonly"
@@ -44,7 +44,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.field-border}",
+        "$value": "{color.border-control}",
         "$description": "The button's outline (3:1 on the page).",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "border-hover": {
         "$type": "color",
-        "$value": "{color.field-border-hover}",
+        "$value": "{color.border-control-hover}",
         "$description": "The button's outline on hover.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "invalid": {
         "$type": "color",
-        "$value": "{color.field-border-invalid}",
+        "$value": "{color.border-danger}",
         "$description": "The outline and focus ring when invalid.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "bg-disabled": {
         "$type": "color",
-        "$value": "{color.field-readonly}",
+        "$value": "{color.bg-control-disabled}",
         "$description": "The button's background when read-only or disabled.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "icon": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The calendar icon on the button.",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "panel-bg": {
         "$type": "color",
-        "$value": "{color.surface-raised}",
+        "$value": "{color.bg-raised}",
         "$description": "The popup's background.",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "period-bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-secondary}",
+        "$value": "{color.bg-neutral}",
         "$description": "A period under the pointer, as in Calendar: a step lighter than the panel in dark, before pressed.",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "period-bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-secondary-hover}",
+        "$value": "{color.bg-neutral-hover}",
         "$description": "A period while pressed.",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "current": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.fg-brand}",
         "$description": "This month, quarter or year (4.5:1 on panel-bg).",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "bg-selected": {
         "$type": "color",
-        "$value": "{color.surface-brand}",
+        "$value": "{color.bg-brand}",
         "$description": "The chosen period's fill.",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "text-selected": {
         "$type": "color",
-        "$value": "{color.text-on-brand}",
+        "$value": "{color.fg-on-brand}",
         "$description": "The chosen period's text (4.5:1 on selected-bg).",
         "$extensions": {
           "com.serupa": {
@@ -174,7 +174,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border-disabled}",
+        "$value": "{color.border-control}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {
@@ -184,7 +184,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.text-disabled}",
+        "$value": "{color.fg-muted}",
         "$description": "Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast).",
         "$extensions": {
           "com.serupa": {

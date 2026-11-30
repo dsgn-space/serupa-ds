@@ -4,7 +4,7 @@
     "color": {
       "neutral-subtle-bg": {
         "$type": "color",
-        "$value": "{color.surface-secondary}",
+        "$value": "{color.bg-neutral}",
         "$description": "Neutral subtle: fill",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "neutral-subtle-text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "Neutral subtle: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "neutral-solid-bg": {
         "$type": "color",
-        "$value": "{color.surface-inverse}",
+        "$value": "{color.bg-inverse}",
         "$description": "Neutral solid: fill",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "neutral-solid-text": {
         "$type": "color",
-        "$value": "{color.text-inverse}",
+        "$value": "{color.fg-inverse}",
         "$description": "Neutral solid: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "neutral-outline-text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "Neutral outline: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "primary-subtle-bg": {
         "$type": "color",
-        "$value": "{color.surface-brand-subtle}",
+        "$value": "{color.bg-brand-subtle}",
         "$description": "Primary subtle: fill",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "primary-subtle-text": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.fg-brand}",
         "$description": "Primary subtle: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "primary-solid-bg": {
         "$type": "color",
-        "$value": "{color.surface-brand}",
+        "$value": "{color.bg-brand}",
         "$description": "Primary solid: fill",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "primary-solid-text": {
         "$type": "color",
-        "$value": "{color.text-on-brand}",
+        "$value": "{color.fg-on-brand}",
         "$description": "Primary solid: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "primary-solid-hover": {
         "$type": "color",
-        "$value": "{color.surface-brand-hover}",
+        "$value": "{color.bg-brand-hover}",
         "$description": "Primary solid: the color a clickable badge moves toward on hover and press",
         "$extensions": {
           "com.serupa": {
@@ -114,7 +114,7 @@
       },
       "primary-outline-text": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.fg-brand}",
         "$description": "Primary outline: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "primary-outline-border": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.border-brand}",
         "$description": "Primary outline: border",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "success-subtle-bg": {
         "$type": "color",
-        "$value": "{color.surface-success-subtle}",
+        "$value": "{color.bg-success-subtle}",
         "$description": "Success subtle: fill",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "success-subtle-text": {
         "$type": "color",
-        "$value": "{color.text-success}",
+        "$value": "{color.fg-success}",
         "$description": "Success subtle: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "success-solid-bg": {
         "$type": "color",
-        "$value": "{color.surface-success}",
+        "$value": "{color.bg-success}",
         "$description": "Success solid: fill",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "success-solid-text": {
         "$type": "color",
-        "$value": "{color.text-on-success}",
+        "$value": "{color.fg-on-status}",
         "$description": "Success solid: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -174,7 +174,7 @@
       },
       "success-outline-text": {
         "$type": "color",
-        "$value": "{color.text-success}",
+        "$value": "{color.fg-success}",
         "$description": "Success outline: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -184,7 +184,7 @@
       },
       "success-outline-border": {
         "$type": "color",
-        "$value": "{color.surface-success}",
+        "$value": "{color.border-success}",
         "$description": "Success outline: border",
         "$extensions": {
           "com.serupa": {
@@ -194,7 +194,7 @@
       },
       "success-solid-hover": {
         "$type": "color",
-        "$value": "{color.surface-success-hover}",
+        "$value": "{color.bg-success-hover}",
         "$description": "Success solid: the color a clickable badge moves toward on hover and press",
         "$extensions": {
           "com.serupa": {
@@ -204,7 +204,7 @@
       },
       "warning-subtle-bg": {
         "$type": "color",
-        "$value": "{color.surface-warning-subtle}",
+        "$value": "{color.bg-warning-subtle}",
         "$description": "Warning subtle: fill",
         "$extensions": {
           "com.serupa": {
@@ -214,7 +214,7 @@
       },
       "warning-subtle-text": {
         "$type": "color",
-        "$value": "{color.text-warning}",
+        "$value": "{color.fg-warning}",
         "$description": "Warning subtle: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -224,7 +224,7 @@
       },
       "warning-solid-bg": {
         "$type": "color",
-        "$value": "{color.surface-warning}",
+        "$value": "{color.bg-warning}",
         "$description": "Warning solid: fill",
         "$extensions": {
           "com.serupa": {
@@ -234,7 +234,7 @@
       },
       "warning-solid-text": {
         "$type": "color",
-        "$value": "{color.text-on-warning}",
+        "$value": "{color.fg-on-status}",
         "$description": "Warning solid: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -244,7 +244,7 @@
       },
       "warning-outline-text": {
         "$type": "color",
-        "$value": "{color.text-warning}",
+        "$value": "{color.fg-warning}",
         "$description": "Warning outline: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -254,7 +254,7 @@
       },
       "warning-outline-border": {
         "$type": "color",
-        "$value": "{color.surface-warning}",
+        "$value": "{color.border-warning}",
         "$description": "Warning outline: border",
         "$extensions": {
           "com.serupa": {
@@ -264,7 +264,7 @@
       },
       "warning-solid-hover": {
         "$type": "color",
-        "$value": "{color.surface-warning-hover}",
+        "$value": "{color.bg-warning-hover}",
         "$description": "Warning solid: the color a clickable badge moves toward on hover and press",
         "$extensions": {
           "com.serupa": {
@@ -274,7 +274,7 @@
       },
       "danger-subtle-bg": {
         "$type": "color",
-        "$value": "{color.surface-danger-subtle}",
+        "$value": "{color.bg-danger-subtle}",
         "$description": "Danger subtle: fill",
         "$extensions": {
           "com.serupa": {
@@ -284,7 +284,7 @@
       },
       "danger-subtle-text": {
         "$type": "color",
-        "$value": "{color.text-danger}",
+        "$value": "{color.fg-danger}",
         "$description": "Danger subtle: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -294,7 +294,7 @@
       },
       "danger-solid-bg": {
         "$type": "color",
-        "$value": "{color.surface-danger}",
+        "$value": "{color.bg-danger}",
         "$description": "Danger solid: fill",
         "$extensions": {
           "com.serupa": {
@@ -304,7 +304,7 @@
       },
       "danger-solid-text": {
         "$type": "color",
-        "$value": "{color.text-on-danger}",
+        "$value": "{color.fg-on-status}",
         "$description": "Danger solid: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -314,7 +314,7 @@
       },
       "danger-outline-text": {
         "$type": "color",
-        "$value": "{color.text-danger}",
+        "$value": "{color.fg-danger}",
         "$description": "Danger outline: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -324,7 +324,7 @@
       },
       "danger-outline-border": {
         "$type": "color",
-        "$value": "{color.surface-danger}",
+        "$value": "{color.border-danger}",
         "$description": "Danger outline: border",
         "$extensions": {
           "com.serupa": {
@@ -334,7 +334,7 @@
       },
       "danger-solid-hover": {
         "$type": "color",
-        "$value": "{color.surface-danger-hover}",
+        "$value": "{color.bg-danger-hover}",
         "$description": "Danger solid: the color a clickable badge moves toward on hover and press",
         "$extensions": {
           "com.serupa": {
@@ -344,7 +344,7 @@
       },
       "info-subtle-bg": {
         "$type": "color",
-        "$value": "{color.surface-info-subtle}",
+        "$value": "{color.bg-info-subtle}",
         "$description": "Info subtle: fill",
         "$extensions": {
           "com.serupa": {
@@ -354,7 +354,7 @@
       },
       "info-subtle-text": {
         "$type": "color",
-        "$value": "{color.text-info}",
+        "$value": "{color.fg-info}",
         "$description": "Info subtle: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -364,7 +364,7 @@
       },
       "info-solid-bg": {
         "$type": "color",
-        "$value": "{color.surface-info}",
+        "$value": "{color.bg-info}",
         "$description": "Info solid: fill",
         "$extensions": {
           "com.serupa": {
@@ -374,7 +374,7 @@
       },
       "info-solid-text": {
         "$type": "color",
-        "$value": "{color.text-on-info}",
+        "$value": "{color.fg-on-status}",
         "$description": "Info solid: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -384,7 +384,7 @@
       },
       "info-outline-text": {
         "$type": "color",
-        "$value": "{color.text-info}",
+        "$value": "{color.fg-info}",
         "$description": "Info outline: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -394,7 +394,7 @@
       },
       "info-outline-border": {
         "$type": "color",
-        "$value": "{color.surface-info}",
+        "$value": "{color.border-info}",
         "$description": "Info outline: border",
         "$extensions": {
           "com.serupa": {
@@ -404,7 +404,7 @@
       },
       "info-solid-hover": {
         "$type": "color",
-        "$value": "{color.surface-info-hover}",
+        "$value": "{color.bg-info-hover}",
         "$description": "Info solid: the color a clickable badge moves toward on hover and press",
         "$extensions": {
           "com.serupa": {
@@ -414,7 +414,7 @@
       },
       "indicator-ring-color": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "The indicator's ring color. Unset, it takes the fill behind the dot (--surface-behind, which the page and every surface set), else surface.",
         "$extensions": {
           "com.serupa": {
@@ -424,7 +424,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border-disabled}",
+        "$value": "{color.border-control}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {
@@ -434,7 +434,7 @@
       },
       "fill-disabled": {
         "$type": "color",
-        "$value": "{color.surface-disabled}",
+        "$value": "{color.bg-disabled}",
         "$description": "Disabled: the fill, whatever its color when enabled.",
         "$extensions": {
           "com.serupa": {
@@ -444,7 +444,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.text-disabled}",
+        "$value": "{color.fg-muted}",
         "$description": "Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast).",
         "$extensions": {
           "com.serupa": {

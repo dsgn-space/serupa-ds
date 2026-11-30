@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "The bar's background.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "bg-scrolled": {
         "$type": "color",
-        "$value": "{color.surface-raised}",
+        "$value": "{color.bg-raised}",
         "$description": "A sticky bar's background once the page has scrolled under it, faded in with its shadow. In the dark themes it's the lighter raised surface, since a shadow barely shows on a near-black page; in the light ones it's the same white. Set it with --navbar-bg when you change that.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "brand-text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The brand (logo and name) at the start of the bar.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "link-text": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "A link (4.5:1 on bg and link-bg-hover).",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "link-text-hover": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "A link on hover.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "link-text-active": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The current page's link.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "link-bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-hover}",
+        "$value": "{color.bg-hover}",
         "$description": "A link's background on hover: zinc-100 in light, like the current page's; only the current page draws the bar.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "menu-link-bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-raised-hover}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "A link in a menu panel on hover: the raised hover step, since the panel floats.",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "link-bg-active": {
         "$type": "color",
-        "$value": "{color.surface-secondary}",
+        "$value": "{color.bg-neutral}",
         "$description": "The current page's link background.",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "link-bg-active-hover": {
         "$type": "color",
-        "$value": "{color.surface-secondary-hover}",
+        "$value": "{color.bg-neutral-hover}",
         "$description": "The current page's link background under the pointer: one step past its rest.",
         "$extensions": {
           "com.serupa": {
@@ -114,7 +114,7 @@
       },
       "link-indicator": {
         "$type": "color",
-        "$value": "{color.surface-highlight-indicator}",
+        "$value": "{color.fg}",
         "$description": "The 2px bar under the current page's link (at the start of a menu link), which hover never draws. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item.",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "link-bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-pressed}",
+        "$value": "{color.bg-pressed}",
         "$description": "A link's fill while it's held down.",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "menu-bg": {
         "$type": "color",
-        "$value": "{color.surface-raised}",
+        "$value": "{color.bg-raised}",
         "$description": "A dropdown panel's background (NavbarMenu).",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "menu-title-text": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "A group's title in a dropdown panel (4.5:1 on menu-bg).",
         "$extensions": {
           "com.serupa": {
@@ -174,7 +174,7 @@
       },
       "menu-link-text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "A dropdown link's text (4.5:1 on menu-bg).",
         "$extensions": {
           "com.serupa": {
@@ -184,7 +184,7 @@
       },
       "menu-desc-text": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "A dropdown link's description (4.5:1 on menu-bg).",
         "$extensions": {
           "com.serupa": {

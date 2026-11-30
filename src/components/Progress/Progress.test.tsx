@@ -89,7 +89,7 @@ describe('Progress', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const ring = getComputedStyle(el('rt').querySelector('svg > circle')!).stroke;
-      expect([th, ring]).toEqual([th, color('var(--track)')]);
+      expect([th, ring]).toEqual([th, color('var(--bg-track)')]);
       expect([th, ring]).toEqual([th, getComputedStyle(el('rb').querySelector('[role=progressbar]')!).backgroundColor]);
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
@@ -114,7 +114,7 @@ describe('Progress', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const t = el('tk').querySelector('[role=progressbar]')!;
-      expect([th, css(t).backgroundColor, /rgba?\([^)]*\)/.exec(css(t).boxShadow)?.[0]]).toEqual([th, color('var(--track)'), color('var(--track)')]);
+      expect([th, css(t).backgroundColor, /rgba?\([^)]*\)/.exec(css(t).boxShadow)?.[0]]).toEqual([th, color('var(--bg-track)'), color('var(--bg-track)')]);
     }
   });
 
@@ -131,10 +131,10 @@ describe('Progress', () => {
       document.documentElement.setAttribute('data-theme', th);
       for (const tone of tones) {
         const track = el('tone-' + tone).querySelector<HTMLElement>('[role=progressbar]')!, fill = seen(track.querySelector('div')!);
-        const r = contrast(fill, 'var(--surface)'); n++; if (r < 3) low.push(`${th} ${tone} fill on the page ${r.toFixed(2)}`);
+        const r = contrast(fill, 'var(--bg)'); n++; if (r < 3) low.push(`${th} ${tone} fill on the page ${r.toFixed(2)}`);
       }
       for (const sel of ['#p1 .srp-progress__label', '#p1 .srp-progress__value', '#c1 .srp-progress__value']) {
-        const r = contrast(css(document.querySelector(sel)).color, 'var(--surface)'); n++;
+        const r = contrast(css(document.querySelector(sel)).color, 'var(--bg)'); n++;
         if (r < 4.5) low.push(`${th} ${sel} ${r.toFixed(2)}`);
       }
     }
@@ -159,7 +159,7 @@ describe('Progress', () => {
       document.documentElement.setAttribute('data-theme', th);
       for (const tone of tones) {
         const [, edge, arc] = [...el('ring-' + tone).querySelectorAll('circle')].map((c) => css(c).stroke);
-        const r = contrast(/^rgba\(.*, 0\)$/.test(edge!) ? arc! : edge!, 'var(--surface)');
+        const r = contrast(/^rgba\(.*, 0\)$/.test(edge!) ? arc! : edge!, 'var(--bg)');
         if (r < 3) low.push(`${th} ${tone} ${r.toFixed(2)}`);
       }
     }

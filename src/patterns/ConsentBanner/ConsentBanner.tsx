@@ -73,10 +73,10 @@ export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps
   };
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       {banner === 'gone' ? null : (
-        <section aria-labelledby="consent-title" className="border-b border-border bg-surface px-4 py-4">
+        <section aria-labelledby="consent-title" className="border-b border-border bg-bg px-4 py-4">
           <div className="mx-auto flex max-w-3xl flex-col gap-3">
             {banner === 'ask' ? (
               <>
@@ -98,14 +98,14 @@ export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps
           </div>
         </section>
       )}
-      <header className="border-b border-border bg-surface px-4 py-3">
+      <header className="border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="md" className="py-8 outline-none" id="main" tabIndex={-1}>
         <Stack gap={6}>
           <div className="flex flex-col gap-2">
             <Heading level={1}>Garden tools that last</Heading>
-            <p className="m-0 text-text-muted">Spades, forks and shears made to be mended, not thrown away. <Link href="#shop">Shop the range</Link> or <Link href="#repairs">book a repair</Link>.</p>
+            <p className="m-0 text-fg-muted">Spades, forks and shears made to be mended, not thrown away. <Link href="#shop">Shop the range</Link> or <Link href="#repairs">book a repair</Link>.</p>
           </div>
           <Card as="section" aria-labelledby={`${SETTINGS}-title`} id={SETTINGS} className="flex flex-col gap-4">
             <Heading level={2} size="lg" id={`${SETTINGS}-title`}>Cookie settings</Heading>
@@ -122,7 +122,7 @@ export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps
           </Card>
         </Stack>
       </Container>
-      <footer className="border-t border-border bg-surface px-4 py-4 text-sm">
+      <footer className="border-t border-border bg-bg px-4 py-4 text-sm">
         <div className="mx-auto flex max-w-3xl flex-wrap gap-x-6 gap-y-2">
           <span>© 2026 Acme</span>
           <Link href={`#${SETTINGS}`}>Cookie settings</Link>

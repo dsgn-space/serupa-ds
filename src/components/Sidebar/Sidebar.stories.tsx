@@ -22,14 +22,14 @@ const items = [
 ];
 
 // The signed-in person follows Storybook's Content menu (.storybook/content.ts): a long name in the worst case.
-const Me = ({ nameShown = true }: { nameShown?: boolean }) => { const name = useName('Ada Lovelace'); return nameShown ? <div className="flex items-center gap-2 text-sm text-text"><Avatar name={name} size="sm" /><span>{name}</span></div> : <div className="flex justify-center"><Avatar name={name} size="sm" /></div>; };
+const Me = ({ nameShown = true }: { nameShown?: boolean }) => { const name = useName('Ada Lovelace'); return nameShown ? <div className="flex items-center gap-2 text-sm text-fg"><Avatar name={name} size="sm" /><span>{name}</span></div> : <div className="flex justify-center"><Avatar name={name} size="sm" /></div>; };
 const meta = {
   title: 'Components/Navigation/Sidebar',
   component: Sidebar,
   subcomponents: { SidebarSection, SidebarItem },
   parameters: { layout: 'fullscreen' },
   args: {
-    header: <strong className="block px-3 py-1 text-base text-text">Acme</strong>,
+    header: <strong className="block px-3 py-1 text-base text-fg">Acme</strong>,
     footer: <Me />,
     children: items,
   },
@@ -42,7 +42,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 export const Collapsed: Story = {
-  args: { collapsed: true, header: <strong className="block text-center text-base text-text">A</strong>, footer: <Me nameShown={false} /> },
+  args: { collapsed: true, header: <strong className="block text-center text-base text-fg">A</strong>, footer: <Me nameShown={false} /> },
 };
 
 export const Toggle: Story = {

@@ -5,17 +5,17 @@
    column of its control and a Done button at the end.
    --------------------------------------------------------------- */
 @layer srp.components {
-.srp-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--filter-bar-gap, var(--spacing-2)); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--filter-bar-text, var(--text)); }
+.srp-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--filter-bar-gap, var(--spacing-2)); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--filter-bar-text, var(--fg)); }
 .srp-filter-bar__chips { display: contents; margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }
 .srp-filter-bar__chip, .srp-filter-bar__add { display: inline-flex; align-items: center; min-inline-size: var(--spacing-0); max-inline-size: var(--sizing-full); }
 .srp-filter-bar__chip {
   gap: var(--spacing-0\.5); padding-inline-end: var(--spacing-0\.5); border: var(--border-width-1) solid var(--filter-bar-chip-border, var(--border-strong));
-  border-radius: var(--filter-bar-chip-radius, var(--radius-control)); background: var(--filter-bar-chip-bg, var(--surface)); --surface-behind: var(--filter-bar-chip-bg, var(--surface));
+  border-radius: var(--filter-bar-chip-radius, var(--radius-control)); background: var(--filter-bar-chip-bg, var(--bg)); --surface-behind: var(--filter-bar-chip-bg, var(--bg));
   transition: background-color var(--motion-hover) var(--ease-move);
 }
 /* The chip answers as a button does: a gray fill under the pointer, a pressed one while held and while its editor is open. */
-@media (hover: hover) { .srp-filter-bar__chip:has(.srp-filter-bar__edit:hover) { background: var(--filter-bar-chip-bg-hover, var(--surface-hover)); } }
-.srp-filter-bar__chip:has(.srp-filter-bar__edit:active, .srp-filter-bar__edit[aria-expanded="true"]) { background: var(--filter-bar-chip-open, var(--surface-pressed)); }
+@media (hover: hover) { .srp-filter-bar__chip:has(.srp-filter-bar__edit:hover) { background: var(--filter-bar-chip-bg-hover, var(--bg-hover)); } }
+.srp-filter-bar__chip:has(.srp-filter-bar__edit:active, .srp-filter-bar__edit[aria-expanded="true"]) { background: var(--filter-bar-chip-open, var(--bg-pressed)); }
 @media (prefers-reduced-motion: reduce) { .srp-filter-bar__chip { transition: none; } }
 .srp-filter-bar__chip:where([data-empty]) { border-style: dashed; }
 .srp-filter-bar__edit {
@@ -24,7 +24,7 @@
   text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: var(--cursor-interactive); touch-action: manipulation;
 }
 .srp-filter-bar__edit:focus-visible { outline: var(--focus-ring-width) solid var(--filter-bar-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
-.srp-filter-bar__count { margin-inline-start: auto; color: var(--filter-bar-muted, var(--text-muted)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.srp-filter-bar__count { margin-inline-start: auto; color: var(--filter-bar-muted, var(--fg-muted)); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .srp-filter-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); }
 .srp-filter-bar__editor { display: flex; flex-direction: column; gap: var(--spacing-3); min-inline-size: var(--filter-bar-editor-width, var(--spacing-56)); }
 .srp-filter-bar__options {

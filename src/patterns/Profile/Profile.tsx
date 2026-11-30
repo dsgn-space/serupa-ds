@@ -141,7 +141,7 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
   };
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -159,7 +159,7 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
                   <form onSubmit={save} noValidate aria-labelledby="edit" className="flex flex-col gap-4 md:col-span-2">
                     <h2 id="edit" className="m-0 text-lg font-semibold">Edit {saved.name ? `${saved.name}’s` : 'your'} profile</h2>
                     <ErrorSummary key={tries} errors={errors} headingLevel={3} />
-                    <p className="m-0 text-text-muted">Fields marked * are required.</p>
+                    <p className="m-0 text-fg-muted">Fields marked * are required.</p>
                     <div className="flex flex-wrap items-center gap-4">
                       <Avatar size="xl" name={draft.name || saved.name} src={photo || undefined} alt={photo ? `Photo of ${draft.name || saved.name}` : undefined} />
                       {draft.photo && !files.length ? <Button variant="outline" size="sm" onClick={() => edit({ photo: '' })}>Remove photo</Button> : null}
@@ -200,7 +200,7 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
                       <Avatar size="lg" name={draft.name || saved.name} src={photo || undefined} alt="" />
                       <p className="m-0 text-base font-semibold">{draft.name.trim() || 'Your name'}</p>
                       {draft.bio ? <p className="m-0 wrap-break-word">{draft.bio}</p> : null}
-                      {draft.location.trim() ? <p className="m-0 text-sm text-text-muted">{draft.location.trim()}</p> : null}
+                      {draft.location.trim() ? <p className="m-0 text-sm text-fg-muted">{draft.location.trim()}</p> : null}
                       {draft.website.trim() && !profileProblems(draft, bioLimit).website ? <p className="m-0 text-sm wrap-break-word">{draft.website.trim().replace(/^https?:\/\//, '')}</p> : null}
                     </section>
                   </Card>

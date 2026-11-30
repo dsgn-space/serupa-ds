@@ -4,7 +4,7 @@
     "color": {
       "text": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "A tab's label (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "text-hover": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "A tab's label on hover.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "text-selected": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The selected tab's label (line).",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "indicator": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.fg-brand}",
         "$description": "The line under the selected tab (3:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "pill-bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-secondary}",
+        "$value": "{color.bg-neutral}",
         "$description": "A pill tab's background on hover.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "pill-bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-secondary-hover}",
+        "$value": "{color.bg-neutral-hover}",
         "$description": "A pill tab's background while it's pressed, before it's selected, one step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "pill-bg-selected": {
         "$type": "color",
-        "$value": "{color.surface-brand}",
+        "$value": "{color.bg-brand}",
         "$description": "The selected pill tab's background.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "pill-text-selected": {
         "$type": "color",
-        "$value": "{color.text-on-brand}",
+        "$value": "{color.fg-on-brand}",
         "$description": "The selected pill tab's label.",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "focus-gap-color": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "The gap between the focus ring and the selected pill's fill.",
         "$extensions": {
           "com.serupa": {
@@ -114,7 +114,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.text-disabled}",
+        "$value": "{color.fg-muted}",
         "$description": "Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast).",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "close-bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-secondary}",
+        "$value": "{color.bg-neutral}",
         "$description": "A closable tab's × under the pointer.",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "close-bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-secondary-hover}",
+        "$value": "{color.bg-neutral-hover}",
         "$description": "A closable tab's × while it's pressed, one step past hover.",
         "$extensions": {
           "com.serupa": {

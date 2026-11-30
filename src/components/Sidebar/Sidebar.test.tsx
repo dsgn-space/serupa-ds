@@ -502,7 +502,7 @@ describe('Sidebar', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const dot = css(el('iinbox').querySelector(DOT)).backgroundColor;
-      for (const [name, on] of [['sidebar', css(el('sb')).backgroundColor], ['surface-highlight', color('var(--sidebar-item-bg-active, var(--surface-highlight))')]]) {
+      for (const [name, on] of [['sidebar', css(el('sb')).backgroundColor], ['bg-raised-hover', color('var(--sidebar-item-bg-active, var(--bg-raised-hover))')]]) {
         const r = contrast(dot, on!); n++; if (r < 3) low.push(`${th} on ${name}: ${r.toFixed(2)}`);
       }
     }
@@ -529,8 +529,8 @@ describe('Sidebar', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const c = (v: string) => color(`var(--${v})`);
-      if (c('surface') === c('surface-hover')) same.push(`${th}: surface and surface-hover are both ${c('surface')}`);
-      if (c('surface-raised') === c('surface-raised-hover')) same.push(`${th}: surface-raised and surface-raised-hover are both ${c('surface-raised')}`);
+      if (c('bg') === c('bg-hover')) same.push(`${th}: bg and bg-hover are both ${c('bg')}`);
+      if (c('bg-raised') === c('bg-raised-hover')) same.push(`${th}: surface-raised and surface-raised-hover are both ${c('bg-raised')}`);
     }
     document.documentElement.removeAttribute('data-theme');
     expect(same).toEqual([]);
@@ -539,7 +539,7 @@ describe('Sidebar', () => {
   test('pressed: an item held down fills with pressed, one step past hover', async () => {
     await render(<App />);
     const i = el('iinbox');
-    await press(i, () => expect.poll(() => css(i).backgroundColor).toBe(color('var(--surface-pressed)')));
+    await press(i, () => expect.poll(() => css(i).backgroundColor).toBe(color('var(--bg-pressed)')));
     await away();
   });
 

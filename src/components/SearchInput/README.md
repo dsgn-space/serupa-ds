@@ -43,13 +43,13 @@ Drawn from the `Invalid` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `field-border`, the search icon in `text-muted` |
-| Hover | `field-border-hover`; the × that clears it takes a `surface-raised-hover` fill under the pointer |
+| Rest | `field` background, 1px `border-control`, the search icon in `fg-muted` |
+| Hover | `border-control-hover`; the × that clears it takes a `bg-raised-hover` fill under the pointer |
 | Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
 | Loading | A small Loader in the search icon's place, announced as `loadingLabel` |
 | Invalid | `danger` border, and a `danger` focus ring |
-| Read-only | `field-readonly` background, no hover change; still focusable and selectable |
-| Disabled | `field-readonly` background, `border-disabled` edge and `text-disabled` at full opacity, `not-allowed` cursor |
+| Read-only | `bg-control-disabled` background, no hover change; still focusable and selectable |
+| Disabled | `bg-control-disabled` background, `border-control` edge and `fg-muted` at full opacity, `not-allowed` cursor |
 
 ## Behavior
 
@@ -100,11 +100,11 @@ Each is an optional override: set it on the page, a container or one field. The 
 <!-- token-table:start (made from search-input.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--search-input-icon-color` | `text-muted` | The search icon (3:1 on the field). |
-| `--search-input-clear` | `text-muted` | The clear button's icon. |
-| `--search-input-clear-hover` | `text` | The clear button's icon on hover. |
-| `--search-input-clear-bg-hover` | `surface-raised-hover` | The clear button's background on hover. |
-| `--search-input-clear-bg-pressed` | `surface-raised-pressed` | The clear button's background while it's held down, one step past hover. |
+| `--search-input-icon-color` | `fg-muted` | The search icon (3:1 on the field). |
+| `--search-input-clear` | `fg-muted` | The clear button's icon. |
+| `--search-input-clear-hover` | `fg` | The clear button's icon on hover. |
+| `--search-input-clear-bg-hover` | `bg-raised-hover` | The clear button's background on hover. |
+| `--search-input-clear-bg-pressed` | `bg-raised-pressed` | The clear button's background while it's held down, one step past hover. |
 | `--search-input-focus-ring` | `focus-ring` | The clear button's keyboard focus ring. |
 | `--search-input-clear-radius` | `radius-inner` | The clear button's corners (4px). |
 | `--search-input-clear-padding` | `spacing-1` | Space around the clear button's icon (4px). |

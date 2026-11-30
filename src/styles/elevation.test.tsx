@@ -1,35 +1,35 @@
 import { afterEach, describe, expect, test } from 'vitest';
 import { contrast, THEMES } from '../../tools/test/vitest/helpers';
 
-// The elevation levels (docs/foundations.md, "Elevation and layers") in every theme: recessed (surface-muted) sits a
-// step below the page and raised and floating a step above or level with it, so a card on a muted page reads as
+// The elevation levels (docs/foundations.md, "Elevation and layers") in every theme: recessed (bg-sunken) sits a
+// step below a card (bg) and raised and floating a step above or level with it, so a card on a sunken page reads as
 // raised in dark as it does in light. Lightness is read as contrast against black: the lighter, the higher.
 const light = (v: string) => contrast(v, '#000');
 const root = document.documentElement;
 afterEach(() => root.removeAttribute('data-theme'));
 
 describe('Elevation', () => {
-  test('recessed is darker than the page and raised, floating and fields are not, in every theme', () => {
+  test('recessed is darker than a card and raised, floating and fields are not, in every theme', () => {
     const wrong: string[] = [];
     for (const th of THEMES) {
       root.setAttribute('data-theme', th);
-      const page = light('var(--surface)');
-      if (!(light('var(--surface-sunken)') < page)) wrong.push(`${th}: surface-sunken is not below surface`);
-      for (const up of ['surface-raised', 'field']) if (light(`var(--${up})`) < page) wrong.push(`${th}: ${up} is below surface`);
+      const page = light('var(--bg)');
+      if (!(light('var(--bg-sunken)') < page)) wrong.push(`${th}: bg-sunken is not below bg`);
+      for (const up of ['bg-raised', 'bg-control']) if (light(`var(--${up})`) < page) wrong.push(`${th}: ${up} is below bg`);
       // In dark a raised card is told from a filled one by its surface alone, so the two must differ.
-      if (light('var(--surface-raised)') === light('var(--surface-sunken)')) wrong.push(`${th}: raised and recessed are one colour`);
+      if (light('var(--bg-raised)') === light('var(--bg-sunken)')) wrong.push(`${th}: raised and recessed are one colour`);
     }
     expect(wrong).toEqual([]);
   });
 
-  test('a row under the pointer shows on the page (surface-hover) and on raised and floating surfaces (surface-hover-raised), with text and the grey text of a shaded row (text-muted-shaded) at 4.5:1, in every theme', () => {
+  test('a row under the pointer shows on a card (bg-hover) and on raised and floating surfaces (bg-raised-hover), with text and the grey text of a shaded row (fg-secondary) at 4.5:1, in every theme', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       root.setAttribute('data-theme', th);
-      for (const [fill, under] of [['surface-hover', 'surface'], ['surface-raised-hover', 'surface-raised']]) {
+      for (const [fill, under] of [['bg-hover', 'bg'], ['bg-raised-hover', 'bg-raised']]) {
         if (contrast(`var(--${fill})`, `var(--${under})`) < 1.04) low.push(`${th} ${fill} on ${under}`);
-        // Grey text in a shaded row reads text-muted-shaded: text-muted on zinc-100 is 4.4:1 in light.
-        for (const t of ['text', 'text-secondary']) {
+        // Grey text in a shaded row reads fg-secondary: fg-muted on zinc-100 is 4.4:1 in light.
+        for (const t of ['fg', 'fg-secondary']) {
           const r = contrast(`var(--${t})`, `var(--${fill})`);
           if (r < 4.5) low.push(`${th} ${t} on ${fill} ${r.toFixed(2)}`);
         }
@@ -38,15 +38,13 @@ describe('Elevation', () => {
     expect(low).toEqual([]);
   });
 
-  test('a field on a raised or floating surface (field-raised) is never below it and steps up from it in dark, with text and its placeholder at 4.5:1, in every theme', () => {
+  test('a field (bg-control) is never below the card, panel or popover it sits on, with its text, muted text and a text action at 4.5:1 and an invalid border at 3:1, in every theme', () => {
     const wrong: string[] = [];
     for (const th of THEMES) {
       root.setAttribute('data-theme', th);
-      for (const under of ['surface-raised']) {
-        if (light('var(--field-raised)') < light(`var(--${under})`)) wrong.push(`${th}: field-raised is below ${under}`);
-        if (th.endsWith('-dark') && contrast('var(--field-raised)', `var(--${under})`) < 1.1) wrong.push(`${th}: field-raised matches ${under}`);
-      }
-      for (const t of ['text', 'field-raised-placeholder']) if (contrast(`var(--${t})`, 'var(--field-raised)') < 4.5) wrong.push(`${th}: ${t} on field-raised`);
+      for (const under of ['bg', 'bg-raised']) if (light('var(--bg-control)') < light(`var(--${under})`)) wrong.push(`${th}: bg-control is below ${under}`);
+      for (const t of ['fg', 'fg-muted', 'fg-brand']) if (contrast(`var(--${t})`, 'var(--bg-control)') < 4.5) wrong.push(`${th}: ${t} on bg-control`);
+      if (contrast('var(--border-danger)', 'var(--bg-control)') < 3) wrong.push(`${th}: border-danger on bg-control`);
     }
     expect(wrong).toEqual([]);
   });

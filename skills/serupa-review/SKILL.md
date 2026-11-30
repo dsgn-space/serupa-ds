@@ -28,7 +28,7 @@ This skill reviews a change to an app built with Serupa. It checks what lint and
 
 ### Should fix: it works, but against the system
 
-- **Raw values instead of tokens**: a hex, `rgb()` or `hsl()` color, a pixel size, a duration or a shadow in a style prop, CSS or an arbitrary class (`p-[12px]`). Give the token or utility class that replaces it (`p-4`, `bg-surface`, `var(--spacing-4)`).
+- **Raw values instead of tokens**: a hex, `rgb()` or `hsl()` color, a pixel size, a duration or a shadow in a style prop, CSS or an arbitrary class (`p-[12px]`). Give the token or utility class that replaces it (`p-4`, `bg-bg`, `var(--spacing-4)`).
 - **A palette color where an alias fits**: `blue-600` instead of `primary`, or a status fill used for text instead of its `*-text` alias. It won't follow the theme.
 - **Restyling the internals**: overriding a `srp-*` class instead of the component's own tokens (`--button-*`, `--input-*`).
 - **A wrapper or a second kit**: a `ui/Button.tsx` that only sets defaults on Button, another component, icon, animation or CSS-in-JS library beside Serupa.

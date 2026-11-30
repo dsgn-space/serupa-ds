@@ -114,7 +114,7 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
   };
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -172,7 +172,7 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
                     </TableRow>
                   ))}</TableBody>
                 </Table>
-              ) : <p className="m-0 text-text-muted">Nobody yet. Friends you invite show here, with where they’ve got to.</p>}
+              ) : <p className="m-0 text-fg-muted">Nobody yet. Friends you invite show here, with where they’ve got to.</p>}
             </section>
           </div>
         </Stack>

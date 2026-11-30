@@ -53,7 +53,7 @@ describe('Highlight', () => {
   });
 
   test('a match is semibold, not only tinted; its text keeps 4.5:1 on the tint in every theme; Mark and MarkText would apply in forced colors', async () => {
-    await render(<p style={{ background: 'var(--surface)' }}><Highlight id="c" query="match">a match here</Highlight></p>);
+    await render(<p style={{ background: 'var(--bg)' }}><Highlight id="c" query="match">a match here</Highlight></p>);
     const m = el('c').querySelector('mark')!;
     const low: string[] = [];
     for (const th of THEMES) {

@@ -127,7 +127,7 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
   React.useEffect(() => { if (asked) listHeading.current?.focus(); }, [asked]);
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme Projects</p>
@@ -142,7 +142,7 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading your exports" /></Card> : (<>
           <form onSubmit={request} noValidate aria-label="What to download" className="flex flex-col gap-4 pt-6">
             <ErrorSummary key={tries} errors={errors} />
-            <p className="m-0 text-text-muted">Fields marked * are required.</p>
+            <p className="m-0 text-fg-muted">Fields marked * are required.</p>
             <Field label="What should it include?" group error={problem || undefined} required>
               <CheckboxGroup id="export-parts" variant="card" value={chosen} onValueChange={(v: string[]) => { setChosen(v); setProblem(''); setFailed(false); }}>
                 <Checkbox selectAll>Everything</Checkbox>
@@ -174,7 +174,7 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
                     <Card padding="sm" className="flex-row flex-wrap items-start justify-between gap-3">
                       <div className="flex min-w-0 flex-col gap-1">
                         <p className="m-0 font-semibold">Asked for on {day(x.asked)}</p>
-                        <p className="m-0 text-sm text-text-muted">{x.parts.map(labelOf).join(', ')}. {x.format.toUpperCase()}, about {size(x.bytes)}.</p>
+                        <p className="m-0 text-sm text-fg-muted">{x.parts.map(labelOf).join(', ')}. {x.format.toUpperCase()}, about {size(x.bytes)}.</p>
                         {x.state === 'ready' && x.expires ? <p className="m-0 text-sm">The link works until {day(x.expires)}.</p> : null}
                         {x.state === 'expired' ? <p className="m-0 text-sm">Its link has run out. Ask again to get a new one.</p> : null}
                       </div>
@@ -188,7 +188,7 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
                   </li>
                 ))}
               </ul>
-            ) : <p className="m-0 text-text-muted">You haven’t asked for your data yet.</p>}
+            ) : <p className="m-0 text-fg-muted">You haven’t asked for your data yet.</p>}
           </section>
           </>)}
         </Stack>

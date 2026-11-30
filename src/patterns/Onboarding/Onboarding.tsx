@@ -139,9 +139,9 @@ export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, 
   const setHidden = (hidden: boolean) => { moved.current = true; update({ ...state, hidden }); };
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-surface px-4 py-3">
+      <header className="border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="md" className="py-8 outline-none" id="main">
@@ -181,9 +181,9 @@ export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, 
                       <Card as="li" key={s.id} padding="md" className="flex min-w-0 flex-col gap-3 wrap-anywhere" aria-labelledby={`step-${s.id}`}>
                         <div className="flex flex-col gap-1">
                           <Heading level={3} size="base" id={`step-${s.id}`}>
-                            <span className="text-text-muted">{formatNumber(i + 1, locale)}. </span>{s.title}
+                            <span className="text-fg-muted">{formatNumber(i + 1, locale)}. </span>{s.title}
                           </Heading>
-                          <p className="m-0 text-sm text-text-muted">{s.description}</p>
+                          <p className="m-0 text-sm text-fg-muted">{s.description}</p>
                         </div>
                         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                           <Button href={s.action.href} variant={done ? 'secondary' : 'primary'} size="sm">{s.action.label}</Button>

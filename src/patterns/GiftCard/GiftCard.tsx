@@ -122,7 +122,7 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
   React.useEffect(() => { if (added) answer.current?.focus(); }, [added]);
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -150,7 +150,7 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
             <div className="grid gap-6 pt-6 md:grid-cols-2">
               <form onSubmit={add} noValidate aria-label="Gift card" className="flex flex-col gap-4">
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-text-muted">Fields marked * are required.</p>
+                <p className="m-0 text-fg-muted">Fields marked * are required.</p>
                 <Field label="Amount" hint={`From ${money(min)} to ${money(max)}.`} group error={problems.amount} required>
                   <RadioGroup id="gift-amount" name="gift-amount" orientation="horizontal" value={d.amount} onValueChange={(v: string) => edit({ amount: v })}>
                     {amounts.map((a) => <Radio key={a} value={String(a)}>{money(a)}</Radio>)}
@@ -194,8 +194,8 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
                   <div className="flex flex-col gap-1 p-4">
                     <p className="m-0 text-2xl font-semibold">{amount ? money(amount) : 'Choose an amount'}</p>
                     <p className="m-0">For {d.to.trim() || 'them'}, from {d.from.trim() || 'you'}</p>
-                    {d.message.trim() ? <p className="m-0 text-text-muted wrap-break-word">{d.message.trim()}</p> : null}
-                    <p className="m-0 text-sm text-text-muted">{d.send ? `Sent on ${day(d.send)}` : 'Choose a day to send it'}</p>
+                    {d.message.trim() ? <p className="m-0 text-fg-muted wrap-break-word">{d.message.trim()}</p> : null}
+                    <p className="m-0 text-sm text-fg-muted">{d.send ? `Sent on ${day(d.send)}` : 'Choose a day to send it'}</p>
                   </div>
                 </Card>
               </section>

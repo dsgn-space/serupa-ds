@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, color, css, press, flexAlign } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, press, flexAlign } from '../../../tools/test/vitest/helpers';
 import { Badge } from '../Badge/Badge';
 import { Button } from '../Button/Button';
 import { Checkbox } from '../Checkbox/Checkbox';
@@ -114,7 +114,7 @@ describe('Card', () => {
     const e = css(el('el')), f = css(el('fi'));
     expect(e.boxShadow).toMatch(/4px 6px -1px/);
     expect([e.backgroundColor, e.borderTopColor, e.borderTopWidth]).toEqual(['rgb(255, 255, 255)', color('var(--zinc-200)'), '1px']);
-    expect([f.backgroundColor, f.borderTopColor]).toEqual([color('var(--surface-sunken)'), 'rgba(0, 0, 0, 0)']);
+    expect([f.backgroundColor, f.borderTopColor]).toEqual([color('var(--bg-sunken)'), 'rgba(0, 0, 0, 0)']);
     expect(f.boxShadow === 'none' || /0px 0px 0px 0px/.test(f.boxShadow)).toBe(true);
   });
 
@@ -135,7 +135,7 @@ describe('Card', () => {
       const e = css(el('el'));
       const [bg, edge] = ['var(--zinc-800)', 'var(--zinc-800)'];
       expect([th, e.backgroundColor, e.borderTopColor]).toEqual([th, color(bg), color(edge)]);
-      expect(e.backgroundColor).not.toBe(color('var(--surface)'));
+      expect(e.backgroundColor).not.toBe(color('var(--bg)'));
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
   });
@@ -146,7 +146,7 @@ describe('Card', () => {
       document.documentElement.setAttribute('data-theme', th);
       const f = css(el('fi')), dark = th.endsWith('-dark');
       expect([th, f.borderTopColor]).toEqual([th, dark ? color('var(--border)') : 'rgba(0, 0, 0, 0)']);
-      if (dark) expect(f.borderTopColor).not.toBe(color('var(--background)'));
+      if (dark) expect(f.borderTopColor).not.toBe(color('var(--bg-sunken)'));
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
   });
@@ -163,15 +163,15 @@ describe('Card', () => {
     document.documentElement.setAttribute('data-theme', 'blue-light');
   });
 
-  test('a form field on an elevated card stands out from the card in every dark theme (field-raised), and on an outline card keeps the page\'s field', async () => {
+  test('a form field reads bg-control on an elevated and an outline card, and its edge (border-control) is 3:1 on the elevated card in every dark theme', async () => {
     await render(<Col><Card id="fel" variant="elevated"><input id="fe" /></Card><Card id="fdf"><input id="fd" /></Card></Col>);
-    // An <input> reads the shared field fill through --field, as every field does.
-    for (const id of ['fe', 'fd']) el(id).style.background = 'var(--field)';
+    // An <input> reads the shared field fill through --bg-control, as every field does.
+    for (const id of ['fe', 'fd']) el(id).style.background = 'var(--bg-control)';
     for (const th of THEMES.filter((t) => t.endsWith('-dark'))) {
       document.documentElement.setAttribute('data-theme', th);
-      expect([th, css(el('fe')).backgroundColor]).toEqual([th, color('var(--field-raised)')]);
-      expect(css(el('fe')).backgroundColor).not.toBe(css(el('fel')).backgroundColor);
-      expect([th, css(el('fd')).backgroundColor]).toEqual([th, color('var(--field)')]);
+      expect([th, css(el('fe')).backgroundColor]).toEqual([th, color('var(--bg-control)')]);
+      expect(contrast(color('var(--border-control)'), css(el('fel')).backgroundColor), th).toBeGreaterThanOrEqual(3);
+      expect([th, css(el('fd')).backgroundColor]).toEqual([th, color('var(--bg-control)')]);
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
   });
@@ -376,7 +376,7 @@ describe('Card', () => {
     await render(<Card id="pc" href="#pc"><CardHeader title="Atlas" description="Due Friday" /><CardFooter><Button id="pb">Save</Button></CardFooter></Card>);
     const desc = () => [...el('pc').querySelectorAll<HTMLElement>('*')].find((n) => !n.children.length && n.textContent === 'Due Friday')!;
     const look = () => [/gradient/.test(css(el('pc')).backgroundImage), css(el('pc')).borderTopColor, css(desc()).color, css(el('pc')).scale.replace('none', '1')];
-    expect(await press(el('pc'), look, { x: 8, y: 8 })).toEqual([true, color('var(--border-strong)'), color('var(--text-secondary)'), '1']);
+    expect(await press(el('pc'), look, { x: 8, y: 8 })).toEqual([true, color('var(--border-strong)'), color('var(--fg-secondary)'), '1']);
     expect((await press(el('pb'), look))[0]).toBe(false);
     history.replaceState(null, '', location.pathname + location.search);   // the press followed #pc; the next pass starts clean
   });

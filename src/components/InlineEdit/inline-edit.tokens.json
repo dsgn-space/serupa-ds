@@ -4,7 +4,7 @@
     "color": {
       "text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The text in the button.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "placeholder": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The placeholder when the text is empty.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The text of a disabled InlineEdit.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "icon": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The pencil.",
         "$extensions": {
           "com.serupa": {
@@ -44,8 +44,8 @@
       },
       "text-muted-shaded": {
         "$type": "color",
-        "$value": "{color.text-secondary}",
-        "$description": "The placeholder and pencil icon on the hovered button, where `text-muted` would fall under 4.5:1 on the shaded fill.",
+        "$value": "{color.fg-secondary}",
+        "$description": "The placeholder and pencil icon on the hovered button, where `fg-muted` would fall under 4.5:1 on the shaded fill.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--inline-edit-text-muted-shaded"
@@ -54,7 +54,7 @@
       },
       "bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-hover}",
+        "$value": "{color.bg-hover}",
         "$description": "The button's background on hover.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-pressed}",
+        "$value": "{color.bg-pressed}",
         "$description": "The button's background while pressed, one step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "error": {
         "$type": "color",
-        "$value": "{color.text-danger}",
+        "$value": "{color.fg-danger}",
         "$description": "The validation message.",
         "$extensions": {
           "com.serupa": {

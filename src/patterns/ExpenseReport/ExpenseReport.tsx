@@ -171,7 +171,7 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme expenses</p>
@@ -197,7 +197,7 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
                   <form onSubmit={add} noValidate aria-labelledby="add-expense" className="flex flex-col gap-4">
                     <h2 id="add-expense" className="m-0 text-lg font-semibold">Add an expense</h2>
                     <ErrorSummary key={tries} errors={errors} headingLevel={3} />
-                    <p className="m-0 text-text-muted">Fields marked * are required.</p>
+                    <p className="m-0 text-fg-muted">Fields marked * are required.</p>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Date" error={problems.date} required>
                         <DateField id="expense-date" value={d.date} max={today} onValueChange={(v) => edit({ date: v })} />
@@ -235,9 +235,9 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
                         {list.map((x) => (
                           <TableRow key={x.id}>
                             <TableCell className="whitespace-nowrap"><FormattedDate value={x.date} /></TableCell>
-                            <TableCell className="wrap-break-word">{x.what}<span className="block text-sm text-text-muted">{label(x.category)}</span></TableCell>
+                            <TableCell className="wrap-break-word">{x.what}<span className="block text-sm text-fg-muted">{label(x.category)}</span></TableCell>
                             <TableCell className="text-end tabular-nums">{money(x.amount)}</TableCell>
-                            <TableCell>{x.receipt ? <span className="wrap-anywhere">{x.receipt}</span> : x.amount > receiptOver ? <Badge tone="warning">Receipt needed</Badge> : <span className="text-text-muted">Not needed</span>}</TableCell>
+                            <TableCell>{x.receipt ? <span className="wrap-anywhere">{x.receipt}</span> : x.amount > receiptOver ? <Badge tone="warning">Receipt needed</Badge> : <span className="text-fg-muted">Not needed</span>}</TableCell>
                             <TableCell data-print="hide"><Button id={`expense-remove-${x.id}`} size="sm" variant="ghost" onClick={() => remove(x)} aria-label={`Remove: ${x.what}`}>Remove</Button></TableCell>
                           </TableRow>
                         ))}
@@ -250,7 +250,7 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
                         </TableRow>
                       </TableFoot>
                     </Table>
-                  ) : <p className="m-0 text-text-muted">None yet. Each one you add shows here, with the total.</p>}
+                  ) : <p className="m-0 text-fg-muted">None yet. Each one you add shows here, with the total.</p>}
                 </section>
 
                 <div data-print="hide" className="flex flex-col items-start gap-3">

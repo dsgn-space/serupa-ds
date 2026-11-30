@@ -257,7 +257,7 @@ Made with \`serupa-create\`: React, Vite and TypeScript, with the Serupa design 
 - \`npm run dev\` starts it at http://localhost:5173
 - \`npm run build\` builds it into \`dist/\`, with Serupa's CSS trimmed to the classes the app uses
 - \`npm run typecheck\` checks the types
-- \`npm run check\` checks the types, then lints: jsx-a11y on every component (an \`<Image>\` needs \`alt\`) and Serupa's tokens in your CSS (\`var(--text-muted)\`, not \`#6b7280\`). Run it before you call a change done.
+- \`npm run check\` checks the types, then lints: jsx-a11y on every component (an \`<Image>\` needs \`alt\`) and Serupa's tokens in your CSS (\`var(--fg-muted)\`, not \`#6b7280\`). Run it before you call a change done.
 
 To update Serupa, change the tag of \`serupa-ds\` in \`package.json\`, run \`npm install\`, and read its CHANGELOG.md entries in between.
 `,

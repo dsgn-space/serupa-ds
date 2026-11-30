@@ -4,7 +4,7 @@
     "color": {
       "title-color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The month and year.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "menu-border": {
         "$type": "color",
-        "$value": "{color.field-border}",
+        "$value": "{color.border-control}",
         "$description": "The Month and Year menus' border (`monthYearPicker`).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "menu-bg": {
         "$type": "color",
-        "$value": "{color.field}",
+        "$value": "{color.bg-control}",
         "$description": "The Month and Year menus' fill (`monthYearPicker`).",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "weekday-color": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The weekday names (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "week-color": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The week numbers, with weekNumbers (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "day-color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "Days of the shown month.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "outside-color": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "Days of the months before and after.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "outside-color-hover": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "A day of the months before and after, under the pointer: full text, so it keeps 4.5:1 on the hover fill.",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "day-bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-secondary}",
+        "$value": "{color.bg-neutral}",
         "$description": "A day or preset under the pointer, as Pagination's pages.",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "day-bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-secondary-hover}",
+        "$value": "{color.bg-neutral-hover}",
         "$description": "A day while it's pressed, one step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -114,7 +114,7 @@
       },
       "today-color": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.fg-brand}",
         "$description": "Today's number (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "today-color-hover": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "Today's number under the pointer: full text, as primary drops under 4.5:1 on the hover fill in dark.",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "bg-selected": {
         "$type": "color",
-        "$value": "{color.surface-brand}",
+        "$value": "{color.bg-brand}",
         "$description": "The selected day.",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "color-selected": {
         "$type": "color",
-        "$value": "{color.text-on-brand}",
+        "$value": "{color.fg-on-brand}",
         "$description": "Its number.",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "range-bg": {
         "$type": "color",
-        "$value": "{color.surface-brand-subtle}",
+        "$value": "{color.bg-selected}",
         "$description": "Days between the start and end of a range (DateRangePicker).",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "range-color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "Their numbers (4.5:1 on range-bg).",
         "$extensions": {
           "com.serupa": {
@@ -184,7 +184,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.text-disabled}",
+        "$value": "{color.fg-muted}",
         "$description": "Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast).",
         "$extensions": {
           "com.serupa": {

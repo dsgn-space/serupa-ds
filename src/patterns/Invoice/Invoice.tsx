@@ -147,7 +147,7 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
 
   const h2 = 'm-0 text-lg font-semibold';
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -165,7 +165,7 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
                     {money(sums.total)} {inv.paid ? 'paid' : 'to pay'}
                     <Badge tone={BADGE[where.state].tone}>{BADGE[where.state].label}</Badge>
                   </h2>
-                  <p className="m-0 text-text-muted">{sentence}</p>
+                  <p className="m-0 text-fg-muted">{sentence}</p>
                   <div data-print="hide" className="flex flex-wrap items-center gap-3">
                     {onPay && !inv.paid ? <Button loading={busy} onClick={pay}>Pay {money(sums.total)}</Button> : null}
                     <Link href={inv.pdf} download>Download PDF<VisuallyHidden> of invoice {inv.number}</VisuallyHidden></Link>
@@ -175,15 +175,15 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
 
                 <div className="grid gap-6 md:grid-cols-3">
                   <section aria-labelledby="from">
-                    <h2 id="from" className="m-0 text-sm font-semibold text-text-muted">From</h2>
+                    <h2 id="from" className="m-0 text-sm font-semibold text-fg-muted">From</h2>
                     <address className="not-italic">{inv.from.map((l) => <div key={l}>{l}</div>)}</address>
                   </section>
                   <section aria-labelledby="to">
-                    <h2 id="to" className="m-0 text-sm font-semibold text-text-muted">To</h2>
+                    <h2 id="to" className="m-0 text-sm font-semibold text-fg-muted">To</h2>
                     <address className="not-italic">{inv.to.map((l) => <div key={l}>{l}</div>)}</address>
                   </section>
                   <section aria-labelledby="dates">
-                    <h2 id="dates" className="m-0 text-sm font-semibold text-text-muted">Dates</h2>
+                    <h2 id="dates" className="m-0 text-sm font-semibold text-fg-muted">Dates</h2>
                     <DescriptionList>
                       <DescriptionItem term="Issued"><time dateTime={inv.issued}>{date(inv.issued)}</time></DescriptionItem>
                       <DescriptionItem term="Due"><time dateTime={inv.due}>{date(inv.due)}</time></DescriptionItem>
@@ -204,7 +204,7 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
                     </TableRow></TableHead>
                     <TableBody>{inv.lines.map((l) => (
                       <TableRow key={l.id}>
-                        <TableCell>{l.description}<span className="block text-sm text-text-muted sm:hidden">{formatNumber(l.quantity, locale)} × {money(l.price)}</span></TableCell>
+                        <TableCell>{l.description}<span className="block text-sm text-fg-muted sm:hidden">{formatNumber(l.quantity, locale)} × {money(l.price)}</span></TableCell>
                         <TableCell align="end" className="hidden sm:table-cell">{formatNumber(l.quantity, locale)}</TableCell>
                         <TableCell align="end" className="hidden sm:table-cell">{money(l.price)}</TableCell>
                         <TableCell align="end">{money(l.price * l.quantity)}</TableCell>

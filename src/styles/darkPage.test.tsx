@@ -24,11 +24,11 @@ describe('the dark page', () => {
     for (const th of THEMES) {
       root.setAttribute('data-theme', th);
       const page = getComputedStyle(document.body).backgroundColor;
-      if (th.endsWith('-dark')) if (!(light(page) < light('var(--surface)'))) wrong.push(`${th}: the page is not below surface`);
+      if (th.endsWith('-dark')) if (!(light(page) < light('var(--bg)'))) wrong.push(`${th}: the page is not below surface`);
       for (const [name, el] of [['SegmentedControl track', track], ['FileUpload zone', zone]] as const) {
         const bg = getComputedStyle(el).backgroundColor;
         if (th.endsWith('-dark') && light(bg) < light(page)) wrong.push(`${th}: ${name} is below the page`);
-        const r = contrast('var(--text-muted)', bg);
+        const r = contrast('var(--fg-muted)', bg);
         if (r < 4.5) wrong.push(`${th}: text-muted on ${name} ${r.toFixed(2)}`);
       }
     }

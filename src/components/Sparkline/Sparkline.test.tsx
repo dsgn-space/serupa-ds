@@ -65,7 +65,7 @@ describe('Sparkline', () => {
   });
 
   test('its line reads 3:1 on the surface in every theme', async () => {
-    await render(<div id="bg" style={{ background: 'var(--surface)' }}><Sparkline id="c" data={[1, 2]} label="x" /></div>);
+    await render(<div id="bg" style={{ background: 'var(--bg)' }}><Sparkline id="c" data={[1, 2]} label="x" /></div>);
     const line = part(el('c'), 'line')!;
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);

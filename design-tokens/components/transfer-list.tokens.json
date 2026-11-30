@@ -4,7 +4,7 @@
     "color": {
       "side-bg": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "Each list's background.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "muted-text": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "A list's count and its \"None\" (4.5:1 on side-bg).",
         "$extensions": {
           "com.serupa": {

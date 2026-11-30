@@ -129,13 +129,13 @@ describe('Loader', () => {
       <div data-theme="violet-dark"><Loader id="nested" tone="primary" delay={0} /></div>
     </>);
     const art = (id: string) => css(q(`#${id} > span`)).color;
-    expect(art('primary')).toBe(color('var(--text-brand)'));
-    expect(css(q('#primary svg > circle:last-of-type')).stroke).toBe(color('var(--text-brand)'));
-    expect(art('muted')).toBe(color('var(--text-muted)'));
+    expect(art('primary')).toBe(color('var(--fg-brand)'));
+    expect(css(q('#primary svg > circle:last-of-type')).stroke).toBe(color('var(--fg-brand)'));
+    expect(art('muted')).toBe(color('var(--fg-muted)'));
     expect(art('primary')).not.toBe(css(el('ring')).color);
     const probe = document.createElement('div');
     probe.setAttribute('data-theme', 'violet-dark');
-    probe.style.color = 'var(--text-brand)';
+    probe.style.color = 'var(--fg-brand)';
     document.body.appendChild(probe);
     const violet = css(probe).color;
     probe.remove();
@@ -234,7 +234,7 @@ describe('Loader', () => {
     for (const th of ['blue-light', 'blue-dark', 'yellow-light', 'yellow-dark', 'violet-light', 'violet-dark']) {
       const d = document.createElement('div');
       d.setAttribute('data-theme', th);
-      d.style.cssText = 'color:var(--text);background:var(--surface);opacity:var(--loader-label-dim, var(--opacity-65))';
+      d.style.cssText = 'color:var(--fg);background:var(--bg);opacity:var(--loader-label-dim, var(--opacity-65))';
       document.body.appendChild(d);
       const s = getComputedStyle(d), a = parseFloat(s.opacity), fg = rgb(s.color), bg = rgb(s.backgroundColor);
       d.remove();

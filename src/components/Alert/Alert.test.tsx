@@ -75,7 +75,7 @@ describe('Alert', () => {
     await render(<Box><Tones /></Box>);
     const ti = css(tone('info').querySelector(':scope > div > p'));
     expect([ti.fontWeight, ti.marginTop, css(tone('info').querySelector('button')!.parentElement).display]).toEqual(['600', '0px', 'flex']);
-    for (const [t, bg] of [['info', 'surface-info-subtle'], ['success', 'surface-success-subtle'], ['warning', 'surface-warning-subtle'], ['danger', 'surface-danger-subtle'], ['neutral', 'surface-sunken']]) {
+    for (const [t, bg] of [['info', 'bg-info-subtle'], ['success', 'bg-success-subtle'], ['warning', 'bg-warning-subtle'], ['danger', 'bg-danger-subtle'], ['neutral', 'bg-sunken']]) {
       expect([t, css(tone(t!)).backgroundColor]).toEqual([t, color(`var(--${bg})`)]);
     }
   });

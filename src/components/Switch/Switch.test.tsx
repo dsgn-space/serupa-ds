@@ -60,7 +60,7 @@ describe('Switch', () => {
   test('a native checkbox with role="switch" (type and role can\'t be changed; no system look) in a <label class="srp-switch">; md: a 36 by 20px round track in track (the light gray Apple uses), a 16px white thumb with a small shadow and no edge, 2px from the start, centered on the label\'s first line', async () => {
     await setup();
     const s = still(), md = box('md');
-    expect([md.tag, md.root, md.comp, md.app, md.w, md.h, md.bg, md.thumb, md.thumbBg, md.startGap, md.fs]).toEqual(['INPUT:checkbox:switch', 'LABEL', 'switch', 'none', 36, 20, color('var(--track)'), 16, color('var(--white)'), 2, '14px']);
+    expect([md.tag, md.root, md.comp, md.app, md.w, md.h, md.bg, md.thumb, md.thumbBg, md.startGap, md.fs]).toEqual(['INPUT:checkbox:switch', 'LABEL', 'switch', 'none', 36, 20, color('var(--bg-track)'), 16, color('var(--white)'), 2, '14px']);
     expect(css(el('md').closest('label')!.querySelector('input + span')).boxShadow).toMatch(/^rgb\(255, 255, 255\) 0px 0px 0px 0px, rgba\(0, 0, 0, [0-9.]+\) 0px 1px/);   // the press stretch's copy, unmoved at rest, then the shadow
     expect(parseFloat(md.r)).toBeGreaterThanOrEqual(10);
     expect(md.vGap).toBeLessThan(0.5);
@@ -97,7 +97,7 @@ describe('Switch', () => {
     await userEvent.click(document.querySelector('label.extra > span + span > span:first-child')!);
     await away();
     expect([changes.join(), el('md').checked]).toEqual(['true', true]);
-    await expect.poll(() => { const b = box('md'); return [b.bg, b.endGap, b.thumbBg]; }).toEqual([color('var(--surface-brand)'), 2, color('var(--white)')]);
+    await expect.poll(() => { const b = box('md'); return [b.bg, b.endGap, b.thumbBg]; }).toEqual([color('var(--bg-brand)'), 2, color('var(--white)')]);
     document.documentElement.setAttribute('data-theme', 'blue-dark');
     try { expect([box('md').thumbBg, css(document.querySelector('label:has(#md) input + span')).backgroundColor]).toEqual([color('var(--white)'), color('var(--white)')]); } finally { document.documentElement.setAttribute('data-theme', 'blue-light'); }
   });
@@ -113,7 +113,7 @@ describe('Switch', () => {
   test('description: a muted second line in aria-describedby', async () => {
     await setup();
     const i = el('desc'), d = i.closest('label')!.querySelector(':scope > span + span > span:last-child')!;
-    expect([i.getAttribute('aria-describedby'), css(d).color]).toEqual([d.id, color('var(--text-muted)')]);
+    expect([i.getAttribute('aria-describedby'), css(d).color]).toEqual([d.id, color('var(--fg-muted)')]);
   });
 
   test('labelPlacement="start" puts the label before the track; without a label, just the track (20px tall)', async () => {
@@ -135,11 +135,11 @@ describe('Switch', () => {
   test('hover: off, the track takes track-hover; on, primary-hover', async () => {
     await setup();
     await userEvent.hover(el('bad'));
-    await expect.poll(() => box('bad').bg).toBe(color('var(--track-hover)'));
-    expect(box('bad').bg).toBe(color('var(--track-hover)'));
+    await expect.poll(() => box('bad').bg).toBe(color('var(--bg-track-hover)'));
+    expect(box('bad').bg).toBe(color('var(--bg-track-hover)'));
     await away();
     await userEvent.hover(el('lg'));
-    await expect.poll(() => box('lg').bg).toBe(color('var(--surface-brand-hover)'));
+    await expect.poll(() => box('lg').bg).toBe(color('var(--bg-brand-hover)'));
     await away();
   });
 
@@ -156,8 +156,8 @@ describe('Switch', () => {
 
   test('invalid: aria-invalid, and a 2px danger edge on the grey off track, so it still reads as off', async () => {
     await setup();
-    await expect.poll(() => box('inv').bg).toBe(color('var(--track)'));
-    expect(css(el('inv')).boxShadow).toBe(`${color('var(--surface-danger)')} 0px 0px 0px 2px inset`);
+    await expect.poll(() => box('inv').bg).toBe(color('var(--bg-track)'));
+    expect(css(el('inv')).boxShadow).toBe(`${color('var(--bg-danger)')} 0px 0px 0px 2px inset`);
     expect(el('inv').getAttribute('aria-invalid')).toBe('true');
   });
 
@@ -289,7 +289,7 @@ describe('Switch', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const pairs: Array<[string, string, string, number]> = [['label', 'var(--text)', 'var(--surface)', 4.5], ['description', 'var(--text-muted)', 'var(--surface)', 4.5], ['on track, or its edge', edged('var(--surface-brand)'), 'var(--surface)', 3], ['invalid edge', 'var(--surface-danger)', 'var(--surface)', 3], ['focus', 'var(--focus-ring)', 'var(--surface)', 3]];
+      const pairs: Array<[string, string, string, number]> = [['label', 'var(--fg)', 'var(--bg)', 4.5], ['description', 'var(--fg-muted)', 'var(--bg)', 4.5], ['on track, or its edge', edged('var(--bg-brand)'), 'var(--bg)', 3], ['invalid edge', 'var(--bg-danger)', 'var(--bg)', 3], ['focus', 'var(--focus-ring)', 'var(--bg)', 3]];
       for (const [n, fg, bg, need] of pairs) { const r = contrast(fg, bg); if (r < need) low.push(`${th} ${n} ${r.toFixed(2)}`); }
     }
     expect(low).toEqual([]);
@@ -315,9 +315,9 @@ describe('Switch', () => {
     // takes focus from another switch's input (it does from the page, and from its own input); that one is in the work queue.
     const fresh = () => (document.activeElement as HTMLElement | null)?.blur();
     fresh();
-    expect(await press(el('ps').closest('label')!, () => look('ps'))).toEqual([color('var(--track-pressed)'), '1', '16px', '4px', 2, 18]);
+    expect(await press(el('ps').closest('label')!, () => look('ps'))).toEqual([color('var(--bg-track-pressed)'), '1', '16px', '4px', 2, 18]);
     fresh();
-    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('var(--surface-brand-pressed)'), '1', '16px', '-4px', 18, 2]);
+    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('var(--bg-brand-pressed)'), '1', '16px', '-4px', 18, 2]);
     fresh();
     expect(await press(el('pd').closest('label')!, () => look('pd'))).toEqual(rest);
   });

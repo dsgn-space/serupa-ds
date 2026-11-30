@@ -59,7 +59,7 @@ const colors = emailColors(DT);
 let compared = 0;
 for (const th of themes) {
   for (const [name, hex] of Object.entries(colors[th] ?? {})) {
-    const v = mix(at(name, th), at('surface', th));
+    const v = mix(at(name, th), at('bg', th));
     compared++;
     if (v !== hex) off.push(`${th} ${name}: ${hex}, tokens.json ${v}`);
   }
@@ -128,7 +128,7 @@ try {
         return { button: s('.serupa-button', 'backgroundColor'), label: s('.serupa-button', 'color'), text: s('.serupa-text', 'color'), surface: s('.serupa-container', 'backgroundColor'), wide: document.documentElement.scrollWidth > innerWidth };
       });
       const c = colors[`${b}-${mode}`];
-      const exp = { button: c['surface-brand'], label: c['text-on-brand'], text: c.text, surface: c.surface, wide: false };
+      const exp = { button: c['bg-brand'], label: c['fg-on-brand'], text: c.fg, surface: c.bg, wide: false };
       for (const k of Object.keys(exp)) if (got[k] !== exp[k]) seen.push(`${b} ${mode} ${k}: ${got[k]}, want ${exp[k]}`);
     }
   }

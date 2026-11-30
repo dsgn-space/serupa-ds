@@ -4,7 +4,7 @@
     "color": {
       "track": {
         "$type": "color",
-        "$value": "{color.track}",
+        "$value": "{color.bg-track}",
         "$description": "The track while off: Apple's light gray.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "track-hover": {
         "$type": "color",
-        "$value": "{color.track-hover}",
+        "$value": "{color.bg-track-hover}",
         "$description": "The track while off, on hover: track-hover, a step darker than track.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "track-pressed": {
         "$type": "color",
-        "$value": "{color.track-pressed}",
+        "$value": "{color.bg-track-pressed}",
         "$description": "The off track while held down: track-pressed, one step past track-hover.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "track-checked": {
         "$type": "color",
-        "$value": "{color.surface-brand}",
+        "$value": "{color.bg-brand}",
         "$description": "The track while on",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "track-checked-hover": {
         "$type": "color",
-        "$value": "{color.surface-brand-hover}",
+        "$value": "{color.bg-brand-hover}",
         "$description": "The track while on, on hover",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "track-checked-pressed": {
         "$type": "color",
-        "$value": "{color.surface-brand-pressed}",
+        "$value": "{color.bg-brand-pressed}",
         "$description": "The on track while held down, one step past track-checked-hover.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "thumb-ink-dark": {
         "$type": "color",
-        "$value": "{color.text-inverse}",
+        "$value": "{color.fg-inverse}",
         "$description": "In a dark theme, the loading ring and the check on the white thumb: the dark inverse text, 3:1 or more on white in every brand (a dark theme's brand colors are light).",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "icon": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.fg-brand}",
         "$description": "The check on the thumb while on, with icon (3:1 on the thumb)",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "label-color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The label",
         "$extensions": {
           "com.serupa": {
@@ -114,7 +114,7 @@
       },
       "description-color": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The description",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "invalid": {
         "$type": "color",
-        "$value": "{color.surface-danger}",
+        "$value": "{color.bg-danger}",
         "$description": "The track's edge and the focus ring, when invalid",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "pending": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.fg-brand}",
         "$description": "The loading ring on the off thumb (3:1 on it)",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "pending-checked": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.fg-brand}",
         "$description": "The loading ring on the on thumb (3:1 on it)",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border-disabled}",
+        "$value": "{color.border-control}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {
@@ -174,7 +174,7 @@
       },
       "fill-disabled": {
         "$type": "color",
-        "$value": "{color.surface-disabled}",
+        "$value": "{color.bg-disabled}",
         "$description": "Disabled: the fill, whatever its color when enabled.",
         "$extensions": {
           "com.serupa": {
@@ -184,7 +184,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.text-disabled}",
+        "$value": "{color.fg-muted}",
         "$description": "Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast).",
         "$extensions": {
           "com.serupa": {

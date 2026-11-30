@@ -89,8 +89,8 @@ Each is an optional override: set it on the page, a container or one tooltip. Th
 <!-- token-table:start (made from tooltip.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--tooltip-bg` | `surface-inverse` | The background: the inverse surface, so it stands out in light and dark themes. |
-| `--tooltip-text` | `text-inverse` | The text (4.5:1 on the background). |
+| `--tooltip-bg` | `bg-inverse` | The background: the inverse surface, so it stands out in light and dark themes. |
+| `--tooltip-text` | `fg-inverse` | The text (4.5:1 on the background). |
 | `--tooltip-shadow` | `elevation-raised` | The shadow. |
 | `--tooltip-radius` | `radius-control` | The corners (6px). |
 | `--tooltip-padding-x` | `spacing-2` | Padding at the sides (8px). |

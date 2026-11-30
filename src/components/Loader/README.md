@@ -15,7 +15,7 @@ import { Loader } from '@diki-stwn/serupa-ds';
 <Loader tone="inverse" />                    // white, on a dark scrim or a photo
 
 // next to text that already says it: decorative
-<span className="flex items-center gap-2 text-text-muted">
+<span className="flex items-center gap-2 text-fg-muted">
   <Loader size="sm" label="" /> Loading projects…
 </span>
 ```
@@ -84,12 +84,12 @@ Keep it short and specific, and end with an ellipsis when the wait continues: "L
 On a dark scrim, overlay, photo or video, which stay dark in every theme, use `tone="inverse"`: the ring, dots or text turn white.
 
 ```jsx
-<div className="absolute inset-0 grid place-items-center bg-overlay">
+<div className="absolute inset-0 grid place-items-center bg-backdrop">
   <Loader tone="inverse" size="lg" label="Uploading photo" />
 </div>
 ```
 
-Don't use it on `surface-inverse`, which turns light in dark themes; there, leave the tone as `neutral` and it takes `text-inverse` from its parent.
+Don't use it on `bg-inverse`, which turns light in dark themes; there, leave the tone as `neutral` and it takes `fg-inverse` from its parent.
 
 ## Behavior
 
@@ -115,7 +115,7 @@ Once it shows, a loader stays at least 500ms. Without that, work ending at 320ms
 - A loader with a label is a `role="progressbar"` without a value, which is how ARIA says "busy, progress unknown". Its name is `label` ("Loading…").
 - When it appears, `label` is announced once through the system's shared polite status region (the same one Button's loading uses), so screen-reader users hear that something started loading.
 - `label=""` makes it decorative (`aria-hidden`), for when visible text next to it already says what's loading, or when a parent announces it (as Button does).
-- It draws in the text color, so it keeps the contrast of the text it sits with. With `tone`, use it on `surface` backgrounds, where `primary` and `text-muted` meet the 3:1 non-text contrast.
+- It draws in the text color, so it keeps the contrast of the text it sits with. With `tone`, use it on `surface` backgrounds, where `primary` and `fg-muted` meet the 3:1 non-text contrast.
 - The text variant's visible words are hidden from screen readers, which already hear the same text as its name.
 - Under reduced motion the text variant is plain text, the ring stands still and breathes between full and half strength (opacity, 2s), and the dots fade without growing. Nothing turns.
 - **Keyboard:** none: it isn't focusable.
@@ -146,8 +146,8 @@ Each is an optional override: set it on the page, a container or one loader. Uns
 <!-- token-table:start (made from loader.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--loader-primary` | `text-brand` | Color with `tone="primary"` |
-| `--loader-muted` | `text-muted` | Color with `tone="muted"` |
+| `--loader-primary` | `fg-brand` | Color with `tone="primary"` |
+| `--loader-muted` | `fg-muted` | Color with `tone="muted"` |
 | `--loader-inverse` | `white` | Color with `tone="inverse"` (every variant) |
 | `--loader-size-sm` | `spacing-4` | Size sm (16px) |
 | `--loader-size-md` | `spacing-6` | Size md (24px) |

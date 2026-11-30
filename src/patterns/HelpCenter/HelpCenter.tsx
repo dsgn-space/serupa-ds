@@ -112,9 +112,9 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
   };
 
   return (
-    <div className="min-h-screen bg-surface-sunken text-text">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-surface px-4 py-3">
+      <header className="border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
@@ -149,10 +149,10 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
             ) : (
               <>
                 <Heading level={2} size="lg" id="help-contact">Write to us</Heading>
-                <p className="m-0 text-text-muted">A person reads every message and answers {replyTime}, by email to {email}.</p>
+                <p className="m-0 text-fg-muted">A person reads every message and answers {replyTime}, by email to {email}.</p>
                 <form noValidate onSubmit={send} className="flex max-w-xl flex-col gap-4">
                   {state === 'failed' ? <Alert tone="danger">Couldn’t send your message. Try again: your words are still here.</Alert> : null}
-                  <p className="m-0 text-text-muted">Fields marked * are required.</p>
+                  <p className="m-0 text-fg-muted">Fields marked * are required.</p>
                   <Field label="What is it about?" error={problem('topic')} required>
                     <Select id="help-topic" placeholder="Choose one" value={value.topic} options={TOPICS.map((t) => ({ value: t, label: t }))}
                       onChange={(e) => set({ topic: e.target.value })} />

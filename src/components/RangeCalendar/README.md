@@ -88,6 +88,6 @@ Each is an optional override: set it on the page, a container or one RangeCalend
 <!-- token-table:start (made from range-calendar.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--range-calendar-status-color` | `text-muted` | The line under the months that says what to pick next, and the range once it's picked (4.5:1 on the page). |
+| `--range-calendar-status-color` | `fg-muted` | The line under the months that says what to pick next, and the range once it's picked (4.5:1 on the page). |
 | `--range-calendar-months-gap` | `spacing-6` | The space between two months side by side, or stacked. |
 <!-- token-table:end -->

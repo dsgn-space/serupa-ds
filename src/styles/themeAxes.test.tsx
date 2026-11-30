@@ -132,26 +132,26 @@ describe('Theme axes', () => {
 describe('Contrast axis', () => {
   // WCAG AAA text (7:1) and stronger boundaries, for people who ask their system for more contrast.
   const pairs: Array<[string, string, string, number]> = [
-    ['text', 'var(--text)', 'var(--surface)', 7],
-    ['muted text', 'var(--text-muted)', 'var(--surface)', 7],
-    ['muted text on muted surface', 'var(--text-muted)', 'var(--surface-sunken)', 7],
-    ['placeholder', 'var(--field-placeholder)', 'var(--field)', 7],
-    ['border', 'var(--border)', 'var(--surface)', 3],
-    ['field border', 'var(--field-border)', 'var(--field)', 4.5],
+    ['text', 'var(--fg)', 'var(--bg)', 7],
+    ['muted text', 'var(--fg-muted)', 'var(--bg)', 7],
+    ['muted text on muted surface', 'var(--fg-muted)', 'var(--bg-sunken)', 7],
+    ['placeholder', 'var(--fg-muted)', 'var(--bg-control)', 7],
+    ['border', 'var(--border)', 'var(--bg)', 3],
+    ['field border', 'var(--border-control)', 'var(--bg-control)', 4.5],
     // Status text and icons (V6): on the page, on a raised card and on its own subtle fill (an Alert, a Badge).
     ...['success', 'warning', 'danger', 'info'].flatMap((s): Array<[string, string, string, number]> => [
-      [`${s} text`, `var(--text-${s})`, 'var(--surface)', 7],
-      [`${s} text on a raised surface`, `var(--text-${s})`, 'var(--surface-raised)', 7],
-      [`${s} text on its subtle fill`, `var(--text-${s})`, `var(--surface-${s}-subtle)`, 7],
+      [`${s} text`, `var(--fg-${s})`, 'var(--bg)', 7],
+      [`${s} text on a raised surface`, `var(--fg-${s})`, 'var(--bg-raised)', 7],
+      [`${s} text on its subtle fill`, `var(--fg-${s})`, `var(--bg-${s}-subtle)`, 7],
     ]),
-    ...['success', 'warning', 'info'].map((s): [string, string, string, number] => [`${s} icon`, `var(--surface-${s})`, 'var(--surface)', 4.5]),
+    ...['success', 'warning', 'info'].map((s): [string, string, string, number] => [`${s} icon`, `var(--fg-${s})`, 'var(--bg)', 4.5]),
     // The brand (V6 phase 2): each brand's own stronger shade, for links, the secondary button and the focus ring.
-    ['brand text', 'var(--text-brand)', 'var(--surface)', 7],
-    ['brand text on its tint', 'var(--text-brand)', 'var(--surface-brand-subtle)', 7],
-    ['brand text on hover', 'var(--text-brand-hover)', 'var(--surface-brand-subtle)', 7],
-    ['primary button text', 'var(--text-on-brand)', 'var(--surface-brand)', 7],
-    ['primary button text on hover', 'var(--text-on-brand)', 'var(--surface-brand-hover)', 7],
-    ['focus ring', 'var(--focus-ring)', 'var(--surface)', 4.5],
+    ['brand text', 'var(--fg-brand)', 'var(--bg)', 7],
+    ['brand text on its tint', 'var(--fg-brand)', 'var(--bg-brand-subtle)', 7],
+    ['brand text on hover', 'var(--fg-brand-hover)', 'var(--bg-brand-subtle)', 7],
+    ['primary button text', 'var(--fg-on-brand)', 'var(--bg-brand)', 7],
+    ['primary button text on hover', 'var(--fg-on-brand)', 'var(--bg-brand-hover)', 7],
+    ['focus ring', 'var(--focus-ring)', 'var(--bg)', 4.5],
   ];
 
   test('data-contrast="more": 7:1 text and stronger borders in every theme', () => {
@@ -174,7 +174,7 @@ describe('Contrast axis', () => {
     const probe = (parent: HTMLElement) => {
       const box = document.createElement('input');
       box.type = 'checkbox';
-      box.style.color = 'var(--surface-brand)';
+      box.style.color = 'var(--bg-brand)';
       parent.appendChild(box);
       const st = getComputedStyle(box);
       return [st.accentColor, st.caretColor, st.color];
@@ -193,9 +193,9 @@ describe('Contrast axis', () => {
   test('works with the axes too, and outranks them', () => {
     for (const mode of ['light', 'dark']) {
       axes('violet', mode);
-      const before = contrast('var(--text-muted)', 'var(--surface)');
+      const before = contrast('var(--fg-muted)', 'var(--bg)');
       root.setAttribute('data-contrast', 'more');
-      expect(contrast('var(--text-muted)', 'var(--surface)'), mode).toBeGreaterThan(Math.max(before, 7));
+      expect(contrast('var(--fg-muted)', 'var(--bg)'), mode).toBeGreaterThan(Math.max(before, 7));
       root.removeAttribute('data-contrast');
     }
   });
@@ -205,9 +205,9 @@ describe('Contrast axis', () => {
     const rgb = (c: string) => c.match(/[\d.]+/g)!.slice(0, 3).map(Number);
     for (const brand of ['blue', 'violet']) {
       axes(brand, 'light');
-      const light = { fill: color('surface-brand'), on: color('text-on-brand'), text: color('text-brand') };
+      const light = { fill: color('bg-brand'), on: color('fg-on-brand'), text: color('fg-brand') };
       axes(brand, 'dark');
-      const dark = { fill: color('surface-brand'), on: color('text-on-brand'), text: color('text-brand') };
+      const dark = { fill: color('bg-brand'), on: color('fg-on-brand'), text: color('fg-brand') };
       // In light one shade does both jobs. In dark the fill stays within a few points of it, channel by channel
       // (blue-600 rgb(37, 99, 235) is rgb(43, 106, 242)); brand 400 was 60 or more away.
       expect(light.text, brand).toBe(light.fill);
@@ -217,14 +217,14 @@ describe('Contrast axis', () => {
       expect(dark.text, brand).not.toBe(dark.fill);
     }
     axes('blue', 'dark');
-    expect(color('surface-brand')).toBe('rgb(43, 106, 242)');   // #2b6af2: blue-600, lifted as far as 3:1 on a raised card asks and by 0.02 at least
+    expect(color('bg-brand')).toBe('rgb(43, 106, 242)');   // #2b6af2: blue-600, lifted as far as 3:1 on a raised card asks and by 0.02 at least
     // Yellow Dark is the exception: the bright yellow 400 under yellow-950 text, since a yellow that takes white reads as brown.
     axes('yellow', 'dark');
-    expect([color('surface-brand'), color('text-on-brand')]).toEqual([color('yellow-400'), color('yellow-950')]);
+    expect([color('bg-brand'), color('fg-on-brand')]).toEqual([color('yellow-400'), color('yellow-950')]);
   });
 
   test('the brand keeps its hue: each brand gets its own stronger shade, from the axes and in a nested section', () => {
-    const hue = (host: HTMLElement) => { const p = document.createElement('span'); host.appendChild(p); p.style.color = 'var(--text-brand)'; const c = getComputedStyle(p).color; p.remove(); return c; };
+    const hue = (host: HTMLElement) => { const p = document.createElement('span'); host.appendChild(p); p.style.color = 'var(--fg-brand)'; const c = getComputedStyle(p).color; p.remove(); return c; };
     const swatch = (name: string) => { const p = document.createElement('span'); document.body.appendChild(p); p.style.color = `var(--${name})`; const c = getComputedStyle(p).color; p.remove(); return c; };
     for (const [brand, mode, shade] of [['violet', 'light', 'violet-800'], ['emerald', 'dark', 'emerald-300'], ['yellow', 'light', 'yellow-900'], ['blue', 'dark', 'blue-300']]) {
       axes(brand, mode);
@@ -347,7 +347,7 @@ describe('Density axis', () => {
       <Card id="co-el" variant="elevated">Card</Card>
       <Switch id="co-sw">Wi-Fi</Switch>
       <Input id="co-in" aria-label="Name" />
-      <div id="co-roles" style={{ borderRadius: 'var(--radius-surface)', padding: 'var(--space-section)', boxShadow: 'var(--elevation-modal)', background: 'var(--surface-sunken)', borderBlockStart: '1px solid var(--border-strong)', outline: '1px solid var(--border-raised)', transition: 'opacity var(--motion-enter-lg) var(--ease-pop), scale var(--motion-release) var(--ease-spring)' }}>Roles</div>
+      <div id="co-roles" style={{ borderRadius: 'var(--radius-surface)', padding: 'var(--space-section)', boxShadow: 'var(--elevation-modal)', background: 'var(--bg-sunken)', borderBlockStart: '1px solid var(--border-strong)', outline: '1px solid var(--border-raised)', transition: 'opacity var(--motion-enter-lg) var(--ease-pop), scale var(--motion-release) var(--ease-spring)' }}>Roles</div>
     </div>);
     const NOT_COLOR = ['borderTopLeftRadius', 'boxShadow', 'backgroundImage', 'paddingTop', 'paddingLeft', 'transitionDuration', 'transitionTimingFunction', 'transform', 'borderTopWidth'] as const;
     const NEUTRAL = ['borderTopColor', 'outlineColor'] as const;
@@ -379,23 +379,22 @@ describe('Density axis', () => {
     expect(varied.filter(([g]) => g !== 'color').map(([, t]) => t.name)).toEqual([]);
     const hue = (v: string) => /^\{(?!zinc|slate|gray|neutral|stone)[a-z]+-\d+\}$/.test(v);
     // A dark theme's fills are its light theme's shades, a little lighter: colors between two palette steps (ADR-0026).
-    const darkFill = (t: Tok, mode: string, v: string) => mode === 'dark' && ['surface-brand', 'surface-brand-hover', 'surface-brand-pressed'].includes(t.name) && /^#[0-9a-f]{6}$/.test(v);
-    // primary-edge is transparent but where a fill needs it; Yellow Light's hover is between yellow 500 and 600, where dark text still has 4.5:1.
-    const edge = (t: Tok, v: string) => t.name === 'border-brand' && v === '#00000000';
-    const yellowHover = (t: Tok, v: string) => t.name === 'surface-brand-hover' && /^#[0-9a-f]{6}$/.test(v);
+    const darkFill = (t: Tok, mode: string, v: string) => mode === 'dark' && ['bg-brand', 'bg-brand-hover', 'bg-brand-pressed', 'border-brand'].includes(t.name) && /^#[0-9a-f]{6}$/.test(v);
+    // Yellow Light's hover is between yellow 500 and 600, where dark text still has 4.5:1.
+    const yellowHover = (t: Tok, v: string) => t.name === 'bg-brand-hover' && /^#[0-9a-f]{6}$/.test(v);
     const wrong: string[] = [];
     for (const [, t] of varied) for (const mode of ['light', 'dark']) {
       const v = Object.entries(per(t)!).filter(([th]) => th.endsWith(mode)).map(([, x]) => x);
-      if (new Set(v).size > 1 && !v.every((x) => hue(x) || darkFill(t, mode, x) || (t.name === 'text-on-brand' && x === '{white}') || edge(t, x) || yellowHover(t, x))) wrong.push(`${t.name} (${mode}): ${v.join(', ')}`);
+      if (new Set(v).size > 1 && !v.every((x) => hue(x) || darkFill(t, mode, x) || (t.name === 'fg-on-brand' && x === '{white}') || yellowHover(t, x))) wrong.push(`${t.name} (${mode}): ${v.join(', ')}`);
     }
     expect(wrong).toEqual([]);
     // Only the brand's own aliases differ from one brand to the next: the neutrals, the statuses and the charts don't.
     const brandOf = (t: Tok, mode: string) => new Set(Object.entries(per(t)!).filter(([th]) => th.endsWith(mode)).map(([, x]) => x)).size > 1;
-    expect(varied.filter(([, t]) => brandOf(t, 'light') || brandOf(t, 'dark')).map(([, t]) => t.name).sort()).toEqual(['border-brand', 'focus-ring', 'surface-brand', 'surface-brand-hover', 'surface-brand-pressed', 'surface-brand-subtle', 'surface-brand-subtle-hover', 'surface-brand-subtle-pressed', 'text-brand', 'text-brand-hover', 'text-link-visited', 'text-on-brand']);
+    expect(varied.filter(([, t]) => brandOf(t, 'light') || brandOf(t, 'dark')).map(([, t]) => t.name).sort()).toEqual(['bg-brand', 'bg-brand-hover', 'bg-brand-pressed', 'bg-brand-subtle', 'bg-brand-subtle-hover', 'bg-brand-subtle-pressed', 'bg-selected', 'bg-selected-hover', 'bg-selected-pressed', 'border-brand', 'fg-brand', 'fg-brand-hover', 'fg-brand-pressed', 'fg-link-visited', 'fg-on-brand', 'focus-ring']);
     // Each brand's own aliases read its own ramp (fuchsia's hover was violet): all but link-visited, which takes another
     // hue so a visited link isn't the primary; a dark fill written as a color is held to its light shade by tools/test/brand.mjs.
     const offHue: string[] = [];
-    for (const [, t] of varied) if (['focus-ring', 'surface-brand', 'surface-brand-hover', 'surface-brand-pressed', 'surface-brand-subtle', 'surface-brand-subtle-hover', 'surface-brand-subtle-pressed', 'text-brand', 'text-brand-hover'].includes(t.name)) for (const [th, v] of Object.entries(per(t)!)) {
+    for (const [, t] of varied) if (['focus-ring', 'border-brand', 'bg-brand', 'bg-brand-hover', 'bg-brand-pressed', 'bg-brand-subtle', 'bg-brand-subtle-hover', 'bg-brand-subtle-pressed', 'bg-selected', 'bg-selected-hover', 'bg-selected-pressed', 'fg-brand', 'fg-brand-hover', 'fg-brand-pressed'].includes(t.name)) for (const [th, v] of Object.entries(per(t)!)) {
       const ramp = /^\{([a-z]+)-\d+\}$/.exec(v)?.[1];
       if (ramp && !/^(zinc|slate|gray|neutral|stone)$/.test(ramp) && ramp !== th.replace(/-(light|dark)$/, '')) offHue.push(`${t.name} ${th}: ${v}`);
     }
@@ -411,7 +410,7 @@ describe('Density axis', () => {
     const col = (n: string) => { probe.style.color = `var(--${n})`; return lum(getComputedStyle(probe).color); };
     for (const th of THEMES) {
       root.setAttribute('data-theme', th);
-      const [page, muted, raised] = [col('surface'), col('surface-sunken'), col('surface-raised')];
+      const [page, muted, raised] = [col('bg'), col('bg-sunken'), col('bg-raised')];
       if (th.endsWith('-dark')) expect([muted < page, raised > page], th).toEqual([true, true]);
       else expect([muted < page, raised >= page], th).toEqual([true, true]);
     }
@@ -469,15 +468,15 @@ describe('Density axis', () => {
     } finally { await page.viewport(900, 700); }
   });
 
-  test('a nested data-mode section has its own text color and page fill (surface-page), not the page\'s; a class background still wins', async () => {
+  test('a nested data-mode section has its own text color and page fill (bg-sunken), not the page\'s; a class background still wins', async () => {
     axes('blue', 'light');
     await render(<div><p id="np-out">Outside</p><section id="np" data-mode="dark"><p id="np-in">Inside</p></section>
       <section id="np2" data-mode="dark" style={{ backgroundColor: 'rgb(1, 2, 3)' }} /></div>);
     const cs = (id: string) => getComputedStyle(document.getElementById(id)!);
     const dark = read(document.getElementById('np')!);
-    expect(cs('np-in').color).toBe(dark.text);
+    expect(cs('np-in').color).toBe(dark.fg);
     expect(cs('np-in').color).not.toBe(cs('np-out').color);
-    expect(cs('np').backgroundColor).toBe(dark['background']);
+    expect(cs('np').backgroundColor).toBe(dark['bg-sunken']);
     expect(cs('np2').backgroundColor).toBe('rgb(1, 2, 3)');
   });
 
@@ -488,7 +487,7 @@ describe('Density axis', () => {
     try {
       axes('blue', 'dark');
       expect(getComputedStyle(root).colorScheme).toBe('light');
-      expect(read(root).text).not.toBe(screen.text);
+      expect(read(root).fg).not.toBe(screen.fg);
       axes();
       // Chrome before 136 has only the prefixed property, which the CSS sets too.
       const exact = (e: Element) => { const c = getComputedStyle(e) as CSSStyleDeclaration & { webkitPrintColorAdjust?: string }; return c.printColorAdjust ?? c.webkitPrintColorAdjust; };

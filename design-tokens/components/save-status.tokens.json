@@ -4,7 +4,7 @@
     "color": {
       "text": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The text and the ring (4.5:1 on the page).",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "saved": {
         "$type": "color",
-        "$value": "{color.surface-success}",
+        "$value": "{color.fg-success}",
         "$description": "The check once saved.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "error": {
         "$type": "color",
-        "$value": "{color.text-danger}",
+        "$value": "{color.fg-danger}",
         "$description": "The error's icon, text and Try again (4.5:1 on the page).",
         "$extensions": {
           "com.serupa": {

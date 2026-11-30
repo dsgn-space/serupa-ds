@@ -11,7 +11,7 @@
   min-inline-size: 0; overflow: hidden;
   border: var(--border-width-1) solid var(--code-block-border, var(--border));
   border-radius: var(--code-block-radius, var(--radius-control));
-  background: var(--code-block-bg, var(--surface-sunken)); color: var(--code-block-text, var(--text));
+  background: var(--code-block-bg, var(--bg-sunken)); color: var(--code-block-text, var(--fg));
 }
 /* Set straight in a Card with no padding, the card is the frame: no second border inside its own. */
 .srp-card--padding-none > .srp-code-block { border: var(--spacing-0); border-radius: var(--srp-card-inner-radius); }
@@ -22,7 +22,7 @@
   font-size: var(--text-xs); line-height: var(--leading-4);
 }
 .srp-code-block__title { text-wrap: balance; min-inline-size: 0; font-weight: var(--font-medium); overflow-wrap: anywhere; }
-.srp-code-block__language { color: var(--code-block-muted, var(--text-muted)); font-family: var(--font-mono); text-transform: lowercase; }
+.srp-code-block__language { color: var(--code-block-muted, var(--fg-muted)); font-family: var(--font-mono); text-transform: lowercase; }
 .srp-code-block__copy { flex: none; }
 .srp-code-block__pre {
   margin: 0; padding-block: var(--code-block-padding, var(--spacing-4)); overflow: auto;
@@ -43,12 +43,12 @@
 }
 .srp-code-block--numbered .srp-code-block__line::before {
   content: counter(srp-code-line); content: counter(srp-code-line) / ""; display: inline-block; inline-size: var(--srp-code-gutter); text-align: end;
-  margin-inline: calc(var(--spacing-0) - var(--srp-code-gutter) - var(--spacing-4)) var(--spacing-4); color: var(--code-block-muted, var(--text-muted));
+  margin-inline: calc(var(--spacing-0) - var(--srp-code-gutter) - var(--spacing-4)) var(--spacing-4); color: var(--code-block-muted, var(--fg-muted));
   user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums;
 }
 .srp-code-block__line--marked {
-  background: var(--code-block-mark-bg, var(--surface-brand-subtle)); color: inherit;
-  box-shadow: inset var(--border-width-2) 0 0 var(--code-block-mark-bar, var(--text-brand));
+  background: var(--code-block-mark-bg, var(--bg-brand-subtle)); color: inherit;
+  box-shadow: inset var(--border-width-2) 0 0 var(--code-block-mark-bar, var(--border-brand));
 }
 /* text-muted is under 4.5:1 on the tint in Blue Light, so a marked line's number takes the code's color. */
 .srp-code-block--numbered .srp-code-block__line--marked::before { color: inherit; }

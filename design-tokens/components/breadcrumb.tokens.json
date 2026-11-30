@@ -4,7 +4,7 @@
     "color": {
       "text": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "A link to a parent page (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "text-hover": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "A link on hover.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "text-current": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The current page.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "separator": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The chevron or slash between items.",
         "$extensions": {
           "com.serupa": {

@@ -2,7 +2,7 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Splitter } from './Splitter';
 
-const Pane = (p: { children: React.ReactNode }) => <div style={{ padding: 'var(--spacing-4)', fontFamily: 'var(--font-sans)', fontSize: 'var(--text-sm)', color: 'var(--text)' }}>{p.children}</div>;
+const Pane = (p: { children: React.ReactNode }) => <div style={{ padding: 'var(--spacing-4)', fontFamily: 'var(--font-sans)', fontSize: 'var(--text-sm)', color: 'var(--fg)' }}>{p.children}</div>;
 const meta = {
   title: 'Components/Layout and type/Splitter',
   component: Splitter,

@@ -122,9 +122,9 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
   );
 
   return (
-    <div className="min-h-screen bg-surface-sunken text-text">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme People</p>
         <Link underline="hover" href="#team">Your team</Link>
       </header>
@@ -137,7 +137,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
           <div className="flex flex-wrap items-center justify-between gap-3 pt-6">
             <SegmentedControl aria-label="Show" value={show} onValueChange={setShow}
               options={[{ value: 'waiting', label: 'Waiting' }, { value: 'decided', label: 'Decided' }]} />
-            <p role="status" id="approvals-shown" className="m-0 text-sm text-text-muted">
+            <p role="status" id="approvals-shown" className="m-0 text-sm text-fg-muted">
               {show === 'waiting' ? `${formatNumber(waiting.length, locale)} waiting` : `${formatNumber(done.length, locale)} decided`}
             </p>
           </div>
@@ -153,7 +153,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
                     <Button size="sm" variant="outline" onClick={() => { setReason(''); setReasonError(''); setDeclining(r); }} aria-label={`Decline ${title(r)}`}>Decline</Button>
                   </div>
                 </Card>
-              )) : <p className="m-0 text-text-muted">You’re all caught up. New requests show here.</p>
+              )) : <p className="m-0 text-fg-muted">You’re all caught up. New requests show here.</p>
             ) : (
               done.length ? done.map(({ d, r }) => (
                 <Card key={r.id} as="article" padding="sm" aria-labelledby={`approval-${r.id}`} className="gap-3">
@@ -164,7 +164,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
                   {details(r)}
                   {d.reason ? <p className="m-0 text-sm">Your reason: {d.reason}</p> : null}
                 </Card>
-              )) : <p className="m-0 text-text-muted">You haven’t decided anything yet.</p>
+              )) : <p className="m-0 text-fg-muted">You haven’t decided anything yet.</p>
             )}
           </section>
           <Dialog open={!!declining} onOpenChange={(open) => { if (!open) setDeclining(null); }} finalFocus={after}

@@ -8,7 +8,7 @@ import { Field } from '../Field/Field';
 import { Input } from '../Input/Input';
 import { Stack } from '../Stack/Stack';
 
-const Box = ({ children }: { children?: React.ReactNode }) => <div className="rounded-md bg-surface-sunken p-3 text-sm text-text">{children}</div>;
+const Box = ({ children }: { children?: React.ReactNode }) => <div className="rounded-md bg-bg-sunken p-3 text-sm text-fg">{children}</div>;
 
 const meta = {
   title: 'Components/Layout and type/Center',
@@ -57,7 +57,7 @@ export const Intrinsic: Story = {
     <Center intrinsic centerText maxWidth="container-xl" className="py-12">
       <Stack gap={4} align="center">
         <Heading level={1} size="2xl">Page not found</Heading>
-        <p className="m-0 text-text-muted">The page may have moved, or the link has a typo in it.</p>
+        <p className="m-0 text-fg-muted">The page may have moved, or the link has a typo in it.</p>
         <Button>Go to the home page</Button>
       </Stack>
     </Center>

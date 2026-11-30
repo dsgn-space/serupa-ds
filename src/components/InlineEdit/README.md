@@ -103,14 +103,14 @@ Each is an optional override: set it on the page, a container or one InlineEdit.
 <!-- token-table:start (made from inline-edit.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--inline-edit-text` | `text` | The text in the button. |
-| `--inline-edit-placeholder` | `text-muted` | The placeholder when the text is empty. |
-| `--inline-edit-text-disabled` | `text-muted` | The text of a disabled InlineEdit. |
-| `--inline-edit-icon` | `text-muted` | The pencil. |
-| `--inline-edit-text-muted-shaded` | `text-secondary` | The placeholder and pencil icon on the hovered button, where `text-muted` would fall under 4.5:1 on the shaded fill. |
-| `--inline-edit-bg-hover` | `surface-hover` | The button's background on hover. |
-| `--inline-edit-bg-pressed` | `surface-pressed` | The button's background while pressed, one step past hover. |
-| `--inline-edit-error` | `text-danger` | The validation message. |
+| `--inline-edit-text` | `fg` | The text in the button. |
+| `--inline-edit-placeholder` | `fg-muted` | The placeholder when the text is empty. |
+| `--inline-edit-text-disabled` | `fg-muted` | The text of a disabled InlineEdit. |
+| `--inline-edit-icon` | `fg-muted` | The pencil. |
+| `--inline-edit-text-muted-shaded` | `fg-secondary` | The placeholder and pencil icon on the hovered button, where `fg-muted` would fall under 4.5:1 on the shaded fill. |
+| `--inline-edit-bg-hover` | `bg-hover` | The button's background on hover. |
+| `--inline-edit-bg-pressed` | `bg-pressed` | The button's background while pressed, one step past hover. |
+| `--inline-edit-error` | `fg-danger` | The validation message. |
 | `--inline-edit-focus-ring` | `focus-ring` | The button's keyboard focus ring. |
 | `--inline-edit-radius` | `radius-control` | The button's corners (6px). |
 | `--inline-edit-gap` | `spacing-1` | Space between the field and its message (4px). |

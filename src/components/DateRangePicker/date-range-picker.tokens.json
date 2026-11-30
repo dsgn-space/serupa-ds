@@ -4,7 +4,7 @@
     "color": {
       "dash": {
         "$type": "color",
-        "$value": "{color.field-placeholder}",
+        "$value": "{color.fg-muted}",
         "$description": "The dash between the two fields.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "status-color": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "\"Choose the start date\" under the months (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {

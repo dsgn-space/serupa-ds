@@ -117,14 +117,14 @@ Each is an optional override: set it on the page, a container or one picker. The
 <!-- token-table:start (made from color-picker.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--color-picker-text` | `text` | The picker's text. |
+| `--color-picker-text` | `fg` | The picker's text. |
 | `--color-picker-swatch-border` | `border-strong` | The thin inset border on every swatch and round the native color well (3:1 on the page). |
-| `--color-picker-ring` | `text-brand` | The ring around the picked swatch (3:1). |
+| `--color-picker-ring` | `border-brand` | The ring around the picked swatch (3:1). |
 | `--color-picker-ring-hover` | `border-strong` | The ring round a swatch the pointer is on, before it is picked (3:1 on the page). |
-| `--color-picker-invalid` | `surface-danger` | The swatches' border while invalid (3:1), so the error shows on the swatches as well as in the Field's message. |
+| `--color-picker-invalid` | `bg-danger` | The swatches' border while invalid (3:1), so the error shows on the swatches as well as in the Field's message. |
 | `--color-picker-focus-ring` | `focus-ring` | The keyboard focus ring. |
-| `--color-picker-contrast` | `text-muted` | The contrast line (4.5:1). |
-| `--color-picker-contrast-low` | `text-warning` | The contrast line below `minContrast` (4.5:1). |
+| `--color-picker-contrast` | `fg-muted` | The contrast line (4.5:1). |
+| `--color-picker-contrast-low` | `fg-warning` | The contrast line below `minContrast` (4.5:1). |
 | `--color-picker-swatch-radius` | `radius-pill` | A swatch's shape. |
 | `--color-picker-gap` | `spacing-3` | Space between the swatches, the custom row and the contrast line (12px). |
 | `--color-picker-swatch-gap` | `spacing-2` | Space between swatches (8px). |

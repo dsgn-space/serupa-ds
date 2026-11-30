@@ -57,9 +57,9 @@ describe('Watermark', () => {
     await render(<Watermark id="x" text="Confidential"><p id="p">Body text</p></Watermark>);
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const under = blend(markOf(el('x'))!, 'var(--surface)');
+      const under = blend(markOf(el('x'))!, 'var(--bg)');
       expect(contrast(css(el('p')).color, under), th).toBeGreaterThanOrEqual(4.5);
-      expect(contrast('var(--text-muted)', under), `${th} muted`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast('var(--fg-muted)', under), `${th} muted`).toBeGreaterThanOrEqual(4.5);
     }
   });
 

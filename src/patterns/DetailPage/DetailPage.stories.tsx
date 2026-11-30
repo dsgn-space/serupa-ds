@@ -37,9 +37,9 @@ export const WithActivity: Story = {
       content: (
         <Card>
           <ol className="m-0 flex list-none flex-col gap-3 p-0 text-sm">
-            <li><strong>Ana Lima</strong> renamed the project <span className="text-text-muted">· 2 hours ago</span></li>
-            <li><strong>Budi Santoso</strong> finished “Pick the photos” <span className="text-text-muted">· Yesterday</span></li>
-            <li><strong>Ana Lima</strong> added 4 tasks <span className="text-text-muted">· 14 September</span></li>
+            <li><strong>Ana Lima</strong> renamed the project <span className="text-fg-muted">· 2 hours ago</span></li>
+            <li><strong>Budi Santoso</strong> finished “Pick the photos” <span className="text-fg-muted">· Yesterday</span></li>
+            <li><strong>Ana Lima</strong> added 4 tasks <span className="text-fg-muted">· 14 September</span></li>
           </ol>
         </Card>
       ),

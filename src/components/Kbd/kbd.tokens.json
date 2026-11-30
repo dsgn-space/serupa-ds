@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.surface-sunken}",
+        "$value": "{color.bg-sunken}",
         "$description": "A key's background.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The key's label (4.5:1 on bg).",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "separator": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The + between keys in a combination.",
         "$extensions": {
           "com.serupa": {

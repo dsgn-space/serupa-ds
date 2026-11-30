@@ -163,7 +163,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
   const range = formatDate(weekStart, locale, { to: lastDay, dateStyle: 'long' }).replace(/[\u2009\u202f]/g, ' ');
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -199,7 +199,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
                   {dates.map((d, i) => (
                     <TableHeaderCell key={i} align="end">
                       <abbr title={dayLong[i]} className="no-underline">{d.toLocaleDateString(locale, { weekday: 'short' })}</abbr>
-                      <span className="block font-normal text-text-muted">{d.toLocaleDateString(locale, { day: 'numeric', month: 'short' })}</span>
+                      <span className="block font-normal text-fg-muted">{d.toLocaleDateString(locale, { day: 'numeric', month: 'short' })}</span>
                     </TableHeaderCell>
                   ))}
                   <TableHeaderCell align="end">Total</TableHeaderCell>

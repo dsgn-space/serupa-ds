@@ -100,9 +100,9 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
   React.useEffect(() => { if (done) answer.current?.focus(); }, [done]);
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg px-4 py-3">
         <Logo src={drawn(104, mark('#1d4ed8', '#fff') + word('#0f172a'))} darkSrc={drawn(104, mark('#60a5fa', '#0f172a') + word('#f8fafc'))} alt="Acme" />
         <Link underline="hover" href="#help">Help</Link>
       </header>
@@ -150,7 +150,7 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
                     The invite went to {invite.email}, and you’re signed in as {signedInAs}. Joining adds {signedInAs}.
                   </Alert>
                 ) : null}
-                <p className="m-0 text-sm text-text-muted">
+                <p className="m-0 text-sm text-fg-muted">
                   Joining as <strong className="wrap-anywhere">{signedInAs}</strong>. <Link href="#switch">Use another account</Link>
                 </p>
                 {failed ? <Alert tone="danger">Couldn’t join {invite.workspace}. Nothing has changed; try again.</Alert> : null}

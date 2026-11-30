@@ -4,7 +4,7 @@
     "color": {
       "button": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The calendar button's icon (3:1 on the field).",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "button-hover": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The calendar button's icon on hover.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "button-bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-raised-hover}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "The calendar button's background on hover, as the other buttons inside fields (PasswordInput's show and hide, NumberInput's steps).",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "button-bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-raised-pressed}",
+        "$value": "{color.bg-raised-pressed}",
         "$description": "The calendar button's background while it's held down, one step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "popup-bg": {
         "$type": "color",
-        "$value": "{color.surface-raised}",
+        "$value": "{color.bg-raised}",
         "$description": "The calendar panel's background.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "popup-text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "Text in the calendar panel (the Calendar has its own `--calendar-*` tokens).",
         "$extensions": {
           "com.serupa": {

@@ -4,7 +4,7 @@
     "color": {
       "color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "tone=\"neutral\".",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "color-muted": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "tone=\"muted\": secondary text (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "color-primary": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.fg-brand}",
         "$description": "tone=\"primary\".",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "color-danger": {
         "$type": "color",
-        "$value": "{color.text-danger}",
+        "$value": "{color.fg-danger}",
         "$description": "tone=\"danger\": error text (4.5:1 on surface and danger-subtle).",
         "$extensions": {
           "com.serupa": {

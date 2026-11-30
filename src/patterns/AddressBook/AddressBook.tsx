@@ -151,9 +151,9 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
   };
 
   return (
-    <div className="min-h-screen bg-surface-sunken text-text">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
@@ -183,7 +183,7 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
                             <div>{a.city} {a.postalCode}</div><div>{a.country}</div>
                             {a.phone ? <div>{a.phone}</div> : null}
                           </address>
-                          {isDef && shown.length > 1 ? <p className="m-0 text-sm text-text-muted">To remove it, make another address the default first.</p> : null}
+                          {isDef && shown.length > 1 ? <p className="m-0 text-sm text-fg-muted">To remove it, make another address the default first.</p> : null}
                           <div className="mt-auto flex flex-wrap gap-2">
                             <Button id={`edit-${a.id}`} size="sm" variant="outline" aria-label={`Edit ${a.label}`} onClick={() => open(a)}>Edit</Button>
                             {isDef && shown.length > 1 ? null : <Button id={`remove-${a.id}`} size="sm" variant="ghost" aria-label={`Remove ${a.label}`} onClick={() => remove(a)}>Remove</Button>}
@@ -203,7 +203,7 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
               <form onSubmit={save} noValidate className="flex flex-col gap-4">
                 <ErrorSummary key={tries} errors={errors} headingLevel={3} />
                 {failed ? <Alert tone="danger">Couldn’t save the address. Try again; everything you entered is still here.</Alert> : null}
-                <p className="m-0 text-text-muted">Fields marked * are required.</p>
+                <p className="m-0 text-fg-muted">Fields marked * are required.</p>
                 <Field label="Name for this address" id="address-label" hint="Like Home or Office." error={problems.label} required>
                   <Input autoComplete="off" value={draft.label} onChange={(e) => edit({ label: e.target.value })} />
                 </Field>

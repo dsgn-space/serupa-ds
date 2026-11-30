@@ -99,7 +99,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
   };
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -112,7 +112,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the course" onRetry={() => onRetry?.()} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the course" /></Card> : (<>
           <div className="flex flex-col gap-6 pt-6">
-            <p className="m-0 flex flex-wrap items-center gap-2 text-text-muted">
+            <p className="m-0 flex flex-wrap items-center gap-2 text-fg-muted">
               <Avatar name={teacher} alt="" size="sm" />
               <span>With {teacher} · {num(p.total)} lessons · {total} in all</span>
             </p>
@@ -121,7 +121,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
                 formatValue={(v, m) => lessonsWords(v, m)} />
               {p.next ? (
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="m-0"><span className="block text-sm text-text-muted">Up next</span><span className="font-semibold">{p.next.title}</span></p>
+                  <p className="m-0"><span className="block text-sm text-fg-muted">Up next</span><span className="font-semibold">{p.next.title}</span></p>
                   <Button href={`#lesson-${p.next.id}`} aria-label={`Continue: ${p.next.title}`}>Continue</Button>
                 </div>
               ) : (
@@ -137,14 +137,14 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
                 return (
                   <AccordionItem key={m.id} value={m.id} title={<span className="flex flex-wrap items-baseline gap-x-3">
                     <span>{num(mi + 1)}. {m.title}</span>
-                    <span className="text-sm font-normal text-text-muted">{d === m.lessons.length ? 'Done' : lessonsWords(d, m.lessons.length)}</span>
+                    <span className="text-sm font-normal text-fg-muted">{d === m.lessons.length ? 'Done' : lessonsWords(d, m.lessons.length)}</span>
                   </span>}>
                     <ol className="m-0 flex list-none flex-col gap-3 pt-2">
                       {m.lessons.map((l) => (
                         <li key={l.id} className="flex flex-wrap items-center justify-between gap-3">
                           <span className="min-w-0">
                             <Link href={`#lesson-${l.id}`}>{l.title}</Link>
-                            <span className="block text-sm text-text-muted"><Duration value={l.minutes} unit="minute" />{l.id === p.next?.id ? ' · Up next' : ''}</span>
+                            <span className="block text-sm text-fg-muted"><Duration value={l.minutes} unit="minute" />{l.id === p.next?.id ? ' · Up next' : ''}</span>
                           </span>
                           <Checkbox aria-label={`Done: ${l.title}`} checked={done.includes(l.id)} onCheckedChange={(on) => mark(l.id, on)}>Done</Checkbox>
                         </li>

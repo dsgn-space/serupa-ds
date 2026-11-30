@@ -97,10 +97,10 @@ Each is an optional override: set it on the page, a container or one empty state
 <!-- token-table:start (made from empty-state.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--empty-state-icon-color` | `text-muted` | The icon (3:1 on icon-bg). |
-| `--empty-state-icon-bg` | `surface-secondary` | The circle behind the icon. |
-| `--empty-state-title-color` | `text` | The title. |
-| `--empty-state-description-color` | `text-muted` | The description (4.5:1 on surface). |
+| `--empty-state-icon-color` | `fg-muted` | The icon (3:1 on icon-bg). |
+| `--empty-state-icon-bg` | `bg-neutral` | The circle behind the icon. |
+| `--empty-state-title-color` | `fg` | The title. |
+| `--empty-state-description-color` | `fg-muted` | The description (4.5:1 on surface). |
 | `--empty-state-border` | `border` | The dashed frame of variant="dashed". |
 | `--empty-state-title-size` | `text-base` | The title (16px; sm: 14px). |
 | `--empty-state-title-weight` | `font-semibold` | The title's weight (600). |

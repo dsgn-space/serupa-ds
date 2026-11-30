@@ -188,7 +188,7 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
   };
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -210,7 +210,7 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
             {draft ? (
               <form onSubmit={add} noValidate className="flex flex-col gap-4">
                 {addFailed ? <Alert tone="danger">Couldn’t add the event. Try again.</Alert> : null}
-                <p className="m-0 text-text-muted">Fields marked * are required.</p>
+                <p className="m-0 text-fg-muted">Fields marked * are required.</p>
                 <Field label="Title" id="event-title" error={problems.title} required>
                   <Input name="title" value={draft.title} autoComplete="off" onChange={(e) => edit({ title: e.target.value })} />
                 </Field>

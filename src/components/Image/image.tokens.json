@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.surface-sunken}",
+        "$value": "{color.bg-sunken}",
         "$description": "The frame's fill while the picture loads, and behind a failed one.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "shine": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "The lighter band that sweeps through the fill while the picture loads (at 60%).",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "fallback-color": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The broken-image icon (3:1 on bg).",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "edge": {
         "$type": "color",
-        "$value": "{color.border-picture}",
+        "$value": "{color.picture-edge}",
         "$description": "The hairline just inside a loaded photo's edge, so a white or black picture keeps its shape on a page of the same color. Not with fit=\"contain\".",
         "$extensions": {
           "com.serupa": {

@@ -150,7 +150,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
     <div className="flex flex-col items-start gap-1">
       <span>{t.title}</span>
       {t.assignee || t.tag ? (
-        <span className="flex flex-wrap items-center gap-2 text-sm text-text-muted">
+        <span className="flex flex-wrap items-center gap-2 text-sm text-fg-muted">
           {t.tag ? <Badge tone={t.tag === 'Bug' ? 'danger' : 'info'}>{t.tag}</Badge> : null}
           {t.assignee}
         </span>
@@ -158,7 +158,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
     </div>
   );
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -184,7 +184,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
           <Dialog open={adding} onOpenChange={ask} title="New task">
             <form onSubmit={add} noValidate className="flex flex-col gap-4">
               {addFailed ? <Alert tone="danger">Couldn’t add the task. Try again.</Alert> : null}
-              <p className="m-0 text-text-muted">Fields marked * are required.</p>
+              <p className="m-0 text-fg-muted">Fields marked * are required.</p>
               <Field label="Title" id="task-title" hint="A few words that say what’s to be done." error={titleError ?? undefined} required>
                 <Input name="title" value={draft.title} autoComplete="off" onChange={(e) => { setDraft({ ...draft, title: e.target.value }); if (titleError) setTitleError(null); }} />
               </Field>

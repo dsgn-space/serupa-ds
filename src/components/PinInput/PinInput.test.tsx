@@ -137,7 +137,7 @@ describe('PinInput', () => {
     const i = page.getByRole('textbox', { name: 'Verification code' }).element() as HTMLInputElement;
     expect([i.getAttribute('aria-invalid'), !!i.getAttribute('aria-describedby')]).toEqual(['true', true]);
     const box = i.closest('[data-component="pin-input"]')!.querySelector<HTMLElement>(':scope > span[aria-hidden] > span')!;
-    expect(css(box).borderTopColor).toBe(resolve('--surface-danger'));
+    expect(css(box).borderTopColor).toBe(resolve('--bg-danger'));
   });
 
   test('a form submits the code by name, and a reset puts the default back', async () => {
@@ -184,7 +184,7 @@ describe('PinInput', () => {
   });
 
   test('contrast in every theme: characters 4.5:1 on the box; focus ring and danger border 3:1 on the surface, the soft border 1.3:1 (under 3:1 on purpose)', async () => {
-    await render(<div style={{ background: 'var(--surface)' }} id="bg"><PinInput id="p" aria-label="Code" defaultValue="1" /><PinInput id="v" aria-label="Bad" invalid /></div>);
+    await render(<div style={{ background: 'var(--bg)' }} id="bg"><PinInput id="p" aria-label="Code" defaultValue="1" /><PinInput id="v" aria-label="Bad" invalid /></div>);
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const b = css(boxes('p')[0]!), surface = css(root('p').parentElement).backgroundColor;

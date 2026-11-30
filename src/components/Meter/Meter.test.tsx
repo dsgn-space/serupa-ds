@@ -44,7 +44,7 @@ describe('Meter', () => {
     await render(<Wrap><Meter id="m1" value={72} label="Storage" showValue /><Meter id="m2" value={30} aria-label="Seats" /></Wrap>);
     await expect.poll(() => share('m1')).toBe(72);
     expect([value('m1'), thick('m1'), fill('m1'), mt('m2').getAttribute('aria-label'), mt('m2').hasAttribute('aria-labelledby'), el('m2').hasAttribute('aria-label'), value('m2')])
-      .toEqual(['72%', 8, color('var(--surface-brand)'), 'Seats', false, false, null]);
+      .toEqual(['72%', 8, color('var(--bg-brand)'), 'Seats', false, false, null]);
   });
 
   test('min, max and clamping: 7.2 of 10 is 72%; values outside are clamped; formatValue gets (value, min, max) and is shown and read out', async () => {
@@ -70,7 +70,7 @@ describe('Meter', () => {
       ['i', { value: 10, low: 30 }, 'suboptimal'],
     ];
     await render(<Wrap>{cases.map(([id, p]) => <Meter key={id} id={id} value={0} aria-label={id} {...p} />)}</Wrap>);
-    const tone: Record<string, string> = { optimum: color('var(--surface-success)'), suboptimal: color('var(--surface-warning)'), poor: color('var(--surface-danger)') };
+    const tone: Record<string, string> = { optimum: color('var(--bg-success)'), suboptimal: color('var(--bg-warning)'), poor: color('var(--bg-danger)') };
     expect(cases.map(([id]) => el(id).dataset.state)).toEqual(cases.map((c) => c[2]));
     expect(cases.map(([id]) => fill(id))).toEqual(cases.map((c) => tone[c[2]]));
   });
@@ -119,7 +119,7 @@ describe('Meter', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const t = el('tk').querySelector('[role=meter]')!;
-      expect([th, css(t).backgroundColor, /rgba?\([^)]*\)/.exec(css(t).boxShadow)?.[0]]).toEqual([th, color('var(--track)'), color('var(--track)')]);
+      expect([th, css(t).backgroundColor, /rgba?\([^)]*\)/.exec(css(t).boxShadow)?.[0]]).toEqual([th, color('var(--bg-track)'), color('var(--bg-track)')]);
     }
   });
 
@@ -135,9 +135,9 @@ describe('Meter', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       for (const id of ['p', 'o', 's', 'x']) {
-        const r = contrast(seen(el(id).querySelector<HTMLElement>('[role=meter] > div')!), 'var(--surface)'); n++; if (r < 3) low.push(`${th} ${id} fill ${r.toFixed(2)}`);   // the fill, or the edge a theme gives it (Yellow Light's primary)
+        const r = contrast(seen(el(id).querySelector<HTMLElement>('[role=meter] > div')!), 'var(--bg)'); n++; if (r < 3) low.push(`${th} ${id} fill ${r.toFixed(2)}`);   // the fill, or the edge a theme gives it (Yellow Light's primary)
       }
-      for (const sel of ['#p .srp-meter__label', '#p .srp-meter__value']) { const r = contrast(css(document.querySelector(sel)).color, 'var(--surface)'); n++; if (r < 4.5) low.push(`${th} ${sel} ${r.toFixed(2)}`); }
+      for (const sel of ['#p .srp-meter__label', '#p .srp-meter__value']) { const r = contrast(css(document.querySelector(sel)).color, 'var(--bg)'); n++; if (r < 4.5) low.push(`${th} ${sel} ${r.toFixed(2)}`); }
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
     expect([low, n]).toEqual([[], 36]);

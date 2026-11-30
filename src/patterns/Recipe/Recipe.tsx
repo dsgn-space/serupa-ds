@@ -81,7 +81,7 @@ export function Recipe({ recipe = demo }: RecipeProps) {
   }, [people, peopleWords]);
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme Kitchen</p>
@@ -107,7 +107,7 @@ export function Recipe({ recipe = demo }: RecipeProps) {
                   {recipe.ingredients.map((i) => (
                     <li key={i.id}>
                       <Checkbox checked={got.includes(i.id)} onCheckedChange={(on) => setGot((g) => (on ? [...g, i.id] : g.filter((x) => x !== i.id)))}>
-                        <span className={got.includes(i.id) ? 'text-text-muted line-through' : undefined}>{amountOf(i)}{i.name}</span>
+                        <span className={got.includes(i.id) ? 'text-fg-muted line-through' : undefined}>{amountOf(i)}{i.name}</span>
                       </Checkbox>
                     </li>
                   ))}
@@ -115,13 +115,13 @@ export function Recipe({ recipe = demo }: RecipeProps) {
               </section>
               <section aria-labelledby="recipe-steps" className="flex flex-col gap-4 md:col-span-2">
                 <h2 id="recipe-steps" className="m-0 text-lg font-semibold">Method</h2>
-                <p className="m-0 text-text-muted">{done.length === recipe.steps.length ? 'Every step done. Enjoy!' : `${num(done.length)} of ${num(recipe.steps.length)} steps done.`}</p>
+                <p className="m-0 text-fg-muted">{done.length === recipe.steps.length ? 'Every step done. Enjoy!' : `${num(done.length)} of ${num(recipe.steps.length)} steps done.`}</p>
                 <ol className="m-0 flex list-none flex-col gap-4 p-0">
                   {recipe.steps.map((s, n) => (
                     <li key={n}>
                       <h3 className="m-0 text-base font-semibold">Step {num(n + 1)}{done.includes(n) ? ', done' : ''}</h3>
                       <Checkbox checked={done.includes(n)} onCheckedChange={(on) => setDone((d) => (on ? [...d, n] : d.filter((x) => x !== n)))}>
-                        <span className={done.includes(n) ? 'text-text-muted line-through' : undefined}>{s}</span>
+                        <span className={done.includes(n) ? 'text-fg-muted line-through' : undefined}>{s}</span>
                       </Checkbox>
                     </li>
                   ))}

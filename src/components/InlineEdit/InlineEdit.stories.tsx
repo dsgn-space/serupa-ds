@@ -31,7 +31,7 @@ export const WithValidation: Story = {
     return <div style={{ display: 'grid', gap: 'var(--spacing-1)', maxWidth: '24rem' }}>
       <InlineEdit label="Slug" value={name} onValueChange={setName}
         validate={(v) => (v.trim() === '' ? 'Enter a slug.' : /\s/.test(v) ? 'Use dashes instead of spaces.' : null)} inputProps={{ spellCheck: false, maxLength: 40 }} />
-      <span style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', paddingInline: 'var(--spacing-3)' }}>serupa.app/{name}</span>
+      <span style={{ color: 'var(--fg-muted)', fontSize: 'var(--text-xs)', paddingInline: 'var(--spacing-3)' }}>serupa.app/{name}</span>
     </div>;
   },
 };

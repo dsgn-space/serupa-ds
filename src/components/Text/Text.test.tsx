@@ -98,7 +98,7 @@ describe('Text', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       for (const t of TONES) {
-        const r = contrast(css(el(`t-${t}`)).color, 'var(--surface)');
+        const r = contrast(css(el(`t-${t}`)).color, 'var(--bg)');
         if (r < 4.5) low.push(`${th} ${t} ${r.toFixed(2)}`);
       }
     }

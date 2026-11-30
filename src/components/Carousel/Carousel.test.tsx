@@ -318,11 +318,11 @@ describe('Carousel', () => {
     const d = dot('car', 2);
     const rest = getComputedStyle(d, '::before').backgroundColor;
     await userEvent.hover(d);
-    await expect.poll(() => getComputedStyle(d, '::before').backgroundColor).toBe(color('var(--field-border-hover)'));
+    await expect.poll(() => getComputedStyle(d, '::before').backgroundColor).toBe(color('var(--border-control-hover)'));
     const same: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      if (color('var(--field-border-hover)') === color('var(--border-strong)')) same.push(th);
+      if (color('var(--border-control-hover)') === color('var(--border-strong)')) same.push(th);
     }
     document.documentElement.removeAttribute('data-theme');
     expect([rest === getComputedStyle(d, '::before').backgroundColor, same]).toEqual([false, []]);
@@ -332,7 +332,7 @@ describe('Carousel', () => {
     await render(<App />);
     const d = dot('car', 2);
     const held = await press(d, () => getComputedStyle(d, '::before').backgroundColor);
-    expect(held).toBe(color('var(--text)'));
+    expect(held).toBe(color('var(--fg)'));
   });
 
   test('the dot that becomes current widens by letting its clip go, on the compositor, and its neighbours stay where they are (FB1)', async () => {
@@ -357,8 +357,8 @@ describe('Carousel', () => {
       document.documentElement.setAttribute('data-theme', th);
       const bc = getComputedStyle(arrow('car', 'next'));
       for (const [k, r] of [
-        ['dot', contrast(getComputedStyle(part('car', `${DOTS}:not([aria-current])`), '::before').backgroundColor, 'var(--surface)')],
-        ['current dot', contrast(seen(part('car', `${DOTS}[aria-current="true"]`), '::before'), 'var(--surface)')],
+        ['dot', contrast(getComputedStyle(part('car', `${DOTS}:not([aria-current])`), '::before').backgroundColor, 'var(--bg)')],
+        ['current dot', contrast(seen(part('car', `${DOTS}[aria-current="true"]`), '::before'), 'var(--bg)')],
         ['button icon', contrast(bc.color, bc.backgroundColor)],
       ] as const) { n++; if (r < (k === 'dot' ? 1.3 : 3)) low.push(`${th} ${k}: ${r.toFixed(2)}`); }
     }

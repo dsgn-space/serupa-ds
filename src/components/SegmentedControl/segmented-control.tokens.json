@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.control}",
+        "$value": "{color.bg-sunken}",
         "$description": "The track behind the segments: zinc-50 in light, a step above the page in dark (zinc-900), so the control never looks sunk into the page.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.field-border}",
+        "$value": "{color.border-control}",
         "$description": "The control's outline: the same soft hairline as a form field's (under 3:1 by design, as field-border is; more contrast brings back 3:1).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "indicator": {
         "$type": "color",
-        "$value": "{color.field}",
+        "$value": "{color.bg-control}",
         "$description": "The selected segment's background: white in light, zinc-800 in dark, a step up from the track.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "indicator-border": {
         "$type": "color",
-        "$value": "{color.field-border}",
+        "$value": "{color.border-control}",
         "$description": "The selected segment's outline: the field's hairline, the selection standing out by its raised surface and shadow.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The other segments' labels (4.5:1 on bg).",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "text-selected": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The selected segment's label.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "text-hover": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "A segment's label on hover.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "wash-pressed": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The color washed over a segment while it's held down, at layer-pressed strength.",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "invalid": {
         "$type": "color",
-        "$value": "{color.surface-danger}",
+        "$value": "{color.border-danger}",
         "$description": "The outline when invalid (3:1 on the surface).",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border-disabled}",
+        "$value": "{color.border-control}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {
@@ -114,7 +114,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.text-disabled}",
+        "$value": "{color.fg-muted}",
         "$description": "Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast).",
         "$extensions": {
           "com.serupa": {

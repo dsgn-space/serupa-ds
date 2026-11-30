@@ -4,7 +4,7 @@
     "color": {
       "stage-bg": {
         "$type": "color",
-        "$value": "{color.surface-sunken}",
+        "$value": "{color.bg-sunken}",
         "$description": "The stage behind a picture while it loads, or if it fails.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "caption-color": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The caption and the count (4.5:1 on the dialog).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "fallback-color": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The broken-image icon when a picture fails.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "edge": {
         "$type": "color",
-        "$value": "{color.border-picture}",
+        "$value": "{color.picture-edge}",
         "$description": "A faint line around the picture, so a white one stays apart from a white dialog.",
         "$extensions": {
           "com.serupa": {

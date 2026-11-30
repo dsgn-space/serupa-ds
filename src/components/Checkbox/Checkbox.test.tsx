@@ -21,7 +21,7 @@ describe('Checkbox', () => {
     expect(label('md').dataset.component).toBe('checkbox');
     expect(label('md').className).toMatch(/srp-checkbox srp-checkbox--size-md/);
     expect([s.appearance, s.width, s.height, s.borderTopWidth, s.borderTopLeftRadius]).toEqual(['none', '16px', '16px', '1px', '4px']);
-    expect(s.borderTopColor).toBe(color('var(--field-border)'));
+    expect(s.borderTopColor).toBe(color('var(--border-control)'));
     expect(css(label('md')).fontSize).toBe('14px');
   });
 
@@ -78,10 +78,10 @@ describe('Checkbox', () => {
     await settle(250);
     expect(input('c').checked).toBe(true);
     expect(changes).toEqual([true]);
-    expect(css(input('c')).backgroundColor).toBe(color('var(--surface-brand)'));
+    expect(css(input('c')).backgroundColor).toBe(color('var(--bg-brand)'));
     expect(css(input('c')).borderTopColor).toBe(color('var(--border-brand)'));   // the border is the fill's edge: transparent over it, but in Yellow Light
     expect(css(icon).visibility).toBe('visible');
-    expect(css(icon).color).toBe(color('var(--text-on-brand)'));
+    expect(css(icon).color).toBe(color('var(--fg-on-brand)'));
     expect(icon.getAttribute('aria-hidden')).toBe('true');
     input('c').focus();
     await userEvent.keyboard('[Space]');
@@ -120,7 +120,7 @@ describe('Checkbox', () => {
     expect(input('m').indeterminate).toBe(true);
     expect((icon().querySelector<HTMLElement>('[data-icon]'))?.dataset.icon).toBe('remove');
     expect(css(icon()).visibility).toBe('visible');
-    expect(css(input('m')).backgroundColor).toBe(color('var(--surface-brand)'));
+    expect(css(input('m')).backgroundColor).toBe(color('var(--bg-brand)'));
     await page.getByText('Select all').click();
     expect(input('m').indeterminate).toBe(false);
     expect(input('m').checked).toBe(true);
@@ -135,7 +135,7 @@ describe('Checkbox', () => {
     const d = label('d').querySelector(':scope > span + span > span:last-child') as HTMLElement;
     expect(input('d').getAttribute('aria-describedby')).toBe('outside ' + d.id);
     expect(d.textContent).toBe('Get an email when someone mentions you.');
-    expect(css(d).color).toBe(color('var(--text-muted)'));
+    expect(css(d).color).toBe(color('var(--fg-muted)'));
     expect(d.getBoundingClientRect().top).toBeGreaterThanOrEqual(label('d').querySelector(':scope > span + span > span:first-child')!.getBoundingClientRect().bottom - 1);
   });
 
@@ -149,7 +149,7 @@ describe('Checkbox', () => {
   test('hover darkens the border to field-border-hover', async () => {
     await render(<Checkbox id="h">Hover me</Checkbox>);
     await page.getByText('Hover me').hover();
-    await expect.poll(() => css(input('h')).borderTopColor).toBe(color('var(--field-border-hover)'));
+    await expect.poll(() => css(input('h')).borderTopColor).toBe(color('var(--border-control-hover)'));
   });
 
   test('keyboard focus: a 2px focus-ring outline 2px out, like Button; the gap is transparent, with no box-shadow ring', async () => {
@@ -162,7 +162,7 @@ describe('Checkbox', () => {
   test('invalid: aria-invalid and a danger border', async () => {
     await render(<Checkbox id="i" invalid>Terms</Checkbox>);
     expect(input('i').getAttribute('aria-invalid')).toBe('true');
-    expect(css(input('i')).borderTopColor).toBe(color('var(--field-border-invalid)'));
+    expect(css(input('i')).borderTopColor).toBe(color('var(--border-danger)'));
     expect(label('i').className).toMatch(/srp-checkbox--invalid/);
   });
 
@@ -171,7 +171,7 @@ describe('Checkbox', () => {
     await render(<Checkbox id="x" disabled onChange={onChange}>Disabled</Checkbox>);
     const s = css(label('x'));
     expect([disabledLook(label('x')), s.cursor]).toEqual(['neutral', 'not-allowed']);
-    expect(css(input('x')).backgroundColor).toBe(color('var(--field-readonly)'));
+    expect(css(input('x')).backgroundColor).toBe(color('var(--bg-control-disabled)'));
     // In dark the unticked box is a step up from the card (field-readonly), not the page's recess, which read as a hole.
     for (const th of ['blue-dark', 'violet-dark']) {
       document.documentElement.setAttribute('data-theme', th);
@@ -219,15 +219,15 @@ describe('Checkbox', () => {
 
   test('contrast in every theme: label and description 4.5:1; checked fill, focus ring and invalid border 3:1, the soft border 1.3:1; the check 4.5:1 on its fill', () => {
     expect(lowContrast([
-      ['label', 'var(--text)', 'var(--surface)', 4.5],
-      ['description', 'var(--text-muted)', 'var(--surface)', 4.5],
-      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--field-border)', 'var(--field)', 1.3],
-      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--field-border)', 'var(--surface)', 1.3],
-      ['checked fill, or its edge where the theme has one', () => edged('var(--surface-brand)'), 'var(--surface)', 3],
-      ['check on fill', 'var(--text-on-brand)', 'var(--surface-brand)', 4.5],
-      ['check on hover fill', 'var(--text-on-brand)', 'var(--surface-brand-hover)', 4.5],
-      ['focus ring', 'var(--focus-ring)', 'var(--surface)', 3],
-      ['invalid border', 'var(--field-border-invalid)', 'var(--surface)', 3],
+      ['label', 'var(--fg)', 'var(--bg)', 4.5],
+      ['description', 'var(--fg-muted)', 'var(--bg)', 4.5],
+      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3],
+      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg)', 1.3],
+      ['checked fill, or its edge where the theme has one', () => edged('var(--bg-brand)'), 'var(--bg)', 3],
+      ['check on fill', 'var(--fg-on-brand)', 'var(--bg-brand)', 4.5],
+      ['check on hover fill', 'var(--fg-on-brand)', 'var(--bg-brand-hover)', 4.5],
+      ['focus ring', 'var(--focus-ring)', 'var(--bg)', 3],
+      ['invalid border', 'var(--border-danger)', 'var(--bg)', 3],
     ])).toEqual([]);
   });
 });
@@ -337,15 +337,15 @@ describe('CheckboxGroup', () => {
     await expect.element(page.getByRole('checkbox', { name: 'Mentions' })).toBeInTheDocument();
   });
 
-  test('pressed: while the row is held the box takes its held colors, a step past hover (unchecked: a secondary fill and a field-border-pressed edge; checked: primary-pressed), and stays full size; an invalid box keeps its danger edge; not when disabled (ED1)', async () => {
+  test('pressed: while the row is held the box takes its held colors, a step past hover (unchecked: the held control fill and a border-control-pressed edge; checked: primary-pressed), and stays full size; an invalid box keeps its danger edge; not when disabled (ED1)', async () => {
     await render(<><Checkbox id="pc">Press me</Checkbox><Checkbox id="pk" defaultChecked>On</Checkbox><Checkbox id="pi" invalid>Wrong</Checkbox><Checkbox id="pd" disabled>Off</Checkbox></>);
     const el = (id: string) => document.getElementById(id) as HTMLElement;
     const box = (id: string) => el(id).parentElement as HTMLElement;   // the control around the input
     const look = (id: string) => [css(el(id)).backgroundColor, css(el(id)).borderTopColor, css(box(id)).scale.replace('none', '1')];
     const rest = look('pd');
-    expect(await press(el('pc').closest('label')!, () => look('pc'))).toEqual([color('var(--surface-secondary)'), color('var(--field-border-pressed)'), '1']);
-    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('var(--surface-brand-pressed)'), color('var(--border-brand)'), '1']);
-    expect((await press(el('pi').closest('label')!, () => look('pi')))[1]).toBe(color('var(--field-border-invalid)'));
+    expect(await press(el('pc').closest('label')!, () => look('pc'))).toEqual([color('var(--bg-control-pressed)'), color('var(--border-control-pressed)'), '1']);
+    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('var(--bg-brand-pressed)'), color('var(--border-brand)'), '1']);
+    expect((await press(el('pi').closest('label')!, () => look('pi')))[1]).toBe(color('var(--border-danger)'));
     expect(await press(el('pd').closest('label')!, () => look('pd'))).toEqual(rest);
   });
   test('the fill eases only under the pointer or focus; a box changed from elsewhere changes at once, so select all on 1,000 rows starts no transitions (GR168)', async () => {
@@ -366,7 +366,7 @@ describe('CheckboxGroup', () => {
     document.body.append(host);
     try {
       const shown = (id: string) => [input(id).indeterminate, input(id).hasAttribute('data-indeterminate'), css(input(id)).backgroundColor, css(input(id).nextElementSibling).visibility];
-      expect([shown('ssr-m'), shown('ssr-all')]).toEqual([[false, true, color('var(--surface-brand)'), 'visible'], [false, true, color('var(--surface-brand)'), 'visible']]);
+      expect([shown('ssr-m'), shown('ssr-all')]).toEqual([[false, true, color('var(--bg-brand)'), 'visible'], [false, true, color('var(--bg-brand)'), 'visible']]);
     } finally { host.remove(); }
     await render(tree);
     expect([input('ssr-m').indeterminate, input('ssr-m').hasAttribute('data-indeterminate'), input('ssr-all').indeterminate]).toEqual([true, false, true]);
@@ -378,9 +378,9 @@ describe('CheckboxGroup', () => {
     </CheckboxGroup>);
     const [a, b] = page.getByRole('checkbox').elements().map((i) => i.closest('label') as HTMLElement);
     await userEvent.hover(a!);
-    await expect.poll(() => css(a!).borderTopColor).toBe(color('var(--surface-brand)'));
+    await expect.poll(() => css(a!).borderTopColor).toBe(color('var(--bg-brand)'));
     await userEvent.hover(b!);
-    await expect.poll(() => css(b!).borderTopColor).toBe(color('var(--field-border-hover)'));   // an unchecked one still answers
+    await expect.poll(() => css(b!).borderTopColor).toBe(color('var(--border-control-hover)'));   // an unchecked one still answers
   });
 
   test('variant card: a bordered card pressed as a whole, a 2px primary border once checked, the focus ring round the card; Space still toggles', async () => {
@@ -397,7 +397,7 @@ describe('CheckboxGroup', () => {
     expect(page.getByRole('group').element().className).toMatch(/srp-checkbox-group--card/);
     const shell = css(card(b!));
     expect([shell.borderTopWidth, shell.paddingTop, shell.borderTopLeftRadius]).toEqual(['1px', '16px', '8px']);
-    expect(css(card(a!)).borderTopColor).toBe(color('var(--text-brand)'));
+    expect(css(card(a!)).borderTopColor).toBe(color('var(--fg-brand)'));
     expect(css(card(a!)).boxShadow).toContain('0px 0px 0px 1px');
     expect(css(card(b!)).borderTopColor).toBe(color('var(--border)'));
     await userEvent.click(page.getByText('A printed note', { exact: true }));
@@ -412,7 +412,7 @@ describe('CheckboxGroup', () => {
     b!.blur();
     expect([b!.hasAttribute('data-key-focus'), css(card(b!)).outlineStyle]).toEqual([false, 'none']);
     await expect.element(page.getByRole('checkbox', { name: 'Greeting card', exact: true })).toHaveAccessibleDescription('A printed note');
-    expect(lowContrast([['checked card border', 'var(--text-brand)', 'var(--surface)', 3]])).toEqual([]);
+    expect(lowContrast([['checked card border', 'var(--fg-brand)', 'var(--bg)', 3]])).toEqual([]);
   });
 
   test('a card clicked in Safari, where the label passes the click on to its box with detail 0 as a key would, shows no keyboard ring', async () => {

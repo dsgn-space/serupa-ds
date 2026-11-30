@@ -152,9 +152,9 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
   const full = (used: number, limit: number) => (used >= limit * 0.8 ? ', almost full' : '');
 
   return (
-    <div className="min-h-screen bg-surface-sunken text-text">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-surface px-4 py-3">
+      <header className="border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
@@ -182,7 +182,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
                 <div className="flex flex-col gap-1">
                   <p className="m-0 text-lg font-semibold">{plan.name}{cancelled ? <Badge tone="warning" className="ms-2">Canceled</Badge> : null}</p>
                   <p className="m-0">{price} a {plan.interval}</p>
-                  <p className="m-0 text-text-muted">
+                  <p className="m-0 text-fg-muted">
                     {cancelled ? `Active until ${date(plan.renews)}, then it stops. Nothing is deleted.` : `Renews on ${date(plan.renews)} for ${price}.`}
                   </p>
                 </div>
@@ -213,8 +213,8 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
                     {methodText(method)}{method.kind === 'card' ? `, expires ${date(method.expires)}` : ''}
                     {runsOut ? <Badge tone="warning" className="ms-2">Expires soon</Badge> : null}
                   </p> : <p className="m-0">No payment method yet.</p>}
-                  {runsOut ? <p className="m-0 text-text-muted">It runs out before the next payment on {date(plan.renews)}. Update it to keep {plan.name}.</p>
-                    : !method && !cancelled ? <p className="m-0 text-text-muted">Add one before {date(plan.renews)} to keep {plan.name}.</p> : null}
+                  {runsOut ? <p className="m-0 text-fg-muted">It runs out before the next payment on {date(plan.renews)}. Update it to keep {plan.name}.</p>
+                    : !method && !cancelled ? <p className="m-0 text-fg-muted">Add one before {date(plan.renews)} to keep {plan.name}.</p> : null}
                 </div>
                 <Link href={updateCardHref}>{fix}</Link>
               </Card>
@@ -240,7 +240,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
                     </TableRow>
                   ))}</TableBody>
                 </Table>
-              ) : <p className="m-0 text-text-muted">No invoices yet. The first comes on {date(plan.renews)}.</p>}
+              ) : <p className="m-0 text-fg-muted">No invoices yet. The first comes on {date(plan.renews)}.</p>}
             </section>
           </>}
 

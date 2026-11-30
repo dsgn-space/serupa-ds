@@ -95,7 +95,7 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
 
   const list = (items: Session[], scope: string) => byStart(items).map((g) => (
     <section key={`${items[0]?.day}-${g.start}`} aria-labelledby={`${scope}-slot-${g.sessions[0]!.id}`} className="flex flex-col gap-3">
-      <h3 id={`${scope}-slot-${g.sessions[0]!.id}`} className="m-0 text-base font-semibold text-text-muted"><time dateTime={`${g.sessions[0]!.day}T${g.start}`}>{time(g.sessions[0]!.day, g.start)}</time></h3>
+      <h3 id={`${scope}-slot-${g.sessions[0]!.id}`} className="m-0 text-base font-semibold text-fg-muted"><time dateTime={`${g.sessions[0]!.day}T${g.start}`}>{time(g.sessions[0]!.day, g.start)}</time></h3>
       {g.sessions.map((s) => {
         const on = saved.includes(s.id);
         return (
@@ -105,7 +105,7 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
                 <div className="flex min-w-0 flex-col gap-1">
                   <h4 id={`${scope}-session-${s.id}`} className="m-0 text-base font-semibold wrap-break-word">{s.title}</h4>
                   <p className="m-0 text-sm">{s.speakers}</p>
-                  <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-text-muted">
+                  <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-fg-muted">
                     <span>{time(s.day, s.start)} to {time(s.day, s.end)} · {s.room}</span><Badge>{s.track}</Badge>
                   </p>
                 </div>
@@ -121,9 +121,9 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
 
   const mine = sessions.filter((s) => saved.includes(s.id));
   return (
-    <div className="min-h-screen bg-surface-sunken text-text">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme Design Days</p>
         <Link underline="hover" href="#tickets">Tickets</Link>
       </header>
@@ -139,7 +139,7 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
             <Field label="Track">
               <Select value={track} onChange={(e) => setTrack(e.target.value)} options={[{ value: '', label: 'Every track' }, ...tracks.map((t) => ({ value: t, label: t }))]} />
             </Field>
-            <p role="status" id="agenda-count" className="m-0 text-sm text-text-muted">{track ? `${sessionsWords(shown.length)} in ${track}` : `${sessionsWords(shown.length)} in all`}</p>
+            <p role="status" id="agenda-count" className="m-0 text-sm text-fg-muted">{track ? `${sessionsWords(shown.length)} in ${track}` : `${sessionsWords(shown.length)} in all`}</p>
           </div>
           <Tabs defaultValue={days[0]} className="pt-4">
             <TabList aria-label="Days">
@@ -150,7 +150,7 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
               <TabPanel key={d} value={d} className="flex flex-col gap-6 pt-4">
                 <h2 className="m-0 text-lg font-semibold">{dayName(d)}</h2>
                 {list(shown.filter((s) => s.day === d), 'day')}
-                {!shown.some((s) => s.day === d) ? <p className="m-0 text-text-muted">No sessions in this track today.</p> : null}
+                {!shown.some((s) => s.day === d) ? <p className="m-0 text-fg-muted">No sessions in this track today.</p> : null}
               </TabPanel>
             ))}
             <TabPanel value="mine" className="flex flex-col gap-6 pt-4">
@@ -160,7 +160,7 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
                   <p className="m-0 font-semibold">{dayName(d)}</p>
                   {list(mine.filter((s) => s.day === d), 'mine')}
                 </div>
-              )) : <p className="m-0 text-text-muted">Nothing saved yet. Press Save on a session to add it here.</p>}
+              )) : <p className="m-0 text-fg-muted">Nothing saved yet. Press Save on a session to add it here.</p>}
             </TabPanel>
           </Tabs>
           </>)}

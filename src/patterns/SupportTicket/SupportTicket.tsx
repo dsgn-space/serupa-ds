@@ -128,7 +128,7 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
   }, [state]);
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme help</p>
@@ -168,10 +168,10 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
                           <h3 id={`msg-${m.id}`} className="m-0 flex flex-wrap items-baseline gap-x-2 text-sm font-semibold">
                             <span>{who}</span>
                             {/* Yours is named "You" already, so only the time follows; theirs says "Support" too. */}
-                            <span className="font-normal text-text-muted">{mine ? null : 'Support, '}<FormattedDate value={m.at} timeStyle="short" /></span>
+                            <span className="font-normal text-fg-muted">{mine ? null : 'Support, '}<FormattedDate value={m.at} timeStyle="short" /></span>
                           </h3>
                           <p className="m-0 whitespace-pre-line wrap-break-word">{m.body}</p>
-                          {m.files?.length ? <p className="m-0 text-sm text-text-muted">Attached: {m.files.join(', ')}</p> : null}
+                          {m.files?.length ? <p className="m-0 text-sm text-fg-muted">Attached: {m.files.join(', ')}</p> : null}
                         </div>
                       </article>
                     </li>
@@ -189,7 +189,7 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
             ) : (
               <form onSubmit={send} noValidate aria-labelledby="reply-heading" className="flex flex-col gap-4">
                 <h2 id="reply-heading" className="m-0 text-lg font-semibold">Reply</h2>
-                <p className="m-0 text-text-muted">Fields marked * are required.</p>
+                <p className="m-0 text-fg-muted">Fields marked * are required.</p>
                 <Field label="Your reply" id="ticket-reply" hint="We reply within 1 working day." error={problem ?? undefined} required>
                   <Textarea ref={reply} rows={5} maxLength={LIMIT} value={body} onChange={(e) => { setBody(e.target.value); setProblem(null); setFailed(false); }} />
                 </Field>

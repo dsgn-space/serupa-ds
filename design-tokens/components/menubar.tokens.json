@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "The bar's background.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "item-text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "A menu's name (4.5:1 on bg, on the hover and on the open background).",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "item-bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-highlight}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "A menu name's background under the pointer.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "item-bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-secondary-hover}",
+        "$value": "{color.bg-neutral-hover}",
         "$description": "Its background while held down, one step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "item-bg-open": {
         "$type": "color",
-        "$value": "{color.surface-pressed}",
+        "$value": "{color.bg-pressed}",
         "$description": "The background of the name whose menu is open.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.text-disabled}",
+        "$value": "{color.fg-muted}",
         "$description": "Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast).",
         "$extensions": {
           "com.serupa": {

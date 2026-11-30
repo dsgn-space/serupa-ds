@@ -8,7 +8,7 @@ import { SkipLink } from './SkipLink';
 function Page(props: React.ComponentProps<typeof SkipLink>) {
   const target = `${React.useId()}-${props.target || 'main'}`;
   return (
-    <div className="text-sm text-text">
+    <div className="text-sm text-fg">
       <SkipLink {...props} target={target}>{props.children}</SkipLink>
       <p>Press Tab to show the skip link, then Enter to move focus to the main content.</p>
       <nav aria-label="Example" className="flex gap-3 py-2"><a href="#one">One</a><a href="#two">Two</a><a href="#three">Three</a></nav>

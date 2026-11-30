@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.field}",
+        "$value": "{color.bg-control}",
         "$description": "Background",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "bg-readonly": {
         "$type": "color",
-        "$value": "{color.field-readonly}",
+        "$value": "{color.bg-control-disabled}",
         "$description": "Background when read-only or disabled",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The typed text",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.field-border}",
+        "$value": "{color.border-control}",
         "$description": "Border",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "border-hover": {
         "$type": "color",
-        "$value": "{color.field-border-hover}",
+        "$value": "{color.border-control-hover}",
         "$description": "Border on hover",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "placeholder": {
         "$type": "color",
-        "$value": "{color.field-placeholder}",
+        "$value": "{color.fg-muted}",
         "$description": "Placeholder text",
         "$extensions": {
           "com.serupa": {
@@ -64,8 +64,8 @@
       },
       "placeholder-readonly": {
         "$type": "color",
-        "$value": "{color.text-secondary}",
-        "$description": "Gray text in a read-only field (the placeholder, an affix, a count): `text-secondary`, since `field-placeholder` is 4.4:1 on the read-only fill.",
+        "$value": "{color.fg-secondary}",
+        "$description": "Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--textarea-placeholder-readonly"
@@ -84,7 +84,7 @@
       },
       "invalid": {
         "$type": "color",
-        "$value": "{color.field-border-invalid}",
+        "$value": "{color.border-danger}",
         "$description": "Border and ring when invalid",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "count": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The character count under the box, as a Field hint.",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "count-full": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The character count once it reaches `maxLength`",
         "$extensions": {
           "com.serupa": {
@@ -114,7 +114,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border-disabled}",
+        "$value": "{color.border-control}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.text-disabled}",
+        "$value": "{color.fg-muted}",
         "$description": "Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast).",
         "$extensions": {
           "com.serupa": {

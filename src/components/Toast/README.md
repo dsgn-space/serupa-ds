@@ -136,14 +136,14 @@ Each is an optional override: set it on the page or the Toaster. The list lives 
 <!-- token-table:start (made from toast.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--toast-bg` | `surface-raised` | A toast's background. |
+| `--toast-bg` | `bg-raised` | A toast's background. |
 | `--toast-border` | `border-raised` | A toast's border. |
-| `--toast-title-color` | `text` | The title. |
-| `--toast-description-color` | `text-muted` | The description (4.5:1 on surface). |
-| `--toast-icon-info` | `surface-info` | The icon of an info toast (3:1 on surface). |
-| `--toast-icon-success` | `surface-success` | The icon of a success toast. |
-| `--toast-icon-warning` | `surface-warning` | The icon of a warning toast. |
-| `--toast-icon-danger` | `surface-danger` | The icon of a danger toast. |
+| `--toast-title-color` | `fg` | The title. |
+| `--toast-description-color` | `fg-muted` | The description (4.5:1 on surface). |
+| `--toast-icon-info` | `fg-info` | The icon of an info toast (3:1 on surface). |
+| `--toast-icon-success` | `fg-success` | The icon of a success toast. |
+| `--toast-icon-warning` | `fg-warning` | The icon of a warning toast. |
+| `--toast-icon-danger` | `fg-danger` | The icon of a danger toast. |
 | `--toast-focus-ring` | `focus-ring` | The ring around a toast that F8 moved focus to. |
 | `--toast-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 | `--toast-shadow` | `elevation-overlay` | A toast's shadow. |

@@ -74,8 +74,8 @@ Each is an optional override: set it on the page, a container or one HoverCard. 
 <!-- token-table:start (made from hover-card.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--hover-card-bg` | `surface-raised` | The card's background. |
-| `--hover-card-text` | `text` | The card's text (4.5:1 on bg). |
+| `--hover-card-bg` | `bg-raised` | The card's background. |
+| `--hover-card-text` | `fg` | The card's text (4.5:1 on bg). |
 | `--hover-card-border` | `border-raised` | The card's border. |
 | `--hover-card-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 | `--hover-card-shadow` | `elevation-overlay` | The card's shadow. |

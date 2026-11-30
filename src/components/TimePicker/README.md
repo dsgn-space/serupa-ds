@@ -43,12 +43,12 @@ Drawn from the `Disabled` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `field-border`, the clock button in `text-muted` |
-| Hover | `field-border-hover`; the clock button under the pointer takes a `surface-raised-hover` fill, `surface-raised-pressed` while pressed |
+| Rest | `field` background, 1px `border-control`, the clock button in `fg-muted` |
+| Hover | `border-control-hover`; the clock button under the pointer takes a `bg-raised-hover` fill, `bg-raised-pressed` while pressed |
 | Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
-| Read-only | `field-readonly` background, no hover change; still focusable and selectable; the clock button is off with a plain cursor, so the list of times doesn't open |
-| Disabled | `field-readonly` background, `border-disabled` edge and `text-disabled` at full opacity, `not-allowed` cursor; the clock button is off and the list of times doesn't open |
+| Read-only | `bg-control-disabled` background, no hover change; still focusable and selectable; the clock button is off with a plain cursor, so the list of times doesn't open |
+| Disabled | `bg-control-disabled` background, `border-control` edge and `fg-muted` at full opacity, `not-allowed` cursor; the clock button is off and the list of times doesn't open |
 
 ## Behavior
 
@@ -113,16 +113,16 @@ Each is an optional override: set it on the page, a container or one picker. The
 <!-- token-table:start (made from time-picker.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--time-picker-button` | `text-muted` | The clock button's icon (3:1 on the field). |
-| `--time-picker-button-hover` | `text` | The clock button's icon on hover. |
-| `--time-picker-button-bg-hover` | `surface-raised-hover` | The clock button's background on hover, as the other buttons inside fields. |
-| `--time-picker-button-bg-pressed` | `surface-raised-pressed` | The clock button's background while it's held down, one step past hover. |
-| `--time-picker-list-bg` | `surface-raised` | The list's background. |
+| `--time-picker-button` | `fg-muted` | The clock button's icon (3:1 on the field). |
+| `--time-picker-button-hover` | `fg` | The clock button's icon on hover. |
+| `--time-picker-button-bg-hover` | `bg-raised-hover` | The clock button's background on hover, as the other buttons inside fields. |
+| `--time-picker-button-bg-pressed` | `bg-raised-pressed` | The clock button's background while it's held down, one step past hover. |
+| `--time-picker-list-bg` | `bg-raised` | The list's background. |
 | `--time-picker-list-border` | `border-raised` | The list's outline. |
-| `--time-picker-option-color` | `text` | A time in the list. |
-| `--time-picker-option-bg-active` | `surface-highlight` | The highlighted time (pointer or keyboard). |
-| `--time-picker-option-indicator` | `surface-highlight-indicator` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
-| `--time-picker-check` | `text-brand` | The check by the chosen time (3:1 on surface). |
+| `--time-picker-option-color` | `fg` | A time in the list. |
+| `--time-picker-option-bg-active` | `bg-raised-hover` | The highlighted time (pointer or keyboard). |
+| `--time-picker-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
+| `--time-picker-check` | `fg-brand` | The check by the chosen time (3:1 on surface). |
 | `--time-picker-list-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 | `--time-picker-list-shadow` | `elevation-overlay` | The list's shadow. |
 | `--time-picker-list-radius` | `radius-surface` | The list's corners (8px). |

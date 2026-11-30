@@ -26,7 +26,7 @@
   padding-inline: max(var(--dialog-margin, var(--spacing-4)), env(safe-area-inset-left)) max(var(--dialog-margin, var(--spacing-4)), env(safe-area-inset-right));
   border: var(--spacing-0);
   background: transparent;
-  color: var(--dialog-text, var(--text));
+  color: var(--dialog-text, var(--fg));
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   line-height: var(--text-sm--line-height);
@@ -53,9 +53,8 @@
   max-width: var(--sizing-full);
   max-height: var(--sizing-full);
   padding: var(--dialog-padding, var(--space-surface));
-  background: var(--dialog-bg, var(--surface-raised)); --surface-behind: var(--dialog-bg, var(--surface-raised)); --border: var(--dialog-divider, var(--border-raised));
-  --srp-row-hover: var(--dialog-row-bg-hover, var(--surface-raised-hover));   /* a List or InlineEdit row in it, hovered or selected */
-  --field: var(--dialog-field-bg, var(--field-raised)); --field-placeholder: var(--dialog-field-placeholder, var(--field-raised-placeholder));   /* its form fields, a step up from it in dark */
+  background: var(--dialog-bg, var(--bg-raised)); --surface-behind: var(--dialog-bg, var(--bg-raised)); --border: var(--dialog-divider, var(--border-raised));
+  --srp-row-hover: var(--dialog-row-bg-hover, var(--bg-raised-hover));   /* a List or InlineEdit row in it, hovered or selected */
   border-radius: var(--dialog-radius, var(--radius-container));
   box-shadow: var(--dialog-shadow, var(--elevation-modal));
 }
@@ -83,8 +82,8 @@
 /* Long words wrap inside the panel rather than overflow it. */
 .srp-dialog__panel { overflow-wrap: anywhere; }
 .srp-dialog__heading { display: flex; flex-direction: column; gap: var(--spacing-1); flex: auto; min-width: var(--spacing-0); }
-.srp-dialog__title { text-wrap: balance; margin: var(--spacing-0); font-family: var(--font-heading, var(--font-sans)), var(--font-sans); color: var(--dialog-title-color, var(--text)); font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--dialog-title-weight, var(--font-semibold)); }
-.srp-dialog__description { margin: var(--spacing-0); color: var(--dialog-description-color, var(--text-muted)); }
+.srp-dialog__title { text-wrap: balance; margin: var(--spacing-0); font-family: var(--font-heading, var(--font-sans)), var(--font-sans); color: var(--dialog-title-color, var(--fg)); font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--dialog-title-weight, var(--font-semibold)); }
+.srp-dialog__description { margin: var(--spacing-0); color: var(--dialog-description-color, var(--fg-muted)); }
 /* The × centers on the title's first line (28px), not on its top: 2px down, as Tour's and Alert's sit on theirs. */
 .srp-dialog__close { --srp-dialog-close-nudge: calc((var(--text-lg--line-height) - var(--control-height-sm)) / 2); flex-shrink: 0; margin-block-start: var(--srp-dialog-close-nudge); }
 /* Room for a focus ring on every side: the body scrolls, so it clips, and a control at its edge would lose part of

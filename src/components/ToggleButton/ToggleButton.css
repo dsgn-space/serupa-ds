@@ -6,20 +6,20 @@
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]) {
-  background: var(--toggle-button-bg-pressed, var(--surface-brand-subtle)); color: var(--toggle-button-text-pressed, var(--text-brand));
+  background: var(--toggle-button-bg-pressed, var(--bg-selected)); color: var(--toggle-button-text-pressed, var(--fg-brand));
 }
 @media (hover: hover) {
   .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]):hover:not(:disabled, [aria-disabled="true"]) {
-    background: var(--toggle-button-bg-pressed, var(--surface-brand-subtle)); color: var(--toggle-button-text-pressed, var(--text-brand));
+    background: var(--toggle-button-bg-pressed, var(--bg-selected)); color: var(--toggle-button-text-pressed, var(--fg-brand));
   }
 }
-.srp-toggle-button.srp-btn--outline.srp-toggle-button:where([aria-pressed="true"]) { border-color: var(--toggle-button-border-pressed, var(--text-brand)); }
+.srp-toggle-button.srp-btn--outline.srp-toggle-button:where([aria-pressed="true"]) { border-color: var(--toggle-button-border-pressed, var(--border-brand)); }
 /* Held down, an on toggle takes a step past its fill, as every Button variant does (Button's held fills). */
 .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]):is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) {
-  background: var(--toggle-button-bg-pressed-held, var(--surface-brand-subtle-pressed)); color: var(--toggle-button-text-pressed-held, var(--text-brand-hover));
+  background: var(--toggle-button-bg-pressed-held, var(--bg-selected-pressed)); color: var(--toggle-button-text-pressed-held, var(--fg-brand-hover));
 }
 .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]):is(:disabled, [aria-disabled="true"]) {
-  background: var(--toggle-button-bg-pressed-disabled, var(--surface-highlight)); color: var(--toggle-button-text-pressed-disabled, var(--text-muted));
+  background: var(--toggle-button-bg-pressed-disabled, var(--bg-raised-hover)); color: var(--toggle-button-text-pressed-disabled, var(--fg-muted));
   --srp-btn-depth: var(--shadow-none);
 }
 .srp-toggle-button.srp-btn--outline.srp-toggle-button:where([aria-pressed="true"]):is(:disabled, [aria-disabled="true"]) { border-color: var(--toggle-button-border-pressed-disabled, var(--border-strong)); }

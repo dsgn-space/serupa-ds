@@ -171,7 +171,7 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
 
   const h2 = 'm-0 text-lg font-semibold';
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme Clinic</p>
@@ -196,10 +196,10 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
               ) : (
                 <form onSubmit={book} noValidate className="grid items-start gap-6 md:grid-cols-3">
                   <div className="flex flex-col gap-8 md:col-span-2">
-                    <p className="m-0 text-text-muted">Fields marked * are required.</p>
+                    <p className="m-0 text-fg-muted">Fields marked * are required.</p>
                     <section aria-labelledby="day" className="flex flex-col gap-4">
                       <h2 id="day" className={h2}>Day</h2>
-                      <p className="m-0 text-sm text-text-muted">Days with no free times are struck through.</p>
+                      <p className="m-0 text-sm text-fg-muted">Days with no free times are struck through.</p>
                       <Calendar ref={calendar} className="self-start" aria-labelledby="day" value={picked} onValueChange={pickDay} min={today}
                         defaultMonth={day(first ?? today)} isDateDisabled={closed} />
                       {picked ? <p id="free-times" className="m-0" role="status">{freeCount === 1 ? '1 time free' : `${formatNumber(freeCount, locale)} times free`} on {dayName(picked)}.</p> : null}

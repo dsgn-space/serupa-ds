@@ -105,7 +105,7 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
   const bellName = unread ? `Notifications, ${formatNumber(unread, locale)} unread` : 'Notifications';
 
   return (
-    <div className="min-h-screen bg-surface-sunken text-text">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
       <Navbar brand="Acme" actions={
         <Button variant="ghost" startIcon="notifications" aria-label={bellName} onClick={() => setOpen(true)}>
@@ -127,13 +127,13 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
           <div className="flex flex-wrap items-center justify-between gap-3">
             <SegmentedControl aria-label="Show" value={filter} onValueChange={setFilter}
               options={[{ value: 'all', label: 'All' }, { value: 'unread', label: 'Unread' }]} />
-            <p role="status" className="m-0 text-sm text-text-muted">{loadFailed ? '' : loading ? 'Loading notifications' : unread ? `${formatNumber(unread, locale)} unread` : 'All caught up'}</p>
+            <p role="status" className="m-0 text-sm text-fg-muted">{loadFailed ? '' : loading ? 'Loading notifications' : unread ? `${formatNumber(unread, locale)} unread` : 'All caught up'}</p>
           </div>
           {loadFailed ? (
             <EmptyLoadFailed title="Couldn’t load your notifications" onRetry={() => onRetry?.()} headingLevel={2} />
           ) : loading ? (
             // Placeholder rows the shape of a notification; the status above says it's loading, so they're pictures only.
-            <ul role="list" aria-busy="true" aria-label="All notifications" className="m-0 flex list-none flex-col gap-4 rounded-lg border border-border bg-surface p-4">
+            <ul role="list" aria-busy="true" aria-label="All notifications" className="m-0 flex list-none flex-col gap-4 rounded-lg border border-border bg-bg p-4">
               {[0, 1, 2].map((i) => <li key={i}><Skeleton shape="text" size="sm" lines={2} label="" /></li>)}
             </ul>
           ) : !items.length ? (
@@ -155,7 +155,7 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
               ); }} />
             </List>
           ) : (
-            <p className="m-0 rounded-lg border border-border bg-surface p-6 text-center text-text-muted">No unread notifications. You’re all caught up.</p>
+            <p className="m-0 rounded-lg border border-border bg-bg p-6 text-center text-fg-muted">No unread notifications. You’re all caught up.</p>
           )}
         </Stack>
       </Container>

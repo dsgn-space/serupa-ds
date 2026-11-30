@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.surface-danger-subtle}",
+        "$value": "{color.bg-danger-subtle}",
         "$description": "The background: the danger tint a danger Alert has.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The heading and description (4.5:1 on bg).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.surface-danger}",
+        "$value": "{color.border-danger}",
         "$description": "The border, which marks it as errors.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "link": {
         "$type": "color",
-        "$value": "{color.text-danger}",
+        "$value": "{color.fg-danger}",
         "$description": "Each error's link (4.5:1 on bg).",
         "$extensions": {
           "com.serupa": {

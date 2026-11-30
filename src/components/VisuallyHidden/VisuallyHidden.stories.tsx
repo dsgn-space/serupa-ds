@@ -7,7 +7,7 @@ const meta = {
   title: 'Components/Layout and type/VisuallyHidden',
   component: VisuallyHidden,
   args: { children: 'unread messages' },
-  render: (args) => <p className="text-sm text-text">3 <VisuallyHidden {...args} /> <span aria-hidden>(a screen reader says "3 unread messages")</span></p>,
+  render: (args) => <p className="text-sm text-fg">3 <VisuallyHidden {...args} /> <span aria-hidden>(a screen reader says "3 unread messages")</span></p>,
 } satisfies Meta<typeof VisuallyHidden>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 export const IconLabel: Story = {
-  render: () => <a href="#" className="inline-flex text-text"><Icon name="settings" /><VisuallyHidden>Settings</VisuallyHidden></a>,
+  render: () => <a href="#" className="inline-flex text-fg"><Icon name="settings" /><VisuallyHidden>Settings</VisuallyHidden></a>,
 };
 
 // The content it skips to is the example's own (useId), so the link stays inside it wherever it's shown.
@@ -23,9 +23,9 @@ export const SkipLink: Story = {
   render: function Render() {
     const content = React.useId();
     return (
-      <div className="text-sm text-text">
+      <div className="text-sm text-fg">
         <p>Press Tab to show the skip link.</p>
-        <VisuallyHidden focusable as="div"><a href={`#${content}`} className="text-text-brand underline">Skip to content</a></VisuallyHidden>
+        <VisuallyHidden focusable as="div"><a href={`#${content}`} className="text-fg-brand underline">Skip to content</a></VisuallyHidden>
         <div id={content} tabIndex={-1}>The content.</div>
       </div>
     );
@@ -38,5 +38,5 @@ export const DoRightAfter: Story = { name: 'Do: put it right after what it expla
 /** Don't: hidden words far from what they explain, which then read out of order. */
 export const DontFarAway: Story = { tags: ['!visual'],
   name: "Don't: put it far from what it explains",
-  render: () => <p className="text-sm text-text"><VisuallyHidden>unread messages</VisuallyHidden> In your inbox: 3</p>,
+  render: () => <p className="text-sm text-fg"><VisuallyHidden>unread messages</VisuallyHidden> In your inbox: 3</p>,
 };

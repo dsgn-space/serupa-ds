@@ -5,7 +5,7 @@
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-navbar:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
-.srp-navbar { --srp-bar: var(--highlight-indicator-width); position: relative; background: var(--navbar-bg, var(--surface)); --surface-behind: var(--navbar-bg, var(--surface)); border-bottom: var(--navbar-border-width, var(--border-width-1)) solid var(--navbar-border, var(--border)); font-family: var(--font-sans); }
+.srp-navbar { --srp-bar: var(--highlight-indicator-width); position: relative; background: var(--navbar-bg, var(--bg)); --surface-behind: var(--navbar-bg, var(--bg)); border-bottom: var(--navbar-border-width, var(--border-width-1)) solid var(--navbar-border, var(--border)); font-family: var(--font-sans); }
 /* Stuck to the top, the bar's fill runs up under a phone's status bar and notch, its content below them. */
 .srp-navbar--sticky { position: sticky; top: 0; z-index: var(--navbar-z-index, var(--z-40)); padding-top: env(safe-area-inset-top); }
 /* Sticky, the bar lifts once the page scrolls under it (149): a shadow fades in over the first bar height of
@@ -37,26 +37,26 @@
 }
 @keyframes srp-navbar-condense { to { translate: var(--spacing-0) calc(var(--spacing-0) - var(--srp-navbar-cut)); } }
 @keyframes srp-navbar-recenter { to { translate: var(--spacing-0) var(--srp-navbar-half); } }
-@keyframes srp-navbar-lift { to { box-shadow: var(--navbar-shadow-scrolled, var(--elevation-raised)); background-color: var(--navbar-bg-scrolled, var(--surface-raised)); --surface-behind: var(--navbar-bg-scrolled, var(--surface-raised)); } }
+@keyframes srp-navbar-lift { to { box-shadow: var(--navbar-shadow-scrolled, var(--elevation-raised)); background-color: var(--navbar-bg-scrolled, var(--bg-raised)); --surface-behind: var(--navbar-bg-scrolled, var(--bg-raised)); } }
 /* What the keyboard focuses, or a #link jumps to, scrolls into view below a sticky bar, not under it (WCAG 2.4.11).
    Navbar measures the bar into --srp-navbar-offset; until then, the default bar height. */
 :root:has(.srp-navbar--sticky) { scroll-padding-top: var(--srp-navbar-offset, var(--navbar-height, var(--spacing-16))); }
 .srp-navbar__inner { display: flex; align-items: center; gap: var(--navbar-gap, var(--spacing-6)); height: var(--navbar-height, var(--spacing-16)); }
-.srp-navbar__brand { display: flex; align-items: center; flex-shrink: 0; color: var(--navbar-brand-text, var(--text)); font-weight: var(--font-semibold); }
+.srp-navbar__brand { display: flex; align-items: center; flex-shrink: 0; color: var(--navbar-brand-text, var(--fg)); font-weight: var(--font-semibold); }
 .srp-navbar__nav { flex: auto; min-width: var(--spacing-0); }
 .srp-navbar__links { display: flex; align-items: center; gap: var(--navbar-link-gap, var(--spacing-1)); margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }
 .srp-navbar__link {
   display: flex; align-items: center; padding: var(--navbar-link-padding-y, var(--spacing-2)) var(--navbar-link-padding-x, var(--spacing-3));
-  border-radius: var(--navbar-link-radius, var(--radius-control)); color: var(--navbar-link-text, var(--text-muted));
+  border-radius: var(--navbar-link-radius, var(--radius-control)); color: var(--navbar-link-text, var(--fg-muted));
   font-size: var(--navbar-link-size, var(--text-sm)); line-height: var(--text-sm--line-height); font-weight: var(--navbar-link-weight, var(--font-medium)); text-decoration: none; white-space: nowrap;
   transition: background-color var(--motion-hover) var(--ease-move), color var(--motion-hover) var(--ease-move);
 }
-@media (hover: hover) { .srp-navbar__link:hover { background: var(--navbar-link-bg-hover, var(--surface-hover)); --surface-behind: var(--navbar-link-bg-hover, var(--surface-hover)); color: var(--navbar-link-text-hover, var(--text)); } }
+@media (hover: hover) { .srp-navbar__link:hover { background: var(--navbar-link-bg-hover, var(--bg-hover)); --surface-behind: var(--navbar-link-bg-hover, var(--bg-hover)); color: var(--navbar-link-text-hover, var(--fg)); } }
 /* Pressed: one step past hover while held, at once (no fade in); letting go fades back. */
-.srp-navbar__link:active { background: var(--navbar-link-bg-pressed, var(--surface-pressed)); color: var(--navbar-link-text-hover, var(--text)); transition-duration: var(--duration-0); }
+.srp-navbar__link:active { background: var(--navbar-link-bg-pressed, var(--bg-pressed)); color: var(--navbar-link-text-hover, var(--fg)); transition-duration: var(--duration-0); }
 /* The current page: shaded, and one step darker under the pointer. With more contrast, a bar along the bottom that hover never draws. */
-.srp-navbar__link:where([data-current]) { background: var(--navbar-link-bg-active, var(--surface-secondary)); color: var(--navbar-link-text-active, var(--text)); box-shadow: inset 0 calc(var(--spacing-0) - var(--highlight-indicator-width)) 0 var(--navbar-link-indicator, var(--surface-highlight-indicator)); }
-@media (hover: hover) { .srp-navbar__link:where([data-current]):hover { background: var(--navbar-link-bg-active-hover, var(--surface-secondary-hover)); } }
+.srp-navbar__link:where([data-current]) { background: var(--navbar-link-bg-active, var(--bg-neutral)); color: var(--navbar-link-text-active, var(--fg)); box-shadow: inset 0 calc(var(--spacing-0) - var(--highlight-indicator-width)) 0 var(--navbar-link-indicator, var(--fg)); }
+@media (hover: hover) { .srp-navbar__link:where([data-current]):hover { background: var(--navbar-link-bg-active-hover, var(--bg-neutral-hover)); } }
 /* Forced colors drop the background and color, so the current page gets an outline. */
 @media (forced-colors: active) { .srp-navbar__link:where([data-current]), .srp-navbar__link[aria-current="page"], .srp-navbar__menu-link:where([data-current]), .srp-navbar__menu-link[aria-current="page"] { outline: var(--outline-width-2) solid CanvasText; } }
 .srp-navbar__link:focus-visible, .srp-navbar__menu-link:focus-visible { outline: var(--focus-ring-width) solid var(--navbar-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
@@ -67,27 +67,27 @@
 .srp-navbar__menu[data-state="open"] .srp-navbar__chevron { rotate: var(--srp-navbar-turn); }
 .srp-navbar__menu-panel {
   position: absolute; top: var(--sizing-full); inset-inline: 0; z-index: var(--navbar-z-index, var(--z-40)); padding-block: var(--spacing-6);
-  background: var(--navbar-menu-bg, var(--surface-raised)); --surface-behind: var(--navbar-menu-bg, var(--surface-raised)); --border: var(--navbar-menu-divider, var(--border-raised)); border-bottom: var(--navbar-border-width, var(--border-width-1)) solid var(--navbar-menu-border, var(--border));
+  background: var(--navbar-menu-bg, var(--bg-raised)); --surface-behind: var(--navbar-menu-bg, var(--bg-raised)); --border: var(--navbar-menu-divider, var(--border-raised)); border-bottom: var(--navbar-border-width, var(--border-width-1)) solid var(--navbar-menu-border, var(--border));
   box-shadow: var(--navbar-menu-shadow, var(--elevation-overlay));
   opacity: var(--opacity-100); transition: opacity var(--motion-enter-sm) var(--ease-enter);
 }
 @starting-style { .srp-navbar__menu-panel:not([hidden]) { opacity: var(--opacity-0); } }
 .srp-navbar__menu-panel[hidden] { display: none; }
 .srp-navbar__menu-inner { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--spacing-56), 1fr)); gap: var(--spacing-6); }
-.srp-navbar__menu-title { margin-block-end: var(--spacing-2); padding-inline: var(--spacing-3); color: var(--navbar-menu-title-text, var(--text-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-semibold); }
+.srp-navbar__menu-title { margin-block-end: var(--spacing-2); padding-inline: var(--spacing-3); color: var(--navbar-menu-title-text, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-semibold); }
 .srp-navbar__menu-list { display: flex; flex-direction: column; gap: var(--spacing-1); margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }
 .srp-navbar__menu-link {
   display: flex; flex-direction: column; gap: var(--spacing-0\.5); padding: var(--spacing-2) var(--spacing-3); border-radius: var(--navbar-link-radius, var(--radius-control));
-  color: var(--navbar-menu-link-text, var(--text)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-decoration: none; overflow-wrap: anywhere;
+  color: var(--navbar-menu-link-text, var(--fg)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-decoration: none; overflow-wrap: anywhere;
   transition: background-color var(--motion-hover) var(--ease-move);
 }
 /* The panel floats, so a link under the pointer takes the raised hover step: still a step under the current link's fill. */
-@media (hover: hover) { .srp-navbar__menu-link:hover { background: var(--navbar-menu-link-bg-hover, var(--surface-raised-hover)); --surface-behind: var(--navbar-menu-link-bg-hover, var(--surface-raised-hover)); } }
-.srp-navbar__menu-link:active { background: var(--navbar-link-bg-pressed, var(--surface-pressed)); transition-duration: var(--duration-0); }
-.srp-navbar__menu-link:where([data-current]) { background: var(--navbar-link-bg-active, var(--surface-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--navbar-link-indicator, var(--surface-highlight-indicator)); }
-@media (hover: hover) { .srp-navbar__menu-link:where([data-current]):hover { background: var(--navbar-link-bg-active-hover, var(--surface-secondary-hover)); } }
+@media (hover: hover) { .srp-navbar__menu-link:hover { background: var(--navbar-menu-link-bg-hover, var(--bg-raised-hover)); --surface-behind: var(--navbar-menu-link-bg-hover, var(--bg-raised-hover)); } }
+.srp-navbar__menu-link:active { background: var(--navbar-link-bg-pressed, var(--bg-pressed)); transition-duration: var(--duration-0); }
+.srp-navbar__menu-link:where([data-current]) { background: var(--navbar-link-bg-active, var(--bg-neutral)); box-shadow: inset var(--srp-bar) 0 0 var(--navbar-link-indicator, var(--fg)); }
+@media (hover: hover) { .srp-navbar__menu-link:where([data-current]):hover { background: var(--navbar-link-bg-active-hover, var(--bg-neutral-hover)); } }
 .srp-navbar__menu-name { font-weight: var(--font-medium); }
-.srp-navbar__menu-desc { color: var(--navbar-menu-desc-text, var(--text-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
+.srp-navbar__menu-desc { color: var(--navbar-menu-desc-text, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
 .srp-navbar__actions { display: flex; align-items: center; gap: var(--spacing-2); flex-shrink: 0; margin-inline-start: auto; }
 .srp-navbar__toggle { display: none; }
 /* Print: the page is narrower than the screen the links were laid out for, and nothing measures it again, so the
@@ -99,7 +99,7 @@
   .srp-navbar__links { flex-wrap: wrap; }
 }
 @media (max-width: 767.98px) {
-  .srp-navbar__nav { display: none; position: absolute; top: var(--sizing-full); inset-inline: 0; z-index: var(--navbar-z-index, var(--z-40)); background: var(--navbar-bg, var(--surface)); --surface-behind: var(--navbar-bg, var(--surface)); border-bottom: var(--navbar-border-width, var(--border-width-1)) solid var(--navbar-border, var(--border)); padding: var(--spacing-2) var(--container-padding-x, var(--spacing-4));
+  .srp-navbar__nav { display: none; position: absolute; top: var(--sizing-full); inset-inline: 0; z-index: var(--navbar-z-index, var(--z-40)); background: var(--navbar-bg, var(--bg)); --surface-behind: var(--navbar-bg, var(--bg)); border-bottom: var(--navbar-border-width, var(--border-width-1)) solid var(--navbar-border, var(--border)); padding: var(--spacing-2) var(--container-padding-x, var(--spacing-4));
     /* More links than fit below the bar scroll inside the panel, not behind a sticky bar out of reach. */
     max-height: calc(var(--sizing-dvh) - var(--srp-navbar-offset, var(--navbar-height, var(--spacing-16)))); overflow-y: auto; overscroll-behavior: contain;
     /* Its last link clears a phone's home bar when the panel reaches the bottom of the screen. */
@@ -138,7 +138,7 @@
 }
 /* Wider than 768px, the same when the links don't fit between the brand and the actions (seven links, long German
    labels): Navbar measures and sets data-fold. The rules are the ones above, with their reasons there. */
-.srp-navbar[data-fold] .srp-navbar__nav { display: none; position: absolute; top: var(--sizing-full); inset-inline: 0; z-index: var(--navbar-z-index, var(--z-40)); background: var(--navbar-bg, var(--surface)); --surface-behind: var(--navbar-bg, var(--surface)); border-bottom: var(--navbar-border-width, var(--border-width-1)) solid var(--navbar-border, var(--border)); padding: var(--spacing-2) var(--container-padding-x, var(--spacing-4));
+.srp-navbar[data-fold] .srp-navbar__nav { display: none; position: absolute; top: var(--sizing-full); inset-inline: 0; z-index: var(--navbar-z-index, var(--z-40)); background: var(--navbar-bg, var(--bg)); --surface-behind: var(--navbar-bg, var(--bg)); border-bottom: var(--navbar-border-width, var(--border-width-1)) solid var(--navbar-border, var(--border)); padding: var(--spacing-2) var(--container-padding-x, var(--spacing-4));
   max-height: calc(var(--sizing-dvh) - var(--srp-navbar-offset, var(--navbar-height, var(--spacing-16)))); overflow-y: auto; overscroll-behavior: contain;
   padding-bottom: max(var(--spacing-2), env(safe-area-inset-bottom)); }
 .srp-navbar[data-fold][data-state="open"] .srp-navbar__nav { display: block; }

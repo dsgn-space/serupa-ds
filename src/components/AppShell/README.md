@@ -87,11 +87,11 @@ Each is an optional override: set it on the page, a container or one AppShell. T
 <!-- token-table:start (made from app-shell.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--app-shell-bg` | `surface` | The page's background, and main's with background="plain". |
-| `--app-shell-bg-muted` | `surface-sunken` | main's background with background="muted". |
-| `--app-shell-text` | `text` | The text (4.5:1 on bg and bg-muted). |
+| `--app-shell-bg` | `bg` | The page's background, and main's with background="plain". |
+| `--app-shell-bg-muted` | `bg-sunken` | main's background with background="muted". |
+| `--app-shell-text` | `fg` | The text (4.5:1 on bg and bg-muted). |
 | `--app-shell-border` | `border` | The line above the footer. |
-| `--app-shell-footer-text` | `text-muted` | The footer's text (4.5:1 on bg). |
+| `--app-shell-footer-text` | `fg-muted` | The footer's text (4.5:1 on bg). |
 | `--app-shell-padding` | `spacing-4` | Padding around main's content on small screens (16px). |
 | `--app-shell-padding-sm` | `spacing-6` | Padding around main's content from 640px (24px). |
 | `--app-shell-padding-lg` | `spacing-8` | Padding around main's content from 1024px (32px). |

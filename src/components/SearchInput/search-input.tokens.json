@@ -4,7 +4,7 @@
     "color": {
       "icon": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The search icon (3:1 on the field).",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "clear": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The clear button's icon.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "clear-hover": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The clear button's icon on hover.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "clear-bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-raised-hover}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "The clear button's background on hover.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "clear-bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-raised-pressed}",
+        "$value": "{color.bg-raised-pressed}",
         "$description": "The clear button's background while it's held down, one step past hover.",
         "$extensions": {
           "com.serupa": {

@@ -42,7 +42,7 @@ Drawn from the `Open` story.
 1. **Button** (`.srp-cascade-select__button`): the chosen path, joined with ›, or the placeholder; a chevron at the end.
 2. **Panel** (`.srp-cascade-select__panel`): a dialog holding one column per level.
 3. **Column** (`.srp-cascade-select__column`): its level's name (`levels`, or "Level 2") over a listbox of options, scrolling on its own past 288px.
-4. **Option** (`.srp-cascade-select__option`): the highlighted one in each column is `surface-brand-subtle`; one with children ends in a chevron, the chosen last step in a check.
+4. **Option** (`.srp-cascade-select__option`): the highlighted one in each column is `bg-brand-subtle`; one with children ends in a chevron, the chosen last step in a check.
 
 ## Usage
 
@@ -57,13 +57,13 @@ Drawn from the `Open` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `field-border`, the chevron in `text-muted` |
+| Rest | `field` background, 1px `border-control`, the chevron in `fg-muted` |
 | Placeholder | "Choose…" (or `placeholder`) in the `placeholder` color |
-| Hover | `field-border-hover` |
+| Hover | `border-control-hover` |
 | Focus | Like the other fields: the border and a 1px ring hugging it take the `focus-ring` color (danger when invalid), and stay while the panel is open; inside the panel, an outline on the focused option or column |
 | Open | The panel under the button (above it when there's no room), fading in |
 | Invalid | `danger` border, and `aria-invalid` |
-| Disabled | `field-readonly` background, `border-disabled` edge and `text-disabled` at full opacity, `not-allowed` cursor; it doesn't open |
+| Disabled | `bg-control-disabled` background, `border-control` edge and `fg-muted` at full opacity, `not-allowed` cursor; it doesn't open |
 | Loading | "Loading…" in the next column |
 
 ### Do and don't
@@ -76,7 +76,7 @@ Drawn from the `Open` story.
 - **Role and name:** the button is a `combobox` with `aria-haspopup="dialog"` and `aria-expanded`, named by a Field, a `<label>` or `aria-label`; the panel is a `dialog` named the same way. Each column is a `listbox` named by its level, and the highlighted option in each is `aria-selected`. An option with children is described as "More options: press Right arrow" (Left in right-to-left text).
 - **Long paths:** a chosen path or placeholder that doesn't fit ends in an ellipsis and shows whole on hover and on the button's keyboard focus ([TruncatedText](../TruncatedText/README.md)); the button reads all of it.
 - **Keyboard:** see the table. Focus moves into the panel when it opens, onto the chosen option, and back to the button when it closes.
-- **Contrast:** text and placeholder keep 4.5:1 on `field`, the chevron 3:1; option text and level names 4.5:1 on the panel and the highlight; the check 3:1, in every theme (`CascadeSelect.test.tsx`). The resting border is soft on purpose (`field-border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
+- **Contrast:** text and placeholder keep 4.5:1 on `field`, the chevron 3:1; option text and level names 4.5:1 on the panel and the highlight; the check 3:1, in every theme (`CascadeSelect.test.tsx`). The resting border is soft on purpose (`border-control`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
 - **What's still yours:** a name for it (Field, `<label>` or `aria-label`), `levels` that say what each column is, and the error text when a required choice is missing.
 
 ### Keyboard
@@ -123,27 +123,27 @@ Each is an optional override: set it on the page, a container or one CascadeSele
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--cascade-select-bg` | `field` | The button's background. |
-| `--cascade-select-text` | `text` | The chosen path and the options (4.5:1). |
-| `--cascade-select-placeholder` | `field-placeholder` | The placeholder (4.5:1 on bg). |
-| `--cascade-select-placeholder-readonly` | `text-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `text-secondary`, since `field-placeholder` is 4.4:1 on the read-only fill. |
-| `--cascade-select-border` | `field-border` | The button's outline (3:1). |
-| `--cascade-select-border-hover` | `field-border-hover` | Its outline under the pointer. |
-| `--cascade-select-invalid` | `field-border-invalid` | The outline when invalid. |
-| `--cascade-select-bg-disabled` | `field-readonly` | The button's background when read-only or disabled. |
-| `--cascade-select-icon` | `text-muted` | The chevron (3:1). |
-| `--cascade-select-muted` | `text-muted` | Level names, notes and the children chevrons (4.5:1 on the panel). |
-| `--cascade-select-check` | `text-brand` | The chosen last step's check (3:1). |
+| `--cascade-select-bg` | `bg-control` | The button's background. |
+| `--cascade-select-text` | `fg` | The chosen path and the options (4.5:1). |
+| `--cascade-select-placeholder` | `fg-muted` | The placeholder (4.5:1 on bg). |
+| `--cascade-select-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
+| `--cascade-select-border` | `border-control` | The button's outline (3:1). |
+| `--cascade-select-border-hover` | `border-control-hover` | Its outline under the pointer. |
+| `--cascade-select-invalid` | `border-danger` | The outline when invalid. |
+| `--cascade-select-bg-disabled` | `bg-control-disabled` | The button's background when read-only or disabled. |
+| `--cascade-select-icon` | `fg-muted` | The chevron (3:1). |
+| `--cascade-select-muted` | `fg-muted` | Level names, notes and the children chevrons (4.5:1 on the panel). |
+| `--cascade-select-check` | `fg-brand` | The chosen last step's check (3:1). |
 | `--cascade-select-focus-ring` | `focus-ring` | The ring around the focused button, column or option. |
-| `--cascade-select-panel-bg` | `surface-raised` | The panel's background. |
+| `--cascade-select-panel-bg` | `bg-raised` | The panel's background. |
 | `--cascade-select-panel-border` | `border-raised` | The panel's outline. |
 | `--cascade-select-divider` | `border` | The line between columns. |
-| `--cascade-select-option-hover` | `surface-highlight` | An option under the pointer, as Combobox's and Menu's. |
-| `--cascade-select-option-bg-pressed` | `surface-pressed` | An option's background while it's held down, one step past hover. |
-| `--cascade-select-option-on` | `surface-brand-subtle` | The highlighted option in each column. |
-| `--cascade-select-option-indicator` | `text-brand` | The 2px bar at the start of each option on the chosen path (3:1 on option-on). |
-| `--cascade-select-border-disabled` | `border-disabled` | Disabled: the edge. |
-| `--cascade-select-text-disabled` | `text-disabled` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--cascade-select-option-hover` | `bg-raised-hover` | An option under the pointer, as Combobox's and Menu's. |
+| `--cascade-select-option-bg-pressed` | `bg-pressed` | An option's background while it's held down, one step past hover. |
+| `--cascade-select-option-on` | `bg-selected` | The highlighted option in each column. |
+| `--cascade-select-option-indicator` | `border-brand` | The 2px bar at the start of each option on the chosen path (3:1 on option-on). |
+| `--cascade-select-border-disabled` | `border-control` | Disabled: the edge. |
+| `--cascade-select-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--cascade-select-panel-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 
 **Radius**

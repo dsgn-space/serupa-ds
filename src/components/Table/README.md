@@ -181,22 +181,22 @@ Each is an optional override: set it on the page, a container or one table's fra
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--table-bg` | `surface` | The table's background. |
-| `--table-text` | `text` | Cell text. |
+| `--table-bg` | `bg` | The table's background. |
+| `--table-text` | `fg` | Cell text. |
 | `--table-border` | `border` | The frame and the lines between rows. |
-| `--table-header-bg` | `surface-sunken` | The header row's background. |
-| `--table-header-text` | `text-muted` | Header text (4.5:1 on header-bg). |
-| `--table-text-muted-shaded` | `text-secondary` | Gray text in a hovered, striped or selected row, where `text-muted` would fall under 4.5:1 on the shaded fill; it reaches muted text in your cells too. |
-| `--table-avatar-bg-shaded` | `surface-secondary-hover` | An Avatar's fill in a hovered, striped or selected row: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade. |
-| `--table-row-bg-hover` | `surface-hover` | A body row on hover, and every other row when striped (muted text keeps 4.5:1). |
-| `--table-row-bg-pressed` | `surface-pressed` | A linked row's background while it is held down, a step past its hover, as a List row's. |
-| `--table-row-bg-selected` | `surface-hover` | A selected row's background. |
-| `--table-row-indicator-selected` | `surface-highlight-indicator` | The bar at the start of a selected row. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
+| `--table-header-bg` | `bg-sunken` | The header row's background. |
+| `--table-header-text` | `fg-muted` | Header text (4.5:1 on header-bg). |
+| `--table-text-muted-shaded` | `fg-secondary` | Gray text in a hovered, striped or selected row, where `fg-muted` would fall under 4.5:1 on the shaded fill; it reaches muted text in your cells too. |
+| `--table-avatar-bg-shaded` | `bg-neutral-hover` | An Avatar's fill in a hovered, striped or selected row: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade. |
+| `--table-row-bg-hover` | `bg-hover` | A body row on hover, and every other row when striped (muted text keeps 4.5:1). |
+| `--table-row-bg-pressed` | `bg-pressed` | A linked row's background while it is held down, a step past its hover, as a List row's. |
+| `--table-row-bg-selected` | `bg-hover` | A selected row's background. |
+| `--table-row-indicator-selected` | `fg` | The bar at the start of a selected row. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--table-focus-ring` | `focus-ring` | The keyboard focus ring (sort buttons, a scrolling table). |
-| `--table-sort-bg-pressed` | `surface-pressed` | A sortable header's fill while it's held down. |
-| `--table-action-bar-bg` | `surface-brand-subtle` | TableActionBar's background. |
-| `--table-action-bar-text` | `text` | TableActionBar's count (4.5:1 on its background). |
-| `--table-resize-active` | `text-brand` | A column's resize handle on hover, while dragged and on focus. |
+| `--table-sort-bg-pressed` | `bg-pressed` | A sortable header's fill while it's held down. |
+| `--table-action-bar-bg` | `bg-brand-subtle` | TableActionBar's background. |
+| `--table-action-bar-text` | `fg` | TableActionBar's count (4.5:1 on its background). |
+| `--table-resize-active` | `border-brand` | A column's resize handle on hover, while dragged and on focus. |
 
 **Shadow**
 

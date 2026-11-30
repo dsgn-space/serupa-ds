@@ -134,7 +134,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
   React.useEffect(() => { if (sent != null) next.current?.focus(); }, [sent]);
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
@@ -159,7 +159,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
               <form onSubmit={send} noValidate aria-label="Return" className="grid items-start gap-6 md:grid-cols-3">
                 <ErrorSummary key={tries} errors={errors} {...(editedAt === tries ? { autoFocus: false } : null)} className="md:col-span-3" />
                 <div className="flex flex-col gap-6 md:col-span-2">
-                  <p className="m-0 text-text-muted">Fields marked * are required.</p>
+                  <p className="m-0 text-fg-muted">Fields marked * are required.</p>
                   <Field label="What are you returning?" id="return-items" error={problems['return-items']} group required>
                     <div id="return-items" className="flex flex-col gap-4">
                       {items.map((i) => (
@@ -167,7 +167,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
                           <Checkbox value={i.id} checked={chosen.includes(i.id)} disabled={!!i.notReturnable}
                             onCheckedChange={(on) => toggle(on ? [...chosen, i.id] : chosen.filter((x) => x !== i.id))}
                             description={i.notReturnable ?? i.options}>
-                            {i.name} <span className="text-text-muted">· {money(i.price)}</span>
+                            {i.name} <span className="text-fg-muted">· {money(i.price)}</span>
                           </Checkbox>
                           {chosen.includes(i.id) ? (
                             <Field label={`Why are you returning the ${i.name}?`} id={`reason-${i.id}`} error={problems[`reason-${i.id}`]} required className="ms-7">
@@ -203,7 +203,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
                         {sums.cost ? <DescriptionItem term="Pickup">−{money(sums.cost)}</DescriptionItem> : null}
                         <DescriptionItem term="Refund" emphasis>{money(sums.refund)}</DescriptionItem>
                       </DescriptionList>
-                    ) : <p className="m-0 text-text-muted">Choose an item to see what comes back.</p>}
+                    ) : <p className="m-0 text-fg-muted">Choose an item to see what comes back.</p>}
                     {failed ? <Alert tone="danger">Couldn’t start the return. Try again; your choices are still here.</Alert> : null}
                     <Button type="submit" loading={busy}>Start return</Button>
                   </section>

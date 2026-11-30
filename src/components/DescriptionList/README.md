@@ -106,9 +106,9 @@ Each is an optional override: set it on the page, a container or one Description
 <!-- token-table:start (made from description-list.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--description-list-text` | `text` | The list's text. |
-| `--description-list-term` | `text` | The terms (4.5:1 on surface). |
-| `--description-list-details` | `text` | The details (4.5:1 on surface). |
+| `--description-list-text` | `fg` | The list's text. |
+| `--description-list-term` | `fg` | The terms (4.5:1 on surface). |
+| `--description-list-details` | `fg` | The details (4.5:1 on surface). |
 | `--description-list-divider` | `border` | The hairline between items with dividers. |
 | `--description-list-term-weight` | `font-medium` | The terms' weight in inline and stacked (500). |
 | `--description-list-gap` | `spacing-3` | Space between items, and above and below each with dividers (12px). |

@@ -280,7 +280,12 @@ async function themeRun(w, e, th, loaded) {
     const r = await window.axe.run('#storybook-root', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'] } });
     // WCAG 1.4.3 exempts text that is part of an inactive control: a disabled Field's dimmed label and hint, or the dimmed text in a disabled Input box (PhoneInput's "+62").
     const inactive = (n) => document.querySelector(n.target.join(' '))?.closest('.srp-field--disabled, .srp-input--disabled, :disabled, [aria-disabled="true"]');
-    return r.violations.map((x) => ({ ...x, nodes: x.id === 'color-contrast' ? x.nodes.filter((n) => !inactive(n)) : x.nodes }))
+    // White on the success and warning fills (3.3:1 and 3.2:1) is a deliberate exception, held to 3:1 by the
+    // contrast pairs (tools/tokens/contrast-pairs.mjs, ['fg-on-status', 'bg-success', 3]); foundation.mjs checks it.
+    const hex = (v) => { const p = document.body.appendChild(document.createElement('i')); p.style.color = v; const c = getComputedStyle(p).color.match(/\d+/g).slice(0, 3).map((x) => Number(x).toString(16).padStart(2, '0')).join(''); p.remove(); return `#${c}`; };
+    const onStatus = new Set(['var(--bg-success)', 'var(--bg-warning)'].map(hex)), white = hex('var(--fg-on-status)');
+    const accepted = (n) => { const d = n.any?.[0]?.data; return !!d && d.fgColor === white && onStatus.has(d.bgColor) && d.contrastRatio >= 3; };
+    return r.violations.map((x) => ({ ...x, nodes: x.id === 'color-contrast' ? x.nodes.filter((n) => !inactive(n) && !accepted(n)) : x.nodes }))
       .filter((x) => x.nodes.length).map((x) => `${x.id} (${x.nodes.map((n) => n.target.join(' ')).slice(0, 2).join(', ')})`);
   });
   return { switched, loaded: true, checked: true, problems: v.length ? [`${th}: ${v.join('; ')}`] : [] };

@@ -55,12 +55,12 @@ Drawn from the `Alphanumeric` story.
 
 | State | Look |
 | --- | --- |
-| Rest | A row of `field` boxes with a 1px `field-border` and 6px corners |
-| Hover | Every box takes `field-border-hover` |
+| Rest | A row of `field` boxes with a 1px `border-control` and 6px corners |
+| Hover | Every box takes `border-control-hover` |
 | Focus | The box the caret is in takes the `focus-ring` color on its border and a ring hugging it (2px in all), and an empty one shows a caret line, steady under reduced motion; a visible outline in forced-colors mode |
 | Invalid | `danger` borders, and a `danger` ring on the box with the caret |
-| Read-only | `field-readonly` boxes, no hover change; still focusable |
-| Disabled | `field-readonly` boxes, `border-disabled` edges and `text-disabled`, `not-allowed` cursor |
+| Read-only | `bg-control-disabled` boxes, no hover change; still focusable |
+| Disabled | `bg-control-disabled` boxes, `border-control` edges and `fg-muted`, `not-allowed` cursor |
 
 ## Accessibility
 
@@ -74,7 +74,7 @@ Drawn from the `Alphanumeric` story.
 | Arrows, Home, End | Nothing: the caret stays after the last character |
 | Ctrl+V / Cmd+V | Pastes a code into every box at once |
 
-- **Contrast:** the characters read 4.5:1 on the boxes, and the focus ring and danger border 3:1 on the surface, in every theme (`PinInput.test.tsx`). The resting border is soft on purpose (`field-border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
+- **Contrast:** the characters read 4.5:1 on the boxes, and the focus ring and danger border 3:1 on the surface, in every theme (`PinInput.test.tsx`). The resting border is soft on purpose (`border-control`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
 - **Target size:** the boxes are at least 24px, and the field under them takes a press anywhere on the row (WCAG 2.5.8).
 - **What's still yours:** say how many characters the code has, and where it was sent, in the label or hint. Don't put a time limit on it that people can't extend (WCAG 2.2.1).
 
@@ -102,15 +102,15 @@ Each is an optional override: set it on the page, a container or one PinInput. T
 <!-- token-table:start (made from pin-input.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--pin-input-bg` | `field` | A box's background. |
-| `--pin-input-text` | `text` | The characters (4.5:1 on bg). |
-| `--pin-input-border` | `field-border` | A box's border (3:1 on the surface). |
-| `--pin-input-border-hover` | `field-border-hover` | The boxes' border on hover. |
+| `--pin-input-bg` | `bg-control` | A box's background. |
+| `--pin-input-text` | `fg` | The characters (4.5:1 on bg). |
+| `--pin-input-border` | `border-control` | A box's border (3:1 on the surface). |
+| `--pin-input-border-hover` | `border-control-hover` | The boxes' border on hover. |
 | `--pin-input-focus-ring` | `focus-ring` | The border and ring of the box the caret is in. |
-| `--pin-input-invalid` | `field-border-invalid` | Every box's border when invalid (3:1 on the surface). |
-| `--pin-input-bg-readonly` | `field-readonly` | The boxes' background when read-only or disabled. |
-| `--pin-input-border-disabled` | `border-disabled` | Disabled: the edge. |
-| `--pin-input-text-disabled` | `text-disabled` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--pin-input-invalid` | `border-danger` | Every box's border when invalid (3:1 on the surface). |
+| `--pin-input-bg-readonly` | `bg-control-disabled` | The boxes' background when read-only or disabled. |
+| `--pin-input-border-disabled` | `border-control` | Disabled: the edge. |
+| `--pin-input-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--pin-input-radius` | `radius-control` | A box's corners (6px). |
 | `--pin-input-box-sm` | `control-height-sm` | A box's width and height, size="sm" (24px). |
 | `--pin-input-box-md` | `control-height-md` | A box's width and height, size="md", the default (32px). |

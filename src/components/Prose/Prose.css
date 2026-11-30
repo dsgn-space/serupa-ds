@@ -9,7 +9,7 @@
 @layer srp.components {
 .srp-prose {
   max-inline-size: var(--container-prose);   /* about 65 characters a line, as Text measure */
-  color: var(--prose-text, var(--text));
+  color: var(--prose-text, var(--fg));
   font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--text-base--line-height);
   overflow-wrap: break-word;
 }
@@ -24,7 +24,7 @@
   :scope :where(li + li) { margin-block-start: var(--prose-flow-list, var(--spacing-2)); }
 }
 @scope (.srp-prose) to (:is([class^="srp-"], [class*=" srp-"]):not(.srp-prose)) {
-  :scope :where(h1, h2, h3, h4, h5, h6) { color: var(--prose-heading, var(--text)); font-weight: var(--font-semibold); }
+  :scope :where(h1, h2, h3, h4, h5, h6) { color: var(--prose-heading, var(--fg)); font-weight: var(--font-semibold); }
   :scope :where(h1) { font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); letter-spacing: var(--tracking-tight); }
   :scope :where(h2) { font-size: var(--text-2xl); line-height: var(--text-2xl--line-height); letter-spacing: var(--tracking-tight); }
   :scope :where(h3) { font-size: var(--text-xl); line-height: var(--text-xl--line-height); }
@@ -37,26 +37,26 @@
   :scope :where(ul ul) { list-style: circle; }
   :scope :where(ul ul ul) { list-style: square; }
   :scope :where(ol) { list-style: decimal; }
-  :scope :where(li)::marker { color: var(--prose-marker, var(--text-muted)); }
+  :scope :where(li)::marker { color: var(--prose-marker, var(--fg-muted)); }
   :scope :where(dt) { font-weight: var(--font-semibold); }
   :scope :where(dd) { padding-inline-start: var(--prose-list-indent, var(--spacing-6)); }
 
-  :scope :where(a[href]:visited) { color: var(--prose-link-visited, var(--text-link-visited)); }
+  :scope :where(a[href]:visited) { color: var(--prose-link-visited, var(--fg-link-visited)); }
   :scope :where(blockquote) {
     padding-inline-start: var(--prose-quote-indent, var(--spacing-4));
     border-inline-start: var(--prose-quote-border-width, var(--border-width-4)) solid var(--prose-quote-border, var(--border-strong));
-    color: var(--prose-quote-text, var(--text-muted));
+    color: var(--prose-quote-text, var(--fg-muted));
   }
   :scope :where(hr) { margin-block: var(--prose-flow-heading, var(--spacing-8)); }
   :scope :where(code, kbd:not(.srp-kbd), samp) { font-family: var(--font-mono); font-size: var(--text-sm); }
   :scope :where(:not(pre) > code) {
     padding: var(--spacing-0\.5) var(--spacing-1); border-radius: var(--prose-code-radius, var(--radius-inner));
-    background: var(--prose-code-bg, var(--surface-sunken));
+    background: var(--prose-code-bg, var(--bg-sunken));
   }
   :scope :where(pre) {
     overscroll-behavior-x: contain;
     overflow-x: auto; padding: var(--prose-pre-padding, var(--spacing-4)); border-radius: var(--prose-pre-radius, var(--radius-control));
-    background: var(--prose-code-bg, var(--surface-sunken)); line-height: var(--text-sm--line-height); white-space: pre; overflow-wrap: normal;
+    background: var(--prose-code-bg, var(--bg-sunken)); line-height: var(--text-sm--line-height); white-space: pre; overflow-wrap: normal;
     direction: ltr; unicode-bidi: isolate; text-align: start;   /* code reads left to right in every script, so an rtl page doesn't turn run(); into ;()run (GR78) */
   }
   /* A wide table scrolls in its own box (display: block keeps its rows and cells for screen readers in current
@@ -69,8 +69,8 @@
   /* An embed (a video player's iframe) with a width attribute is held to the column too (GR77); it keeps its height,
      as an iframe's width and height don't give it a ratio. */
   :scope :where(iframe, embed, object) { max-inline-size: var(--sizing-full); }
-  :scope :where(img) { color: var(--prose-caption, var(--text-muted)); font-style: italic; }
-  :scope :where(figcaption) { margin-block-start: var(--spacing-2); color: var(--prose-caption, var(--text-muted)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+  :scope :where(img) { color: var(--prose-caption, var(--fg-muted)); font-style: italic; }
+  :scope :where(figcaption) { margin-block-start: var(--spacing-2); color: var(--prose-caption, var(--fg-muted)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
   @media (forced-colors: active) { :scope :where(blockquote) { border-inline-start-color: CanvasText; } }
 }
 }

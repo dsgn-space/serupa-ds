@@ -126,19 +126,19 @@ Each is an optional override: set it on the page, a container or one TreeView. T
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--tree-view-bg` | `surface` | The background. |
-| `--tree-view-text` | `text` | The labels (4.5:1 on bg). |
-| `--tree-view-item-bg-hover` | `surface-hover` | A row's background on hover: zinc-100 in light, like the selected row's. |
-| `--tree-view-item-bg-selected` | `surface-highlight` | The picked row's background. |
-| `--tree-view-item-indicator` | `surface-highlight-indicator` | The 2px bar at the picked row's start. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
-| `--tree-view-icon-color` | `text-muted` | The chevrons and item icons. |
+| `--tree-view-bg` | `bg` | The background. |
+| `--tree-view-text` | `fg` | The labels (4.5:1 on bg). |
+| `--tree-view-item-bg-hover` | `bg-hover` | A row's background on hover: zinc-100 in light, like the selected row's. |
+| `--tree-view-item-bg-selected` | `bg-raised-hover` | The picked row's background. |
+| `--tree-view-item-indicator` | `fg` | The 2px bar at the picked row's start. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
+| `--tree-view-icon-color` | `fg-muted` | The chevrons and item icons. |
 | `--tree-view-focus-ring` | `focus-ring` | The ring inside the focused row. |
-| `--tree-view-item-bg-pressed` | `surface-pressed` | A row's fill while it's held down. |
-| `--tree-view-text-disabled` | `text-disabled` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--tree-view-check-border` | `field-border` | With cascade: an unchecked box's border, the soft field border, as Checkbox's. |
-| `--tree-view-check-bg` | `field` | With cascade: an unchecked box's fill. |
-| `--tree-view-check-bg-checked` | `surface-brand` | With cascade: a checked or mixed box's fill and border (3:1 on the row). |
-| `--tree-view-check-mark` | `text-on-brand` | With cascade: the check or dash on a filled box. |
+| `--tree-view-item-bg-pressed` | `bg-pressed` | A row's fill while it's held down. |
+| `--tree-view-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--tree-view-check-border` | `border-control` | With cascade: an unchecked box's border, the soft field border, as Checkbox's. |
+| `--tree-view-check-bg` | `bg-control` | With cascade: an unchecked box's fill. |
+| `--tree-view-check-bg-checked` | `bg-brand` | With cascade: a checked or mixed box's fill and border (3:1 on the row). |
+| `--tree-view-check-mark` | `fg-on-brand` | With cascade: the check or dash on a filled box. |
 | `--tree-view-check-edge-checked` | `border-brand` | A checked box's edge (Yellow Light; transparent where the fill is 3:1 on the page) |
 
 **Radius**

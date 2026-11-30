@@ -128,7 +128,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
   };
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme Projects</p>
@@ -153,7 +153,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
                   <TableRow key={p.id}>
                     <TableHeaderCell scope="row" className="min-w-40 font-normal whitespace-normal">
                       <span className="block font-semibold">{p.label}</span>
-                      <span className="block text-sm text-text-muted">{p.allows}{p.needs?.length ? `. Needs ${p.needs.map(label).join(' and ')}` : ''}.</span>
+                      <span className="block text-sm text-fg-muted">{p.allows}{p.needs?.length ? `. Needs ${p.needs.map(label).join(' and ')}` : ''}.</span>
                     </TableHeaderCell>
                     {roles.map((r) => (
                       <TableCell key={r.id} align="center">
@@ -170,7 +170,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
           <p role="status" id="roles-also" className="m-0 min-h-6 pt-3 text-sm">{also}</p>
           <div className="flex flex-col items-start gap-3 pt-4">
             {failed ? <Alert tone="danger">Couldn’t save the roles. Try again; your changes are still here.</Alert> : null}
-            <p className="m-0 text-sm text-text-muted" id="roles-changes">
+            <p className="m-0 text-sm text-fg-muted" id="roles-changes">
               {changes ? `${changes === 1 ? '1 change' : `${formatNumber(changes, locale)} changes`} not saved yet.` : 'Everything is saved.'}
             </p>
             {changes ? (

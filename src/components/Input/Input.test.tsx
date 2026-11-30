@@ -60,7 +60,7 @@ describe('Input', () => {
     const parts = [...box('site').children].map((c) => c.tagName === 'INPUT' ? 'field' : c.textContent);
     expect([parts, said('site'), said('kg'), field('none').hasAttribute('aria-describedby')]).toEqual([['https://', 'field', '.com'], 'Your shop | https:// | .com', 'kg', false]);
     const suffix = field('site').nextElementSibling as HTMLElement;
-    expect([css(suffix).whiteSpace, css(suffix).color]).toEqual(['nowrap', color('var(--text-muted)')]);
+    expect([css(suffix).whiteSpace, css(suffix).color]).toEqual(['nowrap', color('var(--fg-muted)')]);
     await userEvent.click(suffix);
     expect(document.activeElement).toBe(field('site'));
     await userEvent.click(field('kg').nextElementSibling as HTMLElement);
@@ -159,15 +159,15 @@ describe('Input', () => {
     await expect.poll(() => css(box('h')).borderTopColor).not.toBe(css(box('r')).borderTopColor);
   });
 
-  test('the hover border is the resting border one gray step stronger, in every theme: zinc-400 on zinc-300 in light, zinc-500 on zinc-600 in dark', async () => {
+  test('the hover border is the resting border one gray step stronger, in every theme: zinc-400 on zinc-300 in light, zinc-400 on zinc-500 in dark', async () => {
     await render(<><Input id="hz" aria-label="Hover" /><Input id="rz" aria-label="Rest" /></>);
     await page.getByRole('textbox', { name: 'Hover' }).hover();
     const seen: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const dark = th.endsWith('dark');
-      const want = [color(dark ? 'var(--zinc-600)' : 'var(--zinc-300)'), color(dark ? 'var(--zinc-500)' : 'var(--zinc-400)')];
-      await expect.poll(() => css(box('hz')).borderTopColor).toBe(color('var(--field-border-hover)'));
+      const want = [color(dark ? 'var(--zinc-500)' : 'var(--zinc-300)'), color('var(--zinc-400)')];
+      await expect.poll(() => css(box('hz')).borderTopColor).toBe(color('var(--border-control-hover)'));
       if ([css(box('rz')).borderTopColor, css(box('hz')).borderTopColor].join() !== want.join()) seen.push(th);
     }
     document.documentElement.removeAttribute('data-theme');
@@ -176,7 +176,7 @@ describe('Input', () => {
 
   test('invalid: aria-invalid, a danger border and a danger focus ring', async () => {
     await render(<Input id="i" invalid aria-label="Invalid" />);
-    const danger = color('var(--field-border-invalid)');
+    const danger = color('var(--border-danger)');
     expect(field('i').getAttribute('aria-invalid')).toBe('true');
     expect(css(box('i')).borderTopColor).toBe(danger);
     field('i').focus();
@@ -231,21 +231,21 @@ describe('Input', () => {
 
   test('contrast in every theme: text, placeholder, prefix and suffix 4.5:1 on the field; focus ring and invalid border 3:1, the soft border 1.3:1', () => {
     expect(lowContrast([
-      ['text', 'var(--text)', 'var(--field)', 4.5],
-      ['placeholder', 'var(--field-placeholder)', 'var(--field)', 4.5],
-      ['prefix and suffix', 'var(--field-placeholder)', 'var(--field)', 4.5],
-      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--field-border)', 'var(--field)', 1.3],
-      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--field-border)', 'var(--surface)', 1.3],
-      ['focus', 'var(--focus-ring)', 'var(--surface)', 3],
-      ['invalid', 'var(--field-border-invalid)', 'var(--field)', 3],
+      ['text', 'var(--fg)', 'var(--bg-control)', 4.5],
+      ['placeholder', 'var(--fg-muted)', 'var(--bg-control)', 4.5],
+      ['prefix and suffix', 'var(--fg-muted)', 'var(--bg-control)', 4.5],
+      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3],
+      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg)', 1.3],
+      ['focus', 'var(--focus-ring)', 'var(--bg)', 3],
+      ['invalid', 'var(--border-danger)', 'var(--bg-control)', 3],
     ])).toEqual([]);
   });
 
   test('read-only: the prefix, suffix and count read text-secondary, 4.5:1 on the read-only fill in every theme (field-placeholder is 4.4:1 there)', async () => {
     await render(<Input id="rog" readOnly prefix="Rp" suffix="per bulan" showCount maxLength={20} placeholder="Harga" aria-label="Harga" />, { wrapper: EnUS });
     const affix = [...box('rog').children].find((c) => c.textContent === 'Rp')!;
-    expect([css(affix).color, css(count('rog')).color]).toEqual([color('var(--text-secondary)'), color('var(--text-secondary)')]);
-    expect(lowContrast([['read-only gray text', 'var(--text-secondary)', 'var(--field-readonly)', 4.5]])).toEqual([]);
+    expect([css(affix).color, css(count('rog')).color]).toEqual([color('var(--fg-secondary)'), color('var(--fg-secondary)')]);
+    expect(lowContrast([['read-only gray text', 'var(--fg-secondary)', 'var(--bg-control-disabled)', 4.5]])).toEqual([]);
   });
 
   test('showCount: "2 / 5" at the end of the field, linked by aria-describedby after the field\'s own; stops at maxLength and turns text-colored', async () => {
@@ -325,7 +325,7 @@ describe('Input', () => {
     for (const sheet of Array.from(document.styleSheets)) { try { walk(sheet.cssRules); } catch { /* another origin */ } }
     const fill = (f: string) => { const r = rules.find((x) => x.includes('.' + f + ':autofill')) || ''; return [/background-clip: text/.test(r), (/-webkit-text-fill-color: ([^;]+);/.exec(r) || [])[1]]; };
     expect([fill('srp-input__field'), fill('srp-textarea__field'), fill('srp-select__field'), fill('srp-pin-input__field')])
-      .toEqual([[true, 'var(--input-text, var(--text))'], [true, 'var(--textarea-text, var(--text))'], [true, 'var(--select-text, var(--text))'], [true, 'transparent']]);
+      .toEqual([[true, 'var(--input-text, var(--fg))'], [true, 'var(--textarea-text, var(--fg))'], [true, 'var(--select-text, var(--fg))'], [true, 'transparent']]);
   });
   test('a field the browser filled in says so in more than colour: its border doubles inward (nothing moves) until it is focused, in Input, Textarea and Select', async () => {
     const rules: CSSStyleRule[] = [];
@@ -601,11 +601,11 @@ describe('Input actions (RU15)', () => {
 
   test('contrast in every theme: a text action 4.5:1 on the field and its hover, an icon action 3:1, its ring 3:1', () => {
     expect(lowContrast([
-      ['text action', 'var(--text-brand)', 'var(--field)', 4.5],
-      ['text action on hover', 'var(--text-brand)', 'var(--surface-brand-subtle)', 4.5],
-      ['icon action', 'var(--text-muted)', 'var(--field)', 3],
-      ['icon action on hover', 'var(--text)', 'var(--surface-raised-hover)', 3],
-      ['focus ring', 'var(--focus-ring)', 'var(--field)', 3],
+      ['text action', 'var(--fg-brand)', 'var(--bg-control)', 4.5],
+      ['text action on hover', 'var(--fg-brand)', 'var(--bg-brand-subtle)', 4.5],
+      ['icon action', 'var(--fg-muted)', 'var(--bg-control)', 3],
+      ['icon action on hover', 'var(--fg)', 'var(--bg-raised-hover)', 3],
+      ['focus ring', 'var(--focus-ring)', 'var(--bg-control)', 3],
     ])).toEqual([]);
   });
 });
@@ -616,7 +616,7 @@ describe('Input held state', () => {
     const b = page.getByRole('button', { name: 'Copy invite link' }).element() as HTMLElement;
     // Its icon or text keeps 3:1 (4.5:1 for an option's text) on the held fill in every theme.
     const low = await press(b, async () => {
-      await expect.poll(() => css(b).backgroundColor).toBe(color('var(--surface-raised-pressed)'));
+      await expect.poll(() => css(b).backgroundColor).toBe(color('var(--bg-raised-pressed)'));
       const out: string[] = [];
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);

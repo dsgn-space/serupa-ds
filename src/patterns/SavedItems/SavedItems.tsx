@@ -142,9 +142,9 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
   };
 
   return (
-    <div className="min-h-screen bg-surface-sunken text-text">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#cart">Cart</Link>
       </header>
@@ -164,7 +164,7 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
                 </Field>
               ) : null}
             </div>
-            <p id="saved-count" role="status" className="m-0 text-sm text-text-muted">
+            <p id="saved-count" role="status" className="m-0 text-sm text-fg-muted">
               {shown.length === 1 ? '1 item' : `${formatNumber(shown.length, locale)} items`}{shown.length > 1 ? `, ${SORTS.find((s) => s.value === sort)!.label.toLowerCase()}` : ''}
             </p>
             {shown.length ? (
@@ -178,7 +178,7 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
                       <h3 id={`saved-${item.id}`} className="m-0 text-base font-semibold"><Link href={item.href}>{item.name}</Link></h3>
                       <p className="m-0 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                         <span className="text-lg font-semibold">{money(item.price)}</span>
-                        {item.price < item.savedPrice ? <span className="text-sm text-text-muted">Was <del>{money(item.savedPrice)}</del></span> : null}
+                        {item.price < item.savedPrice ? <span className="text-sm text-fg-muted">Was <del>{money(item.savedPrice)}</del></span> : null}
                         {change ? <Badge tone={change.tone}>{change.label}</Badge> : null}
                       </p>
                       {/* Sold out, Remove is alone: its word lines up with the card's text, its padding and border (8px and

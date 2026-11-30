@@ -232,7 +232,7 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
             </li>
           ))}
         </ul>
-      ) : shown.length === 0 ? <p className="text-sm text-text-muted">{l.noComments}</p> : (
+      ) : shown.length === 0 ? <p className="text-sm text-fg-muted">{l.noComments}</p> : (
         <ol role="list" className="m-0 flex list-none flex-col gap-4 p-0">
           {shown.map((c) => (
             <li key={c.id}>
@@ -241,7 +241,7 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <p id={`${id}${c.id}-who`} className="text-sm">
                     <strong className="font-semibold">{c.author.name}</strong>{' '}
-                    <span className="text-text-muted"><RelativeTime date={c.date} />{c.edited && <>, {l.edited}</>}</span>
+                    <span className="text-fg-muted"><RelativeTime date={c.date} />{c.edited && <>, {l.edited}</>}</span>
                   </p>
                   {editing === c.id ? (
                     <form onSubmit={save(c)} className="flex flex-col gap-2">
@@ -254,7 +254,7 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
                         <Button type="submit" size="sm" loading={saving}>{l.save}</Button>
                         <Button variant="ghost" size="sm" onClick={() => stopEdit(c.id)}>{l.cancel}</Button>
                       </div>
-                      {failed === 'save' && <p className="text-sm text-text-danger">{l.saveFailed}</p>}
+                      {failed === 'save' && <p className="text-sm text-fg-danger">{l.saveFailed}</p>}
                     </form>
                   ) : <p className="whitespace-pre-wrap wrap-break-word">{people ? <Mentions text={c.body} people={people} /> : c.body}</p>}
                   {c.mine && editing !== c.id && (onEdit || onDelete) && (
@@ -275,7 +275,7 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
           <Box people={people} value={reply} onValue={(v) => { setReply(v); if (error && v.trim()) setError(false); }} maxLength={maxLength} rows={3} />
         </Field>
         <Button type="submit" className="self-start" loading={busy}>{l.post}</Button>
-        {failed === 'post' && <p className="text-sm text-text-danger">{l.postFailed}</p>}
+        {failed === 'post' && <p className="text-sm text-fg-danger">{l.postFailed}</p>}
       </form>}
     </section>
   );

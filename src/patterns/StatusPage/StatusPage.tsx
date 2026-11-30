@@ -120,11 +120,11 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
   const incident = (i: Incident) => (
     <article key={i.id} aria-labelledby={`incident-${i.id}`} className="flex flex-col gap-3 text-sm">
       <h3 id={`incident-${i.id}`} className="m-0 text-base font-semibold">{i.title}</h3>
-      <p className="m-0 text-sm text-text-muted">Affects {names(i.services)}</p>
+      <p className="m-0 text-sm text-fg-muted">Affects {names(i.services)}</p>
       <ol className="m-0 flex list-none flex-col gap-3 border-s-2 border-border ps-4">
         {i.updates.map((u) => (
           <li key={u.at}>
-            <p className="m-0"><strong>{u.status}</strong> · <FormattedDate value={u.at} options={{ day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }} className="text-sm text-text-muted" /></p>
+            <p className="m-0"><strong>{u.status}</strong> · <FormattedDate value={u.at} options={{ day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }} className="text-sm text-fg-muted" /></p>
             <p className="m-0">{u.text}</p>
           </li>
         ))}
@@ -133,9 +133,9 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
   );
 
   return (
-    <div className="min-h-screen bg-surface-sunken text-text">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme status</p>
         <Link underline="hover" href="#support">Contact support</Link>
       </header>

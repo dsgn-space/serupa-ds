@@ -83,8 +83,8 @@ Each is an optional override: set it on the page, a container or one Quote. The 
 <!-- token-table:start (made from quote.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--quote-text` | `text` | The quoted words (4.5:1 on the page's surface). |
-| `--quote-source` | `text-muted` | Who said it and where (4.5:1 on the page's surface). |
+| `--quote-text` | `fg` | The quoted words (4.5:1 on the page's surface). |
+| `--quote-source` | `fg-muted` | Who said it and where (4.5:1 on the page's surface). |
 | `--quote-border` | `border-strong` | The rule along the quote's start edge. |
 | `--quote-border-width` | `border-width-4` | The rule's width (4px). |
 | `--quote-indent` | `spacing-4` | Space between the rule and the words (16px). |

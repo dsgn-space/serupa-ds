@@ -47,7 +47,7 @@ t('every export it names is one the package has', !missing.length, missing.join(
 const utilities = JSON.parse(read('tools/test/baseline-utilities.json'));
 const css = read('tokens.css');
 const classes = [...new Set([...prose.matchAll(/`([a-z][a-z0-9-]*-[a-z0-9-]+)`/g)].map((m) => m[1]).filter((c) => /^(p|m|gap|bg|text|rounded|shadow|outline|border|flex|grid|sr)-/.test(c)))];
-// The alias list names tokens (`text-muted`), the rest classes (`text-text-muted`): either has to exist.
+// The alias list names tokens (`fg-muted`), the rest classes (`text-fg-muted`): either has to exist.
 const unknownClasses = classes.filter((c) => !(c in utilities) && !css.includes(`--${c}:`));
 t('every utility class or alias it names is in bundle.css or tokens.css', classes.length && !unknownClasses.length, unknownClasses.join(', ') || 'it names none');
 const tokens = [...new Set([...prose.matchAll(/var\(--([a-z0-9-]+)\)/g)].map((m) => m[1]))];

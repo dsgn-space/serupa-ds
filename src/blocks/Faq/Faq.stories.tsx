@@ -35,7 +35,7 @@ const contact = <>
 </>;
 
 function Page({ children }: { children: React.ReactNode }) {
-  return <div className="min-h-screen bg-surface text-text"><SkipLink /><main id="main" className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-6 outline-none">
+  return <div className="min-h-screen bg-bg text-fg"><SkipLink /><main id="main" className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-6 outline-none">
     <Heading level={1}>Help</Heading>{children}</main></div>;
 }
 

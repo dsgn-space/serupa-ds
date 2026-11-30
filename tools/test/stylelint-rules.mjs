@@ -18,16 +18,16 @@ const t = async (name, code, want, extra, file) => {
   R.push({ name, ok: JSON.stringify(got) === JSON.stringify(want), detail: `flagged ${JSON.stringify(got)}, expected ${JSON.stringify(want)}` });
 };
 
-await t('a component as the components write it passes', layered(`.srp-card { padding: var(--card-padding, var(--spacing-4)); color: var(--card-text, var(--text)); margin: 0; width: 1em; }
+await t('a component as the components write it passes', layered(`.srp-card { padding: var(--card-padding, var(--spacing-4)); color: var(--card-text, var(--fg)); margin: 0; width: 1em; }
 .srp-card:focus-visible { outline: var(--focus-ring-width) solid var(--card-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
 .srp-grid { grid-template-columns: repeat(var(--srp-grid-cols), minmax(0, 1fr)); --srp-grid-gap: 12px; }
 .srp-tab:focus-visible { box-shadow: inset 0 0 0 var(--focus-ring-width) var(--tabs-focus-ring, var(--focus-ring)); }
 @media (min-width: 640px) { .srp-card { padding: var(--spacing-6); } }`), []);
-await t('component-layer: a rule outside the layer, a second block and another layer', `.srp-x { color: var(--card-text, var(--text)); }\n@layer srp.components { }\n@layer srp.components { }\n@layer srp.utilities { }`, ['serupa/component-layer', 'serupa/component-layer', 'serupa/component-layer']);
+await t('component-layer: a rule outside the layer, a second block and another layer', `.srp-x { color: var(--card-text, var(--fg)); }\n@layer srp.components { }\n@layer srp.components { }\n@layer srp.utilities { }`, ['serupa/component-layer', 'serupa/component-layer', 'serupa/component-layer']);
 await t('no-raw-value: px, ms and a bare number outside a var()', layered('.srp-x { min-width: 120px; transition: opacity 150ms; z-index: 10; }'), ['serupa/no-raw-value', 'serupa/no-raw-value', 'serupa/no-raw-value']);
 await t('no-raw-value: a cursor a token names (pointer, grab), while one with no token (zoom-in) passes', layered('.srp-x { cursor: pointer; } .srp-y { cursor: grab; } .srp-z { cursor: zoom-in; } .srp-w { cursor: var(--cursor-grabbing); }'), ['serupa/no-raw-value', 'serupa/no-raw-value']);
-await t('color-through-component-token: an alias and a palette step read directly', layered('.srp-x { color: var(--text); border-color: var(--blue-600); }'), ['serupa/color-through-component-token', 'serupa/color-through-component-token']);
-await t('color-through-component-token with allowPalette: palette steps pass, aliases still fail', layered('.srp-x { color: var(--blue-600); background: var(--surface); }'), ['serupa/color-through-component-token'], { 'serupa/color-through-component-token': [true, { allowPalette: true }] });
+await t('color-through-component-token: an alias and a palette step read directly', layered('.srp-x { color: var(--fg); border-color: var(--blue-600); }'), ['serupa/color-through-component-token', 'serupa/color-through-component-token']);
+await t('color-through-component-token with allowPalette: palette steps pass, aliases still fail', layered('.srp-x { color: var(--blue-600); background: var(--bg); }'), ['serupa/color-through-component-token'], { 'serupa/color-through-component-token': [true, { allowPalette: true }] });
 await t('focus-ring-outline: a box-shadow ring on :focus-visible (not inset, not :focus-within)', layered(`.srp-x:focus-visible { box-shadow: 0 0 0 var(--focus-ring-width) var(--card-focus-ring, var(--focus-ring)); }
 .srp-y:focus-within { box-shadow: 0 0 0 var(--focus-ring-width) var(--card-focus-ring, var(--focus-ring)); }`), ['serupa/focus-ring-outline']);
 await t('no-physical-shorthand: symmetric shorthands and logical corners pass', layered(`.srp-x { padding: var(--spacing-2) var(--spacing-4); margin: var(--spacing-1) var(--spacing-2) var(--spacing-3); inset: 0; border-radius: var(--radius-md) var(--radius-md) 0 0; }
@@ -66,19 +66,19 @@ await t('own-block: a known crossing passes, and a known one no longer there is 
 const configured = async (code) => (await stylelint.lint({ code, codeFilename: path.join(PROJECT, 'src', 'components', 'Card', 'Card.css'), configFile: path.join(PROJECT, 'stylelint.config.mjs') })).results[0].warnings.map((w) => w.rule).filter((r) => !r.startsWith('serupa/')).sort();
 const tc = async (name, code, want) => { const got = await configured(code); R.push({ name, ok: JSON.stringify(got) === JSON.stringify(want), detail: `flagged ${JSON.stringify(got)}, expected ${JSON.stringify(want)}` }); };
 await tc('raw colors in a component: hex, a named color and a color function are flagged', layered('.srp-card { color: #1a1a1a; border-color: red; background: rgb(0 0 0); }'), ['color-named', 'color-no-hex', 'function-disallowed-list']);
-await tc('colors from tokens pass, and so do transparent, currentColor, color-mix() and black in a mask', layered(`.srp-card { color: var(--card-text, var(--text)); border-color: transparent; fill: currentColor; background: color-mix(in oklch, var(--card-bg, var(--surface)) 80%, transparent); }
+await tc('colors from tokens pass, and so do transparent, currentColor, color-mix() and black in a mask', layered(`.srp-card { color: var(--card-text, var(--fg)); border-color: transparent; fill: currentColor; background: color-mix(in oklch, var(--card-bg, var(--bg)) 80%, transparent); }
 .srp-card__fade { mask-image: linear-gradient(transparent, black); --srp-card-fade: color-mix(in srgb, black 16%, transparent); }`), []);
 
 const NA = { 'serupa/no-accent-on-current': [true, { known: ['x-bg-selected'] }], 'serupa/color-through-component-token': null };
-await t('no-accent-on-current: a current row marked by the fill, a neutral line and the shared bar token pass; so does a focus ring, a child of a selected item, and a known filled pick', layered(`.srp-x__item[aria-current="page"] { background: var(--x-item-bg-active, var(--surface-highlight)); box-shadow: inset var(--border-width-2) 0 0 var(--x-item-indicator, var(--surface-highlight-indicator)); }
-.srp-x__tab[aria-selected="true"]::after { background: var(--x-indicator, var(--text)); }
-.srp-x__tab[aria-selected="true"]:focus-visible { outline: var(--focus-ring-width) solid var(--x-ring, var(--surface-brand)); }
-.srp-x__option--selected .srp-x__tick { color: var(--x-tick, var(--surface-brand)); }
-.srp-x__day--selected { background: var(--x-bg-selected, var(--x-selected-bg, var(--surface-brand))); }
-.srp-x__item:not(.srp-x__item--active):hover { color: var(--x-hover, var(--surface-brand)); }`), [], NA);
-await t('no-accent-on-current: the accent on a selected, current, active or highlighted item is flagged, bare, as a default, and behind an old token name', layered(`.srp-x__item[aria-current="page"] { box-shadow: inset var(--border-width-2) 0 0 var(--x-item-indicator, var(--surface-brand)); }
-.srp-x__tab[aria-selected="true"]::after { background: var(--surface-brand); }
-.srp-x__link--active { color: var(--x-text-active, var(--x-active-text, var(--surface-brand-hover))); }
-.srp-x__option--highlighted { background: var(--x-option-bg, var(--surface-brand-subtle)); }`), ['serupa/no-accent-on-current', 'serupa/no-accent-on-current', 'serupa/no-accent-on-current', 'serupa/no-accent-on-current'], NA);
+await t('no-accent-on-current: a current row marked by the fill, a neutral line and the shared bar token pass; so does a focus ring, a child of a selected item, and a known filled pick', layered(`.srp-x__item[aria-current="page"] { background: var(--x-item-bg-active, var(--bg-raised-hover)); box-shadow: inset var(--border-width-2) 0 0 var(--x-item-indicator, var(--surface-highlight-indicator)); }
+.srp-x__tab[aria-selected="true"]::after { background: var(--x-indicator, var(--fg)); }
+.srp-x__tab[aria-selected="true"]:focus-visible { outline: var(--focus-ring-width) solid var(--x-ring, var(--bg-brand)); }
+.srp-x__option--selected .srp-x__tick { color: var(--x-tick, var(--bg-brand)); }
+.srp-x__day--selected { background: var(--x-bg-selected, var(--x-selected-bg, var(--bg-brand))); }
+.srp-x__item:not(.srp-x__item--active):hover { color: var(--x-hover, var(--bg-brand)); }`), [], NA);
+await t('no-accent-on-current: the accent on a selected, current, active or highlighted item is flagged, bare, as a default, and behind an old token name', layered(`.srp-x__item[aria-current="page"] { box-shadow: inset var(--border-width-2) 0 0 var(--x-item-indicator, var(--bg-brand)); }
+.srp-x__tab[aria-selected="true"]::after { background: var(--bg-brand); }
+.srp-x__link--active { color: var(--x-text-active, var(--x-active-text, var(--bg-brand-hover))); }
+.srp-x__option--highlighted { background: var(--x-option-bg, var(--bg-brand-subtle)); }`), ['serupa/no-accent-on-current', 'serupa/no-accent-on-current', 'serupa/no-accent-on-current', 'serupa/no-accent-on-current'], NA);
 
 done(report('Stylelint rules', R));

@@ -106,14 +106,14 @@ Each is an optional override: set it on the page, a container or one Menubar. Th
 <!-- token-table:start (made from menubar.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--menubar-bg` | `surface` | The bar's background. |
+| `--menubar-bg` | `bg` | The bar's background. |
 | `--menubar-border` | `border` | The line under the bar. |
-| `--menubar-item-text` | `text` | A menu's name (4.5:1 on bg, on the hover and on the open background). |
-| `--menubar-item-bg-hover` | `surface-highlight` | A menu name's background under the pointer. |
-| `--menubar-item-bg-pressed` | `surface-secondary-hover` | Its background while held down, one step past hover. |
-| `--menubar-item-bg-open` | `surface-pressed` | The background of the name whose menu is open. |
+| `--menubar-item-text` | `fg` | A menu's name (4.5:1 on bg, on the hover and on the open background). |
+| `--menubar-item-bg-hover` | `bg-raised-hover` | A menu name's background under the pointer. |
+| `--menubar-item-bg-pressed` | `bg-neutral-hover` | Its background while held down, one step past hover. |
+| `--menubar-item-bg-open` | `bg-pressed` | The background of the name whose menu is open. |
 | `--menubar-focus-ring` | `focus-ring` | The focus ring around a menu's name (3:1 on bg). |
-| `--menubar-text-disabled` | `text-disabled` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--menubar-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--menubar-item-radius` | `radius-control` | A menu name's corners (6px). |
 | `--menubar-padding` | `spacing-1` | Space inside the bar, on every side (4px). |
 | `--menubar-gap` | `spacing-1` | Space between the menus' names (4px). |

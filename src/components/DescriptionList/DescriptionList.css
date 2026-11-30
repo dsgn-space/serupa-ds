@@ -13,11 +13,11 @@
   gap: var(--description-list-gap, var(--spacing-3));
   margin: var(--spacing-0);
   padding: var(--spacing-0);
-  color: var(--description-list-text, var(--text));
+  color: var(--description-list-text, var(--fg));
 }
 .srp-description-list__item { display: grid; gap: var(--description-list-term-gap, var(--spacing-1)); min-width: var(--spacing-0); }
-.srp-description-list__term { min-width: var(--spacing-0); overflow-wrap: anywhere; color: var(--description-list-term, var(--text)); font-weight: var(--description-list-term-weight, var(--font-medium)); }
-.srp-description-list__details { min-width: var(--spacing-0); margin: var(--spacing-0); overflow-wrap: anywhere; color: var(--description-list-details, var(--text)); }
+.srp-description-list__term { min-width: var(--spacing-0); overflow-wrap: anywhere; color: var(--description-list-term, var(--fg)); font-weight: var(--description-list-term-weight, var(--font-medium)); }
+.srp-description-list__details { min-width: var(--spacing-0); margin: var(--spacing-0); overflow-wrap: anywhere; color: var(--description-list-details, var(--fg)); }
 @container srp-description-list (inline-size >= 480px) {
   .srp-description-list--inline > .srp-description-list__item { grid-template-columns: var(--sizing-1-3) minmax(0, 1fr); column-gap: var(--description-list-column-gap, var(--spacing-6)); }
 }

@@ -4,7 +4,7 @@
     "color": {
       "unread": {
         "$type": "color",
-        "$value": "{color.surface-brand}",
+        "$value": "{color.bg-brand}",
         "$description": "The unread dot (3:1 on the drawer).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "description": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "A notification's description and time (4.5:1 on the drawer).",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "icon-info": {
         "$type": "color",
-        "$value": "{color.surface-info}",
+        "$value": "{color.fg-info}",
         "$description": "The info tone's icon.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "icon-success": {
         "$type": "color",
-        "$value": "{color.surface-success}",
+        "$value": "{color.fg-success}",
         "$description": "The success tone's icon.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "icon-warning": {
         "$type": "color",
-        "$value": "{color.surface-warning}",
+        "$value": "{color.fg-warning}",
         "$description": "The warning tone's icon.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "icon-danger": {
         "$type": "color",
-        "$value": "{color.surface-danger}",
+        "$value": "{color.fg-danger}",
         "$description": "The danger tone's icon.",
         "$extensions": {
           "com.serupa": {

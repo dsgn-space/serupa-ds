@@ -753,7 +753,7 @@ describe('Dialog and Drawer on a phone', () => {
     await screen.unmount();
   });
 
-  test('a form field in a dialog, drawer or popover stands out from it in every theme: in dark the field steps up from the zinc-800 surface instead of matching it', async () => {
+  test('a form field in a dialog, drawer or popover stands out from it in every theme: its edge (border-control) is 3:1 on the surface in dark, where the fill matches it, and held to 1.3:1 in light', async () => {
     const screen = await render(<>
       <Dialog open title="Rename" onOpenChange={() => {}}><Input aria-label="In dialog" /></Dialog>
       <Drawer open title="Filters" onOpenChange={() => {}}><Input aria-label="In drawer" /></Drawer>
@@ -761,16 +761,16 @@ describe('Dialog and Drawer on a phone', () => {
     </>);
     const field = (name: string) => page.getByRole('textbox', { name }).element() as HTMLElement;
     // The fill may be on the box around the <input>, so read the nearest painted one.
-    const fill = (e: HTMLElement | null): string => { for (; e; e = e.parentElement) { const b = getComputedStyle(e).backgroundColor; if (b !== 'rgba(0, 0, 0, 0)') return b; } return ''; };
-    const surface = (e: HTMLElement) => fill(e.closest('dialog > *, [popover]'));
+    const painted = (e: HTMLElement | null): HTMLElement | null => { for (; e; e = e.parentElement) if (getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)') return e; return null; };
+    const surface = (e: HTMLElement) => getComputedStyle(painted(e.closest('dialog > *, [popover]'))!).backgroundColor;
     await expect.poll(() => ['In dialog', 'In drawer', 'In popover'].every((n) => field(n).checkVisibility())).toBe(true);
     const flat: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       for (const name of ['In dialog', 'In drawer', 'In popover']) {
-        const f = field(name), r = contrast(fill(f), surface(f));
-        // White on white in light is fine (the border draws it); in dark the fill has to differ.
-        if (th.endsWith('-dark') && r < 1.1) flat.push(`${th} ${name} ${r.toFixed(2)}`);
+        const f = field(name), r = contrast(getComputedStyle(painted(f)!).borderTopColor, surface(f));
+        // The field border is soft by design in light (Foundations, Contrast); in dark it is what draws the field.
+        if (r < (th.endsWith('-dark') ? 3 : 1.3)) flat.push(`${th} ${name} ${r.toFixed(2)}`);
       }
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');

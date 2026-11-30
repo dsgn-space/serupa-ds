@@ -177,9 +177,9 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
   const h2 = (i: number) => <Heading level={2} size="lg" {...s.headingProps(i)} className="outline-none">{STEPS[i]?.title}</Heading>;
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-surface px-4 py-3">
+      <header className="border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="md" className="py-8 outline-none" id="main">

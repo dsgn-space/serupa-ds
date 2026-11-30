@@ -175,7 +175,7 @@ describe('SignaturePad', () => {
   test('the drawing box has the field\'s border, as a Textarea has, not the stronger control one', async () => {
     await render(<SignaturePad aria-label="Signature" />);
     const box = document.querySelector<HTMLElement>('svg[role="img"]')!.parentElement!;
-    expect(css(box).borderTopColor).toBe(color('var(--field-border)'));
+    expect(css(box).borderTopColor).toBe(color('var(--border-control)'));
   });
 
   test('on the surface, the how-to text and the ink read 4.5:1, and the line 3:1, in every theme', async () => {

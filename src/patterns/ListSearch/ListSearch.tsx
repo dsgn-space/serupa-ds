@@ -160,9 +160,9 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
   const clear = () => change({ q: '', status: '', owner: '' });
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-surface px-4 py-3">
+      <header className="border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="lg" className="py-8 outline-none" ref={mainRef} id="main">
@@ -213,7 +213,7 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
                 <TableBody>{rows.map((p) => (
                   <TableRow key={p.name} selected={picked.includes(p.name)}>
                     <TableSelectCell label={`Select ${p.name}`} checked={picked.includes(p.name)} onChange={() => toggle(p.name)} />
-                    <TableCell>{p.name}<span className="block text-sm text-text-muted sm:hidden">{p.owner}</span></TableCell>
+                    <TableCell>{p.name}<span className="block text-sm text-fg-muted sm:hidden">{p.owner}</span></TableCell>
                     <TableCell>{p.status}</TableCell><TableCell className="hidden sm:table-cell">{p.owner}</TableCell>
                     <TableCell className="whitespace-nowrap"><time dateTime={p.updated}>{shortDay(p.updated, locale)}</time></TableCell>
                   </TableRow>

@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.surface-sunken}",
+        "$value": "{color.bg-sunken}",
         "$description": "The frame behind the picture, seen while it loads or when it can't.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "edge": {
         "$type": "color",
-        "$value": "{color.border-picture}",
+        "$value": "{color.picture-edge}",
         "$description": "The hairline round the frame, so a pale picture keeps its edge.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "fallback-color": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The icon and words in the frame when the picture can't be loaded.",
         "$extensions": {
           "com.serupa": {

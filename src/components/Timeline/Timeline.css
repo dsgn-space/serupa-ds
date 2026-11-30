@@ -6,17 +6,17 @@
    compound) breaks inside, so a 320px page doesn't scroll sideways (WCAG 1.4.10).
    --------------------------------------------------------------- */
 @layer srp.components {
-.srp-timeline { margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; color: var(--timeline-text, var(--text)); }
+.srp-timeline { margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; color: var(--timeline-text, var(--fg)); }
 .srp-timeline__item {
-  --srp-timeline-dot: var(--timeline-dot-neutral, var(--border-strong)); --srp-timeline-tint: var(--timeline-icon-bg-neutral, var(--surface-sunken)); --srp-timeline-ink: var(--timeline-icon-neutral, var(--text-muted));
+  --srp-timeline-dot: var(--timeline-dot-neutral, var(--border-strong)); --srp-timeline-tint: var(--timeline-icon-bg-neutral, var(--bg-sunken)); --srp-timeline-ink: var(--timeline-icon-neutral, var(--fg-muted));
   display: grid; grid-template-columns: var(--timeline-marker-size, var(--spacing-6)) minmax(var(--spacing-0), auto); column-gap: var(--timeline-gap, var(--spacing-3)); grid-template-areas: "rail body";
   justify-content: start;
 }
-.srp-timeline__item--primary { --srp-timeline-edge: var(--timeline-dot-edge, var(--border-brand)); --srp-timeline-dot: var(--timeline-dot-primary, var(--surface-brand)); --srp-timeline-tint: var(--timeline-icon-bg-primary, var(--surface-brand-subtle)); --srp-timeline-ink: var(--timeline-icon-primary, var(--text-brand)); }
-.srp-timeline__item--success { --srp-timeline-dot: var(--timeline-dot-success, var(--surface-success)); --srp-timeline-tint: var(--timeline-icon-bg-success, var(--surface-success-subtle)); --srp-timeline-ink: var(--timeline-icon-success, var(--text-success)); }
-.srp-timeline__item--warning { --srp-timeline-dot: var(--timeline-dot-warning, var(--surface-warning)); --srp-timeline-tint: var(--timeline-icon-bg-warning, var(--surface-warning-subtle)); --srp-timeline-ink: var(--timeline-icon-warning, var(--text-warning)); }
-.srp-timeline__item--danger { --srp-timeline-dot: var(--timeline-dot-danger, var(--surface-danger)); --srp-timeline-tint: var(--timeline-icon-bg-danger, var(--surface-danger-subtle)); --srp-timeline-ink: var(--timeline-icon-danger, var(--text-danger)); }
-.srp-timeline__item--info { --srp-timeline-dot: var(--timeline-dot-info, var(--surface-info)); --srp-timeline-tint: var(--timeline-icon-bg-info, var(--surface-info-subtle)); --srp-timeline-ink: var(--timeline-icon-info, var(--text-info)); }
+.srp-timeline__item--primary { --srp-timeline-edge: var(--timeline-dot-edge, var(--border-brand)); --srp-timeline-dot: var(--timeline-dot-primary, var(--bg-brand)); --srp-timeline-tint: var(--timeline-icon-bg-primary, var(--bg-brand-subtle)); --srp-timeline-ink: var(--timeline-icon-primary, var(--fg-brand)); }
+.srp-timeline__item--success { --srp-timeline-dot: var(--timeline-dot-success, var(--bg-success)); --srp-timeline-tint: var(--timeline-icon-bg-success, var(--bg-success-subtle)); --srp-timeline-ink: var(--timeline-icon-success, var(--fg-success)); }
+.srp-timeline__item--warning { --srp-timeline-dot: var(--timeline-dot-warning, var(--bg-warning)); --srp-timeline-tint: var(--timeline-icon-bg-warning, var(--bg-warning-subtle)); --srp-timeline-ink: var(--timeline-icon-warning, var(--fg-warning)); }
+.srp-timeline__item--danger { --srp-timeline-dot: var(--timeline-dot-danger, var(--bg-danger)); --srp-timeline-tint: var(--timeline-icon-bg-danger, var(--bg-danger-subtle)); --srp-timeline-ink: var(--timeline-icon-danger, var(--fg-danger)); }
+.srp-timeline__item--info { --srp-timeline-dot: var(--timeline-dot-info, var(--bg-info)); --srp-timeline-tint: var(--timeline-icon-bg-info, var(--bg-info-subtle)); --srp-timeline-ink: var(--timeline-icon-info, var(--fg-info)); }
 .srp-timeline__rail { display: flex; flex-direction: column; align-items: center; grid-area: rail; }
 /* The line from this marker to the next one; the last item has none. */
 .srp-timeline__rail::after { content: ""; flex: auto; width: var(--timeline-line-width, var(--border-width-2)); margin-block: var(--spacing-1); background: var(--timeline-line, var(--border)); }
@@ -29,8 +29,8 @@
 .srp-timeline__body { grid-area: body; min-width: var(--spacing-0); overflow-wrap: anywhere; padding-block-end: var(--timeline-item-gap, var(--spacing-6)); }
 .srp-timeline__item:last-child .srp-timeline__body { padding-block-end: var(--spacing-0); }
 /* The title's first line sits level with the 24px marker. */
-.srp-timeline__title { text-wrap: balance; color: var(--timeline-title-color, var(--text)); font-weight: var(--font-semibold); line-height: var(--timeline-marker-size, var(--spacing-6)); }
-.srp-timeline__time { display: block; color: var(--timeline-time-color, var(--text-muted)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.srp-timeline__title { text-wrap: balance; color: var(--timeline-title-color, var(--fg)); font-weight: var(--font-semibold); line-height: var(--timeline-marker-size, var(--spacing-6)); }
+.srp-timeline__time { display: block; color: var(--timeline-time-color, var(--fg-muted)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .srp-timeline__content { margin-block-start: var(--spacing-2); }
 @media (min-width: 768px) {
   .srp-timeline--alternate .srp-timeline__item { grid-template-columns: minmax(var(--spacing-0), 1fr) var(--timeline-marker-size, var(--spacing-6)) minmax(var(--spacing-0), 1fr); grid-template-areas: "before rail after"; justify-content: stretch; }

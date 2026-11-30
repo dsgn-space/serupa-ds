@@ -4,7 +4,7 @@
     "color": {
       "dial": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The calling code (4.5:1 on the field).",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "chevron": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The chevron (3:1 on the field).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "divider": {
         "$type": "color",
-        "$value": "{color.field-border}",
+        "$value": "{color.border-control}",
         "$description": "The line between the country part and the number: the field's own edge color.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-raised-hover}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "The country part's background on hover, as the other buttons inside fields.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "bg-pressed": {
         "$type": "color",
-        "$value": "{color.surface-raised-pressed}",
+        "$value": "{color.bg-raised-pressed}",
         "$description": "The country picker's background while it's held down, one step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "listbox-bg": {
         "$type": "color",
-        "$value": "{color.surface-raised}",
+        "$value": "{color.bg-raised}",
         "$description": "The country list's background.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "option-color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "A country's name, the search text, and the calling code of the highlighted country.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "option-bg-active": {
         "$type": "color",
-        "$value": "{color.surface-highlight}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "The highlighted country (hover or arrow keys).",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "option-indicator": {
         "$type": "color",
-        "$value": "{color.surface-highlight-indicator}",
+        "$value": "{color.fg}",
         "$description": "The 2px bar at the highlighted country's start: none by default (the gray fill marks it), `text`-dark with more contrast.",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "A country's calling code in the list, the search icon and the no-match message.",
         "$extensions": {
           "com.serupa": {

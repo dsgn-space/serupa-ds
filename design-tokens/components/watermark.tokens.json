@@ -4,7 +4,7 @@
     "color": {
       "text": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The mark's color, drawn at `opacity` (text over it keeps 4.5:1).",
         "$extensions": {
           "com.serupa": {

@@ -149,7 +149,7 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
   React.useEffect(() => { if (done) answer.current?.focus(); }, [done]);
 
   return (
-    <div className="min-h-screen bg-surface text-text">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme events</p>
@@ -187,7 +187,7 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
                 <h2 id="register" className="m-0 text-lg font-semibold">{full ? 'Join the waiting list' : 'Get tickets'}</h2>
                 {full ? <p className="m-0">It’s full. Leave your name, and we’ll email you if a place comes free.</p> : null}
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-text-muted">Fields marked * are required.</p>
+                <p className="m-0 text-fg-muted">Fields marked * are required.</p>
                 {full ? null : (
                   <>
                     <Field label="Ticket" error={problems.ticket} group required>

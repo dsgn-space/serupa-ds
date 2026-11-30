@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.surface-raised}",
+        "$value": "{color.bg-raised}",
         "$description": "A toast's background.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "title-color": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "The title.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "description-color": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The description (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "icon-info": {
         "$type": "color",
-        "$value": "{color.surface-info}",
+        "$value": "{color.fg-info}",
         "$description": "The icon of an info toast (3:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "icon-success": {
         "$type": "color",
-        "$value": "{color.surface-success}",
+        "$value": "{color.fg-success}",
         "$description": "The icon of a success toast.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "icon-warning": {
         "$type": "color",
-        "$value": "{color.surface-warning}",
+        "$value": "{color.fg-warning}",
         "$description": "The icon of a warning toast.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "icon-danger": {
         "$type": "color",
-        "$value": "{color.surface-danger}",
+        "$value": "{color.fg-danger}",
         "$description": "The icon of a danger toast.",
         "$extensions": {
           "com.serupa": {

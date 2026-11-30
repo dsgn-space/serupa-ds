@@ -36,7 +36,7 @@ import { Text } from '@diki-stwn/serupa-ds';
 - It has no margins: space paragraphs with the layout, such as a [Stack](../Stack/README.md).
 - Leave text people may want to copy selectable (an order number, an address, an error message): don't put `select-none` on it, and don't wrap it in a button.
 - Give running text `measure` on a wide page (an article, a long description, help text), so each line stops near 65 characters: longer lines are hard to follow back to the next one. Lines under 80 characters are WCAG's advice (1.4.8, AAA). It's the same width as `max-w-prose` and Container's `size="prose"`, without the utility classes.
-- Text's tokens (`--text-color`, `--text-color-muted`, `--text-color-primary`, `--text-color-danger`) only change Text's tones. They're separate from the shared theme colors such as `--text` and `--text-muted`, which they default to, and from the type sizes such as `--text-sm`: overriding `--text-color-muted` changes muted Text, not every muted color on the page.
+- Text's tokens (`--text-color`, `--text-color-muted`, `--text-color-primary`, `--text-color-danger`) only change Text's tones. They're separate from the shared theme colors such as `--fg` and `--fg-muted`, which they default to, and from the type sizes such as `--text-sm`: overriding `--text-color-muted` changes muted Text, not every muted color on the page.
 
 ### Do and don't
 
@@ -58,7 +58,7 @@ import { Text } from '@diki-stwn/serupa-ds';
 | `id` | string | none | Goes to the root element (`as`). |
 | `as` | `'p'` \| `'span'` \| `'div'` \| `'label'` \| `'strong'` \| `'em'` \| `'small'` \| `'li'` \| `'figcaption'` | `'p'` | The element |
 | `size` | `'xs'` \| `'sm'` \| `'base'` \| `'lg'` \| `'xl'` | inherited | A step of the type scale, with its line height |
-| `tone` | `'neutral'` \| `'muted'` \| `'primary'` \| `'danger'` | inherited | `text`, `text-muted`, `primary` or `text-danger` |
+| `tone` | `'neutral'` \| `'muted'` \| `'primary'` \| `'danger'` | inherited | `text`, `fg-muted`, `primary` or `fg-danger` |
 | `weight` | `'normal'` \| `'medium'` \| `'semibold'` \| `'bold'` | inherited | 400, 500, 600 or 700 |
 | `truncate` | boolean | `false` | One line, cut with an ellipsis. It becomes a block, so give it a width or a parent that has one |
 | `lines` | number | none | At most this many lines (1 to 6; more counts as 6), the last cut with an ellipsis (CSS line-clamp), for a preview of long text. It sets no style attribute, so it holds under a strict Content Security Policy. Ignored with `truncate` |
@@ -73,8 +73,8 @@ Each is an optional override: set it on the page, a container or one element. Th
 <!-- token-table:start (made from text.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--text-color` | `text` | tone="neutral". |
-| `--text-color-muted` | `text-muted` | tone="muted": secondary text (4.5:1 on surface). |
-| `--text-color-primary` | `text-brand` | tone="primary". |
-| `--text-color-danger` | `text-danger` | tone="danger": error text (4.5:1 on surface and danger-subtle). |
+| `--text-color` | `fg` | tone="neutral". |
+| `--text-color-muted` | `fg-muted` | tone="muted": secondary text (4.5:1 on surface). |
+| `--text-color-primary` | `fg-brand` | tone="primary". |
+| `--text-color-danger` | `fg-danger` | tone="danger": error text (4.5:1 on surface and danger-subtle). |
 <!-- token-table:end -->

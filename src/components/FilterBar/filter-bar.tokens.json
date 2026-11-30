@@ -4,7 +4,7 @@
     "color": {
       "text": {
         "$type": "color",
-        "$value": "{color.text}",
+        "$value": "{color.fg}",
         "$description": "Chip text (4.5:1 on chip-bg).",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "The results count (4.5:1 on the page).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "chip-bg": {
         "$type": "color",
-        "$value": "{color.surface}",
+        "$value": "{color.bg}",
         "$description": "A chip's background.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "chip-bg-hover": {
         "$type": "color",
-        "$value": "{color.surface-hover}",
+        "$value": "{color.bg-hover}",
         "$description": "A chip's fill under the pointer.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "chip-open": {
         "$type": "color",
-        "$value": "{color.surface-pressed}",
+        "$value": "{color.bg-pressed}",
         "$description": "A chip's fill while held and while its editor is open (its text keeps 4.5:1 on it).",
         "$extensions": {
           "com.serupa": {

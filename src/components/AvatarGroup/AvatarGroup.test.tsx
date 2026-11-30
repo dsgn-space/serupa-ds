@@ -143,7 +143,7 @@ describe('AvatarGroup', () => {
       <AvatarGroup id="all">{av(3)}</AvatarGroup>
       <AvatarGroup id="st">{P.slice(0, 3).map((x) => <Avatar key={x} name={x} status="online" />)}</AvatarGroup>
     </Col>);
-    const surface = color('var(--surface)');
+    const surface = color('var(--bg-sunken)');   // the page they sit on (--surface-behind)
     for (const i of kids(el('max'))) {
       const r = css(i.querySelector(`${AV} > span:first-child`)).boxShadow;
       expect(r).toContain(surface);
@@ -311,14 +311,14 @@ describe('AvatarGroup held state', () => {
     const b = more('held')!;
     const f = () => b.firstElementChild;
     const low = await press(b, async () => {
-      await expect.poll(() => css(f()).backgroundColor).toBe(color('var(--surface-secondary-pressed)'));
+      await expect.poll(() => css(f()).backgroundColor).toBe(color('var(--bg-neutral-pressed)'));
       const out: string[] = [];
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);
         const r = contrast(css(f()).color, css(f()).backgroundColor);
         if (r < 4.5) out.push(`${th}: ${r.toFixed(2)}`);
         // pressed was secondary-hover's own zinc-600 in dark, so holding the button changed nothing.
-        if (css(f()).backgroundColor === color('var(--surface-secondary-hover)')) out.push(`${th}: held is the hover fill`);
+        if (css(f()).backgroundColor === color('var(--bg-neutral-hover)')) out.push(`${th}: held is the hover fill`);
       }
       document.documentElement.removeAttribute('data-theme');
       return out;

@@ -145,9 +145,9 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
     : 'its files';
 
   return (
-    <div className="min-h-screen bg-surface-sunken text-text">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-surface px-4 py-3">
+      <header className="border-b border-border bg-bg px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size={aside ? 'xl' : 'lg'} className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
@@ -164,7 +164,7 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
           ) : deleted ? (
             <div className="flex flex-col gap-3">
               <Heading level={1} ref={goneHeading} tabIndex={-1} className="outline-none">{name} was deleted</Heading>
-              <p className="m-0 text-text-muted">Its tasks and files are gone too.</p>
+              <p className="m-0 text-fg-muted">Its tasks and files are gone too.</p>
               <Link href="#projects">Back to projects</Link>
             </div>
           ) : (
@@ -206,12 +206,12 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
                           </li>
                         ))}
                       </ul>
-                    ) : <p className="m-0 text-text-muted">No tasks left.</p>}
+                    ) : <p className="m-0 text-fg-muted">No tasks left.</p>}
                   </Card>
                 </TabPanel>
 
                 <TabPanel value="settings" className="pt-4">
-                  <section aria-labelledby="danger" className="flex flex-col gap-4 rounded-lg border border-surface-danger bg-surface p-4">
+                  <section aria-labelledby="danger" className="flex flex-col gap-4 rounded-lg border border-bg-danger bg-bg p-4">
                     <Heading level={2} size="lg" id="danger">Delete this project</Heading>
                     <p className="m-0 max-w-prose">Deleting removes the project with its tasks and files for everyone. It can’t be undone.</p>
                     <div><Button destructive variant="outline" onClick={() => ask(true)}>Delete project</Button></div>

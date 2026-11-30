@@ -4,7 +4,7 @@
     "color": {
       "primary": {
         "$type": "color",
-        "$value": "{color.text-brand}",
+        "$value": "{color.fg-brand}",
         "$description": "Color with `tone=\"primary\"`",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{color.text-muted}",
+        "$value": "{color.fg-muted}",
         "$description": "Color with `tone=\"muted\"`",
         "$extensions": {
           "com.serupa": {
