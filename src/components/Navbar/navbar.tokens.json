@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "The bar's background.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "bg-scrolled": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
+        "$value": "{color.bg-overlay}",
         "$description": "A sticky bar's background once the page has scrolled under it, faded in with its shadow. In the dark themes it's the lighter raised surface, since a shadow barely shows on a near-black page; in the light ones it's the same white. Set it with --navbar-bg when you change that.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "link-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-hover}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "A link's background on hover: zinc-100 in light, like the current page's; only the current page draws the bar.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "menu-link-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.bg-overlay-hover}",
         "$description": "A link in a menu panel on hover: the raised hover step, since the panel floats.",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "link-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-pressed}",
+        "$value": "{color.bg-raised-pressed}",
         "$description": "A link's fill while it's held down.",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "menu-bg": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
+        "$value": "{color.bg-overlay}",
         "$description": "A dropdown panel's background (NavbarMenu).",
         "$extensions": {
           "com.serupa": {

@@ -129,7 +129,7 @@ Each is an optional override: set it on the page, a container or one upload. The
 | `--file-upload-hint-color` | `fg-muted` | The hint and file sizes (4.5:1 on zone-bg and the surface). |
 | `--file-upload-error-color` | `fg-danger` | Messages about files that weren't added. |
 | `--file-upload-done-color` | `fg-success` | A finished upload's "Complete" and its check (fileStatus). |
-| `--file-upload-item-bg` | `bg` | A file row's background. |
+| `--file-upload-item-bg` | `bg-raised` | A file row's background. |
 | `--file-upload-item-border` | `border` | A file row's outline. |
 | `--file-upload-border-disabled` | `border-control` | Disabled: the edge. |
 | `--file-upload-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |

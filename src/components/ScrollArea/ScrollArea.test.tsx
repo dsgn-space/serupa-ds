@@ -91,7 +91,7 @@ describe('ScrollArea', () => {
   });
 
   test('the scrollbar thumb reads 1.3:1 or more on the surface (border-control, soft by design), and the focus ring 3:1, in every theme', async () => {
-    await render(<div id="bg" style={{ background: 'var(--bg)' }}><ScrollArea id="s" aria-label="List" style={{ maxHeight: 100 }}>{rows(10)}</ScrollArea></div>);
+    await render(<div id="bg" style={{ background: 'var(--bg-raised)' }}><ScrollArea id="s" aria-label="List" style={{ maxHeight: 100 }}>{rows(10)}</ScrollArea></div>);
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const thumb = css(el('s')).scrollbarColor.split(/\s(?![^(]*\))/)[0]!;

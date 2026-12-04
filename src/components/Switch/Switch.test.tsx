@@ -289,7 +289,7 @@ describe('Switch', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const pairs: Array<[string, string, string, number]> = [['label', 'var(--fg)', 'var(--bg)', 4.5], ['description', 'var(--fg-muted)', 'var(--bg)', 4.5], ['on track, or its edge', edged('var(--bg-brand)'), 'var(--bg)', 3], ['invalid edge', 'var(--bg-danger)', 'var(--bg)', 3], ['focus', 'var(--focus-ring)', 'var(--bg)', 3]];
+      const pairs: Array<[string, string, string, number]> = [['label', 'var(--fg)', 'var(--bg-raised)', 4.5], ['description', 'var(--fg-muted)', 'var(--bg-raised)', 4.5], ['on track, or its edge', edged('var(--bg-brand)'), 'var(--bg-raised)', 3], ['invalid edge', 'var(--bg-danger)', 'var(--bg-raised)', 3], ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3]];
       for (const [n, fg, bg, need] of pairs) { const r = contrast(fg, bg); if (r < need) low.push(`${th} ${n} ${r.toFixed(2)}`); }
     }
     expect(low).toEqual([]);

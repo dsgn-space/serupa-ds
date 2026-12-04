@@ -267,7 +267,7 @@ describe('Tabs', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const un = el('un').querySelector('[aria-selected="false"]')!, sel = selected('un'), pill = selected('dv');
-      const checks: Array<[string, string, string, number]> = [['tab', css(un).color, 'var(--bg)', 4.5], ['selected', css(sel).color, 'var(--bg)', 4.5], ['line', getComputedStyle(sel, '::after').backgroundColor, 'var(--bg)', 3], ['pill', css(pill).color, getComputedStyle(pill, '::before').backgroundColor, 4.5], ['pill fill', seen(pill, '::before'), 'var(--bg)', 3]];
+      const checks: Array<[string, string, string, number]> = [['tab', css(un).color, 'var(--bg-raised)', 4.5], ['selected', css(sel).color, 'var(--bg-raised)', 4.5], ['line', getComputedStyle(sel, '::after').backgroundColor, 'var(--bg-raised)', 3], ['pill', css(pill).color, getComputedStyle(pill, '::before').backgroundColor, 4.5], ['pill fill', seen(pill, '::before'), 'var(--bg-raised)', 3]];
       for (const [k, a, c, min] of checks) { const r = contrast(a, c); n++; if (r < min) low.push(`${th} ${k}: ${r.toFixed(2)}`); }
     }
     still.remove();
@@ -329,7 +329,7 @@ describe('Tabs on the server', () => {
   test('pressed: an unselected pill tab held down fills with pressed until it is selected', async () => {
     await setup();
     const t = el('dv').querySelector<HTMLElement>('[role="tab"][aria-selected="false"]')!;
-    await press(t, () => expect.poll(() => css(t).backgroundColor).toBe(color('var(--bg-pressed)')));
+    await press(t, () => expect.poll(() => css(t).backgroundColor).toBe(color('var(--bg-raised-pressed)')));
   });
 
   test('controlled with a value no tab has: the first enabled tab takes the Tab stop, so the list is still reachable', async () => {

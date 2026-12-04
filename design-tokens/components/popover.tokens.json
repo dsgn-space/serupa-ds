@@ -4,7 +4,7 @@
     "color": {
       "row-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.bg-overlay-hover}",
         "$description": "A List or InlineEdit row in the popover, hovered or selected: a step up from its surface in dark",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "bg": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
+        "$value": "{color.bg-overlay}",
         "$description": "The panel's background.",
         "$extensions": {
           "com.serupa": {

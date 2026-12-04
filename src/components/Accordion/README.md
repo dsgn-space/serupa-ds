@@ -113,9 +113,9 @@ Each is an optional override: set it on the page, a container or one accordion. 
 | `--accordion-title-color` | `fg` | An item's title. |
 | `--accordion-content-color` | `fg-muted` | An item's content (4.5:1 on surface). |
 | `--accordion-icon-color` | `fg-muted` | The chevron. |
-| `--accordion-bg` | `bg` | The background of variant="card". |
+| `--accordion-bg` | `bg-raised` | The background of variant="card". |
 | `--accordion-focus-ring` | `focus-ring` | The keyboard focus ring. |
-| `--accordion-trigger-bg-pressed` | `bg-pressed` | A title's fill while it's held down. |
+| `--accordion-trigger-bg-pressed` | `bg-raised-pressed` | A title's fill while it's held down. |
 | `--accordion-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--accordion-title-size` | `text-sm` | Title text (14px). |
 | `--accordion-title-weight` | `font-medium` | Title weight (500). |

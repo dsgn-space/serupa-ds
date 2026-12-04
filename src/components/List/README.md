@@ -215,13 +215,13 @@ Each is an optional override: set it on the page, a container or one list. The l
 | Token | Default | Use |
 | --- | --- | --- |
 | `--list-border` | `border` | Lines between items, and the frame of variant="card". |
-| `--list-bg` | `bg` | The background of variant="card". |
+| `--list-bg` | `bg-raised` | The background of variant="card". |
 | `--list-title-color` | `fg` | An item's title. |
 | `--list-description-color` | `fg-muted` | An item's description (4.5:1 on bg and bg-hover). |
 | `--list-text-muted-shaded` | `fg-secondary` | Gray text (descriptions, trailing text, a leading icon) in a hovered or selected item, where `fg-muted` would fall under 4.5:1 on the shaded fill. |
 | `--list-avatar-bg-shaded` | `bg-neutral-hover` | An Avatar's fill in a hovered or selected item: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade. |
-| `--list-bg-hover` | `bg-hover` | A link or button item on hover, and a selected item. |
-| `--list-bg-pressed` | `bg-pressed` | A link or button item while it's pressed (not while its trailing action is), one step past hover. |
+| `--list-bg-hover` | `bg-raised-hover` | A link or button item on hover, and a selected item. |
+| `--list-bg-pressed` | `bg-raised-pressed` | A link or button item while it's pressed (not while its trailing action is), one step past hover. |
 | `--list-indicator-selected` | `fg` | The bar at the start of a selected item. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--list-focus-ring` | `focus-ring` | The keyboard focus ring. |
 | `--list-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |

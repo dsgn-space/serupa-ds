@@ -124,10 +124,11 @@ Each is an optional override: set it on the page, a container or one slider. The
 | `--slider-track` | `bg-track` | The track: the light gray Apple uses, as Switch's, Meter's and Progress's. The fill and the thumb's ring carry the 3:1. |
 | `--slider-fill` | `bg-brand` | The selected part of the track. |
 | `--slider-thumb-bg` | `bg-control` | The thumb's inside. |
+| `--slider-thumb-under` | `bg` | The surface the thumb's translucent fill is drawn over, so the thumb hides the track under it. Unset, it takes the fill behind the slider (--surface-behind). |
 | `--slider-thumb-border` | `border-brand` | The thumb's ring (3:1 on the surface). |
 | `--slider-focus-ring` | `focus-ring` | The thumb's keyboard focus ring. |
 | `--slider-invalid` | `bg-danger` | The fill and the thumb's ring when invalid. |
-| `--slider-mark` | `bg-control` | The marks' ticks, cut into the track. |
+| `--slider-mark` | `bg` | A mark's tick on the fill: a cut in the color of the surface behind the slider. |
 | `--slider-mark-off` | `border-strong` | A mark's tick past the fill, on the light track. |
 | `--slider-mark-label` | `fg-muted` | The marks' text under the track (4.5:1 on the surface). |
 | `--slider-value-bg` | `bg-inverse` | showValue's chip over the thumb. |

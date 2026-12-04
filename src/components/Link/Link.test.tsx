@@ -202,9 +202,9 @@ describe('Link', () => {
 
   test('contrast: link text (4.5:1), on hover, and its focus ring (3:1) on surface in every theme', () => {
     expect(lowContrast([
-      ['link', 'var(--link-text, var(--fg-brand))', 'var(--bg)', 4.5],
-      ['hover', 'var(--link-text-hover, var(--fg-brand-hover))', 'var(--bg)', 4.5],
-      ['focus ring', 'var(--link-focus-ring, var(--focus-ring))', 'var(--bg)', 3],
+      ['link', 'var(--link-text, var(--fg-brand))', 'var(--bg-raised)', 4.5],
+      ['hover', 'var(--link-text-hover, var(--fg-brand-hover))', 'var(--bg-raised)', 4.5],
+      ['focus ring', 'var(--link-focus-ring, var(--focus-ring))', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
   test('in a table cell, a word stays whole while the table has room for it (PL-LINKWRAP)', async () => {

@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "The bar's background.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "item-bg-open": {
         "$type": "color",
-        "$value": "{color.bg-pressed}",
+        "$value": "{color.bg-raised-pressed}",
         "$description": "The background of the name whose menu is open.",
         "$extensions": {
           "com.serupa": {

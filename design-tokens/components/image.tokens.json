@@ -14,7 +14,7 @@
       },
       "shine": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "The lighter band that sweeps through the fill while the picture loads (at 60%).",
         "$extensions": {
           "com.serupa": {

@@ -24,7 +24,7 @@
       },
       "button-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.bg-control-hover}",
         "$description": "The calendar button's background on hover, as the other buttons inside fields (PasswordInput's show and hide, NumberInput's steps).",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "button-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-raised-pressed}",
+        "$value": "{color.bg-control-pressed}",
         "$description": "The calendar button's background while it's held down, one step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "popup-bg": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
+        "$value": "{color.bg-overlay}",
         "$description": "The calendar panel's background.",
         "$extensions": {
           "com.serupa": {

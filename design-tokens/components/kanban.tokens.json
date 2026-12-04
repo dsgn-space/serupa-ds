@@ -34,7 +34,7 @@
       },
       "card-bg": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "A card's background.",
         "$extensions": {
           "com.serupa": {

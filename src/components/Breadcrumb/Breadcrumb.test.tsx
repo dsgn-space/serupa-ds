@@ -171,7 +171,7 @@ describe('Breadcrumb', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       for (const sel of ['#bdef a', '#bdef [aria-current]', '#bslash .srp-breadcrumb__separator']) {
-        const r = contrast(css(q(sel)).color, 'var(--bg)'); n++;
+        const r = contrast(css(q(sel)).color, 'var(--bg-raised)'); n++;
         if (r < 4.5) low.push(`${th} ${sel}: ${r.toFixed(2)}`);
       }
     }

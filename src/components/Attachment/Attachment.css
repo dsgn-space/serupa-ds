@@ -12,7 +12,7 @@
   min-inline-size: var(--spacing-0); max-inline-size: min(var(--sizing-full), var(--attachment-max-width, var(--spacing-80))); inline-size: var(--srp-attachment-width, var(--sizing-max));   /* FileUpload's rows set it to the list's width */
   padding: var(--attachment-padding, var(--spacing-2)); padding-inline-start: var(--attachment-padding-start, var(--spacing-3));
   border: var(--border-width-1) solid var(--attachment-border, var(--border)); border-radius: var(--attachment-radius, var(--radius-control));
-  background: var(--attachment-bg, var(--bg)); --surface-behind: var(--attachment-bg, var(--bg)); color: var(--attachment-text, var(--fg));
+  background: var(--attachment-bg, var(--bg-raised)); --surface-behind: var(--attachment-bg, var(--bg-raised)); color: var(--attachment-text, var(--fg));
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); vertical-align: middle;
 }
 /* The icon and the buttons centre on the name and its kind and size, not on the whole card, so they stay beside the
@@ -66,7 +66,7 @@ a.srp-attachment__name:focus-visible { outline: var(--focus-ring-width) solid va
   content: ""; grid-row: name-start / meta-end; grid-column: icon-start / error-end; align-self: stretch;
   margin: calc(var(--spacing-0) - var(--srp-attachment-reach)); margin-inline-start: calc(var(--spacing-0) - var(--attachment-padding-start, var(--spacing-3)) - var(--border-width-1));
   border: var(--border-width-1) solid var(--attachment-border-error, var(--border-danger)); border-radius: var(--attachment-radius, var(--radius-control));
-  background: var(--attachment-bg, var(--bg));
+  background: var(--attachment-bg, var(--bg-raised));
 }
 .srp-attachment:where([data-error]) .srp-attachment__error {
   grid-row: error; grid-column: icon-start / error-end;

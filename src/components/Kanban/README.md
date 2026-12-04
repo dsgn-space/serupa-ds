@@ -120,7 +120,7 @@ Each is an optional override: set it on the page, a container or one Kanban. The
 | `--kanban-text` | `fg` | Titles and card text (4.5:1 on the column and the card). |
 | `--kanban-muted` | `fg-muted` | Counts, handles and the empty column's words (4.5:1 on the column). |
 | `--kanban-column-bg` | `bg-sunken` | A column's background. |
-| `--kanban-card-bg` | `bg` | A card's background. |
+| `--kanban-card-bg` | `bg-raised` | A card's background. |
 | `--kanban-card-border` | `border` | A card's outline. |
 | `--kanban-card-border-active` | `border-brand` | The border of the card being moved, as in SortableList. |
 | `--kanban-target-border` | `border-brand` | The outline of the column a moving card would land in (3:1). |

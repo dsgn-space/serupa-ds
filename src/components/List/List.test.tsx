@@ -108,7 +108,7 @@ describe('List', () => {
 
   test('link and button items shade on hover; static items don\'t', async () => {
     await render(<><People /><Card clicks={[]} /></>);
-    const shade = bg('var(--bg-hover)');
+    const shade = bg('var(--bg-raised-hover)');
     expect(css(el('ilink')).backgroundColor).toBe('rgba(0, 0, 0, 0)');
     await userEvent.hover(titleOf('ilink'));
     await expect.poll(() => css(el('ilink')).backgroundColor).toBe(shade);
@@ -165,7 +165,7 @@ describe('List', () => {
   test('selected: aria-current and shaded, with no bar; more contrast draws a 2px bar at the start (GR407, GR413)', async () => {
     await render(<Card clicks={[]} />);
     const li = el('isel'), s = css(li);
-    expect([li.querySelector('a')!.getAttribute('aria-current'), s.backgroundColor]).toEqual(['true', bg('var(--bg-hover)')]);
+    expect([li.querySelector('a')!.getAttribute('aria-current'), s.backgroundColor]).toEqual(['true', bg('var(--bg-raised-hover)')]);
     expect(s.boxShadow).toMatch(/\) 0px 0px 0px 0px inset$/);   // no width: nothing drawn, whatever the fill
     await withMoreContrast(() => { expect(s.boxShadow).toMatch(/\) 2px 0px 0px 0px inset$/); expect(s.boxShadow).toContain(color('var(--fg)')); });
   });
@@ -239,7 +239,7 @@ describe('List', () => {
       <div id="muted" className="bg-bg-sunken"><List aria-label="On a muted panel"><ListItem id="smuted" title="Ada Lovelace" description="ada@example.com" onClick={() => {}} selected /></List></div>
       <div id="raised" className="bg-bg-sunken"><SurfaceCard id="inner"><List aria-label="On a card on a muted panel"><ListItem id="sinner" title="Ada Lovelace" description="ada@example.com" onClick={() => {}} selected /></List></SurfaceCard></div>
       <SurfaceCard id="elev" variant="elevated"><List aria-label="On an elevated card"><ListItem id="selev" title="Ada Lovelace" description="ada@example.com" onClick={() => {}} selected /></List></SurfaceCard>
-      <div id="float" className="bg-bg-raised"><List aria-label="On a floating surface"><ListItem id="sfloat" title="Ada Lovelace" description="ada@example.com" onClick={() => {}} selected /></List></div>
+      <div id="float" className="bg-bg-overlay"><List aria-label="On a floating surface"><ListItem id="sfloat" title="Ada Lovelace" description="ada@example.com" onClick={() => {}} selected /></List></div>
     </div>);
     const low: string[] = [];
     for (const th of THEMES) {
@@ -262,8 +262,8 @@ describe('List', () => {
       document.documentElement.setAttribute('data-theme', th);
       const title = css(titleOf('iada')).color, desc = css(titleOf('iada').nextElementSibling).color;
       for (const [name, fg, back, need] of [
-        ['title', title, 'var(--bg)', 4.5], ['description', desc, 'var(--bg)', 4.5],
-        ['title on a shaded row', title, 'var(--bg-hover)', 4.5], ['description on a shaded row (text-muted-shaded)', 'var(--fg-secondary)', 'var(--bg-hover)', 4.5],
+        ['title', title, 'var(--bg-raised)', 4.5], ['description', desc, 'var(--bg-raised)', 4.5],
+        ['title on a shaded row', title, 'var(--bg-raised-hover)', 4.5], ['description on a shaded row (text-muted-shaded)', 'var(--fg-secondary)', 'var(--bg-raised-hover)', 4.5],
       ] as const) {
         const r = contrast(fg, back);
         if (r < need) low.push(`${th} ${name} ${r.toFixed(2)}`);
@@ -275,8 +275,8 @@ describe('List', () => {
   test('pressed: a link row held down fills with pressed; holding its trailing action doesn\'t', async () => {
     await render(<><People /><Card clicks={[]} /></>);
     const row = el('ilink');
-    await press(titleOf('ilink'), () => expect.poll(() => css(row).backgroundColor).toBe(color('var(--bg-pressed)')));
-    await press(el('more'), () => expect.poll(() => css(row).backgroundColor).not.toBe(color('var(--bg-pressed)')));
+    await press(titleOf('ilink'), () => expect.poll(() => css(row).backgroundColor).toBe(color('var(--bg-raised-pressed)')));
+    await press(el('more'), () => expect.poll(() => css(row).backgroundColor).not.toBe(color('var(--bg-raised-pressed)')));
   });
 
 });

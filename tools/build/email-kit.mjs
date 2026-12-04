@@ -26,7 +26,7 @@ export function solid(c, under) {
 export function emailColors(dir) {
   const { aliases } = nativeTokens(dir);
   return Object.fromEntries(Object.entries(aliases).map(([th, list]) => {
-    const surface = list.find((x) => x.name === 'bg').value;
+    const surface = list.find((x) => x.name === 'bg-raised').value;
     return [th, Object.fromEntries(list.map((x) => [x.name, solid(x.value, surface)]))];
   }));
 }
@@ -51,7 +51,7 @@ export function emailRules(c, s) {
   const type = (k) => [['font-size', `${s.text[k][0]}px`], ['line-height', `${s.text[k][1]}px`]];
   const sp = (n) => `${s.spacing[n]}px`;
   const rules = {
-    'serupa-body': [['margin', '0'], ['padding', '0'], ['width', '100%'], ['background-color', c['bg-sunken']], ['color', c.fg], ['font-family', FONT]],
+    'serupa-body': [['margin', '0'], ['padding', '0'], ['width', '100%'], ['background-color', c.bg], ['color', c.fg], ['font-family', FONT]],
     'serupa-container': [['width', '100%'], ['max-width', `${WIDTH}px`], ['background-color', c.bg], ['border', `1px solid ${c.border}`], ['border-radius', `${s.radius.lg}px`]],
     'serupa-content': [['padding', `${sp(8)} ${sp(8)}`], ['font-family', FONT], ['color', c.fg]],
     'serupa-h1': [['margin', `0 0 ${sp(4)}`], ['font-family', FONT], ['font-weight', '600'], ['color', c.fg], ...type('2xl')],

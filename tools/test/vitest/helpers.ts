@@ -39,9 +39,21 @@ const luminance = (c: string) => {
   return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
 };
 
-/** The WCAG 2.1 contrast ratio of two colors (CSS values or var()), in the current theme. */
-export function contrast(fg: string, bg: string): number {
-  const [x, y] = [luminance(color(fg)), luminance(color(bg))].sort((m, n) => n - m);
+const rgba = (c: string) => { const v = (c.match(/[\d.]+/g) || []).map(Number); return [v[0] ?? 0, v[1] ?? 0, v[2] ?? 0, v.length > 3 ? v[3]! : 1] as const; };
+/** A color drawn over an opaque one, as the screen shows it: a translucent fill or edge (bg-control, border-control) over what's under it. */
+const over = (top: string, under: string) => {
+  const [r, g, b, a] = rgba(top), [ur, ug, ub] = rgba(under);
+  return `rgb(${r * a + ur * (1 - a)}, ${g * a + ug * (1 - a)}, ${b * a + ub * (1 - a)})`;
+};
+
+/**
+ * The WCAG 2.1 contrast ratio of two colors (CSS values or var()), in the current theme. A translucent background
+ * (the bg-control family) is drawn over `under`, the lightest surface it sits on in dark by default (bg-overlay), and a
+ * translucent foreground over that.
+ */
+export function contrast(fg: string, bg: string, under = 'var(--bg-overlay)'): number {
+  const back = over(color(bg), color(under)), front = over(color(fg), back);
+  const [x, y] = [luminance(front), luminance(back)].sort((m, n) => n - m);
   return (x! + 0.05) / (y! + 0.05);
 }
 

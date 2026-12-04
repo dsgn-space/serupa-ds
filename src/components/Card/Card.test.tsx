@@ -128,14 +128,14 @@ describe('Card', () => {
     document.documentElement.setAttribute('data-theme', 'blue-light');
   });
 
-  test('elevated in dark: one step up from the page (zinc-800 on zinc-900) with the same border edge as an outline card, in every dark theme', async () => {
+  test('elevated in dark: the overlay level (zinc-800), a step above an outline card (zinc-900), with the same border edge, in every dark theme', async () => {
     await render(<Variants />);
     for (const th of THEMES.filter((t) => t.endsWith('-dark'))) {
       document.documentElement.setAttribute('data-theme', th);
       const e = css(el('el'));
-      const [bg, edge] = ['var(--zinc-800)', 'var(--zinc-800)'];
-      expect([th, e.backgroundColor, e.borderTopColor]).toEqual([th, color(bg), color(edge)]);
-      expect(e.backgroundColor).not.toBe(color('var(--bg)'));
+      expect([th, e.backgroundColor, e.borderTopColor]).toEqual([th, color('var(--zinc-800)'), color('var(--border)')]);
+      expect(e.backgroundColor).not.toBe(color('var(--bg-raised)'));
+      expect(e.boxShadow).not.toBe('none');
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
   });
@@ -163,14 +163,14 @@ describe('Card', () => {
     document.documentElement.setAttribute('data-theme', 'blue-light');
   });
 
-  test('a form field reads bg-control on an elevated and an outline card, and its edge (border-control) is 3:1 on the elevated card in every dark theme', async () => {
+  test('a form field reads bg-control on an elevated and an outline card, and its soft translucent edge (border-control) shows at 1.5:1 or more on the elevated card in every dark theme', async () => {
     await render(<Col><Card id="fel" variant="elevated"><input id="fe" /></Card><Card id="fdf"><input id="fd" /></Card></Col>);
     // An <input> reads the shared field fill through --bg-control, as every field does.
     for (const id of ['fe', 'fd']) el(id).style.background = 'var(--bg-control)';
     for (const th of THEMES.filter((t) => t.endsWith('-dark'))) {
       document.documentElement.setAttribute('data-theme', th);
       expect([th, css(el('fe')).backgroundColor]).toEqual([th, color('var(--bg-control)')]);
-      expect(contrast(color('var(--border-control)'), css(el('fel')).backgroundColor), th).toBeGreaterThanOrEqual(3);
+      expect(contrast(color('var(--border-control)'), css(el('fel')).backgroundColor), th).toBeGreaterThanOrEqual(1.5);
       expect([th, css(el('fd')).backgroundColor]).toEqual([th, color('var(--bg-control)')]);
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');

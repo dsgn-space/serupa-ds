@@ -23,14 +23,26 @@ function hex(name: string, theme: string, more: boolean, depth = 0): string {
   return ref ? hex(ref, theme, more, depth + 1) : v;
 }
 
+// A translucent color (#rrggbbaa) laid over a solid one, as the browser draws it; a solid color is itself.
+function over(top: string, under: string): string {
+  if (!/^#[0-9a-f]{8}$/i.test(top) || !/^#[0-9a-f]{6}/i.test(under)) return top;
+  const n = (h: string, i: number) => parseInt(h.slice(i, i + 2), 16), a = n(top, 7) / 255;
+  return '#' + [1, 3, 5].map((i) => Math.round(n(top, i) * a + n(under, i) * (1 - a)).toString(16).padStart(2, '0')).join('');
+}
+
 const cell: React.CSSProperties = { padding: '6px 8px', borderBottom: '1px solid var(--border)', verticalAlign: 'middle', textAlign: 'left' };
 const fmt = (r: number | null) => (r === null ? '?' : r.toFixed(2));
 
 /** Each pair's ratio in every theme: pass or fail against what it needs, and the ratio with more contrast. */
 export function ContrastMatrix() {
-  const rows = PAIRS.map(([fg, bg, need, what]) => ({ fg, bg, need, what, themes: C.themes.map((th) => {
-    const f = hex(fg, th.id, false), b = hex(bg, th.id, false);
-    return { th, f, b, normal: contrastRatio(f, b), more: contrastRatio(hex(fg, th.id, true), hex(bg, th.id, true)) };
+  // A translucent control background is drawn over the surface it sits on (the pair's fifth entry), and the text over that.
+  const solid = (fg: string, bg: string, under: string | undefined, th: string, more: boolean) => {
+    const b = under ? over(hex(bg, th, more), hex(under, th, more)) : hex(bg, th, more);
+    return [over(hex(fg, th, more), b), b] as const;
+  };
+  const rows = PAIRS.map(([fg, bg, need, what, under]) => ({ fg, bg, need, what, under, themes: C.themes.map((th) => {
+    const [f, b] = solid(fg, bg, under, th.id, false), [mf, mb] = solid(fg, bg, under, th.id, true);
+    return { th, f, b, normal: contrastRatio(f, b), more: contrastRatio(mf, mb) };
   }) }));
   const failing = rows.flatMap((r) => r.themes.filter((t) => t.normal === null || t.normal < r.need)).length;
   return <div className="sb-unstyled" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -40,7 +52,7 @@ export function ContrastMatrix() {
       <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 13 }}>
         <thead><tr><th style={cell}>Pair</th><th style={cell}>Needs</th>{C.themes.map((th) => <th key={th.id} style={cell}>{th.name}</th>)}</tr></thead>
         <tbody>{rows.map((r, i) => <tr key={`${r.fg} ${r.bg} ${r.need} ${i}`}>
-          <td style={cell}><div><code>{r.fg}</code> on <code>{r.bg}</code></div><div style={{ color: 'var(--fg-muted)', fontSize: 12 }}>{r.what}</div></td>
+          <td style={cell}><div><code>{r.fg}</code> on <code>{r.bg}</code>{r.under && <> over <code>{r.under}</code></>}</div><div style={{ color: 'var(--fg-muted)', fontSize: 12 }}>{r.what}</div></td>
           <td style={cell}>{r.need}:1</td>
           {r.themes.map((t) => {
             const ok = t.normal !== null && t.normal >= r.need;

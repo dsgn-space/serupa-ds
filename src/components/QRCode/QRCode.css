@@ -13,7 +13,7 @@
 .srp-qr-code__light { fill: var(--qr-code-light, var(--white)); }
 .srp-qr-code__dark { fill: var(--qr-code-dark, var(--black)); }
 /* A status: the code fades to a trace on the surface, and the message sits over it in the text color. */
-.srp-qr-code[data-status]:not([data-status="active"]) { background: var(--qr-code-status-bg, var(--bg)); }
+.srp-qr-code[data-status]:not([data-status="active"]) { background: var(--qr-code-status-bg, var(--bg-raised)); }
 .srp-qr-code[data-status]:not([data-status="active"]) .srp-qr-code__code { opacity: var(--qr-code-faded, var(--opacity-10)); }
 .srp-qr-code__status {
   position: absolute; inset: var(--spacing-0); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-2);

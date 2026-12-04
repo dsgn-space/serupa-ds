@@ -16,7 +16,7 @@ t('THEMES names the themes tokens.css draws, in its order', JSON.stringify(THEME
 
 const b = await browser();
 const page = await b.newPage();
-await page.goto(writePage('testing-export.html', '<div id="card" style="background:var(--bg);color:var(--fg);transition:background 2s;width:100px;height:40px">Card</div>',
+await page.goto(writePage('testing-export.html', '<div id="card" style="background:var(--bg-raised);color:var(--fg);transition:background 2s;width:100px;height:40px">Card</div>',
   { htmlAttrs: 'data-brand="violet" data-mode="light"' }));
 const seen = [];
 await forEachTheme(page, async () => {

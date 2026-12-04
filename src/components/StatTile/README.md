@@ -89,7 +89,7 @@ Each is an optional override: set it on the page, a container or one StatTile. T
 <!-- token-table:start (made from stat-tile.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--stat-tile-bg` | `bg` | The tile's background, as an outline Card's. |
+| `--stat-tile-bg` | `bg-raised` | The tile's background, as an outline Card's. |
 | `--stat-tile-border` | `border` | The tile's edge. |
 | `--stat-tile-label-text` | `fg-muted` | The label and the period (4.5:1 on the card). |
 | `--stat-tile-value-text` | `fg` | The number (4.5:1 on the card). |

@@ -152,7 +152,7 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | `--radio-description-color` | `fg-muted` | The description |
 | `--radio-focus-ring` | `focus-ring` | The focus ring |
 | `--radio-invalid` | `border-danger` | Border and focus ring when invalid |
-| `--radio-card-bg` | `bg` | A card radio's background. |
+| `--radio-card-bg` | `bg-raised` | A card radio's background. |
 | `--radio-card-border` | `border` | A card's border. |
 | `--radio-card-border-hover` | `border-control-hover` | A card's border under the pointer. |
 | `--radio-card-border-checked` | `border-brand` | A checked card's border, 2px. |

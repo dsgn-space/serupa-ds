@@ -124,7 +124,7 @@
       },
       "panel-bg": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
+        "$value": "{color.bg-overlay}",
         "$description": "The panel's background.",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "option-hover": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.bg-overlay-hover}",
         "$description": "An option under the pointer, as Combobox's and Menu's.",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "option-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-pressed}",
+        "$value": "{color.bg-raised-pressed}",
         "$description": "An option's background while it's held down, one step past hover.",
         "$extensions": {
           "com.serupa": {

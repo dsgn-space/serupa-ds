@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "The table's background.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "row-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-hover}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "A body row on hover, and every other row when striped (muted text keeps 4.5:1).",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "row-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-pressed}",
+        "$value": "{color.bg-raised-pressed}",
         "$description": "A linked row's background while it is held down, a step past its hover, as a List row's.",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "row-bg-selected": {
         "$type": "color",
-        "$value": "{color.bg-hover}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "A selected row's background.",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "sort-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-pressed}",
+        "$value": "{color.bg-raised-pressed}",
         "$description": "A sortable header's fill while it's held down.",
         "$extensions": {
           "com.serupa": {

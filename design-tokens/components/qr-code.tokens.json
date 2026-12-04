@@ -24,7 +24,7 @@
       },
       "status-bg": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "Behind a status, where the faded code shows through.",
         "$extensions": {
           "com.serupa": {

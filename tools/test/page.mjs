@@ -33,13 +33,13 @@ for (const [w, cols, disp, fs_] of expect) {
     const cs = (id, pr) => getComputedStyle(document.getElementById(id)).getPropertyValue(pr);
     const tmp = document.createElement('div'); document.body.appendChild(tmp);
     const col = (n) => { tmp.style.color = `var(${n})`; return getComputedStyle(tmp).color; };
-    return { bodyBg: getComputedStyle(document.body).backgroundColor, surface: (() => { tmp.style.backgroundColor = 'var(--bg-sunken)'; return getComputedStyle(tmp).backgroundColor; })(), bodyColor: getComputedStyle(document.body).color, text: col('--fg'),
+    return { bodyBg: getComputedStyle(document.body).backgroundColor, surface: (() => { tmp.style.backgroundColor = 'var(--bg)'; return getComputedStyle(tmp).backgroundColor; })(), bodyColor: getComputedStyle(document.body).color, text: col('--fg'),
       bodyMargin: getComputedStyle(document.body).margin, font: getComputedStyle(document.body).fontFamily, h1Margin: cs('h1', 'margin-top'), link: cs('a', 'color'), primary: col('--bg-brand'),
       inputFont: cs('in', 'font-family'), ph: getComputedStyle(document.getElementById('in'), '::placeholder').color, placeholder: col('--fg-muted'),
       imgW: document.getElementById('img').getBoundingClientRect().width, vw: document.body.clientWidth, boxSizing: cs('in', 'box-sizing'),
       utilMargin: cs('u', 'margin-top'), utilFont: cs('u', 'font-family'), scheme: getComputedStyle(document.documentElement).colorScheme };
   });
-  t('base.css: body uses bg-sunken, fg and font-sans, no margin', r.bodyBg === r.surface && r.bodyColor === r.text && r.bodyMargin === '0px' && /Inter/.test(r.font), JSON.stringify(r));
+  t('base.css: body uses bg, fg and font-sans, no margin', r.bodyBg === r.surface && r.bodyColor === r.text && r.bodyMargin === '0px' && /Inter/.test(r.font), JSON.stringify(r));
   t('base.css: no default heading margins, links in primary, border-box sizing', r.h1Margin === '0px' && r.link === r.primary && r.boxSizing === 'border-box');
   t('base.css: form fields use the page font and the placeholder color', /Inter/.test(r.inputFont) && r.ph === r.placeholder, `${r.inputFont} ${r.ph} vs ${r.placeholder}`);
   t('base.css: images never overflow their container', r.imgW <= r.vw, `${r.imgW} > ${r.vw}`);
@@ -147,7 +147,7 @@ for (const scheme of /** @type {const} */ (['light', 'dark'])) {
   await row.close();
 }
 {
-  // <meta name="theme-color"> follows the page's fill (bg-sunken) in every theme, so a phone's bars change with the mode.
+  // <meta name="theme-color"> follows the page's fill (bg) in every theme, so a phone's bars change with the mode.
   // Before any stylesheet it is the token value (white, zinc-950); a page's own theme-color meta is left alone.
   const ctx = await b.newContext({ colorScheme: 'light', reducedMotion: 'reduce' });
   const p = await ctx.newPage();
@@ -157,7 +157,7 @@ for (const scheme of /** @type {const} */ (['light', 'dark'])) {
     const m = document.querySelectorAll('meta[name="theme-color"]');
     return [m.length, m[0] && m[0].getAttribute('content'), getComputedStyle(document.body).backgroundColor].join(' ');
   })));
-  t('theme.js: theme-color is the page\'s fill (bg-sunken) in every theme: zinc-50, and zinc-950 in dark', tints.every((x, k) => x === (k % 2 ? '1 rgb(9, 9, 11) rgb(9, 9, 11)' : '1 rgb(250, 250, 250) rgb(250, 250, 250)')), tints.join(', '));
+  t('theme.js: theme-color is the page\'s fill (bg) in every theme: white, and zinc-950 in dark', tints.every((x, k) => x === (k % 2 ? '1 rgb(9, 9, 11) rgb(9, 9, 11)' : '1 rgb(255, 255, 255) rgb(255, 255, 255)')), tints.join(', '));
   await p.evaluate(() => Serupa.theme.reset());
   await p.goto(writePage('theme-color-bare.html', '<p>x</p>', { theme: true, bundle: 'none.css', htmlAttrs: 'data-mode="dark"', extraHead: '<script>window.__early = document.querySelector(\'meta[name="theme-color"]\').content;</script>' }));
   const early = await p.evaluate(() => window.__early);
@@ -232,7 +232,7 @@ for (const scheme of /** @type {const} */ (['light', 'dark'])) {
   // while motion started in the same tick runs on: a menu fading out as "Dark" is picked, a switch thumb sliding.
   const p = await b.newPage();
   const rows = '<p class="row" style="transition: background-color 150ms, color 150ms; background: var(--bg-sunken); color: var(--fg)">Row</p>'.repeat(20)
-    + '<div class="menu" style="transition: opacity 150ms, scale 150ms; background: var(--bg)">Menu</div>'
+    + '<div class="menu" style="transition: opacity 150ms, scale 150ms; background: var(--bg-raised)">Menu</div>'
     + '<div class="thumb" style="width: 16px; transition: translate 150ms, background-color 150ms; background: var(--bg-sunken)"></div>'
     + '<p class="still" style="background: var(--bg-sunken)">Row</p>';
   await p.goto(writePage('theme-switch.html', rows, { theme: true, htmlAttrs: 'data-brand="blue" data-mode="light"', extraHead: '<link rel="stylesheet" href="../tokens.css">' }));
@@ -302,22 +302,22 @@ for (const scheme of /** @type {const} */ (['light', 'dark'])) {
   await p.waitForSelector('#b');
   const page = await p.evaluate(() => Serupa.debug.contrast());
   t('debug.js: contrast() checks every pair on the page, and Serupa\'s own tokens pass them all', page.length >= 40 && page.every((c) => c.ok), JSON.stringify(page.filter((c) => !c.ok)));
-  const body1 = page.find((c) => c.foreground === '--fg' && c.background === '--bg');
+  const body1 = page.find((c) => c.foreground === '--fg' && c.background === '--bg-raised');
   t('debug.js: a ratio is the one WCAG gives (text on surface, over 4.5:1)', body1 && body1.ratio > 4.5 && body1.ratio <= 21 && body1.needs === 4.5, JSON.stringify(body1));
   const scoped = await p.evaluate(() => Serupa.debug.contrast(document.getElementById('b')).filter((c) => !c.ok).map((c) => `${c.foreground} on ${c.background}`));
   t('debug.js: a token set on a section counts on the components in it (light on-primary fails on primary)', scoped.includes('--fg-on-brand on --bg-brand'), scoped.join(', '));
   await p.evaluate(() => { document.documentElement.style.setProperty('--fg-muted', 'rgb(0 0 0 / 0.2)'); Serupa.debug.on(); });
-  t('debug.js: turning it on warns in the console about each pair that fails on the page, a translucent color as it looks', warned.length === 1 && /--fg-muted on --bg/.test(warned[0]) && !/--fg-on-brand/.test(warned[0]), warned.join(' | '));
+  t('debug.js: turning it on warns in the console about each pair that fails on the page, a translucent color as it looks', warned.length === 1 && /--fg-muted on --bg-raised/.test(warned[0]) && !/--fg-on-brand/.test(warned[0]), warned.join(' | '));
   await p.hover('#b');
   const panel = await p.evaluate(() => document.getElementById('serupa-debug-panel')?.textContent || '');
   t('debug.js: the panel lists the pairs that fail on the component it points at, and not again the ones the console named', /low contrast/.test(panel) && /--fg-on-brand on --bg-brand/.test(panel) && !/--fg-muted/.test(panel), panel);
   await p.evaluate(() => Serupa.debug.off());
   const border = await p.evaluate(() => {
     const host = document.createElement('div');
-    host.style.setProperty('--bg', '#ffffff');
+    host.style.setProperty('--bg-raised', '#ffffff');
     host.style.setProperty('--fg', 'rgb(115, 120, 116)');
     document.body.append(host);
-    const hit = Serupa.debug.contrast(host).find((c) => c.foreground === '--fg' && c.background === '--bg');
+    const hit = Serupa.debug.contrast(host).find((c) => c.foreground === '--fg' && c.background === '--bg-raised');
     host.remove();
     return hit;
   });
@@ -329,7 +329,7 @@ for (const scheme of /** @type {const} */ (['light', 'dark'])) {
 {
   const dir = path.join(PROJECT, '.test-tmp');
   fs.mkdirSync(dir, { recursive: true });
-  const SAMPLE = '<div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-6 bg-bg-sunken"><div class="rounded-lg shadow-md p-4 bg-bg text-sm md:text-base divide-y divide-border"><p class="py-2">a</p><p class="py-2">b</p></div><input class="h-control-md px-3 border border-border-control bg-bg-control rounded-md placeholder-placeholder" placeholder="Name"><div class="bg-linear-to-r from-blue-500 to-violet-500 h-4 -translate-x-1/2 ring-2 ring-focus-ring ring-offset-2 animate-spin"></div><p class="hidden lg:block text-primary">x</p></div>';
+  const SAMPLE = '<div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-6 bg-bg-sunken"><div class="rounded-lg shadow-md p-4 bg-bg-raised text-sm md:text-base divide-y divide-border"><p class="py-2">a</p><p class="py-2">b</p></div><input class="h-control-md px-3 border border-border-control bg-bg-control rounded-md placeholder-placeholder" placeholder="Name"><div class="bg-linear-to-r from-blue-500 to-violet-500 h-4 -translate-x-1/2 ring-2 ring-focus-ring ring-offset-2 animate-spin"></div><p class="hidden lg:block text-primary">x</p></div>';
   fs.writeFileSync(path.join(dir, 'sample.html'), SAMPLE);
   const out = path.join(dir, 'min.css');
   execFileSync(process.execPath, [path.join(PROJECT, 'bin', 'serupa-purge.mjs'), path.join(dir, 'sample.html'), '-o', out, '--css', path.join(PROJECT, 'dist', 'bundle.css')], { stdio: 'ignore' });

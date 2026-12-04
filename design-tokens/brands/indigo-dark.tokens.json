@@ -116,7 +116,7 @@
     },
     "fg-brand": {
       "$type": "color",
-      "$value": "{color.indigo-400}",
+      "$value": "{color.indigo-300}",
       "$description": "Alias. Brand text: links, the secondary Button's label, selected tabs, brand icons.",
       "$extensions": {
         "com.serupa": {
@@ -126,7 +126,7 @@
     },
     "fg-brand-hover": {
       "$type": "color",
-      "$value": "{color.indigo-300}",
+      "$value": "{color.indigo-200}",
       "$description": "Alias. `fg-brand` under the pointer.",
       "$extensions": {
         "com.serupa": {
@@ -136,7 +136,7 @@
     },
     "fg-brand-pressed": {
       "$type": "color",
-      "$value": "{color.indigo-200}",
+      "$value": "{color.indigo-100}",
       "$description": "Alias. `fg-brand` held down: one step past hover.",
       "$extensions": {
         "com.serupa": {

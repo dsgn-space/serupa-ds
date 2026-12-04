@@ -130,9 +130,9 @@ Each is an optional override: set it on the page, a container or one select. The
 | `--select-icon-color` | `fg-muted` | Chevron and left icon |
 | `--select-focus-ring` | `focus-ring` | Border and ring while focused |
 | `--select-invalid` | `border-danger` | Border and ring when invalid |
-| `--select-picker-bg` | `bg-raised` | The list of options, where the browser draws it with the page's styles (appearance: base-select). |
+| `--select-picker-bg` | `bg-overlay` | The list of options, where the browser draws it with the page's styles (appearance: base-select). |
 | `--select-picker-border` | `border-raised` | The list's border. |
-| `--select-option-bg-active` | `bg-raised-hover` | The option under the pointer or the keyboard, as Combobox's. |
+| `--select-option-bg-active` | `bg-overlay-hover` | The option under the pointer or the keyboard, as Combobox's. |
 | `--select-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
 | `--select-check` | `fg-brand` | The tick by the chosen option. |
 | `--select-group-label` | `fg-muted` | A group's name over its options. |

@@ -377,7 +377,7 @@ describe('Chart', () => {
   });
 
   test('labels, title and table text read 4.5:1 on the surface in every theme', async () => {
-    await render(<div id="bg" style={{ background: 'var(--bg)' }}><Chart id="c" title="V" categories={CATS} series={TWO} /></div>);
+    await render(<div id="bg" style={{ background: 'var(--bg-raised)' }}><Chart id="c" title="V" categories={CATS} series={TWO} /></div>);
     const label = document.querySelector('svg[aria-describedby] > g[aria-hidden] > g > text') as SVGElement;
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);

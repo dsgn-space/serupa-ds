@@ -7,7 +7,7 @@
 @layer srp.components {
 /* The × and the chevron are InputActions (Input's buttons inside the box); the chevron's tokens still set their colors,
    and they sit 4px from the box's edge. The chevron turns while the list is open. */
-.srp-combobox { --input-actions-inset: var(--spacing-1); --input-action: var(--combobox-chevron, var(--fg-muted)); --input-action-hover: var(--combobox-chevron-hover, var(--fg)); --input-action-bg-hover: var(--combobox-chevron-bg-hover, var(--bg-raised-hover)); --input-action-bg-pressed: var(--combobox-chevron-bg-pressed, var(--bg-raised-pressed)); }
+.srp-combobox { --input-actions-inset: var(--spacing-1); --input-action: var(--combobox-chevron, var(--fg-muted)); --input-action-hover: var(--combobox-chevron-hover, var(--fg)); --input-action-bg-hover: var(--combobox-chevron-bg-hover, var(--bg-control-hover)); --input-action-bg-pressed: var(--combobox-chevron-bg-pressed, var(--bg-control-pressed)); }
 .srp-combobox__toggle .srp-icon { transition: rotate var(--motion-change-sm) var(--ease-move); }
 .srp-combobox[data-state="open"] .srp-combobox__toggle .srp-icon { --srp-combobox-turn: 180deg; rotate: var(--srp-combobox-turn); }
 /* An option's corners nest in the list's: its radius less the padding and border between them (8 - 4 - 1 = 3px). */
@@ -24,7 +24,7 @@
   contain: layout paint;
   margin: var(--spacing-0); padding: var(--combobox-listbox-padding, var(--spacing-1));
   border: var(--border-width-1) solid var(--combobox-listbox-border, var(--border-raised));
-  border-radius: var(--combobox-listbox-radius, var(--radius-surface)); background: var(--combobox-listbox-bg, var(--bg-raised)); --surface-behind: var(--combobox-listbox-bg, var(--bg-raised)); --border: var(--combobox-listbox-divider, var(--border-raised));
+  border-radius: var(--combobox-listbox-radius, var(--radius-surface)); background: var(--combobox-listbox-bg, var(--bg-overlay)); --surface-behind: var(--combobox-listbox-bg, var(--bg-overlay)); --border: var(--combobox-listbox-divider, var(--border-raised));
   box-shadow: var(--combobox-listbox-shadow, var(--elevation-overlay));
   color: var(--combobox-option-color, var(--fg)); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: start;
 }
@@ -68,9 +68,9 @@
 }
 .srp-combobox__option { --srp-bar: var(--highlight-indicator-width); }   /* the bar sits at the start: right in rtl */
 .srp-combobox__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
-.srp-combobox__option:where([data-active]) { background: var(--combobox-option-bg-active, var(--bg-raised-hover)); box-shadow: inset var(--srp-bar) 0 0 var(--combobox-option-indicator, var(--fg)); }
+.srp-combobox__option:where([data-active]) { background: var(--combobox-option-bg-active, var(--bg-overlay-hover)); box-shadow: inset var(--srp-bar) 0 0 var(--combobox-option-indicator, var(--fg)); }
 /* Held down: one step past the highlight, as a Menu item and a CascadeSelect option are, so a press shows before the list closes. */
-.srp-combobox__option:active:not([aria-disabled="true"]) { background: var(--combobox-option-bg-pressed, var(--bg-pressed)); }
+.srp-combobox__option:active:not([aria-disabled="true"]) { background: var(--combobox-option-bg-pressed, var(--bg-raised-pressed)); }
 .srp-combobox__option[aria-disabled="true"], .srp-combobox__option[aria-disabled="true"] * { color: var(--combobox-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 .srp-combobox__group-label { padding: var(--spacing-1\.5) var(--combobox-option-padding-x, var(--spacing-2)) var(--spacing-1); color: var(--combobox-description-color, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); -webkit-user-select: none; user-select: none; }
 .srp-combobox__text { display: flex; flex-direction: column; flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }

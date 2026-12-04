@@ -74,7 +74,7 @@
 .srp-radio--card {
   gap: var(--radio-card-gap, var(--spacing-3)); padding: var(--radio-card-padding, var(--spacing-4));
   border: var(--radio-border-width, var(--border-width-1)) solid var(--radio-card-border, var(--border)); border-radius: var(--radio-card-radius, var(--radius-surface));
-  background: var(--radio-card-bg, var(--bg));
+  background: var(--radio-card-bg, var(--bg-raised));
   transition: background-color var(--motion-press) var(--ease-move), border-color var(--motion-press) var(--ease-move);
 }
 .srp-radio--card .srp-radio__label { font-weight: var(--radio-card-label-weight, var(--font-medium)); }

@@ -199,7 +199,7 @@ describe('TruncatedText', () => {
   });
 
   test('its focus ring reads 3:1 on the surface in every theme', async () => {
-    await render(narrow(<div id="bg" style={{ background: 'var(--bg)' }}><TruncatedText id="c">{LONG}</TruncatedText></div>));
+    await render(narrow(<div id="bg" style={{ background: 'var(--bg-raised)' }}><TruncatedText id="c">{LONG}</TruncatedText></div>));
     const e = el('c');
     await expect.poll(() => e.getAttribute('tabindex')).toBe('0');
     e.focus({ focusVisible: true });

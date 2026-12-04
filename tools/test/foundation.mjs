@@ -218,13 +218,21 @@ const lum = (h) => {
   return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
 };
 const ratio = (a, b) => { const la = lum(a), lb = lum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); };
+// A translucent color (#rrggbbaa) drawn over an opaque one, as the screen shows it.
+const blend = (top, under) => {
+  const t = top.replace(/^#/, ''), u = under.replace(/^#/, '');
+  if (t.length < 8) return top;
+  const al = parseInt(t.slice(6, 8), 16) / 255;
+  return '#' + [0, 2, 4].map((i) => Math.round(parseInt(t.slice(i, i + 2), 16) * al + parseInt(u.slice(i, i + 2), 16) * (1 - al)).toString(16).padStart(2, '0')).join('');
+};
 // The pairs live in tools/tokens/contrast-pairs.mjs, which the Foundations/Contrast matrix page shows too.
 const known = (n) => ALIAS.has(n) || PAL.has(n);
 const low = [];
-for (const th of THEMES) for (const [fg, bg, need] of PAIRS) {
+for (const th of THEMES) for (const [fg, bg, need, , over] of PAIRS) {
   if (!known(fg) || !known(bg)) continue;
-  const r = ratio(resolve(fg, th), resolve(bg, th));
-  if (r < need) low.push(`${th}: ${fg} on ${bg} ${r.toFixed(2)}:1 (needs ${need})`);
+  const back = over ? blend(resolve(bg, th), resolve(over, th)) : resolve(bg, th);
+  const r = ratio(blend(resolve(fg, th), back), back);
+  if (r < need) low.push(`${th}: ${fg} on ${bg}${over ? ` over ${over}` : ''} ${r.toFixed(2)}:1 (needs ${need})`);
 }
 check(`contrast: ${PAIRS.length} text, control and focus pairs pass WCAG in all ${THEMES.length} themes`, !low.length, low.slice(0, 8).join('; '));
 // A brand fill passes 3:1 on every surface by itself, or its edge (border-brand: the fill's own shade, or a darker one where the fill is too light, as in Yellow Light) does.

@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "The background.",
         "$extensions": {
           "com.serupa": {
@@ -174,7 +174,7 @@
       },
       "more-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-hover}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "\"+N more\" under the pointer.",
         "$extensions": {
           "com.serupa": {
@@ -184,7 +184,7 @@
       },
       "more-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-pressed}",
+        "$value": "{color.bg-raised-pressed}",
         "$description": "The \"+N more\" button's background while it's held down, one step past hover.",
         "$extensions": {
           "com.serupa": {

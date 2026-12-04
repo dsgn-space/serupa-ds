@@ -63,7 +63,7 @@ Drawn from the `FooterLayouts` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `surface` with a `border` border and `shadow-xs` (outline); `bg-raised` with `shadow-md` and a `border-raised` edge (elevated: the edge only shows in dark); `bg-sunken` (filled), with a `border` edge in dark only, where that fill is the page's own |
+| Rest | `surface` with a `border` border and `shadow-xs` (outline); `bg-overlay` with `shadow-md` and a `border-raised` edge (elevated: the edge only shows in dark); `bg-sunken` (filled), with a `border` edge in dark only, where that fill is the page's own |
 | Hover (a linked card) | A `border-strong` border |
 | Focus (a linked card) | From the keyboard: a 2px `focus-ring` outline, 2px outside the card |
 
@@ -125,13 +125,13 @@ Each is an optional override: set it on the page, a container or one card. The l
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--card-row-bg-hover-elevated` | `bg-raised-hover` | A List or InlineEdit row on an elevated card, hovered or selected: a step up from the card in dark |
-| `--card-bg` | `bg` | The background of an outline card |
+| `--card-row-bg-hover-elevated` | `bg-overlay-hover` | A List or InlineEdit row on an elevated card, hovered or selected: a step up from the card in dark |
+| `--card-bg` | `bg-raised` | The background of an outline card |
 | `--card-bg-filled` | `bg-sunken` | The background of a filled card |
 | `--card-border-filled` | `border` | A filled card's edge in dark, where its fill is the page's own; in light it has none. |
-| `--card-row-bg-hover` | `bg-hover` | A List or InlineEdit row on the card, hovered or selected |
+| `--card-row-bg-hover` | `bg-raised-hover` | A List or InlineEdit row on the card, hovered or selected |
 | `--card-row-bg-hover-filled` | `bg-raised` | A List or InlineEdit row on a filled card, hovered or selected: a step up, since surface-hover matches the filled card in light |
-| `--card-bg-elevated` | `bg-raised` | The background of an elevated card (one step up from the page in dark). |
+| `--card-bg-elevated` | `bg-overlay` | The background of an elevated card: the overlay level (zinc-800) in dark, one step above an outline card, since a shadow barely shows on a near-black page; white in light. |
 | `--card-border-elevated` | `border` | An elevated card's edge: the same `border` as an outline card's; the raised fill and shadow carry the lift |
 | `--card-border` | `border` | The border of an outline card |
 | `--card-title-color` | `fg` | The title |

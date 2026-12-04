@@ -279,7 +279,7 @@ describe('SegmentedControl', () => {
       await settled();
       const bg = css(e).backgroundColor;
       const pairs: Array<[string, string, string, number]> = [
-        ['outline on page, soft by design like a field\'s', css(e).borderTopColor, 'var(--bg)', 1.3],
+        ['outline on page, soft by design like a field\'s', css(e).borderTopColor, 'var(--bg-raised)', 1.3],
         ['label on bg', css(seg('per', 'day')).color, bg, 4.5],
         ['selected label', css(e.querySelector('[aria-checked=true]')).color, css(indi).backgroundColor, 4.5],
         ['selection outline on bg, soft by design', css(indi).borderTopColor, bg, 1.2],
@@ -295,7 +295,7 @@ describe('SegmentedControl', () => {
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);
         void css(e).color; await settled();
-        const r = contrast(css(e).borderTopColor, 'var(--bg)');
+        const r = contrast(css(e).borderTopColor, 'var(--bg-raised)');
         if (r < 3) low.push(`more contrast, ${th} ${r.toFixed(2)}`);
       }
     } finally { document.documentElement.removeAttribute('data-contrast'); }
@@ -327,7 +327,7 @@ describe('SegmentedControl', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const r = contrast(css(el('bad')).borderTopColor, 'var(--bg)'); if (r < 3) low.push(`${th}: ${r.toFixed(2)}`);
+      const r = contrast(css(el('bad')).borderTopColor, 'var(--bg-raised)'); if (r < 3) low.push(`${th}: ${r.toFixed(2)}`);
     }
     document.documentElement.removeAttribute('data-theme');
     expect(low).toEqual([]);
@@ -479,7 +479,7 @@ describe('SegmentedControl', () => {
     host.innerHTML = renderToString(<SegmentedControl id="ssr" aria-label="View" options={[{ value: 'a', label: 'List' }, { value: 'b', label: 'Board' }]} defaultValue="b" />);
     document.body.append(host);
     try {
-      expect([el('ssr').firstElementChild!.tagName, css(seg('ssr', 'b')).backgroundColor, css(seg('ssr', 'a')).backgroundColor]).toEqual(['BUTTON', color('var(--bg)'), 'rgba(0, 0, 0, 0)']);
+      expect([el('ssr').firstElementChild!.tagName, css(seg('ssr', 'b')).backgroundColor, css(seg('ssr', 'a')).backgroundColor]).toEqual(['BUTTON', color('var(--bg-raised)'), 'rgba(0, 0, 0, 0)']);
     } finally { host.remove(); }
   });
   test('L8E85 in a Field, a level down (a row with a note after it): the label, hint, error, required and disabled still reach it', async () => {

@@ -88,8 +88,10 @@ for (const mode of ['light', 'dark']) {
     const col = (n) => { probe.style.color = `var(--${n})`; return getComputedStyle(probe).color.match(/[\d.]+/g).map(Number); };
     const lum = (/** @type {number[]} */ [r, g, b]) => [r, g, b].map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
     const bad = [];
-    for (const [fg, bg, need, what] of PAIRS) {
-      const x = lum(col(fg)), y = lum(col(bg)), r = (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    // A translucent background (bg-control) is drawn over the surface the pair names, as the screen shows it.
+    const back = (bg, under) => { const c = col(bg); if (!under || c.length < 4) return c.slice(0, 3); const u = col(under); return [0, 1, 2].map((i) => c[i] * c[3] + u[i] * (1 - c[3])); };
+    for (const [fg, bg, need, what, under] of PAIRS) {
+      const bk = back(bg, under), f = col(fg), fa = f.length < 4 ? 1 : f[3], x = lum([0, 1, 2].map((i) => f[i] * fa + bk[i] * (1 - fa))), y = lum(bk), r = (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
       if (r < need) bad.push(`${fg} on ${bg}: ${r.toFixed(2)}:1, needs ${need}:1 (${what})`);
     }
     probe.remove();

@@ -118,7 +118,7 @@ describe('ToggleButton', () => {
       expect([theme, on.backgroundColor, on.color, on.borderTopColor]).toEqual([theme, color('var(--bg-raised-hover)'), color('var(--fg-muted)'), color('var(--border-strong)')]);
       expect([theme, on.backgroundColor === off.backgroundColor, on.borderTopColor === off.borderTopColor]).toEqual([theme, false, false]);
       expect(contrast(on.color, on.backgroundColor), theme).toBeGreaterThanOrEqual(3.4);
-      expect(contrast(on.borderTopColor, color('var(--bg)')), theme).toBeGreaterThanOrEqual(1.3);
+      expect(contrast(on.borderTopColor, color('var(--bg-raised)')), theme).toBeGreaterThanOrEqual(1.3);
       expect([theme, ghost.backgroundColor, ghost.color]).toEqual([theme, color('var(--bg-raised-hover)'), color('var(--fg-muted)')]);
     }
     document.documentElement.removeAttribute('data-theme');
@@ -142,7 +142,7 @@ describe('ToggleButton', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const s = getComputedStyle(el('titalic'));
-      for (const [name, fg, bg, min] of [['pressed text', s.color, s.backgroundColor, 4.5], ['pressed border on surface', s.borderTopColor, 'var(--bg)', 3]] as const) {
+      for (const [name, fg, bg, min] of [['pressed text', s.color, s.backgroundColor, 4.5], ['pressed border on surface', s.borderTopColor, 'var(--bg-raised)', 3]] as const) {
         const r = contrast(fg, bg); n++;
         if (r < min) low.push(`${th} ${name}: ${r.toFixed(2)}`);
       }

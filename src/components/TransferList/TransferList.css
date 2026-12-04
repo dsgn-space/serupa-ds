@@ -17,7 +17,7 @@
   padding: var(--transfer-list-side-padding, var(--spacing-3));
   border: var(--border-width-1) solid var(--transfer-list-side-border, var(--border));
   border-radius: var(--transfer-list-side-radius, var(--radius-surface));
-  background: var(--transfer-list-side-bg, var(--bg)); --surface-behind: var(--transfer-list-side-bg, var(--bg));
+  background: var(--transfer-list-side-bg, var(--bg-raised)); --surface-behind: var(--transfer-list-side-bg, var(--bg-raised));
 }
 .srp-transfer-list__title { margin: var(--spacing-0); font-weight: var(--font-semibold); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .srp-transfer-list__count, .srp-transfer-list__empty { color: var(--transfer-list-muted-text, var(--fg-muted)); font-weight: var(--font-normal); }

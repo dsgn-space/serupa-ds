@@ -386,7 +386,7 @@ describe('FileUpload', () => {
     const el = q(many);
     await userEvent.upload(input(el), file('photo.png', 'image/png', 10));
     await userEvent.upload(input(el), file('x.txt', 'text/plain', 1));
-    const prevBg = document.body.style.background; document.body.style.background = 'var(--bg)';
+    const prevBg = document.body.style.background; document.body.style.background = 'var(--bg-raised)';
     const still = document.createElement('style'); still.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }'; document.head.appendChild(still);
     const low: string[] = []; let n = 0;
     for (const th of THEMES) {

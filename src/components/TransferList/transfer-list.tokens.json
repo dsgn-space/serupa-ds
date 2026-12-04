@@ -4,7 +4,7 @@
     "color": {
       "side-bg": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "Each list's background.",
         "$extensions": {
           "com.serupa": {

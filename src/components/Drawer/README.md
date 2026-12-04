@@ -119,8 +119,8 @@ Each is an optional override: set it on the page, a container or one drawer. The
 <!-- token-table:start (made from drawer.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--drawer-row-bg-hover` | `bg-raised-hover` | A List or InlineEdit row in the drawer, hovered or selected: a step up from its surface in dark |
-| `--drawer-bg` | `bg-raised` | The panel's background. |
+| `--drawer-row-bg-hover` | `bg-overlay-hover` | A List or InlineEdit row in the drawer, hovered or selected: a step up from its surface in dark |
+| `--drawer-bg` | `bg-overlay` | The panel's background. |
 | `--drawer-text` | `fg` | The panel's text: the body and the footer. |
 | `--drawer-overlay` | `backdrop` | The dimmed backdrop over the page. |
 | `--drawer-title-color` | `fg` | The title. |

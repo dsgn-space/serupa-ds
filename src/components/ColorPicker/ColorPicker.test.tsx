@@ -362,7 +362,7 @@ describe('ColorPicker', () => {
   });
 
   test('the check is white or black, whichever stands out on the swatch (3:1 or more); the ring keeps 3:1 and the contrast line 4.5:1 on the page in every theme', async () => {
-    await render(<div style={{ background: 'var(--bg)', padding: '8px' }}><ColorPicker aria-label="C" swatches={SW} defaultValue="#fde047" contrastWith="#ffffff" /></div>);
+    await render(<div style={{ background: 'var(--bg-raised)', padding: '8px' }}><ColorPicker aria-label="C" swatches={SW} defaultValue="#fde047" contrastWith="#ffffff" /></div>);
     const low: string[] = [];
     for (const v of ['#1D4ED8', '#fde047', '#fff', '#18181b']) {
       await userEvent.click(radios()[SW.findIndex((s) => (typeof s === 'string' ? s : s.value) === v)]!);
@@ -385,7 +385,7 @@ describe('ColorPicker', () => {
 
   // DT1: the edge was --border, 1.27:1 on the page, so a white swatch on a white page (a black one on a dark page) had no edge.
   test('every swatch and the native well have an edge on the page in every theme (border-control, soft by design, 1.3:1 or more), so white and black swatches show', async () => {
-    await render(<div style={{ background: 'var(--bg)', padding: '8px' }}><ColorPicker aria-label="C" swatches={['#ffffff', '#000000']} /></div>);
+    await render(<div style={{ background: 'var(--bg-raised)', padding: '8px' }}><ColorPicker aria-label="C" swatches={['#ffffff', '#000000']} /></div>);
     const page = () => css(radios()[0]!.closest('div[style]')).backgroundColor;
     const native = document.querySelector('input[type="color"]') as HTMLElement;
     const low: string[] = [];

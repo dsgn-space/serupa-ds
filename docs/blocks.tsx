@@ -317,7 +317,7 @@ export function TokenTable({ group, preview }: { group: string; preview?: 'space
     if (preview === 'radius') return <div style={{ height: 40, width: 40, border: '2px solid var(--fg-brand)', borderRadius: v }} />;
     // The tile sits in a muted well with room around it, so its shadow shows (and isn't clipped by the cell) on
     // every row, not only on the striped ones.
-    if (preview === 'shadow') return <div style={{ display: 'inline-block', padding: 16, borderRadius: 8, background: 'var(--bg-sunken)' }}><div style={{ height: 40, width: 64, background: 'var(--bg)', boxShadow: t.name.startsWith('text-') ? undefined : v, textShadow: t.name.startsWith('text-') ? v : undefined, borderRadius: 6, display: 'grid', placeItems: 'center' }}>{t.name.startsWith('text-') ? 'Aa' : ''}</div></div>;
+    if (preview === 'shadow') return <div style={{ display: 'inline-block', padding: 16, borderRadius: 8, background: 'var(--bg-sunken)' }}><div style={{ height: 40, width: 64, background: 'var(--bg-raised)', boxShadow: t.name.startsWith('text-') ? undefined : v, textShadow: t.name.startsWith('text-') ? v : undefined, borderRadius: 6, display: 'grid', placeItems: 'center' }}>{t.name.startsWith('text-') ? 'Aa' : ''}</div></div>;
     if (preview === 'duration' && /^(duration|delay)-/.test(t.name)) return <span className="srp-sb-pulse" style={{ display: 'inline-block', height: 12, width: 12, borderRadius: 6, background: 'var(--bg-brand)', animationDuration: `calc(${v} * 2 + 200ms)` }} />;
     return null;
   };
@@ -410,7 +410,7 @@ export function IconGallery() {
   };
   const custom = customIcons.filter((n) => !term || n.includes(term));
   const material = (all ?? []).filter((d) => !term || d.name.includes(term));
-  const tile = { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, padding: '12px 4px', border: '1px solid var(--border)', borderRadius: 8, background: 'var(--bg)', color: 'var(--fg)', cursor: 'var(--cursor-interactive)', font: 'inherit' } as const;
+  const tile = { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, padding: '12px 4px', border: '1px solid var(--border)', borderRadius: 8, background: 'var(--bg-raised)', color: 'var(--fg)', cursor: 'var(--cursor-interactive)', font: 'inherit' } as const;
   const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(112px, 1fr))', gap: 8 } as const;
   const label = { fontSize: 12, color: 'var(--fg-muted)', overflowWrap: 'anywhere', textAlign: 'center' } as const;
   const heading = { margin: '0 0 8px', fontSize: 16, fontWeight: 600 } as const;
@@ -497,8 +497,8 @@ export function LabelTable() {
 /* eslint-enable jsx-a11y-x/no-redundant-roles, jsx-a11y-x/no-interactive-element-to-noninteractive-role */
 
 const LEVELS: [string, string, string, string][] = [
-  ['Page', 'bg-sunken', 'transparent', 'none'], ['Resting', 'bg', 'border', 'shadow-xs'], ['Raised', 'bg-raised', 'border', 'shadow-md'],
-  ['Floating', 'bg-raised', 'border-raised', 'shadow-lg'], ['Modal', 'bg-raised', 'border-raised', 'shadow-xl'],
+  ['Page', 'bg-sunken', 'transparent', 'none'], ['Resting', 'bg-raised', 'border', 'shadow-xs'], ['Raised', 'bg-overlay', 'border', 'shadow-md'],
+  ['Floating', 'bg-overlay', 'border-raised', 'shadow-lg'], ['Modal', 'bg-overlay', 'border-raised', 'shadow-xl'],
 ];
 /** The elevation levels drawn with their tokens, on a light and a dark page side by side. */
 export function ElevationLevels() {

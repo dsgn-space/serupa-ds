@@ -35,7 +35,7 @@
    and padding. */
 .srp-file-upload__item {
   display: flex; --srp-attachment-width: var(--sizing-full); --attachment-max-width: var(--sizing-full);
-  --attachment-bg: var(--file-upload-item-bg, var(--bg)); --attachment-border: var(--file-upload-item-border, var(--border)); --attachment-radius: var(--file-upload-item-radius, var(--radius-control));
+  --attachment-bg: var(--file-upload-item-bg, var(--bg-raised)); --attachment-border: var(--file-upload-item-border, var(--border)); --attachment-radius: var(--file-upload-item-radius, var(--radius-control));
   --attachment-padding: var(--file-upload-item-padding, var(--spacing-2)); --attachment-gap: var(--spacing-3); --attachment-icon: var(--file-upload-icon-color, var(--fg-muted));
   --attachment-muted: var(--file-upload-hint-color, var(--fg-muted)); --attachment-error: var(--file-upload-error-color, var(--fg-danger)); --attachment-border-error: var(--file-upload-zone-border-invalid, var(--border-danger));
   --attachment-done: var(--file-upload-done-color, var(--fg-success)); --attachment-focus-ring: var(--file-upload-focus-ring, var(--focus-ring));

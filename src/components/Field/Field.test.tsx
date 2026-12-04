@@ -205,14 +205,14 @@ describe('Field', () => {
 
   test('contrast in every theme: label, hint, error and * at 4.5:1 on surface (the error on surface-muted too)', () => {
     expect(lowContrast([
-      ['label', 'var(--fg)', 'var(--bg)', 4.5],
-      ['hint', 'var(--fg-muted)', 'var(--bg)', 4.5],
-      ['error', 'var(--fg-danger)', 'var(--bg)', 4.5],
+      ['label', 'var(--fg)', 'var(--bg-raised)', 4.5],
+      ['hint', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
+      ['error', 'var(--fg-danger)', 'var(--bg-raised)', 4.5],
       ['error on muted', 'var(--fg-danger)', 'var(--bg-sunken)', 4.5],
-      ['warning', 'var(--fg-warning)', 'var(--bg)', 4.5],
+      ['warning', 'var(--fg-warning)', 'var(--bg-raised)', 4.5],
       ['warning on muted', 'var(--fg-warning)', 'var(--bg-sunken)', 4.5],
-      ['checking', 'var(--fg-muted)', 'var(--bg)', 4.5],
-      ['required', 'var(--fg-danger)', 'var(--bg)', 4.5],
+      ['checking', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
+      ['required', 'var(--fg-danger)', 'var(--bg-raised)', 4.5],
     ])).toEqual([]);
   });
 

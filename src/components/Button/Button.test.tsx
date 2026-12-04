@@ -758,7 +758,7 @@ describe('loading ring', () => {
 describe('Button disabled', () => {
   test('a disabled label reads at least 3:1 in every variant and theme, as disabled fields do, and 4.5:1 with more contrast; nothing is faded with opacity', async () => {
     const VARIANTS = ['primary', 'secondary', 'outline', 'ghost', 'link'] as const;
-    await render(<div id="dis" style={{ background: 'var(--bg)', padding: 8 }}>
+    await render(<div id="dis" style={{ background: 'var(--bg-raised)', padding: 8 }}>
       {VARIANTS.flatMap((v) => [<Button key={v} variant={v} disabled>Save</Button>, <Button key={v + 'd'} variant={v} destructive disabled>Delete</Button>])}
       <Button href="#x" disabled>Docs</Button>
     </div>);

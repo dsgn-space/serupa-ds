@@ -1,22 +1,23 @@
 // The color pairs the system puts on screen, each with the WCAG 2.2 contrast it needs: 4.5:1 for text, 3:1 for
 // icons, borders and the focus ring (and large text). tools/test/foundation.mjs checks every pair in every theme,
 // and the Foundations/Contrast matrix page in Storybook shows each one's ratio, so the two can't disagree.
-// Each entry is [foreground, background, needed ratio, what it is].
+// Each entry is [foreground, background, needed ratio, what it is], and for a translucent background (the bg-control
+// family) a fifth: the surface it is drawn over. A pair on a control fill is checked over each of CONTROL_SURFACES.
 /** @type {Array<[string, string, number, string]>} */
-export const PAIRS = [
+const LISTED = [
   ['fg', 'bg', 4.5, 'Body text'],
   ['fg', 'bg-sunken', 4.5, 'Body text on a muted surface'],
   ['fg', 'bg-raised', 4.5, 'Body text on a raised card'],
-  ['fg', 'bg-raised', 4.5, 'Body text in a popover or dialog'],
+  ['fg', 'bg-overlay', 4.5, 'Body text in a popover or dialog'],
   ['fg-muted', 'bg', 4.5, 'Muted text'],
   ['fg-muted', 'bg-sunken', 4.5, 'Muted text on a muted surface'],
   ['fg-muted', 'bg-raised', 4.5, 'Muted text on a raised card'],
-  ['fg-muted', 'bg-raised', 4.5, 'Muted text in a popover or dialog'],
+  ['fg-muted', 'bg-overlay', 4.5, 'Muted text in a popover or dialog'],
   ['fg-inverse', 'bg-inverse', 4.5, 'Text on an inverse surface (Tooltip)'],
   ['fg', 'bg-neutral', 4.5, 'Secondary button text'],
   ['fg', 'bg-neutral-hover', 4.5, 'Secondary button text on hover'],
   ['fg', 'bg-neutral-pressed', 4.5, 'AvatarGroup\'s +N while it\'s held'],
-  ['fg', 'bg-pressed', 4.5, 'Text on a pressed control'],
+  ['fg', 'bg-raised-pressed', 4.5, 'Text on a pressed control'],
   ['fg', 'bg-control', 4.5, 'Text in a field'],
   ['fg-muted', 'bg-control', 4.5, 'Placeholder in a field'],
   ['fg', 'bg-brand-subtle', 4.5, 'Text on a selected row'],
@@ -42,7 +43,7 @@ export const PAIRS = [
   ['fg-on-status', 'bg-danger-pressed', 4.5, 'Danger button text while held down'],
   ['fg-danger', 'bg', 4.5, 'Error text'],
   ['fg-danger', 'bg-sunken', 4.5, 'Error text on a muted surface'],
-  ['fg-danger', 'bg-raised', 4.5, 'Error text in a popover or dialog'],
+  ['fg-danger', 'bg-overlay', 4.5, 'Error text in a popover or dialog'],
   ['fg-danger', 'bg-danger-subtle', 4.5, 'Error text on its tint (Alert)'],
   ['fg-danger', 'bg-danger-subtle-hover', 4.5, 'A destructive button\'s text while held down'],
   ['fg-success', 'bg', 4.5, 'Success text'],
@@ -65,7 +66,7 @@ export const PAIRS = [
   ['fg-on-status', 'bg-info-hover', 4.5, 'Text on an info fill on hover'],
   ['bg-info', 'bg', 3, 'An info icon or fill on the page (a graphic, WCAG 1.4.11; info text uses fg-info)'],
   ['bg-info', 'bg-raised', 3, 'An info fill on a raised card (a dark theme lightens the light theme\'s sky-700 only this far)'],
-  ['fg-brand', 'bg-raised', 4.5, 'Brand text and icons in a popover or dialog (a Select\'s tick, a link in a Dialog)'],
+  ['fg-brand', 'bg-overlay', 4.5, 'Brand text and icons in a popover or dialog (a Select\'s tick, a link in a Dialog)'],
   ['fg-brand', 'bg-raised', 4.5, 'Brand text and icons on a raised card'],
   ['border-danger', 'bg', 3, 'Destructive secondary button border'],
   // The resting field border is soft by design (zinc-300 in light, zinc-700 in dark): below the 3:1 WCAG 1.4.11 asks
@@ -78,8 +79,8 @@ export const PAIRS = [
   ['border-danger', 'bg-control', 3, 'An invalid field border'],
   ['border-danger', 'bg', 3, 'An invalid field border on the page'],
   ['fg-brand', 'bg-control', 4.5, 'A text action in a field (Input)'],
-  ['fg', 'bg-raised-hover', 4.5, 'Text or an icon on a button in a field under the pointer'],
-  ['fg', 'bg-raised-pressed', 4.5, 'Text or an icon on a button in a field held down'],
+  ['fg', 'bg-control-hover', 4.5, 'Text or an icon on a button in a field under the pointer'],
+  ['fg', 'bg-control-pressed', 4.5, 'Text or an icon on a button in a field held down'],
   ['border-strong', 'bg', 1.3, 'A control edge (Meter and Progress track edge, Carousel dot, Stepper ring), soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception'],
   ['fg-muted', 'bg-control', 4.5, 'Muted text in a field: a prefix, a suffix, a character count'],
   ['fg-muted', 'bg-control', 3, 'A muted icon in a field (a chevron, a search or clear icon)'],
@@ -88,11 +89,11 @@ export const PAIRS = [
   ['fg', 'bg-control', 4.5, 'Text in a field on a raised surface'],
   ['fg-muted', 'bg', 3, 'Anything disabled: its text, icon or mark'],
   ['fg-muted', 'bg-raised', 3, 'A disabled item on a raised card'],
-  ['fg-muted', 'bg-raised', 3, 'A disabled item in a menu or list box'],
+  ['fg-muted', 'bg-overlay', 3, 'A disabled item in a menu or list box'],
   ['fg-muted', 'bg-disabled', 3, 'The mark on a disabled control\'s fill (a checked box, a switch\'s thumb)'],
   ['fg-muted', 'bg-control-disabled', 3, 'Text in a disabled field'],
   ['focus-ring', 'bg', 3, 'Focus ring'],
-  ['focus-ring', 'bg-raised', 3, 'Focus ring in a popover or dialog'],
+  ['focus-ring', 'bg-overlay', 3, 'Focus ring in a popover or dialog'],
   ['chart-1', 'bg', 3, 'Chart series 1'],
   ['chart-1', 'bg-raised', 3, 'Chart series 1 on a raised card'],
   ['chart-2', 'bg', 3, 'Chart series 2'],
@@ -122,7 +123,7 @@ export const PAIRS = [
   ['bg-danger', 'bg-sunken', 3, 'A Meter fill in danger on a muted surface'],
   ['border-control', 'bg-sunken', 1.3, 'A field border on a muted surface, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
   ['border-control', 'bg-raised', 1.3, 'A field border on a raised card, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
-  ['border-control', 'bg-raised', 1.3, 'A field border in a dialog or popover, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
+  ['border-control', 'bg-overlay', 1.3, 'A field border in a dialog or popover, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
   ['border-control', 'bg-brand-subtle', 1.25, 'A field border on a primary-subtle row or zone, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields (the floor is the lowest theme, Cyan Dark at 1.28)'],
   ['border-strong', 'bg-sunken', 1.3, 'A control edge, or a Meter track edge, on a muted surface, soft by design'],
   ['border-strong', 'bg-raised', 1.3, 'A control edge, or a Meter track edge, on a raised card, soft by design'],
@@ -132,8 +133,8 @@ export const PAIRS = [
   ['focus-ring', 'bg-brand-subtle', 3, 'The focus ring on a primary-subtle highlight (a selected row or option)'],
   ['fg-danger', 'bg-raised', 4.5, 'An error message on a raised card'],
   ['fg-brand', 'bg-brand-subtle', 3, 'A primary icon, border or check on a primary-subtle highlight'],
-  ['fg-muted', 'bg-raised', 4.5, 'A placeholder in a field in a dialog'],
-  ['border-danger', 'bg-raised', 3, 'A danger border in a dialog or popover'],
+  ['fg-muted', 'bg-overlay', 4.5, 'A placeholder in a field in a dialog'],
+  ['border-danger', 'bg-overlay', 3, 'A danger border in a dialog or popover'],
   ['border-danger', 'bg-raised', 3, 'A danger border on a raised card'],
   ['fg-muted', 'bg-neutral', 3, 'A muted icon on a secondary fill (IconTile, EmptyState): icons only, not text'],
 ];
@@ -141,4 +142,12 @@ export const PAIRS = [
 // A `bg-brand` fill with no text on it (a checked box, a Switch that's on, a Progress, Slider or Meter fill, the selected
 // day) is 3:1 on each of these (WCAG 1.4.11), or the theme gives it a `border-brand` that is: Yellow Light's yellow 500
 // is 1.9:1 on white inside a yellow 700 edge. tools/test/foundation.mjs checks it in every theme.
-export const FILL_SURFACES = ['bg', 'bg-raised', 'bg-raised', 'bg-sunken'];
+export const FILL_SURFACES = ['bg', 'bg-raised', 'bg-overlay', 'bg-sunken'];
+
+// The surfaces a translucent control fill (bg-control and its states) sits on: the page, a card, an overlay and a recess.
+export const CONTROL_SURFACES = ['bg', 'bg-raised', 'bg-overlay', 'bg-sunken'];
+
+/** @type {Array<[string, string, number, string] | [string, string, number, string, string]>} */
+export const PAIRS = LISTED.flatMap((p) => /** @type {Array<[string, string, number, string] | [string, string, number, string, string]>} */ (p[1].startsWith('bg-control')
+  ? CONTROL_SURFACES.map((over) => [...p, over])
+  : [p]));

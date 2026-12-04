@@ -24,7 +24,7 @@
       },
       "chevron-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.bg-control-hover}",
         "$description": "The chevron and × buttons' background on hover.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "chevron-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-raised-pressed}",
+        "$value": "{color.bg-control-pressed}",
         "$description": "The chevron button's background while it's held down, one step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "listbox-bg": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
+        "$value": "{color.bg-overlay}",
         "$description": "The list's background.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "option-bg-active": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.bg-overlay-hover}",
         "$description": "The highlighted option (hover or arrow keys). Its second line turns to `text` on it.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "option-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-pressed}",
+        "$value": "{color.bg-raised-pressed}",
         "$description": "An option while it's held down, one step past option-bg-active, as a Menu item is.",
         "$extensions": {
           "com.serupa": {

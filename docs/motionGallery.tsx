@@ -79,7 +79,7 @@ export function MotionGallery() {
     <Toaster />
     <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 'var(--spacing-4)', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 18rem), 1fr))' }}>
       {ENTRIES.map((e) => (
-        <li key={e.name} style={{ minInlineSize: 0, display: 'grid', gap: 'var(--spacing-3)', alignContent: 'start', padding: 'var(--spacing-4)', border: 'var(--border-width-1) solid var(--border)', borderRadius: 'var(--rounded-lg)', background: 'var(--bg)' }}>
+        <li key={e.name} style={{ minInlineSize: 0, display: 'grid', gap: 'var(--spacing-3)', alignContent: 'start', padding: 'var(--spacing-4)', border: 'var(--border-width-1) solid var(--border)', borderRadius: 'var(--rounded-lg)', background: 'var(--bg-raised)' }}>
           <div style={{ minBlockSize: 'var(--spacing-20)', display: 'flex', alignItems: 'center' }}>{e.demo}</div>
           <strong>{e.name}</strong>
           <span>{e.why}</span>

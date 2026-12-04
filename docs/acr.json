@@ -239,7 +239,7 @@
       "name": "Focus Visible",
       "level": "AA",
       "conformance": "Supports",
-      "remarks": "Focusable controls show a 2px focus ring at 3:1 against page and field surfaces, with an outline that stays in forced colors. Menu and listbox items highlight the active option with `--bg-raised-hover` (subtle in default themes, outlined in forced colors and strengthened with `data-contrast=\"more\"`)."
+      "remarks": "Focusable controls show a 2px focus ring at 3:1 against page and field surfaces, with an outline that stays in forced colors. Menu and listbox items highlight the active option with `--bg-overlay-hover` (subtle in default themes, outlined in forced colors and strengthened with `data-contrast=\"more\"`)."
     },
     {
       "id": "2.4.11",

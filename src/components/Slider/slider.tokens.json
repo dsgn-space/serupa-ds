@@ -32,6 +32,16 @@
           }
         }
       },
+      "thumb-under": {
+        "$type": "color",
+        "$value": "{color.bg}",
+        "$description": "The surface the thumb's translucent fill is drawn over, so the thumb hides the track under it. Unset, it takes the fill behind the slider (--surface-behind).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--slider-thumb-under"
+          }
+        }
+      },
       "thumb-border": {
         "$type": "color",
         "$value": "{color.border-brand}",
@@ -64,8 +74,8 @@
       },
       "mark": {
         "$type": "color",
-        "$value": "{color.bg-control}",
-        "$description": "The marks' ticks, cut into the track.",
+        "$value": "{color.bg}",
+        "$description": "A mark's tick on the fill: a cut in the color of the surface behind the slider.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--slider-mark"

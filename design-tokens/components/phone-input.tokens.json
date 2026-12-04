@@ -34,7 +34,7 @@
       },
       "bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.bg-control-hover}",
         "$description": "The country part's background on hover, as the other buttons inside fields.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-raised-pressed}",
+        "$value": "{color.bg-control-pressed}",
         "$description": "The country picker's background while it's held down, one step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "listbox-bg": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
+        "$value": "{color.bg-overlay}",
         "$description": "The country list's background.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "option-bg-active": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.bg-overlay-hover}",
         "$description": "The highlighted country (hover or arrow keys).",
         "$extensions": {
           "com.serupa": {

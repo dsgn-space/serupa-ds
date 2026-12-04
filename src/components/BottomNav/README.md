@@ -92,7 +92,7 @@ Each is an optional override: set it on the page, a container or one BottomNav. 
 <!-- token-table:start (made from bottom-nav.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--bottom-nav-bg` | `bg` | The bar's background. |
+| `--bottom-nav-bg` | `bg-raised` | The bar's background. |
 | `--bottom-nav-border` | `border` | The hairline along its top. |
 | `--bottom-nav-text` | `fg-muted` | A link's icon and label (4.5:1 on bg). |
 | `--bottom-nav-text-hover` | `fg` | A link under the pointer (not the current one, which keeps its own color). |

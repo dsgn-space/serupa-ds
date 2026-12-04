@@ -75,7 +75,7 @@ export function Footer({ groups, languages = [], language, onLanguageChange, the
   const choices = themes ?? [{ value: 'system', label: l.system }, { value: 'light', label: l.light }, { value: 'dark', label: l.dark }];
   const changeLanguage = (e: React.FormEvent) => { e.preventDefault(); if (picked !== language) onLanguageChange?.(picked); };
   return (
-    <footer className="border-t border-border bg-bg text-fg">
+    <footer className="border-t border-border bg-bg-raised text-fg">
       {/* The same width and side padding as a PageSection size="lg" above it, so their content lines up. */}
       <Container size="lg" className="flex flex-col gap-8 py-10">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
