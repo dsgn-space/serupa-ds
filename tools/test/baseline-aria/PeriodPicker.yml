@@ -81,7 +81,7 @@
 # InAField
 - text: Billing month
 - combobox "Billing month" [invalid]: Choose a month
-- text: The invoice covers the whole month. Choose a month.
+- text: Choose a month.
 
 # Locales
 - combobox "Bulan laporan": Agustus 2025

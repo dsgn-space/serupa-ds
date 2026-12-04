@@ -33,7 +33,7 @@ export interface FieldListRow<T> {
 export interface FieldListProps<T> extends Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, 'children' | 'onChange' | 'defaultValue'> {
   /** The list's name, its legend: "Phone numbers". */
   label: React.ReactNode;
-  /** Words under the legend: what the list is for, or its limits. */
+  /** Words under the legend: what the list is for, or its limits. The list's error takes its place while there is one. */
   hint?: React.ReactNode | undefined;
   /** Each row's name, from its place (counted from 0): `(i) => 'Phone ' + (i + 1)`. Rows are groups with this name,
    *  their Remove buttons say it ("Remove Phone 2"), and adding or removing one is announced with it. */
@@ -56,7 +56,8 @@ export interface FieldListProps<T> extends Omit<React.FieldsetHTMLAttributes<HTM
   max?: number | undefined;
   /** The start of each field's native form name ("phones"), so a plain form submit sends phones[0].number and so on. */
   name?: string | undefined;
-  /** An error for the whole list ("Add at least one phone"), under the rows. */
+  /** An error for the whole list ("Add at least one phone"), under the rows. The hint is hidden while it shows, so say
+   *  again what the hint asked for. */
   error?: React.ReactNode | undefined;
   /** An error for each row, by place, under that row. */
   errors?: readonly React.ReactNode[] | undefined;
@@ -154,7 +155,8 @@ function FieldListRender({ ref, ...props }: FieldListProps<unknown> & React.RefA
 
   const atMax = rows.length >= max;
   const limit = atMax ? L.fieldListLimit(numberFormat(locale).format(max)) : '';
-  const hintId = shows(props.hint) ? base + '-hint' : undefined, errorId = shows(props.error) ? base + '-error' : undefined;
+  // The list's error takes the hint's place while there is one, as a Field's does.
+  const hintId = shows(props.hint) && !shows(props.error) ? base + '-hint' : undefined, errorId = shows(props.error) ? base + '-error' : undefined;
   const rowFor = (value: unknown, at: number) => {
     const label = itemLabel(at), rowError = props.errors ? props.errors[at] : undefined;
     const rowErrorId = shows(rowError) ? `${base}-${keys[at]}-error` : undefined;

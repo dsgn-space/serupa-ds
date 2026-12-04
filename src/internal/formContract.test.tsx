@@ -6,7 +6,8 @@
 //  - takes focus inside it from autoFocus and from ref.current.focus() (a form library focusing the first invalid
 //    field), as a native field does: a group's <div> took neither, and Rating, RadioGroup and CheckboxGroup dropped
 //    them (L8E89-L8E93).
-//  - inside a Field with a hint and an error, is described by both and marked invalid (219).
+//  - inside a Field, is described by its hint, and once there is an error by the error in the hint's place, and marked
+//    invalid (219).
 // The single-feature tests (useFormReset, formAttribute) cover a few controls each; this runs the same four checks
 // over the whole list, so a new control is added to CONTROLS and can't quietly skip one.
 import * as React from 'react';
@@ -170,11 +171,14 @@ describe.each(TABLE)('$name keeps the form contract', (c) => {
     await expect.poll(() => sent(f)).toEqual(c.initial);
   });
 
-  if (!c.noField) test('inside a Field, is described by its hint and error and marked invalid', async () => {
-    await render(<Field label="Thing" hint="Some hint" error="Wrong">{c.el()}</Field>);
+  if (!c.noField) test('inside a Field, is described by its hint, then by the error that takes its place, and marked invalid', async () => {
+    const r = await render(<Field label="Thing" hint="Some hint">{c.el()}</Field>);
     const described = (e: Element) => (e.getAttribute('aria-describedby') || '').split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? '');
-    const parts = [...document.querySelectorAll('[aria-describedby]')].map(described);
-    expect(parts.some((d) => d.includes('Some hint') && d.includes('Wrong')), 'hint and error in one aria-describedby').toBe(true);
+    const parts = () => [...document.querySelectorAll('[aria-describedby]')].map(described);
+    expect(parts().some((d) => d.includes('Some hint')), 'the hint in its aria-describedby').toBe(true);
+    await r.rerender(<Field label="Thing" hint="Some hint" error="Wrong">{c.el()}</Field>);
+    expect(parts().some((d) => d.includes('Wrong') && !d.includes('Some hint')), 'the error in the hint\'s place').toBe(true);
+    expect(document.body.textContent, 'the hint is no longer shown').not.toContain('Some hint');
     expect(document.querySelector('[aria-invalid="true"]'), 'aria-invalid="true"').not.toBeNull();
   });
 

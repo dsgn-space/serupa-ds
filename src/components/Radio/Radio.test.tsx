@@ -246,7 +246,7 @@ describe('Radio', () => {
     await expect.poll(() => css(input('n1')).borderTopColor).toBe(color('var(--border-control-hover)'));
   });
 
-  test('in a Field group: a fieldset and legend described by the hint and error; the error makes the RadioGroup invalid; a disabled Field group disables its radios', async () => {
+  test('in a Field group: a fieldset and legend described by the error in the hint\'s place; the error makes the RadioGroup invalid; a disabled Field group disables its radios', async () => {
     await render(<Grid>
       <Field group label="Plan" hint="You can change it later." error="Pick a plan.">
         <RadioGroup id="fg"><Radio id="f1" value="free">Free</Radio><Radio id="f2" value="pro">Pro</Radio></RadioGroup>
@@ -255,7 +255,7 @@ describe('Radio', () => {
     </Grid>);
     const g = document.getElementById('fg')!, fs = g.closest('fieldset')!;
     expect(fs.querySelector('legend')!.textContent).toBe('Plan');
-    expect(fs.getAttribute('aria-describedby')!.split(' ').map((id) => document.getElementById(id)!.textContent).join('|')).toBe('You can change it later.|Pick a plan.');
+    expect(fs.getAttribute('aria-describedby')!.split(' ').map((id) => document.getElementById(id)!.textContent).join('|')).toBe('Pick a plan.');
     expect(g.getAttribute('aria-invalid')).toBe('true');
     expect(wrap('f1').className).toMatch(/srp-radio--invalid/);
     expect([input('o1').matches(':disabled'), disabledLook(wrap('o1'))]).toEqual([true, 'neutral']);

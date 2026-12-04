@@ -47,7 +47,7 @@ describe('Field', () => {
     expect(v.current?.textContent).toContain('Enter a name');
   });
 
-  test('hint and error join the control\'s own aria-describedby; the error makes an Input invalid; required adds aria-required and a hidden *', async () => {
+  test('the error takes the hint\'s place, on screen and in the control\'s own aria-describedby; the error makes an Input invalid; required adds aria-required and a hidden *', async () => {
     function App() {
       const [err, setErr] = React.useState<string | null>('Enter an email address.');
       return <>
@@ -59,18 +59,21 @@ describe('Field', () => {
     const screen = await render(<App />);
     const f = el('mail').closest('[data-component="field"]') as HTMLElement;
     const ids = described('mail');
+    expect(ids).toHaveLength(2);
     expect(ids[0]).toBe('own');
-    expect(document.getElementById(ids[1]!)?.textContent).toBe('For receipts.');
-    expect(document.getElementById(ids[2]!)?.textContent).toBe('Enter an email address.');
+    expect(document.getElementById(ids[1]!)?.textContent).toBe('Enter an email address.');
+    expect(f.textContent).not.toContain('For receipts.');   // one message under the box, not the hint and then the error
     expect(el('mail').getAttribute('aria-invalid')).toBe('true');
     expect(el('mail').parentElement?.className).toMatch(/srp-input--invalid/);
     expect(el('mail').getAttribute('aria-required')).toBe('true');
     expect(f.querySelector('label > span[aria-hidden]')?.getAttribute('aria-hidden')).toBe('true');
-    expect([...f.children].map((c) => c.className.split(' ')[0])).toEqual(['srp-field__label', 'srp-field__control', 'srp-field__hint', 'srp-field__error']);   // the hint under the box, then the error
+    expect([...f.children].map((c) => c.className.split(' ')[0])).toEqual(['srp-field__label', 'srp-field__control', 'srp-field__error']);
     expect((f.querySelector<HTMLElement>('[data-icon] + span[id]')?.previousElementSibling as HTMLElement | null)?.dataset.icon).toBe('error');
 
     await screen.getByRole('button', { name: 'Clear' }).click();
-    expect(described('mail')).toHaveLength(2);
+    // Once the error is fixed, the hint is back in its place.
+    expect(described('mail').map((i) => document.getElementById(i)?.textContent)).toEqual(['own', 'For receipts.']);
+    expect([...f.children].map((c) => c.className.split(' ')[0])).toEqual(['srp-field__label', 'srp-field__control', 'srp-field__hint']);
     expect(el('mail').getAttribute('aria-invalid')).toBeNull();
     expect(f.querySelector('[data-icon="error"]')).toBeNull();
   });
@@ -129,10 +132,10 @@ describe('Field', () => {
     warn.mockRestore();
   });
 
-  test('a native <select> as the direct child is the control, options and all: the label names it, the hint and error describe it, aria-invalid and aria-required', async () => {
+  test('a native <select> as the direct child is the control, options and all: the label names it, the error describes it in the hint\'s place, aria-invalid and aria-required', async () => {
     await render(<Field label="Size" hint="Pick one" error="Required" required><select><option value="">Choose</option><option>S</option></select></Field>);
     const s = document.querySelector('select')!;
-    expect([s.labels?.[0]!.textContent?.replaceAll('*', ''), s.getAttribute('aria-invalid'), s.getAttribute('aria-required'), (s.getAttribute('aria-describedby') || '').split(' ').length]).toEqual(['Size', 'true', 'true', 2]);
+    expect([s.labels?.[0]!.textContent?.replaceAll('*', ''), s.getAttribute('aria-invalid'), s.getAttribute('aria-required'), (s.getAttribute('aria-describedby') || '').split(' ').map((i) => document.getElementById(i)?.textContent)]).toEqual(['Size', 'true', 'true', ['Required']]);
   });
 
   test('disabled disables the control and dims the label, its required mark too', async () => {
@@ -147,33 +150,40 @@ describe('Field', () => {
 
   test('the hint and the message are a size under the label: 12px on a 16px line beside the 14px label, the message\'s icon 14px on its first line', async () => {
     await render(<>
-      <Field id="sz" label="Email" hint="For receipts." error="Enter an email address."><Input /></Field>
+      <Field id="sz" label="Email" hint="For receipts."><Input /></Field>
+      <Field id="se" label="Email" error="Enter an email address."><Input /></Field>
       <Field id="sw" label="Name" warning="A project with this name was archived."><Input /></Field>
     </>);
     const box = (id: string) => el(id).closest('[data-component="field"]')!, at = (id: string, sel: string) => css(box(id).querySelector(sel));
-    expect([at('sz', '.srp-field__label').fontSize, at('sz', '.srp-field__hint').fontSize, at('sz', '.srp-field__hint').lineHeight, at('sz', '.srp-field__error').fontSize, at('sw', '.srp-field__warning').fontSize])
+    expect([at('sz', '.srp-field__label').fontSize, at('sz', '.srp-field__hint').fontSize, at('sz', '.srp-field__hint').lineHeight, at('se', '.srp-field__error').fontSize, at('sw', '.srp-field__warning').fontSize])
       .toEqual(['14px', '12px', '16px', '12px', '12px']);
-    const icon = box('sz').querySelector('[data-icon="error"]')!.getBoundingClientRect(), line = box('sz').querySelector('[data-icon="error"]')!.parentElement!.getBoundingClientRect();
+    const icon = box('se').querySelector('[data-icon="error"]')!.getBoundingClientRect(), line = box('se').querySelector('[data-icon="error"]')!.parentElement!.getBoundingClientRect();
     expect([Math.round(icon.width), Math.round(icon.top + icon.height / 2 - line.top)]).toEqual([14, 8]);
   });
 
-  test('group: a <fieldset> whose <legend> lays out like a label; the hint and error describe the fieldset; controls keep their ids; a disabled group disables every control', async () => {
+  test('group: a <fieldset> whose <legend> lays out like a label; the hint, or the error in its place, describes the fieldset; controls keep their ids; a disabled group disables every control', async () => {
     await render(<>
-      <Field group label="Plan" hint="Pick one." error="Choose a plan." id="grp">
+      <Field group label="Plan" hint="Pick one." id="grp">
         <label><input type="radio" name="p" id="r1" />Free</label>
         <label><input type="radio" name="p" id="r2" />Pro</label>
+      </Field>
+      <Field group label="Size" hint="Pick one." error="Choose a size.">
+        <label><input type="radio" name="s" id="s1" />Small</label>
       </Field>
       <Field group label="Off" disabled><input type="checkbox" id="c1" /></Field>
     </>);
     const fs = el('r1').closest('fieldset') as HTMLFieldSetElement, legend = fs.querySelector('legend')!;
     expect(fs.className).toMatch(/srp-field--group/);
     expect(legend.textContent).toBe('Plan');
-    expect((fs.getAttribute('aria-describedby') || '').split(' ').map((i) => document.getElementById(i)?.textContent)).toEqual(['Pick one.', 'Choose a plan.']);
+    expect((fs.getAttribute('aria-describedby') || '').split(' ').map((i) => document.getElementById(i)?.textContent)).toEqual(['Pick one.']);
+    const bad = el('s1').closest('fieldset') as HTMLFieldSetElement;
+    expect([(bad.getAttribute('aria-describedby') || '').split(' ').map((i) => document.getElementById(i)?.textContent), [...bad.children].map((c) => c.className.split(' ')[0])])
+      .toEqual([['Choose a size.'], ['srp-field__label', 'srp-field__control', 'srp-field__error']]);
     expect(el('r1').id).toBe('r1');
     expect(css(fs).borderTopWidth).toBe('0px');
-    // The hint is the first thing the fieldset's aria-describedby names, and it sits under the choices, above the error.
+    // The hint is what the fieldset's aria-describedby names, and it sits under the choices.
     const hint = document.getElementById(fs.getAttribute('aria-describedby')!.split(' ')[0]!)!;
-    expect([...fs.children].map((c) => c.className.split(' ')[0])).toEqual(['srp-field__label', 'srp-field__control', 'srp-field__hint', 'srp-field__error']);
+    expect([...fs.children].map((c) => c.className.split(' ')[0])).toEqual(['srp-field__label', 'srp-field__control', 'srp-field__hint']);
     expect(hint.getBoundingClientRect().top).toBeGreaterThanOrEqual(el('r2').getBoundingClientRect().bottom);
     expect(el('c1').matches(':disabled')).toBe(true);
   });
@@ -267,7 +277,7 @@ describe('Field', () => {
   });
 
   // The control can sit inside a Tooltip, your own wrapper or a form library's component: Field still wires it.
-  test('a control at any depth gets the id, the hint and error, required and invalid, and its label names it', async () => {
+  test('a control at any depth gets the id, the hint or the error, required and invalid, and its label names it', async () => {
     function EmailInput(p: React.ComponentProps<typeof Input>) { return <div className="wrap"><Input type="email" {...p} /></div>; }
     await render(<>
       <Field label="Email" hint="Work address" error="Required" required><Tooltip content="We never share it"><EmailInput /></Tooltip></Field>
@@ -276,7 +286,7 @@ describe('Field', () => {
     const input = document.querySelector('.wrap input') as HTMLInputElement;
     expect([input.labels?.[0]?.textContent?.replace(/\*/g, ''), input.getAttribute('aria-required'), input.getAttribute('aria-invalid')]).toEqual(['Email', 'true', 'true']);
     const ids = (input.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
-    expect(ids.map((i) => document.getElementById(i)?.textContent)).toEqual(expect.arrayContaining(['Work address', 'Required']));
+    expect(ids.map((i) => document.getElementById(i)?.textContent)).toEqual(['Required', 'We never share it']);
     expect([el('deep').labels?.[0]?.textContent, document.getElementById(described('deep')[0]!)?.textContent]).toEqual(['Phone', 'Mobile']);
   });
 
@@ -324,14 +334,17 @@ describe('Field', () => {
     expect(document.getElementById('em')!.hasAttribute('aria-errormessage')).toBe(false);
   });
 
-  test('orientation="horizontal" (D17): the label in a 192px column on the control\'s first line (baselines aligned), 16px from it; hint and error under the control; still named and described', async () => {
+  test('orientation="horizontal" (D17): the label in a 192px column on the control\'s first line (baselines aligned), 16px from it; the hint, or the error in its place, under the control; still named and described', async () => {
     await render(<div style={{ width: '560px' }}>
-      <Field id="h-in" orientation="horizontal" label="Display name" hint="Shown on your profile." error="Too short.">
+      <Field id="h-in" orientation="horizontal" label="Display name" error="Too short.">
         <Input defaultValue="An" />
+      </Field>
+      <Field id="h-hint" orientation="horizontal" label="Display name" hint="Shown on your profile.">
+        <Input />
       </Field>
     </div>);
     const f = el('h-in').closest('[data-component="field"]') as HTMLElement;
-    const [hintId, errorId] = described('h-in');
+    const [errorId] = described('h-in'), [hintId] = described('h-hint');
     const label = el('h-in').labels![0]!.getBoundingClientRect(), box = el('h-in').parentElement!.getBoundingClientRect();
     const hint = document.getElementById(hintId!)!.getBoundingClientRect(), error = document.getElementById(errorId!)!.getBoundingClientRect();
     expect([f.dataset.layout, Math.round(label.width), Math.round(box.left - label.right), Math.round(box.width)]).toEqual(['horizontal', 192, 16, 560 - 192 - 16]);
@@ -339,8 +352,9 @@ describe('Field', () => {
     const text = document.createRange(); text.selectNodeContents(el('h-in').labels![0]!.firstChild!);
     const input = el('h-in').getBoundingClientRect();
     expect(Math.abs((text.getBoundingClientRect().top + text.getBoundingClientRect().bottom) / 2 - (input.top + input.bottom) / 2)).toBeLessThan(2);
-    expect([hint.top >= box.bottom, error.top >= hint.bottom, Math.round(hint.left) === Math.round(box.left)]).toEqual([true, true, true]);
-    expect([el('h-in').labels![0]!.textContent, described('h-in').length, el('h-in').getAttribute('aria-invalid')]).toEqual(['Display name', 2, 'true']);
+    const hintBox = el('h-hint').parentElement!.getBoundingClientRect();
+    expect([hint.top >= hintBox.bottom, error.top >= box.bottom, Math.round(hint.left) === Math.round(hintBox.left), Math.round(error.left) >= Math.round(box.left)]).toEqual([true, true, true, true]);
+    expect([el('h-in').labels![0]!.textContent, described('h-in').length, el('h-in').getAttribute('aria-invalid')]).toEqual(['Display name', 1, 'true']);
   });
 
   test('orientation="horizontal" stacks again when the field is narrower than both columns, and is ignored with group', async () => {

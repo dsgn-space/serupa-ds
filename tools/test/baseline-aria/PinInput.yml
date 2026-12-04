@@ -20,7 +20,7 @@
 # InAField
 - text: Verification code
 - textbox "Verification code" [invalid]: "381904"
-- text: We sent a 6-digit code to your phone. That code has expired.
+- text: That code has expired. Enter the new 6-digit code we sent to your phone.
 
 # Masked
 - textbox "PIN": "27"

@@ -40,7 +40,7 @@ export const InField: Story = {
 /** With an error: only the box the problem is in is marked, as GOV.UK does. */
 export const Invalid: Story = {
   render: () => (
-    <Field label="Passport expiry date" hint="For example, 27 11 2031" error="The expiry date must include a year">
+    <Field label="Passport expiry date" hint="For example, 27 11 2031" error="The expiry date must include a year, for example 27 11 2031">
       <DateField name="expiry" defaultValue="" order="dmy" />
     </Field>
   ),

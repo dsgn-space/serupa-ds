@@ -153,10 +153,13 @@ describe('Rating', () => {
     expect(picked('or')).toEqual(['2']);
   });
 
-  test('in a Field: the label names the group and the hint describes it; error marks it invalid', async () => {
-    await render(<Field label="How was your stay?" hint="Pick again to clear." error="Pick a rating."><Rating clearable /></Field>);
-    const group = page.getByRole('radiogroup', { name: 'How was your stay?' }).element();
-    expect([group.getAttribute('aria-invalid'), document.getElementById(group.getAttribute('aria-describedby')!.split(' ')[0]!)!.textContent]).toEqual(['true', 'Pick again to clear.']);
+  test('in a Field: the label names the group and the hint describes it; an error takes the hint\'s place and marks it invalid', async () => {
+    await render(<>
+      <Field label="How was your stay?" hint="Pick again to clear."><Rating clearable /></Field>
+      <Field label="How was the food?" hint="Pick again to clear." error="Pick a rating."><Rating clearable /></Field>
+    </>);
+    const said = (name: string) => { const g = page.getByRole('radiogroup', { name }).element(); return [g.getAttribute('aria-invalid'), g.getAttribute('aria-describedby')!.split(' ').map((id) => document.getElementById(id)!.textContent)]; };
+    expect([said('How was your stay?'), said('How was the food?')]).toEqual([[null, ['Pick again to clear.']], ['true', ['Pick a rating.']]]);
   });
 
   test('invalid shows on the stars: the empty ones take the danger color, 3:1 on the page in every theme', async () => {

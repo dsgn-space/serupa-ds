@@ -30,7 +30,7 @@
 # InAField
 - text: Alamat
 - combobox "Alamat" [invalid]: Pilih wilayah
-- text: Provinsi, kabupaten atau kota, lalu kecamatan. Pilih kecamatan.
+- text: Pilih kecamatan.
 
 # Loading
 - combobox "Wilayah": Pilih wilayah

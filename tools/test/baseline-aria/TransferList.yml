@@ -94,7 +94,7 @@
   - group "Chosen (1)":
     - checkbox "ID" [disabled] [invalid]
     - text: ID Always shown
-- text: The table shows them in this order. Choose at least two columns.
+- text: Choose at least two columns.
 
 # LongText
 - group "Permissions":

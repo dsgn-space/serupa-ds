@@ -27,6 +27,7 @@ Mark both. Put `required` on every field that must be filled (a `*`, and `aria-r
 - A field someone tabs past without typing isn't an error yet: leave it alone until they submit. An empty required field flagged on the way through tells them off for a field they haven't reached.
 - Once a field shows an error, check it again as they type, so the error goes as soon as the answer is right.
 - Say what's wrong and how to fix it: "Enter a date in the future", not "Invalid date". The same words go in the field's error and in the summary.
+- The error takes the hint's place under the field, so the hint is hidden while it shows. Say again in the error what the hint asked for: with the hint "Like name@example.com", the error is "Enter an email address like name@example.com", not "Invalid email". The hint comes back once the answer is right.
 
 ## When the submit fails
 

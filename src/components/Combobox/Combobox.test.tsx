@@ -137,7 +137,7 @@ describe('Combobox', () => {
     expect([f().checkValidity(), field().getAttribute('aria-required')]).toEqual([false, 'true']);
   });
 
-  test('in a Field: labelled (the listbox too), described by the hint and the error, aria-required and invalid; two on a page share no id; in a disabled fieldset it doesn\'t open and the form leaves it out', async () => {
+  test('in a Field: labelled (the listbox too), described by the error in the hint\'s place, aria-required and invalid; two on a page share no id; in a disabled fieldset it doesn\'t open and the form leaves it out', async () => {
     await render(<React.StrictMode><form id="ff">
       <Field label="Country" hint="Where you live" error="Pick one" required><Combobox options={COUNTRIES} name="country" defaultValue="Brazil" /></Field>
       <Field label="Again"><Combobox options={COUNTRIES} /></Field>
@@ -146,7 +146,7 @@ describe('Combobox', () => {
     const [a, , off] = [...document.querySelectorAll<HTMLInputElement>('input[role=combobox]')];
     const text = (ids: string | null) => (ids || '').split(' ').map((i) => document.getElementById(i)?.textContent);
     expect([a!.labels![0]!.textContent, text(a!.getAttribute('aria-describedby')), a!.getAttribute('aria-required'), a!.getAttribute('aria-invalid')])
-      .toEqual(['Country*', ['Where you live', 'Pick one'], 'true', 'true']);
+      .toEqual(['Country*', ['Pick one'], 'true', 'true']);
     a!.focus();
     await userEvent.keyboard('{ArrowDown}');
     const lb = document.getElementById(a!.getAttribute('aria-controls')!)!;
