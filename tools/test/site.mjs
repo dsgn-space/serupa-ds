@@ -281,6 +281,17 @@ await inParallel(opened, workers, async (p, w) => {
   await context.close();
 }
 
+// Before its scripts run, a page with a block wider than the screen (the palette) still scrolls only up and down at
+// 320px: WebKit, hydrating late, was measured there, 282px too wide (Cross-browser nightly, 28 Nov to 3 Dec 2026).
+{
+  const context = await b.newContext({ viewport: { width: 320, height: 800 }, javaScriptEnabled: false });
+  const page = await context.newPage();
+  const failed = await openUrl(page, base + '/foundations/colors');
+  const wider = failed ? 0 : await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  t('/foundations/colors scrolls only up and down at 320px with no script', !failed && wider <= 0, failed || `the page is ${wider}px wider than the screen`);
+  await context.close();
+}
+
 // A page scrolled before its scripts arrive stays where the reader is once the browser takes it over.
 {
   const context = await b.newContext({ viewport: { width: 1280, height: 800 } });

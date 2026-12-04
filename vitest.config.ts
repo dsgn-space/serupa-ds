@@ -76,8 +76,9 @@ export default defineConfig({
         // SERUPA_COVERAGE (CI's full runs): the code is instrumented, so the time budgets allow for it.
         provide: { only: process.env.SERUPA_ONLY ?? null, bench: !!process.env.SERUPA_BENCH, coverage: !!process.env.SERUPA_COVERAGE },
         // In Firefox the test files run side by side in frames of one page, and so share its one mouse: a hover in
-        // one file landed in the middle of a drag in another. One file at a time there.
-        fileParallelism: process.env.SERUPA_BROWSER !== 'firefox',
+        // one file landed in the middle of a drag in another. One file at a time there. And in WebKit, whose frames
+        // side by side took the nightly runner past its memory (exit 137 every night, 28 Nov to 3 Dec 2026).
+        fileParallelism: !['firefox', 'webkit'].includes(process.env.SERUPA_BROWSER ?? ''),
         // With coverage on (CI's full runs and the nightly), V8 collects for the whole shared page between tests, and on
         // a busy runner that can stall a test of 80 ms past the default limit (T6: CommandPalette's "limit caps the rows"
         // and Chat's six-theme contrast). Only the time limit moves; every assertion still holds.
