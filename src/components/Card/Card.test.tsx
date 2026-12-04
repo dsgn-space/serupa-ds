@@ -128,13 +128,13 @@ describe('Card', () => {
     document.documentElement.setAttribute('data-theme', 'blue-light');
   });
 
-  test('elevated in dark: the raised surface on the page (zinc-900 on zinc-950) with the same border edge as an outline card; the shadow carries the lift, in every dark theme', async () => {
+  test('elevated in dark: the overlay level (zinc-800), a step above an outline card (zinc-900), with the same border edge, in every dark theme', async () => {
     await render(<Variants />);
     for (const th of THEMES.filter((t) => t.endsWith('-dark'))) {
       document.documentElement.setAttribute('data-theme', th);
       const e = css(el('el'));
-      expect([th, e.backgroundColor, e.borderTopColor]).toEqual([th, color('var(--zinc-900)'), color('var(--border)')]);
-      expect(e.backgroundColor).not.toBe(color('var(--bg)'));
+      expect([th, e.backgroundColor, e.borderTopColor]).toEqual([th, color('var(--zinc-800)'), color('var(--border)')]);
+      expect(e.backgroundColor).not.toBe(color('var(--bg-raised)'));
       expect(e.boxShadow).not.toBe('none');
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');

@@ -4,7 +4,7 @@
     "color": {
       "row-bg-hover-elevated": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.bg-overlay-hover}",
         "$description": "A List or InlineEdit row on an elevated card, hovered or selected: a step up from the card in dark",
         "$extensions": {
           "com.serupa": {
@@ -64,8 +64,8 @@
       },
       "bg-elevated": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
-        "$description": "The background of an elevated card (one step up from the page in dark).",
+        "$value": "{color.bg-overlay}",
+        "$description": "The background of an elevated card: the overlay level (zinc-800) in dark, one step above an outline card, since a shadow barely shows on a near-black page; white in light.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--card-bg-elevated"
