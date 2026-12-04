@@ -6965,8 +6965,8 @@
     "background": {
       "$type": "color",
       "$value": "{color.bg}",
-      "$description": "Deprecated: the old name of `bg-sunken`.",
-      "$deprecated": "Renamed `bg-sunken` in 21.0.0. Removed in 22.0.0."
+      "$description": "Deprecated: the old name of `bg`.",
+      "$deprecated": "Renamed `bg` in 21.0.0. Removed in 22.0.0."
     },
     "border-disabled": {
       "$type": "color",
@@ -7145,8 +7145,8 @@
     "surface": {
       "$type": "color",
       "$value": "{color.bg-raised}",
-      "$description": "Deprecated: the old name of `bg`.",
-      "$deprecated": "Renamed `bg` in 21.0.0. Removed in 22.0.0."
+      "$description": "Deprecated: the old name of `bg-raised`.",
+      "$deprecated": "Renamed `bg-raised` in 21.0.0. Removed in 22.0.0."
     },
     "surface-brand": {
       "$type": "color",
@@ -7223,14 +7223,14 @@
     "surface-highlight": {
       "$type": "color",
       "$value": "{color.bg-overlay-hover}",
-      "$description": "Deprecated: the old name of `bg-raised-hover`.",
-      "$deprecated": "Renamed `bg-raised-hover` in 21.0.0. Removed in 22.0.0."
+      "$description": "Deprecated: the old name of `bg-overlay-hover`.",
+      "$deprecated": "Renamed `bg-overlay-hover` in 21.0.0. Removed in 22.0.0."
     },
     "surface-hover": {
       "$type": "color",
       "$value": "{color.bg-raised-hover}",
-      "$description": "Deprecated: the old name of `bg-hover`.",
-      "$deprecated": "Renamed `bg-hover` in 21.0.0. Removed in 22.0.0."
+      "$description": "Deprecated: the old name of `bg-raised-hover`.",
+      "$deprecated": "Renamed `bg-raised-hover` in 21.0.0. Removed in 22.0.0."
     },
     "surface-info": {
       "$type": "color",
@@ -7265,26 +7265,26 @@
     "surface-pressed": {
       "$type": "color",
       "$value": "{color.bg-raised-pressed}",
-      "$description": "Deprecated: the old name of `bg-pressed`.",
-      "$deprecated": "Renamed `bg-pressed` in 21.0.0. Removed in 22.0.0."
+      "$description": "Deprecated: the old name of `bg-raised-pressed`.",
+      "$deprecated": "Renamed `bg-raised-pressed` in 21.0.0. Removed in 22.0.0."
     },
     "surface-raised": {
       "$type": "color",
       "$value": "{color.bg-overlay}",
-      "$description": "Deprecated: the old name of `bg-raised`.",
-      "$deprecated": "Renamed `bg-raised` in 21.0.0. Removed in 22.0.0."
+      "$description": "Deprecated: the old name of `bg-overlay`.",
+      "$deprecated": "Renamed `bg-overlay` in 21.0.0. Removed in 22.0.0."
     },
     "surface-raised-hover": {
       "$type": "color",
       "$value": "{color.bg-overlay-hover}",
-      "$description": "Deprecated: the old name of `bg-raised-hover`.",
-      "$deprecated": "Renamed `bg-raised-hover` in 21.0.0. Removed in 22.0.0."
+      "$description": "Deprecated: the old name of `bg-overlay-hover`.",
+      "$deprecated": "Renamed `bg-overlay-hover` in 21.0.0. Removed in 22.0.0."
     },
     "surface-raised-pressed": {
       "$type": "color",
       "$value": "{color.bg-overlay-pressed}",
-      "$description": "Deprecated: the old name of `bg-raised-pressed`.",
-      "$deprecated": "Renamed `bg-raised-pressed` in 21.0.0. Removed in 22.0.0."
+      "$description": "Deprecated: the old name of `bg-overlay-pressed`.",
+      "$deprecated": "Renamed `bg-overlay-pressed` in 21.0.0. Removed in 22.0.0."
     },
     "surface-secondary": {
       "$type": "color",

@@ -107,7 +107,7 @@ export function exportTokens(t, componentFiles) {
   const GROUPS = Object.fromEntries(Object.entries(t).filter(([, v]) => v && typeof v === 'object' && Array.isArray(v.tokens)));
   const ALIAS = GROUPS.color.tokens.filter((x) => x.value && typeof x.value === 'object' && Object.keys(x.value).length > 1);
   const THEMES = Object.keys(ALIAS[0].value);
-  const base = {}, cssOnly = {};
+  const base = {}, cssOnly = {}, FOLLOWS = [];
   const GROUP_OF = new Map(Object.entries(GROUPS).flatMap(([g, grp]) => grp.tokens.map((y) => [y.name, [g, y]])));
   for (const [g, grp] of Object.entries(GROUPS)) {
     for (const x of grp.tokens) {
@@ -116,6 +116,9 @@ export function exportTokens(t, componentFiles) {
       // A role that names another token (motion-hover is {duration-150}, icon-size-md is {spacing-5}, in another group)
       // is exported as a reference to it.
       const to = full(/\{([^}]+)\}/, String(v)), at = to && GROUP_OF.get(to[1]), target = at && at[1];
+      // A color that names a themed alias (the deprecated surface is {bg-raised}) changes with the theme too: it goes
+      // in the theme files, as a reference to that alias.
+      if (g === 'color' && target && ALIAS.includes(target)) { FOLLOWS.push([x, target]); continue; }
       const tr = target && typed(at[0], target.name, first(target.value));
       const r = tr ? [tr[0], `{${at[0]}.${pathName(target.name)}}`] : typed(g, x.name, v);
       if (!r) { setIn(cssOnly, g)[x.name] = { css: String(v), description: (x.usage || '').replace(/^Tailwind /, '') }; continue; }
@@ -151,7 +154,9 @@ export function exportTokens(t, componentFiles) {
   // (brands/<theme>): only the aliases the brand sets differently, 7 to 9 of the 101. Load the mode, then the overlay.
   const alias = (x, th) => ({ $type: 'color', $value: ref(x.value[th]), $description: x.usage || '', $extensions: ext(x.name) });
   const BASE_OF = { light: THEMES[0].replace(/-dark$/, '-light'), dark: THEMES[0].replace(/-light$/, '-dark') };
-  for (const [mode, th] of Object.entries(BASE_OF)) files[`themes/${mode}.tokens.json`] = { color: Object.fromEntries(ALIAS.map((x) => [pathName(x.name), alias(x, th)])) };
+  const follows = ([x, to]) => [pathName(x.name), { $type: 'color', $value: `{color.${pathName(to.name)}}`, $description: x.usage || '',
+    ...('$deprecated' in x ? { $deprecated: x.$deprecated } : {}), $extensions: ext(x.name) }];
+  for (const [mode, th] of Object.entries(BASE_OF)) files[`themes/${mode}.tokens.json`] = { color: Object.fromEntries([...ALIAS.map((x) => [pathName(x.name), alias(x, th)]), ...FOLLOWS.map(follows)]) };
   for (const th of THEMES) {
     const own = BASE_OF[th.endsWith('-dark') ? 'dark' : 'light'];
     files[`brands/${th}.tokens.json`] = { color: Object.fromEntries(ALIAS.filter((x) => x.value[th] !== x.value[own]).map((x) => [pathName(x.name), alias(x, th)])) };
