@@ -23,11 +23,13 @@ import { en as RangeCalendarWords } from '../RangeCalendar/labels';
 import { PresetList, rangePresets, type PresetItem } from '../../internal/datePresets';
 import { useControllable } from '../../internal/controllable';
 import { useOpenState, type OpenChangeDetails, type OpenChangeReason } from '../../internal/openChange';
+import { latePart } from '../../internal/latePart';
 // This component's words and the ones it shares with DatePicker, Calendar (the presets' "Today" and their name) and
 // RangeCalendar ("Selected range").
-// The months show only in the popup, so RangeCalendar loads the first time the popup opens, as a chunk of its own
-// (ADR-0027): a form whose ranges are only typed never carries it.
-const RangeCalendarPart = /* @__PURE__ */ React.lazy(() => import('../RangeCalendar/RangeCalendar').then((m) => ({ default: m.RangeCalendar })));
+// The months show only in the popup, so RangeCalendar is a chunk of its own (ADR-0027): a form whose ranges are only
+// typed never carries it. It's fetched as soon as the pointer is over the field or focus is in it, and a press opens
+// the popup once it's there, so the popup never opens empty.
+const rangeCalendarPart = /* @__PURE__ */ latePart(() => import('../RangeCalendar/RangeCalendar').then((m) => m.RangeCalendar));
 const words = /* @__PURE__ */ Object.assign({}, DateRangePickerWords, DatePickerWords, /* @__PURE__ */ Object.assign({}, CalendarWords, RangeCalendarWords));
 
 /** A range of days; either end can be empty while it's being chosen. */
@@ -184,8 +186,7 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   const show = () => {
     const typed = parseDate(text.start, locale);
     setBase(system.start((typed && allowed(typed) ? typed : null) || value.start || home()));
-    setFocusIn(true);
-    setOpen(true, 'trigger');
+    rangeCalendarPart.whenReady(() => { setFocusIn(true); setOpen(true, 'trigger'); });
   };
   // The calendar stays (inert) while the popup fades out (DZ1).
   const exit = useExit(open, panel);
@@ -212,18 +213,19 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   // the value as soon as it's picked, and the end closes the popup.
   const starts = { onStart: (d: Date) => { commit({ start: d, end: null }); } };
   const months = (
-    <RangePickContext.Provider value={starts}><React.Suspense fallback={null}>
-      <RangeCalendarPart className="srp-date-range-picker__calendar" aria-label={buttonLabel || sds.labels.chooseDates} value={value} months={two ? 2 : 1} month={base} onMonthChange={setBase}
+    <RangePickContext.Provider value={starts}>
+      <rangeCalendarPart.Part className="srp-date-range-picker__calendar" aria-label={buttonLabel || sds.labels.chooseDates} value={value} months={two ? 2 : 1} month={base} onMonthChange={setBase}
         min={min} max={max} isDateDisabled={isDateDisabled} locale={locale} calendar={system.id} weekStartsOn={weekStartsOn} weekNumbers={weekNumbers} autoFocus={focusIn}
         onValueChange={(r) => { commit(r); close(true, 'select'); }} />
-    </React.Suspense></RangePickContext.Provider>
+    </RangePickContext.Provider>
   );
   const mergedRef = useMergedRef(ref, (n) => { box.current = n; delegateFocus(n, start); });
   return (
     <>
     <span {...rest} ref={mergedRef} role="group"
       className={cn('srp-input', 'srp-input--size-' + size, 'srp-date-range-picker', invalid && 'srp-input--invalid', disabled && 'srp-input--disabled', readOnly && 'srp-input--readonly', className)} data-invalid={invalid ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined}
-      data-component="date-range-picker" data-state={open ? 'open' : 'closed'} data-size={size}>
+      data-component="date-range-picker" data-state={open ? 'open' : 'closed'} data-size={size}
+      onPointerEnter={(e) => { rangeCalendarPart.warm(); rest.onPointerEnter?.(e); }} onFocus={(e) => { rangeCalendarPart.warm(); rest.onFocus?.(e); }}>
       {field('start')}
       <span className="srp-date-range-picker__dash" aria-hidden>–</span>
       <span id={popId + '-format'} hidden>{sds.labels.formatHint(datePattern(locale))}</span>

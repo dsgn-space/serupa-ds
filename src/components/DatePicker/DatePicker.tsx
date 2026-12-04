@@ -21,10 +21,12 @@ import { en as words } from './labels';
 import { windowBlur } from '../../internal/focus';
 import { useControllable } from '../../internal/controllable';
 import { useOpenState, type OpenChangeDetails, type OpenChangeReason } from '../../internal/openChange';
+import { latePart } from '../../internal/latePart';
 
-// The calendar shows only in the popup, so it loads the first time the popup opens, as a chunk of its own (ADR-0027):
-// a form with date fields that are only typed in never carries it.
-const CalendarPart = /* @__PURE__ */ React.lazy(() => import('../Calendar/Calendar').then((m) => ({ default: m.Calendar })));
+// The calendar shows only in the popup, so it's a chunk of its own (ADR-0027): a form with date fields that are only
+// typed in never carries it. It's fetched as soon as the pointer is over the field or focus is in it, and a press
+// opens the popup once it's there, so the popup never opens empty.
+const calendarPart = /* @__PURE__ */ latePart(() => import('../Calendar/Calendar').then((m) => m.Calendar));
 
 export interface DatePickerProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'children'> {
   /** The chosen day (controlled), or null. Use with onValueChange. A "yyyy-mm-dd" string is that day, wherever the
@@ -87,7 +89,7 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
   // Focus goes into the calendar when the person opens it (the button, Alt+ArrowDown), not when it shows on arrival
   // (defaultOpen) or because the app set open.
   const [focusIn, setFocusIn] = React.useState(false);
-  const openByHand = () => { setFocusIn(true); setOpen(true, 'trigger'); };
+  const openByHand = () => { calendarPart.whenReady(() => { setFocusIn(true); setOpen(true, 'trigger'); }); };
   const id = domId('srp-dp', React.useId());
   const field = React.useRef<HTMLInputElement | null>(null);
   const button = React.useRef<HTMLButtonElement | null>(null);
@@ -135,7 +137,7 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
   const mergedRef = useMergedRef(ref, (n) => { field.current = n; nameRef(n); });
   return (
     <>
-    <span ref={box} className={cn('srp-input', 'srp-input--size-' + size, 'srp-date-picker', invalid && 'srp-input--invalid', disabled && 'srp-input--disabled', readOnly && 'srp-input--readonly', className)} data-invalid={invalid ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={style} data-component="date-picker" data-state={open ? 'open' : 'closed'} data-size={size} onMouseDown={(e) => pressFocuses(field)(e)}>
+    <span ref={box} className={cn('srp-input', 'srp-input--size-' + size, 'srp-date-picker', invalid && 'srp-input--invalid', disabled && 'srp-input--disabled', readOnly && 'srp-input--readonly', className)} data-invalid={invalid ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={style} data-component="date-picker" data-state={open ? 'open' : 'closed'} data-size={size} onMouseDown={(e) => pressFocuses(field)(e)} onPointerEnter={calendarPart.warm} onFocus={calendarPart.warm}>
       <input {...rest} ref={mergedRef}
         lang={rest.lang ?? lang} type="text" inputMode="numeric" autoComplete={rest.autoComplete || 'off'} className="srp-input__field" value={text} disabled={disabled} readOnly={readOnly}
         placeholder={placeholder != null ? placeholder : datePattern(locale)} aria-invalid={invalid || undefined} aria-describedby={cn(rest['aria-describedby'], id + '-format', rejected && id + '-rejected')}
@@ -156,8 +158,8 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
       {name ? <input type="hidden" name={name} form={rest.form} value={value ? isoDate(value) : ''} disabled={disabled} /> : null}
       <div ref={panel} id={id} role="dialog" aria-label={buttonLabel || sds.labels.chooseDate} {...{ popover: 'manual' }} hidden={!open || undefined} inert={!open || undefined} data-instant={exit.instant ? '' : undefined} className="srp-date-picker__popup"
         onKeyDown={(e) => { if (e.key === 'Escape' && !isComposing(e)) { e.preventDefault(); e.stopPropagation(); close(true, 'escape'); } }}>
-        {open || exit.leaving ? <React.Suspense fallback={null}><CalendarPart value={value} defaultMonth={(typed && allowed(typed) ? typed : null) || value || undefined} min={min} max={max} isDateDisabled={isDateDisabled} locale={locale} calendar={calendar} weekStartsOn={weekStartsOn} weekNumbers={weekNumbers} presets={presets} autoFocus={focusIn}
-          onValueChange={(d) => { commit(d); close(true, 'select'); }} /></React.Suspense> : null}
+        {open || exit.leaving ? <calendarPart.Part value={value} defaultMonth={(typed && allowed(typed) ? typed : null) || value || undefined} min={min} max={max} isDateDisabled={isDateDisabled} locale={locale} calendar={calendar} weekStartsOn={weekStartsOn} weekNumbers={weekNumbers} presets={presets} autoFocus={focusIn}
+          onValueChange={(d) => { commit(d); close(true, 'select'); }} /> : null}
       </div>
     </span>
       {/* Why typed text was put back (GR232): until the text changes; said out loud already, and read with the field. */}

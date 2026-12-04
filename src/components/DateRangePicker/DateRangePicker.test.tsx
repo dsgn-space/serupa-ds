@@ -7,8 +7,8 @@ import { Field } from '../Field/Field';
 import { SerupaProvider } from '../../internal/provider';
 import { DateRangePicker, type DateRange } from './DateRangePicker';
 
-// DateRangePicker loads the months the first time its popup opens (ADR-0027): the first open shows them a moment after
-// the popup. These tests check what it shows, so one open before them has them loaded, as on a page where it opened once.
+// DateRangePicker's months are a chunk of their own (ADR-0027): the first open waits for them, so the popup opens a
+// moment after the press. These tests check what it shows, so one open before them has them loaded, as on a page where it opened once.
 beforeAll(async () => {
   const r = await render(<DateRangePicker aria-label="Warm up" />);
   await userEvent.click(page.getByRole('button', { name: 'Choose dates', exact: false }));
@@ -454,7 +454,7 @@ describe('DateRangePicker: another calendar system (RX9)', () => {
     for (const calendar of ['gregory', 'buddhist', 'japanese', 'roc', 'persian', 'islamic-umalqura', 'islamic-civil', 'islamic-tbla', 'indian'] as const) {
       const r = await render(<DateRangePicker data-testid="all" aria-label="Stay" calendar={calendar} locale="en-US" defaultValue={{ start: new Date(2026, 10, 15), end: null }} />);
       await userEvent.click(btn('all'));
-      // The months come a moment after the popup the first time (ADR-0027).
+      // The popup opens once its months are loaded (ADR-0027).
       await expect.poll(() => pop('all').querySelector('[role=grid]')).toBeTruthy();
       const g = pop('all').querySelector('[role=grid]')!;
       expect([calendar, document.getElementById(g.getAttribute('aria-labelledby')!)!.textContent]).toEqual([calendar, new Intl.DateTimeFormat('en-US', { calendar, numberingSystem: 'latn', month: 'long', year: 'numeric' }).format(new Date(2026, 10, 15))]);
