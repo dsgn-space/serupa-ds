@@ -60,10 +60,10 @@ jobs:
   components:
     needs: runner
     if: github.event_name != 'pull_request'
-    name: ${{ matrix.group }}${{ matrix.part && format(' {0}', matrix.part) || '' }} (${{ matrix.browser }})
+    name: ${{ matrix.group }}${{ matrix.part && format(' {0}', matrix.part) || '' }}${{ matrix.shard && format(' {0}/2', matrix.shard) || '' }} (${{ matrix.browser }})
     strategy:
       fail-fast: false
-      # Four at a time, so the ten jobs share the self-hosted pool with pull requests and the merge queue instead of
+      # Four at a time, so the jobs share the self-hosted pool with pull requests and the merge queue instead of
       # taking it: GitHub has started this 03:00 run around 11:00 since 17 Nov, in the working day, and its ten jobs
       # (with a manual run's ten) held 21 of the pool's slots while 40 pull request and queue jobs waited (20 Nov).
       max-parallel: 4
@@ -77,8 +77,13 @@ jobs:
         include:
           - { group: components, part: base, browser: firefox }
           - { group: components, part: locale, browser: firefox }
-          - { group: components, part: base, browser: webkit }
-          - { group: components, part: locale, browser: webkit }
+        # WebKit's took past 16 GB, with the test files side by side in one page: the runner killed both jobs (exit 137,
+        # or "lost communication") at 24 to 70 minutes every night from 28 Nov to 3 Dec. There they run one file at a
+        # time, as Firefox's do (vitest.config.ts), in two halves each (SERUPA_SHARD), so each half ends in time.
+          - { group: components, part: base, browser: webkit, shard: 1 }
+          - { group: components, part: base, browser: webkit, shard: 2 }
+          - { group: components, part: locale, browser: webkit, shard: 1 }
+          - { group: components, part: locale, browser: webkit, shard: 2 }
     runs-on: ${{ fromJSON(needs.runner.outputs.x86) }}
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
@@ -112,7 +117,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          SERUPA_PART=${{ matrix.part }} node tools/test/run.mjs --browser ${{ matrix.browser }} --group ${{ matrix.group }} 2>&1 | tee test-output.txt
+          SERUPA_PART=${{ matrix.part }} SERUPA_SHARD=${{ matrix.shard && format('{0}/2', matrix.shard) || '' }} node tools/test/run.mjs --browser ${{ matrix.browser }} --group ${{ matrix.group }} 2>&1 | tee test-output.txt
       - name: List the failures
         if: failure()
         shell: bash
@@ -125,7 +130,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: test-output-${{ matrix.group }}${{ matrix.part && format('-{0}', matrix.part) || '' }}-${{ matrix.browser }}
+          name: test-output-${{ matrix.group }}${{ matrix.part && format('-{0}', matrix.part) || '' }}${{ matrix.shard && format('-{0}', matrix.shard) || '' }}-${{ matrix.browser }}
           path: test-output.txt
           retention-days: 7
           if-no-files-found: ignore
@@ -263,5 +268,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RESULT: ${{ needs.floor.result == 'failure' && 'failure' || needs.components.result }}
-          JOBS: floor-chromium,components-base-firefox,components-locale-firefox,components-base-webkit,components-locale-webkit,checks-firefox,checks-webkit,storybook-firefox,storybook-webkit,visual-firefox,visual-webkit
+          JOBS: floor-chromium,components-base-firefox,components-locale-firefox,components-base-1-webkit,components-base-2-webkit,components-locale-1-webkit,components-locale-2-webkit,checks-firefox,checks-webkit,storybook-firefox,storybook-webkit,visual-firefox,visual-webkit
         run: node tools/nightly-issue.mjs artifacts "$RESULT"

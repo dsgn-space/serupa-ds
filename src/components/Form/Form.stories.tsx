@@ -13,6 +13,10 @@ import { Select } from '../Select/Select';
 import { Form, useForm, useFormValue } from './Form';
 import { FormStep, FormSteps } from './FormSteps';
 
+// The docs site's CSP has no 'unsafe-eval'. Zod probes for it with `new Function`, and Firefox reports that
+// blocked probe as a page error even though zod catches it; jitless skips the probe (and the compiled fast path).
+z.config({ jitless: true });
+
 const wait = (ms: number) => new Promise<void>((r) => { setTimeout(r, ms); });
 
 // One schema: the fields' rules, their messages and onSubmit's types.
