@@ -55,7 +55,7 @@ jobs:
 
   flake-hunt:
     needs: runner
-    name: flake hunt (${{ matrix.group }})
+    name: flake hunt
     strategy:
       fail-fast: false
       matrix:
@@ -117,7 +117,7 @@ jobs:
   # queue run only the tests a language can break in them (languageTests), so this is where the rest meet each one.
   languages:
     needs: runner
-    name: languages (${{ matrix.locale }})
+    name: languages
     strategy:
       fail-fast: false
       matrix:
