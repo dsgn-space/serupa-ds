@@ -19,5 +19,7 @@ test('Persian writes the slide count and a page number in Persian digits', () =>
 });
 test('Indonesian names a bad URL, and says nothing for a reason it doesn\'t know', () => {
   expect(id.labels.invalidValue({ reason: 'typeMismatch', type: 'url', length: 3 })).toMatch(/URL/);
-  expect(id.labels.invalidValue({ reason: 'customError', type: 'text', length: 3 })).toBe('');
+  // A reason the browser may add later, outside the ones the type lists.
+  const unknown = { reason: 'customError', type: 'text', length: 3 } as unknown as Parameters<typeof id.labels.invalidValue>[0];
+  expect(id.labels.invalidValue(unknown)).toBe('');
 });
