@@ -17,6 +17,8 @@ const b = await browser();
   const uses = JSON.parse(fs.readFileSync(path.join(PROJECT, 'dist', 'components.json'), 'utf8')).components;
   const lazy = { DatePicker: 'Calendar', DateRangePicker: 'RangeCalendar', FilterBar: 'DateRangePicker' };
   const missing = Object.entries(lazy).filter(([n, part]) => !uses[n]?.uses.includes(part));
+  const borrowed = Object.entries(uses).filter(([, u]) => (u.exports || []).some((e) => ['SerupaProvider', 'useLocale', 'useSerupa'].includes(e)));
+  t('a component\'s exports in components.json are its own, not src/internal/\'s (SerupaProvider is no component\'s)', !borrowed.length, `${borrowed.length}: ${borrowed.slice(0, 5).map(([n]) => n).join(', ')}`);
   t('components.json counts a part loaded when first shown as used: DatePicker\'s Calendar, DateRangePicker\'s RangeCalendar, FilterBar\'s DateRangePicker', !missing.length, missing.map(([n, p]) => `${n} without ${p}`).join(', '));
 }
 

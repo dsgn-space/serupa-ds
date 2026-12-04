@@ -33,7 +33,8 @@ function topLevel(s) {
 /** Each opening tag of the component `name`, as [start, end): the text between `<Name` and the `>` that closes it. */
 export function openTags(src, name) {
   const out = [];
-  const re = new RegExp(`<${name.replace('.', '\\.')}(?=[\\s/>])`, 'g');
+  // Not a type argument (useRef<Accordion>): a tag's < follows no name.
+  const re = new RegExp(`(?<![\\w$.])<${name.replace('.', '\\.')}(?=[\\s/>])`, 'g');
   let m;
   while ((m = re.exec(src))) {
     const start = m.index + m[0].length;
@@ -122,7 +123,14 @@ export function removeProp(src, component, prop) {
       }
       let b = m.index;
       while (b > 0 && /[ \t]/.test(attrs[b - 1])) b--;
-      if (b > 0 && attrs[b - 1] === '\n') { while (b > 0 && /\s/.test(attrs[b - 1])) b--; }
+      // A prop on its own line goes with that line, unless the line before ends in a // comment: what follows it on
+      // this line would join the comment.
+      if (b > 0 && attrs[b - 1] === '\n') {
+        let c = b;
+        while (c > 0 && /\s/.test(attrs[c - 1])) c--;
+        if (!attrs.slice(attrs.lastIndexOf('\n', c - 1) + 1, c).includes('//')) b = c;
+        else { b = m.index; while (/[ \t]/.test(attrs[i] || '')) i++; }
+      }
       attrs = attrs.slice(0, b) + attrs.slice(i);
       n++;
     }
@@ -289,6 +297,10 @@ export const SPLIT_21 = {
   'surface-brand-subtle-pressed': '`--bg-brand-subtle-pressed`; a selected item held down is `--bg-selected-pressed`',
   'text-brand': '`--fg-brand`, brand text and icons; a brand edge (an outline, a ring, a bar) is `--border-brand`',
   'text-brand-hover': '`--fg-brand-hover`; a brand edge is `--border-brand`, which doesn\'t change on hover',
+};
+// A name 20.0.0 gave that 21.0.0 removed, with no deprecated name left: the token that looks the same, and why.
+export const REMOVED_21 = {
+  'surface-highlight-indicator': ['bg-overlay-hover', 'removed: the bar at the start of a highlighted item matched the highlight, `--bg-overlay-hover`, and with more contrast it is `--fg`. Check whether this one needs a bar at all'],
 };
 // The utility class families made from every color token (tools/utilities/families.mjs: bg-surface-brand).
 const COLOR_CLASSES = 'text|decoration|bg|border|divide|outline|shadow|ring-offset|ring|accent|caret|scrollbar-thumb|scrollbar-track|fill|stroke';
@@ -866,10 +878,11 @@ export const TRANSFORMS = [
     run(src) {
       let count = 0;
       const notes = [];
-      const names = Object.keys(TOKENS_21).sort((a, b) => b.length - a.length).join('|');
+      const names = [...Object.keys(TOKENS_21), ...Object.keys(REMOVED_21)].sort((a, b) => b.length - a.length).join('|');
       const renamed = (name, at, all) => {
         count++;
         if (SPLIT_21[name]) notes.push({ line: lineOf(all, at), message: `\`${name}\` is now ${SPLIT_21[name]}: check which this one is` });
+        if (REMOVED_21[name]) { notes.push({ line: lineOf(all, at), message: `\`${name}\` is ${REMOVED_21[name][1]}` }); return REMOVED_21[name][0]; }
         return TOKENS_21[name];
       };
       // As 20.0.0's: the CSS variable and a token reference; a longer name that only ends the same is left.

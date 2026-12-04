@@ -85,8 +85,23 @@ export function unusedComponentClasses(manifest, used) {
   return new Set(Object.values(all).flatMap((c) => c.classes).filter((c) => !kept.has(c)));
 }
 
+// A selector with its :is() and :where() lists settled: one is kept when any of its selectors is (it matches when one
+// does), and :not() needs none of its classes (:not(.unused) matches every element). What's left must all be used.
+function settle(sel, ok) {
+  const at = /:(is|where|matches|not)\(/i.exec(sel);
+  if (!at) return sel;
+  let d = 0, end = -1;
+  for (let i = at.index + at[0].length - 1; i < sel.length; i++) { if (sel[i] === '(') d++; else if (sel[i] === ')' && --d === 0) { end = i; break; } }
+  if (end < 0) return sel;
+  const inner = sel.slice(at.index + at[0].length, end);
+  if (at[1].toLowerCase() !== 'not' && !splitSelectors(inner).some((x) => ok(x.trim()))) return null;
+  const rest = settle(sel.slice(end + 1), ok);
+  return rest == null ? null : sel.slice(0, at.index) + rest;
+}
+
 export function purge(css, used, drop = new Set()) {
-  const keepSelector = (sel) => classesIn(sel).every((c) => (c.startsWith('srp-') && !drop.has(c)) || used.has(c));
+  const own = (sel) => classesIn(sel).every((c) => (c.startsWith('srp-') && !drop.has(c)) || used.has(c));
+  const keepSelector = (sel) => { const s = settle(sel, keepSelector); return s != null && own(s); };
   const walk = (s) => {
     const out = [];
     for (const { kind, pre, body } of blocks(s)) {
@@ -179,7 +194,8 @@ function main(argv) {
     if (a === '-o' || a === '--out') { out = value(++i); mode = 'src'; }
     else if (a === '--css') { css = value(++i); mode = 'src'; }
     else if (a === '--keep') mode = 'keep';
-    else if (a === '--components') components = true;
+    else if (a === '--components') { components = true; mode = 'src'; }
+    else if (mode === 'keep' && /^-[a-z]/i.test(a) && a.length > 2) keep.push(a);   // a negative utility: -m-2, -translate-x-1
     else if (a.startsWith('-')) stop(`unknown option ${a}`);
     else if (mode === 'keep') keep.push(a);
     else sources.push(a);

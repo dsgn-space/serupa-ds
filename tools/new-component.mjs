@@ -94,7 +94,7 @@ export type { ${name}Props } from './${name}';
 @layer srp.components {
 .srp-${kebab} {
   padding: var(--${kebab}-padding, var(--spacing-4));
-  border-radius: var(--${kebab}-radius, var(--rounded-md));
+  border-radius: var(--${kebab}-radius, var(--radius-control));
   background: var(--${kebab}-bg, var(--bg-raised));
   color: var(--${kebab}-text, var(--fg));
 }
@@ -103,7 +103,7 @@ export type { ${name}Props } from './${name}';
   [`${kebab}.tokens.json`]: JSON.stringify({ [camel]: {
     $description: `${name}'s component tokens. Each one is an optional override: set the CSS variable (--${kebab}-<name>) on the page, a container or one ${name}, and every ${name} inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults.`,
     color: { bg: token('color', '{color.bg-raised}', 'The background.', `--${kebab}-bg`), text: token('color', '{color.fg}', 'The text (4.5:1 on bg).', `--${kebab}-text`) },
-    radius: { radius: token('dimension', '{radius.rounded-md}', 'The corners (6px).', `--${kebab}-radius`) },
+    radius: { radius: token('dimension', '{radius.radius-control}', 'The corners: a control\'s (6px).', `--${kebab}-radius`) },
     spacing: { padding: token('dimension', '{spacing.spacing-4}', 'Space inside, on every side (16px).', `--${kebab}-padding`) },
   } }, null, 2) + '\n',
   [`${name}.stories.tsx`]: `import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -215,7 +215,7 @@ Each is an optional override: set it on the page, a container or one ${name}. Th
 | --- | --- | --- |
 | \`--${kebab}-bg\` | \`bg-raised\` | The background. |
 | \`--${kebab}-text\` | \`fg\` | The text (4.5:1 on bg). |
-| \`--${kebab}-radius\` | \`rounded-md\` | The corners (6px). |
+| \`--${kebab}-radius\` | \`radius-control\` | The corners: a control's (6px). |
 | \`--${kebab}-padding\` | \`spacing-4\` | Space inside, on every side (16px). |
 <!-- token-table:end -->
 `,

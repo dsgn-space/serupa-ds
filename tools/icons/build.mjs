@@ -189,10 +189,11 @@ export function clean(svgText, name = 'icon') {
     }
     // fill/stroke can also hide in style="" (Illustrator): read them for the color check
     const st = (el.attrs.find(([k]) => k === 'style') || [])[1] || '';
-    for (const m of st.matchAll(/(fill|stroke)\s*:\s*([^;]+)/gi)) {
+    // A declaration of its own (not the end of --my-fill), and it wins over the attribute, as the inline style does.
+    for (const m of st.matchAll(/(?:^|;)\s*(fill|stroke)\s*:\s*([^;]+)/gi)) {
       const k = m[1].toLowerCase();
       const p = paint(m[2], `<${tag}> style ${m[1]}`);
-      if (!(k in out)) out[k] = p === 'none' ? 'none' : 'currentColor';
+      out[k] = p === 'none' ? 'none' : 'currentColor';
     }
     return out;
   };

@@ -62,7 +62,9 @@ function usedWords() {
 export function usedUtilities(css, words = usedWords()) {
   const tree = postcss.parse(css);
   tree.walkRules((rule) => {
-    const classes = [...rule.selector.matchAll(/\.((?:\\.|[\w-])+)/g)].map((m) => m[1].replace(/\\(.)/g, '$1'));
+    // A class name as CSS writes it: a hex escape (2xl is \32 xl, its space ending the escape) or an escaped character.
+    const classes = [...rule.selector.matchAll(/\.((?:\\[0-9a-fA-F]{1,6}\s?|\\.|[\w-])+)/g)]
+      .map((m) => m[1].replace(/\\([0-9a-fA-F]{1,6})\s?|\\(.)/g, (_, hex, c) => (hex ? String.fromCodePoint(parseInt(hex, 16)) : c)));
     if (classes.length && !classes.some((c) => words.has(c))) rule.remove();
   });
   // An at-rule (a layer, a breakpoint) left with nothing in it goes too.
@@ -116,7 +118,9 @@ function site() {
       // Each story's export name, the story, and the doc comment above it (what Storybook shows under its name).
       const list = [...code.matchAll(/^export const (\w+)\b/gm)].map((m) => {
         const before = code.slice(0, m.index).trimEnd();
-        const doc = before.endsWith('*/') ? before.slice(before.lastIndexOf('/**')) : '';
+        // Only a doc comment (/** … */) right above it: a plain /* … */ there is no description.
+        const last = before.endsWith('*/') ? before.slice(before.lastIndexOf('/*')) : '';
+        const doc = last.startsWith('/**') ? last : '';
         const description = doc.replace(/^\/\*\*\s?|\s*\*\/$/g, '').replace(/^\s*\* ?/gm, '').replace(/\s*\n\s*/g, ' ').trim();
         // typeof: a line of sample code inside a story's string can look like an export.
         return `[${js(m[1])}, typeof ${m[1]} === 'undefined' ? undefined : ${m[1]}, ${js(description)}]`;
