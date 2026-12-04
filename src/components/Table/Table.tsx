@@ -437,16 +437,22 @@ const STEP = 16;   function TableHeaderCellRender({ ref, ...props }: TableHeader
     const onUp = (e: PointerEvent) => { if (id !== e.pointerId) return; id = null; if (h.hasPointerCapture(e.pointerId)) h.releasePointerCapture(e.pointerId); };
     // Fit: the widest cell of the column on one line, measured with its text unwrapped for a moment.
     const onFit = () => {
-      const table = cell.closest('table'), at = cell.cellIndex;
-      if (!table || at < 0) return;
+      const table = cell.closest('table'), row0 = cell.parentElement as HTMLTableRowElement | null;
+      if (!table || !row0 || cell.cellIndex < 0) return;
+      // The column by where it starts, counting the cells before it by their colSpan, in the header and each row.
+      const startOf = (r: HTMLTableRowElement, c: HTMLTableCellElement) => { let n = 0; for (const x of Array.from(r.cells)) { if (x === c) return n; n += x.colSpan; } return -1; };
+      const cellAt = (r: HTMLTableRowElement, col: number) => { let n = 0; for (const x of Array.from(r.cells)) { if (n === col) return x; n += x.colSpan; if (n > col) return null; } return null; };
+      const at = startOf(row0, cell);
       let widest = 0;
       for (const row of Array.from(table.rows)) {
-        const c = row.cells[at];
+        const c = cellAt(row, at);
         if (!c || c.colSpan > 1 || row.hidden) continue;
         const was = c.style.whiteSpace, cs = getComputedStyle(c), range = document.createRange();
         c.style.whiteSpace = 'nowrap';
         range.selectNodeContents(c);
-        if (p && p.parentNode === c) range.setEndBefore(p);   // the width popover is in the top layer, not the cell
+        // Up to the resize handle, which sits at the cell's far edge, and the width popover after it, in the top layer.
+        if (h.parentNode === c) range.setEndBefore(h);
+        else if (p && p.parentNode === c) range.setEndBefore(p);
         const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
         widest = Math.max(widest, Math.ceil(range.getBoundingClientRect().width + pad));
         c.style.whiteSpace = was;

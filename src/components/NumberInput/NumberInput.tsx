@@ -131,11 +131,15 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
       const w = f.formatToParts(10 ** e).find((p) => p.type === 'compact')?.value.trim().toLowerCase();
       if (w && !words.some(([x]) => x === w)) words.push([w, 10 ** e]);
     }
-    return words.sort((a, b) => b[0].length - a[0].length);
+    // The currency's or unit's own text ("MX$", "km") isn't a compact word: its m or k doesn't multiply.
+    const own = new Intl.NumberFormat(locale, o);
+    const affixes = [...new Set([1, 2, 1000].flatMap((n) => own.formatToParts(n).filter((p) => p.type === 'currency' || p.type === 'unit').map((p) => p.value.trim())))].filter(Boolean).sort((a, b) => b.length - a.length);
+    return { words: words.sort((a, b) => b[0].length - a[0].length), affixes };
   }, [locale, optionsKey]);
   const parse = (s: string): number | null | undefined => {   // undefined: not a number (yet)
     let t = s, times = 1;
-    const hit = compact?.find(([w]) => t.toLowerCase().includes(w));
+    if (compact) for (const a of compact.affixes) t = t.split(a).join(' ');
+    const hit = compact?.words.find(([w]) => t.toLowerCase().includes(w));
     if (hit) { const at = t.toLowerCase().indexOf(hit[0]); t = t.slice(0, at) + t.slice(at + hit[0].length); times = hit[1]; }
     const n = parseNumber(t, locale);
     if (n == null) return n;

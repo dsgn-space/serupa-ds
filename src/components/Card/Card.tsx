@@ -40,6 +40,9 @@ const CardLinkContext = /* @__PURE__ */ React.createContext<CardLinkProps | null
 const VARIANTS: readonly CardVariant[] = ['outline', 'elevated', 'filled'];
 const PADDINGS: readonly CardPadding[] = ['none', 'sm', 'md', 'lg'];
 
+// The clicks a card passes on to its link. Each bubbles back up through the card, and isn't a second click.
+const FORWARDED = /* @__PURE__ */ new WeakSet<Event>();
+
 function CardRender({ ref, ...props }: CardProps & React.RefAttributes<HTMLElement>) {
   const rest = omit(props, OWN);
   const variant = oneOf(VARIANTS, props.variant, 'outline');
@@ -74,11 +77,16 @@ function CardRender({ ref, ...props }: CardProps & React.RefAttributes<HTMLEleme
   // link: a javascript: URL (React's blocked one, or a data: URL) would just open a blank tab (GR13).
   const away = (a: HTMLAnchorElement) => { if (/^(https?|mailto|tel):$/.test(a.protocol)) window.open(a.href, '_blank', 'noopener'); };
   const onClick = (e: React.MouseEvent<HTMLElement>) => {
+    if (FORWARDED.has(e.nativeEvent)) { e.stopPropagation(); return; }
     if (own) own(e);
     const a = target(e);
     if (!a) return;
     if (e.ctrlKey || e.metaKey || e.shiftKey) away(a);
-    else a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, altKey: e.altKey }));
+    else {
+      const ev = new MouseEvent('click', { bubbles: true, cancelable: true, altKey: e.altKey });
+      FORWARDED.add(ev);
+      a.dispatchEvent(ev);
+    }
   };
   const onAuxClick = (e: React.MouseEvent<HTMLElement>) => {
     if (ownAux) ownAux(e);

@@ -182,3 +182,14 @@ describe('Lightbox', () => {
     }
   });
 });
+
+describe('Lightbox arrows in right-to-left text (bug hunt C24)', () => {
+  // The way an arrow's chevron points on screen: its icon, flipped when the icon's CSS mirrors it.
+  const way = (b: Element) => { const i = b.querySelector<HTMLElement>('[data-icon]')!; const flipped = getComputedStyle(i.querySelector('svg')!).scale.startsWith('-1'); return (i.dataset.icon === 'chevron_left') !== flipped ? 'left' : 'right'; };
+  test('Previous points right and Next points left, flipped once', async () => {
+    const { rerender } = await render(<div dir="ltr"><Lightbox items={PHOTOS} defaultOpen /></div>);
+    expect([way(prev().element()), way(next().element())]).toEqual(['left', 'right']);
+    await rerender(<div dir="rtl"><Lightbox items={PHOTOS} defaultOpen /></div>);
+    await expect.poll(() => [way(prev().element()), way(next().element())]).toEqual(['right', 'left']);
+  });
+});

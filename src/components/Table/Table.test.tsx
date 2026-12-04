@@ -1115,3 +1115,26 @@ describe('TableRow href: a ticked checkbox (GR408)', () => {
     expect(location.hash).toBe(before);
   });
 });
+
+describe('Table: Fit to content (Audit 5 CMP-05)', () => {
+  const fit = async (id: string) => {
+    await userEvent.click(document.querySelector<HTMLElement>(`#${id} .srp-table__resize`)!);
+    await userEvent.click(page.getByRole('button', { name: 'Fit to content' }));
+  };
+  test('a wide column of short text shrinks to it, rather than keeping the handle\'s reach', async () => {
+    await render(<div style={{ width: 600 }}><Table caption="Users" layout="fixed">
+      <TableHead><TableRow><TableHeaderCell id="fw" resizable width={300} minWidth={40} maxWidth={500}>Ab</TableHeaderCell><TableHeaderCell>Role</TableHeaderCell></TableRow></TableHead>
+      <TableBody><TableRow><TableCell>Cd</TableCell><TableCell>Admin</TableCell></TableRow></TableBody>
+    </Table></div>);
+    await fit('fw');
+    await expect.poll(() => el('fw').getBoundingClientRect().width).toBeLessThan(150);
+  });
+  test('a row with a cell across two columns still has its cells counted by column', async () => {
+    await render(<div style={{ width: 900 }}><Table caption="Plan" layout="fixed">
+      <TableHead><TableRow><TableHeaderCell>A</TableHeaderCell><TableHeaderCell>B</TableHeaderCell><TableHeaderCell id="fc" resizable width={80} minWidth={40} maxWidth={600}>C</TableHeaderCell></TableRow></TableHead>
+      <TableBody><TableRow><TableCell colSpan={2}>x</TableCell><TableCell><span id="long">Maximiliana Wolfeschlegelsteinhausen</span></TableCell></TableRow></TableBody>
+    </Table></div>);
+    await fit('fc');
+    await expect.poll(() => el('long').getBoundingClientRect().height).toBeLessThan(30);
+  });
+});

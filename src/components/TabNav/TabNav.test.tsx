@@ -131,3 +131,22 @@ describe('TabNav', () => {
     expect([/<nav[^>]*aria-label="Project"/.test(html), /<a[^>]*aria-current="page"[^>]*>.*Activity/.test(html), (html.match(/aria-current/g) || []).length]).toEqual([true, true, 1]);
   });
 });
+
+describe('TabNav with router links (bug hunt C32)', () => {
+  test('when the current page changes to a link off screen, it is scrolled into view, as with href', async () => {
+    const Router = React.forwardRef<HTMLAnchorElement, React.AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }>(function Router({ to, ...p }, r) { return <a {...p} ref={r} href={to} />; });
+    const names = ['Code', 'Issues', 'Merge requests', 'Pipelines', 'Wiki', 'Settings'];
+    function App() {
+      const [at, set] = React.useState('Code');
+      return <div style={{ width: '300px' }}>
+        <TabNav id="rt" aria-label="Repo">{names.map((n) => <TabNavLink key={n} as={Router} to={'#' + n} current={at === n}>{n}</TabNavLink>)}</TabNav>
+        <button id="rt-go" onClick={() => set('Settings')}>go</button>
+      </div>;
+    }
+    await render(<App />);
+    const list = el('rt').querySelector<HTMLElement>('ul')!;
+    expect(list.scrollLeft).toBe(0);
+    await userEvent.click(el('rt-go'));
+    await expect.poll(() => list.scrollLeft > 0).toBe(true);
+  });
+});
