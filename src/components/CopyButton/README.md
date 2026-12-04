@@ -31,11 +31,11 @@ Drawn from the `VariantsAndSizes` story.
 2. **Copy icon** (`.srp-copy-btn__icon--copy`): shown until a copy.
 3. **Copied icon** (`.srp-copy-btn__icon--done`): shown for a moment after a copy.
 4. **Failed icon** (`.srp-copy-btn__icon--failed`): shown instead when the browser refused.
-5. **Labels** (`.srp-copy-btn__labels`): "Copy" and "Copied" in the same place, so the button keeps the width of the longer one. "Couldn’t copy" joins them only while it shows.
+5. **Labels** (`.srp-copy-btn__labels`): "Copy" and "Copied" in the same place, cross-fading. The button hugs the one it shows, so "Copied" doesn't sit in a button sized for a long "Copy the API key". "Couldn’t copy" joins them only while it shows.
 
 ## Usage
 
-- Pick the look by where it sits: `outline` (the default) beside text, `secondary` beside a field, `ghost` in a toolbar or a code block. It takes no `primary`, `link` or `destructive`: copying is never the page's main action, never takes people anywhere, and can't be undone wrongly.
+- Pick the look by where it sits: `outline` (the default) beside text or a field, `ghost` in a toolbar or a code block. Those are its only two: copying is never the page's main action, never takes people anywhere, and can't go wrong in a way that needs danger colors.
 - Show the text next to the button too, so people can see what they copy and select it themselves if copying fails.
 - Name what's copied when there are several on a page: "Copy link", "Copy the API key". With `iconOnly`, `children` is the button's name.
 - `value` can be a function, called when the button is pressed, for text that's costly to build or changes. It can return a promise, such as a fetch: the copy is handed to the clipboard within the press and filled in when the text arrives, so Safari, which refuses a copy once the press is over, still takes it. While it's fetched the button takes no second press, and shows loading if it takes a while.
@@ -77,7 +77,7 @@ Drawn from the `VariantsAndSizes` story.
 | `timeout` | `number` | `2000` | How long "Copied" stays, in ms. |
 | `onCopy` | `(text) => void` | | Once the text is on the clipboard. |
 | `onCopyError` | `(error) => void` | | When copying fails (it also shows and says so). |
-| `variant` | `'outline' \| 'secondary' \| 'ghost'` | `'outline'` | `outline` beside text, `secondary` beside a field, `ghost` in a toolbar or a code block. Copying is never the page's main action or a link, so there's no `primary`, `link` or `destructive`. |
+| `variant` | `'outline' \| 'ghost'` | `'outline'` | `outline` beside text or a field, `ghost` in a toolbar or a code block. |
 | `size` | as Button | `'sm'` | Match the controls beside it. |
 
 Every other [Button](../Button/README.md) prop and `ref` go to the `<button>`, which has `data-component="button"`, the `srp-copy-btn` class, `data-copied` while it shows "Copied", and `data-failed` while it shows "Couldn’t copy".

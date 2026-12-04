@@ -13,12 +13,12 @@ import { en as words } from './labels';
 import { feedbackHold } from '../../internal/timing';
 import { useCut } from '../../internal/useCut';
 
-/* Copying is never a page's main action and never a navigation, so CopyButton takes the three quiet Button looks:
-   outline (beside text), secondary (a stronger one beside a field) and ghost (in a toolbar or a code block). */
-const COPY_VARIANTS = ['outline', 'secondary', 'ghost'] as const;
+/* Copying is never a page's main action and never a navigation, so CopyButton takes two quiet Button looks:
+   outline (beside text or a field) and ghost (in a toolbar or a code block). */
+const COPY_VARIANTS = ['outline', 'ghost'] as const;
 
 export interface CopyButtonProps extends Omit<ButtonAsButtonProps, 'value' | 'onCopy' | 'icon' | 'startIcon' | 'endIcon' | 'loading' | 'loadingLabel' | 'loadingText' | 'variant' | 'destructive'> {
-  /** 'outline' (default) beside text, 'secondary' beside a field, 'ghost' in a toolbar or a code block. */
+  /** 'outline' (default) beside text or a field, 'ghost' in a toolbar or a code block. */
   variant?: (typeof COPY_VARIANTS)[number] | undefined;
   /** What to copy: the text, or a function that returns it (or a promise of it) when the button is pressed. */
   value: string | (() => string | Promise<string>);

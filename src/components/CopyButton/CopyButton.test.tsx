@@ -53,16 +53,16 @@ describe('CopyButton', () => {
     expect([at, clip]).toEqual(['ck', ['k1', 'k1']]);
   });
 
-  test('the width stays the same while it shows "Copied" (both labels share one cell, the hidden one isn\'t read out)', async () => {
-    await render(<CopyButton id="w" value="x">OK</CopyButton>);
+  test('it hugs the label it shows: "Copied" in a button as wide as "Copied", not as the longer "Copy the API key" (the hidden label isn\'t read out)', async () => {
+    await render(<><CopyButton id="w" value="x">Copy the API key</CopyButton><CopyButton id="c" value="x">Copied</CopyButton></>);
     await document.fonts.ready; // a font that finishes loading between the two reads changes the width
     // The layout width, not getBoundingClientRect: a press can scale the button (--button-press-scale, eased back), and CI
     // once read it mid-way (81.67 against 84).
-    const before = css(el('w')).width;
+    const before = parseFloat(css(el('w')).width), copied = css(el('c')).width;
     await userEvent.click(el('w'));
     await expect.poll(() => el('w').hasAttribute('data-copied')).toBe(true);
-    expect(css(el('w')).width).toBe(before);
-    expect(labels(el('w')).filter((s) => s.hasAttribute('aria-hidden')).map((s) => s.textContent)).toEqual(['OK']);
+    expect([parseFloat(css(el('w')).width) < before, css(el('w')).width]).toEqual([true, copied]);
+    expect(labels(el('w')).filter((s) => s.hasAttribute('aria-hidden')).map((s) => s.textContent)).toEqual(['Copy the API key']);
   });
 
   test('a long label that doesn\'t fit ends with an ellipsis and shows in full on hover; "Copied" sits beside the check, at the start', async () => {
@@ -236,24 +236,26 @@ describe('CopyButton', () => {
     await expect.poll(() => shown('id')).toBe('Disalin');
   });
 
-  test('three looks: outline (the default), secondary and ghost; primary, link and destructive aren\'t among them, and one passed anyway is drawn outline', async () => {
+  test('two looks: outline (the default) and ghost; primary, secondary, link and destructive aren\'t among them, and one passed anyway is drawn outline', async () => {
     // @ts-expect-error primary isn't a CopyButton variant
     const primary = <CopyButton id="v-p" variant="primary" value="x" />;
+    // @ts-expect-error secondary isn't a CopyButton variant
+    const secondary = <CopyButton id="v-s" variant="secondary" value="x" />;
     // @ts-expect-error link isn't a CopyButton variant
     const link = <CopyButton id="v-l" variant="link" value="x" />;
-    await render(<><CopyButton id="v-d" value="x" />{primary}{link}<CopyButton id="v-g" variant="ghost" value="x" /></>);
-    expect(['v-d', 'v-p', 'v-l', 'v-g'].map((id) => el(id).dataset.variant)).toEqual(['outline', 'outline', 'outline', 'ghost']);
+    await render(<><CopyButton id="v-d" value="x" />{primary}{secondary}{link}<CopyButton id="v-g" variant="ghost" value="x" /></>);
+    expect(['v-d', 'v-p', 'v-s', 'v-l', 'v-g'].map((id) => el(id).dataset.variant)).toEqual(['outline', 'outline', 'outline', 'outline', 'ghost']);
   });
 
-  test('contrast: the check and the error icon keep 3:1 on outline, ghost and secondary buttons in every theme', async () => {
-    await render(<>{(['outline', 'ghost', 'secondary'] as const).map((v) => <CopyButton key={v} id={'v-' + v} variant={v} value="x" />)}</>);
-    for (const v of ['outline', 'ghost', 'secondary']) { await userEvent.click(el('v-' + v)); }
-    await expect.poll(() => document.querySelectorAll('[data-copied]').length).toBe(3);
+  test('contrast: the check and the error icon keep 3:1 on outline and ghost buttons in every theme', async () => {
+    await render(<>{(['outline', 'ghost'] as const).map((v) => <CopyButton key={v} id={'v-' + v} variant={v} value="x" />)}</>);
+    for (const v of ['outline', 'ghost']) { await userEvent.click(el('v-' + v)); }
+    await expect.poll(() => document.querySelectorAll('[data-copied]').length).toBe(2);
     const still = document.createElement('style'); still.textContent = '*, *::before, *::after { transition: none !important; }'; document.head.appendChild(still);
     const low: string[] = []; let n = 0;
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      for (const v of ['outline', 'ghost', 'secondary']) {
+      for (const v of ['outline', 'ghost']) {
         const b = el('v-' + v), bg = css(b).backgroundColor === 'rgba(0, 0, 0, 0)' ? 'var(--bg-raised)' : css(b).backgroundColor;
         for (const icon of ['check', 'error']) {
           const r = contrast(css(b.querySelector(`[data-icon="${icon}"]`)).color, bg); n++;
@@ -262,7 +264,7 @@ describe('CopyButton', () => {
       }
     }
     document.documentElement.setAttribute('data-theme', 'blue-light'); still.remove();
-    expect([low, n]).toEqual([[], 36]);
+    expect([low, n]).toEqual([[], 24]);
   });
 });
 
