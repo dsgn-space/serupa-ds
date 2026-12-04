@@ -1115,7 +1115,7 @@
     "chart-gap": {
       "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. The gap drawn between neighboring bars, slices and areas, so each one has 3:1+ against what touches it (WCAG 1.4.11). The page color: set it to the card's on a raised surface.",
+      "$description": "Alias. The gap drawn between neighboring bars, slices and areas, so each one has 3:1+ against what touches it (WCAG 1.4.11). The page color (bg): set it to the card's (bg-raised) on a card.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--chart-gap"

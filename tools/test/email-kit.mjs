@@ -59,7 +59,7 @@ const colors = emailColors(DT);
 let compared = 0;
 for (const th of themes) {
   for (const [name, hex] of Object.entries(colors[th] ?? {})) {
-    const v = mix(at(name, th), at('bg', th));
+    const v = mix(at(name, th), at('bg-raised', th));
     compared++;
     if (v !== hex) off.push(`${th} ${name}: ${hex}, tokens.json ${v}`);
   }

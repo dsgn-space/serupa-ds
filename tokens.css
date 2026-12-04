@@ -529,7 +529,7 @@
   --chart-grid: var(--zinc-700);
   --chart-axis: var(--zinc-400);
   --chart-label: var(--zinc-400);
-  --chart-gap: var(--zinc-900);
+  --chart-gap: var(--zinc-950);
 }
 [data-theme="blue-dark"] {
   --bg-brand: #2b6af2;
@@ -659,7 +659,7 @@
   --chart-grid: light-dark(var(--zinc-200), var(--zinc-700));
   --chart-axis: light-dark(var(--zinc-500), var(--zinc-400));
   --chart-label: light-dark(var(--zinc-600), var(--zinc-400));
-  --chart-gap: light-dark(var(--white), var(--zinc-900));
+  --chart-gap: light-dark(var(--white), var(--zinc-950));
   --srp-more-bg-brand: light-dark(var(--blue-800), var(--blue-300));
   --srp-more-bg-brand-hover: light-dark(var(--blue-900), var(--blue-200));
   --srp-more-bg-brand-pressed: light-dark(var(--blue-950), var(--blue-100));
