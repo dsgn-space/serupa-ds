@@ -121,18 +121,25 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
 
   React.useEffect(() => { if (expired) signedOut.current?.focus(); }, [expired]);
 
-  const restart = React.useCallback(() => { setDeadline(Date.now() + duration * 1000); setLeft(duration); setByChoice(false); }, [duration]);
+  const [extendFailed, setExtendFailed] = React.useState(false);
+  // Counts sign-outs: an onExtend that answers after the person signed out doesn't sign them back in.
+  const session = React.useRef(0);
+  const restart = React.useCallback(() => { setDeadline(Date.now() + duration * 1000); setLeft(duration); setByChoice(false); setExtendFailed(false); }, [duration]);
 
   // Typing or clicking is activity: it refreshes the session, at most once every activityEvery seconds. Not while
   // the warning is open, where staying takes the warning's own answer.
   // The session last started at deadline - duration, and one refresh is asked for at a time.
-  const asking = React.useRef(false);
+  // A refresh that failed counts too, so a failing onExtend isn't asked again on every key.
+  const asking = React.useRef(false), askedAt = React.useRef(0);
   React.useEffect(() => {
     if (expired || warning) return;
     const active = () => {
-      if (asking.current || Date.now() - (deadline - duration * 1000) < activityEvery * 1000) return;
+      if (asking.current || Date.now() - Math.max(deadline - duration * 1000, askedAt.current) < activityEvery * 1000) return;
       asking.current = true;
-      Promise.resolve(onExtend?.()).then(() => { if (Date.now() < deadline) restart(); }, () => { /* the session runs out as warned */ }).finally(() => { asking.current = false; });
+      askedAt.current = Date.now();
+      const now = session.current;
+      // Through then(), so an onExtend that throws at once is a failed refresh too, not a stuck one.
+      Promise.resolve().then(() => onExtend?.()).then(() => { if (Date.now() < deadline && now === session.current) restart(); }, () => { /* the session runs out as warned */ }).finally(() => { asking.current = false; });
     };
     document.addEventListener('keydown', active, true);
     document.addEventListener('pointerdown', active, true);
@@ -140,6 +147,7 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
   }, [expired, warning, deadline, duration, activityEvery, onExtend, restart]);
 
   const signOut = () => {
+    session.current++;
     forget(saveKey);
     setDraft({ subject: '', message: '' });
     setByChoice(true);
@@ -149,7 +157,6 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
   // "Stay signed in" shows it's working while onExtend runs, and takes no second press. When it fails, the warning stays
   // open and says so, with the time still counting, so the person can try again or save their work.
   const [extending, setExtending] = React.useState(false);
-  const [extendFailed, setExtendFailed] = React.useState(false);
   const extendingNow = React.useRef(false);
   const extend = async () => {
     if (extendingNow.current) return;
@@ -157,8 +164,8 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
     setExtending(true);
     setExtendFailed(false);
     // An answer that comes after the session ran out is too late: onExpire was called, and it stays signed out.
-    const asked = deadline;
-    try { await onExtend?.(); if (Date.now() < asked) { restart(); announce('You’re still signed in.'); } } catch {
+    const asked = deadline, now = session.current;
+    try { await onExtend?.(); if (Date.now() < asked && now === session.current) { restart(); announce('You’re still signed in.'); } } catch {
       setExtendFailed(true);
       announce('Couldn’t keep you signed in. Check your connection and try again.');
     } finally { extendingNow.current = false; setExtending(false); }

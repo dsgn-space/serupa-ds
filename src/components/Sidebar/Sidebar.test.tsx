@@ -603,3 +603,11 @@ describe('Sidebar', () => {
     expect([cut('long'), el('long').getAttribute('title')]).toEqual([false, null]);
   });
 });
+
+describe('Sidebar group whose onClick prevents the default (Audit 5)', () => {
+  test('stays as it was, as a link item does', async () => {
+    await render(<Sidebar aria-label="Main"><S><I id="pg" label="Projects" icon="folder" onClick={(e) => e.preventDefault()}><I label="Web" href="#web" /></I></S></Sidebar>);
+    await userEvent.click(el('pg'));
+    expect(el('pg').getAttribute('aria-expanded')).toBe('false');
+  });
+});

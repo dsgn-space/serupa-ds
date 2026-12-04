@@ -4,7 +4,7 @@ import * as React from 'react';
 import { cn, domId, omit, useMergedRef, useIsoLayoutEffect } from '../../internal/cn';
 import { named } from '../../internal/component';
 import type { OpenChangeDetails, OpenChangeReason } from '../../internal/openChange';
-import { showLayer, type Placement } from '../../internal/position';
+import { hideLayer, showLayer, type Placement } from '../../internal/position';
 import { deepActive, rootOf } from '../../internal/root';
 import { useLocale, useSettings } from '../../internal/provider';
 import { useAnchoredLayer } from '../../internal/useAnchoredLayer';
@@ -119,10 +119,12 @@ function TourRender({ ref, ...props }: TourProps & React.RefAttributes<HTMLDivEl
   }, [open, step]);
   const exit = useExit(open, panel);
   useAnchoredLayer(open && !!target, panel, anchor, { placement: step && step.placement, offsetVar: '--srp-tour-offset', watch: target });
-  // A step with nothing to point at: the panel in the middle of the screen (the class), shown here.
+  // A step with nothing to point at: the panel in the middle of the screen (the class), shown here, and taken out
+  // of the top layer here when the tour ends on it.
   useIsoLayoutEffect(() => {
     const p = panel.current;
-    if (!open || target || !p) return;
+    if (target || !p) return;
+    if (!open) { hideLayer(p); return; }
     p.style.top = p.style.left = '';
     showLayer(p);
   }, [open, target]);

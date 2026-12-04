@@ -111,6 +111,9 @@ function show(options: ToastOptions | string): string {
   const id = o.id || 'srp-toast-' + ++page.next;
   const item: Item = Object.assign({}, o, { id: id, tone: tone, count: 1 });
   const at = page.items.findIndex((x) => x.id === id);
+  // A toast that replaces an undo toast takes its Undo away: that action is done for good now, as undo() does.
+  const before = at >= 0 ? page.onClose.get(id) : undefined;
+  if (before) { page.onClose.delete(id); before(); }
   page.items = at >= 0 ? page.items.map((x, i) => (i === at ? item : x)) : page.items.concat(item);
   emit();
   tell(item);
@@ -379,9 +382,12 @@ function ToasterRender({ ref, ...props }: ToasterProps & React.RefAttributes<HTM
   const [gone, setGone] = React.useState<Array<{ item: Item; at: number; after: string | null; queued: boolean }>>([]);
   const [last, setLast] = React.useState<Item[]>([]);
   const key = ordered.map((t) => t.id).join(' ');
-  if (key !== last.map((t) => t.id).join(' ')) {
-    const ids = new Set(ordered.map((t) => t.id)), held = new Set(list.map((t) => t.id));
-    setGone(gone.filter((g) => !ids.has(g.item.id)).concat(last.flatMap((t, at) => (ids.has(t.id) ? [] : [{ item: t, at, after: last[at - 1]?.id ?? null, queued: held.has(t.id) }]))));
+  // Kept as they were last shown, so one that closes fades out with what it said last, not what it first said.
+  if (ordered.length !== last.length || ordered.some((t, i) => t !== last[i])) {
+    if (key !== last.map((t) => t.id).join(' ')) {
+      const ids = new Set(ordered.map((t) => t.id)), held = new Set(list.map((t) => t.id));
+      setGone(gone.filter((g) => !ids.has(g.item.id)).concat(last.flatMap((t, at) => (ids.has(t.id) ? [] : [{ item: t, at, after: last[at - 1]?.id ?? null, queued: held.has(t.id) }]))));
+    }
     setLast(ordered);
   }
   const rows: Array<{ item: Item; leaving: false | 'closed' | 'queued' }> = ordered.map((t) => ({ item: t, leaving: false }));
@@ -491,7 +497,9 @@ function ToastView(props: { item: Item; leaving: false | 'closed' | 'queued'; in
   const { leaving, onGone } = props;
   useIsoLayoutEffect(() => {
     const e = self.current;
-    if (!leaving || !e) return;
+    if (!e) return;
+    // Shown again while it was leaving: back in the flow.
+    if (!leaving) { if (e.hasAttribute('data-gone')) { e.removeAttribute('data-gone'); e.style.top = ''; } return; }
     // It leaves the flow where it is (data-gone, at its own top), so the toasts and the waiting line close up at once,
     // in the same glide as everything else, rather than in a second one once its fade ends.
     if (!e.hasAttribute('data-gone')) { e.style.top = e.offsetTop + 'px'; e.setAttribute('data-gone', ''); }
@@ -514,8 +522,9 @@ function ToastView(props: { item: Item; leaving: false | 'closed' | 'queued'; in
   const { clocks } = props;
   const [kept] = React.useState(() => clocks.get(t.id));
   const left = React.useRef(kept && kept.item === t ? Math.max(0, timeLeft(kept)) : duration);
-  const shown = React.useRef(t);
-  React.useEffect(() => { if (shown.current !== t) { shown.current = t; left.current = duration; } }, [t, duration]);   // a replaced toast starts its time again
+  const shown = React.useRef(t), timed = React.useRef(duration);
+  // A replaced toast starts its time again, and so does one whose Toaster's time changes (autoDismiss turned on).
+  React.useEffect(() => { if (shown.current !== t || timed.current !== duration) { shown.current = t; timed.current = duration; left.current = duration; } }, [t, duration]);
   React.useEffect(() => {
     if (leaving) return;
     clocks.set(t.id, { item: t, left: left.current, since: null });

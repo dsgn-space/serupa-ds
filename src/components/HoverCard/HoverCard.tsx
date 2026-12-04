@@ -62,12 +62,13 @@ function HoverCardRender({ ref, ...props }: HoverCardProps & React.RefAttributes
   const timer = React.useRef<number | undefined>(undefined);
   const ask = useLatest(props.onOpenChange);
   const openRef = useLatest(open);
+  const off = useLatest(!!props.disabled);   // a disabled card doesn't open, or ask to
   const set = React.useCallback((v: boolean, reason: OpenChangeReason) => {
     window.clearTimeout(timer.current);
-    if (v === openRef.current) return;
+    if (v === openRef.current || (v && off.current)) return;
     if (!controlled) setInner(v);
     if (ask.current) ask.current(v, { reason });
-  }, [controlled, setInner, ask, openRef]);
+  }, [controlled, setInner, ask, openRef, off]);
   // Escape during the open delay cancels the open, and the card stays shut until the pointer or focus leaves the
   // trigger and comes back (GR88): it was dismissed before it showed. Nothing is on screen yet, so that Escape
   // goes on to whatever else handles it.
@@ -76,7 +77,7 @@ function HoverCardRender({ ref, ...props }: HoverCardProps & React.RefAttributes
   const unarm = () => { if (armed.current) document.removeEventListener('keydown', armed.current, true); armed.current = null; };
   const later = (v: boolean, ms: number, reason: OpenChangeReason) => {
     window.clearTimeout(timer.current); unarm();
-    if (v && muted.current) return;
+    if (v && (muted.current || off.current)) return;
     timer.current = window.setTimeout(() => { unarm(); set(v, reason); }, ms);
     if (!v || openRef.current) return;
     const esc = (e: KeyboardEvent) => { if (e.key !== 'Escape' || isComposing(e)) return; window.clearTimeout(timer.current); unarm(); muted.current = true; };

@@ -235,7 +235,12 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
       if (!o || o.disabled) return;
       const p = path.slice(0, c + 1);
       if (!hasMore(o, p) || props.selectParents) choose(p);
-      else { load(p); setCol(c + 1); focusCol.current = c + 1; }
+      else {
+        // Into its column, on its first item, as the arrow into it does.
+        load(p); setCol(c + 1); focusCol.current = c + 1;
+        const kids = childrenOf(o, p);
+        if (Array.isArray(kids)) { const first = kids.find((x) => !x.disabled); if (first) setPath(p.concat(first.value)); }
+      }
     } else if (k === 'Escape') { e.stopPropagation(); close(true, 'escape'); }
     else if (k === 'Tab') return;
     else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {

@@ -258,7 +258,7 @@ function SidebarItemBaseRender({ ref, ...props }: ItemProps & React.RefAttribute
   if (group) {
     return (
       <li className="srp-sidebar__li" data-state={open ? 'open' : 'closed'}>
-        <button type="button" {...btnProps} ref={ref as React.Ref<HTMLButtonElement>} className={cls} data-current={here} aria-expanded={open} aria-controls={listId} onClick={(e) => { if (props.onClick) props.onClick(e); toggle(); }}>{inner(true)}</button>
+        <button type="button" {...btnProps} ref={ref as React.Ref<HTMLButtonElement>} className={cls} data-current={here} aria-expanded={open} aria-controls={listId} onClick={(e) => { if (props.onClick) props.onClick(e); if (!e.defaultPrevented) toggle(); }}>{inner(true)}</button>
         <SidebarContext.Provider value={{ collapsed: ctx.collapsed, depth: ctx.depth + 1 }}>
           <ul ref={nested} id={listId} className="srp-sidebar__list srp-sidebar__list--nested" hidden={shut} inert={(!open && exit.leaving) || undefined} data-instant={exit.instant || undefined}>{kids}</ul>
         </SidebarContext.Provider>
