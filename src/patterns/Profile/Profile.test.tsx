@@ -154,3 +154,20 @@ describe('Patterns/Profile', () => {
     await expect.element(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('Budi Santoso');
   });
 });
+
+describe('Patterns/Profile while it saves (Audit 5)', () => {
+  test('a second press saves once, and what is typed meanwhile stays in the form', async () => {
+    let done: () => void = () => {};
+    const onSave = vi.fn((_p: ProfileInfo) => new Promise<void>((r) => { done = r; }));
+    const screen = await render(<Profile profile={me} onSave={onSave} />);
+    const where = screen.getByRole('textbox', { name: /^Location/ });
+    await where.fill('Jakarta');
+    const form = (screen.getByRole('button', { name: 'Save profile' }).element() as HTMLButtonElement).form!;
+    form.requestSubmit(); form.requestSubmit();
+    await expect.poll(() => onSave.mock.calls.length).toBe(1);
+    await where.fill('Bandung');
+    done();
+    await new Promise((r) => setTimeout(r, 100));
+    expect([onSave.mock.calls.length, (where.element() as HTMLInputElement).value]).toEqual([1, 'Bandung']);
+  });
+});

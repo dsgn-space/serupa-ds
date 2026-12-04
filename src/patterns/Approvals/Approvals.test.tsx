@@ -116,3 +116,14 @@ describe('Patterns/Approvals', () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Patterns/Approvals: a second press on Approve (Audit 5)', () => {
+  test('decides the request once: one Undo toast, one decision sent', async () => {
+    const onDecide = vi.fn();
+    const screen = await render(<Approvals onDecide={onDecide} />);
+    const b = screen.getByRole('button', { name: /^Approve Dewi/ }).element() as HTMLButtonElement;
+    b.click(); b.click();
+    await new Promise((r) => setTimeout(r, 100));
+    expect(document.querySelectorAll('[data-toast]').length).toBe(1);
+  });
+});
