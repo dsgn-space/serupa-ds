@@ -351,6 +351,12 @@ describe('Chart', () => {
   test('ticks are round numbers that cover the values', () => {
     expect(niceTicks(0, 330, 4)).toEqual([0, 100, 200, 300, 400]);
     expect(niceTicks(-8, 18, 4)).toEqual([-10, 0, 10, 20]);
+    // Bug hunt C02: no number, the widest range, and a range of tiny numbers each end in finite ticks.
+    for (const [lo, hi, n] of [[NaN, 10, 5], [0, 10, NaN], [-1e308, 1e308, 5], [1e-25, 2e-25, 4]] as const) {
+      const t = niceTicks(lo, hi, n);
+      expect(t.length > 1 && t.every(Number.isFinite), `${lo}..${hi}: ${t.join()}`).toBe(true);
+    }
+    expect(niceTicks(1e-25, 2e-25, 4)[0]).toBeGreaterThan(0);
     expect(niceTicks(0, 0, 4)).toEqual([0, 0.25, 0.5, 0.75, 1]);
     expect(niceTicks(0.1, 0.9, 4)).toEqual([0, 0.2, 0.4, 0.6, 0.8, 1]);
   });

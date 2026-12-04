@@ -597,7 +597,7 @@ function ComboboxRender({ ref, ...given }: ComboboxProps & React.RefAttributes<H
     let o = shown[n];
     if (!o) return null;
     if (o.add != null) o = { ...o, label: sds.labels.createOption(o.add) };
-    return <Row key={o.add != null ? '\u0000add' : o.value} o={o} id={base + '-opt-' + o.i} index={n} slot={lay.slot[n] ?? n} top={top} active={o.i === active} selected={o.add == null && (multi ? chosen.has(o.value) : o.value === value)} size={shown.length} query={o.add != null ? '' : mark} onMove={onMove} onPick={onPick} />;
+    return <Row key={o.add != null ? '\u0000add' : o.value} o={o} id={base + '-opt-' + o.i} index={n} slot={lay.slot[n] ?? n} top={top} active={o.i === active} selected={o.add == null && (multi ? chosen.has(o.value) : free ? o.label === value : o.value === value)} size={shown.length} query={o.add != null ? '' : mark} onMove={onMove} onPick={onPick} />;
   };
   // The drawn rows, those of a group inside a role="group" named after it (the heading is drawn for the eye only,
   // and may be scrolled out of the drawn window while its options aren't).

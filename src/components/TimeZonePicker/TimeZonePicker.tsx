@@ -111,7 +111,8 @@ function TimeZonePickerRender({ ref, ...props }: TimeZonePickerProps & React.Ref
   // The reader's own zone, known only in the browser: read after hydrating, so the server's list matches.
   const mine = React.useSyncExternalStore(never, ownZone, noZone);
   const atTime = at == null ? null : Number(new Date(at));   // a number the React Compiler knows can't change, for the memo
-  const zonesKey = zones ? [...new Set(zones.map(currentTimeZone))].join(',') : '';
+  // null with no zones prop; '' for zones={[]}, which offers none.
+  const zonesKey = zones ? [...new Set(zones.map(currentTimeZone))].join(',') : null;
   // Every zone the browser knows is about 420 names, each formatted twice: a page with a few pickers spent most of
   // its first render on lists nobody had opened. Until the field is focused, pointed at or opened, the list is only
   // the zones it shows (the value) and the reader's own; the whole list is made then, before it can open.
@@ -119,11 +120,11 @@ function TimeZonePickerRender({ ref, ...props }: TimeZonePickerProps & React.Ref
   const [woken, setWoken] = React.useState(!!props.defaultOpen);
   const full = woken || !!props.open;
   const wake = () => { if (!woken) setWoken(true); };
-  const zoneList = zonesKey || (full ? '' : [chosen, mine].filter((z): z is string => !!z).join(','));
+  const zoneList = zonesKey ?? (full ? '' : [chosen, mine].filter((z): z is string => !!z).join(','));
   const infos = React.useMemo(() => {
     const moment = atTime == null ? new Date() : new Date(atTime);
     const collator = new Intl.Collator(locale);
-    const list = zoneList ? zoneList.split(',') : full || zonesKey ? allTimeZones() : [];
+    const list = zoneList ? zoneList.split(',') : full && zonesKey == null ? allTimeZones() : [];
     return list.map((z) => timeZoneInfo(z, locale, moment)).filter((x): x is TimeZoneInfo => !!x)
       .sort((a, b) => a.offset - b.offset || collator.compare(a.city, b.city));
   }, [locale, atTime, zoneList, full, zonesKey]);

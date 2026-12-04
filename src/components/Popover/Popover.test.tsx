@@ -434,6 +434,24 @@ describe('Popover inside a shadow root (GR60)', () => {
     } finally { host.remove(); }
   });
 
+  test('a click or focus inside the open popover keeps it open, in a shadow root as in the page', async () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const inner = document.createElement('div');
+    host.attachShadow({ mode: 'open' }).append(inner);
+    try {
+      await render(<Popover title="Filters" trigger={<Button>Filters</Button>}><input aria-label="Search filters" /><Button>Apply</Button></Popover>, { container: inner });
+      const root = host.shadowRoot!;
+      root.querySelector<HTMLElement>('button')!.click();
+      await expect.poll(() => root.querySelector('[role="dialog"]:popover-open')).not.toBeNull();
+      const apply = [...root.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent === 'Apply')!;
+      await userEvent.click(apply);
+      apply.focus();
+      await new Promise((r) => setTimeout(r, 100));
+      expect(root.querySelector('[role="dialog"]:popover-open')).not.toBeNull();
+    } finally { host.remove(); }
+  });
+
   describe('sheet (54)', () => {
     function Sheet({ sheet }: { sheet: true | 'mobile' }) {
       return <div style={{ display: 'flex', justifyContent: 'center' }}><Popover title="Filters" sheet={sheet} trigger={<Button id="tsheet" variant="outline">Filters</Button>}>
