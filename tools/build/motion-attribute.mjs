@@ -70,7 +70,8 @@ const notUnder = parse((sels) => {
 // The rules a media block holds, at any depth of nested at-rules (@starting-style, @supports), but not inside a
 // rule's own nested rules: those take their parent's selector, which is already rewritten.
 /** @param {import('postcss').Container} block @param {(r: import('postcss').Rule) => void} fn */
-const rulesIn = (block, fn) => block.each((n) => { if (n.type === 'rule') fn(n); else if (n.type === 'atrule' && n.nodes) rulesIn(n, fn); });
+// A @keyframes block's from, to and 50% are no selectors: it is left as it is.
+const rulesIn = (block, fn) => block.each((n) => { if (n.type === 'rule') fn(n); else if (n.type === 'atrule' && n.nodes && !/keyframes$/i.test(n.name)) rulesIn(n, fn); });
 
 // A media block nested in a rule can hold declarations of its own, which apply to the rule's elements: they go into a
 // nested rule with this selector, so they keep to the attribute like the rules beside them.
@@ -101,8 +102,12 @@ export const motionAttribute = () => ({
         ownDeclarations(m, () => `&:not(:where(${ATTR}, ${ATTR} *))`);
         made.add(m);
       } else if (REDUCE.test(m.params) && !/^\s*not\b/i.test(m.params)) {
-        // Without the condition: its "and" goes too, at the start, the end or between two others.
-        const rest = m.params.replace(REDUCE, '').replace(/\s+and\s+and\s+/g, ' and ').replace(/^\s*and\s+|\s+and\s*$/g, '').trim();
+        // Without the condition: its "and" goes too, at the start, the end or between two others. In a list of
+        // queries ("(prefers-reduced-motion: reduce), print") only those with the condition count, and one that is
+        // nothing else makes the copy unconditional: the others already hold for the original.
+        const rests = m.params.split(/,(?![^()]*\))/).filter((q) => REDUCE.test(q))
+          .map((q) => q.replace(REDUCE, '').replace(/\s+and\s+and\s+/g, ' and ').replace(/^\s*and\s+|\s+and\s*$/g, '').trim());
+        const rest = rests.includes('') ? '' : rests.join(', ');
         const copy = m.clone();
         rulesIn(copy, (r) => { r.selector = under(r.selector); });
         ownDeclarations(copy, (parent) => (ROOTISH.test(parent.trim()) ? `&:where(${ATTR})` : `:where(${ATTR}) &`));

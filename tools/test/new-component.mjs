@@ -76,6 +76,13 @@ if (made.status === 0) {
   }
   t('what it writes passes ESLint, as npm run lint runs it', !problems.length, problems.slice(0, 10).join('; '));
 
+  // And its CSS passes the repository's Stylelint rules (serupa/radius-through-role: the corners read a radius role).
+  const stylelint = (await import('stylelint')).default;
+  const styled = await stylelint.lint({ code: css, codeFilename: path.join(PROJECT, 'src', 'components', 'DateBadge', 'DateBadge.css'), configFile: path.join(PROJECT, 'stylelint.config.mjs') });
+  // Its own component tokens aren't in src/components/ yet, where color-through-component-token reads them from.
+  const warned = styled.results.flatMap((r) => r.warnings.filter((w) => w.rule !== 'serupa/color-through-component-token').map((w) => `${w.line} ${w.rule}: ${w.text}`));
+  t('what it writes passes Stylelint, as npm run lint runs it', !warned.length, warned.slice(0, 5).join('; '));
+
   const again = make('DateBadge');
   t('it won\'t overwrite a component that exists', again.status === 1 && /already exists/.test(again.stderr), again.stderr);
 }

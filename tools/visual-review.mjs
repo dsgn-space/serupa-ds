@@ -67,26 +67,45 @@ const gh = (...args) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 
 // code. A push with the workflow's token starts no workflow.
 function publish(dir, changes, repo, pr) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'visual-review-'));
-  for (const c of changes) {
-    for (const f of filesOf(c)) {
-      const data = fs.readFileSync(path.join(dir, f));
-      if (!data.subarray(0, 8).equals(PNG)) throw new Error(`${f} is not a PNG`);
-      fs.mkdirSync(path.dirname(path.join(tmp, f)), { recursive: true });
-      fs.writeFileSync(path.join(tmp, f), data);
+  try {
+    for (const c of changes) {
+      for (const f of filesOf(c)) {
+        const data = fs.readFileSync(path.join(dir, f));
+        if (!data.subarray(0, 8).equals(PNG)) throw new Error(`${f} is not a PNG`);
+        fs.mkdirSync(path.dirname(path.join(tmp, f)), { recursive: true });
+        fs.writeFileSync(path.join(tmp, f), data);
+      }
     }
+    // The token goes to git in its environment, never on its command line: a failed command's message prints that.
+    const env = { ...process.env, ...pushAuth(process.env.GH_TOKEN) };
+    const git = (...a) => execFileSync('git', ['-C', tmp, '-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', ...a], { encoding: 'utf8', env });
+    git('init', '-q', '-b', 'review');
+    git('add', '-A');
+    git('commit', '-q', '-m', `Visual review of #${pr}`);
+    git('push', '-q', '--force', `https://github.com/${repo}.git`, `HEAD:refs/heads/visual-review/pr-${pr}`);
+    const sha = git('rev-parse', 'HEAD').trim();
+    return (f) => `https://github.com/${repo}/blob/${sha}/${f.split('/').map(encodeURIComponent).join('/')}?raw=true`;
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
-  const git = (...a) => execFileSync('git', ['-C', tmp, '-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', ...a], { encoding: 'utf8' });
-  git('init', '-q', '-b', 'review');
-  git('add', '-A');
-  git('commit', '-q', '-m', `Visual review of #${pr}`);
-  const auth = Buffer.from(`x-access-token:${process.env.GH_TOKEN}`).toString('base64');
-  git('-c', `http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}`, 'push', '-q', '--force', `https://github.com/${repo}.git`, `HEAD:refs/heads/visual-review/pr-${pr}`);
-  const sha = git('rev-parse', 'HEAD').trim();
-  fs.rmSync(tmp, { recursive: true, force: true });
-  return (f) => `https://github.com/${repo}/blob/${sha}/${f.split('/').map(encodeURIComponent).join('/')}?raw=true`;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+/** The environment that gives git the token as an HTTP header (git's GIT_CONFIG_* settings), off the command line. */
+export function pushAuth(token) {
+  const auth = Buffer.from(`x-access-token:${token}`).toString('base64');
+  return { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader', GIT_CONFIG_VALUE_0: `AUTHORIZATION: basic ${auth}` };
+}
+
+/** Why the pictures weren't published, in one line with no secret in it: git's own line if it has one, then the token
+    and its header masked. */
+export function whyNot(message, token) {
+  const lines = String(message).split('\n');
+  let why = lines.find((l) => /fatal|denied|error/i.test(l)) ?? lines[0];
+  if (token) for (const s of [token, Buffer.from(`x-access-token:${token}`).toString('base64')]) why = why.split(s).join('***');
+  return why.replace(/(AUTHORIZATION:\s*\w+\s+)\S+/gi, '$1***');
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const dir = process.argv[2] || '.visual-review';
   const { GITHUB_REPOSITORY: repo, PR: pr, GITHUB_STEP_SUMMARY: summary } = process.env;
   const changes = readChanges(dir);
@@ -94,7 +113,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   // pictures stay in this run's visual-review artifacts, and the label is still read below.
   let url = null;
   if (changes.length && process.env.PUBLISH !== '0') {
-    try { url = publish(dir, changes, repo, pr); } catch (e) { console.log(`::warning title=Visual review::The pictures couldn't be published on visual-review/pr-${pr} (${String(e.message).split('\n').find((l) => /fatal|denied|error/i.test(l)) ?? e.message}); this run's visual-review artifacts hold them.`); }
+    try { url = publish(dir, changes, repo, pr); } catch (e) { console.log(`::warning title=Visual review::The pictures couldn't be published on visual-review/pr-${pr} (${whyNot(e.message, process.env.GH_TOKEN)}); this run's visual-review artifacts hold them.`); }
   }
   const text = sheet(changes, url);
   if (summary) fs.appendFileSync(summary, text);
@@ -107,7 +126,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     : null;
   const commits = JSON.parse(gh('api', '--paginate', '--slurp', `repos/${repo}/pulls/${pr}/commits?per_page=100`)).flat();
   const own = commits.filter((c) => c.parents.length === 1).pop() ?? commits.at(-1);
-  if (approved(labeledAt, own.commit.committer.date)) { console.log(`Reviewed: design-qa added ${labeledAt}, after the last commit.`); process.exit(0); }
+  if (own && approved(labeledAt, own.commit.committer.date)) { console.log(`Reviewed: design-qa added ${labeledAt}, after the last commit.`); process.exit(0); }
   console.log(`::error title=Visual review::${changes.length} pictures differ from main's. Look at them in this job's summary, then add the design-qa label${labeledAt ? ' again (a commit came after it)' : ''}.`);
   process.exit(1);
 }
