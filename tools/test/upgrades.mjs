@@ -9,7 +9,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { PROJECT, read, report, done } from './lib.mjs';
 import { parseChangeset } from '../changesets.mjs';
-import { removeProp, COMPONENT_TOKENS_REMOVED_16, DEPTH_TOKENS_16, EASINGS_16, EASINGS_NEAREST_16, migrate, MOTION_TOKENS_16, packageNameChange, TOKENS_15, TOKENS_20, TOKENS_21, SPLIT_21, TRANSFORMS, transformsAfter } from '../../bin/serupa-migrate.mjs';
+import { removeProp, COMPONENT_TOKENS_REMOVED_16, DEPTH_TOKENS_16, EASINGS_16, EASINGS_NEAREST_16, migrate, MOTION_TOKENS_16, packageNameChange, TOKENS_15, TOKENS_20, TOKENS_21, SPLIT_21, REMOVED_21, TRANSFORMS, transformsAfter } from '../../bin/serupa-migrate.mjs';
 import { majorsIn, nextMajor, upcomingMajor } from '../../docs/upgrades.ts';
 
 const R = [];
@@ -121,10 +121,19 @@ one('15.0.0: a migration note naming `--border-raised` in its own code span keep
   t('the component CSS reads none of the color token names 20.0.0 renamed', !left20.length, left20.join(', '));
   // 21.0.0: bg-, fg- and border-. Every old name tokens.json keeps as a deprecated alias is one serupa-migrate renames,
   // to the token the alias points at; a name whose uses went two ways also says where; and the CSS reads only new names.
+  // The surface and field names went in 21.0.0 itself, with no deprecated alias left: serupa-migrate still renames them.
   const deprecated = tok.color.tokens.filter((x) => /in 21\.0\.0\. Removed in 22\.0\.0/.test(x.$deprecated ?? ''));
   const wrong = deprecated.filter((x) => TOKENS_21[x.name] == null || x.value !== `{${TOKENS_21[x.name]}}`);
-  t(`serupa-migrate renames each of the ${deprecated.length} color tokens renamed in 21.0.0, to the token its alias names`, deprecated.length === Object.keys(TOKENS_21).length && !wrong.length, wrong.map((x) => x.name).join(', '));
+  const gone = Object.keys(TOKENS_21).filter((n) => /^(surface|field)(-|$)/.test(n));
+  const stray = gone.filter((n) => live.has(n));
+  t(`serupa-migrate renames each of the ${deprecated.length} color tokens deprecated in 21.0.0, to the token its alias names, and the ${gone.length} surface and field names it removed`, deprecated.length + gone.length === Object.keys(TOKENS_21).length && !wrong.length && !stray.length, [...wrong.map((x) => x.name), ...stray].join(', '));
   t('each name 21.0.0 split two ways is one it renames', Object.keys(SPLIT_21).every((n) => TOKENS_21[n]));
+  // A deprecated name says which token to use: the one its alias names.
+  const says = deprecated.filter((x) => !(x.$deprecated.includes(`Renamed \`${x.value.slice(1, -1)}\``) && (x.usage ?? '').includes(`old name of \`${x.value.slice(1, -1)}\``)));
+  t('each color token deprecated in 21.0.0 names, in its note and its description, the token its alias names', !says.length, says.map((x) => x.name).join(', '));
+  // A name 20.0.0 gave is a token in 21.0.0 or one serupa-migrate renames, so --from 19 never writes a name that's gone.
+  const lost = Object.values(TOKENS_20).filter((n) => !live.has(n) && !TOKENS_21[n] && !REMOVED_21[n]);
+  t('every color token name 20.0.0 gave is a token in 21.0.0 or one serupa-migrate renames', !lost.length, lost.join(', '));
   const left = Object.keys(TOKENS_21).filter((a) => new RegExp(`(?<![\\w-])--${a}(?![\\w-])`).test(css));
   t('the component CSS reads none of the color token names 21.0.0 renamed', !left.length, left.join(', '));
 }
@@ -132,6 +141,7 @@ one('20.0.0: a color token read, set by a theme of the project\'s own, or refere
 one('20.0.0: the utility classes take the new names, with their variants and opacity; a name in its own code span is left', '<div className="bg-primary hover:bg-primary-hover text-danger-text md:border-border-control/50" /> `bg-primary`', '<div className="bg-surface-brand hover:bg-surface-brand-hover text-text-danger md:border-border-strong/50" /> `bg-primary`', 'a.tsx', 20, '19.0.0');
 one('21.0.0: a color token read, set by a theme of the project\'s own, or referenced, takes its bg-, fg- or border- name; a longer name that ends the same is left', '.a { color: var(--text-muted); background: var(--surface-raised); border-color: var(--field-border); outline-color: var(--my-text); } :root { --surface: #fff; } {"$value": "{color.field}"}', '.a { color: var(--fg-muted); background: var(--bg-overlay); border-color: var(--border-control); outline-color: var(--my-text); } :root { --bg-raised: #fff; } {"$value": "{color.bg-control}"}', 'x.css', 21);
 one('21.0.0: the utility classes take the new names, with their variants and opacity; a name in its own code span is left', '<div className="bg-surface-raised hover:bg-surface-raised-hover text-text-muted md:border-field-border/50" /> `bg-surface`', '<div className="bg-bg-overlay hover:bg-bg-overlay-hover text-fg-muted md:border-border-control/50" /> `bg-surface`', 'a.tsx', 21);
+one('19.0.0 to 21.0.0: the highlighted item\'s bar takes the highlight\'s name', '.a { border-color: var(--highlight-indicator); }', '.a { border-color: var(--bg-overlay-hover); }', 'x.css', 21);
 one('19.0.0 to 21.0.0: a name 20.0.0 renamed takes 21.0.0\'s name on top', '.a { color: var(--primary-text); background: var(--surface-muted); }', '.a { color: var(--fg-brand); background: var(--bg-sunken); }', 'x.css', 21);
 {
   const r = migrate('.a { background: var(--control); }\n.b { color: var(--text-brand); }', 'x.css', transformsAfter('20.0.0'));

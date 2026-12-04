@@ -16,9 +16,10 @@ const SLOTS: Record<string, { take: RegExp; upper: boolean }> = {
 
 export function parseMask(mask: string): Slot[] {
   const out: Slot[] = [];
-  for (let i = 0; i < mask.length; i++) {
-    const c = mask.charAt(i);
-    if (c === '\\' && i + 1 < mask.length) out.push(mask.charAt(++i));
+  const chars = Array.from(mask);   // by character: an emoji is one slot, as unmask counts it
+  for (let i = 0; i < chars.length; i++) {
+    const c = chars[i]!;
+    if (c === '\\' && i + 1 < chars.length) out.push(chars[++i]!);
     else if (c === '?') continue;
     else out.push(SLOTS[c] || c);
   }
@@ -58,6 +59,9 @@ export function unmask(slots: Slot[], text: string): string {
   const start = lead(slots), rest = slots.slice(Array.from(start).length);
   let k = 0, out = '';
   for (const c of Array.from(afterLead(start, t))) {
+    // The plain text it is goes past it; any other mark (a stray space) is no character typed, and moves nothing.
+    if (typeof rest[k] === 'string' && rest[k] === c) { k++; continue; }
+    if (!/[\p{L}\p{Nd}]/u.test(c)) continue;
     // Plain text the character isn't: it was left out (or deleted), so the character goes to the slot after it.
     while (typeof rest[k] === 'string' && rest[k] !== c) k++;
     const slot = rest[k];

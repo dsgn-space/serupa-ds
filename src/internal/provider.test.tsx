@@ -13,7 +13,7 @@ import { TimePicker } from '../components/TimePicker/TimePicker';
 import { DEFAULT_LABELS, idLabels } from './labels';
 import { localeDir } from './locale';
 import * as de from '../labels/de';
-import { SerupaProvider, useSerupa } from './provider';
+import { SerupaProvider, useLocale, useSerupa } from './provider';
 
 const q = (sel: string) => document.querySelector(sel) as HTMLElement;
 const name = (sel: string) => q(sel).getAttribute('aria-label');
@@ -152,5 +152,24 @@ describe('SerupaProvider icons', () => {
     </>);
     expect(q('#in path')?.getAttribute('d')).toBe(Square.d);
     expect(q('#out path')).toBeNull();
+  });
+});
+
+describe('SerupaProvider keeps its children (Audit 5 CMP-02)', () => {
+  test('setting or clearing size keeps the tree under it mounted: a field keeps what was typed and its focus', async () => {
+    function App({ size }: { size?: 'sm' }) { return <SerupaProvider size={size}><input aria-label="Name" /></SerupaProvider>; }
+    const screen = await render(<App />);
+    const input = screen.getByLabelText('Name').element() as HTMLInputElement;
+    input.focus(); input.value = 'Dewi';
+    await screen.rerender(<App size="sm" />);
+    const after = screen.getByLabelText('Name').element() as HTMLInputElement;
+    expect([after === input, after.value, document.activeElement === after]).toEqual([true, 'Dewi', true]);
+    await screen.rerender(<App />);
+    expect(screen.getByLabelText('Name').element()).toBe(input);
+  });
+  test('an inner locale Intl can\'t use leaves the outer one', async () => {
+    function Lang() { return <p>{useLocale() ?? 'none'}</p>; }
+    const screen = await render(<SerupaProvider locale="id-ID"><SerupaProvider locale="not a locale!"><Lang /></SerupaProvider></SerupaProvider>);
+    await expect.element(screen.getByText('id-ID')).toBeInTheDocument();
   });
 });

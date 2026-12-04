@@ -205,7 +205,7 @@ function CalendarRender({ ref, ...props }: CalendarProps & React.RefAttributes<H
   // title, and the visitor's month follows right after, as their today does (GR396).
   const titleId = domId('srp-cal', React.useId()) + '-title';
   const [opening] = React.useState(() => {
-    const given = props.defaultMonth || value;
+    const given = (isValid(props.defaultMonth) ? props.defaultMonth : undefined) || value;   // an Invalid Date is none
     const server = given || controlledMonth ? null : serverMonth(titleId);
     return { drawn: server ? server.getTime() : null, month: cal.start(given || server || home) };
   });

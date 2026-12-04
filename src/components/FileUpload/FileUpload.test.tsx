@@ -114,6 +114,17 @@ describe('FileUpload', () => {
     expect(input(root).hasAttribute('aria-invalid')).toBe(false);
   });
 
+  test('accept="*/*", or a list with no type in it, takes every file (bug hunt C11)', async () => {
+    for (const accept of ['*/*', ' , ']) {
+      const rejected: string[] = [];
+      const screen = await render(<FileUpload id="c11" multiple accept={accept} onReject={(r) => rejected.push(...r.map((x) => x.reason))} />);
+      await userEvent.upload(input(rootOf('c11')), [file('photo.png', 'image/png', 10), file('doc.pdf', 'application/pdf', 10)]);
+      await new Promise((r) => setTimeout(r, 50));
+      expect([accept, rejected]).toEqual([accept, []]);
+      await screen.unmount();
+    }
+  });
+
   test('refusal messages in the provider\'s words: Indonesian under id-ID, the types joined with "atau"', async () => {
     await render(<SerupaProvider locale="id-ID" labels={idLabels}><FileUpload id="fid" multiple accept="image/*,.pdf" maxSize={1000} maxFiles={1} /></SerupaProvider>);
     const root = rootOf('fid');

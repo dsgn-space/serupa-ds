@@ -14,6 +14,7 @@
 //                                         brands/<brand>.css, that a page loads after tokens.css (17.0.0), and
 //                                         brands/all.css holds them all (buildBrandCss below)
 //   :root                                 every other token, the font families, and the type-* shorthands
+//   :root, [data-theme], [data-mode]…     the tokens that name a themed one, so a themed section gets its own values
 //   contrast and density axes             data-contrast="more" (and prefers-contrast: more) and data-density="compact"
 //   shadow axis (73)                      data-shadow="brand": the box shadows in a deep shade of the brand color,
 //                                         and the elevation roles again, so they follow
@@ -50,6 +51,15 @@ const line = (n, v) => `  --${escName(n)}: ${ref(v)};\n`;
 function allTokens(t) {
   const tokens = Object.values(t).filter((g) => g && Array.isArray(g.tokens)).flatMap((g) => g.tokens);
   return [...tokens, ...tokens.filter(perTheme).map((x) => ({ name: `srp-more-${x.name}`, value: x.contrastMore }))];
+}
+// The tokens with one value that name a themed token, directly or through another.
+function followsTheme(all) {
+  const by = new Map(all.map((x) => [x.name, x]));
+  const out = new Set();
+  const names = (x) => [...String(x.value).matchAll(/\{([^}]+)\}/g)].map((m) => by.get(m[1])).filter(Boolean);
+  const follows = (x, seen = new Set()) => !seen.has(x) && (seen.add(x), names(x).some((y) => themed(y) || follows(y, seen)));
+  for (const x of all) if (!themed(x) && follows(x)) out.add(x);
+  return out;
 }
 const varyingOf = (all) => all.filter((x) => themed(x) && new Set(Object.values(x.value)).size > 1);
 // The themed tokens with more than one value, and those of them a brand changes (the rest are set once per mode).
@@ -111,10 +121,19 @@ export function buildTokensCss(t) {
 
   const styles = t.type.groups.flatMap((g) => g.styles.map((s) => ({ ...s, family: s.family || g.family })));
   css += ':root {\n';
-  for (const x of all.filter((x) => !themed(x))) css += line(x.name, x.value);
+  const follows = followsTheme(all);
+  for (const x of all.filter((x) => !themed(x) && !follows.has(x))) css += line(x.name, x.value);
   for (const [k, v] of Object.entries(t.type.families)) css += `  --font-${k}: ${v};\n`;
   for (const s of styles) css += line(`text-${s.name}`, `${s.fontWeight} ${s.fontSize}/${s.lineHeight} ${fam(s.family)}`);
   css += '}\n';
+  // A token that names a themed one (the deprecated surface is var(--bg-raised), elevation-raised var(--shadow-md)) is
+  // set again on every element that sets a theme: a custom property's var() is worked out where it is declared, so one
+  // set on :root alone would hand a dark section the page's light value.
+  if (follows.size) {
+    css += ':root, [data-theme], [data-brand], [data-mode], [data-contrast] {\n';
+    for (const x of follows) css += line(x.name, x.value);
+    css += '}\n';
+  }
   css += contrastAndDensity(all, line);   // after :root, so data-density on the root wins over it
   css += tintedShadows(all, line);
   css += roundness(all, line);
@@ -233,7 +252,7 @@ function contrastAndDensity(all, line) {
   // beat them.
   css += `[data-contrast="more"]:not(#srp-more), [data-contrast="more"] [data-mode]:not(#srp-more) {\n${pairs}}\n`;
   if (brand) css += `[data-contrast="more"]:not(#srp-more), [data-contrast="more"] ${nested}:not(#srp-more) {\n${brand}}\n`;
-  css += `@media (prefers-contrast: more) {\n:root:not([data-contrast="normal"]):not(#srp-more), :root:not([data-contrast="normal"]) [data-mode]:not([data-contrast="normal"] *, #srp-more) {\n${pairs}}\n`;
+  css += `@media (prefers-contrast: more) {\n:root:not([data-contrast="normal"]):not(#srp-more), :root:not([data-contrast="normal"]) [data-mode]:not([data-contrast="normal"], [data-contrast="normal"] *, #srp-more) {\n${pairs}}\n`;
   if (brand) css += `:root:not([data-contrast="normal"]):not(#srp-more), :root:not([data-contrast="normal"]) ${nested}:not([data-contrast="normal"], [data-contrast="normal"] *, #srp-more) {\n${brand}}\n`;
   css += '}\n';
   const compact = all.filter((x) => x.compact != null);
