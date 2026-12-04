@@ -121,9 +121,12 @@ one('15.0.0: a migration note naming `--border-raised` in its own code span keep
   t('the component CSS reads none of the color token names 20.0.0 renamed', !left20.length, left20.join(', '));
   // 21.0.0: bg-, fg- and border-. Every old name tokens.json keeps as a deprecated alias is one serupa-migrate renames,
   // to the token the alias points at; a name whose uses went two ways also says where; and the CSS reads only new names.
+  // The surface and field names went in 21.0.0 itself, with no deprecated alias left: serupa-migrate still renames them.
   const deprecated = tok.color.tokens.filter((x) => /in 21\.0\.0\. Removed in 22\.0\.0/.test(x.$deprecated ?? ''));
   const wrong = deprecated.filter((x) => TOKENS_21[x.name] == null || x.value !== `{${TOKENS_21[x.name]}}`);
-  t(`serupa-migrate renames each of the ${deprecated.length} color tokens renamed in 21.0.0, to the token its alias names`, deprecated.length === Object.keys(TOKENS_21).length && !wrong.length, wrong.map((x) => x.name).join(', '));
+  const gone = Object.keys(TOKENS_21).filter((n) => /^(surface|field)(-|$)/.test(n));
+  const stray = gone.filter((n) => live.has(n));
+  t(`serupa-migrate renames each of the ${deprecated.length} color tokens deprecated in 21.0.0, to the token its alias names, and the ${gone.length} surface and field names it removed`, deprecated.length + gone.length === Object.keys(TOKENS_21).length && !wrong.length && !stray.length, [...wrong.map((x) => x.name), ...stray].join(', '));
   t('each name 21.0.0 split two ways is one it renames', Object.keys(SPLIT_21).every((n) => TOKENS_21[n]));
   // A deprecated name says which token to use: the one its alias names.
   const says = deprecated.filter((x) => !(x.$deprecated.includes(`Renamed \`${x.value.slice(1, -1)}\``) && (x.usage ?? '').includes(`old name of \`${x.value.slice(1, -1)}\``)));

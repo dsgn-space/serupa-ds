@@ -1058,3 +1058,15 @@ describe('Menu labels line up', () => {
     expect([r, r]).toEqual([want, 11]);
   });
 });
+
+describe('Menu: a link item whose onClick prevents the default (C26)', () => {
+  test('keeps the menu open, as a plain item does', async () => {
+    const chosen: string[] = [];
+    await render(<Menu trigger={<Button id="pd">Open</Button>}>
+      <MenuItem href="#stay" id="pd-l" onClick={(e) => e.preventDefault()} onSelect={() => chosen.push('l')}>Stay</MenuItem>
+    </Menu>);
+    await userEvent.click(el('pd'));
+    await userEvent.click(el('pd-l'));
+    expect([chosen.join(), el('pd').getAttribute('aria-expanded'), location.hash]).toEqual(['l', 'true', '']);
+  });
+});

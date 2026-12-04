@@ -369,7 +369,7 @@ function MenuItemBaseRender({ ref, ...props }: MenuItemBaseProps & React.RefAttr
     const a = activeIn(e.currentTarget);
     if (!e.defaultPrevented && ctx) ctx.close('select', !a || a === document.body || !!a.closest('[role="menu"]'));
   };
-  const onClick = (e: React.MouseEvent<HTMLElement>) => { if (own.onClick) own.onClick(e); if (linked && !props.disabled) { if (props.onSelect) props.onSelect(e); if (ctx) ctx.close('select', false); return; } choose(e); };
+  const onClick = (e: React.MouseEvent<HTMLElement>) => { if (own.onClick) own.onClick(e); if (linked && !props.disabled) { if (props.onSelect) props.onSelect(e); if (ctx && !e.defaultPrevented) ctx.close('select', false); return; } choose(e); };
   const onKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
     if (own.onKeyDown) own.onKeyDown(e);
     if (e.defaultPrevented) return;
