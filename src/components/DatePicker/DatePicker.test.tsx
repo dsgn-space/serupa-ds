@@ -7,8 +7,8 @@ import { Calendar } from '../Calendar/Calendar';
 import { Field } from '../Field/Field';
 import { DatePicker } from './DatePicker';
 
-// DatePicker loads the calendar the first time its popup opens (ADR-0027): the first open shows it a moment after the
-// popup. These tests check what it shows, so one open before them has it loaded, as on a page where it opened once.
+// DatePicker's calendar is a chunk of its own (ADR-0027): the first open waits for it, so the popup opens a moment
+// after the press. These tests check what it shows, so one open before them has it loaded, as on a page where it opened once.
 beforeAll(async () => {
   const r = await render(<DatePicker aria-label="Warm up" />);
   await userEvent.click(page.getByRole('button', { name: 'Choose a date' }));
@@ -422,7 +422,7 @@ describe('DatePicker: another calendar system (RX9)', () => {
     for (const calendar of ['gregory', 'buddhist', 'japanese', 'roc', 'persian', 'islamic-umalqura', 'islamic-civil', 'islamic-tbla', 'indian'] as const) {
       const r = await render(<DatePicker aria-label="Due" calendar={calendar} locale="en-US" defaultValue="2026-11-15" />);
       await userEvent.click(page.getByRole('button', { name: 'Choose a date' }));
-      // The calendar comes a moment after the popup the first time (ADR-0027).
+      // The popup opens once its calendar is loaded (ADR-0027).
       await expect.poll(() => document.querySelector('[role=dialog] [role=grid]:not([hidden])')).toBeTruthy();
       expect([calendar, gridTitle(), (page.getByRole('textbox', { name: 'Due' }).element() as HTMLInputElement).value])
         .toEqual([calendar, new Intl.DateTimeFormat('en-US', { calendar, numberingSystem: 'latn', month: 'long', year: 'numeric' }).format(new Date(2026, 10, 15)), '11/15/2026']);
