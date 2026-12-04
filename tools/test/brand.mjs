@@ -145,6 +145,32 @@ try {
     t('more contrast gives the stronger primary', got.probe.m.primary === rgb(L['srp-more-bg-brand']) && got.probe.m.primary !== got.probe.l.primary, JSON.stringify(got.probe.m));
     await b.close();
   }
+  // A token that names a themed one (the deprecated --background is var(--bg)) follows a theme set on a section,
+  // not only one set on the page.
+  {
+    const b = await browser();
+    const page = await b.newPage();
+    await page.setContent(`<!doctype html><html><head><style>${tokensCss}</style></head><body>
+      <section id="dark" data-mode="dark"></section><section id="theme" data-theme="blue-dark"></section>
+      <section id="brand" data-brand="blue" data-mode="dark"></section><section id="more" data-contrast="more"></section></body></html>`);
+    const got = await page.evaluate(() => Object.fromEntries(['dark', 'theme', 'brand', 'more'].map((id) => {
+      const p = document.getElementById(id).appendChild(document.createElement('span'));
+      const read = (v) => { p.style.color = `var(--${v})`; return getComputedStyle(p).color; };
+      return [id, { alias: read('background'), to: read('bg'), field: read('text-muted'), border: read('fg-muted') }];
+    })));
+    const off = Object.entries(got).filter(([, v]) => v.alias !== v.to || v.field !== v.border);
+    t('a deprecated color token follows the theme of the section it is read in', !off.length, JSON.stringify(off));
+    // With the system's more contrast, a section that asks for normal contrast keeps it, data-mode and all.
+    await page.emulateMedia({ contrast: 'more' });
+    await page.setContent(`<!doctype html><html><head><style>${tokensCss}</style></head><body>
+      <section id="normal" data-mode="dark" data-contrast="normal"></section><section id="plain" data-theme="blue-dark" data-contrast="normal"></section></body></html>`);
+    const track = await page.evaluate(() => ['normal', 'plain'].map((id) => {
+      const p = document.getElementById(id).appendChild(document.createElement('span'));
+      p.style.color = 'var(--bg-track)'; return getComputedStyle(p).color;
+    }));
+    t('data-contrast="normal" with data-mode keeps normal contrast under the system\'s more contrast', track[0] === track[1], JSON.stringify(track));
+    await b.close();
+  }
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });
 }

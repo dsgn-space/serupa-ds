@@ -4,17 +4,19 @@ import { warnOnce } from './warn';
 
 // Calendar dates without times: local midnight, so days compare and step reliably across daylight saving.
 
-export const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-export const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+/** Local midnight of a year, month and day, any year: new Date(y, m, d) reads a year 0 to 99 as 1900 to 1999. */
+export const localDate = (y: number, m: number, d: number) => { const out = new Date(2000, 0, 1); out.setFullYear(y, m, d); return out; };
+export const day = (d: Date) => localDate(d.getFullYear(), d.getMonth(), d.getDate());
+export const addDays = (d: Date, n: number) => localDate(d.getFullYear(), d.getMonth(), d.getDate() + n);
 /** The same day n months on, or the month's last day when it's shorter (Jan 31 + 1 → Feb 28). */
 export function addMonths(d: Date, n: number): Date {
-  const first = new Date(d.getFullYear(), d.getMonth() + n, 1);
-  const last = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
-  return new Date(first.getFullYear(), first.getMonth(), Math.min(d.getDate(), last));
+  const first = localDate(d.getFullYear(), d.getMonth() + n, 1);
+  const last = localDate(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  return localDate(first.getFullYear(), first.getMonth(), Math.min(d.getDate(), last));
 }
 export const sameDay = (a: Date | null | undefined, b: Date | null | undefined) => !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 export const sameMonth = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
-export const startOfMonth = (d: Date) => new Date(d.getFullYear(), d.getMonth(), 1);
+export const startOfMonth = (d: Date) => localDate(d.getFullYear(), d.getMonth(), 1);
 export const startOfWeek = (d: Date, weekStartsOn: number) => addDays(d, -((d.getDay() - weekStartsOn + 7) % 7));
 export const compare = (a: Date, b: Date) => day(a).getTime() - day(b).getTime();
 export const isValid = (d: unknown): d is Date => d instanceof Date && !isNaN(d.getTime());
@@ -136,15 +138,15 @@ export function parseDate(text: string, locale?: string, now: Date = new Date())
   // "12. März 2025", "2025年十一月15日"): the four-digit number (or else the last) is the year and the other is the
   // day (L8E8). The month's own word is taken out first, so the 一 of 十一月 isn't read as a digit.
   const { month, rest } = monthIn(text, locale);
+  const cal = localeCalendar(locale);
   if (month) {
     const left = latinDigits(rest).split(/[^0-9]+/).filter(Boolean);
     const [a, b] = left;
     if (a === undefined || b === undefined || left.length !== 2) return null;
     // The four-digit one is the year; with none, the last.
     const [day, year] = a.length === 4 ? [b, a] : [a, b];
-    return fromParts([day, String(month), year], ['day', 'month', 'year'], now);
+    return fromCal([day, String(month), year], ['day', 'month', 'year'], now, cal);
   }
-  const cal = localeCalendar(locale);
   // Japanese era prefix (e.g. "R8/10/24" or "令和8/10/24"): convert when the locale uses the Japanese calendar;
   // reject unparseable Latin letters attached to numeric dates rather than silently stripping them ("R8" → 2008).
   const eraMatch = /^(R|H|S|T|M|令和|平成|昭和|大正|明治)\s*(\d{1,2})\D+(\d{1,2})\D+(\d{1,2})\D*$/i.exec(raw);
@@ -161,7 +163,7 @@ export function parseDate(text: string, locale?: string, now: Date = new Date())
   const run = nums.length === 1 ? nums[0] : undefined;
   if (run !== undefined && (run.length === 6 || run.length === 8)) {
     const yl = run.length - 4;
-    const read = (order: readonly string[]) => { let i = 0; const parts = order.map((k) => { const n = k === 'year' ? yl : 2; i += n; return run.slice(i - n, i); }); return fromParts(parts, order, now); };
+    const read = (order: readonly string[]) => { let i = 0; const parts = order.map((k) => { const n = k === 'year' ? yl : 2; i += n; return run.slice(i - n, i); }); return fromCal(parts, order, now, cal); };
     const mine = read(own), iso = yl === 4 ? read(['year', 'month', 'day']) : null;
     if (!mine || !iso) return mine || iso;
     return Math.abs(iso.getFullYear() - now.getFullYear()) < Math.abs(mine.getFullYear() - now.getFullYear()) ? iso : mine;
@@ -170,6 +172,11 @@ export function parseDate(text: string, locale?: string, now: Date = new Date())
   // A leading 4-digit year is ISO (2001-11-22), unless the locale itself writes the year first in another order
   // (Kyrgyz: year-day-month).
   const order = /^\d{4}$/.test(nums[0] ?? '') && own[0] !== 'year' ? (['year', 'month', 'day'] as const) : own;
+  return fromCal(nums, order, now, cal);
+}
+// The parts as the locale's calendar counts them: a Thai Buddhist year (2569), a Minguo year (115) or a Persian date
+// (1405-01-15) is the Gregorian day it names; any other calendar's parts are read as they are.
+function fromCal(nums: string[], order: readonly string[], now: Date, cal: string): Date | null {
   const yi = order.indexOf('year'), mi = order.indexOf('month'), di = order.indexOf('day');
   const yStr = nums[yi] ?? '', yVal = Number(yStr);
   if (cal === 'buddhist' && yStr.length === 4 && yVal >= 2400 && yVal <= 2700) {
@@ -197,11 +204,14 @@ function monthsOf(locale?: string): string[][] {
   if (!m) {
     m = Array.from({ length: 12 }, () => [] as string[]);
     for (const loc of [locale, 'en']) {
+      // Each month's first day in the locale's own calendar: Farvardin, not January, is the first of a Persian year.
+      const persian = loc === locale && localeCalendar(loc) === 'persian';
+      const first = (i: number) => (persian ? persianToGregorian(1400, i + 1, 1) : null) ?? new Date(2000, i, 1);
       for (const month of ['long', 'short'] as const) {
         let alone: Intl.DateTimeFormat, inDate: Intl.DateTimeFormat;
         try { alone = new Intl.DateTimeFormat(loc, { month }); inDate = new Intl.DateTimeFormat(loc, { day: 'numeric', month }); } catch { continue; }
         for (let i = 0; i < 12; i++) {
-          const d = new Date(2000, i, 1), part = inDate.formatToParts(d).find((p) => p.type === 'month');
+          const d = first(i), part = inDate.formatToParts(d).find((p) => p.type === 'month');
           for (const name of [alone.format(d), part ? part.value : '']) {
             const f = fold(name).replace(/\.$/, '');
             const names = m[i];

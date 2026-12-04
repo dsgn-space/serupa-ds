@@ -204,3 +204,17 @@ describe('HoverCard: a web font arriving after it opens', () => {
     } finally { rule.remove(); }
   });
 });
+
+describe('HoverCard disabled (bug hunt C23)', () => {
+  test('a hover asks nothing, and turning it back on doesn\'t open it', async () => {
+    const asked: boolean[] = [];
+    const { rerender } = await render(<Card disabled openDelay={0} closeDelay={0} onOpenChange={(o) => asked.push(o)} />);
+    await userEvent.hover(el('t'));
+    await new Promise((r) => setTimeout(r, 100));
+    await away();
+    await new Promise((r) => setTimeout(r, 100));
+    await rerender(<Card openDelay={0} closeDelay={0} onOpenChange={(o) => asked.push(o)} />);
+    await new Promise((r) => setTimeout(r, 100));
+    expect([asked, isOpen('hc')]).toEqual([[], false]);
+  });
+});

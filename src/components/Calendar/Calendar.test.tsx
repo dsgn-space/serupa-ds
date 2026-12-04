@@ -715,3 +715,10 @@ describe('Calendar: other calendar systems (RX9)', () => {
     expect(level()).toBe('H2');
   });
 });
+
+describe('Calendar: an Invalid Date as defaultMonth (C03)', () => {
+  test('shows the value’s month instead of a blank one', async () => {
+    await render(<Calendar data-testid="cal" locale="en-US" defaultMonth={new Date(NaN)} defaultValue={new Date(2025, 2, 10)} />);
+    expect(title()).toBe('March 2025');
+  });
+});

@@ -631,3 +631,14 @@ describe('NumberInput held state', () => {
     expect(low).toEqual([]);
   });
 });
+
+describe('NumberInput, compact, with a currency or unit whose text has a k or an m (bug hunt C01)', () => {
+  test('10 pesos stays 10 and 2 km stays 2: the symbol and the unit aren\'t compact words', async () => {
+    await render(<div>
+      <NumberInput id="mxn" aria-label="Price" locale="en-US" formatOptions={{ style: 'currency', currency: 'MXN', notation: 'compact' }} defaultValue={10} />
+      <NumberInput id="km" aria-label="Distance" locale="en-US" formatOptions={{ style: 'unit', unit: 'kilometer', notation: 'compact' }} defaultValue={2} />
+      <NumberInput id="mxk" aria-label="Budget" locale="en-US" formatOptions={{ style: 'currency', currency: 'MXN', notation: 'compact' }} defaultValue={1500} />
+    </div>);
+    expect(['mxn', 'km', 'mxk'].map((id) => field(id).getAttribute('aria-valuenow'))).toEqual(['10', '2', '1500']);
+  });
+});

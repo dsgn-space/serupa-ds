@@ -728,92 +728,6 @@
 :root[data-mode="light"]:not([data-theme]), [data-mode="light"]:not([data-theme]) { color-scheme: light; }
 :root[data-mode="dark"]:not([data-theme]), [data-mode="dark"]:not([data-theme]) { color-scheme: dark; }
 :root {
-  --background: var(--bg);
-  --border-disabled: var(--border-control);
-  --border-picture: var(--picture-edge);
-  --control: var(--bg-sunken);
-  --control-disabled: var(--bg-control-disabled);
-  --control-hover: var(--bg-control-hover);
-  --control-pressed: var(--bg-control-pressed);
-  --control-raised: var(--bg-sunken);
-  --control-raised-disabled: var(--bg-control-disabled);
-  --control-raised-hover: var(--bg-control-hover);
-  --control-raised-pressed: var(--bg-control-pressed);
-  --field: var(--bg-control);
-  --field-border: var(--border-control);
-  --field-border-disabled: var(--border-control);
-  --field-border-hover: var(--border-control-hover);
-  --field-border-invalid: var(--border-danger);
-  --field-border-invalid-hover: var(--border-danger-hover);
-  --field-border-invalid-pressed: var(--border-danger-pressed);
-  --field-border-pressed: var(--border-control-pressed);
-  --field-border-raised: var(--border-control);
-  --field-border-raised-disabled: var(--border-control);
-  --field-border-raised-hover: var(--border-control-hover);
-  --field-border-raised-pressed: var(--border-control-pressed);
-  --field-disabled: var(--bg-control-disabled);
-  --field-placeholder: var(--fg-muted);
-  --field-raised: var(--bg-control);
-  --field-raised-disabled: var(--bg-control-disabled);
-  --field-raised-placeholder: var(--fg-muted);
-  --field-raised-readonly: var(--bg-control-disabled);
-  --field-readonly: var(--bg-control-disabled);
-  --surface: var(--bg-raised);
-  --surface-brand: var(--bg-brand);
-  --surface-brand-hover: var(--bg-brand-hover);
-  --surface-brand-pressed: var(--bg-brand-pressed);
-  --surface-brand-subtle: var(--bg-brand-subtle);
-  --surface-brand-subtle-hover: var(--bg-brand-subtle-hover);
-  --surface-brand-subtle-pressed: var(--bg-brand-subtle-pressed);
-  --surface-danger: var(--bg-danger);
-  --surface-danger-hover: var(--bg-danger-hover);
-  --surface-danger-pressed: var(--bg-danger-pressed);
-  --surface-danger-subtle: var(--bg-danger-subtle);
-  --surface-danger-subtle-hover: var(--bg-danger-subtle-hover);
-  --surface-disabled: var(--bg-disabled);
-  --surface-highlight: var(--bg-overlay-hover);
-  --surface-hover: var(--bg-raised-hover);
-  --surface-info: var(--bg-info);
-  --surface-info-hover: var(--bg-info-hover);
-  --surface-info-subtle: var(--bg-info-subtle);
-  --surface-info-subtle-hover: var(--bg-info-subtle-hover);
-  --surface-inverse: var(--bg-inverse);
-  --surface-pressed: var(--bg-raised-pressed);
-  --surface-raised: var(--bg-overlay);
-  --surface-raised-hover: var(--bg-overlay-hover);
-  --surface-raised-pressed: var(--bg-overlay-pressed);
-  --surface-secondary: var(--bg-neutral);
-  --surface-secondary-hover: var(--bg-neutral-hover);
-  --surface-secondary-pressed: var(--bg-neutral-pressed);
-  --surface-success: var(--bg-success);
-  --surface-success-hover: var(--bg-success-hover);
-  --surface-success-subtle: var(--bg-success-subtle);
-  --surface-success-subtle-hover: var(--bg-success-subtle-hover);
-  --surface-sunken: var(--bg-sunken);
-  --surface-warning: var(--bg-warning);
-  --surface-warning-hover: var(--bg-warning-hover);
-  --surface-warning-subtle: var(--bg-warning-subtle);
-  --surface-warning-subtle-hover: var(--bg-warning-subtle-hover);
-  --text: var(--fg);
-  --text-brand: var(--fg-brand);
-  --text-brand-hover: var(--fg-brand-hover);
-  --text-danger: var(--fg-danger);
-  --text-disabled: var(--fg-muted);
-  --text-info: var(--fg-info);
-  --text-inverse: var(--fg-inverse);
-  --text-link-visited: var(--fg-link-visited);
-  --text-muted: var(--fg-muted);
-  --text-on-brand: var(--fg-on-brand);
-  --text-on-danger: var(--fg-on-status);
-  --text-on-info: var(--fg-on-status);
-  --text-on-success: var(--fg-on-status);
-  --text-on-warning: var(--fg-on-status);
-  --text-secondary: var(--fg-secondary);
-  --text-success: var(--fg-success);
-  --text-warning: var(--fg-warning);
-  --track: var(--bg-track);
-  --track-hover: var(--bg-track-hover);
-  --track-pressed: var(--bg-track-pressed);
   --spacing-0: 0px;
   --spacing-px: 1px;
   --spacing-0\.5: 0.125rem;
@@ -874,11 +788,6 @@
   --radius-surface: var(--rounded-lg);
   --radius-container: var(--rounded-xl);
   --radius-pill: var(--rounded-full);
-  --elevation-rest: var(--shadow-xs);
-  --elevation-part: var(--shadow-sm);
-  --elevation-raised: var(--shadow-md);
-  --elevation-overlay: var(--shadow-lg);
-  --elevation-modal: var(--shadow-xl);
   --border-width-0: 0px;
   --border-width-1: 1px;
   --border-width-2: 2px;
@@ -1306,6 +1215,44 @@
   --text-type-overline: 600 0.75rem/1rem var(--font-sans);
   --text-type-code: 400 0.875rem/1.25rem var(--font-mono);
 }
+:root, [data-theme], [data-brand], [data-mode], [data-contrast] {
+  --background: var(--bg);
+  --border-disabled: var(--border-control);
+  --border-picture: var(--picture-edge);
+  --control: var(--bg-sunken);
+  --control-disabled: var(--bg-control-disabled);
+  --control-hover: var(--bg-control-hover);
+  --control-pressed: var(--bg-control-pressed);
+  --control-raised: var(--bg-sunken);
+  --control-raised-disabled: var(--bg-control-disabled);
+  --control-raised-hover: var(--bg-control-hover);
+  --control-raised-pressed: var(--bg-control-pressed);
+  --text: var(--fg);
+  --text-brand: var(--fg-brand);
+  --text-brand-hover: var(--fg-brand-hover);
+  --text-danger: var(--fg-danger);
+  --text-disabled: var(--fg-muted);
+  --text-info: var(--fg-info);
+  --text-inverse: var(--fg-inverse);
+  --text-link-visited: var(--fg-link-visited);
+  --text-muted: var(--fg-muted);
+  --text-on-brand: var(--fg-on-brand);
+  --text-on-danger: var(--fg-on-status);
+  --text-on-info: var(--fg-on-status);
+  --text-on-success: var(--fg-on-status);
+  --text-on-warning: var(--fg-on-status);
+  --text-secondary: var(--fg-secondary);
+  --text-success: var(--fg-success);
+  --text-warning: var(--fg-warning);
+  --track: var(--bg-track);
+  --track-hover: var(--bg-track-hover);
+  --track-pressed: var(--bg-track-pressed);
+  --elevation-rest: var(--shadow-xs);
+  --elevation-part: var(--shadow-sm);
+  --elevation-raised: var(--shadow-md);
+  --elevation-overlay: var(--shadow-lg);
+  --elevation-modal: var(--shadow-xl);
+}
 [data-theme$="-light"] { color-scheme: light; }
 [data-theme$="-dark"] { color-scheme: dark; }
 [data-contrast="more"]:not(#srp-more), [data-contrast="more"] [data-mode]:not(#srp-more) {
@@ -1342,7 +1289,7 @@
   --focus-ring: var(--srp-more-focus-ring);
 }
 @media (prefers-contrast: more) {
-:root:not([data-contrast="normal"]):not(#srp-more), :root:not([data-contrast="normal"]) [data-mode]:not([data-contrast="normal"] *, #srp-more) {
+:root:not([data-contrast="normal"]):not(#srp-more), :root:not([data-contrast="normal"]) [data-mode]:not([data-contrast="normal"], [data-contrast="normal"] *, #srp-more) {
   --bg-track: light-dark(var(--zinc-500), var(--zinc-400));
   --bg-track-hover: light-dark(var(--zinc-600), var(--zinc-300));
   --bg-track-pressed: light-dark(var(--zinc-700), var(--zinc-300));

@@ -160,7 +160,9 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
 
   // Controlled: what's shown follows value, so a change the app doesn't take back goes away again.
   const want = controlled ? props.value ?? null : undefined;
-  const wantKey = want === undefined ? '' : want ? (want.method === 'type' ? 't:' + want.name.trim() : 'd:' + JSON.stringify(strokesOf(want.svg))) : '-';
+  // A value with nothing in it (an empty drawing, a blank name) shows as no value does: '-', as haveKey says it.
+  const wantStrokes = want && want.method !== 'type' ? strokesOf(want.svg) : [];
+  const wantKey = want === undefined ? '' : !want || (want.method === 'type' ? !want.name.trim() : !wantStrokes.length) ? '-' : want.method === 'type' ? 't:' + want.name.trim() : 'd:' + JSON.stringify(wantStrokes);
   const haveKey = !value ? '-' : value.method === 'type' ? 't:' + value.name : 'd:' + JSON.stringify(strokes);
   // every render: a value the app didn't take back has to undo, before paint, what the render that showed it drew or typed.
   React.useLayoutEffect(() => {
@@ -177,8 +179,12 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
     r1(Math.min(b.width, Math.max(0, e.clientX - b.left))),
     r1(Math.min(b.height, Math.max(0, e.clientY - b.top))),
   ];
+  // The pointer drawing the stroke: a second finger neither starts another nor adds to this one.
+  const pointerRef = React.useRef<number | null>(null);
   const onDown = (e: React.PointerEvent<SVGSVGElement>) => {
     if (disabled || readOnly || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (liveRef.current && pointerRef.current !== e.pointerId) return;
+    pointerRef.current = e.pointerId;
     e.preventDefault();
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* a synthetic pointer has no capture */ }
     cancelDraw();
@@ -187,7 +193,7 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
   };
   const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const s = liveRef.current;
-    if (!s) return;
+    if (!s || e.pointerId !== pointerRef.current) return;
     const b = e.currentTarget.getBoundingClientRect();
     const raw = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [];
     const list = raw.length ? raw : [e];
@@ -205,15 +211,22 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
       });
     }
   };
-  const onUp = () => {
+  const onUp = (e: React.PointerEvent<SVGSVGElement>) => {
     const s = liveRef.current;
-    if (!s) return;
+    if (!s || e.pointerId !== pointerRef.current) return;
+    pointerRef.current = null;
     cancelDraw();
     liveRef.current = null; setDrawing(null);
     const next = [...strokes, s];
     setSize(measure());
     setStrokes(next);
     tell('draw', next, typed, 'draw');
+  };
+  // A stroke the browser took away (a scroll, a palm, the system) is dropped, not signed.
+  const onCancel = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (!liveRef.current || e.pointerId !== pointerRef.current) return;
+    pointerRef.current = null;
+    cancelDraw(); liveRef.current = null; setDrawing(null);
   };
   const undo = (e: React.MouseEvent<HTMLButtonElement>) => {
     const next = strokes.slice(0, -1);
@@ -251,7 +264,7 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
           <>
             <div className="srp-signature-pad__box">
               <svg ref={area} className="srp-signature-pad__area" role="img" aria-label={empty ? L.signatureEmpty : L.signatureDrawn}
-                onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onLostPointerCapture={onUp}>
+                onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel} onLostPointerCapture={onUp}>
                 <g className="srp-signature-pad__strokes">{shown.map((s, i) => <path key={i} d={pathOf(s)} />)}</g>
               </svg>
               <span className="srp-signature-pad__line" aria-hidden />

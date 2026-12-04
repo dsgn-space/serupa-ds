@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn, useIsoLayoutEffect } from '../../internal/cn';
+import { cn } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { useSettings } from '../../internal/provider';
 import { announce } from '../../internal/announce';
@@ -110,9 +110,6 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
   }, [open, index, items, item, count, loop]);
 
   const rtl = () => !!root.current && isRtl(root.current);
-  const [dir, setDir] = React.useState<'ltr' | 'rtl'>('ltr');
-  // every render: an ancestor's dir can change without a render of ours; reading it is a style lookup, not a layout.
-  useIsoLayoutEffect(() => { const d = rtl() ? 'rtl' : 'ltr'; if (d !== dir) setDir(d); });
 
   // On the dialog, so the keys work wherever focus is in it: the × it starts on, or the arrows.
   const onKeyDown = (e: React.KeyboardEvent<HTMLDialogElement>) => {
@@ -147,7 +144,8 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
   // The arrow that reaches an end turns off under focus: focus goes to the other one, so it stays in the dialog.
   const handover = useFocusHandover();
   const prevNav = React.useRef<HTMLButtonElement | null>(null), nextNav = React.useRef<HTMLButtonElement | null>(null);
-  const prevIcon = dir === 'rtl' ? icons.ChevronRight : icons.ChevronLeft, nextIcon = dir === 'rtl' ? icons.ChevronLeft : icons.ChevronRight;
+  // Icon mirrors chevrons in a right-to-left page itself.
+  const prevIcon = icons.ChevronLeft, nextIcon = icons.ChevronRight;
   return (
     <Dialog {...rest} ref={ref} onKeyDown={onKeyDown} open={open && !!item} onOpenChange={setOpen} size="lg" title={item ? item.alt : undefined}
       aria-describedby={rest['aria-describedby'] || (count > 1 ? countId : undefined)}
