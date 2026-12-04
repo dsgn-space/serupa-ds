@@ -101,7 +101,8 @@ const ALL = [...IMPORTS, ...componentFolders(P).filter((n) => !IMPORTS.includes(
 const manifest = {};
 for (const n of ALL) {
   const code = tsxOf(n);
-  const exports = [...new Set([...code.matchAll(/^export (?:const|function|class) (\w+)/gm)].map((m) => m[1]))].sort();
+  // Its own exports only: a drawing it renders from src/internal/ (provider.tsx's SerupaProvider) isn't its export.
+  const exports = [...new Set([...ownTsx(n).matchAll(/^export (?:const|function|class) (\w+)/gm)].map((m) => m[1]))].sort();
   // A part loaded when it's first shown, import("../Calendar/Calendar") (ADR-0027), is used as much as an import is: its styles must stay.
   const imported = [...code.matchAll(/(?:from |import\()["']\.\.\/(\w+)\//g)].map((m) => m[1]);
   // A class written out in the code ("srp-btn", or a "srp-btn--" prefix) belongs to the first component in the cascade

@@ -33,7 +33,8 @@ function topLevel(s) {
 /** Each opening tag of the component `name`, as [start, end): the text between `<Name` and the `>` that closes it. */
 export function openTags(src, name) {
   const out = [];
-  const re = new RegExp(`<${name.replace('.', '\\.')}(?=[\\s/>])`, 'g');
+  // Not a type argument (useRef<Accordion>): a tag's < follows no name.
+  const re = new RegExp(`(?<![\\w$.])<${name.replace('.', '\\.')}(?=[\\s/>])`, 'g');
   let m;
   while ((m = re.exec(src))) {
     const start = m.index + m[0].length;
@@ -122,7 +123,14 @@ export function removeProp(src, component, prop) {
       }
       let b = m.index;
       while (b > 0 && /[ \t]/.test(attrs[b - 1])) b--;
-      if (b > 0 && attrs[b - 1] === '\n') { while (b > 0 && /\s/.test(attrs[b - 1])) b--; }
+      // A prop on its own line goes with that line, unless the line before ends in a // comment: what follows it on
+      // this line would join the comment.
+      if (b > 0 && attrs[b - 1] === '\n') {
+        let c = b;
+        while (c > 0 && /\s/.test(attrs[c - 1])) c--;
+        if (!attrs.slice(attrs.lastIndexOf('\n', c - 1) + 1, c).includes('//')) b = c;
+        else { b = m.index; while (/[ \t]/.test(attrs[i] || '')) i++; }
+      }
       attrs = attrs.slice(0, b) + attrs.slice(i);
       n++;
     }

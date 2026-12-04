@@ -58,9 +58,10 @@ const literal = (p) => /^(["'`]).*\1$|^-?\d+(\.\d+)?$|^(true|false|null)$/.test(
 // A literal that went into a wider type (`"a" | "b"` to `string`) is still accepted.
 function lostLiterals(was, now) {
   const [a, b] = [union(was), union(now)];
-  if (b.has('string') || b.has('any') || b.has('unknown')) return [];
-  // A number or true and false that went into number or boolean are still accepted too.
-  const wider = (p) => (/^-?\d/.test(p) && b.has('number')) || ((p === 'true' || p === 'false') && b.has('boolean'));
+  if (b.has('any') || b.has('unknown')) return [];
+  // A string, a number, or true and false that went into string, number or boolean are still accepted too (1 | 2 into
+  // string is not).
+  const wider = (p) => (/^["'`]/.test(p) && b.has('string')) || (/^-?\d/.test(p) && b.has('number')) || ((p === 'true' || p === 'false') && b.has('boolean'));
   return [...a].filter((p) => literal(p) && !b.has(p) && !wider(p));
 }
 
@@ -77,13 +78,14 @@ function members(body) {
       const text = line.slice(4);
       // A method can have overloads: the same key on several lines.
       const prev = out.get(key);
-      last = { key, optional: !!m[2], method: m[3] !== ':', text: prev ? `${prev.text}\n${text}` : text };
+      // Where the type starts: after the whole key, so an index signature's own colon ([key: string]) stays out of it.
+      last = { key, optional: !!m[2], method: m[3] !== ':', cut: prev ? prev.cut : m[0].length - 4, text: prev ? `${prev.text}\n${text}` : text };
       out.set(key, last);
     } else if (last && /^ {5,}|^ {4}[})\]]/.test(line)) {
       last.text += '\n' + line.trim();
     }
   }
-  for (const m of out.values()) m.type = m.method ? m.text : m.text.replace(/^[^:]*?:\s*/, '').replace(/;$/, '');
+  for (const m of out.values()) m.type = m.method ? m.text : m.text.slice(m.cut).trim().replace(/;$/, '');
   return out;
 }
 

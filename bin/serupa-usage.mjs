@@ -43,7 +43,7 @@ export function bindings(code) {
   };
   // What's imported never holds a quote or a ";", so without semicolons it stops at the import before it.
   for (const m of code.matchAll(/import\s+(?!type\b)([^;'"]*?)\s+from\s*["'](?:@diki-stwn\/)?serupa-ds["']/g)) {
-    const spec = m[1];
+    const spec = m[1].replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');   // a comment in the list names nothing
     const braces = spec.match(/\{([^}]*)\}/);
     if (braces) list(braces[1]);
     const ns = spec.match(/\*\s+as\s+([A-Za-z_$][\w$]*)/);
@@ -56,13 +56,21 @@ export function bindings(code) {
 }
 
 // The text of a JSX opening tag from its "<" to the ">" that ends it, past braces and quotes in its props.
+// A comment at i (/* … */, or // to the end of the line inside braces): its length, or 0.
+const commentAt = (code, i, depth) => {
+  if (code[i] !== '/') return 0;
+  if (code[i + 1] === '*') { const e = code.indexOf('*/', i + 2); return (e < 0 ? code.length : e + 2) - i; }
+  if (code[i + 1] === '/' && depth > 0) { const e = code.indexOf('\n', i); return (e < 0 ? code.length : e) - i; }
+  return 0;
+};
 function tagText(code, start) {
   let depth = 0, q = null;
   for (let i = start + 1; i < code.length; i++) {
     const ch = code[i];
     if (q) { if (ch === '\\') i++; else if (ch === q) q = null; continue; }
-    if (depth === 0 && (ch === '"' || ch === "'")) q = ch;
-    else if (ch === '`') q = '`';
+    const k = commentAt(code, i, depth);
+    if (k) { i += k - 1; continue; }
+    if (ch === '"' || ch === "'" || ch === '`') q = ch;   // a string inside braces too: log("}") closes nothing
     else if (ch === '{') depth++;
     else if (ch === '}') depth--;
     else if (ch === '>' && depth === 0) return code.slice(start, i + 1);
@@ -78,10 +86,12 @@ function props(tag) {
   for (let i = 0; i < body.length; i++) {
     const ch = body[i];
     if (q) { if (ch === '\\') i++; else if (ch === q) q = null; continue; }
+    const k = commentAt(body, i, depth);
+    if (k) { i += k - 1; word = ''; continue; }
+    if (ch === '"' || ch === "'" || (ch === '`' && depth)) { q = ch; word = ''; continue; }
     if (ch === '{') { depth++; word = ''; continue; }
     if (ch === '}') { depth--; continue; }
     if (depth) continue;
-    if (ch === '"' || ch === "'") { q = ch; word = ''; continue; }
     if (/[\w-]/.test(ch)) { word += ch; continue; }
     if (word && /^[A-Za-z]/.test(word) && (ch === '=' || /[\s/>]/.test(ch))) out.push(word);
     word = '';
