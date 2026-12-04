@@ -185,26 +185,6 @@ const preview: Preview = {
     // not again under Examples. guides.mjs holds that the README names every one.
     docs: { stories: { filter: (story: { id: string }) => !/--do(nt)?-/.test(story.id) } },
     a11y: { context: '#storybook-root' },
-    // The docs pages and the Foundations pages keep their reading order; the component groups and the
-    // components in them go A-Z. Stories in one component keep the order of their file. Storybook turns this
-    // function into a string and runs it on its own, so it can't use anything from outside it or TypeScript types.
-    options: {
-      storySort: (a, b) => {
-        const order = ['Introduction', 'Getting started', 'Foundations', 'Components', 'Versioning and tools', 'Upgrading', 'Changelog', 'Health'];
-        const foundations = ['Design principles', 'Colors', 'Themes', 'Theme playground', 'Typography', 'Spacing', 'Layout', 'Corner radius', 'Effects and borders', 'Elevation and layers', 'Motion',
-          'Content and voice', 'Data formats', 'Ethical design', 'Accessibility', 'Utility classes', 'Icons'];
-        const at = (list, name) => { const i = list.indexOf(name); return i < 0 ? list.length : i; };
-        const x = a.title.split('/'), y = b.title.split('/');
-        if (x[0] !== y[0]) return at(order, x[0]) - at(order, y[0]);
-        if (x[0] === 'Foundations') return at(foundations, x[1]) - at(foundations, y[1]);
-        if (x[0] !== 'Components') return 0;
-        for (let i = 1; i < Math.min(x.length, y.length); i++) {
-          const c = x[i].localeCompare(y[i], 'en', { sensitivity: 'base' });
-          if (c) return c;
-        }
-        return x.length - y.length;
-      },
-    },
   },
 };
 export default preview;
