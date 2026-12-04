@@ -62,7 +62,8 @@ if (typeof window !== 'undefined') {
   });
   // Opened at a Storybook address (a link copied from the docs): go to the site's page for it.
   const asked = new URLSearchParams(window.location.search).get('path');
-  if (asked) { const to = resolve('?path=' + asked); if (!to.startsWith('?')) navigate(to, { replace: true }); }
+  // The address's own #section goes along, unless the Storybook link named one.
+  if (asked) { const to = resolve('?path=' + asked); if (!to.startsWith('?')) navigate(to.includes('#') || !window.location.hash ? to : to + window.location.hash, { replace: true }); }
 }
 
 /** A link to a site path. Serupa's components get it through configure({ link }), so their href is a site path too. */
