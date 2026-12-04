@@ -6,7 +6,7 @@ Fixes from the fifth audit and the bug hunt, in component runtime:
 
 - Popovers, menus and other anchored layers inside a shadow root stay open when you click or focus inside them, and close when focus leaves.
 - `SerupaProvider` no longer remounts its children when `size` is set or unset, and an unknown inner `locale` keeps the outer one.
-- `SignaturePad` no longer loops on an empty drawing or a blank name, and a cancelled pointer drops the stroke.
+- `SignaturePad` no longer loops on an empty drawing or a blank name, and a canceled pointer drops the stroke.
 - A drag started while another is running stops the first one; edge scrolling with no edge does nothing.
 - `Form`: a pending recheck is cleared before a new one, reset handlers you pass still run, and discarding a draft clears its issues.
 - `Field` no longer puts the control's id on its fieldset too.
