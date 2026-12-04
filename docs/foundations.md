@@ -137,7 +137,7 @@ Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `bor
 | `bg-control-disabled` | black at 4% | white at 3% | A disabled or read-only field or control. Read-only keeps `border-control` and `fg` (gray extras in `fg-secondary`); disabled takes `fg-muted`. |
 | `bg-inverse` | `zinc-900` | `white` | Contrasting blocks: tooltips, inverse banners, with `fg-inverse` on them. |
 | `bg-neutral` (`-hover`, `-pressed`) | `zinc-100`, `200`, `300` | `zinc-700`, `600`, `500` | The gray fill: the gray Badge and IconTile, Avatar's fallback, the EmptyState icon, the outline and ghost buttons' hover. |
-| `bg-track` (`-hover`, `-pressed`) | `zinc-200`, `300`, `500` | `zinc-700`, `600`, `400` | The empty part of a track: Switch off, Slider, Meter and Progress. The thumb, fill or edge on it carries the 3:1. |
+| `bg-control-recessed` (`-hover`, `-pressed`) | black at 10%, 18%, 35% | white at 20%, 25%, 36% | The recessed control fill, darker than `bg-control` and translucent, so it sits a step into any surface: the track of Switch (off), Slider, SegmentedControl, Meter and Progress. On white it reads as zinc-200, 300 and 400. The thumb, fill, selection or edge on it carries the 3:1. |
 | `backdrop` | zinc-900 at 50% | zinc-950 at 70% | The dimmed backdrop behind dialogs and drawers. |
 
 ### Brand

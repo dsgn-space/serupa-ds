@@ -14,13 +14,13 @@
   position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(var(--spacing-0), max-content); align-items: stretch; box-sizing: border-box; height: var(--srp-seg-h); max-width: var(--sizing-full);
   padding: var(--segmented-control-padding, var(--spacing-0\.5)); column-gap: var(--segmented-control-padding, var(--spacing-0\.5));   /* the segments as far apart as from the track's edge */
   border: var(--border-width-1) solid var(--segmented-control-border, var(--border-control));
-  border-radius: var(--segmented-control-radius, var(--radius-control)); background: var(--segmented-control-bg, var(--bg-track));
+  border-radius: var(--segmented-control-radius, var(--radius-control)); background: var(--segmented-control-bg, var(--bg-control-recessed));
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); vertical-align: middle;
 }
 /* On the track (Switch's and Slider's), the chosen segment is the control fill in light (white) and, in a dark theme,
-   the held track color a step lighter (zinc-500), so it stands out from the zinc-700 track as clearly as white does
-   on zinc-200; the control fill there is white at 5%, which barely shows on the track. */
-[data-theme$="-dark"] .srp-segmented { --srp-seg-indicator: var(--segmented-control-indicator-dark, var(--bg-track-pressed)); }
+   solid zinc-500, so it stands out from the translucent track as clearly as white does in light, on any surface;
+   the control fill there is white at 5%, which barely shows on the track. */
+[data-theme$="-dark"] .srp-segmented { --srp-seg-indicator: var(--segmented-control-indicator-dark, var(--bg-neutral-pressed)); }
 .srp-segmented--size-sm { --srp-seg-h: var(--segmented-control-height-sm, var(--control-height-sm)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
 .srp-segmented--size-lg { --srp-seg-h: var(--segmented-control-height-lg, var(--control-height-lg)); font-size: var(--text-base); line-height: var(--text-base--line-height); }
 .srp-segmented--size-lg .srp-segmented__item { padding-inline: var(--segmented-control-padding-x-lg, var(--spacing-4)); }

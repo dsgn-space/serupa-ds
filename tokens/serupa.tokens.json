@@ -985,6 +985,75 @@
         }
       }
     },
+    "bg-control-recessed": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.102
+      },
+      "$description": "Alias. A recessed control fill, darker than bg-control: the track of a Switch, a Slider or a SegmentedControl. Translucent, so it sits a step into any surface it's on: black at 10% in light (zinc-200 on white), white at 20% in dark.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#ffffff33",
+          "contrastMore": {
+            "light": "{zinc-500}",
+            "dark": "{zinc-400}"
+          }
+        }
+      }
+    },
+    "bg-control-recessed-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.18
+      },
+      "$description": "Alias. A recessed control fill under the pointer: black at 18% in light, white at 25% in dark, over the surface behind it.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#ffffff40",
+          "contrastMore": {
+            "light": "{zinc-600}",
+            "dark": "{zinc-300}"
+          }
+        }
+      }
+    },
+    "bg-control-recessed-pressed": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.349
+      },
+      "$description": "Alias. A recessed control fill held down, one step past its hover: black at 35% in light, white at 36% in dark, over the surface behind it.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#ffffff5c",
+          "contrastMore": {
+            "light": "{zinc-700}",
+            "dark": "{zinc-300}"
+          }
+        }
+      }
+    },
     "bg-inverse": {
       "$type": "color",
       "$value": "{color.zinc-900}",
@@ -1022,48 +1091,6 @@
       "$extensions": {
         "com.serupa": {
           "dark": "{zinc-500}"
-        }
-      }
-    },
-    "bg-track": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. The empty part of a Switch, Slider, Meter or Progress.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-700}",
-          "contrastMore": {
-            "light": "{zinc-500}",
-            "dark": "{zinc-400}"
-          }
-        }
-      }
-    },
-    "bg-track-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-300}",
-      "$description": "Alias. A Switch's track under the pointer.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-600}",
-          "contrastMore": {
-            "light": "{zinc-600}",
-            "dark": "{zinc-300}"
-          }
-        }
-      }
-    },
-    "bg-track-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-400}",
-      "$description": "Alias. A Switch's track held down, one step past bg-track-hover.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-500}",
-          "contrastMore": {
-            "light": "{zinc-700}",
-            "dark": "{zinc-300}"
-          }
         }
       }
     },
@@ -7462,21 +7489,21 @@
     },
     "track": {
       "$type": "color",
-      "$value": "{color.bg-track}",
-      "$description": "Deprecated: the old name of `bg-track`.",
-      "$deprecated": "Renamed `bg-track` in 21.0.0. Removed in 22.0.0."
+      "$value": "{color.bg-control-recessed}",
+      "$description": "Deprecated: the old name of `bg-control-recessed`.",
+      "$deprecated": "Renamed `bg-control-recessed` in 21.0.0. Removed in 22.0.0."
     },
     "track-hover": {
       "$type": "color",
-      "$value": "{color.bg-track-hover}",
-      "$description": "Deprecated: the old name of `bg-track-hover`.",
-      "$deprecated": "Renamed `bg-track-hover` in 21.0.0. Removed in 22.0.0."
+      "$value": "{color.bg-control-recessed-hover}",
+      "$description": "Deprecated: the old name of `bg-control-recessed-hover`.",
+      "$deprecated": "Renamed `bg-control-recessed-hover` in 21.0.0. Removed in 22.0.0."
     },
     "track-pressed": {
       "$type": "color",
-      "$value": "{color.bg-track-pressed}",
-      "$description": "Deprecated: the old name of `bg-track-pressed`.",
-      "$deprecated": "Renamed `bg-track-pressed` in 21.0.0. Removed in 22.0.0."
+      "$value": "{color.bg-control-recessed-pressed}",
+      "$description": "Deprecated: the old name of `bg-control-recessed-pressed`.",
+      "$deprecated": "Renamed `bg-control-recessed-pressed` in 21.0.0. Removed in 22.0.0."
     }
   },
   "spacing": {

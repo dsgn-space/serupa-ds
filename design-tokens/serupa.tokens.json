@@ -3997,6 +3997,36 @@
           "cssVar": "--field-readonly"
         }
       }
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{color.bg-control-recessed}",
+      "$description": "Deprecated: the old name of `bg-control-recessed`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--track"
+        }
+      }
+    },
+    "track-hover": {
+      "$type": "color",
+      "$value": "{color.bg-control-recessed-hover}",
+      "$description": "Deprecated: the old name of `bg-control-recessed-hover`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--track-hover"
+        }
+      }
+    },
+    "track-pressed": {
+      "$type": "color",
+      "$value": "{color.bg-control-recessed-pressed}",
+      "$description": "Deprecated: the old name of `bg-control-recessed-pressed`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--track-pressed"
+        }
+      }
     }
   },
   "spacing": {

@@ -186,6 +186,63 @@
         }
       }
     },
+    "bg-control-recessed": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff",
+        "alpha": 0.2
+      },
+      "$description": "Alias. A recessed control fill, darker than bg-control: the track of a Switch, a Slider or a SegmentedControl. Translucent, so it sits a step into any surface it's on: black at 10% in light (zinc-200 on white), white at 20% in dark.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-control-recessed"
+        }
+      }
+    },
+    "bg-control-recessed-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff",
+        "alpha": 0.251
+      },
+      "$description": "Alias. A recessed control fill under the pointer: black at 18% in light, white at 25% in dark, over the surface behind it.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-control-recessed-hover"
+        }
+      }
+    },
+    "bg-control-recessed-pressed": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff",
+        "alpha": 0.361
+      },
+      "$description": "Alias. A recessed control fill held down, one step past its hover: black at 35% in light, white at 36% in dark, over the surface behind it.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-control-recessed-pressed"
+        }
+      }
+    },
     "bg-inverse": {
       "$type": "color",
       "$value": "{color.white}",
@@ -223,36 +280,6 @@
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-neutral-pressed"
-        }
-      }
-    },
-    "bg-track": {
-      "$type": "color",
-      "$value": "{color.zinc-700}",
-      "$description": "Alias. The empty part of a Switch, Slider, Meter or Progress.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-track"
-        }
-      }
-    },
-    "bg-track-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-600}",
-      "$description": "Alias. A Switch's track under the pointer.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-track-hover"
-        }
-      }
-    },
-    "bg-track-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. A Switch's track held down, one step past bg-track-hover.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-track-pressed"
         }
       }
     },

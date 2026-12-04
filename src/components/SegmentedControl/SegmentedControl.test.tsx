@@ -361,15 +361,15 @@ describe('SegmentedControl', () => {
     expect(await press(sel, look)).toEqual(rest);
   });
 
-  test('the track is Switch\'s and Slider\'s track color in every theme, and in a dark theme the selected segment is the lighter held-track color, with its text at 4.5:1', async () => {
+  test('the track is Switch\'s and Slider\'s track color in every theme, and in a dark theme the selected segment is solid zinc-500, with its text at 4.5:1', async () => {
     await render(<SegmentedControl id="tc" aria-label="View" options={[{ value: 'a', label: 'List' }, { value: 'b', label: 'Board' }]} defaultValue="a" />);
     const got: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      if (css(el('tc')).backgroundColor !== color('var(--bg-track)')) got.push(`${th} track ${css(el('tc')).backgroundColor}`);
+      if (css(el('tc')).backgroundColor !== color('var(--bg-control-recessed)')) got.push(`${th} track ${css(el('tc')).backgroundColor}`);
       if (th.endsWith('-dark')) {
         const ind = getComputedStyle(el('tc').firstElementChild!, '::after').backgroundColor === 'rgba(0, 0, 0, 0)' ? css(el('tc').firstElementChild).backgroundColor : getComputedStyle(el('tc').firstElementChild!, '::after').backgroundColor;
-        if (ind !== color('var(--bg-track-pressed)')) got.push(`${th} indicator ${ind}`);
+        if (ind !== color('var(--bg-neutral-pressed)')) got.push(`${th} indicator ${ind}`);
         const r = contrast(css(el('tc').querySelectorAll('button')[0]!).color, ind); if (r < 4.5) got.push(`${th} text ${r.toFixed(2)}`);
       }
     }

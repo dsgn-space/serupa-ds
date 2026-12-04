@@ -119,7 +119,7 @@ describe('Meter', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const t = el('tk').querySelector('[role=meter]')!;
-      expect([th, css(t).backgroundColor, /rgba?\([^)]*\)/.exec(css(t).boxShadow)?.[0]]).toEqual([th, color('var(--bg-track)'), color('var(--bg-track)')]);
+      expect([th, css(t).backgroundColor, /rgba?\([^)]*\)/.exec(css(t).boxShadow)?.[0]]).toEqual([th, color('var(--bg-control-recessed)'), color('var(--bg-control-recessed)')]);
     }
   });
 

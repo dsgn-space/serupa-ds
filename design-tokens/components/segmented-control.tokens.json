@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg-track}",
+        "$value": "{color.bg-control-recessed}",
         "$description": "The track behind the segments: the same track color as Switch and Slider (zinc-200 in light, zinc-700 in dark).",
         "$extensions": {
           "com.serupa": {
@@ -34,8 +34,8 @@
       },
       "indicator-dark": {
         "$type": "color",
-        "$value": "{color.bg-track-pressed}",
-        "$description": "The selected segment's background in a dark theme: the held-track color (zinc-500), two steps lighter than the zinc-700 track, so it stands out as white does on the light track (white text keeps 4.5:1 on it).",
+        "$value": "{color.bg-neutral-pressed}",
+        "$description": "The selected segment's background in a dark theme: solid zinc-500, so it stands out on the translucent track as white does in light, whatever surface the control is on, and white text keeps 4.5:1 on it.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--segmented-control-indicator-dark"

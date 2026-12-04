@@ -252,18 +252,6 @@
     "text-warning": {
       "css": "{fg-warning}",
       "description": "Deprecated: the old name of `fg-warning`."
-    },
-    "track": {
-      "css": "{bg-track}",
-      "description": "Deprecated: the old name of `bg-track`."
-    },
-    "track-hover": {
-      "css": "{bg-track-hover}",
-      "description": "Deprecated: the old name of `bg-track-hover`."
-    },
-    "track-pressed": {
-      "css": "{bg-track-pressed}",
-      "description": "Deprecated: the old name of `bg-track-pressed`."
     }
   },
   "shadow": {
