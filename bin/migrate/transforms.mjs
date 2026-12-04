@@ -248,7 +248,7 @@ export const TOKENS_20 = {
 };
 // 21.0.0 cuts the color tokens to a smaller set named for their job: bg- for a fill, fg- for text and icons,
 // border- for an edge (surface-raised is bg-raised, text-muted fg-muted, field-border border-control). Each old name and
-// its new one; the old names stay, deprecated, until 22.0.0. A name whose uses went two ways maps to the common one,
+// its new one; the surface and field names are removed in 21.0.0, the others stay, deprecated, until 22.0.0. A name whose uses went two ways maps to the common one,
 // and serupa-migrate lists each place it changed, with the other (SPLIT_21).
 export const TOKENS_21 = {
   'background': 'bg', 'border-disabled': 'border-control', 'border-picture': 'picture-edge',

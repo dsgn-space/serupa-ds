@@ -1199,7 +1199,7 @@
 
 /* ---------------------------------------------------------------
    Backgrounds: Background utilities.
-   Colors are the role colors (bg-bg-raised, bg-bg-brand), white and black; the names before 21.0.0 (bg-surface) still work until 22.0.0.
+   Colors are the role colors (bg-bg-raised, bg-bg-brand), white and black; the surface and field names before 21.0.0 (bg-surface) are gone; the other old names still work until 22.0.0.
    --------------------------------------------------------------- */
 
 /* background-attachment */
@@ -3468,12 +3468,6 @@
 .placeholder-secondary-hover::placeholder { color: var(--bg-neutral-hover); }
 .placeholder-success::placeholder { color: var(--bg-success); }
 .placeholder-success-subtle::placeholder { color: var(--bg-success-subtle); }
-.placeholder-surface::placeholder { color: var(--bg-raised); }
-.placeholder-surface-inverse::placeholder { color: var(--bg-inverse); }
-.placeholder-surface-muted::placeholder { color: var(--bg-sunken); }
-.placeholder-field::placeholder { color: var(--bg-control); }
-.placeholder-field-border::placeholder { color: var(--border-control); }
-.placeholder-field-border-hover::placeholder { color: var(--border-control-hover); }
 .placeholder-placeholder::placeholder { color: var(--fg-muted); }
 .placeholder-overlay::placeholder { color: var(--backdrop); }
 .placeholder-text::placeholder { color: var(--fg); }
