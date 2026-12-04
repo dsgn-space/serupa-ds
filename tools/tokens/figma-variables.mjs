@@ -62,6 +62,7 @@ export function figmaVariables(dir = path.join(P, 'design-tokens')) {
   for (const th of themes) {
     // A theme sets the alias colors only.
     for (const [p, tok] of walk({ color: loadTheme(dir, th).color })) {
+      if ('$deprecated' in tok) continue;   // a deprecated name stays out of the design file
       const name = p.join('/');
       if (!alias.has(name)) alias.set(name, { collection: COLLECTIONS.themes, name, type: 'COLOR', description: tok.$description || '', css: cssVar(tok, p), values: {} });
       const m = /^\{(.+)\}$/.exec(String(tok.$value));

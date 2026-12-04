@@ -290,6 +290,10 @@ export const SPLIT_21 = {
   'text-brand': '`--fg-brand`, brand text and icons; a brand edge (an outline, a ring, a bar) is `--border-brand`',
   'text-brand-hover': '`--fg-brand-hover`; a brand edge is `--border-brand`, which doesn\'t change on hover',
 };
+// A name 20.0.0 gave that 21.0.0 removed, with no deprecated name left: the token that looks the same, and why.
+export const REMOVED_21 = {
+  'surface-highlight-indicator': ['bg-overlay-hover', 'removed: the bar at the start of a highlighted item matched the highlight, `--bg-overlay-hover`, and with more contrast it is `--fg`. Check whether this one needs a bar at all'],
+};
 // The utility class families made from every color token (tools/utilities/families.mjs: bg-surface-brand).
 const COLOR_CLASSES = 'text|decoration|bg|border|divide|outline|shadow|ring-offset|ring|accent|caret|scrollbar-thumb|scrollbar-track|fill|stroke';
 
@@ -866,10 +870,11 @@ export const TRANSFORMS = [
     run(src) {
       let count = 0;
       const notes = [];
-      const names = Object.keys(TOKENS_21).sort((a, b) => b.length - a.length).join('|');
+      const names = [...Object.keys(TOKENS_21), ...Object.keys(REMOVED_21)].sort((a, b) => b.length - a.length).join('|');
       const renamed = (name, at, all) => {
         count++;
         if (SPLIT_21[name]) notes.push({ line: lineOf(all, at), message: `\`${name}\` is now ${SPLIT_21[name]}: check which this one is` });
+        if (REMOVED_21[name]) { notes.push({ line: lineOf(all, at), message: `\`${name}\` is ${REMOVED_21[name][1]}` }); return REMOVED_21[name][0]; }
         return TOKENS_21[name];
       };
       // As 20.0.0's: the CSS variable and a token reference; a longer name that only ends the same is left.

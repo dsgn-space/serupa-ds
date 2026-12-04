@@ -27,6 +27,9 @@ const themes = loadThemes(D);
 const themeFiles = ['themes', 'brands'].flatMap((d) => fs.readdirSync(path.join(D, d)).sort().map((f) => [`${d}/${f}`, load(path.join(D, d, f))]));
 const cssOnly = load(path.join(D, 'css-values.json'));
 
+// A CSS-only value is CSS: a bare token reference there ({bg-sunken}) is no value a tool can use.
+const cssRefs = Object.values(cssOnly).filter((g) => g && typeof g === 'object').flatMap((g) => Object.entries(g)).filter(([, v]) => /^\{[^}]+\}$/.test(v?.css ?? ''));
+check('css-values.json holds CSS values, not token references', !cssRefs.length, cssRefs.slice(0, 5).map(([k, v]) => `${k}: ${v.css}`).join(', '));
 const schema = load(path.join(D, 'tokens.schema.json'));
 const TYPES = new Set(schema.$defs.type.enum);   // the format's types, as the schema lists them
 function* tokens(tree, p = []) {

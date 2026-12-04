@@ -598,7 +598,7 @@ export function TokenExplorer() {
   // sb-unstyled: keeps Storybook's docs styles off the controls.
   return <div className="sb-unstyled" style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-token-explorer>
     <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 11rem), 1fr))', alignItems: 'end' }}>
-      <div style={{ gridColumn: '1 / -1', maxWidth: 360 }}><Field label="Find a token"><SearchInput placeholder="Such as primary or Button" value={q} onChange={(e) => setQ(e.target.value)} /></Field></div>
+      <div style={{ gridColumn: '1 / -1', maxWidth: 360 }}><Field label="Find a token"><SearchInput placeholder="Such as bg-brand or Button" value={q} onChange={(e) => setQ(e.target.value)} /></Field></div>
       {select('Brand', brand, setBrand, 'All brands', BRANDS)}
       {select('Mode', mode, setMode, 'All modes', MODES)}
       {select('Category', category, setCategory, 'All categories', Object.entries(CATEGORY))}
