@@ -78,8 +78,8 @@ const Context = /* @__PURE__ */ React.createContext<Settings>(NONE);
 export function SerupaProvider(props: SerupaProviderProps): React.ReactElement {
   const outer = React.useContext(Context), outerSize = React.useContext(ControlSize);
   const { platform } = props;
-  // A locale Intl can't use ("not a locale") leaves the outer one, as no locale does.
-  const locale = props.locale && canonicalLocale(props.locale) ? props.locale : undefined;
+  // A locale Intl can't use ("not a locale") leaves the outer one, as no locale does, with the warning.
+  const locale = usable(props.locale) ? props.locale : undefined;
   const labels = useSameAsBefore(props.labels, 0), icons = useSameAsBefore(props.icons, 1);   // icons={[{ Star }]}: one level deeper
   const languages = useSameAsBefore(props.languages, 0);   // languages={[en, id]}: the same pack modules each render
   const value = React.useMemo<Settings>(() => {
