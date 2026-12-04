@@ -25,6 +25,12 @@ t('a rule for the root puts the attribute on the root',
 const middle = flat(w('@media screen and (prefers-reduced-motion: reduce) and (min-width: 1px) { .srp-a { scale: none; } }'));
 t('a reduce condition between two others leaves a query that still parses: "screen and (min-width: 1px)"',
   middle.includes('@media screen and (min-width: 1px) { :where([data-motion="reduce"]) .srp-a'), middle);
+const frames = flat(w('@media (prefers-reduced-motion: reduce) { @keyframes srp-x { from { opacity: 0; } 50% { opacity: 0.5; } to { opacity: 1; } } .srp-a { animation-name: srp-x; } }'));
+t('a @keyframes block in a reduce rule keeps its from, 50% and to', !/data-motion[^{]*\b(from|to|50%)\s*\{/.test(frames) && frames.includes('from { opacity: 0; }') && frames.includes(':where([data-motion="reduce"]) .srp-a'), frames);
+const list = flat(w('@media (prefers-reduced-motion: reduce), print { .srp-a { transition: none; } }'));
+t('a reduce rule in a list of queries copies without a condition, not as "@media , print"', !/@media\s*,/.test(list) && list.includes('} :where([data-motion="reduce"]) .srp-a { transition: none; }'), list);
+const lists = flat(w('@media (hover: hover) and (prefers-reduced-motion: reduce), print { .srp-a { scale: none; } }'));
+t('in a list, the queries with the condition keep their other conditions on the copy', lists.includes('@media (hover: hover) { :where([data-motion="reduce"]) .srp-a'), lists);
 const notReduce = flat(w('@media not (prefers-reduced-motion: reduce) { .srp-a { scale: 1.1; } }'));
 t('"not (prefers-reduced-motion: reduce)" is kept off inside the attribute, like no-preference, and its query stays whole',
   notReduce === '@media not (prefers-reduced-motion: reduce) { .srp-a:not(:where([data-motion="reduce"], [data-motion="reduce"] *)) { scale: 1.1; } }', notReduce);

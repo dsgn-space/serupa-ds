@@ -31,6 +31,10 @@ try {
   }
   const ok = cli('page.html', '-o', 'out.css');
   t('a correct command still writes the file', ok.status === 0 && fs.existsSync(path.join(dir, 'out.css')), ok.stderr.slice(0, 300));
+  const negative = cli('page.html', '--keep', '-m-2', '-o', 'neg.css');
+  t('--keep takes a negative utility class (-m-2), not as an option', negative.status === 0, negative.stderr.slice(0, 300));
+  const after = cli('--keep', 'foo', '--components', 'page.html', '-o', 'after.css');
+  t('--components ends the --keep list: the source after it is a source', after.status === 0, after.stderr.slice(0, 300));
 
   // Links in a source folder: a linked file is read; a link to a folder whose name looks like a source, and a link
   // back up the tree, are skipped.
@@ -60,6 +64,10 @@ try {
   const nested = purge('.srp-button-group > :is(.srp-btn--primary, .srp-btn--primary + :not(.srp-btn)) + .srp-btn--primary, .srp-btn { color: red }', new Set(), new Set(['srp-button-group']));
   t('splits a selector list only at its top-level commas', nested.trim() === '.srp-btn { color: red }', nested);
   const kept = purge('.srp-btn:is(.a, .b + :not(.c)), .srp-x[title="1,2"] { color: red }', new Set(['a', 'b', 'c']));
+  const either = purge(':is(.srp-btn, .link) { cursor: pointer } :where(.grid, .flex) > p { margin: 0 } :is(.nope, .gone) { color: red } .grid:not(.unused) { gap: 0 }', new Set(['grid']), new Set(['srp-btn']));
+  t('keeps an :is() or :where() rule when any one of its selectors is used, and reads :not() as needing nothing', either.includes(':where(.grid, .flex) > p') && either.includes('.grid:not(.unused)') && !either.includes('.nope') && !either.includes(':is(.srp-btn'), either);
+  const one = purge(':is(.srp-btn, .link) { cursor: pointer }', new Set(['link']));
+  t('…a used utility in an :is() keeps the rule though a component beside it is dropped', one.includes(':is(.srp-btn, .link)'), one);
   t('keeps a selector whose parentheses or attribute value hold commas, whole', kept.includes('.srp-btn:is(.a, .b + :not(.c))') && kept.includes('.srp-x[title="1,2"]'), kept);
 
   // An attribute selector's text is no class, a "/*" in a string is no comment, and a "{" in a string opens no block.

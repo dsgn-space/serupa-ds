@@ -16,6 +16,7 @@ import { PROJECT, PAGES, FOLDERS, browser, done, fail, inParallel, onlyComponent
 import { sitePages } from '../site/pages.mjs';
 import { siteRoutes } from '../site/head.mjs';
 import { componentProps } from '../site/props.mjs';
+import { usedUtilities } from '../site/vite.config.mjs';
 import { components } from '../build/registry.mjs';
 
 // What sticks out past the right edge of a 320px screen, outside anything that scrolls by itself: the failure names it,
@@ -43,6 +44,11 @@ const R = [];
 const t = (name, ok, detail) => { R.push({ name, ok: !!ok, detail }); return !!ok; };
 
 // ── Without a browser ──────────────────────────────────────────────────────────────────────────────────────────
+// The site keeps the utility classes its pages use, a breakpoint's too: 2xl:flex is .\32 xl\:flex in the CSS.
+{
+  const kept = usedUtilities('.\\32 xl\\:flex { display: flex; }\n.\\32 xs\\:p-2 { padding: 0; }\n.md\\:flex { display: flex; }', new Set(['2xl:flex', 'md:flex']));
+  t('the site keeps a used utility class whose name starts with a digit (2xl:flex) and drops an unused one', kept.includes('32 xl') && kept.includes('md\\:flex') && !kept.includes('32 xs'), kept);
+}
 const pages = sitePages(PROJECT);
 const walk = (dir, out = []) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

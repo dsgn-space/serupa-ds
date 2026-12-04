@@ -4,7 +4,8 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { approved, filesOf, readChanges, sheet } from '../visual-review.mjs';
+import { execFileSync } from 'node:child_process';
+import { approved, filesOf, pushAuth, readChanges, sheet, whyNot } from '../visual-review.mjs';
 import { done, report } from './lib.mjs';
 
 const R = [];
@@ -44,4 +45,19 @@ t('the sheet stops at its limit and says how many more', sheet(changes, null, 1)
 t('the label added after the last commit counts', approved('2026-11-15T17:00:00Z', '2026-11-15T16:59:00Z'));
 t('the label added before the last commit doesn\'t', !approved('2026-11-15T16:00:00Z', '2026-11-15T16:59:00Z'));
 t('no label doesn\'t', !approved(null, '2026-11-15T16:59:00Z'));
+// A push that fails says why without the token: it goes to git in the environment, and the message is masked anyway.
+{
+  const token = 'ghs_' + 'x'.repeat(36), b64 = Buffer.from(`x-access-token:${token}`).toString('base64');
+  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'visual-review-push-'));
+  let message = '';
+  try {
+    execFileSync('git', ['-C', repo, 'init', '-q'], { stdio: 'ignore' });
+    execFileSync('git', ['-C', repo, 'push', '-q', path.join(repo, 'nowhere'), 'HEAD:refs/heads/x'], { encoding: 'utf8', stdio: 'pipe', env: { ...process.env, ...pushAuth(token) } });
+  } catch (e) { message = String(e.message); }
+  fs.rmSync(repo, { recursive: true, force: true });
+  t('a failed push\'s message holds no token', message && !message.includes(token) && !message.includes(b64), message);
+  const leaky = `Command failed: git -C /tmp/v -c http.https://github.com/.extraheader=AUTHORIZATION: basic ${b64} push -q --force\nremote: Repository not found.`;
+  const why = whyNot(leaky, token);
+  t('the warning masks the token and its header, whichever line it quotes', !why.includes(b64) && !why.includes(token) && why.includes('***'), why);
+}
 done(report('Visual review', R));

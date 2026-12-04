@@ -103,6 +103,19 @@ t('bullets alone are one entry each, and plain text is one', JSON.stringify(entr
   t('a removed prop of a beta component with a minor changeset passes', !needs('beta', () => { put('tools/test/baseline-api/Chip.d.ts', api(['tone'])); put('src/components/Chip/Chip.tsx', '/** A chip. @beta */\nexport const Chip = () => null; // tone\n'); put('.changeset/beta.md', bump('minor')); }));
   t('…and the same component once stable needs a major again', needs('stable', () => { put('tools/test/baseline-api/Chip.d.ts', api(['tone', 'size'])); put('src/components/Chip/Chip.tsx', '/** A chip. */\nexport const Chip = () => null;\n'); put('.changeset/stable.md', bump('minor')); }) === false
     && needs('stable-remove', () => { put('tools/test/baseline-api/Chip.d.ts', api(['size'])); put('src/components/Chip/Chip.tsx', '/** A chip. */\nexport const Chip = () => null; // size\n'); put('.changeset/stable-remove.md', bump('minor')); }));
+  // main moves on after the branch starts: what main added since is not something the branch removed.
+  {
+    const tok = (names) => JSON.stringify({ color: { tokens: names.map(([n, v]) => ({ name: n, value: v })) } });
+    put('tokens.json', tok([['a', '#000000']])); git('add', '-A'); git('commit', '-qm', 'tokens');
+    const main = git('rev-parse', '--abbrev-ref', 'HEAD').trim();
+    git('checkout', '-qb', 'side');
+    put('tokens.json', tok([['a', '#111111']])); put('.changeset/side.md', bump('patch')); git('add', '-A'); git('commit', '-qm', 'side');
+    git('checkout', '-q', main);
+    put('tokens.json', tok([['a', '#000000'], ['b', '#222222']])); git('add', '-A'); git('commit', '-qm', 'main adds b');
+    git('checkout', '-q', 'side');
+    const r = spawnSync(process.execPath, [path.join(dir, 'tools/changeset-check.mjs'), main], { cwd: dir, encoding: 'utf8' });
+    t('a token main added after the branch started isn\'t read as one the branch removed', r.status === 0, (r.stdout + r.stderr).slice(0, 400));
+  }
   fs.rmSync(dir, { recursive: true, force: true });
 }
 
