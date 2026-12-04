@@ -145,7 +145,7 @@ try {
     t('more contrast gives the stronger primary', got.probe.m.primary === rgb(L['srp-more-bg-brand']) && got.probe.m.primary !== got.probe.l.primary, JSON.stringify(got.probe.m));
     await b.close();
   }
-  // A token that names a themed one (the deprecated --surface is var(--bg-raised)) follows a theme set on a section,
+  // A token that names a themed one (the deprecated --background is var(--bg)) follows a theme set on a section,
   // not only one set on the page.
   {
     const b = await browser();
@@ -156,7 +156,7 @@ try {
     const got = await page.evaluate(() => Object.fromEntries(['dark', 'theme', 'brand', 'more'].map((id) => {
       const p = document.getElementById(id).appendChild(document.createElement('span'));
       const read = (v) => { p.style.color = `var(--${v})`; return getComputedStyle(p).color; };
-      return [id, { alias: read('surface'), to: read('bg-raised'), field: read('field-border'), border: read('border-control') }];
+      return [id, { alias: read('background'), to: read('bg'), field: read('text-muted'), border: read('fg-muted') }];
     })));
     const off = Object.entries(got).filter(([, v]) => v.alias !== v.to || v.field !== v.border);
     t('a deprecated color token follows the theme of the section it is read in', !off.length, JSON.stringify(off));
