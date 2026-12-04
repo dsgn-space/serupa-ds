@@ -66,8 +66,10 @@ export function main(argv) {
     else if (a.startsWith('-')) stop(`unknown option ${a}`);
     else sources.push(a);
   }
-  // The rename runs last: 7.0.0's and 8.0.0's changes find `serupa-ds` in an import or a path, so they go first.
-  const transforms = [...transformsAfter(from), ...(from == null || major(from) < 15 ? packageNameChange() : [])];
+  // The rename runs between: 7.0.0's and 8.0.0's changes find `serupa-ds` in an import or a path, so they go first, and
+  // those from 15.0.0 on find `@diki-stwn/serupa-ds` (19.0.0's VirtualList import), so they go after it.
+  const after = transformsAfter(from), late = (t) => major(t.version) >= 15;
+  const transforms = [...after.filter((t) => !late(t)), ...(from == null || major(from) < 15 ? packageNameChange() : []), ...after.filter(late)];
   if (list) {
     for (const t of transforms) console.log(`${t.version.padEnd(7)} ${t.id.padEnd(24)} ${t.title.replace(/`/g, '')}`);
     return 0;

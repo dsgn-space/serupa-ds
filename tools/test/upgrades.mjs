@@ -9,7 +9,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { PROJECT, read, report, done } from './lib.mjs';
 import { parseChangeset } from '../changesets.mjs';
-import { COMPONENT_TOKENS_REMOVED_16, DEPTH_TOKENS_16, EASINGS_16, EASINGS_NEAREST_16, migrate, MOTION_TOKENS_16, packageNameChange, TOKENS_15, TOKENS_20, TOKENS_21, SPLIT_21, REMOVED_21, TRANSFORMS, transformsAfter } from '../../bin/serupa-migrate.mjs';
+import { removeProp, COMPONENT_TOKENS_REMOVED_16, DEPTH_TOKENS_16, EASINGS_16, EASINGS_NEAREST_16, migrate, MOTION_TOKENS_16, packageNameChange, TOKENS_15, TOKENS_20, TOKENS_21, SPLIT_21, REMOVED_21, TRANSFORMS, transformsAfter } from '../../bin/serupa-migrate.mjs';
 import { majorsIn, nextMajor, upcomingMajor } from '../../docs/upgrades.ts';
 
 const R = [];
@@ -68,6 +68,11 @@ const one = (label, src, want, file, upTo, from = null) => { const r = fix(src, 
 one('IconButton noTitle → hideTitle, also with a value', '<IconButton icon="x" noTitle label="Close" /><IconButton noTitle={!wide} />', '<IconButton icon="x" hideTitle label="Close" /><IconButton hideTitle={!wide} />');
 one('a > or quote inside a value doesn\'t end the tag', `<IconButton label={a > b ? "x>y" : 'it\\'s'} onClick={() => { if (a > 1) go(); }}\n  noTitle\n/>`, `<IconButton label={a > b ? "x>y" : 'it\\'s'} onClick={() => { if (a > 1) go(); }}\n  hideTitle\n/>`);
 one('the same word in a value or in another component is left', '<IconButton label="noTitle" /><IconButtonGroup noTitle /><Button noTitle />', '<IconButton label="noTitle" /><IconButtonGroup noTitle /><Button noTitle />');
+one('a type argument named like the component is no tag: useRef<Accordion>(null) is left', 'const r = useRef<Accordion>(null);\n<Accordion />', 'const r = useRef<Accordion>(null);\n<Accordion selectionMode="single" />', 'a.tsx', 17, '16.0.0');
+{
+  const r = removeProp('<Badge\n  tone="x" // note\n  removed other\n/>', 'Badge', 'removed');
+  t('a prop removed after a line ending in a // comment leaves the props after it out of the comment', r.text === '<Badge\n  tone="x" // note\n  other\n/>', JSON.stringify(r.text));
+}
 one('Table captionHidden → hideCaption', '<Table caption="Orders" captionHidden>', '<Table caption="Orders" hideCaption>');
 one('15.0.0 renames: Tooltip delay, Switch pending, Field layout, Splitter direction, Fab and Toaster position (and 18.0.0 top for top-center), OfflineBanner onChange', '<Tooltip delay={300} /><Switch pending /><Field layout="horizontal" /><Splitter direction="vertical" /><Fab position="top-start" /><Toaster position="top-center" /><OfflineBanner onChange={f} />', '<Tooltip openDelay={300} /><Switch loading /><Field orientation="horizontal" /><Splitter orientation="vertical" /><Fab placement="top-start" /><Toaster placement="top" /><OfflineBanner onOnlineChange={f} />');
 one('15.0.0 renames: Drawer and NotificationCenter side, Table, DataGrid and List busy, Button and Badge loadingText', '<Drawer side="end" /><NotificationCenter side="start" /><Table busy /><DataGrid busy={x} /><List busy /><Button loadingText="Saving" /><Badge loadingText="Syncing" />', '<Drawer placement="end" /><NotificationCenter placement="start" /><Table loading /><DataGrid loading={x} /><List loading /><Button loadingLabel="Saving" /><Badge loadingLabel="Syncing" />');
@@ -293,6 +298,11 @@ try {
   t('without --write it says what it would change and changes nothing', dry.status === 0 && /would change src\/App\.tsx: icon-button-hide-title ×1/.test(dry.stdout) && fs.readFileSync(path.join(tmp, 'src', 'App.tsx'), 'utf8') === '<IconButton noTitle />', dry.stdout + dry.stderr);
   const wet = cli('src', '--from', '12', '--write');
   t('--write changes the file and leaves node_modules alone', wet.status === 0 && fs.readFileSync(path.join(tmp, 'src', 'App.tsx'), 'utf8') === '<IconButton hideTitle />' && fs.readFileSync(path.join(tmp, 'src', 'node_modules', 'x.tsx'), 'utf8').includes('noTitle'), wet.stdout + wet.stderr);
+  // From before 15.0.0 the package is renamed before the later changes run, so those that read its import find it.
+  fs.writeFileSync(path.join(tmp, 'src', 'Old.tsx'), "import { VirtualList } from 'serupa-ds';\n<VirtualList aria-label=\"Rows\" count={9} renderItem={r} />\n");
+  const old = cli('src/Old.tsx', '--from', '14', '--write');
+  const oldText = fs.readFileSync(path.join(tmp, 'src', 'Old.tsx'), 'utf8');
+  t('--from 14 renames the package first, so 19.0.0 swaps the VirtualList import for List', old.status === 0 && /import \{ List, ListVirtualItems \} from '@diki-stwn\/serupa-ds'/.test(oldText) && !/VirtualList\b(?!Items)/.test(oldText.replace('ListVirtualItems', '')), oldText);
   fs.writeFileSync(path.join(tmp, 'src', 'Old.tsx'), '<SerupaProvider labels={{ moreResults: f }}>\n<p className="bg-linear-to-r from-blue-500" />');
   const on13 = cli('src', '--from', '13.0.0');
   t('a 13.x project is told what to check by hand and where the rest is, not just "Nothing to change."', on13.status === 0 && on13.stdout.includes('To check by hand (3)') && /src\/Old\.tsx:2: .*utilities-extra/.test(on13.stdout) && /src\/Old\.tsx:1: .*moreResults/.test(on13.stdout) && /Upgrading page/.test(on13.stdout) && on13.stdout.includes('since 13.x'), on13.stdout);
