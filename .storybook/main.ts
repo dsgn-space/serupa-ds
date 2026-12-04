@@ -23,6 +23,11 @@ const config: StorybookConfig = {
   // CommonMark: without remark-gfm, MDX 3 printed them as raw text.
   addons: ['@storybook/addon-a11y', { name: '@storybook/addon-docs', options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } } }],
   core: { disableTelemetry: true },
+  // Storybook 11 reads the props server-side by default, through the `typescript` package's compiler API, which
+  // TypeScript 7 doesn't have: every props table came out empty. The builder's docgen (below) reads them through
+  // TypeScript 6's instead (tools/typescript/api.mjs). Storybook 12 drops this switch: by then, either TypeScript 7
+  // has its tools API or package.json makes `typescript` TypeScript 6, as Storybook's TypeScript 7 guide shows.
+  features: { docgenServer: false },
   docs: { defaultName: 'Docs' },
   // The props tables (<Controls /> on each Docs page) come from the TypeScript types and their TSDoc, inherited and
   // imported props included. react-docgen, the default, reads only an interface in the same file, so most tables
@@ -49,5 +54,25 @@ const config: StorybookConfig = {
     cfg.css = { ...cfg.css, lightningcss: { ...cfg.css?.lightningcss, exclude: (cfg.css?.lightningcss?.exclude ?? 0) | Features.DirSelector } };
     return cfg;
   },
+  // The docs pages and the Foundations pages keep their reading order; the component groups and the components in
+  // them go A-Z. Stories in one component keep the order of their file. (In preview.tsx's options.storySort until
+  // Storybook 11, which takes it here.)
+  storySorts: [
+    (a, b) => {
+      const order = ['Introduction', 'Getting started', 'Foundations', 'Components', 'Versioning and tools', 'Upgrading', 'Changelog', 'Health'];
+      const foundations = ['Design principles', 'Colors', 'Themes', 'Theme playground', 'Typography', 'Spacing', 'Layout', 'Corner radius', 'Effects and borders', 'Elevation and layers', 'Motion',
+        'Content and voice', 'Data formats', 'Ethical design', 'Accessibility', 'Utility classes', 'Icons'];
+      const at = (list, name) => { const i = list.indexOf(name); return i < 0 ? list.length : i; };
+      const x = a.title.split('/'), y = b.title.split('/');
+      if (x[0] !== y[0]) return at(order, x[0]) - at(order, y[0]);
+      if (x[0] === 'Foundations') return at(foundations, x[1]) - at(foundations, y[1]);
+      if (x[0] !== 'Components') return 0;
+      for (let i = 1; i < Math.min(x.length, y.length); i++) {
+        const c = x[i].localeCompare(y[i], 'en', { sensitivity: 'base' });
+        if (c) return c;
+      }
+      return x.length - y.length;
+    },
+  ],
 };
 export default config;
