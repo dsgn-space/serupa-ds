@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { cdp, page, server, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, press, withMotion, disabledLook, edged } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, press, withMotion, disabledLook } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { Switch } from './Switch';
 
@@ -61,7 +61,9 @@ describe('Switch', () => {
     await setup();
     const s = still(), md = box('md');
     expect([md.tag, md.root, md.comp, md.app, md.w, md.h, md.bg, md.thumb, md.thumbBg, md.startGap, md.fs]).toEqual(['INPUT:checkbox:switch', 'LABEL', 'switch', 'none', 36, 20, color('var(--bg-track)'), 16, color('var(--white)'), 2, '14px']);
-    expect(css(el('md').closest('label')!.querySelector('input + span')).boxShadow).toMatch(/^rgb\(255, 255, 255\) 0px 0px 0px 0px, rgba\(0, 0, 0, [0-9.]+\) 0px 1px/);   // the press stretch's copy, unmoved at rest, then the shadow
+    // One pill under the thumb, as wide as it at rest, carries the shadow: no copy of the thumb beside it.
+    const pill = getComputedStyle(el('md').closest('label')!.querySelector('input + span')!, '::before');
+    expect([pill.width, pill.boxShadow]).toEqual(['16px', expect.stringMatching(/^rgba\(0, 0, 0, [0-9.]+\) 0px 1px/)]);
     expect(parseFloat(md.r)).toBeGreaterThanOrEqual(10);
     expect(md.vGap).toBeLessThan(0.5);
     expect(md.mid).toBeLessThan(1);
@@ -154,10 +156,10 @@ describe('Switch', () => {
     expect([a.id, c.outlineStyle, c.outlineWidth, c.outlineOffset, box('bad').bs]).toEqual(['bad', 'solid', '2px', '2px', 'none']);
   });
 
-  test('invalid: aria-invalid, and a 2px danger edge on the grey off track, so it still reads as off', async () => {
+  test('invalid: aria-invalid, and a 2px danger edge around the outside of the grey off track, so the track keeps its whole fill and still reads as off', async () => {
     await setup();
     await expect.poll(() => box('inv').bg).toBe(color('var(--bg-track)'));
-    expect(css(el('inv')).boxShadow).toBe(`${color('var(--bg-danger)')} 0px 0px 0px 2px inset`);
+    expect(css(el('inv')).boxShadow).toBe(`${color('var(--bg-danger)')} 0px 0px 0px 2px`);
     expect(el('inv').getAttribute('aria-invalid')).toBe('true');
   });
 
@@ -270,7 +272,7 @@ describe('Switch', () => {
   test('the thumb slides and stretches in 100ms (motion-press: feedback for a toggle is 100ms or less, FI1), a press on it springs back over motion-release, and nothing animates with reduced motion', async () => {
     await setup();
     const dur = () => withMotion(() => css(document.querySelector('input + span')).transitionDuration + '|' + css(document.querySelector('[role=switch]')).transitionDuration);
-    expect(dur()).toBe('0.1s, 0.1s, 0.1s, 0.3s|0.1s');
+    expect(dur()).toBe('0.1s, 0.1s, 0.3s|0.1s');
     if (server.browser === 'chromium') {
       const session = cdp() as unknown as { send: (method: string, params: object) => Promise<unknown> };
       await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
@@ -285,12 +287,16 @@ describe('Switch', () => {
     }
   });
 
-  test('contrast in every theme: label and description 4.5:1; tracks on the page, thumbs on their tracks (rest and hover) and the focus ring 3:1', () => {
+  test('contrast in every theme: label and description 4.5:1; the on track on the page (not Yellow Light), thumbs on their tracks (rest and hover) and the focus ring 3:1', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const pairs: Array<[string, string, string, number]> = [['label', 'var(--fg)', 'var(--bg-raised)', 4.5], ['description', 'var(--fg-muted)', 'var(--bg-raised)', 4.5], ['on track, or its edge', edged('var(--bg-brand)'), 'var(--bg-raised)', 3], ['invalid edge', 'var(--bg-danger)', 'var(--bg-raised)', 3], ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3]];
+      const pairs: Array<[string, string, string, number]> = [['label', 'var(--fg)', 'var(--bg-raised)', 4.5], ['description', 'var(--fg-muted)', 'var(--bg-raised)', 4.5], ['invalid edge', 'var(--bg-danger)', 'var(--bg-raised)', 3], ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3]];
       for (const [n, fg, bg, need] of pairs) { const r = contrast(fg, bg); if (r < need) low.push(`${th} ${n} ${r.toFixed(2)}`); }
+      // The on track has no edge (Diki, 4 December 2026), as the off track never had: its fill is 3:1 on the page in
+      // every theme but Yellow Light (about 1.9:1), where the thumb's place says on or off, as it does for the light
+      // gray off track everywhere.
+      if (th !== 'yellow-light' && contrast(color('var(--bg-brand)'), color('var(--bg-raised)')) < 3) low.push(`${th} on track`);
     }
     expect(low).toEqual([]);
   });
@@ -304,11 +310,44 @@ describe('Switch', () => {
     error.mockRestore(); warn.mockRestore();
   });
 
-  test('pressed: while the row is held the track takes its held color, a step past hover (off: track-pressed; on: primary-pressed), and the thumb grows 4px wider toward the middle, a copy of it in its color 4px over (its far edge stays put); not when disabled (ED1)', async () => {
+  test('no edge on the track, on or off, at rest, on hover or held, in every theme: just its fill', async () => {
+    await render(<><Switch id="ne-off">Off</Switch><Switch id="ne-on" defaultChecked>On</Switch></>);
+    const seen: string[] = [];
+    for (const th of THEMES) {
+      document.documentElement.setAttribute('data-theme', th);
+      for (const id of ['ne-off', 'ne-on']) if (css(el(id)).boxShadow !== 'none') seen.push(`${th} ${id} rest: ${css(el(id)).boxShadow}`);
+    }
+    document.documentElement.removeAttribute('data-theme');
+    await userEvent.hover(el('ne-on'));
+    if (css(el('ne-on')).boxShadow !== 'none') seen.push('hover: ' + css(el('ne-on')).boxShadow);
+    const held = await press(el('ne-on').closest('label')!, () => css(el('ne-on')).boxShadow);
+    if (held !== 'none') seen.push('held: ' + held);
+    expect(seen).toEqual([]);
+  });
+
+  test('the icon hides while the thumb is stretched, and comes back when it is let go', async () => {
+    await render(<Switch id="ih" icon defaultChecked>Dark mode</Switch>);
+    const check = () => css(el('ih').closest('label')!.querySelector('svg')).visibility;
+    expect(check()).toBe('visible');
+    (document.activeElement as HTMLElement | null)?.blur();
+    expect(await press(el('ih').closest('label')!, check)).toBe('hidden');
+    expect(check()).toBe('visible');
+  });
+
+  test('held, the off track is one step past its hover color, as the on track is: zinc 200, 300, 400 in light, 700, 600, 500 in dark', () => {
+    const at = (th: string) => { document.documentElement.setAttribute('data-theme', th); return ['--bg-track', '--bg-track-hover', '--bg-track-pressed'].map((n) => color(`var(${n})`)); };
+    const zinc = (th: string, ns: number[]) => { document.documentElement.setAttribute('data-theme', th); return ns.map((n) => color(`var(--zinc-${n})`)); };
+    const got = [at('blue-light'), at('blue-dark')], want = [zinc('blue-light', [200, 300, 400]), zinc('blue-dark', [700, 600, 500])];
+    document.documentElement.removeAttribute('data-theme');
+    expect(got).toEqual(want);
+  });
+
+  test('pressed: while the row is held the track takes its held color, a step past hover (off: track-pressed; on: primary-pressed), and the thumb grows 4px wider toward the middle as one pill (its far edge stays put); not when disabled (ED1)', async () => {
     await render(<><Switch id="ps">Press me</Switch><Switch id="pk" defaultChecked>On</Switch><Switch id="pd" disabled>Off</Switch></>);
     const thumb = (id: string) => el(id).nextElementSibling as HTMLElement;
     const edges = (id: string) => { const t = thumb(id).getBoundingClientRect(), k = el(id).getBoundingClientRect(); return [Math.round(t.left - k.left), Math.round(k.right - t.right)]; };
-    const reach = (id: string) => { const m = /^rgb\([^)]+\) (-?[\d.]+px) 0px 0px 0px/.exec(css(thumb(id)).boxShadow); return m ? m[1] : css(thumb(id)).boxShadow; };
+    // How far the pill reaches past the thumb: + toward the end, - toward the start.
+    const reach = (id: string) => { const t = thumb(id).getBoundingClientRect(), p = getComputedStyle(thumb(id), '::before'); return parseFloat(p.left) < 0 ? -(parseFloat(p.width) - t.width) + 'px' : (parseFloat(p.width) - t.width) + 'px'; };
     const look = (id: string) => [css(el(id)).backgroundColor, css(thumb(id)).scale.replace('none', '1'), css(thumb(id)).width, reach(id), ...edges(id)];
     const rest = look('pd');
     // Each press starts with focus on the page. Under Playwright, Firefox doesn't make a label :active when the press

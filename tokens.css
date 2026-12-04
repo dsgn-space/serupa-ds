@@ -23,7 +23,7 @@
   --bg-neutral-pressed: var(--zinc-300);
   --bg-track: var(--zinc-200);
   --bg-track-hover: var(--zinc-300);
-  --bg-track-pressed: var(--zinc-500);
+  --bg-track-pressed: var(--zinc-400);
   --bg-brand: var(--blue-600);
   --bg-brand-hover: var(--blue-700);
   --bg-brand-pressed: var(--blue-800);
@@ -371,7 +371,7 @@
   --bg-neutral-pressed: var(--zinc-300);
   --bg-track: var(--zinc-200);
   --bg-track-hover: var(--zinc-300);
-  --bg-track-pressed: var(--zinc-500);
+  --bg-track-pressed: var(--zinc-400);
   --bg-success: var(--green-600);
   --bg-success-hover: var(--green-700);
   --bg-success-pressed: var(--green-800);
@@ -462,7 +462,7 @@
   --bg-neutral-pressed: var(--zinc-500);
   --bg-track: var(--zinc-700);
   --bg-track-hover: var(--zinc-600);
-  --bg-track-pressed: var(--zinc-400);
+  --bg-track-pressed: var(--zinc-500);
   --bg-success: #16a34a;
   --bg-success-hover: #15803d;
   --bg-success-pressed: #166534;
@@ -581,7 +581,7 @@
   --bg-neutral-pressed: light-dark(var(--zinc-300), var(--zinc-500));
   --bg-track: light-dark(var(--zinc-200), var(--zinc-700));
   --bg-track-hover: light-dark(var(--zinc-300), var(--zinc-600));
-  --bg-track-pressed: light-dark(var(--zinc-500), var(--zinc-400));
+  --bg-track-pressed: light-dark(var(--zinc-400), var(--zinc-500));
   --bg-brand: light-dark(var(--blue-600), #2b6af2);
   --bg-brand-hover: light-dark(var(--blue-700), #2255df);
   --bg-brand-pressed: light-dark(var(--blue-800), #2346b6);

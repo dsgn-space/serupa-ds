@@ -248,8 +248,8 @@
     },
     "bg-track-pressed": {
       "$type": "color",
-      "$value": "{color.zinc-400}",
-      "$description": "Alias. A Switch's track held down.",
+      "$value": "{color.zinc-500}",
+      "$description": "Alias. A Switch's track held down, one step past bg-track-hover.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-track-pressed"
