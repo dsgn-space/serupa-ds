@@ -138,3 +138,13 @@ describe('TimeZonePicker: current names (GR174)', () => {
     expect(await find('wib')).toContain('Jakarta');
   });
 });
+
+describe('TimeZonePicker: zones={[]} (C31)', () => {
+  test('offers no zones, rather than every zone', async () => {
+    await render(<TimeZonePicker aria-label="Time zone" at={AT} zones={[]} />);
+    input().focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await new Promise((r) => setTimeout(r, 200));
+    expect(document.querySelectorAll('[role="option"]').length).toBe(0);
+  });
+});

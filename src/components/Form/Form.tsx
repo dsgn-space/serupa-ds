@@ -272,10 +272,11 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     if (run !== L.run) return;
     showFor(keys, flat);
     for (const k of keys) {
+      // A check still waiting is for a value that has changed since: it goes, whether or not this one is checked.
+      window.clearTimeout(L.waits.get(k)); L.waits.delete(k);
       if (shows(at(L.issues, k)) || !at(latestRef.current.checks, k)) continue;
       const known = L.found.get(k);
       if (known && known.value === stamp(flat.get(k))) continue;
-      window.clearTimeout(L.waits.get(k));
       L.waits.set(k, window.setTimeout(() => {
         const p = check(k, L.flat);
         if (p) void p.then(() => showFor([k], L.flat));
@@ -323,7 +324,7 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
         return server === s.server && dirty === s.dirty ? null : { server, dirty };
       });
       const cb = latestRef.current.onEdit;
-      if (cb) cb(L.nested);
+      if (cb && !first) cb(L.nested);   // the first read is the form as it came, not an edit
       // A field showing a message is checked again as it changes, and so is every other one showing one: "Confirm
       // password" stops saying they don't match once the password is changed to match it.
       if (L.eager.size) void recheck(Array.from(L.eager), CHECK_WAIT);
@@ -509,10 +510,11 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     discardDraft: () => {
       const key = latestRef.current.draft;
       if (key) { window.clearTimeout(live.current.draftTimer); try { window.localStorage.removeItem(draftKey(key)); } catch { /* storage blocked */ } }
-      live.current.read = false;
+      const L = live.current;
+      L.read = false; L.flat = new Map(); L.eager.clear(); L.found.clear(); L.issues = {};
       setTaken(null);
       setDiscards((d) => d + 1);
-      patch(() => ({ shown: {}, server: {}, failed: false, dirty: false, draftSavedAt: null }));
+      patch(() => ({ shown: {}, server: {}, failed: false, dirty: false, draftSavedAt: null, message: null }));
     },
     dirty: st.dirty,
     submitting: st.submitting,
@@ -530,7 +532,11 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
 
   return (
     <form noValidate {...rest} ref={mergedRef} className={cn('srp-form', className)} data-component="form" aria-busy={st.submitting || undefined}
-      onSubmit={onFormSubmit} onReset={onFormReset} onInput={changed} onChange={changed} onBlur={left}>
+      onSubmit={onFormSubmit}
+      onReset={(e) => { rest.onReset?.(e); onFormReset(); }}
+      onInput={(e) => { rest.onInput?.(e); changed(); }}
+      onChange={(e) => { rest.onChange?.(e); changed(); }}
+      onBlur={(e) => { rest.onBlur?.(e); left(e); }}>
       <FormContext.Provider value={handle}>
         <StoreContext.Provider value={store}>
           <FormInternals.Provider value={internals}>

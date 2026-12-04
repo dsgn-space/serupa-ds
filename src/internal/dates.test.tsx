@@ -136,3 +136,21 @@ describe('day arithmetic', () => {
     expect([toDay('2026-02-31'), toDay('2026-13-01'), toDay('10/05/2026'), toDay(''), toDay(new Date(NaN)), toDay(42)]).toEqual([null, null, null, null, null, null]);
   });
 });
+
+describe('Years before 100 and other calendars (bug hunt C05, C06)', () => {
+  test('a day in years 0 to 99 stays in its year through day, addDays, addMonths, startOfMonth and compare', () => {
+    const d50 = toDay('0050-06-15')!;
+    expect(isoDate(addDays(d50, 1))).toBe('0050-06-16');
+    expect(isoDate(addMonths(d50, 1))).toBe('0050-07-15');
+    expect(isoDate(startOfMonth(d50))).toBe('0050-06-01');
+    expect(isoDate(toDay(d50)!)).toBe('0050-06-15');
+    expect(compare(d50, toDay('1900-01-01')!)).toBeLessThan(0);
+  });
+  test('a Persian or Thai Buddhist date with its month as a word, or as digits alone, is the Gregorian day it names', () => {
+    const read = (t: string, l: string) => { const d = parseDate(t, l); return d && isoDate(d); };
+    expect(read('15 فروردین 1405', 'fa-IR')).toBe('2026-04-04');
+    expect(read('14050115', 'fa-IR')).toBe('2026-04-04');
+    expect(read('12 พฤษภาคม 2569', 'th-TH')).toBe('2026-05-12');
+    expect(read('24102569', 'th-TH')).toBe('2026-10-24');
+  });
+});

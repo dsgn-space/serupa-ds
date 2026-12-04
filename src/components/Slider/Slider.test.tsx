@@ -726,3 +726,12 @@ describe('Slider inputs', () => {
     expect(onCommit).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Slider: pointer handlers it is given (C29)', () => {
+  test('onPointerUp runs, as onPointerDown and onPointerCancel do', async () => {
+    const ups: number[] = [];
+    await render(<Slider id="pu" aria-label="Volume" defaultValue={50} onPointerUp={() => ups.push(1)} />);
+    await drag(el('pu'), at('pu', 0.3), at('pu', 0.6));
+    expect(ups.length).toBe(1);
+  });
+});

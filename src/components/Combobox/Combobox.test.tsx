@@ -1304,3 +1304,14 @@ test('mounting with a long option list renders once: neither the mount nor a ren
     expect([copies.length, el('many').value]).toEqual([0, 'Option 5']);
   } finally { globalThis.Map = Real; }
 });
+
+describe('Combobox: freeText with options whose value and label differ (C19)', () => {
+  test('the typed text matching an option’s label marks that option selected', async () => {
+    await render(<Combobox id="ftl" aria-label="City" freeText options={[{ value: 'jkt', label: 'Jakarta' }, { value: 'bdg', label: 'Bandung' }]} defaultValue="Jakarta" />);
+    el('ftl').focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.poll(() => st('ftl').open).toBe('true');
+    const list = el('ftl').closest('[data-component=combobox]')!.querySelector('[role=listbox]')!;
+    expect([...list.querySelectorAll('[role=option]')].map((o) => o.getAttribute('aria-selected'))).toEqual(['true', 'false']);
+  });
+});
