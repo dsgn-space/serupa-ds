@@ -41,6 +41,7 @@ const VARIANTS: readonly CardVariant[] = ['outline', 'elevated', 'filled'];
 const PADDINGS: readonly CardPadding[] = ['none', 'sm', 'md', 'lg'];
 
 // The clicks a card passes on to its link. Each bubbles back up through the card, and isn't a second click.
+// module state: it holds only Event objects, which belong to one page and are let go with them, so requests never share an entry.
 const FORWARDED = /* @__PURE__ */ new WeakSet<Event>();
 
 function CardRender({ ref, ...props }: CardProps & React.RefAttributes<HTMLElement>) {

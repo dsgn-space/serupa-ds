@@ -425,10 +425,10 @@ describe('Card href: a control that places its own parts', () => {
 describe('Card with a link and onClick (bug hunt C22)', () => {
   test('one click on its body calls the card\'s onClick, and an ancestor\'s, once', async () => {
     const n = { card: 0, outer: 0, link: 0 };
-    await render(<div onClick={() => { n.outer++; }}>
+    const s = await render(<div onClick={() => { n.outer++; }}>
       <Card href="#c22" aria-label="Project" onClick={() => { n.card++; }}><CardBody><span id="c22-body">Body text</span></CardBody></Card>
     </div>);
-    document.querySelector<HTMLAnchorElement>('.srp-card__link')!.addEventListener('click', (e) => { n.link++; e.preventDefault(); });
+    s.getByRole('link', { name: 'Project' }).element().addEventListener('click', (e) => { n.link++; e.preventDefault(); });
     await userEvent.click(el('c22-body'));
     expect(n).toEqual({ card: 1, outer: 1, link: 1 });
   });
