@@ -53,7 +53,7 @@ const CASES = [
     [['Tab', ['free', 'radio', 'checked|selected']], ['ArrowDown', ['pro', 'checked|selected']]]],
   ['Select: name and role of the native select',
     "h(S.Select, { 'aria-label': 'Country', options: ['Indonesia', 'Japan', 'Kenya'] })",
-    [['Tab', ['country', 'combo box|combobox|pop-up|popup|menu button']]]],
+    [['Tab', ['country', 'combo box|combobox|pop-up|popup|pop up|menu button']]]],
   ['Slider: name, role and value; an arrow says the new value',
     "h(S.Slider, { 'aria-label': 'Volume', defaultValue: 50 })",
     [['Tab', ['volume', 'slider', '50']], ['ArrowRight', ['51']]]],

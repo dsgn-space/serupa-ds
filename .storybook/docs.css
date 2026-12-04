@@ -107,12 +107,15 @@ html, body { background-color: var(--bg-sunken); }
 
 /* A docs block that scrolls sideways (the contrast matrix) is in the tab order so a keyboard can scroll it: show where focus is. */
 .sbdocs [role="region"][tabindex="0"]:not([class*="srp-"]):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-/* A token table or swatch grid wider than the page scrolls in its own box (Wide in docs/blocks.tsx), not the page. */
-/* Scrolls only once its content is wider than the page (Wide in docs/blocks.tsx), so a page that fits lays out as before.
-   A box that scrolls keeps its child's margins inside; the table's 16px goes on the box, so it still collapses with the text around it. */
-.sb-wide--scrolls { overflow-x: auto; }
-.sb-wide--scrolls:has(> table) { margin-block: 16px; }
-.sb-wide--scrolls > table { margin-block: 0; }
+/* A token table or swatch grid wider than the page scrolls in its own box (Wide in docs/blocks.tsx), not the page.
+   The box always scrolls in CSS: when only the script turned it on, a page that hydrated late in WebKit was 282px
+   too wide at 320px (/foundations/colors, Cross-browser nightly, Nov and Dec 2026); the script only makes it a named,
+   focusable region once its content is wider. A box that scrolls keeps its child's margins inside, so Storybook's
+   16px around a table goes on the box, where it still collapses with the text around it and a page that fits lays
+   out as before (the site's tables have none, so its box takes it only once it scrolls, as it did). */
+.sb-wide { overflow-x: auto; }
+:is(.sbdocs-content .sb-wide, .sb-wide--scrolls):has(> table) { margin-block: 16px; }
+.sb-wide > table { margin-block: 0; }
 .sbdocs-content .sb-copy-guide { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); color: var(--fg-muted); }
 
 /* Reflow (WCAG 1.4.10 on the docs themselves): at 320px, which is a 1280px screen at 400% zoom, a page scrolls
