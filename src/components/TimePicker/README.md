@@ -44,7 +44,7 @@ Drawn from the `Disabled` story.
 | State | Look |
 | --- | --- |
 | Rest | `field` background, 1px `border-control`, the clock button in `fg-muted` |
-| Hover | `border-control-hover`; the clock button under the pointer takes a `bg-raised-hover` fill, `bg-raised-pressed` while pressed |
+| Hover | `border-control-hover`; the clock button under the pointer takes a `bg-overlay-hover` fill, `bg-overlay-pressed` while pressed |
 | Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `bg-control-disabled` background, no hover change; still focusable and selectable; the clock button is off with a plain cursor, so the list of times doesn't open |
@@ -115,12 +115,12 @@ Each is an optional override: set it on the page, a container or one picker. The
 | --- | --- | --- |
 | `--time-picker-button` | `fg-muted` | The clock button's icon (3:1 on the field). |
 | `--time-picker-button-hover` | `fg` | The clock button's icon on hover. |
-| `--time-picker-button-bg-hover` | `bg-raised-hover` | The clock button's background on hover, as the other buttons inside fields. |
-| `--time-picker-button-bg-pressed` | `bg-raised-pressed` | The clock button's background while it's held down, one step past hover. |
-| `--time-picker-list-bg` | `bg-raised` | The list's background. |
+| `--time-picker-button-bg-hover` | `bg-control-hover` | The clock button's background on hover, as the other buttons inside fields. |
+| `--time-picker-button-bg-pressed` | `bg-control-pressed` | The clock button's background while it's held down, one step past hover. |
+| `--time-picker-list-bg` | `bg-overlay` | The list's background. |
 | `--time-picker-list-border` | `border-raised` | The list's outline. |
 | `--time-picker-option-color` | `fg` | A time in the list. |
-| `--time-picker-option-bg-active` | `bg-raised-hover` | The highlighted time (pointer or keyboard). |
+| `--time-picker-option-bg-active` | `bg-overlay-hover` | The highlighted time (pointer or keyboard). |
 | `--time-picker-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
 | `--time-picker-check` | `fg-brand` | The check by the chosen time (3:1 on surface). |
 | `--time-picker-list-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |

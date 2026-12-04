@@ -44,7 +44,7 @@
       },
       "bg": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "The background of variant=\"card\".",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "trigger-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-pressed}",
+        "$value": "{color.bg-raised-pressed}",
         "$description": "A title's fill while it's held down.",
         "$extensions": {
           "com.serupa": {

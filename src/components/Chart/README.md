@@ -130,7 +130,7 @@ Each is an optional override: set it on the page, a container or one Chart. The 
 | Token | Default | Use |
 | --- | --- | --- |
 | `--chart-text` | `fg` | The title and the table's text (4.5:1 on the surface). |
-| `--chart-tip-bg` | `bg-raised` | The tooltip's background. |
+| `--chart-tip-bg` | `bg-overlay` | The tooltip's background. |
 | `--chart-tip-text` | `fg` | The tooltip's text (4.5:1 on tip-bg). |
 | `--chart-series-1` | `chart-1` | Series 1's line, markers and bars. Unset, the page's chart-1. |
 | `--chart-series-2` | `chart-2` | Series 2's line, markers and bars. Unset, the page's chart-2. |

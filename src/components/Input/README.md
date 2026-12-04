@@ -154,8 +154,8 @@ Each is an optional override: set it on the page, a container or one input. The 
 | `--input-invalid` | `border-danger` | Border and ring when invalid |
 | `--input-action` | `fg-muted` | An icon action's icon (3:1 on the field). |
 | `--input-action-hover` | `fg` | An icon action's icon on hover. |
-| `--input-action-bg-hover` | `bg-raised-hover` | An icon action's background on hover. |
-| `--input-action-bg-pressed` | `bg-raised-pressed` | An icon action's background while it's held down, one step past hover. |
+| `--input-action-bg-hover` | `bg-control-hover` | An icon action's background on hover. |
+| `--input-action-bg-pressed` | `bg-control-pressed` | An icon action's background while it's held down, one step past hover. |
 | `--input-action-text` | `fg-brand` | A text action's words, such as Apply (4.5:1 on the field). |
 | `--input-action-text-bg-hover` | `bg-brand-subtle-hover` | A text action's background on hover. |
 | `--input-action-focus-ring` | `focus-ring` | The ring around a focused action. |

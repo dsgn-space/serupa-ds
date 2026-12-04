@@ -113,7 +113,7 @@ Each is an optional override: set it on the page, a container or one EventCalend
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--event-calendar-bg` | `bg` | The background. |
+| `--event-calendar-bg` | `bg-raised` | The background. |
 | `--event-calendar-text` | `fg` | The month's title and the dates (4.5:1 on bg). |
 | `--event-calendar-muted` | `fg-muted` | Weekday names, the dates of other months, "+N more" and the empty agenda (4.5:1 on bg). |
 | `--event-calendar-today` | `fg-brand` | Today's date, in the month and the agenda. |
@@ -130,8 +130,8 @@ Each is an optional override: set it on the page, a container or one EventCalend
 | `--event-calendar-warning-bg` | `bg-warning-subtle` | The fill of a tone="warning" event (its text stays event-text, 4.5:1 on it). |
 | `--event-calendar-danger-tone` | `bg-danger` | The bar at the start of a tone="danger" event. |
 | `--event-calendar-danger-bg` | `bg-danger-subtle` | The fill of a tone="danger" event (its text stays event-text, 4.5:1 on it). |
-| `--event-calendar-more-bg-hover` | `bg-hover` | "+N more" under the pointer. |
-| `--event-calendar-more-bg-pressed` | `bg-pressed` | The "+N more" button's background while it's held down, one step past hover. |
+| `--event-calendar-more-bg-hover` | `bg-raised-hover` | "+N more" under the pointer. |
+| `--event-calendar-more-bg-pressed` | `bg-raised-pressed` | The "+N more" button's background while it's held down, one step past hover. |
 | `--event-calendar-now` | `border-brand` | The line across today at the time now, in the week and day views. |
 
 **Radius**

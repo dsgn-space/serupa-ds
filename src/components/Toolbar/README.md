@@ -99,7 +99,7 @@ Each is an optional override: set it on the page, a container or one Toolbar. Th
 <!-- token-table:start (made from toolbar.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--toolbar-bg` | `bg` | The background, behind the controls. |
+| `--toolbar-bg` | `bg-raised` | The background, behind the controls. |
 | `--toolbar-border` | `border` | The edge round the toolbar's surface, so it reads as one in light themes too. |
 | `--toolbar-text` | `fg` | Text color inherited by plain text inside (4.5:1 on bg). |
 | `--toolbar-radius` | `radius-control` | The corners. Unset, they are concentric with the controls inside: radius-control plus the padding and the 1px edge (11px). |

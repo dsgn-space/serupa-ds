@@ -165,7 +165,7 @@ describe('EmptyState', () => {
     const i = part('edef', 'icon')!, low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      for (const [name, fg, bg, need] of [['title', css(part('edef', 'title')).color, 'var(--bg)', 4.5], ['description', css(part('edef', 'description')).color, 'var(--bg)', 4.5], ['icon', css(i).color, css(i).backgroundColor, 3]] as const) {
+      for (const [name, fg, bg, need] of [['title', css(part('edef', 'title')).color, 'var(--bg-raised)', 4.5], ['description', css(part('edef', 'description')).color, 'var(--bg-raised)', 4.5], ['icon', css(i).color, css(i).backgroundColor, 3]] as const) {
         const r = contrast(fg, bg);
         if (r < need) low.push(`${th} ${name} ${r.toFixed(2)}`);
       }

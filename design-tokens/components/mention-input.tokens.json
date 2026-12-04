@@ -4,7 +4,7 @@
     "color": {
       "listbox-bg": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
+        "$value": "{color.bg-overlay}",
         "$description": "The list's background.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "option-bg-active": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.bg-overlay-hover}",
         "$description": "The highlighted option (hover or arrow keys).",
         "$extensions": {
           "com.serupa": {

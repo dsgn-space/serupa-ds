@@ -286,7 +286,7 @@ describe('Textarea', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const pairs: Array<[string, string, string, number]> = [['text', 'var(--fg)', 'var(--bg-control)', 4.5], ['placeholder', 'var(--fg-muted)', 'var(--bg-control)', 4.5], ['count', 'var(--fg-muted)', 'var(--bg-control)', 4.5], ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3], ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg)', 1.3], ['focus', 'var(--focus-ring)', 'var(--bg)', 3], ['invalid', 'var(--border-danger)', 'var(--bg-control)', 3]];
+      const pairs: Array<[string, string, string, number]> = [['text', 'var(--fg)', 'var(--bg-control)', 4.5], ['placeholder', 'var(--fg-muted)', 'var(--bg-control)', 4.5], ['count', 'var(--fg-muted)', 'var(--bg-control)', 4.5], ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3], ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg-raised)', 1.3], ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3], ['invalid', 'var(--border-danger)', 'var(--bg-control)', 3]];
       for (const [n, fg, bg, need] of pairs) { const r = contrast(fg, bg); if (r < need) low.push(`${th} ${n} ${r.toFixed(2)}`); }
     }
     expect(low).toEqual([]);

@@ -13,7 +13,7 @@
   padding: var(--offline-banner-padding-y, var(--spacing-2)) var(--offline-banner-padding-x, var(--spacing-4));
   border: var(--border-width-1) solid var(--offline-banner-border-color, var(--border-raised));
   border-radius: var(--offline-banner-radius, var(--radius-surface));
-  background: var(--offline-banner-bg, var(--bg-raised));
+  background: var(--offline-banner-bg, var(--bg-overlay));
   color: var(--offline-banner-text, var(--fg));
   box-shadow: var(--offline-banner-shadow, var(--elevation-overlay));
   font-family: var(--font-sans);

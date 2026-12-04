@@ -188,12 +188,12 @@ describe('Radio', () => {
     await expect.poll(() => css(input('x1')).borderTopColor).toBe(color('var(--border-danger)'));
   });
 
-  test('disabled group: every radio disabled, disabled-text, not-allowed; the unchecked one on field-readonly (zinc-900 in dark, not the page\'s recess); clicks do nothing', async () => {
+  test('disabled group: every radio disabled, disabled-text, not-allowed; the unchecked one on bg-control-disabled (a faint white lift in dark, not a dark hole); clicks do nothing', async () => {
     await render(<Grid><RadioGroup id="dis" aria-label="Disabled" disabled defaultValue="p"><Radio id="p" value="p">P</Radio><Radio id="q" value="q">Q</Radio></RadioGroup></Grid>);
     expect([input('p').matches(':disabled'), input('q').matches(':disabled'), disabledLook(wrap('q')), css(wrap('q')).cursor]).toEqual([true, true, 'neutral', 'not-allowed']);
     await expect.poll(() => css(input('q')).backgroundColor).toBe(color('var(--bg-control-disabled)'));
     document.documentElement.setAttribute('data-theme', 'blue-dark');
-    expect(css(input('q')).backgroundColor).toBe(color('var(--zinc-900)'));
+    expect(css(input('q')).backgroundColor).toBe('rgba(255, 255, 255, 0.03)');
     document.documentElement.setAttribute('data-theme', 'blue-light');
     await userEvent.click(input('q'), { force: true });
     expect([input('p').checked, input('q').checked, document.getElementById('dis')!.getAttribute('aria-disabled')]).toEqual([true, false, 'true']);
@@ -263,15 +263,15 @@ describe('Radio', () => {
 
   test('contrast in every theme: label and description 4.5:1; checked fill, dot, focus ring and invalid border 3:1, the soft border 1.3:1', () => {
     expect(lowContrast([
-      ['label', 'var(--fg)', 'var(--bg)', 4.5],
-      ['description', 'var(--fg-muted)', 'var(--bg)', 4.5],
+      ['label', 'var(--fg)', 'var(--bg-raised)', 4.5],
+      ['description', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3],
-      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg)', 1.3],
-      ['checked fill, or its edge where the theme has one', () => edged('var(--bg-brand)'), 'var(--bg)', 3],
+      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg-raised)', 1.3],
+      ['checked fill, or its edge where the theme has one', () => edged('var(--bg-brand)'), 'var(--bg-raised)', 3],
       ['dot on fill', 'var(--fg-on-brand)', 'var(--bg-brand)', 3],
       ['dot on hover fill', 'var(--fg-on-brand)', 'var(--bg-brand-hover)', 3],
-      ['focus', 'var(--focus-ring)', 'var(--bg)', 3],
-      ['invalid', 'var(--border-danger)', 'var(--bg)', 3],
+      ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
+      ['invalid', 'var(--border-danger)', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
 
@@ -324,7 +324,7 @@ describe('Radio', () => {
 
   test('variant card: a checked card\'s border 3:1 on the card and the page, in every theme', () => {
     expect(lowContrast([
-      ['checked card border', 'var(--fg-brand)', 'var(--bg)', 3],
+      ['checked card border', 'var(--fg-brand)', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
 

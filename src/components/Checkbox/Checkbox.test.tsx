@@ -172,10 +172,10 @@ describe('Checkbox', () => {
     const s = css(label('x'));
     expect([disabledLook(label('x')), s.cursor]).toEqual(['neutral', 'not-allowed']);
     expect(css(input('x')).backgroundColor).toBe(color('var(--bg-control-disabled)'));
-    // In dark the unticked box is a step up from the card (field-readonly), not the page's recess, which read as a hole.
+    // In dark the unticked box is a faint white lift over whatever it sits on, never a dark hole.
     for (const th of ['blue-dark', 'violet-dark']) {
       document.documentElement.setAttribute('data-theme', th);
-      expect([th, css(input('x')).backgroundColor]).toEqual([th, color('var(--zinc-900)')]);
+      expect([th, css(input('x')).backgroundColor]).toEqual([th, 'rgba(255, 255, 255, 0.03)']);
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
     expect(label('x').className).toMatch(/srp-checkbox--disabled/);
@@ -219,15 +219,15 @@ describe('Checkbox', () => {
 
   test('contrast in every theme: label and description 4.5:1; checked fill, focus ring and invalid border 3:1, the soft border 1.3:1; the check 4.5:1 on its fill', () => {
     expect(lowContrast([
-      ['label', 'var(--fg)', 'var(--bg)', 4.5],
-      ['description', 'var(--fg-muted)', 'var(--bg)', 4.5],
+      ['label', 'var(--fg)', 'var(--bg-raised)', 4.5],
+      ['description', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3],
-      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg)', 1.3],
-      ['checked fill, or its edge where the theme has one', () => edged('var(--bg-brand)'), 'var(--bg)', 3],
+      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg-raised)', 1.3],
+      ['checked fill, or its edge where the theme has one', () => edged('var(--bg-brand)'), 'var(--bg-raised)', 3],
       ['check on fill', 'var(--fg-on-brand)', 'var(--bg-brand)', 4.5],
       ['check on hover fill', 'var(--fg-on-brand)', 'var(--bg-brand-hover)', 4.5],
-      ['focus ring', 'var(--focus-ring)', 'var(--bg)', 3],
-      ['invalid border', 'var(--border-danger)', 'var(--bg)', 3],
+      ['focus ring', 'var(--focus-ring)', 'var(--bg-raised)', 3],
+      ['invalid border', 'var(--border-danger)', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
 });
@@ -412,7 +412,7 @@ describe('CheckboxGroup', () => {
     b!.blur();
     expect([b!.hasAttribute('data-key-focus'), css(card(b!)).outlineStyle]).toEqual([false, 'none']);
     await expect.element(page.getByRole('checkbox', { name: 'Greeting card', exact: true })).toHaveAccessibleDescription('A printed note');
-    expect(lowContrast([['checked card border', 'var(--fg-brand)', 'var(--bg)', 3]])).toEqual([]);
+    expect(lowContrast([['checked card border', 'var(--fg-brand)', 'var(--bg-raised)', 3]])).toEqual([]);
   });
 
   test('a card clicked in Safari, where the label passes the click on to its box with detail 0 as a key would, shows no keyboard ring', async () => {

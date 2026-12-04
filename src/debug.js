@@ -110,10 +110,12 @@
     PAIRS.forEach(function (p) {
       var fg = computed.getPropertyValue('--' + p[0]).trim(), bg = computed.getPropertyValue('--' + p[1]).trim();
       if (!fg || !bg) return;
-      var back = paint(bg), a = luminance(paint(fg, back)), b = luminance(back);
+      // A translucent fill (bg-control) is drawn over the surface the pair names (p[4]).
+      var under = p[4] ? computed.getPropertyValue('--' + p[4]).trim() : '';
+      var back = paint(bg, under ? paint(under) : null), a = luminance(paint(fg, back)), b = luminance(back);
       var raw = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
       var ratio = Math.floor(raw * 100) / 100;
-      out.push({ foreground: '--' + p[0], background: '--' + p[1], ratio: ratio, needs: p[2], what: p[3], ok: raw >= p[2] });
+      out.push({ foreground: '--' + p[0], background: '--' + p[1] + (p[4] ? ' over --' + p[4] : ''), ratio: ratio, needs: p[2], what: p[3], ok: raw >= p[2] });
     });
     return out;
   }

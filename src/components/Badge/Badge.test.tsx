@@ -40,7 +40,7 @@ const rgb = (c: string): RGBA => { const m = (c.match(/[\d.]+/g) || []).map(Numb
 const lum = (c: RGBA) => { const v = c.slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0]! + 0.7152 * v[1]! + 0.0722 * v[2]!; };
 const over = (fg: RGBA, bg: RGBA): RGBA => (fg[3] >= 1 ? fg : fg.map((x, i) => (i < 3 ? x * fg[3] + bg[i]! * (1 - fg[3]) : 1)) as RGBA);
 const ratio = (a: RGBA, b: RGBA) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x! + 0.05) / (y! + 0.05); };
-const surface = () => rgb(color('var(--bg)'));
+const surface = () => rgb(color('var(--bg-raised)'));
 // White on the success and warning fills is 3.3:1 and 3.2:1, held to 3:1: a deliberate exception (tools/tokens/contrast-pairs.mjs).
 const need = (tone: string, variant: string) => (variant === 'solid' && (tone === 'success' || tone === 'warning') ? 3 : 4.5);
 
@@ -131,7 +131,7 @@ function App() {
     <Badge id="ref" ref={badgeRef} className="extra" data-x="y" title="tip">Ref</Badge>
     <div id="tags">{tags.map((t) => <Badge key={t} tone="violet" onRemove={() => { removed.push(t); setTags((x) => x.filter((y) => y !== t)); }}>{t}</Badge>)}</div>
     <Badge id="rmlabel" onRemove={() => {}} removeLabel="Clear filter">Status: open</Badge>
-    <div id="nest" data-theme="blue-dark" style={{ background: 'var(--bg)', padding: '4px' }}>
+    <div id="nest" data-theme="blue-dark" style={{ background: 'var(--bg-raised)', padding: '4px' }}>
       <Badge id="indark" tone="violet">Dark</Badge>
       <div data-theme="blue-light"><Badge id="inlight" tone="violet">Light</Badge></div>
     </div>
@@ -588,7 +588,7 @@ describe('Badge', () => {
 
   test('indicator: dot with no label is a lone 8px dot in the tone\'s solid fill, any variant, with a 2px surface ring; decorative, or role="img" when named; never clickable or removable (warns)', async () => {
     await show();
-    const surf = color('var(--bg-sunken)');   // the page it sits on (--surface-behind)
+    const surf = color('var(--bg)');   // the page it sits on (--surface-behind)
     const m = (id: string) => { const e = el(id), c = css(e); return { tag: e.tagName, kids: e.children.length, w: c.width, h: c.height, r: parseFloat(c.borderTopLeftRadius), bg: c.backgroundColor, ring: c.boxShadow.includes(surf) && /0px 0px 0px 2px/.test(c.boxShadow), hidden: e.getAttribute('aria-hidden'), role: e.getAttribute('role'), v: e.dataset.variant }; };
     const md = m('ind'), sm = m('indsm'), named = m('indnamed'), click = m('indclick');
     expect([md.tag, md.kids, md.w, md.h, md.bg, md.ring, md.hidden, md.v]).toEqual(['SPAN', 0, '8px', '8px', css(tv('danger', 'solid')).backgroundColor, true, 'true', 'indicator']);

@@ -184,7 +184,7 @@ describe('PinInput', () => {
   });
 
   test('contrast in every theme: characters 4.5:1 on the box; focus ring and danger border 3:1 on the surface, the soft border 1.3:1 (under 3:1 on purpose)', async () => {
-    await render(<div style={{ background: 'var(--bg)' }} id="bg"><PinInput id="p" aria-label="Code" defaultValue="1" /><PinInput id="v" aria-label="Bad" invalid /></div>);
+    await render(<div style={{ background: 'var(--bg-raised)' }} id="bg"><PinInput id="p" aria-label="Code" defaultValue="1" /><PinInput id="v" aria-label="Bad" invalid /></div>);
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const b = css(boxes('p')[0]!), surface = css(root('p').parentElement).backgroundColor;

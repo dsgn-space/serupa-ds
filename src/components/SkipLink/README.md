@@ -58,7 +58,7 @@ Each is an optional override: set it on the page, a container or one SkipLink. T
 <!-- token-table:start (made from skip-link.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--skip-link-bg` | `bg-raised` | The shown link's background. |
+| `--skip-link-bg` | `bg-overlay` | The shown link's background. |
 | `--skip-link-text` | `fg-brand` | The link's text (4.5:1 on its background). |
 | `--skip-link-border` | `border` | The shown link's border. |
 | `--skip-link-focus-ring` | `focus-ring` | The focus ring around it while it's shown. |

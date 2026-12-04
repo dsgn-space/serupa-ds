@@ -502,7 +502,7 @@ describe('Sidebar', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const dot = css(el('iinbox').querySelector(DOT)).backgroundColor;
-      for (const [name, on] of [['sidebar', css(el('sb')).backgroundColor], ['bg-raised-hover', color('var(--sidebar-item-bg-active, var(--bg-raised-hover))')]]) {
+      for (const [name, on] of [['sidebar', css(el('sb')).backgroundColor], ['bg-raised-hover', color('var(--sidebar-item-bg-active, var(--bg-overlay-hover))')]]) {
         const r = contrast(dot, on!); n++; if (r < 3) low.push(`${th} on ${name}: ${r.toFixed(2)}`);
       }
     }
@@ -539,7 +539,7 @@ describe('Sidebar', () => {
   test('pressed: an item held down fills with pressed, one step past hover', async () => {
     await render(<App />);
     const i = el('iinbox');
-    await press(i, () => expect.poll(() => css(i).backgroundColor).toBe(color('var(--bg-pressed)')));
+    await press(i, () => expect.poll(() => css(i).backgroundColor).toBe(color('var(--bg-raised-pressed)')));
     await away();
   });
 

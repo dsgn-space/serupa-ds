@@ -161,7 +161,7 @@ describe('Kbd', () => {
     const k = caps('combo')[0]!, plus = el('combo').querySelector(':scope > span')!, low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      for (const [name, fg, bg] of [['label', css(k).color, css(k).backgroundColor], ['+', css(plus).color, 'var(--bg)']] as const) {
+      for (const [name, fg, bg] of [['label', css(k).color, css(k).backgroundColor], ['+', css(plus).color, 'var(--bg-raised)']] as const) {
         const r = contrast(fg, bg);
         if (r < 4.5) low.push(`${th} ${name} ${r.toFixed(2)}`);
       }

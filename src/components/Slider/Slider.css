@@ -31,7 +31,9 @@
   position: absolute; inset-block-start: var(--srp-slider-thumb-top); box-sizing: border-box; inline-size: var(--srp-slider-thumb); block-size: var(--srp-slider-thumb);
   margin-inline-start: calc(var(--spacing-0) - var(--srp-slider-half));
   border: var(--slider-thumb-border-width, var(--border-width-2)) solid var(--slider-thumb-border, var(--border-brand));
-  border-radius: var(--slider-radius, var(--radius-pill)); background: var(--slider-thumb-bg, var(--bg-control));
+  border-radius: var(--slider-radius, var(--radius-pill));
+  /* The field fill is translucent: drawn over the surface behind, so the thumb hides the track under it. */
+  background: linear-gradient(var(--slider-thumb-bg, var(--bg-control)), var(--slider-thumb-bg, var(--bg-control))), var(--slider-thumb-under, var(--surface-behind, var(--bg)));
   box-shadow: var(--slider-thumb-shadow, var(--elevation-part));
   cursor: var(--cursor-grab); transition: scale var(--motion-change-sm) var(--ease-settle);
 }
@@ -54,8 +56,8 @@
 }
 /* Each mark is a zero-wide point on the track; its tick and label center on it in either direction. */
 .srp-slider__mark { position: absolute; inset-block: var(--spacing-0); inline-size: var(--spacing-0); display: flex; justify-content: center; }
-.srp-slider__tick { flex: none; inline-size: var(--border-width-2); background: var(--slider-mark, var(--bg-control)); }
-/* Past the fill, on the light track, a cut in the field's color would barely show: the tick is a line in border-strong there. */
+.srp-slider__tick { flex: none; inline-size: var(--border-width-2); background: var(--slider-mark, var(--surface-behind, var(--bg))); }
+/* Past the fill, on the light track, a cut in the surface's color would barely show: the tick is a line in border-strong there. */
 .srp-slider__tick--off { background: var(--slider-mark-off, var(--border-strong)); }
 .srp-slider__mark-label {
   --srp-slider-under: calc(var(--sizing-full) + var(--srp-slider-half) - var(--srp-slider-track) / 2 + var(--spacing-1));

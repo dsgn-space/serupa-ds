@@ -133,7 +133,7 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
             <EmptyLoadFailed title="Couldn’t load your notifications" onRetry={() => onRetry?.()} headingLevel={2} />
           ) : loading ? (
             // Placeholder rows the shape of a notification; the status above says it's loading, so they're pictures only.
-            <ul role="list" aria-busy="true" aria-label="All notifications" className="m-0 flex list-none flex-col gap-4 rounded-lg border border-border bg-bg p-4">
+            <ul role="list" aria-busy="true" aria-label="All notifications" className="m-0 flex list-none flex-col gap-4 rounded-lg border border-border bg-bg-raised p-4">
               {[0, 1, 2].map((i) => <li key={i}><Skeleton shape="text" size="sm" lines={2} label="" /></li>)}
             </ul>
           ) : !items.length ? (
@@ -155,7 +155,7 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
               ); }} />
             </List>
           ) : (
-            <p className="m-0 rounded-lg border border-border bg-bg p-6 text-center text-fg-muted">No unread notifications. You’re all caught up.</p>
+            <p className="m-0 rounded-lg border border-border bg-bg-raised p-6 text-center text-fg-muted">No unread notifications. You’re all caught up.</p>
           )}
         </Stack>
       </Container>

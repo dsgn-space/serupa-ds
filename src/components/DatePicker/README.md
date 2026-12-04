@@ -65,7 +65,7 @@ For "when" (a meeting, a scheduled post, a delivery slot), pair DatePicker with 
 | State | Look |
 | --- | --- |
 | Rest | `field` background, 1px `border-control`, the calendar button in `fg-muted` |
-| Hover | `border-control-hover`; the calendar button under the pointer takes a `bg-raised-hover` fill, `bg-raised-pressed` while pressed |
+| Hover | `border-control-hover`; the calendar button under the pointer takes a `bg-overlay-hover` fill, `bg-overlay-pressed` while pressed |
 | Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `bg-control-disabled` background, no hover change; still focusable and selectable; the calendar button is off with a plain cursor, so the calendar doesn't open |
@@ -140,10 +140,10 @@ Each is an optional override: set it on the page, a container or one picker. The
 | --- | --- | --- |
 | `--date-picker-button` | `fg-muted` | The calendar button's icon (3:1 on the field). |
 | `--date-picker-button-hover` | `fg` | The calendar button's icon on hover. |
-| `--date-picker-button-bg-hover` | `bg-raised-hover` | The calendar button's background on hover, as the other buttons inside fields (PasswordInput's show and hide, NumberInput's steps). |
-| `--date-picker-button-bg-pressed` | `bg-raised-pressed` | The calendar button's background while it's held down, one step past hover. |
+| `--date-picker-button-bg-hover` | `bg-control-hover` | The calendar button's background on hover, as the other buttons inside fields (PasswordInput's show and hide, NumberInput's steps). |
+| `--date-picker-button-bg-pressed` | `bg-control-pressed` | The calendar button's background while it's held down, one step past hover. |
 | `--date-picker-focus-ring` | `focus-ring` | The calendar button's keyboard focus ring. |
-| `--date-picker-popup-bg` | `bg-raised` | The calendar panel's background. |
+| `--date-picker-popup-bg` | `bg-overlay` | The calendar panel's background. |
 | `--date-picker-popup-text` | `fg` | Text in the calendar panel (the Calendar has its own `--calendar-*` tokens). |
 | `--date-picker-popup-border` | `border-raised` | Its outline. |
 | `--date-picker-popup-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |

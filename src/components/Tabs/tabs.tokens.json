@@ -104,7 +104,7 @@
       },
       "focus-gap-color": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "The gap between the focus ring and the selected pill's fill.",
         "$extensions": {
           "com.serupa": {

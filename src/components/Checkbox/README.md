@@ -173,7 +173,7 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | `--checkbox-description-color` | `fg-muted` | The description |
 | `--checkbox-focus-ring` | `focus-ring` | The focus ring |
 | `--checkbox-invalid` | `border-danger` | Border and focus ring when invalid |
-| `--checkbox-card-bg` | `bg` | A card checkbox's background. |
+| `--checkbox-card-bg` | `bg-raised` | A card checkbox's background. |
 | `--checkbox-card-border` | `border` | A card's border. |
 | `--checkbox-card-border-hover` | `border-control-hover` | A card's border under the pointer. |
 | `--checkbox-card-border-checked` | `border-brand` | A checked card's border, 2px. |

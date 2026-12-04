@@ -243,7 +243,7 @@ export const TOKENS_20 = {
 // its new one; the old names stay, deprecated, until 22.0.0. A name whose uses went two ways maps to the common one,
 // and serupa-migrate lists each place it changed, with the other (SPLIT_21).
 export const TOKENS_21 = {
-  'background': 'bg-sunken', 'border-disabled': 'border-control', 'border-picture': 'picture-edge',
+  'background': 'bg', 'border-disabled': 'border-control', 'border-picture': 'picture-edge',
   'control': 'bg-sunken', 'control-disabled': 'bg-control-disabled', 'control-hover': 'bg-control-hover',
   'control-pressed': 'bg-control-pressed', 'control-raised': 'bg-sunken',
   'control-raised-disabled': 'bg-control-disabled', 'control-raised-hover': 'bg-control-hover',
@@ -255,17 +255,17 @@ export const TOKENS_21 = {
   'field-border-raised-hover': 'border-control-hover', 'field-border-raised-pressed': 'border-control-pressed',
   'field-disabled': 'bg-control-disabled', 'field-placeholder': 'fg-muted', 'field-raised': 'bg-control',
   'field-raised-disabled': 'bg-control-disabled', 'field-raised-placeholder': 'fg-muted',
-  'field-raised-readonly': 'bg-control-disabled', 'field-readonly': 'bg-control-disabled', 'surface': 'bg',
+  'field-raised-readonly': 'bg-control-disabled', 'field-readonly': 'bg-control-disabled', 'surface': 'bg-raised',
   'surface-brand': 'bg-brand', 'surface-brand-hover': 'bg-brand-hover', 'surface-brand-pressed': 'bg-brand-pressed',
   'surface-brand-subtle': 'bg-brand-subtle', 'surface-brand-subtle-hover': 'bg-brand-subtle-hover',
   'surface-brand-subtle-pressed': 'bg-brand-subtle-pressed', 'surface-danger': 'bg-danger',
   'surface-danger-hover': 'bg-danger-hover', 'surface-danger-pressed': 'bg-danger-pressed',
   'surface-danger-subtle': 'bg-danger-subtle', 'surface-danger-subtle-hover': 'bg-danger-subtle-hover',
-  'surface-disabled': 'bg-disabled', 'surface-highlight': 'bg-raised-hover', 'surface-hover': 'bg-hover',
+  'surface-disabled': 'bg-disabled', 'surface-highlight': 'bg-overlay-hover', 'surface-hover': 'bg-raised-hover',
   'surface-info': 'bg-info', 'surface-info-hover': 'bg-info-hover', 'surface-info-subtle': 'bg-info-subtle',
   'surface-info-subtle-hover': 'bg-info-subtle-hover', 'surface-inverse': 'bg-inverse',
-  'surface-pressed': 'bg-pressed', 'surface-raised': 'bg-raised', 'surface-raised-hover': 'bg-raised-hover',
-  'surface-raised-pressed': 'bg-raised-pressed', 'surface-secondary': 'bg-neutral',
+  'surface-pressed': 'bg-raised-pressed', 'surface-raised': 'bg-overlay', 'surface-raised-hover': 'bg-overlay-hover',
+  'surface-raised-pressed': 'bg-overlay-pressed', 'surface-secondary': 'bg-neutral',
   'surface-secondary-hover': 'bg-neutral-hover', 'surface-secondary-pressed': 'bg-neutral-pressed',
   'surface-success': 'bg-success', 'surface-success-hover': 'bg-success-hover',
   'surface-success-subtle': 'bg-success-subtle', 'surface-success-subtle-hover': 'bg-success-subtle-hover',
@@ -862,7 +862,7 @@ export const TRANSFORMS = [
   },
   {
     version: '21.0.0', id: 'token-names-bg-fg-border', exts: ALL,
-    title: 'Color tokens are bg-, fg- and border-: `--surface` is `--bg`, `--text` `--fg`, `--surface-raised` `--bg-raised`, `--text-muted` `--fg-muted`, `--field` `--bg-control`, `--field-border` `--border-control`, and 80 more (the CSS variable, `color.<name>` and the utility classes: `bg-surface-raised` is `bg-bg-raised`)',
+    title: 'Color tokens are bg-, fg- and border-: `--surface` is `--bg-raised`, `--text` `--fg`, `--surface-raised` `--bg-overlay`, `--text-muted` `--fg-muted`, `--field` `--bg-control`, `--field-border` `--border-control`, and 80 more (the CSS variable, `color.<name>` and the utility classes: `bg-surface-raised` is `bg-bg-overlay`)',
     run(src) {
       let count = 0;
       const notes = [];

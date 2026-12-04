@@ -66,7 +66,7 @@ Drawn from the `Multiple` story.
 | State | Look |
 | --- | --- |
 | Rest | `field` background, 1px `border-control`, the arrow in `fg-muted` |
-| Hover | `border-control-hover`; the arrow under the pointer takes a `bg-raised-hover` fill, `bg-raised-pressed` while pressed |
+| Hover | `border-control-hover`; the arrow under the pointer takes a `bg-overlay-hover` fill, `bg-overlay-pressed` while pressed |
 | Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `bg-control-disabled` background, no hover change; still focusable and selectable; the arrow is off with a plain cursor, and the list doesn't open |
@@ -155,13 +155,13 @@ Each is an optional override: set it on the page, a container or one combobox. T
 | --- | --- | --- |
 | `--combobox-chevron` | `fg-muted` | The chevron button's icon (3:1 on the field). |
 | `--combobox-chevron-hover` | `fg` | The chevron and × buttons' icon on hover. |
-| `--combobox-chevron-bg-hover` | `bg-raised-hover` | The chevron and × buttons' background on hover. |
-| `--combobox-chevron-bg-pressed` | `bg-raised-pressed` | The chevron button's background while it's held down, one step past hover. |
-| `--combobox-listbox-bg` | `bg-raised` | The list's background. |
+| `--combobox-chevron-bg-hover` | `bg-control-hover` | The chevron and × buttons' background on hover. |
+| `--combobox-chevron-bg-pressed` | `bg-control-pressed` | The chevron button's background while it's held down, one step past hover. |
+| `--combobox-listbox-bg` | `bg-overlay` | The list's background. |
 | `--combobox-listbox-border` | `border-raised` | The list's outline. |
 | `--combobox-option-color` | `fg` | An option's label. |
-| `--combobox-option-bg-active` | `bg-raised-hover` | The highlighted option (hover or arrow keys). Its second line turns to `text` on it. |
-| `--combobox-option-bg-pressed` | `bg-pressed` | An option while it's held down, one step past option-bg-active, as a Menu item is. |
+| `--combobox-option-bg-active` | `bg-overlay-hover` | The highlighted option (hover or arrow keys). Its second line turns to `text` on it. |
+| `--combobox-option-bg-pressed` | `bg-raised-pressed` | An option while it's held down, one step past option-bg-active, as a Menu item is. |
 | `--combobox-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
 | `--combobox-description-color` | `fg-muted` | An option's second line, the group headings, and the empty and loading messages. |
 | `--combobox-check` | `fg-brand` | The check next to the selected option. |

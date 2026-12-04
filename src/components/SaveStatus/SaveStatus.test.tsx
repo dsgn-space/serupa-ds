@@ -115,7 +115,7 @@ describe('SaveStatus', () => {
   });
 
   test('its text, and the error, read 4.5:1 on the page in every theme', async () => {
-    await render(<div style={{ background: 'var(--bg)' }} id="page"><SaveStatus id="ok" status="saved" /><SaveStatus id="bad" status="error" /></div>);
+    await render(<div style={{ background: 'var(--bg-raised)' }} id="page"><SaveStatus id="ok" status="saved" /><SaveStatus id="bad" status="error" /></div>);
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const bg = css(el('page')).backgroundColor;

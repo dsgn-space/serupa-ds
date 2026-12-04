@@ -50,8 +50,8 @@ describe('Quote', () => {
     const src = [...el('c').querySelectorAll('figcaption span')].find((s) => s.textContent === 'Lumen')!;
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      expect(contrast(css(el('c')).color, 'var(--bg)'), th).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(css(src).color, 'var(--bg)'), th).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(css(el('c')).color, 'var(--bg-raised)'), th).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(css(src).color, 'var(--bg-raised)'), th).toBeGreaterThanOrEqual(4.5);
     }
   });
   test('the words keep a reading measure: about 65 characters a line in a wide column, at both sizes', async () => {

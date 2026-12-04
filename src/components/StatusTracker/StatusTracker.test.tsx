@@ -141,12 +141,12 @@ describe('StatusTracker', () => {
 
   test('bars 3:1 on the page, the caption, summary and legend 4.5:1, in every theme', () => {
     expect(lowContrast([
-      ['up', 'var(--bg-success)', 'var(--bg)', 3],
-      ['degraded', 'var(--bg-warning)', 'var(--bg)', 3],
-      ['down', 'var(--bg-danger)', 'var(--bg)', 3],
-      ['caption', 'var(--fg)', 'var(--bg)', 4.5],
-      ['summary', 'var(--fg-muted)', 'var(--bg)', 4.5],
-      ['focus', 'var(--focus-ring)', 'var(--bg)', 3],
+      ['up', 'var(--bg-success)', 'var(--bg-raised)', 3],
+      ['degraded', 'var(--bg-warning)', 'var(--bg-raised)', 3],
+      ['down', 'var(--bg-danger)', 'var(--bg-raised)', 3],
+      ['caption', 'var(--fg)', 'var(--bg-raised)', 4.5],
+      ['summary', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
+      ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
 

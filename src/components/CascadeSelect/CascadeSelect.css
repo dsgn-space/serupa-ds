@@ -43,7 +43,7 @@
   box-sizing: border-box; position: fixed; inset: auto; z-index: var(--cascade-select-z-index, var(--z-popover));
   display: flex; max-inline-size: calc(var(--sizing-screen-w) - var(--spacing-4) - var(--spacing-4)); margin: var(--spacing-0); padding: var(--spacing-1); overflow-x: auto; overscroll-behavior-inline: contain;
   border: var(--border-width-1) solid var(--cascade-select-panel-border, var(--border-raised)); border-radius: var(--cascade-select-panel-radius, var(--radius-surface));
-  background: var(--cascade-select-panel-bg, var(--bg-raised)); --surface-behind: var(--cascade-select-panel-bg, var(--bg-raised)); --border: var(--cascade-select-panel-divider, var(--border-raised)); color: var(--cascade-select-text, var(--fg)); box-shadow: var(--cascade-select-panel-shadow, var(--elevation-overlay));
+  background: var(--cascade-select-panel-bg, var(--bg-overlay)); --surface-behind: var(--cascade-select-panel-bg, var(--bg-overlay)); --border: var(--cascade-select-panel-divider, var(--border-raised)); color: var(--cascade-select-text, var(--fg)); box-shadow: var(--cascade-select-panel-shadow, var(--elevation-overlay));
   cursor: default; transform-origin: var(--srp-layer-origin, top);
 }
 /* Motion, as DatePicker's popup: in from @starting-style, out with a fade kept in the top layer; gone at once when
@@ -71,8 +71,8 @@
   cursor: var(--cursor-interactive); overflow-wrap: anywhere; touch-action: manipulation;
 }
 @media (pointer: coarse) { .srp-cascade-select__option { min-block-size: var(--spacing-11); } }   /* 44px to pick on a touch screen, as Menu's items */
-@media (hover: hover) { .srp-cascade-select__option:hover:not([aria-disabled="true"]) { background: var(--cascade-select-option-hover, var(--bg-raised-hover)); } }
-.srp-cascade-select__option:active:not([aria-disabled="true"]) { background: var(--cascade-select-option-bg-pressed, var(--bg-pressed)); }
+@media (hover: hover) { .srp-cascade-select__option:hover:not([aria-disabled="true"]) { background: var(--cascade-select-option-hover, var(--bg-overlay-hover)); } }
+.srp-cascade-select__option:active:not([aria-disabled="true"]) { background: var(--cascade-select-option-bg-pressed, var(--bg-raised-pressed)); }
 /* The chosen path: a tint and a 2px primary bar at the start (right in rtl), at the weight of the others so a long
    name wraps the same once picked. */
 .srp-cascade-select__option { --srp-bar: var(--border-width-2); }

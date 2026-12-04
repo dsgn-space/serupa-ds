@@ -29,14 +29,15 @@
 /** @type {[string, string, number][]} */
 const PAIRS_FOR_BRAND = [
   ['fg', 'bg-brand-subtle', 4.5], ['fg-on-brand', 'bg-brand', 4.5], ['fg-on-brand', 'bg-brand-hover', 4.5],
-  ['bg-brand', 'bg', 3], ['bg-brand', 'bg-sunken', 3], ['bg-brand', 'bg-raised', 3],
-  ['fg-brand', 'bg', 4.5], ['fg-brand', 'bg-sunken', 4.5], ['fg-brand', 'bg-raised', 4.5],
-  ['fg-brand-hover', 'bg', 4.5], ['fg-brand-hover', 'bg-sunken', 4.5], ['fg-brand-hover', 'bg-brand-subtle', 4.5], ['fg-brand', 'bg-brand-subtle', 4.5],
-  ['fg-on-brand', 'bg-brand-pressed', 4.5], ['fg-brand-hover', 'bg-brand-subtle-hover', 4.5], ['fg-brand-pressed', 'bg-brand-subtle-pressed', 4.5], ['bg-brand', 'bg', 3], ['border-brand', 'bg', 3], ['border-brand', 'bg-raised', 3], ['more:fg-on-brand', 'more:bg-brand-pressed', 4.5],
-  ['fg-link-visited', 'bg', 4.5], ['fg-link-visited', 'bg-sunken', 4.5],
-  ['focus-ring', 'bg', 3], ['focus-ring', 'bg-raised', 3], ['focus-ring', 'bg-brand-subtle', 3], ['focus-ring', 'bg-control', 3], ['fg-brand', 'bg-control', 4.5],
-  ['more:fg-brand', 'bg', 7], ['more:fg-brand', 'bg-brand-subtle', 7], ['more:fg-brand-hover', 'bg', 7],
-  ['more:fg-on-brand', 'more:bg-brand', 4.5], ['more:fg-on-brand', 'more:bg-brand-hover', 4.5], ['more:focus-ring', 'bg', 3],
+  ['bg-brand', 'bg', 3], ['bg-brand', 'bg-raised', 3], ['bg-brand', 'bg-sunken', 3], ['bg-brand', 'bg-overlay', 3],
+  ['fg-brand', 'bg', 4.5], ['fg-brand-hover', 'bg', 4.5], ['focus-ring', 'bg', 3],
+  ['fg-brand', 'bg-raised', 4.5], ['fg-brand', 'bg-sunken', 4.5], ['fg-brand', 'bg-overlay', 4.5],
+  ['fg-brand-hover', 'bg-raised', 4.5], ['fg-brand-hover', 'bg-sunken', 4.5], ['fg-brand-hover', 'bg-brand-subtle', 4.5], ['fg-brand', 'bg-brand-subtle', 4.5],
+  ['fg-on-brand', 'bg-brand-pressed', 4.5], ['fg-brand-hover', 'bg-brand-subtle-hover', 4.5], ['fg-brand-pressed', 'bg-brand-subtle-pressed', 4.5], ['bg-brand', 'bg-raised', 3], ['border-brand', 'bg-raised', 3], ['border-brand', 'bg-overlay', 3], ['more:fg-on-brand', 'more:bg-brand-pressed', 4.5],
+  ['fg-link-visited', 'bg-raised', 4.5], ['fg-link-visited', 'bg-sunken', 4.5],
+  ['focus-ring', 'bg-raised', 3], ['focus-ring', 'bg-overlay', 3], ['focus-ring', 'bg-brand-subtle', 3], ['focus-ring', 'bg-control', 3], ['fg-brand', 'bg-control', 4.5],
+  ['more:fg-brand', 'bg-raised', 7], ['more:fg-brand', 'bg-brand-subtle', 7], ['more:fg-brand-hover', 'bg-raised', 7],
+  ['more:fg-on-brand', 'more:bg-brand', 4.5], ['more:fg-on-brand', 'more:bg-brand-hover', 4.5], ['more:focus-ring', 'bg-raised', 3],
 ];
 
 const STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
@@ -87,6 +88,13 @@ function clip([L, C, h]) {
 }
 export const oklchOf = (hex) => rgbToOklch(parseHex(hex));
 const lum = (hex) => { const [r, g, b] = parseHex(hex).map(toLin); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+// A translucent #rrggbbaa drawn over an opaque color, as the screen shows it; an opaque color is itself.
+export const over = (top, under) => {
+  const t = top.replace(/^#/, '');
+  if (t.length < 8) return top;
+  const al = parseInt(t.slice(6, 8), 16) / 255, u = parseHex(under), c = parseHex(`#${t.slice(0, 6)}`);
+  return hexOf(c.map((v, i) => v * al + u[i] * (1 - al)));
+};
 export const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 
 // --- a dark theme's fills ---
@@ -163,7 +171,9 @@ export function brandTheme({ name, color, tokens }) {
 
   for (const mode of ['light', 'dark']) {
     const b = base(mode);
-    const surface = hexAt(b.bg, b), overlay = hexAt(b['bg-raised'], b), raised = hexAt(b['bg-raised'], b), muted = hexAt(b['bg-sunken'], b), field = hexAt(b['bg-control'], b);
+    const page = hexAt(b.bg, b), surface = hexAt(b['bg-raised'], b), overlay = hexAt(b['bg-overlay'], b), raised = overlay, muted = hexAt(b['bg-sunken'], b);
+    // The field fill is translucent in dark: it is checked as drawn over each surface it can sit on.
+    const fields = [page, surface, overlay, muted].map((under) => over(hexAt(b['bg-control'], b), under));
     const light = mode === 'light';
     // White on every fill. Only a dark theme with more contrast, whose fill is a light shade, takes brand 950.
     const on = palette.get('white'), onMore = light ? on : S('950');
@@ -185,7 +195,7 @@ export function brandTheme({ name, color, tokens }) {
     const tints = [subtle, ...['bg-info-subtle', 'bg-success-subtle', 'bg-warning-subtle', 'bg-danger-subtle'].map((n) => hexAt(b[n], b))];
     // In light the fill is the text shade too, so it carries white text; in dark the fill is worked out below. A text
     // action in a field (Input's Apply) is brand text too, so it needs 4.5:1 on the field.
-    const okText = (s) => (!light || contrast(on, S(s)) >= 4.5) && contrast(S(s), surface) >= 4.5 && contrast(S(s), muted) >= 4.5 && contrast(S(s), overlay) >= 4.5 && contrast(S(s), raised) >= 4.5 && contrast(S(s), field) >= 4.5
+    const okText = (s) => (!light || contrast(on, S(s)) >= 4.5) && contrast(S(s), surface) >= 4.5 && contrast(S(s), muted) >= 4.5 && contrast(S(s), overlay) >= 4.5 && contrast(S(s), page) >= 4.5 && fields.every((x) => contrast(S(s), x) >= 4.5)
       && tints.every((x) => contrast(S(s), x) >= 4.5);
     const passes = (s) => !!s && !!next(s) && okText(s) && okText(next(s)) && contrast(S(next(s)), subtle) >= 4.5 && contrast(S(next(s)), subtleHover) >= 4.5 && contrast(S(next(s)), subtleHeld) >= 4.5 && (!light || contrast(on, S(held(next(s)))) >= 4.5);
     // The color itself when it passes, so the buttons are the brand's own; for a near-black seed (950) use 900 in light
@@ -199,8 +209,8 @@ export function brandTheme({ name, color, tokens }) {
     const lightFills = light ? null : [lp, STEPS[STEPS.indexOf(lp) + 1], STEPS[STEPS.indexOf(lp) + 2] ?? STEPS[STEPS.indexOf(lp) + 1]];
     const shift = light ? 0 : darkFillShift(S(lp), raised);
     const fills = light ? [`{${name}-${primary}}`, `{${name}-${next(primary)}}`, `{${name}-${held(next(primary))}}`] : lightFills.map((x) => lighter(S(x), shift));
-    // The ring goes round a field and round an action inside one, so it needs 3:1 on the field's fill too (zinc-800 in dark).
-    const ring = (need) => (s) => contrast(S(s), surface) >= need && contrast(S(s), overlay) >= need && contrast(S(s), subtle) >= need && contrast(S(s), field) >= need;
+    // The ring goes round a field and round an action inside one, so it needs 3:1 on the field's fill too, on every surface.
+    const ring = (need) => (s) => contrast(S(s), page) >= need && contrast(S(s), surface) >= need && contrast(S(s), overlay) >= need && contrast(S(s), subtle) >= need && fields.every((x) => contrast(S(s), x) >= need);
     const focus = order(light ? '400' : '200', light ? '800' : '600').find(ring(3));
     if (!focus) fail(mode, 'a focus ring at 3:1 on the surface');
     const strong = (s) => contrast(S(s), surface) >= 7 && contrast(S(s), subtle) >= 7 && contrast(onMore, S(s)) >= 4.5;
@@ -235,8 +245,11 @@ export function brandTheme({ name, color, tokens }) {
   const low = [];
   for (const [th, v] of Object.entries(themes)) for (const [fg, bg, need] of PAIRS_FOR_BRAND) {
     const pick = (n) => v[n.replace(/^more:/, 'srp-more-')] ?? v[n];
-    const r = contrast(pick(fg), pick(bg));
-    if (r < need - 1e-9) low.push(`${th}: ${fg} on ${bg} ${r.toFixed(2)}:1 (needs ${need})`);
+    // A translucent fill (bg-control) is checked as drawn over each surface it sits on.
+    for (const under of bg === 'bg-control' ? ['bg', 'bg-raised', 'bg-overlay', 'bg-sunken'] : [null]) {
+      const back = under ? over(pick(bg), pick(under)) : pick(bg), r = contrast(over(pick(fg), back), back);
+      if (r < need - 1e-9) low.push(`${th}: ${fg} on ${bg}${under ? ` over ${under}` : ''} ${r.toFixed(2)}:1 (needs ${need})`);
+    }
   }
   if (low.length) throw new Error(`${color} doesn't make themes that pass: ${low.join('; ')}`);
 

@@ -132,26 +132,26 @@ describe('Theme axes', () => {
 describe('Contrast axis', () => {
   // WCAG AAA text (7:1) and stronger boundaries, for people who ask their system for more contrast.
   const pairs: Array<[string, string, string, number]> = [
-    ['text', 'var(--fg)', 'var(--bg)', 7],
-    ['muted text', 'var(--fg-muted)', 'var(--bg)', 7],
+    ['text', 'var(--fg)', 'var(--bg-raised)', 7],
+    ['muted text', 'var(--fg-muted)', 'var(--bg-raised)', 7],
     ['muted text on muted surface', 'var(--fg-muted)', 'var(--bg-sunken)', 7],
     ['placeholder', 'var(--fg-muted)', 'var(--bg-control)', 7],
-    ['border', 'var(--border)', 'var(--bg)', 3],
+    ['border', 'var(--border)', 'var(--bg-raised)', 3],
     ['field border', 'var(--border-control)', 'var(--bg-control)', 4.5],
     // Status text and icons (V6): on the page, on a raised card and on its own subtle fill (an Alert, a Badge).
     ...['success', 'warning', 'danger', 'info'].flatMap((s): Array<[string, string, string, number]> => [
-      [`${s} text`, `var(--fg-${s})`, 'var(--bg)', 7],
-      [`${s} text on a raised surface`, `var(--fg-${s})`, 'var(--bg-raised)', 7],
+      [`${s} text`, `var(--fg-${s})`, 'var(--bg-raised)', 7],
+      [`${s} text on a raised surface`, `var(--fg-${s})`, 'var(--bg-overlay)', 7],
       [`${s} text on its subtle fill`, `var(--fg-${s})`, `var(--bg-${s}-subtle)`, 7],
     ]),
-    ...['success', 'warning', 'info'].map((s): [string, string, string, number] => [`${s} icon`, `var(--fg-${s})`, 'var(--bg)', 4.5]),
+    ...['success', 'warning', 'info'].map((s): [string, string, string, number] => [`${s} icon`, `var(--fg-${s})`, 'var(--bg-raised)', 4.5]),
     // The brand (V6 phase 2): each brand's own stronger shade, for links, the secondary button and the focus ring.
-    ['brand text', 'var(--fg-brand)', 'var(--bg)', 7],
+    ['brand text', 'var(--fg-brand)', 'var(--bg-raised)', 7],
     ['brand text on its tint', 'var(--fg-brand)', 'var(--bg-brand-subtle)', 7],
     ['brand text on hover', 'var(--fg-brand-hover)', 'var(--bg-brand-subtle)', 7],
     ['primary button text', 'var(--fg-on-brand)', 'var(--bg-brand)', 7],
     ['primary button text on hover', 'var(--fg-on-brand)', 'var(--bg-brand-hover)', 7],
-    ['focus ring', 'var(--focus-ring)', 'var(--bg)', 4.5],
+    ['focus ring', 'var(--focus-ring)', 'var(--bg-raised)', 4.5],
   ];
 
   test('data-contrast="more": 7:1 text and stronger borders in every theme', () => {
@@ -193,9 +193,9 @@ describe('Contrast axis', () => {
   test('works with the axes too, and outranks them', () => {
     for (const mode of ['light', 'dark']) {
       axes('violet', mode);
-      const before = contrast('var(--fg-muted)', 'var(--bg)');
+      const before = contrast('var(--fg-muted)', 'var(--bg-raised)');
       root.setAttribute('data-contrast', 'more');
-      expect(contrast('var(--fg-muted)', 'var(--bg)'), mode).toBeGreaterThan(Math.max(before, 7));
+      expect(contrast('var(--fg-muted)', 'var(--bg-raised)'), mode).toBeGreaterThan(Math.max(before, 7));
       root.removeAttribute('data-contrast');
     }
   });
@@ -468,7 +468,7 @@ describe('Density axis', () => {
     } finally { await page.viewport(900, 700); }
   });
 
-  test('a nested data-mode section has its own text color and page fill (bg-sunken), not the page\'s; a class background still wins', async () => {
+  test('a nested data-mode section has its own text color and page fill (bg), not the page\'s; a class background still wins', async () => {
     axes('blue', 'light');
     await render(<div><p id="np-out">Outside</p><section id="np" data-mode="dark"><p id="np-in">Inside</p></section>
       <section id="np2" data-mode="dark" style={{ backgroundColor: 'rgb(1, 2, 3)' }} /></div>);
@@ -476,7 +476,7 @@ describe('Density axis', () => {
     const dark = read(document.getElementById('np')!);
     expect(cs('np-in').color).toBe(dark.fg);
     expect(cs('np-in').color).not.toBe(cs('np-out').color);
-    expect(cs('np').backgroundColor).toBe(dark['bg-sunken']);
+    expect(cs('np').backgroundColor).toBe(dark.bg);
     expect(cs('np2').backgroundColor).toBe('rgb(1, 2, 3)');
   });
 

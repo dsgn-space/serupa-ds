@@ -10,7 +10,7 @@
   gap: var(--stat-tile-gap, var(--spacing-2));
   min-width: var(--spacing-0);
   padding: var(--stat-tile-padding, var(--spacing-5));
-  background: var(--stat-tile-bg, var(--bg)); --surface-behind: var(--stat-tile-bg, var(--bg));
+  background: var(--stat-tile-bg, var(--bg-raised)); --surface-behind: var(--stat-tile-bg, var(--bg-raised));
   border: var(--stat-tile-border-width, var(--border-width-1)) solid var(--stat-tile-border, var(--border));
   border-radius: var(--stat-tile-radius, var(--radius-container));
   box-shadow: var(--stat-tile-shadow, var(--elevation-rest));

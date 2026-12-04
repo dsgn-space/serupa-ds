@@ -42,14 +42,14 @@ describe('Page background', () => {
       '../patterns/Inbox/Inbox.tsx': '<AppShell background="muted" header={x}>', '../patterns/Form/Form.tsx': '<AppShell>' });
     expect(bg).toEqual({ SignIn: 'bg-bg-sunken', Inbox: 'bg-bg-sunken', Form: 'bg-bg' });
   });
-  test('the pages built from Cards draw it: the muted page under a surface header, so each Card stands off the page', async () => {
+  test('the pages built from Cards draw it: the muted page under a raised header, so each Card stands off the page', async () => {
     const pages: [string, React.ReactElement][] = [['AddressBook', <AddressBook />], ['Agenda', <Agenda />], ['Approvals', <Approvals />],
       ['OrderHistory', <OrderHistory />], ['SavedItems', <SavedItems />], ['StatusPage', <StatusPage />], ['StoreLocator', <StoreLocator />]];
     const seen: string[] = [];
     for (const [name, el] of pages) {
       const screen = await render(el);
       const header = document.querySelector('header')!, root = header.parentElement!;
-      seen.push(`${name} ${getComputedStyle(root).backgroundColor === color('var(--bg-sunken)')} ${getComputedStyle(header).backgroundColor === color('var(--bg)')}`);
+      seen.push(`${name} ${getComputedStyle(root).backgroundColor === color('var(--bg-sunken)')} ${getComputedStyle(header).backgroundColor === color('var(--bg-raised)')}`);
       await screen.unmount();
     }
     expect(seen).toEqual(pages.map(([name]) => `${name} true true`));

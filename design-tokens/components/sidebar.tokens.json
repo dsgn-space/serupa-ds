@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "The sidebar's background.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "item-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-hover}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "An item's background on hover: zinc-100 in light themes, as the current page's, so the shade shows on a white sidebar. Only the current page draws the bar, with more contrast.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "item-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-pressed}",
+        "$value": "{color.bg-raised-pressed}",
         "$description": "An item's background while it's pressed, one step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "focus-gap-color": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "The gap between the focus ring and a filled item (the current page, or a hovered or pressed one), so the ring keeps 3:1 against what it touches.",
         "$extensions": {
           "com.serupa": {

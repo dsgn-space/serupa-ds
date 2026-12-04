@@ -80,7 +80,7 @@
 .srp-checkbox--card {
   gap: var(--checkbox-card-gap, var(--spacing-3)); padding: var(--checkbox-card-padding, var(--spacing-4));
   border: var(--checkbox-border-width, var(--border-width-1)) solid var(--checkbox-card-border, var(--border)); border-radius: var(--checkbox-card-radius, var(--radius-surface));
-  background: var(--checkbox-card-bg, var(--bg));
+  background: var(--checkbox-card-bg, var(--bg-raised));
   transition: border-color var(--motion-press) var(--ease-move);
 }
 .srp-checkbox--card .srp-checkbox__label { font-weight: var(--checkbox-card-label-weight, var(--font-medium)); }

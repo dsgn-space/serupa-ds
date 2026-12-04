@@ -143,7 +143,7 @@ describe('AvatarGroup', () => {
       <AvatarGroup id="all">{av(3)}</AvatarGroup>
       <AvatarGroup id="st">{P.slice(0, 3).map((x) => <Avatar key={x} name={x} status="online" />)}</AvatarGroup>
     </Col>);
-    const surface = color('var(--bg-sunken)');   // the page they sit on (--surface-behind)
+    const surface = color('var(--bg)');   // the page they sit on (--surface-behind)
     for (const i of kids(el('max'))) {
       const r = css(i.querySelector(`${AV} > span:first-child`)).boxShadow;
       expect(r).toContain(surface);

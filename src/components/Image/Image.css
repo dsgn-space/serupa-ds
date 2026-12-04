@@ -37,7 +37,7 @@
    three frames wide slides on translate (the compositor) from its last third on the frame to its first. Right to left, it
    sweeps from the right. It's ::before, so the remove button stays above it. */
 .srp-image--loading::before {
-  --srp-image-glint: color-mix(in srgb, var(--image-shine, var(--bg)) var(--opacity-60), transparent);
+  --srp-image-glint: color-mix(in srgb, var(--image-shine, var(--bg-raised)) var(--opacity-60), transparent);
   --srp-image-sweep: calc(var(--sizing-full) * 2 / 3);
   content: "";
   position: absolute;

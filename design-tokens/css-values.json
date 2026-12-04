@@ -2,60 +2,20 @@
   "$description": "Tokens the W3C Design Tokens format (2025.10) has no type for yet: degrees, em, percentages of a box, viewport units, keywords, CSS shorthands, and text shadows (the shadow type in the format always has a spread, which CSS text-shadow does not allow). Use the CSS value as-is.",
   "color": {
     "background": {
-      "css": "{bg-sunken}",
+      "css": "{bg}",
       "description": "Deprecated: the old name of `bg-sunken`."
-    },
-    "border-disabled": {
-      "css": "{border-control}",
-      "description": "Deprecated: the old name of `border-control`."
     },
     "control": {
       "css": "{bg-sunken}",
       "description": "Deprecated: the old name of `bg-sunken`."
     },
-    "control-disabled": {
-      "css": "{bg-control-disabled}",
-      "description": "Deprecated: the old name of `bg-control-disabled`."
-    },
-    "control-hover": {
-      "css": "{bg-control-hover}",
-      "description": "Deprecated: the old name of `bg-control-hover`."
-    },
-    "control-pressed": {
-      "css": "{bg-control-pressed}",
-      "description": "Deprecated: the old name of `bg-control-pressed`."
-    },
     "control-raised": {
       "css": "{bg-sunken}",
       "description": "Deprecated: the old name of `bg-sunken`."
     },
-    "control-raised-disabled": {
-      "css": "{bg-control-disabled}",
-      "description": "Deprecated: the old name of `bg-control-disabled`."
-    },
-    "control-raised-hover": {
-      "css": "{bg-control-hover}",
-      "description": "Deprecated: the old name of `bg-control-hover`."
-    },
-    "control-raised-pressed": {
-      "css": "{bg-control-pressed}",
-      "description": "Deprecated: the old name of `bg-control-pressed`."
-    },
     "field": {
       "css": "{bg-control}",
       "description": "Deprecated: the old name of `bg-control`."
-    },
-    "field-border": {
-      "css": "{border-control}",
-      "description": "Deprecated: the old name of `border-control`."
-    },
-    "field-border-disabled": {
-      "css": "{border-control}",
-      "description": "Deprecated: the old name of `border-control`."
-    },
-    "field-border-hover": {
-      "css": "{border-control-hover}",
-      "description": "Deprecated: the old name of `border-control-hover`."
     },
     "field-border-invalid": {
       "css": "{border-danger}",
@@ -69,30 +29,6 @@
       "css": "{border-danger-pressed}",
       "description": "Deprecated: the old name of `border-danger-pressed`."
     },
-    "field-border-pressed": {
-      "css": "{border-control-pressed}",
-      "description": "Deprecated: the old name of `border-control-pressed`."
-    },
-    "field-border-raised": {
-      "css": "{border-control}",
-      "description": "Deprecated: the old name of `border-control`."
-    },
-    "field-border-raised-disabled": {
-      "css": "{border-control}",
-      "description": "Deprecated: the old name of `border-control`."
-    },
-    "field-border-raised-hover": {
-      "css": "{border-control-hover}",
-      "description": "Deprecated: the old name of `border-control-hover`."
-    },
-    "field-border-raised-pressed": {
-      "css": "{border-control-pressed}",
-      "description": "Deprecated: the old name of `border-control-pressed`."
-    },
-    "field-disabled": {
-      "css": "{bg-control-disabled}",
-      "description": "Deprecated: the old name of `bg-control-disabled`."
-    },
     "field-placeholder": {
       "css": "{fg-muted}",
       "description": "Deprecated: the old name of `fg-muted`."
@@ -101,24 +37,12 @@
       "css": "{bg-control}",
       "description": "Deprecated: the old name of `bg-control`."
     },
-    "field-raised-disabled": {
-      "css": "{bg-control-disabled}",
-      "description": "Deprecated: the old name of `bg-control-disabled`."
-    },
     "field-raised-placeholder": {
       "css": "{fg-muted}",
       "description": "Deprecated: the old name of `fg-muted`."
     },
-    "field-raised-readonly": {
-      "css": "{bg-control-disabled}",
-      "description": "Deprecated: the old name of `bg-control-disabled`."
-    },
-    "field-readonly": {
-      "css": "{bg-control-disabled}",
-      "description": "Deprecated: the old name of `bg-control-disabled`."
-    },
     "surface": {
-      "css": "{bg}",
+      "css": "{bg-raised}",
       "description": "Deprecated: the old name of `bg`."
     },
     "surface-brand": {
@@ -170,11 +94,11 @@
       "description": "Deprecated: the old name of `bg-disabled`."
     },
     "surface-highlight": {
-      "css": "{bg-raised-hover}",
+      "css": "{bg-overlay-hover}",
       "description": "Deprecated: the old name of `bg-raised-hover`."
     },
     "surface-hover": {
-      "css": "{bg-hover}",
+      "css": "{bg-raised-hover}",
       "description": "Deprecated: the old name of `bg-hover`."
     },
     "surface-info": {
@@ -198,19 +122,19 @@
       "description": "Deprecated: the old name of `bg-inverse`."
     },
     "surface-pressed": {
-      "css": "{bg-pressed}",
+      "css": "{bg-raised-pressed}",
       "description": "Deprecated: the old name of `bg-pressed`."
     },
     "surface-raised": {
-      "css": "{bg-raised}",
+      "css": "{bg-overlay}",
       "description": "Deprecated: the old name of `bg-raised`."
     },
     "surface-raised-hover": {
-      "css": "{bg-raised-hover}",
+      "css": "{bg-overlay-hover}",
       "description": "Deprecated: the old name of `bg-raised-hover`."
     },
     "surface-raised-pressed": {
-      "css": "{bg-raised-pressed}",
+      "css": "{bg-overlay-pressed}",
       "description": "Deprecated: the old name of `bg-raised-pressed`."
     },
     "surface-secondary": {

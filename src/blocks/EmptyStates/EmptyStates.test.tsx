@@ -77,7 +77,7 @@ describe('Blocks/Empty states', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const r = contrast(getComputedStyle(text.element()).color, 'var(--bg)');
+      const r = contrast(getComputedStyle(text.element()).color, 'var(--bg-raised)');
       if (r < 4.5) low.push(`${th} ${r.toFixed(2)}`);
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');

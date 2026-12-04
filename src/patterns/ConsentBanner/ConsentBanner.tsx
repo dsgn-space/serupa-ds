@@ -76,7 +76,7 @@ export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       {banner === 'gone' ? null : (
-        <section aria-labelledby="consent-title" className="border-b border-border bg-bg px-4 py-4">
+        <section aria-labelledby="consent-title" className="border-b border-border bg-bg-raised px-4 py-4">
           <div className="mx-auto flex max-w-3xl flex-col gap-3">
             {banner === 'ask' ? (
               <>
@@ -98,7 +98,7 @@ export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps
           </div>
         </section>
       )}
-      <header className="border-b border-border bg-bg px-4 py-3">
+      <header className="border-b border-border bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="md" className="py-8 outline-none" id="main" tabIndex={-1}>
@@ -122,7 +122,7 @@ export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps
           </Card>
         </Stack>
       </Container>
-      <footer className="border-t border-border bg-bg px-4 py-4 text-sm">
+      <footer className="border-t border-border bg-bg-raised px-4 py-4 text-sm">
         <div className="mx-auto flex max-w-3xl flex-wrap gap-x-6 gap-y-2">
           <span>© 2026 Acme</span>
           <Link href={`#${SETTINGS}`}>Cookie settings</Link>

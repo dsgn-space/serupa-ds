@@ -158,14 +158,14 @@ export function ListDetail({ messages = demo, defaultSelected, onSelect, loading
         {loadFailed ? (
           <EmptyLoadFailed title="Couldn’t load your messages" onRetry={() => onRetry?.()} headingLevel={2} />
         ) : loading ? (
-          <section aria-labelledby="messages-title" className="flex min-w-0 flex-col gap-4 rounded-lg border border-border bg-bg p-4">
+          <section aria-labelledby="messages-title" className="flex min-w-0 flex-col gap-4 rounded-lg border border-border bg-bg-raised p-4">
             <Heading level={2} size="lg" id="messages-title">Messages</Heading>
             <ul role="list" aria-busy="true" className="m-0 flex list-none flex-col gap-4 p-0">
               {/* One name for all of them: the first row is named, the others are only pictures. */}
               {[0, 1, 2, 3].map((i) => <li key={i}><Skeleton shape="text" size="sm" lines={2} label={i === 0 ? 'Loading messages' : ''} /></li>)}
             </ul>
           </section>
-        ) : messages.length ? <div className="min-w-0 rounded-lg border border-border bg-bg">
+        ) : messages.length ? <div className="min-w-0 rounded-lg border border-border bg-bg-raised">
           {wide ? (
             <Splitter defaultSize={35} min={25} max={60} separatorLabel="Resize the message list" className="h-96">
               {list}{detail}

@@ -117,7 +117,7 @@ Each is an optional override: set it on the page, a container or one DataGrid. T
 <!-- token-table:start (made from data-grid.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--data-grid-bg` | `bg` | The cells' background. |
+| `--data-grid-bg` | `bg-raised` | The cells' background. |
 | `--data-grid-text` | `fg` | The cells' text (4.5:1 on bg, header-bg and selected-bg). |
 | `--data-grid-border` | `border` | The frame's border. |
 | `--data-grid-line` | `border` | The lines between cells. |

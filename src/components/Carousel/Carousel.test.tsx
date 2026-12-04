@@ -357,8 +357,8 @@ describe('Carousel', () => {
       document.documentElement.setAttribute('data-theme', th);
       const bc = getComputedStyle(arrow('car', 'next'));
       for (const [k, r] of [
-        ['dot', contrast(getComputedStyle(part('car', `${DOTS}:not([aria-current])`), '::before').backgroundColor, 'var(--bg)')],
-        ['current dot', contrast(seen(part('car', `${DOTS}[aria-current="true"]`), '::before'), 'var(--bg)')],
+        ['dot', contrast(getComputedStyle(part('car', `${DOTS}:not([aria-current])`), '::before').backgroundColor, 'var(--bg-raised)')],
+        ['current dot', contrast(seen(part('car', `${DOTS}[aria-current="true"]`), '::before'), 'var(--bg-raised)')],
         ['button icon', contrast(bc.color, bc.backgroundColor)],
       ] as const) { n++; if (r < (k === 'dot' ? 1.3 : 3)) low.push(`${th} ${k}: ${r.toFixed(2)}`); }
     }

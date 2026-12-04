@@ -104,7 +104,7 @@
       },
       "picker-bg": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
+        "$value": "{color.bg-overlay}",
         "$description": "The list of options, where the browser draws it with the page's styles (appearance: base-select).",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "option-bg-active": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.bg-overlay-hover}",
         "$description": "The option under the pointer or the keyboard, as Combobox's.",
         "$extensions": {
           "com.serupa": {

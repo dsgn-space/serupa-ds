@@ -1199,7 +1199,7 @@
 
 /* ---------------------------------------------------------------
    Backgrounds: Background utilities.
-   Colors are the role colors (bg-bg, bg-bg-brand), white and black; the names before 21.0.0 (bg-surface) still work until 22.0.0.
+   Colors are the role colors (bg-bg-raised, bg-bg-brand), white and black; the names before 21.0.0 (bg-surface) still work until 22.0.0.
    --------------------------------------------------------------- */
 
 /* background-attachment */
@@ -1228,7 +1228,7 @@
    page's ring back (GR80): there the fill's text color would be white on white, or near-black on a dark card. The fill
    keeps the page's ring in --srp-page-focus-ring for them. The surface's own ring sits outside it, on the fill. */
 :is(.bg-bg-brand, .bg-bg-brand-hover, .bg-bg-danger, .bg-bg-danger-hover, .bg-bg-inverse) { --srp-page-focus-ring: var(--focus-ring); }
-:is(.bg-bg-brand, .bg-bg-brand-hover, .bg-bg-danger, .bg-bg-danger-hover, .bg-bg-inverse) :is(.bg-bg-sunken, .bg-bg, .bg-bg-raised, .bg-bg-control, .bg-bg-neutral, .bg-bg-brand-subtle, .bg-bg-danger-subtle, .bg-bg-success-subtle, .bg-bg-warning-subtle, .bg-bg-info-subtle, .srp-card, .srp-accordion--card, .srp-list--card, .srp-dialog__panel, .srp-drawer__panel, .srp-popover, .srp-menu, .srp-combobox__popup, .srp-date-picker__popup, .srp-time-picker__list, .srp-sidebar, .srp-navbar, .srp-toolbar, .srp-table, .srp-tree-view, .srp-toast, .srp-error-summary, .srp-sortable-list__item, .srp-file-upload__zone) * { --focus-ring: var(--srp-page-focus-ring); }
+:is(.bg-bg-brand, .bg-bg-brand-hover, .bg-bg-danger, .bg-bg-danger-hover, .bg-bg-inverse) :is(.bg-bg-sunken, .bg-bg, .bg-bg-raised, .bg-bg-overlay, .bg-bg-control, .bg-bg-neutral, .bg-bg-brand-subtle, .bg-bg-danger-subtle, .bg-bg-success-subtle, .bg-bg-warning-subtle, .bg-bg-info-subtle, .srp-card, .srp-accordion--card, .srp-list--card, .srp-dialog__panel, .srp-drawer__panel, .srp-popover, .srp-menu, .srp-combobox__popup, .srp-date-picker__popup, .srp-time-picker__list, .srp-sidebar, .srp-navbar, .srp-toolbar, .srp-table, .srp-tree-view, .srp-toast, .srp-error-summary, .srp-sortable-list__item, .srp-file-upload__zone) * { --focus-ring: var(--srp-page-focus-ring); }
 /* A row's hover and selected fill (List, InlineEdit: surface-hover, a step off the page) on a recessed surface: a
    bg-bg-sunken panel is already that colour in light, so rows there step up to surface-raised instead (white in
    light, zinc-800 in dark). On a raised or floating surface (zinc-800 in dark) they step up to surface-raised-hover.
@@ -1237,7 +1237,8 @@
    placeholder to field-raised-placeholder, which keeps 4.5:1 on it. */
 .bg-bg-sunken { --srp-row-hover: var(--bg-raised); }
 .bg-bg { --srp-row-hover: var(--bg-hover); }
-.bg-bg-raised { --srp-row-hover: var(--bg-raised-hover); --border: var(--border-raised); }
+.bg-bg-raised { --srp-row-hover: var(--bg-raised-hover); }
+.bg-bg-overlay { --srp-row-hover: var(--bg-overlay-hover); --border: var(--border-raised); }
 /* background-image: none */
 .bg-none { background-image: none; }
 /* background-origin */
@@ -3467,7 +3468,7 @@
 .placeholder-secondary-hover::placeholder { color: var(--bg-neutral-hover); }
 .placeholder-success::placeholder { color: var(--bg-success); }
 .placeholder-success-subtle::placeholder { color: var(--bg-success-subtle); }
-.placeholder-surface::placeholder { color: var(--bg); }
+.placeholder-surface::placeholder { color: var(--bg-raised); }
 .placeholder-surface-inverse::placeholder { color: var(--bg-inverse); }
 .placeholder-surface-muted::placeholder { color: var(--bg-sunken); }
 .placeholder-field::placeholder { color: var(--bg-control); }

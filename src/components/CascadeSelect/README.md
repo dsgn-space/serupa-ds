@@ -135,11 +135,11 @@ Each is an optional override: set it on the page, a container or one CascadeSele
 | `--cascade-select-muted` | `fg-muted` | Level names, notes and the children chevrons (4.5:1 on the panel). |
 | `--cascade-select-check` | `fg-brand` | The chosen last step's check (3:1). |
 | `--cascade-select-focus-ring` | `focus-ring` | The ring around the focused button, column or option. |
-| `--cascade-select-panel-bg` | `bg-raised` | The panel's background. |
+| `--cascade-select-panel-bg` | `bg-overlay` | The panel's background. |
 | `--cascade-select-panel-border` | `border-raised` | The panel's outline. |
 | `--cascade-select-divider` | `border` | The line between columns. |
-| `--cascade-select-option-hover` | `bg-raised-hover` | An option under the pointer, as Combobox's and Menu's. |
-| `--cascade-select-option-bg-pressed` | `bg-pressed` | An option's background while it's held down, one step past hover. |
+| `--cascade-select-option-hover` | `bg-overlay-hover` | An option under the pointer, as Combobox's and Menu's. |
+| `--cascade-select-option-bg-pressed` | `bg-raised-pressed` | An option's background while it's held down, one step past hover. |
 | `--cascade-select-option-on` | `bg-selected` | The highlighted option in each column. |
 | `--cascade-select-option-indicator` | `border-brand` | The 2px bar at the start of each option on the chosen path (3:1 on option-on). |
 | `--cascade-select-border-disabled` | `border-control` | Disabled: the edge. |

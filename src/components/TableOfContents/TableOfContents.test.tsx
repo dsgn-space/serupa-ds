@@ -142,10 +142,10 @@ describe('TableOfContents', () => {
 
   test('links 4.5:1 on the page, the current one\'s line 3:1, in every theme', () => {
     expect(lowContrast([
-      ['link', 'var(--fg-muted)', 'var(--bg)', 4.5],
-      ['current', 'var(--fg)', 'var(--bg)', 4.5],
-      ['current line', 'var(--fg-brand)', 'var(--bg)', 3],
-      ['focus', 'var(--focus-ring)', 'var(--bg)', 3],
+      ['link', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
+      ['current', 'var(--fg)', 'var(--bg-raised)', 4.5],
+      ['current line', 'var(--fg-brand)', 'var(--bg-raised)', 3],
+      ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
 
@@ -380,9 +380,9 @@ describe('TableOfContents rail', () => {
 
   test('the panel\'s links 4.5:1 on it, its edge and the dashes 3:1 against the page where they stand for something (the current one), in every theme', () => {
     expect(lowContrast([
-      ['panel link', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
-      ['panel current', 'var(--fg)', 'var(--bg-raised)', 4.5],
-      ['current dash', 'var(--fg-brand)', 'var(--bg)', 3],
+      ['panel link', 'var(--fg-muted)', 'var(--bg-overlay)', 4.5],
+      ['panel current', 'var(--fg)', 'var(--bg-overlay)', 4.5],
+      ['current dash', 'var(--fg-brand)', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
 });

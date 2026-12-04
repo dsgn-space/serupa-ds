@@ -3,7 +3,7 @@
     "bg-sunken": {
       "$type": "color",
       "$value": "{color.zinc-50}",
-      "$description": "Alias. The page, and recessed areas inside a surface: wells, table headers, filled Cards, sidebars, SegmentedControl's track (zinc-50 light, zinc-950 dark). Cards (`bg`) sit lighter on it in both modes.",
+      "$description": "Alias. Recessed areas inside the page or a surface: wells, table headers, filled Cards, sidebars, SegmentedControl's track (zinc-50 light, black dark). One step below `bg`.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-sunken"
@@ -13,7 +13,7 @@
     "bg": {
       "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. Cards, panels and bars (white light, zinc-900 dark). The page behind them is `bg-sunken`.",
+      "$description": "Alias. The page (white light, zinc-950 dark). Cards and panels on it are `bg-raised`, recessed areas `bg-sunken`.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg"
@@ -23,7 +23,7 @@
     "bg-hover": {
       "$type": "color",
       "$value": "{color.zinc-100}",
-      "$description": "Alias. A row, ghost button or other unfilled item under the pointer on `bg`.",
+      "$description": "Alias. An item on the page under the pointer.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-hover"
@@ -33,7 +33,7 @@
     "bg-pressed": {
       "$type": "color",
       "$value": "{color.zinc-200}",
-      "$description": "Alias. The same, held down.",
+      "$description": "Alias. An item on the page held down: one step past `bg-hover`.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-pressed"
@@ -53,7 +53,7 @@
     "bg-raised": {
       "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. Menus, popovers, dialogs, drawers and toasts: one step above `bg` in dark.",
+      "$description": "Alias. Cards, panels and bars on the page (white light, zinc-900 dark): one step above `bg` in dark, with a border or shadow in light.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-raised"
@@ -63,7 +63,7 @@
     "bg-raised-hover": {
       "$type": "color",
       "$value": "{color.zinc-100}",
-      "$description": "Alias. An item under the pointer, or the item the arrow keys are on, in a list on `bg-raised` (Menu, Select, Combobox options); also the Sidebar's current page.",
+      "$description": "Alias. A row or item on a raised surface under the pointer: a List, Table or Sidebar row, a TreeView item.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-raised-hover"
@@ -73,17 +73,47 @@
     "bg-raised-pressed": {
       "$type": "color",
       "$value": "{color.zinc-200}",
-      "$description": "Alias. The same, held down.",
+      "$description": "Alias. A row or item on a raised surface held down: one step past `bg-raised-hover`.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-raised-pressed"
         }
       }
     },
+    "bg-overlay": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Alias. Menus, popovers, listboxes, dialogs, drawers and toasts: what floats above the page (white light, zinc-800 dark), one step above `bg-raised` in dark, with a shadow in light.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-overlay"
+        }
+      }
+    },
+    "bg-overlay-hover": {
+      "$type": "color",
+      "$value": "{color.zinc-100}",
+      "$description": "Alias. The highlighted row on an overlay: a focused Menu item, the active Combobox or Select option.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-overlay-hover"
+        }
+      }
+    },
+    "bg-overlay-pressed": {
+      "$type": "color",
+      "$value": "{color.zinc-200}",
+      "$description": "Alias. A row on an overlay held down: one step past `bg-overlay-hover`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--bg-overlay-pressed"
+        }
+      }
+    },
     "bg-control": {
       "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. The fill of a field or control: inputs, selects, the FileUpload drop zone, the selected segment. White in light, zinc-800 in dark: in a dark Dialog or Popover it matches the panel, and its `border-control` edge shows it.",
+      "$description": "Alias. The fill of a field or control: inputs, selects, the FileUpload drop zone, the selected segment, a secondary Button. White in light; in dark, white at 5%, so it sits a step above whatever surface it is on (page, raised, overlay or recessed), and its `border-control` edge shows it.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-control"
@@ -92,8 +122,17 @@
     },
     "bg-control-hover": {
       "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. A control under the pointer.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.039
+      },
+      "$description": "Alias. A control under the pointer: black at 4% in light, white at 8% in dark, over the surface behind it.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-control-hover"
@@ -102,8 +141,17 @@
     },
     "bg-control-pressed": {
       "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. A control held down.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.078
+      },
+      "$description": "Alias. A control held down: black at 8% in light, white at 12% in dark.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-control-pressed"
@@ -112,8 +160,17 @@
     },
     "bg-control-disabled": {
       "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. A disabled or read-only field or control. Read-only keeps `border-control` and `fg`; disabled takes `fg-muted`.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.039
+      },
+      "$description": "Alias. A disabled or read-only field: black at 4% in light, white at 3% in dark, over the surface behind it.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-control-disabled"
@@ -671,8 +728,17 @@
     },
     "border-control": {
       "$type": "color",
-      "$value": "{color.zinc-300}",
-      "$description": "Alias. The outline of a field or control, also when read-only or disabled.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.149
+      },
+      "$description": "Alias. A field or control's edge: black at 15% in light, white at 15% in dark, so it adapts to the surface like the fill. Soft by design, under WCAG 1.4.11's 3:1 in both modes (1.36:1 or more in light, 1.5:1 or more in dark), a deliberate exception: the fill, the label and the focus ring identify the field. With more contrast it is solid zinc-700 / zinc-300.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--border-control"
@@ -681,8 +747,17 @@
     },
     "border-control-hover": {
       "$type": "color",
-      "$value": "{color.zinc-400}",
-      "$description": "Alias. A control's outline under the pointer.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.251
+      },
+      "$description": "Alias. A control's edge under the pointer: black or white at 25%.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--border-control-hover"
@@ -691,8 +766,17 @@
     },
     "border-control-pressed": {
       "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. A control's outline held down or being typed in.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.349
+      },
+      "$description": "Alias. A control's edge held down: black or white at 35%.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--border-control-pressed"

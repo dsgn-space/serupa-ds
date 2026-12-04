@@ -89,7 +89,7 @@ Each is an optional override: set it on the page, a container or one TransferLis
 <!-- token-table:start (made from transfer-list.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--transfer-list-side-bg` | `bg` | Each list's background. |
+| `--transfer-list-side-bg` | `bg-raised` | Each list's background. |
 | `--transfer-list-side-border` | `border` | Each list's border. |
 | `--transfer-list-muted-text` | `fg-muted` | A list's count and its "None" (4.5:1 on side-bg). |
 | `--transfer-list-side-radius` | `radius-surface` | Each list's corners (8px). |

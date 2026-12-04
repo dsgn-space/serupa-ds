@@ -8,7 +8,7 @@
 .srp-menubar {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--menubar-gap, var(--spacing-1));
   padding: var(--menubar-padding, var(--spacing-1));
-  background: var(--menubar-bg, var(--bg)); --surface-behind: var(--menubar-bg, var(--bg));
+  background: var(--menubar-bg, var(--bg-raised)); --surface-behind: var(--menubar-bg, var(--bg-raised));
   border-bottom: var(--border-width-1) solid var(--menubar-border, var(--border));
 }
 /* Focusable only from code (tabIndex -1, for the menubar role): a press between names draws no ring. */
@@ -26,7 +26,7 @@
 @media (pointer: coarse) { .srp-menubar__item { min-height: max(var(--menubar-item-height, var(--control-height-sm)), var(--spacing-11)); } }   /* 44px to press on a touch screen, as Menu's items */
 @media (hover: hover) { .srp-menubar__item:hover:not([aria-disabled="true"]) { background: var(--menubar-item-bg-hover, var(--bg-raised-hover)); } }
 .srp-menubar__item:active:not([aria-disabled="true"]) { background: var(--menubar-item-bg-pressed, var(--bg-neutral-hover)); }   /* held down: one step past hover */
-.srp-menubar__item[aria-expanded="true"] { background: var(--menubar-item-bg-open, var(--bg-pressed)); }
+.srp-menubar__item[aria-expanded="true"] { background: var(--menubar-item-bg-open, var(--bg-raised-pressed)); }
 .srp-menubar__item:focus-visible { outline: var(--focus-ring-width) solid var(--menubar-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
 .srp-menubar__item[aria-disabled="true"] { color: var(--menubar-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-menubar__item[aria-expanded="true"] { background: Highlight; color: HighlightText; } }

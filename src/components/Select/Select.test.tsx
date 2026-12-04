@@ -228,8 +228,8 @@ describe('Select', () => {
       ['placeholder', 'var(--fg-muted)', 'var(--bg-control)', 4.5],
       ['chevron', 'var(--fg-muted)', 'var(--bg-control)', 3],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3],
-      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg)', 1.3],
-      ['focus', 'var(--focus-ring)', 'var(--bg)', 3],
+      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg-raised)', 1.3],
+      ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
       ['invalid', 'var(--border-danger)', 'var(--bg-control)', 3],
     ])).toEqual([]);
   });
@@ -290,7 +290,7 @@ describe('Select: the styled list', () => {
     await userEvent.click(s);
     const pick = getComputedStyle(s, '::picker(select)');
     expect([s.matches(':open'), pick.backgroundColor, pick.borderTopLeftRadius, getComputedStyle(s, '::picker-icon').display])
-      .toEqual([true, color('var(--bg-raised)'), radius('var(--radius-surface)'), 'none']);
+      .toEqual([true, color('var(--bg-overlay)'), radius('var(--radius-surface)'), 'none']);
     await userEvent.keyboard('{Escape}');
   });
 
@@ -345,7 +345,7 @@ describe('Select: the styled list', () => {
     s.focus();
     await userEvent.keyboard(OPEN + '{ArrowDown}');
     const act = document.activeElement as HTMLOptionElement;
-    expect([act.textContent, css(act).backgroundColor, css(act).boxShadow]).toEqual(['Banana', color('var(--bg-raised-hover)'), `${color('var(--fg)')} 0px 0px 0px 0px inset`]);
+    expect([act.textContent, css(act).backgroundColor, css(act).boxShadow]).toEqual(['Banana', color('var(--bg-overlay-hover)'), `${color('var(--fg)')} 0px 0px 0px 0px inset`]);
     const still = document.createElement('style'); still.textContent = '*, *::before, *::after, ::picker(select) { transition: none !important; }'; document.head.appendChild(still);
     const low: string[] = [];
     for (const th of THEMES) {

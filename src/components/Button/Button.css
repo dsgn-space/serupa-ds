@@ -73,11 +73,11 @@
 @media (hover: hover) { .srp-btn--primary:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-primary-bg-hover, var(--srp-btn-hover, var(--bg-brand-hover))); } }
 .srp-btn--primary:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-primary-bg-pressed, var(--srp-btn-pressed, var(--bg-brand-pressed))); }
 
-.srp-btn--outline { background-color: var(--button-outline-bg, var(--bg-raised)); color: var(--button-outline-text, var(--fg)); border-color: var(--button-outline-border, var(--border-raised)); }   /* border-elevated: zinc-200 like border in light; in dark a step above the raised fill (border would match it and vanish) */
+.srp-btn--outline { background-color: var(--button-outline-bg, var(--bg-control)); color: var(--button-outline-text, var(--fg)); border-color: var(--button-outline-border, var(--border-raised)); }   /* border-elevated: zinc-200 like border in light; in dark a step above the raised fill (border would match it and vanish) */
 @media (hover: hover) { .srp-btn--outline:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-outline-bg-hover, var(--bg-neutral)); } }
 .srp-btn--outline:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-outline-bg-pressed, var(--bg-neutral-hover)); }
 
-.srp-btn--secondary { background-color: var(--button-secondary-bg, var(--bg-raised)); color: var(--button-secondary-text, var(--fg-brand)); border-color: var(--button-secondary-border, var(--border-brand)); }   /* an outline in the brand color */
+.srp-btn--secondary { background-color: var(--button-secondary-bg, var(--bg-control)); color: var(--button-secondary-text, var(--fg-brand)); border-color: var(--button-secondary-border, var(--border-brand)); }   /* an outline in the brand color */
 @media (hover: hover) { .srp-btn--secondary:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-secondary-bg-hover, var(--bg-brand-subtle-hover)); color: var(--button-secondary-text-hover, var(--fg-brand-hover)); } }
 .srp-btn--secondary:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-secondary-bg-pressed, var(--bg-brand-subtle-pressed)); color: var(--button-secondary-text-pressed, var(--fg-brand-pressed)); }
 
@@ -120,10 +120,10 @@
 .srp-btn--primary.srp-btn--destructive { background-color: var(--button-destructive-primary-bg, var(--bg-danger)); color: var(--button-destructive-primary-text, var(--fg-on-status)); }
 @media (hover: hover) { .srp-btn--primary.srp-btn--destructive:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-destructive-primary-bg-hover, var(--bg-danger-hover)); } }
 .srp-btn--primary.srp-btn--destructive:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-destructive-primary-bg-pressed, var(--bg-danger-pressed)); }
-.srp-btn--secondary.srp-btn--destructive { background-color: var(--button-destructive-secondary-bg, var(--bg-raised)); color: var(--button-destructive-secondary-text, var(--fg-danger)); border-color: var(--button-destructive-secondary-border, var(--border-danger)); }
+.srp-btn--secondary.srp-btn--destructive { background-color: var(--button-destructive-secondary-bg, var(--bg-control)); color: var(--button-destructive-secondary-text, var(--fg-danger)); border-color: var(--button-destructive-secondary-border, var(--border-danger)); }
 @media (hover: hover) { .srp-btn--secondary.srp-btn--destructive:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-destructive-secondary-bg-hover, var(--bg-danger-subtle)); } }
 .srp-btn--secondary.srp-btn--destructive:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-destructive-secondary-bg-pressed, var(--bg-danger-subtle-hover)); color: var(--button-destructive-secondary-text, var(--fg-danger)); }
-.srp-btn--outline.srp-btn--destructive { background-color: var(--button-destructive-outline-bg, var(--bg-raised)); color: var(--button-destructive-outline-text, var(--fg-danger)); border-color: var(--button-destructive-outline-border, var(--border-danger)); }
+.srp-btn--outline.srp-btn--destructive { background-color: var(--button-destructive-outline-bg, var(--bg-control)); color: var(--button-destructive-outline-text, var(--fg-danger)); border-color: var(--button-destructive-outline-border, var(--border-danger)); }
 @media (hover: hover) { .srp-btn--outline.srp-btn--destructive:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-destructive-outline-bg-hover, var(--bg-danger-subtle)); } }
 .srp-btn--outline.srp-btn--destructive:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-destructive-outline-bg-pressed, var(--bg-danger-subtle-hover)); }
 .srp-btn--ghost.srp-btn--destructive { color: var(--button-destructive-ghost-text, var(--fg-danger)); }

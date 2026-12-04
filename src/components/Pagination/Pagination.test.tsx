@@ -300,8 +300,8 @@ describe('Pagination', () => {
       document.documentElement.setAttribute('data-theme', th);
       // Colors ease for 150ms after a theme change; wait until the current page has its new background.
       await expect.poll(() => css(cur).backgroundColor).toBe(color('var(--bg-brand)'));
-      for (const [name, fg, bg] of [['page', css(pg).color, 'var(--bg)'], ['page on hover', css(pg).color, 'var(--bg-neutral)'],
-        ['current', css(cur).color, css(cur).backgroundColor], ['ellipsis', css(ell).color, 'var(--bg)']]) {
+      for (const [name, fg, bg] of [['page', css(pg).color, 'var(--bg-raised)'], ['page on hover', css(pg).color, 'var(--bg-neutral)'],
+        ['current', css(cur).color, css(cur).backgroundColor], ['ellipsis', css(ell).color, 'var(--bg-raised)']]) {
         const r = contrast(fg!, bg!); n++;
         if (r < 4.5) low.push(`${th} ${name} ${r.toFixed(2)}`);
       }
@@ -313,7 +313,7 @@ describe('Pagination', () => {
   test('pressed: a page held down fills with pressed, one step past hover', async () => {
     await render(<Pagination id="pprs" count={10} defaultPage={7} />, { wrapper: EnUS });
     const pg = named('pprs', 'Page 1');
-    await press(pg, () => expect.poll(() => css(pg).backgroundColor).toBe(color('var(--bg-pressed)')));
+    await press(pg, () => expect.poll(() => css(pg).backgroundColor).toBe(color('var(--bg-raised-pressed)')));
   });
 
   test('an arrow that reaches the first or last page hands focus to the other arrow, buttons and links alike (FJ1)', async () => {

@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "A tag's background.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-hover}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "A tag that can be picked, under the pointer. A picked tag keeps its own colors, as a pressed ToggleButton does.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-pressed}",
+        "$value": "{color.bg-raised-pressed}",
         "$description": "A tag that can be picked, while it's held down, one step past bg-hover.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "remove-hover": {
         "$type": "color",
-        "$value": "{color.bg-hover}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "The × button's background under the pointer.",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "remove-pressed": {
         "$type": "color",
-        "$value": "{color.bg-pressed}",
+        "$value": "{color.bg-raised-pressed}",
         "$description": "The × while it's held down, one step past remove-hover.",
         "$extensions": {
           "com.serupa": {

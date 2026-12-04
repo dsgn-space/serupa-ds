@@ -45,7 +45,7 @@ describe('the focus ring adapts to a strong fill (74)', () => {
       root.setAttribute('data-theme', theme);
       await render(<div>
         <div className="bg-bg-brand"><Card id="card"><Button variant="outline" id="b-card">Edit</Button></Card></div>
-        <div className="bg-bg-inverse"><div className="bg-bg" id="box"><a href="#d" id="l-box">On a light box</a></div></div>
+        <div className="bg-bg-inverse"><div className="bg-bg-raised" id="box"><a href="#d" id="l-box">On a light box</a></div></div>
       </div>);
       const ratios: Record<string, number> = {};
       for (const [id, on] of [['b-card', 'card'], ['l-box', 'box']]) {

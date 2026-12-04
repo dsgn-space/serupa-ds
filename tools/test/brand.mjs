@@ -10,7 +10,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { PROJECT, browser, report, done } from './lib.mjs';
 import { PAIRS } from '../tokens/contrast-pairs.mjs';
-import { brandTheme, contrast, oklchOf, readTokens, darkFillShift, lighter, BRAND_ALIASES } from '../../bin/brand/generate.mjs';
+import { brandTheme, contrast, oklchOf, readTokens, darkFillShift, lighter, BRAND_ALIASES, over } from '../../bin/brand/generate.mjs';
 
 const R = [];
 const t = (name, ok, detail = '') => R.push({ name, ok: !!ok, detail });
@@ -36,7 +36,7 @@ const tokensCss = fs.readFileSync(path.join(PROJECT, 'tokens.css'), 'utf8');
   }
   for (const { id } of tokens.color.themes.filter((th) => th.id.endsWith('-dark') && !(th.id in BRIGHT))) {
     const lightId = id.replace(/-dark$/, '-light');
-    const d = darkFillShift(hexOf(val('bg-brand')[lightId]), hexOf(val('bg-raised')[id]));
+    const d = darkFillShift(hexOf(val('bg-brand')[lightId]), hexOf(val('bg-overlay')[id]));
     for (const n of ['bg-brand', 'bg-brand-hover', 'bg-brand-pressed']) {
       const want = lighter(hexOf(val(n)[lightId]), d), got = hexOf(val(n)[id]);
       if (got !== want) off.push(`${id} ${n}: ${got}, not ${want}`);
@@ -58,9 +58,9 @@ for (const c of COLORS) {
   if (!r) { t(`${c}: makes a light and a dark theme`, false, err); continue; }
   made[c] = r;
   const low = [];
-  for (const [th, v] of Object.entries(r.themes)) for (const [fg, bg, need] of PAIRS) {
-    if (!(fg in v) || !(bg in v)) continue;
-    const x = contrast(v[fg], v[bg]);
+  for (const [th, v] of Object.entries(r.themes)) for (const [fg, bg, need, , under] of PAIRS) {
+    if (!(fg in v) || !(bg in v) || (under && !(under in v))) continue;
+    const back = under ? over(v[bg], v[under]) : v[bg], x = contrast(over(v[fg], back), back);
     if (x < need) low.push(`${th}: ${fg} on ${bg} ${x.toFixed(2)}:1 (needs ${need})`);
   }
   t(`${c}: every contrast pair passes in acme-light and acme-dark`, !low.length, low.join('; '));
@@ -135,11 +135,11 @@ try {
         const el = document.getElementById(id); const p = el.appendChild(document.createElement('span'));
         p.style.color = `var(--${prop})`; const c = getComputedStyle(p).color; p.remove(); return c;
       };
-      return { probe: Object.fromEntries(['l', 'd', 'nl', 'bd', 'm'].map((id) => [id, { primary: probe(id, 'bg-brand'), surface: probe(id, 'bg'), text: probe(id, 'fg') }])) };
+      return { probe: Object.fromEntries(['l', 'd', 'nl', 'bd', 'm'].map((id) => [id, { primary: probe(id, 'bg-brand'), surface: probe(id, 'bg-raised'), text: probe(id, 'fg') }])) };
     });
     const rgb = (hex) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
     const L = want['acme-light'], D = want['acme-dark'];
-    t('data-theme="acme-light" and "acme-dark" give the brand\'s primary and the system\'s surface', got.probe.l.primary === rgb(L['bg-brand']) && got.probe.d.primary === rgb(D['bg-brand']) && got.probe.d.surface === rgb(D.bg) && got.probe.l.surface === rgb(L.bg), JSON.stringify(got.probe));
+    t('data-theme="acme-light" and "acme-dark" give the brand\'s primary and the system\'s surface', got.probe.l.primary === rgb(L['bg-brand']) && got.probe.d.primary === rgb(D['bg-brand']) && got.probe.d.surface === rgb(D['bg-raised']) && got.probe.l.surface === rgb(L['bg-raised']), JSON.stringify(got.probe));
     t('acme-light nested in acme-dark is light again, text and all', got.probe.nl.primary === rgb(L['bg-brand']) && got.probe.nl.text === rgb(L.fg), JSON.stringify(got.probe.nl));
     t('data-brand="acme" with data-mode="dark" in another theme gives the dark brand', got.probe.bd.primary === rgb(D['bg-brand']), JSON.stringify(got.probe.bd));
     t('more contrast gives the stronger primary', got.probe.m.primary === rgb(L['srp-more-bg-brand']) && got.probe.m.primary !== got.probe.l.primary, JSON.stringify(got.probe.m));

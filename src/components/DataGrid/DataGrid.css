@@ -8,7 +8,7 @@
 .srp-data-grid {
   box-sizing: border-box; max-width: var(--sizing-full); overflow: auto; overscroll-behavior-x: contain;
   border: var(--data-grid-border-width, var(--border-width-1)) solid var(--data-grid-border, var(--border)); border-radius: var(--data-grid-radius, var(--radius-surface));
-  background: var(--data-grid-bg, var(--bg)); --surface-behind: var(--data-grid-bg, var(--bg));
+  background: var(--data-grid-bg, var(--bg-raised)); --surface-behind: var(--data-grid-bg, var(--bg-raised));
 }
 /* Set straight in a Card with no padding, the card is the frame: no second border inside its own. */
 .srp-card--padding-none > .srp-data-grid { border: var(--spacing-0); border-radius: var(--srp-card-inner-radius); }

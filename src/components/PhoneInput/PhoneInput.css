@@ -24,10 +24,10 @@
   -webkit-appearance: none; appearance: none;
 }
 .srp-phone-input__country:focus { outline: none; }
-@media (hover: hover) { .srp-phone-input__country:hover:not(:disabled) { background: var(--phone-input-bg-hover, var(--bg-raised-hover)); } }
-.srp-phone-input__country:focus-visible:not(:disabled), .srp-phone-input[data-state="open"] .srp-phone-input__country { background: var(--phone-input-bg-hover, var(--bg-raised-hover)); }
+@media (hover: hover) { .srp-phone-input__country:hover:not(:disabled) { background: var(--phone-input-bg-hover, var(--bg-control-hover)); } }
+.srp-phone-input__country:focus-visible:not(:disabled), .srp-phone-input[data-state="open"] .srp-phone-input__country { background: var(--phone-input-bg-hover, var(--bg-control-hover)); }
 .srp-phone-input:not([data-invalid]):has(.srp-phone-input__country:focus-visible) { --srp-input-ring: var(--phone-input-focus-ring, var(--focus-ring)); }
-.srp-phone-input__country:active:not(:disabled) { background: var(--phone-input-bg-pressed, var(--bg-raised-pressed)); }
+.srp-phone-input__country:active:not(:disabled) { background: var(--phone-input-bg-pressed, var(--bg-control-pressed)); }
 .srp-phone-input__country:disabled { cursor: var(--cursor-disabled); }
 /* The list: an overlay surface under the box, with a search field at its top and the countries under it. */
 .srp-phone-input__popup {
@@ -38,7 +38,7 @@
   display: flex; flex-direction: column; max-height: var(--phone-input-listbox-max-height, var(--spacing-80)); overflow: hidden;
   margin: var(--spacing-0); padding: var(--spacing-1);
   border: var(--border-width-1) solid var(--phone-input-listbox-border, var(--border-raised)); border-radius: var(--phone-input-listbox-radius, var(--radius-surface));
-  background: var(--phone-input-listbox-bg, var(--bg-raised)); --surface-behind: var(--phone-input-listbox-bg, var(--bg-raised)); box-shadow: var(--phone-input-listbox-shadow, var(--elevation-overlay));
+  background: var(--phone-input-listbox-bg, var(--bg-overlay)); --surface-behind: var(--phone-input-listbox-bg, var(--bg-overlay)); box-shadow: var(--phone-input-listbox-shadow, var(--elevation-overlay));
   color: var(--phone-input-option-color, var(--fg)); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-normal); text-align: start; cursor: default;
 }
 .srp-phone-input__popup[hidden] { display: none; }
@@ -57,7 +57,7 @@
 }
 @media (pointer: coarse) { .srp-phone-input__option { min-height: var(--spacing-11); } }   /* 44px to pick on a touch screen */
 .srp-phone-input__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
-.srp-phone-input__option:where([data-active]) { background: var(--phone-input-option-bg-active, var(--bg-raised-hover)); box-shadow: inset var(--srp-bar) 0 0 var(--phone-input-option-indicator, var(--fg)); }
+.srp-phone-input__option:where([data-active]) { background: var(--phone-input-option-bg-active, var(--bg-overlay-hover)); box-shadow: inset var(--srp-bar) 0 0 var(--phone-input-option-indicator, var(--fg)); }
 .srp-phone-input__name { flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }
 .srp-phone-input__code { flex: none; color: var(--phone-input-muted, var(--fg-muted)); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 .srp-phone-input__option:where([data-active]) .srp-phone-input__code { color: var(--phone-input-option-color, var(--fg)); }   /* 4.5:1 on the highlight */

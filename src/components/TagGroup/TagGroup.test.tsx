@@ -120,10 +120,10 @@ describe('TagGroup', () => {
     await render(<SerupaProvider locale="en-US"><TagGroup label="Kinds" items={tags} selectionMode="multiple" defaultSelected={['bug']} /></SerupaProvider>);
     const off = page.getByRole('row', { name: /^Design/ }).element(), on = page.getByRole('row', { name: /^Bug/ }).element();
     const tag = (r: Element) => r as HTMLElement;
-    expect(css(tag(off)).backgroundColor).toBe(color('var(--bg)'));
+    expect(css(tag(off)).backgroundColor).toBe(color('var(--bg-raised)'));
     await userEvent.hover(tag(off));
-    await expect.poll(() => css(tag(off)).backgroundColor).toBe(color('var(--bg-hover)'));
-    expect(await press(tag(off), () => css(tag(off)).backgroundColor)).toBe(color('var(--bg-pressed)'));
+    await expect.poll(() => css(tag(off)).backgroundColor).toBe(color('var(--bg-raised-hover)'));
+    expect(await press(tag(off), () => css(tag(off)).backgroundColor)).toBe(color('var(--bg-raised-pressed)'));
     const picked = css(tag(on)).backgroundColor;
     await userEvent.hover(tag(on));
     await new Promise((r) => setTimeout(r, 200));

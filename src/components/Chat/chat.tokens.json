@@ -24,7 +24,7 @@
       },
       "bubble-bg": {
         "$type": "color",
-        "$value": "{color.bg-hover}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "Others' message bubbles: a step above the card or page they sit on, in light and dark.",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "citation-bg": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "ChatCitation: a source chip's background, so it stands out on a bubble.",
         "$extensions": {
           "com.serupa": {

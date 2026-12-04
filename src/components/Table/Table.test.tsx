@@ -149,7 +149,7 @@ describe('Table', () => {
     await setup();
     const r = q('#tdef [data-i="1"]'), bar = css(r.firstElementChild);
     expect([r.hasAttribute('aria-selected'), q('#tdef [data-i="0"]').hasAttribute('aria-selected')]).toEqual([false, false]);
-    await expect.poll(() => css(r).backgroundColor).toBe(bg('var(--bg-hover)'));
+    await expect.poll(() => css(r).backgroundColor).toBe(bg('var(--bg-raised-hover)'));
     expect(bar.boxShadow).toMatch(/\) 0px 0px 0px 0px inset$/);
     await withMoreContrast(() => { expect(bar.boxShadow).toMatch(/\) 2px 0px 0px 0px inset$/); expect(bar.boxShadow).toContain(color('var(--fg)')); });
   });
@@ -160,7 +160,7 @@ describe('Table', () => {
       <TableRow data-i="s" selected><TableCell><Avatar id="avs" name="Grace Hopper" size="sm" /></TableCell></TableRow>
     </TableBody></Table>);
     const fill = (i: string) => css(q(`#av${i}`).firstElementChild).backgroundColor;   // the Avatar's frame
-    await expect.poll(() => css(q('[data-i="s"]')).backgroundColor).toBe(bg('var(--bg-hover)'));
+    await expect.poll(() => css(q('[data-i="s"]')).backgroundColor).toBe(bg('var(--bg-raised-hover)'));
     expect([fill('p'), fill('s')]).toEqual([bg('var(--bg-neutral)'), bg('var(--bg-neutral-hover)')]);
     expect(fill('s')).not.toBe(css(q('[data-i="s"]')).backgroundColor);
   });
@@ -196,7 +196,7 @@ describe('Table', () => {
     expect([boxes.map((b) => b.checked).join(), boxes[0]!.indeterminate]).toEqual(['true,true,true,true', false]);
     const u = q('#tun [data-i="u"]');
     await userEvent.click(u.querySelector('input')!);
-    await expect.poll(() => css(u).backgroundColor).toBe(bg('var(--bg-hover)'));
+    await expect.poll(() => css(u).backgroundColor).toBe(bg('var(--bg-raised-hover)'));
     await withMoreContrast(() => expect(css(u.firstElementChild).boxShadow).toMatch(/\) 2px 0px 0px 0px inset$/));
   });
 
@@ -205,7 +205,7 @@ describe('Table', () => {
     const r = q('#tdef [data-i="2"]');
     expect(css(r).backgroundColor).toBe(NONE);
     await userEvent.hover(r.querySelector('td')!);
-    await expect.poll(() => css(r).backgroundColor).toBe(bg('var(--bg-hover)'));
+    await expect.poll(() => css(r).backgroundColor).toBe(bg('var(--bg-raised-hover)'));
     await away();
   });
 
@@ -219,7 +219,7 @@ describe('Table', () => {
     await setup();
     const rows = [...el('tsm').querySelectorAll('tbody tr')];
     expect(css(q('#tsm td')).paddingTop).toBe('8px');
-    await expect.poll(() => rows.map((x) => css(x).backgroundColor)).toEqual([NONE, bg('var(--bg-hover)'), NONE]);
+    await expect.poll(() => rows.map((x) => css(x).backgroundColor)).toEqual([NONE, bg('var(--bg-raised-hover)'), NONE]);
     expect(rows[0]!.hasAttribute('aria-selected')).toBe(false);
     await userEvent.hover(rows[0]!.querySelector('td')!);
     await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
@@ -380,7 +380,7 @@ describe('Table', () => {
     const low: string[] = []; let n = 0;
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const surf = bg('var(--bg)'), muted = bg('var(--bg-sunken)'), shaded = bg('var(--bg-hover)');
+      const surf = bg('var(--bg-raised)'), muted = bg('var(--bg-sunken)'), shaded = bg('var(--bg-raised-hover)');
       // Muted text in a selected row (shaded like a hovered or striped one) is read from that row: it steps to text-muted-shaded.
       const text = css(q('#tdef td')).color, mt = css(q('#tdef [data-i="0"] .srp-text')).color, mts = css(q('#tdef [data-i="1"] .srp-text')).color, hd = css(q('#tdef th')).color;
       const pairs: Array<[string, string, string]> = [['text', text, surf], ['muted text', mt, surf], ['text on a shaded row', text, shaded], ['muted text on a shaded row', mts, css(q('#tdef [data-i="1"]')).backgroundColor], ['header', hd, muted]];
@@ -419,8 +419,8 @@ describe('Table: stickyHeader and focus', () => {
   test('pressed: a sortable header held down fills with pressed at once (ED1)', async () => {
     await render(<Sortable />);
     const b = el('hsort').querySelector('button') as HTMLButtonElement;
-    expect(css(b).backgroundColor).not.toBe(color('var(--bg-pressed)'));
-    await press(b, () => expect.poll(() => css(b).backgroundColor).toBe(color('var(--bg-pressed)')));
+    expect(css(b).backgroundColor).not.toBe(color('var(--bg-raised-pressed)'));
+    await press(b, () => expect.poll(() => css(b).backgroundColor).toBe(color('var(--bg-raised-pressed)')));
   });
 });
 
@@ -642,13 +642,13 @@ describe('TableRow href (TF3)', () => {
     expect(follow).toHaveBeenCalledTimes(1);
   });
 
-  test('held down, a linked row shades a step past its hover (--bg-pressed), as a List row does; its words keep 4.5:1 on it in every theme', async () => {
+  test('held down, a linked row shades a step past its hover (--bg-raised-pressed), as a List row does; its words keep 4.5:1 on it in every theme', async () => {
     const s = await render(<Linked />);
     const a = s.getByRole('link').element() as HTMLAnchorElement;
     a.addEventListener('click', (e) => e.preventDefault());
     const low: string[] = [];
     await press(el('c2'), async () => {
-      await expect.poll(() => css(el('r1')).backgroundColor).toBe(color('var(--bg-pressed)'));
+      await expect.poll(() => css(el('r1')).backgroundColor).toBe(color('var(--bg-raised-pressed)'));
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);
         for (const id of ['c1', 'c2']) { const r = contrast(css(el(id)).color, css(el('r1')).backgroundColor); if (r < 4.5) low.push(`${th} ${id}: ${r.toFixed(2)}`); }

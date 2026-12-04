@@ -44,7 +44,7 @@
       },
       "secondary-bg": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
+        "$value": "{color.bg-control}",
         "$description": "Secondary background.",
         "$extensions": {
           "com.serupa": {
@@ -114,7 +114,7 @@
       },
       "outline-bg": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
+        "$value": "{color.bg-control}",
         "$description": "Outline background.",
         "$extensions": {
           "com.serupa": {
@@ -263,7 +263,7 @@
       },
       "destructive-secondary-bg": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
+        "$value": "{color.bg-control}",
         "$description": "Destructive secondary background.",
         "$extensions": {
           "com.serupa": {
@@ -313,7 +313,7 @@
       },
       "destructive-outline-bg": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
+        "$value": "{color.bg-control}",
         "$description": "Destructive outline background.",
         "$extensions": {
           "com.serupa": {

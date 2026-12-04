@@ -14,7 +14,7 @@
       },
       "bg": {
         "$type": "color",
-        "$value": "{color.bg}",
+        "$value": "{color.bg-raised}",
         "$description": "The background of an outline card",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "row-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-hover}",
+        "$value": "{color.bg-raised-hover}",
         "$description": "A List or InlineEdit row on the card, hovered or selected",
         "$extensions": {
           "com.serupa": {

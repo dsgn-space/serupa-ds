@@ -80,7 +80,7 @@ Each is an optional override: set it on the page, a container or one QRCode. The
 | --- | --- | --- |
 | `--qr-code-dark` | `black` | The dark modules: black in every theme, since scanners need the contrast. A brand color works only if it keeps about 4.5:1 on light. |
 | `--qr-code-light` | `white` | The light modules and the quiet zone: white in every theme, dark mode included (most scanners can't read a light-on-dark code). |
-| `--qr-code-status-bg` | `bg` | Behind a status, where the faded code shows through. |
+| `--qr-code-status-bg` | `bg-raised` | Behind a status, where the faded code shows through. |
 | `--qr-code-status-text` | `fg` | A status message over the faded code (4.5:1). |
 | `--qr-code-scanned-icon` | `fg-success` | The check beside "Scanned". |
 | `--qr-code-radius` | `radius-inner` | The corners, kept small: the quiet zone is part of the code. |

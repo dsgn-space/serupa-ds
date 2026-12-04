@@ -234,7 +234,7 @@ describe('Loader', () => {
     for (const th of ['blue-light', 'blue-dark', 'yellow-light', 'yellow-dark', 'violet-light', 'violet-dark']) {
       const d = document.createElement('div');
       d.setAttribute('data-theme', th);
-      d.style.cssText = 'color:var(--fg);background:var(--bg);opacity:var(--loader-label-dim, var(--opacity-65))';
+      d.style.cssText = 'color:var(--fg);background:var(--bg-raised);opacity:var(--loader-label-dim, var(--opacity-65))';
       document.body.appendChild(d);
       const s = getComputedStyle(d), a = parseFloat(s.opacity), fg = rgb(s.color), bg = rgb(s.backgroundColor);
       d.remove();

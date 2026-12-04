@@ -95,14 +95,14 @@ export type { ${name}Props } from './${name}';
 .srp-${kebab} {
   padding: var(--${kebab}-padding, var(--spacing-4));
   border-radius: var(--${kebab}-radius, var(--rounded-md));
-  background: var(--${kebab}-bg, var(--bg));
+  background: var(--${kebab}-bg, var(--bg-raised));
   color: var(--${kebab}-text, var(--fg));
 }
 }
 `,
   [`${kebab}.tokens.json`]: JSON.stringify({ [camel]: {
     $description: `${name}'s component tokens. Each one is an optional override: set the CSS variable (--${kebab}-<name>) on the page, a container or one ${name}, and every ${name} inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults.`,
-    color: { bg: token('color', '{color.bg}', 'The background.', `--${kebab}-bg`), text: token('color', '{color.fg}', 'The text (4.5:1 on bg).', `--${kebab}-text`) },
+    color: { bg: token('color', '{color.bg-raised}', 'The background.', `--${kebab}-bg`), text: token('color', '{color.fg}', 'The text (4.5:1 on bg).', `--${kebab}-text`) },
     radius: { radius: token('dimension', '{radius.rounded-md}', 'The corners (6px).', `--${kebab}-radius`) },
     spacing: { padding: token('dimension', '{spacing.spacing-4}', 'Space inside, on every side (16px).', `--${kebab}-padding`) },
   } }, null, 2) + '\n',

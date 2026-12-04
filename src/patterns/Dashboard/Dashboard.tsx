@@ -136,7 +136,7 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-bg px-4 py-3">
+      <header className="border-b border-border bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="xl" className="py-8 outline-none" id="main" aria-busy={loading || undefined}>

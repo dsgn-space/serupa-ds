@@ -281,7 +281,7 @@ describe('PhoneInput', () => {
     expect(document.activeElement).toBe(menu('one'));
     await settled();
     const ringed = css(box('one')).boxShadow;
-    expect([ringed !== rest, css(part('one')).outlineStyle, css(part('one')).backgroundColor]).toEqual([true, 'none', color('var(--bg-raised-hover)')]);
+    expect([ringed !== rest, css(part('one')).outlineStyle, css(part('one')).backgroundColor]).toEqual([true, 'none', color('var(--bg-control-hover)')]);
     await userEvent.tab();
     expect(document.activeElement).toBe(field('one'));
     await settled();
@@ -522,7 +522,7 @@ describe('PhoneInput held state', () => {
     const b = page.getByRole('button', { name: /^Dialling code: / }).element() as HTMLElement;
     // Its icon or text keeps 3:1 (4.5:1 for an option's text) on the held fill in every theme.
     const low = await press(b, async () => {
-      await expect.poll(() => css(b).backgroundColor).toBe(color('var(--bg-raised-pressed)'));
+      await expect.poll(() => css(b).backgroundColor).toBe(color('var(--bg-control-pressed)'));
       const out: string[] = [];
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);

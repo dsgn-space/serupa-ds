@@ -6,14 +6,14 @@
 /* The theme toolbar's mode reaches the whole preview: the canvas and the Docs pages take the theme's surface
    and text, so dark components sit on a dark page. Storybook paints its docs white with its own colors, so in
    the dark modes its page, story frames, tables, code and controls follow the tokens instead. */
-html, body { background-color: var(--bg-sunken); }
-[data-theme$="-dark"] .sbdocs-wrapper, [data-theme$="-dark"] .sbdocs-preview, [data-theme$="-dark"] .docs-story, [data-theme$="-dark"] .sbdocs-preview > div { background-color: var(--bg-sunken); }
+html, body { background-color: var(--bg); }
+[data-theme$="-dark"] .sbdocs-wrapper, [data-theme$="-dark"] .sbdocs-preview, [data-theme$="-dark"] .docs-story, [data-theme$="-dark"] .sbdocs-preview > div { background-color: var(--bg); }
 [data-theme$="-dark"] .sbdocs-preview { border-color: var(--border); box-shadow: none; }
 [data-theme$="-dark"] .sbdocs-preview .docblock-code-toggle { background: var(--bg-sunken); color: var(--fg); border-color: var(--border); }
 [data-theme$="-dark"] .sbdocs-content, [data-theme$="-dark"] .sbdocs-content :is(h1, h2, h3, h4, h5, h6, p, li, td, th):not(.docs-story *, .sb-unstyled *) { color: var(--fg); }
 [data-theme$="-dark"] .sbdocs-content :is(h1, h2, h3, h4, h5, h6):not(.docs-story *) { border-color: var(--border); }
 [data-theme$="-dark"] .sbdocs-content a:not(.docs-story *, .sb-unstyled *) { color: var(--fg-brand); }
-[data-theme$="-dark"] .sbdocs-content table:not(.srp-table, .docs-story *, .sb-unstyled *) :is(tr, td, th) { background-color: var(--bg); border-color: var(--border); }
+[data-theme$="-dark"] .sbdocs-content table:not(.srp-table, .docs-story *, .sb-unstyled *) :is(tr, td, th) { background-color: var(--bg-raised); border-color: var(--border); }
 [data-theme$="-dark"] .sbdocs-content table:not(.srp-table, .docs-story *, .sb-unstyled *) tr:nth-of-type(2n) :is(td, th) { background-color: var(--bg-sunken); }
 /* Code, in every mode, as the site's CodeBlock draws it rather than Storybook's own (EV-DOCS): a surface-muted block
    with a border, names and keywords in primary, comments in text-muted-shaded and the rest in text, each 4.5:1 on
@@ -23,7 +23,7 @@ html, body { background-color: var(--bg-sunken); }
 :is(.sbdocs-content pre:not(.docs-story *), .docblock-source) :is(code, span) { color: var(--fg) !important; }
 :is(.sbdocs-content pre:not(.docs-story *), .docblock-source) .token:is(.keyword, .tag, .attr-name, .class-name, .boolean, .number, .builtin) { color: var(--fg-brand) !important; }
 :is(.sbdocs-content pre:not(.docs-story *), .docblock-source) .token:is(.comment, .prolog, .doctype) { color: var(--fg-secondary, var(--fg-muted)) !important; }
-[data-theme$="-dark"] .docblock-argstable :is(tbody, tr, td, th) { background-color: var(--bg) !important; color: var(--fg) !important; border-color: var(--border) !important; }
+[data-theme$="-dark"] .docblock-argstable :is(tbody, tr, td, th) { background-color: var(--bg-raised) !important; color: var(--fg) !important; border-color: var(--border) !important; }
 [data-theme$="-dark"] .docblock-argstable tbody { box-shadow: 0 0 0 1px var(--border) !important; }
 [data-theme$="-dark"] .docblock-argstable :is(input, textarea, select, button) { background-color: var(--bg-control); color: var(--fg); border-color: var(--border-control); }
 [data-theme$="-dark"] .docblock-argstable td span:not(label span, [title="Required"]) { background-color: transparent !important; border-color: var(--border) !important; color: var(--fg-muted) !important; }   /* type chips; not the boolean and radio controls, whose spans show the selected value, or the required mark */
@@ -32,7 +32,7 @@ html, body { background-color: var(--bg-sunken); }
 [data-theme$="-dark"] .docblock-argstable label:has(> input[role="switch"]) { background-color: var(--bg-sunken) !important; box-shadow: inset 0 0 0 1px var(--border) !important; }
 [data-theme$="-dark"] .docblock-argstable label:has(> input[role="switch"]) > span { background-color: transparent !important; color: var(--fg-muted) !important; box-shadow: none !important; }
 [data-theme$="-dark"] .docblock-argstable label:has(> input[role="switch"]:not(:checked)) > span:first-of-type,
-[data-theme$="-dark"] .docblock-argstable label:has(> input[role="switch"]:checked) > span:last-of-type { background-color: var(--bg) !important; color: var(--fg) !important; box-shadow: 0 0 0 1px var(--border) !important; }
+[data-theme$="-dark"] .docblock-argstable label:has(> input[role="switch"]:checked) > span:last-of-type { background-color: var(--bg-raised) !important; color: var(--fg) !important; box-shadow: 0 0 0 1px var(--border) !important; }
 [data-theme$="-dark"] .docblock-argstable td div:not(:has(input, textarea, select, button)) { color: var(--fg-muted) !important; }
 [data-theme$="-dark"] .docblock-argstable td:first-child, [data-theme$="-dark"] .docblock-argstable td:first-child * { color: var(--fg) !important; }
 [data-theme$="-dark"] .sbdocs-content .sb-unstyled { color: var(--fg); }
@@ -57,7 +57,7 @@ html, body { background-color: var(--bg-sunken); }
 
 /* Anatomy diagrams (docs/anatomy.tsx): the story with its parts outlined and numbered. An overlay is drawn from a
    still copy, open and in the page's flow (not fixed, not in the top layer, no motion). */
-.sb-anatomy { margin: 16px 0; padding: 32px 24px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); overflow-x: clip; }   /* a box measured a moment before a resize never widens the page */
+.sb-anatomy { margin: 16px 0; padding: 32px 24px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-raised); overflow-x: clip; }   /* a box measured a moment before a resize never widens the page */
 .sb-anatomy__stage { position: relative; isolation: isolate; }
 /* The story's own overlays stay unseen: the still copies below are what the picture shows. Seen, a drawer the story
    opens on arrival flashed over the page as it loaded, and an unseen panel can't take focus and scroll the page. */
@@ -69,7 +69,7 @@ html, body { background-color: var(--bg-sunken); }
 .sb-anatomy__frozen * { transition: none !important; animation: none !important; }
 .sb-anatomy__stage .docs-story, .sb-anatomy__stage .sbdocs-preview { margin: 0; border: 0; box-shadow: none; }
 .sb-anatomy__box, .sb-anatomy__n { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; }
-.sb-anatomy__box { box-sizing: border-box; border: 2px solid var(--bg-brand); border-radius: 6px; box-shadow: 0 0 0 1px var(--bg), inset 0 0 0 1px var(--bg); }   /* a hairline of the card each side, so the outline reads on a brand fill and on the card */
+.sb-anatomy__box { box-sizing: border-box; border: 2px solid var(--bg-brand); border-radius: 6px; box-shadow: 0 0 0 1px var(--bg-raised), inset 0 0 0 1px var(--bg-raised); }   /* a hairline of the card each side, so the outline reads on a brand fill and on the card */
 .sb-anatomy__n { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 10px; background: var(--bg-brand); color: var(--fg-on-brand); font: 600 12px/1 var(--font-sans); }
 @media (forced-colors: active) { .sb-anatomy__box { border-color: Highlight; } .sb-anatomy__n { background: Highlight; color: HighlightText; forced-color-adjust: none; } }
 
@@ -79,7 +79,7 @@ html, body { background-color: var(--bg-sunken); }
 .sb-dodont__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
 /* Each example takes two of its pair's rows (subgrid), so side by side the two stages are one height and the two
    captions start on one line, whichever has the longer story or caption. */
-.sb-dodont__item { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; margin: 0; border: 1px solid var(--border); border-top: 4px solid var(--bg-success); border-radius: 8px; background: var(--bg); overflow: hidden; }
+.sb-dodont__item { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; margin: 0; border: 1px solid var(--border); border-top: 4px solid var(--bg-success); border-radius: 8px; background: var(--bg-raised); overflow: hidden; }
 .sb-dodont__item--dont { border-top-color: var(--bg-danger); }
 .sb-dodont__stage { display: grid; place-items: safe center; padding: 24px 16px; overflow-x: auto; }   /* safe: a story wider than a narrow column (at 320px) starts at the left and scrolls, not cut on both sides */
 /* Centred, a story takes its content's width, and a field that fills its parent (an Input, a NumberInput, a Textarea)

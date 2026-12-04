@@ -10,12 +10,12 @@
 .srp-filter-bar__chip, .srp-filter-bar__add { display: inline-flex; align-items: center; min-inline-size: var(--spacing-0); max-inline-size: var(--sizing-full); }
 .srp-filter-bar__chip {
   gap: var(--spacing-0\.5); padding-inline-end: var(--spacing-0\.5); border: var(--border-width-1) solid var(--filter-bar-chip-border, var(--border-strong));
-  border-radius: var(--filter-bar-chip-radius, var(--radius-control)); background: var(--filter-bar-chip-bg, var(--bg)); --surface-behind: var(--filter-bar-chip-bg, var(--bg));
+  border-radius: var(--filter-bar-chip-radius, var(--radius-control)); background: var(--filter-bar-chip-bg, var(--bg-raised)); --surface-behind: var(--filter-bar-chip-bg, var(--bg-raised));
   transition: background-color var(--motion-hover) var(--ease-move);
 }
 /* The chip answers as a button does: a gray fill under the pointer, a pressed one while held and while its editor is open. */
-@media (hover: hover) { .srp-filter-bar__chip:has(.srp-filter-bar__edit:hover) { background: var(--filter-bar-chip-bg-hover, var(--bg-hover)); } }
-.srp-filter-bar__chip:has(.srp-filter-bar__edit:active, .srp-filter-bar__edit[aria-expanded="true"]) { background: var(--filter-bar-chip-open, var(--bg-pressed)); }
+@media (hover: hover) { .srp-filter-bar__chip:has(.srp-filter-bar__edit:hover) { background: var(--filter-bar-chip-bg-hover, var(--bg-raised-hover)); } }
+.srp-filter-bar__chip:has(.srp-filter-bar__edit:active, .srp-filter-bar__edit[aria-expanded="true"]) { background: var(--filter-bar-chip-open, var(--bg-raised-pressed)); }
 @media (prefers-reduced-motion: reduce) { .srp-filter-bar__chip { transition: none; } }
 .srp-filter-bar__chip:where([data-empty]) { border-style: dashed; }
 .srp-filter-bar__edit {

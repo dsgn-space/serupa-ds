@@ -93,12 +93,12 @@
 .srp-input-action__icon .srp-icon { font-size: var(--srp-input-icon); }
 @media (hover: hover) {
   .srp-input-action--text:hover:not(:disabled) { background: var(--input-action-text-bg-hover, var(--bg-brand-subtle-hover)); }
-  .srp-input-action--icon:hover:not(:disabled) { background: var(--input-action-bg-hover, var(--bg-raised-hover)); color: var(--input-action-hover, var(--fg)); }
+  .srp-input-action--icon:hover:not(:disabled) { background: var(--input-action-bg-hover, var(--bg-control-hover)); color: var(--input-action-hover, var(--fg)); }
 }
 /* Held down: the text action's tint deepens toward its own text color, so it follows a brand. */
 .srp-input-action--text:active:not(:disabled) { background: color-mix(in oklab, var(--input-action-text-bg-hover, var(--bg-brand-subtle-hover)), currentColor var(--opacity-10)); }
 /* Held down: one step past hover, with or without a pointer that hovers. */
-.srp-input-action--icon:active:not(:disabled) { background: var(--input-action-bg-pressed, var(--bg-raised-pressed)); color: var(--input-action-hover, var(--fg)); }
+.srp-input-action--icon:active:not(:disabled) { background: var(--input-action-bg-pressed, var(--bg-control-pressed)); color: var(--input-action-hover, var(--fg)); }
 .srp-input-action:focus-visible { outline: var(--focus-ring-width) solid var(--input-action-focus-ring, var(--focus-ring)); outline-offset: var(--spacing-0); }
 /* Disabled on its own (an Apply waiting for a code), it dims as Button does, with no hover shade. In a disabled
    field the whole box is dimmed already, so the action isn't dimmed twice. */

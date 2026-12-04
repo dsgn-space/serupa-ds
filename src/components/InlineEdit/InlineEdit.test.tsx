@@ -17,7 +17,7 @@ const view = (id: string) => root(id).querySelector(':scope > :is(button, span):
 const TEXT = ':scope > span:not([data-component]):not([data-icon])';
 const input = (id: string) => root(id).querySelector<HTMLInputElement>('input');
 const said = () => document.querySelector<HTMLElement>('[data-srp-announcer]')!.textContent;
-const Box = ({ children }: { children: React.ReactNode }) => <div style={{ width: '320px', display: 'grid', gap: '12px', background: 'var(--bg)' }}>{children}</div>;
+const Box = ({ children }: { children: React.ReactNode }) => <div style={{ width: '320px', display: 'grid', gap: '12px', background: 'var(--bg-raised)' }}>{children}</div>;
 
 function Controlled({ calls }: { calls: string[] }) {
   const [v, setV] = React.useState('Apollo');
@@ -30,7 +30,7 @@ describe('InlineEdit', () => {
     const view = document.querySelector<HTMLButtonElement>('button')!;
     await userEvent.hover(view); await expect.poll(() => getComputedStyle(view).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
     const hover = getComputedStyle(view).backgroundColor;
-    const probe = document.createElement('span'); probe.style.background = 'var(--bg-pressed)'; document.body.append(probe); const want = getComputedStyle(probe).backgroundColor; probe.remove();
+    const probe = document.createElement('span'); probe.style.background = 'var(--bg-raised-pressed)'; document.body.append(probe); const want = getComputedStyle(probe).backgroundColor; probe.remove();
     await press(view, () => { expect(getComputedStyle(view).backgroundColor).toBe(want); expect(want).not.toBe(hover); });
   });
 
@@ -292,7 +292,7 @@ describe('InlineEdit', () => {
   });
 
   test('contrast: the text and placeholder keep 4.5:1 on the page and on the hover background, in every theme', async () => {
-    await render(<Box><InlineEdit id="c" label="Name" defaultValue="Apollo" /><InlineEdit id="cp" label="Name" placeholder="Add a name" /><div id="hover-bg" style={{ background: 'var(--bg-hover)' }} /></Box>);
+    await render(<Box><InlineEdit id="c" label="Name" defaultValue="Apollo" /><InlineEdit id="cp" label="Name" placeholder="Add a name" /><div id="hover-bg" style={{ background: 'var(--bg-raised-hover)' }} /></Box>);
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);

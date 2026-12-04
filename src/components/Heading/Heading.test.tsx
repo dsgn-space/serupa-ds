@@ -84,7 +84,7 @@ describe('Heading', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const r = contrast(css(el('h1')).color, 'var(--bg)');
+      const r = contrast(css(el('h1')).color, 'var(--bg-raised)');
       if (r < 4.5) low.push(`${th} heading ${r.toFixed(2)}`);
     }
     expect(low).toEqual([]);

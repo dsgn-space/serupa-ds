@@ -71,8 +71,8 @@ When an action succeeds (`success`), a check takes the loader's place for a mome
 | `variant` | Looks | Use for |
 | --- | --- | --- |
 | `primary` *(default)* | Solid `primary`, `fg-on-brand` text | The one main action in a view. |
-| `secondary` | `primary` outline and text on `bg-raised`; `bg-brand-subtle` tint on hover | Alternative actions beside a primary: on-brand, a step quieter. |
-| `outline` | `bg-raised` with a `border` | Neutral actions, toolbars, "Cancel". |
+| `secondary` | `primary` outline and text on `bg-overlay`; `bg-brand-subtle` tint on hover | Alternative actions beside a primary: on-brand, a step quieter. |
+| `outline` | `bg-overlay` with a `border` | Neutral actions, toolbars, "Cancel". |
 | `ghost` | No fill until hover | Low-emphasis actions, icon buttons in dense UI. |
 | `link` | `primary` text, underline on hover | Inline actions that read like a link. |
 
@@ -274,14 +274,14 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-primary-bg-hover` | `bg-brand-hover` | Primary background on hover. Unset on a button given its own `--button-primary-bg`, it is worked out from that one: a step darker. |
 | `--button-primary-bg-pressed` | `bg-brand-pressed` | Primary background while held down, one step past hover. Unset on a button given its own `--button-primary-bg`, it is worked out from that one: two steps darker. |
 | `--button-primary-text` | `fg-on-brand` | Primary text and icons. |
-| `--button-secondary-bg` | `bg-raised` | Secondary background. |
+| `--button-secondary-bg` | `bg-control` | Secondary background. |
 | `--button-secondary-bg-hover` | `bg-brand-subtle-hover` | Secondary background on hover. |
 | `--button-secondary-text` | `fg-brand` | Secondary text and icons. |
 | `--button-secondary-text-hover` | `fg-brand-hover` | Secondary text and icons on hover. |
 | `--button-secondary-text-pressed` | `fg-brand-pressed` | Secondary text and icons while held down. |
 | `--button-secondary-border` | `border-brand` | Secondary border. |
 | `--button-secondary-bg-pressed` | `bg-brand-subtle-pressed` | Secondary background while held down, one step past hover. |
-| `--button-outline-bg` | `bg-raised` | Outline background. |
+| `--button-outline-bg` | `bg-control` | Outline background. |
 | `--button-outline-bg-hover` | `bg-neutral` | Outline background on hover. |
 | `--button-outline-bg-pressed` | `bg-neutral-hover` | Outline background while held down, one step past hover. |
 | `--button-outline-text` | `fg` | Outline text and icons. |
@@ -295,12 +295,12 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-destructive-primary-bg-hover` | `bg-danger-hover` | Destructive primary background on hover. |
 | `--button-destructive-primary-bg-pressed` | `bg-danger-pressed` | Destructive primary background while held down, one step past hover. |
 | `--button-destructive-primary-text` | `fg-on-status` | Destructive primary text and icons. |
-| `--button-destructive-secondary-bg` | `bg-raised` | Destructive secondary background. |
+| `--button-destructive-secondary-bg` | `bg-control` | Destructive secondary background. |
 | `--button-destructive-secondary-bg-hover` | `bg-danger-subtle` | Destructive secondary background on hover. |
 | `--button-destructive-secondary-bg-pressed` | `bg-danger-subtle-hover` | Destructive secondary background while held down, one step past hover. |
 | `--button-destructive-secondary-text` | `fg-danger` | Destructive secondary text and icons. |
 | `--button-destructive-secondary-border` | `border-danger` | Destructive secondary border (solid red, stronger than the outline's). |
-| `--button-destructive-outline-bg` | `bg-raised` | Destructive outline background. |
+| `--button-destructive-outline-bg` | `bg-control` | Destructive outline background. |
 | `--button-destructive-outline-bg-hover` | `bg-danger-subtle` | Destructive outline background on hover. |
 | `--button-destructive-outline-bg-pressed` | `bg-danger-subtle-hover` | Destructive outline background while held down, one step past hover. |
 | `--button-destructive-outline-text` | `fg-danger` | Destructive outline text and icons. |
@@ -368,7 +368,7 @@ Every value comes from a token. Colors, spacing, sizes, borders and micro-intera
 
 | Part | Tokens |
 | --- | --- |
-| Colors | `primary`, `bg-brand-hover`, `fg-on-brand`, `secondary`, `bg-neutral-hover`, `bg-raised`, `text`, `border`, `danger`, `bg-danger-hover`, `fg-on-status`, `bg-danger-subtle`, `bg-danger-subtle-hover`, `fg-danger`, `border-danger`, `focus-ring` |
+| Colors | `primary`, `bg-brand-hover`, `fg-on-brand`, `secondary`, `bg-neutral-hover`, `bg-overlay`, `text`, `border`, `danger`, `bg-danger-hover`, `fg-on-status`, `bg-danger-subtle`, `bg-danger-subtle-hover`, `fg-danger`, `border-danger`, `focus-ring` |
 | Height | `control-height-sm` / `control-height-md` / `control-height-lg` (shared with every control, so a Button lines up with an Input) |
 | Padding, gap, icon size | `spacing-2` / `spacing-3` / `spacing-5`; `spacing-1`, `spacing-1.5`, `spacing-2`; `spacing-3.5`, `spacing-4`, `spacing-5` |
 | Type | `font-sans`, `font-medium`, `tracking-normal`, `text-xs`, `text-sm`, `text-base` (each with its `--line-height`) |

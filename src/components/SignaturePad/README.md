@@ -83,7 +83,7 @@ Each is an optional override: set it on the page, a container or one SignaturePa
 <!-- token-table:start (made from signature-pad.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--signature-pad-bg` | `bg` | The drawing box's background. |
+| `--signature-pad-bg` | `bg-raised` | The drawing box's background. |
 | `--signature-pad-bg-readonly` | `bg-control-disabled` | The drawing box's background while read-only: a step flatter, as a read-only field's, so a saved signature reads as not editable. |
 | `--signature-pad-border` | `border-control` | The drawing box's outline: the field's border, as a Textarea has. The line marks where to sign (3:1). |
 | `--signature-pad-border-invalid` | `border-danger` | The drawing box's outline while the signature is invalid (3:1). |
