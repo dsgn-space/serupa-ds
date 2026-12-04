@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn, oneOf } from '../../internal/cn';
+import { cn } from '../../internal/cn';
 import { ButtonBase, type ButtonAsButtonProps } from '../Button/Button';
 import { Tooltip } from '../Tooltip/Tooltip';
 import { Icon } from '../Icon/Icon';
@@ -13,13 +13,7 @@ import { en as words } from './labels';
 import { feedbackHold } from '../../internal/timing';
 import { useCut } from '../../internal/useCut';
 
-/* Copying is never a page's main action and never a navigation, so CopyButton takes two quiet Button looks:
-   outline (beside text or a field) and ghost (in a toolbar or a code block). */
-const COPY_VARIANTS = ['outline', 'ghost'] as const;
-
-export interface CopyButtonProps extends Omit<ButtonAsButtonProps, 'value' | 'onCopy' | 'icon' | 'startIcon' | 'endIcon' | 'loading' | 'loadingLabel' | 'loadingText' | 'variant' | 'destructive'> {
-  /** 'outline' (default) beside text or a field, 'ghost' in a toolbar or a code block. */
-  variant?: (typeof COPY_VARIANTS)[number] | undefined;
+export interface CopyButtonProps extends Omit<ButtonAsButtonProps, 'value' | 'onCopy' | 'icon' | 'startIcon' | 'endIcon' | 'loading' | 'loadingLabel' | 'loadingText'> {
   /** What to copy: the text, or a function that returns it (or a promise of it) when the button is pressed. */
   value: string | (() => string | Promise<string>);
   /** The button's text. Default: "Copy" (labels.copy). */
@@ -80,7 +74,7 @@ function CopyButtonRender({ ref, ...props }: CopyButtonProps & React.RefAttribut
   const cut = useCut(tipOk, name, () => first.current);
   const failedShort = sds.labels.copyFailedShort;
   const common = {
-    ...rest, ref: ref as React.Ref<HTMLElement>, onClick, variant: oneOf(COPY_VARIANTS, variant, 'outline'), size: size || 'sm',
+    ...rest, ref: ref as React.Ref<HTMLElement>, onClick, variant: variant || 'outline', size: size || 'sm',
     title: cut && tipOk ? name : rest.title, 'data-copied': copied ? '' : undefined, 'data-failed': failed ? '' : undefined, className: cn('srp-copy-btn', copied && 'srp-copy-btn--copied', failed && 'srp-copy-btn--failed', className),
   };
   if (iconOnly) {

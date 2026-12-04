@@ -7,7 +7,7 @@ const meta = {
   title: 'Components/Actions/CopyButton',
   component: CopyButton,
   args: { value: 'sk_live_51H8xQ2' },
-  argTypes: { variant: { control: 'inline-radio', options: ['outline', 'ghost'] }, size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
+  argTypes: { variant: { control: 'inline-radio', options: ['primary', 'secondary', 'outline', 'ghost'] }, size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
 } satisfies Meta<typeof CopyButton>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -37,7 +37,7 @@ export const LongLabel: Story = {
 export const VariantsAndSizes: Story = {
   render: (args) => <div className="flex flex-col gap-3 items-start">
     <div className="flex flex-wrap gap-3 items-center">
-      {(['outline', 'ghost'] as const).map((v) => <CopyButton key={v} {...args} variant={v}>{'Copy, ' + v}</CopyButton>)}
+      {(['primary', 'secondary', 'outline', 'ghost', 'link'] as const).map((v) => <CopyButton key={v} {...args} variant={v}>{'Copy, ' + v}</CopyButton>)}
     </div>
     <div className="flex flex-wrap gap-3 items-center">
       {(['sm', 'md', 'lg'] as const).map((z) => <CopyButton key={z} {...args} size={z}>{'Copy, ' + z}</CopyButton>)}

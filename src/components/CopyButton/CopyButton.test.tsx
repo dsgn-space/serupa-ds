@@ -236,35 +236,26 @@ describe('CopyButton', () => {
     await expect.poll(() => shown('id')).toBe('Disalin');
   });
 
-  test('two looks: outline (the default) and ghost; primary, secondary, link and destructive aren\'t among them, and one passed anyway is drawn outline', async () => {
-    // @ts-expect-error primary isn't a CopyButton variant
-    const primary = <CopyButton id="v-p" variant="primary" value="x" />;
-    // @ts-expect-error secondary isn't a CopyButton variant
-    const secondary = <CopyButton id="v-s" variant="secondary" value="x" />;
-    // @ts-expect-error link isn't a CopyButton variant
-    const link = <CopyButton id="v-l" variant="link" value="x" />;
-    await render(<><CopyButton id="v-d" value="x" />{primary}{secondary}{link}<CopyButton id="v-g" variant="ghost" value="x" /></>);
-    expect(['v-d', 'v-p', 'v-s', 'v-l', 'v-g'].map((id) => el(id).dataset.variant)).toEqual(['outline', 'outline', 'outline', 'outline', 'ghost']);
-  });
-
-  test('contrast: the check and the error icon keep 3:1 on outline and ghost buttons in every theme', async () => {
-    await render(<>{(['outline', 'ghost'] as const).map((v) => <CopyButton key={v} id={'v-' + v} variant={v} value="x" />)}</>);
-    for (const v of ['outline', 'ghost']) { await userEvent.click(el('v-' + v)); }
-    await expect.poll(() => document.querySelectorAll('[data-copied]').length).toBe(2);
+  test('contrast: the check and the error icon keep 3:1 on every variant (the primary fill and a destructive one too) in every theme', async () => {
+    const kinds = [['primary'], ['secondary'], ['outline'], ['ghost'], ['link'], ['primary', 'destructive'], ['secondary', 'destructive'], ['outline', 'destructive']] as const;
+    const id = (k: readonly string[]) => 'v-' + k.join('-');
+    await render(<>{kinds.map((k) => <CopyButton key={id(k)} id={id(k)} variant={k[0]} destructive={k[1] === 'destructive'} value="x" />)}</>);
+    for (const k of kinds) { await userEvent.click(el(id(k))); }
+    await expect.poll(() => document.querySelectorAll('[data-copied]').length).toBe(kinds.length);
     const still = document.createElement('style'); still.textContent = '*, *::before, *::after { transition: none !important; }'; document.head.appendChild(still);
     const low: string[] = []; let n = 0;
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      for (const v of ['outline', 'ghost']) {
-        const b = el('v-' + v), bg = css(b).backgroundColor === 'rgba(0, 0, 0, 0)' ? 'var(--bg-raised)' : css(b).backgroundColor;
+      for (const k of kinds) {
+        const b = el(id(k)), bg = css(b).backgroundColor === 'rgba(0, 0, 0, 0)' ? 'var(--bg-raised)' : css(b).backgroundColor;
         for (const icon of ['check', 'error']) {
           const r = contrast(css(b.querySelector(`[data-icon="${icon}"]`)).color, bg); n++;
-          if (r < 3) low.push(`${th} ${v} ${icon} ${r.toFixed(2)}`);
+          if (r < 3) low.push(`${th} ${id(k)} ${icon} ${r.toFixed(2)}`);
         }
       }
     }
     document.documentElement.setAttribute('data-theme', 'blue-light'); still.remove();
-    expect([low, n]).toEqual([[], 24]);
+    expect([low, n]).toEqual([[], THEMES.length * kinds.length * 2]);
   });
 });
 

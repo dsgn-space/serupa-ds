@@ -20,6 +20,10 @@
 .srp-copy-btn__icons { display: inline-grid; grid-template-areas: "icon"; }
 .srp-copy-btn__icons > * { grid-area: icon; transition: opacity var(--motion-change-sm) var(--ease-enter); }
 .srp-copy-btn__icon--failed { color: var(--copy-button-failed-color, var(--fg-danger)); }
+/* On a filled button (primary, destructive or not) a success-green check or a danger icon would sit on brand or danger
+   color under 3:1: there the check and the error icon take the button's own text color, as its label does, and the
+   label's words say which it is. */
+.srp-copy-btn[data-variant="primary"] :is(.srp-copy-btn__icon--done, .srp-copy-btn__icon--failed) { color: currentColor; }
 .srp-copy-btn:not([data-copied]) .srp-copy-btn__icon--done, .srp-copy-btn[data-copied] .srp-copy-btn__icon--copy,
 .srp-copy-btn:not([data-failed]) .srp-copy-btn__icon--failed, .srp-copy-btn[data-failed] .srp-copy-btn__icon--copy { opacity: var(--opacity-0); }
 @media (prefers-reduced-motion: no-preference) {
