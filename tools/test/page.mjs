@@ -92,6 +92,10 @@ for (const scheme of /** @type {const} */ (['light', 'dark'])) {
   t('theme.js: the choice is remembered after a reload', (await p.evaluate(() => document.documentElement.getAttribute('data-theme'))) === 'violet-light');
   await p.evaluate(() => Serupa.theme.set({ brand: 'nope', mode: 'nope' }));
   t('theme.js: unknown values are ignored', (await p.evaluate(() => Serupa.theme.get().theme)) === 'violet-light');
+  const quiet = await p.evaluate(() => { const heard = []; const off = Serupa.theme.onChange((i) => heard.push(i.theme)); Serupa.theme.set({}); Serupa.theme.set({ brand: 'violet' }); off(); return heard; });
+  t('theme.js: set() with nothing new calls no onChange (Audit 5)', !quiet.length, quiet.join());
+  const ownBrand = await p.evaluate(() => Serupa.theme.set({ brand: '' }).theme);
+  t('theme.js: set({ brand: \'\' }) puts back the page\'s own brand (Audit 5)', ownBrand === 'blue-light', ownBrand);
   const back = await p.evaluate(() => Serupa.theme.reset());
   t('theme.js: reset() returns to the page default', back.theme === 'blue-dark' && back.mode === 'auto');
   await ctx.close();
