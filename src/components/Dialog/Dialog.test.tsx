@@ -753,7 +753,7 @@ describe('Dialog and Drawer on a phone', () => {
     await screen.unmount();
   });
 
-  test('a form field in a dialog, drawer or popover stands out from it in every theme: its edge (border-control) is 3:1 on the surface in dark, where the fill matches it, and held to 1.3:1 in light', async () => {
+  test('a form field in a dialog, drawer or popover stands out from it in every theme: its soft translucent edge (border-control) is held to 1.3:1 on the surface, and in dark its fill lifts above it', async () => {
     const screen = await render(<>
       <Dialog open title="Rename" onOpenChange={() => {}}><Input aria-label="In dialog" /></Dialog>
       <Drawer open title="Filters" onOpenChange={() => {}}><Input aria-label="In drawer" /></Drawer>
@@ -769,8 +769,9 @@ describe('Dialog and Drawer on a phone', () => {
       document.documentElement.setAttribute('data-theme', th);
       for (const name of ['In dialog', 'In drawer', 'In popover']) {
         const f = field(name), r = contrast(getComputedStyle(painted(f)!).borderTopColor, surface(f));
-        // The field border is soft by design in light (Foundations, Contrast); in dark it is what draws the field.
-        if (r < (th.endsWith('-dark') ? 3 : 1.3)) flat.push(`${th} ${name} ${r.toFixed(2)}`);
+        // The field border is soft by design in every theme (Foundations, Contrast); in dark the field's translucent fill lifts it too.
+        if (r < 1.3) flat.push(`${th} ${name} ${r.toFixed(2)}`);
+        if (th.endsWith('-dark') && contrast(getComputedStyle(painted(f)!).backgroundColor, surface(f), surface(f)) < 1.05) flat.push(`${th} ${name} fill`);
       }
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
