@@ -14,9 +14,13 @@
   position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(var(--spacing-0), max-content); align-items: stretch; box-sizing: border-box; height: var(--srp-seg-h); max-width: var(--sizing-full);
   padding: var(--segmented-control-padding, var(--spacing-0\.5)); column-gap: var(--segmented-control-padding, var(--spacing-0\.5));   /* the segments as far apart as from the track's edge */
   border: var(--border-width-1) solid var(--segmented-control-border, var(--border-control));
-  border-radius: var(--segmented-control-radius, var(--radius-control)); background: var(--segmented-control-bg, var(--bg-sunken));
+  border-radius: var(--segmented-control-radius, var(--radius-control)); background: var(--segmented-control-bg, var(--bg-track));
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); vertical-align: middle;
 }
+/* On the track (Switch's and Slider's), the chosen segment is the control fill in light (white) and, in a dark theme,
+   the held track color a step lighter (zinc-500), so it stands out from the zinc-700 track as clearly as white does
+   on zinc-200; the control fill there is white at 5%, which barely shows on the track. */
+[data-theme$="-dark"] .srp-segmented { --srp-seg-indicator: var(--segmented-control-indicator-dark, var(--bg-track-pressed)); }
 .srp-segmented--size-sm { --srp-seg-h: var(--segmented-control-height-sm, var(--control-height-sm)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
 .srp-segmented--size-lg { --srp-seg-h: var(--segmented-control-height-lg, var(--control-height-lg)); font-size: var(--text-base); line-height: var(--text-base--line-height); }
 .srp-segmented--size-lg .srp-segmented__item { padding-inline: var(--segmented-control-padding-x-lg, var(--spacing-4)); }
@@ -26,7 +30,7 @@
 .srp-segmented__indicator {
   position: absolute; inset-block: var(--segmented-control-padding, var(--spacing-0\.5)); box-sizing: border-box;
   border: var(--border-width-1) solid var(--segmented-control-indicator-border, var(--border-control));
-  border-radius: var(--segmented-control-indicator-radius, var(--srp-seg-nest, var(--radius-inner))); background: var(--segmented-control-indicator, var(--bg-control));
+  border-radius: var(--segmented-control-indicator-radius, var(--srp-seg-nest, var(--radius-inner))); background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--bg-control)));
   box-shadow: var(--segmented-control-indicator-shadow, var(--elevation-part));
 }
 /* The indicator sits on the selected segment by left and width, which don't animate. A new choice slides it there by
@@ -42,12 +46,12 @@
   transition: clip-path var(--segmented-control-duration, var(--motion-change-md)) var(--ease-settle);
 }
 .srp-segmented__indicator[data-slide]::before { background: var(--segmented-control-indicator-border, var(--border-control)); clip-path: inset(var(--spacing-0) var(--srp-seg-r) var(--spacing-0) var(--srp-seg-l) round var(--srp-seg-r1)); }
-.srp-segmented__indicator[data-slide]::after { background: var(--segmented-control-indicator, var(--bg-control)); clip-path: inset(var(--border-width-1) calc(var(--srp-seg-r) + var(--border-width-1)) var(--border-width-1) calc(var(--srp-seg-l) + var(--border-width-1)) round max(var(--spacing-0), calc(var(--srp-seg-r1) - var(--border-width-1)))); }
+.srp-segmented__indicator[data-slide]::after { background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--bg-control))); clip-path: inset(var(--border-width-1) calc(var(--srp-seg-r) + var(--border-width-1)) var(--border-width-1) calc(var(--srp-seg-l) + var(--border-width-1)) round max(var(--spacing-0), calc(var(--srp-seg-r1) - var(--border-width-1)))); }
 .srp-segmented__indicator[data-flip]::before, .srp-segmented__indicator[data-flip]::after { transition: none; }
 /* Before the script runs, the selected segment carries the indicator's surface itself, so the first paint already
    shows the choice; the indicator takes over in the same place (FC1). */
 .srp-segmented:not(:has(> .srp-segmented__indicator)) .srp-segmented__item:where([data-selected]) {
-  background: var(--segmented-control-indicator, var(--bg-control));
+  background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--bg-control)));
   box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--segmented-control-indicator-border, var(--border-control)), var(--segmented-control-indicator-shadow, var(--elevation-part));
 }
 .srp-segmented__item {
@@ -69,10 +73,10 @@
 .srp-segmented__item:focus { outline: none; }
 .srp-segmented__item:focus-visible { outline: var(--focus-ring-width) solid var(--segmented-control-focus-ring, var(--focus-ring)); outline-offset: var(--spacing-0); }
 .srp-segmented__item:disabled { cursor: var(--cursor-disabled); color: var(--segmented-control-text-disabled, var(--fg-muted)); }
-/* Pressed: a held segment takes a wash of the text color over the track or the selection (its held fill) and the
-   hover text, like a Button's held fill. Nothing shrinks by default; --segmented-control-press-scale opts in to
-   one. Not read-only or disabled. */
-.srp-segmented:not([data-readonly]) .srp-segmented__item:active:not(:disabled) { background-color: color-mix(in srgb, var(--segmented-control-wash-pressed, var(--fg)) var(--segmented-control-layer-pressed, var(--opacity-10)), transparent); color: var(--segmented-control-text-hover, var(--fg)); scale: var(--segmented-control-press-scale, var(--scale-100)); transition: color var(--motion-hover) var(--ease-move), scale var(--motion-press) var(--ease-settle); }
+/* Pressed: a held unselected segment takes a wash of the text color over the track (its held fill) and the hover
+   text, like a Button's held fill. Nothing shrinks by default; --segmented-control-press-scale opts in to one. Not
+   the selected segment, which a press doesn't change, and not read-only or disabled. */
+.srp-segmented:not([data-readonly]) .srp-segmented__item:active:not(:disabled, [data-selected]) { background-color: color-mix(in srgb, var(--segmented-control-wash-pressed, var(--fg)) var(--segmented-control-layer-pressed, var(--opacity-10)), transparent); color: var(--segmented-control-text-hover, var(--fg)); scale: var(--segmented-control-press-scale, var(--scale-100)); transition: color var(--motion-hover) var(--ease-move), scale var(--motion-press) var(--ease-settle); }
 .srp-segmented:where([data-invalid]) { border-color: var(--segmented-control-invalid, var(--border-danger)); }
 .srp-segmented:where([data-readonly]) .srp-segmented__item { cursor: default; }
 /* Read-only: hovering an unselected segment doesn't brighten it, since a click won't choose it. */

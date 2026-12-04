@@ -61,7 +61,7 @@ Once the script runs, the raised surface under the selected item is the **indica
 - Every option takes a press over at least 24px of height (WCAG 2.5.8), also at `size="sm"`, where options are drawn 18px tall, without taking more room. On a touch screen it's 44px high, as Apple and Material ask (the width stays, so segments never overlap).
 - `role="radiogroup"` with `role="radio"` segments and `aria-checked`.
 - In a [Field](../Field/README.md), the label names the radiogroup through `aria-labelledby`, and the hint and error describe it. Its own `aria-label` or `aria-labelledby` wins.
-- The outline is the same soft hairline as a form field's (`border-control`), under the 3:1 WCAG 1.4.11 asks of a control's edge, by design, as fields are: the control also shows by its muted track and its raised selection, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1 outline. Labels keep 4.5:1 in every theme (`SegmentedControl.test.tsx`). The selected segment changes three ways (a raised surface, an outline and a darker label), so it doesn't rely on one color. In forced colors (Windows high contrast) the selection is Highlight and its label HighlightText, exactly as set, so the browser's text backplate can't hide the label, and hovering the selected segment keeps it HighlightText.
+- The outline is the same soft hairline as a form field's (`border-control`), under the 3:1 WCAG 1.4.11 asks of a control's edge, by design, as fields are: the control also shows by its track (the same `bg-track` as Switch and Slider) and its raised selection, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1 outline. Labels keep 4.5:1 in every theme (`SegmentedControl.test.tsx`). The selected segment changes three ways (a raised surface, an outline and a darker label), so it doesn't rely on one color. In forced colors (Windows high contrast) the selection is Highlight and its label HighlightText, exactly as set, so the browser's text backplate can't hide the label, and hovering the selected segment keeps it HighlightText.
 - `invalid` sets `aria-invalid` on the group and turns its outline danger (3:1 on the page in every theme); `required` sets `aria-required`. Put the reason in text next to it: inside a [Field](../Field/README.md), its `error` and `required` do all of this.
 - `readOnly` sets `aria-readonly`. Segments stay focusable and the arrow keys move focus between them, so people can hear every option, but neither a click nor a key changes the selection. With `name`, the value is still sent with the form, which `disabled` doesn't do.
 - The selection slides over 200ms, and jumps with `prefers-reduced-motion` or when an arrow key picks the segment.
@@ -106,14 +106,15 @@ Each is an optional override: set it on the page, a container or one control. Th
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--segmented-control-bg` | `bg-sunken` | The track behind the segments: zinc-50 in light, a step above the page in dark (zinc-900), so the control never looks sunk into the page. |
+| `--segmented-control-bg` | `bg-track` | The track behind the segments: the same track color as Switch and Slider (zinc-200 in light, zinc-700 in dark). |
 | `--segmented-control-border` | `border-control` | The control's outline: the same soft hairline as a form field's (under 3:1 by design, as field-border is; more contrast brings back 3:1). |
-| `--segmented-control-indicator` | `bg-control` | The selected segment's background: white in light, zinc-800 in dark, a step up from the track. |
+| `--segmented-control-indicator` | `bg-control` | The selected segment's background: white in light themes (a dark theme takes indicator-dark). |
+| `--segmented-control-indicator-dark` | `bg-track-pressed` | The selected segment's background in a dark theme: the held-track color (zinc-500), two steps lighter than the zinc-700 track, so it stands out as white does on the light track (white text keeps 4.5:1 on it). |
 | `--segmented-control-indicator-border` | `border-control` | The selected segment's outline: the field's hairline, the selection standing out by its raised surface and shadow. |
 | `--segmented-control-text` | `fg-muted` | The other segments' labels (4.5:1 on bg). |
 | `--segmented-control-text-selected` | `fg` | The selected segment's label. |
 | `--segmented-control-text-hover` | `fg` | A segment's label on hover. |
-| `--segmented-control-wash-pressed` | `fg` | The color washed over a segment while it's held down, at layer-pressed strength. |
+| `--segmented-control-wash-pressed` | `fg` | The color washed over an unselected segment while it's held down, at layer-pressed strength. The selected one shows no pressed state. |
 | `--segmented-control-focus-ring` | `focus-ring` | A segment's keyboard focus ring. |
 | `--segmented-control-invalid` | `border-danger` | The outline when invalid (3:1 on the surface). |
 | `--segmented-control-border-disabled` | `border-control` | Disabled: the edge. |
