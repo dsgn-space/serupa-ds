@@ -99,7 +99,9 @@ jobs:
     if: >-
       always() && (github.event_name == 'workflow_dispatch' ||
       (needs.dirty.result == 'success' && needs.dirty.outputs.prs != '[]'))
-    name: heal (#${{ matrix.pr }})
+    # A name without a matrix value, so GitHub adds the values itself: a job skipped before its matrix expands (on a
+    # pull request) shows this name, not the raw ${{ }} template.
+    name: heal
     strategy:
       fail-fast: false
       matrix:

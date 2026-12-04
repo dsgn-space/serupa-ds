@@ -203,7 +203,7 @@ async function throughput(now = Date.now()) {
   const { workflow_runs: runs } = await api(`repos/${repo}/actions/workflows/ci.yml/runs?event=merge_group&status=completed&per_page=100&created=>${new Date(day).toISOString()}`);
   for (const run of runs.filter((r) => r.conclusion !== 'success')) {
     const { jobs } = await api(`repos/${repo}/actions/runs/${run.id}/jobs?filter=latest&per_page=100`);
-    const names = [...new Set(jobs.filter((j) => j.conclusion === 'failure' && j.name !== 'test' && j.name !== 'stop').map((j) => j.name.replace(/ \d+\/\d+\)$/, ')')))];
+    const names = [...new Set(jobs.filter((j) => j.conclusion === 'failure' && j.name !== 'test' && j.name !== 'stop').map((j) => j.name.replace(/,? \d+\/\d+\)$/, ')')))];
     if (names.length) failed.push({ at: run.created_at, jobs: names });
   }
   return throughputLines(merged, failed, now);

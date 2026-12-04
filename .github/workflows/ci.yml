@@ -388,7 +388,9 @@ jobs:
   # whose timing budgets were measured on x64, and Visual, whose baselines are drawn with Chrome for Testing on x64 (a
 # pull request's take GitHub's x64 runners, below).
   suite-x86:
-    name: suite (${{ matrix.group }}${{ matrix.part && format(' {0}', matrix.part) || '' }} ${{ matrix.shard }})
+    # A name without a matrix value, so GitHub adds the values itself: a job skipped before its matrix expands (on a
+    # pull request) shows this name, not the raw ${{ }} template.
+    name: suite
     # Not after build: each job builds what it tests itself (about 25 s), where waiting for the build job took 100 s
     # (its container, checkout and setup, then the builds) off the front of every run (13 Nov). A held run (plan) skips
     # them, as it skips build.
@@ -573,7 +575,9 @@ jobs:
   # The checks and the Storybook checks (axe in every theme, text spacing, 200% text, reflow): no screenshot, no timing
   # budget, so any runner, Arm included.
   suite-portable:
-    name: suite (${{ matrix.group }} ${{ matrix.shard }})
+    # A name without a matrix value, so GitHub adds the values itself: a job skipped before its matrix expands (on a
+    # pull request) shows this name, not the raw ${{ }} template.
+    name: suite
     needs: [plan]
     if: needs.plan.outputs.hold != '1' && needs.plan.outputs.tests == '1'
     # actions: write lets a failed job stop its own run (the last step).
@@ -641,7 +645,9 @@ jobs:
 
   # The package installed into an empty project on the oldest Node package.json allows, and the one between.
   consumer:
-    name: consumer (Node ${{ matrix.node }})
+    # A name without a matrix value, so GitHub adds the values itself: a job skipped before its matrix expands (on a
+    # pull request) shows this name, not the raw ${{ }} template.
+    name: consumer on Node
     needs: [plan, build]
     if: needs.plan.outputs.full == '1'
     strategy:

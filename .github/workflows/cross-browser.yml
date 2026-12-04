@@ -60,7 +60,9 @@ jobs:
   components:
     needs: runner
     if: github.event_name != 'pull_request'
-    name: ${{ matrix.group }}${{ matrix.part && format(' {0}', matrix.part) || '' }}${{ matrix.shard && format(' {0}/2', matrix.shard) || '' }} (${{ matrix.browser }})
+    # A name without a matrix value, so GitHub adds the values itself: a job skipped before its matrix expands (on a
+    # pull request) shows this name, not the raw ${{ }} template.
+    name: nightly
     strategy:
       fail-fast: false
       # Four at a time, so the jobs share the self-hosted pool with pull requests and the merge queue instead of
@@ -192,7 +194,9 @@ jobs:
   pull-request:
     needs: runner
     if: github.event_name == 'pull_request'
-    name: changed components (${{ matrix.browser }})
+    # A name without a matrix value, so GitHub adds the values itself: a job skipped before its matrix expands (on a
+    # pull request) shows this name, not the raw ${{ }} template.
+    name: changed components
     strategy:
       fail-fast: false
       matrix:
