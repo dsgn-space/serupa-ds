@@ -236,6 +236,15 @@ describe('CopyButton', () => {
     await expect.poll(() => shown('id')).toBe('Disalin');
   });
 
+  test('three looks: outline (the default), secondary and ghost; primary, link and destructive aren\'t among them, and one passed anyway is drawn outline', async () => {
+    // @ts-expect-error primary isn't a CopyButton variant
+    const primary = <CopyButton id="v-p" variant="primary" value="x" />;
+    // @ts-expect-error link isn't a CopyButton variant
+    const link = <CopyButton id="v-l" variant="link" value="x" />;
+    await render(<><CopyButton id="v-d" value="x" />{primary}{link}<CopyButton id="v-g" variant="ghost" value="x" /></>);
+    expect(['v-d', 'v-p', 'v-l', 'v-g'].map((id) => el(id).dataset.variant)).toEqual(['outline', 'outline', 'outline', 'ghost']);
+  });
+
   test('contrast: the check and the error icon keep 3:1 on outline, ghost and secondary buttons in every theme', async () => {
     await render(<>{(['outline', 'ghost', 'secondary'] as const).map((v) => <CopyButton key={v} id={'v-' + v} variant={v} value="x" />)}</>);
     for (const v of ['outline', 'ghost', 'secondary']) { await userEvent.click(el('v-' + v)); }

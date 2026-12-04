@@ -37,7 +37,7 @@ export const LongLabel: Story = {
 export const VariantsAndSizes: Story = {
   render: (args) => <div className="flex flex-col gap-3 items-start">
     <div className="flex flex-wrap gap-3 items-center">
-      {(['primary', 'secondary', 'outline', 'ghost', 'link'] as const).map((v) => <CopyButton key={v} {...args} variant={v}>{'Copy, ' + v}</CopyButton>)}
+      {(['outline', 'secondary', 'ghost'] as const).map((v) => <CopyButton key={v} {...args} variant={v}>{'Copy, ' + v}</CopyButton>)}
     </div>
     <div className="flex flex-wrap gap-3 items-center">
       {(['sm', 'md', 'lg'] as const).map((z) => <CopyButton key={z} {...args} size={z}>{'Copy, ' + z}</CopyButton>)}
