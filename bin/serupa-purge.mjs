@@ -48,7 +48,8 @@ function blocks(s) {
       if (q) {
         if (ch === '\\') { j += 2; continue; }
         if (ch === q) q = null;
-      } else if (ch === '"' || ch === "'") q = ch;
+      } else if (ch === '\\') { j += 2; continue; }   // an escaped character (.it\'s), not a quote or a brace
+      else if (ch === '"' || ch === "'") q = ch;
       else if (ch === '{') { if (depth === 0) brace = j; depth++; }
       else if (ch === '}') { depth--; if (depth === 0) { j++; break; } }
       else if (ch === ';' && depth === 0) { j++; break; }

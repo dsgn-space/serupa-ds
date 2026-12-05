@@ -8,6 +8,7 @@ import { CodeBlock } from '../../src/components/CodeBlock/CodeBlock';
 import { Divider } from '../../src/components/Divider/Divider';
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '../../src/components/Table/Table';
 import { resolve } from './router';
+import { proseTags } from './prose';
 
 type Props<T extends keyof React.JSX.IntrinsicElements> = React.ComponentProps<T>;
 const cx = (...names: Array<string | undefined>) => names.filter(Boolean).join(' ');
@@ -83,13 +84,6 @@ export const elements = {
 };
 
 const overrides = Object.fromEntries(Object.entries(elements).map(([tag, component]) => [tag, { component }]));
-
-// A component's name in prose, such as <Avatar> in a prop's description, is text, not a tag to draw: only the HTML
-// the docs do use stays HTML, and a doc comment (plain) has none at all. Code spans and fences are left alone.
-const HTML = new Set(['a', 'b', 'br', 'code', 'details', 'div', 'em', 'i', 'img', 'kbd', 'p', 'picture', 'pre', 'source', 'span', 'strong', 'sub', 'summary', 'sup']);
-const CODE = /(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)/;
-const proseTags = (text: string, none: boolean) => text.split(CODE).map((part, i) => (i % 2 ? part
-  : part.replace(/<(?=\/?([A-Za-z][\w.-]*))/g, (lt, tag: string) => (!none && HTML.has(tag) ? lt : '&lt;')))).join('');
 
 export interface MarkdownOptions { slugify?: (text: string, base: (text: string) => string) => string }
 /** Markdown text as the site's elements. Takes the options the docs' blocks pass Storybook's Markdown block. */

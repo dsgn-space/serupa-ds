@@ -18,6 +18,7 @@ import { siteRoutes } from '../site/head.mjs';
 import { componentProps } from '../site/props.mjs';
 import { usedUtilities } from '../site/vite.config.mjs';
 import { components } from '../build/registry.mjs';
+import { proseTags } from '../../site/src/prose.ts';
 
 // What sticks out past the right edge of a 320px screen, outside anything that scrolls by itself: the failure names it,
 // since it can show in one browser only (WebKit's /foundations/colors, 282px wider, Cross-browser on 28 Nov 2026).
@@ -48,6 +49,14 @@ const t = (name, ok, detail) => { R.push({ name, ok: !!ok, detail }); return !!o
 {
   const kept = usedUtilities('.\\32 xl\\:flex { display: flex; }\n.\\32 xs\\:p-2 { padding: 0; }\n.md\\:flex { display: flex; }', new Set(['2xl:flex', 'md:flex']));
   t('the site keeps a used utility class whose name starts with a digit (2xl:flex) and drops an unused one', kept.includes('32 xl') && kept.includes('md\\:flex') && !kept.includes('32 xs'), kept);
+}
+// A <Name> in prose is text, but one in a code span stays as written: a span of two backticks, and one that goes on
+// to the next line, too.
+{
+  const md = 'Use <Avatar> or `<Avatar>`, `` <Badge>`x` `` and `<Card\n  padded>`.\n\n<b>bold</b> <kbd>K</kbd>';
+  const out = proseTags(md, false);
+  t('the site writes a component name in prose as text, and leaves code spans, of any backticks and lines, as they are',
+    out === 'Use &lt;Avatar> or `<Avatar>`, `` <Badge>`x` `` and `<Card\n  padded>`.\n\n<b>bold</b> <kbd>K</kbd>', out);
 }
 const pages = sitePages(PROJECT);
 const walk = (dir, out = []) => {
