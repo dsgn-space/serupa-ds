@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { StoreLocator, distanceKm, matchStores, openState, type Store } from './StoreLocator';
+import { hydrateAfterServer } from '../../../tools/test/vitest/helpers';
 
 const active = () => document.activeElement as HTMLElement;
 const names = () => [...document.querySelectorAll('main li h2')].map((h) => h.textContent);
@@ -96,5 +97,18 @@ describe('Patterns/Store locator', () => {
     await expect.element(screen.getByRole('heading', { level: 2, name: 'Couldn’t load the stores' })).toBeVisible();
     await screen.getByRole('button', { name: 'Try again' }).click();
     expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  test('server-rendered at another time than the visitor\'s clock: it hydrates with no mismatch, then says what is open at the visitor\'s time', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      vi.setSystemTime(wed(12));
+      const r = await hydrateAfterServer(<StoreLocator />, () => vi.setSystemTime(wed(23)));
+      try {
+        expect(r.errors).toEqual([]);
+        await vi.waitFor(() => expect(r.host.textContent).toContain('Closed now'));
+        expect(r.host.textContent).not.toMatch(/Open now(?! only)/);
+      } finally { r.done(); }
+    } finally { vi.useRealTimers(); }
   });
 });

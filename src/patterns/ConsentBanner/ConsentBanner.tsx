@@ -8,6 +8,7 @@ import { Card } from '../../components/Card/Card';
 import { Field } from '../../components/Field/Field';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { announce } from '../../internal/announce';
+import { useIsoLayoutEffect } from '../../internal/cn';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 
@@ -55,10 +56,16 @@ const said = (c: ConsentChoice) => `You’ve ${c === 'accepted' ? 'accepted' : '
 
 /** A page with a cookie banner at its top, a cookie settings section and a footer link back to it. */
 export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps) {
-  const [choice, setChoice] = React.useState<ConsentChoice | null>(() => load(saveKey) ?? initial ?? null);
+  const [choice, setChoice] = React.useState<ConsentChoice | null>(initial ?? null);
   // 'ask' shows the question, 'told' the message after an answer, 'gone' nothing.
   const [banner, setBanner] = React.useState<'ask' | 'told' | 'gone'>(() => (choice ? 'gone' : 'ask'));
   const [draft, setDraft] = React.useState<ConsentChoice>(choice ?? 'rejected');
+  // A saved answer is read once the page is in the browser, before it's painted: a server can't see it, and reading it
+  // while rendering would draw other HTML than the server's (a hydration mismatch).
+  useIsoLayoutEffect(() => {
+    const saved = load(saveKey);
+    if (saved) { setChoice(saved); setDraft(saved); setBanner('gone'); }
+  }, [saveKey]);
   const message = React.useRef<HTMLDivElement | null>(null);
 
   const decide = (c: ConsentChoice) => { setChoice(c); setDraft(c); save(saveKey, c); onChange?.(c); };

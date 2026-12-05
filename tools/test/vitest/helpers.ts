@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect } from 'vitest';
+import type { ReactElement } from 'react';
 import { commands, userEvent } from 'vitest/browser';
 import { TOUCH } from './touch';
 
@@ -287,4 +288,24 @@ export const pasteText = (target: HTMLElement, text: string) => {
 export function disabledLook(el: Element | null, prop: 'color' | 'backgroundColor' | 'borderTopColor' = 'color', token = '--fg-muted'): string {
   const s = css(el);
   return s.opacity === '1' && s[prop] === color(`var(${token})`) ? 'neutral' : `${s.opacity} ${s[prop]}`;
+}
+
+/** Renders `ui` to HTML as a server would, runs `between` (the visitor's saved data, their clock), then hydrates that
+ *  HTML in the page and returns the hydration errors React reported, and the host to look at. */
+export async function hydrateAfterServer(ui: ReactElement, between: () => void = () => {}) {
+  const { renderToString } = await import('react-dom/server');
+  const { hydrateRoot } = await import('react-dom/client');
+  const { flushSync } = await import('react-dom');
+  const host = document.createElement('div');
+  host.innerHTML = renderToString(ui);
+  document.body.appendChild(host);
+  between();
+  const errors: string[] = [], logError = console.error;
+  console.error = (...a: unknown[]) => { errors.push(a.map(String).join(' ')); };
+  let root: { unmount: () => void } | undefined;
+  try {
+    flushSync(() => { root = hydrateRoot(host, ui, { onRecoverableError: (e) => errors.push(String(e)) }); });
+    await new Promise((r) => setTimeout(r, 50));
+  } finally { console.error = logError; }
+  return { host, errors, done: () => { root?.unmount(); host.remove(); } };
 }

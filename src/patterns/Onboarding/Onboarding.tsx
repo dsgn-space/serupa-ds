@@ -11,6 +11,7 @@ import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
+import { useIsoLayoutEffect } from '../../internal/cn';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
@@ -107,12 +108,15 @@ const TOUR: TourStep[] = [
 
 export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, onChange, dashboardHref = '#dashboard', loading = false, loadFailed = false, onRetry, online }: OnboardingProps) {
   const locale = useLocale();
-  const start = (): OnboardingState => {
-    const saved = load(saveKey) ?? initial ?? {};
+  const start = (stored = true): OnboardingState => {
+    const saved = (stored ? load(saveKey) : null) ?? initial ?? {};
     const ids = new Set(steps.map((s) => s.id));
     return { done: (saved.done ?? []).filter((id) => ids.has(id)), hidden: saved.hidden ?? false };
   };
-  const [state, setState] = React.useState<OnboardingState>(start);
+  // Saved progress is read once the page is in the browser, before it's painted: a server can't see it, and reading it
+  // while rendering would draw other HTML than the server's (a hydration mismatch).
+  const [state, setState] = React.useState<OnboardingState>(() => start(false));
+  useIsoLayoutEffect(() => { if (load(saveKey)) setState(start()); }, [saveKey]);
   // The saved progress the app passes once loading ends replaces where it started.
   const [wasLoading, setWasLoading] = React.useState(loading);
   if (wasLoading !== loading) { setWasLoading(loading); if (!loading) setState(start()); }
