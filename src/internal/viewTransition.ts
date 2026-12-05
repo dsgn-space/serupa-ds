@@ -15,7 +15,8 @@ import { flushSync } from 'react-dom';
  *  without one). */
 export function withViewTransition(update: () => void, options: { types?: string[] } = {}): Promise<void> {
   const run = () => flushSync(update);
-  if (typeof document === 'undefined' || !('startViewTransition' in document)) { run(); return Promise.resolve(); }
+  // Missing, or set to undefined (the docs site's screens turn it off that way inside a frame): the update just happens.
+  if (typeof document === 'undefined' || typeof document.startViewTransition !== 'function') { run(); return Promise.resolve(); }
   let t: ViewTransition;
   try { t = document.startViewTransition(options.types ? { update: run, types: options.types } : run); }
   catch { t = document.startViewTransition(run); }   // a browser with View Transitions but not yet their types

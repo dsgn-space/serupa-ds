@@ -97,4 +97,13 @@ describe('withViewTransition', () => {
       expect([...document.querySelectorAll('#vt li')].map((li) => li.id)).toEqual(['c', 'b', 'a']);
     } finally { if (own) Object.defineProperty(Document.prototype, 'startViewTransition', own); }
   });
+
+  test('with startViewTransition set to undefined (turned off in a frame) the update just happens: it threw "not a function"', async () => {
+    Object.defineProperty(document, 'startViewTransition', { value: undefined, configurable: true });
+    try {
+      let ran = false;
+      await withViewTransition(() => { ran = true; });
+      expect(ran).toBe(true);
+    } finally { delete (document as unknown as { startViewTransition?: unknown }).startViewTransition; }
+  });
 });
