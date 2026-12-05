@@ -21,6 +21,8 @@ export interface OpenChangeDetails { reason: OpenChangeReason }
 export function useOpenState(open: boolean | undefined, defaultOpen: boolean | undefined, onOpenChange: ((open: boolean, details: OpenChangeDetails) => void) | undefined, component: string, blocked = false): [boolean, (open: boolean, reason: OpenChangeReason) => void] {
   const [held, setOwn, controlled] = useControllable(open, !!defaultOpen, component, 'open');
   const shown = !blocked && !!held;
+  // Disabled or read-only while open closes it for good, so turning that off again doesn't open it by itself.
+  if (blocked && held && !controlled) setOwn(false);
   const now = React.useRef(shown);
   const told = React.useRef(onOpenChange);
   // After each render that changes them, before the person can press anything: what shows, and the newest callback.

@@ -203,6 +203,15 @@ describe('PhoneInput', () => {
     expect([i.value, i.selectionStart]).toEqual(['(920) 155-0123', 2]);
   });
 
+  test('a letter typed among the digits is dropped and the caret stays where it was (hunt 4)', async () => {
+    await render(<Wrap><PhoneInput id="pl" aria-label="Phone" defaultCountry="US" defaultValue="+12015550123" /></Wrap>);
+    const i = field('pl');
+    i.focus();
+    i.setSelectionRange(3, 3);     // after "(20"
+    await userEvent.keyboard('a');
+    expect([i.value, i.selectionStart]).toEqual(['(201) 555-0123', 3]);
+  });
+
   test('pasting "+…" picks the country from the calling code (the picked one first when it shares it); picking a country keeps the digits', async () => {
     const countries: string[] = [];
     await render(<Wrap>

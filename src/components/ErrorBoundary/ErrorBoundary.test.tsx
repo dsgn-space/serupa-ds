@@ -129,6 +129,25 @@ describe('ErrorBoundary', () => {
     } finally { host.remove(); }
   });
 
+  test('a fallback whose retry button is in its own shadow root (a web component): reset() moves focus to what came back too (hunt 4)', async () => {
+    function ShadowRetry({ onPress }: { onPress: () => void }) {
+      const ref = React.useRef<HTMLDivElement | null>(null);
+      React.useLayoutEffect(() => {
+        const b = document.createElement('button');
+        b.id = 'shadow-retry'; b.textContent = 'Retry'; b.addEventListener('click', onPress);
+        ref.current!.attachShadow({ mode: 'open' }).append(b);
+      }, [onPress]);
+      return <div ref={ref} />;
+    }
+    broken = true;
+    await render(<div><input id="before" /><ErrorBoundary fallback={({ reset }) => <section><ShadowRetry onPress={reset} /></section>}><p><Widget label="Map" /></p></ErrorBoundary></div>);
+    const host = document.querySelector('section > div')!;
+    (host.shadowRoot!.getElementById('shadow-retry') as HTMLElement).focus();
+    broken = false;
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => document.activeElement?.id).toBe('widget');
+  });
+
   test('focus after recovering goes to the first part in the Tab order and shown: past a hidden button and a tab that isn\'t the current one (L8E24)', async () => {
     broken = true;
     function Views(): React.ReactElement {

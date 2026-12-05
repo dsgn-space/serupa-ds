@@ -43,7 +43,9 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([t
 /** Where focus was when the error was cleared: the focused element and each of its ancestors with the siblings
  *  around it, so once the fallback has gone, the place it held (and the content now there) can be found again. */
 type Spot = Array<{ node: Node; before: Node | null; after: Node | null }>;
-const spot = (el: Element): Spot => { const out: Spot = []; for (let n: Node | null = el; n && n !== document.body; n = n.parentNode) out.push({ node: n, before: n.previousSibling, after: n.nextSibling }); return out; };
+// Out of a shadow root through its host, so focus in a fallback's web component still finds the fallback's place.
+const up = (n: Node) => n.parentNode ?? (n instanceof ShadowRoot ? n.host : null);
+const spot = (el: Element): Spot => { const out: Spot = []; for (let n: Node | null = el; n && n !== document.body; n = up(n)) out.push({ node: n, before: n.previousSibling, after: n.nextSibling }); return out; };
 /** The first focusable element in what now stands where the fallback stood; else its first element, made focusable
  *  from script only (tabIndex -1) for this one move. */
 /** In the Tab order and shown: not a roving tab that isn't the current one (tabindex -1), or a hidden control (L8E24),

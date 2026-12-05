@@ -305,3 +305,18 @@ describe('PeriodPicker token names', () => {
     }
   });
 });
+
+test('years page back no further than 0000, the first year a value can be written as (hunt 4)', async () => {
+  await render(<EnUS><PeriodPicker aria-label="Year" unit="year" defaultValue="0005" defaultOpen /></EnUS>);
+  const prev = panel().querySelector<HTMLButtonElement>('button[aria-label^="Previous"]')!;
+  expect(prev.disabled).toBe(true);
+});
+
+test('turning disabled on while open closes it, and turning it off again leaves it closed (hunt 4)', async () => {
+  const { rerender } = await render(<EnUS><PeriodPicker aria-label="Month" defaultValue="2026-11" defaultOpen /></EnUS>);
+  expect(button().getAttribute('aria-expanded')).toBe('true');
+  await rerender(<EnUS><PeriodPicker aria-label="Month" defaultValue="2026-11" defaultOpen disabled /></EnUS>);
+  expect(button().getAttribute('aria-expanded')).toBe('false');
+  await rerender(<EnUS><PeriodPicker aria-label="Month" defaultValue="2026-11" defaultOpen /></EnUS>);
+  expect(button().getAttribute('aria-expanded')).toBe('false');
+});

@@ -302,7 +302,8 @@ function ComboboxRender({ ref, ...given }: ComboboxProps & React.RefAttributes<H
   useFormReset(input, () => {
     if (controlled) return;
     const v = one(props.defaultValue), o = opts.find((x) => x.value === v);
-    setHeld(multi ? list(props.defaultValue) : v); setText(o ? o.label : ''); setTyped(false); setOpen(false, 'api');
+    // With freeText the value is the text itself, an option's or not.
+    setHeld(multi ? list(props.defaultValue) : v); setText(free ? v ?? '' : o ? o.label : ''); setTyped(false); setOpen(false, 'api');
   });
 
   // A new value (or a new label for it) puts its label in the field, unless the person is typing. Done while
@@ -492,8 +493,9 @@ function ComboboxRender({ ref, ...given }: ComboboxProps & React.RefAttributes<H
     if (!locked) setOpen(true, 'trigger');
     const q = fold(t.trim());
     const first = opts.find((o) => !o.disabled && (filter === false || (typeof filter === 'function' ? filter({ value: o.value, label: o.label }, t) : o.folded.includes(q))));
+    // With freeText nothing is highlighted unless it is what's typed, so Enter keeps the text and sends the form.
     // No match: the add row (onCreate), so Enter adds the text.
-    setActive(t.trim() && first ? first.i : t.trim() && props.onCreate && !props.loadOptions && !props.loading && !opts.some((o) => o.folded === q) ? opts.length : -1);
+    setActive(free ? (first && first.label === t ? first.i : -1) : t.trim() && first ? first.i : t.trim() && props.onCreate && !props.loadOptions && !props.loading && !opts.some((o) => o.folded === q) ? opts.length : -1);
     load(t, pause);
   };
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {

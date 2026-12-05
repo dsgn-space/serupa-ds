@@ -200,6 +200,9 @@ function PhoneInputRender({ ref, ...props }: PhoneInputProps & React.RefAttribut
     if (digits.length < all.length) before = Math.max(0, before - (all.length - digits.length));
     const d = commit(digits, country);
     caret.current = caretAfter(formatNational(d, country), Math.min(before, d.length));
+    // A letter or sign typed among the digits changes nothing kept, so nothing would render and the browser would put
+    // the caret at the end when React writes the text back: a render puts it where the digits say.
+    rerender((n) => n + 1);
   };
 
   // Backspace or Delete next to a separator ("812-|3456") removes the digit beyond it, not only the separator.
