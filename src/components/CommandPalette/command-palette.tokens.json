@@ -83,6 +83,16 @@
             "cssVar": "--command-palette-list-height"
           }
         }
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-24}",
+        "$description": "How far below the top of the window it opens, on screens 640px wide and up (96px). On a phone it sits the dialog's margin from the top, so the keyboard coming up doesn't move it.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--command-palette-offset"
+          }
+        }
       }
     },
     "sizing": {
