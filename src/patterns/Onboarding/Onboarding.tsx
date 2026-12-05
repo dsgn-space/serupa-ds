@@ -11,7 +11,6 @@ import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
-import { useIsoLayoutEffect } from '../../internal/cn';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
@@ -116,7 +115,7 @@ export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, 
   // Saved progress is read once the page is in the browser, before it's painted: a server can't see it, and reading it
   // while rendering would draw other HTML than the server's (a hydration mismatch).
   const [state, setState] = React.useState<OnboardingState>(() => start(false));
-  useIsoLayoutEffect(() => { if (load(saveKey)) setState(start()); }, [saveKey]);
+  React.useLayoutEffect(() => { if (load(saveKey)) setState(start()); }, [saveKey]);
   // The saved progress the app passes once loading ends replaces where it started.
   const [wasLoading, setWasLoading] = React.useState(loading);
   if (wasLoading !== loading) { setWasLoading(loading); if (!loading) setState(start()); }

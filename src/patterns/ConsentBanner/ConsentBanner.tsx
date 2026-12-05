@@ -8,7 +8,6 @@ import { Card } from '../../components/Card/Card';
 import { Field } from '../../components/Field/Field';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { announce } from '../../internal/announce';
-import { useIsoLayoutEffect } from '../../internal/cn';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 
@@ -62,7 +61,7 @@ export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps
   const [draft, setDraft] = React.useState<ConsentChoice>(choice ?? 'rejected');
   // A saved answer is read once the page is in the browser, before it's painted: a server can't see it, and reading it
   // while rendering would draw other HTML than the server's (a hydration mismatch).
-  useIsoLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     const saved = load(saveKey);
     if (saved) { setChoice(saved); setDraft(saved); setBanner('gone'); }
   }, [saveKey]);
