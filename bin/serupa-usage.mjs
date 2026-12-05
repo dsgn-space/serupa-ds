@@ -114,7 +114,8 @@ export function usage(files, components) {
     const { named, spaces } = bindings(code);
     const jsx = /\.(jsx|tsx|mdx)$/.test(file) || /<[A-Za-z][\w.]*[\s/>]/.test(code);
     if (named.size || spaces.size) importing++;
-    for (const m of code.matchAll(/<([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)(?=[\s/>])/g)) {
+    // Not a type argument: useRef<Alert | null>, Array<Tag> and Promise<Card> follow a name, a JSX tag never does.
+    for (const m of code.matchAll(/(?<![\w$)\].])<([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)(?=[\s/>])/g)) {
       const tag = m[1];
       let name = null;
       if (named.has(tag)) name = named.get(tag);

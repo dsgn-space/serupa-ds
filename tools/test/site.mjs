@@ -340,6 +340,11 @@ await inParallel(opened, workers, async (p, w) => {
   const at = await page.evaluate(() => location.pathname + location.hash);
   t('a Storybook address with a #section opens the site\'s page at that section', at.endsWith('/components/button#props'), at);
 
+  // Hunt 4: a hash that isn't valid percent-encoding threw URIError as the page drew, and the page broke.
+  await openUrl(page, base + '/components/button#%'); await ready(page, true);
+  const drew = await page.evaluate(() => !!document.querySelector('#article h1') && !document.body.textContent.includes('This page couldn’t be shown'));
+  t('a page opened at "#%" still draws', drew);
+
   await openUrl(page, base + '/foundations/token-explorer'); await ready(page, true);
   const explorer = page.locator('[data-token-explorer]');
   await explorer.waitFor({ timeout: 30000 }).catch(() => {});
