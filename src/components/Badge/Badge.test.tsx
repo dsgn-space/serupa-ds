@@ -513,8 +513,8 @@ describe('Badge', () => {
     await expect.poll(() => ld.getAttribute('aria-busy')).toBe(null);
     expect(!!loaderOf(ld)).toBe(false);
     expect([ld.offsetWidth, ld.offsetHeight]).toEqual(busy);
-    ended(label);
-    expect(css(label).opacity).toBe('1');
+    // WebKit can start the fade back a frame after aria-busy goes, after a single ended() has seen nothing to finish.
+    await expect.poll(() => { ended(label); return css(label).opacity; }).toBe('1');
   });
 
   test('loading on a plain badge: aria-busy, stays a span, no aria-disabled; a remove button is disabled while it loads', async () => {
