@@ -94,6 +94,8 @@ export function timeZoneInfo(zone: string, locale: string, at: Date = new Date()
   return { zone, city, offset, offsetText, name: /^(GMT|UTC)([+\-−]|$)/.test(name) ? '' : name };
 }
 
+/** Text in an embedding of its own direction (RLE or LRE…PDF), for a browser that ignores the isolates around it. */
+const embed = (text: string, dir: 'ltr' | 'rtl' | undefined): string => (dir ? (dir === 'rtl' ? '\u202B' : '\u202A') + text + '\u202C' : text);
 const never = () => () => {}, noZone = () => null;
 /** The reader's own zone under its current name, or null where the browser can't say. */
 function ownZone(): string | null {
@@ -137,7 +139,8 @@ function TimeZonePickerRender({ ref, ...props }: TimeZonePickerProps & React.Ref
       // A name in a locale of its own reads in that locale's direction: "UTC+07:00 · توقيت غرب إندونيسيا" right to
       // left in a left-to-right page. Unicode isolates, not a dir span, since Combobox reads a description out only
       // when it's a string. "Your time zone" is in the page's language, so that line stays the page's.
-      description: i === own ? `${i.offsetText} · ${labels.timeZoneYours}` : i.name ? isolate(`${i.offsetText} · ${i.name}`, dir) : i.offsetText,
+      // An embedding inside the isolate too (RLE…PDF): WebKit ignores the isolate characters and drew it left to right.
+      description: i === own ? `${i.offsetText} · ${labels.timeZoneYours}` : i.name ? isolate(embed(`${i.offsetText} · ${i.name}`, dir), dir) : i.offsetText,
     }));
   }, [infos, byZone, mine, labels, dir]);
   // A typed offset ("+7", "07:00", "utc-5", "−3:30") finds the zones at it; anything else is looked for in the city,
