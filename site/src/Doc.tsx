@@ -102,7 +102,8 @@ export function Doc({ page, initial = null }: { page: Page; initial?: Loaded | n
       if (now !== count) { count = now; setNamed((n) => n + 1); }
     });
     links.observe(el, { childList: true, subtree: true });
-    const hash = decodeURIComponent(window.location.hash.slice(1));
+    // A hash that isn't valid percent-encoding ("#%") is taken as written: decoding it threw URIError, and the page broke.
+    const hash = ((h) => { try { return decodeURIComponent(h); } catch { return h; } })(window.location.hash.slice(1));
     if (drawnAhead.current !== page) drawnAhead.current = null;   // another page since: it opens at its top
     if (hash) document.getElementById(hash)?.scrollIntoView(); else if (!drawnAhead.current) window.scrollTo(0, 0);
     return () => { links.disconnect(); keep.disconnect(); };

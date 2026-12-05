@@ -35,10 +35,14 @@ if (typeof document !== 'undefined') {
 // so the system's own "more contrast" setting still applies, as it would in an app.
 // Docs pages without stories (Foundations, Introduction) run no decorator, so the globals are also followed
 // straight from the channel; the theme then paints the whole page (see docs.css).
+// Right to left with the toolbar's direction, or in Arabic, Hebrew or Persian whatever the toolbar says: a change of
+// brand or mode set dir back to ltr while the language was Arabic (hunt 4).
+const RTL_LANGUAGES = ['ar', 'he', 'fa'];
+const dirOf = (g: Record<string, unknown>) => (g.dir === 'rtl' || RTL_LANGUAGES.includes(String(g.language)) ? 'rtl' : 'ltr');
 const apply = (g: Record<string, unknown> | undefined) => {
   if (!g) return;
   document.documentElement.setAttribute('data-theme', `${g.brand || DEFAULT_BRAND}-${g.mode || 'light'}`);
-  document.documentElement.setAttribute('dir', g.dir === 'rtl' ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('dir', dirOf(g));
   axes(g);
 };
 const axes = (g: Record<string, unknown>) => {
@@ -110,7 +114,7 @@ const WithLanguage: Decorator = (Story, context) => {
 
 const WithTheme: Decorator = (Story, context) => {
   const theme = `${context.globals.brand || DEFAULT_BRAND}-${context.globals.mode || 'light'}`;
-  const dir = context.globals.dir === 'rtl' ? 'rtl' : 'ltr';
+  const dir = dirOf(context.globals);
   const { contrast, density, radius, motion } = context.globals;
   React.useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);

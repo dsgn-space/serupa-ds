@@ -73,6 +73,9 @@ try {
   // An attribute selector's text is no class, a "/*" in a string is no comment, and a "{" in a string opens no block.
   const strings = purge('a[href$=\'.pdf\'] { text-decoration: underline; } .srp-a::before { content: "/* keep me */"; } /* gone */ .b[data-x=".c"] { color: red }', new Set(['b']));
   t('keeps a rule whose attribute selector holds a dot, and a "/*" inside a string', strings.includes("a[href$='.pdf'] {") && strings.includes('content: "/* keep me */"') && strings.includes('.b[data-x=".c"]') && !strings.includes('gone'), strings);
+  // An escaped quote in a selector (.it\'s) is a character of the class, not the start of a string that runs on.
+  const quote = purge(".it\\'s { color: red } .unused { color: blue } .srp-gone { color: green }", new Set(["it's"]), new Set(['srp-gone']));
+  t('reads an escaped quote in a selector as part of the class, so the rules after it are still read', quote.includes('color: red') && !quote.includes('unused') && !quote.includes('srp-gone'), quote);
   const imported = purge('@import "foo{bar}.css";\n.srp-a { color: red; }', new Set());
   t('keeps an @import whose address holds braces as it is', imported === '@import "foo{bar}.css";\n.srp-a { color: red; }', imported);
 
