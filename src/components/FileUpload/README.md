@@ -92,7 +92,7 @@ const [status, setStatus] = useState(new Map<File, FileUploadStatus>());
 | `maxSize` | `number` | | The largest file, in bytes. |
 | `maxFiles` | `number` | | The most files, with `multiple`. |
 | `disabled` | `boolean` | `false` | |
-| `invalid` | `boolean` | `false` | A solid danger outline on the drop area and `aria-invalid` on the native input. Set for you in a Field with an `error`, whose message describes the button. |
+| `invalid` | `boolean` | `false` | A dashed danger outline on the drop area (dashed as at rest: the color says invalid) and `aria-invalid` on the native input. Set for you in a Field with an `error`, whose message describes the button. |
 | `required` | `boolean` | `false` | `required` on the native input (the form's check) and a hidden "Required" in the button's description. A required Field adds the description for you. |
 | `readOnly` | `boolean` | `false` | The files are listed and submitted but can't change: the button stays focusable with `aria-disabled` and opens no picker, drops are ignored, and there are no remove buttons. |
 | `name` | `string` | | Sends the files with a form. |
@@ -117,16 +117,16 @@ Each is an optional override: set it on the page, a container or one upload. The
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--file-upload-zone-bg` | `bg-control` | The drop area's background: zinc-50 in light, a step above the page in dark (zinc-900), as it is something to press. |
+| `--file-upload-zone-bg` | `bg-control-sunken` | The drop area's background: the sunken control fill, a step below a field, as a place to drop files into. |
 | `--file-upload-zone-border` | `border-control` | The drop area's dashed outline: a field's border, which darkens under the pointer (zone-border-hover). Its words and the Choose button mark it, as a field's label does. |
 | `--file-upload-zone-border-hover` | `border-control-hover` | The drop area's outline while the pointer is over it (a click there browses for files). |
-| `--file-upload-zone-bg-pressed` | `bg-control-pressed` | The drop area's fill while pressed (a click there browses for files), as a field's buttons fill. |
+| `--file-upload-zone-bg-pressed` | `bg-control-sunken-hover` | The drop area's fill while pressed (a click there browses for files), a step past its sunken fill. |
 | `--file-upload-zone-bg-active` | `bg-selected` | The drop area while files are dragged over it. |
 | `--file-upload-zone-border-active` | `border-brand` | Its outline then. |
-| `--file-upload-zone-border-invalid` | `border-danger` | The drop area's outline when invalid (solid, 3:1 on the surface). |
+| `--file-upload-zone-border-invalid` | `border-danger` | The drop area's outline when invalid (dashed, as at rest; 3:1 on the surface). |
 | `--file-upload-icon-color` | `fg-muted` | The upload icon and file icons (3:1). |
 | `--file-upload-title-color` | `fg` | The drop area's title and file names. |
-| `--file-upload-hint-color` | `fg-muted` | The hint and file sizes (4.5:1 on zone-bg and the surface). |
+| `--file-upload-hint-color` | `fg-secondary` | The hint under the drop area's title (4.5:1 on its sunken fill), and the file sizes when set. |
 | `--file-upload-error-color` | `fg-danger` | Messages about files that weren't added. |
 | `--file-upload-done-color` | `fg-success` | A finished upload's "Complete" and its check (fileStatus). |
 | `--file-upload-item-bg` | `bg-raised` | A file row's background. |
