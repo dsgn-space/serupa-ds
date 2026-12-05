@@ -143,6 +143,12 @@ t('Input brings DatePicker and DateRangePicker (they use .srp-input), and Navbar
     try { said = await keepIssue('Jobs waiting for a runner', 'runner-watch', ['ci (CI, main) has waited 400 minutes'], 'One job waits.'); } catch (e) { err = e.message; }
     const text = fs.existsSync(summary) ? fs.readFileSync(summary, 'utf8') : '';
     t('with Issues off (410), the stuck jobs go to the run\'s summary instead of failing to report', !err && /summary/.test(said) && text.includes('has waited 400 minutes'), err || said);
+    // As Runner watch met it on 4 Dec: the open-issue list answered (empty), and only opening one said 410.
+    globalThis.fetch = async (url, init) => (init?.method === 'POST' ? new Response('{"message":"Issues has been disabled in this repository."}', { status: 410 }) : new Response('[]', { status: 200 }));
+    said = err = undefined;
+    try { said = await keepIssue('Merges stalled', 'runner-watch', ['no merge for 3 hours'], 'Merges look stalled.'); } catch (e) { err = e.message; }
+    const after = fs.existsSync(summary) ? fs.readFileSync(summary, 'utf8') : '';
+    t('with Issues off, a refused POST (410) after an answered list also goes to the run\'s summary', !err && /summary/.test(said) && after.includes('no merge for 3 hours'), err || said);
   } finally {
     globalThis.fetch = realFetch;
     console.log = log;
