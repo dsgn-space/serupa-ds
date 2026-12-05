@@ -273,7 +273,7 @@ describe('Field', () => {
     function Form({ checking }: { checking?: string }) { return <Field label="Username" hint="Letters, numbers and dashes" checking={checking}><Input id="chh" /></Field>; }
     const r = await render(<Form />);
     const f = el('chh').closest('[data-component="field"]') as HTMLElement;
-    const shown = () => [...f.querySelectorAll('.srp-field__hint, .srp-field__checking')].map((m) => m.textContent);
+    const shown = () => ['Letters, numbers and dashes', 'Checking the name…'].filter((t) => f.textContent.includes(t));
     expect(shown()).toEqual(['Letters, numbers and dashes']);
     await r.rerender(<Form checking="Checking the name…" />);
     expect([shown(), described('chh').map((i) => document.getElementById(i)?.textContent)]).toEqual([['Checking the name…'], ['Checking the name…']]);
@@ -287,8 +287,8 @@ describe('Field', () => {
       <Field label="Name"><Input id="g3" /></Field>
     </>);
     const gap = (id: string) => {
-      const f = el(id).closest('[data-component="field"]')!, l = f.querySelector('.srp-field__label')!.getBoundingClientRect();
-      const c = (el(id).closest('.srp-checkbox')?.querySelector('.srp-checkbox__control') ?? el(id)).getBoundingClientRect();
+      const f = el(id).closest('[data-component="field"]')!, l = f.querySelector('legend, label')!.getBoundingClientRect();
+      const c = (el(id).getAttribute('type') === 'checkbox' ? el(id).parentElement! : el(id)).getBoundingClientRect();
       return Math.round(c.top - l.bottom);
     };
     expect([gap('g1'), gap('g3') <= 7]).toEqual([12, true]);

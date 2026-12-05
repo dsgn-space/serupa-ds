@@ -193,7 +193,7 @@ function Stage({ entry, className }: { entry: StoryEntry; className?: string }) 
     {mode === 'held'
       ? <div className="site-held">
         <p>This example opens over the page.</p>
-        <Button ref={again} variant="outline" startIcon="play_arrow" onClick={() => setMode('run')}>Open the example<span className="sr-only">: {entry.name}</span></Button>
+        <Button ref={(n: HTMLElement | null) => { again.current = n; }} variant="outline" startIcon="play_arrow" onClick={() => setMode('run')}>Open the example<span className="sr-only">: {entry.name}</span></Button>
       </div>
       : <Drawn key={mode}><StoryView entry={entry} /></Drawn>}
   </div>;

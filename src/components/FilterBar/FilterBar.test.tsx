@@ -96,8 +96,8 @@ describe('FilterBar', () => {
     await userEvent.click(page.getByRole('menuitem', { name: 'Status' }));
     const dialog = page.getByRole('dialog', { name: 'Status' });
     await expect.element(dialog).toBeVisible();
-    expect(dialog.element().closest('.srp-popover')!.classList.contains('srp-popover--sheet')).toBe(false);
-    const empty = document.querySelector<HTMLElement>('.srp-filter-bar__chip[data-empty]')!;
+    expect(dialog.element().closest('[data-component="popover"]')!.getBoundingClientRect().width).toBeLessThan(375 - 32);   // a sheet is the screen's width
+    const empty = document.querySelector<HTMLElement>('li[data-empty]')!;
     expect([getComputedStyle(empty).borderTopStyle, getComputedStyle(empty).backgroundColor]).toEqual(['dashed', color('var(--bg-raised)')]);
   });
 
