@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------
    Calendar: a header (previous and next month buttons around the month and year) over a 7 × 6 grid of 32px
-   days with muted weekday names. Days of the other months are muted, today is primary and underlined, the
+   days with muted weekday names. Days of the other months are muted, today is primary, the
    selected day is filled in primary, a day under the pointer is secondary (a day of another month reads in full text there), and pressed while held. Disabled days are faded and
    struck through. Always six weeks tall, so it doesn't jump between months.
    --------------------------------------------------------------- */
@@ -90,8 +90,8 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 .srp-calendar__day:where([data-outside]) { color: var(--calendar-outside-color, var(--fg-muted)); }
 @media (hover: hover) { .srp-calendar__day:where([data-outside]):hover:not([aria-disabled="true"]) { color: var(--calendar-outside-color-hover, var(--fg)); } }   /* muted text would drop under 4.5:1 on the hover fill */
 .srp-calendar__day:where([data-today]) { color: var(--calendar-today-color, var(--fg-brand)); font-weight: var(--calendar-today-weight, var(--font-normal)); }
-/* More than color (1.4.1): today's day, month or year is underlined, in its color, as EventCalendar marks today. */
-:is(.srp-calendar__day, .srp-calendar__period):where([data-today]) { text-decoration-line: underline; text-decoration-thickness: var(--border-width-2); text-underline-offset: var(--spacing-1); }
+/* Today is set apart by its color alone, as Diki decided: no dot, no underline. aria-current="date" names it to a screen
+   reader, and forced colors still underline it (below). */
 @media (hover: hover) { .srp-calendar__day:where([data-today]):hover:not([aria-disabled="true"]) { color: var(--calendar-today-color-hover, var(--fg)); } }   /* primary is under 4.5:1 on the hover fill in two dark brands; today keeps its aria-current */
 .srp-calendar__day:where([data-selected]) { background: var(--calendar-bg-selected, var(--bg-brand)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--calendar-edge-selected, var(--border-brand)); color: var(--calendar-color-selected, var(--fg-on-brand)); }
 @media (hover: hover) { .srp-calendar__day:where([data-selected]):hover:not([aria-disabled="true"]) { background: var(--calendar-bg-selected, var(--bg-brand)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--calendar-edge-selected, var(--border-brand)); color: var(--calendar-color-selected, var(--fg-on-brand)); } }
@@ -107,7 +107,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 .srp-calendar__day--range-end { border-start-start-radius: var(--spacing-0); border-end-start-radius: var(--spacing-0); }
 .srp-calendar__day:focus-visible { position: relative; z-index: var(--z-10); }
 @media (hover: hover) { .srp-calendar__day--in-range:hover:not([aria-disabled="true"]) { background: var(--calendar-range-bg, var(--bg-selected)); color: var(--calendar-range-color, var(--fg)); } }
-@media (forced-colors: active) { .srp-calendar__day:where([data-selected]), .srp-calendar__period:where([data-selected]) { background: Highlight; color: HighlightText; forced-color-adjust: none; } .srp-calendar__day--in-range { border: var(--border-width-1) dashed Highlight; } }
+@media (forced-colors: active) { .srp-calendar__day:where([data-selected]), .srp-calendar__period:where([data-selected]) { background: Highlight; color: HighlightText; forced-color-adjust: none; } .srp-calendar__day:where([data-today]), .srp-calendar__period:where([data-today]) { text-decoration: underline; } .srp-calendar__day--in-range { border: var(--border-width-1) dashed Highlight; } }
 /* Presets (RU11): shortcuts in a column after the days, past a divider, each a button as tall as a day. The one the
    value matches is pressed and filled like a range; one that can't be picked is faded. On a narrow screen they wrap
    in rows under the days. */

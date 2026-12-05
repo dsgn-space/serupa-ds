@@ -2,4 +2,4 @@
 "@diki-stwn/serupa-ds": patch
 ---
 
-Calendar: today is underlined instead of having a dot under it, and its month and year in the pickers too, as EventCalendar marks today.
+Calendar: today is set apart by its color alone, in the days and in the month and year pickers: the dot under it is gone. It keeps `aria-current="date"`, and forced colors underline it.

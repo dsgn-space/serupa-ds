@@ -160,14 +160,14 @@ describe('Calendar', () => {
     expect([b.textContent, b.getAttribute('tabindex'), /today/.test(b.className)]).toEqual([String(new Date().getDate()), '0', true]);
   });
 
-  test('today is in the same weight as the other days, in brand and underlined, with no dot; the month and year of today too', async () => {
+  test('today is in the same weight as the other days, set apart by its brand color alone, with no dot or underline; the month and year of today too', async () => {
     await render(<Calendar data-testid="tw" />);
     const look = (t: HTMLElement, other: HTMLElement) => {
       const a = getComputedStyle(t), b = getComputedStyle(other);
       return [a.fontWeight === b.fontWeight, a.color === color('var(--fg-brand)') && a.color !== b.color,
         a.textDecorationLine, b.textDecorationLine, getComputedStyle(t, '::after').content];
     };
-    const want = [true, true, 'underline', 'none', 'none'];
+    const want = [true, true, 'none', 'none', 'none'];
     const t = q('[data-testid=tw] [aria-current=date]');
     const other = [...document.querySelectorAll<HTMLElement>('[data-testid=tw] button[data-date]')].find((d) => d !== t && !/outside|selected/.test(d.className))!;
     expect(look(t, other)).toEqual(want);
