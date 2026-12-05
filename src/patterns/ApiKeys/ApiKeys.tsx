@@ -150,7 +150,8 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
   const [revoking, setRevoking] = React.useState<ApiKey | null>(null);
   const [revokeFailed, setRevokeFailed] = React.useState(false);
   const [revokeBusy, setRevokeBusy] = React.useState(false);
-  const askRevoke = (k: ApiKey | null) => { setRevoking(k); setRevokeFailed(false); };
+  // Opening the dialog forgets where the last revoke sent focus, so Keep it goes back to this key's Revoke.
+  const askRevoke = (k: ApiKey | null) => { if (k) afterRevoke.current = null; setRevoking(k); setRevokeFailed(false); };
   const revoke = () => {
     const k = revoking;
     if (!k) return;

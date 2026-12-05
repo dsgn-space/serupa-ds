@@ -57,8 +57,10 @@ const demo: RecipeData = {
   ],
 };
 
-/** An amount for `to` people from one for `from`, rounded sensibly: quarters under 10, whole numbers over. */
+/** An amount for `to` people from one for `from`, rounded sensibly: quarters under 10, whole numbers over. The recipe's
+ * own number of people keeps the amount as written. */
 export function scaleAmount(amount: number, from: number, to: number) {
+  if (from === to) return amount;
   const v = (amount * to) / from;
   return v < 10 ? Math.round(v * 4) / 4 : Math.round(v);
 }

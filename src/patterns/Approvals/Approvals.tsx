@@ -155,7 +155,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
                   {details(r)}
                   <div className="flex flex-wrap gap-2">
                     <Button size="sm" onClick={() => approve(r)} aria-label={`Approve ${title(r)}`}>Approve</Button>
-                    <Button size="sm" variant="outline" onClick={() => { setReason(''); setReasonError(''); setDeclining(r); }} aria-label={`Decline ${title(r)}`}>Decline</Button>
+                    <Button size="sm" variant="outline" onClick={() => { after.current = null; setReason(''); setReasonError(''); setDeclining(r); }} aria-label={`Decline ${title(r)}`}>Decline</Button>
                   </div>
                 </Card>
               )) : <p className="m-0 text-fg-muted">You’re all caught up. New requests show here.</p>

@@ -118,6 +118,8 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
     setChosen(items.filter((i) => ids.includes(i.id)).map((i) => i.id));
     setFailed(false);
     if (ids.length) clear('return-items');
+    // An item no longer chosen takes its missing reason out of the summary: its field is gone.
+    for (const id of chosen) if (!ids.includes(id) && problems[`reason-${id}`]) clear(`reason-${id}`);
   };
   const errors: ErrorSummaryItem[] = Object.entries(problems).map(([field, message]) => ({ field, message }));
   const send = (e: React.FormEvent) => {

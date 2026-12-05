@@ -120,4 +120,11 @@ describe('Patterns/Messages', () => {
     const a = icon.getBoundingClientRect(), b = name.getBoundingClientRect();
     expect(Math.abs(rtl ? a.right - b.right : a.left - b.left)).toBeLessThan(3);
   });
+
+  test('the conversations the app passes once loading ends are shown', async () => {
+    const chat = { id: 'zed', name: 'Zed Quinn', messages: [{ id: 'z1', text: 'Hello there', at: '2025-03-04T09:00:00' }] };
+    const screen = await render(<Messages loading conversations={[]} />);
+    await screen.rerender(<Messages conversations={[chat]} />);
+    await expect.element(screen.getByRole('link', { name: /Zed Quinn/ })).toBeVisible();
+  });
 });

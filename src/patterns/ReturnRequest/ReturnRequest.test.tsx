@@ -101,4 +101,14 @@ describe('Patterns/Return request', () => {
     await expect.poll(() => screen.getByRole('combobox').elements()).toHaveLength(0);
     expect(document.body.textContent).toContain('Choose an item to see what comes back.');
   });
+
+  test('unticking an item takes its missing reason out of the summary', async () => {
+    const screen = await render(<ReturnRequest />);
+    await screen.getByRole('checkbox', { name: /Linen shirt/ }).click();
+    await screen.getByRole('checkbox', { name: /Canvas tote/ }).click();
+    await screen.getByRole('button', { name: 'Start return' }).click();
+    await expect.poll(() => screen.getByRole('link', { name: 'Choose why you’re returning it.' }).elements().length).toBe(2);
+    await screen.getByRole('checkbox', { name: /Canvas tote/ }).click();
+    await expect.poll(() => screen.getByRole('link', { name: 'Choose why you’re returning it.' }).elements().map((e) => e.getAttribute('href'))).toEqual(['#reason-i1']);
+  });
 });

@@ -134,6 +134,7 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
   const [booked, setBooked] = React.useState<BookingStay | null>(null);
   const calendar = React.useRef<HTMLDivElement>(null);
   const done = React.useRef<HTMLHeadingElement>(null);
+  const who = React.useRef<HTMLDivElement>(null);
   const taken = React.useMemo(() => new Set(place.taken), [place.taken]);
   // A day closes only when the night before it is booked too: the first day of a booked run can still end a stay,
   // and the day a booked run ends can still start one.
@@ -149,7 +150,9 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
     setFailed(false);
     if (problem || !stay || !guests) {
       setAsked(true);
-      calendar.current?.querySelector<HTMLElement>('.srp-calendar__day[tabindex="0"]')?.focus();
+      // Focus goes to the first thing to fix: the dates, or the guests when the dates are fine.
+      if (!problem && stay) who.current?.querySelector('input')?.focus();
+      else calendar.current?.querySelector<HTMLElement>('.srp-calendar__day[tabindex="0"]')?.focus();
       return;
     }
     const s: BookingStay = { ...stay, guests };
@@ -200,9 +203,9 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
                         </div>
                       ) : null}
                     </section>
-                    <section aria-labelledby="who" className="flex flex-col gap-4">
+                    <section aria-labelledby="who" className="flex flex-col gap-4" ref={who}>
                       <h2 id="who" className={h2}>Who’s coming</h2>
-                      <Field label="Guests" hint={`Up to ${formatNumber(place.maxGuests, locale)}.`} required>
+                      <Field label="Guests" hint={`Up to ${formatNumber(place.maxGuests, locale)}.`} required error={asked && !guests ? 'Enter how many guests.' : undefined}>
                         <NumberInput value={guests} onValueChange={setGuests} min={1} max={place.maxGuests} />
                       </Field>
                     </section>
