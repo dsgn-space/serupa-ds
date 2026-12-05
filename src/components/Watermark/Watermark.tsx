@@ -42,7 +42,7 @@ export function tile(lines: readonly string[], gap: number, rotate: number) {
   const first = round((-(lines.length - 1) * LINE * EM) / 2);
   const spans = lines.map((l, i) => `<tspan x="0" ${i ? `dy="${LINE * EM}"` : `y="${first}"`}>${escape(l)}</tspan>`).join('');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${round((-tw * EM) / 2)} ${round((-th * EM) / 2)} ${round(tw * EM)} ${round(th * EM)}">`
-    + `<text transform="rotate(${rotate})" font-family="system-ui,sans-serif" font-weight="600" font-size="${EM}" text-anchor="middle" dominant-baseline="central">${spans}</text></svg>`;
+    + `<text transform="rotate(${rotate})" font-family="system-ui,sans-serif" font-weight="700" font-size="${EM}" text-anchor="middle" dominant-baseline="central">${spans}</text></svg>`;
   return { w: tw, h: th, url: `url("data:image/svg+xml,${encodeURIComponent(svg)}")` };
 }
 

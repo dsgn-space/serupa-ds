@@ -28,8 +28,8 @@
     "typography": {
       "font-size": {
         "$type": "dimension",
-        "$value": "{fontSize.text-lg}",
-        "$description": "The mark's text size (18px). The room between marks grows with it.",
+        "$value": "{fontSize.text-2xl}",
+        "$description": "The mark's text size (24px), bold, so the faint mark still shows. The room between marks grows with it.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--watermark-font-size"
