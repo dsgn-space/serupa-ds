@@ -188,7 +188,7 @@ describe('Patterns/Onboarding', () => {
     const r = await hydrateAfterServer(<Onboarding saveKey="onboarding-ssr" />, () => localStorage.setItem('onboarding-ssr', JSON.stringify({ done: ['profile', 'team'], hidden: false })));
     try {
       expect(r.errors).toEqual([]);
-      expect(r.host.textContent).toContain('2 of 4 steps done');
+      expect(r.host.querySelectorAll('input[type="checkbox"]:checked')).toHaveLength(2);
     } finally { r.done(); localStorage.removeItem('onboarding-ssr'); }
   });
 });
