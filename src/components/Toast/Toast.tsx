@@ -484,6 +484,14 @@ interface Clock { item: Item; left: number; since: number | null }
 const timeLeft = (c: Clock) => c.left - (c.since == null ? 0 : Date.now() - c.since);
 const MOVES = '[data-toast], .srp-toaster__more';
 
+// The longest a style's transitions run, delay included, in ms: durations and delays are lists that repeat to the
+// length of the longer.
+function longestTransition(cs: CSSStyleDeclaration): number {
+  const d = cs.transitionDuration.split(','), w = cs.transitionDelay.split(',');
+  let most = 0;
+  for (let i = 0; i < Math.max(d.length, w.length); i++) most = Math.max(most, toMs(d[i % d.length]!) + toMs(w[i % w.length]!));
+  return most;
+}
 function ToastView(props: { item: Item; leaving: false | 'closed' | 'queued'; instant: boolean; clocks: Map<string, Clock>; onGone: (id: string) => void; dismissLabel: string; time: number }): React.ReactElement {
   const t = props.item;
   const self = React.useRef<HTMLLIElement | null>(null);
@@ -496,7 +504,14 @@ function ToastView(props: { item: Item; leaving: false | 'closed' | 'queued'; in
     // in the same glide as everything else, rather than in a second one once its fade ends.
     if (!e.hasAttribute('data-gone')) { e.style.top = e.offsetTop + 'px'; e.setAttribute('data-gone', ''); }
     const runs = typeof e.getAnimations === 'function' ? e.getAnimations().filter((a) => a.id !== 'srp-toast-move') : [];
-    if (!runs.length) { onGone(t.id); return; }
+    if (!runs.length) {
+      // Safari on iOS can list no animation yet for the fade this same change has just started: it waits out the
+      // longest transition its style names instead of vanishing at once. Nothing named (reduced data, none set): now.
+      const ms = longestTransition(getComputedStyle(e));
+      if (!ms) { onGone(t.id); return; }
+      const timer = window.setTimeout(() => onGone(t.id), ms);
+      return () => window.clearTimeout(timer);
+    }
     let on = true;
     void Promise.all(runs.map((a) => a.finished.catch(() => {}))).then(() => { if (on) onGone(t.id); });
     return () => { on = false; };
