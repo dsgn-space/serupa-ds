@@ -72,7 +72,9 @@ function ThemeTile({ id, name }: { id: string; name: string }) {
 export function Home() {
   const { brand, set } = useTheme();
   // On a phone the screen is a phone's, life-size, rather than a laptop's made small.
-  const [device] = React.useState(() => (typeof window !== 'undefined' && window.innerWidth < 640 ? DEVICES[0] : DEVICES[2]));
+  // The server's HTML has the laptop: the first render draws it too, so taking it over matches, then a phone swaps.
+  const [device, setDevice] = React.useState(DEVICES[2]);
+  React.useLayoutEffect(() => { if (window.innerWidth < 640) setDevice(DEVICES[0]); }, []);
   React.useEffect(() => { document.title = 'Serupa design system'; window.scrollTo(0, 0); }, []);
   return <Shell>
     <div className="site-home">

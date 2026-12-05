@@ -20,7 +20,9 @@ export function Showcase() {
   const [states, setStates] = React.useState<StoryEntry[]>([]);
   const [slug, setSlug] = React.useState('');
   // A wide page starts with the laptop's width; a phone starts with the phone's, where the screen is life-size.
-  const [device, setDevice] = React.useState(() => (typeof window !== 'undefined' && window.innerWidth < 640 ? 'phone' : 'desktop'));
+  // The server's HTML has the laptop: the first render draws it too, so taking it over matches, then a phone swaps.
+  const [device, setDevice] = React.useState('desktop');
+  React.useLayoutEffect(() => { if (window.innerWidth < 640) setDevice('phone'); }, []);
   const page = SCREENS.find((p) => p.path === path) ?? FIRST;
   React.useEffect(() => { document.title = 'Showcase · Serupa'; window.scrollTo(0, 0); }, []);
   React.useEffect(() => {
