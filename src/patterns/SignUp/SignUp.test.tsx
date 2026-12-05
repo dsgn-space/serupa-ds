@@ -179,4 +179,15 @@ describe('Patterns/Sign-up', () => {
     const main = document.querySelector('main') as HTMLElement;
     expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
   });
+
+  test('an email with a space around it is sent, and the code asked for, without the space', async () => {
+    const onSubmit = vi.fn(() => Promise.resolve());
+    const onResend = vi.fn();
+    const screen = await render(<SignUp onSubmit={onSubmit} onResend={onResend} initial={{ name: 'Ana Lima', email: ' ana@example.com ', password: 'blue whales sing', terms: true }} />);
+    await screen.getByRole('button', { name: 'Create account' }).click();
+    await expect.poll(() => active().textContent).toBe('Check your email');
+    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ email: 'ana@example.com' }));
+    await screen.getByRole('button', { name: /Send a new code/ }).click();
+    await expect.poll(() => onResend.mock.calls).toEqual([['ana@example.com']]);
+  });
 });

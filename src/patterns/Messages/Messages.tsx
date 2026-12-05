@@ -102,6 +102,9 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
   const locale = useLocale(undefined);
   const wide = useWide();
   const [list, setList] = React.useState<readonly Conversation[]>(() => (defaultOpen ? start.map((c) => (c.id === defaultOpen ? { ...c, unread: 0 } : c)) : start));
+  // The conversations the app passes once loading ends replace the empty list it passed while loading.
+  const [wasLoading, setWasLoading] = React.useState(loading);
+  if (wasLoading !== loading) { setWasLoading(loading); if (!loading) setList(start); }
   const [picked, setPicked] = React.useState<string | undefined>(defaultOpen);
   const [showing, setShowing] = React.useState(!!defaultOpen);
   const open = list.find((c) => c.id === picked);

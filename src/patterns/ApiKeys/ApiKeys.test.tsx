@@ -149,4 +149,15 @@ describe('ApiKeys on a phone', () => {
       for (const b of buttons) { const r = b.getBoundingClientRect(); expect(r.right, b.getAttribute('aria-label') ?? '').toBeLessThanOrEqual(frame.right + 1); expect(r.left).toBeGreaterThanOrEqual(frame.left - 1); }
     } finally { await page.viewport(900, 700); }
   });
+
+  test('after one revoke, keeping a later key returns focus to that key’s Revoke, not the one the revoke chose', async () => {
+    const screen = await render(<ApiKeys onRevoke={() => Promise.resolve()} />);
+    await screen.getByRole('button', { name: 'Revoke Deploy bot' }).click();
+    await screen.getByRole('button', { name: 'Revoke key' }).click();
+    await expect.poll(() => active().getAttribute('aria-label')).toBe('Revoke Analytics export');
+    await screen.getByRole('button', { name: 'Revoke Old staging test' }).click();
+    await screen.getByRole('button', { name: 'Keep it' }).click();
+    await expect.poll(() => document.querySelector('dialog[open]')).toBeNull();
+    await expect.poll(() => active().getAttribute('aria-label')).toBe('Revoke Old staging test');
+  });
 });

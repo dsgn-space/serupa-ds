@@ -130,4 +130,17 @@ describe('Patterns/Booking', () => {
     expect(getComputedStyle(list).paddingRight).not.toBe('0px');
     expect(getComputedStyle(list).paddingLeft).toBe('0px');
   });
+
+  test('Reserve with dates but no guests says so at Guests and puts focus there', async () => {
+    const onReserve = vi.fn();
+    const screen = await render(<Booking place={place} onReserve={onReserve} />);
+    await pick('2026-11-05', '2026-11-09');
+    await screen.getByRole('spinbutton', { name: /Guests/ }).fill('');
+    await screen.getByRole('button', { name: 'Reserve' }).click();
+    const guests = screen.getByRole('spinbutton', { name: /Guests/ });
+    await expect.element(guests).toHaveAttribute('aria-invalid', 'true');
+    await expect.element(guests).toHaveAccessibleDescription(/Enter how many guests/);
+    expect(document.activeElement).toBe(guests.element());
+    expect(onReserve).not.toHaveBeenCalled();
+  });
 });

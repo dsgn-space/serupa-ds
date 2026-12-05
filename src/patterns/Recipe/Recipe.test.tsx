@@ -64,4 +64,10 @@ describe('Patterns/Recipe', () => {
     await step.click();
     expect(norm(document.querySelectorAll('ol h3')[1]!.textContent)).toBe('Step 2');
   });
+
+  test('amounts for the recipe’s own number of people are shown as written', () => {
+    expect(scaleAmount(1.2, 4, 4)).toBe(1.2);
+    expect(scaleAmount(0.1, 2, 2)).toBe(0.1);
+    expect(scaleAmount(1.2, 4, 8)).toBe(2.5);
+  });
 });

@@ -113,4 +113,14 @@ describe('Patterns/Roles and permissions on a phone', () => {
       for (const b of boxes) expect(b.getBoundingClientRect().right).toBeLessThanOrEqual(frame.right);
     } finally { await page.viewport(900, 700); }
   });
+
+  test('after Save or Discard, focus stays on the page, on the line that says what is saved', async () => {
+    const screen = await render(<RolePermissions onSave={() => Promise.resolve()} />);
+    await screen.getByRole('checkbox', { name: 'Guest: Comment' }).click();
+    await screen.getByRole('button', { name: 'Save 1 change' }).click();
+    await expect.poll(() => document.activeElement?.id).toBe('roles-changes');
+    await screen.getByRole('checkbox', { name: 'Guest: Comment' }).click();
+    await screen.getByRole('button', { name: 'Discard changes' }).click();
+    await expect.poll(() => document.activeElement?.id).toBe('roles-changes');
+  });
 });

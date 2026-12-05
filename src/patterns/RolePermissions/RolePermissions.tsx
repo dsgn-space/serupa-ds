@@ -116,6 +116,8 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
     const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
     setAlso(names.length ? `Also turned ${on ? 'on' : 'off'} ${list} for ${role.name}.` : '');
   };
+  // Save and Discard go once nothing is left to save, so focus moves to the line that says so (2.4.3).
+  const changesLine = React.useRef<HTMLParagraphElement>(null);
   const save = () => {
     setBusy(true);
     setFailed(false);
@@ -123,6 +125,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
     void Promise.resolve().then(() => onSave?.(now)).then(() => {
       setSaved(now);
       setAlso('');
+      changesLine.current?.focus();
       announce('Roles saved');
     }, () => setFailed(true)).finally(() => setBusy(false));
   };
@@ -170,13 +173,13 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
           <p role="status" id="roles-also" className="m-0 min-h-6 pt-3 text-sm">{also}</p>
           <div className="flex flex-col items-start gap-3 pt-4">
             {failed ? <Alert tone="danger">Couldn’t save the roles. Try again; your changes are still here.</Alert> : null}
-            <p className="m-0 text-sm text-fg-muted" id="roles-changes">
+            <p className="m-0 text-sm text-fg-muted" id="roles-changes" ref={changesLine} tabIndex={-1}>
               {changes ? `${changes === 1 ? '1 change' : `${formatNumber(changes, locale)} changes`} not saved yet.` : 'Everything is saved.'}
             </p>
             {changes ? (
               <div className="flex flex-wrap gap-2">
                 <Button loading={busy} onClick={save}>{changes === 1 ? 'Save 1 change' : `Save ${formatNumber(changes, locale)} changes`}</Button>
-                <Button variant="outline" onClick={() => { setDraft(saved); setAlso(''); setFailed(false); announce('Changes discarded'); }}>Discard changes</Button>
+                <Button variant="outline" onClick={() => { setDraft(saved); setAlso(''); setFailed(false); changesLine.current?.focus(); announce('Changes discarded'); }}>Discard changes</Button>
               </div>
             ) : null}
           </div>

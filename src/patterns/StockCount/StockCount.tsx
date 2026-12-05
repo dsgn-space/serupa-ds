@@ -110,6 +110,9 @@ export function StockCount({ items: initial = demo, place = 'Main Street shop', 
   const locale = useLocale();
   const num = (n: number) => formatNumber(n, locale);
   const [items, setItems] = React.useState(initial);
+  // The products the app passes once loading ends replace the empty list it passed while loading.
+  const [wasLoading, setWasLoading] = React.useState(loading);
+  if (wasLoading !== loading) { setWasLoading(loading); if (!loading) setItems(initial); }
   const [density, setDensity] = React.useState<Density>('md');
   const [shown, setShown] = React.useState<string[]>(['location', 'expected', 'difference']);
   const [choosing, setChoosing] = React.useState(false);

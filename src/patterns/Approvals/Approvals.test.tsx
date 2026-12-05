@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { Approvals, nextAfter } from './Approvals';
 
 const active = () => document.activeElement as HTMLElement;
@@ -125,5 +125,17 @@ describe('Patterns/Approvals: a second press on Approve (Audit 5)', () => {
     b.click(); b.click();
     await new Promise((r) => setTimeout(r, 100));
     expect(document.querySelectorAll('[data-toast]').length).toBe(1);
+  });
+
+  test('after one decline, cancelling a later one returns focus to its Decline button', async () => {
+    const screen = await render(<Approvals />);
+    await screen.getByRole('button', { name: /^Decline Kofi/ }).click();
+    await page.getByRole('dialog').getByRole('textbox').fill('Dates clash with the launch.');
+    await page.getByRole('dialog').getByRole('button', { name: 'Decline' }).click();
+    await expect.poll(() => document.querySelector('dialog[open]')).toBeNull();
+    await screen.getByRole('button', { name: /^Decline Dewi/ }).click();
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    await expect.poll(() => document.querySelector('dialog[open]')).toBeNull();
+    await expect.poll(() => document.activeElement?.getAttribute('aria-label') ?? '').toMatch(/^Decline Dewi/);
   });
 });

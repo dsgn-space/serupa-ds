@@ -121,9 +121,12 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
     setErrors(found);
     setTries((t) => t + 1);
     if (found.length) return;
+    // A space that autofill or a paste left around the address is checked without it, so it's sent without it too.
+    const sent = { ...v, email: v.email.trim() };
+    setV(sent);
     setBusy(true);
     setFailed(false);
-    Promise.resolve().then(() => onSubmit?.(v)).then(() => go('code'), () => setFailed(true)).finally(() => setBusy(false));
+    Promise.resolve().then(() => onSubmit?.(sent)).then(() => go('code'), () => setFailed(true)).finally(() => setBusy(false));
   };
   const check = (e: React.FormEvent) => {
     e.preventDefault();

@@ -109,4 +109,10 @@ describe('Patterns/StockCount', () => {
     await screen.getByRole('button', { name: 'Clear counts' }).click();
     await expect.poll(status).toBe('Counted 0 of 6 products. 0 differ from the record.');
   });
+
+  test('the products the app passes once loading ends are the ones counted', async () => {
+    const screen = await render(<StockCount loading items={[]} />);
+    await screen.rerender(<StockCount items={[{ id: 'a', sku: 'KP-001', name: 'Toraja coffee, 250 g', location: 'Aisle 1', expected: 42, counted: null }]} />);
+    await expect.poll(() => document.body.textContent).toContain('Toraja coffee, 250 g');
+  });
 });
