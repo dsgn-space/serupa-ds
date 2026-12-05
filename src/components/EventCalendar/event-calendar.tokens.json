@@ -5,7 +5,7 @@
       "bg": {
         "$type": "color",
         "$value": "{color.bg-raised}",
-        "$description": "The background.",
+        "$description": "The days and the hours box. The toolbar, the weekday names and the agenda sit on the page.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--event-calendar-bg"

@@ -31,6 +31,21 @@ try {
   }
   const r = run('tools/icons/build.mjs', 'no-such-folder');
   t('the icon builder stops on a folder that isn\'t there', r.status === 2 && r.stderr.includes('no-such-folder'), said(r));
+  // A flag a command now refuses as removed ("--corners was removed in 19.0.0") isn't described anywhere as one that
+  // works: foundations.md still told brands to pass --corners and --motion a release after serupa-brand stopped on
+  // them. The history (ADRs, RFCs, changelogs and the upgrade guide) may name it.
+  const removed = [];
+  for (const f of fs.readdirSync(path.join(PROJECT, 'bin')).filter((x) => x.endsWith('.mjs'))) {
+    for (const m of fs.readFileSync(path.join(PROJECT, 'bin', f), 'utf8').matchAll(/stop\('(--[a-z][a-z-]*) was removed in/g)) removed.push([f.replace('.mjs', ''), m[1]]);
+  }
+  const docs = spawnSync('git', ['ls-files', 'docs/*.md', 'docs/*.mdx', 'docs/**/*.mdx', 'src/**/README.md', 'README.md'], { cwd: PROJECT, encoding: 'utf8' }).stdout.split('\n')
+    .filter((f) => f && !/^docs\/(adr|rfcs)\/|CHANGELOG|Upgrading/.test(f));
+  const named = [];
+  for (const f of docs) {
+    const text = fs.readFileSync(path.join(PROJECT, f), 'utf8');
+    for (const [bin, flag] of removed) if (text.includes('`' + flag + '`') || text.includes('`' + flag + ' ')) named.push(`${f} names ${bin}'s ${flag}`);
+  }
+  t('a flag a command refuses as removed is described nowhere as one that works', removed.length >= 2 && named.length === 0, named.join('; ') || `found ${removed.length} removed flags`);
   t('src/icons.ts is untouched by any of it', fs.readFileSync(icons, 'utf8') === iconsBefore, 'src/icons.ts changed');
   t('nothing was written to the working folder', fs.readdirSync(dir).length === 0, fs.readdirSync(dir).join(', '));
 } finally {

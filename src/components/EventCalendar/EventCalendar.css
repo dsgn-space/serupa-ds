@@ -2,13 +2,14 @@
    EventCalendar: a toolbar (Today, Previous and Next, the month's title, the Month and Agenda switch) over a month of
    weeks, each day a cell with its date and up to maxPerDay events, or the same month as a list of the days with
    events. Events are small buttons on a subtle tone fill with a bar of the tone at their start, the time first and
-   the title cut short with an ellipsis. Today's date is primary and semibold (underlined in the agenda); days of other months are muted.
+   the title cut short with an ellipsis. Today's date is in the today color and underlined, in the weight of the other days; days of other months are muted.
+   The toolbar, the weekday names and the agenda sit on the page; the days and the hours box are bg-raised.
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-event-calendar {
   display: flex; flex-direction: column; gap: var(--spacing-3);
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height);
-  background: var(--event-calendar-bg, var(--bg-raised)); --surface-behind: var(--event-calendar-bg, var(--bg-raised)); color: var(--event-calendar-text, var(--fg));
+  color: var(--event-calendar-text, var(--fg));
 }
 .srp-event-calendar__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2) var(--spacing-4); }
 .srp-event-calendar__nav { display: flex; align-items: center; gap: var(--spacing-1); }
@@ -20,6 +21,7 @@
 .srp-event-calendar__day {
   box-sizing: border-box; height: var(--event-calendar-day-height, var(--spacing-24)); padding: var(--spacing-1);
   border: var(--border-width-1) solid var(--event-calendar-border, var(--border)); vertical-align: top;
+  background: var(--event-calendar-bg, var(--bg-raised)); --surface-behind: var(--event-calendar-bg, var(--bg-raised));
 }
 .srp-event-calendar__day:focus { outline: none; }
 .srp-event-calendar__day:focus-visible { outline: var(--focus-ring-width) solid var(--event-calendar-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
@@ -74,6 +76,7 @@
   max-height: var(--event-calendar-hours-max-height, var(--container-xl));
   overflow: auto; overscroll-behavior: contain;
   border: var(--border-width-1) solid var(--event-calendar-border, var(--border));
+  background: var(--event-calendar-bg, var(--bg-raised)); --surface-behind: var(--event-calendar-bg, var(--bg-raised));
 }
 .srp-event-calendar__hours-grid { border-style: hidden; }
 /* A day is never narrower than --spacing-24, in rem, so larger text widens the week and the box scrolls sideways
