@@ -94,5 +94,7 @@
 .srp-sidebar__menu-item[aria-current="page"] { color: var(--sidebar-item-text-active, var(--fg)); font-weight: var(--font-medium); }
 @media (forced-colors: active) { .srp-sidebar__menu-item[aria-current="page"] { outline: var(--outline-width-2) solid CanvasText; outline-offset: calc(var(--spacing-0) - var(--outline-width-2)); } }
 @media (forced-colors: active) { .srp-sidebar__item[aria-current="page"] { outline: var(--outline-width-2) solid CanvasText; } }
+/* Keyboard focus on the current item (full or rail) must still show: the focus color, not the current outline's. */
+@media (forced-colors: active) { :is(.srp-sidebar__item, .srp-sidebar__menu-item)[aria-current="page"]:focus-visible { outline-color: Highlight; } }
 @media (prefers-reduced-motion: reduce) { .srp-sidebar, .srp-sidebar[data-slide]::after, .srp-sidebar__item, .srp-sidebar__chevron.srp-icon { transition: none; } }
 }
