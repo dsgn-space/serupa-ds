@@ -28,19 +28,20 @@ export interface FormattedNumberProps extends Omit<React.DataHTMLAttributes<HTML
 
 /** Which characters of `next` differ from `prev`, lined up from the end so the ones, tens and the unit stay in their
  *  places when the number grows a digit ("Rp 9.500" to "Rp 10.500" marks "10"). Every character is new when there
- *  was nothing before. */
+ *  was nothing before. By characters, not UTF-16 units: a digit outside the BMP (Adlam's 𞥑) is one character. */
 function changedChars(prev: string, next: string): boolean[] {
-  const offset = prev.length - next.length;
-  return Array.from(next, (c, i) => prev[i + offset] !== c);
+  const before = Array.from(prev), after = Array.from(next), offset = before.length - after.length;
+  return after.map((c, i) => before[i + offset] !== c);
 }
 
 /** `text` cut into runs of unchanged and changed characters; each changed run is a span keyed by the change. */
 function segments(text: string, mask: boolean[], change: number): React.ReactNode[] {
-  const out: React.ReactNode[] = [];
-  for (let i = 0; i < text.length;) {
+  const out: React.ReactNode[] = [], chars = Array.from(text);
+  for (let i = 0; i < chars.length;) {
     let j = i;
-    while (j < text.length && mask[j] === mask[i]) j++;
-    out.push(mask[i] ? <span key={`${change}-${i}`} className="srp-formatted-number__changed" data-changed="">{text.slice(i, j)}</span> : text.slice(i, j));
+    while (j < chars.length && mask[j] === mask[i]) j++;
+    const run = chars.slice(i, j).join('');
+    out.push(mask[i] ? <span key={`${change}-${i}`} className="srp-formatted-number__changed" data-changed="">{run}</span> : run);
     i = j;
   }
   return out;

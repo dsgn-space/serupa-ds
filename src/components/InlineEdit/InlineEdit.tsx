@@ -63,10 +63,12 @@ function InlineEditRender({ ref, ...props }: InlineEditProps & React.RefAttribut
   const [error, setError] = React.useState<React.ReactNode>(null);
   // Opened by the editing prop rather than open(): the field starts from the text as it is now, not from a draft left
   // when it was last closed from outside, or the text at first (L8E53).
+  const [checking, setChecking] = React.useState(false);
   const [wasEditing, setWasEditing] = React.useState(editing);
   if (wasEditing !== editing) {
     setWasEditing(editing);
     if (editing) { setDraft(value); setError(null); }
+    setChecking(false);   // a check still running was for the edit the prop ended (the effect below drops its answer)
   }
   const field = React.useRef<HTMLInputElement | null>(null);
   const view = React.useRef<HTMLButtonElement | null>(null);
@@ -92,8 +94,11 @@ function InlineEditRender({ ref, ...props }: InlineEditProps & React.RefAttribut
 
   // An async validate: each save, edit or cancel bumps check, so only the latest check's answer counts.
   const check = React.useRef(0);
-  const [checking, setChecking] = React.useState(false);
   React.useEffect(() => () => { check.current++; }, []);
+  // The editing prop opened or closed the field: a check still running belongs to the edit before, and its answer
+  // would save that old text or close the new edit.
+  const firstEditing = React.useRef(true);
+  React.useEffect(() => { if (firstEditing.current) firstEditing.current = false; else check.current++; }, [editing]);
   const finish = (problem: React.ReactNode, text: string, keyboard: boolean) => {
     if (problem != null && problem !== false && problem !== '') { setError(problem); setTries((n) => n + 1); return; }
     refocus.current = keyboard; closing.current = true;

@@ -42,7 +42,9 @@ const useTabs = (who: string): Ctx => {
   if (!c) throw new Error('Serupa: ' + who + ' must be inside <Tabs>.');
   return c;
 };
-const safe = (v: string) => String(v).replace(/[^A-Za-z0-9_-]/g, '_');
+// A value as part of an id: letters, digits, _ and - as they are, any other character as its code point between dots,
+// so two values never share an id ("東京" and "大阪" were both "__").
+const safe = (v: string) => String(v).replace(/[^A-Za-z0-9_-]/gu, (c) => '.' + c.codePointAt(0)!.toString(16) + '.');
 // The first enabled Tab's value, found in the children while rendering (so the server's HTML already has a
 // selected tab and a visible panel). Tabs inside a component of your own aren't seen: the effect in Tabs
 // picks the first one after mount then.
@@ -126,7 +128,9 @@ function TabsRender({ ref, ...props }: TabsProps & React.RefAttributes<HTMLDivEl
       if (t && value != null && all.includes(value) && focusedIn.current && (!active || active === document.body || !active.isConnected)) t.focus();
     }
     const matched = value != null && all.includes(value);
-    setStop(matched ? null : enabled[0] ?? null);
+    // A selected tab that's disabled can't take focus, so the Tab stop goes to the first enabled one: the others are
+    // still reached from there, where they were out of the keyboard's reach.
+    setStop(matched && enabled.includes(value) ? null : enabled[0] ?? null);
     const first = enabled[0];
     if (first === undefined || matched) return;
     if (controlled) {

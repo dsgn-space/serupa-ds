@@ -170,11 +170,13 @@ function MentionInputRender({ ref, ...props }: MentionInputProps & React.RefAttr
   // every render: keeps the latest onSearch without making the query effect run again.
   useIsoLayoutEffect(() => { onQuery.current = onSearch; });
   const lastQuery = React.useRef<string | null>(null);
+  // Only while the list can open: a read-only or disabled field asks for nothing as the caret moves through its text.
+  const searched = open ? qText : null;
   React.useEffect(() => {
-    if (qText === lastQuery.current) return;   // not on mount, while nothing is open
-    lastQuery.current = qText;
-    if (onQuery.current) onQuery.current(qText);
-  }, [qText]);
+    if (searched === lastQuery.current) return;   // not on mount, while nothing is open
+    lastQuery.current = searched;
+    if (onQuery.current) onQuery.current(searched);
+  }, [searched]);
 
   // How many match, said after a pause in typing, as Combobox says it.
   const said = !open ? '' : shown.length ? L.resultsCount(shown.length, displayNumber(shown.length, locale)) : L.noResults;

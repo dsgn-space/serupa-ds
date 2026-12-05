@@ -22,6 +22,15 @@ beforeEach(() => { errors = vi.spyOn(console, 'error'); });
 afterEach(() => { expect(errors).not.toHaveBeenCalled(); errors.mockRestore(); document.documentElement.removeAttribute('data-theme'); });
 
 describe('TagGroup', () => {
+  test('Space on a tag\'s × (focused by a press) removes the tag: it picked the tag instead', async () => {
+    const removed: string[] = [], picked: string[][] = [];
+    await render(<TagGroup aria-label="Labels" items={tags} selectionMode="multiple" onSelectedChange={(v) => picked.push(v)} onRemove={(id) => removed.push(id)} />);
+    const x = row('bug').querySelector<HTMLButtonElement>('button')!;
+    x.focus();
+    await userEvent.keyboard(' ');
+    expect([removed, picked]).toEqual([['bug'], []]);
+  });
+
   test('a grid named by its label, a row per tag with its words and a × named "Remove Design"; ref, className and other props reach the root', async () => {
     const ref = React.createRef<HTMLDivElement>();
     await render(<SerupaProvider locale="en-US"><TagGroup id="x" ref={ref} className="extra" data-x="y" label="Labels" items={tags} onRemove={() => {}} /></SerupaProvider>);

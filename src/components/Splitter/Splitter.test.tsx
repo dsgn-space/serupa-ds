@@ -287,5 +287,15 @@ describe('Splitter inside a shadow root (GR60)', () => {
       await expect.poll(() => root.activeElement?.getAttribute('role')).toBe('separator');
     } finally { host.remove(); }
   });
+
+  test('min={0} without collapsible: a pane moved to 0 is not collapsed, so → moves it out again', async () => {
+    await render(<Splitter id="m0" min={0} defaultSize={10} step={10}><div>A</div><div>B</div></Splitter>);
+    const sep = el('m0').querySelector<HTMLElement>('[role=separator]')!;
+    sep.focus();
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(sep.getAttribute('aria-valuenow')).toBe('0');
+    await userEvent.keyboard('{ArrowRight}');
+    expect(sep.getAttribute('aria-valuenow')).toBe('10');
+  });
 });
 

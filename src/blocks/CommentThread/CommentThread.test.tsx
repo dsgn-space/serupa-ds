@@ -127,6 +127,29 @@ describe('Blocks/Comment thread', () => {
     await expect.poll(() => onDelete.mock.calls).toEqual([['b']]);
   });
 
+  test('a comment the app keeps after onDelete (its delete failed) shows again: it stayed hidden for good (hunt 4)', async () => {
+    await render(<>
+      <CommentThread comments={[start[1]!]} onReply={() => {}} onDelete={() => {}} />
+      <Toaster duration={300} />
+    </>);
+    await userEvent.click(page.getByRole('button', { name: 'Delete' }));
+    await expect.element(page.getByText('No comments yet. Start the conversation.')).toBeVisible();
+    await expect.poll(() => document.querySelectorAll('article').length, { timeout: 3000 }).toBe(1);
+  });
+
+  test('a save still running for one comment leaves another comment\'s Save free (hunt 4)', async () => {
+    const two: ThreadComment[] = [start[1]!, { id: 'd', author: { name: 'You' }, body: 'Second note.', date: ago(5), mine: true }];
+    const onEdit = vi.fn((id: string) => (id === 'b' ? new Promise<void>(() => {}) : undefined));
+    await render(<CommentThread comments={two} onReply={() => {}} onEdit={onEdit} />);
+    const first = page.getByRole('article', { name: /^You/ }).first(), second = page.getByRole('article', { name: /^You/ }).nth(1);
+    await userEvent.click(first.getByRole('button', { name: 'Edit' }));
+    await userEvent.click(first.getByRole('button', { name: 'Save' }));
+    await userEvent.click(second.getByRole('button', { name: 'Edit' }));
+    await expect.element(second.getByRole('button', { name: 'Save' })).not.toHaveAttribute('aria-busy', 'true');
+    await userEvent.click(second.getByRole('button', { name: 'Save' }));
+    expect(onEdit.mock.calls.map((c) => c[0])).toEqual(['b', 'd']);
+  });
+
   test('a reply that fails keeps its words in the box and ends the loading state', async () => {
     let fail = () => {};
     const onReply = vi.fn(() => new Promise<void>((_, no) => { fail = () => no(new Error('offline')); }));

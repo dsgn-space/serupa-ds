@@ -356,6 +356,69 @@ describe('Form', () => {
     await expect.poll(() => onEdit.mock.lastCall).toEqual([{ address: { city: 'Ubud' } }]);
   });
 
+  test('editing away the last server error ends the failed submit: the title loses "Error:"', async () => {
+    document.title = 'Sign up';
+    await render(<SerupaProvider locale="en"><Form onSubmit={() => ({ errors: { name: 'That name is taken' } })}>
+      <Field label="Name"><Input id="n" name="name" defaultValue="Ani" /></Field>
+      <button id="go" type="submit">Send</button>
+    </Form></SerupaProvider>);
+    await userEvent.click(el('go'));
+    await expect.poll(() => document.title).toBe('Error: Sign up');
+    await userEvent.type(el('n'), 'ta');
+    await expect.poll(() => errorOf('n')).toBe(null);
+    await expect.poll(() => document.title).toBe('Sign up');
+    expect(summary()).toBe(null);
+  });
+
+  test('onSubmit that answers with form.setErrors keeps the form dirty and its draft, as an answer with errors does', async () => {
+    let api: FormHandle | null = null;
+    function Spy() { api = useForm(); return <output id="dirty">{String(api.dirty)}</output>; }
+    await render(<SerupaProvider locale="en"><Form draft="taken" onSubmit={(_v, form) => { form.setErrors({ name: 'That name is taken' }); }}>
+      <Field label="Name"><Input id="n" name="name" /></Field>
+      <button id="go" type="submit">Send</button>
+      <Spy />
+    </Form></SerupaProvider>);
+    await userEvent.type(el('n'), 'Ani');
+    await expect.poll(() => window.localStorage.getItem('serupa-form-draft:taken')).not.toBe(null);
+    await userEvent.click(el('go'));
+    await expect.poll(() => errorOf('n')).toBe('That name is taken');
+    await tick();
+    expect([api!.dirty, window.localStorage.getItem('serupa-form-draft:taken') != null]).toEqual([true, true]);
+  });
+
+  test('validate(names) takes away the old message of a field among them that now passes', async () => {
+    let api: FormHandle | null = null;
+    function Spy() { api = useForm(); return null; }
+    await render(<SerupaProvider locale="en"><Form schema={z.object({ a: z.string().min(1, 'Enter A'), b: z.string().min(1, 'Enter B') })}>
+      <Field label="A"><Input id="a" name="a" /></Field>
+      <Field label="B"><Input id="b" name="b" /></Field>
+      <Spy />
+    </Form></SerupaProvider>);
+    await tick();
+    await React.act(async () => { await api!.validate(['a', 'b']); });
+    await expect.poll(() => errorOf('a')).toBe('Enter A');
+    el('a').value = 'x'; el('a').dispatchEvent(new Event('input', { bubbles: true }));
+    await React.act(async () => { await api!.validate(['a', 'b']); });
+    await expect.poll(() => errorOf('a')).toBe(null);
+    expect(errorOf('b')).toBe('Enter B');
+  });
+
+  test('a form reset stops the checks waiting or running: "Checking…" goes and the old check never answers', async () => {
+    let signal: AbortSignal | null = null;
+    const checks = { username: (_v: unknown, o: { signal: AbortSignal }) => { signal = o.signal; return new Promise<null>(() => {}); } };
+    await render(<SerupaProvider locale="en"><Form checks={checks}>
+      <Field label="Username"><Input id="u" name="username" /></Field>
+      <button id="other" type="button">Other</button>
+    </Form></SerupaProvider>);
+    await userEvent.type(el('u'), 'ani');
+    await userEvent.click(el('other'));
+    await expect.poll(() => signal).not.toBe(null);
+    await expect.poll(() => document.body.textContent).toContain('Checking');
+    (el('u').form as HTMLFormElement).reset();
+    await expect.poll(() => document.body.textContent).not.toContain('Checking');
+    expect(signal!.aborted).toBe(true);
+  });
+
   test('useForm: dirty, validate and setErrors from inside the form', async () => {
     let api: FormHandle | null = null;
     function Spy() { api = useForm(); return <output id="dirty">{String(api.dirty)}</output>; }

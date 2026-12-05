@@ -381,4 +381,14 @@ describe('MentionInput: rules no test covered', () => {
     await userEvent.keyboard('{ArrowDown}');
     expect(active()).toBe('Budi Santoso');
   });
+
+  test('read-only, moving the caret into a mention doesn\'t call onSearch: nothing can be picked there', async () => {
+    const onSearch = vi.fn();
+    await render(<MentionInput id="ro-s" aria-label="Note" readOnly defaultValue="hi @ali" options={[{ id: 'alice', label: 'Alice' }]} onSearch={onSearch} />);
+    const ta = document.getElementById('ro-s') as HTMLTextAreaElement;
+    ta.focus(); ta.setSelectionRange(7, 7);
+    await userEvent.keyboard('{ArrowLeft}');
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSearch).not.toHaveBeenCalled();
+  });
 });

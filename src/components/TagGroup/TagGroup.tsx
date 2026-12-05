@@ -112,7 +112,8 @@ function TagGroupRender({ ref, ...props }: TagGroupProps & React.RefAttributes<H
       case 'Home': step(-shown.length); break;
       case 'End': step(shown.length); break;
       case 'Delete': case 'Backspace': remove(t); break;
-      case ' ': case 'Enter': select(t); break;
+      // On the × (focused by a press), Space and Enter press it, as on any button: they don't pick the tag.
+      case ' ': case 'Enter': if (e.target !== e.currentTarget) return; select(t); break;
       default: return;
     }
     e.preventDefault();

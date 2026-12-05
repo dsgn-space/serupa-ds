@@ -172,7 +172,8 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
   const heading = React.useRef<HTMLHeadingElement | null>(null);
   const shown = comments.filter((c) => !hidden.has(c.id));
   const [busy, setBusy] = React.useState(false);
-  const [saving, setSaving] = React.useState(false);
+  // The comment whose save is running: only its Save is busy, and another comment's edit can still be saved.
+  const [saving, setSaving] = React.useState<string | null>(null);
   // After the render a change makes: the box, button or comment it names is in the page by then.
   const focus = (find: () => HTMLElement | null | undefined) => { window.requestAnimationFrame(() => find()?.focus()); };
   const byId = (elementId: string) => () => document.getElementById(elementId);
@@ -196,14 +197,15 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
   };
   const save = (c: ThreadComment) => (e: React.FormEvent) => {
     e.preventDefault();
-    if (!onEdit || saving) return;
+    if (!onEdit || saving === c.id) return;
     if (!draft.trim()) { setEditError(true); focus(byId(`${id}${c.id}-edit`)); return; }
     setFailed(null);
     // Busy until the save settles, as posting is: a second click doesn't send it twice.
     const body = draft.trim(), out = onEdit(c.id, body, { mentions: people ? mentionsIn(body, people) : [] });
-    setSaving(thenable(out));
-    settle(out, () => { stopEdit(c.id); announce(l.saved); }, () => { setFailed('save'); announce(l.saveFailed); });
-    if (thenable(out)) out.then(() => setSaving(false), () => setSaving(false));
+    if (thenable(out)) setSaving(c.id);
+    settle(out, () => { stopEdit(c.id); announce(l.saved); }, () => { if (editingRef.current === c.id) { setFailed('save'); announce(l.saveFailed); } });
+    const done = () => setSaving((s) => (s === c.id ? null : s));
+    if (thenable(out)) out.then(done, done);
   };
   const remove = (c: ThreadComment) => {
     const at = shown.indexOf(c), next = shown[at + 1] || shown[at - 1];
@@ -211,7 +213,8 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
     if (next) focus(article(next.id)); else focus(() => heading.current);
     toast.undo({
       title: l.deleted,
-      commit: () => onDelete?.(c.id),
+      // Gone for good: the app drops it, so it's no longer hidden here, and one the app keeps (or adds again) shows.
+      commit: () => { onDelete?.(c.id); setHidden((h) => { const n = new Set(h); n.delete(c.id); return n; }); },
       onUndo: () => { setHidden((h) => { const n = new Set(h); n.delete(c.id); return n; }); focus(article(c.id)); },
     });
   };
@@ -251,7 +254,7 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
                           onKeyDown={(e) => { if (e.key === 'Escape' && !isComposing(e) && !e.currentTarget.hasAttribute('aria-controls')) { e.preventDefault(); stopEdit(c.id); } }} />
                       </Field>
                       <div className="flex gap-2">
-                        <Button type="submit" size="sm" loading={saving}>{l.save}</Button>
+                        <Button type="submit" size="sm" loading={saving === c.id}>{l.save}</Button>
                         <Button variant="ghost" size="sm" onClick={() => stopEdit(c.id)}>{l.cancel}</Button>
                       </div>
                       {failed === 'save' && <p className="text-sm text-fg-danger">{l.saveFailed}</p>}

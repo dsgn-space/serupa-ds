@@ -187,18 +187,20 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
     if (isRange) n = i === 0 ? Math.min(n, at(vs, 1)) : Math.max(n, at(vs, 0));
     if (n === vs[i]) return vs;
     vs[i] = n;
-    latestRef.current = vs;
+    // Controlled, the value is the parent's: it moves when the parent renders it. A parent that keeps or clamps it
+    // (and so may not render again) leaves the next key, and onValueCommit, starting from what it kept.
+    if (!controlled) latestRef.current = vs;
     if (!controlled) setOwn(out(vs));
     if (props.onValueChange) props.onValueChange(out(vs));
     return vs;
   };
-  const commit = () => { if (props.onValueCommit) props.onValueCommit(out(latestRef.current)); };
+  const commit = (vs?: number[]) => { if (props.onValueCommit) props.onValueCommit(out(vs ?? latestRef.current)); };
   // A change the range input makes itself: a screen reader's adjust gesture (VoiceOver's swipe up or down, TalkBack's
   // volume keys), which reach only a native range. It moves and commits as a key does; read-only, React puts it back.
   const onChange = (i: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
     if (still) return;
-    const before = latestRef.current[i];
-    if (set(i, Number(e.currentTarget.value))[i] !== before) commit();
+    const before = latestRef.current[i], vs = set(i, Number(e.currentTarget.value));
+    if (vs[i] !== before) commit(vs);
   };
   // The values a drag started from: a press on a thumb let go where it was, or a drag back to the start, changed
   // nothing and calls no onValueCommit, as a key at the end doesn't (L8E109).
@@ -255,8 +257,8 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
     // direction of text. Read-only, they move nothing.
     e.preventDefault();
     if (readOnly) return;
-    const before = latestRef.current[i];
-    if (set(i, n)[i] !== before) commit();
+    const before = latestRef.current[i], vs = set(i, n);
+    if (vs[i] !== before) commit(vs);
   };
 
   // onFocus and onBlur fire when focus enters or leaves the slider, not when it moves between a range's two thumbs.

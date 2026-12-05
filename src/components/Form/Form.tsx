@@ -147,7 +147,13 @@ interface Live {
   draftTimer: number;
   submitting: boolean;
   run: number;
+  errorsSet: boolean;   // setErrors was called with something to show, since the submit started
 }
+
+// The server's messages with some edited away. The last one gone ends the failed submit: the summary and the page
+// title's "Error:" go too.
+const afterServer = (s: State, server: State['server']): Partial<State> =>
+  (server === s.server ? {} : { server, failed: s.failed && Object.keys(s.shown).length + Object.keys(server).length > 0 });
 
 const FormContext = /* @__PURE__ */ React.createContext<FormHandle | null>(null);
 /** Steps in a form (FormSteps) check their own fields this way. */
@@ -201,6 +207,7 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     draftTimer: 0,
     submitting: false,
     run: 0,
+    errorsSet: false,
   });
 
   // The schema's messages, and the controls' own constraints, by path (the first one for each).
@@ -321,7 +328,7 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
         let server = s.server;
         // Only an edit takes a server message away: not the first read, nor a field that has just appeared.
         for (const k of moved) if (prev.has(k) && flat.has(k)) server = without(server, k);
-        return server === s.server && dirty === s.dirty ? null : { server, dirty };
+        return server === s.server && dirty === s.dirty ? null : { ...afterServer(s, server), dirty };
       });
       const cb = latestRef.current.onEdit;
       if (cb && !first) cb(L.nested);   // the first read is the form as it came, not an edit
@@ -363,7 +370,9 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     const L = live.current, shown: Record<string, React.ReactNode> = {};
     for (const [k, m] of Object.entries(issues)) if (k && shows(m) && (!keys || keys.indexOf(k) >= 0)) { shown[k] = m; L.eager.add(k); }
     first.current = latestRef.current.summary === false;
-    patch((s) => ({ shown: keys ? { ...s.shown, ...shown } : shown, failed: true, version: s.version + 1, message: keys ? s.message : issues[''] || null }));
+    // validate(names): those fields' messages as they are now, a field among them that passes losing its old one.
+    const rest = (s: State) => { let o = s.shown; for (const k of keys || []) o = without(o, k); return o; };
+    patch((s) => ({ shown: keys ? { ...rest(s), ...shown } : shown, failed: true, version: s.version + 1, message: keys ? s.message : issues[''] || null }));
   }, [latestRef, patch]);
 
   // Every check for the current values, the schema's issues first; the checks run for fields that pass it.
@@ -390,7 +399,10 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
       if (!res.ok) { fail(res.issues); return; }
       patch(() => ({ shown: {}, server: {}, failed: false, submitting: true }));
       const send = latestRef.current.onSubmit;
+      L.errorsSet = false;
       const answer = send ? await send(res.output as Out<S>, handleRef.current) : undefined;
+      // onSubmit that showed the server's errors itself (form.setErrors) didn't send it: the edits and the draft stay.
+      if (L.errorsSet) return;
       if (answer && (shows(answer.message) || Object.keys(keyed(answer.errors)).length)) {
         const server = keyed(answer.errors);
         patch((s) => ({ server, failed: Object.keys(server).length > 0, version: s.version + 1, message: answer.message ?? null }));
@@ -418,7 +430,10 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
   const onFormReset = () => {
     const L = live.current;
     L.eager.clear(); L.found.clear(); L.issues = {};
-    patch(() => ({ shown: {}, server: {}, failed: false, message: null }));
+    // The checks waiting or running were for the values just cleared: they stop, and "Checking…" goes.
+    L.waits.forEach((t) => { window.clearTimeout(t); }); L.waits.clear();
+    L.running.forEach((r) => { r.abort.abort(); }); L.running.clear();
+    patch(() => ({ shown: {}, server: {}, failed: false, message: null, checking: new Set() }));
     window.setTimeout(changed);   // after the controls have their defaults back
   };
 
@@ -478,7 +493,7 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
 
   const errorsValue: FormErrorsValue = {
     message: (name) => { const k = pathKey(name), a = at(st.shown, k), b = at(st.server, k); return shows(a) ? a : shows(b) ? b : null; },
-    clear: (name) => { const k = pathKey(name); patch((s) => (has(s.server, k) ? { server: without(s.server, k) } : null)); },
+    clear: (name) => { const k = pathKey(name); patch((s) => (has(s.server, k) ? afterServer(s, without(s.server, k)) : null)); },
     place,
     list: () => (st.failed ? list() : []),
     version: st.version,
@@ -493,6 +508,7 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     defaults,
     setErrors: (errs, message) => {
       const server = keyed(errs);
+      if (Object.keys(server).length || shows(message)) live.current.errorsSet = true;
       patch((s) => ({ server, failed: Object.keys(server).length > 0, version: s.version + 1, message: message ?? null }));
     },
     validate: async (names) => {

@@ -400,4 +400,12 @@ describe('Select: the styled list', () => {
       await userEvent.keyboard('{Escape}');
     });
   });
+
+  test('controlled, a form reset leaves it showing the value the app holds, as the form will send it', async () => {
+    await render(<form id="rf"><Select id="rs" aria-label="Size" name="size" value="b" onChange={() => {}} options={['a', 'b', 'c']} /></form>);
+    (document.getElementById('rf') as HTMLFormElement).reset();
+    await expect.poll(() => (document.getElementById('rs') as HTMLSelectElement).value).toBe('b');
+    await new Promise((r) => setTimeout(r, 50));
+    expect(new FormData(document.getElementById('rf') as HTMLFormElement).get('size')).toBe('b');
+  });
 });

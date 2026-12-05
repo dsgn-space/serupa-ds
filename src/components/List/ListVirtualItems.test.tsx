@@ -323,4 +323,14 @@ describe('ListVirtualItems', () => {
     await expect.poll(() => heights('v').length).toBe(3);
     expect(heights('wait')).toEqual(heights('v'));
   });
+
+  test('in a List that picks rows, End and Home go to the last and first of all the rows, not of those drawn', async () => {
+    await render(<Long id="v" aria-label="Rows" selectionMode="multiple" count={500} renderItem={(i) => <ListItem value={'r' + i} title={'Row ' + (i + 1)} />} />);
+    await expect.poll(() => rows('v').length).toBeGreaterThan(3);
+    rows('v')[0]!.focus();
+    await userEvent.keyboard('{End}');
+    await expect.poll(() => title(document.activeElement!)).toBe('Row 500');
+    await userEvent.keyboard('{Home}');
+    await expect.poll(() => title(document.activeElement!)).toBe('Row 1');
+  });
 });

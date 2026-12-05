@@ -155,8 +155,13 @@ export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, done
   const [sent, setSent] = React.useState(0);
   const [resendFailed, setResendFailed] = React.useState(false);
   const [resending, setResending] = React.useState(false);
+  // Moves on each new code and each Back: a code check still running is for the code before, and its answer neither
+  // signs in nor says the new code is wrong.
+  const round = React.useRef(0);
+  const drop = () => { round.current++; setBusy(false); };
   const resend = () => {
     if (resending) return;
+    drop();
     setCode(''); setCodeError(null);
     const out = onResend?.();
     const done = (ok: boolean) => { setResending(false); setResendFailed(!ok); setSent((n) => n + 1); };
@@ -194,10 +199,12 @@ export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, done
     const show = (message: string) => { if (!waited && message === before) announce(message); setCodeError(message); };
     if (code.length < 6) { show(l.codeShort); return; }
     setCodeError(null);
+    const mine = round.current;
     answer(verify(code), (ok) => {
+      if (mine !== round.current) return;
       if (!ok) { show(l.codeWrong); return; }
       go('done');
-    }, (on) => { if (on) waited = true; setBusy(on); }, fail);
+    }, (on) => { if (mine !== round.current) return; if (on) waited = true; setBusy(on); }, () => { if (mine === round.current) fail(); });
   };
   const title = (text: string) => <Heading level={headingLevel} size="xl" id={ids.title} ref={heading} tabIndex={-1} className="outline-none">{text}</Heading>;
 
@@ -234,7 +241,7 @@ export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, done
           <div role="status" className="text-sm text-fg-muted">
             {sent ? <p key={sent} className={resendFailed ? 'm-0 mt-2 text-fg-danger' : 'm-0 mt-2'}>{resendFailed ? l.resendFailed : l.resent}</p> : null}
           </div>
-          <Button type="button" variant="ghost" onClick={() => { setCode(''); setCodeError(null); setSent(0); setFailure(false); setPassword(''); go('password'); }}>{l.back}</Button>
+          <Button type="button" variant="ghost" onClick={() => { drop(); setCode(''); setCodeError(null); setSent(0); setFailure(false); setPassword(''); go('password'); }}>{l.back}</Button>
         </div>
       </form>
     </Card>

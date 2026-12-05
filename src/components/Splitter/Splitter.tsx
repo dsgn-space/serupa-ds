@@ -82,7 +82,8 @@ function SplitterRender({ ref, ...props }: SplitterProps & React.RefAttributes<H
     if (!controlled) { setOwn(next); setMovedUnder(storageKey); save(storageKey, next); }
     if (onSizeChange) onSizeChange(next);
   };
-  const collapsed = size === 0;
+  // Only a collapsible pane collapses: one with min={0} that reached 0 stays a pane the arrows move.
+  const collapsed = !!collapsible && size === 0;
   const rtl = (e: HTMLElement) => isRtl(e);
   // Enter or a double-click slides the first pane out and back (GN3b). The layout changes at once; the handle and the
   // second pane start where they were and slide to where they are on translate, while the first pane's clip opens or

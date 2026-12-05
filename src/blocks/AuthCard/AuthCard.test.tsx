@@ -13,6 +13,20 @@ const later = <T,>(value: T) => new Promise<T>((resolve) => { window.setTimeout(
 // detail (src/patterns/SignIn); these cover what a page placing the card sets: async checks, no code step, its heading
 // level and its words.
 describe('Blocks/Auth card', () => {
+  test('Back while a code is being checked: the old check\'s answer doesn\'t sign in from the first step (hunt 4)', async () => {
+    let pass = () => {};
+    const signedIn = vi.fn();
+    await render(<AuthCard start="code" check={() => true} verify={() => new Promise<boolean>((ok) => { pass = () => ok(true); })} onSignedIn={signedIn} forgotHref="#" />);
+    await userEvent.fill(page.getByRole('textbox', { name: 'Code' }), '123456');
+    await userEvent.click(page.getByRole('button', { name: 'Verify' }));
+    await userEvent.click(page.getByRole('button', { name: 'Back to email and password' }));
+    await expect.element(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+    pass();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(signedIn).not.toHaveBeenCalled();
+    await expect.element(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+  });
+
   test('under a page’s h1: the card is a region named by its h2, and the error summary heading is an h3', async () => {
     await render(<><h1>Acme</h1><AuthCard headingLevel={2} check={() => true} forgotHref="/forgot" /></>);
     await expect.element(page.getByRole('region', { name: 'Sign in' })).toBeVisible();

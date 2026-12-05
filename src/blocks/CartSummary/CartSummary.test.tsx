@@ -28,6 +28,16 @@ afterEach(() => { toast.dismiss(); });
 // Cart summary (RU19): a region named by its heading, items as a list with quantity and Remove named after each, Remove
 // with Undo and focus kept, a coupon that says why it doesn't apply, and the new total said once it settles.
 describe('Blocks/Cart summary', () => {
+  test('Enter twice on the coupon before the first answer checks it once (hunt 4)', async () => {
+    const onApplyCoupon = vi.fn(() => new Promise<number>(() => {}));
+    await render(<Cart onApplyCoupon={onApplyCoupon} />);
+    await userEvent.fill(page.getByRole('textbox', { name: 'Coupon code' }), 'SAVE10');
+    const form = (page.getByRole('textbox', { name: 'Coupon code' }).element() as HTMLInputElement).form!;
+    form.requestSubmit(); form.requestSubmit();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onApplyCoupon).toHaveBeenCalledTimes(1);
+  });
+
   test('a region named by its heading, the items a list, the sums a description list down to the total', async () => {
     await render(<Cart taxRate={0.1} />);
     await expect.element(page.getByRole('region', { name: 'Your cart' })).toBeVisible();

@@ -121,6 +121,21 @@ describe('LoadMore', () => {
     expect(loads).toBe(2);
   });
 
+  test('infinite turned off and back on once scrolled away loads nothing: it was still taken as near', async () => {
+    let loads = 0;
+    const load = () => { loads++; return wait(10); };
+    const Page = ({ on, count }: { on: boolean; count: number }) => <div id="far" style={{ height: 120, overflow: 'auto' }}>
+      <LoadMore id="tog" infinite={on} count={count} total={10} onLoadMore={load} /><div style={{ height: 2000 }} /></div>;
+    const s = await render(<Page on count={5} />);
+    await expect.poll(() => loads).toBe(1);
+    await s.rerender(<Page on={false} count={5} />);
+    el('far').scrollTop = 1000;
+    await wait(100);
+    await s.rerender(<Page on count={6} />);
+    await wait(300);
+    expect(loads).toBe(1);
+  });
+
   test('infinite: a load that adds nothing isn\'t retried on its own', async () => {
     let loads = 0;
     await render(<LoadMore id="stuck" infinite count={5} total={10} onLoadMore={() => { loads++; return wait(10); }} />);

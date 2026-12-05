@@ -168,16 +168,19 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
       onUndo: () => { pending.current.delete(item.id); setHidden((h) => { const n = new Set(h); n.delete(item.id); return n; }); requestAnimationFrame(() => nameOf(item.id)?.focus()); },
     }));
   };
+  // One coupon check at a time: a second Enter before the first answers (before applying has drawn) sends nothing.
+  const checking = React.useRef(false);
   const apply = async () => {
     const typed = code.trim();
-    if (!typed || !onApplyCoupon) return;
+    if (!typed || !onApplyCoupon || checking.current) return;
+    checking.current = true;
     setApplying(true); setCouponError(null);
     try {
       setCoupon({ code: typed, amount: await onApplyCoupon(typed) });
       setCode('');
     } catch (e) {
       setCouponError(e instanceof Error ? e.message : String(e));
-    } finally { setApplying(false); }
+    } finally { checking.current = false; setApplying(false); }
   };
   const checkout = async () => {
     setBusy(true);

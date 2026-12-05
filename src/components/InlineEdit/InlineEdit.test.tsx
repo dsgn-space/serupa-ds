@@ -215,6 +215,28 @@ describe('InlineEdit', () => {
     expect([calls, document.activeElement?.id]).toEqual([['apollo-2'], 'vt-next']);
   });
 
+  test('controlled editing closed and opened again while a check runs: the old check\'s answer saves nothing and closes nothing', async () => {
+    const calls: string[] = [];
+    let done: (m: string | null) => void = () => {};
+    function Page() {
+      const [editing, setEditing] = React.useState(false);
+      return <Box><InlineEdit id="ce" label="Slug" defaultValue="apollo" editing={editing} onEditingChange={setEditing} onValueChange={(x) => calls.push(x)} validate={() => new Promise<string | null>((res) => { done = res; })} />
+        <button id="ce-toggle" type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => setEditing((x) => !x)}>Toggle</button></Box>;
+    }
+    await render(<Page />);
+    await userEvent.click(view('ce'));
+    await userEvent.fill(input('ce')!, 'apollo-2');
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => input('ce')!.getAttribute('aria-busy')).toBe('true');
+    await userEvent.click(document.getElementById('ce-toggle')!);   // closed from outside
+    await expect.poll(() => input('ce')).toBe(null);
+    await userEvent.click(document.getElementById('ce-toggle')!);   // and opened again
+    await expect.poll(() => input('ce')).not.toBe(null);
+    done(null);
+    await new Promise((r) => setTimeout(r, 50));
+    expect([calls, input('ce') != null, input('ce')!.getAttribute('aria-busy')]).toEqual([[], true, null]);
+  });
+
   test('an empty value with no placeholder shows its pencil, so the button can be found (GD4); with text or a placeholder the pencil waits for hover or focus', async () => {
     await render(<Box><InlineEdit id="eb" label="Notes" defaultValue="" /><InlineEdit id="ep" label="Notes" defaultValue="" placeholder="Add notes" /><InlineEdit id="et" label="Notes" defaultValue="Ready" /></Box>);
     // The pencil is the button's last child.
