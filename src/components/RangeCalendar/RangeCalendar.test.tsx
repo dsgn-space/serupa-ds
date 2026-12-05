@@ -257,3 +257,15 @@ test('RangeCalendar: headingLevel reaches each month\'s title', async () => {
   await render(<RangeCalendar months={2} locale="en-US" defaultMonth={new Date(2026, 10, 1)} headingLevel={3} />);
   expect(page.getByRole('heading').elements().map((h) => h.tagName + ' ' + h.textContent)).toEqual(['H3 November 2026', 'H3 December 2026']);
 });
+
+test('a new value from outside, such as a preset, ends a half-picked range and shows (hunt 4)', async () => {
+  function Wrap() {
+    const [v, set] = React.useState<{ start: string | Date | null; end: string | Date | null }>({ start: '2026-11-02', end: '2026-11-05' });
+    return <><button type="button" id="preset" onClick={() => set({ start: '2026-11-10', end: '2026-11-12' })}>This week</button>
+      <RangeCalendar aria-label="Stay" value={v} onValueChange={set} defaultMonth={nov} /></>;
+  }
+  await render(<Wrap />);
+  await userEvent.click(day('2026-11-20'));
+  await userEvent.click(document.getElementById('preset')!);
+  expect([day('2026-11-10').className.includes('range-start'), day('2026-11-12').className.includes('range-end'), day('2026-11-20').className.includes('range')]).toEqual([true, true, false]);
+});

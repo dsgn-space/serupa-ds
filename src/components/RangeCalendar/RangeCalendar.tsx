@@ -72,6 +72,10 @@ function RangeCalendarRender({ ref, ...props }: RangeCalendarProps & React.RefAt
   // The end picked first, while the other is still to come, and the day under the pointer or focus for the preview.
   const [anchor, setAnchor] = React.useState<Date | null>(null);
   const [hover, setHover] = React.useState<Date | null>(null);
+  // A new value from outside (a preset, a reset) ends a half-picked range, so the calendar shows it.
+  const valueKey = (value.start ? isoDate(value.start) : '') + '/' + (value.end ? isoDate(value.end) : '');
+  const [seenValue, setSeenValue] = React.useState(valueKey);
+  if (seenValue !== valueKey) { setSeenValue(valueKey); if (anchor) setAnchor(null); }
   const home = () => { const t = new Date(); return min && compare(t, min) < 0 ? min : max && compare(t, max) > 0 ? max : t; };
   const monthsId = domId('srp-range-calendar', React.useId()) + '-months';
   // With no month, defaultMonth or value, the month is today's, and the server's today may be in another month than

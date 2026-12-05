@@ -110,7 +110,8 @@ function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttr
   const disabled = !!props.disabled, readOnly = !!props.readOnly;
   const [chosen, setOwn, controlled] = useControllable<string | number | null>(props.value, periodIndex(props.defaultValue, unit), 'PeriodPicker', 'value');
   const value = controlled ? periodIndex(chosen as string | null, unit) : (chosen as number | null);
-  const min = periodIndex(props.min, unit), max = periodIndex(props.max, unit);
+  // Year 0000 is the first a value can be written as (four digits), so the grid stops there with no min (or an earlier one).
+  const min = Math.max(periodIndex(props.min, unit) ?? 0, 0), max = periodIndex(props.max, unit);
   const off = (n: number) => (min != null && n < min) || (max != null && n > max);
   const clamp = (n: number) => (min != null && n < min ? min : max != null && n > max ? max : n);
 

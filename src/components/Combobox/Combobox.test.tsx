@@ -1129,11 +1129,26 @@ describe('Combobox: freeText, the typed text is the value', () => {
     expect(got.at(-1)).toBe('Bekasi');
   });
 
+  test('Enter keeps the typed text that only starts a suggestion, and sends the form; a reset puts the default text back (hunt 4)', async () => {
+    const got: (string | null)[] = [];
+    const submit = vi.fn();
+    await render(<City onValue={(v) => got.push(v)} onSubmit={submit} defaultValue="Depok" />);
+    el('ft').focus();
+    el('ft').select();
+    await userEvent.keyboard('Ja');
+    expect(st('ft').open).toBe('true');
+    await userEvent.keyboard('{Enter}');
+    expect([st('ft').text, got.at(-1), submit.mock.calls.length]).toEqual(['Ja', 'Ja', 1]);
+    el('ft').closest('form')!.reset();
+    await expect.poll(() => [st('ft').text, (document.querySelector('input[name=city]') as HTMLInputElement).value]).toEqual(['Depok', 'Depok']);
+  });
+
   test('picking a suggestion puts its label in the field and makes it the value', async () => {
     const got: (string | null)[] = [];
     await render(<City onValue={(v) => got.push(v)} />);
     el('ft').focus();
-    await userEvent.keyboard('ba{ArrowDown}');
+    // Nothing is highlighted while typing (Enter would keep the text), so the first ↓ goes to Bandung.
+    await userEvent.keyboard('ba{ArrowDown}{ArrowDown}');
     expect(st('ft').opts).toEqual(['Bandung', 'Surabaya']);
     await userEvent.keyboard('{Enter}');
     expect([st('ft').text, st('ft').open, got.at(-1)]).toEqual(['Surabaya', 'false', 'Surabaya']);

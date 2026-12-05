@@ -89,6 +89,8 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
   const [known, setKnown] = React.useState<CascadeOption[]>([]);
   const [heldOpen, setOwnOpen, openControlled] = useControllable(props.open, !!props.defaultOpen, 'CascadeSelect', 'open');
   const open = !disabled && !readOnly && heldOpen;
+  // Disabled or read-only while open closes it for good, so turning that off again doesn't open it by itself.
+  if ((disabled || readOnly) && heldOpen && !openControlled) setOwnOpen(false);
   type Reason = 'trigger' | 'select' | 'escape' | 'outside' | 'reset';
   const setOpen = (next: boolean, reason: Reason) => {
     if (next === open) return;

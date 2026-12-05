@@ -401,3 +401,14 @@ describe('CascadeSelect: Enter on a parent (Audit 5 CMP-09)', () => {
     expect(lists().length).toBe(3);
   });
 });
+
+test('turning disabled on while open closes it, and turning it off again leaves it closed (hunt 4)', async () => {
+  const opens: boolean[] = [];
+  const { rerender } = await render(<CascadeSelect aria-label="Region" options={regions} defaultOpen onOpenChange={(o) => opens.push(o)} />);
+  const btn = () => document.querySelector<HTMLButtonElement>('[role=combobox]')!;
+  expect(btn().getAttribute('aria-expanded')).toBe('true');
+  await rerender(<CascadeSelect aria-label="Region" options={regions} defaultOpen disabled onOpenChange={(o) => opens.push(o)} />);
+  expect(btn().getAttribute('aria-expanded')).toBe('false');
+  await rerender(<CascadeSelect aria-label="Region" options={regions} defaultOpen onOpenChange={(o) => opens.push(o)} />);
+  expect(btn().getAttribute('aria-expanded')).toBe('false');
+});
