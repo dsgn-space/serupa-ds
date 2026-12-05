@@ -118,8 +118,8 @@ describe('Patterns/Profile', () => {
     await zone.fill('Tokyo');
     // DIAGNOSTIC (removed before merge): the option's markup, and what getByRole sees, in WebKit.
     await new Promise((r) => setTimeout(r, 1000));
-    console.log('DIAG2', document.querySelector('[role="option"]')?.outerHTML, document.querySelector('[role="listbox"]')?.outerHTML.slice(0, 400));
-    console.log('DIAG3', screen.getByRole('option').all().length, screen.getByRole('option', { name: /Tokyo/ }).all().length, screen.getByRole('listbox').all().length, screen.getByRole('option', { includeHidden: true }).all().length);
+    for (let e: Element | null = document.querySelector('[role="listbox"]'); e; e = e.parentElement) { const cs = getComputedStyle(e); console.log('DIAG4', e.tagName, e.id, e.className.toString().slice(0, 60), cs.display, cs.visibility, cs.contentVisibility, cs.opacity, e.getAttribute('aria-hidden'), e.hasAttribute('inert'), e.getAttribute('hidden'), e.getAttribute('role'), e.matches(':popover-open'), JSON.stringify(e.getBoundingClientRect())); }
+    console.log('DIAG3', screen.getByRole('option').all().length, screen.getByRole('listbox').all().length, screen.getByRole('listbox', { includeHidden: true }).all().length);
     await screen.getByRole('option', { name: /^Tokyo/ }).click();
     await screen.getByRole('button', { name: 'Save profile' }).click();
     await expect.poll(() => onSave.mock.calls.length).toBe(1);
