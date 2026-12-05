@@ -71,8 +71,10 @@ const ownMaxWidth = new WeakMap<HTMLElement, string>();
 /** With `name`, the anchor's anchor-name (see anchorName): left and top are written against anchor() rather than in
     px, so the layer moves with the anchor in CSS as the page scrolls, in the same frame, instead of a frame behind
     once the scroll handler places it again. The decisions (side, slide, caps, origin) are place()'s either way; each
-    anchor() carries the px it is now as its fallback, for an anchor CSS can't reach. */
-export function placeLayer(layer: HTMLElement, anchor: Element, placement: string | undefined, offset: number, fallback?: Placement, rtl?: boolean, name?: string): void {
+    anchor() carries the px it is now as its fallback, for an anchor CSS can't reach. With `page`, for an anchor that
+    moves only as the page scrolls, the layer is placed in the page instead (position: absolute, which in the top layer
+    is against the page): the page's scroll moves it with the anchor in the same frame in every browser, a phone's too. */
+export function placeLayer(layer: HTMLElement, anchor: Element, placement: string | undefined, offset: number, fallback?: Placement, rtl?: boolean, name?: string, page?: boolean): void {
   const scroll = layer.scrollTop;
   if (!ownMaxWidth.has(layer)) ownMaxWidth.set(layer, layer.style.maxWidth);
   const own = ownMaxWidth.get(layer)!;
@@ -80,13 +82,15 @@ export function placeLayer(layer: HTMLElement, anchor: Element, placement: strin
   const a = restingRect(anchor);
   const r = place(a, { width: layer.offsetWidth, height: layer.offsetHeight }, placement, offset, fallback, undefined, rtl);
   // The default anchor (position-anchor): the one a scroll moves the layer with; anchor() of any other is fixed where it was.
-  if (name) layer.style.setProperty('position-anchor', name);
+  if (page) { layer.style.position = 'absolute'; layer.style.removeProperty('position-anchor'); name = undefined; }
+  else { if (page === false) layer.style.removeProperty('position'); if (name) layer.style.setProperty('position-anchor', name); }
+  const sx = page ? window.scrollX : 0, sy = page ? window.scrollY : 0;
   // Against the anchor's centre, not its edges: anchor() reads the box as it's drawn, so a Button's press (a scale about
   // its centre) moved the edges, and with them the layer, while it shrank and grew back. The centre stays put.
   const cx = a.left + a.width / 2, cy = a.top + a.height / 2;
   const at = (x: number, y: number) => {
-    layer.style.left = name ? `calc(anchor(${name} center, ${cx}px) + ${x - cx}px)` : x + 'px';
-    layer.style.top = name ? `calc(anchor(${name} center, ${cy}px) + ${y - cy}px)` : y + 'px';
+    layer.style.left = name ? `calc(anchor(${name} center, ${cx}px) + ${x - cx}px)` : x + sx + 'px';
+    layer.style.top = name ? `calc(anchor(${name} center, ${cy}px) + ${y - cy}px)` : y + sy + 'px';
   };
   at(r.x, r.y); layer.dataset.side = r.side;
   if (r.maxHeight !== undefined) { layer.style.maxHeight = r.maxHeight + 'px'; layer.style.overflowY = 'auto'; }
