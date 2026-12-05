@@ -115,15 +115,10 @@ describe('Patterns/Profile', () => {
     const onSave = vi.fn((_p: ProfileInfo, _f: File | null, _c?: unknown) => Promise.resolve());
     const screen = await render(<Profile profile={me} onSave={onSave} />);
     const zone = screen.getByRole('combobox', { name: /^Time zone/ });
-    console.log('DIAG5', innerHeight, innerWidth, scrollY, document.documentElement.scrollHeight, getComputedStyle(document.documentElement).overflow, JSON.stringify(zone.element().getBoundingClientRect()));
+    // Into view first: the field sits below a 700px viewport, and Playwright's WebKit types into it without scrolling,
+    // so the list, anchored to a field out of view, stays hidden as it should.
     zone.element().scrollIntoView({ block: 'center' });
-    console.log('DIAG6', scrollY, JSON.stringify(zone.element().getBoundingClientRect()));
     await zone.fill('Tokyo');
-    console.log('DIAG7', scrollY, JSON.stringify(zone.element().getBoundingClientRect()));
-    // DIAGNOSTIC (removed before merge): the option's markup, and what getByRole sees, in WebKit.
-    await new Promise((r) => setTimeout(r, 1000));
-    for (let e: Element | null = document.querySelector('[role="listbox"]'); e; e = e.parentElement) { const cs = getComputedStyle(e); console.log('DIAG4', e.tagName, e.id, e.className.toString().slice(0, 60), cs.display, cs.visibility, cs.contentVisibility, cs.opacity, e.getAttribute('aria-hidden'), e.hasAttribute('inert'), e.getAttribute('hidden'), e.getAttribute('role'), e.matches(':popover-open'), JSON.stringify(e.getBoundingClientRect())); }
-    console.log('DIAG3', screen.getByRole('option').all().length, screen.getByRole('listbox').all().length, screen.getByRole('listbox', { includeHidden: true }).all().length);
     await screen.getByRole('option', { name: /^Tokyo/ }).click();
     await screen.getByRole('button', { name: 'Save profile' }).click();
     await expect.poll(() => onSave.mock.calls.length).toBe(1);
