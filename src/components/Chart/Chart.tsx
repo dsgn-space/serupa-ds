@@ -86,16 +86,21 @@ function ChartPlaceholder({ height, label }: { height: number; label: string }) 
 
 /** Round ticks from lo to hi, about count of them, in steps of 1, 2, 2.5 or 5 times a power of ten. */
 export function niceTicks(lo: number, hi: number, count: number): number[] {
+  // No number (NaN, Infinity) is no range: the empty chart's 0 to 1, rather than a loop that never ends.
+  if (!Number.isFinite(lo) || !Number.isFinite(hi)) { lo = 0; hi = 1; }
+  if (!Number.isFinite(count)) count = 5;
   if (!(hi > lo)) { if (lo > 0) lo = 0; else if (lo < 0) hi = 0; else hi = 1; }
-  const raw = (hi - lo) / Math.max(1, count);
+  const n = Math.max(1, count);
+  const raw = hi / n - lo / n;   // not (hi - lo) / n: -1e308 to 1e308 overflows to Infinity
   const mag = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw * (1 - 1e-9)) ?? 10 * mag;
   const [, exp] = String(step).split('e');
   const frac = (String(step).split('e')[0]!.split('.')[1] || '').length;
   const places = Math.min(20, Math.max(0, frac - Number(exp || 0)));
-  const clean = (v: number) => Number(v.toFixed(places));
+  // Past toFixed's 20 places (1e-25), to 12 significant digits instead, which still clears float noise.
+  const clean = (v: number) => (frac - Number(exp || 0) > 20 ? Number(v.toPrecision(12)) : Number(v.toFixed(places)));
   const out: number[] = [];
-  for (let k = Math.floor(lo / step + 1e-9); ; k++) {
+  for (let k = Math.floor(lo / step + 1e-9); out.length < 1000; k++) {
     const v = clean(k * step);
     if (out.length && v === out[out.length - 1]) break;
     out.push(v);

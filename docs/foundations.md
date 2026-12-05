@@ -114,7 +114,7 @@ Alias tokens give a color a **job** instead of a hue. Each one points to a palet
 
 **Use aliases in your UI, the palette for the aliases.** Build screens with `bg-brand`, `fg`, `border`… and only reach for a palette color like `blue-600` directly when no alias fits; a palette color looks the same in every theme.
 
-Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `border-` for an edge. Then comes the variant (`raised`, `brand`, `danger`), then the state (`hover`, `pressed`, `disabled`): `bg-overlay-hover`, `fg-danger`, `border-danger-pressed`. Use a token only for its job: an edge reads a `border-` token, never a text or fill one. The names before 21.0.0 (`surface-raised`, `text-muted`, `field-border`) still work, deprecated until 22.0.0, and `npx serupa-migrate` renames them.
+Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `border-` for an edge. Then comes the variant (`raised`, `brand`, `danger`), then the state (`hover`, `pressed`, `disabled`): `bg-overlay-hover`, `fg-danger`, `border-danger-pressed`. Use a token only for its job: an edge reads a `border-` token, never a text or fill one. The `surface-` and `field-` names before 21.0.0 are gone; the others (`text-muted`, `control`) still work, deprecated until 22.0.0. `npx serupa-migrate` renames them all.
 
 `‹brand›` below is the theme's brand. The lighter ramps sit one step darker in light themes: `bg-brand` is `‹brand›-700` and `bg-brand-hover` `‹brand›-800`; see [The brand shade](#the-brand-shade).
 
@@ -420,7 +420,7 @@ Rules of thumb:
 - Use gradients sparingly, for heroes and illustrations, not for UI controls.
 - Images: `bg-cover bg-center bg-no-repeat` fills a box without distortion.
 
-**The fill behind a ring.** Avatar's status dot, the avatars in an AvatarGroup, Badge's indicator dot and Chart's bars, slices and markers are set apart by a ring or gap in the color behind them, so the ring disappears into the surface they're on. `--surface-behind` says what that color is. The page sets it to `bg-sunken`, and every surface (Card, Menu, Popover, Dialog, Drawer, Table, List, Navbar, Sidebar and the other bars and panels) sets it to its own fill. On a box of your own with a background, set it there as well: `.my-panel { background: var(--bg-brand-subtle); --surface-behind: var(--bg-brand-subtle); }`.
+**The fill behind a ring.** Avatar's status dot, the avatars in an AvatarGroup, Badge's indicator dot and Chart's bars, slices and markers are set apart by a ring or gap in the color behind them, so the ring disappears into the surface they're on. `--surface-behind` says what that color is. The page sets it to `bg`, and every surface (Card, Menu, Popover, Dialog, Drawer, Table, List, Navbar, Sidebar and the other bars and panels) sets it to its own fill. On a box of your own with a background, set it there as well: `.my-panel { background: var(--bg-brand-subtle); --surface-behind: var(--bg-brand-subtle); }`.
 
 ## Spacing
 
@@ -547,18 +547,21 @@ How things sit above one another: the page, raised cards, floating menus and dia
 
 **The levels**
 
+The levels are numbered from the page (0) and named for their surface token: sunken sits below the page at -1. Each is one shade lighter in dark; in light every surface above the page is white and the shadow shows the height.
+
 | Level | What sits there | Surface | Edge | Shadow |
 | --- | --- | --- | --- | --- |
-| 0 · Page | The page itself | `bg` | `border` between regions | none |
-| 0 · Recessed | Side panels, table headers, filled Cards, wells | `bg-sunken`, a step below `bg` in every theme | none | none, or an inner shadow (`shadow-inner`) for an input well |
-| 1 · Resting | Outline Cards, Navbar, Sidebar, tables, Buttons, inputs | `bg-raised` (fields and controls: `bg-control`, translucent) | `border` (fields: `border-control`) | `shadow-xs` |
-| 2 · Raised | Elevated Cards, a card while it's dragged or hovered | `bg-raised` | `border` | `shadow-md` |
-| 3 · Floating | Menu, Popover, Combobox, DatePicker and TimePicker lists, Toast | `bg-overlay` | `border-raised` | `shadow-lg` |
-| 4 · Modal | Dialog and Drawer, over the `backdrop` | `bg-overlay` | `border-raised` | `shadow-xl` |
+| -1 · Sunken | Wells, side panels, table headers, filled Cards, SegmentedControl's track | `bg-sunken`: zinc-50 / black, a step below the page | none | none, or `shadow-inner` for an input well |
+| 0 · Page | The page itself | `bg`: white / zinc-950 | `border` between regions | none |
+| 1 · Raised | Outline Cards, Navbar, Sidebar, tables, Buttons, inputs | `bg-raised`: white / zinc-900 (fields and controls: `bg-control`, translucent) | `border` (fields: `border-control`) | `shadow-xs` |
+| 2 · Overlay, lifted | Elevated Cards | `bg-overlay`: white / zinc-800 | `border` | `shadow-md` |
+| 3 · Overlay, floating | Menu, Popover, Combobox, DatePicker and TimePicker lists, Toast | `bg-overlay` | `border-raised` | `shadow-lg` |
+| 4 · Overlay, modal | Dialog and Drawer, over the `backdrop` | `bg-overlay` | `border-raised` | `shadow-xl` |
 | Inverse | Tooltip | `bg-inverse` | none | `shadow-md` |
 
-- Higher means bigger shadow and, in dark themes, a lighter surface; recessed is darker than the page in both modes. Don't skip the surface and edge and rely on the shadow alone.
-- Keep to one raised level per region. A card inside a card stays at level 1; give the inner one `filled` or no border instead of a second shadow.
+- An elevated Card takes the overlay surface: on a near-black page a shadow barely shows, so only a lighter fill can show it's above its neighbors. The overlay steps differ by shadow alone. A card while it's dragged keeps its surface and takes the lifted shadow and a brand edge.
+- Higher means bigger shadow and, in dark themes, a lighter surface; sunken is darker than the page in both modes. Don't skip the surface and edge and rely on the shadow alone.
+- Keep to one lifted card per region. A card inside a card stays at level 1; give the inner one `filled` or no border instead of a second shadow.
 - Elevation means "this is above the page", not "this is important". Use color and type for emphasis.
 
 **Roles.** The components take their shadow from a role named for the level, not from a step of the shadow scale: `elevation-rest` (level 1, `shadow-xs`), `elevation-raised` (level 2 and the tooltip, `shadow-md`), `elevation-overlay` (level 3, `shadow-lg`) and `elevation-modal` (level 4, `shadow-xl`). The light is above the page, so a shadow falls toward what the surface sits over: `elevation-modal-up` for a panel against the bottom edge (a bottom sheet), and `elevation-modal-left` and `elevation-modal-right` for one against the right or left edge, cast toward the page. Drawer picks the one for its side. `elevation-part` (`shadow-sm`) lifts a part over the control it sits on: a slider thumb, a segmented control's indicator, carousel arrows, a table head once rows scroll under it. Give your own surfaces the same roles. They follow `data-shadow="brand"` like the shadows they name, in a section as well as on the page.
@@ -1059,7 +1062,7 @@ Every interactive component moves through the same eight states, in this order o
 | Pressed | It's held down (`:active`, or Space and Enter on a Button) | One step past hover, as a color, never a shrink: `pressed` for rows, tabs, days and page buttons; `bg-brand-pressed`, `bg-brand-subtle-pressed`, `bg-neutral-hover` and `bg-danger-pressed` for buttons; `border-control-pressed` and `border-control-pressed` for checkboxes, radios and switches; a wash of the text color over a linked card. A shrink is hard to see under a finger and reads as a glitch on a small control, so only Slider's thumb changes size, growing while it's dragged | `bg-raised-pressed`, `bg-brand-pressed`, `bg-danger-pressed`, the `…-bg-pressed` component tokens |
 | Focus | Keyboard focus (`:focus-visible`) | A 2px `focus-ring` outline, 2px out (inset where the box clips it) | `focus-ring`, `focus-ring-width`, `focus-ring-offset` |
 | Selected | It's the current choice (`aria-selected`, `aria-current`, `aria-checked`, `aria-pressed`) | `bg-brand` fill or indicator, or `bg-overlay-hover` for the current page in a list | `bg-brand`, `fg-on-brand`, `bg-overlay-hover` |
-| Dragged | It's being moved, by pointer or by keyboard (SortableList, Kanban) | Lifted to level 2: a `fg-brand` border and the `elevation-raised` shadow, a `grabbing` cursor; a `Highlight` outline in forced colors | `fg-brand`, `elevation-raised` |
+| Dragged | It's being moved, by pointer or by keyboard (SortableList, Kanban) | Lifted: a `fg-brand` border and the `elevation-raised` shadow, a `grabbing` cursor; a `Highlight` outline in forced colors | `fg-brand`, `elevation-raised` |
 | Disabled | It can't be used (`disabled`, `aria-disabled`) | Neutral colors at full opacity: `fg-muted` for labels and marks (at least 3:1 on every surface), `bg-disabled` for a fill, `border-control` for an edge; a `not-allowed` cursor and no hover or pressed | `fg-muted`, `bg-disabled`, `border-control` |
 | Invalid | Its value is wrong (`aria-invalid`) | A `border-danger` border or edge, with a danger focus ring; the fill stays, so on and off still read correctly | `border-danger`, `fg-danger` |
 

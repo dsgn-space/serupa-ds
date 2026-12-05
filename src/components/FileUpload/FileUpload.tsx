@@ -96,7 +96,10 @@ const WILD_EXT: Record<string, readonly string[]> = {
 function accepts(file: File, accept?: string) {
   if (!accept) return true;
   const name = file.name.toLowerCase(), type = (file.type || '').toLowerCase(), real = SAME_TYPE[type] || type;
-  return accept.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean).some((a) =>
+  const list = accept.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+  // No type at all (" , "), or every type (*/*), takes every file, as the browser's own picker does.
+  if (!list.length || list.includes('*/*') || list.includes('*')) return true;
+  return list.some((a) =>
     a.startsWith('.') ? (SAME_EXT.find((g) => g.includes(a)) || [a]).some((e) => name.endsWith(e))
       : a.endsWith('/*') ? (type ? type.startsWith(a.slice(0, -1)) : (WILD_EXT[a.slice(0, -1)] ?? []).some((e) => name.endsWith(e)))
         : real === (SAME_TYPE[a] || a));

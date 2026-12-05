@@ -36,6 +36,9 @@ describe('FormattedNumber', () => {
       .toEqual(['1.2M', '46%', nf('en-US', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 0 }, 150000), '¥20', '50 km/h', '1,234.5']);
   });
 
+  test('bytes with a minimum of fraction digits keep their unit (bug hunt C25)', () => {
+    expect(formatNumber(1500, 'en-US', { format: 'bytes', minimumFractionDigits: 2 })).toBe('1.50 kB');
+  });
   test('bytes step by 1000 like formatFileSize: one decimal under 10, none above or for bytes; negatives keep their sign', () => {
     const b = (v: number) => formatNumber(v, 'en-US', { format: 'bytes' });
     expect([b(0), b(12), b(999), b(1500), b(820000), b(1500000), b(5e9), b(3e18), b(-2000)])

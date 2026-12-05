@@ -89,21 +89,26 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
   const title = (r: ApprovalRequest) => `${r.who}: ${r.what}`;
   const heading = (id: string | null): HTMLElement | null => (id ? document.getElementById(`approval-${id}`) : listHeading.current);
 
-  const decide = (r: ApprovalRequest, d: Decision) => {
+  // Each request is decided once: a second press before the list has drawn again doesn't decide it twice.
+  const taken = React.useRef(new Set<string>());
+  const decide = (r: ApprovalRequest, d: Decision): string | null | undefined => {
+    if (taken.current.has(r.id)) return undefined;
+    taken.current.add(r.id);
     const next = nextAfter(waiting.map((w) => w.id), r.id);
     setDecided((now) => [{ d, r }, ...now]);
     toast.undo({
       title: `${d.approved ? 'Approved' : 'Declined'} ${r.who}’s ${KIND[r.kind].toLowerCase()}`,
       commit: () => onDecide?.(d),
-      onUndo: () => { setDecided((now) => now.filter((x) => x.d.id !== d.id)); setShow('waiting'); setFocusTo({ id: r.id }); announce(`${title(r)} is back in Waiting`); },
+      onUndo: () => { taken.current.delete(r.id); setDecided((now) => now.filter((x) => x.d.id !== d.id)); setShow('waiting'); setFocusTo({ id: r.id }); announce(`${title(r)} is back in Waiting`); },
     });
     return next;
   };
-  const approve = (r: ApprovalRequest) => setFocusTo({ id: decide(r, { id: r.id, approved: true }) });
+  const approve = (r: ApprovalRequest) => { const next = decide(r, { id: r.id, approved: true }); if (next !== undefined) setFocusTo({ id: next }); };
   const decline = () => {
     if (!declining) return;
     if (!reason.trim()) { setReasonError(`Say why, so ${declining.who} knows what to change.`); return; }
     const next = decide(declining, { id: declining.id, approved: false, reason: reason.trim() });
+    if (next === undefined) return;
     after.current = heading(next);
     setDeclining(null);
   };

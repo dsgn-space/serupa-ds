@@ -33,7 +33,7 @@ const SAMPLES: [string, () => React.ReactElement][] = [
   ['Button', () => <Button>Save</Button>],
   ['IconButton', () => <IconButton icon="close" label="Close" />],
   ['ToggleButton', () => <ToggleButton>Bold</ToggleButton>],
-  ['CopyButton', () => <CopyButton value="npm i serupa-ds">Copy</CopyButton>],
+  ['CopyButton', () => <CopyButton value="npm i @diki-stwn/serupa-ds">Copy</CopyButton>],
   ['Input', () => <Input aria-label="Name" placeholder="Name" />],
   ['Select', () => <Select aria-label="Status" options={[{ value: 'open', label: 'Open' }]} />],
   ['Combobox', () => <Combobox aria-label="Owner" placeholder="Owner" options={[{ value: 'ada', label: 'Ada' }]} />],

@@ -76,8 +76,10 @@ const Context = /* @__PURE__ */ React.createContext<Settings>(NONE);
    doesn't re-render every component under it. */
 /** Locale, built-in words and extra icons for every component inside it. A component's own prop still wins. */
 export function SerupaProvider(props: SerupaProviderProps): React.ReactElement {
-  const outer = React.useContext(Context);
-  const { locale, platform } = props;
+  const outer = React.useContext(Context), outerSize = React.useContext(ControlSize);
+  const { platform } = props;
+  // A locale Intl can't use ("not a locale") leaves the outer one, as no locale does, with the warning.
+  const locale = usable(props.locale) ? props.locale : undefined;
   const labels = useSameAsBefore(props.labels, 0), icons = useSameAsBefore(props.icons, 1);   // icons={[{ Star }]}: one level deeper
   const languages = useSameAsBefore(props.languages, 0);   // languages={[en, id]}: the same pack modules each render
   const value = React.useMemo<Settings>(() => {
@@ -101,8 +103,8 @@ export function SerupaProvider(props: SerupaProviderProps): React.ReactElement {
     return { locale: locale || outer.locale, labels: merged, icons: map, platform: platform === 'apple' || platform === 'other' ? platform : outer.platform, languages: packs };
   }, [outer, locale, labels, icons, platform, languages]);
   const size = props.size === 'sm' || props.size === 'md' || props.size === 'lg' ? props.size : undefined;
-  const inner = <Context.Provider value={value}>{props.children}</Context.Provider>;
-  return size ? <ControlSize.Provider value={size}>{inner}</ControlSize.Provider> : inner;
+  // Always the same two providers, so setting or clearing size keeps everything under it mounted.
+  return <ControlSize.Provider value={size ?? outerSize}><Context.Provider value={value}>{props.children}</Context.Provider></ControlSize.Provider>;
 }
 SerupaProvider.displayName = 'SerupaProvider';
 

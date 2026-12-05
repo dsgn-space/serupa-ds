@@ -2,9 +2,9 @@
 // of design-tokens/, as Swift, Kotlin and Android resources. npm run build writes them into dist/native/:
 //   ios/SerupaTokens.swift                  SwiftUI: SerupaTokens (sizes in points, durations in seconds),
 //                                           SerupaPalette (every palette color) and SerupaColors (the alias colors,
-//                                           one value per theme: SerupaColors.blueLight.primary)
+//                                           one value per theme: SerupaColors.blueLight.bgBrand)
 //   android/SerupaTokens.kt                 Jetpack Compose: the same three, in dp, sp and milliseconds
-//                                           (SerupaColors.BlueLight.primary)
+//                                           (SerupaColors.BlueLight.bgBrand)
 //   android/res/values/serupa_tokens.xml    the palette, the sizes (dp, font sizes sp), durations (integers, ms) and
 //                                           opacities (float dimens)
 //   android/res-<brand>/values/serupa_colors.xml, values-night/   the alias colors of a brand, light and dark: add
@@ -88,11 +88,12 @@ export function nativeTokens(dir) {
     }
   }
   const aliases = {};
-  // A theme sets the alias colors only.
+  // A theme sets the alias colors only. A deprecated name (21.0.0's surface for bg-raised) stays out: an app starts on
+  // the new names.
   for (const [th, { color }] of Object.entries(themes)) {
     const tree = { color };
     const own = new Map([...walk(tree)].map(([p, t]) => [p.join('.'), t]));
-    aliases[th] = [...walk(tree)].map(([p, tok]) => ({ name: cssName(tok, p), kind: 'color', value: value(tok, own), description: doc(tok.$description) })).filter((x) => x.value);
+    aliases[th] = [...walk(tree)].filter(([, tok]) => !('$deprecated' in tok)).map(([p, tok]) => ({ name: cssName(tok, p), kind: 'color', value: value(tok, own), description: doc(tok.$description) })).filter((x) => x.value);
   }
   return { palette, scalar, aliases, easings, shadows, types };
 }
@@ -118,14 +119,14 @@ export function nativeFiles(dir, version) {
   for (const x of scalar) swift += line('    ', x, `public static let ${camel(x.name)}: ${swiftValue(x)}`);
   swift += '}\n\n/// Every color of the palette, the same in every theme.\npublic enum SerupaPalette {\n';
   for (const x of palette) swift += line('    ', x, `public static let ${camel(x.name)} = ${swiftColor(x.value)}`);
-  swift += `}\n\n/// The alias colors, one set per theme: SerupaColors.${camel(themes[0])}.primary.\npublic struct SerupaColors {\n`;
+  swift += `}\n\n/// The alias colors, one set per theme: SerupaColors.${camel(themes[0])}.bgBrand.\npublic struct SerupaColors {\n`;
   for (const x of aliases[themes[0]]) swift += line('    ', x, `public let ${camel(x.name)}: Color`);
   for (const th of themes) {
     swift += `\n    public static let ${camel(th)} = SerupaColors(\n`;
     swift += aliases[th].map((x) => `        ${camel(x.name)}: ${swiftColor(x.value)}`).join(',\n') + '\n    )\n';
   }
   swift += '}\n';
-  swift += `\n/// The alias colors from SerupaColors.xcassets (in the release's native archive), a brand's light and dark in one\n/// color, so the system picks by the appearance: SerupaAssetColors(brand: "${themes[0].split('-')[0]}").primary.\npublic struct SerupaAssetColors {\n    public let brand: String\n    public let bundle: Bundle?\n    public init(brand: String, bundle: Bundle? = nil) { self.brand = brand; self.bundle = bundle }\n`;
+  swift += `\n/// The alias colors from SerupaColors.xcassets (in the release's native archive), a brand's light and dark in one\n/// color, so the system picks by the appearance: SerupaAssetColors(brand: "${themes[0].split('-')[0]}").bgBrand.\npublic struct SerupaAssetColors {\n    public let brand: String\n    public let bundle: Bundle?\n    public init(brand: String, bundle: Bundle? = nil) { self.brand = brand; self.bundle = bundle }\n`;
   for (const x of aliases[themes[0]]) swift += line('    ', x, `public var ${camel(x.name)}: Color { Color("\\(brand)/${x.name}", bundle: bundle) }`);
   swift += '}\n';
   swift += '\n/// An easing curve, CSS\'s cubic-bezier(): .animation(SerupaEasing.easeEnter.animation(duration: SerupaTokens.duration150)).\npublic struct SerupaEasing {\n    public let x1: Double, y1: Double, x2: Double, y2: Double\n    public func animation(duration: TimeInterval) -> Animation { .timingCurve(x1, y1, x2, y2, duration: duration) }\n\n';
@@ -144,7 +145,7 @@ export function nativeFiles(dir, version) {
   for (const x of scalar) kt += line('    ', x, `${x.kind === 'time' || x.kind === 'ratio' ? 'const val' : 'val'} ${camel(x.name)} = ${ktValue(x)}`);
   kt += '}\n\n/** Every color of the palette, the same in every theme. */\nobject SerupaPalette {\n';
   for (const x of palette) kt += line('    ', x, `val ${camel(x.name)} = Color(0x${hex8(x.value)})`);
-  kt += `}\n\n/** The alias colors, one set per theme: SerupaColors.${pascal(themes[0])}.primary. */\ndata class SerupaColors(\n`;
+  kt += `}\n\n/** The alias colors, one set per theme: SerupaColors.${pascal(themes[0])}.bgBrand. */\ndata class SerupaColors(\n`;
   kt += aliases[themes[0]].map((x) => line('    ', x, `val ${camel(x.name)}: Color,`)).join('') + ') {\n    companion object {\n';
   for (const th of themes) {
     kt += `        val ${pascal(th)} = SerupaColors(\n`;
@@ -181,7 +182,7 @@ export function nativeFiles(dir, version) {
 
 /** An Xcode asset catalog of the alias colors, by its path: SerupaColors.xcassets/<brand>/<name>.colorset/Contents.json,
  * each with the brand's light value and its dark one for the dark appearance. The brand folders are namespaces, so a
- * color is Color("blue/primary") (SerupaAssetColors in SerupaTokens.swift). Not in the package: the release attaches it. */
+ * color is Color("blue/bg-brand") (SerupaAssetColors in SerupaTokens.swift). Not in the package: the release attaches it. */
 export function assetCatalog(dir) {
   const { aliases } = nativeTokens(dir);
   const info = { author: 'xcode', version: 1 };

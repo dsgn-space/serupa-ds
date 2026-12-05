@@ -484,3 +484,17 @@ describe('CheckboxGroup with many boxes', () => {
     expect(getComputedStyle(desc).userSelect).toBe('text');
   });
 });
+
+describe('CheckboxGroup, controlled, in a form that resets (bug hunt C20)', () => {
+  test('the boxes keep showing the value the group is given', async () => {
+    const { rerender } = await render(<form id="cr"><CheckboxGroup aria-label="Tags" name="tags" value={['a']} onValueChange={() => {}}>
+      <Checkbox id="cr-a" value="a">A</Checkbox><Checkbox id="cr-b" value="b">B</Checkbox>
+    </CheckboxGroup></form>);
+    await rerender(<form id="cr"><CheckboxGroup aria-label="Tags" name="tags" value={['b']} onValueChange={() => {}}>
+      <Checkbox id="cr-a" value="a">A</Checkbox><Checkbox id="cr-b" value="b">B</Checkbox>
+    </CheckboxGroup></form>);
+    (document.getElementById('cr') as HTMLFormElement).reset();
+    await new Promise((r) => setTimeout(r, 50));
+    expect([input('cr-a').checked, input('cr-b').checked]).toEqual([false, true]);
+  });
+});

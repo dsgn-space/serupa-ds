@@ -150,14 +150,22 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
   const [status, setStatus] = React.useState<SaveState>('idle');
   const [savedAt, setSavedAt] = React.useState<number | undefined>(undefined);
   const err = (f: string) => errors.find((e) => e.field === f)?.message;
+  // Each request goes once: a second press before the first answers (before the busy state has drawn) does nothing.
+  const inFlight = React.useRef(new Set<string>());
+  const once = <T,>(key: string, work: () => Promise<T>): Promise<T | undefined> => {
+    if (inFlight.current.has(key)) return Promise.resolve(undefined);
+    inFlight.current.add(key);
+    return work().finally(() => { inFlight.current.delete(key); });
+  };
   const save = () => {
+    if (inFlight.current.has('password')) return;
     const found = passwordProblems(current, next);
     setErrors(found);
     if (found.length) { setStatus('idle'); return; }
     setStatus('saving');
-    void Promise.resolve().then(() => onChangePassword?.(current, next)).then(() => {
+    void once('password', () => Promise.resolve().then(() => onChangePassword?.(current, next)).then(() => {
       setCurrent(''); setNext(''); setSavedAt(Date.now()); setStatus('saved');
-    }, () => setStatus('error'));
+    }, () => setStatus('error')));
   };
 
   // Two-step verification: setting up is a code step, then the recovery codes.
@@ -177,15 +185,16 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
   const verify = (e: React.FormEvent) => {
     e.preventDefault();
     if (!/^\d{6}$/.test(code)) { setCodeError('Enter the 6-digit code from your authenticator app.'); return; }
+    if (inFlight.current.has('code')) return;
     setChecking(true);
-    void Promise.resolve().then(() => onEnableTwoStep?.(code)).then(() => { setOn(true); setSetup('codes'); },
+    void once('code', () => Promise.resolve().then(() => onEnableTwoStep?.(code)).then(() => { setOn(true); setSetup('codes'); },
       () => {
         // The old code is no use any more: the boxes clear, ready for the next one.
         setCode('');
         setCodeError('That code didn’t work. Check that your phone’s clock is right, then enter the newest code.');
         requestAnimationFrame(() => document.getElementById('two-step-code')?.focus());
       })
-      .finally(() => setChecking(false));
+      .finally(() => setChecking(false)));
   };
   const turnOff = () => { setOn(false); setAsking(false); onDisableTwoStep?.(); toast({ title: 'Two-step verification is off' }); };
 
@@ -219,10 +228,10 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
   const deleteAccount = () => {
     setDeleteFailed(false);
     const on = deleteAfter == null ? undefined : isoIn(deleteAfter);
-    return Promise.resolve().then(() => onDeleteAccount?.(on)).then(() => {
+    return once('delete', () => Promise.resolve().then(() => onDeleteAccount?.(on)).then(() => {
       setDeleting(false);
       if (on) { setScheduled(on); requestAnimationFrame(() => keepButton.current?.focus()); } else setDeleted(true);
-    }, () => setDeleteFailed(true));
+    }, () => setDeleteFailed(true)));
   };
   // A delete scheduled for later: a banner with Keep my account until then.
   const locale = useLocale();
@@ -232,13 +241,14 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
   const keepButton = React.useRef<HTMLButtonElement>(null);
   const titleRef = React.useRef<HTMLHeadingElement>(null);
   const keepAccount = () => {
+    if (inFlight.current.has('keep')) return;
     setKeeping(true);
     setKeepFailed(false);
-    void Promise.resolve().then(() => onKeepAccount?.()).then(() => {
+    void once('keep', () => Promise.resolve().then(() => onKeepAccount?.()).then(() => {
       setScheduled(null);
       toast({ title: 'Your account won’t be deleted', tone: 'success' });
       requestAnimationFrame(() => titleRef.current?.focus());
-    }, () => setKeepFailed(true)).finally(() => setKeeping(false));
+    }, () => setKeepFailed(true)).finally(() => setKeeping(false)));
   };
   const when = scheduled ? <time dateTime={scheduled}>{day(scheduled, locale)}</time> : null;
   const planGoes = plan ? ` Your ${plan} plan stops renewing, so you won’t be charged again.` : '';

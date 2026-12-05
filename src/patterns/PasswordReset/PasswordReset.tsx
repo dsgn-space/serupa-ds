@@ -93,10 +93,14 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
   React.useEffect(() => { if (moved.current) heading.current?.focus(); }, [step]);
   const go = (s: PasswordResetStep) => { moved.current = true; setFailed(false); setResent({ n: 0, ok: true }); setStep(s); };
   const rules = resetPasswordRules(password, email);
+  // One request at a time: a second press before the first answers (before busy has drawn) sends nothing.
+  const inFlight = React.useRef(false);
   const run = (work: () => unknown, then: () => void) => {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setBusy(true);
     setFailed(false);
-    void Promise.resolve().then(work).then(then, () => setFailed(true)).finally(() => setBusy(false));
+    void Promise.resolve().then(work).then(then, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   const request = (e: React.FormEvent) => {

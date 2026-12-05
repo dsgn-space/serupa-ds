@@ -15,17 +15,22 @@ export interface TabNavProps extends React.HTMLAttributes<HTMLElement> {
   size?: 'sm' | 'md' | 'lg' | undefined;
 }
 
-// The current link's href, found in the children while rendering, so the row scrolls it into view when it changes.
-// Links inside a component of your own aren't seen: the row still shows the current one as it mounts.
+// Which link is current, found in the children while rendering, so the row scrolls it into view when it changes:
+// its place among the links and where it goes (href, or a router link's to). Links inside a component of your own
+// aren't seen: the row still shows the current one as it mounts.
 function currentHref(children: React.ReactNode): string | null {
-  let found: string | null = null;
-  React.Children.forEach(children, (c) => {
-    if (found != null || !React.isValidElement(c)) return;
-    const p = c.props as { current?: boolean; href?: string; children?: React.ReactNode };
-    if (c.type === TabNavLink) { if (p.current) found = String(p.href); return; }
-    found = currentHref(p.children);
-  });
-  return found;
+  let n = 0;
+  const find = (kids: React.ReactNode): string | null => {
+    let found: string | null = null;
+    React.Children.forEach(kids, (c) => {
+      if (found != null || !React.isValidElement(c)) return;
+      const p = c.props as { current?: boolean; href?: unknown; to?: unknown; children?: React.ReactNode };
+      if (c.type === TabNavLink) { if (p.current) found = n + ':' + (typeof (p.href ?? p.to) === 'string' ? (p.href ?? p.to) as string : ''); n++; return; }
+      found = find(p.children);
+    });
+    return found;
+  };
+  return find(children);
 }
 
 function TabNavRender({ ref, ...props }: TabNavProps & React.RefAttributes<HTMLElement>) {
