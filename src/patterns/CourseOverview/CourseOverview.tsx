@@ -101,7 +101,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#courses">Your courses</Link>
       </header>

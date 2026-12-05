@@ -123,7 +123,7 @@ export function SettingsForm({ loading = false, loadFailed = false, onRetry, onl
 // they failed to load: the page says so in the sections' place, with Try again.
 function Loading({ failed, onRetry, online }: { failed: boolean; onRetry: SettingsFormProps['onRetry']; online: boolean | undefined }) {
   return (
-    <AppShell header={<header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+    <AppShell header={<header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-raised px-4 py-3">
       <p className="m-0 text-base font-semibold">Acme</p>
       <Link underline="hover" href="#dashboard">Back to the dashboard</Link>
     </header>}>
@@ -157,7 +157,7 @@ function Loaded({ initial = demo, onSave, onLeave, online }: Omit<SettingsFormPr
   };
 
   return (
-    <AppShell header={<header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+    <AppShell header={<header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-raised px-4 py-3">
       <p className="m-0 text-base font-semibold">Acme</p>
       <Link underline="hover" href="#dashboard" onClick={(e) => void leave(e)}>Back to the dashboard</Link>
     </header>}>

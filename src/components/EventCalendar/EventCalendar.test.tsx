@@ -410,13 +410,30 @@ describe('EventCalendar', () => {
 
   test('its text reads 4.5:1 on its background, and an event\'s on each tone, in every theme', async () => {
     await render(<EventCalendar id="c" events={EVENTS} defaultMonth={MARCH} />);
-    const bg = () => css(el('c')).backgroundColor;
+    const day = () => css(document.querySelector('[role="gridcell"]')).backgroundColor;
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      expect(contrast(css(el('c')).color, bg()), th).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(css(document.querySelector('th')).color, bg()), th + ' weekday').toBeGreaterThanOrEqual(4.5);
+      expect(contrast(css(el('c')).color, day()), th).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(css(el('c')).color, color('var(--bg)')), th + ' toolbar').toBeGreaterThanOrEqual(4.5);
+      expect(contrast(css(document.querySelector('th')).color, color('var(--bg)')), th + ' weekday').toBeGreaterThanOrEqual(4.5);
       for (const b of document.querySelectorAll<HTMLElement>('button[data-event-id]')) expect(contrast(css(b).color, css(b).backgroundColor), th + ' ' + b.className).toBeGreaterThanOrEqual(4.5);
     }
+  });
+
+  // The toolbar and the weekday names sit on the page, as a Table's caption does; the days and the hours box are
+  // the raised surface. Filled whole, it was a slab a step above the page in dark with the toolbar flush to its edge.
+  test('the days and the hours are raised, the toolbar sits on the page', async () => {
+    const screen = await render(<EventCalendar id="c" events={EVENTS} defaultMonth={MARCH} />);
+    for (const th of ['blue-light', 'blue-dark']) {
+      document.documentElement.setAttribute('data-theme', th);
+      expect([css(el('c')).backgroundColor, css(document.querySelector('[role="gridcell"]')).backgroundColor], th).toEqual(['rgba(0, 0, 0, 0)', color('var(--bg-raised)')]);
+    }
+    document.documentElement.removeAttribute('data-theme');
+    await screen.rerender(<EventCalendar id="c" events={EVENTS} defaultMonth={MARCH} view="week" />);
+    // the box the hours scroll in
+    let box: Element | null = document.querySelector('[role="grid"]');
+    while (box && css(box).overflowY !== 'auto') box = box.parentElement;
+    expect(css(box).backgroundColor).toBe(color('var(--bg-raised)'));
   });
 });
 
