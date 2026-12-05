@@ -560,6 +560,12 @@ if ((held || !only) && t('some page has a story that waits behind its button', !
   const pressed = await button.click({ timeout: 10000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
   const opened = pressed || await w.page.waitForFunction(() => [...document.querySelectorAll('dialog, [popover]')].some((e) => e.matches(':modal, :popover-open')), null, { timeout: 5000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
   t(`${held}: "Open the example" runs the story, which opens`, !opened, opened);
+  // Closed, it can be opened again: the button comes back, with focus on it.
+  if (!opened) {
+    await w.page.keyboard.press('Escape');
+    const back = await w.page.waitForFunction(() => document.activeElement?.closest('.site-demo .site-held') != null, null, { timeout: 5000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
+    t(`${held}: closed, the example's "Open the example" comes back with focus on it`, !back, back);
+  }
 }
 
 // The front page and the site's own pages: each draws, has one title, and links only to pages the site has.
