@@ -89,7 +89,7 @@ describe('Progress', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const ring = getComputedStyle(el('rt').querySelector('svg > circle')!).stroke;
-      expect([th, ring]).toEqual([th, color('var(--bg-control-recessed)')]);
+      expect([th, ring]).toEqual([th, color('var(--bg-control-sunken)')]);
       expect([th, ring]).toEqual([th, getComputedStyle(el('rb').querySelector('[role=progressbar]')!).backgroundColor]);
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
@@ -114,7 +114,7 @@ describe('Progress', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const t = el('tk').querySelector('[role=progressbar]')!;
-      expect([th, css(t).backgroundColor, /rgba?\([^)]*\)/.exec(css(t).boxShadow)?.[0]]).toEqual([th, color('var(--bg-control-recessed)'), color('var(--bg-control-recessed)')]);
+      expect([th, css(t).backgroundColor, /rgba?\([^)]*\)/.exec(css(t).boxShadow)?.[0]]).toEqual([th, color('var(--bg-control-sunken)'), color('var(--bg-control-sunken)')]);
     }
   });
 

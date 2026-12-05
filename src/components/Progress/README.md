@@ -92,9 +92,9 @@ Each is an optional override: set it on the page, a container or one progress in
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--progress-track` | `bg-control-recessed` | The empty part of the bar: the shared `track` gray, Apple's level (zinc-200 in light, zinc-700 in dark), with no edge. |
-| `--progress-track-border` | `bg-control-recessed` | The bar's 1px edge: the track's own color by default, so no edge shows; set it to outline the bar. |
-| `--progress-ring-track` | `bg-control-recessed` | The ring's empty part: the shared `track` gray, as the bar's (zinc-200 in light, zinc-700 in dark). The arc runs along the page on both sides, so it keeps 3:1 there. |
+| `--progress-track` | `bg-control-sunken` | The empty part of the bar: the shared `track` gray, Apple's level (zinc-200 in light, zinc-700 in dark), with no edge. |
+| `--progress-track-border` | `bg-control-sunken` | The bar's 1px edge: the track's own color by default, so no edge shows; set it to outline the bar. |
+| `--progress-ring-track` | `bg-control-sunken` | The ring's empty part: the shared `track` gray, as the bar's (zinc-200 in light, zinc-700 in dark). The arc runs along the page on both sides, so it keeps 3:1 there. |
 | `--progress-fill` | `bg-brand` | The done part, tone="primary" (the default; 3:1 on the track and the surface). |
 | `--progress-fill-success` | `bg-success` | The done part, tone="success". |
 | `--progress-fill-warning` | `bg-warning` | The done part, tone="warning". |

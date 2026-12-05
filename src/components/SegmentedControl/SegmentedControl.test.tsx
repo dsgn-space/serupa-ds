@@ -366,7 +366,7 @@ describe('SegmentedControl', () => {
     const got: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      if (css(el('tc')).backgroundColor !== color('var(--bg-control-recessed)')) got.push(`${th} track ${css(el('tc')).backgroundColor}`);
+      if (css(el('tc')).backgroundColor !== color('var(--bg-control-sunken)')) got.push(`${th} track ${css(el('tc')).backgroundColor}`);
       if (th.endsWith('-dark')) {
         const ind = getComputedStyle(el('tc').firstElementChild!, '::after').backgroundColor === 'rgba(0, 0, 0, 0)' ? css(el('tc').firstElementChild).backgroundColor : getComputedStyle(el('tc').firstElementChild!, '::after').backgroundColor;
         if (ind !== color('var(--bg-neutral-pressed)')) got.push(`${th} indicator ${ind}`);

@@ -81,9 +81,11 @@
 .srp-card__link--cover { position: absolute; inset: var(--spacing-0); border-radius: inherit; }
 .srp-card__link--cover::after { content: none; }
 /* Pressed with --card-press-scale set, the card shrinks, and a press held near its edge would end up outside it: Safari then drops :active and
-   the card springs back under the finger. So while pressed, the link (what takes the press) reaches a twelfth past
-   each edge, which covers any press scale down to about 86%. */
-.srp-card--link:active .srp-card__link::after, .srp-card--link:active .srp-card__link--cover { inset: calc(var(--spacing-0) - var(--sizing-1-12)); }
+   the card springs back under the finger. So while pressed, the link (what takes the press) reaches past each edge by
+   as much as the card shrinks (5% of its size at 95%), which keeps the finger on it. At full size, the default, it
+   reaches nowhere: a press area past the card made the page wider, and a phone browser zoomed the whole page out
+   while a card at its edge was held. */
+.srp-card--link:active .srp-card__link::after, .srp-card--link:active .srp-card__link--cover { inset: calc(var(--spacing-0) - (var(--scale-100) - var(--card-press-scale, var(--scale-100)))); }
 .srp-card--link :is(a[href], button, input:not(label input), select, textarea, label, summary, [tabindex]):not(.srp-card__link) { z-index: var(--z-10); }
 /* Positioned so the z-index takes, where nothing positions it already: with no weight, a control's own position wins,
    so PinInput's input stays laid over its six boxes instead of taking a row's room and pushing two boxes under. */

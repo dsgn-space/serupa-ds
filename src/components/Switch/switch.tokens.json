@@ -4,7 +4,7 @@
     "color": {
       "track": {
         "$type": "color",
-        "$value": "{color.bg-control-recessed}",
+        "$value": "{color.bg-control-sunken}",
         "$description": "The track while off: Apple's light gray.",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "track-hover": {
         "$type": "color",
-        "$value": "{color.bg-control-recessed-hover}",
+        "$value": "{color.bg-control-sunken-hover}",
         "$description": "The track while off, on hover: track-hover, a step darker than track.",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "track-pressed": {
         "$type": "color",
-        "$value": "{color.bg-control-recessed-pressed}",
+        "$value": "{color.bg-control-sunken-pressed}",
         "$description": "The off track while held down: track-pressed, one step past track-hover.",
         "$extensions": {
           "com.serupa": {
