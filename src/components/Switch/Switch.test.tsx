@@ -198,7 +198,7 @@ describe('Switch', () => {
     expect([el('pd').hasAttribute('aria-busy'), lab('pd').querySelector('input + span > span')]).toEqual([false, null]);
     await userEvent.click(lab('pd'));
     expect([el('pd').checked, el('pd').getAttribute('aria-busy'), el('pd').hasAttribute('aria-readonly'), css(lab('pd')).cursor, el('pd').tabIndex]).toEqual([true, 'true', false, 'progress', 0]);
-    expect(withMotion(() => css(lab('pd').querySelector('input + span > span')).animationName)).toBe('spin');
+    expect(withMotion(() => css(lab('pd').querySelector('input + span > span')).animationName)).toBe('srp-switch-spin');
     await userEvent.click(lab('pd'));
     el('pd').focus();
     await userEvent.keyboard(' ');

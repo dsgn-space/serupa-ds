@@ -131,6 +131,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 .srp-calendar__preset[aria-pressed="true"] { background: var(--calendar-range-bg, var(--bg-selected)); color: var(--calendar-range-color, var(--fg)); font-weight: var(--font-medium); }
 @media (hover: hover) { .srp-calendar__preset[aria-pressed="true"]:hover { background: var(--calendar-range-bg, var(--bg-selected)); } }
 .srp-calendar__preset[aria-disabled="true"] { color: var(--calendar-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+@media (forced-colors: active) { .srp-calendar__preset[aria-disabled="true"] { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 @media (max-width: 639.98px) {
   .srp-calendar--presets { display: inline-flex; }
   .srp-calendar__presets { flex-direction: row; flex-wrap: wrap; padding-inline-start: var(--spacing-0); padding-block-start: var(--spacing-2); border-inline-start: var(--spacing-0); border-block-start: var(--border-width-1) solid var(--calendar-presets-border, var(--border)); }

@@ -29,5 +29,6 @@
 .srp-menubar__item[aria-expanded="true"] { background: var(--menubar-item-bg-open, var(--bg-raised-pressed)); }
 .srp-menubar__item:focus-visible { outline: var(--focus-ring-width) solid var(--menubar-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
 .srp-menubar__item[aria-disabled="true"] { color: var(--menubar-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+@media (forced-colors: active) { .srp-menubar__item[aria-disabled="true"] { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 @media (forced-colors: active) { .srp-menubar__item[aria-expanded="true"] { background: Highlight; color: HighlightText; } }
 }
