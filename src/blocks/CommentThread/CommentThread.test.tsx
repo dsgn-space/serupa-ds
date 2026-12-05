@@ -134,7 +134,7 @@ describe('Blocks/Comment thread', () => {
     </>);
     await userEvent.click(page.getByRole('button', { name: 'Delete' }));
     await expect.element(page.getByText('No comments yet. Start the conversation.')).toBeVisible();
-    await expect.element(page.getByRole('article', { name: /^You/ })).toBeVisible({ timeout: 3000 });
+    await expect.poll(() => document.querySelectorAll('article').length, { timeout: 3000 }).toBe(1);
   });
 
   test('a save still running for one comment leaves another comment\'s Save free (hunt 4)', async () => {
