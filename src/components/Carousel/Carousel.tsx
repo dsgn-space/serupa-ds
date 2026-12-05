@@ -103,7 +103,11 @@ function CarouselRender({ ref, ...props }: CarouselProps & React.RefAttributes<H
   const index = clamp(held);
   const loop = !!props.loop && last > 0;
   // Pages for the dots: with 3 per view and 7 slides, 1–3, 4–6 and 5–7; a dot goes to its page's first slide.
-  const pages = Math.ceil(count / per), page = index >= last ? pages - 1 : Math.floor(index / per);
+  // While people scroll (a swipe, a drag), the slide the view is passing: the dots follow it as they follow the
+  // buttons, and the index changes once the scroll settles.
+  const [passing, setPassing] = React.useState<number | null>(null);
+  const near = passing ?? index;
+  const pages = Math.ceil(count / per), page = near >= last ? pages - 1 : Math.floor(near / per);
   const pageStart = (k: number) => Math.min(k * per, last);
   const dotName = (k: number) => per > 1 ? sds.labels.slidesOf(pageStart(k) + 1, pageStart(k) + per, count) : name(k, count);
   const name = props.slideLabel || ((i: number, n: number) => sds.labels.slideOf(i + 1, n));
@@ -164,6 +168,7 @@ function CarouselRender({ ref, ...props }: CarouselProps & React.RefAttributes<H
     const settled = () => {
       window.clearTimeout(quiet);
       if (drag.current) return;   // a mouse drag decides on release
+      setPassing(null);
       const l = latest.current, n = l.scrolledTo();
       // While the view heads for a slide the index asked for, a scroll that ends on the way (a drag's own, or an
       // earlier one) isn't where people stopped.
@@ -173,7 +178,11 @@ function CarouselRender({ ref, ...props }: CarouselProps & React.RefAttributes<H
       l.index = n;   // scrollsnapchange and scrollend can both come before the render
       if (l.controlled) setRecheck((k) => k + 1);   // the parent may keep its index: scroll back to it
     };
-    const onScroll = () => { window.clearTimeout(quiet); quiet = window.setTimeout(settled, QUIET); };
+    const onScroll = () => {
+      window.clearTimeout(quiet);
+      quiet = window.setTimeout(settled, QUIET);
+      if (heading.current == null) setPassing(latest.current.scrolledTo());   // not on the way to an index asked for
+    };
     // People take over: a press or a wheel stops the view heading anywhere, so where they stop counts.
     const mine = () => { heading.current = null; };
     v.addEventListener('scroll', onScroll, { passive: true });
