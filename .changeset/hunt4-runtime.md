@@ -20,3 +20,4 @@ Fixes from the fourth bug hunt, in component runtime:
 - `TagGroup`: Space or Enter on a tag's × removes it, rather than picking the tag.
 - A controlled `Slider` whose parent clamps the value moves from the value it kept on the next key.
 - The browser script (`serupa.iife.js`) loaded from a `data:` or `blob:` URL no longer throws as it runs.
+- Blocks: `CartSummary` checks a coupon once when Enter is pressed twice; `CommentThread` shows a comment again when the app keeps it after `onDelete`, and a save running for one comment leaves another's Save free; `AuthCard` ignores a code check still running after Back or "Send a new code".
