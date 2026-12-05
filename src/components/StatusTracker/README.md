@@ -31,7 +31,7 @@ import { StatusTracker } from '@diki-stwn/serupa-ds';
 
 Drawn from the `Playground` story.
 
-1. **Day** (`.srp-status-tracker__day`): one bar. Up is solid, degraded striped, down half as tall, no data an outline.
+1. **Day** (`.srp-status-tracker__day`): one bar. Up is solid, degraded striped, down half as tall, no data a light fill.
 2. **Caption** (`.srp-status-tracker__caption`): the focused or pointed day in words.
 3. **Summary** (`.srp-status-tracker__summary`): the share of days up and the number of incidents, or your own line.
 4. **Legend** (`.srp-status-tracker__legend`): the four states with their shapes.
@@ -52,7 +52,7 @@ Drawn from the `Playground` story.
 
 - **Role and name:** the strip is a list named by `label`; each day is an item named with its date, its state in words and its note. State is shown by shape too, not by color alone (WCAG 1.4.1).
 - **Keyboard:** the strip is one tab stop, on the latest day; see the table.
-- **Contrast:** the up, degraded and down bars keep 3:1 against the page (a day without data is outlined in the light `border-strong`, as a tag is), the caption 4.5:1, the summary and legend 4.5:1, in every theme (`StatusTracker.test.tsx`). In forced-colors mode the bars are drawn in the system's text color, the stripes kept.
+- **Contrast:** the up, degraded and down bars keep 3:1 against the page (a day without data is the light `bg-control-sunken` fill, as Switch's track is), the caption 4.5:1, the summary and legend 4.5:1, in every theme (`StatusTracker.test.tsx`). In forced-colors mode the bars are drawn in the system's text color, the stripes kept.
 - **What's still yours:** a `label` that says what is tracked, and notes that say what happened.
 
 ### Keyboard
@@ -86,7 +86,7 @@ Each is an optional override: set it on the page, a container or one StatusTrack
 | `--status-tracker-up` | `bg-success` | An up day's bar (3:1 on the page). |
 | `--status-tracker-degraded` | `bg-warning` | A degraded day's stripes and outline (3:1). |
 | `--status-tracker-down` | `bg-danger` | A down day's bar (3:1). |
-| `--status-tracker-none` | `border-strong` | A day without data: its outline, the light one a tag and an outline Badge have (the legend and the day's name say it, so it needn't be 3:1). |
+| `--status-tracker-none` | `bg-control-sunken` | A day without data: the sunken control fill Switch's track has, a fill so a thin bar still shows (the legend and the day's name say it, so it needn't be 3:1). |
 | `--status-tracker-text` | `fg` | The caption (4.5:1). |
 | `--status-tracker-muted` | `fg-muted` | The summary and legend (4.5:1). |
 | `--status-tracker-focus-ring` | `focus-ring` | The ring around the focused day. |
