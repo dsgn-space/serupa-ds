@@ -120,6 +120,22 @@ describe('ImageCropper', () => {
     await expect.poll(() => f.hasAttribute('data-dragging')).toBe(false);
   });
 
+  test('disabled in the middle of a drag: the picture stops where it is', async () => {
+    const calls: CropArea[] = [];
+    const Page = ({ off }: { off: boolean }) => <div style={{ width: 300 }}><ImageCropper aria-label="Photo" src={WIDE} disabled={off} onCropChange={(a) => calls.push(a)} /></div>;
+    const s = await render(<Page off={false} />);
+    await loaded(calls);
+    const f = frame(), r = f.getBoundingClientRect();
+    const at = (type: string, x: number) => f.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 3, pointerType: 'mouse', button: 0, clientX: r.left + x, clientY: r.top + 150 }));
+    at('pointerdown', 150);
+    await s.rerender(<Page off />);
+    const before = calls.length;
+    at('pointermove', 50);
+    at('pointerup', 50);
+    await new Promise((ok) => setTimeout(ok, 50));
+    expect(calls.length).toBe(before);
+  });
+
   test('moving without dragging: a tap brings the spot tapped to the middle', async () => {
     const calls: CropArea[] = [];
     await render(<div style={{ width: 300 }}><ImageCropper aria-label="Photo" src={WIDE} defaultZoom={2} onCropChange={(a) => calls.push(a)} /></div>);

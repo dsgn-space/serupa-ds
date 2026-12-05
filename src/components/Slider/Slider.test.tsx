@@ -192,6 +192,19 @@ describe('Slider', () => {
     expect(Math.round(f.width / t.width * 100)).toBe(50);
   });
 
+  test('controlled, a parent that clamps the value: the next key moves from the value it kept, not from the one it refused', async () => {
+    function Capped() {
+      const [v, setV] = React.useState(50);
+      return <Slider id="cap" aria-label="Volume" value={v} onValueChange={(n) => setV(Math.min(50, n))} />;
+    }
+    await render(<Capped />);
+    thumb('cap').focus();
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+    expect(now('cap')).toBe(50);
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(now('cap')).toBe(49);
+  });
+
   test('keys: Right/Up +1, Left/Down −1, Shift+arrow ±10, PageDown −10, End/Home to the ends, clamped; onValueCommit once per press that changed the value (not at the ends)', async () => {
     await setup();
     thumb('one').focus();

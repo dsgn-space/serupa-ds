@@ -633,6 +633,17 @@ describe('NumberInput held state', () => {
 });
 
 describe('NumberInput, compact, with a currency or unit whose text has a k or an m (bug hunt C01)', () => {
+  test('compactDisplay long reads every plural form at its own size: 15 тысяч is 15,000 and 2 Millionen 2,000,000, not ten times more', async () => {
+    await render(<div>
+      <NumberInput id="ru" aria-label="Views" locale="ru-RU" formatOptions={{ notation: 'compact', compactDisplay: 'long' }} defaultValue={15000} />
+      <NumberInput id="de" aria-label="Views" locale="de-DE" formatOptions={{ notation: 'compact', compactDisplay: 'long' }} defaultValue={2000000} />
+      <NumberInput id="fr" aria-label="Views" locale="fr-FR" formatOptions={{ notation: 'compact', compactDisplay: 'long' }} defaultValue={3000000} />
+    </div>);
+    expect(['ru', 'de', 'fr'].map((id) => field(id).getAttribute('aria-valuenow'))).toEqual(['15000', '2000000', '3000000']);
+    await fill('ru', '20 тысяч');
+    await blur('ru');
+    expect(field('ru').getAttribute('aria-valuenow')).toBe('20000');
+  });
   test('10 pesos stays 10 and 2 km stays 2: the symbol and the unit aren\'t compact words', async () => {
     await render(<div>
       <NumberInput id="mxn" aria-label="Price" locale="en-US" formatOptions={{ style: 'currency', currency: 'MXN', notation: 'compact' }} defaultValue={10} />

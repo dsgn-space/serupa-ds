@@ -436,7 +436,8 @@ function EventCalendarRender({ ref, events, locale: ownLocale, className, defaul
     if (e.button !== 0 || e.ctrlKey || e.metaKey) return;
     const t = e.target as Element, root = e.currentTarget, x0 = e.clientX, y0 = e.clientY;
     const startCell = t.closest<HTMLElement>('td[data-date]'), startDay = startCell && when(startCell.dataset.date);
-    if (!startCell || !startDay) return;
+    // A press in a day's "+N more" list (a Popover drawn in the day's cell) is the list's, not a slot chosen.
+    if (!startCell || !startDay || t.closest('[role="dialog"]')) return;
     const handle = t.closest<HTMLElement>('[data-resize]'), id = handle ? handle.dataset.resize : t.closest<HTMLElement>('[data-event-id]')?.dataset.eventId;
     // An event drags with a mouse or a pen; on a touch screen a drag scrolls, and a tap opens the event.
     const x = movable && e.pointerType !== 'touch' && id ? list.find((s) => s.e.id === id) : undefined;

@@ -97,7 +97,8 @@ function LoadMoreRender({ ref, onLoadMore, hasMore: more, loading, count: countI
     if (!infinite || !box.current || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver((es) => setNear(!!es[es.length - 1]?.isIntersecting), { rootMargin: '0px 0px 200px 0px' });
     io.observe(box.current);
-    return () => io.disconnect();
+    // Not watched any more, so not known to be near: infinite turned back on far down the page doesn't load at once.
+    return () => { io.disconnect(); setNear(false); };
   }, [infinite]);
   const loadedAt = React.useRef<number | undefined | null>(null);   // the count an automatic load last ran at
   React.useEffect(() => {

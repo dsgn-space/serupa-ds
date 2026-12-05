@@ -126,10 +126,15 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
     const o = keyed(optionsKey);
     if (o?.notation !== 'compact') return null;
     const f = new Intl.NumberFormat(locale, { notation: 'compact', compactDisplay: o.compactDisplay, numberingSystem: 'latn' });
+    // Each word multiplies by what it stands for, read off the number written beside it, and in every plural form:
+    // in long form "10 тысяч" is 10 thousand and "2 Millionen" 2 million. Taken as 10 ** e, "тысяч" (first seen at
+    // 10,000) and "Millionen" (at 10 million) read 15 тысяч and 2 Millionen 10 times too big.
     const words: [string, number][] = [];
-    for (let e = 3; e <= 15; e++) {
-      const w = f.formatToParts(10 ** e).find((p) => p.type === 'compact')?.value.trim().toLowerCase();
-      if (w && !words.some(([x]) => x === w)) words.push([w, 10 ** e]);
+    for (let e = 3; e <= 15; e++) for (const m of [1, 2, 3, 5, 10, 11, 21, 100]) {
+      const parts = f.formatToParts(m * 10 ** e), w = parts.find((p) => p.type === 'compact')?.value.trim().toLowerCase();
+      const shown = Number(parts.filter((p) => p.type === 'integer' || p.type === 'fraction').map((p) => p.value).join('.') || '1');
+      const times = 10 ** Math.round(Math.log10((m * 10 ** e) / shown));
+      if (w && times > 1 && !words.some(([x]) => x === w)) words.push([w, times]);
     }
     // The currency's or unit's own text ("MX$", "km") isn't a compact word: its m or k doesn't multiply.
     const own = new Intl.NumberFormat(locale, o);

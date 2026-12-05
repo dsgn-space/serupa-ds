@@ -2,7 +2,7 @@
 import * as React from 'react';
 import { useControllable } from '../../internal/controllable';
 import { useControlSize } from '../../internal/controlSize';
-import { cn, isInvalid, oneOf, omit, useMergedRef, SIZES } from '../../internal/cn';
+import { cn, isInvalid, oneOf, omit, useMergedRef, useLatest, SIZES } from '../../internal/cn';
 import { useFormReset } from '../../internal/useFormReset';
 import { warnOnce } from '../../internal/warn';
 import { Icon, type IconSource } from '../Icon/Icon';
@@ -60,7 +60,12 @@ function SelectRender({ ref, ...props }: SelectProps & React.RefAttributes<HTMLS
   const ownRef = React.useRef<HTMLSelectElement | null>(null);
   const setRefs = useMergedRef(ref, nameRef, ownRef);
   const start = rest.defaultValue;
-  useFormReset(ownRef, () => { if (!controlled) setPicked(start); });
+  // Controlled, the value is the app's: the <select> shows it again once the browser has reset it.
+  const shownValue = useLatest(cur);
+  useFormReset(ownRef, () => {
+    if (!controlled) { setPicked(start); return; }
+    window.setTimeout(() => { const s = ownRef.current, v = shownValue.current; if (s && v != null) s.value = String(v); });
+  });
   // A value that matches no option shows the first one instead, and a form sends that, while the app holds its own
   // value (GR161). Read from the <select> itself, so options passed as children count too.
   React.useEffect(() => {

@@ -323,6 +323,20 @@ export function ListVirtualItems(props: ListVirtualItemsProps): React.ReactEleme
   const scrollTo = React.useRef(r.scrollToIndex);
   useIsoLayoutEffect(() => { scrollTo.current = r.scrollToIndex; });   // every render: this render's rows and offsets
   const attach = r.ref;
+  // The row End or Home went to, focused once it's drawn (the scroll there can take a render or two).
+  const want = React.useRef<number | null>(null);
+  const [, setWanted] = React.useState(0);
+  const countRef = React.useRef(count);
+  // every render: the latest count for the key listener, and the row asked for focused once it's drawn.
+  useIsoLayoutEffect(() => {
+    countRef.current = count;
+    const list = lead.current && lead.current.parentElement, i = want.current;
+    if (!list || i == null) return;
+    const row = list.querySelector<HTMLElement>(`:scope > [data-index="${i}"]`);
+    // A row drawn since the List last rendered has no tabindex yet (List gives the rows theirs as it renders): -1 lets
+    // it take focus, and the List then makes it the Tab stop.
+    if (row) { want.current = null; if (!row.hasAttribute('tabindex')) row.tabIndex = -1; row.focus(); }
+  });
   // The List's <ul> is the scroller: attached here, with its Tab stop and the focus listeners, as TableVirtualBody
   // does with the Table's frame.
   useIsoLayoutEffect(() => {
@@ -338,9 +352,17 @@ export function ListVirtualItems(props: ListVirtualItemsProps): React.ReactEleme
     // while they're measured; a row already in view doesn't move.
     const onIn = (e: FocusEvent) => { const i = indexOf(e.target); setFocused(i); if (i != null) scrollTo.current(i); };
     const onOut = (e: FocusEvent) => { if (!list.contains(e.relatedTarget as Node | null)) setFocused(null); };
+    // In a List that picks rows, End and Home on a row go to the last and first row of all: the list scrolls there
+    // (useVirtual), and focus follows once that row is drawn, where it stayed on a row now out of view.
+    const onKey = (e: KeyboardEvent) => {
+      const i = indexOf(e.target);
+      if (i == null || e.target !== list.querySelector(`:scope > [data-index="${i}"]`) || !list.classList.contains('srp-list--selectable')) return;
+      if ((e.key === 'End' || e.key === 'Home') && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) { want.current = e.key === 'End' ? countRef.current - 1 : 0; setWanted((n) => n + 1); }
+    };
     list.addEventListener('focusin', onIn);
     list.addEventListener('focusout', onOut);
-    return () => { list.removeEventListener('focusin', onIn); list.removeEventListener('focusout', onOut); };
+    list.addEventListener('keydown', onKey);
+    return () => { list.removeEventListener('focusin', onIn); list.removeEventListener('focusout', onOut); list.removeEventListener('keydown', onKey); };
   }, [attach]);
   // The Tab stop, only while there are rows, and only on a List that doesn't set its own or pick rows (its rows are the stop).
   const any = count > 0;

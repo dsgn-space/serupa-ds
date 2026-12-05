@@ -15,7 +15,9 @@ window.Serupa = Object.assign(window.Serupa || {}, Serupa);
 // sanitizer lets through) answers for document.currentScript, and its src would choose where the icons' script
 // comes from.
 const self = document.currentScript as HTMLScriptElement | null;
-const from = self && self.tagName === 'SCRIPT' && self.src ? new URL('serupa-icons.iife.js', self.src).href : '';
+// A data: or blob: script has no folder to find the icons' script in (new URL throws there): it loads none.
+const near = (src: string) => { try { return new URL('serupa-icons.iife.js', src).href; } catch { return ''; } };
+const from = self && self.tagName === 'SCRIPT' && self.src ? near(self.src) : '';
 iconChunks.all = () => window.SerupaIcons ? Promise.resolve(window.SerupaIcons) : new Promise((resolve, reject) => {
   const fail = (why: string) => { tag.remove(); reject(new Error(`${why}; include serupa-icons.iife.js on the page to draw every icon by name`)); };
   const tag = document.createElement('script');

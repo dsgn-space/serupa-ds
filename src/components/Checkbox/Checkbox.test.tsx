@@ -233,6 +233,20 @@ describe('Checkbox', () => {
 });
 
 describe('CheckboxGroup', () => {
+  test('a box turned disabled and back keeps its place: the values still come out in the boxes\' order', async () => {
+    const got: (string | number)[][] = [];
+    const Days = ({ off }: { off: boolean }) => <CheckboxGroup aria-label="Days" onValueChange={(v) => got.push(v)}>
+      <Checkbox value="mon">Mon</Checkbox><Checkbox value="tue" disabled={off}>Tue</Checkbox><Checkbox value="wed">Wed</Checkbox>
+    </CheckboxGroup>;
+    const s = await render(<Days off={false} />);
+    await s.rerender(<Days off />);
+    await s.rerender(<Days off={false} />);
+    await userEvent.click(page.getByRole('checkbox', { name: 'Wed' }));
+    await userEvent.click(page.getByRole('checkbox', { name: 'Tue' }));
+    await userEvent.click(page.getByRole('checkbox', { name: 'Mon' }));
+    expect(got.at(-1)).toEqual(['mon', 'tue', 'wed']);
+  });
+
   const box = (v: string) => document.querySelector<HTMLInputElement>(`#grp input[value="${v}"]`)!;
   const all = () => document.querySelector<HTMLInputElement>('#grp [data-component=checkbox]:first-child input')!;
 

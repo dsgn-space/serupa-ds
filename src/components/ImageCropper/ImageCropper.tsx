@@ -186,7 +186,8 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
   };
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const s = start.current;
-    if (!s || !nat || !area || !pointers.current.has(e.pointerId)) return;
+    // Disabled in the middle of a drag: the picture stays where it is.
+    if (!s || !live || !nat || !area || !pointers.current.has(e.pointerId)) return;
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const b = e.currentTarget.getBoundingClientRect();
     if (pinch.current && pinch.current.d) {
@@ -202,7 +203,7 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
   const onUp = (e: React.PointerEvent<HTMLDivElement>) => {
     const s = start.current;
     // A tap that didn't move brings the spot tapped to the middle: moving the picture with one press, not a drag (2.5.7).
-    if (e.type === 'pointerup' && s && !s.moved && pointers.current.size === 1 && nat && area) {
+    if (live && e.type === 'pointerup' && s && !s.moved && pointers.current.size === 1 && nat && area) {
       const b = e.currentTarget.getBoundingClientRect();
       go(nat, zoom, (area.x + (e.clientX - b.left) / b.width * area.width) / nat[0], (area.y + (e.clientY - b.top) / b.height * area.height) / nat[1]);
     }

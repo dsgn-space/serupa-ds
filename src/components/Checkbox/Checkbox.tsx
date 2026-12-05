@@ -88,6 +88,8 @@ interface GroupContextValue {
   get: () => GroupState;
   subscribe: (listener: () => void) => () => void;
   register: (value: string | number, disabled: boolean) => () => void;
+  /** A registered box turned disabled or back, in its place: registering it again would move it to the end. */
+  setDisabled: (value: string | number, disabled: boolean) => void;
   toggle: (value: string, on: boolean, event: React.ChangeEvent<HTMLInputElement>) => void;
   toggleAll: (on: boolean, event: React.ChangeEvent<HTMLInputElement>) => void;
 }
@@ -125,7 +127,7 @@ function childBoxes(children: React.ReactNode, disabled: boolean, out = new Map<
   return out;
 }
 
-type GroupApi = Pick<GroupContextValue, 'register' | 'toggle' | 'toggleAll'>;
+type GroupApi = Pick<GroupContextValue, 'register' | 'setDisabled' | 'toggle' | 'toggleAll'>;
 
 /** The store a group's boxes subscribe to: get gives the last published state, publish replaces it and tells them. */
 function groupStore(first: GroupState, live: { readonly current: GroupApi }) {
@@ -135,6 +137,7 @@ function groupStore(first: GroupState, live: { readonly current: GroupApi }) {
     get: () => state,
     subscribe(l) { listeners.add(l); return () => { listeners.delete(l); }; },
     register: (v, dis) => live.current.register(v, dis),
+    setDisabled: (v, dis) => live.current.setDisabled(v, dis),
     toggle: (v, on, e) => live.current.toggle(v, on, e),
     toggleAll: (on, e) => live.current.toggleAll(on, e),
   };
@@ -177,6 +180,10 @@ function CheckboxGroupRender({ ref, ...props }: CheckboxGroupProps & React.RefAt
       setBoxes((m) => new Map(m).set(k, dis));
       setHeld((m) => (m.get(k) === v ? m : new Map(m).set(k, v)));
       return () => setBoxes((m) => { const n = new Map(m); n.delete(k); return n; });
+    },
+    setDisabled(v: string | number, dis: boolean) {
+      const k = String(v);
+      setBoxes((m) => (!m.has(k) || m.get(k) === dis ? m : new Map(m).set(k, dis)));
     },
     toggle(v: string, on: boolean, e: React.ChangeEvent<HTMLInputElement>) { const next = new Set(latest.current.map(String)); if (on) next.add(v); else next.delete(v); emit(next, e); },
     toggleAll(on: boolean, e: React.ChangeEvent<HTMLInputElement>) {
@@ -223,7 +230,7 @@ function CheckboxRender({ ref, ...props }: CheckboxProps & React.RefAttributes<H
   const all = !!(store && props.selectAll);
   // Subscribed to its own part of the group: another box's toggle doesn't draw this one again.
   React.useSyncExternalStore(store ? store.subscribe : noSubscribe, () => (store ? boxView(store.get(), key, all) : ''), () => (store ? boxView(store.get(), key, all) : ''));
-  const group = store ? Object.assign({}, store.get(), { register: store.register, toggle: store.toggle, toggleAll: store.toggleAll }) : null;
+  const group = store ? Object.assign({}, store.get(), { register: store.register, setDisabled: store.setDisabled, toggle: store.toggle, toggleAll: store.toggleAll }) : null;
   // In a group, the group's Field labels and describes the group, not each box.
   const fromField = useFieldControl(props);
   if (!group) props = fromField;
@@ -239,7 +246,11 @@ function CheckboxRender({ ref, ...props }: CheckboxProps & React.RefAttributes<H
   const counted = !!group && !all && key !== '';
   const labels = useSettings(words).labels;
   const boxDisabled = !!(rest.disabled || (group && group.disabled));
-  useIsoLayoutEffect(function () { return counted && group ? group.register(props.value as string | number, boxDisabled) : undefined; }, [counted, key, boxDisabled]);
+  // Registered once per value, so the box keeps its place in the group's order (the values come out in it); turning
+  // disabled on or off only marks it, where registering again moved it to the end.
+  const disabledNow = useLatest(boxDisabled);
+  useIsoLayoutEffect(function () { return counted && group ? group.register(props.value as string | number, disabledNow.current) : undefined; }, [counted, key]);
+  useIsoLayoutEffect(function () { if (counted && group) group.setDisabled(props.value as string | number, boxDisabled); }, [counted, key, boxDisabled]);
   if (group) {
     const ownChange = rest.onChange;
     delete rest.defaultChecked;

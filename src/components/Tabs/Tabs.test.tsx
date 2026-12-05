@@ -832,4 +832,18 @@ describe('Tabs: tabs people open and close', () => {
     await render(<Docs onAdd={false} />);
     expect(el('docs').firstElementChild!.getAttribute('role')).toBe('tablist');
   });
+
+  test('values in other scripts each get their own ids: "東京" and "大阪" were both "__", so each tab named the same panel', async () => {
+    await render(<Tabs id="cjk"><TabList aria-label="Cities"><Tab value="東京">東京</Tab><Tab value="大阪">大阪</Tab></TabList><TabPanel value="東京">Tokyo</TabPanel><TabPanel value="大阪">Osaka</TabPanel></Tabs>);
+    const tabs = [...el('cjk').querySelectorAll('[role=tab]')], panels = [...el('cjk').querySelectorAll('[role=tabpanel]')];
+    expect(new Set([...tabs, ...panels].map((x) => x.id)).size).toBe(4);
+    expect(panels.map((p) => document.getElementById(p.getAttribute('aria-labelledby')!)!.textContent)).toEqual(['東京', '大阪']);
+  });
+
+  test('a disabled tab given as defaultValue leaves the Tab stop on the first enabled tab, so the tab list is still reached', async () => {
+    await render(<><button id="before">Before</button><Tabs defaultValue="b"><TabList aria-label="Sections"><Tab value="a">A</Tab><Tab value="b" disabled>B</Tab></TabList><TabPanel value="a">Panel A</TabPanel><TabPanel value="b">Panel B</TabPanel></Tabs></>);
+    el('before').focus();
+    await userEvent.keyboard('{Tab}');
+    expect([document.activeElement!.getAttribute('role'), document.activeElement!.textContent]).toEqual(['tab', 'A']);
+  });
 });

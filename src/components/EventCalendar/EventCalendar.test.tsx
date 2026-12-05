@@ -254,6 +254,17 @@ describe('EventCalendar', () => {
     expect([...dialog.element().querySelectorAll('button[data-event-id]')].map((b) => b.getAttribute('data-event-id'))).toEqual(['e0', 'e1', 'e2', 'e3', 'e4']);
   });
 
+  test('a press on the "+N more" list\'s heading or padding doesn\'t choose the day as a new slot', async () => {
+    const slot = vi.fn();
+    const busy: CalendarEvent[] = Array.from({ length: 5 }, (_, i) => ({ id: 'e' + i, title: 'Call ' + (i + 1), start: `2025-03-06T1${i}:00` }));
+    await render(<EventCalendar events={busy} defaultMonth={MARCH} maxPerDay={3} onSlotSelect={slot} />);
+    await userEvent.click(page.getByRole('button', { name: '+3 more' }));
+    const dialog = page.getByRole('dialog', { name: 'Thursday, March 6, 2025' });
+    await expect.element(dialog).toBeVisible();
+    await userEvent.click(dialog.getByRole('heading'));
+    expect(slot).not.toHaveBeenCalled();
+  });
+
   test('agenda: the days with events in a list, each under a heading; the switch changes the view; an empty month says so', async () => {
     const views: string[] = [];
     const { rerender } = await render(<EventCalendar events={EVENTS} defaultMonth={MARCH} onViewChange={(v) => views.push(v)} />);

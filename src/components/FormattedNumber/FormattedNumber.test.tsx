@@ -148,6 +148,14 @@ describe('FormattedNumber: animate', () => {
     expect(changed('a1')).toEqual(['2']);
   });
 
+  test('digits outside the BMP (Adlam) are marked whole: one changed digit, not halves of two', async () => {
+    const { rerender } = await render(<FormattedNumber id="adlm" value={1234} locale="en-u-nu-adlm" animate />);
+    const before = el('adlm').textContent;
+    await rerender(<FormattedNumber id="adlm" value={1235} locale="en-u-nu-adlm" animate />);
+    const after = Array.from(el('adlm').textContent);
+    expect([before, Array.from(before).length, changed('adlm')]).toEqual(['𞥑,𞥒𞥓𞥔', after.length, [after.at(-1)]]);
+  });
+
   test('a re-render with the same value keeps the marked span; without animate, or on the server, it is plain text', async () => {
     const { rerender } = await render(<FormattedNumber id="a2" value={12} locale="en-US" animate className="x" />);
     await rerender(<FormattedNumber id="a2" value={13} locale="en-US" animate className="x" />);
