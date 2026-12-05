@@ -4,7 +4,7 @@ import { render } from 'vitest-browser-react';
 import { SerupaProvider } from '../../internal/provider';
 import { config, configure } from '../../internal/config';
 import { cdp, server, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, press, tabTo, withMotion, settled, withMoreContrast } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, forcedColors, press, tabTo, withMotion, settled, withMoreContrast } from '../../../tools/test/vitest/helpers';
 import { Badge } from '../Badge/Badge';
 import { Tooltip } from '../Tooltip/Tooltip';
 import { Sidebar, SidebarItem as I, SidebarSection as S } from './Sidebar';
@@ -609,5 +609,20 @@ describe('Sidebar group whose onClick prevents the default (Audit 5)', () => {
     await render(<Sidebar aria-label="Main"><S><I id="pg" label="Projects" icon="folder" onClick={(e) => e.preventDefault()}><I label="Web" href="#web" /></I></S></Sidebar>);
     await userEvent.click(el('pg'));
     expect(el('pg').getAttribute('aria-expanded')).toBe('false');
+  });
+
+  test('forced colors: keyboard focus on the current item shows in another color than its current outline', async () => {
+    await render(<Sidebar aria-label="App"><S><I href="#fc-home" icon="home" label="Home" current id="fc-home" /><I href="#fc-b" icon="search" label="Search" /></S></Sidebar>);
+    await forcedColors(async (on) => {
+      if (!on) return;
+      const el = document.querySelector<HTMLElement>('#fc-home')!;
+      const ring = () => getComputedStyle(el).outlineColor;
+      const idle = ring();
+      await userEvent.keyboard('{Shift}');
+      el.focus();
+      expect(el.matches(':focus-visible')).toBe(true);
+      // Not only moved: drawn in another color, so focus on it can be told from the item's own outline.
+      expect(ring()).not.toBe(idle);
+    });
   });
 });

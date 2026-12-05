@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { color, contrast, css, press, settled, THEMES, withMotion, seen } from '../../../tools/test/vitest/helpers';
+import { color, contrast, css, forcedColors, press, settled, THEMES, withMotion, seen } from '../../../tools/test/vitest/helpers';
 import { Tab, TabList, TabPanel, Tabs } from './Tabs';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
@@ -845,5 +845,21 @@ describe('Tabs: tabs people open and close', () => {
     el('before').focus();
     await userEvent.keyboard('{Tab}');
     expect([document.activeElement!.getAttribute('role'), document.activeElement!.textContent]).toEqual(['tab', 'A']);
+  });
+
+  test('forced colors: keyboard focus on the selected pill tab shows in another color than its selected outline', async () => {
+    await render(<Tabs id="fc" variant="pill" defaultValue="one"><TabList aria-label="Views"><Tab value="one">One</Tab><Tab value="two">Two</Tab></TabList>
+      <TabPanel value="one">1</TabPanel><TabPanel value="two">2</TabPanel></Tabs>);
+    await forcedColors(async (on) => {
+      if (!on) return;
+      const el = document.querySelector<HTMLElement>('#fc [aria-selected="true"]')!;
+      const ring = () => getComputedStyle(el).outlineColor;
+      const idle = ring();
+      await userEvent.keyboard('{Shift}');
+      el.focus();
+      expect(el.matches(':focus-visible')).toBe(true);
+      // Not only moved: drawn in another color, so focus on it can be told from the item's own outline.
+      expect(ring()).not.toBe(idle);
+    });
   });
 });
