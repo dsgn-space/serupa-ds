@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-react';
 import { Heading } from '../../components/Heading/Heading';
 import { userEvent } from 'vitest/browser';
 import { Onboarding, type SetupStep } from './Onboarding';
+import { hydrateAfterServer } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 const latin = (t: string | null | undefined) => (t ?? '').replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660));
 // A name with its digits in Latin or Arabic-Indic, for a role query that runs in every locale.
@@ -180,5 +181,14 @@ describe('Patterns/Onboarding', () => {
     const screen = await render(<Onboarding loading />);
     await screen.rerender(<Onboarding initial={{ done: ['profile'] }} />);
     await expect.poll(() => document.querySelectorAll('main input[type="checkbox"]:checked').length).toBe(1);
+  });
+
+  test('server-rendered with saved progress: it hydrates with no mismatch, then shows the saved progress', async () => {
+    localStorage.removeItem('onboarding-ssr');
+    const r = await hydrateAfterServer(<Onboarding saveKey="onboarding-ssr" />, () => localStorage.setItem('onboarding-ssr', JSON.stringify({ done: ['profile', 'team'], hidden: false })));
+    try {
+      expect(r.errors).toEqual([]);
+      expect(r.host.querySelectorAll('input[type="checkbox"]:checked')).toHaveLength(2);
+    } finally { r.done(); localStorage.removeItem('onboarding-ssr'); }
   });
 });

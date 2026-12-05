@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-react';
 import { Heading } from '../../components/Heading/Heading';
 import { userEvent } from 'vitest/browser';
 import { ConsentBanner } from './ConsentBanner';
+import { hydrateAfterServer } from '../../../tools/test/vitest/helpers';
 
 const active = () => document.activeElement as HTMLElement;
 const said = () => [...document.querySelectorAll('[aria-live="polite"]')].map((e) => e.textContent || '').join(' ');
@@ -103,5 +104,14 @@ describe('Patterns/Consent banner', () => {
     await vi.waitFor(() => expect(active().textContent).toContain('You’ve accepted'));
     get.mockRestore();
     set.mockRestore();
+  });
+
+  test('server-rendered for a visitor who already answered: it hydrates with no mismatch, then the banner goes', async () => {
+    localStorage.removeItem('consent-ssr');
+    const r = await hydrateAfterServer(<ConsentBanner saveKey="consent-ssr" />, () => localStorage.setItem('consent-ssr', 'accepted'));
+    try {
+      expect(r.errors).toEqual([]);
+      expect(r.host.textContent).not.toContain('Accept all');
+    } finally { r.done(); localStorage.removeItem('consent-ssr'); }
   });
 });

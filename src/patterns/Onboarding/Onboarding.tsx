@@ -97,6 +97,10 @@ function save(key: string | undefined, state: OnboardingState) {
   try { window.localStorage.setItem(key, JSON.stringify(state)); } catch { /* private mode or full: keeping it is a nicety */ }
 }
 
+const noChange = () => () => {};
+const yes = () => true;
+const no = () => false;
+
 /** The first-run page: a skip link, a header, then main with the welcome, the setup checklist and an empty project list. */
 /** The tour: three stops, each at the part of the page it explains. */
 const TOUR: TourStep[] = [
@@ -107,15 +111,19 @@ const TOUR: TourStep[] = [
 
 export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, onChange, dashboardHref = '#dashboard', loading = false, loadFailed = false, onRetry, online }: OnboardingProps) {
   const locale = useLocale();
-  const start = (): OnboardingState => {
-    const saved = load(saveKey) ?? initial ?? {};
+  const start = (stored = true): OnboardingState => {
+    const saved = (stored ? load(saveKey) : null) ?? initial ?? {};
     const ids = new Set(steps.map((s) => s.id));
     return { done: (saved.done ?? []).filter((id) => ids.has(id)), hidden: saved.hidden ?? false };
   };
-  const [state, setState] = React.useState<OnboardingState>(start);
+  // Saved progress is read only in the browser: a server can't see it, so hydration draws the server's HTML first (no
+  // mismatch) and the next render, before the page is painted, the saved progress.
+  const inBrowser = React.useSyncExternalStore(noChange, yes, no);
+  const [own, setState] = React.useState<OnboardingState | null>(null);
+  const state = own ?? start(inBrowser);
   // The saved progress the app passes once loading ends replaces where it started.
   const [wasLoading, setWasLoading] = React.useState(loading);
-  if (wasLoading !== loading) { setWasLoading(loading); if (!loading) setState(start()); }
+  if (wasLoading !== loading) { setWasLoading(loading); if (!loading) setState(null); }
   const update = (next: OnboardingState) => { setState(next); save(saveKey, next); onChange?.(next); };
   const count = (n: number) => `${formatNumber(n, locale)} of ${formatNumber(steps.length, locale)} steps done`;
   const finished = state.done.length === steps.length;

@@ -48,7 +48,8 @@ export interface Store {
 export interface StoreLocatorProps {
   /** The shops. Default: demo shops in Jakarta. */
   stores?: Store[] | undefined;
-  /** Now, for open or closed. Default: the time it renders. */
+  /** Now, for open or closed. Default: the visitor's clock, read in the browser and kept up to the minute (a server
+      renders the shops without open or closed, since its time and time zone aren't the visitor's). */
   now?: Date | undefined;
   /** Where the person is. Default: the browser's geolocation. Reject when it can't be had. */
   locate?: (() => Promise<{ lat: number; lng: number }>) | undefined;
@@ -104,16 +105,22 @@ const fromBrowser = () => new Promise<{ lat: number; lng: number }>((ok, no) => 
   navigator.geolocation.getCurrentPosition((p) => ok({ lat: p.coords.latitude, lng: p.coords.longitude }), no, { timeout: 10000 });
 });
 
+// The visitor's clock to the minute, read only in the browser, and ticking each minute so "Open now" keeps up.
+const everyMinute = (tick: () => void) => { const t = setInterval(tick, 60000); return () => clearInterval(t); };
+const thisMinute = () => Math.floor(Date.now() / 60000);
+const noClock = () => null;
+
 /** The store locator: a skip link, a header, then main with the h1, the search, and the shops. */
 export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading = false, loadFailed = false, onRetry, online }: StoreLocatorProps) {
   const locale = useLocale();
-  const at = now ?? new Date();
+  const minute = React.useSyncExternalStore(everyMinute, thisMinute, noClock);
+  const at = now ?? (minute == null ? null : new Date(minute * 60000));
   const [q, setQ] = React.useState('');
   const [here, setHere] = React.useState<{ lat: number; lng: number } | null>(null);
   const [locating, setLocating] = React.useState(false);
   const [noLocation, setNoLocation] = React.useState(false);
   const [openOnly, setOpenOnly] = React.useState(false);
-  const matched = matchStores(stores, q).filter((s) => !openOnly || openState(s, at).open);
+  const matched = matchStores(stores, q).filter((s) => !openOnly || (at != null && openState(s, at).open));
   const shown = here ? [...matched].sort((a, b) => distanceKm(here, a) - distanceKm(here, b)) : matched;
   const km = (s: Store) => formatNumber(distanceKm(here!, s), locale, { maximumFractionDigits: 1 });
 
@@ -152,7 +159,7 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
             {shown.length ? (
               <ul role="list" className="m-0 flex list-none flex-col gap-4 p-0">
                 {shown.map((s) => {
-                  const st = openState(s, at);
+                  const st = at ? openState(s, at) : null;
                   return (
                     <Card as="li" key={s.id} aria-labelledby={`store-${s.id}`} className="flex flex-col gap-3">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -160,10 +167,12 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
                         {here ? <span className="text-fg-muted">{km(s)} km away</span> : null}
                       </div>
                       <p className="m-0">{s.address}</p>
-                      <p className="m-0 flex flex-wrap items-center gap-2">
-                        <Badge tone={st.open ? 'success' : 'neutral'}>{st.open ? 'Open now' : 'Closed now'}</Badge>
-                        <span className="text-fg-muted">{st.words}</span>
-                      </p>
+                      {st ? (
+                        <p className="m-0 flex flex-wrap items-center gap-2">
+                          <Badge tone={st.open ? 'success' : 'neutral'}>{st.open ? 'Open now' : 'Closed now'}</Badge>
+                          <span className="text-fg-muted">{st.words}</span>
+                        </p>
+                      ) : null}
                       {/* The week's hours fold away under the system's disclosure (its chevron, focus ring and motion), not the
                           browser's own triangle. Today is in bold at the list's size: emphasis is for a total, and its larger
                           text would make one day stand out of the column. */}
@@ -171,7 +180,7 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
                         <AccordionItem title="Opening hours">
                           <DescriptionList layout="split" className="max-w-xs text-sm">
                             {DAYS.map((d, i) => (
-                              <DescriptionItem key={d} term={d} className={i === at.getDay() ? 'font-semibold' : undefined}>{s.hours[i] ? `${s.hours[i][0]} to ${s.hours[i][1]}` : 'Closed'}</DescriptionItem>
+                              <DescriptionItem key={d} term={d} className={at && i === at.getDay() ? 'font-semibold' : undefined}>{s.hours[i] ? `${s.hours[i][0]} to ${s.hours[i][1]}` : 'Closed'}</DescriptionItem>
                             ))}
                           </DescriptionList>
                         </AccordionItem>
