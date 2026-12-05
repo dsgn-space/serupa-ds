@@ -88,8 +88,9 @@ function FieldRender({ ref, ...props }: FieldProps & React.RefAttributes<HTMLEle
   // Inside a Form, "Checking…" while one of its checks runs for this field.
   const checking = shows(props.checking) ? props.checking : form && form.checking && name ? form.checking(name) : null;
   const kind = hasError ? 'error' : shows(checking) ? 'checking' : shows(props.warning) ? 'warning' : null;
-  // The error replaces the hint rather than stacking under it: one message, the one that says what to do now.
-  const hintId = props.hint && !hasError ? base + '-hint' : null, errorId = hasError ? base + '-error' : null;
+  // The error, or "checking…", replaces the hint rather than stacking under it: one message, the one that says what's
+  // happening now; the hint comes back once it ends. A warning shows under the hint.
+  const hintId = props.hint && !hasError && kind !== 'checking' ? base + '-hint' : null, errorId = hasError ? base + '-error' : null;
   const noteId = kind === 'checking' || kind === 'warning' ? base + '-' + kind : null;
   const group = !!props.group;
   const sds = useSettings(words);

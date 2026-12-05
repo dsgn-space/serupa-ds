@@ -47,7 +47,7 @@ Drawn from the `Horizontal` story.
 
 - Keep labels short and specific ("Work email", not "Please enter your email address"). Put format help in the hint, never only in the placeholder.
 - Show errors after someone leaves the field or submits, not on every keystroke, and on submit move focus to the first field with an error.
-- An error replaces the hint while it shows, so there is one message under the control, not the hint and then the error. Write the error so it still says what the hint asked for: with the hint "12 characters or more", the error is "Use 12 characters or more", not "Too short". The hint comes back once the error is gone. A warning and "checking…" sit under the hint instead, since the hint still applies.
+- An error replaces the hint while it shows, so there is one message under the control, not the hint and then the error. Write the error so it still says what the hint asked for: with the hint "12 characters or more", the error is "Use 12 characters or more", not "Too short". The hint comes back once the error is gone. "Checking…" takes the hint's place too while the answer is checked, and the hint comes back after. A warning sits under the hint instead, since the hint still applies.
 - Native constraints (`required`, `type="email"`, `minLength`, `pattern`, `min`…) speak for themselves: once people have changed the control and left it, or tried to send the form (`:user-invalid`), and it fails one, the error slot says which, in the provider's words (`invalidValue`; English keeps the browser's own message), with `aria-invalid` and the description. It goes as soon as the value is fine, and on the form's reset. An `error` you pass, or a FormErrors message, wins. So a red border is never the only sign. The browser's message names the length, range or type the field asks for, so it still says what the hint did; for `pattern`, give the control a `title` with the format ("Like 0812 3456 7890"), which the message adds.
 - Mark both: `required` on every field that must be filled and `optional` on every one that can be left empty, and say once before the form what the `*` means ("Fields marked * are required."). The [Forms](?path=/docs/guides-forms--docs) guide says why. The `*` is hidden from screen readers, which say "required" from the control.
 - Stack fields with `gap-5` or `gap-6` between them.
@@ -139,6 +139,7 @@ Each is an optional override: set it on the page, a container or one field. The 
 | `--field-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--field-label-weight` | `font-medium` | Label weight (500) |
 | `--field-gap` | `spacing-1.5` | Space between label, hint, control and error (6px) |
+| `--field-group-label-gap` | `spacing-1.5` | A group's label: the extra space under it, on top of gap, so it sits 12px above the first box |
 | `--field-error-gap` | `spacing-1` | Error icon to text (4px) |
 | `--field-column-gap` | `spacing-4` | `orientation="horizontal"`: label column to control (16px) |
 | `--field-end-gap` | `spacing-4` | The least space between the hint or message and an item at the end of its row, such as Textarea's count (16px). |

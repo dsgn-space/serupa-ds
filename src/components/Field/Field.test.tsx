@@ -269,6 +269,31 @@ describe('Field', () => {
     expect([f.getAttribute('aria-busy'), described('chk')]).toEqual([null, []]);
   });
 
+  test('"checking…" takes the hint\'s place while it shows, as an error does: one message under the control; the hint comes back after', async () => {
+    function Form({ checking }: { checking?: string }) { return <Field label="Username" hint="Letters, numbers and dashes" checking={checking}><Input id="chh" /></Field>; }
+    const r = await render(<Form />);
+    const f = el('chh').closest('[data-component="field"]') as HTMLElement;
+    const shown = () => [...f.querySelectorAll('.srp-field__hint, .srp-field__checking')].map((m) => m.textContent);
+    expect(shown()).toEqual(['Letters, numbers and dashes']);
+    await r.rerender(<Form checking="Checking the name…" />);
+    expect([shown(), described('chh').map((i) => document.getElementById(i)?.textContent)]).toEqual([['Checking the name…'], ['Checking the name…']]);
+    await r.rerender(<Form />);
+    expect(shown()).toEqual(['Letters, numbers and dashes']);
+  });
+
+  test('a group\'s label sits 12px above its first box, as far as the boxes are from each other at the least, so it doesn\'t read cramped; a single field\'s label stays about 6px above its control', async () => {
+    await render(<>
+      <Field group label="Notifications"><Checkbox id="g1">Email</Checkbox><Checkbox id="g2">SMS</Checkbox></Field>
+      <Field label="Name"><Input id="g3" /></Field>
+    </>);
+    const gap = (id: string) => {
+      const f = el(id).closest('[data-component="field"]')!, l = f.querySelector('.srp-field__label')!.getBoundingClientRect();
+      const c = (el(id).closest('.srp-checkbox')?.querySelector('.srp-checkbox__control') ?? el(id)).getBoundingClientRect();
+      return Math.round(c.top - l.bottom);
+    };
+    expect([gap('g1'), gap('g3') <= 7]).toEqual([12, true]);
+  });
+
   test('warning and checking work on a group too: the fieldset is described and stays valid', async () => {
     await render(<Field group label="Plan" warning="The free plan has a 3-project limit" data-testid="g"><Radio name="p" value="free">Free</Radio></Field>);
     const fs = page.getByTestId('g').element() as HTMLElement;
