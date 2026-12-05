@@ -322,6 +322,36 @@ await inParallel(opened, workers, async (p, w) => {
   await context.close();
 }
 
+// Audit 5 and the bug hunt: an index's filter is its own; a Storybook address keeps its #section; the token explorer's
+// "more contrast" reads the tokens keyed by mode too.
+{
+  const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await openUrl(page, base + '/components'); await ready(page, false);
+  await page.getByRole('searchbox', { name: 'Filter components' }).fill('combobox');
+  await page.evaluate(() => { const a = document.createElement('a'); a.href = '/patterns'; document.body.append(a); a.click(); a.remove(); });
+  await page.waitForFunction(() => location.pathname.endsWith('/patterns'));
+  await ready(page, false);
+  const stale = await page.evaluate(() => document.body.textContent.includes('Nothing matches'));
+  t('an index\'s filter stays with it: the next section shows all its pages', !stale);
+
+  await openUrl(page, base + '/?path=/docs/components-button--docs#props'); await ready(page, true);
+  await page.waitForFunction(() => location.pathname.endsWith('/components/button')).catch(() => {});
+  const at = await page.evaluate(() => location.pathname + location.hash);
+  t('a Storybook address with a #section opens the site\'s page at that section', at.endsWith('/components/button#props'), at);
+
+  await openUrl(page, base + '/foundations/token-explorer'); await ready(page, true);
+  const explorer = page.locator('[data-token-explorer]');
+  await explorer.waitFor({ timeout: 30000 }).catch(() => {});
+  await explorer.getByLabel('Brand', { exact: true }).selectOption('blue');
+  await explorer.getByLabel('Mode', { exact: true }).selectOption('light-more');
+  await explorer.getByRole('searchbox').fill('bg-track');
+  await page.waitForTimeout(300);
+  const track = await explorer.evaluate((e) => [...e.querySelectorAll('tbody tr')].find((r) => r.querySelector('code')?.textContent === '--bg-track')?.querySelector('[data-label] code')?.textContent ?? '');
+  t('the token explorer with more contrast shows a mode-keyed token\'s more-contrast value (--bg-track: zinc-500)', track === 'zinc-500', `--bg-track shows ${track || 'nothing'}`);
+  await context.close();
+}
+
 // A press inside an example leaves the page where it is. The main region once took focus on any press that landed on
 // nothing focusable (closing a calendar with a press beside it, say), and the browser scrolled its top into view.
 {

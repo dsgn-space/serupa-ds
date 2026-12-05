@@ -47,7 +47,7 @@ export function App({ initial = null }: { initial?: Initial }) {
   // The page drawn ahead of time is taken over once the first render is in: what draws after it is the browser's own.
   React.useEffect(() => takeOver(false), []);
   return <ErrorBoundary resetKeys={[path]}>
-    {path === '/' ? <Home /> : page ? <Doc page={page} initial={initial && 'Content' in initial ? initial : null} /> : section ? <Index section={section} />
+    {path === '/' ? <Home /> : page ? <Doc page={page} initial={initial && 'Content' in initial ? initial : null} /> : section ? <Index key={section.path} section={section} />
       : path === '/about' ? <About /> : path === '/themes' ? <Themes /> : path === '/showcase' ? <Showcase />
       : path.startsWith('/frame/') ? <Frame id={path.slice(7)} initial={initial && 'slug' in initial ? initial : null} /> : <NotFound />}
   </ErrorBoundary>;

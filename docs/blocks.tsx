@@ -526,7 +526,8 @@ function resolve(value: Token['value'], theme: string, depth = 0): string {
 // A themed token in one theme, as the palette color it reads (ref) and the color that comes out; with more contrast,
 // its contrastMore value where it has one.
 function themedValue(t: Themed, theme: string, more: boolean) {
-  const raw = (more && t.contrastMore?.[theme]) || t.value[theme];
+  // contrastMore is keyed by theme for a brand's colors, and by mode alone ("light", "dark") for the rest.
+  const raw = (more && (t.contrastMore?.[theme] ?? t.contrastMore?.[themeParts(theme).mode])) || t.value[theme];
   return { ref: String(raw).replace(/[{}]/g, ''), value: resolve(raw, theme) };
 }
 type Facts = Awaited<ReturnType<typeof loadFacts>>;
