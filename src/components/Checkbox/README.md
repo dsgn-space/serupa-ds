@@ -86,6 +86,7 @@ Drawn from the `LongLabel` story.
 | Checked | `primary` fill and border, a check in `fg-on-brand` |
 | Indeterminate | `primary` fill and border, a dash in `fg-on-brand` |
 | Hover | `border-control-hover`; a checked or indeterminate box turns `bg-brand-hover` |
+| Pressed | With a mouse, a step past hover (`bg-control-pressed`, `border-control-pressed`; checked, `bg-brand-pressed`). On a touch screen a tap changes no fill or edge of its own, as a native checkbox doesn't |
 | Focus | From the keyboard: a 2px `focus-ring` outline 2px out (`focus-ring-width`, `focus-ring-offset`), like Button. The gap is transparent, so it reads on any background, and forced-colors mode draws it too |
 | Invalid | `danger` border while unchecked, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover change |

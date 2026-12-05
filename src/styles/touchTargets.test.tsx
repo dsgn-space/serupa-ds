@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { coarsePointer } from '../../tools/test/vitest/helpers';
+import { coarsePointer, css, press } from '../../tools/test/vitest/helpers';
 import { Breadcrumb, BreadcrumbItem } from '../components/Breadcrumb/Breadcrumb';
 import { Checkbox, CheckboxGroup } from '../components/Checkbox/Checkbox';
 import { Radio, RadioGroup } from '../components/Radio/Radio';
@@ -260,6 +260,24 @@ describe('touch-sized rows in lists', () => {
     await coarsePointer(async (active) => {
       if (!active) return;
       expect(heights()).toEqual({ combobox: 44, time: 44, cascade: 44, tree: 44, menubar: 44 });
+    });
+  });
+});
+
+describe('a checkbox or radio pressed on a touch screen', () => {
+  test('keeps its fill and edge while held, checked or not: a grey flash before the tick read as a glitch, the box seeming to shrink', async () => {
+    await render(<>
+      <Checkbox id="tc">Email me</Checkbox><Checkbox id="tk" defaultChecked>Texts</Checkbox>
+      <RadioGroup aria-label="Plan" defaultValue="b"><Radio id="tr" value="a">Free</Radio><Radio id="tq" value="b">Pro</Radio></RadioGroup>
+    </>);
+    await coarsePointer(async (active) => {
+      if (!active) return;
+      const input = (id: string) => document.getElementById(id) as HTMLElement;
+      const look = (id: string) => [css(input(id)).backgroundColor, css(input(id)).borderTopColor];
+      for (const id of ['tc', 'tk', 'tr', 'tq']) {
+        const rest = look(id);
+        expect([id, ...(await press(input(id).closest('label')!, () => look(id)))]).toEqual([id, ...rest]);
+      }
     });
   });
 });

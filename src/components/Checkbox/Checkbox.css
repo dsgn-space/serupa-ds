@@ -44,8 +44,12 @@
 .srp-checkbox__input:is(:focus-visible, [data-key-focus]) { transition: background-color var(--motion-press) var(--ease-move), border-color var(--motion-press) var(--ease-move); }
 @media (hover: hover) { .srp-checkbox:hover .srp-checkbox__input { transition: background-color var(--motion-press) var(--ease-move), border-color var(--motion-press) var(--ease-move); } }
 @media (hover: hover) { .srp-checkbox:hover .srp-checkbox__input:not(:disabled, [readonly]) { --srp-checkbox-bd: var(--checkbox-border-hover, var(--border-control-hover)); --srp-checkbox-fill: var(--checkbox-bg-checked-hover, var(--bg-brand-hover)); } }
-.srp-checkbox:active .srp-checkbox__input:not(:disabled, [readonly]) { --srp-checkbox-bg: var(--checkbox-bg-pressed, var(--bg-control-pressed)); --srp-checkbox-fill: var(--checkbox-bg-checked-pressed, var(--bg-brand-pressed)); }
-.srp-checkbox:not([data-invalid]):active .srp-checkbox__input:not(:disabled, [readonly], :user-invalid) { --srp-checkbox-bd: var(--checkbox-border-pressed, var(--border-control-pressed)); }
+/* Held down, the colors step past hover only where there is hover: on a touch screen a tap shows no fill or edge
+   change of its own (a grey flash then the tick read as a glitch, the box seeming to shrink), as a native one doesn't. */
+@media (hover: hover) {
+  .srp-checkbox:active .srp-checkbox__input:not(:disabled, [readonly]) { --srp-checkbox-bg: var(--checkbox-bg-pressed, var(--bg-control-pressed)); --srp-checkbox-fill: var(--checkbox-bg-checked-pressed, var(--bg-brand-pressed)); }
+  .srp-checkbox:not([data-invalid]):active .srp-checkbox__input:not(:disabled, [readonly], :user-invalid) { --srp-checkbox-bd: var(--checkbox-border-pressed, var(--border-control-pressed)); }
+}
 .srp-checkbox__input:checked, .srp-checkbox__input:indeterminate, .srp-checkbox__input[data-indeterminate] { background: var(--srp-checkbox-fill); border-color: var(--checkbox-edge-checked, var(--border-brand)); }   /* the border is the fill's edge: transparent over the fill, or the theme's primary-edge where the fill is under 3:1 on the page (Yellow Light) */
 .srp-checkbox__icon { position: absolute; inset: var(--spacing-0); display: flex; align-items: center; justify-content: center; color: var(--checkbox-icon-color, var(--fg-on-brand)); pointer-events: none; visibility: hidden; }
 .srp-checkbox__icon .srp-icon { font-size: var(--srp-checkbox-icon); }

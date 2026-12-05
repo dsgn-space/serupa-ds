@@ -39,8 +39,12 @@
   transition: background-color var(--motion-press) var(--ease-move), border-color var(--motion-press) var(--ease-move);
 }
 @media (hover: hover) { .srp-radio:hover .srp-radio__input:not(:disabled, [readonly]) { --srp-radio-bd: var(--radio-border-hover, var(--border-control-hover)); --srp-radio-fill: var(--radio-bg-checked-hover, var(--bg-brand-hover)); } }
-.srp-radio:active .srp-radio__input:not(:disabled, [readonly]) { --srp-radio-bg: var(--radio-bg-pressed, var(--bg-control-pressed)); --srp-radio-fill: var(--radio-bg-checked-pressed, var(--bg-brand-pressed)); }
-.srp-radio:not([data-invalid]):active .srp-radio__input:not(:disabled, [readonly], :user-invalid) { --srp-radio-bd: var(--radio-border-pressed, var(--border-control-pressed)); }
+/* Held down, the colors step past hover only where there is hover: on a touch screen a tap shows no fill or edge
+   change of its own (a grey flash then the tick read as a glitch, the box seeming to shrink), as a native one doesn't. */
+@media (hover: hover) {
+  .srp-radio:active .srp-radio__input:not(:disabled, [readonly]) { --srp-radio-bg: var(--radio-bg-pressed, var(--bg-control-pressed)); --srp-radio-fill: var(--radio-bg-checked-pressed, var(--bg-brand-pressed)); }
+  .srp-radio:not([data-invalid]):active .srp-radio__input:not(:disabled, [readonly], :user-invalid) { --srp-radio-bd: var(--radio-border-pressed, var(--border-control-pressed)); }
+}
 .srp-radio__input:checked { background: var(--srp-radio-fill); border-color: var(--radio-edge-checked, var(--border-brand)); }   /* the border is the fill's edge: transparent over the fill, or the theme's primary-edge where the fill is under 3:1 on the page (Yellow Light) */
 .srp-radio__dot { position: absolute; inset: var(--spacing-0); width: var(--srp-radio-dot); height: var(--srp-radio-dot); margin: auto; border-radius: var(--rounded-full); background: var(--radio-dot-color, var(--fg-on-brand)); pointer-events: none; visibility: hidden; }
 .srp-radio__input:checked + .srp-radio__dot { visibility: visible; }
