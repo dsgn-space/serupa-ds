@@ -212,6 +212,31 @@ describe('SortableList', () => {
     await userEvent.keyboard('{Escape}');
   });
 
+  test('the picked-up row\'s ring sits on its edge, in place of the border, so there\'s one line around it, not a ring around a border', async () => {
+    await render(<List />);
+    handle('Apollo').focus({ focusVisible: true });
+    await userEvent.keyboard(' ');
+    await said('Picked up Apollo, position 1 of 4.');
+    const s = css(handle('Apollo').closest('li'));
+    expect(parseFloat(s.outlineOffset)).toBe(-parseFloat(s.borderTopWidth));
+    await userEvent.keyboard('{Escape}');
+  });
+
+  test('once a row is picked up, it can be dragged from anywhere on it, not only by its handle', async () => {
+    const moves: Array<{ from: number; to: number }> = [];
+    await render(<List moves={moves} />);
+    handle('Apollo').focus({ focusVisible: true });
+    await userEvent.keyboard(' ');
+    await said('Picked up Apollo, position 1 of 4.');
+    const body = handle('Apollo').closest('li')!.querySelector('span')!, b = body.getBoundingClientRect();
+    const last = handle(ITEMS[ITEMS.length - 1]!.name).closest('li')!.getBoundingClientRect();
+    body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, pointerId: 9, clientX: b.x + 4, clientY: b.y + 4 }));
+    for (let i = 1; i <= 6; i++) window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 9, clientX: b.x + 4, clientY: b.y + 4 + (last.bottom - b.y) * i / 6 }));
+    window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 9, clientX: b.x + 4, clientY: last.bottom }));
+    await expect.poll(() => moves).toEqual([{ from: 0, to: ITEMS.length - 1 }]);
+    expect(names()[ITEMS.length - 1]).toBe(ITEMS[0]!.name);
+  });
+
   test('the row starts 8px before its handle', async () => {
     await render(<List />);
     const li = handle('Apollo').closest('li')!;

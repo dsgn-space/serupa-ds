@@ -38,7 +38,7 @@ export function useHandleDrag() {
   const draggedRef = React.useRef(false);
   const stop = React.useRef<(() => void) | null>(null);
   React.useEffect(() => () => { if (stop.current) stop.current(); }, []);
-  const begin = (key: string | number, e: React.PointerEvent<HTMLElement>, row: Element, h: DragHandlers) => {
+  const begin = (key: string | number, e: { pointerId: number; clientX: number; clientY: number }, row: Element, h: DragHandlers) => {
     const b = row.getBoundingClientRect();
     pointerRef.current = { id: e.pointerId, key, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY, gx: e.clientX - b.left, gy: e.clientY - b.top, moved: false };
     let frame = 0;

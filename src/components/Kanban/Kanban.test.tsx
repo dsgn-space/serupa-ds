@@ -202,18 +202,95 @@ describe('Kanban', () => {
     await userEvent.keyboard('{Escape}');
   });
 
-  test('a picked-up card shows the dragged state every drag surface shares: a primary border and the raised shadow', async () => {
+  test('a picked-up card shows the dragged state SortableList\'s rows share: one focus ring around the whole card (the handle\'s own ring hidden), its usual edge and the raised shadow', async () => {
     await render(<Board />);
     const li = handle('Alpha').element().closest('li')!;
     const probe = document.body.appendChild(document.createElement('div'));
-    probe.style.cssText = 'border: 1px solid var(--fg-brand); box-shadow: var(--elevation-raised)';
+    probe.style.cssText = 'border: 1px solid var(--border); outline: 2px solid var(--focus-ring); box-shadow: var(--elevation-raised)';
     handle('Alpha').element().focus();
     await userEvent.keyboard(' ');
     await expect.poll(() => li.dataset.state).toBe('dragging');
-    expect(css(li).borderTopColor).toBe(css(probe).borderTopColor);
-    expect(css(li).boxShadow).toBe(css(probe).boxShadow);
+    expect([css(li).borderTopColor, css(li).outlineColor, css(li).outlineStyle, css(li).boxShadow, css(handle('Alpha').element()).outlineStyle])
+      .toEqual([css(probe).borderTopColor, css(probe).outlineColor, 'solid', css(probe).boxShadow, 'none']);
     await userEvent.keyboard('{Escape}');
     probe.remove();
+  });
+
+  test('the picked-up card\'s ring sits on its edge, in place of the border, so there\'s one line around it', async () => {
+    await render(<Board />);
+    handle('Alpha').element().focus();
+    await userEvent.keyboard(' ');
+    const li = handle('Alpha').element().closest('li')!;
+    await expect.poll(() => li.dataset.state).toBe('dragging');
+    expect(parseFloat(css(li).outlineOffset)).toBe(-parseFloat(css(li).borderTopWidth));
+    await userEvent.keyboard('{Escape}');
+  });
+
+  test('once a card is picked up, it can be dragged from anywhere on it, not only by its handle', async () => {
+    const moves: KanbanMove<T>[] = [];
+    await render(<Board moves={moves} />);
+    handle('Alpha').element().focus();
+    await userEvent.keyboard(' ');
+    const li = handle('Alpha').element().closest('li')!;
+    await expect.poll(() => li.dataset.state).toBe('dragging');
+    const body = li.querySelector<HTMLElement>('.srp-kanban__content')!, a = body.getBoundingClientRect(), b = document.querySelectorAll('ul[role=list]')[2]!.getBoundingClientRect();
+    body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, pointerId: 8, clientX: a.x + 4, clientY: a.y + 4 }));
+    for (let i = 1; i <= 5; i++) window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 8, clientX: a.x + 4 + (b.x + 40 - a.x) * i / 5, clientY: a.y + 4 + (b.y + 10 - a.y) * i / 5 }));
+    window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 8, clientX: b.x + 40, clientY: b.y + 10 }));
+    await expect.poll(names).toEqual(['To do: bc', 'Doing: d', 'Done: a']);
+  });
+
+  describe('dragging a card with the pointer (visual review 4)', () => {
+    // Press Alpha's handle and move it to (x, y), relative to where the handle was; returns the handle and its card.
+    const lift = (dx: number, dy: number) => {
+      const h = handle('Alpha').element(), li = h.closest('li')!, a = h.getBoundingClientRect();
+      h.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerId: 7, clientX: a.x + 4, clientY: a.y + 4 }));
+      for (let i = 1; i <= 5; i++) window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 7, clientX: a.x + 4 + dx * i / 5, clientY: a.y + 4 + dy * i / 5 }));
+      return { h, li, x: a.x + 4 + dx, y: a.y + 4 + dy };
+    };
+    const frames = async (n = 2) => { for (let f = 0; f < n; f++) await new Promise((r) => requestAnimationFrame(r)); };
+
+    test('the card is drawn above the columns, so it never disappears at a column\'s edge or between columns', async () => {
+      await render(<Board />);
+      const first = columns()[0]!.getBoundingClientRect(), second = columns()[1]!.getBoundingClientRect();
+      // Halfway across the gap between the first two columns.
+      const h0 = handle('Alpha').element().getBoundingClientRect();
+      const { li, x, y } = lift((first.right + second.left) / 2 - h0.x - 4, 0);
+      await frames();
+      // Hit-tested where the card is drawn (it lets the pointer through while it floats, so it's turned back on here).
+      li.style.pointerEvents = 'auto';
+      const r = li.getBoundingClientRect(), hit = document.elementFromPoint(Math.round(r.left + 6), Math.round(r.top + r.height / 2));
+      li.style.pointerEvents = '';
+      const seen = !!hit && li.contains(hit);
+      window.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: 7, clientX: x, clientY: y }));
+      expect(seen).toBe(true);
+    });
+
+    test('a dashed slot as big as the card shows where it will land; the column it lands in gets a light neutral edge, not the brand outline', async () => {
+      await render(<Board />);
+      const target = columns()[2]!, list = target.querySelector('ul')!, b = list.getBoundingClientRect();
+      const h0 = handle('Alpha').element().getBoundingClientRect();
+      const height = handle('Alpha').element().closest('li')!.getBoundingClientRect().height;
+      const { x, y } = lift(b.x + 40 - h0.x - 4, b.y + 10 - h0.y - 4);
+      await frames();
+      const slot = [...list.children].find((c) => !(c as HTMLElement).dataset.key) as HTMLElement | undefined;
+      const probe = document.body.appendChild(document.createElement('div'));
+      probe.style.cssText = 'border: 1px solid var(--border-strong)';
+      const got = [slot ? css(slot).borderTopStyle : 'none', slot ? Math.round(slot.getBoundingClientRect().height) : 0, css(target).borderTopColor === css(probe).borderTopColor];
+      probe.remove();
+      window.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: 7, clientX: x, clientY: y }));
+      expect(got).toEqual(['dashed', Math.round(height), true]);
+    });
+
+    test('dropped with the mouse, the handle shows no keyboard focus ring', async () => {
+      await render(<Board />);
+      const target = columns()[2]!.querySelector('ul')!.getBoundingClientRect(), h0 = handle('Alpha').element().getBoundingClientRect();
+      const { x, y } = lift(target.x + 40 - h0.x - 4, target.y + 10 - h0.y - 4);
+      window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 7, clientX: x, clientY: y }));
+      await expect.poll(names).toEqual(['To do: bc', 'Doing: d', 'Done: a']);
+      await frames(3);
+      expect(document.querySelectorAll(':focus-visible').length).toBe(0);
+    });
   });
 
   test('pointer: dragging a handle onto another column drops the card there', async () => {
@@ -237,7 +314,7 @@ describe('Kanban', () => {
     }
     await render(<Counted />);
     const h = handle('Alpha').element(), li = h.closest('li')!;
-    const a = h.getBoundingClientRect();
+    const a = h.getBoundingClientRect(), start = li.getBoundingClientRect();
     h.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerId: 3, clientX: a.x + 4, clientY: a.y + 4 }));
     window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 3, clientX: a.x + 24, clientY: a.y + 4 }));
     await expect.poll(() => document.querySelector('[data-component="kanban"]')!.className).toMatch(/moving/);
@@ -247,9 +324,9 @@ describe('Kanban', () => {
     for (let i = 1; i <= 20; i++) window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 3, clientX: a.x + 24 + i, clientY: a.y + 4 }));
     await new Promise((r) => requestAnimationFrame(r));
     expect(renders - before).toBe(0);
-    // The offset, read as a matrix: Firefox writes translate(40px, 0px) back as translate(40px).
-    const m = new DOMMatrix(li.style.transform);
-    expect([m.e, m.f]).toEqual([40, 0]);
+    // 40px right of where it started, lifted above the board (its transform places it from the screen's corner).
+    const r = li.getBoundingClientRect();
+    expect([Math.round(r.left - start.left), Math.round(r.top - start.top)]).toEqual([40, 0]);
     window.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: 3, clientX: a.x, clientY: a.y }));
     await expect.poll(() => li.style.transform).toBe('');
   });
