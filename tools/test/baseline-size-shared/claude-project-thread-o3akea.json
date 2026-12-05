@@ -1,6 +1,6 @@
 {
   "All components (index.js)": [
-    0.7,
-    "+0.1 KiB on 5 Dec 2026: position: a layer wider than the window stays on the screen; +0.6 KiB on 5 Dec 2026: Popups scroll with the page on phones (page placement in placeLayer and useAnchoredLayer), Toast's exit wait and balance, Kanban's drag slot"
+    0.8,
+    "+0.1 KiB on 5 Dec 2026: layers are placed in the page only on touch screens (CI's build came 3 B over); +0.1 KiB on 5 Dec 2026: position: a layer wider than the window stays on the screen; +0.6 KiB on 5 Dec 2026: Popups scroll with the page on phones (page placement in placeLayer and useAnchoredLayer), Toast's exit wait and balance, Kanban's drag slot"
   ]
 }
