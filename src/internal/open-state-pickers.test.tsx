@@ -45,10 +45,12 @@ describe('a popup field takes open, defaultOpen and onOpenChange, as every overl
       }
       await render(<App />);
       await userEvent.click(box(name).querySelector<HTMLElement>(trigger)!);
-      expect(heard).toEqual([[true, 'trigger']]);
+      // DatePicker and DateRangePicker ask once their calendar has loaded (a chunk of its own), so the ask can come a
+      // moment after the press: wait for it.
+      await expect.poll(() => heard).toEqual([[true, 'trigger']]);
       expect(expanded(name)).toBe('false');
       await userEvent.click(box('yes-' + name));
-      expect(expanded(name)).toBe('true');
+      await expect.poll(() => expanded(name)).toBe('true');
     });
     test(`${name}: open, a press outside asks to close with reason 'outside'`, async () => {
       const heard: Array<[boolean, string]> = [];

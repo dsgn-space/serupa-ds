@@ -227,7 +227,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   // A press in a number field (inputs) is the field's: it places the caret, it doesn't move a thumb.
   const inField = (t: EventTarget) => t instanceof Element && !!t.closest('.srp-slider__input');
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => { if (rest.onPointerMove) rest.onPointerMove(e); if (drag.current != null) set(drag.current, fromPoint(e.clientX, e.clientY)); };
-  const end = (e: React.PointerEvent<HTMLDivElement>) => { if (drag.current == null) return; drag.current = null; if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); if (latestRef.current.some((v, k) => v !== from.current[k])) commit(); };
+  const end = (e: React.PointerEvent<HTMLDivElement>) => { if (rest.onPointerUp) rest.onPointerUp(e); if (drag.current == null) return; drag.current = null; if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); if (latestRef.current.some((v, k) => v !== from.current[k])) commit(); };
   // The browser took the press for a scroll of the page (touch-action: pan-y): the thumb goes back, and nothing commits.
   const cancel = (e: React.PointerEvent<HTMLDivElement>) => { if (rest.onPointerCancel) rest.onPointerCancel(e); const i = drag.current; if (i == null) return; drag.current = null; set(i, at(from.current, i)); };
   // Your onKeyDown runs first, on the root as the key goes down to the focused part (the capture phase), so its

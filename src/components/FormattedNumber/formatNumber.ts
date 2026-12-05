@@ -33,7 +33,8 @@ function resolve(value: number | bigint, o: FormatNumberOptions): [number | bigi
       // one decimal under 10 (1.5 MB), none above (820 kB) or for bytes.
       // A value that rounds up to 1000 steps up too, so 999,999 is "1 MB", not "1,000 kB".
       let n = Math.abs(Number(value)), i = 0;
-      const digits = () => (own.maximumFractionDigits != null ? own.maximumFractionDigits : i && n < 10 ? 1 : 0);
+      // At least the minimum asked for: a maximum under minimumFractionDigits is a RangeError, and the unit was lost.
+      const digits = () => (own.maximumFractionDigits != null ? own.maximumFractionDigits : Math.max(i && n < 10 ? 1 : 0, own.minimumFractionDigits ?? 0));
       const rounded = () => { const f = 10 ** Math.min(20, Math.max(0, digits())); return Math.round(n * f) / f; };
       while ((n >= 1000 || rounded() >= 1000) && i < BYTES.length - 1) { n /= 1000; i++; }
       const signed = Number(value) < 0 ? -n : n;

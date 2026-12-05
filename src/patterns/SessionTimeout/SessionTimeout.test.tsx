@@ -250,3 +250,49 @@ describe('Patterns/Session time-out', () => {
     expect(timeLeft(60)).toBe('1 minute');
   });
 });
+
+describe('Patterns/Session time-out: onExtend that is slow, throws or fails (bug hunt C50)', () => {
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const failed = () => document.body.textContent.includes('Couldn’t keep you signed in');
+
+  test('Sign out while "Stay signed in" is still waiting stays signed out when onExtend answers', async () => {
+    let answer: () => void = () => {}, asked = 0;
+    const screen = await render(<SessionTimeout duration={30} warnBefore={29} onExtend={() => new Promise<void>((r) => { asked++; answer = r; })} />);
+    await vi.waitFor(() => expect(latin(active().textContent)).toBe('Stay signed in'), WAIT);
+    await userEvent.keyboard('{Enter}');
+    expect(asked).toBe(1);
+    await screen.getByRole('button', { name: 'Sign out' }).click();
+    await expect.element(screen.getByRole('button', { name: 'Sign in again' })).toBeVisible();
+    answer();
+    await wait(200);
+    expect(document.body.textContent).toContain('You’ve signed out');
+  });
+
+  test('an onExtend that throws at once is asked again on the next activity', async () => {
+    let calls = 0;
+    await render(<SessionTimeout duration={100} warnBefore={10} activityEvery={0} onExtend={() => { calls++; if (calls === 1) throw new Error('offline'); }} />);
+    window.addEventListener('error', (e) => e.preventDefault(), { once: true });
+    await userEvent.keyboard('a');
+    await wait(50);
+    await userEvent.keyboard('b');
+    await vi.waitFor(() => expect(calls).toBe(2), WAIT);
+  });
+
+  test('a failing onExtend is asked at most once every activityEvery seconds, not on every key', async () => {
+    let calls = 0;
+    await render(<SessionTimeout duration={100} warnBefore={10} activityEvery={1} onExtend={() => { calls++; return Promise.reject(new Error('offline')); }} />);
+    await wait(1100);
+    for (const k of 'abc') { await userEvent.keyboard(k); await wait(50); }
+    expect(calls).toBe(1);
+  });
+
+  test('after a failed "Stay signed in" and signing in again, the next warning doesn\'t say it failed', async () => {
+    const screen = await render(<SessionTimeout duration={3} warnBefore={2} onExtend={() => Promise.reject(new Error('offline'))} />);
+    await vi.waitFor(() => expect(latin(active().textContent)).toBe('Stay signed in'), WAIT);
+    await userEvent.keyboard('{Enter}');
+    await vi.waitFor(() => expect(failed()).toBe(true), WAIT);
+    await screen.getByRole('button', { name: 'Sign in again' }).click();
+    await vi.waitFor(() => expect(latin(active().textContent)).toBe('Stay signed in'), WAIT);
+    expect(failed()).toBe(false);
+  });
+});

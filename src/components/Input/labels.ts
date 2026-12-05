@@ -36,7 +36,7 @@ export const id: InputLabels = {
   invalidValue: (p) => {
     switch (p.reason) {
       case 'valueMissing': return 'Isi kolom ini.';
-      case 'typeMismatch': return p.type === 'email' ? 'Masukkan alamat email yang benar.' : 'Masukkan nilai yang benar.';
+      case 'typeMismatch': return p.type === 'email' ? 'Masukkan alamat email yang benar.' : p.type === 'url' ? 'Masukkan URL yang benar.' : 'Masukkan nilai yang benar.';
       case 'badInput': return 'Masukkan angka.';
       case 'tooShort': return 'Minimal ' + p.minLength + ' karakter (sekarang ' + p.length + ').';
       case 'tooLong': return 'Maksimal ' + p.maxLength + ' karakter (sekarang ' + p.length + ').';
@@ -44,6 +44,7 @@ export const id: InputLabels = {
       case 'rangeOverflow': return 'Nilai harus ' + p.max + ' atau kurang.';
       case 'stepMismatch': return 'Masukkan nilai kelipatan ' + p.step + '.';
       case 'patternMismatch': return 'Ikuti format yang diminta.' + (p.title ? ' ' + p.title : '');
+      default: return '';
     }
   },
 };

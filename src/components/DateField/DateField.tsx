@@ -106,7 +106,8 @@ function read(p: Parts, min?: string, max?: string): { value: string; problem: D
     why = !v ? `missing-${k}` : !/^\d+$/.test(v) || (k === 'day' && (n < 1 || n > 31)) || (k === 'month' && (n < 1 || n > 12)) || (k === 'year' && v.length < 4) ? k : undefined;
     if (why) { at = k; break; }
   }
-  if (missing.length) return { value: '', problem: missing.length === 3 ? 'empty' : `missing-${missing[0] ?? 'day'}`, parts: missing, why, at: [at] };
+  // All three empty is 'empty' above: a year begun (20) with the rest empty is a missing day.
+  if (missing.length) return { value: '', problem: `missing-${missing[0] ?? 'day'}`, parts: missing, why, at: [at] };
   const bad = (['day', 'month', 'year'] as const).filter((k) => !/^\d+$/.test(t[k]) || (k === 'month' && (+t.month < 1 || +t.month > 12)) || (k === 'day' && (+t.day < 1 || +t.day > 31)));
   if (bad.length) return { value: '', problem: 'not-a-date', parts: bad, why, at: [at] };
   const d = new Date(2000, 0, 1);
@@ -216,16 +217,26 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
   });
   // Focus leaving shows the message, but a press that took focus away (on Next, on Send) is let go first: the message
   // line would move what's under the pointer, and the click would miss it.
+  // The press ends at its pointerup, with or without a click (dragged off what was pressed): the message waits for
+  // the click that comes with it, then shows.
+  const waiting = React.useRef<(() => void) | null>(null);
   const check = () => {
     if (!pressed.current) { setChecked(true); return; }
-    const later = () => { window.removeEventListener('click', later, true); window.removeEventListener('pointercancel', later, true); setTimeout(() => setChecked(true)); };
-    window.addEventListener('click', later, true); window.addEventListener('pointercancel', later, true);
+    if (waiting.current) return;
+    const later = () => { stopWaiting(); setTimeout(() => setChecked(true)); };
+    waiting.current = later;
+    for (const t of ['pointerup', 'pointercancel'] as const) window.addEventListener(t, later, true);
+  };
+  const stopWaiting = () => {
+    const f = waiting.current;
+    if (f) for (const t of ['pointerup', 'pointercancel'] as const) window.removeEventListener(t, f, true);
+    waiting.current = null;
   };
   const pressed = React.useRef(false);
   React.useEffect(() => {
     const down = () => { pressed.current = true; }, up = () => { pressed.current = false; };
-    window.addEventListener('pointerdown', down, true); window.addEventListener('click', up, true);
-    return () => { window.removeEventListener('pointerdown', down, true); window.removeEventListener('click', up, true); };
+    window.addEventListener('pointerdown', down, true); window.addEventListener('pointerup', up, true); window.addEventListener('pointercancel', up, true);
+    return () => { stopWaiting(); window.removeEventListener('pointerdown', down, true); window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', up, true); };
   }, []);
   const onInvalid = (e: React.FormEvent) => {
     e.preventDefault(); setChecked(true);
@@ -241,7 +252,7 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
   return (
     <div {...rest} ref={(n) => { root.current = n; delegateFocus(n, firstBox); setRef(ref, n); nameRef(n); }} role="group"
       aria-labelledby={labelledBy} aria-describedby={cn(props['aria-describedby'], said && errorId) || undefined}
-      onBlur={(e) => { if (!(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) && (parts.day || parts.month || parts.year)) check(); }}
+      onBlur={(e) => { props.onBlur?.(e); if (!(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) && (parts.day || parts.month || parts.year)) check(); }}
       className={cn('srp-date-field', disabled && 'srp-date-field--disabled', props.className)} data-disabled={disabled ? '' : undefined} data-component="date-field">
       <FieldContext.Provider value={null}>
         {order.map((k) => (
