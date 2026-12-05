@@ -1285,6 +1285,347 @@
           "cssVar": "--chart-gap"
         }
       }
+    },
+    "background": {
+      "$type": "color",
+      "$value": "{color.bg}",
+      "$description": "Deprecated: the old name of `bg`.",
+      "$deprecated": "Renamed `bg` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--background"
+        }
+      }
+    },
+    "border-disabled": {
+      "$type": "color",
+      "$value": "{color.border-control}",
+      "$description": "Deprecated: the old name of `border-control`.",
+      "$deprecated": "Renamed `border-control` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--border-disabled"
+        }
+      }
+    },
+    "border-picture": {
+      "$type": "color",
+      "$value": "{color.picture-edge}",
+      "$description": "Deprecated: the old name of `picture-edge`.",
+      "$deprecated": "Renamed `picture-edge` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--border-picture"
+        }
+      }
+    },
+    "control": {
+      "$type": "color",
+      "$value": "{color.bg-sunken}",
+      "$description": "Deprecated: the old name of `bg-sunken`.",
+      "$deprecated": "Renamed `bg-sunken` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--control"
+        }
+      }
+    },
+    "control-disabled": {
+      "$type": "color",
+      "$value": "{color.bg-control-disabled}",
+      "$description": "Deprecated: the old name of `bg-control-disabled`.",
+      "$deprecated": "Renamed `bg-control-disabled` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--control-disabled"
+        }
+      }
+    },
+    "control-hover": {
+      "$type": "color",
+      "$value": "{color.bg-control-hover}",
+      "$description": "Deprecated: the old name of `bg-control-hover`.",
+      "$deprecated": "Renamed `bg-control-hover` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--control-hover"
+        }
+      }
+    },
+    "control-pressed": {
+      "$type": "color",
+      "$value": "{color.bg-control-pressed}",
+      "$description": "Deprecated: the old name of `bg-control-pressed`.",
+      "$deprecated": "Renamed `bg-control-pressed` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--control-pressed"
+        }
+      }
+    },
+    "control-raised": {
+      "$type": "color",
+      "$value": "{color.bg-sunken}",
+      "$description": "Deprecated: the old name of `bg-sunken`.",
+      "$deprecated": "Renamed `bg-sunken` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--control-raised"
+        }
+      }
+    },
+    "control-raised-disabled": {
+      "$type": "color",
+      "$value": "{color.bg-control-disabled}",
+      "$description": "Deprecated: the old name of `bg-control-disabled`.",
+      "$deprecated": "Renamed `bg-control-disabled` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--control-raised-disabled"
+        }
+      }
+    },
+    "control-raised-hover": {
+      "$type": "color",
+      "$value": "{color.bg-control-hover}",
+      "$description": "Deprecated: the old name of `bg-control-hover`.",
+      "$deprecated": "Renamed `bg-control-hover` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--control-raised-hover"
+        }
+      }
+    },
+    "control-raised-pressed": {
+      "$type": "color",
+      "$value": "{color.bg-control-pressed}",
+      "$description": "Deprecated: the old name of `bg-control-pressed`.",
+      "$deprecated": "Renamed `bg-control-pressed` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--control-raised-pressed"
+        }
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.fg}",
+      "$description": "Deprecated: the old name of `fg`.",
+      "$deprecated": "Renamed `fg` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text"
+        }
+      }
+    },
+    "text-brand": {
+      "$type": "color",
+      "$value": "{color.fg-brand}",
+      "$description": "Deprecated: the old name of `fg-brand`.",
+      "$deprecated": "Renamed `fg-brand` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-brand"
+        }
+      }
+    },
+    "text-brand-hover": {
+      "$type": "color",
+      "$value": "{color.fg-brand-hover}",
+      "$description": "Deprecated: the old name of `fg-brand-hover`.",
+      "$deprecated": "Renamed `fg-brand-hover` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-brand-hover"
+        }
+      }
+    },
+    "text-danger": {
+      "$type": "color",
+      "$value": "{color.fg-danger}",
+      "$description": "Deprecated: the old name of `fg-danger`.",
+      "$deprecated": "Renamed `fg-danger` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-danger"
+        }
+      }
+    },
+    "text-disabled": {
+      "$type": "color",
+      "$value": "{color.fg-muted}",
+      "$description": "Deprecated: the old name of `fg-muted`.",
+      "$deprecated": "Renamed `fg-muted` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-disabled"
+        }
+      }
+    },
+    "text-info": {
+      "$type": "color",
+      "$value": "{color.fg-info}",
+      "$description": "Deprecated: the old name of `fg-info`.",
+      "$deprecated": "Renamed `fg-info` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-info"
+        }
+      }
+    },
+    "text-inverse": {
+      "$type": "color",
+      "$value": "{color.fg-inverse}",
+      "$description": "Deprecated: the old name of `fg-inverse`.",
+      "$deprecated": "Renamed `fg-inverse` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-inverse"
+        }
+      }
+    },
+    "text-link-visited": {
+      "$type": "color",
+      "$value": "{color.fg-link-visited}",
+      "$description": "Deprecated: the old name of `fg-link-visited`.",
+      "$deprecated": "Renamed `fg-link-visited` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-link-visited"
+        }
+      }
+    },
+    "text-muted": {
+      "$type": "color",
+      "$value": "{color.fg-muted}",
+      "$description": "Deprecated: the old name of `fg-muted`.",
+      "$deprecated": "Renamed `fg-muted` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-muted"
+        }
+      }
+    },
+    "text-on-brand": {
+      "$type": "color",
+      "$value": "{color.fg-on-brand}",
+      "$description": "Deprecated: the old name of `fg-on-brand`.",
+      "$deprecated": "Renamed `fg-on-brand` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-on-brand"
+        }
+      }
+    },
+    "text-on-danger": {
+      "$type": "color",
+      "$value": "{color.fg-on-status}",
+      "$description": "Deprecated: the old name of `fg-on-status`.",
+      "$deprecated": "Renamed `fg-on-status` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-on-danger"
+        }
+      }
+    },
+    "text-on-info": {
+      "$type": "color",
+      "$value": "{color.fg-on-status}",
+      "$description": "Deprecated: the old name of `fg-on-status`.",
+      "$deprecated": "Renamed `fg-on-status` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-on-info"
+        }
+      }
+    },
+    "text-on-success": {
+      "$type": "color",
+      "$value": "{color.fg-on-status}",
+      "$description": "Deprecated: the old name of `fg-on-status`.",
+      "$deprecated": "Renamed `fg-on-status` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-on-success"
+        }
+      }
+    },
+    "text-on-warning": {
+      "$type": "color",
+      "$value": "{color.fg-on-status}",
+      "$description": "Deprecated: the old name of `fg-on-status`.",
+      "$deprecated": "Renamed `fg-on-status` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-on-warning"
+        }
+      }
+    },
+    "text-secondary": {
+      "$type": "color",
+      "$value": "{color.fg-secondary}",
+      "$description": "Deprecated: the old name of `fg-secondary`.",
+      "$deprecated": "Renamed `fg-secondary` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-secondary"
+        }
+      }
+    },
+    "text-success": {
+      "$type": "color",
+      "$value": "{color.fg-success}",
+      "$description": "Deprecated: the old name of `fg-success`.",
+      "$deprecated": "Renamed `fg-success` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-success"
+        }
+      }
+    },
+    "text-warning": {
+      "$type": "color",
+      "$value": "{color.fg-warning}",
+      "$description": "Deprecated: the old name of `fg-warning`.",
+      "$deprecated": "Renamed `fg-warning` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-warning"
+        }
+      }
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{color.bg-control-sunken}",
+      "$description": "Deprecated: the old name of `bg-control-sunken`.",
+      "$deprecated": "Renamed `bg-control-sunken` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--track"
+        }
+      }
+    },
+    "track-hover": {
+      "$type": "color",
+      "$value": "{color.bg-control-sunken-hover}",
+      "$description": "Deprecated: the old name of `bg-control-sunken-hover`.",
+      "$deprecated": "Renamed `bg-control-sunken-hover` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--track-hover"
+        }
+      }
+    },
+    "track-pressed": {
+      "$type": "color",
+      "$value": "{color.bg-control-sunken-pressed}",
+      "$description": "Deprecated: the old name of `bg-control-sunken-pressed`.",
+      "$deprecated": "Renamed `bg-control-sunken-pressed` in 21.0.0. Removed in 22.0.0.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--track-pressed"
+        }
+      }
     }
   }
 }

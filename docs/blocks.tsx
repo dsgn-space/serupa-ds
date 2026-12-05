@@ -497,13 +497,14 @@ export function LabelTable() {
 /* eslint-enable jsx-a11y-x/no-redundant-roles, jsx-a11y-x/no-interactive-element-to-noninteractive-role */
 
 const LEVELS: [string, string, string, string][] = [
-  ['Page', 'bg-sunken', 'transparent', 'none'], ['Resting', 'bg-raised', 'border', 'shadow-xs'], ['Raised', 'bg-overlay', 'border', 'shadow-md'],
-  ['Floating', 'bg-overlay', 'border-raised', 'shadow-lg'], ['Modal', 'bg-overlay', 'border-raised', 'shadow-xl'],
+  ['-1 · Sunken', 'bg-sunken', 'transparent', 'none'], ['1 · Raised', 'bg-raised', 'border', 'shadow-xs'], ['2 · Overlay, lifted', 'bg-overlay', 'border', 'shadow-md'],
+  ['3 · Overlay, floating', 'bg-overlay', 'border-raised', 'shadow-lg'], ['4 · Overlay, modal', 'bg-overlay', 'border-raised', 'shadow-xl'],
 ];
-/** The elevation levels drawn with their tokens, on a light and a dark page side by side. */
+/** The elevation levels drawn with their tokens, on a light and a dark page (bg) side by side. */
 export function ElevationLevels() {
   return <div data-token-sheet="elevation-levels" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16, margin: '16px 0 24px' }}>
-    {(['light', 'dark'] as const).map((mode) => <div key={mode} data-theme={`blue-${mode}`} style={{ background: 'var(--bg-sunken)', color: 'var(--fg)', padding: 24, borderRadius: 8, border: '1px solid var(--border)', display: 'grid', gap: 16 }}>
+    {(['light', 'dark'] as const).map((mode) => <div key={mode} data-theme={`blue-${mode}`} style={{ background: 'var(--bg)', color: 'var(--fg)', padding: 24, borderRadius: 8, border: '1px solid var(--border)', display: 'grid', gap: 16 }}>
+      <div style={{ fontSize: 14 }}><strong>0 · Page</strong> <span style={{ color: 'var(--fg-muted)' }}>{mode}: <code>bg</code></span></div>
       {LEVELS.map(([name, bg, edge, shadow]) => <div key={name} style={{ background: `var(--${bg})`, border: `1px solid ${edge === 'transparent' ? 'transparent' : `var(--${edge})`}`, boxShadow: shadow === 'none' ? 'none' : `var(--${shadow})`, borderRadius: 8, padding: '12px 16px', fontSize: 14 }}>
         <strong>{name}</strong> <span style={{ color: 'var(--fg-muted)' }}>{mode}: <code>{bg}</code>{shadow !== 'none' && <>, <code>{shadow}</code></>}</span>
       </div>)}
@@ -525,7 +526,8 @@ function resolve(value: Token['value'], theme: string, depth = 0): string {
 // A themed token in one theme, as the palette color it reads (ref) and the color that comes out; with more contrast,
 // its contrastMore value where it has one.
 function themedValue(t: Themed, theme: string, more: boolean) {
-  const raw = (more && t.contrastMore?.[theme]) || t.value[theme];
+  // contrastMore is keyed by theme for a brand's colors, and by mode alone ("light", "dark") for the rest.
+  const raw = (more && (t.contrastMore?.[theme] ?? t.contrastMore?.[themeParts(theme).mode])) || t.value[theme];
   return { ref: String(raw).replace(/[{}]/g, ''), value: resolve(raw, theme) };
 }
 type Facts = Awaited<ReturnType<typeof loadFacts>>;
@@ -598,7 +600,7 @@ export function TokenExplorer() {
   // sb-unstyled: keeps Storybook's docs styles off the controls.
   return <div className="sb-unstyled" style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-token-explorer>
     <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 11rem), 1fr))', alignItems: 'end' }}>
-      <div style={{ gridColumn: '1 / -1', maxWidth: 360 }}><Field label="Find a token"><SearchInput placeholder="Such as primary or Button" value={q} onChange={(e) => setQ(e.target.value)} /></Field></div>
+      <div style={{ gridColumn: '1 / -1', maxWidth: 360 }}><Field label="Find a token"><SearchInput placeholder="Such as bg-brand or Button" value={q} onChange={(e) => setQ(e.target.value)} /></Field></div>
       {select('Brand', brand, setBrand, 'All brands', BRANDS)}
       {select('Mode', mode, setMode, 'All modes', MODES)}
       {select('Category', category, setCategory, 'All categories', Object.entries(CATEGORY))}

@@ -108,6 +108,10 @@ function ColorPickerRender({ ref, ...props }: ColorPickerProps & React.RefAttrib
 
   // The last color given to onValueCommit, so a commit fires once per real change.
   const committed = React.useRef(value);
+  // The last color the picker chose itself. A value that differs is the parent's (a reset, say): the next pick that
+  // changes it is a commit again.
+  const chosen = React.useRef(value);
+  React.useEffect(() => { if (value !== chosen.current) { committed.current = value; chosen.current = value; } }, [value]);
   const commit = (v: string) => {
     if (v === committed.current) return;
     committed.current = v;
@@ -124,6 +128,7 @@ function ColorPickerRender({ ref, ...props }: ColorPickerProps & React.RefAttrib
     const v = normalizeHex(hex);
     if (!v) return;
     if (!controlled) setOwn(v);
+    chosen.current = v;
     if (v !== value && props.onValueChange) props.onValueChange(v);
     if (final) commit(v);
     if (focus && root.current) {

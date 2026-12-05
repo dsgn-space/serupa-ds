@@ -248,3 +248,11 @@ describe('useToastHistory', () => {
     }
   });
 });
+
+describe('NotificationCenter snap points (bug hunt C27)', () => {
+  test('a bottom sheet takes snapPoints and defaultSnap, as a Drawer does', async () => {
+    await render(<NotificationCenter open items={list} placement="bottom" snapPoints={[0.5, 1]} defaultSnap={0} />);
+    await expect.poll(() => !!drawer()).toBe(true);
+    expect(drawer()!.classList.contains('srp-drawer--snaps')).toBe(true);
+  });
+});

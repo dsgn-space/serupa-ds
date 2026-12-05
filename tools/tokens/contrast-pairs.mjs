@@ -69,10 +69,10 @@ const LISTED = [
   ['fg-brand', 'bg-overlay', 4.5, 'Brand text and icons in a popover or dialog (a Select\'s tick, a link in a Dialog)'],
   ['fg-brand', 'bg-raised', 4.5, 'Brand text and icons on a raised card'],
   ['border-danger', 'bg', 3, 'Destructive secondary button border'],
-  // The resting field border is soft by design (zinc-300 in light, zinc-700 in dark): below the 3:1 WCAG 1.4.11 asks
-  // of a control's boundary, a deliberate exception. These pairs hold it to 1.3:1, so it never fades out entirely; the
-  // focus ring and more contrast keep 3:1. border-control, the edge of other controls, is soft by design too (zinc-300 in light,
-  // zinc-600 in dark) and held to 1.3:1 the same way.
+  // The resting control border (border-control) is soft by design (black at 15% in light, white at 15% in dark, so it
+  // follows the surface): below the 3:1 WCAG 1.4.11 asks of a control's boundary, a deliberate exception. These pairs
+  // hold it to 1.3:1, so it never fades out entirely; the focus ring and more contrast keep 3:1. Foundations and the
+  // ACR state its floor in each mode, which tools/test/foundation.mjs keeps in step with the tokens.
   ['border-control', 'bg-control', 1.3, 'Field border, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
   ['border-control', 'bg', 1.3, 'Field border on the page, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
   ['focus-ring', 'bg-control', 3, 'The focus ring on a field'],

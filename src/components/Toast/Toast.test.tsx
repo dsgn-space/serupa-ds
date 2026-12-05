@@ -1024,3 +1024,51 @@ describe('Toaster inside a shadow root (GR60)', () => {
     await expect.poll(() => Math.round(window.innerHeight - toasts()[0]!.getBoundingClientRect().bottom)).toBe(16);
   });
 });
+
+describe('Toast: a toast replaced by its id (bug hunt C30)', () => {
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  test('one that closes fades out with what it said last', async () => {
+    await withMotion(async () => {
+      await render(<App />);
+      React.act(() => { toast({ id: 'sv', title: 'Saving…', duration: 0 }); });
+      await landed();
+      React.act(() => { toast({ id: 'sv', title: 'Saved', duration: 0 }); });
+      await landed();
+      React.act(() => { toast.dismiss('sv'); });
+      expect(titles()).toEqual(['Saved']);
+    });
+  });
+
+  test('a plain toast that replaces an undo toast takes its Undo away: the undo key no longer undoes, and the action is done', async () => {
+    await render(<App />);
+    let undone = 0, commits = 0;
+    React.act(() => { toast.undo({ id: 'tr', title: 'Moved to trash', commit: () => { commits++; }, onUndo: () => { undone++; } }); });
+    React.act(() => { toast({ id: 'tr', title: 'Something else', duration: 0 }); });
+    expect(commits).toBe(1);
+    document.body.focus();
+    await userEvent.keyboard(isApple() ? '{Meta>}z{/Meta}' : '{Control>}z{/Control}');
+    expect(undone).toBe(0);
+  });
+
+  test('turning autoDismiss on gives an open toast the Toaster\'s whole time, not none', async () => {
+    const screen = await render(<Toaster duration={2000} autoDismiss={false} />);
+    await away();
+    React.act(() => { toast('Stays a while'); });
+    await wait(100);
+    await screen.rerender(<Toaster duration={2000} />);
+    await wait(300);
+    expect(titles()).toEqual(['Stays a while']);
+  });
+
+  test('one shown again while it fades out is back in the flow', async () => {
+    await withMotion(async () => {
+      await render(<App />);
+      React.act(() => { toast({ id: 'bk', title: 'Back', duration: 0 }); });
+      await landed();
+      React.act(() => { toast.dismiss('bk'); });
+      await expect.poll(() => toasts()[0]?.hasAttribute('data-gone')).toBe(true);
+      React.act(() => { toast({ id: 'bk', title: 'Back', duration: 0 }); });
+      await expect.poll(() => [toasts().length, toasts()[0]!.hasAttribute('data-gone'), toasts()[0]!.style.top]).toEqual([1, false, '']);
+    });
+  });
+});

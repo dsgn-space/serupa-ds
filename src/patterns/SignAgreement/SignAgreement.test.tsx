@@ -67,3 +67,17 @@ describe('Patterns/Sign agreement', () => {
     expect(onSign).toHaveBeenLastCalledWith(expect.objectContaining({ method: 'type', name: 'Ana Lima' }));
   });
 });
+
+describe('Patterns/Sign agreement: a second press while signing (Audit 5)', () => {
+  test('signs once', async () => {
+    const onSign = vi.fn(() => new Promise<void>(() => {}));
+    const screen = await render(<SignAgreement onSign={onSign} />);
+    await screen.getByRole('checkbox', { name: /I’ve read the agreement/ }).click();
+    await screen.getByRole('radio', { name: 'Type' }).click();
+    await screen.getByRole('textbox', { name: /Full name/ }).fill('Ana Lima');
+    const form = (screen.getByRole('button', { name: 'Sign the agreement' }).element() as HTMLButtonElement).form!;
+    form.requestSubmit(); form.requestSubmit();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSign).toHaveBeenCalledTimes(1);
+  });
+});

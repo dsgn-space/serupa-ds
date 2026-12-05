@@ -148,7 +148,7 @@ export function ListDetail({ messages = demo, defaultSelected, onSelect, loading
   ) : null;
 
   return (
-    <AppShell background="muted" header={<header className="border-b border-border px-4 py-3">
+    <AppShell background="muted" header={<header className="border-b border-border bg-bg-raised px-4 py-3">
       <p className="m-0 text-base font-semibold">Acme</p>
     </header>}>
       <Center maxWidth="container-6xl" padded={false}>

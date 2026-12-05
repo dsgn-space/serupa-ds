@@ -237,3 +237,13 @@ describe('Tour', () => {
     });
   });
 });
+
+describe('Tour ending on a step with no target (bug hunt C33)', () => {
+  test('its panel leaves the top layer', async () => {
+    const centered: TourStep[] = [{ title: 'Welcome', content: 'A look around' }];
+    const { rerender } = await render(<Page steps={centered} open />);
+    await expect.poll(() => el('t').matches(':popover-open')).toBe(true);
+    await rerender(<Page steps={centered} open={false} />);
+    await expect.poll(() => el('t').matches(':popover-open')).toBe(false);
+  });
+});

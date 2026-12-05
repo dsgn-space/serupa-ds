@@ -145,15 +145,19 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
     change({ ...Object.fromEntries(ids.map((id) => [id, blankDays()])), ...lastWeek });
     announce('Copied last week’s hours.');
   };
+  // One sending at a time: a second press before the first answers sends nothing.
+  const inFlight = React.useRef(false);
   const send = (e: React.FormEvent) => {
     e.preventDefault();
+    if (inFlight.current) return;
     setFailed(false);
     const found = weekProblems(hours, dayLong);
     setProblems(found);
     setTries((t) => t + 1);
     if (Object.keys(found).length) return;
     setBusy(true);
-    void Promise.resolve().then(() => onSend?.(hours, note.trim())).then(() => setSent(true), () => setFailed(true)).finally(() => setBusy(false));
+    inFlight.current = true;
+    void Promise.resolve().then(() => onSend?.(hours, note.trim())).then(() => setSent(true), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
   // The week as one range, its shared month and year said once: "February 9 – 15, 2026", "9.–15. Februar 2026".
@@ -165,7 +169,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#timesheets">Timesheets</Link>
       </header>

@@ -85,3 +85,17 @@ describe('Patterns/Product compare', () => {
     await expect.poll(() => document.querySelectorAll('thead th[scope="col"]').length).toBe(products.length + 1);
   });
 });
+
+describe('Patterns/Product compare: a second press (Audit 5)', () => {
+  test('Add to cart asks once while the cart answers, and Remove removes once', async () => {
+    const onAddToCart = vi.fn(() => new Promise<void>(() => {}));
+    const onRemove = vi.fn();
+    const screen = await render(<ProductCompare onAddToCart={onAddToCart} onRemove={onRemove} />);
+    const press = (name: string) => { const b = screen.getByRole('button', { name }).element() as HTMLButtonElement; b.click(); b.click(); };
+    press('Add to cart: Calm 300');
+    press('Remove: Calm 200');
+    await new Promise((r) => setTimeout(r, 50));
+    expect([onAddToCart.mock.calls.length, onRemove.mock.calls.length]).toEqual([1, 1]);
+    expect(screen.getByRole('button', { name: 'Add to cart: Calm 300' }).element().getAttribute('aria-busy')).toBe('true');
+  });
+});

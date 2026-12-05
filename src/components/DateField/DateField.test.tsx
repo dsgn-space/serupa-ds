@@ -270,4 +270,28 @@ describe('DateField', () => {
     }
     document.documentElement.removeAttribute('data-theme');
   });
+  test('a year begun with the day and month empty is a missing day, not empty (bug hunt C16)', async () => {
+    const seen: DateFieldChangeDetails['problem'][] = [];
+    await render(<SerupaProvider locale="en-GB"><DateField aria-label="Date" onValueChange={(_v, d) => seen.push(d.problem)} /></SerupaProvider>);
+    await userEvent.type(box('Year'), '20');
+    expect(seen.at(-1)).toBe('missing-day');
+  });
+
+  test('its own onBlur runs as focus leaves (bug hunt C17)', async () => {
+    const onBlur = vi.fn();
+    await render(<><DateField aria-label="Birthday" onBlur={onBlur} /><button id="c17-next">Next</button></>);
+    await userEvent.click(box('Day'));
+    await userEvent.click(el('c17-next'));
+    expect(onBlur).toHaveBeenCalled();
+  });
+
+  test('a press that leaves the boxes and is let go without a click still shows the message (Audit 5 CMP-06)', async () => {
+    await render(<SerupaProvider locale="en-GB"><DateField id="c06" aria-label="Date" /><button id="c06-next">Next</button></SerupaProvider>);
+    await userEvent.type(box('Day'), '31');
+    const next = el('c06-next');
+    next.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 1 }));
+    next.focus();
+    window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 1 }));
+    await expect.poll(() => el('c06').getAttribute('aria-describedby') || '').toContain('error');
+  });
 });

@@ -451,3 +451,20 @@ describe('ColorPicker', () => {
     expect([radios().every((r) => r.disabled), hex().disabled]).toEqual([true, true]);
   });
 });
+
+describe('ColorPicker, controlled, put back by its parent (bug hunt C18)', () => {
+  test('picking the same color again after the parent reset it is a commit again', async () => {
+    const commits: string[] = [];
+    function App() {
+      const [v, set] = React.useState('#1d4ed8');
+      return <><ColorPicker aria-label="C" swatches={SW} value={v} onValueChange={set} onValueCommit={(c) => commits.push(c)} />
+        <button id="c18-reset" onClick={() => set('#1d4ed8')}>reset</button></>;
+    }
+    await render(<App />);
+    await userEvent.click(swatch('Yellow'));
+    await userEvent.click(el('c18-reset'));
+    await expect.poll(() => swatch('Blue').getAttribute('aria-checked')).toBe('true');
+    await userEvent.click(swatch('Yellow'));
+    expect(commits).toEqual(['#fde047', '#fde047']);
+  });
+});

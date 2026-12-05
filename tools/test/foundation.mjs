@@ -28,7 +28,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { HERE, projectArg, report, done } from './lib.mjs';
-import { PAIRS, FILL_SURFACES } from '../tokens/contrast-pairs.mjs';
+import { PAIRS, FILL_SURFACES, CONTROL_SURFACES } from '../tokens/contrast-pairs.mjs';
 import { toSource, fromSource } from '../tokens/source.mjs';
 import { THEMES as SHOWN_THEMES } from '../design-qa.mjs';
 import { isDeepStrictEqual } from 'node:util';
@@ -242,6 +242,14 @@ for (const th of THEMES) for (const bg of FILL_SURFACES) {
   if (Math.max(r, e) < 3) bare.push(`${th}: bg-brand on ${bg} ${r.toFixed(2)}:1, border-brand ${e.toFixed(2)}:1`);
 }
 check(`a brand fill is 3:1 on ${FILL_SURFACES.length} surfaces in all ${THEMES.length} themes, by itself or with border-brand`, !bare.length, bare.slice(0, 8).join('; '));
+// The resting field border's floor in each mode, over the surfaces a control sits on, is what Foundations ("Form
+// fields") and the ACR (1.4.11) say it is. Both still gave the numbers from before the backgrounds were restacked
+// (1.5:1 in dark, where black bg-sunken gives 1.39:1).
+const floor = (mode) => Math.min(...THEMES.filter((th) => th.endsWith('-' + mode)).flatMap((th) => CONTROL_SURFACES.map((bg) => { const back = resolve(bg, th); return ratio(blend(resolve('border-control', th), back), back); })));
+const said = (mode) => (Math.floor(floor(mode) * 100) / 100).toFixed(2);
+const fieldText = read('docs/foundations.md'), acrText = read('docs/acr.json');
+const wantF = `${said('light')}:1 or more in light and ${said('dark')}:1 or more in dark`;
+check('Foundations and the ACR give the resting field border\'s floor the tokens give', fieldText.includes(wantF) && acrText.includes(`(${wantF})`), `the tokens give ${wantF}`);
 
 // 9. responsive variants use the breakpoint tokens
 const SCR = Object.fromEntries(groups.layout.tokens.filter((x) => x.name.startsWith('screen-')).map((x) => [x.name.slice(7), x.value]));

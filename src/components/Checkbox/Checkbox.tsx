@@ -77,6 +77,8 @@ interface GroupState {
   disabled: boolean;
   required: boolean;
   readOnly: boolean;
+  /** Counts the form's resets: a reset puts each box's checked back to its default, so every box draws again. */
+  resets: number;
   /** The boxes in the group, in the order they mounted, and which are disabled (select-all leaves those as they are). */
   boxes: Map<string, boolean>;
 }
@@ -92,7 +94,7 @@ interface GroupContextValue {
 
 /** What a box draws from the group, as one string: it changes only when that box has to draw again. */
 function boxView(g: GroupState, key: string, all: boolean): string {
-  const head = [g.name, g.size, g.variant, g.invalid, g.disabled, g.required, g.readOnly].join('|');
+  const head = [g.name, g.size, g.variant, g.invalid, g.disabled, g.required, g.readOnly, g.resets].join('|');
   if (all) {
     let enabled = 0, on = 0;
     g.boxes.forEach((dis, k) => { if (!dis) { enabled++; if (g.values.includes(k)) on++; } });
@@ -148,7 +150,7 @@ function CheckboxGroupRender({ ref, ...props }: CheckboxGroupProps & React.RefAt
   delete rest['aria-invalid'];   // it goes on the boxes
   const orientation = props.orientation === 'horizontal' ? 'horizontal' : 'vertical';
   const root = React.useRef<HTMLDivElement | null>(null);
-  const [, rerender] = React.useState(0);
+  const [resets, rerender] = React.useState(0);
   useFormReset(root, function () { if (!controlled) setOwn(props.defaultValue || []); rerender(function (n) { return n + 1; }); });
   // The boxes register as they mount, so select-all knows them all and the values come out in their order.
   const [boxes, setBoxes] = React.useState(() => new Map<string, boolean>());
@@ -168,7 +170,7 @@ function CheckboxGroupRender({ ref, ...props }: CheckboxGroupProps & React.RefAt
   // stand in, so select-all is enabled, and checked or mixed, from the first paint.
   const known = boxes.size ? boxes : childBoxes(props.children, !!props.disabled);
   const around = useControlSize(props.size);   // its own size, else a SerupaProvider's around it
-  const state: GroupState = { name: props.name || autoName, values: raw.map(String), size: around, variant: props.variant, invalid, disabled: !!props.disabled, required: !!props.required, readOnly: !!props.readOnly, boxes: known };
+  const state: GroupState = { name: props.name || autoName, values: raw.map(String), size: around, variant: props.variant, invalid, disabled: !!props.disabled, required: !!props.required, readOnly: !!props.readOnly, resets, boxes: known };
   const api: GroupApi = {
     register(v: string | number, dis: boolean) {
       const k = String(v);

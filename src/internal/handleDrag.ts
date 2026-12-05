@@ -22,6 +22,7 @@ const SLOP = 4;    // px a press moves before it counts as a drag
 /** Scrolls box along one axis when `at` is near its edge (lo to hi), faster the closer it is; true when it moved. */
 export function edgeScroll(box: Element, horizontal: boolean, at: number, lo: number, hi: number): boolean {
   const edge = Math.min(EDGE, (hi - lo) / 4);
+  if (!(edge > 0)) return false;   // no room between the edges: nothing to scroll toward
   const by = at < lo + edge ? -Math.ceil((lo + edge - at) / edge * STEP) : at > hi - edge ? Math.ceil((at - hi + edge) / edge * STEP) : 0;
   if (!by) return false;
   const before = horizontal ? box.scrollLeft : box.scrollTop;
@@ -39,6 +40,7 @@ export function useHandleDrag() {
   const stop = React.useRef<(() => void) | null>(null);
   React.useEffect(() => () => { if (stop.current) stop.current(); }, []);
   const begin = (key: string | number, e: { pointerId: number; clientX: number; clientY: number }, row: Element, h: DragHandlers) => {
+    if (stop.current) stop.current();   // a press still held ends first: its off() clears pointerRef
     const b = row.getBoundingClientRect();
     pointerRef.current = { id: e.pointerId, key, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY, gx: e.clientX - b.left, gy: e.clientY - b.top, moved: false };
     let frame = 0;
@@ -78,7 +80,6 @@ export function useHandleDrag() {
       if (frame) { cancelAnimationFrame(frame); frame = 0; }
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel);
     };
-    if (stop.current) stop.current();
     stop.current = off;
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
   };

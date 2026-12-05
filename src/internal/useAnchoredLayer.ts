@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useIsoLayoutEffect } from './cn';
 import { onFontsLoaded } from './fontsLoaded';
 import { markDismissal } from './layers';
+import { deepActive } from './root';
 import { anchorName, cssLength, firstSide, hideLayer, isRtl, placeLayer, showLayer, type Placement } from './position';
 
 type Ref = React.RefObject<HTMLElement | null>;
@@ -12,12 +13,19 @@ type Ref = React.RefObject<HTMLElement | null>;
 const TOP = ':popover-open, :modal';
 function clippers(a: HTMLElement): Element[] {
   const out: Element[] = [];
-  for (let e = a.parentElement; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+  // Past a shadow root to its host: a box outside it can clip the anchor too.
+  const up = (e: Element): Element | null => e.parentElement ?? (e.parentNode instanceof ShadowRoot ? e.parentNode.host : null);
+  for (let e = up(a); e && e !== document.body && e !== document.documentElement; e = up(e)) {
     const cs = getComputedStyle(e);
     if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') out.push(e);
     if (inTopLayer(e)) break;
   }
   return out;
+}
+/** Whether the event passed through `node`: its composed path, so an event from inside a shadow root counts. */
+function inPath(e: Event, node: Node): boolean {
+  const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+  return path.length ? path.includes(node) : e.target instanceof Node && node.contains(e.target);
 }
 function inTopLayer(e: Element): boolean { try { return e.matches(TOP); } catch { return false; } }
 /** True when the anchor moves only as the page scrolls: nothing between it and the page clips it, is fixed or sticky to
@@ -119,7 +127,7 @@ export function useAnchoredLayer(open: boolean, layer: Ref, anchor: Ref, opts: A
     // Scrolling inside the layer doesn't move it. A scroll places it once a frame, however many scroll events the
     // frame had (each placing reads and writes layout), and the listener is passive, so scrolling never waits on it.
     let frame = 0;
-    const scrolled = (e: Event) => { if (!frame && !(e.target instanceof Node && p.contains(e.target))) frame = requestAnimationFrame(() => { frame = 0; update(); }); };
+    const scrolled = (e: Event) => { if (!frame && !inPath(e, p)) frame = requestAnimationFrame(() => { frame = 0; update(); }); };
     resized();
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(resized) : null;
     if (ro) { ro.observe(p); ro.observe(a); }
@@ -140,12 +148,13 @@ export function useAnchoredLayer(open: boolean, layer: Ref, anchor: Ref, opts: A
   }, [open, layer, anchor, placement, fallback, offsetVar, matchWidth, watch, docked]);
   React.useEffect(() => {
     if (!open) return;
-    const within = (t: EventTarget | null, refs: Array<Ref | undefined>) => refs.some((r) => !!r && !!r.current && t instanceof Node && r.current.contains(t));
+    // By the event's path, not its target: from inside a shadow root, a listener on document sees the host as target.
+    const within = (e: Event, refs: Array<Ref | undefined>) => refs.some((r) => !!r && !!r.current && inPath(e, r.current));
     // A touch outside waits for its click: a finger that drags (a scroll) gets pointercancel and no click.
     let touch = false;
     const down = (e: PointerEvent) => {
       touch = false;
-      if (within(e.target, [layer, inside])) return;
+      if (within(e, [layer, inside])) return;
       if (e.pointerType === 'touch') touch = true;
       else if (outside.current) { markDismissal(e); outside.current(); }
     };
@@ -153,9 +162,9 @@ export function useAnchoredLayer(open: boolean, layer: Ref, anchor: Ref, opts: A
     const click = (e: MouseEvent) => {
       if (!touch) return;
       touch = false;
-      if (!within(e.target, [layer, inside]) && outside.current) { markDismissal(e); outside.current(); }
+      if (!within(e, [layer, inside]) && outside.current) { markDismissal(e); outside.current(); }
     };
-    const focus = (e: FocusEvent) => { if (focusOutside.current && !within(e.target, [layer, anchor, inside])) focusOutside.current(); };
+    const focus = (e: FocusEvent) => { if (focusOutside.current && !within(e, [layer, anchor, inside])) focusOutside.current(); };
     document.addEventListener('pointerdown', down, true);
     document.addEventListener('pointercancel', cancel, true);
     document.addEventListener('click', click, true);
@@ -177,7 +186,7 @@ export function useAnchoredLayer(open: boolean, layer: Ref, anchor: Ref, opts: A
       watcher.onclose = () => {
         // An Escape the layer let through closed it already (React commits it first): nothing more to close.
         if (!layer.current || layer.current.hidden) return;
-        const f = document.activeElement, to = within(f, [layer, anchor, inside]) ? f as HTMLElement : layer.current;
+        const f = deepActive(), to = f && [layer, anchor, inside].some((r) => r && r.current && r.current.contains(f)) ? f as HTMLElement : layer.current;
         const esc = new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true });
         if (to) to.dispatchEvent(esc);
         if (!esc.defaultPrevented && outside.current) outside.current();

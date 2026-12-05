@@ -60,7 +60,7 @@ const ENTRIES: Entry[] = [
         <TabPanel value="a">Overview</TabPanel><TabPanel value="b">Activity</TabPanel><TabPanel value="c">Members</TabPanel></Tabs>
     </div> },
   { name: 'CopyButton', why: 'One thing changing in place: the icon and label swap through a short blur, so it reads as the same button.', often: 'Many times a session',
-    roles: 'motion-change-sm, ease-enter', demo: <CopyButton value="npm i serupa-ds">Copy the command</CopyButton> },
+    roles: 'motion-change-sm, ease-enter', demo: <CopyButton value="npm i @diki-stwn/serupa-ds">Copy the command</CopyButton> },
   { name: 'Accordion', why: 'A panel opening joins the closed and open states; the chevron turns with it.', often: 'Many times a session',
     roles: 'motion-enter-md, ease-enter; motion-exit-md, ease-exit',
     demo: <div style={{ inlineSize: 'var(--sizing-full)' }}><Accordion><AccordionItem value="a" title="Is there a warranty?">One year against defects.</AccordionItem></Accordion></div> },

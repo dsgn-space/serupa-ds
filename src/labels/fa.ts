@@ -12,6 +12,8 @@ export const locale = 'fa';
 
 const iso = (s: string) => bidi(s, 'rtl');
 const n = (x: number) => new Intl.NumberFormat('fa').format(x);
+// A value the page wrote (an input's min, max or step), in Persian digits.
+const digits = (s: string | undefined) => String(s ?? '').replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]!);
 const HUES: Record<string, string> = { red: 'قرمز', orange: 'نارنجی', yellow: 'زرد', green: 'سبز', teal: 'سبزآبی', blue: 'آبی', purple: 'بنفش', pink: 'صورتی', brown: 'قهوه‌ای', gray: 'خاکستری', black: 'سیاه', white: 'سفید' };
 const STATUS = { online: 'آنلاین', busy: 'مشغول', away: 'دور از دستگاه', offline: 'آفلاین' };
 const ZONES = { low: 'کم', medium: 'متوسط', high: 'زیاد' };
@@ -50,11 +52,11 @@ export const labels: SerupaLabels = {
   year: 'سال',
   previousSlide: 'اسلاید قبلی',
   nextSlide: 'اسلاید بعدی',
-  slideOf: (slide, total) => slide + ' از ' + total,
+  slideOf: (slide, total) => n(slide) + ' از ' + n(total),
   previousImage: 'تصویر قبلی',
   nextImage: 'تصویر بعدی',
-  imageOf: (image, total) => image + ' از ' + total,
-  slidesOf: (first, last, total) => first + '–' + last + ' از ' + total,
+  imageOf: (image, total) => n(image) + ' از ' + n(total),
+  slidesOf: (first, last, total) => n(first) + '–' + n(last) + ' از ' + n(total),
   carouselRole: 'چرخ‌فلک',
   slideRole: 'اسلاید',
   selectAtLeastOne: 'دست‌کم یک گزینه را انتخاب کنید.',
@@ -66,8 +68,8 @@ export const labels: SerupaLabels = {
   colorName: (hue, tone) => cap(HUES[hue] + (tone === 'light' ? ' روشن' : tone === 'dark' ? ' تیره' : '')),
   customColor: 'رنگ سفارشی',
   hexCode: 'کد هگز',
-  contrast: (ratio) => 'کنتراست ' + ratio + ':1',
-  lowContrast: (min) => 'کمتر از ' + min + ':1، ممکن است خواندنش سخت باشد',
+  contrast: (ratio) => 'کنتراست ' + ratio + ':' + n(1),
+  lowContrast: (min) => 'کمتر از ' + min + ':' + n(1) + '، ممکن است خواندنش سخت باشد',
   loadingResults: 'در حال بارگیری…',
   loadFailed: 'گزینه‌ها بارگیری نشدند. برای تلاش دوباره تایپ کنید.',
   noResults: 'نتیجه‌ای پیدا نشد. واژه‌های دیگری را امتحان کنید.',
@@ -221,11 +223,11 @@ export const labels: SerupaLabels = {
       case 'valueMissing': return 'این فیلد را پر کنید.';
       case 'typeMismatch': return p.type === 'email' ? 'یک نشانی ایمیل معتبر وارد کنید.' : p.type === 'url' ? 'یک نشانی اینترنتی معتبر وارد کنید.' : 'یک مقدار معتبر وارد کنید.';
       case 'badInput': return 'یک عدد وارد کنید.';
-      case 'tooShort': return 'دست‌کم ' + p.minLength + ' نویسه (اکنون ' + p.length + ').';
-      case 'tooLong': return 'حداکثر ' + p.maxLength + ' نویسه (اکنون ' + p.length + ').';
-      case 'rangeUnderflow': return 'مقدار باید ' + p.min + ' یا بیشتر باشد.';
-      case 'rangeOverflow': return 'مقدار باید ' + p.max + ' یا کمتر باشد.';
-      case 'stepMismatch': return 'مضربی از ' + p.step + ' وارد کنید.';
+      case 'tooShort': return 'دست‌کم ' + n(p.minLength ?? 0) + ' نویسه (اکنون ' + n(p.length) + ').';
+      case 'tooLong': return 'حداکثر ' + n(p.maxLength ?? 0) + ' نویسه (اکنون ' + n(p.length) + ').';
+      case 'rangeUnderflow': return 'مقدار باید ' + digits(p.min) + ' یا بیشتر باشد.';
+      case 'rangeOverflow': return 'مقدار باید ' + digits(p.max) + ' یا کمتر باشد.';
+      case 'stepMismatch': return 'مضربی از ' + digits(p.step) + ' وارد کنید.';
       case 'patternMismatch': return 'از قالب خواسته‌شده استفاده کنید.' + (p.title ? ' ' + p.title : '');
       default: return '';
     }
@@ -291,10 +293,10 @@ export const labels: SerupaLabels = {
   sliderMaximum: 'بیشینه',
   reorder: 'تغییر ترتیب',
   reorderInstructions: 'برای برداشتن فاصله، برای جابه‌جایی کلیدهای پیکان، برای رها کردن دوباره فاصله و برای لغو Escape را بزنید.',
-  reorderGrabbed: (item, p, total) => iso(item) + ' برداشته شد، جایگاه ' + p + ' از ' + total + '.',
-  reorderMoved: (item, p, total) => iso(item) + '، جایگاه ' + p + ' از ' + total + '.',
-  reorderDropped: (item, p, total) => iso(item) + ' در جایگاه ' + p + ' از ' + total + ' رها شد.',
-  reorderCancelled: (item, p, total) => 'لغو شد. ' + iso(item) + ' به جایگاه ' + p + ' از ' + total + ' برگشت.',
+  reorderGrabbed: (item, p, total) => iso(item) + ' برداشته شد، جایگاه ' + n(p) + ' از ' + n(total) + '.',
+  reorderMoved: (item, p, total) => iso(item) + '، جایگاه ' + n(p) + ' از ' + n(total) + '.',
+  reorderDropped: (item, p, total) => iso(item) + ' در جایگاه ' + n(p) + ' از ' + n(total) + ' رها شد.',
+  reorderCancelled: (item, p, total) => 'لغو شد. ' + iso(item) + ' به جایگاه ' + n(p) + ' از ' + n(total) + ' برگشت.',
   resizePanes: 'تغییر اندازهٔ پنل‌ها',
   splitterPlace: 'جایی را که دستگیره باید باشد لمس کنید، یا برای لغو دوباره دستگیره را لمس کنید.',
   skipToContent: 'رفتن به محتوا',
@@ -303,7 +305,7 @@ export const labels: SerupaLabels = {
   completed: 'تمام شد',
   hasError: 'خطا دارد',
   hasWarning: 'نیاز به توجه دارد',
-  stepOf: (step, total, stepText = String(step), totalText = String(total)) => 'مرحلهٔ ' + stepText + ' از ' + totalText,
+  stepOf: (step, total, stepText = n(step), totalText = n(total)) => 'مرحلهٔ ' + stepText + ' از ' + totalText,
   tourBack: 'قبلی',
   tourNext: 'بعدی',
   tourDone: 'تمام',
@@ -311,7 +313,7 @@ export const labels: SerupaLabels = {
   statTileUp: (amount) => 'افزایش ' + amount,
   statTileDown: (amount) => 'کاهش ' + amount,
   statTileFlat: 'بدون تغییر',
-  statTileTrend: (label, count) => iso(label) + '، ' + count + ' دورهٔ گذشته',
+  statTileTrend: (label, count) => iso(label) + '، ' + n(count) + ' دورهٔ گذشته',
   table: 'جدول',
   timeline: 'خط زمانی',
   signatureMethod: 'روش امضا',
@@ -359,7 +361,7 @@ export const labels: SerupaLabels = {
   codeName: 'کد',
   remove: 'حذف',
   image: 'تصویر',
-  page: (pg) => 'صفحهٔ ' + pg,
+  page: (pg) => 'صفحهٔ ' + n(pg),
   progress: 'پیشرفت',
   optional: 'اختیاری',
   mainNavigation: 'ناوبری اصلی',

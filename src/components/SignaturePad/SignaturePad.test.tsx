@@ -208,4 +208,33 @@ describe('SignaturePad', () => {
     svg.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 1, clientX: b.left + 60, clientY: b.top + 40 }));
     expect(vals.at(-1)?.svg).toMatch(/<path d="M10 20Q30 50 45 45L60 40"\/>/);
   });
+  test('a controlled empty drawing or a blank typed name shows as empty, with no render loop (Audit 5 CMP-03)', async () => {
+    const errors: unknown[] = [];
+    const was = console.error; console.error = (...a: unknown[]) => { errors.push(a[0]); };
+    try {
+      const screen = await render(<>
+        <SignaturePad aria-label="Empty draw" value={{ method: 'draw', svg: '<svg xmlns="http://www.w3.org/2000/svg"></svg>', name: '' }} />
+        <SignaturePad aria-label="Blank name" value={{ method: 'type', svg: '', name: '   ' }} />
+      </>);
+      await expect.element(screen.getByRole('group', { name: 'Empty draw' })).toBeInTheDocument();
+      await new Promise((r) => setTimeout(r, 50));
+      expect(errors.filter((e) => /Maximum update depth/.test(String(e)))).toEqual([]);
+    } finally { console.error = was; }
+  });
+
+  test('a cancelled stroke is dropped, and a second finger neither starts a stroke nor adds to the first', async () => {
+    const vals: (SignatureValue | null)[] = [];
+    await render(<SignaturePad id="mt" aria-label="Touch" onValueChange={(v) => vals.push(v)} />);
+    const svg = area(el('mt'));
+    const b = svg.getBoundingClientRect();
+    const at = (type: string, id: number, x: number, y: number) => svg.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: id, button: 0, pointerType: 'touch', clientX: b.left + x, clientY: b.top + y }));
+    at('pointerdown', 1, 10, 10); at('pointermove', 1, 40, 30); at('pointercancel', 1, 40, 30);
+    expect(vals).toEqual([]);
+    at('pointerdown', 1, 10, 10); at('pointerdown', 2, 100, 100); at('pointermove', 2, 120, 120); at('pointermove', 1, 50, 20);
+    at('pointerup', 2, 120, 120);
+    expect(vals).toEqual([]);
+    at('pointerup', 1, 50, 20);
+    expect(vals.length).toBe(1);
+    expect(vals[0]?.svg).toMatch(/<path d="M10 10L50 20"\/>/);
+  });
 });

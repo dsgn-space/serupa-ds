@@ -187,6 +187,50 @@ describe('Form', () => {
     expect(seen).not.toContain('anit');   // typing waits for a pause before checking
   });
 
+  test('a value the schema refuses cancels the check still waiting for a pause (bug hunt C13)', async () => {
+    const seen: string[] = [];
+    const checks = { username: (value: unknown) => { seen.push(String(value)); return Promise.resolve(null); } };
+    await render(<SerupaProvider locale="en"><Form schema={z.object({ username: z.string().min(3, 'Use 3 letters or more') })} checks={checks}>
+      <Field label="Username"><Input id="c13" name="username" /></Field>
+    </Form></SerupaProvider>);
+    await userEvent.type(el('c13'), 'an');
+    await userEvent.tab();
+    await expect.poll(() => errorOf('c13')).toBe('Use 3 letters or more');
+    await userEvent.click(el('c13'));
+    await userEvent.type(el('c13'), 'i');   // valid: a check waits for a pause
+    await userEvent.clear(el('c13'));       // invalid again before it runs
+    await new Promise((r) => setTimeout(r, 900));
+    expect(seen).toEqual([]);
+  });
+
+  test('discardDraft starts over: no edit reported, no message on a field nobody touched, no form message (bug hunt C14)', async () => {
+    let api: FormHandle | null = null;
+    const edits: unknown[] = [];
+    function Grab() { api = useForm(); return null; }
+    await render(<SerupaProvider locale="en"><Form draft="c14" schema={z.object({ email: z.email('Enter a valid email') })} onEdit={(v) => edits.push(v)}>
+      <Grab /><Field label="Email"><Input id="c14" name="email" /></Field>
+    </Form></SerupaProvider>);
+    await userEvent.type(el('c14'), 'x');
+    await userEvent.tab();
+    await expect.poll(() => errorOf('c14')).toBe('Enter a valid email');
+    await React.act(async () => { api!.setErrors({}, 'Submission failed'); });
+    edits.length = 0;
+    await React.act(async () => { api!.discardDraft(); });
+    await new Promise((r) => setTimeout(r, 300));
+    expect([edits.length, errorOf('c14'), document.body.textContent?.includes('Submission failed')]).toEqual([0, null, false]);
+    window.localStorage.clear();
+  });
+
+  test('the form\'s own onReset, onInput, onChange and onBlur run beside its handling (bug hunt C12)', async () => {
+    const got: string[] = [];
+    await render(<Form onReset={() => got.push('reset')} onInput={() => got.push('input')} onChange={() => got.push('change')} onBlur={() => got.push('blur')}>
+      <Field label="Name"><Input id="c12" name="name" /></Field><Button id="c12r" type="reset">Reset</Button>
+    </Form>);
+    await userEvent.type(el('c12'), 'a');
+    await userEvent.click(el('c12r'));
+    expect(['reset', 'input', 'change', 'blur'].filter((k) => got.includes(k))).toEqual(['reset', 'input', 'change', 'blur']);
+  });
+
   test('defaultValues fill the fields; values come back nested, FieldList rows as an array; a row added later starts empty', async () => {
     const onSubmit = vi.fn();
     await render(<SerupaProvider locale="en"><Form onSubmit={onSubmit} defaultValues={{ name: 'Ani', news: true, plan: 'pro', addresses: [{ city: 'Bandung' }] }}>

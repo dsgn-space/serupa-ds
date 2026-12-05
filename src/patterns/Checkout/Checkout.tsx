@@ -255,7 +255,11 @@ export function Checkout({
     setTries((t) => t + 1);
     if (!found.length) { setFailed(false); go('review'); }
   };
+  // One order at a time: a second press before the first answers (before busy has drawn) places nothing.
+  const ordering = React.useRef(false);
   const place = async () => {
+    if (ordering.current) return;
+    ordering.current = true;
     setBusy(true);
     setFailed(false);
     try {
@@ -267,7 +271,7 @@ export function Checkout({
     } catch {
       setFailed(true);
       announce('Your order wasn’t placed. Nothing was charged. Try again.');
-    } finally { setBusy(false); }
+    } finally { ordering.current = false; setBusy(false); }
   };
 
   const steps: Record<Step, string> = { details: `Step ${formatNumber(1, locale)} of ${formatNumber(2, locale)}`, review: `Step ${formatNumber(2, locale)} of ${formatNumber(2, locale)}`, placed: 'Done' };
@@ -458,10 +462,13 @@ function PromoCode({ applied, locked, onApply, onRemove }: {
   const field = React.useRef<HTMLInputElement | null>(null);
   const opener = React.useRef<HTMLButtonElement | null>(null);
   React.useEffect(() => { if (open && !applied) field.current?.focus(); }, [open, applied]);
+  const asking = React.useRef(false);   // one check at a time
   const apply = (e: React.FormEvent) => {
     e.preventDefault();
+    if (asking.current) return;
     const c = code.trim();
     if (!c) { setError('Enter a promo code'); return; }
+    asking.current = true;
     setChecking(true);
     setError('');
     onApply(c).then((p) => {
@@ -472,7 +479,7 @@ function PromoCode({ applied, locked, onApply, onRemove }: {
       const why = err instanceof Error && err.message ? err.message : 'This code isn’t valid';
       setError(why);
       announce(why);
-    }).finally(() => setChecking(false));
+    }).finally(() => { asking.current = false; setChecking(false); });
   };
   if (applied) {
     return (

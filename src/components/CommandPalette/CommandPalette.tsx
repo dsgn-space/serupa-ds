@@ -192,6 +192,9 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
   const live = useLatest(handlers);
   const act = React.useMemo<OptionActs>(() => ({ choose: (r) => live.current.choose(r), hover: (r) => live.current.hover(r) }), [live]);
   const at = current ? usable.indexOf(current) : 0;
+  // Opened on a search, the caret goes after it, so typing adds to it and Backspace takes its last letter: WebKit put
+  // it before the first, where typing went in front and Backspace did nothing (Cross-browser, 5 Dec).
+  const toEnd = (e: React.FocusEvent<HTMLInputElement>) => { const n = e.currentTarget.value.length; e.currentTarget.setSelectionRange(n, n); };
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (isComposing(e)) return;
     if (e.key === 'ArrowDown') { e.preventDefault(); move(at + 1); }
@@ -207,7 +210,7 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
       <input ref={field} className="srp-command-palette__field" type="text" role="combobox" aria-expanded="true" aria-controls={base + '-list'}
         aria-autocomplete="list" aria-activedescendant={currentId || undefined} aria-label={props.placeholder || labels.searchCommands}
         placeholder={props.placeholder || labels.searchCommands} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}
-        value={query} onChange={(e) => { setQuery(e.currentTarget.value); setActive(0); }} onKeyDown={onKeyDown} />
+        value={query} onChange={(e) => { setQuery(e.currentTarget.value); setActive(0); }} onKeyDown={onKeyDown} onFocus={toEnd} />
       <div ref={list} id={base + '-list'} role="listbox" aria-label={labels.commandPalette} aria-busy={loading || undefined} className="srp-command-palette__list">
         {groups.map(([name, rs], g) => (
           <div key={name} role="group" aria-labelledby={base + '-g' + g} className="srp-command-palette__group">

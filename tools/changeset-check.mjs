@@ -26,7 +26,10 @@ const SHIPS = [/^src\//, /^bin\//, /^fonts\//, /^design-tokens\//, /^tokens\.(js
 // Inside those, what doesn't reach a project: tests, stories, docs pages and usage guides.
 const ASIDE = [/\.test\.tsx?$/, /\.stories\.tsx$/, /\.mdx$/, /\.md$/, /^src\/components\/[^/]+\/preview\.html$/];
 
-const changed = execFileSync('git', ['diff', '--name-status', '--no-renames', `${base}...HEAD`], { cwd: P, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
+// What the branch changed is against where it left the base (base...HEAD), so every file is read there too: a token
+// main added after that is not one the branch removed.
+const from = execFileSync('git', ['merge-base', base, 'HEAD'], { cwd: P, encoding: 'utf8' }).trim();
+const changed = execFileSync('git', ['diff', '--name-status', '--no-renames', `${from}..HEAD`], { cwd: P, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
   .trim().split('\n').filter(Boolean).map((l) => l.split('\t'));
 const shipping = changed.map(([, f]) => f).filter((f) => SHIPS.some((r) => r.test(f)) && !ASIDE.some((r) => r.test(f)));
 // package.json ships too, but only some of it reaches a project: what it installs and what it can import. A change to
@@ -34,7 +37,7 @@ const shipping = changed.map(([, f]) => f).filter((f) => SHIPS.some((r) => r.tes
 const PACKAGE_KEYS = ['name', 'type', 'main', 'module', 'types', 'exports', 'bin', 'files', 'sideEffects', 'engines', 'dependencies', 'peerDependencies', 'peerDependenciesMeta', 'optionalDependencies', 'browser', 'unpkg', 'jsdelivr'];
 if (changed.some(([, f]) => f === 'package.json')) {
   const at = (ref) => { try { return JSON.parse(execFileSync('git', ['show', `${ref}:package.json`], { cwd: P, encoding: 'utf8' })); } catch { return {}; } };
-  const [was, now] = [at(base), at('HEAD')];
+  const [was, now] = [at(from), at('HEAD')];
   const keys = PACKAGE_KEYS.filter((k) => JSON.stringify(was[k]) !== JSON.stringify(now[k]));
   if (keys.length) shipping.push(`package.json (${keys.join(', ')})`);
 }
@@ -64,7 +67,7 @@ if (changesets.length) {
   };
   // What the change does to a project using the API (tools/api-diff.mjs): a removed export, prop or accepted value, or
   // a prop that is now required, is breaking; the report goes on the run's summary page.
-  const apiDiff = api.length ? diffRefs(base, 'HEAD', P) : { breaking: [], additive: [], changed: [] };
+  const apiDiff = api.length ? diffRefs(from, 'HEAD', P) : { breaking: [], additive: [], changed: [] };
   if (api.length && process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, reportOf(apiDiff) + '\n');
   const gone = apiDiff.breaking;
   // Token names (with the font-* and text-* families the type scale makes) and utility class names at a commit.
@@ -78,8 +81,8 @@ if (changesets.length) {
   const classesAt = (ref) => new Set(Object.keys(json(ref, 'tools/test/baseline-utilities.json') || {}));
   const diff = (was, now) => ({ gone: [...was].filter((n) => !now.has(n)), added: [...now].filter((n) => !was.has(n)) });
   const touched = (f) => changed.some(([, g]) => g === f);
-  const tokens = touched('tokens.json') ? diff(tokensAt(base), tokensAt('HEAD')) : { gone: [], added: [] };
-  const classes = touched('tools/test/baseline-utilities.json') ? diff(classesAt(base), classesAt('HEAD')) : { gone: [], added: [] };
+  const tokens = touched('tokens.json') ? diff(tokensAt(from), tokensAt('HEAD')) : { gone: [], added: [] };
+  const classes = touched('tools/test/baseline-utilities.json') ? diff(classesAt(from), classesAt('HEAD')) : { gone: [], added: [] };
   const few = (l) => l.slice(0, 8).join(', ') + (l.length > 8 ? ` and ${l.length - 8} more` : '');
   const needs = gone.length || tokens.gone.length || classes.gone.length ? 'major' : api.length || tokens.added.length || classes.added.length ? 'minor' : 'patch';
   if (RANK[bump] < RANK[needs]) {

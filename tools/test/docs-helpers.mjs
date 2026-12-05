@@ -17,6 +17,10 @@ t('each change goes with its own release, with or without brackets round the ver
 const real = changesFor('Button', fs.readFileSync(path.join(PROJECT, 'CHANGELOG.md'), 'utf8'));
 const versions = new Set(real.map((c) => c.version.split('.')[0]));
 t(`Button's changes in CHANGELOG.md span its majors, the old unbracketed ones too (${versions.size})`, ['1', '2', '3', '4'].some((v) => versions.has(v)), [...versions].join(', '));
+// A common name counts after "and" or "or" only as a word: "Expand Text" and "Color Link" don't name Text or Link.
+const words = '## [9.0.0] - 2026-10-20\n\n### Fixed\n\n- **Tooltip**: Expand Text fits.\n- **Swatch**: Color Link reads.\n- **Card**: Tabs and Text line up.\n';
+const named = [...changesFor('Text', words), ...changesFor('Link', words)].map((c) => c.text);
+t('"and"/"or" inside a word doesn\'t make a common name the component', JSON.stringify(named) === JSON.stringify(['**Card**: Tabs and Text line up.']), JSON.stringify(named));
 
 // A label that is a function is shown with a letter for each argument; one that can't be shown that way says so.
 t('a label shown with a letter for each argument', labelWord((n, total) => `Step ${n} of ${total}`) === 'Step n of m' && labelWord((a, b, c) => `${a}–${b} of ${c}`) === 'n–m of k', labelWord((n, total) => `Step ${n} of ${total}`));

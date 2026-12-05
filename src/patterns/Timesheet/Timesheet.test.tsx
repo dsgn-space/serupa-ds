@@ -118,3 +118,14 @@ describe('Patterns/Timesheet', () => {
     await expect.poll(() => (cell('web', 0)?.value ?? '').replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660))).toBe('6');
   });
 });
+
+describe('Patterns/Timesheet: a second press while sending (Audit 5)', () => {
+  test('sends once', async () => {
+    const onSend = vi.fn(() => new Promise<void>(() => {}));
+    const screen = await render(<Timesheet onSend={onSend} />);
+    const form = (screen.getByRole('button', { name: 'Send for approval' }).element() as HTMLButtonElement).form!;
+    form.requestSubmit(); form.requestSubmit();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSend).toHaveBeenCalledTimes(1);
+  });
+});

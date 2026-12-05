@@ -78,22 +78,26 @@ export function SignAgreement({ title = 'Design work agreement', children = demo
   const answer = React.useRef<HTMLHeadingElement>(null);
   const problem = (field: string) => errors.find((e) => e.field === field)?.message;
 
+  // One signing at a time: a second press before the first answers sends nothing.
+  const inFlight = React.useRef(false);
   const sign = (e: React.FormEvent) => {
     e.preventDefault();
+    if (inFlight.current) return;
     const found = signProblems(agreed, signature);
     setErrors(found);
     setTries((t) => t + 1);
     setFailed(false);
     if (found.length || !signature) return;
     setBusy(true);
-    void Promise.resolve().then(() => onSign?.(signature)).then(() => setSigned(true), () => setFailed(true)).finally(() => setBusy(false));
+    inFlight.current = true;
+    void Promise.resolve().then(() => onSign?.(signature)).then(() => setSigned(true), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (signed) answer.current?.focus(); }, [signed]);
 
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#documents">Documents</Link>
       </header>

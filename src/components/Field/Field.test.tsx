@@ -455,4 +455,8 @@ describe('Field and the browser\'s own checks', () => {
       expect(errorOf(el('nf-own'))!.textContent).toBe('Pick a name');
     });
   });
+  test('a group\'s id is its fieldset\'s, where an error summary\'s link goes (bug hunt C15)', async () => {
+    await render(<Field group id="contact-group" name="contact" label="Contact by"><label><input type="checkbox" name="contact" value="email" /> Email</label></Field>);
+    expect(document.getElementById('contact-group')?.tagName).toBe('FIELDSET');
+  });
 });

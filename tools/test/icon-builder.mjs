@@ -55,6 +55,11 @@ check('accepts a viewBox written with commas', body, err);
 [body, err] = accepts(svg('<!-- a note --><path d="M2 2h20v20H2z" fill="&#x23;000"/>'));
 check('reads comments and character references', body === '<path d="M2 2h20v20H2z" fill="currentColor"/>', err || body);
 
+[body, err] = accepts(svg('<path d="M2 2h20v20H2z" fill="none" style="fill: #000"/>'));
+check('an inline style beats the attribute, as in a browser: fill="none" with style="fill: #000" is filled', body && body.includes('fill="currentColor"') && !body.includes('fill="none"'), err || body);
+[body, err] = accepts(svg('<path d="M2 2h20v20H2z" style="--my-fill: #ff0000; fill: #000000"/>'));
+check('a custom property in style (--my-fill) is no fill', body && body.includes('fill="currentColor"'), err || body);
+
 // --- refused, with a reason
 refuses('<script>', svg('<script>alert(1)</script><path d="M0 0h24v24H0z"/>'), "isn't allowed");
 refuses('event handlers (onload)', svg('<path d="M0 0h24v24H0z" onload="alert(1)"/>'), 'event handler');

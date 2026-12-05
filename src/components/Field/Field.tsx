@@ -170,7 +170,9 @@ function FieldRender({ ref, ...props }: FieldProps & React.RefAttributes<HTMLEle
   const busy = kind === 'checking' || undefined;
   if (group) {
     return (
-      <fieldset {...rest} {...listen(rest, edited)} ref={rootRef} className={cls} data-disabled={props.disabled ? '' : undefined} disabled={props.disabled || undefined} aria-describedby={described || undefined} aria-busy={busy} data-component="field">
+      // The fieldset carries the id an error summary's link goes to (its own, or the one made up), unless a control in
+      // it has that id.
+      <fieldset {...rest} {...listen(rest, edited)} id={child && child.props.id === controlId ? undefined : controlId} ref={rootRef} className={cls} data-disabled={props.disabled ? '' : undefined} disabled={props.disabled || undefined} aria-describedby={described || undefined} aria-busy={busy} data-component="field">
         {label}
         <FieldContext.Provider value={null}>
           <div className="srp-field__control" key="control">{React.Children.map(props.children, function (c) { return pass(c, false); })}</div>

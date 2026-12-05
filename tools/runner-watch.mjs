@@ -131,6 +131,16 @@ export async function keepIssue(title, label, lines, text) {
     throw e;
   }
   const issue = open.find((i) => i.title === title && !i.pull_request);
+  try {
+    return await writeIssue(title, label, lines, text, issue);
+  } catch (e) {
+    // With Issues off the list can still answer (empty) and only a write says 410 (Runner watch, 4 Dec).
+    if (e.status === 410) return toSummary(title, lines, text);
+    throw e;
+  }
+}
+
+async function writeIssue(title, label, lines, text, issue) {
   const body = `${text}\n\n${lines.slice(0, 30).map((l) => `- ${l}`).join('\n')}${lines.length > 30 ? `\n- and ${lines.length - 30} more` : ''}\n\nRunner watch (\`tools/runner-watch.mjs\`) updates this issue every 10 minutes and closes it once this is over.`;
   if (lines.length && issue) await api(`repos/${repo}/issues/${issue.number}`, { method: 'PATCH', body: JSON.stringify({ body }) });
   else if (lines.length) await api(`repos/${repo}/issues`, { method: 'POST', body: JSON.stringify({ title, body, labels: [label] }) });

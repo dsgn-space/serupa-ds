@@ -114,22 +114,32 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
   const showDiff = onlyDiff && list.length > 1;
   const rows = showDiff ? differingFeatures(list, features) : features;
 
+  // Each product is removed once and added once at a time: a second press before the page draws again does nothing,
+  // and Add to cart shows it's busy while the cart answers.
+  const removed = React.useRef(new Set<string>()), asked = React.useRef(new Set<string>());
+  const [adding, setAdding] = React.useState<ReadonlySet<string>>(new Set());
   const remove = (p: CompareProduct) => {
+    if (removed.current.has(p.id)) return;
+    removed.current.add(p.id);
     const at = list.indexOf(p), next = list[at + 1] ?? list[at - 1];
     setList((l) => l.filter((x) => x.id !== p.id));
     onRemove?.(p.id);
     requestAnimationFrame(() => (next ? document.getElementById(`compare-remove-${next.id}`) : heading.current)?.focus());
   };
   const add = (p: CompareProduct) => {
+    if (asked.current.has(p.id)) return;
+    asked.current.add(p.id);
+    setAdding((s) => new Set(s).add(p.id));
     void Promise.resolve().then(() => onAddToCart?.(p.id)).then(
       () => toast({ title: `Added ${p.name} to your cart`, tone: 'success' }),
-      () => toast({ title: `Couldn’t add ${p.name} to your cart. Try again.`, tone: 'danger' }));
+      () => toast({ title: `Couldn’t add ${p.name} to your cart. Try again.`, tone: 'danger' }))
+      .finally(() => { asked.current.delete(p.id); setAdding((s) => { const n = new Set(s); n.delete(p.id); return n; }); });
   };
 
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#cart">Cart</Link>
       </header>
@@ -182,7 +192,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
                       {list.map((p) => (
                         <TableCell key={p.id}>
                           <span className="flex flex-col items-start gap-2">
-                            <Button size="sm" variant="secondary" onClick={() => add(p)} aria-label={`Add to cart: ${p.name}`}>Add to cart</Button>
+                            <Button size="sm" variant="secondary" loading={adding.has(p.id)} onClick={() => add(p)} aria-label={`Add to cart: ${p.name}`}>Add to cart</Button>
                             <Button id={`compare-remove-${p.id}`} size="sm" variant="ghost" onClick={() => remove(p)} aria-label={`Remove: ${p.name}`}>Remove</Button>
                           </span>
                         </TableCell>

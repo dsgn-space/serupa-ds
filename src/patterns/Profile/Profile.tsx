@@ -117,33 +117,40 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
 
   const edit = (patch: Partial<ProfileInfo>) => {
     setDraft((now) => ({ ...now, ...patch }));
+    editedSince.current = true;
     if (status !== 'saving') setStatus('idle');
   };
   const discard = () => { setDraft(saved); setFiles([]); setProblems({}); setStatus('idle'); };
   const errors: ErrorSummaryItem[] = PARTS.filter((k) => problems[k]).map((k) => ({ field: `profile-${k}`, message: problems[k] }));
+  // One save at a time; what's typed while it saves stays in the form, rather than being put back to what was sent.
+  const inFlight = React.useRef(false), editedSince = React.useRef(false);
   const save = (e?: React.FormEvent) => {
     e?.preventDefault();
+    if (inFlight.current) return;
     const found = profileProblems(draft, bioLimit);
     setProblems(found);
     setTries((t) => t + 1);
     if (PARTS.some((k) => found[k])) return;
     const sent = { ...draft, name: draft.name.trim(), location: draft.location.trim(), website: draft.website.trim() };
     setStatus('saving');
+    inFlight.current = true;
+    editedSince.current = false;
     void Promise.resolve().then(() => onSave?.(sent, files[0] ?? null, files[0] ? crop : null)).then(() => {
       const next = { ...sent, photo: preview || sent.photo };
       if (preview) { if (kept.current) URL.revokeObjectURL(kept.current); kept.current = preview; }
       setSaved(next);
-      setDraft(next);
+      const edited = editedSince.current;
+      setDraft((now) => (edited ? { ...now, photo: next.photo } : next));
       setFiles([]);
       setSavedAt(new Date());
-      setStatus('saved');
-    }, () => setStatus('error'));
+      setStatus(edited ? 'idle' : 'saved');
+    }, () => setStatus('error')).finally(() => { inFlight.current = false; });
   };
 
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="lg" className="py-8 outline-none" id="main">

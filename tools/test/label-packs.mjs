@@ -214,4 +214,35 @@ if (packs.ar) {
       && ar.dataGridCopied(2).includes('خليتين') && ar.dataGridPasted(3).includes('خلايا'),
     `${ar.filterResults(2)} | ${ar.charactersLeft(2)} | ${ar.tableSelected(2)}`);
 }
+
+// Audit 5 and the bug hunt: Latin caller text isolated in Arabic as in Persian and Hebrew; Hindi "of" puts the total
+// first; Persian digits throughout; Indonesian names a bad URL.
+if (packs.ar) {
+  const ar = packs.ar.labels, F = '⁨';
+  const isolated = { cascadePath: ar.cascadePath(['Jawa Barat', 'Bogor']), clearValue: ar.clearValue('Size'), createOption: ar.createOption('Research'), valueAdded: ar.valueAdded('Red'),
+    valueRemoved: ar.valueRemoved('Red'), kanbanMoveTo: ar.kanbanMoveTo('Fix login'), kanbanGrabbed: ar.kanbanGrabbed('Fix login', 'Done', 1, 3), filterIs: ar.filterIs('Status', 'Open'),
+    statusDay: ar.statusDay('Mar 3', 'ok'), showValue: ar.showValue('Card number'), progressComplete: ar.progressComplete('Upload'), reorderMoved: ar.reorderMoved('Item A', 2, 5),
+    sparklineSummary: ar.sparklineSummary('Revenue', '1', '2', '0', '3'), statTileTrend: ar.statTileTrend('Revenue', 8), maskedHidden: ar.maskedHidden('Balance'),
+    chartSummary: ar.chartSummary('Line chart', 1, 5, 'Jan', 'May') };
+  const flat = Object.entries(isolated).filter(([, v]) => !v.includes(F)).map(([k]) => k);
+  t('ar: every label that takes a name or a label bidi-isolates Latin text in it, as fa and he do', !flat.length, flat.join(', '));
+}
+if (packs.hi) {
+  const hi = packs.hi.labels;
+  t('hi: "X में से Y" is Y of X: the total first, then the count or position', hi.kanbanCount('3', '5') === '5 में से 3' && hi.kanbanGrabbed('Task', 'Todo', 1, 5).includes('5 में से स्थान 1'),
+    `${hi.kanbanCount('3', '5')} | ${hi.kanbanGrabbed('Task', 'Todo', 1, 5)}`);
+}
+if (packs.fa) {
+  const fa = packs.fa.labels;
+  const said = [fa.slideOf(1, 5), fa.imageOf(2, 5), fa.slidesOf(1, 3, 9), fa.contrast('۴٫۵'), fa.lowContrast('۳'), fa.reorderGrabbed('مورد', 2, 5), fa.stepOf(2, 5), fa.statTileTrend('درآمد', 8), fa.page(3),
+    ...reasons.map((reason) => fa.invalidValue({ reason, type: 'text', length: 3, minLength: 5, maxLength: 2, min: '1', max: '9', step: '2', title: '' }))];
+  const latin = said.filter((x) => /[0-9]/.test(x));
+  t('fa: numbers are in Persian digits, the 1 of a contrast ratio too', !latin.length, latin.join(' | '));
+}
+if (packs.id) {
+  const id = packs.id.labels;
+  t('id: a bad URL is named as one, and a reason it doesn\'t know is no message rather than undefined',
+    /URL/.test(id.invalidValue({ reason: 'typeMismatch', type: 'url', length: 3 })) && id.invalidValue({ reason: 'customError', type: 'text', length: 3 }) === '',
+    id.invalidValue({ reason: 'typeMismatch', type: 'url', length: 3 }));
+}
 done(report('Label packs', R));

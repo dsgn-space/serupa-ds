@@ -397,3 +397,15 @@ describe('CascadeSelect held state', () => {
     expect(low).toEqual([]);
   });
 });
+
+describe('CascadeSelect: Enter on a parent (Audit 5 CMP-09)', () => {
+  test('goes into its column on its first item, as → does', async () => {
+    await render(<CascadeSelect aria-label="Wilayah" options={regions} levels={levels} />);
+    button().focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await until(() => document.activeElement === lists()[0]);
+    await userEvent.keyboard('{Home}{Enter}');
+    await until(() => focused() === 'Kota Bandung');
+    expect(lists().length).toBe(3);
+  });
+});

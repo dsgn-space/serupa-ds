@@ -45,7 +45,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
 // The shared colors (tokens.json) and the component tokens (each folder's <name>.tokens.json), read once.
 const colors = JSON.parse(fs.readFileSync(path.join(ROOT, 'tokens.json'), 'utf8')).color.tokens;
-const ALIASES = new Set(colors.filter((x) => x.value && typeof x.value === 'object' && Object.keys(x.value).length > 1).map((x) => x.name));
+// An alias has a value per theme; a deprecated name of one ({bg-raised}) is an alias too. The rest is the palette.
+const ALIASES = new Set(colors.filter((x) => (x.value && typeof x.value === 'object' && Object.keys(x.value).length > 1) || /^\{[^}]+\}$/.test(String(x.value))).map((x) => x.name));
 const PALETTE = new Set(colors.filter((x) => !ALIASES.has(x.name)).map((x) => x.name));
 const COMPONENT_TOKENS = new Set();
 const components = path.join(ROOT, 'src', 'components');

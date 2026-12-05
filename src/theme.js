@@ -73,10 +73,11 @@
   function apply(always) {
     var i = info();
     if (root.getAttribute('data-theme') === i.theme && !always) return chrome();
-    function go(crossfade) {
+    function go() {
       // The newest choice (a switch skips the crossfade before it); onChange hears each choice (theme and mode) once.
       i = info();
-      if (root.getAttribute('data-theme') === i.theme && (!always || (crossfade && heard === i.theme + ':' + i.mode))) return chrome();
+      // A choice already heard isn't told again: set({}) with nothing new calls no onChange.
+      if (root.getAttribute('data-theme') === i.theme && (!always || heard === i.theme + ':' + i.mode)) return chrome();
       heard = i.theme + ':' + i.mode;
       root.setAttribute('data-theme', i.theme);
       root.getAnimations({ subtree: true }).forEach(function (a) { if (/color|shadow|fill|stroke/.test(a.transitionProperty)) a.finish(); });
@@ -85,8 +86,8 @@
     }
     // At once, too, during the app's own View Transition, which a new one would skip.
     var other = document.activeViewTransition && document.activeViewTransition !== mine;
-    if (!shown || !document.startViewTransition || document.hidden || other || matchMedia('(prefers-reduced-motion: reduce)').matches || root.matches('[data-motion="reduce"]')) return go();
-    var vt, update = function () { go(true); };
+    if (!shown || !document.startViewTransition || document.hidden || other || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || root.matches('[data-motion="reduce"]')) return go();
+    var vt, update = function () { go(); };
     try { vt = document.startViewTransition({ update: update, types: ['serupa-theme'] }); } catch (e) { vt = document.startViewTransition(update); }
     mine = vt;
     // A skipped crossfade rejects its promises: expected, not an error.
@@ -113,8 +114,9 @@
     get: info,
     set: function (o) {
       o = o || {};
-      if (o.brand != null) state.brand = pick(o.brand, BRANDS, state.brand);
-      if (o.mode != null) state.mode = pick(o.mode, MODES, state.mode);
+      // '' puts one back to the page's own.
+      if (o.brand != null) state.brand = o.brand === '' ? page.brand : pick(o.brand, BRANDS, state.brand);
+      if (o.mode != null) state.mode = o.mode === '' ? page.mode : pick(o.mode, MODES, state.mode);
       save(); apply(true);
       return info();
     },

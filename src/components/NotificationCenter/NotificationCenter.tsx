@@ -148,6 +148,7 @@ function NotificationCenterRender({ ref, ...props }: NotificationCenterProps & R
   return (
     <Drawer {...rest} ref={ref} className={cn('srp-notification-center', props.className)} open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}
       placement={props.placement} size={props.size} modal={props.modal} closeButton={props.closeButton} closeLabel={props.closeLabel} closeOnBackdrop={props.closeOnBackdrop} swipeToClose={props.swipeToClose} initialFocus={props.initialFocus} finalFocus={props.finalFocus}
+      snapPoints={props.snapPoints} snap={props.snap} defaultSnap={props.defaultSnap} onSnapChange={props.onSnapChange}
       title={props.title != null ? props.title : labels.notificationCenter} footer={footer}>
       {items.length ? (
         <ul role="list" className="srp-notification-center__list" ref={list}

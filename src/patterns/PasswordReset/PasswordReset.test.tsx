@@ -105,3 +105,14 @@ describe('Patterns/Password reset', () => {
     expect(active()).toBe(page.getByLabelText('Email').element());
   });
 });
+
+describe('Patterns/Password reset: a second press while sending (Audit 5)', () => {
+  test('sends the link once', async () => {
+    const onRequest = vi.fn(() => new Promise<void>(() => {}));
+    const screen = await render(<PasswordReset onRequest={onRequest} email="ana@example.com" />);
+    const form = (screen.getByRole('button', { name: 'Send the link' }).element() as HTMLButtonElement).form!;
+    form.requestSubmit(); form.requestSubmit();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onRequest).toHaveBeenCalledTimes(1);
+  });
+});
