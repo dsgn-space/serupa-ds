@@ -214,6 +214,14 @@ t('dist/index.d.ts declares every component and its props', dts && !missingTypes
 const body = (f) => read(f).replace(/^\/\*![^\n]*\*\/\n@layer [^;]*;\n/, '');
 t('bundle.css = components.css + utilities.css', body('dist/bundle.css') === body('dist/components.css') + body('dist/utilities.css'));
 t('components.css holds no utility classes (only srp-* and the keyframes they use)', !/^\.(?!srp-)[a-z]/m.test(body('dist/components.css').replace(/\/\*[\s\S]*?\*\//g, '')));
+// components.css works on its own (the README's way to load the styles), so every animation it names is defined in it.
+{
+  const css = body('dist/components.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const defined = new Set([...css.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1]));
+  const used = new Set([...css.matchAll(/animation(?:-name)?\s*:\s*([^;}]+)/g)].flatMap((m) => m[1].split(',').map((one) => one.trim().split(/\s+/).find((w) => /^[a-z][\w-]*$/i.test(w) && !/^(none|infinite|linear|ease(-in|-out|-in-out)?|alternate(-reverse)?|reverse|normal|forwards|backwards|both|running|paused|step-(start|end)|var|initial|inherit|unset)$/.test(w)))).filter(Boolean));
+  const missing = [...used].filter((n) => !defined.has(n));
+  t('every animation components.css names has its @keyframes in components.css', !missing.length, missing.join(', '));
+}
 t('the old bundle.js alias is gone (removed in 8.0.0)', !fs.existsSync(path.join(PROJECT, 'dist', 'bundle.js')));
 
 // 4. The files the package ships (npm pack): the fixed list in baseline-package.txt, plus a module and its source map (none for the icon table)

@@ -20,7 +20,11 @@
 .srp-toc__link { --srp-bar: var(--border-width-2); }
 .srp-toc__link:dir(rtl) { --srp-bar: calc(var(--border-width-2) * -1); }
 .srp-toc__link[aria-current="location"] { color: var(--table-of-contents-current, var(--fg)); box-shadow: inset var(--srp-bar) 0 0 var(--table-of-contents-line-current, var(--border-brand)); border-inline-start-color: var(--table-of-contents-line-current, var(--border-brand)); }
-@media (forced-colors: active) { .srp-toc__link[aria-current="location"] { border-inline-start-color: CanvasText; outline: var(--outline-width-2) solid CanvasText; outline-offset: calc(var(--spacing-0) - var(--outline-width-2)); } }
+@media (forced-colors: active) {
+  .srp-toc__link[aria-current="location"] { border-inline-start-color: CanvasText; outline: var(--outline-width-2) solid CanvasText; outline-offset: calc(var(--spacing-0) - var(--outline-width-2)); }
+  /* Keyboard focus on the current link must still show: the focus color, outside the link rather than inside it. */
+  .srp-toc__link[aria-current="location"]:focus-visible { outline-color: Highlight; outline-offset: var(--focus-ring-offset); }
+}
 /* The rail (variant="rail"): a 24px-wide column of 2px dashes, 12px long and 6px apart, one per heading, each level
    4px shorter (two levels at most) and pushed to the end edge; the current section's in line-current, the others in dash. Pointing at it,
    focus in it or a tap (data-open) shows the panel: the title and the links, over the page from the rail's top end

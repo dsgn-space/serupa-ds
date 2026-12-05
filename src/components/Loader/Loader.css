@@ -30,7 +30,9 @@
 /* The ring: a quarter arc (pathLength="100", dasharray 25) on its track, the drawing turning at a steady
    --motion-loop-spinner (700ms a turn, KW22), the one spinner speed (EE1): Switch's pending ring and the circular Progress
    turn with it. Only the drawing turns, on the compositor: nothing repaints on each frame. */
-.srp-loader--ring .srp-loader__art > svg { animation: spin var(--motion-loop-spinner) var(--ease-linear) infinite; }
+.srp-loader--ring .srp-loader__art > svg { animation: srp-loader-spin var(--motion-loop-spinner) var(--ease-linear) infinite; }
+/* stylelint-disable-next-line serupa/no-raw-value -- one full turn is geometry, not a design value */
+@keyframes srp-loader-spin { to { transform: rotate(360deg); } }
 /* Reduced motion (below): spinners don't turn; the still drawing breathes between full and half strength. */
 @keyframes srp-loader-breathe { 50% { opacity: var(--opacity-50); } }
 .srp-loader__dot {

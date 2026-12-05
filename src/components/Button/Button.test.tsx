@@ -364,7 +364,7 @@ describe('Button', () => {
       });
       expect(geo).toEqual([{ n: 1, dx: true, dy: true }, { n: 1, dx: true, dy: true }, { n: 1, dx: true, dy: true }]);
       const s = q('#sub .srp-btn__spinner');
-      expect([s.dataset.component, s.dataset.variant, getComputedStyle(s.querySelector('svg')!).animationName, getComputedStyle(s.querySelector('svg > circle:last-of-type')!).animationName]).toEqual(['loader', 'ring', 'spin', 'none']);
+      expect([s.dataset.component, s.dataset.variant, getComputedStyle(s.querySelector('svg')!).animationName, getComputedStyle(s.querySelector('svg > circle:last-of-type')!).animationName]).toEqual(['loader', 'ring', 'srp-loader-spin', 'none']);
     });
   });
 
@@ -375,7 +375,7 @@ describe('Button', () => {
       const s = q(`#${id} .srp-btn__spinner`), r = s.getBoundingClientRect(), b = el(id).getBoundingClientRect();
       return [s.dataset.component, s.dataset.variant, s.getAttribute('aria-hidden'), Math.round(r.width), Math.abs(Math.round(r.left + r.width / 2 - (b.left + b.width / 2))) <= 1, Math.abs(Math.round(r.top + r.height / 2 - (b.top + b.height / 2))) <= 1, getComputedStyle(s.querySelector('svg')!).animationName];
     });
-    expect(bt).toEqual([['loader', 'ring', 'true', 16, true, true, 'spin'], ['loader', 'ring', 'true', 20, true, true, 'spin']]);
+    expect(bt).toEqual([['loader', 'ring', 'true', 16, true, true, 'srp-loader-spin'], ['loader', 'ring', 'true', 20, true, true, 'srp-loader-spin']]);
   });
 
   test('the text side gets the extra 4px in both directions: after a left icon on the right in LTR, on the left in RTL (and the reverse for a right icon)', async () => {

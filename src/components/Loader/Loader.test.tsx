@@ -88,11 +88,11 @@ describe('Loader', () => {
     expect([arc.getAttribute('pathLength'), arc.getAttribute('stroke-dasharray')]).toEqual(['100', '25 150']);
   });
 
-  test('ring: the quarter arc stays as it is while the drawing turns steadily at motion-loop-spinner (0.7s a turn, KW22; the shared spin keyframes); nothing repaints on each frame (EE1)', async () => {
+  test('ring: the quarter arc stays as it is while the drawing turns steadily at motion-loop-spinner (0.7s a turn, KW22; its own keyframes, so components.css works alone); nothing repaints on each frame (EE1)', async () => {
     await render(<Loader id="ring" delay={0} />);
     const svg = css(q('#ring svg')), arc = css(q('#ring svg > circle:last-of-type'));
-    expect(`${svg.animationName} ${svg.animationDuration} ${svg.animationTimingFunction} ${svg.animationIterationCount}`).toBe('spin 0.7s linear infinite');
-    expect([arc.animationName, q('#ring').getAnimations({ subtree: true }).filter((x) => (x as CSSAnimation).animationName !== 'srp-loader-in').map((x) => (x as CSSAnimation).animationName)]).toEqual(['none', ['spin']]);
+    expect(`${svg.animationName} ${svg.animationDuration} ${svg.animationTimingFunction} ${svg.animationIterationCount}`).toBe('srp-loader-spin 0.7s linear infinite');
+    expect([arc.animationName, q('#ring').getAnimations({ subtree: true }).filter((x) => (x as CSSAnimation).animationName !== 'srp-loader-in').map((x) => (x as CSSAnimation).animationName)]).toEqual(['none', ['srp-loader-spin']]);
   });
 
   test('dots: three dots pulsing (1s, forever), each 150ms after the one before', async () => {

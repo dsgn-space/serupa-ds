@@ -209,10 +209,16 @@ describe('Menu', () => {
     expect(document.getElementById(g.getAttribute('aria-labelledby')!)!.textContent).toBe('Danger zone');
     expect([!!m.querySelector('[role="separator"]'), m.querySelectorAll('[aria-disabled="true"]').length, m.querySelector('kbd')!.textContent]).toEqual([true, 1, '⌘E']);
     expect(focus()).toBe('Edit');
-    // The separator still shows in forced colors, which drops backgrounds: it's drawn as a border.
-    await forcedColors(async () => {
+    // The separator still shows in forced colors, which drops backgrounds: it's drawn as a border. A disabled item
+    // is GrayText there, as the system draws one, not the same color as the rest.
+    await forcedColors(async (on) => {
       const sep = getComputedStyle(m.querySelector('[role="separator"]')!);
       expect([sep.borderTopStyle, sep.borderTopWidth]).toEqual(['solid', '1px']);
+      if (!on) return;
+      const off = m.querySelector<HTMLElement>('[aria-disabled="true"]')!, gray = document.createElement('span');
+      gray.style.color = 'GrayText'; document.body.append(gray);
+      expect(getComputedStyle(off).color).toBe(getComputedStyle(gray).color);
+      gray.remove();
     });
   });
 

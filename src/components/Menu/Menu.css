@@ -106,6 +106,7 @@
    so nothing lights up under the pointer, as in the system's menus. Reached with the keys, it shows the highlight. */
 @media (hover: hover) { .srp-menu__item[aria-disabled="true"]:focus:hover { background: transparent; } }
 .srp-menu__item[aria-disabled="true"], .srp-menu__item[aria-disabled="true"] * { color: var(--menu-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+@media (forced-colors: active) { .srp-menu__item[aria-disabled="true"], .srp-menu__item[aria-disabled="true"] * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 /* MenuSub: a chevron at the end, pointing where the submenu opens; the submenu overlaps the menu's padding so
    its first item lines up with the item that opened it. */
 .srp-menu--sub { --srp-menu-sub-offset: var(--menu-sub-offset, var(--spacing-0)); }

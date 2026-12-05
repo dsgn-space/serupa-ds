@@ -27,6 +27,7 @@
   border-color: var(--tag-group-border-selected, var(--border-brand)); background: var(--tag-group-bg-selected, var(--bg-selected)); color: var(--tag-group-text-selected, var(--fg-brand));
 }
 .srp-tag-group__tag[aria-disabled="true"], .srp-tag-group__tag[aria-disabled="true"] * { border-color: var(--tag-group-border-disabled, var(--border-control)); color: var(--tag-group-text-disabled, var(--fg-muted)); }
+@media (forced-colors: active) { .srp-tag-group__tag[aria-disabled="true"], .srp-tag-group__tag[aria-disabled="true"] * { color: GrayText; border-color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 .srp-tag-group__text { display: inline-flex; align-items: center; gap: var(--spacing-1); min-inline-size: var(--spacing-0); overflow-wrap: anywhere; }
 /* An avatar sits at the tag's start edge, as a recipient's picture does in a To field; an icon takes the check's place. */
 /* stylelint-disable-next-line serupa/no-raw-value -- half the room the picture takes past the line, above and below */

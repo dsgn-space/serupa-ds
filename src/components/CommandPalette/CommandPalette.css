@@ -30,6 +30,7 @@
 /* Held down: one step past the highlight, as a Menu item is, so a press shows before the palette closes. */
 .srp-command-palette__option:active:not([data-disabled]) { background: var(--command-palette-option-bg-pressed, var(--bg-raised-pressed)); }
 .srp-command-palette__option:where([data-disabled]), .srp-command-palette__option:where([data-disabled]) * { color: var(--command-palette-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+@media (forced-colors: active) { .srp-command-palette__option:where([data-disabled]), .srp-command-palette__option:where([data-disabled]) * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 .srp-command-palette__icon { display: inline-flex; flex: none; color: var(--command-palette-muted, var(--fg-muted)); }
 /* 20px beside the 14px label in a 44px row, as Sidebar's items: an Icon's own default is 24px. */
 .srp-command-palette__icon .srp-icon { font-size: var(--command-palette-icon-size, var(--spacing-5)); }
