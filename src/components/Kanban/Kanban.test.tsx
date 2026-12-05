@@ -152,6 +152,16 @@ describe('Kanban', () => {
     expect([names(), moves.length]).toEqual([['To do: abc', 'Doing: d', 'Done: '], 0]);
   });
 
+  test('Escape after moving to another column keeps focus on the card, back in its first column (hunt 4)', async () => {
+    await render(<Board />);
+    (handle('Bravo').element() as HTMLElement).focus();
+    await userEvent.keyboard(' ');
+    await userEvent.keyboard('{ArrowRight}');
+    await expect.poll(() => names()).toEqual(['To do: ac', 'Doing: db', 'Done: ']);
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => document.activeElement?.getAttribute('aria-label')).toBe('Move Bravo');
+  });
+
   test('Home and End go to the top and bottom; Left at the first column and Up at the top stay put', async () => {
     await render(<Board />);
     await userEvent.click(handle('Bravo'));
