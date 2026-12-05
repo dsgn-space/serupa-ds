@@ -34,14 +34,17 @@ describe('Patterns/Conference agenda', () => {
   test('Save is a toggle named by its session, says how many are saved, and a clash is said on both', async () => {
     const onSavedChange = vi.fn();
     const screen = await render(<Agenda onSavedChange={onSavedChange} />);
-    await screen.getByRole('button', { name: 'Save: Tokens across five brands' }).click();
-    expect(screen.getByRole('button', { name: 'Save: Tokens across five brands' }).element().getAttribute('aria-pressed')).toBe('true');
+    // In Day 1's panel: "Your agenda" holds a second Save for each saved session, in a kept panel hidden by
+    // content-visibility, which Playwright's WebKit still counts as visible (it skips checkVisibility there).
+    const save = (title: string) => screen.getByRole('tabpanel', { name: 'Day 1' }).getByRole('button', { name: `Save: ${title}` });
+    await save('Tokens across five brands').click();
+    expect(save('Tokens across five brands').element().getAttribute('aria-pressed')).toBe('true');
     await expect.poll(() => norm(document.body.textContent)).toContain('Saved. 1 session in your agenda.');
-    await screen.getByRole('button', { name: 'Save: Forms that forgive' }).click();
+    await save('Forms that forgive').click();
     expect(onSavedChange).toHaveBeenLastCalledWith(['b1', 'a1']);
     expect(screen.getByRole('article', { name: 'Tokens across five brands' }).first().element().textContent).toContain('Clashes with Forms that forgive.');
     expect(screen.getByRole('article', { name: 'Forms that forgive' }).first().element().textContent).toContain('Clashes with Tokens across five brands.');
-    await screen.getByRole('button', { name: 'Save: Tokens across five brands' }).click();
+    await save('Tokens across five brands').click();
     await expect.poll(() => norm(document.body.textContent)).toContain('Removed. 1 session in your agenda.');
     expect(document.body.textContent).not.toContain('Clashes with');
   });

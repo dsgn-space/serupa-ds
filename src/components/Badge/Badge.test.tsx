@@ -499,6 +499,8 @@ describe('Badge', () => {
     expect(Math.round(art.width)).toBe(12);
     expect(Math.abs((art.left + art.width / 2) - (r.left + r.width / 2))).toBeLessThan(1);
     expect(Math.abs((art.top + art.height / 2) - (r.top + r.height / 2))).toBeLessThan(1);
+    // The content's fade too: WebKit held it at 0.9 for the whole wait (Cross-browser, 5 Dec), so read where it ends.
+    content().forEach(ended);
     await expect.poll(() => content().map((c) => css(c).opacity).join()).toBe('0,0');
     // The layout size (the press scale doesn't change it), compared with the same badge's once it stops loading, below:
     // the width it had when the test started can differ by a few pixels in CI, where the text font isn't settled yet.
