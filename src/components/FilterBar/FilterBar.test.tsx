@@ -89,6 +89,18 @@ describe('FilterBar', () => {
     expect(focused()).toBe('Status is Closed');
   });
 
+  test('on a phone the editor opens next to its chip, as on a wider screen, not as a sheet from the bottom; a chip with nothing chosen stays dashed with no fill while it is open', async () => {
+    await page.viewport(375, 700);
+    await render(<Bar />);
+    await userEvent.click(page.getByRole('button', { name: 'Add filter' }));
+    await userEvent.click(page.getByRole('menuitem', { name: 'Status' }));
+    const dialog = page.getByRole('dialog', { name: 'Status' });
+    await expect.element(dialog).toBeVisible();
+    expect(dialog.element().closest('.srp-popover')!.classList.contains('srp-popover--sheet')).toBe(false);
+    const empty = document.querySelector<HTMLElement>('.srp-filter-bar__chip[data-empty]')!;
+    expect([getComputedStyle(empty).borderTopStyle, getComputedStyle(empty).backgroundColor]).toEqual(['dashed', color('var(--bg-raised)')]);
+  });
+
   test('an editor closed with nothing chosen takes its filter away, and focus goes to "Add filter"', async () => {
     const log: FilterValues[] = [];
     await render(<Bar log={log} />);
