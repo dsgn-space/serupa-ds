@@ -1002,8 +1002,8 @@
         "com.serupa": {
           "dark": "#ffffff33",
           "contrastMore": {
-            "light": "{zinc-500}",
-            "dark": "{zinc-400}"
+            "light": "{zinc-200}",
+            "dark": "{zinc-700}"
           }
         }
       }
@@ -1025,8 +1025,8 @@
         "com.serupa": {
           "dark": "#ffffff40",
           "contrastMore": {
-            "light": "{zinc-600}",
-            "dark": "{zinc-300}"
+            "light": "{zinc-300}",
+            "dark": "{zinc-600}"
           }
         }
       }
@@ -1048,8 +1048,8 @@
         "com.serupa": {
           "dark": "#ffffff5c",
           "contrastMore": {
-            "light": "{zinc-700}",
-            "dark": "{zinc-300}"
+            "light": "{zinc-400}",
+            "dark": "{zinc-500}"
           }
         }
       }

@@ -365,7 +365,7 @@ await inParallel(opened, workers, async (p, w) => {
   await explorer.getByRole('searchbox').fill('bg-control-sunken');
   await page.waitForTimeout(300);
   const track = await explorer.evaluate((e) => [...e.querySelectorAll('tbody tr')].find((r) => r.querySelector('code')?.textContent === '--bg-control-sunken')?.querySelector('[data-label] code')?.textContent ?? '');
-  t('the token explorer with more contrast shows a mode-keyed token\'s more-contrast value (--bg-control-sunken: zinc-500)', track === 'zinc-500', `--bg-control-sunken shows ${track || 'nothing'}`);
+  t('the token explorer with more contrast shows a mode-keyed token\'s more-contrast value (--bg-control-sunken: zinc-200)', track === 'zinc-200', `--bg-control-sunken shows ${track || 'nothing'}`);
   await context.close();
 }
 

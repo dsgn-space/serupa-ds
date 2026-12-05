@@ -1256,9 +1256,9 @@
 [data-theme$="-light"] { color-scheme: light; }
 [data-theme$="-dark"] { color-scheme: dark; }
 [data-contrast="more"]:not(#srp-more), [data-contrast="more"] [data-mode]:not(#srp-more) {
-  --bg-control-sunken: light-dark(var(--zinc-500), var(--zinc-400));
-  --bg-control-sunken-hover: light-dark(var(--zinc-600), var(--zinc-300));
-  --bg-control-sunken-pressed: light-dark(var(--zinc-700), var(--zinc-300));
+  --bg-control-sunken: light-dark(var(--zinc-200), var(--zinc-700));
+  --bg-control-sunken-hover: light-dark(var(--zinc-300), var(--zinc-600));
+  --bg-control-sunken-pressed: light-dark(var(--zinc-400), var(--zinc-500));
   --bg-success: light-dark(var(--green-700), #16a34a);
   --bg-warning: light-dark(var(--amber-700), #d97706);
   --bg-info: light-dark(var(--sky-800), #1e77b0);
@@ -1290,9 +1290,9 @@
 }
 @media (prefers-contrast: more) {
 :root:not([data-contrast="normal"]):not(#srp-more), :root:not([data-contrast="normal"]) [data-mode]:not([data-contrast="normal"], [data-contrast="normal"] *, #srp-more) {
-  --bg-control-sunken: light-dark(var(--zinc-500), var(--zinc-400));
-  --bg-control-sunken-hover: light-dark(var(--zinc-600), var(--zinc-300));
-  --bg-control-sunken-pressed: light-dark(var(--zinc-700), var(--zinc-300));
+  --bg-control-sunken: light-dark(var(--zinc-200), var(--zinc-700));
+  --bg-control-sunken-hover: light-dark(var(--zinc-300), var(--zinc-600));
+  --bg-control-sunken-pressed: light-dark(var(--zinc-400), var(--zinc-500));
   --bg-success: light-dark(var(--green-700), #16a34a);
   --bg-warning: light-dark(var(--amber-700), #d97706);
   --bg-info: light-dark(var(--sky-800), #1e77b0);

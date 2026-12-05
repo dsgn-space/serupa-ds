@@ -297,6 +297,10 @@ describe('SegmentedControl', () => {
         void css(e).color; await settled();
         const r = contrast(css(e).borderTopColor, 'var(--bg-raised)');
         if (r < 3) low.push(`more contrast, ${th} ${r.toFixed(2)}`);
+        // A label beside the selection sits on the track: 4.5:1 on it with more contrast too.
+        const other = [...e.querySelectorAll('button')].find((b) => b.getAttribute('aria-checked') !== 'true' && b.getAttribute('aria-pressed') !== 'true')!;
+        const t = contrast(css(other).color, css(e).backgroundColor, 'var(--bg-raised)');
+        if (t < 4.5) low.push(`more contrast, ${th} label ${t.toFixed(2)}`);
       }
     } finally { document.documentElement.removeAttribute('data-contrast'); }
     expect(low).toEqual([]);
