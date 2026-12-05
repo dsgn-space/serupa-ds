@@ -58,8 +58,8 @@ Drawn from the `LongLabel` story.
 | --- | --- |
 | Off | A `track` track (the light gray Apple uses), a white thumb at the start, with the `elevation-part` shadow and no edge, as Apple's, in every theme |
 | On | A `primary` track with no edge, the white thumb at the end |
-| Hover | `bg-control-sunken-hover` off, `bg-brand-hover` on |
-| Pressed | One step past hover: `bg-control-sunken-pressed` off, `bg-brand-pressed` on. The thumb stretches 4px toward the middle as one pill, and its icon hides until it's let go |
+| Hover | `bg-control-recessed-hover` off, `bg-brand-hover` on |
+| Pressed | One step past hover: `bg-control-recessed-pressed` off, `bg-brand-pressed` on. The thumb stretches 4px toward the middle as one pill, and its icon hides until it's let go |
 | Focus | From the keyboard: a 2px `focus-ring` outline 2px out (`focus-ring-width`, `focus-ring-offset`), like Button. The gap is transparent, so it reads on any background, and forced-colors mode draws it too |
 | Invalid | A 2px `bg-danger` edge around the outside of the track, on or off, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover change |
@@ -112,9 +112,9 @@ Each is an optional override: set it on the page, a container or one switch. The
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--switch-track` | `bg-control-sunken` | The track while off: Apple's light gray. |
-| `--switch-track-hover` | `bg-control-sunken-hover` | The track while off, on hover: track-hover, a step darker than track. |
-| `--switch-track-pressed` | `bg-control-sunken-pressed` | The off track while held down: track-pressed, one step past track-hover. |
+| `--switch-track` | `bg-control-recessed` | The track while off: Apple's light gray. |
+| `--switch-track-hover` | `bg-control-recessed-hover` | The track while off, on hover: track-hover, a step darker than track. |
+| `--switch-track-pressed` | `bg-control-recessed-pressed` | The off track while held down: track-pressed, one step past track-hover. |
 | `--switch-track-checked` | `bg-brand` | The track while on |
 | `--switch-track-checked-hover` | `bg-brand-hover` | The track while on, on hover |
 | `--switch-track-checked-pressed` | `bg-brand-pressed` | The on track while held down, one step past track-checked-hover. |

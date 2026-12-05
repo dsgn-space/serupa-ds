@@ -17,9 +17,9 @@
   --bg-control-hover: #0000000a;
   --bg-control-pressed: #00000014;
   --bg-control-disabled: #0000000a;
-  --bg-control-sunken: #0000001a;
-  --bg-control-sunken-hover: #0000002e;
-  --bg-control-sunken-pressed: #00000059;
+  --bg-control-recessed: #0000001a;
+  --bg-control-recessed-hover: #0000002e;
+  --bg-control-recessed-pressed: #00000059;
   --bg-inverse: var(--zinc-900);
   --bg-neutral: var(--zinc-100);
   --bg-neutral-hover: var(--zinc-200);
@@ -365,9 +365,9 @@
   --bg-control-hover: #0000000a;
   --bg-control-pressed: #00000014;
   --bg-control-disabled: #0000000a;
-  --bg-control-sunken: #0000001a;
-  --bg-control-sunken-hover: #0000002e;
-  --bg-control-sunken-pressed: #00000059;
+  --bg-control-recessed: #0000001a;
+  --bg-control-recessed-hover: #0000002e;
+  --bg-control-recessed-pressed: #00000059;
   --bg-inverse: var(--zinc-900);
   --bg-neutral: var(--zinc-100);
   --bg-neutral-hover: var(--zinc-200);
@@ -456,9 +456,9 @@
   --bg-control-hover: #ffffff14;
   --bg-control-pressed: #ffffff1f;
   --bg-control-disabled: #ffffff08;
-  --bg-control-sunken: #ffffff33;
-  --bg-control-sunken-hover: #ffffff40;
-  --bg-control-sunken-pressed: #ffffff5c;
+  --bg-control-recessed: #ffffff33;
+  --bg-control-recessed-hover: #ffffff40;
+  --bg-control-recessed-pressed: #ffffff5c;
   --bg-inverse: var(--white);
   --bg-neutral: var(--zinc-700);
   --bg-neutral-hover: var(--zinc-600);
@@ -575,9 +575,9 @@
   --bg-control-hover: light-dark(#0000000a, #ffffff14);
   --bg-control-pressed: light-dark(#00000014, #ffffff1f);
   --bg-control-disabled: light-dark(#0000000a, #ffffff08);
-  --bg-control-sunken: light-dark(#0000001a, #ffffff33);
-  --bg-control-sunken-hover: light-dark(#0000002e, #ffffff40);
-  --bg-control-sunken-pressed: light-dark(#00000059, #ffffff5c);
+  --bg-control-recessed: light-dark(#0000001a, #ffffff33);
+  --bg-control-recessed-hover: light-dark(#0000002e, #ffffff40);
+  --bg-control-recessed-pressed: light-dark(#00000059, #ffffff5c);
   --bg-inverse: light-dark(var(--zinc-900), var(--white));
   --bg-neutral: light-dark(var(--zinc-100), var(--zinc-700));
   --bg-neutral-hover: light-dark(var(--zinc-200), var(--zinc-600));
@@ -811,9 +811,9 @@
   --text-secondary: var(--fg-secondary);
   --text-success: var(--fg-success);
   --text-warning: var(--fg-warning);
-  --track: var(--bg-control-sunken);
-  --track-hover: var(--bg-control-sunken-hover);
-  --track-pressed: var(--bg-control-sunken-pressed);
+  --track: var(--bg-control-recessed);
+  --track-hover: var(--bg-control-recessed-hover);
+  --track-pressed: var(--bg-control-recessed-pressed);
   --spacing-0: 0px;
   --spacing-px: 1px;
   --spacing-0\.5: 0.125rem;
@@ -1309,9 +1309,9 @@
 [data-theme$="-light"] { color-scheme: light; }
 [data-theme$="-dark"] { color-scheme: dark; }
 [data-contrast="more"]:not(#srp-more), [data-contrast="more"] [data-mode]:not(#srp-more) {
-  --bg-control-sunken: light-dark(var(--zinc-500), var(--zinc-400));
-  --bg-control-sunken-hover: light-dark(var(--zinc-600), var(--zinc-300));
-  --bg-control-sunken-pressed: light-dark(var(--zinc-700), var(--zinc-300));
+  --bg-control-recessed: light-dark(var(--zinc-500), var(--zinc-400));
+  --bg-control-recessed-hover: light-dark(var(--zinc-600), var(--zinc-300));
+  --bg-control-recessed-pressed: light-dark(var(--zinc-700), var(--zinc-300));
   --bg-success: light-dark(var(--green-700), #16a34a);
   --bg-warning: light-dark(var(--amber-700), #d97706);
   --bg-info: light-dark(var(--sky-800), #1e77b0);
@@ -1343,9 +1343,9 @@
 }
 @media (prefers-contrast: more) {
 :root:not([data-contrast="normal"]):not(#srp-more), :root:not([data-contrast="normal"]) [data-mode]:not([data-contrast="normal"] *, #srp-more) {
-  --bg-control-sunken: light-dark(var(--zinc-500), var(--zinc-400));
-  --bg-control-sunken-hover: light-dark(var(--zinc-600), var(--zinc-300));
-  --bg-control-sunken-pressed: light-dark(var(--zinc-700), var(--zinc-300));
+  --bg-control-recessed: light-dark(var(--zinc-500), var(--zinc-400));
+  --bg-control-recessed-hover: light-dark(var(--zinc-600), var(--zinc-300));
+  --bg-control-recessed-pressed: light-dark(var(--zinc-700), var(--zinc-300));
   --bg-success: light-dark(var(--green-700), #16a34a);
   --bg-warning: light-dark(var(--amber-700), #d97706);
   --bg-info: light-dark(var(--sky-800), #1e77b0);

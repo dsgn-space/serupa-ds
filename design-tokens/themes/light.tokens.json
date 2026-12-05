@@ -177,7 +177,7 @@
         }
       }
     },
-    "bg-control-sunken": {
+    "bg-control-recessed": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
@@ -189,14 +189,14 @@
         "hex": "#000000",
         "alpha": 0.102
       },
-      "$description": "Alias. A sunken control fill, darker than bg-control: the track of a Switch, a Slider or a SegmentedControl. Translucent, so it sits a step into any surface it's on: black at 10% in light (zinc-200 on white), white at 20% in dark.",
+      "$description": "Alias. A recessed control fill: a step below bg-control, the default control fill, not a surface level like bg-sunken. The track of a Switch, Slider, SegmentedControl, Meter or Progress. Translucent, so it reads the same on any surface: black at 10% in light (zinc-200 on white), white at 20% in dark.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--bg-control-sunken"
+          "cssVar": "--bg-control-recessed"
         }
       }
     },
-    "bg-control-sunken-hover": {
+    "bg-control-recessed-hover": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
@@ -208,14 +208,14 @@
         "hex": "#000000",
         "alpha": 0.18
       },
-      "$description": "Alias. A sunken control fill under the pointer: black at 18% in light, white at 25% in dark, over the surface behind it.",
+      "$description": "Alias. A recessed control fill under the pointer: black at 18% in light, white at 25% in dark, over the surface behind it.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--bg-control-sunken-hover"
+          "cssVar": "--bg-control-recessed-hover"
         }
       }
     },
-    "bg-control-sunken-pressed": {
+    "bg-control-recessed-pressed": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
@@ -227,10 +227,10 @@
         "hex": "#000000",
         "alpha": 0.349
       },
-      "$description": "Alias. A sunken control fill held down, one step past its hover: black at 35% in light, white at 36% in dark, over the surface behind it.",
+      "$description": "Alias. A recessed control fill held down, one step past its hover: black at 35% in light, white at 36% in dark, over the surface behind it.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--bg-control-sunken-pressed"
+          "cssVar": "--bg-control-recessed-pressed"
         }
       }
     },

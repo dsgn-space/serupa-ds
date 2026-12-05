@@ -60,7 +60,7 @@ describe('Switch', () => {
   test('a native checkbox with role="switch" (type and role can\'t be changed; no system look) in a <label class="srp-switch">; md: a 36 by 20px round track in track (the light gray Apple uses), a 16px white thumb with a small shadow and no edge, 2px from the start, centered on the label\'s first line', async () => {
     await setup();
     const s = still(), md = box('md');
-    expect([md.tag, md.root, md.comp, md.app, md.w, md.h, md.bg, md.thumb, md.thumbBg, md.startGap, md.fs]).toEqual(['INPUT:checkbox:switch', 'LABEL', 'switch', 'none', 36, 20, color('var(--bg-control-sunken)'), 16, color('var(--white)'), 2, '14px']);
+    expect([md.tag, md.root, md.comp, md.app, md.w, md.h, md.bg, md.thumb, md.thumbBg, md.startGap, md.fs]).toEqual(['INPUT:checkbox:switch', 'LABEL', 'switch', 'none', 36, 20, color('var(--bg-control-recessed)'), 16, color('var(--white)'), 2, '14px']);
     // One pill under the thumb, as wide as it at rest, carries the shadow: no copy of the thumb beside it.
     const pill = getComputedStyle(el('md').closest('label')!.querySelector('input + span')!, '::before');
     expect([pill.width, pill.boxShadow]).toEqual(['16px', expect.stringMatching(/^rgba\(0, 0, 0, [0-9.]+\) 0px 1px/)]);
@@ -137,8 +137,8 @@ describe('Switch', () => {
   test('hover: off, the track takes track-hover; on, primary-hover', async () => {
     await setup();
     await userEvent.hover(el('bad'));
-    await expect.poll(() => box('bad').bg).toBe(color('var(--bg-control-sunken-hover)'));
-    expect(box('bad').bg).toBe(color('var(--bg-control-sunken-hover)'));
+    await expect.poll(() => box('bad').bg).toBe(color('var(--bg-control-recessed-hover)'));
+    expect(box('bad').bg).toBe(color('var(--bg-control-recessed-hover)'));
     await away();
     await userEvent.hover(el('lg'));
     await expect.poll(() => box('lg').bg).toBe(color('var(--bg-brand-hover)'));
@@ -158,7 +158,7 @@ describe('Switch', () => {
 
   test('invalid: aria-invalid, and a 2px danger edge around the outside of the grey off track, so the track keeps its whole fill and still reads as off', async () => {
     await setup();
-    await expect.poll(() => box('inv').bg).toBe(color('var(--bg-control-sunken)'));
+    await expect.poll(() => box('inv').bg).toBe(color('var(--bg-control-recessed)'));
     expect(css(el('inv')).boxShadow).toBe(`${color('var(--bg-danger)')} 0px 0px 0px 2px`);
     expect(el('inv').getAttribute('aria-invalid')).toBe('true');
   });
@@ -334,8 +334,8 @@ describe('Switch', () => {
     expect(check()).toBe('visible');
   });
 
-  test('the off track is the sunken control fill, translucent so it sits a step into any surface, and held is one step past hover: black at 10, 18 and 35% in light, white at 20, 25 and 36% in dark', () => {
-    const at = (th: string) => { document.documentElement.setAttribute('data-theme', th); return ['--bg-control-sunken', '--bg-control-sunken-hover', '--bg-control-sunken-pressed'].map((n) => color(`var(${n})`)); };
+  test('the off track is the recessed control fill, translucent so it sits a step into any surface, and held is one step past hover: black at 10, 18 and 35% in light, white at 20, 25 and 36% in dark', () => {
+    const at = (th: string) => { document.documentElement.setAttribute('data-theme', th); return ['--bg-control-recessed', '--bg-control-recessed-hover', '--bg-control-recessed-pressed'].map((n) => color(`var(${n})`)); };
     const got = [at('blue-light'), at('blue-dark')];
     document.documentElement.removeAttribute('data-theme');
     expect(got).toEqual([['#0000001a', '#0000002e', '#00000059'].map(color), ['#ffffff33', '#ffffff40', '#ffffff5c'].map(color)]);
@@ -353,7 +353,7 @@ describe('Switch', () => {
     // takes focus from another switch's input (it does from the page, and from its own input); that one is in the work queue.
     const fresh = () => (document.activeElement as HTMLElement | null)?.blur();
     fresh();
-    expect(await press(el('ps').closest('label')!, () => look('ps'))).toEqual([color('var(--bg-control-sunken-pressed)'), '1', '16px', '4px', 2, 18]);
+    expect(await press(el('ps').closest('label')!, () => look('ps'))).toEqual([color('var(--bg-control-recessed-pressed)'), '1', '16px', '4px', 2, 18]);
     fresh();
     expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('var(--bg-brand-pressed)'), '1', '16px', '-4px', 18, 2]);
     fresh();

@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg-control-sunken}",
+        "$value": "{color.bg-control-recessed}",
         "$description": "The track behind the segments: the same track color as Switch and Slider (zinc-200 in light, zinc-700 in dark).",
         "$extensions": {
           "com.serupa": {
@@ -55,7 +55,7 @@
       "text": {
         "$type": "color",
         "$value": "{color.fg-secondary}",
-        "$description": "The other segments' labels: fg-secondary, so they keep 4.5:1 on the sunken track on any surface (fg-muted fell to about 3:1 on it).",
+        "$description": "The other segments' labels: fg-secondary, so they keep 4.5:1 on the recessed track on any surface (fg-muted fell to about 3:1 on it).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--segmented-control-text"
