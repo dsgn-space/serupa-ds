@@ -382,6 +382,21 @@ describe('Card', () => {
   });
 });
 
+describe('a pressed link card at the page edge (phone)', () => {
+  test('holding it doesn\'t make the page wider: at full size its press area stays inside the card, so a phone browser never zooms the page out; with --card-press-scale it reaches past the edge only as far as the shrink needs', async () => {
+    await render(<div style={{ width: '320px' }}>
+      <Card id="edge" href="#edge"><CardHeader title="ErrorBoundary" /></Card>
+      <Card id="shrink" href="#shrink" style={{ '--card-press-scale': 'var(--scale-95)' } as React.CSSProperties}><CardHeader title="Illustration" /></Card>
+    </div>);
+    const reach = (id: string) => { const a = el(id).querySelector('a')!, s = getComputedStyle(a, '::after'); return [s.left, s.right]; };
+    expect(await press(el('edge'), () => reach('edge'), { x: 8, y: 8 })).toEqual(['0px', '0px']);
+    const [l] = await press(el('shrink'), () => reach('shrink'), { x: 8, y: 8 });
+    expect(parseFloat(l!)).toBeLessThan(0);
+    expect(parseFloat(l!)).toBeGreaterThan(-0.06 * 320 - 1);
+    history.replaceState(null, '', location.pathname + location.search);
+  });
+});
+
 describe('CardHeader with an action in a narrow card (GR7)', () => {
   test('the action drops under the title before the title breaks mid-word; in a wide card it stays beside it', async () => {
     const card = (id: string) => <Card id={id}><CardHeader title="Monthly recurring revenue" action={<Button size="sm" variant="outline">Export</Button>} /></Card>;
