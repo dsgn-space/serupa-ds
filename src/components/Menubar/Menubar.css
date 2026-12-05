@@ -16,7 +16,7 @@
 .srp-menubar__item {
   display: inline-flex; align-items: center;
   min-height: var(--menubar-item-height, var(--control-height-sm));
-  padding-inline: var(--menubar-item-padding-x, var(--spacing-3));
+  padding-block: 0; padding-inline: var(--menubar-item-padding-x, var(--spacing-3));   /* no UA padding above and below: WebKit's made a name 25px high, not 24 */
   border: none; border-radius: var(--menubar-item-radius, var(--radius-control));
   background: transparent; color: var(--menubar-item-text, var(--fg));
   font: inherit; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-medium);
