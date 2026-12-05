@@ -34,9 +34,9 @@ describe('Patterns/Conference agenda', () => {
   test('Save is a toggle named by its session, says how many are saved, and a clash is said on both', async () => {
     const onSavedChange = vi.fn();
     const screen = await render(<Agenda onSavedChange={onSavedChange} />);
-    // In Day 1's panel: "Your agenda" holds a second Save for each saved session, in a kept panel hidden by
+    // In Day 1's panel, the first: "Your agenda" holds a second Save for each saved session, in a kept panel hidden by
     // content-visibility, which Playwright's WebKit still counts as visible (it skips checkVisibility there).
-    const save = (title: string) => screen.getByRole('tabpanel', { name: 'Day 1' }).getByRole('button', { name: `Save: ${title}` });
+    const save = (title: string) => screen.getByRole('tabpanel').first().getByRole('button', { name: `Save: ${title}` });
     await save('Tokens across five brands').click();
     expect(save('Tokens across five brands').element().getAttribute('aria-pressed')).toBe('true');
     await expect.poll(() => norm(document.body.textContent)).toContain('Saved. 1 session in your agenda.');
