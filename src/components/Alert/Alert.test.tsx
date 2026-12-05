@@ -141,6 +141,22 @@ describe('Alert', () => {
   });
 });
 
+describe('the close button\'s balance', () => {
+  test('the × sits as far in from the end edge as the icon from the start, level with the first line, in a short alert and a long one', async () => {
+    await render(<div style={{ width: '360px' }}>
+      <Alert id="short" tone="success" onDismiss={() => {}}>Changes saved.</Alert>
+      <Alert id="long" title="Your payment method was declined by the bank, so the renewal didn't go through" onDismiss={() => {}}>We tried the card ending 4242 three times.</Alert>
+    </div>);
+    const got = ['short', 'long'].map((id) => {
+      const a = document.getElementById(id)!, b = a.getBoundingClientRect();
+      const icon = a.querySelector('.srp-alert__icon .srp-icon')!.getBoundingClientRect(), x = a.querySelector('.srp-alert__dismiss .srp-icon')!.getBoundingClientRect();
+      const line = a.querySelector('.srp-alert__content')!.getBoundingClientRect().top + parseFloat(css(a).lineHeight) / 2;
+      return [Math.round((b.right - x.right) - (icon.left - b.left)), Math.round(x.top + x.height / 2 - line)];
+    });
+    expect(got).toEqual([[0, 0], [0, 0]]);
+  });
+});
+
 describe('focus after dismissing (DQ1)', () => {
   function Page({ keep, move }: { keep?: boolean; move?: boolean }) {
     const [shown, setShown] = React.useState(true);
