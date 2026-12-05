@@ -115,6 +115,9 @@ describe('Patterns/Profile', () => {
     const onSave = vi.fn((_p: ProfileInfo, _f: File | null, _c?: unknown) => Promise.resolve());
     const screen = await render(<Profile profile={me} onSave={onSave} />);
     const zone = screen.getByRole('combobox', { name: /^Time zone/ });
+    // Into view first: the field sits below a 700px viewport, and Playwright's WebKit types into it without scrolling,
+    // so the list, anchored to a field out of view, stays hidden as it should.
+    zone.element().scrollIntoView({ block: 'center' });
     await zone.fill('Tokyo');
     await screen.getByRole('option', { name: /^Tokyo/ }).click();
     await screen.getByRole('button', { name: 'Save profile' }).click();

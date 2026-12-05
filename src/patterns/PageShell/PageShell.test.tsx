@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import * as stories from './PageShell.stories';
+import { isApple } from '../../internal/keys';
 
 // The story's render is the page; its args and context aren't used.
 const Default = () => <>{stories.Default.render!({} as never, {} as never)}</>;
@@ -27,7 +28,8 @@ describe('Patterns/Page shell', () => {
     await userEvent.keyboard('{Escape}');
     await expect.element(box).not.toBeInTheDocument();
     (document.querySelector('main') as HTMLElement).focus();
-    await userEvent.keyboard('{Control>}k{/Control}');
+    // ⌘K where the browser says it's on a Mac, as Playwright's WebKit does even on Linux; Ctrl+K elsewhere.
+    await userEvent.keyboard(isApple() ? '{Meta>}k{/Meta}' : '{Control>}k{/Control}');
     await expect.element(screen.getByRole('combobox', { name: /search/i })).toHaveFocus();
     await userEvent.keyboard('billing');
     await expect.element(screen.getByRole('option', { name: /^Billing migration/ })).toBeVisible();
