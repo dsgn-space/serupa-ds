@@ -104,14 +104,15 @@ export function useAnchoredLayer(open: boolean, layer: Ref, anchor: Ref, opts: A
     // The gap and the anchor's direction are style reads: once, and again only when sizes change (a density or
     // theme switch), not on every scroll.
     let offset = 0, rtl = false, clips: Element[] = [], page = false;
-    const measure = () => { offset = cssLength(p, offsetVar); rtl = isRtl(a); clips = clippers(a); page = inPage(a, clips); };
+    const measure = () => { offset = cssLength(p, offsetVar); rtl = isRtl(a); clips = clippers(a); page = matchMedia('(pointer: coarse)').matches && inPage(a, clips); };
     // Once its anchor has scrolled out of view the layer hides, rather than staying pinned to the window's edge with
     // nothing under it (over a sticky header), and shows again, placed, when the anchor comes back. Focus in it
     // leaves as it hides, which closes the layers that close when focus leaves (onFocusOutside).
-    // An anchor that moves only with the page (a Button in the text) places its layer in the page, so the page's
-    // scroll carries both together in the same frame. A phone (Safari on iPhone above all) scrolls on its own thread
-    // and moved a layer placed on the screen a frame late, in anchor() or in script, so it wobbled against its
-    // button. Elsewhere (in a scrolling box, a fixed bar, another layer) it is placed on the screen:
+    // On a touch screen, an anchor that moves only with the page (a Button in the text) places its layer in the page, so
+    // the page's scroll carries both together in the same frame. A phone (Safari on iPhone above all) scrolls on its
+    // own thread and moved a layer placed on the screen a frame late, in anchor() or in script, so it wobbled against
+    // its button. With a mouse, and elsewhere (in a scrolling box, a fixed bar, another layer), it is placed on the
+    // screen, where a window made narrower can't leave it past the page's new edge for a frame:
     // the layer follows the anchor in CSS between the handlers below (anchor positioning); an anchor that isn't an
     // HTML element (an SVG's), or a browser without anchor() (Chrome before 125, which would drop the whole left and
     // top and leave the layer mid-screen), is placed in px, as before.
