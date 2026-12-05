@@ -376,6 +376,7 @@ describe('CommandPalette', () => {
     await render(<Held />);
     await expect.poll(() => document.activeElement).toBe(field());
     expect([field().value, labels()]).toEqual(['proj', ['New project', 'Archive project']]);
+    expect([field().selectionStart, field().selectionEnd]).toEqual([4, 4]);   // after the search, in every engine
     await userEvent.keyboard('{Backspace}');
     expect(asked).toEqual(['pro']);
     await userEvent.keyboard('{Escape}');
