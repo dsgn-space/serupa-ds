@@ -75,7 +75,10 @@ const ownMaxWidth = new WeakMap<HTMLElement, string>();
     moves only as the page scrolls, the layer is placed in the page instead (position: absolute, which in the top layer
     is against the page): the page's scroll moves it with the anchor in the same frame in every browser, a phone's too. */
 export function placeLayer(layer: HTMLElement, anchor: Element, placement: string | undefined, offset: number, fallback?: Placement, rtl?: boolean, name?: string, page?: boolean): void {
+  // Its scroll, and a scrolling list's inside it (Combobox's listbox): clearing the cap below lets the list grow, which
+  // clamped a list scrolled to its end back up, so each placing (a phone's keyboard, a pan) made it jump.
   const scroll = layer.scrollTop;
+  const inner = [...layer.querySelectorAll<HTMLElement>('*')].filter((e) => e.scrollTop > 0).map((e) => [e, e.scrollTop] as const);
   if (!ownMaxWidth.has(layer)) ownMaxWidth.set(layer, layer.style.maxWidth);
   const own = ownMaxWidth.get(layer)!;
   layer.style.maxHeight = ''; layer.style.overflowY = ''; layer.style.maxWidth = own;
@@ -111,6 +114,7 @@ export function placeLayer(layer: HTMLElement, anchor: Element, placement: strin
     at(r.x, r.y);
   }
   layer.scrollTop = scroll;
+  for (const [e, top] of inner) e.scrollTop = top;
   // --srp-layer-origin: the point on the layer's edge facing the anchor, level with the anchor's centre, so a layer that
   // scales in grows out of what opened it (wherever it slid to stay on screen, and mirrored in right to left on its own).
   const w = layer.offsetWidth, h = layer.offsetHeight, clamp = (v: number, max: number) => Math.round(Math.min(Math.max(v, 0), max));

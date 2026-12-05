@@ -1330,3 +1330,20 @@ describe('Combobox: freeText with options whose value and label differ (C19)', (
     expect([...list.querySelectorAll('[role=option]')].map((o) => o.getAttribute('aria-selected'))).toEqual(['true', 'false']);
   });
 });
+
+describe('Combobox: a list scrolled to its end', () => {
+  test('stays where it was scrolled when the popup is placed again (a phone\'s keyboard or a pan of the screen), rather than jumping back to the top', async () => {
+    const many = Array.from({ length: 40 }, (_, i) => `Country ${i + 1}`);
+    await page.viewport(375, 260);   // a phone with its keyboard up: less room below than the list's own height
+    await render(<Combobox id="end" aria-label="Country" options={many} />);
+    await userEvent.click(el('end'));
+    const list = popOf('end').querySelector<HTMLElement>('[role=listbox]')!;
+    await expect.poll(() => list.scrollHeight > list.clientHeight + 50).toBe(true);
+    list.scrollTop = list.scrollHeight;
+    const end = list.scrollTop;
+    expect(end).toBeGreaterThan(0);
+    window.dispatchEvent(new Event('resize'));   // what a phone's keyboard or a pan sends: the popup is placed again
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    expect(list.scrollTop).toBe(end);
+  });
+});
