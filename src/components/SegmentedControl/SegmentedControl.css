@@ -14,7 +14,7 @@
   position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(var(--spacing-0), max-content); align-items: stretch; box-sizing: border-box; height: var(--srp-seg-h); max-width: var(--sizing-full);
   padding: var(--segmented-control-padding, var(--spacing-0\.5)); column-gap: var(--segmented-control-padding, var(--spacing-0\.5));   /* the segments as far apart as from the track's edge */
   border: var(--border-width-1) solid var(--segmented-control-border, var(--border-control));
-  border-radius: var(--segmented-control-radius, var(--radius-control)); background: var(--segmented-control-bg, var(--bg-control-recessed));
+  border-radius: var(--segmented-control-radius, var(--radius-control)); background: var(--segmented-control-bg, var(--bg-control-sunken));
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); vertical-align: middle;
 }
 /* On the track (Switch's and Slider's), the chosen segment is the control fill in light (white) and, in a dark theme,

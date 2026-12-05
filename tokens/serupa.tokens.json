@@ -811,7 +811,7 @@
     "bg-sunken": {
       "$type": "color",
       "$value": "{color.zinc-50}",
-      "$description": "Alias. Recessed areas inside the page or a surface: wells, table headers, filled Cards, sidebars, SegmentedControl's track (zinc-50 light, black dark). One step below `bg`.",
+      "$description": "Alias. Recessed areas inside the page or a surface: wells, table headers, filled Cards, sidebars (zinc-50 light, black dark). One step below `bg`.",
       "$extensions": {
         "com.serupa": {
           "dark": "{black}"
@@ -985,7 +985,7 @@
         }
       }
     },
-    "bg-control-recessed": {
+    "bg-control-sunken": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
@@ -997,7 +997,7 @@
         "hex": "#000000",
         "alpha": 0.102
       },
-      "$description": "Alias. A recessed control fill: a step below bg-control, the default control fill, not a surface level like bg-sunken. The track of a Switch, Slider, SegmentedControl, Meter or Progress. Translucent, so it reads the same on any surface: black at 10% in light (zinc-200 on white), white at 20% in dark.",
+      "$description": "Alias. The sunken control fill: a step below bg-control, the default control fill, as bg-sunken is a step below the page. The track of a Switch, Slider, SegmentedControl, Meter or Progress. Translucent, so it reads the same on any surface: black at 10% in light (zinc-200 on white), white at 20% in dark.",
       "$extensions": {
         "com.serupa": {
           "dark": "#ffffff33",
@@ -1008,7 +1008,7 @@
         }
       }
     },
-    "bg-control-recessed-hover": {
+    "bg-control-sunken-hover": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
@@ -1020,7 +1020,7 @@
         "hex": "#000000",
         "alpha": 0.18
       },
-      "$description": "Alias. A recessed control fill under the pointer: black at 18% in light, white at 25% in dark, over the surface behind it.",
+      "$description": "Alias. The sunken control fill under the pointer: black at 18% in light, white at 25% in dark, over the surface behind it.",
       "$extensions": {
         "com.serupa": {
           "dark": "#ffffff40",
@@ -1031,7 +1031,7 @@
         }
       }
     },
-    "bg-control-recessed-pressed": {
+    "bg-control-sunken-pressed": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
@@ -1043,7 +1043,7 @@
         "hex": "#000000",
         "alpha": 0.349
       },
-      "$description": "Alias. A recessed control fill held down, one step past its hover: black at 35% in light, white at 36% in dark, over the surface behind it.",
+      "$description": "Alias. The sunken control fill held down, one step past its hover: black at 35% in light, white at 36% in dark, over the surface behind it.",
       "$extensions": {
         "com.serupa": {
           "dark": "#ffffff5c",
@@ -7489,21 +7489,21 @@
     },
     "track": {
       "$type": "color",
-      "$value": "{color.bg-control-recessed}",
-      "$description": "Deprecated: the old name of `bg-control-recessed`.",
-      "$deprecated": "Renamed `bg-control-recessed` in 21.0.0. Removed in 22.0.0."
+      "$value": "{color.bg-control-sunken}",
+      "$description": "Deprecated: the old name of `bg-control-sunken`.",
+      "$deprecated": "Renamed `bg-control-sunken` in 21.0.0. Removed in 22.0.0."
     },
     "track-hover": {
       "$type": "color",
-      "$value": "{color.bg-control-recessed-hover}",
-      "$description": "Deprecated: the old name of `bg-control-recessed-hover`.",
-      "$deprecated": "Renamed `bg-control-recessed-hover` in 21.0.0. Removed in 22.0.0."
+      "$value": "{color.bg-control-sunken-hover}",
+      "$description": "Deprecated: the old name of `bg-control-sunken-hover`.",
+      "$deprecated": "Renamed `bg-control-sunken-hover` in 21.0.0. Removed in 22.0.0."
     },
     "track-pressed": {
       "$type": "color",
-      "$value": "{color.bg-control-recessed-pressed}",
-      "$description": "Deprecated: the old name of `bg-control-recessed-pressed`.",
-      "$deprecated": "Renamed `bg-control-recessed-pressed` in 21.0.0. Removed in 22.0.0."
+      "$value": "{color.bg-control-sunken-pressed}",
+      "$description": "Deprecated: the old name of `bg-control-sunken-pressed`.",
+      "$deprecated": "Renamed `bg-control-sunken-pressed` in 21.0.0. Removed in 22.0.0."
     }
   },
   "spacing": {

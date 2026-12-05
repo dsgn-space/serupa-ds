@@ -4000,8 +4000,8 @@
     },
     "track": {
       "$type": "color",
-      "$value": "{color.bg-control-recessed}",
-      "$description": "Deprecated: the old name of `bg-control-recessed`.",
+      "$value": "{color.bg-control-sunken}",
+      "$description": "Deprecated: the old name of `bg-control-sunken`.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--track"
@@ -4010,8 +4010,8 @@
     },
     "track-hover": {
       "$type": "color",
-      "$value": "{color.bg-control-recessed-hover}",
-      "$description": "Deprecated: the old name of `bg-control-recessed-hover`.",
+      "$value": "{color.bg-control-sunken-hover}",
+      "$description": "Deprecated: the old name of `bg-control-sunken-hover`.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--track-hover"
@@ -4020,8 +4020,8 @@
     },
     "track-pressed": {
       "$type": "color",
-      "$value": "{color.bg-control-recessed-pressed}",
-      "$description": "Deprecated: the old name of `bg-control-recessed-pressed`.",
+      "$value": "{color.bg-control-sunken-pressed}",
+      "$description": "Deprecated: the old name of `bg-control-sunken-pressed`.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--track-pressed"

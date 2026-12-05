@@ -276,8 +276,8 @@ export const TOKENS_21 = {
   'text-link-visited': 'fg-link-visited', 'text-muted': 'fg-muted', 'text-on-brand': 'fg-on-brand',
   'text-on-danger': 'fg-on-status', 'text-on-info': 'fg-on-status', 'text-on-success': 'fg-on-status',
   'text-on-warning': 'fg-on-status', 'text-secondary': 'fg-secondary', 'text-success': 'fg-success',
-  'text-warning': 'fg-warning', 'track': 'bg-control-recessed', 'track-hover': 'bg-control-recessed-hover',
-  'track-pressed': 'bg-control-recessed-pressed',
+  'text-warning': 'fg-warning', 'track': 'bg-control-sunken', 'track-hover': 'bg-control-sunken-hover',
+  'track-pressed': 'bg-control-sunken-pressed',
 };
 // The 20.0.0 old names that are 21.0.0 tokens again.
 const AGAIN_21 = ['border-control', 'border-control-hover', 'picture-edge'];
