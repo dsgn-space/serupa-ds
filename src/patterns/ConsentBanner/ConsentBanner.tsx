@@ -53,21 +53,26 @@ function save(key: string | undefined, choice: ConsentChoice) {
 const SETTINGS = 'cookie-settings';
 const said = (c: ConsentChoice) => `You’ve ${c === 'accepted' ? 'accepted' : 'rejected'} analytics cookies.`;
 
+const noChange = () => () => {};
+const yes = () => true;
+const no = () => false;
+
 /** A page with a cookie banner at its top, a cookie settings section and a footer link back to it. */
 export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps) {
-  const [choice, setChoice] = React.useState<ConsentChoice | null>(initial ?? null);
-  // 'ask' shows the question, 'told' the message after an answer, 'gone' nothing.
-  const [banner, setBanner] = React.useState<'ask' | 'told' | 'gone'>(() => (choice ? 'gone' : 'ask'));
-  const [draft, setDraft] = React.useState<ConsentChoice>(choice ?? 'rejected');
-  // A saved answer is read once the page is in the browser, before it's painted: a server can't see it, and reading it
-  // while rendering would draw other HTML than the server's (a hydration mismatch).
-  React.useLayoutEffect(() => {
-    const saved = load(saveKey);
-    if (saved) { setChoice(saved); setDraft(saved); setBanner('gone'); }
-  }, [saveKey]);
+  // A saved answer is read only in the browser: a server can't see it, so hydration draws the server's HTML first
+  // (no mismatch) and the next render, before the page is painted, the saved answer.
+  const inBrowser = React.useSyncExternalStore(noChange, yes, no);
+  const [picked, setChoice] = React.useState<ConsentChoice | null>(null);
+  const choice = picked ?? (inBrowser ? load(saveKey) : null) ?? initial ?? null;
+  // 'ask' shows the question, 'told' the message after an answer, 'gone' nothing; until one of those is set, it
+  // follows whether there's an answer.
+  const [set, setBanner] = React.useState<'ask' | 'told' | 'gone' | null>(null);
+  const banner = set ?? (choice ? 'gone' : 'ask');
+  const [edited, setDraft] = React.useState<ConsentChoice | null>(null);
+  const draft = edited ?? choice ?? 'rejected';
   const message = React.useRef<HTMLDivElement | null>(null);
 
-  const decide = (c: ConsentChoice) => { setChoice(c); setDraft(c); save(saveKey, c); onChange?.(c); };
+  const decide = (c: ConsentChoice) => { setBanner(banner); setChoice(c); setDraft(c); save(saveKey, c); onChange?.(c); };
   const answer = (c: ConsentChoice) => { decide(c); setBanner('told'); };
   React.useEffect(() => { if (banner === 'told') message.current?.focus(); }, [banner]);
   const hide = () => { setBanner('gone'); document.getElementById('main')?.focus(); };
