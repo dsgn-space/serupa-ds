@@ -1,5 +1,0 @@
----
-"@diki-stwn/serupa-ds": patch
----
-
-The color token names 21.0.0 deprecates work as they did before it. A deprecated name such as `--surface` or `--field-border` follows the theme of the section it is read in (`data-theme`, `data-mode`, `data-brand` or `data-contrast` on a section, not only on the page), and so do the `elevation-*` shadows. A section with `data-contrast="normal"` and `data-mode` keeps normal contrast when the system asks for more. Each deprecated name's note says the token it now reads. `serupa-migrate --from 19` turns `--highlight-indicator` into `--bg-overlay-hover` and says the bar it colored is gone, rather than writing `--surface-highlight-indicator`, which 21.0.0 removes. In `design-tokens/`, the deprecated names are in `themes/light` and `themes/dark` as references to their new tokens, rather than unusable `{bg-sunken}` values in `css-values.json`; the native kits and the Figma variables leave them out. Stylelint's `serupa/color-through-component-token` treats a deprecated name like the alias it names.
