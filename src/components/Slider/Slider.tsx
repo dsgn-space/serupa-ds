@@ -194,7 +194,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
     if (props.onValueChange) props.onValueChange(out(vs));
     return vs;
   };
-  const commit = (vs: readonly number[] = latestRef.current) => { if (props.onValueCommit) props.onValueCommit(out(vs as number[])); };
+  const commit = (vs?: number[]) => { if (props.onValueCommit) props.onValueCommit(out(vs ?? latestRef.current)); };
   // A change the range input makes itself: a screen reader's adjust gesture (VoiceOver's swipe up or down, TalkBack's
   // volume keys), which reach only a native range. It moves and commits as a key does; read-only, React puts it back.
   const onChange = (i: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
