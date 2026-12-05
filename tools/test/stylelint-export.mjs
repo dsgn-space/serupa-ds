@@ -45,6 +45,11 @@ await t('no-raw-motion: durations, delays and easings written out, and all', `.a
 .c { transition-property: all; transition-timing-function: linear(0, 1.1 60%, 1); animation-duration: 2s; }`,
   ['serupa/no-raw-motion all', 'serupa/no-raw-motion 0.3s', 'serupa/no-raw-motion ease', 'serupa/no-raw-motion 250ms', 'serupa/no-raw-motion cubic-bezier()', 'serupa/no-raw-motion 50ms', 'serupa/no-raw-motion all', 'serupa/no-raw-motion linear()', 'serupa/no-raw-motion 2s']);
 R.push({ name: 'no-raw-motion is a warning, so an app\'s lint still passes on upgrade', ok: (await stylelint.lint({ code: '.a { transition: all 0.3s ease; }', codeFilename: path.join(PROJECT, 'app.css'), config: { extends: [file] } })).results[0].warnings.every((w) => w.severity === 'warning'), detail: 'severity' });
+// The bug hunt (C36): ALL is all in any case.
+{
+  const said = (await stylelint.lint({ code: '.a { transition: ALL 200ms; }', codeFilename: path.join(PROJECT, 'app.css'), config: { extends: [file] } })).results[0].warnings.map((w) => w.text);
+  R.push({ name: 'no-raw-motion: ALL in capitals is told as all, not as an easing', ok: said.some((x) => /^all in transition animates every property/i.test(x)), detail: said.join(' | ') });
+}
 await t('no-raw-cursor: the cursor tokens, default, text and the resize cursors pass', '.a { cursor: var(--cursor-interactive); } .b { cursor: default; } .c { cursor: text; } .d { cursor: col-resize; } .e { cursor: var(--cursor-grab, grab); }', []);
 await t('no-raw-cursor: pointer, not-allowed, grab and grabbing written out', '.a { cursor: pointer; } .b:disabled { cursor: not-allowed; } .c { cursor: grab; } .c:active { cursor: grabbing; }',
   ['serupa/no-raw-cursor pointer', 'serupa/no-raw-cursor not-allowed', 'serupa/no-raw-cursor grab', 'serupa/no-raw-cursor grabbing']);
