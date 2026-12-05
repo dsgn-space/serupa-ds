@@ -107,7 +107,7 @@ const radius = rule('serupa/no-raw-radius', {
 }, lengths(RADIUS, false));
 
 const motion = rule('serupa/no-raw-motion', {
-  rejected: (v, p) => v === 'all'
+  rejected: (v, p) => v.toLowerCase() === 'all'
     ? `all in ${p} animates every property that changes, layout and paint included: name the ones that should move, such as opacity var(--motion-enter-sm) var(--ease-enter)`
     : TIME.test(v)
       ? `${v} in ${p} is a duration written out: use a motion role, such as var(--motion-hover), var(--motion-enter-md) or var(--motion-exit-md), so it stays in step with the system`

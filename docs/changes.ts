@@ -11,7 +11,7 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export function changesFor(name: string, changelog: string): Change[] {
   const loose = new RegExp(`(?<![\\w-])${esc(name)}(?![\\w-])`);
   // A common word counts as the component when it's code, a label, possessive, in brackets or in a list of names.
-  const strict = new RegExp(`<${esc(name)}\\b|\`${esc(name)}\`|(?<![\\w-])${esc(name)}(?=:|['’]s\\b|\\)|, [A-Z]| and [A-Z]| or [A-Z])|(?:\\(|, |and |or )${esc(name)}(?![\\w-])`);
+  const strict = new RegExp(`<${esc(name)}\\b|\`${esc(name)}\`|(?<![\\w-])${esc(name)}(?=:|['’]s\\b|\\)|, [A-Z]| and [A-Z]| or [A-Z])|(?:\\(|, |(?<![\\w-])and |(?<![\\w-])or )${esc(name)}(?![\\w-])`);
   const about = COMMON.has(name) ? strict : loose;
   const out: Change[] = [];
   let version = '', date = '', kind = '';
