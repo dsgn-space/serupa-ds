@@ -3,8 +3,12 @@
 // surrounding punctuation or numbers when its direction differs from the UI's.
 
 const FSI = '\u2068', PDI = '\u2069';
-const HAS_LTR = /[A-Za-z]/;
-const HAS_RTL = /[\u0590-\u08FF\uFB1D-\uFEFC]/;
+// Right-to-left letters: Hebrew to Arabic Extended-A, their presentation forms, and the right-to-left scripts past the
+// first plane (Phoenician, Kharoshthi, Adlam, Arabic mathematical letters…).
+const RTL = '\\u0590-\\u08FF\\uFB1D-\\uFEFC\\u{10800}-\\u{10FFF}\\u{1E800}-\\u{1EFFF}';
+const HAS_RTL = new RegExp(`[${RTL}]`, 'u');
+// Any other letter is left-to-right: Latin, Cyrillic, Greek, Chinese, Thai and the rest.
+const HAS_LTR = new RegExp(`(?![${RTL}])\\p{L}`, 'u');
 
 /** Text in an explicit direction of its own, isolated from what's around it (LRI/RLI…PDI); unchanged without one. */
 export const isolate = (text: string, dir: 'ltr' | 'rtl' | undefined): string =>

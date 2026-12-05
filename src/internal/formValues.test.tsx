@@ -1,5 +1,9 @@
 import { describe, expect, test } from 'vitest';
-import { getPath, merge } from './formValues';
+import * as React from 'react';
+import { render } from 'vitest-browser-react';
+import { getPath, merge, readFlat, toNested } from './formValues';
+import { Combobox } from '../components/Combobox/Combobox';
+import { TransferList } from '../components/TransferList/TransferList';
 
 describe('form values', () => {
   test('merge keeps a Date or a File as it is, and a list from the draft keeps its own length (an item removed stays removed)', () => {
@@ -12,5 +16,24 @@ describe('form values', () => {
 
   test('getPath reads own values only: a field named "toString" or "constructor" has none', () => {
     expect([getPath({}, 'toString'), getPath({ a: {} }, 'a.constructor'), getPath({ toString: 'x' }, 'toString')]).toEqual([undefined, undefined, 'x']);
+  });
+
+  test('a field that holds a list (Combobox multiple, TransferList) reads as a list with none, one or more chosen', async () => {
+    const opts = [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }];
+    const read = async (chosen: string[]) => {
+      const screen = await render(
+        <form>
+          <Combobox aria-label="Tags" multiple name="tags" options={opts} defaultValue={chosen} />
+          <TransferList aria-label="Team" name="team" options={opts} defaultValue={chosen} />
+          <Combobox aria-label="Off" multiple name="off" options={opts} defaultValue={chosen} disabled />
+        </form>,
+      );
+      const { tags, team, off } = toNested(readFlat(document.querySelector('form')!));
+      await screen.unmount();
+      return { tags, team, off };
+    };
+    expect(await read([])).toEqual({ tags: [], team: [], off: undefined });
+    expect(await read(['a'])).toEqual({ tags: ['a'], team: ['a'], off: undefined });
+    expect(await read(['a', 'b'])).toEqual({ tags: ['a', 'b'], team: ['a', 'b'], off: undefined });
   });
 });

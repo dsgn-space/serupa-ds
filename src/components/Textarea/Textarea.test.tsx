@@ -106,6 +106,15 @@ describe('Textarea', () => {
     expect(document.activeElement).not.toBe(el('tp-off'));
   });
 
+  test('inside a focusable panel (a tab panel, a popover), a press on the box still focuses the field, not the panel', async () => {
+    await render(<div tabIndex={0} id="tp-panel" style={{ width: '300px' }}>
+      <Textarea id="tp-in" aria-label="Bio" showCount maxLength={50} defaultValue="hello" actions={<span>Tip</span>} />
+    </div>, { wrapper: EnUS });
+    const b = el('tp-in').parentElement!, f = el('tp-in').getBoundingClientRect(), r = b.getBoundingClientRect();
+    await userEvent.click(b, { position: { x: 8, y: f.bottom - r.top + (r.bottom - f.bottom) / 2 } });
+    expect(document.activeElement).toBe(el('tp-in'));
+  });
+
   test('typing (with a new line) updates a controlled value through onChange', async () => {
     await setup();
     await userEvent.click(el('md'));

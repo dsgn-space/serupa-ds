@@ -10,7 +10,9 @@ const has = (n: React.ReactNode) => n != null && n !== false && n !== '';
 export function pressFocuses(field: React.RefObject<HTMLInputElement | HTMLTextAreaElement | null>) {
   return (e: React.MouseEvent) => {
     const f = field.current, t = e.target as Element;
-    if (e.button !== 0 || !f || f.disabled || t === f || t.closest('button, a, input, select, textarea, [tabindex], [popover]')) return;
+    // Only a control in the box counts: a focusable panel around the whole field (a tab panel, a popover) doesn't.
+    const control = t.closest('button, a, input, select, textarea, [tabindex], [popover]');
+    if (e.button !== 0 || !f || f.disabled || t === f || (control && control !== e.currentTarget && e.currentTarget.contains(control))) return;
     e.preventDefault();
     if (activeIn(f) === f) return;
     f.focus();

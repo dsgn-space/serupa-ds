@@ -27,13 +27,19 @@ export function issueKey(path: ReadonlyArray<PropertyKey | { readonly key: Prope
  *  files), and anything else its text. A disabled control is left out, as a submit leaves it out. */
 export function readFlat(form: HTMLFormElement): FlatValues {
   const groups = new Map<string, Control[]>();
+  // A field that holds a list (Combobox multiple, TransferList) keeps one hidden input per value, and a nameless one
+  // that says the name is a list (data-srp-list), so none, one or more chosen all read as a list.
+  const lists = new Set<string>();
   for (const el of Array.from(form.elements) as Control[]) {
+    const mark = el.getAttribute('data-srp-list');
+    if (mark != null && !el.matches(':disabled')) lists.add(pathKey(mark));
     if (!el.name || SKIP.has(el.type) || el.matches(':disabled')) continue;
     const k = pathKey(el.name), list = groups.get(k);
     if (list) list.push(el); else groups.set(k, [el]);
   }
   const out: FlatValues = new Map();
-  groups.forEach((els, k) => { out.set(k, valueOf(els)); });
+  groups.forEach((els, k) => { out.set(k, lists.has(k) ? els.map(one) : valueOf(els)); });
+  lists.forEach((k) => { if (!out.has(k)) out.set(k, []); });
   return out;
 }
 
