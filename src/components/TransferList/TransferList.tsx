@@ -147,6 +147,8 @@ function TransferListRender({ ref, ...given }: TransferListProps & React.RefAttr
       </div>}
       {side('right', right, checkedRight, setCheckedRight)}
       {name ? chosen.map((v) => <input key={v} type="hidden" name={name} form={form} value={v} disabled={off} />) : null}
+      {/* Nameless, so a submit sends nothing: it tells Form the name is a list, even with one or none chosen. */}
+      {name ? <input type="hidden" data-srp-list={name} form={form} disabled={off} /> : null}
       {/* required: a hidden-from-view field the form checks (remade when Chosen fills or empties, so no change handler). */}
       {required ? <input key={chosen.length ? 'filled' : 'empty'} className="srp-transfer-list__validity" tabIndex={-1} aria-hidden required defaultValue={chosen.length ? 'filled' : ''}
         disabled={off || readOnly} form={form} onInvalid={onInvalid} /> : null}

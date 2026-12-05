@@ -146,6 +146,14 @@ describe('Attachment', () => {
     await expect.poll(() => tip()).toBeNull();
   });
 
+  test('inside a focusable panel (a tab panel, a scrolling frame), a cut name without a link still takes its own tab stop', async () => {
+    const long = 'Quarterly report final version reviewed by finance 2026.pdf';
+    await render(<div tabIndex={0} style={{ width: '200px' }}><Attachment id="pn" name={long} /></div>);
+    const name = root('pn').querySelector<HTMLElement>('span[dir="auto"]:has(> [aria-hidden])')!;
+    await expect.poll(() => name.hasAttribute('data-cut')).toBe(true);
+    await expect.poll(() => name.getAttribute('tabindex')).toBe('0');
+  });
+
   test('onRemove adds a "Remove <name>" button that calls it; removeLabel renames it', async () => {
     let removed = 0;
     await render(<><Attachment name="a.pdf" onRemove={() => removed++} /><Attachment name="b.pdf" onRemove={() => {}} removeLabel={(n) => `Delete ${n}`} /></>);

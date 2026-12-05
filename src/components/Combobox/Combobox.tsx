@@ -659,6 +659,8 @@ function ComboboxRender({ ref, ...given }: ComboboxProps & React.RefAttributes<H
         {!loading && !failed && shown.length === 0 ? <div className="srp-combobox__message">{props.emptyText ?? sds.labels.noResults}</div> : null}
       </div>
       {props.name && multi ? values.map((v) => <input key={v} type="hidden" name={props.name} form={rest.form} value={v} disabled={rest.disabled} />) : null}
+      {/* Nameless, so a submit sends nothing: it tells Form the name is a list, even with one or none chosen. */}
+      {props.name && multi ? <input type="hidden" data-srp-list={props.name} form={rest.form} disabled={rest.disabled} /> : null}
       {props.name && !multi ? <input type="hidden" name={props.name} form={rest.form} value={value ?? ''} disabled={rest.disabled} /> : null}
     </span>
   );

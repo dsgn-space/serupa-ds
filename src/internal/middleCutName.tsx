@@ -38,7 +38,10 @@ export function MiddleCutName({ name, id, cls }: { name: string; id?: string | u
   const [inside, setInside] = React.useState(false);
   if (!cut && open) setOpen(false);
   useIsoLayoutEffect(() => {
-    const control = el && el.parentElement ? el.parentElement.closest<HTMLElement>(CONTROL) : null;
+    // Only a control inside the component that holds the name (Attachment's link) counts: a focusable panel around
+    // the whole component (a tab panel, a scrolling frame) is not "the link around the name".
+    const found = el && el.parentElement ? el.parentElement.closest<HTMLElement>(CONTROL) : null;
+    const control = found && el?.closest('[data-component]')?.contains(found) ? found : null;
     setInside(!!control);
     if (!control) return;
     const focus = () => { if (cut && control.matches(':focus-visible')) setOpen(true); };

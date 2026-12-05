@@ -79,3 +79,24 @@ test('warm after a failed fetch tries again', async () => {
   await new Promise<void>((done) => part.whenReady(done));
   expect(tries).toBe(2);
 });
+
+test('a part whose fetch fails draws nothing instead of throwing to the error boundary, and a later mount draws it once it loads', async () => {
+  let fail = true;
+  const part = latePart(() => (fail ? Promise.reject(new Error('offline')) : Promise.resolve(() => <p>Back</p>)));
+  const caught = vi.fn();
+  class Catch extends React.Component<{ children: React.ReactNode }, { broke: boolean }> {
+    override state = { broke: false };
+    static getDerivedStateFromError() { return { broke: true }; }
+    override componentDidCatch(e: unknown) { caught(e); }
+    override render() { return this.state.broke ? <p>Broke</p> : this.props.children; }
+  }
+  const first = await render(<Catch><part.Part /></Catch>);
+  await new Promise((r) => setTimeout(r, 50));
+  expect(caught).not.toHaveBeenCalled();
+  expect(first.container.textContent).toBe('');
+  await first.unmount();
+  fail = false;
+  await render(<Catch><part.Part /></Catch>);
+  await expect.element(page.getByText('Back')).toBeVisible();
+  expect(caught).not.toHaveBeenCalled();
+});
