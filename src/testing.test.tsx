@@ -10,6 +10,7 @@ import { Tab, TabList, TabPanel, Tabs } from './components/Tabs/Tabs';
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectCell, type SortDirection } from './components/Table/Table';
 import { DatePicker } from './components/DatePicker/DatePicker';
 import { Calendar } from './components/Calendar/Calendar';
+import { RangeCalendar } from './components/RangeCalendar/RangeCalendar';
 
 // serupa-ds/testing's testers, run against the real components: an app's test that uses them drives each widget as
 // a person does (pointer or keyboard), so these tests are what keeps the testers and the components in step.
@@ -223,5 +224,17 @@ describe('calendar() and datePicker()', () => {
     expect(d.isOpen()).toBe(true);
     await d.close();
     expect(d.isOpen()).toBe(false);
+  });
+});
+
+describe('calendar() on two months (bug hunt C37)', () => {
+  test('days() and selected() cover both, each day once, and pick() presses a day in the second', async () => {
+    await render(<RangeCalendar aria-label="Stay" months={2} defaultMonth={new Date(2026, 2, 1)} defaultValue={{ start: new Date(2026, 2, 30), end: new Date(2026, 3, 2) }} />);
+    const c = calendar(document.body, { user });
+    const days = c.days();
+    expect([days.includes('2026-03-15'), days.includes('2026-04-20'), days.length === new Set(days).size]).toEqual([true, true, true]);
+    expect(c.selected()).toEqual(['2026-03-30', '2026-04-02']);
+    await c.pick('2026-04-20');
+    await expect.poll(() => document.querySelector('button[data-date="2026-04-20"]:not([data-outside])')?.closest('[aria-selected]')?.getAttribute('aria-selected')).toBe('true');
   });
 });

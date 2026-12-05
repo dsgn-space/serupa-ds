@@ -256,3 +256,18 @@ describe('Patterns/Account security', () => {
     await expect.poll(() => [...document.querySelectorAll('li')].some((e) => e.textContent?.includes('Signed out of ٢ other devices'))).toBe(true);
   });
 });
+
+describe('Patterns/Account security: a second press while a request runs (Audit 5)', () => {
+  test('Change password and Keep my account each send once', async () => {
+    const onChangePassword = vi.fn(() => new Promise<void>(() => {}));
+    const onKeepAccount = vi.fn(() => new Promise<void>(() => {}));
+    const screen = await render(<AccountSecurity deletionDate="2030-01-01" onChangePassword={onChangePassword} onKeepAccount={onKeepAccount} />);
+    await current().fill('old password');
+    await next().fill('a much longer phrase');
+    const press = (name: string) => { const b = screen.getByRole('button', { name }).element() as HTMLButtonElement; b.click(); b.click(); };
+    press('Change password');
+    press('Keep my account');
+    await new Promise((r) => setTimeout(r, 50));
+    expect([onChangePassword.mock.calls.length, onKeepAccount.mock.calls.length]).toEqual([1, 1]);
+  });
+});

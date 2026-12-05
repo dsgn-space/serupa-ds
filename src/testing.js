@@ -324,19 +324,24 @@ export function table(target, { user, ...options } = {}) {
 /** A Calendar or RangeCalendar: the element holding its grid (role="grid"). */
 export function calendar(target, { user, ...options } = {}) {
   need(user, 'calendar()');
-  const grid = () => (target.matches('[role="grid"]') ? target : target.querySelector('[role="grid"]'));
-  const day = (d) => { const g = grid(); return g ? g.querySelector(`button[data-date="${iso(d)}"]`) : null; };
+  // Every month shown: a RangeCalendar with months={2} has two grids. A day another month's grid shows too (an outside
+  // day) counts once, in its own month.
+  const grids = () => (target.matches('[role="grid"]') ? [target] : [...target.querySelectorAll('[role="grid"]')]);
+  const grid = () => grids()[0] || null;
+  const buttons = (sel) => grids().flatMap((g) => [...g.querySelectorAll(sel)]);
+  const own = (list) => { const seen = new Set(); return list.filter((b) => !b.hasAttribute('data-outside') || !list.some((x) => x !== b && !x.hasAttribute('data-outside') && x.getAttribute('data-date') === b.getAttribute('data-date'))).filter((b) => { const d = b.getAttribute('data-date'); if (seen.has(d)) return false; seen.add(d); return true; }); };
+  const day = (d) => own(buttons(`button[data-date="${iso(d)}"]`))[0] || null;
   const t = {
     grid,
-    /** The days shown (YYYY-MM-DD), the outside days included. */
-    days: () => { const g = grid(); return g ? [...g.querySelectorAll('button[data-date]')].map((b) => b.getAttribute('data-date')) : []; },
-    selected: () => { const g = grid(); return g ? [...g.querySelectorAll('[aria-selected="true"] button[data-date]')].map((b) => b.getAttribute('data-date')) : []; },
+    /** The days shown (YYYY-MM-DD), the outside days included, across every month shown. */
+    days: () => own(buttons('button[data-date]')).map((b) => b.getAttribute('data-date')),
+    selected: () => own(buttons('[aria-selected="true"] button[data-date]')).map((b) => b.getAttribute('data-date')),
     /** Moves to the date's month with PageUp and PageDown (Shift for years) and presses its day. Takes a Date or YYYY-MM-DD. */
     async pick(date) {
       const want = iso(date);
       if (!grid()) throw new Error('@diki-stwn/serupa-ds/testing: calendar() found no role="grid".');
       // The day with tabindex 0 is where the keyboard is; PageUp and PageDown move it a month (with Shift, a year).
-      const focused = () => grid() && grid().querySelector('button[data-date][tabindex="0"]');
+      const focused = () => buttons('button[data-date][tabindex="0"]')[0] || null;
       for (let i = 0; !day(want); i++) {
         const focus = focused();
         if (!focus || i > 40) throw new Error(`@diki-stwn/serupa-ds/testing: couldn't reach ${want} in the calendar.`);

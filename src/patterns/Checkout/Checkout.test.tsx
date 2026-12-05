@@ -469,3 +469,24 @@ describe('Patterns/Checkout: promo code', () => {
     expect(document.body.textContent).toMatch(/ × [٠-٩]/);
   });
 });
+
+describe('Patterns/Checkout: a second press while a request runs (Audit 5)', () => {
+  test('Place order places one order', async () => {
+    const onPlaceOrder = vi.fn(() => new Promise<void>(() => {}));
+    const screen = await render(<Checkout initial={filled} startAtReview onPlaceOrder={onPlaceOrder} />);
+    const b = screen.getByRole('button', { name: /Place order/ }).element() as HTMLButtonElement;
+    b.click(); b.click();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onPlaceOrder).toHaveBeenCalledTimes(1);
+  });
+  test('Apply checks a promo code once', async () => {
+    const onApplyPromo = vi.fn(() => new Promise<{ code: string; discount: number }>(() => {}));
+    const screen = await render(<Checkout lines={[{ id: 'a', name: 'A', quantity: 1, price: 10000 }]} onApplyPromo={onApplyPromo} />);
+    await screen.getByRole('button', { name: 'Add promo code' }).click();
+    await screen.getByLabelText('Promo code').fill('save10');
+    const form = document.querySelector<HTMLButtonElement>('#checkout-promo button[type="submit"]')!.form!;
+    form.requestSubmit(); form.requestSubmit();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onApplyPromo).toHaveBeenCalledTimes(1);
+  });
+});

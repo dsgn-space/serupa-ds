@@ -86,7 +86,7 @@
       probe.setAttribute('aria-hidden', 'true');
       probe.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
     }
-    document.body.appendChild(probe);
+    (document.body || document.documentElement).appendChild(probe);
     probe.style.color = 'rgb(0, 0, 0)';
     probe.style.color = value;
     var css = getComputedStyle(probe).color;
@@ -238,9 +238,9 @@
     });
     var brand = o && o.brand != null ? String(o.brand) : before.brand, mode = o && o.mode != null ? String(o.mode) : before.mode;
     if (brand !== before.brand || mode !== before.mode) {
-      if (t) t.set({ brand: brand || undefined, mode: mode || undefined });
+      if (t) t.set({ brand: brand, mode: mode });   // '' is the page's own, as for the other settings
       else {
-        var dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        var dark = mode === 'dark' || (mode !== 'light' && !!window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
         root.setAttribute('data-theme', (brand || 'blue') + '-' + (dark ? 'dark' : 'light'));
       }
     }
