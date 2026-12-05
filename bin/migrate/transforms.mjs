@@ -13,6 +13,38 @@ function commentAt(s, i) {
   return 0;
 }
 
+// An opening tag's text with its own comments (// or /* */ between attributes) blanked, so attributes put back on one
+// line can't end up inside a line comment. Comments inside {…} stay.
+function dropComments(s) {
+  let out = '', depth = 0, q = null;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) { out += c; if (c === '\\') { out += s[i + 1] ?? ''; i++; } else if (c === q) q = null; continue; }
+    const k = depth === 0 ? commentAt(s, i) : 0;
+    if (k) { out += s.slice(i, i + k).replace(/[^\n]/g, ' '); i += k - 1; continue; }
+    if (c === '"' || c === "'" || (c === '`' && depth > 0)) q = c;
+    else if (c === '{') depth++;
+    else if (c === '}') depth--;
+    out += c;
+  }
+  return out;
+}
+
+// Where the closing tag of the element whose opening tag ends at `from` starts: the one at its own depth, past any
+// element of the same name inside it (<Loader><Loader>…</Loader></Loader>). -1 when there is none.
+function closingTag(src, name, from) {
+  const re = new RegExp(`(?<![\\w$.])<${name}(?=[\\s/>])|</${name}\\s*>`, 'g');
+  re.lastIndex = from;
+  let depth = 0, m;
+  while ((m = re.exec(src))) {
+    if (m[0][1] === '/') { if (depth === 0) return m.index; depth--; continue; }
+    const [[s, e]] = openTags(src.slice(m.index), name);
+    if (!/\/\s*$/.test(src.slice(m.index + s, m.index + e))) depth++;
+    re.lastIndex = m.index + e;
+  }
+  return -1;
+}
+
 // The parts of an opening tag's text that are its own, not inside {…} or a quoted value: each other character is
 // replaced by a space, so a search in the result finds only attribute names, at the same offsets.
 function topLevel(s) {
@@ -727,7 +759,7 @@ export const TRANSFORMS = [
             notes.unshift({ line: lineOf(text, s), message: 'VirtualList with spread props or children: make it a <List> (aria-label, variant, divided, as and the rest) with <ListVirtualItems count renderItem itemKey estimatedItemHeight overscan /> inside' });
             continue;
           }
-          const body = attrs.replace(/\/\s*$/, ''), mask = topLevel(body);
+          const body = dropComments(attrs.replace(/\/\s*$/, '')), mask = topLevel(body);
           const starts = [...mask.matchAll(/(?<=\s)[A-Za-z_$][\w$:.-]*/g)].map((m) => m.index);
           const list = [], rows = [];
           starts.forEach((a, k) => {
@@ -777,8 +809,9 @@ export const TRANSFORMS = [
             // Skeleton's tone is neutral or inverse; primary and muted, which a skeleton Loader ignored, go.
             if (/\btone\s*=\s*\{?\s*["'](primary|muted)["']/.test(tag)) tag = removeProp(tag, 'Loader', 'tone').text;
             tag = removeProp(removeProp(tag, 'Loader', 'pattern').text, 'Loader', 'glow').text.replace(/^<Loader/, '<Skeleton');
-            // Its closing tag, when it has one: the first after it (the tags are taken last first).
-            const rest = /\/\s*$/.test(tag) ? text.slice(e) : text.slice(e).replace('</Loader>', '</Skeleton>');
+            // Its closing tag, when it has one: the one at its depth, past a Loader inside it.
+            const close = /\/\s*$/.test(tag) ? -1 : closingTag(text, 'Loader', e);
+            const rest = close < 0 ? text.slice(e) : text.slice(e, close) + text.slice(close).replace(/^<\/Loader\s*>/, '</Skeleton>');
             text = text.slice(0, open) + tag + rest;
           } else {
             for (const p of ['pattern', 'glow']) tag = removeProp(tag, 'Loader', p).text;
