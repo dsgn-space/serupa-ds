@@ -574,6 +574,20 @@ if ((held || !only) && t('some page has a story that waits behind its button', !
   const pressed = await button.click({ timeout: 10000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
   const opened = pressed || await w.page.waitForFunction(() => [...document.querySelectorAll('dialog, [popover]')].some((e) => e.matches(':modal, :popover-open')), null, { timeout: 5000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
   t(`${held}: "Open the example" runs the story, which opens`, !opened, opened);
+  // Closed, it can be opened again: the button comes back, with focus on it.
+  if (!opened) {
+    await w.page.keyboard.press('Escape');
+    const back = await w.page.waitForFunction(() => document.activeElement?.closest('.site-demo .site-held') != null, null, { timeout: 5000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
+    t(`${held}: closed, the example's "Open the example" comes back with focus on it`, !back, back);
+  }
+}
+
+// A Do and its Don't show a component that fills its width (an Accordion) as wide as each other, not each as wide as its words.
+if (!only || only.has('Accordion')) {
+  const w = workers[0];
+  await openUrl(w.page, base + '/components/accordion'); await ready(w.page, true);
+  const widths = await w.page.evaluate(() => [...(document.querySelector('.sb-dodont__pair')?.querySelectorAll('.srp-accordion') ?? [])].map((a) => Math.round(a.getBoundingClientRect().width)));
+  t('/components/accordion: the Do and the Don\'t are as wide as each other', widths.length === 2 && widths[0] === widths[1] && widths[0] >= 280, `widths ${widths.join(', ')}`);
 }
 
 // The front page and the site's own pages: each draws, has one title, and links only to pages the site has.

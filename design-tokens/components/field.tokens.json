@@ -106,6 +106,16 @@
           }
         }
       },
+      "group-label-gap": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-1_5}",
+        "$description": "A group's label: the extra space under it, on top of gap, so it sits 12px above the first box",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--field-group-label-gap"
+          }
+        }
+      },
       "error-gap": {
         "$type": "dimension",
         "$value": "{spacing.spacing-1}",

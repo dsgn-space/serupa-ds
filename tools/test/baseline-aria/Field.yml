@@ -1,7 +1,7 @@
 # Checking
 - text: Username
 - textbox "Username": ada-l
-- text: Letters, numbers and dashes Checking the name…
+- text: Checking the name…
 
 # Disabled
 - text: Email

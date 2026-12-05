@@ -270,6 +270,17 @@ describe('Carousel', () => {
     if (up) ev('pointerup', x + at);
   };
 
+  test('the dots follow a drag while it moves, as they follow the buttons, rather than waiting for it to come to rest; the index changes once it settles', async () => {
+    const changes: number[] = [];
+    await render(<div style={{ width: '400px' }}><Carousel id="live" aria-label="Live" onIndexChange={(n) => { changes.push(n); }}>{slides(3, 'l')}</Carousel></div>);
+    await trace('live', [[-80, 30], [-160, 30], [-260, 30]], false);   // past halfway to the next slide, still held
+    await expect.poll(() => dot('live', 1).getAttribute('aria-current')).toBe('true');
+    expect([dot('live', 0).getAttribute('aria-current'), changes]).toEqual([null, []]);
+    part('live', SCROLLER).dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 9, isPrimary: true, pointerType: 'mouse', button: 0 }));
+    await expect.poll(() => changes).toEqual([1]);
+    expect(dot('live', 1).getAttribute('aria-current')).toBe('true');
+  });
+
   test('a flick changes the slide though it is shorter than 40px; the same distance slowly springs back (EN1)', async () => {
     await render(<App />);
     await trace('car', [[-9, 100], [-10, 100], [-24, 10], [-38, 10]]);

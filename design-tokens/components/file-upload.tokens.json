@@ -4,8 +4,8 @@
     "color": {
       "zone-bg": {
         "$type": "color",
-        "$value": "{color.bg-control}",
-        "$description": "The drop area's background: zinc-50 in light, a step above the page in dark (zinc-900), as it is something to press.",
+        "$value": "{color.bg-control-sunken}",
+        "$description": "The drop area's background: the sunken control fill, a step below a field, as a place to drop files into.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--file-upload-zone-bg"
@@ -34,8 +34,8 @@
       },
       "zone-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-control-pressed}",
-        "$description": "The drop area's fill while pressed (a click there browses for files), as a field's buttons fill.",
+        "$value": "{color.bg-control-sunken-hover}",
+        "$description": "The drop area's fill while pressed (a click there browses for files), a step past its sunken fill.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--file-upload-zone-bg-pressed"
@@ -65,7 +65,7 @@
       "zone-border-invalid": {
         "$type": "color",
         "$value": "{color.border-danger}",
-        "$description": "The drop area's outline when invalid (solid, 3:1 on the surface).",
+        "$description": "The drop area's outline when invalid (dashed, as at rest; 3:1 on the surface).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--file-upload-zone-border-invalid"
@@ -94,8 +94,8 @@
       },
       "hint-color": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
-        "$description": "The hint and file sizes (4.5:1 on zone-bg and the surface).",
+        "$value": "{color.fg-secondary}",
+        "$description": "The hint under the drop area's title (4.5:1 on its sunken fill), and the file sizes when set.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--file-upload-hint-color"

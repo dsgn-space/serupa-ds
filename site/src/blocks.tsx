@@ -162,13 +162,27 @@ function Stage({ entry, className }: { entry: StoryEntry; className?: string }) 
     seen.observe(el);
     return () => seen.disconnect();
   }, []);
-  // Run from the button, the example replaced it, so when what it opened closes, focus would go back to a button that
-  // is gone and fall to the top of the page (WCAG 2.4.3): it comes back to the stage instead.
+  // Run from the button, the example replaced it. Once what it opened has closed, the button comes back, so the
+  // example can be opened again, and focus goes to it rather than falling to the top of the page (WCAG 2.4.3).
+  const again = React.useRef<HTMLElement>(null);
+  const reran = React.useRef(false);
   React.useEffect(() => {
-    if (mode !== 'run') return;
-    const back = () => requestAnimationFrame(() => { if (document.activeElement === document.body) stage.current?.focus({ preventScroll: true }); });
-    document.addEventListener('focusout', back);
-    return () => document.removeEventListener('focusout', back);
+    const el = stage.current;
+    if (mode === 'held' && reran.current) { reran.current = false; again.current?.focus({ preventScroll: true }); }
+    if (!el || mode !== 'run') return;
+    let frame = 0;
+    const closed = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (el.querySelector('dialog[open], :popover-open:not([role=tooltip])')) return;
+        reran.current = true;
+        setMode('held');
+      });
+    };
+    const toggled = (e: Event) => { if ((e as ToggleEvent).newState === 'closed') closed(); };
+    el.addEventListener('toggle', toggled, true);
+    el.addEventListener('close', closed, true);
+    return () => { cancelAnimationFrame(frame); el.removeEventListener('toggle', toggled, true); el.removeEventListener('close', closed, true); };
   }, [mode]);
   const arm = () => stage.current?.setAttribute(ARMED, '');
   // A story that takes the whole screen (a bar fixed to the window) is shown here in the page, not in a frame of its own
@@ -179,7 +193,7 @@ function Stage({ entry, className }: { entry: StoryEntry; className?: string }) 
     {mode === 'held'
       ? <div className="site-held">
         <p>This example opens over the page.</p>
-        <Button variant="outline" startIcon="play_arrow" onClick={() => setMode('run')}>Open the example<span className="sr-only">: {entry.name}</span></Button>
+        <Button ref={(n: HTMLElement | null) => { again.current = n; }} variant="outline" startIcon="play_arrow" onClick={() => setMode('run')}>Open the example<span className="sr-only">: {entry.name}</span></Button>
       </div>
       : <Drawn key={mode}><StoryView entry={entry} /></Drawn>}
   </div>;

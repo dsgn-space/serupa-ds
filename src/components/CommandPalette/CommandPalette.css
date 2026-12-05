@@ -5,6 +5,10 @@
    one of its own tokens (command-palette.tokens.json), which fall back to the shared ones.
    --------------------------------------------------------------- */
 @layer srp.components {
+/* Near the top rather than centered, as a search box is: a phone's keyboard coming up, or the list getting shorter
+   as people type, leaves it where it is. Centered, it jumped up as the keyboard came and down as it went. */
+.srp-dialog.srp-command-palette { align-items: flex-start; padding-block-start: max(var(--command-palette-offset, var(--spacing-24)), env(safe-area-inset-top)); }
+@media (max-width: 639.98px) { .srp-dialog.srp-command-palette { padding-block-start: max(var(--dialog-margin, var(--spacing-4)), env(safe-area-inset-top)); } }
 .srp-command-palette__field {
   box-sizing: border-box; width: var(--sizing-full); min-height: var(--control-height-lg); margin: var(--spacing-0) var(--spacing-0) var(--spacing-2);
   padding: var(--spacing-0) var(--spacing-1); border: 0; border-bottom: var(--border-width-1) solid var(--command-palette-divider, var(--border));

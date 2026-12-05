@@ -85,6 +85,9 @@ html, body { background-color: var(--bg); }
 /* Centred, a story takes its content's width, and a field that fills its parent (an Input, a NumberInput, a Textarea)
    would shrink to nothing: a story holding a place to type gets a field's width, 320px or the stage's, whichever is less. */
 .sb-dodont__stage > :has(:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="hidden"]), textarea, select)) { inline-size: min(100%, 20rem); }
+/* So does one that fills its width (an Accordion, an Alert, a List, a bar): the Do and the Don't
+   beside it are then as wide as each other, not each as wide as its own words. */
+.sb-dodont__stage > :has(.srp-accordion, .srp-alert, .srp-list, .srp-progress, .srp-meter) { inline-size: min(100%, 20rem); }
 .sb-dodont__stage .docs-story, .sb-dodont__stage .sbdocs-preview { margin: 0; border: 0; box-shadow: none; background: transparent; }
 .sb-dodont__caption { padding: 12px 16px; border-top: 1px solid var(--border); background: var(--bg-sunken); color: var(--fg); font: 400 14px/20px var(--font-sans); }
 .sb-dodont__caption p { margin: 4px 0 0; }

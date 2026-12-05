@@ -138,6 +138,7 @@ describe('FileUpload', () => {
     for (const part of [zone, zone.querySelector('[data-icon]')!, root.querySelector(TITLE)!, root.querySelector(HINT)!, choose(root)]) await userEvent.click(part, part === zone ? { position: { x: 4, y: 4 } } : { force: true });
     expect(w.opened).toBe(5);
     const rest = getComputedStyle(zone).backgroundColor;
+    expect(rest).toBe(color('var(--bg-control-sunken)'));   // a sunken fill: a place to drop into, a step below a field
     await press(zone, () => { expect(getComputedStyle(zone).backgroundColor).not.toBe(rest); }, { x: 4, y: 4 });
   });
 
@@ -361,7 +362,7 @@ describe('FileUpload', () => {
     expect(seen.filter((m) => /invalid|required|readOnly/i.test(m))).toEqual([]);
     const zone = (id: string) => getComputedStyle(rootOf(id).querySelector(ZONE)!);
     expect([rootOf('fi2').className, zone('fi2').borderTopStyle, zone('fi2').borderTopColor === zone('fi3').borderTopColor, input(rootOf('fi3')).hasAttribute('aria-invalid')])
-      .toEqual(['srp-file-upload srp-file-upload--invalid', 'solid', false, false]);
+      .toEqual(['srp-file-upload srp-file-upload--invalid', 'dashed', false, false]);   // dashed as at rest: only its color says invalid
   });
 
   test('invalid with your own aria-errormessage: the message joins the button\'s description once, and the drop area is presentational with no state (TF1b)', async () => {

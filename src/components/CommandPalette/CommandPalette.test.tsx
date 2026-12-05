@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { THEMES, color, contrast, css, forcedColors, press } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
@@ -40,6 +40,20 @@ describe('CommandPalette', () => {
     expect(labels()).toEqual(['Home', 'Settings', 'New project', 'Archive project', 'Switch theme']);
     expect(activeLabel()).toBe('Home');
     expect(options()[3]!.getAttribute('aria-disabled')).toBe('true');
+  });
+
+  test('it opens near the top and stays there: a phone\'s keyboard taking half the screen, or fewer matches, doesn\'t move it (centered, it jumped up as the keyboard came and down as it went)', async () => {
+    const top = () => Math.round(el('kb').querySelector('div')!.getBoundingClientRect().top);
+    await page.viewport(375, 667);
+    await render(<CommandPalette id="kb" defaultOpen commands={COMMANDS} />);
+    const atRest = top();
+    await page.viewport(375, 330);   // the keyboard is up
+    const typing = top();
+    await userEvent.keyboard('arch');
+    await expect.poll(() => options().length).toBe(1);
+    expect([atRest, typing, top()]).toEqual([16, 16, 16]);
+    await page.viewport(1280, 800);
+    expect(top()).toBe(96);
   });
 
   test('an option held down fills one step past the highlight (pressed), as a Menu item does; a disabled one doesn\'t', async () => {
