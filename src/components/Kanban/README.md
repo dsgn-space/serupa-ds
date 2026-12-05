@@ -51,7 +51,7 @@ Drawn from the `Default` story.
 
 ## Behavior
 
-- **Pointer:** press the handle and move; the card follows the pointer, the column it would land in is outlined, and the other cards make room. Near the board's edge the board scrolls sideways, and near a column's top or bottom the column scrolls. Let go to drop, or let the drag be canceled (a pointer cancel) to put it back.
+- **Pointer:** press the handle and move; the card lifts above the board and follows the pointer, a dashed slot shows where it will land, the column it would land in gets a light edge, and the other cards make room. The card being moved carries the focus ring around the whole card. Near the board's edge the board scrolls sideways, and near a column's top or bottom the column scrolls. Let go to drop, or let the drag be canceled (a pointer cancel) to put it back.
 - **Keyboard:** Tab to a handle, Space or Enter picks the card up. Up and Down move it within its column, Left and Right to the column before or after in reading order (mirrored right to left), Home and End to the top and bottom. Space or Enter drops it; Escape, Tab or a click elsewhere puts it back. Focus stays on the card's handle as it moves.
 - **Move to…:** each card's menu lists the other columns; picking one puts the card at the end of that column and keeps focus on it. It's the way to move a card with one tap or click (WCAG 2.5.7).
 - A narrow board scrolls sideways in its own box, so the page doesn't.
@@ -122,8 +122,9 @@ Each is an optional override: set it on the page, a container or one Kanban. The
 | `--kanban-column-bg` | `bg-sunken` | A column's background. |
 | `--kanban-card-bg` | `bg-raised` | A card's background. |
 | `--kanban-card-border` | `border` | A card's outline. |
-| `--kanban-card-border-active` | `border-brand` | The border of the card being moved, as in SortableList. |
-| `--kanban-target-border` | `border-brand` | The outline of the column a moving card would land in (3:1). |
+| `--kanban-card-border-active` | `focus-ring` | The focus ring around the card being moved, as in SortableList (its handle's own ring hides). |
+| `--kanban-target-border` | `border-strong` | The edge of the column a moving card would land in: light and neutral, since the dashed slot shows the place. |
+| `--kanban-slot-border` | `border-brand` | The dashed slot that shows where a card dragged by the pointer will land. |
 | `--kanban-over` | `fg-danger` | A count over its column's limit (4.5:1 on the column). |
 | `--kanban-handle-active` | `bg-selected` | A picked-up card's handle. |
 | `--kanban-handle-bg-hover` | `bg-neutral` | The drag handle's background on hover, as SortableList's. |

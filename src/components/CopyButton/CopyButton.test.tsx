@@ -53,16 +53,16 @@ describe('CopyButton', () => {
     expect([at, clip]).toEqual(['ck', ['k1', 'k1']]);
   });
 
-  test('the width stays the same while it shows "Copied" (both labels share one cell, the hidden one isn\'t read out)', async () => {
-    await render(<CopyButton id="w" value="x">OK</CopyButton>);
+  test('it hugs the label it shows: "Copied" in a button as wide as "Copied", not as the longer "Copy the API key" (the hidden label isn\'t read out)', async () => {
+    await render(<><CopyButton id="w" value="x">Copy the API key</CopyButton><CopyButton id="c" value="x">Copied</CopyButton></>);
     await document.fonts.ready; // a font that finishes loading between the two reads changes the width
     // The layout width, not getBoundingClientRect: a press can scale the button (--button-press-scale, eased back), and CI
     // once read it mid-way (81.67 against 84).
-    const before = css(el('w')).width;
+    const before = parseFloat(css(el('w')).width), copied = css(el('c')).width;
     await userEvent.click(el('w'));
     await expect.poll(() => el('w').hasAttribute('data-copied')).toBe(true);
-    expect(css(el('w')).width).toBe(before);
-    expect(labels(el('w')).filter((s) => s.hasAttribute('aria-hidden')).map((s) => s.textContent)).toEqual(['OK']);
+    expect([parseFloat(css(el('w')).width) < before, css(el('w')).width]).toEqual([true, copied]);
+    expect(labels(el('w')).filter((s) => s.hasAttribute('aria-hidden')).map((s) => s.textContent)).toEqual(['Copy the API key']);
   });
 
   test('a long label that doesn\'t fit ends with an ellipsis and shows in full on hover; "Copied" sits beside the check, at the start', async () => {
@@ -236,24 +236,26 @@ describe('CopyButton', () => {
     await expect.poll(() => shown('id')).toBe('Disalin');
   });
 
-  test('contrast: the check and the error icon keep 3:1 on outline, ghost and secondary buttons in every theme', async () => {
-    await render(<>{(['outline', 'ghost', 'secondary'] as const).map((v) => <CopyButton key={v} id={'v-' + v} variant={v} value="x" />)}</>);
-    for (const v of ['outline', 'ghost', 'secondary']) { await userEvent.click(el('v-' + v)); }
-    await expect.poll(() => document.querySelectorAll('[data-copied]').length).toBe(3);
+  test('contrast: the check and the error icon keep 3:1 on every variant (the primary fill and a destructive one too) in every theme', async () => {
+    const kinds = [['primary'], ['secondary'], ['outline'], ['ghost'], ['link'], ['primary', 'destructive'], ['secondary', 'destructive'], ['outline', 'destructive']] as const;
+    const id = (k: readonly string[]) => 'v-' + k.join('-');
+    await render(<>{kinds.map((k) => <CopyButton key={id(k)} id={id(k)} variant={k[0]} destructive={k[1] === 'destructive'} value="x" />)}</>);
+    for (const k of kinds) { await userEvent.click(el(id(k))); }
+    await expect.poll(() => document.querySelectorAll('[data-copied]').length).toBe(kinds.length);
     const still = document.createElement('style'); still.textContent = '*, *::before, *::after { transition: none !important; }'; document.head.appendChild(still);
     const low: string[] = []; let n = 0;
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      for (const v of ['outline', 'ghost', 'secondary']) {
-        const b = el('v-' + v), bg = css(b).backgroundColor === 'rgba(0, 0, 0, 0)' ? 'var(--bg-raised)' : css(b).backgroundColor;
+      for (const k of kinds) {
+        const b = el(id(k)), bg = css(b).backgroundColor === 'rgba(0, 0, 0, 0)' ? 'var(--bg-raised)' : css(b).backgroundColor;
         for (const icon of ['check', 'error']) {
           const r = contrast(css(b.querySelector(`[data-icon="${icon}"]`)).color, bg); n++;
-          if (r < 3) low.push(`${th} ${v} ${icon} ${r.toFixed(2)}`);
+          if (r < 3) low.push(`${th} ${id(k)} ${icon} ${r.toFixed(2)}`);
         }
       }
     }
     document.documentElement.setAttribute('data-theme', 'blue-light'); still.remove();
-    expect([low, n]).toEqual([[], 36]);
+    expect([low, n]).toEqual([[], THEMES.length * kinds.length * 2]);
   });
 });
 

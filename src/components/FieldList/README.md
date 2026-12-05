@@ -60,7 +60,7 @@ Drawn from the `Errors` story.
 
 ## Accessibility
 
-- **Role and name:** a `<fieldset>` named by its legend. Each row is a group (`role="group"`) named by `itemLabel`, and described by its error. The list's hint and error describe the fieldset.
+- **Role and name:** a `<fieldset>` named by its legend. Each row is a group (`role="group"`) named by `itemLabel`, and described by its error. The list's hint describes the fieldset, or its error, which takes the hint's place while it shows.
 - **Keyboard:** Tab moves through each row's fields and its Remove button, then Add. Add and Remove are buttons; at `max`, Add stays a Tab stop (`aria-disabled`) and its description says why it does nothing.
 - **Focus:** Add moves focus to the new row's first field. Remove moves it to the row before, or to Add when the first row goes. A row keeps its own fields as the rows around it come and go, so nothing typed moves to another row.
 - **Announcements:** adding or removing a row is said politely ("Phone 3 added", "Phone 2 removed").
@@ -73,7 +73,7 @@ Drawn from the `Errors` story.
 | --- | --- | --- | --- |
 | `id` | `string` | | Goes to the `<fieldset>` |
 | `label` | `ReactNode` | | The legend: the list's name |
-| `hint` | `ReactNode` | none | Under the legend |
+| `hint` | `ReactNode` | none | Under the legend. The list's `error` takes its place while there is one |
 | `itemLabel` | `(index) => string` | | Each row's name from its place, counted from 0 |
 | `children` | `(row, { index, label, name, update, error }) => ReactNode` | | One row's fields. `name(field)` gives its native name, `update(next)` changes the row (a value, or a function of the current one), `error` is the row's error |
 | `newItem` | `() => T` | | The value of a row people add |
@@ -83,7 +83,7 @@ Drawn from the `Errors` story.
 | `min` | number | `0` | The fewest rows: Remove is hidden while it has this many |
 | `max` | number | none | The most rows: Add then does nothing and says why |
 | `name` | `string` | none | The start of each field's native name (`phones[0].number`) |
-| `error` | `ReactNode` | none | An error for the whole list, under the rows |
+| `error` | `ReactNode` | none | An error for the whole list, under the rows. It takes the hint's place while it shows, so say again what the hint asked for |
 | `errors` | `ReactNode[]` | none | An error for each row, by place |
 | `reorderable` | boolean | `false` | A handle on each row puts the rows in order ([SortableList](../SortableList/README.md)) |
 | `disabled` | boolean | `false` | Disables every field, Remove and Add |

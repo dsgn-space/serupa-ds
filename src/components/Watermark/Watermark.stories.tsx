@@ -57,7 +57,7 @@ export const Rotation: Story = {
 };
 
 /** fullPage: over the whole window, such as a support agent's shared screen. Scroll: it stays put. */
-export const FullPage: Story = { args: { text: ['Support · Dana Putri', 'Shared screen'], fullPage: true } };
+export const FullPage: Story = { args: { text: ['Support · Dana Putri', 'Shared screen'], fullPage: true }, parameters: { layout: 'fullscreen' } };
 
 /** Arabic and Chinese marks read the right way round. */
 export const OtherScripts: Story = { args: { text: ['سري للغاية', '机密文件'] } };

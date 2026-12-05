@@ -28,6 +28,9 @@ type Rule = 'layout' | 'paint loop' | 'keyframes' | 'on mount' | 'reduced motion
 // a pull request's included, fails when the breach is gone and the line is still here).
 const KNOWN: Record<Rule, Record<string, [string, string[]]>> = {
   layout: {
+    // The press stretch is one pill (::before) whose insets ease, inside the thumb's fixed, absolutely placed box, so
+    // the layout it redoes is that one pseudo-element's. To go: the same pill drawn with transforms only, one shadow kept.
+    'srp-switch__thumb': ['Switch: draw the press stretch with transforms only', ['Switch']],
   },
   'paint loop': {
   },

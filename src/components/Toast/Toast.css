@@ -104,6 +104,17 @@
 .srp-toaster__more[data-leaving] { opacity: var(--opacity-0); pointer-events: none; transition: opacity var(--motion-exit-md) var(--ease-exit); }
 .srp-toast__description { margin: var(--spacing-0); color: var(--toast-description-color, var(--fg-muted)); }
 .srp-toast__action, .srp-toast__close { flex-shrink: 0; }
+/* The action and × are a sm button, a little taller than the title's line: each is centered on that line, and × reaches
+   out by its own padding, so its glyph sits as far in from the end as the text or icon from the start (as Alert's). */
+.srp-toast__action, .srp-toast__close {
+  --srp-toast-btn: var(--button-height-sm, var(--control-height-sm));
+  --srp-toast-btn-block: calc((var(--text-sm--line-height) - var(--srp-toast-btn)) / 2);
+  margin-block: var(--srp-toast-btn-block);
+}
+.srp-toast__close {
+  --srp-toast-x-inline: calc((var(--button-icon-size-sm, var(--spacing-3\.5)) - var(--srp-toast-btn)) / 2);
+  margin-inline-end: var(--srp-toast-x-inline); min-inline-size: var(--srp-toast-btn);
+}
 /* On a phone (the Toaster is the screen less 32px), an action beside the text left the text ~90px wide, breaking
    words mid-word and making each toast twice as tall (GQ1). Below the Toaster's full width, the action goes under
    the text, lined up with it, and × stays at the top end. */
@@ -113,7 +124,7 @@
   .srp-toast:has(> .srp-toast__icon):has(> .srp-toast__action) { grid-template: "icon text close" ". action ." / auto minmax(var(--spacing-0), 1fr) auto; }
   .srp-toast__icon { grid-area: icon; }
   .srp-toast__content { grid-area: text; }
-  .srp-toast__action { grid-area: action; justify-self: start; }
+  .srp-toast__action { grid-area: action; justify-self: start; margin-block: var(--spacing-0); }
   /* A long action label wraps onto more lines under the text instead of ending in an ellipsis (GR74): there is no
      hover on a phone to show the rest. It keeps a sm Button's height as the least it can be. */
   .srp-toast > .srp-toast__action { min-inline-size: auto; white-space: normal; overflow-wrap: break-word; text-align: start; height: auto; min-height: var(--button-height-sm, var(--control-height-sm)); padding-block: var(--button-padding-y-wrap-sm, var(--spacing-0\.5)); }
@@ -126,7 +137,7 @@
 .srp-toast[data-action="below"]:has(> .srp-toast__icon) { grid-template: "icon text close" ". action ." / auto minmax(var(--spacing-0), 1fr) auto; }
 .srp-toast[data-action="below"] > .srp-toast__icon { grid-area: icon; }
 .srp-toast[data-action="below"] > .srp-toast__content { grid-area: text; }
-.srp-toast[data-action="below"] > .srp-toast__action { grid-area: action; justify-self: start; }
+.srp-toast[data-action="below"] > .srp-toast__action { grid-area: action; justify-self: start; margin-block: var(--spacing-0); }
 .srp-toast[data-action="below"] > .srp-toast__close { grid-area: close; }
 @media (forced-colors: active) { .srp-toast { border-color: CanvasText; } .srp-toaster__more { border: var(--border-width-1) solid CanvasText; } }
 }

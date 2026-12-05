@@ -19,7 +19,7 @@ export const Filled: Story = { args: { defaultValue: '492', size: 'lg' } };
 export const InAField: Story = {
   args: { 'aria-label': undefined },
   render: (args) => (
-    <Field label="Verification code" hint="We sent a 6-digit code to your phone." error="That code has expired.">
+    <Field label="Verification code" hint="We sent a 6-digit code to your phone." error="That code has expired. Enter the new 6-digit code we sent to your phone.">
       <PinInput {...args} defaultValue="381904" />
     </Field>
   ),

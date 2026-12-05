@@ -23,7 +23,8 @@ const LABELABLE = new Set(['select', 'button', 'meter', 'output', 'progress', 't
 export interface FieldProps extends Omit<React.HTMLAttributes<HTMLElement>, 'children'> {
   /** The label: a <label> linked to the control, or with group, the fieldset's <legend>. */
   label?: React.ReactNode | undefined;
-  /** Help text under the label, before the control (text-muted); added to the control's aria-describedby. */
+  /** Help text under the control (text-muted); added to the control's aria-describedby. An error takes its place
+   *  while there is one, so write the error to say again what the hint asks for ("Use 12 characters or more"). */
   hint?: React.ReactNode | undefined;
   /** An error message under the control (danger-text, with an icon); makes the control invalid and is added to its aria-describedby. */
   error?: React.ReactNode | undefined;
@@ -56,7 +57,7 @@ export interface FieldProps extends Omit<React.HTMLAttributes<HTMLElement>, 'chi
   children?: React.ReactNode | undefined;
 }
 
-/* Field: a label, an optional hint and an error message around one form control. It gives the control an id
+/* Field: a label, an optional hint and an error message (which takes the hint's place) around one form control. It gives the control an id
    (unless it has one), at any depth (through FieldContext), links the label to it, adds the hint and error to its aria-describedby, and passes
    invalid (with error), aria-required (with required) and disabled. group renders a <fieldset> with a <legend>
    instead, for a set of checkboxes or radios, and puts the hint and error on the fieldset. */
@@ -87,7 +88,8 @@ function FieldRender({ ref, ...props }: FieldProps & React.RefAttributes<HTMLEle
   // Inside a Form, "Checking…" while one of its checks runs for this field.
   const checking = shows(props.checking) ? props.checking : form && form.checking && name ? form.checking(name) : null;
   const kind = hasError ? 'error' : shows(checking) ? 'checking' : shows(props.warning) ? 'warning' : null;
-  const hintId = props.hint ? base + '-hint' : null, errorId = hasError ? base + '-error' : null;
+  // The error replaces the hint rather than stacking under it: one message, the one that says what to do now.
+  const hintId = props.hint && !hasError ? base + '-hint' : null, errorId = hasError ? base + '-error' : null;
   const noteId = kind === 'checking' || kind === 'warning' ? base + '-' + kind : null;
   const group = !!props.group;
   const sds = useSettings(words);
@@ -131,7 +133,7 @@ function FieldRender({ ref, ...props }: FieldProps & React.RefAttributes<HTMLEle
   const label = props.label == null ? null : group
     ? React.createElement('legend', { className: 'srp-field__label', key: 'label' }, labelKids)
     : <label className="srp-field__label" htmlFor={controlId} id={base + '-label'} key="label" onClick={focusControl} ref={labelRef}>{labelKids}</label>;
-  const hint = props.hint ? <div className="srp-field__hint" id={hintId as string} key="hint">{props.hint}</div> : null;
+  const hint = hintId ? <div className="srp-field__hint" id={hintId} key="hint">{props.hint}</div> : null;
   const error = hasError ? <div className="srp-field__error" key="error"><Icon icon={icons.Error} className="srp-field__error-icon" /><span id={errorId as string} ref={errorRef}>{errorText}</span></div>
     // The same slot, and the same polite announcement, for advice and for "checking…": neither makes the control invalid.
     : kind === 'warning' ? <div className="srp-field__warning" key="warning"><Icon icon={icons.Warning} className="srp-field__error-icon" /><span id={noteId as string} ref={errorRef}>{props.warning}</span></div>

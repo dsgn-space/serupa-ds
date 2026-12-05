@@ -811,7 +811,7 @@
     "bg-sunken": {
       "$type": "color",
       "$value": "{color.zinc-50}",
-      "$description": "Alias. Recessed areas inside the page or a surface: wells, table headers, filled Cards, sidebars, SegmentedControl's track (zinc-50 light, black dark). One step below `bg`.",
+      "$description": "Alias. Recessed areas inside the page or a surface: wells, table headers, filled Cards, sidebars (zinc-50 light, black dark). One step below `bg`.",
       "$extensions": {
         "com.serupa": {
           "dark": "{black}"
@@ -985,6 +985,75 @@
         }
       }
     },
+    "bg-control-sunken": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.102
+      },
+      "$description": "Alias. The sunken control fill: a step below bg-control, the default control fill, as bg-sunken is a step below the page. The track of a Switch, Slider, SegmentedControl, Meter or Progress. Translucent, so it reads the same on any surface: black at 10% in light (zinc-200 on white), white at 20% in dark.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#ffffff33",
+          "contrastMore": {
+            "light": "{zinc-200}",
+            "dark": "{zinc-700}"
+          }
+        }
+      }
+    },
+    "bg-control-sunken-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.18
+      },
+      "$description": "Alias. The sunken control fill under the pointer: black at 18% in light, white at 25% in dark, over the surface behind it.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#ffffff40",
+          "contrastMore": {
+            "light": "{zinc-300}",
+            "dark": "{zinc-600}"
+          }
+        }
+      }
+    },
+    "bg-control-sunken-pressed": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000",
+        "alpha": 0.349
+      },
+      "$description": "Alias. The sunken control fill held down, one step past its hover: black at 35% in light, white at 36% in dark, over the surface behind it.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#ffffff5c",
+          "contrastMore": {
+            "light": "{zinc-400}",
+            "dark": "{zinc-500}"
+          }
+        }
+      }
+    },
     "bg-inverse": {
       "$type": "color",
       "$value": "{color.zinc-900}",
@@ -1022,48 +1091,6 @@
       "$extensions": {
         "com.serupa": {
           "dark": "{zinc-500}"
-        }
-      }
-    },
-    "bg-track": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. The empty part of a Switch, Slider, Meter or Progress.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-700}",
-          "contrastMore": {
-            "light": "{zinc-500}",
-            "dark": "{zinc-400}"
-          }
-        }
-      }
-    },
-    "bg-track-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-300}",
-      "$description": "Alias. A Switch's track under the pointer.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-600}",
-          "contrastMore": {
-            "light": "{zinc-600}",
-            "dark": "{zinc-300}"
-          }
-        }
-      }
-    },
-    "bg-track-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. A Switch's track held down.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-400}",
-          "contrastMore": {
-            "light": "{zinc-700}",
-            "dark": "{zinc-300}"
-          }
         }
       }
     },
@@ -7132,21 +7159,21 @@
     },
     "track": {
       "$type": "color",
-      "$value": "{color.bg-track}",
-      "$description": "Deprecated: the old name of `bg-track`.",
-      "$deprecated": "Renamed `bg-track` in 21.0.0. Removed in 22.0.0."
+      "$value": "{color.bg-control-sunken}",
+      "$description": "Deprecated: the old name of `bg-control-sunken`.",
+      "$deprecated": "Renamed `bg-control-sunken` in 21.0.0. Removed in 22.0.0."
     },
     "track-hover": {
       "$type": "color",
-      "$value": "{color.bg-track-hover}",
-      "$description": "Deprecated: the old name of `bg-track-hover`.",
-      "$deprecated": "Renamed `bg-track-hover` in 21.0.0. Removed in 22.0.0."
+      "$value": "{color.bg-control-sunken-hover}",
+      "$description": "Deprecated: the old name of `bg-control-sunken-hover`.",
+      "$deprecated": "Renamed `bg-control-sunken-hover` in 21.0.0. Removed in 22.0.0."
     },
     "track-pressed": {
       "$type": "color",
-      "$value": "{color.bg-track-pressed}",
-      "$description": "Deprecated: the old name of `bg-track-pressed`.",
-      "$deprecated": "Renamed `bg-track-pressed` in 21.0.0. Removed in 22.0.0."
+      "$value": "{color.bg-control-sunken-pressed}",
+      "$description": "Deprecated: the old name of `bg-control-sunken-pressed`.",
+      "$deprecated": "Renamed `bg-control-sunken-pressed` in 21.0.0. Removed in 22.0.0."
     }
   },
   "spacing": {

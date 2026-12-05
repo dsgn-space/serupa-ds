@@ -250,6 +250,14 @@ describe('CascadeSelect', () => {
     expect(document.getElementById(o.getAttribute('aria-describedby')!)!.textContent).toBe('More options: press Left arrow');
   });
 
+  test('the chosen path is a tinted fill alone, with no bar at its start, as in menus and lists', async () => {
+    await render(<CascadeSelect aria-label="Wilayah" options={regions} defaultValue={['jabar', 'bandung']} />);
+    await userEvent.click(button());
+    const on = panel().querySelector<HTMLElement>('[role=option][aria-selected=true]')!;
+    const bar = css(on).boxShadow === 'none' ? 0 : Math.abs(parseFloat(css(on).boxShadow.match(/(-?[\d.]+)px/)![1]!));
+    expect([css(on).backgroundColor !== 'rgba(0, 0, 0, 0)', bar]).toEqual([true, 0]);
+  });
+
   test('in a Field: the label names the button and the dialog, the error makes it invalid and is its description, required reaches it', async () => {
     await render(<Field label="Alamat" error="Pilih kecamatan." required><CascadeSelect options={regions} /></Field>);
     const b = button();

@@ -133,8 +133,16 @@ describe('FieldList', () => {
     expect([page.getByRole('button', { name: 'Hapus Phone 2' }).elements().length, el('fl').textContent.includes('Batas tercapai: 2.')]).toEqual([1, true]);
   });
 
+  test('the list\'s error takes the hint\'s place, on screen and in the fieldset\'s description, and the hint comes back once it\'s gone', async () => {
+    const r = await render(<Phones hint="Mobile first" error="Add a mobile number" />);
+    const said = () => (el('fl').getAttribute('aria-describedby') || '').split(' ').map((id) => document.getElementById(id)?.textContent);
+    expect([said(), el('fl').textContent.includes('Mobile first')]).toEqual([['Add a mobile number'], false]);
+    await r.rerender(<Phones hint="Mobile first" />);
+    expect([said(), el('fl').textContent.includes('Add a mobile number')]).toEqual([['Mobile first'], false]);
+  });
+
   test('its legend, hint, limit and errors read 4.5:1 on the surface in every theme', async () => {
-    await render(<Phones max={2} hint="Mobile first" errors={['Add the area code']} error="Add a mobile number" />);
+    await render(<Phones max={2} hint="Mobile first" errors={['Add the area code']} />);
     const bg = css(document.body).backgroundColor;
     const parts = ['legend', '.srp-field-list__hint', '.srp-field-list__limit', '.srp-field-list__error'].map((s) => el('fl').querySelector(s) as HTMLElement);
     for (const th of THEMES) {

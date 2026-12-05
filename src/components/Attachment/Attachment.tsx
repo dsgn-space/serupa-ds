@@ -3,10 +3,10 @@ import * as React from 'react';
 import { cn, domId, omit } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { useLocale, useSettings } from '../../internal/provider';
-import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 import { Icon } from '../Icon/Icon';
 import { Progress } from '../Progress/Progress';
+import { Tooltip } from '../Tooltip/Tooltip';
 import { formatFileSize } from '../../internal/formatFileSize';
 import * as icons from '../../material/builtin';
 import { attachmentKind, type AttachmentKind } from '../../internal/fileKind';
@@ -93,9 +93,11 @@ function AttachmentRender({ ref, ...props }: AttachmentProps & React.RefAttribut
         {failed ? <span className="srp-attachment__error" id={base + '-error'}><Icon icon={icons.Error} />{props.error === true ? L.fileError : props.error}</span> : null}
       </span>
       {failed && props.onRetry ? (
-        <Button className="srp-attachment__retry" variant="ghost" size="sm" disabled={disabled} onClick={props.onRetry} aria-labelledby={base + '-retry ' + base + '-name'} aria-describedby={base + '-error'}>
-          <span id={base + '-retry'}>{L.tryAgain}</span>
-        </Button>
+        // An icon button, as remove is: "Try again" with the file's name is its name and its tooltip; the
+        // error describes it.
+        <Tooltip content={L.tryAgain + ' ' + props.name} role="label" disabled={disabled}>
+          <IconButton className="srp-attachment__retry" icon={icons.Refresh} label={L.tryAgain + ' ' + props.name} size="sm" variant="ghost" disabled={disabled} onClick={props.onRetry} aria-describedby={base + '-error'} />
+        </Tooltip>
       ) : null}
       {props.onRemove ? <IconButton className="srp-attachment__remove" icon={icons.Close} label={removeLabel(props.name)} size="sm" variant="ghost" disabled={disabled} onClick={props.onRemove} /> : null}
     </div>

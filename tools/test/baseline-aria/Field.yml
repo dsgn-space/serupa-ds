@@ -50,7 +50,7 @@
 - text: The email address we should send every receipt and invoice to
 - textbox "The email address we should send every receipt and invoice to" [invalid]:
   - /placeholder: you@example.com
-- text: We send one receipt per payment, plus a monthly summary for Donaudampfschifffahrtsgesellschaftskapitänskajüte. Enter an email address like name@example.com, without spaces before or after it
+- text: Enter an email address like name@example.com, without spaces before or after it
 
 # Optional
 - text: Company(optional)
@@ -75,7 +75,7 @@
 - text: Email
 - textbox "Email" [invalid]:
   - /placeholder: you@example.com
-- text: We'll send the receipt here. Enter an email address like name@example.com
+- text: Enter an email address like name@example.com
 
 # WithWarning
 - text: Project name

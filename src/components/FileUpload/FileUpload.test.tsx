@@ -678,12 +678,11 @@ describe('FileUpload: each file\'s upload and thumbnails (N9)', () => {
     expect(items(el).map((li) => row(li).className.includes('--error'))).toEqual([true, true, false]);
   });
 
-  test('the retry button keeps "Try again" whole beside a long failure message, which wraps instead', async () => {
+  test('the retry button, an icon, keeps its full square beside a long failure message, which wraps instead', async () => {
     const long = { state: 'error' as const, message: "The server didn't answer in time, so the file wasn't sent. Try again in a moment, or check your connection." };
     const screen = await render(<div style={{ width: '320px' }}><Uploads status={new Map<File, S>([[a, long]])} /></div>);
-    // The words' box inside the button is the one that cuts a label too long for it.
-    const label = screen.getByRole('button', { name: 'Try again a.png' }).element().querySelector('span[id$="-retry"]')!.parentElement!;
-    expect([label.textContent, label.scrollWidth <= label.clientWidth]).toEqual(['Try again', true]);
+    const b = screen.getByRole('button', { name: 'Try again a.png' }).element().getBoundingClientRect();
+    expect([Math.round(b.width), Math.round(b.width) === Math.round(b.height)]).toEqual([Math.round(b.height), true]);
   });
 
   test('a failure message that wraps keeps its icon on the first line, not centred on the whole message', async () => {

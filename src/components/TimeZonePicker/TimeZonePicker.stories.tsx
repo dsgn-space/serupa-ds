@@ -10,7 +10,7 @@ const meta = {
   title: 'Components/Forms/TimeZonePicker',
   component: TimeZonePicker,
   args: { 'aria-label': 'Time zone', at: AT },
-  decorators: [(Story) => <div style={{ maxWidth: 'var(--container-sm)', minHeight: 360 }}><Story /></div>],
+  decorators: [(Story) => <div style={{ maxWidth: 'var(--container-sm)' }}><Story /></div>],   // no room kept for the list: it opens over the page
 } satisfies Meta<typeof TimeZonePicker>;
 export default meta;
 type Story = StoryObj<typeof meta>;

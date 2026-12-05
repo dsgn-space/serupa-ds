@@ -118,7 +118,7 @@
   - textbox "Full name": Ani Wijaya
   - text: Email
   - textbox "Email" [invalid]: ani@example.com
-  - text: Like name@example.com That email already has an account. Sign in instead Password
+  - text: That email already has an account. Sign in instead Password
   - textbox "Password"
   - button "Show password"
   - text: 12 characters or more Confirm password
@@ -146,7 +146,7 @@
   - textbox "Full name" [invalid]
   - text: Enter your full name Email
   - textbox "Email" [invalid]
-  - text: Like name@example.com Enter an email address like name@example.com Password
+  - text: Enter an email address like name@example.com Password
   - textbox "Password"
   - button "Show password"
   - text: 12 characters or more Confirm password

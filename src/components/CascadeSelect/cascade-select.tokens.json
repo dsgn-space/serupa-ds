@@ -185,7 +185,7 @@
       "option-indicator": {
         "$type": "color",
         "$value": "{color.border-brand}",
-        "$description": "The 2px bar at the start of each option on the chosen path (3:1 on option-on).",
+        "$description": "The bar at the start of each option on the chosen path, shown only with more contrast, as in menus (3:1 on option-on).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--cascade-select-option-indicator"

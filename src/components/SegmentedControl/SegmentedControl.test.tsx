@@ -297,6 +297,10 @@ describe('SegmentedControl', () => {
         void css(e).color; await settled();
         const r = contrast(css(e).borderTopColor, 'var(--bg-raised)');
         if (r < 3) low.push(`more contrast, ${th} ${r.toFixed(2)}`);
+        // A label beside the selection sits on the track: 4.5:1 on it with more contrast too.
+        const other = [...e.querySelectorAll('button')].find((b) => b.getAttribute('aria-checked') !== 'true' && b.getAttribute('aria-pressed') !== 'true')!;
+        const t = contrast(css(other).color, css(e).backgroundColor, 'var(--bg-raised)');
+        if (t < 4.5) low.push(`more contrast, ${th} label ${t.toFixed(2)}`);
       }
     } finally { document.documentElement.removeAttribute('data-contrast'); }
     expect(low).toEqual([]);
@@ -353,6 +357,30 @@ describe('SegmentedControl', () => {
     expect([held[0] === rest[0], held[1], held[2]]).toEqual([false, color('var(--fg)'), '1']);
     expect(await press(seg('sr'), () => look('sr'))).toEqual(rest);
   });
+  test('the selected segment shows no pressed state: a press on it changes nothing, so it keeps its look', async () => {
+    await render(<SegmentedControl id="ss" aria-label="View" options={[{ value: 'a', label: 'List' }, { value: 'b', label: 'Board' }]} defaultValue="a" />);
+    const sel = el('ss').querySelectorAll('button')[0]!;
+    const look = () => [css(sel).backgroundColor, css(sel).color];
+    const rest = look();
+    expect(await press(sel, look)).toEqual(rest);
+  });
+
+  test('the track is Switch\'s and Slider\'s track color in every theme, and in a dark theme the selected segment is solid zinc-500, with its text at 4.5:1', async () => {
+    await render(<SegmentedControl id="tc" aria-label="View" options={[{ value: 'a', label: 'List' }, { value: 'b', label: 'Board' }]} defaultValue="a" />);
+    const got: string[] = [];
+    for (const th of THEMES) {
+      document.documentElement.setAttribute('data-theme', th);
+      if (css(el('tc')).backgroundColor !== color('var(--bg-control-sunken)')) got.push(`${th} track ${css(el('tc')).backgroundColor}`);
+      if (th.endsWith('-dark')) {
+        const ind = getComputedStyle(el('tc').firstElementChild!, '::after').backgroundColor === 'rgba(0, 0, 0, 0)' ? css(el('tc').firstElementChild).backgroundColor : getComputedStyle(el('tc').firstElementChild!, '::after').backgroundColor;
+        if (ind !== color('var(--bg-neutral-pressed)')) got.push(`${th} indicator ${ind}`);
+        const r = contrast(css(el('tc').querySelectorAll('button')[0]!).color, ind); if (r < 4.5) got.push(`${th} text ${r.toFixed(2)}`);
+      }
+    }
+    document.documentElement.removeAttribute('data-theme');
+    expect(got).toEqual([]);
+  });
+
   test('a segment picked by a press held as long as a finger holds it: the indicator comes to rest on the whole segment', async () => {
     await withMotion(async () => {
       await render(<SegmentedControl id="hp" aria-label="View" options={[{ value: 'a', label: 'List' }, { value: 'b', label: 'Board view' }, { value: 'c', label: 'Calendar' }]} defaultValue="a" />);
@@ -482,12 +510,12 @@ describe('SegmentedControl', () => {
       expect([el('ssr').firstElementChild!.tagName, css(seg('ssr', 'b')).backgroundColor, css(seg('ssr', 'a')).backgroundColor]).toEqual(['BUTTON', color('var(--bg-raised)'), 'rgba(0, 0, 0, 0)']);
     } finally { host.remove(); }
   });
-  test('L8E85 in a Field, a level down (a row with a note after it): the label, hint, error, required and disabled still reach it', async () => {
+  test('L8E85 in a Field, a level down (a row with a note after it): the label, the error (in the hint\'s place), required and disabled still reach it', async () => {
     await render(<Field label="Period" hint="Shown on the chart" error="Pick one" required disabled><div><SegmentedControl data-testid="sd1" options={PERIODS} /><span>UTC</span></div></Field>);
     const g = document.querySelector<HTMLElement>('[data-testid=sd1]')!;
     const text = (ids: string | null) => (ids || '').split(' ').map((i) => document.getElementById(i)?.textContent).join(' / ');
     expect([text(g.getAttribute('aria-labelledby')), text(g.getAttribute('aria-describedby')), g.getAttribute('aria-invalid'), g.getAttribute('aria-required'), g.getAttribute('aria-disabled')])
-      .toEqual(['Period*', 'Shown on the chart / Pick one', 'true', 'true', 'true']);   // the * is aria-hidden
+      .toEqual(['Period*', 'Pick one', 'true', 'true', 'true']);   // the * is aria-hidden
     expect([...g.querySelectorAll('button')].every((b) => b.disabled)).toBe(true);
   });
 

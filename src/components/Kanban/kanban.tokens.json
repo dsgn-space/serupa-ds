@@ -54,8 +54,8 @@
       },
       "card-border-active": {
         "$type": "color",
-        "$value": "{color.border-brand}",
-        "$description": "The border of the card being moved, as in SortableList.",
+        "$value": "{color.focus-ring}",
+        "$description": "The focus ring around the card being moved, as in SortableList (its handle's own ring hides).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--kanban-card-border-active"
@@ -64,11 +64,21 @@
       },
       "target-border": {
         "$type": "color",
-        "$value": "{color.border-brand}",
-        "$description": "The outline of the column a moving card would land in (3:1).",
+        "$value": "{color.border-strong}",
+        "$description": "The edge of the column a moving card would land in: light and neutral, since the dashed slot shows the place.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--kanban-target-border"
+          }
+        }
+      },
+      "slot-border": {
+        "$type": "color",
+        "$value": "{color.border-brand}",
+        "$description": "The dashed slot that shows where a card dragged by the pointer will land.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--kanban-slot-border"
           }
         }
       },

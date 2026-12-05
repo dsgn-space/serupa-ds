@@ -1,6 +1,6 @@
 # Field
 
-A label, an optional hint and a message (an error, a warning or "checking…") around one form control, wired up for screen readers. The label names the control, the hint and error are added to its `aria-describedby`, and an error makes the control invalid. It works with Input, Textarea, Select and any native control, a plain `<select>` with its options included. With `group` it renders a `<fieldset>` and `<legend>` for a set of checkboxes or radios.
+A label, an optional hint and a message (an error, a warning or "checking…") around one form control, wired up for screen readers. The label names the control, the hint, or the error that takes its place, is added to its `aria-describedby`, and an error makes the control invalid. It works with Input, Textarea, Select and any native control, a plain `<select>` with its options included. With `group` it renders a `<fieldset>` and `<legend>` for a set of checkboxes or radios.
 
 **Also called:** form field, form label, fieldset.
 
@@ -41,13 +41,14 @@ Drawn from the `Horizontal` story.
 2. **Optional** (`.srp-field__optional`): says the field can be left empty, when most are required.
 3. **Control** (`.srp-field__control`): the input, select or other control it wraps.
 4. **Hint** (`.srp-field__hint`): help on what to enter, linked to the control for screen readers.
-5. **Error** (`.srp-field__error`): what's wrong and how to fix it, with an icon, linked to the control too. A warning (`.srp-field__warning`) or "checking…" (`.srp-field__checking`) sits in the same place.
+5. **Error** (`.srp-field__error`): what's wrong and how to fix it, with an icon, linked to the control too. It takes the hint's place while there is one. A warning (`.srp-field__warning`) or "checking…" (`.srp-field__checking`) sits in the same place.
 
 ## Usage
 
 - Keep labels short and specific ("Work email", not "Please enter your email address"). Put format help in the hint, never only in the placeholder.
 - Show errors after someone leaves the field or submits, not on every keystroke, and on submit move focus to the first field with an error.
-- Native constraints (`required`, `type="email"`, `minLength`, `pattern`, `min`…) speak for themselves: once people have changed the control and left it, or tried to send the form (`:user-invalid`), and it fails one, the error slot says which, in the provider's words (`invalidValue`; English keeps the browser's own message), with `aria-invalid` and the description. It goes as soon as the value is fine, and on the form's reset. An `error` you pass, or a FormErrors message, wins. So a red border is never the only sign.
+- An error replaces the hint while it shows, so there is one message under the control, not the hint and then the error. Write the error so it still says what the hint asked for: with the hint "12 characters or more", the error is "Use 12 characters or more", not "Too short". The hint comes back once the error is gone. A warning and "checking…" sit under the hint instead, since the hint still applies.
+- Native constraints (`required`, `type="email"`, `minLength`, `pattern`, `min`…) speak for themselves: once people have changed the control and left it, or tried to send the form (`:user-invalid`), and it fails one, the error slot says which, in the provider's words (`invalidValue`; English keeps the browser's own message), with `aria-invalid` and the description. It goes as soon as the value is fine, and on the form's reset. An `error` you pass, or a FormErrors message, wins. So a red border is never the only sign. The browser's message names the length, range or type the field asks for, so it still says what the hint did; for `pattern`, give the control a `title` with the format ("Like 0812 3456 7890"), which the message adds.
 - Mark both: `required` on every field that must be filled and `optional` on every one that can be left empty, and say once before the form what the `*` means ("Fields marked * are required."). The [Forms](?path=/docs/guides-forms--docs) guide says why. The `*` is hidden from screen readers, which say "required" from the control.
 - Stack fields with `gap-5` or `gap-6` between them.
 - For a dense settings page, use `orientation="horizontal"`: the labels line up in a column at the start and the controls beside them. Keep labels short enough for the 192px column (`--field-label-width`). Give fields a full-width parent: a horizontal field stacks again on its own once it's too narrow for both columns. A set of checkboxes or radios (`group`) stays stacked.
@@ -60,6 +61,8 @@ Drawn from the `Horizontal` story.
 
 - **Do:** Put format help in the hint, where it stays in view while people type. (`DoHintForFormat`)
 - **Don't:** Put it only in the placeholder: it goes at the first keystroke, and its pale text is hard to read. (`DontPlaceholderFormat`)
+
+An error takes the hint's place, so write it to say again what the hint asked for ("Enter an email address like name@example.com"), as `WithError` does.
 
 ### Errors from the server
 
@@ -77,11 +80,11 @@ When the server answers a submit with errors by field name, wrap the form in `Fo
 
 ### Layout
 
-Label, control, hint and error stack with 6px between them (`--field-gap`): the hint sits under the box, and the error under the hint. With `orientation="horizontal"`, the label takes a 192px column (`--field-label-width`) 16px from the control (`--field-column-gap`). Its text sits on the control's first line (baselines aligned), and the hint and error go under the control. Once the control column would be narrower than 256px (`--field-control-min-width`), it wraps under the label, so the field is stacked again. The label is `text-sm` in `font-medium`; the hint and the message are a size smaller, `text-xs`. The message's 14px icon sits centered on its first line. A group's legend lays out exactly like a label.
+Label, control and hint stack with 6px between them (`--field-gap`): the hint sits under the box, and an error takes its place there. With `orientation="horizontal"`, the label takes a 192px column (`--field-label-width`) 16px from the control (`--field-column-gap`). Its text sits on the control's first line (baselines aligned), and the hint or error goes under the control. Once the control column would be narrower than 256px (`--field-control-min-width`), it wraps under the label, so the field is stacked again. The label is `text-sm` in `font-medium`; the hint and the message are a size smaller, `text-xs`. The message's 14px icon sits centered on its first line. A group's legend lays out exactly like a label.
 
 ## Accessibility
 
-- Screen readers read the label as the control's name and the hint and error as its description, so a person hears "Email, required, invalid entry, We only use it for receipts. Enter an email address like name@example.com."
+- Screen readers read the label as the control's name and the hint as its description, or the error once it has taken the hint's place, so a person hears "Email, required, invalid entry, Enter an email address like name@example.com."
 - Say what went wrong and how to fix it, not just "Invalid". The error icon is decorative; the words carry the meaning.
 - With an error, the control also points at it with `aria-errormessage`, at any depth. The error stays in the description too, because not every screen reader reads `aria-errormessage` yet.
 - Clicking the label focuses the control, as with an input, also for Slider, SegmentedControl and ColorPicker. Their root is a `<div>`, which a label can't focus by itself, so Field moves focus to their thumb or checked option.
@@ -98,15 +101,15 @@ Label, control, hint and error stack with 6px between them (`--field-gap`): the 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `label` | text or element | | A `<label>` linked to the control; with `group`, the fieldset's `<legend>` |
-| `hint` | text or element | | Help under the control (with `group`, under the choices), above the error, in `fg-muted`; added to the control's `aria-describedby` |
+| `hint` | text or element | | Help under the control (with `group`, under the choices), in `fg-muted`; added to the control's `aria-describedby`. An error takes its place while there is one |
 | `warning` | text or element | | Advice under the control, in `fg-warning` with an icon, that doesn't block sending: the control stays valid. Added to its `aria-describedby` and said politely. An error takes its place |
 | `checking` | text or element | | While the answer is being checked: the words ("Checking the address…") with a small spinner, under the control; `aria-busy` on the Field. Added to the description and said politely. Takes a warning's place; an error takes its place |
-| `error` | text or element | | A message under the control, in `fg-danger` with an icon; makes the control invalid (`invalid` on Serupa components, `aria-invalid` on DOM elements) and is added to its `aria-describedby` |
+| `error` | text or element | | A message under the control, in `fg-danger` with an icon; makes the control invalid (`invalid` on Serupa components, `aria-invalid` on DOM elements) and is added to its `aria-describedby`. It takes the hint's place, so say again what the hint asked for |
 | `required` | boolean | `false` | A `*` after the label (hidden from screen readers) and `aria-required` on the control; with `group`, "Required" in words in the legend for screen readers. Add the control's own `required` too if you want the browser's check |
 | `optional` | boolean or text | `false` | "(optional)" after the label (the `fieldOptional` label, "(opsional)" in `idLabels`), or your own words. Ignored with `required` |
 | `disabled` | boolean | `false` | Disables the control (with `group`, every control in the fieldset) and draws the label and hint in `fg-muted` |
-| `group` | boolean | `false` | A `<fieldset>` and `<legend>` around a set of controls; the hint and error describe the fieldset |
-| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | `'horizontal'`: the label in a column beside the control, the hint and error under the control. It stacks again when narrow. Not with `group` |
+| `group` | boolean | `false` | A `<fieldset>` and `<legend>` around a set of controls; the hint, or the error in its place, describes the fieldset |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | `'horizontal'`: the label in a column beside the control, the hint or error under the control. It stacks again when narrow. Not with `group` |
 | `id` | string | | The control's id; by default the control's own `id`, or a generated one |
 | `name` | string | | The name that picks this field's message from a surrounding `FormErrors`; by default the control's own `name` |
 

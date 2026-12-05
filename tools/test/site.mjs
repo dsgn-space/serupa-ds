@@ -264,11 +264,28 @@ await inParallel(opened, workers, async (p, w) => {
     .filter((t) => [...t.querySelectorAll('tbody tr')].some((tr) => getComputedStyle(tr).display !== 'block'
       || [...tr.children].slice(1).some((td) => td.textContent.trim() && !td.getAttribute('data-label'))))
     .map((t) => [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim()).join(' | ')));
+  // A row's name in a written table's first column keeps its words whole at 320px: broken anywhere, the column shrank
+  // to two letters and Page Down stood "Pa ge Do wn" beside a wide second column.
+  const broken = await w.page.evaluate(() => [...document.querySelectorAll('#article :is(.site-table:not(.site-table--props), .sb-doc-table) tbody tr > :first-child')]
+    .filter((c) => !c.closest('[data-site-demo]') && getComputedStyle(c.closest('tr')).display !== 'block')
+    .flatMap((c) => {
+      const out = [], walk = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (n.parentElement.closest('code, .site-code')) continue;   // code breaks anywhere on purpose: a long selector can't fit
+        for (const m of n.textContent.matchAll(/[\p{L}\p{N}]+/gu)) {   // a run of letters: one-time or "(optional)" may wrap at its punctuation
+          const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+          const lines = new Set([...r.getClientRects()].filter((x) => x.width).map((x) => Math.round(x.top)));
+          if (lines.size > 1) out.push(m[0]);
+        }
+      }
+      return out;
+    }));
   const sticks = wide > 0 ? await w.page.evaluate(STICKS_OUT) : '';
   await w.page.setViewportSize({ width: 1280, height: 800 });
   t(`${p.path} doesn't scroll sideways at 320px`, wide <= 0, `the page is ${wide}px wider than the screen: ${sticks}`);
   t(`${p.path}: no example scrolls sideways in its box at 320px`, !boxes.length, `wider than their box: ${boxes.join(', ')}`);
   t(`${p.path}: its written tables stack their rows at 320px`, !squeezed.length, `squeezed into the width: ${squeezed.slice(0, 3).join('; ')}`);
+  t(`${p.path}: a written table's first column keeps its words whole at 320px`, !broken.length, `broken across lines: ${broken.slice(0, 6).join(', ')}`);
   // Storybook's own links have been pointed at the site's pages by now; one that is left has no page here.
   const lost = seen.links.filter((h) => h.startsWith('?path=') || (h.startsWith('/') && !known.has(h.split('#')[0].replace(/\/$/, '') || '/')));
   t(`${p.path}: every link to another page of the site leads to one`, !lost.length, `no page for ${lost.slice(0, 8).join(', ')}`);
@@ -345,10 +362,10 @@ await inParallel(opened, workers, async (p, w) => {
   await explorer.waitFor({ timeout: 30000 }).catch(() => {});
   await explorer.getByLabel('Brand', { exact: true }).selectOption('blue');
   await explorer.getByLabel('Mode', { exact: true }).selectOption('light-more');
-  await explorer.getByRole('searchbox').fill('bg-track');
+  await explorer.getByRole('searchbox').fill('bg-control-sunken');
   await page.waitForTimeout(300);
-  const track = await explorer.evaluate((e) => [...e.querySelectorAll('tbody tr')].find((r) => r.querySelector('code')?.textContent === '--bg-track')?.querySelector('[data-label] code')?.textContent ?? '');
-  t('the token explorer with more contrast shows a mode-keyed token\'s more-contrast value (--bg-track: zinc-500)', track === 'zinc-500', `--bg-track shows ${track || 'nothing'}`);
+  const track = await explorer.evaluate((e) => [...e.querySelectorAll('tbody tr')].find((r) => r.querySelector('code')?.textContent === '--bg-control-sunken')?.querySelector('[data-label] code')?.textContent ?? '');
+  t('the token explorer with more contrast shows a mode-keyed token\'s more-contrast value (--bg-control-sunken: zinc-200)', track === 'zinc-200', `--bg-control-sunken shows ${track || 'nothing'}`);
   await context.close();
 }
 

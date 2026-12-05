@@ -191,16 +191,16 @@ describe('DateField', () => {
     expect(boxes(el('d')).map((i) => i.getAttribute('autocomplete'))).toEqual(['off', 'off', 'off']);
   });
 
-  test('in a Field: the label names the group, the hint and error describe it, and only the wrong box is marked', async () => {
+  test('in a Field: the label names the group, the error describes it in the hint\'s place, and only the wrong box is marked', async () => {
     await render(
       <SerupaProvider locale="en-GB">
-        <Field label="Passport expiry" hint="For example, 12 11 2031" error="The expiry date must include a year">
+        <Field label="Passport expiry" hint="For example, 12 11 2031" error="The expiry date must include a year, for example 12 11 2031">
           <DateField defaultValue="" />
         </Field>
       </SerupaProvider>,
     );
     const group = page.getByRole('group', { name: 'Passport expiry' });
-    await expect.element(group).toHaveAccessibleDescription('For example, 12 11 2031 The expiry date must include a year');
+    await expect.element(group).toHaveAccessibleDescription('The expiry date must include a year, for example 12 11 2031');
     expect(group.element().hasAttribute('aria-invalid')).toBe(false);
     expect(boxes(group.element()).map((i) => i.getAttribute('aria-invalid'))).toEqual(['true', 'true', 'true']);   // empty: all three
     await userEvent.type(box('Day'), '12');

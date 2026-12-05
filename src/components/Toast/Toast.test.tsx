@@ -545,6 +545,24 @@ describe('Toast: motion (DZ1)', () => {
       });
     } finally { document.documentElement.style.removeProperty('--motion-enter-md'); }
   });
+  test('closed in a browser that lists its fade only once it starts (Safari on iOS), it still fades out rather than vanishing at once', async () => {
+    const real = Element.prototype.getAnimations;
+    // WebKit can report no running animation for a transition the same style change has only just started.
+    Element.prototype.getAnimations = function (this: Element, o?: GetAnimationsOptions) { return this.hasAttribute('data-leaving') ? [] : real.call(this, o); };
+    try {
+      await withMotion(async () => {
+        await render(<App />);
+        React.act(() => { toast({ title: 'First', duration: 0 }); });
+        await landed();
+        const first = byTitle('First');
+        React.act(() => { toast.dismiss(first.dataset.toast); });
+        await new Promise((r) => setTimeout(r, 60));
+        const mid = parseFloat(getComputedStyle(first).opacity);
+        expect([first.isConnected, mid > 0 && mid < 1]).toEqual([true, true]);
+        await expect.poll(() => first.isConnected).toBe(false);
+      });
+    } finally { Element.prototype.getAnimations = real; }
+  });
   test('slides in with a transition; closed, it fades and slides back toward its edge (kept, inert, until it ends) and the one left glides into its place at once, over 200ms; one there as the Toaster arrives is not slid in', async () => {
     await withMotion(async () => {
       await render(<App />);
@@ -890,6 +908,33 @@ describe('Toast: autoDismiss and the Toaster\'s defaults (FY1)', () => {
     React.act(() => finish('ok'));
     await expect.poll(titles).toEqual(['Saved']);
     await expect.poll(titles, { timeout: 2000 }).toEqual([]);
+  });
+});
+
+describe('the close button and action\'s balance', () => {
+  test('× sits as far in from the end as the text or icon from the start, level with the title; an action beside the text is level with the title too', async () => {
+    const at = (w: string) => <Toaster style={{ '--toast-width': w } as React.CSSProperties} />;
+    const screen = await render(at('384px'));
+    React.act(() => {
+      toast({ title: 'Moved to trash', description: 'Atlas and 3 files.', action: { label: 'Undo', onClick: () => {} }, duration: 0 });
+      toast({ title: 'Changes saved', tone: 'success', action: { label: 'View', onClick: () => {} }, duration: 0 });
+      toast({ title: 'Link copied', duration: 0 });
+    });
+    await expect.poll(() => toasts().length).toBe(3);
+    await landed();
+    const probe = () => toasts().map((t) => {
+      const buttons = [...t.querySelectorAll('button')], close = buttons.at(-1)!, title = t.querySelector('p')!;
+      const b = t.getBoundingClientRect(), x = close.querySelector('[data-icon]')!.getBoundingClientRect();
+      const start = ([...t.querySelectorAll('[data-icon]')].find((i) => !i.closest('button')) ?? title).getBoundingClientRect();
+      const line = title.getBoundingClientRect().top + parseFloat(css(title).lineHeight) / 2;
+      const act = buttons.length > 1 ? buttons[0]!.getBoundingClientRect() : undefined;
+      const beside = act && act.top < title.getBoundingClientRect().bottom;
+      return [Math.round((b.right - x.right) - (start.left - b.left)), Math.round(x.top + x.height / 2 - line), beside ? Math.round(act.top + act.height / 2 - line) : null];
+    });
+    expect(probe()).toEqual([[0, 0, 0], [0, 0, 0], [0, 0, null]]);
+    // At a phone width the action goes under the text; × still balances.
+    await screen.rerender(at('288px'));
+    expect(probe()).toEqual([[0, 0, null], [0, 0, null], [0, 0, null]]);
   });
 });
 

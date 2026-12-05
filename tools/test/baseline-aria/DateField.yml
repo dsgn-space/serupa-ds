@@ -72,7 +72,7 @@
   - textbox "Month" [invalid]
   - text: Year
   - textbox "Year" [invalid]
-- text: For example, 27 11 2031 The expiry date must include a year
+- text: The expiry date must include a year, for example 27 11 2031
 
 # LongText
 - text: Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung start date

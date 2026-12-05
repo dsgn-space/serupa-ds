@@ -34,8 +34,8 @@
       },
       "none": {
         "$type": "color",
-        "$value": "{color.border-strong}",
-        "$description": "A day without data: its outline, the light one a tag and an outline Badge have (the legend and the day's name say it, so it needn't be 3:1).",
+        "$value": "{color.bg-control-sunken}",
+        "$description": "A day without data: the sunken control fill Switch's track has, a fill so a thin bar still shows (the legend and the day's name say it, so it needn't be 3:1).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--status-tracker-none"

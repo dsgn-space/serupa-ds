@@ -14,7 +14,7 @@ const meta = {
   component: Combobox as React.ComponentType<ComboboxSingleProps>,   // one pick; several are in Multiple
   args: { 'aria-label': 'Country', placeholder: 'Choose a country', options: COUNTRIES, size: 'md', clearable: false, disabled: false },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
-  decorators: [(Story) => <div style={{ maxWidth: 'var(--container-xs)', minHeight: 'var(--spacing-80)' }}><Story /></div>],
+  decorators: [(Story) => <div style={{ maxWidth: 'var(--container-xs)' }}><Story /></div>],   // no room kept for the list: it opens over the page
 } satisfies Meta<ComboboxSingleProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -139,7 +139,7 @@ export const InAFieldWithAnError: Story = {
 
 export const LongOptions: Story = {
   args: { options: ['The Democratic Republic of São Tomé and Príncipe', 'Saint Vincent and the Grenadines', 'Donaudampfschifffahrtsgesellschaftskapitänskajüte', ...COUNTRIES], defaultValue: 'The Democratic Republic of São Tomé and Príncipe' },
-  decorators: [(Story) => <div style={{ width: 200, minHeight: 'var(--spacing-80)' }}><Story /></div>],
+  decorators: [(Story) => <div style={{ width: 200 }}><Story /></div>],
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

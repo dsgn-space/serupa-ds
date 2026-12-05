@@ -28,6 +28,16 @@ function inPath(e: Event, node: Node): boolean {
   return path.length ? path.includes(node) : e.target instanceof Node && node.contains(e.target);
 }
 function inTopLayer(e: Element): boolean { try { return e.matches(TOP); } catch { return false; } }
+/** True when the anchor moves only as the page scrolls: nothing between it and the page clips it, is fixed or sticky to
+    the screen, or is in the top layer. Its layer is then placed in the page, not on the screen (see placeLayer). */
+function inPage(a: HTMLElement, clips: Element[]): boolean {
+  if (clips.length) return false;
+  for (let e: Element | null = a; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+    const p = getComputedStyle(e).position;
+    if (p === 'fixed' || p === 'sticky' || inTopLayer(e)) return false;
+  }
+  return true;
+}
 /** True when nothing of the anchor can be seen: it has scrolled out of the window or out of a box that clips it. An
     anchor with no box (display: none) counts as seen, so its layer is placed as before. */
 function anchorGone(a: HTMLElement, clips: Element[]): boolean {
@@ -82,7 +92,7 @@ export function useAnchoredLayer(open: boolean, layer: Ref, anchor: Ref, opts: A
     if (!p) return;
     if (!open || !a) { hideLayer(p); return; }
     if (docked) {
-      for (const k of ['left', 'top', 'max-height', 'max-width', 'overflow-y', 'min-width', 'visibility']) p.style.removeProperty(k);
+      for (const k of ['position', 'left', 'top', 'max-height', 'max-width', 'overflow-y', 'min-width', 'visibility']) p.style.removeProperty(k);
       p.setAttribute('data-side', 'bottom');
       showLayer(p);
       return;
@@ -93,12 +103,17 @@ export function useAnchoredLayer(open: boolean, layer: Ref, anchor: Ref, opts: A
     showLayer(p);
     // The gap and the anchor's direction are style reads: once, and again only when sizes change (a density or
     // theme switch), not on every scroll.
-    let offset = 0, rtl = false, clips: Element[] = [];
-    const measure = () => { offset = cssLength(p, offsetVar); rtl = isRtl(a); clips = clippers(a); };
+    let offset = 0, rtl = false, clips: Element[] = [], page = false;
+    const measure = () => { offset = cssLength(p, offsetVar); rtl = isRtl(a); clips = clippers(a); page = matchMedia('(pointer: coarse)').matches && inPage(a, clips); };
     // Once its anchor has scrolled out of view the layer hides, rather than staying pinned to the window's edge with
     // nothing under it (over a sticky header), and shows again, placed, when the anchor comes back. Focus in it
     // leaves as it hides, which closes the layers that close when focus leaves (onFocusOutside).
-    // The layer follows the anchor in CSS between the handlers below (anchor positioning); an anchor that isn't an
+    // On a touch screen, an anchor that moves only with the page (a Button in the text) places its layer in the page, so
+    // the page's scroll carries both together in the same frame. A phone (Safari on iPhone above all) scrolls on its
+    // own thread and moved a layer placed on the screen a frame late, in anchor() or in script, so it wobbled against
+    // its button. With a mouse, and elsewhere (in a scrolling box, a fixed bar, another layer), it is placed on the
+    // screen, where a window made narrower can't leave it past the page's new edge for a frame:
+    // the layer follows the anchor in CSS between the handlers below (anchor positioning); an anchor that isn't an
     // HTML element (an SVG's), or a browser without anchor() (Chrome before 125, which would drop the whole left and
     // top and leave the layer mid-screen), is placed in px, as before.
     const named = a instanceof HTMLElement && canAnchor() ? anchorName(a) : undefined, name = named && named[0];
@@ -107,7 +122,7 @@ export function useAnchoredLayer(open: boolean, layer: Ref, anchor: Ref, opts: A
       p.style.visibility = gone ? 'hidden' : '';
       if (gone) return;
       if (matchWidth) p.style.minWidth = a.offsetWidth + 'px';
-      placeLayer(p, a, placement, offset, fallback, rtl, name);
+      placeLayer(p, a, placement, offset, fallback, rtl, name, page);
     };
     const resized = () => { measure(); update(); };
     // Scrolling inside the layer doesn't move it. A scroll places it once a frame, however many scroll events the
@@ -126,6 +141,7 @@ export function useAnchoredLayer(open: boolean, layer: Ref, anchor: Ref, opts: A
     if (vv) { vv.addEventListener('resize', resized); vv.addEventListener('scroll', update); }
     return () => {
       if (named) named[1]();
+      p.style.removeProperty('position');
       if (ro) ro.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('scroll', scrolled, true); window.removeEventListener('resize', resized);
       fontsOff();
       if (vv) { vv.removeEventListener('resize', resized); vv.removeEventListener('scroll', update); }

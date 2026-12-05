@@ -155,14 +155,33 @@ describe('style reads while a layer follows its anchor (148)', () => {
   });
 });
 
+describe('a layer on a button in the page', () => {
+  test('a menu on a button in a scrolling box or a fixed bar stays placed against the screen, so it follows that box', async () => {
+    await render(<div>
+      <div style={{ position: 'fixed', insetBlockStart: 0, insetInlineStart: 0 }}><Menu defaultOpen trigger={<Button>Bar</Button>}><MenuItem>Edit</MenuItem></Menu></div>
+      <div style={{ overflow: 'auto', height: 200, marginBlockStart: 100 }}><div style={{ height: 600 }}><Menu defaultOpen trigger={<Button>Box</Button>}><MenuItem>Delete</MenuItem></Menu></div></div>
+    </div>);
+    const menus = () => [...document.querySelectorAll<HTMLElement>('[role="menu"]')];
+    await expect.poll(() => menus().filter((m) => m.matches(':popover-open')).length).toBe(2);
+    expect(menus().map((m) => getComputedStyle(m).position)).toEqual(['fixed', 'fixed']);
+  });
+
+  test('with a mouse it stays placed against the screen: in the page, a window made narrower left it where it was for a frame, past the new edge, and the page scrolled sideways (phones place it in the page: pageLayer.test.tsx)', async () => {
+    await render(<div style={{ paddingTop: 100, paddingInlineStart: 300 }}><Menu defaultOpen trigger={<Button>Actions</Button>}><MenuItem>Edit</MenuItem></Menu></div>);
+    const menu = document.querySelector<HTMLElement>('[role="menu"]')!;
+    await expect.poll(() => menu.matches(':popover-open')).toBe(true);
+    expect(getComputedStyle(menu).position).toBe('fixed');
+  });
+});
+
 describe('a layer tracks its anchor in CSS (anchor positioning)', () => {
-  test('a scroll moves an open menu with its button even with no scroll handler run (the compositor scrolls it, a frame ahead of script)', async () => {
+  test('a scroll of the box a button is in moves its open menu with it even with no scroll handler run (the compositor scrolls it, a frame ahead of script)', async () => {
     // Every scroll event stopped before the layer's own handler hears it, and no resize seen: only CSS can move it now.
     const stop = (e: Event) => e.stopImmediatePropagation();
     window.addEventListener('scroll', stop, true);
     vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
     try {
-      await render(<div style={{ height: 2000, paddingTop: 100, paddingInlineStart: 300 }}><Menu placement="bottom-start" trigger={<Button>Actions</Button>}><MenuItem>Edit</MenuItem><MenuItem>Delete</MenuItem></Menu></div>);
+      await render(<div data-box style={{ overflow: 'auto', height: 300 }}><div style={{ height: 2000, paddingTop: 100, paddingInlineStart: 300 }}><Menu placement="bottom-start" trigger={<Button>Actions</Button>}><MenuItem>Edit</MenuItem><MenuItem>Delete</MenuItem></Menu></div></div>);
       const menu = document.querySelector<HTMLElement>('[role="menu"]')!, button = document.querySelector<HTMLElement>('button')!;
       // Opened once the button's font is in: with no ResizeObserver nothing places it again when the button's width
       // changes, and the layer keeps to the button's centre (which a press's scale leaves put).
@@ -172,7 +191,7 @@ describe('a layer tracks its anchor in CSS (anchor positioning)', () => {
       // || 0: WebKit rounds a hair under 0 to -0, which toEqual tells apart from 0.
       const gap = () => [Math.round(menu.getBoundingClientRect().top - button.getBoundingClientRect().bottom) || 0, Math.round(menu.getBoundingClientRect().left - button.getBoundingClientRect().left) || 0];
       const before = gap();
-      document.documentElement.scrollTop = 60;
+      document.querySelector<HTMLElement>('[data-box]')!.scrollTop = 60;
       await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
       // Where there's no anchor() (Chrome before 125) the layer is placed in px, still under its button, and the
       // scroll handler moves it: a left and top in anchor() there would be dropped, leaving it mid-screen.
@@ -180,4 +199,5 @@ describe('a layer tracks its anchor in CSS (anchor positioning)', () => {
       else expect([before, menu.style.top.includes('anchor(')]).toEqual([[4, 0], false]);
     } finally { window.removeEventListener('scroll', stop, true); vi.unstubAllGlobals(); document.documentElement.scrollTop = 0; }
   });
+
 });

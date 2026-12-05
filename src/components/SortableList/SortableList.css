@@ -23,11 +23,12 @@
 }
 .srp-sortable-list__item[data-flip] { transition: none; }   /* placed back where it was, to glide from there (SortableList.tsx) */
 .srp-sortable-list:where([data-disabled]) .srp-sortable-list__item { padding-inline-start: var(--sortable-list-item-padding-x, var(--spacing-3)); }
-/* The row being moved, from the keyboard or the pointer, carries the one focus ring, around the whole row; its
+/* The row being moved, from the keyboard or the pointer, carries the one focus ring, on its edge in place of its
+   border, so there's one line around it; its
    handle's own ring hides, so there are never two rings one inside the other. */
 .srp-sortable-list__item:where([data-dragging]) {
   z-index: var(--z-10);
-  outline: var(--focus-ring-width) solid var(--sortable-list-item-border-active, var(--focus-ring)); outline-offset: var(--focus-ring-offset);
+  outline: var(--focus-ring-width) solid var(--sortable-list-item-border-active, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--border-width-1));
   box-shadow: var(--sortable-list-item-shadow-active, var(--elevation-raised));
 }
 .srp-sortable-list__item:where([data-dragging]) .srp-sortable-list__handle:focus-visible { outline: none; }
@@ -45,6 +46,8 @@
   .srp-sortable-list__handle::after { --srp-under: calc(var(--z-10) * -1); --srp-reach-block: min(var(--spacing-0), calc((100% - var(--spacing-11)) / 2)); content: ""; position: absolute; z-index: var(--srp-under); inset-block: var(--srp-reach-block); inset-inline: var(--spacing-0); }
 }
 .srp-sortable-list__item:where([data-dragging]) .srp-sortable-list__handle { cursor: var(--cursor-grabbing); color: var(--sortable-list-handle-active, var(--fg)); }
+/* Picked up, the whole row can be dragged, by touch too. */
+.srp-sortable-list__item:where([data-dragging]) { touch-action: none; }
 @media (hover: hover) { .srp-sortable-list__handle:hover { color: var(--sortable-list-handle-active, var(--fg)); background: var(--sortable-list-handle-bg-hover, var(--bg-neutral)); } }
 /* Hover and press fade at motion-hover, as on every control that stays put (foundations.md, Motion). */
 .srp-sortable-list__handle { transition: background-color var(--motion-hover) var(--ease-move), color var(--motion-hover) var(--ease-move); }

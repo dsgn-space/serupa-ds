@@ -17,13 +17,13 @@
   --bg-control-hover: #0000000a;
   --bg-control-pressed: #00000014;
   --bg-control-disabled: #0000000a;
+  --bg-control-sunken: #0000001a;
+  --bg-control-sunken-hover: #0000002e;
+  --bg-control-sunken-pressed: #00000059;
   --bg-inverse: var(--zinc-900);
   --bg-neutral: var(--zinc-100);
   --bg-neutral-hover: var(--zinc-200);
   --bg-neutral-pressed: var(--zinc-300);
-  --bg-track: var(--zinc-200);
-  --bg-track-hover: var(--zinc-300);
-  --bg-track-pressed: var(--zinc-500);
   --bg-brand: var(--blue-600);
   --bg-brand-hover: var(--blue-700);
   --bg-brand-pressed: var(--blue-800);
@@ -365,13 +365,13 @@
   --bg-control-hover: #0000000a;
   --bg-control-pressed: #00000014;
   --bg-control-disabled: #0000000a;
+  --bg-control-sunken: #0000001a;
+  --bg-control-sunken-hover: #0000002e;
+  --bg-control-sunken-pressed: #00000059;
   --bg-inverse: var(--zinc-900);
   --bg-neutral: var(--zinc-100);
   --bg-neutral-hover: var(--zinc-200);
   --bg-neutral-pressed: var(--zinc-300);
-  --bg-track: var(--zinc-200);
-  --bg-track-hover: var(--zinc-300);
-  --bg-track-pressed: var(--zinc-500);
   --bg-success: var(--green-600);
   --bg-success-hover: var(--green-700);
   --bg-success-pressed: var(--green-800);
@@ -456,13 +456,13 @@
   --bg-control-hover: #ffffff14;
   --bg-control-pressed: #ffffff1f;
   --bg-control-disabled: #ffffff08;
+  --bg-control-sunken: #ffffff33;
+  --bg-control-sunken-hover: #ffffff40;
+  --bg-control-sunken-pressed: #ffffff5c;
   --bg-inverse: var(--white);
   --bg-neutral: var(--zinc-700);
   --bg-neutral-hover: var(--zinc-600);
   --bg-neutral-pressed: var(--zinc-500);
-  --bg-track: var(--zinc-700);
-  --bg-track-hover: var(--zinc-600);
-  --bg-track-pressed: var(--zinc-400);
   --bg-success: #16a34a;
   --bg-success-hover: #15803d;
   --bg-success-pressed: #166534;
@@ -575,13 +575,13 @@
   --bg-control-hover: light-dark(#0000000a, #ffffff14);
   --bg-control-pressed: light-dark(#00000014, #ffffff1f);
   --bg-control-disabled: light-dark(#0000000a, #ffffff08);
+  --bg-control-sunken: light-dark(#0000001a, #ffffff33);
+  --bg-control-sunken-hover: light-dark(#0000002e, #ffffff40);
+  --bg-control-sunken-pressed: light-dark(#00000059, #ffffff5c);
   --bg-inverse: light-dark(var(--zinc-900), var(--white));
   --bg-neutral: light-dark(var(--zinc-100), var(--zinc-700));
   --bg-neutral-hover: light-dark(var(--zinc-200), var(--zinc-600));
   --bg-neutral-pressed: light-dark(var(--zinc-300), var(--zinc-500));
-  --bg-track: light-dark(var(--zinc-200), var(--zinc-700));
-  --bg-track-hover: light-dark(var(--zinc-300), var(--zinc-600));
-  --bg-track-pressed: light-dark(var(--zinc-500), var(--zinc-400));
   --bg-brand: light-dark(var(--blue-600), #2b6af2);
   --bg-brand-hover: light-dark(var(--blue-700), #2255df);
   --bg-brand-pressed: light-dark(var(--blue-800), #2346b6);
@@ -1244,9 +1244,9 @@
   --text-secondary: var(--fg-secondary);
   --text-success: var(--fg-success);
   --text-warning: var(--fg-warning);
-  --track: var(--bg-track);
-  --track-hover: var(--bg-track-hover);
-  --track-pressed: var(--bg-track-pressed);
+  --track: var(--bg-control-sunken);
+  --track-hover: var(--bg-control-sunken-hover);
+  --track-pressed: var(--bg-control-sunken-pressed);
   --elevation-rest: var(--shadow-xs);
   --elevation-part: var(--shadow-sm);
   --elevation-raised: var(--shadow-md);
@@ -1256,9 +1256,9 @@
 [data-theme$="-light"] { color-scheme: light; }
 [data-theme$="-dark"] { color-scheme: dark; }
 [data-contrast="more"]:not(#srp-more), [data-contrast="more"] [data-mode]:not(#srp-more) {
-  --bg-track: light-dark(var(--zinc-500), var(--zinc-400));
-  --bg-track-hover: light-dark(var(--zinc-600), var(--zinc-300));
-  --bg-track-pressed: light-dark(var(--zinc-700), var(--zinc-300));
+  --bg-control-sunken: light-dark(var(--zinc-200), var(--zinc-700));
+  --bg-control-sunken-hover: light-dark(var(--zinc-300), var(--zinc-600));
+  --bg-control-sunken-pressed: light-dark(var(--zinc-400), var(--zinc-500));
   --bg-success: light-dark(var(--green-700), #16a34a);
   --bg-warning: light-dark(var(--amber-700), #d97706);
   --bg-info: light-dark(var(--sky-800), #1e77b0);
@@ -1290,9 +1290,9 @@
 }
 @media (prefers-contrast: more) {
 :root:not([data-contrast="normal"]):not(#srp-more), :root:not([data-contrast="normal"]) [data-mode]:not([data-contrast="normal"], [data-contrast="normal"] *, #srp-more) {
-  --bg-track: light-dark(var(--zinc-500), var(--zinc-400));
-  --bg-track-hover: light-dark(var(--zinc-600), var(--zinc-300));
-  --bg-track-pressed: light-dark(var(--zinc-700), var(--zinc-300));
+  --bg-control-sunken: light-dark(var(--zinc-200), var(--zinc-700));
+  --bg-control-sunken-hover: light-dark(var(--zinc-300), var(--zinc-600));
+  --bg-control-sunken-pressed: light-dark(var(--zinc-400), var(--zinc-500));
   --bg-success: light-dark(var(--green-700), #16a34a);
   --bg-warning: light-dark(var(--amber-700), #d97706);
   --bg-info: light-dark(var(--sky-800), #1e77b0);

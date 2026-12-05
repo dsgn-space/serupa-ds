@@ -31,7 +31,7 @@ Drawn from the `VariantsAndSizes` story.
 2. **Copy icon** (`.srp-copy-btn__icon--copy`): shown until a copy.
 3. **Copied icon** (`.srp-copy-btn__icon--done`): shown for a moment after a copy.
 4. **Failed icon** (`.srp-copy-btn__icon--failed`): shown instead when the browser refused.
-5. **Labels** (`.srp-copy-btn__labels`): "Copy" and "Copied" in the same place, so the button keeps the width of the longer one. "Couldn’t copy" joins them only while it shows.
+5. **Labels** (`.srp-copy-btn__labels`): "Copy" and "Copied" in the same place, cross-fading. The button hugs the one it shows, so "Copied" doesn't sit in a button sized for a long "Copy the API key". "Couldn’t copy" joins them only while it shows.
 
 ## Usage
 
@@ -42,7 +42,7 @@ Drawn from the `VariantsAndSizes` story.
 ## Behavior
 
 - Copies with the Clipboard API, and falls back to the older `execCommand("copy")` on pages where that API isn't available (plain `http:` or an iframe without permission).
-- Then shows a check (success color) and "Copied" for `timeout` ms (2000). Both labels take the same space, so the button doesn't change width. The copy icon cross-fades into the check (a short scale and blur when motion is allowed).
+- Then shows a check (success color; on a primary button, its text color) and "Copied" for `timeout` ms (2000). The button hugs the label it shows, so its width follows "Copied". The copy icon cross-fades into the check (a short scale and blur when motion is allowed).
 - If the browser refuses, it says "Couldn’t copy. Select the text and copy it yourself." (`labels.copyFailed`), shows an error icon (danger color) and "Couldn’t copy" (`labels.copyFailedShort`) for the same `timeout`, and calls `onCopyError`. So people who see the button aren't left thinking it worked. The button can grow to fit those words while they show: a failure is rare, and worth noticing.
 - Your `onClick` runs first; call `event.preventDefault()` in it to stop the copy.
 
@@ -55,7 +55,7 @@ Drawn from the `VariantsAndSizes` story.
 
 - It's a real `<button>`. "Copied" is announced in the shared polite status region, and a failure in the assertive one.
 - Only the current label is read out: the other is hidden from screen readers. An `iconOnly` button's name changes to "Copied" while it shows the check, or "Couldn’t copy" while it shows the error icon, and its name shows in a Tooltip on hover and on keyboard focus, saying "Copied" too while the check shows.
-- The check and the error icon keep 3:1 on the button in every theme (`CopyButton.test.tsx`). In forced-colors mode they use the button's text color.
+- The check and the error icon keep 3:1 on the button, every variant and destructive ones included, in every theme (`CopyButton.test.tsx`). On a primary fill they take the button's text color, since green or red there would be under 3:1. In forced-colors mode they use the button's text color.
 
 ### Keyboard
 

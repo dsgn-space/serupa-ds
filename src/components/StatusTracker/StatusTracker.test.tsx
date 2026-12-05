@@ -102,14 +102,14 @@ describe('StatusTracker', () => {
     await expect.element(page.getByText('Sep 25, 2026: Down. Outage, 42 minutes', { exact: true })).toBeVisible();
   });
 
-  test('states differ by shape, not color alone: down is half as tall, degraded striped, no data an outline', async () => {
+  test('states differ by shape, not color alone: down is half as tall, degraded striped, no data a light fill', async () => {
     await render(<Days />);
     const h = (i: number) => bar(i).getBoundingClientRect().height;
     expect(h(47)).toBeCloseTo(h(89) / 2, 0);
     expect(css(bar(20)).backgroundImage).toContain('repeating-linear-gradient');
-    expect([css(bar(0)).borderTopWidth, css(bar(0)).backgroundColor]).toEqual(['1px', 'rgba(0, 0, 0, 0)']);
-    // A day without data is outlined in the light border-strong a tag and an outline Badge have: the legend and its name say it.
-    expect(css(bar(0)).borderTopColor).toBe(color('var(--border-strong)'));
+    // A day without data is filled, not outlined (an outline vanished on a thin bar), in the sunken control fill Switch's
+    // track has: the legend and its name say what it is.
+    expect([css(bar(0)).borderTopStyle, css(bar(0)).backgroundColor]).toEqual(['none', color('var(--bg-control-sunken)')]);
   });
 
   test('more days than fit: the strip scrolls in its own box, starting at the latest day, and the page doesn\'t', async () => {

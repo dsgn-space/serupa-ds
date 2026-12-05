@@ -47,6 +47,14 @@
 .srp-alert__actions > .srp-btn:not(.srp-btn--icon-only) { min-inline-size: auto; white-space: normal; overflow-wrap: break-word; text-align: center; height: auto; min-height: var(--button-height-md, var(--control-height-md)); padding-block: var(--button-padding-y-wrap, var(--spacing-1)); }
 .srp-alert__actions > .srp-btn--size-sm:not(.srp-btn--icon-only) { min-height: var(--button-height-sm, var(--control-height-sm)); padding-block: var(--button-padding-y-wrap-sm, var(--spacing-0\.5)); }
 .srp-alert__actions > .srp-btn--size-lg:not(.srp-btn--icon-only) { min-height: var(--button-height-lg, var(--control-height-lg)); }
-.srp-alert__dismiss { flex-shrink: 0; color: var(--alert-text, var(--fg)); }
+/* The × balances the icon: as far in from the end edge as the icon is from the start, and level with the first line.
+   The button is bigger than its ×, so it reaches out into the padding by the difference, keeping its whole target. */
+.srp-alert__dismiss {
+  --srp-alert-x: var(--button-height-sm, var(--control-height-sm));
+  flex-shrink: 0; color: var(--alert-text, var(--fg));
+  --srp-alert-x-block: calc((var(--text-sm--line-height) - var(--srp-alert-x)) / 2);   /* half the difference */
+  --srp-alert-x-inline: calc((var(--button-icon-size-sm, var(--spacing-3\.5)) - var(--srp-alert-x)) / 2);
+  margin-block: var(--srp-alert-x-block); margin-inline-end: var(--srp-alert-x-inline);
+}
 @media (forced-colors: active) { .srp-alert { border-color: CanvasText; } .srp-alert__icon { color: CanvasText; } }
 }

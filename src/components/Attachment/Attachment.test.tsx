@@ -173,6 +173,10 @@ describe('Attachment', () => {
       .toEqual([true, null, 'Couldn’t upload']);
     const retry = page.getByRole('button', { name: 'Try again Pitch.pptx' });
     await expect.element(retry).toHaveAccessibleDescription(/Couldn’t upload/);
+    // An icon button, as remove is: the words are its name and its tooltip, not text in the row.
+    expect([retry.element().textContent, retry.element().querySelector('[data-icon]') != null]).toEqual(['', true]);
+    await userEvent.hover(retry);
+    await expect.element(page.getByRole('tooltip')).toHaveTextContent('Try again Pitch.pptx');
     await userEvent.click(retry);
     expect(tries).toBe(1);
     expect([part(root('g'), 'error').textContent.replace(/^error/, ''), root('g').querySelectorAll('button').length]).toEqual(['Larger than 100 MB', 0]);

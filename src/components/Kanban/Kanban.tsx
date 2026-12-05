@@ -85,7 +85,7 @@ interface KanbanCardApi {
   click: (key: string | number) => void;
   keyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => void;
   blur: () => void;
-  pointerDown: (key: string | number, e: React.PointerEvent<HTMLButtonElement>) => void;
+  pointerDown: (key: string | number, e: { pointerId: number; button: number; clientX: number; clientY: number }, row: HTMLElement) => void;
   moveTo: (key: string | number, column: number) => void;
   handle: (key: string | number, node: HTMLButtonElement | null) => void;
 }
@@ -95,6 +95,9 @@ interface KanbanCardProps {
   targets: readonly { id: string; title: string }[];   // the "Move to…" columns, all of them (this one is left out)
   renderCard: KanbanProps<unknown>['renderCard']; labels: typeof words; hint: string; api: React.RefObject<KanbanCardApi>;
 }
+
+// A press on something of its own (the handle, the "Move to…" button, a link in the app's content), not on the card.
+const onControl = (t: EventTarget | null) => t instanceof Element && !!t.closest('button, a, input, select, textarea, label, [contenteditable="true"], [role="button"]');
 
 /* One card: memoised on what it shows, so moving a card by keyboard or pointer redraws the cards whose place
    changes, not every card on the board (3 columns of 1,000 took a fifth of a second per arrow press). */
@@ -106,7 +109,7 @@ const KanbanCard = /* @__PURE__ */ React.memo(function KanbanCard(props: KanbanC
         <button type="button" className="srp-kanban__handle" aria-label={L.kanbanMove + ' ' + name} aria-describedby={props.hint} aria-pressed={props.pressed}
           ref={(n) => api.current.handle(key, n)}
           onClick={() => api.current.click(key)} onKeyDown={(e) => api.current.keyDown(e)} onBlur={() => api.current.blur()}
-          onPointerDown={(e) => api.current.pointerDown(key, e)}>
+          onPointerDown={(e) => api.current.pointerDown(key, e, e.currentTarget.closest('li')!)}>
           <Icon icon={icons.DragIndicator} />
         </button>
       )}
@@ -220,10 +223,16 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   };
 
   // Pointer: press a handle and move a few pixels to drag; the card follows the pointer over the columns.
+  // The card's size when it was pressed: the floating card keeps it, and the slot holding its place takes it.
+  const liftSize = React.useRef({ width: 0, height: 0 });
   const latest = useLatest({ columns, find, finish });
-  const onPointerDown = (key: string | number, e: React.PointerEvent<HTMLButtonElement>) => {
+  const onPointerDown = (key: string | number, e: { pointerId: number; button: number; clientX: number; clientY: number }, row: HTMLElement) => {
     draggedRef.current = false;
-    if (props.disabled || e.button !== 0 || (drag && !drag.pointer)) return;
+    // While a card is picked up from the keyboard, only that card can be pressed and dragged on (from anywhere on it).
+    if (props.disabled || e.button !== 0 || (drag && !drag.pointer && drag.key !== key)) return;
+    const box = row.getBoundingClientRect();
+    liftSize.current = { width: box.width, height: box.height };
+    if (board.current) board.current.style.setProperty('--srp-kanban-slot', box.height + 'px');
     const lists = () => board.current ? [...board.current.querySelectorAll<HTMLElement>('.srp-kanban__cards')] : [];
     const placeAt = (p: HandlePointer): Drag | undefined => {
       const at = latest.current.find(p.key);
@@ -253,7 +262,7 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
       setDrag(next);
       return next;
     };
-    begin(key, e, e.currentTarget.closest('li')!, {
+    begin(key, e, row, {
       axis: 'both',
       place: (p) => { placeAt(p); followRef.current(); },
       // Near an edge of the board (sideways) or of the column under the pointer (up and down), it scrolls that way,
@@ -275,15 +284,32 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   const follow = () => {
     const p = pointerRef.current, d = current.current;
     const li = p && p.moved && d && d.pointer && board.current ? board.current.querySelector<HTMLElement>(`li[data-key="${CSS.escape(String(d.key))}"]`) : null;
-    if (moved.current && moved.current !== li) moved.current.style.transform = '';
+    if (moved.current && moved.current !== li) { moved.current.style.transform = ''; moved.current.style.inlineSize = ''; delete moved.current.dataset.lifted; }
     moved.current = li;
     if (li && p) {
+      // Lifted out of its column (position: fixed, at its own width), so no column's scrolling list clips it.
+      li.dataset.lifted = ''; li.style.inlineSize = liftSize.current.width + 'px';
       li.style.transform = '';
       const b = li.getBoundingClientRect();
       li.style.transform = 'translate(' + Math.round(p.x - p.gx - b.left) + 'px, ' + Math.round(p.y - p.gy - b.top) + 'px)';
     }
   };
   const followRef = useLatest(follow);
+  // Picked up from the keyboard, the card can be dragged from anywhere on it, not only by its handle (by touch too:
+  // its CSS takes touch-action then). Focus stays on the handle, so the pick-up isn't put back.
+  const press = useLatest((e: PointerEvent | MouseEvent) => {
+    const d = current.current, li = e.target instanceof Element && !onControl(e.target) ? e.target.closest<HTMLElement>('li[data-key]') : null;
+    if (!d || d.pointer || !li || li.dataset.key !== String(d.key)) return;
+    if (e.type === 'mousedown') { e.preventDefault(); return; }
+    onPointerDown(d.key, e as PointerEvent, li);
+  });
+  React.useEffect(() => {
+    const b = board.current;
+    if (!b) return;
+    const on = (e: PointerEvent | MouseEvent) => press.current(e);
+    b.addEventListener('pointerdown', on); b.addEventListener('mousedown', on);
+    return () => { b.removeEventListener('pointerdown', on); b.removeEventListener('mousedown', on); };
+  }, [press]);
   // every render: a render moves the cards; outside a drag it only clears a transform left behind.
   useIsoLayoutEffect(() => { follow(); });
 
@@ -320,11 +346,13 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
               </span>
             </div>
             <ul role="list" className="srp-kanban__cards" aria-labelledby={titleId}>
-              {loading != null ? <KanbanLoadingCards label={c === 0 ? loading : ''} /> : col.items.map((it, index) => {
+              {loading != null ? <KanbanLoadingCards label={c === 0 ? loading : ''} /> : col.items.flatMap((it, index) => {
                 const key = getKey(it), dragging = !!drag && drag.key === key;
-                return <KanbanCard key={key} item={it} itemKey={key} name={getLabel(it)} column={col.id} c={c} index={index}
+                const card = <KanbanCard key={key} item={it} itemKey={key} name={getLabel(it)} column={col.id} c={c} index={index}
                   dragging={dragging} pressed={dragging && !drag.pointer} disabled={!!props.disabled} targets={targets}
                   renderCard={props.renderCard} labels={L} hint={base + '-hint'} api={api} />;
+                // Dragged by the pointer, the card floats above the board and a dashed slot its size holds its place.
+                return dragging && drag.pointer ? [<li key="srp-slot" className="srp-kanban__slot" aria-hidden="true" />, card] : [card];
               })}
               {loading != null || col.items.length ? null : <li className="srp-kanban__empty">{L.kanbanEmpty}</li>}
             </ul>

@@ -57,10 +57,11 @@ Drawn from the `LongLabel` story.
 | State | Look |
 | --- | --- |
 | Off | A `track` track (the light gray Apple uses), a white thumb at the start, with the `elevation-part` shadow and no edge, as Apple's, in every theme |
-| On | A `primary` track, the white thumb at the end |
-| Hover | `border-strong` off, `bg-brand-hover` on |
+| On | A `primary` track with no edge, the white thumb at the end |
+| Hover | `bg-control-sunken-hover` off, `bg-brand-hover` on |
+| Pressed | One step past hover: `bg-control-sunken-pressed` off, `bg-brand-pressed` on. The thumb stretches 4px toward the middle as one pill, and its icon hides until it's let go |
 | Focus | From the keyboard: a 2px `focus-ring` outline 2px out (`focus-ring-width`, `focus-ring-offset`), like Button. The gap is transparent, so it reads on any background, and forced-colors mode draws it too |
-| Invalid | A `danger` track while off, and a `danger` focus ring |
+| Invalid | A 2px `bg-danger` edge around the outside of the track, on or off, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover change |
 | Pending | A small `primary` ring turns on the thumb (3:1 on the thumb, on or off), with a `progress` cursor and no hover change |
 | Disabled | Neutral colors at full opacity: a `bg-disabled` track in a `border-control` edge, a `fg-muted` thumb and label, and a `not-allowed` cursor; also inside a disabled fieldset |
@@ -93,7 +94,7 @@ The thumb slides in 100ms (`motion-press`, `ease-move`: feedback for a toggle ta
 | `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | A 28×16px track and 12px thumb with `text-xs`; 36×20 and 16 with `text-sm`; 44×24 and 20 with `text-base` |
 | `description` | node | | A muted second line under the label, linked with `aria-describedby` (and kept out of the name) |
 | `labelPlacement` | `'end'` \| `'start'` | `'end'` | The label after the track, or before it as in a settings list |
-| `invalid` | boolean | `false` | A 2px danger edge on the track (on or off), a danger focus ring, and `aria-invalid` |
+| `invalid` | boolean | `false` | A 2px danger edge around the outside of the track (on or off), a danger focus ring, and `aria-invalid` |
 | `readOnly` | boolean | `false` | Focusable and read out (`aria-readonly`), but clicks and Space don't flip it; an on switch is still submitted |
 | `icon` | boolean | `false` | A check on the thumb while on, so on and off differ by shape as well as by color; decorative, the name stays the label |
 | `loading` | boolean | `false` | While a change is saved: a ring on the thumb, `aria-busy`, and clicks and Space don't flip it |
@@ -111,9 +112,9 @@ Each is an optional override: set it on the page, a container or one switch. The
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--switch-track` | `bg-track` | The track while off: Apple's light gray. |
-| `--switch-track-hover` | `bg-track-hover` | The track while off, on hover: track-hover, a step darker than track. |
-| `--switch-track-pressed` | `bg-track-pressed` | The off track while held down: track-pressed, one step past track-hover. |
+| `--switch-track` | `bg-control-sunken` | The track while off: Apple's light gray. |
+| `--switch-track-hover` | `bg-control-sunken-hover` | The track while off, on hover: track-hover, a step darker than track. |
+| `--switch-track-pressed` | `bg-control-sunken-pressed` | The off track while held down: track-pressed, one step past track-hover. |
 | `--switch-track-checked` | `bg-brand` | The track while on |
 | `--switch-track-checked-hover` | `bg-brand-hover` | The track while on, on hover |
 | `--switch-track-checked-pressed` | `bg-brand-pressed` | The on track while held down, one step past track-checked-hover. |
@@ -130,7 +131,6 @@ Each is an optional override: set it on the page, a container or one switch. The
 | `--switch-border-disabled` | `border-control` | Disabled: the edge. |
 | `--switch-fill-disabled` | `bg-disabled` | Disabled: the fill, whatever its color when enabled. |
 | `--switch-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--switch-track-edge-checked` | `border-brand` | The on track's 1px edge inside its fill (Yellow Light; transparent where the fill is 3:1 on the page) |
 
 **Shadow**
 

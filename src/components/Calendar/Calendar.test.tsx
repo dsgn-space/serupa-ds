@@ -160,16 +160,23 @@ describe('Calendar', () => {
     expect([b.textContent, b.getAttribute('tabindex'), /today/.test(b.className)]).toEqual([String(new Date().getDate()), '0', true]);
   });
 
-  test('today is in the same weight as the other days, set apart by its color and a dot under its number', async () => {
+  test('today is in the same weight as the other days, set apart by its brand color alone, with no dot or underline; the month and year of today too', async () => {
     await render(<Calendar data-testid="tw" />);
+    const look = (t: HTMLElement, other: HTMLElement) => {
+      const a = getComputedStyle(t), b = getComputedStyle(other);
+      return [a.fontWeight === b.fontWeight, a.color === color('var(--fg-brand)') && a.color !== b.color,
+        a.textDecorationLine, b.textDecorationLine, getComputedStyle(t, '::after').content];
+    };
+    const want = [true, true, 'none', 'none', 'none'];
     const t = q('[data-testid=tw] [aria-current=date]');
     const other = [...document.querySelectorAll<HTMLElement>('[data-testid=tw] button[data-date]')].find((d) => d !== t && !/outside|selected/.test(d.className))!;
-    expect(getComputedStyle(t).fontWeight).toBe(getComputedStyle(other).fontWeight);
-    expect(getComputedStyle(t).color).not.toBe(getComputedStyle(other).color);
-    // More than color (1.4.1): a dot under the number, in the number's color, which the other days don't have.
-    const dot = getComputedStyle(t, '::after'), none = getComputedStyle(other, '::after');
-    expect([dot.content !== 'none', parseFloat(dot.width) >= 4, dot.backgroundColor]).toEqual([true, true, getComputedStyle(t).color]);
-    expect(none.content).toBe('none');
+    expect(look(t, other)).toEqual(want);
+    for (const step of ['months', 'years']) {
+      await userEvent.click(q('[data-testid=tw] .srp-calendar__heading'));
+      const p = q('[data-testid=tw] .srp-calendar__period[data-today]');
+      const o = [...document.querySelectorAll<HTMLElement>('[data-testid=tw] [data-view] button')].find((d) => d !== p && !d.hasAttribute('data-selected'))!;
+      expect([step, ...look(p, o)]).toEqual([step, ...want]);
+    }
   });
 
   test('arrows move a day or week, Home/End to the week\'s ends, PageUp/PageDown a month, Shift+PageUp a year, stopping at min and max; moving past the month shows the next one and keeps focus on the day; onMonthChange gets the first of each month shown', async () => {
@@ -364,6 +371,16 @@ describe('Calendar: long jumps and midnight (EM1)', () => {
     await render(<Cal />);
     const rows = [...cal('.srp-calendar__grid tbody').querySelectorAll('tr')].map((r) => r.querySelector('button')!.getBoundingClientRect());
     expect(Math.round(rows[1]!.top - rows[0]!.bottom)).toBe(4);
+  });
+
+  test('a month or year is as tall as a day: the months keep the calendar\'s height with space between them, not with cells stretched to fill it', async () => {
+    await render(<Cal min={undefined} max={undefined} isDateDisabled={undefined} />);
+    const day = Math.round(cal('[data-date="2025-03-10"]').getBoundingClientRect().height);
+    await userEvent.click(cal('.srp-calendar__heading'));
+    const heights = () => [...document.querySelectorAll<HTMLElement>('[data-testid=cal] [data-view] button')].map((p) => Math.round(p.getBoundingClientRect().height));
+    expect(new Set(heights())).toEqual(new Set([day]));
+    await userEvent.click(cal('.srp-calendar__heading'));
+    expect(new Set(heights())).toEqual(new Set([day]));
   });
 
   test('monthYearPicker: Month and Year menus jump 18 months in two picks; the title stays for screen readers; the header fits the grid', async () => {

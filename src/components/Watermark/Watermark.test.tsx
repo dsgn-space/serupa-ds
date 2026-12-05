@@ -63,6 +63,12 @@ describe('Watermark', () => {
     }
   });
 
+  test('the letters are bold and 24px: the mark stays faint (5%, so muted text over it keeps 4.5:1) but heavier strokes show', async () => {
+    await render(<Watermark id="x" text="Confidential"><p>Body text</p></Watermark>);
+    const mark = markOf(el('x'))!;
+    expect([css(mark).fontSize, decodeURIComponent(css(mark).maskImage).includes('font-weight="700"')]).toEqual(['24px', true]);
+  });
+
   test('fullPage covers the window, above the page, and stays put on scroll', async () => {
     await render(<Watermark id="x" text="Shared screen" fullPage><p>Body</p></Watermark>);
     const mark = markOf(el('x'))!;
