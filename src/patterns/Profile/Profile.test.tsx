@@ -116,8 +116,10 @@ describe('Patterns/Profile', () => {
     const screen = await render(<Profile profile={me} onSave={onSave} />);
     const zone = screen.getByRole('combobox', { name: /^Time zone/ });
     await zone.fill('Tokyo');
-    // DIAGNOSTIC (removed before merge): what WebKit shows after fill.
-    for (let i = 0; i < 6; i++) { const inp = zone.element() as HTMLInputElement, os = [...document.querySelectorAll('[role="option"]')]; console.log('DIAG', i, JSON.stringify({ v: inp.value, exp: inp.getAttribute('aria-expanded'), act: document.activeElement === inp, n: os.length, first: os.slice(0, 3).map((o) => o.textContent), zones: typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone').length : -1, tokyo: typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone').filter((z) => /Tokyo/.test(z)) : [], ua: navigator.userAgent })); await new Promise((r) => setTimeout(r, 500)); }
+    // DIAGNOSTIC (removed before merge): the option's markup, and what getByRole sees, in WebKit.
+    await new Promise((r) => setTimeout(r, 1000));
+    console.log('DIAG2', document.querySelector('[role="option"]')?.outerHTML, document.querySelector('[role="listbox"]')?.outerHTML.slice(0, 400));
+    console.log('DIAG3', screen.getByRole('option').all().length, screen.getByRole('option', { name: /Tokyo/ }).all().length, screen.getByRole('listbox').all().length, screen.getByRole('option', { includeHidden: true }).all().length);
     await screen.getByRole('option', { name: /^Tokyo/ }).click();
     await screen.getByRole('button', { name: 'Save profile' }).click();
     await expect.poll(() => onSave.mock.calls.length).toBe(1);
