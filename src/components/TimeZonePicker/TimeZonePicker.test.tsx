@@ -107,7 +107,7 @@ describe('TimeZonePicker', () => {
       for (let n = w.nextNode(); n; n = w.nextNode()) if (n.textContent!.includes('UTC')) return n as Text;
       throw new Error('no offset');
     });
-    const text = words.textContent, u = text.indexOf('U'), last = text.search(/.\u2069?$/);
+    const text = words.textContent, u = text.indexOf('U'), last = text.search(/[^\u202a-\u202e\u2066-\u2069][\u202a-\u202e\u2066-\u2069]*$/);
     const left = (i: number) => { const r = document.createRange(); r.setStart(words, i); r.setEnd(words, i + 1); return r.getBoundingClientRect().left; };
     // "UTC+07:00 · توقيت غرب إندونيسيا": the offset comes first, so in Arabic it starts at the right.
     expect(left(u) > left(last)).toBe(true);
