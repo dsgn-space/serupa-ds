@@ -50,7 +50,8 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 .srp-calendar__heading--static { cursor: default; }
 .srp-calendar__heading:focus { outline: none; }
 .srp-calendar__heading:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--focus-ring)); outline-offset: var(--spacing-0); }
-/* The months or years: three by four, the size of the weekday row and six weeks with their gaps. */
+/* The months or years: three by four, the size of the weekday row and six weeks with their gaps. Each is a day tall,
+   with the rest of the height as space between the rows, not as taller cells. */
 .srp-calendar__periods {
   --srp-cal-periods-w: calc(7 * var(--srp-cal-day));   /* stylelint-disable-line serupa/no-raw-value -- a week's seven days: a count, not a length */
   --srp-cal-periods-h: calc(7 * var(--srp-cal-day) + 5 * var(--srp-cal-row-gap));   /* stylelint-disable-line serupa/no-raw-value -- the weekday row and six weeks, with the five gaps between them: counts */
@@ -60,7 +61,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 }
 .srp-calendar__periods td { padding: var(--spacing-0); }
 .srp-calendar__period {
-  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: var(--sizing-full); height: var(--sizing-full); min-height: var(--srp-cal-day);
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: var(--sizing-full); height: var(--srp-cal-day);
   margin: var(--spacing-0); padding: var(--spacing-0); border: var(--spacing-0); border-radius: var(--calendar-day-radius, var(--radius-control));
   background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: var(--cursor-interactive); touch-action: manipulation;
 }

@@ -373,6 +373,16 @@ describe('Calendar: long jumps and midnight (EM1)', () => {
     expect(Math.round(rows[1]!.top - rows[0]!.bottom)).toBe(4);
   });
 
+  test('a month or year is as tall as a day: the months keep the calendar\'s height with space between them, not with cells stretched to fill it', async () => {
+    await render(<Cal min={undefined} max={undefined} isDateDisabled={undefined} />);
+    const day = Math.round(cal('[data-date="2025-03-10"]').getBoundingClientRect().height);
+    await userEvent.click(cal('.srp-calendar__heading'));
+    const heights = () => [...document.querySelectorAll<HTMLElement>('[data-testid=cal] .srp-calendar__period')].map((p) => Math.round(p.getBoundingClientRect().height));
+    expect(new Set(heights())).toEqual(new Set([day]));
+    await userEvent.click(cal('.srp-calendar__heading'));
+    expect(new Set(heights())).toEqual(new Set([day]));
+  });
+
   test('monthYearPicker: Month and Year menus jump 18 months in two picks; the title stays for screen readers; the header fits the grid', async () => {
     const seen: string[] = [];
     await render(<Calendar data-testid="cal" monthYearPicker defaultMonth={new Date(2026, 9, 1)} locale="en-US" onMonthChange={(m) => seen.push(m.toISOString().slice(0, 7))} />);
