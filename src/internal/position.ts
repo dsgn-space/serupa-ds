@@ -84,7 +84,7 @@ export function placeLayer(layer: HTMLElement, anchor: Element, placement: strin
   // The default anchor (position-anchor): the one a scroll moves the layer with; anchor() of any other is fixed where it was.
   if (page) { layer.style.position = 'absolute'; layer.style.removeProperty('position-anchor'); name = undefined; }
   else { if (page === false) layer.style.removeProperty('position'); if (name) layer.style.setProperty('position-anchor', name); }
-  const sx = page ? window.scrollX : 0, sy = page ? window.scrollY : 0;
+  let sx = page ? window.scrollX : 0, sy = page ? window.scrollY : 0;
   // Against the anchor's centre, not its edges: anchor() reads the box as it's drawn, so a Button's press (a scale about
   // its centre) moved the edges, and with them the layer, while it shrank and grew back. The centre stays put.
   const cx = a.left + a.width / 2, cy = a.top + a.height / 2;
@@ -103,6 +103,12 @@ export function placeLayer(layer: HTMLElement, anchor: Element, placement: strin
       r.x = Math.round(Math.max(L + 8, Math.min(r.x, R - 8 - layer.offsetWidth)));
       at(r.x, r.y);
     }
+  }
+  // In the page, a layer that runs past the window's side (wider than the window) would widen the page, which would
+  // then scroll sideways (WCAG 1.4.10): it stays on the screen instead, as it did before.
+  if (page && (r.x < 0 || r.x + layer.offsetWidth > document.documentElement.clientWidth)) {
+    layer.style.removeProperty('position'); sx = 0; sy = 0;
+    at(r.x, r.y);
   }
   layer.scrollTop = scroll;
   // --srp-layer-origin: the point on the layer's edge facing the anchor, level with the anchor's centre, so a layer that

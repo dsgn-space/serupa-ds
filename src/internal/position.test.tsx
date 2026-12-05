@@ -4,6 +4,7 @@ import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { Button } from '../components/Button/Button';
 import { Menu, MenuItem } from '../components/Menu/Menu';
+import { Popover } from '../components/Popover/Popover';
 import { place, placeLayer } from './position';
 
 // A phone held sideways: 400 × 390. Anchors are DOMRects at the given top and bottom, 100px wide at x 20.
@@ -213,5 +214,15 @@ describe('a layer tracks its anchor in CSS (anchor positioning)', () => {
       if (CSS.supports('top', 'anchor(--a top, 0px)')) expect([before, gap()]).toEqual([[4, 0], [4, 0]]);
       else expect([before, menu.style.top.includes('anchor(')]).toEqual([[4, 0], false]);
     } finally { window.removeEventListener('scroll', stop, true); vi.unstubAllGlobals(); document.documentElement.scrollTop = 0; }
+  });
+
+  test('one wider than the window (a min-width of its own) stays on the screen instead: in the page it made the page scroll sideways (WCAG 1.4.10)', async () => {
+    await page.viewport(320, 600);
+    try {
+      await render(<div style={{ display: 'flex', justifyContent: 'center', paddingTop: 100 }}><Popover title="Share" placement="right-end" defaultOpen style={{ minWidth: 500 }} trigger={<Button>Share</Button>}>Anyone with the link can view it.</Popover></div>);
+      const layer = document.querySelector<HTMLElement>(':popover-open')!;
+      await expect.poll(() => !!layer.style.left).toBe(true);
+      expect([document.documentElement.scrollWidth, getComputedStyle(layer).position]).toEqual([320, 'fixed']);
+    } finally { await page.viewport(400, 390); }
   });
 });
