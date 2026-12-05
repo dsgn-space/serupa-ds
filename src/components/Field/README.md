@@ -61,7 +61,8 @@ Drawn from the `Horizontal` story.
 
 - **Do:** Put format help in the hint, where it stays in view while people type. (`DoHintForFormat`)
 - **Don't:** Put it only in the placeholder: it goes at the first keystroke, and its pale text is hard to read. (`DontPlaceholderFormat`)
-- **Do:** Write an error that says again what the hint asked for ("Enter an email address like name@example.com"), since it takes the hint's place. (`WithError`)
+
+An error takes the hint's place, so write it to say again what the hint asked for ("Enter an email address like name@example.com"), as `WithError` does.
 
 ### Errors from the server
 
