@@ -362,10 +362,10 @@ await inParallel(opened, workers, async (p, w) => {
   await explorer.waitFor({ timeout: 30000 }).catch(() => {});
   await explorer.getByLabel('Brand', { exact: true }).selectOption('blue');
   await explorer.getByLabel('Mode', { exact: true }).selectOption('light-more');
-  await explorer.getByRole('searchbox').fill('bg-track');
+  await explorer.getByRole('searchbox').fill('bg-control-sunken');
   await page.waitForTimeout(300);
-  const track = await explorer.evaluate((e) => [...e.querySelectorAll('tbody tr')].find((r) => r.querySelector('code')?.textContent === '--bg-track')?.querySelector('[data-label] code')?.textContent ?? '');
-  t('the token explorer with more contrast shows a mode-keyed token\'s more-contrast value (--bg-track: zinc-500)', track === 'zinc-500', `--bg-track shows ${track || 'nothing'}`);
+  const track = await explorer.evaluate((e) => [...e.querySelectorAll('tbody tr')].find((r) => r.querySelector('code')?.textContent === '--bg-control-sunken')?.querySelector('[data-label] code')?.textContent ?? '');
+  t('the token explorer with more contrast shows a mode-keyed token\'s more-contrast value (--bg-control-sunken: zinc-500)', track === 'zinc-500', `--bg-control-sunken shows ${track || 'nothing'}`);
   await context.close();
 }
 

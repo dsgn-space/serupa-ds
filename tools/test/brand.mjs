@@ -166,7 +166,7 @@ try {
       <section id="normal" data-mode="dark" data-contrast="normal"></section><section id="plain" data-theme="blue-dark" data-contrast="normal"></section></body></html>`);
     const track = await page.evaluate(() => ['normal', 'plain'].map((id) => {
       const p = document.getElementById(id).appendChild(document.createElement('span'));
-      p.style.color = 'var(--bg-track)'; return getComputedStyle(p).color;
+      p.style.color = 'var(--bg-control-sunken)'; return getComputedStyle(p).color;
     }));
     t('data-contrast="normal" with data-mode keeps normal contrast under the system\'s more contrast', track[0] === track[1], JSON.stringify(track));
     await b.close();
