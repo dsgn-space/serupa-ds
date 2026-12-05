@@ -168,6 +168,8 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     else announce(L.kanbanCancelled(getLabel(item), col.title, at.index + 1, col.items.length));
   };
 
+  // A card moved to another column is a new element there: focus goes back to its handle, and it's kept in view.
+  const [refocus, setRefocus] = React.useState<string | number | null>(null);
   // Keyboard, and a click that didn't drag (a screen reader's virtual click, a tap): pick up, then drop.
   const onClick = (key: string | number) => {
     if (props.disabled) return;
@@ -189,7 +191,7 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     else if (k === on && to.column < columns.length - 1) to = { column: to.column + 1, index: Math.min(to.index, last(to.column + 1)) };
     else if (k === 'Home') to = { ...to, index: 0 };
     else if (k === 'End') to = { ...to, index: last(to.column) };
-    else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(drag, false); return; }
+    else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(drag, false); setRefocus(drag.key); return; }   // back in its first column, it's a new element: focus follows
     else if (k === 'Tab') { finish(drag, false); return; }
     else if (k !== back && k !== on) return;
     e.preventDefault();
@@ -204,8 +206,6 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     const d = current.current;
     if (d && !d.pointer && handles.current.get(d.key) !== document.activeElement) finish(d, false);
   });
-  // A card moved to another column is a new element there: focus goes back to its handle, and it's kept in view.
-  const [refocus, setRefocus] = React.useState<string | number | null>(null);
   // every render: a keyboard move re-renders the cards; nothing is read unless a card is being moved by keyboard.
   useIsoLayoutEffect(() => {
     const key = drag && !drag.pointer ? drag.key : refocus;

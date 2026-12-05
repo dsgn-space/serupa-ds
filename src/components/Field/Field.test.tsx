@@ -460,3 +460,20 @@ describe('Field and the browser\'s own checks', () => {
     expect(document.getElementById('contact-group')?.tagName).toBe('FIELDSET');
   });
 });
+
+test('the browser\'s own message, read again when an error you passed goes: a value fixed meanwhile shows no stale message (hunt 4)', async () => {
+  function Demo({ err }: { err?: string }) {
+    return <SerupaProvider locale="en"><form><Field label="Email" error={err}><Input id="nat" type="email" /></Field><button type="button" id="out">Out</button></form></SerupaProvider>;
+  }
+  const r = await render(<Demo />);
+  const slot = () => document.getElementById(el('nat').getAttribute('aria-describedby')?.split(' ').find((i) => document.getElementById(i)?.textContent) ?? '')?.textContent ?? '';
+  await userEvent.type(el('nat'), 'ani');
+  await userEvent.click(document.getElementById('out')!);
+  await expect.poll(slot).not.toBe('');
+  await r.rerender(<Demo err="That email is taken" />);
+  await expect.poll(slot).toBe('That email is taken');
+  await userEvent.type(el('nat'), '@example.com');
+  await userEvent.click(document.getElementById('out')!);
+  await r.rerender(<Demo />);
+  await expect.poll(() => [el('nat').matches(':user-invalid'), slot(), el('nat').getAttribute('aria-invalid')]).toEqual([false, '', null]);
+});

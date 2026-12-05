@@ -234,6 +234,7 @@ function useNativeError(on: boolean) {
     types.forEach(function (t) { el.addEventListener(t, read); });
     el.addEventListener('invalid', read, true);   // invalid doesn't bubble
     if (form) form.addEventListener('reset', read);
+    read();   // again now: while an error you passed showed, nothing was read, and the value may have been fixed since
     return function () {
       window.clearTimeout(timer);
       types.forEach(function (t) { el.removeEventListener(t, read); });
