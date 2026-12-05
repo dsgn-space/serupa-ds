@@ -235,6 +235,12 @@ describe('Image', () => {
     expect([Math.round(r.top - f.top), Math.round(f.right - r.right)]).toEqual([8, 8]);
   });
 
+  test('the remove button is an outline button: a filled circle with an edge, which reads on any picture, not secondary\'s grey fill', async () => {
+    await render(<Viewer removed={() => {}} />);
+    const rm = frame('view').querySelector<HTMLElement>(REMOVE)!;
+    expect([rm.dataset.variant, parseFloat(css(rm).borderTopWidth) > 0]).toEqual(['outline', true]);
+  });
+
   test('contrast: the fallback icon and the remove button\'s icon keep 3:1 in every theme', async () => {
     await render(<Row><Pic id="broken" src={BROKEN} alt="Team photo" ratio="square" /><Viewer removed={() => {}} /></Row>);
     await expect.poll(() => frame('broken').dataset.state).toBe('error');
