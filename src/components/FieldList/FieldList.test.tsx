@@ -138,7 +138,7 @@ describe('FieldList', () => {
     const said = () => (el('fl').getAttribute('aria-describedby') || '').split(' ').map((id) => document.getElementById(id)?.textContent);
     expect([said(), el('fl').textContent.includes('Mobile first')]).toEqual([['Add a mobile number'], false]);
     await r.rerender(<Phones hint="Mobile first" />);
-    expect([said(), el('fl').querySelector('.srp-field-list__error')]).toEqual([['Mobile first'], null]);
+    expect([said(), el('fl').textContent.includes('Add a mobile number')]).toEqual([['Mobile first'], false]);
   });
 
   test('its legend, hint, limit and errors read 4.5:1 on the surface in every theme', async () => {

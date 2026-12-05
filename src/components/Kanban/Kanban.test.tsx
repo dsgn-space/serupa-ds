@@ -233,7 +233,7 @@ describe('Kanban', () => {
     await userEvent.keyboard(' ');
     const li = handle('Alpha').element().closest('li')!;
     await expect.poll(() => li.dataset.state).toBe('dragging');
-    const body = li.querySelector<HTMLElement>('.srp-kanban__content')!, a = body.getBoundingClientRect(), b = document.querySelectorAll('ul[role=list]')[2]!.getBoundingClientRect();
+    const body = handle('Alpha').element().nextElementSibling as HTMLElement, a = body.getBoundingClientRect(), b = document.querySelectorAll('ul[role=list]')[2]!.getBoundingClientRect();
     body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, pointerId: 8, clientX: a.x + 4, clientY: a.y + 4 }));
     for (let i = 1; i <= 5; i++) window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 8, clientX: a.x + 4 + (b.x + 40 - a.x) * i / 5, clientY: a.y + 4 + (b.y + 10 - a.y) * i / 5 }));
     window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 8, clientX: b.x + 40, clientY: b.y + 10 }));

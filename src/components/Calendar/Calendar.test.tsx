@@ -174,7 +174,7 @@ describe('Calendar', () => {
     for (const step of ['months', 'years']) {
       await userEvent.click(q('[data-testid=tw] .srp-calendar__heading'));
       const p = q('[data-testid=tw] .srp-calendar__period[data-today]');
-      const o = [...document.querySelectorAll<HTMLElement>('[data-testid=tw] .srp-calendar__period')].find((d) => d !== p && !d.hasAttribute('data-selected'))!;
+      const o = [...document.querySelectorAll<HTMLElement>('[data-testid=tw] [data-view] button')].find((d) => d !== p && !d.hasAttribute('data-selected'))!;
       expect([step, ...look(p, o)]).toEqual([step, ...want]);
     }
   });
@@ -377,7 +377,7 @@ describe('Calendar: long jumps and midnight (EM1)', () => {
     await render(<Cal min={undefined} max={undefined} isDateDisabled={undefined} />);
     const day = Math.round(cal('[data-date="2025-03-10"]').getBoundingClientRect().height);
     await userEvent.click(cal('.srp-calendar__heading'));
-    const heights = () => [...document.querySelectorAll<HTMLElement>('[data-testid=cal] .srp-calendar__period')].map((p) => Math.round(p.getBoundingClientRect().height));
+    const heights = () => [...document.querySelectorAll<HTMLElement>('[data-testid=cal] [data-view] button')].map((p) => Math.round(p.getBoundingClientRect().height));
     expect(new Set(heights())).toEqual(new Set([day]));
     await userEvent.click(cal('.srp-calendar__heading'));
     expect(new Set(heights())).toEqual(new Set([day]));

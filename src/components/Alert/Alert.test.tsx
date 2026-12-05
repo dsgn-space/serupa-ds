@@ -149,8 +149,10 @@ describe('the close button\'s balance', () => {
     </div>);
     const got = ['short', 'long'].map((id) => {
       const a = document.getElementById(id)!, b = a.getBoundingClientRect();
-      const icon = a.querySelector('.srp-alert__icon .srp-icon')!.getBoundingClientRect(), x = a.querySelector('.srp-alert__dismiss .srp-icon')!.getBoundingClientRect();
-      const line = a.querySelector('.srp-alert__content')!.getBoundingClientRect().top + parseFloat(css(a).lineHeight) / 2;
+      const icons = [...a.querySelectorAll('[data-icon]')], x = icons.find((i) => i.closest('button'))!.getBoundingClientRect();
+      const icon = icons.find((i) => !i.closest('button'))!.getBoundingClientRect();
+      const text = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, (n) => n.textContent!.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT).nextNode()!.parentElement!;
+      const line = text.getBoundingClientRect().top + parseFloat(css(text).lineHeight) / 2;
       return [Math.round((b.right - x.right) - (icon.left - b.left)), Math.round(x.top + x.height / 2 - line)];
     });
     expect(got).toEqual([[0, 0], [0, 0]]);

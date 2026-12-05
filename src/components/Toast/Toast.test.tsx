@@ -923,10 +923,11 @@ describe('the close button and action\'s balance', () => {
     await expect.poll(() => toasts().length).toBe(3);
     await landed();
     const probe = () => toasts().map((t) => {
-      const b = t.getBoundingClientRect(), x = t.querySelector('.srp-toast__close .srp-icon')!.getBoundingClientRect();
-      const start = (t.querySelector('.srp-toast__icon') ?? t.querySelector('.srp-toast__title'))!.getBoundingClientRect();
-      const title = t.querySelector('.srp-toast__title')!, line = title.getBoundingClientRect().top + parseFloat(css(title).lineHeight) / 2;
-      const act = t.querySelector('.srp-toast__action')?.getBoundingClientRect();
+      const buttons = [...t.querySelectorAll('button')], close = buttons.at(-1)!, title = t.querySelector('p')!;
+      const b = t.getBoundingClientRect(), x = close.querySelector('[data-icon]')!.getBoundingClientRect();
+      const start = ([...t.querySelectorAll('[data-icon]')].find((i) => !i.closest('button')) ?? title).getBoundingClientRect();
+      const line = title.getBoundingClientRect().top + parseFloat(css(title).lineHeight) / 2;
+      const act = buttons.length > 1 ? buttons[0]!.getBoundingClientRect() : undefined;
       const beside = act && act.top < title.getBoundingClientRect().bottom;
       return [Math.round((b.right - x.right) - (start.left - b.left)), Math.round(x.top + x.height / 2 - line), beside ? Math.round(act.top + act.height / 2 - line) : null];
     });
