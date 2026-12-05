@@ -25,7 +25,7 @@ const meta = {
   component: CascadeSelect,
   args: { 'aria-label': 'Wilayah', options: regions, levels, placeholder: 'Pilih wilayah', size: 'md' },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
-  decorators: [(Story) => <div style={{ maxWidth: 360, minHeight: 360 }}><Story /></div>],
+  decorators: [(Story, c) => <div style={{ maxWidth: 360, minHeight: c.args.defaultOpen ? 360 : undefined }}><Story /></div>],   // room for the panel only where it opens by itself: a closed one opens over the page
 } satisfies Meta<typeof CascadeSelect>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -12,7 +12,7 @@ const meta = {
     unit: { control: 'inline-radio', options: ['month', 'quarter', 'year'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
   },
-  decorators: [(Story) => <div style={{ maxWidth: 320, minHeight: 320 }}><Story /></div>],
+  decorators: [(Story, c) => <div style={{ maxWidth: 320, minHeight: c.args.defaultOpen ? 320 : undefined }}><Story /></div>],   // room for the panel only where it opens by itself: a closed one opens over the page
 } satisfies Meta<typeof PeriodPicker>;
 export default meta;
 type Story = StoryObj<typeof meta>;

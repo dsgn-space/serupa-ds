@@ -100,6 +100,9 @@ ol.site-list { list-style: decimal; }
    own wide tables (the contrast matrix, the token explorer): they scroll in their frame, and broken there a pair's name
    stood one letter a line. */
 @media (max-width: 39.99rem) { :is(.site-table:not(.site-table--props), .sb-doc-table) :is(td, th) { overflow-wrap: anywhere; } }
+/* …except the first column, which names the row (a key, a prop, a token): it is as wide as its longest word, so
+   PageDown or Escape stays whole rather than standing two letters a line beside a wide second column. */
+@media (max-width: 39.99rem) { :is(.site-table:not(.site-table--props), .sb-doc-table) :is(td, th):first-child { overflow-wrap: break-word; } }
 /* With room, code in a written table breaks only when one word is wider than its column, so a prop's name in the
    first column (onOpenChange) isn't split to give a long Notes column one more character. */
 @media (min-width: 64rem) { .site-table:not(.site-table--props) .site-code { overflow-wrap: break-word; } }
