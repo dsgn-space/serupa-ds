@@ -100,10 +100,12 @@ function withoutNot(sel: string): string {
 // the forced-colors ones), and any rule that draws in a ring colour, with what they draw with and whether they read
 // the focus-ring tokens or a literal.
 // The style rules a focus ring can come from, read once for every component on the page (read again only when a
-// style sheet is added): each with its selector, :not() taken out, and the srp- classes it names, so a component
+// style sheet is added): each with its selector, :not() taken out, and the srp- classes each of its selectors needs, so a component
 // looks its own up in a set. Read per component, with a pattern built for each class against each rule, the page
 // was part of the 42 s the page took to open in WebKit (16 Nov).
-type FocusRule = { style: CSSStyleDeclaration; sel: string; classes: string[] };
+type FocusRule = { style: CSSStyleDeclaration; sel: string; needs: string[][] };
+// A selector list split at its own commas, not those inside :is(…) or :has(…).
+const splitList = (sel: string) => { const out: string[] = []; let depth = 0, from = 0; for (let i = 0; i < sel.length; i++) { const c = sel[i]; if (c === '(') depth++; else if (c === ')') depth--; else if (c === ',' && depth === 0) { out.push(sel.slice(from, i)); from = i + 1; } } return out.concat(sel.slice(from)); };
 let focusRules: { sheets: number; list: FocusRule[] } | null = null;
 function readFocusRules(): FocusRule[] {
   if (focusRules && focusRules.sheets === document.styleSheets.length) return focusRules.list;
@@ -113,9 +115,10 @@ function readFocusRules(): FocusRule[] {
       if (r instanceof CSSMediaRule && /forced-colors/.test(r.conditionText)) continue;
       if (r instanceof CSSStyleRule) {
         const sel = withoutNot(r.selectorText);
-        // A class, and the block a modifier belongs to (.srp-btn--primary is the button's too).
-        const classes = [...sel.matchAll(/\.(srp-[\w-]+)/g)].flatMap((m) => [m[1]!, m[1]!.split('--')[0]!]);
-        if (classes.length) list.push({ style: r.style, sel, classes });
+        // Each selector of the list with the srp- classes it needs, all of them: a rule for a variant
+        // (.srp-checkbox--card …) is that variant's, not every Checkbox's.
+        const needs = splitList(sel).map((one) => [...one.matchAll(/\.(srp-[\w-]+)/g)].map((m) => m[1]!)).filter((c) => c.length);
+        if (needs.length) list.push({ style: r.style, sel, needs });
       }
       if ('cssRules' in r) walk((r as CSSGroupingRule).cssRules);
     }
@@ -130,7 +133,7 @@ function focusRing(root: Element): string {
   const classes = new Set([root, ...root.querySelectorAll('*')].flatMap((e) => [...e.classList].filter((c) => c.startsWith('srp-'))));
   const found: string[] = [];
   for (const r of readFocusRules()) {
-    if (!r.classes.some((c) => classes.has(c))) continue;
+    if (!r.needs.some((need) => need.every((c) => classes.has(c)))) continue;
     const outline = r.style.getPropertyValue('outline') || r.style.getPropertyValue('outline-width');
     const shadow = r.style.getPropertyValue('box-shadow');
     // A focus rule by its selector, or one a script turns on (PinInput's active box) that draws in a ring colour.

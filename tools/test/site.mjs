@@ -757,10 +757,29 @@ await inParallel(FRAME, workers, async (at, w) => {
 const w = workers[0];
 await w.page.setViewportSize({ width: 320, height: 640 });
 for (const at of FRAME) {
+  w.errors.length = 0;
   const failed = await openUrl(w.page, base + at) || await ready(w.page, pages.some((p) => p.path === at));
   if (failed) { t(`${at} opens at 320px`, false, failed); continue; }
+  // Opened on a phone, the page takes over the server's HTML without a mismatch: a first render that reads the
+  // window's width draws something else than the server did, and React throws the page away and draws it again.
+  await w.page.waitForFunction(() => document.readyState === 'complete', null, { timeout: 30000 }).catch(() => {});
+  await w.page.waitForTimeout(500);
+  t(`${at} hydrates on a 320px phone with no error`, !w.errors.length, w.errors.slice(0, 3).join(' | '));
   const wide = await w.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   t(`${at} doesn't scroll sideways at 320px`, wide <= 0, `the page is ${wide}px wider than the screen: ${wide > 0 ? await w.page.evaluate(STICKS_OUT) : ''}`);
+}
+
+// The measured focus rings name a component's own rules: a plain Checkbox's row doesn't take the card variant's
+// (.srp-checkbox--card … { outline: none }) as its own.
+{
+  const at = '/foundations/measured';
+  const failed = await openUrl(w.page, base + at) || await ready(w.page, true);
+  const ring = failed ? '' : await w.page.waitForFunction(() => {
+    const row = [...document.querySelectorAll('tr')].find((r) => r.cells[0]?.textContent === 'Checkbox');
+    const text = row?.cells[6]?.textContent ?? '…';
+    return text !== '…' && text;
+  }, null, { timeout: 30000 }).then((h) => h.jsonValue(), (e) => String(e.message).split('\n')[0]);
+  t(`${at}: a Checkbox's focus ring is its own, not its card variant's`, !failed && /ring tokens/.test(ring) && !/none/.test(ring), failed || ring);
 }
 
 for (const x of workers) await x.context.close();
