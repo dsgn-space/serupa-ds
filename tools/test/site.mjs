@@ -568,6 +568,14 @@ if ((held || !only) && t('some page has a story that waits behind its button', !
   }
 }
 
+// A Do and its Don't show a component that fills its width (an Accordion) as wide as each other, not each as wide as its words.
+if (!only || only.has('Accordion')) {
+  const w = workers[0];
+  await openUrl(w.page, base + '/components/accordion'); await ready(w.page, true);
+  const widths = await w.page.evaluate(() => [...(document.querySelector('.sb-dodont__pair')?.querySelectorAll('.srp-accordion') ?? [])].map((a) => Math.round(a.getBoundingClientRect().width)));
+  t('/components/accordion: the Do and the Don\'t are as wide as each other', widths.length === 2 && widths[0] === widths[1] && widths[0] >= 280, `widths ${widths.join(', ')}`);
+}
+
 // The front page and the site's own pages: each draws, has one title, and links only to pages the site has.
 {
   const w = workers[0];
