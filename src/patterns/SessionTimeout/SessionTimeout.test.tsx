@@ -297,4 +297,16 @@ describe('Patterns/Session time-out: onExtend that is slow, throws or fails (bug
     await vi.waitFor(() => expect(latin(active().textContent)).toBe('Stay signed in'), WAIT);
     expect(failed()).toBe(false);
   });
+
+  test('a "Stay signed in" that fails only after the session ran out and the person signed in again doesn\'t say it failed in the new session', async () => {
+    let fail: () => void = () => {};
+    const screen = await render(<SessionTimeout duration={3} warnBefore={2} onExtend={() => new Promise<void>((_, no) => { fail = () => no(new Error('offline')); })} />);
+    await vi.waitFor(() => expect(latin(active().textContent)).toBe('Stay signed in'), WAIT);
+    await userEvent.keyboard('{Enter}');
+    await screen.getByRole('button', { name: 'Sign in again' }).click();
+    await vi.waitFor(() => expect(latin(active().textContent)).toBe('Stay signed in'), WAIT);
+    fail();
+    await wait(100);
+    expect(failed()).toBe(false);
+  });
 });
