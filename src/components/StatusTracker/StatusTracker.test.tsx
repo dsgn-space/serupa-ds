@@ -157,6 +157,7 @@ describe('StatusTracker', () => {
     expect(document.activeElement).toBe(bar(89));
     expect(ringCut(bar(89))).toBe(0);
     await userEvent.keyboard('{Home}');
-    expect(ringCut(bar(0))).toBe(0);
+    // Once the strip has scrolled to its start, which can come a frame after focus moves (Chrome 129 read a 1px cut).
+    await expect.poll(() => ringCut(bar(0))).toBe(0);
   });
 });

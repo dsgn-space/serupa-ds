@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { color, css, forcedColors, lowContrast, settled, withMotion } from '../../../tools/test/vitest/helpers';
+import { color, css, forcedColors, lowContrast, settled, withMotion, tabTo } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { TableOfContents } from './TableOfContents';
@@ -394,8 +394,8 @@ describe('TableOfContents rail', () => {
       const el = document.querySelector<HTMLElement>('#toc a[aria-current="location"]')!;
       const ring = () => { const s = getComputedStyle(el); return [s.outlineStyle, s.outlineColor, s.outlineWidth, s.outlineOffset].join(' '); };
       const idle = ring();
-      await userEvent.keyboard('{Shift}');
-      el.focus();
+      // Tab to it: Firefox doesn't count el.focus() as keyboard focus, even after a key.
+      await tabTo(el);
       expect(el.matches(':focus-visible')).toBe(true);
       expect(ring()).not.toBe(idle);
     });
