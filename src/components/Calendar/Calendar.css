@@ -19,7 +19,7 @@
 /* Touch (EQ1): at least 44px days, as Apple and Material ask, still shrinking to a seventh of a narrow screen. */
 @media (pointer: coarse) { .srp-calendar { --srp-cal-day: min(max(var(--calendar-day-size, var(--control-height-md)), var(--spacing-11)), round(down, calc((100vw - var(--spacing-12) - var(--srp-cal-weeks, var(--spacing-0))) / 7), var(--border-width-1))); } }   /* stylelint-disable-line serupa/no-raw-value -- as above */
 .srp-calendar__header { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); }
-.srp-calendar__title { flex: auto; margin: var(--spacing-0); text-align: center; color: var(--calendar-title-color, var(--fg)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--calendar-title-weight, var(--font-semibold)); }
+.srp-calendar__title { flex: auto; margin: var(--spacing-0); text-align: center; color: var(--calendar-title-color, var(--fg)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--calendar-title-weight, var(--font-semibold)); font-variant-numeric: tabular-nums; }
 /* monthYearPicker: the month and year menus where the title was, native selects with the field's look. */
 /* In a box narrower than the menus' natural width (Safari draws native selects wider) the calendar stops at the box's
    edge and the menus shrink, rather than pushing it out. */
@@ -41,7 +41,7 @@
 .srp-calendar__heading {
   display: inline-flex; flex: auto; align-items: center; justify-content: center; gap: var(--spacing-1); height: var(--control-height-sm);
   margin: var(--spacing-0); padding-block: var(--spacing-0); padding-inline: var(--spacing-2); border: var(--spacing-0); border-radius: var(--radius-control);
-  background: transparent; color: var(--calendar-title-color, var(--fg)); font: inherit; font-weight: var(--calendar-title-weight, var(--font-semibold));
+  background: transparent; color: var(--calendar-title-color, var(--fg)); font: inherit; font-weight: var(--calendar-title-weight, var(--font-semibold)); font-variant-numeric: tabular-nums;
   white-space: nowrap; cursor: var(--cursor-interactive); touch-action: manipulation; transition: background-color var(--motion-hover) var(--ease-move);
 }
 .srp-calendar__heading-icon { color: var(--calendar-weekday-color, var(--fg-muted)); font-size: var(--spacing-4); }

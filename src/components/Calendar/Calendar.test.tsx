@@ -88,6 +88,15 @@ describe('Calendar', () => {
     expect(picks).toEqual(['0:16 2026-10-16']);
   });
 
+  // The title and the heading button show a year that changes as you page, in the same figures as the days and
+  // periods under them, so the heading keeps its width from 2019 to 2020 (they were proportional).
+  test('the title and the heading button show their years in tabular figures, as the days do', async () => {
+    await render(<Cal />);
+    const el = q('[data-testid=cal]');
+    const title = el.querySelector('[aria-live]')!, heading = el.querySelector('button[aria-describedby]')!;
+    expect([title, heading].map((x) => getComputedStyle(x).fontVariantNumeric)).toEqual(['tabular-nums', 'tabular-nums']);
+  });
+
   test('a grid named by the "March 2025" title (aria-live), six weeks of 7 days from Sun Feb 23, weekday headers with full names, one Tab stop on the selected day; ref and className', async () => {
     const ref = React.createRef<HTMLDivElement>();
     await render(<Cal cref={ref} />);

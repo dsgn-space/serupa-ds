@@ -94,10 +94,10 @@
 .srp-tabs--lg .srp-tabs__icon .srp-icon { font-size: var(--spacing-5); }
 .srp-tabs__icon { display: inline-flex; }
 /* A closable tab's ×: a 24px target at the tab's end (pulled into its padding), with a fill on hover. */
-.srp-tabs__close { display: inline-flex; flex: none; align-items: center; justify-content: center; inline-size: var(--spacing-6); block-size: var(--spacing-6); margin-inline-end: calc(var(--spacing-0) - var(--spacing-1\.5)); border-radius: var(--tabs-close-radius, var(--radius-inner)); color: inherit; cursor: var(--cursor-interactive); }
+.srp-tabs__close { display: inline-flex; flex: none; align-items: center; justify-content: center; inline-size: var(--spacing-6); block-size: var(--spacing-6); margin-inline-end: calc(var(--spacing-0) - var(--spacing-1\.5)); border-radius: var(--tabs-close-radius, var(--radius-inner)); color: inherit; cursor: var(--cursor-interactive); transition: color var(--motion-hover) var(--ease-move), background-color var(--motion-hover) var(--ease-move); }
 .srp-tabs__close .srp-icon { font-size: var(--spacing-4); }
 @media (hover: hover) { .srp-tabs__close:hover { background: var(--tabs-close-bg-hover, var(--bg-neutral)); color: var(--tabs-text-hover, var(--fg)); } }
-.srp-tabs__tab:not(:disabled) .srp-tabs__close:active { background: var(--tabs-close-bg-pressed, var(--bg-neutral-hover)); color: var(--tabs-text-hover, var(--fg)); }
+.srp-tabs__tab:not(:disabled) .srp-tabs__close:active { background: var(--tabs-close-bg-pressed, var(--bg-neutral-hover)); color: var(--tabs-text-hover, var(--fg)); transition-duration: var(--duration-0); }
 .srp-tabs__tab:disabled .srp-tabs__close { cursor: var(--cursor-disabled); }
 /* The tab list and its + side by side: the list scrolls, the + stays. */
 .srp-tabs__bar { display: flex; align-items: center; gap: var(--tabs-gap, var(--spacing-1)); min-inline-size: var(--spacing-0); }
@@ -165,7 +165,7 @@
 /* A kept panel of another tab is hidden="until-found": hidden, but find-in-page still searches it (Tabs.tsx). Its
    box stays in the page with no height, so it keeps no padding either. */
 .srp-tabs__panel[hidden="until-found"] { padding: var(--spacing-0); }
-@media (prefers-reduced-motion: reduce) { .srp-tabs__tab { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .srp-tabs__tab, .srp-tabs__close { transition: none; } }
 @media (forced-colors: active) {
   .srp-tabs--line .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"])::after { background: Highlight; }
   .srp-tabs--pill .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"]) { outline: var(--outline-width-2) solid Highlight; }

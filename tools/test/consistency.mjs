@@ -19,7 +19,7 @@ import { pathToFileURL } from 'node:url';
 
 // Rows, options and cells: hover changes at once. A class counts with its modifiers (srp-calendar__day--today).
 const ROWS = [
-  'srp-calendar__day', 'srp-period-picker__period', 'srp-cascade-select__option', 'srp-combobox__option', 'srp-command-palette__option',
+  'srp-calendar__day', 'srp-calendar__period', 'srp-period-picker__period', 'srp-cascade-select__option', 'srp-combobox__option', 'srp-command-palette__option',
   'srp-mention-input__option', 'srp-time-picker__option', 'srp-menu__item', 'srp-list__item', 'srp-tree-view__row', 'srp-table__row',
   'srp-data-grid__row', 'srp-data-grid__cell', 'srp-event-calendar__event', 'srp-event-calendar__more', 'srp-event-calendar__day',
   'srp-kanban__card', 'srp-notification-center__item', 'srp-sidebar__item', 'srp-sidebar__menu-item', 'srp-navbar__menu-link', 'srp-toc__link',
@@ -30,6 +30,12 @@ const EXEMPT = {
   'srp-table__resize': 'the resize line shows at once, so it is under the pointer the moment a drag can start',
   'srp-splitter__handle': 'as Table\'s resize line',
   'srp-toggle-button': 'the pressed fill is a state, set at once; Button\'s own transition covers hover',
+};
+// Numbers left in proportional figures on purpose, with why.
+/** @type {Record<string, string>} */
+const PROPORTIONAL = {
+  'srp-table__cell': 'only an end cell (numbers) is tabular: in a start cell Inter\'s tabular hyphen spreads words like "hotel-invoice.pdf" (Table.css)',
+  'srp-formatted-date': 'a date in running text, which tabular figures space out; a column of them is an end cell or a DataGrid cell, which are tabular',
 };
 // The end of a field: the element measured, and the field it sits in.
 const FIELD = '.srp-input, .srp-select, .srp-cascade-select__button, .srp-period-picker__button';
@@ -187,7 +193,7 @@ export function judge(rows) {
   }
   const seen = (rule) => [...new Map(rows.filter((r) => r.rule === rule).map((r) => [JSON.stringify(r), r])).values()];
   for (const r of seen('concentric')) out.push(`.${r.cls} in .${r.parent} (${r.corner}, ${r.gap}px in): its corner is ${r.have}px, concentric is ${r.want}px (the parent's inner radius less the gap)`);
-  for (const cls of new Set(seen('tabular').map((r) => r.cls))) out.push(`.${cls || '(no srp- class)'} shows a number in proportional figures: add font-variant-numeric: tabular-nums so it keeps its width as it changes`);
+  for (const cls of new Set(seen('tabular').map((r) => r.cls).filter((c) => !PROPORTIONAL[c]))) out.push(`.${cls || '(no srp- class)'} shows a number in proportional figures: add font-variant-numeric: tabular-nums so it keeps its width as it changes`);
   for (const r of seen('motion')) out.push(`.${r.cls} animates ${r.prop}${r.anim ? ` (${r.anim})` : ''}, which lays the page out again on every frame: move it with transform, scale or clip-path instead`);
   for (const r of seen('icon')) out.push(`.${r.cls}: its icon's middle is ${r.off}px ${r.off > 0 ? 'below' : 'above'} its text's middle`);
   for (const k of Object.keys(EXEMPT)) if (isRow(k)) out.push(`.${k} is in both ROWS and EXEMPT: keep one`);
