@@ -618,8 +618,8 @@ describe('Sidebar group whose onClick prevents the default (Audit 5)', () => {
       const el = document.querySelector<HTMLElement>('#fc-home')!;
       const ring = () => getComputedStyle(el).outlineColor;
       const idle = ring();
-      await userEvent.keyboard('{Shift}');
-      el.focus();
+      // Tab to it: Firefox doesn't count el.focus() as keyboard focus, even after a key.
+      await tabTo(el);
       expect(el.matches(':focus-visible')).toBe(true);
       // Not only moved: drawn in another color, so focus on it can be told from the item's own outline.
       expect(ring()).not.toBe(idle);

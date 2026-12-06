@@ -143,7 +143,8 @@ export function ringCut(el: Element): number {
     const o = getComputedStyle(a);
     if (o.overflowX === 'visible' && o.overflowY === 'visible') continue;
     const b = a.getBoundingClientRect();
-    return Math.max(0, b.left - (r.left - reach), b.top - (r.top - reach), r.right + reach - b.right, r.bottom + reach - b.bottom);
+    // To a hundredth of a px: Firefox can leave a scroll 0.0000153px short of its end, which cuts nothing you can see.
+    return Math.round(Math.max(0, b.left - (r.left - reach), b.top - (r.top - reach), r.right + reach - b.right, r.bottom + reach - b.bottom) * 100) / 100;
   }
   return 0;
 }
