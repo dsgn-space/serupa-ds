@@ -780,6 +780,9 @@ describe('Tabs: tabs people open and close', () => {
     // The × is at least 24px square (WCAG 2.5.8).
     const r = doc.querySelector('[data-closes]')!.getBoundingClientRect();
     expect([r.width >= 24, r.height >= 24]).toEqual([true, true]);
+    // Its fill fades in on hover at motion-hover, as the tab's own and IconButton's do (it changed at once).
+    const close = getComputedStyle(doc.querySelector('[data-closes]')!);
+    expect(withMotion(() => close.transitionProperty.split(', '))).toContain('background-color');
   });
 
   test('Delete on the selected tab closes it; the next tab is selected and takes focus', async () => {

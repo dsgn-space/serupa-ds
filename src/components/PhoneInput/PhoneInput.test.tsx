@@ -38,6 +38,14 @@ afterEach(() => { expect(errors).not.toHaveBeenCalled(); errors.mockRestore(); }
 const Wrap = ({ children }: { children: React.ReactNode }) => <SerupaProvider locale="en-US"><div style={{ width: '320px', display: 'flex', flexDirection: 'column', gap: '12px' }}>{children}</div></SerupaProvider>;
 
 describe('PhoneInput', () => {
+  // The dialling code in the country button is in tabular figures, as the code beside it and the button are (+62 and
+  // +44 take the same room).
+  test('the dialling code shows in tabular figures, as the rest of the country button does', async () => {
+    await render(<PhoneInput id="p" aria-label="Phone" defaultCountry="ID" />);
+    const button = box('p').firstElementChild!;
+    expect([...button.children].map((x) => x.textContent && /\d/.test(x.textContent) ? getComputedStyle(x).fontVariantNumeric : 'tabular-nums')).toEqual([...button.children].map(() => 'tabular-nums'));
+  });
+
   test('countries without the locale\'s country or the US: the first of them is picked, not a US the menu doesn\'t offer', async () => {
     await render(<SerupaProvider locale="en-US"><form><PhoneInput id="cl" aria-label="Phone" countries={['ID', 'SG']} name="phone" /></form></SerupaProvider>);
     expect(code('cl')).toBe('ID');

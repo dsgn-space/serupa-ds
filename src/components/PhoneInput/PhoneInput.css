@@ -17,7 +17,7 @@
   transition: background-color var(--motion-hover) var(--ease-move);
 }
 /* The calling code reads left to right in any page: "+62", not "62+" in a right-to-left one (GR49). */
-.srp-phone-input__dial { direction: ltr; unicode-bidi: isolate; }
+.srp-phone-input__dial { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 .srp-phone-input__chevron { font-size: var(--srp-input-icon); color: var(--phone-input-chevron, var(--fg-muted)); }
 .srp-phone-input__country {
   margin: var(--spacing-0); border-block: 0; border-inline-start: 0; background: transparent; font: inherit; line-height: inherit;
