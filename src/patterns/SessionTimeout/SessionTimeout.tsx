@@ -124,7 +124,17 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
   const [extendFailed, setExtendFailed] = React.useState(false);
   // Counts sign-outs: an onExtend that answers after the person signed out doesn't sign them back in.
   const session = React.useRef(0);
-  const restart = React.useCallback(() => { setDeadline(Date.now() + duration * 1000); setLeft(duration); setByChoice(false); setExtendFailed(false); }, [duration]);
+  // "Stay signed in" shows it's working while onExtend runs, and takes no second press.
+  const [extending, setExtending] = React.useState(false);
+  const extendingNow = React.useRef(false);
+  // Counts sessions: an onExtend still waiting when the person signs in again belongs to the old one, so its answer
+  // neither says it failed in the new one nor leaves the new warning's button busy.
+  const run = React.useRef(0);
+  const restart = React.useCallback(() => {
+    run.current++;
+    extendingNow.current = false;
+    setDeadline(Date.now() + duration * 1000); setLeft(duration); setByChoice(false); setExtendFailed(false); setExtending(false);
+  }, [duration]);
 
   // Typing or clicking is activity: it refreshes the session, at most once every activityEvery seconds. Not while
   // the warning is open, where staying takes the warning's own answer.
@@ -154,21 +164,21 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
     setLeft(0);
     onExpire?.();
   };
-  // "Stay signed in" shows it's working while onExtend runs, and takes no second press. When it fails, the warning stays
-  // open and says so, with the time still counting, so the person can try again or save their work.
-  const [extending, setExtending] = React.useState(false);
-  const extendingNow = React.useRef(false);
+  // When "Stay signed in" fails, the warning stays open and says so, with the time still counting, so the person can
+  // try again or save their work.
   const extend = async () => {
     if (extendingNow.current) return;
     extendingNow.current = true;
     setExtending(true);
     setExtendFailed(false);
     // An answer that comes after the session ran out is too late: onExpire was called, and it stays signed out.
-    const asked = deadline, now = session.current;
+    const asked = deadline, now = session.current, mine = run.current;
     try { await onExtend?.(); if (Date.now() < asked && now === session.current) { restart(); announce('You’re still signed in.'); } } catch {
-      setExtendFailed(true);
-      announce('Couldn’t keep you signed in. Check your connection and try again.');
-    } finally { extendingNow.current = false; setExtending(false); }
+      if (mine === run.current) {
+        setExtendFailed(true);
+        announce('Couldn’t keep you signed in. Check your connection and try again.');
+      }
+    } finally { if (mine === run.current) { extendingNow.current = false; setExtending(false); } }
   };
   // While a send is under way the button shows it and takes no more presses, so a second click doesn't send the
   // message twice (the ref covers a second press before the re-render). An empty Subject or Message isn't sent: each
