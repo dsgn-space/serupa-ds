@@ -157,7 +157,7 @@
     "@changesets/cli": "3.1.0",
     "@eslint/js": "10.0.1",
     "@guidepup/guidepup": "0.40.0",
-    "@joshwooding/vite-plugin-react-docgen-typescript": "0.9.1",
+    "@joshwooding/vite-plugin-react-docgen-typescript": "0.7.0",
     "@mdn/browser-compat-data": "8.1.11",
     "@mdx-js/rollup": "3.1.1",
     "@storybook/addon-a11y": "11.0.2",
