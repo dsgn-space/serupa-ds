@@ -24,7 +24,7 @@
       },
       "bg-checked": {
         "$type": "color",
-        "$value": "{color.bg-brand}",
+        "$value": "{color.accent}",
         "$description": "Fill and border when checked",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "dot-color": {
         "$type": "color",
-        "$value": "{color.fg-on-brand}",
+        "$value": "{color.fg-on-accent}",
         "$description": "The dot",
         "$extensions": {
           "com.serupa": {

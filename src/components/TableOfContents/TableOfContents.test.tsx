@@ -144,7 +144,7 @@ describe('TableOfContents', () => {
     expect(lowContrast([
       ['link', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
       ['current', 'var(--fg)', 'var(--bg-raised)', 4.5],
-      ['current line', 'var(--fg-brand)', 'var(--bg-raised)', 3],
+      ['current line', 'var(--fg-accent)', 'var(--bg-raised)', 3],
       ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
@@ -292,7 +292,7 @@ describe('TableOfContents rail', () => {
     await expect.poll(() => dashes().map((d) => 'current' in d.dataset)).toEqual([true, false, false]);
     const w = dashes().map((d) => d.getBoundingClientRect().width);
     expect([nav().dataset.variant, rail().getAttribute('aria-hidden'), w[0], w[1]! < w[0]!, w[2]]).toEqual(['rail', 'true', 12, true, 12]);
-    expect([css(dashes()[0]!).backgroundColor, css(dashes()[1]!).backgroundColor, nav().getBoundingClientRect().width]).toEqual([color('var(--fg-brand)'), color('var(--border-strong)'), 24]);
+    expect([css(dashes()[0]!).backgroundColor, css(dashes()[1]!).backgroundColor, nav().getBoundingClientRect().width]).toEqual([color('var(--fg-accent)'), color('var(--border-strong)'), 24]);
     expect(shown()).toBe(false);
   });
 
@@ -382,7 +382,7 @@ describe('TableOfContents rail', () => {
     expect(lowContrast([
       ['panel link', 'var(--fg-muted)', 'var(--bg-overlay)', 4.5],
       ['panel current', 'var(--fg)', 'var(--bg-overlay)', 4.5],
-      ['current dash', 'var(--fg-brand)', 'var(--bg-raised)', 3],
+      ['current dash', 'var(--fg-accent)', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
 

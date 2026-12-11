@@ -98,7 +98,7 @@ Each is an optional override: set it on the page, a container or one meter. The 
 | --- | --- | --- |
 | `--meter-track` | `bg-control-sunken` | The empty part of the bar: the shared `track` gray, Apple's level (zinc-200 in light, zinc-700 in dark), with no edge. |
 | `--meter-track-border` | `bg-control-sunken` | The bar's 1px edge: the track's own color by default, so no edge shows; set it to outline the bar. |
-| `--meter-fill` | `bg-brand` | The filled part, without low and high zones (3:1 on the track and the surface). |
+| `--meter-fill` | `accent` | The filled part, without low and high zones (3:1 on the track and the surface). |
 | `--meter-fill-optimum` | `bg-success` | The filled part in the best zone. |
 | `--meter-fill-suboptimal` | `bg-warning` | The filled part in the next zone. |
 | `--meter-fill-poor` | `bg-danger` | The filled part in the worst zone. |

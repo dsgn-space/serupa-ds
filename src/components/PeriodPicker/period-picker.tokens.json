@@ -144,7 +144,7 @@
       },
       "current": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "This month, quarter or year (4.5:1 on panel-bg).",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "bg-selected": {
         "$type": "color",
-        "$value": "{color.bg-brand}",
+        "$value": "{color.accent}",
         "$description": "The chosen period's fill.",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "text-selected": {
         "$type": "color",
-        "$value": "{color.fg-on-brand}",
+        "$value": "{color.fg-on-accent}",
         "$description": "The chosen period's text (4.5:1 on selected-bg).",
         "$extensions": {
           "com.serupa": {

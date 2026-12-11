@@ -40,7 +40,7 @@ describe('ToggleButton', () => {
     await userEvent.click(el('tbold'));
     const s = getComputedStyle(el('tbold')), on = [s.backgroundColor, s.color, s.borderTopColor];
     expect(pressed('tbold')).toBe('true');
-    expect(on).toEqual([color('var(--bg-brand-subtle)'), color('var(--fg-brand)'), color('var(--fg-brand)')]);
+    expect(on).toEqual([color('var(--bg-brand-subtle)'), color('var(--fg-accent)'), color('var(--fg-accent)')]);
     await userEvent.hover(el('tbold'));
     expect(getComputedStyle(el('tbold')).backgroundColor).toBe(on[0]);
     el('tbold').focus();

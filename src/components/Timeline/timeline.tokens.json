@@ -74,7 +74,7 @@
       },
       "dot-primary": {
         "$type": "color",
-        "$value": "{color.bg-brand}",
+        "$value": "{color.accent}",
         "$description": "The dot of a primary event.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "icon-primary": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "The icon of a primary event (3:1 on its circle).",
         "$extensions": {
           "com.serupa": {
@@ -194,7 +194,7 @@
       },
       "dot-info": {
         "$type": "color",
-        "$value": "{color.bg-info}",
+        "$value": "{color.info}",
         "$description": "The dot of a info event.",
         "$extensions": {
           "com.serupa": {

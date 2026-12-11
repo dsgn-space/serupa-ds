@@ -4,7 +4,7 @@
     "color": {
       "unread": {
         "$type": "color",
-        "$value": "{color.bg-brand}",
+        "$value": "{color.accent}",
         "$description": "The unread dot (3:1 on the drawer).",
         "$extensions": {
           "com.serupa": {

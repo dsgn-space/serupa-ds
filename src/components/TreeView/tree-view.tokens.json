@@ -114,7 +114,7 @@
       },
       "check-bg-checked": {
         "$type": "color",
-        "$value": "{color.bg-brand}",
+        "$value": "{color.accent}",
         "$description": "With cascade: a checked or mixed box's fill and border (3:1 on the row).",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "check-mark": {
         "$type": "color",
-        "$value": "{color.fg-on-brand}",
+        "$value": "{color.fg-on-accent}",
         "$description": "With cascade: the check or dash on a filled box.",
         "$extensions": {
           "com.serupa": {

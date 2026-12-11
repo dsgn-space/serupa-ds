@@ -30,7 +30,7 @@ describe('tokenValue', () => {
     expect(v).not.toBe('');
     expect(v).toBe(resolved(html, 'bg-brand'));
     expect(tokenValue('spacing-4')).toMatch(/^\d/);
-    expect(tokenValue('--bg-brand')).toBe(v);
+    expect(tokenValue('--accent')).toBe(v);
     expect(tokenValue('space-not-a-token')).toBe('');
   });
 

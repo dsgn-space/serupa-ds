@@ -34,7 +34,7 @@
       },
       "bg-current": {
         "$type": "color",
-        "$value": "{color.bg-brand}",
+        "$value": "{color.accent}",
         "$description": "The current page's background.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "text-current": {
         "$type": "color",
-        "$value": "{color.fg-on-brand}",
+        "$value": "{color.fg-on-accent}",
         "$description": "The current page's number (4.5:1 on current-bg).",
         "$extensions": {
           "com.serupa": {

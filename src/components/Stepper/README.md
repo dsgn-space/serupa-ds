@@ -146,8 +146,8 @@ Each is an optional override: set it on the page, a container or one stepper. Th
 | `--stepper-indicator-text` | `fg-muted` | An upcoming step's number. |
 | `--stepper-indicator-text-shaded` | `fg-secondary` | An upcoming step's number while its head is held down (4.5:1 on the washed fill). |
 | `--stepper-wash-pressed` | `fg` | The color washed over a step's indicator while its head is held down, at layer-pressed strength. |
-| `--stepper-bg-active` | `bg-brand` | The current and completed steps' circle. |
-| `--stepper-text-active` | `fg-on-brand` | The number or check on them. |
+| `--stepper-bg-active` | `accent` | The current and completed steps' circle. |
+| `--stepper-text-active` | `fg-on-accent` | The number or check on them. |
 | `--stepper-bg-error` | `bg-danger` | A step with an error. |
 | `--stepper-text-error` | `fg-on-status` | The mark on it. |
 | `--stepper-warning-bg` | `bg-warning-subtle` | A step with a warning. |
@@ -156,7 +156,7 @@ Each is an optional override: set it on the page, a container or one stepper. Th
 | `--stepper-title-color` | `fg` | Step titles. |
 | `--stepper-description-color` | `fg-muted` | The line under a title, and "Optional". |
 | `--stepper-connector` | `border-strong` | The line to an upcoming step. |
-| `--stepper-connector-complete` | `bg-brand` | The line after a completed step. |
+| `--stepper-connector-complete` | `accent` | The line after a completed step. |
 | `--stepper-focus-ring` | `focus-ring` | A clickable step's keyboard focus ring. |
 | `--stepper-edge-active` | `border-brand` | The current and complete steps' edge and the complete connector's, inside their fill (Yellow Light; transparent where the fill is 3:1 on the page) |
 

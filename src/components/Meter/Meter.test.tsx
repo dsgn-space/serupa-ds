@@ -44,7 +44,7 @@ describe('Meter', () => {
     await render(<Wrap><Meter id="m1" value={72} label="Storage" showValue /><Meter id="m2" value={30} aria-label="Seats" /></Wrap>);
     await expect.poll(() => share('m1')).toBe(72);
     expect([value('m1'), thick('m1'), fill('m1'), mt('m2').getAttribute('aria-label'), mt('m2').hasAttribute('aria-labelledby'), el('m2').hasAttribute('aria-label'), value('m2')])
-      .toEqual(['72%', 8, color('var(--bg-brand)'), 'Seats', false, false, null]);
+      .toEqual(['72%', 8, color('var(--accent)'), 'Seats', false, false, null]);
   });
 
   test('min, max and clamping: 7.2 of 10 is 72%; values outside are clamped; formatValue gets (value, min, max) and is shown and read out', async () => {

@@ -17,7 +17,7 @@
 .srp-text--xl { font-size: var(--text-xl); line-height: var(--text-xl--line-height); }
 .srp-text--neutral { color: var(--text-color, var(--fg)); }
 .srp-text--muted { color: var(--text-color-muted, var(--fg-muted)); }
-.srp-text--primary { color: var(--text-color-primary, var(--fg-brand)); }
+.srp-text--primary { color: var(--text-color-primary, var(--fg-accent)); }
 .srp-text--danger { color: var(--text-color-danger, var(--fg-danger)); }
 .srp-text--normal { font-weight: var(--font-normal); }
 .srp-text--medium { font-weight: var(--font-medium); }

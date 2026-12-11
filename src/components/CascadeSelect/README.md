@@ -133,7 +133,7 @@ Each is an optional override: set it on the page, a container or one CascadeSele
 | `--cascade-select-bg-disabled` | `bg-control-disabled` | The button's background when read-only or disabled. |
 | `--cascade-select-icon` | `fg-muted` | The chevron (3:1). |
 | `--cascade-select-muted` | `fg-muted` | Level names, notes and the children chevrons (4.5:1 on the panel). |
-| `--cascade-select-check` | `fg-brand` | The chosen last step's check (3:1). |
+| `--cascade-select-check` | `fg-accent` | The chosen last step's check (3:1). |
 | `--cascade-select-focus-ring` | `focus-ring` | The ring around the focused button, column or option. |
 | `--cascade-select-panel-bg` | `bg-overlay` | The panel's background. |
 | `--cascade-select-panel-border` | `border-raised` | The panel's outline. |

@@ -86,11 +86,11 @@ describe('Radio', () => {
 
   test('controlled: the group\'s value checks its radio (a radio\'s defaultChecked is ignored); checked: a primary fill with a centered 6px dot in on-primary', async () => {
     await render(<Grid><Letters changes={[]} /></Grid>);
-    const prim = color('var(--bg-brand)');
+    const prim = color('var(--accent)');
     expect([input('a').checked, input('b').checked]).toEqual([false, true]);
     // The fill eases in over 100ms (motion-press).
     await expect.poll(() => [css(input('b')).backgroundColor, css(input('b')).borderTopColor]).toEqual([prim, color('var(--border-brand)')]);   // the border is the fill's edge: transparent over it, but in Yellow Light
-    expect([css(dot('b')).visibility, css(dot('a')).visibility, dot('b').getBoundingClientRect().width, css(dot('b')).backgroundColor]).toEqual(['visible', 'hidden', 6, color('var(--fg-on-brand)')]);
+    expect([css(dot('b')).visibility, css(dot('a')).visibility, dot('b').getBoundingClientRect().width, css(dot('b')).backgroundColor]).toEqual(['visible', 'hidden', 6, color('var(--fg-on-accent)')]);
     const dr = dot('b').getBoundingClientRect(), ir = input('b').getBoundingClientRect();
     expect(Math.abs(dr.left + dr.width / 2 - (ir.left + ir.width / 2)) + Math.abs(dr.top + dr.height / 2 - (ir.top + ir.height / 2))).toBeLessThan(0.5);
   });
@@ -267,9 +267,9 @@ describe('Radio', () => {
       ['description', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3],
       ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg-raised)', 1.3],
-      ['checked fill, or its edge where the theme has one', () => edged('var(--bg-brand)'), 'var(--bg-raised)', 3],
-      ['dot on fill', 'var(--fg-on-brand)', 'var(--bg-brand)', 3],
-      ['dot on hover fill', 'var(--fg-on-brand)', 'var(--bg-brand-hover)', 3],
+      ['checked fill, or its edge where the theme has one', () => edged('var(--accent)'), 'var(--bg-raised)', 3],
+      ['dot on fill', 'var(--fg-on-accent)', 'var(--accent)', 3],
+      ['dot on hover fill', 'var(--fg-on-accent)', 'var(--bg-brand-hover)', 3],
       ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
       ['invalid', 'var(--border-danger)', 'var(--bg-raised)', 3],
     ])).toEqual([]);
@@ -282,7 +282,7 @@ describe('Radio', () => {
     </RadioGroup>);
     const [a, b] = page.getByRole('radio').elements().map((i) => i.closest('label') as HTMLElement);
     await userEvent.hover(a!);
-    await expect.poll(() => css(a!).borderTopColor).toBe(color('var(--bg-brand)'));
+    await expect.poll(() => css(a!).borderTopColor).toBe(color('var(--accent)'));
     await userEvent.hover(b!);
     await expect.poll(() => css(b!).borderTopColor).toBe(color('var(--border-control-hover)'));   // an unchecked one still answers
   });
@@ -301,7 +301,7 @@ describe('Radio', () => {
     expect(page.getByRole('radiogroup').element().className).toMatch(/srp-radio-group--card/);
     const shell = css(card(b!));
     expect([shell.borderTopWidth, shell.paddingTop, shell.borderTopLeftRadius]).toEqual(['1px', '16px', '8px']);
-    expect(css(card(a!)).borderTopColor).toBe(color('var(--fg-brand)'));
+    expect(css(card(a!)).borderTopColor).toBe(color('var(--fg-accent)'));
     expect(css(card(a!)).boxShadow).toContain('0px 0px 0px 1px');
     expect(css(card(a!)).backgroundColor).toBe(css(card(b!)).backgroundColor);
     expect(css(card(b!)).borderTopColor).toBe(color('var(--border)'));
@@ -324,7 +324,7 @@ describe('Radio', () => {
 
   test('variant card: a checked card\'s border 3:1 on the card and the page, in every theme', () => {
     expect(lowContrast([
-      ['checked card border', 'var(--fg-brand)', 'var(--bg-raised)', 3],
+      ['checked card border', 'var(--fg-accent)', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
 

@@ -270,13 +270,13 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--button-primary-bg` | `bg-brand` | Primary background. |
+| `--button-primary-bg` | `accent` | Primary background. |
 | `--button-primary-bg-hover` | `bg-brand-hover` | Primary background on hover. Unset on a button given its own `--button-primary-bg`, it is worked out from that one: a step darker. |
 | `--button-primary-bg-pressed` | `bg-brand-pressed` | Primary background while held down, one step past hover. Unset on a button given its own `--button-primary-bg`, it is worked out from that one: two steps darker. |
-| `--button-primary-text` | `fg-on-brand` | Primary text and icons. |
+| `--button-primary-text` | `fg-on-accent` | Primary text and icons. |
 | `--button-secondary-bg` | `bg-control` | Secondary background. |
 | `--button-secondary-bg-hover` | `bg-brand-subtle-hover` | Secondary background on hover. |
-| `--button-secondary-text` | `fg-brand` | Secondary text and icons. |
+| `--button-secondary-text` | `fg-accent` | Secondary text and icons. |
 | `--button-secondary-text-hover` | `fg-brand-hover` | Secondary text and icons on hover. |
 | `--button-secondary-text-pressed` | `fg-brand-pressed` | Secondary text and icons while held down. |
 | `--button-secondary-border` | `border-brand` | Secondary border. |
@@ -290,7 +290,7 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-ghost-bg-hover` | `bg-neutral` | Ghost background on hover. |
 | `--button-ghost-bg-pressed` | `bg-neutral-hover` | Ghost background while held down, one step past hover. |
 | `--button-ghost-text` | `fg` | Ghost text and icons. |
-| `--button-link-text` | `fg-brand` | Link text. |
+| `--button-link-text` | `fg-accent` | Link text. |
 | `--button-destructive-primary-bg` | `bg-danger` | Destructive primary background. |
 | `--button-destructive-primary-bg-hover` | `bg-danger-hover` | Destructive primary background on hover. |
 | `--button-destructive-primary-bg-pressed` | `bg-danger-pressed` | Destructive primary background while held down, one step past hover. |

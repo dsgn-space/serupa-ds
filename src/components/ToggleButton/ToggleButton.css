@@ -6,11 +6,11 @@
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]) {
-  background: var(--toggle-button-bg-pressed, var(--bg-selected)); color: var(--toggle-button-text-pressed, var(--fg-brand));
+  background: var(--toggle-button-bg-pressed, var(--bg-selected)); color: var(--toggle-button-text-pressed, var(--fg-accent));
 }
 @media (hover: hover) {
   .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]):hover:not(:disabled, [aria-disabled="true"]) {
-    background: var(--toggle-button-bg-pressed, var(--bg-selected)); color: var(--toggle-button-text-pressed, var(--fg-brand));
+    background: var(--toggle-button-bg-pressed, var(--bg-selected)); color: var(--toggle-button-text-pressed, var(--fg-accent));
   }
 }
 .srp-toggle-button.srp-btn--outline.srp-toggle-button:where([aria-pressed="true"]) { border-color: var(--toggle-button-border-pressed, var(--border-brand)); }

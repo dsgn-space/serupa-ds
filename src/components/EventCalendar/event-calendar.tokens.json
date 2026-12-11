@@ -34,7 +34,7 @@
       },
       "today": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "Today's date, in the month and the agenda.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "event-tone": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "The bar at the start of an event with no tone.",
         "$extensions": {
           "com.serupa": {

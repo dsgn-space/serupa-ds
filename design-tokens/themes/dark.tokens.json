@@ -937,7 +937,7 @@
         }
       }
     },
-    "tint": {
+    "accent": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
@@ -951,27 +951,27 @@
       "$description": "Alias. The brand color as a fill: the primary Button, checked boxes, Slider's range. Each brand's own system color. Hover is it at 88%, pressed at 76%; a subtle tint is it at 8% in light and 20% in dark.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--tint"
+          "cssVar": "--accent"
         }
       }
     },
-    "fg-tint": {
+    "fg-accent": {
       "$type": "color",
       "$value": "{color.blue-400}",
       "$description": "Alias. The brand color as text and edges: links, the secondary Button's label, selected tabs, the focus ring, outline edges.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--fg-tint"
+          "cssVar": "--fg-accent"
         }
       }
     },
-    "fg-on-tint": {
+    "fg-on-accent": {
       "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. Text on `tint`: white, or dark on yellow.",
+      "$description": "Alias. Text on `accent`: white, or dark on yellow.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--fg-on-tint"
+          "cssVar": "--fg-on-accent"
         }
       }
     },
@@ -1530,7 +1530,7 @@
         ],
         "hex": "#d13832"
       },
-      "$description": "System color. Red as a fill, light and dark, with white text on it at 4.5:1 or more. The red brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Red as a fill, light and dark, with white text on it at 4.5:1 or more. The red brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--red"
@@ -1548,7 +1548,7 @@
         ],
         "hex": "#c94817"
       },
-      "$description": "System color. Orange as a fill, light and dark, with white text on it at 4.5:1 or more. The orange brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Orange as a fill, light and dark, with white text on it at 4.5:1 or more. The orange brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--orange"
@@ -1566,7 +1566,7 @@
         ],
         "hex": "#bb5915"
       },
-      "$description": "System color. Amber as a fill, light and dark, with white text on it at 4.5:1 or more. The amber brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Amber as a fill, light and dark, with white text on it at 4.5:1 or more. The amber brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--amber"
@@ -1576,7 +1576,7 @@
     "yellow": {
       "$type": "color",
       "$value": "{color.yellow-400}",
-      "$description": "System color. Yellow as a fill, light and dark, with dark text (#422006) on it at 4.5:1 or more. The yellow brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Yellow as a fill, light and dark, with dark text (#422006) on it at 4.5:1 or more. The yellow brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--yellow"
@@ -1594,7 +1594,7 @@
         ],
         "hex": "#538219"
       },
-      "$description": "System color. Lime as a fill, light and dark, with white text on it at 4.5:1 or more. The lime brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Lime as a fill, light and dark, with white text on it at 4.5:1 or more. The lime brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--lime"
@@ -1612,7 +1612,7 @@
         ],
         "hex": "#1f8643"
       },
-      "$description": "System color. Green as a fill, light and dark, with white text on it at 4.5:1 or more. The green brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Green as a fill, light and dark, with white text on it at 4.5:1 or more. The green brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--green"
@@ -1630,7 +1630,7 @@
         ],
         "hex": "#18815f"
       },
-      "$description": "System color. Emerald as a fill, light and dark, with white text on it at 4.5:1 or more. The emerald brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Emerald as a fill, light and dark, with white text on it at 4.5:1 or more. The emerald brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--emerald"
@@ -1648,7 +1648,7 @@
         ],
         "hex": "#1e7e76"
       },
-      "$description": "System color. Teal as a fill, light and dark, with white text on it at 4.5:1 or more. The teal brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Teal as a fill, light and dark, with white text on it at 4.5:1 or more. The teal brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--teal"
@@ -1666,7 +1666,7 @@
         ],
         "hex": "#1b7b97"
       },
-      "$description": "System color. Cyan as a fill, light and dark, with white text on it at 4.5:1 or more. The cyan brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Cyan as a fill, light and dark, with white text on it at 4.5:1 or more. The cyan brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--cyan"
@@ -1684,7 +1684,7 @@
         ],
         "hex": "#1e77b0"
       },
-      "$description": "System color. Sky as a fill, light and dark, with white text on it at 4.5:1 or more. The sky brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Sky as a fill, light and dark, with white text on it at 4.5:1 or more. The sky brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--sky"
@@ -1702,7 +1702,7 @@
         ],
         "hex": "#2b6af2"
       },
-      "$description": "System color. Blue as a fill, light and dark, with white text on it at 4.5:1 or more. The blue brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Blue as a fill, light and dark, with white text on it at 4.5:1 or more. The blue brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--blue"
@@ -1720,7 +1720,7 @@
         ],
         "hex": "#5d5afa"
       },
-      "$description": "System color. Indigo as a fill, light and dark, with white text on it at 4.5:1 or more. The indigo brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Indigo as a fill, light and dark, with white text on it at 4.5:1 or more. The indigo brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--indigo"
@@ -1738,7 +1738,7 @@
         ],
         "hex": "#8648fa"
       },
-      "$description": "System color. Violet as a fill, light and dark, with white text on it at 4.5:1 or more. The violet brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Violet as a fill, light and dark, with white text on it at 4.5:1 or more. The violet brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--violet"
@@ -1756,7 +1756,7 @@
         ],
         "hex": "#9a3cf2"
       },
-      "$description": "System color. Purple as a fill, light and dark, with white text on it at 4.5:1 or more. The purple brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Purple as a fill, light and dark, with white text on it at 4.5:1 or more. The purple brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--purple"
@@ -1774,7 +1774,7 @@
         ],
         "hex": "#b636c3"
       },
-      "$description": "System color. Fuchsia as a fill, light and dark, with white text on it at 4.5:1 or more. The fuchsia brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Fuchsia as a fill, light and dark, with white text on it at 4.5:1 or more. The fuchsia brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--fuchsia"
@@ -1792,7 +1792,7 @@
         ],
         "hex": "#d02f6b"
       },
-      "$description": "System color. Pink as a fill, light and dark, with white text on it at 4.5:1 or more. The pink brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Pink as a fill, light and dark, with white text on it at 4.5:1 or more. The pink brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--pink"
@@ -1810,7 +1810,7 @@
         ],
         "hex": "#d4304d"
       },
-      "$description": "System color. Rose as a fill, light and dark, with white text on it at 4.5:1 or more. The rose brand's tint, and a color Chart and the colored Badges pick.",
+      "$description": "System color. Rose as a fill, light and dark, with white text on it at 4.5:1 or more. The rose brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--rose"

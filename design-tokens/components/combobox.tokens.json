@@ -114,7 +114,7 @@
       },
       "check": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "The check next to the selected option.",
         "$extensions": {
           "com.serupa": {

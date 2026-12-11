@@ -72,7 +72,7 @@ Each is an optional override: set it on the page, a container or one toggle. The
 | Token | Default | Use |
 | --- | --- | --- |
 | `--toggle-button-bg-pressed` | `bg-selected` | The background while pressed (on). |
-| `--toggle-button-text-pressed` | `fg-brand` | Text and icon while pressed (4.5:1 on bg-pressed). |
+| `--toggle-button-text-pressed` | `fg-accent` | Text and icon while pressed (4.5:1 on bg-pressed). |
 | `--toggle-button-border-pressed` | `border-brand` | The outline variant's border while pressed (3:1 on surface). |
 | `--toggle-button-bg-pressed-held` | `bg-selected-pressed` | The background of an on toggle while held down, one step past bg-pressed. |
 | `--toggle-button-text-pressed-held` | `fg-brand-hover` | Text and icon of an on toggle while held down (4.5:1 on bg-pressed-held). |

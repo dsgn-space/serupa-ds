@@ -4,7 +4,7 @@
     "color": {
       "primary-bg": {
         "$type": "color",
-        "$value": "{color.bg-brand}",
+        "$value": "{color.accent}",
         "$description": "Primary background.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "primary-text": {
         "$type": "color",
-        "$value": "{color.fg-on-brand}",
+        "$value": "{color.fg-on-accent}",
         "$description": "Primary text and icons.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "secondary-text": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "Secondary text and icons.",
         "$extensions": {
           "com.serupa": {
@@ -213,7 +213,7 @@
       },
       "link-text": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "Link text.",
         "$extensions": {
           "com.serupa": {

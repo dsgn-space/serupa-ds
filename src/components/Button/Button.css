@@ -60,7 +60,7 @@
 .srp-btn .srp-icon { font-size: var(--button-icon-size-md, var(--spacing-4)); }
 
 /* Variants */
-.srp-btn--primary { background-color: var(--button-primary-bg, var(--bg-brand)); color: var(--button-primary-text, var(--fg-on-brand)); }
+.srp-btn--primary { background-color: var(--button-primary-bg, var(--accent)); color: var(--button-primary-text, var(--fg-on-accent)); }
 /* A primary button given its own background (--button-primary-bg) and no hover color gets one worked out from it
    (176): darker in both light and dark themes, the way the brand steps go under white text, so its text keeps its
    contrast. With no --button-primary-bg, --srp-btn-hover reads an unset variable, so it falls back to primary-hover. */
@@ -77,7 +77,7 @@
 @media (hover: hover) { .srp-btn--outline:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-outline-bg-hover, var(--bg-neutral)); } }
 .srp-btn--outline:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-outline-bg-pressed, var(--bg-neutral-hover)); }
 
-.srp-btn--secondary { background-color: var(--button-secondary-bg, var(--bg-control)); color: var(--button-secondary-text, var(--fg-brand)); border-color: var(--button-secondary-border, var(--border-brand)); }   /* an outline in the brand color */
+.srp-btn--secondary { background-color: var(--button-secondary-bg, var(--bg-control)); color: var(--button-secondary-text, var(--fg-accent)); border-color: var(--button-secondary-border, var(--border-brand)); }   /* an outline in the brand color */
 @media (hover: hover) { .srp-btn--secondary:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-secondary-bg-hover, var(--bg-brand-subtle-hover)); color: var(--button-secondary-text-hover, var(--fg-brand-hover)); } }
 .srp-btn--secondary:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-secondary-bg-pressed, var(--bg-brand-subtle-pressed)); color: var(--button-secondary-text-pressed, var(--fg-brand-pressed)); }
 
@@ -85,7 +85,7 @@
 @media (hover: hover) { .srp-btn--ghost:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-ghost-bg-hover, var(--bg-neutral)); } }
 .srp-btn--ghost:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-ghost-bg-pressed, var(--bg-neutral-hover)); }
 
-.srp-btn--link { background-color: transparent; color: var(--button-link-text, var(--fg-brand)); text-underline-offset: var(--underline-offset-4); }
+.srp-btn--link { background-color: transparent; color: var(--button-link-text, var(--fg-accent)); text-underline-offset: var(--underline-offset-4); }
 @media (hover: hover) { .srp-btn--link:hover:not(:disabled, [aria-disabled="true"]) { text-decoration: underline; } }
 
 /* surface: over a photo or a colored panel, white (on dark media) or black (on light), whatever the theme: the
