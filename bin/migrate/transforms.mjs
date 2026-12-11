@@ -319,8 +319,9 @@ export const TOKENS_21 = {
   'text-warning': 'fg-warning', 'track': 'bg-control-sunken', 'track-hover': 'bg-control-sunken-hover',
   'track-pressed': 'bg-control-sunken-pressed',
 };
-// The 20.0.0 old names that are 21.0.0 tokens again.
-const AGAIN_21 = ['border-control', 'border-control-hover', 'picture-edge'];
+// The 20.0.0 old names that are 21.0.0 tokens again: the edge of a control, the picture edge, and the four status
+// fills, which point at the red, green, amber and sky system colors.
+const AGAIN_21 = ['border-control', 'border-control-hover', 'picture-edge', 'danger', 'success', 'warning', 'info'];
 export const SPLIT_21 = {
   'control': '`--bg-sunken`, the track of a SegmentedControl; the fill of a drop zone or field is `--bg-control`',
   'control-raised': '`--bg-sunken`; the fill of a drop zone or field in a Dialog is `--bg-control`',

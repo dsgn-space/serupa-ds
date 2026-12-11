@@ -243,6 +243,63 @@
         }
       }
     },
+    "fill": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4431,
+          0.4431,
+          0.4784
+        ],
+        "hex": "#71717a",
+        "alpha": 0.522
+      },
+      "$description": "Alias. The strongest fill: tracks (Switch, Slider, Progress, Meter), small shapes that must stand out, and the pressed layer. zinc-500 at 20% in light and 52% in dark, over whatever is behind it.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fill"
+        }
+      }
+    },
+    "fill-secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4431,
+          0.4431,
+          0.4784
+        ],
+        "hex": "#71717a",
+        "alpha": 0.278
+      },
+      "$description": "Alias. The hover layer, and quiet fills: the subtle gray Badge, IconTile, Avatar's fallback, a disabled control's background. zinc-500 at 8% in light and 28% in dark.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fill-secondary"
+        }
+      }
+    },
+    "fill-tertiary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4431,
+          0.4431,
+          0.4784
+        ],
+        "hex": "#71717a",
+        "alpha": 0.161
+      },
+      "$description": "Alias. What sits up off a surface: fields, Checkbox and Radio boxes, the secondary Button, SegmentedControl's thumb. White in light; zinc-500 at 16% in dark.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fill-tertiary"
+        }
+      }
+    },
     "bg-inverse": {
       "$type": "color",
       "$value": "{color.white}",
@@ -724,7 +781,16 @@
     },
     "fg-secondary": {
       "$type": "color",
-      "$value": "{color.zinc-300}",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9804,
+          0.9804,
+          0.9804
+        ],
+        "hex": "#fafafa",
+        "alpha": 0.639
+      },
       "$description": "Alias. Secondary text: descriptions, labels of less importance.",
       "$extensions": {
         "com.serupa": {
@@ -739,6 +805,25 @@
       "$extensions": {
         "com.serupa": {
           "cssVar": "--fg-muted"
+        }
+      }
+    },
+    "fg-tertiary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9804,
+          0.9804,
+          0.9804
+        ],
+        "hex": "#fafafa",
+        "alpha": 0.439
+      },
+      "$description": "Alias. The quietest text: placeholders, empty-state hints, icons, a field's pressed edge. zinc-900 at 52% in light and zinc-50 at 44% in dark: 3:1 or more on every surface, below 4.5:1 on purpose.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-tertiary"
         }
       }
     },
@@ -849,6 +934,116 @@
       "$extensions": {
         "com.serupa": {
           "cssVar": "--fg-link-visited"
+        }
+      }
+    },
+    "tint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1686,
+          0.4157,
+          0.949
+        ],
+        "hex": "#2b6af2"
+      },
+      "$description": "Alias. The brand color as a fill: the primary Button, checked boxes, Slider's range. Each brand's own system color. Hover is it at 88%, pressed at 76%; a subtle tint is it at 8% in light and 20% in dark.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--tint"
+        }
+      }
+    },
+    "fg-tint": {
+      "$type": "color",
+      "$value": "{color.blue-400}",
+      "$description": "Alias. The brand color as text and edges: links, the secondary Button's label, selected tabs, the focus ring, outline edges.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-tint"
+        }
+      }
+    },
+    "fg-on-tint": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Alias. Text on `tint`: white, or dark on yellow.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-on-tint"
+        }
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8196,
+          0.2196,
+          0.1961
+        ],
+        "hex": "#d13832"
+      },
+      "$description": "Alias. The danger fill: the same values as the red system color, so a status fill and a red Badge or chart series match.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--danger"
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1216,
+          0.5255,
+          0.2627
+        ],
+        "hex": "#1f8643"
+      },
+      "$description": "Alias. The success fill: the same values as the green system color, so a status fill and a green Badge or chart series match.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--success"
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7333,
+          0.349,
+          0.0824
+        ],
+        "hex": "#bb5915"
+      },
+      "$description": "Alias. The warning fill: the same values as the amber system color, so a status fill and a amber Badge or chart series match.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--warning"
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1176,
+          0.4667,
+          0.6902
+        ],
+        "hex": "#1e77b0"
+      },
+      "$description": "Alias. The info fill: the same values as the sky system color, so a status fill and a sky Badge or chart series match.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--info"
         }
       }
     },
@@ -1033,6 +1228,44 @@
       "$extensions": {
         "com.serupa": {
           "cssVar": "--picture-edge"
+        }
+      }
+    },
+    "separator": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4431,
+          0.4431,
+          0.4784
+        ],
+        "hex": "#71717a",
+        "alpha": 0.278
+      },
+      "$description": "Alias. Dividers, card and menu hairlines, the picture edge. zinc-500 at 20% in light and 28% in dark.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--separator"
+        }
+      }
+    },
+    "separator-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4431,
+          0.4431,
+          0.4784
+        ],
+        "hex": "#71717a",
+        "alpha": 0.522
+      },
+      "$description": "Alias. Field and control edges, outline Badges, Kbd, blockquote bars. zinc-500 at 32% in light and 52% in dark.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--separator-strong"
         }
       }
     },
@@ -1283,6 +1516,304 @@
       "$extensions": {
         "com.serupa": {
           "cssVar": "--chart-gap"
+        }
+      }
+    },
+    "red": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8196,
+          0.2196,
+          0.1961
+        ],
+        "hex": "#d13832"
+      },
+      "$description": "System color. Red as a fill, light and dark, with white text on it at 4.5:1 or more. The red brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--red"
+        }
+      }
+    },
+    "orange": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7882,
+          0.2824,
+          0.0902
+        ],
+        "hex": "#c94817"
+      },
+      "$description": "System color. Orange as a fill, light and dark, with white text on it at 4.5:1 or more. The orange brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--orange"
+        }
+      }
+    },
+    "amber": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7333,
+          0.349,
+          0.0824
+        ],
+        "hex": "#bb5915"
+      },
+      "$description": "System color. Amber as a fill, light and dark, with white text on it at 4.5:1 or more. The amber brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--amber"
+        }
+      }
+    },
+    "yellow": {
+      "$type": "color",
+      "$value": "{color.yellow-400}",
+      "$description": "System color. Yellow as a fill, light and dark, with dark text (#422006) on it at 4.5:1 or more. The yellow brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--yellow"
+        }
+      }
+    },
+    "lime": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3255,
+          0.5098,
+          0.098
+        ],
+        "hex": "#538219"
+      },
+      "$description": "System color. Lime as a fill, light and dark, with white text on it at 4.5:1 or more. The lime brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--lime"
+        }
+      }
+    },
+    "green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1216,
+          0.5255,
+          0.2627
+        ],
+        "hex": "#1f8643"
+      },
+      "$description": "System color. Green as a fill, light and dark, with white text on it at 4.5:1 or more. The green brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--green"
+        }
+      }
+    },
+    "emerald": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0941,
+          0.5059,
+          0.3725
+        ],
+        "hex": "#18815f"
+      },
+      "$description": "System color. Emerald as a fill, light and dark, with white text on it at 4.5:1 or more. The emerald brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--emerald"
+        }
+      }
+    },
+    "teal": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1176,
+          0.4941,
+          0.4627
+        ],
+        "hex": "#1e7e76"
+      },
+      "$description": "System color. Teal as a fill, light and dark, with white text on it at 4.5:1 or more. The teal brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--teal"
+        }
+      }
+    },
+    "cyan": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1059,
+          0.4824,
+          0.5922
+        ],
+        "hex": "#1b7b97"
+      },
+      "$description": "System color. Cyan as a fill, light and dark, with white text on it at 4.5:1 or more. The cyan brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--cyan"
+        }
+      }
+    },
+    "sky": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1176,
+          0.4667,
+          0.6902
+        ],
+        "hex": "#1e77b0"
+      },
+      "$description": "System color. Sky as a fill, light and dark, with white text on it at 4.5:1 or more. The sky brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--sky"
+        }
+      }
+    },
+    "blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1686,
+          0.4157,
+          0.949
+        ],
+        "hex": "#2b6af2"
+      },
+      "$description": "System color. Blue as a fill, light and dark, with white text on it at 4.5:1 or more. The blue brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--blue"
+        }
+      }
+    },
+    "indigo": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3647,
+          0.3529,
+          0.9804
+        ],
+        "hex": "#5d5afa"
+      },
+      "$description": "System color. Indigo as a fill, light and dark, with white text on it at 4.5:1 or more. The indigo brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--indigo"
+        }
+      }
+    },
+    "violet": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5255,
+          0.2824,
+          0.9804
+        ],
+        "hex": "#8648fa"
+      },
+      "$description": "System color. Violet as a fill, light and dark, with white text on it at 4.5:1 or more. The violet brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--violet"
+        }
+      }
+    },
+    "purple": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6039,
+          0.2353,
+          0.949
+        ],
+        "hex": "#9a3cf2"
+      },
+      "$description": "System color. Purple as a fill, light and dark, with white text on it at 4.5:1 or more. The purple brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--purple"
+        }
+      }
+    },
+    "fuchsia": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7137,
+          0.2118,
+          0.7647
+        ],
+        "hex": "#b636c3"
+      },
+      "$description": "System color. Fuchsia as a fill, light and dark, with white text on it at 4.5:1 or more. The fuchsia brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fuchsia"
+        }
+      }
+    },
+    "pink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8157,
+          0.1843,
+          0.4196
+        ],
+        "hex": "#d02f6b"
+      },
+      "$description": "System color. Pink as a fill, light and dark, with white text on it at 4.5:1 or more. The pink brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--pink"
+        }
+      }
+    },
+    "rose": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8314,
+          0.1882,
+          0.302
+        ],
+        "hex": "#d4304d"
+      },
+      "$description": "System color. Rose as a fill, light and dark, with white text on it at 4.5:1 or more. The rose brand's tint, and a color Chart and the colored Badges pick.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--rose"
         }
       }
     },
