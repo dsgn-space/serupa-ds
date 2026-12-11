@@ -16,6 +16,9 @@
   --fg-brand-pressed: var(--pink-900);
   --fg-on-brand: var(--white);
   --fg-link-visited: var(--violet-700);
+  --tint: var(--pink-700);
+  --fg-tint: var(--pink-700);
+  --fg-on-tint: var(--white);
   --border-brand: var(--pink-700);
   --focus-ring: var(--pink-500);
   --srp-more-bg-brand: var(--pink-800);
@@ -25,6 +28,9 @@
   --srp-more-fg-brand-hover: var(--pink-900);
   --srp-more-fg-brand-pressed: var(--pink-900);
   --srp-more-fg-on-brand: var(--white);
+  --srp-more-tint: var(--pink-800);
+  --srp-more-fg-tint: var(--pink-800);
+  --srp-more-fg-on-tint: var(--white);
   --srp-more-border-brand: var(--pink-800);
   --srp-more-focus-ring: var(--pink-700);
 }
@@ -43,6 +49,9 @@
   --fg-brand-pressed: var(--pink-200);
   --fg-on-brand: var(--white);
   --fg-link-visited: var(--violet-300);
+  --tint: #d02f6b;
+  --fg-tint: var(--pink-400);
+  --fg-on-tint: var(--white);
   --border-brand: #d02f6b;
   --focus-ring: var(--pink-400);
   --srp-more-bg-brand: var(--pink-300);
@@ -52,6 +61,9 @@
   --srp-more-fg-brand-hover: var(--pink-200);
   --srp-more-fg-brand-pressed: var(--pink-200);
   --srp-more-fg-on-brand: var(--pink-950);
+  --srp-more-tint: #d02f6b;
+  --srp-more-fg-tint: var(--pink-300);
+  --srp-more-fg-on-tint: var(--pink-950);
   --srp-more-border-brand: var(--pink-300);
   --srp-more-focus-ring: var(--pink-300);
 }
@@ -70,6 +82,9 @@
   --fg-brand-pressed: light-dark(var(--pink-900), var(--pink-200));
   --fg-on-brand: var(--white);
   --fg-link-visited: light-dark(var(--violet-700), var(--violet-300));
+  --tint: light-dark(var(--pink-700), #d02f6b);
+  --fg-tint: light-dark(var(--pink-700), var(--pink-400));
+  --fg-on-tint: var(--white);
   --border-brand: light-dark(var(--pink-700), #d02f6b);
   --focus-ring: light-dark(var(--pink-500), var(--pink-400));
   --srp-more-bg-brand: light-dark(var(--pink-800), var(--pink-300));
@@ -79,6 +94,9 @@
   --srp-more-fg-brand-hover: light-dark(var(--pink-900), var(--pink-200));
   --srp-more-fg-brand-pressed: light-dark(var(--pink-900), var(--pink-200));
   --srp-more-fg-on-brand: light-dark(var(--white), var(--pink-950));
+  --srp-more-tint: light-dark(var(--pink-800), #d02f6b);
+  --srp-more-fg-tint: light-dark(var(--pink-800), var(--pink-300));
+  --srp-more-fg-on-tint: light-dark(var(--white), var(--pink-950));
   --srp-more-border-brand: light-dark(var(--pink-800), var(--pink-300));
   --srp-more-focus-ring: light-dark(var(--pink-700), var(--pink-300));
 }
@@ -97,6 +115,9 @@
   --fg-brand-pressed: light-dark(var(--pink-900), var(--pink-200));
   --fg-on-brand: var(--white);
   --fg-link-visited: light-dark(var(--violet-700), var(--violet-300));
+  --tint: light-dark(var(--pink-700), #d02f6b);
+  --fg-tint: light-dark(var(--pink-700), var(--pink-400));
+  --fg-on-tint: var(--white);
   --border-brand: light-dark(var(--pink-700), #d02f6b);
   --focus-ring: light-dark(var(--pink-500), var(--pink-400));
   --srp-more-bg-brand: light-dark(var(--pink-800), var(--pink-300));
@@ -106,6 +127,9 @@
   --srp-more-fg-brand-hover: light-dark(var(--pink-900), var(--pink-200));
   --srp-more-fg-brand-pressed: light-dark(var(--pink-900), var(--pink-200));
   --srp-more-fg-on-brand: light-dark(var(--white), var(--pink-950));
+  --srp-more-tint: light-dark(var(--pink-800), #d02f6b);
+  --srp-more-fg-tint: light-dark(var(--pink-800), var(--pink-300));
+  --srp-more-fg-on-tint: light-dark(var(--white), var(--pink-950));
   --srp-more-border-brand: light-dark(var(--pink-800), var(--pink-300));
   --srp-more-focus-ring: light-dark(var(--pink-700), var(--pink-300));
 }

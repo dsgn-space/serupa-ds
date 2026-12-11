@@ -15,11 +15,12 @@ import { nativeTokens } from './native-tokens.mjs';
 export const FONT = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 export const WIDTH = 600;
 
-const hex2 = (n) => Math.round(n * 255).toString(16).padStart(2, '0');
 /** A color as #rrggbb; one with alpha is mixed over `under` first, since many clients ignore alpha. */
 export function solid(c, under) {
   if (c.a >= 1 || !under) return c.hex.toLowerCase();
-  return '#' + [c.r, c.g, c.b].map((x, i) => hex2(x * c.a + [under.r, under.g, under.b][i] * (1 - c.a))).join('');
+  // In whole steps of 255, as the #rrggbbaa in tokens.json: a 3-decimal alpha (0.761 for c2) is a step off otherwise.
+  const q = (n) => Math.round(n * 255), a = q(c.a) / 255;
+  return '#' + [c.r, c.g, c.b].map((x, i) => Math.round(q(x) * a + q([under.r, under.g, under.b][i]) * (1 - a)).toString(16).padStart(2, '0')).join('');
 }
 
 /** Every theme's colors as hex: { 'blue-light': { primary: '#2563eb', … }, … }. */
