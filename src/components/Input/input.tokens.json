@@ -184,7 +184,7 @@
       },
       "action-text-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-brand-subtle-hover}",
+        "$value": "{color.accent-subtle}",
         "$description": "A text action's background on hover.",
         "$extensions": {
           "com.serupa": {

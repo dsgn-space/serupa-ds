@@ -347,7 +347,7 @@ describe('CascadeSelect', () => {
       ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg-raised)', 1.3],
       ['option', 'var(--fg)', 'var(--bg-overlay)', 4.5],
       ['level', 'var(--fg-muted)', 'var(--bg-overlay)', 4.5],
-      ['highlighted', 'var(--fg)', 'var(--bg-brand-subtle)', 4.5],
+      ['highlighted', 'var(--fg)', 'var(--accent-subtle)', 4.5],
       ['hovered', 'var(--fg)', 'var(--bg-sunken)', 4.5],
       ['check', 'var(--fg-accent)', 'var(--bg-overlay)', 3],
       ['focus', 'var(--focus-ring)', 'var(--bg-overlay)', 3],

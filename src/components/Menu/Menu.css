@@ -101,7 +101,7 @@
 .srp-menu__shortcut { margin-inline-start: auto; padding-inline-start: var(--spacing-4); color: var(--menu-muted, var(--fg-muted)); font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--text-xs--line-height); letter-spacing: var(--tracking-wide); }
 .srp-menu__item:focus .srp-menu__shortcut { color: var(--menu-item-text, var(--fg)); }
 .srp-menu__item--destructive, .srp-menu__item--destructive .srp-menu__icon { color: var(--menu-danger, var(--fg-danger)); }
-.srp-menu__item--destructive:focus { background: var(--menu-danger-bg-active, var(--bg-danger-subtle)); }
+.srp-menu__item--destructive:focus { background: var(--menu-danger-bg-active, var(--danger-subtle)); }
 /* A disabled item the pointer rests on takes focus, so the keys go on from there, but no highlight: it can't be chosen,
    so nothing lights up under the pointer, as in the system's menus. Reached with the keys, it shows the highlight. */
 @media (hover: hover) { .srp-menu__item[aria-disabled="true"]:focus:hover { background: transparent; } }

@@ -24,7 +24,7 @@
 @media (prefers-reduced-motion: reduce) { .srp-tag-group__tag[aria-selected] { transition: none; } }
 .srp-tag-group__tag:focus-visible { outline: var(--focus-ring-width) solid var(--tag-group-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
 .srp-tag-group__tag:where([data-selected]) {
-  border-color: var(--tag-group-border-selected, var(--border-brand)); background: var(--tag-group-bg-selected, var(--bg-selected)); color: var(--tag-group-text-selected, var(--fg-accent));
+  border-color: var(--tag-group-border-selected, var(--border-brand)); background: var(--tag-group-bg-selected, var(--accent-subtle)); color: var(--tag-group-text-selected, var(--fg-accent));
 }
 .srp-tag-group__tag[aria-disabled="true"], .srp-tag-group__tag[aria-disabled="true"] * { border-color: var(--tag-group-border-disabled, var(--border-control)); color: var(--tag-group-text-disabled, var(--fg-muted)); }
 @media (forced-colors: active) { .srp-tag-group__tag[aria-disabled="true"], .srp-tag-group__tag[aria-disabled="true"] * { color: GrayText; border-color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */

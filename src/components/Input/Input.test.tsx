@@ -602,7 +602,7 @@ describe('Input actions (RU15)', () => {
   test('contrast in every theme: a text action 4.5:1 on the field and its hover, an icon action 3:1, its ring 3:1', () => {
     expect(lowContrast([
       ['text action', 'var(--fg-accent)', 'var(--bg-control)', 4.5],
-      ['text action on hover', 'var(--fg-accent)', 'var(--bg-brand-subtle)', 4.5],
+      ['text action on hover', 'var(--fg-accent)', 'var(--accent-subtle)', 4.5],
       ['icon action', 'var(--fg-muted)', 'var(--bg-control)', 3],
       ['icon action on hover', 'var(--fg)', 'var(--bg-control-hover)', 3],
       ['focus ring', 'var(--focus-ring)', 'var(--bg-control)', 3],

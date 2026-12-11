@@ -33,7 +33,7 @@
 .srp-data-grid--sticky { scroll-padding-top: var(--srp-data-grid-head, var(--spacing-10)); }
 .srp-data-grid__cell--center { text-align: center; }
 .srp-data-grid__cell--end { text-align: end; font-variant-numeric: tabular-nums; }
-.srp-data-grid__cell:where([data-selected]) { background: var(--data-grid-bg-selected, var(--bg-selected)); }
+.srp-data-grid__cell:where([data-selected]) { background: var(--data-grid-bg-selected, var(--accent-subtle)); }
 /* A range of one cell is only the active cell: it's washed while focus is in the grid, as a spreadsheet shows where
    you are, and not on a grid nobody has reached yet or has left. A range of more cells stays washed. */
 .srp-data-grid[data-range="cell"]:not(:focus-within) .srp-data-grid__cell:where([data-selected]) { background: none; }

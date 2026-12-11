@@ -71,10 +71,10 @@ Each is an optional override: set it on the page, a container or one toggle. The
 <!-- token-table:start (made from toggle-button.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--toggle-button-bg-pressed` | `bg-selected` | The background while pressed (on). |
+| `--toggle-button-bg-pressed` | `accent-subtle` | The background while pressed (on). |
 | `--toggle-button-text-pressed` | `fg-accent` | Text and icon while pressed (4.5:1 on bg-pressed). |
 | `--toggle-button-border-pressed` | `border-brand` | The outline variant's border while pressed (3:1 on surface). |
-| `--toggle-button-bg-pressed-held` | `bg-selected-pressed` | The background of an on toggle while held down, one step past bg-pressed. |
+| `--toggle-button-bg-pressed-held` | `fill-secondary` | The layer laid over an on toggle's fill while it's held down, as on every neutral item. |
 | `--toggle-button-text-pressed-held` | `fg-brand-hover` | Text and icon of an on toggle while held down (4.5:1 on bg-pressed-held). |
 | `--toggle-button-bg-pressed-disabled` | `fill-secondary` | The background while on and disabled. |
 | `--toggle-button-text-pressed-disabled` | `fg-muted` | Text and icon while on and disabled (3.4:1 and up on bg-pressed-disabled, as on a disabled Button). |

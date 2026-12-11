@@ -133,7 +133,7 @@ Each is an optional override: set it on the page, a container or one calendar. T
 | `--calendar-today-color-hover` | `fg` | Today's number under the pointer: full text, as primary drops under 4.5:1 on the hover fill in dark. |
 | `--calendar-bg-selected` | `accent` | The selected day. |
 | `--calendar-color-selected` | `fg-on-accent` | Its number. |
-| `--calendar-range-bg` | `bg-selected` | Days between the start and end of a range (DateRangePicker). |
+| `--calendar-range-bg` | `accent-subtle` | Days between the start and end of a range (DateRangePicker). |
 | `--calendar-range-color` | `fg` | Their numbers (4.5:1 on range-bg). |
 | `--calendar-focus-ring` | `focus-ring` | A day's keyboard focus ring. |
 | `--calendar-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |

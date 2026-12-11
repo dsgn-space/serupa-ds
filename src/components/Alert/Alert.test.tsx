@@ -71,12 +71,12 @@ describe('Alert', () => {
     expect(css(el('def').querySelector(':scope > span[aria-hidden] > [data-icon]')).fontSize).toBe('20px');
   });
 
-  test('title: font-semibold, no margin; actions in a row under the message; backgrounds: each tone\'s -subtle color (neutral: surface-muted)', async () => {
+  test('title: font-semibold, no margin; actions in a row under the message; backgrounds: each tone\'s color at 8% · 20% (neutral: bg-sunken)', async () => {
     await render(<Box><Tones /></Box>);
     const ti = css(tone('info').querySelector(':scope > div > p'));
     expect([ti.fontWeight, ti.marginTop, css(tone('info').querySelector('button')!.parentElement).display]).toEqual(['600', '0px', 'flex']);
-    for (const [t, bg] of [['info', 'bg-info-subtle'], ['success', 'bg-success-subtle'], ['warning', 'bg-warning-subtle'], ['danger', 'bg-danger-subtle'], ['neutral', 'bg-sunken']]) {
-      expect([t, css(tone(t!)).backgroundColor]).toEqual([t, color(`var(--${bg})`)]);
+    for (const [t, bg] of [['info', 'var(--info-subtle)'], ['success', 'var(--success-subtle)'], ['warning', 'var(--warning-subtle)'], ['danger', 'var(--danger-subtle)'], ['neutral', 'var(--bg-sunken)']]) {
+      expect([t, css(tone(t!)).backgroundColor]).toEqual([t, color(bg!)]);
     }
   });
 

@@ -84,7 +84,7 @@
       },
       "mention-bg": {
         "$type": "color",
-        "$value": "{color.bg-brand-subtle}",
+        "$value": "{color.accent-subtle}",
         "$description": "The tint behind each mention in the text, the brand's lightest; the text keeps 4.5:1 on it.",
         "$extensions": {
           "com.serupa": {

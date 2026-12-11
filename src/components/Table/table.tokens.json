@@ -134,7 +134,7 @@
       },
       "action-bar-bg": {
         "$type": "color",
-        "$value": "{color.bg-brand-subtle}",
+        "$value": "{color.accent-subtle}",
         "$description": "TableActionBar's background.",
         "$extensions": {
           "com.serupa": {

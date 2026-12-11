@@ -319,9 +319,9 @@ export const TOKENS_21 = {
   'text-warning': 'fg-warning', 'track': 'bg-control-sunken', 'track-hover': 'bg-control-sunken-hover',
   'track-pressed': 'bg-control-sunken-pressed',
 };
-// The 20.0.0 old names that are 21.0.0 tokens again: the edge of a control, the picture edge, and the four status
-// fills, which point at the red, green, amber and sky system colors.
-const AGAIN_21 = ['border-control', 'border-control-hover', 'picture-edge', 'danger', 'success', 'warning', 'info'];
+// The 20.0.0 old names that are 21.0.0 tokens again: the edge of a control, the picture edge, the four status
+// fills, which point at the red, green, amber and sky system colors, and their subtle fills (each at 8% · 20%).
+const AGAIN_21 = ['border-control', 'border-control-hover', 'picture-edge', 'danger', 'success', 'warning', 'info', 'danger-subtle', 'success-subtle', 'warning-subtle', 'info-subtle'];
 export const TYPE_ROLES_21 = {
   'type-heading-1': 'type-title-1', 'type-heading-2': 'type-title-2', 'type-heading-3': 'type-title-3', 'type-heading-4': 'type-title-3',
   'type-title': 'type-title-4', 'type-body-sm': 'type-body', 'type-body': 'type-body-large',

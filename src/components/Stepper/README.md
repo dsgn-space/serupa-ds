@@ -150,7 +150,7 @@ Each is an optional override: set it on the page, a container or one stepper. Th
 | `--stepper-text-active` | `fg-on-accent` | The number or check on them. |
 | `--stepper-bg-error` | `bg-danger` | A step with an error. |
 | `--stepper-text-error` | `fg-on-status` | The mark on it. |
-| `--stepper-warning-bg` | `bg-warning-subtle` | A step with a warning. |
+| `--stepper-warning-bg` | `warning-subtle` | A step with a warning. |
 | `--stepper-warning-border` | `border-warning` | Its ring. |
 | `--stepper-warning-text` | `fg-warning` | The mark on it. |
 | `--stepper-title-color` | `fg` | Step titles. |

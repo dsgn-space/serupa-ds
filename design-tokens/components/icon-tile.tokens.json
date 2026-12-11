@@ -24,7 +24,7 @@
       },
       "primary-bg": {
         "$type": "color",
-        "$value": "{color.bg-brand-subtle}",
+        "$value": "{color.accent-subtle}",
         "$description": "A primary tile's fill.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "success-bg": {
         "$type": "color",
-        "$value": "{color.bg-success-subtle}",
+        "$value": "{color.success-subtle}",
         "$description": "A success tile's fill.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "warning-bg": {
         "$type": "color",
-        "$value": "{color.bg-warning-subtle}",
+        "$value": "{color.warning-subtle}",
         "$description": "A warning tile's fill.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "danger-bg": {
         "$type": "color",
-        "$value": "{color.bg-danger-subtle}",
+        "$value": "{color.danger-subtle}",
         "$description": "A danger tile's fill.",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "info-bg": {
         "$type": "color",
-        "$value": "{color.bg-info-subtle}",
+        "$value": "{color.info-subtle}",
         "$description": "An info tile's fill.",
         "$extensions": {
           "com.serupa": {

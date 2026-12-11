@@ -94,7 +94,7 @@
       },
       "handle-active": {
         "$type": "color",
-        "$value": "{color.bg-selected}",
+        "$value": "{color.accent-subtle}",
         "$description": "A picked-up card's handle.",
         "$extensions": {
           "com.serupa": {

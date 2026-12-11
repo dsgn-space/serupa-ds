@@ -19,6 +19,9 @@
 //   lift          where a dark fill comes from (ADR-0026): { "<theme, or dark>": { "from": "{color.green-600}", "by": 0.02 } }
 //                 says that theme's hex is green-600 lightened by 0.02 of OKLCH lightness, hue and chroma kept. The
 //                 check makes sure the hex is still that: change both, or work them out again with lift.mjs
+//   tint          a translucent color worked out from another (tints.mjs): { "of": "{color.accent}", "light": 8, "dark": 20 }
+//                 says that in every theme, and with more contrast, it is that color at 8% in light and 20% in dark.
+//                 The check makes sure the values are still that: change both, or work them out again with tints.mjs
 //   contrastMore, compact   the value with more contrast, and in the compact density, as in tokens.json
 // A token the format has no type for yet (degrees, em, keywords, CSS shorthands) has no $type and its CSS as $value.
 // The type styles, font files and families aren't tokens: they're kept as they are, in the root's $extensions.
@@ -98,6 +101,27 @@ export function toSource(t) {
   return src;
 }
 
+/**
+ * A tint's values, as the source writes them, from the color it tints: $value (the first theme's) and the
+ * extensions that give the rest (themes or dark, and contrastMore), each the color's own at the tint's strength.
+ */
+export function tintValues(src, tint) {
+  const C = src.color;
+  const of = REF.exec(String(tint.of))?.[1]?.replace(/^color\./, '');
+  if (!of || !C[of]) throw new Error(`a tint of ${tint.of}, which isn't a color`);
+  const hexOf = (v) => { const r = REF.exec(String(v))?.[1]?.replace(/^color\./, ''); return r ? hexOf(C[r].$value.hex ?? C[r].$value) : String(v).slice(0, 7); };
+  const alpha = (pct) => Math.round((pct / 100) * 255);
+  const at = (v, dark) => hexOf(v) + hex2(alpha(dark ? tint.dark : tint.light) / 255);
+  const src0 = C[of].$extensions?.[NS] || {}, first = src.$extensions[NS].themes[0].id;
+  const base = hexOf(C[of].$value), a = alpha(first.endsWith('-dark') ? tint.dark : tint.light);
+  const $value = { colorSpace: 'srgb', components: [1, 3, 5].map((i) => Math.round((parseInt(base.slice(i, i + 2), 16) / 255) * 1e4) / 1e4), hex: base, alpha: Math.round((a / 255) * 1e3) / 1e3 };
+  const ext = {};
+  if (src0.themes) ext.themes = Object.fromEntries(Object.entries(src0.themes).map(([th, v]) => [th, at(v, th.endsWith('-dark'))]));
+  if (src0.dark != null) ext.dark = at(src0.dark, true);
+  if (src0.contrastMore) ext.contrastMore = Object.fromEntries(Object.entries(src0.contrastMore).map(([k, v]) => [k, at(v, k.endsWith('dark'))]));
+  return { $value, ext };
+}
+
 /** The source → tokens.json, and what's wrong with the source (a css that no longer means its $value, a broken reference). */
 export function fromSource(src) {
   const meta = src.$extensions[NS];
@@ -133,6 +157,15 @@ export function fromSource(src) {
         const base = fg && src[fg]?.[fp]?.$value?.hex;
         if (!base) problems.push(`${g}.${p}: its lift for ${k} is from ${l.from}, which isn't a palette color`);
         else if (at !== lighter(base, l.by)) problems.push(`${g}.${p}: ${k} is ${at}, but ${l.from} lightened by ${l.by} is ${lighter(base, l.by)}; change both, or run node tools/tokens/lift.mjs`);
+      }
+      // A tint is still the color it tints, at its strengths.
+      if (ext.tint && g === 'color') {
+        try {
+          const want = tintValues(src, ext.tint);
+          const have = { themes: ext.themes, dark: ext.dark, contrastMore: ext.contrastMore };
+          const same = isDeepStrictEqual(want.$value, tok.$value) && ['themes', 'dark', 'contrastMore'].every((k) => isDeepStrictEqual(want.ext[k], have[k]));
+          if (!same) problems.push(`${g}.${p}: isn't ${ext.tint.of} at ${ext.tint.light}% · ${ext.tint.dark}% any more; change both, or run node tools/tokens/tints.mjs`);
+        } catch (e) { problems.push(`${g}.${p}: ${e.message}`); }
       }
       const value = ext.themes ? { [first]: css, ...ext.themes } : ext.dark != null ? Object.fromEntries(meta.themes.map((th) => [th.id, th.id.endsWith('-dark') ? ext.dark : css])) : ext.themed ? { [first]: css } : css;
       const x = { name, value };

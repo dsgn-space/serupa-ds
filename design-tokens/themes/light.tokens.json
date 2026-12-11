@@ -829,6 +829,25 @@
         }
       }
     },
+    "accent-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1451,
+          0.3882,
+          0.9216
+        ],
+        "hex": "#2563eb",
+        "alpha": 0.078
+      },
+      "$description": "Alias. The accent laid over whatever is behind it: selection (a selected row, day, tag or cell, an on toggle) and the brand tint (a marked line, a mention, an icon tile). The accent at 8% in light and 20% in dark; text on it is fg-accent or fg.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--accent-subtle"
+        }
+      }
+    },
     "danger": {
       "$type": "color",
       "$value": "{color.red-700}",
@@ -866,6 +885,82 @@
       "$extensions": {
         "com.serupa": {
           "cssVar": "--info"
+        }
+      }
+    },
+    "danger-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7255,
+          0.1098,
+          0.1098
+        ],
+        "hex": "#b91c1c",
+        "alpha": 0.078
+      },
+      "$description": "Alias. The danger tint: a danger Alert, ErrorSummary, IconTile or event. danger at 8% in light and 20% in dark; text on it is fg-danger or fg.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--danger-subtle"
+        }
+      }
+    },
+    "success-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0824,
+          0.502,
+          0.2392
+        ],
+        "hex": "#15803d",
+        "alpha": 0.078
+      },
+      "$description": "Alias. The success tint: a success Alert, IconTile or event. success at 8% in light and 20% in dark; text on it is fg-success or fg.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--success-subtle"
+        }
+      }
+    },
+    "warning-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7059,
+          0.3255,
+          0.0353
+        ],
+        "hex": "#b45309",
+        "alpha": 0.078
+      },
+      "$description": "Alias. The warning tint: a warning Alert, IconTile, event, Stepper step, and Highlight's mark. warning at 8% in light and 20% in dark; text on it is fg-warning or fg.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--warning-subtle"
+        }
+      }
+    },
+    "info-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0118,
+          0.4118,
+          0.6314
+        ],
+        "hex": "#0369a1",
+        "alpha": 0.078
+      },
+      "$description": "Alias. The info tint: an info Alert, IconTile or event. info at 8% in light and 20% in dark; text on it is fg-info or fg.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--info-subtle"
         }
       }
     },

@@ -34,7 +34,7 @@
    start of the clear border, top to bottom, since a colored start border would meet the clear top and bottom ones at an
    angle and leave a notch at each end. */
 .srp-button-group--attached:not(.srp-button-group--vertical) > :is(.srp-btn--primary, .srp-btn--primary + :not(.srp-btn)) + .srp-btn--primary {
-  background-image: linear-gradient(color-mix(in srgb, currentColor var(--button-group-divider, var(--opacity-40)), transparent), color-mix(in srgb, currentColor var(--button-group-divider, var(--opacity-40)), transparent));
+  background-image: linear-gradient(color-mix(in srgb, currentColor var(--button-group-divider, var(--opacity-75)), transparent), color-mix(in srgb, currentColor var(--button-group-divider, var(--opacity-75)), transparent));
   background-origin: border-box; background-repeat: no-repeat; background-size: var(--button-group-overlap, var(--border-width-1)) var(--sizing-full); background-position: left;
 }
 .srp-button-group--attached:not(.srp-button-group--vertical):where(:dir(rtl)) > :is(.srp-btn--primary, .srp-btn--primary + :not(.srp-btn)) + .srp-btn--primary { background-position: right; }

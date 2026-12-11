@@ -12,7 +12,7 @@
   white-space: pre-wrap; overflow-wrap: break-word; color: transparent; -webkit-user-select: none; user-select: none;
 }
 .srp-mention-input__mention {
-  border-radius: var(--mention-input-mention-radius, var(--radius-inner)); background: var(--mention-input-mention-bg, var(--bg-brand-subtle)); color: transparent;
+  border-radius: var(--mention-input-mention-radius, var(--radius-inner)); background: var(--mention-input-mention-bg, var(--accent-subtle)); color: transparent;
   box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
 /* An empty box at the caret, one line tall, that the list is placed against. */

@@ -2979,6 +2979,100 @@
         }
       }
     },
+    "accent-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1451,
+          0.3882,
+          0.9216
+        ],
+        "hex": "#2563eb",
+        "alpha": 0.078
+      },
+      "$description": "Alias. The accent laid over whatever is behind it: selection (a selected row, day, tag or cell, an on toggle) and the brand tint (a marked line, a mention, an icon tile). The accent at 8% in light and 20% in dark; text on it is fg-accent or fg.",
+      "$extensions": {
+        "com.serupa": {
+          "themes": {
+            "blue-dark": "#2b6af233",
+            "red-light": "#b91c1c14",
+            "red-dark": "#d1383233",
+            "orange-light": "#c2410c14",
+            "orange-dark": "#c9481733",
+            "amber-light": "#b4530914",
+            "amber-dark": "#bb591533",
+            "yellow-light": "#eab30814",
+            "yellow-dark": "#facc1533",
+            "lime-light": "#4d7c0f14",
+            "lime-dark": "#53821933",
+            "green-light": "#15803d14",
+            "green-dark": "#1f864333",
+            "emerald-light": "#04785714",
+            "emerald-dark": "#18815f33",
+            "teal-light": "#0f766e14",
+            "teal-dark": "#1e7e7633",
+            "cyan-light": "#0e749014",
+            "cyan-dark": "#1b7b9733",
+            "sky-light": "#0369a114",
+            "sky-dark": "#1e77b033",
+            "indigo-light": "#4f46e514",
+            "indigo-dark": "#5d5afa33",
+            "violet-light": "#7c3aed14",
+            "violet-dark": "#8648fa33",
+            "purple-light": "#9333ea14",
+            "purple-dark": "#9a3cf233",
+            "fuchsia-light": "#a21caf14",
+            "fuchsia-dark": "#b636c333",
+            "pink-light": "#be185d14",
+            "pink-dark": "#d02f6b33",
+            "rose-light": "#be123c14",
+            "rose-dark": "#d4304d33"
+          },
+          "contrastMore": {
+            "blue-light": "#1e40af14",
+            "blue-dark": "#93c5fd33",
+            "red-light": "#7f1d1d14",
+            "red-dark": "#fca5a533",
+            "orange-light": "#7c2d1214",
+            "orange-dark": "#fdba7433",
+            "amber-light": "#78350f14",
+            "amber-dark": "#fcd34d33",
+            "yellow-light": "#713f1214",
+            "yellow-dark": "#fde04733",
+            "lime-light": "#36531414",
+            "lime-dark": "#bef26433",
+            "green-light": "#14532d14",
+            "green-dark": "#86efac33",
+            "emerald-light": "#065f4614",
+            "emerald-dark": "#6ee7b733",
+            "teal-light": "#115e5914",
+            "teal-dark": "#5eead433",
+            "cyan-light": "#164e6314",
+            "cyan-dark": "#67e8f933",
+            "sky-light": "#07598514",
+            "sky-dark": "#7dd3fc33",
+            "indigo-light": "#4338ca14",
+            "indigo-dark": "#a5b4fc33",
+            "violet-light": "#5b21b614",
+            "violet-dark": "#c4b5fd33",
+            "purple-light": "#6b21a814",
+            "purple-dark": "#d8b4fe33",
+            "fuchsia-light": "#701a7514",
+            "fuchsia-dark": "#f0abfc33",
+            "pink-light": "#9d174d14",
+            "pink-dark": "#f9a8d433",
+            "rose-light": "#88133714",
+            "rose-dark": "#fda4af33"
+          },
+          "tint": {
+            "of": "{color.accent}",
+            "light": 8,
+            "dark": 20
+          }
+        }
+      }
+    },
     "danger": {
       "$type": "color",
       "$value": "{color.red-700}",
@@ -3031,6 +3125,118 @@
           "contrastMore": {
             "light": "{sky-800}",
             "dark": "#1e77b0"
+          }
+        }
+      }
+    },
+    "danger-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7255,
+          0.1098,
+          0.1098
+        ],
+        "hex": "#b91c1c",
+        "alpha": 0.078
+      },
+      "$description": "Alias. The danger tint: a danger Alert, ErrorSummary, IconTile or event. danger at 8% in light and 20% in dark; text on it is fg-danger or fg.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#d1383233",
+          "contrastMore": {
+            "light": "#991b1b14",
+            "dark": "#d1383233"
+          },
+          "tint": {
+            "of": "{color.danger}",
+            "light": 8,
+            "dark": 20
+          }
+        }
+      }
+    },
+    "success-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0824,
+          0.502,
+          0.2392
+        ],
+        "hex": "#15803d",
+        "alpha": 0.078
+      },
+      "$description": "Alias. The success tint: a success Alert, IconTile or event. success at 8% in light and 20% in dark; text on it is fg-success or fg.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#1f864333",
+          "contrastMore": {
+            "light": "#16653414",
+            "dark": "#1f864333"
+          },
+          "tint": {
+            "of": "{color.success}",
+            "light": 8,
+            "dark": 20
+          }
+        }
+      }
+    },
+    "warning-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7059,
+          0.3255,
+          0.0353
+        ],
+        "hex": "#b45309",
+        "alpha": 0.078
+      },
+      "$description": "Alias. The warning tint: a warning Alert, IconTile, event, Stepper step, and Highlight's mark. warning at 8% in light and 20% in dark; text on it is fg-warning or fg.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#bb591533",
+          "contrastMore": {
+            "light": "#92400e14",
+            "dark": "#bb591533"
+          },
+          "tint": {
+            "of": "{color.warning}",
+            "light": 8,
+            "dark": 20
+          }
+        }
+      }
+    },
+    "info-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0118,
+          0.4118,
+          0.6314
+        ],
+        "hex": "#0369a1",
+        "alpha": 0.078
+      },
+      "$description": "Alias. The info tint: an info Alert, IconTile or event. info at 8% in light and 20% in dark; text on it is fg-info or fg.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#1e77b033",
+          "contrastMore": {
+            "light": "#07598514",
+            "dark": "#1e77b033"
+          },
+          "tint": {
+            "of": "{color.info}",
+            "light": 8,
+            "dark": 20
           }
         }
       }

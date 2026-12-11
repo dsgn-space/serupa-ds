@@ -154,7 +154,7 @@
       },
       "range-bg": {
         "$type": "color",
-        "$value": "{color.bg-selected}",
+        "$value": "{color.accent-subtle}",
         "$description": "Days between the start and end of a range (DateRangePicker).",
         "$extensions": {
           "com.serupa": {

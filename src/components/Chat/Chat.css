@@ -37,7 +37,7 @@
   border: var(--border-width-1) solid transparent; border-radius: var(--chat-bubble-radius, var(--radius-container));
   background: var(--chat-bubble-bg, var(--bg-raised-hover)); --surface-behind: var(--chat-bubble-bg, var(--bg-raised-hover)); color: var(--chat-text, var(--fg)); white-space: pre-wrap; overflow-wrap: anywhere;
 }
-.srp-chat-message--own .srp-chat-message__bubble { background: var(--chat-own-bubble-bg, var(--bg-brand-subtle)); }
+.srp-chat-message--own .srp-chat-message__bubble { background: var(--chat-own-bubble-bg, var(--accent-subtle)); }
 .srp-chat-message--failed .srp-chat-message__bubble { border-color: var(--chat-failed-border, var(--border-danger)); }
 .srp-chat-message__attachments { display: flex; flex-wrap: wrap; gap: var(--spacing-2); max-inline-size: var(--sizing-full); }
 .srp-chat-message--own .srp-chat-message__attachments { justify-content: flex-end; }

@@ -85,14 +85,14 @@ Each is an optional override: set it on the page, a container or one alert. The 
 <!-- token-table:start (made from alert.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--alert-bg-info` | `bg-info-subtle` | The background of a info alert. |
+| `--alert-bg-info` | `info-subtle` | The background of a info alert. |
 | `--alert-icon-info` | `fg-info` | The icon and the border tint of a info alert (3:1 on its background). |
-| `--alert-bg-success` | `bg-success-subtle` | The background of a success alert. |
-| `--alert-icon-success` | `bg-success` | The icon and the border tint of a success alert (3:1 on its background). |
-| `--alert-bg-warning` | `bg-warning-subtle` | The background of a warning alert. |
-| `--alert-icon-warning` | `bg-warning` | The icon and the border tint of a warning alert (3:1 on its background). |
-| `--alert-bg-danger` | `bg-danger-subtle` | The background of a danger alert. |
-| `--alert-icon-danger` | `bg-danger` | The icon and the border tint of a danger alert (3:1 on its background). |
+| `--alert-bg-success` | `success-subtle` | The background of a success alert. |
+| `--alert-icon-success` | `fg-success` | The icon and the border tint of a success alert (3:1 on its background). |
+| `--alert-bg-warning` | `warning-subtle` | The background of a warning alert. |
+| `--alert-icon-warning` | `fg-warning` | The icon and the border tint of a warning alert (3:1 on its background). |
+| `--alert-bg-danger` | `danger-subtle` | The background of a danger alert. |
+| `--alert-icon-danger` | `fg-danger` | The icon and the border tint of a danger alert (3:1 on its background). |
 | `--alert-bg-neutral` | `bg-sunken` | The background of a neutral alert. |
 | `--alert-icon-neutral` | `fg-muted` | The icon and the border tint of a neutral alert (3:1 on its background). |
 | `--alert-title-color` | `fg` | The title. |

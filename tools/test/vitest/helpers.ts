@@ -24,6 +24,23 @@ declare module 'vitest/browser' {
 // and violet (a dark one), as in tools/design-qa.mjs. Every theme's own colors are checked in tools/test/foundation.mjs.
 export const THEMES = ['blue-light', 'blue-dark', 'yellow-light', 'yellow-dark', 'violet-light', 'violet-dark'] as const;
 
+/** One translucent color laid over another (both as computed, rgb() or color(srgb …)): the rgba color the two make. */
+export function layered(top: string, under: string): string {
+  const [r, g, b, a] = rgba(top), [ur, ug, ub, ua] = rgba(under), out = a + ua * (1 - a);
+  if (!out) return 'rgba(0, 0, 0, 0)';
+  const ch = (x: number, y: number) => (x * a + y * ua * (1 - a)) / out;
+  return `rgba(${ch(r, ur)}, ${ch(g, ug)}, ${ch(b, ub)}, ${out})`;
+}
+
+/**
+ * An element's fill as the screen shows it: its background-color with the layer a state lays over it (a held fill's
+ * linear-gradient of one color, such as --fill-secondary over --accent-subtle), as one rgba color for contrast().
+ */
+export function fillOf(el: Element): string {
+  const s = getComputedStyle(el), top = /^linear-gradient\((rgba?\([^)]*\)|color\([^)]*\))/.exec(s.backgroundImage)?.[1];
+  return top ? layered(top, s.backgroundColor) : s.backgroundColor;
+}
+
 /** A CSS color (or var()) as the browser resolves it, "rgb(r, g, b)", in the page's current theme. */
 export function color(value: string): string {
   const d = document.createElement('div');
@@ -34,13 +51,15 @@ export function color(value: string): string {
   return c;
 }
 
-const channels = (c: string) => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+// A color-mix() resolves to color(srgb r g b / a) with channels from 0 to 1 (a tint: tools/tokens/tint.mjs); rgb() is 0 to 255.
+const numbers = (c: string) => { const v = (c.match(/[\d.]+(?:e-?\d+)?/g) || []).map(Number); return c.startsWith('color(srgb') ? v.map((x, i) => (i < 3 ? x * 255 : x)) : v; };
+const channels = (c: string) => numbers(c).slice(0, 3);
 const luminance = (c: string) => {
   const [r, g, b] = channels(c).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
   return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
 };
 
-const rgba = (c: string) => { const v = (c.match(/[\d.]+/g) || []).map(Number); return [v[0] ?? 0, v[1] ?? 0, v[2] ?? 0, v.length > 3 ? v[3]! : 1] as const; };
+const rgba = (c: string) => { const v = numbers(c); return [v[0] ?? 0, v[1] ?? 0, v[2] ?? 0, v.length > 3 ? v[3]! : 1] as const; };
 /** A color drawn over an opaque one, as the screen shows it: a translucent fill or edge (bg-control, border-control) over what's under it. */
 const over = (top: string, under: string) => {
   const [r, g, b, a] = rgba(top), [ur, ug, ub] = rgba(under);
