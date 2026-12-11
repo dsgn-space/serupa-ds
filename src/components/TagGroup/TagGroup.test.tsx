@@ -131,8 +131,8 @@ describe('TagGroup', () => {
     const tag = (r: Element) => r as HTMLElement;
     expect(css(tag(off)).backgroundColor).toBe(color('var(--bg-raised)'));
     await userEvent.hover(tag(off));
-    await expect.poll(() => css(tag(off)).backgroundColor).toBe(color('var(--bg-raised-hover)'));
-    expect(await press(tag(off), () => css(tag(off)).backgroundColor)).toBe(color('var(--bg-raised-pressed)'));
+    await expect.poll(() => css(tag(off)).backgroundColor).toBe(color('var(--fill-secondary)'));
+    expect(await press(tag(off), () => css(tag(off)).backgroundColor)).toBe(color('var(--fill)'));
     const picked = css(tag(on)).backgroundColor;
     await userEvent.hover(tag(on));
     await new Promise((r) => setTimeout(r, 200));

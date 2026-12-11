@@ -24,7 +24,7 @@
       },
       "bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-neutral-hover}",
+        "$value": "{color.fill}",
         "$description": "A page or arrow while it's pressed, one step past hover.",
         "$extensions": {
           "com.serupa": {

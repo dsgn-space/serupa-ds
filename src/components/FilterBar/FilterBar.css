@@ -15,8 +15,8 @@
 }
 /* The chip answers as a button does: a gray fill under the pointer, a pressed one while held and while its editor is open.
    Not one with nothing chosen yet: its dashed edge says it's a placeholder, and a fill on it too was one change too many. */
-@media (hover: hover) { .srp-filter-bar__chip:not([data-empty]):has(.srp-filter-bar__edit:hover) { background: var(--filter-bar-chip-bg-hover, var(--bg-raised-hover)); } }
-.srp-filter-bar__chip:not([data-empty]):has(.srp-filter-bar__edit:active, .srp-filter-bar__edit[aria-expanded="true"]) { background: var(--filter-bar-chip-open, var(--bg-raised-pressed)); }
+@media (hover: hover) { .srp-filter-bar__chip:not([data-empty]):has(.srp-filter-bar__edit:hover) { background: var(--filter-bar-chip-bg-hover, var(--fill-secondary)); } }
+.srp-filter-bar__chip:not([data-empty]):has(.srp-filter-bar__edit:active, .srp-filter-bar__edit[aria-expanded="true"]) { background: var(--filter-bar-chip-open, var(--fill)); }
 @media (prefers-reduced-motion: reduce) { .srp-filter-bar__chip { transition: none; } }
 .srp-filter-bar__chip:where([data-empty]) { border-style: dashed; }
 .srp-filter-bar__edit {

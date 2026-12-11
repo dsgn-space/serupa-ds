@@ -19,7 +19,7 @@
   background: var(--toggle-button-bg-pressed-held, var(--bg-selected-pressed)); color: var(--toggle-button-text-pressed-held, var(--fg-brand-hover));
 }
 .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]):is(:disabled, [aria-disabled="true"]) {
-  background: var(--toggle-button-bg-pressed-disabled, var(--bg-raised-hover)); color: var(--toggle-button-text-pressed-disabled, var(--fg-muted));
+  background: var(--toggle-button-bg-pressed-disabled, var(--fill-secondary)); color: var(--toggle-button-text-pressed-disabled, var(--fg-muted));
   --srp-btn-depth: var(--shadow-none);
 }
 .srp-toggle-button.srp-btn--outline.srp-toggle-button:where([aria-pressed="true"]):is(:disabled, [aria-disabled="true"]) { border-color: var(--toggle-button-border-pressed-disabled, var(--border-strong)); }

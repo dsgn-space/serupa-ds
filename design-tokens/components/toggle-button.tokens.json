@@ -54,7 +54,7 @@
       },
       "bg-pressed-disabled": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "The background while on and disabled.",
         "$extensions": {
           "com.serupa": {

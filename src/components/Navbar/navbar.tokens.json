@@ -74,7 +74,7 @@
       },
       "link-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "A link's background on hover: zinc-100 in light, like the current page's; only the current page draws the bar.",
         "$extensions": {
           "com.serupa": {
@@ -82,13 +82,33 @@
           }
         }
       },
+      "link-surface-hover": {
+        "$type": "color",
+        "$value": "{color.bg-raised-hover}",
+        "$description": "The solid color a hovered item stands for, for the rings that cut an avatar or badge out of it. The hover itself is a translucent fill over the resting color.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--navbar-link-surface-hover"
+          }
+        }
+      },
       "menu-link-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-overlay-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "A link in a menu panel on hover: the raised hover step, since the panel floats.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--navbar-menu-link-bg-hover"
+          }
+        }
+      },
+      "menu-link-surface-hover": {
+        "$type": "color",
+        "$value": "{color.bg-overlay-hover}",
+        "$description": "The solid color a hovered item stands for, for the rings that cut an avatar or badge out of it. The hover itself is a translucent fill over the resting color.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--navbar-menu-link-surface-hover"
           }
         }
       },
@@ -104,7 +124,7 @@
       },
       "link-bg-active-hover": {
         "$type": "color",
-        "$value": "{color.bg-neutral-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "The current page's link background under the pointer: one step past its rest.",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +154,7 @@
       },
       "link-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-raised-pressed}",
+        "$value": "{color.fill}",
         "$description": "A link's fill while it's held down.",
         "$extensions": {
           "com.serupa": {

@@ -124,7 +124,7 @@
       },
       "option-bg-active": {
         "$type": "color",
-        "$value": "{color.bg-overlay-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "The option under the pointer or the keyboard, as Combobox's.",
         "$extensions": {
           "com.serupa": {

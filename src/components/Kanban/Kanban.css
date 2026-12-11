@@ -54,7 +54,7 @@
 .srp-kanban:focus-visible { outline: var(--focus-ring-width) solid var(--kanban-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 /* The handle answers a pointer as SortableList's does: the secondary fill on hover, a step darker while held. A picked-up handle keeps its own fill. */
 @media (hover: hover) { .srp-kanban__handle:hover:not([aria-pressed="true"]) { color: var(--kanban-text, var(--fg)); background: var(--kanban-handle-bg-hover, var(--bg-neutral)); } }
-.srp-kanban__handle:active:not([aria-pressed="true"]) { color: var(--kanban-text, var(--fg)); background: var(--kanban-handle-bg-pressed, var(--bg-neutral-hover)); transition-duration: var(--duration-0); }
+.srp-kanban__handle:active:not([aria-pressed="true"]) { color: var(--kanban-text, var(--fg)); background: var(--kanban-handle-bg-pressed, var(--fill)); transition-duration: var(--duration-0); }
 .srp-kanban__handle { transition: background-color var(--motion-hover) var(--ease-move), color var(--motion-hover) var(--ease-move); }
 @media (prefers-reduced-motion: reduce) { .srp-kanban__handle { transition: none; } }
 .srp-kanban__handle[aria-pressed="true"] { background: var(--kanban-handle-active, var(--bg-selected)); color: var(--kanban-text, var(--fg)); }

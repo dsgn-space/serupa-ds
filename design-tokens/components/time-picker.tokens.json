@@ -74,7 +74,7 @@
       },
       "option-bg-active": {
         "$type": "color",
-        "$value": "{color.bg-overlay-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "The highlighted time (pointer or keyboard).",
         "$extensions": {
           "com.serupa": {

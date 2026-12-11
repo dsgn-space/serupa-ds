@@ -154,7 +154,7 @@ Each is an optional override: set it on the page, a container or one dialog. The
 <!-- token-table:start (made from dialog.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--dialog-row-bg-hover` | `bg-overlay-hover` | A List or InlineEdit row in the dialog, hovered or selected: a step up from its surface in dark |
+| `--dialog-row-bg-hover` | `fill-secondary` | A List or InlineEdit row in the dialog, hovered or selected: a step up from its surface in dark |
 | `--dialog-bg` | `bg-overlay` | The panel's background. |
 | `--dialog-text` | `fg` | The panel's text: the body and the footer. |
 | `--dialog-overlay` | `backdrop` | The dimmed backdrop over the page. |

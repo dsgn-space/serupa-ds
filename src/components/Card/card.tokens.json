@@ -4,7 +4,7 @@
     "color": {
       "row-bg-hover-elevated": {
         "$type": "color",
-        "$value": "{color.bg-overlay-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "A List or InlineEdit row on an elevated card, hovered or selected: a step up from the card in dark",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "row-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "A List or InlineEdit row on the card, hovered or selected",
         "$extensions": {
           "com.serupa": {

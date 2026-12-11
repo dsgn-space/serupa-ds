@@ -64,7 +64,7 @@
       },
       "trigger-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-raised-pressed}",
+        "$value": "{color.fill}",
         "$description": "A title's fill while it's held down.",
         "$extensions": {
           "com.serupa": {

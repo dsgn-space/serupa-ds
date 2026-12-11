@@ -34,7 +34,7 @@
       },
       "option-bg-active": {
         "$type": "color",
-        "$value": "{color.bg-overlay-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "The highlighted option (hover or arrow keys).",
         "$extensions": {
           "com.serupa": {

@@ -26,9 +26,9 @@
   border-radius: var(--radius-control); cursor: var(--cursor-interactive); touch-action: manipulation; -webkit-user-select: none; user-select: none;
 }
 .srp-command-palette__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
-.srp-command-palette__option:where([data-active]) { background: var(--command-palette-option-bg-active, var(--bg-overlay-hover)); box-shadow: inset var(--srp-bar) 0 0 var(--command-palette-indicator-active, var(--fg)); }
+.srp-command-palette__option:where([data-active]) { background: var(--command-palette-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--command-palette-indicator-active, var(--fg)); }
 /* Held down: one step past the highlight, as a Menu item is, so a press shows before the palette closes. */
-.srp-command-palette__option:active:not([data-disabled]) { background: var(--command-palette-option-bg-pressed, var(--bg-raised-pressed)); }
+.srp-command-palette__option:active:not([data-disabled]) { background: var(--command-palette-option-bg-pressed, var(--fill)); }
 .srp-command-palette__option:where([data-disabled]), .srp-command-palette__option:where([data-disabled]) * { color: var(--command-palette-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-command-palette__option:where([data-disabled]), .srp-command-palette__option:where([data-disabled]) * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 .srp-command-palette__icon { display: inline-flex; flex: none; color: var(--command-palette-muted, var(--fg-muted)); }

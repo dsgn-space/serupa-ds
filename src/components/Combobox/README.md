@@ -160,8 +160,8 @@ Each is an optional override: set it on the page, a container or one combobox. T
 | `--combobox-listbox-bg` | `bg-overlay` | The list's background. |
 | `--combobox-listbox-border` | `border-raised` | The list's outline. |
 | `--combobox-option-color` | `fg` | An option's label. |
-| `--combobox-option-bg-active` | `bg-overlay-hover` | The highlighted option (hover or arrow keys). Its second line turns to `text` on it. |
-| `--combobox-option-bg-pressed` | `bg-raised-pressed` | An option while it's held down, one step past option-bg-active, as a Menu item is. |
+| `--combobox-option-bg-active` | `fill-secondary` | The highlighted option (hover or arrow keys). Its second line turns to `text` on it. |
+| `--combobox-option-bg-pressed` | `fill` | An option while it's held down, one step past option-bg-active, as a Menu item is. |
 | `--combobox-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
 | `--combobox-description-color` | `fg-muted` | An option's second line, the group headings, and the empty and loading messages. |
 | `--combobox-check` | `fg-accent` | The check next to the selected option. |

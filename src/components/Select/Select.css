@@ -93,9 +93,9 @@
     background: transparent; color: var(--select-text, var(--fg)); cursor: var(--cursor-interactive); touch-action: manipulation; outline: none;
   }
   .srp-select__field option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
-  .srp-select__field option:focus-visible:not(:disabled) { background: var(--select-option-bg-active, var(--bg-overlay-hover)); box-shadow: inset var(--srp-bar) 0 0 var(--select-option-indicator, var(--fg)); }
+  .srp-select__field option:focus-visible:not(:disabled) { background: var(--select-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--select-option-indicator, var(--fg)); }
   @media (hover: hover) {
-    .srp-select__field option:hover:not(:disabled) { background: var(--select-option-bg-active, var(--bg-overlay-hover)); box-shadow: inset var(--srp-bar) 0 0 var(--select-option-indicator, var(--fg)); }
+    .srp-select__field option:hover:not(:disabled) { background: var(--select-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--select-option-indicator, var(--fg)); }
   }
   /* The tick: Combobox's own (the Material check, drawn as a clip-path shape), at the end of the row, so an option's
      text lines up with the field's text as Combobox's does. The row runs reversed and packs to its start, so the tick

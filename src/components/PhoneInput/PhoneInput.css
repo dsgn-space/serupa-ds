@@ -57,7 +57,7 @@
 }
 @media (pointer: coarse) { .srp-phone-input__option { min-height: var(--spacing-11); } }   /* 44px to pick on a touch screen */
 .srp-phone-input__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
-.srp-phone-input__option:where([data-active]) { background: var(--phone-input-option-bg-active, var(--bg-overlay-hover)); box-shadow: inset var(--srp-bar) 0 0 var(--phone-input-option-indicator, var(--fg)); }
+.srp-phone-input__option:where([data-active]) { background: var(--phone-input-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--phone-input-option-indicator, var(--fg)); }
 .srp-phone-input__name { flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }
 .srp-phone-input__code { flex: none; color: var(--phone-input-muted, var(--fg-muted)); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 .srp-phone-input__option:where([data-active]) .srp-phone-input__code { color: var(--phone-input-option-color, var(--fg)); }   /* 4.5:1 on the highlight */

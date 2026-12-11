@@ -145,13 +145,15 @@ Each is an optional override: set it on the page, a container or one navbar. The
 | `--navbar-link-text` | `fg-muted` | A link (4.5:1 on bg and link-bg-hover). |
 | `--navbar-link-text-hover` | `fg` | A link on hover. |
 | `--navbar-link-text-active` | `fg` | The current page's link. |
-| `--navbar-link-bg-hover` | `bg-raised-hover` | A link's background on hover: zinc-100 in light, like the current page's; only the current page draws the bar. |
-| `--navbar-menu-link-bg-hover` | `bg-overlay-hover` | A link in a menu panel on hover: the raised hover step, since the panel floats. |
+| `--navbar-link-bg-hover` | `fill-secondary` | A link's background on hover: zinc-100 in light, like the current page's; only the current page draws the bar. |
+| `--navbar-link-surface-hover` | `bg-raised-hover` | The solid color a hovered item stands for, for the rings that cut an avatar or badge out of it. The hover itself is a translucent fill over the resting color. |
+| `--navbar-menu-link-bg-hover` | `fill-secondary` | A link in a menu panel on hover: the raised hover step, since the panel floats. |
+| `--navbar-menu-link-surface-hover` | `bg-overlay-hover` | The solid color a hovered item stands for, for the rings that cut an avatar or badge out of it. The hover itself is a translucent fill over the resting color. |
 | `--navbar-link-bg-active` | `bg-neutral` | The current page's link background. |
-| `--navbar-link-bg-active-hover` | `bg-neutral-hover` | The current page's link background under the pointer: one step past its rest. |
+| `--navbar-link-bg-active-hover` | `fill-secondary` | The current page's link background under the pointer: one step past its rest. |
 | `--navbar-link-indicator` | `fg` | The 2px bar under the current page's link (at the start of a menu link), which hover never draws. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--navbar-focus-ring` | `focus-ring` | The keyboard focus ring. |
-| `--navbar-link-bg-pressed` | `bg-raised-pressed` | A link's fill while it's held down. |
+| `--navbar-link-bg-pressed` | `fill` | A link's fill while it's held down. |
 | `--navbar-menu-bg` | `bg-overlay` | A dropdown panel's background (NavbarMenu). |
 | `--navbar-menu-border` | `border` | A dropdown panel's border. |
 | `--navbar-menu-title-text` | `fg-muted` | A group's title in a dropdown panel (4.5:1 on menu-bg). |

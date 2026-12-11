@@ -97,7 +97,7 @@
 .srp-tabs__close { display: inline-flex; flex: none; align-items: center; justify-content: center; inline-size: var(--spacing-6); block-size: var(--spacing-6); margin-inline-end: calc(var(--spacing-0) - var(--spacing-1\.5)); border-radius: var(--tabs-close-radius, var(--radius-inner)); color: inherit; cursor: var(--cursor-interactive); transition: color var(--motion-hover) var(--ease-move), background-color var(--motion-hover) var(--ease-move); }
 .srp-tabs__close .srp-icon { font-size: var(--spacing-4); }
 @media (hover: hover) { .srp-tabs__close:hover { background: var(--tabs-close-bg-hover, var(--bg-neutral)); color: var(--tabs-text-hover, var(--fg)); } }
-.srp-tabs__tab:not(:disabled) .srp-tabs__close:active { background: var(--tabs-close-bg-pressed, var(--bg-neutral-hover)); color: var(--tabs-text-hover, var(--fg)); transition-duration: var(--duration-0); }
+.srp-tabs__tab:not(:disabled) .srp-tabs__close:active { background: var(--tabs-close-bg-pressed, var(--fill)); color: var(--tabs-text-hover, var(--fg)); transition-duration: var(--duration-0); }
 .srp-tabs__tab:disabled .srp-tabs__close { cursor: var(--cursor-disabled); }
 /* The tab list and its + side by side: the list scrolls, the + stays. */
 .srp-tabs__bar { display: flex; align-items: center; gap: var(--tabs-gap, var(--spacing-1)); min-inline-size: var(--spacing-0); }
@@ -117,7 +117,7 @@
 
 /* pill */
 @media (hover: hover) { .srp-tabs--pill .srp-tabs__tab:hover:not(:disabled):not([aria-selected="true"], [aria-current="page"]) { background: var(--tabs-pill-bg-hover, var(--bg-neutral)); } }
-.srp-tabs--pill .srp-tabs__tab:active:not(:disabled):not([aria-selected="true"], [aria-current="page"]) { background: var(--tabs-pill-bg-pressed, var(--bg-neutral-hover)); }
+.srp-tabs--pill .srp-tabs__tab:active:not(:disabled):not([aria-selected="true"], [aria-current="page"]) { background: var(--tabs-pill-bg-pressed, var(--fill)); }
 /* The fill is a layer of its own under the label, so it can slide from the tab selected before (below). */
 .srp-tabs--pill .srp-tabs__tab { isolation: isolate; }
 .srp-tabs--pill .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"]) { color: var(--tabs-pill-text-selected, var(--fg-on-accent)); }

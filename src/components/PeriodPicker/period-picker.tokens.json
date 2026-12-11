@@ -134,7 +134,7 @@
       },
       "period-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-neutral-hover}",
+        "$value": "{color.fill}",
         "$description": "A period while pressed.",
         "$extensions": {
           "com.serupa": {

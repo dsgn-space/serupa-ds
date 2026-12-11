@@ -104,7 +104,7 @@ Each is an optional override: set it on the page, a container or one list. The l
 | `--sortable-list-handle` | `fg-muted` | The handle (3:1 on the row). |
 | `--sortable-list-handle-active` | `fg` | The handle on hover and while its row moves. |
 | `--sortable-list-handle-bg-hover` | `bg-neutral` | The handle's background on hover. |
-| `--sortable-list-handle-bg-pressed` | `bg-neutral-hover` | The drag handle's background while it's held down, one step past hover. |
+| `--sortable-list-handle-bg-pressed` | `fill` | The drag handle's background while it's held down, one step past hover. |
 | `--sortable-list-focus-ring` | `focus-ring` | The handle's keyboard focus ring. |
 | `--sortable-list-item-shadow-active` | `elevation-raised` | The raised look of the row being moved. |
 | `--sortable-list-item-radius` | `radius-control` | A row's corners (6px). |

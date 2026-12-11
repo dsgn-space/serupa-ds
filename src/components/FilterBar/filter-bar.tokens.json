@@ -44,7 +44,7 @@
       },
       "chip-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "A chip's fill under the pointer.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "chip-open": {
         "$type": "color",
-        "$value": "{color.bg-raised-pressed}",
+        "$value": "{color.fill}",
         "$description": "A chip's fill while held and while its editor is open (its text keeps 4.5:1 on it).",
         "$extensions": {
           "com.serupa": {

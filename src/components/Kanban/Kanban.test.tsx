@@ -69,7 +69,7 @@ describe('Kanban', () => {
     await expect.poll(() => css(b).backgroundColor).toBe(color('var(--bg-neutral)'));
     check('hover');
     await press(b, async () => {
-      await expect.poll(() => css(b).backgroundColor).toBe(color('var(--bg-neutral-hover)'));
+      await expect.poll(() => css(b).backgroundColor).toBe(color('var(--fill)'));
       check('held');
     });
     expect(low).toEqual([]);

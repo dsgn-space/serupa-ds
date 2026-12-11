@@ -108,8 +108,8 @@ Each is an optional override: set it on the page, a container or one InlineEdit.
 | `--inline-edit-text-disabled` | `fg-muted` | The text of a disabled InlineEdit. |
 | `--inline-edit-icon` | `fg-muted` | The pencil. |
 | `--inline-edit-text-muted-shaded` | `fg-secondary` | The placeholder and pencil icon on the hovered button, where `fg-muted` would fall under 4.5:1 on the shaded fill. |
-| `--inline-edit-bg-hover` | `bg-raised-hover` | The button's background on hover. |
-| `--inline-edit-bg-pressed` | `bg-raised-pressed` | The button's background while pressed, one step past hover. |
+| `--inline-edit-bg-hover` | `fill-secondary` | The button's background on hover. |
+| `--inline-edit-bg-pressed` | `fill` | The button's background while pressed, one step past hover. |
 | `--inline-edit-error` | `fg-danger` | The validation message. |
 | `--inline-edit-focus-ring` | `focus-ring` | The button's keyboard focus ring. |
 | `--inline-edit-radius` | `radius-control` | The button's corners (6px). |

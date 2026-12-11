@@ -24,7 +24,7 @@
       },
       "item-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "A row's background on hover: zinc-100 in light, like the selected row's.",
         "$extensions": {
           "com.serupa": {
@@ -32,9 +32,19 @@
           }
         }
       },
-      "item-bg-selected": {
+      "item-surface-hover": {
         "$type": "color",
         "$value": "{color.bg-raised-hover}",
+        "$description": "The solid color a hovered item stands for, for the rings that cut an avatar or badge out of it. The hover itself is a translucent fill over the resting color.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--tree-view-item-surface-hover"
+          }
+        }
+      },
+      "item-bg-selected": {
+        "$type": "color",
+        "$value": "{color.fill-secondary}",
         "$description": "The picked row's background.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +84,7 @@
       },
       "item-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-raised-pressed}",
+        "$value": "{color.fill}",
         "$description": "A row's fill while it's held down.",
         "$extensions": {
           "com.serupa": {

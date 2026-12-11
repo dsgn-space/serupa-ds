@@ -34,11 +34,11 @@
 .srp-tree-view__label { -webkit-user-select: text; user-select: text; }
 /* 44px to press on a touch screen, as Menu's items, and held at that height while out of view. */
 @media (pointer: coarse) { .srp-tree-view__row { min-height: max(var(--tree-view-item-height, var(--control-height-md)), var(--spacing-11)); contain-intrinsic-block-size: auto calc(max(var(--tree-view-item-height, var(--control-height-md)), var(--spacing-11)) - var(--spacing-2)); } }
-@media (hover: hover) { .srp-tree-view__row:hover { background: var(--tree-view-item-bg-hover, var(--bg-raised-hover)); --surface-behind: var(--tree-view-item-bg-hover, var(--bg-raised-hover)); } }
+@media (hover: hover) { .srp-tree-view__row:hover { background: var(--tree-view-item-bg-hover, var(--fill-secondary)); --surface-behind: var(--tree-view-item-surface-hover, var(--bg-raised-hover)); } }
 /* Pressed: one step past hover while held, at once. Not on the picked row or a disabled one. */
-.srp-tree-view__item:not([data-selected], [data-disabled]) > .srp-tree-view__row:active { background: var(--tree-view-item-bg-pressed, var(--bg-raised-pressed)); }
+.srp-tree-view__item:not([data-selected], [data-disabled]) > .srp-tree-view__row:active { background: var(--tree-view-item-bg-pressed, var(--fill)); }
 .srp-tree-view__item:where([data-selected]) > .srp-tree-view__row {
-  background: var(--tree-view-item-bg-selected, var(--bg-raised-hover));
+  background: var(--tree-view-item-bg-selected, var(--fill-secondary));
   box-shadow: inset var(--srp-bar) 0 0 var(--tree-view-item-indicator, var(--fg));
 }
 .srp-tree-view__item:focus-visible > .srp-tree-view__row { outline: var(--focus-ring-width) solid var(--tree-view-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
