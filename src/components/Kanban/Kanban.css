@@ -57,7 +57,7 @@
 .srp-kanban__handle:active:not([aria-pressed="true"]) { color: var(--kanban-text, var(--fg)); background: var(--kanban-handle-bg-pressed, var(--fill)); transition-duration: var(--duration-0); }
 .srp-kanban__handle { transition: background-color var(--motion-hover) var(--ease-move), color var(--motion-hover) var(--ease-move); }
 @media (prefers-reduced-motion: reduce) { .srp-kanban__handle { transition: none; } }
-.srp-kanban__handle[aria-pressed="true"] { background: var(--kanban-handle-active, var(--bg-selected)); color: var(--kanban-text, var(--fg)); }
+.srp-kanban__handle[aria-pressed="true"] { background: var(--kanban-handle-active, var(--accent-subtle)); color: var(--kanban-text, var(--fg)); }
 .srp-kanban--moving .srp-kanban__handle { cursor: var(--cursor-grabbing); }
 .srp-kanban__menu { flex: none; }
 .srp-kanban__loading > .srp-skeleton { flex: auto; }

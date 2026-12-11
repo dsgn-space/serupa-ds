@@ -174,7 +174,7 @@
       },
       "option-on": {
         "$type": "color",
-        "$value": "{color.bg-selected}",
+        "$value": "{color.accent-subtle}",
         "$description": "The highlighted option in each column.",
         "$extensions": {
           "com.serupa": {

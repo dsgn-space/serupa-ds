@@ -140,7 +140,7 @@ Each is an optional override: set it on the page, a container or one CascadeSele
 | `--cascade-select-divider` | `border` | The line between columns. |
 | `--cascade-select-option-hover` | `fill-secondary` | An option under the pointer, as Combobox's and Menu's. |
 | `--cascade-select-option-bg-pressed` | `fill` | An option's background while it's held down, one step past hover. |
-| `--cascade-select-option-on` | `bg-selected` | The highlighted option in each column. |
+| `--cascade-select-option-on` | `accent-subtle` | The highlighted option in each column. |
 | `--cascade-select-option-indicator` | `border-brand` | The bar at the start of each option on the chosen path, shown only with more contrast, as in menus (3:1 on option-on). |
 | `--cascade-select-border-disabled` | `border-control` | Disabled: the edge. |
 | `--cascade-select-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |

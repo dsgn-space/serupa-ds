@@ -2,7 +2,7 @@ import * as React from 'react';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, color, contrast } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, fillOf, layered } from '../../../tools/test/vitest/helpers';
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup';
 import { ToggleButton } from './ToggleButton';
 
@@ -35,12 +35,12 @@ describe('ToggleButton', () => {
     expect(ref.current).toBe(e);
   });
 
-  test('pressing it turns it on: aria-pressed="true", primary-subtle with primary text and border; hover keeps the pressed colors; Space turns it off again', async () => {
+  test('pressing it turns it on: aria-pressed="true", accent-subtle with accent text and border; hover keeps the pressed colors; Space turns it off again', async () => {
     await render(<Formatting />);
     await userEvent.click(el('tbold'));
     const s = getComputedStyle(el('tbold')), on = [s.backgroundColor, s.color, s.borderTopColor];
     expect(pressed('tbold')).toBe('true');
-    expect(on).toEqual([color('var(--bg-brand-subtle)'), color('var(--fg-accent)'), color('var(--fg-accent)')]);
+    expect(on).toEqual([color('var(--accent-subtle)'), color('var(--fg-accent)'), color('var(--fg-accent)')]);
     await userEvent.hover(el('tbold'));
     expect(getComputedStyle(el('tbold')).backgroundColor).toBe(on[0]);
     el('tbold').focus();
@@ -48,7 +48,7 @@ describe('ToggleButton', () => {
     expect(pressed('tbold')).toBe('false');
   });
 
-  test('held down, an on toggle steps past its fill (primary-subtle-pressed, primary-hover text at 4.5:1), as every Button variant does, in every theme', async () => {
+  test('held down, an on toggle steps past its fill (fill-secondary laid over accent-subtle, fg-brand-hover text at 4.5:1), as every Button variant does, in every theme', async () => {
     await render(<Formatting />);
     const bad: string[] = [];
     for (const th of THEMES) {
@@ -56,9 +56,9 @@ describe('ToggleButton', () => {
       for (const id of ['titalic', 'tghost']) {
         const rest = getComputedStyle(el(id)).backgroundColor;
         el(id).setAttribute('data-pressed', '');
-        const s = getComputedStyle(el(id));
-        if (s.backgroundColor !== color('var(--bg-brand-subtle-pressed)') || s.backgroundColor === rest) bad.push(`${th} ${id} fill ${s.backgroundColor}`);
-        if (contrast(s.color, s.backgroundColor) < 4.5) bad.push(`${th} ${id} text ${contrast(s.color, s.backgroundColor).toFixed(2)}`);
+        const s = getComputedStyle(el(id)), bg = fillOf(el(id));
+        if (bg !== layered(color('var(--fill-secondary)'), color('var(--accent-subtle)')) || bg === rest) bad.push(`${th} ${id} fill ${bg}`);
+        if (contrast(s.color, bg) < 4.5) bad.push(`${th} ${id} text ${contrast(s.color, bg).toFixed(2)}`);
         el(id).removeAttribute('data-pressed');
       }
     }

@@ -72,15 +72,15 @@ Each is an optional override: set it on the page, a container or one tile. The l
 | --- | --- | --- |
 | `--icon-tile-neutral-bg` | `bg-neutral` | A neutral tile's fill. |
 | `--icon-tile-neutral-icon` | `fg-muted` | A neutral tile's icon (3:1 on its fill). |
-| `--icon-tile-primary-bg` | `bg-brand-subtle` | A primary tile's fill. |
+| `--icon-tile-primary-bg` | `accent-subtle` | A primary tile's fill. |
 | `--icon-tile-primary-icon` | `fg-accent` | A primary tile's icon (3:1 on its fill). |
-| `--icon-tile-success-bg` | `bg-success-subtle` | A success tile's fill. |
+| `--icon-tile-success-bg` | `success-subtle` | A success tile's fill. |
 | `--icon-tile-success-icon` | `fg-success` | A success tile's icon (3:1 on its fill). |
-| `--icon-tile-warning-bg` | `bg-warning-subtle` | A warning tile's fill. |
+| `--icon-tile-warning-bg` | `warning-subtle` | A warning tile's fill. |
 | `--icon-tile-warning-icon` | `fg-warning` | A warning tile's icon (3:1 on its fill). |
-| `--icon-tile-danger-bg` | `bg-danger-subtle` | A danger tile's fill. |
+| `--icon-tile-danger-bg` | `danger-subtle` | A danger tile's fill. |
 | `--icon-tile-danger-icon` | `fg-danger` | A danger tile's icon (3:1 on its fill). |
-| `--icon-tile-info-bg` | `bg-info-subtle` | An info tile's fill. |
+| `--icon-tile-info-bg` | `info-subtle` | An info tile's fill. |
 | `--icon-tile-info-icon` | `fg-info` | An info tile's icon (3:1 on its fill). |
 | `--icon-tile-radius` | `radius-surface` | The corners at sizes md and lg (8px). |
 | `--icon-tile-radius-sm` | `radius-control` | The corners at size sm (6px). |

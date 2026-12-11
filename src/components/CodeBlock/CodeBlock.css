@@ -47,7 +47,7 @@
   user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums;
 }
 .srp-code-block__line--marked {
-  background: var(--code-block-mark-bg, var(--bg-brand-subtle)); color: inherit;
+  background: var(--code-block-mark-bg, var(--accent-subtle)); color: inherit;
   box-shadow: inset var(--border-width-2) 0 0 var(--code-block-mark-bar, var(--border-brand));
 }
 /* text-muted is under 4.5:1 on the tint in Blue Light, so a marked line's number takes the code's color. */

@@ -84,7 +84,7 @@
       },
       "danger-bg-active": {
         "$type": "color",
-        "$value": "{color.bg-danger-subtle}",
+        "$value": "{color.danger-subtle}",
         "$description": "A highlighted destructive item's background.",
         "$extensions": {
           "com.serupa": {

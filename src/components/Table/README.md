@@ -194,7 +194,7 @@ Each is an optional override: set it on the page, a container or one table's fra
 | `--table-row-indicator-selected` | `fg` | The bar at the start of a selected row. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--table-focus-ring` | `focus-ring` | The keyboard focus ring (sort buttons, a scrolling table). |
 | `--table-sort-bg-pressed` | `bg-raised-pressed` | A sortable header's fill while it's held down. |
-| `--table-action-bar-bg` | `bg-brand-subtle` | TableActionBar's background. |
+| `--table-action-bar-bg` | `accent-subtle` | TableActionBar's background. |
 | `--table-action-bar-text` | `fg` | TableActionBar's count (4.5:1 on its background). |
 | `--table-resize-active` | `border-brand` | A column's resize handle on hover, while dragged and on focus. |
 

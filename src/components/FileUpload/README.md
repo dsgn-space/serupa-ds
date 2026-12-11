@@ -121,7 +121,7 @@ Each is an optional override: set it on the page, a container or one upload. The
 | `--file-upload-zone-border` | `border-control` | The drop area's dashed outline: a field's border, which darkens under the pointer (zone-border-hover). Its words and the Choose button mark it, as a field's label does. |
 | `--file-upload-zone-border-hover` | `border-control-hover` | The drop area's outline while the pointer is over it (a click there browses for files). |
 | `--file-upload-zone-bg-pressed` | `bg-control-sunken-hover` | The drop area's fill while pressed (a click there browses for files), a step past its sunken fill. |
-| `--file-upload-zone-bg-active` | `bg-selected` | The drop area while files are dragged over it. |
+| `--file-upload-zone-bg-active` | `accent-subtle` | The drop area while files are dragged over it. |
 | `--file-upload-zone-border-active` | `border-brand` | Its outline then. |
 | `--file-upload-zone-border-invalid` | `border-danger` | The drop area's outline when invalid (dashed, as at rest; 3:1 on the surface). |
 | `--file-upload-icon-color` | `fg-muted` | The upload icon and file icons (3:1). |

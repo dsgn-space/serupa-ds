@@ -119,17 +119,17 @@ Each is an optional override: set it on the page, a container or one EventCalend
 | `--event-calendar-today` | `fg-accent` | Today's date, in the month and the agenda. |
 | `--event-calendar-border` | `border` | The lines between days. |
 | `--event-calendar-focus-ring` | `focus-ring` | The focus ring on a day and an event. |
-| `--event-calendar-event-bg` | `bg-brand-subtle` | A primary event's fill (other tones use their own subtle color). |
+| `--event-calendar-event-bg` | `accent-subtle` | A primary event's fill (other tones use their own subtle color). |
 | `--event-calendar-event-text` | `fg` | An event's time and title (4.5:1 on each tone's fill). |
 | `--event-calendar-event-tone` | `fg-accent` | The bar at the start of an event with no tone. |
 | `--event-calendar-info-tone` | `fg-info` | The bar at the start of a tone="info" event. |
-| `--event-calendar-info-bg` | `bg-info-subtle` | The fill of a tone="info" event (its text stays event-text, 4.5:1 on it). |
+| `--event-calendar-info-bg` | `info-subtle` | The fill of a tone="info" event (its text stays event-text, 4.5:1 on it). |
 | `--event-calendar-success-tone` | `bg-success` | The bar at the start of a tone="success" event. |
-| `--event-calendar-success-bg` | `bg-success-subtle` | The fill of a tone="success" event (its text stays event-text, 4.5:1 on it). |
+| `--event-calendar-success-bg` | `success-subtle` | The fill of a tone="success" event (its text stays event-text, 4.5:1 on it). |
 | `--event-calendar-warning-tone` | `bg-warning` | The bar at the start of a tone="warning" event. |
-| `--event-calendar-warning-bg` | `bg-warning-subtle` | The fill of a tone="warning" event (its text stays event-text, 4.5:1 on it). |
+| `--event-calendar-warning-bg` | `warning-subtle` | The fill of a tone="warning" event (its text stays event-text, 4.5:1 on it). |
 | `--event-calendar-danger-tone` | `bg-danger` | The bar at the start of a tone="danger" event. |
-| `--event-calendar-danger-bg` | `bg-danger-subtle` | The fill of a tone="danger" event (its text stays event-text, 4.5:1 on it). |
+| `--event-calendar-danger-bg` | `danger-subtle` | The fill of a tone="danger" event (its text stays event-text, 4.5:1 on it). |
 | `--event-calendar-more-bg-hover` | `bg-raised-hover` | "+N more" under the pointer. |
 | `--event-calendar-more-bg-pressed` | `bg-raised-pressed` | The "+N more" button's background while it's held down, one step past hover. |
 | `--event-calendar-now` | `border-brand` | The line across today at the time now, in the week and day views. |

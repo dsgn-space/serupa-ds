@@ -26,8 +26,8 @@
       },
       "divider": {
         "$type": "number",
-        "$value": "{opacity.opacity-40}",
-        "$description": "Strength of the edge between two attached primary buttons, in their text color (40%). Set `0%` for none.",
+        "$value": "{opacity.opacity-75}",
+        "$description": "Strength of the edge between two attached primary buttons, in their text color (75%, for 3:1 on the fill). Set `0%` for none.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-group-divider"

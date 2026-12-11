@@ -19,6 +19,7 @@
   --accent: var(--green-700);
   --fg-accent: var(--green-700);
   --fg-on-accent: var(--white);
+  --accent-subtle: #15803d14;
   --border-brand: var(--green-700);
   --focus-ring: var(--green-600);
   --srp-more-bg-brand: var(--green-900);
@@ -31,6 +32,7 @@
   --srp-more-accent: var(--green-900);
   --srp-more-fg-accent: var(--green-900);
   --srp-more-fg-on-accent: var(--white);
+  --srp-more-accent-subtle: #14532d14;
   --srp-more-border-brand: var(--green-900);
   --srp-more-focus-ring: var(--green-700);
 }
@@ -52,6 +54,7 @@
   --accent: #1f8643;
   --fg-accent: var(--green-400);
   --fg-on-accent: var(--white);
+  --accent-subtle: #1f864333;
   --border-brand: #1f8643;
   --focus-ring: var(--green-400);
   --srp-more-bg-brand: var(--green-300);
@@ -64,6 +67,7 @@
   --srp-more-accent: var(--green-300);
   --srp-more-fg-accent: var(--green-300);
   --srp-more-fg-on-accent: var(--green-950);
+  --srp-more-accent-subtle: #86efac33;
   --srp-more-border-brand: var(--green-300);
   --srp-more-focus-ring: var(--green-300);
 }
@@ -85,6 +89,7 @@
   --accent: light-dark(var(--green-700), #1f8643);
   --fg-accent: light-dark(var(--green-700), var(--green-400));
   --fg-on-accent: var(--white);
+  --accent-subtle: light-dark(#15803d14, #1f864333);
   --border-brand: light-dark(var(--green-700), #1f8643);
   --focus-ring: light-dark(var(--green-600), var(--green-400));
   --srp-more-bg-brand: light-dark(var(--green-900), var(--green-300));
@@ -97,6 +102,7 @@
   --srp-more-accent: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-accent: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--green-950));
+  --srp-more-accent-subtle: light-dark(#14532d14, #86efac33);
   --srp-more-border-brand: light-dark(var(--green-900), var(--green-300));
   --srp-more-focus-ring: light-dark(var(--green-700), var(--green-300));
 }
@@ -118,6 +124,7 @@
   --accent: light-dark(var(--green-700), #1f8643);
   --fg-accent: light-dark(var(--green-700), var(--green-400));
   --fg-on-accent: var(--white);
+  --accent-subtle: light-dark(#15803d14, #1f864333);
   --border-brand: light-dark(var(--green-700), #1f8643);
   --focus-ring: light-dark(var(--green-600), var(--green-400));
   --srp-more-bg-brand: light-dark(var(--green-900), var(--green-300));
@@ -130,6 +137,7 @@
   --srp-more-accent: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-accent: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--green-950));
+  --srp-more-accent-subtle: light-dark(#14532d14, #86efac33);
   --srp-more-border-brand: light-dark(var(--green-900), var(--green-300));
   --srp-more-focus-ring: light-dark(var(--green-700), var(--green-300));
 }

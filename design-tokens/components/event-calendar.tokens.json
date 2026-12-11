@@ -64,7 +64,7 @@
       },
       "event-bg": {
         "$type": "color",
-        "$value": "{color.bg-brand-subtle}",
+        "$value": "{color.accent-subtle}",
         "$description": "A primary event's fill (other tones use their own subtle color).",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "info-bg": {
         "$type": "color",
-        "$value": "{color.bg-info-subtle}",
+        "$value": "{color.info-subtle}",
         "$description": "The fill of a tone=\"info\" event (its text stays event-text, 4.5:1 on it).",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "success-bg": {
         "$type": "color",
-        "$value": "{color.bg-success-subtle}",
+        "$value": "{color.success-subtle}",
         "$description": "The fill of a tone=\"success\" event (its text stays event-text, 4.5:1 on it).",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "warning-bg": {
         "$type": "color",
-        "$value": "{color.bg-warning-subtle}",
+        "$value": "{color.warning-subtle}",
         "$description": "The fill of a tone=\"warning\" event (its text stays event-text, 4.5:1 on it).",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "danger-bg": {
         "$type": "color",
-        "$value": "{color.bg-danger-subtle}",
+        "$value": "{color.danger-subtle}",
         "$description": "The fill of a tone=\"danger\" event (its text stays event-text, 4.5:1 on it).",
         "$extensions": {
           "com.serupa": {

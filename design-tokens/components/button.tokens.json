@@ -54,7 +54,7 @@
       },
       "secondary-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-brand-subtle-hover}",
+        "$value": "{color.accent-subtle}",
         "$description": "Secondary background on hover.",
         "$extensions": {
           "com.serupa": {
@@ -104,8 +104,8 @@
       },
       "secondary-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-brand-subtle-pressed}",
-        "$description": "Secondary background while held down, one step past hover.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The layer laid over the hover fill while it's held down, as on every neutral item.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-secondary-bg-pressed"
@@ -273,7 +273,7 @@
       },
       "destructive-secondary-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-danger-subtle}",
+        "$value": "{color.danger-subtle}",
         "$description": "Destructive secondary background on hover.",
         "$extensions": {
           "com.serupa": {
@@ -283,8 +283,8 @@
       },
       "destructive-secondary-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-danger-subtle-hover}",
-        "$description": "Destructive secondary background while held down, one step past hover.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The layer laid over the hover fill while it's held down, as on every neutral item.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-destructive-secondary-bg-pressed"
@@ -323,7 +323,7 @@
       },
       "destructive-outline-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-danger-subtle}",
+        "$value": "{color.danger-subtle}",
         "$description": "Destructive outline background on hover.",
         "$extensions": {
           "com.serupa": {
@@ -333,8 +333,8 @@
       },
       "destructive-outline-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-danger-subtle-hover}",
-        "$description": "Destructive outline background while held down, one step past hover.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The layer laid over the hover fill while it's held down, as on every neutral item.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-destructive-outline-bg-pressed"
@@ -363,7 +363,7 @@
       },
       "destructive-ghost-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-danger-subtle}",
+        "$value": "{color.danger-subtle}",
         "$description": "Destructive ghost background on hover.",
         "$extensions": {
           "com.serupa": {
@@ -373,8 +373,8 @@
       },
       "destructive-ghost-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-danger-subtle-hover}",
-        "$description": "Destructive ghost background while held down, one step past hover.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The layer laid over the hover fill while it's held down, as on every neutral item.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-destructive-ghost-bg-pressed"

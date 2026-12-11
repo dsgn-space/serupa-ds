@@ -44,7 +44,7 @@
       },
       "zone-bg-active": {
         "$type": "color",
-        "$value": "{color.bg-selected}",
+        "$value": "{color.accent-subtle}",
         "$description": "The drop area while files are dragged over it.",
         "$extensions": {
           "com.serupa": {

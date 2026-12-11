@@ -275,12 +275,12 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-primary-bg-pressed` | `bg-brand-pressed` | Primary background while held down, one step past hover. Unset on a button given its own `--button-primary-bg`, it is worked out from that one: two steps darker. |
 | `--button-primary-text` | `fg-on-accent` | Primary text and icons. |
 | `--button-secondary-bg` | `bg-control` | Secondary background. |
-| `--button-secondary-bg-hover` | `bg-brand-subtle-hover` | Secondary background on hover. |
+| `--button-secondary-bg-hover` | `accent-subtle` | Secondary background on hover. |
 | `--button-secondary-text` | `fg-accent` | Secondary text and icons. |
 | `--button-secondary-text-hover` | `fg-brand-hover` | Secondary text and icons on hover. |
 | `--button-secondary-text-pressed` | `fg-brand-pressed` | Secondary text and icons while held down. |
 | `--button-secondary-border` | `border-brand` | Secondary border. |
-| `--button-secondary-bg-pressed` | `bg-brand-subtle-pressed` | Secondary background while held down, one step past hover. |
+| `--button-secondary-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
 | `--button-outline-bg` | `bg-control` | Outline background. |
 | `--button-outline-bg-hover` | `bg-neutral` | Outline background on hover. |
 | `--button-outline-bg-pressed` | `fill` | Outline background while held down, one step past hover. |
@@ -296,17 +296,17 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-destructive-primary-bg-pressed` | `bg-danger-pressed` | Destructive primary background while held down, one step past hover. |
 | `--button-destructive-primary-text` | `fg-on-status` | Destructive primary text and icons. |
 | `--button-destructive-secondary-bg` | `bg-control` | Destructive secondary background. |
-| `--button-destructive-secondary-bg-hover` | `bg-danger-subtle` | Destructive secondary background on hover. |
-| `--button-destructive-secondary-bg-pressed` | `bg-danger-subtle-hover` | Destructive secondary background while held down, one step past hover. |
+| `--button-destructive-secondary-bg-hover` | `danger-subtle` | Destructive secondary background on hover. |
+| `--button-destructive-secondary-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
 | `--button-destructive-secondary-text` | `fg-danger` | Destructive secondary text and icons. |
 | `--button-destructive-secondary-border` | `border-danger` | Destructive secondary border (solid red, stronger than the outline's). |
 | `--button-destructive-outline-bg` | `bg-control` | Destructive outline background. |
-| `--button-destructive-outline-bg-hover` | `bg-danger-subtle` | Destructive outline background on hover. |
-| `--button-destructive-outline-bg-pressed` | `bg-danger-subtle-hover` | Destructive outline background while held down, one step past hover. |
+| `--button-destructive-outline-bg-hover` | `danger-subtle` | Destructive outline background on hover. |
+| `--button-destructive-outline-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
 | `--button-destructive-outline-text` | `fg-danger` | Destructive outline text and icons. |
 | `--button-destructive-outline-border` | `border-danger` | Destructive outline border. |
-| `--button-destructive-ghost-bg-hover` | `bg-danger-subtle` | Destructive ghost background on hover. |
-| `--button-destructive-ghost-bg-pressed` | `bg-danger-subtle-hover` | Destructive ghost background while held down, one step past hover. |
+| `--button-destructive-ghost-bg-hover` | `danger-subtle` | Destructive ghost background on hover. |
+| `--button-destructive-ghost-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
 | `--button-destructive-ghost-text` | `fg-danger` | Destructive ghost text and icons. |
 | `--button-destructive-link-text` | `fg-danger` | Destructive link text. |
 | `--button-focus-ring` | `focus-ring` | Keyboard focus ring. |

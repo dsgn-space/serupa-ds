@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { THEMES, color, contrast, css } from '../../../tools/test/vitest/helpers';
 import { Button } from '../Button/Button';
+import { Link } from '../Link/Link';
 import { Alert, type AlertTone } from './Alert';
 
 const TONES: AlertTone[] = ['info', 'success', 'warning', 'danger', 'neutral'];
@@ -71,12 +72,12 @@ describe('Alert', () => {
     expect(css(el('def').querySelector(':scope > span[aria-hidden] > [data-icon]')).fontSize).toBe('20px');
   });
 
-  test('title: font-semibold, no margin; actions in a row under the message; backgrounds: each tone\'s -subtle color (neutral: surface-muted)', async () => {
+  test('title: font-semibold, no margin; actions in a row under the message; backgrounds: each tone\'s color at 8% · 20% (neutral: bg-sunken)', async () => {
     await render(<Box><Tones /></Box>);
     const ti = css(tone('info').querySelector(':scope > div > p'));
     expect([ti.fontWeight, ti.marginTop, css(tone('info').querySelector('button')!.parentElement).display]).toEqual(['600', '0px', 'flex']);
-    for (const [t, bg] of [['info', 'bg-info-subtle'], ['success', 'bg-success-subtle'], ['warning', 'bg-warning-subtle'], ['danger', 'bg-danger-subtle'], ['neutral', 'bg-sunken']]) {
-      expect([t, css(tone(t!)).backgroundColor]).toEqual([t, color(`var(--${bg})`)]);
+    for (const [t, bg] of [['info', 'var(--info-subtle)'], ['success', 'var(--success-subtle)'], ['warning', 'var(--warning-subtle)'], ['danger', 'var(--danger-subtle)'], ['neutral', 'var(--bg-sunken)']]) {
+      expect([t, css(tone(t!)).backgroundColor]).toEqual([t, color(bg!)]);
     }
   });
 
@@ -121,6 +122,22 @@ describe('Alert', () => {
       }
     }
     expect([low, n]).toEqual([[], 90]);
+  });
+
+  test('a link in a tinted alert reads 4.5:1 in every theme, on the page and on bg-sunken: the text color, underlined, since the brand color falls under it on a status tint', async () => {
+    await render(<div id="under" style={{ background: 'var(--bg-sunken)', padding: 8 }}><Box>{TONES.map((t) => <Alert key={t} data-t={t} tone={t} actions={<Link href="#card">Update card</Link>}>{'Message ' + t}</Alert>)}</Box></div>);
+    const low: string[] = [];
+    for (const th of THEMES) {
+      document.documentElement.setAttribute('data-theme', th);
+      for (const under of ['var(--bg)', 'var(--bg-sunken)']) {
+        el('under').style.background = under;
+        for (const t of TONES) {
+          const a = tone(t).querySelector('a[href="#card"]')!, r = contrast(css(a).color, css(tone(t)).backgroundColor, under);
+          if (r < 4.5 || css(a).textDecorationLine !== 'underline') low.push(`${th} ${under} ${t}: ${r.toFixed(2)} ${css(a).textDecorationLine}`);
+        }
+      }
+    }
+    expect(low).toEqual([]);
   });
 
   test('forced colors: a visible border', async () => {

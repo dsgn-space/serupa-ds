@@ -123,7 +123,7 @@ Each is an optional override: set it on the page, a container or one DataGrid. T
 | `--data-grid-line` | `border` | The lines between cells. |
 | `--data-grid-header-bg` | `bg-sunken` | The header row's background. |
 | `--data-grid-header-text` | `fg-muted` | The header row's text (4.5:1 on header-bg). |
-| `--data-grid-bg-selected` | `bg-selected` | The selected range's background. |
+| `--data-grid-bg-selected` | `accent-subtle` | The selected range's background. |
 | `--data-grid-focus-ring` | `focus-ring` | The ring inside the active cell (3:1 on bg and selected-bg). |
 | `--data-grid-input-bg` | `bg-control` | A cell's background while it's edited. |
 | `--data-grid-font-size` | `text-sm` | The cells' text (14px). |

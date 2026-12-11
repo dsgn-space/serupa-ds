@@ -99,7 +99,7 @@ Each is an optional override: set it on the page, a container or one TagGroup. T
 | `--tag-group-border` | `border-strong` | A tag's border: the light one a field and an outline Badge have. Its words mark the tag, so the edge needn't be 3:1; a picked tag's border is. |
 | `--tag-group-bg-hover` | `fill-secondary` | A tag that can be picked, under the pointer. A picked tag keeps its own colors, as a pressed ToggleButton does. |
 | `--tag-group-bg-pressed` | `fill` | A tag that can be picked, while it's held down, one step past bg-hover. |
-| `--tag-group-bg-selected` | `bg-selected` | A picked tag's background. |
+| `--tag-group-bg-selected` | `accent-subtle` | A picked tag's background. |
 | `--tag-group-text-selected` | `fg-accent` | A picked tag's words and tick (4.5:1 on bg-selected). |
 | `--tag-group-border-selected` | `border-brand` | A picked tag's border. |
 | `--tag-group-remove-hover` | `fill-secondary` | The × button's background under the pointer. |

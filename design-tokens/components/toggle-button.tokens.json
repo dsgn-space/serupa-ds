@@ -4,7 +4,7 @@
     "color": {
       "bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-selected}",
+        "$value": "{color.accent-subtle}",
         "$description": "The background while pressed (on).",
         "$extensions": {
           "com.serupa": {
@@ -34,8 +34,8 @@
       },
       "bg-pressed-held": {
         "$type": "color",
-        "$value": "{color.bg-selected-pressed}",
-        "$description": "The background of an on toggle while held down, one step past bg-pressed.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The layer laid over an on toggle's fill while it's held down, as on every neutral item.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--toggle-button-bg-pressed-held"

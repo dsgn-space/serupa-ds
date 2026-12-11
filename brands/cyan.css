@@ -19,6 +19,7 @@
   --accent: var(--cyan-700);
   --fg-accent: var(--cyan-700);
   --fg-on-accent: var(--white);
+  --accent-subtle: #0e749014;
   --border-brand: var(--cyan-700);
   --focus-ring: var(--cyan-600);
   --srp-more-bg-brand: var(--cyan-900);
@@ -31,6 +32,7 @@
   --srp-more-accent: var(--cyan-900);
   --srp-more-fg-accent: var(--cyan-900);
   --srp-more-fg-on-accent: var(--white);
+  --srp-more-accent-subtle: #164e6314;
   --srp-more-border-brand: var(--cyan-900);
   --srp-more-focus-ring: var(--cyan-700);
 }
@@ -52,6 +54,7 @@
   --accent: #1b7b97;
   --fg-accent: var(--cyan-400);
   --fg-on-accent: var(--white);
+  --accent-subtle: #1b7b9733;
   --border-brand: #1b7b97;
   --focus-ring: var(--cyan-400);
   --srp-more-bg-brand: var(--cyan-300);
@@ -64,6 +67,7 @@
   --srp-more-accent: var(--cyan-300);
   --srp-more-fg-accent: var(--cyan-300);
   --srp-more-fg-on-accent: var(--cyan-950);
+  --srp-more-accent-subtle: #67e8f933;
   --srp-more-border-brand: var(--cyan-300);
   --srp-more-focus-ring: var(--cyan-300);
 }
@@ -85,6 +89,7 @@
   --accent: light-dark(var(--cyan-700), #1b7b97);
   --fg-accent: light-dark(var(--cyan-700), var(--cyan-400));
   --fg-on-accent: var(--white);
+  --accent-subtle: light-dark(#0e749014, #1b7b9733);
   --border-brand: light-dark(var(--cyan-700), #1b7b97);
   --focus-ring: light-dark(var(--cyan-600), var(--cyan-400));
   --srp-more-bg-brand: light-dark(var(--cyan-900), var(--cyan-300));
@@ -97,6 +102,7 @@
   --srp-more-accent: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-fg-accent: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--cyan-950));
+  --srp-more-accent-subtle: light-dark(#164e6314, #67e8f933);
   --srp-more-border-brand: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-focus-ring: light-dark(var(--cyan-700), var(--cyan-300));
 }
@@ -118,6 +124,7 @@
   --accent: light-dark(var(--cyan-700), #1b7b97);
   --fg-accent: light-dark(var(--cyan-700), var(--cyan-400));
   --fg-on-accent: var(--white);
+  --accent-subtle: light-dark(#0e749014, #1b7b9733);
   --border-brand: light-dark(var(--cyan-700), #1b7b97);
   --focus-ring: light-dark(var(--cyan-600), var(--cyan-400));
   --srp-more-bg-brand: light-dark(var(--cyan-900), var(--cyan-300));
@@ -130,6 +137,7 @@
   --srp-more-accent: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-fg-accent: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--cyan-950));
+  --srp-more-accent-subtle: light-dark(#164e6314, #67e8f933);
   --srp-more-border-brand: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-focus-ring: light-dark(var(--cyan-700), var(--cyan-300));
 }

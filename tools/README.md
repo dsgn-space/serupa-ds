@@ -312,6 +312,8 @@ node tools/tokens/style-dictionary.config.mjs out/   # build them into CSS with 
 
 `export.mjs` writes the W3C Design Tokens files (see the README). The Style Dictionary config changes two of Style Dictionary's defaults so its output matches `tokens.css`: it writes the format's duration objects (`{ "value": 150, "unit": "ms" }`) in their own unit instead of seconds, and it uses the system's own variable names (from `$extensions["com.serupa"].cssVar`). Add platforms to it for iOS, Android or Sass.
 
+A subtle fill is a color laid over whatever is behind it, at one strength in light and another in dark (a tint): `--accent-subtle`, `--danger-subtle`, `--success-subtle`, `--warning-subtle` and `--info-subtle` (8% · 20%). Their source says `"tint": { "of": "{color.accent}", "light": 8, "dark": 20 }`, `node tools/tokens/tints.mjs` works out the values in every theme, and `source.mjs` checks they still agree. A hover or held state on one is a layer, never a stronger mix: held lays `--fill-secondary` over it, as on every neutral item.
+
 ## Custom icons
 
 ```sh

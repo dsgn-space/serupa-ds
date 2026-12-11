@@ -74,7 +74,7 @@
       },
       "icon-bg-active": {
         "$type": "color",
-        "$value": "{color.bg-selected}",
+        "$value": "{color.accent-subtle}",
         "$description": "The pill behind the current page's icon.",
         "$extensions": {
           "com.serupa": {

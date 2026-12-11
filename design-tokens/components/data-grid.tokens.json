@@ -64,7 +64,7 @@
       },
       "bg-selected": {
         "$type": "color",
-        "$value": "{color.bg-selected}",
+        "$value": "{color.accent-subtle}",
         "$description": "The selected range's background.",
         "$extensions": {
           "com.serupa": {

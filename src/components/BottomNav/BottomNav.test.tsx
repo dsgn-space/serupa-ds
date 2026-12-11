@@ -137,10 +137,10 @@ describe('BottomNav held state', () => {
     const look = (a: HTMLElement) => [css(a).color, css(a.firstElementChild).backgroundColor];
     await userEvent.hover(current);
     expect(current.matches(':hover')).toBe(true);
-    expect(look(current)).toEqual([color('var(--fg-accent)'), color('var(--bg-brand-subtle)')]);
+    expect(look(current)).toEqual([color('var(--fg-accent)'), color('var(--accent-subtle)')]);
     await userEvent.hover(other);
     expect(look(other)).toEqual([color('var(--fg)'), color('var(--bg-neutral)')]);
-    expect(look(current)).toEqual([color('var(--fg-accent)'), color('var(--bg-brand-subtle)')]);
+    expect(look(current)).toEqual([color('var(--fg-accent)'), color('var(--accent-subtle)')]);
     await userEvent.unhover(other);
   });
 });

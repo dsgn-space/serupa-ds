@@ -94,7 +94,7 @@
       },
       "icon-bg-primary": {
         "$type": "color",
-        "$value": "{color.bg-brand-subtle}",
+        "$value": "{color.accent-subtle}",
         "$description": "The circle behind a primary event's icon.",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "icon-bg-success": {
         "$type": "color",
-        "$value": "{color.bg-success-subtle}",
+        "$value": "{color.success-subtle}",
         "$description": "The circle behind a success event's icon.",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "icon-bg-warning": {
         "$type": "color",
-        "$value": "{color.bg-warning-subtle}",
+        "$value": "{color.warning-subtle}",
         "$description": "The circle behind a warning event's icon.",
         "$extensions": {
           "com.serupa": {
@@ -184,7 +184,7 @@
       },
       "icon-bg-danger": {
         "$type": "color",
-        "$value": "{color.bg-danger-subtle}",
+        "$value": "{color.danger-subtle}",
         "$description": "The circle behind a danger event's icon.",
         "$extensions": {
           "com.serupa": {
@@ -214,7 +214,7 @@
       },
       "icon-bg-info": {
         "$type": "color",
-        "$value": "{color.bg-info-subtle}",
+        "$value": "{color.info-subtle}",
         "$description": "The circle behind a info event's icon.",
         "$extensions": {
           "com.serupa": {

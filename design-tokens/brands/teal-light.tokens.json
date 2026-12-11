@@ -140,6 +140,25 @@
         }
       }
     },
+    "accent-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0588,
+          0.4627,
+          0.4314
+        ],
+        "hex": "#0f766e",
+        "alpha": 0.078
+      },
+      "$description": "Alias. The accent laid over whatever is behind it: selection (a selected row, day, tag or cell, an on toggle) and the brand tint (a marked line, a mention, an icon tile). The accent at 8% in light and 20% in dark; text on it is fg-accent or fg.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--accent-subtle"
+        }
+      }
+    },
     "border-brand": {
       "$type": "color",
       "$value": "{color.teal-700}",
