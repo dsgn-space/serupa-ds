@@ -129,7 +129,6 @@ Each is an optional override: set it on the page, a container or one TreeView. T
 | `--tree-view-bg` | `bg-raised` | The background. |
 | `--tree-view-text` | `fg` | The labels (4.5:1 on bg). |
 | `--tree-view-item-bg-hover` | `fill-secondary` | A row's background on hover: zinc-100 in light, like the selected row's. |
-| `--tree-view-item-surface-hover` | `bg-raised-hover` | The solid color a hovered item stands for, for the rings that cut an avatar or badge out of it. The hover itself is a translucent fill over the resting color. |
 | `--tree-view-item-bg-selected` | `fill-secondary` | The picked row's background. |
 | `--tree-view-item-indicator` | `fg` | The 2px bar at the picked row's start. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--tree-view-icon-color` | `fg-muted` | The chevrons and item icons. |

@@ -51,7 +51,7 @@
   font-size: var(--navbar-link-size, var(--text-sm)); line-height: var(--text-sm--line-height); font-weight: var(--navbar-link-weight, var(--font-medium)); text-decoration: none; white-space: nowrap;
   transition: background-color var(--motion-hover) var(--ease-move), color var(--motion-hover) var(--ease-move);
 }
-@media (hover: hover) { .srp-navbar__link:hover { background: var(--navbar-link-bg-hover, var(--fill-secondary)); --surface-behind: var(--navbar-link-surface-hover, var(--bg-raised-hover)); color: var(--navbar-link-text-hover, var(--fg)); } }
+@media (hover: hover) { .srp-navbar__link:hover { background: var(--navbar-link-bg-hover, var(--fill-secondary)); color: var(--navbar-link-text-hover, var(--fg)); } }
 /* Pressed: one step past hover while held, at once (no fade in); letting go fades back. */
 .srp-navbar__link:active { background: var(--navbar-link-bg-pressed, var(--fill)); color: var(--navbar-link-text-hover, var(--fg)); transition-duration: var(--duration-0); }
 /* The current page: shaded, and one step darker under the pointer. With more contrast, a bar along the bottom that hover never draws. */
@@ -82,7 +82,7 @@
   transition: background-color var(--motion-hover) var(--ease-move);
 }
 /* The panel floats, so a link under the pointer takes the raised hover step: still a step under the current link's fill. */
-@media (hover: hover) { .srp-navbar__menu-link:hover { background: var(--navbar-menu-link-bg-hover, var(--fill-secondary)); --surface-behind: var(--navbar-menu-link-surface-hover, var(--bg-overlay-hover)); } }
+@media (hover: hover) { .srp-navbar__menu-link:hover { background: var(--navbar-menu-link-bg-hover, var(--fill-secondary)); } }
 .srp-navbar__menu-link:active { background: var(--navbar-link-bg-pressed, var(--fill)); transition-duration: var(--duration-0); }
 .srp-navbar__menu-link:where([data-current]) { background: var(--navbar-link-bg-active, var(--bg-neutral)); box-shadow: inset var(--srp-bar) 0 0 var(--navbar-link-indicator, var(--fg)); }
 @media (hover: hover) { .srp-navbar__menu-link:where([data-current]):hover { background: var(--navbar-link-bg-active-hover, var(--fill-secondary)); } }

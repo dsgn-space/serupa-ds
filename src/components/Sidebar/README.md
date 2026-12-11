@@ -131,7 +131,6 @@ Each is an optional override: set it on the page, a container or one sidebar. Th
 | `--sidebar-item-text-active` | `fg` | The current page's item. |
 | `--sidebar-dot` | `fg-accent` | Collapsed: the dot on an item's icon when it has a badge (3:1 on bg and on the current page's highlight). |
 | `--sidebar-item-bg-hover` | `fill-secondary` | An item's background on hover: zinc-100 in light themes, as the current page's, so the shade shows on a white sidebar. Only the current page draws the bar, with more contrast. |
-| `--sidebar-item-surface-hover` | `bg-raised-hover` | The solid color a hovered item stands for, for the rings that cut an avatar or badge out of it. The hover itself is a translucent fill over the resting color. |
 | `--sidebar-item-bg-pressed` | `fill` | An item's background while it's pressed, one step past hover. |
 | `--sidebar-item-bg-active` | `fill-secondary` | The current page's item background. |
 | `--sidebar-item-bg-active-hover` | `fill` | The current page's item background under the pointer: one step past its rest. |

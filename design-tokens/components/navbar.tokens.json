@@ -82,16 +82,6 @@
           }
         }
       },
-      "link-surface-hover": {
-        "$type": "color",
-        "$value": "{color.bg-raised-hover}",
-        "$description": "The solid color a hovered item stands for, for the rings that cut an avatar or badge out of it. The hover itself is a translucent fill over the resting color.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--navbar-link-surface-hover"
-          }
-        }
-      },
       "menu-link-bg-hover": {
         "$type": "color",
         "$value": "{color.fill-secondary}",
@@ -99,16 +89,6 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--navbar-menu-link-bg-hover"
-          }
-        }
-      },
-      "menu-link-surface-hover": {
-        "$type": "color",
-        "$value": "{color.bg-overlay-hover}",
-        "$description": "The solid color a hovered item stands for, for the rings that cut an avatar or badge out of it. The hover itself is a translucent fill over the resting color.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--navbar-menu-link-surface-hover"
           }
         }
       },

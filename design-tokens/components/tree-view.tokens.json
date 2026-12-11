@@ -32,16 +32,6 @@
           }
         }
       },
-      "item-surface-hover": {
-        "$type": "color",
-        "$value": "{color.bg-raised-hover}",
-        "$description": "The solid color a hovered item stands for, for the rings that cut an avatar or badge out of it. The hover itself is a translucent fill over the resting color.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--tree-view-item-surface-hover"
-          }
-        }
-      },
       "item-bg-selected": {
         "$type": "color",
         "$value": "{color.fill-secondary}",
