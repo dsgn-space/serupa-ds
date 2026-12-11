@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { color, contrast, css, forcedColors, press, settled, THEMES, withMotion, seen } from '../../../tools/test/vitest/helpers';
+import { color, contrast, css, forcedColors, press, settled, tabTo, THEMES, withMotion, seen } from '../../../tools/test/vitest/helpers';
 import { Tab, TabList, TabPanel, Tabs } from './Tabs';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
@@ -858,8 +858,7 @@ describe('Tabs: tabs people open and close', () => {
       const el = document.querySelector<HTMLElement>('#fc [aria-selected="true"]')!;
       const ring = () => getComputedStyle(el).outlineColor;
       const idle = ring();
-      await userEvent.keyboard('{Shift}');
-      el.focus();
+      await tabTo(el);
       expect(el.matches(':focus-visible')).toBe(true);
       // Not only moved: drawn in another color, so focus on it can be told from the item's own outline.
       expect(ring()).not.toBe(idle);
