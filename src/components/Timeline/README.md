@@ -131,8 +131,8 @@ Each is an optional override: set it on the page, a container or one Timeline. T
 | `--timeline-dot-neutral` | `border-strong` | The dot of a neutral event. |
 | `--timeline-icon-neutral` | `fg-muted` | The icon of a neutral event (3:1 on its circle). |
 | `--timeline-icon-bg-neutral` | `bg-sunken` | The circle behind a neutral event's icon. |
-| `--timeline-dot-primary` | `tint` | The dot of a primary event. |
-| `--timeline-icon-primary` | `fg-tint` | The icon of a primary event (3:1 on its circle). |
+| `--timeline-dot-primary` | `accent` | The dot of a primary event. |
+| `--timeline-icon-primary` | `fg-accent` | The icon of a primary event (3:1 on its circle). |
 | `--timeline-icon-bg-primary` | `bg-brand-subtle` | The circle behind a primary event's icon. |
 | `--timeline-dot-success` | `bg-success` | The dot of a success event. |
 | `--timeline-icon-success` | `fg-success` | The icon of a success event (3:1 on its circle). |

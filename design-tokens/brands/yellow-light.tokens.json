@@ -138,33 +138,33 @@
         }
       }
     },
-    "tint": {
+    "accent": {
       "$type": "color",
       "$value": "{color.yellow-500}",
       "$description": "Alias. The brand color as a fill: the primary Button, checked boxes, Slider's range. Each brand's own system color. Hover is it at 88%, pressed at 76%; a subtle tint is it at 8% in light and 20% in dark.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--tint"
+          "cssVar": "--accent"
         }
       }
     },
-    "fg-tint": {
+    "fg-accent": {
       "$type": "color",
       "$value": "{color.yellow-700}",
       "$description": "Alias. The brand color as text and edges: links, the secondary Button's label, selected tabs, the focus ring, outline edges.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--fg-tint"
+          "cssVar": "--fg-accent"
         }
       }
     },
-    "fg-on-tint": {
+    "fg-on-accent": {
       "$type": "color",
       "$value": "{color.yellow-950}",
-      "$description": "Alias. Text on `tint`: white, or dark on yellow.",
+      "$description": "Alias. Text on `accent`: white, or dark on yellow.",
       "$extensions": {
         "com.serupa": {
-          "cssVar": "--fg-on-tint"
+          "cssVar": "--fg-on-accent"
         }
       }
     },

@@ -34,7 +34,7 @@
       },
       "track-checked": {
         "$type": "color",
-        "$value": "{color.tint}",
+        "$value": "{color.accent}",
         "$description": "The track while on",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "icon": {
         "$type": "color",
-        "$value": "{color.fg-tint}",
+        "$value": "{color.fg-accent}",
         "$description": "The check on the thumb while on, with icon (3:1 on the thumb)",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "pending": {
         "$type": "color",
-        "$value": "{color.fg-tint}",
+        "$value": "{color.fg-accent}",
         "$description": "The loading ring on the off thumb (3:1 on it)",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "pending-checked": {
         "$type": "color",
-        "$value": "{color.fg-tint}",
+        "$value": "{color.fg-accent}",
         "$description": "The loading ring on the on thumb (3:1 on it)",
         "$extensions": {
           "com.serupa": {

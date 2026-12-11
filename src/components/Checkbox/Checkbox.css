@@ -28,7 +28,7 @@
 @media (prefers-reduced-motion: reduce) { .srp-checkbox__control { transition: none; } .srp-checkbox:active .srp-checkbox__control { scale: none; } }
 .srp-checkbox__input {
   --srp-checkbox-bd: var(--checkbox-border, var(--border-control));
-  --srp-checkbox-fill: var(--checkbox-bg-checked, var(--tint));
+  --srp-checkbox-fill: var(--checkbox-bg-checked, var(--accent));
   --srp-checkbox-ring: var(--checkbox-focus-ring, var(--focus-ring));
   appearance: none; -webkit-appearance: none;
   box-sizing: border-box; flex-shrink: 0; width: var(--srp-checkbox-box); height: var(--srp-checkbox-box); margin: var(--spacing-0);
@@ -51,7 +51,7 @@
   .srp-checkbox:not([data-invalid]):active .srp-checkbox__input:not(:disabled, [readonly], :user-invalid) { --srp-checkbox-bd: var(--checkbox-border-pressed, var(--border-control-pressed)); }
 }
 .srp-checkbox__input:checked, .srp-checkbox__input:indeterminate, .srp-checkbox__input[data-indeterminate] { background: var(--srp-checkbox-fill); border-color: var(--checkbox-edge-checked, var(--border-brand)); }   /* the border is the fill's edge: transparent over the fill, or the theme's primary-edge where the fill is under 3:1 on the page (Yellow Light) */
-.srp-checkbox__icon { position: absolute; inset: var(--spacing-0); display: flex; align-items: center; justify-content: center; color: var(--checkbox-icon-color, var(--fg-on-tint)); pointer-events: none; visibility: hidden; }
+.srp-checkbox__icon { position: absolute; inset: var(--spacing-0); display: flex; align-items: center; justify-content: center; color: var(--checkbox-icon-color, var(--fg-on-accent)); pointer-events: none; visibility: hidden; }
 .srp-checkbox__icon .srp-icon { font-size: var(--srp-checkbox-icon); }
 .srp-checkbox__input:checked + .srp-checkbox__icon, .srp-checkbox__input:indeterminate + .srp-checkbox__icon, .srp-checkbox__input[data-indeterminate] + .srp-checkbox__icon { visibility: visible; }
 /* Focus: the 2px focus-ring outline, 2px out, like Button. The gap is transparent, so it works on tinted backgrounds. */

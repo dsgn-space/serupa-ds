@@ -132,9 +132,9 @@ Each is an optional override: set it on the page, a container or one PeriodPicke
 | `--period-picker-panel-border` | `border-raised` | The popup's outline. |
 | `--period-picker-period-bg-hover` | `bg-neutral` | A period under the pointer, as in Calendar: a step lighter than the panel in dark, before pressed. |
 | `--period-picker-period-bg-pressed` | `bg-neutral-hover` | A period while pressed. |
-| `--period-picker-current` | `fg-tint` | This month, quarter or year (4.5:1 on panel-bg). |
-| `--period-picker-bg-selected` | `tint` | The chosen period's fill. |
-| `--period-picker-text-selected` | `fg-on-tint` | The chosen period's text (4.5:1 on selected-bg). |
+| `--period-picker-current` | `fg-accent` | This month, quarter or year (4.5:1 on panel-bg). |
+| `--period-picker-bg-selected` | `accent` | The chosen period's fill. |
+| `--period-picker-text-selected` | `fg-on-accent` | The chosen period's text (4.5:1 on selected-bg). |
 | `--period-picker-border-disabled` | `border-control` | Disabled: the edge. |
 | `--period-picker-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--period-picker-panel-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |

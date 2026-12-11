@@ -112,7 +112,7 @@ Each is an optional override: set it on the page, a container or one Attachment.
 | `--attachment-text` | `fg` | The file name (4.5:1 on bg). |
 | `--attachment-muted` | `fg-muted` | The kind and size (4.5:1 on bg). |
 | `--attachment-icon` | `fg-muted` | The kind icon (3:1 on bg). |
-| `--attachment-link` | `fg-tint` | A linked name (4.5:1 on bg). |
+| `--attachment-link` | `fg-accent` | A linked name (4.5:1 on bg). |
 | `--attachment-link-hover` | `fg-brand-hover` | A linked name under the pointer. |
 | `--attachment-border` | `border` | The outline. |
 | `--attachment-border-error` | `border-danger` | The outline of a failed upload (3:1 on the page). |

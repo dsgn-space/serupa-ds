@@ -109,7 +109,7 @@ describe('ButtonGroup', () => {
     const low: string[] = [];
     for (const t of THEMES) {
       document.documentElement.setAttribute('data-theme', t);
-      const r = contrast('color-mix(in srgb, var(--fg-on-tint) 40%, var(--tint))', 'var(--tint)');
+      const r = contrast('color-mix(in srgb, var(--fg-on-accent) 40%, var(--accent))', 'var(--accent)');
       if (r < 3) low.push(`${t} ${r.toFixed(2)}`);
     }
     expect(low).toEqual([]);

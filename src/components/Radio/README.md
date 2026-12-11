@@ -141,14 +141,14 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | --- | --- | --- |
 | `--radio-bg` | `bg-control` | The circle while unchecked |
 | `--radio-bg-disabled` | `bg-control-disabled` | The circle when disabled and unchecked: a disabled field's fill, at or above the surface in dark rather than sunk below it |
-| `--radio-bg-checked` | `tint` | Fill and border when checked |
+| `--radio-bg-checked` | `accent` | Fill and border when checked |
 | `--radio-bg-checked-hover` | `bg-brand-hover` | The same, on hover |
 | `--radio-bg-checked-pressed` | `bg-brand-pressed` | The checked circle's fill while held down, one step past bg-checked-hover. |
 | `--radio-bg-pressed` | `bg-control-pressed` | The unchecked circle's background while held down. |
 | `--radio-border` | `border-control` | Border while unchecked |
 | `--radio-border-hover` | `border-control-hover` | Border on hover |
 | `--radio-border-pressed` | `border-control-pressed` | The unchecked circle's border while held down, one step past border-hover. |
-| `--radio-dot-color` | `fg-on-tint` | The dot |
+| `--radio-dot-color` | `fg-on-accent` | The dot |
 | `--radio-label-color` | `fg` | The label |
 | `--radio-description-color` | `fg-muted` | The description |
 | `--radio-focus-ring` | `focus-ring` | The focus ring |

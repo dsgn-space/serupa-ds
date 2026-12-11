@@ -146,11 +146,11 @@ describe('Contrast axis', () => {
     ]),
     ...['success', 'warning', 'info'].map((s): [string, string, string, number] => [`${s} icon`, `var(--fg-${s})`, 'var(--bg-raised)', 4.5]),
     // The brand (V6 phase 2): each brand's own stronger shade, for links, the secondary button and the focus ring.
-    ['brand text', 'var(--fg-tint)', 'var(--bg-raised)', 7],
-    ['brand text on its tint', 'var(--fg-tint)', 'var(--bg-brand-subtle)', 7],
+    ['brand text', 'var(--fg-accent)', 'var(--bg-raised)', 7],
+    ['brand text on its tint', 'var(--fg-accent)', 'var(--bg-brand-subtle)', 7],
     ['brand text on hover', 'var(--fg-brand-hover)', 'var(--bg-brand-subtle)', 7],
-    ['primary button text', 'var(--fg-on-tint)', 'var(--tint)', 7],
-    ['primary button text on hover', 'var(--fg-on-tint)', 'var(--bg-brand-hover)', 7],
+    ['primary button text', 'var(--fg-on-accent)', 'var(--accent)', 7],
+    ['primary button text on hover', 'var(--fg-on-accent)', 'var(--bg-brand-hover)', 7],
     ['focus ring', 'var(--focus-ring)', 'var(--bg-raised)', 4.5],
   ];
 
@@ -174,7 +174,7 @@ describe('Contrast axis', () => {
     const probe = (parent: HTMLElement) => {
       const box = document.createElement('input');
       box.type = 'checkbox';
-      box.style.color = 'var(--tint)';
+      box.style.color = 'var(--accent)';
       parent.appendChild(box);
       const st = getComputedStyle(box);
       return [st.accentColor, st.caretColor, st.color];
@@ -224,7 +224,7 @@ describe('Contrast axis', () => {
   });
 
   test('the brand keeps its hue: each brand gets its own stronger shade, from the axes and in a nested section', () => {
-    const hue = (host: HTMLElement) => { const p = document.createElement('span'); host.appendChild(p); p.style.color = 'var(--fg-tint)'; const c = getComputedStyle(p).color; p.remove(); return c; };
+    const hue = (host: HTMLElement) => { const p = document.createElement('span'); host.appendChild(p); p.style.color = 'var(--fg-accent)'; const c = getComputedStyle(p).color; p.remove(); return c; };
     const swatch = (name: string) => { const p = document.createElement('span'); document.body.appendChild(p); p.style.color = `var(--${name})`; const c = getComputedStyle(p).color; p.remove(); return c; };
     for (const [brand, mode, shade] of [['violet', 'light', 'violet-800'], ['emerald', 'dark', 'emerald-300'], ['yellow', 'light', 'yellow-900'], ['blue', 'dark', 'blue-300']]) {
       axes(brand, mode);
@@ -379,22 +379,22 @@ describe('Density axis', () => {
     expect(varied.filter(([g]) => g !== 'color').map(([, t]) => t.name)).toEqual([]);
     const hue = (v: string) => /^\{(?!zinc|slate|gray|neutral|stone)[a-z]+-\d+\}$/.test(v);
     // A dark theme's fills are its light theme's shades, a little lighter: colors between two palette steps (ADR-0026).
-    const darkFill = (t: Tok, mode: string, v: string) => mode === 'dark' && ['bg-brand', 'bg-brand-hover', 'bg-brand-pressed', 'border-brand', 'tint'].includes(t.name) && /^#[0-9a-f]{6}$/.test(v);
+    const darkFill = (t: Tok, mode: string, v: string) => mode === 'dark' && ['bg-brand', 'bg-brand-hover', 'bg-brand-pressed', 'border-brand', 'accent'].includes(t.name) && /^#[0-9a-f]{6}$/.test(v);
     // Yellow Light's hover is between yellow 500 and 600, where dark text still has 4.5:1.
     const yellowHover = (t: Tok, v: string) => t.name === 'bg-brand-hover' && /^#[0-9a-f]{6}$/.test(v);
     const wrong: string[] = [];
     for (const [, t] of varied) for (const mode of ['light', 'dark']) {
       const v = Object.entries(per(t)!).filter(([th]) => th.endsWith(mode)).map(([, x]) => x);
-      if (new Set(v).size > 1 && !v.every((x) => hue(x) || darkFill(t, mode, x) || (['fg-on-brand', 'fg-on-tint'].includes(t.name) && x === '{white}') || yellowHover(t, x))) wrong.push(`${t.name} (${mode}): ${v.join(', ')}`);
+      if (new Set(v).size > 1 && !v.every((x) => hue(x) || darkFill(t, mode, x) || (['fg-on-brand', 'fg-on-accent'].includes(t.name) && x === '{white}') || yellowHover(t, x))) wrong.push(`${t.name} (${mode}): ${v.join(', ')}`);
     }
     expect(wrong).toEqual([]);
     // Only the brand's own aliases differ from one brand to the next: the neutrals, the statuses and the charts don't.
     const brandOf = (t: Tok, mode: string) => new Set(Object.entries(per(t)!).filter(([th]) => th.endsWith(mode)).map(([, x]) => x)).size > 1;
-    expect(varied.filter(([, t]) => brandOf(t, 'light') || brandOf(t, 'dark')).map(([, t]) => t.name).sort()).toEqual(['bg-brand', 'bg-brand-hover', 'bg-brand-pressed', 'bg-brand-subtle', 'bg-brand-subtle-hover', 'bg-brand-subtle-pressed', 'bg-selected', 'bg-selected-hover', 'bg-selected-pressed', 'border-brand', 'fg-brand', 'fg-brand-hover', 'fg-brand-pressed', 'fg-link-visited', 'fg-on-brand', 'fg-on-tint', 'fg-tint', 'focus-ring', 'tint']);
+    expect(varied.filter(([, t]) => brandOf(t, 'light') || brandOf(t, 'dark')).map(([, t]) => t.name).sort()).toEqual(['accent', 'bg-brand', 'bg-brand-hover', 'bg-brand-pressed', 'bg-brand-subtle', 'bg-brand-subtle-hover', 'bg-brand-subtle-pressed', 'bg-selected', 'bg-selected-hover', 'bg-selected-pressed', 'border-brand', 'fg-accent', 'fg-brand', 'fg-brand-hover', 'fg-brand-pressed', 'fg-link-visited', 'fg-on-accent', 'fg-on-brand', 'focus-ring']);
     // Each brand's own aliases read its own ramp (fuchsia's hover was violet): all but link-visited, which takes another
     // hue so a visited link isn't the primary; a dark fill written as a color is held to its light shade by tools/test/brand.mjs.
     const offHue: string[] = [];
-    for (const [, t] of varied) if (['focus-ring', 'border-brand', 'bg-brand', 'bg-brand-hover', 'bg-brand-pressed', 'bg-brand-subtle', 'bg-brand-subtle-hover', 'bg-brand-subtle-pressed', 'bg-selected', 'bg-selected-hover', 'bg-selected-pressed', 'fg-brand', 'fg-brand-hover', 'fg-brand-pressed', 'tint', 'fg-tint'].includes(t.name)) for (const [th, v] of Object.entries(per(t)!)) {
+    for (const [, t] of varied) if (['focus-ring', 'border-brand', 'bg-brand', 'bg-brand-hover', 'bg-brand-pressed', 'bg-brand-subtle', 'bg-brand-subtle-hover', 'bg-brand-subtle-pressed', 'bg-selected', 'bg-selected-hover', 'bg-selected-pressed', 'fg-brand', 'fg-brand-hover', 'fg-brand-pressed', 'accent', 'fg-accent'].includes(t.name)) for (const [th, v] of Object.entries(per(t)!)) {
       const ramp = /^\{([a-z]+)-\d+\}$/.exec(v)?.[1];
       if (ramp && !/^(zinc|slate|gray|neutral|stone)$/.test(ramp) && ramp !== th.replace(/-(light|dark)$/, '')) offHue.push(`${t.name} ${th}: ${v}`);
     }

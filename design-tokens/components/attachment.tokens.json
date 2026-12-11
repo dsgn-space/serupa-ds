@@ -44,7 +44,7 @@
       },
       "link": {
         "$type": "color",
-        "$value": "{color.fg-tint}",
+        "$value": "{color.fg-accent}",
         "$description": "A linked name (4.5:1 on bg).",
         "$extensions": {
           "com.serupa": {

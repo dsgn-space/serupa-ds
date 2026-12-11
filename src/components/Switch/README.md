@@ -115,19 +115,19 @@ Each is an optional override: set it on the page, a container or one switch. The
 | `--switch-track` | `bg-control-sunken` | The track while off: Apple's light gray. |
 | `--switch-track-hover` | `bg-control-sunken-hover` | The track while off, on hover: track-hover, a step darker than track. |
 | `--switch-track-pressed` | `bg-control-sunken-pressed` | The off track while held down: track-pressed, one step past track-hover. |
-| `--switch-track-checked` | `tint` | The track while on |
+| `--switch-track-checked` | `accent` | The track while on |
 | `--switch-track-checked-hover` | `bg-brand-hover` | The track while on, on hover |
 | `--switch-track-checked-pressed` | `bg-brand-pressed` | The on track while held down, one step past track-checked-hover. |
 | `--switch-thumb` | `white` | The thumb while off: white in every theme, as Apple's. |
 | `--switch-thumb-checked` | `white` | The thumb while on: white in every theme, as Apple's. |
 | `--switch-thumb-ink-dark` | `fg-inverse` | In a dark theme, the loading ring and the check on the white thumb: the dark inverse text, 3:1 or more on white in every brand (a dark theme's brand colors are light). |
-| `--switch-icon` | `fg-tint` | The check on the thumb while on, with icon (3:1 on the thumb) |
+| `--switch-icon` | `fg-accent` | The check on the thumb while on, with icon (3:1 on the thumb) |
 | `--switch-label-color` | `fg` | The label |
 | `--switch-description-color` | `fg-muted` | The description |
 | `--switch-focus-ring` | `focus-ring` | The focus ring |
 | `--switch-invalid` | `bg-danger` | The track's edge and the focus ring, when invalid |
-| `--switch-pending` | `fg-tint` | The loading ring on the off thumb (3:1 on it) |
-| `--switch-pending-checked` | `fg-tint` | The loading ring on the on thumb (3:1 on it) |
+| `--switch-pending` | `fg-accent` | The loading ring on the off thumb (3:1 on it) |
+| `--switch-pending-checked` | `fg-accent` | The loading ring on the on thumb (3:1 on it) |
 | `--switch-border-disabled` | `border-control` | Disabled: the edge. |
 | `--switch-fill-disabled` | `bg-disabled` | Disabled: the fill, whatever its color when enabled. |
 | `--switch-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |

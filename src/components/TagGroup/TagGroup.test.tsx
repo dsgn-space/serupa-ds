@@ -252,7 +252,7 @@ describe('TagGroup', () => {
     await render(<Removable max={2} />);
     const more = page.getByRole('button', { name: 'Show more' });
     const look = () => { const c = css(more.element()); return [c.color, c.textDecorationThickness, c.textUnderlineOffset]; };
-    expect(look()).toEqual([color('var(--fg-tint)'), '1px', '2px']);
+    expect(look()).toEqual([color('var(--fg-accent)'), '1px', '2px']);
     await more.hover();
     await expect.poll(look).toEqual([color('var(--fg-brand-hover)'), '2px', '2px']);
     await userEvent.hover(document.body, { position: { x: 5, y: 600 } });

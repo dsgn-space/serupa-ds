@@ -414,7 +414,7 @@ Background utilities, as classes in `bundle.css`. Backgrounds have no scale of t
 | background-repeat | `bg-repeat`, `bg-repeat-x`, `bg-repeat-y`, `bg-repeat-space`, `bg-repeat-round`, `bg-no-repeat` |
 | background-size | `bg-auto`, `bg-cover`, `bg-contain` |
 
-There are no gradient classes (17.0.0): write a gradient in your own CSS from the role tokens, `background: linear-gradient(in oklab to right, var(--tint), var(--info))`. OKLab keeps blends between hues bright instead of gray.
+There are no gradient classes (17.0.0): write a gradient in your own CSS from the role tokens, `background: linear-gradient(in oklab to right, var(--accent), var(--info))`. OKLab keeps blends between hues bright instead of gray.
 
 Rules of thumb:
 
@@ -535,7 +535,7 @@ Effect utilities, as classes in `bundle.css`. Box shadows are tokens in the `sha
 
 **Stacking.** A shadow and a ring draw on one element at once: `shadow-md ring-1 ring-border` is a card with a hairline edge.
 
-**Colors.** A color class swaps the black for that color at full strength (rings default to the text color). For a soft tint, set the variable directly, e.g. `--srp-shadow-color: color-mix(in oklab, var(--tint) 30%, transparent)`.
+**Colors.** A color class swaps the black for that color at full strength (rings default to the text color). For a soft tint, set the variable directly, e.g. `--srp-shadow-color: color-mix(in oklab, var(--accent) 30%, transparent)`.
 
 Rules of thumb:
 

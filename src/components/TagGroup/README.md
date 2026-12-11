@@ -100,14 +100,14 @@ Each is an optional override: set it on the page, a container or one TagGroup. T
 | `--tag-group-bg-hover` | `bg-raised-hover` | A tag that can be picked, under the pointer. A picked tag keeps its own colors, as a pressed ToggleButton does. |
 | `--tag-group-bg-pressed` | `bg-raised-pressed` | A tag that can be picked, while it's held down, one step past bg-hover. |
 | `--tag-group-bg-selected` | `bg-selected` | A picked tag's background. |
-| `--tag-group-text-selected` | `fg-tint` | A picked tag's words and tick (4.5:1 on bg-selected). |
+| `--tag-group-text-selected` | `fg-accent` | A picked tag's words and tick (4.5:1 on bg-selected). |
 | `--tag-group-border-selected` | `border-brand` | A picked tag's border. |
 | `--tag-group-remove-hover` | `bg-raised-hover` | The × button's background under the pointer. |
 | `--tag-group-remove-pressed` | `bg-raised-pressed` | The × while it's held down, one step past remove-hover. |
 | `--tag-group-label` | `fg` | The group's label. |
 | `--tag-group-muted` | `fg-muted` | The empty text. |
 | `--tag-group-focus-ring` | `focus-ring` | The focus ring around the focused tag. |
-| `--tag-group-more` | `fg-tint` | The Show more and Show less button's words (4.5:1 on the page). |
+| `--tag-group-more` | `fg-accent` | The Show more and Show less button's words (4.5:1 on the page). |
 | `--tag-group-more-hover` | `fg-brand-hover` | The Show more and Show less button's words on hover, as a link's (4.5:1 on the page). |
 | `--tag-group-icon` | `fg-muted` | A tag's leading icon (decorative; the words name the tag). |
 | `--tag-group-border-disabled` | `border-control` | Disabled: the edge. |

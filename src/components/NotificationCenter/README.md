@@ -118,7 +118,7 @@ Each is an optional override: set it on the page, a container or one Notificatio
 <!-- token-table:start (made from notification-center.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--notification-center-unread` | `tint` | The unread dot (3:1 on the drawer). |
+| `--notification-center-unread` | `accent` | The unread dot (3:1 on the drawer). |
 | `--notification-center-divider` | `border` | The line between notifications. |
 | `--notification-center-description` | `fg-muted` | A notification's description and time (4.5:1 on the drawer). |
 | `--notification-center-icon-info` | `fg-info` | The info tone's icon. |

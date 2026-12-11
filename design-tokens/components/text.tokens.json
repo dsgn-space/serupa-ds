@@ -24,7 +24,7 @@
       },
       "color-primary": {
         "$type": "color",
-        "$value": "{color.fg-tint}",
+        "$value": "{color.fg-accent}",
         "$description": "tone=\"primary\".",
         "$extensions": {
           "com.serupa": {

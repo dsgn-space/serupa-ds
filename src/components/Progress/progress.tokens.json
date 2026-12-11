@@ -34,7 +34,7 @@
       },
       "fill": {
         "$type": "color",
-        "$value": "{color.tint}",
+        "$value": "{color.accent}",
         "$description": "The done part, tone=\"primary\" (the default; 3:1 on the track and the surface).",
         "$extensions": {
           "com.serupa": {

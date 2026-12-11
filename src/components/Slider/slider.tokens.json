@@ -14,7 +14,7 @@
       },
       "fill": {
         "$type": "color",
-        "$value": "{color.tint}",
+        "$value": "{color.accent}",
         "$description": "The selected part of the track.",
         "$extensions": {
           "com.serupa": {

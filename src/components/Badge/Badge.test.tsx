@@ -219,7 +219,7 @@ describe('Badge', () => {
     // A page that sets the role moves its badges.
     document.documentElement.style.setProperty('--bg-success', 'rgb(1, 2, 3)');
     try { expect(css(tv('success', 'solid')).backgroundColor).toBe('rgb(1, 2, 3)'); } finally { document.documentElement.style.removeProperty('--bg-success'); }
-    expect(css(tv('primary', 'solid')).backgroundColor).toBe(color('var(--tint)'));
+    expect(css(tv('primary', 'solid')).backgroundColor).toBe(color('var(--accent)'));
   });
 
   test('palette tones follow the nearest theme: dark steps inside a dark area, light steps in a light area nested in it', async () => {

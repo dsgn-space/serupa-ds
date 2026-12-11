@@ -54,7 +54,7 @@
       },
       "dot": {
         "$type": "color",
-        "$value": "{color.fg-tint}",
+        "$value": "{color.fg-accent}",
         "$description": "Collapsed: the dot on an item's icon when it has a badge (3:1 on bg and on the current page's highlight).",
         "$extensions": {
           "com.serupa": {

@@ -54,7 +54,7 @@
       },
       "bg-active": {
         "$type": "color",
-        "$value": "{color.tint}",
+        "$value": "{color.accent}",
         "$description": "The current and completed steps' circle.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "text-active": {
         "$type": "color",
-        "$value": "{color.fg-on-tint}",
+        "$value": "{color.fg-on-accent}",
         "$description": "The number or check on them.",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "connector-complete": {
         "$type": "color",
-        "$value": "{color.tint}",
+        "$value": "{color.accent}",
         "$description": "The line after a completed step.",
         "$extensions": {
           "com.serupa": {
