@@ -132,7 +132,7 @@ describe('Alert', () => {
       for (const under of ['var(--bg)', 'var(--bg-sunken)']) {
         el('under').style.background = under;
         for (const t of TONES) {
-          const a = tone(t).querySelector('.srp-link')!, r = contrast(css(a).color, css(tone(t)).backgroundColor, under);
+          const a = tone(t).querySelector('a[href="#card"]')!, r = contrast(css(a).color, css(tone(t)).backgroundColor, under);
           if (r < 4.5 || css(a).textDecorationLine !== 'underline') low.push(`${th} ${under} ${t}: ${r.toFixed(2)} ${css(a).textDecorationLine}`);
         }
       }
