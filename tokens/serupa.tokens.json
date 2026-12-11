@@ -540,7 +540,7 @@
                 "usage": "`type-label`: a form label (Field), table headers, tabs."
               },
               {
-                "name": "type-footnote",
+                "name": "type-caption",
                 "fontSize": "0.75rem",
                 "lineHeight": "1rem",
                 "fontWeight": "400",
@@ -549,19 +549,7 @@
                 "opticalSize": null,
                 "family": "",
                 "sample": "The quick brown fox jumps over the lazy dog",
-                "usage": "`type-footnote`: hints, timestamps, help and meta text. Pair with `text-fg-muted`."
-              },
-              {
-                "name": "type-caption",
-                "fontSize": "0.75rem",
-                "lineHeight": "1rem",
-                "fontWeight": "500",
-                "letterSpacing": "0",
-                "fontStyle": "normal",
-                "opticalSize": null,
-                "family": "",
-                "sample": "The quick brown fox jumps over the lazy dog",
-                "usage": "`type-caption`: Badges, tags and other small labels."
+                "usage": "`type-caption`: hints, timestamps, help and meta text, and small labels. Regular; add `font-medium` or `font-semibold` for a label."
               },
               {
                 "name": "type-overline",
