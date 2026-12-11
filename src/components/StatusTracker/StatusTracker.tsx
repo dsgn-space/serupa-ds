@@ -93,10 +93,11 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
     onMouseLeave: () => setShown(null),
     onBlur: (e: React.FocusEvent<HTMLOListElement>) => { if (!e.currentTarget.contains(e.relatedTarget)) setShown(null); },
   };
-  // Too many days for the width: the strip scrolls in its own box, starting at the latest day.
+  // Too many days for the width: the strip scrolls in its own box, starting at the latest day. Not for a pixel over,
+  // which is only rounding (Chrome 129 measures 601 of 600) and would cut the first day's ring by that pixel.
   React.useEffect(() => {
     const el = list.current;
-    if (el && el.scrollWidth > el.clientWidth) el.scrollLeft = isRtl(el) ? -el.scrollWidth : el.scrollWidth;
+    if (el && el.scrollWidth - el.clientWidth > 1) el.scrollLeft = isRtl(el) ? -el.scrollWidth : el.scrollWidth;
   }, [days.length]);
   // The bars read the latest setAt through this, so Bars' props stay the same while only the pointed day changes.
   const live = useLatest(setAt);
