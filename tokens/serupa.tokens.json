@@ -2188,7 +2188,7 @@
       "$description": "Alias. Secondary text: descriptions, labels of less importance.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#fafafaa3",
+          "dark": "#fafafab8",
           "contrastMore": {
             "light": "#18181be0",
             "dark": "#fafafacc"

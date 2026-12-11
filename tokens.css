@@ -548,7 +548,7 @@
   --bg-info-subtle-hover: var(--sky-900);
   --backdrop: #09090bb3;
   --fg: var(--zinc-50);
-  --fg-secondary: #fafafaa3;
+  --fg-secondary: #fafafab8;
   --fg-muted: var(--zinc-400);
   --fg-tertiary: #fafafa70;
   --fg-inverse: var(--zinc-900);
@@ -709,7 +709,7 @@
   --bg-info-subtle-hover: light-dark(var(--sky-100), var(--sky-900));
   --backdrop: light-dark(#18181b80, #09090bb3);
   --fg: light-dark(var(--zinc-900), var(--zinc-50));
-  --fg-secondary: light-dark(#18181bc2, #fafafaa3);
+  --fg-secondary: light-dark(#18181bc2, #fafafab8);
   --fg-muted: light-dark(var(--zinc-500), var(--zinc-400));
   --fg-tertiary: light-dark(#18181b85, #fafafa70);
   --fg-inverse: light-dark(var(--zinc-50), var(--zinc-900));

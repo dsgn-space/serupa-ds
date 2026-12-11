@@ -10,4 +10,4 @@
   - Status fills: `danger`, `success`, `warning` and `info`.
   - 17 system colors, one per brand hue (`red` to `rose`), each a fill that white text (dark text on `yellow`) passes 4.5:1 on in both modes. Chart and the colored Badges will pick from them.
   - Every one has a "more contrast" value: lines, fills and secondary text a step stronger, colors a shade darker in light.
-- Changed (tokens): `fg-secondary` is zinc-900 at 76% in light and zinc-50 at 64% in dark (about zinc-600 and zinc-400 over the page; dark was zinc-300), and `fg-inverse` is zinc-50 in light (was white).
+- Changed (tokens): `fg-secondary` is zinc-900 at 76% in light and zinc-50 at 72% in dark (about zinc-600 and zinc-400 over the page; dark was zinc-300), so it holds 4.5:1 on the control fills too, and `fg-inverse` is zinc-50 in light (was white).
