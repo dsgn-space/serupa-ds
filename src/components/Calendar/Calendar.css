@@ -26,7 +26,7 @@
 .srp-calendar__menus { display: flex; flex: auto; justify-content: center; gap: var(--spacing-1); min-inline-size: var(--spacing-0); }
 .srp-calendar__menu {
   min-inline-size: var(--spacing-0); text-overflow: ellipsis;
-  height: var(--control-height-sm); padding-block: var(--spacing-0); padding-inline: var(--spacing-2); border: var(--border-width-1) solid var(--calendar-menu-border, var(--border-control));
+  height: var(--control-height-sm); padding-block: var(--spacing-0); padding-inline: var(--spacing-2); border: var(--border-width-1) solid var(--calendar-menu-border, var(--separator-strong));
   border-radius: var(--radius-control); background: var(--calendar-menu-bg, var(--bg-control)); color: var(--calendar-title-color, var(--fg));
   font: inherit; font-weight: var(--calendar-title-weight, var(--font-semibold)); cursor: var(--cursor-interactive); touch-action: manipulation;
 }
@@ -115,7 +115,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 .srp-calendar--presets > .srp-calendar__header { grid-area: header; }
 .srp-calendar--presets > .srp-calendar__grid { grid-area: grid; }
 .srp-calendar--presets > .srp-calendar__presets { grid-area: presets; }
-.srp-calendar__presets { display: flex; flex-direction: column; gap: var(--spacing-1); padding-inline-start: var(--spacing-4); border-inline-start: var(--border-width-1) solid var(--calendar-presets-border, var(--border)); }
+.srp-calendar__presets { display: flex; flex-direction: column; gap: var(--spacing-1); padding-inline-start: var(--spacing-4); border-inline-start: var(--border-width-1) solid var(--calendar-presets-border, var(--separator)); }
 .srp-calendar__preset {
   display: inline-flex; align-items: center; box-sizing: border-box; min-height: var(--srp-cal-day, var(--calendar-day-size, var(--control-height-md)));
   margin: var(--spacing-0); padding: var(--spacing-0) var(--spacing-3); border: var(--spacing-0); border-radius: var(--calendar-day-radius, var(--radius-control));
@@ -134,7 +134,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 @media (forced-colors: active) { .srp-calendar__preset[aria-disabled="true"] { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 @media (max-width: 639.98px) {
   .srp-calendar--presets { display: inline-flex; }
-  .srp-calendar__presets { flex-direction: row; flex-wrap: wrap; padding-inline-start: var(--spacing-0); padding-block-start: var(--spacing-2); border-inline-start: var(--spacing-0); border-block-start: var(--border-width-1) solid var(--calendar-presets-border, var(--border)); }
+  .srp-calendar__presets { flex-direction: row; flex-wrap: wrap; padding-inline-start: var(--spacing-0); padding-block-start: var(--spacing-2); border-inline-start: var(--spacing-0); border-block-start: var(--border-width-1) solid var(--calendar-presets-border, var(--separator)); }
 }
 @media (forced-colors: active) { .srp-calendar__preset[aria-pressed="true"] { border: var(--border-width-1) solid Highlight; } }
 }

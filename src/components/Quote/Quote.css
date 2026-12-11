@@ -8,7 +8,7 @@
   display: flex; flex-direction: column; gap: var(--quote-gap, var(--spacing-3));
   margin: 0;
   padding-inline-start: var(--quote-indent, var(--spacing-4));
-  border-inline-start: var(--quote-border-width, var(--border-width-4)) solid var(--quote-border, var(--border-strong));
+  border-inline-start: var(--quote-border-width, var(--border-width-4)) solid var(--quote-border, var(--separator-strong));
   color: var(--quote-text, var(--fg));
   overflow-wrap: break-word;
 }

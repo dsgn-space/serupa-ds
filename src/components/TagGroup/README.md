@@ -96,7 +96,7 @@ Each is an optional override: set it on the page, a container or one TagGroup. T
 | --- | --- | --- |
 | `--tag-group-bg` | `bg-raised` | A tag's background. |
 | `--tag-group-text` | `fg` | A tag's words (4.5:1 on bg). |
-| `--tag-group-border` | `border-strong` | A tag's border: the light one a field and an outline Badge have. Its words mark the tag, so the edge needn't be 3:1; a picked tag's border is. |
+| `--tag-group-border` | `separator-strong` | A tag's border: the light one a field and an outline Badge have. Its words mark the tag, so the edge needn't be 3:1; a picked tag's border is. |
 | `--tag-group-bg-hover` | `fill-secondary` | A tag that can be picked, under the pointer. A picked tag keeps its own colors, as a pressed ToggleButton does. |
 | `--tag-group-bg-pressed` | `fill` | A tag that can be picked, while it's held down, one step past bg-hover. |
 | `--tag-group-bg-selected` | `accent-subtle` | A picked tag's background. |
@@ -110,7 +110,7 @@ Each is an optional override: set it on the page, a container or one TagGroup. T
 | `--tag-group-more` | `fg-accent` | The Show more and Show less button's words (4.5:1 on the page). |
 | `--tag-group-more-hover` | `fg-brand-hover` | The Show more and Show less button's words on hover, as a link's (4.5:1 on the page). |
 | `--tag-group-icon` | `fg-muted` | A tag's leading icon (decorative; the words name the tag). |
-| `--tag-group-border-disabled` | `border-control` | Disabled: the edge. |
+| `--tag-group-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--tag-group-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 
 **Radius**

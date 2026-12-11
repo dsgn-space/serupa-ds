@@ -14,7 +14,7 @@
       },
       "border-color": {
         "$type": "color",
-        "$value": "{color.border-raised}",
+        "$value": "{color.separator}",
         "$description": "Its border.",
         "$extensions": {
           "com.serupa": {

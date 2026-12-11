@@ -5,12 +5,12 @@
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-accordion { --srp-accordion-turn: 180deg; font-family: var(--font-sans); }
-.srp-accordion__item { border-bottom: var(--accordion-border-width, var(--border-width-1)) solid var(--accordion-border, var(--border)); }
-.srp-accordion--card { overflow: hidden; border: var(--accordion-border-width, var(--border-width-1)) solid var(--accordion-border, var(--border)); border-radius: var(--accordion-radius, var(--radius-surface)); background: var(--accordion-bg, var(--bg-raised)); --surface-behind: var(--accordion-bg, var(--bg-raised)); }
+.srp-accordion__item { border-bottom: var(--accordion-border-width, var(--border-width-1)) solid var(--accordion-border, var(--separator)); }
+.srp-accordion--card { overflow: hidden; border: var(--accordion-border-width, var(--border-width-1)) solid var(--accordion-border, var(--separator)); border-radius: var(--accordion-radius, var(--radius-surface)); background: var(--accordion-bg, var(--bg-raised)); --surface-behind: var(--accordion-bg, var(--bg-raised)); }
 /* Set straight in a Card with no padding, the card is the frame: no second border inside its own. */
 .srp-card--padding-none > .srp-accordion--card { border: var(--spacing-0); border-radius: var(--srp-card-inner-radius); }
 .srp-accordion--card > .srp-accordion__item:last-child { border-bottom: var(--spacing-0); }
-.srp-accordion__toolbar { display: flex; justify-content: flex-end; padding-block: var(--spacing-2); border-bottom: var(--accordion-border-width, var(--border-width-1)) solid var(--accordion-border, var(--border)); }
+.srp-accordion__toolbar { display: flex; justify-content: flex-end; padding-block: var(--spacing-2); border-bottom: var(--accordion-border-width, var(--border-width-1)) solid var(--accordion-border, var(--separator)); }
 .srp-accordion--card > .srp-accordion__toolbar { padding-inline: var(--accordion-padding-x, var(--spacing-4)); }
 .srp-accordion__heading { margin: var(--spacing-0); font: inherit; }
 .srp-accordion__trigger {

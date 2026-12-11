@@ -145,7 +145,7 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | `--radio-bg-checked-hover` | `bg-brand-hover` | The same, on hover |
 | `--radio-bg-checked-pressed` | `bg-brand-pressed` | The checked circle's fill while held down, one step past bg-checked-hover. |
 | `--radio-bg-pressed` | `bg-control-pressed` | The unchecked circle's background while held down. |
-| `--radio-border` | `border-control` | Border while unchecked |
+| `--radio-border` | `separator-strong` | Border while unchecked |
 | `--radio-border-hover` | `border-control-hover` | Border on hover |
 | `--radio-border-pressed` | `border-control-pressed` | The unchecked circle's border while held down, one step past border-hover. |
 | `--radio-dot-color` | `fg-on-accent` | The dot |
@@ -154,10 +154,10 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | `--radio-focus-ring` | `focus-ring` | The focus ring |
 | `--radio-invalid` | `border-danger` | Border and focus ring when invalid |
 | `--radio-card-bg` | `bg-raised` | A card radio's background. |
-| `--radio-card-border` | `border` | A card's border. |
+| `--radio-card-border` | `separator` | A card's border. |
 | `--radio-card-border-hover` | `border-control-hover` | A card's border under the pointer. |
 | `--radio-card-border-checked` | `border-brand` | A checked card's border, 2px. |
-| `--radio-border-disabled` | `border-control` | Disabled: the edge. |
+| `--radio-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--radio-fill-disabled` | `bg-disabled` | Disabled: the fill, whatever its color when enabled. |
 | `--radio-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--radio-edge-checked` | `border-brand` | A checked circle's edge (Yellow Light; transparent where the fill is 3:1 on the page) |

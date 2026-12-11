@@ -14,7 +14,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "A key's outline, thicker at the bottom like a keycap.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "border-sm": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "size=\"sm\"'s outline, quieter, for a key inside a control such as a search button.",
         "$extensions": {
           "com.serupa": {

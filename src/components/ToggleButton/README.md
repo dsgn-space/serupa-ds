@@ -78,5 +78,5 @@ Each is an optional override: set it on the page, a container or one toggle. The
 | `--toggle-button-text-pressed-held` | `fg-brand-hover` | Text and icon of an on toggle while held down (4.5:1 on bg-pressed-held). |
 | `--toggle-button-bg-pressed-disabled` | `fill-secondary` | The background while on and disabled. |
 | `--toggle-button-text-pressed-disabled` | `fg-muted` | Text and icon while on and disabled (3.4:1 and up on bg-pressed-disabled, as on a disabled Button). |
-| `--toggle-button-border-pressed-disabled` | `border-strong` | The outline variant's border while on and disabled (3:1 on surface). |
+| `--toggle-button-border-pressed-disabled` | `separator-strong` | The outline variant's border while on and disabled (3:1 on surface). |
 <!-- token-table:end -->

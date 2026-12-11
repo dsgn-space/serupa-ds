@@ -14,7 +14,7 @@
       },
       "zone-border": {
         "$type": "color",
-        "$value": "{color.border-control}",
+        "$value": "{color.separator-strong}",
         "$description": "The drop area's dashed outline: a field's border, which darkens under the pointer (zone-border-hover). Its words and the Choose button mark it, as a field's label does.",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "item-border": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "A file row's outline.",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border-control}",
+        "$value": "{color.separator-strong}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {

@@ -142,7 +142,7 @@ Each is an optional override: set it on the page, a container or one input. The 
 | `--input-bg` | `bg-control` | Background |
 | `--input-bg-readonly` | `bg-control-disabled` | Background when read-only or disabled |
 | `--input-text` | `fg` | The typed text |
-| `--input-border` | `border-control` | Border |
+| `--input-border` | `separator-strong` | Border |
 | `--input-border-hover` | `border-control-hover` | Border on hover |
 | `--input-placeholder` | `fg-muted` | Placeholder text |
 | `--input-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
@@ -160,7 +160,7 @@ Each is an optional override: set it on the page, a container or one input. The 
 | `--input-action-text-bg-hover` | `accent-subtle` | A text action's background on hover. |
 | `--input-action-focus-ring` | `focus-ring` | The ring around a focused action. |
 | `--input-rejected-color` | `fg-muted` | The line under a DatePicker, DateRangePicker, TimePicker or NumberInput saying why typed text was put back. |
-| `--input-border-disabled` | `border-control` | Disabled: the edge. |
+| `--input-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--input-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 
 **Sizing**

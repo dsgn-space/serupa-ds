@@ -6,7 +6,7 @@
 @layer srp.components {
 .srp-table {
   box-sizing: border-box; max-width: var(--sizing-full); overflow: auto; overscroll-behavior-x: contain; position: relative;
-  border: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--border)); border-radius: var(--table-radius, var(--radius-surface));
+  border: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--separator)); border-radius: var(--table-radius, var(--radius-surface));
   background: var(--table-bg, var(--bg-raised)); --surface-behind: var(--table-bg, var(--bg-raised));
 }
 /* Set straight in a Card with no padding, the card is the frame: a second border and a tighter curve inside the card's
@@ -18,11 +18,11 @@
    instead of hiding its last column past the edge (Transactions' Money in, Billing's Status). */
 .srp-table { --srp-table-pad-x: var(--spacing-3); }
 @media (max-width: 639.98px) { .srp-table { --srp-table-pad-x: var(--spacing-2); } }
-.srp-table__caption { padding: var(--table-padding-y, var(--space-row)) var(--table-padding-x, var(--srp-table-pad-x, var(--spacing-3))); text-align: start; font-weight: var(--font-semibold); caption-side: top; border-bottom: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--border)); }
-.srp-table__cell { padding: var(--table-padding-y, var(--space-row)) var(--table-padding-x, var(--srp-table-pad-x, var(--spacing-3))); text-align: start; vertical-align: middle; border-bottom: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--border)); }
+.srp-table__caption { padding: var(--table-padding-y, var(--space-row)) var(--table-padding-x, var(--srp-table-pad-x, var(--spacing-3))); text-align: start; font-weight: var(--font-semibold); caption-side: top; border-bottom: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--separator)); }
+.srp-table__cell { padding: var(--table-padding-y, var(--space-row)) var(--table-padding-x, var(--srp-table-pad-x, var(--spacing-3))); text-align: start; vertical-align: middle; border-bottom: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--separator)); }
 .srp-table--sm .srp-table__cell { padding-block: var(--table-padding-y-sm, var(--space-item)); }
 .srp-table__body > tr:not([hidden]):not(:has(~ tr:not([hidden]))) > .srp-table__cell, .srp-table__body .srp-table__row:last-child .srp-table__cell, .srp-table__foot .srp-table__row:last-child .srp-table__cell { border-bottom: var(--spacing-0); }
-.srp-table__foot .srp-table__row:first-child .srp-table__cell { border-top: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--border)); font-weight: var(--font-medium); }
+.srp-table__foot .srp-table__row:first-child .srp-table__cell { border-top: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--separator)); font-weight: var(--font-medium); }
 .srp-table__body:has(+ .srp-table__foot) .srp-table__row:last-child .srp-table__cell { border-bottom: var(--spacing-0); }
 .srp-table__header { background: var(--table-header-bg, var(--bg-sunken)); --surface-behind: var(--table-header-bg, var(--bg-sunken)); color: var(--table-header-text, var(--fg-muted)); font-weight: var(--table-header-weight, var(--font-medium)); white-space: nowrap; }
 /* A row header (scope="row", in the body or the foot) names its row: it reads as the row's first cell, in the row's
@@ -106,7 +106,7 @@
 /* Resizable columns: a handle on the header's end edge, a line that darkens on hover, while dragged and on focus. */
 .srp-table__header--resizable { position: relative; }
 .srp-table__resize { position: absolute; inset-block: var(--spacing-0); inset-inline-end: var(--spacing-0); z-index: var(--z-10); width: var(--spacing-3); cursor: col-resize; touch-action: none; -webkit-user-select: none; user-select: none; }
-.srp-table__resize::after { content: ""; position: absolute; inset-block: var(--spacing-2); inset-inline-end: var(--spacing-0); width: var(--border-width-2); background: var(--table-border, var(--border)); }
+.srp-table__resize::after { content: ""; position: absolute; inset-block: var(--spacing-2); inset-inline-end: var(--spacing-0); width: var(--border-width-2); background: var(--table-border, var(--separator)); }
 @media (hover: hover) { .srp-table__resize:hover::after { background: var(--table-resize-active, var(--border-brand)); } }
 .srp-table__resize:active::after, .srp-table__resize:focus-visible::after { background: var(--table-resize-active, var(--border-brand)); }
 .srp-table__resize:focus-visible { outline: var(--focus-ring-width) solid var(--table-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }

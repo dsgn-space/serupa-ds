@@ -107,7 +107,7 @@ Each is an optional override: set it on the page, a container or one Menubar. Th
 | Token | Default | Use |
 | --- | --- | --- |
 | `--menubar-bg` | `bg-raised` | The bar's background. |
-| `--menubar-border` | `border` | The line under the bar. |
+| `--menubar-border` | `separator` | The line under the bar. |
 | `--menubar-item-text` | `fg` | A menu's name (4.5:1 on bg, on the hover and on the open background). |
 | `--menubar-item-bg-hover` | `fill-secondary` | A menu name's background under the pointer. |
 | `--menubar-item-bg-pressed` | `fill` | Its background while held down, one step past hover. |

@@ -34,7 +34,7 @@
       },
       "chip-border": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "A chip's outline: the light one a tag and an outline Badge have (its words mark the chip).",
         "$extensions": {
           "com.serupa": {

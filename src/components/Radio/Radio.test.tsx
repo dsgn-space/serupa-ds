@@ -81,7 +81,7 @@ describe('Radio', () => {
       .toEqual(['INPUT:radio', 'LABEL', 'radio', 'none', '16px', '1px', '14px', true]);
     expect(parseFloat(s.borderTopLeftRadius)).toBeGreaterThanOrEqual(8);
     expect(mid('a')).toBeLessThan(1);
-    await expect.poll(() => css(input('a')).borderTopColor).toBe(color('var(--border-control)'));
+    await expect.poll(() => css(input('a')).borderTopColor).toBe(color('var(--separator-strong)'));
   });
 
   test('controlled: the group\'s value checks its radio (a radio\'s defaultChecked is ignored); checked: a primary fill with a centered 6px dot in on-primary', async () => {
@@ -265,8 +265,8 @@ describe('Radio', () => {
     expect(lowContrast([
       ['label', 'var(--fg)', 'var(--bg-raised)', 4.5],
       ['description', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
-      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3],
-      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg-raised)', 1.3],
+      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--bg-control)', 1.3],
+      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
       ['checked fill, or its edge where the theme has one', () => edged('var(--accent)'), 'var(--bg-raised)', 3],
       ['dot on fill', 'var(--fg-on-accent)', 'var(--accent)', 3],
       ['dot on hover fill', 'var(--fg-on-accent)', 'var(--bg-brand-hover)', 3],
@@ -304,7 +304,7 @@ describe('Radio', () => {
     expect(css(card(a!)).borderTopColor).toBe(color('var(--fg-accent)'));
     expect(css(card(a!)).boxShadow).toContain('0px 0px 0px 1px');
     expect(css(card(a!)).backgroundColor).toBe(css(card(b!)).backgroundColor);
-    expect(css(card(b!)).borderTopColor).toBe(color('var(--border)'));
+    expect(css(card(b!)).borderTopColor).toBe(color('var(--separator)'));
     // Pressed anywhere on the card, the description included.
     await userEvent.click(page.getByText('Next day', { exact: true }));
     expect(b!.checked).toBe(true);

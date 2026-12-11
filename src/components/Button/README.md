@@ -285,7 +285,7 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-outline-bg-hover` | `bg-neutral` | Outline background on hover. |
 | `--button-outline-bg-pressed` | `fill` | Outline background while held down, one step past hover. |
 | `--button-outline-text` | `fg` | Outline text and icons. |
-| `--button-outline-border` | `border-raised` | Outline border: border-elevated, the line for the raised fill the button has: the same as border in light and a step above that fill in dark, where border would match it. |
+| `--button-outline-border` | `separator` | Outline border: border-elevated, the line for the raised fill the button has: the same as border in light and a step above that fill in dark, where border would match it. |
 | `--button-ghost-bg` | `transparent` | Ghost background (transparent). |
 | `--button-ghost-bg-hover` | `bg-neutral` | Ghost background on hover. |
 | `--button-ghost-bg-pressed` | `fill` | Ghost background while held down, one step past hover. |
@@ -313,7 +313,7 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-destructive-focus-ring` | `border-danger` | Keyboard focus ring on a destructive button. |
 | `--button-bg-disabled` | `bg-sunken` | A disabled filled, outline or secondary button's background, in place of fading its own colors: muted, so it reads as off, with its label still at least 3:1. |
 | `--button-text-disabled` | `fg-muted` | A disabled button's label and icon, in every variant (at least 3:1 on bg-disabled, more with more contrast). |
-| `--button-border-disabled` | `border` | A disabled outline or secondary button's border. |
+| `--button-border-disabled` | `separator` | A disabled outline or secondary button's border. |
 | `--button-on-dark` | `white` | surface="dark": the ink every variant is drawn in over dark media (a primary button's fill; the others' text, border and ring). |
 | `--button-on-dark-text` | `black` | surface="dark": a primary button's text, on the ink. |
 | `--button-on-light` | `black` | surface="light": the ink every variant is drawn in over light media. |

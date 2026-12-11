@@ -15,7 +15,7 @@
   border-radius: var(--toolbar-radius, var(--srp-toolbar-concentric, var(--radius-control)));
   background: var(--toolbar-bg, var(--bg-raised)); --surface-behind: var(--toolbar-bg, var(--bg-raised));
   /* Its own surface needs an edge to read as one in light, where surface is the page's white; dark shows it by fill. */
-  border: var(--border-width-1) solid var(--toolbar-border, var(--border));
+  border: var(--border-width-1) solid var(--toolbar-border, var(--separator));
   color: var(--toolbar-text, var(--fg));
 }
 .srp-toolbar--vertical { display: inline-flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; }

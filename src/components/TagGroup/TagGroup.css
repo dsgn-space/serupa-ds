@@ -11,7 +11,7 @@
 .srp-tag-group__tags { display: flex; flex-wrap: wrap; gap: var(--tag-group-gap, var(--spacing-2)); max-inline-size: var(--sizing-full); outline: none; }
 .srp-tag-group__tag {
   display: inline-flex; align-items: center; gap: var(--spacing-0\.5); min-inline-size: var(--spacing-0); max-inline-size: var(--sizing-full);
-  min-block-size: var(--control-height-sm); padding-block: var(--srp-tag-py); padding-inline: var(--spacing-2); border: var(--border-width-1) solid var(--tag-group-border, var(--border-strong));
+  min-block-size: var(--control-height-sm); padding-block: var(--srp-tag-py); padding-inline: var(--spacing-2); border: var(--border-width-1) solid var(--tag-group-border, var(--separator-strong));
   border-radius: var(--tag-group-radius, var(--radius-control)); background: var(--tag-group-bg, var(--bg-raised)); color: var(--tag-group-text, var(--fg));
   font-size: var(--text-xs); line-height: var(--text-xs--line-height); cursor: default; touch-action: manipulation;
 }
@@ -26,7 +26,7 @@
 .srp-tag-group__tag:where([data-selected]) {
   border-color: var(--tag-group-border-selected, var(--border-brand)); background: var(--tag-group-bg-selected, var(--accent-subtle)); color: var(--tag-group-text-selected, var(--fg-accent));
 }
-.srp-tag-group__tag[aria-disabled="true"], .srp-tag-group__tag[aria-disabled="true"] * { border-color: var(--tag-group-border-disabled, var(--border-control)); color: var(--tag-group-text-disabled, var(--fg-muted)); }
+.srp-tag-group__tag[aria-disabled="true"], .srp-tag-group__tag[aria-disabled="true"] * { border-color: var(--tag-group-border-disabled, var(--separator-strong)); color: var(--tag-group-text-disabled, var(--fg-muted)); }
 @media (forced-colors: active) { .srp-tag-group__tag[aria-disabled="true"], .srp-tag-group__tag[aria-disabled="true"] * { color: GrayText; border-color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 .srp-tag-group__text { display: inline-flex; align-items: center; gap: var(--spacing-1); min-inline-size: var(--spacing-0); overflow-wrap: anywhere; }
 /* An avatar sits at the tag's start edge, as a recipient's picture does in a To field; an icon takes the check's place. */

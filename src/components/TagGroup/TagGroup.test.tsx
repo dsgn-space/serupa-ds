@@ -288,7 +288,7 @@ describe('TagGroup', () => {
         const under = bg === 'rgba(0, 0, 0, 0)' ? css(document.body).backgroundColor : bg;
         expect(contrast(s.color, under), `${th} ${t}`).toBeGreaterThanOrEqual(4.5);
       }
-      expect([th, css(row('design')).borderTopColor]).toEqual([th, color('var(--border-strong)')]);
+      expect([th, css(row('design')).borderTopColor]).toEqual([th, color('var(--separator-strong)')]);
       expect(contrast(css(row('bug')).borderTopColor, css(document.body).backgroundColor), `${th} picked border`).toBeGreaterThanOrEqual(3);
     }
   });

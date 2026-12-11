@@ -118,7 +118,7 @@ Each is an optional override: set it on the page, a container or one CommandPale
 | Token | Default | Use |
 | --- | --- | --- |
 | `--command-palette-heading` | `fg-muted` | A group's heading (4.5:1 on the dialog). |
-| `--command-palette-divider` | `border` | The line under the search field. |
+| `--command-palette-divider` | `separator` | The line under the search field. |
 | `--command-palette-option-bg-active` | `fill-secondary` | The active row's background (its text stays 4.5:1 on it). |
 | `--command-palette-option-bg-pressed` | `fill` | An option while it's held down, one step past option-bg-active, as a Menu item is. |
 | `--command-palette-muted` | `fg-muted` | The placeholder, icons and the empty message (4.5:1 on the dialog). |

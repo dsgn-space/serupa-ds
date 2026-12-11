@@ -34,7 +34,7 @@
       },
       "border-filled": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "A filled card's edge in dark, where its fill is the page's own; in light it has none.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "border-elevated": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "An elevated card's edge: the same `border` as an outline card's; the raised fill and shadow carry the lift",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "border-color": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The border of an outline card",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "hover-border-color": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "A linked card's border on hover",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "divider-elevated": {
         "$type": "color",
-        "$value": "{color.border-raised}",
+        "$value": "{color.separator}",
         "$description": "What a divider or separator inside an elevated card reads as `border`: `border-raised`, the line for the raised surface, since in dark `border` is that surface's own color and a line in it vanished",
         "$extensions": {
           "com.serupa": {

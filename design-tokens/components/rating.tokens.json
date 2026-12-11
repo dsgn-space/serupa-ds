@@ -14,7 +14,7 @@
       },
       "empty": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "A star's empty part (3:1 on the page).",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border-control}",
+        "$value": "{color.separator-strong}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {

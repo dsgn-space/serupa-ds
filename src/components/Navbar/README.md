@@ -140,7 +140,7 @@ Each is an optional override: set it on the page, a container or one navbar. The
 | --- | --- | --- |
 | `--navbar-bg` | `bg-raised` | The bar's background. |
 | `--navbar-bg-scrolled` | `bg-overlay` | A sticky bar's background once the page has scrolled under it, faded in with its shadow. In the dark themes it's the lighter raised surface, since a shadow barely shows on a near-black page; in the light ones it's the same white. Set it with --navbar-bg when you change that. |
-| `--navbar-border` | `border` | The line under the bar. |
+| `--navbar-border` | `separator` | The line under the bar. |
 | `--navbar-brand-text` | `fg` | The brand (logo and name) at the start of the bar. |
 | `--navbar-link-text` | `fg-muted` | A link (4.5:1 on bg and link-bg-hover). |
 | `--navbar-link-text-hover` | `fg` | A link on hover. |
@@ -153,11 +153,11 @@ Each is an optional override: set it on the page, a container or one navbar. The
 | `--navbar-focus-ring` | `focus-ring` | The keyboard focus ring. |
 | `--navbar-link-bg-pressed` | `fill` | A link's fill while it's held down. |
 | `--navbar-menu-bg` | `bg-overlay` | A dropdown panel's background (NavbarMenu). |
-| `--navbar-menu-border` | `border` | A dropdown panel's border. |
+| `--navbar-menu-border` | `separator` | A dropdown panel's border. |
 | `--navbar-menu-title-text` | `fg-muted` | A group's title in a dropdown panel (4.5:1 on menu-bg). |
 | `--navbar-menu-link-text` | `fg` | A dropdown link's text (4.5:1 on menu-bg). |
 | `--navbar-menu-desc-text` | `fg-muted` | A dropdown link's description (4.5:1 on menu-bg). |
-| `--navbar-menu-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
+| `--navbar-menu-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 
 **Type**
 

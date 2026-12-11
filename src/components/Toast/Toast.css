@@ -44,9 +44,9 @@
   align-items: flex-start;
   gap: var(--toast-gap, var(--spacing-3));
   padding: var(--toast-padding, var(--spacing-4));
-  border: var(--toast-border-width, var(--border-width-1)) solid var(--toast-border, var(--border-raised));
+  border: var(--toast-border-width, var(--border-width-1)) solid var(--toast-border, var(--separator));
   border-radius: var(--toast-radius, var(--radius-surface));
-  background: var(--toast-bg, var(--bg-overlay)); --surface-behind: var(--toast-bg, var(--bg-overlay)); --border: var(--toast-divider, var(--border-raised));
+  background: var(--toast-bg, var(--bg-overlay)); --surface-behind: var(--toast-bg, var(--bg-overlay)); --border: var(--toast-divider, var(--separator));
   color: var(--toast-title-color, var(--fg));
   box-shadow: var(--toast-shadow, var(--elevation-overlay));
   font-family: var(--font-sans);

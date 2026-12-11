@@ -170,7 +170,7 @@ Each is an optional override: set it on the page, a container or one badge. Unse
 | `--badge-neutral-solid-bg` | `bg-inverse` | Neutral solid: fill |
 | `--badge-neutral-solid-text` | `fg-inverse` | Neutral solid: text and icon |
 | `--badge-neutral-outline-text` | `fg` | Neutral outline: text and icon |
-| `--badge-neutral-outline-border` | `border-strong` | Neutral outline: border |
+| `--badge-neutral-outline-border` | `separator-strong` | Neutral outline: border |
 | `--badge-primary-subtle-bg` | `bg-brand-subtle` | Primary subtle: fill |
 | `--badge-primary-subtle-text` | `fg-accent` | Primary subtle: text and icon |
 | `--badge-primary-solid-bg` | `accent` | Primary solid: fill |
@@ -207,7 +207,7 @@ Each is an optional override: set it on the page, a container or one badge. Unse
 | `--badge-info-outline-border` | `border-info` | Info outline: border |
 | `--badge-info-solid-hover` | `bg-info-hover` | Info solid: the color a clickable badge moves toward on hover and press |
 | `--badge-indicator-ring-color` | `bg` | The indicator's ring color. Unset, it takes the fill behind the dot (--surface-behind, which the page and every surface set), else surface. |
-| `--badge-border-disabled` | `border-control` | Disabled: the edge. |
+| `--badge-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--badge-fill-disabled` | `bg-disabled` | Disabled: the fill, whatever its color when enabled. |
 | `--badge-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 

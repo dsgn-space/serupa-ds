@@ -58,7 +58,7 @@
 .srp-slider__mark { position: absolute; inset-block: var(--spacing-0); inline-size: var(--spacing-0); display: flex; justify-content: center; }
 .srp-slider__tick { flex: none; inline-size: var(--border-width-2); background: var(--slider-mark, var(--surface-behind, var(--bg))); }
 /* Past the fill, on the light track, a cut in the surface's color would barely show: the tick is a line in border-strong there. */
-.srp-slider__tick--off { background: var(--slider-mark-off, var(--border-strong)); }
+.srp-slider__tick--off { background: var(--slider-mark-off, var(--separator-strong)); }
 .srp-slider__mark-label {
   --srp-slider-under: calc(var(--sizing-full) + var(--srp-slider-half) - var(--srp-slider-track) / 2 + var(--spacing-1));
   position: absolute; inset-block-start: var(--srp-slider-under);

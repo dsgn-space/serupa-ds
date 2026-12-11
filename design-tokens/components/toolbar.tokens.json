@@ -14,7 +14,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The edge round the toolbar's surface, so it reads as one in light themes too.",
         "$extensions": {
           "com.serupa": {

@@ -14,7 +14,7 @@
       },
       "edge": {
         "$type": "color",
-        "$value": "{color.picture-edge}",
+        "$value": "{color.separator}",
         "$description": "The hairline round the frame, so a pale picture keeps its edge.",
         "$extensions": {
           "com.serupa": {

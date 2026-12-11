@@ -26,7 +26,7 @@
 .srp-radio:active:not([data-readonly], :has(.srp-radio__input:disabled)) .srp-radio__control { scale: var(--radio-press-scale, var(--scale-100)); transition: scale var(--motion-press) var(--ease-settle); }
 @media (prefers-reduced-motion: reduce) { .srp-radio__control { transition: none; } .srp-radio:active .srp-radio__control { scale: none; } }
 .srp-radio__input {
-  --srp-radio-bd: var(--radio-border, var(--border-control));
+  --srp-radio-bd: var(--radio-border, var(--separator-strong));
   --srp-radio-fill: var(--radio-bg-checked, var(--accent));
   --srp-radio-ring: var(--radio-focus-ring, var(--focus-ring));
   appearance: none; -webkit-appearance: none;
@@ -66,8 +66,8 @@
 .srp-radio:has(.srp-radio__input:disabled) { color: var(--radio-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 .srp-radio:has(.srp-radio__input:disabled) .srp-radio__description { color: var(--radio-text-disabled, var(--fg-muted)); }
 /* Neutral, not faded (foundations.md, States): a chosen radio is a disabled-surface fill in a disabled-border edge, with a disabled-text dot. */
-.srp-radio__input:disabled { --srp-radio-bd: var(--radio-border-disabled, var(--border-control)); --srp-radio-fill: var(--radio-fill-disabled, var(--bg-disabled)); }
-.srp-radio__input:disabled:checked { border-color: var(--radio-border-disabled, var(--border-control)); }
+.srp-radio__input:disabled { --srp-radio-bd: var(--radio-border-disabled, var(--separator-strong)); --srp-radio-fill: var(--radio-fill-disabled, var(--bg-disabled)); }
+.srp-radio__input:disabled:checked { border-color: var(--radio-border-disabled, var(--separator-strong)); }
 .srp-radio__input:disabled + .srp-radio__dot { background: var(--radio-text-disabled, var(--fg-muted)); }
 .srp-radio__input:disabled:not(:checked) { background: var(--radio-bg-disabled, var(--bg-control-disabled)); }   /* a disabled field's fill: surface-muted is a recess, a black hole in dark */
 /* Card: the radio, label and description in a bordered card, pressed as a whole, a 2px primary border once checked
@@ -77,7 +77,7 @@
 .srp-radio-group--card.srp-radio-group--horizontal > .srp-radio { flex: auto; flex-basis: var(--radio-card-min-width, var(--spacing-48)); }
 .srp-radio--card {
   gap: var(--radio-card-gap, var(--spacing-3)); padding: var(--radio-card-padding, var(--spacing-4));
-  border: var(--radio-border-width, var(--border-width-1)) solid var(--radio-card-border, var(--border)); border-radius: var(--radio-card-radius, var(--radius-surface));
+  border: var(--radio-border-width, var(--border-width-1)) solid var(--radio-card-border, var(--separator)); border-radius: var(--radio-card-radius, var(--radius-surface));
   background: var(--radio-card-bg, var(--bg-raised));
   transition: background-color var(--motion-press) var(--ease-move), border-color var(--motion-press) var(--ease-move);
 }

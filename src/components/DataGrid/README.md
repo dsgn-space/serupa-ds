@@ -119,8 +119,8 @@ Each is an optional override: set it on the page, a container or one DataGrid. T
 | --- | --- | --- |
 | `--data-grid-bg` | `bg-raised` | The cells' background. |
 | `--data-grid-text` | `fg` | The cells' text (4.5:1 on bg, header-bg and selected-bg). |
-| `--data-grid-border` | `border` | The frame's border. |
-| `--data-grid-line` | `border` | The lines between cells. |
+| `--data-grid-border` | `separator` | The frame's border. |
+| `--data-grid-line` | `separator` | The lines between cells. |
 | `--data-grid-header-bg` | `bg-sunken` | The header row's background. |
 | `--data-grid-header-text` | `fg-muted` | The header row's text (4.5:1 on header-bg). |
 | `--data-grid-bg-selected` | `accent-subtle` | The selected range's background. |

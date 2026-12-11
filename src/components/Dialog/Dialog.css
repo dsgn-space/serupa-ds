@@ -53,7 +53,7 @@
   max-width: var(--sizing-full);
   max-height: var(--sizing-full);
   padding: var(--dialog-padding, var(--space-surface));
-  background: var(--dialog-bg, var(--bg-overlay)); --surface-behind: var(--dialog-bg, var(--bg-overlay)); --border: var(--dialog-divider, var(--border-raised));
+  background: var(--dialog-bg, var(--bg-overlay)); --surface-behind: var(--dialog-bg, var(--bg-overlay)); --border: var(--dialog-divider, var(--separator));
   --srp-row-hover: var(--dialog-row-bg-hover, var(--fill-secondary));   /* a List or InlineEdit row in it, hovered or selected */
   border-radius: var(--dialog-radius, var(--radius-container));
   box-shadow: var(--dialog-shadow, var(--elevation-modal));

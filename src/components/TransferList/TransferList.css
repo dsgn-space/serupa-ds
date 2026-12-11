@@ -15,7 +15,7 @@
   max-height: var(--transfer-list-side-max-height, var(--spacing-60)); overflow: auto; overscroll-behavior: contain;
   scroll-padding: calc(var(--focus-ring-width) + var(--focus-ring-offset));   /* focus scrolls a checkbox in with room for its ring */
   padding: var(--transfer-list-side-padding, var(--spacing-3));
-  border: var(--border-width-1) solid var(--transfer-list-side-border, var(--border));
+  border: var(--border-width-1) solid var(--transfer-list-side-border, var(--separator));
   border-radius: var(--transfer-list-side-radius, var(--radius-surface));
   background: var(--transfer-list-side-bg, var(--bg-raised)); --surface-behind: var(--transfer-list-side-bg, var(--bg-raised));
 }

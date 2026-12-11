@@ -14,7 +14,7 @@
       },
       "menu-border": {
         "$type": "color",
-        "$value": "{color.border-control}",
+        "$value": "{color.separator-strong}",
         "$description": "The Month and Year menus' border (`monthYearPicker`).",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "presets-border": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The line between the days and the `presets` shortcuts.",
         "$extensions": {
           "com.serupa": {

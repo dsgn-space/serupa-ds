@@ -8,7 +8,7 @@
 @layer srp.components {
 .srp-timeline { margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; color: var(--timeline-text, var(--fg)); }
 .srp-timeline__item {
-  --srp-timeline-dot: var(--timeline-dot-neutral, var(--border-strong)); --srp-timeline-tint: var(--timeline-icon-bg-neutral, var(--bg-sunken)); --srp-timeline-ink: var(--timeline-icon-neutral, var(--fg-muted));
+  --srp-timeline-dot: var(--timeline-dot-neutral, var(--separator-strong)); --srp-timeline-tint: var(--timeline-icon-bg-neutral, var(--bg-sunken)); --srp-timeline-ink: var(--timeline-icon-neutral, var(--fg-muted));
   display: grid; grid-template-columns: var(--timeline-marker-size, var(--spacing-6)) minmax(var(--spacing-0), auto); column-gap: var(--timeline-gap, var(--spacing-3)); grid-template-areas: "rail body";
   justify-content: start;
 }
@@ -19,7 +19,7 @@
 .srp-timeline__item--info { --srp-timeline-dot: var(--timeline-dot-info, var(--info)); --srp-timeline-tint: var(--timeline-icon-bg-info, var(--info-subtle)); --srp-timeline-ink: var(--timeline-icon-info, var(--fg-info)); }
 .srp-timeline__rail { display: flex; flex-direction: column; align-items: center; grid-area: rail; }
 /* The line from this marker to the next one; the last item has none. */
-.srp-timeline__rail::after { content: ""; flex: auto; width: var(--timeline-line-width, var(--border-width-2)); margin-block: var(--spacing-1); background: var(--timeline-line, var(--border)); }
+.srp-timeline__rail::after { content: ""; flex: auto; width: var(--timeline-line-width, var(--border-width-2)); margin-block: var(--spacing-1); background: var(--timeline-line, var(--separator)); }
 .srp-timeline__item:last-child .srp-timeline__rail::after { visibility: hidden; }
 .srp-timeline__marker { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: var(--timeline-marker-size, var(--spacing-6)); height: var(--timeline-marker-size, var(--spacing-6)); border-radius: var(--rounded-full); }
 .srp-timeline__marker::before { content: ""; width: var(--timeline-dot-size, var(--spacing-2\.5)); height: var(--timeline-dot-size, var(--spacing-2\.5)); border-radius: var(--rounded-full); background: var(--srp-timeline-dot); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--srp-timeline-edge, transparent); }

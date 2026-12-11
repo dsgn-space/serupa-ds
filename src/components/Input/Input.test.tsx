@@ -159,16 +159,16 @@ describe('Input', () => {
     await expect.poll(() => css(box('h')).borderTopColor).not.toBe(css(box('r')).borderTopColor);
   });
 
-  test('the hover border is the resting border made stronger, in every theme: a translucent edge, 15% at rest and 25% on hover, black in light and white in dark', async () => {
+  test('the hover border is stronger than the resting one, in every theme: separator-strong at rest, border-control-hover under the pointer', async () => {
     await render(<><Input id="hz" aria-label="Hover" /><Input id="rz" aria-label="Rest" /></>);
     await page.getByRole('textbox', { name: 'Hover' }).hover();
     const seen: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const dark = th.endsWith('dark');
-      const want = dark ? ['rgba(255, 255, 255, 0.15)', 'rgba(255, 255, 255, 0.25)'] : ['rgba(0, 0, 0, 0.15)', 'rgba(0, 0, 0, 0.25)'];
+      const want = [color('var(--separator-strong)'), color('var(--border-control-hover)')];
       await expect.poll(() => css(box('hz')).borderTopColor).toBe(color('var(--border-control-hover)'));
-      if ([css(box('rz')).borderTopColor, css(box('hz')).borderTopColor].join() !== want.join()) seen.push(th);
+      const [rest, hover] = [css(box('rz')).borderTopColor, css(box('hz')).borderTopColor];
+      if ([rest, hover].join() !== want.join() || contrast(hover, 'var(--bg)') <= contrast(rest, 'var(--bg)')) seen.push(th);
     }
     document.documentElement.removeAttribute('data-theme');
     expect(seen).toEqual([]);
@@ -234,8 +234,8 @@ describe('Input', () => {
       ['text', 'var(--fg)', 'var(--bg-control)', 4.5],
       ['placeholder', 'var(--fg-muted)', 'var(--bg-control)', 4.5],
       ['prefix and suffix', 'var(--fg-muted)', 'var(--bg-control)', 4.5],
-      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3],
-      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg-raised)', 1.3],
+      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--bg-control)', 1.3],
+      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
       ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
       ['invalid', 'var(--border-danger)', 'var(--bg-control)', 3],
     ])).toEqual([]);

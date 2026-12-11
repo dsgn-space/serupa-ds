@@ -16,7 +16,7 @@
   --srp-badge-icon: var(--badge-icon-size, var(--spacing-3));
   --srp-badge-sbg: var(--badge-neutral-subtle-bg, var(--bg-neutral)); --srp-badge-sfg: var(--badge-neutral-subtle-text, var(--fg));
   --srp-badge-xbg: var(--badge-neutral-solid-bg, var(--bg-inverse)); --srp-badge-xfg: var(--badge-neutral-solid-text, var(--fg-inverse));
-  --srp-badge-ofg: var(--badge-neutral-outline-text, var(--fg)); --srp-badge-obd: var(--badge-neutral-outline-border, var(--border-strong));
+  --srp-badge-ofg: var(--badge-neutral-outline-text, var(--fg)); --srp-badge-obd: var(--badge-neutral-outline-border, var(--separator-strong));
   --srp-badge-xhover: var(--black);
   display: inline-flex;
   align-items: center;
@@ -129,7 +129,7 @@
   /* The focus ring: an outline, so the 2px gap is truly transparent on any background and forced-colors mode draws it. */
   outline: var(--focus-ring-width) solid var(--badge-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset);
 }
-.srp-badge--interactive:disabled, a.srp-badge--interactive[aria-disabled="true"]:not([data-loading]) { background: var(--badge-fill-disabled, var(--bg-disabled)); border-color: var(--badge-border-disabled, var(--border-control)); color: var(--badge-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-badge--interactive:disabled, a.srp-badge--interactive[aria-disabled="true"]:not([data-loading]) { background: var(--badge-fill-disabled, var(--bg-disabled)); border-color: var(--badge-border-disabled, var(--separator-strong)); color: var(--badge-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 /* Loading: the content fades out under a centered ring at the icon size; the badge keeps its width and colors. */
 .srp-badge:where([data-loading]) { cursor: progress; }
 .srp-badge:where([data-loading]) > :not(.srp-badge__loader) { opacity: var(--opacity-0); }

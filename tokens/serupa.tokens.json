@@ -3542,13 +3542,13 @@
         "hex": "#71717a",
         "alpha": 0.322
       },
-      "$description": "Alias. Field and control edges, outline Badges, Kbd, blockquote bars. zinc-500 at 32% in light and 52% in dark.",
+      "$description": "Alias. Field and control edges, outline Badges, Kbd, blockquote bars. zinc-500 at 32% in light and 52% in dark. With more contrast, 76% and 88%, 3:1 on the page.",
       "$extensions": {
         "com.serupa": {
           "dark": "#71717a85",
           "contrastMore": {
-            "light": "#71717a85",
-            "dark": "#71717aad"
+            "light": "#71717ac2",
+            "dark": "#71717ae0"
           }
         }
       }

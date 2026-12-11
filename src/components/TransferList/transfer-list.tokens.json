@@ -14,7 +14,7 @@
       },
       "side-border": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "Each list's border.",
         "$extensions": {
           "com.serupa": {

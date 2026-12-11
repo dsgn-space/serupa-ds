@@ -145,8 +145,8 @@ Each is an optional override: set it on the page, a container or one picker. The
 | `--date-picker-focus-ring` | `focus-ring` | The calendar button's keyboard focus ring. |
 | `--date-picker-popup-bg` | `bg-overlay` | The calendar panel's background. |
 | `--date-picker-popup-text` | `fg` | Text in the calendar panel (the Calendar has its own `--calendar-*` tokens). |
-| `--date-picker-popup-border` | `border-raised` | Its outline. |
-| `--date-picker-popup-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
+| `--date-picker-popup-border` | `separator` | Its outline. |
+| `--date-picker-popup-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 | `--date-picker-popup-shadow` | `elevation-overlay` | Its shadow. |
 | `--date-picker-popup-radius` | `radius-surface` | Its corners (8px). |
 | `--date-picker-popup-padding` | `spacing-3` | Space inside it (12px). |

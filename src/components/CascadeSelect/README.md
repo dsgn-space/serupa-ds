@@ -127,7 +127,7 @@ Each is an optional override: set it on the page, a container or one CascadeSele
 | `--cascade-select-text` | `fg` | The chosen path and the options (4.5:1). |
 | `--cascade-select-placeholder` | `fg-muted` | The placeholder (4.5:1 on bg). |
 | `--cascade-select-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
-| `--cascade-select-border` | `border-control` | The button's outline (3:1). |
+| `--cascade-select-border` | `separator-strong` | The button's outline (3:1). |
 | `--cascade-select-border-hover` | `border-control-hover` | Its outline under the pointer. |
 | `--cascade-select-invalid` | `border-danger` | The outline when invalid. |
 | `--cascade-select-bg-disabled` | `bg-control-disabled` | The button's background when read-only or disabled. |
@@ -136,15 +136,15 @@ Each is an optional override: set it on the page, a container or one CascadeSele
 | `--cascade-select-check` | `fg-accent` | The chosen last step's check (3:1). |
 | `--cascade-select-focus-ring` | `focus-ring` | The ring around the focused button, column or option. |
 | `--cascade-select-panel-bg` | `bg-overlay` | The panel's background. |
-| `--cascade-select-panel-border` | `border-raised` | The panel's outline. |
-| `--cascade-select-divider` | `border` | The line between columns. |
+| `--cascade-select-panel-border` | `separator` | The panel's outline. |
+| `--cascade-select-divider` | `separator` | The line between columns. |
 | `--cascade-select-option-hover` | `fill-secondary` | An option under the pointer, as Combobox's and Menu's. |
 | `--cascade-select-option-bg-pressed` | `fill` | An option's background while it's held down, one step past hover. |
 | `--cascade-select-option-on` | `accent-subtle` | The highlighted option in each column. |
 | `--cascade-select-option-indicator` | `border-brand` | The bar at the start of each option on the chosen path, shown only with more contrast, as in menus (3:1 on option-on). |
-| `--cascade-select-border-disabled` | `border-control` | Disabled: the edge. |
+| `--cascade-select-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--cascade-select-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--cascade-select-panel-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
+| `--cascade-select-panel-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 
 **Radius**
 

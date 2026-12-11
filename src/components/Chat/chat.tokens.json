@@ -64,7 +64,7 @@
       },
       "divider": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The day divider's lines.",
         "$extensions": {
           "com.serupa": {
