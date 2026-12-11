@@ -204,7 +204,7 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
           {shown.map((item) => (
             <li key={item.id} className="flex flex-wrap items-center gap-3 border-b border-border py-3">
               {item.image ? <Image src={item.image} alt="" ratio="square" rounded frameProps={{ className: 'w-16 shrink-0' }} /> : null}
-              <div className="flex min-w-0 flex-auto basis-40 flex-col gap-1 wrap-anywhere">
+              <div className="flex min-w-0 grow basis-24 flex-col gap-1 wrap-anywhere">
                 {item.href
                   ? <Link href={item.href} id={`${base}-${item.id}`} className="font-semibold">{item.name}</Link>
                   : <span id={`${base}-${item.id}`} tabIndex={-1} className="font-semibold outline-none">{item.name}</span>}

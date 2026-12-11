@@ -38,6 +38,20 @@ describe('Blocks/Cart summary', () => {
     expect(onApplyCoupon).toHaveBeenCalledTimes(1);
   });
 
+  // The rows line up as columns: a long name wraps inside its own space rather than pushing its row's quantity across
+  // and its total onto a line of its own (the name's basis was thrown away by flex-auto, so it grew to its whole name).
+  test('each row puts its quantity in the same place and its total on the quantity\'s line, a long name too', async () => {
+    const image = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/>');
+    const long = [...items, { id: 'batik', name: 'Batik shirt, short sleeves', href: '/p/batik', price: 45.5, quantity: 1 }].map((i) => ({ ...i, image }));
+    await render(<div style={{ width: 494 }}><Cart initial={long} /></div>);
+    const at = rows().map((li) => {
+      const q = li.querySelector('input')!.getBoundingClientRect(), total = li.lastElementChild!.getBoundingClientRect();
+      return [q.left, Math.abs((total.top + total.bottom) / 2 - (q.top + q.bottom) / 2) < 4] as const;
+    });
+    // within 3px: the totals' own widths differ by a pixel or two ($78.00, $45.50)
+    expect(at.map(([left, line]) => [Math.abs(left - at[0]![0]) <= 3, line])).toEqual(at.map(() => [true, true]));
+  });
+
   test('a region named by its heading, the items a list, the sums a description list down to the total', async () => {
     await render(<Cart taxRate={0.1} />);
     await expect.element(page.getByRole('region', { name: 'Your cart' })).toBeVisible();

@@ -87,6 +87,34 @@ for (const f of files) {
   t(`${f}: ${unknown.length} ${unknown.length === 1 ? 'class' : 'classes'} nothing defines`, false,
     `${unknown.join(' ')}: utilities.css has no such class (and no arbitrary values like grid-cols-[…]), and no stylesheet under src/ has a rule for it. Use a utility that exists, or give it a rule in the component's or pattern's CSS.`);
 }
+// A flex shorthand beside a basis on one element: flex-1, flex-auto, flex-initial and flex-none set flex-basis too, and
+// they come after basis-* in the utilities, so the basis is thrown away. Cart summary's item name (flex-auto basis-40)
+// grew to its whole name and pushed a long one's total onto a line of its own, and Activity log's and Transactions'
+// search fields (flex-1 basis-60, basis-64) shrank to 170px on a phone where they should have wrapped onto their own line.
+// grow (or grow shrink-0) with the basis says what was meant.
+const utilities = buildUtilities(PROJECT);
+const at = (c) => utilities.indexOf(`.${c} {`), after = (a, b) => at(b) >= 0 && at(a) > at(b);
+t('flex-1, flex-auto, flex-initial and flex-none come after basis-* in the utilities (so the shorthand wins)', ['flex-1', 'flex-auto', 'flex-initial', 'flex-none'].every((c) => after(c, 'basis-40')), '');
+/** The shorthand and basis classes of each className string that cancel: ['flex-1 basis-60', …]. */
+export function lostBasis(source) {
+  const out = [];
+  for (const m of source.matchAll(/className=(?:"([^"]*)"|'([^']*)'|\{([^}]*)\})/g)) {
+    for (const text of m[3] !== undefined ? [...m[3].matchAll(/'([^'\n]*)'|"([^"\n]*)"|`([^`]*)`/g)].map((x) => x[1] ?? x[2] ?? x[3]) : [m[1] ?? m[2]]) {
+      const by = new Map();
+      for (const c of text.split(/\s+/).filter(Boolean)) { const i = c.lastIndexOf(':'), at = c.slice(0, i + 1), u = c.slice(i + 1); by.set(at, [...(by.get(at) || []), u]); }
+      for (const [at, us] of by) {
+        const flex = us.find((u) => /^flex-(1|auto|initial|none)$/.test(u)), basis = us.find((u) => /^basis-/.test(u));
+        if (flex && basis) out.push(`${at}${flex} ${at}${basis}`);
+      }
+    }
+  }
+  return out;
+}
+t('a flex shorthand beside a basis is found, per breakpoint', JSON.stringify(lostBasis('<a className="flex-1 basis-60" /><b className={cx("md:flex-auto md:basis-40 basis-0")} /><c className="grow basis-60 sm:flex-1" />')) === JSON.stringify(['flex-1 basis-60', 'md:flex-auto md:basis-40']), JSON.stringify(lostBasis('<a className="flex-1 basis-60" /><b className={cx("md:flex-auto md:basis-40 basis-0")} /><c className="grow basis-60 sm:flex-1" />')));
+for (const f of files) {
+  const lost = lostBasis(fs.readFileSync(path.join(PROJECT, f), 'utf8'));
+  if (lost.length) t(`${f}: a flex shorthand throws away its basis`, false, `${lost.join(', ')}: the shorthand sets flex-basis too and comes later. Write grow with the basis (grow basis-60).`);
+}
 const unused = Object.keys(HOOKS).filter((c) => known.has(c));
 t('every class in HOOKS still has no rule of its own', !unused.length, unused.join(' '));
 
