@@ -74,7 +74,7 @@
       },
       "primary-subtle-text": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-tint}",
         "$description": "Primary subtle: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "primary-solid-bg": {
         "$type": "color",
-        "$value": "{color.bg-brand}",
+        "$value": "{color.tint}",
         "$description": "Primary solid: fill",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "primary-solid-text": {
         "$type": "color",
-        "$value": "{color.fg-on-brand}",
+        "$value": "{color.fg-on-tint}",
         "$description": "Primary solid: text and icon",
         "$extensions": {
           "com.serupa": {
@@ -114,7 +114,7 @@
       },
       "primary-outline-text": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-tint}",
         "$description": "Primary outline: text and icon",
         "$extensions": {
           "com.serupa": {

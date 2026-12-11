@@ -173,7 +173,7 @@ describe('Calendar', () => {
     await render(<Calendar data-testid="tw" />);
     const look = (t: HTMLElement, other: HTMLElement) => {
       const a = getComputedStyle(t), b = getComputedStyle(other);
-      return [a.fontWeight === b.fontWeight, a.color === color('var(--fg-brand)') && a.color !== b.color,
+      return [a.fontWeight === b.fontWeight, a.color === color('var(--fg-tint)') && a.color !== b.color,
         a.textDecorationLine, b.textDecorationLine, getComputedStyle(t, '::after').content];
     };
     const want = [true, true, 'none', 'none', 'none'];

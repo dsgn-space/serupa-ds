@@ -129,7 +129,7 @@ Each is an optional override: set it on the page, a container or one sidebar. Th
 | `--sidebar-item-text` | `fg-muted` | An item (4.5:1 on bg). |
 | `--sidebar-item-text-hover` | `fg` | An item on hover. |
 | `--sidebar-item-text-active` | `fg` | The current page's item. |
-| `--sidebar-dot` | `fg-brand` | Collapsed: the dot on an item's icon when it has a badge (3:1 on bg and on the current page's highlight). |
+| `--sidebar-dot` | `fg-tint` | Collapsed: the dot on an item's icon when it has a badge (3:1 on bg and on the current page's highlight). |
 | `--sidebar-item-bg-hover` | `bg-raised-hover` | An item's background on hover: zinc-100 in light themes, as the current page's, so the shade shows on a white sidebar. Only the current page draws the bar, with more contrast. |
 | `--sidebar-item-bg-pressed` | `bg-raised-pressed` | An item's background while it's pressed, one step past hover. |
 | `--sidebar-item-bg-active` | `bg-raised-hover` | The current page's item background. |

@@ -349,7 +349,7 @@ describe('CascadeSelect', () => {
       ['level', 'var(--fg-muted)', 'var(--bg-overlay)', 4.5],
       ['highlighted', 'var(--fg)', 'var(--bg-brand-subtle)', 4.5],
       ['hovered', 'var(--fg)', 'var(--bg-sunken)', 4.5],
-      ['check', 'var(--fg-brand)', 'var(--bg-overlay)', 3],
+      ['check', 'var(--fg-tint)', 'var(--bg-overlay)', 3],
       ['focus', 'var(--focus-ring)', 'var(--bg-overlay)', 3],
     ])).toEqual([]);
   });

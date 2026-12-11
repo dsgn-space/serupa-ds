@@ -64,7 +64,7 @@
       },
       "text-selected": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-tint}",
         "$description": "A picked tag's words and tick (4.5:1 on bg-selected).",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "more": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-tint}",
         "$description": "The Show more and Show less button's words (4.5:1 on the page).",
         "$extensions": {
           "com.serupa": {

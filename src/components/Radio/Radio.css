@@ -27,7 +27,7 @@
 @media (prefers-reduced-motion: reduce) { .srp-radio__control { transition: none; } .srp-radio:active .srp-radio__control { scale: none; } }
 .srp-radio__input {
   --srp-radio-bd: var(--radio-border, var(--border-control));
-  --srp-radio-fill: var(--radio-bg-checked, var(--bg-brand));
+  --srp-radio-fill: var(--radio-bg-checked, var(--tint));
   --srp-radio-ring: var(--radio-focus-ring, var(--focus-ring));
   appearance: none; -webkit-appearance: none;
   box-sizing: border-box; flex-shrink: 0; width: var(--srp-radio-box); height: var(--srp-radio-box); margin: var(--spacing-0);
@@ -46,7 +46,7 @@
   .srp-radio:not([data-invalid]):active .srp-radio__input:not(:disabled, [readonly], :user-invalid) { --srp-radio-bd: var(--radio-border-pressed, var(--border-control-pressed)); }
 }
 .srp-radio__input:checked { background: var(--srp-radio-fill); border-color: var(--radio-edge-checked, var(--border-brand)); }   /* the border is the fill's edge: transparent over the fill, or the theme's primary-edge where the fill is under 3:1 on the page (Yellow Light) */
-.srp-radio__dot { position: absolute; inset: var(--spacing-0); width: var(--srp-radio-dot); height: var(--srp-radio-dot); margin: auto; border-radius: var(--rounded-full); background: var(--radio-dot-color, var(--fg-on-brand)); pointer-events: none; visibility: hidden; }
+.srp-radio__dot { position: absolute; inset: var(--spacing-0); width: var(--srp-radio-dot); height: var(--srp-radio-dot); margin: auto; border-radius: var(--rounded-full); background: var(--radio-dot-color, var(--fg-on-tint)); pointer-events: none; visibility: hidden; }
 .srp-radio__input:checked + .srp-radio__dot { visibility: visible; }
 /* Focus: the 2px focus-ring outline, 2px out, like Button. The gap is transparent, so it works on tinted backgrounds. */
 .srp-radio__input:is(:focus-visible, [data-key-focus]) {

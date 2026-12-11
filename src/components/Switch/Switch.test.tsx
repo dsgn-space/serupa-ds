@@ -99,7 +99,7 @@ describe('Switch', () => {
     await userEvent.click(document.querySelector('label.extra > span + span > span:first-child')!);
     await away();
     expect([changes.join(), el('md').checked]).toEqual(['true', true]);
-    await expect.poll(() => { const b = box('md'); return [b.bg, b.endGap, b.thumbBg]; }).toEqual([color('var(--bg-brand)'), 2, color('var(--white)')]);
+    await expect.poll(() => { const b = box('md'); return [b.bg, b.endGap, b.thumbBg]; }).toEqual([color('var(--tint)'), 2, color('var(--white)')]);
     document.documentElement.setAttribute('data-theme', 'blue-dark');
     try { expect([box('md').thumbBg, css(document.querySelector('label:has(#md) input + span')).backgroundColor]).toEqual([color('var(--white)'), color('var(--white)')]); } finally { document.documentElement.setAttribute('data-theme', 'blue-light'); }
   });
@@ -296,7 +296,7 @@ describe('Switch', () => {
       // The on track has no edge (Diki, 4 December 2026), as the off track never had: its fill is 3:1 on the page in
       // every theme but Yellow Light (about 1.9:1), where the thumb's place says on or off, as it does for the light
       // gray off track everywhere.
-      if (th !== 'yellow-light' && contrast(color('var(--bg-brand)'), color('var(--bg-raised)')) < 3) low.push(`${th} on track`);
+      if (th !== 'yellow-light' && contrast(color('var(--tint)'), color('var(--bg-raised)')) < 3) low.push(`${th} on track`);
     }
     expect(low).toEqual([]);
   });

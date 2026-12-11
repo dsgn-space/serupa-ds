@@ -61,7 +61,7 @@
   --srp-more-fg-brand-hover: var(--sky-200);
   --srp-more-fg-brand-pressed: var(--sky-200);
   --srp-more-fg-on-brand: var(--sky-950);
-  --srp-more-tint: #1e77b0;
+  --srp-more-tint: var(--sky-300);
   --srp-more-fg-tint: var(--sky-300);
   --srp-more-fg-on-tint: var(--sky-950);
   --srp-more-border-brand: var(--sky-300);
@@ -94,7 +94,7 @@
   --srp-more-fg-brand-hover: light-dark(var(--sky-900), var(--sky-200));
   --srp-more-fg-brand-pressed: light-dark(var(--sky-900), var(--sky-200));
   --srp-more-fg-on-brand: light-dark(var(--white), var(--sky-950));
-  --srp-more-tint: light-dark(var(--sky-800), #1e77b0);
+  --srp-more-tint: light-dark(var(--sky-800), var(--sky-300));
   --srp-more-fg-tint: light-dark(var(--sky-800), var(--sky-300));
   --srp-more-fg-on-tint: light-dark(var(--white), var(--sky-950));
   --srp-more-border-brand: light-dark(var(--sky-800), var(--sky-300));
@@ -127,7 +127,7 @@
   --srp-more-fg-brand-hover: light-dark(var(--sky-900), var(--sky-200));
   --srp-more-fg-brand-pressed: light-dark(var(--sky-900), var(--sky-200));
   --srp-more-fg-on-brand: light-dark(var(--white), var(--sky-950));
-  --srp-more-tint: light-dark(var(--sky-800), #1e77b0);
+  --srp-more-tint: light-dark(var(--sky-800), var(--sky-300));
   --srp-more-fg-tint: light-dark(var(--sky-800), var(--sky-300));
   --srp-more-fg-on-tint: light-dark(var(--white), var(--sky-950));
   --srp-more-border-brand: light-dark(var(--sky-800), var(--sky-300));

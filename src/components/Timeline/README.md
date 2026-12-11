@@ -131,8 +131,8 @@ Each is an optional override: set it on the page, a container or one Timeline. T
 | `--timeline-dot-neutral` | `border-strong` | The dot of a neutral event. |
 | `--timeline-icon-neutral` | `fg-muted` | The icon of a neutral event (3:1 on its circle). |
 | `--timeline-icon-bg-neutral` | `bg-sunken` | The circle behind a neutral event's icon. |
-| `--timeline-dot-primary` | `bg-brand` | The dot of a primary event. |
-| `--timeline-icon-primary` | `fg-brand` | The icon of a primary event (3:1 on its circle). |
+| `--timeline-dot-primary` | `tint` | The dot of a primary event. |
+| `--timeline-icon-primary` | `fg-tint` | The icon of a primary event (3:1 on its circle). |
 | `--timeline-icon-bg-primary` | `bg-brand-subtle` | The circle behind a primary event's icon. |
 | `--timeline-dot-success` | `bg-success` | The dot of a success event. |
 | `--timeline-icon-success` | `fg-success` | The icon of a success event (3:1 on its circle). |
@@ -143,7 +143,7 @@ Each is an optional override: set it on the page, a container or one Timeline. T
 | `--timeline-dot-danger` | `bg-danger` | The dot of a danger event. |
 | `--timeline-icon-danger` | `fg-danger` | The icon of a danger event (3:1 on its circle). |
 | `--timeline-icon-bg-danger` | `bg-danger-subtle` | The circle behind a danger event's icon. |
-| `--timeline-dot-info` | `bg-info` | The dot of a info event. |
+| `--timeline-dot-info` | `info` | The dot of a info event. |
 | `--timeline-icon-info` | `fg-info` | The icon of a info event (3:1 on its circle). |
 | `--timeline-icon-bg-info` | `bg-info-subtle` | The circle behind a info event's icon. |
 | `--timeline-focus-ring` | `focus-ring` | The ring around a horizontal timeline's scrolling box when the keyboard is in it. |

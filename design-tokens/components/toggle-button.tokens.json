@@ -14,7 +14,7 @@
       },
       "text-pressed": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-tint}",
         "$description": "Text and icon while pressed (4.5:1 on bg-pressed).",
         "$extensions": {
           "com.serupa": {

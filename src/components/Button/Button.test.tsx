@@ -422,8 +422,8 @@ describe('Button', () => {
     expect(parseFloat(g('pb').borderTopLeftRadius)).toBeGreaterThan(1000);
     expect(g('pb').height).toBe('44px');
     expect(g('one').backgroundColor).toBe(probe(null, 'backgroundColor', 'var(--emerald-600)'));
-    expect(g('plainb').backgroundColor).toBe(color('var(--bg-brand)'));
-    expect(g('nested').backgroundColor).toBe(probe('violet-dark', 'backgroundColor', 'var(--bg-brand)'));
+    expect(g('plainb').backgroundColor).toBe(color('var(--tint)'));
+    expect(g('nested').backgroundColor).toBe(probe('violet-dark', 'backgroundColor', 'var(--tint)'));
     expect(g('nested-d').borderTopColor).toBe(probe('violet-dark', 'borderTopColor', 'var(--border-danger)'));
   });
 

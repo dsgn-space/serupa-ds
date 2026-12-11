@@ -376,7 +376,7 @@
   --srp-more-fg-brand-hover: var(--blue-900);
   --srp-more-fg-brand-pressed: var(--blue-900);
   --srp-more-fg-on-brand: var(--white);
-  --srp-more-tint: var(--blue-700);
+  --srp-more-tint: var(--blue-800);
   --srp-more-fg-tint: var(--blue-800);
   --srp-more-fg-on-tint: var(--white);
   --srp-more-border-brand: var(--blue-800);
@@ -645,7 +645,7 @@
   --srp-more-fg-brand-hover: var(--blue-200);
   --srp-more-fg-brand-pressed: var(--blue-200);
   --srp-more-fg-on-brand: var(--blue-950);
-  --srp-more-tint: #2b6af2;
+  --srp-more-tint: var(--blue-300);
   --srp-more-fg-tint: var(--blue-300);
   --srp-more-fg-on-tint: var(--blue-950);
   --srp-more-border-brand: var(--blue-300);
@@ -790,7 +790,7 @@
   --srp-more-fg-brand-hover: light-dark(var(--blue-900), var(--blue-200));
   --srp-more-fg-brand-pressed: light-dark(var(--blue-900), var(--blue-200));
   --srp-more-fg-on-brand: light-dark(var(--white), var(--blue-950));
-  --srp-more-tint: light-dark(var(--blue-700), #2b6af2);
+  --srp-more-tint: light-dark(var(--blue-800), var(--blue-300));
   --srp-more-fg-tint: light-dark(var(--blue-800), var(--blue-300));
   --srp-more-fg-on-tint: light-dark(var(--white), var(--blue-950));
   --srp-more-border-brand: light-dark(var(--blue-800), var(--blue-300));
@@ -823,7 +823,7 @@
   --srp-more-fg-brand-hover: light-dark(var(--blue-900), var(--blue-200));
   --srp-more-fg-brand-pressed: light-dark(var(--blue-900), var(--blue-200));
   --srp-more-fg-on-brand: light-dark(var(--white), var(--blue-950));
-  --srp-more-tint: light-dark(var(--blue-700), #2b6af2);
+  --srp-more-tint: light-dark(var(--blue-800), var(--blue-300));
   --srp-more-fg-tint: light-dark(var(--blue-800), var(--blue-300));
   --srp-more-fg-on-tint: light-dark(var(--white), var(--blue-950));
   --srp-more-border-brand: light-dark(var(--blue-800), var(--blue-300));
@@ -856,7 +856,7 @@
   --srp-more-fg-brand-hover: light-dark(var(--blue-900), var(--blue-200));
   --srp-more-fg-brand-pressed: light-dark(var(--blue-900), var(--blue-200));
   --srp-more-fg-on-brand: light-dark(var(--white), var(--blue-950));
-  --srp-more-tint: light-dark(var(--blue-700), #2b6af2);
+  --srp-more-tint: light-dark(var(--blue-800), var(--blue-300));
   --srp-more-fg-tint: light-dark(var(--blue-800), var(--blue-300));
   --srp-more-fg-on-tint: light-dark(var(--white), var(--blue-950));
   --srp-more-border-brand: light-dark(var(--blue-800), var(--blue-300));

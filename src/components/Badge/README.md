@@ -172,11 +172,11 @@ Each is an optional override: set it on the page, a container or one badge. Unse
 | `--badge-neutral-outline-text` | `fg` | Neutral outline: text and icon |
 | `--badge-neutral-outline-border` | `border-strong` | Neutral outline: border |
 | `--badge-primary-subtle-bg` | `bg-brand-subtle` | Primary subtle: fill |
-| `--badge-primary-subtle-text` | `fg-brand` | Primary subtle: text and icon |
-| `--badge-primary-solid-bg` | `bg-brand` | Primary solid: fill |
-| `--badge-primary-solid-text` | `fg-on-brand` | Primary solid: text and icon |
+| `--badge-primary-subtle-text` | `fg-tint` | Primary subtle: text and icon |
+| `--badge-primary-solid-bg` | `tint` | Primary solid: fill |
+| `--badge-primary-solid-text` | `fg-on-tint` | Primary solid: text and icon |
 | `--badge-primary-solid-hover` | `bg-brand-hover` | Primary solid: the color a clickable badge moves toward on hover and press |
-| `--badge-primary-outline-text` | `fg-brand` | Primary outline: text and icon |
+| `--badge-primary-outline-text` | `fg-tint` | Primary outline: text and icon |
 | `--badge-primary-outline-border` | `border-brand` | Primary outline: border |
 | `--badge-success-subtle-bg` | `bg-success-subtle` | Success subtle: fill |
 | `--badge-success-subtle-text` | `fg-success` | Success subtle: text and icon |

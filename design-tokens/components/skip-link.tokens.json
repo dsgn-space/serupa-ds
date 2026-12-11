@@ -14,7 +14,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-tint}",
         "$description": "The link's text (4.5:1 on its background).",
         "$extensions": {
           "com.serupa": {

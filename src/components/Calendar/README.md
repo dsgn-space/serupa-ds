@@ -129,10 +129,10 @@ Each is an optional override: set it on the page, a container or one calendar. T
 | `--calendar-outside-color-hover` | `fg` | A day of the months before and after, under the pointer: full text, so it keeps 4.5:1 on the hover fill. |
 | `--calendar-day-bg-hover` | `bg-neutral` | A day or preset under the pointer, as Pagination's pages. |
 | `--calendar-day-bg-pressed` | `bg-neutral-hover` | A day while it's pressed, one step past hover. |
-| `--calendar-today-color` | `fg-brand` | Today's number (4.5:1 on surface). |
+| `--calendar-today-color` | `fg-tint` | Today's number (4.5:1 on surface). |
 | `--calendar-today-color-hover` | `fg` | Today's number under the pointer: full text, as primary drops under 4.5:1 on the hover fill in dark. |
-| `--calendar-bg-selected` | `bg-brand` | The selected day. |
-| `--calendar-color-selected` | `fg-on-brand` | Its number. |
+| `--calendar-bg-selected` | `tint` | The selected day. |
+| `--calendar-color-selected` | `fg-on-tint` | Its number. |
 | `--calendar-range-bg` | `bg-selected` | Days between the start and end of a range (DateRangePicker). |
 | `--calendar-range-color` | `fg` | Their numbers (4.5:1 on range-bg). |
 | `--calendar-focus-ring` | `focus-ring` | A day's keyboard focus ring. |

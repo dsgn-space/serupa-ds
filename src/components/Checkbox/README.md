@@ -162,14 +162,14 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | --- | --- | --- |
 | `--checkbox-bg` | `bg-control` | The box while unchecked |
 | `--checkbox-bg-disabled` | `bg-control-disabled` | The box when disabled and unchecked: a disabled field's fill, at or above the surface in dark rather than sunk below it |
-| `--checkbox-bg-checked` | `bg-brand` | Fill and border when checked or indeterminate |
+| `--checkbox-bg-checked` | `tint` | Fill and border when checked or indeterminate |
 | `--checkbox-bg-checked-hover` | `bg-brand-hover` | The same, on hover |
 | `--checkbox-bg-checked-pressed` | `bg-brand-pressed` | The checked box's fill while held down, one step past bg-checked-hover. |
 | `--checkbox-bg-pressed` | `bg-control-pressed` | The unchecked box's background while held down. |
 | `--checkbox-border` | `border-control` | Border while unchecked |
 | `--checkbox-border-hover` | `border-control-hover` | Border on hover |
 | `--checkbox-border-pressed` | `border-control-pressed` | The unchecked box's border while held down, one step past border-hover. |
-| `--checkbox-icon-color` | `fg-on-brand` | The check and the dash |
+| `--checkbox-icon-color` | `fg-on-tint` | The check and the dash |
 | `--checkbox-label-color` | `fg` | The label |
 | `--checkbox-description-color` | `fg-muted` | The description |
 | `--checkbox-focus-ring` | `focus-ring` | The focus ring |

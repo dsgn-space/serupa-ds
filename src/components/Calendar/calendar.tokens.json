@@ -114,7 +114,7 @@
       },
       "today-color": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-tint}",
         "$description": "Today's number (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "bg-selected": {
         "$type": "color",
-        "$value": "{color.bg-brand}",
+        "$value": "{color.tint}",
         "$description": "The selected day.",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "color-selected": {
         "$type": "color",
-        "$value": "{color.fg-on-brand}",
+        "$value": "{color.fg-on-tint}",
         "$description": "Its number.",
         "$extensions": {
           "com.serupa": {

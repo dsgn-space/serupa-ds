@@ -104,7 +104,7 @@
       },
       "check": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-tint}",
         "$description": "The chosen last step's check (3:1).",
         "$extensions": {
           "com.serupa": {

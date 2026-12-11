@@ -66,7 +66,7 @@
    wraps instead of widening the page (WCAG 1.4.10). An <a> with no href (an anchor target, a router link before it
    hydrates) can't be focused or followed, so it reads as text. */
 :where(a[href]) {
-  color: var(--link-text, var(--fg-brand));
+  color: var(--link-text, var(--fg-tint));
   text-decoration-line: underline; text-decoration-thickness: var(--link-thickness, var(--decoration-1)); text-underline-offset: var(--link-offset, var(--underline-offset-2));
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
   overflow-wrap: anywhere;
@@ -87,7 +87,7 @@
 /* Native controls nobody styled (a bare checkbox, range or progress) and the text caret take the brand color. Set on
    every theme root too: both inherit, so a nested theme would otherwise keep its parent's color. Scrollbars are left
    alone: color-scheme already darkens them, and scrollbar-color swaps Chromium to thin scrollbars, which moves layout. */
-:where(:root, [data-theme], [data-brand], [data-mode]) { accent-color: var(--bg-brand); caret-color: var(--fg-brand); }
+:where(:root, [data-theme], [data-brand], [data-mode]) { accent-color: var(--tint); caret-color: var(--fg-tint); }
 
 /* One visible focus style for every focusable element (WCAG 2.4.7); components may draw their own. */
 :where(:focus-visible) {

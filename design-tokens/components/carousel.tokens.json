@@ -34,7 +34,7 @@
       },
       "dot-active": {
         "$type": "color",
-        "$value": "{color.bg-brand}",
+        "$value": "{color.tint}",
         "$description": "The current slide's dot.",
         "$extensions": {
           "com.serupa": {

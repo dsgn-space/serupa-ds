@@ -34,7 +34,7 @@
       },
       "indicator": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-tint}",
         "$description": "The line under the selected tab (3:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "pill-bg-selected": {
         "$type": "color",
-        "$value": "{color.bg-brand}",
+        "$value": "{color.tint}",
         "$description": "The selected pill tab's background.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "pill-text-selected": {
         "$type": "color",
-        "$value": "{color.fg-on-brand}",
+        "$value": "{color.fg-on-tint}",
         "$description": "The selected pill tab's label.",
         "$extensions": {
           "com.serupa": {

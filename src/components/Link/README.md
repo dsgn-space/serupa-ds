@@ -84,7 +84,7 @@ Each is an optional override: set it on the page, a container or one link. The l
 <!-- token-table:start (made from link.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--link-text` | `fg-brand` | tone="primary" text and underline (4.5:1 on surface). |
+| `--link-text` | `fg-tint` | tone="primary" text and underline (4.5:1 on surface). |
 | `--link-text-hover` | `fg-brand-hover` | tone="primary" on hover. |
 | `--link-focus-ring` | `focus-ring` | The keyboard focus ring. |
 | `--link-on-dark` | `white` | surface="dark": the link, its hover and its focus ring over dark media. |

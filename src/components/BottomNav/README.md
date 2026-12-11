@@ -98,7 +98,7 @@ Each is an optional override: set it on the page, a container or one BottomNav. 
 | `--bottom-nav-text-hover` | `fg` | A link under the pointer (not the current one, which keeps its own color). |
 | `--bottom-nav-icon-bg-hover` | `bg-neutral` | The pill behind the icon under the pointer (not on the current item, which keeps its own fill). |
 | `--bottom-nav-icon-bg-pressed` | `bg-neutral-hover` | The pill behind an item's icon while the item is held down, one step past hover (not on the current item, which keeps its own fill). |
-| `--bottom-nav-text-active` | `fg-brand` | The current page's icon and label (4.5:1 on bg). |
+| `--bottom-nav-text-active` | `fg-tint` | The current page's icon and label (4.5:1 on bg). |
 | `--bottom-nav-icon-bg-active` | `bg-selected` | The pill behind the current page's icon. |
 | `--bottom-nav-focus-ring` | `focus-ring` | The keyboard focus ring, inside the link. |
 | `--bottom-nav-height` | `spacing-16` | The bar's height above the safe-area inset (64px); links fill it, so each is a 64px-tall target. |

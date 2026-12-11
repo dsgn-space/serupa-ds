@@ -223,8 +223,8 @@ describe('Pagination', () => {
     expect([sq('pdef'), sq('psm'), sq('pdv'), sq('p88', 'Page 88')]).toEqual(['32x32', '24x24', '24x24', '24x24']);
     const cur = q('pdef', '[aria-current]');
     // The page buttons ease their background for 150ms.
-    await expect.poll(() => css(cur).backgroundColor).toBe(color('var(--bg-brand)'));
-    expect([css(cur).color, css(cur).fontWeight]).toEqual([color('var(--fg-on-brand)'), '600']);
+    await expect.poll(() => css(cur).backgroundColor).toBe(color('var(--tint)'));
+    expect([css(cur).color, css(cur).fontWeight]).toEqual([color('var(--fg-on-tint)'), '600']);
   });
 
   test('size lg: 44px squares with 16px text, and a large page-size select, like the other large controls', async () => {
@@ -299,7 +299,7 @@ describe('Pagination', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       // Colors ease for 150ms after a theme change; wait until the current page has its new background.
-      await expect.poll(() => css(cur).backgroundColor).toBe(color('var(--bg-brand)'));
+      await expect.poll(() => css(cur).backgroundColor).toBe(color('var(--tint)'));
       for (const [name, fg, bg] of [['page', css(pg).color, 'var(--bg-raised)'], ['page on hover', css(pg).color, 'var(--bg-neutral)'],
         ['current', css(cur).color, css(cur).backgroundColor], ['ellipsis', css(ell).color, 'var(--bg-raised)']]) {
         const r = contrast(fg!, bg!); n++;

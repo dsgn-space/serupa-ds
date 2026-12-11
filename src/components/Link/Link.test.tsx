@@ -62,7 +62,7 @@ describe('Link', () => {
 
   test('primary, underlined 1px, 2px below the text; on hover primary-hover and the underline thickens to 2px', async () => {
     await render(<Para />);
-    const primary = color('var(--fg-brand)');
+    const primary = color('var(--fg-tint)');
     expect(underline('ldef')).toEqual({ color: primary, line: 'underline', thickness: '1px', offset: '2px' });
     await userEvent.hover(el('ldef'));
     await expect.poll(() => underline('ldef').color).toBe(color('var(--fg-brand-hover)'));
@@ -202,7 +202,7 @@ describe('Link', () => {
 
   test('contrast: link text (4.5:1), on hover, and its focus ring (3:1) on surface in every theme', () => {
     expect(lowContrast([
-      ['link', 'var(--link-text, var(--fg-brand))', 'var(--bg-raised)', 4.5],
+      ['link', 'var(--link-text, var(--fg-tint))', 'var(--bg-raised)', 4.5],
       ['hover', 'var(--link-text-hover, var(--fg-brand-hover))', 'var(--bg-raised)', 4.5],
       ['focus ring', 'var(--link-focus-ring, var(--focus-ring))', 'var(--bg-raised)', 3],
     ])).toEqual([]);

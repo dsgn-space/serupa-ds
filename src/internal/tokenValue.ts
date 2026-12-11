@@ -57,7 +57,7 @@ function onThemeChange(on: () => void): () => void {
  *  changes (on the page or on a section around `ref`), or the system switches to dark or more contrast. For code that
  *  draws without CSS: `const line = useTokenValue('bg-brand')` for a canvas chart. With `ref`, the value where that
  *  element sits, so a section with its own theme gets its own. '' in server HTML and until hydrated. Prefer CSS
- *  (`var(--bg-brand)`) wherever the thing drawn can take it: it follows the theme with no re-render. */
+ *  (`var(--tint)`) wherever the thing drawn can take it: it follows the theme with no re-render. */
 export function useTokenValue(name: string, ref?: React.RefObject<Element | null>  ): string {
   const get = () => tokenValue(name, ref ? ref.current : null);
   return React.useSyncExternalStore(onThemeChange, get, () => '');

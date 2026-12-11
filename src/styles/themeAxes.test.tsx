@@ -146,11 +146,11 @@ describe('Contrast axis', () => {
     ]),
     ...['success', 'warning', 'info'].map((s): [string, string, string, number] => [`${s} icon`, `var(--fg-${s})`, 'var(--bg-raised)', 4.5]),
     // The brand (V6 phase 2): each brand's own stronger shade, for links, the secondary button and the focus ring.
-    ['brand text', 'var(--fg-brand)', 'var(--bg-raised)', 7],
-    ['brand text on its tint', 'var(--fg-brand)', 'var(--bg-brand-subtle)', 7],
+    ['brand text', 'var(--fg-tint)', 'var(--bg-raised)', 7],
+    ['brand text on its tint', 'var(--fg-tint)', 'var(--bg-brand-subtle)', 7],
     ['brand text on hover', 'var(--fg-brand-hover)', 'var(--bg-brand-subtle)', 7],
-    ['primary button text', 'var(--fg-on-brand)', 'var(--bg-brand)', 7],
-    ['primary button text on hover', 'var(--fg-on-brand)', 'var(--bg-brand-hover)', 7],
+    ['primary button text', 'var(--fg-on-tint)', 'var(--tint)', 7],
+    ['primary button text on hover', 'var(--fg-on-tint)', 'var(--bg-brand-hover)', 7],
     ['focus ring', 'var(--focus-ring)', 'var(--bg-raised)', 4.5],
   ];
 
@@ -174,7 +174,7 @@ describe('Contrast axis', () => {
     const probe = (parent: HTMLElement) => {
       const box = document.createElement('input');
       box.type = 'checkbox';
-      box.style.color = 'var(--bg-brand)';
+      box.style.color = 'var(--tint)';
       parent.appendChild(box);
       const st = getComputedStyle(box);
       return [st.accentColor, st.caretColor, st.color];
@@ -224,7 +224,7 @@ describe('Contrast axis', () => {
   });
 
   test('the brand keeps its hue: each brand gets its own stronger shade, from the axes and in a nested section', () => {
-    const hue = (host: HTMLElement) => { const p = document.createElement('span'); host.appendChild(p); p.style.color = 'var(--fg-brand)'; const c = getComputedStyle(p).color; p.remove(); return c; };
+    const hue = (host: HTMLElement) => { const p = document.createElement('span'); host.appendChild(p); p.style.color = 'var(--fg-tint)'; const c = getComputedStyle(p).color; p.remove(); return c; };
     const swatch = (name: string) => { const p = document.createElement('span'); document.body.appendChild(p); p.style.color = `var(--${name})`; const c = getComputedStyle(p).color; p.remove(); return c; };
     for (const [brand, mode, shade] of [['violet', 'light', 'violet-800'], ['emerald', 'dark', 'emerald-300'], ['yellow', 'light', 'yellow-900'], ['blue', 'dark', 'blue-300']]) {
       axes(brand, mode);

@@ -144,7 +144,7 @@
       },
       "check": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-tint}",
         "$description": "The tick by the chosen option.",
         "$extensions": {
           "com.serupa": {

@@ -4,7 +4,7 @@
     "color": {
       "primary": {
         "$type": "color",
-        "$value": "{color.fg-brand}",
+        "$value": "{color.fg-tint}",
         "$description": "Color with `tone=\"primary\"`",
         "$extensions": {
           "com.serupa": {

@@ -24,7 +24,7 @@
       },
       "bg-checked": {
         "$type": "color",
-        "$value": "{color.bg-brand}",
+        "$value": "{color.tint}",
         "$description": "Fill and border when checked or indeterminate",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "icon-color": {
         "$type": "color",
-        "$value": "{color.fg-on-brand}",
+        "$value": "{color.fg-on-tint}",
         "$description": "The check and the dash",
         "$extensions": {
           "com.serupa": {

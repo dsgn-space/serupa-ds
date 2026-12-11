@@ -116,12 +116,12 @@ Each is an optional override: set it on the page, a container or one EventCalend
 | `--event-calendar-bg` | `bg-raised` | The days and the hours box. The toolbar, the weekday names and the agenda sit on the page. |
 | `--event-calendar-text` | `fg` | The month's title and the dates (4.5:1 on bg). |
 | `--event-calendar-muted` | `fg-muted` | Weekday names, the dates of other months, "+N more" and the empty agenda (4.5:1 on bg). |
-| `--event-calendar-today` | `fg-brand` | Today's date, in the month and the agenda. |
+| `--event-calendar-today` | `fg-tint` | Today's date, in the month and the agenda. |
 | `--event-calendar-border` | `border` | The lines between days. |
 | `--event-calendar-focus-ring` | `focus-ring` | The focus ring on a day and an event. |
 | `--event-calendar-event-bg` | `bg-brand-subtle` | A primary event's fill (other tones use their own subtle color). |
 | `--event-calendar-event-text` | `fg` | An event's time and title (4.5:1 on each tone's fill). |
-| `--event-calendar-event-tone` | `fg-brand` | The bar at the start of an event with no tone. |
+| `--event-calendar-event-tone` | `fg-tint` | The bar at the start of an event with no tone. |
 | `--event-calendar-info-tone` | `fg-info` | The bar at the start of a tone="info" event. |
 | `--event-calendar-info-bg` | `bg-info-subtle` | The fill of a tone="info" event (its text stays event-text, 4.5:1 on it). |
 | `--event-calendar-success-tone` | `bg-success` | The bar at the start of a tone="success" event. |

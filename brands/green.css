@@ -28,7 +28,7 @@
   --srp-more-fg-brand-hover: var(--green-950);
   --srp-more-fg-brand-pressed: var(--green-950);
   --srp-more-fg-on-brand: var(--white);
-  --srp-more-tint: var(--green-800);
+  --srp-more-tint: var(--green-900);
   --srp-more-fg-tint: var(--green-900);
   --srp-more-fg-on-tint: var(--white);
   --srp-more-border-brand: var(--green-900);
@@ -61,7 +61,7 @@
   --srp-more-fg-brand-hover: var(--green-200);
   --srp-more-fg-brand-pressed: var(--green-200);
   --srp-more-fg-on-brand: var(--green-950);
-  --srp-more-tint: #1f8643;
+  --srp-more-tint: var(--green-300);
   --srp-more-fg-tint: var(--green-300);
   --srp-more-fg-on-tint: var(--green-950);
   --srp-more-border-brand: var(--green-300);
@@ -94,7 +94,7 @@
   --srp-more-fg-brand-hover: light-dark(var(--green-950), var(--green-200));
   --srp-more-fg-brand-pressed: light-dark(var(--green-950), var(--green-200));
   --srp-more-fg-on-brand: light-dark(var(--white), var(--green-950));
-  --srp-more-tint: light-dark(var(--green-800), #1f8643);
+  --srp-more-tint: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-tint: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-on-tint: light-dark(var(--white), var(--green-950));
   --srp-more-border-brand: light-dark(var(--green-900), var(--green-300));
@@ -127,7 +127,7 @@
   --srp-more-fg-brand-hover: light-dark(var(--green-950), var(--green-200));
   --srp-more-fg-brand-pressed: light-dark(var(--green-950), var(--green-200));
   --srp-more-fg-on-brand: light-dark(var(--white), var(--green-950));
-  --srp-more-tint: light-dark(var(--green-800), #1f8643);
+  --srp-more-tint: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-tint: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-on-tint: light-dark(var(--white), var(--green-950));
   --srp-more-border-brand: light-dark(var(--green-900), var(--green-300));

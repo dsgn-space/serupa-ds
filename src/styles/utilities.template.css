@@ -1221,7 +1221,7 @@
 /* On a strong fill, the focus ring of what's inside takes the fill's own text color (74): the brand-colored ring
    would all but vanish on the brand, and on the inverse surface. It's set on what's inside, not on the filled box,
    whose own ring sits outside it on the page. */
-:is(.bg-bg-brand, .bg-bg-brand-hover) * { --focus-ring: var(--fg-on-brand); }
+:is(.bg-bg-brand, .bg-bg-brand-hover) * { --focus-ring: var(--fg-on-tint); }
 :is(.bg-bg-danger, .bg-bg-danger-hover) * { --focus-ring: var(--fg-on-status); }
 .bg-bg-inverse * { --focus-ring: var(--fg-inverse); }
 /* A light surface painted inside the fill (a Card, a menu, a table, a light bg- class) gives what's inside it the
@@ -3456,12 +3456,12 @@
 }
 .placeholder-danger-text::placeholder { color: var(--fg-danger); }
 .placeholder-focus-ring::placeholder { color: var(--focus-ring); }
-.placeholder-info::placeholder { color: var(--bg-info); }
+.placeholder-info::placeholder { color: var(--info); }
 .placeholder-info-subtle::placeholder { color: var(--bg-info-subtle); }
 .placeholder-inherit::placeholder { color: inherit; }
 .placeholder-on-danger::placeholder { color: var(--fg-on-status); }
-.placeholder-on-primary::placeholder { color: var(--fg-on-brand); }
-.placeholder-primary::placeholder { color: var(--bg-brand); }
+.placeholder-on-primary::placeholder { color: var(--fg-on-tint); }
+.placeholder-primary::placeholder { color: var(--tint); }
 .placeholder-primary-hover::placeholder { color: var(--bg-brand-hover); }
 .placeholder-primary-subtle::placeholder { color: var(--bg-brand-subtle); }
 .placeholder-secondary::placeholder { color: var(--bg-neutral); }
