@@ -114,7 +114,7 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#shop">Go to the shop</Link>
       </header>
-      <Container as="main" size="prose" className="py-10 outline-none" ref={page} id="main">
+      <Container as="main" size="prose" className="py-8 outline-none" ref={page} id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Saving them needs a connection.</OfflineBanner>
           <PageHeader title="Emails from Acme" description={`Choose what comes to ${email}. Changes take effect within a day.`} />

@@ -106,7 +106,7 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
         <Logo src={drawn(104, mark('#1d4ed8', '#fff') + word('#0f172a'))} darkSrc={drawn(104, mark('#60a5fa', '#0f172a') + word('#f8fafc'))} alt="Acme" />
         <Link underline="hover" href="#help">Help</Link>
       </header>
-      <Container as="main" size="prose" className="py-12 outline-none" id="main">
+      <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">You can read the invitation; joining needs a connection.</OfflineBanner>
           <Card padding="lg" className="flex flex-col gap-4">

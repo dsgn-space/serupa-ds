@@ -8,7 +8,7 @@ import { parts } from '../../tools/test/vitest/stories';
 // page while the next pattern's stands a step above it. Found: 48 patterns left the bar unfilled where 22 others and
 // Navbar fill it, so moving between Billing and Messages in dark the bar came and went.
 for (const [name, list] of parts) {
-  test(`${name}: the page's top bar is filled with bg-raised`, () => {
+  test(`${name}: the page's top bar is filled with bg-raised, and the page starts 32px under it`, () => {
     const found: string[] = [];
     for (const [exportName, ui] of list) {
       const host = document.body.appendChild(document.createElement('div'));
@@ -17,6 +17,10 @@ for (const [name, list] of parts) {
       // the bar: a header with a bottom border, straight inside the page's full-height root
       for (const bar of host.querySelectorAll<HTMLElement>('.min-h-screen > header.border-b')) {
         if (!bar.classList.contains('bg-bg-raised')) found.push(`${exportName}: ${bar.className}`);
+        // and the page under it starts the same distance down (py-8) as on the other app pages: Email preferences
+        // (py-10) and Accept invite (py-12) put their titles 8 and 16px lower than the rest
+        const main = bar.parentElement!.querySelector<HTMLElement>(':scope > main');
+        if (main && getComputedStyle(main).paddingTop !== '32px') found.push(`${exportName}: main starts ${getComputedStyle(main).paddingTop} down`);
       }
       root.unmount();
       host.remove();
