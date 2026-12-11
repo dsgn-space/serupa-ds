@@ -82,7 +82,7 @@ Each is an optional override: set it on the page, a container or one CodeBlock. 
 <!-- token-table:start (made from code-block.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--code-block-bg` | `bg-sunken` | The background. |
+| `--code-block-bg` | `fill-tertiary` | The background. |
 | `--code-block-text` | `fg` | The code and title (4.5:1 on bg). |
 | `--code-block-muted` | `fg-muted` | The language and the line numbers (4.5:1 on bg). A marked line's number takes the text color. |
 | `--code-block-border` | `border` | The frame and the line under the header. |

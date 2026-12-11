@@ -3,7 +3,7 @@
 ---
 
 - Added (tokens): the Apple-style colors that 21.0.0 moves every component onto, beside the names they replace.
-  - Fills, all zinc-500 see-through so they suit any surface: `fill` (20% light, 52% dark: tracks and the pressed layer), `fill-secondary` (8%, 28%: the hover layer and quiet fills) and `fill-tertiary` (white, 16%: fields and boxes).
+  - Fills, all zinc-500 see-through so they suit any surface: `fill` (20% light, 52% dark: tracks and the pressed layer), `fill-secondary` (8%, 28%: the hover layer and quiet fills) `fill-tertiary` (4%, 16%: large quiet areas such as table headers) and `fill-quaternary` (white, 16%: fields and boxes).
   - Lines: `separator` (20%, 28%) and `separator-strong` (32%, 52%).
   - Text: `fg-tertiary` (zinc-900 at 52%, zinc-50 at 44%) for placeholders, hints and icons.
   - Brand: `accent`, `fg-accent` and `fg-on-accent`, each brand's own color as a fill, as text and edges, and the text on it.

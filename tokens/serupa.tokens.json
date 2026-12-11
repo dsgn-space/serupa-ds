@@ -1102,8 +1102,31 @@
     },
     "fill-tertiary": {
       "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4431,
+          0.4431,
+          0.4784
+        ],
+        "hex": "#71717a",
+        "alpha": 0.039
+      },
+      "$description": "Alias. A large quiet area one step off what's behind it: Table and DataGrid headers. zinc-500 at 4% in light (about zinc-50 on white) and 16% in dark (about zinc-900 on the page).",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#71717a29",
+          "contrastMore": {
+            "light": "#71717a14",
+            "dark": "#71717a47"
+          }
+        }
+      }
+    },
+    "fill-quaternary": {
+      "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. What sits up off a surface: fields, Checkbox and Radio boxes, the secondary Button, SegmentedControl's thumb. White in light; zinc-500 at 16% in dark.",
+      "$description": "Alias. What sits up off a surface, solid in light: fields, Checkbox and Radio boxes, the secondary Button, SegmentedControl's thumb. White in light; zinc-500 at 16% in dark.",
       "$extensions": {
         "com.serupa": {
           "dark": "#71717a29",
