@@ -121,6 +121,16 @@
             "cssVar": "--alert-text"
           }
         }
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.fg}",
+        "$description": "A link in an info, success, warning or danger alert, underlined (4.5:1 on every tint; the brand color falls under it).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--alert-link"
+          }
+        }
       }
     },
     "opacity": {

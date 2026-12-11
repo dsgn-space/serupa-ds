@@ -83,6 +83,8 @@ Drawn from the `LongText` story.
 Each is an optional override: set it on the page, a container or one alert. The list lives in `src/components/Alert/alert.tokens.json` (also in `design-tokens/components/`).
 
 <!-- token-table:start (made from alert.tokens.json by npm run tokens: edit the descriptions there) -->
+**Colors**
+
 | Token | Default | Use |
 | --- | --- | --- |
 | `--alert-bg-info` | `info-subtle` | The background of a info alert. |
@@ -97,12 +99,33 @@ Each is an optional override: set it on the page, a container or one alert. The 
 | `--alert-icon-neutral` | `fg-muted` | The icon and the border tint of a neutral alert (3:1 on its background). |
 | `--alert-title-color` | `fg` | The title. |
 | `--alert-text` | `fg` | The message (4.5:1 on every tone's background). |
+| `--alert-link` | `fg` | A link in an info, success, warning or danger alert, underlined (4.5:1 on every tint; the brand color falls under it). |
+
+**Opacity**
+
+| Token | Default | Use |
+| --- | --- | --- |
 | `--alert-border-strength` | `opacity-30` | How strongly the border shows the tone's color (30%). |
+
+**Border**
+
+| Token | Default | Use |
+| --- | --- | --- |
 | `--alert-radius` | `radius-surface` | The corner radius (8px). |
 | `--alert-border-width` | `border-width-1` | The border width. |
+
+**Spacing**
+
+| Token | Default | Use |
+| --- | --- | --- |
 | `--alert-padding-x` | `spacing-4` | Padding at the start and end (16px). |
 | `--alert-padding-y` | `spacing-3` | Padding at the top and bottom (12px). |
 | `--alert-gap` | `spacing-3` | Space between the icon, the content and the close button (12px). |
 | `--alert-content-gap` | `spacing-1` | Space between the title, the message and the actions (4px). |
+
+**Type**
+
+| Token | Default | Use |
+| --- | --- | --- |
 | `--alert-title-weight` | `font-semibold` | The title's weight (600). |
 <!-- token-table:end -->
