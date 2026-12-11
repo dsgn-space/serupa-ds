@@ -115,11 +115,11 @@ describe('ToggleButton', () => {
     for (const theme of THEMES) {
       document.documentElement.setAttribute('data-theme', theme);
       const on = getComputedStyle(el('don')), off = getComputedStyle(el('doff')), ghost = getComputedStyle(el('dghost'));
-      expect([theme, on.backgroundColor, on.color, on.borderTopColor]).toEqual([theme, color('var(--bg-raised-hover)'), color('var(--fg-muted)'), color('var(--border-strong)')]);
+      expect([theme, on.backgroundColor, on.color, on.borderTopColor]).toEqual([theme, color('var(--fill-secondary)'), color('var(--fg-muted)'), color('var(--border-strong)')]);
       expect([theme, on.backgroundColor === off.backgroundColor, on.borderTopColor === off.borderTopColor]).toEqual([theme, false, false]);
       expect(contrast(on.color, on.backgroundColor), theme).toBeGreaterThanOrEqual(3.4);
       expect(contrast(on.borderTopColor, color('var(--bg-raised)')), theme).toBeGreaterThanOrEqual(1.3);
-      expect([theme, ghost.backgroundColor, ghost.color]).toEqual([theme, color('var(--bg-raised-hover)'), color('var(--fg-muted)')]);
+      expect([theme, ghost.backgroundColor, ghost.color]).toEqual([theme, color('var(--fill-secondary)'), color('var(--fg-muted)')]);
     }
     document.documentElement.removeAttribute('data-theme');
   });

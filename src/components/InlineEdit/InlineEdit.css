@@ -30,13 +30,13 @@
 .srp-inline-edit__text--placeholder { color: var(--inline-edit-placeholder, var(--fg-muted)); }
 .srp-inline-edit__icon { flex-shrink: 0; font-size: var(--srp-ie-icon); color: var(--inline-edit-icon, var(--fg-muted)); opacity: var(--opacity-0); transition: opacity var(--motion-hover) var(--ease-move); }
 @media (hover: hover) {
-  .srp-inline-edit__view:not(.srp-inline-edit__view--static, :disabled):hover { background: var(--inline-edit-bg-hover, var(--srp-row-hover, var(--bg-raised-hover))); --fg-muted: var(--inline-edit-text-muted-shaded, var(--fg-secondary)); }
+  .srp-inline-edit__view:not(.srp-inline-edit__view--static, :disabled):hover { background: var(--inline-edit-bg-hover, var(--srp-row-hover, var(--fill-secondary))); --fg-muted: var(--inline-edit-text-muted-shaded, var(--fg-secondary)); }
   .srp-inline-edit__view:not(:disabled):hover .srp-inline-edit__icon { opacity: var(--opacity-100); }
 }
 .srp-inline-edit__view:focus-visible { outline: var(--focus-ring-width) solid var(--inline-edit-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
 .srp-inline-edit__view:focus-visible .srp-inline-edit__icon { opacity: var(--opacity-100); }
 /* Pressed: one step past hover while held, as a List or Sidebar row's. */
-.srp-inline-edit__view:not(.srp-inline-edit__view--static, :disabled):active { background: var(--inline-edit-bg-pressed, var(--bg-raised-pressed)); transition-duration: var(--duration-0); }
+.srp-inline-edit__view:not(.srp-inline-edit__view--static, :disabled):active { background: var(--inline-edit-bg-pressed, var(--fill)); transition-duration: var(--duration-0); }
 /* Touch screens have no hover: the pencil always shows, so people can tell the text is editable. */
 @media (hover: none) { .srp-inline-edit__icon { opacity: var(--opacity-100); } }
 /* An empty value with no placeholder has no text to show: the pencil always shows, or the button would be invisible. */

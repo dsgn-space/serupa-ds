@@ -154,7 +154,7 @@
       },
       "option-hover": {
         "$type": "color",
-        "$value": "{color.bg-overlay-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "An option under the pointer, as Combobox's and Menu's.",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "option-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-raised-pressed}",
+        "$value": "{color.fill}",
         "$description": "An option's background while it's held down, one step past hover.",
         "$extensions": {
           "com.serupa": {

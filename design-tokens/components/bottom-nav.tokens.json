@@ -54,7 +54,7 @@
       },
       "icon-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-neutral-hover}",
+        "$value": "{color.fill}",
         "$description": "The pill behind an item's icon while the item is held down, one step past hover (not on the current item, which keeps its own fill).",
         "$extensions": {
           "com.serupa": {

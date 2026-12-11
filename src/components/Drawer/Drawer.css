@@ -44,7 +44,7 @@
   width: var(--srp-drawer-width); max-width: var(--sizing-full); height: var(--sizing-full);
   padding: var(--drawer-padding, var(--space-surface));
   background: var(--drawer-bg, var(--bg-overlay)); --surface-behind: var(--drawer-bg, var(--bg-overlay)); --border: var(--drawer-divider, var(--border-raised));
-  --srp-row-hover: var(--drawer-row-bg-hover, var(--bg-overlay-hover));   /* a List or InlineEdit row in it, hovered or selected */
+  --srp-row-hover: var(--drawer-row-bg-hover, var(--fill-secondary));   /* a List or InlineEdit row in it, hovered or selected */
   box-shadow: var(--drawer-shadow, var(--srp-drawer-shadow, var(--elevation-modal)));
   position: relative;
 }

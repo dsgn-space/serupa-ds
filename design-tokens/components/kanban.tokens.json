@@ -114,7 +114,7 @@
       },
       "handle-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-neutral-hover}",
+        "$value": "{color.fill}",
         "$description": "The drag handle's background while held down, a step past its hover.",
         "$extensions": {
           "com.serupa": {

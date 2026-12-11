@@ -521,7 +521,7 @@ describe('Button micro-interactions', () => {
     const variants = ['primary', 'outline', 'secondary', 'ghost'] as const;
     await render(<div id="vs" style={vars({ transition: 'none' })}>{variants.flatMap((v) => [false, true].map((d) => <Button key={v + d} id={`h-${v}${d ? '-d' : ''}`} variant={v} destructive={d} style={vars({ transition: 'none' })}>Save</Button>))}</div>);
     const want: Record<string, string> = {
-      primary: 'var(--bg-brand-pressed)', outline: 'var(--bg-neutral-hover)', secondary: 'var(--bg-brand-subtle-pressed)', ghost: 'var(--bg-neutral-hover)',
+      primary: 'var(--bg-brand-pressed)', outline: 'var(--fill)', secondary: 'var(--bg-brand-subtle-pressed)', ghost: 'var(--fill)',
       'primary-d': 'var(--bg-danger-pressed)', 'outline-d': 'var(--bg-danger-subtle-hover)', 'secondary-d': 'var(--bg-danger-subtle-hover)', 'ghost-d': 'var(--bg-danger-subtle-hover)',
     };
     const hover: Record<string, string> = {

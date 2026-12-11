@@ -75,7 +75,7 @@
 
 .srp-btn--outline { background-color: var(--button-outline-bg, var(--bg-control)); color: var(--button-outline-text, var(--fg)); border-color: var(--button-outline-border, var(--border-raised)); }   /* border-elevated: zinc-200 like border in light; in dark a step above the raised fill (border would match it and vanish) */
 @media (hover: hover) { .srp-btn--outline:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-outline-bg-hover, var(--bg-neutral)); } }
-.srp-btn--outline:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-outline-bg-pressed, var(--bg-neutral-hover)); }
+.srp-btn--outline:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-outline-bg-pressed, var(--fill)); }
 
 .srp-btn--secondary { background-color: var(--button-secondary-bg, var(--bg-control)); color: var(--button-secondary-text, var(--fg-accent)); border-color: var(--button-secondary-border, var(--border-brand)); }   /* an outline in the brand color */
 @media (hover: hover) { .srp-btn--secondary:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-secondary-bg-hover, var(--bg-brand-subtle-hover)); color: var(--button-secondary-text-hover, var(--fg-brand-hover)); } }
@@ -83,7 +83,7 @@
 
 .srp-btn--ghost { background-color: var(--button-ghost-bg, transparent); color: var(--button-ghost-text, var(--fg)); }
 @media (hover: hover) { .srp-btn--ghost:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-ghost-bg-hover, var(--bg-neutral)); } }
-.srp-btn--ghost:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-ghost-bg-pressed, var(--bg-neutral-hover)); }
+.srp-btn--ghost:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-ghost-bg-pressed, var(--fill)); }
 
 .srp-btn--link { background-color: transparent; color: var(--button-link-text, var(--fg-accent)); text-underline-offset: var(--underline-offset-4); }
 @media (hover: hover) { .srp-btn--link:hover:not(:disabled, [aria-disabled="true"]) { text-decoration: underline; } }

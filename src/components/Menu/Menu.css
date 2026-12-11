@@ -84,12 +84,12 @@
 }
 .srp-menu__item:has(> .srp-menu__icon) { --srp-menu-add-icon: var(--spacing-0); }
 .srp-menu__item:has(> .srp-menu__check) { --srp-menu-add-check: var(--spacing-0); }
-.srp-menu__item:focus { outline: none; background: var(--menu-item-bg-active, var(--bg-overlay-hover)); }
+.srp-menu__item:focus { outline: none; background: var(--menu-item-bg-active, var(--fill-secondary)); }
 /* From the keyboard, a 2px bar at the item's start too, so low-vision keyboard users keep their place. */
 .srp-menu__item { --srp-bar: var(--highlight-indicator-width); }   /* the bar sits at the start: right in rtl */
 .srp-menu__item:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
 .srp-menu__item:focus-visible { box-shadow: inset var(--srp-bar) 0 0 var(--menu-item-indicator, var(--fg)); }
-.srp-menu__item:active:not([aria-disabled="true"], .srp-menu__item--destructive) { background: var(--menu-item-bg-pressed, var(--bg-raised-pressed)); }
+.srp-menu__item:active:not([aria-disabled="true"], .srp-menu__item--destructive) { background: var(--menu-item-bg-pressed, var(--fill)); }
 .srp-menu__item:focus-visible { outline: var(--focus-ring-width) solid transparent; }   /* shows in forced colors */
 /* MenuCheckboxItem and MenuRadioItem: a check before the label, its space kept while unchecked so labels line up. */
 .srp-menu__check { display: inline-flex; flex-shrink: 0; color: var(--menu-item-text, var(--fg)); }
@@ -113,7 +113,7 @@
 .srp-menu__chevron { display: inline-flex; flex-shrink: 0; margin-inline-start: auto; color: var(--menu-muted, var(--fg-muted)); }
 .srp-menu__chevron .srp-icon { font-size: var(--spacing-4); }
 .srp-menu__item:focus .srp-menu__chevron, .srp-menu__item--sub[aria-expanded="true"] .srp-menu__chevron { color: var(--menu-item-text, var(--fg)); }
-.srp-menu__item--sub[aria-expanded="true"]:not(:focus) { background: var(--menu-item-bg-active, var(--bg-overlay-hover)); }
+.srp-menu__item--sub[aria-expanded="true"]:not(:focus) { background: var(--menu-item-bg-active, var(--fill-secondary)); }
 .srp-menu__group, .srp-menu__group-label, .srp-menu__separator { display: block; }
 .srp-menu__group-label { padding: var(--spacing-1\.5) var(--menu-item-padding-x, var(--spacing-2)) var(--spacing-1); padding-inline-start: calc(var(--menu-item-padding-x, var(--spacing-2)) + var(--srp-menu-icon-room) + var(--srp-menu-check-room)); color: var(--menu-muted, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); }
 /* A border, not a background: forced colors drops backgrounds, and the separator with them. */

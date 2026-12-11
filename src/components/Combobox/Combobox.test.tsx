@@ -51,7 +51,7 @@ describe('Combobox', () => {
     await render(<Countries />);
     await open();
     const o = activeOf('cb');
-    expect(await press(o, () => css(o).backgroundColor)).toBe(color('var(--bg-raised-pressed)'));
+    expect(await press(o, () => css(o).backgroundColor)).toBe(color('var(--fill)'));
   });
 
   test('as the list narrows, the typed text is marked in each option, as it was matched: ignoring case and accents (185)', async () => {
@@ -723,7 +723,7 @@ describe('Combobox', () => {
     await open();
     await userEvent.keyboard('{ArrowDown}');
     const act = () => activeOf('cb');
-    const probe = document.createElement('div'); probe.style.background = 'var(--bg-overlay-hover)'; probe.style.color = 'var(--fg)'; document.body.appendChild(probe);
+    const probe = document.createElement('div'); probe.style.background = 'var(--fill-secondary)'; probe.style.color = 'var(--fg)'; document.body.appendChild(probe);
     const fill = () => getComputedStyle(probe).backgroundColor;
     await expect.poll(() => getComputedStyle(act()).backgroundColor).toBe(fill());
     expect(getComputedStyle(act()).boxShadow).toBe(`${getComputedStyle(probe).color} 0px 0px 0px 0px inset`);

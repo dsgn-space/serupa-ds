@@ -34,7 +34,7 @@
       },
       "item-bg-active": {
         "$type": "color",
-        "$value": "{color.bg-overlay-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "The highlighted item's background (hover and keyboard).",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "item-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-raised-pressed}",
+        "$value": "{color.fill}",
         "$description": "An item's background while it's pressed, one step past the highlight. A destructive item keeps its danger tint.",
         "$extensions": {
           "com.serupa": {

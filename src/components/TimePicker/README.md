@@ -120,7 +120,7 @@ Each is an optional override: set it on the page, a container or one picker. The
 | `--time-picker-list-bg` | `bg-overlay` | The list's background. |
 | `--time-picker-list-border` | `border-raised` | The list's outline. |
 | `--time-picker-option-color` | `fg` | A time in the list. |
-| `--time-picker-option-bg-active` | `bg-overlay-hover` | The highlighted time (pointer or keyboard). |
+| `--time-picker-option-bg-active` | `fill-secondary` | The highlighted time (pointer or keyboard). |
 | `--time-picker-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
 | `--time-picker-check` | `fg-accent` | The check by the chosen time (3:1 on surface). |
 | `--time-picker-list-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |

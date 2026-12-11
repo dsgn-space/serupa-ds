@@ -113,9 +113,9 @@ describe('Sidebar', () => {
     expect(current[2]).toMatch(/\) 0px 0px 0px 0px inset$/);
     await withMoreContrast(() => expect([css(el('ihome')).boxShadow, css(el('iinbox')).boxShadow]).toEqual([expect.stringMatching(/\) 2px 0px 0px 0px inset$/), 'none']));
     await userEvent.hover(el('iinbox'));
-    // Under the pointer an item takes the text color and the hover fill, zinc-100 in light like the current page's, so
+    // Under the pointer an item takes the text color and the hover fill, fill-secondary like the current page's, so
     // the shade shows on white; only the current page draws the bar.
-    await expect.poll(() => pick(el('iinbox'), keys)).toEqual([current[0], color('var(--zinc-100)'), 'none']);
+    await expect.poll(() => pick(el('iinbox'), keys)).toEqual([current[0], color('var(--fill-secondary)'), 'none']);
     await userEvent.hover(el('ihome'));
     await expect.poll(() => css(el('ihome')).backgroundColor).not.toBe(current[1]);
     await away();
@@ -502,7 +502,7 @@ describe('Sidebar', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const dot = css(el('iinbox').querySelector(DOT)).backgroundColor;
-      for (const [name, on] of [['sidebar', css(el('sb')).backgroundColor], ['bg-raised-hover', color('var(--sidebar-item-bg-active, var(--bg-overlay-hover))')]]) {
+      for (const [name, on] of [['sidebar', css(el('sb')).backgroundColor], ['bg-raised-hover', color('var(--sidebar-item-bg-active, var(--fill-secondary))')]]) {
         const r = contrast(dot, on!); n++; if (r < 3) low.push(`${th} on ${name}: ${r.toFixed(2)}`);
       }
     }
@@ -539,7 +539,7 @@ describe('Sidebar', () => {
   test('pressed: an item held down fills with pressed, one step past hover', async () => {
     await render(<App />);
     const i = el('iinbox');
-    await press(i, () => expect.poll(() => css(i).backgroundColor).toBe(color('var(--bg-raised-pressed)')));
+    await press(i, () => expect.poll(() => css(i).backgroundColor).toBe(color('var(--fill)')));
     await away();
   });
 

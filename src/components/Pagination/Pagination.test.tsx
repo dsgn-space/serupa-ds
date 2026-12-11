@@ -313,7 +313,7 @@ describe('Pagination', () => {
   test('pressed: a page held down fills with pressed, one step past hover', async () => {
     await render(<Pagination id="pprs" count={10} defaultPage={7} />, { wrapper: EnUS });
     const pg = named('pprs', 'Page 1');
-    await press(pg, () => expect.poll(() => css(pg).backgroundColor).toBe(color('var(--bg-raised-pressed)')));
+    await press(pg, () => expect.poll(() => css(pg).backgroundColor).toBe(color('var(--fill)')));
   });
 
   test('an arrow that reaches the first or last page hands focus to the other arrow, buttons and links alike (FJ1)', async () => {

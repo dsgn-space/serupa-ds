@@ -117,7 +117,7 @@ Each is an optional override: set it on the page, a container or one pagination.
 | --- | --- | --- |
 | `--pagination-text` | `fg` | A page number and the arrows. |
 | `--pagination-bg-hover` | `bg-neutral` | A page or arrow on hover. |
-| `--pagination-bg-pressed` | `bg-neutral-hover` | A page or arrow while it's pressed, one step past hover. |
+| `--pagination-bg-pressed` | `fill` | A page or arrow while it's pressed, one step past hover. |
 | `--pagination-bg-current` | `accent` | The current page's background. |
 | `--pagination-text-current` | `fg-on-accent` | The current page's number (4.5:1 on current-bg). |
 | `--pagination-ellipsis` | `fg-muted` | The … between page ranges (4.5:1 on surface). |

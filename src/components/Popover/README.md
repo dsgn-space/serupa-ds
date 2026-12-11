@@ -103,7 +103,7 @@ Each is an optional override: set it on the page, a container or one popover. Th
 <!-- token-table:start (made from popover.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--popover-row-bg-hover` | `bg-overlay-hover` | A List or InlineEdit row in the popover, hovered or selected: a step up from its surface in dark |
+| `--popover-row-bg-hover` | `fill-secondary` | A List or InlineEdit row in the popover, hovered or selected: a step up from its surface in dark |
 | `--popover-bg` | `bg-overlay` | The panel's background. |
 | `--popover-text` | `fg` | The panel's text. |
 | `--popover-border` | `border-raised` | The panel's border. |

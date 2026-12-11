@@ -329,7 +329,7 @@ describe('Tabs on the server', () => {
   test('pressed: an unselected pill tab held down fills with pressed until it is selected', async () => {
     await setup();
     const t = el('dv').querySelector<HTMLElement>('[role="tab"][aria-selected="false"]')!;
-    await press(t, () => expect.poll(() => css(t).backgroundColor).toBe(color('var(--bg-raised-pressed)')));
+    await press(t, () => expect.poll(() => css(t).backgroundColor).toBe(color('var(--fill)')));
   });
 
   test('controlled with a value no tab has: the first enabled tab takes the Tab stop, so the list is still reachable', async () => {

@@ -7,7 +7,7 @@
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-card {
-  --srp-row-hover: var(--card-row-bg-hover, var(--bg-raised-hover));   /* a List or InlineEdit row's fill on the card (GR374); filled steps it up */
+  --srp-row-hover: var(--card-row-bg-hover, var(--fill-secondary));   /* a List or InlineEdit row's fill on the card (GR374); filled steps it up */
   display: flex;
   flex-direction: column;
   gap: var(--card-gap, var(--spacing-4));
@@ -24,7 +24,7 @@
   line-height: var(--text-sm--line-height);
   text-align: start;
 }
-.srp-card--elevated { background: var(--card-bg-elevated, var(--bg-overlay)); --surface-behind: var(--card-bg-elevated, var(--bg-overlay)); border-color: var(--card-border-elevated, var(--border)); box-shadow: var(--card-shadow-elevated, var(--elevation-raised)); --srp-row-hover: var(--card-row-bg-hover-elevated, var(--bg-overlay-hover)); }   /* in dark the shadow barely shows, so the lighter surface and edge carry the lift */
+.srp-card--elevated { background: var(--card-bg-elevated, var(--bg-overlay)); --surface-behind: var(--card-bg-elevated, var(--bg-overlay)); border-color: var(--card-border-elevated, var(--border)); box-shadow: var(--card-shadow-elevated, var(--elevation-raised)); --srp-row-hover: var(--card-row-bg-hover-elevated, var(--fill-secondary)); }   /* in dark the shadow barely shows, so the lighter surface and edge carry the lift */
 /* filled in dark: surface-muted is the page's own zinc-950, so on the page the card would vanish; a border edge
    outlines it (as a neutral Alert's does), and in light, where zinc-50 shows on white, it stays borderless. */
 /* What's inside reads `border` a step off the raised surface in dark, so its dividers show; the card's own edge stays

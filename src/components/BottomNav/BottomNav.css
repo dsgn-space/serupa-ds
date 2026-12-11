@@ -47,7 +47,7 @@
 /* The label and the pill fade to their hover colors as the controls beside them do, and the pill fills at once while held. */
 .srp-bottom-nav__link { transition: color var(--motion-hover) var(--ease-move); }
 .srp-bottom-nav__icon { transition: background-color var(--motion-hover) var(--ease-move); }
-.srp-bottom-nav__link:not([data-current]):active .srp-bottom-nav__icon { background: var(--bottom-nav-icon-bg-pressed, var(--bg-neutral-hover)); transition-duration: var(--duration-0); }
+.srp-bottom-nav__link:not([data-current]):active .srp-bottom-nav__icon { background: var(--bottom-nav-icon-bg-pressed, var(--fill)); transition-duration: var(--duration-0); }
 @media (prefers-reduced-motion: reduce) { .srp-bottom-nav__link, .srp-bottom-nav__icon { transition: none; } }
 .srp-bottom-nav__link:where([data-current]) { color: var(--bottom-nav-text-active, var(--fg-accent)); }
 .srp-bottom-nav__link:where([data-current]) .srp-bottom-nav__icon { background: var(--bottom-nav-icon-bg-active, var(--bg-selected)); }

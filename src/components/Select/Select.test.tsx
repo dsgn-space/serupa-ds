@@ -345,7 +345,7 @@ describe('Select: the styled list', () => {
     s.focus();
     await userEvent.keyboard(OPEN + '{ArrowDown}');
     const act = document.activeElement as HTMLOptionElement;
-    expect([act.textContent, css(act).backgroundColor, css(act).boxShadow]).toEqual(['Banana', color('var(--bg-overlay-hover)'), `${color('var(--fg)')} 0px 0px 0px 0px inset`]);
+    expect([act.textContent, css(act).backgroundColor, css(act).boxShadow]).toEqual(['Banana', color('var(--fill-secondary)'), `${color('var(--fg)')} 0px 0px 0px 0px inset`]);
     const still = document.createElement('style'); still.textContent = '*, *::before, *::after, ::picker(select) { transition: none !important; }'; document.head.appendChild(still);
     const low: string[] = [];
     for (const th of THEMES) {

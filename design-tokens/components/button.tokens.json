@@ -134,7 +134,7 @@
       },
       "outline-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-neutral-hover}",
+        "$value": "{color.fill}",
         "$description": "Outline background while held down, one step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -193,7 +193,7 @@
       },
       "ghost-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-neutral-hover}",
+        "$value": "{color.fill}",
         "$description": "Ghost background while held down, one step past hover.",
         "$extensions": {
           "com.serupa": {

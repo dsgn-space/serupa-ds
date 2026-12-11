@@ -128,7 +128,7 @@ Each is an optional override: set it on the page, a container or one Kanban. The
 | `--kanban-over` | `fg-danger` | A count over its column's limit (4.5:1 on the column). |
 | `--kanban-handle-active` | `bg-selected` | A picked-up card's handle. |
 | `--kanban-handle-bg-hover` | `bg-neutral` | The drag handle's background on hover, as SortableList's. |
-| `--kanban-handle-bg-pressed` | `bg-neutral-hover` | The drag handle's background while held down, a step past its hover. |
+| `--kanban-handle-bg-pressed` | `fill` | The drag handle's background while held down, a step past its hover. |
 | `--kanban-focus-ring` | `focus-ring` | The ring around a focused handle. |
 | `--kanban-column-radius` | `radius-surface` | A column's corners (8px). |
 | `--kanban-card-radius` | `radius-control` | A card's corners (6px). |

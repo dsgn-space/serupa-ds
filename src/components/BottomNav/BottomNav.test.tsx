@@ -117,7 +117,7 @@ describe('BottomNav held state', () => {
     const b = links()[0]!;
     const f = () => b.firstElementChild;
     const low = await press(b, async () => {
-      await expect.poll(() => css(f()).backgroundColor).toBe(color('var(--bg-neutral-hover)'));
+      await expect.poll(() => css(f()).backgroundColor).toBe(color('var(--fill)'));
       const out: string[] = [];
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);

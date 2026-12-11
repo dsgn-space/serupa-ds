@@ -34,7 +34,7 @@
       },
       "item-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "A menu name's background under the pointer.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "item-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-neutral-hover}",
+        "$value": "{color.fill}",
         "$description": "Its background while held down, one step past hover.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "item-bg-open": {
         "$type": "color",
-        "$value": "{color.bg-raised-pressed}",
+        "$value": "{color.fill}",
         "$description": "The background of the name whose menu is open.",
         "$extensions": {
           "com.serupa": {
