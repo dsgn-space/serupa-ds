@@ -321,6 +321,10 @@ export const TOKENS_21 = {
 };
 // The 20.0.0 old names that are 21.0.0 tokens again.
 const AGAIN_21 = ['border-control', 'border-control-hover', 'picture-edge'];
+export const TYPE_ROLES_21 = {
+  'type-heading-1': 'type-title-1', 'type-heading-2': 'type-title-2', 'type-heading-3': 'type-title-3', 'type-heading-4': 'type-title-3',
+  'type-title': 'type-title-4', 'type-body-sm': 'type-body', 'type-body': 'type-body-large', 'type-caption': 'type-footnote',
+};
 export const SPLIT_21 = {
   'control': '`--bg-sunken`, the track of a SegmentedControl; the fill of a drop zone or field is `--bg-control`',
   'control-raised': '`--bg-sunken`; the fill of a drop zone or field in a Dialog is `--bg-control`',
@@ -926,6 +930,21 @@ export const TRANSFORMS = [
       text = text.replace(new RegExp(`(?<![\\w$./-])((?:[a-z0-9@[\\]-]+:)*(?:${COLOR_CLASSES})-)(${names})(?![\\w-])`, 'g'), (m, head, name, at, all) => {
         if (!inClasses(all, at)) return m;
         return head + renamed(name, at, all);
+      });
+      return { text, count, notes };
+    },
+  },
+  {
+    version: '21.0.0', id: 'type-roles-ladder', exts: ALL,
+    title: 'The type roles are named like Apple\'s: `type-heading-1` to `-3` are `type-title-1` to `-3`, `type-heading-4` is `type-title-3`, `type-title` `type-title-4`, `type-body` `type-body-large`, `type-body-sm` `type-body` and `type-caption` `type-footnote` (the classes and their `--text-type-*` tokens)',
+    run(src) {
+      let count = 0;
+      const notes = [];
+      // One pass, so type-body-sm becoming type-body is not then read as the old type-body.
+      const text = src.replace(new RegExp(`(?<![\\w-])(--text-)?(${Object.keys(TYPE_ROLES_21).join('|')})(?![\\w-])`, 'g'), (m, pre, name, at, all) => {
+        count++;
+        if (name === 'type-heading-4') notes.push({ line: lineOf(all, at), message: '`type-heading-4` (18px) is now `type-title-3`, the same size' });
+        return (pre || '') + TYPE_ROLES_21[name];
       });
       return { text, count, notes };
     },
