@@ -46,7 +46,7 @@
 .srp-rating[aria-invalid="true"] .srp-rating__empty { color: var(--rating-invalid, var(--bg-danger)); }
 .srp-rating[aria-invalid="true"] .srp-rating__empty svg { fill: none; stroke: currentColor; stroke-width: var(--border-width-2); stroke-linejoin: round; }
 .srp-rating[aria-invalid="true"] .srp-rating__empty path { vector-effect: non-scaling-stroke; }   /* not inherited: on the path, or the 2px is 2 of the 960 drawing units */
-.srp-rating:where([data-disabled]) { --rating-fill: var(--rating-text-disabled, var(--fg-muted)); --rating-empty: var(--rating-border-disabled, var(--separator-strong)); }
+.srp-rating:where([data-disabled]) { --rating-fill: var(--rating-text-disabled, var(--fg-tertiary)); --rating-empty: var(--rating-border-disabled, var(--separator-strong)); }
 .srp-rating:where([data-disabled]) .srp-rating__choice { cursor: var(--cursor-disabled); }
 @media (forced-colors: active) {
   /* An empty star is an outline in the text color, not GrayText, which forced colors keep for what's disabled: the

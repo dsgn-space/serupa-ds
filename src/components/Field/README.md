@@ -136,7 +136,7 @@ Each is an optional override: set it on the page, a container or one field. The 
 | `--field-warning-color` | `fg-warning` | A warning message and its icon |
 | `--field-checking-color` | `fg-muted` | The "checking…" message and its spinner |
 | `--field-required-color` | `fg-danger` | The `*` |
-| `--field-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--field-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--field-label-weight` | `font-medium` | Label weight (500) |
 | `--field-gap` | `spacing-1.5` | Space between label, hint, control and error (6px) |
 | `--field-group-label-gap` | `spacing-1.5` | A group's label: the extra space under it, on top of gap, so it sits 12px above the first box |

@@ -311,8 +311,8 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-destructive-link-text` | `fg-danger` | Destructive link text. |
 | `--button-focus-ring` | `focus-ring` | Keyboard focus ring. |
 | `--button-destructive-focus-ring` | `border-danger` | Keyboard focus ring on a destructive button. |
-| `--button-bg-disabled` | `bg-sunken` | A disabled filled, outline or secondary button's background, in place of fading its own colors: muted, so it reads as off, with its label still at least 3:1. |
-| `--button-text-disabled` | `fg-muted` | A disabled button's label and icon, in every variant (at least 3:1 on bg-disabled, more with more contrast). |
+| `--button-bg-disabled` | `fill-secondary` | A disabled filled, outline or secondary button's background, in place of fading its own colors: muted, so it reads as off, with its label still at least 3:1. |
+| `--button-text-disabled` | `fg-tertiary` | A disabled button's label and icon, in every variant (at least 3:1 on bg-disabled, more with more contrast). |
 | `--button-border-disabled` | `separator` | A disabled outline or secondary button's border. |
 | `--button-on-dark` | `white` | surface="dark": the ink every variant is drawn in over dark media (a primary button's fill; the others' text, border and ring). |
 | `--button-on-dark-text` | `black` | surface="dark": a primary button's text, on the ink. |

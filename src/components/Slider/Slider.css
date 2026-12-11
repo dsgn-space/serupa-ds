@@ -93,7 +93,7 @@
 .srp-slider:where([data-invalid]) .srp-slider__fill { background: var(--slider-invalid, var(--bg-danger)); }
 .srp-slider:where([data-invalid]) .srp-slider__thumb { border-color: var(--slider-invalid, var(--bg-danger)); }
 .srp-slider:where([data-readonly]), .srp-slider:where([data-readonly]) .srp-slider__thumb { cursor: default; }
-.srp-slider:where([data-disabled]) { --slider-fill: var(--slider-text-disabled, var(--fg-muted)); --slider-thumb-border: var(--slider-text-disabled, var(--fg-muted)); --slider-track: var(--slider-fill-disabled, var(--bg-disabled)); --slider-thumb-shadow: var(--shadow-none); cursor: var(--cursor-disabled); }
+.srp-slider:where([data-disabled]) { --slider-fill: var(--slider-text-disabled, var(--fg-tertiary)); --slider-thumb-border: var(--slider-text-disabled, var(--fg-tertiary)); --slider-track: var(--slider-fill-disabled, var(--fill-secondary)); --slider-thumb-shadow: var(--shadow-none); cursor: var(--cursor-disabled); }
 .srp-slider:where([data-disabled]) .srp-slider__thumb { cursor: var(--cursor-disabled); }
 @media (prefers-reduced-motion: reduce) { .srp-slider__thumb, .srp-slider__value { transition: none; } }
 @media (forced-colors: active) {

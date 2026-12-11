@@ -63,13 +63,13 @@
 /* Read-only: a default cursor and no hover or press change, since a click does nothing. */
 .srp-radio:where([data-readonly]) { cursor: default; }
 /* Disabled, by its own prop, the group's or a disabled fieldset (Field group). */
-.srp-radio:has(.srp-radio__input:disabled) { color: var(--radio-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
-.srp-radio:has(.srp-radio__input:disabled) .srp-radio__description { color: var(--radio-text-disabled, var(--fg-muted)); }
+.srp-radio:has(.srp-radio__input:disabled) { color: var(--radio-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
+.srp-radio:has(.srp-radio__input:disabled) .srp-radio__description { color: var(--radio-text-disabled, var(--fg-tertiary)); }
 /* Neutral, not faded (foundations.md, States): a chosen radio is a disabled-surface fill in a disabled-border edge, with a disabled-text dot. */
-.srp-radio__input:disabled { --srp-radio-bd: var(--radio-border-disabled, var(--separator-strong)); --srp-radio-fill: var(--radio-fill-disabled, var(--bg-disabled)); }
+.srp-radio__input:disabled { --srp-radio-bd: var(--radio-border-disabled, var(--separator-strong)); --srp-radio-fill: var(--radio-fill-disabled, var(--fill-secondary)); }
 .srp-radio__input:disabled:checked { border-color: var(--radio-border-disabled, var(--separator-strong)); }
-.srp-radio__input:disabled + .srp-radio__dot { background: var(--radio-text-disabled, var(--fg-muted)); }
-.srp-radio__input:disabled:not(:checked) { background: var(--radio-bg-disabled, var(--bg-control-disabled)); }   /* a disabled field's fill: surface-muted is a recess, a black hole in dark */
+.srp-radio__input:disabled + .srp-radio__dot { background: var(--radio-text-disabled, var(--fg-tertiary)); }
+.srp-radio__input:disabled:not(:checked) { background: var(--radio-bg-disabled, var(--fill-secondary)); }   /* a disabled field's fill: surface-muted is a recess, a black hole in dark */
 /* Card: the radio, label and description in a bordered card, pressed as a whole, a 2px primary border once checked
    (drawn inside, so nothing moves; the dot says it too, so it isn't colour alone), the focus ring around the card. In a group the cards
    fill the column, or share a wrapping row. */

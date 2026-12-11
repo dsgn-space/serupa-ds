@@ -116,7 +116,7 @@ Each is an optional override: set it on the page, a container or one accordion. 
 | `--accordion-bg` | `bg-raised` | The background of variant="card". |
 | `--accordion-focus-ring` | `focus-ring` | The keyboard focus ring. |
 | `--accordion-trigger-bg-pressed` | `fill` | A title's fill while it's held down. |
-| `--accordion-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--accordion-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--accordion-title-size` | `text-sm` | Title text (14px). |
 | `--accordion-title-weight` | `font-medium` | Title weight (500). |
 | `--accordion-content-size` | `text-sm` | Content text (14px). |

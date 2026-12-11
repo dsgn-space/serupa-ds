@@ -140,7 +140,7 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | Token | Default | Use |
 | --- | --- | --- |
 | `--radio-bg` | `bg-control` | The circle while unchecked |
-| `--radio-bg-disabled` | `bg-control-disabled` | The circle when disabled and unchecked: a disabled field's fill, at or above the surface in dark rather than sunk below it |
+| `--radio-bg-disabled` | `fill-secondary` | The circle when disabled and unchecked: a disabled field's fill, at or above the surface in dark rather than sunk below it |
 | `--radio-bg-checked` | `accent` | Fill and border when checked |
 | `--radio-bg-checked-hover` | `bg-brand-hover` | The same, on hover |
 | `--radio-bg-checked-pressed` | `bg-brand-pressed` | The checked circle's fill while held down, one step past bg-checked-hover. |
@@ -158,8 +158,8 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | `--radio-card-border-hover` | `border-control-hover` | A card's border under the pointer. |
 | `--radio-card-border-checked` | `border-brand` | A checked card's border, 2px. |
 | `--radio-border-disabled` | `separator-strong` | Disabled: the edge. |
-| `--radio-fill-disabled` | `bg-disabled` | Disabled: the fill, whatever its color when enabled. |
-| `--radio-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--radio-fill-disabled` | `fill-secondary` | Disabled: the fill, whatever its color when enabled. |
+| `--radio-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--radio-edge-checked` | `border-brand` | A checked circle's edge (Yellow Light; transparent where the fill is 3:1 on the page) |
 
 **Sizing**

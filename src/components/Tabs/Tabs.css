@@ -108,7 +108,7 @@
 .srp-tabs__icon .srp-icon { font-size: var(--spacing-4); }
 @media (hover: hover) { .srp-tabs__tab:hover:not(:disabled) { color: var(--tabs-text-hover, var(--fg)); } }
 .srp-tabs__tab:focus-visible { outline: var(--focus-ring-width) solid transparent; box-shadow: inset 0 0 0 var(--focus-ring-width) var(--tabs-focus-ring, var(--focus-ring)); }   /* inside the tab, since the scrolling row would clip a ring outside it; the transparent outline shows in forced colors */
-.srp-tabs__tab:disabled { color: var(--tabs-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-tabs__tab:disabled { color: var(--tabs-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 
 /* line */
 .srp-tabs--line .srp-tabs__tab { border-end-start-radius: var(--spacing-0); border-end-end-radius: var(--spacing-0); }

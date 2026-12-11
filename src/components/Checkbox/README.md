@@ -161,7 +161,7 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | Token | Default | Use |
 | --- | --- | --- |
 | `--checkbox-bg` | `bg-control` | The box while unchecked |
-| `--checkbox-bg-disabled` | `bg-control-disabled` | The box when disabled and unchecked: a disabled field's fill, at or above the surface in dark rather than sunk below it |
+| `--checkbox-bg-disabled` | `fill-secondary` | The box when disabled and unchecked: a disabled field's fill, at or above the surface in dark rather than sunk below it |
 | `--checkbox-bg-checked` | `accent` | Fill and border when checked or indeterminate |
 | `--checkbox-bg-checked-hover` | `bg-brand-hover` | The same, on hover |
 | `--checkbox-bg-checked-pressed` | `bg-brand-pressed` | The checked box's fill while held down, one step past bg-checked-hover. |
@@ -179,8 +179,8 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | `--checkbox-card-border-hover` | `border-control-hover` | A card's border under the pointer. |
 | `--checkbox-card-border-checked` | `border-brand` | A checked card's border, 2px. |
 | `--checkbox-border-disabled` | `separator-strong` | Disabled: the edge. |
-| `--checkbox-fill-disabled` | `bg-disabled` | Disabled: the fill, whatever its color when enabled. |
-| `--checkbox-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--checkbox-fill-disabled` | `fill-secondary` | Disabled: the fill, whatever its color when enabled. |
+| `--checkbox-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--checkbox-edge-checked` | `border-brand` | A checked box's edge (Yellow Light; transparent where the fill is 3:1 on the page) |
 
 **Sizing**

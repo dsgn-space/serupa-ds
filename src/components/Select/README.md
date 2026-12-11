@@ -121,7 +121,7 @@ Each is an optional override: set it on the page, a container or one select. The
 | Token | Default | Use |
 | --- | --- | --- |
 | `--select-bg` | `bg-control` | Background, and the options where the browser draws them |
-| `--select-bg-disabled` | `bg-control-disabled` | Background when read-only or disabled |
+| `--select-bg-disabled` | `fill-secondary` | Background when read-only or disabled |
 | `--select-text` | `fg` | The chosen value, and the options where the browser draws them |
 | `--select-border` | `separator-strong` | Border |
 | `--select-border-hover` | `border-control-hover` | Border on hover |
@@ -137,7 +137,7 @@ Each is an optional override: set it on the page, a container or one select. The
 | `--select-check` | `fg-accent` | The tick by the chosen option. |
 | `--select-group-label` | `fg-muted` | A group's name over its options. |
 | `--select-border-disabled` | `separator-strong` | Disabled: the edge. |
-| `--select-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--select-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--select-picker-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 
 **Sizing**

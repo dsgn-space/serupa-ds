@@ -199,7 +199,7 @@ describe('Select', () => {
     const roBefore = css(box('ro')).borderTopColor;
     await userEvent.hover(field('ro'));
     expect([at, keyed, space, press, changes, sent, field('ro').getAttribute('aria-readonly'), field('ro').disabled]).toEqual(['ro', 'b', true, true, [], 'b', 'true', false]);
-    expect([css(box('ro')).backgroundColor, css(field('ro')).cursor, box('ro').className]).toEqual([color('var(--bg-control-disabled)'), 'default', expect.stringMatching(/srp-select--readonly/)]);
+    expect([css(box('ro')).backgroundColor, css(field('ro')).cursor, box('ro').className]).toEqual([color('var(--fill-secondary)'), 'default', expect.stringMatching(/srp-select--readonly/)]);
     expect(css(box('ro')).borderTopColor).toBe(roBefore);
   });
 

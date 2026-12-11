@@ -133,8 +133,8 @@ Each is an optional override: set it on the page, a container or one slider. The
 | `--slider-mark-label` | `fg-muted` | The marks' text under the track (4.5:1 on the surface). |
 | `--slider-value-bg` | `bg-inverse` | showValue's chip over the thumb. |
 | `--slider-value-text` | `fg-inverse` | showValue's text (4.5:1 on value-bg). |
-| `--slider-fill-disabled` | `bg-disabled` | Disabled: the fill, whatever its color when enabled. |
-| `--slider-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--slider-fill-disabled` | `fill-secondary` | Disabled: the fill, whatever its color when enabled. |
+| `--slider-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--slider-fill-edge` | `border-brand` | The filled range's and the thumb's 1px edge (Yellow Light; transparent where the fill is 3:1 on the page) |
 
 **Sizing**

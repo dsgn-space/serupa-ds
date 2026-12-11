@@ -111,7 +111,7 @@ Each is an optional override: set it on the page, a container or one TagGroup. T
 | `--tag-group-more-hover` | `fg-brand-hover` | The Show more and Show less button's words on hover, as a link's (4.5:1 on the page). |
 | `--tag-group-icon` | `fg-muted` | A tag's leading icon (decorative; the words name the tag). |
 | `--tag-group-border-disabled` | `separator-strong` | Disabled: the edge. |
-| `--tag-group-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--tag-group-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 
 **Radius**
 

@@ -42,7 +42,7 @@
   box-shadow: inset var(--srp-bar) 0 0 var(--tree-view-item-indicator, var(--fg));
 }
 .srp-tree-view__item:focus-visible > .srp-tree-view__row { outline: var(--focus-ring-width) solid var(--tree-view-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
-.srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row, .srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row * { color: var(--tree-view-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row, .srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row * { color: var(--tree-view-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row, .srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 .srp-tree-view__toggle { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: var(--spacing-5); height: var(--spacing-5); color: var(--tree-view-icon-color, var(--fg-muted)); }
 /* The chevron is the only pointer way to open an item when items can be picked: 20px to see, a 24px target (WCAG 2.5.8,
@@ -56,7 +56,7 @@
 .srp-tree-view__check { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; box-sizing: border-box; width: var(--tree-view-check-size, var(--spacing-4)); height: var(--tree-view-check-size, var(--spacing-4)); border: var(--border-width-1) solid var(--tree-view-check-border, var(--separator-strong)); border-radius: var(--tree-view-check-radius, var(--radius-inner)); background: var(--tree-view-check-bg, var(--bg-control)); color: var(--tree-view-check-mark, var(--fg-on-accent)); }
 .srp-tree-view__check:not([data-state="unchecked"]) { border-color: var(--tree-view-check-edge-checked, var(--border-brand)); background: var(--tree-view-check-bg-checked, var(--accent)); }   /* the border is the fill's edge, as Checkbox's */
 .srp-tree-view__check .srp-icon { font-size: var(--spacing-3\.5); }
-.srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row .srp-tree-view__check { border-color: var(--tree-view-text-disabled, var(--fg-muted)); background: var(--tree-view-check-bg, var(--bg-control)); color: var(--tree-view-text-disabled, var(--fg-muted)); }
+.srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row .srp-tree-view__check { border-color: var(--tree-view-text-disabled, var(--fg-tertiary)); background: var(--tree-view-check-bg, var(--bg-control)); color: var(--tree-view-text-disabled, var(--fg-tertiary)); }
 @media (forced-colors: active) { .srp-tree-view__check { border-color: CanvasText; } .srp-tree-view__check:not([data-state="unchecked"]) { background: Highlight; color: HighlightText; } }
 .srp-tree-view__icon { display: inline-flex; flex-shrink: 0; color: var(--tree-view-icon-color, var(--fg-muted)); }
 .srp-tree-view__icon .srp-icon { font-size: var(--spacing-4); }

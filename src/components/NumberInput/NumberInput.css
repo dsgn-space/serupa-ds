@@ -18,7 +18,7 @@
 .srp-number-input__step .srp-icon { font-size: var(--srp-input-icon); }
 @media (hover: hover) { .srp-number-input__step:hover:not(:disabled) { background: var(--number-input-stepper-bg-hover, var(--bg-control-hover)); color: var(--number-input-stepper-hover, var(--fg)); } }
 .srp-number-input__step:active:not(:disabled) { background: var(--number-input-stepper-bg-pressed, var(--bg-control-pressed)); color: var(--number-input-stepper-hover, var(--fg)); }
-.srp-number-input__step:disabled { color: var(--number-input-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-number-input__step:disabled { color: var(--number-input-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-input:where([data-readonly]) .srp-number-input__step:disabled { cursor: default; }   /* read-only is not disabled: the plain arrow, as on every read-only control */
 .srp-input:where([data-disabled]) .srp-number-input__step:disabled, .srp-input:where(:has(.srp-input__field:disabled)) .srp-number-input__step:disabled { opacity: var(--opacity-100); }
 @media (prefers-reduced-motion: reduce) { .srp-number-input__step { transition: none; } }

@@ -125,7 +125,7 @@ Each is an optional override: set it on the page, a container or one PeriodPicke
 | `--period-picker-border` | `separator-strong` | The button's outline (3:1 on the page). |
 | `--period-picker-border-hover` | `border-control-hover` | The button's outline on hover. |
 | `--period-picker-invalid` | `border-danger` | The outline and focus ring when invalid. |
-| `--period-picker-bg-disabled` | `bg-control-disabled` | The button's background when read-only or disabled. |
+| `--period-picker-bg-disabled` | `fill-secondary` | The button's background when read-only or disabled. |
 | `--period-picker-icon` | `fg-muted` | The calendar icon on the button. |
 | `--period-picker-focus-ring` | `focus-ring` | The focus ring, on the button and on a period. |
 | `--period-picker-panel-bg` | `bg-overlay` | The popup's background. |
@@ -136,7 +136,7 @@ Each is an optional override: set it on the page, a container or one PeriodPicke
 | `--period-picker-bg-selected` | `accent` | The chosen period's fill. |
 | `--period-picker-text-selected` | `fg-on-accent` | The chosen period's text (4.5:1 on selected-bg). |
 | `--period-picker-border-disabled` | `separator-strong` | Disabled: the edge. |
-| `--period-picker-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--period-picker-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--period-picker-panel-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 | `--period-picker-edge-selected` | `border-brand` | The selected period's 1px edge inside its fill (Yellow Light; transparent where the fill is 3:1 on the page) |
 
