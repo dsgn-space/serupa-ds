@@ -9343,7 +9343,7 @@
         }
       }
     },
-    "type-footnote": {
+    "type-caption": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
@@ -9358,29 +9358,7 @@
         },
         "lineHeight": 1.3333
       },
-      "$description": "`type-footnote`: hints, timestamps, help and meta text. Pair with `text-fg-muted`.",
-      "$extensions": {
-        "com.serupa": {
-          "class": "type-footnote"
-        }
-      }
-    },
-    "type-caption": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.sans}",
-        "fontSize": {
-          "value": 0.75,
-          "unit": "rem"
-        },
-        "fontWeight": 500,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.3333
-      },
-      "$description": "`type-caption`: Badges, tags and other small labels.",
+      "$description": "`type-caption`: hints, timestamps, help and meta text, and small labels. Regular; add `font-medium` or `font-semibold` for a label.",
       "$extensions": {
         "com.serupa": {
           "class": "type-caption"

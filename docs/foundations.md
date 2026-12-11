@@ -279,8 +279,7 @@ Fonts ship with the system in `fonts/` and are declared by `tokens.css`: Inter (
 | `type-body` | 14px / 20px | 400 | normal | UI text: controls, cells, menus, descriptions |
 | `type-body-large` | 16px / 26px | 400 | normal | Reading text: articles, long descriptions, docs |
 | `type-label` | 14px / 20px | 500 | normal | Field labels, table headers, tabs |
-| `type-footnote` | 12px / 16px | 400 | normal | Hints, timestamps, help and meta text (with `fg-muted`) |
-| `type-caption` | 12px / 16px | 500 | normal | Badges, tags, small labels |
+| `type-caption` | 12px / 16px | 400 | normal | Hints, timestamps, help and meta text, and small labels: add `font-medium` or `font-semibold` for a label, which wins over the role's weight |
 | `type-overline` | 12px / 16px, uppercase | 600 | widest | An eyebrow above a title |
 | `type-code` | 14px / 20px, `font-mono` | 400 | normal | Inline code and code blocks |
 

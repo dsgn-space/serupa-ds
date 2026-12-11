@@ -324,7 +324,7 @@ export const TOKENS_21 = {
 const AGAIN_21 = ['border-control', 'border-control-hover', 'picture-edge', 'danger', 'success', 'warning', 'info'];
 export const TYPE_ROLES_21 = {
   'type-heading-1': 'type-title-1', 'type-heading-2': 'type-title-2', 'type-heading-3': 'type-title-3', 'type-heading-4': 'type-title-3',
-  'type-title': 'type-title-4', 'type-body-sm': 'type-body', 'type-body': 'type-body-large', 'type-caption': 'type-footnote',
+  'type-title': 'type-title-4', 'type-body-sm': 'type-body', 'type-body': 'type-body-large',
 };
 export const SPLIT_21 = {
   'control': '`--bg-sunken`, the track of a SegmentedControl; the fill of a drop zone or field is `--bg-control`',
@@ -937,7 +937,7 @@ export const TRANSFORMS = [
   },
   {
     version: '21.0.0', id: 'type-roles-ladder', exts: ALL,
-    title: 'The type roles are named like Apple\'s: `type-heading-1` to `-3` are `type-title-1` to `-3`, `type-heading-4` is `type-title-3`, `type-title` `type-title-4`, `type-body` `type-body-large`, `type-body-sm` `type-body` and `type-caption` `type-footnote` (the classes and their `--text-type-*` tokens)',
+    title: 'The type roles follow one ladder: `type-heading-1` to `-3` are `type-title-1` to `-3`, `type-heading-4` is `type-title-3`, `type-title` `type-title-4`, `type-body` `type-body-large` and `type-body-sm` `type-body` (the classes and their `--text-type-*` tokens)',
     run(src) {
       let count = 0;
       const notes = [];
