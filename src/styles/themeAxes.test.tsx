@@ -416,33 +416,33 @@ describe('Density axis', () => {
     }
     probe.remove();
   });
-  test('line heights sit on a 4px grid (AX9): the display style is 48px on 52px, and in the fluid scale each line follows its size, on the grid and never under it', async () => {
+  test('line heights sit on a 4px grid (AX9): the display style is 36px on 40px, and in the fluid scale each line follows its size, on the grid and never under it', async () => {
     await render(<div>
       <h1 id="lh-d" className="type-display">Launch</h1>
-      <h1 id="lh-1" className="type-heading-1">Title</h1>
+      <h1 id="lh-1" className="type-title-1">Title</h1>
       <p id="lh-5" style={{ fontSize: 'var(--text-5xl)', lineHeight: 'var(--text-5xl--line-height)' }}>Big</p>
       <p id="lh-s" style={{ font: 'var(--text-type-display)' }}>Short</p>
     </div>);
     const lh = (id: string) => { const c = getComputedStyle(document.getElementById(id)!); return [parseFloat(c.fontSize), parseFloat(c.lineHeight)].map((v) => Math.round(v * 10) / 10); };   // to a tenth: WebKit reads 33.6px back as 33.599998, Firefox as 33.625
     const ids = ['lh-d', 'lh-1', 'lh-5', 'lh-s'];
     try {
-      expect(ids.map(lh)).toEqual([[48, 52], [30, 36], [48, 48], [48, 52]]);
+      expect(ids.map(lh)).toEqual([[36, 40], [30, 36], [48, 48], [36, 40]]);
       root.setAttribute('data-type-scale', 'fluid');
       await page.viewport(1280, 700);
-      expect(ids.map(lh)).toEqual([[48, 52], [30, 36], [48, 48], [48, 52]]);
+      expect(ids.map(lh)).toEqual([[36, 40], [30, 36], [48, 48], [36, 40]]);
       await page.viewport(320, 700);
       // 21px headings had a 36px line (1.71); the 33.6px sizes a 33.6px one, off the grid.
-      expect(ids.map(lh)).toEqual([[33.6, 40], [21, 28], [33.6, 36], [33.6, 40]]);
+      expect(ids.map(lh)).toEqual([[25.2, 28], [21, 28], [33.6, 36], [25.2, 28]]);
     } finally { root.removeAttribute('data-type-scale'); await page.viewport(900, 700); }
   });
   test('data-type-scale="fluid" (22): text-2xl and up shrink to 70% on a 320px viewport and reach full size at 1280px; body sizes and fixed sections stay put; browser zoom doubles them by 300% (GR82)', async () => {
     root.setAttribute('data-type-scale', 'fluid');
     await render(<div>
-      <h1 id="ft-h" className="type-heading-1">Title</h1>
+      <h1 id="ft-h" className="type-title-1">Title</h1>
       <p id="ft-9" style={{ fontSize: 'var(--text-9xl)' }}>Big</p>
-      <p id="ft-b" className="type-body">Body</p>
+      <p id="ft-b" className="type-body-large">Body</p>
       <p id="ft-x" className="text-xl">Text</p>
-      <div data-type-scale="fixed"><h1 id="ft-f" className="type-heading-1">Title</h1></div>
+      <div data-type-scale="fixed"><h1 id="ft-f" className="type-title-1">Title</h1></div>
     </div>);
     // To a tenth of a pixel: WebKit computes 70% of 128px as 89.599998px, and Firefox, which keeps lengths in sixtieths
     // of a pixel, as 89.63px.

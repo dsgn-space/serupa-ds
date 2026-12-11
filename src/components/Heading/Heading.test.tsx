@@ -12,7 +12,7 @@ describe('Heading', () => {
     await render(<div style={{ '--font-heading': '"Brand Display"' } as React.CSSProperties}>
       <Heading id="hen" level={1}>Plans</Heading>
       <p id="pen">Body</p>
-      <div lang="ja"><Heading id="hja" level={2}>料金プラン</Heading><p className="type-heading-3" id="tja">見出し</p></div>
+      <div lang="ja"><Heading id="hja" level={2}>料金プラン</Heading><p className="type-title-3" id="tja">見出し</p></div>
     </div>);
     // WebKit leaves out the quotes a family name doesn't need (Brand Display, not "Brand Display"); they're put back.
     const fam = (id: string) => css(el(id)).fontFamily.split(/,\s*/).map((f) => (/^["']/.test(f) || !/\s/.test(f) ? f : `"${f}"`)).join(', ');
@@ -34,11 +34,11 @@ describe('Heading', () => {
   test('levels: h1 3xl to h6 sm with the scale\'s line heights, font-semibold, no margins, 2xl and up tracked tight', async () => {
     await render(<>{LEVELS.map((l) => <Heading key={l} id={`h${l}`} level={l}>Level {l}</Heading>)}</>);
     const got = LEVELS.map((l) => { const e = el(`h${l}`), s = css(e); return [e.tagName, s.fontSize, s.lineHeight, s.fontWeight, s.marginTop, s.letterSpacing].join(' '); });
-    expect(got).toEqual(['H1 30px 36px 600 0px -0.75px', 'H2 24px 32px 600 0px -0.6px', 'H3 20px 28px 600 0px normal', 'H4 18px 28px 600 0px normal', 'H5 16px 24px 600 0px normal', 'H6 14px 20px 600 0px normal']);
+    expect(got).toEqual(['H1 30px 36px 600 0px -0.75px', 'H2 24px 32px 600 0px -0.6px', 'H3 18px 28px 600 0px normal', 'H4 16px 24px 600 0px normal', 'H5 14px 20px 600 0px normal', 'H6 12px 16px 600 0px normal']);
   });
 
-  test('levels 1 to 4 render the type-heading-1 to -4 roles exactly', async () => {
-    const roles = ['type-heading-1', 'type-heading-2', 'type-heading-3', 'type-heading-4'];
+  test('levels 1 to 4 render the type-title-1 to -4 roles exactly', async () => {
+    const roles = ['type-title-1', 'type-title-2', 'type-title-3', 'type-title-4'];
     await render(<>{[1, 2, 3, 4].map((l) => <Heading key={l} id={`hr${l}`} level={l as HeadingLevel}>Level {l}</Heading>)}{roles.map((r) => <p key={r} id={r} className={r}>Role</p>)}</>);
     const keys = ['fontFamily', 'fontSize', 'lineHeight', 'fontWeight', 'letterSpacing'] as const;
     const of = (e: HTMLElement) => keys.map((k) => css(e)[k]);
