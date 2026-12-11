@@ -62,14 +62,14 @@ Each is an optional override: set it on the page, a container or one heading. Th
 | `--heading-weight` | `font-semibold` | The weight of every level (600). |
 | `--heading-size-1` | `text-3xl` | The size of a level 1 heading (text-3xl). |
 | `--heading-size-2` | `text-2xl` | The size of a level 2 heading (text-2xl). |
-| `--heading-size-3` | `text-xl` | The size of a level 3 heading (text-xl). |
-| `--heading-size-4` | `text-lg` | The size of a level 4 heading (text-lg). |
-| `--heading-size-5` | `text-base` | The size of a level 5 heading (text-base). |
-| `--heading-size-6` | `text-sm` | The size of a level 6 heading (text-sm). |
+| `--heading-size-3` | `text-lg` | The size of a level 3 heading (text-lg). |
+| `--heading-size-4` | `text-base` | The size of a level 4 heading (text-base). |
+| `--heading-size-5` | `text-sm` | The size of a level 5 heading (text-sm). |
+| `--heading-size-6` | `text-xs` | The size of a level 6 heading (text-xs). |
 | `--heading-line-height-1` | `text-3xl--line-height` | The line height of a level 1 heading (text-3xl's). Set it with --heading-size-1. |
 | `--heading-line-height-2` | `text-2xl--line-height` | The line height of a level 2 heading (text-2xl's). Set it with --heading-size-2. |
-| `--heading-line-height-3` | `text-xl--line-height` | The line height of a level 3 heading (text-xl's). Set it with --heading-size-3. |
-| `--heading-line-height-4` | `text-lg--line-height` | The line height of a level 4 heading (text-lg's). Set it with --heading-size-4. |
-| `--heading-line-height-5` | `text-base--line-height` | The line height of a level 5 heading (text-base's). Set it with --heading-size-5. |
-| `--heading-line-height-6` | `text-sm--line-height` | The line height of a level 6 heading (text-sm's). Set it with --heading-size-6. |
+| `--heading-line-height-3` | `text-lg--line-height` | The line height of a level 3 heading (text-lg's). Set it with --heading-size-3. |
+| `--heading-line-height-4` | `text-base--line-height` | The line height of a level 4 heading (text-base's). Set it with --heading-size-4. |
+| `--heading-line-height-5` | `text-sm--line-height` | The line height of a level 5 heading (text-sm's). Set it with --heading-size-5. |
+| `--heading-line-height-6` | `text-xs--line-height` | The line height of a level 6 heading (text-xs's). Set it with --heading-size-6. |
 <!-- token-table:end -->

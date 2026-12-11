@@ -9150,24 +9150,24 @@
       "$value": {
         "fontFamily": "{font.sans}",
         "fontSize": {
-          "value": 3,
+          "value": 2.25,
           "unit": "rem"
         },
-        "fontWeight": 600,
+        "fontWeight": 700,
         "letterSpacing": {
-          "value": -0.075,
+          "value": -0.0563,
           "unit": "rem"
         },
-        "lineHeight": 1.0833
+        "lineHeight": 1.1111
       },
-      "$description": "`type-display`: hero and marketing headlines (48px, 600, tracked tight, on a 52px line so two lines don't touch).",
+      "$description": "`type-display`: hero numbers and landing headlines (36px, bold, tracked tight). Pages only: no component uses it.",
       "$extensions": {
         "com.serupa": {
           "class": "type-display"
         }
       }
     },
-    "type-heading-1": {
+    "type-title-1": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
@@ -9182,14 +9182,14 @@
         },
         "lineHeight": 1.2
       },
-      "$description": "`type-heading-1`: a page title. What a level 1 `Heading` renders.",
+      "$description": "`type-title-1`: a page title. What a level 1 `Heading` renders. Pages only.",
       "$extensions": {
         "com.serupa": {
-          "class": "type-heading-1"
+          "class": "type-title-1"
         }
       }
     },
-    "type-heading-2": {
+    "type-title-2": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
@@ -9204,36 +9204,14 @@
         },
         "lineHeight": 1.3333
       },
-      "$description": "`type-heading-2`: a section title. What a level 2 `Heading` renders.",
+      "$description": "`type-title-2`: a section title. What a level 2 `Heading` renders. Pages only.",
       "$extensions": {
         "com.serupa": {
-          "class": "type-heading-2"
+          "class": "type-title-2"
         }
       }
     },
-    "type-heading-3": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.sans}",
-        "fontSize": {
-          "value": 1.25,
-          "unit": "rem"
-        },
-        "fontWeight": 600,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.4
-      },
-      "$description": "`type-heading-3`: a subsection title. What a level 3 `Heading` renders.",
-      "$extensions": {
-        "com.serupa": {
-          "class": "type-heading-3"
-        }
-      }
-    },
-    "type-heading-4": {
+    "type-title-3": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
@@ -9248,14 +9226,14 @@
         },
         "lineHeight": 1.5556
       },
-      "$description": "`type-heading-4`: a group title, and Dialog and Drawer titles. What a level 4 `Heading` renders.",
+      "$description": "`type-title-3`: Dialog, Drawer and Sheet titles. What a level 3 `Heading` renders.",
       "$extensions": {
         "com.serupa": {
-          "class": "type-heading-4"
+          "class": "type-title-3"
         }
       }
     },
-    "type-title": {
+    "type-title-4": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
@@ -9270,36 +9248,36 @@
         },
         "lineHeight": 1.5
       },
-      "$description": "`type-title`: a card or list title, and Card and EmptyState titles.",
+      "$description": "`type-title-4`: Card, Popover, Accordion and EmptyState titles, a small section heading. What a level 4 `Heading` renders. In reading text, headings above `type-body-large` use `type-title-3` or `type-title-2` instead.",
       "$extensions": {
         "com.serupa": {
-          "class": "type-title"
+          "class": "type-title-4"
         }
       }
     },
-    "type-body": {
+    "type-headline": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
         "fontSize": {
-          "value": 1,
+          "value": 0.875,
           "unit": "rem"
         },
-        "fontWeight": 400,
+        "fontWeight": 600,
         "letterSpacing": {
           "value": 0,
           "unit": "px"
         },
-        "lineHeight": 1.5
+        "lineHeight": 1.4286
       },
-      "$description": "`type-body`: running text.",
+      "$description": "`type-headline`: a row title or a label that leads, at the size of `type-body`.",
       "$extensions": {
         "com.serupa": {
-          "class": "type-body"
+          "class": "type-headline"
         }
       }
     },
-    "type-body-sm": {
+    "type-body": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
@@ -9314,10 +9292,32 @@
         },
         "lineHeight": 1.4286
       },
-      "$description": "`type-body-sm`: UI text: controls, table cells, menus, descriptions.",
+      "$description": "`type-body`: UI text: controls, table cells, menus, descriptions.",
       "$extensions": {
         "com.serupa": {
-          "class": "type-body-sm"
+          "class": "type-body"
+        }
+      }
+    },
+    "type-body-large": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.625
+      },
+      "$description": "`type-body-large`: reading text: articles, long descriptions, docs paragraphs.",
+      "$extensions": {
+        "com.serupa": {
+          "class": "type-body-large"
         }
       }
     },
@@ -9343,7 +9343,7 @@
         }
       }
     },
-    "type-caption": {
+    "type-footnote": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
@@ -9358,7 +9358,29 @@
         },
         "lineHeight": 1.3333
       },
-      "$description": "`type-caption`: hints, timestamps, footnotes. Pair with `text-muted`.",
+      "$description": "`type-footnote`: hints, timestamps, help and meta text. Pair with `text-fg-muted`.",
+      "$extensions": {
+        "com.serupa": {
+          "class": "type-footnote"
+        }
+      }
+    },
+    "type-caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "fontWeight": 500,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3333
+      },
+      "$description": "`type-caption`: Badges, tags and other small labels.",
       "$extensions": {
         "com.serupa": {
           "class": "type-caption"

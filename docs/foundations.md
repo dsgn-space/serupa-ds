@@ -89,7 +89,7 @@ Each color that changes between themes is a `light-dark()` pair, and `data-mode`
 
 **Shadows**: `data-shadow="brand"` tints the box shadows (`shadow-2xs` to `shadow-2xl`): each one's black becomes a deep shade of the brand color, at the same opacity, so raised cards, menus and dialogs sit in the brand rather than in gray. The shade is worked out where the attribute is, so a section with its own `data-brand` needs its own `data-shadow="brand"` too. `data-shadow="neutral"` puts the black back for one section.
 
-**Fluid type**: `data-type-scale="fluid"` lets the heading sizes (`text-2xl` to `text-9xl`, and the `type-*` styles that use them, such as `type-display` and `type-heading-1`) follow the width of the window: 70% of their size on a 320px phone, never under 20px, growing to their full size at 1280px and wider. Body sizes (`text-xl` and smaller) don't change. Each size is a `clamp()` with a `rem` part, so browser zoom still enlarges it. Zooming also narrows the window the sizes follow, so at 200% a heading is about 1.6 times its size and at 300% at least double, which meets WCAG 1.4.4 (body text doubles at 200% as usual). Their line heights follow at the same ratio, rounded up to the 4px grid, so a 21px heading on a phone sits on a 28px line rather than its desktop 36px. `data-type-scale="fixed"` puts the fixed sizes back for one section.
+**Fluid type**: `data-type-scale="fluid"` lets the heading sizes (`text-2xl` to `text-9xl`, and the `type-*` styles that use them, such as `type-display` and `type-title-1`) follow the width of the window: 70% of their size on a 320px phone, never under 20px, growing to their full size at 1280px and wider. Body sizes (`text-xl` and smaller) don't change. Each size is a `clamp()` with a `rem` part, so browser zoom still enlarges it. Zooming also narrows the window the sizes follow, so at 200% a heading is about 1.6 times its size and at 300% at least double, which meets WCAG 1.4.4 (body text doubles at 200% as usual). Their line heights follow at the same ratio, rounded up to the 4px grid, so a 21px heading on a phone sits on a 28px line rather than its desktop 36px. `data-type-scale="fixed"` puts the fixed sizes back for one section.
 
 **Automatic dark mode**: `theme.js` (standalone, no React, `dist/theme.js` in the package) sets `data-theme` for the page from a brand and a mode, follows the visitor's light/dark setting live when the mode is `auto`, and remembers a choice the visitor makes. Load it first in `<head>` so the page never flashes the wrong theme:
 
@@ -270,20 +270,23 @@ Fonts ship with the system in `fonts/` and are declared by `tokens.css`: Inter (
 
 | Class | Size / line height | Weight | Tracking | Use |
 | --- | --- | --- | --- | --- |
-| `type-display` | 48px / 1.1 | 600 | tight | Hero and marketing headlines. Two lines don't touch, unlike `type-5xl` (line height 1). |
-| `type-heading-1` | 30px / 36px | 600 | tight | Page title; `<Heading level={1}>` |
-| `type-heading-2` | 24px / 32px | 600 | tight | Page section title; `<Heading level={2}>` |
-| `type-heading-3` | 20px / 28px | 600 | normal | Subsection; `<Heading level={3}>` |
-| `type-heading-4` | 18px / 28px | 600 | normal | Group title; `<Heading level={4}>`, Dialog and Drawer titles; a section inside an app screen (below) |
-| `type-title` | 16px / 24px | 600 | normal | Card, list and EmptyState titles |
-| `type-body` | 16px / 24px | 400 | normal | Running text |
-| `type-body-sm` | 14px / 20px | 400 | normal | UI text: controls, cells, menus, descriptions |
+| `type-display` | 36px / 40px | 700 | tight | Hero numbers and landing headlines. Pages only |
+| `type-title-1` | 30px / 36px | 600 | tight | Page title; `<Heading level={1}>`. Pages only |
+| `type-title-2` | 24px / 32px | 600 | tight | Page section title; `<Heading level={2}>`. Pages only |
+| `type-title-3` | 18px / 28px | 600 | normal | Dialog, Drawer and Sheet titles; `<Heading level={3}>` |
+| `type-title-4` | 16px / 24px | 600 | normal | Card, Popover, Accordion and EmptyState titles; `<Heading level={4}>` |
+| `type-headline` | 14px / 20px | 600 | normal | Row titles, a label that leads |
+| `type-body` | 14px / 20px | 400 | normal | UI text: controls, cells, menus, descriptions |
+| `type-body-large` | 16px / 26px | 400 | normal | Reading text: articles, long descriptions, docs |
 | `type-label` | 14px / 20px | 500 | normal | Field labels, table headers, tabs |
-| `type-caption` | 12px / 16px | 400 | normal | Hints, timestamps, footnotes (with `fg-muted`) |
+| `type-footnote` | 12px / 16px | 400 | normal | Hints, timestamps, help and meta text (with `fg-muted`) |
+| `type-caption` | 12px / 16px | 500 | normal | Badges, tags, small labels |
 | `type-overline` | 12px / 16px, uppercase | 600 | widest | An eyebrow above a title |
 | `type-code` | 14px / 20px, `font-mono` | 400 | normal | Inline code and code blocks |
 
-**Section headings on app screens**: a page's own sections (a marketing page, a long document) take `type-heading-2`, 24px. On an app screen, where the page title is already the 30px `h1` and its sections are forms, lists and panels, a section's `h2` is 18px: `<Heading level={2} size="lg">`, or `text-lg font-semibold` on a plain `h2`. Every pattern does this. The confirmation that replaces a form after it's sent ("Message sent") keeps 24px, since it's the screen's news.
+The ladder is 12, 14, 16, 18, 24, 30 and 36px, so no step jumps. Same-size pairs differ by weight on purpose, as Apple's Headline and Body do: `type-headline` and `type-body` at 14px, `type-title-4` and `type-body-large` at 16px. In reading text, headings above `type-body-large` use `type-title-3` or `type-title-2`, never `type-title-4`.
+
+**Section headings on app screens**: a page's own sections (a marketing page, a long document) take `type-title-2`, 24px. On an app screen, where the page title is already the 30px `h1` and its sections are forms, lists and panels, a section's `h2` is 18px: `<Heading level={2} size="lg">`, or `text-lg font-semibold` on a plain `h2`. Every pattern does this. The confirmation that replaces a form after it's sent ("Message sent") keeps 24px, since it's the screen's news.
 
 Each role is also a `font` shorthand token (`var(--text-type-label)`) and a typography token in `design-tokens/`.
 

@@ -71,7 +71,7 @@ function Gallery() {
   return (
     <div className="grid gap-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(16rem, 1fr))' }}>
       <div className="flex flex-col gap-4">
-        <p className="type-heading-3">Create a project</p>
+        <p className="type-title-3">Create a project</p>
         <Field label="Project name" hint="You can change it later."><Input defaultValue="Northwind" /></Field>
         <Field label="Visibility"><SegmentedControl defaultValue="team" options={[{ value: 'me', label: 'Only me' }, { value: 'team', label: 'Team' }, { value: 'all', label: 'Everyone' }]} /></Field>
         <Checkbox defaultChecked>Send me a weekly summary</Checkbox>

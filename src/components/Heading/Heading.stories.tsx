@@ -20,10 +20,10 @@ export const Levels: Story = {
   render: () => <div className="flex flex-col gap-3">
     <Heading level={1}>Level 1, text-3xl</Heading>
     <Heading level={2}>Level 2, text-2xl</Heading>
-    <Heading level={3}>Level 3, text-xl</Heading>
-    <Heading level={4}>Level 4, text-lg</Heading>
-    <Heading level={5}>Level 5, text-base</Heading>
-    <Heading level={6}>Level 6, text-sm</Heading>
+    <Heading level={3}>Level 3, text-lg</Heading>
+    <Heading level={4}>Level 4, text-base</Heading>
+    <Heading level={5}>Level 5, text-sm</Heading>
+    <Heading level={6}>Level 6, text-xs</Heading>
   </div>,
 };
 
