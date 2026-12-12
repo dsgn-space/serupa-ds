@@ -44,21 +44,11 @@
       },
       "header-text": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "Header text (4.5:1 on header-bg).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--table-header-text"
-          }
-        }
-      },
-      "text-muted-shaded": {
-        "$type": "color",
-        "$value": "{color.fg-secondary}",
-        "$description": "Gray text in a hovered, striped or selected row, where `fg-muted` would fall under 4.5:1 on the shaded fill; it reaches muted text in your cells too.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--table-text-muted-shaded"
           }
         }
       },

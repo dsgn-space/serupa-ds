@@ -94,7 +94,7 @@ Each is an optional override: set it on the page, a container or one Tour. The l
 | --- | --- | --- |
 | `--tour-bg` | `bg-overlay` | The panel's background. |
 | `--tour-text` | `fg` | The text (4.5:1 on bg). |
-| `--tour-muted` | `fg-muted` | "Step 2 of 4" (4.5:1 on bg). |
+| `--tour-muted` | `fg-secondary` | "Step 2 of 4" (4.5:1 on bg). |
 | `--tour-border` | `separator` | The panel's edge. |
 | `--tour-ring` | `border-brand` | The ring round the element a step points at (3:1 on the page). |
 | `--tour-focus-ring` | `focus-ring` | The panel's focus ring, when the keyboard brings focus to it. |

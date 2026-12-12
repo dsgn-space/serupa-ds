@@ -123,7 +123,7 @@ Each is an optional override: set it on the page, a container or one switch. The
 | `--switch-thumb-ink-dark` | `fg-inverse` | In a dark theme, the loading ring and the check on the white thumb: the dark inverse text, 3:1 or more on white in every brand (a dark theme's brand colors are light). |
 | `--switch-icon` | `fg-accent` | The check on the thumb while on, with icon (3:1 on the thumb) |
 | `--switch-label-color` | `fg` | The label |
-| `--switch-description-color` | `fg-muted` | The description |
+| `--switch-description-color` | `fg-secondary` | The description |
 | `--switch-focus-ring` | `focus-ring` | The focus ring |
 | `--switch-invalid` | `bg-danger` | The track's edge and the focus ring, when invalid |
 | `--switch-pending` | `fg-accent` | The loading ring on the off thumb (3:1 on it) |

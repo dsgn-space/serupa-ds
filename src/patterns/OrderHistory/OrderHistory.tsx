@@ -153,7 +153,7 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                       options={[{ value: '', label: 'All orders' }, ...(Object.keys(STATES) as OrderState[]).map((k) => ({ value: k, label: STATES[k].label }))]} />
                   </Field>
                 </div>
-                <p id="order-count" role="status" className="m-0 text-sm text-fg-muted">
+                <p id="order-count" role="status" className="m-0 text-sm text-fg-secondary">
                   {found.length === orders.length ? `${n(orders.length)} orders` : `${n(found.length)} of ${n(orders.length)} orders`}
                 </p>
                 {!found.length ? (
@@ -168,7 +168,7 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                             <h2 data-order-heading tabIndex={-1} className="m-0 text-base font-semibold outline-none">Order {o.number}</h2>
                             <Badge tone={STATES[o.state].tone}>{STATES[o.state].label}</Badge>
                           </div>
-                          <p className="m-0 text-sm text-fg-muted">
+                          <p className="m-0 text-sm text-fg-secondary">
                             Placed <FormattedDate value={o.placed} /> · <FormattedNumber value={o.total} format="currency" currency={currency} />
                           </p>
                           <p className="m-0 wrap-break-word">{itemWords(o.items, (k) => `${n(k)} more`)}</p>

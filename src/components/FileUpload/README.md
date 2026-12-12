@@ -124,7 +124,7 @@ Each is an optional override: set it on the page, a container or one upload. The
 | `--file-upload-zone-bg-active` | `accent-subtle` | The drop area while files are dragged over it. |
 | `--file-upload-zone-border-active` | `border-brand` | Its outline then. |
 | `--file-upload-zone-border-invalid` | `border-danger` | The drop area's outline when invalid (dashed, as at rest; 3:1 on the surface). |
-| `--file-upload-icon-color` | `fg-muted` | The upload icon and file icons (3:1). |
+| `--file-upload-icon-color` | `fg-secondary` | The upload icon and file icons (3:1). |
 | `--file-upload-title-color` | `fg` | The drop area's title and file names. |
 | `--file-upload-hint-color` | `fg-secondary` | The hint under the drop area's title (4.5:1 on its sunken fill), and the file sizes when set. |
 | `--file-upload-error-color` | `fg-danger` | Messages about files that weren't added. |

@@ -152,13 +152,13 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
             <>
               {title('Check your email')}
               <p className="m-0">If an account uses <strong className="wrap-break-word">{email.trim()}</strong>, we sent it a link to choose a new password. It works for {linkLife}.</p>
-              <p className="m-0 text-sm text-fg-muted">Nothing there after a few minutes? Check your spam folder, or send it again.</p>
+              <p className="m-0 text-sm text-fg-secondary">Nothing there after a few minutes? Check your spam folder, or send it again.</p>
               <div className="flex flex-wrap gap-3">
                 <Button variant="outline" loading={busy} onClick={resend}>Send it again</Button>
                 <Button variant="ghost" onClick={() => go('request')}>Use a different email</Button>
               </div>
               {/* Always there, so a reader is listening before the first ask; empty, it takes no room. */}
-              <div role="status" className="text-sm text-fg-muted">
+              <div role="status" className="text-sm text-fg-secondary">
                 {resent.n ? <p key={resent.n} className={resent.ok ? 'm-0' : 'm-0 text-fg-danger'}>{resent.ok ? `We sent a new link. It works for ${linkLife}.` : 'Couldn’t send the link. Check your connection and try again.'}</p> : null}
               </div>
               {back}
@@ -175,7 +175,7 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
                   hint={
                     <ul aria-label="Your password needs" className="m-0 flex list-none flex-col gap-1 p-0">
                       {rules.map((r) => (
-                        <li key={r.text} className={`flex items-center gap-2 ${r.met ? 'text-fg' : 'text-fg-muted'}`}>
+                        <li key={r.text} className={`flex items-center gap-2 ${r.met ? 'text-fg' : 'text-fg-secondary'}`}>
                           <Icon name={r.met ? 'check_circle' : 'trip_origin'} size="sm" />
                           <span>{r.text}<span className="sr-only">{r.met ? ', done' : ', not yet'}</span></span>
                         </li>

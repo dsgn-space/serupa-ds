@@ -14,7 +14,7 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "Color with `tone=\"muted\"`",
         "$extensions": {
           "com.serupa": {

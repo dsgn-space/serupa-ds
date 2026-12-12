@@ -33,11 +33,11 @@
   box-shadow: 0 0 0 var(--border-width-1) var(--srp-pp-bd); outline: var(--focus-ring-width) solid transparent; outline-offset: var(--spacing-0);
 }
 .srp-period-picker:where([data-invalid]) { --srp-pp-bd: var(--period-picker-invalid, var(--border-danger)); --srp-pp-ring: var(--period-picker-invalid, var(--border-danger)); }
-.srp-period-picker:where([data-readonly]) .srp-period-picker__button { background: var(--period-picker-bg-disabled, var(--fill-secondary)); cursor: default; --fg-muted: var(--period-picker-placeholder-readonly, var(--fg-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
+.srp-period-picker:where([data-readonly]) .srp-period-picker__button { background: var(--period-picker-bg-disabled, var(--fill-secondary)); cursor: default; --fg-tertiary: var(--period-picker-placeholder-readonly, var(--fg-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
 .srp-period-picker:where([data-disabled]) .srp-period-picker__button { --srp-pp-bd: var(--period-picker-border-disabled, var(--separator-strong)); background: var(--period-picker-bg-disabled, var(--fill-secondary)); color: var(--period-picker-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-period-picker__value { flex: auto; min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.srp-period-picker__value:where([data-empty]) { color: var(--period-picker-placeholder, var(--fg-muted)); }
-.srp-period-picker__icon { flex: none; color: var(--period-picker-icon, var(--fg-muted)); font-size: var(--srp-pp-icon, var(--spacing-4)); }   /* 14, 16 or 20px by size, 8px inside the end edge, as Select's chevron */
+.srp-period-picker__value:where([data-empty]) { color: var(--period-picker-placeholder, var(--fg-secondary)); }
+.srp-period-picker__icon { flex: none; color: var(--period-picker-icon, var(--fg-tertiary)); font-size: var(--srp-pp-icon, var(--spacing-4)); }   /* 14, 16 or 20px by size, 8px inside the end edge, as Select's chevron */
 
 .srp-period-picker__panel {
   box-sizing: border-box; position: fixed; inset: auto; z-index: var(--period-picker-z-index, var(--z-popover));

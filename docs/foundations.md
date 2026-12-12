@@ -14,7 +14,7 @@ The source of the Foundations pages in Storybook (`docs/foundations/*.mdx` show 
 
 ## Naming
 
-A palette step is a token, not a class: `var(--blue-500)` in your own CSS. The color classes are the roles (`bg-bg-brand`, `text-fg-muted`, `border-border`), white and black, because a role follows the theme and a palette step doesn't (17.0.0 removed `bg-blue-500` and the rest).
+A palette step is a token, not a class: `var(--blue-500)` in your own CSS. The color classes are the roles (`bg-bg-brand`, `text-fg-secondary`, `border-border`), white and black, because a role follows the theme and a palette step doesn't (17.0.0 removed `bg-blue-500` and the rest).
 
 ## Using the shades
 
@@ -134,7 +134,7 @@ Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `bor
 | `bg-overlay-pressed` | `zinc-200` | `zinc-600` | The same held down. |
 | `bg-control` | `white` | white at 5% | The fill of a field or control: inputs, selects, FileUpload's drop zone, the selected segment, a secondary or outline Button. Translucent in dark, so it sits a step above whatever surface it is on, from a black recess to a `zinc-800` overlay. |
 | `bg-control-hover`, `bg-control-pressed` | black at 4%, 8% | white at 8%, 12% | A control under the pointer and held down (FileUpload, a Checkbox or Radio box, a button inside a field). Translucent, so they darken or lighten the fill under them. |
-| `bg-control-disabled` | black at 4% | white at 3% | A disabled or read-only field or control. Read-only keeps `border-control` and `fg` (gray extras in `fg-secondary`); disabled takes `fg-muted`. |
+| `bg-control-disabled` | black at 4% | white at 3% | A disabled or read-only field or control. Read-only keeps `border-control` and `fg` (gray extras in `fg-secondary`); disabled takes `fg-tertiary`. |
 | `bg-inverse` | `zinc-900` | `white` | Contrasting blocks: tooltips, inverse banners, with `fg-inverse` on them. |
 | `bg-neutral` (`-hover`, `-pressed`) | `zinc-100`, `200`, `300` | `zinc-700`, `600`, `500` | The gray fill: the gray Badge and IconTile, Avatar's fallback, the EmptyState icon, the outline and ghost buttons' hover. |
 | `bg-control-sunken` (`-hover`, `-pressed`) | black at 10%, 18%, 35% | white at 20%, 25%, 36% | The sunken control fill: a step below `bg-control`, the default control fill, as `bg-sunken` is a step below the page, and translucent, so it reads the same on any surface: the track of Switch (off), Slider, SegmentedControl, Meter and Progress. On white it reads as zinc-200, 300 and 400. The thumb, fill, selection or edge on it carries the 3:1. |
@@ -163,8 +163,9 @@ Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `bor
 | Alias | Light themes | Dark themes | Use |
 | --- | --- | --- | --- |
 | `fg` | `zinc-900` | `zinc-50` | Body text and headings. A read-only field's value. |
-| `fg-secondary` | `zinc-600` | `zinc-300` | Secondary text where `fg-muted` would fall under 4.5:1: a hovered, selected or striped row, a read-only field. |
-| `fg-muted` | `zinc-500` | `zinc-400` | Captions and other quiet text, placeholders, and the labels, marks and icons of a disabled control (`zinc-700` / `zinc-300` with more contrast). A hint, never a label. |
+| `fg-secondary` | `zinc-900` at 76% | `zinc-50` at 72% | Secondary text: descriptions, help text, captions, times and counts. See-through, so it keeps 4.5:1 or more on every surface, a hovered, selected or striped row included. |
+| `fg-tertiary` | `zinc-900` at 52% | `zinc-50` at 44% | Placeholders, icons, separators and the labels and marks of a disabled control. 3:1 or more on every surface, below 4.5:1 on purpose: never for text a person needs to read. |
+| `fg-muted` | `zinc-500` | `zinc-400` | On its way out: Serupa's components no longer use it. Use `fg-secondary` for text and `fg-tertiary` for placeholders and icons. |
 | `fg-inverse` | `white` | `zinc-900` | Text on `bg-inverse`. |
 | `fg-link-visited` | `violet-700` | `violet-300` | A visited link (fuchsia in the violet themes, so it stays a hue apart). |
 
@@ -195,7 +196,7 @@ Each status (`success`, `warning`, `danger`, `info`) has the same set. `danger` 
 
 ### Contrast, checked in every theme
 
-- `fg-on-brand` on `bg-brand`: 4.8–6.5:1, 7.6:1 in Yellow Light and 9.5:1 in Yellow Dark. `fg-muted` on `bg-raised`: 4.8:1 light, 7.9:1 dark.
+- `fg-on-brand` on `bg-brand`: 4.8–6.5:1, 7.6:1 in Yellow Light and 9.5:1 in Yellow Dark. `fg-secondary` keeps 4.5:1 on every surface, `fg-tertiary` 3:1.
 - `focus-ring` on `bg-raised`: 3.7:1 or more.
 - **A deliberate exception: the form field border.** A field's resting border (`border-control`) is translucent, black at 15% in light and white at 15% in dark, so it adapts to the surface it's on: 1.40:1 or more in light and 1.38:1 or more in dark (on the black of `bg-sunken`), under the 3:1 WCAG 1.4.11 asks of a control's edge. It's a design choice for calmer forms. What still marks a field: its fill (`bg-control`, a step above the surface in dark), its label, the stronger border on hover, the focus ring at 3:1, and the danger border when invalid at 3:1. More contrast (`data-contrast="more"`, or the system's own setting) brings back 4.5:1+ with a solid edge (zinc-700 in light, zinc-300 in dark). If your product must conform to 1.4.11 without that setting, set `--border-control` to `var(--zinc-500)` in both modes (4.83:1 on white, 3:1 or more on every dark surface). The checks hold the border to 1.3:1 on every surface so it never fades out entirely. `border-strong` is soft the same way and held to the same floor.
 - **A deliberate exception: white on success and warning.** `fg-on-status` on `bg-success` (green-600) is 3.30:1 and on `bg-warning` (amber-600) 3.19:1, held to 3:1. From the hover step on it's 4.5:1+, and with more contrast the fills are a step darker.
@@ -328,9 +329,9 @@ Every typography property has classes in `bundle.css`. The values that form a sc
 | line-height | `leading-none`, `-tight`, `-snug`, `-normal`, `-relaxed`, `-loose`, and `leading-<spacing>` |
 | list-style-image / position / type | `list-image-none`; `list-inside`, `list-outside`; `list-disc`, `list-decimal`, `list-none` |
 | text-align | `text-left`, `-center`, `-right`, `-justify`, `-start`, `-end` |
-| color | `text-<color>` for every role (`text-fg-brand`, `text-fg-muted`), `text-white`, `text-black`, `text-inherit`, `text-current`, `text-transparent` |
+| color | `text-<color>` for every role (`text-fg-brand`, `text-fg-secondary`), `text-white`, `text-black`, `text-inherit`, `text-current`, `text-transparent` |
 | text-decoration-line | `underline`, `overline`, `line-through`, `no-underline` |
-| placeholder color | `placeholder-<color>` for every role, white and black, `placeholder-inherit`, `placeholder-current`, `placeholder-transparent` (use `placeholder-fg-muted`) |
+| placeholder color | `placeholder-<color>` for every role, white and black, `placeholder-inherit`, `placeholder-current`, `placeholder-transparent` (use `placeholder-fg-tertiary`) |
 | text-decoration-color | `decoration-<color>`, `decoration-current`, `decoration-inherit`, `decoration-transparent` |
 | text-decoration-style | `decoration-solid`, `-double`, `-dotted`, `-dashed`, `-wavy` |
 | text-decoration-thickness | `decoration-0`, `1`, `2`, `4`, `8`, `decoration-auto`, `decoration-from-font` |
@@ -348,7 +349,7 @@ Every typography property has classes in `bundle.css`. The values that form a sc
 
 Text rules of thumb:
 
-- Set text color with aliases (`text-fg`, `text-fg-muted`, `text-fg-brand`), not palette colors, so it follows the theme.
+- Set text color with aliases (`text-fg`, `text-fg-secondary`, `text-fg-brand`), not palette colors, so it follows the theme.
 - Headings: `text-balance`; paragraphs: `text-pretty`. Numbers in tables: `tabular-nums`.
 - Japanese: with `base.css`, a heading inside `lang="ja"` breaks between phrases (`word-break: auto-phrase`), so a word isn't split across lines. Chrome and Edge 119 and later do this; other browsers break as before.
 - Truncate single lines with `truncate`; clamp previews with `line-clamp-2` or `-3`, and make the full text reachable.
@@ -362,7 +363,7 @@ Use the `Icon` component (`<Icon name="delete" />`) or pass a name to Button (`s
 
 - **Sizes:** the `icon-size-*` tokens, `<Icon size="xs">` to `"xl"`: 14px (`sm` buttons, `text-xs`), 16px (`md` buttons, inline with `text-sm`), 20px (`lg` buttons, list rows, `text-base`), 24px (default, toolbars and navigation), 40px (empty states).
 - **Weight:** match the text beside the icon: weight 400 as drawn for regular and medium text, `weight="semibold"` or `weight="bold"` (the `icon-weight-*` tokens) next to semibold or bold text and headings.
-- **Color:** icons follow the text color. Use `fg` or `fg-muted` for neutral icons and `fg-success`, `fg-warning`, `fg-danger` or `fg-info` for status.
+- **Color:** icons follow the text color. Use `fg`, `fg-secondary` or `fg-tertiary` for neutral icons and `fg-success`, `fg-warning`, `fg-danger` or `fg-info` for status.
 - **Meaning:** icons are decorative by default. Add an `aria-label` only when the icon carries meaning alone, and give icon-only buttons an `aria-label`.
 - **Consistency:** one icon per meaning across the product (always `delete`, never `delete` in one place and `remove` in another). The components already use these, so an app that uses them too matches:
 
@@ -541,7 +542,7 @@ Rules of thumb:
 - Elevation: inputs and buttons `shadow-xs`, cards `shadow-sm` (or `shadow-md` on hover), menus and popovers `shadow-lg`, dialogs `shadow-xl`/`shadow-2xl`. Higher elements get bigger shadows.
 - Shadows barely show in dark themes, so elevation there comes from the surface: put raised content on `bg-overlay` with a `border` edge (lines inside it use `border-raised`), and anything in the top layer on `bg-overlay` with a `border-raised` edge. Both are white in light themes, so the same classes work in every theme.
 - Focus: use the outline recipe from Borders, not a ring. A `ring-offset` paints its gap in one color, which shows as a band on any tinted background, and box-shadow rings disappear in forced-colors mode.
-- `opacity-disabled` (50%) for a disabled thing of your own whose colors you don't choose, such as a picture or a user's color swatch. Serupa's controls draw disabled in neutral colors instead (`fg-muted`, `bg-disabled`, `border-control`; see States), which stay readable where a fade may not. Don't lower the opacity of text to make it secondary: use `fg-muted`.
+- `opacity-disabled` (50%) for a disabled thing of your own whose colors you don't choose, such as a picture or a user's color swatch. Serupa's controls draw disabled in neutral colors instead (`fg-tertiary`, `bg-disabled`, `border-control`; see States), which stay readable where a fade may not. Don't lower the opacity of text to make it secondary: use `fg-secondary`.
 
 ## Elevation and layers
 
@@ -1065,7 +1066,7 @@ Every interactive component moves through the same eight states, in this order o
 | Focus | Keyboard focus (`:focus-visible`) | A 2px `focus-ring` outline, 2px out (inset where the box clips it) | `focus-ring`, `focus-ring-width`, `focus-ring-offset` |
 | Selected | It's the current choice (`aria-selected`, `aria-current`, `aria-checked`, `aria-pressed`) | `bg-brand` fill or indicator, or `bg-overlay-hover` for the current page in a list | `bg-brand`, `fg-on-brand`, `bg-overlay-hover` |
 | Dragged | It's being moved, by pointer or by keyboard (SortableList, Kanban) | Lifted: a `fg-brand` border and the `elevation-raised` shadow, a `grabbing` cursor; a `Highlight` outline in forced colors | `fg-brand`, `elevation-raised` |
-| Disabled | It can't be used (`disabled`, `aria-disabled`) | Neutral colors at full opacity: `fg-muted` for labels and marks (at least 3:1 on every surface), `bg-disabled` for a fill, `border-control` for an edge; a `not-allowed` cursor and no hover or pressed | `fg-muted`, `bg-disabled`, `border-control` |
+| Disabled | It can't be used (`disabled`, `aria-disabled`) | Neutral colors at full opacity: `fg-tertiary` for labels and marks (at least 3:1 on every surface), `bg-disabled` for a fill, `border-control` for an edge; a `not-allowed` cursor and no hover or pressed | `fg-muted`, `bg-disabled`, `border-control` |
 | Invalid | Its value is wrong (`aria-invalid`) | A `border-danger` border or edge, with a danger focus ring; the fill stays, so on and off still read correctly | `border-danger`, `fg-danger` |
 
 Focus shows on top of every other state, and disabled turns hover and pressed off. A component's README lists its own values under "States".

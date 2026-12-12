@@ -123,7 +123,7 @@ Each is an optional override: set it on the page, a container or one picker. The
 | `--color-picker-ring-hover` | `separator-strong` | The ring round a swatch the pointer is on, before it is picked: soft by design, under 3:1 (the picked one's ring is 3:1). |
 | `--color-picker-invalid` | `bg-danger` | The swatches' border while invalid (3:1), so the error shows on the swatches as well as in the Field's message. |
 | `--color-picker-focus-ring` | `focus-ring` | The keyboard focus ring. |
-| `--color-picker-contrast` | `fg-muted` | The contrast line (4.5:1). |
+| `--color-picker-contrast` | `fg-secondary` | The contrast line (4.5:1). |
 | `--color-picker-contrast-low` | `fg-warning` | The contrast line below `minContrast` (4.5:1). |
 | `--color-picker-swatch-radius` | `radius-pill` | A swatch's shape. |
 | `--color-picker-gap` | `spacing-3` | Space between the swatches, the custom row and the contrast line (12px). |

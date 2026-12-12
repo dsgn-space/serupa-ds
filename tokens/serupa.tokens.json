@@ -2222,7 +2222,7 @@
     "fg-muted": {
       "$type": "color",
       "$value": "{color.zinc-500}",
-      "$description": "Alias. The quietest text: hints, placeholders, disabled text. Below 4.5:1 on purpose as a placeholder on `bg-control` in dark (4.07:1) and on a light read-only fill (4.4:1).",
+      "$description": "Alias. On its way out: Serupa's components no longer use it. Use `fg-secondary` for text a person reads and `fg-tertiary` for placeholders, icons and disabled text.",
       "$extensions": {
         "com.serupa": {
           "dark": "{zinc-400}",

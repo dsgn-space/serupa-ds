@@ -188,7 +188,7 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
                   <div className="flex flex-col gap-8 md:col-span-2">
                     <section aria-labelledby="dates" className="flex flex-col gap-4">
                       <h2 id="dates" className={h2}>Your dates</h2>
-                      <p className="m-0 text-sm text-fg-muted">Choose the day you arrive, then the day you leave. Stays are {formatNumber(place.minNights, locale)} nights at least.</p>
+                      <p className="m-0 text-sm text-fg-secondary">Choose the day you arrive, then the day you leave. Stays are {formatNumber(place.minNights, locale)} nights at least.</p>
                       <RangeCalendar ref={calendar} aria-labelledby="dates" aria-describedby={shownProblem ? 'stay-problem' : undefined} months={2}
                         defaultMonth={day(today)} min={today} isDateDisabled={closed} value={stay}
                         onValueChange={(_, { iso }) => { setFailed(false); setStay(iso); }} />
@@ -199,7 +199,7 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
                           <ul aria-labelledby="taken" className="m-0 flex flex-col gap-1 ps-5">
                             {bookedStays(place.taken).map((b) => <li key={b.start}>{words(locale, b.start, b.end)}</li>)}
                           </ul>
-                          <p className="m-0 text-sm text-fg-muted">A stay can end on the day one of these starts, and start on the day one ends.</p>
+                          <p className="m-0 text-sm text-fg-secondary">A stay can end on the day one of these starts, and start on the day one ends.</p>
                         </div>
                       ) : null}
                     </section>
@@ -221,10 +221,10 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
                           {place.cleaning ? <DescriptionItem term="Cleaning">{money(place.cleaning)}</DescriptionItem> : null}
                           <DescriptionItem term="Total" emphasis>{money(place.price * nights + place.cleaning)}</DescriptionItem>
                         </DescriptionList>
-                      ) : <p className="m-0 text-fg-muted">Choose your dates to see the price.</p>}
+                      ) : <p className="m-0 text-fg-secondary">Choose your dates to see the price.</p>}
                       {failed ? <Alert tone="danger">Couldn’t book these dates. Try again.</Alert> : null}
                       <Button loading={busy} onClick={reserve}>Reserve</Button>
-                      <p className="m-0 text-sm text-fg-muted">You won’t pay until the host confirms.</p>
+                      <p className="m-0 text-sm text-fg-secondary">You won’t pay until the host confirms.</p>
                     </section>
                   </Card>
                 </div>

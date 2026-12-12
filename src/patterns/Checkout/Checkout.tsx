@@ -300,14 +300,14 @@ export function Checkout({
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <section aria-labelledby="checkout-step" className="flex min-w-0 flex-col gap-6 lg:col-span-2">
               <div className="flex flex-col gap-1">
-                <p className="m-0 text-sm text-fg-muted">{steps[step]}</p>
+                <p className="m-0 text-sm text-fg-secondary">{steps[step]}</p>
                 <Heading level={2} size="lg" id="checkout-step" ref={stepHeading} tabIndex={-1} className="outline-none">{titles[step]}</Heading>
               </div>
 
               {step === 'details' ? (
                 <form noValidate onSubmit={review} className="flex flex-col gap-6">
                   {errors.length ? <ErrorSummary key={tries} errors={errors} headingLevel={3} /> : null}
-                  <p className="m-0 text-fg-muted">Fields marked * are required.</p>
+                  <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
                   <Card className="flex flex-col gap-4">
                     <Heading level={3}>Delivery address</Heading>
                     {text('name', 'Full name', 'shipping name')}
@@ -365,7 +365,7 @@ export function Checkout({
                     <div className="flex min-w-0 flex-col gap-1 wrap-anywhere">
                       <Heading level={3}>Delivery address</Heading>
                       <p className="m-0 whitespace-pre-line text-sm">{[d.name, d.line1, d.line2, `${d.city} ${d.postcode}`, country].filter(Boolean).join('\n')}</p>
-                      <p className="m-0 text-sm text-fg-muted">{[d.email, d.phone].filter(Boolean).join(' · ')}</p>
+                      <p className="m-0 text-sm text-fg-secondary">{[d.email, d.phone].filter(Boolean).join(' · ')}</p>
                     </div>
                     {change('address', 'the delivery address')}
                   </Card>
@@ -486,7 +486,7 @@ function PromoCode({ applied, locked, onApply, onRemove }: {
       <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3 text-sm">
         <span>Promo code</span>
         <Badge>{applied.code}</Badge>
-        {applied.label ? <span className="text-fg-muted">{applied.label}</span> : null}
+        {applied.label ? <span className="text-fg-secondary">{applied.label}</span> : null}
         <Button variant="ghost" size="sm" className="ms-auto" disabled={locked} disabledReason={locked ? 'Your order is being placed' : undefined}
           aria-label={`Remove promo code ${applied.code}`}
           onClick={() => { onRemove(); setOpen(true); announce(`Promo code ${applied.code} removed. The total is updated.`); }}>Remove</Button>

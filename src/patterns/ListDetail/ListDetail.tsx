@@ -142,7 +142,7 @@ export function ListDetail({ messages = demo, defaultSelected, onSelect, loading
       {/* Pulled back by a ghost button's padding, so its arrow lines up with the heading under it. */}
       {wide ? null : <div className="-ms-3"><Button variant="ghost" startIcon="arrow_back" onClick={back}>Back to messages</Button></div>}
       <Heading level={2} size="lg" id="message-title" ref={heading} tabIndex={-1} className="outline-none">{subject(open.id, open.subject)}</Heading>
-      <p className="m-0 text-sm text-fg-muted">From {open.from}, <time dateTime={open.date}>{day(open.date, locale, 'long')}</time></p>
+      <p className="m-0 text-sm text-fg-secondary">From {open.from}, <time dateTime={open.date}>{day(open.date, locale, 'long')}</time></p>
       <p className="m-0 max-w-prose">{open.body}</p>
     </section>
   ) : null;

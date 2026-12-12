@@ -7,7 +7,7 @@
 @layer srp.components {
 /* Under DatePicker, DateRangePicker, TimePicker or NumberInput when typed text was put back (GR232): why, in the
    hint's color and size, until the text changes. A block of its own after the field's box. */
-.srp-input-rejected { display: block; margin-block-start: var(--spacing-1); color: var(--input-rejected-color, var(--fg-muted)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); overflow-wrap: anywhere; }
+.srp-input-rejected { display: block; margin-block-start: var(--spacing-1); color: var(--input-rejected-color, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); overflow-wrap: anywhere; }
 .srp-input {
   --srp-input-h: var(--input-height-md, var(--control-height-md));
   --srp-input-px: var(--input-padding-x-md, var(--spacing-3));
@@ -31,7 +31,7 @@
   margin: var(--spacing-0); padding: var(--spacing-0); border: 0; background: transparent; outline: none;
   color: inherit; font: inherit; letter-spacing: inherit;
 }
-.srp-input__field::placeholder { color: var(--input-placeholder, var(--fg-muted)); opacity: var(--opacity-100); }
+.srp-input__field::placeholder { color: var(--input-placeholder, var(--fg-tertiary)); opacity: var(--opacity-100); }
 /* A field the browser filled in (a saved login, an address) keeps its look. The browser's own fill, pale blue or
    yellow, covers only the native field: a rectangle inside the box, short of its padding, icons and corners. Clipped
    to the text it shows nowhere, and the text keeps the field's color, which the browser replaces too (GR411). */
@@ -43,12 +43,12 @@
    room; in a box too narrow for them and the count, they give way with an ellipsis rather than push the count out of
    the box (GR23: in a 156px grid column, or with a wider font before Inter loads). The field shrinks first: it grows
    from 0. */
-.srp-input__affix { min-width: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; color: var(--input-affix, var(--fg-muted)); white-space: nowrap; -webkit-user-select: none; user-select: none; cursor: text; }
-.srp-input__icon { display: inline-flex; flex-shrink: 0; color: var(--input-icon-color, var(--fg-muted)); pointer-events: none; }
+.srp-input__affix { min-width: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; color: var(--input-affix, var(--fg-secondary)); white-space: nowrap; -webkit-user-select: none; user-select: none; cursor: text; }
+.srp-input__icon { display: inline-flex; flex-shrink: 0; color: var(--input-icon-color, var(--fg-tertiary)); pointer-events: none; }
 .srp-input__icon .srp-icon { font-size: var(--srp-input-icon); }
 /* The count sits at the end of the field, in text-xs with tabular digits, like Textarea's; text-colored at maxLength. */
 .srp-input__count {
-  flex-shrink: 0; color: var(--input-count, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height);
+  flex-shrink: 0; color: var(--input-count, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height);
   font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; -webkit-user-select: none; user-select: none;
 }
 .srp-input__count--full { color: var(--input-count-full, var(--fg)); }
@@ -64,7 +64,7 @@
 .srp-input:has(.srp-input__field:user-invalid) { --srp-input-bd: var(--input-invalid, var(--border-danger)); --srp-input-ring: var(--input-invalid, var(--border-danger)); }
 @media (hover: hover) { .srp-input:has(.srp-input__field:user-invalid):hover:not(:focus-within) { --srp-input-bd: var(--input-invalid, var(--border-danger)); } }
 /* Read-only: zinc-500 gray text (placeholder, affix, count) is 4.4:1 on the zinc-100 fill, so it reads text-secondary. */
-.srp-input:where([data-readonly]) { background: var(--input-bg-readonly, var(--fill-secondary)); --fg-muted: var(--input-placeholder-readonly, var(--fg-secondary)); }
+.srp-input:where([data-readonly]) { background: var(--input-bg-readonly, var(--fill-secondary)); --fg-tertiary: var(--input-placeholder-readonly, var(--fg-secondary)); }
 /* Disabled by the prop, or by a <fieldset disabled> around it (the native field follows that on its own). */
 .srp-input:where([data-disabled]), .srp-input:where(:has(.srp-input__field:disabled)) { --srp-input-bd: var(--input-border-disabled, var(--separator-strong)); background: var(--input-bg-readonly, var(--fill-secondary)); color: var(--input-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-input:where([data-disabled]) .srp-input__field, .srp-input__field:where(:disabled) { cursor: var(--cursor-disabled); }
@@ -88,7 +88,7 @@
   transition: background-color var(--motion-hover) var(--ease-move), color var(--motion-hover) var(--ease-move);
 }
 .srp-input-action--text { margin-block: var(--input-actions-inset, var(--spacing-0\.5)); }
-.srp-input-action--icon { align-self: center; padding: var(--input-action-icon-padding, var(--spacing-1)); color: var(--input-action, var(--fg-muted)); }
+.srp-input-action--icon { align-self: center; padding: var(--input-action-icon-padding, var(--spacing-1)); color: var(--input-action, var(--fg-secondary)); }
 .srp-input-action__icon { display: inline-flex; }
 .srp-input-action__icon .srp-icon { font-size: var(--srp-input-icon); }
 @media (hover: hover) {

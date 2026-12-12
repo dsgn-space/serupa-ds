@@ -114,7 +114,7 @@ export function AIChat({ messages, suggestions = [], onSend, onStop, onRegenerat
                 thinking={!!m.streaming && !m.text} attachments={own ? undefined : (
                   <span className="flex flex-col gap-1">
                     {m.stopped || m.error ? (
-                      <span className="text-sm text-fg-muted">
+                      <span className="text-sm text-fg-secondary">
                         <span>{m.error || l.stopped}</span>
                         {m.error && newest && onRegenerate ? <> <Button variant="link" size="sm" onClick={again}>{l.tryAgain}</Button></> : null}
                       </span>
@@ -134,7 +134,7 @@ export function AIChat({ messages, suggestions = [], onSend, onStop, onRegenerat
         </Chat>
       ) : suggestions.length ? (
         <div className="flex flex-col gap-3">
-          <p className="text-fg-muted">{l.intro}</p>
+          <p className="text-fg-secondary">{l.intro}</p>
           <ul role="list" aria-label={l.suggestions} className="flex flex-wrap gap-2">
             {suggestions.map((s) => <li key={s} className="min-w-0 max-w-full"><Button variant="secondary" size="sm" wrap onClick={() => suggest(s)}>{s}</Button></li>)}
           </ul>

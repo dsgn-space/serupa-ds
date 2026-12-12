@@ -171,7 +171,7 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | `--checkbox-border-pressed` | `border-control-pressed` | The unchecked box's border while held down, one step past border-hover. |
 | `--checkbox-icon-color` | `fg-on-accent` | The check and the dash |
 | `--checkbox-label-color` | `fg` | The label |
-| `--checkbox-description-color` | `fg-muted` | The description |
+| `--checkbox-description-color` | `fg-secondary` | The description |
 | `--checkbox-focus-ring` | `focus-ring` | The focus ring |
 | `--checkbox-invalid` | `border-danger` | Border and focus ring when invalid |
 | `--checkbox-card-bg` | `bg-raised` | A card checkbox's background. |

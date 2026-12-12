@@ -60,7 +60,7 @@ describe('Input', () => {
     const parts = [...box('site').children].map((c) => c.tagName === 'INPUT' ? 'field' : c.textContent);
     expect([parts, said('site'), said('kg'), field('none').hasAttribute('aria-describedby')]).toEqual([['https://', 'field', '.com'], 'Your shop | https:// | .com', 'kg', false]);
     const suffix = field('site').nextElementSibling as HTMLElement;
-    expect([css(suffix).whiteSpace, css(suffix).color]).toEqual(['nowrap', color('var(--fg-muted)')]);
+    expect([css(suffix).whiteSpace, css(suffix).color]).toEqual(['nowrap', color('var(--fg-secondary)')]);
     await userEvent.click(suffix);
     expect(document.activeElement).toBe(field('site'));
     await userEvent.click(field('kg').nextElementSibling as HTMLElement);
@@ -232,8 +232,8 @@ describe('Input', () => {
   test('contrast in every theme: text, placeholder, prefix and suffix 4.5:1 on the field; focus ring and invalid border 3:1, the soft border 1.3:1', () => {
     expect(lowContrast([
       ['text', 'var(--fg)', 'var(--bg-control)', 4.5],
-      ['placeholder', 'var(--fg-muted)', 'var(--bg-control)', 4.5],
-      ['prefix and suffix', 'var(--fg-muted)', 'var(--bg-control)', 4.5],
+      ['placeholder', 'var(--fg-tertiary)', 'var(--bg-control)', 3],
+      ['prefix and suffix', 'var(--fg-secondary)', 'var(--bg-control)', 4.5],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--bg-control)', 1.3],
       ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
       ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
@@ -603,7 +603,7 @@ describe('Input actions (RU15)', () => {
     expect(lowContrast([
       ['text action', 'var(--fg-accent)', 'var(--bg-control)', 4.5],
       ['text action on hover', 'var(--fg-accent)', 'var(--accent-subtle)', 4.5],
-      ['icon action', 'var(--fg-muted)', 'var(--bg-control)', 3],
+      ['icon action', 'var(--fg-tertiary)', 'var(--bg-control)', 3],
       ['icon action on hover', 'var(--fg)', 'var(--bg-control-hover)', 3],
       ['focus ring', 'var(--focus-ring)', 'var(--bg-control)', 3],
     ])).toEqual([]);

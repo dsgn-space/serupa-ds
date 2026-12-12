@@ -21,7 +21,7 @@
   break-inside: avoid;
 }
 .srp-stat-tile__label, .srp-stat-tile__value, .srp-stat-tile__change { margin: var(--spacing-0); }
-.srp-stat-tile__label, .srp-stat-tile__change { color: var(--stat-tile-label-text, var(--fg-muted)); font-size: var(--stat-tile-label-size, var(--text-sm)); }
+.srp-stat-tile__label, .srp-stat-tile__change { color: var(--stat-tile-label-text, var(--fg-secondary)); font-size: var(--stat-tile-label-size, var(--text-sm)); }
 .srp-stat-tile__label { overflow-wrap: anywhere; }
 .srp-stat-tile__value {
   color: var(--stat-tile-value-text, var(--fg));

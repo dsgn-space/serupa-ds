@@ -118,7 +118,7 @@ Each is an optional override: set it on the page, a container or one Kanban. The
 | Token | Default | Use |
 | --- | --- | --- |
 | `--kanban-text` | `fg` | Titles and card text (4.5:1 on the column and the card). |
-| `--kanban-muted` | `fg-muted` | Counts, handles and the empty column's words (4.5:1 on the column). |
+| `--kanban-muted` | `fg-secondary` | Counts, handles and the empty column's words (4.5:1 on the column). |
 | `--kanban-column-bg` | `bg-sunken` | A column's background. |
 | `--kanban-card-bg` | `bg-raised` | A card's background. |
 | `--kanban-card-border` | `separator` | A card's outline. |

@@ -83,7 +83,7 @@ export function MotionGallery() {
           <div style={{ minBlockSize: 'var(--spacing-20)', display: 'flex', alignItems: 'center' }}>{e.demo}</div>
           <strong>{e.name}</strong>
           <span>{e.why}</span>
-          <span style={{ color: 'var(--fg-muted)' }}>{e.often}</span>
+          <span style={{ color: 'var(--fg-secondary)' }}>{e.often}</span>
           <code style={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}>{e.roles}</code>
         </li>
       ))}

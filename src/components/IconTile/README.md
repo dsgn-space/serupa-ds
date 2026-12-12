@@ -71,7 +71,7 @@ Each is an optional override: set it on the page, a container or one tile. The l
 | Token | Default | Use |
 | --- | --- | --- |
 | `--icon-tile-neutral-bg` | `bg-neutral` | A neutral tile's fill. |
-| `--icon-tile-neutral-icon` | `fg-muted` | A neutral tile's icon (3:1 on its fill). |
+| `--icon-tile-neutral-icon` | `fg-tertiary` | A neutral tile's icon (3:1 on its fill). |
 | `--icon-tile-primary-bg` | `accent-subtle` | A primary tile's fill. |
 | `--icon-tile-primary-icon` | `fg-accent` | A primary tile's icon (3:1 on its fill). |
 | `--icon-tile-success-bg` | `success-subtle` | A success tile's fill. |

@@ -94,7 +94,7 @@ Each is an optional override: set it on the page, a container or one BottomNav. 
 | --- | --- | --- |
 | `--bottom-nav-bg` | `bg-raised` | The bar's background. |
 | `--bottom-nav-border` | `separator` | The hairline along its top. |
-| `--bottom-nav-text` | `fg-muted` | A link's icon and label (4.5:1 on bg). |
+| `--bottom-nav-text` | `fg-secondary` | A link's icon and label (4.5:1 on bg). |
 | `--bottom-nav-text-hover` | `fg` | A link under the pointer (not the current one, which keeps its own color). |
 | `--bottom-nav-icon-bg-hover` | `bg-neutral` | The pill behind the icon under the pointer (not on the current item, which keeps its own fill). |
 | `--bottom-nav-icon-bg-pressed` | `fill` | The pill behind an item's icon while the item is held down, one step past hover (not on the current item, which keeps its own fill). |

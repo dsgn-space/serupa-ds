@@ -95,10 +95,10 @@
 .srp-menu__check { display: inline-flex; flex-shrink: 0; color: var(--menu-item-text, var(--fg)); }
 .srp-menu__check .srp-icon { font-size: var(--spacing-4); }
 .srp-menu__item[aria-checked="false"] .srp-menu__check { visibility: hidden; }
-.srp-menu__icon { display: inline-flex; flex-shrink: 0; color: var(--menu-muted, var(--fg-muted)); }
+.srp-menu__icon { display: inline-flex; flex-shrink: 0; color: var(--menu-muted, var(--fg-secondary)); }
 .srp-menu__icon .srp-icon { font-size: var(--spacing-4); }
 .srp-menu__label { flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }
-.srp-menu__shortcut { margin-inline-start: auto; padding-inline-start: var(--spacing-4); color: var(--menu-muted, var(--fg-muted)); font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--text-xs--line-height); letter-spacing: var(--tracking-wide); }
+.srp-menu__shortcut { margin-inline-start: auto; padding-inline-start: var(--spacing-4); color: var(--menu-muted, var(--fg-secondary)); font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--text-xs--line-height); letter-spacing: var(--tracking-wide); }
 .srp-menu__item:focus .srp-menu__shortcut { color: var(--menu-item-text, var(--fg)); }
 .srp-menu__item--destructive, .srp-menu__item--destructive .srp-menu__icon { color: var(--menu-danger, var(--fg-danger)); }
 .srp-menu__item--destructive:focus { background: var(--menu-danger-bg-active, var(--danger-subtle)); }
@@ -110,12 +110,12 @@
 /* MenuSub: a chevron at the end, pointing where the submenu opens; the submenu overlaps the menu's padding so
    its first item lines up with the item that opened it. */
 .srp-menu--sub { --srp-menu-sub-offset: var(--menu-sub-offset, var(--spacing-0)); }
-.srp-menu__chevron { display: inline-flex; flex-shrink: 0; margin-inline-start: auto; color: var(--menu-muted, var(--fg-muted)); }
+.srp-menu__chevron { display: inline-flex; flex-shrink: 0; margin-inline-start: auto; color: var(--menu-muted, var(--fg-secondary)); }
 .srp-menu__chevron .srp-icon { font-size: var(--spacing-4); }
 .srp-menu__item:focus .srp-menu__chevron, .srp-menu__item--sub[aria-expanded="true"] .srp-menu__chevron { color: var(--menu-item-text, var(--fg)); }
 .srp-menu__item--sub[aria-expanded="true"]:not(:focus) { background: var(--menu-item-bg-active, var(--fill-secondary)); }
 .srp-menu__group, .srp-menu__group-label, .srp-menu__separator { display: block; }
-.srp-menu__group-label { padding: var(--spacing-1\.5) var(--menu-item-padding-x, var(--spacing-2)) var(--spacing-1); padding-inline-start: calc(var(--menu-item-padding-x, var(--spacing-2)) + var(--srp-menu-icon-room) + var(--srp-menu-check-room)); color: var(--menu-muted, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); }
+.srp-menu__group-label { padding: var(--spacing-1\.5) var(--menu-item-padding-x, var(--spacing-2)) var(--spacing-1); padding-inline-start: calc(var(--menu-item-padding-x, var(--spacing-2)) + var(--srp-menu-icon-room) + var(--srp-menu-check-room)); color: var(--menu-muted, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); }
 /* A border, not a background: forced colors drops backgrounds, and the separator with them. */
 .srp-menu__separator { height: var(--spacing-0); margin: var(--spacing-1) var(--spacing-0); border-block-start: var(--border-width-1) solid var(--menu-separator, var(--separator)); }
 @media (forced-colors: active) { .srp-menu__item:focus { outline-color: Highlight; } }

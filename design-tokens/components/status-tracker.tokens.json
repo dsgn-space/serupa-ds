@@ -54,7 +54,7 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The summary and legend (4.5:1).",
         "$extensions": {
           "com.serupa": {

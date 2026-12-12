@@ -124,13 +124,13 @@ export function Landing({ product = 'Acme', logo = acmeLogo, headline = 'Plan th
       <main id="main" className="outline-none">
         <PageSection spacing="lg" size="md" align="center" gap={6} aria-labelledby="landing-title">
           <Heading level={1} size="4xl" id="landing-title" className="text-balance">{headline}</Heading>
-          <p className="m-0 max-w-2xl text-lg text-fg-muted">{lead}</p>
+          <p className="m-0 max-w-2xl text-lg text-fg-secondary">{lead}</p>
           <Stack gap={2} align="center">
             <Stack direction="row" wrap gap={3} justify="center">
               {start}
               <Button variant="outline" href="#features">See what it does</Button>
             </Stack>
-            <p className="m-0 text-sm text-fg-muted">{actionNote}</p>
+            <p className="m-0 text-sm text-fg-secondary">{actionNote}</p>
           </Stack>
         </PageSection>
 
@@ -143,7 +143,7 @@ export function Landing({ product = 'Acme', logo = acmeLogo, headline = 'Plan th
                   <IconTile icon={f.icon} tone="primary" />
                   <Stack gap={1}>
                     <Heading level={3} size="lg">{f.title}</Heading>
-                    <p className="m-0 text-fg-muted">{f.description}</p>
+                    <p className="m-0 text-fg-secondary">{f.description}</p>
                   </Stack>
                 </Stack>
               </li>
@@ -154,7 +154,7 @@ export function Landing({ product = 'Acme', logo = acmeLogo, headline = 'Plan th
         <PageSection id="pricing" size="lg" aria-labelledby="landing-pricing" className="scroll-mt-16">
           <Stack gap={2}>
             <Heading level={2} size="2xl" id="landing-pricing">Pricing</Heading>
-            <p className="m-0 text-fg-muted">Every plan has every feature above. Pay for the people and projects you need.</p>
+            <p className="m-0 text-fg-secondary">Every plan has every feature above. Pay for the people and projects you need.</p>
           </Stack>
           <Pricing plans={plans} currency={currency} headingLevel={3} onChoose={(id, period) => onChoose?.(id, period)} />
         </PageSection>
@@ -176,7 +176,7 @@ export function Landing({ product = 'Acme', logo = acmeLogo, headline = 'Plan th
         <PageSection tone="muted" divider size="md" align="center" gap={4} aria-labelledby="landing-last">
           <Heading level={2} size="2xl" id="landing-last">Try it with your team</Heading>
           {start}
-          <p className="m-0 text-sm text-fg-muted">{actionNote}</p>
+          <p className="m-0 text-sm text-fg-secondary">{actionNote}</p>
         </PageSection>
       </main>
       <Footer groups={footer} legal={<p className="m-0">© 2026 {product}, Inc. <Link href="#terms">Terms</Link> · <Link href="#privacy">Privacy</Link></p>} />

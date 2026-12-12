@@ -56,7 +56,7 @@
 .srp-color-picker__native[data-empty]::-moz-color-swatch { background: transparent !important; }
 .srp-color-picker__hex { inline-size: var(--color-picker-hex-width, var(--spacing-28)); font-family: var(--font-mono); text-transform: lowercase; }
 .srp-color-picker__hash { font-family: var(--font-mono); }
-.srp-color-picker__contrast { display: flex; align-items: flex-start; gap: var(--spacing-1); min-height: var(--text-sm--line-height); color: var(--color-picker-contrast, var(--fg-muted)); font-variant-numeric: tabular-nums; }
+.srp-color-picker__contrast { display: flex; align-items: flex-start; gap: var(--spacing-1); min-height: var(--text-sm--line-height); color: var(--color-picker-contrast, var(--fg-secondary)); font-variant-numeric: tabular-nums; }
 .srp-color-picker__contrast--low { color: var(--color-picker-contrast-low, var(--fg-warning)); }
 .srp-color-picker__warning { flex-shrink: 0; font-size: var(--spacing-4); height: var(--text-sm--line-height); }
 @media (forced-colors: active) { .srp-color-picker__swatch { forced-color-adjust: none; } .srp-color-picker__swatch:where([data-checked]) { outline-color: Highlight; } }

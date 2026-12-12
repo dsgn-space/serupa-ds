@@ -173,7 +173,7 @@ describe('Radio', () => {
     await render(<Grid><Letters changes={[]} /><Solo /></Grid>);
     const d = wrap('b').querySelector(':scope > span + span > span:last-child')!;
     expect(input('b').getAttribute('aria-describedby')).toBe(d.id);
-    expect(css(d).color).toBe(color('var(--fg-muted)'));
+    expect(css(d).color).toBe(color('var(--fg-secondary)'));
     await expect.element(page.getByRole('radio', { name: 'Bravo', exact: true })).toBeInTheDocument();
     await expect.element(page.getByRole('radio', { name: 'Bare', exact: true })).toBeInTheDocument();
     expect(wrap('bare').className).toMatch(/srp-radio--bare/);
@@ -264,7 +264,7 @@ describe('Radio', () => {
   test('contrast in every theme: label and description 4.5:1; checked fill, dot, focus ring and invalid border 3:1, the soft border 1.3:1', () => {
     expect(lowContrast([
       ['label', 'var(--fg)', 'var(--bg-raised)', 4.5],
-      ['description', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
+      ['description', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--bg-control)', 1.3],
       ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
       ['checked fill, or its edge where the theme has one', () => edged('var(--accent)'), 'var(--bg-raised)', 3],

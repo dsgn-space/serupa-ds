@@ -84,7 +84,7 @@ Each is an optional override: set it on the page, a container or one Quote. The 
 | Token | Default | Use |
 | --- | --- | --- |
 | `--quote-text` | `fg` | The quoted words (4.5:1 on the page's surface). |
-| `--quote-source` | `fg-muted` | Who said it and where (4.5:1 on the page's surface). |
+| `--quote-source` | `fg-secondary` | Who said it and where (4.5:1 on the page's surface). |
 | `--quote-border` | `separator-strong` | The rule along the quote's start edge. |
 | `--quote-border-width` | `border-width-4` | The rule's width (4px). |
 | `--quote-indent` | `spacing-4` | Space between the rule and the words (16px). |

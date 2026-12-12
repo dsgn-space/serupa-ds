@@ -121,7 +121,7 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
                   options={[{ value: 'all', label: 'All types' }, ...KINDS]} />
               </Field>
             </div>
-            <p role="status" className="m-0 text-sm text-fg-muted">{count}</p>
+            <p role="status" className="m-0 text-sm text-fg-secondary">{count}</p>
 
             {loading ? (
               <Table caption="Events" hideCaption loading>

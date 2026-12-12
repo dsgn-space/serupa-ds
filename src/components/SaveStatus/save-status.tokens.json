@@ -4,7 +4,7 @@
     "color": {
       "text": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The text and the ring (4.5:1 on the page).",
         "$extensions": {
           "com.serupa": {

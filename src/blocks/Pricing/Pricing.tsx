@@ -129,11 +129,11 @@ export function Pricing({ plans, currency, period, defaultPeriod = 'monthly', on
               </div>
               {/* Each card's five parts sit on the list's rows (subgrid), so the prices, the lists and the buttons line up across
                  the cards when one description runs longer; a plan without one keeps its row, empty. */}
-              {plan.description ? <p className="text-sm text-fg-muted">{plan.description}</p> : <div />}
+              {plan.description ? <p className="text-sm text-fg-secondary">{plan.description}</p> : <div />}
               <p className="flex flex-wrap items-baseline gap-x-2">
                 <span className="text-3xl font-semibold">{money(perMonth)}</span>
-                <span className="text-sm text-fg-muted">{l.perMonth}</span>
-                {shown === 'yearly' && plan.yearly > 0 && <span className="w-full text-sm text-fg-muted">{l.billedYearly(money(plan.yearly))}</span>}
+                <span className="text-sm text-fg-secondary">{l.perMonth}</span>
+                {shown === 'yearly' && plan.yearly > 0 && <span className="w-full text-sm text-fg-secondary">{l.billedYearly(money(plan.yearly))}</span>}
               </p>
               <ul role="list" aria-label={l.included(plan.name)} className="m-0 flex list-none flex-col gap-2 p-0 text-sm">
                 {plan.features.map((f) => <li key={f} className="flex items-center gap-2"><Icon name="check" size="sm" className="shrink-0 text-bg-success" />{f}</li>)}
@@ -148,7 +148,7 @@ export function Pricing({ plans, currency, period, defaultPeriod = 'monthly', on
         })}
       </ul>
       {plans.some((p) => p.monthly > 0 || p.yearly > 0) && (
-        <p className="text-center text-sm text-fg-muted">{l.renews(shown)} <Link href={cancelHref}>{l.cancel}</Link>.</p>
+        <p className="text-center text-sm text-fg-secondary">{l.renews(shown)} <Link href={cancelHref}>{l.cancel}</Link>.</p>
       )}
     </div>
   );

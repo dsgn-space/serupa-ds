@@ -5,7 +5,7 @@
    long title wraps the same as it becomes current; the others are muted, darkening under the pointer.
    --------------------------------------------------------------- */
 @layer srp.components {
-.srp-toc { font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--table-of-contents-muted, var(--fg-muted)); }
+.srp-toc { font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--table-of-contents-muted, var(--fg-secondary)); }
 .srp-toc__title { margin: var(--spacing-0) var(--spacing-0) var(--spacing-2); color: var(--table-of-contents-title, var(--fg)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-semibold); }
 .srp-toc__list { margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }
 .srp-toc__link {

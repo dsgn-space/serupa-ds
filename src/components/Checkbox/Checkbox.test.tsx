@@ -135,7 +135,7 @@ describe('Checkbox', () => {
     const d = label('d').querySelector(':scope > span + span > span:last-child') as HTMLElement;
     expect(input('d').getAttribute('aria-describedby')).toBe('outside ' + d.id);
     expect(d.textContent).toBe('Get an email when someone mentions you.');
-    expect(css(d).color).toBe(color('var(--fg-muted)'));
+    expect(css(d).color).toBe(color('var(--fg-secondary)'));
     expect(d.getBoundingClientRect().top).toBeGreaterThanOrEqual(label('d').querySelector(':scope > span + span > span:first-child')!.getBoundingClientRect().bottom - 1);
   });
 
@@ -220,7 +220,7 @@ describe('Checkbox', () => {
   test('contrast in every theme: label and description 4.5:1; checked fill, focus ring and invalid border 3:1, the soft border 1.3:1; the check 4.5:1 on its fill', () => {
     expect(lowContrast([
       ['label', 'var(--fg)', 'var(--bg-raised)', 4.5],
-      ['description', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
+      ['description', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--bg-control)', 1.3],
       ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
       ['checked fill, or its edge where the theme has one', () => edged('var(--accent)'), 'var(--bg-raised)', 3],

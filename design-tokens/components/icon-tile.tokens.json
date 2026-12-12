@@ -14,7 +14,7 @@
       },
       "neutral-icon": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "A neutral tile's icon (3:1 on its fill).",
         "$extensions": {
           "com.serupa": {

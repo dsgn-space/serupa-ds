@@ -21,6 +21,6 @@
 .srp-quote__by { display: flex; align-items: center; gap: var(--quote-gap, var(--spacing-3)); min-inline-size: 0; }
 .srp-quote__who { display: flex; flex-direction: column; min-inline-size: 0; font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .srp-quote__author { font-weight: var(--quote-author-weight, var(--font-semibold)); }
-.srp-quote__source { color: var(--quote-source, var(--fg-muted)); }
+.srp-quote__source { color: var(--quote-source, var(--fg-secondary)); }
 @media (forced-colors: active) { .srp-quote { border-inline-start-color: CanvasText; } }
 }

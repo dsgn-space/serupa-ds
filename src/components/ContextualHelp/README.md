@@ -74,7 +74,7 @@ Each is an optional override: set it on the page, a container or one ContextualH
 <!-- token-table:start (made from contextual-help.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--contextual-help-icon` | `fg-muted` | The "?" of variant help (3:1+ on surface). |
+| `--contextual-help-icon` | `fg-tertiary` | The "?" of variant help (3:1+ on surface). |
 | `--contextual-help-info-icon` | `fg-info` | The "i" of variant info (3:1+ on surface). |
 | `--contextual-help-offset` | `spacing-0.5` | The gap between the panel and the button (2px): the button is wider than its small glyph, so the panel sits about 7px from the glyph itself. |
 <!-- token-table:end -->

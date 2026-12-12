@@ -8,7 +8,7 @@
 .srp-illustration--sm { width: var(--illustration-size-sm, var(--spacing-24)); }
 .srp-illustration--lg { width: var(--illustration-size-lg, var(--spacing-56)); }
 .srp-illustration__fill { fill: var(--illustration-fill, var(--bg-neutral)); }
-.srp-illustration__line { fill: none; stroke: var(--illustration-line, var(--fg-muted)); stroke-linecap: round; stroke-linejoin: round; }
+.srp-illustration__line { fill: none; stroke: var(--illustration-line, var(--fg-tertiary)); stroke-linecap: round; stroke-linejoin: round; }
 .srp-illustration__accent { fill: none; stroke: var(--illustration-accent, var(--fg-accent)); stroke-linecap: round; stroke-linejoin: round; }
 @media (forced-colors: active) {
   .srp-illustration__fill { fill: Canvas; }

@@ -126,7 +126,7 @@ Each is an optional override: set it on the page, a container or one sidebar. Th
 | --- | --- | --- |
 | `--sidebar-bg` | `bg-raised` | The sidebar's background. |
 | `--sidebar-border` | `separator` | The line on its inner edge. |
-| `--sidebar-item-text` | `fg-muted` | An item (4.5:1 on bg). |
+| `--sidebar-item-text` | `fg-secondary` | An item (4.5:1 on bg). |
 | `--sidebar-item-text-hover` | `fg` | An item on hover. |
 | `--sidebar-item-text-active` | `fg` | The current page's item. |
 | `--sidebar-dot` | `fg-accent` | Collapsed: the dot on an item's icon when it has a badge (3:1 on bg and on the current page's highlight). |
@@ -135,7 +135,7 @@ Each is an optional override: set it on the page, a container or one sidebar. Th
 | `--sidebar-item-bg-active` | `fill-secondary` | The current page's item background. |
 | `--sidebar-item-bg-active-hover` | `fill` | The current page's item background under the pointer: one step past its rest. |
 | `--sidebar-item-indicator` | `fg` | The 2px bar at the start of the current page's item, which hover never draws. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
-| `--sidebar-section-title-color` | `fg-muted` | A section's title (4.5:1 on bg). |
+| `--sidebar-section-title-color` | `fg-secondary` | A section's title (4.5:1 on bg). |
 | `--sidebar-focus-ring` | `focus-ring` | The keyboard focus ring. |
 | `--sidebar-focus-gap-color` | `bg-raised` | The gap between the focus ring and a filled item (the current page, or a hovered or pressed one), so the ring keeps 3:1 against what it touches. |
 

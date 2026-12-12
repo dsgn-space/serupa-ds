@@ -131,7 +131,7 @@ describe('Loader', () => {
     const art = (id: string) => css(q(`#${id} > span`)).color;
     expect(art('primary')).toBe(color('var(--fg-accent)'));
     expect(css(q('#primary svg > circle:last-of-type')).stroke).toBe(color('var(--fg-accent)'));
-    expect(art('muted')).toBe(color('var(--fg-muted)'));
+    expect(art('muted')).toBe(color('var(--fg-secondary)'));
     expect(art('primary')).not.toBe(css(el('ring')).color);
     const probe = document.createElement('div');
     probe.setAttribute('data-theme', 'violet-dark');

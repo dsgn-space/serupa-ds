@@ -44,7 +44,7 @@
       },
       "link-text": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "A link (4.5:1 on bg and link-bg-hover).",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "menu-title-text": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "A group's title in a dropdown panel (4.5:1 on menu-bg).",
         "$extensions": {
           "com.serupa": {
@@ -184,7 +184,7 @@
       },
       "menu-desc-text": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "A dropdown link's description (4.5:1 on menu-bg).",
         "$extensions": {
           "com.serupa": {

@@ -110,8 +110,8 @@ Each is an optional override: set it on the page, a container or one Attachment.
 | --- | --- | --- |
 | `--attachment-bg` | `bg-raised` | The background. |
 | `--attachment-text` | `fg` | The file name (4.5:1 on bg). |
-| `--attachment-muted` | `fg-muted` | The kind and size (4.5:1 on bg). |
-| `--attachment-icon` | `fg-muted` | The kind icon (3:1 on bg). |
+| `--attachment-muted` | `fg-secondary` | The kind and size (4.5:1 on bg). |
+| `--attachment-icon` | `fg-tertiary` | The kind icon (3:1 on bg). |
 | `--attachment-link` | `fg-accent` | A linked name (4.5:1 on bg). |
 | `--attachment-link-hover` | `fg-brand-hover` | A linked name under the pointer. |
 | `--attachment-border` | `separator` | The outline. |

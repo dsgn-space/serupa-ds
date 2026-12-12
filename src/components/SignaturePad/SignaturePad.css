@@ -8,7 +8,7 @@
 .srp-signature-pad__validity { position: absolute; width: var(--spacing-px); height: var(--spacing-px); margin: var(--spacing-0); padding: var(--spacing-0); overflow: hidden; clip-path: inset(var(--sizing-1-2)); white-space: nowrap; border: var(--spacing-0); opacity: var(--opacity-0); }
 .srp-signature-pad { display: flex; flex-direction: column; align-items: stretch; gap: var(--signature-pad-gap, var(--spacing-2)); min-inline-size: var(--spacing-0); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .srp-signature-pad__method { align-self: flex-start; }
-.srp-signature-pad__how { margin: var(--spacing-0); color: var(--signature-pad-hint, var(--fg-muted)); }
+.srp-signature-pad__how { margin: var(--spacing-0); color: var(--signature-pad-hint, var(--fg-secondary)); }
 .srp-signature-pad__label { font-weight: var(--font-medium); }
 .srp-signature-pad__box {
   position: relative; block-size: var(--signature-pad-height, var(--spacing-40)); overflow: hidden;
@@ -27,7 +27,7 @@
 .srp-signature-pad__typed { fill: var(--signature-pad-ink, var(--fg)); font-family: var(--font-serif); font-style: italic; font-size: var(--text-3xl); direction: ltr; }
 .srp-signature-pad__line {
   position: absolute; inset-inline: var(--spacing-4); inset-block-end: var(--spacing-8); pointer-events: none;
-  border-block-end: var(--border-width-1) solid var(--signature-pad-line, var(--fg-muted));
+  border-block-end: var(--border-width-1) solid var(--signature-pad-line, var(--fg-tertiary));
 }
 .srp-signature-pad__actions { display: flex; flex-wrap: wrap; gap: var(--spacing-1); justify-content: flex-end; }
 .srp-signature-pad:where([data-disabled]) .srp-signature-pad__box { opacity: var(--opacity-disabled); }

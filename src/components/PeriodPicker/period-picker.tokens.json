@@ -24,7 +24,7 @@
       },
       "placeholder": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The placeholder on the button.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "icon": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "The calendar icon on the button.",
         "$extensions": {
           "com.serupa": {

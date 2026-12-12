@@ -63,7 +63,7 @@
   --srp-slider-under: calc(var(--sizing-full) + var(--srp-slider-half) - var(--srp-slider-track) / 2 + var(--spacing-1));
   position: absolute; inset-block-start: var(--srp-slider-under);
   inset-inline: var(--spacing-0); display: flex; justify-content: center; white-space: nowrap; column-gap: var(--slider-mark-label-gap, var(--spacing-2));
-  color: var(--slider-mark-label, var(--fg-muted)); font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--text-xs--line-height);
+  color: var(--slider-mark-label, var(--fg-secondary)); font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--text-xs--line-height);
 }
 /* Near an end, a label or the value chip moves inward by --srp-slider-nudge, so it stays inside the slider (GM2). */
 .srp-slider__mark-label > span, .srp-slider__value > span { flex: none; translate: var(--srp-slider-nudge, none); }

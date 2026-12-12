@@ -105,11 +105,11 @@ Each is an optional override: set it on the page, a container or one TagGroup. T
 | `--tag-group-remove-hover` | `fill-secondary` | The × button's background under the pointer. |
 | `--tag-group-remove-pressed` | `fill` | The × while it's held down, one step past remove-hover. |
 | `--tag-group-label` | `fg` | The group's label. |
-| `--tag-group-muted` | `fg-muted` | The empty text. |
+| `--tag-group-muted` | `fg-secondary` | The empty text. |
 | `--tag-group-focus-ring` | `focus-ring` | The focus ring around the focused tag. |
 | `--tag-group-more` | `fg-accent` | The Show more and Show less button's words (4.5:1 on the page). |
 | `--tag-group-more-hover` | `fg-brand-hover` | The Show more and Show less button's words on hover, as a link's (4.5:1 on the page). |
-| `--tag-group-icon` | `fg-muted` | A tag's leading icon (decorative; the words name the tag). |
+| `--tag-group-icon` | `fg-tertiary` | A tag's leading icon (decorative; the words name the tag). |
 | `--tag-group-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--tag-group-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 

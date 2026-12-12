@@ -67,7 +67,7 @@ Each is an optional override: set it on the page, a container or one Watermark. 
 <!-- token-table:start (made from watermark.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--watermark-text` | `fg-muted` | The mark's color, drawn at `opacity` (text over it keeps 4.5:1). |
+| `--watermark-text` | `fg-secondary` | The mark's color, drawn at `opacity` (text over it keeps 3:1). |
 | `--watermark-opacity` | `opacity-5` | How strongly the mark shows (5%). Text over it keeps 4.5:1 in every theme. |
 | `--watermark-font-size` | `text-2xl` | The mark's text size (24px), bold, so the faint mark still shows. The room between marks grows with it. |
 | `--watermark-z` | `z-10` | The stacking level over its own content. |

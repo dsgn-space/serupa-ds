@@ -133,9 +133,9 @@ describe('Contrast axis', () => {
   // WCAG AAA text (7:1) and stronger boundaries, for people who ask their system for more contrast.
   const pairs: Array<[string, string, string, number]> = [
     ['text', 'var(--fg)', 'var(--bg-raised)', 7],
-    ['muted text', 'var(--fg-muted)', 'var(--bg-raised)', 7],
-    ['muted text on muted surface', 'var(--fg-muted)', 'var(--bg-sunken)', 7],
-    ['placeholder', 'var(--fg-muted)', 'var(--bg-control)', 7],
+    ['muted text', 'var(--fg-secondary)', 'var(--bg-raised)', 7],
+    ['muted text on muted surface', 'var(--fg-secondary)', 'var(--bg-sunken)', 7],
+    ['placeholder', 'var(--fg-secondary)', 'var(--bg-control)', 7],
     ['border', 'var(--border)', 'var(--bg-raised)', 3],
     ['field border', 'var(--border-control)', 'var(--bg-control)', 4.5],
     // Status text and icons (V6): on the page, on a raised card and on its own subtle fill (an Alert, a Badge).
@@ -193,9 +193,9 @@ describe('Contrast axis', () => {
   test('works with the axes too, and outranks them', () => {
     for (const mode of ['light', 'dark']) {
       axes('violet', mode);
-      const before = contrast('var(--fg-muted)', 'var(--bg-raised)');
+      const before = contrast('var(--fg-secondary)', 'var(--bg-raised)');
       root.setAttribute('data-contrast', 'more');
-      expect(contrast('var(--fg-muted)', 'var(--bg-raised)'), mode).toBeGreaterThan(Math.max(before, 7));
+      expect(contrast('var(--fg-secondary)', 'var(--bg-raised)'), mode).toBeGreaterThan(Math.max(before, 7));
       root.removeAttribute('data-contrast');
     }
   });

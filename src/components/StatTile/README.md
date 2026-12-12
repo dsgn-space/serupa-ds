@@ -91,7 +91,7 @@ Each is an optional override: set it on the page, a container or one StatTile. T
 | --- | --- | --- |
 | `--stat-tile-bg` | `bg-raised` | The tile's background, as an outline Card's. |
 | `--stat-tile-border` | `separator` | The tile's edge. |
-| `--stat-tile-label-text` | `fg-muted` | The label and the period (4.5:1 on the card). |
+| `--stat-tile-label-text` | `fg-secondary` | The label and the period (4.5:1 on the card). |
 | `--stat-tile-value-text` | `fg` | The number (4.5:1 on the card). |
 | `--stat-tile-value-weight` | `font-semibold` | The number's weight (600). |
 | `--stat-tile-label-size` | `text-sm` | The label's and the period's size (text-sm). |

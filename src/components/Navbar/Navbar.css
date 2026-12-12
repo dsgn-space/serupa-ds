@@ -47,7 +47,7 @@
 .srp-navbar__links { display: flex; align-items: center; gap: var(--navbar-link-gap, var(--spacing-1)); margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }
 .srp-navbar__link {
   display: flex; align-items: center; padding: var(--navbar-link-padding-y, var(--spacing-2)) var(--navbar-link-padding-x, var(--spacing-3));
-  border-radius: var(--navbar-link-radius, var(--radius-control)); color: var(--navbar-link-text, var(--fg-muted));
+  border-radius: var(--navbar-link-radius, var(--radius-control)); color: var(--navbar-link-text, var(--fg-secondary));
   font-size: var(--navbar-link-size, var(--text-sm)); line-height: var(--text-sm--line-height); font-weight: var(--navbar-link-weight, var(--font-medium)); text-decoration: none; white-space: nowrap;
   transition: background-color var(--motion-hover) var(--ease-move), color var(--motion-hover) var(--ease-move);
 }
@@ -74,7 +74,7 @@
 @starting-style { .srp-navbar__menu-panel:not([hidden]) { opacity: var(--opacity-0); } }
 .srp-navbar__menu-panel[hidden] { display: none; }
 .srp-navbar__menu-inner { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--spacing-56), 1fr)); gap: var(--spacing-6); }
-.srp-navbar__menu-title { margin-block-end: var(--spacing-2); padding-inline: var(--spacing-3); color: var(--navbar-menu-title-text, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-semibold); }
+.srp-navbar__menu-title { margin-block-end: var(--spacing-2); padding-inline: var(--spacing-3); color: var(--navbar-menu-title-text, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-semibold); }
 .srp-navbar__menu-list { display: flex; flex-direction: column; gap: var(--spacing-1); margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }
 .srp-navbar__menu-link {
   display: flex; flex-direction: column; gap: var(--spacing-0\.5); padding: var(--spacing-2) var(--spacing-3); border-radius: var(--navbar-link-radius, var(--radius-control));
@@ -87,7 +87,7 @@
 .srp-navbar__menu-link:where([data-current]) { background: var(--navbar-link-bg-active, var(--bg-neutral)); box-shadow: inset var(--srp-bar) 0 0 var(--navbar-link-indicator, var(--fg)); }
 @media (hover: hover) { .srp-navbar__menu-link:where([data-current]):hover { background: var(--navbar-link-bg-active-hover, var(--fill-secondary)); } }
 .srp-navbar__menu-name { font-weight: var(--font-medium); }
-.srp-navbar__menu-desc { color: var(--navbar-menu-desc-text, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
+.srp-navbar__menu-desc { color: var(--navbar-menu-desc-text, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
 .srp-navbar__actions { display: flex; align-items: center; gap: var(--spacing-2); flex-shrink: 0; margin-inline-start: auto; }
 .srp-navbar__toggle { display: none; }
 /* Print: the page is narrower than the screen the links were laid out for, and nothing measures it again, so the

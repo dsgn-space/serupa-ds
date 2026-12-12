@@ -122,7 +122,7 @@ Each is an optional override: set it on the page, a container or one DataGrid. T
 | `--data-grid-border` | `separator` | The frame's border. |
 | `--data-grid-line` | `separator` | The lines between cells. |
 | `--data-grid-header-bg` | `fill-tertiary` | The header row's background, laid over the table's own so a sticky header stays opaque: zinc-50 on white, a step lighter in dark. |
-| `--data-grid-header-text` | `fg-muted` | The header row's text (4.5:1 on header-bg). |
+| `--data-grid-header-text` | `fg-secondary` | The header row's text (4.5:1 on header-bg). |
 | `--data-grid-bg-selected` | `accent-subtle` | The selected range's background. |
 | `--data-grid-focus-ring` | `focus-ring` | The ring inside the active cell (3:1 on bg and selected-bg). |
 | `--data-grid-input-bg` | `bg-control` | A cell's background while it's edited. |

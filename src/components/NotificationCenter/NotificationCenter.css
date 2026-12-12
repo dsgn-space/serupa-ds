@@ -18,7 +18,7 @@
 .srp-notification-center__content { flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }
 .srp-notification-center__title, .srp-notification-center__description, .srp-notification-center__empty { margin: var(--spacing-0); }
 .srp-notification-center__item:not([data-read]) .srp-notification-center__title { font-weight: var(--notification-center-unread-weight, var(--font-semibold)); }
-.srp-notification-center__description, .srp-notification-center__time, .srp-notification-center__empty { font-size: var(--text-sm); color: var(--notification-center-description, var(--fg-muted)); }
+.srp-notification-center__description, .srp-notification-center__time, .srp-notification-center__empty { font-size: var(--text-sm); color: var(--notification-center-description, var(--fg-secondary)); }
 .srp-notification-center__ask { inline-size: var(--sizing-full); margin: var(--spacing-0); font-size: var(--text-sm); }
 .srp-notification-center__settings { margin-inline-end: auto; }   /* the link starts the footer, the buttons stay at its end */
 .srp-notification-center__dot { flex-shrink: 0; width: var(--spacing-2); height: var(--spacing-2); margin-block: var(--spacing-2); border-radius: var(--rounded-full); background: var(--notification-center-unread, var(--accent)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--notification-center-unread-edge, var(--border-brand)); }

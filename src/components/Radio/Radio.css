@@ -59,7 +59,7 @@
 .srp-radio__input:user-invalid { --srp-radio-bd: var(--radio-invalid, var(--border-danger)); --srp-radio-ring: var(--radio-invalid, var(--border-danger)); }
 @media (hover: hover) { .srp-radio:hover .srp-radio__input:user-invalid { --srp-radio-bd: var(--radio-invalid, var(--border-danger)); --srp-radio-ring: var(--radio-invalid, var(--border-danger)); } }
 .srp-radio__text { display: flex; flex-direction: column; min-width: var(--spacing-0); overflow-wrap: anywhere; }
-.srp-radio__description { color: var(--radio-description-color, var(--fg-muted)); }
+.srp-radio__description { color: var(--radio-description-color, var(--fg-secondary)); }
 /* Read-only: a default cursor and no hover or press change, since a click does nothing. */
 .srp-radio:where([data-readonly]) { cursor: default; }
 /* Disabled, by its own prop, the group's or a disabled fieldset (Field group). */

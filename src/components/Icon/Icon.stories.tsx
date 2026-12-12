@@ -29,7 +29,7 @@ export const Color: Story = {
     <span style={{ color: 'var(--fg)' }}><Icon name="info" /></span>
     <span style={{ color: 'var(--fg-accent)' }}><Icon name="check_circle" /></span>
     <span style={{ color: 'var(--fg-danger)' }}><Icon name="error" /></span>
-    <span style={{ color: 'var(--fg-muted)' }}><Icon name="schedule" /></span>
+    <span style={{ color: 'var(--fg-tertiary)' }}><Icon name="schedule" /></span>
   </div>,
 };
 

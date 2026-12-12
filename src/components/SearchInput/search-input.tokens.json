@@ -4,7 +4,7 @@
     "color": {
       "icon": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "The search icon (3:1 on the field).",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "clear": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "The clear button's icon.",
         "$extensions": {
           "com.serupa": {

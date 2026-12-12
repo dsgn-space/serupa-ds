@@ -118,11 +118,11 @@ Each is an optional override: set it on the page, a container or one textarea. T
 | `--textarea-text` | `fg` | The typed text |
 | `--textarea-border` | `separator-strong` | Border |
 | `--textarea-border-hover` | `border-control-hover` | Border on hover |
-| `--textarea-placeholder` | `fg-muted` | Placeholder text |
+| `--textarea-placeholder` | `fg-tertiary` | Placeholder text |
 | `--textarea-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
 | `--textarea-focus-ring` | `focus-ring` | Border and ring while focused |
 | `--textarea-invalid` | `border-danger` | Border and ring when invalid |
-| `--textarea-count` | `fg-muted` | The character count under the box, as a Field hint. |
+| `--textarea-count` | `fg-secondary` | The character count under the box, as a Field hint. |
 | `--textarea-count-full` | `fg` | The character count once it reaches `maxLength` |
 | `--textarea-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--textarea-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |

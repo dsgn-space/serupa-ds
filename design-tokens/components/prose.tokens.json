@@ -34,7 +34,7 @@
       },
       "marker": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "List bullets and numbers.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "quote-text": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "A blockquote's text.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "caption": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "Figure captions, and the alt text of an image that failed to load.",
         "$extensions": {
           "com.serupa": {

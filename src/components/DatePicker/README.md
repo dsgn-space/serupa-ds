@@ -138,7 +138,7 @@ Each is an optional override: set it on the page, a container or one picker. The
 <!-- token-table:start (made from date-picker.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--date-picker-button` | `fg-muted` | The calendar button's icon (3:1 on the field). |
+| `--date-picker-button` | `fg-tertiary` | The calendar button's icon (3:1 on the field). |
 | `--date-picker-button-hover` | `fg` | The calendar button's icon on hover. |
 | `--date-picker-button-bg-hover` | `bg-control-hover` | The calendar button's background on hover, as the other buttons inside fields (PasswordInput's show and hide, NumberInput's steps). |
 | `--date-picker-button-bg-pressed` | `bg-control-pressed` | The calendar button's background while it's held down, one step past hover. |

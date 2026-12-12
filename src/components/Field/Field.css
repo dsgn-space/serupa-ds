@@ -13,13 +13,13 @@
 .srp-field--group > .srp-field__label { margin-block-end: var(--field-group-label-gap, var(--spacing-1\.5)); }
 .srp-field--group > .srp-field__label + * { clear: both; }
 .srp-field__required { margin-inline-start: var(--spacing-0\.5); color: var(--field-required-color, var(--fg-danger)); }
-.srp-field__optional { unicode-bidi: isolate; margin-inline-start: var(--spacing-1); color: var(--field-hint-color, var(--fg-muted)); font-weight: var(--font-normal); }
-.srp-field__hint { color: var(--field-hint-color, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); overflow-wrap: anywhere; }
+.srp-field__optional { unicode-bidi: isolate; margin-inline-start: var(--spacing-1); color: var(--field-hint-color, var(--fg-secondary)); font-weight: var(--font-normal); }
+.srp-field__hint { color: var(--field-hint-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); overflow-wrap: anywhere; }
 .srp-field__control { display: flex; flex-direction: column; gap: var(--spacing-2); min-width: var(--spacing-0); }
 .srp-field__error { display: flex; align-items: flex-start; gap: var(--field-error-gap, var(--spacing-1)); color: var(--field-error-color, var(--fg-danger)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); overflow-wrap: anywhere; }
 .srp-field__warning, .srp-field__checking { display: flex; align-items: flex-start; gap: var(--field-error-gap, var(--spacing-1)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); overflow-wrap: anywhere; }
 .srp-field__warning { color: var(--field-warning-color, var(--fg-warning)); }
-.srp-field__checking { color: var(--field-checking-color, var(--fg-muted)); }
+.srp-field__checking { color: var(--field-checking-color, var(--fg-secondary)); }
 :is(.srp-field__error, .srp-field__warning, .srp-field__checking) .srp-field__error-icon { font-size: var(--field-error-icon-size, var(--spacing-3\.5)); height: var(--text-xs--line-height); line-height: var(--text-xs--line-height); }   /* centered on the first line */
 /* Horizontal: the label in a column of its own on the control's first line (baselines aligned), the control, hint and
    error stacked beside it; once the field is narrower than both columns, the body wraps under the label. */

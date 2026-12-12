@@ -99,7 +99,7 @@ Each is an optional override: set it on the page, a container or one TableOfCont
 <!-- token-table:start (made from table-of-contents.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--table-of-contents-muted` | `fg-muted` | The links (4.5:1 on the page). |
+| `--table-of-contents-muted` | `fg-secondary` | The links (4.5:1 on the page). |
 | `--table-of-contents-title` | `fg` | The title, and a link under the pointer (4.5:1). |
 | `--table-of-contents-current` | `fg` | The current section's link (4.5:1). |
 | `--table-of-contents-line` | `separator` | The line along the links. |

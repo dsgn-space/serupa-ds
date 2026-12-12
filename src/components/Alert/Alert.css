@@ -26,7 +26,7 @@
 .srp-alert--success { --srp-alert-bg: var(--alert-bg-success, var(--success-subtle)); --srp-alert-icon: var(--alert-icon-success, var(--fg-success)); }
 .srp-alert--warning { --srp-alert-bg: var(--alert-bg-warning, var(--warning-subtle)); --srp-alert-icon: var(--alert-icon-warning, var(--fg-warning)); }
 .srp-alert--danger { --srp-alert-bg: var(--alert-bg-danger, var(--danger-subtle)); --srp-alert-icon: var(--alert-icon-danger, var(--fg-danger)); }
-.srp-alert--neutral { --srp-alert-bg: var(--alert-bg-neutral, var(--fill-tertiary)); --srp-alert-icon: var(--alert-icon-neutral, var(--fg-muted)); }
+.srp-alert--neutral { --srp-alert-bg: var(--alert-bg-neutral, var(--fill-tertiary)); --srp-alert-icon: var(--alert-icon-neutral, var(--fg-tertiary)); }
 /* A link in an alert is the message's color, underlined as every Link is: the brand color falls under 4.5:1 on a tint. */
 .srp-alert { --link-text: var(--alert-link, var(--fg)); --link-text-hover: var(--alert-link, var(--fg)); }
 

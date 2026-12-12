@@ -138,7 +138,7 @@ export function PriceEstimate({ currency = 'USD', plans = demoPlans, extras = de
                   <Button href={`${trialHref}?${query.toString()}`}>Start a 14-day trial</Button>
                   <Link href="#sales">Talk to sales</Link>
                 </div>
-                <p className="m-0 text-sm text-fg-muted">The trial is free and needs no card. You choose the plan when it ends.</p>
+                <p className="m-0 text-sm text-fg-secondary">The trial is free and needs no card. You choose the plan when it ends.</p>
               </Card>
             </section>
           </div>

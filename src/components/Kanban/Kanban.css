@@ -16,7 +16,7 @@
 .srp-kanban__column--target { border-color: var(--kanban-target-border, var(--separator-strong)); }
 .srp-kanban__header { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); padding: var(--kanban-padding, var(--spacing-3)); padding-block-end: var(--spacing-1); }
 .srp-kanban__title { margin: var(--spacing-0); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-semibold); overflow-wrap: anywhere; }
-.srp-kanban__count { display: inline-flex; flex: none; align-items: center; gap: var(--spacing-1); color: var(--kanban-muted, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-variant-numeric: tabular-nums; }
+.srp-kanban__count { display: inline-flex; flex: none; align-items: center; gap: var(--spacing-1); color: var(--kanban-muted, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-variant-numeric: tabular-nums; }
 .srp-kanban__count:where([data-over]) { color: var(--kanban-over, var(--fg-danger)); font-weight: var(--font-medium); }
 .srp-kanban__count .srp-icon { font-size: var(--spacing-4); }
 .srp-kanban__cards { display: flex; flex-direction: column; gap: var(--spacing-2); min-block-size: var(--spacing-12); margin: var(--spacing-0); padding: var(--kanban-padding, var(--spacing-3)); padding-block-start: var(--spacing-1); list-style: none; overflow-y: auto; overscroll-behavior-block: contain; }
@@ -40,7 +40,7 @@
 .srp-kanban__content { flex: auto; min-inline-size: var(--spacing-0); overflow-wrap: anywhere; }
 .srp-kanban__handle {
   display: inline-flex; flex: none; align-items: center; justify-content: center; inline-size: var(--spacing-6); block-size: var(--spacing-6); padding: var(--spacing-0);
-  border: var(--spacing-0); border-radius: var(--radius-inner); background: transparent; color: var(--kanban-muted, var(--fg-muted)); cursor: var(--cursor-grab); touch-action: none;
+  border: var(--spacing-0); border-radius: var(--radius-inner); background: transparent; color: var(--kanban-muted, var(--fg-secondary)); cursor: var(--cursor-grab); touch-action: none;
 }
 /* On the icon itself: an Icon sets its own 24px, so a size on the button never reached it. 20px, as SortableList's handle. */
 .srp-kanban__handle .srp-icon { font-size: var(--spacing-5); }
@@ -61,7 +61,7 @@
 .srp-kanban--moving .srp-kanban__handle { cursor: var(--cursor-grabbing); }
 .srp-kanban__menu { flex: none; }
 .srp-kanban__loading > .srp-skeleton { flex: auto; }
-.srp-kanban__empty { padding: var(--spacing-3); color: var(--kanban-muted, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); text-align: center; }
+.srp-kanban__empty { padding: var(--spacing-3); color: var(--kanban-muted, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); text-align: center; }
 /* Forced colors drop the fills and shadow: the target column, the card being moved and its picked-up handle keep a Highlight outline. */
 @media (forced-colors: active) {
   .srp-kanban__column--target { border-color: Highlight; }

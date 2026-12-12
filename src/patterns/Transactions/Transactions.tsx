@@ -143,7 +143,7 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
             </Field>
             {filtered ? <Button variant="outline" onClick={() => { setQuery(''); setCategory(''); }}>Clear filters</Button> : null}
           </div>
-          <p role="status" id="tx-shown" className="m-0 pt-4 text-sm text-fg-muted">
+          <p role="status" id="tx-shown" className="m-0 pt-4 text-sm text-fg-secondary">
             {filtered ? `Showing ${formatNumber(shown.length, locale)} of ${formatNumber(ofMonth.length, locale)} transactions` : `${formatNumber(ofMonth.length, locale)} transactions`} in {name}
           </p>
           <div className="pt-3">
@@ -167,7 +167,7 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
                           <span className="min-w-0 wrap-break-word">{t.description}</span>
                           {t.pending ? <Badge tone="warning">Pending</Badge> : null}
                         </span>
-                        <span className="block text-sm text-fg-muted sm:hidden">{day(t.date)} · {t.category}</span>
+                        <span className="block text-sm text-fg-secondary sm:hidden">{day(t.date)} · {t.category}</span>
                       </TableHeaderCell>
                       <TableCell className="hidden sm:table-cell">{t.category}</TableCell>
                       <TableCell align="end">{t.amount < 0 ? money(-t.amount) : ''}</TableCell>

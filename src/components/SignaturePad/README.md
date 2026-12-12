@@ -88,8 +88,8 @@ Each is an optional override: set it on the page, a container or one SignaturePa
 | `--signature-pad-border` | `separator-strong` | The drawing box's outline: the field's border, as a Textarea has, under 3:1 by design. The line to sign on carries the 3:1. |
 | `--signature-pad-border-invalid` | `border-danger` | The drawing box's outline while the signature is invalid (3:1). |
 | `--signature-pad-ink` | `fg` | The drawn strokes and the typed name (4.5:1 on bg). |
-| `--signature-pad-line` | `fg-muted` | The line to sign on (3:1 on bg). |
-| `--signature-pad-hint` | `fg-muted` | The how-to text under the switch (4.5:1). |
+| `--signature-pad-line` | `fg-tertiary` | The line to sign on (3:1 on bg). |
+| `--signature-pad-hint` | `fg-secondary` | The how-to text under the switch (4.5:1). |
 | `--signature-pad-radius` | `radius-control` | The drawing box's corners. |
 | `--signature-pad-gap` | `spacing-2` | The space between the switch, the how-to text, the box and the buttons. |
 | `--signature-pad-height` | `spacing-40` | The drawing box's height (160px). |

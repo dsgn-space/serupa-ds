@@ -64,7 +64,7 @@
       },
       "fallback-color": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The icon and words in the frame when the picture can't be loaded.",
         "$extensions": {
           "com.serupa": {

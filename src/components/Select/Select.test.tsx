@@ -104,7 +104,7 @@ describe('Select', () => {
     const o = field('ph').options[0]!;
     expect([o.value, o.textContent, o.disabled, field('ph').value]).toEqual(['', 'Choose one', true, '']);
     expect(box('ph').className).toMatch(/srp-select--empty/);
-    expect(css(field('ph')).color).toBe(color('var(--fg-muted)'));
+    expect(css(field('ph')).color).toBe(color('var(--fg-secondary)'));
     await userEvent.selectOptions(field('ph'), 'Two');
     await expect.poll(() => box('ph').className).not.toMatch(/srp-select--empty/);
     expect([field('ph').value, css(field('ph')).color]).toEqual(['Two', color('var(--fg)')]);
@@ -225,8 +225,8 @@ describe('Select', () => {
   test('contrast in every theme: text and placeholder 4.5:1 on the field; chevron, focus ring and invalid border 3:1, the soft border 1.3:1', () => {
     expect(lowContrast([
       ['text', 'var(--fg)', 'var(--bg-control)', 4.5],
-      ['placeholder', 'var(--fg-muted)', 'var(--bg-control)', 4.5],
-      ['chevron', 'var(--fg-muted)', 'var(--bg-control)', 3],
+      ['placeholder', 'var(--fg-secondary)', 'var(--bg-control)', 4.5],
+      ['chevron', 'var(--fg-tertiary)', 'var(--bg-control)', 3],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3],
       ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg-raised)', 1.3],
       ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
