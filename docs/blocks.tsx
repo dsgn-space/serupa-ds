@@ -362,19 +362,19 @@ export function Aliases() {
 }
 
 /** The chart colors (CH1) in the theme picked in the toolbar: the 8 series as touching bars with the gap between
- * them, and the two ramps. */
+ * them, and the two heatmap ramps, a system color at Chart's shades. */
 export function ChartColors() {
   const names = (re: RegExp) => T.color.tokens.map((t) => t.name).filter((n) => re.test(n));
-  const row = (list: string[], gap: boolean) => <div style={{ display: 'flex', gap: gap ? 2 : 0, background: 'var(--chart-gap)', padding: 2, borderRadius: 6 }}>
-    {list.map((n) => <div key={n} title={`--${n}`} style={{ flex: 1, minWidth: 0 }}>
-      <div style={{ height: 40, background: `var(--${n})` }} />
-      <code style={{ display: 'block', fontSize: 10, color: 'var(--chart-label)', overflow: 'hidden', textOverflow: 'ellipsis' }}>{n.replace('chart-', '')}</code>
-    </div>)}
+  const swatch = (key: string, label: string, fill: string) => <div key={key} title={label} style={{ flex: 1, minWidth: 0 }}>
+    <div style={{ height: 40, background: fill }} />
+    <code style={{ display: 'block', fontSize: 10, color: 'var(--fg-secondary)', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</code>
   </div>;
+  const row = (cells: React.ReactNode[], gap: boolean) => <div style={{ display: 'flex', gap: gap ? 2 : 0, background: 'var(--bg)', padding: 2, borderRadius: 6 }}>{cells}</div>;
+  const shade = (color: string, pct: number) => swatch(`${color}-${pct}`, `${color} ${pct}%`, `color-mix(in srgb, var(--${color}) ${pct}%, transparent)`);
   return <div data-token-sheet="chart-colors" style={{ display: 'grid', gap: 16 }}>
-    <div><strong>Series</strong>{row(names(/^chart-\d+$/), true)}</div>
-    <div><strong>Sequential</strong>{row(names(/^chart-seq-\d+$/), false)}</div>
-    <div><strong>Diverging</strong>{row(names(/^chart-div-\d+$/), false)}</div>
+    <div><strong>Series</strong>{row(names(/^chart-\d+$/).map((n) => swatch(n, n.replace('chart-', ''), `var(--${n})`)), true)}</div>
+    <div><strong>Sequential</strong>{row([20, 40, 60, 80, 100].map((p) => shade('blue', p)), false)}</div>
+    <div><strong>Diverging</strong>{row([...[100, 60, 40].map((p) => shade('red', p)), swatch('middle', 'fill-secondary', 'var(--fill-secondary)'), ...[40, 60, 100].map((p) => shade('blue', p))], false)}</div>
   </div>;
 }
 

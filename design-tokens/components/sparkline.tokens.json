@@ -14,11 +14,23 @@
       },
       "area": {
         "$type": "color",
-        "$value": "{color.chart-seq-1}",
-        "$description": "The fill under the line, with area.",
+        "$value": "{color.chart-1}",
+        "$description": "The fill under the line, with area: chart-1, shown at area-opacity.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--sparkline-area"
+          }
+        }
+      }
+    },
+    "opacity": {
+      "area-opacity": {
+        "$type": "number",
+        "$value": 0.2,
+        "$description": "How much of the area color the fill under the line shows (20% opacity), as Chart's areas.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--sparkline-area-opacity"
           }
         }
       }

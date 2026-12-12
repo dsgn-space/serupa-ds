@@ -346,6 +346,24 @@ export const SPLIT_21 = {
 // A name 20.0.0 gave that 21.0.0 removed, with no deprecated name left: the token that looks the same, and why.
 export const REMOVED_21 = {
   'surface-highlight-indicator': ['fill-secondary', 'removed: the bar at the start of a highlighted item matched the highlight, `--fill-secondary`, and with more contrast it is `--fg`. Check whether this one needs a bar at all'],
+  // The chart roles (Diki, 12 December 2026): a chart's lines and labels are the shared ones, and a heatmap shades a
+  // system color by opacity (Chart's --chart-sequential, --chart-diverging-low and -high, and --chart-shade-1 to -5).
+  'chart-grid': ['separator', 'removed: chart grid lines are `--separator`'],
+  'chart-axis': ['separator-strong', 'removed: a chart\'s zero line, baseline and cursor are `--separator-strong`'],
+  'chart-label': ['fg-secondary', 'removed: chart labels and the legend are `--fg-secondary`'],
+  'chart-gap': ['bg', 'removed: the gap between chart marks is the page, `--bg`'],
+  'chart-seq-1': ['blue', 'removed: a sequential heatmap step is a color at an opacity; step 1 is `--blue` at 20% (Chart\'s --chart-sequential and --chart-shade-1), so check this one'],
+  'chart-seq-2': ['blue', 'removed: a sequential heatmap step is a color at an opacity; step 2 is `--blue` at 40% (Chart\'s --chart-sequential and --chart-shade-2), so check this one'],
+  'chart-seq-3': ['blue', 'removed: a sequential heatmap step is a color at an opacity; step 3 is `--blue` at 60% (Chart\'s --chart-sequential and --chart-shade-3), so check this one'],
+  'chart-seq-4': ['blue', 'removed: a sequential heatmap step is a color at an opacity; step 4 is `--blue` at 80% (Chart\'s --chart-sequential and --chart-shade-4), so check this one'],
+  'chart-seq-5': ['blue', 'removed: a sequential heatmap step is a color at an opacity; step 5 is `--blue` at 100% (Chart\'s --chart-sequential and --chart-shade-5), so check this one'],
+  'chart-div-1': ['red', 'removed: a diverging heatmap step is a color at an opacity; step 1 is `--red` at 100% (Chart\'s --chart-diverging-low and --chart-shade-5), so check this one'],
+  'chart-div-2': ['red', 'removed: a diverging heatmap step is a color at an opacity; step 2 is `--red` at 60% (Chart\'s --chart-diverging-low and --chart-shade-3), so check this one'],
+  'chart-div-3': ['red', 'removed: a diverging heatmap step is a color at an opacity; step 3 is `--red` at 40% (Chart\'s --chart-diverging-low and --chart-shade-2), so check this one'],
+  'chart-div-5': ['blue', 'removed: a diverging heatmap step is a color at an opacity; step 5 is `--blue` at 40% (Chart\'s --chart-diverging-high and --chart-shade-2), so check this one'],
+  'chart-div-6': ['blue', 'removed: a diverging heatmap step is a color at an opacity; step 6 is `--blue` at 60% (Chart\'s --chart-diverging-high and --chart-shade-3), so check this one'],
+  'chart-div-7': ['blue', 'removed: a diverging heatmap step is a color at an opacity; step 7 is `--blue` at 100% (Chart\'s --chart-diverging-high and --chart-shade-5), so check this one'],
+  'chart-div-4': ['fill-secondary', 'removed: the middle of a diverging heatmap is `--fill-secondary` (Chart\'s --chart-diverging-middle)'],
 };
 // The utility class families made from every color token (tools/utilities/families.mjs: bg-surface-brand).
 const COLOR_CLASSES = 'text|decoration|bg|border|divide|outline|shadow|ring-offset|ring|accent|caret|scrollbar-thumb|scrollbar-track|fill|stroke';

@@ -53,7 +53,7 @@ While the pointer is over a category or a point has focus, a tooltip beside it l
 - Pass `formatValue` for money, percentages or units, so the axis, the tooltip, the table and what's read out all say "$1.2M" the same way.
 - `stacked` stands each area on the one before it, so the top line is the total. A point still says its own value.
 - A donut draws the first series only, and only its values above zero. Each slice is named with its value and its share ("Search: 4,200 (42%)").
-- A heatmap shades each value in one of five steps of the sequential ramp (chart-seq-1 to 5), equal parts of the way from its lowest value to its highest. With `scale="diverging"` it uses seven steps of the diverging ramp (chart-div-1 to 7): the middle one is neutral around `midpoint` (0 by default), red below it and blue above, as far each way as the value furthest from it. Each row is a series, so it takes up to 64, and its height is 32px a row unless you set `height`. A missing value is an empty cell with a dashed edge.
+- A heatmap shades each value in one of five steps of the sequential ramp (blue at 20%, 40%, 60%, 80% and 100%), equal parts of the way from its lowest value to its highest. With `scale="diverging"` it uses seven steps of the diverging ramp (red at 100%, 60% and 40%, then `fill-secondary`, then blue at 40%, 60% and 100%): the middle one is neutral around `midpoint` (0 by default), red below it and blue above, as far each way as the value furthest from it. Each row is a series, so it takes up to 64, and its height is 32px a row unless you set `height`. A missing value is an empty cell with a dashed edge.
 - Bars and areas always start at zero. A line starts at zero too, unless its values sit so far from it that zero would flatten them.
 - Put it in a [Card](../Card/README.md) for a dashboard tile. It takes its box's width and the `height` you give it (240px by default).
 
@@ -140,25 +140,28 @@ Each is an optional override: set it on the page, a container or one Chart. The 
 | `--chart-series-6` | `chart-6` | Series 6's line, markers and bars. Unset, the page's chart-6. |
 | `--chart-series-7` | `chart-7` | Series 7's line, markers and bars. Unset, the page's chart-7. |
 | `--chart-series-8` | `chart-8` | Series 8's line, markers and bars. Unset, the page's chart-8. |
-| `--chart-grid-line` | `chart-grid` | The grid lines. |
-| `--chart-axis-line` | `chart-axis` | The zero line, the baseline and the hover cursor (3:1 on the surface). |
-| `--chart-label-text` | `chart-label` | The axis labels and the legend (4.5:1 on the surface). |
-| `--chart-separator` | `chart-gap` | The ring around markers and bars and the marks in a bar's pattern: the color behind the chart, so each series has 3:1 against it. Unset, it takes the fill behind (--surface-behind, which the page and every surface set), else chart-gap. |
+| `--chart-grid-line` | `separator` | The grid lines: separator. |
+| `--chart-axis-line` | `separator-strong` | The zero line, the baseline and the hover cursor: separator-strong, soft as the grid is; the labels and the marks carry the values. |
+| `--chart-label-text` | `fg-secondary` | The axis labels and the legend: fg-secondary (4.5:1 on the surface). |
+| `--chart-separator` | `bg` | The ring around markers and bars and the marks in a bar's pattern: the color behind the chart, so each series has 3:1 against it. Unset, it takes the fill behind (--surface-behind, which the page and every surface set), else bg. |
 | `--chart-focus-ring` | `fg-accent` | The ring around a focused point or bar. |
 | `--chart-tip-border` | `separator` | The tooltip's border. |
 | `--chart-tip-muted` | `fg-secondary` | A series' name in the tooltip (4.5:1 on tip-bg). |
-| `--chart-cell-seq-1` | `chart-seq-1` | A heatmap cell in step 1 of 5 of the sequential scale (low to high). Unset, the page's chart-seq-1. |
-| `--chart-cell-seq-2` | `chart-seq-2` | A heatmap cell in step 2 of 5 of the sequential scale (low to high). Unset, the page's chart-seq-2. |
-| `--chart-cell-seq-3` | `chart-seq-3` | A heatmap cell in step 3 of 5 of the sequential scale (low to high). Unset, the page's chart-seq-3. |
-| `--chart-cell-seq-4` | `chart-seq-4` | A heatmap cell in step 4 of 5 of the sequential scale (low to high). Unset, the page's chart-seq-4. |
-| `--chart-cell-seq-5` | `chart-seq-5` | A heatmap cell in step 5 of 5 of the sequential scale (low to high). Unset, the page's chart-seq-5. |
-| `--chart-cell-div-1` | `chart-div-1` | A heatmap cell in step 1 of 7 of the diverging scale (below the midpoint). Unset, the page's chart-div-1. |
-| `--chart-cell-div-2` | `chart-div-2` | A heatmap cell in step 2 of 7 of the diverging scale (below the midpoint). Unset, the page's chart-div-2. |
-| `--chart-cell-div-3` | `chart-div-3` | A heatmap cell in step 3 of 7 of the diverging scale (below the midpoint). Unset, the page's chart-div-3. |
-| `--chart-cell-div-4` | `chart-div-4` | A heatmap cell in step 4 of 7 of the diverging scale (the middle, around the midpoint). Unset, the page's chart-div-4. |
-| `--chart-cell-div-5` | `chart-div-5` | A heatmap cell in step 5 of 7 of the diverging scale (above the midpoint). Unset, the page's chart-div-5. |
-| `--chart-cell-div-6` | `chart-div-6` | A heatmap cell in step 6 of 7 of the diverging scale (above the midpoint). Unset, the page's chart-div-6. |
-| `--chart-cell-div-7` | `chart-div-7` | A heatmap cell in step 7 of 7 of the diverging scale (above the midpoint). Unset, the page's chart-div-7. |
+| `--chart-sequential` | `blue` | The sequential scale's color: a heatmap cell shows it at the shade of its step (shade-1 to shade-5). |
+| `--chart-diverging-low` | `red` | The diverging scale's color below the midpoint, at shade-5, shade-3 and shade-2 for steps 1 to 3. |
+| `--chart-diverging-middle` | `fill-secondary` | The diverging scale's middle step, around the midpoint: fill-secondary. |
+| `--chart-diverging-high` | `blue` | The diverging scale's color above the midpoint, at shade-2, shade-3 and shade-5 for steps 5 to 7. |
+
+**Opacity**
+
+| Token | Default | Use |
+| --- | --- | --- |
+| `--chart-shade-1` | `0.2` | How much of a scale's color a heatmap cell in shade step 1 of 5 shows (20% opacity). |
+| `--chart-shade-2` | `0.4` | How much of a scale's color a heatmap cell in shade step 2 of 5 shows (40% opacity). |
+| `--chart-shade-3` | `0.6` | How much of a scale's color a heatmap cell in shade step 3 of 5 shows (60% opacity). |
+| `--chart-shade-4` | `0.8` | How much of a scale's color a heatmap cell in shade step 4 of 5 shows (80% opacity). |
+| `--chart-shade-5` | `1` | How much of a scale's color a heatmap cell in shade step 5 of 5 shows (100% opacity). |
+| `--chart-area-opacity` | `0.2` | How much of its series' color an area under a line shows (20% opacity). |
 
 **Radius**
 

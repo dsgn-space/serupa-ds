@@ -3,7 +3,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { render as draw } from 'vitest-browser-react';
 import { SerupaProvider } from '../../internal/provider';
 import { commands, page, userEvent } from 'vitest/browser';
-import { THEMES, contrast, css, withMotion } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, withMotion } from '../../../tools/test/vitest/helpers';
 import { Chart, markerPath, niceTicks } from './Chart';
 import { Card } from '../Card/Card';
 
@@ -434,6 +434,16 @@ describe('Chart', () => {
   test('heatmap, diverging: the midpoint is the neutral middle step, red below and blue above, as far as the furthest value', async () => {
     await render(<Chart type="heatmap" scale="diverging" midpoint={100} title="Index" categories={['A', 'B', 'C']} series={[{ name: 'Sales', values: [60, 100, 140] }]} />);
     expect(['Sales, A: 60', 'Sales, B: 100', 'Sales, C: 140'].map(step)).toEqual(['d1', 'd4', 'd7']);
+  });
+
+  test('heatmap shading is a system color at an opacity: blue at 20% to 100% low to high; red, fill-secondary and blue either side of a midpoint', async () => {
+    const fill = (name: string) => css(page.getByRole('img', { name }).element()).fill;
+    const at = (c: string, pct: number) => color(`color-mix(in srgb, var(--${c}) ${pct}%, transparent)`);
+    const s = await render(<Chart type="heatmap" title="Visits" categories={DAYS} series={HOURS} />);
+    expect(['Morning, Mon: 0', 'Morning, Tue: 10', 'Evening, Mon: 30', 'Evening, Wed: 50'].map(fill)).toEqual([at('blue', 20), at('blue', 40), at('blue', 80), at('blue', 100)]);
+    await s.rerender(<Chart type="heatmap" scale="diverging" midpoint={100} title="Index" categories={['A', 'B', 'C', 'D', 'E']} series={[{ name: 'Sales', values: [60, 86, 100, 114, 140] }]} />);
+    expect(['Sales, A: 60', 'Sales, B: 86', 'Sales, C: 100', 'Sales, D: 114', 'Sales, E: 140'].map(fill))
+      .toEqual([at('red', 100), at('red', 40), color('var(--fill-secondary)'), at('blue', 40), at('blue', 100)]);
   });
 
   test('heatmap: one tab stop; arrows move along a row and between rows, skipping a missing cell', async () => {
