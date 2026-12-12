@@ -2,7 +2,7 @@
   "code-block": {
     "$description": "CodeBlock's component tokens. Each one is an optional override: set the CSS variable (--code-block-<name>) on the page, a container or one CodeBlock, and every CodeBlock inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults.",
     "color": {
-      "bg": { "$type": "color", "$value": "{color.bg-sunken}", "$description": "The background.", "$extensions": { "com.serupa": { "cssVar": "--code-block-bg" } } },
+      "bg": { "$type": "color", "$value": "{color.fill-tertiary}", "$description": "The background.", "$extensions": { "com.serupa": { "cssVar": "--code-block-bg" } } },
       "text": { "$type": "color", "$value": "{color.fg}", "$description": "The code and title (4.5:1 on bg).", "$extensions": { "com.serupa": { "cssVar": "--code-block-text" } } },
       "muted": { "$type": "color", "$value": "{color.fg-muted}", "$description": "The language and the line numbers (4.5:1 on bg). A marked line's number takes the text color.", "$extensions": { "com.serupa": { "cssVar": "--code-block-muted" } } },
       "border": { "$type": "color", "$value": "{color.separator}", "$description": "The frame and the line under the header.", "$extensions": { "com.serupa": { "cssVar": "--code-block-border" } } },

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { color, contrast, css, forcedColors, press, settle, settled, THEMES, withMotion, withMoreContrast, flexAlign } from '../../../tools/test/vitest/helpers';
+import { color, contrast, css, forcedColors, press, settle, settled, THEMES, withMotion, withMoreContrast, flexAlign, fillOf, layered } from '../../../tools/test/vitest/helpers';
 import { idLabels } from '../../internal/labels';
 import { Text } from '../Text/Text';
 import { Button } from '../Button/Button';
@@ -15,6 +15,7 @@ import { Table, TableActionBar, TableBody, TableCell, TableColumnsMenu, TableDet
 const ROWS: Array<[string, string, number]> = [['Ada', 'Admin', 1200], ['Grace', 'Editor', 30], ['Linus', 'Viewer', 450]];
 const el = (id: string) => document.getElementById(id) as HTMLElement;
 const q = (sel: string) => document.querySelector(sel) as HTMLElement;
+const header = () => layered(color('var(--fill-tertiary)'), color('var(--bg-raised)'));
 const bg = (v: string) => { const d = document.createElement('div'); d.style.background = v; document.body.appendChild(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c; };
 const away = () => userEvent.hover(document.body, { position: { x: 880, y: 5 } });
 const NONE = 'rgba(0, 0, 0, 0)';
@@ -60,7 +61,7 @@ describe('Table', () => {
     const [apples, pears] = screen.getByRole('rowheader').elements();
     const cell = screen.getByRole('cell').elements()[0]!;
     expect([css(apples!).color, css(apples!).backgroundColor]).toEqual([css(cell).color, 'rgba(0, 0, 0, 0)']);
-    expect(css(screen.getByRole('columnheader').elements()[0]!).backgroundColor).toBe(color('var(--bg-sunken)'));
+    expect(fillOf(screen.getByRole('columnheader').elements()[0]!)).toBe(header());
     expect(css(pears!.closest('tr')).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
     expect(css(pears!).backgroundColor).toBe('rgba(0, 0, 0, 0)');
   });
@@ -125,10 +126,10 @@ describe('Table', () => {
     expect(css(q('#tdef tbody tr:last-child td')).borderBottomWidth).toBe('0px');
   });
 
-  test('header: surface-muted, muted text, font-medium; align="end": right-aligned, tabular digits', async () => {
+  test('header: fill-tertiary over the table, muted text, font-medium; align="end": right-aligned, tabular digits', async () => {
     await setup();
     const h = css(q('#tdef th')), e = css(q('#tdef td.srp-table__cell--end'));
-    expect([h.backgroundColor, h.color, h.fontWeight]).toEqual([bg('var(--bg-sunken)'), color('var(--fg-muted)'), '500']);
+    expect([fillOf(q('#tdef th')), h.color, h.fontWeight]).toEqual([header(), color('var(--fg-muted)'), '500']);
     expect([e.textAlign, e.fontVariantNumeric]).toEqual(['end', 'tabular-nums']);
   });
 
@@ -371,7 +372,7 @@ describe('Table', () => {
   test('Table tokens (--table-header-bg, --table-padding-x) override one table', async () => {
     await setup();
     const c = css(q('#ttok th'));
-    expect([c.backgroundColor, c.paddingLeft]).toEqual(['rgb(1, 2, 3)', '20px']);
+    expect([fillOf(q('#ttok th')), c.paddingLeft]).toEqual([layered('rgb(1, 2, 3)', c.backgroundColor), '20px']);
   });
 
   test('contrast: text and muted text on plain, hovered, striped and selected rows, and the header, keep 4.5:1; the select checkbox outline holds; every theme', async () => {

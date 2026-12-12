@@ -63,7 +63,7 @@ Each is an optional override: set it on the page, a container or one Prose. The 
 | `--prose-marker` | `fg-muted` | List bullets and numbers. |
 | `--prose-quote-text` | `fg-muted` | A blockquote's text. |
 | `--prose-quote-border` | `separator-strong` | The bar at a blockquote's start. |
-| `--prose-code-bg` | `bg-sunken` | Behind inline code and code blocks. |
+| `--prose-code-bg` | `fill-tertiary` | Behind inline code and code blocks. |
 | `--prose-table-border` | `separator` | The line under each table row. |
 | `--prose-caption` | `fg-muted` | Figure captions, and the alt text of an image that failed to load. |
 | `--prose-quote-border-width` | `border-width-4` | The width of a blockquote's bar (4px). |

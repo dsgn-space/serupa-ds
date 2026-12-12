@@ -22,7 +22,8 @@
   --bg-control-sunken-pressed: #00000059;
   --fill: #71717a33;
   --fill-secondary: #71717a14;
-  --fill-tertiary: var(--white);
+  --fill-tertiary: #71717a0a;
+  --fill-quaternary: var(--white);
   --bg-inverse: var(--zinc-900);
   --bg-neutral: var(--zinc-100);
   --bg-neutral-hover: var(--zinc-200);
@@ -409,7 +410,8 @@
   --bg-control-sunken-pressed: #00000059;
   --fill: #71717a33;
   --fill-secondary: #71717a14;
-  --fill-tertiary: var(--white);
+  --fill-tertiary: #71717a0a;
+  --fill-quaternary: var(--white);
   --bg-inverse: var(--zinc-900);
   --bg-neutral: var(--zinc-100);
   --bg-neutral-hover: var(--zinc-200);
@@ -532,6 +534,7 @@
   --fill: #71717a85;
   --fill-secondary: #71717a47;
   --fill-tertiary: #71717a29;
+  --fill-quaternary: #71717a29;
   --bg-inverse: var(--white);
   --bg-neutral: var(--zinc-700);
   --bg-neutral-hover: var(--zinc-600);
@@ -689,7 +692,8 @@
   --bg-control-sunken-pressed: light-dark(#00000059, #ffffff5c);
   --fill: light-dark(#71717a33, #71717a85);
   --fill-secondary: light-dark(#71717a14, #71717a47);
-  --fill-tertiary: light-dark(var(--white), #71717a29);
+  --fill-tertiary: light-dark(#71717a0a, #71717a29);
+  --fill-quaternary: light-dark(var(--white), #71717a29);
   --bg-inverse: light-dark(var(--zinc-900), var(--white));
   --bg-neutral: light-dark(var(--zinc-100), var(--zinc-700));
   --bg-neutral-hover: light-dark(var(--zinc-200), var(--zinc-600));
@@ -1425,7 +1429,8 @@
   --bg-control-sunken-pressed: light-dark(var(--zinc-400), var(--zinc-500));
   --fill: light-dark(#71717a52, #71717aad);
   --fill-secondary: light-dark(#71717a33, #71717a85);
-  --fill-tertiary: light-dark(var(--white), #71717a47);
+  --fill-tertiary: light-dark(#71717a14, #71717a47);
+  --fill-quaternary: light-dark(var(--white), #71717a47);
   --bg-success: light-dark(var(--green-700), #16a34a);
   --bg-warning: light-dark(var(--amber-700), #d97706);
   --bg-info: light-dark(var(--sky-800), #1e77b0);
@@ -1494,7 +1499,8 @@
   --bg-control-sunken-pressed: light-dark(var(--zinc-400), var(--zinc-500));
   --fill: light-dark(#71717a52, #71717aad);
   --fill-secondary: light-dark(#71717a33, #71717a85);
-  --fill-tertiary: light-dark(var(--white), #71717a47);
+  --fill-tertiary: light-dark(#71717a14, #71717a47);
+  --fill-quaternary: light-dark(var(--white), #71717a47);
   --bg-success: light-dark(var(--green-700), #16a34a);
   --bg-warning: light-dark(var(--amber-700), #d97706);
   --bg-info: light-dark(var(--sky-800), #1e77b0);
