@@ -1428,7 +1428,7 @@
   --fg: light-dark(var(--zinc-950), var(--white));
   --fg-secondary: light-dark(#18181be0, #fafafacc);
   --fg-muted: light-dark(var(--zinc-700), var(--zinc-300));
-  --fg-tertiary: light-dark(#18181bc2, #fafafaa3);
+  --fg-tertiary: light-dark(#18181bc2, #fafafab8);
   --fg-success: light-dark(var(--green-900), var(--green-200));
   --fg-warning: light-dark(var(--amber-900), var(--amber-200));
   --fg-danger: light-dark(var(--red-900), var(--red-200));
@@ -1447,7 +1447,7 @@
   --border-control-hover: light-dark(var(--zinc-900), var(--zinc-100));
   --border-control-pressed: light-dark(var(--zinc-950), var(--zinc-50));
   --separator: light-dark(#71717a52, #71717a85);
-  --separator-strong: light-dark(#71717ac2, #71717ae0);
+  --separator-strong: light-dark(#71717ac2, #a1a1aab8);
   --red: light-dark(var(--red-800), #d13832);
   --orange: light-dark(var(--orange-800), #c94817);
   --amber: light-dark(var(--amber-800), #bb5915);
@@ -1501,7 +1501,7 @@
   --fg: light-dark(var(--zinc-950), var(--white));
   --fg-secondary: light-dark(#18181be0, #fafafacc);
   --fg-muted: light-dark(var(--zinc-700), var(--zinc-300));
-  --fg-tertiary: light-dark(#18181bc2, #fafafaa3);
+  --fg-tertiary: light-dark(#18181bc2, #fafafab8);
   --fg-success: light-dark(var(--green-900), var(--green-200));
   --fg-warning: light-dark(var(--amber-900), var(--amber-200));
   --fg-danger: light-dark(var(--red-900), var(--red-200));
@@ -1520,7 +1520,7 @@
   --border-control-hover: light-dark(var(--zinc-900), var(--zinc-100));
   --border-control-pressed: light-dark(var(--zinc-950), var(--zinc-50));
   --separator: light-dark(#71717a52, #71717a85);
-  --separator-strong: light-dark(#71717ac2, #71717ae0);
+  --separator-strong: light-dark(#71717ac2, #a1a1aab8);
   --red: light-dark(var(--red-800), #d13832);
   --orange: light-dark(var(--orange-800), #c94817);
   --amber: light-dark(var(--amber-800), #bb5915);

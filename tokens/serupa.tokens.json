@@ -2233,7 +2233,7 @@
           "dark": "#fafafa70",
           "contrastMore": {
             "light": "#18181bc2",
-            "dark": "#fafafaa3"
+            "dark": "#fafafab8"
           }
         }
       }
@@ -3553,7 +3553,7 @@
           "dark": "#71717a85",
           "contrastMore": {
             "light": "#71717ac2",
-            "dark": "#71717ae0"
+            "dark": "#a1a1aab8"
           }
         }
       }
