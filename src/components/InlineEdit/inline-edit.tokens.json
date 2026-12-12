@@ -24,8 +24,8 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
-        "$description": "The text of a disabled InlineEdit.",
+        "$value": "{color.fg-secondary}",
+        "$description": "The text of a disabled InlineEdit (4.5:1: it shows as static text, not a disabled control, so no exemption applies).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--inline-edit-text-disabled"

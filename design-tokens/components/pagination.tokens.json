@@ -84,7 +84,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "Previous or next when there's no page that way (3:1 or more on the page).",
         "$extensions": {
           "com.serupa": {

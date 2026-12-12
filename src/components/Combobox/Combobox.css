@@ -71,7 +71,7 @@
 .srp-combobox__option:where([data-active]) { background: var(--combobox-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--combobox-option-indicator, var(--fg)); }
 /* Held down: one step past the highlight, as a Menu item and a CascadeSelect option are, so a press shows before the list closes. */
 .srp-combobox__option:active:not([aria-disabled="true"]) { background: var(--combobox-option-bg-pressed, var(--fill)); }
-.srp-combobox__option[aria-disabled="true"], .srp-combobox__option[aria-disabled="true"] * { color: var(--combobox-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-combobox__option[aria-disabled="true"], .srp-combobox__option[aria-disabled="true"] * { color: var(--combobox-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-combobox__option[aria-disabled="true"], .srp-combobox__option[aria-disabled="true"] * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 .srp-combobox__group-label { padding: var(--spacing-1\.5) var(--combobox-option-padding-x, var(--spacing-2)) var(--spacing-1); color: var(--combobox-description-color, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); -webkit-user-select: none; user-select: none; }
 .srp-combobox__text { display: flex; flex-direction: column; flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }

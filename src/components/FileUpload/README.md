@@ -132,7 +132,7 @@ Each is an optional override: set it on the page, a container or one upload. The
 | `--file-upload-item-bg` | `bg-raised` | A file row's background. |
 | `--file-upload-item-border` | `separator` | A file row's outline. |
 | `--file-upload-border-disabled` | `separator-strong` | Disabled: the edge. |
-| `--file-upload-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--file-upload-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--file-upload-focus-ring` | `focus-ring` | The ring around a file name that takes keyboard focus because it is cut. |
 
 **Radius**

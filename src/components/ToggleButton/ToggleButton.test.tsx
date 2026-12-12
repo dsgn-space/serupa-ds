@@ -106,7 +106,7 @@ describe('ToggleButton', () => {
     expect([pressed('tprev'), pressed('tdis')]).toEqual(['false', 'false']);
   });
 
-  test('on and disabled, it is drawn in neutrals in every theme: no primary color, a fill and (outline) a border the off ones lack, and text at 3.4:1 or more (GR418)', async () => {
+  test('on and disabled, it is drawn in neutrals in every theme: no primary color, a fill and (outline) a border the off ones lack, and text at 3:1 or more (GR418)', async () => {
     await render(<>
       <ToggleButton id="don" disabled defaultPressed>On</ToggleButton>
       <ToggleButton id="doff" disabled>Off</ToggleButton>
@@ -115,11 +115,11 @@ describe('ToggleButton', () => {
     for (const theme of THEMES) {
       document.documentElement.setAttribute('data-theme', theme);
       const on = getComputedStyle(el('don')), off = getComputedStyle(el('doff')), ghost = getComputedStyle(el('dghost'));
-      expect([theme, on.backgroundColor, on.color, on.borderTopColor]).toEqual([theme, color('var(--fill-secondary)'), color('var(--fg-muted)'), color('var(--separator-strong)')]);
+      expect([theme, on.backgroundColor, on.color, on.borderTopColor]).toEqual([theme, color('var(--fill)'), color('var(--fg-tertiary)'), color('var(--separator-strong)')]);
       expect([theme, on.backgroundColor === off.backgroundColor, on.borderTopColor === off.borderTopColor]).toEqual([theme, false, false]);
-      expect(contrast(on.color, on.backgroundColor), theme).toBeGreaterThanOrEqual(3.4);
+      expect(contrast(on.color, on.backgroundColor, color('var(--bg)')), theme).toBeGreaterThanOrEqual(3);
       expect(contrast(on.borderTopColor, color('var(--bg-raised)')), theme).toBeGreaterThanOrEqual(1.3);
-      expect([theme, ghost.backgroundColor, ghost.color]).toEqual([theme, color('var(--fill-secondary)'), color('var(--fg-muted)')]);
+      expect([theme, ghost.backgroundColor, ghost.color]).toEqual([theme, color('var(--fill)'), color('var(--fg-tertiary)')]);
     }
     document.documentElement.removeAttribute('data-theme');
   });

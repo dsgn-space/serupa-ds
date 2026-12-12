@@ -130,7 +130,7 @@ Each is an optional override: set it on the page, a container or one CascadeSele
 | `--cascade-select-border` | `separator-strong` | The button's outline: a soft line by design, under 3:1 as a field's border is. |
 | `--cascade-select-border-hover` | `border-control-hover` | Its outline under the pointer. |
 | `--cascade-select-invalid` | `border-danger` | The outline when invalid. |
-| `--cascade-select-bg-disabled` | `bg-control-disabled` | The button's background when read-only or disabled. |
+| `--cascade-select-bg-disabled` | `fill-secondary` | The button's background when read-only or disabled. |
 | `--cascade-select-icon` | `fg-muted` | The chevron (3:1). |
 | `--cascade-select-muted` | `fg-muted` | Level names, notes and the children chevrons (4.5:1 on the panel). |
 | `--cascade-select-check` | `fg-accent` | The chosen last step's check (3:1). |
@@ -143,7 +143,7 @@ Each is an optional override: set it on the page, a container or one CascadeSele
 | `--cascade-select-option-on` | `accent-subtle` | The highlighted option in each column. |
 | `--cascade-select-option-indicator` | `border-brand` | The bar at the start of each option on the chosen path, shown only with more contrast, as in menus (3:1 on option-on). |
 | `--cascade-select-border-disabled` | `separator-strong` | Disabled: the edge. |
-| `--cascade-select-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--cascade-select-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--cascade-select-panel-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 
 **Radius**

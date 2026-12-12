@@ -778,7 +778,7 @@ describe('Button disabled', () => {
       for (const th of THEMES) {
         box.setAttribute('data-theme', th);
         for (const b of buttons) {
-          const need = more ? 4.5 : 3, r = contrast(getComputedStyle(b).color, back(b));
+          const need = more ? 4.5 : 3, r = contrast(getComputedStyle(b).color, back(b), getComputedStyle(box).backgroundColor);
           if (r < need || getComputedStyle(b).opacity !== '1') low.push(`${th}${more ? ' more' : ''} ${b.dataset.variant}${b.hasAttribute('data-destructive') ? ' destructive' : ''} ${r.toFixed(2)} opacity ${getComputedStyle(b).opacity}`);
         }
       }

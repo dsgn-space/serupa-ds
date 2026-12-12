@@ -122,7 +122,7 @@ Each is an optional override: set it on the page, a container or one field. The 
 | `--number-input-stepper-hover` | `fg` | The icons on hover. |
 | `--number-input-stepper-bg-hover` | `bg-control-hover` | The buttons' background on hover. |
 | `--number-input-stepper-bg-pressed` | `bg-control-pressed` | A step button's background while it's held down, one step past hover. |
-| `--number-input-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--number-input-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--number-input-stepper-radius` | `radius-inner` | The buttons' corners (4px). |
 | `--number-input-stepper-padding` | `spacing-1` | Space around each button's icon (4px). |
 | `--number-input-stepper-gap` | `spacing-0.5` | Space between the − and + buttons (2px). |

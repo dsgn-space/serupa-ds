@@ -188,12 +188,12 @@ describe('Radio', () => {
     await expect.poll(() => css(input('x1')).borderTopColor).toBe(color('var(--border-danger)'));
   });
 
-  test('disabled group: every radio disabled, disabled-text, not-allowed; the unchecked one on bg-control-disabled (a faint white lift in dark, not a dark hole); clicks do nothing', async () => {
+  test('disabled group: every radio disabled, disabled-text, not-allowed; the unchecked one on fill-secondary (a faint lift in dark, not a dark hole); clicks do nothing', async () => {
     await render(<Grid><RadioGroup id="dis" aria-label="Disabled" disabled defaultValue="p"><Radio id="p" value="p">P</Radio><Radio id="q" value="q">Q</Radio></RadioGroup></Grid>);
     expect([input('p').matches(':disabled'), input('q').matches(':disabled'), disabledLook(wrap('q')), css(wrap('q')).cursor]).toEqual([true, true, 'neutral', 'not-allowed']);
-    await expect.poll(() => css(input('q')).backgroundColor).toBe(color('var(--bg-control-disabled)'));
+    await expect.poll(() => css(input('q')).backgroundColor).toBe(color('var(--fill-secondary)'));
     document.documentElement.setAttribute('data-theme', 'blue-dark');
-    expect(css(input('q')).backgroundColor).toBe('rgba(255, 255, 255, 0.03)');
+    expect(css(input('q')).backgroundColor).toBe(color('var(--fill-secondary)'));
     document.documentElement.setAttribute('data-theme', 'blue-light');
     await userEvent.click(input('q'), { force: true });
     expect([input('p').checked, input('q').checked, document.getElementById('dis')!.getAttribute('aria-disabled')]).toEqual([true, false, 'true']);

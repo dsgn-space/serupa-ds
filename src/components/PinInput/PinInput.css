@@ -53,8 +53,8 @@
 @keyframes srp-pin-caret { to { opacity: var(--opacity-0); } }
 @media (prefers-reduced-motion: reduce) { .srp-pin-input__box--caret::after { animation: none; } }
 .srp-pin-input:where([data-invalid]) { --srp-pin-bd: var(--pin-input-invalid, var(--border-danger)); --srp-pin-ring: var(--pin-input-invalid, var(--border-danger)); }
-.srp-pin-input:where([data-readonly]) .srp-pin-input__box { background: var(--pin-input-bg-readonly, var(--bg-control-disabled)); }
-.srp-pin-input:where([data-disabled]) { --pin-input-text: var(--pin-input-text-disabled, var(--fg-muted)); --pin-input-border: var(--pin-input-border-disabled, var(--separator-strong)); }
-.srp-pin-input:where([data-disabled]) .srp-pin-input__box { background: var(--pin-input-bg-readonly, var(--bg-control-disabled)); }
+.srp-pin-input:where([data-readonly]) .srp-pin-input__box { background: var(--pin-input-bg-readonly, var(--fill-secondary)); }
+.srp-pin-input:where([data-disabled]) { --pin-input-text: var(--pin-input-text-disabled, var(--fg-tertiary)); --pin-input-border: var(--pin-input-border-disabled, var(--separator-strong)); }
+.srp-pin-input:where([data-disabled]) .srp-pin-input__box { background: var(--pin-input-bg-readonly, var(--fill-secondary)); }
 .srp-pin-input:where([data-disabled]) .srp-pin-input__field { cursor: var(--cursor-disabled); }
 }

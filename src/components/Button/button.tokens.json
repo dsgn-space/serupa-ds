@@ -423,7 +423,7 @@
       },
       "bg-disabled": {
         "$type": "color",
-        "$value": "{color.bg-sunken}",
+        "$value": "{color.fill-secondary}",
         "$description": "A disabled filled, outline or secondary button's background, in place of fading its own colors: muted, so it reads as off, with its label still at least 3:1.",
         "$extensions": {
           "com.serupa": {
@@ -433,7 +433,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "A disabled button's label and icon, in every variant (at least 3:1 on bg-disabled, more with more contrast).",
         "$extensions": {
           "com.serupa": {

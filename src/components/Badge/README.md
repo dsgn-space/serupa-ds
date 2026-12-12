@@ -208,8 +208,8 @@ Each is an optional override: set it on the page, a container or one badge. Unse
 | `--badge-info-solid-hover` | `bg-info-hover` | Info solid: the color a clickable badge moves toward on hover and press |
 | `--badge-indicator-ring-color` | `bg` | The indicator's ring color. Unset, it takes the fill behind the dot (--surface-behind, which the page and every surface set), else surface. |
 | `--badge-border-disabled` | `separator-strong` | Disabled: the edge. |
-| `--badge-fill-disabled` | `bg-disabled` | Disabled: the fill, whatever its color when enabled. |
-| `--badge-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--badge-fill-disabled` | `fill-secondary` | Disabled: the fill, whatever its color when enabled. |
+| `--badge-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 
 **Sizing**
 

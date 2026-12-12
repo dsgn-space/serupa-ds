@@ -171,11 +171,11 @@ describe('Checkbox', () => {
     await render(<Checkbox id="x" disabled onChange={onChange}>Disabled</Checkbox>);
     const s = css(label('x'));
     expect([disabledLook(label('x')), s.cursor]).toEqual(['neutral', 'not-allowed']);
-    expect(css(input('x')).backgroundColor).toBe(color('var(--bg-control-disabled)'));
+    expect(css(input('x')).backgroundColor).toBe(color('var(--fill-secondary)'));
     // In dark the unticked box is a faint white lift over whatever it sits on, never a dark hole.
     for (const th of ['blue-dark', 'violet-dark']) {
       document.documentElement.setAttribute('data-theme', th);
-      expect([th, css(input('x')).backgroundColor]).toEqual([th, 'rgba(255, 255, 255, 0.03)']);
+      expect([th, css(input('x')).backgroundColor]).toEqual([th, color('var(--fill-secondary)')]);
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
     expect(label('x').className).toMatch(/srp-checkbox--disabled/);

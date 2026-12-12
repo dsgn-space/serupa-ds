@@ -108,9 +108,9 @@ Each is an optional override: set it on the page, a container or one PinInput. T
 | `--pin-input-border-hover` | `border-control-hover` | The boxes' border on hover. |
 | `--pin-input-focus-ring` | `focus-ring` | The border and ring of the box the caret is in. |
 | `--pin-input-invalid` | `border-danger` | Every box's border when invalid (3:1 on the surface). |
-| `--pin-input-bg-readonly` | `bg-control-disabled` | The boxes' background when read-only or disabled. |
+| `--pin-input-bg-readonly` | `fill-secondary` | The boxes' background when read-only or disabled. |
 | `--pin-input-border-disabled` | `separator-strong` | Disabled: the edge. |
-| `--pin-input-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--pin-input-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--pin-input-radius` | `radius-control` | A box's corners (6px). |
 | `--pin-input-box-sm` | `control-height-sm` | A box's width and height, size="sm" (24px). |
 | `--pin-input-box-md` | `control-height-md` | A box's width and height, size="md", the default (32px). |

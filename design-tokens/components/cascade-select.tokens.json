@@ -74,7 +74,7 @@
       },
       "bg-disabled": {
         "$type": "color",
-        "$value": "{color.bg-control-disabled}",
+        "$value": "{color.fill-secondary}",
         "$description": "The button's background when read-only or disabled.",
         "$extensions": {
           "com.serupa": {
@@ -204,7 +204,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast).",
         "$extensions": {
           "com.serupa": {
