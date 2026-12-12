@@ -75,7 +75,7 @@
       "border-pressed-disabled": {
         "$type": "color",
         "$value": "{color.separator-strong}",
-        "$description": "The outline variant's border while on and disabled (3:1 on surface).",
+        "$description": "The outline variant's border while on and disabled (a disabled control needn't be 3:1).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--toggle-button-border-pressed-disabled"

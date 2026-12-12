@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------
    ColorPicker: a wrapping row of round swatches, then the browser's color picker and a hex field, then the
    contrast line. The picked swatch has a ring (primary, 3:1 on the page) and a check in white or black, whichever
-   stands out on it. Every swatch has a thin inset border in border-control (3:1 on the page), so a white one shows on a white page and a black one on a dark page.
+   stands out on it. Every swatch has a thin inset border in separator-strong (a soft line by design, 1.5:1 or more on the page), so a white one shows on a white page and a black one on a dark page.
    Structure: .srp-color-picker > __swatches (radiogroup) > __swatch; __custom > __native, .srp-input; __contrast.
    --------------------------------------------------------------- */
 @layer srp.components {

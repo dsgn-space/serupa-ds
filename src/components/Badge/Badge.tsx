@@ -23,7 +23,7 @@ export type BadgeTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger'
 export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onClick'> {
   /** 'subtle' (default): a tint with colored text. 'solid': a full fill, for strong emphasis. 'outline': a colored border and text. */
   variant?: BadgeVariant | undefined;
-  /** 'neutral' (default) and 'primary' use the alias colors; 'success' (green), 'warning' (amber), 'danger' (red) and 'info' (sky) are statuses; the palette families are for categories and tags. Every tone and variant keeps 4.5:1 text in light and dark. */
+  /** 'neutral' (default) and 'primary' use the alias colors; 'success' (green), 'warning' (amber), 'danger' (red) and 'info' (sky) are statuses; the palette families are for categories and tags. Every tone and variant keeps 4.5:1 text in light and dark, but white on solid success and warning, held to 3:1 like every status fill. */
   tone?: BadgeTone | undefined;
   /** A small status dot before the label, in the badge's text color. Ignored with startIcon or count. With no label, icon or count, renders a lone indicator dot ("something new"): decorative unless given aria-label. */
   dot?: boolean | undefined;

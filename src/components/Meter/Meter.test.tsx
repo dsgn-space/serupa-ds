@@ -123,7 +123,32 @@ describe('Meter', () => {
     }
   });
 
-  test('contrast: every zone\'s fill keeps 3:1 on the page (WCAG 1.4.11; on the light Apple-level track a colored fill may be lighter than that, by design choice) and the label and value 4.5:1, in every theme', async () => {
+  // The README gave the track a border-strong edge with the page's surface inside, and every zone's fill 3:1 against it.
+  // The track is the shared gray, edged in its own color, and a fill can be under 3:1 on it.
+  const README = import.meta.glob<string>('./README.md', { query: '?raw', import: 'default', eager: true })['./README.md'];
+  test('the track is the shared track gray with no edge showing, and the README claims 3:1 on it only where every theme gives it', async () => {
+    await render(<Wrap>
+      <Meter id="tp" value={60} aria-label="p" />
+      <Meter id="to" value={10} low={30} high={70} optimum={0} aria-label="o" />
+      <Meter id="ts" value={50} low={30} high={70} optimum={0} aria-label="s" />
+      <Meter id="tx" value={90} low={30} high={70} optimum={0} aria-label="x" />
+    </Wrap>);
+    let lowest = Infinity;
+    for (const th of THEMES) {
+      document.documentElement.setAttribute('data-theme', th);
+      for (const id of ['tp', 'to', 'ts', 'tx']) {
+        const track = mt(id), s = css(track);
+        expect(s.backgroundColor, th).toBe(color('var(--bg-control-sunken)'));
+        expect(/^rgba?\([^)]*\)/.exec(s.boxShadow)?.[0], th).toBe(s.backgroundColor);
+        lowest = Math.min(lowest, contrast(seen(track.querySelector('div')!), s.backgroundColor, 'var(--bg-raised)'));   // the fill, or the edge a theme gives it
+      }
+    }
+    document.documentElement.setAttribute('data-theme', 'blue-light');
+    expect(README).not.toMatch(/border-strong` edge/);
+    if (lowest < 3) expect(README).not.toMatch(/fill keeps 3:1 against it|3:1 on the track/);
+  });
+
+  test('contrast: every zone\'s fill keeps 3:1 on the page (WCAG 1.4.11) and the label and value 4.5:1, in every theme', async () => {
     await render(<Wrap>
       <Meter id="p" value={60} label="Storage" showValue />
       <Meter id="o" value={10} low={30} high={70} optimum={0} aria-label="o" />
