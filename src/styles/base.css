@@ -102,15 +102,12 @@
    element (a panel that is a flex column) overrides, so every kept panel showed at once. */
 :where([hidden="until-found"]) { content-visibility: hidden; }
 
-/* Chart colors in forced colors: the user's own colors, five of them told apart (the series past the fifth, and the
-   ramps, rely on the chart's markers, patterns and text, which a chart draws anyway). The gap is the page. */
+/* Chart series in forced colors: the user's own colors, five of them told apart (the series past the fifth rely on the
+   chart's markers, patterns and text, which a chart draws anyway). */
 @media (forced-colors: active) {
   :where(:root, [data-theme], [data-brand], [data-mode]) {
     --chart-1: CanvasText; --chart-2: LinkText; --chart-3: Highlight; --chart-4: VisitedText; --chart-5: ActiveText;
     --chart-6: CanvasText; --chart-7: LinkText; --chart-8: Highlight;
-    --chart-seq-1: CanvasText; --chart-seq-2: CanvasText; --chart-seq-3: CanvasText; --chart-seq-4: CanvasText; --chart-seq-5: CanvasText;
-    --chart-div-1: CanvasText; --chart-div-2: CanvasText; --chart-div-3: CanvasText; --chart-div-4: CanvasText; --chart-div-5: CanvasText; --chart-div-6: CanvasText; --chart-div-7: CanvasText;
-    --chart-grid: GrayText; --chart-axis: CanvasText; --chart-label: CanvasText; --chart-gap: Canvas;
   }
 }
 

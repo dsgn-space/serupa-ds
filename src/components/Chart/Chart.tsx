@@ -137,7 +137,7 @@ const topOfSeries = (series: ReadonlyArray<ChartSeries>, s: number, i: number) =
 
 /** Where things go in the plot: a category's x from the start edge (mirrored right to left, so the first is on the
     right), a value's y, a point's height (its value, or stacked, its series' line there) and a bar's box (a category's
-    group takes most of its band, a bar per series, the chart-gap color between them). */
+    group takes most of its band, a bar per series, the color behind the chart between them). */
 function layout(series: ReadonlyArray<ChartSeries>, n: number, type: string, stacked: boolean, start: number, pw: number, ph: number, t0: number, tN: number, width: number, rtl: boolean) {
   const band = pw / Math.max(1, n);
   const flip = (x: number) => (rtl ? width - x : x);
