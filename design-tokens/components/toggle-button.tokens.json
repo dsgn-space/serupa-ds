@@ -54,7 +54,7 @@
       },
       "bg-pressed-disabled": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
+        "$value": "{color.fill}",
         "$description": "The background while on and disabled.",
         "$extensions": {
           "com.serupa": {
@@ -64,8 +64,8 @@
       },
       "text-pressed-disabled": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
-        "$description": "Text and icon while on and disabled (3.4:1 and up on bg-pressed-disabled, as on a disabled Button).",
+        "$value": "{color.fg-tertiary}",
+        "$description": "Text and icon while on and disabled (3:1 and up on bg-pressed-disabled, as on a disabled Button).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--toggle-button-text-pressed-disabled"

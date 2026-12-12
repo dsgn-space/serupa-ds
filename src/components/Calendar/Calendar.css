@@ -73,7 +73,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 @media (hover: hover) { .srp-calendar__period:where([data-today]):hover:not([aria-disabled="true"]) { color: var(--calendar-today-color-hover, var(--fg)); } }
 .srp-calendar__period:where([data-selected]) { background: var(--calendar-bg-selected, var(--accent)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--calendar-edge-selected, var(--border-brand)); color: var(--calendar-color-selected, var(--fg-on-accent)); }
 @media (hover: hover) { .srp-calendar__period:where([data-selected]):hover:not([aria-disabled="true"]) { background: var(--calendar-bg-selected, var(--accent)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--calendar-edge-selected, var(--border-brand)); color: var(--calendar-color-selected, var(--fg-on-accent)); } }
-.srp-calendar__period:where([data-disabled]) { color: var(--calendar-text-disabled, var(--fg-muted)); text-decoration: line-through; cursor: var(--cursor-disabled); }
+.srp-calendar__period:where([data-disabled]) { color: var(--calendar-text-disabled, var(--fg-tertiary)); text-decoration: line-through; cursor: var(--cursor-disabled); }
 /* weekNumbers: a narrow column of week numbers before the days, which take its width off their share of a narrow screen. */
 .srp-calendar--weeks { --srp-cal-weeks: var(--calendar-week-width, var(--spacing-7)); }
 .srp-calendar__grid .srp-calendar__week { width: var(--srp-cal-weeks); color: var(--calendar-week-color, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-normal); font-variant-numeric: tabular-nums; text-align: center; }
@@ -95,7 +95,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 @media (hover: hover) { .srp-calendar__day:where([data-today]):hover:not([aria-disabled="true"]) { color: var(--calendar-today-color-hover, var(--fg)); } }   /* primary is under 4.5:1 on the hover fill in two dark brands; today keeps its aria-current */
 .srp-calendar__day:where([data-selected]) { background: var(--calendar-bg-selected, var(--accent)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--calendar-edge-selected, var(--border-brand)); color: var(--calendar-color-selected, var(--fg-on-accent)); }
 @media (hover: hover) { .srp-calendar__day:where([data-selected]):hover:not([aria-disabled="true"]) { background: var(--calendar-bg-selected, var(--accent)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--calendar-edge-selected, var(--border-brand)); color: var(--calendar-color-selected, var(--fg-on-accent)); } }
-.srp-calendar__day:where([data-disabled]) { color: var(--calendar-text-disabled, var(--fg-muted)); text-decoration: line-through; cursor: var(--cursor-disabled); }
+.srp-calendar__day:where([data-disabled]) { color: var(--calendar-text-disabled, var(--fg-tertiary)); text-decoration: line-through; cursor: var(--cursor-disabled); }
 /* Two months side by side (RangeCalendar): the first hides its Next button and the second its Previous, so one pair
    turns both; stacked on a narrow screen, each keeps both. */
 @media (min-width: 640px) { .srp-calendar--paired-next .srp-calendar__nav--next, .srp-calendar--paired-previous .srp-calendar__nav--prev { visibility: hidden; } }
@@ -130,7 +130,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 .srp-calendar__preset:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--focus-ring)); outline-offset: var(--spacing-0); }
 .srp-calendar__preset[aria-pressed="true"] { background: var(--calendar-range-bg, var(--accent-subtle)); color: var(--calendar-range-color, var(--fg)); font-weight: var(--font-medium); }
 @media (hover: hover) { .srp-calendar__preset[aria-pressed="true"]:hover { background: var(--calendar-range-bg, var(--accent-subtle)); } }
-.srp-calendar__preset[aria-disabled="true"] { color: var(--calendar-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-calendar__preset[aria-disabled="true"] { color: var(--calendar-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-calendar__preset[aria-disabled="true"] { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 @media (max-width: 639.98px) {
   .srp-calendar--presets { display: inline-flex; }

@@ -125,7 +125,7 @@ Each is an optional override: set it on the page, a container or one set of tabs
 | `--tabs-pill-text-selected` | `fg-on-accent` | The selected pill tab's label. |
 | `--tabs-focus-ring` | `focus-ring` | The keyboard focus ring, on a tab and on the panel. |
 | `--tabs-focus-gap-color` | `bg-raised` | The gap between the focus ring and the selected pill's fill. |
-| `--tabs-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--tabs-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--tabs-close-bg-hover` | `bg-neutral` | A closable tab's × under the pointer. |
 | `--tabs-close-bg-pressed` | `fill` | A closable tab's × while it's pressed, one step past hover. |
 | `--tabs-pill-edge-selected` | `border-brand` | The selected pill's 1px edge inside its fill (Yellow Light; transparent where the fill is 3:1 on the page) |

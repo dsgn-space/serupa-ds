@@ -114,7 +114,7 @@
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast).",
         "$extensions": {
           "com.serupa": {

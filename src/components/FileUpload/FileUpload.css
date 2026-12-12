@@ -41,7 +41,7 @@
   --attachment-done: var(--file-upload-done-color, var(--fg-success)); --attachment-focus-ring: var(--file-upload-focus-ring, var(--focus-ring));
 }
 .srp-file-upload__thumbnail { flex: none; inline-size: var(--spacing-10); block-size: var(--spacing-10); border-radius: var(--radius-inner); }
-.srp-file-upload:where([data-disabled]) .srp-file-upload__zone, .srp-file-upload:where([data-disabled]) .srp-file-upload__zone * { border-color: var(--file-upload-border-disabled, var(--separator-strong)); color: var(--file-upload-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-file-upload:where([data-disabled]) .srp-file-upload__zone, .srp-file-upload:where([data-disabled]) .srp-file-upload__zone * { border-color: var(--file-upload-border-disabled, var(--separator-strong)); color: var(--file-upload-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 /* The area's fade covers the button in it: the disabled Button's own fade on top took it to a quarter. */
 .srp-file-upload:where([data-disabled]) .srp-file-upload__zone .srp-btn { opacity: var(--opacity-100); }
 .srp-file-upload:where([data-invalid]) .srp-file-upload__zone { border-color: var(--file-upload-zone-border-invalid, var(--border-danger)); }

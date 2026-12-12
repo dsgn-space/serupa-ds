@@ -118,7 +118,7 @@ Each is an optional override: set it on the page, a container or one control. Th
 | `--segmented-control-focus-ring` | `focus-ring` | A segment's keyboard focus ring. |
 | `--segmented-control-invalid` | `border-danger` | The outline when invalid (3:1 on the surface). |
 | `--segmented-control-border-disabled` | `separator-strong` | Disabled: the edge. |
-| `--segmented-control-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--segmented-control-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 
 **Shadow**
 

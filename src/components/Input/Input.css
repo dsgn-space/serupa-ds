@@ -64,9 +64,9 @@
 .srp-input:has(.srp-input__field:user-invalid) { --srp-input-bd: var(--input-invalid, var(--border-danger)); --srp-input-ring: var(--input-invalid, var(--border-danger)); }
 @media (hover: hover) { .srp-input:has(.srp-input__field:user-invalid):hover:not(:focus-within) { --srp-input-bd: var(--input-invalid, var(--border-danger)); } }
 /* Read-only: zinc-500 gray text (placeholder, affix, count) is 4.4:1 on the zinc-100 fill, so it reads text-secondary. */
-.srp-input:where([data-readonly]) { background: var(--input-bg-readonly, var(--bg-control-disabled)); --fg-muted: var(--input-placeholder-readonly, var(--fg-secondary)); }
+.srp-input:where([data-readonly]) { background: var(--input-bg-readonly, var(--fill-secondary)); --fg-muted: var(--input-placeholder-readonly, var(--fg-secondary)); }
 /* Disabled by the prop, or by a <fieldset disabled> around it (the native field follows that on its own). */
-.srp-input:where([data-disabled]), .srp-input:where(:has(.srp-input__field:disabled)) { --srp-input-bd: var(--input-border-disabled, var(--separator-strong)); background: var(--input-bg-readonly, var(--bg-control-disabled)); color: var(--input-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-input:where([data-disabled]), .srp-input:where(:has(.srp-input__field:disabled)) { --srp-input-bd: var(--input-border-disabled, var(--separator-strong)); background: var(--input-bg-readonly, var(--fill-secondary)); color: var(--input-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-input:where([data-disabled]) .srp-input__field, .srp-input__field:where(:disabled) { cursor: var(--cursor-disabled); }
 /* iOS Safari zooms the page into a focused field whose text is under 16px, and stays zoomed. There the field's
    own text is 16px; the box keeps its height. (maximum-scale=1 would stop the zoom but also pinch zoom: WCAG 1.4.4.) */
@@ -102,7 +102,7 @@
 .srp-input-action:focus-visible { outline: var(--focus-ring-width) solid var(--input-action-focus-ring, var(--focus-ring)); outline-offset: var(--spacing-0); }
 /* Disabled on its own (an Apply waiting for a code), it dims as Button does, with no hover shade. In a disabled
    field the whole box is dimmed already, so the action isn't dimmed twice. */
-.srp-input-action:disabled { color: var(--input-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-input-action:disabled { color: var(--input-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-input:where([data-readonly]) .srp-input-action:disabled { cursor: default; }   /* read-only is not disabled: the plain arrow, as on every read-only control */
 .srp-input:where([data-disabled]) .srp-input-action:disabled, .srp-input:where(:has(.srp-input__field:disabled)) .srp-input-action:disabled { opacity: var(--opacity-100); }
 .srp-input-action::after { --srp-under: calc(var(--z-10) * -1); --srp-reach: min(var(--spacing-0), calc((100% - var(--spacing-6)) / 2)); content: ""; position: absolute; z-index: var(--srp-under); inset: var(--srp-reach); }

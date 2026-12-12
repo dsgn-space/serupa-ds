@@ -41,7 +41,7 @@
 @media (pointer: coarse) { .srp-mention-input__option { min-height: max(var(--mention-input-option-height, var(--control-height-md)), var(--spacing-11)); } }   /* 44px to pick on a touch screen, as Menu's items */
 .srp-mention-input__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
 .srp-mention-input__option:where([data-active]) { background: var(--mention-input-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--mention-input-option-indicator, var(--fg)); }
-.srp-mention-input__option[aria-disabled="true"], .srp-mention-input__option[aria-disabled="true"] * { color: var(--mention-input-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-mention-input__option[aria-disabled="true"], .srp-mention-input__option[aria-disabled="true"] * { color: var(--mention-input-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-mention-input__option[aria-disabled="true"], .srp-mention-input__option[aria-disabled="true"] * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 .srp-mention-input__text { display: flex; flex-direction: column; flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }
 .srp-mention-input__description { color: var(--mention-input-description-color, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }

@@ -32,7 +32,7 @@
 .srp-list__item:where([data-selected]) { box-shadow: inset var(--list-indicator-width, var(--highlight-indicator-width)) 0 0 var(--list-indicator-selected, var(--fg)); }
 .srp-list__item:where([data-selected]):dir(rtl) { box-shadow: inset calc(var(--spacing-0) - var(--list-indicator-width, var(--highlight-indicator-width))) 0 0 var(--list-indicator-selected, var(--fg)); }
 .srp-list__main:focus-visible { outline: var(--focus-ring-width) solid var(--list-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
-.srp-list__item:where([data-disabled]) .srp-list__main, .srp-list__item:where([data-disabled]) .srp-list__main * { color: var(--list-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-list__item:where([data-disabled]) .srp-list__main, .srp-list__item:where([data-disabled]) .srp-list__main * { color: var(--list-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-list__item:where([data-disabled]) .srp-list__main, .srp-list__item:where([data-disabled]) .srp-list__main * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 .srp-list__leading { display: inline-flex; flex-shrink: 0; }
 .srp-list__leading--icon { color: var(--list-description-color, var(--fg-muted)); }

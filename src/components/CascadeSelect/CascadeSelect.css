@@ -33,8 +33,8 @@
   box-shadow: 0 0 0 var(--border-width-1) var(--srp-cs-bd); outline: var(--focus-ring-width) solid transparent; outline-offset: var(--spacing-0);
 }
 .srp-cascade-select:where([data-invalid]) { --srp-cs-bd: var(--cascade-select-invalid, var(--border-danger)); --srp-cs-ring: var(--cascade-select-invalid, var(--border-danger)); }
-.srp-cascade-select:where([data-readonly]) .srp-cascade-select__button { background: var(--cascade-select-bg-disabled, var(--bg-control-disabled)); cursor: default; --fg-muted: var(--cascade-select-placeholder-readonly, var(--fg-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
-.srp-cascade-select:where([data-disabled]) .srp-cascade-select__button { --srp-cs-bd: var(--cascade-select-border-disabled, var(--separator-strong)); background: var(--cascade-select-bg-disabled, var(--bg-control-disabled)); color: var(--cascade-select-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-cascade-select:where([data-readonly]) .srp-cascade-select__button { background: var(--cascade-select-bg-disabled, var(--fill-secondary)); cursor: default; --fg-muted: var(--cascade-select-placeholder-readonly, var(--fg-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
+.srp-cascade-select:where([data-disabled]) .srp-cascade-select__button { --srp-cs-bd: var(--cascade-select-border-disabled, var(--separator-strong)); background: var(--cascade-select-bg-disabled, var(--fill-secondary)); color: var(--cascade-select-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-cascade-select__value { flex: auto; min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .srp-cascade-select__value:where([data-empty]) { color: var(--cascade-select-placeholder, var(--fg-muted)); }
 .srp-cascade-select__chevron { flex: none; color: var(--cascade-select-icon, var(--fg-muted)); font-size: var(--srp-cs-icon, var(--spacing-4)); }   /* 14, 16 or 20px by size, 8px inside the end edge, as Select's chevron */
@@ -79,7 +79,7 @@
 .srp-cascade-select__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
 .srp-cascade-select__option--on { background: var(--cascade-select-option-on, var(--accent-subtle)); box-shadow: inset var(--srp-bar) 0 0 var(--cascade-select-option-indicator, var(--border-brand)); }
 .srp-cascade-select__option:focus-visible { outline: var(--focus-ring-width) solid var(--cascade-select-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
-.srp-cascade-select__option[aria-disabled="true"], .srp-cascade-select__option[aria-disabled="true"] * { color: var(--cascade-select-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-cascade-select__option[aria-disabled="true"], .srp-cascade-select__option[aria-disabled="true"] * { color: var(--cascade-select-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-cascade-select__option[aria-disabled="true"], .srp-cascade-select__option[aria-disabled="true"] * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 .srp-cascade-select__label { flex: auto; min-inline-size: var(--spacing-0); }
 .srp-cascade-select__more, .srp-cascade-select__check { flex: none; font-size: var(--spacing-4); color: var(--cascade-select-muted, var(--fg-muted)); }

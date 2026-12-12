@@ -129,7 +129,7 @@
   /* The focus ring: an outline, so the 2px gap is truly transparent on any background and forced-colors mode draws it. */
   outline: var(--focus-ring-width) solid var(--badge-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset);
 }
-.srp-badge--interactive:disabled, a.srp-badge--interactive[aria-disabled="true"]:not([data-loading]) { background: var(--badge-fill-disabled, var(--bg-disabled)); border-color: var(--badge-border-disabled, var(--separator-strong)); color: var(--badge-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-badge--interactive:disabled, a.srp-badge--interactive[aria-disabled="true"]:not([data-loading]) { background: var(--badge-fill-disabled, var(--fill-secondary)); border-color: var(--badge-border-disabled, var(--separator-strong)); color: var(--badge-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 /* Loading: the content fades out under a centered ring at the icon size; the badge keeps its width and colors. */
 .srp-badge:where([data-loading]) { cursor: progress; }
 .srp-badge:where([data-loading]) > :not(.srp-badge__loader) { opacity: var(--opacity-0); }

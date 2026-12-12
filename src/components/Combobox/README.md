@@ -165,7 +165,7 @@ Each is an optional override: set it on the page, a container or one combobox. T
 | `--combobox-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
 | `--combobox-description-color` | `fg-muted` | An option's second line, the group headings, and the empty and loading messages. |
 | `--combobox-check` | `fg-accent` | The check next to the selected option. |
-| `--combobox-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--combobox-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--combobox-listbox-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 
 **Shadow**

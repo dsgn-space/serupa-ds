@@ -69,13 +69,13 @@
 /* Read-only: no pointer cursor or hover, since a click won't change it. */
 .srp-checkbox:where([data-readonly]) { cursor: default; }
 /* Disabled, by its own prop or a disabled fieldset (Field group). */
-.srp-checkbox:has(.srp-checkbox__input:disabled) { color: var(--checkbox-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
-.srp-checkbox:has(.srp-checkbox__input:disabled) .srp-checkbox__description { color: var(--checkbox-text-disabled, var(--fg-muted)); }
+.srp-checkbox:has(.srp-checkbox__input:disabled) { color: var(--checkbox-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
+.srp-checkbox:has(.srp-checkbox__input:disabled) .srp-checkbox__description { color: var(--checkbox-text-disabled, var(--fg-tertiary)); }
 /* Neutral, not faded (foundations.md, States): a checked box is a disabled-surface fill in a disabled-border edge, with a disabled-text tick. */
-.srp-checkbox__input:disabled { --srp-checkbox-bd: var(--checkbox-border-disabled, var(--separator-strong)); --srp-checkbox-fill: var(--checkbox-fill-disabled, var(--bg-disabled)); }
+.srp-checkbox__input:disabled { --srp-checkbox-bd: var(--checkbox-border-disabled, var(--separator-strong)); --srp-checkbox-fill: var(--checkbox-fill-disabled, var(--fill-secondary)); }
 .srp-checkbox__input:disabled:is(:checked, :indeterminate, [data-indeterminate]) { border-color: var(--checkbox-border-disabled, var(--separator-strong)); }
-.srp-checkbox__input:disabled + .srp-checkbox__icon { color: var(--checkbox-text-disabled, var(--fg-muted)); }
-.srp-checkbox__input:disabled:not(:checked, :indeterminate, [data-indeterminate]) { background: var(--checkbox-bg-disabled, var(--bg-control-disabled)); }   /* a disabled field's fill: surface-muted is a recess, a black hole in dark */
+.srp-checkbox__input:disabled + .srp-checkbox__icon { color: var(--checkbox-text-disabled, var(--fg-tertiary)); }
+.srp-checkbox__input:disabled:not(:checked, :indeterminate, [data-indeterminate]) { background: var(--checkbox-bg-disabled, var(--fill-secondary)); }   /* a disabled field's fill: surface-muted is a recess, a black hole in dark */
 /* Card: the box, label and description in a bordered card, pressed as a whole, a 2px primary border once checked
    (drawn inside, so nothing moves; the tick says it too, so it isn't colour alone), the focus ring around the card.
    In a group the cards fill the column, or share a wrapping row. */

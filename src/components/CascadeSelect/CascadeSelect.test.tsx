@@ -302,7 +302,7 @@ describe('CascadeSelect', () => {
     await userEvent.keyboard('{ArrowDown}{ArrowUp} ');
     expect([document.activeElement === button(), button().disabled, button().getAttribute('aria-readonly'), button().getAttribute('aria-expanded'), panel().hidden, opened,
       new FormData(document.getElementById('f') as HTMLFormElement).get('area'), button().textContent]).toEqual([true, false, 'true', 'false', true, [], 'denpasar-selatan', expect.stringContaining('Denpasar Selatan')]);
-    expect([css(button()).backgroundColor, css(button()).cursor]).toEqual([color('var(--bg-control-disabled)'), 'default']);
+    expect([css(button()).backgroundColor, css(button()).cursor]).toEqual([color('var(--fill-secondary)'), 'default']);
   });
 
   test('a form gets the last value under name, and a reset brings back defaultValue', async () => {

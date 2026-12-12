@@ -114,7 +114,7 @@ Each is an optional override: set it on the page, a container or one textarea. T
 | Token | Default | Use |
 | --- | --- | --- |
 | `--textarea-bg` | `bg-control` | Background |
-| `--textarea-bg-readonly` | `bg-control-disabled` | Background when read-only or disabled |
+| `--textarea-bg-readonly` | `fill-secondary` | Background when read-only or disabled |
 | `--textarea-text` | `fg` | The typed text |
 | `--textarea-border` | `separator-strong` | Border |
 | `--textarea-border-hover` | `border-control-hover` | Border on hover |
@@ -125,7 +125,7 @@ Each is an optional override: set it on the page, a container or one textarea. T
 | `--textarea-count` | `fg-muted` | The character count under the box, as a Field hint. |
 | `--textarea-count-full` | `fg` | The character count once it reaches `maxLength` |
 | `--textarea-border-disabled` | `separator-strong` | Disabled: the edge. |
-| `--textarea-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--textarea-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 
 **Spacing**
 
