@@ -118,7 +118,7 @@ describe('Progress', () => {
     }
   });
 
-  test('contrast: every tone\'s fill keeps 3:1 on the page (WCAG 1.4.11; on the light Apple-level track a colored fill may be lighter than that, by design choice) and the label and values 4.5:1, in every theme', async () => {
+  test('contrast: every tone\'s fill keeps 3:1 on the page (WCAG 1.4.11) and the label and values 4.5:1, in every theme', async () => {
     const tones = ['primary', 'success', 'warning', 'danger'] as const;
     await render(<Wrap>
       <Progress id="p1" value={45} label="Uploading" showValue />
@@ -140,6 +140,26 @@ describe('Progress', () => {
     }
     expect(low).toEqual([]);
     expect(n).toBe(42);
+  });
+
+  // The README said every tone's fill keeps 3:1 on the bar's track too, and called the track the page's surface inside a
+  // border-control edge. The track is the shared gray, edged in its own color, and a fill can be under 3:1 on it.
+  const README = import.meta.glob<string>('./README.md', { query: '?raw', import: 'default', eager: true })['./README.md'];
+  test('the bar\'s track is the shared track gray with no edge showing, and the README claims 3:1 on it only where every theme gives it', async () => {
+    const tones = ['primary', 'success', 'warning', 'danger'] as const;
+    await render(<Wrap>{tones.map((t) => <Progress key={t} id={'tt-' + t} tone={t} value={60} aria-label={t} />)}</Wrap>);
+    let lowest = Infinity;
+    for (const th of THEMES) {
+      document.documentElement.setAttribute('data-theme', th);
+      for (const t of tones) {
+        const track = el('tt-' + t).querySelector<HTMLElement>('[role=progressbar]')!, s = css(track);
+        expect(s.backgroundColor, th).toBe(color('var(--bg-control-sunken)'));
+        expect(/^rgba?\([^)]*\)/.exec(s.boxShadow)?.[0], th).toBe(s.backgroundColor);
+        const r = contrast(seen(track.querySelector('div')!), s.backgroundColor, 'var(--bg-raised)'); lowest = Math.min(lowest, r);   // the fill, or the edge a theme gives it
+      }
+    }
+    expect(README).not.toMatch(/border-control edge/);
+    if (lowest < 3) expect(README).not.toMatch(/3:1 on (the page and on )?(the bar's )?track|3:1 on the track/);
   });
 
   test('the ring\'s track stops short of its arc at both ends, so each tone\'s arc meets only the page, and keeps 3:1 on it in all six themes (WCAG 1.4.11)', async () => {

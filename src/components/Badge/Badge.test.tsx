@@ -188,7 +188,7 @@ describe('Badge', () => {
     expect([s.borderTopWidth, s.borderTopStyle, s.backgroundColor]).toEqual(['1px', 'solid', 'rgba(0, 0, 0, 0)']);
   });
 
-  test(`contrast: all ${TONES.length} tones × 3 variants keep 4.5:1 text (and 3:1 outline borders) in every theme`, async () => {
+  test(`contrast: all ${TONES.length} tones × 3 variants keep 4.5:1 text (3:1 white on solid success and warning, and 3:1 outline borders) in every theme`, async () => {
     await show();
     const low: string[] = [];
     let n = 0;
@@ -425,7 +425,7 @@ describe('Badge', () => {
   });
 
   // One test a style: the 69 hovers and presses together outran a two-minute limit in WebKit (about 20 s in Firefox).
-  test.each(VARIANTS)(`hover and pressed keep 4.5:1 text: ${TONES.length} tones × %s × 2 states in every theme`, async (v) => {
+  test.each(VARIANTS)(`hover and pressed keep their text contrast (4.5:1, or 3:1 white on solid success and warning): ${TONES.length} tones × %s × 2 states in every theme`, async (v) => {
     await show();
     const off = document.createElement('style');
     off.textContent = '.srp-badge, .srp-badge::before { transition: none !important; }';

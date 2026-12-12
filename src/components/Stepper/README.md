@@ -142,7 +142,7 @@ Each is an optional override: set it on the page, a container or one stepper. Th
 | Token | Default | Use |
 | --- | --- | --- |
 | `--stepper-indicator-bg` | `bg-raised` | An upcoming step's circle. |
-| `--stepper-indicator-border` | `separator-strong` | An upcoming step's ring (3:1 on the surface). |
+| `--stepper-indicator-border` | `separator-strong` | An upcoming step's ring: soft by design, under 3:1 (its number carries the step). |
 | `--stepper-indicator-text` | `fg-muted` | An upcoming step's number. |
 | `--stepper-indicator-text-shaded` | `fg-secondary` | An upcoming step's number while its head is held down (4.5:1 on the washed fill). |
 | `--stepper-wash-pressed` | `fg` | The color washed over a step's indicator while its head is held down, at layer-pressed strength. |

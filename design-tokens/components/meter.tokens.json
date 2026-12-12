@@ -25,7 +25,7 @@
       "fill": {
         "$type": "color",
         "$value": "{color.accent}",
-        "$description": "The filled part, without low and high zones (3:1 on the track and the surface).",
+        "$description": "The filled part, without low and high zones (3:1 on the page).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--meter-fill"

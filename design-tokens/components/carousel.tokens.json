@@ -5,7 +5,7 @@
       "dot": {
         "$type": "color",
         "$value": "{color.separator-strong}",
-        "$description": "The dots for the slides not shown (3:1 on surface).",
+        "$description": "The dots for the slides not shown: soft by design, under 3:1 (the current dot carries the 3:1).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--carousel-dot"

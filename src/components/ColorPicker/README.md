@@ -49,7 +49,7 @@ Drawn from the `ContrastCheck` story.
 
 | State | Look |
 | --- | --- |
-| Rest | Round swatches, each with a thin inset `border-strong` edge (a soft line, 3:1 with more contrast), so white shows on white and black on black |
+| Rest | Round swatches, each with a thin inset `separator-strong` edge (a soft line by design, 1.5:1 or more on the page), so white shows on white and black on black |
 | Picked | A `primary` ring outside the swatch and a check in white or black, whichever stands out on it |
 | Focus | A `focus-ring` outline around the swatch |
 | Invalid | Every swatch's edge turns into a 2px `danger` one, as a field's border does |
@@ -118,9 +118,9 @@ Each is an optional override: set it on the page, a container or one picker. The
 | Token | Default | Use |
 | --- | --- | --- |
 | `--color-picker-text` | `fg` | The picker's text. |
-| `--color-picker-swatch-border` | `separator-strong` | The thin inset border on every swatch and round the native color well (3:1 on the page). |
+| `--color-picker-swatch-border` | `separator-strong` | The thin inset border on every swatch and round the native color well: a soft line by design, 1.5:1 or more on the page. |
 | `--color-picker-ring` | `border-brand` | The ring around the picked swatch (3:1). |
-| `--color-picker-ring-hover` | `separator-strong` | The ring round a swatch the pointer is on, before it is picked (3:1 on the page). |
+| `--color-picker-ring-hover` | `separator-strong` | The ring round a swatch the pointer is on, before it is picked: soft by design, under 3:1 (the picked one's ring is 3:1). |
 | `--color-picker-invalid` | `bg-danger` | The swatches' border while invalid (3:1), so the error shows on the swatches as well as in the Field's message. |
 | `--color-picker-focus-ring` | `focus-ring` | The keyboard focus ring. |
 | `--color-picker-contrast` | `fg-muted` | The contrast line (4.5:1). |
