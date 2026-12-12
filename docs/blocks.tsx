@@ -497,8 +497,8 @@ export function LabelTable() {
 /* eslint-enable jsx-a11y-x/no-redundant-roles, jsx-a11y-x/no-interactive-element-to-noninteractive-role */
 
 const LEVELS: [string, string, string, string][] = [
-  ['-1 · Sunken', 'bg-sunken', 'transparent', 'none'], ['1 · Raised', 'bg-raised', 'border', 'shadow-xs'], ['2 · Overlay, lifted', 'bg-overlay', 'border', 'shadow-md'],
-  ['3 · Overlay, floating', 'bg-overlay', 'border-raised', 'shadow-lg'], ['4 · Overlay, modal', 'bg-overlay', 'border-raised', 'shadow-xl'],
+  ['-1 · Sunken', 'bg-sunken', 'transparent', 'none'], ['1 · Raised', 'bg-raised', 'border', 'shadow-xs'], ['2 · Overlay, lifted', 'bg-raised', 'border', 'shadow-md'],
+  ['3 · Overlay, floating', 'bg-raised', 'border-raised', 'shadow-lg'], ['4 · Overlay, modal', 'bg-raised', 'border-raised', 'shadow-xl'],
 ];
 /** The elevation levels drawn with their tokens, on a light and a dark page (bg) side by side. */
 export function ElevationLevels() {

@@ -117,7 +117,7 @@ Each is an optional override: set it on the page, a container or one picker. The
 | `--time-picker-button-hover` | `fg` | The clock button's icon on hover. |
 | `--time-picker-button-bg-hover` | `bg-control-hover` | The clock button's background on hover, as the other buttons inside fields. |
 | `--time-picker-button-bg-pressed` | `bg-control-pressed` | The clock button's background while it's held down, one step past hover. |
-| `--time-picker-list-bg` | `bg-overlay` | The list's background. |
+| `--time-picker-list-bg` | `bg-raised` | The list's background. |
 | `--time-picker-list-border` | `separator` | The list's outline. |
 | `--time-picker-option-color` | `fg` | A time in the list. |
 | `--time-picker-option-bg-active` | `fill-secondary` | The highlighted time (pointer or keyboard). |

@@ -77,7 +77,7 @@ Each is an optional override: set it on the page, a container or one OfflineBann
 <!-- token-table:start (made from offline-banner.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--offline-banner-bg` | `bg-overlay` | The bar's background. |
+| `--offline-banner-bg` | `bg-raised` | The bar's background. |
 | `--offline-banner-border-color` | `separator` | Its border. |
 | `--offline-banner-text` | `fg` | The words (4.5:1 on bg). |
 | `--offline-banner-icon` | `fg-muted` | The icon while offline (3:1 on bg). |

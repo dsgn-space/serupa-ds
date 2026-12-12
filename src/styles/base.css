@@ -80,7 +80,7 @@
 :where(code, samp, pre) { font-family: var(--font-mono); }
 :where(kbd) { font-family: var(--font-sans); }   /* keys read as keycaps, like <Kbd> */
 
-::selection { background-color: var(--bg-selected); color: var(--fg); }   /* pseudo-elements can't go inside :where(); a utility on the element still wins */
+::selection { background-color: var(--accent-subtle); color: var(--fg); }   /* pseudo-elements can't go inside :where(); a utility on the element still wins */
 
 ::placeholder { color: var(--fg-muted); opacity: var(--opacity-100); }
 

@@ -131,7 +131,7 @@ Each is an optional override: set it on the page, a container or one card. The l
 | `--card-border-filled` | `separator` | A filled card's edge in dark, where its fill is the page's own; in light it has none. |
 | `--card-row-bg-hover` | `fill-secondary` | A List or InlineEdit row on the card, hovered or selected |
 | `--card-row-bg-hover-filled` | `bg-raised` | A List or InlineEdit row on a filled card, hovered or selected: a step up, since surface-hover matches the filled card in light |
-| `--card-bg-elevated` | `bg-overlay` | The background of an elevated card: the overlay level (zinc-800) in dark, one step above an outline card, since a shadow barely shows on a near-black page; white in light. |
+| `--card-bg-elevated` | `bg-raised` | The background of an elevated card: the overlay level (zinc-800) in dark, one step above an outline card, since a shadow barely shows on a near-black page; white in light. |
 | `--card-border-elevated` | `separator` | An elevated card's edge: the same `border` as an outline card's; the raised fill and shadow carry the lift |
 | `--card-border` | `separator` | The border of an outline card |
 | `--card-title-color` | `fg` | The title |

@@ -38,7 +38,7 @@
   display: flex; flex-direction: column; max-height: var(--phone-input-listbox-max-height, var(--spacing-80)); overflow: hidden;
   margin: var(--spacing-0); padding: var(--spacing-1);
   border: var(--border-width-1) solid var(--phone-input-listbox-border, var(--separator)); border-radius: var(--phone-input-listbox-radius, var(--radius-surface));
-  background: var(--phone-input-listbox-bg, var(--bg-overlay)); --surface-behind: var(--phone-input-listbox-bg, var(--bg-overlay)); box-shadow: var(--phone-input-listbox-shadow, var(--elevation-overlay));
+  background: var(--phone-input-listbox-bg, var(--bg-raised)); --surface-behind: var(--phone-input-listbox-bg, var(--bg-raised)); box-shadow: var(--phone-input-listbox-shadow, var(--elevation-overlay));
   color: var(--phone-input-option-color, var(--fg)); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-normal); text-align: start; cursor: default;
 }
 .srp-phone-input__popup[hidden] { display: none; }

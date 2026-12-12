@@ -31,7 +31,7 @@
   color: inherit; font: inherit; letter-spacing: inherit; text-overflow: ellipsis; cursor: var(--cursor-interactive); touch-action: manipulation;
 }
 .srp-select--has-icon .srp-select__field { padding-inline-start: calc(var(--srp-select-px) + var(--srp-select-icon) + var(--select-gap, var(--spacing-2))); }
-.srp-select__field option, .srp-select__field optgroup { background-color: var(--select-picker-bg, var(--bg-overlay)); color: var(--select-text, var(--fg)); }
+.srp-select__field option, .srp-select__field optgroup { background-color: var(--select-picker-bg, var(--bg-raised)); color: var(--select-text, var(--fg)); }
 .srp-select:where([data-empty]) .srp-select__field { color: var(--select-placeholder, var(--fg-muted)); }
 /* Filled in by the browser (a country, a card's month): the box keeps its look, as Input's does (GR411). */
 .srp-select__field:autofill { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: var(--select-text, var(--fg)); }
@@ -82,7 +82,7 @@
     max-inline-size: min(calc(var(--sizing-full) - var(--spacing-4)), var(--container-md)); white-space: normal; overflow-wrap: anywhere;
     margin-block: var(--spacing-1); padding: var(--select-picker-padding, var(--spacing-1)); overflow-y: auto; overscroll-behavior: contain;
     border: var(--border-width-1) solid var(--select-picker-border, var(--separator)); border-radius: var(--select-picker-radius, var(--radius-surface));
-    background: var(--select-picker-bg, var(--bg-overlay)); --surface-behind: var(--select-picker-bg, var(--bg-overlay)); --border: var(--select-picker-divider, var(--separator)); color: var(--select-text, var(--fg));
+    background: var(--select-picker-bg, var(--bg-raised)); --surface-behind: var(--select-picker-bg, var(--bg-raised)); --border: var(--select-picker-divider, var(--separator)); color: var(--select-text, var(--fg));
     box-shadow: var(--select-picker-shadow, var(--elevation-overlay));
     font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height);
   }

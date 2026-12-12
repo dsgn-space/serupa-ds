@@ -114,7 +114,7 @@ Alias tokens give a color a **job** instead of a hue. Each one points to a palet
 
 **Use aliases in your UI, the palette for the aliases.** Build screens with `bg-brand`, `fg`, `border`… and only reach for a palette color like `blue-600` directly when no alias fits; a palette color looks the same in every theme.
 
-Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `border-` for an edge. Then comes the variant (`raised`, `brand`, `danger`), then the state (`hover`, `pressed`, `disabled`): `bg-overlay-hover`, `fg-danger`, `border-danger-pressed`. Use a token only for its job: an edge reads a `border-` token, never a text or fill one. The `surface-` and `field-` names before 21.0.0 are gone; the others (`text-muted`, `control`) still work, deprecated until 22.0.0. `npx serupa-migrate` renames them all.
+Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `border-` for an edge. Then comes the variant (`raised`, `brand`, `danger`), then the state (`hover`, `pressed`, `disabled`): `bg-raised-hover`, `fg-danger`, `border-danger-pressed`. Use a token only for its job: an edge reads a `border-` token, never a text or fill one. The `surface-` and `field-` names before 21.0.0 are gone; the others (`text-muted`, `control`) still work, deprecated until 22.0.0. `npx serupa-migrate` renames them all.
 
 `‹brand›` below is the theme's brand. The lighter ramps sit one step darker in light themes: `bg-brand` is `‹brand›-700` and `bg-brand-hover` `‹brand›-800`; see [The brand shade](#the-brand-shade).
 
@@ -125,13 +125,13 @@ Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `bor
 | `bg-sunken` | `zinc-50` | `black` | Recessed areas, a step below the page: secondary panels, table headers, filled Cards, wells. |
 | `bg` | `white` | `zinc-950` | The page itself (the `<html>` and `<body>` background, and a `data-mode` or `data-theme` section's). |
 | `bg-hover`, `bg-pressed` | `zinc-100`, `zinc-200` | `zinc-900`, `zinc-800` | An item on the page under the pointer and held down. |
-| `bg-raised` | `white` | `zinc-900` | Cards, panels and bars on the page. In light a border or shadow carries the lift, in dark the lighter fill. |
-| `bg-raised-hover` | `zinc-100` | `zinc-800` | A row or item under the pointer, a striped row (List, Table, InlineEdit), a Sidebar, Navbar or TreeView item under the pointer. Gray text in such a row reads `fg-secondary`. |
-| `bg-raised-pressed` | `zinc-200` | `zinc-700` | A row, tab, day or page button held down: one step past `bg-raised-hover`. |
+| `bg-raised` | `white` | `zinc-800` | Cards, panels and bars on the page, and what floats above it: Menu, Popover, Dialog, Drawer, Toast, Tour and the picker lists. In light a border or shadow carries the lift, in dark the lighter fill; what floats adds a `border-raised` edge and its shadow. |
+| `bg-raised-hover` | `zinc-100` | `zinc-700` | A row or item under the pointer, a striped row (List, Table, InlineEdit), a Sidebar, Navbar or TreeView item, the highlighted Menu item or Select option. Gray text in such a row reads `fg-secondary`. |
+| `bg-raised-pressed` | `zinc-200` | `zinc-600` | A row, tab, day, page button or menu item held down: one step past `bg-raised-hover`. |
 | `bg-disabled` | `zinc-100` | `zinc-800` | The fill of a disabled control that has one (a checked box, a switch track). |
-| `bg-overlay` | `white` | `zinc-800` | What floats above the page: Menu, Popover, Dialog, Drawer, Toast, Tour and the picker lists. In light the shadow carries the lift, in dark the lighter fill. |
-| `bg-overlay-hover` | `zinc-100` | `zinc-700` | The highlighted row on an overlay: a focused Menu item, the active Combobox or Select option. |
-| `bg-overlay-pressed` | `zinc-200` | `zinc-600` | The same held down. |
+| `bg-overlay` | `white` | `zinc-800` | On its way out: the same as `bg-raised`. Serupa's components no longer read it. |
+| `bg-overlay-hover` | `zinc-100` | `zinc-700` | On its way out: the same as `bg-raised-hover`. |
+| `bg-overlay-pressed` | `zinc-200` | `zinc-600` | On its way out: the same as `bg-raised-pressed`. |
 | `bg-control` | `white` | white at 5% | The fill of a field or control: inputs, selects, FileUpload's drop zone, the selected segment, a secondary or outline Button. Translucent in dark, so it sits a step above whatever surface it is on, from a black recess to a `zinc-800` overlay. |
 | `bg-control-hover`, `bg-control-pressed` | black at 4%, 8% | white at 8%, 12% | A control under the pointer and held down (FileUpload, a Checkbox or Radio box, a button inside a field). Translucent, so they darken or lighten the fill under them. |
 | `bg-control-disabled` | black at 4% | white at 3% | A disabled or read-only field or control. Read-only keeps `border-control` and `fg` (gray extras in `fg-secondary`); disabled takes `fg-muted`. |
@@ -174,7 +174,7 @@ Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `bor
 | --- | --- | --- | --- |
 | `border` | `zinc-200` | `zinc-800` | Default borders and dividers, and every card's edge. Never a control's edge. |
 | `border-strong` | `zinc-300` | `zinc-700` | Emphasized dividers and outlines that aren't a control's: Meter, Progress, Carousel dots, ColorPicker swatches. |
-| `border-raised` | `zinc-200` | `zinc-700` | A line on a raised surface: the edge of a top-layer surface, an elevated Card's dividers, the outline Button's border. One step above `bg-overlay` in dark. |
+| `border-raised` | `zinc-200` | `zinc-700` | A line on a raised surface: the edge of a top-layer surface, an elevated Card's dividers, the outline Button's border. One step above `bg-raised` in dark. |
 | `border-control` (`-hover`, `-pressed`) | black at 15%, 25%, 35% | white at 15%, 25%, 35% | A field's or control's outline, also when read-only or disabled. Translucent like `bg-control`, so it adapts to the surface, and soft by design in both modes (see below). The accent is kept for focus; more contrast makes it solid `zinc-700` / `zinc-300`. |
 | `picture-edge` | black at 10% | white at 10% | A hairline just inside a photo's edge (Image, Avatar), so a picture with a white or black background keeps its shape. |
 
@@ -188,7 +188,7 @@ Each status (`success`, `warning`, `danger`, `info`) has the same set. `danger` 
 | `bg-danger-hover`, `bg-danger-pressed` | `red-700`, `red-800` | as much lighter | The fill under the pointer and held down (the destructive Button, a clickable solid Badge). |
 | `bg-danger-subtle` | `red-50` | `red-950` | Alert and badge background. |
 | `bg-danger-subtle-hover` | `red-100` | `red-900` | The hover fill of an interactive tint: destructive secondary, outline and ghost buttons. |
-| `fg-danger` | `red-700` | `red-300` | Status text and icons on `bg-raised`, `bg-sunken`, `bg-overlay` and the tint (4.5:1+). Class `text-fg-danger`. |
+| `fg-danger` | `red-700` | `red-300` | Status text and icons on `bg-raised`, `bg-sunken` and the tint (4.5:1+). Class `text-fg-danger`. |
 | `fg-on-status` | `white` | `white` | Text and icons on any status fill. |
 | `border-danger` | `red-600` | `red-500` | A status edge: the outline Badge, the destructive secondary Button, an invalid field (3:1+). |
 | `border-danger-hover`, `border-danger-pressed` | `red-700`, `red-800` | `red-400`, `red-300` | An invalid field under the pointer and held down. Only danger has edge states. |
@@ -204,8 +204,8 @@ Each status (`success`, `warning`, `danger`, `info`) has the same set. `danger` 
 ### Naming
 
 - `bg-`, `fg-`, `border-`: the job. `bg-raised` and `fg` alone are the main fill and text.
-- `<job>-<variant>`: the same job, in a variant (`bg-overlay`, `bg-brand`, `fg-secondary`, `border-strong`). `-subtle` is a light tint for backgrounds.
-- `<job>-<variant>-<state>`: the state comes last (`bg-overlay-hover`, `border-danger-pressed`). `fg-on-<fill>` is the text that goes **on top of** a fill (`fg-on-brand` on a `bg-brand` button).
+- `<job>-<variant>`: the same job, in a variant (`bg-raised`, `bg-brand`, `fg-secondary`, `border-strong`). `-subtle` is a light tint for backgrounds.
+- `<job>-<variant>-<state>`: the state comes last (`bg-raised-hover`, `border-danger-pressed`). `fg-on-<fill>` is the text that goes **on top of** a fill (`fg-on-brand` on a `bg-brand` button).
 
 ### Adding an alias
 
@@ -539,7 +539,7 @@ Effect utilities, as classes in `bundle.css`. Box shadows are tokens in the `sha
 Rules of thumb:
 
 - Elevation: inputs and buttons `shadow-xs`, cards `shadow-sm` (or `shadow-md` on hover), menus and popovers `shadow-lg`, dialogs `shadow-xl`/`shadow-2xl`. Higher elements get bigger shadows.
-- Shadows barely show in dark themes, so elevation there comes from the surface: put raised content on `bg-overlay` with a `border` edge (lines inside it use `border-raised`), and anything in the top layer on `bg-overlay` with a `border-raised` edge. Both are white in light themes, so the same classes work in every theme.
+- Shadows barely show in dark themes, so elevation there comes from the surface: put raised content on `bg-raised` with a `border` edge (lines inside it use `border-raised`), and anything in the top layer on `bg-raised` with a `border-raised` edge. Both are white in light themes, so the same classes work in every theme.
 - Focus: use the outline recipe from Borders, not a ring. A `ring-offset` paints its gap in one color, which shows as a band on any tinted background, and box-shadow rings disappear in forced-colors mode.
 - `opacity-disabled` (50%) for a disabled thing of your own whose colors you don't choose, such as a picture or a user's color swatch. Serupa's controls draw disabled in neutral colors instead (`fg-muted`, `bg-disabled`, `border-control`; see States), which stay readable where a fade may not. Don't lower the opacity of text to make it secondary: use `fg-muted`.
 
@@ -556,9 +556,9 @@ The levels are numbered from the page (0) and named for their surface token: sun
 | -1 · Sunken | Wells, side panels, table headers, filled Cards, SegmentedControl's track | `bg-sunken`: zinc-50 / black, a step below the page | none | none, or `shadow-inner` for an input well |
 | 0 · Page | The page itself | `bg`: white / zinc-950 | `border` between regions | none |
 | 1 · Raised | Outline Cards, Navbar, Sidebar, tables, Buttons, inputs | `bg-raised`: white / zinc-900 (fields and controls: `bg-control`, translucent) | `border` (fields: `border-control`) | `shadow-xs` |
-| 2 · Overlay, lifted | Elevated Cards | `bg-overlay`: white / zinc-800 | `border` | `shadow-md` |
-| 3 · Overlay, floating | Menu, Popover, Combobox, DatePicker and TimePicker lists, Toast | `bg-overlay` | `border-raised` | `shadow-lg` |
-| 4 · Overlay, modal | Dialog and Drawer, over the `backdrop` | `bg-overlay` | `border-raised` | `shadow-xl` |
+| 2 · Overlay, lifted | Elevated Cards | `bg-raised`: white / zinc-800 | `border` | `shadow-md` |
+| 3 · Overlay, floating | Menu, Popover, Combobox, DatePicker and TimePicker lists, Toast | `bg-raised` | `border-raised` | `shadow-lg` |
+| 4 · Overlay, modal | Dialog and Drawer, over the `backdrop` | `bg-raised` | `border-raised` | `shadow-xl` |
 | Inverse | Tooltip | `bg-inverse` | none | `shadow-md` |
 
 - An elevated Card takes the overlay surface: on a near-black page a shadow barely shows, so only a lighter fill can show it's above its neighbors. The overlay steps differ by shadow alone. A card while it's dragged keeps its surface and takes the lifted shadow and a brand edge.
@@ -570,7 +570,7 @@ The levels are numbered from the page (0) and named for their surface token: sun
 
 **Light and dark**
 
-In light themes, shadows and edges carry the lift: the page, cards and overlays are all white, and only recessed areas are `zinc-50`. In dark themes (a `zinc-950` page, `zinc-900` cards, a black recess), shadows hardly show, so an overlay steps up to `zinc-800`, and its edge (`border-raised`) to `zinc-700`. Because the tokens change with the theme, the same classes work in both: `bg-bg-overlay border border-border-raised shadow-lg` is a correct floating panel in every theme.
+In light themes, shadows and edges carry the lift: the page, cards and overlays are all white, and only recessed areas are `zinc-50`. In dark themes (a `zinc-950` page, `zinc-800` cards and overlays, a black recess), shadows hardly show, so the lighter surface and its edge (`border-raised`, `zinc-700`) carry the lift. Because the tokens change with the theme, the same classes work in both: `bg-bg-raised border border-border-raised shadow-lg` is a correct floating panel in every theme.
 
 In forced-colors mode, backgrounds and shadows are replaced, so only the edge survives. Every floating surface has a real border for that reason; keep it if you restyle one.
 
@@ -1060,10 +1060,10 @@ Every interactive component moves through the same eight states, in this order o
 | State | When | How it looks | Tokens |
 | --- | --- | --- | --- |
 | Rest | Nothing is happening | The component's own colors | — |
-| Hover | A pointer is over it (`:hover`, only on devices that hover) | A neutral fill (`secondary`, `bg-raised-hover` or `highlight`), or darker text | `bg-neutral`, `bg-raised-hover`, `bg-overlay-hover` |
+| Hover | A pointer is over it (`:hover`, only on devices that hover) | A neutral fill (`secondary`, `bg-raised-hover` or `highlight`), or darker text | `bg-neutral`, `bg-raised-hover` |
 | Pressed | It's held down (`:active`, or Space and Enter on a Button) | One step past hover, as a color, never a shrink: `pressed` for rows, tabs, days and page buttons; `bg-brand-pressed`, `bg-brand-subtle-pressed`, `bg-neutral-hover` and `bg-danger-pressed` for buttons; `border-control-pressed` and `border-control-pressed` for checkboxes, radios and switches; a wash of the text color over a linked card. A shrink is hard to see under a finger and reads as a glitch on a small control, so only Slider's thumb changes size, growing while it's dragged | `bg-raised-pressed`, `bg-brand-pressed`, `bg-danger-pressed`, the `…-bg-pressed` component tokens |
 | Focus | Keyboard focus (`:focus-visible`) | A 2px `focus-ring` outline, 2px out (inset where the box clips it) | `focus-ring`, `focus-ring-width`, `focus-ring-offset` |
-| Selected | It's the current choice (`aria-selected`, `aria-current`, `aria-checked`, `aria-pressed`) | `bg-brand` fill or indicator, or `bg-overlay-hover` for the current page in a list | `bg-brand`, `fg-on-brand`, `bg-overlay-hover` |
+| Selected | It's the current choice (`aria-selected`, `aria-current`, `aria-checked`, `aria-pressed`) | `bg-brand` fill or indicator, or `bg-raised-hover` for the current page in a list | `bg-brand`, `fg-on-brand`, `bg-raised-hover` |
 | Dragged | It's being moved, by pointer or by keyboard (SortableList, Kanban) | Lifted: a `fg-brand` border and the `elevation-raised` shadow, a `grabbing` cursor; a `Highlight` outline in forced colors | `fg-brand`, `elevation-raised` |
 | Disabled | It can't be used (`disabled`, `aria-disabled`) | Neutral colors at full opacity: `fg-muted` for labels and marks (at least 3:1 on every surface), `bg-disabled` for a fill, `border-control` for an edge; a `not-allowed` cursor and no hover or pressed | `fg-muted`, `bg-disabled`, `border-control` |
 | Invalid | Its value is wrong (`aria-invalid`) | A `border-danger` border or edge, with a danger focus ring; the fill stays, so on and off still read correctly | `border-danger`, `fg-danger` |

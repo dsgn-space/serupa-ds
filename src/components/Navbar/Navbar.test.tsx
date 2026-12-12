@@ -262,9 +262,8 @@ describe('Navbar', () => {
         window.scrollTo(0, 0);
         await expect.poll(() => css(n).backgroundColor, { message: th }).toBe(paint('bg-raised'));
         window.scrollTo(0, 600);
-        // Without scroll-driven animations (Firefox), the bar keeps its resting surface.
-        await expect.poll(() => css(n).backgroundColor, { message: th }).toBe(paint(lifts ? 'bg-overlay' : 'bg-raised'));
-        if (th.endsWith('dark')) expect(paint('bg-overlay'), th).not.toBe(paint('bg-raised'));
+        // Scrolled, the bar keeps its surface and lifts by its shadow alone.
+        await expect.poll(() => css(n).backgroundColor, { message: th }).toBe(paint('bg-raised'));
       }
     } finally { window.scrollTo(0, 0); }
   }));

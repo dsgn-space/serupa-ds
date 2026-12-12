@@ -171,7 +171,7 @@ Each is an optional override: set it on the page, a container or one badge. Unse
 | `--badge-neutral-solid-text` | `fg-inverse` | Neutral solid: text and icon |
 | `--badge-neutral-outline-text` | `fg` | Neutral outline: text and icon |
 | `--badge-neutral-outline-border` | `separator-strong` | Neutral outline: border |
-| `--badge-primary-subtle-bg` | `bg-brand-subtle` | Primary subtle: fill |
+| `--badge-primary-subtle-bg` | `accent-subtle` | Primary subtle: fill |
 | `--badge-primary-subtle-text` | `fg-accent` | Primary subtle: text and icon |
 | `--badge-primary-solid-bg` | `accent` | Primary solid: fill |
 | `--badge-primary-solid-text` | `fg-on-accent` | Primary solid: text and icon |

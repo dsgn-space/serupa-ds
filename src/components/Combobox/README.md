@@ -157,7 +157,7 @@ Each is an optional override: set it on the page, a container or one combobox. T
 | `--combobox-chevron-hover` | `fg` | The chevron and × buttons' icon on hover. |
 | `--combobox-chevron-bg-hover` | `bg-control-hover` | The chevron and × buttons' background on hover. |
 | `--combobox-chevron-bg-pressed` | `bg-control-pressed` | The chevron button's background while it's held down, one step past hover. |
-| `--combobox-listbox-bg` | `bg-overlay` | The list's background. |
+| `--combobox-listbox-bg` | `bg-raised` | The list's background. |
 | `--combobox-listbox-border` | `separator` | The list's outline. |
 | `--combobox-option-color` | `fg` | An option's label. |
 | `--combobox-option-bg-active` | `fill-secondary` | The highlighted option (hover or arrow keys). Its second line turns to `text` on it. |

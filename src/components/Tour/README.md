@@ -92,7 +92,7 @@ Each is an optional override: set it on the page, a container or one Tour. The l
 <!-- token-table:start (made from tour.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--tour-bg` | `bg-overlay` | The panel's background. |
+| `--tour-bg` | `bg-raised` | The panel's background. |
 | `--tour-text` | `fg` | The text (4.5:1 on bg). |
 | `--tour-muted` | `fg-muted` | "Step 2 of 4" (4.5:1 on bg). |
 | `--tour-border` | `separator` | The panel's edge. |

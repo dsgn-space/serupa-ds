@@ -27,7 +27,7 @@
   contain: layout paint;
   border: var(--menu-border-width, var(--border-width-1)) solid var(--menu-border, var(--separator));
   border-radius: var(--menu-radius, var(--radius-surface));
-  background: var(--menu-bg, var(--bg-overlay)); --surface-behind: var(--menu-bg, var(--bg-overlay)); --border: var(--menu-divider, var(--separator));
+  background: var(--menu-bg, var(--bg-raised)); --surface-behind: var(--menu-bg, var(--bg-raised)); --border: var(--menu-divider, var(--separator));
   color: var(--menu-item-text, var(--fg));
   box-shadow: var(--menu-shadow, var(--elevation-overlay));
   font-family: var(--font-sans);
