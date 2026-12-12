@@ -148,7 +148,7 @@ one('19.0.0 to 21.0.0: a name 20.0.0 renamed takes 21.0.0\'s name on top', '.a {
 one('21.0.0: the type roles take their new names in one pass, so type-body-sm becomes type-body and the old type-body type-body-large, as classes and as --text-type-* tokens', '<p className="type-body-sm" /><p className="type-body" /><h2 className="type-heading-4" /> .a { font: var(--text-type-title); } .type-caption {} type-title-1', '<p className="type-body" /><p className="type-body-large" /><h2 className="type-title-3" /> .a { font: var(--text-type-title-4); } .type-caption {} type-title-1', 'a.tsx', 21);
 {
   const r = migrate('.a { background: var(--control); }\n.b { color: var(--text-brand); }', 'x.css', transformsAfter('20.0.0'));
-  t('21.0.0: a name whose uses went two ways is renamed and listed, with the other name', r.text === '.a { background: var(--bg-sunken); }\n.b { color: var(--fg-accent); }' && r.notes.length === 2 && r.notes[0].line === 1 && /bg-control/.test(r.notes[0].message) && r.notes[1].line === 2 && /border-brand/.test(r.notes[1].message), JSON.stringify(r));
+  t('21.0.0: a name whose uses went two ways is renamed and listed, with the other name', r.text === '.a { background: var(--bg-sunken); }\n.b { color: var(--fg-accent); }' && r.notes.length === 2 && r.notes[0].line === 1 && /bg-control/.test(r.notes[0].message) && r.notes[1].line === 2 && /--accent`/.test(r.notes[1].message), JSON.stringify(r));
 }
 {
   const r = migrate('.c { border-color: var(--border-raised); }', 'x.css', transformsAfter(null));

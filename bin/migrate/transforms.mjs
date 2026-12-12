@@ -260,7 +260,7 @@ export const TOKENS_20 = {
   'primary-hover': 'surface-brand-hover', 'primary-pressed': 'surface-brand-pressed',
   'primary-subtle': 'surface-brand-subtle', 'primary-subtle-pressed': 'surface-brand-subtle-pressed',
   'on-primary': 'text-on-brand', 'primary-text': 'text-brand', 'primary-text-hover': 'text-brand-hover',
-  'primary-edge': 'border-brand', 'surface-control': 'control', 'placeholder': 'field-placeholder',
+  'primary-edge': 'accent', 'surface-control': 'control', 'placeholder': 'field-placeholder',
   'text-muted-shaded': 'text-secondary', 'disabled-text': 'text-disabled', 'disabled-border': 'border-disabled',
   'border-overlay': 'border-raised', 'picture-edge': 'border-picture', 'link-visited': 'text-link-visited',
   'success': 'surface-success', 'success-hover': 'surface-success-hover', 'success-subtle': 'surface-success-subtle',
@@ -332,7 +332,7 @@ export const SPLIT_21 = {
   'control-raised': '`--bg-sunken`; the fill of a drop zone or field in a Dialog is `--bg-control`',
   'surface-brand-hover': '`--accent`; on hover a solid fill keeps 88% of its color, the rest black, in the component\'s own tokens',
   'surface-brand-pressed': '`--accent`; held down a solid fill keeps 80% of its color, the rest black, in the component\'s own tokens',
-  'text-brand': '`--fg-accent`, brand text, icons, lines and rings; the 1px edge inside an accent fill is `--border-brand`',
+  'text-brand': '`--fg-accent`, brand text, icons, lines and rings; the 1px edge inside an accent fill is `--accent`',
   'text-brand-hover': '`--fg-accent`; a link shows hover with a thicker underline, not a color',
 };
 // A name 20.0.0 gave that 21.0.0 removed, with no deprecated name left: the token that looks the same, and why.

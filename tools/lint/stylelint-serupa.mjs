@@ -264,7 +264,7 @@ const noAccent = rule('serupa/no-accent-on-current', {
       if (n.type !== 'function') continue;
       if (n.value !== 'var') { read(decl, n.nodes, top); continue; }
       const v = name(n);
-      if (/^(?:accent|fg-accent|border-brand)$/.test(v)) { if (!known.has(top) && !/(?:^|-)ring$/.test(top || '')) flag(decl, m.rejected(v, top), `--${v}`); } else read(decl, n.nodes.slice(1), top || v);
+      if (/^(?:accent|fg-accent)$/.test(v)) { if (!known.has(top) && !/(?:^|-)ring$/.test(top || '')) flag(decl, m.rejected(v, top), `--${v}`); } else read(decl, n.nodes.slice(1), top || v);
     }
   };
   root.walkRules((r) => {

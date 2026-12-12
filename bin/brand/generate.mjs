@@ -17,7 +17,6 @@
 //          fg-accent        the darkest of 500 to 200 at 4.5:1 on zinc-900, zinc-950, zinc-800 and the tints
 //          accent-subtle    accent at 20%
 //          more contrast    accent the darkest of 400 to 100 at 7:1, with brand 950 text on it
-//   both   border-brand     the 1px edge inside an accent fill: the fill's own shade
 //
 // Every other alias is copied from the blue theme of the same mode, so the neutrals, the status colors and the
 // shadows are the system's own. A color too light or too dark for any step to pass is an error, with the reason.
@@ -27,7 +26,7 @@
 /** @type {[string, string, number][]} */
 const PAIRS_FOR_BRAND = [
   ['fg', 'accent-subtle', 4.5], ['fg-on-accent', 'accent', 4.5],
-  ['accent', 'bg', 3], ['accent', 'bg-raised', 3], ['accent', 'bg-sunken', 3], ['border-brand', 'bg-raised', 3],
+  ['accent', 'bg', 3], ['accent', 'bg-raised', 3], ['accent', 'bg-sunken', 3],
   ['fg-accent', 'bg', 4.5], ['fg-accent', 'bg-raised', 4.5], ['fg-accent', 'bg-sunken', 4.5], ['fg-accent', 'accent-subtle', 4.5], ['fg-accent', 'bg-control', 4.5],
   ['more:fg-accent', 'bg-raised', 7], ['more:fg-accent', 'more:accent-subtle', 4.5],
   ['more:fg-on-accent', 'more:accent', 4.5],
@@ -37,7 +36,7 @@ const STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '90
 // Chroma at each step, as a share of the color's own (peaks at 600, like the shipped hues).
 const CHROMA = [0.06, 0.13, 0.24, 0.43, 0.67, 0.87, 1, 0.99, 0.81, 0.6, 0.37];
 // The aliases the brand sets; every other one is copied.
-export const BRAND_ALIASES = ['accent', 'accent-subtle', 'fg-on-accent', 'fg-accent', 'border-brand'];
+export const BRAND_ALIASES = ['accent', 'accent-subtle', 'fg-on-accent', 'fg-accent'];
 
 // --- color math: sRGB hex <-> OKLCH (Björn Ottosson's OKLab), WCAG 2.2 contrast ---
 const toLin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
@@ -212,17 +211,13 @@ export function brandTheme({ name, color, tokens }) {
     if (!more) fail(mode, 'a stronger primary at 7:1 for more contrast');
     const moreFocus = order(light ? '500' : '100', light ? '900' : '500').find(ring(4.5)) || more;
     picks[mode] = { primary, hover: next(primary), focus, more, moreHover: next(more), moreFocus, ...(light ? {} : { fill: fills[0], fillFrom: lp }) };
-    // The brand tint is the accent at 8% in light and 20% in dark, as the shipped themes' accent-subtle is. With more
-    // contrast in dark it is the normal accent at 12%: the stronger, lighter shade at 20% leaves brand text under 7:1.
+    // The brand tint is the accent at 8% in light and 20% in dark, as the shipped themes' accent-subtle is.
     const tint = (x) => hexAt(x, b) + (light ? '14' : '33');
     Object.assign(b, {
       'accent': fills[0], 'accent-subtle': tint(fills[0]),
       'fg-on-accent': '{white}', 'fg-accent': `{${name}-${primary}}`,
-      // The 1px edge inside an accent fill is the fill's own shade: in light the fill is the text shade, 4.5:1 on the page, so 3:1 is met.
-      'border-brand': fills[0],
-      'srp-more-accent': `{${name}-${more}}`, 'srp-more-accent-subtle': light ? tint(`{${name}-${more}}`) : hexAt(fills[0], b) + '1f',
+      'srp-more-accent': `{${name}-${more}}`, 'srp-more-accent-subtle': tint(`{${name}-${more}}`),
       'srp-more-fg-on-accent': light ? '{white}' : `{${name}-950}`, 'srp-more-fg-accent': `{${name}-${more}}`,
-      'srp-more-border-brand': `{${name}-${more}}`,
     });
     picks[mode].values = b;
   }
@@ -247,7 +242,7 @@ export function brandTheme({ name, color, tokens }) {
   const v = (x) => { const r = ref(x); return r ? `var(--${r})` : x; };
   const block = (sel, own) => `${sel} {\n${Object.entries(own).map(([k, x]) => `  --${k}: ${v(x)};\n`).join('')}}\n`;
   const L = picks.light.values, D = picks.dark.values;
-  const pair = Object.fromEntries([...BRAND_ALIASES, 'srp-more-accent', 'srp-more-accent-subtle', 'srp-more-fg-on-accent', 'srp-more-fg-accent', 'srp-more-border-brand']
+  const pair = Object.fromEntries([...BRAND_ALIASES, 'srp-more-accent', 'srp-more-accent-subtle', 'srp-more-fg-on-accent', 'srp-more-fg-accent']
     .map((k) => [k, `light-dark(${v(L[k])}, ${v(D[k])})`]));
   const css = [
     `/* ${name}: a Serupa theme from ${hexOf(parseHex(color))} (${name}-${seedStep}), made by serupa-brand. Load it after tokens.css, then\n`,

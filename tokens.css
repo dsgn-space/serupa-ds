@@ -31,8 +31,8 @@
   --fg-muted: var(--zinc-500);
   --fg-tertiary: #18181b85;
   --fg-inverse: var(--zinc-50);
-  --fg-success: var(--green-800);
-  --fg-warning: var(--amber-800);
+  --fg-success: var(--green-700);
+  --fg-warning: var(--amber-700);
   --fg-danger: var(--red-700);
   --fg-info: var(--sky-700);
   --accent: var(--blue-600);
@@ -53,7 +53,6 @@
   --border-control: #00000026;
   --border-control-hover: #00000040;
   --border-control-pressed: #00000059;
-  --border-brand: var(--blue-600);
   --picture-edge: #0000001a;
   --separator: #71717a33;
   --separator-strong: #71717a52;
@@ -334,7 +333,6 @@
   --srp-more-fg-accent: var(--blue-800);
   --srp-more-fg-on-accent: var(--white);
   --srp-more-accent-subtle: #1e40af14;
-  --srp-more-border-brand: var(--blue-800);
 }
 [data-theme$="-light"] {
   --bg-sunken: var(--zinc-50);
@@ -366,8 +364,8 @@
   --fg-muted: var(--zinc-500);
   --fg-tertiary: #18181b85;
   --fg-inverse: var(--zinc-50);
-  --fg-success: var(--green-800);
-  --fg-warning: var(--amber-800);
+  --fg-success: var(--green-700);
+  --fg-warning: var(--amber-700);
   --fg-danger: var(--red-700);
   --fg-info: var(--sky-700);
   --danger: var(--red-700);
@@ -527,12 +525,10 @@
   --fg-accent: var(--blue-400);
   --fg-on-accent: var(--white);
   --accent-subtle: #2b6af233;
-  --border-brand: #2b6af2;
   --srp-more-accent: var(--blue-300);
   --srp-more-fg-accent: var(--blue-300);
   --srp-more-fg-on-accent: var(--blue-950);
-  --srp-more-accent-subtle: #2b6af21f;
-  --srp-more-border-brand: var(--blue-300);
+  --srp-more-accent-subtle: #93c5fd33;
 }
 :where(:root:is([data-brand], [data-mode]), [data-mode]):not([data-theme]) {
   color-scheme: light dark;
@@ -565,8 +561,8 @@
   --fg-muted: light-dark(var(--zinc-500), var(--zinc-400));
   --fg-tertiary: light-dark(#18181b85, #fafafa70);
   --fg-inverse: light-dark(var(--zinc-50), var(--zinc-900));
-  --fg-success: light-dark(var(--green-800), var(--green-300));
-  --fg-warning: light-dark(var(--amber-800), var(--amber-300));
+  --fg-success: light-dark(var(--green-700), var(--green-300));
+  --fg-warning: light-dark(var(--amber-700), var(--amber-300));
   --fg-danger: light-dark(var(--red-700), var(--red-300));
   --fg-info: light-dark(var(--sky-700), var(--sky-300));
   --accent: light-dark(var(--blue-600), #2b6af2);
@@ -587,7 +583,6 @@
   --border-control: light-dark(#00000026, #ffffff26);
   --border-control-hover: light-dark(#00000040, #ffffff40);
   --border-control-pressed: light-dark(#00000059, #ffffff59);
-  --border-brand: light-dark(var(--blue-600), #2b6af2);
   --picture-edge: light-dark(#0000001a, #ffffff1a);
   --separator: light-dark(#71717a33, #71717a47);
   --separator-strong: light-dark(#71717a52, #71717a85);
@@ -631,32 +626,27 @@
   --srp-more-accent: light-dark(var(--blue-800), var(--blue-300));
   --srp-more-fg-accent: light-dark(var(--blue-800), var(--blue-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--blue-950));
-  --srp-more-accent-subtle: light-dark(#1e40af14, #2b6af21f);
-  --srp-more-border-brand: light-dark(var(--blue-800), var(--blue-300));
+  --srp-more-accent-subtle: light-dark(#1e40af14, #93c5fd33);
 }
 :root[data-brand="blue"]:not([data-theme]), [data-brand="blue"]:not([data-theme]) {
   --accent: light-dark(var(--blue-600), #2b6af2);
   --fg-accent: light-dark(var(--blue-600), var(--blue-400));
   --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#2563eb14, #2b6af233);
-  --border-brand: light-dark(var(--blue-600), #2b6af2);
   --srp-more-accent: light-dark(var(--blue-800), var(--blue-300));
   --srp-more-fg-accent: light-dark(var(--blue-800), var(--blue-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--blue-950));
-  --srp-more-accent-subtle: light-dark(#1e40af14, #2b6af21f);
-  --srp-more-border-brand: light-dark(var(--blue-800), var(--blue-300));
+  --srp-more-accent-subtle: light-dark(#1e40af14, #93c5fd33);
 }
 :is([data-theme^="blue-"], [data-brand="blue"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: light-dark(var(--blue-600), #2b6af2);
   --fg-accent: light-dark(var(--blue-600), var(--blue-400));
   --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#2563eb14, #2b6af233);
-  --border-brand: light-dark(var(--blue-600), #2b6af2);
   --srp-more-accent: light-dark(var(--blue-800), var(--blue-300));
   --srp-more-fg-accent: light-dark(var(--blue-800), var(--blue-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--blue-950));
-  --srp-more-accent-subtle: light-dark(#1e40af14, #2b6af21f);
-  --srp-more-border-brand: light-dark(var(--blue-800), var(--blue-300));
+  --srp-more-accent-subtle: light-dark(#1e40af14, #93c5fd33);
 }
 :root[data-mode="auto"]:not([data-theme]), [data-mode="auto"]:not([data-theme]) { color-scheme: light dark; }
 :root[data-mode="light"]:not([data-theme]), [data-mode="light"]:not([data-theme]) { color-scheme: light; }
@@ -1248,7 +1238,6 @@
   --fg-accent: var(--srp-more-fg-accent);
   --fg-on-accent: var(--srp-more-fg-on-accent);
   --accent-subtle: var(--srp-more-accent-subtle);
-  --border-brand: var(--srp-more-border-brand);
 }
 @media (prefers-contrast: more) {
 :root:not([data-contrast="normal"]):not(#srp-more), :root:not([data-contrast="normal"]) [data-mode]:not([data-contrast="normal"], [data-contrast="normal"] *, #srp-more) {
@@ -1310,7 +1299,6 @@
   --fg-accent: var(--srp-more-fg-accent);
   --fg-on-accent: var(--srp-more-fg-on-accent);
   --accent-subtle: var(--srp-more-accent-subtle);
-  --border-brand: var(--srp-more-border-brand);
 }
 }
 [data-density="compact"] {

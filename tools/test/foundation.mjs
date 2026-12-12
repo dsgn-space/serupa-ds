@@ -238,13 +238,14 @@ for (const th of THEMES) for (const [fg, bg, need, , over] of PAIRS) {
   if (r < need) low.push(`${th}: ${fg} on ${bg}${over ? ` over ${over}` : ''} ${r.toFixed(2)}:1 (needs ${need})`);
 }
 check(`contrast: ${PAIRS.length} text, control and focus pairs pass WCAG in all ${THEMES.length} themes`, !low.length, low.slice(0, 8).join('; '));
-// An accent fill passes 3:1 on every surface by itself, or its edge (border-brand: the fill's own shade, or a darker one where the fill is too light, as in Yellow Light) does.
+// An accent fill passes 3:1 on every surface, in every theme but Yellow Light: the token plan keeps its yellow 500 fill
+// (1.9:1 on white) and has no separate edge (Diki, 12 December 2026).
 const bare = [];
 for (const th of THEMES) for (const bg of FILL_SURFACES) {
-  const r = ratio(resolve('accent', th), resolve(bg, th)), e = ratio(resolve('border-brand', th), resolve(bg, th));
-  if (Math.max(r, e) < 3) bare.push(`${th}: accent on ${bg} ${r.toFixed(2)}:1, border-brand ${e.toFixed(2)}:1`);
+  const r = ratio(resolve('accent', th), resolve(bg, th));
+  if (r < 3 && th !== 'yellow-light') bare.push(`${th}: accent on ${bg} ${r.toFixed(2)}:1`);
 }
-check(`an accent fill is 3:1 on ${FILL_SURFACES.length} surfaces in all ${THEMES.length} themes, by itself or with border-brand`, !bare.length, bare.slice(0, 8).join('; '));
+check(`an accent fill is 3:1 on ${FILL_SURFACES.length} surfaces in all ${THEMES.length} themes but Yellow Light`, !bare.length, bare.slice(0, 8).join('; '));
 // The resting field border's floor in each mode, over the surfaces a control sits on, is what Foundations ("Form
 // fields") and the ACR (1.4.11) say it is. Both still gave the numbers from before the backgrounds were restacked
 // (1.5:1 in dark, where black bg-sunken gives 1.39:1).

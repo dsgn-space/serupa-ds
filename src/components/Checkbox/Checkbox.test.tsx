@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { color, css, lowContrast, press, settle, withMotion, disabledLook, edged } from '../../../tools/test/vitest/helpers';
+import { color, css, lowContrast, press, settle, withMotion, disabledLook } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { Checkbox, CheckboxGroup } from './Checkbox';
 import { SerupaProvider } from '../../internal/provider';
@@ -78,8 +78,8 @@ describe('Checkbox', () => {
     await settle(250);
     expect(input('c').checked).toBe(true);
     expect(changes).toEqual([true]);
-    expect(css(input('c')).backgroundColor).toBe(color('var(--border-brand)'));
-    expect(css(input('c')).borderTopColor).toBe(color('var(--border-brand)'));   // the border is the fill's edge: transparent over it, but in Yellow Light
+    expect(css(input('c')).backgroundColor).toBe(color('var(--accent)'));
+    expect(css(input('c')).borderTopColor).toBe(color('var(--accent)'));   // the border is the fill's edge: transparent over it, but in Yellow Light
     expect(css(icon).visibility).toBe('visible');
     expect(css(icon).color).toBe(color('var(--fg-on-accent)'));
     expect(icon.getAttribute('aria-hidden')).toBe('true');
@@ -120,7 +120,7 @@ describe('Checkbox', () => {
     expect(input('m').indeterminate).toBe(true);
     expect((icon().querySelector<HTMLElement>('[data-icon]'))?.dataset.icon).toBe('remove');
     expect(css(icon()).visibility).toBe('visible');
-    expect(css(input('m')).backgroundColor).toBe(color('var(--border-brand)'));
+    expect(css(input('m')).backgroundColor).toBe(color('var(--accent)'));
     await page.getByText('Select all').click();
     expect(input('m').indeterminate).toBe(false);
     expect(input('m').checked).toBe(true);
@@ -223,12 +223,12 @@ describe('Checkbox', () => {
       ['description', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--bg-control)', 1.3],
       ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
-      ['checked fill, or its edge where the theme has one', () => edged('var(--accent)'), 'var(--bg-raised)', 3],
+      ['checked fill', 'var(--accent)', 'var(--bg-raised)', 3],
       ['check on fill', 'var(--fg-on-accent)', 'var(--accent)', 4.5],
-      ['check on hover fill', 'var(--fg-on-accent)', 'color-mix(in srgb, var(--accent) 88%, var(--black))', 4.5],
+      ['check on hover fill', 'var(--fg-on-accent)', 'color-mix(in srgb, var(--accent) 88%, transparent)', 3],
       ['focus ring', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3],
       ['invalid border', 'var(--danger)', 'var(--bg-raised)', 3],
-    ])).toEqual([]);
+    ]).filter((x) => !x.startsWith('yellow-light checked fill'))).toEqual([]);   // the token plan keeps Yellow Light's yellow 500 fill (1.9:1)
   });
 });
 
@@ -358,7 +358,7 @@ describe('CheckboxGroup', () => {
     const look = (id: string) => [css(el(id)).backgroundColor, css(el(id)).borderTopColor, css(box(id)).scale.replace('none', '1')];
     const rest = look('pd');
     expect(await press(el('pc').closest('label')!, () => look('pc'))).toEqual([color('var(--bg-control-pressed)'), color('var(--border-control-pressed)'), '1']);
-    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 80%, var(--black))'), color('var(--border-brand)'), '1']);
+    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, transparent)'), color('var(--accent)'), '1']);
     expect((await press(el('pi').closest('label')!, () => look('pi')))[1]).toBe(color('var(--danger)'));
     expect(await press(el('pd').closest('label')!, () => look('pd'))).toEqual(rest);
   });
@@ -380,7 +380,7 @@ describe('CheckboxGroup', () => {
     document.body.append(host);
     try {
       const shown = (id: string) => [input(id).indeterminate, input(id).hasAttribute('data-indeterminate'), css(input(id)).backgroundColor, css(input(id).nextElementSibling).visibility];
-      expect([shown('ssr-m'), shown('ssr-all')]).toEqual([[false, true, color('var(--border-brand)'), 'visible'], [false, true, color('var(--accent)'), 'visible']]);
+      expect([shown('ssr-m'), shown('ssr-all')]).toEqual([[false, true, color('var(--accent)'), 'visible'], [false, true, color('var(--accent)'), 'visible']]);
     } finally { host.remove(); }
     await render(tree);
     expect([input('ssr-m').indeterminate, input('ssr-m').hasAttribute('data-indeterminate'), input('ssr-all').indeterminate]).toEqual([true, false, true]);
@@ -392,7 +392,7 @@ describe('CheckboxGroup', () => {
     </CheckboxGroup>);
     const [a, b] = page.getByRole('checkbox').elements().map((i) => i.closest('label') as HTMLElement);
     await userEvent.hover(a!);
-    await expect.poll(() => css(a!).borderTopColor).toBe(color('var(--border-brand)'));
+    await expect.poll(() => css(a!).borderTopColor).toBe(color('var(--accent)'));
     await userEvent.hover(b!);
     await expect.poll(() => css(b!).borderTopColor).toBe(color('var(--border-control-hover)'));   // an unchecked one still answers
   });

@@ -129,14 +129,13 @@ Each is an optional override: set it on the page, a container or one switch. The
 | `--switch-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--switch-fill-disabled` | `fill-secondary` | Disabled: the fill, whatever its color when enabled. |
 | `--switch-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--switch-fill-state` | `black` | What a solid fill mixes toward on hover and pressed (black): the fill darkens under its text, so the text only gains contrast. |
 
 **States**
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--switch-fill-hover` | `0.88` | How much of the solid fill stays on hover (88%): the rest is black, so the fill darkens under its text and keeps its contrast in every theme. |
-| `--switch-fill-pressed` | `0.8` | How much of the solid fill stays while held down (80%), one step past hover: the rest is black. 80%, not less, keeps Yellow Light's dark text at 4.5:1. |
+| `--switch-fill-hover` | `0.88` | How much of the solid fill shows on hover (88% opacity), as the plan sets it: the surface shows through, so the fill lightens a little. |
+| `--switch-fill-pressed` | `0.76` | How much of the solid fill shows while held down (76% opacity), one step past hover. |
 
 **Shadow**
 

@@ -83,8 +83,8 @@ const any = Object.values(made)[0];
 if (any) {
   const missing = Object.entries(any.themes).flatMap(([th, v]) => shippedAliases.filter((a) => !(a in v)).map((a) => `${th}: ${a}`));
   t('the themes set every alias the shipped themes set', !missing.length, missing.join(', '));
-  t('only the brand aliases name the brand shades', !/--(?!acme-|srp-more-|accent|fg-on-accent|fg-accent|border-brand)[a-z-]+: var\(--acme-/.test(any.css) && BRAND_ALIASES.every((a) => any.css.includes(`--${a}:`)), '');
-  t('the CSS names no shipped brand hue for a brand alias', !/--(accent[a-z-]*|fg-on-accent|fg-accent|border-brand|srp-more-[a-z-]+): [^;]*--(blue|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|indigo|violet|purple|fuchsia|pink|rose)-/.test(any.css));
+  t('only the brand aliases name the brand shades', !/--(?!acme-|srp-more-|accent|fg-on-accent|fg-accent)[a-z-]+: var\(--acme-/.test(any.css) && BRAND_ALIASES.every((a) => any.css.includes(`--${a}:`)), '');
+  t('the CSS names no shipped brand hue for a brand alias', !/--(accent[a-z-]*|fg-on-accent|fg-accent|srp-more-[a-z-]+): [^;]*--(blue|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|indigo|violet|purple|fuchsia|pink|rose)-/.test(any.css));
 }
 for (const [name, why] of [['blue', 'a theme Serupa ships'], ['red', "a palette color's name"], ['Acme', "can't be a theme name"], ['9a', "can't be a theme name"]]) {
   let msg = '';

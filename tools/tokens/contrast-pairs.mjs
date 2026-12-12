@@ -100,15 +100,15 @@ const LISTED = [
 ];
 
 // An `accent` fill with no text on it (a checked box, a Switch that's on, a Progress, Slider or Meter fill, the selected
-// day) is 3:1 on each of these (WCAG 1.4.11), or the theme gives it a `border-brand` edge that is: Yellow Light's yellow
-// 500 is 1.9:1 on white inside a yellow 700 edge. tools/test/foundation.mjs checks it in every theme.
+// day) is 3:1 on each of these (WCAG 1.4.11) in every theme but Yellow Light, whose yellow 500 the token plan keeps
+// (1.9:1 on white). tools/test/foundation.mjs checks it in every theme.
 export const FILL_SURFACES = ['bg', 'bg-raised', 'bg-sunken'];
 
 // The surfaces a translucent fill (bg-control and its states, a fill, a tint) sits on: the page, a card and a recess.
 export const CONTROL_SURFACES = ['bg', 'bg-raised', 'bg-sunken'];
 
 // The surfaces a tint (accent-subtle and the status tints, 8% light · 20% dark) is measured over: the page and a card.
-// Over bg-sunken (zinc-50) text on a light tint falls to about 4.3–4.45:1; that gap is open in the token plan.
+// Over bg-sunken (zinc-50) status text on a light tint is about 4.3:1, so a tint is kept off bg-sunken (Diki, 12 December 2026).
 export const TINT_SURFACES = ['bg', 'bg-raised'];
 
 /** @type {Array<[string, string, number, string] | [string, string, number, string, string]>} */

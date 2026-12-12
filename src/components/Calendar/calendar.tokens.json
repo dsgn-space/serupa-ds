@@ -194,8 +194,8 @@
       },
       "edge-selected": {
         "$type": "color",
-        "$value": "{color.border-brand}",
-        "$description": "The selected day's 1px edge inside its fill (Yellow Light; transparent where the fill is 3:1 on the page)",
+        "$value": "{color.accent}",
+        "$description": "The selected day's 1px edge inside its fill: the fill's own color",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--calendar-edge-selected"

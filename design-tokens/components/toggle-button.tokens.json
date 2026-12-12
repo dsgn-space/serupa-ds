@@ -44,8 +44,8 @@
       },
       "text-pressed-held": {
         "$type": "color",
-        "$value": "{color.fg}",
-        "$description": "An on toggle's text while held down: fg, since the brand text would fall under 4.5:1 on the held fill (the tint with the fill-secondary layer).",
+        "$value": "{color.fg-accent}",
+        "$description": "An on toggle's text while held down: the brand text, as at rest.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--toggle-button-text-pressed-held"

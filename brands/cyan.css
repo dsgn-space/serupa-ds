@@ -6,47 +6,39 @@
   --fg-accent: var(--cyan-700);
   --fg-on-accent: var(--white);
   --accent-subtle: #0e749014;
-  --border-brand: var(--cyan-700);
   --srp-more-accent: var(--cyan-900);
   --srp-more-fg-accent: var(--cyan-900);
   --srp-more-fg-on-accent: var(--white);
   --srp-more-accent-subtle: #164e6314;
-  --srp-more-border-brand: var(--cyan-900);
 }
 [data-theme="cyan-dark"] {
   --accent: #1b7b97;
   --fg-accent: var(--cyan-400);
   --fg-on-accent: var(--white);
   --accent-subtle: #1b7b9733;
-  --border-brand: #1b7b97;
   --srp-more-accent: var(--cyan-300);
   --srp-more-fg-accent: var(--cyan-300);
   --srp-more-fg-on-accent: var(--cyan-950);
-  --srp-more-accent-subtle: #1b7b971f;
-  --srp-more-border-brand: var(--cyan-300);
+  --srp-more-accent-subtle: #67e8f933;
 }
 :root[data-brand="cyan"]:not([data-theme]), [data-brand="cyan"]:not([data-theme]) {
   --accent: light-dark(var(--cyan-700), #1b7b97);
   --fg-accent: light-dark(var(--cyan-700), var(--cyan-400));
   --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#0e749014, #1b7b9733);
-  --border-brand: light-dark(var(--cyan-700), #1b7b97);
   --srp-more-accent: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-fg-accent: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--cyan-950));
-  --srp-more-accent-subtle: light-dark(#164e6314, #1b7b971f);
-  --srp-more-border-brand: light-dark(var(--cyan-900), var(--cyan-300));
+  --srp-more-accent-subtle: light-dark(#164e6314, #67e8f933);
 }
 :is([data-theme^="cyan-"], [data-brand="cyan"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: light-dark(var(--cyan-700), #1b7b97);
   --fg-accent: light-dark(var(--cyan-700), var(--cyan-400));
   --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#0e749014, #1b7b9733);
-  --border-brand: light-dark(var(--cyan-700), #1b7b97);
   --srp-more-accent: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-fg-accent: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--cyan-950));
-  --srp-more-accent-subtle: light-dark(#164e6314, #1b7b971f);
-  --srp-more-border-brand: light-dark(var(--cyan-900), var(--cyan-300));
+  --srp-more-accent-subtle: light-dark(#164e6314, #67e8f933);
 }
 }

@@ -38,7 +38,7 @@
 }
 .srp-pagination__item:active:not(:disabled, [aria-disabled="true"], [data-current]) { background: var(--pagination-bg-pressed, var(--fill)); }
 .srp-pagination__item:focus-visible { outline: var(--focus-ring-width) solid var(--pagination-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
-.srp-pagination__item:where([data-current]) { background: var(--pagination-bg-current, var(--accent)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--pagination-edge-current, var(--border-brand)); color: var(--pagination-text-current, var(--fg-on-accent)); font-weight: var(--pagination-weight-current, var(--font-semibold)); cursor: default; }
+.srp-pagination__item:where([data-current]) { background: var(--pagination-bg-current, var(--accent)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--pagination-edge-current, var(--accent)); color: var(--pagination-text-current, var(--fg-on-accent)); font-weight: var(--pagination-weight-current, var(--font-semibold)); cursor: default; }
 .srp-pagination__item:disabled, .srp-pagination__item[aria-disabled="true"] { color: var(--pagination-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-pagination__ellipsis { display: inline-flex; align-items: center; justify-content: center; min-width: var(--srp-pagination-size); height: var(--srp-pagination-size); color: var(--pagination-ellipsis, var(--fg-secondary)); -webkit-user-select: none; user-select: none; }
 /* With total and pageSize (O7): the summary, muted, then the pages at the end of the row. When both don't fit on

@@ -101,7 +101,7 @@ Each is an optional override: set it on the page, a container or one progress in
 | `--progress-fill-danger` | `danger` | The done part, tone="danger". |
 | `--progress-label-color` | `fg` | The label above the bar. |
 | `--progress-value-color` | `fg-secondary` | The value (45%) next to the label or inside the ring (4.5:1 on surface). |
-| `--progress-fill-edge` | `border-brand` | The bar's and the ring's 1px edge (Yellow Light; transparent where the fill is 3:1 on the page) |
+| `--progress-fill-edge` | `accent` | The bar's and the ring's 1px edge: the fill's own color |
 
 **Sizing**
 

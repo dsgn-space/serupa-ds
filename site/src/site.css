@@ -202,7 +202,8 @@ ol.site-list { list-style: decimal; }
 /* ── The front page's bands ──────────────────────────────────────────────────────────────────────────────────── */
 .site-hero { display: grid; gap: var(--spacing-12); align-items: center; }
 .site-hero__text { min-inline-size: 0; }
-.site-hero__art { min-inline-size: 0; padding: var(--spacing-4); border: var(--border-width-1) solid var(--border); border-radius: var(--radius-container); background: var(--bg-sunken); }
+/* The page color, not bg-sunken: the status badges here are tints, and the token plan keeps tints off bg-sunken. */
+.site-hero__art { min-inline-size: 0; padding: var(--spacing-4); border: var(--border-width-1) solid var(--border); border-radius: var(--radius-container); background: var(--bg); }
 .site-hero__switch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-3); margin-block-end: var(--spacing-4); }
 .site-hero__hint { color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .site-hero__cards { display: grid; gap: var(--spacing-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); align-items: start; }
@@ -259,7 +260,8 @@ ol.site-list { list-style: decimal; }
 .site-showcase__summary { max-inline-size: var(--container-2xl); margin-block-start: var(--spacing-1); color: var(--fg-muted); line-height: var(--leading-relaxed); }
 
 .site-themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--spacing-6); margin-block-end: var(--spacing-8); padding: 0; list-style: none; }
-.site-theme { block-size: 100%; padding: var(--spacing-6); border: var(--border-width-1) solid var(--border); border-radius: var(--radius-container); background: var(--bg-sunken); color: var(--fg); }
+/* The page color, not bg-sunken: the samples hold status tints, which the token plan keeps off bg-sunken. */
+.site-theme { block-size: 100%; padding: var(--spacing-6); border: var(--border-width-1) solid var(--border); border-radius: var(--radius-container); background: var(--bg); color: var(--fg); }
 .site-theme__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-3); margin-block-end: var(--spacing-6); }
 .site-theme__name { font-size: var(--text-xl); line-height: var(--text-xl--line-height); }
 .site-sample { display: flex; flex-direction: column; gap: var(--spacing-4); }

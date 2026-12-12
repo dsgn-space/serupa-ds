@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { THEMES, color, contrast, css, withMotion, splitWords, seen } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, withMotion, splitWords, seen, planFill } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { Meter, meterState } from './Meter';
@@ -165,7 +165,7 @@ describe('Meter', () => {
       for (const sel of ['#p .srp-meter__label', '#p .srp-meter__value']) { const r = contrast(css(document.querySelector(sel)).color, 'var(--bg-raised)'); n++; if (r < 4.5) low.push(`${th} ${sel} ${r.toFixed(2)}`); }
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
-    expect([low, n]).toEqual([[], 36]);
+    expect([planFill(low), n]).toEqual([[], 36]);
   });
 
   test('--meter-fill-poor overrides one meter', async () => {

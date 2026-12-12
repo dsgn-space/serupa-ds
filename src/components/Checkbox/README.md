@@ -179,15 +179,14 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | `--checkbox-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--checkbox-fill-disabled` | `fill-secondary` | Disabled: the fill, whatever its color when enabled. |
 | `--checkbox-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--checkbox-edge-checked` | `border-brand` | A checked box's edge (Yellow Light; transparent where the fill is 3:1 on the page) |
-| `--checkbox-fill-state` | `black` | What a solid fill mixes toward on hover and pressed (black): the fill darkens under its text, so the text only gains contrast. |
+| `--checkbox-edge-checked` | `accent` | A checked box's edge: the fill's own color |
 
 **States**
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--checkbox-fill-hover` | `0.88` | How much of the solid fill stays on hover (88%): the rest is black, so the fill darkens under its text and keeps its contrast in every theme. |
-| `--checkbox-fill-pressed` | `0.8` | How much of the solid fill stays while held down (80%), one step past hover: the rest is black. 80%, not less, keeps Yellow Light's dark text at 4.5:1. |
+| `--checkbox-fill-hover` | `0.88` | How much of the solid fill shows on hover (88% opacity), as the plan sets it: the surface shows through, so the fill lightens a little. |
+| `--checkbox-fill-pressed` | `0.76` | How much of the solid fill shows while held down (76% opacity), one step past hover. |
 
 **Sizing**
 

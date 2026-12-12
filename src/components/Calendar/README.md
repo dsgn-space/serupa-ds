@@ -137,7 +137,7 @@ Each is an optional override: set it on the page, a container or one calendar. T
 | `--calendar-range-color` | `fg` | Their numbers (4.5:1 on range-bg). |
 | `--calendar-focus-ring` | `fg-accent` | A day's keyboard focus ring. |
 | `--calendar-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--calendar-edge-selected` | `border-brand` | The selected day's 1px edge inside its fill (Yellow Light; transparent where the fill is 3:1 on the page) |
+| `--calendar-edge-selected` | `accent` | The selected day's 1px edge inside its fill: the fill's own color |
 
 **Sizing**
 

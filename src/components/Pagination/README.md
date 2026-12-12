@@ -124,7 +124,7 @@ Each is an optional override: set it on the page, a container or one pagination.
 | `--pagination-focus-ring` | `fg-accent` | The keyboard focus ring. |
 | `--pagination-summary` | `fg-secondary` | The summary with total and pageSize, "21–30 of 245" (4.5:1 on surface). |
 | `--pagination-text-disabled` | `fg-tertiary` | Previous or next when there's no page that way (3:1 or more on the page). |
-| `--pagination-edge-current` | `border-brand` | The current page's 1px edge inside its fill (Yellow Light; transparent where the fill is 3:1 on the page) |
+| `--pagination-edge-current` | `accent` | The current page's 1px edge inside its fill: the fill's own color |
 
 **Type**
 

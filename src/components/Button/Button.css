@@ -64,8 +64,8 @@
 /* A solid fill keeps its own color and darkens on hover (88% of it, the rest black) and pressed (80%), so its text
    only gains contrast. A button given its own background (--button-primary-bg) does the same with that color. The on-dark and on-light buttons set their own steps in
    --srp-btn-hover and --srp-btn-pressed. */
-@media (hover: hover) { .srp-btn--primary:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--srp-btn-hover, color-mix(in srgb, var(--button-primary-bg, var(--accent)) calc(var(--button-fill-hover, 0.88) * 100%), var(--button-fill-state, var(--black)))); } }
-.srp-btn--primary:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--srp-btn-pressed, color-mix(in srgb, var(--button-primary-bg, var(--accent)) calc(var(--button-fill-pressed, 0.8) * 100%), var(--button-fill-state, var(--black)))); }
+@media (hover: hover) { .srp-btn--primary:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--srp-btn-hover, color-mix(in srgb, var(--button-primary-bg, var(--accent)) calc(var(--button-fill-hover, 0.88) * 100%), transparent)); } }
+.srp-btn--primary:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--srp-btn-pressed, color-mix(in srgb, var(--button-primary-bg, var(--accent)) calc(var(--button-fill-pressed, 0.76) * 100%), transparent)); }
 
 .srp-btn--outline { background-color: var(--button-outline-bg, var(--bg-control)); color: var(--button-outline-text, var(--fg)); border-color: var(--button-outline-border, var(--separator)); }   /* border-elevated: zinc-200 like border in light; in dark a step above the raised fill (border would match it and vanish) */
 @media (hover: hover) { .srp-btn--outline:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-outline-bg-hover, var(--bg-neutral)); } }
@@ -73,7 +73,7 @@
 
 .srp-btn--secondary { background-color: var(--button-secondary-bg, var(--bg-control)); color: var(--button-secondary-text, var(--fg-accent)); border-color: var(--button-secondary-border, var(--fg-accent)); }   /* an outline in the brand color */
 @media (hover: hover) { .srp-btn--secondary:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-secondary-bg-hover, var(--accent-subtle)); } }
-.srp-btn--secondary:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-secondary-bg-hover, var(--accent-subtle)); background-image: linear-gradient(var(--button-secondary-bg-pressed, var(--fill-secondary)), var(--button-secondary-bg-pressed, var(--fill-secondary))); color: var(--button-secondary-text-pressed, var(--fg)); }   /* held, the label turns fg: the brand text would fall under 4.5:1 on the darker fill */
+.srp-btn--secondary:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-secondary-bg-hover, var(--accent-subtle)); background-image: linear-gradient(var(--button-secondary-bg-pressed, var(--fill-secondary)), var(--button-secondary-bg-pressed, var(--fill-secondary))) }
 
 .srp-btn--ghost { background-color: var(--button-ghost-bg, transparent); color: var(--button-ghost-text, var(--fg)); }
 @media (hover: hover) { .srp-btn--ghost:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-ghost-bg-hover, var(--bg-neutral)); } }
@@ -113,9 +113,9 @@
 .srp-btn--destructive { --srp-btn-ring: var(--button-destructive-focus-ring, var(--danger)); }
 .srp-btn--primary.srp-btn--destructive { background-color: var(--button-destructive-primary-bg, var(--danger)); color: var(--button-destructive-primary-text, var(--white)); }
 /* stylelint-disable-next-line serupa/no-raw-value -- 100% turns the fill opacity token (a number) into the percentage color-mix() takes */
-@media (hover: hover) { .srp-btn--primary.srp-btn--destructive:hover:not(:disabled, [aria-disabled="true"]) { background-color: color-mix(in srgb, var(--button-destructive-primary-bg, var(--danger)) calc(var(--button-fill-hover, 0.88) * 100%), var(--button-fill-state, var(--black))); } }
+@media (hover: hover) { .srp-btn--primary.srp-btn--destructive:hover:not(:disabled, [aria-disabled="true"]) { background-color: color-mix(in srgb, var(--button-destructive-primary-bg, var(--danger)) calc(var(--button-fill-hover, 0.88) * 100%), transparent); } }
 /* stylelint-disable-next-line serupa/no-raw-value -- 100% turns the fill opacity token (a number) into the percentage color-mix() takes */
-.srp-btn--primary.srp-btn--destructive:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: color-mix(in srgb, var(--button-destructive-primary-bg, var(--danger)) calc(var(--button-fill-pressed, 0.8) * 100%), var(--button-fill-state, var(--black))); }
+.srp-btn--primary.srp-btn--destructive:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: color-mix(in srgb, var(--button-destructive-primary-bg, var(--danger)) calc(var(--button-fill-pressed, 0.76) * 100%), transparent); }
 .srp-btn--secondary.srp-btn--destructive { background-color: var(--button-destructive-secondary-bg, var(--bg-control)); color: var(--button-destructive-secondary-text, var(--fg-danger)); border-color: var(--button-destructive-secondary-border, var(--danger)); }
 @media (hover: hover) { .srp-btn--secondary.srp-btn--destructive:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-destructive-secondary-bg-hover, var(--danger-subtle)); } }
 .srp-btn--secondary.srp-btn--destructive:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-destructive-secondary-bg-hover, var(--danger-subtle)); background-image: linear-gradient(var(--button-destructive-secondary-bg-pressed, var(--fill-secondary)), var(--button-destructive-secondary-bg-pressed, var(--fill-secondary))); color: var(--button-destructive-secondary-text, var(--fg-danger)); }

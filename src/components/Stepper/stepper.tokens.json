@@ -164,8 +164,8 @@
       },
       "edge-active": {
         "$type": "color",
-        "$value": "{color.border-brand}",
-        "$description": "The current and complete steps' edge and the complete connector's, inside their fill (Yellow Light; transparent where the fill is 3:1 on the page)",
+        "$value": "{color.accent}",
+        "$description": "The current and complete steps' edge and the complete connector's: the fill's own color",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--stepper-edge-active"

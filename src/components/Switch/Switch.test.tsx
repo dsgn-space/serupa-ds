@@ -134,14 +134,14 @@ describe('Switch', () => {
     expect(i.checked).toBe(true);
   });
 
-  test('hover: off, the track takes track-hover; on, the accent at 88% toward black', async () => {
+  test('hover: off, the track takes track-hover; on, the accent at 88% opacity', async () => {
     await setup();
     await userEvent.hover(el('bad'));
     await expect.poll(() => box('bad').bg).toBe(color('var(--bg-control-sunken-hover)'));
     expect(box('bad').bg).toBe(color('var(--bg-control-sunken-hover)'));
     await away();
     await userEvent.hover(el('lg'));
-    await expect.poll(() => box('lg').bg).toBe(color('color-mix(in srgb, var(--accent) 88%, var(--black))'));
+    await expect.poll(() => box('lg').bg).toBe(color('color-mix(in srgb, var(--accent) 88%, transparent)'));
     await away();
   });
 
@@ -355,7 +355,7 @@ describe('Switch', () => {
     fresh();
     expect(await press(el('ps').closest('label')!, () => look('ps'))).toEqual([color('var(--bg-control-sunken-pressed)'), '1', '16px', '4px', 2, 18]);
     fresh();
-    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 80%, var(--black))'), '1', '16px', '-4px', 18, 2]);
+    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, transparent)'), '1', '16px', '-4px', 18, 2]);
     fresh();
     expect(await press(el('pd').closest('label')!, () => look('pd'))).toEqual(rest);
   });

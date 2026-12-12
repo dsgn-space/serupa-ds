@@ -114,7 +114,7 @@ Each is an optional override: set it on the page, a container or one carousel. T
 | `--carousel-dot-pressed` | `fg` | A dot while it's held down, a step past hover. |
 | `--carousel-dot-active` | `accent` | The current slide's dot. |
 | `--carousel-focus-ring` | `fg-accent` | A dot's keyboard focus ring. |
-| `--carousel-dot-edge-active` | `border-brand` | The current dot's 1px edge inside its fill (Yellow Light; transparent where the fill is 3:1 on the page) |
+| `--carousel-dot-edge-active` | `accent` | The current dot's 1px edge inside its fill: the fill's own color |
 | `--carousel-radius` | `radius-container` | The slides' corners (12px). |
 | `--carousel-dot-size` | `spacing-2` | A dot's size (8px). |
 | `--carousel-dot-width-active` | `spacing-6` | The current dot's width (24px). |

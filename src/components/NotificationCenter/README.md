@@ -126,7 +126,7 @@ Each is an optional override: set it on the page, a container or one Notificatio
 | `--notification-center-icon-warning` | `fg-warning` | The warning tone's icon. |
 | `--notification-center-icon-danger` | `fg-danger` | The danger tone's icon. |
 | `--notification-center-focus-ring` | `fg-accent` | The ring around a notification (or the empty line) focused after "Mark as read". |
-| `--notification-center-unread-edge` | `border-brand` | The unread dot's 1px edge (Yellow Light; transparent where the fill is 3:1 on the page) |
+| `--notification-center-unread-edge` | `accent` | The unread dot's 1px edge: the fill's own color |
 | `--notification-center-row-padding` | `spacing-3` | Space above and below each notification (12px). |
 | `--notification-center-unread-weight` | `font-semibold` | An unread notification's title. |
 <!-- token-table:end -->

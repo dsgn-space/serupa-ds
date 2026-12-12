@@ -275,7 +275,6 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-secondary-bg` | `bg-control` | Secondary background. |
 | `--button-secondary-bg-hover` | `accent-subtle` | Secondary background on hover. |
 | `--button-secondary-text` | `fg-accent` | Secondary text and icons. |
-| `--button-secondary-text-pressed` | `fg` | Secondary text and icons while held down: fg, since the brand text would fall under 4.5:1 on the held fill (the tint with the fill-secondary layer). |
 | `--button-secondary-border` | `fg-accent` | Secondary border. |
 | `--button-secondary-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
 | `--button-outline-bg` | `bg-control` | Outline background. |
@@ -313,14 +312,13 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-on-dark-text` | `black` | surface="dark": a primary button's text, on the ink. |
 | `--button-on-light` | `black` | surface="light": the ink every variant is drawn in over light media. |
 | `--button-on-light-text` | `white` | surface="light": a primary button's text, on the ink. |
-| `--button-fill-state` | `black` | What a solid fill mixes toward on hover and pressed (black): the fill darkens under its text, so the text only gains contrast. |
 
 **States**
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--button-fill-hover` | `0.88` | How much of the solid fill stays on hover (88%): the rest is black, so the fill darkens under its text and keeps its contrast in every theme. |
-| `--button-fill-pressed` | `0.8` | How much of the solid fill stays while held down (80%), one step past hover: the rest is black. 80%, not less, keeps Yellow Light's dark text at 4.5:1. |
+| `--button-fill-hover` | `0.88` | How much of the solid fill shows on hover (88% opacity), as the plan sets it: the surface shows through, so the fill lightens a little. |
+| `--button-fill-pressed` | `0.76` | How much of the solid fill shows while held down (76% opacity), one step past hover. |
 
 **Spacing**
 

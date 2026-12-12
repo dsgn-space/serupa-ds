@@ -234,8 +234,8 @@
       },
       "dot-edge": {
         "$type": "color",
-        "$value": "{color.border-brand}",
-        "$description": "A primary dot's 1px edge (Yellow Light; transparent where the fill is 3:1 on the page)",
+        "$value": "{color.accent}",
+        "$description": "A primary dot's 1px edge: the fill's own color",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--timeline-dot-edge"

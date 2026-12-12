@@ -75,7 +75,7 @@
 .srp-period-picker__period:focus { outline: none; }
 .srp-period-picker__period:focus-visible { outline: var(--focus-ring-width) solid var(--period-picker-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
 .srp-period-picker__period:where([data-current]) { color: var(--period-picker-current, var(--fg-accent)); font-weight: var(--font-semibold); }
-.srp-period-picker__period:where([data-selected]) { background: var(--period-picker-bg-selected, var(--accent)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--period-picker-edge-selected, var(--border-brand)); color: var(--period-picker-text-selected, var(--fg-on-accent)); }
+.srp-period-picker__period:where([data-selected]) { background: var(--period-picker-bg-selected, var(--accent)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--period-picker-edge-selected, var(--accent)); color: var(--period-picker-text-selected, var(--fg-on-accent)); }
 .srp-period-picker__period:where([data-disabled]) { color: var(--period-picker-text-disabled, var(--fg-tertiary)); text-decoration: line-through; cursor: var(--cursor-disabled); }
 @media (forced-colors: active) {
   .srp-period-picker__panel { border-color: CanvasText; }

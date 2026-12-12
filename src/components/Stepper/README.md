@@ -157,7 +157,7 @@ Each is an optional override: set it on the page, a container or one stepper. Th
 | `--stepper-connector` | `separator-strong` | The line to an upcoming step. |
 | `--stepper-connector-complete` | `accent` | The line after a completed step. |
 | `--stepper-focus-ring` | `fg-accent` | A clickable step's keyboard focus ring. |
-| `--stepper-edge-active` | `border-brand` | The current and complete steps' edge and the complete connector's, inside their fill (Yellow Light; transparent where the fill is 3:1 on the page) |
+| `--stepper-edge-active` | `accent` | The current and complete steps' edge and the complete connector's: the fill's own color |
 
 **Sizing**
 

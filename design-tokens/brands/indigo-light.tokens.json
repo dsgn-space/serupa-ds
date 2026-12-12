@@ -38,16 +38,6 @@
           "cssVar": "--accent-subtle"
         }
       }
-    },
-    "border-brand": {
-      "$type": "color",
-      "$value": "{color.indigo-600}",
-      "$description": "Alias. The 1px edge inside an accent fill: a checked box or radio, the selected day or page, a Progress, Meter or Slider fill. The fill's own color in every theme but Yellow Light, where the yellow-500 fill is under 3:1 on white and the edge is yellow-700. Other brand edges, lines and rings use `fg-accent`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--border-brand"
-        }
-      }
     }
   }
 }

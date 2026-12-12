@@ -81,6 +81,6 @@ await t('no-accent-on-current: a current row marked by the fill, a neutral line 
 await t('no-accent-on-current: the accent on a selected, current, active or highlighted item is flagged, bare, as a default, and behind an old token name', layered(`.srp-x__item[aria-current="page"] { box-shadow: inset var(--border-width-2) 0 0 var(--x-item-indicator, var(--accent)); }
 .srp-x__tab[aria-selected="true"]::after { background: var(--accent); }
 .srp-x__link--active { color: var(--x-text-active, var(--x-active-text, var(--fg-accent))); }
-.srp-x__option--highlighted { border-color: var(--x-option-edge, var(--border-brand)); }`), ['serupa/no-accent-on-current', 'serupa/no-accent-on-current', 'serupa/no-accent-on-current', 'serupa/no-accent-on-current'], NA);
+.srp-x__option--highlighted { border-color: var(--x-option-edge, var(--accent)); }`), ['serupa/no-accent-on-current', 'serupa/no-accent-on-current', 'serupa/no-accent-on-current', 'serupa/no-accent-on-current'], NA);
 
 done(report('Stylelint rules', R));

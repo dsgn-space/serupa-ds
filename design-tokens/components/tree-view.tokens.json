@@ -134,8 +134,8 @@
       },
       "check-edge-checked": {
         "$type": "color",
-        "$value": "{color.border-brand}",
-        "$description": "A checked box's edge (Yellow Light; transparent where the fill is 3:1 on the page)",
+        "$value": "{color.accent}",
+        "$description": "A checked box's edge: the fill's own color",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--tree-view-check-edge-checked"

@@ -10,7 +10,7 @@
 @layer srp.components {
 .srp-progress {
   --srp-progress-fill: var(--progress-fill, var(--accent));
-  --srp-progress-edge: var(--progress-fill-edge, var(--border-brand));   /* the primary fill's edge, for a theme whose primary is under 3:1 on the page (Yellow Light); transparent elsewhere, and for the other tones */
+  --srp-progress-edge: var(--progress-fill-edge, var(--accent));   /* the primary fill's edge, the fill's own color; transparent for the other tones */
   --srp-progress-h: var(--progress-height-md, var(--spacing-2));
   --srp-progress-ring: var(--progress-circle-md, var(--spacing-10));
   color: var(--progress-label-color, var(--fg)); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height);

@@ -125,7 +125,7 @@ Each is an optional override: set it on the page, a container or one slider. The
 | `--slider-fill` | `accent` | The selected part of the track. |
 | `--slider-thumb-bg` | `bg-control` | The thumb's inside. |
 | `--slider-thumb-under` | `bg` | The surface the thumb's translucent fill is drawn over, so the thumb hides the track under it. Unset, it takes the fill behind the slider (--surface-behind). |
-| `--slider-thumb-border` | `border-brand` | The thumb's ring (3:1 on the surface). |
+| `--slider-thumb-border` | `accent` | The thumb's ring (3:1 on the surface). |
 | `--slider-focus-ring` | `fg-accent` | The thumb's keyboard focus ring. |
 | `--slider-invalid` | `danger` | The fill and the thumb's ring when invalid. |
 | `--slider-mark` | `bg` | A mark's tick on the fill: a cut in the color of the surface behind the slider. |
@@ -135,7 +135,7 @@ Each is an optional override: set it on the page, a container or one slider. The
 | `--slider-value-text` | `fg-inverse` | showValue's text (4.5:1 on value-bg). |
 | `--slider-fill-disabled` | `fill-secondary` | Disabled: the fill, whatever its color when enabled. |
 | `--slider-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--slider-fill-edge` | `border-brand` | The filled range's and the thumb's 1px edge (Yellow Light; transparent where the fill is 3:1 on the page) |
+| `--slider-fill-edge` | `accent` | The filled range's and the thumb's 1px edge: the fill's own color |
 
 **Sizing**
 

@@ -147,7 +147,8 @@ describe('Contrast axis', () => {
     ...['success', 'warning', 'info'].map((s): [string, string, string, number] => [`${s} icon`, `var(--fg-${s})`, 'var(--bg-raised)', 4.5]),
     // The brand (V6 phase 2): each brand's own stronger shade, for links, the secondary button and the focus ring.
     ['brand text', 'var(--fg-accent)', 'var(--bg-raised)', 7],
-    ['brand text on its tint', 'var(--fg-accent)', 'var(--accent-subtle)', 7],
+    // On its tint brand text keeps AA, not 7:1: the plan's 20% tint of the stronger dark shade leaves 5.2:1 (Diki, 12 December 2026).
+    ['brand text on its tint', 'var(--fg-accent)', 'var(--accent-subtle)', 4.5],
     ['primary button text', 'var(--fg-on-accent)', 'var(--accent)', 7],
     ['focus ring', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 4.5],
   ];
@@ -377,7 +378,7 @@ describe('Density axis', () => {
     expect(varied.filter(([g]) => g !== 'color').map(([, t]) => t.name)).toEqual([]);
     const hue = (v: string) => /^\{(?!zinc|slate|gray|neutral|stone)[a-z]+-\d+\}$/.test(v);
     // A dark theme's fills are its light theme's shades, a little lighter: colors between two palette steps (ADR-0026).
-    const darkFill = (t: Tok, mode: string, v: string) => mode === 'dark' && ['border-brand', 'accent'].includes(t.name) && /^#[0-9a-f]{6}$/.test(v);
+    const darkFill = (t: Tok, mode: string, v: string) => mode === 'dark' && ['accent'].includes(t.name) && /^#[0-9a-f]{6}$/.test(v);
     // accent-subtle is the theme's accent at 8% · 20% (tools/tokens/tints.mjs), so its values are translucent hex.
     const subtle = (t: Tok, v: string) => t.name === 'accent-subtle' && /^#[0-9a-f]{8}$/.test(v);
     const wrong: string[] = [];
@@ -388,11 +389,11 @@ describe('Density axis', () => {
     expect(wrong).toEqual([]);
     // Only the brand's own aliases differ from one brand to the next: the neutrals, the statuses and the charts don't.
     const brandOf = (t: Tok, mode: string) => new Set(Object.entries(per(t)!).filter(([th]) => th.endsWith(mode)).map(([, x]) => x)).size > 1;
-    expect(varied.filter(([, t]) => brandOf(t, 'light') || brandOf(t, 'dark')).map(([, t]) => t.name).sort()).toEqual(['accent', 'accent-subtle', 'border-brand', 'fg-accent', 'fg-on-accent']);
+    expect(varied.filter(([, t]) => brandOf(t, 'light') || brandOf(t, 'dark')).map(([, t]) => t.name).sort()).toEqual(['accent', 'accent-subtle', 'fg-accent', 'fg-on-accent']);
     // Each brand's own aliases read its own ramp (fuchsia's hover was violet); a dark fill written as a color is held to
     // its light shade by tools/test/brand.mjs.
     const offHue: string[] = [];
-    for (const [, t] of varied) if (['border-brand', 'accent', 'fg-accent'].includes(t.name)) for (const [th, v] of Object.entries(per(t)!)) {
+    for (const [, t] of varied) if (['accent', 'fg-accent'].includes(t.name)) for (const [th, v] of Object.entries(per(t)!)) {
       const ramp = /^\{([a-z]+)-\d+\}$/.exec(v)?.[1];
       if (ramp && !/^(zinc|slate|gray|neutral|stone)$/.test(ramp) && ramp !== th.replace(/-(light|dark)$/, '')) offHue.push(`${t.name} ${th}: ${v}`);
     }
