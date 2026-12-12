@@ -41,7 +41,7 @@
 /* A hairline just inside the photo's edge (picture-edge), so a face on white keeps its circle on a white page. */
 .srp-avatar__img {
   width: var(--sizing-full); height: var(--sizing-full); object-fit: cover; border-radius: inherit;
-  outline: var(--outline-width-1) solid var(--avatar-edge, var(--picture-edge)); outline-offset: calc(var(--spacing-0) - var(--outline-width-1));
+  outline: var(--outline-width-1) solid var(--avatar-edge, var(--separator)); outline-offset: calc(var(--spacing-0) - var(--outline-width-1));
 }
 /* A late picture (still loading after quickArrival) lies over the initials or the icon, which fade in under it. When
    it arrives it fades in over them, and they go once it has. Reduced motion: they swap at once. */
@@ -69,7 +69,7 @@
 .srp-avatar__status--away, .srp-avatar__status--offline { background: var(--avatar-ring, var(--surface-behind, var(--bg))); border: var(--avatar-ring-width, var(--border-width-2)) solid var(--srp-avatar-st); }
 .srp-avatar__status--away { --srp-avatar-st: var(--avatar-status-away, var(--bg-warning)); }
 .srp-avatar__status--away::after { width: var(--srp-avatar-inner); height: var(--srp-avatar-inner); background: var(--srp-avatar-st); }
-.srp-avatar__status--offline { --srp-avatar-st: var(--avatar-status-offline, var(--border-strong)); }
+.srp-avatar__status--offline { --srp-avatar-st: var(--avatar-status-offline, var(--separator-strong)); }
 @media (forced-colors: active) {
   .srp-avatar__frame { border: var(--border-width-1) solid CanvasText; }
   .srp-avatar__img { outline: none; }

@@ -11,7 +11,7 @@
   position: relative; display: inline-flex; align-items: center; flex-shrink: 0; align-self: stretch;
   gap: var(--phone-input-gap, var(--spacing-1));
   padding-inline: var(--srp-input-px) var(--phone-input-gap, var(--spacing-1));
-  border-inline-end: var(--input-border-width, var(--border-width-1)) solid var(--phone-input-divider, var(--border-control));   /* the field's own edge colour: --border all but vanishes on the field in dark */
+  border-inline-end: var(--input-border-width, var(--border-width-1)) solid var(--phone-input-divider, var(--separator-strong));   /* the field's own edge colour: --border all but vanishes on the field in dark */
   border-start-start-radius: inherit; border-end-start-radius: inherit;
   color: var(--phone-input-dial, var(--fg)); font-variant-numeric: tabular-nums; cursor: var(--cursor-interactive); touch-action: manipulation;
   transition: background-color var(--motion-hover) var(--ease-move);
@@ -37,14 +37,14 @@
   width: var(--spacing-72); max-width: calc(var(--sizing-full) - var(--spacing-4));
   display: flex; flex-direction: column; max-height: var(--phone-input-listbox-max-height, var(--spacing-80)); overflow: hidden;
   margin: var(--spacing-0); padding: var(--spacing-1);
-  border: var(--border-width-1) solid var(--phone-input-listbox-border, var(--border-raised)); border-radius: var(--phone-input-listbox-radius, var(--radius-surface));
+  border: var(--border-width-1) solid var(--phone-input-listbox-border, var(--separator)); border-radius: var(--phone-input-listbox-radius, var(--radius-surface));
   background: var(--phone-input-listbox-bg, var(--bg-overlay)); --surface-behind: var(--phone-input-listbox-bg, var(--bg-overlay)); box-shadow: var(--phone-input-listbox-shadow, var(--elevation-overlay));
   color: var(--phone-input-option-color, var(--fg)); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-normal); text-align: start; cursor: default;
 }
 .srp-phone-input__popup[hidden] { display: none; }
 .srp-phone-input__search-box {
   display: flex; align-items: center; gap: var(--spacing-2); flex: none; min-height: var(--control-height-md);
-  margin-block-end: var(--spacing-1); padding-inline: var(--spacing-2); border-block-end: var(--border-width-1) solid var(--phone-input-listbox-border, var(--border-raised));
+  margin-block-end: var(--spacing-1); padding-inline: var(--spacing-2); border-block-end: var(--border-width-1) solid var(--phone-input-listbox-border, var(--separator));
 }
 .srp-phone-input__search-icon { flex: none; font-size: var(--spacing-4); color: var(--phone-input-muted, var(--fg-muted)); }
 .srp-phone-input__search { flex: auto; min-width: var(--spacing-0); margin: var(--spacing-0); padding: var(--spacing-0); border: 0; background: transparent; color: inherit; font: inherit; outline: none; }

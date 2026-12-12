@@ -24,7 +24,7 @@
       },
       "item-border": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "A row's border.",
         "$extensions": {
           "com.serupa": {

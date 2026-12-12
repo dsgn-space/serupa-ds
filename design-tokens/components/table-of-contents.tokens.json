@@ -34,7 +34,7 @@
       },
       "line": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The line along the links.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "dash": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "The rail's dashes (decorative: the links are in its panel).",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "panel-border": {
         "$type": "color",
-        "$value": "{color.border-raised}",
+        "$value": "{color.separator}",
         "$description": "The rail's panel's edge.",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "panel-divider": {
         "$type": "color",
-        "$value": "{color.border-raised}",
+        "$value": "{color.separator}",
         "$description": "What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished",
         "$extensions": {
           "com.serupa": {

@@ -34,7 +34,7 @@
       },
       "divider": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The hairline between items with dividers.",
         "$extensions": {
           "com.serupa": {

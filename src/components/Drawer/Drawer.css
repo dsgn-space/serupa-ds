@@ -43,7 +43,7 @@
   box-sizing: border-box; display: flex; flex-direction: column; gap: var(--drawer-gap, var(--spacing-4));
   width: var(--srp-drawer-width); max-width: var(--sizing-full); height: var(--sizing-full);
   padding: var(--drawer-padding, var(--space-surface));
-  background: var(--drawer-bg, var(--bg-overlay)); --surface-behind: var(--drawer-bg, var(--bg-overlay)); --border: var(--drawer-divider, var(--border-raised));
+  background: var(--drawer-bg, var(--bg-overlay)); --surface-behind: var(--drawer-bg, var(--bg-overlay)); --border: var(--drawer-divider, var(--separator));
   --srp-row-hover: var(--drawer-row-bg-hover, var(--fill-secondary));   /* a List or InlineEdit row in it, hovered or selected */
   box-shadow: var(--drawer-shadow, var(--srp-drawer-shadow, var(--elevation-modal)));
   position: relative;
@@ -133,7 +133,7 @@
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--spacing-2); flex-shrink: 0;
   margin: var(--spacing-0) calc(var(--spacing-0) - var(--drawer-padding, var(--space-surface))) calc(var(--spacing-0) - var(--drawer-padding, var(--space-surface)));
   padding: var(--spacing-4) var(--drawer-padding, var(--space-surface));
-  border-top: var(--drawer-border-width, var(--border-width-1)) solid var(--drawer-border, var(--border));
+  border-top: var(--drawer-border-width, var(--border-width-1)) solid var(--drawer-border, var(--separator));
 }
 /* A long label wraps onto more lines instead of ending in an ellipsis (GR74): on a phone the footer is narrowest
    and there is no hover to show the rest. The Button keeps its size's height as the least it can be. */

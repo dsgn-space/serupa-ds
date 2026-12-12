@@ -119,9 +119,9 @@ Each is an optional override: set it on the page, a container or one calendar. T
 | Token | Default | Use |
 | --- | --- | --- |
 | `--calendar-title-color` | `fg` | The month and year. |
-| `--calendar-menu-border` | `border-control` | The Month and Year menus' border (`monthYearPicker`). |
+| `--calendar-menu-border` | `separator-strong` | The Month and Year menus' border (`monthYearPicker`). |
 | `--calendar-menu-bg` | `bg-control` | The Month and Year menus' fill (`monthYearPicker`). |
-| `--calendar-presets-border` | `border` | The line between the days and the `presets` shortcuts. |
+| `--calendar-presets-border` | `separator` | The line between the days and the `presets` shortcuts. |
 | `--calendar-weekday-color` | `fg-muted` | The weekday names (4.5:1 on surface). |
 | `--calendar-week-color` | `fg-muted` | The week numbers, with weekNumbers (4.5:1 on surface). |
 | `--calendar-day-color` | `fg` | Days of the shown month. |

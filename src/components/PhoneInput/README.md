@@ -129,11 +129,11 @@ The box and the number use Input's tokens. These style the country part; each is
 | --- | --- | --- |
 | `--phone-input-dial` | `fg` | The calling code (4.5:1 on the field). |
 | `--phone-input-chevron` | `fg-muted` | The chevron (3:1 on the field). |
-| `--phone-input-divider` | `border-control` | The line between the country part and the number: the field's own edge color. |
+| `--phone-input-divider` | `separator-strong` | The line between the country part and the number: the field's own edge color. |
 | `--phone-input-bg-hover` | `bg-control-hover` | The country part's background on hover, as the other buttons inside fields. |
 | `--phone-input-bg-pressed` | `bg-control-pressed` | The country picker's background while it's held down, one step past hover. |
 | `--phone-input-listbox-bg` | `bg-overlay` | The country list's background. |
-| `--phone-input-listbox-border` | `border-raised` | The country list's outline, and the line under its search field. |
+| `--phone-input-listbox-border` | `separator` | The country list's outline, and the line under its search field. |
 | `--phone-input-option-color` | `fg` | A country's name, the search text, and the calling code of the highlighted country. |
 | `--phone-input-option-bg-active` | `fill-secondary` | The highlighted country (hover or arrow keys). |
 | `--phone-input-option-indicator` | `fg` | The 2px bar at the highlighted country's start: none by default (the gray fill marks it), `text`-dark with more contrast. |

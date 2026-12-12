@@ -13,7 +13,7 @@
      evenly, so when they don't all fit the short labels stay whole and the long ones give way (EU1). */
   position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(var(--spacing-0), max-content); align-items: stretch; box-sizing: border-box; height: var(--srp-seg-h); max-width: var(--sizing-full);
   padding: var(--segmented-control-padding, var(--spacing-0\.5)); column-gap: var(--segmented-control-padding, var(--spacing-0\.5));   /* the segments as far apart as from the track's edge */
-  border: var(--border-width-1) solid var(--segmented-control-border, var(--border-control));
+  border: var(--border-width-1) solid var(--segmented-control-border, var(--separator-strong));
   border-radius: var(--segmented-control-radius, var(--radius-control)); background: var(--segmented-control-bg, var(--bg-control-sunken));
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); vertical-align: middle;
 }
@@ -29,7 +29,7 @@
 .srp-segmented--full.srp-segmented--fit { grid-auto-columns: minmax(var(--spacing-0), auto); }
 .srp-segmented__indicator {
   position: absolute; inset-block: var(--segmented-control-padding, var(--spacing-0\.5)); box-sizing: border-box;
-  border: var(--border-width-1) solid var(--segmented-control-indicator-border, var(--border-control));
+  border: var(--border-width-1) solid var(--segmented-control-indicator-border, var(--separator-strong));
   border-radius: var(--segmented-control-indicator-radius, var(--srp-seg-nest, var(--radius-inner))); background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--bg-control)));
   box-shadow: var(--segmented-control-indicator-shadow, var(--elevation-part));
 }
@@ -45,14 +45,14 @@
   content: ""; position: absolute; inset: calc(var(--spacing-0) - var(--border-width-1));
   transition: clip-path var(--segmented-control-duration, var(--motion-change-md)) var(--ease-settle);
 }
-.srp-segmented__indicator[data-slide]::before { background: var(--segmented-control-indicator-border, var(--border-control)); clip-path: inset(var(--spacing-0) var(--srp-seg-r) var(--spacing-0) var(--srp-seg-l) round var(--srp-seg-r1)); }
+.srp-segmented__indicator[data-slide]::before { background: var(--segmented-control-indicator-border, var(--separator-strong)); clip-path: inset(var(--spacing-0) var(--srp-seg-r) var(--spacing-0) var(--srp-seg-l) round var(--srp-seg-r1)); }
 .srp-segmented__indicator[data-slide]::after { background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--bg-control))); clip-path: inset(var(--border-width-1) calc(var(--srp-seg-r) + var(--border-width-1)) var(--border-width-1) calc(var(--srp-seg-l) + var(--border-width-1)) round max(var(--spacing-0), calc(var(--srp-seg-r1) - var(--border-width-1)))); }
 .srp-segmented__indicator[data-flip]::before, .srp-segmented__indicator[data-flip]::after { transition: none; }
 /* Before the script runs, the selected segment carries the indicator's surface itself, so the first paint already
    shows the choice; the indicator takes over in the same place (FC1). */
 .srp-segmented:not(:has(> .srp-segmented__indicator)) .srp-segmented__item:where([data-selected]) {
   background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--bg-control)));
-  box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--segmented-control-indicator-border, var(--border-control)), var(--segmented-control-indicator-shadow, var(--elevation-part));
+  box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--segmented-control-indicator-border, var(--separator-strong)), var(--segmented-control-indicator-shadow, var(--elevation-part));
 }
 .srp-segmented__item {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--segmented-control-gap, var(--spacing-1\.5));
@@ -81,7 +81,7 @@
 .srp-segmented:where([data-readonly]) .srp-segmented__item { cursor: default; }
 /* Read-only: hovering an unselected segment doesn't brighten it, since a click won't choose it. */
 @media (hover: hover) { .srp-segmented:where([data-readonly]) .srp-segmented__item:not([data-selected]):hover { color: var(--segmented-control-text, var(--fg-secondary)); } }
-.srp-segmented:where([data-disabled]) { --segmented-control-indicator-border: var(--segmented-control-border-disabled, var(--border-control)); }
+.srp-segmented:where([data-disabled]) { --segmented-control-indicator-border: var(--segmented-control-border-disabled, var(--separator-strong)); }
 .srp-segmented:where([data-disabled]) .srp-segmented__item { color: var(--segmented-control-text-disabled, var(--fg-muted)); }
 @media (prefers-reduced-motion: reduce) { .srp-segmented__indicator::before, .srp-segmented__indicator::after, .srp-segmented__item { transition: none; } .srp-segmented .srp-segmented__item:active { scale: none; } }
 /* The selected label keeps HighlightText on hover too: the hover color, kept as is, was dark on the dark Highlight. */

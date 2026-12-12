@@ -76,7 +76,7 @@
   width: var(--srp-dot-w);
   height: var(--srp-dot-h);
   border-radius: var(--rounded-full);
-  background: var(--carousel-dot, var(--border-strong));
+  background: var(--carousel-dot, var(--separator-strong));
   clip-path: inset(var(--spacing-0) var(--srp-dot-clip) round var(--rounded-full));
   transition: clip-path var(--motion-change-sm) var(--ease-settle);
 }

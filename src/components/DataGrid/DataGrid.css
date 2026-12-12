@@ -7,7 +7,7 @@
 @layer srp.components {
 .srp-data-grid {
   box-sizing: border-box; max-width: var(--sizing-full); overflow: auto; overscroll-behavior-x: contain;
-  border: var(--data-grid-border-width, var(--border-width-1)) solid var(--data-grid-border, var(--border)); border-radius: var(--data-grid-radius, var(--radius-surface));
+  border: var(--data-grid-border-width, var(--border-width-1)) solid var(--data-grid-border, var(--separator)); border-radius: var(--data-grid-radius, var(--radius-surface));
   background: var(--data-grid-bg, var(--bg-raised)); --surface-behind: var(--data-grid-bg, var(--bg-raised));
 }
 /* Set straight in a Card with no padding, the card is the frame: no second border inside its own. */
@@ -15,7 +15,7 @@
 .srp-data-grid__table { width: var(--sizing-full); border-collapse: collapse; color: var(--data-grid-text, var(--fg)); font-family: var(--font-sans); font-size: var(--data-grid-font-size, var(--text-sm)); line-height: var(--text-sm--line-height); }
 .srp-data-grid__header, .srp-data-grid__cell {
   position: relative; padding: var(--data-grid-padding-y, var(--space-item)) var(--data-grid-padding-x, var(--spacing-3)); text-align: start; white-space: nowrap;
-  border: var(--data-grid-border-width, var(--border-width-1)) solid var(--data-grid-line, var(--border));
+  border: var(--data-grid-border-width, var(--border-width-1)) solid var(--data-grid-line, var(--separator));
 }
 .srp-data-grid--sm :is(.srp-data-grid__header, .srp-data-grid__cell) { padding-block: var(--data-grid-padding-y-sm, var(--spacing-1)); }
 .srp-data-grid--lg .srp-data-grid__table { font-size: var(--data-grid-font-size-lg, var(--text-base)); line-height: var(--text-base--line-height); }

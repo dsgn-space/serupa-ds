@@ -214,7 +214,7 @@ Each is an optional override: set it on the page, a container or one list. The l
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--list-border` | `border` | Lines between items, and the frame of variant="card". |
+| `--list-border` | `separator` | Lines between items, and the frame of variant="card". |
 | `--list-bg` | `bg-raised` | The background of variant="card". |
 | `--list-title-color` | `fg` | An item's title. |
 | `--list-description-color` | `fg-muted` | An item's description (4.5:1 on bg and bg-hover). |

@@ -114,7 +114,7 @@ Each is an optional override: set it on the page, a container or one Attachment.
 | `--attachment-icon` | `fg-muted` | The kind icon (3:1 on bg). |
 | `--attachment-link` | `fg-accent` | A linked name (4.5:1 on bg). |
 | `--attachment-link-hover` | `fg-brand-hover` | A linked name under the pointer. |
-| `--attachment-border` | `border` | The outline. |
+| `--attachment-border` | `separator` | The outline. |
 | `--attachment-border-error` | `border-danger` | The outline of a failed upload (3:1 on the page). |
 | `--attachment-error-gap` | `spacing-1.5` | The space between a failed file's box and its message under it, a Field's gap between its control and its error (6px). |
 | `--attachment-error` | `fg-danger` | A failed upload's message (4.5:1 on bg). |

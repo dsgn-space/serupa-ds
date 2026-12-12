@@ -76,7 +76,7 @@ Each is an optional override: set it on the page, a container or one PageSection
 | Token | Default | Use |
 | --- | --- | --- |
 | `--page-section-bg-muted` | `bg-sunken` | The background with tone="muted". |
-| `--page-section-border` | `border` | The line on top with divider. |
+| `--page-section-border` | `separator` | The line on top with divider. |
 | `--page-section-padding-y-sm` | `spacing-8` | Space above and below with spacing="sm" (32px). |
 | `--page-section-padding-y-md` | `spacing-12` | Space above and below with spacing="md", below 768px (48px). |
 | `--page-section-padding-y-md-wide` | `spacing-16` | Space above and below with spacing="md", from 768px (64px). |

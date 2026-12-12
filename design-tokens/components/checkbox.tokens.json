@@ -64,7 +64,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.border-control}",
+        "$value": "{color.separator-strong}",
         "$description": "Border while unchecked",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "card-border": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "A card's border.",
         "$extensions": {
           "com.serupa": {
@@ -184,7 +184,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border-control}",
+        "$value": "{color.separator-strong}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {

@@ -94,7 +94,7 @@
       },
       "check-border": {
         "$type": "color",
-        "$value": "{color.border-control}",
+        "$value": "{color.separator-strong}",
         "$description": "With cascade: an unchecked box's border, the soft field border, as Checkbox's.",
         "$extensions": {
           "com.serupa": {

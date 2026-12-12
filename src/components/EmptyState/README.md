@@ -101,7 +101,7 @@ Each is an optional override: set it on the page, a container or one empty state
 | `--empty-state-icon-bg` | `bg-neutral` | The circle behind the icon. |
 | `--empty-state-title-color` | `fg` | The title. |
 | `--empty-state-description-color` | `fg-muted` | The description (4.5:1 on surface). |
-| `--empty-state-border` | `border` | The dashed frame of variant="dashed". |
+| `--empty-state-border` | `separator` | The dashed frame of variant="dashed". |
 | `--empty-state-title-size` | `text-base` | The title (16px; sm: 14px). |
 | `--empty-state-title-weight` | `font-semibold` | The title's weight (600). |
 | `--empty-state-description-size` | `text-sm` | The description (14px). |

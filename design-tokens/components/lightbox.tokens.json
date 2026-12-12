@@ -34,7 +34,7 @@
       },
       "edge": {
         "$type": "color",
-        "$value": "{color.picture-edge}",
+        "$value": "{color.separator}",
         "$description": "A faint line around the picture, so a white one stays apart from a white dialog.",
         "$extensions": {
           "com.serupa": {

@@ -106,10 +106,10 @@ Each is an optional override: set it on the page, a container or one popover. Th
 | `--popover-row-bg-hover` | `fill-secondary` | A List or InlineEdit row in the popover, hovered or selected: a step up from its surface in dark |
 | `--popover-bg` | `bg-overlay` | The panel's background. |
 | `--popover-text` | `fg` | The panel's text. |
-| `--popover-border` | `border-raised` | The panel's border. |
+| `--popover-border` | `separator` | The panel's border. |
 | `--popover-title-color` | `fg` | The title. |
 | `--popover-focus-ring` | `focus-ring` | The panel's focus ring, when it takes focus itself. |
-| `--popover-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
+| `--popover-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 | `--popover-shadow` | `elevation-overlay` | The panel's shadow. |
 | `--popover-radius` | `radius-surface` | The panel's corners (8px). |
 | `--popover-border-width` | `border-width-1` | The panel's border (1px). |

@@ -96,13 +96,13 @@ Each is an optional override: set it on the page, a container or one MentionInpu
 | Token | Default | Use |
 | --- | --- | --- |
 | `--mention-input-listbox-bg` | `bg-overlay` | The list's background. |
-| `--mention-input-listbox-border` | `border-raised` | The list's outline. |
+| `--mention-input-listbox-border` | `separator` | The list's outline. |
 | `--mention-input-option-color` | `fg` | An option's label, and its second line while it's highlighted. |
 | `--mention-input-option-bg-active` | `fill-secondary` | The highlighted option (hover or arrow keys). |
 | `--mention-input-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
 | `--mention-input-description-color` | `fg-muted` | An option's second line and the no-match message. |
 | `--mention-input-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--mention-input-listbox-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
+| `--mention-input-listbox-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 | `--mention-input-mention-bg` | `accent-subtle` | The tint behind each mention in the text, the brand's lightest; the text keeps 4.5:1 on it. |
 | `--mention-input-listbox-shadow` | `elevation-overlay` | The list's shadow. |
 | `--mention-input-listbox-radius` | `radius-surface` | The list's corners (8px). |

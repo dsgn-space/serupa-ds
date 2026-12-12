@@ -14,7 +14,7 @@
       },
       "divider": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The line under the search field.",
         "$extensions": {
           "com.serupa": {

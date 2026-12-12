@@ -64,7 +64,7 @@
       },
       "status-offline": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "The status dot for status=\"offline\".",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "edge": {
         "$type": "color",
-        "$value": "{color.picture-edge}",
+        "$value": "{color.separator}",
         "$description": "The hairline just inside the photo's edge, so a face on white keeps its shape on a white page.",
         "$extensions": {
           "com.serupa": {

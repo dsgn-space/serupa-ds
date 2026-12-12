@@ -12,7 +12,7 @@
   --srp-input-h: var(--input-height-md, var(--control-height-md));
   --srp-input-px: var(--input-padding-x-md, var(--spacing-3));
   --srp-input-icon: var(--input-icon-size-md, var(--spacing-4));
-  --srp-input-bd: var(--input-border, var(--border-control));
+  --srp-input-bd: var(--input-border, var(--separator-strong));
   --srp-input-ring: var(--input-focus-ring, var(--focus-ring));
   display: inline-flex; align-items: center; gap: var(--input-gap, var(--spacing-2));
   box-sizing: border-box; width: var(--sizing-full); min-width: var(--spacing-0); height: var(--srp-input-h);
@@ -66,7 +66,7 @@
 /* Read-only: zinc-500 gray text (placeholder, affix, count) is 4.4:1 on the zinc-100 fill, so it reads text-secondary. */
 .srp-input:where([data-readonly]) { background: var(--input-bg-readonly, var(--bg-control-disabled)); --fg-muted: var(--input-placeholder-readonly, var(--fg-secondary)); }
 /* Disabled by the prop, or by a <fieldset disabled> around it (the native field follows that on its own). */
-.srp-input:where([data-disabled]), .srp-input:where(:has(.srp-input__field:disabled)) { --srp-input-bd: var(--input-border-disabled, var(--border-control)); background: var(--input-bg-readonly, var(--bg-control-disabled)); color: var(--input-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-input:where([data-disabled]), .srp-input:where(:has(.srp-input__field:disabled)) { --srp-input-bd: var(--input-border-disabled, var(--separator-strong)); background: var(--input-bg-readonly, var(--bg-control-disabled)); color: var(--input-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 .srp-input:where([data-disabled]) .srp-input__field, .srp-input__field:where(:disabled) { cursor: var(--cursor-disabled); }
 /* iOS Safari zooms the page into a focused field whose text is under 16px, and stays zoomed. There the field's
    own text is 16px; the box keeps its height. (maximum-scale=1 would stop the zoom but also pinch zoom: WCAG 1.4.4.) */

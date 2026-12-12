@@ -125,7 +125,7 @@ Each is an optional override: set it on the page, a container or one sidebar. Th
 | Token | Default | Use |
 | --- | --- | --- |
 | `--sidebar-bg` | `bg-raised` | The sidebar's background. |
-| `--sidebar-border` | `border` | The line on its inner edge. |
+| `--sidebar-border` | `separator` | The line on its inner edge. |
 | `--sidebar-item-text` | `fg-muted` | An item (4.5:1 on bg). |
 | `--sidebar-item-text-hover` | `fg` | An item on hover. |
 | `--sidebar-item-text-active` | `fg` | The current page's item. |

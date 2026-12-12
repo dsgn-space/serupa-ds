@@ -26,7 +26,7 @@
 .srp-description-list--split .srp-description-list__details { text-align: end; font-variant-numeric: tabular-nums; }
 .srp-description-list--dividers { gap: var(--spacing-0); }
 .srp-description-list--dividers > .srp-description-list__item { padding-block: var(--description-list-gap, var(--spacing-3)); }
-.srp-description-list--dividers > .srp-description-list__item + .srp-description-list__item { border-top: var(--border-width-1) solid var(--description-list-divider, var(--border)); }
+.srp-description-list--dividers > .srp-description-list__item + .srp-description-list__item { border-top: var(--border-width-1) solid var(--description-list-divider, var(--separator)); }
 .srp-description-list__item--emphasis { font-size: var(--text-base); line-height: var(--text-base--line-height); }
 .srp-description-list__item--emphasis > :is(.srp-description-list__term, .srp-description-list__details) { font-weight: var(--font-semibold); }
 }

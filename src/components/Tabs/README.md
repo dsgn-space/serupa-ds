@@ -118,7 +118,7 @@ Each is an optional override: set it on the page, a container or one set of tabs
 | `--tabs-text-hover` | `fg` | A tab's label on hover. |
 | `--tabs-text-selected` | `fg` | The selected tab's label (line). |
 | `--tabs-indicator` | `fg-accent` | The line under the selected tab (3:1 on surface). |
-| `--tabs-border` | `border` | The line under the whole tab list (line). |
+| `--tabs-border` | `separator` | The line under the whole tab list (line). |
 | `--tabs-pill-bg-hover` | `bg-neutral` | A pill tab's background on hover. |
 | `--tabs-pill-bg-pressed` | `fill` | A pill tab's background while it's pressed, before it's selected, one step past hover. |
 | `--tabs-pill-bg-selected` | `accent` | The selected pill tab's background. |

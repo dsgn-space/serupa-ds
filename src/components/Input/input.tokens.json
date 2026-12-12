@@ -34,7 +34,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.border-control}",
+        "$value": "{color.separator-strong}",
         "$description": "Border",
         "$extensions": {
           "com.serupa": {
@@ -214,7 +214,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border-control}",
+        "$value": "{color.separator-strong}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {

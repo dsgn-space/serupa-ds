@@ -164,7 +164,7 @@
       },
       "tip-border": {
         "$type": "color",
-        "$value": "{color.border-raised}",
+        "$value": "{color.separator}",
         "$description": "The tooltip's border.",
         "$extensions": {
           "com.serupa": {

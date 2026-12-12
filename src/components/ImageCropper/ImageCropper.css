@@ -20,7 +20,7 @@
 /* The frame's edge: a hairline over the picture so a pale photo doesn't melt into the page, as Image and Lightbox draw it. */
 .srp-image-cropper__frame::after {
   content: ""; position: absolute; inset: var(--spacing-0); border-radius: inherit; pointer-events: none;
-  outline: var(--outline-width-1) solid var(--image-cropper-edge, var(--picture-edge)); outline-offset: calc(var(--spacing-0) - var(--outline-width-1));
+  outline: var(--outline-width-1) solid var(--image-cropper-edge, var(--separator)); outline-offset: calc(var(--spacing-0) - var(--outline-width-1));
 }
 .srp-image-cropper__mask { position: absolute; inset: var(--spacing-0); pointer-events: none; }
 /* Round: everything outside the circle under the scrim (a spread shadow far past the frame, which clips it), and a ring on the circle. */

@@ -93,10 +93,10 @@ Each is an optional override: set it on the page, a container or one key. The li
 | Token | Default | Use |
 | --- | --- | --- |
 | `--kbd-bg` | `bg-sunken` | A key's background. |
-| `--kbd-border` | `border-strong` | A key's outline, thicker at the bottom like a keycap. |
+| `--kbd-border` | `separator-strong` | A key's outline, thicker at the bottom like a keycap. |
 | `--kbd-text` | `fg` | The key's label (4.5:1 on bg). |
 | `--kbd-separator` | `fg-muted` | The + between keys in a combination. |
-| `--kbd-border-sm` | `border` | size="sm"'s outline, quieter, for a key inside a control such as a search button. |
+| `--kbd-border-sm` | `separator` | size="sm"'s outline, quieter, for a key inside a control such as a search button. |
 | `--kbd-radius` | `radius-inner` | A key's corners (4px). |
 | `--kbd-height-sm` | `spacing-4` | size="sm" (16px), for a key inside a control such as a search button. |
 | `--kbd-height-md` | `spacing-5` | size="md", the default (20px): the one height wherever text is around the key. |

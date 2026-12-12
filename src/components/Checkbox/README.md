@@ -166,7 +166,7 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | `--checkbox-bg-checked-hover` | `bg-brand-hover` | The same, on hover |
 | `--checkbox-bg-checked-pressed` | `bg-brand-pressed` | The checked box's fill while held down, one step past bg-checked-hover. |
 | `--checkbox-bg-pressed` | `bg-control-pressed` | The unchecked box's background while held down. |
-| `--checkbox-border` | `border-control` | Border while unchecked |
+| `--checkbox-border` | `separator-strong` | Border while unchecked |
 | `--checkbox-border-hover` | `border-control-hover` | Border on hover |
 | `--checkbox-border-pressed` | `border-control-pressed` | The unchecked box's border while held down, one step past border-hover. |
 | `--checkbox-icon-color` | `fg-on-accent` | The check and the dash |
@@ -175,10 +175,10 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | `--checkbox-focus-ring` | `focus-ring` | The focus ring |
 | `--checkbox-invalid` | `border-danger` | Border and focus ring when invalid |
 | `--checkbox-card-bg` | `bg-raised` | A card checkbox's background. |
-| `--checkbox-card-border` | `border` | A card's border. |
+| `--checkbox-card-border` | `separator` | A card's border. |
 | `--checkbox-card-border-hover` | `border-control-hover` | A card's border under the pointer. |
 | `--checkbox-card-border-checked` | `border-brand` | A checked card's border, 2px. |
-| `--checkbox-border-disabled` | `border-control` | Disabled: the edge. |
+| `--checkbox-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--checkbox-fill-disabled` | `bg-disabled` | Disabled: the fill, whatever its color when enabled. |
 | `--checkbox-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--checkbox-edge-checked` | `border-brand` | A checked box's edge (Yellow Light; transparent where the fill is 3:1 on the page) |

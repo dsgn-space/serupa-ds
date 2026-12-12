@@ -154,7 +154,7 @@
       },
       "outline-border": {
         "$type": "color",
-        "$value": "{color.border-raised}",
+        "$value": "{color.separator}",
         "$description": "Outline border: border-elevated, the line for the raised fill the button has: the same as border in light and a step above that fill in dark, where border would match it.",
         "$extensions": {
           "com.serupa": {
@@ -443,7 +443,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "A disabled outline or secondary button's border.",
         "$extensions": {
           "com.serupa": {

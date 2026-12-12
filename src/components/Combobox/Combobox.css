@@ -23,8 +23,8 @@
   /* Its rows lay out and paint inside it (it clips already): a row changing never relays out the page (I3). */
   contain: layout paint;
   margin: var(--spacing-0); padding: var(--combobox-listbox-padding, var(--spacing-1));
-  border: var(--border-width-1) solid var(--combobox-listbox-border, var(--border-raised));
-  border-radius: var(--combobox-listbox-radius, var(--radius-surface)); background: var(--combobox-listbox-bg, var(--bg-overlay)); --surface-behind: var(--combobox-listbox-bg, var(--bg-overlay)); --border: var(--combobox-listbox-divider, var(--border-raised));
+  border: var(--border-width-1) solid var(--combobox-listbox-border, var(--separator));
+  border-radius: var(--combobox-listbox-radius, var(--radius-surface)); background: var(--combobox-listbox-bg, var(--bg-overlay)); --surface-behind: var(--combobox-listbox-bg, var(--bg-overlay)); --border: var(--combobox-listbox-divider, var(--separator));
   box-shadow: var(--combobox-listbox-shadow, var(--elevation-overlay));
   color: var(--combobox-option-color, var(--fg)); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: start;
 }

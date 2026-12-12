@@ -11,7 +11,7 @@
 .srp-cascade-select {
   --srp-cs-h: var(--cascade-select-height-md, var(--control-height-md));
   --srp-cs-px: var(--cascade-select-padding-x, var(--spacing-3));
-  --srp-cs-bd: var(--cascade-select-border, var(--border-control));
+  --srp-cs-bd: var(--cascade-select-border, var(--separator-strong));
   --srp-cs-ring: var(--cascade-select-focus-ring, var(--focus-ring));
   --srp-cs-offset: var(--spacing-1);
   position: relative; display: inline-flex; inline-size: var(--sizing-full); min-inline-size: var(--spacing-0); vertical-align: middle;
@@ -34,7 +34,7 @@
 }
 .srp-cascade-select:where([data-invalid]) { --srp-cs-bd: var(--cascade-select-invalid, var(--border-danger)); --srp-cs-ring: var(--cascade-select-invalid, var(--border-danger)); }
 .srp-cascade-select:where([data-readonly]) .srp-cascade-select__button { background: var(--cascade-select-bg-disabled, var(--bg-control-disabled)); cursor: default; --fg-muted: var(--cascade-select-placeholder-readonly, var(--fg-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
-.srp-cascade-select:where([data-disabled]) .srp-cascade-select__button { --srp-cs-bd: var(--cascade-select-border-disabled, var(--border-control)); background: var(--cascade-select-bg-disabled, var(--bg-control-disabled)); color: var(--cascade-select-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-cascade-select:where([data-disabled]) .srp-cascade-select__button { --srp-cs-bd: var(--cascade-select-border-disabled, var(--separator-strong)); background: var(--cascade-select-bg-disabled, var(--bg-control-disabled)); color: var(--cascade-select-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 .srp-cascade-select__value { flex: auto; min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .srp-cascade-select__value:where([data-empty]) { color: var(--cascade-select-placeholder, var(--fg-muted)); }
 .srp-cascade-select__chevron { flex: none; color: var(--cascade-select-icon, var(--fg-muted)); font-size: var(--srp-cs-icon, var(--spacing-4)); }   /* 14, 16 or 20px by size, 8px inside the end edge, as Select's chevron */
@@ -42,8 +42,8 @@
 .srp-cascade-select__panel {
   box-sizing: border-box; position: fixed; inset: auto; z-index: var(--cascade-select-z-index, var(--z-popover));
   display: flex; max-inline-size: calc(var(--sizing-screen-w) - var(--spacing-4) - var(--spacing-4)); margin: var(--spacing-0); padding: var(--spacing-1); overflow-x: auto; overscroll-behavior-inline: contain;
-  border: var(--border-width-1) solid var(--cascade-select-panel-border, var(--border-raised)); border-radius: var(--cascade-select-panel-radius, var(--radius-surface));
-  background: var(--cascade-select-panel-bg, var(--bg-overlay)); --surface-behind: var(--cascade-select-panel-bg, var(--bg-overlay)); --border: var(--cascade-select-panel-divider, var(--border-raised)); color: var(--cascade-select-text, var(--fg)); box-shadow: var(--cascade-select-panel-shadow, var(--elevation-overlay));
+  border: var(--border-width-1) solid var(--cascade-select-panel-border, var(--separator)); border-radius: var(--cascade-select-panel-radius, var(--radius-surface));
+  background: var(--cascade-select-panel-bg, var(--bg-overlay)); --surface-behind: var(--cascade-select-panel-bg, var(--bg-overlay)); --border: var(--cascade-select-panel-divider, var(--separator)); color: var(--cascade-select-text, var(--fg)); box-shadow: var(--cascade-select-panel-shadow, var(--elevation-overlay));
   cursor: default; transform-origin: var(--srp-layer-origin, top);
 }
 /* Motion, as DatePicker's popup: in from @starting-style, out with a fade kept in the top layer; gone at once when
@@ -61,7 +61,7 @@
   @starting-style { .srp-cascade-select__panel:not([hidden]):not([data-instant]) { scale: var(--scale-95); } }
 }
 .srp-cascade-select__column { display: flex; flex-direction: column; flex: none; inline-size: var(--cascade-select-column-width, var(--spacing-56)); }
-.srp-cascade-select__column + .srp-cascade-select__column { border-inline-start: var(--border-width-1) solid var(--cascade-select-divider, var(--border)); }
+.srp-cascade-select__column + .srp-cascade-select__column { border-inline-start: var(--border-width-1) solid var(--cascade-select-divider, var(--separator)); }
 .srp-cascade-select__level { display: flex; align-items: center; gap: var(--spacing-1); padding: var(--spacing-1) var(--spacing-2); color: var(--cascade-select-muted, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); }
 .srp-cascade-select__back { display: none; align-items: center; justify-content: center; inline-size: var(--spacing-6); block-size: var(--spacing-6); padding: var(--spacing-0); border: var(--spacing-0); border-radius: var(--radius-inner); background: transparent; color: inherit; cursor: var(--cursor-interactive); touch-action: manipulation; font-size: var(--spacing-4); }
 .srp-cascade-select__list { display: flex; flex-direction: column; max-block-size: var(--cascade-select-column-height, var(--spacing-72)); overflow-y: auto; overscroll-behavior-block: contain; padding: var(--spacing-1); outline: none; border-radius: var(--radius-inner); }

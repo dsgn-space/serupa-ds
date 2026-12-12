@@ -9,7 +9,7 @@
 @layer srp.components {
 .srp-pin-input {
   --srp-pin-box: var(--pin-input-box-md, var(--control-height-md));
-  --srp-pin-bd: var(--pin-input-border, var(--border-control));
+  --srp-pin-bd: var(--pin-input-border, var(--separator-strong));
   --srp-pin-ring: var(--pin-input-focus-ring, var(--focus-ring));
   position: relative; display: inline-flex; max-width: var(--sizing-full); vertical-align: middle; direction: ltr;
   font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--text-base--line-height); font-variant-numeric: tabular-nums;
@@ -54,7 +54,7 @@
 @media (prefers-reduced-motion: reduce) { .srp-pin-input__box--caret::after { animation: none; } }
 .srp-pin-input:where([data-invalid]) { --srp-pin-bd: var(--pin-input-invalid, var(--border-danger)); --srp-pin-ring: var(--pin-input-invalid, var(--border-danger)); }
 .srp-pin-input:where([data-readonly]) .srp-pin-input__box { background: var(--pin-input-bg-readonly, var(--bg-control-disabled)); }
-.srp-pin-input:where([data-disabled]) { --pin-input-text: var(--pin-input-text-disabled, var(--fg-muted)); --pin-input-border: var(--pin-input-border-disabled, var(--border-control)); }
+.srp-pin-input:where([data-disabled]) { --pin-input-text: var(--pin-input-text-disabled, var(--fg-muted)); --pin-input-border: var(--pin-input-border-disabled, var(--separator-strong)); }
 .srp-pin-input:where([data-disabled]) .srp-pin-input__box { background: var(--pin-input-bg-readonly, var(--bg-control-disabled)); }
 .srp-pin-input:where([data-disabled]) .srp-pin-input__field { cursor: var(--cursor-disabled); }
 }

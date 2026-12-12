@@ -243,7 +243,7 @@ describe('FilterBar', () => {
     await render(<Bar start={{ owner: 'Ana' }} />);
     const edit = chip('Owner is Ana').element() as HTMLElement, li = edit.closest('li')!;
     const still = document.createElement('style'); still.textContent = '*, *::before, *::after { transition: none !important; }'; document.head.appendChild(still);
-    expect(css(li).borderTopColor).toBe(color('var(--border-strong)'));
+    expect(css(li).borderTopColor).toBe(color('var(--separator-strong)'));
     await userEvent.hover(edit);
     expect([css(edit).textDecorationLine, css(li).backgroundColor]).toEqual(['none', color('var(--fill-secondary)')]);
     await userEvent.click(edit);

@@ -22,6 +22,6 @@
   background: var(--toggle-button-bg-pressed-disabled, var(--fill-secondary)); color: var(--toggle-button-text-pressed-disabled, var(--fg-muted));
   --srp-btn-depth: var(--shadow-none);
 }
-.srp-toggle-button.srp-btn--outline.srp-toggle-button:where([aria-pressed="true"]):is(:disabled, [aria-disabled="true"]) { border-color: var(--toggle-button-border-pressed-disabled, var(--border-strong)); }
+.srp-toggle-button.srp-btn--outline.srp-toggle-button:where([aria-pressed="true"]):is(:disabled, [aria-disabled="true"]) { border-color: var(--toggle-button-border-pressed-disabled, var(--separator-strong)); }
 @media (forced-colors: active) { .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]) { background: Highlight; color: HighlightText; forced-color-adjust: none; } .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]):is(:disabled, [aria-disabled="true"]) { background: GrayText; color: Canvas; border-color: GrayText; } }
 }

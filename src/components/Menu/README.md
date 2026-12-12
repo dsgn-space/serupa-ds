@@ -194,7 +194,7 @@ Each is an optional override: set it on the page, a container or one menu. The l
 | Token | Default | Use |
 | --- | --- | --- |
 | `--menu-bg` | `bg-overlay` | The menu's background. |
-| `--menu-border` | `border-raised` | The menu's border. |
+| `--menu-border` | `separator` | The menu's border. |
 | `--menu-item-text` | `fg` | An item's label. |
 | `--menu-item-bg-active` | `fill-secondary` | The highlighted item's background (hover and keyboard). |
 | `--menu-item-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
@@ -202,9 +202,9 @@ Each is an optional override: set it on the page, a container or one menu. The l
 | `--menu-muted` | `fg-muted` | Icons, shortcuts and group labels (4.5:1 on surface; the highlighted item's shortcut turns to item-color). |
 | `--menu-danger` | `fg-danger` | A destructive item's label and icon. |
 | `--menu-danger-bg-active` | `danger-subtle` | A highlighted destructive item's background. |
-| `--menu-separator` | `border` | The line between groups. |
+| `--menu-separator` | `separator` | The line between groups. |
 | `--menu-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--menu-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
+| `--menu-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 
 **Shadow**
 

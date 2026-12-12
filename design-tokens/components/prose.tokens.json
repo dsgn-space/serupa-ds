@@ -54,7 +54,7 @@
       },
       "quote-border": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "The bar at a blockquote's start.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "table-border": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The line under each table row.",
         "$extensions": {
           "com.serupa": {

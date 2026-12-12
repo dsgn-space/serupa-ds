@@ -128,20 +128,20 @@ Each is an optional override: set it on the page, a container or one card. The l
 | `--card-row-bg-hover-elevated` | `fill-secondary` | A List or InlineEdit row on an elevated card, hovered or selected: a step up from the card in dark |
 | `--card-bg` | `bg-raised` | The background of an outline card |
 | `--card-bg-filled` | `bg-sunken` | The background of a filled card |
-| `--card-border-filled` | `border` | A filled card's edge in dark, where its fill is the page's own; in light it has none. |
+| `--card-border-filled` | `separator` | A filled card's edge in dark, where its fill is the page's own; in light it has none. |
 | `--card-row-bg-hover` | `fill-secondary` | A List or InlineEdit row on the card, hovered or selected |
 | `--card-row-bg-hover-filled` | `bg-raised` | A List or InlineEdit row on a filled card, hovered or selected: a step up, since surface-hover matches the filled card in light |
 | `--card-bg-elevated` | `bg-overlay` | The background of an elevated card: the overlay level (zinc-800) in dark, one step above an outline card, since a shadow barely shows on a near-black page; white in light. |
-| `--card-border-elevated` | `border` | An elevated card's edge: the same `border` as an outline card's; the raised fill and shadow carry the lift |
-| `--card-border` | `border` | The border of an outline card |
+| `--card-border-elevated` | `separator` | An elevated card's edge: the same `border` as an outline card's; the raised fill and shadow carry the lift |
+| `--card-border` | `separator` | The border of an outline card |
 | `--card-title-color` | `fg` | The title |
 | `--card-description-color` | `fg-muted` | The description |
 | `--card-text` | `fg` | Text in the body and footer |
-| `--card-border-hover` | `border-strong` | A linked card's border on hover |
+| `--card-border-hover` | `separator-strong` | A linked card's border on hover |
 | `--card-wash-pressed` | `fg` | The color washed over a card with `href` while it's held down, at layer-pressed strength: darker in light themes, lighter in dark. |
 | `--card-text-muted-pressed` | `fg-secondary` | Muted text on a card with `href` while it's held down (4.5:1 on the washed fill). |
 | `--card-focus-ring` | `focus-ring` | A linked card's keyboard focus ring |
-| `--card-divider-elevated` | `border-raised` | What a divider or separator inside an elevated card reads as `border`: `border-raised`, the line for the raised surface, since in dark `border` is that surface's own color and a line in it vanished |
+| `--card-divider-elevated` | `separator` | What a divider or separator inside an elevated card reads as `border`: `border-raised`, the line for the raised surface, since in dark `border` is that surface's own color and a line in it vanished |
 
 **Shadow**
 

@@ -118,7 +118,7 @@ Each is an optional override: set it on the page, a container or one upload. The
 | Token | Default | Use |
 | --- | --- | --- |
 | `--file-upload-zone-bg` | `bg-control-sunken` | The drop area's background: the sunken control fill, a step below a field, as a place to drop files into. |
-| `--file-upload-zone-border` | `border-control` | The drop area's dashed outline: a field's border, which darkens under the pointer (zone-border-hover). Its words and the Choose button mark it, as a field's label does. |
+| `--file-upload-zone-border` | `separator-strong` | The drop area's dashed outline: a field's border, which darkens under the pointer (zone-border-hover). Its words and the Choose button mark it, as a field's label does. |
 | `--file-upload-zone-border-hover` | `border-control-hover` | The drop area's outline while the pointer is over it (a click there browses for files). |
 | `--file-upload-zone-bg-pressed` | `bg-control-sunken-hover` | The drop area's fill while pressed (a click there browses for files), a step past its sunken fill. |
 | `--file-upload-zone-bg-active` | `accent-subtle` | The drop area while files are dragged over it. |
@@ -130,8 +130,8 @@ Each is an optional override: set it on the page, a container or one upload. The
 | `--file-upload-error-color` | `fg-danger` | Messages about files that weren't added. |
 | `--file-upload-done-color` | `fg-success` | A finished upload's "Complete" and its check (fileStatus). |
 | `--file-upload-item-bg` | `bg-raised` | A file row's background. |
-| `--file-upload-item-border` | `border` | A file row's outline. |
-| `--file-upload-border-disabled` | `border-control` | Disabled: the edge. |
+| `--file-upload-item-border` | `separator` | A file row's outline. |
+| `--file-upload-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--file-upload-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--file-upload-focus-ring` | `focus-ring` | The ring around a file name that takes keyboard focus because it is cut. |
 

@@ -8,7 +8,7 @@
 /* Room on every side for a row's focus ring and its Mark as read button's: the drawer's body scrolls, so it clips. */
 .srp-notification-center__list { margin: var(--spacing-0); padding: calc(var(--focus-ring-width) + var(--focus-ring-offset)); list-style: none; }
 .srp-notification-center__item { display: flex; align-items: flex-start; gap: var(--spacing-3); padding-block: var(--notification-center-row-padding, var(--spacing-3)); }
-.srp-notification-center__item + .srp-notification-center__item { border-top: var(--border-width-1) solid var(--notification-center-divider, var(--border)); }
+.srp-notification-center__item + .srp-notification-center__item { border-top: var(--border-width-1) solid var(--notification-center-divider, var(--separator)); }
 .srp-notification-center__item:focus-visible, .srp-notification-center__empty:focus-visible { outline: var(--focus-ring-width) solid var(--notification-center-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
 .srp-notification-center__icon { display: flex; font-size: var(--spacing-5); }
 .srp-notification-center__item--info .srp-notification-center__icon { color: var(--notification-center-icon-info, var(--fg-info)); }

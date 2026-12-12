@@ -109,21 +109,20 @@ describe('Card', () => {
     expect(s.boxShadow).toMatch(/1px 2px/);
   });
 
-  test('elevated: a raised shadow on surface-raised, its 1px border edge zinc-200 in light, the same as an outline card; filled: surface-muted, no shadow, a transparent border', async () => {
+  test('elevated: a raised shadow on surface-raised, its 1px separator edge, the same as an outline card; filled: surface-muted, no shadow, a transparent border', async () => {
     await render(<Variants />);
     const e = css(el('el')), f = css(el('fi'));
     expect(e.boxShadow).toMatch(/4px 6px -1px/);
-    expect([e.backgroundColor, e.borderTopColor, e.borderTopWidth]).toEqual(['rgb(255, 255, 255)', color('var(--zinc-200)'), '1px']);
+    expect([e.backgroundColor, e.borderTopColor, e.borderTopWidth]).toEqual(['rgb(255, 255, 255)', color('var(--separator)'), '1px']);
     expect([f.backgroundColor, f.borderTopColor]).toEqual([color('var(--bg-sunken)'), 'rgba(0, 0, 0, 0)']);
     expect(f.boxShadow === 'none' || /0px 0px 0px 0px/.test(f.boxShadow)).toBe(true);
   });
 
-  test('outline: the edge is border, zinc-200 in light and zinc-800 in dark, a quiet step off the zinc-900 card, in every theme', async () => {
+  test('outline: the edge is separator, zinc-500 at 20% in light and 28% in dark, in every theme', async () => {
     await render(<Variants />);
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const want = th.endsWith('-dark') ? 'var(--zinc-800)' : 'var(--zinc-200)';
-      expect([th, css(el('def')).borderTopColor]).toEqual([th, color(want)]);
+      expect([th, css(el('def')).borderTopColor]).toEqual([th, color('var(--separator)')]);
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
   });
@@ -133,7 +132,7 @@ describe('Card', () => {
     for (const th of THEMES.filter((t) => t.endsWith('-dark'))) {
       document.documentElement.setAttribute('data-theme', th);
       const e = css(el('el'));
-      expect([th, e.backgroundColor, e.borderTopColor]).toEqual([th, color('var(--zinc-800)'), color('var(--border)')]);
+      expect([th, e.backgroundColor, e.borderTopColor]).toEqual([th, color('var(--zinc-800)'), color('var(--separator)')]);
       expect(e.backgroundColor).not.toBe(color('var(--bg-raised)'));
       expect(e.boxShadow).not.toBe('none');
     }
@@ -145,7 +144,7 @@ describe('Card', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const f = css(el('fi')), dark = th.endsWith('-dark');
-      expect([th, f.borderTopColor]).toEqual([th, dark ? color('var(--border)') : 'rgba(0, 0, 0, 0)']);
+      expect([th, f.borderTopColor]).toEqual([th, dark ? color('var(--separator)') : 'rgba(0, 0, 0, 0)']);
       if (dark) expect(f.borderTopColor).not.toBe(color('var(--bg-sunken)'));
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
@@ -153,12 +152,12 @@ describe('Card', () => {
 
   test('a divider inside an elevated card reads border-elevated, the raised step\'s line, so it stays visible on the raised fill in dark; on an outline card it keeps border', async () => {
     await render(<Col><Card id="dve" variant="elevated"><div id="dvi" /></Card><Card><div id="dvo" /></Card></Col>);
-    for (const id of ['dvi', 'dvo']) el(id).style.borderTop = '1px solid var(--border)';
+    for (const id of ['dvi', 'dvo']) el(id).style.borderTop = '1px solid var(--separator)';
     for (const th of THEMES.filter((t) => t.endsWith('-dark'))) {
       document.documentElement.setAttribute('data-theme', th);
-      expect([th, css(el('dvi')).borderTopColor]).toEqual([th, color('var(--border-raised)')]);
+      expect([th, css(el('dvi')).borderTopColor]).toEqual([th, color('var(--separator)')]);
       expect(css(el('dvi')).borderTopColor).not.toBe(css(el('dve')).backgroundColor);
-      expect([th, css(el('dvo')).borderTopColor]).toEqual([th, color('var(--border)')]);
+      expect([th, css(el('dvo')).borderTopColor]).toEqual([th, color('var(--separator)')]);
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
   });
@@ -170,7 +169,7 @@ describe('Card', () => {
     for (const th of THEMES.filter((t) => t.endsWith('-dark'))) {
       document.documentElement.setAttribute('data-theme', th);
       expect([th, css(el('fe')).backgroundColor]).toEqual([th, color('var(--bg-control)')]);
-      expect(contrast(color('var(--border-control)'), css(el('fel')).backgroundColor), th).toBeGreaterThanOrEqual(1.5);
+      expect(contrast(color('var(--separator-strong)'), css(el('fel')).backgroundColor), th).toBeGreaterThanOrEqual(1.5);
       expect([th, css(el('fd')).backgroundColor]).toEqual([th, color('var(--bg-control)')]);
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
@@ -296,7 +295,7 @@ describe('Card', () => {
 
   test('hover: a border-strong border', async () => {
     await render(<Card id="lnk" href="#here"><CardHeader title="Atlas" description="Updated" /></Card>);
-    const before = css(el('lnk')).borderTopColor, strong = color('var(--border-strong)');
+    const before = css(el('lnk')).borderTopColor, strong = color('var(--separator-strong)');
     expect(before).not.toBe(strong);
     await userEvent.hover(el('lnk'));
     await expect.poll(() => css(el('lnk')).borderTopColor).toBe(strong);
@@ -376,7 +375,7 @@ describe('Card', () => {
     await render(<Card id="pc" href="#pc"><CardHeader title="Atlas" description="Due Friday" /><CardFooter><Button id="pb">Save</Button></CardFooter></Card>);
     const desc = () => [...el('pc').querySelectorAll<HTMLElement>('*')].find((n) => !n.children.length && n.textContent === 'Due Friday')!;
     const look = () => [/gradient/.test(css(el('pc')).backgroundImage), css(el('pc')).borderTopColor, css(desc()).color, css(el('pc')).scale.replace('none', '1')];
-    expect(await press(el('pc'), look, { x: 8, y: 8 })).toEqual([true, color('var(--border-strong)'), color('var(--fg-secondary)'), '1']);
+    expect(await press(el('pc'), look, { x: 8, y: 8 })).toEqual([true, color('var(--separator-strong)'), color('var(--fg-secondary)'), '1']);
     expect((await press(el('pb'), look))[0]).toBe(false);
     history.replaceState(null, '', location.pathname + location.search);   // the press followed #pc; the next pass starts clean
   });

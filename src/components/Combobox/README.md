@@ -158,7 +158,7 @@ Each is an optional override: set it on the page, a container or one combobox. T
 | `--combobox-chevron-bg-hover` | `bg-control-hover` | The chevron and × buttons' background on hover. |
 | `--combobox-chevron-bg-pressed` | `bg-control-pressed` | The chevron button's background while it's held down, one step past hover. |
 | `--combobox-listbox-bg` | `bg-overlay` | The list's background. |
-| `--combobox-listbox-border` | `border-raised` | The list's outline. |
+| `--combobox-listbox-border` | `separator` | The list's outline. |
 | `--combobox-option-color` | `fg` | An option's label. |
 | `--combobox-option-bg-active` | `fill-secondary` | The highlighted option (hover or arrow keys). Its second line turns to `text` on it. |
 | `--combobox-option-bg-pressed` | `fill` | An option while it's held down, one step past option-bg-active, as a Menu item is. |
@@ -166,7 +166,7 @@ Each is an optional override: set it on the page, a container or one combobox. T
 | `--combobox-description-color` | `fg-muted` | An option's second line, the group headings, and the empty and loading messages. |
 | `--combobox-check` | `fg-accent` | The check next to the selected option. |
 | `--combobox-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--combobox-listbox-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
+| `--combobox-listbox-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 
 **Shadow**
 

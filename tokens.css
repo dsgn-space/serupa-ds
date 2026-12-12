@@ -1451,7 +1451,7 @@
   --border-control-hover: light-dark(var(--zinc-900), var(--zinc-100));
   --border-control-pressed: light-dark(var(--zinc-950), var(--zinc-50));
   --separator: light-dark(#71717a52, #71717a85);
-  --separator-strong: light-dark(#71717a85, #71717aad);
+  --separator-strong: light-dark(#71717ac2, #71717ae0);
   --red: light-dark(var(--red-800), #d13832);
   --orange: light-dark(var(--orange-800), #c94817);
   --amber: light-dark(var(--amber-800), #bb5915);
@@ -1520,7 +1520,7 @@
   --border-control-hover: light-dark(var(--zinc-900), var(--zinc-100));
   --border-control-pressed: light-dark(var(--zinc-950), var(--zinc-50));
   --separator: light-dark(#71717a52, #71717a85);
-  --separator-strong: light-dark(#71717a85, #71717aad);
+  --separator-strong: light-dark(#71717ac2, #71717ae0);
   --red: light-dark(var(--red-800), #d13832);
   --orange: light-dark(var(--orange-800), #c94817);
   --amber: light-dark(var(--amber-800), #bb5915);

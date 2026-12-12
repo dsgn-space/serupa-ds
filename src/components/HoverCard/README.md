@@ -76,8 +76,8 @@ Each is an optional override: set it on the page, a container or one HoverCard. 
 | --- | --- | --- |
 | `--hover-card-bg` | `bg-overlay` | The card's background. |
 | `--hover-card-text` | `fg` | The card's text (4.5:1 on bg). |
-| `--hover-card-border` | `border-raised` | The card's border. |
-| `--hover-card-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
+| `--hover-card-border` | `separator` | The card's border. |
+| `--hover-card-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 | `--hover-card-shadow` | `elevation-overlay` | The card's shadow. |
 | `--hover-card-radius` | `radius-surface` | The corners (8px). |
 | `--hover-card-border-width` | `border-width-1` | The border's width (1px). |

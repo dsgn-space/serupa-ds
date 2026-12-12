@@ -14,7 +14,7 @@
       },
       "swatch-border": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "The thin inset border on every swatch and round the native color well (3:1 on the page).",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "ring-hover": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "The ring round a swatch the pointer is on, before it is picked (3:1 on the page).",
         "$extensions": {
           "com.serupa": {
