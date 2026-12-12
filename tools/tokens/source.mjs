@@ -118,7 +118,11 @@ export function tintValues(src, tint) {
   const ext = {};
   if (src0.themes) ext.themes = Object.fromEntries(Object.entries(src0.themes).map(([th, v]) => [th, at(v, th.endsWith('-dark'))]));
   if (src0.dark != null) ext.dark = at(src0.dark, true);
-  if (src0.contrastMore) ext.contrastMore = Object.fromEntries(Object.entries(src0.contrastMore).map(([k, v]) => [k, at(v, k.endsWith('dark'))]));
+  // With more contrast a dark tint can't be the stronger, lighter shade at full strength: brand text on it falls under
+  // 7:1 on the zinc-800 surface. moreDark (a percent) draws it from the normal shade at that strength instead.
+  const normal = (k) => (k === 'dark' ? src0.dark ?? C[of].$value : src0.themes?.[k] ?? src0.dark ?? C[of].$value);
+  const more = (k, v) => (k.endsWith('dark') && tint.moreDark != null ? hexOf(normal(k)) + hex2(alpha(tint.moreDark) / 255) : at(v, k.endsWith('dark')));
+  if (src0.contrastMore) ext.contrastMore = Object.fromEntries(Object.entries(src0.contrastMore).map(([k, v]) => [k, more(k, v)]));
   return { $value, ext };
 }
 

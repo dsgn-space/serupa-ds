@@ -123,7 +123,7 @@ Each is an optional override: set it on the page, a container or one set of tabs
 | `--tabs-pill-bg-pressed` | `fill` | A pill tab's background while it's pressed, before it's selected, one step past hover. |
 | `--tabs-pill-bg-selected` | `accent` | The selected pill tab's background. |
 | `--tabs-pill-text-selected` | `fg-on-accent` | The selected pill tab's label. |
-| `--tabs-focus-ring` | `focus-ring` | The keyboard focus ring, on a tab and on the panel. |
+| `--tabs-focus-ring` | `fg-accent` | The keyboard focus ring, on a tab and on the panel. |
 | `--tabs-focus-gap-color` | `bg-raised` | The gap between the focus ring and the selected pill's fill. |
 | `--tabs-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--tabs-close-bg-hover` | `bg-neutral` | A closable tab's × under the pointer. |

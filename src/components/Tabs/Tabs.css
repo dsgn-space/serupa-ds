@@ -107,7 +107,7 @@
 .srp-tabs--line .srp-tabs__bar > .srp-tabs__list { border-bottom: var(--spacing-0); }
 .srp-tabs__icon .srp-icon { font-size: var(--spacing-4); }
 @media (hover: hover) { .srp-tabs__tab:hover:not(:disabled) { color: var(--tabs-text-hover, var(--fg)); } }
-.srp-tabs__tab:focus-visible { outline: var(--focus-ring-width) solid transparent; box-shadow: inset 0 0 0 var(--focus-ring-width) var(--tabs-focus-ring, var(--focus-ring)); }   /* inside the tab, since the scrolling row would clip a ring outside it; the transparent outline shows in forced colors */
+.srp-tabs__tab:focus-visible { outline: var(--focus-ring-width) solid transparent; box-shadow: inset 0 0 0 var(--focus-ring-width) var(--tabs-focus-ring, var(--srp-focus-ring, var(--fg-accent))); }   /* inside the tab, since the scrolling row would clip a ring outside it; the transparent outline shows in forced colors */
 .srp-tabs__tab:disabled { color: var(--tabs-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 
 /* line */
@@ -131,7 +131,7 @@
 }
 /* Tabs.tsx measures the span on the page (left and right), so in right-to-left text the inline start is its right. */
 .srp-tabs--pill .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"]):dir(rtl)::before { inset-inline: calc(var(--spacing-0) - var(--srp-tabs-span-r, var(--spacing-0))) calc(var(--spacing-0) - var(--srp-tabs-span-l, var(--spacing-0))); }
-.srp-tabs--pill .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"]):focus-visible::after { content: ""; position: absolute; inset: var(--spacing-0); border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 var(--focus-ring-width) var(--tabs-focus-ring, var(--focus-ring)), inset 0 0 0 var(--spacing-1) var(--tabs-focus-gap-color, var(--bg-raised)); }
+.srp-tabs--pill .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"]):focus-visible::after { content: ""; position: absolute; inset: var(--spacing-0); border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 var(--focus-ring-width) var(--tabs-focus-ring, var(--srp-focus-ring, var(--fg-accent))), inset 0 0 0 var(--spacing-1) var(--tabs-focus-gap-color, var(--bg-raised)); }
 
 /* The selected tab's line or fill slides from where the last one was (EG1): TabList sets where that was, and the new
    one starts there and moves into place. The line stretches as it goes (scale); the pill's fill is cut from the last
@@ -160,7 +160,7 @@
 .srp-tabs--vertical.srp-tabs--line .srp-tabs__list { border-bottom: var(--spacing-0); border-inline-end: var(--border-width-1) solid var(--tabs-border, var(--separator)); }
 .srp-tabs--vertical.srp-tabs--line .srp-tabs__tab { border-radius: var(--tabs-radius, var(--radius-control)); border-start-end-radius: var(--spacing-0); border-end-end-radius: var(--spacing-0); }
 .srp-tabs--vertical.srp-tabs--line .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"])::after { inset-inline: auto var(--spacing-0); inset-block: var(--spacing-0); width: var(--tabs-indicator-width, var(--border-width-2)); height: auto; }
-.srp-tabs__panel:focus-visible { outline: var(--focus-ring-width) solid var(--tabs-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-inner); }
+.srp-tabs__panel:focus-visible { outline: var(--focus-ring-width) solid var(--tabs-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-inner); }
 .srp-tabs__panel[hidden]:not([hidden="until-found"]) { display: none; }
 /* A kept panel of another tab is hidden="until-found": hidden, but find-in-page still searches it (Tabs.tsx). Its
    box stays in the page with no height, so it keeps no padding either. */

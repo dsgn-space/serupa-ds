@@ -84,7 +84,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The ring around a toast that F8 moved focus to.",
         "$extensions": {
           "com.serupa": {

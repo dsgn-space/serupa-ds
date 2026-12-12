@@ -73,9 +73,9 @@ Each is an optional override: set it on the page, a container or one toggle. The
 | --- | --- | --- |
 | `--toggle-button-bg-pressed` | `accent-subtle` | The background while pressed (on). |
 | `--toggle-button-text-pressed` | `fg-accent` | Text and icon while pressed (4.5:1 on bg-pressed). |
-| `--toggle-button-border-pressed` | `border-brand` | The outline variant's border while pressed (3:1 on surface). |
+| `--toggle-button-border-pressed` | `fg-accent` | The outline variant's border while pressed (3:1 on surface). |
 | `--toggle-button-bg-pressed-held` | `fill-secondary` | The layer laid over an on toggle's fill while it's held down, as on every neutral item. |
-| `--toggle-button-text-pressed-held` | `fg-brand-hover` | Text and icon of an on toggle while held down (4.5:1 on bg-pressed-held). |
+| `--toggle-button-text-pressed-held` | `fg` | An on toggle's text while held down: fg, since the brand text would fall under 4.5:1 on the held fill (the tint with the fill-secondary layer). |
 | `--toggle-button-bg-pressed-disabled` | `fill` | The background while on and disabled. |
 | `--toggle-button-text-pressed-disabled` | `fg-tertiary` | Text and icon while on and disabled (3:1 and up on bg-pressed-disabled, as on a disabled Button). |
 | `--toggle-button-border-pressed-disabled` | `separator-strong` | The outline variant's border while on and disabled (a disabled control needn't be 3:1). |

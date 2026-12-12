@@ -71,13 +71,13 @@
 @media (hover: hover) { .srp-segmented__item:hover:not(:disabled) { color: var(--segmented-control-text-hover, var(--fg)); } }
 .srp-segmented__item:where([data-selected]) { color: var(--segmented-control-text-selected, var(--fg)); }
 .srp-segmented__item:focus { outline: none; }
-.srp-segmented__item:focus-visible { outline: var(--focus-ring-width) solid var(--segmented-control-focus-ring, var(--focus-ring)); outline-offset: var(--spacing-0); }
+.srp-segmented__item:focus-visible { outline: var(--focus-ring-width) solid var(--segmented-control-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
 .srp-segmented__item:disabled { cursor: var(--cursor-disabled); color: var(--segmented-control-text-disabled, var(--fg-tertiary)); }
 /* Pressed: a held unselected segment takes a wash of the text color over the track (its held fill) and the hover
    text, like a Button's held fill. Nothing shrinks by default; --segmented-control-press-scale opts in to one. Not
    the selected segment, which a press doesn't change, and not read-only or disabled. */
 .srp-segmented:not([data-readonly]) .srp-segmented__item:active:not(:disabled, [data-selected]) { background-color: color-mix(in srgb, var(--segmented-control-wash-pressed, var(--fg)) var(--segmented-control-layer-pressed, var(--opacity-10)), transparent); color: var(--segmented-control-text-hover, var(--fg)); scale: var(--segmented-control-press-scale, var(--scale-100)); transition: color var(--motion-hover) var(--ease-move), scale var(--motion-press) var(--ease-settle); }
-.srp-segmented:where([data-invalid]) { border-color: var(--segmented-control-invalid, var(--border-danger)); }
+.srp-segmented:where([data-invalid]) { border-color: var(--segmented-control-invalid, var(--danger)); }
 .srp-segmented:where([data-readonly]) .srp-segmented__item { cursor: default; }
 /* Read-only: hovering an unselected segment doesn't brighten it, since a click won't choose it. */
 @media (hover: hover) { .srp-segmented:where([data-readonly]) .srp-segmented__item:not([data-selected]):hover { color: var(--segmented-control-text, var(--fg-secondary)); } }

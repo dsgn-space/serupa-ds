@@ -96,9 +96,9 @@ Each is an optional override: set it on the page, a container or one progress in
 | `--progress-track-border` | `bg-control-sunken` | The bar's 1px edge: the track's own color by default, so no edge shows; set it to outline the bar. |
 | `--progress-ring-track` | `bg-control-sunken` | The ring's empty part: the shared `track` gray, as the bar's (zinc-200 in light, zinc-700 in dark). The arc runs along the page on both sides, so it keeps 3:1 there. |
 | `--progress-fill` | `accent` | The done part, tone="primary" (the default; 3:1 on the page). |
-| `--progress-fill-success` | `bg-success` | The done part, tone="success". |
-| `--progress-fill-warning` | `bg-warning` | The done part, tone="warning". |
-| `--progress-fill-danger` | `bg-danger` | The done part, tone="danger". |
+| `--progress-fill-success` | `success` | The done part, tone="success". |
+| `--progress-fill-warning` | `warning` | The done part, tone="warning". |
+| `--progress-fill-danger` | `danger` | The done part, tone="danger". |
 | `--progress-label-color` | `fg` | The label above the bar. |
 | `--progress-value-color` | `fg-secondary` | The value (45%) next to the label or inside the ring (4.5:1 on surface). |
 | `--progress-fill-edge` | `border-brand` | The bar's and the ring's 1px edge (Yellow Light; transparent where the fill is 3:1 on the page) |

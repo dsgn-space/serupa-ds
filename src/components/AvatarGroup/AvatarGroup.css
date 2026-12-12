@@ -33,7 +33,7 @@ button.srp-avatar-group__more { padding: var(--spacing-0); border: var(--spacing
 button.srp-avatar-group__more > .srp-avatar__frame { transition: background-color var(--motion-hover) var(--ease-move); }
 button.srp-avatar-group__more:active > .srp-avatar__frame { background: var(--avatar-group-more-bg-pressed, var(--bg-neutral-pressed)); transition-duration: var(--duration-0); }
 @media (prefers-reduced-motion: reduce) { button.srp-avatar-group__more > .srp-avatar__frame { transition: none; } }
-button.srp-avatar-group__more:focus-visible { outline: var(--focus-ring-width) solid var(--avatar-group-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+button.srp-avatar-group__more:focus-visible { outline: var(--focus-ring-width) solid var(--avatar-group-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-avatar-group__list { display: flex; flex-direction: column; gap: var(--spacing-2); margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; font-size: var(--text-sm); }
 .srp-avatar-group__list > li { display: flex; align-items: center; gap: var(--spacing-2); }
 @media (forced-colors: active) { .srp-avatar-group .srp-avatar__frame { box-shadow: none; } }

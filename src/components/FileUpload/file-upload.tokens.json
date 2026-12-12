@@ -54,7 +54,7 @@
       },
       "zone-border-active": {
         "$type": "color",
-        "$value": "{color.border-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "Its outline then.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "zone-border-invalid": {
         "$type": "color",
-        "$value": "{color.border-danger}",
+        "$value": "{color.danger}",
         "$description": "The drop area's outline when invalid (dashed, as at rest; 3:1 on the surface).",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The ring around a file name that takes keyboard focus because it is cut.",
         "$extensions": {
           "com.serupa": {

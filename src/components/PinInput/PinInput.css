@@ -10,7 +10,7 @@
 .srp-pin-input {
   --srp-pin-box: var(--pin-input-box-md, var(--control-height-md));
   --srp-pin-bd: var(--pin-input-border, var(--separator-strong));
-  --srp-pin-ring: var(--pin-input-focus-ring, var(--focus-ring));
+  --srp-pin-ring: var(--pin-input-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
   position: relative; display: inline-flex; max-width: var(--sizing-full); vertical-align: middle; direction: ltr;
   font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--text-base--line-height); font-variant-numeric: tabular-nums;
 }
@@ -52,7 +52,7 @@
 }
 @keyframes srp-pin-caret { to { opacity: var(--opacity-0); } }
 @media (prefers-reduced-motion: reduce) { .srp-pin-input__box--caret::after { animation: none; } }
-.srp-pin-input:where([data-invalid]) { --srp-pin-bd: var(--pin-input-invalid, var(--border-danger)); --srp-pin-ring: var(--pin-input-invalid, var(--border-danger)); }
+.srp-pin-input:where([data-invalid]) { --srp-pin-bd: var(--pin-input-invalid, var(--danger)); --srp-pin-ring: var(--pin-input-invalid, var(--danger)); }
 .srp-pin-input:where([data-readonly]) .srp-pin-input__box { background: var(--pin-input-bg-readonly, var(--fill-secondary)); }
 .srp-pin-input:where([data-disabled]) { --pin-input-text: var(--pin-input-text-disabled, var(--fg-tertiary)); --pin-input-border: var(--pin-input-border-disabled, var(--separator-strong)); }
 .srp-pin-input:where([data-disabled]) .srp-pin-input__box { background: var(--pin-input-bg-readonly, var(--fill-secondary)); }

@@ -14,7 +14,7 @@ The source of the Foundations pages in Storybook (`docs/foundations/*.mdx` show 
 
 ## Naming
 
-A palette step is a token, not a class: `var(--blue-500)` in your own CSS. The color classes are the roles (`bg-bg-brand`, `text-fg-secondary`, `border-border`), white and black, because a role follows the theme and a palette step doesn't (17.0.0 removed `bg-blue-500` and the rest).
+A palette step is a token, not a class: `var(--blue-500)` in your own CSS. The color classes are the roles (`bg-accent`, `text-fg-secondary`, `border-border`), white and black, because a role follows the theme and a palette step doesn't (17.0.0 removed `bg-blue-500` and the rest).
 
 ## Using the shades
 
@@ -38,7 +38,7 @@ Text on white, and white text on a fill, both reach 4.5:1 at the same shade (the
 
 Every theme shares **one set of foundations**: the same palette, type, spacing scale and components. A theme is a brand color and a mode, and nothing else: it only changes where the brand colors point, so every corner, shadow, border, surface, space, chart color and motion is the same in all of them. There is a theme for each accent color of the palette, light and dark, 34 in all. Blue is the default.
 
-| Brand | `bg-brand` in light | `bg-brand` in dark | `fg-brand` in dark |
+| Brand | `accent` in light | `accent` in dark | `fg-accent` in dark |
 | --- | --- | --- | --- |
 | `blue` *(default)* | `blue-600` | `#2b6af2` | `blue-400` |
 | `red` | `red-700` | `#d13832` | `red-400` |
@@ -62,9 +62,9 @@ A theme's id is `<brand>-light` or `<brand>-dark`. Switch themes with the `data-
 
 ### The brand shade
 
-`bg-brand` is a fill with white text on it: a primary button, a checked box, the selected day. `fg-brand` is the brand as text, a line or an icon: links, ghost and outline buttons, the line under the selected tab. In light themes the two are one shade, the first step of the brand ramp that reaches 4.5:1 every way: under white text, on a white page, and on the tints it sits on as text (its own `bg-brand-subtle` under a selected tag or a primary Badge, and the status tints under a link in an Alert). That is step 600 for `blue`, `indigo`, `violet` and `purple`, and step 700 for the rest: `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `fuchsia`, `pink` and `rose`. So Yellow Light is a deep, golden yellow rather than a bright one. 
+`accent` is a fill with white text on it: a primary button, a checked box, the selected day. `fg-accent` is the brand as text, a line or an icon: links, ghost and outline buttons, the line under the selected tab. In light themes the two are one shade, the first step of the brand ramp that reaches 4.5:1 every way: under white text, on a white page, and on the tints it sits on as text (its own `bg-brand-subtle` under a selected tag or a primary Badge, and the status tints under a link in an Alert). That is step 600 for `blue`, `indigo`, `violet` and `purple`, and step 700 for the rest: `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `fuchsia`, `pink` and `rose`. So Yellow Light is a deep, golden yellow rather than a bright one. 
 
-**Dark themes keep the light theme's fill.** A dark theme's `bg-brand` is its light theme's shade under the same white text, lightened as far as 3:1 on a raised dark card asks, and always a touch (0.02 of OKLCH lightness) while white text on it keeps 4.5:1, as Apple's system colors are a touch brighter in dark: `blue-600` (#2563eb) becomes #2b6af2, and no brand moves more than a few points of lightness. The status fills (`success`, `warning`, `info`, `danger`) follow the same rule. So a primary button, a Switch that's on and a Progress bar are the same color in both modes, the way a danger button is `red-600` in both. Hover and held down are the light theme's too, lightened as much. Yellow is the one exception, in both modes: a yellow dark enough for white text reads as brown, so Yellow Light fills with `yellow-500` and Yellow Dark with `yellow-400`, both under `yellow-950` text (hover is a little darker in light, a step lighter in dark). `yellow-500` is 1.9:1 on a white page, under the 3:1 a fill with no text on it needs (WCAG 1.4.11), so Yellow Light sets `border-brand` to `yellow-700` (4.9:1): a 1px edge just inside every such fill, a checked box, a Switch that's on, a Slider, Progress or Meter fill, the selected day or tab, a dot. In every other theme `border-brand` is transparent and nothing is drawn. A custom mark filled with `bg-brand` takes the same edge: `box-shadow: inset 0 0 0 1px var(--border-brand)`. Text can't do the same: `blue-600` on a dark card is 3.4:1, so `fg-brand` is step 400 in every dark theme. `data-contrast="more"` steps each brand up within its own ramp, to 7:1; a dark theme's fill is then step 300 with its own 950 as the text on it.
+**Dark themes keep the light theme's fill.** A dark theme's `accent` is its light theme's shade under the same white text, lightened as far as 3:1 on a raised dark card asks, and always a touch (0.02 of OKLCH lightness) while white text on it keeps 4.5:1, as Apple's system colors are a touch brighter in dark: `blue-600` (#2563eb) becomes #2b6af2, and no brand moves more than a few points of lightness. The status fills (`success`, `warning`, `info`, `danger`) follow the same rule. So a primary button, a Switch that's on and a Progress bar are the same color in both modes, the way a danger button is `red-600` in both. Hover and held down are the light theme's too, lightened as much. Yellow is the one exception, in both modes: a yellow dark enough for white text reads as brown, so Yellow Light fills with `yellow-500` and Yellow Dark with `yellow-400`, both under `yellow-950` text (hover is a little darker in light, a step lighter in dark). `yellow-500` is 1.9:1 on a white page, under the 3:1 a fill with no text on it needs (WCAG 1.4.11), so Yellow Light sets `border-brand` to `yellow-700` (4.9:1): a 1px edge just inside every such fill, a checked box, a Switch that's on, a Slider, Progress or Meter fill, the selected day or tab, a dot. In every other theme `border-brand` is transparent and nothing is drawn. A custom mark filled with `accent` takes the same edge: `box-shadow: inset 0 0 0 1px var(--border-brand)`. Text can't do the same: `blue-600` on a dark card is 3.4:1, so `fg-accent` is step 400 in every dark theme. `data-contrast="more"` steps each brand up within its own ramp, to 7:1; a dark theme's fill is then step 300 with its own 950 as the text on it.
 
 The neutral colors, the status colors and the chart colors don't follow the brand. A red theme's primary button and a danger button are both red; where the two meet, the danger one keeps its icon and its wording.
 
@@ -110,13 +110,13 @@ After the first paint, where the browser has View Transitions, a switch crossfad
 
 ## Alias tokens
 
-Alias tokens give a color a **job** instead of a hue. Each one points to a palette color rather than holding its own value, and that pointer can differ per theme: `bg-brand` is `{blue-600}` in Blue Light and `{violet-600}`, a little lighter, in Violet Dark.
+Alias tokens give a color a **job** instead of a hue. Each one points to a palette color rather than holding its own value, and that pointer can differ per theme: `accent` is `{blue-600}` in Blue Light and `{violet-600}`, a little lighter, in Violet Dark.
 
-**Use aliases in your UI, the palette for the aliases.** Build screens with `bg-brand`, `fg`, `border`… and only reach for a palette color like `blue-600` directly when no alias fits; a palette color looks the same in every theme.
+**Use aliases in your UI, the palette for the aliases.** Build screens with `accent`, `fg`, `border`… and only reach for a palette color like `blue-600` directly when no alias fits; a palette color looks the same in every theme.
 
 Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `border-` for an edge. Then comes the variant (`raised`, `brand`, `danger`), then the state (`hover`, `pressed`, `disabled`): `bg-raised-hover`, `fg-danger`, `border-danger-pressed`. Use a token only for its job: an edge reads a `border-` token, never a text or fill one. The `surface-` and `field-` names before 21.0.0 are gone; the others (`text-muted`, `control`) still work, deprecated until 22.0.0. `npx serupa-migrate` renames them all.
 
-`‹brand›` below is the theme's brand. The lighter ramps sit one step darker in light themes: `bg-brand` is `‹brand›-700` and `bg-brand-hover` `‹brand›-800`; see [The brand shade](#the-brand-shade).
+`‹brand›` below is the theme's brand. The lighter ramps sit one step darker in light themes: `accent` is `‹brand›-700`; see [The brand shade](#the-brand-shade).
 
 ### Backgrounds
 
@@ -141,19 +141,11 @@ Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `bor
 
 | Alias | Light themes | Dark themes | Use |
 | --- | --- | --- | --- |
-| `bg-brand` | `‹brand›-600` | `‹brand›-600`, a little lighter | Brand fill: primary buttons, checked boxes, selected days, with `fg-on-brand` on it. |
-| `bg-brand-hover` | `‹brand›-700` | `‹brand›-700`, as much lighter | `bg-brand` under the pointer. |
-| `bg-brand-pressed` | `‹brand›-800` | `‹brand›-800`, as much lighter | `bg-brand` held down. |
-| `bg-brand-subtle` | `‹brand›-50` | `‹brand›-950` | The brand tint, as decoration: the primary subtle Badge and IconTile, own Chat bubbles, mentions, CodeBlock marks, EventCalendar events. |
-| `bg-brand-subtle-hover` | `‹brand›-100` | `‹brand›-900` | The secondary Button and Input's text action under the pointer. |
-| `bg-brand-subtle-pressed` | `‹brand›-200` | `‹brand›-800` | The same held down, with `fg-brand-pressed` on it. |
-| `bg-selected` (`-hover`, `-pressed`) | `‹brand›-50`, `100`, `200` | `‹brand›-950`, `900`, `800` | A selected item: DataGrid and TagGroup selections, CascadeSelect's chosen option, Calendar's range, BottomNav's active icon, the on ToggleButton. A state, kept apart from the brand tint, so a theme can change one without the other. |
-| `fg-brand` | `‹brand›-600` | `‹brand›-400` | Brand text and icons: links, the secondary button's label, selected tabs. |
-| `fg-brand-hover` | `‹brand›-700` | `‹brand›-300` | `fg-brand` under the pointer. |
-| `fg-brand-pressed` | `‹brand›-800` | `‹brand›-200` | `fg-brand` held down. |
-| `fg-on-brand` | `white` (`yellow-950` in Yellow Light) | `white` (`yellow-950` in Yellow Dark) | Text and icons on `bg-brand`. |
-| `border-brand` | `‹brand›-600` (`yellow-700` in Yellow Light) | the dark `bg-brand` | The brand edge: checked controls (where it blends into their fill), the secondary Button and primary outline Badge, rings and active lines. Yellow Light's darker edge keeps a checked box 3:1 on white. |
-| `focus-ring` | `‹brand›-500` | `‹brand›-400` | Keyboard focus outline, in the brand hue. |
+| `accent` | `‹brand›-600` | `‹brand›-600`, a little lighter | The brand fill: primary buttons, checked boxes, a Switch that's on, selected days, with `fg-on-accent` on it. On hover a solid fill keeps 88% of its color and held down 80%, the rest black, in each component's own tokens, so its text only gains contrast. |
+| `accent-subtle` | `accent` at 8% | `accent` at 20% (12% with more contrast) | The brand tint and a selected item: the primary subtle Badge and IconTile, own Chat bubbles, mentions, CodeBlock marks, DataGrid and TagGroup selections, the secondary Button's hover. |
+| `fg-accent` | `‹brand›-600` | `‹brand›-400` | Brand text, icons, lines and rings: links (a visited link too), the secondary button's label and edge, selected tabs, and the focus ring. A link shows hover with a thicker underline, not another color. |
+| `fg-on-accent` | `white` (`yellow-950` in Yellow Light) | `white` (`yellow-950` in Yellow Dark) | Text and icons on `accent`. |
+| `border-brand` | `‹brand›-600` (`yellow-700` in Yellow Light) | the dark `accent` | The 1px edge inside an accent fill: a checked box or radio, the selected day or page, a Progress, Meter or Slider fill. It blends into the fill everywhere but Yellow Light, where it keeps a checked box 3:1 on white. |
 
 ### Text
 
@@ -164,7 +156,6 @@ Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `bor
 | `fg-tertiary` | `zinc-900` at 52% | `zinc-50` at 44% | Placeholders, icons, separators and the labels and marks of a disabled control. 3:1 or more on every surface, below 4.5:1 on purpose: never for text a person needs to read. |
 | `fg-muted` | `zinc-500` | `zinc-400` | On its way out: Serupa's components no longer use it. Use `fg-secondary` for text and `fg-tertiary` for placeholders and icons. |
 | `fg-inverse` | `white` | `zinc-900` | Text on `bg-inverse`. |
-| `fg-link-visited` | `violet-700` | `violet-300` | A visited link (fuchsia in the violet themes, so it stays a hue apart). |
 
 ### Borders
 
@@ -178,32 +169,27 @@ Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `bor
 
 ### Status
 
-Each status (`success`, `warning`, `danger`, `info`) has the same set. `danger` shown; the others follow the same steps (`green`, `amber`, `sky`, with info a step darker: `sky-700`).
+Each status (`success`, `warning`, `danger`, `info`) has the same set. `danger` shown; the others follow the same steps (`green`, `amber`, `sky`).
 
 | Alias | Light themes | Dark themes | Use |
 | --- | --- | --- | --- |
-| `bg-danger` | `red-600` | `#e22e2c` | Errors and destructive buttons, with `fg-on-status` on it. In dark, `red-600` a touch lighter. |
-| `bg-danger-hover`, `bg-danger-pressed` | `red-700`, `red-800` | as much lighter | The fill under the pointer and held down (the destructive Button, a clickable solid Badge). |
-| `bg-danger-subtle` | `red-50` | `red-950` | Alert and badge background. |
-| `bg-danger-subtle-hover` | `red-100` | `red-900` | The hover fill of an interactive tint: destructive secondary, outline and ghost buttons. |
+| `danger` | `red-700` | `#d13832` | The status color as a fill, an edge or an icon: errors, destructive buttons, an invalid field's edge, the outline Badge. White text on it. On hover a solid fill keeps 88% of its color and held down 80%, the rest black. |
+| `danger-subtle` | `danger` at 8% | `danger` at 20% | The tint: Alert and badge backgrounds, the destructive secondary, outline and ghost buttons' hover. |
 | `fg-danger` | `red-700` | `red-300` | Status text and icons on `bg-raised`, `bg-sunken` and the tint (4.5:1+). Class `text-fg-danger`. |
-| `fg-on-status` | `white` | `white` | Text and icons on any status fill. |
-| `border-danger` | `red-600` | `red-500` | A status edge: the outline Badge, the destructive secondary Button, an invalid field (3:1+). |
-| `border-danger-hover`, `border-danger-pressed` | `red-700`, `red-800` | `red-400`, `red-300` | An invalid field under the pointer and held down. Only danger has edge states. |
 
 ### Contrast, checked in every theme
 
-- `fg-on-brand` on `bg-brand`: 4.8–6.5:1, 7.6:1 in Yellow Light and 9.5:1 in Yellow Dark. `fg-secondary` keeps 4.5:1 on every surface, `fg-tertiary` 3:1.
-- `focus-ring` on `bg-raised`: 3.7:1 or more.
+- `fg-on-accent` on `accent`: 4.8–6.5:1, 7.6:1 in Yellow Light and 9.5:1 in Yellow Dark. `fg-secondary` keeps 4.5:1 on every surface, `fg-tertiary` 3:1.
+- `fg-accent`, the focus ring, on `bg-raised`: 3:1 or more.
+- White on every solid status fill: 4.5:1 or more.
 - **A deliberate exception: the form field border.** A field's resting border (`border-control`) is translucent, black at 15% in light and white at 15% in dark, so it adapts to the surface it's on: 1.40:1 or more in light and 1.38:1 or more in dark (on the black of `bg-sunken`), under the 3:1 WCAG 1.4.11 asks of a control's edge. It's a design choice for calmer forms. What still marks a field: its fill (`bg-control`, a step above the surface in dark), its label, the stronger border on hover, the focus ring at 3:1, and the danger border when invalid at 3:1. More contrast (`data-contrast="more"`, or the system's own setting) brings back 4.5:1+ with a solid edge (zinc-700 in light, zinc-300 in dark). If your product must conform to 1.4.11 without that setting, set `--border-control` to `var(--zinc-500)` in both modes (4.83:1 on white, 3:1 or more on every dark surface). The checks hold the border to 1.3:1 on every surface so it never fades out entirely. `border-strong` is soft the same way and held to the same floor.
-- **A deliberate exception: white on success and warning.** `fg-on-status` on `bg-success` (green-600) is 3.30:1 and on `bg-warning` (amber-600) 3.19:1, held to 3:1. From the hover step on it's 4.5:1+, and with more contrast the fills are a step darker.
-- Dark themes fill with the light theme's `bg-brand` under white text, a little lighter where 3:1 on a raised card asks it; brand text there is `fg-brand` (brand 400), since the fill's shade is 3.4:1 as text on a dark card.
+- Dark themes fill with the light theme's `accent` under white text, a little lighter where 3:1 on a raised card asks it; brand text there is `fg-accent` (brand 400), since the fill's shade is 3.4:1 as text on a dark card.
 
 ### Naming
 
 - `bg-`, `fg-`, `border-`: the job. `bg-raised` and `fg` alone are the main fill and text.
-- `<job>-<variant>`: the same job, in a variant (`bg-raised`, `bg-brand`, `fg-secondary`, `border-strong`). `-subtle` is a light tint for backgrounds.
-- `<job>-<variant>-<state>`: the state comes last (`bg-raised-hover`, `border-danger-pressed`). `fg-on-<fill>` is the text that goes **on top of** a fill (`fg-on-brand` on a `bg-brand` button).
+- `<job>-<variant>`: the same job, in a variant (`bg-raised`, `accent`, `fg-secondary`, `border-strong`). `-subtle` is a light tint for backgrounds.
+- `<job>-<variant>-<state>`: the state comes last (`bg-raised-hover`, `border-danger-pressed`). `fg-on-<fill>` is the text that goes **on top of** a fill (`fg-on-accent` on a `accent` button).
 
 ### Adding an alias
 
@@ -222,13 +208,13 @@ npx serupa-brand acme "#0f766e" -o src/acme-theme.css
 
 A theme is its colors: corners are their own setting (`data-radius`), and motion its own tokens. Load the file after `tokens.css`, then set `data-theme="acme-light"` or `"acme-dark"`, or `data-brand="acme"` with `data-mode`. With theme.js, name the brand on the page too: `<html data-brands="acme" data-brand="acme" data-mode="auto">`.
 
-It makes the brand's eleven shades, 50 to 950, from the color's hue, with the color itself among them. Then each brand alias takes the shade that passes the same contrast as the shipped themes: white text on `bg-brand` and `fg-brand` on the page at 4.5:1, the dark fill 3:1 on a raised card, the focus ring at 3:1, and 7:1 for more contrast. The color is `bg-brand` when it passes. Everything else (neutrals, status colors, shadows, type) stays the system's own. A color no shade of which can pass says so, and makes no file.
+It makes the brand's eleven shades, 50 to 950, from the color's hue, with the color itself among them. Then each brand alias takes the shade that passes the same contrast as the shipped themes: white text on `accent` and `fg-accent` on the page at 4.5:1, the dark fill 3:1 on a raised card, the focus ring at 3:1, and 7:1 for more contrast. The color is `accent` when it passes. Everything else (neutrals, status colors, shadows, type) stays the system's own. A color no shade of which can pass says so, and makes no file.
 
 ### Adding a theme
 
 1. Pick a brand hue from the palette.
 2. Give each alias a target in the new theme: copy a Light or Dark column and swap the brand hue.
-3. Check `fg-on-brand` on `bg-brand` (4.5:1), `fg-brand` on `bg-raised` (4.5:1) and `focus-ring` on `bg-raised` (3:1). Step the brand one shade darker in light if one fails; `node tools/test/brand.mjs` says what the dark fills must be.
+3. Check `fg-on-accent` on `accent` (4.5:1), `fg-accent` on `bg-raised` (4.5:1) and the focus ring, `fg-accent`, on `bg-raised` (3:1). Step the brand one shade darker in light if one fails; `node tools/test/brand.mjs` says what the dark fills must be.
 4. Nothing else changes: palette, type, spacing, radius, shadows and components are shared.
 
 ## Typography
@@ -326,7 +312,7 @@ Every typography property has classes in `bundle.css`. The values that form a sc
 | line-height | `leading-none`, `-tight`, `-snug`, `-normal`, `-relaxed`, `-loose`, and `leading-<spacing>` |
 | list-style-image / position / type | `list-image-none`; `list-inside`, `list-outside`; `list-disc`, `list-decimal`, `list-none` |
 | text-align | `text-left`, `-center`, `-right`, `-justify`, `-start`, `-end` |
-| color | `text-<color>` for every role (`text-fg-brand`, `text-fg-secondary`), `text-white`, `text-black`, `text-inherit`, `text-current`, `text-transparent` |
+| color | `text-<color>` for every role (`text-fg-accent`, `text-fg-secondary`), `text-white`, `text-black`, `text-inherit`, `text-current`, `text-transparent` |
 | text-decoration-line | `underline`, `overline`, `line-through`, `no-underline` |
 | placeholder color | `placeholder-<color>` for every role, white and black, `placeholder-inherit`, `placeholder-current`, `placeholder-transparent` (use `placeholder-fg-tertiary`) |
 | text-decoration-color | `decoration-<color>`, `decoration-current`, `decoration-inherit`, `decoration-transparent` |
@@ -346,7 +332,7 @@ Every typography property has classes in `bundle.css`. The values that form a sc
 
 Text rules of thumb:
 
-- Set text color with aliases (`text-fg`, `text-fg-secondary`, `text-fg-brand`), not palette colors, so it follows the theme.
+- Set text color with aliases (`text-fg`, `text-fg-secondary`, `text-fg-accent`), not palette colors, so it follows the theme.
 - Headings: `text-balance`; paragraphs: `text-pretty`. Numbers in tables: `tabular-nums`.
 - Japanese: with `base.css`, a heading inside `lang="ja"` breaks between phrases (`word-break: auto-phrase`), so a word isn't split across lines. Chrome and Edge 119 and later do this; other browsers break as before.
 - Truncate single lines with `truncate`; clamp previews with `line-clamp-2` or `-3`, and make the full text reachable.
@@ -404,7 +390,7 @@ Background utilities, as classes in `bundle.css`. Backgrounds have no scale of t
 | --- | --- |
 | background-attachment | `bg-fixed`, `bg-local`, `bg-scroll` |
 | background-clip | `bg-clip-border`, `bg-clip-padding`, `bg-clip-content`, `bg-clip-text` |
-| background-color | `bg-<color>` for every role (`bg-bg-raised`, `bg-bg-brand`), `bg-white`, `bg-black`, `bg-inherit`, `bg-current`, `bg-transparent` |
+| background-color | `bg-<color>` for every role (`bg-bg-raised`, `bg-accent`), `bg-white`, `bg-black`, `bg-inherit`, `bg-current`, `bg-transparent` |
 | background-image | `bg-none` |
 | background-origin | `bg-origin-border`, `bg-origin-padding`, `bg-origin-content` |
 | background-position | `bg-top-left`, `bg-top`, `bg-top-right`, `bg-left`, `bg-center`, `bg-right`, `bg-bottom-left`, `bg-bottom`, `bg-bottom-right` |
@@ -415,12 +401,12 @@ There are no gradient classes (17.0.0): write a gradient in your own CSS from th
 
 Rules of thumb:
 
-- Use role backgrounds (`bg-bg-raised`, `bg-bg-sunken`, `bg-bg-brand-subtle`) so surfaces follow the theme.
+- Use role backgrounds (`bg-bg-raised`, `bg-bg-sunken`, `bg-accent-subtle`) so surfaces follow the theme.
 - Keep text on a solid background: if text sits on a gradient or image, check contrast at its lightest point, or add a `bg-bg-raised` panel behind it.
 - Use gradients sparingly, for heroes and illustrations, not for UI controls.
 - Images: `bg-cover bg-center bg-no-repeat` fills a box without distortion.
 
-**The fill behind a ring.** Avatar's status dot, the avatars in an AvatarGroup, Badge's indicator dot and Chart's bars, slices and markers are set apart by a ring or gap in the color behind them, so the ring disappears into the surface they're on. `--surface-behind` says what that color is. The page sets it to `bg`, and every surface (Card, Menu, Popover, Dialog, Drawer, Table, List, Navbar, Sidebar and the other bars and panels) sets it to its own fill. On a box of your own with a background, set it there as well: `.my-panel { background: var(--bg-brand-subtle); --surface-behind: var(--bg-brand-subtle); }`.
+**The fill behind a ring.** Avatar's status dot, the avatars in an AvatarGroup, Badge's indicator dot and Chart's bars, slices and markers are set apart by a ring or gap in the color behind them, so the ring disappears into the surface they're on. `--surface-behind` says what that color is. The page sets it to `bg`, and every surface (Card, Menu, Popover, Dialog, Drawer, Table, List, Navbar, Sidebar and the other bars and panels) sets it to its own fill. On a box of your own with a background, set it there as well: `.my-panel { background: var(--accent-subtle); --surface-behind: var(--accent-subtle); }`.
 
 ## Spacing
 
@@ -516,7 +502,7 @@ Width classes draw a solid line on the sides they set, so `border` alone draws a
 Rules of thumb:
 
 - Borders: `border border-border` for cards and dividers, `border-border-control` for form fields (`border-danger` when invalid, with the message in `fg-danger`), `border-danger-border` for destructive outline buttons.
-- Focus: one recipe everywhere, `outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset)` on `:focus-visible` (the utilities `outline-2 outline-offset-2 outline-focus-ring` give the same). An outline follows the corner radius and its gap is transparent, so the ring reads on tinted backgrounds such as an Alert, Card or Navbar, and forced-colors mode draws it. Use an inset ring only where an outline would be clipped, as in Tabs. Never remove a focus style without replacing it; prefer `outline-hidden` over `outline-none`.
+- Focus: one recipe everywhere, `outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: var(--focus-ring-offset)` on `:focus-visible` (the utilities `outline-2 outline-offset-2 outline-focus-ring` give the same). An outline follows the corner radius and its gap is transparent, so the ring reads on tinted backgrounds such as an Alert, Card or Navbar, and forced-colors mode draws it. Use an inset ring only where an outline would be clipped, as in Tabs. Never remove a focus style without replacing it; prefer `outline-hidden` over `outline-none`.
 - Lists and tables: `divide-y divide-border` instead of a border on each row.
 
 ## Effects
@@ -1059,10 +1045,10 @@ Every interactive component moves through the same eight states, in this order o
 | --- | --- | --- | --- |
 | Rest | Nothing is happening | The component's own colors | — |
 | Hover | A pointer is over it (`:hover`, only on devices that hover) | A neutral fill (`secondary`, `bg-raised-hover` or `highlight`), or darker text | `bg-neutral`, `bg-raised-hover` |
-| Pressed | It's held down (`:active`, or Space and Enter on a Button) | One step past hover, as a color, never a shrink: `pressed` for rows, tabs, days and page buttons; `bg-brand-pressed`, `bg-brand-subtle-pressed`, `bg-neutral-hover` and `bg-danger-pressed` for buttons; `border-control-pressed` and `border-control-pressed` for checkboxes, radios and switches; a wash of the text color over a linked card. A shrink is hard to see under a finger and reads as a glitch on a small control, so only Slider's thumb changes size, growing while it's dragged | `bg-raised-pressed`, `bg-brand-pressed`, `bg-danger-pressed`, the `…-bg-pressed` component tokens |
-| Focus | Keyboard focus (`:focus-visible`) | A 2px `focus-ring` outline, 2px out (inset where the box clips it) | `focus-ring`, `focus-ring-width`, `focus-ring-offset` |
-| Selected | It's the current choice (`aria-selected`, `aria-current`, `aria-checked`, `aria-pressed`) | `bg-brand` fill or indicator, or `bg-raised-hover` for the current page in a list | `bg-brand`, `fg-on-brand`, `bg-raised-hover` |
-| Dragged | It's being moved, by pointer or by keyboard (SortableList, Kanban) | Lifted: a `fg-brand` border and the `elevation-raised` shadow, a `grabbing` cursor; a `Highlight` outline in forced colors | `fg-brand`, `elevation-raised` |
+| Pressed | It's held down (`:active`, or Space and Enter on a Button) | One step past hover, as a color, never a shrink: `pressed` for rows, tabs, days and page buttons; a solid fill at 80% (`accent`, `danger`), the `fill` layer over a tint, and `bg-neutral-hover` for buttons; `border-control-pressed` and `border-control-pressed` for checkboxes, radios and switches; a wash of the text color over a linked card. A shrink is hard to see under a finger and reads as a glitch on a small control, so only Slider's thumb changes size, growing while it's dragged | `bg-raised-pressed`, `accent at 76%`, `danger at 76%`, the `…-bg-pressed` component tokens |
+| Focus | Keyboard focus (`:focus-visible`) | A 2px `fg-accent` outline, 2px out (inset where the box clips it) | `fg-accent`, `focus-ring-width`, `focus-ring-offset` |
+| Selected | It's the current choice (`aria-selected`, `aria-current`, `aria-checked`, `aria-pressed`) | `accent` fill or indicator, or `bg-raised-hover` for the current page in a list | `accent`, `fg-on-accent`, `bg-raised-hover` |
+| Dragged | It's being moved, by pointer or by keyboard (SortableList, Kanban) | Lifted: a `fg-accent` border and the `elevation-raised` shadow, a `grabbing` cursor; a `Highlight` outline in forced colors | `fg-accent`, `elevation-raised` |
 | Disabled | It can't be used (`disabled`, `aria-disabled`) | Neutral colors at full opacity: `fg-tertiary` for labels and marks (at least 3:1 on every surface), `bg-disabled` for a fill, `border-control` for an edge; a `not-allowed` cursor and no hover or pressed | `fg-muted`, `bg-disabled`, `border-control` |
 | Invalid | Its value is wrong (`aria-invalid`) | A `border-danger` border or edge, with a danger focus ring; the fill stays, so on and off still read correctly | `border-danger`, `fg-danger` |
 
@@ -1371,7 +1357,7 @@ The target is **WCAG 2.2 level AA**, in every theme, at any zoom up to 400%, wit
 
 - **Contrast.** Text, placeholder, icon, control-border and focus-ring colors meet 4.5:1 or 3:1 in every theme; the foundation check measures every pair on every change. `data-contrast="more"` (or the system's "increase contrast" setting) raises body, muted, placeholder, status and brand-colored text to 7:1.
 - **Keyboard.** Every component works with the keys its pattern in the ARIA Authoring Practices expects: Tab into it, arrows inside composite widgets (menus, tabs, lists, calendars), Enter and Space to act, Escape to close. On a phone, the Back gesture or button closes what's open the way Escape does, innermost first: a Menu, Popover, picker list, HoverCard or Tour step, the Navbar's small-screen menu and its NavbarMenu panels, as well as a Dialog or Drawer (modal or not), before it leaves the page. Each README has a Keyboard table.
-- **Focus.** Focus is always visible: a 2px ring in the brand color, plus an outline that survives forced colors. Inside a strong fill (`bg-bg-brand`, `bg-bg-danger`, `bg-bg-inverse`) the ring takes the fill's text color, so it still stands out at 3:1; a light surface nested inside such a fill should set `--focus-ring` back itself. Dialogs and drawers move focus in, keep it there, and return it to the button that opened them. Menus and lists return focus to their button when they close.
+- **Focus.** Focus is always visible: a 2px ring in the brand color, plus an outline that survives forced colors. Inside a strong fill (`bg-accent`, `bg-danger`, `bg-bg-inverse`) the ring takes the fill's text color, so it still stands out at 3:1; a light surface nested inside such a fill gets the page's ring back. Dialogs and drawers move focus in, keep it there, and return it to the button that opened them. Menus and lists return focus to their button when they close.
 - **Names, roles and states.** Each component renders the right element or ARIA role and keeps `aria-expanded`, `aria-selected`, `aria-invalid`, `aria-current` and the rest in step. Built-in buttons have names (the words in Content and voice), and Field ties a control to its label, hint and error.
 - **Announcements.** Loading, toasts and other status changes are announced through live regions that work inside an open Dialog too. One rule sets how urgent each is: **danger interrupts, everything else waits.** A danger Alert is `role="alert"`, a danger toast and a failed save (SaveStatus) are said at once; info, success, neutral and warning are `role="status"` or polite, and wait for a pause. A warning that must stop people before they act passes `role="alert"` itself.
 - **Focus on open and close.** Dialog, Drawer and Popover take the same two props: `initialFocus`, a ref to the element inside that takes focus when it opens, and `finalFocus`, a ref to where focus goes when it closes, used while that element is still on the page (else focus goes back to the trigger).

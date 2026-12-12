@@ -115,8 +115,8 @@ Each is an optional override: set it on the page, a container or one control. Th
 | `--segmented-control-text-selected` | `fg` | The selected segment's label. |
 | `--segmented-control-text-hover` | `fg` | A segment's label on hover. |
 | `--segmented-control-wash-pressed` | `fg` | The color washed over an unselected segment while it's held down, at layer-pressed strength. The selected one shows no pressed state. |
-| `--segmented-control-focus-ring` | `focus-ring` | A segment's keyboard focus ring. |
-| `--segmented-control-invalid` | `border-danger` | The outline when invalid (3:1 on the surface). |
+| `--segmented-control-focus-ring` | `fg-accent` | A segment's keyboard focus ring. |
+| `--segmented-control-invalid` | `danger` | The outline when invalid (3:1 on the surface). |
 | `--segmented-control-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--segmented-control-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 

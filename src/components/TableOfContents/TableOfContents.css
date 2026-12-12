@@ -16,10 +16,10 @@
 /* A link fades as a Link does, but only while the pointer is over the list: the current link that scrolling (or the
    first paint) moves changes at once, as Table's rows do (GR168). Reduced motion keeps it off. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .srp-toc__list:hover .srp-toc__link { transition: color var(--motion-hover) var(--ease-move); } }
-.srp-toc__link:focus-visible { outline: var(--focus-ring-width) solid var(--table-of-contents-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); border-radius: var(--radius-inner); }
+.srp-toc__link:focus-visible { outline: var(--focus-ring-width) solid var(--table-of-contents-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); border-radius: var(--radius-inner); }
 .srp-toc__link { --srp-bar: var(--border-width-2); }
 .srp-toc__link:dir(rtl) { --srp-bar: calc(var(--border-width-2) * -1); }
-.srp-toc__link[aria-current="location"] { color: var(--table-of-contents-current, var(--fg)); box-shadow: inset var(--srp-bar) 0 0 var(--table-of-contents-line-current, var(--border-brand)); border-inline-start-color: var(--table-of-contents-line-current, var(--border-brand)); }
+.srp-toc__link[aria-current="location"] { color: var(--table-of-contents-current, var(--fg)); box-shadow: inset var(--srp-bar) 0 0 var(--table-of-contents-line-current, var(--fg-accent)); border-inline-start-color: var(--table-of-contents-line-current, var(--fg-accent)); }
 @media (forced-colors: active) {
   .srp-toc__link[aria-current="location"] { border-inline-start-color: CanvasText; outline: var(--outline-width-2) solid CanvasText; outline-offset: calc(var(--spacing-0) - var(--outline-width-2)); }
   /* Keyboard focus on the current link must still show: the focus color, outside the link rather than inside it. */
@@ -35,7 +35,7 @@
 .srp-toc--rail { position: relative; inline-size: var(--spacing-6); }
 .srp-toc__rail { display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-1\.5); padding-block: var(--spacing-2); cursor: default; }
 .srp-toc__dash { display: block; block-size: var(--border-width-2); inline-size: calc(var(--spacing-3) - var(--spacing-1) * var(--srp-toc-depth, 0)); border-radius: var(--radius-pill); background: var(--table-of-contents-dash, var(--separator-strong)); }
-.srp-toc__dash[data-current] { background: var(--table-of-contents-line-current, var(--border-brand)); }
+.srp-toc__dash[data-current] { background: var(--table-of-contents-line-current, var(--fg-accent)); }
 .srp-toc--rail .srp-toc__panel {
   box-sizing: border-box; position: absolute; inset-block-start: var(--spacing-0); inset-inline-end: var(--spacing-0); z-index: var(--z-popover);
   inline-size: max-content; max-inline-size: var(--container-3xs); padding: var(--spacing-3);

@@ -34,7 +34,7 @@
       },
       "item-border-active": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The ring around the row being moved, from the keyboard or the pointer: the focus ring, which its handle's own ring gives way to.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The handle's keyboard focus ring.",
         "$extensions": {
           "com.serupa": {

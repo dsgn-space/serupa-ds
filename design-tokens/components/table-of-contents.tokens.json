@@ -44,7 +44,7 @@
       },
       "line-current": {
         "$type": "color",
-        "$value": "{color.border-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "The line beside the current section's link (3:1).",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The ring around a focused link.",
         "$extensions": {
           "com.serupa": {

@@ -94,7 +94,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The keyboard focus ring, on a tab and on the panel.",
         "$extensions": {
           "com.serupa": {

@@ -4,7 +4,7 @@
 /* ── The frame ─────────────────────────────────────────────────────────────────────────────────────────────── */
 .site { display: flex; flex-direction: column; min-block-size: 100dvh; background: var(--bg); color: var(--fg); }
 .site-brand { display: inline-flex; align-items: center; gap: var(--spacing-2); color: var(--fg); font-size: var(--text-lg); font-weight: var(--font-semibold); letter-spacing: var(--tracking-tight); text-decoration: none; border-radius: var(--radius-inner); }
-.site-brand:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+.site-brand:focus-visible { outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: var(--focus-ring-offset); }
 /* The mark, Nitik: kawung drawn in square dots, snapped to whole pixels at 24px (brand/README.md). It takes the theme's brand color. */
 .site-brand__mark { flex: none; inline-size: var(--spacing-6); block-size: var(--spacing-6); fill: var(--accent); shape-rendering: crispEdges; }
 @media (forced-colors: active) { .site-brand__mark { fill: CanvasText; } }
@@ -95,7 +95,7 @@ ol.site-list { list-style: decimal; }
 :is(.sb-tested, .sb-changes) details { margin-block-start: var(--spacing-4); }
 :is(.sb-tested, .sb-changes) summary { cursor: var(--cursor-interactive); font-weight: var(--font-semibold); }
 .sb-tested li { margin-block: var(--spacing-1); }
-.site-doc [role="region"][tabindex="0"]:not([class*="srp-"]):focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+.site-doc [role="region"][tabindex="0"]:not([class*="srp-"]):focus-visible { outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: var(--focus-ring-offset); }
 /* On a phone a written table's cells (and the labels' and conformance tables') may break anywhere, so it fits the column. Not the docs'
    own wide tables (the contrast matrix, the token explorer): they scroll in their frame, and broken there a pair's name
    stood one letter a line. */
@@ -139,7 +139,7 @@ ol.site-list { list-style: decimal; }
    or nine tenths of this one, whichever is less. It scrolls inside, and what it fixes or sticks stays inside too. */
 .site-demo[data-layout="fullscreen"] .site-demo__stage { padding: 0; overflow: clip; }
 .site-demo__frame { display: block; inline-size: 100%; block-size: min(44rem, 90dvh); border: 0; background: var(--bg); }
-.site-demo__stage:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: calc(-1 * var(--focus-ring-width)); }
+.site-demo__stage:focus-visible { outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: calc(-1 * var(--focus-ring-width)); }
 .site-demo__bar { display: flex; flex-wrap: wrap; gap: var(--spacing-1); justify-content: flex-end; padding: var(--spacing-1) var(--spacing-2); border-block-start: var(--border-width-1) solid var(--border); background: var(--bg-sunken); }
 .site-demo__code:not([hidden]) { padding: var(--spacing-3); border-block-start: var(--border-width-1) solid var(--border); background: var(--bg-sunken); }
 [data-site-away] [role="tooltip"] { visibility: hidden; }
@@ -149,7 +149,7 @@ ol.site-list { list-style: decimal; }
 .site-prevnext { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-4); margin-block-start: var(--spacing-16); }
 .site-prevnext__link { display: flex; flex-direction: column; gap: var(--spacing-1); padding: var(--spacing-4); border: var(--border-width-1) solid var(--border); border-radius: var(--radius-surface); color: var(--fg); text-decoration: none; transition: var(--transition-colors); }
 .site-prevnext__link:hover { border-color: var(--border-strong); background: var(--bg-raised-hover); }
-.site-prevnext__link:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+.site-prevnext__link:focus-visible { outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: var(--focus-ring-offset); }
 .site-prevnext__link--next { text-align: end; }
 .site-prevnext__dir { color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .site-prevnext__name { font-weight: var(--font-semibold); overflow-wrap: anywhere; }
@@ -229,7 +229,7 @@ ol.site-list { list-style: decimal; }
 .site-principles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--spacing-8) var(--spacing-6); padding: 0; list-style: none; }
 .site-principles--two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); margin-block-start: var(--spacing-8); }
 .site-principle { padding-block-start: var(--spacing-4); border-block-start: var(--border-width-2) solid var(--fg-accent); }
-.site-principle__icon { display: inline-grid; place-items: center; inline-size: var(--spacing-12); block-size: var(--spacing-12); margin-block-end: var(--spacing-3); border-radius: var(--radius-control); background: var(--bg-brand-subtle); color: var(--fg-accent); }
+.site-principle__icon { display: inline-grid; place-items: center; inline-size: var(--spacing-12); block-size: var(--spacing-12); margin-block-end: var(--spacing-3); border-radius: var(--radius-control); background: var(--accent-subtle); color: var(--fg-accent); }
 .site-principle__n { display: block; color: var(--fg-muted); font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-variant-numeric: tabular-nums; }
 .site-principle__name { margin-block-start: var(--spacing-1); font-size: var(--text-xl); line-height: var(--text-xl--line-height); }
 .site-principle__line { margin-block-start: var(--spacing-2); color: var(--fg-muted); line-height: var(--leading-relaxed); }

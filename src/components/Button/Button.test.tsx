@@ -424,14 +424,13 @@ describe('Button', () => {
     expect(g('one').backgroundColor).toBe(probe(null, 'backgroundColor', 'var(--emerald-600)'));
     expect(g('plainb').backgroundColor).toBe(color('var(--accent)'));
     expect(g('nested').backgroundColor).toBe(probe('violet-dark', 'backgroundColor', 'var(--accent)'));
-    expect(g('nested-d').borderTopColor).toBe(probe('violet-dark', 'borderTopColor', 'var(--border-danger)'));
+    expect(g('nested-d').borderTopColor).toBe(probe('violet-dark', 'borderTopColor', 'var(--danger)'));
   });
 
-  test('a primary button given its own background and no hover color gets one from it (176): darker in both light and dark themes; a hover color given, or no background given, keeps its own', async () => {
+  test('a primary button given its own background gets its hover from it (176): darker in both light and dark themes, in its own hue; with no background given, the accent at 88% toward black', async () => {
     await render(<div>
       <Button id="own" style={vars({ '--button-primary-bg': 'var(--emerald-600)' })}>Own</Button>
       <div data-theme="blue-dark"><Button id="own-d" style={vars({ '--button-primary-bg': 'var(--emerald-600)' })}>Own dark</Button></div>
-      <Button id="both" style={vars({ '--button-primary-bg': 'var(--emerald-600)', '--button-primary-bg-hover': 'var(--emerald-800)' })}>Both</Button>
       <Button id="plainh">Plain</Button>
     </div>);
     // Lightness in OKLCH, which the browser works the hover color out in.
@@ -441,8 +440,7 @@ describe('Button', () => {
     const [ll, , lh] = lch(await hovered('own')), [dl, , dh] = lch(await hovered('own-d'));
     // Its own hue still (not the theme's blue), one step darker in both themes so white text keeps contrast.
     expect([ll! < l! - 0.05, dl! < l! - 0.05, Math.abs(lh! - h!) < 2, Math.abs(dh! - h!) < 2]).toEqual([true, true, true, true]);
-    expect(await hovered('both')).toBe(color('var(--emerald-800)'));
-    expect(await hovered('plainh')).toBe(color('var(--bg-brand-hover)'));
+    expect(await hovered('plainh')).toBe(color('color-mix(in srgb, var(--accent) 88%, var(--black))'));
     await userEvent.unhover(el('plainh'));
   });
 
@@ -524,12 +522,12 @@ describe('Button micro-interactions', () => {
     // A subtle hover held down takes fill-secondary over it (a layer), the rest a color of their own.
     const onSubtle = (c: string) => () => layered(color('var(--fill-secondary)'), color(`var(--${c}-subtle)`));
     const want: Record<string, string | (() => string)> = {
-      primary: 'var(--bg-brand-pressed)', outline: 'var(--fill)', secondary: onSubtle('accent'), ghost: 'var(--fill)',
-      'primary-d': 'var(--bg-danger-pressed)', 'outline-d': onSubtle('danger'), 'secondary-d': onSubtle('danger'), 'ghost-d': onSubtle('danger'),
+      primary: 'color-mix(in srgb, var(--accent) 80%, var(--black))', outline: 'var(--fill)', secondary: onSubtle('accent'), ghost: 'var(--fill)',
+      'primary-d': 'color-mix(in srgb, var(--danger) 80%, var(--black))', 'outline-d': onSubtle('danger'), 'secondary-d': onSubtle('danger'), 'ghost-d': onSubtle('danger'),
     };
     const hover: Record<string, string> = {
-      primary: 'var(--bg-brand-hover)', outline: 'var(--bg-neutral)', secondary: 'var(--accent-subtle)', ghost: 'var(--bg-neutral)',
-      'primary-d': 'var(--bg-danger-hover)', 'outline-d': 'var(--danger-subtle)', 'secondary-d': 'var(--danger-subtle)', 'ghost-d': 'var(--danger-subtle)',
+      primary: 'color-mix(in srgb, var(--accent) 88%, var(--black))', outline: 'var(--bg-neutral)', secondary: 'var(--accent-subtle)', ghost: 'var(--bg-neutral)',
+      'primary-d': 'color-mix(in srgb, var(--danger) 88%, var(--black))', 'outline-d': 'var(--danger-subtle)', 'secondary-d': 'var(--danger-subtle)', 'ghost-d': 'var(--danger-subtle)',
     };
     const bad: string[] = [];
     for (const th of THEMES) {

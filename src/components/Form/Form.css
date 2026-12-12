@@ -14,6 +14,6 @@
 .srp-form-steps__panel[hidden="until-found"] { position: absolute; }
 .srp-form-steps__title { margin: var(--spacing-0); font-size: var(--text-xl); line-height: var(--text-xl--line-height); font-weight: var(--form-step-title-weight, var(--font-semibold)); text-wrap: balance; overflow-wrap: anywhere; scroll-margin-top: var(--spacing-4); }
 .srp-form-steps__title:focus { outline: none; }
-.srp-form-steps__title:focus-visible { outline: var(--focus-ring-width) solid var(--form-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); border-radius: var(--rounded-xs); }
+.srp-form-steps__title:focus-visible { outline: var(--focus-ring-width) solid var(--form-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); border-radius: var(--rounded-xs); }
 .srp-form-steps__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--form-actions-gap, var(--spacing-3)); }
 }

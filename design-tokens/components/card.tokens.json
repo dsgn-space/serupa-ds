@@ -144,7 +144,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "A linked card's keyboard focus ring",
         "$extensions": {
           "com.serupa": {

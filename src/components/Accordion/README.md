@@ -114,7 +114,7 @@ Each is an optional override: set it on the page, a container or one accordion. 
 | `--accordion-content-color` | `fg-secondary` | An item's content (4.5:1 on surface). |
 | `--accordion-icon-color` | `fg-tertiary` | The chevron. |
 | `--accordion-bg` | `bg-raised` | The background of variant="card". |
-| `--accordion-focus-ring` | `focus-ring` | The keyboard focus ring. |
+| `--accordion-focus-ring` | `fg-accent` | The keyboard focus ring. |
 | `--accordion-trigger-bg-pressed` | `fill` | A title's fill while it's held down. |
 | `--accordion-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--accordion-title-size` | `text-sm` | Title text (14px). |

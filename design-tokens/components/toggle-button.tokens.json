@@ -24,7 +24,7 @@
       },
       "border-pressed": {
         "$type": "color",
-        "$value": "{color.border-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "The outline variant's border while pressed (3:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -44,8 +44,8 @@
       },
       "text-pressed-held": {
         "$type": "color",
-        "$value": "{color.fg-brand-hover}",
-        "$description": "Text and icon of an on toggle while held down (4.5:1 on bg-pressed-held).",
+        "$value": "{color.fg}",
+        "$description": "An on toggle's text while held down: fg, since the brand text would fall under 4.5:1 on the held fill (the tint with the fill-secondary layer).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--toggle-button-text-pressed-held"

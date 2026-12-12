@@ -59,16 +59,16 @@ export function emailRules(c, s) {
     'serupa-h2': [['margin', `0 0 ${sp(3)}`], ['font-family', FONT], ['font-weight', '600'], ['color', c.fg], ...type('xl')],
     'serupa-text': [['margin', `0 0 ${sp(4)}`], ['font-family', FONT], ['color', c.fg], ...type('base')],
     'serupa-muted': [['margin', `0 0 ${sp(4)}`], ['font-family', FONT], ['color', c['fg-muted']], ...type('sm')],
-    'serupa-link': [['color', c['fg-brand']], ['text-decoration', 'underline']],
-    'serupa-button-cell': [['background-color', c['bg-brand']], ['border-radius', `${s.radius.md}px`], ['mso-padding-alt', `${sp(3)} ${sp(5)}`]],
-    'serupa-button': [['display', 'inline-block'], ['padding', `${sp(3)} ${sp(5)}`], ['font-family', FONT], ['font-weight', '600'], ['color', c['fg-on-brand']], ['background-color', c['bg-brand']], ['border-radius', `${s.radius.md}px`], ['text-decoration', 'none'], ...type('base'), ['mso-padding-alt', '0']],
+    'serupa-link': [['color', c['fg-accent']], ['text-decoration', 'underline']],
+    'serupa-button-cell': [['background-color', c['accent']], ['border-radius', `${s.radius.md}px`], ['mso-padding-alt', `${sp(3)} ${sp(5)}`]],
+    'serupa-button': [['display', 'inline-block'], ['padding', `${sp(3)} ${sp(5)}`], ['font-family', FONT], ['font-weight', '600'], ['color', c['fg-on-accent']], ['background-color', c['accent']], ['border-radius', `${s.radius.md}px`], ['text-decoration', 'none'], ...type('base'), ['mso-padding-alt', '0']],
     'serupa-divider': [['border-top', `1px solid ${c.border}`], ['font-size', '0'], ['line-height', '0'], ['height', '1px']],
     'serupa-footer': [['padding', `0 ${sp(8)} ${sp(6)}`], ['font-family', FONT], ['color', c['fg-muted']], ...type('xs')],
   };
   // A callout's accent bar is on its start side: left, and right in a right-to-left email (the -rtl class), since
   // email clients don't read border-inline-start.
   for (const t of TONES) {
-    const callout = (side) => [['padding', `${sp(3)} ${sp(4)}`], ['background-color', c[`bg-${t}-subtle`]], [`border-${side}`, `4px solid ${c[`border-${t}`]}`], ['color', c[`fg-${t}`]], ['font-family', FONT], ...type('sm')];
+    const callout = (side) => [['padding', `${sp(3)} ${sp(4)}`], ['background-color', c[`${t}-subtle`]], [`border-${side}`, `4px solid ${c[t]}`], ['color', c[`fg-${t}`]], ['font-family', FONT], ...type('sm')];
     rules[`serupa-callout-${t}`] = callout('left');
     rules[`serupa-callout-${t}-rtl`] = callout('right');
   }

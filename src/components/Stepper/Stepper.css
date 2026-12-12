@@ -37,7 +37,7 @@ button.srp-stepper__head .srp-stepper__indicator { transition: scale var(--motio
 button.srp-stepper__head:active .srp-stepper__indicator { background-image: linear-gradient(var(--srp-step-held), var(--srp-step-held)); --srp-step-held: color-mix(in srgb, var(--stepper-wash-pressed, var(--fg)) var(--stepper-layer-pressed, var(--opacity-10)), transparent); scale: var(--stepper-press-scale, var(--scale-100)); transition: scale var(--motion-press) var(--ease-settle); }
 @media (prefers-reduced-motion: reduce) { button.srp-stepper__head .srp-stepper__indicator { transition: none; } button.srp-stepper__head:active .srp-stepper__indicator { scale: none; } }
 .srp-stepper__head:focus { outline: none; }
-.srp-stepper__head:focus-visible { outline: var(--focus-ring-width) solid var(--stepper-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-stepper__head:focus-visible { outline: var(--focus-ring-width) solid var(--stepper-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-stepper__indicator {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box; width: var(--srp-step-size); height: var(--srp-step-size);
   border: var(--border-width-2) solid var(--stepper-indicator-border, var(--separator-strong)); border-radius: var(--stepper-radius, var(--radius-pill));
@@ -50,8 +50,8 @@ button.srp-stepper__head:active .srp-stepper__indicator { background-image: line
   border-color: var(--stepper-edge-active, var(--border-brand)); background: var(--stepper-bg-active, var(--accent)); color: var(--stepper-text-active, var(--fg-on-accent));   /* the border is the fill's edge: transparent over the fill, or the theme's primary-edge (Yellow Light) */
 }
 .srp-stepper__step:where([data-state="current"]) .srp-stepper__indicator { outline: var(--outline-width-2) solid var(--stepper-bg-active, var(--accent)); outline-offset: var(--outline-offset-2); }
-.srp-stepper__step:where([data-state="error"]) .srp-stepper__indicator { border-color: var(--stepper-bg-error, var(--bg-danger)); background: var(--stepper-bg-error, var(--bg-danger)); color: var(--stepper-text-error, var(--fg-on-status)); }
-.srp-stepper__step--warning .srp-stepper__indicator { border-color: var(--stepper-warning-border, var(--border-warning)); background: var(--stepper-warning-bg, var(--warning-subtle)); color: var(--stepper-warning-text, var(--fg-warning)); }
+.srp-stepper__step:where([data-state="error"]) .srp-stepper__indicator { border-color: var(--stepper-bg-error, var(--danger)); background: var(--stepper-bg-error, var(--danger)); color: var(--stepper-text-error, var(--white)); }
+.srp-stepper__step--warning .srp-stepper__indicator { border-color: var(--stepper-warning-border, var(--warning)); background: var(--stepper-warning-bg, var(--warning-subtle)); color: var(--stepper-warning-text, var(--fg-warning)); }
 .srp-stepper__text { display: flex; flex-direction: column; min-width: var(--spacing-0); padding-top: var(--srp-step-text-pad); overflow-wrap: anywhere; }
 .srp-stepper { --srp-step-text-pad: calc((var(--srp-step-size) - var(--text-sm--line-height)) / 2); }
 .srp-stepper--size-sm { --srp-step-text-pad: calc((var(--srp-step-size) - var(--text-xs--line-height)) / 2); }

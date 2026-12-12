@@ -13,9 +13,9 @@
   justify-content: start;
 }
 .srp-timeline__item--primary { --srp-timeline-edge: var(--timeline-dot-edge, var(--border-brand)); --srp-timeline-dot: var(--timeline-dot-primary, var(--accent)); --srp-timeline-tint: var(--timeline-icon-bg-primary, var(--accent-subtle)); --srp-timeline-ink: var(--timeline-icon-primary, var(--fg-accent)); }
-.srp-timeline__item--success { --srp-timeline-dot: var(--timeline-dot-success, var(--bg-success)); --srp-timeline-tint: var(--timeline-icon-bg-success, var(--success-subtle)); --srp-timeline-ink: var(--timeline-icon-success, var(--fg-success)); }
-.srp-timeline__item--warning { --srp-timeline-dot: var(--timeline-dot-warning, var(--bg-warning)); --srp-timeline-tint: var(--timeline-icon-bg-warning, var(--warning-subtle)); --srp-timeline-ink: var(--timeline-icon-warning, var(--fg-warning)); }
-.srp-timeline__item--danger { --srp-timeline-dot: var(--timeline-dot-danger, var(--bg-danger)); --srp-timeline-tint: var(--timeline-icon-bg-danger, var(--danger-subtle)); --srp-timeline-ink: var(--timeline-icon-danger, var(--fg-danger)); }
+.srp-timeline__item--success { --srp-timeline-dot: var(--timeline-dot-success, var(--success)); --srp-timeline-tint: var(--timeline-icon-bg-success, var(--success-subtle)); --srp-timeline-ink: var(--timeline-icon-success, var(--fg-success)); }
+.srp-timeline__item--warning { --srp-timeline-dot: var(--timeline-dot-warning, var(--warning)); --srp-timeline-tint: var(--timeline-icon-bg-warning, var(--warning-subtle)); --srp-timeline-ink: var(--timeline-icon-warning, var(--fg-warning)); }
+.srp-timeline__item--danger { --srp-timeline-dot: var(--timeline-dot-danger, var(--danger)); --srp-timeline-tint: var(--timeline-icon-bg-danger, var(--danger-subtle)); --srp-timeline-ink: var(--timeline-icon-danger, var(--fg-danger)); }
 .srp-timeline__item--info { --srp-timeline-dot: var(--timeline-dot-info, var(--info)); --srp-timeline-tint: var(--timeline-icon-bg-info, var(--info-subtle)); --srp-timeline-ink: var(--timeline-icon-info, var(--fg-info)); }
 .srp-timeline__rail { display: flex; flex-direction: column; align-items: center; grid-area: rail; }
 /* The line from this marker to the next one; the last item has none. */
@@ -42,7 +42,7 @@
    page), with a focus ring when the keyboard is in it. stackWhenNarrow: under 480px of container, back to the
    vertical layout. The row follows the text direction, so right-to-left runs right to left. */
 .srp-timeline-scroll { container: srp-timeline / inline-size; max-inline-size: var(--sizing-full); overflow-x: auto; overscroll-behavior-inline: contain; border-radius: var(--timeline-radius, var(--radius-inner)); }
-.srp-timeline-scroll:focus-visible { outline: var(--focus-ring-width) solid var(--timeline-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-timeline-scroll:focus-visible { outline: var(--focus-ring-width) solid var(--timeline-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-timeline--horizontal { display: flex; align-items: start; inline-size: max-content; min-inline-size: var(--sizing-full); }
 .srp-timeline--horizontal .srp-timeline__item { flex: auto; inline-size: var(--timeline-item-width, var(--spacing-48)); min-inline-size: var(--timeline-item-width, var(--spacing-48)); grid-template-columns: minmax(var(--spacing-0), 1fr); grid-template-areas: "rail" "body"; row-gap: var(--timeline-gap, var(--spacing-3)); }
 .srp-timeline--horizontal .srp-timeline__rail { flex-direction: row; }

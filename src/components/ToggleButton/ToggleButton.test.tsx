@@ -48,7 +48,7 @@ describe('ToggleButton', () => {
     expect(pressed('tbold')).toBe('false');
   });
 
-  test('held down, an on toggle steps past its fill (fill-secondary laid over accent-subtle, fg-brand-hover text at 4.5:1), as every Button variant does, in every theme', async () => {
+  test('held down, an on toggle steps past its fill (fill-secondary laid over accent-subtle, fg text at 4.5:1), as every Button variant does, in every theme', async () => {
     await render(<Formatting />);
     const bad: string[] = [];
     for (const th of THEMES) {

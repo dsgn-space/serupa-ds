@@ -12,7 +12,7 @@
 /* Set straight in a Card with no padding, the card is the frame: a second border and a tighter curve inside the card's
    showed as a doubled edge, worst at the corners. */
 .srp-card--padding-none > .srp-table { border: var(--spacing-0); border-radius: var(--srp-card-inner-radius); }
-.srp-table:focus-visible { outline: var(--focus-ring-width) solid var(--table-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-table:focus-visible { outline: var(--focus-ring-width) solid var(--table-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-table__table { width: var(--sizing-full); border-collapse: separate; border-spacing: 0; color: var(--table-text, var(--fg)); font-family: var(--font-sans); font-size: var(--table-font-size, var(--text-sm)); line-height: var(--text-sm--line-height); }
 /* On a phone each cell keeps 8px a side rather than 12px, so a table of four or five short columns fits a 390px screen
    instead of hiding its last column past the edge (Transactions' Money in, Billing's Status). */
@@ -89,7 +89,7 @@
 .srp-table__sort { transition: color var(--motion-hover) var(--ease-move); }
 @media (prefers-reduced-motion: reduce) { .srp-table__sort { transition: none; } }
 .srp-table__sort:active { background: var(--table-sort-bg-pressed, var(--bg-raised-pressed)); }   /* held: the pressed fill, at once */
-.srp-table__sort:focus-visible { outline: var(--focus-ring-width) solid var(--table-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-table__sort:focus-visible { outline: var(--focus-ring-width) solid var(--table-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-table__sort-icon.srp-icon { font-size: var(--spacing-4); }
 /* A row with href is one link: the <a> in its link cell stretches its ::after over the row, which shades on hover as
    any row does. Buttons, checkboxes and links in other cells sit above it, so they work on their own; the row shows
@@ -101,15 +101,15 @@
 @media (hover: hover) { .srp-table__row--link:hover .srp-table__row-link { text-decoration: underline; } }
 /* Held down, a linked row shades a step past its hover, as a List row does; its own buttons and checkboxes press on their own. */
 .srp-table .srp-table__body .srp-table__row--link:has(.srp-table__row-link:active) { --srp-table-row: var(--table-row-bg-pressed, var(--bg-raised-pressed)); --avatar-bg: var(--table-avatar-bg-shaded, var(--bg-neutral-hover)); }
-.srp-table__row--link:has(.srp-table__row-link:focus-visible) { outline: var(--focus-ring-width) solid var(--table-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-table__row--link:has(.srp-table__row-link:focus-visible) { outline: var(--focus-ring-width) solid var(--table-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 @media (forced-colors: active) { .srp-table__row:where([data-selected]) > :first-child, .srp-table__body .srp-table__row:has(> .srp-table__select :checked) > :first-child { border-inline-start: var(--border-width-2) solid Highlight; } }
 /* Resizable columns: a handle on the header's end edge, a line that darkens on hover, while dragged and on focus. */
 .srp-table__header--resizable { position: relative; }
 .srp-table__resize { position: absolute; inset-block: var(--spacing-0); inset-inline-end: var(--spacing-0); z-index: var(--z-10); width: var(--spacing-3); cursor: col-resize; touch-action: none; -webkit-user-select: none; user-select: none; }
 .srp-table__resize::after { content: ""; position: absolute; inset-block: var(--spacing-2); inset-inline-end: var(--spacing-0); width: var(--border-width-2); background: var(--table-border, var(--separator)); }
-@media (hover: hover) { .srp-table__resize:hover::after { background: var(--table-resize-active, var(--border-brand)); } }
-.srp-table__resize:active::after, .srp-table__resize:focus-visible::after { background: var(--table-resize-active, var(--border-brand)); }
-.srp-table__resize:focus-visible { outline: var(--focus-ring-width) solid var(--table-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+@media (hover: hover) { .srp-table__resize:hover::after { background: var(--table-resize-active, var(--fg-accent)); } }
+.srp-table__resize:active::after, .srp-table__resize:focus-visible::after { background: var(--table-resize-active, var(--fg-accent)); }
+.srp-table__resize:focus-visible { outline: var(--focus-ring-width) solid var(--table-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 @media (forced-colors: active) { .srp-table__resize::after { background: CanvasText; } }
 /* pinStart and pinEnd: the first or last cell of each row stays put while the rest scroll under it, on the row's own
    shading. Header cells keep the header's. */

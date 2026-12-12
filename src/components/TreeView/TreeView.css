@@ -41,7 +41,7 @@
   background: var(--tree-view-item-bg-selected, var(--fill-secondary));
   box-shadow: inset var(--srp-bar) 0 0 var(--tree-view-item-indicator, var(--fg));
 }
-.srp-tree-view__item:focus-visible > .srp-tree-view__row { outline: var(--focus-ring-width) solid var(--tree-view-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-tree-view__item:focus-visible > .srp-tree-view__row { outline: var(--focus-ring-width) solid var(--tree-view-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row, .srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row * { color: var(--tree-view-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row, .srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 .srp-tree-view__toggle { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: var(--spacing-5); height: var(--spacing-5); color: var(--tree-view-icon-color, var(--fg-tertiary)); }

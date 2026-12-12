@@ -34,7 +34,7 @@
       },
       "status-online": {
         "$type": "color",
-        "$value": "{color.bg-success}",
+        "$value": "{color.success}",
         "$description": "The status dot for status=\"online\".",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "status-busy": {
         "$type": "color",
-        "$value": "{color.bg-danger}",
+        "$value": "{color.danger}",
         "$description": "The status dot for status=\"busy\".",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "status-away": {
         "$type": "color",
-        "$value": "{color.bg-warning}",
+        "$value": "{color.warning}",
         "$description": "The status dot for status=\"away\".",
         "$extensions": {
           "com.serupa": {

@@ -44,7 +44,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The border and ring of the box the caret is in.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "invalid": {
         "$type": "color",
-        "$value": "{color.border-danger}",
+        "$value": "{color.danger}",
         "$description": "Every box's border when invalid (3:1 on the surface).",
         "$extensions": {
           "com.serupa": {

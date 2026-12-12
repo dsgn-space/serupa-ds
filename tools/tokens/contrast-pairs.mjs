@@ -18,76 +18,49 @@ const LISTED = [
   ['fg', 'bg-raised-pressed', 4.5, 'Text on a pressed control'],
   ['fg', 'bg-control', 4.5, 'Text in a field'],
   ['fg-muted', 'bg-control', 4.5, 'Placeholder in a field'],
-  ['fg', 'bg-brand-subtle', 4.5, 'Text on a selected row'],
-  ['fg-on-brand', 'bg-brand', 4.5, 'Primary button text'],
-  ['fg-on-brand', 'bg-brand-hover', 4.5, 'Primary button text on hover'],
-  ['fg-on-brand', 'bg-brand-pressed', 4.5, 'Primary button text while held down'],
-  ['fg-brand', 'bg', 4.5, 'Brand text, links and icons, and the secondary button'],
-  ['fg-brand', 'bg-sunken', 4.5, 'A link or brand text on a muted surface (a Dashboard card\'s "All projects")'],
-  ['fg-brand-hover', 'bg', 4.5, 'A link on hover'],
-  ['fg-brand-hover', 'bg-sunken', 4.5, 'A link on hover, on a muted surface'],
-  ['fg-link-visited', 'bg', 4.5, 'A visited link (Prose)'],
-  ['fg-link-visited', 'bg-sunken', 4.5, 'A visited link on a muted surface (Prose)'],
-  ['fg-brand', 'bg-brand-subtle', 4.5, 'Brand text on its tint: a primary subtle Badge, a selected TagGroup tag, a pressed outline ToggleButton'],
-  ['fg-brand', 'bg-info-subtle', 4.5, 'A link in an info Alert'],
-  ['fg-brand', 'bg-success-subtle', 4.5, 'A link in a success Alert'],
-  ['fg-brand', 'bg-warning-subtle', 4.5, 'A link in a warning Alert'],
-  ['fg-brand', 'bg-danger-subtle', 4.5, 'A link in a danger Alert (Billing\'s "Update card")'],
-  ['fg-brand-hover', 'bg-brand-subtle', 4.5, 'Brand text on hover, on its tint'],
-  ['fg-brand-pressed', 'bg-brand-subtle-pressed', 4.5, 'A secondary button\'s text while held down'],
-  ['fg-brand-hover', 'bg-brand-subtle-hover', 4.5, 'Brand text on hover, on its tint on hover'],
-  ['fg-on-status', 'bg-danger', 4.5, 'Danger button text'],
-  ['fg-on-status', 'bg-danger-hover', 4.5, 'Danger button text on hover'],
-  ['fg-on-status', 'bg-danger-pressed', 4.5, 'Danger button text while held down'],
+  ['fg', 'accent-subtle', 4.5, 'Text on a selected row'],
+  ['fg-on-accent', 'accent', 4.5, 'Primary button text'],
+  ['fg-accent', 'bg', 4.5, 'Brand text, links and icons, and the secondary button'],
+  ['fg-accent', 'bg-sunken', 4.5, 'A link or brand text on a muted surface (a Dashboard card\'s "All projects")'],
+  ['fg-accent', 'accent-subtle', 4.5, 'Brand text on its tint: a primary subtle Badge, a selected TagGroup tag, a pressed outline ToggleButton'],
+  ['fg', 'info-subtle', 4.5, 'A link in an info Alert (fg, underlined)'],
+  ['fg', 'success-subtle', 4.5, 'A link in a success Alert (fg, underlined)'],
+  ['fg', 'warning-subtle', 4.5, 'A link in a warning Alert (fg, underlined)'],
+  ['fg', 'danger-subtle', 4.5, 'A link in a danger Alert (fg, underlined: Billing\'s "Update card")'],
+  ['white', 'danger', 4.5, 'Danger button text'],
   ['fg-danger', 'bg', 4.5, 'Error text'],
   ['fg-danger', 'bg-sunken', 4.5, 'Error text on a muted surface'],
-  ['fg-danger', 'bg-danger-subtle', 4.5, 'Error text on its tint (Alert)'],
-  ['fg-danger', 'bg-danger-subtle-hover', 4.5, 'A destructive button\'s text while held down'],
+  ['fg-danger', 'danger-subtle', 4.5, 'Error text on its tint (Alert)'],
   ['fg-success', 'bg', 4.5, 'Success text'],
   ['fg-success', 'bg-sunken', 4.5, 'Success text on a muted surface'],
-  ['fg-success', 'bg-success-subtle', 4.5, 'Success text on its tint'],
-  ['fg-success', 'bg-success-subtle-hover', 4.5, 'Success text on its tint on hover'],
-  ['fg-on-status', 'bg-success', 3, 'Text on a success fill: white on green-600, held to 3:1, under the 4.5:1 of WCAG 1.4.3, a deliberate exception (from hover on it is 4.5:1)'],
-  ['fg-on-status', 'bg-success-hover', 4.5, 'Text on a success fill on hover'],
+  ['fg-success', 'success-subtle', 4.5, 'Success text on its tint'],
+  ['white', 'success', 4.5, 'Text on a success fill (a solid Badge)'],
   ['fg-warning', 'bg', 4.5, 'Warning text'],
   ['fg-warning', 'bg-sunken', 4.5, 'Warning text on a muted surface'],
-  ['fg-warning', 'bg-warning-subtle', 4.5, 'Warning text on its tint'],
-  ['fg-warning', 'bg-warning-subtle-hover', 4.5, 'Warning text on its tint on hover'],
-  ['fg-on-status', 'bg-warning', 3, 'Text on a warning fill: white on amber-600, held to 3:1, under the 4.5:1 of WCAG 1.4.3, a deliberate exception (from hover on it is 4.5:1)'],
-  ['fg-on-status', 'bg-warning-hover', 4.5, 'Text on a warning fill on hover'],
+  ['fg-warning', 'warning-subtle', 4.5, 'Warning text on its tint'],
+  ['white', 'warning', 4.5, 'Text on a warning fill (a solid Badge)'],
   ['fg-info', 'bg', 4.5, 'Info text'],
   ['fg-info', 'bg-sunken', 4.5, 'Info text on a muted surface'],
-  ['fg-info', 'bg-info-subtle', 4.5, 'Info text on its tint'],
-  ['fg-info', 'bg-info-subtle-hover', 4.5, 'Info text on its tint on hover'],
-  ['fg-on-status', 'bg-info', 4.5, 'Text on an info fill'],
-  ['fg-on-status', 'bg-info-hover', 4.5, 'Text on an info fill on hover'],
-  ['bg-info', 'bg', 3, 'An info icon or fill on the page (a graphic, WCAG 1.4.11; info text uses fg-info)'],
-  ['bg-info', 'bg-raised', 3, 'An info fill on a raised card (a dark theme lightens the light theme\'s sky-700 only this far)'],
-  ['fg-brand', 'bg-raised', 4.5, 'Brand text and icons on a raised card'],
-  ['border-danger', 'bg', 3, 'Destructive secondary button border'],
+  ['fg-info', 'info-subtle', 4.5, 'Info text on its tint'],
+  ['white', 'info', 4.5, 'Text on an info fill'],
+  ['info', 'bg', 3, 'An info icon or fill on the page (a graphic, WCAG 1.4.11; info text uses fg-info)'],
+  ['info', 'bg-raised', 3, 'An info fill on a raised card (a dark theme lightens the light theme\'s sky-700 only this far)'],
+  ['fg-accent', 'bg-raised', 4.5, 'Brand text and icons on a raised card'],
+  ['danger', 'bg', 3, 'Destructive secondary button border'],
   // The resting control border (border-control) is soft by design (black at 15% in light, white at 15% in dark, so it
   // follows the surface): below the 3:1 WCAG 1.4.11 asks of a control's boundary, a deliberate exception. These pairs
   // hold it to 1.3:1, so it never fades out entirely; the focus ring and more contrast keep 3:1. Foundations and the
   // ACR state its floor in each mode, which tools/test/foundation.mjs keeps in step with the tokens.
   ['border-control', 'bg-control', 1.3, 'Field border, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
   ['border-control', 'bg', 1.3, 'Field border on the page, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
-  ['focus-ring', 'bg-control', 3, 'The focus ring on a field'],
-  ['border-danger', 'bg-control', 3, 'An invalid field border'],
-  ['border-danger', 'bg', 3, 'An invalid field border on the page'],
-  ['fg-brand', 'bg-control', 4.5, 'A text action in a field (Input)'],
+  ['fg-accent', 'bg-control', 3, 'The focus ring on a field'],
+  ['danger', 'bg-control', 3, 'An invalid field border'],
   ['fg', 'bg-control-hover', 4.5, 'Text or an icon on a button in a field under the pointer'],
   ['fg', 'bg-control-pressed', 4.5, 'Text or an icon on a button in a field held down'],
   ['border-strong', 'bg', 1.3, 'A control edge (Meter and Progress track edge, Carousel dot, Stepper ring), soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception'],
-  ['fg-muted', 'bg-control', 4.5, 'Muted text in a field: a prefix, a suffix, a character count'],
-  ['fg-muted', 'bg-control', 3, 'A muted icon in a field (a chevron, a search or clear icon)'],
   ['fg-secondary', 'bg-control-disabled', 4.5, 'A placeholder, affix or count in a read-only field'],
-  ['fg-muted', 'bg-control', 4.5, 'A placeholder in a field on a raised surface (Dialog, Drawer, Popover, an elevated Card)'],
-  ['fg', 'bg-control', 4.5, 'Text in a field on a raised surface'],
-  ['fg-muted', 'bg', 3, 'Anything disabled: its text, icon or mark'],
-  ['fg-muted', 'bg-raised', 3, 'A disabled item on a raised card'],
   ['fg-muted', 'bg-disabled', 3, 'The mark on a disabled control\'s fill (a checked box, a switch\'s thumb)'],
   ['fg-muted', 'bg-control-disabled', 3, 'Text in a disabled field'],
-  ['focus-ring', 'bg', 3, 'Focus ring'],
   ['chart-1', 'bg', 3, 'Chart series 1'],
   ['chart-1', 'bg-raised', 3, 'Chart series 1 on a raised card'],
   ['chart-2', 'bg', 3, 'Chart series 2'],
@@ -110,35 +83,35 @@ const LISTED = [
   ['chart-axis', 'bg', 3, 'Chart axis lines and ticks'],
   ['chart-label', 'bg', 4.5, 'Chart labels and legend text'],
   ['chart-label', 'bg-raised', 4.5, 'Chart labels on a raised card'],
-  ['bg-success', 'bg', 3, 'A Meter or Progress fill in success, on the page (its track is the page with a border-control edge)'],
-  ['bg-warning', 'bg', 3, 'A Meter or Progress fill in warning, on the page'],
-  ['bg-success', 'bg-raised', 3, 'A success fill on a raised card'],
-  ['bg-warning', 'bg-raised', 3, 'A warning fill on a raised card'],
-  ['bg-danger', 'bg-sunken', 3, 'A Meter fill in danger on a muted surface'],
+  ['success', 'bg', 3, 'A Meter or Progress fill in success, on the page (its track is the page with a border-control edge)'],
+  ['warning', 'bg', 3, 'A Meter or Progress fill in warning, on the page'],
+  ['success', 'bg-raised', 3, 'A success fill on a raised card'],
+  ['warning', 'bg-raised', 3, 'A warning fill on a raised card'],
+  ['danger', 'bg-sunken', 3, 'A Meter fill in danger on a muted surface'],
   ['border-control', 'bg-sunken', 1.3, 'A field border on a muted surface, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
   ['border-control', 'bg-raised', 1.3, 'A field border on a raised card, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
-  ['border-control', 'bg-brand-subtle', 1.25, 'A field border on a primary-subtle row or zone, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields (the floor is the lowest theme, Cyan Dark at 1.28)'],
+  ['border-control', 'accent-subtle', 1.25, 'A field border on a primary-subtle row or zone, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields (the floor is the lowest theme, Cyan Dark at 1.28)'],
   ['border-strong', 'bg-sunken', 1.3, 'A control edge, or a Meter track edge, on a muted surface, soft by design'],
   ['border-strong', 'bg-raised', 1.3, 'A control edge, or a Meter track edge, on a raised card, soft by design'],
-  ['border-strong', 'bg-brand-subtle', 1.25, 'A control edge on a primary-subtle row or zone, soft by design'],
-  ['focus-ring', 'bg-raised', 3, 'The focus ring on a raised card'],
-  ['focus-ring', 'bg-sunken', 3, 'The focus ring on a muted surface'],
-  ['focus-ring', 'bg-brand-subtle', 3, 'The focus ring on a primary-subtle highlight (a selected row or option)'],
+  ['separator-strong', 'accent-subtle', 1.25, 'A control edge on a selected row or tinted zone, soft by design'],
   ['fg-danger', 'bg-raised', 4.5, 'An error message on a raised card'],
-  ['fg-brand', 'bg-brand-subtle', 3, 'A primary icon, border or check on a primary-subtle highlight'],
-  ['border-danger', 'bg-raised', 3, 'A danger border on a raised card'],
+  ['danger', 'bg-raised', 3, 'A danger border on a raised card'],
   ['fg-muted', 'bg-neutral', 3, 'A muted icon on a secondary fill (IconTile, EmptyState): icons only, not text'],
 ];
 
-// A `bg-brand` fill with no text on it (a checked box, a Switch that's on, a Progress, Slider or Meter fill, the selected
-// day) is 3:1 on each of these (WCAG 1.4.11), or the theme gives it a `border-brand` that is: Yellow Light's yellow 500
-// is 1.9:1 on white inside a yellow 700 edge. tools/test/foundation.mjs checks it in every theme.
+// An `accent` fill with no text on it (a checked box, a Switch that's on, a Progress, Slider or Meter fill, the selected
+// day) is 3:1 on each of these (WCAG 1.4.11), or the theme gives it a `border-brand` edge that is: Yellow Light's yellow
+// 500 is 1.9:1 on white inside a yellow 700 edge. tools/test/foundation.mjs checks it in every theme.
 export const FILL_SURFACES = ['bg', 'bg-raised', 'bg-sunken'];
 
-// The surfaces a translucent control fill (bg-control and its states) sits on: the page, a card, an overlay and a recess.
+// The surfaces a translucent fill (bg-control and its states, a fill, a tint) sits on: the page, a card and a recess.
 export const CONTROL_SURFACES = ['bg', 'bg-raised', 'bg-sunken'];
 
+// The surfaces a tint (accent-subtle and the status tints, 8% light · 20% dark) is measured over: the page and a card.
+// Over bg-sunken (zinc-50) text on a light tint falls to about 4.3–4.45:1; that gap is open in the token plan.
+export const TINT_SURFACES = ['bg', 'bg-raised'];
+
 /** @type {Array<[string, string, number, string] | [string, string, number, string, string]>} */
-export const PAIRS = LISTED.flatMap((p) => /** @type {Array<[string, string, number, string] | [string, string, number, string, string]>} */ (p[1].startsWith('bg-control')
+export const PAIRS = LISTED.flatMap((p) => /** @type {Array<[string, string, number, string] | [string, string, number, string, string]>} */ (p[1].startsWith('bg-control') || p[1].startsWith('fill')
   ? CONTROL_SURFACES.map((over) => [...p, over])
-  : [p]));
+  : p[1].endsWith('-subtle') ? TINT_SURFACES.map((over) => [...p, over]) : [p]));

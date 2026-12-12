@@ -12,7 +12,7 @@
   --srp-cs-h: var(--cascade-select-height-md, var(--control-height-md));
   --srp-cs-px: var(--cascade-select-padding-x, var(--spacing-3));
   --srp-cs-bd: var(--cascade-select-border, var(--separator-strong));
-  --srp-cs-ring: var(--cascade-select-focus-ring, var(--focus-ring));
+  --srp-cs-ring: var(--cascade-select-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
   --srp-cs-offset: var(--spacing-1);
   position: relative; display: inline-flex; inline-size: var(--sizing-full); min-inline-size: var(--spacing-0); vertical-align: middle;
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height);
@@ -32,7 +32,7 @@
   --srp-cs-bd: var(--srp-cs-ring); transition-duration: var(--duration-0);
   box-shadow: 0 0 0 var(--border-width-1) var(--srp-cs-bd); outline: var(--focus-ring-width) solid transparent; outline-offset: var(--spacing-0);
 }
-.srp-cascade-select:where([data-invalid]) { --srp-cs-bd: var(--cascade-select-invalid, var(--border-danger)); --srp-cs-ring: var(--cascade-select-invalid, var(--border-danger)); }
+.srp-cascade-select:where([data-invalid]) { --srp-cs-bd: var(--cascade-select-invalid, var(--danger)); --srp-cs-ring: var(--cascade-select-invalid, var(--danger)); }
 .srp-cascade-select:where([data-readonly]) .srp-cascade-select__button { background: var(--cascade-select-bg-disabled, var(--fill-secondary)); cursor: default; --fg-tertiary: var(--cascade-select-placeholder-readonly, var(--fg-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
 .srp-cascade-select:where([data-disabled]) .srp-cascade-select__button { --srp-cs-bd: var(--cascade-select-border-disabled, var(--separator-strong)); background: var(--cascade-select-bg-disabled, var(--fill-secondary)); color: var(--cascade-select-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-cascade-select__value { flex: auto; min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -65,7 +65,7 @@
 .srp-cascade-select__level { display: flex; align-items: center; gap: var(--spacing-1); padding: var(--spacing-1) var(--spacing-2); color: var(--cascade-select-muted, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); }
 .srp-cascade-select__back { display: none; align-items: center; justify-content: center; inline-size: var(--spacing-6); block-size: var(--spacing-6); padding: var(--spacing-0); border: var(--spacing-0); border-radius: var(--radius-inner); background: transparent; color: inherit; cursor: var(--cursor-interactive); touch-action: manipulation; font-size: var(--spacing-4); }
 .srp-cascade-select__list { display: flex; flex-direction: column; max-block-size: var(--cascade-select-column-height, var(--spacing-72)); overflow-y: auto; overscroll-behavior-block: contain; padding: var(--spacing-1); outline: none; border-radius: var(--radius-inner); }
-.srp-cascade-select__list:focus-visible { outline: var(--focus-ring-width) solid var(--cascade-select-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-cascade-select__list:focus-visible { outline: var(--focus-ring-width) solid var(--cascade-select-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-cascade-select__option {
   display: flex; flex: none; align-items: center; gap: var(--spacing-2); min-block-size: var(--control-height-md); padding: var(--spacing-1) var(--spacing-2); border-radius: var(--radius-inner);
   cursor: var(--cursor-interactive); overflow-wrap: anywhere; touch-action: manipulation;
@@ -77,8 +77,8 @@
    (right in rtl) shows only with more contrast, as in menus and lists (highlight-indicator-width). */
 .srp-cascade-select__option { --srp-bar: var(--highlight-indicator-width); }
 .srp-cascade-select__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
-.srp-cascade-select__option--on { background: var(--cascade-select-option-on, var(--accent-subtle)); box-shadow: inset var(--srp-bar) 0 0 var(--cascade-select-option-indicator, var(--border-brand)); }
-.srp-cascade-select__option:focus-visible { outline: var(--focus-ring-width) solid var(--cascade-select-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-cascade-select__option--on { background: var(--cascade-select-option-on, var(--accent-subtle)); box-shadow: inset var(--srp-bar) 0 0 var(--cascade-select-option-indicator, var(--fg-accent)); }
+.srp-cascade-select__option:focus-visible { outline: var(--focus-ring-width) solid var(--cascade-select-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-cascade-select__option[aria-disabled="true"], .srp-cascade-select__option[aria-disabled="true"] * { color: var(--cascade-select-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-cascade-select__option[aria-disabled="true"], .srp-cascade-select__option[aria-disabled="true"] * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 .srp-cascade-select__label { flex: auto; min-inline-size: var(--spacing-0); }

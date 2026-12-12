@@ -74,7 +74,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The button's keyboard focus ring.",
         "$extensions": {
           "com.serupa": {

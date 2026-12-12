@@ -5,21 +5,19 @@
 // brand shows as given. Then each brand alias takes the shade that passes its contrast, the same pairs
 // tools/test/foundation.mjs checks the shipped themes with:
 //
-//   light  surface-brand    the color itself when it passes, else the lightest of 500 to 800: white text at 4.5:1,
-//                           4.5:1 on the surface, on surface-sunken and on the tints (surface-brand-subtle and the status
-//                           ones, where it's a Badge's or an Alert link's text), and a hover one step darker that passes too (and 4.5:1 on
-//                           surface-brand-subtle, brand 50); held down, surface-brand steps once more (surface-brand-pressed);
-//                           surface-brand-subtle takes brand 100 on hover and 200 held down, where the hover text keeps 4.5:1
-//          focus-ring       the lightest of 400 to 800 at 3:1 on the surface, on a popover and on surface-brand-subtle
-//          more contrast    surface-brand the lightest of 600 to 900 at 7:1 on the surface and on brand 50, hover a step
-//                           darker; focus ring the lightest at 4.5:1
-//          text-brand       surface-brand itself: the shade is picked to pass as text too
-//   dark   surface-brand    the light theme's, lightened as far as 3:1 on a raised card (zinc-800) asks, and a touch more,
-//                           with white text, so a button is the same color in both modes; hover and held down are the
-//                           light theme's, lightened as much
-//          text-brand       the darkest of 500 to 200 at 4.5:1 on zinc-900, zinc-950, zinc-800 and the tints, with a
-//                           hover one step lighter that passes too
-//          more contrast    as before 18.0.0: surface-brand the darkest of 400 to 100 at 7:1, with brand 950 text on it
+//   light  accent           the color itself when it passes, else the lightest of 500 to 800: white text at 4.5:1,
+//                           4.5:1 on the surface, on bg-sunken and on the tints (accent-subtle and the status ones,
+//                           where it's a Badge's or a tag's text). On hover and pressed a fill keeps 88% and 80% of its color,
+//                           the rest black, in the component's own tokens, so no shade is picked for them.
+//          fg-accent        accent itself: the shade is picked to pass as text too; it is the focus ring as well
+//          accent-subtle    accent at 8%
+//          more contrast    accent the lightest of 600 to 900 at 7:1 on the surface and on its tint
+//   dark   accent           the light theme's, lightened as far as 3:1 on a raised card (zinc-800) asks, and a touch more,
+//                           with white text, so a button is the same color in both modes
+//          fg-accent        the darkest of 500 to 200 at 4.5:1 on zinc-900, zinc-950, zinc-800 and the tints
+//          accent-subtle    accent at 20%
+//          more contrast    accent the darkest of 400 to 100 at 7:1, with brand 950 text on it
+//   both   border-brand     the 1px edge inside an accent fill: the fill's own shade
 //
 // Every other alias is copied from the blue theme of the same mode, so the neutrals, the status colors and the
 // shadows are the system's own. A color too light or too dark for any step to pass is an error, with the reason.
@@ -28,23 +26,18 @@
 // promises. "more:" names the more-contrast value of the alias.
 /** @type {[string, string, number][]} */
 const PAIRS_FOR_BRAND = [
-  ['fg', 'bg-brand-subtle', 4.5], ['fg-on-brand', 'bg-brand', 4.5], ['fg-on-brand', 'bg-brand-hover', 4.5],
-  ['bg-brand', 'bg', 3], ['bg-brand', 'bg-raised', 3], ['bg-brand', 'bg-sunken', 3],
-  ['fg-brand', 'bg', 4.5], ['fg-brand-hover', 'bg', 4.5], ['focus-ring', 'bg', 3],
-  ['fg-brand', 'bg-raised', 4.5], ['fg-brand', 'bg-sunken', 4.5],
-  ['fg-brand-hover', 'bg-raised', 4.5], ['fg-brand-hover', 'bg-sunken', 4.5], ['fg-brand-hover', 'bg-brand-subtle', 4.5], ['fg-brand', 'bg-brand-subtle', 4.5],
-  ['fg-on-brand', 'bg-brand-pressed', 4.5], ['fg-brand-hover', 'bg-brand-subtle-hover', 4.5], ['fg-brand-pressed', 'bg-brand-subtle-pressed', 4.5], ['bg-brand', 'bg-raised', 3], ['border-brand', 'bg-raised', 3], ['more:fg-on-brand', 'more:bg-brand-pressed', 4.5],
-  ['fg-link-visited', 'bg-raised', 4.5], ['fg-link-visited', 'bg-sunken', 4.5],
-  ['focus-ring', 'bg-raised', 3], ['focus-ring', 'bg-brand-subtle', 3], ['focus-ring', 'bg-control', 3], ['fg-brand', 'bg-control', 4.5],
-  ['more:fg-brand', 'bg-raised', 7], ['more:fg-brand', 'bg-brand-subtle', 7], ['more:fg-brand-hover', 'bg-raised', 7],
-  ['more:fg-on-brand', 'more:bg-brand', 4.5], ['more:fg-on-brand', 'more:bg-brand-hover', 4.5], ['more:focus-ring', 'bg-raised', 3],
+  ['fg', 'accent-subtle', 4.5], ['fg-on-accent', 'accent', 4.5],
+  ['accent', 'bg', 3], ['accent', 'bg-raised', 3], ['accent', 'bg-sunken', 3], ['border-brand', 'bg-raised', 3],
+  ['fg-accent', 'bg', 4.5], ['fg-accent', 'bg-raised', 4.5], ['fg-accent', 'bg-sunken', 4.5], ['fg-accent', 'accent-subtle', 4.5], ['fg-accent', 'bg-control', 4.5],
+  ['more:fg-accent', 'bg-raised', 7], ['more:fg-accent', 'more:accent-subtle', 4.5],
+  ['more:fg-on-accent', 'more:accent', 4.5],
 ];
 
 const STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 // Chroma at each step, as a share of the color's own (peaks at 600, like the shipped hues).
 const CHROMA = [0.06, 0.13, 0.24, 0.43, 0.67, 0.87, 1, 0.99, 0.81, 0.6, 0.37];
 // The aliases the brand sets; every other one is copied.
-export const BRAND_ALIASES = ['bg-brand', 'bg-brand-hover', 'bg-brand-pressed', 'bg-brand-subtle', 'bg-brand-subtle-hover', 'bg-brand-subtle-pressed', 'bg-selected', 'bg-selected-hover', 'bg-selected-pressed', 'fg-on-brand', 'fg-brand', 'fg-brand-hover', 'fg-brand-pressed', 'border-brand', 'focus-ring', 'fg-link-visited'];
+export const BRAND_ALIASES = ['accent', 'accent-subtle', 'fg-on-accent', 'fg-accent', 'border-brand'];
 
 // --- color math: sRGB hex <-> OKLCH (Björn Ottosson's OKLab), WCAG 2.2 contrast ---
 const toLin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
@@ -162,7 +155,7 @@ export function brandTheme({ name, color, tokens }) {
   if (shipped.has(name)) throw new Error(`"${name}" is a theme Serupa ships: pick another name`);
   if (palette.has(`${name}-500`) || palette.has(name)) throw new Error(`"${name}" is a palette color's name (--${name}-500): pick another name`);
 
-  const { shades, seedStep, hue } = ramp(color, palette);
+  const { shades, seedStep } = ramp(color, palette);
   const S = (s) => shades[s];
   const base = (mode) => Object.fromEntries(aliases.map((x) => [x.name, x.value[`blue-${mode}`]]));
   const hexAt = (v, own) => { const r = ref(v); if (!r) return v; if (own[r] !== undefined) return hexAt(own[r], own); const m = /^(.+)-(\d+)$/.exec(r); if (m && m[1] === name) return shades[m[2]]; return palette.get(r); };
@@ -193,7 +186,7 @@ export function brandTheme({ name, color, tokens }) {
     const held = (s) => next(s) ?? s;
     // A link is brand text, on the page and on a muted panel (GR327: #16a34a passed on white, not on zinc-50).
     // It's text on the tints too: its own (a primary Badge, a selected tag) and the status ones (a link in an Alert).
-    const tints = [subtle, ...['bg-info-subtle', 'bg-success-subtle', 'bg-warning-subtle', 'bg-danger-subtle'].map((n) => hexAt(b[n], b))];
+    const tints = [subtle, ...['info-subtle', 'success-subtle', 'warning-subtle', 'danger-subtle'].map((n) => over(hexAt(b[n], b), page))];
     // In light the fill is the text shade too, so it carries white text; in dark the fill is worked out below. A text
     // action in a field (Input's Apply) is brand text too, so it needs 4.5:1 on the field.
     const okText = (s) => (!light || contrast(on, S(s)) >= 4.5) && contrast(S(s), surface) >= 4.5 && contrast(S(s), muted) >= 4.5 && contrast(S(s), page) >= 4.5 && fields.every((x) => contrast(S(s), x) >= 4.5)
@@ -218,21 +211,18 @@ export function brandTheme({ name, color, tokens }) {
     const more = order(light ? '600' : '100', light ? '900' : '400').find((s) => strong(s) && strong(next(s)));
     if (!more) fail(mode, 'a stronger primary at 7:1 for more contrast');
     const moreFocus = order(light ? '500' : '100', light ? '900' : '500').find(ring(4.5)) || more;
-    // A visited link stays a hue apart: violet, or fuchsia when the brand is violet-ish (as the violet theme does).
-    const violetHue = oklchOf(palette.get('violet-600'))[2];
-    const dist = Math.min(Math.abs(hue - violetHue), 360 - Math.abs(hue - violetHue));
-    const visited = dist < 30 ? (light ? '{fuchsia-700}' : '{fuchsia-300}') : b['fg-link-visited'];
     picks[mode] = { primary, hover: next(primary), focus, more, moreHover: next(more), moreFocus, ...(light ? {} : { fill: fills[0], fillFrom: lp }) };
+    // The brand tint is the accent at 8% in light and 20% in dark, as the shipped themes' accent-subtle is. With more
+    // contrast in dark it is the normal accent at 12%: the stronger, lighter shade at 20% leaves brand text under 7:1.
+    const tint = (x) => hexAt(x, b) + (light ? '14' : '33');
     Object.assign(b, {
-      'bg-brand': fills[0], 'bg-brand-hover': fills[1], 'bg-brand-pressed': fills[2],
-      'bg-brand-subtle': subtleVal, 'bg-brand-subtle-hover': subtleHoverVal, 'bg-brand-subtle-pressed': subtleHeldVal,
-      'bg-selected': subtleVal, 'bg-selected-hover': subtleHoverVal, 'bg-selected-pressed': subtleHeldVal,
-      'fg-on-brand': '{white}', 'fg-brand': `{${name}-${primary}}`, 'fg-brand-hover': `{${name}-${next(primary)}}`, 'fg-brand-pressed': `{${name}-${held(next(primary))}}`,
-      // The brand edge is the fill's own shade: in light the fill is the text shade, 4.5:1 on the page, so 3:1 is met.
-      'border-brand': fills[0], 'focus-ring': `{${name}-${focus}}`, 'fg-link-visited': visited,
-      'srp-more-bg-brand': `{${name}-${more}}`, 'srp-more-bg-brand-hover': `{${name}-${next(more)}}`, 'srp-more-bg-brand-pressed': `{${name}-${held(next(more))}}`,
-      'srp-more-fg-on-brand': light ? '{white}' : `{${name}-950}`, 'srp-more-fg-brand': `{${name}-${more}}`, 'srp-more-fg-brand-hover': `{${name}-${next(more)}}`, 'srp-more-fg-brand-pressed': `{${name}-${held(next(more))}}`,
-      'srp-more-border-brand': `{${name}-${more}}`, 'srp-more-focus-ring': `{${name}-${moreFocus}}`,
+      'accent': fills[0], 'accent-subtle': tint(fills[0]),
+      'fg-on-accent': '{white}', 'fg-accent': `{${name}-${primary}}`,
+      // The 1px edge inside an accent fill is the fill's own shade: in light the fill is the text shade, 4.5:1 on the page, so 3:1 is met.
+      'border-brand': fills[0],
+      'srp-more-accent': `{${name}-${more}}`, 'srp-more-accent-subtle': light ? tint(`{${name}-${more}}`) : hexAt(fills[0], b) + '1f',
+      'srp-more-fg-on-accent': light ? '{white}' : `{${name}-950}`, 'srp-more-fg-accent': `{${name}-${more}}`,
+      'srp-more-border-brand': `{${name}-${more}}`,
     });
     picks[mode].values = b;
   }
@@ -247,7 +237,7 @@ export function brandTheme({ name, color, tokens }) {
   for (const [th, v] of Object.entries(themes)) for (const [fg, bg, need] of PAIRS_FOR_BRAND) {
     const pick = (n) => v[n.replace(/^more:/, 'srp-more-')] ?? v[n];
     // A translucent fill (bg-control) is checked as drawn over each surface it sits on.
-    for (const under of bg === 'bg-control' ? ['bg', 'bg-raised', 'bg-sunken'] : [null]) {
+    for (const under of bg === 'bg-control' || /subtle$/.test(bg) ? ['bg', 'bg-raised'] : [null]) {
       const back = under ? over(pick(bg), pick(under)) : pick(bg), r = contrast(over(pick(fg), back), back);
       if (r < need - 1e-9) low.push(`${th}: ${fg} on ${bg}${under ? ` over ${under}` : ''} ${r.toFixed(2)}:1 (needs ${need})`);
     }
@@ -257,7 +247,7 @@ export function brandTheme({ name, color, tokens }) {
   const v = (x) => { const r = ref(x); return r ? `var(--${r})` : x; };
   const block = (sel, own) => `${sel} {\n${Object.entries(own).map(([k, x]) => `  --${k}: ${v(x)};\n`).join('')}}\n`;
   const L = picks.light.values, D = picks.dark.values;
-  const pair = Object.fromEntries([...BRAND_ALIASES, 'srp-more-bg-brand', 'srp-more-bg-brand-hover', 'srp-more-bg-brand-pressed', 'srp-more-fg-on-brand', 'srp-more-fg-brand', 'srp-more-fg-brand-hover', 'srp-more-fg-brand-pressed', 'srp-more-border-brand', 'srp-more-focus-ring']
+  const pair = Object.fromEntries([...BRAND_ALIASES, 'srp-more-accent', 'srp-more-accent-subtle', 'srp-more-fg-on-accent', 'srp-more-fg-accent', 'srp-more-border-brand']
     .map((k) => [k, `light-dark(${v(L[k])}, ${v(D[k])})`]));
   const css = [
     `/* ${name}: a Serupa theme from ${hexOf(parseHex(color))} (${name}-${seedStep}), made by serupa-brand. Load it after tokens.css, then\n`,

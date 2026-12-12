@@ -24,7 +24,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.border-danger}",
+        "$value": "{color.danger}",
         "$description": "The border, which marks it as errors.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The focus ring, on the box when it takes focus and on each link.",
         "$extensions": {
           "com.serupa": {

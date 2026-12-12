@@ -27,18 +27,12 @@ const set = (n, key, from, by) => {
   (lifts[n] ??= {})[key] = { from: `{color.${ref(from)}}`, by };
 };
 
-// The brand fills, theme by theme.
+// The accent fill, theme by theme, lifted against zinc-800: the lightest a raised card gets in dark (bg-raised with
+// more contrast). On hover and pressed a fill only mixes toward black, so it has no shades of its own to lift.
 for (const id of themes.filter((t) => t.endsWith('-dark') && t !== 'yellow-dark')) {
   const lightId = id.replace(/-dark$/, '-light');
-  const d = darkFillShift(hex(at('bg-brand', lightId)), hex(at('bg-raised', id)));
-  for (const n of ['bg-brand', 'bg-brand-hover', 'bg-brand-pressed']) set(n, id, at(n, lightId), d);
-}
-// The status fills, the same in every dark theme (each has one raised surface, checked here).
-const raised = new Set(themes.filter((t) => t.endsWith('-dark')).map((t) => hex(at('bg-raised', t))));
-if (raised.size !== 1) throw new Error(`the dark themes' raised surfaces differ (${[...raised].join(', ')}): a status fill would need one per theme`);
-for (const s of ['success', 'warning', 'info', 'danger']) {
-  const d = darkFillShift(hex(C[`bg-${s}`].$value), [...raised][0], hex(at('fg-on-status', 'blue-dark')));
-  for (const n of [`bg-${s}`, `bg-${s}-hover`, `bg-${s}-pressed`].filter((x) => C[x])) set(n, 'dark', C[n].$value, d);
+  const d = darkFillShift(hex(at('accent', lightId)), hex('{color.zinc-800}'));
+  set('accent', id, at('accent', lightId), d);
 }
 for (const [n, l] of Object.entries(lifts)) ext(n).lift = l;
 

@@ -34,7 +34,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The focus ring around it while it's shown.",
         "$extensions": {
           "com.serupa": {

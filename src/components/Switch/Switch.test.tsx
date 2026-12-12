@@ -134,14 +134,14 @@ describe('Switch', () => {
     expect(i.checked).toBe(true);
   });
 
-  test('hover: off, the track takes track-hover; on, primary-hover', async () => {
+  test('hover: off, the track takes track-hover; on, the accent at 88% toward black', async () => {
     await setup();
     await userEvent.hover(el('bad'));
     await expect.poll(() => box('bad').bg).toBe(color('var(--bg-control-sunken-hover)'));
     expect(box('bad').bg).toBe(color('var(--bg-control-sunken-hover)'));
     await away();
     await userEvent.hover(el('lg'));
-    await expect.poll(() => box('lg').bg).toBe(color('var(--bg-brand-hover)'));
+    await expect.poll(() => box('lg').bg).toBe(color('color-mix(in srgb, var(--accent) 88%, var(--black))'));
     await away();
   });
 
@@ -149,7 +149,7 @@ describe('Switch', () => {
     await setup();
     el('bad').focus();
     await userEvent.keyboard('{Shift>}{Tab}{/Shift}{Tab}');
-    const ring = color('var(--focus-ring)');
+    const ring = color('var(--srp-focus-ring, var(--fg-accent))');
     const a = document.activeElement!;
     await expect.poll(() => css(a).outlineColor).toBe(ring);
     const c = css(a);
@@ -159,7 +159,7 @@ describe('Switch', () => {
   test('invalid: aria-invalid, and a 2px danger edge around the outside of the grey off track, so the track keeps its whole fill and still reads as off', async () => {
     await setup();
     await expect.poll(() => box('inv').bg).toBe(color('var(--bg-control-sunken)'));
-    expect(css(el('inv')).boxShadow).toBe(`${color('var(--bg-danger)')} 0px 0px 0px 2px`);
+    expect(css(el('inv')).boxShadow).toBe(`${color('var(--danger)')} 0px 0px 0px 2px`);
     expect(el('inv').getAttribute('aria-invalid')).toBe('true');
   });
 
@@ -291,7 +291,7 @@ describe('Switch', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const pairs: Array<[string, string, string, number]> = [['label', 'var(--fg)', 'var(--bg-raised)', 4.5], ['description', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5], ['invalid edge', 'var(--bg-danger)', 'var(--bg-raised)', 3], ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3]];
+      const pairs: Array<[string, string, string, number]> = [['label', 'var(--fg)', 'var(--bg-raised)', 4.5], ['description', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5], ['invalid edge', 'var(--danger)', 'var(--bg-raised)', 3], ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3]];
       for (const [n, fg, bg, need] of pairs) { const r = contrast(fg, bg); if (r < need) low.push(`${th} ${n} ${r.toFixed(2)}`); }
       // The on track has no edge (Diki, 4 December 2026), as the off track never had: its fill is 3:1 on the page in
       // every theme but Yellow Light (about 1.9:1), where the thumb's place says on or off, as it does for the light
@@ -355,7 +355,7 @@ describe('Switch', () => {
     fresh();
     expect(await press(el('ps').closest('label')!, () => look('ps'))).toEqual([color('var(--bg-control-sunken-pressed)'), '1', '16px', '4px', 2, 18]);
     fresh();
-    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('var(--bg-brand-pressed)'), '1', '16px', '-4px', 18, 2]);
+    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 80%, var(--black))'), '1', '16px', '-4px', 18, 2]);
     fresh();
     expect(await press(el('pd').closest('label')!, () => look('pd'))).toEqual(rest);
   });

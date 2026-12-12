@@ -54,7 +54,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The thumb's keyboard focus ring.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "invalid": {
         "$type": "color",
-        "$value": "{color.bg-danger}",
+        "$value": "{color.danger}",
         "$description": "The fill and the thumb's ring when invalid.",
         "$extensions": {
           "com.serupa": {

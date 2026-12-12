@@ -101,10 +101,10 @@ Each is an optional override: set it on the page, a container or one Rating. The
 <!-- token-table:start (made from rating.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--rating-fill` | `bg-warning` | A star's filled part (3:1 on the page). |
+| `--rating-fill` | `warning` | A star's filled part (3:1 on the page). |
 | `--rating-empty` | `separator-strong` | A star's empty part: soft by design, under 3:1 (the filled stars carry the 3:1). |
-| `--rating-invalid` | `bg-danger` | The empty stars' color when invalid (3:1 on the page), so the error shows on the stars as well as in the Field's message. |
-| `--rating-focus-ring` | `focus-ring` | The ring around the focused star. |
+| `--rating-invalid` | `danger` | The empty stars' color when invalid (3:1 on the page), so the error shows on the stars as well as in the Field's message. |
+| `--rating-focus-ring` | `fg-accent` | The ring around the focused star. |
 | `--rating-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--rating-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--rating-size-sm` | `spacing-5` | A star at size sm (20px). |

@@ -103,8 +103,8 @@ Each is an optional override: set it on the page, a container or one TableOfCont
 | `--table-of-contents-title` | `fg` | The title, and a link under the pointer (4.5:1). |
 | `--table-of-contents-current` | `fg` | The current section's link (4.5:1). |
 | `--table-of-contents-line` | `separator` | The line along the links. |
-| `--table-of-contents-line-current` | `border-brand` | The line beside the current section's link (3:1). |
-| `--table-of-contents-focus-ring` | `focus-ring` | The ring around a focused link. |
+| `--table-of-contents-line-current` | `fg-accent` | The line beside the current section's link (3:1). |
+| `--table-of-contents-focus-ring` | `fg-accent` | The ring around a focused link. |
 | `--table-of-contents-dash` | `separator-strong` | The rail's dashes (decorative: the links are in its panel). |
 | `--table-of-contents-panel` | `bg-raised` | The rail's panel, over the page. |
 | `--table-of-contents-panel-border` | `separator` | The rail's panel's edge. |

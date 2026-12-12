@@ -70,7 +70,7 @@ describe('Meter', () => {
       ['i', { value: 10, low: 30 }, 'suboptimal'],
     ];
     await render(<Wrap>{cases.map(([id, p]) => <Meter key={id} id={id} value={0} aria-label={id} {...p} />)}</Wrap>);
-    const tone: Record<string, string> = { optimum: color('var(--bg-success)'), suboptimal: color('var(--bg-warning)'), poor: color('var(--bg-danger)') };
+    const tone: Record<string, string> = { optimum: color('var(--success)'), suboptimal: color('var(--warning)'), poor: color('var(--danger)') };
     expect(cases.map(([id]) => el(id).dataset.state)).toEqual(cases.map((c) => c[2]));
     expect(cases.map(([id]) => fill(id))).toEqual(cases.map((c) => tone[c[2]]));
   });

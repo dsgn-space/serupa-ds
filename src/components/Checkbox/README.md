@@ -163,8 +163,6 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | `--checkbox-bg` | `bg-control` | The box while unchecked |
 | `--checkbox-bg-disabled` | `fill-secondary` | The box when disabled and unchecked: a disabled field's fill, at or above the surface in dark rather than sunk below it |
 | `--checkbox-bg-checked` | `accent` | Fill and border when checked or indeterminate |
-| `--checkbox-bg-checked-hover` | `bg-brand-hover` | The same, on hover |
-| `--checkbox-bg-checked-pressed` | `bg-brand-pressed` | The checked box's fill while held down, one step past bg-checked-hover. |
 | `--checkbox-bg-pressed` | `bg-control-pressed` | The unchecked box's background while held down. |
 | `--checkbox-border` | `separator-strong` | Border while unchecked |
 | `--checkbox-border-hover` | `border-control-hover` | Border on hover |
@@ -172,16 +170,24 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | `--checkbox-icon-color` | `fg-on-accent` | The check and the dash |
 | `--checkbox-label-color` | `fg` | The label |
 | `--checkbox-description-color` | `fg-secondary` | The description |
-| `--checkbox-focus-ring` | `focus-ring` | The focus ring |
-| `--checkbox-invalid` | `border-danger` | Border and focus ring when invalid |
+| `--checkbox-focus-ring` | `fg-accent` | The focus ring |
+| `--checkbox-invalid` | `danger` | Border and focus ring when invalid |
 | `--checkbox-card-bg` | `bg-raised` | A card checkbox's background. |
 | `--checkbox-card-border` | `separator` | A card's border. |
 | `--checkbox-card-border-hover` | `border-control-hover` | A card's border under the pointer. |
-| `--checkbox-card-border-checked` | `border-brand` | A checked card's border, 2px. |
+| `--checkbox-card-border-checked` | `fg-accent` | A checked card's border, 2px. |
 | `--checkbox-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--checkbox-fill-disabled` | `fill-secondary` | Disabled: the fill, whatever its color when enabled. |
 | `--checkbox-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--checkbox-edge-checked` | `border-brand` | A checked box's edge (Yellow Light; transparent where the fill is 3:1 on the page) |
+| `--checkbox-fill-state` | `black` | What a solid fill mixes toward on hover and pressed (black): the fill darkens under its text, so the text only gains contrast. |
+
+**States**
+
+| Token | Default | Use |
+| --- | --- | --- |
+| `--checkbox-fill-hover` | `0.88` | How much of the solid fill stays on hover (88%): the rest is black, so the fill darkens under its text and keeps its contrast in every theme. |
+| `--checkbox-fill-pressed` | `0.8` | How much of the solid fill stays while held down (80%), one step past hover: the rest is black. 80%, not less, keeps Yellow Light's dark text at 4.5:1. |
 
 **Sizing**
 

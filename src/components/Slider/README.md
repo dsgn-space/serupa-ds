@@ -126,8 +126,8 @@ Each is an optional override: set it on the page, a container or one slider. The
 | `--slider-thumb-bg` | `bg-control` | The thumb's inside. |
 | `--slider-thumb-under` | `bg` | The surface the thumb's translucent fill is drawn over, so the thumb hides the track under it. Unset, it takes the fill behind the slider (--surface-behind). |
 | `--slider-thumb-border` | `border-brand` | The thumb's ring (3:1 on the surface). |
-| `--slider-focus-ring` | `focus-ring` | The thumb's keyboard focus ring. |
-| `--slider-invalid` | `bg-danger` | The fill and the thumb's ring when invalid. |
+| `--slider-focus-ring` | `fg-accent` | The thumb's keyboard focus ring. |
+| `--slider-invalid` | `danger` | The fill and the thumb's ring when invalid. |
 | `--slider-mark` | `bg` | A mark's tick on the fill: a cut in the color of the surface behind the slider. |
 | `--slider-mark-off` | `separator-strong` | A mark's tick past the fill, on the light track. |
 | `--slider-mark-label` | `fg-secondary` | The marks' text under the track (4.5:1 on the surface). |

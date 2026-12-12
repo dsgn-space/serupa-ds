@@ -125,7 +125,7 @@ describe('Textarea', () => {
   test('focus: the border and a 1px ring take the focus color; a transparent outline for forced-colors mode', async () => {
     await setup();
     await userEvent.click(el('md'));
-    const ring = color('var(--focus-ring)');
+    const ring = color('var(--srp-focus-ring, var(--fg-accent))');
     await expect.poll(() => box('md').bc).toBe(ring);
     await expect.poll(() => box('md').bs).toContain(ring);
     const c = css(el('md').parentElement);
@@ -275,7 +275,7 @@ describe('Textarea', () => {
 
   test('invalid: aria-invalid, a danger border and a danger focus ring', async () => {
     await setup();
-    const d = color('var(--bg-danger)');
+    const d = color('var(--danger)');
     expect(el('inv').getAttribute('aria-invalid')).toBe('true');
     await expect.poll(() => box('inv').bc).toBe(d);
     el('inv').focus();
@@ -295,7 +295,7 @@ describe('Textarea', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const pairs: Array<[string, string, string, number]> = [['text', 'var(--fg)', 'var(--bg-control)', 4.5], ['placeholder', 'var(--fg-tertiary)', 'var(--bg-control)', 3], ['count', 'var(--fg-secondary)', 'var(--bg-control)', 4.5], ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3], ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg-raised)', 1.3], ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3], ['invalid', 'var(--border-danger)', 'var(--bg-control)', 3]];
+      const pairs: Array<[string, string, string, number]> = [['text', 'var(--fg)', 'var(--bg-control)', 4.5], ['placeholder', 'var(--fg-tertiary)', 'var(--bg-control)', 3], ['count', 'var(--fg-secondary)', 'var(--bg-control)', 4.5], ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3], ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg-raised)', 1.3], ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3], ['invalid', 'var(--danger)', 'var(--bg-control)', 3]];
       for (const [n, fg, bg, need] of pairs) { const r = contrast(fg, bg); if (r < need) low.push(`${th} ${n} ${r.toFixed(2)}`); }
     }
     expect(low).toEqual([]);

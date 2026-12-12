@@ -146,7 +146,7 @@ describe('Select', () => {
   test('focus: the border and a 1px ring take the focus color; a transparent outline for forced-colors mode', async () => {
     await render(<Grid><Role changes={[]} /></Grid>);
     field('md').focus();
-    const ring = color('var(--focus-ring)');
+    const ring = color('var(--srp-focus-ring, var(--fg-accent))');
     // The border and ring ease in over 150ms.
     await expect.poll(() => css(box('md')).borderTopColor).toBe(ring);
     await expect.poll(() => css(box('md')).boxShadow).toContain(ring);
@@ -164,7 +164,7 @@ describe('Select', () => {
   test('invalid: aria-invalid and a danger border; disabled: native disabled, disabled-text, not-allowed', async () => {
     await render(<Grid><Select id="inv" invalid options={['x']} aria-label="Invalid" /><Select id="dis" disabled options={['x']} aria-label="Disabled" /></Grid>);
     expect(field('inv').getAttribute('aria-invalid')).toBe('true');
-    await expect.poll(() => css(box('inv')).borderTopColor).toBe(color('var(--bg-danger)'));
+    await expect.poll(() => css(box('inv')).borderTopColor).toBe(color('var(--danger)'));
     expect([field('dis').disabled, disabledLook(field('dis')), css(field('dis')).cursor]).toEqual([true, 'neutral', 'not-allowed']);
     expect(box('dis').className).toMatch(/disabled/);
   });
@@ -229,8 +229,8 @@ describe('Select', () => {
       ['chevron', 'var(--fg-tertiary)', 'var(--bg-control)', 3],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3],
       ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg-raised)', 1.3],
-      ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
-      ['invalid', 'var(--border-danger)', 'var(--bg-control)', 3],
+      ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3],
+      ['invalid', 'var(--danger)', 'var(--bg-control)', 3],
     ])).toEqual([]);
   });
 

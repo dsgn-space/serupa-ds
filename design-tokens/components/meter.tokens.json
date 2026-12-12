@@ -34,7 +34,7 @@
       },
       "fill-optimum": {
         "$type": "color",
-        "$value": "{color.bg-success}",
+        "$value": "{color.success}",
         "$description": "The filled part in the best zone.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "fill-suboptimal": {
         "$type": "color",
-        "$value": "{color.bg-warning}",
+        "$value": "{color.warning}",
         "$description": "The filled part in the next zone.",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "fill-poor": {
         "$type": "color",
-        "$value": "{color.bg-danger}",
+        "$value": "{color.danger}",
         "$description": "The filled part in the worst zone.",
         "$extensions": {
           "com.serupa": {

@@ -48,7 +48,7 @@
   inline-size: var(--srp-slider-thumb); block-size: var(--srp-slider-thumb); box-sizing: border-box;
   margin: var(--spacing-0); border: none; padding: var(--spacing-0); opacity: var(--opacity-0); appearance: none; pointer-events: none;
 }
-.srp-slider__thumb:has(> .srp-slider__range:focus-visible) { outline: var(--focus-ring-width) solid var(--slider-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-slider__thumb:has(> .srp-slider__range:focus-visible) { outline: var(--focus-ring-width) solid var(--slider-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-slider:not([data-disabled], [data-readonly]) .srp-slider__thumb:active { cursor: var(--cursor-grabbing); scale: var(--scale-110); }
 .srp-slider--mark-labels {
   --srp-slider-labels: calc(var(--spacing-1) + var(--srp-slider-labels-h, var(--text-xs--line-height)));
@@ -90,8 +90,8 @@
    track and the chip to its left. */
 .srp-slider--vertical { touch-action: pan-x; writing-mode: vertical-lr; direction: ltr; flex-direction: row-reverse; inline-size: var(--slider-length, var(--spacing-48)); }
 .srp-slider--vertical .srp-slider__mark-label > span, .srp-slider--vertical .srp-slider__value > span, .srp-slider--vertical .srp-slider__input { writing-mode: horizontal-tb; }
-.srp-slider:where([data-invalid]) .srp-slider__fill { background: var(--slider-invalid, var(--bg-danger)); }
-.srp-slider:where([data-invalid]) .srp-slider__thumb { border-color: var(--slider-invalid, var(--bg-danger)); }
+.srp-slider:where([data-invalid]) .srp-slider__fill { background: var(--slider-invalid, var(--danger)); }
+.srp-slider:where([data-invalid]) .srp-slider__thumb { border-color: var(--slider-invalid, var(--danger)); }
 .srp-slider:where([data-readonly]), .srp-slider:where([data-readonly]) .srp-slider__thumb { cursor: default; }
 .srp-slider:where([data-disabled]) { --slider-fill: var(--slider-text-disabled, var(--fg-tertiary)); --slider-thumb-border: var(--slider-text-disabled, var(--fg-tertiary)); --slider-track: var(--slider-fill-disabled, var(--fill-secondary)); --slider-thumb-shadow: var(--shadow-none); cursor: var(--cursor-disabled); }
 .srp-slider:where([data-disabled]) .srp-slider__thumb { cursor: var(--cursor-disabled); }

@@ -102,7 +102,7 @@ Each is an optional override: set it on the page, a container or one Splitter. T
 | Token | Default | Use |
 | --- | --- | --- |
 | `--splitter-line` | `separator-strong` | The handle's line: soft by design, under 3:1 (the focus ring is 3:1). |
-| `--splitter-line-active` | `border-brand` | The line on hover, while dragged and on focus. |
-| `--splitter-focus-ring` | `focus-ring` | The handle's focus ring. |
+| `--splitter-line-active` | `fg-accent` | The line on hover, while dragged and on focus. |
+| `--splitter-focus-ring` | `fg-accent` | The handle's focus ring. |
 | `--splitter-handle-size` | `spacing-2` | How thick the handle is, the area a pointer can grab (8px). |
 <!-- token-table:end -->

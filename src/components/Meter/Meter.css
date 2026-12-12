@@ -13,9 +13,9 @@
 }
 .srp-meter--size-sm { --srp-meter-h: var(--meter-height-sm, var(--spacing-1)); }
 .srp-meter--size-lg { --srp-meter-h: var(--meter-height-lg, var(--spacing-3)); }
-.srp-meter--success { --srp-meter-fill: var(--meter-fill-optimum, var(--bg-success)); --srp-meter-edge: transparent; }
-.srp-meter--warning { --srp-meter-fill: var(--meter-fill-suboptimal, var(--bg-warning)); --srp-meter-edge: transparent; }
-.srp-meter--danger { --srp-meter-fill: var(--meter-fill-poor, var(--bg-danger)); --srp-meter-edge: transparent; }
+.srp-meter--success { --srp-meter-fill: var(--meter-fill-optimum, var(--success)); --srp-meter-edge: transparent; }
+.srp-meter--warning { --srp-meter-fill: var(--meter-fill-suboptimal, var(--warning)); --srp-meter-edge: transparent; }
+.srp-meter--danger { --srp-meter-fill: var(--meter-fill-poor, var(--danger)); --srp-meter-edge: transparent; }
 .srp-meter__header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--spacing-3); }   /* a value that doesn't fit beside the label goes under it, rather than squeezing the label mid-word */
 .srp-meter__label { font-weight: var(--meter-label-weight, var(--font-medium)); min-width: var(--spacing-0); overflow-wrap: anywhere; }
 .srp-meter__value { margin-inline-start: auto; color: var(--meter-value-color, var(--fg-secondary)); font-variant-numeric: tabular-nums; }

@@ -64,7 +64,7 @@
       },
       "invalid": {
         "$type": "color",
-        "$value": "{color.border-danger}",
+        "$value": "{color.danger}",
         "$description": "The outline and focus ring when invalid.",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The focus ring, on the button and on a period.",
         "$extensions": {
           "com.serupa": {
