@@ -44,7 +44,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The line under the whole tab list (line).",
         "$extensions": {
           "com.serupa": {

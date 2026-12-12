@@ -14,7 +14,7 @@
       },
       "indicator-border": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "An upcoming step's ring (3:1 on the surface).",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "connector": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "The line to an upcoming step.",
         "$extensions": {
           "com.serupa": {

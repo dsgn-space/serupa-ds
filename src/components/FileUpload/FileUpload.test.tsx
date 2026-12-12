@@ -271,7 +271,7 @@ describe('FileUpload', () => {
       document.documentElement.setAttribute('data-theme', th);
       await userEvent.unhover(zone);
       await expect.poll(() => zone.matches(':hover')).toBe(false);
-      expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--border-control)')]);
+      expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--separator-strong)')]);
       await userEvent.hover(zone, { position: { x: 8, y: 8 } });
       expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--border-control-hover)')]);
     }

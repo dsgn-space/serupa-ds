@@ -84,7 +84,7 @@
       },
       "mark-off": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "A mark's tick past the fill, on the light track.",
         "$extensions": {
           "com.serupa": {

@@ -94,7 +94,7 @@ Each is an optional override: set it on the page, a container or one ImageCroppe
 | Token | Default | Use |
 | --- | --- | --- |
 | `--image-cropper-bg` | `bg-sunken` | The frame behind the picture, seen while it loads or when it can't. |
-| `--image-cropper-edge` | `picture-edge` | The hairline round the frame, so a pale picture keeps its edge. |
+| `--image-cropper-edge` | `separator` | The hairline round the frame, so a pale picture keeps its edge. |
 | `--image-cropper-scrim` | `backdrop` | A round crop: what dims the picture outside the circle. |
 | `--image-cropper-guide` | `white` | A round crop: the ring on the circle, over the picture. |
 | `--image-cropper-grid` | `white` | The lines in thirds shown while the picture is dragged. |

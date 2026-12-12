@@ -27,7 +27,7 @@
 .srp-checkbox:active:not([data-readonly], :has(.srp-checkbox__input:disabled)) .srp-checkbox__control { scale: var(--checkbox-press-scale, var(--scale-100)); transition: scale var(--motion-press) var(--ease-settle); }
 @media (prefers-reduced-motion: reduce) { .srp-checkbox__control { transition: none; } .srp-checkbox:active .srp-checkbox__control { scale: none; } }
 .srp-checkbox__input {
-  --srp-checkbox-bd: var(--checkbox-border, var(--border-control));
+  --srp-checkbox-bd: var(--checkbox-border, var(--separator-strong));
   --srp-checkbox-fill: var(--checkbox-bg-checked, var(--accent));
   --srp-checkbox-ring: var(--checkbox-focus-ring, var(--focus-ring));
   appearance: none; -webkit-appearance: none;
@@ -72,8 +72,8 @@
 .srp-checkbox:has(.srp-checkbox__input:disabled) { color: var(--checkbox-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 .srp-checkbox:has(.srp-checkbox__input:disabled) .srp-checkbox__description { color: var(--checkbox-text-disabled, var(--fg-muted)); }
 /* Neutral, not faded (foundations.md, States): a checked box is a disabled-surface fill in a disabled-border edge, with a disabled-text tick. */
-.srp-checkbox__input:disabled { --srp-checkbox-bd: var(--checkbox-border-disabled, var(--border-control)); --srp-checkbox-fill: var(--checkbox-fill-disabled, var(--bg-disabled)); }
-.srp-checkbox__input:disabled:is(:checked, :indeterminate, [data-indeterminate]) { border-color: var(--checkbox-border-disabled, var(--border-control)); }
+.srp-checkbox__input:disabled { --srp-checkbox-bd: var(--checkbox-border-disabled, var(--separator-strong)); --srp-checkbox-fill: var(--checkbox-fill-disabled, var(--bg-disabled)); }
+.srp-checkbox__input:disabled:is(:checked, :indeterminate, [data-indeterminate]) { border-color: var(--checkbox-border-disabled, var(--separator-strong)); }
 .srp-checkbox__input:disabled + .srp-checkbox__icon { color: var(--checkbox-text-disabled, var(--fg-muted)); }
 .srp-checkbox__input:disabled:not(:checked, :indeterminate, [data-indeterminate]) { background: var(--checkbox-bg-disabled, var(--bg-control-disabled)); }   /* a disabled field's fill: surface-muted is a recess, a black hole in dark */
 /* Card: the box, label and description in a bordered card, pressed as a whole, a 2px primary border once checked
@@ -83,7 +83,7 @@
 .srp-checkbox-group--card.srp-checkbox-group--horizontal > .srp-checkbox { flex: auto; flex-basis: var(--checkbox-card-min-width, var(--spacing-48)); }
 .srp-checkbox--card {
   gap: var(--checkbox-card-gap, var(--spacing-3)); padding: var(--checkbox-card-padding, var(--spacing-4));
-  border: var(--checkbox-border-width, var(--border-width-1)) solid var(--checkbox-card-border, var(--border)); border-radius: var(--checkbox-card-radius, var(--radius-surface));
+  border: var(--checkbox-border-width, var(--border-width-1)) solid var(--checkbox-card-border, var(--separator)); border-radius: var(--checkbox-card-radius, var(--radius-surface));
   background: var(--checkbox-card-bg, var(--bg-raised));
   transition: border-color var(--motion-press) var(--ease-move);
 }

@@ -9,7 +9,7 @@
   --srp-select-h: var(--select-height-md, var(--control-height-md));
   --srp-select-px: var(--select-padding-x-md, var(--spacing-3));
   --srp-select-icon: var(--select-icon-size-md, var(--spacing-4));
-  --srp-select-bd: var(--select-border, var(--border-control));
+  --srp-select-bd: var(--select-border, var(--separator-strong));
   --srp-select-ring: var(--select-focus-ring, var(--focus-ring));
   position: relative; display: inline-flex;
   box-sizing: border-box; width: var(--sizing-full); height: var(--srp-select-h);
@@ -54,7 +54,7 @@
 .srp-select:has(.srp-select__field:user-invalid) { --srp-select-bd: var(--select-invalid, var(--border-danger)); --srp-select-ring: var(--select-invalid, var(--border-danger)); }
 @media (hover: hover) { .srp-select:has(.srp-select__field:user-invalid):hover:not(:focus-within) { --srp-select-bd: var(--select-invalid, var(--border-danger)); } }
 /* Disabled by the prop, or by a <fieldset disabled> around it (the native select follows that on its own). */
-.srp-select:where([data-disabled]), .srp-select:where(:has(.srp-select__field:disabled)) { --srp-select-bd: var(--select-border-disabled, var(--border-control)); background: var(--select-bg-disabled, var(--bg-control-disabled)); color: var(--select-text-disabled, var(--fg-muted)); }
+.srp-select:where([data-disabled]), .srp-select:where(:has(.srp-select__field:disabled)) { --srp-select-bd: var(--select-border-disabled, var(--separator-strong)); background: var(--select-bg-disabled, var(--bg-control-disabled)); color: var(--select-text-disabled, var(--fg-muted)); }
 /* Full opacity: older Chrome (129, the floor) fades a disabled select to 0.7 on top of the disabled color. */
 .srp-select:where([data-disabled]) .srp-select__field, .srp-select__field:disabled { color: var(--select-text-disabled, var(--fg-muted)); opacity: var(--opacity-100); }
 .srp-select:where([data-disabled]) .srp-select__field, .srp-select__field:where(:disabled) { cursor: var(--cursor-disabled); }
@@ -81,8 +81,8 @@
     /* As wide as Combobox's list at most, and inside the window: a long option wraps (the field itself stays on one line). */
     max-inline-size: min(calc(var(--sizing-full) - var(--spacing-4)), var(--container-md)); white-space: normal; overflow-wrap: anywhere;
     margin-block: var(--spacing-1); padding: var(--select-picker-padding, var(--spacing-1)); overflow-y: auto; overscroll-behavior: contain;
-    border: var(--border-width-1) solid var(--select-picker-border, var(--border-raised)); border-radius: var(--select-picker-radius, var(--radius-surface));
-    background: var(--select-picker-bg, var(--bg-overlay)); --surface-behind: var(--select-picker-bg, var(--bg-overlay)); --border: var(--select-picker-divider, var(--border-raised)); color: var(--select-text, var(--fg));
+    border: var(--border-width-1) solid var(--select-picker-border, var(--separator)); border-radius: var(--select-picker-radius, var(--radius-surface));
+    background: var(--select-picker-bg, var(--bg-overlay)); --surface-behind: var(--select-picker-bg, var(--bg-overlay)); --border: var(--select-picker-divider, var(--separator)); color: var(--select-text, var(--fg));
     box-shadow: var(--select-picker-shadow, var(--elevation-overlay));
     font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height);
   }

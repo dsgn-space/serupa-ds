@@ -128,7 +128,7 @@ Each is an optional override: set it on the page, a container or one switch. The
 | `--switch-invalid` | `bg-danger` | The track's edge and the focus ring, when invalid |
 | `--switch-pending` | `fg-accent` | The loading ring on the off thumb (3:1 on it) |
 | `--switch-pending-checked` | `fg-accent` | The loading ring on the on thumb (3:1 on it) |
-| `--switch-border-disabled` | `border-control` | Disabled: the edge. |
+| `--switch-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--switch-fill-disabled` | `bg-disabled` | Disabled: the fill, whatever its color when enabled. |
 | `--switch-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 

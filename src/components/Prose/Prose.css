@@ -44,7 +44,7 @@
   :scope :where(a[href]:visited) { color: var(--prose-link-visited, var(--fg-link-visited)); }
   :scope :where(blockquote) {
     padding-inline-start: var(--prose-quote-indent, var(--spacing-4));
-    border-inline-start: var(--prose-quote-border-width, var(--border-width-4)) solid var(--prose-quote-border, var(--border-strong));
+    border-inline-start: var(--prose-quote-border-width, var(--border-width-4)) solid var(--prose-quote-border, var(--separator-strong));
     color: var(--prose-quote-text, var(--fg-muted));
   }
   :scope :where(hr) { margin-block: var(--prose-flow-heading, var(--spacing-8)); }
@@ -62,7 +62,7 @@
   /* A wide table scrolls in its own box (display: block keeps its rows and cells for screen readers in current
      browsers); its cells wrap long words. */
   :scope :where(table) { display: block; max-inline-size: var(--sizing-full); overflow-x: auto; overscroll-behavior-x: contain; border-collapse: collapse; font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
-  :scope :where(th, td) { padding: var(--spacing-2) var(--spacing-3); border-bottom: var(--border-width-1) solid var(--prose-table-border, var(--border)); text-align: start; vertical-align: top; font-variant-numeric: tabular-nums; }
+  :scope :where(th, td) { padding: var(--spacing-2) var(--spacing-3); border-bottom: var(--border-width-1) solid var(--prose-table-border, var(--separator)); text-align: start; vertical-align: top; font-variant-numeric: tabular-nums; }
   :scope :where(th) { font-weight: var(--font-semibold); }
   /* A bare image never overflows the column. One that fails to load shows its alt text, muted and italic. */
   :scope :where(img, video, svg, canvas) { max-inline-size: var(--sizing-full); block-size: auto; }

@@ -54,7 +54,7 @@
       },
       "neutral-outline-border": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "Neutral outline: border",
         "$extensions": {
           "com.serupa": {
@@ -424,7 +424,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border-control}",
+        "$value": "{color.separator-strong}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {

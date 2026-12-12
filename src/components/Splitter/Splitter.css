@@ -12,7 +12,7 @@
 .srp-splitter__pane--second { flex: auto; flex-basis: var(--spacing-0); }
 .srp-splitter__pane[hidden] { display: none; }
 .srp-splitter__handle {
-  --srp-splitter-line: var(--splitter-line, var(--border-strong));
+  --srp-splitter-line: var(--splitter-line, var(--separator-strong));
   --srp-splitter-weight: var(--border-width-1);
   display: flex; justify-content: center; flex: none; box-sizing: border-box; touch-action: none; -webkit-user-select: none; user-select: none;
   width: var(--splitter-handle-size, var(--spacing-2)); cursor: col-resize;

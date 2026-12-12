@@ -24,7 +24,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.border-control}",
+        "$value": "{color.separator-strong}",
         "$description": "A box's border (3:1 on the surface).",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border-control}",
+        "$value": "{color.separator-strong}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {

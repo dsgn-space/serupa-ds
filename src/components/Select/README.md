@@ -123,7 +123,7 @@ Each is an optional override: set it on the page, a container or one select. The
 | `--select-bg` | `bg-control` | Background, and the options where the browser draws them |
 | `--select-bg-disabled` | `bg-control-disabled` | Background when read-only or disabled |
 | `--select-text` | `fg` | The chosen value, and the options where the browser draws them |
-| `--select-border` | `border-control` | Border |
+| `--select-border` | `separator-strong` | Border |
 | `--select-border-hover` | `border-control-hover` | Border on hover |
 | `--select-placeholder` | `fg-muted` | The placeholder |
 | `--select-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
@@ -131,14 +131,14 @@ Each is an optional override: set it on the page, a container or one select. The
 | `--select-focus-ring` | `focus-ring` | Border and ring while focused |
 | `--select-invalid` | `border-danger` | Border and ring when invalid |
 | `--select-picker-bg` | `bg-overlay` | The list of options, where the browser draws it with the page's styles (appearance: base-select). |
-| `--select-picker-border` | `border-raised` | The list's border. |
+| `--select-picker-border` | `separator` | The list's border. |
 | `--select-option-bg-active` | `fill-secondary` | The option under the pointer or the keyboard, as Combobox's. |
 | `--select-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
 | `--select-check` | `fg-accent` | The tick by the chosen option. |
 | `--select-group-label` | `fg-muted` | A group's name over its options. |
-| `--select-border-disabled` | `border-control` | Disabled: the edge. |
+| `--select-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--select-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--select-picker-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
+| `--select-picker-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 
 **Sizing**
 

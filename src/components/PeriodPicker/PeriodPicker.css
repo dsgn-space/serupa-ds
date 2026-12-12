@@ -11,7 +11,7 @@
 .srp-period-picker {
   --srp-pp-h: var(--period-picker-height-md, var(--control-height-md));
   --srp-pp-px: var(--period-picker-padding-x, var(--spacing-3));
-  --srp-pp-bd: var(--period-picker-border, var(--border-control));
+  --srp-pp-bd: var(--period-picker-border, var(--separator-strong));
   --srp-pp-ring: var(--period-picker-focus-ring, var(--focus-ring));
   --srp-pp-offset: var(--spacing-1);
   position: relative; display: inline-flex; inline-size: var(--sizing-full); min-inline-size: var(--spacing-0); vertical-align: middle;
@@ -34,7 +34,7 @@
 }
 .srp-period-picker:where([data-invalid]) { --srp-pp-bd: var(--period-picker-invalid, var(--border-danger)); --srp-pp-ring: var(--period-picker-invalid, var(--border-danger)); }
 .srp-period-picker:where([data-readonly]) .srp-period-picker__button { background: var(--period-picker-bg-disabled, var(--bg-control-disabled)); cursor: default; --fg-muted: var(--period-picker-placeholder-readonly, var(--fg-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
-.srp-period-picker:where([data-disabled]) .srp-period-picker__button { --srp-pp-bd: var(--period-picker-border-disabled, var(--border-control)); background: var(--period-picker-bg-disabled, var(--bg-control-disabled)); color: var(--period-picker-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
+.srp-period-picker:where([data-disabled]) .srp-period-picker__button { --srp-pp-bd: var(--period-picker-border-disabled, var(--separator-strong)); background: var(--period-picker-bg-disabled, var(--bg-control-disabled)); color: var(--period-picker-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 .srp-period-picker__value { flex: auto; min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .srp-period-picker__value:where([data-empty]) { color: var(--period-picker-placeholder, var(--fg-muted)); }
 .srp-period-picker__icon { flex: none; color: var(--period-picker-icon, var(--fg-muted)); font-size: var(--srp-pp-icon, var(--spacing-4)); }   /* 14, 16 or 20px by size, 8px inside the end edge, as Select's chevron */
@@ -43,8 +43,8 @@
   box-sizing: border-box; position: fixed; inset: auto; z-index: var(--period-picker-z-index, var(--z-popover));
   inline-size: var(--period-picker-panel-width, var(--spacing-64)); max-inline-size: calc(var(--sizing-screen-w) - var(--spacing-4) - var(--spacing-4));
   margin: var(--spacing-0); padding: var(--period-picker-panel-padding, var(--spacing-3));
-  border: var(--border-width-1) solid var(--period-picker-panel-border, var(--border-raised)); border-radius: var(--period-picker-panel-radius, var(--radius-surface));
-  background: var(--period-picker-panel-bg, var(--bg-overlay)); --surface-behind: var(--period-picker-panel-bg, var(--bg-overlay)); --border: var(--period-picker-panel-divider, var(--border-raised)); color: var(--period-picker-text, var(--fg)); box-shadow: var(--period-picker-panel-shadow, var(--elevation-overlay));
+  border: var(--border-width-1) solid var(--period-picker-panel-border, var(--separator)); border-radius: var(--period-picker-panel-radius, var(--radius-surface));
+  background: var(--period-picker-panel-bg, var(--bg-overlay)); --surface-behind: var(--period-picker-panel-bg, var(--bg-overlay)); --border: var(--period-picker-panel-divider, var(--separator)); color: var(--period-picker-text, var(--fg)); box-shadow: var(--period-picker-panel-shadow, var(--elevation-overlay));
   cursor: default; transform-origin: var(--srp-layer-origin, top);
 }
 /* Motion, as DatePicker's popup: in from @starting-style, out with a fade kept in the top layer; gone at once when

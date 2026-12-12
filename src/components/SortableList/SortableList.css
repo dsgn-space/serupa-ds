@@ -18,7 +18,7 @@
   padding: var(--sortable-list-item-padding-y, var(--spacing-2)) var(--sortable-list-item-padding-x, var(--spacing-3));
   padding-inline-start: var(--sortable-list-item-padding-start, var(--spacing-2));
   background: var(--sortable-list-item-bg, var(--bg-raised)); --surface-behind: var(--sortable-list-item-bg, var(--bg-raised));
-  border: var(--border-width-1) solid var(--sortable-list-item-border, var(--border)); border-radius: var(--sortable-list-item-radius, var(--radius-control));
+  border: var(--border-width-1) solid var(--sortable-list-item-border, var(--separator)); border-radius: var(--sortable-list-item-radius, var(--radius-control));
   transition: box-shadow var(--motion-hover) var(--ease-move), border-color var(--motion-hover) var(--ease-move), translate var(--motion-change-sm) var(--ease-move);
 }
 .srp-sortable-list__item[data-flip] { transition: none; }   /* placed back where it was, to glide from there (SortableList.tsx) */

@@ -24,7 +24,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The frame's border.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "line": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The lines between cells.",
         "$extensions": {
           "com.serupa": {

@@ -289,7 +289,7 @@ describe('SegmentedControl', () => {
     expect(low).toEqual([]);
     expect(n).toBe(24);
     // The outline is a form field's, and more contrast brings back 3:1, as for fields.
-    expect(css(e).borderTopColor).toBe(color('var(--border-control)'));
+    expect(css(e).borderTopColor).toBe(color('var(--separator-strong)'));
     document.documentElement.setAttribute('data-contrast', 'more');
     try {
       for (const th of THEMES) {

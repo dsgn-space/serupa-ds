@@ -216,7 +216,7 @@ describe('Kanban', () => {
     await render(<Board />);
     const li = handle('Alpha').element().closest('li')!;
     const probe = document.body.appendChild(document.createElement('div'));
-    probe.style.cssText = 'border: 1px solid var(--border); outline: 2px solid var(--focus-ring); box-shadow: var(--elevation-raised)';
+    probe.style.cssText = 'border: 1px solid var(--separator); outline: 2px solid var(--focus-ring); box-shadow: var(--elevation-raised)';
     handle('Alpha').element().focus();
     await userEvent.keyboard(' ');
     await expect.poll(() => li.dataset.state).toBe('dragging');
@@ -285,7 +285,7 @@ describe('Kanban', () => {
       await frames();
       const slot = [...list.children].find((c) => !(c as HTMLElement).dataset.key) as HTMLElement | undefined;
       const probe = document.body.appendChild(document.createElement('div'));
-      probe.style.cssText = 'border: 1px solid var(--border-strong)';
+      probe.style.cssText = 'border: 1px solid var(--separator-strong)';
       const got = [slot ? css(slot).borderTopStyle : 'none', slot ? Math.round(slot.getBoundingClientRect().height) : 0, css(target).borderTopColor === css(probe).borderTopColor];
       probe.remove();
       window.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: 7, clientX: x, clientY: y }));

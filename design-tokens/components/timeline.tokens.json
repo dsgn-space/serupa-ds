@@ -34,7 +34,7 @@
       },
       "line": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The line joining the markers.",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "dot-neutral": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "The dot of a neutral event.",
         "$extensions": {
           "com.serupa": {

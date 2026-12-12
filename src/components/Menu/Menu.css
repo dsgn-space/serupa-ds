@@ -25,9 +25,9 @@
   overflow-y: auto; overscroll-behavior: contain;
   /* Its rows lay out and paint inside it (it scrolls, so it clips already): a row changing never relays out the page (I3). */
   contain: layout paint;
-  border: var(--menu-border-width, var(--border-width-1)) solid var(--menu-border, var(--border-raised));
+  border: var(--menu-border-width, var(--border-width-1)) solid var(--menu-border, var(--separator));
   border-radius: var(--menu-radius, var(--radius-surface));
-  background: var(--menu-bg, var(--bg-overlay)); --surface-behind: var(--menu-bg, var(--bg-overlay)); --border: var(--menu-divider, var(--border-raised));
+  background: var(--menu-bg, var(--bg-overlay)); --surface-behind: var(--menu-bg, var(--bg-overlay)); --border: var(--menu-divider, var(--separator));
   color: var(--menu-item-text, var(--fg));
   box-shadow: var(--menu-shadow, var(--elevation-overlay));
   font-family: var(--font-sans);
@@ -117,6 +117,6 @@
 .srp-menu__group, .srp-menu__group-label, .srp-menu__separator { display: block; }
 .srp-menu__group-label { padding: var(--spacing-1\.5) var(--menu-item-padding-x, var(--spacing-2)) var(--spacing-1); padding-inline-start: calc(var(--menu-item-padding-x, var(--spacing-2)) + var(--srp-menu-icon-room) + var(--srp-menu-check-room)); color: var(--menu-muted, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); }
 /* A border, not a background: forced colors drops backgrounds, and the separator with them. */
-.srp-menu__separator { height: var(--spacing-0); margin: var(--spacing-1) var(--spacing-0); border-block-start: var(--border-width-1) solid var(--menu-separator, var(--border)); }
+.srp-menu__separator { height: var(--spacing-0); margin: var(--spacing-1) var(--spacing-0); border-block-start: var(--border-width-1) solid var(--menu-separator, var(--separator)); }
 @media (forced-colors: active) { .srp-menu__item:focus { outline-color: Highlight; } }
 }

@@ -73,7 +73,7 @@
 @media (hover: hover) { .srp-btn--primary:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-primary-bg-hover, var(--srp-btn-hover, var(--bg-brand-hover))); } }
 .srp-btn--primary:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-primary-bg-pressed, var(--srp-btn-pressed, var(--bg-brand-pressed))); }
 
-.srp-btn--outline { background-color: var(--button-outline-bg, var(--bg-control)); color: var(--button-outline-text, var(--fg)); border-color: var(--button-outline-border, var(--border-raised)); }   /* border-elevated: zinc-200 like border in light; in dark a step above the raised fill (border would match it and vanish) */
+.srp-btn--outline { background-color: var(--button-outline-bg, var(--bg-control)); color: var(--button-outline-text, var(--fg)); border-color: var(--button-outline-border, var(--separator)); }   /* border-elevated: zinc-200 like border in light; in dark a step above the raised fill (border would match it and vanish) */
 @media (hover: hover) { .srp-btn--outline:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-outline-bg-hover, var(--bg-neutral)); } }
 .srp-btn--outline:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-outline-bg-pressed, var(--fill)); }
 
@@ -136,7 +136,7 @@
      the disabled fields beside it (3.4:1 and up), and stayed there with more contrast. The muted pair follows the
      contrast axis like every other text. */
   background: var(--button-bg-disabled, var(--bg-sunken)); color: var(--button-text-disabled, var(--fg-muted));
-  border-color: var(--button-border-disabled, var(--border));
+  border-color: var(--button-border-disabled, var(--separator));
   cursor: var(--cursor-disabled);          /* no hover change; disabled buttons ignore clicks */
 }
 /* Ghost and link buttons have no box of their own, disabled or not. */

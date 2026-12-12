@@ -4,7 +4,7 @@
     "color": {
       "border": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The lines between items, and the frame of variant=\"card\".",
         "$extensions": {
           "com.serupa": {

@@ -21,7 +21,7 @@ describe('Checkbox', () => {
     expect(label('md').dataset.component).toBe('checkbox');
     expect(label('md').className).toMatch(/srp-checkbox srp-checkbox--size-md/);
     expect([s.appearance, s.width, s.height, s.borderTopWidth, s.borderTopLeftRadius]).toEqual(['none', '16px', '16px', '1px', '4px']);
-    expect(s.borderTopColor).toBe(color('var(--border-control)'));
+    expect(s.borderTopColor).toBe(color('var(--separator-strong)'));
     expect(css(label('md')).fontSize).toBe('14px');
   });
 
@@ -221,8 +221,8 @@ describe('Checkbox', () => {
     expect(lowContrast([
       ['label', 'var(--fg)', 'var(--bg-raised)', 4.5],
       ['description', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
-      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3],
-      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg-raised)', 1.3],
+      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--bg-control)', 1.3],
+      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
       ['checked fill, or its edge where the theme has one', () => edged('var(--accent)'), 'var(--bg-raised)', 3],
       ['check on fill', 'var(--fg-on-accent)', 'var(--accent)', 4.5],
       ['check on hover fill', 'var(--fg-on-accent)', 'var(--bg-brand-hover)', 4.5],
@@ -413,7 +413,7 @@ describe('CheckboxGroup', () => {
     expect([shell.borderTopWidth, shell.paddingTop, shell.borderTopLeftRadius]).toEqual(['1px', '16px', '8px']);
     expect(css(card(a!)).borderTopColor).toBe(color('var(--fg-accent)'));
     expect(css(card(a!)).boxShadow).toContain('0px 0px 0px 1px');
-    expect(css(card(b!)).borderTopColor).toBe(color('var(--border)'));
+    expect(css(card(b!)).borderTopColor).toBe(color('var(--separator)'));
     await userEvent.click(page.getByText('A printed note', { exact: true }));
     expect(b!.checked).toBe(true);
     expect(onValueChange).toHaveBeenLastCalledWith(['a', 'b'], expect.anything());

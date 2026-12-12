@@ -60,7 +60,7 @@
     transparent);
   /* stylelint-enable serupa/no-raw-value */
 }
-.srp-tabs--line .srp-tabs__list { border-bottom: var(--border-width-1) solid var(--tabs-border, var(--border)); }
+.srp-tabs--line .srp-tabs__list { border-bottom: var(--border-width-1) solid var(--tabs-border, var(--separator)); }
 .srp-tabs__tab {
   position: relative;
   display: inline-flex;
@@ -103,7 +103,7 @@
 .srp-tabs__bar { display: flex; align-items: center; gap: var(--tabs-gap, var(--spacing-1)); min-inline-size: var(--spacing-0); }
 .srp-tabs__bar > .srp-tabs__list { flex: auto; min-inline-size: var(--spacing-0); }
 .srp-tabs__add { flex: none; }
-.srp-tabs--line .srp-tabs__bar { align-items: stretch; border-bottom: var(--border-width-1) solid var(--tabs-border, var(--border)); }
+.srp-tabs--line .srp-tabs__bar { align-items: stretch; border-bottom: var(--border-width-1) solid var(--tabs-border, var(--separator)); }
 .srp-tabs--line .srp-tabs__bar > .srp-tabs__list { border-bottom: var(--spacing-0); }
 .srp-tabs__icon .srp-icon { font-size: var(--spacing-4); }
 @media (hover: hover) { .srp-tabs__tab:hover:not(:disabled) { color: var(--tabs-text-hover, var(--fg)); } }
@@ -157,7 +157,7 @@
 .srp-tabs--vertical .srp-tabs__list { flex-direction: column; flex-shrink: 0; max-height: var(--sizing-full); overflow-x: visible; overflow-y: auto; overscroll-behavior-y: contain; --srp-tabs-fade-to: to bottom; }
 .srp-tabs--vertical .srp-tabs__tab { justify-content: flex-start; }
 .srp-tabs--vertical .srp-tabs__panel { flex: auto; min-width: var(--spacing-0); padding-top: var(--spacing-0); padding-inline-start: var(--tabs-panel-gap, var(--spacing-4)); }
-.srp-tabs--vertical.srp-tabs--line .srp-tabs__list { border-bottom: var(--spacing-0); border-inline-end: var(--border-width-1) solid var(--tabs-border, var(--border)); }
+.srp-tabs--vertical.srp-tabs--line .srp-tabs__list { border-bottom: var(--spacing-0); border-inline-end: var(--border-width-1) solid var(--tabs-border, var(--separator)); }
 .srp-tabs--vertical.srp-tabs--line .srp-tabs__tab { border-radius: var(--tabs-radius, var(--radius-control)); border-start-end-radius: var(--spacing-0); border-end-end-radius: var(--spacing-0); }
 .srp-tabs--vertical.srp-tabs--line .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"])::after { inset-inline: auto var(--spacing-0); inset-block: var(--spacing-0); width: var(--tabs-indicator-width, var(--border-width-2)); height: auto; }
 .srp-tabs__panel:focus-visible { outline: var(--focus-ring-width) solid var(--tabs-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-inner); }

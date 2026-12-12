@@ -122,22 +122,22 @@ Each is an optional override: set it on the page, a container or one PeriodPicke
 | `--period-picker-text` | `fg` | The chosen period on the button, and the popup's text (4.5:1 on both backgrounds). |
 | `--period-picker-placeholder` | `fg-muted` | The placeholder on the button. |
 | `--period-picker-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
-| `--period-picker-border` | `border-control` | The button's outline (3:1 on the page). |
+| `--period-picker-border` | `separator-strong` | The button's outline (3:1 on the page). |
 | `--period-picker-border-hover` | `border-control-hover` | The button's outline on hover. |
 | `--period-picker-invalid` | `border-danger` | The outline and focus ring when invalid. |
 | `--period-picker-bg-disabled` | `bg-control-disabled` | The button's background when read-only or disabled. |
 | `--period-picker-icon` | `fg-muted` | The calendar icon on the button. |
 | `--period-picker-focus-ring` | `focus-ring` | The focus ring, on the button and on a period. |
 | `--period-picker-panel-bg` | `bg-overlay` | The popup's background. |
-| `--period-picker-panel-border` | `border-raised` | The popup's outline. |
+| `--period-picker-panel-border` | `separator` | The popup's outline. |
 | `--period-picker-period-bg-hover` | `bg-neutral` | A period under the pointer, as in Calendar: a step lighter than the panel in dark, before pressed. |
 | `--period-picker-period-bg-pressed` | `fill` | A period while pressed. |
 | `--period-picker-current` | `fg-accent` | This month, quarter or year (4.5:1 on panel-bg). |
 | `--period-picker-bg-selected` | `accent` | The chosen period's fill. |
 | `--period-picker-text-selected` | `fg-on-accent` | The chosen period's text (4.5:1 on selected-bg). |
-| `--period-picker-border-disabled` | `border-control` | Disabled: the edge. |
+| `--period-picker-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--period-picker-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--period-picker-panel-divider` | `border-raised` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
+| `--period-picker-panel-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 | `--period-picker-edge-selected` | `border-brand` | The selected period's 1px edge inside its fill (Yellow Light; transparent where the fill is 3:1 on the page) |
 
 **Radius**

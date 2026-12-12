@@ -85,8 +85,8 @@ Each is an optional override: set it on the page, a container or one avatar. The
 | `--avatar-status-online` | `bg-success` | The status dot for status="online". |
 | `--avatar-status-busy` | `bg-danger` | The status dot for status="busy". |
 | `--avatar-status-away` | `bg-warning` | The status dot for status="away". |
-| `--avatar-status-offline` | `border-strong` | The status dot for status="offline". |
-| `--avatar-edge` | `picture-edge` | The hairline just inside the photo's edge, so a face on white keeps its shape on a white page. |
+| `--avatar-status-offline` | `separator-strong` | The status dot for status="offline". |
+| `--avatar-edge` | `separator` | The hairline just inside the photo's edge, so a face on white keeps its shape on a white page. |
 | `--avatar-size-xs` | `spacing-6` | size="xs" (24px). |
 | `--avatar-size-sm` | `spacing-8` | size="sm" (32px). |
 | `--avatar-size-md` | `spacing-10` | size="md", the default (40px). |

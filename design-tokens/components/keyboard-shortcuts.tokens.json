@@ -14,7 +14,7 @@
       },
       "divider": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The line between rows.",
         "$extensions": {
           "com.serupa": {

@@ -102,10 +102,10 @@ Each is an optional override: set it on the page, a container or one Rating. The
 | Token | Default | Use |
 | --- | --- | --- |
 | `--rating-fill` | `bg-warning` | A star's filled part (3:1 on the page). |
-| `--rating-empty` | `border-strong` | A star's empty part (3:1 on the page). |
+| `--rating-empty` | `separator-strong` | A star's empty part (3:1 on the page). |
 | `--rating-invalid` | `bg-danger` | The empty stars' color when invalid (3:1 on the page), so the error shows on the stars as well as in the Field's message. |
 | `--rating-focus-ring` | `focus-ring` | The ring around the focused star. |
-| `--rating-border-disabled` | `border-control` | Disabled: the edge. |
+| `--rating-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--rating-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--rating-size-sm` | `spacing-5` | A star at size sm (20px). |
 | `--rating-size-md` | `spacing-6` | A star at size md (24px). |

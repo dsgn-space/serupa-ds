@@ -34,7 +34,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.separator}",
         "$description": "The frame and the line under the header.",
         "$extensions": {
           "com.serupa": {

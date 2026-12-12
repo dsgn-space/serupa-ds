@@ -9,7 +9,7 @@
 .srp-sidebar {
   --srp-bar: var(--highlight-indicator-width);
   box-sizing: border-box; display: flex; flex-direction: column; width: var(--sidebar-width, var(--container-3xs)); height: var(--sizing-full); flex-shrink: 0; max-inline-size: var(--sizing-full);
-  background: var(--sidebar-bg, var(--bg-raised)); --surface-behind: var(--sidebar-bg, var(--bg-raised)); border-inline-end: var(--sidebar-border-width, var(--border-width-1)) solid var(--sidebar-border, var(--border)); font-family: var(--font-sans);
+  background: var(--sidebar-bg, var(--bg-raised)); --surface-behind: var(--sidebar-bg, var(--bg-raised)); border-inline-end: var(--sidebar-border-width, var(--border-width-1)) solid var(--sidebar-border, var(--separator)); font-family: var(--font-sans);
   transition: clip-path var(--motion-change-md) var(--ease-move);
 }
 /* Collapsing and expanding (EA1): the width changes once and the clip-path slides between the rail and the full
@@ -20,7 +20,7 @@
 .srp-sidebar[data-slide="rail"]:dir(rtl) { clip-path: inset(var(--spacing-0) var(--spacing-0) var(--spacing-0) calc(var(--sizing-full) - var(--srp-sidebar-rail))); }
 .srp-sidebar[data-slide]::after {
   content: ""; position: absolute; inset-block: var(--spacing-0); inset-inline-start: calc(var(--srp-sidebar-rail) - var(--sidebar-border-width, var(--border-width-1)));
-  width: var(--sidebar-border-width, var(--border-width-1)); background: var(--sidebar-border, var(--border)); transition: translate var(--motion-change-md) var(--ease-move);
+  width: var(--sidebar-border-width, var(--border-width-1)); background: var(--sidebar-border, var(--separator)); transition: translate var(--motion-change-md) var(--ease-move);
 }
 .srp-sidebar[data-slide="full"]::after { translate: var(--srp-sidebar-travel); }
 .srp-sidebar[data-slide="full"]:dir(rtl)::after { translate: calc(var(--spacing-0) - var(--srp-sidebar-travel)); }
@@ -30,7 +30,7 @@
 /* Collapsed (GR51): the header and footer stay in the rail, a long name ends in an ellipsis rather than spilling
    over the page. Pass a logo mark when collapsed (README). */
 .srp-sidebar:where([data-collapsed]) :is(.srp-sidebar__header, .srp-sidebar__footer) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.srp-sidebar__footer { border-top: var(--sidebar-border-width, var(--border-width-1)) solid var(--sidebar-border, var(--border)); }
+.srp-sidebar__footer { border-top: var(--sidebar-border-width, var(--border-width-1)) solid var(--sidebar-border, var(--separator)); }
 .srp-sidebar__body { display: flex; flex-direction: column; gap: var(--sidebar-section-gap, var(--spacing-6)); flex: auto; min-height: var(--spacing-0); overflow-y: auto; overscroll-behavior-y: contain; padding: var(--sidebar-padding, var(--spacing-3)); }
 .srp-sidebar__section-title { padding: var(--spacing-0) var(--sidebar-item-padding-x, var(--spacing-3)) var(--spacing-2); color: var(--sidebar-section-title-color, var(--fg-muted)); font-size: var(--sidebar-section-title-size, var(--text-xs)); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); }
 .srp-sidebar__list { display: flex; flex-direction: column; gap: var(--spacing-0\.5); margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }

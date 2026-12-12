@@ -24,7 +24,7 @@
       },
       "divider": {
         "$type": "color",
-        "$value": "{color.border-control}",
+        "$value": "{color.separator-strong}",
         "$description": "The line between the country part and the number: the field's own edge color.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "listbox-border": {
         "$type": "color",
-        "$value": "{color.border-raised}",
+        "$value": "{color.separator}",
         "$description": "The country list's outline, and the line under its search field.",
         "$extensions": {
           "com.serupa": {

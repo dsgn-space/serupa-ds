@@ -3,7 +3,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { renderToString } from 'react-dom/server';
 import { hydrateRoot } from 'react-dom/client';
-import { THEMES, contrast, css, withMotion } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, withMotion } from '../../../tools/test/vitest/helpers';
 import { Avatar, initials, type AvatarSize, type AvatarStatus } from './Avatar';
 import { idLabels } from '../../internal/labels';
 import { SerupaProvider } from '../../internal/provider';
@@ -222,14 +222,14 @@ describe('Avatar', () => {
     error.mockRestore();
   });
 
-  test('a photo has a hairline just inside its circle (black at 10%, white at 10% in dark), so a face on white keeps its shape on a white page (GR269)', async () => {
+  test('a photo has a hairline just inside its circle (separator: zinc-500 at 20%, 28% in dark), so a face on white keeps its shape on a white page (GR269)', async () => {
     await render(<Avatar id="ae" src={IMG} name="Ada Lovelace" size="xl" />);
     const img = () => document.getElementById('ae')!.querySelector('img')!;
     await expect.poll(() => img().complete).toBe(true);
     const edge = (th: string) => { document.documentElement.setAttribute('data-theme', th); const s = css(img()); return [s.outlineStyle, s.outlineWidth, s.outlineOffset, s.outlineColor, s.borderTopLeftRadius]; };
     try {
-      expect(edge('blue-light')).toEqual(['solid', '1px', '-1px', 'rgba(0, 0, 0, 0.1)', '9999px']);
-      expect(edge('emerald-dark')).toEqual(['solid', '1px', '-1px', 'rgba(255, 255, 255, 0.1)', '9999px']);
+      expect(edge('blue-light')).toEqual(['solid', '1px', '-1px', color('var(--separator)'), '9999px']);
+      expect(edge('emerald-dark')).toEqual(['solid', '1px', '-1px', color('var(--separator)'), '9999px']);
     } finally { document.documentElement.removeAttribute('data-theme'); }
   });
 

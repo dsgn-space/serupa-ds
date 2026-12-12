@@ -109,7 +109,7 @@ Each is an optional override: set it on the page, a container or one Description
 | `--description-list-text` | `fg` | The list's text. |
 | `--description-list-term` | `fg` | The terms (4.5:1 on surface). |
 | `--description-list-details` | `fg` | The details (4.5:1 on surface). |
-| `--description-list-divider` | `border` | The hairline between items with dividers. |
+| `--description-list-divider` | `separator` | The hairline between items with dividers. |
 | `--description-list-term-weight` | `font-medium` | The terms' weight in inline and stacked (500). |
 | `--description-list-gap` | `spacing-3` | Space between items, and above and below each with dividers (12px). |
 | `--description-list-term-gap` | `spacing-1` | Space between a term and its details when stacked (4px). |

@@ -108,7 +108,7 @@
 .srp-switch:has(.srp-switch__input:disabled) { color: var(--switch-text-disabled, var(--fg-muted)); cursor: var(--cursor-disabled); }
 .srp-switch:has(.srp-switch__input:disabled) .srp-switch__description { color: var(--switch-text-disabled, var(--fg-muted)); }
 /* Neutral, not faded (foundations.md, States): on or off, a disabled-surface track in a disabled-border edge, with a disabled-text thumb. */
-.srp-switch__input:disabled { --srp-switch-track: var(--switch-fill-disabled, var(--bg-disabled)); --srp-switch-on: var(--switch-fill-disabled, var(--bg-disabled)); box-shadow: inset 0 0 0 var(--border-width-1) var(--switch-border-disabled, var(--border-control)); }
+.srp-switch__input:disabled { --srp-switch-track: var(--switch-fill-disabled, var(--bg-disabled)); --srp-switch-on: var(--switch-fill-disabled, var(--bg-disabled)); box-shadow: inset 0 0 0 var(--border-width-1) var(--switch-border-disabled, var(--separator-strong)); }
 .srp-switch__input:disabled + .srp-switch__thumb { --srp-switch-knob: var(--switch-text-disabled, var(--fg-muted)); }
 .srp-switch__input:disabled + .srp-switch__thumb::before { box-shadow: none; }
 .srp-switch__input:disabled + .srp-switch__thumb > .srp-switch__check { color: var(--switch-fill-disabled, var(--bg-disabled)); }

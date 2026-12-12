@@ -4,7 +4,7 @@
     "color": {
       "dot": {
         "$type": "color",
-        "$value": "{color.border-strong}",
+        "$value": "{color.separator-strong}",
         "$description": "The dots for the slides not shown (3:1 on surface).",
         "$extensions": {
           "com.serupa": {

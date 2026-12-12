@@ -8,6 +8,6 @@
 .srp-keyboard-shortcuts__heading { margin: var(--spacing-0) var(--spacing-0) var(--spacing-1); font-size: var(--text-sm); font-weight: var(--keyboard-shortcuts-heading-weight, var(--font-semibold)); color: var(--keyboard-shortcuts-heading, var(--fg-muted)); }
 .srp-keyboard-shortcuts__list { gap: var(--spacing-0); }   /* a DescriptionList, split: what a shortcut does, then its keys */
 .srp-keyboard-shortcuts__list > .srp-keyboard-shortcuts__row { align-items: center; gap: var(--spacing-1) var(--spacing-4); padding-block: var(--keyboard-shortcuts-row-padding, var(--spacing-2)); }
-.srp-keyboard-shortcuts__row + .srp-keyboard-shortcuts__row { border-top: var(--border-width-1) solid var(--keyboard-shortcuts-divider, var(--border)); }
+.srp-keyboard-shortcuts__row + .srp-keyboard-shortcuts__row { border-top: var(--border-width-1) solid var(--keyboard-shortcuts-divider, var(--separator)); }
 .srp-keyboard-shortcuts__single { inline-size: var(--sizing-full); }   /* the footer's switch: the whole width, from the start (the footer is a row of buttons at the end) */
 }

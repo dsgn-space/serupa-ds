@@ -107,17 +107,17 @@ Each is an optional override: set it on the page, a container or one control. Th
 | Token | Default | Use |
 | --- | --- | --- |
 | `--segmented-control-bg` | `bg-control-sunken` | The track behind the segments: the same track color as Switch and Slider (zinc-200 in light, zinc-700 in dark). |
-| `--segmented-control-border` | `border-control` | The control's outline: the same soft hairline as a form field's (under 3:1 by design, as field-border is; more contrast brings back 3:1). |
+| `--segmented-control-border` | `separator-strong` | The control's outline: the same soft hairline as a form field's (under 3:1 by design, as field-border is; more contrast brings back 3:1). |
 | `--segmented-control-indicator` | `bg-control` | The selected segment's background: white in light themes (a dark theme takes indicator-dark). |
 | `--segmented-control-indicator-dark` | `bg-neutral-pressed` | The selected segment's background in a dark theme: solid zinc-500, so it stands out on the translucent track as white does in light, whatever surface the control is on, and white text keeps 4.5:1 on it. |
-| `--segmented-control-indicator-border` | `border-control` | The selected segment's outline: the field's hairline, the selection standing out by its raised surface and shadow. |
+| `--segmented-control-indicator-border` | `separator-strong` | The selected segment's outline: the field's hairline, the selection standing out by its raised surface and shadow. |
 | `--segmented-control-text` | `fg-secondary` | The other segments' labels: fg-secondary, so they keep 4.5:1 on the sunken track on any surface (fg-muted fell to about 3:1 on it). |
 | `--segmented-control-text-selected` | `fg` | The selected segment's label. |
 | `--segmented-control-text-hover` | `fg` | A segment's label on hover. |
 | `--segmented-control-wash-pressed` | `fg` | The color washed over an unselected segment while it's held down, at layer-pressed strength. The selected one shows no pressed state. |
 | `--segmented-control-focus-ring` | `focus-ring` | A segment's keyboard focus ring. |
 | `--segmented-control-invalid` | `border-danger` | The outline when invalid (3:1 on the surface). |
-| `--segmented-control-border-disabled` | `border-control` | Disabled: the edge. |
+| `--segmented-control-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--segmented-control-text-disabled` | `fg-muted` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 
 **Shadow**

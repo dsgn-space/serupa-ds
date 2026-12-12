@@ -90,7 +90,7 @@ Each is an optional override: set it on the page, a container or one StatTile. T
 | Token | Default | Use |
 | --- | --- | --- |
 | `--stat-tile-bg` | `bg-raised` | The tile's background, as an outline Card's. |
-| `--stat-tile-border` | `border` | The tile's edge. |
+| `--stat-tile-border` | `separator` | The tile's edge. |
 | `--stat-tile-label-text` | `fg-muted` | The label and the period (4.5:1 on the card). |
 | `--stat-tile-value-text` | `fg` | The number (4.5:1 on the card). |
 | `--stat-tile-value-weight` | `font-semibold` | The number's weight (600). |
