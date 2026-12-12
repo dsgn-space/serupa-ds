@@ -102,7 +102,7 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
         <span className="flex items-center gap-2">
           <Avatar name={r.name} alt="" size="sm" />
           <span className="min-w-0 wrap-break-word">{r.name}</span>
-          {r.id === me ? <Badge>You</Badge> : null}
+          {r.id === me ? <Badge tone="primary">You</Badge> : null}
         </span>
       </TableHeaderCell>
       <TableCell align="end">{num(r.points[period])}</TableCell>

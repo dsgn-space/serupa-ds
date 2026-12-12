@@ -106,7 +106,10 @@ async function docsAxe(w) {
   return w.page.evaluate(async () => {
     const r = await window.axe.run({ include: [['#storybook-docs']], exclude: [['.docs-story'], ['.rejt-tree']] }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'] } });
     // The token plan's amber text on its own 8% tint is 4.49:1 on white, and the plan keeps it (Diki, 12 December 2026).
-    const planned = (n) => { const d = n.any?.[0]?.data; return !!d && d.fgColor === '#b45309' && d.contrastRatio >= 4.45; };
+    // A subtle badge in a selected row lays its tint over the row's: the plan's layers add up (about 4.2:1), and Diki
+    // accepts it (12 December 2026).
+    const stacked = (n) => { const d = n.any?.[0]?.data, e = document.querySelector(n.target.join(' ')); return !!d && d.contrastRatio >= 4 && !!e?.closest('.srp-badge--subtle') && !!e.closest('.srp-table__row--selected, [data-selected], [aria-selected="true"]'); };
+    const planned = (n) => { const d = n.any?.[0]?.data; return !!d && ((d.fgColor === '#b45309' && d.contrastRatio >= 4.45) || stacked(n)); };
     return r.violations.map((v) => ({ ...v, nodes: v.id === 'color-contrast' ? v.nodes.filter((n) => !planned(n)) : v.nodes }))
       .filter((v) => v.nodes.length).map((v) => `${v.id}: ${v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')}`);
   });
@@ -284,7 +287,10 @@ async function themeRun(w, e, th, loaded) {
     // WCAG 1.4.3 exempts text that is part of an inactive control: a disabled Field's dimmed label and hint, or the dimmed text in a disabled Input box (PhoneInput's "+62").
     const inactive = (n) => document.querySelector(n.target.join(' '))?.closest('.srp-field--disabled, .srp-input--disabled, :disabled, [aria-disabled="true"]');
     // The token plan's amber text on its own 8% tint is 4.49:1 on white, and the plan keeps it (Diki, 12 December 2026).
-    const planned = (n) => { const d = n.any?.[0]?.data; return !!d && d.fgColor === '#b45309' && d.contrastRatio >= 4.45; };
+    // A subtle badge in a selected row lays its tint over the row's: the plan's layers add up (about 4.2:1), and Diki
+    // accepts it (12 December 2026).
+    const stacked = (n) => { const d = n.any?.[0]?.data, e = document.querySelector(n.target.join(' ')); return !!d && d.contrastRatio >= 4 && !!e?.closest('.srp-badge--subtle') && !!e.closest('.srp-table__row--selected, [data-selected], [aria-selected="true"]'); };
+    const planned = (n) => { const d = n.any?.[0]?.data; return !!d && ((d.fgColor === '#b45309' && d.contrastRatio >= 4.45) || stacked(n)); };
     return r.violations.map((x) => ({ ...x, nodes: x.id === 'color-contrast' ? x.nodes.filter((n) => !inactive(n) && !planned(n)) : x.nodes }))
       .filter((x) => x.nodes.length).map((x) => `${x.id} (${x.nodes.map((n) => n.target.join(' ')).slice(0, 2).join(', ')})`);
   });
