@@ -76,7 +76,7 @@
 /* Pressed: a held unselected segment takes a wash of the text color over the track (its held fill) and the hover
    text, like a Button's held fill. Nothing shrinks by default; --segmented-control-press-scale opts in to one. Not
    the selected segment, which a press doesn't change, and not read-only or disabled. */
-.srp-segmented:not([data-readonly]) .srp-segmented__item:active:not(:disabled, [data-selected]) { background-color: color-mix(in srgb, var(--segmented-control-wash-pressed, var(--fg)) var(--segmented-control-layer-pressed, var(--opacity-10)), transparent); color: var(--segmented-control-text-hover, var(--fg)); scale: var(--segmented-control-press-scale, var(--scale-100)); transition: color var(--motion-hover) var(--ease-move), scale var(--motion-press) var(--ease-settle); }
+.srp-segmented:not([data-readonly]) .srp-segmented__item:active:not(:disabled, [data-selected]) { background-color: color-mix(in srgb, var(--segmented-control-wash-pressed, var(--fg)) calc(var(--segmented-control-layer-pressed, 0.1) * 100%), transparent); color: var(--segmented-control-text-hover, var(--fg)); scale: var(--segmented-control-press-scale, var(--scale-100)); transition: color var(--motion-hover) var(--ease-move), scale var(--motion-press) var(--ease-settle); }
 .srp-segmented:where([data-invalid]) { box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--segmented-control-invalid, var(--danger)); }   /* the track has no border, so an invalid one draws its edge inside */
 .srp-segmented:where([data-readonly]) .srp-segmented__item { cursor: default; }
 /* Read-only: hovering an unselected segment doesn't brighten it, since a click won't choose it. */

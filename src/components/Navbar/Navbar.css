@@ -69,9 +69,9 @@
   position: absolute; top: var(--sizing-full); inset-inline: 0; z-index: var(--navbar-z-index, var(--z-40)); padding-block: var(--spacing-6);
   background: var(--navbar-menu-bg, var(--bg-raised)); --surface-behind: var(--navbar-menu-bg, var(--bg-raised)); border-bottom: var(--navbar-border-width, var(--border-width-1)) solid var(--navbar-menu-border, var(--separator));
   box-shadow: var(--navbar-menu-shadow, var(--elevation-overlay));
-  opacity: var(--opacity-100); transition: opacity var(--motion-enter-sm) var(--ease-enter);
+  opacity: 1; transition: opacity var(--motion-enter-sm) var(--ease-enter);
 }
-@starting-style { .srp-navbar__menu-panel:not([hidden]) { opacity: var(--opacity-0); } }
+@starting-style { .srp-navbar__menu-panel:not([hidden]) { opacity: 0; } }
 .srp-navbar__menu-panel[hidden] { display: none; }
 .srp-navbar__menu-inner { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--spacing-56), 1fr)); gap: var(--spacing-6); }
 .srp-navbar__menu-title { margin-block-end: var(--spacing-2); padding-inline: var(--spacing-3); color: var(--navbar-menu-title-text, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-semibold); }
@@ -109,9 +109,9 @@
      allowed it also unrolls from the bar (a clip-path, as Accordion). Navbar keeps it shown, after the menu button,
      with --leaving until the fade has ended: not with display's allow-discrete, which Firefox doesn't transition. */
   .srp-navbar__nav--leaving { display: block; }
-  .srp-navbar__nav { opacity: var(--opacity-0); transition: opacity var(--motion-exit-sm) var(--ease-exit); }
-  .srp-navbar[data-state="open"] .srp-navbar__nav { opacity: var(--opacity-100); transition: opacity var(--motion-enter-sm) var(--ease-enter); }
-  @starting-style { .srp-navbar[data-state="open"] .srp-navbar__nav { opacity: var(--opacity-0); } }
+  .srp-navbar__nav { opacity: 0; transition: opacity var(--motion-exit-sm) var(--ease-exit); }
+  .srp-navbar[data-state="open"] .srp-navbar__nav { opacity: 1; transition: opacity var(--motion-enter-sm) var(--ease-enter); }
+  @starting-style { .srp-navbar[data-state="open"] .srp-navbar__nav { opacity: 0; } }
   @media (prefers-reduced-motion: no-preference) {
     .srp-navbar__nav { clip-path: inset(var(--spacing-0) var(--spacing-0) var(--sizing-full) var(--spacing-0)); transition: opacity var(--motion-exit-sm) var(--ease-exit), clip-path var(--motion-exit-sm) var(--ease-exit); }
     .srp-navbar[data-state="open"] .srp-navbar__nav { clip-path: inset(var(--spacing-0)); transition: opacity var(--motion-enter-sm) var(--ease-enter), clip-path var(--motion-enter-sm) var(--ease-enter); }
@@ -143,9 +143,9 @@
   padding-bottom: max(var(--spacing-2), env(safe-area-inset-bottom)); }
 .srp-navbar[data-fold][data-state="open"] .srp-navbar__nav { display: block; }
 .srp-navbar[data-fold] .srp-navbar__nav--leaving { display: block; }
-.srp-navbar[data-fold] .srp-navbar__nav { opacity: var(--opacity-0); transition: opacity var(--motion-exit-sm) var(--ease-exit); }
-.srp-navbar[data-fold][data-state="open"] .srp-navbar__nav { opacity: var(--opacity-100); transition: opacity var(--motion-enter-sm) var(--ease-enter); }
-@starting-style { .srp-navbar[data-fold][data-state="open"] .srp-navbar__nav { opacity: var(--opacity-0); } }
+.srp-navbar[data-fold] .srp-navbar__nav { opacity: 0; transition: opacity var(--motion-exit-sm) var(--ease-exit); }
+.srp-navbar[data-fold][data-state="open"] .srp-navbar__nav { opacity: 1; transition: opacity var(--motion-enter-sm) var(--ease-enter); }
+@starting-style { .srp-navbar[data-fold][data-state="open"] .srp-navbar__nav { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .srp-navbar[data-fold] .srp-navbar__nav { clip-path: inset(var(--spacing-0) var(--spacing-0) var(--sizing-full) var(--spacing-0)); transition: opacity var(--motion-exit-sm) var(--ease-exit), clip-path var(--motion-exit-sm) var(--ease-exit); }
   .srp-navbar[data-fold][data-state="open"] .srp-navbar__nav { clip-path: inset(var(--spacing-0)); transition: opacity var(--motion-enter-sm) var(--ease-enter), clip-path var(--motion-enter-sm) var(--ease-enter); }

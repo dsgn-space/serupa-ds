@@ -94,8 +94,8 @@ Each is an optional override: set it on the page, a container or one Skeleton. T
 | `--skeleton-size-md` | `spacing-6` | The circle at size md (24px) |
 | `--skeleton-size-lg` | `spacing-10` | The circle at size lg (40px) |
 | `--skeleton-rect-height` | `spacing-24` | Height of the rect when no class sets one (96px) |
-| `--skeleton-fill` | `opacity-10` | Strength of the fill (the text color) |
-| `--skeleton-shine` | `opacity-5` | Strength of the band that sweeps through it |
+| `--skeleton-fill` | `0.1` | Strength of the fill (the text color) |
+| `--skeleton-shine` | `0.05` | Strength of the band that sweeps through it |
 | `--skeleton-radius` | `radius-control` | Corners of the rect (6px) |
 | `--skeleton-text-radius` | `radius-inner` | Corners of the text lines (4px) |
 <!-- token-table:end -->

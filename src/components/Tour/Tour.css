@@ -28,9 +28,9 @@
 @supports (overlay: auto) {
   .srp-tour[hidden] { transition: opacity var(--motion-exit-sm) var(--ease-exit), scale var(--motion-exit-sm) var(--ease-exit), display var(--motion-exit-sm) allow-discrete, overlay var(--motion-exit-sm) allow-discrete; }
 }
-.srp-tour[hidden] { opacity: var(--opacity-0); pointer-events: none; }
+.srp-tour[hidden] { opacity: 0; pointer-events: none; }
 .srp-tour[hidden][data-instant] { transition: none; }
-@starting-style { .srp-tour:not([hidden]):not([data-instant]) { opacity: var(--opacity-0); } }
+@starting-style { .srp-tour:not([hidden]):not([data-instant]) { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .srp-tour[hidden] { scale: var(--scale-95); }
   @starting-style { .srp-tour:not([hidden]):not([data-instant]) { scale: var(--scale-95); } }

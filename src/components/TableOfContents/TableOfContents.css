@@ -44,12 +44,12 @@
   max-block-size: calc(var(--sizing-dvh) - var(--table-of-contents-panel-gap, var(--spacing-16))); overflow-y: auto; overscroll-behavior: contain;
   border: var(--border-width-1) solid var(--table-of-contents-panel-border, var(--separator)); border-radius: var(--radius-surface);
   background: var(--table-of-contents-panel, var(--bg-raised)); --surface-behind: var(--table-of-contents-panel, var(--bg-raised)); box-shadow: var(--elevation-overlay);
-  transform-origin: top right; opacity: var(--opacity-0); scale: var(--scale-95); pointer-events: none;
+  transform-origin: top right; opacity: 0; scale: var(--scale-95); pointer-events: none;
   transition: opacity var(--motion-exit-sm) var(--ease-exit), scale var(--motion-exit-sm) var(--ease-exit);
 }
 .srp-toc--rail .srp-toc__panel:dir(rtl) { transform-origin: top left; }
-.srp-toc--rail:is([data-open], :focus-within):not([data-dismissed]) .srp-toc__panel { opacity: var(--opacity-100); scale: none; pointer-events: auto; transition: opacity var(--motion-enter-sm) var(--ease-enter), scale var(--motion-enter-sm) var(--ease-enter); }
-@media (hover: hover) { .srp-toc--rail:hover:not([data-dismissed]) .srp-toc__panel { opacity: var(--opacity-100); scale: none; pointer-events: auto; transition: opacity var(--motion-enter-sm) var(--ease-enter), scale var(--motion-enter-sm) var(--ease-enter); } }
+.srp-toc--rail:is([data-open], :focus-within):not([data-dismissed]) .srp-toc__panel { opacity: 1; scale: none; pointer-events: auto; transition: opacity var(--motion-enter-sm) var(--ease-enter), scale var(--motion-enter-sm) var(--ease-enter); }
+@media (hover: hover) { .srp-toc--rail:hover:not([data-dismissed]) .srp-toc__panel { opacity: 1; scale: none; pointer-events: auto; transition: opacity var(--motion-enter-sm) var(--ease-enter), scale var(--motion-enter-sm) var(--ease-enter); } }
 .srp-toc--rail:is([data-open], :focus-within):not([data-dismissed]):has(:focus-visible) .srp-toc__panel, .srp-toc--rail[data-dismissed] .srp-toc__panel { transition: none; }
 @media (forced-colors: active) { .srp-toc__dash { background: CanvasText; } .srp-toc__dash[data-current] { background: Highlight; } .srp-toc--rail .srp-toc__panel { border-color: CanvasText; } }
 }

@@ -87,5 +87,5 @@ Each is an optional override: set it on the page, a container or one QRCode. The
 | `--qr-code-size-sm` | `spacing-24` | size="sm", quiet zone included (96px): a code beside text, for a short URL. |
 | `--qr-code-size-md` | `spacing-40` | size="md", the default (160px). |
 | `--qr-code-size-lg` | `spacing-60` | size="lg" (240px): a payment code to scan from across a counter, or a long value. |
-| `--qr-code-faded` | `opacity-10` | How much of the code shows behind a status: a trace, so the message reads 4.5:1 over it. |
+| `--qr-code-faded` | `0.1` | How much of the code shows behind a status: a trace, so the message reads 4.5:1 over it. |
 <!-- token-table:end -->

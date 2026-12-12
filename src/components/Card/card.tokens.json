@@ -274,7 +274,7 @@
       },
       "layer-pressed": {
         "$type": "number",
-        "$value": "{opacity.opacity-10}",
+        "$value": 0.1,
         "$description": "How strong the wash of the text color is on a card with `href` while it's held down (10%).",
         "$extensions": {
           "com.serupa": {

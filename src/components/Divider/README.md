@@ -79,4 +79,5 @@ Each is an optional override: set it on the page, a container or one element. Th
 | `--divider-on-light` | `black` | surface="light": the label, and the line at half strength, over light media. |
 | `--divider-width` | `border-width-1` | The line's thickness (1px). |
 | `--divider-label-gap` | `spacing-3` | Space on each side of a label (12px). |
+| `--divider-ink-line` | `0.5` | On a photo or a colored band (on-dark, on-light): how much of the ink the line shows (50%); its label shows the ink in full. |
 <!-- token-table:end -->

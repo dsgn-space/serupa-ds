@@ -50,7 +50,7 @@
   content: ""; width: var(--border-width-1); height: var(--spacing-4); background: var(--pin-input-text, var(--fg));
   animation: srp-pin-caret var(--motion-loop-blink) var(--ease-move) infinite alternate;
 }
-@keyframes srp-pin-caret { to { opacity: var(--opacity-0); } }
+@keyframes srp-pin-caret { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .srp-pin-input__box--caret::after { animation: none; } }
 .srp-pin-input:where([data-invalid]) { --srp-pin-bd: var(--pin-input-invalid, var(--danger)); --srp-pin-ring: var(--pin-input-invalid, var(--danger)); }
 .srp-pin-input:where([data-readonly]) .srp-pin-input__box { background: var(--pin-input-bg-readonly, var(--fill-secondary)); }

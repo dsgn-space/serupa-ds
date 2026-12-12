@@ -380,6 +380,18 @@
           }
         }
       }
+    },
+    "opacity": {
+      "option-disabled-opacity": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "A disabled option in the native list fades to 50%, the one way a browser lets an option show it.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--select-option-disabled-opacity"
+          }
+        }
+      }
     }
   }
 }

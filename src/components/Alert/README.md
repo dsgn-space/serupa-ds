@@ -105,7 +105,7 @@ Each is an optional override: set it on the page, a container or one alert. The 
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--alert-border-strength` | `opacity-30` | How strongly the border shows the tone's color (30%). |
+| `--alert-border-strength` | `0.3` | How strongly the border shows the tone's color (30%). |
 
 **Border**
 

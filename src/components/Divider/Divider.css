@@ -10,7 +10,7 @@ hr.srp-divider, .srp-divider:not(.srp-divider--vertical):not(.srp-divider--label
 /* surface: the line a translucent white (on dark media) or black (on light), the label solid, whatever the theme. */
 .srp-divider--on-dark { --srp-divider-ink: var(--divider-on-dark, var(--white)); }
 .srp-divider--on-light { --srp-divider-ink: var(--divider-on-light, var(--black)); }
-.srp-divider--on-dark, .srp-divider--on-light { --divider-color: color-mix(in srgb, var(--srp-divider-ink) var(--opacity-50), transparent); --divider-label-color: var(--srp-divider-ink); }
+.srp-divider--on-dark, .srp-divider--on-light { --divider-color: color-mix(in srgb, var(--srp-divider-ink) calc(var(--divider-ink-line, 0.5) * 100%), transparent); --divider-label-color: var(--srp-divider-ink); }
 /* A word longer than the line breaks instead of pushing the page sideways (WCAG 1.4.10); the lines keep a stub on each side. */
 .srp-divider__label { min-width: var(--spacing-0); overflow-wrap: anywhere; text-align: center; }
 .srp-divider--label::before, .srp-divider--label::after { content: ""; flex: auto; min-width: var(--spacing-4); border-top: var(--divider-width, var(--border-width-1)) solid var(--divider-color, var(--separator)); }

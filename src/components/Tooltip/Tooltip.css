@@ -40,8 +40,8 @@
 }
 /* A cut label of the element, in full, on its own line over the hint. */
 .srp-tooltip > [data-full] { display: block; font-weight: var(--font-medium); }
-.srp-tooltip[hidden] { display: none; opacity: var(--opacity-0); pointer-events: none; }
-@starting-style { .srp-tooltip:not([hidden]) { opacity: var(--opacity-0); } }
+.srp-tooltip[hidden] { display: none; opacity: 0; pointer-events: none; }
+@starting-style { .srp-tooltip:not([hidden]) { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .srp-tooltip[hidden][data-side="bottom"] { translate: var(--spacing-0) calc(var(--spacing-0) - var(--spacing-1)); }
   .srp-tooltip[hidden][data-side="top"] { translate: var(--spacing-0) var(--spacing-1); }

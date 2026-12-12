@@ -76,5 +76,5 @@ Each is an optional override: set it on the page, a container or one SplitButton
 <!-- token-table:start (made from split-button.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--split-button-divider` | `opacity-40` | How strong the edge between two primary halves is: their text color at this opacity (40%). |
+| `--split-button-divider` | `0.4` | How strong the edge between two primary halves is: their text color at this opacity (40%). |
 <!-- token-table:end -->

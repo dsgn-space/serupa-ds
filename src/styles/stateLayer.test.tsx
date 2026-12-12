@@ -4,7 +4,7 @@ import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 
 // state-layer (docs/foundations.md, Interactivity): the system's hover, pressed and dragged states on a surface the
-// app colors itself. The element's text color is laid over its background at opacity-state-*, under its content.
+// app colors itself. The element's text color is laid over its background at 8% on hover, 12% held and 16% dragged, under its content.
 const layer = (el: Element) => getComputedStyle(el, '::before');
 
 describe('state-layer', () => {

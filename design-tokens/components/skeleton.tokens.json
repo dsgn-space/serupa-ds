@@ -58,7 +58,7 @@
     "shape": {
       "fill": {
         "$type": "number",
-        "$value": "{opacity.opacity-10}",
+        "$value": 0.1,
         "$description": "Strength of the fill (the text color)",
         "$extensions": {
           "com.serupa": {
@@ -68,7 +68,7 @@
       },
       "shine": {
         "$type": "number",
-        "$value": "{opacity.opacity-5}",
+        "$value": 0.05,
         "$description": "Strength of the band that sweeps through it",
         "$extensions": {
           "com.serupa": {

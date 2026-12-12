@@ -193,4 +193,10 @@ Each is an optional override: set it on the page, a container or one input. The 
 | `--input-border-width` | `border-width-1` | Border width (1px) |
 | `--input-radius` | `radius-control` | Corner radius (6px), like Button and Badge |
 | `--input-action-radius` | `radius-inner` | An action's corners (4px), inside the box's. |
+
+**States**
+
+| Token | Default | Use |
+| --- | --- | --- |
+| `--input-action-text-layer-pressed` | `0.1` | How much of a text action's color is mixed into its hover fill while it's held (10%). |
 <!-- token-table:end -->

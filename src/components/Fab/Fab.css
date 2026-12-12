@@ -22,7 +22,7 @@
 .srp-fab__label { display: inline-block; vertical-align: top; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-inline-size: var(--fab-label-max, var(--container-xs)); transition: opacity var(--motion-change-md) var(--ease-move); }
 /* Shrunk, it's --fab-size round: the padding is what's left beside the icon, inside the button's border. */
 .srp-btn.srp-fab--shrunk { --srp-fab-pad: calc((var(--fab-size, var(--spacing-14)) - var(--fab-icon-size, var(--spacing-6))) / 2 - var(--button-border-width, var(--border-width-1))); padding-inline: var(--srp-fab-pad); gap: var(--spacing-0); }
-.srp-fab--shrunk .srp-fab__label { max-inline-size: var(--spacing-0); opacity: var(--opacity-0); }
+.srp-fab--shrunk .srp-fab__label { max-inline-size: var(--spacing-0); opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .srp-fab__label { transition: none; } }
 @media (hover: hover) { .srp-btn.srp-fab:hover:not(:disabled):not([aria-disabled="true"]) { --srp-btn-shadow: var(--fab-shadow-hover, var(--elevation-modal)); } }
 .srp-fab--bottom-end, .srp-fab--bottom-start, .srp-fab--top-end, .srp-fab--top-start { position: fixed; z-index: var(--fab-z-index, var(--z-30)); }

@@ -177,4 +177,10 @@ Each is an optional override: set it on the page, a container or one select. The
 | Token | Default | Use |
 | --- | --- | --- |
 | `--select-picker-shadow` | `elevation-overlay` | The list's shadow, as other popups. |
+
+**Opacity**
+
+| Token | Default | Use |
+| --- | --- | --- |
+| `--select-option-disabled-opacity` | `0.5` | A disabled option in the native list fades to 50%, the one way a browser lets an option show it. |
 <!-- token-table:end -->

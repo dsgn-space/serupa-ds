@@ -30,12 +30,12 @@
 @supports (overlay: auto) {
   .srp-time-picker__list[hidden] { transition: opacity var(--motion-exit-sm) var(--ease-exit), scale var(--motion-exit-sm) var(--ease-exit), display var(--motion-exit-sm) allow-discrete, overlay var(--motion-exit-sm) allow-discrete; }
 }
-.srp-time-picker__list[hidden] { opacity: var(--opacity-0); pointer-events: none; }
+.srp-time-picker__list[hidden] { opacity: 0; pointer-events: none; }
 /* Closed from the keyboard (data-instant, KW1): gone at once, no fade. */
 .srp-time-picker__list[hidden][data-instant] { transition: none; }
 .srp-time-picker__list[data-side="bottom"] { transform-origin: top; }
 .srp-time-picker__list[data-side="top"] { transform-origin: bottom; }
-@starting-style { .srp-time-picker__list:not([hidden]):not([data-instant]) { opacity: var(--opacity-0); } }
+@starting-style { .srp-time-picker__list:not([hidden]):not([data-instant]) { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .srp-time-picker__list[hidden] { scale: var(--scale-95); }
   @starting-style { .srp-time-picker__list:not([hidden]):not([data-instant]) { scale: var(--scale-95); } }

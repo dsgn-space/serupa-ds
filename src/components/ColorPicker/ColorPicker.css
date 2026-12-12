@@ -5,7 +5,7 @@
    Structure: .srp-color-picker > __swatches (radiogroup) > __swatch; __custom > __native, .srp-input; __contrast.
    --------------------------------------------------------------- */
 @layer srp.components {
-.srp-color-picker__validity { position: absolute; width: var(--spacing-px); height: var(--spacing-px); margin: var(--spacing-0); padding: var(--spacing-0); overflow: hidden; clip-path: inset(var(--sizing-1-2)); white-space: nowrap; border: var(--spacing-0); opacity: var(--opacity-0); }
+.srp-color-picker__validity { position: absolute; width: var(--spacing-px); height: var(--spacing-px); margin: var(--spacing-0); padding: var(--spacing-0); overflow: hidden; clip-path: inset(var(--sizing-1-2)); white-space: nowrap; border: var(--spacing-0); opacity: 0; }
 .srp-color-picker {
   --srp-cp-size: var(--color-picker-swatch-size-md, var(--spacing-8));
   --srp-cp-check: var(--spacing-5);
@@ -40,7 +40,7 @@
 :is(.srp-color-picker__swatch, .srp-color-picker__native):disabled { cursor: var(--cursor-disabled); }
 .srp-color-picker:where([data-readonly]) :is(.srp-color-picker__swatch, .srp-color-picker__native) { cursor: default; }
 /* Disabled by the prop, or by a <fieldset disabled> around it (its swatches are disabled only together). */
-.srp-color-picker:where([data-disabled]), .srp-color-picker:where(:has(.srp-color-picker__swatch:disabled)) { opacity: var(--opacity-disabled); }
+.srp-color-picker:where([data-disabled]), .srp-color-picker:where(:has(.srp-color-picker__swatch:disabled)) { opacity: var(--color-picker-disabled-opacity, 0.5); }
 .srp-color-picker__custom { display: flex; align-items: center; gap: var(--spacing-2); }
 .srp-color-picker__native {
   inline-size: var(--srp-cp-size); block-size: var(--srp-cp-size); margin: var(--spacing-0); padding: var(--spacing-0);

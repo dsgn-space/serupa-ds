@@ -76,11 +76,21 @@
     "opacity": {
       "grid-opacity": {
         "$type": "number",
-        "$value": "{opacity.opacity-60}",
+        "$value": 0.6,
         "$description": "How strongly the thirds show while dragging.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--image-cropper-grid-opacity"
+          }
+        }
+      },
+      "disabled-opacity": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "A disabled ImageCropper's picture fades to 50%: a picture or drawing has no fill to turn gray, so it fades instead.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--image-cropper-disabled-opacity"
           }
         }
       }

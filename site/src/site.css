@@ -43,7 +43,7 @@
 
 /* ── A page's text ─────────────────────────────────────────────────────────────────────────────────────────── */
 .site-doc, .site-prevnext { max-inline-size: var(--container-4xl); margin-inline: auto; }
-.site-doc[aria-busy] { opacity: var(--opacity-60); }
+.site-doc[aria-busy] { opacity: 0.6; }
 .site-title { margin-block-end: var(--spacing-8); }
 .site-eyebrow { margin-block-end: var(--spacing-2); color: var(--fg-accent); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-semibold); }
 .site-since { margin-block-start: var(--spacing-2); color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }

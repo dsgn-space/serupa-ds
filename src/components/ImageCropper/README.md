@@ -100,7 +100,8 @@ Each is an optional override: set it on the page, a container or one ImageCroppe
 | `--image-cropper-grid` | `white` | The lines in thirds shown while the picture is dragged. |
 | `--image-cropper-focus-ring` | `fg-accent` | The frame's focus ring. |
 | `--image-cropper-fallback-color` | `fg-secondary` | The icon and words in the frame when the picture can't be loaded. |
-| `--image-cropper-grid-opacity` | `opacity-60` | How strongly the thirds show while dragging. |
+| `--image-cropper-grid-opacity` | `0.6` | How strongly the thirds show while dragging. |
+| `--image-cropper-disabled-opacity` | `0.5` | A disabled ImageCropper's picture fades to 50%: a picture or drawing has no fill to turn gray, so it fades instead. |
 | `--image-cropper-radius` | `radius-control` | The frame's corners, as a field's. |
 | `--image-cropper-max-width` | `container-xs` | The widest it grows (20rem); it fills a narrower column. |
 | `--image-cropper-gap` | `spacing-2` | Between the frame and the zoom row (8px). |

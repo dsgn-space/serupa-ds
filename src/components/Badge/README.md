@@ -229,16 +229,16 @@ Each is an optional override: set it on the page, a container or one badge. Unse
 | --- | --- | --- |
 | `--badge-border-width` | `border-width-1` | Border width (subtle and outline badges, and every badge in forced-colors mode) |
 | `--badge-radius` | `radius-control` | Corner radius (6px), like Button. Count badges are always fully round |
-| `--badge-subtle-border` | `opacity-20` | Strength of the subtle badge's outline, in its text color (20%). Set `0%` for no outline |
+| `--badge-subtle-border` | `0.2` | Strength of the subtle badge's outline, in its text color (20%). Set `0%` for no outline |
 | `--badge-indicator-ring` | `border-width-2` | The indicator's ring in the surface color (2px) |
 
 **States**
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--badge-hover-layer` | `opacity-10` | Clickable badges: the hover layer's strength (10%) |
-| `--badge-active-layer` | `opacity-15` | Clickable badges: the layer while pressed (15%) |
-| `--badge-state-text` | `opacity-30` | Clickable subtle and outline badges: how far the text moves toward black (light) or white (dark) on hover and press (30%) |
+| `--badge-hover-layer` | `0.1` | Clickable badges: the hover layer's strength (10%) |
+| `--badge-active-layer` | `0.15` | Clickable badges: the layer while pressed (15%) |
+| `--badge-state-text` | `0.3` | Clickable subtle and outline badges: how far the text moves toward black (light) or white (dark) on hover and press (30%) |
 | `--badge-focus-ring` | `fg-accent` | Clickable badges: the keyboard focus ring |
 
 **Motion**
@@ -248,4 +248,10 @@ Each is an optional override: set it on the page, a container or one badge. Unse
 | `--badge-press-scale` | `scale-100` | Clickable badges: size while pressed. 100%: off by default, since a press shows as the stronger state layer (active-layer). Set it, e.g. to `var(--scale-97)`, to add a shrink. |
 | `--badge-press-duration` | `motion-press` | How fast the press scales down (100ms). The release comes back over `motion-release` with `ease-enter`. |
 | `--badge-loading-duration` | `motion-enter-sm` | Cross-fade between the content and the loading ring (150ms) |
+
+**Opacity**
+
+| Token | Default | Use |
+| --- | --- | --- |
+| `--badge-remove-opacity` | `0.7` | The remove button's ✕ at rest (70%); it shows in full on hover and focus. |
 <!-- token-table:end -->

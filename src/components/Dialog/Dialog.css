@@ -67,8 +67,8 @@
 .srp-dialog:not([open]), .srp-dialog:not([open])::backdrop { pointer-events: none; }
 .srp-dialog__panel, .srp-dialog::backdrop { transition: opacity var(--motion-exit-md) var(--ease-exit), scale var(--motion-exit-md) var(--ease-exit); }
 .srp-dialog[open] .srp-dialog__panel, .srp-dialog[open]::backdrop { transition: opacity var(--motion-enter-md) var(--ease-enter), scale var(--motion-enter-md) var(--ease-enter); }
-.srp-dialog:not([open]) .srp-dialog__panel, .srp-dialog:not([open])::backdrop { opacity: var(--opacity-0); }
-@starting-style { .srp-dialog[open] .srp-dialog__panel, .srp-dialog[open]::backdrop { opacity: var(--opacity-0); } }
+.srp-dialog:not([open]) .srp-dialog__panel, .srp-dialog:not([open])::backdrop { opacity: 0; }
+@starting-style { .srp-dialog[open] .srp-dialog__panel, .srp-dialog[open]::backdrop { opacity: 0; } }
 /* In, as a sequence: the backdrop starts, then the panel motion-sequence later, so the page dims and the panel
    arrives on it rather than both at once. Out, they leave together. */
 .srp-dialog[open] .srp-dialog__panel { transition-delay: var(--motion-sequence); }

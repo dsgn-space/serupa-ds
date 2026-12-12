@@ -246,6 +246,28 @@
           }
         }
       }
+    },
+    "state": {
+      "event-layer-hover": {
+        "$type": "number",
+        "$value": 0.1,
+        "$description": "How much of an event's tone is mixed into its fill on hover (10%).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--event-calendar-event-layer-hover"
+          }
+        }
+      },
+      "event-layer-pressed": {
+        "$type": "number",
+        "$value": 0.2,
+        "$description": "How much of an event's tone is mixed into its fill while held (20%).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--event-calendar-event-layer-pressed"
+          }
+        }
+      }
     }
   }
 }

@@ -17,7 +17,7 @@
 }
 .srp-lightbox__stage[data-state="loaded"] { background: transparent; }
 .srp-lightbox__img { display: block; inline-size: var(--sizing-full); block-size: var(--sizing-full); object-fit: contain; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
-.srp-lightbox__stage[data-state="loading"] .srp-lightbox__img { opacity: var(--opacity-0); }
+.srp-lightbox__stage[data-state="loading"] .srp-lightbox__img { opacity: 0; }
 .srp-lightbox__stage[data-fades][data-state="loaded"] .srp-lightbox__img { transition: opacity var(--motion-enter-md) var(--ease-enter); }
 .srp-lightbox__stage[data-state="loaded"]::after {
   content: ""; position: absolute; inset: var(--spacing-0); border-radius: inherit; pointer-events: none;

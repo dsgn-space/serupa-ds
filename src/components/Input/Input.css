@@ -31,7 +31,7 @@
   margin: var(--spacing-0); padding: var(--spacing-0); border: 0; background: transparent; outline: none;
   color: inherit; font: inherit; letter-spacing: inherit;
 }
-.srp-input__field::placeholder { color: var(--input-placeholder, var(--fg-tertiary)); opacity: var(--opacity-100); }
+.srp-input__field::placeholder { color: var(--input-placeholder, var(--fg-tertiary)); opacity: 1; }
 /* A field the browser filled in (a saved login, an address) keeps its look. The browser's own fill, pale blue or
    yellow, covers only the native field: a rectangle inside the box, short of its padding, icons and corners. Clipped
    to the text it shows nowhere, and the text keeps the field's color, which the browser replaces too (GR411). */
@@ -96,7 +96,7 @@
   .srp-input-action--icon:hover:not(:disabled) { background: var(--input-action-bg-hover, var(--fill-secondary)); color: var(--input-action-hover, var(--fg)); }
 }
 /* Held down: the text action's tint deepens toward its own text color, so it follows a brand. */
-.srp-input-action--text:active:not(:disabled) { background: color-mix(in oklab, var(--input-action-text-bg-hover, var(--accent-subtle)), currentColor var(--opacity-10)); }
+.srp-input-action--text:active:not(:disabled) { background: color-mix(in oklab, var(--input-action-text-bg-hover, var(--accent-subtle)), currentColor calc(var(--input-action-text-layer-pressed, 0.1) * 100%)); }
 /* Held down: one step past hover, with or without a pointer that hovers. */
 .srp-input-action--icon:active:not(:disabled) { background: var(--input-action-bg-pressed, var(--fill)); color: var(--input-action-hover, var(--fg)); }
 .srp-input-action:focus-visible { outline: var(--focus-ring-width) solid var(--input-action-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
@@ -104,7 +104,7 @@
    field the whole box is dimmed already, so the action isn't dimmed twice. */
 .srp-input-action:disabled { color: var(--input-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-input:where([data-readonly]) .srp-input-action:disabled { cursor: default; }   /* read-only is not disabled: the plain arrow, as on every read-only control */
-.srp-input:where([data-disabled]) .srp-input-action:disabled, .srp-input:where(:has(.srp-input__field:disabled)) .srp-input-action:disabled { opacity: var(--opacity-100); }
+.srp-input:where([data-disabled]) .srp-input-action:disabled, .srp-input:where(:has(.srp-input__field:disabled)) .srp-input-action:disabled { opacity: 1; }
 .srp-input-action::after { --srp-under: calc(var(--z-10) * -1); --srp-reach: min(var(--spacing-0), calc((100% - var(--spacing-6)) / 2)); content: ""; position: absolute; z-index: var(--srp-under); inset: var(--srp-reach); }
 @media (prefers-reduced-motion: reduce) { .srp-input-action { transition: none; } }
 /* Touch: an icon action takes a press up the field's whole height and 10px toward the text, so a finger a little off

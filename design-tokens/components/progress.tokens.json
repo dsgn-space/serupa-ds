@@ -212,6 +212,18 @@
           }
         }
       }
+    },
+    "opacity": {
+      "breathe-opacity": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "How far an indeterminate bar fades at the middle of its breath with reduced motion (50% opacity).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--progress-breathe-opacity"
+          }
+        }
+      }
     }
   }
 }

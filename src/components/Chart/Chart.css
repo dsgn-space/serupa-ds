@@ -119,14 +119,14 @@
   .srp-chart__cell--s2 { fill-opacity: var(--opacity-40); }
   .srp-chart__cell--s3 { fill-opacity: var(--opacity-60); }
   .srp-chart__cell--s4 { fill-opacity: var(--opacity-80); }
-  .srp-chart__cell--s5 { fill-opacity: var(--opacity-100); }
-  .srp-chart__cell--d1 { fill-opacity: var(--opacity-100); }
+  .srp-chart__cell--s5 { fill-opacity: 1; }
+  .srp-chart__cell--d1 { fill-opacity: 1; }
   .srp-chart__cell--d2 { fill-opacity: var(--opacity-60); }
   .srp-chart__cell--d3 { fill-opacity: var(--opacity-30); }
-  .srp-chart__cell--d4 { fill-opacity: var(--opacity-0); }
+  .srp-chart__cell--d4 { fill-opacity: 0; }
   .srp-chart__cell--d5 { fill-opacity: var(--opacity-30); }
   .srp-chart__cell--d6 { fill-opacity: var(--opacity-60); }
-  .srp-chart__cell--d7 { fill-opacity: var(--opacity-100); }
+  .srp-chart__cell--d7 { fill-opacity: 1; }
 }
 @media print {
   .srp-chart { print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid; }   /* the prefix for Chrome before 136 */

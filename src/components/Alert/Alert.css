@@ -15,7 +15,7 @@
   min-width: var(--spacing-0);
   padding: var(--alert-padding-y, var(--spacing-3)) var(--alert-padding-x, var(--spacing-4));
   background: var(--srp-alert-bg);
-  border: var(--alert-border-width, var(--border-width-1)) solid color-mix(in srgb, var(--srp-alert-icon) var(--alert-border-strength, var(--opacity-30)), transparent);
+  border: var(--alert-border-width, var(--border-width-1)) solid color-mix(in srgb, var(--srp-alert-icon) calc(var(--alert-border-strength, 0.3) * 100%), transparent);
   border-radius: var(--alert-radius, var(--radius-surface));
   color: var(--alert-text, var(--fg));
   font-family: var(--font-sans);

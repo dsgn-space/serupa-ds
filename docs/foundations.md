@@ -524,7 +524,7 @@ Rules of thumb:
 - Elevation: inputs and buttons `shadow-xs`, cards `shadow-sm` (or `shadow-md` on hover), menus and popovers `shadow-lg`, dialogs `shadow-xl`/`shadow-2xl`. Higher elements get bigger shadows.
 - Shadows barely show in dark themes, so elevation there comes from the surface: put raised content on `bg-raised` with a `separator` edge, and anything in the top layer on `bg-raised` with a `separator` edge and its shadow. Both are white in light themes, so the same classes work in every theme.
 - Focus: use the outline recipe from Borders, not a ring. A `ring-offset` paints its gap in one color, which shows as a band on any tinted background, and box-shadow rings disappear in forced-colors mode.
-- `opacity-disabled` (50%) for a disabled thing of your own whose colors you don't choose, such as a picture or a user's color swatch. Serupa's controls draw disabled in neutral colors instead (`fg-tertiary`, `fill-secondary`, `separator-strong`; see States), which stay readable where a fade may not. Don't lower the opacity of text to make it secondary: use `fg-secondary`.
+- Fade a disabled thing of your own whose colors you don't choose, such as a picture or a user's color swatch, to 50% (`opacity-50`); there are no opacity tokens, so a component keeps the number in its own tokens (ColorPicker's `--color-picker-disabled-opacity`). Serupa's controls draw disabled in neutral colors instead (`fg-tertiary`, `fill-secondary`, `separator-strong`; see States), which stay readable where a fade may not. Don't lower the opacity of text to make it secondary: use `fg-secondary`.
 
 ## Elevation and layers
 
@@ -1055,7 +1055,7 @@ Focus shows on top of every other state, and disabled turns hover and pressed of
 
 ## Interactivity
 
-Interactivity utilities, as classes in `bundle.css`. Colors are the role colors, `scroll-m-*` and `scroll-p-*` use the spacing scale, `state-layer` uses the `opacity-state-*` tokens, and the rest are keywords.
+Interactivity utilities, as classes in `bundle.css`. Colors are the role colors, `scroll-m-*` and `scroll-p-*` use the spacing scale, `state-layer` lays the text color at 8%, 12% and 16%, and the rest are keywords.
 
 | Property | Classes |
 | --- | --- |
@@ -1076,7 +1076,7 @@ Interactivity utilities, as classes in `bundle.css`. Colors are the role colors,
 | scroll-snap-align | `snap-start` `snap-end` `snap-center` `snap-align-none` |
 | scroll-snap-stop | `snap-normal` `snap-always` |
 | scroll-snap-type | `snap-x` `snap-y` `snap-both` `snap-none`, with `snap-mandatory` or `snap-proximity` (default) |
-| state-layer | `state-layer`: the element's text color over its own background at `opacity-state-hover` (8%) on hover, `opacity-state-pressed` (12%) while pressed and `opacity-state-dragged` (16%) with `data-state="dragging"`, under its content; nothing when disabled or in forced colors |
+| state-layer | `state-layer`: the element's text color over its own background at 8% on hover, 12% while pressed and 16% with `data-state="dragging"`, under its content; nothing when disabled or in forced colors |
 | touch-action | `touch-auto` `touch-none` `touch-manipulation`, `touch-pan-x` `-pan-left` `-pan-right` `-pan-y` `-pan-up` `-pan-down` `-pinch-zoom` (these combine) |
 | user-select | `select-none` `select-text` `select-all` `select-auto` |
 | will-change | `will-change-auto` `-scroll` `-contents` `-transform` |

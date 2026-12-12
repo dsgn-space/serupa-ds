@@ -87,21 +87,21 @@
    would read as a smudge on a photo. Destructive keeps its danger colors. */
 .srp-btn--on-dark {
   --srp-btn-ink: var(--button-on-dark, var(--white)); --srp-btn-paper: var(--button-on-dark-text, var(--black));
-  --button-primary-bg: var(--srp-btn-ink); --button-primary-text: var(--srp-btn-paper); --srp-btn-hover: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-85), var(--srp-btn-paper)); --srp-btn-pressed: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-75), var(--srp-btn-paper));
-  --button-outline-bg: transparent; --button-outline-text: var(--srp-btn-ink); --button-outline-border: var(--srp-btn-ink); --button-outline-bg-hover: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-15), transparent); --button-outline-bg-pressed: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-25), transparent);
-  --button-secondary-bg: transparent; --button-secondary-text: var(--srp-btn-ink); --button-secondary-border: var(--srp-btn-ink); --button-secondary-bg-hover: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-15), transparent); --button-secondary-bg-pressed: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-25), transparent);
-  --button-ghost-text: var(--srp-btn-ink); --button-ghost-bg-hover: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-15), transparent); --button-ghost-bg-pressed: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-25), transparent);
+  --button-primary-bg: var(--srp-btn-ink); --button-primary-text: var(--srp-btn-paper); --srp-btn-hover: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-fill-hover, 0.88) * 100%), var(--srp-btn-paper)); --srp-btn-pressed: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-fill-pressed, 0.76) * 100%), var(--srp-btn-paper));
+  --button-outline-bg: transparent; --button-outline-text: var(--srp-btn-ink); --button-outline-border: var(--srp-btn-ink); --button-outline-bg-hover: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-layer-hover, 0.15) * 100%), transparent); --button-outline-bg-pressed: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-layer-pressed, 0.25) * 100%), transparent);
+  --button-secondary-bg: transparent; --button-secondary-text: var(--srp-btn-ink); --button-secondary-border: var(--srp-btn-ink); --button-secondary-bg-hover: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-layer-hover, 0.15) * 100%), transparent); --button-secondary-bg-pressed: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-layer-pressed, 0.25) * 100%), transparent);
+  --button-ghost-text: var(--srp-btn-ink); --button-ghost-bg-hover: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-layer-hover, 0.15) * 100%), transparent); --button-ghost-bg-pressed: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-layer-pressed, 0.25) * 100%), transparent);
   --button-link-text: var(--srp-btn-ink); --button-focus-ring: var(--srp-btn-ink);
-  --button-bg-disabled: transparent; --button-text-disabled: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-60), transparent); --button-border-disabled: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-40), transparent);
+  --button-bg-disabled: transparent; --button-text-disabled: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-text-disabled, 0.6) * 100%), transparent); --button-border-disabled: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-border-disabled, 0.4) * 100%), transparent);
 }
 .srp-btn--on-light {
   --srp-btn-ink: var(--button-on-light, var(--black)); --srp-btn-paper: var(--button-on-light-text, var(--white));
-  --button-primary-bg: var(--srp-btn-ink); --button-primary-text: var(--srp-btn-paper); --srp-btn-hover: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-85), var(--srp-btn-paper)); --srp-btn-pressed: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-75), var(--srp-btn-paper));
-  --button-outline-bg: transparent; --button-outline-text: var(--srp-btn-ink); --button-outline-border: var(--srp-btn-ink); --button-outline-bg-hover: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-15), transparent); --button-outline-bg-pressed: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-25), transparent);
-  --button-secondary-bg: transparent; --button-secondary-text: var(--srp-btn-ink); --button-secondary-border: var(--srp-btn-ink); --button-secondary-bg-hover: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-15), transparent); --button-secondary-bg-pressed: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-25), transparent);
-  --button-ghost-text: var(--srp-btn-ink); --button-ghost-bg-hover: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-15), transparent); --button-ghost-bg-pressed: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-25), transparent);
+  --button-primary-bg: var(--srp-btn-ink); --button-primary-text: var(--srp-btn-paper); --srp-btn-hover: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-fill-hover, 0.88) * 100%), var(--srp-btn-paper)); --srp-btn-pressed: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-fill-pressed, 0.76) * 100%), var(--srp-btn-paper));
+  --button-outline-bg: transparent; --button-outline-text: var(--srp-btn-ink); --button-outline-border: var(--srp-btn-ink); --button-outline-bg-hover: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-layer-hover, 0.15) * 100%), transparent); --button-outline-bg-pressed: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-layer-pressed, 0.25) * 100%), transparent);
+  --button-secondary-bg: transparent; --button-secondary-text: var(--srp-btn-ink); --button-secondary-border: var(--srp-btn-ink); --button-secondary-bg-hover: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-layer-hover, 0.15) * 100%), transparent); --button-secondary-bg-pressed: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-layer-pressed, 0.25) * 100%), transparent);
+  --button-ghost-text: var(--srp-btn-ink); --button-ghost-bg-hover: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-layer-hover, 0.15) * 100%), transparent); --button-ghost-bg-pressed: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-layer-pressed, 0.25) * 100%), transparent);
   --button-link-text: var(--srp-btn-ink); --button-focus-ring: var(--srp-btn-ink);
-  --button-bg-disabled: transparent; --button-text-disabled: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-60), transparent); --button-border-disabled: color-mix(in srgb, var(--srp-btn-ink) var(--opacity-40), transparent);
+  --button-bg-disabled: transparent; --button-text-disabled: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-text-disabled, 0.6) * 100%), transparent); --button-border-disabled: color-mix(in srgb, var(--srp-btn-ink) calc(var(--button-ink-border-disabled, 0.4) * 100%), transparent);
 }
 
 /* Elevation: shadow-xs on the buttons that have a surface; ghost and link stay flat */
@@ -173,7 +173,7 @@
 .srp-btn:where([data-loading]) { cursor: progress; }   /* arrow + spinner: busy, but the page still works */
 /* opacity, not visibility: hidden, so the label stays in the accessibility tree and the button keeps its name */
 .srp-btn--loading-cover > .srp-btn__label,
-.srp-btn--loading-cover > .srp-btn__icon { opacity: var(--opacity-0); }
+.srp-btn--loading-cover > .srp-btn__icon { opacity: 0; }
 .srp-btn__loader { position: absolute; inset: var(--spacing-0); display: flex; align-items: center; justify-content: center; }
 /* The success check (successText), drawn in CSS so Button keeps no icon data: two borders of a box turned 45°. */
 .srp-btn__check {
@@ -218,7 +218,7 @@ a.srp-btn[aria-disabled="true"] { pointer-events: none; }
 /* Loading: the content fades out (transition above) while the spinner fades and grows in. Both blur a
    little (blur-xs) while they cross, so they read as one change rather than two layers. */
 .srp-btn__loader { animation: srp-btn-loader-in var(--button-loading-duration, var(--motion-enter-sm)) var(--ease-enter) both; }
-@keyframes srp-btn-loader-in { from { opacity: var(--opacity-0); scale: var(--srp-btn-loader-from); filter: var(--srp-btn-cross-blur); } }
+@keyframes srp-btn-loader-in { from { opacity: 0; scale: var(--srp-btn-loader-from); filter: var(--srp-btn-cross-blur); } }
 @media (prefers-reduced-motion: no-preference) {
   .srp-btn { --srp-btn-cross-blur: blur(var(--blur-xs)); }
   .srp-btn--loading-cover > .srp-btn__label,

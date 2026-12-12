@@ -170,4 +170,11 @@ Each is an optional override: set it on the page, a container or one switch. The
 | Token | Default | Use |
 | --- | --- | --- |
 | `--switch-press-scale` | `scale-100` | Size of the thumb while it's held down. 100%: off by default, since a press shows as the held track (track-pressed, track-checked-pressed). Set it, e.g. to `var(--scale-90)`, to add a shrink. |
+
+**Opacity**
+
+| Token | Default | Use |
+| --- | --- | --- |
+| `--switch-spinner-track` | `0.2` | How much of the spinner's color its ring shows behind the turning arc (20% opacity). |
+| `--switch-breathe-opacity` | `0.5` | How far the pending track fades at the middle of its breath (50% opacity). |
 <!-- token-table:end -->

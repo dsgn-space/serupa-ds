@@ -78,7 +78,7 @@
       },
       "track-opacity": {
         "$type": "number",
-        "$value": "{opacity.opacity-20}",
+        "$value": 0.2,
         "$description": "Strength of the ring's track",
         "$extensions": {
           "com.serupa": {
@@ -88,7 +88,7 @@
       },
       "dots-dim": {
         "$type": "number",
-        "$value": "{opacity.opacity-25}",
+        "$value": 0.25,
         "$description": "How faint a dot gets between pulses",
         "$extensions": {
           "com.serupa": {
@@ -98,7 +98,7 @@
       },
       "label-dim": {
         "$type": "number",
-        "$value": "{opacity.opacity-65}",
+        "$value": 0.65,
         "$description": "How strong the text variant's words are between shines (keeps 4.5:1 on `surface`)",
         "$extensions": {
           "com.serupa": {
@@ -125,6 +125,18 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--loader-dots-stagger"
+          }
+        }
+      }
+    },
+    "opacity": {
+      "breathe-opacity": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "How far the pulse variant fades at the middle of its breath (50% opacity).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--loader-breathe-opacity"
           }
         }
       }

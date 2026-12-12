@@ -110,4 +110,6 @@ Each is an optional override: set it on the page, a container or one image. The 
 | `--image-fallback-icon` | `spacing-6` | The broken-image icon's size (24px). |
 | `--image-remove-offset` | `spacing-2` | The remove button's distance from the corner (8px). |
 | `--image-remove-shadow` | `elevation-part` | The remove button's shadow, so it stands out on any picture. |
+| `--image-shine-strength` | `0.6` | How much of the shine color the loading glint shows at its brightest (60%). |
+| `--image-dim-strength` | `0.2` | How much of the dim color is laid over a picture in dark themes (20%), so a bright photo doesn't glare. |
 <!-- token-table:end -->

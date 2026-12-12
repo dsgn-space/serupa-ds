@@ -120,6 +120,28 @@
           }
         }
       }
+    },
+    "opacity": {
+      "shine-strength": {
+        "$type": "number",
+        "$value": 0.6,
+        "$description": "How much of the shine color the loading glint shows at its brightest (60%).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--image-shine-strength"
+          }
+        }
+      },
+      "dim-strength": {
+        "$type": "number",
+        "$value": 0.2,
+        "$description": "How much of the dim color is laid over a picture in dark themes (20%), so a bright photo doesn't glare.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--image-dim-strength"
+          }
+        }
+      }
     }
   }
 }

@@ -47,7 +47,7 @@
    it arrives it fades in over them, and they go once it has. Reduced motion: they swap at once. */
 .srp-avatar__img--late { position: absolute; inset: var(--spacing-0); }
 .srp-avatar__img--late ~ *, .srp-avatar__img--in { animation: srp-avatar-in var(--motion-enter-md) var(--ease-enter); }
-@keyframes srp-avatar-in { from { opacity: var(--opacity-0); } }
+@keyframes srp-avatar-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .srp-avatar__img--late ~ *, .srp-avatar__img--in { animation: var(--animate-none); } .srp-avatar__img--in ~ * { display: none; } }
 .srp-avatar .srp-avatar__icon { font-size: var(--srp-avatar-icon); }
 .srp-avatar__status {

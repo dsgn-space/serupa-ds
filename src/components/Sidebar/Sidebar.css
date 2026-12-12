@@ -42,9 +42,9 @@
    folds back over motion-exit-md with ease-exit, then goes (hidden, Sidebar.tsx). One open on arrival is there from the first frame, and one opened from the keyboard at once, as one closed from it is gone at once (data-instant, KW1). Transitions, so a quick second
    press turns back from where it is. Reduced motion: the fade alone. */
 .srp-sidebar__list--nested { transition: opacity var(--motion-exit-md) var(--ease-exit); }
-.srp-sidebar__li[data-state="closed"] > .srp-sidebar__list--nested { opacity: var(--opacity-0); }
-.srp-sidebar__li[data-state="open"] > .srp-sidebar__list--nested { opacity: var(--opacity-100); transition: opacity var(--motion-change-md) var(--ease-move); }
-@starting-style { .srp-sidebar__li[data-state="open"] > .srp-sidebar__list--nested:not([data-instant]) { opacity: var(--opacity-0); } }
+.srp-sidebar__li[data-state="closed"] > .srp-sidebar__list--nested { opacity: 0; }
+.srp-sidebar__li[data-state="open"] > .srp-sidebar__list--nested { opacity: 1; transition: opacity var(--motion-change-md) var(--ease-move); }
+@starting-style { .srp-sidebar__li[data-state="open"] > .srp-sidebar__list--nested:not([data-instant]) { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .srp-sidebar__list--nested { transition: opacity var(--motion-exit-md) var(--ease-exit), clip-path var(--motion-exit-md) var(--ease-exit); }
   .srp-sidebar__li[data-state="closed"] > .srp-sidebar__list--nested { clip-path: inset(var(--spacing-0) var(--spacing-0) var(--sizing-full)); }
