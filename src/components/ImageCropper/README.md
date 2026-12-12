@@ -98,7 +98,7 @@ Each is an optional override: set it on the page, a container or one ImageCroppe
 | `--image-cropper-scrim` | `backdrop` | A round crop: what dims the picture outside the circle. |
 | `--image-cropper-guide` | `white` | A round crop: the ring on the circle, over the picture. |
 | `--image-cropper-grid` | `white` | The lines in thirds shown while the picture is dragged. |
-| `--image-cropper-focus-ring` | `focus-ring` | The frame's focus ring. |
+| `--image-cropper-focus-ring` | `fg-accent` | The frame's focus ring. |
 | `--image-cropper-fallback-color` | `fg-secondary` | The icon and words in the frame when the picture can't be loaded. |
 | `--image-cropper-grid-opacity` | `opacity-60` | How strongly the thirds show while dragging. |
 | `--image-cropper-radius` | `radius-control` | The frame's corners, as a field's. |

@@ -17,7 +17,7 @@
 }
 .srp-carousel__viewport::-webkit-scrollbar { display: none; }
 .srp-carousel__viewport:focus { outline: none; }
-.srp-carousel__viewport:focus-visible { outline: var(--focus-ring-width) solid var(--carousel-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-carousel__viewport:focus-visible { outline: var(--focus-ring-width) solid var(--carousel-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 @media (forced-colors: active) { .srp-carousel__viewport:focus-visible { outline-color: Highlight; } }
 @media (prefers-reduced-motion: no-preference) { .srp-carousel__viewport { scroll-behavior: smooth; } }
 /* A mouse drag scrolls it by hand: no snapping until it lets go. */
@@ -80,11 +80,11 @@
   clip-path: inset(var(--spacing-0) var(--srp-dot-clip) round var(--rounded-full));
   transition: clip-path var(--motion-change-sm) var(--ease-settle);
 }
-.srp-carousel__dot[aria-current="true"]::before { clip-path: inset(var(--spacing-0) round var(--rounded-full)); background: var(--carousel-dot-active, var(--accent)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--carousel-dot-edge-active, var(--border-brand)); }
+.srp-carousel__dot[aria-current="true"]::before { clip-path: inset(var(--spacing-0) round var(--rounded-full)); background: var(--carousel-dot-active, var(--accent)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--carousel-dot-edge-active, var(--accent)); }
 @media (hover: hover) { .srp-carousel__dot:hover:not([aria-current="true"])::before { background: var(--carousel-dot-hover, var(--border-control-hover)); } }
 .srp-carousel__dot:active:not([aria-current="true"])::before { background: var(--carousel-dot-pressed, var(--fg)); }   /* held: a step past hover, on touch too */
 .srp-carousel__dot:focus { outline: none; }
-.srp-carousel__dot:focus-visible { outline: var(--focus-ring-width) solid var(--carousel-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); border-radius: var(--rounded-full); }
+.srp-carousel__dot:focus-visible { outline: var(--focus-ring-width) solid var(--carousel-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); border-radius: var(--rounded-full); }
 @media (prefers-reduced-motion: reduce) { .srp-carousel__dot::before { transition: none; } }
 @media (forced-colors: active) { .srp-carousel__dot::before { background: CanvasText; } .srp-carousel__dot[aria-current="true"]::before { background: Highlight; } }
 }

@@ -61,7 +61,7 @@ Each is an optional override: set it on the page, a container or one SkipLink. T
 | `--skip-link-bg` | `bg-raised` | The shown link's background. |
 | `--skip-link-text` | `fg-accent` | The link's text (4.5:1 on its background). |
 | `--skip-link-border` | `separator` | The shown link's border. |
-| `--skip-link-focus-ring` | `focus-ring` | The focus ring around it while it's shown. |
+| `--skip-link-focus-ring` | `fg-accent` | The focus ring around it while it's shown. |
 | `--skip-link-shadow` | `elevation-overlay` | Lifts it above the page and a sticky Navbar. |
 | `--skip-link-radius` | `radius-control` | Its corners. |
 | `--skip-link-border-width` | `border-width-1` | Its border's width. |

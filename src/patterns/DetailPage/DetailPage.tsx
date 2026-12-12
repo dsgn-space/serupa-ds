@@ -211,7 +211,7 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
                 </TabPanel>
 
                 <TabPanel value="settings" className="pt-4">
-                  <section aria-labelledby="danger" className="flex flex-col gap-4 rounded-lg border border-bg-danger bg-bg-raised p-4">
+                  <section aria-labelledby="danger" className="flex flex-col gap-4 rounded-lg border border-danger bg-bg-raised p-4">
                     <Heading level={2} size="lg" id="danger">Delete this project</Heading>
                     <p className="m-0 max-w-prose">Deleting removes the project with its tasks and files for everyone. It can’t be undone.</p>
                     <div><Button destructive variant="outline" onClick={() => ask(true)}>Delete project</Button></div>

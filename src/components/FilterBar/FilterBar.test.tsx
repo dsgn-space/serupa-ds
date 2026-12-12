@@ -259,7 +259,7 @@ describe('FilterBar', () => {
       ['chip text', 'var(--fg)', 'var(--bg-raised)', 4.5],
       ['chip text, open', 'var(--fg)', 'var(--fill)', 4.5],
       ['count', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5],
-      ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
+      ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
 

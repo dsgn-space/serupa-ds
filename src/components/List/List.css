@@ -31,7 +31,7 @@
 .srp-list__item--interactive:not([data-disabled]):has(.srp-list__main:active) { background: var(--list-bg-pressed, var(--fill)); }   /* the row, not its trailing action */
 .srp-list__item:where([data-selected]) { box-shadow: inset var(--list-indicator-width, var(--highlight-indicator-width)) 0 0 var(--list-indicator-selected, var(--fg)); }
 .srp-list__item:where([data-selected]):dir(rtl) { box-shadow: inset calc(var(--spacing-0) - var(--list-indicator-width, var(--highlight-indicator-width))) 0 0 var(--list-indicator-selected, var(--fg)); }
-.srp-list__main:focus-visible { outline: var(--focus-ring-width) solid var(--list-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-list__main:focus-visible { outline: var(--focus-ring-width) solid var(--list-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-list__item:where([data-disabled]) .srp-list__main, .srp-list__item:where([data-disabled]) .srp-list__main * { color: var(--list-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-list__item:where([data-disabled]) .srp-list__main, .srp-list__item:where([data-disabled]) .srp-list__main * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 .srp-list__leading { display: inline-flex; flex-shrink: 0; }
@@ -46,7 +46,7 @@
 .srp-list__select { position: relative; z-index: var(--z-10); display: inline-flex; flex-shrink: 0; padding-inline-start: var(--srp-list-px); }
 .srp-list__item:has(> .srp-list__select) .srp-list__main { padding-inline-start: var(--spacing-0); }
 .srp-list__cell { display: contents; }
-.srp-list--selectable > .srp-list__item:focus-visible { outline: var(--focus-ring-width) solid var(--list-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-list--selectable > .srp-list__item:focus-visible { outline: var(--focus-ring-width) solid var(--list-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-list__item--pickable { cursor: var(--cursor-interactive); touch-action: manipulation; }
 @media (hover: hover) { .srp-list__item--pickable:hover:not([data-disabled]) { background: var(--list-bg-hover, var(--srp-row-hover, var(--fill-secondary))); --avatar-bg: var(--list-avatar-bg-shaded, var(--bg-neutral-hover)); } }
 .srp-list__item--pickable:not([data-disabled]):active { background: var(--list-bg-pressed, var(--fill)); }
@@ -63,7 +63,7 @@
    view are drawn, and an empty <li> above and below them, as tall as the rows not drawn, stands in for the rest. */
 .srp-list:has(> .srp-list__spacer) { position: relative; box-sizing: border-box; max-height: var(--list-virtual-height, var(--spacing-96)); overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; }
 .srp-list__spacer { display: block; padding: var(--spacing-0); }
-.srp-list:has(> .srp-list__spacer):focus-visible { outline: var(--focus-ring-width) solid var(--list-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-list:has(> .srp-list__spacer):focus-visible { outline: var(--focus-ring-width) solid var(--list-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 @media (forced-colors: active) { .srp-list__item:where([data-selected]) { outline: var(--outline-width-2) solid Highlight; outline-offset: calc(var(--spacing-0) - var(--outline-width-2)); } }
 @media (prefers-reduced-motion: reduce) { .srp-list__item { transition: none; } }
 }

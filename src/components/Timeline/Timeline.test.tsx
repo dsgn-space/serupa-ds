@@ -192,7 +192,7 @@ describe('Timeline orientation="horizontal" (RU12)', () => {
   });
 
   test('the scrolling box\'s focus ring keeps 3:1 on the page in every theme', () => {
-    expect(lowContrast([['focus ring', 'var(--focus-ring)', 'var(--bg-raised)', 3]])).toEqual([]);
+    expect(lowContrast([['focus ring', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3]])).toEqual([]);
   });
   // The README's loading recipe: each event's title and time are skeleton lines of their text's size, the list is busy
   // and the skeletons are decorative (the first Loader's label is said once, through the page's announcer). Each event keeps its height when the events arrive, so nothing jumps.

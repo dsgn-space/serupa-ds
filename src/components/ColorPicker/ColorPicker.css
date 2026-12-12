@@ -24,12 +24,12 @@
   border: 0; border-radius: var(--color-picker-swatch-radius, var(--radius-pill)); cursor: var(--cursor-interactive); touch-action: manipulation;
   box-shadow: inset 0 0 0 var(--border-width-1) var(--color-picker-swatch-border, var(--separator-strong));
 }
-.srp-color-picker__swatch:where([data-checked]) { outline: var(--outline-width-2) solid var(--color-picker-ring, var(--border-brand)); outline-offset: var(--outline-width-2); }
-.srp-color-picker__swatches[aria-invalid="true"] .srp-color-picker__swatch { box-shadow: inset 0 0 0 var(--border-width-2) var(--color-picker-invalid, var(--bg-danger)); }   /* the error shows on the swatches, as on a field's border */
+.srp-color-picker__swatch:where([data-checked]) { outline: var(--outline-width-2) solid var(--color-picker-ring, var(--fg-accent)); outline-offset: var(--outline-width-2); }
+.srp-color-picker__swatches[aria-invalid="true"] .srp-color-picker__swatch { box-shadow: inset 0 0 0 var(--border-width-2) var(--color-picker-invalid, var(--danger)); }   /* the error shows on the swatches, as on a field's border */
 /* Pointed at, a swatch not yet picked shows a ring in border-control (3:1 on the page) where the picked one's ring goes, so the
    pointer gets an answer before the press, as other controls give. */
 @media (hover: hover) { .srp-color-picker:not([data-readonly]) .srp-color-picker__swatch:hover:not([data-checked], :disabled) { outline: var(--outline-width-2) solid var(--color-picker-ring-hover, var(--separator-strong)); outline-offset: var(--outline-width-2); } }
-.srp-color-picker__swatch:focus-visible { outline: var(--focus-ring-width) solid var(--color-picker-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-color-picker__swatch:focus-visible { outline: var(--focus-ring-width) solid var(--color-picker-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-color-picker__check { font-size: var(--srp-cp-check); }
 /* With contrastWith: a swatch under minContrast is struck through (in its check color), so it's seen before it's picked. */
 .srp-color-picker__swatch--low:not([data-checked])::after {
@@ -47,7 +47,7 @@
   border: var(--border-width-1) solid var(--color-picker-swatch-border, var(--separator-strong)); border-radius: var(--radius-control);
   background: transparent; cursor: var(--cursor-interactive); touch-action: manipulation;
 }
-.srp-color-picker__native:focus-visible { outline: var(--focus-ring-width) solid var(--color-picker-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-color-picker__native:focus-visible { outline: var(--focus-ring-width) solid var(--color-picker-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-color-picker__native::-webkit-color-swatch-wrapper { padding: var(--spacing-0\.5); }
 .srp-color-picker__native::-webkit-color-swatch { border: 0; border-radius: var(--radius-inner); }
 .srp-color-picker__native::-moz-color-swatch { border: 0; border-radius: var(--radius-inner); }

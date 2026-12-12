@@ -12,19 +12,9 @@
           }
         }
       },
-      "color-hover": {
-        "$type": "color",
-        "$value": "{color.fg-brand-hover}",
-        "$description": "tone=\"primary\" on hover.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--link-text-hover"
-          }
-        }
-      },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The keyboard focus ring.",
         "$extensions": {
           "com.serupa": {

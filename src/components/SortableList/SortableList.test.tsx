@@ -207,7 +207,7 @@ describe('SortableList', () => {
     await userEvent.keyboard(' ');
     await said('Picked up Apollo, position 1 of 4.');
     const li = handle('Apollo').closest('li')!, s = css(li);
-    expect([s.outlineStyle, s.outlineWidth, s.outlineColor === color('var(--focus-ring)'), css(handle('Apollo')).outlineStyle])
+    expect([s.outlineStyle, s.outlineWidth, s.outlineColor === color('var(--srp-focus-ring, var(--fg-accent))'), css(handle('Apollo')).outlineStyle])
       .toEqual(['solid', '2px', true, 'none']);
     await userEvent.keyboard('{Escape}');
   });

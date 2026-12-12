@@ -73,13 +73,14 @@ await tc('colors from tokens pass, and so do transparent, currentColor, color-mi
 const NA = { 'serupa/no-accent-on-current': [true, { known: ['x-bg-selected'] }], 'serupa/color-through-component-token': null };
 await t('no-accent-on-current: a current row marked by the fill, a neutral line and the shared bar token pass; so does a focus ring, a child of a selected item, and a known filled pick', layered(`.srp-x__item[aria-current="page"] { background: var(--x-item-bg-active, var(--bg-raised-hover)); box-shadow: inset var(--border-width-2) 0 0 var(--x-item-indicator, var(--surface-highlight-indicator)); }
 .srp-x__tab[aria-selected="true"]::after { background: var(--x-indicator, var(--fg)); }
-.srp-x__tab[aria-selected="true"]:focus-visible { outline: var(--focus-ring-width) solid var(--x-ring, var(--bg-brand)); }
-.srp-x__option--selected .srp-x__tick { color: var(--x-tick, var(--bg-brand)); }
-.srp-x__day--selected { background: var(--x-bg-selected, var(--x-selected-bg, var(--bg-brand))); }
-.srp-x__item:not(.srp-x__item--active):hover { color: var(--x-hover, var(--bg-brand)); }`), [], NA);
-await t('no-accent-on-current: the accent on a selected, current, active or highlighted item is flagged, bare, as a default, and behind an old token name', layered(`.srp-x__item[aria-current="page"] { box-shadow: inset var(--border-width-2) 0 0 var(--x-item-indicator, var(--bg-brand)); }
-.srp-x__tab[aria-selected="true"]::after { background: var(--bg-brand); }
-.srp-x__link--active { color: var(--x-text-active, var(--x-active-text, var(--bg-brand-hover))); }
-.srp-x__option--highlighted { background: var(--x-option-bg, var(--bg-brand-subtle)); }`), ['serupa/no-accent-on-current', 'serupa/no-accent-on-current', 'serupa/no-accent-on-current', 'serupa/no-accent-on-current'], NA);
+.srp-x__tab[aria-selected="true"]:focus-visible { outline: var(--focus-ring-width) solid var(--x-ring, var(--fg-accent)); }
+.srp-x__option--selected .srp-x__tick { color: var(--x-tick, var(--accent)); }
+.srp-x__day--selected { background: var(--x-bg-selected, var(--x-selected-bg, var(--accent))); }
+.srp-x__row--selected { background: var(--x-row-bg-selected, var(--accent-subtle)); }
+.srp-x__item:not(.srp-x__item--active):hover { color: var(--x-hover, var(--accent)); }`), [], NA);
+await t('no-accent-on-current: the accent on a selected, current, active or highlighted item is flagged, bare, as a default, and behind an old token name', layered(`.srp-x__item[aria-current="page"] { box-shadow: inset var(--border-width-2) 0 0 var(--x-item-indicator, var(--accent)); }
+.srp-x__tab[aria-selected="true"]::after { background: var(--accent); }
+.srp-x__link--active { color: var(--x-text-active, var(--x-active-text, var(--fg-accent))); }
+.srp-x__option--highlighted { border-color: var(--x-option-edge, var(--accent)); }`), ['serupa/no-accent-on-current', 'serupa/no-accent-on-current', 'serupa/no-accent-on-current', 'serupa/no-accent-on-current'], NA);
 
 done(report('Stylelint rules', R));

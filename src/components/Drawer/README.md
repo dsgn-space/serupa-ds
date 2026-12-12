@@ -126,7 +126,7 @@ Each is an optional override: set it on the page, a container or one drawer. The
 | `--drawer-title-color` | `fg` | The title. |
 | `--drawer-description-color` | `fg-secondary` | The description under the title (4.5:1 on surface). |
 | `--drawer-border` | `separator` | The line above the footer. |
-| `--drawer-focus-ring` | `focus-ring` | The keyboard focus ring of a body that scrolls. |
+| `--drawer-focus-ring` | `fg-accent` | The keyboard focus ring of a body that scrolls. |
 | `--drawer-grip` | `fg-tertiary` | A sheet's grip, at the top of a drawer with snapPoints (3:1 on bg). |
 | `--drawer-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 | `--drawer-shadow` | `elevation-modal` | The panel's shadow, on every side. Unset, it falls toward the page: `elevation-modal-up` from the bottom, `elevation-modal-right` and `elevation-modal-left` from a side, `elevation-modal` from the top. |

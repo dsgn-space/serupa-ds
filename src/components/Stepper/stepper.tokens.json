@@ -64,7 +64,7 @@
       },
       "bg-error": {
         "$type": "color",
-        "$value": "{color.bg-danger}",
+        "$value": "{color.danger}",
         "$description": "A step with an error.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "text-error": {
         "$type": "color",
-        "$value": "{color.fg-on-status}",
+        "$value": "{color.white}",
         "$description": "The mark on it.",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "warning-border": {
         "$type": "color",
-        "$value": "{color.border-warning}",
+        "$value": "{color.warning}",
         "$description": "Its ring.",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "A clickable step's keyboard focus ring.",
         "$extensions": {
           "com.serupa": {
@@ -164,8 +164,8 @@
       },
       "edge-active": {
         "$type": "color",
-        "$value": "{color.border-brand}",
-        "$description": "The current and complete steps' edge and the complete connector's, inside their fill (Yellow Light; transparent where the fill is 3:1 on the page)",
+        "$value": "{color.accent}",
+        "$description": "The current and complete steps' edge and the complete connector's: the fill's own color",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--stepper-edge-active"

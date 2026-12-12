@@ -142,7 +142,7 @@ Each is an optional override: set it on the page, a container or one picker. The
 | `--date-picker-button-hover` | `fg` | The calendar button's icon on hover. |
 | `--date-picker-button-bg-hover` | `bg-control-hover` | The calendar button's background on hover, as the other buttons inside fields (PasswordInput's show and hide, NumberInput's steps). |
 | `--date-picker-button-bg-pressed` | `bg-control-pressed` | The calendar button's background while it's held down, one step past hover. |
-| `--date-picker-focus-ring` | `focus-ring` | The calendar button's keyboard focus ring. |
+| `--date-picker-focus-ring` | `fg-accent` | The calendar button's keyboard focus ring. |
 | `--date-picker-popup-bg` | `bg-raised` | The calendar panel's background. |
 | `--date-picker-popup-text` | `fg` | Text in the calendar panel (the Calendar has its own `--calendar-*` tokens). |
 | `--date-picker-popup-border` | `separator` | Its outline. |

@@ -90,7 +90,7 @@
    its ring. Padding gives the room and an equal negative margin takes it back, so the content stays where it was;
    scroll-padding keeps the room when focus scrolls a control into view. */
 .srp-dialog__body { --srp-dialog-ring-room: calc(var(--focus-ring-width) + var(--focus-ring-offset)); min-height: var(--spacing-0); overflow-y: auto; overscroll-behavior: contain; padding: var(--srp-dialog-ring-room); margin: calc(var(--spacing-0) - var(--srp-dialog-ring-room)); scroll-padding: var(--srp-dialog-ring-room); }
-.srp-dialog__body:focus-visible { outline: var(--focus-ring-width) solid var(--dialog-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-dialog__body:focus-visible { outline: var(--focus-ring-width) solid var(--dialog-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-dialog__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--spacing-2); max-inline-size: var(--sizing-full); }
 /* A long label wraps onto more lines instead of ending in an ellipsis (GR74): on a phone the footer is narrowest
    and there is no hover to show the rest. The Button keeps its size's height as the least it can be. */

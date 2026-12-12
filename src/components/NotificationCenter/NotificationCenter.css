@@ -9,7 +9,7 @@
 .srp-notification-center__list { margin: var(--spacing-0); padding: calc(var(--focus-ring-width) + var(--focus-ring-offset)); list-style: none; }
 .srp-notification-center__item { display: flex; align-items: flex-start; gap: var(--spacing-3); padding-block: var(--notification-center-row-padding, var(--spacing-3)); }
 .srp-notification-center__item + .srp-notification-center__item { border-top: var(--border-width-1) solid var(--notification-center-divider, var(--separator)); }
-.srp-notification-center__item:focus-visible, .srp-notification-center__empty:focus-visible { outline: var(--focus-ring-width) solid var(--notification-center-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-notification-center__item:focus-visible, .srp-notification-center__empty:focus-visible { outline: var(--focus-ring-width) solid var(--notification-center-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-notification-center__icon { display: flex; font-size: var(--spacing-5); }
 .srp-notification-center__item--info .srp-notification-center__icon { color: var(--notification-center-icon-info, var(--fg-info)); }
 .srp-notification-center__item--success .srp-notification-center__icon { color: var(--notification-center-icon-success, var(--fg-success)); }
@@ -21,7 +21,7 @@
 .srp-notification-center__description, .srp-notification-center__time, .srp-notification-center__empty { font-size: var(--text-sm); color: var(--notification-center-description, var(--fg-secondary)); }
 .srp-notification-center__ask { inline-size: var(--sizing-full); margin: var(--spacing-0); font-size: var(--text-sm); }
 .srp-notification-center__settings { margin-inline-end: auto; }   /* the link starts the footer, the buttons stay at its end */
-.srp-notification-center__dot { flex-shrink: 0; width: var(--spacing-2); height: var(--spacing-2); margin-block: var(--spacing-2); border-radius: var(--rounded-full); background: var(--notification-center-unread, var(--accent)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--notification-center-unread-edge, var(--border-brand)); }
+.srp-notification-center__dot { flex-shrink: 0; width: var(--spacing-2); height: var(--spacing-2); margin-block: var(--spacing-2); border-radius: var(--rounded-full); background: var(--notification-center-unread, var(--accent)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--notification-center-unread-edge, var(--accent)); }
 /* Forced colors paint every background Canvas, which would erase the dot: draw it in CanvasText, as Badge's indicator (GR27). */
 @media (forced-colors: active) { .srp-notification-center__dot { forced-color-adjust: none; background: CanvasText; } }
 }

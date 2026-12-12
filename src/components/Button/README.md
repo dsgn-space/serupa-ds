@@ -271,15 +271,11 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | Token | Default | Use |
 | --- | --- | --- |
 | `--button-primary-bg` | `accent` | Primary background. |
-| `--button-primary-bg-hover` | `bg-brand-hover` | Primary background on hover. Unset on a button given its own `--button-primary-bg`, it is worked out from that one: a step darker. |
-| `--button-primary-bg-pressed` | `bg-brand-pressed` | Primary background while held down, one step past hover. Unset on a button given its own `--button-primary-bg`, it is worked out from that one: two steps darker. |
 | `--button-primary-text` | `fg-on-accent` | Primary text and icons. |
 | `--button-secondary-bg` | `bg-control` | Secondary background. |
 | `--button-secondary-bg-hover` | `accent-subtle` | Secondary background on hover. |
 | `--button-secondary-text` | `fg-accent` | Secondary text and icons. |
-| `--button-secondary-text-hover` | `fg-brand-hover` | Secondary text and icons on hover. |
-| `--button-secondary-text-pressed` | `fg-brand-pressed` | Secondary text and icons while held down. |
-| `--button-secondary-border` | `border-brand` | Secondary border. |
+| `--button-secondary-border` | `fg-accent` | Secondary border. |
 | `--button-secondary-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
 | `--button-outline-bg` | `bg-control` | Outline background. |
 | `--button-outline-bg-hover` | `bg-neutral` | Outline background on hover. |
@@ -291,26 +287,24 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-ghost-bg-pressed` | `fill` | Ghost background while held down, one step past hover. |
 | `--button-ghost-text` | `fg` | Ghost text and icons. |
 | `--button-link-text` | `fg-accent` | Link text. |
-| `--button-destructive-primary-bg` | `bg-danger` | Destructive primary background. |
-| `--button-destructive-primary-bg-hover` | `bg-danger-hover` | Destructive primary background on hover. |
-| `--button-destructive-primary-bg-pressed` | `bg-danger-pressed` | Destructive primary background while held down, one step past hover. |
-| `--button-destructive-primary-text` | `fg-on-status` | Destructive primary text and icons. |
+| `--button-destructive-primary-bg` | `danger` | Destructive primary background. |
+| `--button-destructive-primary-text` | `white` | Destructive primary text and icons. |
 | `--button-destructive-secondary-bg` | `bg-control` | Destructive secondary background. |
 | `--button-destructive-secondary-bg-hover` | `danger-subtle` | Destructive secondary background on hover. |
 | `--button-destructive-secondary-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
 | `--button-destructive-secondary-text` | `fg-danger` | Destructive secondary text and icons. |
-| `--button-destructive-secondary-border` | `border-danger` | Destructive secondary border (solid red, stronger than the outline's). |
+| `--button-destructive-secondary-border` | `danger` | Destructive secondary border (solid red, stronger than the outline's). |
 | `--button-destructive-outline-bg` | `bg-control` | Destructive outline background. |
 | `--button-destructive-outline-bg-hover` | `danger-subtle` | Destructive outline background on hover. |
 | `--button-destructive-outline-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
 | `--button-destructive-outline-text` | `fg-danger` | Destructive outline text and icons. |
-| `--button-destructive-outline-border` | `border-danger` | Destructive outline border. |
+| `--button-destructive-outline-border` | `danger` | Destructive outline border. |
 | `--button-destructive-ghost-bg-hover` | `danger-subtle` | Destructive ghost background on hover. |
 | `--button-destructive-ghost-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
 | `--button-destructive-ghost-text` | `fg-danger` | Destructive ghost text and icons. |
 | `--button-destructive-link-text` | `fg-danger` | Destructive link text. |
-| `--button-focus-ring` | `focus-ring` | Keyboard focus ring. |
-| `--button-destructive-focus-ring` | `border-danger` | Keyboard focus ring on a destructive button. |
+| `--button-focus-ring` | `fg-accent` | Keyboard focus ring. |
+| `--button-destructive-focus-ring` | `danger` | Keyboard focus ring on a destructive button. |
 | `--button-bg-disabled` | `fill-secondary` | A disabled filled, outline or secondary button's background, in place of fading its own colors: muted, so it reads as off, with its label still at least 3:1. |
 | `--button-text-disabled` | `fg-tertiary` | A disabled button's label and icon, in every variant (at least 3:1 on bg-disabled, more with more contrast). |
 | `--button-border-disabled` | `separator` | A disabled outline or secondary button's border. |
@@ -318,6 +312,13 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-on-dark-text` | `black` | surface="dark": a primary button's text, on the ink. |
 | `--button-on-light` | `black` | surface="light": the ink every variant is drawn in over light media. |
 | `--button-on-light-text` | `white` | surface="light": a primary button's text, on the ink. |
+
+**States**
+
+| Token | Default | Use |
+| --- | --- | --- |
+| `--button-fill-hover` | `0.88` | How much of the solid fill shows on hover (88% opacity), as the plan sets it: the surface shows through, so the fill lightens a little. |
+| `--button-fill-pressed` | `0.76` | How much of the solid fill shows while held down (76% opacity), one step past hover. |
 
 **Spacing**
 

@@ -134,20 +134,20 @@ Each is an optional override: set it on the page, a container or one Timeline. T
 | `--timeline-dot-primary` | `accent` | The dot of a primary event. |
 | `--timeline-icon-primary` | `fg-accent` | The icon of a primary event (3:1 on its circle). |
 | `--timeline-icon-bg-primary` | `accent-subtle` | The circle behind a primary event's icon. |
-| `--timeline-dot-success` | `bg-success` | The dot of a success event. |
+| `--timeline-dot-success` | `success` | The dot of a success event. |
 | `--timeline-icon-success` | `fg-success` | The icon of a success event (3:1 on its circle). |
 | `--timeline-icon-bg-success` | `success-subtle` | The circle behind a success event's icon. |
-| `--timeline-dot-warning` | `bg-warning` | The dot of a warning event. |
+| `--timeline-dot-warning` | `warning` | The dot of a warning event. |
 | `--timeline-icon-warning` | `fg-warning` | The icon of a warning event (3:1 on its circle). |
 | `--timeline-icon-bg-warning` | `warning-subtle` | The circle behind a warning event's icon. |
-| `--timeline-dot-danger` | `bg-danger` | The dot of a danger event. |
+| `--timeline-dot-danger` | `danger` | The dot of a danger event. |
 | `--timeline-icon-danger` | `fg-danger` | The icon of a danger event (3:1 on its circle). |
 | `--timeline-icon-bg-danger` | `danger-subtle` | The circle behind a danger event's icon. |
 | `--timeline-dot-info` | `info` | The dot of a info event. |
 | `--timeline-icon-info` | `fg-info` | The icon of a info event (3:1 on its circle). |
 | `--timeline-icon-bg-info` | `info-subtle` | The circle behind a info event's icon. |
-| `--timeline-focus-ring` | `focus-ring` | The ring around a horizontal timeline's scrolling box when the keyboard is in it. |
-| `--timeline-dot-edge` | `border-brand` | A primary dot's 1px edge (Yellow Light; transparent where the fill is 3:1 on the page) |
+| `--timeline-focus-ring` | `fg-accent` | The ring around a horizontal timeline's scrolling box when the keyboard is in it. |
+| `--timeline-dot-edge` | `accent` | A primary dot's 1px edge: the fill's own color |
 
 **Border**
 

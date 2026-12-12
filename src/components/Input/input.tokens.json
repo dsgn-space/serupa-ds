@@ -114,7 +114,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "Border and ring while focused",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "invalid": {
         "$type": "color",
-        "$value": "{color.border-danger}",
+        "$value": "{color.danger}",
         "$description": "Border and ring when invalid",
         "$extensions": {
           "com.serupa": {
@@ -194,7 +194,7 @@
       },
       "action-focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The ring around a focused action.",
         "$extensions": {
           "com.serupa": {

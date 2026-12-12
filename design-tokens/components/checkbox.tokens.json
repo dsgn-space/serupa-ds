@@ -32,26 +32,6 @@
           }
         }
       },
-      "bg-checked-hover": {
-        "$type": "color",
-        "$value": "{color.bg-brand-hover}",
-        "$description": "The same, on hover",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--checkbox-bg-checked-hover"
-          }
-        }
-      },
-      "bg-checked-pressed": {
-        "$type": "color",
-        "$value": "{color.bg-brand-pressed}",
-        "$description": "The checked box's fill while held down, one step past bg-checked-hover.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--checkbox-bg-checked-pressed"
-          }
-        }
-      },
       "bg-pressed": {
         "$type": "color",
         "$value": "{color.bg-control-pressed}",
@@ -124,7 +104,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The focus ring",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +114,7 @@
       },
       "invalid": {
         "$type": "color",
-        "$value": "{color.border-danger}",
+        "$value": "{color.danger}",
         "$description": "Border and focus ring when invalid",
         "$extensions": {
           "com.serupa": {
@@ -174,7 +154,7 @@
       },
       "card-border-checked": {
         "$type": "color",
-        "$value": "{color.border-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "A checked card's border, 2px.",
         "$extensions": {
           "com.serupa": {
@@ -214,11 +194,33 @@
       },
       "edge-checked": {
         "$type": "color",
-        "$value": "{color.border-brand}",
-        "$description": "A checked box's edge (Yellow Light; transparent where the fill is 3:1 on the page)",
+        "$value": "{color.accent}",
+        "$description": "A checked box's edge: the fill's own color",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--checkbox-edge-checked"
+          }
+        }
+      }
+    },
+    "state": {
+      "fill-hover": {
+        "$type": "number",
+        "$value": 0.88,
+        "$description": "How much of the solid fill shows on hover (88% opacity), as the plan sets it: the surface shows through, so the fill lightens a little.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--checkbox-fill-hover"
+          }
+        }
+      },
+      "fill-pressed": {
+        "$type": "number",
+        "$value": 0.76,
+        "$description": "How much of the solid fill shows while held down (76% opacity), one step past hover.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--checkbox-fill-pressed"
           }
         }
       }

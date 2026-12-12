@@ -124,10 +124,10 @@ Each is an optional override: set it on the page, a container or one PeriodPicke
 | `--period-picker-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
 | `--period-picker-border` | `separator-strong` | The button's outline: a soft line by design, under 3:1 as a field's border is. |
 | `--period-picker-border-hover` | `border-control-hover` | The button's outline on hover. |
-| `--period-picker-invalid` | `border-danger` | The outline and focus ring when invalid. |
+| `--period-picker-invalid` | `danger` | The outline and focus ring when invalid. |
 | `--period-picker-bg-disabled` | `fill-secondary` | The button's background when read-only or disabled. |
 | `--period-picker-icon` | `fg-tertiary` | The calendar icon on the button. |
-| `--period-picker-focus-ring` | `focus-ring` | The focus ring, on the button and on a period. |
+| `--period-picker-focus-ring` | `fg-accent` | The focus ring, on the button and on a period. |
 | `--period-picker-panel-bg` | `bg-raised` | The popup's background. |
 | `--period-picker-panel-border` | `separator` | The popup's outline. |
 | `--period-picker-period-bg-hover` | `bg-neutral` | A period under the pointer, as in Calendar: a step lighter than the panel in dark, before pressed. |
@@ -138,7 +138,7 @@ Each is an optional override: set it on the page, a container or one PeriodPicke
 | `--period-picker-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--period-picker-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--period-picker-panel-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
-| `--period-picker-edge-selected` | `border-brand` | The selected period's 1px edge inside its fill (Yellow Light; transparent where the fill is 3:1 on the page) |
+| `--period-picker-edge-selected` | `accent` | The selected period's 1px edge inside its fill: the fill's own color |
 
 **Radius**
 

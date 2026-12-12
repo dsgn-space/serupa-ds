@@ -145,7 +145,7 @@ describe('TableOfContents', () => {
       ['link', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5],
       ['current', 'var(--fg)', 'var(--bg-raised)', 4.5],
       ['current line', 'var(--fg-accent)', 'var(--bg-raised)', 3],
-      ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
+      ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
 

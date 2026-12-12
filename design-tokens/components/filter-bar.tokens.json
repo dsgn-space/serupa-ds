@@ -64,7 +64,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The ring around a focused chip.",
         "$extensions": {
           "com.serupa": {

@@ -283,7 +283,7 @@ describe('PeriodPicker', () => {
       ['hovered', 'var(--fg)', 'var(--bg-sunken)', 4.5],
       ['selected', 'var(--fg-on-accent)', 'var(--accent)', 4.5],
       ['current', 'var(--fg-accent)', 'var(--bg-raised)', 4.5],
-      ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
+      ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
 });

@@ -248,13 +248,13 @@ describe('TagGroup', () => {
     expect(page.getByRole('row').elements()).toHaveLength(2);
   });
 
-  test('"Show more" is underlined as a link is, 1px and 2px below the words, and pointed at turns primary-hover with a 2px underline', async () => {
+  test('"Show more" is underlined as a link is, 1px and 2px below the words, and pointed at keeps its color with a 2px underline', async () => {
     await render(<Removable max={2} />);
     const more = page.getByRole('button', { name: 'Show more' });
     const look = () => { const c = css(more.element()); return [c.color, c.textDecorationThickness, c.textUnderlineOffset]; };
     expect(look()).toEqual([color('var(--fg-accent)'), '1px', '2px']);
     await more.hover();
-    await expect.poll(look).toEqual([color('var(--fg-brand-hover)'), '2px', '2px']);
+    await expect.poll(look).toEqual([color('var(--fg-accent)'), '2px', '2px']);
     await userEvent.hover(document.body, { position: { x: 5, y: 600 } });
   });
 

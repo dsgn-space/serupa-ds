@@ -350,13 +350,13 @@ describe('CascadeSelect', () => {
       ['highlighted', 'var(--fg)', 'var(--accent-subtle)', 4.5],
       ['hovered', 'var(--fg)', 'var(--bg-sunken)', 4.5],
       ['check', 'var(--fg-accent)', 'var(--bg-raised)', 3],
-      ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
+      ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
 
   test('focus looks like the other fields\': the border and a 1px ring hugging it take the focus color, with a transparent outline for forced colors; it stays while the panel is open', async () => {
     await render(<CascadeSelect aria-label="Region" options={regions} levels={levels} />);
-    const ring = color('var(--focus-ring)');
+    const ring = color('var(--srp-focus-ring, var(--fg-accent))');
     await userEvent.keyboard('{Tab}');
     expect(document.activeElement).toBe(button());
     await expect.poll(() => css(button()).borderTopColor).toBe(ring);

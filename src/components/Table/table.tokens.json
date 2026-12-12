@@ -104,7 +104,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The keyboard focus ring (sort buttons, a scrolling table).",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "resize-active": {
         "$type": "color",
-        "$value": "{color.border-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "A column's resize handle on hover, while dragged and on focus.",
         "$extensions": {
           "com.serupa": {

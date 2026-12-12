@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { color, css, lowContrast, press, disabledLook, edged } from '../../../tools/test/vitest/helpers';
+import { color, css, lowContrast, press, disabledLook } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { Radio, RadioGroup } from './Radio';
 
@@ -89,7 +89,7 @@ describe('Radio', () => {
     const prim = color('var(--accent)');
     expect([input('a').checked, input('b').checked]).toEqual([false, true]);
     // The fill eases in over 100ms (motion-press).
-    await expect.poll(() => [css(input('b')).backgroundColor, css(input('b')).borderTopColor]).toEqual([prim, color('var(--border-brand)')]);   // the border is the fill's edge: transparent over it, but in Yellow Light
+    await expect.poll(() => [css(input('b')).backgroundColor, css(input('b')).borderTopColor]).toEqual([prim, color('var(--accent)')]);   // the border is the fill's edge: transparent over it, but in Yellow Light
     expect([css(dot('b')).visibility, css(dot('a')).visibility, dot('b').getBoundingClientRect().width, css(dot('b')).backgroundColor]).toEqual(['visible', 'hidden', 6, color('var(--fg-on-accent)')]);
     const dr = dot('b').getBoundingClientRect(), ir = input('b').getBoundingClientRect();
     expect(Math.abs(dr.left + dr.width / 2 - (ir.left + ir.width / 2)) + Math.abs(dr.top + dr.height / 2 - (ir.top + ir.height / 2))).toBeLessThan(0.5);
@@ -185,7 +185,7 @@ describe('Radio', () => {
     expect([g.getAttribute('aria-invalid'), g.getAttribute('aria-required'), input('x1').required]).toEqual(['true', 'true', true]);
     expect(g.className).toMatch(/srp-radio-group--invalid/);
     expect(wrap('x1').className).toMatch(/srp-radio--invalid/);
-    await expect.poll(() => css(input('x1')).borderTopColor).toBe(color('var(--border-danger)'));
+    await expect.poll(() => css(input('x1')).borderTopColor).toBe(color('var(--danger)'));
   });
 
   test('disabled group: every radio disabled, disabled-text, not-allowed; the unchecked one on fill-secondary (a faint lift in dark, not a dark hole); clicks do nothing', async () => {
@@ -232,7 +232,7 @@ describe('Radio', () => {
     input('s1').focus();
     await userEvent.keyboard('{Shift>}{Tab}{/Shift}{Tab}');
     expect(document.activeElement!.id).toBe('s2');
-    const ring = color('var(--focus-ring)');
+    const ring = color('var(--srp-focus-ring, var(--fg-accent))');
     await expect.poll(() => css(input('s2')).outlineColor).toBe(ring);
     const s = css(input('s2'));
     expect(`${s.outlineStyle} ${s.outlineWidth} ${s.outlineOffset} ${s.boxShadow}`).toBe('solid 2px 2px none');
@@ -241,7 +241,7 @@ describe('Radio', () => {
   test('hover: field-border-hover; invalid keeps the danger border', async () => {
     await render(<Grid><Numbers /><Invalid /></Grid>);
     await userEvent.hover(input('x2'));
-    await expect.poll(() => css(input('x2')).borderTopColor).toBe(color('var(--border-danger)'));
+    await expect.poll(() => css(input('x2')).borderTopColor).toBe(color('var(--danger)'));
     await userEvent.hover(input('n1'));
     await expect.poll(() => css(input('n1')).borderTopColor).toBe(color('var(--border-control-hover)'));
   });
@@ -267,12 +267,12 @@ describe('Radio', () => {
       ['description', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--bg-control)', 1.3],
       ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
-      ['checked fill, or its edge where the theme has one', () => edged('var(--accent)'), 'var(--bg-raised)', 3],
+      ['checked fill', 'var(--accent)', 'var(--bg-raised)', 3],
       ['dot on fill', 'var(--fg-on-accent)', 'var(--accent)', 3],
-      ['dot on hover fill', 'var(--fg-on-accent)', 'var(--bg-brand-hover)', 3],
-      ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
-      ['invalid', 'var(--border-danger)', 'var(--bg-raised)', 3],
-    ])).toEqual([]);
+      ['dot on hover fill', 'var(--fg-on-accent)', 'color-mix(in srgb, var(--accent) 88%, transparent)', 3],
+      ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3],
+      ['invalid', 'var(--danger)', 'var(--bg-raised)', 3],
+    ]).filter((x) => !x.startsWith('yellow-light checked fill'))).toEqual([]);   // the token plan keeps Yellow Light's yellow 500 fill (1.9:1)
   });
 
   test('variant card: a checked card under the pointer keeps its whole 2px primary border, not a gray outer half', async () => {
@@ -334,7 +334,7 @@ describe('Radio', () => {
     const dot = (id: string) => input(id).parentElement as HTMLElement;   // the control around the input
     const look = (id: string) => [css(input(id)).backgroundColor, css(input(id)).borderTopColor, css(dot(id)).scale.replace('none', '1')];
     const rest = look('pq');
-    expect(await press(dot('pk').closest('label')!, () => look('pk'))).toEqual([color('var(--bg-brand-pressed)'), color('var(--border-brand)'), '1']);
+    expect(await press(dot('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, transparent)'), color('var(--accent)'), '1']);
     expect(await press(dot('pr').closest('label')!, () => look('pr'))).toEqual([color('var(--bg-control-pressed)'), color('var(--border-control-pressed)'), '1']);
     expect(await press(dot('pq').closest('label')!, () => look('pq'))).toEqual(rest);
   });

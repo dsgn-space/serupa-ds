@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, contrast, css, forcedColors, press, seen } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, css, forcedColors, press, seen, planFill } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { Stepper, type StepperStep } from './Stepper';
 
@@ -223,7 +223,7 @@ describe('Stepper', () => {
         ['description', c(li[0]!, DESC).color, page, 4.5]];
       for (const [k, fg, bg, min] of pairs) { const r = contrast(fg, bg); n++; if (r < min) low.push(`${th} ${k}: ${r.toFixed(2)}`); }
     }
-    expect([low, n]).toEqual([[], 54]);
+    expect([planFill(low), n]).toEqual([[], 54]);
   });
 
   test('--stepper-bg-active, --stepper-text-active, --stepper-bg-error and --stepper-text-error override one stepper; the old names, state first (--stepper-active-bg), are gone since 15.0.0', async () => {

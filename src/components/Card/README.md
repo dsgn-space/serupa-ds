@@ -139,7 +139,7 @@ Each is an optional override: set it on the page, a container or one card. The l
 | `--card-text` | `fg` | Text in the body and footer |
 | `--card-border-hover` | `separator-strong` | A linked card's border on hover |
 | `--card-wash-pressed` | `fg` | The color washed over a card with `href` while it's held down, at layer-pressed strength: darker in light themes, lighter in dark. |
-| `--card-focus-ring` | `focus-ring` | A linked card's keyboard focus ring |
+| `--card-focus-ring` | `fg-accent` | A linked card's keyboard focus ring |
 | `--card-divider-elevated` | `separator` | What a divider or separator inside an elevated card reads as `border`: `border-raised`, the line for the raised surface, since in dark `border` is that surface's own color and a line in it vanished |
 
 **Shadow**

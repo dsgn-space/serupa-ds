@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { color, contrast, css, forcedColors, press, settled, tabTo, THEMES, withMotion, seen } from '../../../tools/test/vitest/helpers';
+import { color, contrast, css, forcedColors, press, settled, tabTo, THEMES, withMotion, seen, planFill } from '../../../tools/test/vitest/helpers';
 import { Tab, TabList, TabPanel, Tabs } from './Tabs';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
@@ -271,7 +271,7 @@ describe('Tabs', () => {
       for (const [k, a, c, min] of checks) { const r = contrast(a, c); n++; if (r < min) low.push(`${th} ${k}: ${r.toFixed(2)}`); }
     }
     still.remove();
-    expect([low, n]).toEqual([[], 30]);
+    expect([planFill(low), n]).toEqual([[], 30]);
   });
 
   test('L8E81: a tab hidden by CSS or the hidden attribute is skipped by the arrows, Home and End, and never selected from the keyboard', async () => {

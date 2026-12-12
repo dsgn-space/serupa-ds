@@ -63,11 +63,11 @@
    filled dot, busy a dot with a bar across, away a ring with a dot inside, offline an empty ring. */
 .srp-avatar__status { --srp-avatar-bar: calc(var(--srp-avatar-dot) * 0.6); --srp-avatar-bar-h: calc(var(--srp-avatar-dot) / 4); --srp-avatar-inner: calc(var(--srp-avatar-dot) / 3); }
 .srp-avatar__status::after { content: ""; position: absolute; inset: 0; margin: auto; border-radius: inherit; }
-.srp-avatar__status--online { background: var(--avatar-status-online, var(--bg-success)); }
-.srp-avatar__status--busy { background: var(--avatar-status-busy, var(--bg-danger)); }
+.srp-avatar__status--online { background: var(--avatar-status-online, var(--success)); }
+.srp-avatar__status--busy { background: var(--avatar-status-busy, var(--danger)); }
 .srp-avatar__status--busy::after { width: var(--srp-avatar-bar); height: var(--srp-avatar-bar-h); background: var(--avatar-ring, var(--surface-behind, var(--bg))); }
 .srp-avatar__status--away, .srp-avatar__status--offline { background: var(--avatar-ring, var(--surface-behind, var(--bg))); border: var(--avatar-ring-width, var(--border-width-2)) solid var(--srp-avatar-st); }
-.srp-avatar__status--away { --srp-avatar-st: var(--avatar-status-away, var(--bg-warning)); }
+.srp-avatar__status--away { --srp-avatar-st: var(--avatar-status-away, var(--warning)); }
 .srp-avatar__status--away::after { width: var(--srp-avatar-inner); height: var(--srp-avatar-inner); background: var(--srp-avatar-st); }
 .srp-avatar__status--offline { --srp-avatar-st: var(--avatar-status-offline, var(--separator-strong)); }
 @media (forced-colors: active) {

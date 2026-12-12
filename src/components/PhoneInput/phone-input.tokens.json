@@ -114,7 +114,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The box's focus ring while the country button has keyboard focus (the field's own is Input's).",
         "$extensions": {
           "com.serupa": {

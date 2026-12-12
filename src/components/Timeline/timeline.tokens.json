@@ -104,7 +104,7 @@
       },
       "dot-success": {
         "$type": "color",
-        "$value": "{color.bg-success}",
+        "$value": "{color.success}",
         "$description": "The dot of a success event.",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "dot-warning": {
         "$type": "color",
-        "$value": "{color.bg-warning}",
+        "$value": "{color.warning}",
         "$description": "The dot of a warning event.",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "dot-danger": {
         "$type": "color",
-        "$value": "{color.bg-danger}",
+        "$value": "{color.danger}",
         "$description": "The dot of a danger event.",
         "$extensions": {
           "com.serupa": {
@@ -224,7 +224,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The ring around a horizontal timeline's scrolling box when the keyboard is in it.",
         "$extensions": {
           "com.serupa": {
@@ -234,8 +234,8 @@
       },
       "dot-edge": {
         "$type": "color",
-        "$value": "{color.border-brand}",
-        "$description": "A primary dot's 1px edge (Yellow Light; transparent where the fill is 3:1 on the page)",
+        "$value": "{color.accent}",
+        "$description": "A primary dot's 1px edge: the fill's own color",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--timeline-dot-edge"

@@ -59,7 +59,7 @@
 .srp-image__view { display: block; width: var(--sizing-full); margin: var(--spacing-0); padding: var(--spacing-0); border: var(--spacing-0); border-radius: inherit; background: transparent; cursor: zoom-in; }
 .srp-image__view:focus { outline: none; }
 .srp-image:has(.srp-image__view:focus-visible) { overflow: visible; }
-.srp-image__view:focus-visible { outline: var(--focus-ring-width) solid var(--image-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-image__view:focus-visible { outline: var(--focus-ring-width) solid var(--image-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-image__view .srp-image__img { border-radius: inherit; }
 /* A hairline just inside a loaded photo's edge (picture-edge: black at 10%, white at 10% in dark), so a picture with a
    white or black background keeps its shape on a page of the same color. Not with fit="contain", where the box is

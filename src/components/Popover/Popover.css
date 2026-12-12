@@ -36,7 +36,7 @@
   @starting-style { .srp-popover:not([hidden]):not([data-instant]) { scale: var(--scale-95); } }
 }
 .srp-popover:focus { outline: none; }
-.srp-popover:focus-visible { outline: var(--focus-ring-width) solid var(--popover-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-popover:focus-visible { outline: var(--focus-ring-width) solid var(--popover-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 /* sheet: along the foot of the screen, the screen's width, with rounded top corners and no border under it; its
    padding clears a phone's home bar. It rises from below over motion-enter-md and sinks back over motion-exit-sm
    (reduced motion: the fade alone), and stops 64px short of the top, so the page shows above it. */

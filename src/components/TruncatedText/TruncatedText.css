@@ -17,5 +17,5 @@
 .srp-truncated-text--clamp[data-lines="5"] { --srp-truncated-text-lines: var(--line-clamp-5); }
 .srp-truncated-text--clamp[data-lines="6"] { --srp-truncated-text-lines: var(--line-clamp-6); }
 /* The ring sits inside its edge: the box clips its own text, and a row or cell around it often clips too. */
-.srp-truncated-text:focus-visible { outline: var(--focus-ring-width) solid var(--truncated-text-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-truncated-text:focus-visible { outline: var(--focus-ring-width) solid var(--truncated-text-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 }

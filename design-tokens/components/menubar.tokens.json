@@ -64,7 +64,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The focus ring around a menu's name (3:1 on bg).",
         "$extensions": {
           "com.serupa": {

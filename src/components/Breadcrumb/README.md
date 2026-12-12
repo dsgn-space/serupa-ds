@@ -103,7 +103,7 @@ Each is an optional override: set it on the page, a container or one breadcrumb.
 | `--breadcrumb-text-hover` | `fg` | A link on hover. |
 | `--breadcrumb-text-current` | `fg` | The current page. |
 | `--breadcrumb-separator` | `fg-secondary` | The chevron or slash between items. |
-| `--breadcrumb-focus-ring` | `focus-ring` | The keyboard focus ring. |
+| `--breadcrumb-focus-ring` | `fg-accent` | The keyboard focus ring. |
 | `--breadcrumb-font-size` | `text-sm` | The text (14px). |
 | `--breadcrumb-weight-current` | `font-medium` | The current page's weight (500). |
 | `--breadcrumb-gap` | `spacing-1.5` | Space between an item and a separator (6px). |

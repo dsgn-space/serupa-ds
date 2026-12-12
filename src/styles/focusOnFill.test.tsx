@@ -6,7 +6,7 @@ import { Button } from '../components/Button/Button';
 import { Card } from '../components/Card/Card';
 import { contrast, THEMES } from '../../tools/test/vitest/helpers';
 
-// The focus ring on a strong fill (74): inside .bg-primary, .bg-danger and .bg-bg-inverse it takes the fill's
+// The focus ring on a strong fill (74): inside .bg-accent, .bg-danger and .bg-bg-inverse it takes the fill's
 // own text color, so it stands out from the fill (3:1, WCAG 1.4.11) in every theme. On the page it stays the brand's.
 const root = document.documentElement;
 afterEach(() => root.setAttribute('data-theme', 'blue-light'));
@@ -16,10 +16,10 @@ describe('the focus ring adapts to a strong fill (74)', () => {
     test(`${theme}: a link on the brand, danger and inverse fills shows a ring 3:1 against the fill; a button's own ring, on the page, keeps the brand's`, async () => {
       root.setAttribute('data-theme', theme);
       await render(<div>
-        <div className="bg-bg-brand" id="f-primary"><a href="#a" id="l-primary">On brand</a></div>
-        <div className="bg-bg-danger" id="f-danger"><a href="#b" id="l-danger">On danger</a></div>
+        <div className="bg-accent" id="f-primary"><a href="#a" id="l-primary">On brand</a></div>
+        <div className="bg-danger" id="f-danger"><a href="#b" id="l-danger">On danger</a></div>
         <div className="bg-bg-inverse" id="f-inverse"><a href="#c" id="l-inverse">On inverse</a></div>
-        <Button id="b-page" className="bg-bg-brand">On page</Button>
+        <Button id="b-page" className="bg-accent">On page</Button>
       </div>);
       const ring = (id: string) => getComputedStyle(document.getElementById(id)!).outlineColor;
       const fill = (id: string) => getComputedStyle(document.getElementById(id)!).backgroundColor;
@@ -32,7 +32,7 @@ describe('the focus ring adapts to a strong fill (74)', () => {
       }
       expect(Object.values(ratios).every((r) => r >= 3), JSON.stringify(ratios)).toBe(true);
       const probe = document.body.appendChild(document.createElement('span'));
-      probe.style.color = 'var(--focus-ring)';
+      probe.style.color = 'var(--srp-focus-ring, var(--fg-accent))';
       const brand = getComputedStyle(probe).color;
       probe.remove();
       document.getElementById('b-page')!.focus();
@@ -44,7 +44,7 @@ describe('the focus ring adapts to a strong fill (74)', () => {
     test(`${theme}: a button on a Card or a light bg- box inside a strong fill gets the page's ring back, 3:1 against the card (GR80)`, async () => {
       root.setAttribute('data-theme', theme);
       await render(<div>
-        <div className="bg-bg-brand"><Card id="card"><Button variant="outline" id="b-card">Edit</Button></Card></div>
+        <div className="bg-accent"><Card id="card"><Button variant="outline" id="b-card">Edit</Button></Card></div>
         <div className="bg-bg-inverse"><div className="bg-bg-raised" id="box"><a href="#d" id="l-box">On a light box</a></div></div>
       </div>);
       const ratios: Record<string, number> = {};

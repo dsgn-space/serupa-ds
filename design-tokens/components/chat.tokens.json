@@ -44,7 +44,7 @@
       },
       "failed-border": {
         "$type": "color",
-        "$value": "{color.border-danger}",
+        "$value": "{color.danger}",
         "$description": "The outline of a message that didn't go.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The ring around the focused conversation.",
         "$extensions": {
           "com.serupa": {

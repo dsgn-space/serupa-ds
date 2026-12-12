@@ -54,7 +54,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The panel's focus ring, when it takes focus itself.",
         "$extensions": {
           "com.serupa": {

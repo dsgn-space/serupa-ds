@@ -101,7 +101,7 @@ The field uses Input's tokens. These style the show/hide button; each is an opti
 | `--password-input-toggle-hover` | `fg` | The icon on hover. |
 | `--password-input-toggle-bg-hover` | `bg-control-hover` | The button's background on hover. |
 | `--password-input-toggle-bg-pressed` | `bg-control-pressed` | The show/hide button's background while it's held down, one step past hover. |
-| `--password-input-focus-ring` | `focus-ring` | The button's keyboard focus ring. |
+| `--password-input-focus-ring` | `fg-accent` | The button's keyboard focus ring. |
 | `--password-input-caps` | `fg-tertiary` | The Caps Lock icon (3:1 or more on the field). |
 | `--password-input-toggle-radius` | `radius-inner` | The button's corners (4px). |
 | `--password-input-toggle-padding` | `spacing-1` | Space around the button's icon (4px). |

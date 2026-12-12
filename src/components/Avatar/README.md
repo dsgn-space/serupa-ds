@@ -82,9 +82,9 @@ Each is an optional override: set it on the page, a container or one avatar. The
 | `--avatar-bg` | `bg-neutral` | The background behind initials and the fallback icon. |
 | `--avatar-text` | `fg` | The initials and the fallback icon (4.5:1 on the background). |
 | `--avatar-ring` | `bg` | The ring that separates the status dot from the picture. Unset, it takes the fill behind the avatar (--surface-behind, which the page and every surface set), else surface. |
-| `--avatar-status-online` | `bg-success` | The status dot for status="online". |
-| `--avatar-status-busy` | `bg-danger` | The status dot for status="busy". |
-| `--avatar-status-away` | `bg-warning` | The status dot for status="away". |
+| `--avatar-status-online` | `success` | The status dot for status="online". |
+| `--avatar-status-busy` | `danger` | The status dot for status="busy". |
+| `--avatar-status-away` | `warning` | The status dot for status="away". |
 | `--avatar-status-offline` | `separator-strong` | The status dot for status="offline". |
 | `--avatar-edge` | `separator` | The hairline just inside the photo's edge, so a face on white keeps its shape on a white page. |
 | `--avatar-size-xs` | `spacing-6` | size="xs" (24px). |
