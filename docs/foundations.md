@@ -506,14 +506,14 @@ Rules of thumb:
 
 ## Effects
 
-Effect utilities, as classes in `bundle.css`. Box shadows are tokens in the `shadow` group; opacity uses the `opacity` group. There are no mask, blend-mode, text-shadow or inner-shadow classes (17.0.0): write those properties in your own CSS.
+Effect utilities, as classes in `bundle.css`. Box shadows are tokens in the `shadow` group; the opacity classes hold their numbers, since there are no opacity tokens. There are no mask, blend-mode, text-shadow or inner-shadow classes (17.0.0): write those properties in your own CSS.
 
 **Shadow names.** `shadow-2xs` → `shadow-xs` → `shadow-sm` → `shadow-md` → `shadow-lg` → `shadow-xl` → `shadow-2xl`, all black at 5–25% opacity. Earlier versions of this system used other names: the old `shadow-sm` is now `shadow-xs` (Button uses it, so buttons look the same), and the old bare `shadow` is now `shadow-sm`. `shadow` still works, and `shadow-inner` draws an inner shadow.
 
 | Property | Classes | Tokens |
 | --- | --- | --- |
 | box-shadow | `shadow-2xs` `-xs` `-sm` `-md` `-lg` `-xl` `-2xl` `-none`; rings `ring` (1px) `ring-0` `-1` `-2` `-4` `-8`, `ring-inset`, `ring-offset-0` `-1` `-2` `-4` `-8`; colors `shadow-<color>`, `ring-<color>`, `ring-offset-<color>` for every role, white and black; `shadow-initial` undoes a color class | `shadow-*` |
-| opacity | `opacity-0` … `opacity-100` in 5% steps | `opacity-*` |
+| opacity | `opacity-0` … `opacity-100` in 5% steps | none: each class holds its number |
 
 **Stacking.** A shadow and a ring draw on one element at once: `shadow-md ring-1 ring-border` is a card with a hairline edge.
 
