@@ -301,11 +301,11 @@ export const TOKENS_21 = {
   'surface-brand-subtle-pressed': 'bg-brand-subtle-pressed', 'surface-danger': 'bg-danger',
   'surface-danger-hover': 'bg-danger-hover', 'surface-danger-pressed': 'bg-danger-pressed',
   'surface-danger-subtle': 'bg-danger-subtle', 'surface-danger-subtle-hover': 'bg-danger-subtle-hover',
-  'surface-disabled': 'bg-disabled', 'surface-highlight': 'bg-overlay-hover', 'surface-hover': 'bg-raised-hover',
+  'surface-disabled': 'bg-disabled', 'surface-highlight': 'bg-raised-hover', 'surface-hover': 'bg-raised-hover',
   'surface-info': 'bg-info', 'surface-info-hover': 'bg-info-hover', 'surface-info-subtle': 'bg-info-subtle',
   'surface-info-subtle-hover': 'bg-info-subtle-hover', 'surface-inverse': 'bg-inverse',
-  'surface-pressed': 'bg-raised-pressed', 'surface-raised': 'bg-overlay', 'surface-raised-hover': 'bg-overlay-hover',
-  'surface-raised-pressed': 'bg-overlay-pressed', 'surface-secondary': 'bg-neutral',
+  'surface-pressed': 'bg-raised-pressed', 'surface-raised': 'bg-raised', 'surface-raised-hover': 'bg-raised-hover',
+  'surface-raised-pressed': 'bg-raised-pressed', 'surface-secondary': 'bg-neutral',
   'surface-secondary-hover': 'bg-neutral-hover', 'surface-secondary-pressed': 'bg-neutral-pressed',
   'surface-success': 'bg-success', 'surface-success-hover': 'bg-success-hover',
   'surface-success-subtle': 'bg-success-subtle', 'surface-success-subtle-hover': 'bg-success-subtle-hover',
@@ -337,7 +337,7 @@ export const SPLIT_21 = {
 };
 // A name 20.0.0 gave that 21.0.0 removed, with no deprecated name left: the token that looks the same, and why.
 export const REMOVED_21 = {
-  'surface-highlight-indicator': ['bg-overlay-hover', 'removed: the bar at the start of a highlighted item matched the highlight, `--bg-overlay-hover`, and with more contrast it is `--fg`. Check whether this one needs a bar at all'],
+  'surface-highlight-indicator': ['bg-raised-hover', 'removed: the bar at the start of a highlighted item matched the highlight, `--bg-raised-hover`, and with more contrast it is `--fg`. Check whether this one needs a bar at all'],
 };
 // The utility class families made from every color token (tools/utilities/families.mjs: bg-surface-brand).
 const COLOR_CLASSES = 'text|decoration|bg|border|divide|outline|shadow|ring-offset|ring|accent|caret|scrollbar-thumb|scrollbar-track|fill|stroke';
@@ -912,7 +912,7 @@ export const TRANSFORMS = [
   },
   {
     version: '21.0.0', id: 'token-names-bg-fg-border', exts: ALL,
-    title: 'Color tokens are bg-, fg- and border-: `--surface` is `--bg-raised`, `--text` `--fg`, `--surface-raised` `--bg-overlay`, `--text-muted` `--fg-muted`, `--field` `--bg-control`, `--field-border` `--border-control`, and 80 more (the CSS variable, `color.<name>` and the utility classes: `bg-surface-raised` is `bg-bg-overlay`)',
+    title: 'Color tokens are bg-, fg- and border-: `--surface` is `--bg-raised`, `--text` `--fg`, `--surface-raised` `--bg-raised`, `--text-muted` `--fg-muted`, `--field` `--bg-control`, `--field-border` `--border-control`, and 80 more (the CSS variable, `color.<name>` and the utility classes: `bg-surface-raised` is `bg-bg-raised`)',
     run(src) {
       let count = 0;
       const notes = [];

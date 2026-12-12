@@ -53,7 +53,7 @@
     "bg-raised": {
       "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. Cards, panels and bars on the page, and everything that floats: menus, popovers, listboxes, dialogs, drawers and toasts (white light, zinc-800 dark). Two steps above `bg` in dark, with a border or shadow in light; what floats adds a separator hairline and its shadow.",
+      "$description": "Alias. Cards, panels and bars on the page, and everything that floats: menus, popovers, listboxes, dialogs, drawers and toasts (white light, zinc-900 dark, zinc-800 with more contrast). One step above `bg` in dark, with a border or shadow in light; what floats adds a separator hairline and its shadow.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-raised"
@@ -77,36 +77,6 @@
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-raised-pressed"
-        }
-      }
-    },
-    "bg-overlay": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. On its way out: the same as `bg-raised`, which floating surfaces now use too. Serupa's components no longer read it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-overlay"
-        }
-      }
-    },
-    "bg-overlay-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. On its way out: the same as `bg-raised-hover`. Serupa's components no longer read it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-overlay-hover"
-        }
-      }
-    },
-    "bg-overlay-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. On its way out: the same as `bg-raised-pressed`. Serupa's components no longer read it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-overlay-pressed"
         }
       }
     },

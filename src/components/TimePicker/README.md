@@ -44,7 +44,7 @@ Drawn from the `Disabled` story.
 | State | Look |
 | --- | --- |
 | Rest | `field` background, 1px `border-control`, the clock button in `fg-muted` |
-| Hover | `border-control-hover`; the clock button under the pointer takes a `bg-overlay-hover` fill, `bg-overlay-pressed` while pressed |
+| Hover | `border-control-hover`; the clock button under the pointer takes a `bg-raised-hover` fill, `bg-raised-pressed` while pressed |
 | Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `bg-control-disabled` background, no hover change; still focusable and selectable; the clock button is off with a plain cursor, so the list of times doesn't open |

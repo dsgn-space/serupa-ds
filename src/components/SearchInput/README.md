@@ -44,7 +44,7 @@ Drawn from the `Invalid` story.
 | State | Look |
 | --- | --- |
 | Rest | `field` background, 1px `border-control`, the search icon in `fg-muted` |
-| Hover | `border-control-hover`; the × that clears it takes a `bg-overlay-hover` fill under the pointer |
+| Hover | `border-control-hover`; the × that clears it takes a `bg-raised-hover` fill under the pointer |
 | Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
 | Loading | A small Loader in the search icon's place, announced as `loadingLabel` |
 | Invalid | `danger` border, and a `danger` focus ring |

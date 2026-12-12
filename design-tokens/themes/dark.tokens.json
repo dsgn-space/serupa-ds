@@ -52,8 +52,8 @@
     },
     "bg-raised": {
       "$type": "color",
-      "$value": "{color.zinc-800}",
-      "$description": "Alias. Cards, panels and bars on the page, and everything that floats: menus, popovers, listboxes, dialogs, drawers and toasts (white light, zinc-800 dark). Two steps above `bg` in dark, with a border or shadow in light; what floats adds a separator hairline and its shadow.",
+      "$value": "{color.zinc-900}",
+      "$description": "Alias. Cards, panels and bars on the page, and everything that floats: menus, popovers, listboxes, dialogs, drawers and toasts (white light, zinc-900 dark, zinc-800 with more contrast). One step above `bg` in dark, with a border or shadow in light; what floats adds a separator hairline and its shadow.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-raised"
@@ -62,7 +62,7 @@
     },
     "bg-raised-hover": {
       "$type": "color",
-      "$value": "{color.zinc-700}",
+      "$value": "{color.zinc-800}",
       "$description": "Alias. A row or item on a raised surface under the pointer: a List, Table or Sidebar row, a TreeView item, the highlighted Menu item or Select option.",
       "$extensions": {
         "com.serupa": {
@@ -72,41 +72,11 @@
     },
     "bg-raised-pressed": {
       "$type": "color",
-      "$value": "{color.zinc-600}",
+      "$value": "{color.zinc-700}",
       "$description": "Alias. A row or item on a raised surface held down: one step past `bg-raised-hover`.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-raised-pressed"
-        }
-      }
-    },
-    "bg-overlay": {
-      "$type": "color",
-      "$value": "{color.zinc-800}",
-      "$description": "Alias. On its way out: the same as `bg-raised`, which floating surfaces now use too. Serupa's components no longer read it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-overlay"
-        }
-      }
-    },
-    "bg-overlay-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-700}",
-      "$description": "Alias. On its way out: the same as `bg-raised-hover`. Serupa's components no longer read it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-overlay-hover"
-        }
-      }
-    },
-    "bg-overlay-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-600}",
-      "$description": "Alias. On its way out: the same as `bg-raised-pressed`. Serupa's components no longer read it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-overlay-pressed"
         }
       }
     },

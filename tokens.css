@@ -10,9 +10,6 @@
   --bg-raised: var(--white);
   --bg-raised-hover: var(--zinc-100);
   --bg-raised-pressed: var(--zinc-200);
-  --bg-overlay: var(--white);
-  --bg-overlay-hover: var(--zinc-100);
-  --bg-overlay-pressed: var(--zinc-200);
   --bg-control: var(--white);
   --bg-control-hover: #0000000a;
   --bg-control-pressed: #00000014;
@@ -398,9 +395,6 @@
   --bg-raised: var(--white);
   --bg-raised-hover: var(--zinc-100);
   --bg-raised-pressed: var(--zinc-200);
-  --bg-overlay: var(--white);
-  --bg-overlay-hover: var(--zinc-100);
-  --bg-overlay-pressed: var(--zinc-200);
   --bg-control: var(--white);
   --bg-control-hover: #0000000a;
   --bg-control-pressed: #00000014;
@@ -518,12 +512,9 @@
   --bg-hover: var(--zinc-900);
   --bg-pressed: var(--zinc-800);
   --bg-disabled: var(--zinc-800);
-  --bg-raised: var(--zinc-800);
-  --bg-raised-hover: var(--zinc-700);
-  --bg-raised-pressed: var(--zinc-600);
-  --bg-overlay: var(--zinc-800);
-  --bg-overlay-hover: var(--zinc-700);
-  --bg-overlay-pressed: var(--zinc-600);
+  --bg-raised: var(--zinc-900);
+  --bg-raised-hover: var(--zinc-800);
+  --bg-raised-pressed: var(--zinc-700);
   --bg-control: #ffffff0d;
   --bg-control-hover: #ffffff14;
   --bg-control-pressed: #ffffff1f;
@@ -677,12 +668,9 @@
   --bg-hover: light-dark(var(--zinc-100), var(--zinc-900));
   --bg-pressed: light-dark(var(--zinc-200), var(--zinc-800));
   --bg-disabled: light-dark(var(--zinc-100), var(--zinc-800));
-  --bg-raised: light-dark(var(--white), var(--zinc-800));
-  --bg-raised-hover: light-dark(var(--zinc-100), var(--zinc-700));
-  --bg-raised-pressed: light-dark(var(--zinc-200), var(--zinc-600));
-  --bg-overlay: light-dark(var(--white), var(--zinc-800));
-  --bg-overlay-hover: light-dark(var(--zinc-100), var(--zinc-700));
-  --bg-overlay-pressed: light-dark(var(--zinc-200), var(--zinc-600));
+  --bg-raised: light-dark(var(--white), var(--zinc-900));
+  --bg-raised-hover: light-dark(var(--zinc-100), var(--zinc-800));
+  --bg-raised-pressed: light-dark(var(--zinc-200), var(--zinc-700));
   --bg-control: light-dark(var(--white), #ffffff0d);
   --bg-control-hover: light-dark(#0000000a, #ffffff14);
   --bg-control-pressed: light-dark(#00000014, #ffffff1f);
@@ -1424,9 +1412,9 @@
 [data-theme$="-light"] { color-scheme: light; }
 [data-theme$="-dark"] { color-scheme: dark; }
 [data-contrast="more"]:not(#srp-more), [data-contrast="more"] [data-mode]:not(#srp-more) {
-  --bg-raised: light-dark(var(--white), var(--zinc-900));
-  --bg-raised-hover: light-dark(var(--zinc-100), var(--zinc-800));
-  --bg-raised-pressed: light-dark(var(--zinc-200), var(--zinc-700));
+  --bg-raised: light-dark(var(--white), var(--zinc-800));
+  --bg-raised-hover: light-dark(var(--zinc-100), var(--zinc-700));
+  --bg-raised-pressed: light-dark(var(--zinc-200), var(--zinc-600));
   --bg-control-sunken: light-dark(var(--zinc-200), var(--zinc-700));
   --bg-control-sunken-hover: light-dark(var(--zinc-300), var(--zinc-600));
   --bg-control-sunken-pressed: light-dark(var(--zinc-400), var(--zinc-500));
@@ -1497,9 +1485,9 @@
 }
 @media (prefers-contrast: more) {
 :root:not([data-contrast="normal"]):not(#srp-more), :root:not([data-contrast="normal"]) [data-mode]:not([data-contrast="normal"], [data-contrast="normal"] *, #srp-more) {
-  --bg-raised: light-dark(var(--white), var(--zinc-900));
-  --bg-raised-hover: light-dark(var(--zinc-100), var(--zinc-800));
-  --bg-raised-pressed: light-dark(var(--zinc-200), var(--zinc-700));
+  --bg-raised: light-dark(var(--white), var(--zinc-800));
+  --bg-raised-hover: light-dark(var(--zinc-100), var(--zinc-700));
+  --bg-raised-pressed: light-dark(var(--zinc-200), var(--zinc-600));
   --bg-control-sunken: light-dark(var(--zinc-200), var(--zinc-700));
   --bg-control-sunken-hover: light-dark(var(--zinc-300), var(--zinc-600));
   --bg-control-sunken-pressed: light-dark(var(--zinc-400), var(--zinc-500));

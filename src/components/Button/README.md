@@ -71,8 +71,8 @@ When an action succeeds (`success`), a check takes the loader's place for a mome
 | `variant` | Looks | Use for |
 | --- | --- | --- |
 | `primary` *(default)* | Solid `primary`, `fg-on-brand` text | The one main action in a view. |
-| `secondary` | `primary` outline and text on `bg-overlay`; `bg-brand-subtle` tint on hover | Alternative actions beside a primary: on-brand, a step quieter. |
-| `outline` | `bg-overlay` with a `border` | Neutral actions, toolbars, "Cancel". |
+| `secondary` | `primary` outline and text on `bg-raised`; `bg-brand-subtle` tint on hover | Alternative actions beside a primary: on-brand, a step quieter. |
+| `outline` | `bg-raised` with a `border` | Neutral actions, toolbars, "Cancel". |
 | `ghost` | No fill until hover | Low-emphasis actions, icon buttons in dense UI. |
 | `link` | `primary` text, underline on hover | Inline actions that read like a link. |
 
@@ -368,7 +368,7 @@ Every value comes from a token. Colors, spacing, sizes, borders and micro-intera
 
 | Part | Tokens |
 | --- | --- |
-| Colors | `primary`, `bg-brand-hover`, `fg-on-brand`, `secondary`, `bg-neutral-hover`, `bg-overlay`, `text`, `border`, `danger`, `bg-danger-hover`, `fg-on-status`, `bg-danger-subtle`, `bg-danger-subtle-hover`, `fg-danger`, `border-danger`, `focus-ring` |
+| Colors | `primary`, `bg-brand-hover`, `fg-on-brand`, `secondary`, `bg-neutral-hover`, `bg-raised`, `text`, `border`, `danger`, `bg-danger-hover`, `fg-on-status`, `bg-danger-subtle`, `bg-danger-subtle-hover`, `fg-danger`, `border-danger`, `focus-ring` |
 | Height | `control-height-sm` / `control-height-md` / `control-height-lg` (shared with every control, so a Button lines up with an Input) |
 | Padding, gap, icon size | `spacing-2` / `spacing-3` / `spacing-5`; `spacing-1`, `spacing-1.5`, `spacing-2`; `spacing-3.5`, `spacing-4`, `spacing-5` |
 | Type | `font-sans`, `font-medium`, `tracking-normal`, `text-xs`, `text-sm`, `text-base` (each with its `--line-height`) |

@@ -125,13 +125,10 @@ Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `bor
 | `bg-sunken` | `zinc-50` | `black` | Recessed areas, a step below the page: secondary panels, table headers, filled Cards, wells. |
 | `bg` | `white` | `zinc-950` | The page itself (the `<html>` and `<body>` background, and a `data-mode` or `data-theme` section's). |
 | `bg-hover`, `bg-pressed` | `zinc-100`, `zinc-200` | `zinc-900`, `zinc-800` | An item on the page under the pointer and held down. |
-| `bg-raised` | `white` | `zinc-800` | Cards, panels and bars on the page, and what floats above it: Menu, Popover, Dialog, Drawer, Toast, Tour and the picker lists. In light a border or shadow carries the lift, in dark the lighter fill; what floats adds a `border-raised` edge and its shadow. |
-| `bg-raised-hover` | `zinc-100` | `zinc-700` | A row or item under the pointer, a striped row (List, Table, InlineEdit), a Sidebar, Navbar or TreeView item, the highlighted Menu item or Select option. Gray text in such a row reads `fg-secondary`. |
-| `bg-raised-pressed` | `zinc-200` | `zinc-600` | A row, tab, day, page button or menu item held down: one step past `bg-raised-hover`. |
+| `bg-raised` | `white` | `zinc-900` | Cards, panels and bars on the page, and what floats above it: Menu, Popover, Dialog, Drawer, Toast, Tour and the picker lists. In light a border or shadow carries the lift, in dark the lighter fill; what floats adds a `border-raised` edge and its shadow. |
+| `bg-raised-hover` | `zinc-100` | `zinc-800` | A row or item under the pointer, a striped row (List, Table, InlineEdit), a Sidebar, Navbar or TreeView item, the highlighted Menu item or Select option. Gray text in such a row reads `fg-secondary`. |
+| `bg-raised-pressed` | `zinc-200` | `zinc-700` | A row, tab, day, page button or menu item held down: one step past `bg-raised-hover`. |
 | `bg-disabled` | `zinc-100` | `zinc-800` | The fill of a disabled control that has one (a checked box, a switch track). |
-| `bg-overlay` | `white` | `zinc-800` | On its way out: the same as `bg-raised`. Serupa's components no longer read it. |
-| `bg-overlay-hover` | `zinc-100` | `zinc-700` | On its way out: the same as `bg-raised-hover`. |
-| `bg-overlay-pressed` | `zinc-200` | `zinc-600` | On its way out: the same as `bg-raised-pressed`. |
 | `bg-control` | `white` | white at 5% | The fill of a field or control: inputs, selects, FileUpload's drop zone, the selected segment, a secondary or outline Button. Translucent in dark, so it sits a step above whatever surface it is on, from a black recess to a `zinc-800` overlay. |
 | `bg-control-hover`, `bg-control-pressed` | black at 4%, 8% | white at 8%, 12% | A control under the pointer and held down (FileUpload, a Checkbox or Radio box, a button inside a field). Translucent, so they darken or lighten the fill under them. |
 | `bg-control-disabled` | black at 4% | white at 3% | A disabled or read-only field or control. Read-only keeps `border-control` and `fg` (gray extras in `fg-secondary`); disabled takes `fg-muted`. |
@@ -556,7 +553,7 @@ The levels are numbered from the page (0) and named for their surface token: sun
 | -1 · Sunken | Wells, side panels, table headers, filled Cards, SegmentedControl's track | `bg-sunken`: zinc-50 / black, a step below the page | none | none, or `shadow-inner` for an input well |
 | 0 · Page | The page itself | `bg`: white / zinc-950 | `border` between regions | none |
 | 1 · Raised | Outline Cards, Navbar, Sidebar, tables, Buttons, inputs | `bg-raised`: white / zinc-900 (fields and controls: `bg-control`, translucent) | `border` (fields: `border-control`) | `shadow-xs` |
-| 2 · Overlay, lifted | Elevated Cards | `bg-raised`: white / zinc-800 | `border` | `shadow-md` |
+| 2 · Overlay, lifted | Elevated Cards | `bg-raised`: white / zinc-900 | `border` | `shadow-md` |
 | 3 · Overlay, floating | Menu, Popover, Combobox, DatePicker and TimePicker lists, Toast | `bg-raised` | `border-raised` | `shadow-lg` |
 | 4 · Overlay, modal | Dialog and Drawer, over the `backdrop` | `bg-raised` | `border-raised` | `shadow-xl` |
 | Inverse | Tooltip | `bg-inverse` | none | `shadow-md` |
@@ -570,7 +567,7 @@ The levels are numbered from the page (0) and named for their surface token: sun
 
 **Light and dark**
 
-In light themes, shadows and edges carry the lift: the page, cards and overlays are all white, and only recessed areas are `zinc-50`. In dark themes (a `zinc-950` page, `zinc-800` cards and overlays, a black recess), shadows hardly show, so the lighter surface and its edge (`border-raised`, `zinc-700`) carry the lift. Because the tokens change with the theme, the same classes work in both: `bg-bg-raised border border-border-raised shadow-lg` is a correct floating panel in every theme.
+In light themes, shadows and edges carry the lift: the page, cards and overlays are all white, and only recessed areas are `zinc-50`. In dark themes (a `zinc-950` page, `zinc-900` cards and overlays, a black recess), shadows hardly show, so the lighter surface and its edge (`border-raised`, `zinc-700`) carry the lift. Because the tokens change with the theme, the same classes work in both: `bg-bg-raised border border-border-raised shadow-lg` is a correct floating panel in every theme.
 
 In forced-colors mode, backgrounds and shadows are replaced, so only the edge survives. Every floating surface has a real border for that reason; keep it if you restyle one.
 

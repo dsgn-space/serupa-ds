@@ -63,7 +63,7 @@ Drawn from the `FooterLayouts` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `surface` with a `border` border and `shadow-xs` (outline); `bg-overlay` with `shadow-md` and a `border-raised` edge (elevated: the edge only shows in dark); `bg-sunken` (filled), with a `border` edge in dark only, where that fill is the page's own |
+| Rest | `surface` with a `border` border and `shadow-xs` (outline); `bg-raised` with `shadow-md` and a `border-raised` edge (elevated: the edge only shows in dark); `bg-sunken` (filled), with a `border` edge in dark only, where that fill is the page's own |
 | Hover (a linked card) | A `border-strong` border |
 | Focus (a linked card) | From the keyboard: a 2px `focus-ring` outline, 2px outside the card |
 

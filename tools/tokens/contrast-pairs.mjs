@@ -8,11 +8,9 @@ const LISTED = [
   ['fg', 'bg', 4.5, 'Body text'],
   ['fg', 'bg-sunken', 4.5, 'Body text on a muted surface'],
   ['fg', 'bg-raised', 4.5, 'Body text on a raised card'],
-  ['fg', 'bg-overlay', 4.5, 'Body text in a popover or dialog'],
   ['fg-muted', 'bg', 4.5, 'Muted text'],
   ['fg-muted', 'bg-sunken', 4.5, 'Muted text on a muted surface'],
   ['fg-muted', 'bg-raised', 4.5, 'Muted text on a raised card'],
-  ['fg-muted', 'bg-overlay', 4.5, 'Muted text in a popover or dialog'],
   ['fg-inverse', 'bg-inverse', 4.5, 'Text on an inverse surface (Tooltip)'],
   ['fg', 'bg-neutral', 4.5, 'Secondary button text'],
   ['fg', 'bg-neutral-hover', 4.5, 'Secondary button text on hover'],
@@ -43,7 +41,6 @@ const LISTED = [
   ['fg-on-status', 'bg-danger-pressed', 4.5, 'Danger button text while held down'],
   ['fg-danger', 'bg', 4.5, 'Error text'],
   ['fg-danger', 'bg-sunken', 4.5, 'Error text on a muted surface'],
-  ['fg-danger', 'bg-overlay', 4.5, 'Error text in a popover or dialog'],
   ['fg-danger', 'bg-danger-subtle', 4.5, 'Error text on its tint (Alert)'],
   ['fg-danger', 'bg-danger-subtle-hover', 4.5, 'A destructive button\'s text while held down'],
   ['fg-success', 'bg', 4.5, 'Success text'],
@@ -66,7 +63,6 @@ const LISTED = [
   ['fg-on-status', 'bg-info-hover', 4.5, 'Text on an info fill on hover'],
   ['bg-info', 'bg', 3, 'An info icon or fill on the page (a graphic, WCAG 1.4.11; info text uses fg-info)'],
   ['bg-info', 'bg-raised', 3, 'An info fill on a raised card (a dark theme lightens the light theme\'s sky-700 only this far)'],
-  ['fg-brand', 'bg-overlay', 4.5, 'Brand text and icons in a popover or dialog (a Select\'s tick, a link in a Dialog)'],
   ['fg-brand', 'bg-raised', 4.5, 'Brand text and icons on a raised card'],
   ['border-danger', 'bg', 3, 'Destructive secondary button border'],
   // The resting control border (border-control) is soft by design (black at 15% in light, white at 15% in dark, so it
@@ -89,11 +85,9 @@ const LISTED = [
   ['fg', 'bg-control', 4.5, 'Text in a field on a raised surface'],
   ['fg-muted', 'bg', 3, 'Anything disabled: its text, icon or mark'],
   ['fg-muted', 'bg-raised', 3, 'A disabled item on a raised card'],
-  ['fg-muted', 'bg-overlay', 3, 'A disabled item in a menu or list box'],
   ['fg-muted', 'bg-disabled', 3, 'The mark on a disabled control\'s fill (a checked box, a switch\'s thumb)'],
   ['fg-muted', 'bg-control-disabled', 3, 'Text in a disabled field'],
   ['focus-ring', 'bg', 3, 'Focus ring'],
-  ['focus-ring', 'bg-overlay', 3, 'Focus ring in a popover or dialog'],
   ['chart-1', 'bg', 3, 'Chart series 1'],
   ['chart-1', 'bg-raised', 3, 'Chart series 1 on a raised card'],
   ['chart-2', 'bg', 3, 'Chart series 2'],
@@ -123,7 +117,6 @@ const LISTED = [
   ['bg-danger', 'bg-sunken', 3, 'A Meter fill in danger on a muted surface'],
   ['border-control', 'bg-sunken', 1.3, 'A field border on a muted surface, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
   ['border-control', 'bg-raised', 1.3, 'A field border on a raised card, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
-  ['border-control', 'bg-overlay', 1.3, 'A field border in a dialog or popover, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
   ['border-control', 'bg-brand-subtle', 1.25, 'A field border on a primary-subtle row or zone, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields (the floor is the lowest theme, Cyan Dark at 1.28)'],
   ['border-strong', 'bg-sunken', 1.3, 'A control edge, or a Meter track edge, on a muted surface, soft by design'],
   ['border-strong', 'bg-raised', 1.3, 'A control edge, or a Meter track edge, on a raised card, soft by design'],
@@ -133,8 +126,6 @@ const LISTED = [
   ['focus-ring', 'bg-brand-subtle', 3, 'The focus ring on a primary-subtle highlight (a selected row or option)'],
   ['fg-danger', 'bg-raised', 4.5, 'An error message on a raised card'],
   ['fg-brand', 'bg-brand-subtle', 3, 'A primary icon, border or check on a primary-subtle highlight'],
-  ['fg-muted', 'bg-overlay', 4.5, 'A placeholder in a field in a dialog'],
-  ['border-danger', 'bg-overlay', 3, 'A danger border in a dialog or popover'],
   ['border-danger', 'bg-raised', 3, 'A danger border on a raised card'],
   ['fg-muted', 'bg-neutral', 3, 'A muted icon on a secondary fill (IconTile, EmptyState): icons only, not text'],
 ];
@@ -142,10 +133,10 @@ const LISTED = [
 // A `bg-brand` fill with no text on it (a checked box, a Switch that's on, a Progress, Slider or Meter fill, the selected
 // day) is 3:1 on each of these (WCAG 1.4.11), or the theme gives it a `border-brand` that is: Yellow Light's yellow 500
 // is 1.9:1 on white inside a yellow 700 edge. tools/test/foundation.mjs checks it in every theme.
-export const FILL_SURFACES = ['bg', 'bg-raised', 'bg-overlay', 'bg-sunken'];
+export const FILL_SURFACES = ['bg', 'bg-raised', 'bg-sunken'];
 
 // The surfaces a translucent control fill (bg-control and its states) sits on: the page, a card, an overlay and a recess.
-export const CONTROL_SURFACES = ['bg', 'bg-raised', 'bg-overlay', 'bg-sunken'];
+export const CONTROL_SURFACES = ['bg', 'bg-raised', 'bg-sunken'];
 
 /** @type {Array<[string, string, number, string] | [string, string, number, string, string]>} */
 export const PAIRS = LISTED.flatMap((p) => /** @type {Array<[string, string, number, string] | [string, string, number, string, string]>} */ (p[1].startsWith('bg-control')

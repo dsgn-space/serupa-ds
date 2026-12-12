@@ -127,12 +127,12 @@ describe('Card', () => {
     document.documentElement.setAttribute('data-theme', 'blue-light');
   });
 
-  test('elevated in dark: the raised surface (zinc-800), as an outline card, with the same border edge and a shadow, in every dark theme', async () => {
+  test('elevated in dark: the raised surface (zinc-900), as an outline card, with the same border edge and a shadow, in every dark theme', async () => {
     await render(<Variants />);
     for (const th of THEMES.filter((t) => t.endsWith('-dark'))) {
       document.documentElement.setAttribute('data-theme', th);
       const e = css(el('el'));
-      expect([th, e.backgroundColor, e.borderTopColor]).toEqual([th, color('var(--zinc-800)'), color('var(--separator)')]);
+      expect([th, e.backgroundColor, e.borderTopColor]).toEqual([th, color('var(--bg-raised)'), color('var(--separator)')]);
       expect(e.backgroundColor).toBe(color('var(--bg-raised)'));
       expect(e.boxShadow).not.toBe('none');
     }

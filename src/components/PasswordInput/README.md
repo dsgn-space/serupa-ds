@@ -48,7 +48,7 @@ Drawn from the `CapsLockOn` story.
 | State | Look |
 | --- | --- |
 | Rest | `field` background, 1px `border-control`, the eye button in `fg-muted` |
-| Hover | `border-control-hover`; the eye under the pointer takes a `bg-overlay-hover` fill, `bg-overlay-pressed` while pressed |
+| Hover | `border-control-hover`; the eye under the pointer takes a `bg-raised-hover` fill, `bg-raised-pressed` while pressed |
 | Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
 | Caps Lock on | While it has focus, a caps-lock icon shows before the eye |
 | Invalid | `danger` border, and a `danger` focus ring |
