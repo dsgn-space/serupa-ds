@@ -4,28 +4,18 @@
     "color": {
       "track": {
         "$type": "color",
-        "$value": "{color.bg-control-sunken}",
-        "$description": "The empty part of the bar: the shared `track` gray, Apple's level (zinc-200 in light, zinc-700 in dark), with no edge.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The empty part of the bar: the `fill-secondary` layer, with no edge.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--progress-track"
           }
         }
       },
-      "track-border": {
-        "$type": "color",
-        "$value": "{color.bg-control-sunken}",
-        "$description": "The bar's 1px edge: the track's own color by default, so no edge shows; set it to outline the bar.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--progress-track-border"
-          }
-        }
-      },
       "ring-track": {
         "$type": "color",
-        "$value": "{color.bg-control-sunken}",
-        "$description": "The ring's empty part: the shared `track` gray, as the bar's (zinc-200 in light, zinc-700 in dark). The arc runs along the page on both sides, so it keeps 3:1 there.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The ring's empty part: the `fill-secondary` layer, as the bar's.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--progress-ring-track"

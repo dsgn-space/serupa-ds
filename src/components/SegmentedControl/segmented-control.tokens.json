@@ -4,21 +4,11 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg-control-sunken}",
-        "$description": "The track behind the segments: the same track color as Switch and Slider (zinc-200 in light, zinc-700 in dark).",
+        "$value": "{color.fill-secondary}",
+        "$description": "The track behind the segments: the `fill-secondary` layer, as Slider's and Progress's, with no border.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--segmented-control-bg"
-          }
-        }
-      },
-      "border": {
-        "$type": "color",
-        "$value": "{color.separator-strong}",
-        "$description": "The control's outline: the same soft hairline as a form field's (under 3:1 by design, as field-border is; more contrast brings back 3:1).",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--segmented-control-border"
           }
         }
       },

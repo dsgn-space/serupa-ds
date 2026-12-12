@@ -360,10 +360,10 @@ describe('Slider', () => {
     expect(now('rtl')).toBe(90);
   });
 
-  test('the track is Switch\'s, Meter\'s and Progress\'s: the shared light gray track, with no edge, not a dark bar', async () => {
+  test('the track is the fill-secondary layer, as Progress\'s, with no edge', async () => {
     await setup();
     const t = css(el('one').querySelector(':scope > div'));
-    expect([t.backgroundColor, t.boxShadow]).toEqual([color('var(--bg-control-sunken)'), 'none']);
+    expect([t.backgroundColor, t.boxShadow]).toEqual([color('var(--fill-secondary)'), 'none']);
   });
 
   test('marks on the light track: a tick on the fill is a cut in the field\'s color, one past it a line in border-strong', async () => {

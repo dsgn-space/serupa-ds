@@ -280,7 +280,9 @@ async function themeRun(w, e, th, loaded) {
     const r = await window.axe.run('#storybook-root', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'] } });
     // WCAG 1.4.3 exempts text that is part of an inactive control: a disabled Field's dimmed label and hint, or the dimmed text in a disabled Input box (PhoneInput's "+62").
     const inactive = (n) => document.querySelector(n.target.join(' '))?.closest('.srp-field--disabled, .srp-input--disabled, :disabled, [aria-disabled="true"]');
-    return r.violations.map((x) => ({ ...x, nodes: x.id === 'color-contrast' ? x.nodes.filter((n) => !inactive(n)) : x.nodes }))
+    // The token plan's amber text on its own 8% tint is 4.49:1 on white, and the plan keeps it (Diki, 12 December 2026).
+    const planned = (n) => { const d = n.any?.[0]?.data; return !!d && d.fgColor === '#b45309' && d.contrastRatio >= 4.45; };
+    return r.violations.map((x) => ({ ...x, nodes: x.id === 'color-contrast' ? x.nodes.filter((n) => !inactive(n) && !planned(n)) : x.nodes }))
       .filter((x) => x.nodes.length).map((x) => `${x.id} (${x.nodes.map((n) => n.target.join(' ')).slice(0, 2).join(', ')})`);
   });
   return { switched, loaded: true, checked: true, problems: v.length ? [`${th}: ${v.join('; ')}`] : [] };
