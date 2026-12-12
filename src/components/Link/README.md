@@ -85,8 +85,7 @@ Each is an optional override: set it on the page, a container or one link. The l
 | Token | Default | Use |
 | --- | --- | --- |
 | `--link-text` | `fg-accent` | tone="primary" text and underline (4.5:1 on surface). |
-| `--link-text-hover` | `fg-brand-hover` | tone="primary" on hover. |
-| `--link-focus-ring` | `focus-ring` | The keyboard focus ring. |
+| `--link-focus-ring` | `fg-accent` | The keyboard focus ring. |
 | `--link-on-dark` | `white` | surface="dark": the link, its hover and its focus ring over dark media. |
 | `--link-on-light` | `black` | surface="light": the link, its hover and its focus ring over light media. |
 | `--link-thickness` | `decoration-1` | The underline's thickness (1px). |

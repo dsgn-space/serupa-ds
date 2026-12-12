@@ -4,7 +4,7 @@
     "color": {
       "fill": {
         "$type": "color",
-        "$value": "{color.bg-warning}",
+        "$value": "{color.warning}",
         "$description": "A star's filled part (3:1 on the page).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "invalid": {
         "$type": "color",
-        "$value": "{color.bg-danger}",
+        "$value": "{color.danger}",
         "$description": "The empty stars' color when invalid (3:1 on the page), so the error shows on the stars as well as in the Field's message.",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The ring around the focused star.",
         "$extensions": {
           "com.serupa": {

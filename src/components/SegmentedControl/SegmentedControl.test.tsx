@@ -79,11 +79,11 @@ describe('SegmentedControl', () => {
     await expect.poll(() => off('per')).toEqual([0, 0]);
   });
 
-  test('the segments are 2px apart, the same as the track\'s padding around them, and the selection still sits on its segment', async () => {
+  test('the segments are 2px apart, 3px in from the track\'s edge (its padding and the 1px where its border was), and the selection still sits on its segment', async () => {
     await render(<Col><Period /></Col>);
     const e = el('per'), it = items('per'), pad = parseFloat(getComputedStyle(e).paddingLeft);
     const gaps = it.slice(1).map((b, i) => Math.round((b.getBoundingClientRect().left - it[i]!.getBoundingClientRect().right) * 100) / 100);
-    expect([pad, gaps]).toEqual([2, [2, 2, 2]]);
+    expect([pad, gaps]).toEqual([3, [2, 2, 2]]);
     await expect.poll(() => off('per')).toEqual([0, 0]);
   });
 
@@ -279,7 +279,6 @@ describe('SegmentedControl', () => {
       await settled();
       const bg = css(e).backgroundColor;
       const pairs: Array<[string, string, string, number]> = [
-        ['outline on page, soft by design like a field\'s', css(e).borderTopColor, 'var(--bg-raised)', 1.3],
         ['label on bg', css(seg('per', 'day')).color, bg, 4.5],
         ['selected label', css(e.querySelector('[aria-checked=true]')).color, css(indi).backgroundColor, 4.5],
         ['selection outline on bg, soft by design', css(indi).borderTopColor, bg, 1.2],
@@ -287,16 +286,14 @@ describe('SegmentedControl', () => {
       for (const [k, fg, on, min] of pairs) { const r = contrast(fg, on); n++; if (r < min) low.push(`${th} ${k} ${r.toFixed(2)}`); }
     }
     expect(low).toEqual([]);
-    expect(n).toBe(24);
-    // The outline is a form field's, and more contrast brings back 3:1, as for fields.
-    expect(css(e).borderTopColor).toBe(color('var(--separator-strong)'));
+    expect(n).toBe(18);
+    // The track has no border (fill-secondary, as Slider's and Progress's).
+    expect(css(e).borderTopWidth).toBe('0px');
     document.documentElement.setAttribute('data-contrast', 'more');
     try {
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);
         void css(e).color; await settled();
-        const r = contrast(css(e).borderTopColor, 'var(--bg-raised)');
-        if (r < 3) low.push(`more contrast, ${th} ${r.toFixed(2)}`);
         // A label beside the selection sits on the track: 4.5:1 on it with more contrast too.
         const other = [...e.querySelectorAll('button')].find((b) => b.getAttribute('aria-checked') !== 'true' && b.getAttribute('aria-pressed') !== 'true')!;
         const t = contrast(css(other).color, css(e).backgroundColor, 'var(--bg-raised)');
@@ -331,7 +328,7 @@ describe('SegmentedControl', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const r = contrast(css(el('bad')).borderTopColor, 'var(--bg-raised)'); if (r < 3) low.push(`${th}: ${r.toFixed(2)}`);
+      const r = contrast(/rgba?\([^)]*\)/.exec(css(el('bad')).boxShadow)![0], 'var(--bg-raised)'); if (r < 3) low.push(`${th}: ${r.toFixed(2)}`);
     }
     document.documentElement.removeAttribute('data-theme');
     expect(low).toEqual([]);
@@ -365,12 +362,12 @@ describe('SegmentedControl', () => {
     expect(await press(sel, look)).toEqual(rest);
   });
 
-  test('the track is Switch\'s and Slider\'s track color in every theme, and in a dark theme the selected segment is solid zinc-500, with its text at 4.5:1', async () => {
+  test('the track is fill-secondary, as Slider\'s and Progress\'s, in every theme, and in a dark theme the selected segment is solid zinc-500, with its text at 4.5:1', async () => {
     await render(<SegmentedControl id="tc" aria-label="View" options={[{ value: 'a', label: 'List' }, { value: 'b', label: 'Board' }]} defaultValue="a" />);
     const got: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      if (css(el('tc')).backgroundColor !== color('var(--bg-control-sunken)')) got.push(`${th} track ${css(el('tc')).backgroundColor}`);
+      if (css(el('tc')).backgroundColor !== color('var(--fill-secondary)')) got.push(`${th} track ${css(el('tc')).backgroundColor}`);
       if (th.endsWith('-dark')) {
         const ind = getComputedStyle(el('tc').firstElementChild!, '::after').backgroundColor === 'rgba(0, 0, 0, 0)' ? css(el('tc').firstElementChild).backgroundColor : getComputedStyle(el('tc').firstElementChild!, '::after').backgroundColor;
         if (ind !== color('var(--bg-neutral-pressed)')) got.push(`${th} indicator ${ind}`);

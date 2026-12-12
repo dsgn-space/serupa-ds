@@ -46,8 +46,8 @@ describe('Elevation', () => {
       root.setAttribute('data-theme', th);
       for (const under of ['bg', 'bg-raised', 'bg-sunken']) {
         if (light('var(--bg-control)', `var(--${under})`) < light(`var(--${under})`)) wrong.push(`${th}: bg-control is below ${under}`);
-        for (const t of ['fg', 'fg-muted', 'fg-brand']) if (contrast(`var(--${t})`, 'var(--bg-control)', `var(--${under})`) < 4.5) wrong.push(`${th}: ${t} on bg-control over ${under}`);
-        if (contrast('var(--border-danger)', 'var(--bg-control)', `var(--${under})`) < 3) wrong.push(`${th}: border-danger on bg-control over ${under}`);
+        for (const t of ['fg', 'fg-muted', 'fg-accent']) if (contrast(`var(--${t})`, 'var(--bg-control)', `var(--${under})`) < 4.5) wrong.push(`${th}: ${t} on bg-control over ${under}`);
+        if (contrast('var(--danger)', 'var(--bg-control)', `var(--${under})`) < 3) wrong.push(`${th}: border-danger on bg-control over ${under}`);
       }
     }
     expect(wrong).toEqual([]);

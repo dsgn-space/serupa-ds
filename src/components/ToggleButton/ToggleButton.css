@@ -13,10 +13,10 @@
     background: var(--toggle-button-bg-pressed, var(--accent-subtle)); color: var(--toggle-button-text-pressed, var(--fg-accent));
   }
 }
-.srp-toggle-button.srp-btn--outline.srp-toggle-button:where([aria-pressed="true"]) { border-color: var(--toggle-button-border-pressed, var(--border-brand)); }
+.srp-toggle-button.srp-btn--outline.srp-toggle-button:where([aria-pressed="true"]) { border-color: var(--toggle-button-border-pressed, var(--fg-accent)); }
 /* Held down, an on toggle takes a step past its fill, as every Button variant does (Button's held fills). */
 .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]):is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) {
-  background-color: var(--toggle-button-bg-pressed, var(--accent-subtle)); background-image: linear-gradient(var(--toggle-button-bg-pressed-held, var(--fill-secondary)), var(--toggle-button-bg-pressed-held, var(--fill-secondary))); color: var(--toggle-button-text-pressed-held, var(--fg-brand-hover));
+  background-color: var(--toggle-button-bg-pressed, var(--accent-subtle)); background-image: linear-gradient(var(--toggle-button-bg-pressed-held, var(--fill-secondary)), var(--toggle-button-bg-pressed-held, var(--fill-secondary))); color: var(--toggle-button-text-pressed-held, var(--fg-accent));
 }
 .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]):is(:disabled, [aria-disabled="true"]) {
   background: var(--toggle-button-bg-pressed-disabled, var(--fill)); color: var(--toggle-button-text-pressed-disabled, var(--fg-tertiary));

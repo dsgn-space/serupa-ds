@@ -137,7 +137,7 @@ describe('PinInput', () => {
     const i = page.getByRole('textbox', { name: 'Verification code' }).element() as HTMLInputElement;
     expect([i.getAttribute('aria-invalid'), !!i.getAttribute('aria-describedby')]).toEqual(['true', true]);
     const box = i.closest('[data-component="pin-input"]')!.querySelector<HTMLElement>(':scope > span[aria-hidden] > span')!;
-    expect(css(box).borderTopColor).toBe(resolve('--bg-danger'));
+    expect(css(box).borderTopColor).toBe(resolve('--danger'));
   });
 
   test('a form submits the code by name, and a reset puts the default back', async () => {
@@ -191,7 +191,7 @@ describe('PinInput', () => {
       expect(contrast(b.color, b.backgroundColor), th + ' text').toBeGreaterThanOrEqual(4.5);
       expect(contrast(b.borderTopColor, surface), th + ' border').toBeGreaterThanOrEqual(1.3);
       expect(contrast(css(boxes('v')[0]!).borderTopColor, surface), th + ' invalid').toBeGreaterThanOrEqual(3);
-      expect(contrast(resolve('--focus-ring'), surface), th + ' ring').toBeGreaterThanOrEqual(3);
+      expect(contrast(resolve('--fg-accent'), surface), th + ' ring').toBeGreaterThanOrEqual(3);
     }
   });
 

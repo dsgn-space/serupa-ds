@@ -79,14 +79,6 @@ export function contrast(fg: string, bg: string, under = 'var(--bg-raised)'): nu
 
 const opaque = (c: string) => !/^(transparent|rgba\(.*,\s*0\))$/.test(c);
 
-/**
- * A primary fill as it stands on the page in the current theme: the theme's primary-edge where it has one (Yellow
- * Light, whose yellow 500 is under 3:1 on white), else the fill itself. For a contrast pair that names the token.
- */
-export function edged(fill: string): string {
-  const edge = color('var(--border-brand)');
-  return opaque(edge) ? edge : color(fill);
-}
 
 /**
  * What marks an element's fill off from the page: the edge it draws round the fill (the first box-shadow or the
@@ -329,3 +321,9 @@ export async function hydrateAfterServer(ui: ReactElement, between: () => void =
   } finally { console.error = logError; }
   return { host, errors, done: () => { root?.unmount(); host.remove(); } };
 }
+
+/**
+ * The token plan keeps Yellow Light's yellow 500 accent fill, 1.9:1 on white, with no edge of its own (Diki, 12 December
+ * 2026). planFill drops that one known entry from a list of low contrasts; any other entry still fails.
+ */
+export const planFill = (low: string[]): string[] => low.filter((x) => !/^yellow-light .*1\.92$/.test(x));

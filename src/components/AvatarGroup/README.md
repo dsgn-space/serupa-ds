@@ -97,7 +97,7 @@ Each is an optional override: set it on the page, a container or one group. The 
 | `--avatar-group-more-color` | `fg` | The "+N" text (4.5:1 on more-bg). |
 | `--avatar-group-more-bg-hover` | `bg-neutral-hover` | The "+N" button's background on hover, with `showMore` or `onMore`. |
 | `--avatar-group-more-bg-pressed` | `bg-neutral-pressed` | The "+N" button's background while it's held down, one step past hover. |
-| `--avatar-group-focus-ring` | `focus-ring` | The focus ring round the "+N" button. |
+| `--avatar-group-focus-ring` | `fg-accent` | The focus ring round the "+N" button. |
 | `--avatar-group-ring-width` | `border-width-2` | The ring's width (2px). |
 | `--avatar-group-overlap-sm` | `spacing-0.5` | How far each avatar overlaps the one before at size sm (2px). At xs the avatars sit edge to edge, unless this is set. |
 | `--avatar-group-overlap-md` | `spacing-1` | The overlap at size md, the default (4px), and lg (8px unless this is set). |

@@ -52,16 +52,6 @@
           }
         }
       },
-      "link-hover": {
-        "$type": "color",
-        "$value": "{color.fg-brand-hover}",
-        "$description": "A linked name under the pointer.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--attachment-link-hover"
-          }
-        }
-      },
       "border": {
         "$type": "color",
         "$value": "{color.separator}",
@@ -74,7 +64,7 @@
       },
       "border-error": {
         "$type": "color",
-        "$value": "{color.border-danger}",
+        "$value": "{color.danger}",
         "$description": "The outline of a failed upload (3:1 on the page).",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +94,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The ring around a focused link, or around a cut name that takes keyboard focus.",
         "$extensions": {
           "com.serupa": {

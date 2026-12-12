@@ -27,7 +27,7 @@
 @media (hover: hover) { .srp-menubar__item:hover:not([aria-disabled="true"]) { background: var(--menubar-item-bg-hover, var(--fill-secondary)); } }
 .srp-menubar__item:active:not([aria-disabled="true"]) { background: var(--menubar-item-bg-pressed, var(--fill)); }   /* held down: one step past hover */
 .srp-menubar__item[aria-expanded="true"] { background: var(--menubar-item-bg-open, var(--fill)); }
-.srp-menubar__item:focus-visible { outline: var(--focus-ring-width) solid var(--menubar-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-menubar__item:focus-visible { outline: var(--focus-ring-width) solid var(--menubar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-menubar__item[aria-disabled="true"] { color: var(--menubar-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-menubar__item[aria-disabled="true"] { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 @media (forced-colors: active) { .srp-menubar__item[aria-expanded="true"] { background: Highlight; color: HighlightText; } }

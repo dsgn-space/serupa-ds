@@ -32,7 +32,7 @@ Drawn from the `Search` story.
 
 - Pick the picture that matches the title: `empty` for nothing yet, `search` for no results, `error` for a failure, `offline` for no connection, `no-access` for a missing permission, `success` for done.
 - One per view. `md` (160px) suits a page, `sm` (96px) a side panel or a dialog, `lg` (224px) a full error page.
-- Recolor it with the tokens below, not by editing paths: `--illustration-accent` set to `var(--bg-danger)` makes the error picture red.
+- Recolor it with the tokens below, not by editing paths: `--illustration-accent` set to `var(--danger)` makes the error picture red.
 
 ### Do and don't
 

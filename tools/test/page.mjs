@@ -34,7 +34,7 @@ for (const [w, cols, disp, fs_] of expect) {
     const tmp = document.createElement('div'); document.body.appendChild(tmp);
     const col = (n) => { tmp.style.color = `var(${n})`; return getComputedStyle(tmp).color; };
     return { bodyBg: getComputedStyle(document.body).backgroundColor, surface: (() => { tmp.style.backgroundColor = 'var(--bg)'; return getComputedStyle(tmp).backgroundColor; })(), bodyColor: getComputedStyle(document.body).color, text: col('--fg'),
-      bodyMargin: getComputedStyle(document.body).margin, font: getComputedStyle(document.body).fontFamily, h1Margin: cs('h1', 'margin-top'), link: cs('a', 'color'), primary: col('--bg-brand'),
+      bodyMargin: getComputedStyle(document.body).margin, font: getComputedStyle(document.body).fontFamily, h1Margin: cs('h1', 'margin-top'), link: cs('a', 'color'), primary: col('--accent'),
       inputFont: cs('in', 'font-family'), ph: getComputedStyle(document.getElementById('in'), '::placeholder').color, placeholder: col('--fg-tertiary'),
       imgW: document.getElementById('img').getBoundingClientRect().width, vw: document.body.clientWidth, boxSizing: cs('in', 'box-sizing'),
       utilMargin: cs('u', 'margin-top'), utilFont: cs('u', 'font-family'), scheme: getComputedStyle(document.documentElement).colorScheme };
@@ -297,7 +297,7 @@ for (const scheme of /** @type {const} */ (['light', 'dark'])) {
 // 3c. debug.js's contrast guard (203): the pairs foundation.mjs checks per theme, checked as drawn on the page, so an
 // app's token override that breaks one shows: in the console when it turns on, and in the panel on the component.
 {
-  const body = '<div id="root"></div><section id="s" style="--fg-on-brand: #8aa4ff"></section><script>ReactDOM.createRoot(document.getElementById("s")).render(React.createElement(Serupa.Button, { id: "b" }, "Save"));</script>';
+  const body = '<div id="root"></div><section id="s" style="--fg-on-accent: #8aa4ff"></section><script>ReactDOM.createRoot(document.getElementById("s")).render(React.createElement(Serupa.Button, { id: "b" }, "Save"));</script>';
   const url = writePage('debug-contrast.html', body, { react: true, extraHead: '<script src="../dist/debug.js"></script>' });
   const p = await b.newPage();
   const warned = [];
@@ -309,12 +309,12 @@ for (const scheme of /** @type {const} */ (['light', 'dark'])) {
   const body1 = page.find((c) => c.foreground === '--fg' && c.background === '--bg-raised');
   t('debug.js: a ratio is the one WCAG gives (text on surface, over 4.5:1)', body1 && body1.ratio > 4.5 && body1.ratio <= 21 && body1.needs === 4.5, JSON.stringify(body1));
   const scoped = await p.evaluate(() => Serupa.debug.contrast(document.getElementById('b')).filter((c) => !c.ok).map((c) => `${c.foreground} on ${c.background}`));
-  t('debug.js: a token set on a section counts on the components in it (light on-primary fails on primary)', scoped.includes('--fg-on-brand on --bg-brand'), scoped.join(', '));
+  t('debug.js: a token set on a section counts on the components in it (light on-primary fails on primary)', scoped.includes('--fg-on-accent on --accent'), scoped.join(', '));
   await p.evaluate(() => { document.documentElement.style.setProperty('--fg-muted', 'rgb(0 0 0 / 0.2)'); Serupa.debug.on(); });
-  t('debug.js: turning it on warns in the console about each pair that fails on the page, a translucent color as it looks', warned.length === 1 && /--fg-muted on --bg-raised/.test(warned[0]) && !/--fg-on-brand/.test(warned[0]), warned.join(' | '));
+  t('debug.js: turning it on warns in the console about each pair that fails on the page, a translucent color as it looks', warned.length === 1 && /--fg-muted on --bg-raised/.test(warned[0]) && !/--fg-on-accent/.test(warned[0]), warned.join(' | '));
   await p.hover('#b');
   const panel = await p.evaluate(() => document.getElementById('serupa-debug-panel')?.textContent || '');
-  t('debug.js: the panel lists the pairs that fail on the component it points at, and not again the ones the console named', /low contrast/.test(panel) && /--fg-on-brand on --bg-brand/.test(panel) && !/--fg-muted/.test(panel), panel);
+  t('debug.js: the panel lists the pairs that fail on the component it points at, and not again the ones the console named', /low contrast/.test(panel) && /--fg-on-accent on --accent/.test(panel) && !/--fg-muted/.test(panel), panel);
   await p.evaluate(() => Serupa.debug.off());
   const border = await p.evaluate(() => {
     const host = document.createElement('div');

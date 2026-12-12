@@ -144,7 +144,7 @@ describe('Input', () => {
   test('focus: the border and a 1px ring take the focus color; a transparent outline for forced-colors mode', async () => {
     await render(<Input id="f" aria-label="Focus" />);
     field('f').focus();
-    const ring = color('var(--focus-ring)');
+    const ring = color('var(--srp-focus-ring, var(--fg-accent))');
     // the border eases to the focus color; Firefox and WebKit can take longer than the 150ms to finish
     await expect.poll(() => css(box('f')).borderTopColor).toBe(ring);
     const s = css(box('f'));
@@ -176,7 +176,7 @@ describe('Input', () => {
 
   test('invalid: aria-invalid, a danger border and a danger focus ring', async () => {
     await render(<Input id="i" invalid aria-label="Invalid" />);
-    const danger = color('var(--border-danger)');
+    const danger = color('var(--danger)');
     expect(field('i').getAttribute('aria-invalid')).toBe('true');
     expect(css(box('i')).borderTopColor).toBe(danger);
     field('i').focus();
@@ -236,8 +236,8 @@ describe('Input', () => {
       ['prefix and suffix', 'var(--fg-secondary)', 'var(--bg-control)', 4.5],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--bg-control)', 1.3],
       ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
-      ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
-      ['invalid', 'var(--border-danger)', 'var(--bg-control)', 3],
+      ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3],
+      ['invalid', 'var(--danger)', 'var(--bg-control)', 3],
     ])).toEqual([]);
   });
 
@@ -605,7 +605,7 @@ describe('Input actions (RU15)', () => {
       ['text action on hover', 'var(--fg-accent)', 'var(--accent-subtle)', 4.5],
       ['icon action', 'var(--fg-tertiary)', 'var(--bg-control)', 3],
       ['icon action on hover', 'var(--fg)', 'var(--bg-control-hover)', 3],
-      ['focus ring', 'var(--focus-ring)', 'var(--bg-control)', 3],
+      ['focus ring', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-control)', 3],
     ])).toEqual([]);
   });
 });

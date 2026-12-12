@@ -31,7 +31,7 @@ if (fs.existsSync(compDir)) for (const f of fs.readdirSync(compDir)) {
   const walk = (tree) => { for (const [k, v] of Object.entries(tree)) { if (k.startsWith('$')) continue; if (v && v.$value !== undefined) COMP[v.$extensions['com.serupa'].cssVar.slice(2)] = v.$value; else if (v && typeof v === 'object') walk(v); } };
   walk(JSON.parse(fs.readFileSync(path.join(compDir, f), 'utf8')));
 }
-const compRef = (v) => { if (typeof v === 'object') return v.alpha === 0 ? 'transparent' : v.hex; const [grp, name] = v.slice(1, -1).split(/\.(.+)/); return grp === 'color' ? '{' + name + '}' : '{' + base[grp][name].$extensions['com.serupa'].cssVar.slice(2) + '}'; };
+const compRef = (v) => { if (typeof v === 'number') return v; if (typeof v === 'object') return v.alpha === 0 ? 'transparent' : v.hex; const [grp, name] = v.slice(1, -1).split(/\.(.+)/); return grp === 'color' ? '{' + name + '}' : '{' + base[grp][name].$extensions['com.serupa'].cssVar.slice(2) + '}'; };
 for (const [n, v] of Object.entries(COMP)) flat[n] = compRef(v);
 const resolve = (name, th) => { let v = flat[name]; v = v && typeof v === 'object' ? (v[th] ?? first(v)) : v; const m = /^\{(.+)\}$/.exec(v); return m ? resolve(m[1], th) : v; };
 

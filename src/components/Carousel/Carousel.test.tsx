@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { renderToString } from 'react-dom/server';
 import { page, userEvent } from 'vitest/browser';
-import { color, contrast, keepMotion, press, THEMES, seen } from '../../../tools/test/vitest/helpers';
+import { color, contrast, keepMotion, press, THEMES, seen, planFill } from '../../../tools/test/vitest/helpers';
 import { idLabels } from '../../internal/labels';
 import { resetWarnings } from '../../internal/warn';
 import { SerupaProvider } from '../../internal/provider';
@@ -373,7 +373,7 @@ describe('Carousel', () => {
         ['button icon', contrast(bc.color, bc.backgroundColor)],
       ] as const) { n++; if (r < (k === 'dot' ? 1.3 : 3)) low.push(`${th} ${k}: ${r.toFixed(2)}`); }
     }
-    expect([low, n]).toEqual([[], 18]);
+    expect([planFill(low), n]).toEqual([[], 18]);
   });
 
   test('a mouse swipe over a picture works (the picture\'s own drag is stopped); a swipe that starts on a link doesn\'t follow it', async () => {

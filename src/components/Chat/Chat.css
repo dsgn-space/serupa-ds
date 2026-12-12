@@ -16,7 +16,7 @@
 }
 /* The ring sits just inside the log, so a parent that clips (a panel, a drawer) doesn't cut it off. */
 /* stylelint-disable-next-line serupa/no-raw-value -- -1 turns the ring width into an inward offset */
-.srp-chat__log:focus-visible { outline: var(--focus-ring-width) solid var(--chat-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-chat__log:focus-visible { outline: var(--focus-ring-width) solid var(--chat-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-chat__older { display: flex; justify-content: center; }
 .srp-chat__jump { position: absolute; inset-block-end: var(--spacing-3); inset-inline: var(--spacing-0); inline-size: var(--sizing-fit); margin-inline: auto; box-shadow: var(--elevation-raised); }
 
@@ -38,7 +38,7 @@
   background: var(--chat-bubble-bg, var(--bg-raised-hover)); --surface-behind: var(--chat-bubble-bg, var(--bg-raised-hover)); color: var(--chat-text, var(--fg)); white-space: pre-wrap; overflow-wrap: anywhere;
 }
 .srp-chat-message--own .srp-chat-message__bubble { background: var(--chat-own-bubble-bg, var(--accent-subtle)); }
-.srp-chat-message--failed .srp-chat-message__bubble { border-color: var(--chat-failed-border, var(--border-danger)); }
+.srp-chat-message--failed .srp-chat-message__bubble { border-color: var(--chat-failed-border, var(--danger)); }
 .srp-chat-message__attachments { display: flex; flex-wrap: wrap; gap: var(--spacing-2); max-inline-size: var(--sizing-full); }
 .srp-chat-message--own .srp-chat-message__attachments { justify-content: flex-end; }
 .srp-chat-message__status { display: inline-flex; align-items: center; gap: var(--spacing-1); color: var(--chat-muted, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
@@ -63,7 +63,7 @@
 @media (hover: hover) { .srp-chat-message__reasoning-toggle:hover { color: var(--chat-text, var(--fg)); } }
 .srp-chat-message__reasoning-toggle { transition: color var(--motion-hover) var(--ease-move); }   /* fades as a Link does */
 @media (prefers-reduced-motion: reduce) { .srp-chat-message__reasoning-toggle { transition: none; } }
-.srp-chat-message__reasoning-toggle:focus-visible { outline: var(--focus-ring-width) solid var(--chat-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-chat-message__reasoning-toggle:focus-visible { outline: var(--focus-ring-width) solid var(--chat-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-chat-message__reasoning-icon { font-size: var(--spacing-4); }
 .srp-chat-message__reasoning[open] .srp-chat-message__reasoning-icon { rotate: var(--srp-chat-turn); }
 .srp-chat-message__reasoning-text {
@@ -99,7 +99,7 @@
   flex-direction: row; align-items: flex-start; gap: var(--spacing-2); padding: var(--spacing-0); border: none;
   color: var(--chat-muted, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height);
 }
-.srp-chat-approval:focus-visible { outline: var(--focus-ring-width) solid var(--chat-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-chat-approval:focus-visible { outline: var(--focus-ring-width) solid var(--chat-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-chat-approval__icon.srp-icon { flex: none; font-size: var(--spacing-4); }
 .srp-chat-approval--approved .srp-chat-approval__icon { color: var(--chat-step-done, var(--fg-success)); }
 
@@ -109,7 +109,7 @@
   background: var(--chat-citation-bg, var(--bg-raised)); --surface-behind: var(--chat-citation-bg, var(--bg-raised)); color: var(--chat-text, var(--fg)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); text-decoration: none;
 }
 @media (hover: hover) { .srp-chat-citation:hover .srp-chat-citation__source { text-decoration: underline; } }
-.srp-chat-citation:focus-visible { outline: var(--focus-ring-width) solid var(--chat-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-chat-citation:focus-visible { outline: var(--focus-ring-width) solid var(--chat-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-chat-citation__index { font-weight: var(--font-semibold); font-variant-numeric: tabular-nums; }
 .srp-chat-citation__source { min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Printed, the whole conversation: the chat and its log grow to fit every message, whatever height the app gave

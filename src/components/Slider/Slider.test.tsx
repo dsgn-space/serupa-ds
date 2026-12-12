@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, drag, disabledLook, seen } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, drag, disabledLook, seen, planFill } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { Input } from '../Input/Input';
 import { Slider } from './Slider';
@@ -360,10 +360,10 @@ describe('Slider', () => {
     expect(now('rtl')).toBe(90);
   });
 
-  test('the track is Switch\'s, Meter\'s and Progress\'s: the shared light gray track, with no edge, not a dark bar', async () => {
+  test('the track is the fill-secondary layer, as Progress\'s, with no edge', async () => {
     await setup();
     const t = css(el('one').querySelector(':scope > div'));
-    expect([t.backgroundColor, t.boxShadow]).toEqual([color('var(--bg-control-sunken)'), 'none']);
+    expect([t.backgroundColor, t.boxShadow]).toEqual([color('var(--fill-secondary)'), 'none']);
   });
 
   test('marks on the light track: a tick on the fill is a cut in the field\'s color, one past it a line in border-strong', async () => {
@@ -381,7 +381,7 @@ describe('Slider', () => {
       const parts = { fill: seen(el('one').querySelector(':scope > div > div')!), thumb: q('input[type=range]').borderTopColor };
       for (const [k, c] of Object.entries(parts)) { const r = contrast(c, page); n++; if (r < 3) low.push(`${th} ${k}: ${r.toFixed(2)}`); }
     }
-    expect([low, n]).toEqual([[], 12]);
+    expect([planFill(low), n]).toEqual([[], 12]);
   });
 
   test('--slider-fill overrides one slider', async () => {

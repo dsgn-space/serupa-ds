@@ -71,6 +71,6 @@ Each is an optional override: set it on the page, a container or one ScrollArea.
 | Token | Default | Use |
 | --- | --- | --- |
 | `--scroll-area-thumb` | `separator-strong` | The scrollbar's thumb: soft by design, under 3:1 (the focus ring is 3:1). |
-| `--scroll-area-focus-ring` | `focus-ring` | The ring inside its edge while it has focus. |
+| `--scroll-area-focus-ring` | `fg-accent` | The ring inside its edge while it has focus. |
 | `--scroll-area-fade` | `spacing-8` | How far an edge with more past it fades, with fade (32px). |
 <!-- token-table:end -->

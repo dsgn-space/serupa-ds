@@ -71,7 +71,7 @@
 .srp-chart__point { cursor: default; }
 .srp-chart__marker[data-active] { stroke-width: var(--stroke-width-3); }
 .srp-chart__point:focus { outline: none; }
-.srp-chart__focus { fill: none; stroke: var(--chart-focus-ring, var(--focus-ring)); stroke-width: var(--chart-focus-width, var(--stroke-width-3)); pointer-events: none; }
+.srp-chart__focus { fill: none; stroke: var(--chart-focus-ring, var(--srp-focus-ring, var(--fg-accent))); stroke-width: var(--chart-focus-width, var(--stroke-width-3)); pointer-events: none; }
 
 .srp-chart__tip {
   position: absolute; inset-block-start: 0; z-index: var(--z-10); pointer-events: none;

@@ -122,7 +122,7 @@ describe('Chart', () => {
     const tip = document.querySelector('svg[aria-describedby] + div') as HTMLElement;
     expect([tip.getAttribute('aria-hidden'), tip.textContent]).toEqual(['true', 'JanVisitors10Sign-ups1']);
     const probe = document.body.appendChild(document.createElement('span'));
-    probe.style.color = 'var(--focus-ring)';
+    probe.style.color = 'var(--srp-focus-ring, var(--fg-accent))';
     const ring = document.querySelector('svg[aria-describedby] > :is(circle, rect)') as SVGElement;
     expect([css(ring).stroke, css(ring).strokeWidth]).toEqual([css(probe).color, '3px']);
     await userEvent.keyboard('{Tab}');

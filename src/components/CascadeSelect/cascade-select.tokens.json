@@ -64,7 +64,7 @@
       },
       "invalid": {
         "$type": "color",
-        "$value": "{color.border-danger}",
+        "$value": "{color.danger}",
         "$description": "The outline when invalid.",
         "$extensions": {
           "com.serupa": {
@@ -114,7 +114,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The ring around the focused button, column or option.",
         "$extensions": {
           "com.serupa": {
@@ -184,7 +184,7 @@
       },
       "option-indicator": {
         "$type": "color",
-        "$value": "{color.border-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "The bar at the start of each option on the chosen path, shown only with more contrast, as in menus (3:1 on option-on).",
         "$extensions": {
           "com.serupa": {

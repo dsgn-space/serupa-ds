@@ -5,5 +5,5 @@
 @layer srp.components {
 .srp-error-boundary { border-radius: var(--error-boundary-radius, var(--radius-surface)); }
 .srp-error-boundary:focus { outline: none; }
-.srp-error-boundary:focus-visible { outline: var(--focus-ring-width) solid var(--error-boundary-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-error-boundary:focus-visible { outline: var(--focus-ring-width) solid var(--error-boundary-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 }

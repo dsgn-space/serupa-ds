@@ -36,7 +36,7 @@
   @starting-style { .srp-tour:not([hidden]):not([data-instant]) { scale: var(--scale-95); } }
 }
 .srp-tour:focus { outline: none; }
-.srp-tour:focus-visible { outline: var(--focus-ring-width) solid var(--tour-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-tour:focus-visible { outline: var(--focus-ring-width) solid var(--tour-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-tour__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-2); }
 .srp-tour__title { text-wrap: balance; margin: var(--spacing-0); min-width: var(--spacing-0); overflow-wrap: anywhere; font-size: var(--tour-title-size, var(--text-base)); line-height: var(--text-base--line-height); font-weight: var(--tour-title-weight, var(--font-semibold)); }
 /* The × sits on the title's line (both 24px) at the padding's corner, as Dialog's and Alert's do: not pulled up and
@@ -47,7 +47,7 @@
 .srp-tour__count { color: var(--tour-muted, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-variant-numeric: tabular-nums; }
 .srp-tour__actions { display: flex; gap: var(--spacing-2); margin-inline-start: auto; }
 /* The element the step points at. */
-[data-tour-target] { outline: var(--tour-ring-width, var(--outline-width-2)) solid var(--tour-ring, var(--border-brand)); outline-offset: var(--tour-ring-offset, var(--outline-offset-2)); }
+[data-tour-target] { outline: var(--tour-ring-width, var(--outline-width-2)) solid var(--tour-ring, var(--fg-accent)); outline-offset: var(--tour-ring-offset, var(--outline-offset-2)); }
 @media (forced-colors: active) { [data-tour-target] { outline-color: Highlight; } }
 @media print { .srp-tour { display: none; } [data-tour-target] { outline: none; } }
 }

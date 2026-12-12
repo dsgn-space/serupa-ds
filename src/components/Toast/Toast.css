@@ -80,7 +80,7 @@
 .srp-toast[data-dragging] { transition: none; }
 /* F8 moves focus to the newest toast itself, so a screen reader reads it and Tab reaches its buttons next. */
 .srp-toast:focus { outline: none; }
-.srp-toast:focus-visible { outline: var(--focus-ring-width) solid var(--toast-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-toast:focus-visible { outline: var(--focus-ring-width) solid var(--toast-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-toast__icon { display: flex; flex-shrink: 0; }
 .srp-toast__icon .srp-icon { font-size: var(--spacing-5); }
 .srp-toast--info .srp-toast__icon { color: var(--toast-icon-info, var(--fg-info)); }

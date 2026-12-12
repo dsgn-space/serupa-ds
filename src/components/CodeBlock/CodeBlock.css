@@ -32,7 +32,7 @@
   direction: ltr; unicode-bidi: isolate; text-align: start;   /* run(); never reads ;()run on a right-to-left page */
   counter-reset: srp-code-line;
 }
-.srp-code-block__pre:focus-visible { outline: var(--focus-ring-width) solid var(--code-block-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-code-block__pre:focus-visible { outline: var(--focus-ring-width) solid var(--code-block-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-code-block__code { display: block; inline-size: max-content; min-inline-size: var(--sizing-full); font: inherit; }
 .srp-code-block__line { display: block; padding-inline: var(--code-block-padding, var(--spacing-4)); }
 .srp-code-block--numbered .srp-code-block__line {
@@ -48,7 +48,7 @@
 }
 .srp-code-block__line--marked {
   background: var(--code-block-mark-bg, var(--accent-subtle)); color: inherit;
-  box-shadow: inset var(--border-width-2) 0 0 var(--code-block-mark-bar, var(--border-brand));
+  box-shadow: inset var(--border-width-2) 0 0 var(--code-block-mark-bar, var(--fg-accent));
 }
 /* text-muted is under 4.5:1 on the tint in Blue Light, so a marked line's number takes the code's color. */
 .srp-code-block--numbered .srp-code-block__line--marked::before { color: inherit; }

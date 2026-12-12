@@ -12,26 +12,6 @@
           }
         }
       },
-      "primary-bg-hover": {
-        "$type": "color",
-        "$value": "{color.bg-brand-hover}",
-        "$description": "Primary background on hover. Unset on a button given its own `--button-primary-bg`, it is worked out from that one: a step darker.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--button-primary-bg-hover"
-          }
-        }
-      },
-      "primary-bg-pressed": {
-        "$type": "color",
-        "$value": "{color.bg-brand-pressed}",
-        "$description": "Primary background while held down, one step past hover. Unset on a button given its own `--button-primary-bg`, it is worked out from that one: two steps darker.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--button-primary-bg-pressed"
-          }
-        }
-      },
       "primary-text": {
         "$type": "color",
         "$value": "{color.fg-on-accent}",
@@ -72,29 +52,9 @@
           }
         }
       },
-      "secondary-text-hover": {
-        "$type": "color",
-        "$value": "{color.fg-brand-hover}",
-        "$description": "Secondary text and icons on hover.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--button-secondary-text-hover"
-          }
-        }
-      },
-      "secondary-text-pressed": {
-        "$type": "color",
-        "$value": "{color.fg-brand-pressed}",
-        "$description": "Secondary text and icons while held down.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--button-secondary-text-pressed"
-          }
-        }
-      },
       "secondary-border": {
         "$type": "color",
-        "$value": "{color.border-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "Secondary border.",
         "$extensions": {
           "com.serupa": {
@@ -223,7 +183,7 @@
       },
       "destructive-primary-bg": {
         "$type": "color",
-        "$value": "{color.bg-danger}",
+        "$value": "{color.danger}",
         "$description": "Destructive primary background.",
         "$extensions": {
           "com.serupa": {
@@ -231,29 +191,9 @@
           }
         }
       },
-      "destructive-primary-bg-hover": {
-        "$type": "color",
-        "$value": "{color.bg-danger-hover}",
-        "$description": "Destructive primary background on hover.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--button-destructive-primary-bg-hover"
-          }
-        }
-      },
-      "destructive-primary-bg-pressed": {
-        "$type": "color",
-        "$value": "{color.bg-danger-pressed}",
-        "$description": "Destructive primary background while held down, one step past hover.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--button-destructive-primary-bg-pressed"
-          }
-        }
-      },
       "destructive-primary-text": {
         "$type": "color",
-        "$value": "{color.fg-on-status}",
+        "$value": "{color.white}",
         "$description": "Destructive primary text and icons.",
         "$extensions": {
           "com.serupa": {
@@ -303,7 +243,7 @@
       },
       "destructive-secondary-border": {
         "$type": "color",
-        "$value": "{color.border-danger}",
+        "$value": "{color.danger}",
         "$description": "Destructive secondary border (solid red, stronger than the outline's).",
         "$extensions": {
           "com.serupa": {
@@ -353,7 +293,7 @@
       },
       "destructive-outline-border": {
         "$type": "color",
-        "$value": "{color.border-danger}",
+        "$value": "{color.danger}",
         "$description": "Destructive outline border.",
         "$extensions": {
           "com.serupa": {
@@ -403,7 +343,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "Keyboard focus ring.",
         "$extensions": {
           "com.serupa": {
@@ -413,7 +353,7 @@
       },
       "destructive-focus-ring": {
         "$type": "color",
-        "$value": "{color.border-danger}",
+        "$value": "{color.danger}",
         "$description": "Keyboard focus ring on a destructive button.",
         "$extensions": {
           "com.serupa": {
@@ -488,6 +428,28 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-on-light-text"
+          }
+        }
+      }
+    },
+    "state": {
+      "fill-hover": {
+        "$type": "number",
+        "$value": 0.88,
+        "$description": "How much of the solid fill shows on hover (88% opacity), as the plan sets it: the surface shows through, so the fill lightens a little.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--button-fill-hover"
+          }
+        }
+      },
+      "fill-pressed": {
+        "$type": "number",
+        "$value": 0.76,
+        "$description": "How much of the solid fill shows while held down (76% opacity), one step past hover.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--button-fill-pressed"
           }
         }
       }

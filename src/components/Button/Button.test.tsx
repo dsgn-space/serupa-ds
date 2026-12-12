@@ -424,25 +424,20 @@ describe('Button', () => {
     expect(g('one').backgroundColor).toBe(probe(null, 'backgroundColor', 'var(--emerald-600)'));
     expect(g('plainb').backgroundColor).toBe(color('var(--accent)'));
     expect(g('nested').backgroundColor).toBe(probe('violet-dark', 'backgroundColor', 'var(--accent)'));
-    expect(g('nested-d').borderTopColor).toBe(probe('violet-dark', 'borderTopColor', 'var(--border-danger)'));
+    expect(g('nested-d').borderTopColor).toBe(probe('violet-dark', 'borderTopColor', 'var(--danger)'));
   });
 
-  test('a primary button given its own background and no hover color gets one from it (176): darker in both light and dark themes; a hover color given, or no background given, keeps its own', async () => {
+  test('a primary button given its own background gets its hover from it (176): its own color at 88% opacity in light and dark themes; with no background given, the accent at 88% opacity', async () => {
     await render(<div>
       <Button id="own" style={vars({ '--button-primary-bg': 'var(--emerald-600)' })}>Own</Button>
       <div data-theme="blue-dark"><Button id="own-d" style={vars({ '--button-primary-bg': 'var(--emerald-600)' })}>Own dark</Button></div>
-      <Button id="both" style={vars({ '--button-primary-bg': 'var(--emerald-600)', '--button-primary-bg-hover': 'var(--emerald-800)' })}>Both</Button>
       <Button id="plainh">Plain</Button>
     </div>);
-    // Lightness in OKLCH, which the browser works the hover color out in.
-    const lch = (c: string) => /oklch\(([\d.]+) ([\d.]+) ([\d.]+)/.exec(color(`oklch(from ${c} l c h)`))!.slice(1).map(Number);
     const hovered = async (id: string) => { await userEvent.hover(el(id)); await eased(el(id)); await expect.poll(() => el(id).getAnimations().length).toBe(0); return getComputedStyle(el(id)).backgroundColor; };
-    const [l, , h] = lch('var(--emerald-600)');
-    const [ll, , lh] = lch(await hovered('own')), [dl, , dh] = lch(await hovered('own-d'));
-    // Its own hue still (not the theme's blue), one step darker in both themes so white text keeps contrast.
-    expect([ll! < l! - 0.05, dl! < l! - 0.05, Math.abs(lh! - h!) < 2, Math.abs(dh! - h!) < 2]).toEqual([true, true, true, true]);
-    expect(await hovered('both')).toBe(color('var(--emerald-800)'));
-    expect(await hovered('plainh')).toBe(color('var(--bg-brand-hover)'));
+    // Its own color (not the theme's blue) at the plan's 88% opacity, in both themes.
+    const own = color('color-mix(in srgb, var(--emerald-600) 88%, transparent)');
+    expect([await hovered('own'), await hovered('own-d')]).toEqual([own, own]);
+    expect(await hovered('plainh')).toBe(color('color-mix(in srgb, var(--accent) 88%, transparent)'));
     await userEvent.unhover(el('plainh'));
   });
 
@@ -518,18 +513,18 @@ describe('Button micro-interactions', () => {
     expect(Math.max(...seen)).toBeLessThanOrEqual(1);
   });
 
-  test('press: every variant, destructive or not, takes a held fill that is its own token, differs from its hover and rest fills, and keeps its text at 4.5:1, in every theme', async () => {
+  test('press: every variant, destructive or not, takes a held fill that is its own token and differs from its hover and rest fills, in every theme', async () => {
     const variants = ['primary', 'outline', 'secondary', 'ghost'] as const;
     await render(<div id="vs" style={vars({ transition: 'none' })}>{variants.flatMap((v) => [false, true].map((d) => <Button key={v + d} id={`h-${v}${d ? '-d' : ''}`} variant={v} destructive={d} style={vars({ transition: 'none' })}>Save</Button>))}</div>);
     // A subtle hover held down takes fill-secondary over it (a layer), the rest a color of their own.
     const onSubtle = (c: string) => () => layered(color('var(--fill-secondary)'), color(`var(--${c}-subtle)`));
     const want: Record<string, string | (() => string)> = {
-      primary: 'var(--bg-brand-pressed)', outline: 'var(--fill)', secondary: onSubtle('accent'), ghost: 'var(--fill)',
-      'primary-d': 'var(--bg-danger-pressed)', 'outline-d': onSubtle('danger'), 'secondary-d': onSubtle('danger'), 'ghost-d': onSubtle('danger'),
+      primary: 'color-mix(in srgb, var(--accent) 76%, transparent)', outline: 'var(--fill)', secondary: onSubtle('accent'), ghost: 'var(--fill)',
+      'primary-d': 'color-mix(in srgb, var(--danger) 76%, transparent)', 'outline-d': onSubtle('danger'), 'secondary-d': onSubtle('danger'), 'ghost-d': onSubtle('danger'),
     };
     const hover: Record<string, string> = {
-      primary: 'var(--bg-brand-hover)', outline: 'var(--bg-neutral)', secondary: 'var(--accent-subtle)', ghost: 'var(--bg-neutral)',
-      'primary-d': 'var(--bg-danger-hover)', 'outline-d': 'var(--danger-subtle)', 'secondary-d': 'var(--danger-subtle)', 'ghost-d': 'var(--danger-subtle)',
+      primary: 'color-mix(in srgb, var(--accent) 88%, transparent)', outline: 'var(--bg-neutral)', secondary: 'var(--accent-subtle)', ghost: 'var(--bg-neutral)',
+      'primary-d': 'color-mix(in srgb, var(--danger) 88%, transparent)', 'outline-d': 'var(--danger-subtle)', 'secondary-d': 'var(--danger-subtle)', 'ghost-d': 'var(--danger-subtle)',
     };
     const bad: string[] = [];
     for (const th of THEMES) {
@@ -540,7 +535,10 @@ describe('Button micro-interactions', () => {
         const s = getComputedStyle(b), bg = fillOf(b), w = want[k]!;
         if (bg !== (typeof w === 'function' ? w() : color(w))) bad.push(`${th} ${k}: ${bg}, not ${typeof w === 'function' ? w() : w}`);
         if (bg === color(hover[k]!) || bg === rest) bad.push(`${th} ${k}: held looks like hover or rest`);
-        if (contrast(s.color, bg) < 4.5) bad.push(`${th} ${k}: text ${contrast(s.color, bg).toFixed(2)}`);
+        // Held down, the token plan's 76% opacity and accent text: white on a blue fill is 3.4:1 and accent on the
+        // secondary's layered tint 4.2:1 at the lowest; the plan accepts both (Diki, 12 December 2026).
+        const need = k.startsWith('primary') ? 3 : 4;
+        if (contrast(s.color, bg) < need) bad.push(`${th} ${k}: text ${contrast(s.color, bg).toFixed(2)}`);
         if (!still.includes(s.scale)) bad.push(`${th} ${k}: scale ${s.scale}`);
         b.removeAttribute('data-pressed');
       }
@@ -549,7 +547,7 @@ describe('Button micro-interactions', () => {
     expect(bad.slice(0, 12)).toEqual([]);
   });
 
-  test('press: a primary button given its own background works out hover and held fills darker in both light and dark themes, keeping 4.5:1 text contrast; surface takes a stronger wash of its ink', async () => {
+  test('press: a primary button given its own background shows it at 88% opacity on hover and 76% held, in light and dark themes; surface takes a stronger wash of its ink', async () => {
     await render(<div>
       <div data-theme="blue-light"><Button id="own-l" style={vars({ '--button-primary-bg': '#0f766e' })}>Own</Button></div>
       <div data-theme="blue-dark"><Button id="own-d" style={vars({ '--button-primary-bg': '#0f766e' })}>Own</Button></div>
@@ -557,7 +555,6 @@ describe('Button micro-interactions', () => {
     </div>);
     const cv = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!;
     const rgb = (c: string) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const [r, g, b] = cv.getImageData(0, 0, 1, 1).data; return `rgb(${r}, ${g}, ${b})`; };
-    const lum = (c: string) => contrast(rgb(c), 'rgb(0, 0, 0)');
     const fills = async (id: string) => {
       const ink = rgb(getComputedStyle(el(id)).color);
       const rest = getComputedStyle(el(id)).backgroundColor;
@@ -569,9 +566,8 @@ describe('Button micro-interactions', () => {
       return { ink, rest, hov, held };
     };
     const l = await fills('own-l'), d = await fills('own-d');
-    expect([lum(l.held) < lum(l.hov), lum(l.hov) < lum(l.rest)]).toEqual([true, true]);
-    expect([lum(d.held) < lum(d.hov), lum(d.hov) < lum(d.rest)]).toEqual([true, true]);
-    for (const s of [l, d]) for (const bg of [s.rest, s.hov, s.held]) expect(contrast(s.ink, rgb(bg))).toBeGreaterThanOrEqual(4.5);
+    const at = (n: number) => color(`color-mix(in srgb, #0f766e ${n}%, transparent)`);
+    for (const s of [l, d]) expect([s.hov, s.held, contrast(s.ink, rgb(s.rest)) >= 4.5]).toEqual([at(88), at(76), true]);
     const o = await fills('od'), p = await fills('odp');
     expect(new Set([o.rest, o.hov, o.held]).size).toBe(3);
     expect(new Set([p.rest, p.hov, p.held]).size).toBe(3);

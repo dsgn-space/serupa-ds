@@ -108,7 +108,7 @@ Each is an optional override: set it on the page, a container or one popover. Th
 | `--popover-text` | `fg` | The panel's text. |
 | `--popover-border` | `separator` | The panel's border. |
 | `--popover-title-color` | `fg` | The title. |
-| `--popover-focus-ring` | `focus-ring` | The panel's focus ring, when it takes focus itself. |
+| `--popover-focus-ring` | `fg-accent` | The panel's focus ring, when it takes focus itself. |
 | `--popover-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 | `--popover-shadow` | `elevation-overlay` | The panel's shadow. |
 | `--popover-radius` | `radius-surface` | The panel's corners (8px). |

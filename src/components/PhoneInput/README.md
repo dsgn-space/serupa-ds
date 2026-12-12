@@ -138,7 +138,7 @@ The box and the number use Input's tokens. These style the country part; each is
 | `--phone-input-option-bg-active` | `fill-secondary` | The highlighted country (hover or arrow keys). |
 | `--phone-input-option-indicator` | `fg` | The 2px bar at the highlighted country's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
 | `--phone-input-muted` | `fg-secondary` | A country's calling code in the list, the search icon and the no-match message. |
-| `--phone-input-focus-ring` | `focus-ring` | The box's focus ring while the country button has keyboard focus (the field's own is Input's). |
+| `--phone-input-focus-ring` | `fg-accent` | The box's focus ring while the country button has keyboard focus (the field's own is Input's). |
 | `--phone-input-gap` | `spacing-1` | Space around the chevron (4px). |
 | `--phone-input-offset` | `spacing-1` | The gap between the box and the country list (4px). |
 | `--phone-input-listbox-shadow` | `elevation-overlay` | The country list's shadow. |

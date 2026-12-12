@@ -38,7 +38,7 @@
    you are, and not on a grid nobody has reached yet or has left. A range of more cells stays washed. */
 .srp-data-grid[data-range="cell"]:not(:focus-within) .srp-data-grid__cell:where([data-selected]) { background: none; }
 .srp-data-grid__header:focus-visible, .srp-data-grid__cell:focus-visible, .srp-data-grid__cell--editing {
-  outline: var(--focus-ring-width) solid var(--data-grid-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); z-index: var(--z-10);
+  outline: var(--focus-ring-width) solid var(--data-grid-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); z-index: var(--z-10);
 }
 .srp-data-grid__cell--editing { padding: var(--spacing-0); }
 .srp-data-grid__input {

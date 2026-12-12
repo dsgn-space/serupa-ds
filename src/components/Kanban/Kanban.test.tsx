@@ -216,7 +216,7 @@ describe('Kanban', () => {
     await render(<Board />);
     const li = handle('Alpha').element().closest('li')!;
     const probe = document.body.appendChild(document.createElement('div'));
-    probe.style.cssText = 'border: 1px solid var(--separator); outline: 2px solid var(--focus-ring); box-shadow: var(--elevation-raised)';
+    probe.style.cssText = 'border: 1px solid var(--separator); outline: 2px solid var(--srp-focus-ring, var(--fg-accent)); box-shadow: var(--elevation-raised)';
     handle('Alpha').element().focus();
     await userEvent.keyboard(' ');
     await expect.poll(() => li.dataset.state).toBe('dragging');

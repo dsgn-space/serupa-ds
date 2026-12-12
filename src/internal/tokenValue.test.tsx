@@ -26,9 +26,9 @@ describe('tokenValue', () => {
   });
 
   test('reads a token as the page resolves it, with or without the leading --; an unknown name is empty', () => {
-    const v = tokenValue('bg-brand');
+    const v = tokenValue('accent');
     expect(v).not.toBe('');
-    expect(v).toBe(resolved(html, 'bg-brand'));
+    expect(v).toBe(resolved(html, 'accent'));
     expect(tokenValue('spacing-4')).toMatch(/^\d/);
     expect(tokenValue('--accent')).toBe(v);
     expect(tokenValue('space-not-a-token')).toBe('');
@@ -87,13 +87,13 @@ describe('useTokenValue', () => {
   });
 
   test('server HTML has an empty value, and hydration fills it in without a mismatch', async () => {
-    function Peek() { return <b>{useTokenValue('bg-brand') || 'none'}</b>; }
+    function Peek() { return <b>{useTokenValue('accent') || 'none'}</b>; }
     expect(renderToString(<Peek />)).toBe('<b>none</b>');
     const host = document.body.appendChild(document.createElement('div'));
     host.innerHTML = renderToString(<Peek />);
     const errors: unknown[] = [];
     const root = hydrateRoot(host, <Peek />, { onRecoverableError: (e) => errors.push(e) });
-    await expect.poll(() => host.textContent).toBe(tokenValue('bg-brand'));
+    await expect.poll(() => host.textContent).toBe(tokenValue('accent'));
     expect(errors).toEqual([]);
     root.unmount(); host.remove();
   });

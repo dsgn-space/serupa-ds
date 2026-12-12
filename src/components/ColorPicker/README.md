@@ -119,10 +119,10 @@ Each is an optional override: set it on the page, a container or one picker. The
 | --- | --- | --- |
 | `--color-picker-text` | `fg` | The picker's text. |
 | `--color-picker-swatch-border` | `separator-strong` | The thin inset border on every swatch and round the native color well: a soft line by design, 1.5:1 or more on the page. |
-| `--color-picker-ring` | `border-brand` | The ring around the picked swatch (3:1). |
+| `--color-picker-ring` | `fg-accent` | The ring around the picked swatch (3:1). |
 | `--color-picker-ring-hover` | `separator-strong` | The ring round a swatch the pointer is on, before it is picked: soft by design, under 3:1 (the picked one's ring is 3:1). |
-| `--color-picker-invalid` | `bg-danger` | The swatches' border while invalid (3:1), so the error shows on the swatches as well as in the Field's message. |
-| `--color-picker-focus-ring` | `focus-ring` | The keyboard focus ring. |
+| `--color-picker-invalid` | `danger` | The swatches' border while invalid (3:1), so the error shows on the swatches as well as in the Field's message. |
+| `--color-picker-focus-ring` | `fg-accent` | The keyboard focus ring. |
 | `--color-picker-contrast` | `fg-secondary` | The contrast line (4.5:1). |
 | `--color-picker-contrast-low` | `fg-warning` | The contrast line below `minContrast` (4.5:1). |
 | `--color-picker-swatch-radius` | `radius-pill` | A swatch's shape. |

@@ -112,7 +112,7 @@
   cursor: var(--cursor-grab); touch-action: none;
 }
 .srp-drawer__grip { inline-size: var(--spacing-9); block-size: var(--spacing-1); border-radius: var(--radius-pill); background: var(--drawer-grip, var(--fg-tertiary)); }
-.srp-drawer__handle:focus-visible { outline: var(--focus-ring-width) solid var(--drawer-focus-ring, var(--focus-ring)); outline-offset: var(--spacing-0); }
+.srp-drawer__handle:focus-visible { outline: var(--focus-ring-width) solid var(--drawer-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
 @media (forced-colors: active) { .srp-drawer__grip { background: CanvasText; } }
 /* Let go after a swipe: it carries on from under the finger, over a time Drawer.tsx sets from the distance and speed. */
 .srp-drawer[open] .srp-drawer__panel[data-settling] { transition: translate var(--srp-drawer-settle) var(--ease-fling); }
@@ -128,7 +128,7 @@
    its ring. Padding gives the room and an equal negative margin takes it back, so the content stays where it was;
    scroll-padding keeps the room when focus scrolls a control into view. */
 .srp-drawer__body { --srp-drawer-ring-room: calc(var(--focus-ring-width) + var(--focus-ring-offset)); flex: auto; min-height: var(--spacing-0); overflow-y: auto; overscroll-behavior: contain; padding: var(--srp-drawer-ring-room); margin: calc(var(--spacing-0) - var(--srp-drawer-ring-room)); scroll-padding: var(--srp-drawer-ring-room); }
-.srp-drawer__body:focus-visible { outline: var(--focus-ring-width) solid var(--drawer-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-drawer__body:focus-visible { outline: var(--focus-ring-width) solid var(--drawer-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-drawer__footer {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--spacing-2); flex-shrink: 0;
   margin: var(--spacing-0) calc(var(--spacing-0) - var(--drawer-padding, var(--space-surface))) calc(var(--spacing-0) - var(--drawer-padding, var(--space-surface)));

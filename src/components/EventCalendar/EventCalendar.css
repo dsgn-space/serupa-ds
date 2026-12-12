@@ -24,7 +24,7 @@
   background: var(--event-calendar-bg, var(--bg-raised)); --surface-behind: var(--event-calendar-bg, var(--bg-raised));
 }
 .srp-event-calendar__day:focus { outline: none; }
-.srp-event-calendar__day:focus-visible { outline: var(--focus-ring-width) solid var(--event-calendar-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-event-calendar__day:focus-visible { outline: var(--focus-ring-width) solid var(--event-calendar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-event-calendar__date { display: block; padding-inline: var(--spacing-1); font-variant-numeric: tabular-nums; }
 .srp-event-calendar__day:where([data-outside]) .srp-event-calendar__date { color: var(--event-calendar-muted, var(--fg-secondary)); }
 .srp-event-calendar__day:where([data-today]) .srp-event-calendar__date { color: var(--event-calendar-today, var(--fg-accent)); text-decoration-line: underline; text-decoration-thickness: var(--border-width-2); text-underline-offset: var(--spacing-1); }   /* more than colour, as the agenda's today */
@@ -39,13 +39,13 @@
   text-align: start; cursor: var(--cursor-interactive); touch-action: manipulation;
 }
 .srp-event-calendar__event--info { --srp-evc-tone: var(--event-calendar-info-tone, var(--fg-info)); --srp-evc-fill: var(--event-calendar-info-bg, var(--info-subtle)); }
-.srp-event-calendar__event--success { --srp-evc-tone: var(--event-calendar-success-tone, var(--bg-success)); --srp-evc-fill: var(--event-calendar-success-bg, var(--success-subtle)); }
-.srp-event-calendar__event--warning { --srp-evc-tone: var(--event-calendar-warning-tone, var(--bg-warning)); --srp-evc-fill: var(--event-calendar-warning-bg, var(--warning-subtle)); }
-.srp-event-calendar__event--danger { --srp-evc-tone: var(--event-calendar-danger-tone, var(--bg-danger)); --srp-evc-fill: var(--event-calendar-danger-bg, var(--danger-subtle)); }
+.srp-event-calendar__event--success { --srp-evc-tone: var(--event-calendar-success-tone, var(--success)); --srp-evc-fill: var(--event-calendar-success-bg, var(--success-subtle)); }
+.srp-event-calendar__event--warning { --srp-evc-tone: var(--event-calendar-warning-tone, var(--warning)); --srp-evc-fill: var(--event-calendar-warning-bg, var(--warning-subtle)); }
+.srp-event-calendar__event--danger { --srp-evc-tone: var(--event-calendar-danger-tone, var(--danger)); --srp-evc-fill: var(--event-calendar-danger-bg, var(--danger-subtle)); }
 @media (hover: hover) { .srp-event-calendar__event:hover { background: color-mix(in oklab, var(--srp-evc-fill), var(--srp-evc-tone) var(--opacity-10)); } }
 .srp-event-calendar__event:active { background: color-mix(in oklab, var(--srp-evc-fill), var(--srp-evc-tone) var(--opacity-20)); }
 .srp-event-calendar__event:focus { outline: none; }
-.srp-event-calendar__event:focus-visible, .srp-event-calendar__more:focus-visible { outline: var(--focus-ring-width) solid var(--event-calendar-focus-ring, var(--focus-ring)); outline-offset: var(--spacing-0); }
+.srp-event-calendar__event:focus-visible, .srp-event-calendar__more:focus-visible { outline: var(--focus-ring-width) solid var(--event-calendar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
 .srp-event-calendar__time { flex: none; font-variant-numeric: tabular-nums; color: var(--event-calendar-event-text, var(--fg)); }
 .srp-event-calendar__title { flex: auto; min-width: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--font-medium); }
 .srp-event-calendar__repeat { flex: none; }
@@ -124,7 +124,7 @@
 .srp-event-calendar__timed > li[data-short] .srp-event-calendar__title { white-space: nowrap; overflow-wrap: normal; max-height: none; }
 .srp-event-calendar__now {
   position: absolute; inset-inline: var(--spacing-0); z-index: var(--z-10); top: calc(var(--srp-evc-hour) * var(--srp-evc-at));
-  border-top: var(--border-width-2) solid var(--event-calendar-now, var(--border-brand)); pointer-events: none;
+  border-top: var(--border-width-2) solid var(--event-calendar-now, var(--fg-accent)); pointer-events: none;
 }
 
 /* Creating and moving (onSlotSelect, onEventChange). An event that moves shows a grab cursor, and while it's dragged
@@ -140,7 +140,7 @@
 .srp-event-calendar__ghost {
   position: absolute; inset-inline: var(--spacing-0\.5); box-sizing: border-box; pointer-events: none;
   top: calc(var(--srp-evc-hour) * var(--srp-evc-at)); height: calc(var(--srp-evc-hour) * var(--srp-evc-for));
-  border: var(--border-width-2) dashed var(--event-calendar-focus-ring, var(--focus-ring)); border-radius: var(--event-calendar-event-radius, var(--radius-inner));
+  border: var(--border-width-2) dashed var(--event-calendar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); border-radius: var(--event-calendar-event-radius, var(--radius-inner));
   background: var(--event-calendar-event-bg, var(--accent-subtle));
 }
 

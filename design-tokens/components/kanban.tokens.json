@@ -54,7 +54,7 @@
       },
       "card-border-active": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The focus ring around the card being moved, as in SortableList (its handle's own ring hides).",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "slot-border": {
         "$type": "color",
-        "$value": "{color.border-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "The dashed slot that shows where a card dragged by the pointer will land.",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The ring around a focused handle.",
         "$extensions": {
           "com.serupa": {

@@ -150,15 +150,15 @@ Each is an optional override: set it on the page, a container or one input. The 
 | `--input-affix` | `fg-secondary` | The `prefix` and `suffix` text |
 | `--input-count` | `fg-secondary` | The character count |
 | `--input-count-full` | `fg` | The count once `maxLength` is reached |
-| `--input-focus-ring` | `focus-ring` | Border and ring while focused |
-| `--input-invalid` | `border-danger` | Border and ring when invalid |
+| `--input-focus-ring` | `fg-accent` | Border and ring while focused |
+| `--input-invalid` | `danger` | Border and ring when invalid |
 | `--input-action` | `fg-secondary` | An icon action's icon (3:1 on the field). |
 | `--input-action-hover` | `fg` | An icon action's icon on hover. |
 | `--input-action-bg-hover` | `bg-control-hover` | An icon action's background on hover. |
 | `--input-action-bg-pressed` | `bg-control-pressed` | An icon action's background while it's held down, one step past hover. |
 | `--input-action-text` | `fg-accent` | A text action's words, such as Apply (4.5:1 on the field). |
 | `--input-action-text-bg-hover` | `accent-subtle` | A text action's background on hover. |
-| `--input-action-focus-ring` | `focus-ring` | The ring around a focused action. |
+| `--input-action-focus-ring` | `fg-accent` | The ring around a focused action. |
 | `--input-rejected-color` | `fg-secondary` | The line under a DatePicker, DateRangePicker, TimePicker or NumberInput saying why typed text was put back. |
 | `--input-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--input-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |

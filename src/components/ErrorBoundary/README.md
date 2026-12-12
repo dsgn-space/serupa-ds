@@ -83,6 +83,6 @@ Each is an optional override: set it on the page, a container or one boundary. T
 <!-- token-table:start (made from error-boundary.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--error-boundary-focus-ring` | `focus-ring` | The ring when the fallback takes focus. |
+| `--error-boundary-focus-ring` | `fg-accent` | The ring when the fallback takes focus. |
 | `--error-boundary-radius` | `radius-surface` | The fallback box's corners, matching the Alert (8px). |
 <!-- token-table:end -->

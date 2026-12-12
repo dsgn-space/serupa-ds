@@ -222,7 +222,7 @@ Each is an optional override: set it on the page, a container or one list. The l
 | `--list-bg-hover` | `fill-secondary` | A link or button item on hover, and a selected item. |
 | `--list-bg-pressed` | `fill` | A link or button item while it's pressed (not while its trailing action is), one step past hover. |
 | `--list-indicator-selected` | `fg` | The bar at the start of a selected item. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
-| `--list-focus-ring` | `focus-ring` | The keyboard focus ring. |
+| `--list-focus-ring` | `fg-accent` | The keyboard focus ring. |
 | `--list-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 
 **Type**

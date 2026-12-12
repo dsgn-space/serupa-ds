@@ -128,8 +128,8 @@ Each is an optional override: set it on the page, a container or one select. The
 | `--select-placeholder` | `fg-secondary` | The placeholder |
 | `--select-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
 | `--select-icon-color` | `fg-tertiary` | Chevron and left icon |
-| `--select-focus-ring` | `focus-ring` | Border and ring while focused |
-| `--select-invalid` | `border-danger` | Border and ring when invalid |
+| `--select-focus-ring` | `fg-accent` | Border and ring while focused |
+| `--select-invalid` | `danger` | Border and ring when invalid |
 | `--select-picker-bg` | `bg-raised` | The list of options, where the browser draws it with the page's styles (appearance: base-select). |
 | `--select-picker-border` | `separator` | The list's border. |
 | `--select-option-bg-active` | `fill-secondary` | The option under the pointer or the keyboard, as Combobox's. |

@@ -182,7 +182,7 @@ export function nativeFiles(dir, version) {
 
 /** An Xcode asset catalog of the alias colors, by its path: SerupaColors.xcassets/<brand>/<name>.colorset/Contents.json,
  * each with the brand's light value and its dark one for the dark appearance. The brand folders are namespaces, so a
- * color is Color("blue/bg-brand") (SerupaAssetColors in SerupaTokens.swift). Not in the package: the release attaches it. */
+ * color is Color("blue/accent") (SerupaAssetColors in SerupaTokens.swift). Not in the package: the release attaches it. */
 export function assetCatalog(dir) {
   const { aliases } = nativeTokens(dir);
   const info = { author: 'xcode', version: 1 };

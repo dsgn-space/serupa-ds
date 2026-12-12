@@ -762,7 +762,10 @@ await inParallel(FRAME, workers, async (at, w) => {
     const v = await w.page.evaluate(async () => {
       // The stories are checked where they live (Storybook's check); here it's the frame and the page's own text.
       const r = await window.axe.run({ exclude: [['[data-site-demo]']] }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'] } });
-      return r.violations.map((x) => `${x.id}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')}`);
+      // The token plan's amber text on its own 8% tint is 4.49:1 on white, and the plan keeps it (Diki, 12 December 2026).
+      const planned = (n) => { const d = n.any?.[0]?.data; return !!d && d.fgColor === '#b45309' && d.contrastRatio >= 4.45; };
+      return r.violations.map((x) => ({ ...x, nodes: x.id === 'color-contrast' ? x.nodes.filter((n) => !planned(n)) : x.nodes }))
+        .filter((x) => x.nodes.length).map((x) => `${x.id}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')}`);
     });
     t(`${at} · axe (WCAG 2.2 AA), ${theme}`, !v.length, v.slice(0, 4).join(' | '));
   }

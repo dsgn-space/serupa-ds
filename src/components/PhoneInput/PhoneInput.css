@@ -26,7 +26,7 @@
 .srp-phone-input__country:focus { outline: none; }
 @media (hover: hover) { .srp-phone-input__country:hover:not(:disabled) { background: var(--phone-input-bg-hover, var(--bg-control-hover)); } }
 .srp-phone-input__country:focus-visible:not(:disabled), .srp-phone-input[data-state="open"] .srp-phone-input__country { background: var(--phone-input-bg-hover, var(--bg-control-hover)); }
-.srp-phone-input:not([data-invalid]):has(.srp-phone-input__country:focus-visible) { --srp-input-ring: var(--phone-input-focus-ring, var(--focus-ring)); }
+.srp-phone-input:not([data-invalid]):has(.srp-phone-input__country:focus-visible) { --srp-input-ring: var(--phone-input-focus-ring, var(--srp-focus-ring, var(--fg-accent))); }
 .srp-phone-input__country:active:not(:disabled) { background: var(--phone-input-bg-pressed, var(--bg-control-pressed)); }
 .srp-phone-input__country:disabled { cursor: var(--cursor-disabled); }
 /* The list: an overlay surface under the box, with a search field at its top and the countries under it. */

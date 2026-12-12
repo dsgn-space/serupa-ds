@@ -150,7 +150,7 @@ Each is an optional override: set it on the page, a container or one navbar. The
 | `--navbar-link-bg-active` | `bg-neutral` | The current page's link background. |
 | `--navbar-link-bg-active-hover` | `fill-secondary` | The current page's link background under the pointer: one step past its rest. |
 | `--navbar-link-indicator` | `fg` | The 2px bar under the current page's link (at the start of a menu link), which hover never draws. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
-| `--navbar-focus-ring` | `focus-ring` | The keyboard focus ring. |
+| `--navbar-focus-ring` | `fg-accent` | The keyboard focus ring. |
 | `--navbar-link-bg-pressed` | `fill` | A link's fill while it's held down. |
 | `--navbar-menu-bg` | `bg-raised` | A dropdown panel's background (NavbarMenu). |
 | `--navbar-menu-border` | `separator` | A dropdown panel's border. |

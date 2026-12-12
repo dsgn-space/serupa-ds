@@ -235,10 +235,10 @@ Each is an optional override: set it on the page, a container or one Chat. The l
 | `--chat-muted` | `fg-secondary` | Times, day dividers and "Sending…" (4.5:1 on the page). |
 | `--chat-bubble-bg` | `bg-raised-hover` | Others' message bubbles: a step above the card or page they sit on, in light and dark. |
 | `--chat-own-bubble-bg` | `accent-subtle` | The reader's own message bubbles. |
-| `--chat-failed-border` | `border-danger` | The outline of a message that didn't go. |
+| `--chat-failed-border` | `danger` | The outline of a message that didn't go. |
 | `--chat-error` | `fg-danger` | "Not sent" (4.5:1 on the page). |
 | `--chat-divider` | `separator` | The day divider's lines. |
-| `--chat-focus-ring` | `focus-ring` | The ring around the focused conversation. |
+| `--chat-focus-ring` | `fg-accent` | The ring around the focused conversation. |
 | `--chat-step-done` | `fg-success` | ChatSteps: a done step's check (3:1 on the surface). |
 | `--chat-citation-bg` | `bg-raised` | ChatCitation: a source chip's background, so it stands out on a bubble. |
 | `--chat-bubble-radius` | `radius-container` | A bubble's corners (12px). |

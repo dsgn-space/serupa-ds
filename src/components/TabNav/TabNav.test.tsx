@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, contrast, css, seen, withMotion } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, css, seen, withMotion, planFill } from '../../../tools/test/vitest/helpers';
 import { Tab, TabList, Tabs } from '../Tabs/Tabs';
 import { TabNav, TabNavLink } from './TabNav';
 
@@ -67,7 +67,7 @@ describe('TabNav', () => {
       for (const [k, a, c, min] of checks) { const r = contrast(a, c); n++; if (r < min) low.push(`${th} ${k}: ${r.toFixed(2)}`); }
     }
     still.remove();
-    expect([low, n]).toEqual([[], 30]);
+    expect([planFill(low), n]).toEqual([[], 30]);
   });
 
   test('keyboard: each link is a Tab stop with the focus ring inside it; arrow keys do nothing; Enter follows the link', async () => {

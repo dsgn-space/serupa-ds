@@ -54,7 +54,7 @@
       },
       "mark-bar": {
         "$type": "color",
-        "$value": "{color.border-brand}",
+        "$value": "{color.fg-accent}",
         "$description": "The bar at a marked line's start.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The ring inside the frame when the code scrolls and has keyboard focus.",
         "$extensions": {
           "com.serupa": {

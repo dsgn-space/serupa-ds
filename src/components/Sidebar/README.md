@@ -136,7 +136,7 @@ Each is an optional override: set it on the page, a container or one sidebar. Th
 | `--sidebar-item-bg-active-hover` | `fill` | The current page's item background under the pointer: one step past its rest. |
 | `--sidebar-item-indicator` | `fg` | The 2px bar at the start of the current page's item, which hover never draws. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--sidebar-section-title-color` | `fg-secondary` | A section's title (4.5:1 on bg). |
-| `--sidebar-focus-ring` | `focus-ring` | The keyboard focus ring. |
+| `--sidebar-focus-ring` | `fg-accent` | The keyboard focus ring. |
 | `--sidebar-focus-gap-color` | `bg-raised` | The gap between the focus ring and a filled item (the current page, or a hovered or pressed one), so the ring keeps 3:1 against what it touches. |
 
 **Type**

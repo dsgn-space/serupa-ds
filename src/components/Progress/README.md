@@ -61,7 +61,7 @@ Drawn from the `AnnounceComplete` story.
 ## Accessibility
 
 - `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext`; an indeterminate one has no value. The bar is named by its `label`.
-- Every tone's fill keeps 3:1 on the page, and the label and value 4.5:1, in every theme (`Progress.test.tsx`). The bar's track is the shared track gray (`bg-control-sunken`) with no edge showing, and on it a fill can be under 3:1 (primary in Blue Dark and Violet Dark), a choice made for the lighter look: where the exact amount matters, show it with `showValue`. The ring's track is the same gray and stops short of its arc at both ends, so the arc meets only the page. In forced-colors mode the bar's track gets a border and the fill uses Highlight; the ring's track is GrayText under a Highlight arc, so the arc stands apart from it in every high-contrast theme (a CanvasText track can sit too close to Highlight, as black and dark navy do).
+- Every tone's fill keeps 3:1 on the page, and the label and value 4.5:1, in every theme (`Progress.test.tsx`). The bar's track is the `fill-secondary` layer with no border, and on it a fill can be under 3:1 (primary in Blue Dark and Violet Dark), a choice made for the lighter look: where the exact amount matters, show it with `showValue`. The ring's track is the same gray and stops short of its arc at both ends, so the arc meets only the page. In forced-colors mode the bar's track gets a border and the fill uses Highlight; the ring's track is GrayText under a Highlight arc, so the arc stands apart from it in every high-contrast theme (a CanvasText track can sit too close to Highlight, as black and dark navy do).
 - Value changes aren't read out on their own, since reading every step is noisy. `announceComplete` says when it's done, politely ("Upload: complete", from `labels.progressComplete`, or your own words); for milestones in between, use `announce()` or your own live region.
 - **Keyboard:** none: it isn't focusable.
 
@@ -88,54 +88,26 @@ Every other prop, `className` and `ref` go to the outer `<div>`. It has `data-co
 Each is an optional override: set it on the page, a container or one progress indicator. The list lives in `src/components/Progress/progress.tokens.json` (also in `design-tokens/components/`).
 
 <!-- token-table:start (made from progress.tokens.json by npm run tokens: edit the descriptions there) -->
-**Colors**
-
 | Token | Default | Use |
 | --- | --- | --- |
-| `--progress-track` | `bg-control-sunken` | The empty part of the bar: the shared `track` gray, Apple's level (zinc-200 in light, zinc-700 in dark), with no edge. |
-| `--progress-track-border` | `bg-control-sunken` | The bar's 1px edge: the track's own color by default, so no edge shows; set it to outline the bar. |
-| `--progress-ring-track` | `bg-control-sunken` | The ring's empty part: the shared `track` gray, as the bar's (zinc-200 in light, zinc-700 in dark). The arc runs along the page on both sides, so it keeps 3:1 there. |
+| `--progress-track` | `fill-secondary` | The empty part of the bar: the `fill-secondary` layer, with no edge. |
+| `--progress-ring-track` | `fill-secondary` | The ring's empty part: the `fill-secondary` layer, as the bar's. |
 | `--progress-fill` | `accent` | The done part, tone="primary" (the default; 3:1 on the page). |
-| `--progress-fill-success` | `bg-success` | The done part, tone="success". |
-| `--progress-fill-warning` | `bg-warning` | The done part, tone="warning". |
-| `--progress-fill-danger` | `bg-danger` | The done part, tone="danger". |
+| `--progress-fill-success` | `success` | The done part, tone="success". |
+| `--progress-fill-warning` | `warning` | The done part, tone="warning". |
+| `--progress-fill-danger` | `danger` | The done part, tone="danger". |
 | `--progress-label-color` | `fg` | The label above the bar. |
 | `--progress-value-color` | `fg-secondary` | The value (45%) next to the label or inside the ring (4.5:1 on surface). |
-| `--progress-fill-edge` | `border-brand` | The bar's and the ring's 1px edge (Yellow Light; transparent where the fill is 3:1 on the page) |
-
-**Sizing**
-
-| Token | Default | Use |
-| --- | --- | --- |
+| `--progress-fill-edge` | `accent` | The bar's and the ring's 1px edge: the fill's own color |
 | `--progress-height-sm` | `spacing-1` | The bar's thickness, size="sm" (4px). |
 | `--progress-height-md` | `spacing-2` | The bar's thickness, size="md", the default (8px). |
 | `--progress-height-lg` | `spacing-3` | The bar's thickness, size="lg" (12px). |
 | `--progress-circle-sm` | `spacing-6` | The ring, size="sm" (24px). |
 | `--progress-circle-md` | `spacing-10` | The ring, size="md" (40px). |
 | `--progress-circle-lg` | `spacing-16` | The ring, size="lg" (64px). |
-
-**Border**
-
-| Token | Default | Use |
-| --- | --- | --- |
 | `--progress-radius` | `radius-pill` | The bar's ends. |
 | `--progress-stroke-width` | `stroke-width-3` | The ring's thickness, in 24ths of its size (3: 3px at 24px). |
-
-**Spacing**
-
-| Token | Default | Use |
-| --- | --- | --- |
 | `--progress-gap` | `spacing-1.5` | Space between the label row and the bar (6px). |
-
-**Type**
-
-| Token | Default | Use |
-| --- | --- | --- |
 | `--progress-label-weight` | `font-medium` | The label's weight (500). |
-
-**Motion**
-
-| Token | Default | Use |
-| --- | --- | --- |
 | `--progress-duration` | `motion-change-lg` | How long the fill takes to move to a new value. |
 <!-- token-table:end -->

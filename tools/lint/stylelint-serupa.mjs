@@ -254,17 +254,17 @@ const outlineWidth = rule('serupa/outline-width-token', {
 // subject, so a selected parent's child (a tick inside a selected option) is the child's own business.
 const CURRENT = /\[aria-(?:selected|current)|--(?:selected|current|active|highlighted)(?![a-z0-9-])/;
 const noAccent = rule('serupa/no-accent-on-current', {
-  rejected: (n, token) => `var(--${n}) is the accent on a selected or current item${token ? ` (the default of --${token})` : ''}: mark it with the fill (--bg-raised-hover or --bg-selected), or --fg for a bar or line; the accent is for focus`,
+  rejected: (n, token) => `var(--${n}) is the accent on a selected or current item${token ? ` (the default of --${token})` : ''}: mark it with a fill (--fill-secondary or --accent-subtle), or --fg for a bar or line; the accent is for focus`,
 }, (root, flag, m, opts) => {
   const known = new Set(opts.known || []);
   const name = (n) => (n.nodes[0]?.value || '').replace(/^--/, '');
-  // top: the component token a nested default is read through, var(--tabs-indicator, var(--old-name, var(--bg-brand))).
+  // top: the component token a nested default is read through, var(--tabs-indicator, var(--old-name, var(--accent))).
   const read = (decl, nodes, top) => {
     for (const n of nodes) {
       if (n.type !== 'function') continue;
       if (n.value !== 'var') { read(decl, n.nodes, top); continue; }
       const v = name(n);
-      if (/^(?:bg-brand|fg-brand|border-brand)(?:-|$)/.test(v)) { if (!known.has(top)) flag(decl, m.rejected(v, top), `--${v}`); } else read(decl, n.nodes.slice(1), top || v);
+      if (/^(?:accent|fg-accent)$/.test(v)) { if (!known.has(top) && !/(?:^|-)ring$/.test(top || '')) flag(decl, m.rejected(v, top), `--${v}`); } else read(decl, n.nodes.slice(1), top || v);
     }
   };
   root.walkRules((r) => {

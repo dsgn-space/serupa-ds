@@ -3797,6 +3797,46 @@
           "cssVar": "--rose-950"
         }
       }
+    },
+    "text-on-danger": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Deprecated: the old name of `white`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-on-danger"
+        }
+      }
+    },
+    "text-on-info": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Deprecated: the old name of `white`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-on-info"
+        }
+      }
+    },
+    "text-on-success": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Deprecated: the old name of `white`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-on-success"
+        }
+      }
+    },
+    "text-on-warning": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Deprecated: the old name of `white`.",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--text-on-warning"
+        }
+      }
     }
   },
   "spacing": {

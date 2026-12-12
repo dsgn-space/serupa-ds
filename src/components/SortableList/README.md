@@ -100,12 +100,12 @@ Each is an optional override: set it on the page, a container or one list. The l
 | `--sortable-list-text` | `fg` | The rows' text. |
 | `--sortable-list-item-bg` | `bg-raised` | A row's background. |
 | `--sortable-list-item-border` | `separator` | A row's border. |
-| `--sortable-list-item-border-active` | `focus-ring` | The ring around the row being moved, from the keyboard or the pointer: the focus ring, which its handle's own ring gives way to. |
+| `--sortable-list-item-border-active` | `fg-accent` | The ring around the row being moved, from the keyboard or the pointer: the focus ring, which its handle's own ring gives way to. |
 | `--sortable-list-handle` | `fg-tertiary` | The handle (3:1 on the row). |
 | `--sortable-list-handle-active` | `fg` | The handle on hover and while its row moves. |
 | `--sortable-list-handle-bg-hover` | `bg-neutral` | The handle's background on hover. |
 | `--sortable-list-handle-bg-pressed` | `fill` | The drag handle's background while it's held down, one step past hover. |
-| `--sortable-list-focus-ring` | `focus-ring` | The handle's keyboard focus ring. |
+| `--sortable-list-focus-ring` | `fg-accent` | The handle's keyboard focus ring. |
 | `--sortable-list-item-shadow-active` | `elevation-raised` | The raised look of the row being moved. |
 | `--sortable-list-item-radius` | `radius-control` | A row's corners (6px). |
 | `--sortable-list-gap` | `spacing-2` | Space between rows (8px). |

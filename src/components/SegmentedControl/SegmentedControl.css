@@ -1,20 +1,20 @@
 /* ---------------------------------------------------------------
-   SegmentedControl: segments side by side in a muted box with a form field's soft hairline (field-border) (24, 32 or 44px tall, 2px inside it). Labels are
+   SegmentedControl: segments side by side on the fill-secondary track, with no border (24, 32 or 44px tall, 2px inside it). Labels are
    text-muted and medium; the selected one is text, on a raised surface (outline, shadow-sm) that slides from
    segment to segment. Segments share the width by content; equal segments when fullWidth. Invalid: a danger outline. Read-only: no pointer cursor or hover. Disabled: faded.
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-segmented {
   --srp-seg-h: var(--segmented-control-height-md, var(--control-height-md));
-  /* The selection's corners nest in the track's: its radius less the padding and border between them (6 - 2 - 1 = 3px). */
+  /* The selection's corners nest in the track's: its radius less the gap between them, the padding and 1px where the
+     border was, so the sizes stay as they were (6 - 2 - 1 = 3px). */
   --srp-seg-nest: max(var(--spacing-0), calc(var(--segmented-control-radius, var(--radius-control)) - var(--segmented-control-padding, var(--spacing-0\.5)) - var(--border-width-1)));
   --srp-seg-inner: calc(var(--srp-seg-h) - 2 * var(--segmented-control-padding, var(--spacing-0\.5)) - 2 * var(--border-width-1));
   /* Segments share the width by content: each column grows from nothing to its label's width, the space handed out
      evenly, so when they don't all fit the short labels stay whole and the long ones give way (EU1). */
   position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(var(--spacing-0), max-content); align-items: stretch; box-sizing: border-box; height: var(--srp-seg-h); max-width: var(--sizing-full);
-  padding: var(--segmented-control-padding, var(--spacing-0\.5)); column-gap: var(--segmented-control-padding, var(--spacing-0\.5));   /* the segments as far apart as from the track's edge */
-  border: var(--border-width-1) solid var(--segmented-control-border, var(--separator-strong));
-  border-radius: var(--segmented-control-radius, var(--radius-control)); background: var(--segmented-control-bg, var(--bg-control-sunken));
+  padding: calc(var(--segmented-control-padding, var(--spacing-0\.5)) + var(--border-width-1)); column-gap: var(--segmented-control-padding, var(--spacing-0\.5));   /* the segments as far apart as from the track's edge */
+  border-radius: var(--segmented-control-radius, var(--radius-control)); background: var(--segmented-control-bg, var(--fill-secondary));
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); vertical-align: middle;
 }
 /* On the track (Switch's and Slider's), the chosen segment is the control fill in light (white) and, in a dark theme,
@@ -28,7 +28,7 @@
 /* A label too long for its equal share: share by content instead, the columns stretched to fill (GR50). */
 .srp-segmented--full.srp-segmented--fit { grid-auto-columns: minmax(var(--spacing-0), auto); }
 .srp-segmented__indicator {
-  position: absolute; inset-block: var(--segmented-control-padding, var(--spacing-0\.5)); box-sizing: border-box;
+  position: absolute; inset-block: calc(var(--segmented-control-padding, var(--spacing-0\.5)) + var(--border-width-1)); box-sizing: border-box;
   border: var(--border-width-1) solid var(--segmented-control-indicator-border, var(--separator-strong));
   border-radius: var(--segmented-control-indicator-radius, var(--srp-seg-nest, var(--radius-inner))); background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--bg-control)));
   box-shadow: var(--segmented-control-indicator-shadow, var(--elevation-part));
@@ -71,13 +71,13 @@
 @media (hover: hover) { .srp-segmented__item:hover:not(:disabled) { color: var(--segmented-control-text-hover, var(--fg)); } }
 .srp-segmented__item:where([data-selected]) { color: var(--segmented-control-text-selected, var(--fg)); }
 .srp-segmented__item:focus { outline: none; }
-.srp-segmented__item:focus-visible { outline: var(--focus-ring-width) solid var(--segmented-control-focus-ring, var(--focus-ring)); outline-offset: var(--spacing-0); }
+.srp-segmented__item:focus-visible { outline: var(--focus-ring-width) solid var(--segmented-control-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
 .srp-segmented__item:disabled { cursor: var(--cursor-disabled); color: var(--segmented-control-text-disabled, var(--fg-tertiary)); }
 /* Pressed: a held unselected segment takes a wash of the text color over the track (its held fill) and the hover
    text, like a Button's held fill. Nothing shrinks by default; --segmented-control-press-scale opts in to one. Not
    the selected segment, which a press doesn't change, and not read-only or disabled. */
 .srp-segmented:not([data-readonly]) .srp-segmented__item:active:not(:disabled, [data-selected]) { background-color: color-mix(in srgb, var(--segmented-control-wash-pressed, var(--fg)) var(--segmented-control-layer-pressed, var(--opacity-10)), transparent); color: var(--segmented-control-text-hover, var(--fg)); scale: var(--segmented-control-press-scale, var(--scale-100)); transition: color var(--motion-hover) var(--ease-move), scale var(--motion-press) var(--ease-settle); }
-.srp-segmented:where([data-invalid]) { border-color: var(--segmented-control-invalid, var(--border-danger)); }
+.srp-segmented:where([data-invalid]) { box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--segmented-control-invalid, var(--danger)); }   /* the track has no border, so an invalid one draws its edge inside */
 .srp-segmented:where([data-readonly]) .srp-segmented__item { cursor: default; }
 /* Read-only: hovering an unselected segment doesn't brighten it, since a click won't choose it. */
 @media (hover: hover) { .srp-segmented:where([data-readonly]) .srp-segmented__item:not([data-selected]):hover { color: var(--segmented-control-text, var(--fg-secondary)); } }
@@ -85,7 +85,7 @@
 .srp-segmented:where([data-disabled]) .srp-segmented__item { color: var(--segmented-control-text-disabled, var(--fg-tertiary)); }
 @media (prefers-reduced-motion: reduce) { .srp-segmented__indicator::before, .srp-segmented__indicator::after, .srp-segmented__item { transition: none; } .srp-segmented .srp-segmented__item:active { scale: none; } }
 /* The selected label keeps HighlightText on hover too: the hover color, kept as is, was dark on the dark Highlight. */
-@media (forced-colors: active) { .srp-segmented__indicator[data-slide]::before, .srp-segmented__indicator[data-slide]::after { background: Highlight; } .srp-segmented__indicator, .srp-segmented:not(:has(> .srp-segmented__indicator)) .srp-segmented__item:where([data-selected]) { background: Highlight; border-color: Highlight; } .srp-segmented__item:where([data-selected]) { color: HighlightText; forced-color-adjust: none; } @media (hover: hover) { .srp-segmented__item:where([data-selected]):hover:not(:disabled) { color: HighlightText; } } }
+@media (forced-colors: active) { .srp-segmented { outline: var(--outline-width-1) solid CanvasText; outline-offset: calc(var(--spacing-0) - var(--outline-width-1)); } .srp-segmented__indicator[data-slide]::before, .srp-segmented__indicator[data-slide]::after { background: Highlight; } .srp-segmented__indicator, .srp-segmented:not(:has(> .srp-segmented__indicator)) .srp-segmented__item:where([data-selected]) { background: Highlight; border-color: Highlight; } .srp-segmented__item:where([data-selected]) { color: HighlightText; forced-color-adjust: none; } @media (hover: hover) { .srp-segmented__item:where([data-selected]):hover:not(:disabled) { color: HighlightText; } } }
 /* At least 24px to press (WCAG 2.5.8) without moving anything: when an option is shorter or narrower, a box behind
    it reaches past its edges. The stacking context keeps that box under the content, so the parts keep their hover. */
 .srp-segmented__item { position: relative; isolation: isolate; }

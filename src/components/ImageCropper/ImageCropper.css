@@ -14,7 +14,7 @@
 .srp-image-cropper__frame[data-dragging] { cursor: var(--cursor-grabbing); }
 .srp-image-cropper__frame:not([data-state="ready"]) { cursor: default; }   /* loading or failed: nothing to drag yet */
 .srp-image-cropper:where([data-disabled]) .srp-image-cropper__frame { cursor: var(--cursor-disabled); }   /* as a disabled Slider beside it */
-.srp-image-cropper__frame:focus-visible { outline: var(--focus-ring-width) solid var(--image-cropper-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-image-cropper__frame:focus-visible { outline: var(--focus-ring-width) solid var(--image-cropper-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-image-cropper__img { position: absolute; display: block; max-inline-size: none; pointer-events: none; -webkit-user-drag: none; }
 .srp-image-cropper__frame:not([data-state="ready"]) .srp-image-cropper__img { opacity: var(--opacity-0); }
 /* The frame's edge: a hairline over the picture so a pale photo doesn't melt into the page, as Image and Lightbox draw it. */

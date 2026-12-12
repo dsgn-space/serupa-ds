@@ -106,8 +106,8 @@ Each is an optional override: set it on the page, a container or one PinInput. T
 | `--pin-input-text` | `fg` | The characters (4.5:1 on bg). |
 | `--pin-input-border` | `separator-strong` | A box's border: a soft line by design, under 3:1 as a field's border is. |
 | `--pin-input-border-hover` | `border-control-hover` | The boxes' border on hover. |
-| `--pin-input-focus-ring` | `focus-ring` | The border and ring of the box the caret is in. |
-| `--pin-input-invalid` | `border-danger` | Every box's border when invalid (3:1 on the surface). |
+| `--pin-input-focus-ring` | `fg-accent` | The border and ring of the box the caret is in. |
+| `--pin-input-invalid` | `danger` | Every box's border when invalid (3:1 on the surface). |
 | `--pin-input-bg-readonly` | `fill-secondary` | The boxes' background when read-only or disabled. |
 | `--pin-input-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--pin-input-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |

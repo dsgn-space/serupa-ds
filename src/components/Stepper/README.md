@@ -147,17 +147,17 @@ Each is an optional override: set it on the page, a container or one stepper. Th
 | `--stepper-wash-pressed` | `fg` | The color washed over a step's indicator while its head is held down, at layer-pressed strength. |
 | `--stepper-bg-active` | `accent` | The current and completed steps' circle. |
 | `--stepper-text-active` | `fg-on-accent` | The number or check on them. |
-| `--stepper-bg-error` | `bg-danger` | A step with an error. |
-| `--stepper-text-error` | `fg-on-status` | The mark on it. |
+| `--stepper-bg-error` | `danger` | A step with an error. |
+| `--stepper-text-error` | `white` | The mark on it. |
 | `--stepper-warning-bg` | `warning-subtle` | A step with a warning. |
-| `--stepper-warning-border` | `border-warning` | Its ring. |
+| `--stepper-warning-border` | `warning` | Its ring. |
 | `--stepper-warning-text` | `fg-warning` | The mark on it. |
 | `--stepper-title-color` | `fg` | Step titles. |
 | `--stepper-description-color` | `fg-secondary` | The line under a title, and "Optional". |
 | `--stepper-connector` | `separator-strong` | The line to an upcoming step. |
 | `--stepper-connector-complete` | `accent` | The line after a completed step. |
-| `--stepper-focus-ring` | `focus-ring` | A clickable step's keyboard focus ring. |
-| `--stepper-edge-active` | `border-brand` | The current and complete steps' edge and the complete connector's, inside their fill (Yellow Light; transparent where the fill is 3:1 on the page) |
+| `--stepper-focus-ring` | `fg-accent` | A clickable step's keyboard focus ring. |
+| `--stepper-edge-active` | `accent` | The current and complete steps' edge and the complete connector's: the fill's own color |
 
 **Sizing**
 

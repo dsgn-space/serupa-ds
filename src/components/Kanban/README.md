@@ -122,14 +122,14 @@ Each is an optional override: set it on the page, a container or one Kanban. The
 | `--kanban-column-bg` | `bg-sunken` | A column's background. |
 | `--kanban-card-bg` | `bg-raised` | A card's background. |
 | `--kanban-card-border` | `separator` | A card's outline. |
-| `--kanban-card-border-active` | `focus-ring` | The focus ring around the card being moved, as in SortableList (its handle's own ring hides). |
+| `--kanban-card-border-active` | `fg-accent` | The focus ring around the card being moved, as in SortableList (its handle's own ring hides). |
 | `--kanban-target-border` | `separator-strong` | The edge of the column a moving card would land in: light and neutral, since the dashed slot shows the place. |
-| `--kanban-slot-border` | `border-brand` | The dashed slot that shows where a card dragged by the pointer will land. |
+| `--kanban-slot-border` | `fg-accent` | The dashed slot that shows where a card dragged by the pointer will land. |
 | `--kanban-over` | `fg-danger` | A count over its column's limit (4.5:1 on the column). |
 | `--kanban-handle-active` | `accent-subtle` | A picked-up card's handle. |
 | `--kanban-handle-bg-hover` | `bg-neutral` | The drag handle's background on hover, as SortableList's. |
 | `--kanban-handle-bg-pressed` | `fill` | The drag handle's background while held down, a step past its hover. |
-| `--kanban-focus-ring` | `focus-ring` | The ring around a focused handle. |
+| `--kanban-focus-ring` | `fg-accent` | The ring around a focused handle. |
 | `--kanban-column-radius` | `radius-surface` | A column's corners (8px). |
 | `--kanban-card-radius` | `radius-control` | A card's corners (6px). |
 | `--kanban-card-shadow` | `elevation-raised` | The card being dragged: level 2, raised, as in SortableList. |

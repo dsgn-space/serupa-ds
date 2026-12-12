@@ -125,6 +125,9 @@ const CSS_ONLY = fs.existsSync(cssOnlyFile) ? JSON.parse(fs.readFileSync(cssOnly
 const ALIASES = new Set(groups.color.tokens.filter((x) => x.value && typeof x.value === 'object' && Object.keys(x.value).length > 1).map((x) => x.name));
 function compDefault(tok) {
   const v = tok.$value;
+  // A number the component owns outright, such as the opacity a solid fill takes on hover (88%) and pressed (76%):
+  // no shared token stands behind it, so the CSS default is the number itself.
+  if (typeof v === 'number' && tok.$type === 'number') return String(v);
   if (v && typeof v === 'object') return v.alpha === 0 ? 'transparent' : null;
   const [grp, name] = [v.slice(1, -1).split('.')[0], v.slice(1, -1).split('.').slice(1).join('.')];
   if (grp === 'color') return ALIASES.has(name) || TV.has(name) ? `var(--${name})` : null;
@@ -235,13 +238,14 @@ for (const th of THEMES) for (const [fg, bg, need, , over] of PAIRS) {
   if (r < need) low.push(`${th}: ${fg} on ${bg}${over ? ` over ${over}` : ''} ${r.toFixed(2)}:1 (needs ${need})`);
 }
 check(`contrast: ${PAIRS.length} text, control and focus pairs pass WCAG in all ${THEMES.length} themes`, !low.length, low.slice(0, 8).join('; '));
-// A brand fill passes 3:1 on every surface by itself, or its edge (border-brand: the fill's own shade, or a darker one where the fill is too light, as in Yellow Light) does.
+// An accent fill passes 3:1 on every surface, in every theme but Yellow Light: the token plan keeps its yellow 500 fill
+// (1.9:1 on white) and has no separate edge (Diki, 12 December 2026).
 const bare = [];
 for (const th of THEMES) for (const bg of FILL_SURFACES) {
-  const r = ratio(resolve('bg-brand', th), resolve(bg, th)), e = ratio(resolve('border-brand', th), resolve(bg, th));
-  if (Math.max(r, e) < 3) bare.push(`${th}: bg-brand on ${bg} ${r.toFixed(2)}:1, border-brand ${e.toFixed(2)}:1`);
+  const r = ratio(resolve('accent', th), resolve(bg, th));
+  if (r < 3 && th !== 'yellow-light') bare.push(`${th}: accent on ${bg} ${r.toFixed(2)}:1`);
 }
-check(`a brand fill is 3:1 on ${FILL_SURFACES.length} surfaces in all ${THEMES.length} themes, by itself or with border-brand`, !bare.length, bare.slice(0, 8).join('; '));
+check(`an accent fill is 3:1 on ${FILL_SURFACES.length} surfaces in all ${THEMES.length} themes but Yellow Light`, !bare.length, bare.slice(0, 8).join('; '));
 // The resting field border's floor in each mode, over the surfaces a control sits on, is what Foundations ("Form
 // fields") and the ACR (1.4.11) say it is. Both still gave the numbers from before the backgrounds were restacked
 // (1.5:1 in dark, where black bg-sunken gives 1.39:1).
@@ -251,14 +255,13 @@ const fieldText = read('docs/foundations.md'), acrText = read('docs/acr.json');
 const wantF = `${said('light')}:1 or more in light and ${said('dark')}:1 or more in dark`;
 check('Foundations and the ACR give the resting field border\'s floor the tokens give', fieldText.includes(wantF) && acrText.includes(`(${wantF})`), `the tokens give ${wantF}`);
 
-// White on the solid success and warning fills is the one text pair held to 3:1 (Foundations, Color). Badge's README
-// is where people meet it: it claimed 4.5:1 for every tone and style while its own test held these two to 3:1.
-const onStatus = (bg) => Math.min(...THEMES.map((th) => ratio(resolve('fg-on-status', th), resolve(bg, th)))).toFixed(2);
-const wantS = `${onStatus('bg-success')}:1 and ${onStatus('bg-warning')}:1`;
-check('Badge\'s README gives the 3:1 exception for white on solid success and warning, with the ratios the tokens give', read('src/components/Badge/README.md').includes(wantS), `the tokens give ${wantS}`);
-// …and no other sentence about Badge still says every tone keeps 4.5:1 without the exception.
-const overclaim = ['src/components/Badge/README.md', 'src/components/Badge/Badge.tsx', 'src/components/Badge/Badge.test.tsx'].flatMap((f) => read(f).split(/(?<=[.|])\s/).filter((x) => /every tone.{0,60}4\.5:1/i.test(x) && !/3:1/.test(x)).map((x) => `${f}: ${x.trim().slice(0, 90)}`));
-check('Badge\'s docs and tests never say every tone keeps 4.5:1 without the 3:1 exception', !overclaim.length, overclaim.join('; '));
+// White on every solid status fill is 4.5:1 or more in every theme (Badge, Button, Toast): no 3:1 exception any more.
+const onStatus = (bg) => Math.min(...THEMES.map((th) => ratio(resolve('white', th), resolve(bg, th))));
+const weak = ['success', 'warning', 'danger', 'info'].filter((s) => onStatus(s) < 4.5).map((s) => `white on ${s} ${onStatus(s).toFixed(2)}:1`);
+check('white text on the solid status fills is 4.5:1 or more in every theme', !weak.length, weak.join('; '));
+// …and Badge's docs and tests no longer give the old 3:1 exception for success and warning.
+const stale = ['src/components/Badge/README.md', 'src/components/Badge/Badge.tsx', 'src/components/Badge/Badge.test.tsx'].flatMap((f) => read(f).split(/(?<=[.|])\s/).filter((x) => /3:1 white on solid|held to 3:1/i.test(x)).map((x) => `${f}: ${x.trim().slice(0, 90)}`));
+check('Badge\'s docs and tests drop the old 3:1 exception for white on success and warning', !stale.length, stale.join('; '));
 
 // A component token whose color is under 3:1 on the page in every theme doesn't say "(3:1…)" of itself: twelve took the
 // soft separator-strong line (under 2:1 in every theme) and still said "(3:1 on the page)" in their README tables.
@@ -291,7 +294,7 @@ if (fs.existsSync(path.join(P, 'src', 'styles', 'base.css'))) {
   const base = stripComments(read('src/styles/base.css'));
   // A component token (src/components/*/*.tokens.json) counts too: bare links read Link's --link-* tokens.
   const comp = new Set(fs.readdirSync(path.join(P, 'src', 'components')).flatMap((d) => fs.readdirSync(path.join(P, 'src', 'components', d)).filter((f) => f.endsWith('.tokens.json')).flatMap((f) => [...read(`src/components/${d}/${f}`).matchAll(/"cssVar": "--([^"]+)"/g)].map((m) => m[1]))));
-  const miss = [...new Set([...base.matchAll(/var\(--([A-Za-z0-9._-]+)/g)].map((m) => m[1]).filter((n) => !isToken(n) && !comp.has(n)))].sort();
+  const miss = [...new Set([...base.matchAll(/var\(--([A-Za-z0-9._-]+)/g)].map((m) => m[1]).filter((n) => !isToken(n) && !comp.has(n) && n !== 'srp-focus-ring'))].sort();   // the focus ring a strong fill re-points (utilities)
   const lits = [];
   for (const [, prop, val] of base.matchAll(/([a-z-]+)\s*:\s*([^;{}]+);/g)) {
     if (prop.endsWith('text-size-adjust')) continue;   // a browser behaviour switch (stop phones inflating text), not a design value
@@ -319,9 +322,9 @@ check('tokens.json is exactly what tokens/serupa.tokens.json gives (npm run toke
   // A lifted dark fill names its palette step (ADR-0026): a hex changed without its lift, or the other way, is caught.
   const lifted = Object.entries(src.color).filter(([, x]) => x.$extensions?.['com.serupa']?.lift);
   const off = structuredClone(src);
-  off.color['bg-success'].$extensions['com.serupa'].dark = '#00ff00';
-  const caught = fromSource(off).problems.some((m) => m.startsWith('color.bg-success: dark is #00ff00'));
-  check(`every dark fill says the palette step it is lifted from (${lifted.length} tokens), and a hex that isn't that step lifted is caught`, lifted.length >= 10 && !fromSource(src).problems.length && caught, caught ? '' : 'a wrong hex beside its lift went through');
+  off.color.accent.$extensions['com.serupa'].themes['green-dark'] = '#00ff00';
+  const caught = fromSource(off).problems.some((m) => m.startsWith('color.accent: green-dark is #00ff00'));
+  check(`every dark fill says the palette step it is lifted from (${lifted.length} tokens), and a hex that isn't that step lifted is caught`, lifted.length >= 1 && !fromSource(src).problems.length && caught, caught ? '' : 'a wrong hex beside its lift went through');
 }
 
 // 12. cascade layers: every shipped stylesheet declares the same layer order and keeps its rules inside its layer

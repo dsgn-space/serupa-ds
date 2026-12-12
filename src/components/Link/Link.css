@@ -13,17 +13,17 @@
 /* In a table cell the column takes its width from the narrowest the text can go, which anywhere would make one
    letter: the words stay whole there, and a URL longer than the column widens the table, which scrolls. */
 :where(td, th) .srp-link { overflow-wrap: break-word; }
-@media (hover: hover) { .srp-link:hover { color: var(--link-text-hover, var(--fg-brand-hover)); text-decoration-thickness: var(--link-thickness-hover, var(--decoration-2)); } }
+@media (hover: hover) { .srp-link:hover { text-decoration-thickness: var(--link-thickness-hover, var(--decoration-2)); } }
 .srp-link--neutral { color: inherit; }
 /* surface: white (on dark media) or black (on light), whatever the theme, hover and focus ring too. */
 .srp-link--on-dark { --srp-link-ink: var(--link-on-dark, var(--white)); }
 .srp-link--on-light { --srp-link-ink: var(--link-on-light, var(--black)); }
-.srp-link--on-dark, .srp-link--on-light { --link-text: var(--srp-link-ink); --link-text-hover: var(--srp-link-ink); --link-focus-ring: var(--srp-link-ink); }
+.srp-link--on-dark, .srp-link--on-light { --link-text: var(--srp-link-ink); --link-focus-ring: var(--srp-link-ink); }
 @media (hover: hover) { .srp-link--neutral:hover { color: inherit; } }
 /* Hover-only underlines are for links whose place says they are links (a nav bar, a footer). In a paragraph the underline
    stays: there color alone can't tell a link from the text around it (WCAG 1.4.1). */
 @media (hover: hover) { .srp-link--hover-underline:not(:hover, :focus-visible, p *) { text-decoration-line: none; } }
-.srp-link:focus-visible { outline: var(--focus-ring-width) solid var(--link-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-link:focus-visible { outline: var(--focus-ring-width) solid var(--link-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-link__last { white-space: nowrap; }
 .srp-link__icon.srp-icon { margin-inline-start: var(--link-icon-gap, var(--spacing-0\.5)); font-size: 1em; vertical-align: var(--icon-cap-align); text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .srp-link { transition: none; } }

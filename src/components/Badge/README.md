@@ -1,6 +1,6 @@
 # Badge
 
-A short label for status, counts and categories, optionally clickable. One size (20px tall, `text-xs`, 12px icons) in three styles (**subtle**, **solid**, **outline**), six tones built on the status colors and 17 palette tones for categories and tags. Every tone and style keeps 4.5:1 text in every theme but white on solid `success` and `warning`, which is held to 3:1 like every status fill. Extras: a status dot, a leading icon, a count and a remove button. States: hover, focus and active on clickable badges, and loading on any badge.
+A short label for status, counts and categories, optionally clickable. One size (20px tall, `text-xs`, 12px icons) in three styles (**subtle**, **solid**, **outline**), six tones built on the status colors and 17 palette tones for categories and tags. Every tone and style keeps 4.5:1 text in every theme. Extras: a status dot, a leading icon, a count and a remove button. States: hover, focus and active on clickable badges, and loading on any badge.
 
 **Also called:** tag, chip, pill, label.
 
@@ -78,7 +78,7 @@ Drawn from the `Extras` story.
 
 - **`neutral`** (default): `secondary` fill and `text` (subtle, outlined in the text color at 20% like every subtle badge), `bg-inverse` and `fg-inverse` (solid), `border-strong` and `text` (outline).
 - **`primary`**: the theme's brand color, through the alias colors (`bg-brand-subtle`, `primary`, `fg-on-brand`), so it follows Blue, Violet and Emerald.
-- **Statuses**: `success` (green), `warning` (amber), `danger` (red), `info` (sky), through the status roles (`bg-success-subtle`, `fg-success`, `success`, `fg-on-status` and the same for the others), so a theme or page that sets `--bg-success` or `--bg-danger` moves its badges too.
+- **Statuses**: `success` (green), `warning` (amber), `danger` (red), `info` (sky), through the status roles (`bg-success-subtle`, `fg-success`, `success`, `fg-on-status` and the same for the others), so a theme or page that sets `--success` or `--danger` moves its badges too.
 - **Palette**: `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `rose`, for categories and tags.
 
 Palette tones use the fixed palette steps in the Styles table. Status tones use their roles: subtle is the status tint with its text color, solid the status fill with its `on-` color, outline the status text color on a border in the status fill. Solid uses 600 where white text keeps 4.5:1 on it (red, blue, indigo, violet, purple, fuchsia, pink, rose) and 700 for the lighter families. The steps follow the nearest theme: a badge in a dark area nested in a light page takes the dark steps.
@@ -99,7 +99,7 @@ Only a clickable badge (`onClick` or `href`) has hover, focus and active states,
 
 | State | Look |
 | --- | --- |
-| Hover | A layer over the fill at 10%: the text color on subtle and outline (and the text moves 30% toward black in light themes, white in dark), black (light) or white (dark) on solid. The layer always moves away from the text, so every tone and style keeps its contrast: 4.5:1, or 3:1 for white on solid `success` and `warning` |
+| Hover | A layer over the fill at 10%: the text color on subtle and outline (and the text moves 30% toward black in light themes, white in dark), black (light) or white (dark) on solid. The layer always moves away from the text, so every tone and style keeps its 4.5:1 contrast |
 | Active (pressed) | The same layer at 15% |
 | Focus | Keyboard focus only: a 2px `focus-ring` outline 2px out, like Button. The gap is transparent, and forced-colors mode draws it too |
 | Loading | Any badge: a 12px ring in the text color, centered over the hidden content; the badge keeps its width and colors |
@@ -117,7 +117,7 @@ The same as Button's, each with a component token to tune it or turn it off. Onl
 
 ## Accessibility
 
-- Every tone and style keeps 4.5:1 text, and outline borders 3:1, in every theme, with one exception: white on the solid `success` and `warning` fills is 3.30:1 and 3.19:1, held to 3:1, as on every status fill (Foundations, Color). Under the pointer and pressed it stays above 3:1 (3.43:1 and 3.50:1), and with more contrast the fills are a step darker. `Badge.test.tsx` checks all 69 combinations in each theme.
+- Every tone and style keeps 4.5:1 text, and outline borders 3:1, in every theme, white on the solid status fills included, under the pointer and pressed too. With more contrast the status fills are a step darker. `Badge.test.tsx` checks all 69 combinations in each theme.
 - Don't rely on color alone: say the status in the label ("Failed", not just a red badge). The dot and icons are decorative and hidden from screen readers.
 - An indicator dot is hidden from screen readers. Say what it means on the control it sits on ("Notifications, new"), or give the dot an `aria-label` (it then becomes `role="img"`).
 - A number alone means little to a screen reader. Name the control the count sits on ("Notifications, 5 unread") and hide the badge with `aria-hidden`, or give the badge an `aria-label`.
@@ -171,41 +171,36 @@ Each is an optional override: set it on the page, a container or one badge. Unse
 | `--badge-neutral-solid-text` | `fg-inverse` | Neutral solid: text and icon |
 | `--badge-neutral-outline-text` | `fg` | Neutral outline: text and icon |
 | `--badge-neutral-outline-border` | `separator-strong` | Neutral outline: border |
-| `--badge-primary-subtle-bg` | `bg-brand-subtle` | Primary subtle: fill |
+| `--badge-primary-subtle-bg` | `accent-subtle` | Primary subtle: fill |
 | `--badge-primary-subtle-text` | `fg-accent` | Primary subtle: text and icon |
 | `--badge-primary-solid-bg` | `accent` | Primary solid: fill |
 | `--badge-primary-solid-text` | `fg-on-accent` | Primary solid: text and icon |
-| `--badge-primary-solid-hover` | `bg-brand-hover` | Primary solid: the color a clickable badge moves toward on hover and press |
 | `--badge-primary-outline-text` | `fg-accent` | Primary outline: text and icon |
-| `--badge-primary-outline-border` | `border-brand` | Primary outline: border |
-| `--badge-success-subtle-bg` | `bg-success-subtle` | Success subtle: fill |
+| `--badge-primary-outline-border` | `fg-accent` | Primary outline: border |
+| `--badge-success-subtle-bg` | `success-subtle` | Success subtle: fill |
 | `--badge-success-subtle-text` | `fg-success` | Success subtle: text and icon |
-| `--badge-success-solid-bg` | `bg-success` | Success solid: fill |
-| `--badge-success-solid-text` | `fg-on-status` | Success solid: text and icon |
+| `--badge-success-solid-bg` | `success` | Success solid: fill |
+| `--badge-success-solid-text` | `white` | Success solid: text and icon |
 | `--badge-success-outline-text` | `fg-success` | Success outline: text and icon |
-| `--badge-success-outline-border` | `border-success` | Success outline: border |
-| `--badge-success-solid-hover` | `bg-success-hover` | Success solid: the color a clickable badge moves toward on hover and press |
-| `--badge-warning-subtle-bg` | `bg-warning-subtle` | Warning subtle: fill |
+| `--badge-success-outline-border` | `success` | Success outline: border |
+| `--badge-warning-subtle-bg` | `warning-subtle` | Warning subtle: fill |
 | `--badge-warning-subtle-text` | `fg-warning` | Warning subtle: text and icon |
-| `--badge-warning-solid-bg` | `bg-warning` | Warning solid: fill |
-| `--badge-warning-solid-text` | `fg-on-status` | Warning solid: text and icon |
+| `--badge-warning-solid-bg` | `warning` | Warning solid: fill |
+| `--badge-warning-solid-text` | `white` | Warning solid: text and icon |
 | `--badge-warning-outline-text` | `fg-warning` | Warning outline: text and icon |
-| `--badge-warning-outline-border` | `border-warning` | Warning outline: border |
-| `--badge-warning-solid-hover` | `bg-warning-hover` | Warning solid: the color a clickable badge moves toward on hover and press |
-| `--badge-danger-subtle-bg` | `bg-danger-subtle` | Danger subtle: fill |
+| `--badge-warning-outline-border` | `warning` | Warning outline: border |
+| `--badge-danger-subtle-bg` | `danger-subtle` | Danger subtle: fill |
 | `--badge-danger-subtle-text` | `fg-danger` | Danger subtle: text and icon |
-| `--badge-danger-solid-bg` | `bg-danger` | Danger solid: fill |
-| `--badge-danger-solid-text` | `fg-on-status` | Danger solid: text and icon |
+| `--badge-danger-solid-bg` | `danger` | Danger solid: fill |
+| `--badge-danger-solid-text` | `white` | Danger solid: text and icon |
 | `--badge-danger-outline-text` | `fg-danger` | Danger outline: text and icon |
-| `--badge-danger-outline-border` | `border-danger` | Danger outline: border |
-| `--badge-danger-solid-hover` | `bg-danger-hover` | Danger solid: the color a clickable badge moves toward on hover and press |
-| `--badge-info-subtle-bg` | `bg-info-subtle` | Info subtle: fill |
+| `--badge-danger-outline-border` | `danger` | Danger outline: border |
+| `--badge-info-subtle-bg` | `info-subtle` | Info subtle: fill |
 | `--badge-info-subtle-text` | `fg-info` | Info subtle: text and icon |
-| `--badge-info-solid-bg` | `bg-info` | Info solid: fill |
-| `--badge-info-solid-text` | `fg-on-status` | Info solid: text and icon |
+| `--badge-info-solid-bg` | `info` | Info solid: fill |
+| `--badge-info-solid-text` | `white` | Info solid: text and icon |
 | `--badge-info-outline-text` | `fg-info` | Info outline: text and icon |
-| `--badge-info-outline-border` | `border-info` | Info outline: border |
-| `--badge-info-solid-hover` | `bg-info-hover` | Info solid: the color a clickable badge moves toward on hover and press |
+| `--badge-info-outline-border` | `info` | Info outline: border |
 | `--badge-indicator-ring-color` | `bg` | The indicator's ring color. Unset, it takes the fill behind the dot (--surface-behind, which the page and every surface set), else surface. |
 | `--badge-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--badge-fill-disabled` | `fill-secondary` | Disabled: the fill, whatever its color when enabled. |
@@ -244,7 +239,7 @@ Each is an optional override: set it on the page, a container or one badge. Unse
 | `--badge-hover-layer` | `opacity-10` | Clickable badges: the hover layer's strength (10%) |
 | `--badge-active-layer` | `opacity-15` | Clickable badges: the layer while pressed (15%) |
 | `--badge-state-text` | `opacity-30` | Clickable subtle and outline badges: how far the text moves toward black (light) or white (dark) on hover and press (30%) |
-| `--badge-focus-ring` | `focus-ring` | Clickable badges: the keyboard focus ring |
+| `--badge-focus-ring` | `fg-accent` | Clickable badges: the keyboard focus ring |
 
 **Motion**
 

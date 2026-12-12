@@ -41,8 +41,8 @@ const lum = (c: RGBA) => { const v = c.slice(0, 3).map((x) => { x /= 255; return
 const over = (fg: RGBA, bg: RGBA): RGBA => (fg[3] >= 1 ? fg : fg.map((x, i) => (i < 3 ? x * fg[3] + bg[i]! * (1 - fg[3]) : 1)) as RGBA);
 const ratio = (a: RGBA, b: RGBA) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x! + 0.05) / (y! + 0.05); };
 const surface = () => rgb(color('var(--bg-raised)'));
-// White on the success and warning fills is 3.3:1 and 3.2:1, held to 3:1: a deliberate exception (tools/tokens/contrast-pairs.mjs).
-const need = (tone: string, variant: string) => (variant === 'solid' && (tone === 'success' || tone === 'warning') ? 3 : 4.5);
+// Every tone and style keeps 4.5:1 text: white on the solid status fills too (tools/tokens/contrast-pairs.mjs).
+const need = (_tone: string, _variant: string) => 4.5;
 
 // Waits until nothing (finite) is still animating or transitioning.
 
@@ -188,7 +188,7 @@ describe('Badge', () => {
     expect([s.borderTopWidth, s.borderTopStyle, s.backgroundColor]).toEqual(['1px', 'solid', 'rgba(0, 0, 0, 0)']);
   });
 
-  test(`contrast: all ${TONES.length} tones × 3 variants keep 4.5:1 text (3:1 white on solid success and warning, and 3:1 outline borders) in every theme`, async () => {
+  test(`contrast: all ${TONES.length} tones × 3 variants keep 4.5:1 text (and 3:1 outline borders) in every theme`, async () => {
     await show();
     const low: string[] = [];
     let n = 0;
@@ -211,14 +211,14 @@ describe('Badge', () => {
     await show();
     const pal = ['violet', 'teal', 'amber'].map((t) => VARIANTS.map((v) => { const s = css(tv(t, v)); return v === 'outline' ? s.borderTopColor : s.backgroundColor; }));
     for (const k of [0, 1, 2]) expect(new Set(pal.map((x) => x[k])).size).toBe(3);
-    expect(css(tv('success', 'solid')).backgroundColor).toBe(color('var(--bg-success)'));
-    expect(css(tv('success', 'solid')).color).toBe(color('var(--fg-on-status)'));
+    expect(css(tv('success', 'solid')).backgroundColor).toBe(color('var(--success)'));
+    expect(css(tv('success', 'solid')).color).toBe(color('var(--white)'));
     expect(css(tv('warning', 'subtle')).color).toBe(color('var(--fg-warning)'));
-    expect(css(tv('info', 'subtle')).backgroundColor).toBe(color('var(--bg-info-subtle)'));
-    expect(css(tv('danger', 'outline')).borderTopColor).toBe(color('var(--bg-danger)'));
+    expect(css(tv('info', 'subtle')).backgroundColor).toBe(color('var(--info-subtle)'));
+    expect(css(tv('danger', 'outline')).borderTopColor).toBe(color('var(--danger)'));
     // A page that sets the role moves its badges.
-    document.documentElement.style.setProperty('--bg-success', 'rgb(1, 2, 3)');
-    try { expect(css(tv('success', 'solid')).backgroundColor).toBe('rgb(1, 2, 3)'); } finally { document.documentElement.style.removeProperty('--bg-success'); }
+    document.documentElement.style.setProperty('--success', 'rgb(1, 2, 3)');
+    try { expect(css(tv('success', 'solid')).backgroundColor).toBe('rgb(1, 2, 3)'); } finally { document.documentElement.style.removeProperty('--success'); }
     expect(css(tv('primary', 'solid')).backgroundColor).toBe(color('var(--accent)'));
   });
 
@@ -405,7 +405,7 @@ describe('Badge', () => {
     const act = await hold(el('btn'), async () => { await expect.poll(() => layer(el('btn'))[0]).toBe('0.15'); return layer(el('btn')); });
     expect(act[0]).toBe('0.15');
     await userEvent.hover(el('sbtn'));
-    await expect.poll(() => layer(el('sbtn'))).toEqual(['0.1', 'rgb(29, 78, 216)'])   // a primary solid badge moves toward primary-hover (blue-700), as the status tones do toward theirs;
+    await expect.poll(() => layer(el('sbtn'))).toEqual(['0.1', 'rgb(0, 0, 0)'])   // a primary solid badge darkens under a black layer, as the status tones do;
     await userEvent.hover(el('dis'), { force: true });
     await settled();
     expect(layer(el('dis'))[0]).toBe('0');
@@ -418,14 +418,14 @@ describe('Badge', () => {
     await userEvent.tab();
     await userEvent.tab({ shift: true });
     expect(document.activeElement).toBe(el('btn'));
-    const ring = color('var(--focus-ring)');
+    const ring = color('var(--srp-focus-ring, var(--fg-accent))');
     await expect.poll(() => css(el('btn')).outlineColor).toBe(ring);
     const s = css(el('btn'));
     expect([s.outlineStyle, s.outlineWidth, s.outlineOffset, s.boxShadow]).toEqual(['solid', '2px', '2px', 'none']);
   });
 
   // One test a style: the 69 hovers and presses together outran a two-minute limit in WebKit (about 20 s in Firefox).
-  test.each(VARIANTS)(`hover and pressed keep their text contrast (4.5:1, or 3:1 white on solid success and warning): ${TONES.length} tones × %s × 2 states in every theme`, async (v) => {
+  test.each(VARIANTS)(`hover and pressed keep their text contrast (4.5:1): ${TONES.length} tones × %s × 2 states in every theme`, async (v) => {
     await show();
     const off = document.createElement('style');
     off.textContent = '.srp-badge, .srp-badge::before { transition: none !important; }';

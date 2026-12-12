@@ -67,5 +67,5 @@ Each is an optional override: set it on the page, a container or one TruncatedTe
 <!-- token-table:start (made from truncated-text.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--truncated-text-focus-ring` | `focus-ring` | The ring inside its edge while cut text has keyboard focus. |
+| `--truncated-text-focus-ring` | `fg-accent` | The ring inside its edge while cut text has keyboard focus. |
 <!-- token-table:end -->

@@ -25,21 +25,21 @@
 .srp-slider__input { flex: none; inline-size: var(--slider-input-width, var(--spacing-20)); cursor: auto; touch-action: auto; -webkit-user-select: auto; user-select: auto; }
 .srp-slider--size-sm { --srp-slider-track: var(--slider-track-height-sm, var(--spacing-1)); --srp-slider-thumb: var(--slider-thumb-size-sm, var(--spacing-4)); }
 .srp-slider--size-lg { --srp-slider-track: var(--slider-track-height-lg, var(--spacing-2)); --srp-slider-thumb: var(--slider-thumb-size-lg, var(--spacing-6)); }
-.srp-slider__track { position: relative; flex: auto; block-size: var(--srp-slider-track); border-radius: var(--slider-radius, var(--radius-pill)); background: var(--slider-track, var(--bg-control-sunken)); }   /* Meter's and Progress's track: the fill and the thumb carry the 3:1 */
+.srp-slider__track { position: relative; flex: auto; block-size: var(--srp-slider-track); border-radius: var(--slider-radius, var(--radius-pill)); background: var(--slider-track, var(--fill-secondary)); }   /* Meter's and Progress's track: the fill and the thumb carry the 3:1 */
 .srp-slider__fill { position: absolute; inset-block: var(--spacing-0); border-radius: inherit; background: var(--slider-fill, var(--accent)); }
 .srp-slider__thumb {
   position: absolute; inset-block-start: var(--srp-slider-thumb-top); box-sizing: border-box; inline-size: var(--srp-slider-thumb); block-size: var(--srp-slider-thumb);
   margin-inline-start: calc(var(--spacing-0) - var(--srp-slider-half));
-  border: var(--slider-thumb-border-width, var(--border-width-2)) solid var(--slider-thumb-border, var(--border-brand));
+  border: var(--slider-thumb-border-width, var(--border-width-2)) solid var(--slider-thumb-border, var(--accent));
   border-radius: var(--slider-radius, var(--radius-pill));
   /* The field fill is translucent: drawn over the surface behind, so the thumb hides the track under it. */
   background: linear-gradient(var(--slider-thumb-bg, var(--bg-control)), var(--slider-thumb-bg, var(--bg-control))), var(--slider-thumb-under, var(--surface-behind, var(--bg)));
   box-shadow: var(--slider-thumb-shadow, var(--elevation-part));
   cursor: var(--cursor-grab); transition: scale var(--motion-change-sm) var(--ease-settle);
 }
-/* The fill's and the thumb ring's edge, for a theme whose primary is under 3:1 on the page (Yellow Light); transparent elsewhere. */
-.srp-slider:not([data-invalid], [data-disabled]) .srp-slider__fill { box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--slider-fill-edge, var(--border-brand)); }
-.srp-slider:not([data-invalid], [data-disabled]) .srp-slider__thumb { box-shadow: var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--slider-fill-edge, var(--border-brand)), var(--slider-thumb-shadow, var(--elevation-part)); }
+/* The fill's and the thumb ring's edge: the fill's own color. */
+.srp-slider:not([data-invalid], [data-disabled]) .srp-slider__fill { box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--slider-fill-edge, var(--accent)); }
+.srp-slider:not([data-invalid], [data-disabled]) .srp-slider__thumb { box-shadow: var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--slider-fill-edge, var(--accent)), var(--slider-thumb-shadow, var(--elevation-part)); }
 .srp-slider__range {
   /* The native range over the drawn thumb: unseen and not in the way of presses, but the same box, so a screen
      reader's touch exploration finds it where the thumb is. */
@@ -48,7 +48,7 @@
   inline-size: var(--srp-slider-thumb); block-size: var(--srp-slider-thumb); box-sizing: border-box;
   margin: var(--spacing-0); border: none; padding: var(--spacing-0); opacity: var(--opacity-0); appearance: none; pointer-events: none;
 }
-.srp-slider__thumb:has(> .srp-slider__range:focus-visible) { outline: var(--focus-ring-width) solid var(--slider-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-slider__thumb:has(> .srp-slider__range:focus-visible) { outline: var(--focus-ring-width) solid var(--slider-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-slider:not([data-disabled], [data-readonly]) .srp-slider__thumb:active { cursor: var(--cursor-grabbing); scale: var(--scale-110); }
 .srp-slider--mark-labels {
   --srp-slider-labels: calc(var(--spacing-1) + var(--srp-slider-labels-h, var(--text-xs--line-height)));
@@ -90,8 +90,8 @@
    track and the chip to its left. */
 .srp-slider--vertical { touch-action: pan-x; writing-mode: vertical-lr; direction: ltr; flex-direction: row-reverse; inline-size: var(--slider-length, var(--spacing-48)); }
 .srp-slider--vertical .srp-slider__mark-label > span, .srp-slider--vertical .srp-slider__value > span, .srp-slider--vertical .srp-slider__input { writing-mode: horizontal-tb; }
-.srp-slider:where([data-invalid]) .srp-slider__fill { background: var(--slider-invalid, var(--bg-danger)); }
-.srp-slider:where([data-invalid]) .srp-slider__thumb { border-color: var(--slider-invalid, var(--bg-danger)); }
+.srp-slider:where([data-invalid]) .srp-slider__fill { background: var(--slider-invalid, var(--danger)); }
+.srp-slider:where([data-invalid]) .srp-slider__thumb { border-color: var(--slider-invalid, var(--danger)); }
 .srp-slider:where([data-readonly]), .srp-slider:where([data-readonly]) .srp-slider__thumb { cursor: default; }
 .srp-slider:where([data-disabled]) { --slider-fill: var(--slider-text-disabled, var(--fg-tertiary)); --slider-thumb-border: var(--slider-text-disabled, var(--fg-tertiary)); --slider-track: var(--slider-fill-disabled, var(--fill-secondary)); --slider-thumb-shadow: var(--shadow-none); cursor: var(--cursor-disabled); }
 .srp-slider:where([data-disabled]) .srp-slider__thumb { cursor: var(--cursor-disabled); }

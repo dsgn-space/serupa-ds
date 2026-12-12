@@ -60,14 +60,13 @@ describe('Link', () => {
     expect([e.tagName, e.getAttribute('href'), e.className, e.dataset.component, r.current === e, e.dataset.x, e.target, css(e).display]).toEqual(['A', '#a', 'srp-link extra', 'link', true, 'y', '', 'inline']);
   });
 
-  test('primary, underlined 1px, 2px below the text; on hover primary-hover and the underline thickens to 2px', async () => {
+  test('primary, underlined 1px, 2px below the text; on hover the color stays and the underline thickens to 2px', async () => {
     await render(<Para />);
     const primary = color('var(--fg-accent)');
     expect(underline('ldef')).toEqual({ color: primary, line: 'underline', thickness: '1px', offset: '2px' });
     await userEvent.hover(el('ldef'));
-    await expect.poll(() => underline('ldef').color).toBe(color('var(--fg-brand-hover)'));
-    expect(underline('ldef').color).not.toBe(primary);
-    expect(underline('ldef').thickness).toBe('2px');
+    await expect.poll(() => underline('ldef').thickness).toBe('2px');
+    expect(underline('ldef').color).toBe(primary);
     await away();
   });
 
@@ -203,8 +202,8 @@ describe('Link', () => {
   test('contrast: link text (4.5:1), on hover, and its focus ring (3:1) on surface in every theme', () => {
     expect(lowContrast([
       ['link', 'var(--link-text, var(--fg-accent))', 'var(--bg-raised)', 4.5],
-      ['hover', 'var(--link-text-hover, var(--fg-brand-hover))', 'var(--bg-raised)', 4.5],
-      ['focus ring', 'var(--link-focus-ring, var(--focus-ring))', 'var(--bg-raised)', 3],
+      ['hover', 'var(--link-text-hover, var(--fg-accent))', 'var(--bg-raised)', 4.5],
+      ['focus ring', 'var(--link-focus-ring, var(--srp-focus-ring, var(--fg-accent)))', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
   test('in a table cell, a word stays whole while the table has room for it (PL-LINKWRAP)', async () => {

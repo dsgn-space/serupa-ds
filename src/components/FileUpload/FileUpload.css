@@ -21,7 +21,7 @@
 @media (hover: hover) { .srp-file-upload:not([data-disabled], [data-readonly], [data-invalid]) .srp-file-upload__zone:hover:not([data-over]) { border-color: var(--file-upload-zone-border-hover, var(--border-control-hover)); } }
 /* Pressed: it fills while held, then the file dialog opens. */
 .srp-file-upload:not([data-disabled], [data-readonly]) .srp-file-upload__zone:active:not([data-over]) { background: var(--file-upload-zone-bg-pressed, var(--bg-control-sunken-hover)); transition-duration: var(--duration-0); }
-.srp-file-upload__zone:where([data-over]) { border-style: solid; border-color: var(--file-upload-zone-border-active, var(--border-brand)); background: var(--file-upload-zone-bg-active, var(--accent-subtle)); }
+.srp-file-upload__zone:where([data-over]) { border-style: solid; border-color: var(--file-upload-zone-border-active, var(--fg-accent)); background: var(--file-upload-zone-bg-active, var(--accent-subtle)); }
 .srp-file-upload__zone:where([data-over]) .srp-file-upload__hint { color: var(--file-upload-title-color, var(--fg)); }
 .srp-file-upload__icon { color: var(--file-upload-icon-color, var(--fg-secondary)); font-size: var(--spacing-8); pointer-events: none; }
 .srp-file-upload__title { text-wrap: balance; margin: var(--spacing-0); font-weight: var(--font-medium); pointer-events: none; overflow-wrap: anywhere; }
@@ -37,14 +37,14 @@
   display: flex; --srp-attachment-width: var(--sizing-full); --attachment-max-width: var(--sizing-full);
   --attachment-bg: var(--file-upload-item-bg, var(--bg-raised)); --attachment-border: var(--file-upload-item-border, var(--separator)); --attachment-radius: var(--file-upload-item-radius, var(--radius-control));
   --attachment-padding: var(--file-upload-item-padding, var(--spacing-2)); --attachment-gap: var(--spacing-3); --attachment-icon: var(--file-upload-icon-color, var(--fg-secondary));
-  --attachment-muted: var(--file-upload-hint-color, var(--fg-secondary)); --attachment-error: var(--file-upload-error-color, var(--fg-danger)); --attachment-border-error: var(--file-upload-zone-border-invalid, var(--border-danger));
-  --attachment-done: var(--file-upload-done-color, var(--fg-success)); --attachment-focus-ring: var(--file-upload-focus-ring, var(--focus-ring));
+  --attachment-muted: var(--file-upload-hint-color, var(--fg-secondary)); --attachment-error: var(--file-upload-error-color, var(--fg-danger)); --attachment-border-error: var(--file-upload-zone-border-invalid, var(--danger));
+  --attachment-done: var(--file-upload-done-color, var(--fg-success)); --attachment-focus-ring: var(--file-upload-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
 }
 .srp-file-upload__thumbnail { flex: none; inline-size: var(--spacing-10); block-size: var(--spacing-10); border-radius: var(--radius-inner); }
 .srp-file-upload:where([data-disabled]) .srp-file-upload__zone, .srp-file-upload:where([data-disabled]) .srp-file-upload__zone * { border-color: var(--file-upload-border-disabled, var(--separator-strong)); color: var(--file-upload-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 /* The area's fade covers the button in it: the disabled Button's own fade on top took it to a quarter. */
 .srp-file-upload:where([data-disabled]) .srp-file-upload__zone .srp-btn { opacity: var(--opacity-100); }
-.srp-file-upload:where([data-invalid]) .srp-file-upload__zone { border-color: var(--file-upload-zone-border-invalid, var(--border-danger)); }
+.srp-file-upload:where([data-invalid]) .srp-file-upload__zone { border-color: var(--file-upload-zone-border-invalid, var(--danger)); }
 /* Read-only refuses nothing: the plain arrow over the whole area, its dimmed button too, as on every read-only control. */
 .srp-file-upload:where([data-readonly]) .srp-file-upload__zone, .srp-file-upload:where([data-readonly]) .srp-file-upload__zone * { cursor: default; }
 .srp-file-upload:where([data-readonly]) .srp-file-upload__zone .srp-btn[aria-disabled="true"] { cursor: default; }

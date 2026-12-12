@@ -41,7 +41,7 @@
   :scope :where(dt) { font-weight: var(--font-semibold); }
   :scope :where(dd) { padding-inline-start: var(--prose-list-indent, var(--spacing-6)); }
 
-  :scope :where(a[href]:visited) { color: var(--prose-link-visited, var(--fg-link-visited)); }
+  :scope :where(a[href]:visited) { color: var(--prose-link-visited, var(--fg-accent)); }
   :scope :where(blockquote) {
     padding-inline-start: var(--prose-quote-indent, var(--spacing-4));
     border-inline-start: var(--prose-quote-border-width, var(--border-width-4)) solid var(--prose-quote-border, var(--separator-strong));

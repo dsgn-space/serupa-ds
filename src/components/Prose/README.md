@@ -59,7 +59,7 @@ Each is an optional override: set it on the page, a container or one Prose. The 
 | --- | --- | --- |
 | `--prose-text` | `fg` | The body text (4.5:1 on the page). |
 | `--prose-heading` | `fg` | Headings. |
-| `--prose-link-visited` | `fg-link-visited` | A visited link: a shade apart from primary, 4.5:1 on the page in every theme. |
+| `--prose-link-visited` | `fg-accent` | A visited link: a shade apart from primary, 4.5:1 on the page in every theme. |
 | `--prose-marker` | `fg-secondary` | List bullets and numbers. |
 | `--prose-quote-text` | `fg-secondary` | A blockquote's text. |
 | `--prose-quote-border` | `separator-strong` | The bar at a blockquote's start. |

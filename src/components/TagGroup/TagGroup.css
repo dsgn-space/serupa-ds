@@ -7,7 +7,7 @@
 .srp-tag-group { display: flex; flex-direction: column; align-items: flex-start; gap: var(--tag-group-label-gap, var(--spacing-1\.5)); min-inline-size: var(--spacing-0); }
 .srp-tag-group__label { color: var(--tag-group-label, var(--fg)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-medium); }
 .srp-tag-group__empty { color: var(--tag-group-muted, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
-.srp-tag-group__empty:focus-visible { outline: var(--focus-ring-width) solid var(--tag-group-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-tag-group__empty:focus-visible { outline: var(--focus-ring-width) solid var(--tag-group-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-tag-group__tags { display: flex; flex-wrap: wrap; gap: var(--tag-group-gap, var(--spacing-2)); max-inline-size: var(--sizing-full); outline: none; }
 .srp-tag-group__tag {
   display: inline-flex; align-items: center; gap: var(--spacing-0\.5); min-inline-size: var(--spacing-0); max-inline-size: var(--sizing-full);
@@ -22,9 +22,9 @@
 @media (hover: hover) { .srp-tag-group__tag[aria-selected="false"]:not([aria-disabled="true"]):hover { background: var(--tag-group-bg-hover, var(--fill-secondary)); } }
 .srp-tag-group__tag[aria-selected="false"]:not([aria-disabled="true"]):active { background: var(--tag-group-bg-pressed, var(--fill)); transition-duration: var(--duration-0); }
 @media (prefers-reduced-motion: reduce) { .srp-tag-group__tag[aria-selected] { transition: none; } }
-.srp-tag-group__tag:focus-visible { outline: var(--focus-ring-width) solid var(--tag-group-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-tag-group__tag:focus-visible { outline: var(--focus-ring-width) solid var(--tag-group-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-tag-group__tag:where([data-selected]) {
-  border-color: var(--tag-group-border-selected, var(--border-brand)); background: var(--tag-group-bg-selected, var(--accent-subtle)); color: var(--tag-group-text-selected, var(--fg-accent));
+  border-color: var(--tag-group-border-selected, var(--fg-accent)); background: var(--tag-group-bg-selected, var(--accent-subtle)); color: var(--tag-group-text-selected, var(--fg-accent));
 }
 .srp-tag-group__tag[aria-disabled="true"], .srp-tag-group__tag[aria-disabled="true"] * { border-color: var(--tag-group-border-disabled, var(--separator-strong)); color: var(--tag-group-text-disabled, var(--fg-tertiary)); }
 @media (forced-colors: active) { .srp-tag-group__tag[aria-disabled="true"], .srp-tag-group__tag[aria-disabled="true"] * { color: GrayText; border-color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
@@ -60,9 +60,9 @@
   text-decoration: underline; text-decoration-thickness: var(--decoration-1); text-underline-offset: var(--underline-offset-2); cursor: var(--cursor-interactive); touch-action: manipulation;
 }
 /* Show more is underlined as a link is (1px, 2px below the words), and answers a pointer as one does: primary-hover, and the underline thickens to 2px. */
-@media (hover: hover) { .srp-tag-group__more:hover { color: var(--tag-group-more-hover, var(--fg-brand-hover)); text-decoration-thickness: var(--decoration-2); } }
+@media (hover: hover) { .srp-tag-group__more:hover { text-decoration-thickness: var(--decoration-2); } }
 .srp-tag-group__more { transition: color var(--motion-hover) var(--ease-move); }   /* fades as a Link does */
 @media (prefers-reduced-motion: reduce) { .srp-tag-group__more { transition: none; } }
-.srp-tag-group__more:focus-visible { outline: var(--focus-ring-width) solid var(--tag-group-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
+.srp-tag-group__more:focus-visible { outline: var(--focus-ring-width) solid var(--tag-group-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 @media (forced-colors: active) { .srp-tag-group__tag { border-color: CanvasText; } .srp-tag-group__tag:where([data-selected]) { border-width: var(--border-width-2); } }
 }

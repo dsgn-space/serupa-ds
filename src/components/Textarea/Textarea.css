@@ -13,7 +13,7 @@
   /* The space above and below the text counts the border, so one row is as tall as an Input or a Button of the same
      size (24, 32, 44px): padding-y less the border width. */
   --srp-ta-pad: calc(var(--srp-ta-py) - var(--textarea-border-width, var(--border-width-1)));
-  --srp-ta-ring: var(--textarea-focus-ring, var(--focus-ring));
+  --srp-ta-ring: var(--textarea-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
   display: inline-flex; flex-direction: column;
   box-sizing: border-box; width: var(--sizing-full);
   background: var(--textarea-bg, var(--bg-control)); color: var(--textarea-text, var(--fg));
@@ -85,11 +85,11 @@
 /* Focus: like Input, the border and a ring hugging it take the focus color (2px in all), and a transparent outline
    that forced-colors mode draws, since box-shadow rings disappear there. */
 .srp-textarea:focus-within { transition-duration: var(--duration-0); --srp-ta-bd: var(--srp-ta-ring); box-shadow: 0 0 0 var(--textarea-border-width, var(--border-width-1)) var(--srp-ta-ring); outline: var(--focus-ring-width) solid transparent; outline-offset: var(--spacing-0); }
-.srp-textarea:where([data-invalid]) { --srp-ta-bd: var(--textarea-invalid, var(--border-danger)); --srp-ta-ring: var(--textarea-invalid, var(--border-danger)); }
-@media (hover: hover) { .srp-textarea:where([data-invalid]):hover:not([data-disabled], :has(.srp-textarea__field:disabled), [data-readonly], :focus-within) { --srp-ta-bd: var(--textarea-invalid, var(--border-danger)); } }
+.srp-textarea:where([data-invalid]) { --srp-ta-bd: var(--textarea-invalid, var(--danger)); --srp-ta-ring: var(--textarea-invalid, var(--danger)); }
+@media (hover: hover) { .srp-textarea:where([data-invalid]):hover:not([data-disabled], :has(.srp-textarea__field:disabled), [data-readonly], :focus-within) { --srp-ta-bd: var(--textarea-invalid, var(--danger)); } }
 /* A native constraint that fails after people edit it or try to send the form: as Input (:user-invalid). */
-.srp-textarea:has(.srp-textarea__field:user-invalid) { --srp-ta-bd: var(--textarea-invalid, var(--border-danger)); --srp-ta-ring: var(--textarea-invalid, var(--border-danger)); }
-@media (hover: hover) { .srp-textarea:has(.srp-textarea__field:user-invalid):hover:not(:focus-within) { --srp-ta-bd: var(--textarea-invalid, var(--border-danger)); } }
+.srp-textarea:has(.srp-textarea__field:user-invalid) { --srp-ta-bd: var(--textarea-invalid, var(--danger)); --srp-ta-ring: var(--textarea-invalid, var(--danger)); }
+@media (hover: hover) { .srp-textarea:has(.srp-textarea__field:user-invalid):hover:not(:focus-within) { --srp-ta-bd: var(--textarea-invalid, var(--danger)); } }
 .srp-textarea:where([data-readonly]) { background: var(--textarea-bg-readonly, var(--fill-secondary)); --fg-tertiary: var(--textarea-placeholder-readonly, var(--fg-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
 /* Disabled by the prop, or by a <fieldset disabled> around it (the native field follows that on its own). */
 .srp-textarea:where([data-disabled]), .srp-textarea:where(:has(.srp-textarea__field:disabled)) { --srp-ta-bd: var(--textarea-border-disabled, var(--separator-strong)); background: var(--textarea-bg-readonly, var(--fill-secondary)); color: var(--textarea-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }

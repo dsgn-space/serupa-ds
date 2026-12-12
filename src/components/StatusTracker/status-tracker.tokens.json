@@ -4,7 +4,7 @@
     "color": {
       "up": {
         "$type": "color",
-        "$value": "{color.bg-success}",
+        "$value": "{color.success}",
         "$description": "An up day's bar (3:1 on the page).",
         "$extensions": {
           "com.serupa": {
@@ -14,7 +14,7 @@
       },
       "degraded": {
         "$type": "color",
-        "$value": "{color.bg-warning}",
+        "$value": "{color.warning}",
         "$description": "A degraded day's stripes and outline (3:1).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "down": {
         "$type": "color",
-        "$value": "{color.bg-danger}",
+        "$value": "{color.danger}",
         "$description": "A down day's bar (3:1).",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.focus-ring}",
+        "$value": "{color.fg-accent}",
         "$description": "The ring around the focused day.",
         "$extensions": {
           "com.serupa": {
