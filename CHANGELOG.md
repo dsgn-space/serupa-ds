@@ -4,6 +4,295 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 
 ## [Unreleased]
 
+## [21.0.0] - 2026-12-12
+
+### Added
+
+- Tokens: the Apple-style colors that 21.0.0 moves every component onto, beside the names they replace.
+  - Fills, all zinc-500 see-through so they suit any surface: `fill` (20% light, 52% dark: tracks and the pressed layer), `fill-secondary` (8%, 28%: the hover layer and quiet fills) `fill-tertiary` (4%, 16%: large quiet areas such as table headers) and `fill-quaternary` (white, 16%: fields and boxes).
+  - Lines: `separator` (20%, 28%) and `separator-strong` (32%, 52%).
+  - Text: `fg-tertiary` (zinc-900 at 52%, zinc-50 at 44%) for placeholders, hints and icons.
+  - Brand: `accent`, `fg-accent` and `fg-on-accent`, each brand's own color as a fill, as text and edges, and the text on it.
+  - Status fills: `danger`, `success`, `warning` and `info`.
+  - 17 system colors, one per brand hue (`red` to `rose`), each a fill that white text (dark text on `yellow`) passes 4.5:1 on in both modes. Chart and the colored Badges will pick from them.
+  - Every one has a "more contrast" value: lines, fills and secondary text a step stronger, colors a shade darker in light.
+- CommandPalette opens near the top of the window instead of in the middle, and stays there: on a phone it sits 16px from the top, so the keyboard coming up or going down no longer makes it jump, and the list getting shorter as people type doesn't move it either. On screens 640px wide and up it opens 96px down. New token: `--command-palette-offset`.
+- Tokens: `--accent-subtle`, `--danger-subtle`, `--success-subtle`, `--warning-subtle` and `--info-subtle`, each its color at 8% in light and 20% in dark, laid over whatever is behind it.
+
+### Changed
+
+- Tokens: `fg-secondary` is zinc-900 at 76% in light and zinc-50 at 72% in dark (about zinc-600 and zinc-400 over the page; dark was zinc-300), so it holds 4.5:1 on the control fills too, and `fg-inverse` is zinc-50 in light (was white).
+- Attachment: "Try again" is an icon button (a refresh icon) like the remove button beside it, named "Try again" with the file's name, shown in its tooltip and described by the error.
+- **Breaking.** The color tokens are a smaller set named for their job: `bg-` for a fill, `fg-` for text and icons, `border-` for an edge. `--surface` is `--bg-raised`, `--surface-raised` `--bg-overlay`, `--background` `--bg`, `--surface-sunken` `--bg-sunken`, `--surface-secondary` `--bg-neutral`, `--surface-highlight` `--bg-overlay-hover`, `--text` `--fg`, `--text-muted` `--fg-muted`, `--text-brand` `--fg-brand`, `--text-danger` `--fg-danger`, `--field` and `--field-raised` `--bg-control`, `--field-border` `--border-control`, `--field-border-invalid` `--border-danger`, `--track` `--bg-control-sunken` (translucent: black at 10% in light, white at 20% in dark; solid zinc-200 and zinc-700 with more contrast, so text on it keeps 4.5:1), `--border-picture` `--picture-edge`, and 70 more. The four `--text-on-<status>` are one `--fg-on-status` (white), `--field-placeholder` and `--text-disabled` are `--fg-muted`, and the read-only, disabled and raised field tokens join `--bg-control-disabled` and `--border-control`. The other old names (`--text`, `--background`, `--control`, `--track` and the like), and their utility classes, still work and are deprecated until 22.0.0; the surface and field names are removed now (below). The names 20.0.0 deprecated are removed, and so is `--surface-highlight-indicator` with the 2px bar it colored (it matched the highlight by default; with more contrast a 2px bar stays, in `--fg`).
+- **Breaking.** New: `--bg-overlay` with `-hover` and `-pressed`, for what floats above the page (Menu, Popover, the picker lists, Dialog, Drawer, Toast, Tour); `--bg-control` with `-hover`, `-pressed` and `-disabled`; `--bg-selected` with `-hover` and `-pressed`, for a selected item, apart from the `--bg-brand-subtle` tint; `--fg-brand-pressed`; `--border-control` with `-hover` and `-pressed`; `--border-danger-hover` and `-pressed`; and `--bg-success-pressed`, `--bg-warning-pressed` and `--bg-info-pressed`.
+- **Breaking.** The surfaces are four steps. The page (`--bg`) is white in light and zinc-950 in dark; cards, panels and bars (`--bg-raised`) are white and zinc-900; overlays (`--bg-overlay`) white and zinc-800; and recessed areas (`--bg-sunken`) zinc-50 and black. In light a card's border and the overlay's shadow carry the lift. An elevated Card uses the overlay level in dark (zinc-800), a step above an outline card, since a shadow barely shows on a near-black page.
+- **Breaking.** Fields and controls are translucent, so they adapt to the surface they are on. `--bg-control` is white in light and white at 5% in dark (hover and held black at 4% and 8% in light, white at 8% and 12% in dark; disabled and read-only black at 4%, white at 3%). `--border-control` is black at 15% in light and white at 15% in dark (25% on hover, 35% held), soft in both modes, a deliberate exception to WCAG 1.4.11's 3:1 (1.36:1 or more in light, 1.5:1 or more in dark); more contrast keeps a solid zinc-700 / zinc-300 edge. The secondary, outline and destructive secondary and outline Buttons fill with `--bg-control`, and a button inside a field (a stepper, a clear or show-password button, a picker's button) with `--bg-control-hover` and `-pressed`. Slider's thumb draws the control fill over the surface behind it, so it stays opaque. Indigo Dark's `--fg-brand` is indigo 300 (hover 200, held 100), so it keeps 4.5:1 on a field in a dark overlay.
+- **Breaking.** Some values move. Status borders are strong, the fill's shade in light and a step lighter in dark (`--border-danger` red-600 / red-500), so they reach 3:1. `--bg-success-hover` and `--bg-warning-hover` are a step darker, and success and warning fills take white text (3.3:1 and 3.2:1 at rest, a deliberate exception; 4.5:1 from hover on). `--border-brand` is the brand fill's shade (a darker edge in Yellow Light), and the secondary Button's border no longer changes on hover. `--bg-brand-subtle-pressed` is brand 800 in Red, Orange, Pink and Rose Dark too, with the new `--fg-brand-pressed` on it.
+- **Breaking.** Component edges that borrowed a text or fill token read the border token of the same color (Badge's outline borders, the secondary and destructive secondary Button's border, the checked Checkbox and Radio card, ColorPicker's and Tour's ring, Kanban, TagGroup, ToggleButton, FileUpload, Slider's thumb, Stepper's warning, ErrorSummary, Chat, Attachment, SignaturePad), and selected states read `--bg-selected`. Input's text action fills with `--bg-brand-subtle-hover` and `-pressed`, as the secondary Button does. Removed component tokens: `--button-secondary-border-hover`, `--popover-field-bg`, `--popover-field-placeholder`, `--dialog-field-bg`, `--dialog-field-placeholder`, `--drawer-field-bg`, `--drawer-field-placeholder`, `--card-field-bg-elevated` and `--card-field-placeholder-elevated` (a field reads `--bg-control` wherever it is). New: `--button-secondary-text-pressed`.
+- **Breaking.** The 55 `--surface-*` and `--field-*` color tokens are removed in 21.0.0, with their utility classes (`bg-surface-raised`, `border-field-border`, `placeholder-field`): no deprecated alias is left. `npx serupa-migrate src --write` renames each one in your CSS, token references and classes:
+
+  | Old | New |
+  | --- | --- |
+  | `--field` | `--bg-control` |
+  | `--field-border` | `--border-control` |
+  | `--field-border-disabled` | `--border-control` |
+  | `--field-border-hover` | `--border-control-hover` |
+  | `--field-border-invalid` | `--border-danger` |
+  | `--field-border-invalid-hover` | `--border-danger-hover` |
+  | `--field-border-invalid-pressed` | `--border-danger-pressed` |
+  | `--field-border-pressed` | `--border-control-pressed` |
+  | `--field-border-raised` | `--border-control` |
+  | `--field-border-raised-disabled` | `--border-control` |
+  | `--field-border-raised-hover` | `--border-control-hover` |
+  | `--field-border-raised-pressed` | `--border-control-pressed` |
+  | `--field-disabled` | `--bg-control-disabled` |
+  | `--field-placeholder` | `--fg-muted` |
+  | `--field-raised` | `--bg-control` |
+  | `--field-raised-disabled` | `--bg-control-disabled` |
+  | `--field-raised-placeholder` | `--fg-muted` |
+  | `--field-raised-readonly` | `--bg-control-disabled` |
+  | `--field-readonly` | `--bg-control-disabled` |
+  | `--surface` | `--bg-raised` |
+  | `--surface-brand` | `--bg-brand` |
+  | `--surface-brand-hover` | `--bg-brand-hover` |
+  | `--surface-brand-pressed` | `--bg-brand-pressed` |
+  | `--surface-brand-subtle` | `--bg-brand-subtle` |
+  | `--surface-brand-subtle-hover` | `--bg-brand-subtle-hover` |
+  | `--surface-brand-subtle-pressed` | `--bg-brand-subtle-pressed` |
+  | `--surface-danger` | `--bg-danger` |
+  | `--surface-danger-hover` | `--bg-danger-hover` |
+  | `--surface-danger-pressed` | `--bg-danger-pressed` |
+  | `--surface-danger-subtle` | `--bg-danger-subtle` |
+  | `--surface-danger-subtle-hover` | `--bg-danger-subtle-hover` |
+  | `--surface-disabled` | `--bg-disabled` |
+  | `--surface-highlight` | `--bg-overlay-hover` |
+  | `--surface-hover` | `--bg-raised-hover` |
+  | `--surface-info` | `--bg-info` |
+  | `--surface-info-hover` | `--bg-info-hover` |
+  | `--surface-info-subtle` | `--bg-info-subtle` |
+  | `--surface-info-subtle-hover` | `--bg-info-subtle-hover` |
+  | `--surface-inverse` | `--bg-inverse` |
+  | `--surface-pressed` | `--bg-raised-pressed` |
+  | `--surface-raised` | `--bg-overlay` |
+  | `--surface-raised-hover` | `--bg-overlay-hover` |
+  | `--surface-raised-pressed` | `--bg-overlay-pressed` |
+  | `--surface-secondary` | `--bg-neutral` |
+  | `--surface-secondary-hover` | `--bg-neutral-hover` |
+  | `--surface-secondary-pressed` | `--bg-neutral-pressed` |
+  | `--surface-success` | `--bg-success` |
+  | `--surface-success-hover` | `--bg-success-hover` |
+  | `--surface-success-subtle` | `--bg-success-subtle` |
+  | `--surface-success-subtle-hover` | `--bg-success-subtle-hover` |
+  | `--surface-sunken` | `--bg-sunken` |
+  | `--surface-warning` | `--bg-warning` |
+  | `--surface-warning-hover` | `--bg-warning-hover` |
+  | `--surface-warning-subtle` | `--bg-warning-subtle` |
+  | `--surface-warning-subtle-hover` | `--bg-warning-subtle-hover` |
+
+**Migration:** run `npx serupa-migrate src --write` (`token-names-bg-fg-border`): it renames each old token where it's read, where a theme of your own sets it, as `{color.<name>}`, and as a utility class in a class list. Seven names went two ways, and it lists each place it renamed one so you can check it: `--control` is `--bg-sunken` (a track) or `--bg-control` (a drop zone or field); `--surface-brand-subtle` and its states are `--bg-brand-subtle` (a tint) or `--bg-selected` (a selected item); `--text-brand` and its hover are `--fg-brand` (text) or `--border-brand` (an edge). Set a removed component token's value on `--bg-control` or `--fg-muted` in that scope instead.
+- Components: disabled looks the same everywhere. A disabled control sits on `--fill-secondary` (was `--bg-disabled`, `--bg-control-disabled` or `--bg-sunken`) and its text and icons are `--fg-tertiary` (was `--fg-muted`), with no fade. Being translucent, one disabled fill reads on the page, a card or a menu. 47 component tokens in 33 components. A ToggleButton that is on and disabled sits on the stronger `--fill`, so it still reads as on next to an off one. A few components that fade with opacity (ColorPicker, ImageCropper, SignaturePad, Select options) follow in 21.0.0.
+- **Breaking.** Components no longer use `--fg-muted`. Text a person reads (descriptions, hints, captions, times, counts, headers, the Select, CascadeSelect, PeriodPicker and InlineEdit placeholders, the + of a key combination, breadcrumb separators) takes `--fg-secondary`, which is see-through and keeps 4.5:1 on every surface, a hovered, selected or pressed row included. Native input and textarea placeholders, chevrons, field icons, grips, handles and other marks that aren't text take `--fg-tertiary` (3:1 or more). 151 component tokens in 90 components; the patterns' `text-fg-muted` classes are now `text-fg-secondary`. In your own CSS, use `--fg-secondary` for text and `--fg-tertiary` for placeholders and icons.
+- **Breaking.** Removed five component tokens that made gray text darker on a shaded row, since `--fg-secondary` adapts on its own: `--list-text-muted-shaded`, `--table-text-muted-shaded`, `--card-text-muted-pressed`, `--stepper-indicator-text-shaded` and `--inline-edit-text-muted-shaded`. Delete any override of them.
+
+**Migration:** if you set `--fg-muted` in a scope to recolor a component's gray text, set `--fg-secondary` (text) or `--fg-tertiary` (icons and placeholders) instead, and delete overrides of the five removed tokens. In your own markup, use `text-fg-secondary` for text and `text-fg-tertiary` for icons.
+- Components: hover and pressed on 30 components (Menu, Menubar, List, Select, Combobox, CascadeSelect, CommandPalette, MentionInput, PhoneInput, TimePicker, PeriodPicker, Calendar, Tabs, TagGroup, TreeView, Sidebar, Navbar, BottomNav, Pagination, Accordion, Button's outline and ghost, ToggleButton, FilterBar, InlineEdit, Kanban, SortableList, and the rows in Card, Dialog, Drawer and Popover) are now `--fill-secondary` and `--fill`: zinc-500 at 8% and 20% in light, 28% and 52% in dark. Being translucent, one hover reads the same on the page, a card, a dialog or a menu, so a row no longer needs a hover color per surface. Pressed is a clear step past hover.
+- Components: every component's brand fill, brand text and text on the brand fill now reads `--accent`, `--fg-accent` and `--fg-on-accent`, and the info fills read `--info`. These hold the same values as `--bg-brand`, `--fg-brand`, `--fg-on-brand` and `--bg-info`, so nothing looks different. A component token you set still wins.
+- Tokens: `tint`, `fg-tint` and `fg-on-tint`, added earlier in 21.0.0, are now `accent`, `fg-accent` and `fg-on-accent`, as CSS's `accent-color` and SwiftUI's `accentColor` name it. "Tint" also means a lighter mix of a color, which the docs use for subtle fills. **Migration:** read `--accent`, `--fg-accent` and `--fg-on-accent` (and the `bg-accent`, `text-fg-accent` and other utility classes) where you used the `tint` names; `serupa-migrate` does not need to, since 20.x never had them.
+- Components: every component edge and divider reads the translucent lines. Dividers, card, menu and panel hairlines and the picture edge (`--border`, `--border-raised`, `--picture-edge`) are `--separator`, zinc-500 at 20% in light and 28% in dark. Field and control edges, outline Badges and tags, Kbd and blockquote bars (`--border-control`, `--border-strong`) are `--separator-strong`, 32% and 52%. One line now shows the same on the page, a card or a menu, where a solid zinc line vanished inside a dark menu. 132 component tokens in 77 components; a field's hover edge is unchanged until 21.0.0.
+- Tokens: `--separator-strong` with more contrast is 76% in light and 88% in dark, 3:1 on the page, as `--border-control` was.
+- Components: subtle fills and selected states read them: selection and the brand tint are `--accent-subtle`, and the status tints `--danger-subtle` and the rest. That covers Alert, ErrorSummary, IconTile, Timeline, Stepper's warning step, Highlight, EventCalendar's events, Calendar's range, DataGrid's selected cell, TagGroup, CascadeSelect, ToggleButton when on, BottomNav's current item, FileUpload's drop zone, Kanban's held handle, MentionInput's mentions, CodeBlock's marked lines, Chat's own bubbles, Table's action bar, Input's text action, Menu's danger item, and the hover fill of Button's secondary, outline and ghost variants. Held down, those and an on ToggleButton lay `--fill-secondary` over it, as every neutral item does, so a state is always a layer. One subtle fill now reads the same on the page, a card or a menu. Each component reads them through its own tokens, so `--alert-bg-danger` and the rest still take any color.
+- Components: an Alert's success, warning and danger icon is its tone's text color (`--fg-success` and the rest), as the info icon already was, so it keeps 3:1 on the subtle fill.
+- Components: a link in an info, success, warning or danger Alert is the message's color, underlined (`--alert-link`, `--fg`). The brand color fell under 4.5:1 on a tint in blue and yellow light.
+- **Breaking.** Changed (CopyButton): it hugs the label it shows, so "Copied" no longer sits in a button as wide as a longer label such as "Copy the API key". Its width changes when the label does, so leave room beside it rather than counting on one width.
+
+**Migration:** nothing to change in code. In a tight row, leave room beside a CopyButton rather than counting on one width.
+- **Breaking.** Changed (Field): an error takes the hint's place instead of showing under it, so an invalid field has one message under the control, not the hint and then the error. The control's `aria-describedby` names the error alone while it shows, and the hint comes back once the error is gone. This reaches every control in a Field (Input, PasswordInput, Textarea, Select, Combobox, the pickers, RadioGroup and the rest), the browser's own constraint messages and FormErrors messages included. "Checking…" takes the hint's place too, while it shows; a warning still shows under the hint.
+- **Breaking.** Changed (FieldList): the list's `error` takes its `hint`'s place the same way.
+
+**Migration:** nothing to rename. Read each error your forms pass next to its field's hint, and make the error say again what the hint asked for, since the hint is hidden while it shows: with the hint "12 characters or more", write "Use 12 characters or more", not "Too short". For a control with `pattern`, give it a `title` with the format, which the browser adds to its message.
+- Image: the remove button is an outline button (a filled circle with an edge) rather than secondary's gray fill, so it reads on any picture.
+- Kanban: the column a card would land in gets a light neutral edge (`--kanban-target-border` is `border-strong`, was `border-brand`), and the card being moved carries one focus ring around the whole card with its handle's own ring hidden, as SortableList's rows do (`--kanban-card-border-active` is `focus-ring`, was `border-brand`, and is now the ring's color rather than the card's border).
+- Kanban, SortableList: the focus ring around a picked-up card or row sits on its edge, in place of its border, so there's one line around it rather than a ring around a border. Once picked up, a Kanban card can be dragged from anywhere on it, not only by its handle, by touch too.
+- **Breaking.** `--bg-overlay`, `--bg-overlay-hover` and `--bg-overlay-pressed` are removed, with their utility classes (`bg-bg-overlay` and the rest). Menus, popovers, listboxes, dialogs, drawers and toasts sit on `--bg-raised`, the surface cards use: white in light, `zinc-900` in dark (was `zinc-800` for what floats). What floats is told apart by its `border-raised` edge and its shadow. With more contrast, `--bg-raised` is `zinc-800` in dark, hover `zinc-700` and pressed `zinc-600`. An elevated Card and a scrolled sticky Navbar lift by their shadow alone in dark.
+- Tokens: with more contrast in dark, `--fg-tertiary` is white at 72% (was 64%) and `--separator-strong` zinc-400 at 72% (was zinc-500 at 88%), so a disabled label keeps 4.5:1 and a field's edge 3:1 on the zinc-800 card.
+- Components: text selection reads `--accent-subtle` (was `--bg-selected`).
+
+**Migration:** run `npx serupa-migrate src --write`: it now renames `--surface-raised` and its states to `--bg-raised` and its states. Where you read `--bg-overlay` (added earlier in 21.0.0), read `--bg-raised`, and use `bg-bg-raised` for `bg-bg-overlay`. A surface of your own that relied on floating surfaces being lighter in dark needs a `border-raised` edge or a shadow.
+- **Breaking.** Changed (SegmentedControl): the track is `--bg-control-sunken`, the same translucent sunken fill as Switch's and Slider's (black at 10% in light, white at 20% in dark; it was `--bg-sunken`). In a dark theme the selected segment is the new `--segmented-control-indicator-dark` (`--bg-neutral-pressed`, solid zinc-500), since the control fill barely showed on the darker track; in light it stays white.
+- SegmentedControl: the other segments' labels are `--fg-secondary` (were `--fg-muted`), so they keep 4.5:1 on the sunken track on any surface.
+- StatusTracker: a day without data is the light `bg-control-sunken` fill that Switch's track has, not an outline, which disappeared on a thin bar. `--status-tracker-none` is now that fill (was `border-strong`, an outline color).
+- **Breaking.** Removed (Switch): the on track's edge and its token, `--switch-track-edge-checked`. The track is its fill alone, on or off, at rest, on hover and held, so a hovered or held on track no longer shows a lighter ring. In Yellow Light the on fill is under 3:1 on the page, as the light gray off track is in every theme: the thumb's place says on or off.
+- **Breaking.** Changed (Switch): invalid draws its 2px danger edge around the outside of the track instead of inside it, so the track keeps its whole fill.
+- The off track is `--bg-control-sunken`, a translucent sunken control fill (black at 10%, 18% and 35% at rest, hover and held in light; white at 20%, 25% and 36% in dark), so it sits a step into any surface. Held is one step past hover, as the on track's is. Slider, SegmentedControl, Meter and Progress use the same fill. `--bg-track` and its states, new in this release, are replaced by it; the deprecated `--track` names point to it.
+
+**Migration:** if you set `--switch-track-edge-checked`, remove it; nothing reads it now.
+- Components: Table and DataGrid headers read `--fill-tertiary`, laid over the table's own background: zinc-50 on white in light, one step lighter than the table in dark (was `--bg-sunken`, black in dark). A sticky header stays opaque as rows scroll under it.
+- Components: small fills inside a surface read `--fill-tertiary` instead of the solid `--bg-sunken`, so they stay one step off a card or a menu as well as the page: Kbd, inline code in Prose, CodeBlock and the neutral Alert. A link in a neutral Alert is now the message's color, underlined, as in the other tones.
+- Type roles: the roles now follow one ladder of 12, 14, 16, 18, 24, 30 and 36px, with names that say what each is for. Migration: rename the classes and the `--text-type-*` tokens as below.
+
+  | Before | After | Change |
+  | --- | --- | --- |
+  | `type-display` | `type-display` | 36px on 40px, bold (was 48px on 52px, 600) |
+  | `type-heading-1` | `type-title-1` | same values |
+  | `type-heading-2` | `type-title-2` | same values |
+  | `type-heading-3` | `type-title-3` | 18px on 28px (was 20px) |
+  | `type-heading-4` | `type-title-3` | same values |
+  | `type-title` | `type-title-4` | same values |
+  | `type-body` | `type-body-large` | 16px on 26px (was 24px) |
+  | `type-body-sm` | `type-body` | same values |
+  | new | `type-headline` | 14px on 20px, 600: a row title or a label that leads |
+
+  `type-caption`, `type-label`, `type-overline` and `type-code` are unchanged.
+- Heading: levels 3 to 6 step down to match the roles. Level 3 is 18px (was 20px), level 4 is 16px (was 18px), level 5 is 14px (was 16px) and level 6 is 12px (was 14px). Levels 1 and 2 are unchanged. To keep the old size on one heading, pass `size`, for example `<Heading level={3} size="xl">`.
+- Watermark: the mark's letters are bold and 24px (`--watermark-font-size` is `text-2xl`, was `text-lg`), so it shows more clearly. It stays at 5% so muted text over it keeps 4.5:1.
+
+### Fixed
+
+- Alert: the close × sits as far in from the end edge as the icon is from the start, and level with the first line. It was 5px further in and 2px low.
+- Calendar: in a box narrower than its month and year menus (monthYearPicker; Safari draws native selects wider, so at 320px), the calendar stops at the box's edge and the menus shrink, rather than pushing it out.
+- Calendar, DatePicker: in the month and year pickers each month or year is a day tall, with space between the rows, rather than a tall cell stretched to fill the calendar's height. The calendar still keeps its height, so it doesn't jump.
+- Calendar: today is set apart by its color alone, in the days and in the month and year pickers: the dot under it is gone. It keeps `aria-current="date"`, and forced colors underline it.
+- Card: holding a link card no longer zooms a phone's whole page out. While pressed, its press area reached a twelfth past each edge even at full size, so a card at the page's edge made the page wider and the phone browser shrank everything to fit. It now reaches past the edge only by as much as `--card-press-scale` shrinks the card, and not at all by default.
+- Carousel: the dots follow a swipe or a drag while it moves, as quickly as they follow the previous and next buttons, instead of waiting for the scroll to come to rest. The index, and `onIndexChange`, still change once the scroll settles.
+- CascadeSelect: the chosen path is a tinted fill alone, without the blue bar at its start, as in menus and lists. The bar still shows with more contrast.
+- Checkbox, Radio: on a touch screen a tap no longer flashes a gray fill and a darker edge before the tick, which read as a glitch and made the box seem to shrink. With a mouse, the held colors still step past hover.
+- Combobox mounts in one render again: it starts with its options' labels rather than filling them in a second render, so its stories mount about a fifth faster, as before it built with the React Compiler.
+- Tokens: in more contrast, `--accent` now takes `--bg-brand`'s deeper shade, so `--fg-on-accent` keeps 7:1 on it (it was 3:1 in dark).
+- Components: the edge between two attached primary buttons in a ButtonGroup is their text color at 75% (`--button-group-divider`), up from 40%, which was about 2:1 on the fill. It now keeps 3:1 in every theme.
+- CopyButton: on a primary button, destructive or not, the "Copied" check and the "Couldn't copy" icon take the button's text color. They were success green and danger red on the brand or danger fill, under 3:1 (about 1:1 in Blue Light).
+- DatePicker, DateRangePicker: the popup no longer opens empty and fills in a moment later the first time. The calendar is still a chunk of its own, but it's fetched as soon as the pointer is over the field or focus is in it, and a press opens the popup once the calendar is there.
+- Field: with `group`, the label sits 12px above the first checkbox or radio instead of 6px, so it doesn't read cramped against boxes that stand 12px or more apart (`--field-group-label-gap`). In a Field, "checking…" takes the hint's place while it shows, as an error does.
+- Small numbers and fades that didn't match the rest of their component.
+  - Tabs: a closable tab's × now fades its fill in on hover at `motion-hover`, as the tab and IconButton do, and changes at once when pressed. Before, it changed at once on hover.
+  - Calendar: the month title and the heading button show the year in tabular figures, as the days and periods do, so the heading keeps the same width as you page.
+  - PhoneInput: the dialling code in the country button uses tabular figures, as the country code and the button already do.
+- FileUpload: the drop area has the sunken control fill (`bg-control-sunken`), a place to drop into, and its hint is in `fg-secondary` to keep 4.5:1 on it. Invalid, its outline stays dashed, in the danger color.
+- FilterBar: on a phone a chip's editor opens next to it, as on a wider screen, instead of as a sheet from the bottom. A chip with nothing chosen yet keeps no fill while hovered, held or open: its dashed edge marks it.
+- Fixes from the bug hunt in the styles:
+  - Loader's ring and Switch's pending spinner turn with `components.css` loaded alone: they used the `spin` keyframes from `utilities.css`. They now have keyframes of their own (`srp-loader-spin`, `srp-switch-spin`), which an app's own `spin` can't replace.
+  - In Windows High Contrast, disabled items show in GrayText, as the system shows them, in Menu, Menubar, Combobox, CascadeSelect, CommandPalette, MentionInput, Calendar's presets, TagGroup, List and TreeView. They looked the same as enabled ones.
+  - In Windows High Contrast, keyboard focus on TableOfContents' current link shows: it looked the same as without focus.
+- `serupa-migrate`'s 19.0.0 steps: a skeleton `<Loader>` with another `<Loader>` inside renames its own closing tag to `</Skeleton>`, not the inner one's; and a `// comment` between a `VirtualList`'s props no longer swallows the rest of the tag when they're put on one line.
+- Fixes from the bug hunt in the patterns:
+  - Messages and Stock count show the conversations or products the app passes once loading ends, not the empty list it passed while loading.
+  - Recipe shows each amount as written at the recipe's own number of people (1.2 litres no longer reads 1.25).
+  - API keys and Approvals: after one revoke or decline, closing a later dialog with Keep it or Cancel returns focus to the button that opened it.
+  - Roles and permissions keeps focus on the page after Save or Discard, on the line that says everything is saved.
+  - Booking with dates but no guests says "Enter how many guests" at the Guests field and puts focus there.
+  - Sign up sends the email without a space that autofill or a paste left around it.
+  - Return request takes an unticked item's missing reason out of the error summary.
+- Fixes from the fourth bug hunt, second round:
+  - PhoneInput: a letter or sign typed among the digits is dropped and the caret stays where it was, instead of jumping to the end.
+  - PeriodPicker: the grid stops at year 0000 when there's no `min`, so it never writes a value that can't be read back.
+  - RangeCalendar (and DateRangePicker's presets): a new `value` from outside ends a half-picked range, so the calendar shows it.
+  - Combobox with `freeText`: typing no longer highlights the first suggestion, so Enter keeps the typed text and sends the form (Down highlights the first suggestion). A form reset puts the default text back instead of clearing it.
+  - CascadeSelect, PeriodPicker, DatePicker, DateRangePicker and TimePicker: turning `disabled` or `readOnly` on while open closes them, and turning it off again doesn't reopen them.
+  - `withViewTransition` runs the update directly where `startViewTransition` exists but isn't a function.
+  - ErrorBoundary: when focus was in a fallback's web component (a retry button in its own shadow root), recovering moves focus to what came back instead of leaving it on the page.
+- Fixes from the fourth bug hunt, third round:
+  - Kanban: Escape after moving a picked-up card to another column puts it back with focus still on it, instead of on the page.
+  - Field: when an `error` you passed goes away, the browser's own message is read again, so a value fixed meanwhile shows no stale message.
+- Fixes from the fourth bug hunt, in component runtime:
+  - `List` with `ListVirtualItems` and `selectionMode`: End and Home go to the last and first of all the rows, not of the ones drawn.
+  - `Tabs`: values in other scripts ("東京", "大阪") get ids of their own, so each tab names its own panel; a disabled tab given as `defaultValue` leaves the Tab stop on the first enabled tab, so the tab list can still be reached.
+  - `Splitter` with `min={0}` and no `collapsible`: a pane moved to 0 can be moved out again with the arrows.
+  - A controlled `Select` keeps showing, and sending, its value after its form resets.
+  - A read-only or disabled `MentionInput` doesn't call `onSearch` as the caret moves through a mention.
+  - `EventCalendar`: a press on a day's "+N more" list doesn't call `onSlotSelect`.
+  - `CheckboxGroup`: a box turned disabled and back keeps its place, so the values still come out in the boxes' order.
+  - `Form`: editing away the last server error takes the summary and the title's "Error:" away; an `onSubmit` that calls `form.setErrors` keeps the edits and the draft; `validate(names)` takes away the old message of a field that now passes; a reset stops the checks that were waiting or running.
+  - `FormattedNumber` with `animate` marks a changed digit outside the BMP (Adlam) whole.
+  - `InlineEdit`: a check still running when the `editing` prop closes and reopens it no longer saves the old text or closes the new edit.
+  - `LoadMore` with `infinite` turned off and back on once scrolled away doesn't load at once.
+  - `ImageCropper` turned `disabled` in the middle of a drag stops the picture where it is.
+  - `NumberInput` with `compactDisplay: 'long'` reads every plural form at its own size: "15 тысяч" is 15,000 and "2 Millionen" 2,000,000, not ten times more.
+  - `TagGroup`: Space or Enter on a tag's × removes it, rather than picking the tag.
+  - A controlled `Slider` whose parent clamps the value moves from the value it kept on the next key.
+  - The browser script (`serupa.iife.js`) loaded from a `data:` or `blob:` URL no longer throws as it runs.
+  - Blocks: `CartSummary` checks a coupon once when Enter is pressed twice; `CommentThread` shows a comment again when the app keeps it after `onDelete`, and a save running for one comment leaves another's Save free; `AuthCard` ignores a code check still running after Back or "Send a new code".
+- Fixes from the bug hunt in the shared code:
+  - Form reads a Combobox `multiple` or a TransferList as a list whether none, one or more are chosen: one choice was a string and none left the key out, so a schema asking for an array failed.
+  - A press on a field's box (its padding, icon or count) focuses the field inside a focusable panel too, such as a tab panel or a popover, instead of the panel.
+  - A cut file name in Attachment or FileUpload takes its own tab stop inside a focusable panel, so its full name can be reached from the keyboard.
+  - Right-to-left labels isolate names in any left-to-right script (Cyrillic, Greek, Chinese and the rest), not only Latin, and left-to-right labels isolate right-to-left scripts beyond the first Unicode plane.
+  - When DatePicker's or DateRangePicker's calendar can't load (offline, or an old chunk after a deploy), the popup opens without it instead of crashing the app, and the next open tries again.
+- `serupa-usage` no longer counts TypeScript type arguments (`useRef<Alert | null>`, `Array<Tag>`) as uses of a component. `serupa-purge` reads an escaped quote in a selector (`.it\'s`) as part of the class, so the rules after it are still purged instead of kept whole.
+- In Windows High Contrast, keyboard focus shows on the selected pill tab (Tabs, TabNav) and on Sidebar's current item: their own outline drew over the focus ring in the same color, so focus on them looked the same as without it. Focus now shows in another color.
+- Server-rendered patterns hydrate without a mismatch:
+  - Consent banner and Onboarding read the answer or progress saved under `saveKey` once the page is in the browser, before it's painted, instead of while rendering, which drew other HTML than the server's.
+  - Store locator reads the visitor's clock in the browser (and keeps it up to the minute) instead of the time it renders, so a server in another time zone no longer draws other open or closed badges. Without `now`, a server renders the shops without them.
+- Kanban: a card dragged with the pointer lifts above the board, so it's no longer cut off at its column's edge or lost between columns. A dashed slot the card's size shows where it will land (`--kanban-slot-border`, new).
+- Language pack fixes from the fifth audit and the bug hunt:
+  - Arabic isolates the names and labels it's given (cascade paths, chip and option names, Kanban cards and columns, filters, sortable items, chart and stat titles, date-field details), as Persian and Hebrew already do, so Latin text in them no longer scrambles the sentence around it.
+  - Hindi Kanban counts and positions say "5 में से 3" (3 of 5), not the other way round.
+  - Persian writes every number in Persian digits: slide, image and step counts, list positions, page numbers, contrast ratios and field messages.
+  - Indonesian names a bad URL in a field's message, and gives no message rather than `undefined` for a reason it doesn't know.
+- Combobox and the other popups with a scrolling list: a list scrolled to its end stays there when the popup is placed again (a phone's keyboard or a pan of the screen), instead of jumping back.
+- A Menu, Popover, Tooltip, HoverCard, Tour step or picker opened from something in the page now scrolls with it in the same frame on phones. Safari on iPhone (and every iPhone browser) moved it a frame late, so it wobbled against its button while the page scrolled. On a touch screen it is placed in the page now; with a mouse, and in a scrolling box, a fixed bar or another layer, it is still placed against the screen.
+- Layout fixes in blocks and patterns where a class was quietly overridden, plus a check for it.
+  - Cart summary: the item rows now line up as columns. A long item name wraps in its own space instead of pushing that row's quantity across and its total onto a line of its own. The name's `basis-40` had been overridden by `flex-auto`. It is now `grow basis-24`.
+  - Activity log and Transactions: on a phone the search field now wraps onto its own line, at full width, instead of squeezing to 170px beside the filter. `flex-1` had overridden its `basis-60` and `basis-64`.
+  - Email preferences and Accept invite: the page starts 32px under the top bar, as the other app pages do. It had been 40px and 48px.
+  - New check: `tools/test/class-names.mjs` fails when an element has a flex shorthand (`flex-1`, `flex-auto`, `flex-initial`, `flex-none`) beside a `basis-*` class. The shorthand comes later in the stylesheet and overrides the basis.
+- More fixes from the fifth audit and the bug hunt, in component runtime:
+  - A linked `Card` calls its `onClick`, and any ancestor's, once per click, not twice.
+  - `HoverCard` with `disabled` doesn't call `onOpenChange` on hover, and doesn't pop open when it's turned back on.
+  - A controlled `CheckboxGroup` keeps showing its value after its form resets.
+  - `Lightbox` arrows point the right way in right-to-left text: the icon mirrors them once.
+  - A controlled `ColorPicker` that its parent puts back calls `onValueCommit` again for the next pick.
+  - `TabNav` with router links (`to`) scrolls a new current link into view.
+  - A `Tour` that ends on a step with no target takes its panel out of the top layer.
+  - `NotificationCenter` passes `snapPoints`, `snap`, `defaultSnap` and `onSnapChange` to its drawer.
+  - `Toast`: a toast replaced by its id fades out with what it last said; a plain toast that replaces an undo toast takes its Undo away; turning `autoDismiss` on gives open toasts their whole time; a toast shown again while it fades out is back in place.
+  - `NumberInput` in compact notation no longer reads the m or k in a currency or unit ("MX$", "km") as millions or thousands.
+  - A `Sidebar` group whose `onClick` prevents the default stays as it was.
+  - `Table`'s Fit to content shrinks a wide column, and counts cells that span columns.
+  - `CascadeSelect`: Enter on a parent goes into its column on its first item, as → does.
+  - The session time-out pattern stays signed out after Sign out, recovers from an `onExtend` that throws, asks a failing one at most once every `activityEvery` seconds, and starts a new session without the old failure message.
+- Fixes from the fifth audit and the bug hunt, in component runtime:
+  - Popovers, menus and other anchored layers inside a shadow root stay open when you click or focus inside them, and close when focus leaves.
+  - `SerupaProvider` no longer remounts its children when `size` is set or unset, and an unknown inner `locale` keeps the outer one.
+  - `SignaturePad` no longer loops on an empty drawing or a blank name, and a canceled pointer drops the stroke.
+  - A drag started while another is running stops the first one; edge scrolling with no edge does nothing.
+  - `Form`: a pending recheck is cleared before a new one, reset handlers you pass still run, and discarding a draft clears its issues.
+  - `Field` no longer puts the control's id on its fieldset too.
+  - `DateField` says the day is missing when only the year is typed, calls your `onBlur`, and shows its message after a press that is let go outside it.
+  - `FileUpload` with an empty `accept`, `*` or `*/*` accepts every file.
+  - `Chart` axes handle infinite, NaN and very small ranges; byte formatting keeps `minimumFractionDigits`.
+  - Dates: years before 100 stay as given, and Buddhist, ROC and Persian calendar years are read in their own calendar.
+  - Masks count emoji as one character and skip literals while unmasking.
+  - `Combobox` with `freeText` marks the option whose label matches; a `Menu` link item whose click is prevented keeps the menu open; `Slider` calls your `onPointerUp`; `TimeZonePicker` with `zones={[]}` offers none; `Calendar` ignores an invalid `defaultMonth`.
+- Fixes from the fifth audit and the bug hunt, in the page scripts and the testing helpers:
+  - `theme.js`: `set()` with nothing new no longer calls `onChange`; `set({ brand: '' })` or `set({ mode: '' })` puts back the page's own; it runs where `matchMedia` is missing.
+  - `debug.js`: picking the empty brand or mode in its Theme panel puts back the page's own, and it measures colors before `<body>` exists.
+  - `@diki-stwn/serupa-ds/testing`: `calendar()` reads every month a RangeCalendar shows, so `days()`, `selected()` and `pick()` reach the second month of `months={2}`.
+  
+  The patterns (Account security, Approvals, Checkout, Password reset, Product compare, Profile, Sign agreement, Timesheet) send each request once: a second press before the first answers does nothing. Profile keeps what you type while it saves, and Product compare's Add to cart shows it's busy.
+- SegmentedControl: the selected segment shows no pressed state. A press on it changes nothing, so it no longer takes the held wash.
+
+**Migration:** to keep the old track, set `--segmented-control-bg: var(--bg-sunken)`, and `--segmented-control-indicator-dark: var(--bg-control)` for the old dark selection.
+- SessionTimeout: a "Stay signed in" that fails only after the session has run out and the person has signed in again no longer says it failed in the new session, and no longer leaves the new warning's button busy.
+- Docs now give the contrast components really have. Badge's white on solid `success` and `warning` is 3:1 (3.30:1 and 3.19:1), not 4.5:1, and stays above 3:1 under the pointer. Progress and Meter fills keep 3:1 on the page, not on their gray track, which has no edge showing. Twelve token descriptions, ColorPicker's swatch edge among them, said 3:1 for the soft `separator-strong` line, which is under 2:1.
+- StatusTracker: in Chrome 129, days that just fit the width no longer scroll the strip by a pixel, which cut that pixel off the first day's focus ring.
+- **Stylelint plugin**: `no-raw-motion` now treats `transition: ALL …` in capitals like `all`, and says it animates every property instead of calling it an easing.
+- Surfaces in dark, and docs that had drifted from the code.
+  - Every pattern's top bar is `bg-raised`, as Navbar draws it. 41 patterns left it unfilled, so in dark the bar came and went from one page to the next. A new check renders every pattern and holds the bar to it.
+  - EventCalendar fills its days and its hours box with `bg-raised`; the toolbar, the weekday names and the agenda sit on the page. Filled whole, it was a slab a step above the page in dark with the toolbar flush to its edge. `--event-calendar-bg` now sets the days and the hours box. Its README and CSS notes say today's date is marked by color and an underline, as it is, not by weight.
+  - Foundations no longer describes serupa-brand's `--corners` and `--motion`, removed in 19.0.0. A check now fails when a doc describes a flag a bin refuses as removed.
+  - Foundations and the conformance report give the resting field border's floor the tokens give since the backgrounds were restacked: 1.40:1 in light and 1.38:1 in dark. A check keeps the two in step with the tokens.
+- Switch: the thumb stretches on a press as one pill with one shadow, instead of two overlapping circles with a seam where they met, and the `icon` check hides while it is stretched.
+- Toast: a closed toast fades out on Safari for iOS too, instead of vanishing at once. Its × sits as far in from the end as the text from the start, and × and an action beside the text are level with the title.
+- The color token names 21.0.0 deprecates work as they did before it. A deprecated name such as `--surface` or `--field-border` follows the theme of the section it is read in (`data-theme`, `data-mode`, `data-brand` or `data-contrast` on a section, not only on the page), and so do the `elevation-*` shadows. A section with `data-contrast="normal"` and `data-mode` keeps normal contrast when the system asks for more. Each deprecated name's note says the token it now reads. `serupa-migrate --from 19` turns `--highlight-indicator` into `--bg-overlay-hover` and says the bar it colored is gone, rather than writing `--surface-highlight-indicator`, which 21.0.0 removes. In `design-tokens/`, the deprecated names are in `themes/light` and `themes/dark` as references to their new tokens, rather than unusable `{bg-sunken}` values in `css-values.json`; the native kits and the Figma variables leave them out. Stylelint's `serupa/color-through-component-token` treats a deprecated name like the alias it names.
+- Fixes to the command-line tools:
+  - `serupa-purge` keeps an `:is()` or `:where()` rule when any one of its selectors is used (it dropped the rule when any one wasn't), and reads `:not(.x)` as needing nothing. `--keep -m-2` takes a negative utility class, and `--components` ends a `--keep` list.
+  - `serupa-purge --components` no longer keeps 96 components' styles because a source imports `SerupaProvider`: `components.json` lists each component's own exports only.
+  - `serupa-migrate --from 14` (or older) renames the package before the 15.0.0-and-later changes, so 19.0.0's VirtualList change finds its import. A type argument named like a component (`useRef<Accordion>(null)`) is left alone, and a prop removed after a line ending in a `//` comment no longer pulls the next prop into the comment.
+  - `serupa-usage` reads a quote inside a prop's braces (`onClick={() => log("}")}`) and comments in a tag or an import list correctly.
+  - The icon builder lets an inline `style="fill: …"` win over the `fill` attribute, as browsers do, and no longer reads `--my-fill:` as a fill.
+  - The reduced-motion build step leaves `@keyframes` inside a `prefers-reduced-motion` block intact, and copies `@media (prefers-reduced-motion: reduce), print` correctly instead of writing `@media , print`.
+- TimeZonePicker: an option's offset and name in a right-to-left locale (ar-EG) now read right to left in Safari too, which ignored the isolate characters around them and drew them left to right.
+- In Safari, a CommandPalette opened on a search (`query`) put the caret before the search, so typing went in front of it and Backspace did nothing; the caret now goes after it in every browser. Menubar's names lose the browser's own padding above and below, so they are 24px high in Safari as elsewhere, not 25px.
+
 ## [20.1.0] - 2026-11-29
 
 ### Added
@@ -3426,7 +3715,8 @@ These still work and will be removed in 2.0.0:
 - `<Button variant="destructive">`: use `<Button destructive>`.
 - `<Button size="icon">`: use `<Button icon="…" aria-label="…">`.
 
-[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v20.1.0...HEAD
+[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.0.0...HEAD
+[21.0.0]: https://github.com/dsgn-space/serupa-ds/compare/v20.1.0...v21.0.0
 [20.1.0]: https://github.com/dsgn-space/serupa-ds/compare/v20.0.0...v20.1.0
 [20.0.0]: https://github.com/dsgn-space/serupa-ds/compare/v19.2.0...v20.0.0
 [19.2.0]: https://github.com/dsgn-space/serupa-ds/compare/v19.1.0...v19.2.0
