@@ -68,7 +68,7 @@ Without `low` and `high` the bar is primary and `data-state` is `none`. `meterSt
 
 - `role="meter"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` (the shown value). It's named by its `label`.
 - Outside the best zone, the value also says where it falls, shown with `showValue` and read out, so the warning the color gives is seen and heard in words too (WCAG 1.4.1): "92%, high", "12%, low" or "45%, medium". The words come from the `meterZone` label in `SerupaProvider`. With `formatValue`, your words are read as they are, so say the zone in them.
-- The track has a 1px `border-strong` edge, a soft line by design (3:1 with more contrast), so the whole scale shows, and its inside is the page's surface. Every zone's fill keeps 3:1 against it, and the label and value 4.5:1, in every theme (`Meter.test.tsx`). In forced-colors mode the track gets a border and the fill uses Highlight.
+- Every zone's fill keeps 3:1 on the page, and the label and value 4.5:1, in every theme (`Meter.test.tsx`). The track is the shared track gray (`bg-control-sunken`) with no edge showing, and on it a fill can be under 3:1, a choice made for the lighter look: where the exact amount matters, show it with `showValue`. In forced-colors mode the track gets a border and the fill uses Highlight.
 - **Keyboard:** none: it shows a value and isn't focusable. Use a Slider for a value people set.
 
 ## Props
@@ -98,7 +98,7 @@ Each is an optional override: set it on the page, a container or one meter. The 
 | --- | --- | --- |
 | `--meter-track` | `bg-control-sunken` | The empty part of the bar: the shared `track` gray, Apple's level (zinc-200 in light, zinc-700 in dark), with no edge. |
 | `--meter-track-border` | `bg-control-sunken` | The bar's 1px edge: the track's own color by default, so no edge shows; set it to outline the bar. |
-| `--meter-fill` | `accent` | The filled part, without low and high zones (3:1 on the track and the surface). |
+| `--meter-fill` | `accent` | The filled part, without low and high zones (3:1 on the page). |
 | `--meter-fill-optimum` | `bg-success` | The filled part in the best zone. |
 | `--meter-fill-suboptimal` | `bg-warning` | The filled part in the next zone. |
 | `--meter-fill-poor` | `bg-danger` | The filled part in the worst zone. |

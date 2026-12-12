@@ -127,7 +127,7 @@ Each is an optional override: set it on the page, a container or one CascadeSele
 | `--cascade-select-text` | `fg` | The chosen path and the options (4.5:1). |
 | `--cascade-select-placeholder` | `fg-muted` | The placeholder (4.5:1 on bg). |
 | `--cascade-select-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
-| `--cascade-select-border` | `separator-strong` | The button's outline (3:1). |
+| `--cascade-select-border` | `separator-strong` | The button's outline: a soft line by design, under 3:1 as a field's border is. |
 | `--cascade-select-border-hover` | `border-control-hover` | Its outline under the pointer. |
 | `--cascade-select-invalid` | `border-danger` | The outline when invalid. |
 | `--cascade-select-bg-disabled` | `bg-control-disabled` | The button's background when read-only or disabled. |

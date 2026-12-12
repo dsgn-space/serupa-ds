@@ -180,7 +180,7 @@ describe('Rating', () => {
     expect([svg('ok').fill === 'none', svg('bad').fill, path.strokeWidth, path.vectorEffect]).toEqual([false, 'none', '2px', 'non-scaling-stroke']);
   });
 
-  test('the filled star color is 3:1 on the page in every theme, the empty one 1.3:1 (border-control, soft by design); Indonesian names ("2,5 bintang", "4,5 dari 5")', async () => {
+  test('the filled star color is 3:1 on the page in every theme, the empty one 1.3:1 (separator-strong, soft by design); Indonesian names ("2,5 bintang", "4,5 dari 5")', async () => {
     await render(<Rating id="t" aria-label="Theme" defaultValue={1} />);
     const low: string[] = [];
     for (const th of THEMES) {

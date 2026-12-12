@@ -5,7 +5,7 @@
       "line": {
         "$type": "color",
         "$value": "{color.separator-strong}",
-        "$description": "The handle's line (3:1 on the page).",
+        "$description": "The handle's line: soft by design, under 3:1 (the focus ring is 3:1).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--splitter-line"

@@ -15,7 +15,7 @@
       "indicator-border": {
         "$type": "color",
         "$value": "{color.separator-strong}",
-        "$description": "An upcoming step's ring (3:1 on the surface).",
+        "$description": "An upcoming step's ring: soft by design, under 3:1 (its number carries the step).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--stepper-indicator-border"

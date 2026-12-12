@@ -25,7 +25,7 @@
       "border": {
         "$type": "color",
         "$value": "{color.separator-strong}",
-        "$description": "A box's border (3:1 on the surface).",
+        "$description": "A box's border: a soft line by design, under 3:1 as a field's border is.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--pin-input-border"

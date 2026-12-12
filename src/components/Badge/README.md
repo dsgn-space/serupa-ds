@@ -1,6 +1,6 @@
 # Badge
 
-A short label for status, counts and categories, optionally clickable. One size (20px tall, `text-xs`, 12px icons) in three styles (**subtle**, **solid**, **outline**), six tones built on the status colors and 17 palette tones for categories and tags. Every tone and style keeps 4.5:1 text in every theme. Extras: a status dot, a leading icon, a count and a remove button. States: hover, focus and active on clickable badges, and loading on any badge.
+A short label for status, counts and categories, optionally clickable. One size (20px tall, `text-xs`, 12px icons) in three styles (**subtle**, **solid**, **outline**), six tones built on the status colors and 17 palette tones for categories and tags. Every tone and style keeps 4.5:1 text in every theme but white on solid `success` and `warning`, which is held to 3:1 like every status fill. Extras: a status dot, a leading icon, a count and a remove button. States: hover, focus and active on clickable badges, and loading on any badge.
 
 **Also called:** tag, chip, pill, label.
 
@@ -99,7 +99,7 @@ Only a clickable badge (`onClick` or `href`) has hover, focus and active states,
 
 | State | Look |
 | --- | --- |
-| Hover | A layer over the fill at 10%: the text color on subtle and outline (and the text moves 30% toward black in light themes, white in dark), black (light) or white (dark) on solid. The layer always moves away from the text, so every tone and style keeps 4.5:1 |
+| Hover | A layer over the fill at 10%: the text color on subtle and outline (and the text moves 30% toward black in light themes, white in dark), black (light) or white (dark) on solid. The layer always moves away from the text, so every tone and style keeps its contrast: 4.5:1, or 3:1 for white on solid `success` and `warning` |
 | Active (pressed) | The same layer at 15% |
 | Focus | Keyboard focus only: a 2px `focus-ring` outline 2px out, like Button. The gap is transparent, and forced-colors mode draws it too |
 | Loading | Any badge: a 12px ring in the text color, centered over the hidden content; the badge keeps its width and colors |
@@ -117,7 +117,7 @@ The same as Button's, each with a component token to tune it or turn it off. Onl
 
 ## Accessibility
 
-- Every tone and style keeps 4.5:1 text, and outline borders 3:1, in every theme; `Badge.test.tsx` checks all 69 combinations in each theme.
+- Every tone and style keeps 4.5:1 text, and outline borders 3:1, in every theme, with one exception: white on the solid `success` and `warning` fills is 3.30:1 and 3.19:1, held to 3:1, as on every status fill (Foundations, Color). Under the pointer and pressed it stays above 3:1 (3.43:1 and 3.50:1), and with more contrast the fills are a step darker. `Badge.test.tsx` checks all 69 combinations in each theme.
 - Don't rely on color alone: say the status in the label ("Failed", not just a red badge). The dot and icons are decorative and hidden from screen readers.
 - An indicator dot is hidden from screen readers. Say what it means on the control it sits on ("Notifications, new"), or give the dot an `aria-label` (it then becomes `role="img"`).
 - A number alone means little to a screen reader. Name the control the count sits on ("Notifications, 5 unread") and hide the badge with `aria-hidden`, or give the badge an `aria-label`.

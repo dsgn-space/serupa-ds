@@ -205,7 +205,7 @@ describe('Stepper', () => {
     expect(rect(li[0]!).left).toBeGreaterThan(rect(li[1]!).left);
   });
 
-  test('contrast: numbers and text keep 4.5:1, circles and marks 3:1, the upcoming ring 1.3:1 (border-control, soft by design), in every theme', async () => {
+  test('contrast: numbers and text keep 4.5:1, circles and marks 3:1, the upcoming ring 1.3:1 (separator-strong, soft by design), in every theme', async () => {
     await setup();
     const low: string[] = []; let n = 0;
     for (const th of THEMES) {

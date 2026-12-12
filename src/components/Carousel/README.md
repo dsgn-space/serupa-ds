@@ -109,7 +109,7 @@ Each is an optional override: set it on the page, a container or one carousel. T
 <!-- token-table:start (made from carousel.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--carousel-dot` | `separator-strong` | The dots for the slides not shown (3:1 on surface). |
+| `--carousel-dot` | `separator-strong` | The dots for the slides not shown: soft by design, under 3:1 (the current dot carries the 3:1). |
 | `--carousel-dot-hover` | `border-control-hover` | A dot under the pointer, a step past dot, as a field's border darkens (text-muted is dot's own gray). |
 | `--carousel-dot-pressed` | `fg` | A dot while it's held down, a step past hover. |
 | `--carousel-dot-active` | `accent` | The current slide's dot. |
