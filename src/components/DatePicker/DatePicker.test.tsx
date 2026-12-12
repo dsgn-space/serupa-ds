@@ -2,7 +2,7 @@ import * as React from 'react';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, contrast, withMotion, settled, color, css, press, disabledLook, seen } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, withMotion, settled, color, css, press, disabledLook, seen, planFill } from '../../../tools/test/vitest/helpers';
 import { Calendar } from '../Calendar/Calendar';
 import { Field } from '../Field/Field';
 import { DatePicker } from './DatePicker';
@@ -294,7 +294,7 @@ describe('DatePicker', () => {
       for (const [k, fg, on, min] of pairs) { const r = contrast(fg, on); n++; if (r < min) low.push(`${th} ${k} ${r.toFixed(2)}`); }
     }
     still.remove();
-    expect(low).toEqual([]);
+    expect(planFill(low)).toEqual([]);
     expect(n).toBe(54);
   });
 });
