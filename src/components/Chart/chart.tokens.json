@@ -1,6 +1,6 @@
 {
   "chart": {
-    "$description": "Chart's component tokens. Each one is an optional override: set the CSS variable (--chart-<name>) on the page, a container or one Chart, and every Chart inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults. The series and axis colors are the chart color tokens (chart-1 to chart-8, chart-grid, chart-axis, chart-label, chart-gap), shared with any chart on the page.",
+    "$description": "Chart's component tokens. Each one is an optional override: set the CSS variable (--chart-<name>) on the page, a container or one Chart, and every Chart inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults. The series are the chart color tokens (chart-1 to chart-8), shared with any chart on the page; the grid, axis, labels and gaps at separator, separator-strong, fg-secondary and bg; heatmap shading is a scale color at an opacity.",
     "color": {
       "text": {
         "$type": "color",
@@ -114,8 +114,8 @@
       },
       "grid-line": {
         "$type": "color",
-        "$value": "{color.chart-grid}",
-        "$description": "The grid lines.",
+        "$value": "{color.separator}",
+        "$description": "The grid lines: separator.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-grid-line"
@@ -124,8 +124,8 @@
       },
       "axis-line": {
         "$type": "color",
-        "$value": "{color.chart-axis}",
-        "$description": "The zero line, the baseline and the hover cursor (3:1 on the surface).",
+        "$value": "{color.separator-strong}",
+        "$description": "The zero line, the baseline and the hover cursor: separator-strong, soft as the grid is; the labels and the marks carry the values.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-axis-line"
@@ -134,8 +134,8 @@
       },
       "label-text": {
         "$type": "color",
-        "$value": "{color.chart-label}",
-        "$description": "The axis labels and the legend (4.5:1 on the surface).",
+        "$value": "{color.fg-secondary}",
+        "$description": "The axis labels and the legend: fg-secondary (4.5:1 on the surface).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-label-text"
@@ -144,8 +144,8 @@
       },
       "separator": {
         "$type": "color",
-        "$value": "{color.chart-gap}",
-        "$description": "The ring around markers and bars and the marks in a bar's pattern: the color behind the chart, so each series has 3:1 against it. Unset, it takes the fill behind (--surface-behind, which the page and every surface set), else chart-gap.",
+        "$value": "{color.bg}",
+        "$description": "The ring around markers and bars and the marks in a bar's pattern: the color behind the chart, so each series has 3:1 against it. Unset, it takes the fill behind (--surface-behind, which the page and every surface set), else bg.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-separator"
@@ -182,123 +182,105 @@
           }
         }
       },
-      "cell-seq-1": {
+      "sequential": {
         "$type": "color",
-        "$value": "{color.chart-seq-1}",
-        "$description": "A heatmap cell in step 1 of 5 of the sequential scale (low to high). Unset, the page's chart-seq-1.",
+        "$value": "{color.blue}",
+        "$description": "The sequential scale's color: a heatmap cell shows it at the shade of its step (shade-1 to shade-5).",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--chart-cell-seq-1"
+            "cssVar": "--chart-sequential"
           }
         }
       },
-      "cell-seq-2": {
+      "diverging-low": {
         "$type": "color",
-        "$value": "{color.chart-seq-2}",
-        "$description": "A heatmap cell in step 2 of 5 of the sequential scale (low to high). Unset, the page's chart-seq-2.",
+        "$value": "{color.red}",
+        "$description": "The diverging scale's color below the midpoint, at shade-5, shade-3 and shade-2 for steps 1 to 3.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--chart-cell-seq-2"
+            "cssVar": "--chart-diverging-low"
           }
         }
       },
-      "cell-seq-3": {
+      "diverging-middle": {
         "$type": "color",
-        "$value": "{color.chart-seq-3}",
-        "$description": "A heatmap cell in step 3 of 5 of the sequential scale (low to high). Unset, the page's chart-seq-3.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The diverging scale's middle step, around the midpoint: fill-secondary.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--chart-cell-seq-3"
+            "cssVar": "--chart-diverging-middle"
           }
         }
       },
-      "cell-seq-4": {
+      "diverging-high": {
         "$type": "color",
-        "$value": "{color.chart-seq-4}",
-        "$description": "A heatmap cell in step 4 of 5 of the sequential scale (low to high). Unset, the page's chart-seq-4.",
+        "$value": "{color.blue}",
+        "$description": "The diverging scale's color above the midpoint, at shade-2, shade-3 and shade-5 for steps 5 to 7.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--chart-cell-seq-4"
+            "cssVar": "--chart-diverging-high"
+          }
+        }
+      }
+    },
+    "opacity": {
+      "shade-1": {
+        "$type": "number",
+        "$value": 0.2,
+        "$description": "How much of a scale's color a heatmap cell in shade step 1 of 5 shows (20% opacity).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--chart-shade-1"
           }
         }
       },
-      "cell-seq-5": {
-        "$type": "color",
-        "$value": "{color.chart-seq-5}",
-        "$description": "A heatmap cell in step 5 of 5 of the sequential scale (low to high). Unset, the page's chart-seq-5.",
+      "shade-2": {
+        "$type": "number",
+        "$value": 0.4,
+        "$description": "How much of a scale's color a heatmap cell in shade step 2 of 5 shows (40% opacity).",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--chart-cell-seq-5"
+            "cssVar": "--chart-shade-2"
           }
         }
       },
-      "cell-div-1": {
-        "$type": "color",
-        "$value": "{color.chart-div-1}",
-        "$description": "A heatmap cell in step 1 of 7 of the diverging scale (below the midpoint). Unset, the page's chart-div-1.",
+      "shade-3": {
+        "$type": "number",
+        "$value": 0.6,
+        "$description": "How much of a scale's color a heatmap cell in shade step 3 of 5 shows (60% opacity).",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--chart-cell-div-1"
+            "cssVar": "--chart-shade-3"
           }
         }
       },
-      "cell-div-2": {
-        "$type": "color",
-        "$value": "{color.chart-div-2}",
-        "$description": "A heatmap cell in step 2 of 7 of the diverging scale (below the midpoint). Unset, the page's chart-div-2.",
+      "shade-4": {
+        "$type": "number",
+        "$value": 0.8,
+        "$description": "How much of a scale's color a heatmap cell in shade step 4 of 5 shows (80% opacity).",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--chart-cell-div-2"
+            "cssVar": "--chart-shade-4"
           }
         }
       },
-      "cell-div-3": {
-        "$type": "color",
-        "$value": "{color.chart-div-3}",
-        "$description": "A heatmap cell in step 3 of 7 of the diverging scale (below the midpoint). Unset, the page's chart-div-3.",
+      "shade-5": {
+        "$type": "number",
+        "$value": 1,
+        "$description": "How much of a scale's color a heatmap cell in shade step 5 of 5 shows (100% opacity).",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--chart-cell-div-3"
+            "cssVar": "--chart-shade-5"
           }
         }
       },
-      "cell-div-4": {
-        "$type": "color",
-        "$value": "{color.chart-div-4}",
-        "$description": "A heatmap cell in step 4 of 7 of the diverging scale (the middle, around the midpoint). Unset, the page's chart-div-4.",
+      "area-opacity": {
+        "$type": "number",
+        "$value": 0.2,
+        "$description": "How much of its series' color an area under a line shows (20% opacity).",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--chart-cell-div-4"
-          }
-        }
-      },
-      "cell-div-5": {
-        "$type": "color",
-        "$value": "{color.chart-div-5}",
-        "$description": "A heatmap cell in step 5 of 7 of the diverging scale (above the midpoint). Unset, the page's chart-div-5.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--chart-cell-div-5"
-          }
-        }
-      },
-      "cell-div-6": {
-        "$type": "color",
-        "$value": "{color.chart-div-6}",
-        "$description": "A heatmap cell in step 6 of 7 of the diverging scale (above the midpoint). Unset, the page's chart-div-6.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--chart-cell-div-6"
-          }
-        }
-      },
-      "cell-div-7": {
-        "$type": "color",
-        "$value": "{color.chart-div-7}",
-        "$description": "A heatmap cell in step 7 of 7 of the diverging scale (above the midpoint). Unset, the page's chart-div-7.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--chart-cell-div-7"
+            "cssVar": "--chart-area-opacity"
           }
         }
       }

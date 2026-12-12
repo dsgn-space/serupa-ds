@@ -9,9 +9,10 @@
 // - in light themes neighbours also alternate darker and lighter, 1.7:1 apart at least. Dark themes keep their series
 //   in the mid-tone band (OKLCH L 0.48 to 0.72), where pale steps of blue and violet looked alike (GR171); 0.72 leaves
 //   room for the dark themes' orange and cyan, which keep the first four apart under deuteranopia;
-// - chart-gap is the page, so each series has 3:1 against the gap between them;
-// - the sequential ramp stands out more from the page at each step, and the diverging one from its middle outward,
-//   each step 1.15:1 from the next at least;
+// - the gap between series (Chart's separator token) is the page, bg, so each series has 3:1 against it;
+// - a heatmap's ramps are a system color at an opacity (Chart's sequential, diverging-low, diverging-high and
+//   shade-1 to shade-5 tokens, laid over the page): the sequential ramp stands out more from the page at each step,
+//   and the diverging one from its middle (diverging-middle) outward, each step 1.15:1 from the next at least;
 // - base.css gives every chart token a forced-colors value, and none of them makes utility classes.
 //   node tools/test/chart-colors.mjs
 import { read, report, done } from './lib.mjs';
@@ -56,10 +57,21 @@ const gaps = (a, b) => `${fmt(dE(a, b))}/${fmt(dE(a, b, 'protan'))}/${fmt(dE(a, 
 const distinct = (a, b) => dE(a, b) >= 15 && dE(a, b, 'protan') >= 10 && dE(a, b, 'deutan') >= 10 && dE(a, b, 'tritan') >= 8;
 
 const series = all.map((x) => x.name).filter((n) => /^chart-\d+$/.test(n));
-const seq = all.map((x) => x.name).filter((n) => /^chart-seq-\d+$/.test(n));
-const div = all.map((x) => x.name).filter((n) => /^chart-div-\d+$/.test(n));
-t('8 series, a 5-step sequential ramp and a 7-step diverging one, in order', series.length === 8 && seq.length === 5 && div.length === 7
-  && series.every((n, i) => n === `chart-${i + 1}`) && seq.every((n, i) => n === `chart-seq-${i + 1}`) && div.every((n, i) => n === `chart-div-${i + 1}`));
+t('8 series, in order, and no other chart tokens', series.length === 8 && series.every((n, i) => n === `chart-${i + 1}`)
+  && all.every((x) => !x.name.startsWith('chart-') || series.includes(x.name)), all.map((x) => x.name).filter((n) => n.startsWith('chart-') && !series.includes(n)).join(', '));
+// Chart's own tokens: the ramps' colors and shades, and the gap. Each color is a shared token; each shade a number.
+const chart = JSON.parse(read('src/components/Chart/chart.tokens.json')).chart;
+const ref = (k) => /^\{color\.(.+)\}$/.exec(chart.color[k].$value)?.[1];
+const shade = (n) => chart.opacity[`shade-${n}`].$value;
+const over = (fg, a, bg) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(fg.slice(i, i + 2), 16) * a + parseInt(bg.slice(i, i + 2), 16) * (1 - a)).toString(16).padStart(2, '0')).join('');
+const hex = (v) => { const h = v.replace(/^#/, ''); return '#' + h.slice(0, 6); };
+const alphaOf = (v) => { const h = v.replace(/^#/, ''); return h.length === 8 ? parseInt(h.slice(6), 16) / 255 : 1; };
+const flat = (v, page) => over(hex(v), alphaOf(v), page);
+const chartCss = read('src/components/Chart/Chart.css');
+const cellShade = (cls) => new RegExp(String.raw`\.srp-chart__cell--${cls} \{[^}]*--chart-shade-(\d)`).exec(chartCss)?.[1];
+t('Chart.css shades each heatmap step as this check reads it (s1 to s5: shade-1 to 5; d1 to d7: 5 3 2, middle, 2 3 5)',
+  ['s1', 's2', 's3', 's4', 's5', 'd1', 'd2', 'd3', 'd5', 'd6', 'd7'].map(cellShade).join('') === '12345532235');
+t('the shades step up: shade-1 to shade-5 are 0.2, 0.4, 0.6, 0.8 and 1', [1, 2, 3, 4, 5].every((n) => shade(n) === n / 5), [1, 2, 3, 4, 5].map(shade).join(' '));
 
 for (const th of THEMES) {
   const c = (n) => resolve(n, th), page = c('bg');
@@ -79,12 +91,16 @@ for (const th of THEMES) {
     t(`${th}: neighbouring series are 1.7:1 apart`, !low.length, low.map(([a, b, r]) => `${a}/${b} ${fmt(r)}`).join(', '));
     t(`${th}: neighbouring series alternate darker and lighter`, near.every(([a, b]) => (lum(c(a)) > lum(c(b))) !== (lum(c(b)) > lum(c(series[(series.indexOf(b) + 1) % 8])))), series.map((n) => fmt(lum(c(n)))).join(' '));
   }
-  t(`${th}: chart-gap is the page`, c('chart-gap') === page, `${c('chart-gap')} vs ${page}`);
-  const s = seq.map((n) => ratio(c(n), page));
-  t(`${th}: each sequential step stands out more from the page, 1.15:1 from the last`, s.every((r, i) => !i || (r > s[i - 1] && ratio(c(seq[i]), c(seq[i - 1])) >= 1.15)), s.map(fmt).join(' '));
-  const d = div.map((n) => ratio(c(n), page)), mid = 3;
-  const out = (i) => (i < mid ? d[i] > d[i + 1] && ratio(c(div[i]), c(div[i + 1])) >= 1.15 : i > mid ? d[i] > d[i - 1] && ratio(c(div[i]), c(div[i - 1])) >= 1.15 : true);
+  t(`${th}: the gap between series (Chart's separator) is the page`, ref('separator') === 'bg', String(chart.color.separator.$value));
+  const seq = [1, 2, 3, 4, 5].map((n) => over(hex(c(ref('sequential'))), shade(n), page));
+  const s = seq.map((x) => ratio(x, page));
+  t(`${th}: each sequential step stands out more from the page, 1.15:1 from the last`, s.every((r, i) => !i || (r > s[i - 1] && ratio(seq[i], seq[i - 1]) >= 1.15)), s.map(fmt).join(' '));
+  const low = hex(c(ref('diverging-low'))), high = hex(c(ref('diverging-high')));
+  const div = [over(low, shade(5), page), over(low, shade(3), page), over(low, shade(2), page), flat(c(ref('diverging-middle')), page), over(high, shade(2), page), over(high, shade(3), page), over(high, shade(5), page)];
+  const d = div.map((x) => ratio(x, page)), mid = 3;
+  const out = (i) => (i < mid ? d[i] > d[i + 1] && ratio(div[i], div[i + 1]) >= 1.15 : i > mid ? d[i] > d[i - 1] && ratio(div[i], div[i - 1]) >= 1.15 : true);
   t(`${th}: the diverging ramp stands out more from the page away from its middle, 1.15:1 a step`, d.every((_, i) => out(i)), d.map(fmt).join(' '));
+  t(`${th}: the ramps' strong ends are 3:1 on the page`, [s[4], d[0], d[6]].every((r) => r >= 3), [s[4], d[0], d[6]].map(fmt).join(' '));
 }
 
 const base = read('src/styles/base.css');
