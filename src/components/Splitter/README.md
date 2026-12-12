@@ -101,7 +101,7 @@ Each is an optional override: set it on the page, a container or one Splitter. T
 <!-- token-table:start (made from splitter.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--splitter-line` | `separator-strong` | The handle's line (3:1 on the page). |
+| `--splitter-line` | `separator-strong` | The handle's line: soft by design, under 3:1 (the focus ring is 3:1). |
 | `--splitter-line-active` | `border-brand` | The line on hover, while dragged and on focus. |
 | `--splitter-focus-ring` | `focus-ring` | The handle's focus ring. |
 | `--splitter-handle-size` | `spacing-2` | How thick the handle is, the area a pointer can grab (8px). |

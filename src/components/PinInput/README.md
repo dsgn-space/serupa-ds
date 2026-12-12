@@ -104,7 +104,7 @@ Each is an optional override: set it on the page, a container or one PinInput. T
 | --- | --- | --- |
 | `--pin-input-bg` | `bg-control` | A box's background. |
 | `--pin-input-text` | `fg` | The characters (4.5:1 on bg). |
-| `--pin-input-border` | `separator-strong` | A box's border (3:1 on the surface). |
+| `--pin-input-border` | `separator-strong` | A box's border: a soft line by design, under 3:1 as a field's border is. |
 | `--pin-input-border-hover` | `border-control-hover` | The boxes' border on hover. |
 | `--pin-input-focus-ring` | `focus-ring` | The border and ring of the box the caret is in. |
 | `--pin-input-invalid` | `border-danger` | Every box's border when invalid (3:1 on the surface). |

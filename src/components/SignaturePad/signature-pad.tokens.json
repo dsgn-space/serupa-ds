@@ -25,7 +25,7 @@
       "border": {
         "$type": "color",
         "$value": "{color.separator-strong}",
-        "$description": "The drawing box's outline: the field's border, as a Textarea has. The line marks where to sign (3:1).",
+        "$description": "The drawing box's outline: the field's border, as a Textarea has, under 3:1 by design. The line to sign on carries the 3:1.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--signature-pad-border"

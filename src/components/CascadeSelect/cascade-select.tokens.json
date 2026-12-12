@@ -45,7 +45,7 @@
       "border": {
         "$type": "color",
         "$value": "{color.separator-strong}",
-        "$description": "The button's outline (3:1).",
+        "$description": "The button's outline: a soft line by design, under 3:1 as a field's border is.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--cascade-select-border"

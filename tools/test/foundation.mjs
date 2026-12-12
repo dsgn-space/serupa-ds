@@ -251,6 +251,36 @@ const fieldText = read('docs/foundations.md'), acrText = read('docs/acr.json');
 const wantF = `${said('light')}:1 or more in light and ${said('dark')}:1 or more in dark`;
 check('Foundations and the ACR give the resting field border\'s floor the tokens give', fieldText.includes(wantF) && acrText.includes(`(${wantF})`), `the tokens give ${wantF}`);
 
+// White on the solid success and warning fills is the one text pair held to 3:1 (Foundations, Color). Badge's README
+// is where people meet it: it claimed 4.5:1 for every tone and style while its own test held these two to 3:1.
+const onStatus = (bg) => Math.min(...THEMES.map((th) => ratio(resolve('fg-on-status', th), resolve(bg, th)))).toFixed(2);
+const wantS = `${onStatus('bg-success')}:1 and ${onStatus('bg-warning')}:1`;
+check('Badge\'s README gives the 3:1 exception for white on solid success and warning, with the ratios the tokens give', read('src/components/Badge/README.md').includes(wantS), `the tokens give ${wantS}`);
+// …and no other sentence about Badge still says every tone keeps 4.5:1 without the exception.
+const overclaim = ['src/components/Badge/README.md', 'src/components/Badge/Badge.tsx', 'src/components/Badge/Badge.test.tsx'].flatMap((f) => read(f).split(/(?<=[.|])\s/).filter((x) => /every tone.{0,60}4\.5:1/i.test(x) && !/3:1/.test(x)).map((x) => `${f}: ${x.trim().slice(0, 90)}`));
+check('Badge\'s docs and tests never say every tone keeps 4.5:1 without the 3:1 exception', !overclaim.length, overclaim.join('; '));
+
+// A component token whose color is under 3:1 on the page in every theme doesn't say "(3:1…)" of itself: twelve took the
+// soft separator-strong line (under 2:1 in every theme) and still said "(3:1 on the page)" in their README tables.
+const softClaims = [];
+for (const c of fs.readdirSync(path.join(P, 'src/components'))) {
+  const dir = path.join('src/components', c);
+  if (!fs.statSync(path.join(P, dir)).isDirectory()) continue;
+  for (const j of fs.readdirSync(path.join(P, dir)).filter((x) => x.endsWith('.tokens.json'))) {
+    const walk = (o, k) => {
+      if (!o || typeof o !== 'object') return;
+      const m = o.$type === 'color' && /^\{color\.(.+)\}$/.exec(o.$value ?? '');
+      if (m && known(m[1]) && /\(3:1(?: on [a-z ]+)?\)/.test(o.$description ?? '')) {
+        const top = Math.max(...THEMES.flatMap((th) => ['bg-raised', 'surface'].filter(known).map((bg) => { const back = resolve(bg, th); return ratio(blend(resolve(m[1], th), back), back); })));
+        if (top < 3) softClaims.push(`${c} ${k} (${m[1]}, ${top.toFixed(2)}:1 at most)`);
+      }
+      for (const [kk, v] of Object.entries(o)) if (!kk.startsWith('$')) walk(v, kk);
+    };
+    walk(JSON.parse(read(path.join(dir, j))), '');
+  }
+}
+check('component tokens: none under 3:1 on the page in every theme says it is 3:1', !softClaims.length, softClaims.join('; '));
+
 // 9. responsive variants use the breakpoint tokens
 const SCR = Object.fromEntries(groups.layout.tokens.filter((x) => x.name.startsWith('screen-')).map((x) => [x.name.slice(7), x.value]));
 const badBp = [...css.matchAll(/@media \(min-width: ([0-9a-z.]+)\) \{ \.([a-z0-9]+)\\:/g)].filter((m) => SCR[m[2]] !== m[1]).map((m) => `${m[2]}: at ${m[1]}, token says ${SCR[m[2]]}`);

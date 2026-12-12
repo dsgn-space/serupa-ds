@@ -5,7 +5,7 @@
       "thumb": {
         "$type": "color",
         "$value": "{color.separator-strong}",
-        "$description": "The scrollbar's thumb (3:1 on the surface).",
+        "$description": "The scrollbar's thumb: soft by design, under 3:1 (the focus ring is 3:1).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--scroll-area-thumb"

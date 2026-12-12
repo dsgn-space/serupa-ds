@@ -188,7 +188,7 @@ describe('Splitter', () => {
     localStorage.removeItem('srp-test-split');
   });
 
-  test('the handle\'s line is 1.3:1 or more on the page in every theme (border-control, soft by design); the default name comes from the resizePanes label', async () => {
+  test('the handle\'s line is 1.3:1 or more on the page in every theme (separator-strong, soft by design); the default name comes from the resizePanes label', async () => {
     await render(<Two />);
     const line = (pseudo: string) => getComputedStyle(handle('s'), pseudo).backgroundColor;
     const low: string[] = [];

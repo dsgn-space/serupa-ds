@@ -90,7 +90,7 @@ describe('ScrollArea', () => {
     await expect.poll(cls).toEqual([true, true]);
   });
 
-  test('the scrollbar thumb reads 1.3:1 or more on the surface (border-control, soft by design), and the focus ring 3:1, in every theme', async () => {
+  test('the scrollbar thumb reads 1.3:1 or more on the surface (separator-strong, soft by design), and the focus ring 3:1, in every theme', async () => {
     await render(<div id="bg" style={{ background: 'var(--bg-raised)' }}><ScrollArea id="s" aria-label="List" style={{ maxHeight: 100 }}>{rows(10)}</ScrollArea></div>);
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);

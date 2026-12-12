@@ -333,7 +333,7 @@ describe('ColorPicker', () => {
       new FormData(document.getElementById('f') as HTMLFormElement).get('color')]).toEqual([true, [], 'true', false, true, 'fde047', true, 'true', '#fde047']);
   });
 
-  test('pointed at, a swatch not yet picked shows a 2px ring in border-control (1.3:1 or more on the page in every theme, soft by design), where the picked one\'s ring goes; the picked one keeps its primary ring', async () => {
+  test('pointed at, a swatch not yet picked shows a 2px ring in separator-strong (1.3:1 or more on the page in every theme, soft by design), where the picked one\'s ring goes; the picked one keeps its primary ring', async () => {
     await render(<ColorPicker aria-label="Label color" swatches={SW} defaultValue="#1D4ED8" />);
     const ring = (b: HTMLElement) => { const c = css(b); return [c.outlineStyle, c.outlineWidth, c.outlineColor]; };
     expect(ring(swatch('Yellow'))[0]).toBe('none');
@@ -384,7 +384,11 @@ describe('ColorPicker', () => {
   });
 
   // DT1: the edge was --border, 1.27:1 on the page, so a white swatch on a white page (a black one on a dark page) had no edge.
-  test('every swatch and the native well have an edge on the page in every theme (border-control, soft by design, 1.3:1 or more), so white and black swatches show', async () => {
+  // The docs then named three different tokens for it (border-control, border-strong, separator-strong) and two said 3:1.
+  const README = import.meta.glob<string>('./README.md', { query: '?raw', import: 'default', eager: true })['./README.md'];
+  test('every swatch and the native well have a separator-strong edge on the page in every theme (soft by design, 1.5:1 or more), so white and black swatches show, and the README says so', async () => {
+    expect(README).toMatch(/`separator-strong` edge \(a soft line by design, 1\.5:1 or more on the page\)/);
+    expect(README).not.toMatch(/--color-picker-swatch-border.*3:1/);
     await render(<div style={{ background: 'var(--bg-raised)', padding: '8px' }}><ColorPicker aria-label="C" swatches={['#ffffff', '#000000']} /></div>);
     const page = () => css(radios()[0]!.closest('div[style]')).backgroundColor;
     const native = document.querySelector('input[type="color"]') as HTMLElement;
@@ -393,10 +397,12 @@ describe('ColorPicker', () => {
       document.documentElement.setAttribute('data-theme', th);
       for (const b of radios()) {
         const edge = /rgba?\([^)]*\)/.exec(css(b).boxShadow)![0], r = contrast(edge, page());
-        if (r < 1.3) low.push(`${th} ${b.getAttribute('aria-label')} ${r.toFixed(2)}`);
+        expect(edge, th).toBe(color('var(--separator-strong)'));
+        if (r < 1.5) low.push(`${th} ${b.getAttribute('aria-label')} ${r.toFixed(2)}`);
       }
       const n = contrast(css(native).borderTopColor, page());
-      if (n < 1.3) low.push(`${th} native well ${n.toFixed(2)}`);
+      expect(css(native).borderTopColor, th).toBe(color('var(--separator-strong)'));
+      if (n < 1.5) low.push(`${th} native well ${n.toFixed(2)}`);
     }
     document.documentElement.removeAttribute('data-theme');
     expect(low).toEqual([]);
