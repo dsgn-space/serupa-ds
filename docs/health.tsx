@@ -112,7 +112,7 @@ export function HealthComponents() {
   const h = useHealth();
   if (!h) return <Missing health={h} />;
   const size = (m: number | null | undefined, b: number | null | undefined) => kib(m) ?? (b != null ? `up to ${b} KiB` : '–');
-  return <Table size="sm" stickyHeader caption={`${h.components.length} components`} containerProps={{ style: { maxBlockSize: 'var(--container-2xl)' } }}>
+  return <Table size="sm" striped stickyHeader caption={`${h.components.length} components`} containerProps={{ style: { maxBlockSize: 'var(--container-2xl)' } }}>
     <TableHead><TableRow>
       <TableHeaderCell>Component</TableHeaderCell>
       <TableHeaderCell>Status</TableHeaderCell>

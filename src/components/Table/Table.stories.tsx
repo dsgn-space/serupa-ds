@@ -12,7 +12,7 @@ import { FormattedNumber } from '../FormattedNumber/FormattedNumber';
 import { usePeople } from '../../../.storybook/content';
 
 // The rows follow the toolbar's Content menu: demo, the worst case, none or one (.storybook/content.ts).
-function Rows({ selected, plainStatus }: { selected?: number; plainStatus?: boolean }) {
+function Rows({ selected }: { selected?: number }) {
   const people = usePeople();
   return (
     <>
@@ -25,7 +25,7 @@ function Rows({ selected, plainStatus }: { selected?: number; plainStatus?: bool
           <TableRow key={p.name} selected={selected === undefined ? undefined : i === selected}>
             <TableCell>{p.name}</TableCell>
             <TableCell><Text as="span" tone="muted">{p.role || 'No role'}</Text></TableCell>
-            <TableCell>{plainStatus ? p.status : <Badge tone={p.status === 'Active' ? 'success' : 'neutral'}>{p.status}</Badge>}</TableCell>
+            <TableCell><Badge tone={p.status === 'Active' ? 'success' : 'neutral'}>{p.status}</Badge></TableCell>
             <TableCell align="end"><FormattedNumber value={p.calls} /></TableCell>
           </TableRow>
         ))}
@@ -46,8 +46,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-// Status as words, not tinted badges: a tint on a stripe falls under 4.5:1 (the token plan's 8% tints pass on white).
-export const Striped: Story = { args: { striped: true, size: 'sm' }, render: (args) => <Table {...args}><Rows plainStatus /></Table> };
+export const Striped: Story = { args: { striped: true, size: 'sm' } };
 
 export const Selected: Story = { render: (args) => <Table {...args}><Rows selected={1} /></Table> };
 
