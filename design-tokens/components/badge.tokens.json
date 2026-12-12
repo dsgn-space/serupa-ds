@@ -64,7 +64,7 @@
       },
       "primary-subtle-bg": {
         "$type": "color",
-        "$value": "{color.accent-subtle}",
+        "$value": "{color.bg-brand-subtle}",
         "$description": "Primary subtle: fill",
         "$extensions": {
           "com.serupa": {
