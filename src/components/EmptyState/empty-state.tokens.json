@@ -14,7 +14,7 @@
       },
       "icon-bg": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "The circle behind the icon.",
         "$extensions": {
           "com.serupa": {

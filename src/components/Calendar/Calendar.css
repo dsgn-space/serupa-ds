@@ -27,7 +27,7 @@
 .srp-calendar__menu {
   min-inline-size: var(--spacing-0); text-overflow: ellipsis;
   height: var(--control-height-sm); padding-block: var(--spacing-0); padding-inline: var(--spacing-2); border: var(--border-width-1) solid var(--calendar-menu-border, var(--separator-strong));
-  border-radius: var(--radius-control); background: var(--calendar-menu-bg, var(--bg-control)); color: var(--calendar-title-color, var(--fg));
+  border-radius: var(--radius-control); background: var(--calendar-menu-bg, var(--fill-quaternary)); color: var(--calendar-title-color, var(--fg));
   font: inherit; font-weight: var(--calendar-title-weight, var(--font-semibold)); cursor: var(--cursor-interactive); touch-action: manipulation;
 }
 .srp-calendar__menu:focus { outline: none; }
@@ -45,7 +45,7 @@
   white-space: nowrap; cursor: var(--cursor-interactive); touch-action: manipulation; transition: background-color var(--motion-hover) var(--ease-move);
 }
 .srp-calendar__heading-icon { color: var(--calendar-weekday-color, var(--fg-secondary)); font-size: var(--spacing-4); }
-@media (hover: hover) { button.srp-calendar__heading:hover { background: var(--calendar-day-bg-hover, var(--bg-neutral)); } }
+@media (hover: hover) { button.srp-calendar__heading:hover { background: var(--calendar-day-bg-hover, var(--fill-secondary)); } }
 button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed, var(--fill)); }
 .srp-calendar__heading--static { cursor: default; }
 .srp-calendar__heading:focus { outline: none; }
@@ -65,7 +65,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
   margin: var(--spacing-0); padding: var(--spacing-0); border: var(--spacing-0); border-radius: var(--calendar-day-radius, var(--radius-control));
   background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: var(--cursor-interactive); touch-action: manipulation;
 }
-@media (hover: hover) { .srp-calendar__period:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--bg-neutral)); } }
+@media (hover: hover) { .srp-calendar__period:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--fill-secondary)); } }
 .srp-calendar__period:active:not([aria-disabled="true"], [data-selected]) { background: var(--calendar-day-bg-pressed, var(--fill)); }
 .srp-calendar__period:focus { outline: none; }
 .srp-calendar__period:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
@@ -83,7 +83,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
   margin: var(--spacing-0); padding: var(--spacing-0); border: var(--spacing-0); border-radius: var(--calendar-day-radius, var(--radius-control));
   background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: var(--cursor-interactive); touch-action: manipulation;
 }
-@media (hover: hover) { .srp-calendar__day:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--bg-neutral)); } }
+@media (hover: hover) { .srp-calendar__day:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--fill-secondary)); } }
 .srp-calendar__day:active:not([aria-disabled="true"], [data-selected], .srp-calendar__day--in-range) { background: var(--calendar-day-bg-pressed, var(--fill)); }
 .srp-calendar__day:focus { outline: none; }
 .srp-calendar__day:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
@@ -121,7 +121,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
   margin: var(--spacing-0); padding: var(--spacing-0) var(--spacing-3); border: var(--spacing-0); border-radius: var(--calendar-day-radius, var(--radius-control));
   background: transparent; color: inherit; font: inherit; text-align: start; white-space: nowrap; cursor: var(--cursor-interactive); touch-action: manipulation;
 }
-@media (hover: hover) { .srp-calendar__preset:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--bg-neutral)); } }
+@media (hover: hover) { .srp-calendar__preset:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--fill-secondary)); } }
 /* Hover and press fade at motion-hover, as on every control that stays put (foundations.md, Motion). */
 .srp-calendar__preset { transition: background-color var(--motion-hover) var(--ease-move); }
 @media (prefers-reduced-motion: reduce) { .srp-calendar__preset, .srp-calendar__heading { transition: none; } }

@@ -84,7 +84,7 @@
       },
       "input-bg": {
         "$type": "color",
-        "$value": "{color.bg-control}",
+        "$value": "{color.fill-quaternary}",
         "$description": "A cell's background while it's edited.",
         "$extensions": {
           "com.serupa": {

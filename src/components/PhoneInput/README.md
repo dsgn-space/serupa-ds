@@ -58,12 +58,12 @@ Drawn from the `ByArea` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `border-control`, the country and its calling code at the start |
-| Hover | `border-control-hover`; the country picker under the pointer takes a `bg-raised-hover` fill, `bg-raised-pressed` while pressed |
-| Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode. The box draws the one ring whether the country menu or the number has focus; the menu also takes its `bg-raised-hover` fill while it has focus |
+| Rest | `field` background, 1px `separator-strong`, the country and its calling code at the start |
+| Hover | the `fill-secondary` layer over the field; the country picker under the pointer takes a `fill-secondary` fill, `fill` while pressed |
+| Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode. The box draws the one ring whether the country menu or the number has focus; the menu also takes its `fill-secondary` fill while it has focus |
 | Invalid | `danger` border, and a `danger` focus ring |
-| Read-only | `bg-control-disabled` background, no hover change; still focusable and selectable; the country can't be changed, and its picker keeps a plain cursor |
-| Disabled | `bg-control-disabled` background, `border-control` edge and `fg-muted` at full opacity, `not-allowed` cursor; the calling code is in `fg-muted` too, and the country can't be changed |
+| Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the country can't be changed, and its picker keeps a plain cursor |
+| Disabled | `fill-secondary` background, `separator-strong` edge and `fg-muted` at full opacity, `not-allowed` cursor; the calling code is in `fg-muted` too, and the country can't be changed |
 
 ## Accessibility
 
@@ -130,8 +130,8 @@ The box and the number use Input's tokens. These style the country part; each is
 | `--phone-input-dial` | `fg` | The calling code (4.5:1 on the field). |
 | `--phone-input-chevron` | `fg-tertiary` | The chevron (3:1 on the field). |
 | `--phone-input-divider` | `separator-strong` | The line between the country part and the number: the field's own edge color. |
-| `--phone-input-bg-hover` | `bg-control-hover` | The country part's background on hover, as the other buttons inside fields. |
-| `--phone-input-bg-pressed` | `bg-control-pressed` | The country picker's background while it's held down, one step past hover. |
+| `--phone-input-bg-hover` | `fill-secondary` | The country part's background on hover, as the other buttons inside fields. |
+| `--phone-input-bg-pressed` | `fill` | The country picker's background while it's held down, one step past hover. |
 | `--phone-input-listbox-bg` | `bg-raised` | The country list's background. |
 | `--phone-input-listbox-border` | `separator` | The country list's outline, and the line under its search field. |
 | `--phone-input-option-color` | `fg` | A country's name, the search text, and the calling code of the highlighted country. |

@@ -53,7 +53,7 @@ export function emailRules(c, s) {
   const sp = (n) => `${s.spacing[n]}px`;
   const rules = {
     'serupa-body': [['margin', '0'], ['padding', '0'], ['width', '100%'], ['background-color', c.bg], ['color', c.fg], ['font-family', FONT]],
-    'serupa-container': [['width', '100%'], ['max-width', `${WIDTH}px`], ['background-color', c.bg], ['border', `1px solid ${c.border}`], ['border-radius', `${s.radius.lg}px`]],
+    'serupa-container': [['width', '100%'], ['max-width', `${WIDTH}px`], ['background-color', c.bg], ['border', `1px solid ${c.separator}`], ['border-radius', `${s.radius.lg}px`]],
     'serupa-content': [['padding', `${sp(8)} ${sp(8)}`], ['font-family', FONT], ['color', c.fg]],
     'serupa-h1': [['margin', `0 0 ${sp(4)}`], ['font-family', FONT], ['font-weight', '600'], ['color', c.fg], ...type('2xl')],
     'serupa-h2': [['margin', `0 0 ${sp(3)}`], ['font-family', FONT], ['font-weight', '600'], ['color', c.fg], ...type('xl')],
@@ -62,7 +62,7 @@ export function emailRules(c, s) {
     'serupa-link': [['color', c['fg-accent']], ['text-decoration', 'underline']],
     'serupa-button-cell': [['background-color', c['accent']], ['border-radius', `${s.radius.md}px`], ['mso-padding-alt', `${sp(3)} ${sp(5)}`]],
     'serupa-button': [['display', 'inline-block'], ['padding', `${sp(3)} ${sp(5)}`], ['font-family', FONT], ['font-weight', '600'], ['color', c['fg-on-accent']], ['background-color', c['accent']], ['border-radius', `${s.radius.md}px`], ['text-decoration', 'none'], ...type('base'), ['mso-padding-alt', '0']],
-    'serupa-divider': [['border-top', `1px solid ${c.border}`], ['font-size', '0'], ['line-height', '0'], ['height', '1px']],
+    'serupa-divider': [['border-top', `1px solid ${c.separator}`], ['font-size', '0'], ['line-height', '0'], ['height', '1px']],
     'serupa-footer': [['padding', `0 ${sp(8)} ${sp(6)}`], ['font-family', FONT], ['color', c['fg-muted']], ...type('xs')],
   };
   // A callout's accent bar is on its start side: left, and right in a right-to-left email (the -rtl class), since

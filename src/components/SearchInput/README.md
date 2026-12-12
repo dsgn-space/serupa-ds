@@ -43,13 +43,13 @@ Drawn from the `Invalid` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `border-control`, the search icon in `fg-muted` |
-| Hover | `border-control-hover`; the × that clears it takes a `bg-raised-hover` fill under the pointer |
+| Rest | `field` background, 1px `separator-strong`, the search icon in `fg-muted` |
+| Hover | the `fill-secondary` layer over the field; the × that clears it takes a `fill-secondary` fill under the pointer |
 | Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
 | Loading | A small Loader in the search icon's place, announced as `loadingLabel` |
 | Invalid | `danger` border, and a `danger` focus ring |
-| Read-only | `bg-control-disabled` background, no hover change; still focusable and selectable |
-| Disabled | `bg-control-disabled` background, `border-control` edge and `fg-muted` at full opacity, `not-allowed` cursor |
+| Read-only | `fill-secondary` background, no hover change; still focusable and selectable |
+| Disabled | `fill-secondary` background, `separator-strong` edge and `fg-muted` at full opacity, `not-allowed` cursor |
 
 ## Behavior
 
@@ -103,8 +103,8 @@ Each is an optional override: set it on the page, a container or one field. The 
 | `--search-input-icon-color` | `fg-tertiary` | The search icon (3:1 on the field). |
 | `--search-input-clear` | `fg-tertiary` | The clear button's icon. |
 | `--search-input-clear-hover` | `fg` | The clear button's icon on hover. |
-| `--search-input-clear-bg-hover` | `bg-control-hover` | The clear button's background on hover. |
-| `--search-input-clear-bg-pressed` | `bg-control-pressed` | The clear button's background while it's held down, one step past hover. |
+| `--search-input-clear-bg-hover` | `fill-secondary` | The clear button's background on hover. |
+| `--search-input-clear-bg-pressed` | `fill` | The clear button's background while it's held down, one step past hover. |
 | `--search-input-focus-ring` | `fg-accent` | The clear button's keyboard focus ring. |
 | `--search-input-clear-radius` | `radius-inner` | The clear button's corners (4px). |
 | `--search-input-clear-padding` | `spacing-1` | Space around the clear button's icon (4px). |

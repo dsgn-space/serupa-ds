@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, forcedColors, disabledLook, press } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, forcedColors, disabledLook, press, fillOf, layered } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { FileUpload, formatFileSize } from './FileUpload';
 import { formatNumber } from '../FormattedNumber/formatNumber';
@@ -52,14 +52,14 @@ describe('FileUpload', () => {
     expect([inp.accept, inp.multiple, inp.name, inp.id, inp.getAttribute('aria-hidden'), inp.tabIndex]).toEqual(['image/*,.pdf', true, 'docs', 'many', 'true', -1]);
   });
 
-  test('pointing at the drop area darkens its outline, as a field does; not while disabled, read-only or invalid', async () => {
+  test('pointing at the drop area lays the hover fill over it, as over a field; not while disabled, read-only or invalid', async () => {
     await render(<div><FileUpload data-testid="live" /><FileUpload data-testid="off" disabled /><FileUpload data-testid="ro" readOnly /><FileUpload data-testid="bad" invalid /></div>);
     const zone = (id: string) => document.querySelector(`[data-testid=${id}] ${ZONE}`) as HTMLElement;
-    const edge = (id: string) => getComputedStyle(zone(id)).borderTopColor;
+    const edge = (id: string) => fillOf(zone(id));
     for (const id of ['live', 'off', 'ro', 'bad']) {
       const at = edge(id);
       await userEvent.hover(zone(id));
-      await new Promise((r) => setTimeout(r, 400));   // past the outline's hover transition
+      await new Promise((r) => setTimeout(r, 400));
       expect(edge(id) !== at, id).toBe(id === 'live');
       await userEvent.unhover(zone(id));
     }
@@ -138,8 +138,8 @@ describe('FileUpload', () => {
     for (const part of [zone, zone.querySelector('[data-icon]')!, root.querySelector(TITLE)!, root.querySelector(HINT)!, choose(root)]) await userEvent.click(part, part === zone ? { position: { x: 4, y: 4 } } : { force: true });
     expect(w.opened).toBe(5);
     const rest = getComputedStyle(zone).backgroundColor;
-    expect(rest).toBe(color('var(--bg-control-sunken)'));   // a sunken fill: a place to drop into, a step below a field
-    await press(zone, () => { expect(getComputedStyle(zone).backgroundColor).not.toBe(rest); }, { x: 4, y: 4 });
+    expect(rest).toBe(color('var(--fill)'));   // a sunken fill: a place to drop into, a step below a field
+    await press(zone, () => { expect(fillOf(zone)).toBe(layered(color('var(--fill)'), rest)); }, { x: 4, y: 4 });
   });
 
   test('the button opens the file picker (it clicks the native input, which allows several files)', async () => {
@@ -273,7 +273,7 @@ describe('FileUpload', () => {
       await expect.poll(() => zone.matches(':hover')).toBe(false);
       expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--separator-strong)')]);
       await userEvent.hover(zone, { position: { x: 8, y: 8 } });
-      expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--border-control-hover)')]);
+      expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--separator-strong)')]);
     }
     still.remove(); document.documentElement.setAttribute('data-theme', 'blue-light');
   });

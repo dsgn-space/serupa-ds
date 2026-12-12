@@ -252,7 +252,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
               <Field key={o.id} group label={o.label} required error={missing.includes(o.id) ? `Choose a ${o.label.toLowerCase()}.` : undefined}>
                 <RadioGroup name={`option-${o.id}`} variant="card" orientation="horizontal" value={picked[o.id] ?? null} onValueChange={(v) => pick(o.id, String(v))}>
                   {o.choices.map((c) => <Radio key={c.value} value={c.value} disabled={!!c.soldOut} description={c.soldOut ? 'Sold out' : undefined}>
-                    {c.swatch ? <span aria-hidden="true" className="inline-block size-4 me-2 align-text-bottom rounded-full border border-border-strong" style={{ backgroundColor: c.swatch }} /> : null}{c.label}
+                    {c.swatch ? <span aria-hidden="true" className="inline-block size-4 me-2 align-text-bottom rounded-full border border-separator-strong" style={{ backgroundColor: c.swatch }} /> : null}{c.label}
                   </Radio>)}
                 </RadioGroup>
               </Field>
@@ -284,7 +284,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
       {product.reviews.length ? (
         <ul className="m-0 flex list-none flex-col gap-4 p-0" role="list">
           {product.reviews.map((r) => (
-            <li key={r.id} className="flex flex-col gap-1 border-b border-border pb-4">
+            <li key={r.id} className="flex flex-col gap-1 border-b border-separator pb-4">
               <Rating readOnly value={r.rating} size="sm" aria-label="Rating" />
               <h3 className="m-0 text-base font-semibold">{r.title}</h3>
               <p className="m-0">{r.body}</p>
@@ -299,7 +299,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-raised px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#cart">Cart, {countItems(inCart, formatNumber(inCart, locale))}</Link>
       </header>

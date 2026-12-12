@@ -104,7 +104,7 @@
       },
       "check-bg": {
         "$type": "color",
-        "$value": "{color.bg-control}",
+        "$value": "{color.fill-quaternary}",
         "$description": "With cascade: an unchecked box's fill.",
         "$extensions": {
           "com.serupa": {

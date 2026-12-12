@@ -93,10 +93,10 @@ Each is an optional override: set it on the page, a container or one group. The 
 | Token | Default | Use |
 | --- | --- | --- |
 | `--avatar-group-ring` | `bg` | The ring around each avatar, which keeps the overlapping edges clear. Unset, it takes the fill behind the group (--surface-behind, which the page and every surface set), else surface. |
-| `--avatar-group-more-bg` | `bg-neutral` | The "+N" avatar's background. |
+| `--avatar-group-more-bg` | `fill-secondary` | The "+N" avatar's background. |
 | `--avatar-group-more-color` | `fg` | The "+N" text (4.5:1 on more-bg). |
-| `--avatar-group-more-bg-hover` | `bg-neutral-hover` | The "+N" button's background on hover, with `showMore` or `onMore`. |
-| `--avatar-group-more-bg-pressed` | `bg-neutral-pressed` | The "+N" button's background while it's held down, one step past hover. |
+| `--avatar-group-more-bg-hover` | `fill-secondary` | The layer laid over the "+N" button on hover, with `showMore` or `onMore`. |
+| `--avatar-group-more-bg-pressed` | `fill` | The layer laid over the "+N" button while it's held down, one step past hover. |
 | `--avatar-group-focus-ring` | `fg-accent` | The focus ring round the "+N" button. |
 | `--avatar-group-ring-width` | `border-width-2` | The ring's width (2px). |
 | `--avatar-group-overlap-sm` | `spacing-0.5` | How far each avatar overlaps the one before at size sm (2px). At xs the avatars sit edge to edge, unless this is set. |

@@ -149,7 +149,7 @@ describe('Checkbox', () => {
   test('hover darkens the border to field-border-hover', async () => {
     await render(<Checkbox id="h">Hover me</Checkbox>);
     await page.getByText('Hover me').hover();
-    await expect.poll(() => css(input('h')).borderTopColor).toBe(color('var(--border-control-hover)'));
+    await expect.poll(() => css(input('h')).borderTopColor).toBe(color('var(--separator-strong)'));
   });
 
   test('keyboard focus: a 2px focus-ring outline 2px out, like Button; the gap is transparent, with no box-shadow ring', async () => {
@@ -221,7 +221,7 @@ describe('Checkbox', () => {
     expect(lowContrast([
       ['label', 'var(--fg)', 'var(--bg-raised)', 4.5],
       ['description', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5],
-      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--bg-control)', 1.3],
+      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--fill-quaternary)', 1.3],
       ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
       ['checked fill', 'var(--accent)', 'var(--bg-raised)', 3],
       ['check on fill', 'var(--fg-on-accent)', 'var(--accent)', 4.5],
@@ -357,7 +357,7 @@ describe('CheckboxGroup', () => {
     const box = (id: string) => el(id).parentElement as HTMLElement;   // the control around the input
     const look = (id: string) => [css(el(id)).backgroundColor, css(el(id)).borderTopColor, css(box(id)).scale.replace('none', '1')];
     const rest = look('pd');
-    expect(await press(el('pc').closest('label')!, () => look('pc'))).toEqual([color('var(--bg-control-pressed)'), color('var(--border-control-pressed)'), '1']);
+    expect(await press(el('pc').closest('label')!, () => look('pc'))).toEqual([color('var(--fill)'), color('var(--fg-tertiary)'), '1']);
     expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, transparent)'), color('var(--accent)'), '1']);
     expect((await press(el('pi').closest('label')!, () => look('pi')))[1]).toBe(color('var(--danger)'));
     expect(await press(el('pd').closest('label')!, () => look('pd'))).toEqual(rest);
@@ -394,7 +394,7 @@ describe('CheckboxGroup', () => {
     await userEvent.hover(a!);
     await expect.poll(() => css(a!).borderTopColor).toBe(color('var(--accent)'));
     await userEvent.hover(b!);
-    await expect.poll(() => css(b!).borderTopColor).toBe(color('var(--border-control-hover)'));   // an unchecked one still answers
+    await expect.poll(() => css(b!).borderTopColor).toBe(color('var(--separator-strong)'));   // an unchecked one still answers
   });
 
   test('variant card: a bordered card pressed as a whole, a 2px primary border once checked, the focus ring round the card; Space still toggles', async () => {

@@ -70,7 +70,7 @@ Each is an optional override: set it on the page, a container or one tile. The l
 <!-- token-table:start (made from icon-tile.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--icon-tile-neutral-bg` | `bg-neutral` | A neutral tile's fill. |
+| `--icon-tile-neutral-bg` | `fill-secondary` | A neutral tile's fill. |
 | `--icon-tile-neutral-icon` | `fg-tertiary` | A neutral tile's icon (3:1 on its fill). |
 | `--icon-tile-primary-bg` | `accent-subtle` | A primary tile's fill. |
 | `--icon-tile-primary-icon` | `fg-accent` | A primary tile's icon (3:1 on its fill). |

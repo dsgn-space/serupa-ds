@@ -47,13 +47,13 @@ Drawn from the `CapsLockOn` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `border-control`, the eye button in `fg-muted` |
-| Hover | `border-control-hover`; the eye under the pointer takes a `bg-raised-hover` fill, `bg-raised-pressed` while pressed |
+| Rest | `field` background, 1px `separator-strong`, the eye button in `fg-muted` |
+| Hover | the `fill-secondary` layer over the field; the eye under the pointer takes a `fill-secondary` fill, `fill` while pressed |
 | Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
 | Caps Lock on | While it has focus, a caps-lock icon shows before the eye |
 | Invalid | `danger` border, and a `danger` focus ring |
-| Read-only | `bg-control-disabled` background, no hover change; still focusable and selectable; the eye still shows and hides the password |
-| Disabled | `bg-control-disabled` background, `border-control` edge and `fg-muted` at full opacity, `not-allowed` cursor; the eye is off |
+| Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the eye still shows and hides the password |
+| Disabled | `fill-secondary` background, `separator-strong` edge and `fg-muted` at full opacity, `not-allowed` cursor; the eye is off |
 
 ## Accessibility
 
@@ -99,8 +99,8 @@ The field uses Input's tokens. These style the show/hide button; each is an opti
 | --- | --- | --- |
 | `--password-input-toggle` | `fg-tertiary` | The show/hide button's icon (3:1 on the field). |
 | `--password-input-toggle-hover` | `fg` | The icon on hover. |
-| `--password-input-toggle-bg-hover` | `bg-control-hover` | The button's background on hover. |
-| `--password-input-toggle-bg-pressed` | `bg-control-pressed` | The show/hide button's background while it's held down, one step past hover. |
+| `--password-input-toggle-bg-hover` | `fill-secondary` | The button's background on hover. |
+| `--password-input-toggle-bg-pressed` | `fill` | The show/hide button's background while it's held down, one step past hover. |
 | `--password-input-focus-ring` | `fg-accent` | The button's keyboard focus ring. |
 | `--password-input-caps` | `fg-tertiary` | The Caps Lock icon (3:1 or more on the field). |
 | `--password-input-toggle-radius` | `radius-inner` | The button's corners (4px). |

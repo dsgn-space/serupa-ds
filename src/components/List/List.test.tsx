@@ -176,7 +176,7 @@ describe('List', () => {
       <ListItem id="as" href="#grace" title="Grace Hopper" selected leading={<Avatar id="avs" name="Grace Hopper" size="sm" />} />
     </List>);
     const fill = (id: string) => css(el(id).firstElementChild).backgroundColor;   // the Avatar's frame
-    expect([fill('avp'), fill('avs')]).toEqual([bg('var(--bg-neutral)'), bg('var(--bg-neutral-hover)')]);
+    expect([fill('avp'), fill('avs')]).toEqual([bg('var(--fill-secondary)'), bg('var(--fill)')]);
     expect(fill('avs')).not.toBe(css(el('as')).backgroundColor);
   });
 

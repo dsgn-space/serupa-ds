@@ -98,7 +98,7 @@ Each is an optional override: set it on the page, a container or one empty state
 | Token | Default | Use |
 | --- | --- | --- |
 | `--empty-state-icon-color` | `fg-tertiary` | The icon (3:1 on icon-bg). |
-| `--empty-state-icon-bg` | `bg-neutral` | The circle behind the icon. |
+| `--empty-state-icon-bg` | `fill-secondary` | The circle behind the icon. |
 | `--empty-state-title-color` | `fg` | The title. |
 | `--empty-state-description-color` | `fg-secondary` | The description (4.5:1 on surface). |
 | `--empty-state-border` | `separator` | The dashed frame of variant="dashed". |

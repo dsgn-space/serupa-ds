@@ -115,7 +115,7 @@ export function Faq({ groups, headingLevel = 2, searchable, contact, defaultOpen
   const level = headingLevel + 1 as 3 | 4;
   const titled = groups.some((g) => g.title);
   const stuck = contact ? (
-    <section aria-labelledby={id + '-stuck'} className="flex flex-col gap-2 border-t border-border pt-6">
+    <section aria-labelledby={id + '-stuck'} className="flex flex-col gap-2 border-t border-separator pt-6">
       <Heading level={level} size="base" id={id + '-stuck'}>{w.stuck}</Heading>
       <div className="flex flex-col items-start gap-3 text-sm text-fg-secondary">{contact}</div>
     </section>

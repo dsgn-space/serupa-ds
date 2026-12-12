@@ -66,7 +66,7 @@ describe('Kanban', () => {
     const low: string[] = [];
     const check = (state: string) => { for (const th of THEMES) { document.documentElement.setAttribute('data-theme', th); const r = contrast(css(b).color, css(b).backgroundColor); if (r < 3) low.push(`${state} ${th}: ${r.toFixed(2)}`); } document.documentElement.removeAttribute('data-theme'); };
     await h.hover();
-    await expect.poll(() => css(b).backgroundColor).toBe(color('var(--bg-neutral)'));
+    await expect.poll(() => css(b).backgroundColor).toBe(color('var(--fill-secondary)'));
     check('hover');
     await press(b, async () => {
       await expect.poll(() => css(b).backgroundColor).toBe(color('var(--fill)'));

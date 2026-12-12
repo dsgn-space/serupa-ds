@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "The background behind initials and the fallback icon.",
         "$extensions": {
           "com.serupa": {

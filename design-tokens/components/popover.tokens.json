@@ -61,16 +61,6 @@
             "cssVar": "--popover-focus-ring"
           }
         }
-      },
-      "divider": {
-        "$type": "color",
-        "$value": "{color.separator}",
-        "$description": "What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--popover-divider"
-          }
-        }
       }
     },
     "shadow": {

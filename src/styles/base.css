@@ -75,7 +75,7 @@
 @media (hover: hover) { :where(a[href]:hover) { text-decoration-thickness: var(--link-thickness-hover, var(--decoration-2)); } }
 :where(a:not([href])) { color: inherit; text-decoration: none; }
 
-:where(hr) { border: var(--border-width-0); border-top: var(--border-width-1) solid var(--border); margin: var(--spacing-0); }
+:where(hr) { border: var(--border-width-0); border-top: var(--border-width-1) solid var(--separator); margin: var(--spacing-0); }
 
 :where(code, samp, pre) { font-family: var(--font-mono); }
 :where(kbd) { font-family: var(--font-sans); }   /* keys read as keycaps, like <Kbd> */

@@ -4,7 +4,7 @@
     "color": {
       "track": {
         "$type": "color",
-        "$value": "{color.bg-control-sunken}",
+        "$value": "{color.fill}",
         "$description": "The track while off: Apple's light gray.",
         "$extensions": {
           "com.serupa": {
@@ -14,8 +14,8 @@
       },
       "track-hover": {
         "$type": "color",
-        "$value": "{color.bg-control-sunken-hover}",
-        "$description": "The track while off, on hover: track-hover, a step darker than track.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The layer laid over the off track on hover: fill-secondary over its fill.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--switch-track-hover"
@@ -24,8 +24,8 @@
       },
       "track-pressed": {
         "$type": "color",
-        "$value": "{color.bg-control-sunken-pressed}",
-        "$description": "The off track while held down: track-pressed, one step past track-hover.",
+        "$value": "{color.fill}",
+        "$description": "The layer laid over the off track while held down: fill over its fill, a step past hover.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--switch-track-pressed"

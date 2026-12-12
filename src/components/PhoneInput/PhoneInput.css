@@ -11,7 +11,7 @@
   position: relative; display: inline-flex; align-items: center; flex-shrink: 0; align-self: stretch;
   gap: var(--phone-input-gap, var(--spacing-1));
   padding-inline: var(--srp-input-px) var(--phone-input-gap, var(--spacing-1));
-  border-inline-end: var(--input-border-width, var(--border-width-1)) solid var(--phone-input-divider, var(--separator-strong));   /* the field's own edge colour: --border all but vanishes on the field in dark */
+  border-inline-end: var(--input-border-width, var(--border-width-1)) solid var(--phone-input-divider, var(--separator-strong));   /* the field's own edge colour: --separator all but vanishes on the field in dark */
   border-start-start-radius: inherit; border-end-start-radius: inherit;
   color: var(--phone-input-dial, var(--fg)); font-variant-numeric: tabular-nums; cursor: var(--cursor-interactive); touch-action: manipulation;
   transition: background-color var(--motion-hover) var(--ease-move);
@@ -24,10 +24,10 @@
   -webkit-appearance: none; appearance: none;
 }
 .srp-phone-input__country:focus { outline: none; }
-@media (hover: hover) { .srp-phone-input__country:hover:not(:disabled) { background: var(--phone-input-bg-hover, var(--bg-control-hover)); } }
-.srp-phone-input__country:focus-visible:not(:disabled), .srp-phone-input[data-state="open"] .srp-phone-input__country { background: var(--phone-input-bg-hover, var(--bg-control-hover)); }
+@media (hover: hover) { .srp-phone-input__country:hover:not(:disabled) { background: var(--phone-input-bg-hover, var(--fill-secondary)); } }
+.srp-phone-input__country:focus-visible:not(:disabled), .srp-phone-input[data-state="open"] .srp-phone-input__country { background: var(--phone-input-bg-hover, var(--fill-secondary)); }
 .srp-phone-input:not([data-invalid]):has(.srp-phone-input__country:focus-visible) { --srp-input-ring: var(--phone-input-focus-ring, var(--srp-focus-ring, var(--fg-accent))); }
-.srp-phone-input__country:active:not(:disabled) { background: var(--phone-input-bg-pressed, var(--bg-control-pressed)); }
+.srp-phone-input__country:active:not(:disabled) { background: var(--phone-input-bg-pressed, var(--fill)); }
 .srp-phone-input__country:disabled { cursor: var(--cursor-disabled); }
 /* The list: an overlay surface under the box, with a search field at its top and the countries under it. */
 .srp-phone-input__popup {

@@ -7,7 +7,7 @@
 @layer srp.components {
 /* The × and the chevron are InputActions (Input's buttons inside the box); the chevron's tokens still set their colors,
    and they sit 4px from the box's edge. The chevron turns while the list is open. */
-.srp-combobox { --input-actions-inset: var(--spacing-1); --input-action: var(--combobox-chevron, var(--fg-tertiary)); --input-action-hover: var(--combobox-chevron-hover, var(--fg)); --input-action-bg-hover: var(--combobox-chevron-bg-hover, var(--bg-control-hover)); --input-action-bg-pressed: var(--combobox-chevron-bg-pressed, var(--bg-control-pressed)); }
+.srp-combobox { --input-actions-inset: var(--spacing-1); --input-action: var(--combobox-chevron, var(--fg-tertiary)); --input-action-hover: var(--combobox-chevron-hover, var(--fg)); --input-action-bg-hover: var(--combobox-chevron-bg-hover, var(--fill-secondary)); --input-action-bg-pressed: var(--combobox-chevron-bg-pressed, var(--fill)); }
 .srp-combobox__toggle .srp-icon { transition: rotate var(--motion-change-sm) var(--ease-move); }
 .srp-combobox[data-state="open"] .srp-combobox__toggle .srp-icon { --srp-combobox-turn: 180deg; rotate: var(--srp-combobox-turn); }
 /* An option's corners nest in the list's: its radius less the padding and border between them (8 - 4 - 1 = 3px). */
@@ -24,7 +24,7 @@
   contain: layout paint;
   margin: var(--spacing-0); padding: var(--combobox-listbox-padding, var(--spacing-1));
   border: var(--border-width-1) solid var(--combobox-listbox-border, var(--separator));
-  border-radius: var(--combobox-listbox-radius, var(--radius-surface)); background: var(--combobox-listbox-bg, var(--bg-raised)); --surface-behind: var(--combobox-listbox-bg, var(--bg-raised)); --border: var(--combobox-listbox-divider, var(--separator));
+  border-radius: var(--combobox-listbox-radius, var(--radius-surface)); background: var(--combobox-listbox-bg, var(--bg-raised)); --surface-behind: var(--combobox-listbox-bg, var(--bg-raised));
   box-shadow: var(--combobox-listbox-shadow, var(--elevation-overlay));
   color: var(--combobox-option-color, var(--fg)); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: start;
 }

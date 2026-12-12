@@ -1,8 +1,8 @@
 // The color pairs the system puts on screen, each with the WCAG 2.2 contrast it needs: 4.5:1 for text, 3:1 for
 // icons, borders and the focus ring (and large text). tools/test/foundation.mjs checks every pair in every theme,
 // and the Foundations/Contrast matrix page in Storybook shows each one's ratio, so the two can't disagree.
-// Each entry is [foreground, background, needed ratio, what it is], and for a translucent background (the bg-control
-// family) a fifth: the surface it is drawn over. A pair on a control fill is checked over each of CONTROL_SURFACES.
+// Each entry is [foreground, background, needed ratio, what it is], and for a translucent background (the fills)
+// a fifth: the surface it is drawn over. A pair on a control fill is checked over each of CONTROL_SURFACES.
 /** @type {Array<[string, string, number, string]>} */
 const LISTED = [
   ['fg', 'bg', 4.5, 'Body text'],
@@ -12,12 +12,10 @@ const LISTED = [
   ['fg-muted', 'bg-sunken', 4.5, 'Muted text on a muted surface'],
   ['fg-muted', 'bg-raised', 4.5, 'Muted text on a raised card'],
   ['fg-inverse', 'bg-inverse', 4.5, 'Text on an inverse surface (Tooltip)'],
-  ['fg', 'bg-neutral', 4.5, 'Secondary button text'],
-  ['fg', 'bg-neutral-hover', 4.5, 'Secondary button text on hover'],
-  ['fg', 'bg-neutral-pressed', 4.5, 'AvatarGroup\'s +N while it\'s held'],
-  ['fg', 'bg-raised-pressed', 4.5, 'Text on a pressed control'],
-  ['fg', 'bg-control', 4.5, 'Text in a field'],
-  ['fg-muted', 'bg-control', 4.5, 'Placeholder in a field'],
+  ['fg', 'fill-secondary', 4.5, 'Text on the hover layer or a quiet fill (a hovered row, a gray Badge)'],
+  ['fg', 'fill', 4.5, 'Text on the pressed layer (a held row, AvatarGroup\'s +N while it\'s held)'],
+  ['fg', 'fill-quaternary', 4.5, 'Text in a field'],
+  ['fg-muted', 'fill-quaternary', 4.5, 'Placeholder in a field'],
   ['fg', 'accent-subtle', 4.5, 'Text on a selected row'],
   ['fg-on-accent', 'accent', 4.5, 'Primary button text'],
   ['fg-accent', 'bg', 4.5, 'Brand text, links and icons, and the secondary button'],
@@ -47,20 +45,16 @@ const LISTED = [
   ['info', 'bg-raised', 3, 'An info fill on a raised card (a dark theme lightens the light theme\'s sky-700 only this far)'],
   ['fg-accent', 'bg-raised', 4.5, 'Brand text and icons on a raised card'],
   ['danger', 'bg', 3, 'Destructive secondary button border'],
-  // The resting control border (border-control) is soft by design (black at 15% in light, white at 15% in dark, so it
+  // The resting control edge (separator-strong) is soft by design (zinc-500 at 32% in light and 52% in dark, so it
   // follows the surface): below the 3:1 WCAG 1.4.11 asks of a control's boundary, a deliberate exception. These pairs
   // hold it to 1.3:1, so it never fades out entirely; the focus ring and more contrast keep 3:1. Foundations and the
   // ACR state its floor in each mode, which tools/test/foundation.mjs keeps in step with the tokens.
-  ['border-control', 'bg-control', 1.3, 'Field border, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
-  ['border-control', 'bg', 1.3, 'Field border on the page, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
-  ['fg-accent', 'bg-control', 3, 'The focus ring on a field'],
-  ['danger', 'bg-control', 3, 'An invalid field border'],
-  ['fg', 'bg-control-hover', 4.5, 'Text or an icon on a button in a field under the pointer'],
-  ['fg', 'bg-control-pressed', 4.5, 'Text or an icon on a button in a field held down'],
-  ['border-strong', 'bg', 1.3, 'A control edge (Meter and Progress track edge, Carousel dot, Stepper ring), soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception'],
-  ['fg-secondary', 'bg-control-disabled', 4.5, 'A placeholder, affix or count in a read-only field'],
-  ['fg-muted', 'bg-disabled', 3, 'The mark on a disabled control\'s fill (a checked box, a switch\'s thumb)'],
-  ['fg-muted', 'bg-control-disabled', 3, 'Text in a disabled field'],
+  ['separator-strong', 'fill-quaternary', 1.3, 'Field border, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
+  ['separator-strong', 'bg', 1.3, 'Field border on the page, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
+  ['fg-accent', 'fill-quaternary', 3, 'The focus ring on a field'],
+  ['danger', 'fill-quaternary', 3, 'An invalid field border'],
+  ['fg-secondary', 'fill-secondary', 4.5, 'A placeholder, affix or count in a read-only field'],
+  ['fg-muted', 'fill-secondary', 3, 'The mark on a disabled control\'s fill (a checked box, a switch\'s thumb)'],
   ['chart-1', 'bg', 3, 'Chart series 1'],
   ['chart-1', 'bg-raised', 3, 'Chart series 1 on a raised card'],
   ['chart-2', 'bg', 3, 'Chart series 2'],
@@ -83,20 +77,16 @@ const LISTED = [
   ['chart-axis', 'bg', 3, 'Chart axis lines and ticks'],
   ['chart-label', 'bg', 4.5, 'Chart labels and legend text'],
   ['chart-label', 'bg-raised', 4.5, 'Chart labels on a raised card'],
-  ['success', 'bg', 3, 'A Meter or Progress fill in success, on the page (its track is the page with a border-control edge)'],
+  ['success', 'bg', 3, 'A Meter or Progress fill in success, on the page (its track is a fill)'],
   ['warning', 'bg', 3, 'A Meter or Progress fill in warning, on the page'],
   ['success', 'bg-raised', 3, 'A success fill on a raised card'],
   ['warning', 'bg-raised', 3, 'A warning fill on a raised card'],
   ['danger', 'bg-sunken', 3, 'A Meter fill in danger on a muted surface'],
-  ['border-control', 'bg-sunken', 1.3, 'A field border on a muted surface, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
-  ['border-control', 'bg-raised', 1.3, 'A field border on a raised card, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
-  ['border-control', 'accent-subtle', 1.25, 'A field border on a primary-subtle row or zone, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields (the floor is the lowest theme, Cyan Dark at 1.28)'],
-  ['border-strong', 'bg-sunken', 1.3, 'A control edge, or a Meter track edge, on a muted surface, soft by design'],
-  ['border-strong', 'bg-raised', 1.3, 'A control edge, or a Meter track edge, on a raised card, soft by design'],
-  ['separator-strong', 'accent-subtle', 1.25, 'A control edge on a selected row or tinted zone, soft by design'],
+  ['separator-strong', 'bg-sunken', 1.3, 'A field border on a muted surface, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
+  ['separator-strong', 'bg-raised', 1.3, 'A field border on a raised card, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
+  ['separator-strong', 'accent-subtle', 1.25, 'A field border on a primary-subtle row or zone, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields (the floor is the lowest theme, Cyan Dark at 1.28)'],
   ['fg-danger', 'bg-raised', 4.5, 'An error message on a raised card'],
   ['danger', 'bg-raised', 3, 'A danger border on a raised card'],
-  ['fg-muted', 'bg-neutral', 3, 'A muted icon on a secondary fill (IconTile, EmptyState): icons only, not text'],
 ];
 
 // An `accent` fill with no text on it (a checked box, a Switch that's on, a Progress, Slider or Meter fill, the selected
@@ -104,7 +94,7 @@ const LISTED = [
 // (1.9:1 on white). tools/test/foundation.mjs checks it in every theme.
 export const FILL_SURFACES = ['bg', 'bg-raised', 'bg-sunken'];
 
-// The surfaces a translucent fill (bg-control and its states, a fill, a tint) sits on: the page, a card and a recess.
+// The surfaces a translucent fill (a fill, a tint) sits on: the page, a card and a recess.
 export const CONTROL_SURFACES = ['bg', 'bg-raised', 'bg-sunken'];
 
 // The surfaces a tint (accent-subtle and the status tints, 8% light · 20% dark) is measured over: the page and a card.
@@ -112,6 +102,6 @@ export const CONTROL_SURFACES = ['bg', 'bg-raised', 'bg-sunken'];
 export const TINT_SURFACES = ['bg', 'bg-raised'];
 
 /** @type {Array<[string, string, number, string] | [string, string, number, string, string]>} */
-export const PAIRS = LISTED.flatMap((p) => /** @type {Array<[string, string, number, string] | [string, string, number, string, string]>} */ (p[1].startsWith('bg-control') || p[1].startsWith('fill')
+export const PAIRS = LISTED.flatMap((p) => /** @type {Array<[string, string, number, string] | [string, string, number, string, string]>} */ (p[1].startsWith('fill')
   ? CONTROL_SURFACES.map((over) => [...p, over])
   : p[1].endsWith('-subtle') ? TINT_SURFACES.map((over) => [...p, over]) : [p]));

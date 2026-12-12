@@ -34,7 +34,7 @@ export const ContrastCheck: Story = {
       <Field label="Text color" hint="Checked for 7:1 (AAA) against the white card it goes on">
         <ColorPicker swatches={SWATCHES} value={color} onValueChange={setColor} contrastWith="#ffffff" minContrast={7} />
       </Field>
-      <p style={{ margin: 0, padding: 'var(--spacing-3)', background: '#ffffff', color, border: '1px solid var(--border)', borderRadius: 'var(--rounded-md)' }}>The quick brown fox</p>
+      <p style={{ margin: 0, padding: 'var(--spacing-3)', background: '#ffffff', color, border: '1px solid var(--separator)', borderRadius: 'var(--rounded-md)' }}>The quick brown fox</p>
     </div>;
   },
 };

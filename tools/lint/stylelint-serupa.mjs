@@ -26,7 +26,7 @@
 //                                   border-width one, so the outline scale (and its contrast-more step) reaches it
 //   serupa/no-accent-on-current    where a selector marks an item as the selected, current or active one (aria-selected,
 //                                   aria-current, --selected, --current, --active, --highlighted), no declaration reads
-//                                   the accent (primary and its steps): the fill (--bg-raised-hover) marks a row, a neutral
+//                                   the accent (primary and its steps): the fill (--fill-secondary) marks a row, a neutral
 //                                   line a tab, and the accent is kept for focus and for a chosen value. Option known:
 //                                   ['calendar-bg-selected', …], the component tokens of filled picks that stay accent
 //   serupa/own-block                a component's CSS styles its own blocks' elements (srp-block__element) only. Another

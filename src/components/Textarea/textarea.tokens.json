@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg-control}",
+        "$value": "{color.fill-quaternary}",
         "$description": "Background",
         "$extensions": {
           "com.serupa": {
@@ -42,13 +42,13 @@
           }
         }
       },
-      "border-hover": {
+      "bg-hover": {
         "$type": "color",
-        "$value": "{color.border-control-hover}",
-        "$description": "Border on hover",
+        "$value": "{color.fill-secondary}",
+        "$description": "The layer laid over the field on hover, as over every neutral item: fill-secondary.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--textarea-border-hover"
+            "cssVar": "--textarea-bg-hover"
           }
         }
       },

@@ -125,7 +125,7 @@ Each is an optional override: set it on the page, a container or one DataGrid. T
 | `--data-grid-header-text` | `fg-secondary` | The header row's text (4.5:1 on header-bg). |
 | `--data-grid-bg-selected` | `accent-subtle` | The selected range's background. |
 | `--data-grid-focus-ring` | `fg-accent` | The ring inside the active cell (3:1 on bg and selected-bg). |
-| `--data-grid-input-bg` | `bg-control` | A cell's background while it's edited. |
+| `--data-grid-input-bg` | `fill-quaternary` | A cell's background while it's edited. |
 | `--data-grid-font-size` | `text-sm` | The cells' text (14px). |
 | `--data-grid-header-weight` | `font-medium` | The header text's weight (500). |
 | `--data-grid-font-size-lg` | `text-base` | The cells' text with size lg (16px). |

@@ -4,7 +4,7 @@
     "color": {
       "neutral-subtle-bg": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "Neutral subtle: fill",
         "$extensions": {
           "com.serupa": {

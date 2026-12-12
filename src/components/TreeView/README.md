@@ -136,7 +136,7 @@ Each is an optional override: set it on the page, a container or one TreeView. T
 | `--tree-view-item-bg-pressed` | `fill` | A row's fill while it's held down. |
 | `--tree-view-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--tree-view-check-border` | `separator-strong` | With cascade: an unchecked box's border, the soft field border, as Checkbox's. |
-| `--tree-view-check-bg` | `bg-control` | With cascade: an unchecked box's fill. |
+| `--tree-view-check-bg` | `fill-quaternary` | With cascade: an unchecked box's fill. |
 | `--tree-view-check-bg-checked` | `accent` | With cascade: a checked or mixed box's fill and border (3:1 on the row). |
 | `--tree-view-check-mark` | `fg-on-accent` | With cascade: the check or dash on a filled box. |
 | `--tree-view-check-edge-checked` | `accent` | A checked box's edge: the fill's own color |

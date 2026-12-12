@@ -186,13 +186,13 @@ Each is an optional override: set it on the page, a container or one table's fra
 | `--table-border` | `separator` | The frame and the lines between rows. |
 | `--table-header-bg` | `fill-tertiary` | The header row's background, laid over the table's own so a sticky header stays opaque: zinc-50 on white, a step lighter in dark. |
 | `--table-header-text` | `fg-secondary` | Header text (4.5:1 on header-bg). |
-| `--table-avatar-bg-shaded` | `bg-neutral-hover` | An Avatar's fill in a hovered, striped or selected row: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade. |
-| `--table-row-bg-hover` | `bg-raised-hover` | A body row on hover, and every other row when striped (muted text keeps 4.5:1). |
-| `--table-row-bg-pressed` | `bg-raised-pressed` | A linked row's background while it is held down, a step past its hover, as a List row's. |
-| `--table-row-bg-selected` | `bg-raised-hover` | A selected row's background. |
+| `--table-avatar-bg-shaded` | `fill` | An Avatar's fill in a hovered, striped or selected row: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade. |
+| `--table-row-bg-hover` | `fill-secondary` | A body row on hover, and every other row when striped (muted text keeps 4.5:1). |
+| `--table-row-bg-pressed` | `fill` | A linked row's background while it is held down, a step past its hover, as a List row's. |
+| `--table-row-bg-selected` | `fill-secondary` | A selected row's background. |
 | `--table-row-indicator-selected` | `fg` | The bar at the start of a selected row. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--table-focus-ring` | `fg-accent` | The keyboard focus ring (sort buttons, a scrolling table). |
-| `--table-sort-bg-pressed` | `bg-raised-pressed` | A sortable header's fill while it's held down. |
+| `--table-sort-bg-pressed` | `fill` | A sortable header's fill while it's held down. |
 | `--table-action-bar-bg` | `accent-subtle` | TableActionBar's background. |
 | `--table-action-bar-text` | `fg` | TableActionBar's count (4.5:1 on its background). |
 | `--table-resize-active` | `fg-accent` | A column's resize handle on hover, while dragged and on focus. |

@@ -69,7 +69,7 @@ It takes its parent's height and scrolls its items when they don't fit, so give 
 ## Accessibility
 
 - It's a `<nav>` landmark with lists of links; section titles name their lists.
-- The current page has `aria-current="page"`, a shaded background and, when more contrast is asked for, a 2px bar at its start. Hover shades an item (`bg-raised-hover`, zinc-100 in light, like the current page) but never draws the bar; the current page itself darkens one step under the pointer. A group holding it is text-colored, so the trail stays visible when it's closed.
+- The current page has `aria-current="page"`, a shaded background and, when more contrast is asked for, a 2px bar at its start. Hover shades an item (`fill-secondary`, zinc-100 in light, like the current page) but never draws the bar; the current page itself darkens one step under the pointer. A group holding it is text-colored, so the trail stays visible when it's closed.
 - A group is a button with `aria-expanded` and `aria-controls`. A closed group's items are `hidden="until-found"`: find-in-page still finds them, and a match opens the group.
 - A label too long for the sidebar ends in an ellipsis and shows in full in a tooltip on hover and on the item's keyboard focus, while screen readers read it whole from the item.
 - Collapsed, each label stays in the page for screen readers and shows as a tooltip on hover and focus, on a group's button too. Use a string `label` so the tooltip can show it.

@@ -283,30 +283,30 @@ export const TOKENS_20 = {
 // its new one; the surface and field names are removed in 21.0.0, the others stay, deprecated, until 22.0.0. A name whose uses went two ways maps to the common one,
 // and serupa-migrate lists each place it changed, with the other (SPLIT_21).
 export const TOKENS_21 = {
-  'background': 'bg', 'border-disabled': 'border-control', 'border-picture': 'picture-edge',
-  'control': 'bg-sunken', 'control-disabled': 'bg-control-disabled', 'control-hover': 'bg-control-hover',
-  'control-pressed': 'bg-control-pressed', 'control-raised': 'bg-sunken',
-  'control-raised-disabled': 'bg-control-disabled', 'control-raised-hover': 'bg-control-hover',
-  'control-raised-pressed': 'bg-control-pressed', 'field': 'bg-control', 'field-border': 'border-control',
-  'field-border-disabled': 'border-control', 'field-border-hover': 'border-control-hover',
+  'background': 'bg', 'border-disabled': 'separator-strong', 'border-picture': 'separator',
+  'control': 'bg-sunken', 'control-disabled': 'fill-secondary', 'control-hover': 'fill-secondary',
+  'control-pressed': 'fill', 'control-raised': 'bg-sunken',
+  'control-raised-disabled': 'fill-secondary', 'control-raised-hover': 'fill-secondary',
+  'control-raised-pressed': 'fill', 'field': 'fill-quaternary', 'field-border': 'separator-strong',
+  'field-border-disabled': 'separator-strong', 'field-border-hover': 'separator-strong',
   'field-border-invalid': 'danger', 'field-border-invalid-hover': 'danger',
-  'field-border-invalid-pressed': 'danger', 'field-border-pressed': 'border-control-pressed',
-  'field-border-raised': 'border-control', 'field-border-raised-disabled': 'border-control',
-  'field-border-raised-hover': 'border-control-hover', 'field-border-raised-pressed': 'border-control-pressed',
-  'field-disabled': 'bg-control-disabled', 'field-placeholder': 'fg-muted', 'field-raised': 'bg-control',
-  'field-raised-disabled': 'bg-control-disabled', 'field-raised-placeholder': 'fg-muted',
-  'field-raised-readonly': 'bg-control-disabled', 'field-readonly': 'bg-control-disabled', 'surface': 'bg-raised',
+  'field-border-invalid-pressed': 'danger', 'field-border-pressed': 'fg-tertiary',
+  'field-border-raised': 'separator-strong', 'field-border-raised-disabled': 'separator-strong',
+  'field-border-raised-hover': 'separator-strong', 'field-border-raised-pressed': 'fg-tertiary',
+  'field-disabled': 'fill-secondary', 'field-placeholder': 'fg-muted', 'field-raised': 'fill-quaternary',
+  'field-raised-disabled': 'fill-secondary', 'field-raised-placeholder': 'fg-muted',
+  'field-raised-readonly': 'fill-secondary', 'field-readonly': 'fill-secondary', 'surface': 'bg-raised',
   'surface-brand': 'accent', 'surface-brand-hover': 'accent', 'surface-brand-pressed': 'accent',
   'surface-brand-subtle': 'accent-subtle', 'surface-brand-subtle-hover': 'accent-subtle',
   'surface-brand-subtle-pressed': 'accent-subtle', 'surface-danger': 'danger',
   'surface-danger-hover': 'danger', 'surface-danger-pressed': 'danger',
   'surface-danger-subtle': 'danger-subtle', 'surface-danger-subtle-hover': 'danger-subtle',
-  'surface-disabled': 'bg-disabled', 'surface-highlight': 'bg-raised-hover', 'surface-hover': 'bg-raised-hover',
+  'surface-disabled': 'fill-secondary', 'surface-highlight': 'fill-secondary', 'surface-hover': 'fill-secondary',
   'surface-info': 'info', 'surface-info-hover': 'info', 'surface-info-subtle': 'info-subtle',
   'surface-info-subtle-hover': 'info-subtle', 'surface-inverse': 'bg-inverse',
-  'surface-pressed': 'bg-raised-pressed', 'surface-raised': 'bg-raised', 'surface-raised-hover': 'bg-raised-hover',
-  'surface-raised-pressed': 'bg-raised-pressed', 'surface-secondary': 'bg-neutral',
-  'surface-secondary-hover': 'bg-neutral-hover', 'surface-secondary-pressed': 'bg-neutral-pressed',
+  'surface-pressed': 'fill', 'surface-raised': 'bg-raised', 'surface-raised-hover': 'fill-secondary',
+  'surface-raised-pressed': 'fill', 'surface-secondary': 'fill-secondary',
+  'surface-secondary-hover': 'fill', 'surface-secondary-pressed': 'fill',
   'surface-success': 'success', 'surface-success-hover': 'success',
   'surface-success-subtle': 'success-subtle', 'surface-success-subtle-hover': 'success-subtle',
   'surface-sunken': 'bg-sunken', 'surface-warning': 'warning', 'surface-warning-hover': 'warning',
@@ -316,28 +316,32 @@ export const TOKENS_21 = {
   'text-link-visited': 'fg-accent', 'text-muted': 'fg-muted', 'text-on-brand': 'fg-on-accent',
   'text-on-danger': 'white', 'text-on-info': 'white', 'text-on-success': 'white',
   'text-on-warning': 'white', 'text-secondary': 'fg-secondary', 'text-success': 'fg-success',
-  'text-warning': 'fg-warning', 'track': 'bg-control-sunken', 'track-hover': 'bg-control-sunken-hover',
-  'track-pressed': 'bg-control-sunken-pressed',
+  'text-warning': 'fg-warning', 'track': 'fill', 'track-hover': 'fill',
+  'track-pressed': 'fill',
   'border-success': 'success', 'border-warning': 'warning', 'border-danger': 'danger', 'border-info': 'info',
+  // 20.x names the neutral fills, lines and states replace in 21.0.0 (Diki, 12 December 2026): a state is a fill laid
+  // over the item, an edge or divider is a separator.
+  'border': 'separator', 'border-raised': 'separator', 'picture-edge': 'separator', 'border-strong': 'separator-strong',
+  'border-control': 'separator-strong', 'border-control-hover': 'separator-strong',
 };
-// The 20.0.0 old names that are 21.0.0 tokens again: the edge of a control, the picture edge, the four status
+// The 20.0.0 old names that are 21.0.0 tokens again: the four status
 // fills, which point at the red, green, amber and sky system colors, and their subtle fills (each at 8% · 20%).
-const AGAIN_21 = ['border-control', 'border-control-hover', 'picture-edge', 'danger', 'success', 'warning', 'info', 'danger-subtle', 'success-subtle', 'warning-subtle', 'info-subtle'];
+const AGAIN_21 = ['danger', 'success', 'warning', 'info', 'danger-subtle', 'success-subtle', 'warning-subtle', 'info-subtle'];
 export const TYPE_ROLES_21 = {
   'type-heading-1': 'type-title-1', 'type-heading-2': 'type-title-2', 'type-heading-3': 'type-title-3', 'type-heading-4': 'type-title-3',
   'type-title': 'type-title-4', 'type-body-sm': 'type-body', 'type-body': 'type-body-large',
 };
 export const SPLIT_21 = {
-  'control': '`--bg-sunken`, the track of a SegmentedControl; the fill of a drop zone or field is `--bg-control`',
-  'control-raised': '`--bg-sunken`; the fill of a drop zone or field in a Dialog is `--bg-control`',
-  'surface-brand-hover': '`--accent`; on hover a solid fill keeps 88% of its color, the rest black, in the component\'s own tokens',
-  'surface-brand-pressed': '`--accent`; held down a solid fill keeps 80% of its color, the rest black, in the component\'s own tokens',
+  'control': '`--bg-sunken`, the track of a SegmentedControl; the fill of a drop zone or field is `--fill-quaternary`',
+  'control-raised': '`--bg-sunken`; the fill of a drop zone or field in a Dialog is `--fill-quaternary`',
+  'surface-brand-hover': '`--accent`; on hover a solid fill is its own color at 88%, in the component\'s own tokens',
+  'surface-brand-pressed': '`--accent`; held down a solid fill is its own color at 76%, in the component\'s own tokens',
   'text-brand': '`--fg-accent`, brand text, icons, lines and rings; the 1px edge inside an accent fill is `--accent`',
   'text-brand-hover': '`--fg-accent`; a link shows hover with a thicker underline, not a color',
 };
 // A name 20.0.0 gave that 21.0.0 removed, with no deprecated name left: the token that looks the same, and why.
 export const REMOVED_21 = {
-  'surface-highlight-indicator': ['bg-raised-hover', 'removed: the bar at the start of a highlighted item matched the highlight, `--bg-raised-hover`, and with more contrast it is `--fg`. Check whether this one needs a bar at all'],
+  'surface-highlight-indicator': ['fill-secondary', 'removed: the bar at the start of a highlighted item matched the highlight, `--fill-secondary`, and with more contrast it is `--fg`. Check whether this one needs a bar at all'],
 };
 // The utility class families made from every color token (tools/utilities/families.mjs: bg-surface-brand).
 const COLOR_CLASSES = 'text|decoration|bg|border|divide|outline|shadow|ring-offset|ring|accent|caret|scrollbar-thumb|scrollbar-track|fill|stroke';
@@ -888,9 +892,7 @@ export const TRANSFORMS = [
   },
   {
     // Safe to run before upgrading: 19.x has only the old names, and 20.x has both.
-    // From 21.0.0 three of the old names are tokens again (border-control, its hover, picture-edge), so with no --from
-    // those are left.
-    version: '20.0.0', id: 'token-names-thing-first', exts: ALL, withFrom: true,
+        version: '20.0.0', id: 'token-names-thing-first', exts: ALL, withFrom: true,
     title: 'Color tokens name the thing first: `--primary` is `--surface-brand`, `--primary-text` `--text-brand`, `--surface-muted` `--surface-sunken`, `--danger-text` `--text-danger`, and 59 more (the CSS variable, `color.<name>` and the utility classes: `bg-primary` is `bg-surface-brand`)',
     run(src, file, listOnly = false) {
       let count = 0;
@@ -912,7 +914,7 @@ export const TRANSFORMS = [
   },
   {
     version: '21.0.0', id: 'token-names-bg-fg-border', exts: ALL,
-    title: 'Color tokens are bg-, fg- and border-: `--surface` is `--bg-raised`, `--text` `--fg`, `--surface-raised` `--bg-raised`, `--text-muted` `--fg-muted`, `--field` `--bg-control`, `--field-border` `--border-control`, and 80 more (the CSS variable, `color.<name>` and the utility classes: `bg-surface-raised` is `bg-bg-raised`)',
+    title: 'Color tokens are bg-, fg- and border-: `--surface` is `--bg-raised`, `--text` `--fg`, `--surface-raised` `--bg-raised`, `--text-muted` `--fg-muted`, `--field` `--fill-quaternary`, `--field-border` `--border-control`, and 80 more (the CSS variable, `color.<name>` and the utility classes: `bg-surface-raised` is `bg-bg-raised`)',
     run(src) {
       let count = 0;
       const notes = [];

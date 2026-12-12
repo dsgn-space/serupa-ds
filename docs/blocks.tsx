@@ -202,7 +202,7 @@ const STATUS_TEXT = {
 } as const;
 /** A component's status above its guide, when it isn't stable. */
 export function ComponentStatus({ status }: { status: keyof typeof STATUS_TEXT }) {
-  return <p role="note" className="sb-unstyled" style={{ display: 'flex', gap: 8, alignItems: 'baseline', margin: '16px 0 0', padding: '8px 12px', border: '1px solid var(--border-strong)', borderRadius: 6, font: '14px/20px var(--font-sans)' }}>
+  return <p role="note" className="sb-unstyled" style={{ display: 'flex', gap: 8, alignItems: 'baseline', margin: '16px 0 0', padding: '8px 12px', border: '1px solid var(--separator-strong)', borderRadius: 6, font: '14px/20px var(--font-sans)' }}>
     <strong style={{ textTransform: 'uppercase', fontSize: 12, letterSpacing: '0.04em' }}>{status}</strong>
     <span>{STATUS_TEXT[status]}</span>
   </p>;
@@ -295,7 +295,7 @@ function Wide({ label, children }: { label: string; children: React.ReactNode })
 }
 
 const code = (s?: string) => (s || '').split(/`([^`]+)`/).map((x, i) => (i % 2 ? <code key={i}>{x}</code> : x));
-const cell: React.CSSProperties = { padding: '6px 10px', borderBottom: '1px solid var(--border)', verticalAlign: 'middle', textAlign: 'left' };
+const cell: React.CSSProperties = { padding: '6px 10px', borderBottom: '1px solid var(--separator)', verticalAlign: 'middle', textAlign: 'left' };
 // A row that runs to many lines (a token's value in 34 themes) starts each cell at its top, so its name isn't halfway down.
 // An alias's value reads as the CSS that resolves it (var(--spacing-1)), not the token file's {spacing-1} syntax.
 const val = (v: Token['value']) => { const s = typeof v === 'string' ? v : Object.values(v)[0]; return typeof s === 'string' ? s.replace(/\{([^}]+)\}/g, (_, n: string) => `var(--${n})`) : s; };
@@ -355,7 +355,7 @@ export function Aliases() {
     <thead><tr><th style={cell}>Alias</th><th style={cell}>Now</th>{themes.map((th) => <th key={th.id} style={cell}>{th.name}</th>)}<th style={cell}>Use</th></tr></thead>
     <tbody>{list.map((t) => <tr key={t.name}>
       <td style={cell}><code>--{t.name}</code></td>
-      <td style={cell}><div style={{ height: 24, width: 40, borderRadius: 4, background: `var(--${t.name})`, border: '1px solid var(--border)' }} /></td>
+      <td style={cell}><div style={{ height: 24, width: 40, borderRadius: 4, background: `var(--${t.name})`, border: '1px solid var(--separator)' }} /></td>
       {themes.map((th) => <td key={th.id} style={cell}><code>{String((t.value as Record<string, string>)[th.id]).replace(/[{}]/g, '')}</code></td>)}
       <td style={cell}>{code(t.usage)}</td></tr>)}</tbody>
   </table></Wide>;
@@ -383,7 +383,7 @@ export function TypeScale() {
   return <div data-token-sheet="type-scale">{T.type.groups.map((g) => <div key={g.name} style={{ marginBottom: 24 }}>
     <h3>{g.name}</h3>{g.note && <p>{code(g.note)}</p>}
     {/* The name beside its sample, or above it on a phone, where a 128px sample has the whole width to wrap in. */}
-    {g.styles.map((s) => <div key={s.name} style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'baseline', padding: '8px 0', borderBottom: '1px solid var(--border)' }}>
+    {g.styles.map((s) => <div key={s.name} style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'baseline', padding: '8px 0', borderBottom: '1px solid var(--separator)' }}>
       <div style={{ flex: '0 0 180px', fontSize: 12 }}><code>{s.name}</code><br />{s.fontSize} / {s.lineHeight} · {s.fontWeight}</div>
       <div className={s.name} style={{ flex: '1 1 16rem', minWidth: 0, overflowWrap: 'anywhere' }}>The quick brown fox jumps over the lazy dog</div>
     </div>)}
@@ -410,7 +410,7 @@ export function IconGallery() {
   };
   const custom = customIcons.filter((n) => !term || n.includes(term));
   const material = (all ?? []).filter((d) => !term || d.name.includes(term));
-  const tile = { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, padding: '12px 4px', border: '1px solid var(--border)', borderRadius: 8, background: 'var(--bg-raised)', color: 'var(--fg)', cursor: 'var(--cursor-interactive)', font: 'inherit' } as const;
+  const tile = { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, padding: '12px 4px', border: '1px solid var(--separator)', borderRadius: 8, background: 'var(--bg-raised)', color: 'var(--fg)', cursor: 'var(--cursor-interactive)', font: 'inherit' } as const;
   const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(112px, 1fr))', gap: 8 } as const;
   const label = { fontSize: 12, color: 'var(--fg-secondary)', overflowWrap: 'anywhere', textAlign: 'center' } as const;
   const heading = { margin: '0 0 8px', fontSize: 16, fontWeight: 600 } as const;
@@ -497,13 +497,13 @@ export function LabelTable() {
 /* eslint-enable jsx-a11y-x/no-redundant-roles, jsx-a11y-x/no-interactive-element-to-noninteractive-role */
 
 const LEVELS: [string, string, string, string][] = [
-  ['-1 · Sunken', 'bg-sunken', 'transparent', 'none'], ['1 · Raised', 'bg-raised', 'border', 'shadow-xs'], ['2 · Overlay, lifted', 'bg-raised', 'border', 'shadow-md'],
-  ['3 · Overlay, floating', 'bg-raised', 'border-raised', 'shadow-lg'], ['4 · Overlay, modal', 'bg-raised', 'border-raised', 'shadow-xl'],
+  ['-1 · Sunken', 'bg-sunken', 'transparent', 'none'], ['1 · Raised', 'bg-raised', 'separator', 'shadow-xs'], ['2 · Overlay, lifted', 'bg-raised', 'separator', 'shadow-md'],
+  ['3 · Overlay, floating', 'bg-raised', 'separator', 'shadow-lg'], ['4 · Overlay, modal', 'bg-raised', 'separator', 'shadow-xl'],
 ];
 /** The elevation levels drawn with their tokens, on a light and a dark page (bg) side by side. */
 export function ElevationLevels() {
   return <div data-token-sheet="elevation-levels" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16, margin: '16px 0 24px' }}>
-    {(['light', 'dark'] as const).map((mode) => <div key={mode} data-theme={`blue-${mode}`} style={{ background: 'var(--bg)', color: 'var(--fg)', padding: 24, borderRadius: 8, border: '1px solid var(--border)', display: 'grid', gap: 16 }}>
+    {(['light', 'dark'] as const).map((mode) => <div key={mode} data-theme={`blue-${mode}`} style={{ background: 'var(--bg)', color: 'var(--fg)', padding: 24, borderRadius: 8, border: '1px solid var(--separator)', display: 'grid', gap: 16 }}>
       <div style={{ fontSize: 14 }}><strong>0 · Page</strong> <span style={{ color: 'var(--fg-secondary)' }}>{mode}: <code>bg</code></span></div>
       {LEVELS.map(([name, bg, edge, shadow]) => <div key={name} style={{ background: `var(--${bg})`, border: `1px solid ${edge === 'transparent' ? 'transparent' : `var(--${edge})`}`, boxShadow: shadow === 'none' ? 'none' : `var(--${shadow})`, borderRadius: 8, padding: '12px 16px', fontSize: 14 }}>
         <strong>{name}</strong> <span style={{ color: 'var(--fg-secondary)' }}>{mode}: <code>{bg}</code>{shadow !== 'none' && <>, <code>{shadow}</code></>}</span>
@@ -590,7 +590,7 @@ export function TokenExplorer() {
   const hits = all.filter((t) => (!term || t.text.includes(term)) && (!category || t.category === category) && (!component || t.usedBy.includes(component)));
   const filtered = !!(term || brand || mode || category || component);
   const clear = () => { setQ(''); setBrand(''); setMode(''); setCategory(''); setComponent(''); };
-  const swatch = (v: string) => isColor(v) ? <span aria-hidden="true" style={{ display: 'inline-block', width: 14, height: 14, marginInlineEnd: 6, verticalAlign: 'middle', borderRadius: 3, border: '1px solid var(--border)', background: v }} /> : null;
+  const swatch = (v: string) => isColor(v) ? <span aria-hidden="true" style={{ display: 'inline-block', width: 14, height: 14, marginInlineEnd: 6, verticalAlign: 'middle', borderRadius: 3, border: '1px solid var(--separator)', background: v }} /> : null;
   const shown = (v: { ref?: string; value: string }) => <>{swatch(v.value)}{v.ref && v.ref !== v.value ? <><code>{v.ref}</code> </> : null}<code>{v.value}</code></>;
   const select = (label: string, value: string, set: (v: string) => void, any: string, options: [string, string][]) => <Field label={label}>
     <Select value={value} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => set(e.target.value)} options={[{ value: '', label: any }, ...options.map(([v, l]) => ({ value: v, label: l }))]} />

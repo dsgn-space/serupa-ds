@@ -14,7 +14,7 @@
       },
       "fill": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "The shapes' soft fill.",
         "$extensions": {
           "com.serupa": {

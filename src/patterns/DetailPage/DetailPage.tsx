@@ -147,7 +147,7 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-bg-raised px-4 py-3">
+      <header className="border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size={aside ? 'xl' : 'lg'} className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
@@ -198,7 +198,7 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
                   <Card className="flex flex-col gap-4">
                     <Heading level={2} size="lg" ref={tasksHeading} tabIndex={-1} className="outline-none">Tasks ({formatNumber(tasks.length, locale)})</Heading>
                     {tasks.length ? (
-                      <ul className="m-0 flex list-none flex-col divide-y divide-border p-0">
+                      <ul className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                         {tasks.map((t) => (
                           <li key={t.id} className="flex flex-wrap items-center justify-between gap-3 py-2">
                             <span className="min-w-0">{t.title}</span>

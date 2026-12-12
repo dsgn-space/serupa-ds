@@ -20,36 +20,6 @@
         }
       }
     },
-    "bg-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-900}",
-      "$description": "Alias. An item on the page under the pointer.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-hover"
-        }
-      }
-    },
-    "bg-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-800}",
-      "$description": "Alias. An item on the page held down: one step past `bg-hover`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-pressed"
-        }
-      }
-    },
-    "bg-disabled": {
-      "$type": "color",
-      "$value": "{color.zinc-800}",
-      "$description": "Alias. A disabled area on `bg`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-disabled"
-        }
-      }
-    },
     "bg-raised": {
       "$type": "color",
       "$value": "{color.zinc-900}",
@@ -57,159 +27,6 @@
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-raised"
-        }
-      }
-    },
-    "bg-raised-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-800}",
-      "$description": "Alias. A row or item on a raised surface under the pointer: a List, Table or Sidebar row, a TreeView item, the highlighted Menu item or Select option.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-raised-hover"
-        }
-      }
-    },
-    "bg-raised-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-700}",
-      "$description": "Alias. A row or item on a raised surface held down: one step past `bg-raised-hover`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-raised-pressed"
-        }
-      }
-    },
-    "bg-control": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1,
-          1,
-          1
-        ],
-        "hex": "#ffffff",
-        "alpha": 0.051
-      },
-      "$description": "Alias. The fill of a field or control: inputs, selects, the FileUpload drop zone, the selected segment, a secondary Button. White in light; in dark, white at 5%, so it sits a step above whatever surface it is on (page, raised, overlay or recessed), and its `border-control` edge shows it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-control"
-        }
-      }
-    },
-    "bg-control-hover": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1,
-          1,
-          1
-        ],
-        "hex": "#ffffff",
-        "alpha": 0.078
-      },
-      "$description": "Alias. A control under the pointer: black at 4% in light, white at 8% in dark, over the surface behind it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-control-hover"
-        }
-      }
-    },
-    "bg-control-pressed": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1,
-          1,
-          1
-        ],
-        "hex": "#ffffff",
-        "alpha": 0.122
-      },
-      "$description": "Alias. A control held down: black at 8% in light, white at 12% in dark.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-control-pressed"
-        }
-      }
-    },
-    "bg-control-disabled": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1,
-          1,
-          1
-        ],
-        "hex": "#ffffff",
-        "alpha": 0.031
-      },
-      "$description": "Alias. A disabled or read-only field: black at 4% in light, white at 3% in dark, over the surface behind it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-control-disabled"
-        }
-      }
-    },
-    "bg-control-sunken": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1,
-          1,
-          1
-        ],
-        "hex": "#ffffff",
-        "alpha": 0.2
-      },
-      "$description": "Alias. The sunken control fill: a step below bg-control, the default control fill, as bg-sunken is a step below the page. The track of a Switch, Slider, SegmentedControl, Meter or Progress. Translucent, so it reads the same on any surface: black at 10% in light (zinc-200 on white), white at 20% in dark.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-control-sunken"
-        }
-      }
-    },
-    "bg-control-sunken-hover": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1,
-          1,
-          1
-        ],
-        "hex": "#ffffff",
-        "alpha": 0.251
-      },
-      "$description": "Alias. The sunken control fill under the pointer: black at 18% in light, white at 25% in dark, over the surface behind it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-control-sunken-hover"
-        }
-      }
-    },
-    "bg-control-sunken-pressed": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1,
-          1,
-          1
-        ],
-        "hex": "#ffffff",
-        "alpha": 0.361
-      },
-      "$description": "Alias. The sunken control fill held down, one step past its hover: black at 35% in light, white at 36% in dark, over the surface behind it.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-control-sunken-pressed"
         }
       }
     },
@@ -296,36 +113,6 @@
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-inverse"
-        }
-      }
-    },
-    "bg-neutral": {
-      "$type": "color",
-      "$value": "{color.zinc-700}",
-      "$description": "Alias. A plain gray fill: the gray Badge and IconTile, Avatar's fallback, the EmptyState icon, the off Tabs pill.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-neutral"
-        }
-      }
-    },
-    "bg-neutral-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-600}",
-      "$description": "Alias. `bg-neutral` under the pointer.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-neutral-hover"
-        }
-      }
-    },
-    "bg-neutral-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-500}",
-      "$description": "Alias. `bg-neutral` held down.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-neutral-pressed"
         }
       }
     },
@@ -658,112 +445,6 @@
       "$extensions": {
         "com.serupa": {
           "cssVar": "--info-subtle"
-        }
-      }
-    },
-    "border": {
-      "$type": "color",
-      "$value": "{color.zinc-800}",
-      "$description": "Alias. Default borders and dividers: zinc-200 in light; zinc-800 in dark, a step off the zinc-900 cards and bars it outlines. A quiet line, never a control's boundary: those use `field-border` or `border-strong`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--border"
-        }
-      }
-    },
-    "border-strong": {
-      "$type": "color",
-      "$value": "{color.zinc-700}",
-      "$description": "Alias. An edge or line that stands out more than `border` but isn't a control's outline: outline Badges and tags, Kbd, blockquote bars, connector lines. A soft edge on purpose.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--border-strong"
-        }
-      }
-    },
-    "border-raised": {
-      "$type": "color",
-      "$value": "{color.zinc-700}",
-      "$description": "Alias. The edge of anything floating above the page (Menu, Popover, Dialog, Drawer, Toast, picker lists) and the lines inside it: one step stronger than `border` in dark.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--border-raised"
-        }
-      }
-    },
-    "border-control": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1,
-          1,
-          1
-        ],
-        "hex": "#ffffff",
-        "alpha": 0.149
-      },
-      "$description": "Alias. A field or control's edge: black at 15% in light, white at 15% in dark, so it adapts to the surface like the fill. Soft by design, under WCAG 1.4.11's 3:1 in both modes (1.36:1 or more in light, 1.5:1 or more in dark), a deliberate exception: the fill, the label and the focus ring identify the field. With more contrast it is solid zinc-700 / zinc-300.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--border-control"
-        }
-      }
-    },
-    "border-control-hover": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1,
-          1,
-          1
-        ],
-        "hex": "#ffffff",
-        "alpha": 0.251
-      },
-      "$description": "Alias. A control's edge under the pointer: black or white at 25%.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--border-control-hover"
-        }
-      }
-    },
-    "border-control-pressed": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1,
-          1,
-          1
-        ],
-        "hex": "#ffffff",
-        "alpha": 0.349
-      },
-      "$description": "Alias. A control's edge held down: black or white at 35%.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--border-control-pressed"
-        }
-      }
-    },
-    "picture-edge": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1,
-          1,
-          1
-        ],
-        "hex": "#ffffff",
-        "alpha": 0.102
-      },
-      "$description": "Alias. A hairline just inside a photo's edge (Image, Avatar), so a picture with a white or black background keeps its shape on a page of the same color: black at 10% in light themes, white at 10% in dark.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--picture-edge"
         }
       }
     },
@@ -1356,9 +1037,9 @@
     },
     "border-disabled": {
       "$type": "color",
-      "$value": "{color.border-control}",
-      "$description": "Deprecated: the old name of `border-control`.",
-      "$deprecated": "Renamed `border-control` in 21.0.0. Removed in 22.0.0.",
+      "$value": "{color.separator-strong}",
+      "$description": "Deprecated: the old name of `separator-strong`.",
+      "$deprecated": "Renamed `separator-strong` in 21.0.0. Removed in 22.0.0.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--border-disabled"
@@ -1367,9 +1048,9 @@
     },
     "border-picture": {
       "$type": "color",
-      "$value": "{color.picture-edge}",
-      "$description": "Deprecated: the old name of `picture-edge`.",
-      "$deprecated": "Renamed `picture-edge` in 21.0.0. Removed in 22.0.0.",
+      "$value": "{color.separator}",
+      "$description": "Deprecated: the old name of `separator`.",
+      "$deprecated": "Renamed `separator` in 21.0.0. Removed in 22.0.0.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--border-picture"
@@ -1389,9 +1070,9 @@
     },
     "control-disabled": {
       "$type": "color",
-      "$value": "{color.bg-control-disabled}",
-      "$description": "Deprecated: the old name of `bg-control-disabled`.",
-      "$deprecated": "Renamed `bg-control-disabled` in 21.0.0. Removed in 22.0.0.",
+      "$value": "{color.fill-secondary}",
+      "$description": "Deprecated: the old name of `fill-secondary`.",
+      "$deprecated": "Renamed `fill-secondary` in 21.0.0. Removed in 22.0.0.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--control-disabled"
@@ -1400,9 +1081,9 @@
     },
     "control-hover": {
       "$type": "color",
-      "$value": "{color.bg-control-hover}",
-      "$description": "Deprecated: the old name of `bg-control-hover`.",
-      "$deprecated": "Renamed `bg-control-hover` in 21.0.0. Removed in 22.0.0.",
+      "$value": "{color.fill-secondary}",
+      "$description": "Deprecated: the old name of `fill-secondary`.",
+      "$deprecated": "Renamed `fill-secondary` in 21.0.0. Removed in 22.0.0.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--control-hover"
@@ -1411,9 +1092,9 @@
     },
     "control-pressed": {
       "$type": "color",
-      "$value": "{color.bg-control-pressed}",
-      "$description": "Deprecated: the old name of `bg-control-pressed`.",
-      "$deprecated": "Renamed `bg-control-pressed` in 21.0.0. Removed in 22.0.0.",
+      "$value": "{color.fill}",
+      "$description": "Deprecated: the old name of `fill`.",
+      "$deprecated": "Renamed `fill` in 21.0.0. Removed in 22.0.0.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--control-pressed"
@@ -1433,9 +1114,9 @@
     },
     "control-raised-disabled": {
       "$type": "color",
-      "$value": "{color.bg-control-disabled}",
-      "$description": "Deprecated: the old name of `bg-control-disabled`.",
-      "$deprecated": "Renamed `bg-control-disabled` in 21.0.0. Removed in 22.0.0.",
+      "$value": "{color.fill-secondary}",
+      "$description": "Deprecated: the old name of `fill-secondary`.",
+      "$deprecated": "Renamed `fill-secondary` in 21.0.0. Removed in 22.0.0.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--control-raised-disabled"
@@ -1444,9 +1125,9 @@
     },
     "control-raised-hover": {
       "$type": "color",
-      "$value": "{color.bg-control-hover}",
-      "$description": "Deprecated: the old name of `bg-control-hover`.",
-      "$deprecated": "Renamed `bg-control-hover` in 21.0.0. Removed in 22.0.0.",
+      "$value": "{color.fill-secondary}",
+      "$description": "Deprecated: the old name of `fill-secondary`.",
+      "$deprecated": "Renamed `fill-secondary` in 21.0.0. Removed in 22.0.0.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--control-raised-hover"
@@ -1455,9 +1136,9 @@
     },
     "control-raised-pressed": {
       "$type": "color",
-      "$value": "{color.bg-control-pressed}",
-      "$description": "Deprecated: the old name of `bg-control-pressed`.",
-      "$deprecated": "Renamed `bg-control-pressed` in 21.0.0. Removed in 22.0.0.",
+      "$value": "{color.fill}",
+      "$description": "Deprecated: the old name of `fill`.",
+      "$deprecated": "Renamed `fill` in 21.0.0. Removed in 22.0.0.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--control-raised-pressed"
@@ -1609,9 +1290,9 @@
     },
     "track": {
       "$type": "color",
-      "$value": "{color.bg-control-sunken}",
-      "$description": "Deprecated: the old name of `bg-control-sunken`.",
-      "$deprecated": "Renamed `bg-control-sunken` in 21.0.0. Removed in 22.0.0.",
+      "$value": "{color.fill}",
+      "$description": "Deprecated: the old name of `fill`.",
+      "$deprecated": "Renamed `fill` in 21.0.0. Removed in 22.0.0.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--track"
@@ -1620,9 +1301,9 @@
     },
     "track-hover": {
       "$type": "color",
-      "$value": "{color.bg-control-sunken-hover}",
-      "$description": "Deprecated: the old name of `bg-control-sunken-hover`.",
-      "$deprecated": "Renamed `bg-control-sunken-hover` in 21.0.0. Removed in 22.0.0.",
+      "$value": "{color.fill}",
+      "$description": "Deprecated: the old name of `fill`.",
+      "$deprecated": "Renamed `fill` in 21.0.0. Removed in 22.0.0.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--track-hover"
@@ -1631,9 +1312,9 @@
     },
     "track-pressed": {
       "$type": "color",
-      "$value": "{color.bg-control-sunken-pressed}",
-      "$description": "Deprecated: the old name of `bg-control-sunken-pressed`.",
-      "$deprecated": "Renamed `bg-control-sunken-pressed` in 21.0.0. Removed in 22.0.0.",
+      "$value": "{color.fill}",
+      "$description": "Deprecated: the old name of `fill`.",
+      "$deprecated": "Renamed `fill` in 21.0.0. Removed in 22.0.0.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--track-pressed"

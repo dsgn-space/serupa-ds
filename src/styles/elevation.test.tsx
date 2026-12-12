@@ -17,18 +17,18 @@ describe('Elevation', () => {
       const page = light('var(--bg)');
       if (!(light('var(--bg-sunken)') < page)) wrong.push(`${th}: bg-sunken is not below bg`);
       for (const up of ['bg-raised']) if (light(`var(--${up})`) < page) wrong.push(`${th}: ${up} is below bg`);
-      if (light('var(--bg-control)', 'var(--bg)') < page) wrong.push(`${th}: bg-control is below bg`);
+      if (light('var(--fill-quaternary)', 'var(--bg)') < page) wrong.push(`${th}: bg-control is below bg`);
       // In dark a raised card is told from a filled one by its surface alone, so the two must differ.
       if (light('var(--bg-raised)') === light('var(--bg-sunken)')) wrong.push(`${th}: raised and recessed are one colour`);
     }
     expect(wrong).toEqual([]);
   });
 
-  test('a row under the pointer shows on a card (bg-hover) and on raised and floating surfaces (bg-raised-hover), with text and the grey text of a shaded row (fg-secondary) at 4.5:1, in every theme', () => {
+  test('a row under the pointer (the fill-secondary layer) shows on a card and on raised and floating surfaces, with text and the grey text of a shaded row (fg-secondary) at 4.5:1, in every theme', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       root.setAttribute('data-theme', th);
-      for (const [fill, under] of [['bg-raised-hover', 'bg-raised']]) {
+      for (const [fill, under] of [['fill-secondary', 'bg-raised']]) {
         if (contrast(`var(--${fill})`, `var(--${under})`) < 1.04) low.push(`${th} ${fill} on ${under}`);
         // Grey text in a shaded row reads fg-secondary: fg-muted on zinc-100 is 4.4:1 in light.
         for (const t of ['fg', 'fg-secondary']) {
@@ -40,14 +40,14 @@ describe('Elevation', () => {
     expect(low).toEqual([]);
   });
 
-  test('a field (bg-control) is never below the page, card, popover or recess it sits on, with its text, muted text and a text action at 4.5:1 and an invalid border at 3:1, in every theme', () => {
+  test('a field (fill-quaternary) is never below the page, card, popover or recess it sits on, with its text, muted text and a text action at 4.5:1 and an invalid border at 3:1, in every theme', () => {
     const wrong: string[] = [];
     for (const th of THEMES) {
       root.setAttribute('data-theme', th);
       for (const under of ['bg', 'bg-raised', 'bg-sunken']) {
-        if (light('var(--bg-control)', `var(--${under})`) < light(`var(--${under})`)) wrong.push(`${th}: bg-control is below ${under}`);
-        for (const t of ['fg', 'fg-muted', 'fg-accent']) if (contrast(`var(--${t})`, 'var(--bg-control)', `var(--${under})`) < 4.5) wrong.push(`${th}: ${t} on bg-control over ${under}`);
-        if (contrast('var(--danger)', 'var(--bg-control)', `var(--${under})`) < 3) wrong.push(`${th}: border-danger on bg-control over ${under}`);
+        if (light('var(--fill-quaternary)', `var(--${under})`) < light(`var(--${under})`)) wrong.push(`${th}: fill-quaternary is below ${under}`);
+        for (const t of ['fg', 'fg-muted', 'fg-accent']) if (contrast(`var(--${t})`, 'var(--fill-quaternary)', `var(--${under})`) < 4.5) wrong.push(`${th}: ${t} on fill-quaternary over ${under}`);
+        if (contrast('var(--danger)', 'var(--fill-quaternary)', `var(--${under})`) < 3) wrong.push(`${th}: danger on fill-quaternary over ${under}`);
       }
     }
     expect(wrong).toEqual([]);

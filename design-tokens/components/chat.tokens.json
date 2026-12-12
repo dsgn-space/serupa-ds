@@ -24,7 +24,7 @@
       },
       "bubble-bg": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "Others' message bubbles: a step above the card or page they sit on, in light and dark.",
         "$extensions": {
           "com.serupa": {

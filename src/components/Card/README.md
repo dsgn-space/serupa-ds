@@ -63,8 +63,8 @@ Drawn from the `FooterLayouts` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `surface` with a `border` border and `shadow-xs` (outline); `bg-raised` with `shadow-md` and a `border-raised` edge (elevated: the edge only shows in dark); `bg-sunken` (filled), with a `border` edge in dark only, where that fill is the page's own |
-| Hover (a linked card) | A `border-strong` border |
+| Rest | `surface` with a `separator` border and `shadow-xs` (outline); `bg-raised` with `shadow-md` and a `separator` edge (elevated: the edge only shows in dark); `bg-sunken` (filled), with a `separator` edge in dark only, where that fill is the page's own |
+| Hover (a linked card) | A `separator-strong` border |
 | Focus (a linked card) | From the keyboard: a 2px `focus-ring` outline, 2px outside the card |
 
 The hover border fades in 150ms (`duration-150`, `ease-move`), at once with `prefers-reduced-motion`.
@@ -93,7 +93,7 @@ The hover border fades in 150ms (`duration-150`, `ease-move`), at once with `pre
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `id` | string | none | Goes to the root element (`as`). |
-| `variant` | `'outline'` \| `'elevated'` \| `'filled'` | `'outline'` | A border and a hairline shadow; a raised shadow (for content over the page); or `bg-sunken` and flat (a panel inside another surface; in dark it keeps a `border` edge, so it still shows on the page) |
+| `variant` | `'outline'` \| `'elevated'` \| `'filled'` | `'outline'` | A border and a hairline shadow; a raised shadow (for content over the page); or `bg-sunken` and flat (a panel inside another surface; in dark it keeps a `separator` edge, so it still shows on the page) |
 | `padding` | `'none'` \| `'sm'` \| `'md'` \| `'lg'` | `'md'` | 0, 12px, 20px or 24px inside, and the parts sit 16px apart |
 | `as` | `'div'` \| `'section'` \| `'article'` \| `'li'` | `'div'` | The element. Use `article` for a self-contained item, `li` inside a list |
 | `href` | string | | Makes the whole card clickable through one link around the `CardHeader` title (the link component set with `configure({ link })`, `<a>` by default) |
@@ -132,7 +132,7 @@ Each is an optional override: set it on the page, a container or one card. The l
 | `--card-row-bg-hover` | `fill-secondary` | A List or InlineEdit row on the card, hovered or selected |
 | `--card-row-bg-hover-filled` | `bg-raised` | A List or InlineEdit row on a filled card, hovered or selected: a step up, since surface-hover matches the filled card in light |
 | `--card-bg-elevated` | `bg-raised` | The background of an elevated card: the overlay level (zinc-800) in dark, one step above an outline card, since a shadow barely shows on a near-black page; white in light. |
-| `--card-border-elevated` | `separator` | An elevated card's edge: the same `border` as an outline card's; the raised fill and shadow carry the lift |
+| `--card-border-elevated` | `separator` | An elevated card's edge: the same `separator` as an outline card's; the raised fill and shadow carry the lift |
 | `--card-border` | `separator` | The border of an outline card |
 | `--card-title-color` | `fg` | The title |
 | `--card-description-color` | `fg-secondary` | The description |
@@ -140,7 +140,6 @@ Each is an optional override: set it on the page, a container or one card. The l
 | `--card-border-hover` | `separator-strong` | A linked card's border on hover |
 | `--card-wash-pressed` | `fg` | The color washed over a card with `href` while it's held down, at layer-pressed strength: darker in light themes, lighter in dark. |
 | `--card-focus-ring` | `fg-accent` | A linked card's keyboard focus ring |
-| `--card-divider-elevated` | `separator` | What a divider or separator inside an elevated card reads as `border`: `border-raised`, the line for the raised surface, since in dark `border` is that surface's own color and a line in it vanished |
 
 **Shadow**
 

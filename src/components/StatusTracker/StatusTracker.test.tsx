@@ -109,7 +109,7 @@ describe('StatusTracker', () => {
     expect(css(bar(20)).backgroundImage).toContain('repeating-linear-gradient');
     // A day without data is filled, not outlined (an outline vanished on a thin bar), in the sunken control fill Switch's
     // track has: the legend and its name say what it is.
-    expect([css(bar(0)).borderTopStyle, css(bar(0)).backgroundColor]).toEqual(['none', color('var(--bg-control-sunken)')]);
+    expect([css(bar(0)).borderTopStyle, css(bar(0)).backgroundColor]).toEqual(['none', color('var(--fill)')]);
   });
 
   test('more days than fit: the strip scrolls in its own box, starting at the latest day, and the page doesn\'t', async () => {

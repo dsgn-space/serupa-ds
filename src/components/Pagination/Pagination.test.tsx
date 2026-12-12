@@ -300,7 +300,7 @@ describe('Pagination', () => {
       document.documentElement.setAttribute('data-theme', th);
       // Colors ease for 150ms after a theme change; wait until the current page has its new background.
       await expect.poll(() => css(cur).backgroundColor).toBe(color('var(--accent)'));
-      for (const [name, fg, bg] of [['page', css(pg).color, 'var(--bg-raised)'], ['page on hover', css(pg).color, 'var(--bg-neutral)'],
+      for (const [name, fg, bg] of [['page', css(pg).color, 'var(--bg-raised)'], ['page on hover', css(pg).color, 'var(--fill-secondary)'],
         ['current', css(cur).color, css(cur).backgroundColor], ['ellipsis', css(ell).color, 'var(--bg-raised)']]) {
         const r = contrast(fg!, bg!); n++;
         if (r < 4.5) low.push(`${th} ${name} ${r.toFixed(2)}`);

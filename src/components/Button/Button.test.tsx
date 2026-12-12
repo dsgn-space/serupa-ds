@@ -523,7 +523,7 @@ describe('Button micro-interactions', () => {
       'primary-d': 'color-mix(in srgb, var(--danger) 76%, transparent)', 'outline-d': onSubtle('danger'), 'secondary-d': onSubtle('danger'), 'ghost-d': onSubtle('danger'),
     };
     const hover: Record<string, string> = {
-      primary: 'color-mix(in srgb, var(--accent) 88%, transparent)', outline: 'var(--bg-neutral)', secondary: 'var(--accent-subtle)', ghost: 'var(--bg-neutral)',
+      primary: 'color-mix(in srgb, var(--accent) 88%, transparent)', outline: 'var(--fill-secondary)', secondary: 'var(--accent-subtle)', ghost: 'var(--fill-secondary)',
       'primary-d': 'color-mix(in srgb, var(--danger) 88%, transparent)', 'outline-d': 'var(--danger-subtle)', 'secondary-d': 'var(--danger-subtle)', 'ghost-d': 'var(--danger-subtle)',
     };
     const bad: string[] = [];

@@ -185,7 +185,7 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-raised px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme People</p>
       </header>
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
@@ -248,7 +248,7 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
                       {requests.length ? (
                         <ul ref={list} aria-labelledby="mine" className="m-0 flex list-none flex-col gap-2 p-0">
                           {requests.map((r) => (
-                            <li key={r.id} tabIndex={-1} className="flex flex-col gap-1 rounded-md border border-border p-3">
+                            <li key={r.id} tabIndex={-1} className="flex flex-col gap-1 rounded-md border border-separator p-3">
                               <span className="flex flex-wrap items-center justify-between gap-2">
                                 <span className="font-medium">{dayWords(locale, r.start, r.end)}</span>
                                 <Badge tone={STATUS[r.status].tone}>{STATUS[r.status].label}</Badge>

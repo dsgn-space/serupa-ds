@@ -179,7 +179,7 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-bg-raised px-4 py-3">
+      <header className="border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="md" className="py-8 outline-none" id="main">
@@ -291,7 +291,7 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
                       ['Payments', a.payments ? PAYMENTS[a.payments] : ''], ['Debit cards', String(a.cards)],
                     ] },
                   ] satisfies Part[]).map((part) => (
-                    <div key={part.step} className="flex flex-col gap-2 border-t border-border pt-4">
+                    <div key={part.step} className="flex flex-col gap-2 border-t border-separator pt-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <Heading level={3} size="base">{part.title}</Heading>
                         {change(part.step, part.what)}

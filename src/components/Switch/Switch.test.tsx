@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { cdp, page, server, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, press, withMotion, disabledLook } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, press, withMotion, disabledLook, fillOf, layered } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { Switch } from './Switch';
 
@@ -60,7 +60,7 @@ describe('Switch', () => {
   test('a native checkbox with role="switch" (type and role can\'t be changed; no system look) in a <label class="srp-switch">; md: a 36 by 20px round track in track (the light gray Apple uses), a 16px white thumb with a small shadow and no edge, 2px from the start, centered on the label\'s first line', async () => {
     await setup();
     const s = still(), md = box('md');
-    expect([md.tag, md.root, md.comp, md.app, md.w, md.h, md.bg, md.thumb, md.thumbBg, md.startGap, md.fs]).toEqual(['INPUT:checkbox:switch', 'LABEL', 'switch', 'none', 36, 20, color('var(--bg-control-sunken)'), 16, color('var(--white)'), 2, '14px']);
+    expect([md.tag, md.root, md.comp, md.app, md.w, md.h, md.bg, md.thumb, md.thumbBg, md.startGap, md.fs]).toEqual(['INPUT:checkbox:switch', 'LABEL', 'switch', 'none', 36, 20, color('var(--fill)'), 16, color('var(--white)'), 2, '14px']);
     // One pill under the thumb, as wide as it at rest, carries the shadow: no copy of the thumb beside it.
     const pill = getComputedStyle(el('md').closest('label')!.querySelector('input + span')!, '::before');
     expect([pill.width, pill.boxShadow]).toEqual(['16px', expect.stringMatching(/^rgba\(0, 0, 0, [0-9.]+\) 0px 1px/)]);
@@ -137,8 +137,8 @@ describe('Switch', () => {
   test('hover: off, the track takes track-hover; on, the accent at 88% opacity', async () => {
     await setup();
     await userEvent.hover(el('bad'));
-    await expect.poll(() => box('bad').bg).toBe(color('var(--bg-control-sunken-hover)'));
-    expect(box('bad').bg).toBe(color('var(--bg-control-sunken-hover)'));
+    await expect.poll(() => box('bad').bg).toBe(color('var(--fill)'));
+    expect(box('bad').bg).toBe(color('var(--fill)'));
     await away();
     await userEvent.hover(el('lg'));
     await expect.poll(() => box('lg').bg).toBe(color('color-mix(in srgb, var(--accent) 88%, transparent)'));
@@ -158,7 +158,7 @@ describe('Switch', () => {
 
   test('invalid: aria-invalid, and a 2px danger edge around the outside of the grey off track, so the track keeps its whole fill and still reads as off', async () => {
     await setup();
-    await expect.poll(() => box('inv').bg).toBe(color('var(--bg-control-sunken)'));
+    await expect.poll(() => box('inv').bg).toBe(color('var(--fill)'));
     expect(css(el('inv')).boxShadow).toBe(`${color('var(--danger)')} 0px 0px 0px 2px`);
     expect(el('inv').getAttribute('aria-invalid')).toBe('true');
   });
@@ -334,11 +334,16 @@ describe('Switch', () => {
     expect(check()).toBe('visible');
   });
 
-  test('the off track is the sunken control fill, translucent so it sits a step into any surface, and held is one step past hover: black at 10, 18 and 35% in light, white at 20, 25 and 36% in dark', () => {
-    const at = (th: string) => { document.documentElement.setAttribute('data-theme', th); return ['--bg-control-sunken', '--bg-control-sunken-hover', '--bg-control-sunken-pressed'].map((n) => color(`var(${n})`)); };
+  test('the off track is fill, translucent so it sits a step into any surface; hover lays fill-secondary over it and held lays fill, a step past hover: zinc-500 at 20% in light and 52% in dark', () => {
+    const at = (th: string) => {
+      document.documentElement.setAttribute('data-theme', th);
+      const track = color('var(--fill)');
+      return [track, layered(color('var(--fill-secondary)'), track), layered(color('var(--fill)'), track)];
+    };
     const got = [at('blue-light'), at('blue-dark')];
     document.documentElement.removeAttribute('data-theme');
-    expect(got).toEqual([['#0000001a', '#0000002e', '#00000059'].map(color), ['#ffffff33', '#ffffff40', '#ffffff5c'].map(color)]);
+    expect([got[0]![0], got[1]![0]]).toEqual(['#71717a33', '#71717a85'].map(color));
+    expect(got.map((g) => new Set(g).size)).toEqual([3, 3]);
   });
 
   test('pressed: while the row is held the track takes its held color, a step past hover (off: track-pressed; on: primary-pressed), and the thumb grows 4px wider toward the middle as one pill (its far edge stays put); not when disabled (ED1)', async () => {
@@ -347,13 +352,13 @@ describe('Switch', () => {
     const edges = (id: string) => { const t = thumb(id).getBoundingClientRect(), k = el(id).getBoundingClientRect(); return [Math.round(t.left - k.left), Math.round(k.right - t.right)]; };
     // How far the pill reaches past the thumb: + toward the end, - toward the start.
     const reach = (id: string) => { const t = thumb(id).getBoundingClientRect(), p = getComputedStyle(thumb(id), '::before'); return parseFloat(p.left) < 0 ? -(parseFloat(p.width) - t.width) + 'px' : (parseFloat(p.width) - t.width) + 'px'; };
-    const look = (id: string) => [css(el(id)).backgroundColor, css(thumb(id)).scale.replace('none', '1'), css(thumb(id)).width, reach(id), ...edges(id)];
+    const look = (id: string) => [fillOf(el(id)), css(thumb(id)).scale.replace('none', '1'), css(thumb(id)).width, reach(id), ...edges(id)];
     const rest = look('pd');
     // Each press starts with focus on the page. Under Playwright, Firefox doesn't make a label :active when the press
     // takes focus from another switch's input (it does from the page, and from its own input); that one is in the work queue.
     const fresh = () => (document.activeElement as HTMLElement | null)?.blur();
     fresh();
-    expect(await press(el('ps').closest('label')!, () => look('ps'))).toEqual([color('var(--bg-control-sunken-pressed)'), '1', '16px', '4px', 2, 18]);
+    expect(await press(el('ps').closest('label')!, () => look('ps'))).toEqual([layered(color('var(--fill)'), color('var(--fill)')), '1', '16px', '4px', 2, 18]);
     fresh();
     expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, transparent)'), '1', '16px', '-4px', 18, 2]);
     fresh();

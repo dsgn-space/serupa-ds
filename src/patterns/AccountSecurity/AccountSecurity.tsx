@@ -256,11 +256,11 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
     ? `This deletes your projects, files and settings for good. It can’t be undone.${planGoes}`
     : `Your projects, files and settings will be deleted for good on ${day(isoIn(deleteAfter), locale)}. Until then you can sign in and keep your account.${planGoes}`;
 
-  const part = 'grid grid-cols-1 gap-4 border-b border-border py-6 md:grid-cols-3 md:gap-8';
+  const part = 'grid grid-cols-1 gap-4 border-b border-separator py-6 md:grid-cols-3 md:gap-8';
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-raised px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#settings">Back to settings</Link>
       </header>
@@ -312,11 +312,11 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
             <div className="flex min-w-0 flex-col gap-3 md:col-span-2">
               {loadFailed ? <EmptyLoadFailed title="Couldn’t load where you’re signed in" onRetry={() => onRetry?.()} headingLevel={3} /> : loading ? (
                 // One name for all of them: the first row is named, the others are only pictures.
-                <ul role="list" aria-busy="true" className="m-0 flex list-none flex-col divide-y divide-border p-0">
+                <ul role="list" aria-busy="true" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                   {[0, 1, 2].map((i) => <li key={i} className="py-3"><Skeleton shape="text" size="sm" lines={2} label={i === 0 ? 'Loading where you’re signed in' : ''} /></li>)}
                 </ul>
               ) : <>
-              <ul className="m-0 flex list-none flex-col divide-y divide-border p-0">
+              <ul className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                 {shown.map((d) => (
                   <li key={d.id} className="flex flex-wrap items-center gap-3 py-3">
                     <div className="flex min-w-0 flex-1 flex-col">

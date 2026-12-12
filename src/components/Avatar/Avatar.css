@@ -31,7 +31,7 @@
   height: var(--sizing-full);
   overflow: hidden;
   border-radius: var(--rounded-full);
-  background: var(--avatar-bg, var(--bg-neutral));
+  background: var(--avatar-bg, var(--fill-secondary));
   color: var(--avatar-text, var(--fg));
   font-weight: var(--avatar-weight, var(--font-medium));
   -webkit-user-select: none;

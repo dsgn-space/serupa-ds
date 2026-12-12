@@ -13,7 +13,7 @@
   --srp-select-ring: var(--select-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
   position: relative; display: inline-flex;
   box-sizing: border-box; width: var(--sizing-full); height: var(--srp-select-h);
-  background: var(--select-bg, var(--bg-control)); color: var(--select-text, var(--fg));
+  background: linear-gradient(var(--srp-select-layer, transparent) 0 0), var(--select-bg, var(--fill-quaternary)); color: var(--select-text, var(--fg));
   border: var(--select-border-width, var(--border-width-1)) solid var(--srp-select-bd);
   border-radius: var(--select-radius, var(--radius-control));
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height);
@@ -44,7 +44,7 @@
    theirs, so the chevrons of a column of fields line up. */
 .srp-select__icon--chevron { inset-inline-end: var(--spacing-2); }
 .srp-select__icon .srp-icon { font-size: var(--srp-select-icon); }
-@media (hover: hover) { .srp-select:hover:not([data-disabled], :has(.srp-select__field:disabled), [data-readonly], :focus-within) { --srp-select-bd: var(--select-border-hover, var(--border-control-hover)); } }
+@media (hover: hover) { .srp-select:hover:not([data-disabled], :has(.srp-select__field:disabled), [data-readonly], :focus-within) { --srp-select-layer: var(--select-bg-hover, var(--fill-secondary)); } }
 /* Focus: like Input, the border and a ring hugging it take the focus color (2px in all), and a transparent outline
    that forced-colors mode draws. */
 .srp-select:focus-within { transition-duration: var(--duration-0); --srp-select-bd: var(--srp-select-ring); box-shadow: 0 0 0 var(--select-border-width, var(--border-width-1)) var(--srp-select-ring); outline: var(--focus-ring-width) solid transparent; outline-offset: var(--spacing-0); }
@@ -82,7 +82,7 @@
     max-inline-size: min(calc(var(--sizing-full) - var(--spacing-4)), var(--container-md)); white-space: normal; overflow-wrap: anywhere;
     margin-block: var(--spacing-1); padding: var(--select-picker-padding, var(--spacing-1)); overflow-y: auto; overscroll-behavior: contain;
     border: var(--border-width-1) solid var(--select-picker-border, var(--separator)); border-radius: var(--select-picker-radius, var(--radius-surface));
-    background: var(--select-picker-bg, var(--bg-raised)); --surface-behind: var(--select-picker-bg, var(--bg-raised)); --border: var(--select-picker-divider, var(--separator)); color: var(--select-text, var(--fg));
+    background: var(--select-picker-bg, var(--bg-raised)); --surface-behind: var(--select-picker-bg, var(--bg-raised)); color: var(--select-text, var(--fg));
     box-shadow: var(--select-picker-shadow, var(--elevation-overlay));
     font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height);
   }

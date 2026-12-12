@@ -46,7 +46,7 @@ export function SettingsSection({ title, description, headingLevel = 2, onSave, 
   // Each Save remounts the summary, so a second try with the same problems takes focus and is read again (GR163).
   const [tries, setTries] = React.useState(0);
   return (
-    <section aria-labelledby={id} className="grid grid-cols-1 gap-4 border-b border-border py-6 md:grid-cols-3 md:gap-8">
+    <section aria-labelledby={id} className="grid grid-cols-1 gap-4 border-b border-separator py-6 md:grid-cols-3 md:gap-8">
       <div className="flex flex-col gap-1">
         <Heading level={headingLevel} size="lg" id={id}>{title}</Heading>
         {description ? <p className="m-0 text-sm text-fg-secondary">{description}</p> : null}

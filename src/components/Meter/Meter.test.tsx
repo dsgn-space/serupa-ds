@@ -119,7 +119,7 @@ describe('Meter', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const t = el('tk').querySelector('[role=meter]')!;
-      expect([th, css(t).backgroundColor, /rgba?\([^)]*\)/.exec(css(t).boxShadow)?.[0]]).toEqual([th, color('var(--bg-control-sunken)'), color('var(--bg-control-sunken)')]);
+      expect([th, css(t).backgroundColor, /rgba?\([^)]*\)/.exec(css(t).boxShadow)?.[0]]).toEqual([th, color('var(--fill)'), color('var(--fill)')]);
     }
   });
 
@@ -138,7 +138,7 @@ describe('Meter', () => {
       document.documentElement.setAttribute('data-theme', th);
       for (const id of ['tp', 'to', 'ts', 'tx']) {
         const track = mt(id), s = css(track);
-        expect(s.backgroundColor, th).toBe(color('var(--bg-control-sunken)'));
+        expect(s.backgroundColor, th).toBe(color('var(--fill)'));
         expect(/^rgba?\([^)]*\)/.exec(s.boxShadow)?.[0], th).toBe(s.backgroundColor);
         lowest = Math.min(lowest, contrast(seen(track.querySelector('div')!), s.backgroundColor, 'var(--bg-raised)'));   // the fill, or the edge a theme gives it
       }

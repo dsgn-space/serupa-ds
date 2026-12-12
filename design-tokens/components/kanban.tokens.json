@@ -104,7 +104,7 @@
       },
       "handle-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "The drag handle's background on hover, as SortableList's.",
         "$extensions": {
           "com.serupa": {

@@ -44,7 +44,7 @@
       },
       "icon-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "The pill behind the icon under the pointer (not on the current item, which keeps its own fill).",
         "$extensions": {
           "com.serupa": {

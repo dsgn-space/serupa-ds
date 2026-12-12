@@ -171,7 +171,7 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center gap-3 border-b border-border bg-bg-raised px-4 py-3">
+      <header className="flex flex-wrap items-center gap-3 border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 flex-1 text-base font-semibold">Acme Docs</p>
         {others.length ? (
           <AvatarGroup size="sm" max={3} aria-label={sharedWith(others.length, locale)}>
@@ -210,7 +210,7 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
 
           <section aria-labelledby="share-people" className="flex flex-col gap-1">
             <Heading level={3} size="sm" id="share-people">People with access</Heading>
-            <ul className="m-0 flex list-none flex-col divide-y divide-border p-0">
+            <ul className="m-0 flex list-none flex-col divide-y divide-separator p-0">
               {list.map((p) => (
                 <li key={p.id} className="flex flex-wrap items-center gap-3 py-2">
                   {removed.has(p.id) ? (

@@ -54,7 +54,7 @@
       },
       "pill-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "A pill tab's background on hover.",
         "$extensions": {
           "com.serupa": {
@@ -124,7 +124,7 @@
       },
       "close-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "A closable tab's × under the pointer.",
         "$extensions": {
           "com.serupa": {
