@@ -120,7 +120,7 @@ Each is an optional override: set it on the page, a container or one drawer. The
 | Token | Default | Use |
 | --- | --- | --- |
 | `--drawer-row-bg-hover` | `fill-secondary` | A List or InlineEdit row in the drawer, hovered or selected: a step up from its surface in dark |
-| `--drawer-bg` | `bg-overlay` | The panel's background. |
+| `--drawer-bg` | `bg-raised` | The panel's background. |
 | `--drawer-text` | `fg` | The panel's text: the body and the footer. |
 | `--drawer-overlay` | `backdrop` | The dimmed backdrop over the page. |
 | `--drawer-title-color` | `fg` | The title. |

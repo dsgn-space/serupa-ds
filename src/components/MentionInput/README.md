@@ -95,7 +95,7 @@ Each is an optional override: set it on the page, a container or one MentionInpu
 <!-- token-table:start (made from mention-input.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--mention-input-listbox-bg` | `bg-overlay` | The list's background. |
+| `--mention-input-listbox-bg` | `bg-raised` | The list's background. |
 | `--mention-input-listbox-border` | `separator` | The list's outline. |
 | `--mention-input-option-color` | `fg` | An option's label, and its second line while it's highlighted. |
 | `--mention-input-option-bg-active` | `fill-secondary` | The highlighted option (hover or arrow keys). |

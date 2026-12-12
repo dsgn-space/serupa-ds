@@ -53,7 +53,7 @@
     "bg-raised": {
       "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. Cards, panels and bars on the page (white light, zinc-900 dark): one step above `bg` in dark, with a border or shadow in light.",
+      "$description": "Alias. Cards, panels and bars on the page, and everything that floats: menus, popovers, listboxes, dialogs, drawers and toasts (white light, zinc-900 dark, zinc-800 with more contrast). One step above `bg` in dark, with a border or shadow in light; what floats adds a separator hairline and its shadow.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-raised"
@@ -63,7 +63,7 @@
     "bg-raised-hover": {
       "$type": "color",
       "$value": "{color.zinc-100}",
-      "$description": "Alias. A row or item on a raised surface under the pointer: a List, Table or Sidebar row, a TreeView item.",
+      "$description": "Alias. A row or item on a raised surface under the pointer: a List, Table or Sidebar row, a TreeView item, the highlighted Menu item or Select option.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-raised-hover"
@@ -77,36 +77,6 @@
       "$extensions": {
         "com.serupa": {
           "cssVar": "--bg-raised-pressed"
-        }
-      }
-    },
-    "bg-overlay": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. Menus, popovers, listboxes, dialogs, drawers and toasts: what floats above the page (white light, zinc-800 dark), one step above `bg-raised` in dark, with a shadow in light.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-overlay"
-        }
-      }
-    },
-    "bg-overlay-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. The highlighted row on an overlay: a focused Menu item, the active Combobox or Select option.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-overlay-hover"
-        }
-      }
-    },
-    "bg-overlay-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. A row on an overlay held down: one step past `bg-overlay-hover`.",
-      "$extensions": {
-        "com.serupa": {
-          "cssVar": "--bg-overlay-pressed"
         }
       }
     },

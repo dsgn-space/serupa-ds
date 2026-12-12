@@ -136,7 +136,7 @@ Each is an optional override: set it on the page or the Toaster. The list lives 
 <!-- token-table:start (made from toast.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--toast-bg` | `bg-overlay` | A toast's background. |
+| `--toast-bg` | `bg-raised` | A toast's background. |
 | `--toast-border` | `separator` | A toast's border. |
 | `--toast-title-color` | `fg` | The title. |
 | `--toast-description-color` | `fg-secondary` | The description (4.5:1 on surface). |

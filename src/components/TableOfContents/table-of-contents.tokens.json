@@ -74,7 +74,7 @@
       },
       "panel": {
         "$type": "color",
-        "$value": "{color.bg-overlay}",
+        "$value": "{color.bg-raised}",
         "$description": "The rail's panel, over the page.",
         "$extensions": {
           "com.serupa": {

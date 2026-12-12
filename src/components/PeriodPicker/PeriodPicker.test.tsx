@@ -279,11 +279,11 @@ describe('PeriodPicker', () => {
       ['placeholder', 'var(--fg-secondary)', 'var(--bg-control)', 4.5],
       ['icon', 'var(--fg-tertiary)', 'var(--bg-control)', 3],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-raised)', 1.3],
-      ['period', 'var(--fg)', 'var(--bg-overlay)', 4.5],
+      ['period', 'var(--fg)', 'var(--bg-raised)', 4.5],
       ['hovered', 'var(--fg)', 'var(--bg-sunken)', 4.5],
       ['selected', 'var(--fg-on-accent)', 'var(--accent)', 4.5],
-      ['current', 'var(--fg-accent)', 'var(--bg-overlay)', 4.5],
-      ['focus', 'var(--focus-ring)', 'var(--bg-overlay)', 3],
+      ['current', 'var(--fg-accent)', 'var(--bg-raised)', 4.5],
+      ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });
 });

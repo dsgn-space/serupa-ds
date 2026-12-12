@@ -290,7 +290,7 @@ describe('Select: the styled list', () => {
     await userEvent.click(s);
     const pick = getComputedStyle(s, '::picker(select)');
     expect([s.matches(':open'), pick.backgroundColor, pick.borderTopLeftRadius, getComputedStyle(s, '::picker-icon').display])
-      .toEqual([true, color('var(--bg-overlay)'), radius('var(--radius-surface)'), 'none']);
+      .toEqual([true, color('var(--bg-raised)'), radius('var(--radius-surface)'), 'none']);
     await userEvent.keyboard('{Escape}');
   });
 

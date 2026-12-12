@@ -104,7 +104,7 @@ Each is an optional override: set it on the page, a container or one popover. Th
 | Token | Default | Use |
 | --- | --- | --- |
 | `--popover-row-bg-hover` | `fill-secondary` | A List or InlineEdit row in the popover, hovered or selected: a step up from its surface in dark |
-| `--popover-bg` | `bg-overlay` | The panel's background. |
+| `--popover-bg` | `bg-raised` | The panel's background. |
 | `--popover-text` | `fg` | The panel's text. |
 | `--popover-border` | `separator` | The panel's border. |
 | `--popover-title-color` | `fg` | The title. |

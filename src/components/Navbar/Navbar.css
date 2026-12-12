@@ -37,7 +37,7 @@
 }
 @keyframes srp-navbar-condense { to { translate: var(--spacing-0) calc(var(--spacing-0) - var(--srp-navbar-cut)); } }
 @keyframes srp-navbar-recenter { to { translate: var(--spacing-0) var(--srp-navbar-half); } }
-@keyframes srp-navbar-lift { to { box-shadow: var(--navbar-shadow-scrolled, var(--elevation-raised)); background-color: var(--navbar-bg-scrolled, var(--bg-overlay)); --surface-behind: var(--navbar-bg-scrolled, var(--bg-overlay)); } }
+@keyframes srp-navbar-lift { to { box-shadow: var(--navbar-shadow-scrolled, var(--elevation-raised)); background-color: var(--navbar-bg-scrolled, var(--bg-raised)); --surface-behind: var(--navbar-bg-scrolled, var(--bg-raised)); } }
 /* What the keyboard focuses, or a #link jumps to, scrolls into view below a sticky bar, not under it (WCAG 2.4.11).
    Navbar measures the bar into --srp-navbar-offset; until then, the default bar height. */
 :root:has(.srp-navbar--sticky) { scroll-padding-top: var(--srp-navbar-offset, var(--navbar-height, var(--spacing-16))); }
@@ -67,7 +67,7 @@
 .srp-navbar__menu[data-state="open"] .srp-navbar__chevron { rotate: var(--srp-navbar-turn); }
 .srp-navbar__menu-panel {
   position: absolute; top: var(--sizing-full); inset-inline: 0; z-index: var(--navbar-z-index, var(--z-40)); padding-block: var(--spacing-6);
-  background: var(--navbar-menu-bg, var(--bg-overlay)); --surface-behind: var(--navbar-menu-bg, var(--bg-overlay)); --border: var(--navbar-menu-divider, var(--separator)); border-bottom: var(--navbar-border-width, var(--border-width-1)) solid var(--navbar-menu-border, var(--separator));
+  background: var(--navbar-menu-bg, var(--bg-raised)); --surface-behind: var(--navbar-menu-bg, var(--bg-raised)); --border: var(--navbar-menu-divider, var(--separator)); border-bottom: var(--navbar-border-width, var(--border-width-1)) solid var(--navbar-menu-border, var(--separator));
   box-shadow: var(--navbar-menu-shadow, var(--elevation-overlay));
   opacity: var(--opacity-100); transition: opacity var(--motion-enter-sm) var(--ease-enter);
 }

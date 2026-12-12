@@ -141,7 +141,7 @@ describe('Contrast axis', () => {
     // Status text and icons (V6): on the page, on a raised card and on its own subtle fill (an Alert, a Badge).
     ...['success', 'warning', 'danger', 'info'].flatMap((s): Array<[string, string, string, number]> => [
       [`${s} text`, `var(--fg-${s})`, 'var(--bg-raised)', 7],
-      [`${s} text on a raised surface`, `var(--fg-${s})`, 'var(--bg-overlay)', 7],
+      [`${s} text on a raised surface`, `var(--fg-${s})`, 'var(--bg-raised)', 7],
       [`${s} text on its subtle fill`, `var(--fg-${s})`, `var(--bg-${s}-subtle)`, 7],
     ]),
     ...['success', 'warning', 'info'].map((s): [string, string, string, number] => [`${s} icon`, `var(--fg-${s})`, 'var(--bg-raised)', 4.5]),

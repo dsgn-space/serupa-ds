@@ -54,7 +54,7 @@
       },
       "listbox-bg": {
         "$type": "color",
-        "$value": "{color.bg-overlay}",
+        "$value": "{color.bg-raised}",
         "$description": "The country list's background.",
         "$extensions": {
           "com.serupa": {

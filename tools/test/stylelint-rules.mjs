@@ -71,7 +71,7 @@ await tc('colors from tokens pass, and so do transparent, currentColor, color-mi
 .srp-card__fade { mask-image: linear-gradient(transparent, black); --srp-card-fade: color-mix(in srgb, black 16%, transparent); }`), []);
 
 const NA = { 'serupa/no-accent-on-current': [true, { known: ['x-bg-selected'] }], 'serupa/color-through-component-token': null };
-await t('no-accent-on-current: a current row marked by the fill, a neutral line and the shared bar token pass; so does a focus ring, a child of a selected item, and a known filled pick', layered(`.srp-x__item[aria-current="page"] { background: var(--x-item-bg-active, var(--bg-overlay-hover)); box-shadow: inset var(--border-width-2) 0 0 var(--x-item-indicator, var(--surface-highlight-indicator)); }
+await t('no-accent-on-current: a current row marked by the fill, a neutral line and the shared bar token pass; so does a focus ring, a child of a selected item, and a known filled pick', layered(`.srp-x__item[aria-current="page"] { background: var(--x-item-bg-active, var(--bg-raised-hover)); box-shadow: inset var(--border-width-2) 0 0 var(--x-item-indicator, var(--surface-highlight-indicator)); }
 .srp-x__tab[aria-selected="true"]::after { background: var(--x-indicator, var(--fg)); }
 .srp-x__tab[aria-selected="true"]:focus-visible { outline: var(--focus-ring-width) solid var(--x-ring, var(--bg-brand)); }
 .srp-x__option--selected .srp-x__tick { color: var(--x-tick, var(--bg-brand)); }

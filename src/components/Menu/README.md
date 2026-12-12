@@ -193,7 +193,7 @@ Each is an optional override: set it on the page, a container or one menu. The l
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--menu-bg` | `bg-overlay` | The menu's background. |
+| `--menu-bg` | `bg-raised` | The menu's background. |
 | `--menu-border` | `separator` | The menu's border. |
 | `--menu-item-text` | `fg` | An item's label. |
 | `--menu-item-bg-active` | `fill-secondary` | The highlighted item's background (hover and keyboard). |

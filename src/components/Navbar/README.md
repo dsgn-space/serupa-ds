@@ -58,7 +58,7 @@ Drawn from the `Playground` story.
 ## Accessibility
 
 - It's a `<header>` (the banner landmark, when it's the page's top-level header) holding a `<nav>` named "Main", so people can jump to the links.
-- The current page has `aria-current="page"`, a shaded background and, when more contrast is asked for, a 2px bar along its bottom (at the start of a link in a menu panel). Hover shades a link (`bg-raised-hover`; `bg-overlay-hover` in a menu panel; zinc-100 in light, like the current page) but never draws the bar; the current page darkens one step under the pointer. In forced colors (Windows High Contrast), where the shading is dropped, it has an outline.
+- The current page has `aria-current="page"`, a shaded background and, when more contrast is asked for, a 2px bar along its bottom (at the start of a link in a menu panel). Hover shades a link (`bg-raised-hover`; `bg-raised-hover` in a menu panel; zinc-100 in light, like the current page) but never draws the bar; the current page darkens one step under the pointer. In forced colors (Windows High Contrast), where the shading is dropped, it has an outline.
 - On small screens the menu button has `aria-expanded` and `aria-controls`. Escape closes the menu and returns focus to the button. On a phone, the Back gesture or button closes it the same way, an open NavbarMenu panel first, before it leaves the page.
 - With the menu open, Tab goes from the button into the links, in the order they appear, since the panel opens under the bar: the links come after the button in the DOM while it's open. Tab past the last link, any move of focus out of the bar, or a press outside it closes the menu.
 - The panel fades in as it opens and unrolls down from the bar, over 150ms, and fades back out when it closes, as Popover and Menu do. While it fades out it stays after the button and can't be used. With reduced motion it only fades.
@@ -139,7 +139,7 @@ Each is an optional override: set it on the page, a container or one navbar. The
 | Token | Default | Use |
 | --- | --- | --- |
 | `--navbar-bg` | `bg-raised` | The bar's background. |
-| `--navbar-bg-scrolled` | `bg-overlay` | A sticky bar's background once the page has scrolled under it, faded in with its shadow. In the dark themes it's the lighter raised surface, since a shadow barely shows on a near-black page; in the light ones it's the same white. Set it with --navbar-bg when you change that. |
+| `--navbar-bg-scrolled` | `bg-raised` | A sticky bar's background once the page has scrolled under it, faded in with its shadow. In the dark themes it's the lighter raised surface, since a shadow barely shows on a near-black page; in the light ones it's the same white. Set it with --navbar-bg when you change that. |
 | `--navbar-border` | `separator` | The line under the bar. |
 | `--navbar-brand-text` | `fg` | The brand (logo and name) at the start of the bar. |
 | `--navbar-link-text` | `fg-secondary` | A link (4.5:1 on bg and link-bg-hover). |
@@ -152,7 +152,7 @@ Each is an optional override: set it on the page, a container or one navbar. The
 | `--navbar-link-indicator` | `fg` | The 2px bar under the current page's link (at the start of a menu link), which hover never draws. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--navbar-focus-ring` | `focus-ring` | The keyboard focus ring. |
 | `--navbar-link-bg-pressed` | `fill` | A link's fill while it's held down. |
-| `--navbar-menu-bg` | `bg-overlay` | A dropdown panel's background (NavbarMenu). |
+| `--navbar-menu-bg` | `bg-raised` | A dropdown panel's background (NavbarMenu). |
 | `--navbar-menu-border` | `separator` | A dropdown panel's border. |
 | `--navbar-menu-title-text` | `fg-secondary` | A group's title in a dropdown panel (4.5:1 on menu-bg). |
 | `--navbar-menu-link-text` | `fg` | A dropdown link's text (4.5:1 on menu-bg). |

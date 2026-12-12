@@ -64,7 +64,7 @@
       },
       "bg-elevated": {
         "$type": "color",
-        "$value": "{color.bg-overlay}",
+        "$value": "{color.bg-raised}",
         "$description": "The background of an elevated card: the overlay level (zinc-800) in dark, one step above an outline card, since a shadow barely shows on a near-black page; white in light.",
         "$extensions": {
           "com.serupa": {

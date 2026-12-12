@@ -14,7 +14,7 @@
       },
       "bg-scrolled": {
         "$type": "color",
-        "$value": "{color.bg-overlay}",
+        "$value": "{color.bg-raised}",
         "$description": "A sticky bar's background once the page has scrolled under it, faded in with its shadow. In the dark themes it's the lighter raised surface, since a shadow barely shows on a near-black page; in the light ones it's the same white. Set it with --navbar-bg when you change that.",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "menu-bg": {
         "$type": "color",
-        "$value": "{color.bg-overlay}",
+        "$value": "{color.bg-raised}",
         "$description": "A dropdown panel's background (NavbarMenu).",
         "$extensions": {
           "com.serupa": {

@@ -155,7 +155,7 @@ Each is an optional override: set it on the page, a container or one dialog. The
 | Token | Default | Use |
 | --- | --- | --- |
 | `--dialog-row-bg-hover` | `fill-secondary` | A List or InlineEdit row in the dialog, hovered or selected: a step up from its surface in dark |
-| `--dialog-bg` | `bg-overlay` | The panel's background. |
+| `--dialog-bg` | `bg-raised` | The panel's background. |
 | `--dialog-text` | `fg` | The panel's text: the body and the footer. |
 | `--dialog-overlay` | `backdrop` | The dimmed backdrop over the page. |
 | `--dialog-title-color` | `fg` | The title. |

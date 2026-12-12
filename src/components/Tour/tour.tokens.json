@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg-overlay}",
+        "$value": "{color.bg-raised}",
         "$description": "The panel's background.",
         "$extensions": {
           "com.serupa": {

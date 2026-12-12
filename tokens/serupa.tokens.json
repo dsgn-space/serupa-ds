@@ -861,20 +861,28 @@
     "bg-raised": {
       "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. Cards, panels and bars on the page (white light, zinc-900 dark): one step above `bg` in dark, with a border or shadow in light.",
+      "$description": "Alias. Cards, panels and bars on the page, and everything that floats: menus, popovers, listboxes, dialogs, drawers and toasts (white light, zinc-900 dark, zinc-800 with more contrast). One step above `bg` in dark, with a border or shadow in light; what floats adds a separator hairline and its shadow.",
       "$extensions": {
         "com.serupa": {
-          "dark": "{zinc-900}"
+          "dark": "{zinc-900}",
+          "contrastMore": {
+            "light": "{white}",
+            "dark": "{zinc-800}"
+          }
         }
       }
     },
     "bg-raised-hover": {
       "$type": "color",
       "$value": "{color.zinc-100}",
-      "$description": "Alias. A row or item on a raised surface under the pointer: a List, Table or Sidebar row, a TreeView item.",
+      "$description": "Alias. A row or item on a raised surface under the pointer: a List, Table or Sidebar row, a TreeView item, the highlighted Menu item or Select option.",
       "$extensions": {
         "com.serupa": {
-          "dark": "{zinc-800}"
+          "dark": "{zinc-800}",
+          "contrastMore": {
+            "light": "{zinc-100}",
+            "dark": "{zinc-700}"
+          }
         }
       }
     },
@@ -884,37 +892,11 @@
       "$description": "Alias. A row or item on a raised surface held down: one step past `bg-raised-hover`.",
       "$extensions": {
         "com.serupa": {
-          "dark": "{zinc-700}"
-        }
-      }
-    },
-    "bg-overlay": {
-      "$type": "color",
-      "$value": "{color.white}",
-      "$description": "Alias. Menus, popovers, listboxes, dialogs, drawers and toasts: what floats above the page (white light, zinc-800 dark), one step above `bg-raised` in dark, with a shadow in light.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-800}"
-        }
-      }
-    },
-    "bg-overlay-hover": {
-      "$type": "color",
-      "$value": "{color.zinc-100}",
-      "$description": "Alias. The highlighted row on an overlay: a focused Menu item, the active Combobox or Select option.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-700}"
-        }
-      }
-    },
-    "bg-overlay-pressed": {
-      "$type": "color",
-      "$value": "{color.zinc-200}",
-      "$description": "Alias. A row on an overlay held down: one step past `bg-overlay-hover`.",
-      "$extensions": {
-        "com.serupa": {
-          "dark": "{zinc-600}"
+          "dark": "{zinc-700}",
+          "contrastMore": {
+            "light": "{zinc-200}",
+            "dark": "{zinc-600}"
+          }
         }
       }
     },
@@ -2251,7 +2233,7 @@
           "dark": "#fafafa70",
           "contrastMore": {
             "light": "#18181bc2",
-            "dark": "#fafafaa3"
+            "dark": "#fafafab8"
           }
         }
       }
@@ -3571,7 +3553,7 @@
           "dark": "#71717a85",
           "contrastMore": {
             "light": "#71717ac2",
-            "dark": "#71717ae0"
+            "dark": "#a1a1aab8"
           }
         }
       }

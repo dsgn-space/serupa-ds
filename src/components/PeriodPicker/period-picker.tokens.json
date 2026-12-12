@@ -104,7 +104,7 @@
       },
       "panel-bg": {
         "$type": "color",
-        "$value": "{color.bg-overlay}",
+        "$value": "{color.bg-raised}",
         "$description": "The popup's background.",
         "$extensions": {
           "com.serupa": {

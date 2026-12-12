@@ -135,7 +135,7 @@ Each is an optional override: set it on the page, a container or one CascadeSele
 | `--cascade-select-muted` | `fg-secondary` | Level names, notes and the children chevrons (4.5:1 on the panel). |
 | `--cascade-select-check` | `fg-accent` | The chosen last step's check (3:1). |
 | `--cascade-select-focus-ring` | `focus-ring` | The ring around the focused button, column or option. |
-| `--cascade-select-panel-bg` | `bg-overlay` | The panel's background. |
+| `--cascade-select-panel-bg` | `bg-raised` | The panel's background. |
 | `--cascade-select-panel-border` | `separator` | The panel's outline. |
 | `--cascade-select-divider` | `separator` | The line between columns. |
 | `--cascade-select-option-hover` | `fill-secondary` | An option under the pointer, as Combobox's and Menu's. |

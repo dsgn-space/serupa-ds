@@ -36,7 +36,8 @@ const tokensCss = fs.readFileSync(path.join(PROJECT, 'tokens.css'), 'utf8');
   }
   for (const { id } of tokens.color.themes.filter((th) => th.id.endsWith('-dark') && !(th.id in BRIGHT))) {
     const lightId = id.replace(/-dark$/, '-light');
-    const d = darkFillShift(hexOf(val('bg-brand')[lightId]), hexOf(val('bg-overlay')[id]));
+    // Lifted against zinc-800, the lightest a raised card gets in dark (bg-raised with more contrast).
+    const d = darkFillShift(hexOf(val('bg-brand')[lightId]), hexOf('{zinc-800}'));
     for (const n of ['bg-brand', 'bg-brand-hover', 'bg-brand-pressed']) {
       const want = lighter(hexOf(val(n)[lightId]), d), got = hexOf(val(n)[id]);
       if (got !== want) off.push(`${id} ${n}: ${got}, not ${want}`);

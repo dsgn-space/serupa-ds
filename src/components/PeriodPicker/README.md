@@ -128,7 +128,7 @@ Each is an optional override: set it on the page, a container or one PeriodPicke
 | `--period-picker-bg-disabled` | `fill-secondary` | The button's background when read-only or disabled. |
 | `--period-picker-icon` | `fg-tertiary` | The calendar icon on the button. |
 | `--period-picker-focus-ring` | `focus-ring` | The focus ring, on the button and on a period. |
-| `--period-picker-panel-bg` | `bg-overlay` | The popup's background. |
+| `--period-picker-panel-bg` | `bg-raised` | The popup's background. |
 | `--period-picker-panel-border` | `separator` | The popup's outline. |
 | `--period-picker-period-bg-hover` | `bg-neutral` | A period under the pointer, as in Calendar: a step lighter than the panel in dark, before pressed. |
 | `--period-picker-period-bg-pressed` | `fill` | A period while pressed. |
