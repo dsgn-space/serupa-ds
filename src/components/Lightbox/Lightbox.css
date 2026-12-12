@@ -23,12 +23,12 @@
   content: ""; position: absolute; inset: var(--spacing-0); border-radius: inherit; pointer-events: none;
   outline: var(--outline-width-1) solid var(--lightbox-edge, var(--separator)); outline-offset: calc(var(--spacing-0) - var(--outline-width-1));
 }
-.srp-lightbox__fallback { position: absolute; inset: var(--spacing-0); display: grid; place-items: center; color: var(--lightbox-fallback-color, var(--fg-muted)); }
+.srp-lightbox__fallback { position: absolute; inset: var(--spacing-0); display: grid; place-items: center; color: var(--lightbox-fallback-color, var(--fg-tertiary)); }
 .srp-lightbox__fallback .srp-icon { inline-size: var(--lightbox-fallback-icon, var(--spacing-6)); block-size: var(--lightbox-fallback-icon, var(--spacing-6)); }
-.srp-lightbox__caption { max-inline-size: var(--sizing-full); color: var(--lightbox-caption-color, var(--fg-muted)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: center; overflow-wrap: anywhere; }
+.srp-lightbox__caption { max-inline-size: var(--sizing-full); color: var(--lightbox-caption-color, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: center; overflow-wrap: anywhere; }
 /* Room under the arrows for their focus ring: the dialog's body scrolls, so it clips whatever reaches past its end. */
 .srp-lightbox__nav { display: flex; align-items: center; gap: var(--lightbox-gap, var(--spacing-3)); padding-block-end: calc(var(--focus-ring-width) + var(--focus-ring-offset)); }
-.srp-lightbox__count { min-inline-size: var(--spacing-16); color: var(--lightbox-caption-color, var(--fg-muted)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: center; font-variant-numeric: tabular-nums; }
+.srp-lightbox__count { min-inline-size: var(--spacing-16); color: var(--lightbox-caption-color, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: center; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .srp-lightbox__stage[data-fades][data-state="loaded"] .srp-lightbox__img { transition: none; } }   /* the picture appears at once */
 @media (forced-colors: active) { .srp-lightbox__stage { border: var(--border-width-1) solid CanvasText; } .srp-lightbox__stage[data-state="loaded"]::after { display: none; } }
 }

@@ -105,10 +105,10 @@ export function TableToolbar({ noun, query, onQueryChange, filters = [], filterB
       </form>
       {columns ? (
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p role="status" className="m-0 text-sm text-fg-muted">{results}</p>
+          <p role="status" className="m-0 text-sm text-fg-secondary">{results}</p>
           {columns}
         </div>
-      ) : <p role="status" className="m-0 text-sm text-fg-muted">{results}</p>}
+      ) : <p role="status" className="m-0 text-sm text-fg-secondary">{results}</p>}
       <TableActionBar count={selectedCount} onClear={onClearSelection} total={matchingCount} onSelectAll={onSelectAll}>{bulkActions}</TableActionBar>
       {children}
     </div>

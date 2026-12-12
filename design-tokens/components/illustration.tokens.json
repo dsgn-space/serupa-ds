@@ -4,7 +4,7 @@
     "color": {
       "line": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "The outlines (3:1 on the surface behind).",
         "$extensions": {
           "com.serupa": {

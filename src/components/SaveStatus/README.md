@@ -71,7 +71,7 @@ Each is an optional override: set it on the page, a container or one SaveStatus.
 <!-- token-table:start (made from save-status.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--save-status-text` | `fg-muted` | The text and the ring (4.5:1 on the page). |
+| `--save-status-text` | `fg-secondary` | The text and the ring (4.5:1 on the page). |
 | `--save-status-saved` | `fg-success` | The check once saved. |
 | `--save-status-error` | `fg-danger` | The error's icon, text and Try again (4.5:1 on the page). |
 | `--save-status-icon-size` | `spacing-4` | The icon's size (16px). |

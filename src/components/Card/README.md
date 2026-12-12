@@ -135,11 +135,10 @@ Each is an optional override: set it on the page, a container or one card. The l
 | `--card-border-elevated` | `separator` | An elevated card's edge: the same `border` as an outline card's; the raised fill and shadow carry the lift |
 | `--card-border` | `separator` | The border of an outline card |
 | `--card-title-color` | `fg` | The title |
-| `--card-description-color` | `fg-muted` | The description |
+| `--card-description-color` | `fg-secondary` | The description |
 | `--card-text` | `fg` | Text in the body and footer |
 | `--card-border-hover` | `separator-strong` | A linked card's border on hover |
 | `--card-wash-pressed` | `fg` | The color washed over a card with `href` while it's held down, at layer-pressed strength: darker in light themes, lighter in dark. |
-| `--card-text-muted-pressed` | `fg-secondary` | Muted text on a card with `href` while it's held down (4.5:1 on the washed fill). |
 | `--card-focus-ring` | `focus-ring` | A linked card's keyboard focus ring |
 | `--card-divider-elevated` | `separator` | What a divider or separator inside an elevated card reads as `border`: `border-raised`, the line for the raised surface, since in dark `border` is that surface's own color and a line in it vanished |
 

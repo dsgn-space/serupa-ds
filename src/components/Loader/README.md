@@ -147,7 +147,7 @@ Each is an optional override: set it on the page, a container or one loader. Uns
 | Token | Default | Use |
 | --- | --- | --- |
 | `--loader-primary` | `fg-accent` | Color with `tone="primary"` |
-| `--loader-muted` | `fg-muted` | Color with `tone="muted"` |
+| `--loader-muted` | `fg-secondary` | Color with `tone="muted"` |
 | `--loader-inverse` | `white` | Color with `tone="inverse"` (every variant) |
 | `--loader-size-sm` | `spacing-4` | Size sm (16px) |
 | `--loader-size-md` | `spacing-6` | Size md (24px) |

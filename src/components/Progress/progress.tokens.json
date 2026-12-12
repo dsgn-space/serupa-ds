@@ -84,7 +84,7 @@
       },
       "value-color": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The value (45%) next to the label or inside the ring (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {

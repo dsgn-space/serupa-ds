@@ -125,14 +125,14 @@ Each is an optional override: set it on the page, a container or one CascadeSele
 | --- | --- | --- |
 | `--cascade-select-bg` | `bg-control` | The button's background. |
 | `--cascade-select-text` | `fg` | The chosen path and the options (4.5:1). |
-| `--cascade-select-placeholder` | `fg-muted` | The placeholder (4.5:1 on bg). |
+| `--cascade-select-placeholder` | `fg-secondary` | The placeholder (4.5:1 on bg). |
 | `--cascade-select-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
 | `--cascade-select-border` | `separator-strong` | The button's outline (3:1). |
 | `--cascade-select-border-hover` | `border-control-hover` | Its outline under the pointer. |
 | `--cascade-select-invalid` | `border-danger` | The outline when invalid. |
 | `--cascade-select-bg-disabled` | `fill-secondary` | The button's background when read-only or disabled. |
-| `--cascade-select-icon` | `fg-muted` | The chevron (3:1). |
-| `--cascade-select-muted` | `fg-muted` | Level names, notes and the children chevrons (4.5:1 on the panel). |
+| `--cascade-select-icon` | `fg-tertiary` | The chevron (3:1). |
+| `--cascade-select-muted` | `fg-secondary` | Level names, notes and the children chevrons (4.5:1 on the panel). |
 | `--cascade-select-check` | `fg-accent` | The chosen last step's check (3:1). |
 | `--cascade-select-focus-ring` | `focus-ring` | The ring around the focused button, column or option. |
 | `--cascade-select-panel-bg` | `bg-overlay` | The panel's background. |

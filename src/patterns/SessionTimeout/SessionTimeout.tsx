@@ -238,7 +238,7 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
                 <form className="flex flex-col gap-4" noValidate onSubmit={(e) => void send(e)}>
                   <Heading level={2} size="lg" id="message-title">Your message</Heading>
                   {outcome === 'sent' ? <Alert ref={sentRef} tabIndex={-1} tone="success" className="outline-none">Message sent. We’ll reply by email.</Alert> : null}
-                  <p className="m-0 text-fg-muted">Fields marked * are required.</p>
+                  <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
                   <Field label="Subject" error={missing.subject} required>
                     <Input name="subject" value={draft.subject} onChange={type('subject')} />
                   </Field>
@@ -260,7 +260,7 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
           <Button data-autofocus loading={extending} onClick={() => void extend()}>Stay signed in</Button>
         </>}>
         <p className="m-0">You’ll be signed out in <strong>{timeLeft(left, locale)}</strong> because nothing has happened for a while.</p>
-        <p className="m-0 mt-2 text-sm text-fg-muted">If the time runs out, what you’ve typed is kept. Signing out clears it.</p>
+        <p className="m-0 mt-2 text-sm text-fg-secondary">If the time runs out, what you’ve typed is kept. Signing out clears it.</p>
         {extendFailed ? <p className="m-0 mt-2 text-sm text-fg-danger">Couldn’t keep you signed in. Check your connection and try again.</p> : null}
       </Dialog>
     </div>

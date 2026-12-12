@@ -276,8 +276,8 @@ describe('PeriodPicker', () => {
   test('contrast in every theme: text and placeholder 4.5:1 on the field, icon 3:1, the soft border 1.3:1; periods and the title 4.5:1 on the popup, the chosen one on primary, this one in primary', () => {
     expect(lowContrast([
       ['text', 'var(--fg)', 'var(--bg-control)', 4.5],
-      ['placeholder', 'var(--fg-muted)', 'var(--bg-control)', 4.5],
-      ['icon', 'var(--fg-muted)', 'var(--bg-control)', 3],
+      ['placeholder', 'var(--fg-secondary)', 'var(--bg-control)', 4.5],
+      ['icon', 'var(--fg-tertiary)', 'var(--bg-control)', 3],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-raised)', 1.3],
       ['period', 'var(--fg)', 'var(--bg-overlay)', 4.5],
       ['hovered', 'var(--fg)', 'var(--bg-sunken)', 4.5],

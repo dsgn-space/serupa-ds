@@ -54,7 +54,7 @@
    frame is kept; with no size of its own the frame is at least --image-min-size wide, so the fallback shows (GJ1). */
 .srp-image--error { min-width: var(--image-min-size, var(--spacing-12)); }
 .srp-image--error .srp-image__img { visibility: hidden; }
-.srp-image__fallback { position: absolute; inset: var(--spacing-0); display: flex; align-items: center; justify-content: center; color: var(--image-fallback-color, var(--fg-muted)); }
+.srp-image__fallback { position: absolute; inset: var(--spacing-0); display: flex; align-items: center; justify-content: center; color: var(--image-fallback-color, var(--fg-tertiary)); }
 .srp-image__fallback .srp-icon { font-size: var(--image-fallback-icon, var(--spacing-6)); }
 .srp-image__view { display: block; width: var(--sizing-full); margin: var(--spacing-0); padding: var(--spacing-0); border: var(--spacing-0); border-radius: inherit; background: transparent; cursor: zoom-in; }
 .srp-image__view:focus { outline: none; }

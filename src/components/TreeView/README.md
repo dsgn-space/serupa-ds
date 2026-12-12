@@ -131,7 +131,7 @@ Each is an optional override: set it on the page, a container or one TreeView. T
 | `--tree-view-item-bg-hover` | `fill-secondary` | A row's background on hover: zinc-100 in light, like the selected row's. |
 | `--tree-view-item-bg-selected` | `fill-secondary` | The picked row's background. |
 | `--tree-view-item-indicator` | `fg` | The 2px bar at the picked row's start. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
-| `--tree-view-icon-color` | `fg-muted` | The chevrons and item icons. |
+| `--tree-view-icon-color` | `fg-tertiary` | The chevrons and item icons. |
 | `--tree-view-focus-ring` | `focus-ring` | The ring inside the focused row. |
 | `--tree-view-item-bg-pressed` | `fill` | A row's fill while it's held down. |
 | `--tree-view-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |

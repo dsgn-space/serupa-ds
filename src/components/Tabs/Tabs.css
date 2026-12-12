@@ -74,7 +74,7 @@
   border: var(--spacing-0);
   border-radius: var(--tabs-radius, var(--radius-control));
   background: transparent;
-  color: var(--tabs-text, var(--fg-muted));
+  color: var(--tabs-text, var(--fg-secondary));
   font: inherit;
   font-size: var(--text-sm);
   line-height: var(--text-sm--line-height);

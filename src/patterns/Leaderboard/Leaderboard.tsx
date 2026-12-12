@@ -106,7 +106,7 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
         </span>
       </TableHeaderCell>
       <TableCell align="end">{num(r.points[period])}</TableCell>
-      <TableCell className="text-fg-muted">{period === 'all' ? '' : movedWords(r.moved?.[period])}</TableCell>
+      <TableCell className="text-fg-secondary">{period === 'all' ? '' : movedWords(r.moved?.[period])}</TableCell>
     </TableRow>
   );
 
@@ -128,7 +128,7 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
                 description="Every step you log earns points. The first people to log theirs show here." /></div> : (<>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-6">
             <SegmentedControl aria-label="Period" value={period} onValueChange={setPeriod} options={PERIODS.map(({ value, label }) => ({ value, label }))} />
-            <p role="status" id="board-period" className="m-0 text-sm text-fg-muted">Showing points {long}</p>
+            <p role="status" id="board-period" className="m-0 text-sm text-fg-secondary">Showing points {long}</p>
           </div>
           <div className="pt-4">
             <Table caption={`Leaderboard, points ${long}`} hideCaption>
@@ -144,7 +144,7 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
                   <>
                     {between ? (
                       <TableRow>
-                        <TableCell colSpan={4} className="text-center text-sm text-fg-muted">{between === 1 ? '1 more person' : `${num(between)} more people`} between</TableCell>
+                        <TableCell colSpan={4} className="text-center text-sm text-fg-secondary">{between === 1 ? '1 more person' : `${num(between)} more people`} between</TableCell>
                       </TableRow>
                     ) : null}
                     {row(apart)}

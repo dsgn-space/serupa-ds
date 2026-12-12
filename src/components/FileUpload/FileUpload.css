@@ -23,7 +23,7 @@
 .srp-file-upload:not([data-disabled], [data-readonly]) .srp-file-upload__zone:active:not([data-over]) { background: var(--file-upload-zone-bg-pressed, var(--bg-control-sunken-hover)); transition-duration: var(--duration-0); }
 .srp-file-upload__zone:where([data-over]) { border-style: solid; border-color: var(--file-upload-zone-border-active, var(--border-brand)); background: var(--file-upload-zone-bg-active, var(--accent-subtle)); }
 .srp-file-upload__zone:where([data-over]) .srp-file-upload__hint { color: var(--file-upload-title-color, var(--fg)); }
-.srp-file-upload__icon { color: var(--file-upload-icon-color, var(--fg-muted)); font-size: var(--spacing-8); pointer-events: none; }
+.srp-file-upload__icon { color: var(--file-upload-icon-color, var(--fg-secondary)); font-size: var(--spacing-8); pointer-events: none; }
 .srp-file-upload__title { text-wrap: balance; margin: var(--spacing-0); font-weight: var(--font-medium); pointer-events: none; overflow-wrap: anywhere; }
 .srp-file-upload__hint { margin: var(--spacing-0); color: var(--file-upload-hint-color, var(--fg-secondary));   /* secondary, not muted: muted drops under 4.5:1 on the sunken fill */ font-size: var(--text-xs); line-height: var(--text-xs--line-height); pointer-events: none; overflow-wrap: anywhere; }
 .srp-file-upload__input, .srp-file-upload__required { position: absolute; width: var(--spacing-px); height: var(--spacing-px); margin: var(--spacing-0); padding: var(--spacing-0); overflow: hidden; clip-path: inset(var(--sizing-1-2)); white-space: nowrap; border: var(--spacing-0); opacity: var(--opacity-0); }
@@ -36,7 +36,7 @@
 .srp-file-upload__item {
   display: flex; --srp-attachment-width: var(--sizing-full); --attachment-max-width: var(--sizing-full);
   --attachment-bg: var(--file-upload-item-bg, var(--bg-raised)); --attachment-border: var(--file-upload-item-border, var(--separator)); --attachment-radius: var(--file-upload-item-radius, var(--radius-control));
-  --attachment-padding: var(--file-upload-item-padding, var(--spacing-2)); --attachment-gap: var(--spacing-3); --attachment-icon: var(--file-upload-icon-color, var(--fg-muted));
+  --attachment-padding: var(--file-upload-item-padding, var(--spacing-2)); --attachment-gap: var(--spacing-3); --attachment-icon: var(--file-upload-icon-color, var(--fg-secondary));
   --attachment-muted: var(--file-upload-hint-color, var(--fg-secondary)); --attachment-error: var(--file-upload-error-color, var(--fg-danger)); --attachment-border-error: var(--file-upload-zone-border-invalid, var(--border-danger));
   --attachment-done: var(--file-upload-done-color, var(--fg-success)); --attachment-focus-ring: var(--file-upload-focus-ring, var(--focus-ring));
 }

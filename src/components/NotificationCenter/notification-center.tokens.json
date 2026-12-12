@@ -24,7 +24,7 @@
       },
       "description": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "A notification's description and time (4.5:1 on the drawer).",
         "$extensions": {
           "com.serupa": {

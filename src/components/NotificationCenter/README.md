@@ -120,7 +120,7 @@ Each is an optional override: set it on the page, a container or one Notificatio
 | --- | --- | --- |
 | `--notification-center-unread` | `accent` | The unread dot (3:1 on the drawer). |
 | `--notification-center-divider` | `separator` | The line between notifications. |
-| `--notification-center-description` | `fg-muted` | A notification's description and time (4.5:1 on the drawer). |
+| `--notification-center-description` | `fg-secondary` | A notification's description and time (4.5:1 on the drawer). |
 | `--notification-center-icon-info` | `fg-info` | The info tone's icon. |
 | `--notification-center-icon-success` | `fg-success` | The success tone's icon. |
 | `--notification-center-icon-warning` | `fg-warning` | The warning tone's icon. |

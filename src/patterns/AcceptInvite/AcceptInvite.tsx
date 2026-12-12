@@ -150,7 +150,7 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
                     The invite went to {invite.email}, and you’re signed in as {signedInAs}. Joining adds {signedInAs}.
                   </Alert>
                 ) : null}
-                <p className="m-0 text-sm text-fg-muted">
+                <p className="m-0 text-sm text-fg-secondary">
                   Joining as <strong className="wrap-anywhere">{signedInAs}</strong>. <Link href="#switch">Use another account</Link>
                 </p>
                 {failed ? <Alert tone="danger">Couldn’t join {invite.workspace}. Nothing has changed; try again.</Alert> : null}

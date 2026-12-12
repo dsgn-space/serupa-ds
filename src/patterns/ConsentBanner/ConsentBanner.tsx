@@ -116,7 +116,7 @@ export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps
         <Stack gap={6}>
           <div className="flex flex-col gap-2">
             <Heading level={1}>Garden tools that last</Heading>
-            <p className="m-0 text-fg-muted">Spades, forks and shears made to be mended, not thrown away. <Link href="#shop">Shop the range</Link> or <Link href="#repairs">book a repair</Link>.</p>
+            <p className="m-0 text-fg-secondary">Spades, forks and shears made to be mended, not thrown away. <Link href="#shop">Shop the range</Link> or <Link href="#repairs">book a repair</Link>.</p>
           </div>
           <Card as="section" aria-labelledby={`${SETTINGS}-title`} id={SETTINGS} className="flex flex-col gap-4">
             <Heading level={2} size="lg" id={`${SETTINGS}-title`}>Cookie settings</Heading>

@@ -124,19 +124,19 @@ export function ProductCard({ product: p, currency, onAddToCart, headingLevel = 
       <Heading level={headingLevel} size="base" id={nameId}><Link href={p.href}>{p.name}</Link></Heading>
       <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <span className="text-lg font-semibold">{money(p.price)}</span>
-        {sale && <span className="text-sm text-fg-muted">{l.was} <del>{money(p.was!)}</del></span>}
+        {sale && <span className="text-sm text-fg-secondary">{l.was} <del>{money(p.was!)}</del></span>}
         {sale && <Badge tone="danger">{l.off(Math.floor(Number(((1 - p.price / p.was!) * 100).toFixed(6))))}</Badge>}
       </p>
       {p.rating !== undefined && (
         // A <div>, since Rating is one: inside a <p>, server HTML would end the <p> there and hydrating wouldn't match.
-        <div className="flex flex-wrap items-center gap-2 text-sm text-fg-muted">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-fg-secondary">
           <Rating readOnly value={p.rating} size="sm" aria-label={l.rating} />
           {p.reviews !== undefined && <span>{l.reviews(p.reviews, formatNumber(p.reviews, locale))}</span>}
         </div>
       )}
       <div className="mt-auto">
         {p.soldOut
-          ? <p className="text-sm font-semibold text-fg-muted">{l.soldOut}</p>
+          ? <p className="text-sm font-semibold text-fg-secondary">{l.soldOut}</p>
           : <Button className="w-full" variant="secondary" loading={busy} onClick={add}
               aria-label={`${l.addToCart}, ${p.name}`}>{l.addToCart}</Button>}
       </div>

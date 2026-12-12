@@ -54,7 +54,7 @@
       },
       "line": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "The line to sign on (3:1 on bg).",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "hint": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The how-to text under the switch (4.5:1).",
         "$extensions": {
           "com.serupa": {

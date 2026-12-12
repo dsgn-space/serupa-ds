@@ -24,7 +24,7 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The language and the line numbers (4.5:1 on bg). A marked line's number takes the text color.",
         "$extensions": {
           "com.serupa": {

@@ -74,7 +74,7 @@ Each is an optional override: set it on the page, a container or one element. Th
 | Token | Default | Use |
 | --- | --- | --- |
 | `--text-color` | `fg` | tone="neutral". |
-| `--text-color-muted` | `fg-muted` | tone="muted": secondary text (4.5:1 on surface). |
+| `--text-color-muted` | `fg-secondary` | tone="muted": secondary text (4.5:1 on surface). |
 | `--text-color-primary` | `fg-accent` | tone="primary". |
 | `--text-color-danger` | `fg-danger` | tone="danger": error text (4.5:1 on surface and danger-subtle). |
 <!-- token-table:end -->

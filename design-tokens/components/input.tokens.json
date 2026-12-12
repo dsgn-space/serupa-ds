@@ -54,7 +54,7 @@
       },
       "placeholder": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "Placeholder text",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "icon-color": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "Left and right icons",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "affix": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The `prefix` and `suffix` text",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "count": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The character count",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "action": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "An icon action's icon (3:1 on the field).",
         "$extensions": {
           "com.serupa": {
@@ -204,7 +204,7 @@
       },
       "rejected-color": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The line under a DatePicker, DateRangePicker, TimePicker or NumberInput saying why typed text was put back.",
         "$extensions": {
           "com.serupa": {

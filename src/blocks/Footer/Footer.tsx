@@ -107,7 +107,7 @@ export function Footer({ groups, languages = [], language, onLanguageChange, the
             ) : null}
           </div>
         ) : null}
-        <div className="border-t border-border pt-6 text-sm text-fg-muted">{legal}</div>
+        <div className="border-t border-border pt-6 text-sm text-fg-secondary">{legal}</div>
       </Container>
     </footer>
   );

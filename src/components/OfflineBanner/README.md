@@ -80,7 +80,7 @@ Each is an optional override: set it on the page, a container or one OfflineBann
 | `--offline-banner-bg` | `bg-overlay` | The bar's background. |
 | `--offline-banner-border-color` | `separator` | Its border. |
 | `--offline-banner-text` | `fg` | The words (4.5:1 on bg). |
-| `--offline-banner-icon` | `fg-muted` | The icon while offline (3:1 on bg). |
+| `--offline-banner-icon` | `fg-tertiary` | The icon while offline (3:1 on bg). |
 | `--offline-banner-icon-online` | `fg-success` | The icon once it's back online (3:1 on bg). |
 | `--offline-banner-shadow` | `elevation-overlay` | Its shadow, which lifts it off the page. |
 | `--offline-banner-radius` | `radius-surface` | The corners (8px). |

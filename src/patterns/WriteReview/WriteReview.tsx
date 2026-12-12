@@ -111,7 +111,7 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
               <Image src={product.image} alt="" ratio="square" rounded className="w-16 shrink-0" />
               <div className="min-w-0">
                 <p className="m-0 font-semibold wrap-break-word">{product.name}</p>
-                <p className="m-0 text-sm text-fg-muted">Bought <FormattedDate value={product.bought} dateStyle="long" /></p>
+                <p className="m-0 text-sm text-fg-secondary">Bought <FormattedDate value={product.bought} dateStyle="long" /></p>
               </div>
             </Card>
             {sent ? (
@@ -123,7 +123,7 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
             ) : (
               <form onSubmit={send} noValidate aria-label="Your review" className="flex flex-col gap-4">
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-fg-muted">Fields marked * are required.</p>
+                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
                 <Field label="How many stars?" error={problems.stars} required>
                   <Rating id="review-stars" size="lg" value={r.stars} onValueChange={(v) => edit({ stars: v })} />
                 </Field>

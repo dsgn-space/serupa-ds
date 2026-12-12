@@ -60,12 +60,12 @@ Each is an optional override: set it on the page, a container or one Prose. The 
 | `--prose-text` | `fg` | The body text (4.5:1 on the page). |
 | `--prose-heading` | `fg` | Headings. |
 | `--prose-link-visited` | `fg-link-visited` | A visited link: a shade apart from primary, 4.5:1 on the page in every theme. |
-| `--prose-marker` | `fg-muted` | List bullets and numbers. |
-| `--prose-quote-text` | `fg-muted` | A blockquote's text. |
+| `--prose-marker` | `fg-secondary` | List bullets and numbers. |
+| `--prose-quote-text` | `fg-secondary` | A blockquote's text. |
 | `--prose-quote-border` | `separator-strong` | The bar at a blockquote's start. |
 | `--prose-code-bg` | `bg-sunken` | Behind inline code and code blocks. |
 | `--prose-table-border` | `separator` | The line under each table row. |
-| `--prose-caption` | `fg-muted` | Figure captions, and the alt text of an image that failed to load. |
+| `--prose-caption` | `fg-secondary` | Figure captions, and the alt text of an image that failed to load. |
 | `--prose-quote-border-width` | `border-width-4` | The width of a blockquote's bar (4px). |
 | `--prose-code-radius` | `radius-inner` | Inline code's corners. |
 | `--prose-pre-radius` | `radius-control` | A code block's corners (6px). |

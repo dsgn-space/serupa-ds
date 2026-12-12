@@ -14,7 +14,7 @@
       },
       "source": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "Who said it and where (4.5:1 on the page's surface).",
         "$extensions": {
           "com.serupa": {

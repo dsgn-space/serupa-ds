@@ -33,7 +33,7 @@
 .srp-calendar__menu:focus { outline: none; }
 .srp-calendar__menu:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
 .srp-calendar__grid { border-collapse: collapse; border-spacing: var(--spacing-0); }
-.srp-calendar__grid th { width: var(--srp-cal-day); height: var(--srp-cal-day); padding: var(--spacing-0); color: var(--calendar-weekday-color, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); text-align: center; }
+.srp-calendar__grid th { width: var(--srp-cal-day); height: var(--srp-cal-day); padding: var(--spacing-0); color: var(--calendar-weekday-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); text-align: center; }
 .srp-calendar__grid td { padding: var(--spacing-0); text-align: center; }
 .srp-calendar__grid tbody tr + tr td { padding-block-start: var(--srp-cal-row-gap); }
 /* The heading (Calendar.tsx): the month and year as a button that opens the year's months, and there the year, which
@@ -44,7 +44,7 @@
   background: transparent; color: var(--calendar-title-color, var(--fg)); font: inherit; font-weight: var(--calendar-title-weight, var(--font-semibold)); font-variant-numeric: tabular-nums;
   white-space: nowrap; cursor: var(--cursor-interactive); touch-action: manipulation; transition: background-color var(--motion-hover) var(--ease-move);
 }
-.srp-calendar__heading-icon { color: var(--calendar-weekday-color, var(--fg-muted)); font-size: var(--spacing-4); }
+.srp-calendar__heading-icon { color: var(--calendar-weekday-color, var(--fg-secondary)); font-size: var(--spacing-4); }
 @media (hover: hover) { button.srp-calendar__heading:hover { background: var(--calendar-day-bg-hover, var(--bg-neutral)); } }
 button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed, var(--fill)); }
 .srp-calendar__heading--static { cursor: default; }
@@ -76,7 +76,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 .srp-calendar__period:where([data-disabled]) { color: var(--calendar-text-disabled, var(--fg-tertiary)); text-decoration: line-through; cursor: var(--cursor-disabled); }
 /* weekNumbers: a narrow column of week numbers before the days, which take its width off their share of a narrow screen. */
 .srp-calendar--weeks { --srp-cal-weeks: var(--calendar-week-width, var(--spacing-7)); }
-.srp-calendar__grid .srp-calendar__week { width: var(--srp-cal-weeks); color: var(--calendar-week-color, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-normal); font-variant-numeric: tabular-nums; text-align: center; }
+.srp-calendar__grid .srp-calendar__week { width: var(--srp-cal-weeks); color: var(--calendar-week-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-normal); font-variant-numeric: tabular-nums; text-align: center; }
 .srp-calendar__grid tbody tr + tr th.srp-calendar__week { padding-block-start: var(--srp-cal-row-gap); }
 .srp-calendar__day {
   display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: var(--srp-cal-day); height: var(--srp-cal-day);
@@ -87,7 +87,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 .srp-calendar__day:active:not([aria-disabled="true"], [data-selected], .srp-calendar__day--in-range) { background: var(--calendar-day-bg-pressed, var(--fill)); }
 .srp-calendar__day:focus { outline: none; }
 .srp-calendar__day:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--focus-ring)); outline-offset: var(--spacing-0); }
-.srp-calendar__day:where([data-outside]) { color: var(--calendar-outside-color, var(--fg-muted)); }
+.srp-calendar__day:where([data-outside]) { color: var(--calendar-outside-color, var(--fg-secondary)); }
 @media (hover: hover) { .srp-calendar__day:where([data-outside]):hover:not([aria-disabled="true"]) { color: var(--calendar-outside-color-hover, var(--fg)); } }   /* muted text would drop under 4.5:1 on the hover fill */
 .srp-calendar__day:where([data-today]) { color: var(--calendar-today-color, var(--fg-accent)); font-weight: var(--calendar-today-weight, var(--font-normal)); }
 /* Today is set apart by its color alone, as Diki decided: no dot, no underline. aria-current="date" names it to a screen

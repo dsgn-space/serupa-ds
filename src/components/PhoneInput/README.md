@@ -128,7 +128,7 @@ The box and the number use Input's tokens. These style the country part; each is
 | Token | Default | Use |
 | --- | --- | --- |
 | `--phone-input-dial` | `fg` | The calling code (4.5:1 on the field). |
-| `--phone-input-chevron` | `fg-muted` | The chevron (3:1 on the field). |
+| `--phone-input-chevron` | `fg-tertiary` | The chevron (3:1 on the field). |
 | `--phone-input-divider` | `separator-strong` | The line between the country part and the number: the field's own edge color. |
 | `--phone-input-bg-hover` | `bg-control-hover` | The country part's background on hover, as the other buttons inside fields. |
 | `--phone-input-bg-pressed` | `bg-control-pressed` | The country picker's background while it's held down, one step past hover. |
@@ -137,7 +137,7 @@ The box and the number use Input's tokens. These style the country part; each is
 | `--phone-input-option-color` | `fg` | A country's name, the search text, and the calling code of the highlighted country. |
 | `--phone-input-option-bg-active` | `fill-secondary` | The highlighted country (hover or arrow keys). |
 | `--phone-input-option-indicator` | `fg` | The 2px bar at the highlighted country's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
-| `--phone-input-muted` | `fg-muted` | A country's calling code in the list, the search icon and the no-match message. |
+| `--phone-input-muted` | `fg-secondary` | A country's calling code in the list, the search icon and the no-match message. |
 | `--phone-input-focus-ring` | `focus-ring` | The box's focus ring while the country button has keyboard focus (the field's own is Input's). |
 | `--phone-input-gap` | `spacing-1` | Space around the chevron (4px). |
 | `--phone-input-offset` | `spacing-1` | The gap between the box and the country list (4px). |

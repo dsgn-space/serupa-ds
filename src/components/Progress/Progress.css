@@ -23,7 +23,7 @@
 .srp-progress--bar { display: flex; flex-direction: column; gap: var(--progress-gap, var(--spacing-1\.5)); width: var(--sizing-full); }
 .srp-progress__header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--spacing-3); }   /* a value that doesn't fit beside the label goes under it, rather than squeezing the label mid-word */
 .srp-progress__label { font-weight: var(--progress-label-weight, var(--font-medium)); min-width: var(--spacing-0); overflow-wrap: anywhere; }
-.srp-progress__value { color: var(--progress-value-color, var(--fg-muted)); font-variant-numeric: tabular-nums; }
+.srp-progress__value { color: var(--progress-value-color, var(--fg-secondary)); font-variant-numeric: tabular-nums; }
 .srp-progress__header .srp-progress__value { flex-shrink: 0; margin-inline-start: auto; }
 .srp-progress--bar .srp-progress__track {
   position: relative; overflow: hidden; height: var(--srp-progress-h);

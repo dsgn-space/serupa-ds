@@ -150,7 +150,7 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | `--radio-border-pressed` | `border-control-pressed` | The unchecked circle's border while held down, one step past border-hover. |
 | `--radio-dot-color` | `fg-on-accent` | The dot |
 | `--radio-label-color` | `fg` | The label |
-| `--radio-description-color` | `fg-muted` | The description |
+| `--radio-description-color` | `fg-secondary` | The description |
 | `--radio-focus-ring` | `focus-ring` | The focus ring |
 | `--radio-invalid` | `border-danger` | Border and focus ring when invalid |
 | `--radio-card-bg` | `bg-raised` | A card radio's background. |

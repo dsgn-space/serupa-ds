@@ -30,7 +30,7 @@
 .srp-accordion__trigger[aria-disabled="true"] { cursor: default; }
 /* A word longer than the line (a German compound, a URL) breaks instead of pushing the page sideways (WCAG 1.4.10). */
 .srp-accordion__title { text-wrap: balance; min-width: var(--spacing-0); overflow-wrap: anywhere; }
-.srp-accordion__icon.srp-icon { flex-shrink: 0; color: var(--accordion-icon-color, var(--fg-muted)); font-size: var(--accordion-icon-size, var(--spacing-5)); transition: rotate var(--accordion-duration, var(--motion-change-md)) var(--ease-move); }
+.srp-accordion__icon.srp-icon { flex-shrink: 0; color: var(--accordion-icon-color, var(--fg-tertiary)); font-size: var(--accordion-icon-size, var(--spacing-5)); transition: rotate var(--accordion-duration, var(--motion-change-md)) var(--ease-move); }
 .srp-accordion__item:where([data-state="open"]) > .srp-accordion__heading .srp-accordion__icon { rotate: var(--srp-accordion-turn); }
 /* Motion (EH2): the content unfolds on the compositor while Accordion.tsx grows or shrinks the panel's height over
    the same time (the one layout animated on purpose, so what's below slides instead of jumping). Open: shown at once, then it fades in and (unless reduced motion asks
@@ -57,7 +57,7 @@
 .srp-accordion__panel:where(.srp-accordion__item:not([data-state="open"]) > *):has(> .srp-accordion__clip > .srp-accordion__content[hidden="until-found"]) { visibility: visible; content-visibility: visible; transition: none; }
 .srp-accordion__content[hidden="until-found"] { padding-block: var(--spacing-0); }
 .srp-accordion__clip { min-height: var(--spacing-0); overflow: hidden; }
-.srp-accordion__content { overflow-wrap: anywhere; padding-bottom: var(--accordion-padding-y, var(--space-content)); color: var(--accordion-content-color, var(--fg-muted)); font-size: var(--accordion-content-size, var(--text-sm)); line-height: var(--text-sm--line-height); }
+.srp-accordion__content { overflow-wrap: anywhere; padding-bottom: var(--accordion-padding-y, var(--space-content)); color: var(--accordion-content-color, var(--fg-secondary)); font-size: var(--accordion-content-size, var(--text-sm)); line-height: var(--text-sm--line-height); }
 .srp-accordion--card .srp-accordion__content { padding-inline: var(--accordion-padding-x, var(--spacing-4)); }
 @media (prefers-reduced-motion: reduce) { .srp-accordion__icon.srp-icon { transition: none; } }
 }

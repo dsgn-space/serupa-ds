@@ -341,12 +341,12 @@ describe('CascadeSelect', () => {
   test('contrast in every theme: text and placeholder 4.5:1 on the field, chevron 3:1, the soft border 1.3:1; option text, level names and notes 4.5:1 on the panel and on the highlight; the check 3:1', () => {
     expect(lowContrast([
       ['text', 'var(--fg)', 'var(--bg-control)', 4.5],
-      ['placeholder', 'var(--fg-muted)', 'var(--bg-control)', 4.5],
-      ['chevron', 'var(--fg-muted)', 'var(--bg-control)', 3],
+      ['placeholder', 'var(--fg-secondary)', 'var(--bg-control)', 4.5],
+      ['chevron', 'var(--fg-tertiary)', 'var(--bg-control)', 3],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border-control)', 'var(--bg-control)', 1.3],
       ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border-control)', 'var(--bg-raised)', 1.3],
       ['option', 'var(--fg)', 'var(--bg-overlay)', 4.5],
-      ['level', 'var(--fg-muted)', 'var(--bg-overlay)', 4.5],
+      ['level', 'var(--fg-secondary)', 'var(--bg-overlay)', 4.5],
       ['highlighted', 'var(--fg)', 'var(--accent-subtle)', 4.5],
       ['hovered', 'var(--fg)', 'var(--bg-sunken)', 4.5],
       ['check', 'var(--fg-accent)', 'var(--bg-overlay)', 3],

@@ -4,7 +4,7 @@
     "color": {
       "status": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The line under the months that says what to pick next, and the range once it's picked (4.5:1 on the page).",
         "$extensions": {
           "com.serupa": {

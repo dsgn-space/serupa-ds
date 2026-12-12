@@ -91,7 +91,7 @@ Each is an optional override: set it on the page, a container or one TransferLis
 | --- | --- | --- |
 | `--transfer-list-side-bg` | `bg-raised` | Each list's background. |
 | `--transfer-list-side-border` | `separator` | Each list's border. |
-| `--transfer-list-muted-text` | `fg-muted` | A list's count and its "None" (4.5:1 on side-bg). |
+| `--transfer-list-muted-text` | `fg-secondary` | A list's count and its "None" (4.5:1 on side-bg). |
 | `--transfer-list-side-radius` | `radius-surface` | Each list's corners (8px). |
 | `--transfer-list-side-padding` | `spacing-3` | Space inside each list (12px). |
 | `--transfer-list-side-max-height` | `spacing-60` | How tall a list grows before it scrolls (240px). |

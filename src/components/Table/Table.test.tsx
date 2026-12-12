@@ -128,7 +128,7 @@ describe('Table', () => {
   test('header: surface-muted, muted text, font-medium; align="end": right-aligned, tabular digits', async () => {
     await setup();
     const h = css(q('#tdef th')), e = css(q('#tdef td.srp-table__cell--end'));
-    expect([h.backgroundColor, h.color, h.fontWeight]).toEqual([bg('var(--bg-sunken)'), color('var(--fg-muted)'), '500']);
+    expect([h.backgroundColor, h.color, h.fontWeight]).toEqual([bg('var(--bg-sunken)'), color('var(--fg-secondary)'), '500']);
     expect([e.textAlign, e.fontVariantNumeric]).toEqual(['end', 'tabular-nums']);
   });
 

@@ -18,7 +18,7 @@
 .srp-meter--danger { --srp-meter-fill: var(--meter-fill-poor, var(--bg-danger)); --srp-meter-edge: transparent; }
 .srp-meter__header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--spacing-3); }   /* a value that doesn't fit beside the label goes under it, rather than squeezing the label mid-word */
 .srp-meter__label { font-weight: var(--meter-label-weight, var(--font-medium)); min-width: var(--spacing-0); overflow-wrap: anywhere; }
-.srp-meter__value { margin-inline-start: auto; color: var(--meter-value-color, var(--fg-muted)); font-variant-numeric: tabular-nums; }
+.srp-meter__value { margin-inline-start: auto; color: var(--meter-value-color, var(--fg-secondary)); font-variant-numeric: tabular-nums; }
 /* The track is the shared light gray track, the level Apple's controls use. Every fill color is 3:1 against the page;
    on the track, success, warning and danger fills can be under 3:1, a choice made for the lighter look. */
 .srp-meter__track { position: relative; overflow: hidden; height: var(--srp-meter-h); border-radius: var(--meter-radius, var(--radius-pill)); background: var(--meter-track, var(--bg-control-sunken));

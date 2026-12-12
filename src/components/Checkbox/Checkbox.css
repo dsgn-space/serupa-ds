@@ -65,7 +65,7 @@
 .srp-checkbox__input:user-invalid { --srp-checkbox-bd: var(--checkbox-invalid, var(--border-danger)); --srp-checkbox-ring: var(--checkbox-invalid, var(--border-danger)); }
 @media (hover: hover) { .srp-checkbox:hover .srp-checkbox__input:user-invalid { --srp-checkbox-bd: var(--checkbox-invalid, var(--border-danger)); --srp-checkbox-ring: var(--checkbox-invalid, var(--border-danger)); } }
 .srp-checkbox__text { display: flex; flex-direction: column; min-width: var(--spacing-0); overflow-wrap: anywhere; }
-.srp-checkbox__description { color: var(--checkbox-description-color, var(--fg-muted)); }
+.srp-checkbox__description { color: var(--checkbox-description-color, var(--fg-secondary)); }
 /* Read-only: no pointer cursor or hover, since a click won't change it. */
 .srp-checkbox:where([data-readonly]) { cursor: default; }
 /* Disabled, by its own prop or a disabled fieldset (Field group). */

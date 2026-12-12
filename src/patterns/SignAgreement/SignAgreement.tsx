@@ -129,7 +129,7 @@ export function SignAgreement({ title = 'Design work agreement', children = demo
                 </Field>
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t send your signature. Try again; nothing is lost.</Alert> : null}
-                  <p className="m-0 text-sm text-fg-muted">Signing here is the same as signing on paper.</p>
+                  <p className="m-0 text-sm text-fg-secondary">Signing here is the same as signing on paper.</p>
                   <Button type="submit" loading={busy}>Sign the agreement</Button>
                 </div>
               </form>

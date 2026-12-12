@@ -159,7 +159,7 @@ Each is an optional override: set it on the page, a container or one dialog. The
 | `--dialog-text` | `fg` | The panel's text: the body and the footer. |
 | `--dialog-overlay` | `backdrop` | The dimmed backdrop over the page. |
 | `--dialog-title-color` | `fg` | The title. |
-| `--dialog-description-color` | `fg-muted` | The description under the title (4.5:1 on surface). |
+| `--dialog-description-color` | `fg-secondary` | The description under the title (4.5:1 on surface). |
 | `--dialog-focus-ring` | `focus-ring` | The keyboard focus ring of a body that scrolls. |
 | `--dialog-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 | `--dialog-shadow` | `elevation-modal` | The panel's shadow. |

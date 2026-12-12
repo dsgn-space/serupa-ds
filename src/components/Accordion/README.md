@@ -111,8 +111,8 @@ Each is an optional override: set it on the page, a container or one accordion. 
 | --- | --- | --- |
 | `--accordion-border` | `separator` | The lines between items, and the frame of variant="card". |
 | `--accordion-title-color` | `fg` | An item's title. |
-| `--accordion-content-color` | `fg-muted` | An item's content (4.5:1 on surface). |
-| `--accordion-icon-color` | `fg-muted` | The chevron. |
+| `--accordion-content-color` | `fg-secondary` | An item's content (4.5:1 on surface). |
+| `--accordion-icon-color` | `fg-tertiary` | The chevron. |
 | `--accordion-bg` | `bg-raised` | The background of variant="card". |
 | `--accordion-focus-ring` | `focus-ring` | The keyboard focus ring. |
 | `--accordion-trigger-bg-pressed` | `fill` | A title's fill while it's held down. |

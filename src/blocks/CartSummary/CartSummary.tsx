@@ -208,7 +208,7 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
                 {item.href
                   ? <Link href={item.href} id={`${base}-${item.id}`} className="font-semibold">{item.name}</Link>
                   : <span id={`${base}-${item.id}`} tabIndex={-1} className="font-semibold outline-none">{item.name}</span>}
-                <span className="text-sm text-fg-muted">{l.each(money(item.price))}</span>
+                <span className="text-sm text-fg-secondary">{l.each(money(item.price))}</span>
               </div>
               <div className="flex items-center gap-2">
                 <NumberInput className="w-32" size="sm" aria-label={l.quantity(item.name)} value={item.quantity} min={1} max={item.max}

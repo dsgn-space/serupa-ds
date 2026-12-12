@@ -14,7 +14,7 @@
   inset: 0;
   z-index: var(--watermark-z, var(--z-10));
   font-size: var(--watermark-font-size, var(--text-2xl));
-  background-color: var(--watermark-text, var(--fg-muted));
+  background-color: var(--watermark-text, var(--fg-secondary));
   opacity: var(--watermark-opacity, var(--opacity-5));
   mask-image: var(--srp-watermark-image);
   mask-repeat: repeat;

@@ -159,7 +159,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
             </div>
             {list.length ? (
               <>
-                <p id="compare-rows" role="status" className="m-0 text-sm text-fg-muted">
+                <p id="compare-rows" role="status" className="m-0 text-sm text-fg-secondary">
                   {showDiff ? `${formatNumber(rows.length, locale)} of ${formatNumber(features.length, locale)} features differ` : `All ${formatNumber(features.length, locale)} features`}
                 </p>
                 <Table caption="The products side by side, a feature in each row" hideCaption layout="fixed" pinStart>
@@ -183,7 +183,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
                         <TableHeaderCell scope="row">{f.label}</TableHeaderCell>
                         {list.map((p) => {
                           const v = p.values[f.key];
-                          return <TableCell key={p.id} className={v === null || v === undefined ? 'text-fg-muted' : undefined}>{valueWords(v, f, locale)}</TableCell>;
+                          return <TableCell key={p.id} className={v === null || v === undefined ? 'text-fg-secondary' : undefined}>{valueWords(v, f, locale)}</TableCell>;
                         })}
                       </TableRow>
                     ))}

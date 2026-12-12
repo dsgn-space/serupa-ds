@@ -4,8 +4,8 @@
     "color": {
       "text": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
-        "$description": "The mark's color, drawn at `opacity` (text over it keeps 4.5:1).",
+        "$value": "{color.fg-secondary}",
+        "$description": "The mark's color, drawn at `opacity` (text over it keeps 3:1).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--watermark-text"

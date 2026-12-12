@@ -57,7 +57,7 @@ export const Intrinsic: Story = {
     <Center intrinsic centerText maxWidth="container-xl" className="py-12">
       <Stack gap={4} align="center">
         <Heading level={1} size="2xl">Page not found</Heading>
-        <p className="m-0 text-fg-muted">The page may have moved, or the link has a typo in it.</p>
+        <p className="m-0 text-fg-secondary">The page may have moved, or the link has a typo in it.</p>
         <Button>Go to the home page</Button>
       </Stack>
     </Center>

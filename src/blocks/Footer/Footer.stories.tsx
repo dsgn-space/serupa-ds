@@ -18,7 +18,7 @@ const languages = [{ value: 'en', label: 'English' }, { value: 'id', label: 'Bah
 
 function Page({ children }: { children: React.ReactNode }) {
   return <div className="flex min-h-screen flex-col bg-bg-sunken text-fg"><SkipLink />
-    <main id="main" className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 py-10 outline-none"><Heading level={1}>Acme</Heading><p className="text-fg-muted">The page’s own content goes here.</p></main>
+    <main id="main" className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 py-10 outline-none"><Heading level={1}>Acme</Heading><p className="text-fg-secondary">The page’s own content goes here.</p></main>
     {children}</div>;
 }
 

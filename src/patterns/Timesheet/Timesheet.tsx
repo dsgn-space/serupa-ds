@@ -203,7 +203,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
                   {dates.map((d, i) => (
                     <TableHeaderCell key={i} align="end">
                       <abbr title={dayLong[i]} className="no-underline">{d.toLocaleDateString(locale, { weekday: 'short' })}</abbr>
-                      <span className="block font-normal text-fg-muted">{d.toLocaleDateString(locale, { day: 'numeric', month: 'short' })}</span>
+                      <span className="block font-normal text-fg-secondary">{d.toLocaleDateString(locale, { day: 'numeric', month: 'short' })}</span>
                     </TableHeaderCell>
                   ))}
                   <TableHeaderCell align="end">Total</TableHeaderCell>

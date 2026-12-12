@@ -72,7 +72,7 @@
    off switch still reads as off. Focused, the focus ring outside it turns danger too. */
 .srp-switch:where([data-invalid]) .srp-switch__input { --srp-switch-ring: var(--switch-invalid, var(--bg-danger)); box-shadow: 0 0 0 var(--border-width-2) var(--switch-invalid, var(--bg-danger)); }
 .srp-switch__text { display: flex; flex-direction: column; min-width: var(--spacing-0); overflow-wrap: anywhere; }
-.srp-switch__description { color: var(--switch-description-color, var(--fg-muted)); }
+.srp-switch__description { color: var(--switch-description-color, var(--fg-secondary)); }
 /* Read-only: no pointer cursor or hover, since a click won't flip it. */
 .srp-switch:where([data-readonly]) { cursor: default; }
 /* Pressed: while the row is held (pointer, or Space on the switch) the track takes its held color, a step past

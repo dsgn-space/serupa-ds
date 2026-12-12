@@ -235,7 +235,7 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
             </li>
           ))}
         </ul>
-      ) : shown.length === 0 ? <p className="text-sm text-fg-muted">{l.noComments}</p> : (
+      ) : shown.length === 0 ? <p className="text-sm text-fg-secondary">{l.noComments}</p> : (
         <ol role="list" className="m-0 flex list-none flex-col gap-4 p-0">
           {shown.map((c) => (
             <li key={c.id}>
@@ -244,7 +244,7 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <p id={`${id}${c.id}-who`} className="text-sm">
                     <strong className="font-semibold">{c.author.name}</strong>{' '}
-                    <span className="text-fg-muted"><RelativeTime date={c.date} />{c.edited && <>, {l.edited}</>}</span>
+                    <span className="text-fg-secondary"><RelativeTime date={c.date} />{c.edited && <>, {l.edited}</>}</span>
                   </p>
                   {editing === c.id ? (
                     <form onSubmit={save(c)} className="flex flex-col gap-2">

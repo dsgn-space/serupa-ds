@@ -122,10 +122,10 @@ Each is an optional override: set it on the page, a container or one calendar. T
 | `--calendar-menu-border` | `separator-strong` | The Month and Year menus' border (`monthYearPicker`). |
 | `--calendar-menu-bg` | `bg-control` | The Month and Year menus' fill (`monthYearPicker`). |
 | `--calendar-presets-border` | `separator` | The line between the days and the `presets` shortcuts. |
-| `--calendar-weekday-color` | `fg-muted` | The weekday names (4.5:1 on surface). |
-| `--calendar-week-color` | `fg-muted` | The week numbers, with weekNumbers (4.5:1 on surface). |
+| `--calendar-weekday-color` | `fg-secondary` | The weekday names (4.5:1 on surface). |
+| `--calendar-week-color` | `fg-secondary` | The week numbers, with weekNumbers (4.5:1 on surface). |
 | `--calendar-day-color` | `fg` | Days of the shown month. |
-| `--calendar-outside-color` | `fg-muted` | Days of the months before and after. |
+| `--calendar-outside-color` | `fg-secondary` | Days of the months before and after. |
 | `--calendar-outside-color-hover` | `fg` | A day of the months before and after, under the pointer: full text, so it keeps 4.5:1 on the hover fill. |
 | `--calendar-day-bg-hover` | `bg-neutral` | A day or preset under the pointer, as Pagination's pages. |
 | `--calendar-day-bg-pressed` | `fill` | A day while it's pressed, one step past hover. |

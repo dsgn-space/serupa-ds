@@ -64,7 +64,7 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "Icons, shortcuts and group labels (4.5:1 on surface; the highlighted item's shortcut turns to item-color).",
         "$extensions": {
           "com.serupa": {

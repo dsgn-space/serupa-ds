@@ -54,7 +54,7 @@
       },
       "ellipsis": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The … between page ranges (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "summary": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The summary with total and pageSize, \"21–30 of 245\" (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {

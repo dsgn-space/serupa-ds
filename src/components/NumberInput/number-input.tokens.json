@@ -4,7 +4,7 @@
     "color": {
       "stepper": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "The − and + icons (3:1 on the field).",
         "$extensions": {
           "com.serupa": {

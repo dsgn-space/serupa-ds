@@ -14,7 +14,7 @@
       },
       "placeholder": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The placeholder when the text is empty.",
         "$extensions": {
           "com.serupa": {
@@ -34,21 +34,11 @@
       },
       "icon": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "The pencil.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--inline-edit-icon"
-          }
-        }
-      },
-      "text-muted-shaded": {
-        "$type": "color",
-        "$value": "{color.fg-secondary}",
-        "$description": "The placeholder and pencil icon on the hovered button, where `fg-muted` would fall under 4.5:1 on the shaded fill.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--inline-edit-text-muted-shaded"
           }
         }
       },

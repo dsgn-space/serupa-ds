@@ -54,7 +54,7 @@
       },
       "icon-color": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "The chevrons and item icons.",
         "$extensions": {
           "com.serupa": {

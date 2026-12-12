@@ -14,7 +14,7 @@
       },
       "chevron": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "The chevron (3:1 on the field).",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "A country's calling code in the list, the search icon and the no-match message.",
         "$extensions": {
           "com.serupa": {

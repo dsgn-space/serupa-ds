@@ -127,7 +127,7 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
           <div className="flex flex-wrap items-center justify-between gap-3">
             <SegmentedControl aria-label="Show" value={filter} onValueChange={setFilter}
               options={[{ value: 'all', label: 'All' }, { value: 'unread', label: 'Unread' }]} />
-            <p role="status" className="m-0 text-sm text-fg-muted">{loadFailed ? '' : loading ? 'Loading notifications' : unread ? `${formatNumber(unread, locale)} unread` : 'All caught up'}</p>
+            <p role="status" className="m-0 text-sm text-fg-secondary">{loadFailed ? '' : loading ? 'Loading notifications' : unread ? `${formatNumber(unread, locale)} unread` : 'All caught up'}</p>
           </div>
           {loadFailed ? (
             <EmptyLoadFailed title="Couldn’t load your notifications" onRetry={() => onRetry?.()} headingLevel={2} />
@@ -155,7 +155,7 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
               ); }} />
             </List>
           ) : (
-            <p className="m-0 rounded-lg border border-border bg-bg-raised p-6 text-center text-fg-muted">No unread notifications. You’re all caught up.</p>
+            <p className="m-0 rounded-lg border border-border bg-bg-raised p-6 text-center text-fg-secondary">No unread notifications. You’re all caught up.</p>
           )}
         </Stack>
       </Container>
