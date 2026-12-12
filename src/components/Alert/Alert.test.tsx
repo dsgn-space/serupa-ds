@@ -72,11 +72,11 @@ describe('Alert', () => {
     expect(css(el('def').querySelector(':scope > span[aria-hidden] > [data-icon]')).fontSize).toBe('20px');
   });
 
-  test('title: font-semibold, no margin; actions in a row under the message; backgrounds: each tone\'s color at 8% · 20% (neutral: bg-sunken)', async () => {
+  test('title: font-semibold, no margin; actions in a row under the message; backgrounds: each tone\'s color at 8% · 20% (neutral: fill-tertiary)', async () => {
     await render(<Box><Tones /></Box>);
     const ti = css(tone('info').querySelector(':scope > div > p'));
     expect([ti.fontWeight, ti.marginTop, css(tone('info').querySelector('button')!.parentElement).display]).toEqual(['600', '0px', 'flex']);
-    for (const [t, bg] of [['info', 'var(--info-subtle)'], ['success', 'var(--success-subtle)'], ['warning', 'var(--warning-subtle)'], ['danger', 'var(--danger-subtle)'], ['neutral', 'var(--bg-sunken)']]) {
+    for (const [t, bg] of [['info', 'var(--info-subtle)'], ['success', 'var(--success-subtle)'], ['warning', 'var(--warning-subtle)'], ['danger', 'var(--danger-subtle)'], ['neutral', 'var(--fill-tertiary)']]) {
       expect([t, css(tone(t!)).backgroundColor]).toEqual([t, color(bg!)]);
     }
   });
@@ -124,7 +124,7 @@ describe('Alert', () => {
     expect([low, n]).toEqual([[], 90]);
   });
 
-  test('a link in a tinted alert reads 4.5:1 in every theme, on the page and on bg-sunken: the text color, underlined, since the brand color falls under it on a status tint', async () => {
+  test('a link in an alert reads 4.5:1 in every theme, on the page and on bg-sunken: the text color, underlined, since the brand color falls under it on a status tint', async () => {
     await render(<div id="under" style={{ background: 'var(--bg-sunken)', padding: 8 }}><Box>{TONES.map((t) => <Alert key={t} data-t={t} tone={t} actions={<Link href="#card">Update card</Link>}>{'Message ' + t}</Alert>)}</Box></div>);
     const low: string[] = [];
     for (const th of THEMES) {

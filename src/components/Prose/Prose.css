@@ -51,12 +51,12 @@
   :scope :where(code, kbd:not(.srp-kbd), samp) { font-family: var(--font-mono); font-size: var(--text-sm); }
   :scope :where(:not(pre) > code) {
     padding: var(--spacing-0\.5) var(--spacing-1); border-radius: var(--prose-code-radius, var(--radius-inner));
-    background: var(--prose-code-bg, var(--bg-sunken));
+    background: var(--prose-code-bg, var(--fill-tertiary));
   }
   :scope :where(pre) {
     overscroll-behavior-x: contain;
     overflow-x: auto; padding: var(--prose-pre-padding, var(--spacing-4)); border-radius: var(--prose-pre-radius, var(--radius-control));
-    background: var(--prose-code-bg, var(--bg-sunken)); line-height: var(--text-sm--line-height); white-space: pre; overflow-wrap: normal;
+    background: var(--prose-code-bg, var(--fill-tertiary)); line-height: var(--text-sm--line-height); white-space: pre; overflow-wrap: normal;
     direction: ltr; unicode-bidi: isolate; text-align: start;   /* code reads left to right in every script, so an rtl page doesn't turn run(); into ;()run (GR78) */
   }
   /* A wide table scrolls in its own box (display: block keeps its rows and cells for screen readers in current

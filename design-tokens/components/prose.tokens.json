@@ -64,7 +64,7 @@
       },
       "code-bg": {
         "$type": "color",
-        "$value": "{color.bg-sunken}",
+        "$value": "{color.fill-tertiary}",
         "$description": "Behind inline code and code blocks.",
         "$extensions": {
           "com.serupa": {

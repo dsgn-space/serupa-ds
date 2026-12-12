@@ -184,7 +184,7 @@ Each is an optional override: set it on the page, a container or one table's fra
 | `--table-bg` | `bg-raised` | The table's background. |
 | `--table-text` | `fg` | Cell text. |
 | `--table-border` | `separator` | The frame and the lines between rows. |
-| `--table-header-bg` | `bg-sunken` | The header row's background. |
+| `--table-header-bg` | `fill-tertiary` | The header row's background, laid over the table's own so a sticky header stays opaque: zinc-50 on white, a step lighter in dark. |
 | `--table-header-text` | `fg-secondary` | Header text (4.5:1 on header-bg). |
 | `--table-avatar-bg-shaded` | `bg-neutral-hover` | An Avatar's fill in a hovered, striped or selected row: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade. |
 | `--table-row-bg-hover` | `bg-raised-hover` | A body row on hover, and every other row when striped (muted text keeps 4.5:1). |

@@ -92,7 +92,7 @@ Each is an optional override: set it on the page, a container or one key. The li
 <!-- token-table:start (made from kbd.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--kbd-bg` | `bg-sunken` | A key's background. |
+| `--kbd-bg` | `fill-tertiary` | A key's background. |
 | `--kbd-border` | `separator-strong` | A key's outline, thicker at the bottom like a keycap. |
 | `--kbd-text` | `fg` | The key's label (4.5:1 on bg). |
 | `--kbd-separator` | `fg-secondary` | The + between keys in a combination. |

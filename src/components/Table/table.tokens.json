@@ -34,8 +34,8 @@
       },
       "header-bg": {
         "$type": "color",
-        "$value": "{color.bg-sunken}",
-        "$description": "The header row's background.",
+        "$value": "{color.fill-tertiary}",
+        "$description": "The header row's background, laid over the table's own so a sticky header stays opaque: zinc-50 on white, a step lighter in dark.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--table-header-bg"

@@ -95,11 +95,11 @@ Each is an optional override: set it on the page, a container or one alert. The 
 | `--alert-icon-warning` | `fg-warning` | The icon and the border tint of a warning alert (3:1 on its background). |
 | `--alert-bg-danger` | `danger-subtle` | The background of a danger alert. |
 | `--alert-icon-danger` | `fg-danger` | The icon and the border tint of a danger alert (3:1 on its background). |
-| `--alert-bg-neutral` | `bg-sunken` | The background of a neutral alert. |
+| `--alert-bg-neutral` | `fill-tertiary` | The background of a neutral alert. |
 | `--alert-icon-neutral` | `fg-tertiary` | The icon and the border tint of a neutral alert (3:1 on its background). |
 | `--alert-title-color` | `fg` | The title. |
 | `--alert-text` | `fg` | The message (4.5:1 on every tone's background). |
-| `--alert-link` | `fg` | A link in an info, success, warning or danger alert, underlined (4.5:1 on every tint; the brand color falls under it). |
+| `--alert-link` | `fg` | A link in an alert, underlined (4.5:1 on every tint; the brand color falls under it). |
 
 **Opacity**
 

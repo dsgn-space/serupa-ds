@@ -84,7 +84,7 @@
       },
       "bg-neutral": {
         "$type": "color",
-        "$value": "{color.bg-sunken}",
+        "$value": "{color.fill-tertiary}",
         "$description": "The background of a neutral alert.",
         "$extensions": {
           "com.serupa": {
@@ -125,7 +125,7 @@
       "link": {
         "$type": "color",
         "$value": "{color.fg}",
-        "$description": "A link in an info, success, warning or danger alert, underlined (4.5:1 on every tint; the brand color falls under it).",
+        "$description": "A link in an alert, underlined (4.5:1 on every tint; the brand color falls under it).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--alert-link"
