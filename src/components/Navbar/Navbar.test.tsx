@@ -255,7 +255,7 @@ describe('Navbar', () => {
       <Navbar id="ndark" sticky brand="Docs"><NavbarLink href="#a">A</NavbarLink></Navbar>
       <div style={{ height: '2000px' }} />
     </div>);
-    const n = el('ndark'), lifts = CSS.supports('animation-timeline: scroll()'), paint = (v: string) => { const d = document.createElement('div'); d.style.background = `var(--${v})`; document.body.append(d); const c = css(d).backgroundColor; d.remove(); return c; };
+    const n = el('ndark'), paint = (v: string) => { const d = document.createElement('div'); d.style.background = `var(--${v})`; document.body.append(d); const c = css(d).backgroundColor; d.remove(); return c; };
     try {
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);
