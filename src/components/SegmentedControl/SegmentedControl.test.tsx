@@ -370,7 +370,7 @@ describe('SegmentedControl', () => {
       if (css(el('tc')).backgroundColor !== color('var(--fill-secondary)')) got.push(`${th} track ${css(el('tc')).backgroundColor}`);
       if (th.endsWith('-dark')) {
         const ind = getComputedStyle(el('tc').firstElementChild!, '::after').backgroundColor === 'rgba(0, 0, 0, 0)' ? css(el('tc').firstElementChild).backgroundColor : getComputedStyle(el('tc').firstElementChild!, '::after').backgroundColor;
-        if (ind !== color('var(--bg-neutral-pressed)')) got.push(`${th} indicator ${ind}`);
+        if (ind !== color('var(--fill)')) got.push(`${th} indicator ${ind}`);
         const r = contrast(css(el('tc').querySelectorAll('button')[0]!).color, ind); if (r < 4.5) got.push(`${th} text ${r.toFixed(2)}`);
       }
     }

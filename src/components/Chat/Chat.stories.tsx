@@ -19,7 +19,7 @@ type Story = StoryObj<typeof meta>;
 
 // A fixed moment, so the times read the same in every picture.
 const at = (min: number) => new Date(Date.UTC(2026, 9, 24, 9, 0) + min * 60_000);
-const Frame = ({ children }: { children: React.ReactNode }) => <div className="flex flex-col border border-border rounded-lg" style={{ height: 460, maxWidth: 520 }}>{children}</div>;
+const Frame = ({ children }: { children: React.ReactNode }) => <div className="flex flex-col border border-separator rounded-lg" style={{ height: 460, maxWidth: 520 }}>{children}</div>;
 // The support agent follows Storybook's Content menu (a long name in the worst case).
 const Conversation = (props: { sending?: boolean; failed?: boolean }) => { const name = useName('Rina Kusuma'), Rina = <Avatar size="sm" name={name} />; return <>
   <ChatDivider date={at(0)} />

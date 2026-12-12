@@ -33,7 +33,7 @@
   border: var(--slider-thumb-border-width, var(--border-width-2)) solid var(--slider-thumb-border, var(--accent));
   border-radius: var(--slider-radius, var(--radius-pill));
   /* The field fill is translucent: drawn over the surface behind, so the thumb hides the track under it. */
-  background: linear-gradient(var(--slider-thumb-bg, var(--bg-control)), var(--slider-thumb-bg, var(--bg-control))), var(--slider-thumb-under, var(--surface-behind, var(--bg)));
+  background: linear-gradient(var(--slider-thumb-bg, var(--fill-quaternary)), var(--slider-thumb-bg, var(--fill-quaternary))), var(--slider-thumb-under, var(--surface-behind, var(--bg)));
   box-shadow: var(--slider-thumb-shadow, var(--elevation-part));
   cursor: var(--cursor-grab); transition: scale var(--motion-change-sm) var(--ease-settle);
 }

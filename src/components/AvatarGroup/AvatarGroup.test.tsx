@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, press, withMotion } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, fillOf, layered, press, withMotion } from '../../../tools/test/vitest/helpers';
 import { Avatar, type AvatarSize } from '../Avatar/Avatar';
 import { Tooltip } from '../Tooltip/Tooltip';
 import { AvatarGroup } from './AvatarGroup';
@@ -299,9 +299,9 @@ describe('AvatarGroup token names', () => {
       <AvatarGroup id="tk-old" max={3} onMore={() => {}} style={{ '--avatar-group-more-hover-bg': 'rgb(4, 5, 6)' } as React.CSSProperties}>{people('o')}</AvatarGroup>
     </>);
     await userEvent.hover(more('tk-new')!);
-    await expect.poll(() => css(more('tk-new')!.firstElementChild).backgroundColor).toBe('rgb(1, 2, 3)');
+    await expect.poll(() => css(more('tk-new')!.firstElementChild).backgroundImage).toContain('rgb(1, 2, 3)');
     await userEvent.hover(more('tk-old')!);
-    await expect.poll(() => css(more('tk-old')!.firstElementChild).backgroundColor).not.toBe('rgb(4, 5, 6)');
+    await expect.poll(() => css(more('tk-old')!.firstElementChild).backgroundImage).not.toContain('rgb(4, 5, 6)');
   });
 });
 
@@ -311,14 +311,15 @@ describe('AvatarGroup held state', () => {
     const b = more('held')!;
     const f = () => b.firstElementChild;
     const low = await press(b, async () => {
-      await expect.poll(() => css(f()).backgroundColor).toBe(color('var(--bg-neutral-pressed)'));
+      // Held lays the pressed layer (fill) over the "+N" circle's own fill-secondary, as over every neutral item.
+      await expect.poll(() => fillOf(f()!)).toBe(layered(color('var(--fill)'), color('var(--fill-secondary)')));
       const out: string[] = [];
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);
-        const r = contrast(css(f()).color, css(f()).backgroundColor);
+        const r = contrast(css(f()).color, fillOf(f()!));
         if (r < 4.5) out.push(`${th}: ${r.toFixed(2)}`);
         // pressed was secondary-hover's own zinc-600 in dark, so holding the button changed nothing.
-        if (css(f()).backgroundColor === color('var(--bg-neutral-hover)')) out.push(`${th}: held is the hover fill`);
+        if (fillOf(f()!) === layered(color('var(--fill-secondary)'), color('var(--fill-secondary)'))) out.push(`${th}: held is the hover fill`);
       }
       document.documentElement.removeAttribute('data-theme');
       return out;

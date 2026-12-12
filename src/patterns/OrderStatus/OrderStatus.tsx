@@ -167,7 +167,7 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-raised px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="md" className="py-8 outline-none" id="main">
@@ -205,7 +205,7 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
                   <h2 id="items" className={h2}>Items</h2>
                   <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0">
                     {order.items.map((i) => (
-                      <li key={i.id} className="flex flex-wrap justify-between gap-3 border-b border-border pb-2">
+                      <li key={i.id} className="flex flex-wrap justify-between gap-3 border-b border-separator pb-2">
                         <span>{formatNumber(i.quantity, locale)} × {i.name}</span>
                         <span>{money(i.price * i.quantity)}</span>
                       </li>

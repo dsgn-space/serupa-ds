@@ -14,7 +14,7 @@
       },
       "more-bg": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "The \"+N\" avatar's background.",
         "$extensions": {
           "com.serupa": {
@@ -34,8 +34,8 @@
       },
       "more-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-neutral-hover}",
-        "$description": "The \"+N\" button's background on hover, with `showMore` or `onMore`.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The layer laid over the \"+N\" button on hover, with `showMore` or `onMore`.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--avatar-group-more-bg-hover"
@@ -44,8 +44,8 @@
       },
       "more-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-neutral-pressed}",
-        "$description": "The \"+N\" button's background while it's held down, one step past hover.",
+        "$value": "{color.fill}",
+        "$description": "The layer laid over the \"+N\" button while it's held down, one step past hover.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--avatar-group-more-bg-pressed"

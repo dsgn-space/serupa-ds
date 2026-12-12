@@ -14,7 +14,7 @@
       },
       "bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "A page or arrow on hover.",
         "$extensions": {
           "com.serupa": {

@@ -8,7 +8,7 @@ const tags = ['Design', 'Engineering', 'Finance', 'Legal', 'Marketing', 'Operati
 const meta = {
   title: 'Components/Layout and type/ScrollArea',
   component: ScrollArea,
-  args: { 'aria-label': 'Recent activity', style: { maxHeight: 200, maxWidth: 360, padding: 12, border: '1px solid var(--border)', borderRadius: 8 }, children: lines(12) },
+  args: { 'aria-label': 'Recent activity', style: { maxHeight: 200, maxWidth: 360, padding: 12, border: '1px solid var(--separator)', borderRadius: 8 }, children: lines(12) },
 } satisfies Meta<typeof ScrollArea>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -25,7 +25,7 @@ export const Faded: Story = { args: { fade: true } };
 export const Horizontal: Story = {
   args: {
     orientation: 'horizontal', fade: true, 'aria-label': 'Teams', style: { maxWidth: 320 },
-    children: <div style={{ display: 'flex', gap: 8, width: 'max-content', paddingBlock: 4 }}>{tags.map((t) => <span key={t} style={{ padding: '4px 12px', border: '1px solid var(--border)', borderRadius: 999 }}>{t}</span>)}</div>,
+    children: <div style={{ display: 'flex', gap: 8, width: 'max-content', paddingBlock: 4 }}>{tags.map((t) => <span key={t} style={{ padding: '4px 12px', border: '1px solid var(--separator)', borderRadius: 999 }}>{t}</span>)}</div>,
   },
 };
 
@@ -47,4 +47,4 @@ export const LongText: Story = {
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
 /** Don't: no size, so it never scrolls and pushes the page down instead. */
-export const DontNoSize: Story = { tags: ['!visual'], name: "Don't: leave out the size", args: { style: { maxWidth: 360, padding: 12, border: '1px solid var(--border)', borderRadius: 8 } } };
+export const DontNoSize: Story = { tags: ['!visual'], name: "Don't: leave out the size", args: { style: { maxWidth: 360, padding: 12, border: '1px solid var(--separator)', borderRadius: 8 } } };

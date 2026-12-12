@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg-control}",
+        "$value": "{color.fill-quaternary}",
         "$description": "Background",
         "$extensions": {
           "com.serupa": {
@@ -42,13 +42,13 @@
           }
         }
       },
-      "border-hover": {
+      "bg-hover": {
         "$type": "color",
-        "$value": "{color.border-control-hover}",
-        "$description": "Border on hover",
+        "$value": "{color.fill-secondary}",
+        "$description": "The layer laid over the field on hover, as over every neutral item: fill-secondary.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--input-border-hover"
+            "cssVar": "--input-bg-hover"
           }
         }
       },
@@ -154,7 +154,7 @@
       },
       "action-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-control-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "An icon action's background on hover.",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "action-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-control-pressed}",
+        "$value": "{color.fill}",
         "$description": "An icon action's background while it's held down, one step past hover.",
         "$extensions": {
           "com.serupa": {

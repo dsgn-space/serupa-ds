@@ -14,7 +14,7 @@
       },
       "indicator": {
         "$type": "color",
-        "$value": "{color.bg-control}",
+        "$value": "{color.fill-quaternary}",
         "$description": "The selected segment's background: white in light themes (a dark theme takes indicator-dark).",
         "$extensions": {
           "com.serupa": {
@@ -24,7 +24,7 @@
       },
       "indicator-dark": {
         "$type": "color",
-        "$value": "{color.bg-neutral-pressed}",
+        "$value": "{color.fill}",
         "$description": "The selected segment's background in a dark theme: solid zinc-500, so it stands out on the translucent track as white does in light, whatever surface the control is on, and white text keeps 4.5:1 on it.",
         "$extensions": {
           "com.serupa": {

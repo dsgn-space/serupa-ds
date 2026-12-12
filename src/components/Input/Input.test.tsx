@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { color, css, lowContrast, settle, withMotion, press, THEMES, contrast, disabledLook } from '../../../tools/test/vitest/helpers';
+import { color, css, lowContrast, settle, withMotion, press, THEMES, contrast, disabledLook, fillOf, layered } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { labels as deLabels } from '../../labels/de';
@@ -153,22 +153,21 @@ describe('Input', () => {
     expect([s.outlineWidth, s.outlineColor]).toEqual(['2px', 'rgba(0, 0, 0, 0)']);
   });
 
-  test('hover changes the border', async () => {
+  test('hover lays the hover fill over the field, as over every neutral item; the edge stays separator-strong', async () => {
     await render(<><Input id="h" aria-label="Hover" /><Input id="r" aria-label="Rest" /></>);
     await page.getByRole('textbox', { name: 'Hover' }).hover();
-    await expect.poll(() => css(box('h')).borderTopColor).not.toBe(css(box('r')).borderTopColor);
+    await expect.poll(() => fillOf(box('h'))).toBe(layered(color('var(--fill-secondary)'), css(box('r')).backgroundColor));
+    expect(css(box('h')).borderTopColor).toBe(css(box('r')).borderTopColor);
   });
 
-  test('the hover border is stronger than the resting one, in every theme: separator-strong at rest, border-control-hover under the pointer', async () => {
+  test('a hovered field is a step off a resting one, in every theme: fill-secondary over fill-quaternary', async () => {
     await render(<><Input id="hz" aria-label="Hover" /><Input id="rz" aria-label="Rest" /></>);
     await page.getByRole('textbox', { name: 'Hover' }).hover();
     const seen: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const want = [color('var(--separator-strong)'), color('var(--border-control-hover)')];
-      await expect.poll(() => css(box('hz')).borderTopColor).toBe(color('var(--border-control-hover)'));
-      const [rest, hover] = [css(box('rz')).borderTopColor, css(box('hz')).borderTopColor];
-      if ([rest, hover].join() !== want.join() || contrast(hover, 'var(--bg)') <= contrast(rest, 'var(--bg)')) seen.push(th);
+      await expect.poll(() => fillOf(box('hz'))).toBe(layered(color('var(--fill-secondary)'), color('var(--fill-quaternary)')));
+      if (fillOf(box('hz')) === fillOf(box('rz'))) seen.push(th);
     }
     document.documentElement.removeAttribute('data-theme');
     expect(seen).toEqual([]);
@@ -231,13 +230,13 @@ describe('Input', () => {
 
   test('contrast in every theme: text, placeholder, prefix and suffix 4.5:1 on the field; focus ring and invalid border 3:1, the soft border 1.3:1', () => {
     expect(lowContrast([
-      ['text', 'var(--fg)', 'var(--bg-control)', 4.5],
-      ['placeholder', 'var(--fg-tertiary)', 'var(--bg-control)', 3],
-      ['prefix and suffix', 'var(--fg-secondary)', 'var(--bg-control)', 4.5],
-      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--bg-control)', 1.3],
+      ['text', 'var(--fg)', 'var(--fill-quaternary)', 4.5],
+      ['placeholder', 'var(--fg-tertiary)', 'var(--fill-quaternary)', 3],
+      ['prefix and suffix', 'var(--fg-secondary)', 'var(--fill-quaternary)', 4.5],
+      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--fill-quaternary)', 1.3],
       ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
       ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3],
-      ['invalid', 'var(--danger)', 'var(--bg-control)', 3],
+      ['invalid', 'var(--danger)', 'var(--fill-quaternary)', 3],
     ])).toEqual([]);
   });
 
@@ -245,7 +244,7 @@ describe('Input', () => {
     await render(<Input id="rog" readOnly prefix="Rp" suffix="per bulan" showCount maxLength={20} placeholder="Harga" aria-label="Harga" />, { wrapper: EnUS });
     const affix = [...box('rog').children].find((c) => c.textContent === 'Rp')!;
     expect([css(affix).color, css(count('rog')).color]).toEqual([color('var(--fg-secondary)'), color('var(--fg-secondary)')]);
-    expect(lowContrast([['read-only gray text', 'var(--fg-secondary)', 'var(--bg-control-disabled)', 4.5]])).toEqual([]);
+    expect(lowContrast([['read-only gray text', 'var(--fg-secondary)', 'var(--fill-secondary)', 4.5]])).toEqual([]);
   });
 
   test('showCount: "2 / 5" at the end of the field, linked by aria-describedby after the field\'s own; stops at maxLength and turns text-colored', async () => {
@@ -601,11 +600,11 @@ describe('Input actions (RU15)', () => {
 
   test('contrast in every theme: a text action 4.5:1 on the field and its hover, an icon action 3:1, its ring 3:1', () => {
     expect(lowContrast([
-      ['text action', 'var(--fg-accent)', 'var(--bg-control)', 4.5],
+      ['text action', 'var(--fg-accent)', 'var(--fill-quaternary)', 4.5],
       ['text action on hover', 'var(--fg-accent)', 'var(--accent-subtle)', 4.5],
-      ['icon action', 'var(--fg-tertiary)', 'var(--bg-control)', 3],
-      ['icon action on hover', 'var(--fg)', 'var(--bg-control-hover)', 3],
-      ['focus ring', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-control)', 3],
+      ['icon action', 'var(--fg-tertiary)', 'var(--fill-quaternary)', 3],
+      ['icon action on hover', 'var(--fg)', 'var(--fill-secondary)', 3],
+      ['focus ring', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--fill-quaternary)', 3],
     ])).toEqual([]);
   });
 });
@@ -616,7 +615,7 @@ describe('Input held state', () => {
     const b = page.getByRole('button', { name: 'Copy invite link' }).element() as HTMLElement;
     // Its icon or text keeps 3:1 (4.5:1 for an option's text) on the held fill in every theme.
     const low = await press(b, async () => {
-      await expect.poll(() => css(b).backgroundColor).toBe(color('var(--bg-control-pressed)'));
+      await expect.poll(() => css(b).backgroundColor).toBe(color('var(--fill)'));
       const out: string[] = [];
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);

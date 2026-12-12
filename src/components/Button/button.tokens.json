@@ -24,7 +24,7 @@
       },
       "secondary-bg": {
         "$type": "color",
-        "$value": "{color.bg-control}",
+        "$value": "{color.fill-quaternary}",
         "$description": "Secondary background.",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "outline-bg": {
         "$type": "color",
-        "$value": "{color.bg-control}",
+        "$value": "{color.fill-quaternary}",
         "$description": "Outline background.",
         "$extensions": {
           "com.serupa": {
@@ -82,9 +82,9 @@
           }
         }
       },
-      "outline-bg-hover": {
+      "outline-fill-secondary": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "Outline background on hover.",
         "$extensions": {
           "com.serupa": {
@@ -92,7 +92,7 @@
           }
         }
       },
-      "outline-bg-pressed": {
+      "outline-fill": {
         "$type": "color",
         "$value": "{color.fill}",
         "$description": "Outline background while held down, one step past hover.",
@@ -112,7 +112,7 @@
           }
         }
       },
-      "outline-border": {
+      "outline-separator": {
         "$type": "color",
         "$value": "{color.separator}",
         "$description": "Outline border: border-elevated, the line for the raised fill the button has: the same as border in light and a step above that fill in dark, where border would match it.",
@@ -143,7 +143,7 @@
       },
       "ghost-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "Ghost background on hover.",
         "$extensions": {
           "com.serupa": {
@@ -203,7 +203,7 @@
       },
       "destructive-secondary-bg": {
         "$type": "color",
-        "$value": "{color.bg-control}",
+        "$value": "{color.fill-quaternary}",
         "$description": "Destructive secondary background.",
         "$extensions": {
           "com.serupa": {
@@ -253,7 +253,7 @@
       },
       "destructive-outline-bg": {
         "$type": "color",
-        "$value": "{color.bg-control}",
+        "$value": "{color.fill-quaternary}",
         "$description": "Destructive outline background.",
         "$extensions": {
           "com.serupa": {

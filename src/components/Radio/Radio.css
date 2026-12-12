@@ -31,19 +31,19 @@
   --srp-radio-ring: var(--radio-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
   appearance: none; -webkit-appearance: none;
   box-sizing: border-box; flex-shrink: 0; width: var(--srp-radio-box); height: var(--srp-radio-box); margin: var(--spacing-0);
-  --srp-radio-bg: var(--radio-bg, var(--bg-control));
-  background: var(--srp-radio-bg);
+  --srp-radio-bg: var(--radio-bg, var(--fill-quaternary));
+  background: linear-gradient(var(--srp-radio-layer, transparent) 0 0), var(--srp-radio-bg);
   border: var(--radio-border-width, var(--border-width-1)) solid var(--srp-radio-bd);
   border-radius: var(--rounded-full);
   cursor: inherit;
   transition: background-color var(--motion-press) var(--ease-move), border-color var(--motion-press) var(--ease-move);
 }
-@media (hover: hover) { .srp-radio:hover .srp-radio__input:not(:disabled, [readonly]) { --srp-radio-bd: var(--radio-border-hover, var(--border-control-hover)); --srp-radio-fill: color-mix(in srgb, var(--radio-bg-checked, var(--accent)) calc(var(--radio-fill-hover, 0.88) * 100%), transparent); } }
+@media (hover: hover) { .srp-radio:hover .srp-radio__input:not(:disabled, [readonly]) { --srp-radio-layer: var(--radio-bg-hover, var(--fill-secondary)); --srp-radio-fill: color-mix(in srgb, var(--radio-bg-checked, var(--accent)) calc(var(--radio-fill-hover, 0.88) * 100%), transparent); } }
 /* Held down, the colors step past hover only where there is hover: on a touch screen a tap shows no fill or edge
    change of its own (a grey flash then the tick read as a glitch, the box seeming to shrink), as a native one doesn't. */
 @media (hover: hover) {
-  .srp-radio:active .srp-radio__input:not(:disabled, [readonly]) { --srp-radio-bg: var(--radio-bg-pressed, var(--bg-control-pressed)); --srp-radio-fill: color-mix(in srgb, var(--radio-bg-checked, var(--accent)) calc(var(--radio-fill-pressed, 0.76) * 100%), transparent); }
-  .srp-radio:not([data-invalid]):active .srp-radio__input:not(:disabled, [readonly], :user-invalid) { --srp-radio-bd: var(--radio-border-pressed, var(--border-control-pressed)); }
+  .srp-radio:active .srp-radio__input:not(:disabled, [readonly]) { --srp-radio-bg: var(--radio-bg-pressed, var(--fill)); --srp-radio-fill: color-mix(in srgb, var(--radio-bg-checked, var(--accent)) calc(var(--radio-fill-pressed, 0.76) * 100%), transparent); }
+  .srp-radio:not([data-invalid]):active .srp-radio__input:not(:disabled, [readonly], :user-invalid) { --srp-radio-bd: var(--radio-border-pressed, var(--fg-tertiary)); }
 }
 .srp-radio__input:checked { background: var(--srp-radio-fill); border-color: var(--radio-edge-checked, var(--accent)); }   /* the border is the fill's own color */
 .srp-radio__dot { position: absolute; inset: var(--spacing-0); width: var(--srp-radio-dot); height: var(--srp-radio-dot); margin: auto; border-radius: var(--rounded-full); background: var(--radio-dot-color, var(--fg-on-accent)); pointer-events: none; visibility: hidden; }
@@ -82,7 +82,7 @@
   transition: background-color var(--motion-press) var(--ease-move), border-color var(--motion-press) var(--ease-move);
 }
 .srp-radio--card .srp-radio__label { font-weight: var(--radio-card-label-weight, var(--font-medium)); }
-@media (hover: hover) { .srp-radio--card:hover:not([data-readonly], :has(.srp-radio__input:disabled), :has(.srp-radio__input:checked)) { border-color: var(--radio-card-border-hover, var(--border-control-hover)); } }
+@media (hover: hover) { .srp-radio--card:hover:not([data-readonly], :has(.srp-radio__input:disabled), :has(.srp-radio__input:checked)) { border-color: var(--radio-card-border-hover, var(--separator-strong)); } }
 .srp-radio--card:has(.srp-radio__input:checked) { --srp-radio-card-on: var(--radio-card-border-checked, var(--fg-accent)); border-color: var(--srp-radio-card-on); box-shadow: inset 0 0 0 var(--radio-border-width, var(--border-width-1)) var(--srp-radio-card-on); }
 .srp-radio--card:has(.srp-radio__input:is(:focus-visible, [data-key-focus])) { outline: var(--focus-ring-width) solid var(--radio-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-radio--card .srp-radio__input:is(:focus-visible, [data-key-focus]) { outline: none; }

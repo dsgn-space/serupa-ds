@@ -60,7 +60,7 @@ export const Destructive: Story = {
 export const Positions: Story = {
   name: 'Positions (in a frame)',
   render: () => (
-    <div aria-label="Screen" role="group" style={{ position: 'relative', transform: 'translateZ(0)', height: 280, maxWidth: 480, border: '1px solid var(--border)', borderRadius: 'var(--rounded-lg)' }}>
+    <div aria-label="Screen" role="group" style={{ position: 'relative', transform: 'translateZ(0)', height: 280, maxWidth: 480, border: '1px solid var(--separator)', borderRadius: 'var(--rounded-lg)' }}>
       <Fab icon="add" label="Add (bottom-end)" placement="bottom-end" />
       <Fab icon="chat" label="Chat (bottom-start)" placement="bottom-start" />
       <Fab icon="search" label="Search (top-end)" size="sm" placement="top-end" />

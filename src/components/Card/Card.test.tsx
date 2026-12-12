@@ -164,13 +164,13 @@ describe('Card', () => {
 
   test('a form field reads bg-control on an elevated and an outline card, and its soft translucent edge (border-control) shows at 1.5:1 or more on the elevated card in every dark theme', async () => {
     await render(<Col><Card id="fel" variant="elevated"><input id="fe" /></Card><Card id="fdf"><input id="fd" /></Card></Col>);
-    // An <input> reads the shared field fill through --bg-control, as every field does.
-    for (const id of ['fe', 'fd']) el(id).style.background = 'var(--bg-control)';
+    // An <input> reads the shared field fill through --fill-quaternary, as every field does.
+    for (const id of ['fe', 'fd']) el(id).style.background = 'var(--fill-quaternary)';
     for (const th of THEMES.filter((t) => t.endsWith('-dark'))) {
       document.documentElement.setAttribute('data-theme', th);
-      expect([th, css(el('fe')).backgroundColor]).toEqual([th, color('var(--bg-control)')]);
+      expect([th, css(el('fe')).backgroundColor]).toEqual([th, color('var(--fill-quaternary)')]);
       expect(contrast(color('var(--separator-strong)'), css(el('fel')).backgroundColor), th).toBeGreaterThanOrEqual(1.5);
-      expect([th, css(el('fd')).backgroundColor]).toEqual([th, color('var(--bg-control)')]);
+      expect([th, css(el('fd')).backgroundColor]).toEqual([th, color('var(--fill-quaternary)')]);
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
   });

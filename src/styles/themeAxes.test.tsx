@@ -135,9 +135,11 @@ describe('Contrast axis', () => {
     ['text', 'var(--fg)', 'var(--bg-raised)', 7],
     ['muted text', 'var(--fg-secondary)', 'var(--bg-raised)', 7],
     ['muted text on muted surface', 'var(--fg-secondary)', 'var(--bg-sunken)', 7],
-    ['placeholder', 'var(--fg-secondary)', 'var(--bg-control)', 7],
-    ['border', 'var(--border)', 'var(--bg-raised)', 3],
-    ['field border', 'var(--border-control)', 'var(--bg-control)', 4.5],
+    ['placeholder', 'var(--fg-secondary)', 'var(--fill-quaternary)', 7],
+    // A field's edge with more contrast is separator-strong at 76% in light and 88% in dark: 3:1 against the surface
+    // round the field, WCAG 1.4.11's floor for a control's boundary (the token plan, Diki, 12 December 2026). A divider
+    // (separator) is decoration, not a control: more contrast makes it stronger, checked below.
+    ['field border', 'var(--separator-strong)', 'var(--bg-raised)', 3],
     // Status text and icons (V6): on the page, on a raised card and on its own subtle fill (an Alert, a Badge).
     ...['success', 'warning', 'danger', 'info'].flatMap((s): Array<[string, string, string, number]> => [
       [`${s} text`, `var(--fg-${s})`, 'var(--bg-raised)', 7],
@@ -155,8 +157,12 @@ describe('Contrast axis', () => {
 
   test('data-contrast="more": 7:1 text and stronger borders in every theme', () => {
     expect(lowContrast(pairs)).not.toEqual([]);   // without it muted text is 4.5:1, so passing below is the attribute's work
+    const line = () => THEMES.map((th) => { root.setAttribute('data-theme', th); return contrast('var(--separator)', 'var(--bg-raised)'); });
+    const before = line();
     root.setAttribute('data-contrast', 'more');
     expect(lowContrast(pairs)).toEqual([]);
+    expect(line().filter((r, i) => r <= before[i]!)).toEqual([]);
+    root.removeAttribute('data-theme');
   });
 
   test('data-contrast="more": the focus ring is 3px instead of 2px, on any focused element', () => {
@@ -346,7 +352,7 @@ describe('Density axis', () => {
       <Card id="co-el" variant="elevated">Card</Card>
       <Switch id="co-sw">Wi-Fi</Switch>
       <Input id="co-in" aria-label="Name" />
-      <div id="co-roles" style={{ borderRadius: 'var(--radius-surface)', padding: 'var(--space-section)', boxShadow: 'var(--elevation-modal)', background: 'var(--bg-sunken)', borderBlockStart: '1px solid var(--border-strong)', outline: '1px solid var(--border-raised)', transition: 'opacity var(--motion-enter-lg) var(--ease-pop), scale var(--motion-release) var(--ease-spring)' }}>Roles</div>
+      <div id="co-roles" style={{ borderRadius: 'var(--radius-surface)', padding: 'var(--space-section)', boxShadow: 'var(--elevation-modal)', background: 'var(--bg-sunken)', borderBlockStart: '1px solid var(--separator-strong)', outline: '1px solid var(--separator)', transition: 'opacity var(--motion-enter-lg) var(--ease-pop), scale var(--motion-release) var(--ease-spring)' }}>Roles</div>
     </div>);
     const NOT_COLOR = ['borderTopLeftRadius', 'boxShadow', 'backgroundImage', 'paddingTop', 'paddingLeft', 'transitionDuration', 'transitionTimingFunction', 'transform', 'borderTopWidth'] as const;
     const NEUTRAL = ['borderTopColor', 'outlineColor'] as const;

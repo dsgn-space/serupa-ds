@@ -24,7 +24,7 @@
       },
       "thumb-bg": {
         "$type": "color",
-        "$value": "{color.bg-control}",
+        "$value": "{color.fill-quaternary}",
         "$description": "The thumb's inside.",
         "$extensions": {
           "com.serupa": {

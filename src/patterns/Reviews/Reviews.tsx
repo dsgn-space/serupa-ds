@@ -104,7 +104,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-raised px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme Outdoors</p>
         <Link underline="hover" href="#bag">Bag</Link>
       </header>
@@ -147,7 +147,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
               {visible.map((r) => {
                 const on = pressed.includes(r.id);
                 return (
-                  <article key={r.id} aria-labelledby={`review-${r.id}`} className="flex flex-col gap-2 border-b border-border pb-4">
+                  <article key={r.id} aria-labelledby={`review-${r.id}`} className="flex flex-col gap-2 border-b border-separator pb-4">
                     <Rating readOnly value={r.stars} size="sm" />
                     <h3 id={`review-${r.id}`} tabIndex={-1} className="m-0 text-base font-semibold outline-none">{r.title}</h3>
                     <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-fg-secondary">

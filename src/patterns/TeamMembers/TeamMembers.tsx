@@ -173,7 +173,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-bg-raised px-4 py-3">
+      <header className="border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
@@ -193,7 +193,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
           ) : <>
           <Card className="flex flex-col gap-4">
             <Heading level={2} size="lg" ref={membersHeading} tabIndex={-1} className="outline-none">Members ({formatNumber(shown.length, locale)})</Heading>
-            <ul className="m-0 flex list-none flex-col divide-y divide-border p-0">
+            <ul className="m-0 flex list-none flex-col divide-y divide-separator p-0">
               {shown.map((m) => {
                 const r = m.role === 'owner' ? 'owner' : roles[m.id] ?? m.role;
                 return (
@@ -222,7 +222,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
             <Heading level={2} size="lg" ref={invitesHeading} tabIndex={-1} className="outline-none">{invitesFailed ? 'Invites' : `Invites (${formatNumber(open.length, locale)})`}</Heading>
             {invitesFailed ? <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load the invites" description="The members above are up to date." onRetry={() => onRetry?.()} />
             : open.length ? (
-              <ul className="m-0 flex list-none flex-col divide-y divide-border p-0">
+              <ul className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                 {open.map((i) => (
                   <li key={i.email} className="flex flex-wrap items-center gap-3 py-3">
                     <div className="flex min-w-0 grow basis-40 flex-col">

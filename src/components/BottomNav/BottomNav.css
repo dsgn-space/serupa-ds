@@ -43,7 +43,7 @@
 .srp-bottom-nav__label { max-inline-size: var(--sizing-full); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Not on the current item: under the pointer it keeps its own color and fill, as it does while held (GR414).
    The hover rule used to outrank the current one, so the current item looked like any other item pointed at. */
-@media (hover: hover) { .srp-bottom-nav__link:not([data-current]):hover { color: var(--bottom-nav-text-hover, var(--fg)); } .srp-bottom-nav__link:not([data-current]):hover .srp-bottom-nav__icon { background: var(--bottom-nav-icon-bg-hover, var(--bg-neutral)); } }
+@media (hover: hover) { .srp-bottom-nav__link:not([data-current]):hover { color: var(--bottom-nav-text-hover, var(--fg)); } .srp-bottom-nav__link:not([data-current]):hover .srp-bottom-nav__icon { background: var(--bottom-nav-icon-bg-hover, var(--fill-secondary)); } }
 /* The label and the pill fade to their hover colors as the controls beside them do, and the pill fills at once while held. */
 .srp-bottom-nav__link { transition: color var(--motion-hover) var(--ease-move); }
 .srp-bottom-nav__icon { transition: background-color var(--motion-hover) var(--ease-move); }

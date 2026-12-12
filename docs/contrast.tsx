@@ -30,7 +30,7 @@ function over(top: string, under: string): string {
   return '#' + [1, 3, 5].map((i) => Math.round(n(top, i) * a + n(under, i) * (1 - a)).toString(16).padStart(2, '0')).join('');
 }
 
-const cell: React.CSSProperties = { padding: '6px 8px', borderBottom: '1px solid var(--border)', verticalAlign: 'middle', textAlign: 'left' };
+const cell: React.CSSProperties = { padding: '6px 8px', borderBottom: '1px solid var(--separator)', verticalAlign: 'middle', textAlign: 'left' };
 const fmt = (r: number | null) => (r === null ? '?' : r.toFixed(2));
 
 /** Each pair's ratio in every theme: pass or fail against what it needs, and the ratio with more contrast. */
@@ -59,7 +59,7 @@ export function ContrastMatrix() {
             return <td key={t.th.id} style={cell}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap' }}>
                 {/* Text for a text pair; a ring for a 3:1 one (an icon, border or focus ring), which isn't text. */}
-                <span aria-hidden="true" style={{ display: 'inline-grid', placeItems: 'center', width: 28, height: 22, borderRadius: 4, border: '1px solid var(--border)', background: t.b, color: t.f, fontWeight: 600 }}>
+                <span aria-hidden="true" style={{ display: 'inline-grid', placeItems: 'center', width: 28, height: 22, borderRadius: 4, border: '1px solid var(--separator)', background: t.b, color: t.f, fontWeight: 600 }}>
                   {r.need >= 4.5 ? 'Aa' : <span style={{ width: 12, height: 12, borderRadius: 6, border: `2px solid ${t.f}` }} />}
                 </span>
                 <span>{fmt(t.normal)}</span>

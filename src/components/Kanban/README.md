@@ -127,7 +127,7 @@ Each is an optional override: set it on the page, a container or one Kanban. The
 | `--kanban-slot-border` | `fg-accent` | The dashed slot that shows where a card dragged by the pointer will land. |
 | `--kanban-over` | `fg-danger` | A count over its column's limit (4.5:1 on the column). |
 | `--kanban-handle-active` | `accent-subtle` | A picked-up card's handle. |
-| `--kanban-handle-bg-hover` | `bg-neutral` | The drag handle's background on hover, as SortableList's. |
+| `--kanban-handle-bg-hover` | `fill-secondary` | The drag handle's background on hover, as SortableList's. |
 | `--kanban-handle-bg-pressed` | `fill` | The drag handle's background while held down, a step past its hover. |
 | `--kanban-focus-ring` | `fg-accent` | The ring around a focused handle. |
 | `--kanban-column-radius` | `radius-surface` | A column's corners (8px). |

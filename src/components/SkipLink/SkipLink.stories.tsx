@@ -12,7 +12,7 @@ function Page(props: React.ComponentProps<typeof SkipLink>) {
       <SkipLink {...props} target={target}>{props.children}</SkipLink>
       <p>Press Tab to show the skip link, then Enter to move focus to the main content.</p>
       <nav aria-label="Example" className="flex gap-3 py-2"><a href="#one">One</a><a href="#two">Two</a><a href="#three">Three</a></nav>
-      <main id={target} className="mt-4 rounded-md border border-border p-4">Main content. The next Tab goes on from here.</main>
+      <main id={target} className="mt-4 rounded-md border border-separator p-4">Main content. The next Tab goes on from here.</main>
     </div>
   );
 }

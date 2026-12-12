@@ -27,7 +27,7 @@
 const PAIRS_FOR_BRAND = [
   ['fg', 'accent-subtle', 4.5], ['fg-on-accent', 'accent', 4.5],
   ['accent', 'bg', 3], ['accent', 'bg-raised', 3], ['accent', 'bg-sunken', 3],
-  ['fg-accent', 'bg', 4.5], ['fg-accent', 'bg-raised', 4.5], ['fg-accent', 'bg-sunken', 4.5], ['fg-accent', 'accent-subtle', 4.5], ['fg-accent', 'bg-control', 4.5],
+  ['fg-accent', 'bg', 4.5], ['fg-accent', 'bg-raised', 4.5], ['fg-accent', 'bg-sunken', 4.5], ['fg-accent', 'accent-subtle', 4.5], ['fg-accent', 'fill-quaternary', 4.5],
   ['more:fg-accent', 'bg-raised', 7], ['more:fg-accent', 'more:accent-subtle', 4.5],
   ['more:fg-on-accent', 'more:accent', 4.5],
 ];
@@ -166,7 +166,7 @@ export function brandTheme({ name, color, tokens }) {
     const page = hexAt(b.bg, b), surface = hexAt(b['bg-raised'], b), raised = mode === 'light' ? surface : palette.get('zinc-800'),   // the lightest a raised card gets in dark: bg-raised with more contrast
     muted = hexAt(b['bg-sunken'], b);
     // The field fill is translucent in dark: it is checked as drawn over each surface it can sit on.
-    const fields = [page, surface, muted].map((under) => over(hexAt(b['bg-control'], b), under));
+    const fields = [page, surface, muted].map((under) => over(hexAt(b['fill-quaternary'], b), under));
     const light = mode === 'light';
     // White on every fill. Only a dark theme with more contrast, whose fill is a light shade, takes brand 950.
     const on = palette.get('white'), onMore = light ? on : S('950');
@@ -231,8 +231,8 @@ export function brandTheme({ name, color, tokens }) {
   const low = [];
   for (const [th, v] of Object.entries(themes)) for (const [fg, bg, need] of PAIRS_FOR_BRAND) {
     const pick = (n) => v[n.replace(/^more:/, 'srp-more-')] ?? v[n];
-    // A translucent fill (bg-control) is checked as drawn over each surface it sits on.
-    for (const under of bg === 'bg-control' || /subtle$/.test(bg) ? ['bg', 'bg-raised'] : [null]) {
+    // A translucent fill (fill-quaternary) is checked as drawn over each surface it sits on.
+    for (const under of bg === 'fill-quaternary' || /subtle$/.test(bg) ? ['bg', 'bg-raised'] : [null]) {
       const back = under ? over(pick(bg), pick(under)) : pick(bg), r = contrast(over(pick(fg), back), back);
       if (r < need - 1e-9) low.push(`${th}: ${fg} on ${bg}${under ? ` over ${under}` : ''} ${r.toFixed(2)}:1 (needs ${need})`);
     }

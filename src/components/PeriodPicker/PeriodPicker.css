@@ -22,10 +22,10 @@
 .srp-period-picker__button {
   display: flex; align-items: center; gap: var(--spacing-2); box-sizing: border-box; inline-size: var(--sizing-full); min-block-size: var(--srp-pp-h); margin: var(--spacing-0);
   padding-block: var(--spacing-0); padding-inline: var(--srp-pp-px) var(--spacing-2); border: var(--border-width-1) solid var(--srp-pp-bd); border-radius: var(--period-picker-radius, var(--radius-control));
-  background: var(--period-picker-bg, var(--bg-control)); color: var(--period-picker-text, var(--fg)); font: inherit; text-align: start; cursor: var(--cursor-interactive); touch-action: manipulation;
+  background: linear-gradient(var(--srp-pp-layer, transparent) 0 0), var(--period-picker-bg, var(--fill-quaternary)); color: var(--period-picker-text, var(--fg)); font: inherit; text-align: start; cursor: var(--cursor-interactive); touch-action: manipulation;
   transition: border-color var(--motion-hover) var(--ease-move);
 }
-@media (hover: hover) { .srp-period-picker__button:hover:not(:disabled, [aria-readonly="true"], :focus-visible, [aria-expanded="true"]) { --srp-pp-bd: var(--period-picker-border-hover, var(--border-control-hover)); border-color: var(--srp-pp-bd); } }
+@media (hover: hover) { .srp-period-picker__button:hover:not(:disabled, [aria-readonly="true"], :focus-visible, [aria-expanded="true"]) { --srp-pp-layer: var(--period-picker-bg-hover, var(--fill-secondary)); border-color: var(--srp-pp-bd); } }
 /* Focus, as Select and Input: the border and a ring hugging it take the focus color (2px in all), and a transparent
    outline shows in forced colors. It stays while the popup is open; invalid, both are danger. */
 .srp-period-picker__button:is(:focus-visible, [aria-expanded="true"]) {
@@ -44,7 +44,7 @@
   inline-size: var(--period-picker-panel-width, var(--spacing-64)); max-inline-size: calc(var(--sizing-screen-w) - var(--spacing-4) - var(--spacing-4));
   margin: var(--spacing-0); padding: var(--period-picker-panel-padding, var(--spacing-3));
   border: var(--border-width-1) solid var(--period-picker-panel-border, var(--separator)); border-radius: var(--period-picker-panel-radius, var(--radius-surface));
-  background: var(--period-picker-panel-bg, var(--bg-raised)); --surface-behind: var(--period-picker-panel-bg, var(--bg-raised)); --border: var(--period-picker-panel-divider, var(--separator)); color: var(--period-picker-text, var(--fg)); box-shadow: var(--period-picker-panel-shadow, var(--elevation-overlay));
+  background: var(--period-picker-panel-bg, var(--bg-raised)); --surface-behind: var(--period-picker-panel-bg, var(--bg-raised)); color: var(--period-picker-text, var(--fg)); box-shadow: var(--period-picker-panel-shadow, var(--elevation-overlay));
   cursor: default; transform-origin: var(--srp-layer-origin, top);
 }
 /* Motion, as DatePicker's popup: in from @starting-style, out with a fade kept in the top layer; gone at once when
@@ -70,7 +70,7 @@
   margin: var(--spacing-0); padding: var(--spacing-1); border: var(--spacing-0); border-radius: var(--period-picker-period-radius, var(--radius-control));
   background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: var(--cursor-interactive); touch-action: manipulation; overflow-wrap: anywhere;
 }
-@media (hover: hover) { .srp-period-picker__period:hover:not([aria-disabled="true"], [data-selected]) { background: var(--period-picker-period-bg-hover, var(--bg-neutral)); --surface-behind: var(--period-picker-period-bg-hover, var(--bg-neutral)); } }
+@media (hover: hover) { .srp-period-picker__period:hover:not([aria-disabled="true"], [data-selected]) { background: var(--period-picker-period-bg-hover, var(--fill-secondary)); --surface-behind: var(--period-picker-period-bg-hover, var(--fill-secondary)); } }
 .srp-period-picker__period:active:not([aria-disabled="true"], [data-selected]) { background: var(--period-picker-period-bg-pressed, var(--fill)); }
 .srp-period-picker__period:focus { outline: none; }
 .srp-period-picker__period:focus-visible { outline: var(--focus-ring-width) solid var(--period-picker-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }

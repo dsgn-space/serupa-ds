@@ -51,7 +51,7 @@ export const AsList: Story = {
 
 export const Align: Story = {
   render: () => <Stack gap={4}>{(['start', 'center', 'end', 'baseline', 'stretch'] as const).map((a) => (
-    <Stack key={a} direction="row" gap={2} align={a} className="min-h-16 rounded-md border border-border p-2">
+    <Stack key={a} direction="row" gap={2} align={a} className="min-h-16 rounded-md border border-separator p-2">
       <Box>align="{a}"</Box><div className="rounded-md bg-bg-sunken p-3 text-2xl text-fg">Tall</div>
     </Stack>
   ))}</Stack>,

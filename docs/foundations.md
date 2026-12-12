@@ -112,9 +112,9 @@ After the first paint, where the browser has View Transitions, a switch crossfad
 
 Alias tokens give a color a **job** instead of a hue. Each one points to a palette color rather than holding its own value, and that pointer can differ per theme: `accent` is `{blue-600}` in Blue Light and `{violet-600}`, a little lighter, in Violet Dark.
 
-**Use aliases in your UI, the palette for the aliases.** Build screens with `accent`, `fg`, `border`… and only reach for a palette color like `blue-600` directly when no alias fits; a palette color looks the same in every theme.
+**Use aliases in your UI, the palette for the aliases.** Build screens with `accent`, `fg`, `separator`… and only reach for a palette color like `blue-600` directly when no alias fits; a palette color looks the same in every theme.
 
-Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `border-` for an edge. Then comes the variant (`raised`, `brand`, `danger`), then the state (`hover`, `pressed`, `disabled`): `bg-raised-hover`, `fg-danger`, `border-danger-pressed`. Use a token only for its job: an edge reads a `border-` token, never a text or fill one. The `surface-` and `field-` names before 21.0.0 are gone; the others (`text-muted`, `control`) still work, deprecated until 22.0.0. `npx serupa-migrate` renames them all.
+Every name says its job: `bg-` for a surface, `fill` for a see-through fill laid over one, `fg-` for text and icons, `separator` for a line or edge. Then comes the variant (`raised`, `secondary`, `danger`). There are no state tokens: hover and held down are fill layers, and a solid fill changes its opacity. Use a token only for its job: an edge reads a `separator` (or a status color), never a text or fill one. The `surface-` and `field-` names before 21.0.0 are gone; the others (`text-muted`, `control`) still work, deprecated until 22.0.0. `npx serupa-migrate` renames them all.
 
 `‹brand›` below is the theme's brand. The lighter ramps sit one step darker in light themes: `accent` is `‹brand›-700`; see [The brand shade](#the-brand-shade).
 
@@ -124,18 +124,21 @@ Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `bor
 | --- | --- | --- | --- |
 | `bg-sunken` | `zinc-50` | `black` | Recessed areas, a step below the page: secondary panels, table headers, filled Cards, wells. |
 | `bg` | `white` | `zinc-950` | The page itself (the `<html>` and `<body>` background, and a `data-mode` or `data-theme` section's). |
-| `bg-hover`, `bg-pressed` | `zinc-100`, `zinc-200` | `zinc-900`, `zinc-800` | An item on the page under the pointer and held down. |
-| `bg-raised` | `white` | `zinc-900` | Cards, panels and bars on the page, and what floats above it: Menu, Popover, Dialog, Drawer, Toast, Tour and the picker lists. In light a border or shadow carries the lift, in dark the lighter fill; what floats adds a `border-raised` edge and its shadow. |
-| `bg-raised-hover` | `zinc-100` | `zinc-800` | A row or item under the pointer, a striped row (List, Table, InlineEdit), a Sidebar, Navbar or TreeView item, the highlighted Menu item or Select option. Gray text in such a row reads `fg-secondary`. |
-| `bg-raised-pressed` | `zinc-200` | `zinc-700` | A row, tab, day, page button or menu item held down: one step past `bg-raised-hover`. |
-| `bg-disabled` | `zinc-100` | `zinc-800` | The fill of a disabled control that has one (a checked box, a switch track). |
-| `bg-control` | `white` | white at 5% | The fill of a field or control: inputs, selects, FileUpload's drop zone, the selected segment, a secondary or outline Button. Translucent in dark, so it sits a step above whatever surface it is on, from a black recess to a `zinc-800` overlay. |
-| `bg-control-hover`, `bg-control-pressed` | black at 4%, 8% | white at 8%, 12% | A control under the pointer and held down (FileUpload, a Checkbox or Radio box, a button inside a field). Translucent, so they darken or lighten the fill under them. |
-| `bg-control-disabled` | black at 4% | white at 3% | A disabled or read-only field or control. Read-only keeps `border-control` and `fg` (gray extras in `fg-secondary`); disabled takes `fg-tertiary`. |
+| `bg-raised` | `white` | `zinc-900` | Cards, panels and bars on the page, and what floats above it: Menu, Popover, Dialog, Drawer, Toast, Tour and the picker lists. In light a border or shadow carries the lift, in dark the lighter fill; what floats adds a `separator` hairline and its shadow. |
 | `bg-inverse` | `zinc-900` | `white` | Contrasting blocks: tooltips, inverse banners, with `fg-inverse` on them. |
-| `bg-neutral` (`-hover`, `-pressed`) | `zinc-100`, `200`, `300` | `zinc-700`, `600`, `500` | The gray fill: the gray Badge and IconTile, Avatar's fallback, the EmptyState icon, the outline and ghost buttons' hover. |
-| `bg-control-sunken` (`-hover`, `-pressed`) | black at 10%, 18%, 35% | white at 20%, 25%, 36% | The sunken control fill: a step below `bg-control`, the default control fill, as `bg-sunken` is a step below the page, and translucent, so it reads the same on any surface: the track of Switch (off), Slider, SegmentedControl, Meter and Progress. On white it reads as zinc-200, 300 and 400. The thumb, fill, selection or edge on it carries the 3:1. |
 | `backdrop` | zinc-900 at 50% | zinc-950 at 70% | The dimmed backdrop behind dialogs and drawers. |
+
+
+### Fills
+
+Four fills, strongest first. Each is `zinc-500` at an opacity, laid over whatever is behind it, so one fill reads the same on the page, a card, a menu or a selected row; `fill-quaternary` is the one that lifts, white in light. A state is a layer, not a token: hover lays `fill-secondary` over the item and held down lays `fill`, so layers add up (a gray Badge still shows on a hovered row). A disabled control sits on `fill-secondary` with `fg-tertiary` text and icons, with no fade.
+
+| Alias | Light themes | Dark themes | Use |
+| --- | --- | --- | --- |
+| `fill` | `zinc-500` at 20% | `zinc-500` at 52% | Small or thin shapes that must stand out: the track of Switch (off), Meter, StatusTracker and FileUpload's drop zone. Also the pressed layer. |
+| `fill-secondary` | `zinc-500` at 8% | `zinc-500` at 28% | The hover layer, and quiet fills: the gray Badge and IconTile, Avatar's fallback, the EmptyState icon, the tracks of Slider, Progress and SegmentedControl, a disabled control's background. |
+| `fill-tertiary` | `zinc-500` at 4% | `zinc-500` at 16% | A large quiet area a step off what's behind it: Table and DataGrid headers. |
+| `fill-quaternary` | `white` | `zinc-500` at 16% | What sits up off a surface: fields, the Checkbox and Radio box, the secondary Button, SegmentedControl's thumb. White in light so a field lifts off a gray area. |
 
 ### Brand
 
@@ -156,15 +159,12 @@ Every name starts with its job: `bg-` for a fill, `fg-` for text and icons, `bor
 | `fg-muted` | `zinc-500` | `zinc-400` | On its way out: Serupa's components no longer use it. Use `fg-secondary` for text and `fg-tertiary` for placeholders and icons. |
 | `fg-inverse` | `white` | `zinc-900` | Text on `bg-inverse`. |
 
-### Borders
+### Lines
 
 | Alias | Light themes | Dark themes | Use |
 | --- | --- | --- | --- |
-| `border` | `zinc-200` | `zinc-800` | Default borders and dividers, and every card's edge. Never a control's edge. |
-| `border-strong` | `zinc-300` | `zinc-700` | Emphasized dividers and outlines that aren't a control's: Meter, Progress, Carousel dots, ColorPicker swatches. |
-| `border-raised` | `zinc-200` | `zinc-700` | A line on a raised surface: the edge of a top-layer surface, an elevated Card's dividers, the outline Button's border. One step above `bg-raised` in dark. |
-| `border-control` (`-hover`, `-pressed`) | black at 15%, 25%, 35% | white at 15%, 25%, 35% | A field's or control's outline, also when read-only or disabled. Translucent like `bg-control`, so it adapts to the surface, and soft by design in both modes (see below). The accent is kept for focus; more contrast makes it solid `zinc-700` / `zinc-300`. |
-| `picture-edge` | black at 10% | white at 10% | A hairline just inside a photo's edge (Image, Avatar), so a picture with a white or black background keeps its shape. |
+| `separator` | `zinc-500` at 20% | `zinc-500` at 28% | Dividers, card and menu hairlines, and the hairline just inside a photo's edge (Image, Avatar). Translucent, so one line shows on the page, a card or a menu. |
+| `separator-strong` | `zinc-500` at 32% | `zinc-500` at 52% | A field's or control's edge, also when read-only or disabled, outline Badges and tags, Kbd and blockquote bars, Meter, Carousel dots and ColorPicker swatches. Soft by design in both modes (see below). Held down, a field's edge darkens to `fg-tertiary`; the accent is kept for focus; more contrast makes it 76% / 88%, 3:1 on the page. |
 
 ### Status
 
@@ -181,14 +181,14 @@ Each status (`success`, `warning`, `danger`, `info`) has the same set. `danger` 
 - `fg-on-accent` on `accent`: 4.8–6.5:1, 7.6:1 in Yellow Light and 9.5:1 in Yellow Dark. `fg-secondary` keeps 4.5:1 on every surface, `fg-tertiary` 3:1.
 - `fg-accent`, the focus ring, on `bg-raised`: 3:1 or more.
 - White on every solid status fill: 4.5:1 or more.
-- **A deliberate exception: the form field border.** A field's resting border (`border-control`) is translucent, black at 15% in light and white at 15% in dark, so it adapts to the surface it's on: 1.40:1 or more in light and 1.38:1 or more in dark (on the black of `bg-sunken`), under the 3:1 WCAG 1.4.11 asks of a control's edge. It's a design choice for calmer forms. What still marks a field: its fill (`bg-control`, a step above the surface in dark), its label, the stronger border on hover, the focus ring at 3:1, and the danger border when invalid at 3:1. More contrast (`data-contrast="more"`, or the system's own setting) brings back 4.5:1+ with a solid edge (zinc-700 in light, zinc-300 in dark). If your product must conform to 1.4.11 without that setting, set `--border-control` to `var(--zinc-500)` in both modes (4.83:1 on white, 3:1 or more on every dark surface). The checks hold the border to 1.3:1 on every surface so it never fades out entirely. `border-strong` is soft the same way and held to the same floor.
+- **A deliberate exception: the form field border.** A field's resting edge (`separator-strong`) is translucent, `zinc-500` at 32% in light and 52% in dark, so it adapts to the surface it's on: 1.50:1 or more in light and 1.88:1 or more in dark, under the 3:1 WCAG 1.4.11 asks of a control's edge. It's a design choice for calmer forms. What still marks a field: its fill (`fill-quaternary`, white in light and a step above the surface in dark), its label, the hover layer, the focus ring at 3:1, and the danger edge when invalid at 3:1. More contrast (`data-contrast="more"`, or the system's own setting) brings back 3:1 with a stronger edge (`zinc-500` at 76% in light, 88% in dark). If your product must conform to 1.4.11 without that setting, set `--separator-strong` to `var(--zinc-500)` in both modes (4.83:1 on white, 3:1 or more on every dark surface). The checks hold the border to 1.3:1 on every surface so it never fades out entirely. `separator-strong` is soft the same way and held to the same floor.
 - Dark themes fill with the light theme's `accent` under white text, a little lighter where 3:1 on a raised card asks it; brand text there is `fg-accent` (brand 400), since the fill's shade is 3.4:1 as text on a dark card.
 
 ### Naming
 
-- `bg-`, `fg-`, `border-`: the job. `bg-raised` and `fg` alone are the main fill and text.
-- `<job>-<variant>`: the same job, in a variant (`bg-raised`, `accent`, `fg-secondary`, `border-strong`). `-subtle` is a light tint for backgrounds.
-- `<job>-<variant>-<state>`: the state comes last (`bg-raised-hover`, `border-danger-pressed`). `fg-on-<fill>` is the text that goes **on top of** a fill (`fg-on-accent` on a `accent` button).
+- `bg-`, `fill`, `fg-`, `separator`: the job. `bg-raised` and `fg` alone are the main surface and text.
+- `<job>-<variant>`: the same job, in a variant (`bg-raised`, `fill-secondary`, `fg-secondary`, `separator-strong`). `-subtle` is a light tint for backgrounds.
+- No state names: hover lays `fill-secondary` and held down `fill` over the item. `fg-on-<fill>` is the text that goes **on top of** a fill (`fg-on-accent` on an `accent` button).
 
 ### Adding an alias
 
@@ -488,7 +488,7 @@ Border and outline utilities, as classes in `bundle.css`. Widths and offsets are
 | Property | Classes |
 | --- | --- |
 | border-radius | `rounded-<size>` on all corners; sides `rounded-t-`, `-r-`, `-b-`, `-l-`, `-s-`, `-e-`; corners `rounded-tl-`, `-tr-`, `-br-`, `-bl-`, `-ss-`, `-se-`, `-ee-`, `-es-` |
-| border-width | `border` (1px), `border-0`, `-2`, `-4`, `-8`; sides `border-x`, `-y`, `-s`, `-e`, `-bs`, `-be`, `-t`, `-r`, `-b`, `-l` (each with the same widths); between children `divide-x`, `divide-y` (and `-0`, `-2`, `-4`, `-8`, `-reverse`) |
+| border-width | `separator` (1px), `border-0`, `-2`, `-4`, `-8`; sides `border-x`, `-y`, `-s`, `-e`, `-bs`, `-be`, `-t`, `-r`, `-b`, `-l` (each with the same widths); between children `divide-x`, `divide-y` (and `-0`, `-2`, `-4`, `-8`, `-reverse`) |
 | border-color | `border-<color>` for every role, white and black, on all four sides (a top-only colored edge is `border-t border-danger`: only the top has a width); `divide-<color>`; `inherit`, `current`, `transparent` |
 | border-style | `border-solid`, `-dashed`, `-dotted`, `-double`, `-hidden`, `-none`; `divide-dashed`… |
 | outline-width | `outline` (1px), `outline-0`, `-1`, `-2`, `-4`, `-8` |
@@ -496,11 +496,11 @@ Border and outline utilities, as classes in `bundle.css`. Widths and offsets are
 | outline-style | `outline-solid`, `-dashed`, `-dotted`, `-double`, `outline-none`, `outline-hidden` (transparent, still visible in forced-colors mode) |
 | outline-offset | `outline-offset-0`, `-1`, `-2`, `-4`, `-8` and negatives |
 
-Width classes draw a solid line on the sides they set, so `border` alone draws a box and `border-t-4` only a top line. Style classes (`border-dashed`) change the line of any width class on the same element; on their own they draw nothing. Its color is the text color unless you add one: use `border-border` (the alias) for dividers and `border-border-strong` for inputs.
+Width classes draw a solid line on the sides they set, so `separator` alone draws a box and `border-t-4` only a top line. Style classes (`border-dashed`) change the line of any width class on the same element; on their own they draw nothing. Its color is the text color unless you add one: use `border-separator` (the alias) for dividers and `border-separator-strong` for inputs.
 
 Rules of thumb:
 
-- Borders: `border border-border` for cards and dividers, `border-border-control` for form fields (`border-danger` when invalid, with the message in `fg-danger`), `border-danger-border` for destructive outline buttons.
+- Borders: `border border-separator` for cards and dividers, `border-separator-strong` for form fields (`border-danger` when invalid, with the message in `fg-danger`), `border-danger-border` for destructive outline buttons.
 - Focus: one recipe everywhere, `outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: var(--focus-ring-offset)` on `:focus-visible` (the utilities `outline-2 outline-offset-2 outline-focus-ring` give the same). An outline follows the corner radius and its gap is transparent, so the ring reads on tinted backgrounds such as an Alert, Card or Navbar, and forced-colors mode draws it. Use an inset ring only where an outline would be clipped, as in Tabs. Never remove a focus style without replacing it; prefer `outline-hidden` over `outline-none`.
 - Lists and tables: `divide-y divide-border` instead of a border on each row.
 
@@ -522,9 +522,9 @@ Effect utilities, as classes in `bundle.css`. Box shadows are tokens in the `sha
 Rules of thumb:
 
 - Elevation: inputs and buttons `shadow-xs`, cards `shadow-sm` (or `shadow-md` on hover), menus and popovers `shadow-lg`, dialogs `shadow-xl`/`shadow-2xl`. Higher elements get bigger shadows.
-- Shadows barely show in dark themes, so elevation there comes from the surface: put raised content on `bg-raised` with a `border` edge (lines inside it use `border-raised`), and anything in the top layer on `bg-raised` with a `border-raised` edge. Both are white in light themes, so the same classes work in every theme.
+- Shadows barely show in dark themes, so elevation there comes from the surface: put raised content on `bg-raised` with a `separator` edge, and anything in the top layer on `bg-raised` with a `separator` edge and its shadow. Both are white in light themes, so the same classes work in every theme.
 - Focus: use the outline recipe from Borders, not a ring. A `ring-offset` paints its gap in one color, which shows as a band on any tinted background, and box-shadow rings disappear in forced-colors mode.
-- `opacity-disabled` (50%) for a disabled thing of your own whose colors you don't choose, such as a picture or a user's color swatch. Serupa's controls draw disabled in neutral colors instead (`fg-tertiary`, `bg-disabled`, `border-control`; see States), which stay readable where a fade may not. Don't lower the opacity of text to make it secondary: use `fg-secondary`.
+- `opacity-disabled` (50%) for a disabled thing of your own whose colors you don't choose, such as a picture or a user's color swatch. Serupa's controls draw disabled in neutral colors instead (`fg-tertiary`, `fill-secondary`, `separator-strong`; see States), which stay readable where a fade may not. Don't lower the opacity of text to make it secondary: use `fg-secondary`.
 
 ## Elevation and layers
 
@@ -537,11 +537,11 @@ The levels are numbered from the page (0) and named for their surface token: sun
 | Level | What sits there | Surface | Edge | Shadow |
 | --- | --- | --- | --- | --- |
 | -1 · Sunken | Wells, side panels, table headers, filled Cards, SegmentedControl's track | `bg-sunken`: zinc-50 / black, a step below the page | none | none, or `shadow-inner` for an input well |
-| 0 · Page | The page itself | `bg`: white / zinc-950 | `border` between regions | none |
-| 1 · Raised | Outline Cards, Navbar, Sidebar, tables, Buttons, inputs | `bg-raised`: white / zinc-900 (fields and controls: `bg-control`, translucent) | `border` (fields: `border-control`) | `shadow-xs` |
-| 2 · Overlay, lifted | Elevated Cards | `bg-raised`: white / zinc-900 | `border` | `shadow-md` |
-| 3 · Overlay, floating | Menu, Popover, Combobox, DatePicker and TimePicker lists, Toast | `bg-raised` | `border-raised` | `shadow-lg` |
-| 4 · Overlay, modal | Dialog and Drawer, over the `backdrop` | `bg-raised` | `border-raised` | `shadow-xl` |
+| 0 · Page | The page itself | `bg`: white / zinc-950 | `separator` between regions | none |
+| 1 · Raised | Outline Cards, Navbar, Sidebar, tables, Buttons, inputs | `bg-raised`: white / zinc-900 (fields and controls: `fill-quaternary`) | `separator` (fields: `separator-strong`) | `shadow-xs` |
+| 2 · Overlay, lifted | Elevated Cards | `bg-raised`: white / zinc-900 | `separator` | `shadow-md` |
+| 3 · Overlay, floating | Menu, Popover, Combobox, DatePicker and TimePicker lists, Toast | `bg-raised` | `separator` | `shadow-lg` |
+| 4 · Overlay, modal | Dialog and Drawer, over the `backdrop` | `bg-raised` | `separator` | `shadow-xl` |
 | Inverse | Tooltip | `bg-inverse` | none | `shadow-md` |
 
 - An elevated Card takes the overlay surface: on a near-black page a shadow barely shows, so only a lighter fill can show it's above its neighbors. The overlay steps differ by shadow alone. A card while it's dragged keeps its surface and takes the lifted shadow and a brand edge.
@@ -553,7 +553,7 @@ The levels are numbered from the page (0) and named for their surface token: sun
 
 **Light and dark**
 
-In light themes, shadows and edges carry the lift: the page, cards and overlays are all white, and only recessed areas are `zinc-50`. In dark themes (a `zinc-950` page, `zinc-900` cards and overlays, a black recess), shadows hardly show, so the lighter surface and its edge (`border-raised`, `zinc-700`) carry the lift. Because the tokens change with the theme, the same classes work in both: `bg-bg-raised border border-border-raised shadow-lg` is a correct floating panel in every theme.
+In light themes, shadows and edges carry the lift: the page, cards and overlays are all white, and only recessed areas are `zinc-50`. In dark themes (a `zinc-950` page, `zinc-900` cards and overlays, a black recess), shadows hardly show, so the lighter surface and its translucent edge (`separator`) carry the lift. Because the tokens change with the theme, the same classes work in both: `bg-bg-raised border border-separator shadow-lg` is a correct floating panel in every theme.
 
 In forced-colors mode, backgrounds and shadows are replaced, so only the edge survives. Every floating surface has a real border for that reason; keep it if you restyle one.
 
@@ -610,11 +610,11 @@ Transforms move how an element is drawn, not where it sits in the layout, so nei
 
 Rules of thumb:
 
-- Micro-interactions: show a press as a darker color, one step past hover, not a shrink, as the components do (see States): a shrink is hard to see under a finger and breaks the look of small controls. In your own CSS (utilities have no `hover:` or `active:` prefix):
+- Micro-interactions: show a press as a darker layer, one step past hover, not a shrink, as the components do (see States): a shrink is hard to see under a finger and breaks the look of small controls. In your own CSS (utilities have no `hover:` or `active:` prefix):
 
   ```css
-  @media (hover: hover) { .pressable:hover { background: var(--bg-neutral); } }
-  .pressable:active { background: var(--bg-neutral-hover); }
+  @media (hover: hover) { .pressable:hover { background-image: linear-gradient(var(--fill-secondary) 0 0); } }
+  .pressable:active { background-image: linear-gradient(var(--fill) 0 0); }
   ```
 - Center an absolutely positioned element with `left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2`.
 - Rotate a disclosure chevron in your own CSS (`rotate: 180deg`) instead of swapping icons.
@@ -1043,12 +1043,12 @@ Every interactive component moves through the same eight states, in this order o
 | State | When | How it looks | Tokens |
 | --- | --- | --- | --- |
 | Rest | Nothing is happening | The component's own colors | — |
-| Hover | A pointer is over it (`:hover`, only on devices that hover) | A neutral fill (`secondary`, `bg-raised-hover` or `highlight`), or darker text | `bg-neutral`, `bg-raised-hover` |
-| Pressed | It's held down (`:active`, or Space and Enter on a Button) | One step past hover, as a color, never a shrink: `pressed` for rows, tabs, days and page buttons; a solid fill at 76% opacity (`accent`, `danger`), the `fill` layer over a tint, and `bg-neutral-hover` for buttons; `border-control-pressed` and `border-control-pressed` for checkboxes, radios and switches; a wash of the text color over a linked card. A shrink is hard to see under a finger and reads as a glitch on a small control, so only Slider's thumb changes size, growing while it's dragged | `bg-raised-pressed`, `accent at 76%`, `danger at 76%`, the `…-bg-pressed` component tokens |
+| Hover | A pointer is over it (`:hover`, only on devices that hover) | The `fill-secondary` layer over the item, or darker text | `fill-secondary` |
+| Pressed | It's held down (`:active`, or Space and Enter on a Button) | One step past hover, as a color, never a shrink: the `fill` layer over rows, tabs, days, page buttons, buttons and tints; a solid fill at 76% opacity (`accent`, `danger`); an `fg-tertiary` edge for a held field, checkbox or radio; a wash of the text color over a linked card. A shrink is hard to see under a finger and reads as a glitch on a small control, so only Slider's thumb changes size, growing while it's dragged | `fill`, `accent at 76%`, `danger at 76%`, the `…-bg-pressed` component tokens |
 | Focus | Keyboard focus (`:focus-visible`) | A 2px `fg-accent` outline, 2px out (inset where the box clips it) | `fg-accent`, `focus-ring-width`, `focus-ring-offset` |
-| Selected | It's the current choice (`aria-selected`, `aria-current`, `aria-checked`, `aria-pressed`) | `accent` fill or indicator, or `bg-raised-hover` for the current page in a list | `accent`, `fg-on-accent`, `bg-raised-hover` |
+| Selected | It's the current choice (`aria-selected`, `aria-current`, `aria-checked`, `aria-pressed`) | `accent` fill or indicator, or `fill-secondary` for the current page in a list | `accent`, `fg-on-accent`, `fill-secondary` |
 | Dragged | It's being moved, by pointer or by keyboard (SortableList, Kanban) | Lifted: a `fg-accent` border and the `elevation-raised` shadow, a `grabbing` cursor; a `Highlight` outline in forced colors | `fg-accent`, `elevation-raised` |
-| Disabled | It can't be used (`disabled`, `aria-disabled`) | Neutral colors at full opacity: `fg-tertiary` for labels and marks (at least 3:1 on every surface), `bg-disabled` for a fill, `border-control` for an edge; a `not-allowed` cursor and no hover or pressed | `fg-muted`, `bg-disabled`, `border-control` |
+| Disabled | It can't be used (`disabled`, `aria-disabled`) | Neutral colors at full opacity: `fg-tertiary` for labels and marks (at least 3:1 on every surface), `fill-secondary` for a fill, `separator-strong` for an edge; a `not-allowed` cursor and no hover or pressed | `fg-tertiary`, `fill-secondary`, `separator-strong` |
 | Invalid | Its value is wrong (`aria-invalid`) | A `border-danger` border or edge, with a danger focus ring; the fill stays, so on and off still read correctly | `border-danger`, `fg-danger` |
 
 Focus shows on top of every other state, and disabled turns hover and pressed off. A component's README lists its own values under "States".
@@ -1090,7 +1090,7 @@ Rules of thumb:
 - `field-sizing-content` for comment boxes and tag inputs that should grow as people type; give them a `max-h-*`.
 - Anchors under a sticky header: `scroll-mt-16` on the targets (or `scroll-pt-16` on the scrolling container) so the header doesn't cover them. Pair `scroll-smooth` with reduced-motion handling.
 - Carousels: `snap-x snap-mandatory` on the track and `snap-start` (or `snap-center`) on each slide; `scrollbar-none` only if there are other controls.
-- Scrollbars: `scrollbar-thin scrollbar-thumb-border-strong scrollbar-track-transparent` in dense panels; `scrollbar-gutter-stable` stops layouts from jumping when content starts to scroll.
+- Scrollbars: `scrollbar-thin scrollbar-thumb-separator-strong scrollbar-track-transparent` in dense panels; `scrollbar-gutter-stable` stops layouts from jumping when content starts to scroll.
 - `pointer-events-none` on decorative overlays and icons inside inputs; never on something that should be reachable by keyboard, since it doesn't stop focus.
 - `select-none` on drag handles and buttons, `select-all` on codes and IDs people copy. The components do the same: a double-click on a button, a menu item, a tag you pick, or the label of a checkbox, radio or switch highlights no words, while field labels, cells and other text stay selectable.
 - `touch-manipulation` on buttons removes the double-tap zoom delay; `touch-none` on canvases and sliders that handle gestures themselves.
@@ -1397,7 +1397,7 @@ Accessibility utilities, as classes in `bundle.css`. They add no tokens.
 
 - Leave `forced-color-adjust-auto` almost everywhere. Use `forced-color-adjust-none` only where the color *is* the content: color swatches and pickers, palette previews, charts with a legend, brand logos.
 - Inside a `forced-color-adjust-none` element, add a border or text label so the meaning doesn't rely on color alone.
-- Shadows and fills disappear, so anything that is only separated by a shadow or background needs a border too (`border` with a `transparent` color still draws in forced colors).
+- Shadows and fills disappear, so anything that is only separated by a shadow or background needs a border too (`separator` with a `transparent` color still draws in forced colors).
 - Selected, active and current marks: fills and the bars drawn with a shadow disappear, so the components mark these states with an outline in a system color, one recipe each. The option the keyboard is on in a list (`aria-activedescendant`) is a focus mark: `outline: var(--focus-ring-width) solid Highlight` drawn inside the option, so a scrolling list doesn't clip it. A selected row, option or tree item takes `outline: var(--outline-width-2) solid Highlight`, also drawn inside. The current page or place in navigation takes `var(--outline-width-2) solid CanvasText`. Pressed buttons and selected days fill with `Highlight` and `HighlightText` instead. An outline is always sized by an `outline-width` token (or `focus-ring-width`), never a `border-width` one; the `serupa/outline-width-token` lint rule checks it.
 - Focus: use outlines (`outline-2 outline-focus-ring`) or `outline-hidden`, never `outline-none` alone, because rings and shadows vanish in forced colors. Button keeps its ring and adds a transparent 2px outline on focus, which only shows in forced colors; its transparent border shows there too.
 

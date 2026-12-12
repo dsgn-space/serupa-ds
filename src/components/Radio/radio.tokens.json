@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg-control}",
+        "$value": "{color.fill-quaternary}",
         "$description": "The circle while unchecked",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-control-pressed}",
+        "$value": "{color.fill}",
         "$description": "The unchecked circle's background while held down.",
         "$extensions": {
           "com.serupa": {
@@ -52,19 +52,19 @@
           }
         }
       },
-      "border-hover": {
+      "bg-hover": {
         "$type": "color",
-        "$value": "{color.border-control-hover}",
-        "$description": "Border on hover",
+        "$value": "{color.fill-secondary}",
+        "$description": "The layer laid over the field on hover, as over every neutral item: fill-secondary.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--radio-border-hover"
+            "cssVar": "--radio-bg-hover"
           }
         }
       },
       "border-pressed": {
         "$type": "color",
-        "$value": "{color.border-control-pressed}",
+        "$value": "{color.fg-tertiary}",
         "$description": "The unchecked circle's border while held down, one step past border-hover.",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "card-border-hover": {
         "$type": "color",
-        "$value": "{color.border-control-hover}",
+        "$value": "{color.separator-strong}",
         "$description": "A card's border under the pointer.",
         "$extensions": {
           "com.serupa": {

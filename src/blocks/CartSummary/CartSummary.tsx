@@ -202,7 +202,7 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
         : shown.length ? <>
         <ul role="list" className="m-0 flex list-none flex-col p-0">
           {shown.map((item) => (
-            <li key={item.id} className="flex flex-wrap items-center gap-3 border-b border-border py-3">
+            <li key={item.id} className="flex flex-wrap items-center gap-3 border-b border-separator py-3">
               {item.image ? <Image src={item.image} alt="" ratio="square" rounded frameProps={{ className: 'w-16 shrink-0' }} /> : null}
               <div className="flex min-w-0 grow basis-24 flex-col gap-1 wrap-anywhere">
                 {item.href
@@ -227,7 +227,7 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
             </Field>
           </form>
         ) : null}
-        <DescriptionList layout="split" className="gap-1 border-t border-border pt-3 text-sm">
+        <DescriptionList layout="split" className="gap-1 border-t border-separator pt-3 text-sm">
           <DescriptionItem term={l.subtotal}>{money(subtotal)}</DescriptionItem>
           {coupon ? (
             <DescriptionItem term={l.discount(coupon.code)}>

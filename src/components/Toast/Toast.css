@@ -46,7 +46,7 @@
   padding: var(--toast-padding, var(--spacing-4));
   border: var(--toast-border-width, var(--border-width-1)) solid var(--toast-border, var(--separator));
   border-radius: var(--toast-radius, var(--radius-surface));
-  background: var(--toast-bg, var(--bg-raised)); --surface-behind: var(--toast-bg, var(--bg-raised)); --border: var(--toast-divider, var(--separator));
+  background: var(--toast-bg, var(--bg-raised)); --surface-behind: var(--toast-bg, var(--bg-raised));
   color: var(--toast-title-color, var(--fg));
   box-shadow: var(--toast-shadow, var(--elevation-overlay));
   font-family: var(--font-sans);

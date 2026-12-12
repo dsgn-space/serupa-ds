@@ -79,7 +79,7 @@ Each is an optional override: set it on the page, a container or one avatar. The
 <!-- token-table:start (made from avatar.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--avatar-bg` | `bg-neutral` | The background behind initials and the fallback icon. |
+| `--avatar-bg` | `fill-secondary` | The background behind initials and the fallback icon. |
 | `--avatar-text` | `fg` | The initials and the fallback icon (4.5:1 on the background). |
 | `--avatar-ring` | `bg` | The ring that separates the status dot from the picture. Unset, it takes the fill behind the avatar (--surface-behind, which the page and every surface set), else surface. |
 | `--avatar-status-online` | `success` | The status dot for status="online". |

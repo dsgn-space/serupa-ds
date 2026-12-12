@@ -290,7 +290,7 @@ export function Checkout({
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="border-b border-border bg-bg-raised px-4 py-3">
+      <header className="border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
@@ -411,7 +411,7 @@ export function Checkout({
                     </li>
                   ))}
                 </ul>
-                <DescriptionList layout="split" className="gap-1 border-t border-border pt-3 text-sm">
+                <DescriptionList layout="split" className="gap-1 border-t border-separator pt-3 text-sm">
                   <DescriptionItem term="Subtotal">{money(subtotal)}</DescriptionItem>
                   {promo ? <DescriptionItem term={`Discount (${promo.code})`}>−{money(discount)}</DescriptionItem> : null}
                   <DescriptionItem term="Delivery">{deliveryCost ? money(deliveryCost) : 'Free'}</DescriptionItem>
@@ -483,7 +483,7 @@ function PromoCode({ applied, locked, onApply, onRemove }: {
   };
   if (applied) {
     return (
-      <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3 text-sm">
+      <div className="flex flex-wrap items-center gap-2 border-t border-separator pt-3 text-sm">
         <span>Promo code</span>
         <Badge>{applied.code}</Badge>
         {applied.label ? <span className="text-fg-secondary">{applied.label}</span> : null}
@@ -494,7 +494,7 @@ function PromoCode({ applied, locked, onApply, onRemove }: {
     );
   }
   return (
-    <div className="flex flex-col gap-2 border-t border-border pt-3">
+    <div className="flex flex-col gap-2 border-t border-separator pt-3">
       <div>
         <Button ref={opener} variant="link" size="sm" aria-expanded={open} aria-controls="checkout-promo" disabled={locked}
           onClick={() => setOpen((o) => !o)}>Add promo code</Button>

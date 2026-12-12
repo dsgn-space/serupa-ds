@@ -76,7 +76,7 @@ Drawn from the `Extras` story.
 
 ### Tones
 
-- **`neutral`** (default): `secondary` fill and `text` (subtle, outlined in the text color at 20% like every subtle badge), `bg-inverse` and `fg-inverse` (solid), `border-strong` and `text` (outline).
+- **`neutral`** (default): `secondary` fill and `text` (subtle, outlined in the text color at 20% like every subtle badge), `bg-inverse` and `fg-inverse` (solid), `separator-strong` and `text` (outline).
 - **`primary`**: the theme's brand color, through the alias colors (`bg-brand-subtle`, `primary`, `fg-on-brand`), so it follows Blue, Violet and Emerald.
 - **Statuses**: `success` (green), `warning` (amber), `danger` (red), `info` (sky), through the status roles (`bg-success-subtle`, `fg-success`, `success`, `fg-on-status` and the same for the others), so a theme or page that sets `--success` or `--danger` moves its badges too.
 - **Palette**: `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `rose`, for categories and tags.
@@ -103,7 +103,7 @@ Only a clickable badge (`onClick` or `href`) has hover, focus and active states,
 | Active (pressed) | The same layer at 15% |
 | Focus | Keyboard focus only: a 2px `focus-ring` outline 2px out, like Button. The gap is transparent, and forced-colors mode draws it too |
 | Loading | Any badge: a 12px ring in the text color, centered over the hidden content; the badge keeps its width and colors |
-| Disabled | A disabled clickable badge: `bg-disabled` fill, `border-control` edge and `fg-muted` label at full opacity, `not-allowed` cursor, no layer |
+| Disabled | A disabled clickable badge: `fill-secondary` fill, `separator-strong` edge and `fg-muted` label at full opacity, `not-allowed` cursor, no layer |
 
 ## Behavior
 
@@ -165,7 +165,7 @@ Each is an optional override: set it on the page, a container or one badge. Unse
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--badge-neutral-subtle-bg` | `bg-neutral` | Neutral subtle: fill |
+| `--badge-neutral-subtle-bg` | `fill-secondary` | Neutral subtle: fill |
 | `--badge-neutral-subtle-text` | `fg` | Neutral subtle: text and icon |
 | `--badge-neutral-solid-bg` | `bg-inverse` | Neutral solid: fill |
 | `--badge-neutral-solid-text` | `fg-inverse` | Neutral solid: text and icon |

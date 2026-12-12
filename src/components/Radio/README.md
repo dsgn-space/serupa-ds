@@ -68,15 +68,15 @@ Drawn from the `Disabled` story.
 
 | State | Look |
 | --- | --- |
-| Unchecked | `field` background, 1px `border-control` |
+| Unchecked | `field` background, 1px `separator-strong` |
 | Checked | `primary` fill and border, with a dot in `fg-on-brand` (6, 6 or 8px) |
-| Hover | `border-control-hover`; a checked radio turns `bg-brand-hover` |
-| Pressed | With a mouse, a step past hover (`bg-control-pressed`, `border-control-pressed`; checked, `bg-brand-pressed`). On a touch screen a tap changes no fill or edge of its own, as a native radio doesn't |
+| Hover | the `fill-secondary` layer over the circle; a checked radio shows its fill at 88% |
+| Pressed | With a mouse, a step past hover (`fill`, `fg-tertiary`; checked, `bg-brand-pressed`). On a touch screen a tap changes no fill or edge of its own, as a native radio doesn't |
 | Focus | From the keyboard: a 2px `focus-ring` outline 2px out (`focus-ring-width`, `focus-ring-offset`), like Button. The gap is transparent, so it reads on any background, and forced-colors mode draws it too |
 | Invalid | `danger` border while unchecked, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover or press change |
-| Disabled | Neutral colors at full opacity: a `border-control` circle with a `fg-muted` dot when chosen, and a `fg-muted` label; `not-allowed` cursor; also inside a disabled fieldset (`Field group disabled`) |
-| Card | A `surface` card with a 1px `border` and 16px padding, the label in `font-medium`; `border-control-hover` under the pointer; checked, a 2px `primary` border drawn inside, so nothing moves (the dot shows it too); the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
+| Disabled | Neutral colors at full opacity: a `separator-strong` circle with a `fg-muted` dot when chosen, and a `fg-muted` label; `not-allowed` cursor; also inside a disabled fieldset (`Field group disabled`) |
+| Card | A `surface` card with a 1px `separator` and 16px padding, the label in `font-medium`; `separator-strong` under the pointer; checked, a 2px `primary` border drawn inside, so nothing moves (the dot shows it too); the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
 
 ## Accessibility
 
@@ -84,7 +84,7 @@ Drawn from the `Disabled` story.
 - They're real radios: Tab moves to the group (to the picked one), arrow keys move the choice, and screen readers announce the position ("2 of 3").
 - Name the group: wrap it in `Field group` (a `<fieldset>` and `<legend>`, with the hint and error describing it), or give the RadioGroup an `aria-label` or `aria-labelledby`.
 - A radio's label (its `children`) names it; a description is read after it. The dot is decorative. In development, a radio with no label and no `aria-label` warns, and so does one given `label=` (put the text in `children`).
-- The label and description keep 4.5:1, and the checked fill, dot, focus ring and invalid border 3:1, in every theme (`Radio.test.tsx`). The resting border is soft on purpose (`border-control`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label beside the radio, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
+- The label and description keep 4.5:1, and the checked fill, dot, focus ring and invalid border 3:1, in every theme (`Radio.test.tsx`). The resting border is soft on purpose (`separator-strong`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label beside the radio, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
 - Native constraints (`required`) show too: a box that fails them takes the `invalid` border once people have changed it or tried to send the form (`:user-invalid`), never on first paint. Inside a Field, the Field then says which constraint fails, in its error slot (in the provider's words), with `aria-invalid` and the description, so the border is never the only sign; an `error` you pass wins. On its own, the border is only a color: set `invalid` and say the problem in text when you check it yourself. To keep the browser out of it, leave out the attribute and check the value in your own code.
 - A form reset checks the radio that was checked first, and an uncontrolled RadioGroup's choice follows it, so the next click works as expected. A controlled group shows its `value` again.
 
@@ -139,13 +139,13 @@ Each is an optional override: set it on the page, a container or one radio. The 
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--radio-bg` | `bg-control` | The circle while unchecked |
+| `--radio-bg` | `fill-quaternary` | The circle while unchecked |
 | `--radio-bg-disabled` | `fill-secondary` | The circle when disabled and unchecked: a disabled field's fill, at or above the surface in dark rather than sunk below it |
 | `--radio-bg-checked` | `accent` | Fill and border when checked |
-| `--radio-bg-pressed` | `bg-control-pressed` | The unchecked circle's background while held down. |
+| `--radio-bg-pressed` | `fill` | The unchecked circle's background while held down. |
 | `--radio-border` | `separator-strong` | Border while unchecked |
-| `--radio-border-hover` | `border-control-hover` | Border on hover |
-| `--radio-border-pressed` | `border-control-pressed` | The unchecked circle's border while held down, one step past border-hover. |
+| `--radio-bg-hover` | `fill-secondary` | The layer laid over the field on hover, as over every neutral item: fill-secondary. |
+| `--radio-border-pressed` | `fg-tertiary` | The unchecked circle's border while held down, one step past border-hover. |
 | `--radio-dot-color` | `fg-on-accent` | The dot |
 | `--radio-label-color` | `fg` | The label |
 | `--radio-description-color` | `fg-secondary` | The description |
@@ -153,7 +153,7 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | `--radio-invalid` | `danger` | Border and focus ring when invalid |
 | `--radio-card-bg` | `bg-raised` | A card radio's background. |
 | `--radio-card-border` | `separator` | A card's border. |
-| `--radio-card-border-hover` | `border-control-hover` | A card's border under the pointer. |
+| `--radio-card-border-hover` | `separator-strong` | A card's border under the pointer. |
 | `--radio-card-border-checked` | `fg-accent` | A checked card's border, 2px. |
 | `--radio-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--radio-fill-disabled` | `fill-secondary` | Disabled: the fill, whatever its color when enabled. |

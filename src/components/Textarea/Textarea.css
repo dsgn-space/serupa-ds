@@ -16,7 +16,7 @@
   --srp-ta-ring: var(--textarea-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
   display: inline-flex; flex-direction: column;
   box-sizing: border-box; width: var(--sizing-full);
-  background: var(--textarea-bg, var(--bg-control)); color: var(--textarea-text, var(--fg));
+  background: linear-gradient(var(--srp-ta-layer, transparent) 0 0), var(--textarea-bg, var(--fill-quaternary)); color: var(--textarea-text, var(--fg));
   border: var(--textarea-border-width, var(--border-width-1)) solid var(--srp-ta-bd);
   border-radius: var(--textarea-radius, var(--radius-control));
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height);
@@ -81,7 +81,7 @@
   cursor: default;
 }
 .srp-textarea__actions .srp-textarea__count { align-self: center; margin-inline-end: auto; padding: var(--spacing-0); padding-inline-start: calc(var(--srp-ta-px) - var(--textarea-actions-padding, var(--spacing-1\.5))); }   /* its text lines up with the field's */
-@media (hover: hover) { .srp-textarea:hover:not([data-disabled], :has(.srp-textarea__field:disabled), [data-readonly], :focus-within) { --srp-ta-bd: var(--textarea-border-hover, var(--border-control-hover)); } }
+@media (hover: hover) { .srp-textarea:hover:not([data-disabled], :has(.srp-textarea__field:disabled), [data-readonly], :focus-within) { --srp-ta-layer: var(--textarea-bg-hover, var(--fill-secondary)); } }
 /* Focus: like Input, the border and a ring hugging it take the focus color (2px in all), and a transparent outline
    that forced-colors mode draws, since box-shadow rings disappear there. */
 .srp-textarea:focus-within { transition-duration: var(--duration-0); --srp-ta-bd: var(--srp-ta-ring); box-shadow: 0 0 0 var(--textarea-border-width, var(--border-width-1)) var(--srp-ta-ring); outline: var(--focus-ring-width) solid transparent; outline-offset: var(--spacing-0); }

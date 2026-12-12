@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg-control}",
+        "$value": "{color.fill-quaternary}",
         "$description": "The button's background.",
         "$extensions": {
           "com.serupa": {
@@ -52,13 +52,13 @@
           }
         }
       },
-      "border-hover": {
+      "bg-hover": {
         "$type": "color",
-        "$value": "{color.border-control-hover}",
-        "$description": "Its outline under the pointer.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The layer laid over the field on hover, as over every neutral item: fill-secondary.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--cascade-select-border-hover"
+            "cssVar": "--cascade-select-bg-hover"
           }
         }
       },
@@ -209,16 +209,6 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--cascade-select-text-disabled"
-          }
-        }
-      },
-      "panel-divider": {
-        "$type": "color",
-        "$value": "{color.separator}",
-        "$description": "What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--cascade-select-panel-divider"
           }
         }
       }

@@ -44,7 +44,7 @@
 .srp-data-grid__input {
   box-sizing: border-box; width: var(--sizing-full); min-width: var(--spacing-16); margin: var(--spacing-0); border: var(--spacing-0); outline: none;
   padding: var(--data-grid-padding-y, var(--space-item)) var(--data-grid-padding-x, var(--spacing-3)); font: inherit; text-align: inherit;
-  background: var(--data-grid-input-bg, var(--bg-control)); color: var(--data-grid-text, var(--fg));
+  background: var(--data-grid-input-bg, var(--fill-quaternary)); color: var(--data-grid-text, var(--fg));
 }
 .srp-data-grid--sm .srp-data-grid__input { padding-block: var(--data-grid-padding-y-sm, var(--spacing-1)); }
 .srp-data-grid__message { white-space: normal; text-align: center; padding: var(--data-grid-message-padding, var(--spacing-6)); }

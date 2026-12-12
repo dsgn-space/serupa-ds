@@ -383,7 +383,7 @@ describe('ColorPicker', () => {
     expect(low).toEqual([]);
   });
 
-  // DT1: the edge was --border, 1.27:1 on the page, so a white swatch on a white page (a black one on a dark page) had no edge.
+  // DT1: the edge was --separator, 1.27:1 on the page, so a white swatch on a white page (a black one on a dark page) had no edge.
   // The docs then named three different tokens for it (border-control, border-strong, separator-strong) and two said 3:1.
   const README = import.meta.glob<string>('./README.md', { query: '?raw', import: 'default', eager: true })['./README.md'];
   test('every swatch and the native well have a separator-strong edge on the page in every theme (soft by design, 1.5:1 or more), so white and black swatches show, and the README says so', async () => {

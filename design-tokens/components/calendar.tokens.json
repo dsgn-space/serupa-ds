@@ -24,7 +24,7 @@
       },
       "menu-bg": {
         "$type": "color",
-        "$value": "{color.bg-control}",
+        "$value": "{color.fill-quaternary}",
         "$description": "The Month and Year menus' fill (`monthYearPicker`).",
         "$extensions": {
           "com.serupa": {
@@ -94,7 +94,7 @@
       },
       "day-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "A day or preset under the pointer, as Pagination's pages.",
         "$extensions": {
           "com.serupa": {

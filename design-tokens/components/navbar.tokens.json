@@ -94,7 +94,7 @@
       },
       "link-bg-active": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "The current page's link background.",
         "$extensions": {
           "com.serupa": {
@@ -104,7 +104,7 @@
       },
       "link-bg-active-hover": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
+        "$value": "{color.fill}",
         "$description": "The current page's link background under the pointer: one step past its rest.",
         "$extensions": {
           "com.serupa": {
@@ -189,16 +189,6 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--navbar-menu-desc-text"
-          }
-        }
-      },
-      "menu-divider": {
-        "$type": "color",
-        "$value": "{color.separator}",
-        "$description": "What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--navbar-menu-divider"
           }
         }
       }

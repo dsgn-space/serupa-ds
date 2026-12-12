@@ -98,7 +98,7 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-raised px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme Boards</p>
         <Link underline="hover" href="#help">Help</Link>
       </header>
@@ -116,7 +116,7 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
           <div className="flex flex-col gap-8 pt-6">
             {visible.map((g) => (
               <section key={g.month} aria-labelledby={`month-${g.month}`} className="flex flex-col gap-4">
-                <h2 id={`month-${g.month}`} className="m-0 border-b border-border pb-2 text-lg font-semibold">{monthName(g.month)}</h2>
+                <h2 id={`month-${g.month}`} className="m-0 border-b border-separator pb-2 text-lg font-semibold">{monthName(g.month)}</h2>
                 {g.changes.map((c) => (
                   <article key={c.id} aria-labelledby={`change-${c.id}-title`} className="flex flex-col gap-1">
                     <div className="flex flex-wrap items-center gap-2">

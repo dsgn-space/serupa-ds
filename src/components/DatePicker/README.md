@@ -64,12 +64,12 @@ For "when" (a meeting, a scheduled post, a delivery slot), pair DatePicker with 
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `border-control`, the calendar button in `fg-muted` |
-| Hover | `border-control-hover`; the calendar button under the pointer takes a `bg-raised-hover` fill, `bg-raised-pressed` while pressed |
+| Rest | `field` background, 1px `separator-strong`, the calendar button in `fg-muted` |
+| Hover | the `fill-secondary` layer over the field; the calendar button under the pointer takes a `fill-secondary` fill, `fill` while pressed |
 | Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
-| Read-only | `bg-control-disabled` background, no hover change; still focusable and selectable; the calendar button is off with a plain cursor, so the calendar doesn't open |
-| Disabled | `bg-control-disabled` background, `border-control` edge and `fg-muted` at full opacity, `not-allowed` cursor; the calendar button is off and the calendar doesn't open |
+| Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the calendar button is off with a plain cursor, so the calendar doesn't open |
+| Disabled | `fill-secondary` background, `separator-strong` edge and `fg-muted` at full opacity, `not-allowed` cursor; the calendar button is off and the calendar doesn't open |
 
 ## Behavior
 
@@ -140,13 +140,12 @@ Each is an optional override: set it on the page, a container or one picker. The
 | --- | --- | --- |
 | `--date-picker-button` | `fg-tertiary` | The calendar button's icon (3:1 on the field). |
 | `--date-picker-button-hover` | `fg` | The calendar button's icon on hover. |
-| `--date-picker-button-bg-hover` | `bg-control-hover` | The calendar button's background on hover, as the other buttons inside fields (PasswordInput's show and hide, NumberInput's steps). |
-| `--date-picker-button-bg-pressed` | `bg-control-pressed` | The calendar button's background while it's held down, one step past hover. |
+| `--date-picker-button-bg-hover` | `fill-secondary` | The calendar button's background on hover, as the other buttons inside fields (PasswordInput's show and hide, NumberInput's steps). |
+| `--date-picker-button-bg-pressed` | `fill` | The calendar button's background while it's held down, one step past hover. |
 | `--date-picker-focus-ring` | `fg-accent` | The calendar button's keyboard focus ring. |
 | `--date-picker-popup-bg` | `bg-raised` | The calendar panel's background. |
 | `--date-picker-popup-text` | `fg` | Text in the calendar panel (the Calendar has its own `--calendar-*` tokens). |
 | `--date-picker-popup-border` | `separator` | Its outline. |
-| `--date-picker-popup-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 | `--date-picker-popup-shadow` | `elevation-overlay` | Its shadow. |
 | `--date-picker-popup-radius` | `radius-surface` | Its corners (8px). |
 | `--date-picker-popup-padding` | `spacing-3` | Space inside it (12px). |

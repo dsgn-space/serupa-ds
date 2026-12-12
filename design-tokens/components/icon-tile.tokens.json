@@ -4,7 +4,7 @@
     "color": {
       "neutral-bg": {
         "$type": "color",
-        "$value": "{color.bg-neutral}",
+        "$value": "{color.fill-secondary}",
         "$description": "A neutral tile's fill.",
         "$extensions": {
           "com.serupa": {

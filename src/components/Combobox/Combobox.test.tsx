@@ -1290,7 +1290,7 @@ describe('Combobox held state', () => {
     const b = page.getByRole('button', { name: 'All countries' }).element() as HTMLElement;
     // Its icon or text keeps 3:1 (4.5:1 for an option's text) on the held fill in every theme.
     const low = await press(b, async () => {
-      await expect.poll(() => css(b).backgroundColor).toBe(color('var(--bg-control-pressed)'));
+      await expect.poll(() => css(b).backgroundColor).toBe(color('var(--fill)'));
       const out: string[] = [];
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);

@@ -218,7 +218,7 @@ Each is an optional override: set it on the page, a container or one list. The l
 | `--list-bg` | `bg-raised` | The background of variant="card". |
 | `--list-title-color` | `fg` | An item's title. |
 | `--list-description-color` | `fg-secondary` | An item's description (4.5:1 on bg and bg-hover). |
-| `--list-avatar-bg-shaded` | `bg-neutral-hover` | An Avatar's fill in a hovered or selected item: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade. |
+| `--list-avatar-bg-shaded` | `fill` | An Avatar's fill in a hovered or selected item: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade. |
 | `--list-bg-hover` | `fill-secondary` | A link or button item on hover, and a selected item. |
 | `--list-bg-pressed` | `fill` | A link or button item while it's pressed (not while its trailing action is), one step past hover. |
 | `--list-indicator-selected` | `fg` | The bar at the start of a selected item. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |

@@ -109,6 +109,8 @@ const sameAs = [];
 for (const [cssVar, [rel, v]] of COMP) {
   const m = /^(.*?)(?:-(hover|pressed))$/.exec(cssVar);
   if (!m || typeof v.$value !== 'string' || !v.$value.startsWith('{color.')) continue;
+  // A state laid over the item as a layer (its description says so) adds to the color under it, so it may name the same token.
+  if (/^The layer laid over/.test(v.$description ?? '')) continue;
   const before = (m[2] === 'pressed' && COMP.has(`${m[1]}-hover`) ? `${m[1]}-hover` : m[1]);
   const b = COMP.get(before);
   if (!b || typeof b[1].$value !== 'string' || !b[1].$value.startsWith('{color.')) continue;
@@ -249,7 +251,7 @@ check(`an accent fill is 3:1 on ${FILL_SURFACES.length} surfaces in all ${THEMES
 // The resting field border's floor in each mode, over the surfaces a control sits on, is what Foundations ("Form
 // fields") and the ACR (1.4.11) say it is. Both still gave the numbers from before the backgrounds were restacked
 // (1.5:1 in dark, where black bg-sunken gives 1.39:1).
-const floor = (mode) => Math.min(...THEMES.filter((th) => th.endsWith('-' + mode)).flatMap((th) => CONTROL_SURFACES.map((bg) => { const back = resolve(bg, th); return ratio(blend(resolve('border-control', th), back), back); })));
+const floor = (mode) => Math.min(...THEMES.filter((th) => th.endsWith('-' + mode)).flatMap((th) => CONTROL_SURFACES.map((bg) => { const back = resolve(bg, th); return ratio(blend(resolve('separator-strong', th), back), back); })));
 const said = (mode) => (Math.floor(floor(mode) * 100) / 100).toFixed(2);
 const fieldText = read('docs/foundations.md'), acrText = read('docs/acr.json');
 const wantF = `${said('light')}:1 or more in light and ${said('dark')}:1 or more in dark`;

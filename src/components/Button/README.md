@@ -72,7 +72,7 @@ When an action succeeds (`success`), a check takes the loader's place for a mome
 | --- | --- | --- |
 | `primary` *(default)* | Solid `primary`, `fg-on-brand` text | The one main action in a view. |
 | `secondary` | `primary` outline and text on `bg-raised`; `bg-brand-subtle` tint on hover | Alternative actions beside a primary: on-brand, a step quieter. |
-| `outline` | `bg-raised` with a `border` | Neutral actions, toolbars, "Cancel". |
+| `outline` | `bg-raised` with a `separator` | Neutral actions, toolbars, "Cancel". |
 | `ghost` | No fill until hover | Low-emphasis actions, icon buttons in dense UI. |
 | `link` | `primary` text, underline on hover | Inline actions that read like a link. |
 
@@ -98,7 +98,7 @@ Hover fills use `bg-danger-hover`, `bg-danger-subtle-hover` and `bg-danger-subtl
 | `md` *(default)* | 32px (`control-height-md`) | 12px | `text-sm` (14px) | 16px | 6px |
 | `lg` | 44px (`control-height-lg`) | 20px | `text-base` (16px) | 20px | 8px |
 
-All sizes use `font-medium` and `radius-control` (6px; a brand can change it). `primary`, `secondary` and `outline` buttons (and their destructive versions) carry `shadow-xs` (a 1px, 5% black shadow); `ghost` and `link` stay flat, and disabled buttons drop the shadow. A disabled button is drawn in muted colors (`bg-sunken` with a `fg-muted` label and a `border`; ghost and link keep no box), not faded: its label stays at least 3:1 in every theme, like a disabled field's, and 4.5:1 with more contrast, so a disabled button with a `disabledReason` can still be read. Use `lg` where touch matters: 44px is the minimum comfortable tap target. `sm` belongs in dense desktop UI like tables and toolbars. On a touch screen every size takes a press 44px across anyway, with nothing moving: an invisible box reaches past the button's edges. With other buttons in the same row it stops halfway into the gap (ButtonGroup and Toolbar tell it their gap; elsewhere it assumes 4px), so a press goes to the nearer button and never to a neighbor's face.
+All sizes use `font-medium` and `radius-control` (6px; a brand can change it). `primary`, `secondary` and `outline` buttons (and their destructive versions) carry `shadow-xs` (a 1px, 5% black shadow); `ghost` and `link` stay flat, and disabled buttons drop the shadow. A disabled button is drawn in muted colors (`bg-sunken` with a `fg-muted` label and a `separator`; ghost and link keep no box), not faded: its label stays at least 3:1 in every theme, like a disabled field's, and 4.5:1 with more contrast, so a disabled button with a `disabledReason` can still be read. Use `lg` where touch matters: 44px is the minimum comfortable tap target. `sm` belongs in dense desktop UI like tables and toolbars. On a touch screen every size takes a press 44px across anyway, with nothing moving: an invisible box reaches past the button's edges. With other buttons in the same row it stops halfway into the gap (ButtonGroup and Toolbar tell it their gap; elsewhere it assumes 4px), so a press goes to the nearer button and never to a neighbor's face.
 
 ### Content
 
@@ -184,7 +184,7 @@ Small motion that confirms what happened, all built in:
 
 | Interaction | What it does | Turn off or tune |
 | --- | --- | --- |
-| Press | While held (pointer, Space or Enter) the button takes its held fill, one step past hover: `bg-brand-pressed`, `bg-brand-subtle-pressed`, `bg-neutral-hover` or `bg-danger-pressed` and `bg-danger-subtle-hover` when destructive. It never shrinks unless you ask: a shrink is hard to see under a finger and reads as a glitch on a small button | Fills: the `--button-…-bg-pressed` tokens. A shrink: `--button-press-scale: var(--scale-97)` |
+| Press | While held (pointer, Space or Enter) the button takes its held fill, one step past hover: `bg-brand-pressed`, `bg-brand-subtle-pressed`, `fill` or `bg-danger-pressed` and `bg-danger-subtle-hover` when destructive. It never shrinks unless you ask: a shrink is hard to see under a finger and reads as a glitch on a small button | Fills: the `--button-…-bg-pressed` tokens. A shrink: `--button-press-scale: var(--scale-97)` |
 | Icon nudge (off by default) | When turned on, a right icon slides in its direction on hover (on devices that hover), mirrored in right-to-left text. Left icons stay still. It suits forward arrows ("Continue →"), not chevrons or other icons, so it's off unless you turn it on | On: `--button-icon-nudge: var(--spacing-0\.5)` (2px) |
 | Loading | The label and icons fade out while the spinner fades and grows in, in 150ms; both blur a little (`blur-xs`) as they cross, so it reads as one change; they fade back when done | `--button-loading-duration: 0ms` |
 
@@ -207,7 +207,7 @@ Small motion that confirms what happened, all built in:
 | --- | --- | --- |
 | Default | Variant colors, `shadow-xs` on filled and outline buttons | `pointer` |
 | Hover | `primary` darkens one step (`bg-brand-hover`); secondary gains a `bg-brand-subtle` tint and its text and border darken to `bg-brand-hover`; outline and ghost gain a `secondary` fill; link underlines; a right icon slides 2px forward | `pointer` |
-| Pressed | One step past hover: `bg-brand-pressed`; secondary `bg-brand-subtle-pressed`; outline and ghost `bg-neutral-hover`; destructive `bg-danger-pressed` (primary) or `bg-danger-subtle-hover`. Full size | `pointer` |
+| Pressed | One step past hover: `bg-brand-pressed`; secondary `bg-brand-subtle-pressed`; outline and ghost `fill`; destructive `bg-danger-pressed` (primary) or `bg-danger-subtle-hover`. Full size | `pointer` |
 | Focus (keyboard) | A 2px `focus-ring` outline 2px out (`danger` when destructive). The gap is transparent, so it reads on tinted backgrounds; forced-colors (high-contrast) mode draws it in the system color | `pointer` |
 | Disabled | 50% opacity, no shadow, no hover change, ignores clicks | `not-allowed` |
 | Loading | Full color, the content fades into a spinner, no hover change, no press, ignores clicks, keeps focus | `progress` |
@@ -272,29 +272,29 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | --- | --- | --- |
 | `--button-primary-bg` | `accent` | Primary background. |
 | `--button-primary-text` | `fg-on-accent` | Primary text and icons. |
-| `--button-secondary-bg` | `bg-control` | Secondary background. |
+| `--button-secondary-bg` | `fill-quaternary` | Secondary background. |
 | `--button-secondary-bg-hover` | `accent-subtle` | Secondary background on hover. |
 | `--button-secondary-text` | `fg-accent` | Secondary text and icons. |
 | `--button-secondary-border` | `fg-accent` | Secondary border. |
 | `--button-secondary-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
-| `--button-outline-bg` | `bg-control` | Outline background. |
-| `--button-outline-bg-hover` | `bg-neutral` | Outline background on hover. |
+| `--button-outline-bg` | `fill-quaternary` | Outline background. |
+| `--button-outline-bg-hover` | `fill-secondary` | Outline background on hover. |
 | `--button-outline-bg-pressed` | `fill` | Outline background while held down, one step past hover. |
 | `--button-outline-text` | `fg` | Outline text and icons. |
 | `--button-outline-border` | `separator` | Outline border: border-elevated, the line for the raised fill the button has: the same as border in light and a step above that fill in dark, where border would match it. |
 | `--button-ghost-bg` | `transparent` | Ghost background (transparent). |
-| `--button-ghost-bg-hover` | `bg-neutral` | Ghost background on hover. |
+| `--button-ghost-bg-hover` | `fill-secondary` | Ghost background on hover. |
 | `--button-ghost-bg-pressed` | `fill` | Ghost background while held down, one step past hover. |
 | `--button-ghost-text` | `fg` | Ghost text and icons. |
 | `--button-link-text` | `fg-accent` | Link text. |
 | `--button-destructive-primary-bg` | `danger` | Destructive primary background. |
 | `--button-destructive-primary-text` | `white` | Destructive primary text and icons. |
-| `--button-destructive-secondary-bg` | `bg-control` | Destructive secondary background. |
+| `--button-destructive-secondary-bg` | `fill-quaternary` | Destructive secondary background. |
 | `--button-destructive-secondary-bg-hover` | `danger-subtle` | Destructive secondary background on hover. |
 | `--button-destructive-secondary-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
 | `--button-destructive-secondary-text` | `fg-danger` | Destructive secondary text and icons. |
 | `--button-destructive-secondary-border` | `danger` | Destructive secondary border (solid red, stronger than the outline's). |
-| `--button-destructive-outline-bg` | `bg-control` | Destructive outline background. |
+| `--button-destructive-outline-bg` | `fill-quaternary` | Destructive outline background. |
 | `--button-destructive-outline-bg-hover` | `danger-subtle` | Destructive outline background on hover. |
 | `--button-destructive-outline-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
 | `--button-destructive-outline-text` | `fg-danger` | Destructive outline text and icons. |
@@ -369,7 +369,7 @@ Every value comes from a token. Colors, spacing, sizes, borders and micro-intera
 
 | Part | Tokens |
 | --- | --- |
-| Colors | `primary`, `bg-brand-hover`, `fg-on-brand`, `secondary`, `bg-neutral-hover`, `bg-raised`, `text`, `border`, `danger`, `bg-danger-hover`, `fg-on-status`, `bg-danger-subtle`, `bg-danger-subtle-hover`, `fg-danger`, `border-danger`, `focus-ring` |
+| Colors | `primary`, `bg-brand-hover`, `fg-on-brand`, `secondary`, `fill`, `bg-raised`, `text`, `separator`, `danger`, `bg-danger-hover`, `fg-on-status`, `bg-danger-subtle`, `bg-danger-subtle-hover`, `fg-danger`, `border-danger`, `focus-ring` |
 | Height | `control-height-sm` / `control-height-md` / `control-height-lg` (shared with every control, so a Button lines up with an Input) |
 | Padding, gap, icon size | `spacing-2` / `spacing-3` / `spacing-5`; `spacing-1`, `spacing-1.5`, `spacing-2`; `spacing-3.5`, `spacing-4`, `spacing-5` |
 | Type | `font-sans`, `font-medium`, `tracking-normal`, `text-xs`, `text-sm`, `text-base` (each with its `--line-height`) |

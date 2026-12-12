@@ -22,18 +22,19 @@
 .srp-switch__control { position: relative; display: inline-flex; flex-shrink: 0; align-items: center; height: var(--srp-switch-lh); }
 .srp-switch--bare .srp-switch__control { height: var(--srp-switch-h); }
 .srp-switch__input {
-  --srp-switch-track: var(--switch-track, var(--bg-control-sunken));
+  --srp-switch-track: var(--switch-track, var(--fill));
+  --srp-switch-layer: transparent;
   --srp-switch-on: var(--switch-track-checked, var(--accent));
   --srp-switch-ring: var(--switch-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
   appearance: none; -webkit-appearance: none;
   box-sizing: border-box; flex-shrink: 0; width: var(--srp-switch-w); height: var(--srp-switch-h); margin: var(--spacing-0);
-  border: 0; border-radius: var(--rounded-full); background: var(--srp-switch-track);
+  border: 0; border-radius: var(--rounded-full); background: linear-gradient(var(--srp-switch-layer) 0 0), var(--srp-switch-track);
   cursor: inherit;
   transition: background-color var(--motion-press) var(--ease-move);
 }
 @media (hover: hover) {
   .srp-switch:not(.srp-switch--pending):hover .srp-switch__input:not(:disabled, [readonly]) { --srp-switch-on: color-mix(in srgb, var(--switch-track-checked, var(--accent)) calc(var(--switch-fill-hover, 0.88) * 100%), transparent); }
-  .srp-switch:not(.srp-switch--pending):hover .srp-switch__input:not(:disabled, [readonly], :checked) { --srp-switch-track: var(--switch-track-hover, var(--bg-control-sunken-hover)); }
+  .srp-switch:not(.srp-switch--pending):hover .srp-switch__input:not(:disabled, [readonly], :checked) { --srp-switch-layer: var(--switch-track-hover, var(--fill-secondary)); }
 }
 .srp-switch__input:checked { background: var(--srp-switch-on); }
 /* No edge on the track, on or off, in any state: the fill and the thumb's place say on or off. */
@@ -75,10 +76,10 @@
 .srp-switch__description { color: var(--switch-description-color, var(--fg-secondary)); }
 /* Read-only: no pointer cursor or hover, since a click won't flip it. */
 .srp-switch:where([data-readonly]) { cursor: default; }
-/* Pressed: while the row is held (pointer, or Space on the switch) the track takes its held color, a step past
-   hover. The thumb grows 4px wider toward the middle (--switch-press-stretch), as Apple's, easing over motion-press (the pill above), and its icon hides while it is stretched; --switch-press-scale opts in to a smaller one. Not when read-only, pending
+/* Pressed: while the row is held (pointer, or Space on the switch) the off track takes the pressed layer (fill) over
+   its own fill, a step past hover's. The thumb grows 4px wider toward the middle (--switch-press-stretch), as Apple's, easing over motion-press (the pill above), and its icon hides while it is stretched; --switch-press-scale opts in to a smaller one. Not when read-only, pending
    or disabled. */
-.srp-switch:not([data-readonly], .srp-switch--pending):active .srp-switch__input:not(:disabled, [readonly]) { --srp-switch-track: var(--switch-track-pressed, var(--bg-control-sunken-pressed)); --srp-switch-on: color-mix(in srgb, var(--switch-track-checked, var(--accent)) calc(var(--switch-fill-pressed, 0.76) * 100%), transparent); }
+.srp-switch:not([data-readonly], .srp-switch--pending):active .srp-switch__input:not(:disabled, [readonly]) { --srp-switch-layer: var(--switch-track-pressed, var(--fill)); --srp-switch-on: color-mix(in srgb, var(--switch-track-checked, var(--accent)) calc(var(--switch-fill-pressed, 0.76) * 100%), transparent); }
 .srp-switch:active:not([data-readonly], .srp-switch--pending, :has(.srp-switch__input:disabled)) .srp-switch__thumb { --srp-switch-stretch: var(--switch-press-stretch, var(--spacing-1)); scale: var(--switch-press-scale, var(--scale-100)); transition: translate var(--motion-press) var(--ease-move), background-color var(--motion-press) var(--ease-move), scale var(--motion-press) var(--ease-settle); }
 .srp-switch:active:not([data-readonly], .srp-switch--pending, :has(.srp-switch__input:disabled)) .srp-switch__check { visibility: hidden; }
 /* Pending: Loader's ring on the thumb (EE1): a quarter arc in the brand (primary-text on the white thumb, on-primary on it in a dark theme, 3:1 on each) on a faint track of the same color, turning at --motion-loop-spinner; under reduced motion

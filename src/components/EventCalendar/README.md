@@ -130,8 +130,8 @@ Each is an optional override: set it on the page, a container or one EventCalend
 | `--event-calendar-warning-bg` | `warning-subtle` | The fill of a tone="warning" event (its text stays event-text, 4.5:1 on it). |
 | `--event-calendar-danger-tone` | `danger` | The bar at the start of a tone="danger" event. |
 | `--event-calendar-danger-bg` | `danger-subtle` | The fill of a tone="danger" event (its text stays event-text, 4.5:1 on it). |
-| `--event-calendar-more-bg-hover` | `bg-raised-hover` | "+N more" under the pointer. |
-| `--event-calendar-more-bg-pressed` | `bg-raised-pressed` | The "+N more" button's background while it's held down, one step past hover. |
+| `--event-calendar-more-bg-hover` | `fill-secondary` | "+N more" under the pointer. |
+| `--event-calendar-more-bg-pressed` | `fill` | The "+N more" button's background while it's held down, one step past hover. |
 | `--event-calendar-now` | `fg-accent` | The line across today at the time now, in the week and day views. |
 
 **Radius**

@@ -54,7 +54,7 @@
       },
       "avatar-bg-shaded": {
         "$type": "color",
-        "$value": "{color.bg-neutral-hover}",
+        "$value": "{color.fill}",
         "$description": "An Avatar's fill in a hovered, striped or selected row: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade.",
         "$extensions": {
           "com.serupa": {
@@ -64,7 +64,7 @@
       },
       "row-bg-hover": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "A body row on hover, and every other row when striped (muted text keeps 4.5:1).",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "row-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-raised-pressed}",
+        "$value": "{color.fill}",
         "$description": "A linked row's background while it is held down, a step past its hover, as a List row's.",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "row-bg-selected": {
         "$type": "color",
-        "$value": "{color.bg-raised-hover}",
+        "$value": "{color.fill-secondary}",
         "$description": "A selected row's background.",
         "$extensions": {
           "com.serupa": {
@@ -114,7 +114,7 @@
       },
       "sort-bg-pressed": {
         "$type": "color",
-        "$value": "{color.bg-raised-pressed}",
+        "$value": "{color.fill}",
         "$description": "A sortable header's fill while it's held down.",
         "$extensions": {
           "com.serupa": {

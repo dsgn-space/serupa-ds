@@ -119,14 +119,14 @@ Each is an optional override: set it on the page, a container or one set of tabs
 | `--tabs-text-selected` | `fg` | The selected tab's label (line). |
 | `--tabs-indicator` | `fg-accent` | The line under the selected tab (3:1 on surface). |
 | `--tabs-border` | `separator` | The line under the whole tab list (line). |
-| `--tabs-pill-bg-hover` | `bg-neutral` | A pill tab's background on hover. |
+| `--tabs-pill-bg-hover` | `fill-secondary` | A pill tab's background on hover. |
 | `--tabs-pill-bg-pressed` | `fill` | A pill tab's background while it's pressed, before it's selected, one step past hover. |
 | `--tabs-pill-bg-selected` | `accent` | The selected pill tab's background. |
 | `--tabs-pill-text-selected` | `fg-on-accent` | The selected pill tab's label. |
 | `--tabs-focus-ring` | `fg-accent` | The keyboard focus ring, on a tab and on the panel. |
 | `--tabs-focus-gap-color` | `bg-raised` | The gap between the focus ring and the selected pill's fill. |
 | `--tabs-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--tabs-close-bg-hover` | `bg-neutral` | A closable tab's × under the pointer. |
+| `--tabs-close-bg-hover` | `fill-secondary` | A closable tab's × under the pointer. |
 | `--tabs-close-bg-pressed` | `fill` | A closable tab's × while it's pressed, one step past hover. |
 | `--tabs-pill-edge-selected` | `accent` | The selected pill's 1px edge inside its fill: the fill's own color |
 

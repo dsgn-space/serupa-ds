@@ -4,7 +4,7 @@
     "color": {
       "bg": {
         "$type": "color",
-        "$value": "{color.bg-control}",
+        "$value": "{color.fill-quaternary}",
         "$description": "Background, and the options where the browser draws them",
         "$extensions": {
           "com.serupa": {
@@ -42,13 +42,13 @@
           }
         }
       },
-      "border-hover": {
+      "bg-hover": {
         "$type": "color",
-        "$value": "{color.border-control-hover}",
-        "$description": "Border on hover",
+        "$value": "{color.fill-secondary}",
+        "$description": "The layer laid over the field on hover, as over every neutral item: fill-secondary.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--select-border-hover"
+            "cssVar": "--select-bg-hover"
           }
         }
       },
@@ -179,16 +179,6 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--select-text-disabled"
-          }
-        }
-      },
-      "picker-divider": {
-        "$type": "color",
-        "$value": "{color.separator}",
-        "$description": "What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--select-picker-divider"
           }
         }
       }

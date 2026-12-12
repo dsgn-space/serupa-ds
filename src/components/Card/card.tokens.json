@@ -75,7 +75,7 @@
       "border-elevated": {
         "$type": "color",
         "$value": "{color.separator}",
-        "$description": "An elevated card's edge: the same `border` as an outline card's; the raised fill and shadow carry the lift",
+        "$description": "An elevated card's edge: the same `separator` as an outline card's; the raised fill and shadow carry the lift",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--card-border-elevated"
@@ -149,16 +149,6 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--card-focus-ring"
-          }
-        }
-      },
-      "divider-elevated": {
-        "$type": "color",
-        "$value": "{color.separator}",
-        "$description": "What a divider or separator inside an elevated card reads as `border`: `border-raised`, the line for the raised surface, since in dark `border` is that surface's own color and a line in it vanished",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--card-divider-elevated"
           }
         }
       }

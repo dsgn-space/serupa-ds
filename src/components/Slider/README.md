@@ -123,7 +123,7 @@ Each is an optional override: set it on the page, a container or one slider. The
 | --- | --- | --- |
 | `--slider-track` | `fill-secondary` | The track: the `fill-secondary` layer, with no edge. The fill and the thumb's ring carry the 3:1. |
 | `--slider-fill` | `accent` | The selected part of the track. |
-| `--slider-thumb-bg` | `bg-control` | The thumb's inside. |
+| `--slider-thumb-bg` | `fill-quaternary` | The thumb's inside. |
 | `--slider-thumb-under` | `bg` | The surface the thumb's translucent fill is drawn over, so the thumb hides the track under it. Unset, it takes the fill behind the slider (--surface-behind). |
 | `--slider-thumb-border` | `accent` | The thumb's ring (3:1 on the surface). |
 | `--slider-focus-ring` | `fg-accent` | The thumb's keyboard focus ring. |

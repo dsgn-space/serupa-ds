@@ -115,7 +115,7 @@ one('15.0.0: a migration note naming `--border-raised` in its own code span keep
 {
   const css = fs.readdirSync(path.join(PROJECT, 'src', 'components')).map((c) => path.join(PROJECT, 'src', 'components', c, `${c}.css`)).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
   const tok = JSON.parse(fs.readFileSync(path.join(PROJECT, 'tokens.json'), 'utf8'));
-  // A few 20.0.0 old names are tokens again in 21.0.0 (border-control, picture-edge): those are read as the new ones.
+  // A few 20.0.0 old names are tokens again in 21.0.0 (the four status fills and their subtle tints): those are read as the new ones.
   const live = new Set(tok.color.tokens.map((x) => x.name));
   const left20 = Object.keys(TOKENS_20).filter((a) => !live.has(a) && new RegExp(`(?<![\\w-])--${a}(?![\\w-])`).test(css));
   t('the component CSS reads none of the color token names 20.0.0 renamed', !left20.length, left20.join(', '));
@@ -141,18 +141,18 @@ one('15.0.0: a migration note naming `--border-raised` in its own code span keep
 }
 one('20.0.0: a color token read, set by a theme of the project\'s own, or referenced, takes its new name; a longer name that ends the same is left', '.a { color: var(--primary-text); background: var(--surface-muted); border-color: var(--my-primary); } :root { --primary: #0f766e; } {"$value": "{color.surface-overlay}"}', '.a { color: var(--text-brand); background: var(--surface-sunken); border-color: var(--my-primary); } :root { --surface-brand: #0f766e; } {"$value": "{color.surface-raised}"}', 'x.css', 20);
 one('20.0.0: the utility classes take the new names, with their variants and opacity; a name in its own code span is left', '<div className="bg-primary hover:bg-primary-hover text-danger-text md:border-border-control/50" /> `bg-primary`', '<div className="bg-surface-brand hover:bg-surface-brand-hover text-text-danger md:border-border-strong/50" /> `bg-primary`', 'a.tsx', 20, '19.0.0');
-one('21.0.0: a color token read, set by a theme of the project\'s own, or referenced, takes its bg-, fg- or border- name; a longer name that ends the same is left', '.a { color: var(--text-muted); background: var(--surface-raised); border-color: var(--field-border); outline-color: var(--my-text); } :root { --surface: #fff; } {"$value": "{color.field}"}', '.a { color: var(--fg-muted); background: var(--bg-raised); border-color: var(--border-control); outline-color: var(--my-text); } :root { --bg-raised: #fff; } {"$value": "{color.bg-control}"}', 'x.css', 21);
-one('21.0.0: the utility classes take the new names, with their variants and opacity; a name in its own code span is left', '<div className="bg-surface-raised hover:bg-surface-raised-hover text-text-muted md:border-field-border/50" /> `bg-surface`', '<div className="bg-bg-raised hover:bg-bg-raised-hover text-fg-muted md:border-border-control/50" /> `bg-surface`', 'a.tsx', 21);
-one('19.0.0 to 21.0.0: the highlighted item\'s bar takes the highlight\'s name', '.a { border-color: var(--highlight-indicator); }', '.a { border-color: var(--bg-raised-hover); }', 'x.css', 21);
+one('21.0.0: a color token read, set by a theme of the project\'s own, or referenced, takes its bg-, fg- or border- name; a longer name that ends the same is left', '.a { color: var(--text-muted); background: var(--surface-raised); border-color: var(--field-border); outline-color: var(--my-text); } :root { --surface: #fff; } {"$value": "{color.field}"}', '.a { color: var(--fg-muted); background: var(--bg-raised); border-color: var(--separator-strong); outline-color: var(--my-text); } :root { --bg-raised: #fff; } {"$value": "{color.fill-quaternary}"}', 'x.css', 21);
+one('21.0.0: the utility classes take the new names, with their variants and opacity; a name in its own code span is left', '<div className="bg-surface-raised hover:bg-surface-raised-hover text-text-muted md:border-field-border/50" /> `bg-surface`', '<div className="bg-bg-raised hover:bg-fill-secondary text-fg-muted md:border-separator-strong/50" /> `bg-surface`', 'a.tsx', 21);
+one('19.0.0 to 21.0.0: the highlighted item\'s bar takes the highlight\'s name', '.a { border-color: var(--highlight-indicator); }', '.a { border-color: var(--fill-secondary); }', 'x.css', 21);
 one('19.0.0 to 21.0.0: a name 20.0.0 renamed takes 21.0.0\'s name on top', '.a { color: var(--primary-text); background: var(--surface-muted); }', '.a { color: var(--fg-accent); background: var(--bg-sunken); }', 'x.css', 21);
 one('21.0.0: the type roles take their new names in one pass, so type-body-sm becomes type-body and the old type-body type-body-large, as classes and as --text-type-* tokens', '<p className="type-body-sm" /><p className="type-body" /><h2 className="type-heading-4" /> .a { font: var(--text-type-title); } .type-caption {} type-title-1', '<p className="type-body" /><p className="type-body-large" /><h2 className="type-title-3" /> .a { font: var(--text-type-title-4); } .type-caption {} type-title-1', 'a.tsx', 21);
 {
   const r = migrate('.a { background: var(--control); }\n.b { color: var(--text-brand); }', 'x.css', transformsAfter('20.0.0'));
-  t('21.0.0: a name whose uses went two ways is renamed and listed, with the other name', r.text === '.a { background: var(--bg-sunken); }\n.b { color: var(--fg-accent); }' && r.notes.length === 2 && r.notes[0].line === 1 && /bg-control/.test(r.notes[0].message) && r.notes[1].line === 2 && /--accent`/.test(r.notes[1].message), JSON.stringify(r));
+  t('21.0.0: a name whose uses went two ways is renamed and listed, with the other name', r.text === '.a { background: var(--bg-sunken); }\n.b { color: var(--fg-accent); }' && r.notes.length === 2 && r.notes[0].line === 1 && /fill-quaternary/.test(r.notes[0].message) && r.notes[1].line === 2 && /--accent`/.test(r.notes[1].message), JSON.stringify(r));
 }
 {
   const r = migrate('.c { border-color: var(--border-raised); }', 'x.css', transformsAfter(null));
-  t('with no --from, 15.0.0\'s border-raised rule leaves --border-raised, a token again from 20.0.0', r.text === '.c { border-color: var(--border-raised); }', r.text);
+  t('with no --from, --border-raised ends as --separator, the line that replaces it in 21.0.0', r.text === '.c { border-color: var(--separator); }', r.text);
 }
 // 16.0.0: the tactile look is removed. A removed motion role read through var() takes what it always was in the flat
 // brands; what can't be rewritten (a depth token, a declaration of one, data-depth) is listed, one note a line.

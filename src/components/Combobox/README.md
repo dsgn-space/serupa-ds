@@ -65,12 +65,12 @@ Drawn from the `Multiple` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `border-control`, the arrow in `fg-muted` |
-| Hover | `border-control-hover`; the arrow under the pointer takes a `bg-raised-hover` fill, `bg-raised-pressed` while pressed |
+| Rest | `field` background, 1px `separator-strong`, the arrow in `fg-muted` |
+| Hover | the `fill-secondary` layer over the field; the arrow under the pointer takes a `fill-secondary` fill, `fill` while pressed |
 | Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
-| Read-only | `bg-control-disabled` background, no hover change; still focusable and selectable; the arrow is off with a plain cursor, and the list doesn't open |
-| Disabled | `bg-control-disabled` background, `border-control` edge and `fg-muted` at full opacity, `not-allowed` cursor; the list doesn't open |
+| Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the arrow is off with a plain cursor, and the list doesn't open |
+| Disabled | `fill-secondary` background, `separator-strong` edge and `fg-muted` at full opacity, `not-allowed` cursor; the list doesn't open |
 
 ## Behavior
 
@@ -155,8 +155,8 @@ Each is an optional override: set it on the page, a container or one combobox. T
 | --- | --- | --- |
 | `--combobox-chevron` | `fg-tertiary` | The chevron button's icon (3:1 on the field). |
 | `--combobox-chevron-hover` | `fg` | The chevron and × buttons' icon on hover. |
-| `--combobox-chevron-bg-hover` | `bg-control-hover` | The chevron and × buttons' background on hover. |
-| `--combobox-chevron-bg-pressed` | `bg-control-pressed` | The chevron button's background while it's held down, one step past hover. |
+| `--combobox-chevron-bg-hover` | `fill-secondary` | The chevron and × buttons' background on hover. |
+| `--combobox-chevron-bg-pressed` | `fill` | The chevron button's background while it's held down, one step past hover. |
 | `--combobox-listbox-bg` | `bg-raised` | The list's background. |
 | `--combobox-listbox-border` | `separator` | The list's outline. |
 | `--combobox-option-color` | `fg` | An option's label. |
@@ -166,7 +166,6 @@ Each is an optional override: set it on the page, a container or one combobox. T
 | `--combobox-description-color` | `fg-secondary` | An option's second line, the group headings, and the empty and loading messages. |
 | `--combobox-check` | `fg-accent` | The check next to the selected option. |
 | `--combobox-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--combobox-listbox-divider` | `separator` | What a divider or separator inside it reads as `border`: its own edge color, since in dark `border` is the surface's own color and a line in it vanished |
 
 **Shadow**
 

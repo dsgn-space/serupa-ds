@@ -1236,8 +1236,8 @@
    raised or floating surface step up to field-raised the same way, so in dark they don't match the surface, and their
    placeholder to field-raised-placeholder, which keeps 4.5:1 on it. */
 .bg-bg-sunken { --srp-row-hover: var(--bg-raised); }
-.bg-bg { --srp-row-hover: var(--bg-hover); }
-.bg-bg-raised { --srp-row-hover: var(--bg-raised-hover); }
+.bg-bg { --srp-row-hover: var(--fill-secondary); }
+.bg-bg-raised { --srp-row-hover: var(--fill-secondary); }
 /* background-image: none */
 .bg-none { background-image: none; }
 /* background-origin */
@@ -3447,8 +3447,8 @@
 .font-stretch-200\% { font-stretch: 200%; }
 .-underline-offset-0 { text-underline-offset: calc(var(--underline-offset-0) * -1); }
 .placeholder-black::placeholder { color: var(--black); }
-.placeholder-border::placeholder { color: var(--border); }
-.placeholder-border-strong::placeholder { color: var(--border-strong); }
+.placeholder-border::placeholder { color: var(--separator); }
+.placeholder-border-strong::placeholder { color: var(--separator-strong); }
 .placeholder-current::placeholder { color: currentColor; }
 .placeholder-danger::placeholder { color: var(--danger); }
 .placeholder-danger-border::placeholder { color: var(--danger); }
@@ -3464,8 +3464,8 @@
 .placeholder-on-primary::placeholder { color: var(--fg-on-accent); }
 .placeholder-primary::placeholder { color: var(--accent); }
 .placeholder-primary-subtle::placeholder { color: var(--accent-subtle); }
-.placeholder-secondary::placeholder { color: var(--bg-neutral); }
-.placeholder-secondary-hover::placeholder { color: var(--bg-neutral-hover); }
+.placeholder-secondary::placeholder { color: var(--fill-secondary); }
+.placeholder-secondary-hover::placeholder { color: var(--fill); }
 .placeholder-success::placeholder { color: var(--success); }
 .placeholder-success-subtle::placeholder { color: var(--success-subtle); }
 .placeholder-placeholder::placeholder { color: var(--fg-muted); }

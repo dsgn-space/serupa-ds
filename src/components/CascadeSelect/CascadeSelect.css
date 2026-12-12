@@ -22,10 +22,10 @@
 .srp-cascade-select__button {
   display: flex; align-items: center; gap: var(--spacing-2); box-sizing: border-box; inline-size: var(--sizing-full); min-block-size: var(--srp-cs-h); margin: var(--spacing-0);
   padding-block: var(--spacing-0); padding-inline: var(--srp-cs-px) var(--spacing-2); border: var(--border-width-1) solid var(--srp-cs-bd); border-radius: var(--cascade-select-radius, var(--radius-control));
-  background: var(--cascade-select-bg, var(--bg-control)); color: var(--cascade-select-text, var(--fg)); font: inherit; text-align: start; cursor: var(--cursor-interactive); touch-action: manipulation;
+  background: linear-gradient(var(--srp-cs-layer, transparent) 0 0), var(--cascade-select-bg, var(--fill-quaternary)); color: var(--cascade-select-text, var(--fg)); font: inherit; text-align: start; cursor: var(--cursor-interactive); touch-action: manipulation;
   transition: border-color var(--motion-hover) var(--ease-move);
 }
-@media (hover: hover) { .srp-cascade-select__button:hover:not(:disabled, [aria-readonly="true"], :focus-visible, [aria-expanded="true"]) { --srp-cs-bd: var(--cascade-select-border-hover, var(--border-control-hover)); border-color: var(--srp-cs-bd); } }
+@media (hover: hover) { .srp-cascade-select__button:hover:not(:disabled, [aria-readonly="true"], :focus-visible, [aria-expanded="true"]) { --srp-cs-layer: var(--cascade-select-bg-hover, var(--fill-secondary)); border-color: var(--srp-cs-bd); } }
 /* Focus, as Select and Input: the border and a ring hugging it take the focus color (2px in all), and a transparent
    outline shows in forced colors. It stays while the panel is open, as a Select's does; invalid, both are danger. */
 .srp-cascade-select__button:is(:focus-visible, [aria-expanded="true"]) {
@@ -43,7 +43,7 @@
   box-sizing: border-box; position: fixed; inset: auto; z-index: var(--cascade-select-z-index, var(--z-popover));
   display: flex; max-inline-size: calc(var(--sizing-screen-w) - var(--spacing-4) - var(--spacing-4)); margin: var(--spacing-0); padding: var(--spacing-1); overflow-x: auto; overscroll-behavior-inline: contain;
   border: var(--border-width-1) solid var(--cascade-select-panel-border, var(--separator)); border-radius: var(--cascade-select-panel-radius, var(--radius-surface));
-  background: var(--cascade-select-panel-bg, var(--bg-raised)); --surface-behind: var(--cascade-select-panel-bg, var(--bg-raised)); --border: var(--cascade-select-panel-divider, var(--separator)); color: var(--cascade-select-text, var(--fg)); box-shadow: var(--cascade-select-panel-shadow, var(--elevation-overlay));
+  background: var(--cascade-select-panel-bg, var(--bg-raised)); --surface-behind: var(--cascade-select-panel-bg, var(--bg-raised)); color: var(--cascade-select-text, var(--fg)); box-shadow: var(--cascade-select-panel-shadow, var(--elevation-overlay));
   cursor: default; transform-origin: var(--srp-layer-origin, top);
 }
 /* Motion, as DatePicker's popup: in from @starting-style, out with a fade kept in the top layer; gone at once when
