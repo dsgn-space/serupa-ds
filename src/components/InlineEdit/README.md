@@ -105,7 +105,7 @@ Each is an optional override: set it on the page, a container or one InlineEdit.
 | --- | --- | --- |
 | `--inline-edit-text` | `fg` | The text in the button. |
 | `--inline-edit-placeholder` | `fg-muted` | The placeholder when the text is empty. |
-| `--inline-edit-text-disabled` | `fg-tertiary` | The text of a disabled InlineEdit. |
+| `--inline-edit-text-disabled` | `fg-secondary` | The text of a disabled InlineEdit (4.5:1: it shows as static text, not a disabled control, so no exemption applies). |
 | `--inline-edit-icon` | `fg-muted` | The pencil. |
 | `--inline-edit-text-muted-shaded` | `fg-secondary` | The placeholder and pencil icon on the hovered button, where `fg-muted` would fall under 4.5:1 on the shaded fill. |
 | `--inline-edit-bg-hover` | `fill-secondary` | The button's background on hover. |
