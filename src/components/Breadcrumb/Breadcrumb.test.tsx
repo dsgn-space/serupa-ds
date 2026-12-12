@@ -56,7 +56,7 @@ describe('Breadcrumb', () => {
 
   test('links are muted text-sm, text-colored and underlined on hover; the current page is text, font-medium', async () => {
     await render(<Home />);
-    const a = q('#bdef a'), muted = color('var(--fg-muted)'), text = color('var(--fg)');
+    const a = q('#bdef a'), muted = color('var(--fg-secondary)'), text = color('var(--fg)');
     expect([css(a).color, css(a).textDecorationLine, css(a).fontSize]).toEqual([muted, 'none', '14px']);
     await userEvent.hover(a);
     await expect.poll(() => [css(a).color, css(a).textDecorationLine]).toEqual([text, 'underline']);

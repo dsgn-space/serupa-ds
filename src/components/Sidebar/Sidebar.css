@@ -32,7 +32,7 @@
 .srp-sidebar:where([data-collapsed]) :is(.srp-sidebar__header, .srp-sidebar__footer) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .srp-sidebar__footer { border-top: var(--sidebar-border-width, var(--border-width-1)) solid var(--sidebar-border, var(--separator)); }
 .srp-sidebar__body { display: flex; flex-direction: column; gap: var(--sidebar-section-gap, var(--spacing-6)); flex: auto; min-height: var(--spacing-0); overflow-y: auto; overscroll-behavior-y: contain; padding: var(--sidebar-padding, var(--spacing-3)); }
-.srp-sidebar__section-title { padding: var(--spacing-0) var(--sidebar-item-padding-x, var(--spacing-3)) var(--spacing-2); color: var(--sidebar-section-title-color, var(--fg-muted)); font-size: var(--sidebar-section-title-size, var(--text-xs)); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); }
+.srp-sidebar__section-title { padding: var(--spacing-0) var(--sidebar-item-padding-x, var(--spacing-3)) var(--spacing-2); color: var(--sidebar-section-title-color, var(--fg-secondary)); font-size: var(--sidebar-section-title-size, var(--text-xs)); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); }
 .srp-sidebar__list { display: flex; flex-direction: column; gap: var(--spacing-0\.5); margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }
 .srp-sidebar__list--nested { margin-top: var(--spacing-0\.5); }
 .srp-sidebar__list[hidden] { display: none; }
@@ -54,7 +54,7 @@
 .srp-sidebar__item {
   box-sizing: border-box; display: flex; align-items: center; gap: var(--sidebar-item-gap, var(--spacing-3)); width: var(--sizing-full);
   padding: var(--sidebar-item-padding-y, var(--space-item)) var(--sidebar-item-padding-x, var(--spacing-3)); border: var(--spacing-0); border-radius: var(--sidebar-item-radius, var(--radius-control));
-  background: transparent; color: var(--sidebar-item-text, var(--fg-muted)); font-family: inherit; font-size: var(--sidebar-item-size, var(--text-sm)); line-height: var(--text-sm--line-height); font-weight: var(--sidebar-item-weight, var(--font-medium));
+  background: transparent; color: var(--sidebar-item-text, var(--fg-secondary)); font-family: inherit; font-size: var(--sidebar-item-size, var(--text-sm)); line-height: var(--text-sm--line-height); font-weight: var(--sidebar-item-weight, var(--font-medium));
   text-align: start; text-decoration: none; cursor: var(--cursor-interactive); touch-action: manipulation;
   transition: background-color var(--motion-hover) var(--ease-move), color var(--motion-hover) var(--ease-move);
 }

@@ -54,7 +54,7 @@
       },
       "description-color": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The description under the title (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -84,7 +84,7 @@
       },
       "grip": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "A sheet's grip, at the top of a drawer with snapPoints (3:1 on bg).",
         "$extensions": {
           "com.serupa": {

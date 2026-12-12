@@ -114,7 +114,7 @@ Each is an optional override: set it on the page, a container or one set of tabs
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--tabs-text` | `fg-muted` | A tab's label (4.5:1 on surface). |
+| `--tabs-text` | `fg-secondary` | A tab's label (4.5:1 on surface). |
 | `--tabs-text-hover` | `fg` | A tab's label on hover. |
 | `--tabs-text-selected` | `fg` | The selected tab's label (line). |
 | `--tabs-indicator` | `fg-accent` | The line under the selected tab (3:1 on surface). |

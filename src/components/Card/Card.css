@@ -51,7 +51,7 @@
 .srp-card__header > :first-child { min-width: var(--spacing-0); }
 .srp-card__heading { display: flex; flex-direction: column; gap: var(--card-header-gap, var(--spacing-1)); flex: auto; flex-basis: var(--spacing-32); min-width: var(--spacing-0); }
 .srp-card__title { text-wrap: balance; margin: var(--spacing-0); color: var(--card-title-color, var(--fg)); font-size: var(--text-base); line-height: var(--text-base--line-height); font-weight: var(--card-title-weight, var(--font-semibold)); }
-.srp-card__description { margin: var(--spacing-0); color: var(--card-description-color, var(--fg-muted)); }
+.srp-card__description { margin: var(--spacing-0); color: var(--card-description-color, var(--fg-secondary)); }
 .srp-card__action { flex-shrink: 0; }
 .srp-card__body { min-width: var(--spacing-0); }
 .srp-card__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--spacing-2); }
@@ -94,10 +94,10 @@
 .srp-card--link :is(.srp-card__description, .srp-card__body) { position: relative; z-index: var(--z-10); }
 @media (hover: hover) { .srp-card--link:hover { border-color: var(--card-border-hover, var(--separator-strong)); } }
 /* Pressed: while held, the card takes a wash of the text color over its fill (its held fill, a step darker in light
-   themes and lighter in dark, as a Button's) and keeps its hover border; muted text turns text-muted-shaded to keep
+   themes and lighter in dark, as a Button's) and keeps its hover border; secondary text is see-through, so it keeps
    4.5:1 on it. Not while one of the buttons or links inside it is the thing being pressed. Nothing shrinks by
    default; --card-press-scale opts in to one. */
-.srp-card--link:active:not(:has(:is(a[href], button, input, select, textarea, label, summary, [tabindex]):not(.srp-card__link):active)) { --fg-muted: var(--card-text-muted-pressed, var(--fg-secondary)); background-image: linear-gradient(var(--srp-card-held), var(--srp-card-held)); border-color: var(--card-border-hover, var(--separator-strong)); --srp-card-held: color-mix(in srgb, var(--card-wash-pressed, var(--fg)) var(--card-layer-pressed, var(--opacity-10)), transparent); scale: var(--card-press-scale, var(--scale-100)); transition: border-color var(--motion-hover) var(--ease-move), box-shadow var(--motion-hover) var(--ease-move), scale var(--motion-press) var(--ease-settle); }
+.srp-card--link:active:not(:has(:is(a[href], button, input, select, textarea, label, summary, [tabindex]):not(.srp-card__link):active)) { background-image: linear-gradient(var(--srp-card-held), var(--srp-card-held)); border-color: var(--card-border-hover, var(--separator-strong)); --srp-card-held: color-mix(in srgb, var(--card-wash-pressed, var(--fg)) var(--card-layer-pressed, var(--opacity-10)), transparent); scale: var(--card-press-scale, var(--scale-100)); transition: border-color var(--motion-hover) var(--ease-move), box-shadow var(--motion-hover) var(--ease-move), scale var(--motion-press) var(--ease-settle); }
 .srp-card--link:has(.srp-card__link:focus-visible) { outline: var(--focus-ring-width) solid var(--card-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
 @media (prefers-reduced-motion: reduce) { .srp-card--link { transition: none; } .srp-card--link:active { scale: none; } }
 @media (forced-colors: active) { .srp-card { border-color: CanvasText; } }

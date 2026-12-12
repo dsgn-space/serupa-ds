@@ -34,7 +34,7 @@
       },
       "separator": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The + between keys in a combination.",
         "$extensions": {
           "com.serupa": {

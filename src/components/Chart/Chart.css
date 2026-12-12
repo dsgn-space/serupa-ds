@@ -84,7 +84,7 @@
 }
 .srp-chart__tip-title { grid-column: var(--srp-chart-all); font-weight: var(--font-semibold); }
 .srp-chart__tip-row { display: contents; }
-.srp-chart__tip-name { color: var(--chart-tip-muted, var(--fg-muted)); }
+.srp-chart__tip-name { color: var(--chart-tip-muted, var(--fg-secondary)); }
 .srp-chart__tip-row:not(:has(.srp-chart__tip-name)) .srp-chart__tip-value { grid-column: var(--srp-chart-span); }
 .srp-chart__tip-value { font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
 .srp-chart__tip-row--focus > * { font-weight: var(--font-semibold); color: var(--chart-tip-text, var(--fg)); }

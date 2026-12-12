@@ -118,7 +118,7 @@ Each is an optional override: set it on the page, a container or one field. The 
 <!-- token-table:start (made from number-input.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--number-input-stepper` | `fg-muted` | The − and + icons (3:1 on the field). |
+| `--number-input-stepper` | `fg-tertiary` | The − and + icons (3:1 on the field). |
 | `--number-input-stepper-hover` | `fg` | The icons on hover. |
 | `--number-input-stepper-bg-hover` | `bg-control-hover` | The buttons' background on hover. |
 | `--number-input-stepper-bg-pressed` | `bg-control-pressed` | A step button's background while it's held down, one step past hover. |

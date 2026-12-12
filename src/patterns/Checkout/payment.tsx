@@ -159,7 +159,7 @@ export function MethodDetails({ method, a, set, error, card }: {
   error: (k: keyof PaymentAnswers) => React.ReactNode; card: React.ReactNode;
 }) {
   if (!method) return null;
-  const note = (text: React.ReactNode) => <p className="m-0 text-sm text-fg-muted">{text}</p>;
+  const note = (text: React.ReactNode) => <p className="m-0 text-sm text-fg-secondary">{text}</p>;
   switch (method.kind) {
     case 'card': {
       const saved = method.savedCards ?? [];

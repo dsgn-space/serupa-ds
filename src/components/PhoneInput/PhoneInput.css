@@ -18,7 +18,7 @@
 }
 /* The calling code reads left to right in any page: "+62", not "62+" in a right-to-left one (GR49). */
 .srp-phone-input__dial { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
-.srp-phone-input__chevron { font-size: var(--srp-input-icon); color: var(--phone-input-chevron, var(--fg-muted)); }
+.srp-phone-input__chevron { font-size: var(--srp-input-icon); color: var(--phone-input-chevron, var(--fg-tertiary)); }
 .srp-phone-input__country {
   margin: var(--spacing-0); border-block: 0; border-inline-start: 0; background: transparent; font: inherit; line-height: inherit;
   -webkit-appearance: none; appearance: none;
@@ -46,7 +46,7 @@
   display: flex; align-items: center; gap: var(--spacing-2); flex: none; min-height: var(--control-height-md);
   margin-block-end: var(--spacing-1); padding-inline: var(--spacing-2); border-block-end: var(--border-width-1) solid var(--phone-input-listbox-border, var(--separator));
 }
-.srp-phone-input__search-icon { flex: none; font-size: var(--spacing-4); color: var(--phone-input-muted, var(--fg-muted)); }
+.srp-phone-input__search-icon { flex: none; font-size: var(--spacing-4); color: var(--phone-input-muted, var(--fg-secondary)); }
 .srp-phone-input__search { flex: auto; min-width: var(--spacing-0); margin: var(--spacing-0); padding: var(--spacing-0); border: 0; background: transparent; color: inherit; font: inherit; outline: none; }
 .srp-phone-input__listbox { flex: auto; min-height: var(--spacing-0); overflow-y: auto; overscroll-behavior: contain; }
 .srp-phone-input__option {
@@ -59,10 +59,10 @@
 .srp-phone-input__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
 .srp-phone-input__option:where([data-active]) { background: var(--phone-input-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--phone-input-option-indicator, var(--fg)); }
 .srp-phone-input__name { flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }
-.srp-phone-input__code { flex: none; color: var(--phone-input-muted, var(--fg-muted)); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.srp-phone-input__code { flex: none; color: var(--phone-input-muted, var(--fg-secondary)); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 .srp-phone-input__option:where([data-active]) .srp-phone-input__code { color: var(--phone-input-option-color, var(--fg)); }   /* 4.5:1 on the highlight */
 .srp-phone-input__check { flex: none; width: var(--spacing-4); font-size: var(--spacing-4); color: var(--phone-input-option-color, var(--fg)); }
-.srp-phone-input__message { padding: var(--spacing-1\.5) var(--spacing-2); color: var(--phone-input-muted, var(--fg-muted)); }
+.srp-phone-input__message { padding: var(--spacing-1\.5) var(--spacing-2); color: var(--phone-input-muted, var(--fg-secondary)); }
 @media print { .srp-phone-input__popup { display: none !important; } }
 /* Disabled, the calling code dims with the number. Read-only, the menu can't open but nothing is refused: the plain
    arrow, as on every read-only control (Combobox, Select). */

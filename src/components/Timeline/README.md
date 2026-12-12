@@ -126,10 +126,10 @@ Each is an optional override: set it on the page, a container or one Timeline. T
 | --- | --- | --- |
 | `--timeline-text` | `fg` | The content's text (4.5:1 on the page). |
 | `--timeline-title-color` | `fg` | An event's title. |
-| `--timeline-time-color` | `fg-muted` | An event's time (4.5:1 on the page). |
+| `--timeline-time-color` | `fg-secondary` | An event's time (4.5:1 on the page). |
 | `--timeline-line` | `separator` | The line joining the markers. |
 | `--timeline-dot-neutral` | `separator-strong` | The dot of a neutral event. |
-| `--timeline-icon-neutral` | `fg-muted` | The icon of a neutral event (3:1 on its circle). |
+| `--timeline-icon-neutral` | `fg-tertiary` | The icon of a neutral event (3:1 on its circle). |
 | `--timeline-icon-bg-neutral` | `bg-sunken` | The circle behind a neutral event's icon. |
 | `--timeline-dot-primary` | `accent` | The dot of a primary event. |
 | `--timeline-icon-primary` | `fg-accent` | The icon of a primary event (3:1 on its circle). |

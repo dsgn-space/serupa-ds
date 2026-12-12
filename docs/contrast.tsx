@@ -52,7 +52,7 @@ export function ContrastMatrix() {
       <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 13 }}>
         <thead><tr><th style={cell}>Pair</th><th style={cell}>Needs</th>{C.themes.map((th) => <th key={th.id} style={cell}>{th.name}</th>)}</tr></thead>
         <tbody>{rows.map((r, i) => <tr key={`${r.fg} ${r.bg} ${r.need} ${i}`}>
-          <td style={cell}><div><code>{r.fg}</code> on <code>{r.bg}</code>{r.under && <> over <code>{r.under}</code></>}</div><div style={{ color: 'var(--fg-muted)', fontSize: 12 }}>{r.what}</div></td>
+          <td style={cell}><div><code>{r.fg}</code> on <code>{r.bg}</code>{r.under && <> over <code>{r.under}</code></>}</div><div style={{ color: 'var(--fg-secondary)', fontSize: 12 }}>{r.what}</div></td>
           <td style={cell}>{r.need}:1</td>
           {r.themes.map((t) => {
             const ok = t.normal !== null && t.normal >= r.need;
@@ -65,7 +65,7 @@ export function ContrastMatrix() {
                 <span>{fmt(t.normal)}</span>
                 <span style={{ color: ok ? 'var(--fg-success)' : 'var(--fg-danger)', fontWeight: 600 }}>{ok ? 'Pass' : 'Fail'}</span>
               </div>
-              {t.more !== t.normal && <div style={{ color: 'var(--fg-muted)', fontSize: 12, whiteSpace: 'nowrap' }}>More contrast: {fmt(t.more)}</div>}
+              {t.more !== t.normal && <div style={{ color: 'var(--fg-secondary)', fontSize: 12, whiteSpace: 'nowrap' }}>More contrast: {fmt(t.more)}</div>}
             </td>;
           })}
         </tr>)}</tbody>

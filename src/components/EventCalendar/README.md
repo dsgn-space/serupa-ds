@@ -115,7 +115,7 @@ Each is an optional override: set it on the page, a container or one EventCalend
 | --- | --- | --- |
 | `--event-calendar-bg` | `bg-raised` | The days and the hours box. The toolbar, the weekday names and the agenda sit on the page. |
 | `--event-calendar-text` | `fg` | The month's title and the dates (4.5:1 on bg). |
-| `--event-calendar-muted` | `fg-muted` | Weekday names, the dates of other months, "+N more" and the empty agenda (4.5:1 on bg). |
+| `--event-calendar-muted` | `fg-secondary` | Weekday names, the dates of other months, "+N more" and the empty agenda (4.5:1 on bg). |
 | `--event-calendar-today` | `fg-accent` | Today's date, in the month and the agenda. |
 | `--event-calendar-border` | `separator` | The lines between days. |
 | `--event-calendar-focus-ring` | `focus-ring` | The focus ring on a day and an event. |

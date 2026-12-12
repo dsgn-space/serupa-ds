@@ -64,7 +64,7 @@
       },
       "contrast": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The contrast line (4.5:1).",
         "$extensions": {
           "com.serupa": {

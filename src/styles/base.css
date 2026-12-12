@@ -82,7 +82,7 @@
 
 ::selection { background-color: var(--accent-subtle); color: var(--fg); }   /* pseudo-elements can't go inside :where(); a utility on the element still wins */
 
-::placeholder { color: var(--fg-muted); opacity: var(--opacity-100); }
+::placeholder { color: var(--fg-tertiary); opacity: var(--opacity-100); }
 
 /* Native controls nobody styled (a bare checkbox, range or progress) and the text caret take the brand color. Set on
    every theme root too: both inherit, so a nested theme would otherwise keep its parent's color. Scrollbars are left

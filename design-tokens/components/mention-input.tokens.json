@@ -54,7 +54,7 @@
       },
       "description-color": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "An option's second line and the no-match message.",
         "$extensions": {
           "com.serupa": {

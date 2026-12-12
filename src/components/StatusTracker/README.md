@@ -88,7 +88,7 @@ Each is an optional override: set it on the page, a container or one StatusTrack
 | `--status-tracker-down` | `bg-danger` | A down day's bar (3:1). |
 | `--status-tracker-none` | `bg-control-sunken` | A day without data: the sunken control fill Switch's track has, a fill so a thin bar still shows (the legend and the day's name say it, so it needn't be 3:1). |
 | `--status-tracker-text` | `fg` | The caption (4.5:1). |
-| `--status-tracker-muted` | `fg-muted` | The summary and legend (4.5:1). |
+| `--status-tracker-muted` | `fg-secondary` | The summary and legend (4.5:1). |
 | `--status-tracker-focus-ring` | `focus-ring` | The ring around the focused day. |
 | `--status-tracker-radius` | `rounded-xs` | A bar's corners (2px). |
 | `--status-tracker-gap` | `spacing-0.5` | Space between bars (2px). |

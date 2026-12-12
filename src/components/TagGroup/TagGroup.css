@@ -6,7 +6,7 @@
 @layer srp.components {
 .srp-tag-group { display: flex; flex-direction: column; align-items: flex-start; gap: var(--tag-group-label-gap, var(--spacing-1\.5)); min-inline-size: var(--spacing-0); }
 .srp-tag-group__label { color: var(--tag-group-label, var(--fg)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-medium); }
-.srp-tag-group__empty { color: var(--tag-group-muted, var(--fg-muted)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.srp-tag-group__empty { color: var(--tag-group-muted, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .srp-tag-group__empty:focus-visible { outline: var(--focus-ring-width) solid var(--tag-group-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
 .srp-tag-group__tags { display: flex; flex-wrap: wrap; gap: var(--tag-group-gap, var(--spacing-2)); max-inline-size: var(--sizing-full); outline: none; }
 .srp-tag-group__tag {
@@ -34,7 +34,7 @@
 .srp-tag-group__avatar { display: inline-flex; flex-shrink: 0; inline-size: var(--tag-group-avatar-size, var(--spacing-5)); block-size: var(--tag-group-avatar-size, var(--spacing-5)); margin-inline-start: calc(var(--border-width-1) - var(--spacing-2)); --srp-tag-avatar-pull: calc((var(--text-xs--line-height) - var(--tag-group-avatar-size, var(--spacing-5))) / 2); margin-block: var(--srp-tag-avatar-pull); border-radius: var(--radius-pill); overflow: hidden; }   /* 20px, inside the tag's border with 1px clear of it above, below and at the start, so the circle never breaks the line */
 /* Whatever picture is passed (an Avatar of any size, an <img>) is drawn at that size, so the tag keeps its height. */
 .srp-tag-group__avatar > * { inline-size: var(--sizing-full); block-size: var(--sizing-full); min-inline-size: var(--spacing-0); font-size: var(--tag-group-avatar-text, var(--spacing-2)); }   /* 8px initials, which fit the 20px circle even with wider letter spacing */
-.srp-tag-group__icon { display: inline-flex; flex-shrink: 0; color: var(--tag-group-icon, var(--fg-muted)); }
+.srp-tag-group__icon { display: inline-flex; flex-shrink: 0; color: var(--tag-group-icon, var(--fg-tertiary)); }
 .srp-tag-group__check { flex: none; }
 .srp-tag-group__cell { display: inline-flex; }
 .srp-tag-group__remove {

@@ -7,7 +7,7 @@
 .srp-time-picker { --srp-tp-offset: var(--time-picker-offset, var(--spacing-1)); }
 /* The clock button is an InputAction (Input's button inside the box), 4px from its edge; this picker's tokens still set
    its colors. */
-.srp-time-picker { --input-actions-inset: var(--spacing-1); --input-action: var(--time-picker-button, var(--fg-muted)); --input-action-hover: var(--time-picker-button-hover, var(--fg)); --input-action-bg-hover: var(--time-picker-button-bg-hover, var(--bg-control-hover)); --input-action-bg-pressed: var(--time-picker-button-bg-pressed, var(--bg-control-pressed)); }
+.srp-time-picker { --input-actions-inset: var(--spacing-1); --input-action: var(--time-picker-button, var(--fg-tertiary)); --input-action-hover: var(--time-picker-button-hover, var(--fg)); --input-action-bg-hover: var(--time-picker-button-bg-hover, var(--bg-control-hover)); --input-action-bg-pressed: var(--time-picker-button-bg-pressed, var(--bg-control-pressed)); }
 .srp-time-picker__list {
   box-sizing: border-box; position: fixed; inset: auto; z-index: var(--time-picker-z-index, var(--z-popover));
   min-width: var(--time-picker-list-min-width, var(--spacing-40)); max-height: var(--time-picker-list-max-height, var(--spacing-60)); overflow-y: auto; overscroll-behavior: contain;

@@ -42,7 +42,7 @@ export const Tones: Story = {
 export const SpinnerSpeeds: Story = {
   name: 'Spinner speeds',
   render: () => <Row>
-    {([1000, 800, 700] as const).map((ms) => <div key={ms} className="flex flex-col items-center gap-2 text-sm text-fg-muted" style={{ '--motion-loop-spinner': `${ms}ms` } as React.CSSProperties}>
+    {([1000, 800, 700] as const).map((ms) => <div key={ms} className="flex flex-col items-center gap-2 text-sm text-fg-secondary" style={{ '--motion-loop-spinner': `${ms}ms` } as React.CSSProperties}>
       <Loader size="lg" delay={0} label={`Loading, one turn every ${ms}ms`} />
       <span aria-hidden="true">{ms === 1000 ? '1000ms (today)' : `${ms}ms`}</span>
     </div>)}

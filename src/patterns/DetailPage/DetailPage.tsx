@@ -164,7 +164,7 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
           ) : deleted ? (
             <div className="flex flex-col gap-3">
               <Heading level={1} ref={goneHeading} tabIndex={-1} className="outline-none">{name} was deleted</Heading>
-              <p className="m-0 text-fg-muted">Its tasks and files are gone too.</p>
+              <p className="m-0 text-fg-secondary">Its tasks and files are gone too.</p>
               <Link href="#projects">Back to projects</Link>
             </div>
           ) : (
@@ -206,7 +206,7 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
                           </li>
                         ))}
                       </ul>
-                    ) : <p className="m-0 text-fg-muted">No tasks left.</p>}
+                    ) : <p className="m-0 text-fg-secondary">No tasks left.</p>}
                   </Card>
                 </TabPanel>
 

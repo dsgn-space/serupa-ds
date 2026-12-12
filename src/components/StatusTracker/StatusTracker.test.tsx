@@ -145,7 +145,7 @@ describe('StatusTracker', () => {
       ['degraded', 'var(--bg-warning)', 'var(--bg-raised)', 3],
       ['down', 'var(--bg-danger)', 'var(--bg-raised)', 3],
       ['caption', 'var(--fg)', 'var(--bg-raised)', 4.5],
-      ['summary', 'var(--fg-muted)', 'var(--bg-raised)', 4.5],
+      ['summary', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5],
       ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3],
     ])).toEqual([]);
   });

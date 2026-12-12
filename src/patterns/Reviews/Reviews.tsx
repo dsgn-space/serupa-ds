@@ -119,7 +119,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
               <h2 id="reviews-summary" className="m-0 text-lg font-semibold">Overall</h2>
               <div className="flex flex-wrap items-center gap-3">
                 <Rating readOnly value={average} allowHalf size="lg" />
-                <p className="m-0 text-fg-muted">{formatNumber(average, locale, { minimumFractionDigits: 1 })} from {reviewsWords(reviews.length)}</p>
+                <p className="m-0 text-fg-secondary">{formatNumber(average, locale, { minimumFractionDigits: 1 })} from {reviewsWords(reviews.length)}</p>
               </div>
               <ul className="m-0 flex list-none flex-col gap-2 p-0">
                 {counts.map((c) => (
@@ -143,20 +143,20 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
                     options={[{ value: 'recent', label: 'Most recent' }, { value: 'helpful', label: 'Most helpful' }, { value: 'high', label: 'Highest stars' }, { value: 'low', label: 'Lowest stars' }]} />
                 </Field>
               </div>
-              <p role="status" id="reviews-count" className="m-0 text-sm text-fg-muted">{list.length ? `Showing ${num(visible.length)} of ${reviewsWords(list.length)}` : 'No reviews with these stars yet.'}</p>
+              <p role="status" id="reviews-count" className="m-0 text-sm text-fg-secondary">{list.length ? `Showing ${num(visible.length)} of ${reviewsWords(list.length)}` : 'No reviews with these stars yet.'}</p>
               {visible.map((r) => {
                 const on = pressed.includes(r.id);
                 return (
                   <article key={r.id} aria-labelledby={`review-${r.id}`} className="flex flex-col gap-2 border-b border-border pb-4">
                     <Rating readOnly value={r.stars} size="sm" />
                     <h3 id={`review-${r.id}`} tabIndex={-1} className="m-0 text-base font-semibold outline-none">{r.title}</h3>
-                    <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-fg-muted">
+                    <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-fg-secondary">
                       <span>{r.author}</span>·<FormattedDate value={r.date} dateStyle="long" />{r.bought ? <Badge tone="success">Bought it</Badge> : null}
                     </p>
                     <p className="m-0">{r.body}</p>
                     <div className="flex flex-wrap items-center gap-3">
                       <ToggleButton size="sm" variant="outline" pressed={on} onPressedChange={(v) => press(r.id, v)} aria-label={`Helpful: ${r.title}`}>Helpful</ToggleButton>
-                      <span className="text-sm text-fg-muted">{helpfulWords(r.helpful + (on ? 1 : 0))}</span>
+                      <span className="text-sm text-fg-secondary">{helpfulWords(r.helpful + (on ? 1 : 0))}</span>
                     </div>
                   </article>
                 );

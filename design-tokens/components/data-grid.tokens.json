@@ -54,7 +54,7 @@
       },
       "header-text": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The header row's text (4.5:1 on header-bg).",
         "$extensions": {
           "com.serupa": {

@@ -96,7 +96,7 @@ Each is an optional override: set it on the page, a container or one FilterBar. 
 | Token | Default | Use |
 | --- | --- | --- |
 | `--filter-bar-text` | `fg` | Chip text (4.5:1 on chip-bg). |
-| `--filter-bar-muted` | `fg-muted` | The results count (4.5:1 on the page). |
+| `--filter-bar-muted` | `fg-secondary` | The results count (4.5:1 on the page). |
 | `--filter-bar-chip-bg` | `bg-raised` | A chip's background. |
 | `--filter-bar-chip-border` | `separator-strong` | A chip's outline: the light one a tag and an outline Badge have (its words mark the chip). |
 | `--filter-bar-chip-bg-hover` | `fill-secondary` | A chip's fill under the pointer. |

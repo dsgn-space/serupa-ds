@@ -100,8 +100,8 @@ Each is an optional override: set it on the page, a container or one field. The 
 <!-- token-table:start (made from search-input.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--search-input-icon-color` | `fg-muted` | The search icon (3:1 on the field). |
-| `--search-input-clear` | `fg-muted` | The clear button's icon. |
+| `--search-input-icon-color` | `fg-tertiary` | The search icon (3:1 on the field). |
+| `--search-input-clear` | `fg-tertiary` | The clear button's icon. |
 | `--search-input-clear-hover` | `fg` | The clear button's icon on hover. |
 | `--search-input-clear-bg-hover` | `bg-control-hover` | The clear button's background on hover. |
 | `--search-input-clear-bg-pressed` | `bg-control-pressed` | The clear button's background while it's held down, one step past hover. |

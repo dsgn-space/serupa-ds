@@ -151,7 +151,7 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
               <Heading level={1} size="xl" ref={heading} tabIndex={-1} className="outline-none">Create your account</Heading>
               {errors.length ? <ErrorSummary key={tries} errors={errors} headingLevel={2} /> : null}
               <form noValidate onSubmit={submit} className="flex flex-col gap-4">
-                <p className="m-0 text-fg-muted">Fields marked * are required.</p>
+                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Name" error={error('sign-up-name')} required>
                   <Input id="sign-up-name" name="name" autoComplete="name" value={v.name} onChange={(e) => set('name')(e.target.value)} />
                 </Field>
@@ -165,7 +165,7 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
                   hint={
                     <ul aria-label="Your password needs" className="m-0 flex list-none flex-col gap-1 p-0">
                       {rules.map((r) => (
-                        <li key={r.text} className={`flex items-center gap-2 ${r.met ? 'text-fg' : 'text-fg-muted'}`}>
+                        <li key={r.text} className={`flex items-center gap-2 ${r.met ? 'text-fg' : 'text-fg-secondary'}`}>
                           <Icon name={r.met ? 'check_circle' : 'trip_origin'} size="sm" />
                           <span>{r.text}<span className="sr-only">{r.met ? ', done' : ', not yet'}</span></span>
                         </li>
@@ -199,7 +199,7 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
                 <Button variant="ghost" onClick={() => { setCode(''); setCodeError(''); setSent({ n: 0, ok: true }); go('form'); }}>Change email</Button>
               </div>
               {/* Always there, so a reader is listening before the first ask; empty, it takes no room. */}
-              <div role="status" className="text-sm text-fg-muted">
+              <div role="status" className="text-sm text-fg-secondary">
                 {sent.n ? <p key={sent.n} className={sent.ok ? 'm-0' : 'm-0 text-fg-danger'}>{sent.ok ? `We sent a new code to ${v.email || 'your email'}. It works for 10 minutes.` : 'Couldn’t send a new code. Check your connection and try again.'}</p> : null}
               </div>
             </>

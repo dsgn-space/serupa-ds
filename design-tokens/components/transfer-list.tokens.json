@@ -24,7 +24,7 @@
       },
       "muted-text": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "A list's count and its \"None\" (4.5:1 on side-bg).",
         "$extensions": {
           "com.serupa": {

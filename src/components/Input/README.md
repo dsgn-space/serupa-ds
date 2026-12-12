@@ -144,22 +144,22 @@ Each is an optional override: set it on the page, a container or one input. The 
 | `--input-text` | `fg` | The typed text |
 | `--input-border` | `separator-strong` | Border |
 | `--input-border-hover` | `border-control-hover` | Border on hover |
-| `--input-placeholder` | `fg-muted` | Placeholder text |
+| `--input-placeholder` | `fg-tertiary` | Placeholder text |
 | `--input-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
-| `--input-icon-color` | `fg-muted` | Left and right icons |
-| `--input-affix` | `fg-muted` | The `prefix` and `suffix` text |
-| `--input-count` | `fg-muted` | The character count |
+| `--input-icon-color` | `fg-tertiary` | Left and right icons |
+| `--input-affix` | `fg-secondary` | The `prefix` and `suffix` text |
+| `--input-count` | `fg-secondary` | The character count |
 | `--input-count-full` | `fg` | The count once `maxLength` is reached |
 | `--input-focus-ring` | `focus-ring` | Border and ring while focused |
 | `--input-invalid` | `border-danger` | Border and ring when invalid |
-| `--input-action` | `fg-muted` | An icon action's icon (3:1 on the field). |
+| `--input-action` | `fg-secondary` | An icon action's icon (3:1 on the field). |
 | `--input-action-hover` | `fg` | An icon action's icon on hover. |
 | `--input-action-bg-hover` | `bg-control-hover` | An icon action's background on hover. |
 | `--input-action-bg-pressed` | `bg-control-pressed` | An icon action's background while it's held down, one step past hover. |
 | `--input-action-text` | `fg-accent` | A text action's words, such as Apply (4.5:1 on the field). |
 | `--input-action-text-bg-hover` | `accent-subtle` | A text action's background on hover. |
 | `--input-action-focus-ring` | `focus-ring` | The ring around a focused action. |
-| `--input-rejected-color` | `fg-muted` | The line under a DatePicker, DateRangePicker, TimePicker or NumberInput saying why typed text was put back. |
+| `--input-rejected-color` | `fg-secondary` | The line under a DatePicker, DateRangePicker, TimePicker or NumberInput saying why typed text was put back. |
 | `--input-border-disabled` | `separator-strong` | Disabled: the edge. |
 | `--input-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 

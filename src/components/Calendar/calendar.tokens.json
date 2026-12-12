@@ -44,7 +44,7 @@
       },
       "weekday-color": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The weekday names (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -54,7 +54,7 @@
       },
       "week-color": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The week numbers, with weekNumbers (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -74,7 +74,7 @@
       },
       "outside-color": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "Days of the months before and after.",
         "$extensions": {
           "com.serupa": {

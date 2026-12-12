@@ -227,7 +227,7 @@ export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, done
   ) : step === 'code' ? (
     <Card as="section" aria-labelledby={ids.title} className="flex flex-col gap-6">
       {title(l.codeTitle)}
-      <p className="m-0 text-sm text-fg-muted">{l.codeSent}</p>
+      <p className="m-0 text-sm text-fg-secondary">{l.codeSent}</p>
       <form noValidate onSubmit={confirm} className="flex flex-col gap-4" aria-labelledby={ids.title}>
         <Field label={l.code} error={codeError}>
           <PinInput id={ids.code} name="code" length={6} value={code} onValueChange={setCode} />
@@ -238,7 +238,7 @@ export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, done
           <Button type="button" variant="ghost" loading={resending} onClick={resend}>{l.resend}</Button>
           {/* Always there, so a reader is listening before the first ask; a new keyed line is added for each answer.
               Empty, it takes no room, so the step looks the same until a code is asked for. */}
-          <div role="status" className="text-sm text-fg-muted">
+          <div role="status" className="text-sm text-fg-secondary">
             {sent ? <p key={sent} className={resendFailed ? 'm-0 mt-2 text-fg-danger' : 'm-0 mt-2'}>{resendFailed ? l.resendFailed : l.resent}</p> : null}
           </div>
           <Button type="button" variant="ghost" onClick={() => { drop(); setCode(''); setCodeError(null); setSent(0); setFailure(false); setPassword(''); go('password'); }}>{l.back}</Button>

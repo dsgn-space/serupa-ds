@@ -174,7 +174,7 @@
       },
       "tip-muted": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "A series' name in the tooltip (4.5:1 on tip-bg).",
         "$extensions": {
           "com.serupa": {

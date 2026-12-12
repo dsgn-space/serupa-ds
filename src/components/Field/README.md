@@ -131,10 +131,10 @@ Each is an optional override: set it on the page, a container or one field. The 
 | --- | --- | --- |
 | `--field-text` | `fg` | Text with no token of its own (the label, hint and error have theirs) |
 | `--field-label-color` | `fg` | Label |
-| `--field-hint-color` | `fg-muted` | Hint and "(optional)" |
+| `--field-hint-color` | `fg-secondary` | Hint and "(optional)" |
 | `--field-error-color` | `fg-danger` | Error message and its icon |
 | `--field-warning-color` | `fg-warning` | A warning message and its icon |
-| `--field-checking-color` | `fg-muted` | The "checking…" message and its spinner |
+| `--field-checking-color` | `fg-secondary` | The "checking…" message and its spinner |
 | `--field-required-color` | `fg-danger` | The `*` |
 | `--field-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--field-label-weight` | `font-medium` | Label weight (500) |

@@ -64,7 +64,7 @@ Each is an optional override: set it on the page, a container or one Illustratio
 <!-- token-table:start (made from illustration.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--illustration-line` | `fg-muted` | The outlines (3:1 on the surface behind). |
+| `--illustration-line` | `fg-tertiary` | The outlines (3:1 on the surface behind). |
 | `--illustration-fill` | `bg-neutral` | The shapes' soft fill. |
 | `--illustration-accent` | `fg-accent` | The one detail that says what happened: the lens, the check, the slash (3:1 on the surface behind). |
 | `--illustration-size-sm` | `spacing-24` | size="sm" (96px wide). |

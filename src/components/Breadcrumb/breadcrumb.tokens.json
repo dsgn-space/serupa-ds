@@ -4,7 +4,7 @@
     "color": {
       "text": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "A link to a parent page (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
@@ -34,7 +34,7 @@
       },
       "separator": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The chevron or slash between items.",
         "$extensions": {
           "com.serupa": {

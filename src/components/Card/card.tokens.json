@@ -104,7 +104,7 @@
       },
       "description-color": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The description",
         "$extensions": {
           "com.serupa": {
@@ -139,16 +139,6 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--card-wash-pressed"
-          }
-        }
-      },
-      "text-muted-pressed": {
-        "$type": "color",
-        "$value": "{color.fg-secondary}",
-        "$description": "Muted text on a card with `href` while it's held down (4.5:1 on the washed fill).",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--card-text-muted-pressed"
           }
         }
       },

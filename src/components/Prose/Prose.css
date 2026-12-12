@@ -37,7 +37,7 @@
   :scope :where(ul ul) { list-style: circle; }
   :scope :where(ul ul ul) { list-style: square; }
   :scope :where(ol) { list-style: decimal; }
-  :scope :where(li)::marker { color: var(--prose-marker, var(--fg-muted)); }
+  :scope :where(li)::marker { color: var(--prose-marker, var(--fg-secondary)); }
   :scope :where(dt) { font-weight: var(--font-semibold); }
   :scope :where(dd) { padding-inline-start: var(--prose-list-indent, var(--spacing-6)); }
 
@@ -45,7 +45,7 @@
   :scope :where(blockquote) {
     padding-inline-start: var(--prose-quote-indent, var(--spacing-4));
     border-inline-start: var(--prose-quote-border-width, var(--border-width-4)) solid var(--prose-quote-border, var(--separator-strong));
-    color: var(--prose-quote-text, var(--fg-muted));
+    color: var(--prose-quote-text, var(--fg-secondary));
   }
   :scope :where(hr) { margin-block: var(--prose-flow-heading, var(--spacing-8)); }
   :scope :where(code, kbd:not(.srp-kbd), samp) { font-family: var(--font-mono); font-size: var(--text-sm); }
@@ -69,8 +69,8 @@
   /* An embed (a video player's iframe) with a width attribute is held to the column too (GR77); it keeps its height,
      as an iframe's width and height don't give it a ratio. */
   :scope :where(iframe, embed, object) { max-inline-size: var(--sizing-full); }
-  :scope :where(img) { color: var(--prose-caption, var(--fg-muted)); font-style: italic; }
-  :scope :where(figcaption) { margin-block-start: var(--spacing-2); color: var(--prose-caption, var(--fg-muted)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+  :scope :where(img) { color: var(--prose-caption, var(--fg-secondary)); font-style: italic; }
+  :scope :where(figcaption) { margin-block-start: var(--spacing-2); color: var(--prose-caption, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
   @media (forced-colors: active) { :scope :where(blockquote) { border-inline-start-color: CanvasText; } }
 }
 }

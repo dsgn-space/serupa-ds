@@ -56,7 +56,7 @@
   flex: none;
   /* One line's height (20px), so the icon sits on the first line when the words wrap. */
   font-size: var(--spacing-5);
-  color: var(--offline-banner-icon, var(--fg-muted));
+  color: var(--offline-banner-icon, var(--fg-tertiary));
   transition: color var(--motion-change-md) var(--ease-move);
 }
 .srp-offline-banner[data-state="back"] .srp-offline-banner__icon { color: var(--offline-banner-icon-online, var(--fg-success)); }

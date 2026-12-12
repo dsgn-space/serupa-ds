@@ -113,7 +113,7 @@ Each is an optional override: set it on the page, a container or one picker. The
 <!-- token-table:start (made from time-picker.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--time-picker-button` | `fg-muted` | The clock button's icon (3:1 on the field). |
+| `--time-picker-button` | `fg-tertiary` | The clock button's icon (3:1 on the field). |
 | `--time-picker-button-hover` | `fg` | The clock button's icon on hover. |
 | `--time-picker-button-bg-hover` | `bg-control-hover` | The clock button's background on hover, as the other buttons inside fields. |
 | `--time-picker-button-bg-pressed` | `bg-control-pressed` | The clock button's background while it's held down, one step past hover. |

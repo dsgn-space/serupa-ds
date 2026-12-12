@@ -109,7 +109,7 @@ Each is an optional override: set it on the page, a container or one KeyboardSho
 <!-- token-table:start (made from keyboard-shortcuts.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--keyboard-shortcuts-heading` | `fg-muted` | A group's heading (4.5:1 on the dialog). |
+| `--keyboard-shortcuts-heading` | `fg-secondary` | A group's heading (4.5:1 on the dialog). |
 | `--keyboard-shortcuts-divider` | `separator` | The line between rows. |
 | `--keyboard-shortcuts-row-padding` | `spacing-2` | Space above and below each row (8px). |
 | `--keyboard-shortcuts-group-gap` | `spacing-5` | Space between groups (20px). |

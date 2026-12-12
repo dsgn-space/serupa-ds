@@ -13,7 +13,7 @@
 /* sm: the 24px calendar button is taller than the box inside its border, as it always was; it overlaps the border
    rather than growing the box past the control height. */
 .srp-date-range-picker.srp-input--size-sm .srp-date-range-picker__button { margin-block: calc(var(--spacing-0) - var(--input-border-width, var(--border-width-1))); }
-.srp-date-range-picker__dash { flex-shrink: 0; color: var(--date-range-picker-dash, var(--fg-muted)); }
+.srp-date-range-picker__dash { flex-shrink: 0; color: var(--date-range-picker-dash, var(--fg-secondary)); }
 /* Each field as wide as its date (or its pattern while empty), so the dates and the dash sit together at the start,
    the input gap either side of the dash, and any spare width goes before the calendar button, which stays at the end.
    Digits are tabular, so a date doesn't change width as it's typed. Where field-sizing isn't supported (Firefox), each
@@ -25,7 +25,7 @@
 .srp-date-range-picker__body { display: flex; align-items: flex-start; gap: var(--spacing-4); }
 @media (max-width: 639.98px) { .srp-date-range-picker__body { flex-direction: column; } }
 /* The months and the status line are RangeCalendar's; this picker's own tokens still set their gap and color. */
-.srp-date-range-picker__calendar { --range-calendar-months-gap: var(--date-range-picker-months-gap, var(--spacing-6)); --range-calendar-status-color: var(--date-range-picker-status-color, var(--fg-muted)); }
+.srp-date-range-picker__calendar { --range-calendar-months-gap: var(--date-range-picker-months-gap, var(--spacing-6)); --range-calendar-status-color: var(--date-range-picker-status-color, var(--fg-secondary)); }
 /* Stacked, the popup is as wide as one month (or the status line, wrapped to it), not as wide as two across, so it
    keeps 8px from both sides of a phone screen as DatePicker's does (GR9). */
 @media (max-width: 639.98px) { .srp-date-range-picker__popup { width: min-content; } }

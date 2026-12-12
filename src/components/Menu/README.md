@@ -199,7 +199,7 @@ Each is an optional override: set it on the page, a container or one menu. The l
 | `--menu-item-bg-active` | `fill-secondary` | The highlighted item's background (hover and keyboard). |
 | `--menu-item-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
 | `--menu-item-bg-pressed` | `fill` | An item's background while it's pressed, one step past the highlight. A destructive item keeps its danger tint. |
-| `--menu-muted` | `fg-muted` | Icons, shortcuts and group labels (4.5:1 on surface; the highlighted item's shortcut turns to item-color). |
+| `--menu-muted` | `fg-secondary` | Icons, shortcuts and group labels (4.5:1 on surface; the highlighted item's shortcut turns to item-color). |
 | `--menu-danger` | `fg-danger` | A destructive item's label and icon. |
 | `--menu-danger-bg-active` | `danger-subtle` | A highlighted destructive item's background. |
 | `--menu-separator` | `separator` | The line between groups. |

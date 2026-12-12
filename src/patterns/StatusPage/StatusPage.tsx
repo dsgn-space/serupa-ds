@@ -120,11 +120,11 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
   const incident = (i: Incident) => (
     <article key={i.id} aria-labelledby={`incident-${i.id}`} className="flex flex-col gap-3 text-sm">
       <h3 id={`incident-${i.id}`} className="m-0 text-base font-semibold">{i.title}</h3>
-      <p className="m-0 text-sm text-fg-muted">Affects {names(i.services)}</p>
+      <p className="m-0 text-sm text-fg-secondary">Affects {names(i.services)}</p>
       <ol className="m-0 flex list-none flex-col gap-3 border-s-2 border-border ps-4">
         {i.updates.map((u) => (
           <li key={u.at}>
-            <p className="m-0"><strong>{u.status}</strong> · <FormattedDate value={u.at} options={{ day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }} className="text-sm text-fg-muted" /></p>
+            <p className="m-0"><strong>{u.status}</strong> · <FormattedDate value={u.at} options={{ day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }} className="text-sm text-fg-secondary" /></p>
             <p className="m-0">{u.text}</p>
           </li>
         ))}

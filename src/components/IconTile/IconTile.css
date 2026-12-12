@@ -7,7 +7,7 @@
 @layer srp.components {
 .srp-icon-tile {
   --srp-icon-tile-size: var(--spacing-10); --srp-icon-tile-icon: var(--spacing-5);
-  --srp-icon-tile-bg: var(--icon-tile-neutral-bg, var(--bg-neutral)); --srp-icon-tile-fg: var(--icon-tile-neutral-icon, var(--fg-muted));
+  --srp-icon-tile-bg: var(--icon-tile-neutral-bg, var(--bg-neutral)); --srp-icon-tile-fg: var(--icon-tile-neutral-icon, var(--fg-tertiary));
   box-sizing: border-box; display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
   width: var(--srp-icon-tile-size); height: var(--srp-icon-tile-size);
   border-radius: var(--icon-tile-radius, var(--radius-surface)); background: var(--srp-icon-tile-bg); color: var(--srp-icon-tile-fg);

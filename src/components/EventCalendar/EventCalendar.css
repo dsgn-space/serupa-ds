@@ -17,7 +17,7 @@
 /* Previous and Next point the way the month goes: in right-to-left text Icon turns the chevrons round itself. */
 
 .srp-event-calendar__grid { width: var(--sizing-full); table-layout: fixed; border-collapse: collapse; }
-.srp-event-calendar__grid th { padding: var(--spacing-1) var(--spacing-2); font-weight: var(--font-medium); color: var(--event-calendar-muted, var(--fg-muted)); text-align: start; }
+.srp-event-calendar__grid th { padding: var(--spacing-1) var(--spacing-2); font-weight: var(--font-medium); color: var(--event-calendar-muted, var(--fg-secondary)); text-align: start; }
 .srp-event-calendar__day {
   box-sizing: border-box; height: var(--event-calendar-day-height, var(--spacing-24)); padding: var(--spacing-1);
   border: var(--border-width-1) solid var(--event-calendar-border, var(--separator)); vertical-align: top;
@@ -26,7 +26,7 @@
 .srp-event-calendar__day:focus { outline: none; }
 .srp-event-calendar__day:focus-visible { outline: var(--focus-ring-width) solid var(--event-calendar-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-event-calendar__date { display: block; padding-inline: var(--spacing-1); font-variant-numeric: tabular-nums; }
-.srp-event-calendar__day:where([data-outside]) .srp-event-calendar__date { color: var(--event-calendar-muted, var(--fg-muted)); }
+.srp-event-calendar__day:where([data-outside]) .srp-event-calendar__date { color: var(--event-calendar-muted, var(--fg-secondary)); }
 .srp-event-calendar__day:where([data-today]) .srp-event-calendar__date { color: var(--event-calendar-today, var(--fg-accent)); text-decoration-line: underline; text-decoration-thickness: var(--border-width-2); text-underline-offset: var(--spacing-1); }   /* more than colour, as the agenda's today */
 
 .srp-event-calendar__events { display: flex; flex-direction: column; gap: var(--spacing-1); margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }
@@ -52,7 +52,7 @@
 .srp-event-calendar__more {
   margin: var(--spacing-1) var(--spacing-0) var(--spacing-0); padding: var(--spacing-0) var(--spacing-2); min-height: var(--spacing-6);
   border: var(--spacing-0); border-radius: var(--event-calendar-event-radius, var(--radius-inner)); background: transparent;
-  color: var(--event-calendar-muted, var(--fg-muted)); font: inherit; font-size: var(--text-xs); font-weight: var(--font-medium); cursor: var(--cursor-interactive); touch-action: manipulation;
+  color: var(--event-calendar-muted, var(--fg-secondary)); font: inherit; font-size: var(--text-xs); font-weight: var(--font-medium); cursor: var(--cursor-interactive); touch-action: manipulation;
 }
 @media (hover: hover) { .srp-event-calendar__more:hover { background: var(--event-calendar-more-bg-hover, var(--bg-raised-hover)); --surface-behind: var(--event-calendar-more-bg-hover, var(--bg-raised-hover)); color: var(--event-calendar-text, var(--fg)); } }
 .srp-event-calendar__more:active { background: var(--event-calendar-more-bg-pressed, var(--bg-raised-pressed)); }
@@ -86,7 +86,7 @@
   position: sticky; top: var(--spacing-0); z-index: var(--z-20); box-sizing: border-box; height: var(--srp-evc-head);
   background: var(--event-calendar-bg, var(--bg-raised)); --surface-behind: var(--event-calendar-bg, var(--bg-raised)); border-bottom: var(--border-width-1) solid var(--event-calendar-border, var(--separator));
 }
-.srp-event-calendar__zone { width: var(--spacing-16); padding: var(--spacing-1); color: var(--event-calendar-muted, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); vertical-align: bottom; }
+.srp-event-calendar__zone { width: var(--spacing-16); padding: var(--spacing-1); color: var(--event-calendar-muted, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); vertical-align: bottom; }
 .srp-event-calendar__head-date { font-variant-numeric: tabular-nums; color: var(--event-calendar-text, var(--fg)); font-weight: var(--font-semibold); }
 .srp-event-calendar__head:where([data-today]), .srp-event-calendar__head:where([data-today]) .srp-event-calendar__head-date { color: var(--event-calendar-today, var(--fg-accent)); }
 .srp-event-calendar__column { height: auto; padding: var(--spacing-0); }
@@ -105,7 +105,7 @@
 .srp-event-calendar__scale .srp-event-calendar__hours { background-image: none; }
 .srp-event-calendar__hours > [data-hour] {
   position: absolute; inset-inline: var(--spacing-0) var(--spacing-2); top: calc(var(--srp-evc-hour) * var(--srp-evc-at)); translate: var(--spacing-0) calc(var(--spacing-0) - var(--sizing-1-2));
-  color: var(--event-calendar-muted, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap;
+  color: var(--event-calendar-muted, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .srp-event-calendar__timed { position: absolute; inset: var(--spacing-0); margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }
 .srp-event-calendar__timed > li {
@@ -148,6 +148,6 @@
 .srp-event-calendar__agenda-date { margin: var(--spacing-0) var(--spacing-0) var(--spacing-2); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-semibold); }
 .srp-event-calendar__agenda-day:where([data-today]) .srp-event-calendar__agenda-date { color: var(--event-calendar-today, var(--fg-accent)); text-decoration-line: underline; text-decoration-thickness: var(--border-width-2); text-underline-offset: var(--spacing-1); }
 .srp-event-calendar__agenda .srp-event-calendar__event { padding-block: var(--spacing-2); font-size: var(--text-sm); line-height: var(--text-sm--line-height); flex-wrap: wrap; }
-.srp-event-calendar__empty { margin: var(--spacing-0); color: var(--event-calendar-muted, var(--fg-muted)); }
+.srp-event-calendar__empty { margin: var(--spacing-0); color: var(--event-calendar-muted, var(--fg-secondary)); }
 @media (forced-colors: active) { .srp-event-calendar__now { border-top-color: Highlight; } .srp-event-calendar__ghost { border-color: Highlight; } .srp-event-calendar__event { border: var(--border-width-1) solid ButtonText; border-inline-start-width: var(--border-width-2); } .srp-event-calendar__day:where([data-today]) .srp-event-calendar__date { text-decoration: underline; } }
 }

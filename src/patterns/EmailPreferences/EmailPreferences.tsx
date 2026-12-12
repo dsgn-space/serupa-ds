@@ -137,7 +137,7 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
                     </Switch>
                   ))}
                 </div>
-                <p className="m-0 text-sm text-fg-muted">Receipts, delivery updates and security alerts always come, as they’re about your orders and your account.</p>
+                <p className="m-0 text-sm text-fg-secondary">Receipts, delivery updates and security alerts always come, as they’re about your orders and your account.</p>
                 {failed ? <Alert tone="danger">Couldn’t save your choices. Try again; they’re still set as you left them.</Alert> : null}
                 <div className="flex flex-wrap gap-x-2 gap-y-3">
                   <Button type="submit" loading={busy}>Save choices</Button>

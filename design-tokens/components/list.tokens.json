@@ -34,21 +34,11 @@
       },
       "description": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "An item's description (4.5:1 on bg and bg-hover).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--list-description-color"
-          }
-        }
-      },
-      "text-muted-shaded": {
-        "$type": "color",
-        "$value": "{color.fg-secondary}",
-        "$description": "Gray text (descriptions, trailing text, a leading icon) in a hovered or selected item, where `fg-muted` would fall under 4.5:1 on the shaded fill.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--list-text-muted-shaded"
           }
         }
       },

@@ -59,7 +59,7 @@ describe('Watermark', () => {
       document.documentElement.setAttribute('data-theme', th);
       const under = blend(markOf(el('x'))!, 'var(--bg-raised)');
       expect(contrast(css(el('p')).color, under), th).toBeGreaterThanOrEqual(4.5);
-      expect(contrast('var(--fg-muted)', under), `${th} muted`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast('var(--fg-secondary)', under), `${th} secondary`).toBeGreaterThanOrEqual(4.5);
     }
   });
 

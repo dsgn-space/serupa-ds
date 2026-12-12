@@ -24,21 +24,11 @@
       },
       "indicator-text": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "An upcoming step's number.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--stepper-indicator-text"
-          }
-        }
-      },
-      "indicator-text-shaded": {
-        "$type": "color",
-        "$value": "{color.fg-secondary}",
-        "$description": "An upcoming step's number while its head is held down (4.5:1 on the washed fill).",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--stepper-indicator-text-shaded"
           }
         }
       },
@@ -134,7 +124,7 @@
       },
       "description-color": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The line under a title, and \"Optional\".",
         "$extensions": {
           "com.serupa": {

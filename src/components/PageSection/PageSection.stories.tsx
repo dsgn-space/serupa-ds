@@ -10,7 +10,7 @@ const meta = {
   title: 'Components/Layout and type/PageSection',
   component: PageSection,
   parameters: { layout: 'fullscreen' },
-  args: { 'aria-labelledby': 'ps-title', children: <><Heading level={2} id="ps-title">Everything in one place</Heading><p className="m-0 max-w-prose text-fg-muted">One band of a long page: the background spans the page, and the content keeps to the Container's width.</p></> },
+  args: { 'aria-labelledby': 'ps-title', children: <><Heading level={2} id="ps-title">Everything in one place</Heading><p className="m-0 max-w-prose text-fg-secondary">One band of a long page: the background spans the page, and the content keeps to the Container's width.</p></> },
   argTypes: { children: { control: false }, tone: { control: 'inline-radio', options: ['plain', 'muted'] }, spacing: { control: 'inline-radio', options: ['sm', 'md', 'lg'] }, align: { control: 'inline-radio', options: ['start', 'center'] }, size: { control: 'select', options: ['prose', 'md', 'lg', 'xl', '2xl', 'full'] } },
 } satisfies Meta<typeof PageSection>;
 export default meta;
@@ -30,7 +30,7 @@ export const Hero: Story = {
     spacing: 'lg', align: 'center', size: 'md', gap: 6,
     children: <>
       <Heading level={1} size="4xl" id="ps-title">Plan the work. Ship it together.</Heading>
-      <p className="m-0 text-lg text-fg-muted">Projects, tasks and docs in one place, for teams of every size.</p>
+      <p className="m-0 text-lg text-fg-secondary">Projects, tasks and docs in one place, for teams of every size.</p>
       <Stack direction="row" wrap gap={3} justify="center"><Button size="lg">Start free</Button><Button size="lg" variant="secondary">See a demo</Button></Stack>
     </>,
   },
@@ -43,7 +43,7 @@ export const Features: Story = {
     children: <>
       <Heading level={2} id="ps-title">Built for the way you work</Heading>
       <Grid as="ul" columns={{ base: 1, sm: 2 }} gap={8}>
-        {['Boards', 'Timelines', 'Docs', 'Reports'].map((f) => <li key={f}><Heading level={3} size="lg">{f}</Heading><p className="m-0 mt-1 text-fg-muted">Everything about {f.toLowerCase()} stays in step with the rest of the plan.</p></li>)}
+        {['Boards', 'Timelines', 'Docs', 'Reports'].map((f) => <li key={f}><Heading level={3} size="lg">{f}</Heading><p className="m-0 mt-1 text-fg-secondary">Everything about {f.toLowerCase()} stays in step with the rest of the plan.</p></li>)}
       </Grid>
     </>,
   },

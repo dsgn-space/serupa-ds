@@ -114,7 +114,7 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The empty text.",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "icon": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-tertiary}",
         "$description": "A tag's leading icon (decorative; the words name the tag).",
         "$extensions": {
           "com.serupa": {

@@ -172,7 +172,7 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
                     </TableRow>
                   ))}</TableBody>
                 </Table>
-              ) : <p className="m-0 text-fg-muted">Nobody yet. Friends you invite show here, with where they’ve got to.</p>}
+              ) : <p className="m-0 text-fg-secondary">Nobody yet. Friends you invite show here, with where they’ve got to.</p>}
             </section>
           </div>
         </Stack>

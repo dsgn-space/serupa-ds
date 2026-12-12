@@ -68,10 +68,10 @@ const over = (top: string, under: string) => {
 
 /**
  * The WCAG 2.1 contrast ratio of two colors (CSS values or var()), in the current theme. A translucent background
- * (the bg-control family) is drawn over `under`, the lightest surface it sits on in dark by default (bg-overlay), and a
+ * (the bg-control family) is drawn over `under`, the surface it sits on, bg-raised by default, and a
  * translucent foreground over that.
  */
-export function contrast(fg: string, bg: string, under = 'var(--bg-overlay)'): number {
+export function contrast(fg: string, bg: string, under = 'var(--bg-raised)'): number {
   const back = over(color(bg), color(under)), front = over(color(fg), back);
   const [x, y] = [luminance(front), luminance(back)].sort((m, n) => n - m);
   return (x! + 0.05) / (y! + 0.05);

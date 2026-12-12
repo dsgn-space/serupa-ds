@@ -26,8 +26,8 @@
 .srp-list__item--interactive .srp-list__main::after { content: ""; position: absolute; inset: var(--spacing-0); }
 .srp-list__item--interactive .srp-list__trailing :is(a, button, input, select, textarea, label, [tabindex]) { position: relative; }
 /* A shaded row also steps an Avatar's fill up one (secondary-hover), which in light themes is the same zinc-100 as the shade. */
-.srp-list__item:where([data-selected]) { background: var(--list-bg-hover, var(--srp-row-hover, var(--fill-secondary))); --fg-muted: var(--list-text-muted-shaded, var(--fg-secondary)); --avatar-bg: var(--list-avatar-bg-shaded, var(--bg-neutral-hover)); }
-@media (hover: hover) { .srp-list__item--interactive:hover:not([data-disabled]) { background: var(--list-bg-hover, var(--srp-row-hover, var(--fill-secondary))); --fg-muted: var(--list-text-muted-shaded, var(--fg-secondary)); --avatar-bg: var(--list-avatar-bg-shaded, var(--bg-neutral-hover)); } }
+.srp-list__item:where([data-selected]) { background: var(--list-bg-hover, var(--srp-row-hover, var(--fill-secondary))); --avatar-bg: var(--list-avatar-bg-shaded, var(--bg-neutral-hover)); }
+@media (hover: hover) { .srp-list__item--interactive:hover:not([data-disabled]) { background: var(--list-bg-hover, var(--srp-row-hover, var(--fill-secondary))); --avatar-bg: var(--list-avatar-bg-shaded, var(--bg-neutral-hover)); } }
 .srp-list__item--interactive:not([data-disabled]):has(.srp-list__main:active) { background: var(--list-bg-pressed, var(--fill)); }   /* the row, not its trailing action */
 .srp-list__item:where([data-selected]) { box-shadow: inset var(--list-indicator-width, var(--highlight-indicator-width)) 0 0 var(--list-indicator-selected, var(--fg)); }
 .srp-list__item:where([data-selected]):dir(rtl) { box-shadow: inset calc(var(--spacing-0) - var(--list-indicator-width, var(--highlight-indicator-width))) 0 0 var(--list-indicator-selected, var(--fg)); }
@@ -35,12 +35,12 @@
 .srp-list__item:where([data-disabled]) .srp-list__main, .srp-list__item:where([data-disabled]) .srp-list__main * { color: var(--list-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-list__item:where([data-disabled]) .srp-list__main, .srp-list__item:where([data-disabled]) .srp-list__main * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 .srp-list__leading { display: inline-flex; flex-shrink: 0; }
-.srp-list__leading--icon { color: var(--list-description-color, var(--fg-muted)); }
+.srp-list__leading--icon { color: var(--list-description-color, var(--fg-secondary)); }
 .srp-list__leading--icon .srp-icon { font-size: var(--spacing-5); }
 .srp-list__text { display: flex; flex-direction: column; min-width: var(--spacing-0); }
 .srp-list__title { color: var(--list-title-color, var(--fg)); font-size: var(--list-title-size, var(--text-sm)); line-height: var(--text-sm--line-height); font-weight: var(--list-title-weight, var(--font-medium)); overflow-wrap: anywhere; }
-.srp-list__description { color: var(--list-description-color, var(--fg-muted)); font-size: var(--list-description-size, var(--text-sm)); line-height: var(--text-sm--line-height); overflow-wrap: anywhere; }
-.srp-list__trailing { display: inline-flex; align-items: center; gap: var(--spacing-2); flex-shrink: 0; margin-inline-start: auto; color: var(--list-description-color, var(--fg-muted)); font-size: var(--text-sm); }
+.srp-list__description { color: var(--list-description-color, var(--fg-secondary)); font-size: var(--list-description-size, var(--text-sm)); line-height: var(--text-sm--line-height); overflow-wrap: anywhere; }
+.srp-list__trailing { display: inline-flex; align-items: center; gap: var(--spacing-2); flex-shrink: 0; margin-inline-start: auto; color: var(--list-description-color, var(--fg-secondary)); font-size: var(--text-sm); }
 /* With selectionMode: a checkbox cell at the row's start, the row focusable (one Tab stop), and a row with no link
    or button shades on hover and picks on a press. The checkbox paints above a link row's hit area. */
 .srp-list__select { position: relative; z-index: var(--z-10); display: inline-flex; flex-shrink: 0; padding-inline-start: var(--srp-list-px); }
@@ -48,7 +48,7 @@
 .srp-list__cell { display: contents; }
 .srp-list--selectable > .srp-list__item:focus-visible { outline: var(--focus-ring-width) solid var(--list-focus-ring, var(--focus-ring)); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-list__item--pickable { cursor: var(--cursor-interactive); touch-action: manipulation; }
-@media (hover: hover) { .srp-list__item--pickable:hover:not([data-disabled]) { background: var(--list-bg-hover, var(--srp-row-hover, var(--fill-secondary))); --fg-muted: var(--list-text-muted-shaded, var(--fg-secondary)); --avatar-bg: var(--list-avatar-bg-shaded, var(--bg-neutral-hover)); } }
+@media (hover: hover) { .srp-list__item--pickable:hover:not([data-disabled]) { background: var(--list-bg-hover, var(--srp-row-hover, var(--fill-secondary))); --avatar-bg: var(--list-avatar-bg-shaded, var(--bg-neutral-hover)); } }
 .srp-list__item--pickable:not([data-disabled]):active { background: var(--list-bg-pressed, var(--fill)); }
 .srp-list__item--pickable.srp-list__item:where([data-disabled]) { cursor: var(--cursor-disabled); }
 /* Placeholder rows: the text lines fill the row, and the circle is the size of what will lead it. */

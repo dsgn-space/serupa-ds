@@ -139,7 +139,7 @@ Each is an optional override: set it on the page or the Toaster. The list lives 
 | `--toast-bg` | `bg-raised` | A toast's background. |
 | `--toast-border` | `separator` | A toast's border. |
 | `--toast-title-color` | `fg` | The title. |
-| `--toast-description-color` | `fg-muted` | The description (4.5:1 on surface). |
+| `--toast-description-color` | `fg-secondary` | The description (4.5:1 on surface). |
 | `--toast-icon-info` | `fg-info` | The icon of an info toast (3:1 on surface). |
 | `--toast-icon-success` | `fg-success` | The icon of a success toast. |
 | `--toast-icon-warning` | `fg-warning` | The icon of a warning toast. |

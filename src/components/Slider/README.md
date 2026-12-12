@@ -130,7 +130,7 @@ Each is an optional override: set it on the page, a container or one slider. The
 | `--slider-invalid` | `bg-danger` | The fill and the thumb's ring when invalid. |
 | `--slider-mark` | `bg` | A mark's tick on the fill: a cut in the color of the surface behind the slider. |
 | `--slider-mark-off` | `separator-strong` | A mark's tick past the fill, on the light track. |
-| `--slider-mark-label` | `fg-muted` | The marks' text under the track (4.5:1 on the surface). |
+| `--slider-mark-label` | `fg-secondary` | The marks' text under the track (4.5:1 on the surface). |
 | `--slider-value-bg` | `bg-inverse` | showValue's chip over the thumb. |
 | `--slider-value-text` | `fg-inverse` | showValue's text (4.5:1 on value-bg). |
 | `--slider-fill-disabled` | `fill-secondary` | Disabled: the fill, whatever its color when enabled. |

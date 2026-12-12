@@ -115,7 +115,7 @@ describe('Switch', () => {
   test('description: a muted second line in aria-describedby', async () => {
     await setup();
     const i = el('desc'), d = i.closest('label')!.querySelector(':scope > span + span > span:last-child')!;
-    expect([i.getAttribute('aria-describedby'), css(d).color]).toEqual([d.id, color('var(--fg-muted)')]);
+    expect([i.getAttribute('aria-describedby'), css(d).color]).toEqual([d.id, color('var(--fg-secondary)')]);
   });
 
   test('labelPlacement="start" puts the label before the track; without a label, just the track (20px tall)', async () => {
@@ -291,7 +291,7 @@ describe('Switch', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const pairs: Array<[string, string, string, number]> = [['label', 'var(--fg)', 'var(--bg-raised)', 4.5], ['description', 'var(--fg-muted)', 'var(--bg-raised)', 4.5], ['invalid edge', 'var(--bg-danger)', 'var(--bg-raised)', 3], ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3]];
+      const pairs: Array<[string, string, string, number]> = [['label', 'var(--fg)', 'var(--bg-raised)', 4.5], ['description', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5], ['invalid edge', 'var(--bg-danger)', 'var(--bg-raised)', 3], ['focus', 'var(--focus-ring)', 'var(--bg-raised)', 3]];
       for (const [n, fg, bg, need] of pairs) { const r = contrast(fg, bg); if (r < need) low.push(`${th} ${n} ${r.toFixed(2)}`); }
       // The on track has no edge (Diki, 4 December 2026), as the off track never had: its fill is 3:1 on the page in
       // every theme but Yellow Light (about 1.9:1), where the thumb's place says on or off, as it does for the light

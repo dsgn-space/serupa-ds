@@ -94,7 +94,7 @@
       },
       "mark-label": {
         "$type": "color",
-        "$value": "{color.fg-muted}",
+        "$value": "{color.fg-secondary}",
         "$description": "The marks' text under the track (4.5:1 on the surface).",
         "$extensions": {
           "com.serupa": {

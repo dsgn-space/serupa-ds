@@ -240,11 +240,11 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
         <p className="m-0 flex flex-wrap items-baseline gap-2">
           <span className="text-2xl font-semibold">{money(product.price)}</span>
           {off != null ? <>
-            <span className="text-fg-muted">Was {money(product.was!)}</span>
+            <span className="text-fg-secondary">Was {money(product.was!)}</span>
             <Badge tone="success">{off}% off</Badge>
           </> : null}
         </p>
-        <p className="m-0 text-fg-muted">{product.summary}</p>
+        <p className="m-0 text-fg-secondary">{product.summary}</p>
 
         {soldOut ? <Alert tone="neutral" title="Sold out">None are left in any size or color.</Alert> : (
           <form onSubmit={add} noValidate className="flex flex-col gap-4">
@@ -288,11 +288,11 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
               <Rating readOnly value={r.rating} size="sm" aria-label="Rating" />
               <h3 className="m-0 text-base font-semibold">{r.title}</h3>
               <p className="m-0">{r.body}</p>
-              <p className="m-0 text-sm text-fg-muted">{r.author}, <RelativeTime date={r.date} /></p>
+              <p className="m-0 text-sm text-fg-secondary">{r.author}, <RelativeTime date={r.date} /></p>
             </li>
           ))}
         </ul>
-      ) : <p className="m-0 text-fg-muted">No reviews yet.</p>}
+      ) : <p className="m-0 text-fg-secondary">No reviews yet.</p>}
     </section>
   </>);
 

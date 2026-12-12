@@ -27,10 +27,10 @@
 }
 .srp-inline-edit__view--static { cursor: auto; }
 .srp-inline-edit__text { min-width: var(--spacing-0); overflow-wrap: anywhere; }
-.srp-inline-edit__text--placeholder { color: var(--inline-edit-placeholder, var(--fg-muted)); }
-.srp-inline-edit__icon { flex-shrink: 0; font-size: var(--srp-ie-icon); color: var(--inline-edit-icon, var(--fg-muted)); opacity: var(--opacity-0); transition: opacity var(--motion-hover) var(--ease-move); }
+.srp-inline-edit__text--placeholder { color: var(--inline-edit-placeholder, var(--fg-secondary)); }
+.srp-inline-edit__icon { flex-shrink: 0; font-size: var(--srp-ie-icon); color: var(--inline-edit-icon, var(--fg-tertiary)); opacity: var(--opacity-0); transition: opacity var(--motion-hover) var(--ease-move); }
 @media (hover: hover) {
-  .srp-inline-edit__view:not(.srp-inline-edit__view--static, :disabled):hover { background: var(--inline-edit-bg-hover, var(--srp-row-hover, var(--fill-secondary))); --fg-muted: var(--inline-edit-text-muted-shaded, var(--fg-secondary)); }
+  .srp-inline-edit__view:not(.srp-inline-edit__view--static, :disabled):hover { background: var(--inline-edit-bg-hover, var(--srp-row-hover, var(--fill-secondary))); }
   .srp-inline-edit__view:not(:disabled):hover .srp-inline-edit__icon { opacity: var(--opacity-100); }
 }
 .srp-inline-edit__view:focus-visible { outline: var(--focus-ring-width) solid var(--inline-edit-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }

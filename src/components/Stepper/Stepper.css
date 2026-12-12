@@ -31,17 +31,17 @@
 button.srp-stepper__head { cursor: var(--cursor-interactive); touch-action: manipulation; border-radius: var(--radius-control); }
 @media (hover: hover) { button.srp-stepper__head:hover .srp-stepper__title { text-decoration: underline; text-underline-offset: var(--underline-offset-2); } }
 /* Pressed: while a step's head is held (pointer or Space) its indicator takes a wash of the text color over its
-   fill, a step darker in light themes and lighter in dark, as a Button's held fill; its muted number turns
-   text-muted-shaded to keep 4.5:1 on it. Nothing shrinks by default; --stepper-press-scale opts in to one. */
+   fill, a step darker in light themes and lighter in dark, as a Button's held fill; its number is
+   see-through fg-secondary, so it keeps 4.5:1 on it. Nothing shrinks by default; --stepper-press-scale opts in to one. */
 button.srp-stepper__head .srp-stepper__indicator { transition: scale var(--motion-release) var(--ease-spring); }
-button.srp-stepper__head:active .srp-stepper__indicator { --fg-muted: var(--stepper-indicator-text-shaded, var(--fg-secondary)); background-image: linear-gradient(var(--srp-step-held), var(--srp-step-held)); --srp-step-held: color-mix(in srgb, var(--stepper-wash-pressed, var(--fg)) var(--stepper-layer-pressed, var(--opacity-10)), transparent); scale: var(--stepper-press-scale, var(--scale-100)); transition: scale var(--motion-press) var(--ease-settle); }
+button.srp-stepper__head:active .srp-stepper__indicator { background-image: linear-gradient(var(--srp-step-held), var(--srp-step-held)); --srp-step-held: color-mix(in srgb, var(--stepper-wash-pressed, var(--fg)) var(--stepper-layer-pressed, var(--opacity-10)), transparent); scale: var(--stepper-press-scale, var(--scale-100)); transition: scale var(--motion-press) var(--ease-settle); }
 @media (prefers-reduced-motion: reduce) { button.srp-stepper__head .srp-stepper__indicator { transition: none; } button.srp-stepper__head:active .srp-stepper__indicator { scale: none; } }
 .srp-stepper__head:focus { outline: none; }
 .srp-stepper__head:focus-visible { outline: var(--focus-ring-width) solid var(--stepper-focus-ring, var(--focus-ring)); outline-offset: var(--focus-ring-offset); }
 .srp-stepper__indicator {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box; width: var(--srp-step-size); height: var(--srp-step-size);
   border: var(--border-width-2) solid var(--stepper-indicator-border, var(--separator-strong)); border-radius: var(--stepper-radius, var(--radius-pill));
-  background: var(--stepper-indicator-bg, var(--bg-raised)); --surface-behind: var(--stepper-indicator-bg, var(--bg-raised)); color: var(--stepper-indicator-text, var(--fg-muted));
+  background: var(--stepper-indicator-bg, var(--bg-raised)); --surface-behind: var(--stepper-indicator-bg, var(--bg-raised)); color: var(--stepper-indicator-text, var(--fg-secondary));
   font-weight: var(--font-semibold); font-variant-numeric: tabular-nums;
 }
 .srp-stepper__indicator .srp-icon { font-size: var(--spacing-4); }
@@ -56,7 +56,7 @@ button.srp-stepper__head:active .srp-stepper__indicator { --fg-muted: var(--step
 .srp-stepper { --srp-step-text-pad: calc((var(--srp-step-size) - var(--text-sm--line-height)) / 2); }
 .srp-stepper--size-sm { --srp-step-text-pad: calc((var(--srp-step-size) - var(--text-xs--line-height)) / 2); }
 .srp-stepper__title { text-wrap: balance; font-weight: var(--stepper-title-weight, var(--font-medium)); }
-.srp-stepper__description { color: var(--stepper-description-color, var(--fg-muted)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
+.srp-stepper__description { color: var(--stepper-description-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
 .srp-stepper__connector { flex: auto; background: var(--stepper-connector, var(--separator-strong)); }
 .srp-stepper__step:where([data-done]) .srp-stepper__connector { background: var(--stepper-connector-complete, var(--accent)); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--stepper-edge-active, var(--border-brand)); }
 .srp-stepper--horizontal .srp-stepper__connector {
@@ -97,7 +97,7 @@ button.srp-stepper__head:active .srp-stepper__indicator { --fg-muted: var(--step
 .srp-stepper--tight:not(.srp-stepper--measure) .srp-stepper__indicator { font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
 .srp-stepper--tight:not(.srp-stepper--measure) .srp-stepper__indicator .srp-icon { font-size: var(--spacing-3\.5); }
 /* A long word wraps, here and in the titles, so a narrow stepper never makes the page scroll sideways (RF1). */
-.srp-stepper__summary { margin: var(--spacing-2) var(--spacing-0) var(--spacing-0); font-variant-numeric: tabular-nums; color: var(--stepper-description-color, var(--fg-muted)); overflow-wrap: anywhere; }
+.srp-stepper__summary { margin: var(--spacing-2) var(--spacing-0) var(--spacing-0); font-variant-numeric: tabular-nums; color: var(--stepper-description-color, var(--fg-secondary)); overflow-wrap: anywhere; }
 .srp-stepper__summary .srp-stepper__title { color: var(--stepper-title-color, var(--fg)); }
 @media (forced-colors: active) {
   .srp-stepper__step:where([data-state="current"]) .srp-stepper__indicator, .srp-stepper__step:where([data-state="complete"]) .srp-stepper__indicator { background: Highlight; color: HighlightText; border-color: Highlight; forced-color-adjust: none; }

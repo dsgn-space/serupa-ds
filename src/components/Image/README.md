@@ -102,7 +102,7 @@ Each is an optional override: set it on the page, a container or one image. The 
 | `--image-bg` | `bg-sunken` | The frame's fill while the picture loads, and behind a failed one. |
 | `--image-shine` | `bg-raised` | The lighter band that sweeps through the fill while the picture loads (at 60%). |
 | `--image-dim` | `black` | With dim, the layer that darkens a photo in a dark color scheme (at 20%). |
-| `--image-fallback-color` | `fg-muted` | The broken-image icon (3:1 on bg). |
+| `--image-fallback-color` | `fg-tertiary` | The broken-image icon (3:1 on bg). |
 | `--image-focus-ring` | `focus-ring` | A viewable picture's keyboard focus ring. |
 | `--image-edge` | `separator` | The hairline just inside a loaded photo's edge, so a white or black picture keeps its shape on a page of the same color. Not with fit="contain". |
 | `--image-radius` | `radius-surface` | The frame's corners with rounded (8px). |
