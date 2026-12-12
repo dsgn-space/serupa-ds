@@ -991,6 +991,17 @@ describe('Table column tools (RU10)', () => {
     expect(at()[1]).toBeCloseTo(start[1]!, 0);
   });
 
+  test('a pinned cell of a selected row is solid, so the cells scrolling under it never show through', async () => {
+    await render(<div style={{ width: 300 }}><Table id="tp" caption="Wide" layout="fixed" pinStart pinEnd>
+      <TableHead><TableRow><TableHeaderCell width={100}>Name</TableHeaderCell><TableHeaderCell width={200}>A</TableHeaderCell><TableHeaderCell width={200}>B</TableHeaderCell><TableHeaderCell width={80}>Act</TableHeaderCell></TableRow></TableHead>
+      <TableBody><TableRow selected><TableCell id="pf">Ada</TableCell><TableCell>a</TableCell><TableCell>b</TableCell><TableCell id="pl">Edit</TableCell></TableRow></TableBody>
+    </Table></div>);
+    const shaded = layered(color('var(--fill-secondary)'), color('var(--bg-raised)'));
+    for (const id of ['pf', 'pl']) {
+      expect(fillOf(el(id))).toBe(shaded);   // the row's shade over the table's own solid background
+    }
+  });
+
   test('TableColumnsMenu: a checkbox per column; a required column and the last one shown can\'t be cleared', async () => {
     const seen: { id: string; visible: boolean }[] = [];
     function Menu() {
