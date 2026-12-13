@@ -54,7 +54,8 @@ for (const e of res) {
   if (!ok) wrong.push(`${e.name}: ${e.value}, tokens.json says ${v}`);
 }
 const has = (k) => res.filter((e) => e.kind === k).length;
-t(`serupa_tokens.xml: ${has('color')} palette colors, ${has('dimen')} sizes, ${has('integer')} durations and ${has('item')} opacities, each equal to tokens.json`, has('color') > 200 && has('dimen') > 100 && has('integer') > 20 && has('item') > 20 && !wrong.length, wrong.slice(0, 8).join('; '));
+// There are no opacity tokens since 21.0.0 (a share is a number in a component's own tokens), so no <item> ratios.
+t(`serupa_tokens.xml: ${has('color')} palette colors, ${has('dimen')} sizes and ${has('integer')} durations, each equal to tokens.json, and no opacities`, has('color') > 200 && has('dimen') > 100 && has('integer') > 20 && has('item') === 0 && !wrong.length, wrong.slice(0, 8).join('; '));
 const themeWrong = [];
 let aliasCount = 0;
 for (const th of themes) {
@@ -111,7 +112,7 @@ for (const e of res) {
     if (kv !== `${parseInt(v, 10)}L`) checks.push(`Kotlin ${id}: ${kv}, tokens.json says ${v}`);
   }
 }
-t('every palette color, size, duration and opacity has the same value in Swift (points, seconds) and Kotlin (dp, sp, ms)', !checks.length, checks.slice(0, 8).join('; '));
+t('every palette color, size and duration has the same value in Swift (points, seconds) and Kotlin (dp, sp, ms)', !checks.length, checks.slice(0, 8).join('; '));
 const perTheme = [];
 for (const th of themes) {
   const sw = block(swift, `public static let ${camel(th)} = SerupaColors(`);
