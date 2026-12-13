@@ -40,7 +40,7 @@
 /* Every other row of data, not counting the detail rows under them. --srp-table-row carries a row's shading to its
    pinned cells, which paint their own background over the cells scrolling under them. */
 /* A shaded row also steps an Avatar's fill up one (secondary-hover), which in light themes is the same zinc-100 as the shade. */
-.srp-table--striped .srp-table__body .srp-table__row:nth-child(even of :is(.srp-table__row, .srp-table__spacer)) { --srp-table-row: var(--table-row-bg-hover, var(--fill-secondary)); --avatar-bg: var(--table-avatar-bg-shaded, var(--fill)); background: var(--srp-table-row); }
+.srp-table--striped .srp-table__body .srp-table__row:nth-child(even of :is(.srp-table__row, .srp-table__spacer)) { --srp-table-row: var(--table-row-bg-striped, var(--fill-tertiary)); --avatar-bg: var(--table-avatar-bg-shaded, var(--fill)); background: var(--srp-table-row); }
 @media (hover: hover) {
   .srp-table:not(.srp-table--striped) .srp-table__body .srp-table__row:hover { --srp-table-row: var(--table-row-bg-hover, var(--fill-secondary)); --avatar-bg: var(--table-avatar-bg-shaded, var(--fill)); background: var(--srp-table-row); }
 }
