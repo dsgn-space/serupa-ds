@@ -44,7 +44,7 @@
 [data-theme="orange-light"] {
   --accent: var(--orange-600);
   --fg-accent: var(--orange-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #ea580c14;
   --srp-more-accent: var(--orange-900);
   --srp-more-fg-accent: var(--orange-900);
@@ -54,7 +54,7 @@
 [data-theme="orange-dark"] {
   --accent: var(--orange-600);
   --fg-accent: var(--orange-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #ea580c33;
   --srp-more-accent: var(--orange-300);
   --srp-more-fg-accent: var(--orange-300);
@@ -64,7 +64,7 @@
 :root[data-brand="orange"]:not([data-theme]), [data-brand="orange"]:not([data-theme]) {
   --accent: var(--orange-600);
   --fg-accent: light-dark(var(--orange-700), var(--orange-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#ea580c14, #ea580c33);
   --srp-more-accent: light-dark(var(--orange-900), var(--orange-300));
   --srp-more-fg-accent: light-dark(var(--orange-900), var(--orange-300));
@@ -74,7 +74,7 @@
 :is([data-theme^="orange-"], [data-brand="orange"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--orange-600);
   --fg-accent: light-dark(var(--orange-700), var(--orange-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#ea580c14, #ea580c33);
   --srp-more-accent: light-dark(var(--orange-900), var(--orange-300));
   --srp-more-fg-accent: light-dark(var(--orange-900), var(--orange-300));
@@ -84,7 +84,7 @@
 [data-theme="amber-light"] {
   --accent: var(--amber-500);
   --fg-accent: var(--amber-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #f59e0b14;
   --srp-more-accent: var(--amber-900);
   --srp-more-fg-accent: var(--amber-900);
@@ -94,7 +94,7 @@
 [data-theme="amber-dark"] {
   --accent: var(--amber-500);
   --fg-accent: var(--amber-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #f59e0b33;
   --srp-more-accent: var(--amber-300);
   --srp-more-fg-accent: var(--amber-300);
@@ -104,7 +104,7 @@
 :root[data-brand="amber"]:not([data-theme]), [data-brand="amber"]:not([data-theme]) {
   --accent: var(--amber-500);
   --fg-accent: light-dark(var(--amber-700), var(--amber-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#f59e0b14, #f59e0b33);
   --srp-more-accent: light-dark(var(--amber-900), var(--amber-300));
   --srp-more-fg-accent: light-dark(var(--amber-900), var(--amber-300));
@@ -114,7 +114,7 @@
 :is([data-theme^="amber-"], [data-brand="amber"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--amber-500);
   --fg-accent: light-dark(var(--amber-700), var(--amber-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#f59e0b14, #f59e0b33);
   --srp-more-accent: light-dark(var(--amber-900), var(--amber-300));
   --srp-more-fg-accent: light-dark(var(--amber-900), var(--amber-300));
@@ -164,7 +164,7 @@
 [data-theme="lime-light"] {
   --accent: var(--lime-500);
   --fg-accent: var(--lime-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #84cc1614;
   --srp-more-accent: var(--lime-900);
   --srp-more-fg-accent: var(--lime-900);
@@ -174,7 +174,7 @@
 [data-theme="lime-dark"] {
   --accent: var(--lime-500);
   --fg-accent: var(--lime-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #84cc1633;
   --srp-more-accent: var(--lime-300);
   --srp-more-fg-accent: var(--lime-300);
@@ -184,7 +184,7 @@
 :root[data-brand="lime"]:not([data-theme]), [data-brand="lime"]:not([data-theme]) {
   --accent: var(--lime-500);
   --fg-accent: light-dark(var(--lime-700), var(--lime-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#84cc1614, #84cc1633);
   --srp-more-accent: light-dark(var(--lime-900), var(--lime-300));
   --srp-more-fg-accent: light-dark(var(--lime-900), var(--lime-300));
@@ -194,7 +194,7 @@
 :is([data-theme^="lime-"], [data-brand="lime"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--lime-500);
   --fg-accent: light-dark(var(--lime-700), var(--lime-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#84cc1614, #84cc1633);
   --srp-more-accent: light-dark(var(--lime-900), var(--lime-300));
   --srp-more-fg-accent: light-dark(var(--lime-900), var(--lime-300));
@@ -204,7 +204,7 @@
 [data-theme="green-light"] {
   --accent: var(--green-600);
   --fg-accent: var(--green-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #16a34a14;
   --srp-more-accent: var(--green-900);
   --srp-more-fg-accent: var(--green-900);
@@ -214,7 +214,7 @@
 [data-theme="green-dark"] {
   --accent: var(--green-600);
   --fg-accent: var(--green-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #16a34a33;
   --srp-more-accent: var(--green-300);
   --srp-more-fg-accent: var(--green-300);
@@ -224,7 +224,7 @@
 :root[data-brand="green"]:not([data-theme]), [data-brand="green"]:not([data-theme]) {
   --accent: var(--green-600);
   --fg-accent: light-dark(var(--green-700), var(--green-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#16a34a14, #16a34a33);
   --srp-more-accent: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-accent: light-dark(var(--green-900), var(--green-300));
@@ -234,7 +234,7 @@
 :is([data-theme^="green-"], [data-brand="green"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--green-600);
   --fg-accent: light-dark(var(--green-700), var(--green-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#16a34a14, #16a34a33);
   --srp-more-accent: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-accent: light-dark(var(--green-900), var(--green-300));
@@ -244,7 +244,7 @@
 [data-theme="emerald-light"] {
   --accent: var(--emerald-500);
   --fg-accent: var(--emerald-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #10b98114;
   --srp-more-accent: var(--emerald-800);
   --srp-more-fg-accent: var(--emerald-800);
@@ -254,7 +254,7 @@
 [data-theme="emerald-dark"] {
   --accent: var(--emerald-500);
   --fg-accent: var(--emerald-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #10b98133;
   --srp-more-accent: var(--emerald-300);
   --srp-more-fg-accent: var(--emerald-300);
@@ -264,7 +264,7 @@
 :root[data-brand="emerald"]:not([data-theme]), [data-brand="emerald"]:not([data-theme]) {
   --accent: var(--emerald-500);
   --fg-accent: light-dark(var(--emerald-700), var(--emerald-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#10b98114, #10b98133);
   --srp-more-accent: light-dark(var(--emerald-800), var(--emerald-300));
   --srp-more-fg-accent: light-dark(var(--emerald-800), var(--emerald-300));
@@ -274,7 +274,7 @@
 :is([data-theme^="emerald-"], [data-brand="emerald"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--emerald-500);
   --fg-accent: light-dark(var(--emerald-700), var(--emerald-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#10b98114, #10b98133);
   --srp-more-accent: light-dark(var(--emerald-800), var(--emerald-300));
   --srp-more-fg-accent: light-dark(var(--emerald-800), var(--emerald-300));
@@ -284,7 +284,7 @@
 [data-theme="teal-light"] {
   --accent: var(--teal-500);
   --fg-accent: var(--teal-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #14b8a614;
   --srp-more-accent: var(--teal-800);
   --srp-more-fg-accent: var(--teal-800);
@@ -294,7 +294,7 @@
 [data-theme="teal-dark"] {
   --accent: var(--teal-500);
   --fg-accent: var(--teal-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #14b8a633;
   --srp-more-accent: var(--teal-300);
   --srp-more-fg-accent: var(--teal-300);
@@ -304,7 +304,7 @@
 :root[data-brand="teal"]:not([data-theme]), [data-brand="teal"]:not([data-theme]) {
   --accent: var(--teal-500);
   --fg-accent: light-dark(var(--teal-700), var(--teal-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#14b8a614, #14b8a633);
   --srp-more-accent: light-dark(var(--teal-800), var(--teal-300));
   --srp-more-fg-accent: light-dark(var(--teal-800), var(--teal-300));
@@ -314,7 +314,7 @@
 :is([data-theme^="teal-"], [data-brand="teal"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--teal-500);
   --fg-accent: light-dark(var(--teal-700), var(--teal-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#14b8a614, #14b8a633);
   --srp-more-accent: light-dark(var(--teal-800), var(--teal-300));
   --srp-more-fg-accent: light-dark(var(--teal-800), var(--teal-300));
@@ -324,7 +324,7 @@
 [data-theme="cyan-light"] {
   --accent: var(--cyan-500);
   --fg-accent: var(--cyan-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #06b6d414;
   --srp-more-accent: var(--cyan-900);
   --srp-more-fg-accent: var(--cyan-900);
@@ -334,7 +334,7 @@
 [data-theme="cyan-dark"] {
   --accent: var(--cyan-500);
   --fg-accent: var(--cyan-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #06b6d433;
   --srp-more-accent: var(--cyan-300);
   --srp-more-fg-accent: var(--cyan-300);
@@ -344,7 +344,7 @@
 :root[data-brand="cyan"]:not([data-theme]), [data-brand="cyan"]:not([data-theme]) {
   --accent: var(--cyan-500);
   --fg-accent: light-dark(var(--cyan-700), var(--cyan-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#06b6d414, #06b6d433);
   --srp-more-accent: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-fg-accent: light-dark(var(--cyan-900), var(--cyan-300));
@@ -354,7 +354,7 @@
 :is([data-theme^="cyan-"], [data-brand="cyan"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--cyan-500);
   --fg-accent: light-dark(var(--cyan-700), var(--cyan-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#06b6d414, #06b6d433);
   --srp-more-accent: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-fg-accent: light-dark(var(--cyan-900), var(--cyan-300));
@@ -364,7 +364,7 @@
 [data-theme="sky-light"] {
   --accent: var(--sky-500);
   --fg-accent: var(--sky-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #0ea5e914;
   --srp-more-accent: var(--sky-800);
   --srp-more-fg-accent: var(--sky-800);
@@ -374,7 +374,7 @@
 [data-theme="sky-dark"] {
   --accent: var(--sky-500);
   --fg-accent: var(--sky-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #0ea5e933;
   --srp-more-accent: var(--sky-300);
   --srp-more-fg-accent: var(--sky-300);
@@ -384,7 +384,7 @@
 :root[data-brand="sky"]:not([data-theme]), [data-brand="sky"]:not([data-theme]) {
   --accent: var(--sky-500);
   --fg-accent: light-dark(var(--sky-700), var(--sky-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#0ea5e914, #0ea5e933);
   --srp-more-accent: light-dark(var(--sky-800), var(--sky-300));
   --srp-more-fg-accent: light-dark(var(--sky-800), var(--sky-300));
@@ -394,7 +394,7 @@
 :is([data-theme^="sky-"], [data-brand="sky"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--sky-500);
   --fg-accent: light-dark(var(--sky-700), var(--sky-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#0ea5e914, #0ea5e933);
   --srp-more-accent: light-dark(var(--sky-800), var(--sky-300));
   --srp-more-fg-accent: light-dark(var(--sky-800), var(--sky-300));
@@ -564,7 +564,7 @@
 [data-theme="pink-light"] {
   --accent: var(--pink-500);
   --fg-accent: var(--pink-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #ec489914;
   --srp-more-accent: var(--pink-800);
   --srp-more-fg-accent: var(--pink-800);
@@ -574,7 +574,7 @@
 [data-theme="pink-dark"] {
   --accent: var(--pink-500);
   --fg-accent: var(--pink-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #ec489933;
   --srp-more-accent: var(--pink-300);
   --srp-more-fg-accent: var(--pink-300);
@@ -584,7 +584,7 @@
 :root[data-brand="pink"]:not([data-theme]), [data-brand="pink"]:not([data-theme]) {
   --accent: var(--pink-500);
   --fg-accent: light-dark(var(--pink-700), var(--pink-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#ec489914, #ec489933);
   --srp-more-accent: light-dark(var(--pink-800), var(--pink-300));
   --srp-more-fg-accent: light-dark(var(--pink-800), var(--pink-300));
@@ -594,7 +594,7 @@
 :is([data-theme^="pink-"], [data-brand="pink"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--pink-500);
   --fg-accent: light-dark(var(--pink-700), var(--pink-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#ec489914, #ec489933);
   --srp-more-accent: light-dark(var(--pink-800), var(--pink-300));
   --srp-more-fg-accent: light-dark(var(--pink-800), var(--pink-300));

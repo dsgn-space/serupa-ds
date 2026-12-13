@@ -42,27 +42,27 @@ Every theme shares **one set of foundations**: the same palette, type, spacing s
 | --- | --- | --- | --- |
 | `blue` *(default)* | `blue-600` | `#2b6af2` | `blue-400` |
 | `red` | `red-600` | `red-600` | `red-400` |
-| `orange` | `orange-600`, under `black` text | `orange-600`, under `black` text | `orange-400` |
-| `amber` | `amber-500`, under `black` text | `amber-500`, under `black` text | `amber-400` |
+| `orange` | `orange-600`, under `white` text | `orange-600`, under `white` text | `orange-400` |
+| `amber` | `amber-500`, under `white` text | `amber-500`, under `white` text | `amber-400` |
 | `yellow` | `yellow-400`, under `yellow-950` text | `yellow-400`, under `yellow-950` text | `yellow-400` |
-| `lime` | `lime-500`, under `black` text | `lime-500`, under `black` text | `lime-400` |
-| `green` | `green-600`, under `black` text | `green-600`, under `black` text | `green-400` |
-| `emerald` | `emerald-500`, under `black` text | `emerald-500`, under `black` text | `emerald-400` |
-| `teal` | `teal-500`, under `black` text | `teal-500`, under `black` text | `teal-400` |
-| `cyan` | `cyan-500`, under `black` text | `cyan-500`, under `black` text | `cyan-400` |
-| `sky` | `sky-500`, under `black` text | `sky-500`, under `black` text | `sky-400` |
+| `lime` | `lime-500`, under `white` text | `lime-500`, under `white` text | `lime-400` |
+| `green` | `green-600`, under `white` text | `green-600`, under `white` text | `green-400` |
+| `emerald` | `emerald-500`, under `white` text | `emerald-500`, under `white` text | `emerald-400` |
+| `teal` | `teal-500`, under `white` text | `teal-500`, under `white` text | `teal-400` |
+| `cyan` | `cyan-500`, under `white` text | `cyan-500`, under `white` text | `cyan-400` |
+| `sky` | `sky-500`, under `white` text | `sky-500`, under `white` text | `sky-400` |
 | `indigo` | `indigo-600` | `#5d5afa` | `indigo-400` |
 | `violet` | `violet-600` | `#8648fa` | `violet-400` |
 | `purple` | `purple-600` | `#9a3cf2` | `purple-400` |
 | `fuchsia` | `fuchsia-600` | `fuchsia-600` | `fuchsia-400` |
-| `pink` | `pink-500`, under `black` text | `pink-500`, under `black` text | `pink-400` |
+| `pink` | `pink-500`, under `white` text | `pink-500`, under `white` text | `pink-400` |
 | `rose` | `rose-600` | `rose-600` | `rose-400` |
 
 A theme's id is `<brand>-light` or `<brand>-dark`. Switch themes with the `data-theme` attribute on any element, e.g. `<html data-theme="violet-dark">`. Everything inside follows: components use aliases only, so they need no changes.
 
 ### The brand shade
 
-`accent` is a fill: a primary button, a checked box, the selected day. `fg-accent` is the brand as text, a line or an icon: links, ghost and outline buttons, the line under the selected tab. Each brand's `accent` is its own system color (Diki, 13 December 2026), the same palette step in light and dark: step 600 for `blue`, `indigo`, `violet`, `purple`, `red`, `orange`, `green`, `fuchsia` and `rose`, step 500 for `amber`, `lime`, `emerald`, `teal`, `cyan`, `sky` and `pink`, and step 400 for `yellow`. The text on it, `fg-on-accent`, is white where white reads 4.5:1, and `black` where it doesn't (`orange`, `amber`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky` and `pink`; `yellow-950` on yellow). In light themes `fg-accent` is the first step of the brand ramp that reaches 4.5:1 on a white page and on the tints it sits on as text (its own `bg-brand-subtle` under a selected tag or a primary Badge, and the status tints under a link in an Alert).
+`accent` is a fill: a primary button, a checked box, the selected day. `fg-accent` is the brand as text, a line or an icon: links, ghost and outline buttons, the line under the selected tab. Each brand's `accent` is its own system color (Diki, 13 December 2026), the same palette step in light and dark: step 600 for `blue`, `indigo`, `violet`, `purple`, `red`, `orange`, `green`, `fuchsia` and `rose`, step 500 for `amber`, `lime`, `emerald`, `teal`, `cyan`, `sky` and `pink`, and step 400 for `yellow`. The text on it, `fg-on-accent`, is white, and `yellow-950` on yellow (Diki, 13 December 2026). On `orange`, `amber`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky` and `pink` white is under 4.5:1 (2:1 on lime to 3.6:1 on orange), an accepted exception, as on Apple's filled buttons; with more contrast the fill is darker and white passes. In light themes `fg-accent` is the first step of the brand ramp that reaches 4.5:1 on a white page and on the tints it sits on as text (its own `bg-brand-subtle` under a selected tag or a primary Badge, and the status tints under a link in an Alert).
 
 **Bright fills under 3:1 on white.** In light themes the `amber`, `lime`, `emerald`, `teal`, `cyan`, `sky` and `yellow` fills are 1.5:1 to 2.8:1 on a white page, under the 3:1 a fill with no text on it needs (WCAG 1.4.11). The token plan keeps them, with no separate edge (Diki, 12 and 13 December 2026): a checked box or a Switch that's on still shows its state by its mark or its thumb's place.
 

@@ -32,11 +32,11 @@ const LISTED = [
   ['fg-success', 'bg', 4.5, 'Success text'],
   ['fg-success', 'bg-sunken', 4.5, 'Success text on a muted surface'],
   ['fg-success', 'success-subtle', 4.5, 'Success text on its tint'],
-  ['black', 'success', 4.5, 'Text on a success fill (a solid Badge): black, since white is under 4.5:1 on the bright green'],
+  ['white', 'success', 3, 'Text on a success fill (a solid Badge): white, under 4.5:1 on the bright green, an accepted exception (Diki, 13 December 2026); 4.5:1 with more contrast'],
   ['fg-warning', 'bg', 4.5, 'Warning text'],
   ['fg-warning', 'bg-sunken', 4.5, 'Warning text on a muted surface'],
   ['fg-warning', 'warning-subtle', 4.5, 'Warning text on its tint'],
-  ['black', 'warning', 4.5, 'Text on a warning fill (a solid Badge): black, since white is under 4.5:1 on the bright orange'],
+  ['white', 'warning', 3, 'Text on a warning fill (a solid Badge): white, under 4.5:1 on the bright orange, an accepted exception (Diki, 13 December 2026); 4.5:1 with more contrast'],
   ['fg-info', 'bg', 4.5, 'Info text'],
   ['fg-info', 'bg-sunken', 4.5, 'Info text on a muted surface'],
   ['fg-info', 'info-subtle', 4.5, 'Info text on its tint'],
@@ -84,6 +84,12 @@ const LISTED = [
   ['fg-danger', 'bg-raised', 4.5, 'An error message on a raised card'],
   ['danger', 'bg-raised', 3, 'A danger border on a raised card'],
 ];
+
+// White text on the accent of these bright brands is under 4.5:1 (about 2:1 on lime to 3.6:1 on orange), an accepted
+// exception (Diki, 13 December 2026), as Apple's filled buttons do: the `fg-on-accent` on `accent` pair is held to
+// BRIGHT_WHITE_FLOOR in their themes instead. More contrast darkens the fill, and white passes 4.5:1 there.
+export const BRIGHT_WHITE = ['orange', 'amber', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'pink'];
+export const BRIGHT_WHITE_FLOOR = 1.9;
 
 // An `accent` fill with no text on it (a checked box, a Switch that's on, a Progress, Slider or Meter fill, the selected
 // day) is 3:1 on each of these (WCAG 1.4.11) in every theme but Yellow Light, whose yellow 500 the token plan keeps

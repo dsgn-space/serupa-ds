@@ -42,7 +42,8 @@ const over = (fg: RGBA, bg: RGBA): RGBA => (fg[3] >= 1 ? fg : fg.map((x, i) => (
 const ratio = (a: RGBA, b: RGBA) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x! + 0.05) / (y! + 0.05); };
 const surface = () => rgb(color('var(--bg-raised)'));
 // Every tone and style keeps 4.5:1 text: white on the solid status fills too (tools/tokens/contrast-pairs.mjs).
-const need = (_tone: string, _variant: string) => 4.5;
+// White on the bright success and warning fills needs 3:1 only, an accepted exception (Diki, 13 December 2026).
+const need = (tone: string, variant: string) => variant === 'solid' && ['success', 'warning'].includes(tone) ? 3 : 4.5;
 
 // Waits until nothing (finite) is still animating or transitioning.
 
@@ -212,7 +213,7 @@ describe('Badge', () => {
     const pal = ['violet', 'teal', 'amber'].map((t) => VARIANTS.map((v) => { const s = css(tv(t, v)); return v === 'outline' ? s.borderTopColor : s.backgroundColor; }));
     for (const k of [0, 1, 2]) expect(new Set(pal.map((x) => x[k])).size).toBe(3);
     expect(css(tv('success', 'solid')).backgroundColor).toBe(color('var(--success)'));
-    expect(css(tv('success', 'solid')).color).toBe(color('var(--black)'));   // black: white is under 4.5:1 on the bright green
+    expect(css(tv('success', 'solid')).color).toBe(color('var(--white)'));   // white, under 4.5:1 on the bright green: an accepted exception
     expect(css(tv('warning', 'subtle')).color).toBe(color('var(--fg-warning)'));
     expect(css(tv('info', 'subtle')).backgroundColor).toBe(color('var(--info-subtle)'));
     expect(css(tv('danger', 'outline')).borderTopColor).toBe(color('var(--danger)'));

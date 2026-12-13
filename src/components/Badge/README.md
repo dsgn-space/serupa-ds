@@ -99,7 +99,7 @@ Only a clickable badge (`onClick` or `href`) has hover, focus and active states,
 
 | State | Look |
 | --- | --- |
-| Hover | A layer over the fill at 10%: the text color on subtle and outline (and the text moves 30% toward black in light themes, white in dark), black (light) or white (dark) on solid, and white on the success and warning solids under their black text. The layer always moves away from the text, so every tone and style keeps its 4.5:1 contrast |
+| Hover | A layer over the fill at 10%: the text color on subtle and outline (and the text moves 30% toward black in light themes, white in dark), black (light) or white (dark) on solid, and black on the bright success and warning solids in dark too. The layer always moves away from the text, so no tone or style loses contrast on hover |
 | Active (pressed) | The same layer at 15% |
 | Focus | Keyboard focus only: a 2px `focus-ring` outline 2px out, like Button. The gap is transparent, and forced-colors mode draws it too |
 | Loading | Any badge: a 12px ring in the text color, centered over the hidden content; the badge keeps its width and colors |
@@ -117,7 +117,7 @@ The same as Button's, each with a component token to tune it or turn it off. Onl
 
 ## Accessibility
 
-- Every tone and style keeps 4.5:1 text, and outline borders 3:1, in every theme, the solid status fills included (white text on danger and info, black on the bright success and warning), under the pointer and pressed too. With more contrast danger and info are a step darker. `Badge.test.tsx` checks all 69 combinations in each theme.
+- Every tone and style keeps 4.5:1 text, and outline borders 3:1, in every theme, under the pointer and pressed too, but one: white text on the bright solid success and warning is 3.3:1 and 3.6:1, an accepted exception (Diki, 13 December 2026), and 4.5:1 with more contrast. With more contrast danger and info are a step darker. `Badge.test.tsx` checks all 69 combinations in each theme.
 - Don't rely on color alone: say the status in the label ("Failed", not just a red badge). The dot and icons are decorative and hidden from screen readers.
 - An indicator dot is hidden from screen readers. Say what it means on the control it sits on ("Notifications, new"), or give the dot an `aria-label` (it then becomes `role="img"`).
 - A number alone means little to a screen reader. Name the control the count sits on ("Notifications, 5 unread") and hide the badge with `aria-hidden`, or give the badge an `aria-label`.
@@ -180,13 +180,13 @@ Each is an optional override: set it on the page, a container or one badge. Unse
 | `--badge-success-subtle-bg` | `success-subtle` | Success subtle: fill |
 | `--badge-success-subtle-text` | `fg-success` | Success subtle: text and icon |
 | `--badge-success-solid-bg` | `success` | Success solid: fill |
-| `--badge-success-solid-text` | `black` | Success solid: text and icon |
+| `--badge-success-solid-text` | `white` | Success solid: text and icon |
 | `--badge-success-outline-text` | `fg-success` | Success outline: text and icon |
 | `--badge-success-outline-border` | `success` | Success outline: border |
 | `--badge-warning-subtle-bg` | `warning-subtle` | Warning subtle: fill |
 | `--badge-warning-subtle-text` | `fg-warning` | Warning subtle: text and icon |
 | `--badge-warning-solid-bg` | `warning` | Warning solid: fill |
-| `--badge-warning-solid-text` | `black` | Warning solid: text and icon |
+| `--badge-warning-solid-text` | `white` | Warning solid: text and icon |
 | `--badge-warning-outline-text` | `fg-warning` | Warning outline: text and icon |
 | `--badge-warning-outline-border` | `warning` | Warning outline: border |
 | `--badge-danger-subtle-bg` | `danger-subtle` | Danger subtle: fill |

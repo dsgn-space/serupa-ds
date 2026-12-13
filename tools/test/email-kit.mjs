@@ -9,6 +9,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { emailColors, emailFiles, emailRules, emailSizes } from '../build/email-kit.mjs';
 import { PROJECT, browser, done, report } from './lib.mjs';
+import { BRIGHT_WHITE, BRIGHT_WHITE_FLOOR } from '../tokens/contrast-pairs.mjs';
 
 const R = [];
 const t = (name, ok, detail = '') => R.push({ name, ok: !!ok, detail: String(detail) });
@@ -82,9 +83,11 @@ for (const th of themes) {
     ['page text', get('serupa-body', 'color'), get('serupa-body', 'background-color')],
     ...['info', 'success', 'warning', 'danger'].map((x) => [`${x} callout`, get(`serupa-callout-${x}`, 'color'), get(`serupa-callout-${x}`, 'background-color')]),
   ];
-  for (const [what, fg, bg] of pairs) if (!(ratio(fg, bg) >= 4.5)) low.push(`${th} ${what}: ${fg} on ${bg} is ${ratio(fg, bg).toFixed(2)}:1`);
+  // White on a bright brand's button is under 4.5:1, an accepted exception (Diki, 13 December 2026), held to its floor.
+  const need = (what) => what === 'button' && BRIGHT_WHITE.some((b) => th.startsWith(b + '-')) ? BRIGHT_WHITE_FLOOR : 4.5;
+  for (const [what, fg, bg] of pairs) if (!(ratio(fg, bg) >= need(what))) low.push(`${th} ${what}: ${fg} on ${bg} is ${ratio(fg, bg).toFixed(2)}:1`);
 }
-t(`text, links, the button and callouts pass 4.5:1 in all ${themes.length} themes`, !low.length, low.join('; '));
+t(`text, links, the button and callouts pass 4.5:1 in all ${themes.length} themes (the bright brands' white button text its accepted floor)`, !low.length, low.join('; '));
 
 // Outlook for Windows (Word) ignores a link's padding: the button's cell carries the same padding as mso-padding-alt,
 // and each callout has a right-to-left twin with its bar on the right, in light and dark.
