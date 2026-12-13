@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, fillOf, layered } from '../../../tools/test/vitest/helpers';
 import { Button } from '../Button/Button';
 import { Link } from '../Link/Link';
 import { Alert, type AlertTone } from './Alert';
@@ -134,6 +134,26 @@ describe('Alert', () => {
         for (const t of TONES) {
           const a = tone(t).querySelector('a[href="#card"]')!, r = contrast(css(a).color, css(tone(t)).backgroundColor, under);
           if (r < 4.5 || css(a).textDecorationLine !== 'underline') low.push(`${th} ${under} ${t}: ${r.toFixed(2)} ${css(a).textDecorationLine}`);
+        }
+      }
+    }
+    expect(low).toEqual([]);
+  });
+
+  test('a secondary action reads 4.5:1 in every theme, resting and hovered, on the page and in a card: it sits on bg-raised, since the brand color falls under it on a status tint', async () => {
+    await render(<div id="under" style={{ background: 'var(--bg)', padding: 8 }}><Box><Tones /></Box></div>);
+    const low: string[] = [];
+    for (const th of THEMES) {
+      document.documentElement.setAttribute('data-theme', th);
+      for (const under of ['var(--bg)', 'var(--bg-raised)']) {
+        el('under').style.background = under;
+        for (const t of TONES) {
+          const b = tone(t).querySelector('button')!;
+          for (const state of ['rest', 'hover'] as const) {
+            if (state === 'hover') await userEvent.hover(b); else await userEvent.unhover(b);
+            const r = contrast(css(b).color, layered(fillOf(b), layered(css(tone(t)).backgroundColor, color(under))), under);
+            if (r < 4.5) low.push(`${th} ${under} ${t} ${state}: ${r.toFixed(2)}`);
+          }
         }
       }
     }

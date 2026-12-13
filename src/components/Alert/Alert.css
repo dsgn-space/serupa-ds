@@ -49,6 +49,10 @@
 .srp-alert__actions > .srp-btn:not(.srp-btn--icon-only) { min-inline-size: auto; white-space: normal; overflow-wrap: break-word; text-align: center; height: auto; min-height: var(--button-height-md, var(--control-height-md)); padding-block: var(--button-padding-y-wrap, var(--spacing-1)); }
 .srp-alert__actions > .srp-btn--size-sm:not(.srp-btn--icon-only) { min-height: var(--button-height-sm, var(--control-height-sm)); padding-block: var(--button-padding-y-wrap-sm, var(--spacing-0\.5)); }
 .srp-alert__actions > .srp-btn--size-lg:not(.srp-btn--icon-only) { min-height: var(--button-height-lg, var(--control-height-lg)); }
+/* A secondary action sits on the surface behind the alert, not on its status tint: the brand color is under 4.5:1
+   on some tints in dark (violet on success or warning). Hovered, the brand tint is laid over that surface. */
+.srp-alert__actions > .srp-btn--secondary:not(.srp-btn--destructive) { --button-secondary-bg: var(--alert-action-bg, var(--bg-raised)); --button-secondary-bg-hover: var(--alert-action-bg, var(--bg-raised)); }
+@media (hover: hover) { .srp-alert__actions > .srp-btn--secondary:not(.srp-btn--destructive, :disabled, [aria-disabled="true"], :active, [data-pressed]):hover { background-image: linear-gradient(var(--alert-action-bg-hover, var(--accent-subtle)), var(--alert-action-bg-hover, var(--accent-subtle))); } }
 /* The × balances the icon: as far in from the end edge as the icon is from the start, and level with the first line.
    The button is bigger than its ×, so it reaches out into the padding by the difference, keeping its whole target. */
 .srp-alert__dismiss {
