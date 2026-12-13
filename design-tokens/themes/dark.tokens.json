@@ -322,8 +322,8 @@
     },
     "warning": {
       "$type": "color",
-      "$value": "{color.orange-600}",
-      "$description": "Alias. The warning fill: the same values as the amber system color, so a status fill and a amber Badge or chart series match.",
+      "$value": "{color.amber-500}",
+      "$description": "Alias. The warning fill: the same values as the amber system color, so a status fill and an amber Badge or chart series match. White text on it is under 4.5:1, an accepted exception (Diki, 13 December 2026).",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--warning"
@@ -391,11 +391,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.9176,
-          0.3451,
-          0.0471
+          0.9608,
+          0.6196,
+          0.0431
         ],
-        "hex": "#ea580c",
+        "hex": "#f59e0b",
         "alpha": 0.2
       },
       "$description": "Alias. The warning tint: a warning Alert, IconTile, event, Stepper step, and Highlight's mark. warning at 8% in light and 20% in dark; text on it is fg-warning or fg.",

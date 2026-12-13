@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
-import { THEMES, color, contrast, css, forcedColors, withMotion, splitWords, seen, planFill } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, forcedColors, withMotion, splitWords, seen, planFill, planAmber } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { Progress } from './Progress';
 import { idLabels } from '../../internal/labels';
@@ -138,7 +138,7 @@ describe('Progress', () => {
         if (r < 4.5) low.push(`${th} ${sel} ${r.toFixed(2)}`);
       }
     }
-    expect(planFill(low)).toEqual([]);
+    expect(planAmber(planFill(low))).toEqual([]);
     expect(n).toBe(42);
   });
 
@@ -182,7 +182,7 @@ describe('Progress', () => {
         if (r < 3) low.push(`${th} ${tone} ${r.toFixed(2)}`);
       }
     }
-    expect(planFill(low)).toEqual([]);
+    expect(planAmber(planFill(low))).toEqual([]);
   });
 
   test('--progress-fill overrides one bar', async () => {

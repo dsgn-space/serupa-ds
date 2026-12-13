@@ -327,3 +327,9 @@ export async function hydrateAfterServer(ui: ReactElement, between: () => void =
  * 2026). planFill drops that one known entry from a list of low contrasts; any other entry still fails.
  */
 export const planFill = (low: string[]): string[] => low.filter((x) => !/^yellow-light .*1\.53$/.test(x));
+
+/**
+ * The warning fill is the bright amber 500, 2.15:1 on white and under white text, and Diki accepts it (13 December 2026).
+ * planAmber drops entries of exactly that ratio from a list of low contrasts; any other entry still fails.
+ */
+export const planAmber = (low: string[]): string[] => low.filter((x) => !/ 2\.15$/.test(x));
