@@ -52,20 +52,6 @@ describe('AvatarGroup', () => {
     }
   });
 
-  test('initials avatars stand off the page in every theme (the fill at least 1.2:1 against it, with a hairline edge like a photo\'s), and "+N" is a lighter chip with a stronger edge', async () => {
-    await render(<div style={{ background: 'var(--bg)', padding: '8px' }}><AvatarGroup id="fill" max={2}>{av(4)}</AvatarGroup></div>);
-    const low: string[] = [];
-    for (const th of THEMES) {
-      document.documentElement.setAttribute('data-theme', th);
-      const [person, , plus] = kids(el('fill')).map((i) => i.querySelector(`${AV} > span:first-child`)!);
-      const r = contrast(fillOf(person!), 'var(--bg)', 'var(--bg)');
-      if (r < 1.2) low.push(`${th}: ${r.toFixed(2)}`);
-      expect([th, css(person!).boxShadow]).toEqual([th, expect.stringContaining('inset')]);
-      expect([th, contrast(fillOf(plus!), 'var(--bg)', 'var(--bg)') < r, css(plus!).boxShadow.split(' inset')[0] !== css(person!).boxShadow.split(' inset')[0]]).toEqual([th, true, true]);
-    }
-    expect(low).toEqual([]);
-  });
-
   test('"+N" is set in tabular figures, so it keeps its width as the count changes', async () => {
     await render(<SerupaProvider locale="en-US"><AvatarGroup id="tab" max={2}>{av(5)}</AvatarGroup></SerupaProvider>);
     expect(css([...el('tab').querySelectorAll('span')].filter((s) => s.textContent === '+3').pop()!).fontVariantNumeric).toBe('tabular-nums');
@@ -328,8 +314,8 @@ describe('AvatarGroup held state', () => {
     const b = more('held')!;
     const f = () => b.firstElementChild;
     const low = await press(b, async () => {
-      // Held lays the pressed layer (fill) over the "+N" chip's own fill-tertiary, as over every neutral item.
-      await expect.poll(() => fillOf(f()!)).toBe(layered(color('var(--fill)'), color('var(--fill-tertiary)')));
+      // Held lays the pressed layer (fill) over the "+N" circle's own fill-secondary, as over every neutral item.
+      await expect.poll(() => fillOf(f()!)).toBe(layered(color('var(--fill)'), color('var(--fill-secondary)')));
       const out: string[] = [];
       for (const th of THEMES) {
         document.documentElement.setAttribute('data-theme', th);

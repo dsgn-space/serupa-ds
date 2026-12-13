@@ -12,30 +12,10 @@
           }
         }
       },
-      "bg": {
-        "$type": "color",
-        "$value": "{color.fill}",
-        "$description": "The fill behind initials and the person icon in a group: the stronger neutral fill, so each avatar stands off a white page.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--avatar-group-bg"
-          }
-        }
-      },
-      "edge": {
-        "$type": "color",
-        "$value": "{color.separator}",
-        "$description": "The hairline just inside each avatar's edge, the same as a photo's, so every avatar in the row has one outline.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--avatar-group-edge"
-          }
-        }
-      },
       "more-bg": {
         "$type": "color",
-        "$value": "{color.fill-tertiary}",
-        "$description": "The \"+N\" avatar's background: lighter than the people's fill, so it reads as a count, not one more person.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The \"+N\" avatar's background.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--avatar-group-more-bg"
@@ -49,16 +29,6 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--avatar-group-more-color"
-          }
-        }
-      },
-      "more-edge": {
-        "$type": "color",
-        "$value": "{color.separator-strong}",
-        "$description": "The \"+N\" avatar's edge, stronger than the people's, which sets the chip apart.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--avatar-group-more-edge"
           }
         }
       },
