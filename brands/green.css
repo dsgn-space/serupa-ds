@@ -4,7 +4,7 @@
 [data-theme="green-light"] {
   --accent: var(--green-600);
   --fg-accent: var(--green-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #16a34a14;
   --srp-more-accent: var(--green-900);
   --srp-more-fg-accent: var(--green-900);
@@ -14,7 +14,7 @@
 [data-theme="green-dark"] {
   --accent: var(--green-600);
   --fg-accent: var(--green-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #16a34a33;
   --srp-more-accent: var(--green-300);
   --srp-more-fg-accent: var(--green-300);
@@ -24,7 +24,7 @@
 :root[data-brand="green"]:not([data-theme]), [data-brand="green"]:not([data-theme]) {
   --accent: var(--green-600);
   --fg-accent: light-dark(var(--green-700), var(--green-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#16a34a14, #16a34a33);
   --srp-more-accent: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-accent: light-dark(var(--green-900), var(--green-300));
@@ -34,7 +34,7 @@
 :is([data-theme^="green-"], [data-brand="green"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--green-600);
   --fg-accent: light-dark(var(--green-700), var(--green-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#16a34a14, #16a34a33);
   --srp-more-accent: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-accent: light-dark(var(--green-900), var(--green-300));

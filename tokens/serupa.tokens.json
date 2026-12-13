@@ -1275,31 +1275,31 @@
     "fg-on-accent": {
       "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. Text on `accent`: white, or black on the bright brands where white is under 4.5:1 (orange, amber, lime, green, emerald, teal, cyan, sky, pink; yellow-950 on yellow).",
+      "$description": "Alias. Text on `accent`: white, and yellow-950 on yellow. On the bright brands (orange, amber, lime, green, emerald, teal, cyan, sky, pink) white is under 4.5:1, an accepted exception (Diki, 13 December 2026), as Apple's filled buttons do; with more contrast it passes.",
       "$extensions": {
         "com.serupa": {
           "themes": {
             "blue-dark": "{white}",
             "red-light": "{white}",
             "red-dark": "{white}",
-            "orange-light": "{black}",
-            "orange-dark": "{black}",
-            "amber-light": "{black}",
-            "amber-dark": "{black}",
+            "orange-light": "{white}",
+            "orange-dark": "{white}",
+            "amber-light": "{white}",
+            "amber-dark": "{white}",
             "yellow-light": "{yellow-950}",
             "yellow-dark": "{yellow-950}",
-            "lime-light": "{black}",
-            "lime-dark": "{black}",
-            "green-light": "{black}",
-            "green-dark": "{black}",
-            "emerald-light": "{black}",
-            "emerald-dark": "{black}",
-            "teal-light": "{black}",
-            "teal-dark": "{black}",
-            "cyan-light": "{black}",
-            "cyan-dark": "{black}",
-            "sky-light": "{black}",
-            "sky-dark": "{black}",
+            "lime-light": "{white}",
+            "lime-dark": "{white}",
+            "green-light": "{white}",
+            "green-dark": "{white}",
+            "emerald-light": "{white}",
+            "emerald-dark": "{white}",
+            "teal-light": "{white}",
+            "teal-dark": "{white}",
+            "cyan-light": "{white}",
+            "cyan-dark": "{white}",
+            "sky-light": "{white}",
+            "sky-dark": "{white}",
             "indigo-light": "{white}",
             "indigo-dark": "{white}",
             "violet-light": "{white}",
@@ -1308,8 +1308,8 @@
             "purple-dark": "{white}",
             "fuchsia-light": "{white}",
             "fuchsia-dark": "{white}",
-            "pink-light": "{black}",
-            "pink-dark": "{black}",
+            "pink-light": "{white}",
+            "pink-dark": "{white}",
             "rose-light": "{white}",
             "rose-dark": "{white}"
           },
@@ -1476,28 +1476,28 @@
     },
     "warning": {
       "$type": "color",
-      "$value": "{color.orange-600}",
-      "$description": "Alias. The warning fill: the same values as the amber system color, so a status fill and a amber Badge or chart series match.",
+      "$value": "{color.amber-500}",
+      "$description": "Alias. The warning fill: the same values as the amber system color, so a status fill and an amber Badge or chart series match. White text on it is under 4.5:1, an accepted exception (Diki, 13 December 2026).",
       "$extensions": {
         "com.serupa": {
-          "dark": "{orange-600}",
+          "dark": "{amber-500}",
           "contrastMore": {
-            "light": "{orange-600}",
-            "dark": "{orange-600}"
+            "light": "{amber-500}",
+            "dark": "{amber-500}"
           }
         }
       }
     },
     "info": {
       "$type": "color",
-      "$value": "{color.sky-700}",
-      "$description": "Alias. The info fill: the same values as the sky system color, so a status fill and a sky Badge or chart series match.",
+      "$value": "{color.sky-500}",
+      "$description": "Alias. The info fill: the same values as the sky system color, so a status fill and a sky Badge or chart series match. White text on it is under 4.5:1 (2.77:1), an accepted exception (Diki, 13 December 2026).",
       "$extensions": {
         "com.serupa": {
-          "dark": "#1e77b0",
+          "dark": "{sky-500}",
           "contrastMore": {
-            "light": "{sky-800}",
-            "dark": "#1e77b0"
+            "light": "{sky-500}",
+            "dark": "{sky-500}"
           }
         }
       }
@@ -1563,20 +1563,20 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.9176,
-          0.3451,
-          0.0471
+          0.9608,
+          0.6196,
+          0.0431
         ],
-        "hex": "#ea580c",
+        "hex": "#f59e0b",
         "alpha": 0.078
       },
       "$description": "Alias. The warning tint: a warning Alert, IconTile, event, Stepper step, and Highlight's mark. warning at 8% in light and 20% in dark; text on it is fg-warning or fg.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#ea580c33",
+          "dark": "#f59e0b33",
           "contrastMore": {
-            "light": "#ea580c14",
-            "dark": "#ea580c33"
+            "light": "#f59e0b14",
+            "dark": "#f59e0b33"
           },
           "tint": {
             "of": "{color.warning}",
@@ -1591,20 +1591,20 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.0118,
-          0.4118,
-          0.6314
+          0.0549,
+          0.6471,
+          0.9137
         ],
-        "hex": "#0369a1",
+        "hex": "#0ea5e9",
         "alpha": 0.078
       },
       "$description": "Alias. The info tint: an info Alert, IconTile or event. info at 8% in light and 20% in dark; text on it is fg-info or fg.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#1e77b033",
+          "dark": "#0ea5e933",
           "contrastMore": {
-            "light": "#07598514",
-            "dark": "#1e77b033"
+            "light": "#0ea5e914",
+            "dark": "#0ea5e933"
           },
           "tint": {
             "of": "{color.info}",

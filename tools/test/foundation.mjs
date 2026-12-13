@@ -28,7 +28,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { HERE, projectArg, report, done } from './lib.mjs';
-import { PAIRS, FILL_SURFACES, CONTROL_SURFACES } from '../tokens/contrast-pairs.mjs';
+import { PAIRS, FILL_SURFACES, CONTROL_SURFACES, BRIGHT_WHITE, BRIGHT_WHITE_FLOOR } from '../tokens/contrast-pairs.mjs';
 import { toSource, fromSource } from '../tokens/source.mjs';
 import { THEMES as SHOWN_THEMES } from '../design-qa.mjs';
 import { isDeepStrictEqual } from 'node:util';
@@ -236,8 +236,9 @@ const blend = (top, under) => {
 // The pairs live in tools/tokens/contrast-pairs.mjs, which the Foundations/Contrast matrix page shows too.
 const known = (n) => ALIAS.has(n) || PAL.has(n);
 const low = [];
-for (const th of THEMES) for (const [fg, bg, need, , over] of PAIRS) {
+for (const th of THEMES) for (const [fg, bg, listed, , over] of PAIRS) {
   if (!known(fg) || !known(bg)) continue;
+  const need = fg === 'fg-on-accent' && bg === 'accent' && BRIGHT_WHITE.some((b) => th.startsWith(b + '-')) ? BRIGHT_WHITE_FLOOR : listed;
   const back = over ? blend(resolve(bg, th), resolve(over, th)) : resolve(bg, th);
   const r = ratio(blend(resolve(fg, th), back), back);
   if (r < need) low.push(`${th}: ${fg} on ${bg}${over ? ` over ${over}` : ''} ${r.toFixed(2)}:1 (needs ${need})`);
@@ -262,13 +263,13 @@ const fieldText = read('docs/foundations.md'), acrText = read('docs/acr.json');
 const wantF = `${said('light')}:1 or more in light and ${said('dark')}:1 or more in dark`;
 check('Foundations and the ACR give the resting field border\'s floor the tokens give', fieldText.includes(wantF) && acrText.includes(`(${wantF})`), `the tokens give ${wantF}`);
 
-// The text on every solid status fill is 4.5:1 or more in every theme (Badge, Button, Toast): no 3:1 exception any
-// more. White on danger and info; black on the bright success and warning (Diki, 13 December 2026), as Badge's tokens say.
+// The text on every solid status fill is white (Badge, Button, Toast): 4.5:1 or more on danger, 3:1 on the bright green
+// success, 2.5:1 on the sky info and 2:1 on the amber warning, accepted exceptions (Diki, 13 December 2026), as Badge's tokens say.
 const badgeTok = JSON.parse(read('src/components/Badge/badge.tokens.json')).badge.color;
 const inkOn = (s) => /^\{color\.(.+)\}$/.exec(badgeTok[`${s}-solid-text`].$value)[1];
 const onStatus = (bg) => Math.min(...THEMES.map((th) => ratio(resolve(inkOn(bg), th), resolve(bg, th))));
-const weak = ['success', 'warning', 'danger', 'info'].filter((s) => onStatus(s) < 4.5).map((s) => `${inkOn(s)} on ${s} ${onStatus(s).toFixed(2)}:1`);
-check('the text on the solid status fills (white, or black on success and warning) is 4.5:1 or more in every theme', !weak.length && inkOn('success') === 'black' && inkOn('warning') === 'black', weak.join('; '));
+const weak = ['success', 'warning', 'danger', 'info'].filter((s) => onStatus(s) < ({ success: 3, warning: 2, info: 2.5 }[s] ?? 4.5)).map((s) => `${inkOn(s)} on ${s} ${onStatus(s).toFixed(2)}:1`);
+check('the text on the solid status fills is white: 4.5:1 or more on danger, 3:1 on success, 2.5:1 on info and 2:1 on warning (accepted exceptions), in every theme', !weak.length && ['success', 'warning', 'danger', 'info'].every((s) => inkOn(s) === 'white'), weak.join('; '));
 // …and Badge's docs and tests no longer give the old 3:1 exception for success and warning.
 const stale = ['src/components/Badge/README.md', 'src/components/Badge/Badge.tsx', 'src/components/Badge/Badge.test.tsx'].flatMap((f) => read(f).split(/(?<=[.|])\s/).filter((x) => /3:1 white on solid|held to 3:1/i.test(x)).map((x) => `${f}: ${x.trim().slice(0, 90)}`));
 check('Badge\'s docs and tests drop the old 3:1 exception for white on success and warning', !stale.length, stale.join('; '));

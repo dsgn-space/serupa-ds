@@ -4,7 +4,7 @@
 [data-theme="teal-light"] {
   --accent: var(--teal-500);
   --fg-accent: var(--teal-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #14b8a614;
   --srp-more-accent: var(--teal-800);
   --srp-more-fg-accent: var(--teal-800);
@@ -14,7 +14,7 @@
 [data-theme="teal-dark"] {
   --accent: var(--teal-500);
   --fg-accent: var(--teal-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #14b8a633;
   --srp-more-accent: var(--teal-300);
   --srp-more-fg-accent: var(--teal-300);
@@ -24,7 +24,7 @@
 :root[data-brand="teal"]:not([data-theme]), [data-brand="teal"]:not([data-theme]) {
   --accent: var(--teal-500);
   --fg-accent: light-dark(var(--teal-700), var(--teal-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#14b8a614, #14b8a633);
   --srp-more-accent: light-dark(var(--teal-800), var(--teal-300));
   --srp-more-fg-accent: light-dark(var(--teal-800), var(--teal-300));
@@ -34,7 +34,7 @@
 :is([data-theme^="teal-"], [data-brand="teal"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--teal-500);
   --fg-accent: light-dark(var(--teal-700), var(--teal-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#14b8a614, #14b8a633);
   --srp-more-accent: light-dark(var(--teal-800), var(--teal-300));
   --srp-more-fg-accent: light-dark(var(--teal-800), var(--teal-300));

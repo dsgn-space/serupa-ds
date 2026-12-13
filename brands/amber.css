@@ -4,7 +4,7 @@
 [data-theme="amber-light"] {
   --accent: var(--amber-500);
   --fg-accent: var(--amber-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #f59e0b14;
   --srp-more-accent: var(--amber-900);
   --srp-more-fg-accent: var(--amber-900);
@@ -14,7 +14,7 @@
 [data-theme="amber-dark"] {
   --accent: var(--amber-500);
   --fg-accent: var(--amber-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #f59e0b33;
   --srp-more-accent: var(--amber-300);
   --srp-more-fg-accent: var(--amber-300);
@@ -24,7 +24,7 @@
 :root[data-brand="amber"]:not([data-theme]), [data-brand="amber"]:not([data-theme]) {
   --accent: var(--amber-500);
   --fg-accent: light-dark(var(--amber-700), var(--amber-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#f59e0b14, #f59e0b33);
   --srp-more-accent: light-dark(var(--amber-900), var(--amber-300));
   --srp-more-fg-accent: light-dark(var(--amber-900), var(--amber-300));
@@ -34,7 +34,7 @@
 :is([data-theme^="amber-"], [data-brand="amber"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--amber-500);
   --fg-accent: light-dark(var(--amber-700), var(--amber-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#f59e0b14, #f59e0b33);
   --srp-more-accent: light-dark(var(--amber-900), var(--amber-300));
   --srp-more-fg-accent: light-dark(var(--amber-900), var(--amber-300));

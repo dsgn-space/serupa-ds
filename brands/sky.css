@@ -4,7 +4,7 @@
 [data-theme="sky-light"] {
   --accent: var(--sky-500);
   --fg-accent: var(--sky-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #0ea5e914;
   --srp-more-accent: var(--sky-800);
   --srp-more-fg-accent: var(--sky-800);
@@ -14,7 +14,7 @@
 [data-theme="sky-dark"] {
   --accent: var(--sky-500);
   --fg-accent: var(--sky-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #0ea5e933;
   --srp-more-accent: var(--sky-300);
   --srp-more-fg-accent: var(--sky-300);
@@ -24,7 +24,7 @@
 :root[data-brand="sky"]:not([data-theme]), [data-brand="sky"]:not([data-theme]) {
   --accent: var(--sky-500);
   --fg-accent: light-dark(var(--sky-700), var(--sky-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#0ea5e914, #0ea5e933);
   --srp-more-accent: light-dark(var(--sky-800), var(--sky-300));
   --srp-more-fg-accent: light-dark(var(--sky-800), var(--sky-300));
@@ -34,7 +34,7 @@
 :is([data-theme^="sky-"], [data-brand="sky"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--sky-500);
   --fg-accent: light-dark(var(--sky-700), var(--sky-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#0ea5e914, #0ea5e933);
   --srp-more-accent: light-dark(var(--sky-800), var(--sky-300));
   --srp-more-fg-accent: light-dark(var(--sky-800), var(--sky-300));

@@ -32,17 +32,17 @@ const LISTED = [
   ['fg-success', 'bg', 4.5, 'Success text'],
   ['fg-success', 'bg-sunken', 4.5, 'Success text on a muted surface'],
   ['fg-success', 'success-subtle', 4.5, 'Success text on its tint'],
-  ['black', 'success', 4.5, 'Text on a success fill (a solid Badge): black, since white is under 4.5:1 on the bright green'],
+  ['white', 'success', 3, 'Text on a success fill (a solid Badge): white, 3.3:1 on the bright green, an accepted exception (Diki, 13 December 2026)'],
   ['fg-warning', 'bg', 4.5, 'Warning text'],
   ['fg-warning', 'bg-sunken', 4.5, 'Warning text on a muted surface'],
   ['fg-warning', 'warning-subtle', 4.5, 'Warning text on its tint'],
-  ['black', 'warning', 4.5, 'Text on a warning fill (a solid Badge): black, since white is under 4.5:1 on the bright orange'],
+  ['white', 'warning', 2, 'Text on a warning fill (a solid Badge): white, 2.15:1 on the bright amber, an accepted exception (Diki, 13 December 2026)'],
   ['fg-info', 'bg', 4.5, 'Info text'],
   ['fg-info', 'bg-sunken', 4.5, 'Info text on a muted surface'],
   ['fg-info', 'info-subtle', 4.5, 'Info text on its tint'],
-  ['white', 'info', 4.5, 'Text on an info fill'],
-  ['info', 'bg', 3, 'An info icon or fill on the page (a graphic, WCAG 1.4.11; info text uses fg-info)'],
-  ['info', 'bg-raised', 3, 'An info fill on a raised card (a dark theme lightens the light theme\'s sky-700 only this far)'],
+  ['white', 'info', 2.5, 'Text on an info fill: white, 2.77:1 on the bright sky, an accepted exception (Diki, 13 December 2026)'],
+  ['info', 'bg', 2.5, 'An info icon or fill on the page (a graphic; info text uses fg-info): the bright sky is 2.77:1 on white, an accepted exception (Diki, 13 December 2026)'],
+  ['info', 'bg-raised', 2.5, 'An info fill on a raised card (2.77:1 on white, the same accepted exception)'],
   ['fg-accent', 'bg-raised', 4.5, 'Brand text and icons on a raised card'],
   ['danger', 'bg', 3, 'Destructive secondary button border'],
   // The resting control edge (separator-strong) is soft by design (zinc-500 at 32% in light and 52% in dark, so it
@@ -74,9 +74,9 @@ const LISTED = [
   ['fg-secondary', 'bg', 4.5, 'Secondary text: help text, captions, chart labels and the legend'],
   ['fg-secondary', 'bg-raised', 4.5, 'Secondary text on a raised card (a chart\'s labels in a Card)'],
   ['success', 'bg', 3, 'A Meter or Progress fill in success, on the page (its track is a fill)'],
-  ['warning', 'bg', 3, 'A Meter or Progress fill in warning, on the page'],
+  ['warning', 'bg', 2, 'A Meter or Progress fill in warning, on the page: the bright amber is 2.15:1 on white, an accepted exception as the amber brand fill is (Diki, 13 December 2026)'],
   ['success', 'bg-raised', 3, 'A success fill on a raised card'],
-  ['warning', 'bg-raised', 3, 'A warning fill on a raised card'],
+  ['warning', 'bg-raised', 2, 'A warning fill on a raised card (2.15:1 on white, the same accepted exception)'],
   ['danger', 'bg-sunken', 3, 'A Meter fill in danger on a muted surface'],
   ['separator-strong', 'bg-sunken', 1.3, 'A field border on a muted surface, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
   ['separator-strong', 'bg-raised', 1.3, 'A field border on a raised card, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
@@ -84,6 +84,12 @@ const LISTED = [
   ['fg-danger', 'bg-raised', 4.5, 'An error message on a raised card'],
   ['danger', 'bg-raised', 3, 'A danger border on a raised card'],
 ];
+
+// White text on the accent of these bright brands is under 4.5:1 (about 2:1 on lime to 3.6:1 on orange), an accepted
+// exception (Diki, 13 December 2026), as Apple's filled buttons do: the `fg-on-accent` on `accent` pair is held to
+// BRIGHT_WHITE_FLOOR in their themes instead. More contrast darkens the fill, and white passes 4.5:1 there.
+export const BRIGHT_WHITE = ['orange', 'amber', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'pink'];
+export const BRIGHT_WHITE_FLOOR = 1.9;
 
 // An `accent` fill with no text on it (a checked box, a Switch that's on, a Progress, Slider or Meter fill, the selected
 // day) is 3:1 on each of these (WCAG 1.4.11) in every theme but Yellow Light, whose yellow 500 the token plan keeps

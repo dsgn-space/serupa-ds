@@ -4,7 +4,7 @@
 [data-theme="pink-light"] {
   --accent: var(--pink-500);
   --fg-accent: var(--pink-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #ec489914;
   --srp-more-accent: var(--pink-800);
   --srp-more-fg-accent: var(--pink-800);
@@ -14,7 +14,7 @@
 [data-theme="pink-dark"] {
   --accent: var(--pink-500);
   --fg-accent: var(--pink-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #ec489933;
   --srp-more-accent: var(--pink-300);
   --srp-more-fg-accent: var(--pink-300);
@@ -24,7 +24,7 @@
 :root[data-brand="pink"]:not([data-theme]), [data-brand="pink"]:not([data-theme]) {
   --accent: var(--pink-500);
   --fg-accent: light-dark(var(--pink-700), var(--pink-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#ec489914, #ec489933);
   --srp-more-accent: light-dark(var(--pink-800), var(--pink-300));
   --srp-more-fg-accent: light-dark(var(--pink-800), var(--pink-300));
@@ -34,7 +34,7 @@
 :is([data-theme^="pink-"], [data-brand="pink"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--pink-500);
   --fg-accent: light-dark(var(--pink-700), var(--pink-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#ec489914, #ec489933);
   --srp-more-accent: light-dark(var(--pink-800), var(--pink-300));
   --srp-more-fg-accent: light-dark(var(--pink-800), var(--pink-300));

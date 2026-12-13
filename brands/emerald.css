@@ -4,7 +4,7 @@
 [data-theme="emerald-light"] {
   --accent: var(--emerald-500);
   --fg-accent: var(--emerald-700);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #10b98114;
   --srp-more-accent: var(--emerald-800);
   --srp-more-fg-accent: var(--emerald-800);
@@ -14,7 +14,7 @@
 [data-theme="emerald-dark"] {
   --accent: var(--emerald-500);
   --fg-accent: var(--emerald-400);
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: #10b98133;
   --srp-more-accent: var(--emerald-300);
   --srp-more-fg-accent: var(--emerald-300);
@@ -24,7 +24,7 @@
 :root[data-brand="emerald"]:not([data-theme]), [data-brand="emerald"]:not([data-theme]) {
   --accent: var(--emerald-500);
   --fg-accent: light-dark(var(--emerald-700), var(--emerald-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#10b98114, #10b98133);
   --srp-more-accent: light-dark(var(--emerald-800), var(--emerald-300));
   --srp-more-fg-accent: light-dark(var(--emerald-800), var(--emerald-300));
@@ -34,7 +34,7 @@
 :is([data-theme^="emerald-"], [data-brand="emerald"]) [data-mode]:not([data-theme], [data-brand]) {
   --accent: var(--emerald-500);
   --fg-accent: light-dark(var(--emerald-700), var(--emerald-400));
-  --fg-on-accent: var(--black);
+  --fg-on-accent: var(--white);
   --accent-subtle: light-dark(#10b98114, #10b98133);
   --srp-more-accent: light-dark(var(--emerald-800), var(--emerald-300));
   --srp-more-fg-accent: light-dark(var(--emerald-800), var(--emerald-300));

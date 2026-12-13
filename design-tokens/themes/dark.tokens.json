@@ -274,7 +274,7 @@
     "fg-on-accent": {
       "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. Text on `accent`: white, or black on the bright brands where white is under 4.5:1 (orange, amber, lime, green, emerald, teal, cyan, sky, pink; yellow-950 on yellow).",
+      "$description": "Alias. Text on `accent`: white, and yellow-950 on yellow. On the bright brands (orange, amber, lime, green, emerald, teal, cyan, sky, pink) white is under 4.5:1, an accepted exception (Diki, 13 December 2026), as Apple's filled buttons do; with more contrast it passes.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--fg-on-accent"
@@ -322,8 +322,8 @@
     },
     "warning": {
       "$type": "color",
-      "$value": "{color.orange-600}",
-      "$description": "Alias. The warning fill: the same values as the amber system color, so a status fill and a amber Badge or chart series match.",
+      "$value": "{color.amber-500}",
+      "$description": "Alias. The warning fill: the same values as the amber system color, so a status fill and an amber Badge or chart series match. White text on it is under 4.5:1, an accepted exception (Diki, 13 December 2026).",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--warning"
@@ -332,16 +332,8 @@
     },
     "info": {
       "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.1176,
-          0.4667,
-          0.6902
-        ],
-        "hex": "#1e77b0"
-      },
-      "$description": "Alias. The info fill: the same values as the sky system color, so a status fill and a sky Badge or chart series match.",
+      "$value": "{color.sky-500}",
+      "$description": "Alias. The info fill: the same values as the sky system color, so a status fill and a sky Badge or chart series match. White text on it is under 4.5:1 (2.77:1), an accepted exception (Diki, 13 December 2026).",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--info"
@@ -391,11 +383,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.9176,
-          0.3451,
-          0.0471
+          0.9608,
+          0.6196,
+          0.0431
         ],
-        "hex": "#ea580c",
+        "hex": "#f59e0b",
         "alpha": 0.2
       },
       "$description": "Alias. The warning tint: a warning Alert, IconTile, event, Stepper step, and Highlight's mark. warning at 8% in light and 20% in dark; text on it is fg-warning or fg.",
@@ -410,11 +402,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.1176,
-          0.4667,
-          0.6902
+          0.0549,
+          0.6471,
+          0.9137
         ],
-        "hex": "#1e77b0",
+        "hex": "#0ea5e9",
         "alpha": 0.2
       },
       "$description": "Alias. The info tint: an info Alert, IconTile or event. info at 8% in light and 20% in dark; text on it is fg-info or fg.",
