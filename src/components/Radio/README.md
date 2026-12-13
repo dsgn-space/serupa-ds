@@ -165,7 +165,8 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | Token | Default | Use |
 | --- | --- | --- |
 | `--radio-fill-hover` | `0.88` | How much of the solid fill shows on hover (88% opacity), as the plan sets it: the surface shows through, so the fill lightens a little. |
-| `--radio-fill-pressed` | `0.76` | How much of the solid fill shows while held down (76% opacity), one step past hover. |
+| `--radio-fill-pressed` | `0.76` | How much of the solid fill stays while held down (76%, the rest black): the fill darkens, as a pressed primary Button's does. |
+| `--radio-fill-layer-pressed` | `black` | What the solid fill is mixed with while held down (the rest past fill-pressed), so it darkens. |
 
 **Sizing**
 

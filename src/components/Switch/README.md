@@ -135,7 +135,8 @@ Each is an optional override: set it on the page, a container or one switch. The
 | Token | Default | Use |
 | --- | --- | --- |
 | `--switch-fill-hover` | `0.88` | How much of the solid fill shows on hover (88% opacity), as the plan sets it: the surface shows through, so the fill lightens a little. |
-| `--switch-fill-pressed` | `0.76` | How much of the solid fill shows while held down (76% opacity), one step past hover. |
+| `--switch-fill-pressed` | `0.76` | How much of the solid fill stays while held down (76%, the rest black): the fill darkens, as a pressed primary Button's does. |
+| `--switch-fill-layer-pressed` | `black` | What the solid fill is mixed with while held down (the rest past fill-pressed), so it darkens. |
 
 **Shadow**
 
