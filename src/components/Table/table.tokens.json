@@ -94,8 +94,8 @@
       },
       "row-bg-selected": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "A selected row's background.",
+        "$value": "{color.accent-subtle}",
+        "$description": "A selected row's background: the accent tint, as every other selection.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--table-row-bg-selected"

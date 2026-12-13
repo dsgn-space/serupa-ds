@@ -129,7 +129,7 @@ Each is an optional override: set it on the page, a container or one TreeView. T
 | `--tree-view-bg` | `bg-raised` | The background. |
 | `--tree-view-text` | `fg` | The labels (4.5:1 on bg). |
 | `--tree-view-item-bg-hover` | `fill-secondary` | A row's background on hover: zinc-100 in light, like the selected row's. |
-| `--tree-view-item-bg-selected` | `fill-secondary` | The picked row's background. |
+| `--tree-view-item-bg-selected` | `accent-subtle` | The picked row's background: the accent tint, as every other selection. |
 | `--tree-view-item-indicator` | `fg` | The 2px bar at the picked row's start. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--tree-view-icon-color` | `fg-tertiary` | The chevrons and item icons. |
 | `--tree-view-focus-ring` | `fg-accent` | The ring inside the focused row. |

@@ -150,7 +150,7 @@ describe('Table', () => {
     await setup();
     const r = q('#tdef [data-i="1"]'), bar = css(r.firstElementChild);
     expect([r.hasAttribute('aria-selected'), q('#tdef [data-i="0"]').hasAttribute('aria-selected')]).toEqual([false, false]);
-    await expect.poll(() => css(r).backgroundColor).toBe(bg('var(--fill-secondary)'));
+    await expect.poll(() => css(r).backgroundColor).toBe(bg('var(--accent-subtle)'));
     expect(bar.boxShadow).toMatch(/\) 0px 0px 0px 0px inset$/);
     await withMoreContrast(() => { expect(bar.boxShadow).toMatch(/\) 2px 0px 0px 0px inset$/); expect(bar.boxShadow).toContain(color('var(--fg)')); });
   });
@@ -161,7 +161,7 @@ describe('Table', () => {
       <TableRow data-i="s" selected><TableCell><Avatar id="avs" name="Grace Hopper" size="sm" /></TableCell></TableRow>
     </TableBody></Table>);
     const fill = (i: string) => css(q(`#av${i}`).firstElementChild).backgroundColor;   // the Avatar's frame
-    await expect.poll(() => css(q('[data-i="s"]')).backgroundColor).toBe(bg('var(--fill-secondary)'));
+    await expect.poll(() => css(q('[data-i="s"]')).backgroundColor).toBe(bg('var(--accent-subtle)'));
     expect([fill('p'), fill('s')]).toEqual([bg('var(--fill-secondary)'), bg('var(--fill)')]);
     expect(fill('s')).not.toBe(css(q('[data-i="s"]')).backgroundColor);
   });
@@ -197,7 +197,7 @@ describe('Table', () => {
     expect([boxes.map((b) => b.checked).join(), boxes[0]!.indeterminate]).toEqual(['true,true,true,true', false]);
     const u = q('#tun [data-i="u"]');
     await userEvent.click(u.querySelector('input')!);
-    await expect.poll(() => css(u).backgroundColor).toBe(bg('var(--fill-secondary)'));
+    await expect.poll(() => css(u).backgroundColor).toBe(bg('var(--accent-subtle)'));
     await withMoreContrast(() => expect(css(u.firstElementChild).boxShadow).toMatch(/\) 2px 0px 0px 0px inset$/));
   });
 
@@ -996,7 +996,7 @@ describe('Table column tools (RU10)', () => {
       <TableHead><TableRow><TableHeaderCell width={100}>Name</TableHeaderCell><TableHeaderCell width={200}>A</TableHeaderCell><TableHeaderCell width={200}>B</TableHeaderCell><TableHeaderCell width={80}>Act</TableHeaderCell></TableRow></TableHead>
       <TableBody><TableRow selected><TableCell id="pf">Ada</TableCell><TableCell>a</TableCell><TableCell>b</TableCell><TableCell id="pl">Edit</TableCell></TableRow></TableBody>
     </Table></div>);
-    const shaded = layered(color('var(--fill-secondary)'), color('var(--bg-raised)'));
+    const shaded = layered(color('var(--accent-subtle)'), color('var(--bg-raised)'));
     for (const id of ['pf', 'pl']) {
       expect(fillOf(el(id))).toBe(shaded);   // the row's shade over the table's own solid background
     }

@@ -190,7 +190,7 @@ Each is an optional override: set it on the page, a container or one table's fra
 | `--table-row-bg-hover` | `fill-secondary` | A body row on hover (muted text keeps 4.5:1). |
 | `--table-row-bg-striped` | `fill-tertiary` | Every other body row when striped: the quiet large-area fill, a step under hover, the same fill as the header. |
 | `--table-row-bg-pressed` | `fill` | A linked row's background while it is held down, a step past its hover, as a List row's. |
-| `--table-row-bg-selected` | `fill-secondary` | A selected row's background. |
+| `--table-row-bg-selected` | `accent-subtle` | A selected row's background: the accent tint, as every other selection. |
 | `--table-row-indicator-selected` | `fg` | The bar at the start of a selected row. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--table-focus-ring` | `fg-accent` | The keyboard focus ring (sort buttons, a scrolling table). |
 | `--table-sort-bg-pressed` | `fill` | A sortable header's fill while it's held down. |
