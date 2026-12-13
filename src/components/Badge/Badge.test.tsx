@@ -152,7 +152,7 @@ describe('Badge', () => {
     await render(<><Badge id="bn">orange</Badge><Badge id="bs" tone="success">Active</Badge></>);
     expect(css(el('bn')).backgroundColor).toBe(color('var(--fill-tertiary)'));
     // The line box centers the caps, so a lowercase label looked low by half a pixel: the label moves up by that.
-    for (const id of ['bn', 'bs']) expect(css(el(id).querySelector(LABEL)!).translate).toBe('0px -0.5px');
+    for (const id of ['bn', 'bs']) expect(css(el(id).querySelector(LABEL)).translate).toBe('0px -0.5px');
   });
 
   test('loading that ends after 20ms keeps the ring at least 500ms; it shows in the same render that turns it on', async () => {
