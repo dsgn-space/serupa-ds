@@ -18,6 +18,7 @@ import { DEFAULT_LABELS, idLabels, type SerupaLabels } from '../src/internal/lab
 import labelsSource from '../src/internal/labels.ts?raw';
 import { componentStatus } from './generated/status';
 import pkg from '../package.json';
+import chartTokens from '../src/components/Chart/chart.tokens.json';
 import { majorsIn, upcomingMajor, type Major } from './upgrades';
 import { transformsAfter } from '../bin/migrate/transforms.mjs';
 import acr from './acr.json';
@@ -364,7 +365,8 @@ export function Aliases() {
 /** The chart colors (CH1) in the theme picked in the toolbar: the 8 series as touching bars with the gap between
  * them, and the two heatmap ramps, a system color at Chart's shades. */
 export function ChartColors() {
-  const names = (re: RegExp) => T.color.tokens.map((t) => t.name).filter((n) => re.test(n));
+  // The series: the system color each of Chart's --chart-series-1 to -8 points at, in order.
+  const series = Object.entries(chartTokens.chart.color).filter(([k]) => k.startsWith('series-')).map(([, v]) => v.$value.replace(/^\{color\.|\}$/g, ''));
   const swatch = (key: string, label: string, fill: string) => <div key={key} title={label} style={{ flex: 1, minWidth: 0 }}>
     <div style={{ height: 40, background: fill }} />
     <code style={{ display: 'block', fontSize: 10, color: 'var(--fg-secondary)', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</code>
@@ -372,7 +374,7 @@ export function ChartColors() {
   const row = (cells: React.ReactNode[], gap: boolean) => <div style={{ display: 'flex', gap: gap ? 2 : 0, background: 'var(--bg)', padding: 2, borderRadius: 6 }}>{cells}</div>;
   const shade = (color: string, pct: number) => swatch(`${color}-${pct}`, `${color} ${pct}%`, `color-mix(in srgb, var(--${color}) ${pct}%, transparent)`);
   return <div data-token-sheet="chart-colors" style={{ display: 'grid', gap: 16 }}>
-    <div><strong>Series</strong>{row(names(/^chart-\d+$/).map((n) => swatch(n, n.replace('chart-', ''), `var(--${n})`)), true)}</div>
+    <div><strong>Series</strong>{row(series.map((n, i) => swatch(n, `${i + 1} ${n}`, `var(--${n})`)), true)}</div>
     <div><strong>Sequential</strong>{row([20, 40, 60, 80, 100].map((p) => shade('blue', p)), false)}</div>
     <div><strong>Diverging</strong>{row([...[100, 60, 40].map((p) => shade('red', p)), swatch('middle', 'fill-secondary', 'var(--fill-secondary)'), ...[40, 60, 100].map((p) => shade('blue', p))], false)}</div>
   </div>;

@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------
    Chart: a title and a "Show as table" button over an SVG plot that takes the box's width, then the legend. Grid
-   lines, axis and labels read separator, separator-strong and fg-secondary; series 1 to 8 read chart-1 to chart-8,
+   lines, axis and labels read separator, separator-strong and fg-secondary; series 1 to 8 cycle through eight system colors,
    with the page's color (bg) between neighbours; a heatmap shades a system color by opacity. A line draws in and bars grow from zero once, on the first
    paint, and both stand still with reduced motion. The focused point gets the focus ring's color around it. Every
    other value reads one of its own tokens (chart.tokens.json), which fall back to the shared ones.
@@ -31,10 +31,10 @@
 .srp-chart__zero, .srp-chart__baseline { stroke: var(--chart-axis-line, var(--srp-chart-fc-text, var(--separator-strong))); stroke-width: var(--stroke-width-1); shape-rendering: crispEdges; }
 .srp-chart__cursor { stroke: var(--chart-axis-line, var(--srp-chart-fc-text, var(--separator-strong))); stroke-width: var(--stroke-width-1); stroke-dasharray: var(--srp-chart-dash); pointer-events: none; }
 
-.srp-chart--s1 { --srp-chart-color: var(--chart-series-1, var(--chart-1)); } .srp-chart--s2 { --srp-chart-color: var(--chart-series-2, var(--chart-2)); }
-.srp-chart--s3 { --srp-chart-color: var(--chart-series-3, var(--chart-3)); } .srp-chart--s4 { --srp-chart-color: var(--chart-series-4, var(--chart-4)); }
-.srp-chart--s5 { --srp-chart-color: var(--chart-series-5, var(--chart-5)); } .srp-chart--s6 { --srp-chart-color: var(--chart-series-6, var(--chart-6)); }
-.srp-chart--s7 { --srp-chart-color: var(--chart-series-7, var(--chart-7)); } .srp-chart--s8 { --srp-chart-color: var(--chart-series-8, var(--chart-8)); }
+.srp-chart--s1 { --srp-chart-color: var(--chart-series-1, var(--blue)); } .srp-chart--s2 { --srp-chart-color: var(--chart-series-2, var(--orange)); }
+.srp-chart--s3 { --srp-chart-color: var(--chart-series-3, var(--fuchsia)); } .srp-chart--s4 { --srp-chart-color: var(--chart-series-4, var(--emerald)); }
+.srp-chart--s5 { --srp-chart-color: var(--chart-series-5, var(--indigo)); } .srp-chart--s6 { --srp-chart-color: var(--chart-series-6, var(--red)); }
+.srp-chart--s7 { --srp-chart-color: var(--chart-series-7, var(--sky)); } .srp-chart--s8 { --srp-chart-color: var(--chart-series-8, var(--amber)); }
 .srp-chart__line { fill: none; stroke: var(--srp-chart-color); stroke-width: var(--chart-line-width, var(--stroke-width-2)); stroke-linejoin: round; stroke-linecap: round; }
 /* Markers and bars sit on a ring of the gap color, so neighbours never touch (CH1: they're 1.7:1 apart, the gap 3:1). */
 .srp-chart__marker, .srp-chart__bar:not([fill]) { fill: var(--srp-chart-color); }
@@ -115,12 +115,16 @@
 @media (forced-colors: active) {
   .srp-chart__focus { stroke: Highlight; }
   .srp-chart__tip { border-color: CanvasText; }
-  /* The series take the user's own colors in base.css. The ramps are all CanvasText, so a heatmap's steps show as how
+  /* The series take the user's own colors, five of them told apart (the series past the fifth rely on the chart's
+     markers, patterns and text, which a chart draws anyway). The ramps are all CanvasText, so a heatmap's steps show as how
      much of it they take (the table has the numbers); the lines and labels are the user's text, the gap the page. */
   .srp-chart {
     --srp-chart-fc-scale: CanvasText; --srp-chart-fc-middle: transparent; --srp-chart-fc-grid: GrayText; --srp-chart-fc-text: CanvasText;
     --surface-behind: Canvas;
   }
+  .srp-chart--s1, .srp-chart--s6 { --srp-chart-color: CanvasText; } .srp-chart--s2, .srp-chart--s7 { --srp-chart-color: LinkText; }
+  .srp-chart--s3, .srp-chart--s8 { --srp-chart-color: Highlight; } .srp-chart--s4 { --srp-chart-color: VisitedText; }
+  .srp-chart--s5 { --srp-chart-color: ActiveText; }
 }
 @media print {
   .srp-chart { print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid; }   /* the prefix for Chrome before 136 */

@@ -436,6 +436,12 @@ describe('Chart', () => {
     expect(['Sales, A: 60', 'Sales, B: 100', 'Sales, C: 140'].map(step)).toEqual(['d1', 'd4', 'd7']);
   });
 
+  test('the series cycle through eight system colors, as Apple\'s charts do: blue, orange, fuchsia, emerald, indigo, red, sky, amber', async () => {
+    const hues = ['blue', 'orange', 'fuchsia', 'emerald', 'indigo', 'red', 'sky', 'amber'];
+    await render(<Chart type="line" title="Eight" categories={['A']} series={hues.map((name, i) => ({ name, values: [i + 1] }))} />);
+    expect(hues.map((h, i) => css(page.getByRole('img', { name: `${h}, A: ${i + 1}` }).element()).fill)).toEqual(hues.map((h) => color(`var(--${h})`)));
+  });
+
   test('heatmap shading is a system color at an opacity: blue at 20% to 100% low to high; red, fill-secondary and blue either side of a midpoint', async () => {
     const fill = (name: string) => css(page.getByRole('img', { name }).element()).fill;
     const at = (c: string, pct: number) => color(`color-mix(in srgb, var(--${c}) ${pct}%, transparent)`);

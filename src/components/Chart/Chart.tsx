@@ -41,7 +41,7 @@ export interface ChartProps extends Omit<React.HTMLAttributes<HTMLElement>, 'chi
   title?: React.ReactNode | undefined;
   /** The categories along the bottom, in order (months, regions, …): the labels of the points. */
   categories: ReadonlyArray<string>;
-  /** Up to eight series (a heatmap's rows: up to 64), each with a value per category. Each gets a chart color (chart-1 to chart-8) and, so color
+  /** Up to eight series (a heatmap's rows: up to 64), each with a value per category. Each gets a series color (eight system colors, in Chart's order) and, so color
       isn't the only difference, its own marker shape (line) or pattern (bar), in the legend too. */
   series: ReadonlyArray<ChartSeries>;
   /** Turns a value into words, on the axis, in the tooltip, the table and what's read out: (value) => "Rp 1,2 jt".
