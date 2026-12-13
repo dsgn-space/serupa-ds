@@ -69,8 +69,8 @@ Each is an optional override: set it on the page, a container or one Sparkline. 
 <!-- token-table:start (made from sparkline.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--sparkline-line` | `chart-1` | The line and the end dot (3:1 on the surface behind). |
-| `--sparkline-area` | `chart-1` | The fill under the line, with area: chart-1, shown at area-opacity. |
+| `--sparkline-line` | `blue` | The line and the end dot (3:1 on the surface behind). |
+| `--sparkline-area` | `blue` | The fill under the line, with area: blue, shown at area-opacity. |
 | `--sparkline-area-opacity` | `0.2` | How much of the area color the fill under the line shows (20% opacity), as Chart's areas. |
 | `--sparkline-width` | `spacing-20` | The width (80px). |
 | `--sparkline-height` | `spacing-5` | The height (20px). |

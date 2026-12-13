@@ -1,6 +1,6 @@
 {
   "chart": {
-    "$description": "Chart's component tokens. Each one is an optional override: set the CSS variable (--chart-<name>) on the page, a container or one Chart, and every Chart inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults. The series are the chart color tokens (chart-1 to chart-8), shared with any chart on the page; the grid, axis, labels and gaps at separator, separator-strong, fg-secondary and bg; heatmap shading is a scale color at an opacity.",
+    "$description": "Chart's component tokens. Each one is an optional override: set the CSS variable (--chart-<name>) on the page, a container or one Chart, and every Chart inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults. The series cycle through eight system colors (blue, orange, fuchsia, emerald, indigo, red, sky and amber), in the order that keeps neighbors furthest apart for color-blind readers; the grid, axis, labels and gaps at separator, separator-strong, fg-secondary and bg; heatmap shading is a scale color at an opacity.",
     "color": {
       "text": {
         "$type": "color",
@@ -34,8 +34,8 @@
       },
       "series-1": {
         "$type": "color",
-        "$value": "{color.chart-1}",
-        "$description": "Series 1's line, markers and bars. Unset, the page's chart-1.",
+        "$value": "{color.blue}",
+        "$description": "Series 1's line, markers and bars. Unset, the system color blue.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-series-1"
@@ -44,8 +44,8 @@
       },
       "series-2": {
         "$type": "color",
-        "$value": "{color.chart-2}",
-        "$description": "Series 2's line, markers and bars. Unset, the page's chart-2.",
+        "$value": "{color.orange}",
+        "$description": "Series 2's line, markers and bars. Unset, the system color orange.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-series-2"
@@ -54,8 +54,8 @@
       },
       "series-3": {
         "$type": "color",
-        "$value": "{color.chart-3}",
-        "$description": "Series 3's line, markers and bars. Unset, the page's chart-3.",
+        "$value": "{color.fuchsia}",
+        "$description": "Series 3's line, markers and bars. Unset, the system color fuchsia.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-series-3"
@@ -64,8 +64,8 @@
       },
       "series-4": {
         "$type": "color",
-        "$value": "{color.chart-4}",
-        "$description": "Series 4's line, markers and bars. Unset, the page's chart-4.",
+        "$value": "{color.emerald}",
+        "$description": "Series 4's line, markers and bars. Unset, the system color emerald.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-series-4"
@@ -74,8 +74,8 @@
       },
       "series-5": {
         "$type": "color",
-        "$value": "{color.chart-5}",
-        "$description": "Series 5's line, markers and bars. Unset, the page's chart-5.",
+        "$value": "{color.indigo}",
+        "$description": "Series 5's line, markers and bars. Unset, the system color indigo.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-series-5"
@@ -84,8 +84,8 @@
       },
       "series-6": {
         "$type": "color",
-        "$value": "{color.chart-6}",
-        "$description": "Series 6's line, markers and bars. Unset, the page's chart-6.",
+        "$value": "{color.red}",
+        "$description": "Series 6's line, markers and bars. Unset, the system color red.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-series-6"
@@ -94,8 +94,8 @@
       },
       "series-7": {
         "$type": "color",
-        "$value": "{color.chart-7}",
-        "$description": "Series 7's line, markers and bars. Unset, the page's chart-7.",
+        "$value": "{color.sky}",
+        "$description": "Series 7's line, markers and bars. Unset, the system color sky.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-series-7"
@@ -104,8 +104,8 @@
       },
       "series-8": {
         "$type": "color",
-        "$value": "{color.chart-8}",
-        "$description": "Series 8's line, markers and bars. Unset, the page's chart-8.",
+        "$value": "{color.amber}",
+        "$description": "Series 8's line, markers and bars. Unset, the system color amber.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-series-8"

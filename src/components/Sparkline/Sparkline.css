@@ -6,9 +6,9 @@
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-sparkline { display: inline-block; flex-shrink: 0; width: var(--sparkline-width, var(--spacing-20)); height: var(--sparkline-height, var(--spacing-5)); overflow: visible; vertical-align: middle; }
-.srp-sparkline__line { fill: none; stroke: var(--sparkline-line, var(--chart-1)); stroke-width: var(--border-width-2); stroke-linecap: round; stroke-linejoin: round; }
-.srp-sparkline__dot { fill: none; stroke: var(--sparkline-line, var(--chart-1)); stroke-width: var(--sparkline-dot, var(--spacing-1\.5)); stroke-linecap: round; }
-.srp-sparkline__area { fill: var(--sparkline-area, var(--chart-1)); fill-opacity: var(--sparkline-area-opacity, 0.2); stroke: none; }
+.srp-sparkline__line { fill: none; stroke: var(--sparkline-line, var(--blue)); stroke-width: var(--border-width-2); stroke-linecap: round; stroke-linejoin: round; }
+.srp-sparkline__dot { fill: none; stroke: var(--sparkline-line, var(--blue)); stroke-width: var(--sparkline-dot, var(--spacing-1\.5)); stroke-linecap: round; }
+.srp-sparkline__area { fill: var(--sparkline-area, var(--blue)); fill-opacity: var(--sparkline-area-opacity, 0.2); stroke: none; }
 @media (forced-colors: active) {
   .srp-sparkline__line, .srp-sparkline__dot { stroke: CanvasText; }
   .srp-sparkline__area { fill: Canvas; }

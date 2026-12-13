@@ -364,6 +364,15 @@ export const REMOVED_21 = {
   'chart-div-6': ['blue', 'removed: a diverging heatmap step is a color at an opacity; step 6 is `--blue` at 60% (Chart\'s --chart-diverging-high and --chart-shade-3), so check this one'],
   'chart-div-7': ['blue', 'removed: a diverging heatmap step is a color at an opacity; step 7 is `--blue` at 100% (Chart\'s --chart-diverging-high and --chart-shade-5), so check this one'],
   'chart-div-4': ['fill-secondary', 'removed: the middle of a diverging heatmap is `--fill-secondary` (Chart\'s --chart-diverging-middle)'],
+  // The series (Diki, 13 December 2026): Chart cycles through eight system colors, as Apple's charts do.
+  'chart-1': ['blue', 'removed: chart series 1 is the system color `--blue` (Chart\'s --chart-series-1), a different shade from chart-1, so check this one'],
+  'chart-2': ['orange', 'removed: chart series 2 is the system color `--orange` (Chart\'s --chart-series-2), a different shade from chart-2, so check this one'],
+  'chart-3': ['fuchsia', 'removed: chart series 3 is the system color `--fuchsia` (Chart\'s --chart-series-3), a different shade from chart-3, so check this one'],
+  'chart-4': ['emerald', 'removed: chart series 4 is the system color `--emerald` (Chart\'s --chart-series-4), a different shade from chart-4, so check this one'],
+  'chart-5': ['indigo', 'removed: chart series 5 is the system color `--indigo` (Chart\'s --chart-series-5), a different shade from chart-5, so check this one'],
+  'chart-6': ['red', 'removed: chart series 6 is the system color `--red` (Chart\'s --chart-series-6), a different shade from chart-6, so check this one'],
+  'chart-7': ['sky', 'removed: chart series 7 is the system color `--sky` (Chart\'s --chart-series-7), a different shade from chart-7, so check this one'],
+  'chart-8': ['amber', 'removed: chart series 8 is the system color `--amber` (Chart\'s --chart-series-8), a different shade from chart-8, so check this one'],
 };
 // The utility class families made from every color token (tools/utilities/families.mjs: bg-surface-brand).
 const COLOR_CLASSES = 'text|decoration|bg|border|divide|outline|shadow|ring-offset|ring|accent|caret|scrollbar-thumb|scrollbar-track|fill|stroke';

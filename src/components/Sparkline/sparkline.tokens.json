@@ -4,7 +4,7 @@
     "color": {
       "line": {
         "$type": "color",
-        "$value": "{color.chart-1}",
+        "$value": "{color.blue}",
         "$description": "The line and the end dot (3:1 on the surface behind).",
         "$extensions": {
           "com.serupa": {
@@ -14,8 +14,8 @@
       },
       "area": {
         "$type": "color",
-        "$value": "{color.chart-1}",
-        "$description": "The fill under the line, with area: chart-1, shown at area-opacity.",
+        "$value": "{color.blue}",
+        "$description": "The fill under the line, with area: blue, shown at area-opacity.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--sparkline-area"
