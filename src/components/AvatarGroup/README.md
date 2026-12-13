@@ -46,12 +46,13 @@ Drawn from the `Overflow` story.
 - Put the names on hover by wrapping each Avatar in a [Tooltip](../Tooltip/README.md).
 - Without `max`, a group too long for its box (ten reviewers on a phone) wraps onto more lines rather than widening the page. Set `max` to keep it on one line.
 - To let people see who's behind "+N", pass `showMore`: "+N" becomes a button that opens a [Popover](../Popover/README.md) listing them by name. To show them your own way (a Dialog, a members page), pass `onMore` instead.
-- On a background other than `surface`, set `--avatar-group-ring` to that color so the rings blend in.
+- The gap between avatars is cut out, not painted, so the group works on any background with nothing to set.
 
 ## Behavior
 
 - Each avatar overlaps the one before by 2px (sm), 4px (md), 8px (lg) or 12px (xl), and at xs they sit edge to edge, so the initials under the overlap stay whole; earlier ones sit on top, so every status dot shows. The overlap uses logical margins, so the row runs right to left in RTL.
-- Each avatar has a 2px ring in `surface`. On another background, set `--avatar-group-ring` to that color.
+- Each avatar after the first is cut out 2px clear of the one before, so the gap shows whatever is behind the group: the page, a Card, a colored box. Set `--avatar-group-ring` to fill the gap with a color instead.
+- Initials and the person icon sit on the stronger neutral fill (`fill`), and every avatar has a hairline edge like a photo's, so each one holds its shape on a white page. "+N" is a lighter chip with a stronger edge, so it reads as a count rather than one more person.
 - Past 99, "+N" reads "99+" (past 9 at `xs`, "9+") so it fits; its name keeps the exact count ("116 more").
 - "+N" is written in the locale's digits, as Badge's count is: "+٣" in `ar-EG`.
 - Wrap an avatar in a Tooltip to show the name on hover; it still lines up with the others.
@@ -92,13 +93,16 @@ Each is an optional override: set it on the page, a container or one group. The 
 <!-- token-table:start (made from avatar-group.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--avatar-group-ring` | `bg` | The ring around each avatar, which keeps the overlapping edges clear. Unset, it takes the fill behind the group (--surface-behind, which the page and every surface set), else surface. |
-| `--avatar-group-more-bg` | `fill-secondary` | The "+N" avatar's background. |
+| `--avatar-group-ring` | `bg` | Off by default: each avatar is cut out 2px clear of the one before, so the gap shows whatever is behind the group. Set this to fill that gap (and a 2px ring round the row) with a color instead. |
+| `--avatar-group-bg` | `fill` | The fill behind initials and the person icon in a group: the stronger neutral fill, so each avatar stands off a white page. |
+| `--avatar-group-edge` | `separator` | The hairline just inside each avatar's edge, the same as a photo's, so every avatar in the row has one outline. |
+| `--avatar-group-more-bg` | `fill-tertiary` | The "+N" avatar's background: lighter than the people's fill, so it reads as a count, not one more person. |
 | `--avatar-group-more-color` | `fg` | The "+N" text (4.5:1 on more-bg). |
+| `--avatar-group-more-edge` | `separator-strong` | The "+N" avatar's edge, stronger than the people's, which sets the chip apart. |
 | `--avatar-group-more-bg-hover` | `fill-secondary` | The layer laid over the "+N" button on hover, with `showMore` or `onMore`. |
 | `--avatar-group-more-bg-pressed` | `fill` | The layer laid over the "+N" button while it's held down, one step past hover. |
 | `--avatar-group-focus-ring` | `fg-accent` | The focus ring round the "+N" button. |
-| `--avatar-group-ring-width` | `border-width-2` | The ring's width (2px). |
+| `--avatar-group-ring-width` | `border-width-2` | The gap cut out between overlapping avatars, and the ring's width when --avatar-group-ring is set (2px). |
 | `--avatar-group-overlap-sm` | `spacing-0.5` | How far each avatar overlaps the one before at size sm (2px). At xs the avatars sit edge to edge, unless this is set. |
 | `--avatar-group-overlap-md` | `spacing-1` | The overlap at size md, the default (4px), and lg (8px unless this is set). |
 | `--avatar-group-overlap-lg` | `spacing-3` | The overlap at size xl (12px). |
