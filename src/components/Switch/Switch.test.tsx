@@ -360,7 +360,7 @@ describe('Switch', () => {
     fresh();
     expect(await press(el('ps').closest('label')!, () => look('ps'))).toEqual([layered(color('var(--fill)'), color('var(--fill)')), '1', '16px', '4px', 2, 18]);
     fresh();
-    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, transparent)'), '1', '16px', '-4px', 18, 2]);
+    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, var(--black))'), '1', '16px', '-4px', 18, 2]);
     fresh();
     expect(await press(el('pd').closest('label')!, () => look('pd'))).toEqual(rest);
   });

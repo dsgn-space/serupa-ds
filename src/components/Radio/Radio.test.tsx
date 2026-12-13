@@ -334,7 +334,7 @@ describe('Radio', () => {
     const dot = (id: string) => input(id).parentElement as HTMLElement;   // the control around the input
     const look = (id: string) => [css(input(id)).backgroundColor, css(input(id)).borderTopColor, css(dot(id)).scale.replace('none', '1')];
     const rest = look('pq');
-    expect(await press(dot('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, transparent)'), color('var(--accent)'), '1']);
+    expect(await press(dot('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, var(--black))'), color('var(--accent)'), '1']);
     expect(await press(dot('pr').closest('label')!, () => look('pr'))).toEqual([color('var(--fill)'), color('var(--fg-tertiary)'), '1']);
     expect(await press(dot('pq').closest('label')!, () => look('pq'))).toEqual(rest);
   });

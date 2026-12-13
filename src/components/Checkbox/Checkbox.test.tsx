@@ -358,7 +358,7 @@ describe('CheckboxGroup', () => {
     const look = (id: string) => [css(el(id)).backgroundColor, css(el(id)).borderTopColor, css(box(id)).scale.replace('none', '1')];
     const rest = look('pd');
     expect(await press(el('pc').closest('label')!, () => look('pc'))).toEqual([color('var(--fill)'), color('var(--fg-tertiary)'), '1']);
-    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, transparent)'), color('var(--accent)'), '1']);
+    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, var(--black))'), color('var(--accent)'), '1']);
     expect((await press(el('pi').closest('label')!, () => look('pi')))[1]).toBe(color('var(--danger)'));
     expect(await press(el('pd').closest('label')!, () => look('pd'))).toEqual(rest);
   });
