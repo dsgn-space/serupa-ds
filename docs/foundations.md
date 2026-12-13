@@ -138,8 +138,8 @@ Four fills, strongest first. Each is `zinc-500` at an opacity, laid over whateve
 | Alias | Light themes | Dark themes | Use |
 | --- | --- | --- | --- |
 | `fill` | `zinc-500` at 20% | `zinc-500` at 52% | Small or thin shapes that must stand out: the track of Switch (off), Meter, Progress, Slider, StatusTracker and FileUpload's drop zone. Also the pressed layer. |
-| `fill-secondary` | `zinc-500` at 12% | `zinc-500` at 28% | The hover layer, and quiet fills: the gray Badge and IconTile, Avatar's fallback, the EmptyState icon, SegmentedControl's track, a disabled control's background. |
-| `fill-tertiary` | `zinc-500` at 4% | `zinc-500` at 16% | A large quiet area a step off what's behind it: Table and DataGrid headers. |
+| `fill-secondary` | `zinc-500` at 12% | `zinc-500` at 28% | The hover layer, and quiet fills: IconTile, Avatar's fallback, the EmptyState icon, SegmentedControl's track, a disabled control's background. |
+| `fill-tertiary` | `zinc-500` at 4% | `zinc-500` at 16% | A large quiet area a step off what's behind it: Table and DataGrid headers, striped Table rows, and the gray Badge. |
 | `fill-quaternary` | `white` | `zinc-500` at 16% | What sits up off a surface: fields, the Checkbox and Radio box, the secondary Button, SegmentedControl's thumb. White in light so a field lifts off a gray area. |
 
 ### Brand
