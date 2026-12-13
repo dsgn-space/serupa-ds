@@ -4,7 +4,7 @@ import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { Button } from '../components/Button/Button';
 import { Menu, MenuItem } from '../components/Menu/Menu';
-import { place, placeLayer } from './position';
+import { anchorName, cssLength, firstSide, hideLayer, place, placeLayer, showLayer } from './position';
 
 // A phone held sideways: 400 × 390. Anchors are DOMRects at the given top and bottom, 100px wide at x 20.
 const at = (top: number, bottom: number) => new DOMRect(20, top, 100, bottom - top);
@@ -139,6 +139,107 @@ describe('place', () => {
     expect([layer.style.maxHeight, layer.style.overflowY, layer.offsetHeight]).toEqual(['', '', 600]);
     anchor.remove(); layer.remove();
     await page.viewport(400, 390);
+  });
+});
+
+describe('placeLayer in the page and at the screen\'s edges', () => {
+  beforeAll(async () => { await page.viewport(400, 390); });
+  afterAll(async () => { await page.viewport(900, 700); });
+  const make = (anchorCss: string, layerCss: string) => {
+    const anchor = document.createElement('button'), layer = document.createElement('div');
+    anchor.style.cssText = 'position: fixed; ' + anchorCss;
+    layer.style.cssText = 'position: fixed; ' + layerCss;
+    document.body.append(anchor, layer);
+    return [anchor, layer] as const;
+  };
+
+  test('a min-width wider than the room beside the anchor: it slides back on screen over the anchor, 8px from the edge it would run past', () => {
+    // Right of the anchor there are 400 - 8 - 120 - 4 = 268px; the layer is 300: it slides left to 400 - 8 - 300.
+    const [anchor, layer] = make('left: 20px; top: 100px; height: 26px; width: 100px', 'min-width: 300px; height: 40px');
+    placeLayer(layer, anchor, 'right', 4);
+    expect([layer.dataset.side, layer.style.left]).toEqual(['right', '92px']);
+    // Left of an anchor at 300 there are 288px, and 390 doesn't fit the screen at all: from the left margin.
+    anchor.style.left = '300px'; anchor.style.width = '50px'; layer.style.minWidth = '390px';
+    placeLayer(layer, anchor, 'left', 4);
+    expect([layer.dataset.side, layer.style.left]).toEqual(['left', '8px']);
+    anchor.remove(); layer.remove();
+  });
+
+  test('in the page: placed against the page, its scroll added, so the page\'s scroll moves it with the anchor; back against the screen when it is no longer in the page', () => {
+    const spacer = Object.assign(document.createElement('div'), { style: 'width: 3000px; height: 3000px' });
+    document.body.append(spacer);
+    const [anchor, layer] = make('left: 20px; top: 100px; height: 26px; width: 100px', 'width: 100px; height: 40px');
+    try {
+      window.scrollTo(30, 100);
+      const sx = window.scrollX, sy = window.scrollY;
+      placeLayer(layer, anchor, 'bottom-start', 4, undefined, false, undefined, true);
+      expect([layer.style.position, layer.style.left, layer.style.top]).toEqual(['absolute', 20 + sx + 'px', 130 + sy + 'px']);
+      expect([sx, sy]).toEqual([30, 100]);
+      placeLayer(layer, anchor, 'bottom-start', 4, undefined, false, undefined, false);
+      expect([layer.style.position, layer.style.left, layer.style.top]).toEqual(['', '20px', '130px']);
+    } finally { window.scrollTo(0, 0); spacer.remove(); anchor.remove(); layer.remove(); }
+  });
+
+  test('in the page, a layer wider than the window stays on the screen, so the page doesn\'t scroll sideways; one that isn\'t in the page keeps its position', () => {
+    const spacer = Object.assign(document.createElement('div'), { style: 'height: 3000px' });
+    document.body.append(spacer);
+    const [anchor, layer] = make('left: 20px; top: 100px; height: 26px; width: 100px', 'width: 500px; height: 40px');
+    try {
+      window.scrollTo(0, 100);
+      placeLayer(layer, anchor, 'bottom-start', 4, undefined, false, undefined, true);
+      expect([layer.style.position, layer.style.left, layer.style.top]).toEqual(['', '8px', '130px']);
+      layer.style.position = 'fixed';
+      placeLayer(layer, anchor, 'bottom-start', 4);
+      expect([layer.style.position, layer.style.left, layer.style.top]).toEqual(['fixed', '8px', '130px']);
+    } finally { window.scrollTo(0, 0); spacer.remove(); anchor.remove(); layer.remove(); }
+  });
+
+  test('an anchor off the screen: a side placement is still kept 8px inside it', () => {
+    // On screen: x 10–410 (a visual viewport away from the page's corner).
+    Object.defineProperty(window, 'visualViewport', { configurable: true, value: { offsetLeft: 10, offsetTop: 20, width: 400, height: 300 } });
+    try {
+      const go = (anchor: DOMRect, w: number, p: string) => place(anchor, { width: w, height: 20 }, p, 4, 'top', 8, false).x;
+      // Past the left edge, opening right: from the left margin. Past the right edge, opening left: up to the right
+      // margin, or from the left margin when it is wider than the screen.
+      expect([go(new DOMRect(-20, 120, 20, 30), 50, 'right'), go(new DOMRect(500, 120, 20, 30), 50, 'left'), go(new DOMRect(500, 120, 20, 30), 500, 'left')]).toEqual([18, 352, 18]);
+    } finally { delete (window as { visualViewport?: unknown }).visualViewport; }
+  });
+});
+
+describe('layer helpers', () => {
+  test('anchorName adds a name to the ones the element has, and takes only its own off again', () => {
+    if (!CSS.supports('anchor-name', '--a')) return;
+    const el = document.createElement('button');
+    el.style.setProperty('anchor-name', '--mine');
+    const [name, off] = anchorName(el);
+    expect(el.style.getPropertyValue('anchor-name')).toBe('--mine, ' + name);
+    off();
+    expect(el.style.getPropertyValue('anchor-name')).toBe('--mine');
+  });
+
+  test('firstSide sets the side only when it has none; hideLayer hides an open popover and takes null', () => {
+    const el = document.createElement('div');
+    el.setAttribute('popover', 'manual');
+    document.body.append(el);
+    firstSide(el, 'bottom');
+    firstSide(el, 'top');
+    expect(el.dataset.side).toBe('bottom');
+    showLayer(el);
+    expect(el.matches(':popover-open')).toBe(true);
+    hideLayer(el);
+    expect(el.matches(':popover-open')).toBe(false);
+    expect(() => hideLayer(null)).not.toThrow();
+    el.remove();
+  });
+
+  test('cssLength reads rem against the page\'s font size and em against the element\'s', () => {
+    const el = document.createElement('div');
+    el.style.cssText = 'font-size: 20px; --a: 0.5rem; --b: 0.5em; --c: 6px';
+    document.body.append(el);
+    document.documentElement.style.fontSize = '20px';
+    try {
+      expect([cssLength(el, '--a'), cssLength(el, '--b'), cssLength(el, '--c')]).toEqual([10, 10, 6]);
+    } finally { document.documentElement.style.fontSize = ''; el.remove(); }
   });
 });
 
