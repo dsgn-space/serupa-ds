@@ -763,7 +763,10 @@ await inParallel(FRAME, workers, async (at, w) => {
       // The stories are checked where they live (Storybook's check); here it's the frame and the page's own text.
       const r = await window.axe.run({ exclude: [['[data-site-demo]']] }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'] } });
       // The token plan's amber text on its own 8% tint is 4.49:1 on white, and the plan keeps it (Diki, 12 December 2026).
-      const planned = (n) => { const d = n.any?.[0]?.data; return !!d && d.fgColor === '#b45309' && d.contrastRatio >= 4.45; };
+      // White text on the bright fills (orange-600, amber-500, lime-500, green-600, emerald-500, teal-500, cyan-500, sky-500,
+      // pink-500) is under 4.5:1, an accepted exception (Diki, 13 December 2026), held to BRIGHT_WHITE_FLOOR (1.9:1).
+      const brightWhite = (d) => d.fgColor === '#ffffff' && ['#ea580c', '#f59e0b', '#84cc16', '#16a34a', '#10b981', '#14b8a6', '#06b6d4', '#0ea5e9', '#ec4899'].includes(d.bgColor) && d.contrastRatio >= 1.9;
+      const planned = (n) => { const d = n.any?.[0]?.data; return !!d && ((d.fgColor === '#b45309' && d.contrastRatio >= 4.45) || brightWhite(d)); };
       return r.violations.map((x) => ({ ...x, nodes: x.id === 'color-contrast' ? x.nodes.filter((n) => !planned(n)) : x.nodes }))
         .filter((x) => x.nodes.length).map((x) => `${x.id}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')}`);
     });
