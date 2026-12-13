@@ -14,7 +14,7 @@
   --srp-badge-h: var(--badge-height, var(--spacing-5));
   --srp-badge-px: var(--badge-padding-x, var(--spacing-1\.5));
   --srp-badge-icon: var(--badge-icon-size, var(--spacing-3));
-  --srp-badge-sbg: var(--badge-neutral-subtle-bg, var(--fill-secondary)); --srp-badge-sfg: var(--badge-neutral-subtle-text, var(--fg));
+  --srp-badge-sbg: var(--badge-neutral-subtle-bg, var(--fill-tertiary)); --srp-badge-sfg: var(--badge-neutral-subtle-text, var(--fg));
   --srp-badge-xbg: var(--badge-neutral-solid-bg, var(--bg-inverse)); --srp-badge-xfg: var(--badge-neutral-solid-text, var(--fg-inverse));
   --srp-badge-ofg: var(--badge-neutral-outline-text, var(--fg)); --srp-badge-obd: var(--badge-neutral-outline-border, var(--separator-strong));
   --srp-badge-xhover: var(--black);
@@ -65,7 +65,9 @@
 .srp-badge--solid { background: var(--srp-badge-xbg); color: var(--srp-badge-xfg); }
 .srp-badge--solid:not(.srp-badge--tone-neutral) { --srp-badge-layer: var(--srp-badge-xhover); }   /* the state layer moves the fill away from the text, so contrast only goes up: palette tones darken, under their white text, in light and dark themes alike, status tones move toward their -hover role */
 .srp-badge--outline { background: transparent; color: var(--srp-badge-ofg); border-color: var(--srp-badge-obd); }
-.srp-badge__label { min-width: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; }
+/* Half a pixel up: the line box centered the caps, which left lowercase-only labels ("orange") low; this centers the
+   x-height, and the caps stay within a pixel of the middle. */
+.srp-badge__label { --srp-badge-nudge: calc(var(--border-width-1) / -2); min-width: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; translate: var(--spacing-0) var(--srp-badge-nudge); }
 .srp-badge__dot { flex-shrink: 0; width: var(--badge-dot-size, var(--spacing-1\.5)); height: var(--badge-dot-size, var(--spacing-1\.5)); border-radius: var(--rounded-full); background: currentColor; }
 .srp-badge__icon { display: inline-flex; flex-shrink: 0; }
 .srp-badge__icon--dot { align-items: center; justify-content: center; width: calc(var(--srp-badge-icon) - var(--spacing-0\.5)); height: var(--srp-badge-icon); }   /* the dot sits centered in a box as tall as an icon and 2px narrower (10×12px): a dot reads lighter than an icon, so it needs a little less room */

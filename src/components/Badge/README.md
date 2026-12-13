@@ -165,7 +165,7 @@ Each is an optional override: set it on the page, a container or one badge. Unse
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--badge-neutral-subtle-bg` | `fill-secondary` | Neutral subtle: fill |
+| `--badge-neutral-subtle-bg` | `fill-tertiary` | Neutral subtle: fill (the quiet fill-tertiary, as a table header) |
 | `--badge-neutral-subtle-text` | `fg` | Neutral subtle: text and icon |
 | `--badge-neutral-solid-bg` | `bg-inverse` | Neutral solid: fill |
 | `--badge-neutral-solid-text` | `fg-inverse` | Neutral solid: text and icon |
