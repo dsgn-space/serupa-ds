@@ -216,11 +216,11 @@ describe('Table', () => {
     expect([f.borderTopWidth, f.fontWeight]).toEqual(['1px', '500']);
   });
 
-  test('size sm: 8px top and bottom; striped: every other row shaded with the quiet fill-tertiary, unchanged on hover; no aria-selected', async () => {
+  test('size sm: 8px top and bottom; striped: every other row shaded, unchanged on hover; no aria-selected', async () => {
     await setup();
     const rows = [...el('tsm').querySelectorAll('tbody tr')];
     expect(css(q('#tsm td')).paddingTop).toBe('8px');
-    await expect.poll(() => rows.map((x) => css(x).backgroundColor)).toEqual([NONE, bg('var(--fill-tertiary)'), NONE]);
+    await expect.poll(() => rows.map((x) => css(x).backgroundColor)).toEqual([NONE, bg('var(--fill-secondary)'), NONE]);
     expect(rows[0]!.hasAttribute('aria-selected')).toBe(false);
     await userEvent.hover(rows[0]!.querySelector('td')!);
     await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
