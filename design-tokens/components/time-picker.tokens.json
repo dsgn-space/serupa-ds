@@ -82,6 +82,16 @@
           }
         }
       },
+      "option-bg-pressed": {
+        "$type": "color",
+        "$value": "{color.fill}",
+        "$description": "An option while it's held down, one step past option-bg-active, as a Combobox option is.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--time-picker-option-bg-pressed"
+          }
+        }
+      },
       "option-indicator": {
         "$type": "color",
         "$value": "{color.fg}",

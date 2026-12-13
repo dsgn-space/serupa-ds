@@ -93,6 +93,30 @@
         }
       }
     },
+    "shadow": {
+      "panel-shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.elevation-overlay}",
+        "$description": "The rail's panel's shadow, as every other floating panel has.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--table-of-contents-panel-shadow"
+          }
+        }
+      }
+    },
+    "border": {
+      "panel-radius": {
+        "$type": "dimension",
+        "$value": "{radius.radius-surface}",
+        "$description": "The rail's panel's corners (8px), as every other floating panel's.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--table-of-contents-panel-radius"
+          }
+        }
+      }
+    },
     "spacing": {
       "panel-gap": {
         "$type": "dimension",

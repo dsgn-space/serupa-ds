@@ -133,6 +133,7 @@ Each is an optional override: set it on the page, a container or one select. The
 | `--select-picker-bg` | `bg-raised` | The list of options, where the browser draws it with the page's styles (appearance: base-select). |
 | `--select-picker-border` | `separator` | The list's border. |
 | `--select-option-bg-active` | `fill-secondary` | The option under the pointer or the keyboard, as Combobox's. |
+| `--select-option-bg-pressed` | `fill` | An option in the styled list while it's held down, one step past option-bg-active, as a Combobox option is. |
 | `--select-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
 | `--select-check` | `fg-accent` | The tick by the chosen option. |
 | `--select-group-label` | `fg-secondary` | A group's name over its options. |

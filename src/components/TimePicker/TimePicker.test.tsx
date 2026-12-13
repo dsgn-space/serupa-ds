@@ -45,6 +45,12 @@ function Ctl(props: { changes: string[]; setRef?: { set?: (v: string | null) => 
 const openTp = async () => { el('tp').focus(); await userEvent.keyboard('{ArrowDown}'); };
 
 describe('TimePicker', () => {
+  test('an option held down fills one step past the highlight (pressed), as a Combobox option does', async () => {
+    await render(<Meeting />);
+    await userEvent.click(button('tp'));
+    const o = listOf('tp').querySelector<HTMLElement>('[role=option]:not([aria-disabled="true"])')!;
+    expect(await press(o, () => css(o).backgroundColor)).toBe(color('var(--fill)'));
+  });
   test('the button draws the clock outlined, an open face like DatePicker\'s calendar beside it, not the filled solid disc', async () => {
     const screen = await render(<TimePicker aria-label="Start" />);
     const d = screen.getByRole('button').element().querySelector('svg path')!.getAttribute('d');

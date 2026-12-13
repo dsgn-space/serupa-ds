@@ -38,6 +38,11 @@ afterEach(() => { expect(errors).not.toHaveBeenCalled(); errors.mockRestore(); }
 const Wrap = ({ children }: { children: React.ReactNode }) => <SerupaProvider locale="en-US"><div style={{ width: '320px', display: 'flex', flexDirection: 'column', gap: '12px' }}>{children}</div></SerupaProvider>;
 
 describe('PhoneInput', () => {
+  test('a country held down in the list fills one step past the highlight (pressed), as a Combobox option does', async () => {
+    await render(<Wrap><PhoneInput id="hp" aria-label="Phone" defaultCountry="ID" /></Wrap>);
+    const o = (await options('hp')).find((x) => x.dataset.value === 'ID')!;   // the picked one, scrolled into view as the list opens
+    expect(await press(o, () => css(o).backgroundColor)).toBe(color('var(--fill)'));
+  });
   // The dialling code in the country button is in tabular figures, as the code beside it and the button are (+62 and
   // +44 take the same room).
   test('the dialling code shows in tabular figures, as the rest of the country button does', async () => {
