@@ -446,10 +446,20 @@
       "fill-pressed": {
         "$type": "number",
         "$value": 0.76,
-        "$description": "How much of the solid fill shows while held down (76% opacity), one step past hover.",
+        "$description": "How much of the solid fill stays while held down (76%, the rest black): the fill darkens, so its white text only gains contrast.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-fill-pressed"
+          }
+        }
+      },
+      "fill-layer-pressed": {
+        "$type": "color",
+        "$value": "{color.black}",
+        "$description": "What a solid fill is mixed with while held down (the rest past fill-pressed), so it darkens.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--button-fill-layer-pressed"
           }
         }
       },

@@ -318,7 +318,8 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | Token | Default | Use |
 | --- | --- | --- |
 | `--button-fill-hover` | `0.88` | How much of the solid fill shows on hover (88% opacity), as the plan sets it: the surface shows through, so the fill lightens a little. |
-| `--button-fill-pressed` | `0.76` | How much of the solid fill shows while held down (76% opacity), one step past hover. |
+| `--button-fill-pressed` | `0.76` | How much of the solid fill stays while held down (76%, the rest black): the fill darkens, so its white text only gains contrast. |
+| `--button-fill-layer-pressed` | `black` | What a solid fill is mixed with while held down (the rest past fill-pressed), so it darkens. |
 | `--button-ink-layer-hover` | `0.15` | On a photo or a colored band (onDark, onLight): how much of the ink an outline, secondary or ghost button lays over what is behind it on hover (15%). |
 | `--button-ink-layer-pressed` | `0.25` | On a photo or a colored band (onDark, onLight): how much of the ink an outline, secondary or ghost button lays over what is behind it while held (25%). |
 | `--button-ink-text-disabled` | `0.6` | On a photo or a colored band (onDark, onLight): how much of the ink a disabled button's text shows (60%). |

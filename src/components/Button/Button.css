@@ -61,11 +61,11 @@
 
 /* Variants */
 .srp-btn--primary { background-color: var(--button-primary-bg, var(--accent)); color: var(--button-primary-text, var(--fg-on-accent)); }
-/* A solid fill keeps its own color and darkens on hover (88% of it, the rest black) and pressed (80%), so its text
-   only gains contrast. A button given its own background (--button-primary-bg) does the same with that color. The on-dark and on-light buttons set their own steps in
+/* A solid fill keeps its own color: on hover it fades to 88% (the surface shows through), and held down it darkens
+   (76% of it, the rest black), so its text only gains contrast. A button given its own background (--button-primary-bg) does the same with that color. The on-dark and on-light buttons set their own steps in
    --srp-btn-hover and --srp-btn-pressed. */
 @media (hover: hover) { .srp-btn--primary:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--srp-btn-hover, color-mix(in srgb, var(--button-primary-bg, var(--accent)) calc(var(--button-fill-hover, 0.88) * 100%), transparent)); } }
-.srp-btn--primary:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--srp-btn-pressed, color-mix(in srgb, var(--button-primary-bg, var(--accent)) calc(var(--button-fill-pressed, 0.76) * 100%), transparent)); }
+.srp-btn--primary:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--srp-btn-pressed, color-mix(in srgb, var(--button-primary-bg, var(--accent)) calc(var(--button-fill-pressed, 0.76) * 100%), var(--button-fill-layer-pressed, var(--black)))); }
 
 .srp-btn--outline { background-color: var(--button-outline-bg, var(--fill-quaternary)); color: var(--button-outline-text, var(--fg)); border-color: var(--button-outline-border, var(--separator)); }   /* border-elevated: zinc-200 like border in light; in dark a step above the raised fill (border would match it and vanish) */
 @media (hover: hover) { .srp-btn--outline:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-outline-bg-hover, var(--fill-secondary)); } }
@@ -115,7 +115,7 @@
 /* stylelint-disable-next-line serupa/no-raw-value -- 100% turns the fill opacity token (a number) into the percentage color-mix() takes */
 @media (hover: hover) { .srp-btn--primary.srp-btn--destructive:hover:not(:disabled, [aria-disabled="true"]) { background-color: color-mix(in srgb, var(--button-destructive-primary-bg, var(--danger)) calc(var(--button-fill-hover, 0.88) * 100%), transparent); } }
 /* stylelint-disable-next-line serupa/no-raw-value -- 100% turns the fill opacity token (a number) into the percentage color-mix() takes */
-.srp-btn--primary.srp-btn--destructive:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: color-mix(in srgb, var(--button-destructive-primary-bg, var(--danger)) calc(var(--button-fill-pressed, 0.76) * 100%), transparent); }
+.srp-btn--primary.srp-btn--destructive:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: color-mix(in srgb, var(--button-destructive-primary-bg, var(--danger)) calc(var(--button-fill-pressed, 0.76) * 100%), var(--button-fill-layer-pressed, var(--black))); }
 .srp-btn--secondary.srp-btn--destructive { background-color: var(--button-destructive-secondary-bg, var(--fill-quaternary)); color: var(--button-destructive-secondary-text, var(--fg-danger)); border-color: var(--button-destructive-secondary-border, var(--danger)); }
 @media (hover: hover) { .srp-btn--secondary.srp-btn--destructive:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-destructive-secondary-bg-hover, var(--danger-subtle)); } }
 .srp-btn--secondary.srp-btn--destructive:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-destructive-secondary-bg-hover, var(--danger-subtle)); background-image: linear-gradient(var(--button-destructive-secondary-bg-pressed, var(--fill-secondary)), var(--button-destructive-secondary-bg-pressed, var(--fill-secondary))); color: var(--button-destructive-secondary-text, var(--fg-danger)); }

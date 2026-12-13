@@ -434,7 +434,7 @@ describe('Button', () => {
       <Button id="plainh">Plain</Button>
     </div>);
     const hovered = async (id: string) => { await userEvent.hover(el(id)); await eased(el(id)); await expect.poll(() => el(id).getAnimations().length).toBe(0); return getComputedStyle(el(id)).backgroundColor; };
-    // Its own color (not the theme's blue) at the plan's 88% opacity, in both themes.
+    // Its own color (not the theme's blue) at 88% opacity, in both themes.
     const own = color('color-mix(in srgb, var(--emerald-600) 88%, transparent)');
     expect([await hovered('own'), await hovered('own-d')]).toEqual([own, own]);
     expect(await hovered('plainh')).toBe(color('color-mix(in srgb, var(--accent) 88%, transparent)'));
@@ -519,8 +519,8 @@ describe('Button micro-interactions', () => {
     // A subtle hover held down takes fill-secondary over it (a layer), the rest a color of their own.
     const onSubtle = (c: string) => () => layered(color('var(--fill-secondary)'), color(`var(--${c}-subtle)`));
     const want: Record<string, string | (() => string)> = {
-      primary: 'color-mix(in srgb, var(--accent) 76%, transparent)', outline: 'var(--fill)', secondary: onSubtle('accent'), ghost: 'var(--fill)',
-      'primary-d': 'color-mix(in srgb, var(--danger) 76%, transparent)', 'outline-d': onSubtle('danger'), 'secondary-d': onSubtle('danger'), 'ghost-d': onSubtle('danger'),
+      primary: 'color-mix(in srgb, var(--accent) 76%, var(--black))', outline: 'var(--fill)', secondary: onSubtle('accent'), ghost: 'var(--fill)',
+      'primary-d': 'color-mix(in srgb, var(--danger) 76%, var(--black))', 'outline-d': onSubtle('danger'), 'secondary-d': onSubtle('danger'), 'ghost-d': onSubtle('danger'),
     };
     const hover: Record<string, string> = {
       primary: 'color-mix(in srgb, var(--accent) 88%, transparent)', outline: 'var(--fill-secondary)', secondary: 'var(--accent-subtle)', ghost: 'var(--fill-secondary)',
@@ -547,7 +547,7 @@ describe('Button micro-interactions', () => {
     expect(bad.slice(0, 12)).toEqual([]);
   });
 
-  test('press: a primary button given its own background shows it at 88% opacity on hover and 76% held, in light and dark themes; surface takes a stronger wash of its ink', async () => {
+  test('press: a primary button given its own background shows it at 88% opacity on hover (lighter) and darkened to 76% held (the rest black), in light and dark themes; surface takes a stronger wash of its ink', async () => {
     await render(<div>
       <div data-theme="blue-light"><Button id="own-l" style={vars({ '--button-primary-bg': '#0f766e' })}>Own</Button></div>
       <div data-theme="blue-dark"><Button id="own-d" style={vars({ '--button-primary-bg': '#0f766e' })}>Own</Button></div>
@@ -566,8 +566,8 @@ describe('Button micro-interactions', () => {
       return { ink, rest, hov, held };
     };
     const l = await fills('own-l'), d = await fills('own-d');
-    const at = (n: number) => color(`color-mix(in srgb, #0f766e ${n}%, transparent)`);
-    for (const s of [l, d]) expect([s.hov, s.held, contrast(s.ink, rgb(s.rest)) >= 4.5]).toEqual([at(88), at(76), true]);
+    const at = (n: number, rest: string) => color(`color-mix(in srgb, #0f766e ${n}%, ${rest})`);
+    for (const s of [l, d]) expect([s.hov, s.held, contrast(s.ink, rgb(s.rest)) >= 4.5]).toEqual([at(88, 'transparent'), at(76, 'var(--black)'), true]);
     const o = await fills('od'), p = await fills('odp');
     expect(new Set([o.rest, o.hov, o.held]).size).toBe(3);
     expect(new Set([p.rest, p.hov, p.held]).size).toBe(3);

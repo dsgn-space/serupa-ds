@@ -4,8 +4,8 @@
     "color": {
       "neutral-subtle-bg": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "Neutral subtle: fill",
+        "$value": "{color.fill-tertiary}",
+        "$description": "Neutral subtle: fill (the quiet fill-tertiary, as a table header)",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--badge-neutral-subtle-bg"
