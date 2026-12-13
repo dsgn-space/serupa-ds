@@ -31,7 +31,7 @@ export interface ChartProps extends Omit<React.HTMLAttributes<HTMLElement>, 'chi
       sequential or diverging scale (`scale`), for patterns across two dimensions, such as visits by weekday and hour. */
   type?: ChartType | undefined;
   /** With type 'heatmap': 'sequential' (default) shades from light (low) to dark (high), for amounts; 'diverging'
-      shades away from `midpoint` in two hues, red below and blue above, for change from a baseline. */
+      shades away from `midpoint` in two hues, orange below and blue above, for change from a baseline. */
   scale?: ChartScale | undefined;
   /** With type 'heatmap' and scale 'diverging': the value in the middle of the scale, shaded neutral. Default: 0. */
   midpoint?: number | undefined;

@@ -2,40 +2,40 @@
 @layer srp.tokens, srp.base, srp.components, srp.utilities;
 @layer srp.tokens {
 [data-theme="red-light"] {
-  --accent: var(--red-700);
+  --accent: var(--red-600);
   --fg-accent: var(--red-700);
   --fg-on-accent: var(--white);
-  --accent-subtle: #b91c1c14;
+  --accent-subtle: #dc262614;
   --srp-more-accent: var(--red-900);
   --srp-more-fg-accent: var(--red-900);
   --srp-more-fg-on-accent: var(--white);
   --srp-more-accent-subtle: #7f1d1d14;
 }
 [data-theme="red-dark"] {
-  --accent: #d13832;
+  --accent: var(--red-600);
   --fg-accent: var(--red-400);
   --fg-on-accent: var(--white);
-  --accent-subtle: #d1383233;
+  --accent-subtle: #dc262633;
   --srp-more-accent: var(--red-300);
   --srp-more-fg-accent: var(--red-300);
   --srp-more-fg-on-accent: var(--red-950);
   --srp-more-accent-subtle: #fca5a533;
 }
 :root[data-brand="red"]:not([data-theme]), [data-brand="red"]:not([data-theme]) {
-  --accent: light-dark(var(--red-700), #d13832);
+  --accent: var(--red-600);
   --fg-accent: light-dark(var(--red-700), var(--red-400));
   --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#b91c1c14, #d1383233);
+  --accent-subtle: light-dark(#dc262614, #dc262633);
   --srp-more-accent: light-dark(var(--red-900), var(--red-300));
   --srp-more-fg-accent: light-dark(var(--red-900), var(--red-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--red-950));
   --srp-more-accent-subtle: light-dark(#7f1d1d14, #fca5a533);
 }
 :is([data-theme^="red-"], [data-brand="red"]) [data-mode]:not([data-theme], [data-brand]) {
-  --accent: light-dark(var(--red-700), #d13832);
+  --accent: var(--red-600);
   --fg-accent: light-dark(var(--red-700), var(--red-400));
   --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#b91c1c14, #d1383233);
+  --accent-subtle: light-dark(#dc262614, #dc262633);
   --srp-more-accent: light-dark(var(--red-900), var(--red-300));
   --srp-more-fg-accent: light-dark(var(--red-900), var(--red-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--red-950));

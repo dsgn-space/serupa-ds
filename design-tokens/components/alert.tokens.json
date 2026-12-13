@@ -131,6 +131,26 @@
             "cssVar": "--alert-link"
           }
         }
+      },
+      "action-bg": {
+        "$type": "color",
+        "$value": "{color.bg-raised}",
+        "$description": "The background of a secondary action button: the surface behind the alert, so the brand-colored label keeps 4.5:1 on every status tint.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--alert-action-bg"
+          }
+        }
+      },
+      "action-bg-hover": {
+        "$type": "color",
+        "$value": "{color.accent-subtle}",
+        "$description": "The brand tint laid over a hovered secondary action's background.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--alert-action-bg-hover"
+          }
+        }
       }
     },
     "opacity": {

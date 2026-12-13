@@ -31,10 +31,10 @@
 .srp-chart__zero, .srp-chart__baseline { stroke: var(--chart-axis-line, var(--srp-chart-fc-text, var(--separator-strong))); stroke-width: var(--stroke-width-1); shape-rendering: crispEdges; }
 .srp-chart__cursor { stroke: var(--chart-axis-line, var(--srp-chart-fc-text, var(--separator-strong))); stroke-width: var(--stroke-width-1); stroke-dasharray: var(--srp-chart-dash); pointer-events: none; }
 
-.srp-chart--s1 { --srp-chart-color: var(--chart-series-1, var(--blue)); } .srp-chart--s2 { --srp-chart-color: var(--chart-series-2, var(--orange)); }
-.srp-chart--s3 { --srp-chart-color: var(--chart-series-3, var(--fuchsia)); } .srp-chart--s4 { --srp-chart-color: var(--chart-series-4, var(--emerald)); }
-.srp-chart--s5 { --srp-chart-color: var(--chart-series-5, var(--indigo)); } .srp-chart--s6 { --srp-chart-color: var(--chart-series-6, var(--red)); }
-.srp-chart--s7 { --srp-chart-color: var(--chart-series-7, var(--sky)); } .srp-chart--s8 { --srp-chart-color: var(--chart-series-8, var(--amber)); }
+.srp-chart--s1 { --srp-chart-color: var(--chart-series-1, var(--blue)); } .srp-chart--s2 { --srp-chart-color: var(--chart-series-2, var(--red)); }
+.srp-chart--s3 { --srp-chart-color: var(--chart-series-3, var(--fuchsia)); } .srp-chart--s4 { --srp-chart-color: var(--chart-series-4, var(--green)); }
+.srp-chart--s5 { --srp-chart-color: var(--chart-series-5, var(--indigo)); } .srp-chart--s6 { --srp-chart-color: var(--chart-series-6, var(--orange)); }
+.srp-chart--s7 { --srp-chart-color: var(--chart-series-7, var(--violet)); } .srp-chart--s8 { --srp-chart-color: var(--chart-series-8, var(--pink)); }
 .srp-chart__line { fill: none; stroke: var(--srp-chart-color); stroke-width: var(--chart-line-width, var(--stroke-width-2)); stroke-linejoin: round; stroke-linecap: round; }
 /* Markers and bars sit on a ring of the gap color, so neighbours never touch (CH1: they're 1.7:1 apart, the gap 3:1). */
 .srp-chart__marker, .srp-chart__bar:not([fill]) { fill: var(--srp-chart-color); }
@@ -57,9 +57,9 @@
 .srp-chart__cell--s3 { --srp-chart-cell: color-mix(in srgb, var(--chart-sequential, var(--srp-chart-fc-scale, var(--blue))) calc(var(--chart-shade-3, 0.6) * 100%), transparent); }
 .srp-chart__cell--s4 { --srp-chart-cell: color-mix(in srgb, var(--chart-sequential, var(--srp-chart-fc-scale, var(--blue))) calc(var(--chart-shade-4, 0.8) * 100%), transparent); }
 .srp-chart__cell--s5 { --srp-chart-cell: color-mix(in srgb, var(--chart-sequential, var(--srp-chart-fc-scale, var(--blue))) calc(var(--chart-shade-5, 1) * 100%), transparent); }
-.srp-chart__cell--d1 { --srp-chart-cell: color-mix(in srgb, var(--chart-diverging-low, var(--srp-chart-fc-scale, var(--red))) calc(var(--chart-shade-5, 1) * 100%), transparent); }
-.srp-chart__cell--d2 { --srp-chart-cell: color-mix(in srgb, var(--chart-diverging-low, var(--srp-chart-fc-scale, var(--red))) calc(var(--chart-shade-3, 0.6) * 100%), transparent); }
-.srp-chart__cell--d3 { --srp-chart-cell: color-mix(in srgb, var(--chart-diverging-low, var(--srp-chart-fc-scale, var(--red))) calc(var(--chart-shade-2, 0.4) * 100%), transparent); }
+.srp-chart__cell--d1 { --srp-chart-cell: color-mix(in srgb, var(--chart-diverging-low, var(--srp-chart-fc-scale, var(--orange))) calc(var(--chart-shade-5, 1) * 100%), transparent); }
+.srp-chart__cell--d2 { --srp-chart-cell: color-mix(in srgb, var(--chart-diverging-low, var(--srp-chart-fc-scale, var(--orange))) calc(var(--chart-shade-3, 0.6) * 100%), transparent); }
+.srp-chart__cell--d3 { --srp-chart-cell: color-mix(in srgb, var(--chart-diverging-low, var(--srp-chart-fc-scale, var(--orange))) calc(var(--chart-shade-2, 0.4) * 100%), transparent); }
 .srp-chart__cell--d4 { --srp-chart-cell: var(--chart-diverging-middle, var(--srp-chart-fc-middle, var(--fill-secondary))); }
 .srp-chart__cell--d5 { --srp-chart-cell: color-mix(in srgb, var(--chart-diverging-high, var(--srp-chart-fc-scale, var(--blue))) calc(var(--chart-shade-2, 0.4) * 100%), transparent); }
 .srp-chart__cell--d6 { --srp-chart-cell: color-mix(in srgb, var(--chart-diverging-high, var(--srp-chart-fc-scale, var(--blue))) calc(var(--chart-shade-3, 0.6) * 100%), transparent); }

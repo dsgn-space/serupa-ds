@@ -53,7 +53,7 @@ While the pointer is over a category or a point has focus, a tooltip beside it l
 - Pass `formatValue` for money, percentages or units, so the axis, the tooltip, the table and what's read out all say "$1.2M" the same way.
 - `stacked` stands each area on the one before it, so the top line is the total. A point still says its own value.
 - A donut draws the first series only, and only its values above zero. Each slice is named with its value and its share ("Search: 4,200 (42%)").
-- A heatmap shades each value in one of five steps of the sequential ramp (blue at 20%, 40%, 60%, 80% and 100%), equal parts of the way from its lowest value to its highest. With `scale="diverging"` it uses seven steps of the diverging ramp (red at 100%, 60% and 40%, then `fill-secondary`, then blue at 40%, 60% and 100%): the middle one is neutral around `midpoint` (0 by default), red below it and blue above, as far each way as the value furthest from it. Each row is a series, so it takes up to 64, and its height is 32px a row unless you set `height`. A missing value is an empty cell with a dashed edge.
+- A heatmap shades each value in one of five steps of the sequential ramp (blue at 20%, 40%, 60%, 80% and 100%), equal parts of the way from its lowest value to its highest. With `scale="diverging"` it uses seven steps of the diverging ramp (orange at 100%, 60% and 40%, then `fill-secondary`, then blue at 40%, 60% and 100%): the middle one is neutral around `midpoint` (0 by default), orange below it and blue above, as far each way as the value furthest from it. Each row is a series, so it takes up to 64, and its height is 32px a row unless you set `height`. A missing value is an empty cell with a dashed edge.
 - Bars and areas always start at zero. A line starts at zero too, unless its values sit so far from it that zero would flatten them.
 - Put it in a [Card](../Card/README.md) for a dashboard tile. It takes its box's width and the `height` you give it (240px by default).
 
@@ -133,13 +133,13 @@ Each is an optional override: set it on the page, a container or one Chart. The 
 | `--chart-tip-bg` | `bg-raised` | The tooltip's background. |
 | `--chart-tip-text` | `fg` | The tooltip's text (4.5:1 on tip-bg). |
 | `--chart-series-1` | `blue` | Series 1's line, markers and bars. Unset, the system color blue. |
-| `--chart-series-2` | `orange` | Series 2's line, markers and bars. Unset, the system color orange. |
+| `--chart-series-2` | `red` | Series 2's line, markers and bars. Unset, the system color red. |
 | `--chart-series-3` | `fuchsia` | Series 3's line, markers and bars. Unset, the system color fuchsia. |
-| `--chart-series-4` | `emerald` | Series 4's line, markers and bars. Unset, the system color emerald. |
+| `--chart-series-4` | `green` | Series 4's line, markers and bars. Unset, the system color green. |
 | `--chart-series-5` | `indigo` | Series 5's line, markers and bars. Unset, the system color indigo. |
-| `--chart-series-6` | `red` | Series 6's line, markers and bars. Unset, the system color red. |
-| `--chart-series-7` | `sky` | Series 7's line, markers and bars. Unset, the system color sky. |
-| `--chart-series-8` | `amber` | Series 8's line, markers and bars. Unset, the system color amber. |
+| `--chart-series-6` | `orange` | Series 6's line, markers and bars. Unset, the system color orange. |
+| `--chart-series-7` | `violet` | Series 7's line, markers and bars. Unset, the system color violet. |
+| `--chart-series-8` | `pink` | Series 8's line, markers and bars. Unset, the system color pink. |
 | `--chart-grid-line` | `separator` | The grid lines: separator. |
 | `--chart-axis-line` | `separator-strong` | The zero line, the baseline and the hover cursor: separator-strong, soft as the grid is; the labels and the marks carry the values. |
 | `--chart-label-text` | `fg-secondary` | The axis labels and the legend: fg-secondary (4.5:1 on the surface). |
@@ -148,7 +148,7 @@ Each is an optional override: set it on the page, a container or one Chart. The 
 | `--chart-tip-border` | `separator` | The tooltip's border. |
 | `--chart-tip-muted` | `fg-secondary` | A series' name in the tooltip (4.5:1 on tip-bg). |
 | `--chart-sequential` | `blue` | The sequential scale's color: a heatmap cell shows it at the shade of its step (shade-1 to shade-5). |
-| `--chart-diverging-low` | `red` | The diverging scale's color below the midpoint, at shade-5, shade-3 and shade-2 for steps 1 to 3. |
+| `--chart-diverging-low` | `orange` | The diverging scale's color below the midpoint, at shade-5, shade-3 and shade-2 for steps 1 to 3. |
 | `--chart-diverging-middle` | `fill-secondary` | The diverging scale's middle step, around the midpoint: fill-secondary. |
 | `--chart-diverging-high` | `blue` | The diverging scale's color above the midpoint, at shade-2, shade-3 and shade-5 for steps 5 to 7. |
 

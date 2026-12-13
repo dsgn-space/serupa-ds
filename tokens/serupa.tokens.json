@@ -1102,38 +1102,38 @@
         "com.serupa": {
           "themes": {
             "blue-dark": "#2b6af2",
-            "red-light": "{red-700}",
-            "red-dark": "#d13832",
-            "orange-light": "{orange-700}",
-            "orange-dark": "#c94817",
-            "amber-light": "{amber-700}",
-            "amber-dark": "#bb5915",
-            "yellow-light": "{yellow-500}",
+            "red-light": "{red-600}",
+            "red-dark": "{red-600}",
+            "orange-light": "{orange-600}",
+            "orange-dark": "{orange-600}",
+            "amber-light": "{amber-500}",
+            "amber-dark": "{amber-500}",
+            "yellow-light": "{yellow-400}",
             "yellow-dark": "{yellow-400}",
-            "lime-light": "{lime-700}",
-            "lime-dark": "#538219",
-            "green-light": "{green-700}",
-            "green-dark": "#1f8643",
-            "emerald-light": "{emerald-700}",
-            "emerald-dark": "#18815f",
-            "teal-light": "{teal-700}",
-            "teal-dark": "#1e7e76",
-            "cyan-light": "{cyan-700}",
-            "cyan-dark": "#1b7b97",
-            "sky-light": "{sky-700}",
-            "sky-dark": "#1e77b0",
+            "lime-light": "{lime-500}",
+            "lime-dark": "{lime-500}",
+            "green-light": "{green-600}",
+            "green-dark": "{green-600}",
+            "emerald-light": "{emerald-500}",
+            "emerald-dark": "{emerald-500}",
+            "teal-light": "{teal-500}",
+            "teal-dark": "{teal-500}",
+            "cyan-light": "{cyan-500}",
+            "cyan-dark": "{cyan-500}",
+            "sky-light": "{sky-500}",
+            "sky-dark": "{sky-500}",
             "indigo-light": "{indigo-600}",
             "indigo-dark": "#5d5afa",
             "violet-light": "{violet-600}",
             "violet-dark": "#8648fa",
             "purple-light": "{purple-600}",
             "purple-dark": "#9a3cf2",
-            "fuchsia-light": "{fuchsia-700}",
-            "fuchsia-dark": "#b636c3",
-            "pink-light": "{pink-700}",
-            "pink-dark": "#d02f6b",
-            "rose-light": "{rose-700}",
-            "rose-dark": "#d4304d"
+            "fuchsia-light": "{fuchsia-600}",
+            "fuchsia-dark": "{fuchsia-600}",
+            "pink-light": "{pink-500}",
+            "pink-dark": "{pink-500}",
+            "rose-light": "{rose-600}",
+            "rose-dark": "{rose-600}"
           },
           "contrastMore": {
             "blue-light": "{blue-800}",
@@ -1176,42 +1176,6 @@
               "from": "{color.blue-600}",
               "by": 0.02
             },
-            "red-dark": {
-              "from": "{color.red-700}",
-              "by": 0.0665
-            },
-            "orange-dark": {
-              "from": "{color.orange-700}",
-              "by": 0.02
-            },
-            "amber-dark": {
-              "from": "{color.amber-700}",
-              "by": 0.02
-            },
-            "lime-dark": {
-              "from": "{color.lime-700}",
-              "by": 0.02
-            },
-            "green-dark": {
-              "from": "{color.green-700}",
-              "by": 0.02
-            },
-            "emerald-dark": {
-              "from": "{color.emerald-700}",
-              "by": 0.0285
-            },
-            "teal-dark": {
-              "from": "{color.teal-700}",
-              "by": 0.027
-            },
-            "cyan-dark": {
-              "from": "{color.cyan-700}",
-              "by": 0.022
-            },
-            "sky-dark": {
-              "from": "{color.sky-700}",
-              "by": 0.0455
-            },
             "indigo-dark": {
               "from": "{color.indigo-600}",
               "by": 0.058
@@ -1223,18 +1187,6 @@
             "purple-dark": {
               "from": "{color.purple-600}",
               "by": 0.022
-            },
-            "fuchsia-dark": {
-              "from": "{color.fuchsia-700}",
-              "by": 0.0595
-            },
-            "pink-dark": {
-              "from": "{color.pink-700}",
-              "by": 0.0495
-            },
-            "rose-dark": {
-              "from": "{color.rose-700}",
-              "by": 0.06
             }
           }
         }
@@ -1323,31 +1275,31 @@
     "fg-on-accent": {
       "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. Text on `accent`: white, or dark on yellow.",
+      "$description": "Alias. Text on `accent`: white, or black on the bright brands where white is under 4.5:1 (orange, amber, lime, green, emerald, teal, cyan, sky, pink; yellow-950 on yellow).",
       "$extensions": {
         "com.serupa": {
           "themes": {
             "blue-dark": "{white}",
             "red-light": "{white}",
             "red-dark": "{white}",
-            "orange-light": "{white}",
-            "orange-dark": "{white}",
-            "amber-light": "{white}",
-            "amber-dark": "{white}",
+            "orange-light": "{black}",
+            "orange-dark": "{black}",
+            "amber-light": "{black}",
+            "amber-dark": "{black}",
             "yellow-light": "{yellow-950}",
             "yellow-dark": "{yellow-950}",
-            "lime-light": "{white}",
-            "lime-dark": "{white}",
-            "green-light": "{white}",
-            "green-dark": "{white}",
-            "emerald-light": "{white}",
-            "emerald-dark": "{white}",
-            "teal-light": "{white}",
-            "teal-dark": "{white}",
-            "cyan-light": "{white}",
-            "cyan-dark": "{white}",
-            "sky-light": "{white}",
-            "sky-dark": "{white}",
+            "lime-light": "{black}",
+            "lime-dark": "{black}",
+            "green-light": "{black}",
+            "green-dark": "{black}",
+            "emerald-light": "{black}",
+            "emerald-dark": "{black}",
+            "teal-light": "{black}",
+            "teal-dark": "{black}",
+            "cyan-light": "{black}",
+            "cyan-dark": "{black}",
+            "sky-light": "{black}",
+            "sky-dark": "{black}",
             "indigo-light": "{white}",
             "indigo-dark": "{white}",
             "violet-light": "{white}",
@@ -1356,8 +1308,8 @@
             "purple-dark": "{white}",
             "fuchsia-light": "{white}",
             "fuchsia-dark": "{white}",
-            "pink-light": "{white}",
-            "pink-dark": "{white}",
+            "pink-light": "{black}",
+            "pink-dark": "{black}",
             "rose-light": "{white}",
             "rose-dark": "{white}"
           },
@@ -1417,38 +1369,38 @@
         "com.serupa": {
           "themes": {
             "blue-dark": "#2b6af233",
-            "red-light": "#b91c1c14",
-            "red-dark": "#d1383233",
-            "orange-light": "#c2410c14",
-            "orange-dark": "#c9481733",
-            "amber-light": "#b4530914",
-            "amber-dark": "#bb591533",
-            "yellow-light": "#eab30814",
+            "red-light": "#dc262614",
+            "red-dark": "#dc262633",
+            "orange-light": "#ea580c14",
+            "orange-dark": "#ea580c33",
+            "amber-light": "#f59e0b14",
+            "amber-dark": "#f59e0b33",
+            "yellow-light": "#facc1514",
             "yellow-dark": "#facc1533",
-            "lime-light": "#4d7c0f14",
-            "lime-dark": "#53821933",
-            "green-light": "#15803d14",
-            "green-dark": "#1f864333",
-            "emerald-light": "#04785714",
-            "emerald-dark": "#18815f33",
-            "teal-light": "#0f766e14",
-            "teal-dark": "#1e7e7633",
-            "cyan-light": "#0e749014",
-            "cyan-dark": "#1b7b9733",
-            "sky-light": "#0369a114",
-            "sky-dark": "#1e77b033",
+            "lime-light": "#84cc1614",
+            "lime-dark": "#84cc1633",
+            "green-light": "#16a34a14",
+            "green-dark": "#16a34a33",
+            "emerald-light": "#10b98114",
+            "emerald-dark": "#10b98133",
+            "teal-light": "#14b8a614",
+            "teal-dark": "#14b8a633",
+            "cyan-light": "#06b6d414",
+            "cyan-dark": "#06b6d433",
+            "sky-light": "#0ea5e914",
+            "sky-dark": "#0ea5e933",
             "indigo-light": "#4f46e514",
             "indigo-dark": "#5d5afa33",
             "violet-light": "#7c3aed14",
             "violet-dark": "#8648fa33",
             "purple-light": "#9333ea14",
             "purple-dark": "#9a3cf233",
-            "fuchsia-light": "#a21caf14",
-            "fuchsia-dark": "#b636c333",
-            "pink-light": "#be185d14",
-            "pink-dark": "#d02f6b33",
-            "rose-light": "#be123c14",
-            "rose-dark": "#d4304d33"
+            "fuchsia-light": "#c026d314",
+            "fuchsia-dark": "#c026d333",
+            "pink-light": "#ec489914",
+            "pink-dark": "#ec489933",
+            "rose-light": "#e11d4814",
+            "rose-dark": "#e11d4833"
           },
           "contrastMore": {
             "blue-light": "#1e40af14",
@@ -1496,11 +1448,11 @@
     },
     "danger": {
       "$type": "color",
-      "$value": "{color.red-700}",
+      "$value": "{color.red-600}",
       "$description": "Alias. The danger fill: the same values as the red system color, so a status fill and a red Badge or chart series match.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#d13832",
+          "dark": "{red-600}",
           "contrastMore": {
             "light": "{red-800}",
             "dark": "#d13832"
@@ -1510,28 +1462,28 @@
     },
     "success": {
       "$type": "color",
-      "$value": "{color.green-700}",
+      "$value": "{color.green-600}",
       "$description": "Alias. The success fill: the same values as the green system color, so a status fill and a green Badge or chart series match.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#1f8643",
+          "dark": "{green-600}",
           "contrastMore": {
-            "light": "{green-800}",
-            "dark": "#1f8643"
+            "light": "{green-600}",
+            "dark": "{green-600}"
           }
         }
       }
     },
     "warning": {
       "$type": "color",
-      "$value": "{color.amber-700}",
+      "$value": "{color.orange-600}",
       "$description": "Alias. The warning fill: the same values as the amber system color, so a status fill and a amber Badge or chart series match.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#bb5915",
+          "dark": "{orange-600}",
           "contrastMore": {
-            "light": "{amber-800}",
-            "dark": "#bb5915"
+            "light": "{orange-600}",
+            "dark": "{orange-600}"
           }
         }
       }
@@ -1555,17 +1507,17 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.7255,
-          0.1098,
-          0.1098
+          0.8627,
+          0.149,
+          0.149
         ],
-        "hex": "#b91c1c",
+        "hex": "#dc2626",
         "alpha": 0.078
       },
       "$description": "Alias. The danger tint: a danger Alert, ErrorSummary, IconTile or event. danger at 8% in light and 20% in dark; text on it is fg-danger or fg.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#d1383233",
+          "dark": "#dc262633",
           "contrastMore": {
             "light": "#991b1b14",
             "dark": "#d1383233"
@@ -1583,20 +1535,20 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.0824,
-          0.502,
-          0.2392
+          0.0863,
+          0.6392,
+          0.2902
         ],
-        "hex": "#15803d",
+        "hex": "#16a34a",
         "alpha": 0.078
       },
       "$description": "Alias. The success tint: a success Alert, IconTile or event. success at 8% in light and 20% in dark; text on it is fg-success or fg.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#1f864333",
+          "dark": "#16a34a33",
           "contrastMore": {
-            "light": "#16653414",
-            "dark": "#1f864333"
+            "light": "#16a34a14",
+            "dark": "#16a34a33"
           },
           "tint": {
             "of": "{color.success}",
@@ -1611,20 +1563,20 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.7059,
-          0.3255,
-          0.0353
+          0.9176,
+          0.3451,
+          0.0471
         ],
-        "hex": "#b45309",
+        "hex": "#ea580c",
         "alpha": 0.078
       },
       "$description": "Alias. The warning tint: a warning Alert, IconTile, event, Stepper step, and Highlight's mark. warning at 8% in light and 20% in dark; text on it is fg-warning or fg.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#bb591533",
+          "dark": "#ea580c33",
           "contrastMore": {
-            "light": "#92400e14",
-            "dark": "#bb591533"
+            "light": "#ea580c14",
+            "dark": "#ea580c33"
           },
           "tint": {
             "of": "{color.warning}",
@@ -1710,11 +1662,11 @@
     },
     "red": {
       "$type": "color",
-      "$value": "{color.red-700}",
+      "$value": "{color.red-600}",
       "$description": "System color. Red as a fill, light and dark, with white text on it at 4.5:1 or more. The red brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#d13832",
+          "dark": "{red-600}",
           "contrastMore": {
             "light": "{red-800}",
             "dark": "#d13832"
@@ -1724,41 +1676,41 @@
     },
     "orange": {
       "$type": "color",
-      "$value": "{color.orange-700}",
+      "$value": "{color.orange-600}",
       "$description": "System color. Orange as a fill, light and dark, with white text on it at 4.5:1 or more. The orange brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#c94817",
+          "dark": "{orange-600}",
           "contrastMore": {
-            "light": "{orange-800}",
-            "dark": "#c94817"
+            "light": "{orange-600}",
+            "dark": "{orange-600}"
           }
         }
       }
     },
     "amber": {
       "$type": "color",
-      "$value": "{color.amber-700}",
+      "$value": "{color.amber-500}",
       "$description": "System color. Amber as a fill, light and dark, with white text on it at 4.5:1 or more. The amber brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#bb5915",
+          "dark": "{amber-500}",
           "contrastMore": {
-            "light": "{amber-800}",
-            "dark": "#bb5915"
+            "light": "{amber-500}",
+            "dark": "{amber-500}"
           }
         }
       }
     },
     "yellow": {
       "$type": "color",
-      "$value": "{color.yellow-500}",
+      "$value": "{color.yellow-400}",
       "$description": "System color. Yellow as a fill, light and dark, with dark text (#422006) on it at 4.5:1 or more. The yellow brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
           "dark": "{yellow-400}",
           "contrastMore": {
-            "light": "{yellow-600}",
+            "light": "{yellow-400}",
             "dark": "{yellow-400}"
           }
         }
@@ -1766,84 +1718,84 @@
     },
     "lime": {
       "$type": "color",
-      "$value": "{color.lime-700}",
+      "$value": "{color.lime-500}",
       "$description": "System color. Lime as a fill, light and dark, with white text on it at 4.5:1 or more. The lime brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#538219",
+          "dark": "{lime-500}",
           "contrastMore": {
-            "light": "{lime-800}",
-            "dark": "#538219"
+            "light": "{lime-500}",
+            "dark": "{lime-500}"
           }
         }
       }
     },
     "green": {
       "$type": "color",
-      "$value": "{color.green-700}",
+      "$value": "{color.green-600}",
       "$description": "System color. Green as a fill, light and dark, with white text on it at 4.5:1 or more. The green brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#1f8643",
+          "dark": "{green-600}",
           "contrastMore": {
-            "light": "{green-800}",
-            "dark": "#1f8643"
+            "light": "{green-600}",
+            "dark": "{green-600}"
           }
         }
       }
     },
     "emerald": {
       "$type": "color",
-      "$value": "{color.emerald-700}",
+      "$value": "{color.emerald-500}",
       "$description": "System color. Emerald as a fill, light and dark, with white text on it at 4.5:1 or more. The emerald brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#18815f",
+          "dark": "{emerald-500}",
           "contrastMore": {
-            "light": "{emerald-800}",
-            "dark": "#18815f"
+            "light": "{emerald-500}",
+            "dark": "{emerald-500}"
           }
         }
       }
     },
     "teal": {
       "$type": "color",
-      "$value": "{color.teal-700}",
+      "$value": "{color.teal-500}",
       "$description": "System color. Teal as a fill, light and dark, with white text on it at 4.5:1 or more. The teal brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#1e7e76",
+          "dark": "{teal-500}",
           "contrastMore": {
-            "light": "{teal-800}",
-            "dark": "#1e7e76"
+            "light": "{teal-500}",
+            "dark": "{teal-500}"
           }
         }
       }
     },
     "cyan": {
       "$type": "color",
-      "$value": "{color.cyan-700}",
+      "$value": "{color.cyan-500}",
       "$description": "System color. Cyan as a fill, light and dark, with white text on it at 4.5:1 or more. The cyan brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#1b7b97",
+          "dark": "{cyan-500}",
           "contrastMore": {
-            "light": "{cyan-800}",
-            "dark": "#1b7b97"
+            "light": "{cyan-500}",
+            "dark": "{cyan-500}"
           }
         }
       }
     },
     "sky": {
       "$type": "color",
-      "$value": "{color.sky-700}",
+      "$value": "{color.sky-500}",
       "$description": "System color. Sky as a fill, light and dark, with white text on it at 4.5:1 or more. The sky brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#1e77b0",
+          "dark": "{sky-500}",
           "contrastMore": {
-            "light": "{sky-800}",
-            "dark": "#1e77b0"
+            "light": "{sky-500}",
+            "dark": "{sky-500}"
           }
         }
       }
@@ -1906,11 +1858,11 @@
     },
     "fuchsia": {
       "$type": "color",
-      "$value": "{color.fuchsia-700}",
+      "$value": "{color.fuchsia-600}",
       "$description": "System color. Fuchsia as a fill, light and dark, with white text on it at 4.5:1 or more. The fuchsia brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#b636c3",
+          "dark": "{fuchsia-600}",
           "contrastMore": {
             "light": "{fuchsia-800}",
             "dark": "#b636c3"
@@ -1920,25 +1872,25 @@
     },
     "pink": {
       "$type": "color",
-      "$value": "{color.pink-700}",
+      "$value": "{color.pink-500}",
       "$description": "System color. Pink as a fill, light and dark, with white text on it at 4.5:1 or more. The pink brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#d02f6b",
+          "dark": "{pink-500}",
           "contrastMore": {
-            "light": "{pink-800}",
-            "dark": "#d02f6b"
+            "light": "{pink-500}",
+            "dark": "{pink-500}"
           }
         }
       }
     },
     "rose": {
       "$type": "color",
-      "$value": "{color.rose-700}",
+      "$value": "{color.rose-600}",
       "$description": "System color. Rose as a fill, light and dark, with white text on it at 4.5:1 or more. The rose brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#d4304d",
+          "dark": "{rose-600}",
           "contrastMore": {
             "light": "{rose-800}",
             "dark": "#d4304d"

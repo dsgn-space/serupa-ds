@@ -2,40 +2,40 @@
 @layer srp.tokens, srp.base, srp.components, srp.utilities;
 @layer srp.tokens {
 [data-theme="green-light"] {
-  --accent: var(--green-700);
+  --accent: var(--green-600);
   --fg-accent: var(--green-700);
-  --fg-on-accent: var(--white);
-  --accent-subtle: #15803d14;
+  --fg-on-accent: var(--black);
+  --accent-subtle: #16a34a14;
   --srp-more-accent: var(--green-900);
   --srp-more-fg-accent: var(--green-900);
   --srp-more-fg-on-accent: var(--white);
   --srp-more-accent-subtle: #14532d14;
 }
 [data-theme="green-dark"] {
-  --accent: #1f8643;
+  --accent: var(--green-600);
   --fg-accent: var(--green-400);
-  --fg-on-accent: var(--white);
-  --accent-subtle: #1f864333;
+  --fg-on-accent: var(--black);
+  --accent-subtle: #16a34a33;
   --srp-more-accent: var(--green-300);
   --srp-more-fg-accent: var(--green-300);
   --srp-more-fg-on-accent: var(--green-950);
   --srp-more-accent-subtle: #86efac33;
 }
 :root[data-brand="green"]:not([data-theme]), [data-brand="green"]:not([data-theme]) {
-  --accent: light-dark(var(--green-700), #1f8643);
+  --accent: var(--green-600);
   --fg-accent: light-dark(var(--green-700), var(--green-400));
-  --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#15803d14, #1f864333);
+  --fg-on-accent: var(--black);
+  --accent-subtle: light-dark(#16a34a14, #16a34a33);
   --srp-more-accent: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-accent: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--green-950));
   --srp-more-accent-subtle: light-dark(#14532d14, #86efac33);
 }
 :is([data-theme^="green-"], [data-brand="green"]) [data-mode]:not([data-theme], [data-brand]) {
-  --accent: light-dark(var(--green-700), #1f8643);
+  --accent: var(--green-600);
   --fg-accent: light-dark(var(--green-700), var(--green-400));
-  --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#15803d14, #1f864333);
+  --fg-on-accent: var(--black);
+  --accent-subtle: light-dark(#16a34a14, #16a34a33);
   --srp-more-accent: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-accent: light-dark(var(--green-900), var(--green-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--green-950));

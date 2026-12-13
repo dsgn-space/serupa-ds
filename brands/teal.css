@@ -2,40 +2,40 @@
 @layer srp.tokens, srp.base, srp.components, srp.utilities;
 @layer srp.tokens {
 [data-theme="teal-light"] {
-  --accent: var(--teal-700);
+  --accent: var(--teal-500);
   --fg-accent: var(--teal-700);
-  --fg-on-accent: var(--white);
-  --accent-subtle: #0f766e14;
+  --fg-on-accent: var(--black);
+  --accent-subtle: #14b8a614;
   --srp-more-accent: var(--teal-800);
   --srp-more-fg-accent: var(--teal-800);
   --srp-more-fg-on-accent: var(--white);
   --srp-more-accent-subtle: #115e5914;
 }
 [data-theme="teal-dark"] {
-  --accent: #1e7e76;
+  --accent: var(--teal-500);
   --fg-accent: var(--teal-400);
-  --fg-on-accent: var(--white);
-  --accent-subtle: #1e7e7633;
+  --fg-on-accent: var(--black);
+  --accent-subtle: #14b8a633;
   --srp-more-accent: var(--teal-300);
   --srp-more-fg-accent: var(--teal-300);
   --srp-more-fg-on-accent: var(--teal-950);
   --srp-more-accent-subtle: #5eead433;
 }
 :root[data-brand="teal"]:not([data-theme]), [data-brand="teal"]:not([data-theme]) {
-  --accent: light-dark(var(--teal-700), #1e7e76);
+  --accent: var(--teal-500);
   --fg-accent: light-dark(var(--teal-700), var(--teal-400));
-  --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#0f766e14, #1e7e7633);
+  --fg-on-accent: var(--black);
+  --accent-subtle: light-dark(#14b8a614, #14b8a633);
   --srp-more-accent: light-dark(var(--teal-800), var(--teal-300));
   --srp-more-fg-accent: light-dark(var(--teal-800), var(--teal-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--teal-950));
   --srp-more-accent-subtle: light-dark(#115e5914, #5eead433);
 }
 :is([data-theme^="teal-"], [data-brand="teal"]) [data-mode]:not([data-theme], [data-brand]) {
-  --accent: light-dark(var(--teal-700), #1e7e76);
+  --accent: var(--teal-500);
   --fg-accent: light-dark(var(--teal-700), var(--teal-400));
-  --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#0f766e14, #1e7e7633);
+  --fg-on-accent: var(--black);
+  --accent-subtle: light-dark(#14b8a614, #14b8a633);
   --srp-more-accent: light-dark(var(--teal-800), var(--teal-300));
   --srp-more-fg-accent: light-dark(var(--teal-800), var(--teal-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--teal-950));

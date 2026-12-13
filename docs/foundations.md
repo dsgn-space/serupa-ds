@@ -41,30 +41,32 @@ Every theme shares **one set of foundations**: the same palette, type, spacing s
 | Brand | `accent` in light | `accent` in dark | `fg-accent` in dark |
 | --- | --- | --- | --- |
 | `blue` *(default)* | `blue-600` | `#2b6af2` | `blue-400` |
-| `red` | `red-700` | `#d13832` | `red-400` |
-| `orange` | `orange-700` | `#c94817` | `orange-400` |
-| `amber` | `amber-700` | `#bb5915` | `amber-400` |
-| `yellow` | `yellow-500`, under `yellow-950` text, in a `yellow-700` edge | `yellow-400`, under `yellow-950` text | `yellow-400` |
-| `lime` | `lime-700` | `#538219` | `lime-400` |
-| `green` | `green-700` | `#1f8643` | `green-400` |
-| `emerald` | `emerald-700` | `#18815f` | `emerald-400` |
-| `teal` | `teal-700` | `#1e7e76` | `teal-400` |
-| `cyan` | `cyan-700` | `#1b7b97` | `cyan-400` |
-| `sky` | `sky-700` | `#1e77b0` | `sky-400` |
+| `red` | `red-600` | `red-600` | `red-400` |
+| `orange` | `orange-600`, under `black` text | `orange-600`, under `black` text | `orange-400` |
+| `amber` | `amber-500`, under `black` text | `amber-500`, under `black` text | `amber-400` |
+| `yellow` | `yellow-400`, under `yellow-950` text | `yellow-400`, under `yellow-950` text | `yellow-400` |
+| `lime` | `lime-500`, under `black` text | `lime-500`, under `black` text | `lime-400` |
+| `green` | `green-600`, under `black` text | `green-600`, under `black` text | `green-400` |
+| `emerald` | `emerald-500`, under `black` text | `emerald-500`, under `black` text | `emerald-400` |
+| `teal` | `teal-500`, under `black` text | `teal-500`, under `black` text | `teal-400` |
+| `cyan` | `cyan-500`, under `black` text | `cyan-500`, under `black` text | `cyan-400` |
+| `sky` | `sky-500`, under `black` text | `sky-500`, under `black` text | `sky-400` |
 | `indigo` | `indigo-600` | `#5d5afa` | `indigo-400` |
 | `violet` | `violet-600` | `#8648fa` | `violet-400` |
 | `purple` | `purple-600` | `#9a3cf2` | `purple-400` |
-| `fuchsia` | `fuchsia-700` | `#b636c3` | `fuchsia-400` |
-| `pink` | `pink-700` | `#d02f6b` | `pink-400` |
-| `rose` | `rose-700` | `#d4304d` | `rose-400` |
+| `fuchsia` | `fuchsia-600` | `fuchsia-600` | `fuchsia-400` |
+| `pink` | `pink-500`, under `black` text | `pink-500`, under `black` text | `pink-400` |
+| `rose` | `rose-600` | `rose-600` | `rose-400` |
 
 A theme's id is `<brand>-light` or `<brand>-dark`. Switch themes with the `data-theme` attribute on any element, e.g. `<html data-theme="violet-dark">`. Everything inside follows: components use aliases only, so they need no changes.
 
 ### The brand shade
 
-`accent` is a fill with white text on it: a primary button, a checked box, the selected day. `fg-accent` is the brand as text, a line or an icon: links, ghost and outline buttons, the line under the selected tab. In light themes the two are one shade, the first step of the brand ramp that reaches 4.5:1 every way: under white text, on a white page, and on the tints it sits on as text (its own `bg-brand-subtle` under a selected tag or a primary Badge, and the status tints under a link in an Alert). That is step 600 for `blue`, `indigo`, `violet` and `purple`, and step 700 for the rest: `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `fuchsia`, `pink` and `rose`. So Yellow Light is a deep, golden yellow rather than a bright one. 
+`accent` is a fill: a primary button, a checked box, the selected day. `fg-accent` is the brand as text, a line or an icon: links, ghost and outline buttons, the line under the selected tab. Each brand's `accent` is its own system color (Diki, 13 December 2026), the same palette step in light and dark: step 600 for `blue`, `indigo`, `violet`, `purple`, `red`, `orange`, `green`, `fuchsia` and `rose`, step 500 for `amber`, `lime`, `emerald`, `teal`, `cyan`, `sky` and `pink`, and step 400 for `yellow`. The text on it, `fg-on-accent`, is white where white reads 4.5:1, and `black` where it doesn't (`orange`, `amber`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky` and `pink`; `yellow-950` on yellow). In light themes `fg-accent` is the first step of the brand ramp that reaches 4.5:1 on a white page and on the tints it sits on as text (its own `bg-brand-subtle` under a selected tag or a primary Badge, and the status tints under a link in an Alert).
 
-**Dark themes keep the light theme's fill.** A dark theme's `accent` is its light theme's shade under the same white text, lightened as far as 3:1 on a raised dark card asks, and always a touch (0.02 of OKLCH lightness) while white text on it keeps 4.5:1, as Apple's system colors are a touch brighter in dark: `blue-600` (#2563eb) becomes #2b6af2, and no brand moves more than a few points of lightness. The status fills (`success`, `warning`, `info`, `danger`) follow the same rule. So a primary button, a Switch that's on and a Progress bar are the same color in both modes, the way a danger button is `red-600` in both. Hover and held down are the light theme's too, lightened as much. Yellow is the one exception, in both modes: a yellow dark enough for white text reads as brown, so Yellow Light fills with `yellow-500` and Yellow Dark with `yellow-400`, both under `yellow-950` text (hover and held down are the fill at 88% and 76% opacity). `yellow-500` is 1.9:1 on a white page, under the 3:1 a fill with no text on it needs (WCAG 1.4.11); the token plan keeps it, with no separate edge. Text can't do the same: `blue-600` on a dark card is 3.4:1, so `fg-accent` is step 400 in every dark theme. `data-contrast="more"` steps each brand up within its own ramp, to 7:1; a dark theme's fill is then step 300 with its own 950 as the text on it.
+**Bright fills under 3:1 on white.** In light themes the `amber`, `lime`, `emerald`, `teal`, `cyan`, `sky` and `yellow` fills are 1.5:1 to 2.8:1 on a white page, under the 3:1 a fill with no text on it needs (WCAG 1.4.11). The token plan keeps them, with no separate edge (Diki, 12 and 13 December 2026): a checked box or a Switch that's on still shows its state by its mark or its thumb's place.
+
+**Dark themes keep the light theme's fill.** The bright brands use the same step in both modes. The `blue`, `indigo`, `violet` and `purple` fills are lifted a touch in dark: the light theme's shade under the same white text, lightened as far as 3:1 on a raised dark card asks, and always a touch (0.02 of OKLCH lightness), as Apple's system colors are a touch brighter in dark: `blue-600` (#2563eb) becomes #2b6af2. So a primary button, a Switch that's on and a Progress bar are the same color in both modes, the way a danger button is `red-600` in both. Hover and held down are the fill at 88% and 76% opacity. Text can't do the same: `blue-600` on a dark card is 3.4:1, so `fg-accent` is step 400 in every dark theme. `data-contrast="more"` steps each brand up within its own ramp, to 7:1; a dark theme's fill is then step 300 with its own 950 as the text on it.
 
 The neutral colors, the status colors and the chart colors don't follow the brand. A red theme's primary button and a danger button are both red; where the two meet, the danger one keeps its icon and its wording.
 

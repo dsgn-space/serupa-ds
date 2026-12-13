@@ -2,15 +2,7 @@
   "color": {
     "accent": {
       "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.8157,
-          0.1843,
-          0.4196
-        ],
-        "hex": "#d02f6b"
-      },
+      "$value": "{color.pink-500}",
       "$description": "Alias. The brand color as a fill: the primary Button, checked boxes, Slider's range. Each brand's own system color. Hover is it at 88%, pressed at 76%; a subtle tint is it at 8% in light and 20% in dark.",
       "$extensions": {
         "com.serupa": {
@@ -28,16 +20,26 @@
         }
       }
     },
+    "fg-on-accent": {
+      "$type": "color",
+      "$value": "{color.black}",
+      "$description": "Alias. Text on `accent`: white, or black on the bright brands where white is under 4.5:1 (orange, amber, lime, green, emerald, teal, cyan, sky, pink; yellow-950 on yellow).",
+      "$extensions": {
+        "com.serupa": {
+          "cssVar": "--fg-on-accent"
+        }
+      }
+    },
     "accent-subtle": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.8157,
-          0.1843,
-          0.4196
+          0.9255,
+          0.2824,
+          0.6
         ],
-        "hex": "#d02f6b",
+        "hex": "#ec4899",
         "alpha": 0.2
       },
       "$description": "Alias. The accent laid over whatever is behind it: selection (a selected row, day, tag or cell, an on toggle) and the brand tint (a marked line, a mention, an icon tile). The accent at 8% in light and 20% in dark; text on it is fg-accent or fg.",

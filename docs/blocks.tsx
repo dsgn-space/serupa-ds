@@ -376,7 +376,7 @@ export function ChartColors() {
   return <div data-token-sheet="chart-colors" style={{ display: 'grid', gap: 16 }}>
     <div><strong>Series</strong>{row(series.map((n, i) => swatch(n, `${i + 1} ${n}`, `var(--${n})`)), true)}</div>
     <div><strong>Sequential</strong>{row([20, 40, 60, 80, 100].map((p) => shade('blue', p)), false)}</div>
-    <div><strong>Diverging</strong>{row([...[100, 60, 40].map((p) => shade('red', p)), swatch('middle', 'fill-secondary', 'var(--fill-secondary)'), ...[40, 60, 100].map((p) => shade('blue', p))], false)}</div>
+    <div><strong>Diverging</strong>{row([...[100, 60, 40].map((p) => shade('orange', p)), swatch('middle', 'fill-secondary', 'var(--fill-secondary)'), ...[40, 60, 100].map((p) => shade('blue', p))], false)}</div>
   </div>;
 }
 

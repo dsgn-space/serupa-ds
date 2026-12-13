@@ -27,12 +27,13 @@ const tokensCss = fs.readFileSync(path.join(PROJECT, 'tokens.css'), 'utf8');
   const hexOf = (v) => { const r = /^\{(.+)\}$/.exec(v)?.[1]; return r ? palette.get(r) : v; };
   const off = [], near = [];
   // Yellow Dark keeps the bright yellow 400 under yellow-950 text (Diki, 22 November 2026): a yellow dark enough for
-  // white text reads as brown. Its text on the fill still passes 4.5:1.
-  const BRIGHT = { 'yellow-dark': ['{yellow-400}'] };
+  // white text reads as brown. The other bright brands keep their system color's step in dark too (Diki, 13 December
+  // 2026), under white or black text. The text on each fill still passes 4.5:1.
+  const BRIGHT = Object.fromEntries(Object.entries({ red: 'red-600', orange: 'orange-600', amber: 'amber-500', yellow: 'yellow-400', lime: 'lime-500', green: 'green-600', emerald: 'emerald-500', teal: 'teal-500', cyan: 'cyan-500', sky: 'sky-500', fuchsia: 'fuchsia-600', pink: 'pink-500', rose: 'rose-600' }).map(([b, step]) => [`${b}-dark`, [`{${step}}`]]));
   for (const [id, want] of Object.entries(BRIGHT)) {
     const got = ['accent'].map((n) => val(n)[id]);
     const low = got.map((v) => contrast(hexOf(val('fg-on-accent')[id]), hexOf(v))).filter((r) => r < 4.5);
-    t(`${id} keeps its bright fill (${want.join(', ')}) under dark text at 4.5:1`, got.join() === want.join() && !low.length, `${got.join(', ')}; ${low.map((r) => r.toFixed(2)).join(', ')}`);
+    t(`${id} keeps its bright fill (${want.join(', ')}) under its text at 4.5:1`, got.join() === want.join() && !low.length, `${got.join(', ')}; ${low.map((r) => r.toFixed(2)).join(', ')}`);
   }
   for (const { id } of tokens.color.themes.filter((th) => th.id.endsWith('-dark') && !(th.id in BRIGHT))) {
     const lightId = id.replace(/-dark$/, '-light');

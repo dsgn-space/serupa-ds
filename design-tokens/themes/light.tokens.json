@@ -257,7 +257,7 @@
     "fg-on-accent": {
       "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. Text on `accent`: white, or dark on yellow.",
+      "$description": "Alias. Text on `accent`: white, or black on the bright brands where white is under 4.5:1 (orange, amber, lime, green, emerald, teal, cyan, sky, pink; yellow-950 on yellow).",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--fg-on-accent"
@@ -285,7 +285,7 @@
     },
     "danger": {
       "$type": "color",
-      "$value": "{color.red-700}",
+      "$value": "{color.red-600}",
       "$description": "Alias. The danger fill: the same values as the red system color, so a status fill and a red Badge or chart series match.",
       "$extensions": {
         "com.serupa": {
@@ -295,7 +295,7 @@
     },
     "success": {
       "$type": "color",
-      "$value": "{color.green-700}",
+      "$value": "{color.green-600}",
       "$description": "Alias. The success fill: the same values as the green system color, so a status fill and a green Badge or chart series match.",
       "$extensions": {
         "com.serupa": {
@@ -305,7 +305,7 @@
     },
     "warning": {
       "$type": "color",
-      "$value": "{color.amber-700}",
+      "$value": "{color.orange-600}",
       "$description": "Alias. The warning fill: the same values as the amber system color, so a status fill and a amber Badge or chart series match.",
       "$extensions": {
         "com.serupa": {
@@ -328,11 +328,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.7255,
-          0.1098,
-          0.1098
+          0.8627,
+          0.149,
+          0.149
         ],
-        "hex": "#b91c1c",
+        "hex": "#dc2626",
         "alpha": 0.078
       },
       "$description": "Alias. The danger tint: a danger Alert, ErrorSummary, IconTile or event. danger at 8% in light and 20% in dark; text on it is fg-danger or fg.",
@@ -347,11 +347,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.0824,
-          0.502,
-          0.2392
+          0.0863,
+          0.6392,
+          0.2902
         ],
-        "hex": "#15803d",
+        "hex": "#16a34a",
         "alpha": 0.078
       },
       "$description": "Alias. The success tint: a success Alert, IconTile or event. success at 8% in light and 20% in dark; text on it is fg-success or fg.",
@@ -366,11 +366,11 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.7059,
-          0.3255,
-          0.0353
+          0.9176,
+          0.3451,
+          0.0471
         ],
-        "hex": "#b45309",
+        "hex": "#ea580c",
         "alpha": 0.078
       },
       "$description": "Alias. The warning tint: a warning Alert, IconTile, event, Stepper step, and Highlight's mark. warning at 8% in light and 20% in dark; text on it is fg-warning or fg.",
@@ -439,7 +439,7 @@
     },
     "red": {
       "$type": "color",
-      "$value": "{color.red-700}",
+      "$value": "{color.red-600}",
       "$description": "System color. Red as a fill, light and dark, with white text on it at 4.5:1 or more. The red brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
@@ -449,7 +449,7 @@
     },
     "orange": {
       "$type": "color",
-      "$value": "{color.orange-700}",
+      "$value": "{color.orange-600}",
       "$description": "System color. Orange as a fill, light and dark, with white text on it at 4.5:1 or more. The orange brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
@@ -459,7 +459,7 @@
     },
     "amber": {
       "$type": "color",
-      "$value": "{color.amber-700}",
+      "$value": "{color.amber-500}",
       "$description": "System color. Amber as a fill, light and dark, with white text on it at 4.5:1 or more. The amber brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
@@ -469,7 +469,7 @@
     },
     "yellow": {
       "$type": "color",
-      "$value": "{color.yellow-500}",
+      "$value": "{color.yellow-400}",
       "$description": "System color. Yellow as a fill, light and dark, with dark text (#422006) on it at 4.5:1 or more. The yellow brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
@@ -479,7 +479,7 @@
     },
     "lime": {
       "$type": "color",
-      "$value": "{color.lime-700}",
+      "$value": "{color.lime-500}",
       "$description": "System color. Lime as a fill, light and dark, with white text on it at 4.5:1 or more. The lime brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
@@ -489,7 +489,7 @@
     },
     "green": {
       "$type": "color",
-      "$value": "{color.green-700}",
+      "$value": "{color.green-600}",
       "$description": "System color. Green as a fill, light and dark, with white text on it at 4.5:1 or more. The green brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
@@ -499,7 +499,7 @@
     },
     "emerald": {
       "$type": "color",
-      "$value": "{color.emerald-700}",
+      "$value": "{color.emerald-500}",
       "$description": "System color. Emerald as a fill, light and dark, with white text on it at 4.5:1 or more. The emerald brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
@@ -509,7 +509,7 @@
     },
     "teal": {
       "$type": "color",
-      "$value": "{color.teal-700}",
+      "$value": "{color.teal-500}",
       "$description": "System color. Teal as a fill, light and dark, with white text on it at 4.5:1 or more. The teal brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
@@ -519,7 +519,7 @@
     },
     "cyan": {
       "$type": "color",
-      "$value": "{color.cyan-700}",
+      "$value": "{color.cyan-500}",
       "$description": "System color. Cyan as a fill, light and dark, with white text on it at 4.5:1 or more. The cyan brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
@@ -529,7 +529,7 @@
     },
     "sky": {
       "$type": "color",
-      "$value": "{color.sky-700}",
+      "$value": "{color.sky-500}",
       "$description": "System color. Sky as a fill, light and dark, with white text on it at 4.5:1 or more. The sky brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
@@ -579,7 +579,7 @@
     },
     "fuchsia": {
       "$type": "color",
-      "$value": "{color.fuchsia-700}",
+      "$value": "{color.fuchsia-600}",
       "$description": "System color. Fuchsia as a fill, light and dark, with white text on it at 4.5:1 or more. The fuchsia brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
@@ -589,7 +589,7 @@
     },
     "pink": {
       "$type": "color",
-      "$value": "{color.pink-700}",
+      "$value": "{color.pink-500}",
       "$description": "System color. Pink as a fill, light and dark, with white text on it at 4.5:1 or more. The pink brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {
@@ -599,7 +599,7 @@
     },
     "rose": {
       "$type": "color",
-      "$value": "{color.rose-700}",
+      "$value": "{color.rose-600}",
       "$description": "System color. Rose as a fill, light and dark, with white text on it at 4.5:1 or more. The rose brand's accent, and a color Chart and the colored Badges pick.",
       "$extensions": {
         "com.serupa": {

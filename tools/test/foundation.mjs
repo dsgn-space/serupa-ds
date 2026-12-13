@@ -243,14 +243,16 @@ for (const th of THEMES) for (const [fg, bg, need, , over] of PAIRS) {
   if (r < need) low.push(`${th}: ${fg} on ${bg}${over ? ` over ${over}` : ''} ${r.toFixed(2)}:1 (needs ${need})`);
 }
 check(`contrast: ${PAIRS.length} text, control and focus pairs pass WCAG in all ${THEMES.length} themes`, !low.length, low.slice(0, 8).join('; '));
-// An accent fill passes 3:1 on every surface, in every theme but Yellow Light: the token plan keeps its yellow 500 fill
-// (1.9:1 on white) and has no separate edge (Diki, 12 December 2026).
+// An accent fill passes 3:1 on every surface, in every theme but the light themes of the bright brands: Yellow Light
+// keeps its yellow 400 fill (Diki, 12 December 2026), and Amber, Lime, Emerald, Teal, Cyan and Sky Light their bright
+// system colors (Diki, 13 December 2026), each with no separate edge.
+const BRIGHT_LIGHT = ['yellow', 'amber', 'lime', 'emerald', 'teal', 'cyan', 'sky'].map((b) => `${b}-light`);
 const bare = [];
 for (const th of THEMES) for (const bg of FILL_SURFACES) {
   const r = ratio(resolve('accent', th), resolve(bg, th));
-  if (r < 3 && th !== 'yellow-light') bare.push(`${th}: accent on ${bg} ${r.toFixed(2)}:1`);
+  if (r < 3 && !BRIGHT_LIGHT.includes(th)) bare.push(`${th}: accent on ${bg} ${r.toFixed(2)}:1`);
 }
-check(`an accent fill is 3:1 on ${FILL_SURFACES.length} surfaces in all ${THEMES.length} themes but Yellow Light`, !bare.length, bare.slice(0, 8).join('; '));
+check(`an accent fill is 3:1 on ${FILL_SURFACES.length} surfaces in all ${THEMES.length} themes but the light themes of Yellow, Amber, Lime, Emerald, Teal, Cyan and Sky`, !bare.length, bare.slice(0, 8).join('; '));
 // The resting field border's floor in each mode, over the surfaces a control sits on, is what Foundations ("Form
 // fields") and the ACR (1.4.11) say it is. Both still gave the numbers from before the backgrounds were restacked
 // (1.5:1 in dark, where black bg-sunken gives 1.39:1).
@@ -260,10 +262,13 @@ const fieldText = read('docs/foundations.md'), acrText = read('docs/acr.json');
 const wantF = `${said('light')}:1 or more in light and ${said('dark')}:1 or more in dark`;
 check('Foundations and the ACR give the resting field border\'s floor the tokens give', fieldText.includes(wantF) && acrText.includes(`(${wantF})`), `the tokens give ${wantF}`);
 
-// White on every solid status fill is 4.5:1 or more in every theme (Badge, Button, Toast): no 3:1 exception any more.
-const onStatus = (bg) => Math.min(...THEMES.map((th) => ratio(resolve('white', th), resolve(bg, th))));
-const weak = ['success', 'warning', 'danger', 'info'].filter((s) => onStatus(s) < 4.5).map((s) => `white on ${s} ${onStatus(s).toFixed(2)}:1`);
-check('white text on the solid status fills is 4.5:1 or more in every theme', !weak.length, weak.join('; '));
+// The text on every solid status fill is 4.5:1 or more in every theme (Badge, Button, Toast): no 3:1 exception any
+// more. White on danger and info; black on the bright success and warning (Diki, 13 December 2026), as Badge's tokens say.
+const badgeTok = JSON.parse(read('src/components/Badge/badge.tokens.json')).badge.color;
+const inkOn = (s) => /^\{color\.(.+)\}$/.exec(badgeTok[`${s}-solid-text`].$value)[1];
+const onStatus = (bg) => Math.min(...THEMES.map((th) => ratio(resolve(inkOn(bg), th), resolve(bg, th))));
+const weak = ['success', 'warning', 'danger', 'info'].filter((s) => onStatus(s) < 4.5).map((s) => `${inkOn(s)} on ${s} ${onStatus(s).toFixed(2)}:1`);
+check('the text on the solid status fills (white, or black on success and warning) is 4.5:1 or more in every theme', !weak.length && inkOn('success') === 'black' && inkOn('warning') === 'black', weak.join('; '));
 // …and Badge's docs and tests no longer give the old 3:1 exception for success and warning.
 const stale = ['src/components/Badge/README.md', 'src/components/Badge/Badge.tsx', 'src/components/Badge/Badge.test.tsx'].flatMap((f) => read(f).split(/(?<=[.|])\s/).filter((x) => /3:1 white on solid|held to 3:1/i.test(x)).map((x) => `${f}: ${x.trim().slice(0, 90)}`));
 check('Badge\'s docs and tests drop the old 3:1 exception for white on success and warning', !stale.length, stale.join('; '));
@@ -327,8 +332,8 @@ check('tokens.json is exactly what tokens/serupa.tokens.json gives (npm run toke
   // A lifted dark fill names its palette step (ADR-0026): a hex changed without its lift, or the other way, is caught.
   const lifted = Object.entries(src.color).filter(([, x]) => x.$extensions?.['com.serupa']?.lift);
   const off = structuredClone(src);
-  off.color.accent.$extensions['com.serupa'].themes['green-dark'] = '#00ff00';
-  const caught = fromSource(off).problems.some((m) => m.startsWith('color.accent: green-dark is #00ff00'));
+  off.color.accent.$extensions['com.serupa'].themes['violet-dark'] = '#00ff00';
+  const caught = fromSource(off).problems.some((m) => m.startsWith('color.accent: violet-dark is #00ff00'));
   check(`every dark fill says the palette step it is lifted from (${lifted.length} tokens), and a hex that isn't that step lifted is caught`, lifted.length >= 1 && !fromSource(src).problems.length && caught, caught ? '' : 'a wrong hex beside its lift went through');
 }
 
