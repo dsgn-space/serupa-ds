@@ -453,13 +453,13 @@
           }
         }
       },
-      "fill-pressed-layer": {
+      "fill-layer-pressed": {
         "$type": "color",
         "$value": "{color.black}",
         "$description": "What a solid fill is mixed with while held down (the rest past fill-pressed), so it darkens.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--button-fill-pressed-layer"
+            "cssVar": "--button-fill-layer-pressed"
           }
         }
       },
