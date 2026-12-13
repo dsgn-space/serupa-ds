@@ -107,8 +107,8 @@ async function docsAxe(w) {
     const r = await window.axe.run({ include: [['#storybook-docs']], exclude: [['.docs-story'], ['.rejt-tree']] }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'] } });
     // The token plan's amber text on its own 8% tint is 4.49:1 on white, and the plan keeps it (Diki, 12 December 2026).
     // A subtle badge on a shaded surface (a selected, striped or hovered row, a sunken panel) lays its tint over the
-    // shade: the plan's layers add up (3.95 to 4.5:1: 3.99 for success on a selected row since fill-secondary went to 12%), and Diki accepts it (12 and 14 December 2026).
-    const stacked = (n) => { const d = n.any?.[0]?.data, e = document.querySelector(n.target.join(' ')); return !!d && d.contrastRatio >= 3.95 && !!e?.closest('.srp-badge--subtle'); };
+    // shade: the plan's layers add up (4.0 to 4.5:1), and Diki accepts it (12 December 2026).
+    const stacked = (n) => { const d = n.any?.[0]?.data, e = document.querySelector(n.target.join(' ')); return !!d && d.contrastRatio >= 4 && !!e?.closest('.srp-badge--subtle'); };
     // White text on the bright fills (the success and warning solids, and the bright brands' accent) is under 4.5:1, an
     // accepted exception (Diki, 13 December 2026), held to BRIGHT_WHITE_FLOOR (1.9:1).
     const brightWhite = (d) => d.fgColor === '#ffffff' && ['#ea580c', '#f59e0b', '#84cc16', '#16a34a', '#10b981', '#14b8a6', '#06b6d4', '#0ea5e9', '#ec4899'].includes(d.bgColor) && d.contrastRatio >= 1.9;
@@ -291,8 +291,8 @@ async function themeRun(w, e, th, loaded) {
     const inactive = (n) => document.querySelector(n.target.join(' '))?.closest('.srp-field--disabled, .srp-input--disabled, :disabled, [aria-disabled="true"]');
     // The token plan's amber text on its own 8% tint is 4.49:1 on white, and the plan keeps it (Diki, 12 December 2026).
     // A subtle badge on a shaded surface (a selected, striped or hovered row, a sunken panel) lays its tint over the
-    // shade: the plan's layers add up (3.95 to 4.5:1: 3.99 for success on a selected row since fill-secondary went to 12%), and Diki accepts it (12 and 14 December 2026).
-    const stacked = (n) => { const d = n.any?.[0]?.data, e = document.querySelector(n.target.join(' ')); return !!d && d.contrastRatio >= 3.95 && !!e?.closest('.srp-badge--subtle'); };
+    // shade: the plan's layers add up (4.0 to 4.5:1), and Diki accepts it (12 December 2026).
+    const stacked = (n) => { const d = n.any?.[0]?.data, e = document.querySelector(n.target.join(' ')); return !!d && d.contrastRatio >= 4 && !!e?.closest('.srp-badge--subtle'); };
     // White text on the bright fills (the success and warning solids, and the bright brands' accent) is under 4.5:1, an
     // accepted exception (Diki, 13 December 2026), held to BRIGHT_WHITE_FLOOR (1.9:1).
     const brightWhite = (d) => d.fgColor === '#ffffff' && ['#ea580c', '#f59e0b', '#84cc16', '#16a34a', '#10b981', '#14b8a6', '#06b6d4', '#0ea5e9', '#ec4899'].includes(d.bgColor) && d.contrastRatio >= 1.9;

@@ -144,11 +144,11 @@ Each is an optional override: set it on the page, a container or one navbar. The
 | `--navbar-brand-text` | `fg` | The brand (logo and name) at the start of the bar. |
 | `--navbar-link-text` | `fg-secondary` | A link (4.5:1 on bg and link-bg-hover). |
 | `--navbar-link-text-hover` | `fg` | A link on hover. |
-| `--navbar-link-text-active` | `fg` | The current page's link. |
+| `--navbar-link-text-active` | `fg-accent` | The current page's link: fg-accent, as BottomNav's current item. |
 | `--navbar-link-bg-hover` | `fill-secondary` | A link's background on hover: zinc-100 in light, like the current page's; only the current page draws the bar. |
 | `--navbar-menu-link-bg-hover` | `fill-secondary` | A link in a menu panel on hover: the raised hover step, since the panel floats. |
-| `--navbar-link-bg-active` | `fill-secondary` | The current page's link background. |
-| `--navbar-link-bg-active-hover` | `fill` | The current page's link background under the pointer: one step past its rest. |
+| `--navbar-link-bg-active` | `accent-subtle` | The current page's link background: the accent tint, as every other selection. |
+| `--navbar-link-bg-active-hover` | `fill-secondary` | The layer laid over the current page's link under the pointer, as over every item. |
 | `--navbar-link-indicator` | `fg` | The 2px bar under the current page's link (at the start of a menu link), which hover never draws. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--navbar-focus-ring` | `fg-accent` | The keyboard focus ring. |
 | `--navbar-link-bg-pressed` | `fill` | A link's fill while it's held down. |

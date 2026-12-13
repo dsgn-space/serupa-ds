@@ -34,8 +34,8 @@
       },
       "item-bg-selected": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The picked row's background.",
+        "$value": "{color.accent-subtle}",
+        "$description": "The picked row's background: the accent tint, as every other selection.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--tree-view-item-bg-selected"

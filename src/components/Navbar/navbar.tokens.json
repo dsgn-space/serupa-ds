@@ -64,8 +64,8 @@
       },
       "link-text-active": {
         "$type": "color",
-        "$value": "{color.fg}",
-        "$description": "The current page's link.",
+        "$value": "{color.fg-accent}",
+        "$description": "The current page's link: fg-accent, as BottomNav's current item.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--navbar-link-text-active"
@@ -94,8 +94,8 @@
       },
       "link-bg-active": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The current page's link background.",
+        "$value": "{color.accent-subtle}",
+        "$description": "The current page's link background: the accent tint, as every other selection.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--navbar-link-bg-active"
@@ -104,8 +104,8 @@
       },
       "link-bg-active-hover": {
         "$type": "color",
-        "$value": "{color.fill}",
-        "$description": "The current page's link background under the pointer: one step past its rest.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The layer laid over the current page's link under the pointer, as over every item.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--navbar-link-bg-active-hover"
