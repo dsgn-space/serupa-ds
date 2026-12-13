@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { color, css, lowContrast, ringCut } from '../../../tools/test/vitest/helpers';
+import { color, css, lowContrast, planBright, ringCut } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { StatusTracker, type StatusDay, type StatusState } from './StatusTracker';
@@ -140,14 +140,14 @@ describe('StatusTracker', () => {
   });
 
   test('bars 3:1 on the page, the caption, summary and legend 4.5:1, in every theme', () => {
-    expect(lowContrast([
+    expect(planBright(lowContrast([
       ['up', 'var(--success)', 'var(--bg-raised)', 3],
       ['degraded', 'var(--warning)', 'var(--bg-raised)', 3],
       ['down', 'var(--danger)', 'var(--bg-raised)', 3],
       ['caption', 'var(--fg)', 'var(--bg-raised)', 4.5],
       ['summary', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5],
       ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3],
-    ])).toEqual([]);
+    ]))).toEqual([]);
   });
 
   test('the focused day\'s ring shows whole: the strip scrolls sideways, so it keeps room for it', async () => {

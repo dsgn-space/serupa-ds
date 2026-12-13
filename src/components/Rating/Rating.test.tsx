@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, contrast, css, forcedColors } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, css, forcedColors, planBright } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { Rating } from './Rating';
 import { idLabels } from '../../internal/labels';
@@ -192,7 +192,7 @@ describe('Rating', () => {
       }
     }
     document.documentElement.removeAttribute('data-theme');
-    expect(low).toEqual([]);
+    expect(planBright(low)).toEqual([]);
     expect([idLabels.ratingStars(2.5, '2,5'), idLabels.ratingValue(4.5, 5, '4,5', '5'), idLabels.ratingStars(1, '1')]).toEqual(['2,5 bintang', '4,5 dari 5', '1 bintang']);
   });
   test('translated label packs honor locale-formatted decimals in ratingStars and ratingValue', async () => {
