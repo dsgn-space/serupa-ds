@@ -61,7 +61,7 @@ Drawn from the `AnnounceComplete` story.
 ## Accessibility
 
 - `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext`; an indeterminate one has no value. The bar is named by its `label`.
-- Every tone's fill keeps 3:1 on the page, and the label and value 4.5:1, in every theme (`Progress.test.tsx`). The bar's track is the `fill-secondary` layer with no border, and on it a fill can be under 3:1 (primary in Blue Dark and Violet Dark), a choice made for the lighter look: where the exact amount matters, show it with `showValue`. The ring's track is the same gray and stops short of its arc at both ends, so the arc meets only the page. In forced-colors mode the bar's track gets a border and the fill uses Highlight; the ring's track is GrayText under a Highlight arc, so the arc stands apart from it in every high-contrast theme (a CanvasText track can sit too close to Highlight, as black and dark navy do).
+- Every tone's fill keeps 3:1 on the page, and the label and value 4.5:1, in every theme (`Progress.test.tsx`). The bar's track is the `fill` layer with no border, as Meter's, and on it a fill can be under 3:1 in dark themes, a choice made for the lighter look: where the exact amount matters, show it with `showValue`. The ring's track is the same gray and stops short of its arc at both ends, so the arc meets only the page. In forced-colors mode the bar's track gets a border and the fill uses Highlight; the ring's track is GrayText under a Highlight arc, so the arc stands apart from it in every high-contrast theme (a CanvasText track can sit too close to Highlight, as black and dark navy do).
 - Value changes aren't read out on their own, since reading every step is noisy. `announceComplete` says when it's done, politely ("Upload: complete", from `labels.progressComplete`, or your own words); for milestones in between, use `announce()` or your own live region.
 - **Keyboard:** none: it isn't focusable.
 
@@ -92,8 +92,8 @@ Each is an optional override: set it on the page, a container or one progress in
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--progress-track` | `fill-secondary` | The empty part of the bar: the `fill-secondary` layer, with no edge. |
-| `--progress-ring-track` | `fill-secondary` | The ring's empty part: the `fill-secondary` layer, as the bar's. |
+| `--progress-track` | `fill` | The empty part of the bar: the `fill` layer, as Meter's, with no edge. |
+| `--progress-ring-track` | `fill` | The ring's empty part: the `fill` layer, as the bar's. |
 | `--progress-fill` | `accent` | The done part, tone="primary" (the default; 3:1 on the page). |
 | `--progress-fill-success` | `success` | The done part, tone="success". |
 | `--progress-fill-warning` | `warning` | The done part, tone="warning". |

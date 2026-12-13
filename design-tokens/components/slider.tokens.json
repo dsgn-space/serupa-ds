@@ -4,8 +4,8 @@
     "color": {
       "track": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The track: the `fill-secondary` layer, with no edge. The fill and the thumb's ring carry the 3:1.",
+        "$value": "{color.fill}",
+        "$description": "The track: the `fill` layer, as Meter's and Progress's, with no edge. The fill and the thumb's ring carry the 3:1.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--slider-track"
