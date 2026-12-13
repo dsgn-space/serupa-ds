@@ -2,40 +2,40 @@
 @layer srp.tokens, srp.base, srp.components, srp.utilities;
 @layer srp.tokens {
 [data-theme="sky-light"] {
-  --accent: var(--sky-700);
+  --accent: var(--sky-500);
   --fg-accent: var(--sky-700);
-  --fg-on-accent: var(--white);
-  --accent-subtle: #0369a114;
+  --fg-on-accent: var(--black);
+  --accent-subtle: #0ea5e914;
   --srp-more-accent: var(--sky-800);
   --srp-more-fg-accent: var(--sky-800);
   --srp-more-fg-on-accent: var(--white);
   --srp-more-accent-subtle: #07598514;
 }
 [data-theme="sky-dark"] {
-  --accent: #1e77b0;
+  --accent: var(--sky-500);
   --fg-accent: var(--sky-400);
-  --fg-on-accent: var(--white);
-  --accent-subtle: #1e77b033;
+  --fg-on-accent: var(--black);
+  --accent-subtle: #0ea5e933;
   --srp-more-accent: var(--sky-300);
   --srp-more-fg-accent: var(--sky-300);
   --srp-more-fg-on-accent: var(--sky-950);
   --srp-more-accent-subtle: #7dd3fc33;
 }
 :root[data-brand="sky"]:not([data-theme]), [data-brand="sky"]:not([data-theme]) {
-  --accent: light-dark(var(--sky-700), #1e77b0);
+  --accent: var(--sky-500);
   --fg-accent: light-dark(var(--sky-700), var(--sky-400));
-  --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#0369a114, #1e77b033);
+  --fg-on-accent: var(--black);
+  --accent-subtle: light-dark(#0ea5e914, #0ea5e933);
   --srp-more-accent: light-dark(var(--sky-800), var(--sky-300));
   --srp-more-fg-accent: light-dark(var(--sky-800), var(--sky-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--sky-950));
   --srp-more-accent-subtle: light-dark(#07598514, #7dd3fc33);
 }
 :is([data-theme^="sky-"], [data-brand="sky"]) [data-mode]:not([data-theme], [data-brand]) {
-  --accent: light-dark(var(--sky-700), #1e77b0);
+  --accent: var(--sky-500);
   --fg-accent: light-dark(var(--sky-700), var(--sky-400));
-  --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#0369a114, #1e77b033);
+  --fg-on-accent: var(--black);
+  --accent-subtle: light-dark(#0ea5e914, #0ea5e933);
   --srp-more-accent: light-dark(var(--sky-800), var(--sky-300));
   --srp-more-fg-accent: light-dark(var(--sky-800), var(--sky-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--sky-950));

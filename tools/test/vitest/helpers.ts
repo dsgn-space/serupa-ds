@@ -323,7 +323,7 @@ export async function hydrateAfterServer(ui: ReactElement, between: () => void =
 }
 
 /**
- * The token plan keeps Yellow Light's yellow 500 accent fill, 1.9:1 on white, with no edge of its own (Diki, 12 December
+ * Yellow Light's accent fill is the bright yellow 400, 1.5:1 on white, with no edge of its own (Diki, 12 and 13 December
  * 2026). planFill drops that one known entry from a list of low contrasts; any other entry still fails.
  */
-export const planFill = (low: string[]): string[] => low.filter((x) => !/^yellow-light .*1\.92$/.test(x));
+export const planFill = (low: string[]): string[] => low.filter((x) => !/^yellow-light .*1\.53$/.test(x));

@@ -2,40 +2,40 @@
 @layer srp.tokens, srp.base, srp.components, srp.utilities;
 @layer srp.tokens {
 [data-theme="cyan-light"] {
-  --accent: var(--cyan-700);
+  --accent: var(--cyan-500);
   --fg-accent: var(--cyan-700);
-  --fg-on-accent: var(--white);
-  --accent-subtle: #0e749014;
+  --fg-on-accent: var(--black);
+  --accent-subtle: #06b6d414;
   --srp-more-accent: var(--cyan-900);
   --srp-more-fg-accent: var(--cyan-900);
   --srp-more-fg-on-accent: var(--white);
   --srp-more-accent-subtle: #164e6314;
 }
 [data-theme="cyan-dark"] {
-  --accent: #1b7b97;
+  --accent: var(--cyan-500);
   --fg-accent: var(--cyan-400);
-  --fg-on-accent: var(--white);
-  --accent-subtle: #1b7b9733;
+  --fg-on-accent: var(--black);
+  --accent-subtle: #06b6d433;
   --srp-more-accent: var(--cyan-300);
   --srp-more-fg-accent: var(--cyan-300);
   --srp-more-fg-on-accent: var(--cyan-950);
   --srp-more-accent-subtle: #67e8f933;
 }
 :root[data-brand="cyan"]:not([data-theme]), [data-brand="cyan"]:not([data-theme]) {
-  --accent: light-dark(var(--cyan-700), #1b7b97);
+  --accent: var(--cyan-500);
   --fg-accent: light-dark(var(--cyan-700), var(--cyan-400));
-  --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#0e749014, #1b7b9733);
+  --fg-on-accent: var(--black);
+  --accent-subtle: light-dark(#06b6d414, #06b6d433);
   --srp-more-accent: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-fg-accent: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--cyan-950));
   --srp-more-accent-subtle: light-dark(#164e6314, #67e8f933);
 }
 :is([data-theme^="cyan-"], [data-brand="cyan"]) [data-mode]:not([data-theme], [data-brand]) {
-  --accent: light-dark(var(--cyan-700), #1b7b97);
+  --accent: var(--cyan-500);
   --fg-accent: light-dark(var(--cyan-700), var(--cyan-400));
-  --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#0e749014, #1b7b9733);
+  --fg-on-accent: var(--black);
+  --accent-subtle: light-dark(#06b6d414, #06b6d433);
   --srp-more-accent: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-fg-accent: light-dark(var(--cyan-900), var(--cyan-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--cyan-950));

@@ -23,7 +23,7 @@
     "fg-on-accent": {
       "$type": "color",
       "$value": "{color.yellow-950}",
-      "$description": "Alias. Text on `accent`: white, or dark on yellow.",
+      "$description": "Alias. Text on `accent`: white, or black on the bright brands where white is under 4.5:1 (orange, amber, lime, green, emerald, teal, cyan, sky, pink; yellow-950 on yellow).",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--fg-on-accent"

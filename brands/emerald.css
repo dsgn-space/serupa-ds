@@ -2,40 +2,40 @@
 @layer srp.tokens, srp.base, srp.components, srp.utilities;
 @layer srp.tokens {
 [data-theme="emerald-light"] {
-  --accent: var(--emerald-700);
+  --accent: var(--emerald-500);
   --fg-accent: var(--emerald-700);
-  --fg-on-accent: var(--white);
-  --accent-subtle: #04785714;
+  --fg-on-accent: var(--black);
+  --accent-subtle: #10b98114;
   --srp-more-accent: var(--emerald-800);
   --srp-more-fg-accent: var(--emerald-800);
   --srp-more-fg-on-accent: var(--white);
   --srp-more-accent-subtle: #065f4614;
 }
 [data-theme="emerald-dark"] {
-  --accent: #18815f;
+  --accent: var(--emerald-500);
   --fg-accent: var(--emerald-400);
-  --fg-on-accent: var(--white);
-  --accent-subtle: #18815f33;
+  --fg-on-accent: var(--black);
+  --accent-subtle: #10b98133;
   --srp-more-accent: var(--emerald-300);
   --srp-more-fg-accent: var(--emerald-300);
   --srp-more-fg-on-accent: var(--emerald-950);
   --srp-more-accent-subtle: #6ee7b733;
 }
 :root[data-brand="emerald"]:not([data-theme]), [data-brand="emerald"]:not([data-theme]) {
-  --accent: light-dark(var(--emerald-700), #18815f);
+  --accent: var(--emerald-500);
   --fg-accent: light-dark(var(--emerald-700), var(--emerald-400));
-  --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#04785714, #18815f33);
+  --fg-on-accent: var(--black);
+  --accent-subtle: light-dark(#10b98114, #10b98133);
   --srp-more-accent: light-dark(var(--emerald-800), var(--emerald-300));
   --srp-more-fg-accent: light-dark(var(--emerald-800), var(--emerald-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--emerald-950));
   --srp-more-accent-subtle: light-dark(#065f4614, #6ee7b733);
 }
 :is([data-theme^="emerald-"], [data-brand="emerald"]) [data-mode]:not([data-theme], [data-brand]) {
-  --accent: light-dark(var(--emerald-700), #18815f);
+  --accent: var(--emerald-500);
   --fg-accent: light-dark(var(--emerald-700), var(--emerald-400));
-  --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#04785714, #18815f33);
+  --fg-on-accent: var(--black);
+  --accent-subtle: light-dark(#10b98114, #10b98133);
   --srp-more-accent: light-dark(var(--emerald-800), var(--emerald-300));
   --srp-more-fg-accent: light-dark(var(--emerald-800), var(--emerald-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--emerald-950));

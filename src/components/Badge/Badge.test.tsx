@@ -212,7 +212,7 @@ describe('Badge', () => {
     const pal = ['violet', 'teal', 'amber'].map((t) => VARIANTS.map((v) => { const s = css(tv(t, v)); return v === 'outline' ? s.borderTopColor : s.backgroundColor; }));
     for (const k of [0, 1, 2]) expect(new Set(pal.map((x) => x[k])).size).toBe(3);
     expect(css(tv('success', 'solid')).backgroundColor).toBe(color('var(--success)'));
-    expect(css(tv('success', 'solid')).color).toBe(color('var(--white)'));
+    expect(css(tv('success', 'solid')).color).toBe(color('var(--black)'));   // black: white is under 4.5:1 on the bright green
     expect(css(tv('warning', 'subtle')).color).toBe(color('var(--fg-warning)'));
     expect(css(tv('info', 'subtle')).backgroundColor).toBe(color('var(--info-subtle)'));
     expect(css(tv('danger', 'outline')).borderTopColor).toBe(color('var(--danger)'));

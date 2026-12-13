@@ -5,8 +5,9 @@
 //   node tools/tokens/lift.mjs
 // The rule is darkFillShift's in bin/brand/generate.mjs, the same serupa-brand uses: the light theme's shade,
 // lightened in OKLCH (hue and chroma kept) as far as 3:1 on a raised dark card asks, and at least DARK_LIFT while
-// the text on it keeps 4.5:1. Hover and held down are lifted as much as the fill. Yellow Dark keeps its palette
-// steps (bright yellow under dark text, Diki 22 Nov 2026).
+// the text on it keeps 4.5:1. Hover and held down are lifted as much as the fill. Only the blue, indigo, violet and
+// purple brands are lifted: the other 13 keep their system color's palette step in dark too (Diki, 13 Dec 2026; Yellow
+// Dark since 22 Nov 2026), with dark text where white is under 4.5:1.
 import fs from 'node:fs';
 import { SOURCE, toSource, fromSource } from './source.mjs';
 import { darkFillShift, lighter } from '../../bin/brand/generate.mjs';
@@ -29,7 +30,8 @@ const set = (n, key, from, by) => {
 
 // The accent fill, theme by theme, lifted against zinc-800: the lightest a raised card gets in dark (bg-raised with
 // more contrast). On hover and pressed a fill only mixes toward black, so it has no shades of its own to lift.
-for (const id of themes.filter((t) => t.endsWith('-dark') && t !== 'yellow-dark')) {
+const LIFTED = ['blue', 'indigo', 'violet', 'purple'];
+for (const id of themes.filter((t) => t.endsWith('-dark') && LIFTED.includes(t.replace(/-dark$/, '')))) {
   const lightId = id.replace(/-dark$/, '-light');
   const d = darkFillShift(hex(at('accent', lightId)), hex('{color.zinc-800}'));
   set('accent', id, at('accent', lightId), d);

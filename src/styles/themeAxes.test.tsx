@@ -176,22 +176,27 @@ describe('Contrast axis', () => {
   });
 
   test('base.css: bare native controls and the caret take the brand color, and a nested theme its own', () => {
+    const made: HTMLElement[] = [];
     const probe = (parent: HTMLElement) => {
       const box = document.createElement('input');
       box.type = 'checkbox';
       box.style.color = 'var(--accent)';
-      parent.appendChild(box);
+      const ink = document.createElement('span');
+      ink.style.color = 'var(--fg-accent)';
+      parent.append(box, ink);
+      made.push(box, ink);
       const st = getComputedStyle(box);
-      return [st.accentColor, st.caretColor, st.color];
+      return [st.accentColor, st.color, st.caretColor, getComputedStyle(ink).color];
     };
     const section = document.createElement('section');
     section.setAttribute('data-theme', 'emerald-light');
     document.body.appendChild(section);
     const [outer, inner] = [probe(document.body), probe(section)];
-    expect(outer).toEqual([outer[2], outer[2], outer[2]]);
-    expect(inner).toEqual([inner[2], inner[2], inner[2]]);
+    // The fill is accent and the caret, a thin line, is fg-accent: one shade in blue, two in a bright brand like emerald.
+    expect(outer).toEqual([outer[1], outer[1], outer[3], outer[3]]);
+    expect(inner).toEqual([inner[1], inner[1], inner[3], inner[3]]);
     expect(inner[0]).not.toBe(outer[0]);
-    document.querySelectorAll('input[type=checkbox]').forEach((x) => x.remove());
+    made.forEach((x) => x.remove());
     section.remove();
   });
 
@@ -390,7 +395,7 @@ describe('Density axis', () => {
     const wrong: string[] = [];
     for (const [, t] of varied) for (const mode of ['light', 'dark']) {
       const v = Object.entries(per(t)!).filter(([th]) => th.endsWith(mode)).map(([, x]) => x);
-      if (new Set(v).size > 1 && !v.every((x) => hue(x) || darkFill(t, mode, x) || (t.name === 'fg-on-accent' && x === '{white}') || subtle(t, x))) wrong.push(`${t.name} (${mode}): ${v.join(', ')}`);
+      if (new Set(v).size > 1 && !v.every((x) => hue(x) || darkFill(t, mode, x) || (t.name === 'fg-on-accent' && ['{white}', '{black}'].includes(x)) || subtle(t, x))) wrong.push(`${t.name} (${mode}): ${v.join(', ')}`);
     }
     expect(wrong).toEqual([]);
     // Only the brand's own aliases differ from one brand to the next: the neutrals, the statuses and the charts don't.

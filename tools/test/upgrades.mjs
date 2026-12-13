@@ -185,7 +185,7 @@ one('16.0.0: the ease-toggle class and token reference are ease-move; the name i
   const themes = JSON.parse(fs.readFileSync(path.join(PROJECT, 'tokens.json'), 'utf8')).color.themes.map((x) => x.id);
   // tokens.css has blue; every other brand is in brands/ (17.0.0).
   const css = ['tokens.css', 'brands/all.css'].map((f) => fs.readFileSync(path.join(PROJECT, f), 'utf8')).join('\n');
-  t('teal and emerald are both themes, each in its own ramp', 'teal-light teal-dark emerald-light emerald-dark'.split(' ').every((id) => themes.includes(id)) && /\[data-theme="teal-light"\][^}]*--accent: var\(--teal-700\)/.test(css) && /\[data-theme="emerald-light"\][^}]*--accent: var\(--emerald-700\)/.test(css), '');
+  t('teal and emerald are both themes, each in its own ramp', 'teal-light teal-dark emerald-light emerald-dark'.split(' ').every((id) => themes.includes(id)) && /\[data-theme="teal-light"\][^}]*--accent: var\(--teal-500\)/.test(css) && /\[data-theme="emerald-light"\][^}]*--accent: var\(--emerald-500\)/.test(css), '');
 }
 // 16.0.0: the easing tokens are the roles. Each raw curve becomes the role with its curve, or the one that does its
 // job (listed, since the curve changes); a bare ease-in-out is the CSS keyword in a style file and prose elsewhere.

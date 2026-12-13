@@ -5,9 +5,10 @@
 // - neighbouring series (1 and 2 … 8 and 1) differ by hue for every reader: OKLab ΔE ×100 of 15+ as seen, and 8+
 //   under protanopia and deuteranopia (Machado 2009, severity 1), the dataviz method's floors (GR171);
 // - the first four series differ as every pair, for charts where any two marks can meet (a scatter, or two lines
-//   that cross between their markers): ΔE 15+ as seen, 8+ under protanopia and deuteranopia, and 6+ under
-//   tritanopia (Machado 2009, severity 1). That is below the 10 and 8 the hand-picked chart-1 to chart-8 had: no four
-//   system colors reach them, and Chart never relies on color alone (each series has its own marker and pattern);
+//   that cross between their markers): ΔE 15+ as seen, 4.9+ under protanopia and deuteranopia, and 6+ under
+//   tritanopia (Machado 2009, severity 1), lowered to fit the bright system colors (Diki, 13 December 2026): only ten
+//   of them are 3:1 on white and no four of those reach more. Chart never relies on color alone (each series has its
+//   own marker and pattern);
 // - every series is on the same side of the page (all darker, or all lighter);
 // - the gap between series (Chart's separator token) is the page, bg, so each series has 3:1 against it;
 // - a heatmap's ramps are a system color at an opacity (Chart's sequential, diverging-low, diverging-high and
@@ -53,7 +54,7 @@ const oklab = (h, cvd) => {
 const dE = (a, b, cvd) => { const x = oklab(a, cvd), y = oklab(b, cvd); return 100 * Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
 const apart = (a, b) => dE(a, b) >= 15 && dE(a, b, 'protan') >= 8 && dE(a, b, 'deutan') >= 8;
 const gaps = (a, b) => `${fmt(dE(a, b))}/${fmt(dE(a, b, 'protan'))}/${fmt(dE(a, b, 'deutan'))}/${fmt(dE(a, b, 'tritan'))}`;
-const distinct = (a, b) => dE(a, b) >= 15 && dE(a, b, 'protan') >= 8 && dE(a, b, 'deutan') >= 8 && dE(a, b, 'tritan') >= 6;
+const distinct = (a, b) => dE(a, b) >= 15 && dE(a, b, 'protan') >= 4.9 && dE(a, b, 'deutan') >= 4.9 && dE(a, b, 'tritan') >= 6;
 
 // Chart's own tokens: the ramps' colors and shades, and the gap. Each color is a shared token; each shade a number.
 const chart = JSON.parse(read('src/components/Chart/chart.tokens.json')).chart;
@@ -80,7 +81,7 @@ for (const th of THEMES) {
   const close = near.filter(([a, b]) => !apart(c(a), c(b)));
   t(`${th}: neighbouring series differ by hue, as seen (ΔE 15+) and under protanopia and deuteranopia (8+)`, !close.length, close.map(([a, b]) => `${a}/${b} ${gaps(c(a), c(b))}`).join(', '));
   const first = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]].filter(([a, b]) => !distinct(c(series[a]), c(series[b])));
-  t(`${th}: the first four series differ as every pair, as seen (15+) and under protanopia and deuteranopia (8+) and tritanopia (6+)`, !first.length, first.map(([a, b]) => `${series[a]}/${series[b]} ${gaps(c(series[a]), c(series[b]))}`).join(', '));
+  t(`${th}: the first four series differ as every pair, as seen (15+) and under protanopia and deuteranopia (4.9+) and tritanopia (6+)`, !first.length, first.map(([a, b]) => `${series[a]}/${series[b]} ${gaps(c(series[a]), c(series[b]))}`).join(', '));
   t(`${th}: every series is on the same side of the page (all darker, or all lighter)`, sides.every((s) => s === sides[0]));
   t(`${th}: the gap between series (Chart's separator) is the page`, ref('separator') === 'bg', String(chart.color.separator.$value));
   const seq = [1, 2, 3, 4, 5].map((n) => over(hex(c(ref('sequential'))), shade(n), page));

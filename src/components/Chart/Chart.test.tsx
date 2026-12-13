@@ -436,20 +436,20 @@ describe('Chart', () => {
     expect(['Sales, A: 60', 'Sales, B: 100', 'Sales, C: 140'].map(step)).toEqual(['d1', 'd4', 'd7']);
   });
 
-  test('the series cycle through eight system colors, as Apple\'s charts do: blue, orange, fuchsia, emerald, indigo, red, sky, amber', async () => {
-    const hues = ['blue', 'orange', 'fuchsia', 'emerald', 'indigo', 'red', 'sky', 'amber'];
+  test('the series cycle through eight system colors, as Apple\'s charts do: blue, red, fuchsia, green, indigo, orange, violet, pink', async () => {
+    const hues = ['blue', 'red', 'fuchsia', 'green', 'indigo', 'orange', 'violet', 'pink'];
     await render(<Chart type="line" title="Eight" categories={['A']} series={hues.map((name, i) => ({ name, values: [i + 1] }))} />);
     expect(hues.map((h, i) => css(page.getByRole('img', { name: `${h}, A: ${i + 1}` }).element()).fill)).toEqual(hues.map((h) => color(`var(--${h})`)));
   });
 
-  test('heatmap shading is a system color at an opacity: blue at 20% to 100% low to high; red, fill-secondary and blue either side of a midpoint', async () => {
+  test('heatmap shading is a system color at an opacity: blue at 20% to 100% low to high; orange, fill-secondary and blue either side of a midpoint', async () => {
     const fill = (name: string) => css(page.getByRole('img', { name }).element()).fill;
     const at = (c: string, pct: number) => color(`color-mix(in srgb, var(--${c}) ${pct}%, transparent)`);
     const s = await render(<Chart type="heatmap" title="Visits" categories={DAYS} series={HOURS} />);
     expect(['Morning, Mon: 0', 'Morning, Tue: 10', 'Evening, Mon: 30', 'Evening, Wed: 50'].map(fill)).toEqual([at('blue', 20), at('blue', 40), at('blue', 80), at('blue', 100)]);
     await s.rerender(<Chart type="heatmap" scale="diverging" midpoint={100} title="Index" categories={['A', 'B', 'C', 'D', 'E']} series={[{ name: 'Sales', values: [60, 86, 100, 114, 140] }]} />);
     expect(['Sales, A: 60', 'Sales, B: 86', 'Sales, C: 100', 'Sales, D: 114', 'Sales, E: 140'].map(fill))
-      .toEqual([at('red', 100), at('red', 40), color('var(--fill-secondary)'), at('blue', 40), at('blue', 100)]);
+      .toEqual([at('orange', 100), at('orange', 40), color('var(--fill-secondary)'), at('blue', 40), at('blue', 100)]);
   });
 
   test('heatmap: one tab stop; arrows move along a row and between rows, skipping a missing cell', async () => {

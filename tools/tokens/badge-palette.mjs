@@ -17,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const BADGE = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/components/Badge/badge.tokens.json'), 'utf8'));
 export const CSS = path.join(ROOT, 'src', 'components', 'Badge', 'Badge.css');
 const START = '/* badge-palette:start (made from tokens.json by npm run tokens: edit tools/tokens/badge-palette.mjs) */';
 const END = '/* badge-palette:end */';
@@ -54,10 +55,12 @@ export function rules(tokens) {
   const light = (f) => ({ sbg: v(`${f.name}-100`), sfg: v(`${f.name}-700`), xbg: v(`${f.name}-${f.solid}`), xfg: v('white'), o: v(`${f.name}-700`), obd: v(`${f.name}-700`) });
   const dark = (f) => ({ sbg: v(`${f.name}-950`), sfg: v(`${f.name}-300`), xbg: v(`${f.name}-${f.solid}`), xfg: v('white'), o: v(`${f.name}-300`), obd: v(`${f.name}-400`) });
   const both = (f) => { const l = light(f), d = dark(f); return Object.fromEntries(Object.keys(l).map((k) => [k, `light-dark(${l[k]}, ${d[k]})`])); };
-  // A status tone follows its roles (success-subtle, fg-success, success, white text), so a theme or page that sets
-  // --success or --danger moves its badges too (GR249); each is a --badge-<status>-* component token. A clickable solid one
-  // takes the same black state layer as the palette tones on hover and press, which only darkens the fill under its white text.
-  const statusTone = (t) => `.srp-badge--tone-${t} { --srp-badge-sbg: var(--badge-${t}-subtle-bg, var(--${t}-subtle)); --srp-badge-sfg: var(--badge-${t}-subtle-text, var(--fg-${t})); --srp-badge-xbg: var(--badge-${t}-solid-bg, var(--${t})); --srp-badge-xfg: var(--badge-${t}-solid-text, var(--white)); --srp-badge-ofg: var(--badge-${t}-outline-text, var(--fg-${t})); --srp-badge-obd: var(--badge-${t}-outline-border, var(--${t})); }`;
+  // A status tone follows its roles (success-subtle, fg-success, success, and the text its solid-text token gives: white,
+  // or black on the bright success and warning), so a theme or page that sets --success or --danger moves its badges too
+  // (GR249); each is a --badge-<status>-* component token. A clickable solid one takes the same black state layer as the
+  // palette tones on hover and press, a white one under black text, so the fill moves away from its text either way.
+  const ink = (t) => /^\{color\.(.+)\}$/.exec(BADGE.badge.color[`${t}-solid-text`].$value)[1];
+  const statusTone = (t) => `.srp-badge--tone-${t} { --srp-badge-sbg: var(--badge-${t}-subtle-bg, var(--${t}-subtle)); --srp-badge-sfg: var(--badge-${t}-subtle-text, var(--fg-${t})); --srp-badge-xbg: var(--badge-${t}-solid-bg, var(--${t})); --srp-badge-xfg: var(--badge-${t}-solid-text, var(--${ink(t)})); --srp-badge-ofg: var(--badge-${t}-outline-text, var(--fg-${t})); --srp-badge-obd: var(--badge-${t}-outline-border, var(--${t}));${ink(t) === 'black' ? ' --srp-badge-xhover: var(--white);' : ''} }`;
   const tone = (name, fam) => `.srp-badge--tone-${name} { --srp-badge-sbg: var(--srp-bdg-${fam}-sbg); --srp-badge-sfg: var(--srp-bdg-${fam}-sfg); --srp-badge-xbg: var(--srp-bdg-${fam}-xbg); --srp-badge-xfg: var(--srp-bdg-${fam}-xfg); --srp-badge-ofg: var(--srp-bdg-${fam}-o); --srp-badge-obd: var(--srp-bdg-${fam}-obd); }`;
   return [
     `:root, [data-theme$="-light"] { --srp-bdg-xlayer: var(--black); ${set(light)} }`,

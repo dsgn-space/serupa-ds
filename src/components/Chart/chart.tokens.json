@@ -1,6 +1,6 @@
 {
   "chart": {
-    "$description": "Chart's component tokens. Each one is an optional override: set the CSS variable (--chart-<name>) on the page, a container or one Chart, and every Chart inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults. The series cycle through eight system colors (blue, orange, fuchsia, emerald, indigo, red, sky and amber), in the order that keeps neighbors furthest apart for color-blind readers; the grid, axis, labels and gaps at separator, separator-strong, fg-secondary and bg; heatmap shading is a scale color at an opacity.",
+    "$description": "Chart's component tokens. Each one is an optional override: set the CSS variable (--chart-<name>) on the page, a container or one Chart, and every Chart inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults. The series cycle through eight system colors (blue, red, fuchsia, green, indigo, orange, violet and pink), in the order that keeps neighbors furthest apart for color-blind readers; the grid, axis, labels and gaps at separator, separator-strong, fg-secondary and bg; heatmap shading is a scale color at an opacity.",
     "color": {
       "text": {
         "$type": "color",
@@ -44,8 +44,8 @@
       },
       "series-2": {
         "$type": "color",
-        "$value": "{color.orange}",
-        "$description": "Series 2's line, markers and bars. Unset, the system color orange.",
+        "$value": "{color.red}",
+        "$description": "Series 2's line, markers and bars. Unset, the system color red.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-series-2"
@@ -64,8 +64,8 @@
       },
       "series-4": {
         "$type": "color",
-        "$value": "{color.emerald}",
-        "$description": "Series 4's line, markers and bars. Unset, the system color emerald.",
+        "$value": "{color.green}",
+        "$description": "Series 4's line, markers and bars. Unset, the system color green.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-series-4"
@@ -84,8 +84,8 @@
       },
       "series-6": {
         "$type": "color",
-        "$value": "{color.red}",
-        "$description": "Series 6's line, markers and bars. Unset, the system color red.",
+        "$value": "{color.orange}",
+        "$description": "Series 6's line, markers and bars. Unset, the system color orange.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-series-6"
@@ -94,8 +94,8 @@
       },
       "series-7": {
         "$type": "color",
-        "$value": "{color.sky}",
-        "$description": "Series 7's line, markers and bars. Unset, the system color sky.",
+        "$value": "{color.violet}",
+        "$description": "Series 7's line, markers and bars. Unset, the system color violet.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-series-7"
@@ -104,8 +104,8 @@
       },
       "series-8": {
         "$type": "color",
-        "$value": "{color.amber}",
-        "$description": "Series 8's line, markers and bars. Unset, the system color amber.",
+        "$value": "{color.pink}",
+        "$description": "Series 8's line, markers and bars. Unset, the system color pink.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-series-8"
@@ -194,7 +194,7 @@
       },
       "diverging-low": {
         "$type": "color",
-        "$value": "{color.red}",
+        "$value": "{color.orange}",
         "$description": "The diverging scale's color below the midpoint, at shade-5, shade-3 and shade-2 for steps 1 to 3.",
         "$extensions": {
           "com.serupa": {

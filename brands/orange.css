@@ -2,40 +2,40 @@
 @layer srp.tokens, srp.base, srp.components, srp.utilities;
 @layer srp.tokens {
 [data-theme="orange-light"] {
-  --accent: var(--orange-700);
+  --accent: var(--orange-600);
   --fg-accent: var(--orange-700);
-  --fg-on-accent: var(--white);
-  --accent-subtle: #c2410c14;
+  --fg-on-accent: var(--black);
+  --accent-subtle: #ea580c14;
   --srp-more-accent: var(--orange-900);
   --srp-more-fg-accent: var(--orange-900);
   --srp-more-fg-on-accent: var(--white);
   --srp-more-accent-subtle: #7c2d1214;
 }
 [data-theme="orange-dark"] {
-  --accent: #c94817;
+  --accent: var(--orange-600);
   --fg-accent: var(--orange-400);
-  --fg-on-accent: var(--white);
-  --accent-subtle: #c9481733;
+  --fg-on-accent: var(--black);
+  --accent-subtle: #ea580c33;
   --srp-more-accent: var(--orange-300);
   --srp-more-fg-accent: var(--orange-300);
   --srp-more-fg-on-accent: var(--orange-950);
   --srp-more-accent-subtle: #fdba7433;
 }
 :root[data-brand="orange"]:not([data-theme]), [data-brand="orange"]:not([data-theme]) {
-  --accent: light-dark(var(--orange-700), #c94817);
+  --accent: var(--orange-600);
   --fg-accent: light-dark(var(--orange-700), var(--orange-400));
-  --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#c2410c14, #c9481733);
+  --fg-on-accent: var(--black);
+  --accent-subtle: light-dark(#ea580c14, #ea580c33);
   --srp-more-accent: light-dark(var(--orange-900), var(--orange-300));
   --srp-more-fg-accent: light-dark(var(--orange-900), var(--orange-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--orange-950));
   --srp-more-accent-subtle: light-dark(#7c2d1214, #fdba7433);
 }
 :is([data-theme^="orange-"], [data-brand="orange"]) [data-mode]:not([data-theme], [data-brand]) {
-  --accent: light-dark(var(--orange-700), #c94817);
+  --accent: var(--orange-600);
   --fg-accent: light-dark(var(--orange-700), var(--orange-400));
-  --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#c2410c14, #c9481733);
+  --fg-on-accent: var(--black);
+  --accent-subtle: light-dark(#ea580c14, #ea580c33);
   --srp-more-accent: light-dark(var(--orange-900), var(--orange-300));
   --srp-more-fg-accent: light-dark(var(--orange-900), var(--orange-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--orange-950));

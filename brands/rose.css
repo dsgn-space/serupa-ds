@@ -2,40 +2,40 @@
 @layer srp.tokens, srp.base, srp.components, srp.utilities;
 @layer srp.tokens {
 [data-theme="rose-light"] {
-  --accent: var(--rose-700);
+  --accent: var(--rose-600);
   --fg-accent: var(--rose-700);
   --fg-on-accent: var(--white);
-  --accent-subtle: #be123c14;
+  --accent-subtle: #e11d4814;
   --srp-more-accent: var(--rose-900);
   --srp-more-fg-accent: var(--rose-900);
   --srp-more-fg-on-accent: var(--white);
   --srp-more-accent-subtle: #88133714;
 }
 [data-theme="rose-dark"] {
-  --accent: #d4304d;
+  --accent: var(--rose-600);
   --fg-accent: var(--rose-400);
   --fg-on-accent: var(--white);
-  --accent-subtle: #d4304d33;
+  --accent-subtle: #e11d4833;
   --srp-more-accent: var(--rose-300);
   --srp-more-fg-accent: var(--rose-300);
   --srp-more-fg-on-accent: var(--rose-950);
   --srp-more-accent-subtle: #fda4af33;
 }
 :root[data-brand="rose"]:not([data-theme]), [data-brand="rose"]:not([data-theme]) {
-  --accent: light-dark(var(--rose-700), #d4304d);
+  --accent: var(--rose-600);
   --fg-accent: light-dark(var(--rose-700), var(--rose-400));
   --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#be123c14, #d4304d33);
+  --accent-subtle: light-dark(#e11d4814, #e11d4833);
   --srp-more-accent: light-dark(var(--rose-900), var(--rose-300));
   --srp-more-fg-accent: light-dark(var(--rose-900), var(--rose-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--rose-950));
   --srp-more-accent-subtle: light-dark(#88133714, #fda4af33);
 }
 :is([data-theme^="rose-"], [data-brand="rose"]) [data-mode]:not([data-theme], [data-brand]) {
-  --accent: light-dark(var(--rose-700), #d4304d);
+  --accent: var(--rose-600);
   --fg-accent: light-dark(var(--rose-700), var(--rose-400));
   --fg-on-accent: var(--white);
-  --accent-subtle: light-dark(#be123c14, #d4304d33);
+  --accent-subtle: light-dark(#e11d4814, #e11d4833);
   --srp-more-accent: light-dark(var(--rose-900), var(--rose-300));
   --srp-more-fg-accent: light-dark(var(--rose-900), var(--rose-300));
   --srp-more-fg-on-accent: light-dark(var(--white), var(--rose-950));
