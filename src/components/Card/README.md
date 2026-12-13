@@ -176,7 +176,7 @@ Each is an optional override: set it on the page, a container or one card. The l
 | Token | Default | Use |
 | --- | --- | --- |
 | `--card-press-scale` | `scale-100` | Size of a card with `href` while it's held down. 100%: off by default, since a press shows as the held wash (layer-pressed). Set it, e.g. to `var(--scale-97)`, to add a shrink. |
-| `--card-layer-pressed` | `opacity-10` | How strong the wash of the text color is on a card with `href` while it's held down (10%). |
+| `--card-layer-pressed` | `0.1` | How strong the wash of the text color is on a card with `href` while it's held down (10%). |
 <!-- token-table:end -->
 
 ## Related

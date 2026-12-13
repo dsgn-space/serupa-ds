@@ -10,5 +10,5 @@
 @media (prefers-reduced-motion: no-preference) {
   .srp-formatted-number__changed { animation: srp-formatted-number-change var(--motion-change-sm) var(--ease-enter); }
 }
-@keyframes srp-formatted-number-change { from { opacity: var(--opacity-0); filter: blur(var(--blur-xs)); } }
+@keyframes srp-formatted-number-change { from { opacity: 0; filter: blur(var(--blur-xs)); } }
 }

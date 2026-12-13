@@ -95,7 +95,7 @@
   --srp-switch-spin: calc(var(--srp-switch-thumb) - var(--srp-switch-pad) * 2);
   box-sizing: border-box; width: var(--srp-switch-spin); height: var(--srp-switch-spin);
   color: var(--switch-pending, var(--srp-switch-ink, var(--fg-accent)));
-  border: var(--border-width-2) solid color-mix(in srgb, currentColor var(--opacity-20), transparent); border-block-start-color: currentColor; border-radius: var(--rounded-full);
+  border: var(--border-width-2) solid color-mix(in srgb, currentColor calc(var(--switch-spinner-track, 0.2) * 100%), transparent); border-block-start-color: currentColor; border-radius: var(--rounded-full);
   animation: srp-switch-spin var(--motion-loop-spinner) var(--ease-linear) infinite;
 }
 .srp-switch__input:checked + .srp-switch__thumb > .srp-switch__spinner { color: var(--switch-pending-checked, var(--srp-switch-ink, var(--fg-accent))); }
@@ -104,7 +104,7 @@
 .srp-switch__input:checked + .srp-switch__thumb > .srp-switch__check { display: block; }
 /* stylelint-disable-next-line serupa/no-raw-value -- one full turn is geometry, not a design value */
 @keyframes srp-switch-spin { to { transform: rotate(360deg); } }
-@keyframes srp-switch-breathe { 50% { opacity: var(--opacity-50); } }
+@keyframes srp-switch-breathe { 50% { opacity: var(--switch-breathe-opacity, 0.5); } }
 /* Disabled, by its own prop or a disabled fieldset (Field group). */
 .srp-switch:has(.srp-switch__input:disabled) { color: var(--switch-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-switch:has(.srp-switch__input:disabled) .srp-switch__description { color: var(--switch-text-disabled, var(--fg-tertiary)); }

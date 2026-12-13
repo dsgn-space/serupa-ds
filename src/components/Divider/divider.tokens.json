@@ -66,6 +66,18 @@
           }
         }
       }
+    },
+    "opacity": {
+      "ink-line": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "On a photo or a colored band (on-dark, on-light): how much of the ink the line shows (50%); its label shows the ink in full.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--divider-ink-line"
+          }
+        }
+      }
     }
   }
 }

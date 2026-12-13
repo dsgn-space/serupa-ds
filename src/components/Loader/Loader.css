@@ -25,7 +25,7 @@
 /* max-width: none, so base.css's svg max-width can't take a pixel off the drawing (a Button's loading ring, GI1). */
 .srp-loader__art > svg { display: block; width: var(--sizing-full); max-width: none; height: var(--sizing-full); overflow: visible; }
 .srp-loader__track, .srp-loader__arc { fill: none; stroke: currentColor; stroke-width: var(--loader-stroke-width, var(--stroke-width-2)); }
-.srp-loader__track { opacity: var(--loader-track-opacity, var(--opacity-20)); }
+.srp-loader__track { opacity: var(--loader-track-opacity, 0.2); }
 .srp-loader__arc { stroke-linecap: round; }
 /* The ring: a quarter arc (pathLength="100", dasharray 25) on its track, the drawing turning at a steady
    --motion-loop-spinner (700ms a turn, KW22), the one spinner speed (EE1): Switch's pending ring and the circular Progress
@@ -34,7 +34,7 @@
 /* stylelint-disable-next-line serupa/no-raw-value -- one full turn is geometry, not a design value */
 @keyframes srp-loader-spin { to { transform: rotate(360deg); } }
 /* Reduced motion (below): spinners don't turn; the still drawing breathes between full and half strength. */
-@keyframes srp-loader-breathe { 50% { opacity: var(--opacity-50); } }
+@keyframes srp-loader-breathe { 50% { opacity: var(--loader-breathe-opacity, 0.5); } }
 .srp-loader__dot {
   fill: currentColor;
   transform-box: fill-box;
@@ -43,14 +43,14 @@
 }
 .srp-loader__dot:nth-child(2) { animation-delay: var(--loader-dots-stagger, var(--delay-150)); }
 .srp-loader__dot:nth-child(3) { animation-delay: calc(var(--loader-dots-stagger, var(--delay-150)) + var(--loader-dots-stagger, var(--delay-150))); }
-@keyframes srp-loader-in { from { opacity: var(--opacity-0); } }
+@keyframes srp-loader-in { from { opacity: 0; } }
 @keyframes srp-loader-dot {
-  0%, 80%, 100% { opacity: var(--loader-dots-dim, var(--opacity-25)); scale: var(--scale-75); }
-  40% { opacity: var(--opacity-100); scale: var(--scale-100); }
+  0%, 80%, 100% { opacity: var(--loader-dots-dim, 0.25); scale: var(--scale-75); }
+  40% { opacity: 1; scale: var(--scale-100); }
 }
 @keyframes srp-loader-dot-fade {
-  0%, 80%, 100% { opacity: var(--loader-dots-dim, var(--opacity-25)); }
-  40% { opacity: var(--opacity-100); }
+  0%, 80%, 100% { opacity: var(--loader-dots-dim, 0.25); }
+  40% { opacity: 1; }
 }
 /* Text variant: the words in the text color, dimmed to --loader-label-dim, with a band of full color
    sweeping left to right through them every 2s (ease-move: easing in and out), a shine. The dimmed text keeps 4.5:1 on surface in every
@@ -60,7 +60,7 @@
   position: relative;
   overflow: hidden;
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-medium); overflow-wrap: anywhere;
-  -webkit-text-fill-color: color-mix(in srgb, currentColor var(--loader-label-dim, var(--opacity-65)), transparent);
+  -webkit-text-fill-color: color-mix(in srgb, currentColor calc(var(--loader-label-dim, 0.65) * 100%), transparent);
 }
 .srp-loader--size-sm .srp-loader__label { font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
 .srp-loader--size-lg .srp-loader__label { font-size: var(--text-base); line-height: var(--text-base--line-height); }

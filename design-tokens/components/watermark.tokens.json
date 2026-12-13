@@ -16,7 +16,7 @@
     "opacity": {
       "opacity": {
         "$type": "number",
-        "$value": "{opacity.opacity-5}",
+        "$value": 0.05,
         "$description": "How strongly the mark shows (5%). Text over it keeps 4.5:1 in every theme.",
         "$extensions": {
           "com.serupa": {

@@ -348,7 +348,7 @@ describe('Badge', () => {
     expect(low).toEqual([]);
   });
 
-  test('subtle: a 1px outline in the text color at 20% (every tone), --badge-subtle-border: 0% removes it; solid stays borderless', async () => {
+  test('subtle: a 1px outline in the text color at 20% (every tone), --badge-subtle-border: 0 removes it; solid stays borderless', async () => {
     await show();
     const alpha = (c: string) => rgb(c)[3];
     const one = (t: string, v: string) => { const s = css(tv(t, v)); const b = rgb(s.borderTopColor), c = rgb(s.color); return { w: s.borderTopWidth, a: alpha(s.borderTopColor), same: [0, 1, 2].every((i) => Math.abs(b[i]! - c[i]!) <= 1) }; };
@@ -359,7 +359,7 @@ describe('Badge', () => {
     }
     expect(one('success', 'solid').a).toBe(0);
     const v = tv('violet', 'subtle');
-    v.style.setProperty('--badge-subtle-border', '0%');
+    v.style.setProperty('--badge-subtle-border', '0');
     expect(alpha(css(v).borderTopColor)).toBe(0);
   });
 

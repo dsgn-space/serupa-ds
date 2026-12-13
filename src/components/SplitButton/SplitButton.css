@@ -5,7 +5,7 @@
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-split-button { display: inline-flex; vertical-align: middle; max-inline-size: var(--sizing-full); }
-.srp-split-button > .srp-button-group { --button-group-divider: var(--split-button-divider, var(--opacity-40)); }
+.srp-split-button > .srp-button-group { --button-group-divider: var(--split-button-divider, 0.4); }
 /* The main half gives way in a narrow container, its label ending in an ellipsis; the arrow keeps its size. */
 .srp-split-button > .srp-button-group > .srp-btn:first-child { flex-shrink: initial; min-inline-size: var(--spacing-0); }
 }

@@ -192,12 +192,15 @@ for (const m of css.matchAll(/(?:(?<=\} )|(?<=\*\/ )|^)\.(-?[a-z0-9-]+(?:\\[./][
 check('utilities: no class writes out a value its token holds', !lit.length, lit.slice(0, 10).join('; '));
 
 // 5. components
-const ALLOWED_COMPONENT_LITERALS = new Set(['0', '1em']);   // 0 = none/off, 1em = an icon box that follows its own font size
+const ALLOWED_COMPONENT_LITERALS = new Set(['0', '1em']);   // 0 = none/off, 1em = an icon box that follows its own font size; an opacity of 1 and a number token as a percentage pass too
 const comp = [...css.matchAll(/[^{}]*\.srp-[^{}]*\{[^{}]*\}/g)].map((m) => m[0]).join('\n');
 const bad = new Set();
 for (const [, prop, val] of comp.matchAll(/([a-z-]+)\s*:\s*([^;{}]+);/g)) {
   if (prop.startsWith('--srp')) continue;
-  const outside = val.replace(new RegExp(String.raw`var\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)`, 'g'), '');
+  if (['opacity', 'fill-opacity', 'stroke-opacity'].includes(prop) && val.trim() === '1') continue;   // shown in full, as 0 is hidden
+  // A number token as a percentage, for color-mix(): calc(var(--badge-hover-layer, 0.1) * 100%).
+  const VAR_RE = String.raw`var\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)`;
+  const outside = val.replace(new RegExp(String.raw`calc\(\s*${VAR_RE}\s*\*\s*100%\s*\)`, 'g'), '').replace(new RegExp(VAR_RE, 'g'), '');
   for (const [num] of outside.matchAll(/(?<![\w#-])-?\d*\.?\d+(?:px|rem|em|ms|s|%|deg)?(?![\w-])/g))
     if (!ALLOWED_COMPONENT_LITERALS.has(num)) bad.add(`${prop}: ${val.trim().slice(0, 60)}`);
 }

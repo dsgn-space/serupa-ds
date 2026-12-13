@@ -34,7 +34,7 @@ button.srp-stepper__head { cursor: var(--cursor-interactive); touch-action: mani
    fill, a step darker in light themes and lighter in dark, as a Button's held fill; its number is
    see-through fg-secondary, so it keeps 4.5:1 on it. Nothing shrinks by default; --stepper-press-scale opts in to one. */
 button.srp-stepper__head .srp-stepper__indicator { transition: scale var(--motion-release) var(--ease-spring); }
-button.srp-stepper__head:active .srp-stepper__indicator { background-image: linear-gradient(var(--srp-step-held), var(--srp-step-held)); --srp-step-held: color-mix(in srgb, var(--stepper-wash-pressed, var(--fg)) var(--stepper-layer-pressed, var(--opacity-10)), transparent); scale: var(--stepper-press-scale, var(--scale-100)); transition: scale var(--motion-press) var(--ease-settle); }
+button.srp-stepper__head:active .srp-stepper__indicator { background-image: linear-gradient(var(--srp-step-held), var(--srp-step-held)); --srp-step-held: color-mix(in srgb, var(--stepper-wash-pressed, var(--fg)) calc(var(--stepper-layer-pressed, 0.1) * 100%), transparent); scale: var(--stepper-press-scale, var(--scale-100)); transition: scale var(--motion-press) var(--ease-settle); }
 @media (prefers-reduced-motion: reduce) { button.srp-stepper__head .srp-stepper__indicator { transition: none; } button.srp-stepper__head:active .srp-stepper__indicator { scale: none; } }
 .srp-stepper__head:focus { outline: none; }
 .srp-stepper__head:focus-visible { outline: var(--focus-ring-width) solid var(--stepper-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }

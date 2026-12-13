@@ -141,6 +141,12 @@ describe('Skeleton', () => {
     } finally { restore(); }
   });
 
+  test('--skeleton-fill is a share from 0 to 1, as every opacity token is: 0.2 is the text color at 20%', async () => {
+    await render(<div style={{ width: '300px', color: 'rgb(15, 23, 42)', ['--skeleton-fill' as string]: '0.2' }}><Skeleton id="sk2" delay={0} /></div>);
+    const restore = reduceMotion();
+    try { expect(css(q('#sk2 span:empty')).backgroundColor).toMatch(/0\.2\)$/); } finally { restore(); }
+  });
+
   test('delay: for the first 300ms its shapes keep their space but show nothing, and nothing is said; then it fades in, becomes a progressbar and is announced', async () => {
     let show!: () => void;
     function App() {

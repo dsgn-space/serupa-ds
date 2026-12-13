@@ -136,7 +136,7 @@
     "opacity": {
       "border-strength": {
         "$type": "number",
-        "$value": "{opacity.opacity-30}",
+        "$value": 0.3,
         "$description": "How strongly the border shows the tone's color (30%).",
         "$extensions": {
           "com.serupa": {

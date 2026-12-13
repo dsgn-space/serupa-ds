@@ -342,6 +342,28 @@
           }
         }
       }
+    },
+    "opacity": {
+      "spinner-track": {
+        "$type": "number",
+        "$value": 0.2,
+        "$description": "How much of the spinner's color its ring shows behind the turning arc (20% opacity).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--switch-spinner-track"
+          }
+        }
+      },
+      "breathe-opacity": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "How far the pending track fades at the middle of its breath (50% opacity).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--switch-breathe-opacity"
+          }
+        }
+      }
     }
   }
 }

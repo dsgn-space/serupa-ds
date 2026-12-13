@@ -83,15 +83,15 @@
 /* In, as a sequence: the backdrop starts, then the panel motion-sequence later (modal only: a side panel has no
    backdrop to wait for). Out, they leave together. */
 .srp-drawer[open]:not(.srp-drawer--nonmodal) .srp-drawer__panel:not([data-settling]) { transition-delay: var(--motion-sequence); }
-.srp-drawer:not([open])::backdrop { opacity: var(--opacity-0); }
-@starting-style { .srp-drawer[open]:not([data-instant])::backdrop { opacity: var(--opacity-0); } }
+.srp-drawer:not([open])::backdrop { opacity: 0; }
+@starting-style { .srp-drawer[open]:not([data-instant])::backdrop { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .srp-drawer:not([open]) .srp-drawer__panel { translate: var(--srp-drawer-from); }
   @starting-style { .srp-drawer[open]:not([data-instant]) .srp-drawer__panel { translate: var(--srp-drawer-from); } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .srp-drawer:not([open]) .srp-drawer__panel { opacity: var(--opacity-0); }
-  @starting-style { .srp-drawer[open]:not([data-instant]) .srp-drawer__panel { opacity: var(--opacity-0); } }
+  .srp-drawer:not([open]) .srp-drawer__panel { opacity: 0; }
+  @starting-style { .srp-drawer[open]:not([data-instant]) .srp-drawer__panel { opacity: 0; } }
 }
 /* snapPoints: a bottom sheet as tall as its stop's share of the screen (--srp-drawer-snap, set by Drawer.tsx), up to
    the whole screen. A drag follows the finger (the height inline); let go, or a press on the handle, and it glides to

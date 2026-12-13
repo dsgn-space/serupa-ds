@@ -398,6 +398,18 @@
           }
         }
       }
+    },
+    "state": {
+      "action-text-layer-pressed": {
+        "$type": "number",
+        "$value": 0.1,
+        "$description": "How much of a text action's color is mixed into its hover fill while it's held (10%).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--input-action-text-layer-pressed"
+          }
+        }
+      }
     }
   }
 }

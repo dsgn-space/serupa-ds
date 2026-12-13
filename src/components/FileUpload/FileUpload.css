@@ -26,7 +26,7 @@
 .srp-file-upload__icon { color: var(--file-upload-icon-color, var(--fg-secondary)); font-size: var(--spacing-8); pointer-events: none; }
 .srp-file-upload__title { text-wrap: balance; margin: var(--spacing-0); font-weight: var(--font-medium); pointer-events: none; overflow-wrap: anywhere; }
 .srp-file-upload__hint { margin: var(--spacing-0); color: var(--file-upload-hint-color, var(--fg-secondary));   /* secondary, not muted: muted drops under 4.5:1 on the sunken fill */ font-size: var(--text-xs); line-height: var(--text-xs--line-height); pointer-events: none; overflow-wrap: anywhere; }
-.srp-file-upload__input, .srp-file-upload__required { position: absolute; width: var(--spacing-px); height: var(--spacing-px); margin: var(--spacing-0); padding: var(--spacing-0); overflow: hidden; clip-path: inset(var(--sizing-1-2)); white-space: nowrap; border: var(--spacing-0); opacity: var(--opacity-0); }
+.srp-file-upload__input, .srp-file-upload__required { position: absolute; width: var(--spacing-px); height: var(--spacing-px); margin: var(--spacing-0); padding: var(--spacing-0); overflow: hidden; clip-path: inset(var(--sizing-1-2)); white-space: nowrap; border: var(--spacing-0); opacity: 0; }
 .srp-file-upload__errors { display: flex; flex-direction: column; gap: var(--spacing-1); }
 .srp-file-upload__error { display: flex; align-items: flex-start; gap: var(--spacing-1); margin: var(--spacing-0); color: var(--file-upload-error-color, var(--fg-danger)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); overflow-wrap: anywhere; }   /* a Field error's size */
 .srp-file-upload__error .srp-icon { flex: none; font-size: var(--spacing-3\.5); height: var(--text-xs--line-height); }   /* centered on the first line */
@@ -43,7 +43,7 @@
 .srp-file-upload__thumbnail { flex: none; inline-size: var(--spacing-10); block-size: var(--spacing-10); border-radius: var(--radius-inner); }
 .srp-file-upload:where([data-disabled]) .srp-file-upload__zone, .srp-file-upload:where([data-disabled]) .srp-file-upload__zone * { border-color: var(--file-upload-border-disabled, var(--separator-strong)); color: var(--file-upload-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 /* The area's fade covers the button in it: the disabled Button's own fade on top took it to a quarter. */
-.srp-file-upload:where([data-disabled]) .srp-file-upload__zone .srp-btn { opacity: var(--opacity-100); }
+.srp-file-upload:where([data-disabled]) .srp-file-upload__zone .srp-btn { opacity: 1; }
 .srp-file-upload:where([data-invalid]) .srp-file-upload__zone { border-color: var(--file-upload-zone-border-invalid, var(--danger)); }
 /* Read-only refuses nothing: the plain arrow over the whole area, its dimmed button too, as on every read-only control. */
 .srp-file-upload:where([data-readonly]) .srp-file-upload__zone, .srp-file-upload:where([data-readonly]) .srp-file-upload__zone * { cursor: default; }

@@ -12,7 +12,7 @@
 .srp-copy-btn__label { grid-area: label; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; transition: opacity var(--motion-change-sm) var(--ease-enter); }
 /* The label going out of view leaves the flow, so only the one shown sizes the button; it fades out over the start
    of the new one, cut to the new width. */
-.srp-copy-btn__label--off { position: absolute; inset-block-start: var(--spacing-0); inset-inline: var(--spacing-0); opacity: var(--opacity-0); }
+.srp-copy-btn__label--off { position: absolute; inset-block-start: var(--spacing-0); inset-inline: var(--spacing-0); opacity: 0; }
 .srp-copy-btn__icon--done { color: var(--copy-button-done-color, var(--fg-success)); }
 /* The copy icon and the check share one cell. The one going fades, shrinks a little and blurs; the one coming fades in,
    growing from 90% out of the same blur, over motion-change-sm, so it reads as one icon changing (KW18). Reduced
@@ -25,7 +25,7 @@
    label's words say which it is. */
 .srp-copy-btn[data-variant="primary"] :is(.srp-copy-btn__icon--done, .srp-copy-btn__icon--failed) { color: currentColor; }
 .srp-copy-btn:not([data-copied]) .srp-copy-btn__icon--done, .srp-copy-btn[data-copied] .srp-copy-btn__icon--copy,
-.srp-copy-btn:not([data-failed]) .srp-copy-btn__icon--failed, .srp-copy-btn[data-failed] .srp-copy-btn__icon--copy { opacity: var(--opacity-0); }
+.srp-copy-btn:not([data-failed]) .srp-copy-btn__icon--failed, .srp-copy-btn[data-failed] .srp-copy-btn__icon--copy { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .srp-copy-btn__icons > * { transition: opacity var(--motion-change-sm) var(--ease-enter), scale var(--motion-change-sm) var(--ease-enter), filter var(--motion-change-sm) var(--ease-enter); }
   .srp-copy-btn:not([data-copied]) .srp-copy-btn__icon--done, .srp-copy-btn[data-copied] .srp-copy-btn__icon--copy,

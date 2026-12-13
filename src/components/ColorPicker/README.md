@@ -54,7 +54,7 @@ Drawn from the `ContrastCheck` story.
 | Focus | A `focus-ring` outline around the swatch |
 | Invalid | Every swatch's edge turns into a 2px `danger` one, as a field's border does |
 | Read-only | As at rest, with a plain cursor; nothing can be picked |
-| Disabled | The whole picker faded to `opacity-disabled`, with a `not-allowed` cursor |
+| Disabled | The whole picker faded to 50% (`--color-picker-disabled-opacity`), with a `not-allowed` cursor |
 
 ## Behavior
 
@@ -132,4 +132,5 @@ Each is an optional override: set it on the page, a container or one picker. The
 | `--color-picker-swatch-size-md` | `spacing-8` | A swatch at `size="md"` (32px). |
 | `--color-picker-swatch-size-lg` | `control-height-lg` | A swatch at `size="lg"` (44px), the touch-target size. |
 | `--color-picker-hex-width` | `spacing-28` | The hex field's width (112px). |
+| `--color-picker-disabled-opacity` | `0.5` | A disabled ColorPicker fades to 50%: a picture or drawing has no fill to turn gray, so it fades instead. |
 <!-- token-table:end -->

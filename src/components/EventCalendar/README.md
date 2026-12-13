@@ -147,4 +147,11 @@ Each is an optional override: set it on the page, a container or one EventCalend
 | `--event-calendar-day-height` | `spacing-24` | A day's height in the month (96px): room for the date and three events. |
 | `--event-calendar-hour-height` | `spacing-12` | An hour's height in the week and day views (48px): half an hour holds an event's time and title. |
 | `--event-calendar-hours-max-height` | `container-xl` | How tall the week and day views' hours get before they scroll (576px, twelve hours). |
+
+**States**
+
+| Token | Default | Use |
+| --- | --- | --- |
+| `--event-calendar-event-layer-hover` | `0.1` | How much of an event's tone is mixed into its fill on hover (10%). |
+| `--event-calendar-event-layer-pressed` | `0.2` | How much of an event's tone is mixed into its fill while held (20%). |
 <!-- token-table:end -->

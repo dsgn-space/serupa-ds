@@ -94,4 +94,5 @@ Each is an optional override: set it on the page, a container or one SignaturePa
 | `--signature-pad-gap` | `spacing-2` | The space between the switch, the how-to text, the box and the buttons. |
 | `--signature-pad-height` | `spacing-40` | The drawing box's height (160px). |
 | `--signature-pad-stroke` | `border-width-2` | The drawn strokes' width on screen (the SVG value draws them 2.5px). |
+| `--signature-pad-disabled-opacity` | `0.5` | A disabled SignaturePad's box fades to 50%: a picture or drawing has no fill to turn gray, so it fades instead. |
 <!-- token-table:end -->

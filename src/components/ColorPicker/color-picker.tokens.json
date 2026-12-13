@@ -156,6 +156,18 @@
           }
         }
       }
+    },
+    "opacity": {
+      "disabled-opacity": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "A disabled ColorPicker fades to 50%: a picture or drawing has no fill to turn gray, so it fades instead.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--color-picker-disabled-opacity"
+          }
+        }
+      }
     }
   }
 }

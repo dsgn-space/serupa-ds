@@ -500,7 +500,7 @@
       },
       "subtle-border": {
         "$type": "number",
-        "$value": "{opacity.opacity-20}",
+        "$value": 0.2,
         "$description": "Strength of the subtle badge's outline, in its text color (20%). Set `0%` for no outline",
         "$extensions": {
           "com.serupa": {
@@ -522,7 +522,7 @@
     "state": {
       "hover-layer": {
         "$type": "number",
-        "$value": "{opacity.opacity-10}",
+        "$value": 0.1,
         "$description": "Clickable badges: the hover layer's strength (10%)",
         "$extensions": {
           "com.serupa": {
@@ -532,7 +532,7 @@
       },
       "active-layer": {
         "$type": "number",
-        "$value": "{opacity.opacity-15}",
+        "$value": 0.15,
         "$description": "Clickable badges: the layer while pressed (15%)",
         "$extensions": {
           "com.serupa": {
@@ -542,7 +542,7 @@
       },
       "state-text": {
         "$type": "number",
-        "$value": "{opacity.opacity-30}",
+        "$value": 0.3,
         "$description": "Clickable subtle and outline badges: how far the text moves toward black (light) or white (dark) on hover and press (30%)",
         "$extensions": {
           "com.serupa": {
@@ -589,6 +589,18 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--badge-loading-duration"
+          }
+        }
+      }
+    },
+    "opacity": {
+      "remove-opacity": {
+        "$type": "number",
+        "$value": 0.7,
+        "$description": "The remove button's ✕ at rest (70%); it shows in full on hover and focus.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--badge-remove-opacity"
           }
         }
       }

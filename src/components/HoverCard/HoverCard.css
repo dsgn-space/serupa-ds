@@ -26,9 +26,9 @@
 @supports (overlay: auto) {
   .srp-hover-card[hidden] { transition: opacity var(--motion-exit-sm) var(--ease-exit), scale var(--motion-exit-sm) var(--ease-exit), display var(--motion-exit-sm) allow-discrete, overlay var(--motion-exit-sm) allow-discrete; }
 }
-.srp-hover-card[hidden] { opacity: var(--opacity-0); pointer-events: none; }
+.srp-hover-card[hidden] { opacity: 0; pointer-events: none; }
 .srp-hover-card[hidden][data-instant] { transition: none; }
-@starting-style { .srp-hover-card:not([hidden]):not([data-instant]) { opacity: var(--opacity-0); } }
+@starting-style { .srp-hover-card:not([hidden]):not([data-instant]) { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .srp-hover-card[hidden] { scale: var(--scale-95); }
   @starting-style { .srp-hover-card:not([hidden]):not([data-instant]) { scale: var(--scale-95); } }

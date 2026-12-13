@@ -45,9 +45,9 @@
 /* Below a sticky Navbar, which already keeps clear of the notch: over it, the bar hid its brand, its actions and the
    Menu button, so the phone's navigation couldn't be opened while offline (GR134). */
 :root:has(.srp-navbar--sticky) .srp-offline-banner--top { inset-block-start: calc(var(--srp-navbar-offset, var(--navbar-height, var(--spacing-16))) + var(--offline-banner-offset, var(--spacing-4))); }
-.srp-offline-banner[data-leaving] { opacity: var(--opacity-0); pointer-events: none; transition: opacity var(--motion-exit-md) var(--ease-exit), translate var(--motion-exit-md) var(--ease-exit); }
+.srp-offline-banner[data-leaving] { opacity: 0; pointer-events: none; transition: opacity var(--motion-exit-md) var(--ease-exit), translate var(--motion-exit-md) var(--ease-exit); }
 /* Not when it's there from the first render (offline as the page loads, data-instant): it only moves when it comes. */
-@starting-style { .srp-offline-banner:not([data-instant]) { opacity: var(--opacity-0); } }
+@starting-style { .srp-offline-banner:not([data-instant]) { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .srp-offline-banner[data-leaving] { translate: var(--srp-offline-from); }
   @starting-style { .srp-offline-banner:not([data-instant]) { translate: var(--srp-offline-from); } }

@@ -16,8 +16,8 @@
   grid-area: face; display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--save-status-gap, var(--spacing-1\.5));
   transition: opacity var(--motion-change-sm) var(--ease-enter);
 }
-@starting-style { .srp-save-status__face[data-entering] { opacity: var(--opacity-0); } }
-.srp-save-status__face[data-leaving] { opacity: var(--opacity-0); transition-duration: var(--motion-exit-sm); transition-timing-function: var(--ease-exit); }
+@starting-style { .srp-save-status__face[data-entering] { opacity: 0; } }
+.srp-save-status__face[data-leaving] { opacity: 0; transition-duration: var(--motion-exit-sm); transition-timing-function: var(--ease-exit); }
 @media (prefers-reduced-motion: no-preference) {
   .srp-save-status__face { transform-origin: left center; transition-property: opacity, scale, filter; }
   .srp-save-status__face:dir(rtl) { transform-origin: right center; }

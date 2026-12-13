@@ -56,7 +56,7 @@
 .srp-progress--circle.srp-progress--size-lg .srp-progress__value { font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .srp-progress--circle.srp-progress:where([data-state="indeterminate"]) .srp-progress__ring { --srp-progress-turn: 270deg; animation: srp-progress-turn var(--motion-loop-spinner) var(--ease-linear) infinite; }
 @keyframes srp-progress-turn { to { rotate: var(--srp-progress-turn); } }
-@keyframes srp-progress-breathe { 50% { opacity: var(--opacity-50); } }
+@keyframes srp-progress-breathe { 50% { opacity: var(--progress-breathe-opacity, 0.5); } }
 @media (prefers-reduced-motion: reduce) {
   .srp-progress__fill, .srp-progress__arc, .srp-progress__ring .srp-progress__track { transition: none; }
   .srp-progress:where([data-state="indeterminate"]) .srp-progress__fill { animation: none; }

@@ -39,12 +39,12 @@
    (allow-discrete), which takes the height away. Transitions, so a quick second press turns back from where it is. */
 .srp-accordion__panel {
   --srp-accordion-motion: var(--motion-exit-md) var(--ease-exit);
-  visibility: hidden; opacity: var(--opacity-0); content-visibility: hidden;
+  visibility: hidden; opacity: 0; content-visibility: hidden;
   transition: opacity var(--srp-accordion-motion), visibility var(--motion-exit-md), content-visibility var(--motion-exit-md) allow-discrete;
 }
 .srp-accordion__item:where([data-state="open"]) > .srp-accordion__panel {
   --srp-accordion-motion: var(--accordion-duration, var(--motion-change-md)) var(--ease-enter);
-  visibility: visible; opacity: var(--opacity-100); content-visibility: visible; transition: opacity var(--srp-accordion-motion);
+  visibility: visible; opacity: 1; content-visibility: visible; transition: opacity var(--srp-accordion-motion);
 }
 @media (prefers-reduced-motion: no-preference) {
   .srp-accordion__panel { clip-path: inset(var(--spacing-0) var(--spacing-0) var(--sizing-full)); transition: opacity var(--srp-accordion-motion), clip-path var(--srp-accordion-motion), visibility var(--motion-exit-md), content-visibility var(--motion-exit-md) allow-discrete; }

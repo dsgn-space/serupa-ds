@@ -452,6 +452,46 @@
             "cssVar": "--button-fill-pressed"
           }
         }
+      },
+      "ink-layer-hover": {
+        "$type": "number",
+        "$value": 0.15,
+        "$description": "On a photo or a colored band (onDark, onLight): how much of the ink an outline, secondary or ghost button lays over what is behind it on hover (15%).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--button-ink-layer-hover"
+          }
+        }
+      },
+      "ink-layer-pressed": {
+        "$type": "number",
+        "$value": 0.25,
+        "$description": "On a photo or a colored band (onDark, onLight): how much of the ink an outline, secondary or ghost button lays over what is behind it while held (25%).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--button-ink-layer-pressed"
+          }
+        }
+      },
+      "ink-text-disabled": {
+        "$type": "number",
+        "$value": 0.6,
+        "$description": "On a photo or a colored band (onDark, onLight): how much of the ink a disabled button's text shows (60%).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--button-ink-text-disabled"
+          }
+        }
+      },
+      "ink-border-disabled": {
+        "$type": "number",
+        "$value": 0.4,
+        "$description": "On a photo or a colored band (onDark, onLight): how much of the ink a disabled button's border shows (40%).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--button-ink-border-disabled"
+          }
+        }
       }
     },
     "spacing": {

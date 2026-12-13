@@ -28,19 +28,19 @@
 .srp-inline-edit__view--static { cursor: auto; }
 .srp-inline-edit__text { min-width: var(--spacing-0); overflow-wrap: anywhere; }
 .srp-inline-edit__text--placeholder { color: var(--inline-edit-placeholder, var(--fg-secondary)); }
-.srp-inline-edit__icon { flex-shrink: 0; font-size: var(--srp-ie-icon); color: var(--inline-edit-icon, var(--fg-tertiary)); opacity: var(--opacity-0); transition: opacity var(--motion-hover) var(--ease-move); }
+.srp-inline-edit__icon { flex-shrink: 0; font-size: var(--srp-ie-icon); color: var(--inline-edit-icon, var(--fg-tertiary)); opacity: 0; transition: opacity var(--motion-hover) var(--ease-move); }
 @media (hover: hover) {
   .srp-inline-edit__view:not(.srp-inline-edit__view--static, :disabled):hover { background: var(--inline-edit-bg-hover, var(--srp-row-hover, var(--fill-secondary))); }
-  .srp-inline-edit__view:not(:disabled):hover .srp-inline-edit__icon { opacity: var(--opacity-100); }
+  .srp-inline-edit__view:not(:disabled):hover .srp-inline-edit__icon { opacity: 1; }
 }
 .srp-inline-edit__view:focus-visible { outline: var(--focus-ring-width) solid var(--inline-edit-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
-.srp-inline-edit__view:focus-visible .srp-inline-edit__icon { opacity: var(--opacity-100); }
+.srp-inline-edit__view:focus-visible .srp-inline-edit__icon { opacity: 1; }
 /* Pressed: one step past hover while held, as a List or Sidebar row's. */
 .srp-inline-edit__view:not(.srp-inline-edit__view--static, :disabled):active { background: var(--inline-edit-bg-pressed, var(--fill)); transition-duration: var(--duration-0); }
 /* Touch screens have no hover: the pencil always shows, so people can tell the text is editable. */
-@media (hover: none) { .srp-inline-edit__icon { opacity: var(--opacity-100); } }
+@media (hover: none) { .srp-inline-edit__icon { opacity: 1; } }
 /* An empty value with no placeholder has no text to show: the pencil always shows, or the button would be invisible. */
-.srp-inline-edit__view--blank .srp-inline-edit__icon { opacity: var(--opacity-100); }
+.srp-inline-edit__view--blank .srp-inline-edit__icon { opacity: 1; }
 /* Muted rather than faded: the text stays readable (4.5:1), since there is no control here for WCAG to exempt. */
 .srp-inline-edit:where([data-disabled]) .srp-inline-edit__view, .srp-inline-edit__view:disabled { color: var(--inline-edit-text-disabled, var(--fg-secondary)); }
 /* In a <fieldset disabled> the button is disabled: no pointer, and no pencil even on touch screens. */

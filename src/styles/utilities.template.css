@@ -1680,22 +1680,22 @@
   .ring-offset-{k} { --srp-ring-offset-color: var(--{t}); }
 }
 /* opacity */
-.opacity-0 { opacity: var(--opacity-0); }
-.opacity-5 { opacity: var(--opacity-5); }
-.opacity-10 { opacity: var(--opacity-10); }
-.opacity-15 { opacity: var(--opacity-15); }
-.opacity-20 { opacity: var(--opacity-20); }
-.opacity-25 { opacity: var(--opacity-25); }
-.opacity-30 { opacity: var(--opacity-30); }
-.opacity-40 { opacity: var(--opacity-40); }
-.opacity-50 { opacity: var(--opacity-50); }
-.opacity-60 { opacity: var(--opacity-60); }
-.opacity-70 { opacity: var(--opacity-70); }
-.opacity-75 { opacity: var(--opacity-75); }
-.opacity-80 { opacity: var(--opacity-80); }
-.opacity-90 { opacity: var(--opacity-90); }
-.opacity-95 { opacity: var(--opacity-95); }
-.opacity-100 { opacity: var(--opacity-100); }
+.opacity-0 { opacity: 0; }
+.opacity-5 { opacity: 0.05; }
+.opacity-10 { opacity: 0.1; }
+.opacity-15 { opacity: 0.15; }
+.opacity-20 { opacity: 0.2; }
+.opacity-25 { opacity: 0.25; }
+.opacity-30 { opacity: 0.3; }
+.opacity-40 { opacity: 0.4; }
+.opacity-50 { opacity: 0.5; }
+.opacity-60 { opacity: 0.6; }
+.opacity-70 { opacity: 0.7; }
+.opacity-75 { opacity: 0.75; }
+.opacity-80 { opacity: 0.8; }
+.opacity-90 { opacity: 0.9; }
+.opacity-95 { opacity: 0.95; }
+.opacity-100 { opacity: 1; }
 
 /* ---------------------------------------------------------------
    Interactivity: Interactivity utilities.
@@ -1729,18 +1729,18 @@
 .scheme-only-dark { color-scheme: only dark; }
 .scheme-only-light { color-scheme: only light; }
 /* state-layer: hover, pressed and dragged on a surface the app colors itself (a category tile, a tinted row). The
-   element's own text color is laid over its background at opacity-state-*, under its content; focus keeps the
+   element's own text color is laid over its background at 8% on hover, 12% held and 16% dragged, under its content; focus keeps the
    focus ring. Components don't use it: their hover colors are tuned and contrast-checked one by one. */
 .state-layer { position: relative; isolation: isolate; }
 .state-layer::before {
   --srp-under: calc(var(--z-10) * -1);
   content: ""; position: absolute; z-index: var(--srp-under); inset: var(--spacing-0); border-radius: inherit;
-  background: currentColor; opacity: var(--opacity-0); pointer-events: none; transition: opacity var(--motion-hover) var(--ease-move);
+  background: currentColor; opacity: 0; pointer-events: none; transition: opacity var(--motion-hover) var(--ease-move);
 }
-@media (hover: hover) { .state-layer:hover::before { opacity: var(--opacity-state-hover); } }
-.state-layer:active::before { opacity: var(--opacity-state-pressed); }
-.state-layer[data-state="dragging"]::before { opacity: var(--opacity-state-dragged); }
-.state-layer:is(:disabled, [aria-disabled="true"])::before { opacity: var(--opacity-0); }
+@media (hover: hover) { .state-layer:hover::before { opacity: 0.08; } }
+.state-layer:active::before { opacity: 0.12; }
+.state-layer[data-state="dragging"]::before { opacity: 0.16; }
+.state-layer:is(:disabled, [aria-disabled="true"])::before { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .state-layer::before { transition: none; } }
 @media (forced-colors: active) { .state-layer::before { display: none; } }
 /* cursor */
@@ -3584,11 +3584,11 @@
 .translate-y-10\/12 { --srp-translate-y: calc(10 / 12 * 100%); translate: var(--srp-translate-x) var(--srp-translate-y); }
 .translate-y-11\/12 { --srp-translate-y: calc(11 / 12 * 100%); translate: var(--srp-translate-x) var(--srp-translate-y); }
 /* More opacity steps */
-.opacity-35 { opacity: var(--opacity-35); }
-.opacity-45 { opacity: var(--opacity-45); }
-.opacity-55 { opacity: var(--opacity-55); }
-.opacity-65 { opacity: var(--opacity-65); }
-.opacity-85 { opacity: var(--opacity-85); }
+.opacity-35 { opacity: 0.35; }
+.opacity-45 { opacity: 0.45; }
+.opacity-55 { opacity: 0.55; }
+.opacity-65 { opacity: 0.65; }
+.opacity-85 { opacity: 0.85; }
 
 /* ---------------------------------------------------------------
    Responsive variants: sm: md: lg: xl: 2xl: versions of the classes that shape a layout

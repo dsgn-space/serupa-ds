@@ -327,6 +327,10 @@ export const TOKENS_21 = {
 // The 20.0.0 old names that are 21.0.0 tokens again: the four status
 // fills, which point at the red, green, amber and sky system colors, and their subtle fills (each at 8% · 20%).
 const AGAIN_21 = ['danger', 'success', 'warning', 'info', 'danger-subtle', 'success-subtle', 'warning-subtle', 'info-subtle'];
+// 21.0.0 removes the opacity tokens: a share a component uses is in its own tokens (Diki, 11 December 2026). The
+// component tokens that were a percentage (var(--opacity-20)) and are a number now (0.2).
+export const OPACITY_NUMBERS_21 = ['alert-border-strength', 'badge-active-layer', 'badge-hover-layer', 'badge-state-text', 'badge-subtle-border', 'button-group-divider', 'card-layer-pressed', 'image-cropper-grid-opacity', 'loader-dots-dim', 'loader-label-dim', 'loader-track-opacity', 'qr-code-faded', 'segmented-control-layer-pressed', 'skeleton-fill', 'skeleton-shine', 'split-button-divider', 'stepper-layer-pressed', 'watermark-opacity'];
+const OPACITY_NAMED_21 = { disabled: '50%', 'state-hover': '8%', 'state-pressed': '12%', 'state-dragged': '16%' };
 export const TYPE_ROLES_21 = {
   'type-heading-1': 'type-title-1', 'type-heading-2': 'type-title-2', 'type-heading-3': 'type-title-3', 'type-heading-4': 'type-title-3',
   'type-title': 'type-title-4', 'type-body-sm': 'type-body', 'type-body': 'type-body-large',
@@ -966,6 +970,25 @@ export const TRANSFORMS = [
         count++;
         if (name === 'type-heading-4') notes.push({ line: lineOf(all, at), message: '`type-heading-4` (18px) is now `type-title-3`, the same size' });
         return (pre || '') + TYPE_ROLES_21[name];
+      });
+      return { text, count, notes };
+    },
+  },  {
+    version: '21.0.0', id: 'opacity-tokens-removed', exts: ALL,
+    title: 'The opacity tokens are removed: `var(--opacity-50)` is `50%`, `--opacity-disabled` `50%`, `--opacity-state-hover`, `-pressed` and `-dragged` `8%`, `12%` and `16%`; and a component\'s opacity token (`--skeleton-fill`, `--badge-hover-layer` and 16 more) is a number, `0.1`, not `10%`',
+    run(src) {
+      let count = 0;
+      const notes = [];
+      // A component token set to a share: a number now (--skeleton-fill: 20% or var(--opacity-20) is 0.2).
+      let text = src.replace(new RegExp(`(--(?:${OPACITY_NUMBERS_21.join('|')})\\s*:\\s*)(?:var\\(--opacity-(\\d+)\\)|(\\d+(?:\\.\\d+)?)%)`, 'g'), (m, head, a, b) => {
+        count++;
+        return head + String(Number(a ?? b) / 100);
+      });
+      text = text.replace(/var\(--opacity-(\d+|disabled|state-hover|state-pressed|state-dragged)\)/g, (m, name, at, all) => {
+        count++;
+        if (/^\d+$/.test(name)) return `${name}%`;
+        notes.push({ line: lineOf(all, at), message: `\`--opacity-${name}\` is removed: a fade is the component's own number now, so check that this one still needs it` });
+        return OPACITY_NAMED_21[name];
       });
       return { text, count, notes };
     },

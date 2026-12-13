@@ -319,6 +319,10 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | --- | --- | --- |
 | `--button-fill-hover` | `0.88` | How much of the solid fill shows on hover (88% opacity), as the plan sets it: the surface shows through, so the fill lightens a little. |
 | `--button-fill-pressed` | `0.76` | How much of the solid fill shows while held down (76% opacity), one step past hover. |
+| `--button-ink-layer-hover` | `0.15` | On a photo or a colored band (onDark, onLight): how much of the ink an outline, secondary or ghost button lays over what is behind it on hover (15%). |
+| `--button-ink-layer-pressed` | `0.25` | On a photo or a colored band (onDark, onLight): how much of the ink an outline, secondary or ghost button lays over what is behind it while held (25%). |
+| `--button-ink-text-disabled` | `0.6` | On a photo or a colored band (onDark, onLight): how much of the ink a disabled button's text shows (60%). |
+| `--button-ink-border-disabled` | `0.4` | On a photo or a colored band (onDark, onLight): how much of the ink a disabled button's border shows (40%). |
 
 **Spacing**
 
@@ -375,7 +379,7 @@ Every value comes from a token. Colors, spacing, sizes, borders and micro-intera
 | Type | `font-sans`, `font-medium`, `tracking-normal`, `text-xs`, `text-sm`, `text-base` (each with its `--line-height`) |
 | Shape | `radius-control`, `border-width-1`, `shadow-xs`, `shadow-none` |
 | Focus ring | `focus-ring-width` (the ring), `focus-ring-offset` (the gap), `focus-ring` (the color) |
-| States | `opacity-disabled` (disabled), `opacity-0` (content hidden while loading), `underline-offset-4` (link) |
-| Motion | `duration-150` and `ease-move` for colors and the focus ring; `scale-97`, `duration-100`, `spacing-0.5`, `duration-150`, `opacity-20`, `duration-500`, `duration-300`, `ease-out` for the micro-interactions; `scale-50`, `scale-100`, `scale-0`, `spacing-0` and `rounded-full` inside them |
+| States | `fill-secondary` and `fg-tertiary` (disabled), hidden content while loading, `underline-offset-4` (link) |
+| Motion | `duration-150` and `ease-move` for colors and the focus ring; `scale-97`, `duration-100`, `spacing-0.5`, `duration-150`, `duration-500`, `duration-300`, `ease-out` for the micro-interactions; `scale-50`, `scale-100`, `scale-0`, `spacing-0` and `rounded-full` inside them |
 | Components and utilities it reuses | the Loader (ring) while loading, `sr-only` on the loading announcement |
 | Icons | `leading-none`, `spacing-6` (Icon's default size) |

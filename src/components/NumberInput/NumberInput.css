@@ -20,7 +20,7 @@
 .srp-number-input__step:active:not(:disabled) { background: var(--number-input-stepper-bg-pressed, var(--fill)); color: var(--number-input-stepper-hover, var(--fg)); }
 .srp-number-input__step:disabled { color: var(--number-input-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-input:where([data-readonly]) .srp-number-input__step:disabled { cursor: default; }   /* read-only is not disabled: the plain arrow, as on every read-only control */
-.srp-input:where([data-disabled]) .srp-number-input__step:disabled, .srp-input:where(:has(.srp-input__field:disabled)) .srp-number-input__step:disabled { opacity: var(--opacity-100); }
+.srp-input:where([data-disabled]) .srp-number-input__step:disabled, .srp-input:where(:has(.srp-input__field:disabled)) .srp-number-input__step:disabled { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .srp-number-input__step { transition: none; } }
 /* At least 24px to press (WCAG 2.5.8) without moving anything: at size sm the button is 22px, so a box behind it reaches
    1px past each edge. The stacking context keeps that box under the icon, and the button paints over the text next to it. */

@@ -113,6 +113,10 @@ const layer = rule('serupa/component-layer', {
 const NUMBER = /^-?\d*\.?\d+(?:[a-z]+|%)?$/i;
 // 0 = none or off; 1em = an icon box that follows its own font size; and any share of a grid's free space (1fr).
 const ALLOWED = new Set(['0', '1em']);
+// An opacity of 1 is shown in full, as 0 is hidden: the on and off of a fade, not a design value.
+const OPACITY = new Set(['opacity', 'fill-opacity', 'stroke-opacity']);
+// A number token turned into a percentage: var(--x, 0.2) * 100%, the token alone and nothing else in the calc().
+const SHARE = /^var\([^()]*(?:\([^()]*\)[^()]*)*\)\s*\*\s*100%$/;
 // The cursors with a token (cursor-interactive, -disabled, -grab, -grabbing): a raw one doesn't follow a theme's choice.
 const CURSORS = { pointer: 'cursor-interactive', 'not-allowed': 'cursor-disabled', grab: 'cursor-grab', grabbing: 'cursor-grabbing' };
 const raw = rule('serupa/no-raw-value', {
@@ -122,8 +126,12 @@ const raw = rule('serupa/no-raw-value', {
   root.walkDecls((decl) => {
     if (decl.prop.startsWith('--srp')) return;   // internal variables carry computed values between rules
     if (decl.prop === 'cursor' && CURSORS[decl.value.trim()]) flag(decl, m.cursor(decl.value.trim()), decl.value.trim());
+    const full = OPACITY.has(decl.prop) && decl.value.trim() === '1';   // shown in full, as 0 is hidden
     valueParser(decl.value).walk((n) => {
       if (n.type === 'function' && n.value === 'var') return false;   // a token, with its default
+      // A number token as a percentage, for color-mix(): calc(var(--badge-hover-layer, 0.1) * 100%).
+      if (n.type === 'function' && n.value === 'calc' && SHARE.test(valueParser.stringify(n.nodes))) return false;
+      if (full) return;
       if (n.type === 'word' && NUMBER.test(n.value) && !ALLOWED.has(n.value) && !n.value.endsWith('fr')) flag(decl, m.rejected(n.value, `${decl.prop}: ${decl.value.slice(0, 60)}`), n.value);
     });
   });

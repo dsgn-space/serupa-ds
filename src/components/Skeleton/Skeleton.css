@@ -26,8 +26,8 @@
 .srp-skeleton--size-sm .srp-skeleton__line { font-size: var(--text-xs); height: var(--text-xs--line-height); }
 .srp-skeleton--size-lg .srp-skeleton__line { font-size: var(--text-base); height: var(--text-base--line-height); }
 .srp-skeleton__bone {
-  --srp-skeleton-fill: color-mix(in srgb, currentColor var(--skeleton-fill, var(--opacity-10)), transparent);
-  --srp-skeleton-glint: color-mix(in srgb, currentColor var(--skeleton-shine, var(--opacity-5)), transparent);
+  --srp-skeleton-fill: color-mix(in srgb, currentColor calc(var(--skeleton-fill, 0.1) * 100%), transparent);
+  --srp-skeleton-glint: color-mix(in srgb, currentColor calc(var(--skeleton-shine, 0.05) * 100%), transparent);
   position: relative;
   overflow: hidden;
   display: block; flex-shrink: 0; width: var(--sizing-full); height: var(--sizing-full); border-radius: var(--skeleton-radius, var(--radius-control));
@@ -48,7 +48,7 @@
 }
 .srp-skeleton__bone:dir(rtl)::after { --srp-skeleton-sweep: calc(var(--sizing-full) * -2 / 3); }
 @keyframes srp-skeleton-sweep { to { translate: var(--srp-skeleton-sweep) 0; } }
-@keyframes srp-skeleton-in { from { opacity: var(--opacity-0); } }
+@keyframes srp-skeleton-in { from { opacity: 0; } }
 /* Reduced motion: a still fill, without the shine. */
 @media (prefers-reduced-motion: reduce) {
   /* stylelint-disable-next-line serupa/color-through-component-token -- the fill worked out above from --skeleton-fill */

@@ -191,5 +191,5 @@ Each is an optional override: set it on the page, a container or one stepper. Th
 | Token | Default | Use |
 | --- | --- | --- |
 | `--stepper-press-scale` | `scale-100` | Size of a step's indicator while its head is held down. 100%: off by default, since a press shows as the held wash (layer-pressed). Set it, e.g. to `var(--scale-95)`, to add a shrink. |
-| `--stepper-layer-pressed` | `opacity-10` | How strong the wash of the text color is on a step's indicator while its head is held down (10%). |
+| `--stepper-layer-pressed` | `0.1` | How strong the wash of the text color is on a step's indicator while its head is held down (10%). |
 <!-- token-table:end -->

@@ -31,7 +31,7 @@
   color: inherit; font: inherit; letter-spacing: inherit; resize: vertical;
   position: relative;   /* its text paints over a positioned layer placed before it, such as MentionInput's mention tints */
 }
-.srp-textarea__field::placeholder { color: var(--textarea-placeholder, var(--fg-tertiary)); opacity: var(--opacity-100); }
+.srp-textarea__field::placeholder { color: var(--textarea-placeholder, var(--fg-tertiary)); opacity: 1; }
 /* Filled in by the browser (an address): the box keeps its look, as Input's does (GR411). */
 .srp-textarea__field:autofill { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: var(--textarea-text, var(--fg)); }
 /* And it says so in more than the browser's colour (WCAG 1.4.1): the border doubles inward, so nothing moves, until

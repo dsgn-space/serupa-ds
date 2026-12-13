@@ -27,10 +27,10 @@
 @supports (overlay: auto) {
   .srp-popover[hidden] { transition: opacity var(--motion-exit-sm) var(--ease-exit), scale var(--motion-exit-sm) var(--ease-exit), display var(--motion-exit-sm) allow-discrete, overlay var(--motion-exit-sm) allow-discrete; }
 }
-.srp-popover[hidden] { opacity: var(--opacity-0); pointer-events: none; }
+.srp-popover[hidden] { opacity: 0; pointer-events: none; }
 /* Closed from the keyboard (data-instant, KW1): gone at once, no fade. */
 .srp-popover[hidden][data-instant] { transition: none; }
-@starting-style { .srp-popover:not([hidden]):not([data-instant]) { opacity: var(--opacity-0); } }
+@starting-style { .srp-popover:not([hidden]):not([data-instant]) { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .srp-popover[hidden] { scale: var(--scale-95); }
   @starting-style { .srp-popover:not([hidden]):not([data-instant]) { scale: var(--scale-95); } }

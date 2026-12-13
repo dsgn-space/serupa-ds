@@ -100,7 +100,7 @@
     "opacity": {
       "faded": {
         "$type": "number",
-        "$value": "{opacity.opacity-10}",
+        "$value": 0.1,
         "$description": "How much of the code shows behind a status: a trace, so the message reads 4.5:1 over it.",
         "$extensions": {
           "com.serupa": {

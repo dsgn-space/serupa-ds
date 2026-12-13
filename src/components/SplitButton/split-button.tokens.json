@@ -4,7 +4,7 @@
     "opacity": {
       "divider": {
         "$type": "number",
-        "$value": "{opacity.opacity-40}",
+        "$value": 0.4,
         "$description": "How strong the edge between two primary halves is: their text color at this opacity (40%).",
         "$extensions": {
           "com.serupa": {

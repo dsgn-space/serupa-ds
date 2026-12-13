@@ -60,8 +60,8 @@
   transition: opacity var(--motion-enter-md) var(--ease-enter), translate var(--motion-enter-md) var(--ease-enter);
 }
 .srp-toaster--top-start .srp-toast, .srp-toaster--top-center .srp-toast, .srp-toaster--top-end .srp-toast { --srp-toast-from: var(--spacing-0) calc(var(--spacing-0) - var(--spacing-2)); }
-.srp-toast[data-leaving] { opacity: var(--opacity-0); pointer-events: none; transition: opacity var(--motion-exit-md) var(--ease-exit), translate var(--motion-exit-md) var(--ease-exit); }
-@starting-style { .srp-toast:not([data-instant]) { opacity: var(--opacity-0); } }
+.srp-toast[data-leaving] { opacity: 0; pointer-events: none; transition: opacity var(--motion-exit-md) var(--ease-exit), translate var(--motion-exit-md) var(--ease-exit); }
+@starting-style { .srp-toast:not([data-instant]) { opacity: 0; } }
 /* Leaving, it's out of the flow at the top it had (Toast.tsx), so the others close up while it fades. */
 .srp-toast[data-gone] { position: absolute; inset-inline: var(--spacing-0); }
 /* Pushed into the waiting line by a newer one (data-leaving="queued", FO1): it folds toward the line, shrinking
@@ -100,8 +100,8 @@
 .srp-toaster__more { align-self: center; font-variant-numeric: tabular-nums; padding: var(--spacing-0\.5) var(--spacing-2); border-radius: var(--rounded-full); background: var(--toast-bg, var(--bg-raised)); --surface-behind: var(--toast-bg, var(--bg-raised)); color: var(--toast-description-color, var(--fg-secondary)); box-shadow: var(--elevation-part); font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--text-xs--line-height); pointer-events: auto;
   transition: opacity var(--motion-enter-md) var(--ease-enter); }
 /* It fades in as toasts start to wait, and out once none do (FO1); there as the Toaster arrives, it's just there. */
-@starting-style { .srp-toaster__more:not([data-instant]) { opacity: var(--opacity-0); } }
-.srp-toaster__more[data-leaving] { opacity: var(--opacity-0); pointer-events: none; transition: opacity var(--motion-exit-md) var(--ease-exit); }
+@starting-style { .srp-toaster__more:not([data-instant]) { opacity: 0; } }
+.srp-toaster__more[data-leaving] { opacity: 0; pointer-events: none; transition: opacity var(--motion-exit-md) var(--ease-exit); }
 .srp-toast__description { margin: var(--spacing-0); color: var(--toast-description-color, var(--fg-secondary)); }
 .srp-toast__action, .srp-toast__close { flex-shrink: 0; }
 /* The action and × are a sm button, a little taller than the title's line: each is centered on that line, and × reaches

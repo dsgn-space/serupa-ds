@@ -140,7 +140,7 @@ Each is an optional override: set it on the page, a container or one loader. Uns
 
 ```css
 .sidebar { --loader-size-md: var(--spacing-5); }        /* smaller loaders in one area */
-:root { --loader-track-opacity: var(--opacity-10); }   /* a fainter track everywhere */
+:root { --loader-track-opacity: 0.1; }   /* a fainter track everywhere */
 ```
 
 <!-- token-table:start (made from loader.tokens.json by npm run tokens: edit the descriptions there) -->
@@ -153,11 +153,12 @@ Each is an optional override: set it on the page, a container or one loader. Uns
 | `--loader-size-md` | `spacing-6` | Size md (24px) |
 | `--loader-size-lg` | `spacing-10` | Size lg (40px) |
 | `--loader-stroke-width` | `stroke-width-2` | Ring thickness in its 24-unit drawing (about 8% of its size) |
-| `--loader-track-opacity` | `opacity-20` | Strength of the ring's track |
-| `--loader-dots-dim` | `opacity-25` | How faint a dot gets between pulses |
-| `--loader-label-dim` | `opacity-65` | How strong the text variant's words are between shines (keeps 4.5:1 on `surface`) |
+| `--loader-track-opacity` | `0.2` | Strength of the ring's track |
+| `--loader-dots-dim` | `0.25` | How faint a dot gets between pulses |
+| `--loader-label-dim` | `0.65` | How strong the text variant's words are between shines (keeps 4.5:1 on `surface`) |
 | `--loader-dots-duration` | `duration-1000` | One pulse of the dots |
 | `--loader-dots-stagger` | `delay-150` | Delay from one dot to the next |
+| `--loader-breathe-opacity` | `0.5` | How far the pulse variant fades at the middle of its breath (50% opacity). |
 <!-- token-table:end -->
 
 The ring is a quarter arc that turns once every `motion-loop-spinner` (700ms) with `ease-linear`, the one spinner speed of the library: Switch's loading ring and the indeterminate circular Progress turn with it. Only the drawing turns, so nothing is repainted on each frame. The text shine and the skeleton shimmer take 2s (`duration-1000` twice) with `ease-move`, and both move on `translate`, which the compositor runs without repainting: the skeleton slides a layer three bones wide through each bone, and the text slides a window holding a full-color copy of the words across them. Under reduced motion the ring stands still and breathes over twice that (2s, `ease-move`). It fades in over `duration-150` with `ease-out`.
