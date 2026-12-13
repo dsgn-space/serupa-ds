@@ -70,9 +70,9 @@
     "score": 0.75
   },
   "src/internal/position.ts": {
-    "mutants": 126,
-    "killed": 103,
-    "score": 0.817
+    "mutants": 140,
+    "killed": 130,
+    "score": 0.929
   },
   "src/internal/serverStyles.ts": {
     "mutants": 19,
