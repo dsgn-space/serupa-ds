@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, forcedColors, lowContrast, withMotion, disabledLook, fillOf, layered } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, forcedColors, lowContrast, withMotion, disabledLook, fillOf, layered, press } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { isApple } from '../../internal/keys';
 import { Select } from './Select';
@@ -337,6 +337,16 @@ describe('Select: the styled list', () => {
     } else {
       expect(changes.length).toBeLessThanOrEqual(1);
     }
+  });
+
+  test('in the styled list, an option held down fills one step past the highlight (pressed), as a Combobox option does', async () => {
+    await render(<div style={{ width: '280px', height: '360px' }}><Select aria-label="Fruit" options={FRUIT} defaultValue="Apple" /></div>);
+    const s = document.querySelector('select')!;
+    if (!styled) return expect(css(s).appearance).toBe('none');
+    s.focus();
+    await userEvent.keyboard(OPEN + '{ArrowDown}');
+    const o = document.activeElement as HTMLOptionElement;
+    expect(await press(o, () => css(o).backgroundColor)).toBe(color('var(--fill)'));
   });
 
   test('the option under the keyboard has the grey highlight fill and no bar (a 2px bar with more contrast); text reads 4.5:1 on the list and on that fill, the tick 3:1, and the more-contrast bar 3:1 on the fill, in every theme', async () => {

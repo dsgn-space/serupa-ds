@@ -296,6 +296,21 @@ describe('TableOfContents rail', () => {
     expect(shown()).toBe(false);
   });
 
+  // Every other floating panel (Menu, Popover, HoverCard, Select's and the pickers' lists, Tour, Toast) takes its own
+  // shadow and corners as component tokens; the rail's panel had them written in, so a theme couldn't follow through.
+  test('the panel\'s shadow and corners are the floating panels\' own (elevation-overlay, radius-surface), and its tokens change them', async () => {
+    await render(<Rail />);
+    await expect.poll(() => links().length).toBe(3);
+    const probe = document.createElement('div');
+    probe.style.cssText = 'box-shadow: var(--elevation-overlay); border-radius: var(--radius-surface)';
+    document.body.appendChild(probe);
+    expect([css(panel()).boxShadow, css(panel()).borderTopLeftRadius]).toEqual([css(probe).boxShadow, css(probe).borderTopLeftRadius]);
+    probe.remove();
+    nav().style.setProperty('--table-of-contents-panel-shadow', 'none');
+    nav().style.setProperty('--table-of-contents-panel-radius', '3px');
+    expect([css(panel()).boxShadow, css(panel()).borderTopLeftRadius]).toEqual(['none', '3px']);
+  });
+
   test('the pointer over it shows the panel, fading and growing in, and it stays while the pointer moves onto it; leaving hides it', async () => {
     await withMotion(async () => {
       await render(<Rail />);

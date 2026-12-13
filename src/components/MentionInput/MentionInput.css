@@ -41,6 +41,8 @@
 @media (pointer: coarse) { .srp-mention-input__option { min-height: max(var(--mention-input-option-height, var(--control-height-md)), var(--spacing-11)); } }   /* 44px to pick on a touch screen, as Menu's items */
 .srp-mention-input__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
 .srp-mention-input__option:where([data-active]) { background: var(--mention-input-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--mention-input-option-indicator, var(--fg)); }
+/* Held down: one step past the highlight, as a Combobox option and a Menu item are, so a press shows before the list closes. */
+.srp-mention-input__option:active:not([aria-disabled="true"]) { background: var(--mention-input-option-bg-pressed, var(--fill)); }
 .srp-mention-input__option[aria-disabled="true"], .srp-mention-input__option[aria-disabled="true"] * { color: var(--mention-input-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-mention-input__option[aria-disabled="true"], .srp-mention-input__option[aria-disabled="true"] * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 .srp-mention-input__text { display: flex; flex-direction: column; flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }

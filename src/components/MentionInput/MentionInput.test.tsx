@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, press } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { Dialog } from '../Dialog/Dialog';
 import { MentionInput, mentionQuery, mentionsIn, type MentionOption } from './MentionInput';
@@ -317,6 +317,14 @@ describe('MentionInput: rules no test covered', () => {
     await userEvent.keyboard('zzz');
     expect([options().length, box().getAttribute('aria-activedescendant')]).toEqual([0, null]);
     expect(list().parentElement!.textContent).toMatch(/No results/i);
+  });
+
+  test('an option held down fills one step past the highlight (pressed), as a Combobox option does', async () => {
+    await render(<Box />);
+    await userEvent.click(box());
+    await userEvent.keyboard('@');
+    const o = page.getByRole('option', { name: 'Budi Santoso' }).element();
+    expect(await press(o, () => css(o).backgroundColor)).toBe(color('var(--fill)'));
   });
 
   test('the pointer over an option makes it the active one; over one that can\'t be picked, or a click on it, does nothing', async () => {

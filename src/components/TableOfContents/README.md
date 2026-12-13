@@ -108,5 +108,7 @@ Each is an optional override: set it on the page, a container or one TableOfCont
 | `--table-of-contents-dash` | `separator-strong` | The rail's dashes (decorative: the links are in its panel). |
 | `--table-of-contents-panel` | `bg-raised` | The rail's panel, over the page. |
 | `--table-of-contents-panel-border` | `separator` | The rail's panel's edge. |
+| `--table-of-contents-panel-shadow` | `elevation-overlay` | The rail's panel's shadow, as every other floating panel has. |
+| `--table-of-contents-panel-radius` | `radius-surface` | The rail's panel's corners (8px), as every other floating panel's. |
 | `--table-of-contents-panel-gap` | `spacing-16` | How much shorter than the window the rail's panel is at most (64px): room for a sticky column's offset above and a margin below. A longer list scrolls inside it. |
 <!-- token-table:end -->

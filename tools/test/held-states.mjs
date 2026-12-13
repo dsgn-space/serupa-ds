@@ -32,6 +32,14 @@ for (const name of fs.readdirSync(DIR).sort()) {
     const held = new RegExp(`${esc}(?:[^\\s{,]*:active|:is\\([^)]*:active)`).test(css);
     if (!held) missing.add(`${name} ${sel}`);
   }
+  // A list's option that the pointer highlights with data-active (Combobox, TimePicker, MentionInput…) fills on hover
+  // the same way, without :hover in the selector: it needs the held fill too. Combobox and CascadeSelect had it;
+  // TimePicker, PhoneInput and MentionInput options didn't.
+  for (const m of css.matchAll(/(?:^|[\s,{(>])((?:\.srp-[a-z0-9_-]+)+):where\(\[data-active\]\)\s*\{([^{}]*)\}/gm)) {
+    if (!/background(?:-color)?\s*:/.test(m[2])) continue;
+    const sel = m[1], esc = sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (!new RegExp(`${esc}(?:[^\\s{,]*:active|:is\\([^)]*:active)`).test(css)) missing.add(`${name} ${sel}`);
+  }
 }
 const left = [...missing].filter((k) => !EXEMPT[k] && !GAPS[k]);
 

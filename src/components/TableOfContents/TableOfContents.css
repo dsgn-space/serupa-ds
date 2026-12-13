@@ -42,8 +42,8 @@
   /* As tall as the window less panel-gap at most (room for a sticky column's offset above and a margin below); a
      longer list scrolls inside it, so the last links stay in reach on a page of many headings. */
   max-block-size: calc(var(--sizing-dvh) - var(--table-of-contents-panel-gap, var(--spacing-16))); overflow-y: auto; overscroll-behavior: contain;
-  border: var(--border-width-1) solid var(--table-of-contents-panel-border, var(--separator)); border-radius: var(--radius-surface);
-  background: var(--table-of-contents-panel, var(--bg-raised)); --surface-behind: var(--table-of-contents-panel, var(--bg-raised)); box-shadow: var(--elevation-overlay);
+  border: var(--border-width-1) solid var(--table-of-contents-panel-border, var(--separator)); border-radius: var(--table-of-contents-panel-radius, var(--radius-surface));
+  background: var(--table-of-contents-panel, var(--bg-raised)); --surface-behind: var(--table-of-contents-panel, var(--bg-raised)); box-shadow: var(--table-of-contents-panel-shadow, var(--elevation-overlay));
   transform-origin: top right; opacity: 0; scale: var(--scale-95); pointer-events: none;
   transition: opacity var(--motion-exit-sm) var(--ease-exit), scale var(--motion-exit-sm) var(--ease-exit);
 }
