@@ -44,8 +44,8 @@
       },
       "item-text-active": {
         "$type": "color",
-        "$value": "{color.fg}",
-        "$description": "The current page's item.",
+        "$value": "{color.fg-accent}",
+        "$description": "The current page's item: fg-accent, as BottomNav's current item.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--sidebar-item-text-active"
@@ -84,8 +84,8 @@
       },
       "item-bg-active": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The current page's item background.",
+        "$value": "{color.accent-subtle}",
+        "$description": "The current page's item background: the accent tint, as every other selection.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--sidebar-item-bg-active"
@@ -94,8 +94,8 @@
       },
       "item-bg-active-hover": {
         "$type": "color",
-        "$value": "{color.fill}",
-        "$description": "The current page's item background under the pointer: one step past its rest.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The layer laid over the current page's item under the pointer, as over every item.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--sidebar-item-bg-active-hover"

@@ -128,12 +128,12 @@ Each is an optional override: set it on the page, a container or one sidebar. Th
 | `--sidebar-border` | `separator` | The line on its inner edge. |
 | `--sidebar-item-text` | `fg-secondary` | An item (4.5:1 on bg). |
 | `--sidebar-item-text-hover` | `fg` | An item on hover. |
-| `--sidebar-item-text-active` | `fg` | The current page's item. |
+| `--sidebar-item-text-active` | `fg-accent` | The current page's item: fg-accent, as BottomNav's current item. |
 | `--sidebar-dot` | `fg-accent` | Collapsed: the dot on an item's icon when it has a badge (3:1 on bg and on the current page's highlight). |
 | `--sidebar-item-bg-hover` | `fill-secondary` | An item's background on hover: zinc-100 in light themes, as the current page's, so the shade shows on a white sidebar. Only the current page draws the bar, with more contrast. |
 | `--sidebar-item-bg-pressed` | `fill` | An item's background while it's pressed, one step past hover. |
-| `--sidebar-item-bg-active` | `fill-secondary` | The current page's item background. |
-| `--sidebar-item-bg-active-hover` | `fill` | The current page's item background under the pointer: one step past its rest. |
+| `--sidebar-item-bg-active` | `accent-subtle` | The current page's item background: the accent tint, as every other selection. |
+| `--sidebar-item-bg-active-hover` | `fill-secondary` | The layer laid over the current page's item under the pointer, as over every item. |
 | `--sidebar-item-indicator` | `fg` | The 2px bar at the start of the current page's item, which hover never draws. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--sidebar-section-title-color` | `fg-secondary` | A section's title (4.5:1 on bg). |
 | `--sidebar-focus-ring` | `fg-accent` | The keyboard focus ring. |

@@ -162,10 +162,10 @@ describe('List', () => {
     expect([document.activeElement === b, css(b).outlineStyle, css(b).outlineWidth, css(b).outlineOffset]).toEqual([true, 'solid', '2px', '-2px']);
   });
 
-  test('selected: aria-current and shaded, with no bar; more contrast draws a 2px bar at the start (GR407, GR413)', async () => {
+  test('selected: aria-current and on the accent tint, with no bar; more contrast draws a 2px bar at the start (GR407, GR413)', async () => {
     await render(<Card clicks={[]} />);
     const li = el('isel'), s = css(li);
-    expect([li.querySelector('a')!.getAttribute('aria-current'), s.backgroundColor]).toEqual(['true', bg('var(--fill-secondary)')]);
+    expect([li.querySelector('a')!.getAttribute('aria-current'), s.backgroundColor]).toEqual(['true', bg('var(--accent-subtle)')]);
     expect(s.boxShadow).toMatch(/\) 0px 0px 0px 0px inset$/);   // no width: nothing drawn, whatever the fill
     await withMoreContrast(() => { expect(s.boxShadow).toMatch(/\) 2px 0px 0px 0px inset$/); expect(s.boxShadow).toContain(color('var(--fg)')); });
   });

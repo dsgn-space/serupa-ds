@@ -55,10 +55,20 @@
       "bg-hover": {
         "$type": "color",
         "$value": "{color.fill-secondary}",
-        "$description": "A link or button item on hover, and a selected item.",
+        "$description": "A link or button item on hover.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--list-bg-hover"
+          }
+        }
+      },
+      "bg-selected": {
+        "$type": "color",
+        "$value": "{color.accent-subtle}",
+        "$description": "A selected item's background: the accent tint, as every other selection.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--list-bg-selected"
           }
         }
       },

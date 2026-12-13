@@ -86,16 +86,17 @@ describe('Navbar', () => {
     const ls = css(el('lp')), rest = { color: ls.color, fontSize: ls.fontSize, fontWeight: ls.fontWeight, bg: ls.backgroundColor };
     const active = { color: css(cur).color, bg: css(cur).backgroundColor };
     expect([rest.fontSize, rest.fontWeight, rest.bg]).toEqual(['14px', '500', 'rgba(0, 0, 0, 0)']);
-    expect(active.bg).not.toBe(rest.bg);
-    expect(active.color).not.toBe(rest.color);
+    // The current page is marked as BottomNav's current item is: the accent tint behind it, its text in fg-accent.
+    expect([active.bg, active.color]).toEqual([color('var(--accent-subtle)'), color('var(--fg-accent)')]);
     expect([css(el('lp')).boxShadow, css(cur).boxShadow]).toEqual(['none', expect.stringMatching(/\) 0px 0px 0px 0px inset$/)]);
     await withMoreContrast(() => expect([css(el('lp')).boxShadow, css(cur).boxShadow]).toEqual(['none', expect.stringMatching(/\) 0px -2px 0px 0px inset$/)]));
     await userEvent.hover(el('lp'));
-    // Under the pointer a link takes the text color and the hover fill, zinc-100 in light like the current page's;
-    // only the current page draws the bar, with more contrast.
-    await expect.poll(() => [css(el('lp')).backgroundColor, css(el('lp')).color, css(el('lp')).boxShadow]).toEqual([color('var(--fill-secondary)'), active.color, 'none']);
+    // Under the pointer a link takes the text color and the hover fill; only the current page draws the bar, with
+    // more contrast.
+    await expect.poll(() => [css(el('lp')).backgroundColor, css(el('lp')).color, css(el('lp')).boxShadow]).toEqual([color('var(--fill-secondary)'), color('var(--fg)'), 'none']);
+    // The current page under the pointer lays the hover fill over its tint, as every item does.
     await userEvent.hover(cur);
-    await expect.poll(() => css(cur).backgroundColor).not.toBe(active.bg);
+    await expect.poll(() => [css(cur).backgroundColor, css(cur).backgroundImage]).toEqual([active.bg, expect.stringMatching(/^linear-gradient/)]);
     await away();
   });
 

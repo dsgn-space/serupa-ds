@@ -108,16 +108,18 @@ describe('Sidebar', () => {
     const keys: Array<keyof CSSStyleDeclaration> = ['color', 'backgroundColor', 'boxShadow'];
     await expect.poll(() => pick(el('iinbox'), keys)[1]).toBe('rgba(0, 0, 0, 0)');
     const rest = pick(el('iinbox'), keys), current = pick(el('ihome'), keys);
-    expect(current[0]).not.toBe(rest[0]);
+    // The current page is marked as BottomNav's current item is: the accent tint behind it, its text in fg-accent.
+    expect([current[0], current[1]]).toEqual([color('var(--fg-accent)'), color('var(--accent-subtle)')]);
     expect(rest[2]).toBe('none');
     expect(current[2]).toMatch(/\) 0px 0px 0px 0px inset$/);
     await withMoreContrast(() => expect([css(el('ihome')).boxShadow, css(el('iinbox')).boxShadow]).toEqual([expect.stringMatching(/\) 2px 0px 0px 0px inset$/), 'none']));
     await userEvent.hover(el('iinbox'));
-    // Under the pointer an item takes the text color and the hover fill, fill-secondary like the current page's, so
-    // the shade shows on white; only the current page draws the bar.
-    await expect.poll(() => pick(el('iinbox'), keys)).toEqual([current[0], color('var(--fill-secondary)'), 'none']);
+    // Under the pointer an item takes the text color and the hover fill, so the shade shows on white; only the
+    // current page draws the bar.
+    await expect.poll(() => pick(el('iinbox'), keys)).toEqual([color('var(--fg)'), color('var(--fill-secondary)'), 'none']);
+    // The current page under the pointer lays the hover fill over its tint, as every item does.
     await userEvent.hover(el('ihome'));
-    await expect.poll(() => css(el('ihome')).backgroundColor).not.toBe(current[1]);
+    await expect.poll(() => [css(el('ihome')).backgroundColor, css(el('ihome')).backgroundImage]).toEqual([current[1], expect.stringMatching(/^linear-gradient/)]);
     await away();
   });
 
@@ -502,7 +504,7 @@ describe('Sidebar', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const dot = css(el('iinbox').querySelector(DOT)).backgroundColor;
-      for (const [name, on] of [['sidebar', css(el('sb')).backgroundColor], ['bg-raised-hover', color('var(--sidebar-item-bg-active, var(--fill-secondary))')]]) {
+      for (const [name, on] of [['sidebar', css(el('sb')).backgroundColor], ['the current page', color('var(--sidebar-item-bg-active, var(--accent-subtle))')]]) {
         const r = contrast(dot, on!); n++; if (r < 3) low.push(`${th} on ${name}: ${r.toFixed(2)}`);
       }
     }

@@ -44,7 +44,7 @@
 @media (hover: hover) {
   .srp-table:not(.srp-table--striped) .srp-table__body .srp-table__row:hover { --srp-table-row: var(--table-row-bg-hover, var(--fill-secondary)); --avatar-bg: var(--table-avatar-bg-shaded, var(--fill)); background: var(--srp-table-row); }
 }
-.srp-table__row:where([data-selected]), .srp-table .srp-table__body .srp-table__row:where([data-selected]), .srp-table .srp-table__body .srp-table__row:has(> .srp-table__select :checked) { --srp-table-row: var(--table-row-bg-selected, var(--fill-secondary)); --avatar-bg: var(--table-avatar-bg-shaded, var(--fill)); background: var(--srp-table-row); }
+.srp-table__row:where([data-selected]), .srp-table .srp-table__body .srp-table__row:where([data-selected]), .srp-table .srp-table__body .srp-table__row:has(> .srp-table__select :checked) { --srp-table-row: var(--table-row-bg-selected, var(--accent-subtle)); --avatar-bg: var(--table-avatar-bg-shaded, var(--fill)); background: var(--srp-table-row); }
 .srp-table__row:where([data-selected]) > :first-child, .srp-table__body .srp-table__row:has(> .srp-table__select :checked) > :first-child { box-shadow: inset var(--table-indicator-width, var(--highlight-indicator-width)) 0 0 var(--table-row-indicator-selected, var(--fg)); }
 .srp-table__row:where([data-selected]):dir(rtl) > :first-child, .srp-table__body .srp-table__row:has(> .srp-table__select :checked):dir(rtl) > :first-child { box-shadow: inset calc(var(--spacing-0) - var(--table-indicator-width, var(--highlight-indicator-width))) 0 0 var(--table-row-indicator-selected, var(--fg)); }
 .srp-table__select { width: var(--spacing-px); padding-inline-end: var(--spacing-0); }
