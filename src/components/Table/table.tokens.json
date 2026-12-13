@@ -65,10 +65,20 @@
       "row-bg-hover": {
         "$type": "color",
         "$value": "{color.fill-secondary}",
-        "$description": "A body row on hover, and every other row when striped (muted text keeps 4.5:1).",
+        "$description": "A body row on hover (muted text keeps 4.5:1).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--table-row-bg-hover"
+          }
+        }
+      },
+      "row-bg-striped": {
+        "$type": "color",
+        "$value": "{color.fill-tertiary}",
+        "$description": "Every other body row when striped: the quiet large-area fill, a step under hover, so a subtle Badge's text on its tint keeps 4:1 or more over the stripe.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--table-row-bg-striped"
           }
         }
       },
