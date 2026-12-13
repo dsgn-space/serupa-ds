@@ -84,12 +84,12 @@ describe('Progress', () => {
     expect([thick('sm'), thick('lg')]).toEqual([4, 12]);
   });
 
-  test('the circle\'s empty part is the fill-secondary layer, as the bar\'s, in every theme', async () => {
+  test('the circle\'s empty part is the fill layer, as the bar\'s, in every theme', async () => {
     await render(<div><Progress id="rt" variant="circle" value={30} aria-label="Storage" /><Progress id="rb" value={30} aria-label="Storage" /></div>);
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const ring = getComputedStyle(el('rt').querySelector('svg > circle')!).stroke;
-      expect([th, ring]).toEqual([th, color('var(--fill-secondary)')]);
+      expect([th, ring]).toEqual([th, color('var(--fill)')]);
       expect([th, ring]).toEqual([th, getComputedStyle(el('rb').querySelector('[role=progressbar]')!).backgroundColor]);
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
@@ -109,12 +109,12 @@ describe('Progress', () => {
     expect([el('cind').getAttribute('aria-valuenow'), dash('cind'), withMotion(() => css(el('cind').querySelector('svg')).animationName)]).toEqual([null, '25 100', 'srp-progress-turn']);
   });
 
-  test('the bar\'s track is the fill-secondary layer, with no edge, in every theme', async () => {
+  test('the bar\'s track is the fill layer, as Meter\'s, with no edge, in every theme', async () => {
     await render(<Progress id="tk" value={40} label="Upload" />);
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const t = el('tk').querySelector('[role=progressbar]')!;
-      expect([th, css(t).backgroundColor, css(t).boxShadow]).toEqual([th, color('var(--fill-secondary)'), 'none']);
+      expect([th, css(t).backgroundColor, css(t).boxShadow]).toEqual([th, color('var(--fill)'), 'none']);
     }
   });
 
@@ -153,7 +153,7 @@ describe('Progress', () => {
       document.documentElement.setAttribute('data-theme', th);
       for (const t of tones) {
         const track = el('tt-' + t).querySelector<HTMLElement>('[role=progressbar]')!, s = css(track);
-        expect([s.backgroundColor, s.boxShadow], th).toEqual([color('var(--fill-secondary)'), 'none']);
+        expect([s.backgroundColor, s.boxShadow], th).toEqual([color('var(--fill)'), 'none']);
         const r = contrast(seen(track.querySelector('div')!), s.backgroundColor, 'var(--bg-raised)'); lowest = Math.min(lowest, r);   // the fill, or the edge a theme gives it
       }
     }

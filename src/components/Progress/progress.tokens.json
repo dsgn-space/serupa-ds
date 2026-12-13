@@ -4,8 +4,8 @@
     "color": {
       "track": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The empty part of the bar: the `fill-secondary` layer, with no edge.",
+        "$value": "{color.fill}",
+        "$description": "The empty part of the bar: the `fill` layer, as Meter's, with no edge.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--progress-track"
@@ -14,8 +14,8 @@
       },
       "ring-track": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The ring's empty part: the `fill-secondary` layer, as the bar's.",
+        "$value": "{color.fill}",
+        "$description": "The ring's empty part: the `fill` layer, as the bar's.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--progress-ring-track"
