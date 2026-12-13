@@ -263,13 +263,13 @@ const fieldText = read('docs/foundations.md'), acrText = read('docs/acr.json');
 const wantF = `${said('light')}:1 or more in light and ${said('dark')}:1 or more in dark`;
 check('Foundations and the ACR give the resting field border\'s floor the tokens give', fieldText.includes(wantF) && acrText.includes(`(${wantF})`), `the tokens give ${wantF}`);
 
-// The text on every solid status fill is white (Badge, Button, Toast): 4.5:1 or more on danger and info, 3:1 on the
-// bright green success and 2:1 on the amber warning, accepted exceptions (Diki, 13 December 2026), as Badge's tokens say.
+// The text on every solid status fill is white (Badge, Button, Toast): 4.5:1 or more on danger, 3:1 on the bright green
+// success, 2.5:1 on the sky info and 2:1 on the amber warning, accepted exceptions (Diki, 13 December 2026), as Badge's tokens say.
 const badgeTok = JSON.parse(read('src/components/Badge/badge.tokens.json')).badge.color;
 const inkOn = (s) => /^\{color\.(.+)\}$/.exec(badgeTok[`${s}-solid-text`].$value)[1];
 const onStatus = (bg) => Math.min(...THEMES.map((th) => ratio(resolve(inkOn(bg), th), resolve(bg, th))));
-const weak = ['success', 'warning', 'danger', 'info'].filter((s) => onStatus(s) < ({ success: 3, warning: 2 }[s] ?? 4.5)).map((s) => `${inkOn(s)} on ${s} ${onStatus(s).toFixed(2)}:1`);
-check('the text on the solid status fills is white: 4.5:1 or more on danger and info, 3:1 on success and 2:1 on warning (accepted exceptions), in every theme', !weak.length && ['success', 'warning', 'danger', 'info'].every((s) => inkOn(s) === 'white'), weak.join('; '));
+const weak = ['success', 'warning', 'danger', 'info'].filter((s) => onStatus(s) < ({ success: 3, warning: 2, info: 2.5 }[s] ?? 4.5)).map((s) => `${inkOn(s)} on ${s} ${onStatus(s).toFixed(2)}:1`);
+check('the text on the solid status fills is white: 4.5:1 or more on danger, 3:1 on success, 2.5:1 on info and 2:1 on warning (accepted exceptions), in every theme', !weak.length && ['success', 'warning', 'danger', 'info'].every((s) => inkOn(s) === 'white'), weak.join('; '));
 // …and Badge's docs and tests no longer give the old 3:1 exception for success and warning.
 const stale = ['src/components/Badge/README.md', 'src/components/Badge/Badge.tsx', 'src/components/Badge/Badge.test.tsx'].flatMap((f) => read(f).split(/(?<=[.|])\s/).filter((x) => /3:1 white on solid|held to 3:1/i.test(x)).map((x) => `${f}: ${x.trim().slice(0, 90)}`));
 check('Badge\'s docs and tests drop the old 3:1 exception for white on success and warning', !stale.length, stale.join('; '));

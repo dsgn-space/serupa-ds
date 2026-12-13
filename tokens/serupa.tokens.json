@@ -1490,14 +1490,14 @@
     },
     "info": {
       "$type": "color",
-      "$value": "{color.sky-700}",
-      "$description": "Alias. The info fill: the same values as the sky system color, so a status fill and a sky Badge or chart series match.",
+      "$value": "{color.sky-500}",
+      "$description": "Alias. The info fill: the same values as the sky system color, so a status fill and a sky Badge or chart series match. White text on it is under 4.5:1 (2.77:1), an accepted exception (Diki, 13 December 2026).",
       "$extensions": {
         "com.serupa": {
-          "dark": "#1e77b0",
+          "dark": "{sky-500}",
           "contrastMore": {
-            "light": "{sky-800}",
-            "dark": "#1e77b0"
+            "light": "{sky-500}",
+            "dark": "{sky-500}"
           }
         }
       }
@@ -1591,20 +1591,20 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.0118,
-          0.4118,
-          0.6314
+          0.0549,
+          0.6471,
+          0.9137
         ],
-        "hex": "#0369a1",
+        "hex": "#0ea5e9",
         "alpha": 0.078
       },
       "$description": "Alias. The info tint: an info Alert, IconTile or event. info at 8% in light and 20% in dark; text on it is fg-info or fg.",
       "$extensions": {
         "com.serupa": {
-          "dark": "#1e77b033",
+          "dark": "#0ea5e933",
           "contrastMore": {
-            "light": "#07598514",
-            "dark": "#1e77b033"
+            "light": "#0ea5e914",
+            "dark": "#0ea5e933"
           },
           "tint": {
             "of": "{color.info}",

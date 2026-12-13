@@ -59,9 +59,9 @@ export function rules(tokens) {
   // or black if a solid-text token names it), so a theme or page that sets --success or --danger moves its badges too
   // (GR249); each is a --badge-<status>-* component token. A clickable solid one takes the same black state layer as the
   // palette tones on hover and press, a white one under black text, so the fill moves away from its text either way.
-  // White on the bright success and warning fills is under 4.5:1 (an accepted exception, Diki, 13 December 2026), so
+  // White on the bright success, warning and info fills is under 4.5:1 (an accepted exception, Diki, 13 December 2026), so
   // their state layer is black in dark too: a white one would take the fill closer to its text.
-  const BRIGHT = ['success', 'warning'];
+  const BRIGHT = ['success', 'warning', 'info'];
   const ink = (t) => /^\{color\.(.+)\}$/.exec(BADGE.badge.color[`${t}-solid-text`].$value)[1];
   const statusTone = (t) => `.srp-badge--tone-${t} { --srp-badge-sbg: var(--badge-${t}-subtle-bg, var(--${t}-subtle)); --srp-badge-sfg: var(--badge-${t}-subtle-text, var(--fg-${t})); --srp-badge-xbg: var(--badge-${t}-solid-bg, var(--${t})); --srp-badge-xfg: var(--badge-${t}-solid-text, var(--${ink(t)})); --srp-badge-ofg: var(--badge-${t}-outline-text, var(--fg-${t})); --srp-badge-obd: var(--badge-${t}-outline-border, var(--${t}));${ink(t) === 'black' ? ' --srp-badge-xhover: var(--white);' : BRIGHT.includes(t) ? ' --srp-badge-xhover: var(--black);' : ''} }`;
   const tone = (name, fam) => `.srp-badge--tone-${name} { --srp-badge-sbg: var(--srp-bdg-${fam}-sbg); --srp-badge-sfg: var(--srp-bdg-${fam}-sfg); --srp-badge-xbg: var(--srp-bdg-${fam}-xbg); --srp-badge-xfg: var(--srp-bdg-${fam}-xfg); --srp-badge-ofg: var(--srp-bdg-${fam}-o); --srp-badge-obd: var(--srp-bdg-${fam}-obd); }`;

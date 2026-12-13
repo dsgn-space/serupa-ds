@@ -40,9 +40,9 @@ const LISTED = [
   ['fg-info', 'bg', 4.5, 'Info text'],
   ['fg-info', 'bg-sunken', 4.5, 'Info text on a muted surface'],
   ['fg-info', 'info-subtle', 4.5, 'Info text on its tint'],
-  ['white', 'info', 4.5, 'Text on an info fill'],
-  ['info', 'bg', 3, 'An info icon or fill on the page (a graphic, WCAG 1.4.11; info text uses fg-info)'],
-  ['info', 'bg-raised', 3, 'An info fill on a raised card (a dark theme lightens the light theme\'s sky-700 only this far)'],
+  ['white', 'info', 2.5, 'Text on an info fill: white, 2.77:1 on the bright sky, an accepted exception (Diki, 13 December 2026)'],
+  ['info', 'bg', 2.5, 'An info icon or fill on the page (a graphic; info text uses fg-info): the bright sky is 2.77:1 on white, an accepted exception (Diki, 13 December 2026)'],
+  ['info', 'bg-raised', 2.5, 'An info fill on a raised card (2.77:1 on white, the same accepted exception)'],
   ['fg-accent', 'bg-raised', 4.5, 'Brand text and icons on a raised card'],
   ['danger', 'bg', 3, 'Destructive secondary button border'],
   // The resting control edge (separator-strong) is soft by design (zinc-500 at 32% in light and 52% in dark, so it

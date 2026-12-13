@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, planAmber, color, css, keepMotion, press, tabTo, settled, disabledLook } from '../../../tools/test/vitest/helpers';
+import { THEMES, planBright, color, css, keepMotion, press, tabTo, settled, disabledLook } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { Badge, type BadgeTone, type BadgeVariant } from './Badge';
 import { Loader } from '../Loader/Loader';
@@ -42,8 +42,9 @@ const over = (fg: RGBA, bg: RGBA): RGBA => (fg[3] >= 1 ? fg : fg.map((x, i) => (
 const ratio = (a: RGBA, b: RGBA) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x! + 0.05) / (y! + 0.05); };
 const surface = () => rgb(color('var(--bg-raised)'));
 // Every tone and style keeps 4.5:1 text: white on the solid status fills too (tools/tokens/contrast-pairs.mjs).
-// White on the bright success and warning fills needs only 3:1 and 2:1, accepted exceptions (Diki, 13 December 2026).
-const need = (tone: string, variant: string) => variant === 'solid' && tone === 'success' ? 3 : variant === 'solid' && tone === 'warning' ? 2 : 4.5;
+// White on the bright success, info and warning fills needs only 3:1, 2.5:1 and 2:1, accepted exceptions (Diki, 13 December 2026).
+const SOLID_FLOOR: Record<string, number> = { success: 3, info: 2.5, warning: 2 };
+const need = (tone: string, variant: string) => (variant === 'solid' && SOLID_FLOOR[tone]) || 4.5;
 
 // Waits until nothing (finite) is still animating or transitioning.
 
@@ -204,7 +205,7 @@ describe('Badge', () => {
         if (v === 'outline' && t !== 'neutral') { const bd = ratio(over(rgb(s.borderTopColor), surf), surf); if (bd < 3) low.push(`${th} ${t} border: ${bd.toFixed(2)}`); }
       }
     }
-    expect(planAmber(low)).toEqual([]);
+    expect(planBright(low)).toEqual([]);
     expect(n).toBe(TONES.length * 3 * 6);
   });
 
@@ -346,7 +347,7 @@ describe('Badge', () => {
         document.documentElement.setAttribute('data-theme', 'blue-light');
       }
     } finally { document.documentElement.setAttribute('data-theme', 'blue-light'); }
-    expect(planAmber(low)).toEqual([]);
+    expect(planBright(low)).toEqual([]);
   });
 
   test('subtle: a 1px outline in the text color at 20% (every tone), --badge-subtle-border: 0 removes it; solid stays borderless', async () => {
