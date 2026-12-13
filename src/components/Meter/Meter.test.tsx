@@ -114,19 +114,19 @@ describe('Meter', () => {
     expect([thick('sm'), thick('lg'), thick('bad')]).toEqual([4, 12, 8]);
   });
 
-  test('the bar\'s track is the shared track gray (Apple\'s level), with no edge of another color, in every theme', async () => {
+  test('the bar\'s track is the fill layer with no edge, as Progress\'s and Slider\'s, in every theme', async () => {
     await render(<Meter id="tk" value={40} label="Storage" />);
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const t = el('tk').querySelector('[role=meter]')!;
-      expect([th, css(t).backgroundColor, /rgba?\([^)]*\)/.exec(css(t).boxShadow)?.[0]]).toEqual([th, color('var(--fill)'), color('var(--fill)')]);
+      expect([th, css(t).backgroundColor, css(t).boxShadow]).toEqual([th, color('var(--fill)'), 'none']);
     }
   });
 
   // The README gave the track a border-strong edge with the page's surface inside, and every zone's fill 3:1 against it.
-  // The track is the shared gray, edged in its own color, and a fill can be under 3:1 on it.
+  // The track is the fill layer with no edge, and a fill can be under 3:1 on it.
   const README = import.meta.glob<string>('./README.md', { query: '?raw', import: 'default', eager: true })['./README.md'];
-  test('the track is the shared track gray with no edge showing, and the README claims 3:1 on it only where every theme gives it', async () => {
+  test('the track is the fill layer with no edge, and the README claims 3:1 on it only where every theme gives it', async () => {
     await render(<Wrap>
       <Meter id="tp" value={60} aria-label="p" />
       <Meter id="to" value={10} low={30} high={70} optimum={0} aria-label="o" />
@@ -139,7 +139,7 @@ describe('Meter', () => {
       for (const id of ['tp', 'to', 'ts', 'tx']) {
         const track = mt(id), s = css(track);
         expect(s.backgroundColor, th).toBe(color('var(--fill)'));
-        expect(/^rgba?\([^)]*\)/.exec(s.boxShadow)?.[0], th).toBe(s.backgroundColor);
+        expect(s.boxShadow, th).toBe('none');
         lowest = Math.min(lowest, contrast(seen(track.querySelector('div')!), s.backgroundColor, 'var(--bg-raised)'));   // the fill, or the edge a theme gives it
       }
     }
