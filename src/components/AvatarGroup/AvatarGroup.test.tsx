@@ -40,12 +40,16 @@ const EnUS = ({ children }: { children: React.ReactNode }) => <SerupaProvider lo
 const Col = ({ children }: { children: React.ReactNode }) => <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'flex-start' }}>{children}</div>;
 
 describe('AvatarGroup', () => {
-  test('dark: the ring between avatars is the fill behind the group, the page\'s or a Card\'s, not a lighter halo on the page (BUG-R1)', async () => {
+  test('the 2px gap between overlapping avatars shows whatever is behind the group, on the page, a Card or a colored box that sets no --surface-behind, so dark mode shows no doubled ring', async () => {
     const group = (id: string) => <AvatarGroup id={id}><Avatar name="Ada Lovelace" /><Avatar name="Grace Hopper" /></AvatarGroup>;
-    await render(<div data-theme="blue-dark" id="dark-page">{group('g-page')}<Card>{group('g-card')}</Card></div>);
-    const ring = (id: string) => getComputedStyle(el(id).querySelector(FACE)!.querySelector(FRAME)!).boxShadow.match(/rgba?\([^)]*\)/)![0];
-    expect([ring('g-page'), ring('g-card')]).toEqual([css(el('dark-page')).backgroundColor, css(el('g-card').closest('[data-component=card]') as HTMLElement).backgroundColor]);
-    expect(ring('g-page')).not.toBe(ring('g-card'));
+    await render(<div data-theme="blue-dark">{group('g-page')}<Card>{group('g-card')}</Card><div style={{ background: 'rgb(120, 20, 20)' }}>{group('g-box')}</div></div>);
+    const frames = (id: string) => kids(el(id)).map((i) => css(i.querySelector(`${AV} > span:first-child`)));
+    for (const id of ['g-page', 'g-card', 'g-box']) {
+      const [first, second] = frames(id);
+      // No painted ring to match the background: the outer shadow is clear, and the avatar underneath is cut out instead.
+      expect([id, first!.boxShadow.match(/rgba?\([^)]*\)/g)?.at(-1)]).toEqual([id, 'rgba(0, 0, 0, 0)']);
+      expect([id, second!.maskImage]).toEqual([id, expect.stringContaining('radial-gradient')]);
+    }
   });
 
   test('"+N" is set in tabular figures, so it keeps its width as the count changes', async () => {
@@ -137,18 +141,17 @@ describe('AvatarGroup', () => {
     expect(covered).toEqual([]);
   });
 
-  test('every avatar, "+N" included, has a 2px surface ring; earlier avatars sit on top of the next one; every status dot shows, not only the last one', async () => {
+  test('every avatar after the first, "+N" included, is cut out 2px clear of the one before; earlier avatars sit on top of the next one; every status dot shows, not only the last one', async () => {
     await render(<Col>
       <AvatarGroup id="max" max={3}>{av(5)}</AvatarGroup>
       <AvatarGroup id="all">{av(3)}</AvatarGroup>
       <AvatarGroup id="st">{P.slice(0, 3).map((x) => <Avatar key={x} name={x} status="online" />)}</AvatarGroup>
     </Col>);
-    const surface = color('var(--bg)');   // the page they sit on (--surface-behind)
-    for (const i of kids(el('max'))) {
-      const r = css(i.querySelector(`${AV} > span:first-child`)).boxShadow;
-      expect(r).toContain(surface);
-      expect(r).toMatch(/0px 0px 0px 2px/);
-    }
+    kids(el('max')).forEach((i, n) => {
+      const f = css(i.querySelector(`${AV} > span:first-child`));
+      expect(f.boxShadow).toMatch(/0px 0px 0px 2px/);
+      expect(f.maskImage).toMatch(n ? /radial-gradient/ : /^none$/);
+    });
     const a = kids(el('all')), r = a[0]!.getBoundingClientRect();
     expect(a[0]!.contains(document.elementFromPoint(r.right - 3, r.top + r.height / 2))).toBe(true);
     expect([...el('st').querySelectorAll(STATUS)].map((d) => { const b = d.getBoundingClientRect(); return d === document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); })).toEqual([true, true, true]);

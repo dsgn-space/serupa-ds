@@ -1,14 +1,18 @@
 /* ---------------------------------------------------------------
    AvatarGroup: avatars in a row, each overlapping the one before by 2px (sm), 4px (md), 8px (lg) or 12px (xl), and edge to edge at xs,
-   so the initials under the overlap stay whole,
-   and set in a 2px surface ring so the edges stay clear. The "+N" avatar at the end is secondary with text,
-   like initials ("99+" past 99, "9+" at xs). Earlier avatars sit on top, so each status dot shows. Every value goes through --avatar-group-* tokens.
+   so the initials under the overlap stay whole. Each avatar after the first is cut out 2px clear of the one before
+   (a mask, so the gap shows whatever is behind the group, on any surface, with no ring to match). The "+N" avatar at
+   the end looks like the others, with text ("99+" past 99, "9+" at xs). Earlier avatars sit on top, so each status
+   dot shows. Every value goes through --avatar-group-* tokens.
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-avatar-group {
   /* Each size's overlap stops short of the next avatar's initials. md and lg share a token, as xs and sm do; lg and
      xs set their own step in front of its default. */
   --srp-avatar-group-step: initial;
+  --srp-avatar-group-keep: black;   /* the masks' opaque part: only its alpha counts, it's never seen */
+  --srp-avatar-group-ring: transparent;
+  --srp-avatar-group-gap: var(--avatar-group-ring-width, var(--border-width-2));
   --srp-avatar-group-overlap: var(--avatar-group-overlap-md, var(--srp-avatar-group-step, var(--spacing-1)));
   display: inline-flex;
   flex-wrap: wrap;
@@ -24,7 +28,19 @@
 .srp-avatar-group--lg { --srp-avatar-group-step: var(--spacing-2); }
 .srp-avatar-group--xl { --srp-avatar-group-overlap: var(--avatar-group-overlap-lg, var(--spacing-3)); }
 .srp-avatar-group__item { position: relative; display: inline-flex; margin-inline-start: calc(var(--spacing-0) - var(--srp-avatar-group-overlap)); }
-.srp-avatar-group .srp-avatar__frame { box-shadow: 0 0 0 var(--avatar-group-ring-width, var(--border-width-2)) var(--avatar-group-ring, var(--surface-behind, var(--bg))); }
+/* The ring is off unless --avatar-group-ring is set: then it fills the cut-out gap with that color, as the 2px ring
+   did before. */
+.srp-avatar-group .srp-avatar__frame { box-shadow: 0 0 0 var(--srp-avatar-group-gap) var(--avatar-group-ring, var(--srp-avatar-group-ring, var(--bg))); }
+/* The cut-out: a circle 2px wider than the avatar before, centred where that avatar's centre is (its width less the
+   overlap back along the row). A square avatar is cut straight, by the overlap and the gap. */
+.srp-avatar-group__item + .srp-avatar-group__item .srp-avatar__frame {
+  --srp-avatar-group-at: calc(var(--srp-avatar-group-overlap) - var(--srp-avatar-size) / 2);
+  --srp-avatar-group-r: calc(var(--srp-avatar-size) / 2 + var(--srp-avatar-group-gap));
+  --srp-avatar-group-soft: calc(var(--srp-avatar-group-r) + var(--outline-width-1) / 2);   /* half a pixel, so the cut isn't jagged */
+  mask: radial-gradient(circle at var(--srp-avatar-group-at) center, transparent var(--srp-avatar-group-r), var(--srp-avatar-group-keep) var(--srp-avatar-group-soft));
+}
+.srp-avatar-group__item + .srp-avatar-group__item .srp-avatar--square .srp-avatar__frame { mask: linear-gradient(var(--srp-avatar-group-to, to right), transparent calc(var(--srp-avatar-group-overlap) + var(--srp-avatar-group-gap)), var(--srp-avatar-group-keep) 0); }
+.srp-avatar-group__item + .srp-avatar-group__item .srp-avatar__frame:dir(rtl) { --srp-avatar-group-at: calc(var(--sizing-full) + var(--srp-avatar-size) / 2 - var(--srp-avatar-group-overlap)); --srp-avatar-group-to: to left; }
 .srp-avatar-group__more > .srp-avatar__frame { background: linear-gradient(var(--srp-more-layer, transparent) 0 0), var(--avatar-group-more-bg, var(--fill-secondary)); color: var(--avatar-group-more-color, var(--fg)); letter-spacing: var(--tracking-tight); font-variant-numeric: tabular-nums; }
 /* With showMore or onMore, "+N" is a button: no button chrome, a pointer, and the focus ring round the circle. */
 button.srp-avatar-group__more { padding: var(--spacing-0); border: var(--spacing-0); border-radius: var(--rounded-full); background: none; font: inherit; cursor: var(--cursor-interactive); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }

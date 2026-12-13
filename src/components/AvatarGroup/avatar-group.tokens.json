@@ -5,7 +5,7 @@
       "ring": {
         "$type": "color",
         "$value": "{color.bg}",
-        "$description": "The ring around each avatar, which keeps the overlapping edges clear. Unset, it takes the fill behind the group (--surface-behind, which the page and every surface set), else surface.",
+        "$description": "Off by default: each avatar is cut out 2px clear of the one before, so the gap shows whatever is behind the group. Set this to fill that gap (and a 2px ring round the row) with a color instead.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--avatar-group-ring"
@@ -67,7 +67,7 @@
       "ring-width": {
         "$type": "dimension",
         "$value": "{borders.border-width-2}",
-        "$description": "The ring's width (2px).",
+        "$description": "The gap cut out between overlapping avatars, and the ring's width when --avatar-group-ring is set (2px).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--avatar-group-ring-width"
