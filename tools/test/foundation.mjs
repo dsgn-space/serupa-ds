@@ -299,11 +299,11 @@ check('component tokens: none under 3:1 on the page in every theme says it is 3:
 // item height said 32px after control-height-sm became 24px. A description that works a size out ("Unset, they nest
 // in the list's…") or names another value to set ("set it to…") isn't the default's, and is left alone.
 const cssDefault = {};
-for (const m of read('tokens.css').matchAll(/--([a-z0-9-]+(?:\\\.[0-9]+)?):\s*([^;]+);/g)) if (!(m[1] in cssDefault)) cssDefault[m[1]] = m[2].trim();
+for (const m of read('tokens.css').matchAll(/--([a-z0-9-]+(?:\\\.[0-9]+)?):\s*([^;]+);/g)) { const name = m[1].replaceAll('\\', ''); if (!(name in cssDefault)) cssDefault[name] = m[2].trim(); }   // tokens.css writes spacing-1\.5; the token is spacing-1.5
 const pxOf = (ref, depth = 0) => {
   const v = depth > 10 ? null : cssDefault[ref];
   if (v == null) return null;
-  const r = /^var\(--([^,)]+)\)$/.exec(v); if (r) return pxOf(r[1], depth + 1);
+  const r = /^var\(--([^,)]+)\)$/.exec(v); if (r) return pxOf(r[1].replaceAll('\\', ''), depth + 1);
   const n = /^(-?[\d.]+)(px|rem)$/.exec(v); return n ? (n[2] === 'rem' ? +n[1] * 16 : +n[1]) : v === '0' ? 0 : null;
 };
 const sizeClaims = [];
@@ -313,7 +313,7 @@ for (const c of fs.readdirSync(path.join(P, 'src/components'))) {
   for (const j of fs.readdirSync(path.join(P, dir)).filter((x) => x.endsWith('.tokens.json'))) {
     const walk = (o, k) => {
       if (!o || typeof o !== 'object') return;
-      const ref = o.$type === 'dimension' && /^\{[a-z]+\.(.+)\}$/.exec(o.$value ?? '')?.[1].replace(/\./g, '\\.');
+      const ref = o.$type === 'dimension' && /^\{[a-z]+\.(.+)\}$/.exec(o.$value ?? '')?.[1];
       const said = [...(o.$description ?? '').matchAll(/\((\d+(?:\.\d+)?)px\)/g)].map((m) => +m[1]);
       if (ref && said.length === 1 && !/unset|set it to|nest/i.test(o.$description)) {
         const v = pxOf(ref);
