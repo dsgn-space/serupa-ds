@@ -30,7 +30,7 @@
 
 # Invalid
 - text: Period
-- radiogroup "Period" [invalid]:
+- radiogroup "Period" [invalid] [required]:
   - radio "Day"
   - radio "Week" [checked]
   - radio "Month"

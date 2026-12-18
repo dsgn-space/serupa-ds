@@ -56,7 +56,7 @@
 
 # Invalid
 - text: Label color
-- radiogroup "Label color" [invalid]:
+- radiogroup "Label color" [invalid] [required]:
   - radio "Blue"
   - radio "Violet"
   - radio "Emerald"
