@@ -56,7 +56,9 @@ function SplitButtonRender({ ref, ...props }: SplitButtonProps & React.RefAttrib
     {/* ButtonGroup's markup and classes, attached, but never coming apart: a long label shortens with an ellipsis instead. */}
     <div role="group" aria-label={label} aria-labelledby={labelledBy} data-component="button-group" data-orientation="horizontal" className="srp-button-group srp-button-group--attached">
       <Button size={size} variant={variant} destructive={props.destructive} startIcon={props.startIcon} disabled={props.disabled} loading={props.loading} onClick={props.onClick}>{props.children}</Button>
-      <Menu placement={props.placement ?? 'bottom-end'} open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}
+      {/* Disabled, its menu is closed whatever open or defaultOpen say, and one open as it turns disabled closes (keyed, so
+          an uncontrolled one starts again rather than keeping its open state). */}
+      <Menu key={props.disabled ? 'off' : 'on'} placement={props.placement ?? 'bottom-end'} open={props.open === undefined ? undefined : !props.disabled && props.open} defaultOpen={!props.disabled && props.defaultOpen} onOpenChange={props.onOpenChange}
         trigger={<IconButton className="srp-split-button__menu" size={size} variant={variant} destructive={props.destructive} disabled={props.disabled} icon={icons.ExpandMore} label={props.menuLabel} />}>
         {props.menu}
       </Menu>

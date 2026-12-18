@@ -279,4 +279,19 @@ describe('FilterBar', () => {
     expect(document.getElementById('month')!.querySelector('li button')!.textContent).toBe('Add filter');
     warn.mockRestore();
   });
+
+  test('at 320px with text at 200%, an editor fits inside its popover', async () => {
+    await page.viewport(320, 640);
+    document.documentElement.style.fontSize = '200%';
+    try {
+      await render(<Bar start={{ status: ['open'] }} />);
+      await userEvent.click(chip(/^Status/));
+      const dialog = page.getByRole('dialog', { name: 'Status' });
+      await expect.element(dialog).toBeVisible();
+      const d = dialog.element() as HTMLElement, pop = d.closest<HTMLElement>('[data-component="popover"]')!;
+      expect(pop.getBoundingClientRect().right).toBeLessThanOrEqual(320);
+      expect(Math.max(...[...d.querySelectorAll('*')].map((x) => x.getBoundingClientRect().right))).toBeLessThanOrEqual(pop.getBoundingClientRect().right + 0.5);
+      expect(pop.scrollWidth).toBeLessThanOrEqual(pop.clientWidth);
+    } finally { document.documentElement.style.fontSize = ''; }
+  });
 });

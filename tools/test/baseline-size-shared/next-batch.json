@@ -1,6 +1,6 @@
 {
   "All components (index.js)": [
-    0.7,
-    "+0.7 KiB on 18 Dec 2026: 18 December audit fixes: useFocusBack, required reset, CascadeSelect, CommandPalette, MentionInput and Menubar keyboard and state fixes"
+    0.5,
+    "+0.5 KiB on 18 Dec 2026: 18 December audit fixes (two runs): useFocusBack, required reset, picker keys, and the keyboard, focus and state fixes in CascadeSelect, CommandPalette, MentionInput, Menubar, ImageCropper, SignaturePad and SplitButton"
   ]
 }

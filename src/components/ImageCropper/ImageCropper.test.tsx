@@ -299,3 +299,30 @@ describe('ImageCropper', () => {
     }
   });
 });
+
+describe('ImageCropper: the 18 December audit', () => {
+  test('a new aspect on a loaded picture says the reshaped crop', async () => {
+    const calls: CropArea[] = [];
+    const screen = await render(<ImageCropper aria-label="Photo" src={WIDE} aspect={1} onCropChange={(a) => calls.push(a)} />);
+    await loaded(calls);
+    expect(last(calls)).toEqual({ x: 150, y: 0, width: 600, height: 600 });
+    await screen.rerender(<ImageCropper aria-label="Photo" src={WIDE} aspect={16 / 9} onCropChange={(a) => calls.push(a)} />);
+    await loaded(calls, 2);
+    expect(Math.abs(last(calls)!.width / last(calls)!.height - 16 / 9)).toBeLessThan(0.01);
+  });
+
+  test('maxZoom 1: nothing to zoom, so the slider is off as both buttons are', async () => {
+    const calls: CropArea[] = [];
+    await render(<ImageCropper aria-label="Photo" src={WIDE} maxZoom={1} onCropChange={(a) => calls.push(a)} />);
+    await loaded(calls);
+    const s = page.getByRole('slider', { name: 'Zoom' }).element();
+    expect(s.hasAttribute('disabled') || s.getAttribute('aria-disabled') === 'true').toBe(true);
+    await expect.element(page.getByRole('button', { name: 'Zoom in' })).toBeDisabled();
+  });
+
+  test('a picture that can\'t be loaded is said in a status, so a screen reader hears it', async () => {
+    await render(<ImageCropper aria-label="Photo" src="data:image/png;base64,broken" />);
+    await expect.element(page.getByText('The picture couldn’t be loaded.')).toBeVisible();
+    expect(page.getByText('The picture couldn’t be loaded.').element().closest('[role=status]')).not.toBeNull();
+  });
+});

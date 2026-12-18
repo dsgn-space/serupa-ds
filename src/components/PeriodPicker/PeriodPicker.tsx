@@ -123,6 +123,9 @@ function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttr
   // The chosen period and the one in focus are numbers in the unit: when the unit changes, they're turned into it,
   // so November 2026 becomes Q4 2026 and not a quarter 24322 periods from year 0.
   const [seenUnit, setSeenUnit] = React.useState(unit);
+  // defaultValue is read in the unit at first, as it was then: a form reset after month turned into quarter goes back
+  // to "2026-11" as Q4 2026, as the switch showed it, not to nothing.
+  const [firstUnit] = React.useState(unit);
   if (seenUnit !== unit) {
     setSeenUnit(unit);
     if (!controlled && typeof chosen === 'number') setOwn(convertIndex(chosen, seenUnit, unit));
@@ -186,7 +189,7 @@ function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttr
     if (k === 'pick') pick(focus);
     else move(periodCell(k, focus, page, cols, count));
   };
-  useFormReset(hidden, () => { if (!controlled) setOwn(periodIndex(props.defaultValue, unit)); unmark(); setOpenState(false, 'api'); }, props.form);
+  useFormReset(hidden, () => { if (!controlled) { const n = periodIndex(props.defaultValue, firstUnit); setOwn(n === null ? null : convertIndex(n, firstUnit, unit)); } unmark(); setOpenState(false, 'api'); }, props.form);
   const exit = useExit(open, panel);
   useAnchoredLayer(open, panel, button, { placement: 'bottom-start', offsetVar: '--srp-pp-offset', onOutside: () => close(false, 'outside'), onFocusOutside: () => close(false, 'blur'), inside: button });
 

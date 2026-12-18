@@ -27,7 +27,7 @@
 .srp-filter-bar__edit:focus-visible { outline: var(--focus-ring-width) solid var(--filter-bar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-filter-bar__count { margin-inline-start: auto; color: var(--filter-bar-muted, var(--fg-secondary)); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .srp-filter-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); }
-.srp-filter-bar__editor { display: flex; flex-direction: column; gap: var(--spacing-3); min-inline-size: var(--filter-bar-editor-width, var(--spacing-56)); }
+.srp-filter-bar__editor { display: flex; flex-direction: column; gap: var(--spacing-3); min-inline-size: min(var(--filter-bar-editor-width, var(--spacing-56)), var(--sizing-full)); }
 .srp-filter-bar__options {
   /* It scrolls, so it would cut a focused choice's ring: room for the ring inside, given back outside, so nothing moves. */
   --srp-filter-bar-reach: calc(var(--focus-ring-width) + var(--focus-ring-offset));

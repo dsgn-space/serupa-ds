@@ -349,4 +349,33 @@ describe('PeriodPicker: the 18 December audit and bug hunt', () => {
     await until(() => !button().hasAttribute('aria-invalid'));
     expect(button().hasAttribute('aria-invalid')).toBe(false);
   });
+
+  test('Ctrl or Meta with ArrowDown or ArrowUp is left to the browser; Alt+ArrowDown still opens, as a combobox\'s', async () => {
+    await render(<EnUS><PeriodPicker aria-label="Period" /></EnUS>);
+    button().focus();
+    for (const k of ['{Control>}{ArrowDown}{/Control}', '{Control>}{ArrowUp}{/Control}', '{Meta>}{ArrowDown}{/Meta}', '{Meta>}{ArrowUp}{/Meta}']) {
+      await userEvent.keyboard(k);
+      expect(button().getAttribute('aria-expanded'), k).toBe('false');
+    }
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    await until(() => button().getAttribute('aria-expanded') === 'true');
+  });
+
+  test('inside a disabled fieldset it looks as disabled does', async () => {
+    await render(<EnUS><fieldset disabled><PeriodPicker aria-label="In" /></fieldset><PeriodPicker aria-label="Off" disabled /></EnUS>);
+    const [a, b] = [...document.querySelectorAll<HTMLButtonElement>('[role=combobox]')];
+    const look = (x: Element) => [css(x).backgroundColor, css(x).color, css(x).cursor, css(x).borderColor];
+    expect(look(a!)).toEqual(look(b!));
+  });
+
+  test('a form reset after the unit changes goes back to the default in the new unit', async () => {
+    const Page = ({ unit }: { unit: 'month' | 'quarter' }) => <EnUS><form id="f"><PeriodPicker aria-label="Period" name="p" unit={unit} defaultValue="2026-11" /></form></EnUS>;
+    const screen = await render(<Page unit="month" />);
+    await screen.rerender(<Page unit="quarter" />);
+    const input = () => document.querySelector<HTMLInputElement>('input[name=p]')!;
+    expect(input().value).toBe('2026-Q4');
+    (document.getElementById('f') as HTMLFormElement).reset();
+    await settle(50);
+    expect(input().value).toBe('2026-Q4');
+  });
 });

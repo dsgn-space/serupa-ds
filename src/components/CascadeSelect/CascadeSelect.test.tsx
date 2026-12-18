@@ -498,4 +498,14 @@ describe('CascadeSelect: the 18 December audit and bug hunt', () => {
     await until(() => !button().hasAttribute('aria-invalid'));
     expect(button().hasAttribute('aria-invalid')).toBe(false);
   });
+
+  test('Ctrl or Meta with ArrowDown is left to the browser; inside a disabled fieldset it looks disabled', async () => {
+    await render(<><CascadeSelect aria-label="A" options={regions} /><fieldset disabled><CascadeSelect aria-label="B" options={regions} /></fieldset><CascadeSelect aria-label="C" options={regions} disabled /></>);
+    const [a, b, c] = [...document.querySelectorAll<HTMLButtonElement>('[role=combobox]')];
+    a!.focus();
+    await userEvent.keyboard('{Control>}{ArrowDown}{/Control}{Meta>}{ArrowDown}{/Meta}');
+    expect(a!.getAttribute('aria-expanded')).toBe('false');
+    const look = (x: Element) => [getComputedStyle(x).backgroundColor, getComputedStyle(x).color, getComputedStyle(x).cursor];
+    expect(look(b!)).toEqual(look(c!));
+  });
 });

@@ -17,14 +17,14 @@ type PickerButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 /* The button a popup picker opens from (CascadeSelect, PeriodPicker): a combobox that opens a dialog, on a click or
-   on ArrowDown or ArrowUp, and closes it on a second click. The app's own onClick and onKeyDown run first and can
+   on ArrowDown or ArrowUp (Alt with them too, as a combobox's; Ctrl and Meta are left to the browser and system), and closes it on a second click. The app's own onClick and onKeyDown run first and can
    prevent it. */
 export function PickerButton({ block, buttonRef, open, panelId, invalid, required, readOnly, disabled, onOpen, onClose, lang, children, ...rest }: PickerButtonProps) {
   return (
     <button {...rest} ref={buttonRef} type="button" role="combobox" className={block + '__button'} lang={lang}
       aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? panelId : undefined} aria-invalid={invalid || undefined} aria-required={rest['aria-required'] ?? (required || undefined)} aria-readonly={readOnly || undefined} disabled={disabled}
       onClick={(e) => { if (rest.onClick) rest.onClick(e); if (!e.defaultPrevented) { if (open) onClose(); else onOpen(); } }}
-      onKeyDown={(e) => { if (rest.onKeyDown) rest.onKeyDown(e); if (!e.defaultPrevented && !open && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && !isComposing(e)) { e.preventDefault(); onOpen(); } }}>
+      onKeyDown={(e) => { if (rest.onKeyDown) rest.onKeyDown(e); if (!e.defaultPrevented && !open && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && !e.ctrlKey && !e.metaKey && !isComposing(e)) { e.preventDefault(); onOpen(); } }}>
       {children}
     </button>
   );
