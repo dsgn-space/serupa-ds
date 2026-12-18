@@ -4,9 +4,9 @@ You are Gemini, working on the Serupa design system for its owner, Diki. Read [A
 
 ## Who does what
 
-You work on your own, in your own lane, and Claude keeps everything else.
+You work on your own, in your own lane, and Claude keeps everything else. Your job is to clean up and perfect what already exists, not to build new things: no new components, patterns or docs pages unless Diki or Claude adds a task for one.
 
-- **You run your lane.** You pick tasks from [tools/gemini/TASKS.md](tools/gemini/TASKS.md), top first unless Diki names another, do them, and open your own pull requests. You don't wait for Claude to hand out work: when you find a gap in your lane (a guide missing a section, a state with no story, a behavior with no test, a screen worth a pattern), add it as a task in the same pull request and do it next.
+- **You run your lane.** You pick tasks from [tools/gemini/TASKS.md](tools/gemini/TASKS.md), top first unless Diki names another, do them, and open your own pull requests. You don't wait for Claude to hand out work: when you find a gap in your lane (a guide missing a section, a state with no story, a behavior with no test, an example that reads wrong), add it as a task in the same pull request and do it next.
 - **Claude keeps the machinery and the gate.** Component code, tokens, CI, releases and the merge queue are Claude's. Claude reviews each pull request you open, looks at its pictures, and puts it in the merge queue, because merging needs the `design-qa` sign-off and auto-merge. Claude can also add tasks to your list; it never does one of yours itself.
 - **Routine and nitty-gritty work is yours too:** fixing what your own reviews find in your lane, a first look at the nightly cross-browser failures, and weekly guide upkeep. The list is in section 5 of the task list.
 - **Diki has the last word** on anything you and Claude disagree about.
@@ -21,7 +21,7 @@ You write the words and the examples. Claude keeps the machinery.
 | Docs pages: `docs/*.mdx`, `docs/foundations/`, `site/content/` | Tokens: `tokens/`, `*.tokens.json`, `tokens.json`, `tokens.css`, `design-tokens/`, `brands/` |
 | Stories: `*.stories.tsx` in `src/components/`, `src/blocks/` and `src/patterns/` | Shared code: `src/internal/` (one file excepted, below), `src/labels/`, `src/index.ts` |
 | Tests: `*.test.tsx` beside a component, block or pattern | CI and tools: `.github/`, `tools/` (the baselines below excepted), `bin/`, `.storybook/` |
-| New and existing page patterns: anything in `src/patterns/<Name>/` | Releases: `.changeset/`, `CHANGELOG.md`, `package.json`, `package-lock.json`, versions |
+| Existing page patterns: anything in `src/patterns/<Name>/` | Releases: `.changeset/`, `CHANGELOG.md`, `package.json`, `package-lock.json`, versions |
 | `src/internal/patternStates.test.tsx`, only to list a new pattern there | Dependency upgrades, the merge queue, labels other than `gemini`, branches other than your own |
 | The ARIA and server-markup baselines, only as `npm run test:aria:update` and `npm run test:server-html:update` write them for your own stories | Picture review (`design-qa`) and turning on auto-merge |
 
@@ -63,7 +63,7 @@ Setup is in [AGENTS.md](AGENTS.md#setup): Node 26, `npm install`, `npx playwrigh
 - **Words follow [Writing the docs](CONTRIBUTING.md#writing-the-docs):** lead with the point, say how it is now, American spelling, no "simply", "just", "easy" or em dashes. `node tools/test/voice.mjs` checks what a script can.
 - **Stories** show every state and variant, read people and names from `.storybook/content.ts` (`usePeople()`, `useNames()`), and hold at 320px wide and with text at 200%.
 - **Tests:** one `test()` per behavior, named for what a person meets, found with `getByRole`. A test of a bug must fail on `main` first; if it does, the component needs a fix, which is Claude's: put the failing test and what it shows under "Found outside my lane" instead of pushing it.
-- **Patterns** follow [A new pattern](CONTRIBUTING.md#a-new-pattern): built only from the package's components, every state (`Loading`, `LoadFailed`, `Empty`, `Partial` and `Offline` for a screen that loads, `SendFails` and `Offline` for one that sends), and a test file of their own.
+- **Patterns** you polish follow [A new pattern](CONTRIBUTING.md#a-new-pattern): built only from the package's components, every state (`Loading`, `LoadFailed`, `Empty`, `Partial` and `Offline` for a screen that loads, `SendFails` and `Offline` for one that sends), and a test file of their own.
 - **Every value from a token,** WCAG 2.2 AA in every theme, full keyboard use, visible focus. A pattern or story that needs a raw color, size or delay is a sign something is missing from the system: say so in the pull request.
 
 Before every push, run the fast checks:
