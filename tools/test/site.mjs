@@ -193,7 +193,8 @@ const workers = await Promise.all(Array.from({ length: PAGES }, async () => {
 // A page is ready once its article is there and no longer loading (or, for the front page and the indexes, its h1).
 const ready = (page, doc) => page.waitForFunction((d) => (d ? !!document.querySelector('#article:not([aria-busy]) h1') : !!document.querySelector('main h1')), doc, { timeout: 30000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
 
-let held = '';
+/** The pages with a story that waits behind "Open the example", and how many each has. */
+const heldPages = new Map();
 // SERUPA_ONLY (run.mjs --since, a narrowed pull request or queue group): only the pages of the components, blocks and
 // patterns it covers, as Storybook's check does; a change beyond their folders (site/, this check, shared code) leaves
 // it unset and opens every page. Every page took 6 of the checks' 15 minutes in each run (16 Nov).
@@ -236,7 +237,7 @@ await inParallel(opened, workers, async (p, w) => {
   t(`${p.path} has the utility classes it uses`, !unstyled.length, `the site's stylesheet left out ${unstyled.slice(0, 8).join(', ')}`);
   // A story that opens something as it arrives waits behind a button (site/src/blocks.tsx): the page itself comes first.
   t(`${p.path} opens nothing over the page on arrival`, !seen.over.length, `open on top of the page: ${[...new Set(seen.over)].join(', ')}`);
-  if (seen.heldInFrame && !held) held = p.path;
+  if (seen.heldInFrame) heldPages.set(p.path, seen.heldInFrame);
   t(`${p.path} draws with no error`, !w.errors.length && !seen.broken, [...w.errors.slice(0, 3), seen.broken ? `${seen.broken} part(s) of the page show an error instead of their content` : ''].filter(Boolean).join(' | '));
   t(`${p.path} has one title`, seen.h1.length === 1, `its h1s: ${JSON.stringify(seen.h1)}`);
   const title = await w.page.title();
@@ -564,22 +565,28 @@ await inParallel(opened, workers, async (p, w) => {
 }
 
 // A story held back on arrival runs when asked: its button puts the story's dialog, menu or tooltip on top of the page.
-// A narrowed run may open no page with one: it leaves this to the runs that open every page.
-if ((held || !only) && t('some page has a story that waits behind its button', !!held, 'no page shows "Open the example": is anything still held back?')) {
+// Every one of them, on every page: an example whose open state only its args set (open: true) stayed open over the
+// page, deaf to Escape, until the site let its onOpenChange close it (FabMenu, 18 Dec). A narrowed run may open no page
+// with one: it leaves this to the runs that open every page.
+if ((heldPages.size || !only) && t('some page has a story that waits behind its button', heldPages.size > 0, 'no page shows "Open the example": is anything still held back?')) {
   const w = workers[0];
-  await openUrl(w.page, base + held); await ready(w.page, true);
-  const button = w.page.locator('.site-demo .site-held button').first();
-  await button.scrollIntoViewIfNeeded();
-  await w.page.waitForTimeout(500);
-  const pressed = await button.click({ timeout: 10000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
-  const opened = pressed || await w.page.waitForFunction(() => [...document.querySelectorAll('dialog, [popover]')].some((e) => e.matches(':modal, :popover-open')), null, { timeout: 5000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
-  t(`${held}: "Open the example" runs the story, which opens`, !opened, opened);
-  // Closed, it can be opened again: the button comes back, with focus on it.
-  if (!opened) {
-    await w.page.keyboard.press('Escape');
-    const back = await w.page.waitForFunction(() => document.activeElement?.closest('.site-demo .site-held') != null, null, { timeout: 5000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
-    t(`${held}: closed, the example's "Open the example" comes back with focus on it`, !back, back);
+  const stuck = [];
+  for (const [at, count] of heldPages) {
+    await openUrl(w.page, base + at); await ready(w.page, true);
+    for (let i = 0; i < count; i++) {
+      const button = w.page.locator('.site-demo .site-held button').nth(i);
+      const named = await button.textContent({ timeout: 5000 }).then((n) => n?.replace(/^Open the example:?\s*/, '') || `#${i + 1}`, () => `#${i + 1}`);
+      await button.scrollIntoViewIfNeeded().catch(() => {});
+      const pressed = await button.click({ timeout: 10000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
+      const opened = pressed || await w.page.waitForFunction(() => [...document.querySelectorAll('dialog, [popover]')].some((e) => e.matches(':modal, :popover-open')), null, { timeout: 5000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
+      if (opened) { stuck.push(`${at} "${named}" didn't open: ${opened}`); continue; }
+      // Closed, it can be opened again: the button comes back, with focus on it.
+      await w.page.keyboard.press('Escape');
+      const back = await w.page.waitForFunction(() => document.activeElement?.closest('.site-demo .site-held') != null, null, { timeout: 5000 }).then(() => '', () => 'no');
+      if (back) { stuck.push(`${at} "${named}": Escape left it open, or focus didn't come back to its button`); await openUrl(w.page, base + at); await ready(w.page, true); }
+    }
   }
+  t(`every example behind "Open the example" (${[...heldPages.values()].reduce((a, b) => a + b, 0)} on ${heldPages.size} pages) opens, closes on Escape, and gives focus back to its button`, !stuck.length, stuck.slice(0, 8).join(' | '));
 }
 
 // A Do and its Don't show a component that fills its width (an Accordion) as wide as each other, not each as wide as its words.

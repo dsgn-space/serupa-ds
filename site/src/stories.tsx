@@ -67,13 +67,25 @@ export const entryOf = (story: unknown): StoryEntry | undefined => (story && typ
 /** A story's or its file's parameter, the story's first: layout, docs. */
 export const parameter = (entry: StoryEntry, name: string): unknown => entry.moduleExport.parameters?.[name] ?? entry.meta.parameters?.[name];
 
+/** A story's args, with an open: true that its own onOpenChange can change, as Storybook's controls do: an example
+ *  that opens a menu or a panel closes on Escape, a pick or a press outside, rather than staying over the page. */
+function useOpenArg(args: Args): Args {
+  const [open, setOpen] = React.useState(args.open);
+  if (typeof args.open !== 'boolean') return args;
+  const told = args.onOpenChange as ((...a: unknown[]) => void) | undefined;
+  return { ...args, open, onOpenChange: (next: unknown, ...rest: unknown[]) => { setOpen(!!next); told?.(next, ...rest); } };
+}
+
 function Drawn({ entry }: { entry: StoryEntry }) {
   const { meta, moduleExport: story } = entry;
   const args = { ...meta.args, ...story.args };
   const ctx: Ctx = { args, globals: {}, parameters: { ...meta.parameters, ...story.parameters }, viewMode: 'docs' };
   const render = story.render || meta.render;
   const Component = meta.component;
-  let Inner: React.ComponentType = () => (render ? render(args, ctx) : Component ? <Component {...args} /> : null);
+  let Inner: React.ComponentType = function Story() {
+    const own = useOpenArg(args);
+    return render ? render(own, { ...ctx, args: own }) : Component ? <Component {...own} /> : null;
+  };
   for (const d of [...(story.decorators || []), ...(meta.decorators || [])]) {
     const Wrapped: React.ComponentType = Inner;
     Inner = (): React.ReactNode => d(Wrapped, ctx);

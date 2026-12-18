@@ -110,16 +110,19 @@ export function Description() {
 // yet: the stage hears of it and shows a button in the story's place, which runs the story for real.
 const ARMED = 'data-site-armed';
 const HELD = 'site:held';
+const TIP = '[role=tooltip], [data-component=tooltip]';
+const isTip = (el: Element) => el.matches(TIP);
 function holdBack<K extends 'showModal' | 'showPopover' | 'togglePopover'>(proto: Record<K, (...args: never[]) => unknown> | undefined, method: K) {
   const real = proto?.[method];
   if (!proto || typeof real !== 'function') return;
   proto[method] = function held(this: HTMLElement, ...args: never[]) {
     const stage = this.closest('[data-site-demo]');
-    // A tooltip is the exception: it is a line of text beside its button, takes no focus and covers nothing to use.
+    // A tooltip is the exception: it is a line of text beside its button, takes no focus and covers nothing to use. A
+    // visual one (the whole of a cut-off value, TruncatedText's) has no role, so it is known by its component.
     // So is an overlay in an anatomy diagram: the diagram copies it in place, then closes it and puts the page's
     // scroll and focus back (docs/anatomy.tsx); held, the diagram had only a button to number. A modal dialog opens
     // there as a plain one (show), so for that moment it doesn't cover the page or make the rest of it inert.
-    if (!stage || stage.hasAttribute(ARMED) || this.getAttribute('role') === 'tooltip') return real.apply(this, args);
+    if (!stage || stage.hasAttribute(ARMED) || isTip(this)) return real.apply(this, args);
     if (stage.closest('.sb-anatomy')) return method === 'showModal' ? (this as HTMLElement as HTMLDialogElement).show() : real.apply(this, args);
     // The story's effects run before its stage's, so the stage may not be listening yet: leave it a note as well.
     stage.setAttribute('data-site-held', '');
@@ -174,7 +177,8 @@ function Stage({ entry, className }: { entry: StoryEntry; className?: string }) 
     const closed = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        if (el.querySelector('dialog[open], :popover-open:not([role=tooltip])')) return;
+        // A tooltip left showing on the field that took focus back (a cut-off value's) isn't what the example opened.
+        if ([...el.querySelectorAll('dialog[open], :popover-open')].some((o) => !isTip(o))) return;
         reran.current = true;
         setMode('held');
       });
