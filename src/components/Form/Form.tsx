@@ -463,7 +463,12 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     first.current = false;
     const top = list()[0], el = form.current;
     const to = top && el ? byId(el, top.field) : null;
-    if (to) to.focus();
+    if (!to) return;
+    // A field in a closed AccordionItem or on another tab is hidden="until-found", and nothing hidden takes focus: as
+    // ErrorSummary's links do, fire beforematch, which opens it, show it, and focus once that has rendered.
+    let hid = false;
+    for (let h; (h = to.closest('[hidden=until-found]')); hid = true) { h.dispatchEvent(new Event('beforematch')); h.removeAttribute('hidden'); }
+    if (hid) setTimeout(() => to.focus()); else to.focus();
   });
 
   // The page's title says "Error:" while a failed submit's messages show.

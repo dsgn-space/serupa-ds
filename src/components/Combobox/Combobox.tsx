@@ -521,13 +521,17 @@ function ComboboxRender({ ref, ...given }: ComboboxProps & React.RefAttributes<H
     // Its answer still decides the pick (GR106), but the list closes now, so it doesn't sit over the next field (GR107).
     if (waiting()) { later.current = 'blur'; setOpen(false, 'blur'); return; }
     const x = exact();
-    if (text.trim() === '' && value != null) { commit(null); setOpen(false, 'blur'); setActive(-1); setTyped(false); setText(''); }
+    // Emptied: no value. The field shows it as cleared already; an app that keeps its value (a controlled one) puts
+    // the value's label back in the render that follows, as any value from outside does.
+    if (text.trim() === '' && value != null) { commit(null); setOpen(false, 'blur'); setActive(-1); setTyped(false); setText(''); setShownFor([null, '']); }
     else if (x) pick(x, 'blur');
     else hide('blur');
   };
   const clear = () => {
     if (multi) commitMany([]); else commit(null);
     setText(''); setTyped(false); setActive(-1);
+    // Options loaded for the text just cleared would stay in the list: load them for no text, as a pick in multiple does.
+    if (text) load('', 0);
     if (input.current) input.current.focus();
   };
 

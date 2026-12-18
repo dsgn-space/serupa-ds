@@ -141,6 +141,8 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   // Focus goes into the months when the person opens them (the button, Alt+ArrowDown), not when they show on arrival
   // (defaultOpen) or because the app set open.
   const [focusIn, setFocusIn] = React.useState(false);
+  // Each open draws the calendar anew: one opened again while the last is still fading out then takes focus too.
+  const [opens, setOpens] = React.useState(0);
   // With no start, today, or min or max when today is outside them, so the popup doesn't open on a month where
   // nothing can be picked (L8E79).
   const home = () => { const t = new Date(); return min && compare(t, min) < 0 ? min : max && compare(t, max) > 0 ? max : t; };
@@ -155,7 +157,7 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   useFormReset(startField, () => {
     if (controlled) return;
     const r = norm(props.defaultValue);
-    setSeenStart(key(r.start)); setSeenEnd(key(r.end)); setOwn(r); setText({ start: fmt(r.start), end: fmt(r.end) }); setOpen(false, 'api');
+    setSeenStart(key(r.start)); setSeenEnd(key(r.end)); setOwn(r); setText({ start: fmt(r.start), end: fmt(r.end) }); setRejected(''); setOpen(false, 'api');
   });
   const button = React.useRef<HTMLButtonElement | null>(null);
   const panel = React.useRef<HTMLDivElement | null>(null);
@@ -186,7 +188,7 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   const show = () => {
     const typed = parseDate(text.start, locale);
     setBase(system.start((typed && allowed(typed) ? typed : null) || value.start || home()));
-    rangeCalendarPart.whenReady(() => { setFocusIn(true); setOpen(true, 'trigger'); });
+    rangeCalendarPart.whenReady(() => { setFocusIn(true); setOpens((n) => n + 1); setOpen(true, 'trigger'); });
   };
   // The calendar stays (inert) while the popup fades out (DZ1).
   const exit = useExit(open, panel);
@@ -214,7 +216,7 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   const starts = { onStart: (d: Date) => { commit({ start: d, end: null }); } };
   const months = (
     <RangePickContext.Provider value={starts}>
-      <rangeCalendarPart.Part className="srp-date-range-picker__calendar" aria-label={buttonLabel || sds.labels.chooseDates} value={value} months={two ? 2 : 1} month={base} onMonthChange={setBase}
+      <rangeCalendarPart.Part key={opens} className="srp-date-range-picker__calendar" aria-label={buttonLabel || sds.labels.chooseDates} value={value} months={two ? 2 : 1} month={base} onMonthChange={setBase}
         min={min} max={max} isDateDisabled={isDateDisabled} locale={locale} calendar={system.id} weekStartsOn={weekStartsOn} weekNumbers={weekNumbers} autoFocus={focusIn}
         onValueChange={(r) => { commit(r); close(true, 'select'); }} />
     </RangePickContext.Provider>

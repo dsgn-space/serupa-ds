@@ -1075,4 +1075,26 @@ describe('Menu: a link item whose onClick prevents the default (C26)', () => {
     await userEvent.click(el('pd-l'));
     expect([chosen.join(), el('pd').getAttribute('aria-expanded'), location.hash]).toEqual(['l', 'true', '']);
   });
+
+  test('a trigger that is aria-disabled (a loading Button, or one disabled with a reason) stays closed on a click and on the arrows', async () => {
+    await render(<>
+      <Menu trigger={<Button id="ld" loading>Actions</Button>}><MenuItem>One</MenuItem></Menu>
+      <Menu trigger={<Button id="dr" disabled disabledReason="Wait">More</Button>}><MenuItem>Two</MenuItem></Menu>
+      <Menu trigger={<button id="ad" type="button" aria-disabled="true">Plain</button>}><MenuItem>Three</MenuItem></Menu>
+    </>);
+    for (const id of ['ld', 'dr', 'ad']) {
+      el(id).click();
+      el(id).focus();
+      await userEvent.keyboard('{ArrowDown}');
+      await userEvent.keyboard('{ArrowUp}');
+      expect([id, el(id).getAttribute('aria-expanded')]).toEqual([id, 'false']);
+    }
+  });
+
+  test('controlled open that the app keeps true: Escape leaves focus in the menu, not on the button', async () => {
+    await render(<Menu open onOpenChange={() => {}} trigger={<Button id="ctrl">Actions</Button>}><MenuItem id="ci">One</MenuItem></Menu>);
+    el('ci').focus();
+    await userEvent.keyboard('{Escape}');
+    expect(document.activeElement).toBe(el('ci'));
+  });
 });

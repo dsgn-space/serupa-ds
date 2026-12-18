@@ -93,7 +93,8 @@ function DataGridRender({ ref, ...props }: DataGridProps & React.RefAttributes<H
   const lastCol = columns.length - 1;
   const [at, setAt] = React.useState<Pos>({ r: rows.length ? 1 : 0, c: 0 });
   const [anchor, setAnchor] = React.useState<Pos | null>(null);
-  const [edit, setEdit] = React.useState<{ text: string } | null>(null);
+  // The cell being edited, by its row's key and its column's, and the text in it.
+  const [edit, setEdit] = React.useState<{ text: string; cell: string } | null>(null);
   const table = React.useRef<HTMLTableElement | null>(null);
   const focusCell = React.useRef(false);
   const cur = { r: Math.min(at.r, lastRow), c: Math.min(at.c, Math.max(lastCol, 0)) };
@@ -120,6 +121,11 @@ function DataGridRender({ ref, ...props }: DataGridProps & React.RefAttributes<H
     focusCell.current = true;
   };
   const editable = (p: Pos) => canEdit && p.r > 0 && !!columns[p.c]?.editable;
+  const cellId = (p: Pos) => { const row = rows[p.r - 1], col = columns[p.c]; return row && col ? String(row[key]) + '\n' + col.key : ''; };
+  const startEdit = (p: Pos, text: string) => { if (editable(p)) setEdit({ text, cell: cellId(p) }); };
+  // The cell being edited gone or no longer editable (a filter took its row, the app stopped editing): the edit ends.
+  // Its input went with it, so no blur would end it, and the grid would ignore every key and click until it did.
+  if (edit && (!editable(cur) || cellId(cur) !== edit.cell)) setEdit(null);
   // A body cell's row and column, when both are in the grid (r counts the header row as 0).
   const cellAt = (r: number, c: number) => { const row = rows[r - 1], col = columns[c]; return row && col ? { row, col } : null; };
   const cellText = (r: number, c: number) => { const at = cellAt(r, c); return at ? textOf(at.col, at.row) : ''; };
@@ -163,9 +169,9 @@ function DataGridRender({ ref, ...props }: DataGridProps & React.RefAttributes<H
       case 'PageDown': return go({ r: cur.r + 10, c: cur.c });
       case 'PageUp': return go({ r: Math.max(1, cur.r - 10), c: cur.c });
     }
-    if (ctrl && e.key.toLowerCase() === 'a') { e.preventDefault(); setAnchor({ r: 1, c: 0 }); setAt({ r: lastRow, c: lastCol }); return; }
+    if (ctrl && e.key.toLowerCase() === 'a') { e.preventDefault(); setAnchor({ r: 1, c: 0 }); setAt({ r: lastRow, c: lastCol }); focusCell.current = true; return; }
     if (ctrl || e.altKey) return;
-    if ((e.key === 'Enter' || e.key === 'F2') && editable(cur)) { e.preventDefault(); setEdit({ text: cellText(cur.r, cur.c) }); return; }
+    if ((e.key === 'Enter' || e.key === 'F2') && editable(cur)) { e.preventDefault(); startEdit(cur, cellText(cur.r, cur.c)); return; }
     if ((e.key === 'Delete' || e.key === 'Backspace') && range) {
       e.preventDefault();
       const list: DataGridCellChange[] = [];
@@ -174,7 +180,7 @@ function DataGridRender({ ref, ...props }: DataGridProps & React.RefAttributes<H
       return;
     }
     // A character typed on an editable cell starts an edit with it, as in a spreadsheet.
-    if (e.key.length === 1 && e.key !== ' ' && editable(cur)) { e.preventDefault(); setEdit({ text: e.key }); }
+    if (e.key.length === 1 && e.key !== ' ' && editable(cur)) { e.preventDefault(); startEdit(cur, e.key); }
   };
 
   const onCopy = (e: React.ClipboardEvent<HTMLTableElement>) => {
@@ -217,10 +223,10 @@ function DataGridRender({ ref, ...props }: DataGridProps & React.RefAttributes<H
   const message = !rows.length && !placeholders && props.message != null && props.message !== false ? props.message : null;
   // Stable handlers for the memoised rows, reading the latest state through a ref: an arrow key then redraws the two
   // rows it moves between, not every cell of the grid (GR397).
-  const latest = useLatest({ pick, save, editable, lastRow, edit });
+  const latest = useLatest({ pick, save, startEdit, lastRow, edit });
   const api = React.useMemo<RowApi>(() => ({
     pick: (p, e) => latest.current.pick(p, e),
-    begin: (p, text) => { if (latest.current.editable(p)) setEdit({ text }); },
+    begin: (p, text) => latest.current.startEdit(p, text),
     save: (text, then) => latest.current.save(text, then && { r: Math.min(then.r, latest.current.lastRow), c: Math.max(0, then.c) }),
     blur: (text) => { if (latest.current.edit) latest.current.save(text, null, false); },
     cancel: () => { setEdit(null); focusCell.current = true; },

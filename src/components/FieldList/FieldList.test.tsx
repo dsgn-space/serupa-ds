@@ -150,4 +150,9 @@ describe('FieldList', () => {
       for (const p of parts) expect(contrast(css(p).color, css(document.body).backgroundColor || bg), th + ' ' + p.className).toBeGreaterThanOrEqual(4.5);
     }
   });
+
+  test('reorderable with no rows draws no empty list, as without reorderable', async () => {
+    await render(<Phones reorderable min={0} defaultValue={[]} />);
+    expect(el('fl').querySelector('ul, ol')).toBeNull();
+  });
 });

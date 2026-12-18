@@ -1346,4 +1346,30 @@ describe('Combobox: a list scrolled to its end', () => {
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     expect(list.scrollTop).toBe(end);
   });
+
+  test('clearable with loadOptions: × while the list is open loads the options for an empty search again', async () => {
+    const load = async (q: string) => ['Bandung', 'Jakarta', 'Surabaya'].filter((c) => c.toLowerCase().includes(q.toLowerCase()));
+    await render(<Combobox id="cl" aria-label="City" clearable defaultValue="Bandung" loadOptions={load} debounce={0} />);
+    await userEvent.click(el('cl'));
+    await expect.poll(() => st('cl').open).toBe('true');
+    await userEvent.fill(el('cl'), 'ban');
+    await expect.poll(() => popOf('cl').querySelectorAll('[role=option]').length).toBe(1);
+    await userEvent.click(el('cl').closest('[data-component=combobox]')!.querySelector<HTMLButtonElement>('.srp-combobox__clear')!);
+    await expect.poll(() => popOf('cl').querySelectorAll('[role=option]').length).toBe(3);
+  });
+
+  test('controlled, and the app keeps its value when the field is emptied and left: the field shows the value\'s label again', async () => {
+    await render(<><Combobox id="cblur" aria-label="Country" options={['Indonesia', 'Japan']} value="Indonesia" onValueChange={() => {}} /><button id="cblur-out">Out</button></>);
+    await userEvent.fill(el('cblur'), '   ');
+    await userEvent.tab();
+    await expect.poll(() => el('cblur').value).toBe('Indonesia');
+  });
+
+  test('uncontrolled: emptying the field and leaving it still clears the value and the text', async () => {
+    const got: (string | null)[] = [];
+    await render(<><Combobox id="cunc" aria-label="Country" options={['Indonesia', 'Japan']} defaultValue="Indonesia" onValueChange={(v) => got.push(v)} /><button>Out</button></>);
+    await userEvent.fill(el('cunc'), '');
+    await userEvent.tab();
+    expect([el('cunc').value, got]).toEqual(['', [null]]);
+  });
 });

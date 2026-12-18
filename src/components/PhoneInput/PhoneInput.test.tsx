@@ -574,4 +574,17 @@ describe('PhoneInput held state', () => {
     });
     expect(low).toEqual([]);
   });
+
+  test('in the country search, Ctrl or ⌘ with an arrow is the browser\'s: the active country stays', async () => {
+    await render(<Wrap><PhoneInput id="pmod" aria-label="Phone" defaultCountry="US" /></Wrap>);
+    menu('pmod').focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.poll(() => document.activeElement).toBe(search());
+    const at = () => search().getAttribute('aria-activedescendant');
+    const before = at();
+    await userEvent.keyboard('{Control>}{ArrowDown}{/Control}{Meta>}{ArrowUp}{/Meta}{Alt>}{ArrowDown}{/Alt}');
+    expect(at()).toBe(before);
+    await userEvent.keyboard('{ArrowDown}');
+    expect(at()).not.toBe(before);
+  });
 });

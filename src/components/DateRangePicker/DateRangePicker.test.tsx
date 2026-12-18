@@ -461,5 +461,47 @@ describe('DateRangePicker: another calendar system (RX9)', () => {
       await r.unmount();
     }
   });
-});
 
+  test('two months: Next month reaching max hands focus to the Previous month button the first month shows, not to the page', async () => {
+    await render(<DateRangePicker data-testid="nav" aria-label="Stay" locale="en-US" min="2025-03-01" max="2025-05-31" defaultValue={{ start: '2025-03-10', end: '2025-03-15' }} />);
+    await userEvent.click(btn('nav'));
+    await expect.poll(() => isOpen('nav')).toBe(true);
+    const shown = (label: string) => [...pop('nav').querySelectorAll<HTMLButtonElement>(`button[aria-label="${label}"]`)].find((b) => getComputedStyle(b).visibility === 'visible')!;
+    shown('Next month').focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => document.activeElement).toBe(shown('Previous month'));
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => document.activeElement).toBe(shown('Next month'));
+  });
+
+  test('opened again with Alt+ArrowDown while it is still fading out, focus goes into the calendar', async () => {
+    const { withMotion } = await import('../../../tools/test/vitest/helpers');
+    await withMotion(async () => {
+      await render(<><button id="reopen-out">Out</button><DateRangePicker data-testid="reopen" aria-label="Stay" locale="en-US" defaultValue={{ start: '2025-03-10', end: '2025-03-15' }} /></>);
+      await userEvent.click(btn('reopen'));
+      await expect.poll(() => isOpen('reopen')).toBe(true);
+      await userEvent.click(document.getElementById('reopen-out')!);
+      fields('reopen')[0]!.focus();
+      await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
+      await expect.poll(() => pop('reopen').contains(document.activeElement)).toBe(true);
+    });
+  });
+
+  test('a form reset takes away the note about typed text that wasn\'t accepted', async () => {
+    await render(<form><DateRangePicker data-testid="rst" aria-label="Stay" locale="en-US" /><button type="reset">Reset</button></form>);
+    await userEvent.fill(fields('rst')[0]!, 'nope');
+    await userEvent.keyboard('{Enter}');
+    expect(document.querySelector('.srp-input-rejected')).not.toBeNull();
+    await userEvent.click(page.getByRole('button', { name: 'Reset' }));
+    await expect.poll(() => document.querySelector('.srp-input-rejected')).toBeNull();
+  });
+
+  test('a year before 1000 shows with four digits and reads back as that year: the arrows move from it', async () => {
+    await render(<DateRangePicker data-testid="y50" aria-label="Stay" locale="en-US" defaultValue={{ start: '0050-03-31', end: '0050-04-02' }} />);
+    expect(fields('y50').map((f) => f.value)).toEqual(['03/31/0050', '04/02/0050']);
+    await userEvent.click(btn('y50'));
+    await expect.poll(() => isOpen('y50')).toBe(true);
+    await userEvent.keyboard('{ArrowRight}');
+    await expect.poll(focused).toBe('0050-04-01');
+  });
+});

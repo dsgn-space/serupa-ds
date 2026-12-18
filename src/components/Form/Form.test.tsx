@@ -630,4 +630,17 @@ describe('FormSteps', () => {
     await expect.poll(() => document.querySelector('[role="alert"]')?.textContent).toContain('Network offline');
     expect(button('Save').disabled).toBe(false);
   });
+
+  test('summary={false}: a failed submit whose first problem is in a closed hidden="until-found" section opens it and focuses the field', async () => {
+    let matched = 0;
+    function Closed() {
+      const ref = React.useRef<HTMLDivElement>(null);
+      React.useEffect(() => { const d = ref.current!; d.setAttribute('hidden', 'until-found'); const f = () => { matched++; }; d.addEventListener('beforematch', f); return () => d.removeEventListener('beforematch', f); }, []);
+      return <div ref={ref} id="closed"><Field label="Email" required><Input id="hid" name="email" type="email" required /></Field></div>;
+    }
+    await render(<SerupaProvider locale="en"><Form summary={false}><Closed /><button id="send" type="submit">Send</button></Form></SerupaProvider>);
+    await userEvent.click(el('send'));
+    await expect.poll(() => active()).toBe(el('hid'));
+    expect([matched, el('closed').hasAttribute('hidden')]).toEqual([1, false]);
+  });
 });

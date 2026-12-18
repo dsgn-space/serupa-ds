@@ -91,4 +91,15 @@ describe('FabMenu', () => {
       await unmount();
     }
   });
+
+  test('a loading or disabled-with-a-reason Fab stays reachable but doesn\'t open its menu, by press or by the arrows', async () => {
+    for (const props of [{ loading: true }, { disabled: true, disabledReason: 'No permission' }]) {
+      const r = await render(<FabMenu icon="add" label="Create" placement="static" actions={ACTIONS} {...props} />);
+      fab().focus();
+      await userEvent.keyboard('{ArrowDown}');
+      fab().click();
+      expect([fab().getAttribute('aria-disabled'), fab().getAttribute('aria-expanded'), menu().hidden]).toEqual(['true', 'false', true]);
+      await r.unmount();
+    }
+  });
 });

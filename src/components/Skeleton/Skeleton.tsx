@@ -19,7 +19,7 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLSpanElement> {
   size?: 'sm' | 'md' | 'lg' | undefined;
   /** 'neutral' (default): the text color, so it fits any surface. 'inverse': white, for dark scrims and media. */
   tone?: 'neutral' | 'inverse' | undefined;
-  /** Announced to screen readers when it appears, and its accessible name (role="progressbar"). Default: 'Loading'.
+  /** Announced to screen readers when it appears, and its accessible name (role="progressbar"). Default: 'Loading…'.
       Pass '' when something nearby already says it's loading (several skeletons on one screen: name one, or the
       region with aria-busy). */
   label?: string | undefined;

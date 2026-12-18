@@ -467,4 +467,24 @@ describe('DataGrid: the edges of copy, paste, Delete and editing', () => {
     await userEvent.keyboard('{Shift>}{ArrowUp}{/Shift}');
     expect([focused(), selected()]).toEqual(['Name', 1]);
   });
+
+  test('a cell being edited that the app takes away (a filter leaves no rows) ends the edit: the grid moves again and the rows come back unedited', async () => {
+    const grid = (rows: DataGridRow[]) => <DataGrid aria-label="Stock" columns={COLS} rows={rows} onRowsChange={() => {}} />;
+    const { rerender } = await render(grid(ROWS));
+    await userEvent.click(cell('Kopi'));
+    await userEvent.keyboard('{Enter}X');
+    await expect.element(page.getByRole('textbox', { name: 'Edit Name' })).toBeInTheDocument();
+    await rerender(grid([]));
+    await rerender(grid(ROWS));
+    expect(page.getByRole('textbox').elements()).toHaveLength(0);
+    await userEvent.click(cell('Teh'));
+    expect(focused()).toBe('Teh');
+  });
+
+  test('Ctrl+A selects every cell and focus goes with the active cell, so the Tab stop is the focused cell', async () => {
+    await render(<Live />);
+    await userEvent.click(cell('Kopi'));
+    await userEvent.keyboard('{Control>}a{/Control}');
+    await expect.poll(() => document.activeElement!.getAttribute('tabindex')).toBe('0');
+  });
 });

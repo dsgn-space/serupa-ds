@@ -425,4 +425,34 @@ describe('Kanban', () => {
     }
     document.documentElement.removeAttribute('data-theme');
   });
+
+  test('a card picked up by keyboard and then taken off the board by the app (a sync, another person) lets go: the other cards still drag', async () => {
+    let removeAlpha!: () => void;
+    function LiveBoard() {
+      const [cols, setCols] = React.useState(START());
+      removeAlpha = () => setCols((c) => [{ ...c[0]!, items: c[0]!.items.slice(1) }, ...c.slice(1)]);
+      return <Kanban columns={cols} getKey={(x) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={setCols} />;
+    }
+    await render(<LiveBoard />);
+    handle('Alpha').element().focus();
+    await userEvent.keyboard(' ');
+    expect(handle('Alpha').element().getAttribute('aria-pressed')).toBe('true');
+    removeAlpha();
+    await expect.poll(() => document.querySelector('[data-key="a"]')).toBeNull();
+    await expect.poll(() => document.querySelector('.srp-kanban--moving')).toBeNull();
+    const h = handle('Bravo').element(), a = h.getBoundingClientRect(), b = document.querySelectorAll('ul[role=list]')[2]!.getBoundingClientRect();
+    h.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerId: 9, clientX: a.x + 4, clientY: a.y + 4 }));
+    for (let i = 1; i <= 5; i++) window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 9, clientX: a.x + 4 + (b.x + 40 - a.x) * i / 5, clientY: a.y + 4 + (b.y + 10 - a.y) * i / 5 }));
+    window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 9, clientX: b.x + 40, clientY: b.y + 10 }));
+    await expect.poll(names).toEqual(['To do: c', 'Doing: d', 'Done: b']);
+  });
+
+  test('Tab after moving a picked-up card to another column puts it back and goes on from its own column: to its "Move to" button', async () => {
+    await render(<Board />);
+    handle('Alpha').element().focus();
+    await userEvent.keyboard(' {ArrowRight}');
+    await userEvent.tab();
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Move Alpha to…');
+    expect(names()[0]).toBe('To do: abc');
+  });
 });
