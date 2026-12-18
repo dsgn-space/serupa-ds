@@ -34,6 +34,17 @@
   - /placeholder: Add a comment. Type @ to mention someone.
   - text: Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung, @Ayu Lestari, and a sentence long enough to wrap twice in a narrow column.
 
+# Open
+- textbox "Comment":
+  - /placeholder: Add a comment. Type @ to mention someone.
+  - text: Thanks @
+- listbox "Comment":
+  - option "Ayu Lestari Design lead" [selected]
+  - option "Budi Santoso Engineering"
+  - option "Citra Dewi Product"
+  - option "Dimas Pratama Support"
+  - option "Eka Putri Can’t see this project" [disabled]
+
 # Playground
 - textbox "Comment":
   - /placeholder: Add a comment. Type @ to mention someone.

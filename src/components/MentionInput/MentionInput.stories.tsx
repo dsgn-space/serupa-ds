@@ -1,7 +1,9 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Avatar } from '../Avatar/Avatar';
 import { Button } from '../Button/Button';
 import { Field } from '../Field/Field';
+import { Textarea } from '../Textarea/Textarea';
 import { MentionInput, mentionsIn, type MentionOption } from './MentionInput';
 
 const people: MentionOption[] = [
@@ -25,6 +27,45 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 /** Some text with two mentions already in it. Type @ and a name to add another. */
 export const Default: Story = { args: { defaultValue: 'Thanks @Ayu Lestari, this reads well. @Budi Santoso can you check the API part?' } };
+
+function OpenMention({ args, docs }: { args: React.ComponentProps<typeof MentionInput>; docs: boolean }) {
+  const box = React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => {
+    const ta = box.current?.querySelector('textarea');
+    if (!ta || docs) return;
+    ta.focus({ preventScroll: true });
+    ta.setSelectionRange(ta.value.length, ta.value.length);
+    document.dispatchEvent(new Event('selectionchange'));
+    ta.dispatchEvent(new KeyboardEvent('keyup', { bubbles: true }));
+  }, [docs]);
+  if (docs) {
+    return (
+      <span className="srp-mention-input" data-component="mention-input" data-state="open">
+        <Textarea aria-label="Comment" rows={3} readOnly value="Thanks @" />
+        <div className="srp-mention-input__popup" style={{ position: 'static', marginTop: 'var(--spacing-1)' }}>
+          <div role="listbox" className="srp-mention-input__listbox" aria-label="Comment">
+            {people.slice(0, 3).map((o, i) => (
+              <div key={o.id} role="option" aria-selected={i === 0}
+                className="srp-mention-input__option"
+                data-active={i === 0 ? '' : undefined}>
+                <Avatar size="xs" name={o.label} alt="" />
+                <span className="srp-mention-input__text">
+                  <span>{o.label}</span>
+                  {o.description != null ? <span className="srp-mention-input__description">{o.description}</span> : null}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </span>
+    );
+  }
+  return <div ref={box}><MentionInput {...args} defaultValue="Thanks @" /></div>;
+}
+/** Open: the mention list shown at the caret as `@` is typed. */
+export const Open: Story = {
+  render: (args, ctx) => <OpenMention args={args} docs={ctx.viewMode === 'docs'} />,
+};
 
 // A comment box: the mentions are listed under it as they're put in, as the app would notify them on Send.
 function Comment(args: React.ComponentProps<typeof MentionInput>) {

@@ -23,7 +23,7 @@ const notify = mentionsIn(text, people).map((p) => p.id);
 ## When to use
 
 - A comment, a reply, a chat message or a note where people bring someone in by name.
-- Any text where a few known names or things are referred to inline, such as `#` for a channel (`trigger="#"`).
+- Any text where a few known names or things are referred to inline, such as `#` for a channel (`triggerChar="#"`).
 
 ## When not to use
 
@@ -32,7 +32,7 @@ const notify = mentionsIn(text, people).map((p) => p.id);
 
 ## Anatomy
 
-Drawn from the `Default` story.
+Drawn from the `Open` story.
 
 1. **Field** (`.srp-textarea`): a [Textarea](../Textarea/README.md), with every prop it takes.
 2. **List** (`.srp-mention-input__popup`): the people who match, under the line the caret is on. Each option shows an [Avatar](../Avatar/README.md), the name and its `description` line.
