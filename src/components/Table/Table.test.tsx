@@ -1150,3 +1150,38 @@ describe('Table: Fit to content (Audit 5 CMP-05)', () => {
     await expect.poll(() => el('long').getBoundingClientRect().height).toBeLessThan(30);
   });
 });
+
+describe('Table: the 18 December audit, run 3', () => {
+
+  test('Narrower pressed down to minWidth moves focus to the next button in the panel, not the page', async () => {
+    await render(
+      <div style={{ width: 600 }}>
+        <Table caption="Team" layout="fixed">
+          <TableHead><TableRow><TableHeaderCell resizable width={110} minWidth={100} maxWidth={300}>Name</TableHeaderCell><TableHeaderCell>Role</TableHeaderCell></TableRow></TableHead>
+          <TableBody><TableRow><TableCell>Ana</TableCell><TableCell>Admin</TableCell></TableRow></TableBody>
+        </Table>
+      </div>,
+    );
+    (page.getByRole('separator', { name: /Name/ }).element() as HTMLElement).focus();
+    await userEvent.keyboard('{Enter}');
+    const narrower = page.getByRole('button', { name: 'Narrower' }).element() as HTMLButtonElement;
+    await userEvent.click(narrower);
+    await expect.poll(() => narrower.disabled).toBe(true);
+    expect(document.activeElement?.textContent).toBe('Wider');
+  });
+
+  test('TableActionBar: a slow "Select all" leaves focus where the reader moved it meanwhile', async () => {
+    const ui = (count: number) => <><TableActionBar count={count} total={10} onSelectAll={() => {}} onClear={() => {}} /><button type="button" id="elsewhere">Elsewhere</button></>;
+    const { rerender } = await render(ui(2));
+    await userEvent.click(page.getByRole('button', { name: /Select all 10/ }));
+    el('elsewhere').focus();
+    await rerender(ui(10));
+    expect(document.activeElement?.id).toBe('elsewhere');
+  });
+
+  test('TableColumnsMenu counts a required column as shown, so the last optional one can still be hidden', async () => {
+    await render(<TableColumnsMenu columns={[{ id: 'name', label: 'Name', visible: false, required: true }, { id: 'role', label: 'Role', visible: true }]} onColumnsChange={() => {}} />);
+    await userEvent.click(page.getByRole('button', { name: 'Columns' }));
+    expect((page.getByRole('checkbox', { name: 'Role' }).element() as HTMLInputElement).disabled).toBe(false);
+  });
+});

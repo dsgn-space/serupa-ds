@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
+import { renderToString } from 'react-dom/server';
 import { cdp, commands, page, server, userEvent } from 'vitest/browser';
 import { THEMES, contrast, css, withMotion } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
@@ -649,5 +650,50 @@ describe('ChatReplyActions', () => {
 describe('Chat labels', () => {
   test('chatNewMessages says the count as given, in the locale\'s digits ("٣ pesan baru")', () => {
     expect([idLabels.chatNewMessages(3, '٣')]).toEqual(['٣ pesan baru']);
+  });
+});
+
+describe('Chat: the 18 December audit, run 3', () => {
+
+  test('scrolled up, a log that drops its oldest message as it adds one still shows "1 new message"', async () => {
+    const ui = (start: number, count: number) => (
+      <div style={{ height: 160, display: 'flex', flexDirection: 'column' }}>
+        <Chat aria-label="Support" style={{ flex: 'auto' }}>{msgs(start, start + count)}</Chat>
+      </div>
+    );
+    const { rerender } = await render(ui(0, 20));
+    const l = log();
+    l.scrollTop = 0;
+    l.dispatchEvent(new Event('scroll'));
+    await new Promise((r) => requestAnimationFrame(r));
+    await rerender(ui(1, 20));
+    await expect.element(page.getByRole('button', { name: /1 new message/i })).toBeVisible();
+  });
+
+  test('ChatApproval answered after the reader moved on leaves focus where they put it', async () => {
+    const ui = (status: ChatApprovalStatus) => <><ChatApproval status={status} onApprove={() => {}}>Refund order 1042</ChatApproval><button type="button" id="other">Other</button></>;
+    const { rerender } = await render(ui('pending'));
+    await userEvent.click(page.getByRole('button', { name: 'Approve' }));
+    (document.getElementById('other') as HTMLElement).focus();
+    await rerender(ui('approved'));
+    await new Promise((r) => requestAnimationFrame(r));
+    expect(document.activeElement?.id).toBe('other');
+  });
+
+  test('ChatComposer puts its draft back on form.reset()', async () => {
+    const screen = await render(<ChatComposer id="cc" defaultValue="Draft" />);
+    const input = screen.getByRole('textbox').element() as HTMLTextAreaElement;
+    await userEvent.fill(input, 'Edited');
+    (document.getElementById('cc') as HTMLFormElement).reset();
+    await expect.poll(() => input.value).toBe('Draft');
+  });
+
+  test('ChatCitation with a relative href names the site it is on, read from the page; a full one names its own', async () => {
+    const real = location.hostname;
+    await render(<><ChatCitation href="/docs/guide" index={1} /><ChatCitation href="https://www.example.com/a" index={2} /></>);
+    const [a, b] = page.getByRole('link').elements();
+    expect([a!.textContent, b!.textContent]).toEqual(['1' + real, '2example.com']);
+    // On the server the site isn't known: the address, never a made-up "localhost".
+    expect(renderToString(<ChatCitation href="/docs/guide" index={1} />)).not.toContain('localhost');
   });
 });

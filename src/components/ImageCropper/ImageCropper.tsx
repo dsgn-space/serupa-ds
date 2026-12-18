@@ -107,7 +107,7 @@ type Gesture = { x: number; y: number; cx: number; cy: number; moved: boolean };
    in the picture's own pixels, and cropImage draws it (2.5.7: every drag has a key and a button). The frame is an
    application: its arrow keys are its own (they move the picture), so a screen reader passes them through rather
    than reading on; its name and description say what they do. Until the picture loads, when it can't, or disabled,
-   it's a plain box: nothing in it works, and the failure text is read where it is. */
+   it's a plain box: nothing in it works, and the failure text is a status, read out as it comes. */
 function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttributes<HTMLDivElement>) {
   const props = useFieldControl(given);
   const nameRef = useNameCheck('ImageCropper', NAME_HOW.group);

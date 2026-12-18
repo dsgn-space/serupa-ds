@@ -1,7 +1,7 @@
 'use client';
 import { numberFormat } from '../../internal/intl';
 import * as React from 'react';
-import { cn, domId, omit, useMergedRef, useIsoLayoutEffect } from '../../internal/cn';
+import { cn, domId, omit, useMergedRef, useIsoLayoutEffect, useLatest } from '../../internal/cn';
 import { named } from '../../internal/component';
 import type { OpenChangeDetails, OpenChangeReason } from '../../internal/openChange';
 import { hideLayer, showLayer, type Placement } from '../../internal/position';
@@ -107,16 +107,19 @@ function TourRender({ ref, ...props }: TourProps & React.RefAttributes<HTMLDivEl
     close('close');
   };
 
-  // The step's element: found each time a step shows (it may have appeared since), brought into view and ringed.
+  // The step's element: found each time a step shows (it may have appeared since), brought into view and ringed. By
+  // its target, not the step object: a page that writes steps inline makes new ones on every render, and scrolling
+  // back to the same element each time pulled the reader back to it.
+  const stepTarget = open && step ? step.target : undefined;
   useIsoLayoutEffect(() => {
-    const el = open && step ? find(step.target, panel.current) : null;
+    const el = stepTarget ? find(stepTarget, panel.current) : null;
     anchor.current = el;
     setTarget(el);
     if (!el) return;
     el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     el.setAttribute('data-tour-target', '');
     return () => el.removeAttribute('data-tour-target');
-  }, [open, step]);
+  }, [stepTarget, at]);
   const exit = useExit(open, panel);
   useAnchoredLayer(open && !!target, panel, anchor, { placement: step && step.placement, offsetVar: '--srp-tour-offset', watch: target });
   // A step with nothing to point at: the panel in the middle of the screen (the class), shown here, and taken out
@@ -126,6 +129,8 @@ function TourRender({ ref, ...props }: TourProps & React.RefAttributes<HTMLDivEl
     if (target || !p) return;
     if (!open) { hideLayer(p); return; }
     p.style.top = p.style.left = '';
+    // What anchoring left on it: hidden when the last step's element scrolled out of view, and its anchor and limits.
+    for (const k of ['visibility', 'position-anchor', 'max-height', 'max-width', 'overflow-y', '--srp-layer-origin']) p.style.removeProperty(k);
     showLayer(p);
   }, [open, target]);
   // Focus: where it was is kept when the tour opens, each step's panel takes it (so its title and text are read),
@@ -136,12 +141,15 @@ function TourRender({ ref, ...props }: TourProps & React.RefAttributes<HTMLDivEl
     if (!opener.current) opener.current = deepActive();   // inside a shadow root, what had focus there, not its host
     p.focus({ preventScroll: true });
   }, [open, at]);
-  useIsoLayoutEffect(() => {
-    if (open) return;
+  const giveBack = () => {
     const back = opener.current as HTMLElement | null, p = panel.current, now = deepActive();
     opener.current = null;
     if (back && back.isConnected && typeof back.focus === 'function' && (!now || now === document.body || (!!p && p.contains(now)))) back.focus({ preventScroll: true });
-  }, [open]);
+  };
+  useIsoLayoutEffect(() => { if (!open) giveBack(); }, [open]);
+  // Taken off the page while open ({show && <Tour open />}), it gives focus back too, before its panel goes.
+  const giveBackLatest = useLatest(giveBack);
+  useIsoLayoutEffect(() => () => giveBackLatest.current(), [giveBackLatest]);
 
   // Escape ends it, from anywhere in the panel: a listener on the panel itself, as it isn't an interactive element.
   // Tab and Shift+Tab go round the panel's own controls: past Next, focus would land on the page under the panel,

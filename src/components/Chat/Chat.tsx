@@ -20,6 +20,7 @@ import { Textarea } from '../Textarea/Textarea';
 import * as icons from '../../material/builtin';
 import { en as ownWords } from './labels';
 import { useControllable } from '../../internal/controllable';
+import { useFormReset } from '../../internal/useFormReset';
 
 const words = /* @__PURE__ */ Object.assign({}, ownWords);
 
@@ -50,6 +51,9 @@ function ChatRender({ ref, ...props }: ChatProps & React.RefAttributes<HTMLDivEl
   const items = React.Children.toArray(props.children).filter(React.isValidElement);
   const keys = items.map((c) => String(c.key));
   const messages = items.filter((c) => c.type === ChatMessage).length;
+  // Which of the keys are messages ("m"), in order: new ones after the last one seen are counted, not the total, so a
+  // log that drops its oldest as it adds one still counts the one added.
+  const kinds = items.map((c) => (c.type === ChatMessage ? 'm' : '-')).join('');
   // Where things were at the last render: whether the reader was at the bottom, the first and last keys, the height.
   const was = React.useRef<{ bottom: boolean; first: string; last: string; height: number; top: number; messages: number } | null>(null);
   const [unread, setUnread] = React.useState(0);
@@ -67,10 +71,14 @@ function ChatRender({ ref, ...props }: ChatProps & React.RefAttributes<HTMLDivEl
       el.scrollTop = before.top + (el.scrollHeight - before.height);
     } else if (last !== before.last) {
       if (before.bottom) toEnd(el);
-      else if (messages > before.messages) setUnread((n) => n + messages - before.messages);
+      else {
+        const at = all.slice(1, -1).split('\n').indexOf(before.last);
+        const added = at >= 0 ? kinds.slice(at + 1).split('m').length - 1 : Math.max(0, messages - before.messages);
+        if (added) setUnread((n) => n + added);
+      }
     }
     was.current = { bottom: atBottom(el), first, last, height: el.scrollHeight, top: el.scrollTop, messages };
-  }, [all, first, last, messages]);
+  }, [all, first, last, messages, kinds]);
   // A load the reader asked for with "Load earlier messages": the first key when they pressed it.
   const asked = React.useRef<string | null>(null);
   const older = React.useRef<HTMLDivElement | null>(null);
@@ -316,7 +324,9 @@ function ChatApprovalRender({ ref, ...props }: ChatApprovalProps & React.RefAttr
     const el = node.current;
     if (status === 'pending' || !el) return;
     announce(el.textContent);
-    if (pressed.current) el.focus();
+    // Focus comes here from the pressed button (gone now, so on the page), not from wherever the reader went since.
+    const now = activeIn(el);
+    if (pressed.current && (!now || now === el.ownerDocument.body || el.contains(now))) el.focus();
     pressed.current = false;
   }, [status]);
   const answer = (fn: (() => void) | undefined) => () => { pressed.current = true; if (fn) fn(); };
@@ -394,11 +404,20 @@ export interface ChatCitationProps extends React.AnchorHTMLAttributes<HTMLAnchor
   children?: React.ReactNode;
 }
 
+const still = () => () => {};
+const pageHost = () => location.hostname;
+const noHost = () => null;
 function ChatCitationRender({ ref, ...props }: ChatCitationProps & React.RefAttributes<HTMLAnchorElement>) {
   const rest = omit(props, { index: 1, children: 1, className: 1 } as const);
   const num = numberFormat(useLocale());
+  // A relative address ("/docs/guide") is this site: its name, read in the browser (the server can't know it, so
+  // it shows the address there until the page hydrates).
+  const here = React.useSyncExternalStore(still, pageHost, noHost);
   let host = '';
-  try { host = new URL(props.href, 'https://localhost').host.replace(/^www\./, ''); } catch { host = props.href; }
+  try {
+    const absolute = /^[a-z][a-z\d+.-]*:|^\/\//i.test(props.href);
+    host = absolute ? new URL(props.href).host.replace(/^www\./, '') : here ? here.replace(/^www\./, '') : props.href;
+  } catch { host = props.href; }
   return (
     <a {...rest} ref={ref} className={cn('srp-chat-citation', props.className)} data-component="chat-citation">
       <span className="srp-chat-citation__index">{num.format(props.index)}</span>
@@ -492,6 +511,7 @@ function ChatComposerRender({ ref, ...props }: ChatComposerProps & React.RefAttr
   const field = React.useRef<HTMLTextAreaElement | null>(null);
   const disabled = !!props.disabled;
   const set = (v: string) => { if (!controlled) setOwn(v); if (props.onValueChange) props.onValueChange(v); };
+  useFormReset(field, () => { if (!controlled) setOwn(props.defaultValue || ''); });   // form.reset() puts the draft back
   const empty = !value.trim();
   const send = () => {
     if (disabled || empty || props.streaming) return;
