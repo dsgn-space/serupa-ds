@@ -27,7 +27,9 @@ for (const touch of [true, false]) {
   const tapped = [];
   for (const [id, rest] of [['tap', 'rest'], ['gtap', 'grest']]) {
     if (touch) await p.tap('#' + id); else await p.hover('#' + id);
-    await p.waitForTimeout(250);   // past the color transition
+    // Past the color transition: the release fades over motion-release (300ms), and since Chromium 160 a tap's
+    // :active can end late enough that a fixed 250ms wait read the color halfway back.
+    await p.waitForFunction((i) => document.getElementById(i).getAnimations().length === 0, id);
     tapped.push([id, await bg(p, id), await bg(p, rest), await p.evaluate((i) => document.getElementById(i).matches(':hover'), id)]);
   }
   if (touch) {

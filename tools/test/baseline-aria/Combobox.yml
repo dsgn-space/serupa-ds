@@ -24,7 +24,7 @@
 
 # InAFieldWithAnError
 - text: Country
-- combobox "Country" [invalid]
+- combobox "Country" [invalid] [required]
 - button "Show options"
 - text: Choose the country on your passport.
 

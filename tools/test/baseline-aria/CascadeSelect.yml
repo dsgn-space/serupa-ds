@@ -29,7 +29,7 @@
 
 # InAField
 - text: Alamat
-- combobox "Alamat" [invalid]: Pilih wilayah
+- combobox "Alamat" [invalid] [required]: Pilih wilayah
 - text: Pilih kecamatan.
 
 # Loading
