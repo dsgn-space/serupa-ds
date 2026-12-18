@@ -51,6 +51,11 @@ Drawn from the `WithTime` story.
 - It's inline text in the surrounding font and color, and wraps like the sentence around it.
 - With a `locale` of its own it carries that locale's direction (`dir`) with its `lang`, so an English date in a right-to-left page keeps its order; without one it takes the page's.
 
+### Do and don't
+
+- **Do:** Use `'medium'` or `'long'` where numbers alone could be misread ("Nov 12, 2026" or "November 12, 2026"). (`DoUnambiguousMonth`)
+- **Don't:** Use `'short'` where readers in different regions could swap the day and month ("11/12/26" is 11 December in the US and 12 November in the UK). (`DontAmbiguousNumeric`)
+
 ## Accessibility
 
 - **Role and name:** a `<time>` whose text is the date in words and whose `datetime` is the machine-readable day (`"2026-11-20"`) or instant (`"2026-11-20T09:30:00.000Z"`). A range is a `<span>` with a `<time>` for each end's own words.

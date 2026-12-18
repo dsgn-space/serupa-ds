@@ -1,6 +1,20 @@
 # Default
 - button "Create"
 
+# DoShortActionLabels
+- button "Create" [expanded]
+- menu "Create":
+  - menuitem "New document"
+  - menuitem "New folder"
+  - menuitem "Upload a file"
+
+# DontVagueLabels
+- button "Create" [expanded]
+- menu "Create":
+  - menuitem "Document"
+  - menuitem "Folder"
+  - menuitem "File"
+
 # Extended
 - button "Create" [expanded]
 - menu "Create":

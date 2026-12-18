@@ -58,6 +58,11 @@ Drawn from the `Errors` story.
 - Show an error by row with `errors` (the row's place to its message), and one for the whole list with `error` ("Add a mobile number"). A row's error reaches its fields as `error` in the render function, to mark them invalid.
 - `reorderable` puts a handle on each row when the order matters, such as the stops of a trip. Leave it off otherwise.
 
+### Do and don't
+
+- **Do:** Say what Add adds ("Add phone") and name each row after what it holds ("Phone 1", "Phone 2"). (`DoSpecificAddLabel`)
+- **Don't:** Label the button "Add" or "Add more", or number rows without saying what they are: "Remove Row 2" leaves people guessing. (`DontGenericAddLabel`)
+
 ## Accessibility
 
 - **Role and name:** a `<fieldset>` named by its legend. Each row is a group (`role="group"`) named by `itemLabel`, and described by its error. The list's hint describes the fieldset, or its error, which takes the hint's place while it shows.

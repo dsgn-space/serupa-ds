@@ -12,6 +12,16 @@
 - definition:
   - time: 11/20/26
 
+# DoUnambiguousMonth
+- paragraph:
+  - text: Invoice due
+  - time: November 12, 2026
+
+# DontAmbiguousNumeric
+- paragraph:
+  - text: Invoice due
+  - time: 11/12/26
+
 # Locales
 - paragraph:
   - text: Jatuh tempo

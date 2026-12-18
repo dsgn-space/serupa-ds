@@ -70,6 +70,11 @@ Drawn from the `MultiStep` story. The parts are FormSteps'.
 </Form>
 ```
 
+### Do and don't
+
+- **Do:** Write messages that say what's wrong and how to fix it ("Enter your full name", "Enter an email address like name@example.com"). (`DoActionableErrors`)
+- **Don't:** Write vague messages ("Required", "Invalid input") that tell people nothing about how to fix the answer. (`DontVagueErrors`)
+
 ## Accessibility
 
 - **Role and name:** a `<form>`. Give it a name (`aria-label`, or `aria-labelledby` its heading) when the page has more than one, so it's a form landmark.

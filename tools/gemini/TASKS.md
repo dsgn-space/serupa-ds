@@ -14,10 +14,10 @@ Gemini adds a task it finds in its lane at the end of the right section, in the 
 
 ## 1. Usage guides
 
-- [ ] **Do and don't pairs for the six guides without one:** FabMenu, FieldList, Form, FormattedDate, Skeleton, Watermark. Each pair is a Do followed by its Don't, each naming the story that shows it (copy Combobox's `### Do and don't` section). Add the `DoX` and `DontX` stories in the same pull request. Most of these are beta, and a Do and don't pair is one of the four things a beta needs to leave beta ([CONTRIBUTING.md](../../CONTRIBUTING.md#a-new-component), step 6).
-  Claim:
-- [ ] **"Also called" for Watermark,** the one guide without it (template: [docs/usage-guide-template.md](../../docs/usage-guide-template.md)). Batch it with the task above.
-  Claim:
+- [x] **Do and don't pairs for the six guides without one:** FabMenu, FieldList, Form, FormattedDate, Skeleton, Watermark. Each pair is a Do followed by its Don't, each naming the story that shows it (copy Combobox's `### Do and don't` section). Add the `DoX` and `DontX` stories in the same pull request. Most of these are beta, and a Do and don't pair is one of the four things a beta needs to leave beta ([CONTRIBUTING.md](../../CONTRIBUTING.md#a-new-component), step 6).
+  Claim: gemini/usage-do-dont-and-watermark (#2476)
+- [x] **"Also called" for Watermark,** the one guide without it (template: [docs/usage-guide-template.md](../../docs/usage-guide-template.md)). Batch it with the task above.
+  Claim: gemini/usage-do-dont-and-watermark (#2476)
 - [ ] **Anatomy sections for FormattedNumber, Toast and TruncatedText,** whose CSS has parts (`srp-<name>__<part>`) but whose guide has no `## Anatomy`. Check first that each part is one a person sees; `node tools/test/anatomy.mjs` checks the section once it's there.
   Claim:
 - [ ] **A read-through of the beta guides** against [Writing the docs](../../CONTRIBUTING.md#writing-the-docs), 6 to 8 components a pull request, starting with AppShell, Chart, DataGrid, Table, Form and Input: a lead sentence that says what it is, "When not to use" bullets that each name the alternative, no history in the guide. `node tools/test/voice.mjs` catches only the words, so read each guide.
