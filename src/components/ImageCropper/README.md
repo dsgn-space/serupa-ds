@@ -49,7 +49,7 @@ Drawn from the `Playground` story.
 ### Do and don't
 
 - **Do:** Show the shape it will have: round for an avatar, with the hint saying where it's shown. (`ProfilePhoto`)
-- **Don't:** Crop a picture people didn't pick, or skip the step when the shape won't fit most pictures: a cover from a phone photo needs it.
+- **Don't:** Crop a picture people didn't pick, or skip the step when the shape won't fit most pictures: a cover from a phone photo needs it. (`Cover`)
 
 ## Accessibility
 

@@ -317,10 +317,10 @@ describe('TagGroup: the 18 December bug hunt, run 2', () => {
     expect(prevented).toEqual([]);
   });
 
-  test('every row has as many cells when a disabled tag sits among removable ones', async () => {
+  test('every row is as wide when a disabled tag sits among removable ones: its one cell spans both columns', async () => {
     await render(<TagGroup aria-label="Labels" items={[{ id: 'auto', label: 'Auto', disabled: true }, ...tags.slice(0, 2)]} onRemove={() => {}} />);
-    const counts = page.getByRole('row').elements().map((r) => r.querySelectorAll('[role="gridcell"]').length);
-    expect(counts).toEqual([2, 2, 2]);
+    const widths = page.getByRole('row').elements().map((r) => [...r.querySelectorAll('[role="gridcell"]')].reduce((n, c) => n + Number(c.getAttribute('aria-colspan') || 1), 0));
+    expect(widths).toEqual([2, 2, 2]);
   });
 });
 

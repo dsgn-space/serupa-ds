@@ -145,7 +145,7 @@ function TagGroupRender({ ref, ...props }: TagGroupProps & React.RefAttributes<H
               className={cn('srp-tag-group__tag', on && 'srp-tag-group__tag--selected')} data-selected={on ? '' : undefined}
               aria-selected={mode !== 'none' ? on : undefined} aria-disabled={t.disabled || undefined}
               onFocus={() => setActive(t.id)} onKeyDown={(e) => onKeyDown(e, t, i)} onClick={() => select(t)}>
-              <span role="gridcell" className="srp-tag-group__text">
+              <span role="gridcell" className="srp-tag-group__text" aria-colspan={props.onRemove && t.disabled ? 2 : undefined /* no ×: it spans both columns, so every row is two wide */}>
                 {mode !== 'none' && on ? <Icon icon={icons.Check} className="srp-tag-group__check" />
                   : t.icon != null ? <span className="srp-tag-group__icon" aria-hidden="true">{asIcon(t.icon)}</span> : null}
                 {t.avatar != null ? <span className="srp-tag-group__avatar" aria-hidden="true">{t.avatar}</span> : null}
@@ -158,10 +158,6 @@ function TagGroupRender({ ref, ...props }: TagGroupProps & React.RefAttributes<H
                     <Icon icon={icons.Close} />
                   </button>
                 </span>
-              ) : props.onRemove ? (
-                // A disabled tag's second cell is empty (it has no ×), so every row has as many cells.
-                // eslint-disable-next-line jsx-a11y-x/control-has-associated-label -- an empty grid cell holds no control to label
-                <span role="gridcell" className="srp-tag-group__cell srp-tag-group__cell--none" />
               ) : null}
             </div>
           );

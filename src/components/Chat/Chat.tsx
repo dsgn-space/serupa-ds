@@ -407,17 +407,15 @@ export interface ChatCitationProps extends React.AnchorHTMLAttributes<HTMLAnchor
 const still = () => () => {};
 const pageHost = () => location.hostname;
 const noHost = () => null;
+const hostOf = (href: string) => { try { return new URL(href).host; } catch { return href; } };
 function ChatCitationRender({ ref, ...props }: ChatCitationProps & React.RefAttributes<HTMLAnchorElement>) {
   const rest = omit(props, { index: 1, children: 1, className: 1 } as const);
   const num = numberFormat(useLocale());
   // A relative address ("/docs/guide") is this site: its name, read in the browser (the server can't know it, so
   // it shows the address there until the page hydrates).
   const here = React.useSyncExternalStore(still, pageHost, noHost);
-  let host = '';
-  try {
-    const absolute = /^[a-z][a-z\d+.-]*:|^\/\//i.test(props.href);
-    host = absolute ? new URL(props.href).host.replace(/^www\./, '') : here ? here.replace(/^www\./, '') : props.href;
-  } catch { host = props.href; }
+  const absolute = /^[a-z][a-z\d+.-]*:|^\/\//i.test(props.href);
+  const host = (absolute ? hostOf(props.href) : here || props.href).replace(/^www\./, '');
   return (
     <a {...rest} ref={ref} className={cn('srp-chat-citation', props.className)} data-component="chat-citation">
       <span className="srp-chat-citation__index">{num.format(props.index)}</span>
