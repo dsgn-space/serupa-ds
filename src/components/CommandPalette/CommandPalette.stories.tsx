@@ -87,7 +87,7 @@ function Sketch({ commands }: { commands: { label: string; icon: string }[] }) {
         <div className="srp-command-palette__group">
           <div className="srp-command-palette__heading">Actions</div>
           {commands.map((c, i) => (
-            <div key={c.label} className={i === 0 ? 'srp-command-palette__option srp-command-palette__option--active' : 'srp-command-palette__option'} data-active={i === 0 ? '' : undefined}>
+            <div key={c.label} className="srp-command-palette__option" data-active={i === 0 ? '' : undefined}>
               <span className="srp-command-palette__icon" aria-hidden="true"><Icon name={c.icon} /></span>
               <span className="srp-command-palette__label">{c.label}</span>
             </div>

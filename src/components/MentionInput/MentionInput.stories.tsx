@@ -46,7 +46,7 @@ function OpenMention({ args, docs }: { args: React.ComponentProps<typeof Mention
           <div role="listbox" className="srp-mention-input__listbox" aria-label="Comment">
             {people.slice(0, 3).map((o, i) => (
               <div key={o.id} role="option" aria-selected={i === 0}
-                className={i === 0 ? 'srp-mention-input__option srp-mention-input__option--active' : 'srp-mention-input__option'}
+                className="srp-mention-input__option"
                 data-active={i === 0 ? '' : undefined}>
                 <Avatar size="xs" name={o.label} alt="" />
                 <span className="srp-mention-input__text">
