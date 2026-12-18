@@ -41,7 +41,8 @@ It lists every changed file outside your lane and fails if there is one. A file 
 4. **Never rewrite what's pushed.** No force-push, no rebase of a pushed branch, no deleted branches or tags. To bring in `main`, merge it.
 5. **Never skip a check or a test** to get green, and never edit a baseline by hand.
 6. **Stay small.** One kind of work per pull request (a docs pass, a story batch, one pattern), about 3 to 8 components or one pattern. Big enough to be worth a CI run, small enough to review in one sitting.
-7. **When in doubt, don't.** If a task seems to need a file outside your lane, stop, write what you found in the pull request or in your notes to Diki, and pick another task.
+7. **No contrast or color fixes.** Diki checks and fixes contrast and colors. Don't change a color, or anything to raise contrast, unless Diki asks for it. When you see a contrast problem, write it under "Found outside my lane" and leave it.
+8. **When in doubt, don't.** If a task seems to need a file outside your lane, stop, write what you found in the pull request or in your notes to Diki, and pick another task.
 
 ## GitHub pacing
 
