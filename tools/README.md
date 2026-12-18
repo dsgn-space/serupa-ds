@@ -267,6 +267,10 @@ The setup action keeps npm's download cache and Chrome for Testing (`~/.cache/ms
 
 **Changing a token in the source:** change its `$value` (`{ "value": 0.25, "unit": "rem" }`, a color's `components` and `hex`). A token whose CSS isn't how its `$value` prints keeps it in `$extensions["com.serupa"].css` (`"5%"` for the number 0.05, a shadow written with `rgb()`): change both, or take `css` out to have `$value` printed. The check names a `css` that no longer means its `$value`. A value per theme sits in `$extensions["com.serupa"].themes`, `contrastMore` and `compact` beside it; the type styles and fonts in the root's `$extensions`.
 
+## Gemini's lane
+
+`tools/gemini/` is for the second agent working on the repository ([GEMINI.md](../GEMINI.md)). `tools/gemini/TASKS.md` is the task list Claude writes for it, and `node tools/gemini/lane.mjs [base]` lists every file a branch changes outside Gemini's lane (docs, stories, tests and patterns) and exits 1 if there is one. Gemini runs it before each push, and the Claude thread that reviews a `gemini/…` pull request runs it before queueing it.
+
 ## Releasing a version
 
 Releases run on GitHub, from changesets (`.changeset/README.md` has the details):
