@@ -104,14 +104,20 @@ function MenuRender({ ref, ...props }: MenuProps & React.RefAttributes<HTMLDivEl
   const typed = React.useRef<Typed>({ text: '', at: 0 });
   const askRef = useLatest(props.onOpenChange);
   const set = React.useCallback((v: boolean, reason: OpenChangeReason) => { if (!controlled) setInner(v); if (askRef.current) askRef.current(v, { reason }); }, [controlled, setInner, askRef]);
-  // Focus goes back to the button once the menu has closed: an app that keeps a controlled menu open keeps it there.
+  // A close puts focus back on the button (an item's handler can then move it on, to a dialog it opens). A controlled
+  // menu closes only if the app says so: there focus moves once it has, so an app that keeps it open keeps it there.
   const refocus = React.useRef(false);
-  const close = React.useCallback((reason: OpenChangeReason, focusTrigger: boolean) => { refocus.current = focusTrigger; set(false, reason); }, [set]);
-  // every render: a close sets refocus, and whether the menu closed is known only once that render is on the page.
+  const close = React.useCallback((reason: OpenChangeReason, focusTrigger: boolean) => {
+    set(false, reason);
+    if (controlled) refocus.current = focusTrigger;
+    else if (focusTrigger && triggerRef.current) triggerRef.current.focus();
+  }, [set, controlled]);
+  // every render: a controlled close sets refocus, and whether the app closed the menu is known only after this render.
   useIsoLayoutEffect(() => {
     if (!refocus.current) return;
     refocus.current = false;
-    if (!open && triggerRef.current) triggerRef.current.focus();
+    const a = document.activeElement;
+    if (!open && triggerRef.current && (!a || a === document.body || !!menuRef.current?.contains(a))) triggerRef.current.focus();
   });
   const ctx = React.useMemo(() => ({ close, open, typed }), [close, open, typed]);
   const items = () => itemsOf(menuRef.current);
