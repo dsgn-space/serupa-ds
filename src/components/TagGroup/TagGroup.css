@@ -37,6 +37,7 @@
 .srp-tag-group__icon { display: inline-flex; flex-shrink: 0; color: var(--tag-group-icon, var(--fg-tertiary)); }
 .srp-tag-group__check { flex: none; }
 .srp-tag-group__cell { display: inline-flex; }
+.srp-tag-group__cell--none { display: contents; }   /* a disabled tag's empty second cell: in the grid, not in the layout */
 .srp-tag-group__remove {
   position: relative; display: inline-grid; place-items: center; inline-size: var(--srp-tag-inner); block-size: var(--srp-tag-inner); margin: calc(var(--spacing-0) - var(--srp-tag-py)) var(--spacing-0); padding: var(--spacing-0);
   border: var(--spacing-0); border-radius: var(--tag-group-radius, var(--radius-control)); background: transparent; color: inherit; cursor: var(--cursor-interactive); touch-action: manipulation;

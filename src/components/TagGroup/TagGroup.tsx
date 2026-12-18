@@ -111,24 +111,27 @@ function TagGroupRender({ ref, ...props }: TagGroupProps & React.RefAttributes<H
       case 'ArrowUp': step(-1); break;
       case 'Home': step(-shown.length); break;
       case 'End': step(shown.length); break;
-      case 'Delete': case 'Backspace': remove(t); break;
+      // Keys the tags can't use (nothing to remove, nothing to pick) are left to the page.
+      case 'Delete': case 'Backspace': if (!props.onRemove) return; remove(t); break;
       // On the × (focused by a press), Space and Enter press it, as on any button: they don't pick the tag.
-      case ' ': case 'Enter': if (e.target !== e.currentTarget) return; select(t); break;
+      case ' ': case 'Enter': if (e.target !== e.currentTarget || mode === 'none') return; select(t); break;
       default: return;
     }
     e.preventDefault();
   };
 
-  const named = props.label != null ? labelId : props['aria-labelledby'];
+  // label="" is no label: the grid takes aria-label, rather than the name of an empty one.
+  const labelled = props.label != null && props.label !== '';
+  const named = labelled ? labelId : props['aria-labelledby'];
   return (
     <div {...rest} ref={ref} className={cn('srp-tag-group', props.className)} data-component="tag-group">
-      {props.label != null ? <div className="srp-tag-group__label" id={labelId}>{props.label}</div> : null}
+      {labelled ? <div className="srp-tag-group__label" id={labelId}>{props.label}</div> : null}
       {props.items.length === 0 && emptyText != null ? <div className="srp-tag-group__empty" tabIndex={-1}>{emptyText}</div> : null}
       <div ref={grid} role="grid" className="srp-tag-group__tags" tabIndex={shown.length ? undefined : -1}
         aria-labelledby={named} aria-label={named ? undefined : props['aria-label']}
         aria-multiselectable={mode === 'multiple' || undefined}>
         {shown.map((t, i) => {
-          const on = picked.includes(t.id);
+          const on = mode !== 'none' && picked.includes(t.id);   // with nothing to pick, nothing looks picked
           return (
             <div key={t.id} role="row" data-tag-id={t.id} tabIndex={t.id === current ? 0 : -1}
               className={cn('srp-tag-group__tag', on && 'srp-tag-group__tag--selected')} data-selected={on ? '' : undefined}
@@ -147,6 +150,10 @@ function TagGroupRender({ ref, ...props }: TagGroupProps & React.RefAttributes<H
                     <Icon icon={icons.Close} />
                   </button>
                 </span>
+              ) : props.onRemove ? (
+                // A disabled tag's second cell is empty (it has no ×), so every row has as many cells.
+                // eslint-disable-next-line jsx-a11y-x/control-has-associated-label -- an empty grid cell holds no control to label
+                <span role="gridcell" className="srp-tag-group__cell srp-tag-group__cell--none" />
               ) : null}
             </div>
           );

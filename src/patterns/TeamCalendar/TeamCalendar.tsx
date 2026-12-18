@@ -88,7 +88,10 @@ const asDate = (v: Date | string): Date => (typeof v === 'string' ? new Date(/^\
 export function draftProblems(d: CalendarEventDraft): Partial<Record<'title' | 'day' | 'start' | 'end', string>> {
   const out: Partial<Record<'title' | 'day' | 'start' | 'end', string>> = {};
   if (!d.title.trim()) out.title = 'Enter a title for the event.';
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.day)) out.day = 'Choose a day.';
+  // A day of the calendar: 2025-02-30 isn't one (a Date would roll it over to 2 March).
+  const [y = 0, m = 0, dd = 0] = d.day.split('-').map(Number), real = new Date(2000, 0, 1);
+  real.setFullYear(y, m - 1, dd);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.day) || real.getMonth() !== m - 1 || real.getDate() !== dd || y < 1) out.day = 'Choose a day.';
   if (!d.allDay) {
     if (!/^\d{2}:\d{2}$/.test(d.start)) out.start = 'Choose when it starts.';
     if (!/^\d{2}:\d{2}$/.test(d.end)) out.end = 'Choose when it ends.';
@@ -176,6 +179,10 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
 
   // An event's own dialog: when it is, and Delete.
   const [open, setOpen] = React.useState<CalendarEvent | null>(null);
+  // The details dialog is named by its event, and keeps that name as it closes (and before one opens), so it's
+  // never a dialog without a name.
+  const [detailsTitle, setDetailsTitle] = React.useState('Event');
+  if (open && open.title && open.title !== detailsTitle) setDetailsTitle(open.title);
   const remove = (e: CalendarEvent) => {
     setOpen(null);
     setEvents((now) => now.filter((x) => x.id !== e.id));
@@ -236,7 +243,7 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
             ) : null}
           </Dialog>
 
-          <Dialog open={open != null} onOpenChange={(o) => { if (!o) setOpen(null); }} title={open?.title ?? ''}
+          <Dialog open={open != null} onOpenChange={(o) => { if (!o) setOpen(null); }} title={detailsTitle}
             description={open ? whenWords(open, locale) + (open.repeating ? '. Repeats.' : '') : undefined}>
             {open ? (
               <div className="flex flex-wrap gap-2">

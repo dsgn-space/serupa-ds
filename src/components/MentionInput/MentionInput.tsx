@@ -57,14 +57,16 @@ export interface MentionInputProps extends Omit<TextareaProps, 'value' | 'defaul
 type Query = { start: number; text: string };
 const MAX_QUERY = 40;
 
+// The trigger at `at` can start a mention: at the start, or after a space or an opening bracket (not in "ayu@x").
+const startsMention = (text: string, at: number) => !at || /[\s([{"'“‘]/.test(text.charAt(at - 1));
+
 /** Where the open mention starts and what's typed after its trigger, or null. The trigger counts only at the start
     or after a space or an opening bracket, so an email address ("ayu@example.com") doesn't open the list, and a
     space at the caret ends the mention (one inside, "@Ayu L", doesn't). */
 export function mentionQuery(text: string, caret: number, trigger = '@'): Query | null {
   const start = text.lastIndexOf(trigger, caret - 1);
   if (start < 0 || caret < start + trigger.length || caret - start - trigger.length > MAX_QUERY) return null;
-  const before = start ? text.charAt(start - 1) : ' ';
-  if (!/[\s([{"'“‘]/.test(before)) return null;
+  if (!startsMention(text, start)) return null;
   const q = text.slice(start + trigger.length, caret);
   if (/[\n\r]/.test(q) || /^\s|\s$/.test(q)) return null;   // a space ends it: "@Ayu L" goes on, "@Ayu " stops
   return { start, text: q };
@@ -91,6 +93,7 @@ function mentionSpans(text: string, longest: readonly Named[], trigger: string):
   const spans: { start: number; end: number; option: MentionOption }[] = [];
   if (!trigger) return spans;   // an empty trigger is found everywhere and never moves on
   for (let at = text.indexOf(trigger); at >= 0; at = text.indexOf(trigger, at + trigger.length)) {
+    if (!startsMention(text, at)) continue;   // "me@Ayu Lestari" is an address, as mentionQuery reads it
     const o = longest.find((x) => x.label && text.startsWith(x.label, at + trigger.length) && !/[\p{L}\p{N}]/u.test(text.charAt(at + trigger.length + x.label.length)));
     if (o) spans.push({ start: at, end: at + trigger.length + o.label.length, option: o.option });
   }
@@ -157,6 +160,8 @@ function MentionInputRender({ ref, ...props }: MentionInputProps & React.RefAttr
   const base = domId('srp-mention', React.useId()), listId = base + '-list';
   const fieldLabel = React.useContext(FieldContext)?.labelId;
 
+  // Turned disabled or read-only, an open mention closes, and doesn't open by itself when the field is back.
+  if ((rest.disabled || rest.readOnly) && query) setQuery(null);
   const q = query && query.start !== dismissed ? query : null;
   const max = Math.max(1, Math.floor(maxOptions) || 8);
   const qText = q ? q.text : null;
@@ -190,7 +195,7 @@ function MentionInputRender({ ref, ...props }: MentionInputProps & React.RefAttr
     const at = el.selectionStart === el.selectionEnd ? el.selectionStart : -1;
     const next = at < 0 ? null : mentionQuery(el.value, at, trigger);
     setQuery((was) => (was && next && was.start === next.start && was.text === next.text ? was : next));
-    if (!next || (query && next.start !== query.start)) setActive(0);
+    if (!next || (query && (next.start !== query.start || next.text !== query.text))) setActive(0);   // typed on: the best match again
     // That mention is gone (its trigger deleted, or the caret back at or before it): a new trigger there opens the list.
     // Words typed after it (a space, then more) don't bring it back.
     if (dismissed >= 0 && (at <= dismissed || !el.value.startsWith(trigger, dismissed))) setDismissed(-1);
@@ -202,9 +207,11 @@ function MentionInputRender({ ref, ...props }: MentionInputProps & React.RefAttr
     if (!q || !el || o.disabled) return;
     const end = q.start + trigger.length + q.text.length;
     const after = text.slice(end).replace(/^[\p{L}\p{M}\p{N}_-]*/u, '');   // the rest of a half-typed word goes too, not the ) or , after it
-    const put = trigger + o.label + (after.startsWith(' ') ? '' : ' ');
+    // A space after it, unless one is there or punctuation follows ("@Ayu Lestari, thanks").
+    const spaced = /^[\s,.;:!?)\]}'"”’…]/u.test(after);
+    const put = trigger + o.label + (spaced ? '' : ' ');
     const next = text.slice(0, q.start) + put + after;
-    caret.current = q.start + put.length + (after.startsWith(' ') ? 1 : 0);
+    caret.current = q.start + put.length + (/^\s/.test(after) ? 1 : 0);
     setQuery(null);
     setDismissed(q.start);   // a picked mention is done: typing on after it ("@Ayu Lestari hello") doesn't search again
     change(next);

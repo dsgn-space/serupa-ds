@@ -112,7 +112,9 @@ function TimeZonePickerRender({ ref, ...props }: TimeZonePickerProps & React.Ref
   const labels = useSettings(words).labels;
   // The reader's own zone, known only in the browser: read after hydrating, so the server's list matches.
   const mine = React.useSyncExternalStore(never, ownZone, noZone);
-  const atTime = at == null ? null : Number(new Date(at));   // a number the React Compiler knows can't change, for the memo
+  // A number the React Compiler knows can't change, for the memo; an at that isn't a real moment is read as now, as
+  // none is, rather than leaving every zone out.
+  const atNumber = at == null ? NaN : Number(new Date(at)), atTime = Number.isFinite(atNumber) ? atNumber : null;
   // null with no zones prop; '' for zones={[]}, which offers none.
   const zonesKey = zones ? [...new Set(zones.map(currentTimeZone))].join(',') : null;
   // Every zone the browser knows is about 420 names, each formatted twice: a page with a few pickers spent most of
@@ -146,7 +148,7 @@ function TimeZonePickerRender({ ref, ...props }: TimeZonePickerProps & React.Ref
   // A typed offset ("+7", "07:00", "utc-5", "−3:30") finds the zones at it; anything else is looked for in the city,
   // the zone's name and its IANA name.
   const filter = React.useCallback((o: { value: string; label: string }, text: string) => {
-    const i = byZone.get(o.value), t = fold(text.trim());
+    const i = byZone.get(o.value), t = fold(text.trim().replace(/_/g, ' '));   // "America/New_York" as pasted
     if (!i || !t) return true;
     const m = /^(?:utc|gmt)?\s*([+\-−])\s*(\d{1,2})(?::?(\d{2}))?$/.exec(t);
     if (m) return i.offset === (m[1] === '+' ? 1 : -1) * (Number(m[2]) * 60 + Number(m[3] || 0));

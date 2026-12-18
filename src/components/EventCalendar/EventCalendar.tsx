@@ -3,7 +3,7 @@ import * as React from 'react';
 import { cn, domId, useIsoLayoutEffect, useLatest } from '../../internal/cn';
 import { useBreakpoint } from '../../internal/media';
 import { named } from '../../internal/component';
-import { addDays, addMonths, compare, day, firstDayOfWeek, isValid, sameDay, sameMonth, startOfMonth, startOfWeek } from '../../internal/dates';
+import { addDays, addMonths, compare, day, firstDayOfWeek, isValid, sameDay, sameMonth, startOfMonth, startOfWeek, toDay } from '../../internal/dates';
 import { useLocale, useOwnLang, useSettings } from '../../internal/provider';
 import { localeDir } from '../../internal/locale';
 import { displayNumber } from '../../internal/numbers';
@@ -105,7 +105,8 @@ const DAY_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 // A start or end as a Date: a "yyyy-mm-dd" string is that local day (new Date() would make it UTC midnight).
 function when(v: Date | string | undefined): Date | null {
   if (v === undefined) return null;
-  if (typeof v === 'string' && DAY_ONLY.test(v)) { const [y = NaN, m = NaN, d = NaN] = v.split('-').map(Number); return new Date(y, m - 1, d); }
+  // A day that doesn't exist (2025-02-30) is no day, rather than rolling over, and year 50 stays 50, not 1950.
+  if (typeof v === 'string' && DAY_ONLY.test(v)) return toDay(v);
   const d = v instanceof Date ? v : new Date(v);
   return isValid(d) ? d : null;
 }
@@ -368,7 +369,7 @@ function EventCalendarRender({ ref, events, locale: ownLocale, className, defaul
   const hours = view === 'week' || view === 'day';
   const setView = (v: EventCalendarView) => { if (viewProp === undefined) setOwnView(v); if (onViewChange) onViewChange(v); };
   const list = React.useMemo(() => toShown(events), [events]);
-  const max = Number.isFinite(maxPerDay) ? Math.max(1, Math.floor(maxPerDay!)) : 3;
+  const max = maxPerDay === Infinity ? Infinity : Number.isFinite(maxPerDay) ? Math.max(1, Math.floor(maxPerDay!)) : 3;
 
   // Today is the reader's, so it's marked only once the page runs in their browser: the server's today may be
   // another day, and the server's HTML would mark it, and put the Tab stop on it, until hydration (GR210).
@@ -412,6 +413,9 @@ function EventCalendarRender({ ref, events, locale: ownLocale, className, defaul
   const [ghost, setGhost] = React.useState<Ghost | null>(null);
   const drawn = React.useMemo(() => (drag ? list.map((x) => (x.e.id === drag.id ? { ...x, from: new Date(drag.from), to: new Date(drag.to) } : x)).sort(byStart) : list), [list, drag]);
   const dragged = React.useRef(false);
+  // The drag going on, if any: unmounted in the middle of one, its window listeners go, so a release moves nothing.
+  const stopDrag = React.useRef<(() => void) | null>(null);
+  React.useEffect(() => () => { if (stopDrag.current) stopDrag.current(); }, []);
   // The event moved with the keys, to focus on its new day once the app has moved it there.
   const wantEvent = React.useRef<{ id: string; day: string; events: readonly CalendarEvent[] } | null>(null);
   // every render: the moved event's button is there only once the app has given the new events.
@@ -476,6 +480,7 @@ function EventCalendarRender({ ref, events, locale: ownLocale, className, defaul
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', end);
       window.removeEventListener('keydown', onEscape, true);
+      stopDrag.current = null;
       setDrag(null); setGhost(null);
     };
     const onUp = () => {
@@ -492,6 +497,7 @@ function EventCalendarRender({ ref, events, locale: ownLocale, className, defaul
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', end);
     window.addEventListener('keydown', onEscape, true);
+    stopDrag.current = end;
   };
   const onKeyDown = (e: React.KeyboardEvent<HTMLTableElement>) => {
     // With Alt, Ctrl or ⌘ the keys are the browser's or the system's: leave them.

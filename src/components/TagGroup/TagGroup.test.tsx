@@ -293,3 +293,33 @@ describe('TagGroup', () => {
     }
   });
 });
+
+describe('TagGroup: the 18 December bug hunt, run 2', () => {
+
+  test('label="" counts as no label: the grid takes its name from aria-label', async () => {
+    await render(<SerupaProvider locale="en-US"><TagGroup label="" aria-label="Skills" items={tags} /></SerupaProvider>);
+    await expect.element(page.getByRole('grid', { name: 'Skills' })).toBeInTheDocument();
+  });
+
+  test('selectionMode "none" shows no tag as selected, whatever selected says', async () => {
+    await render(<SerupaProvider locale="en-US"><TagGroup label="Labels" items={tags} selectionMode="none" selected={['bug']} /></SerupaProvider>);
+    expect(row('bug').hasAttribute('data-selected')).toBe(false);
+    expect(css(row('bug')).backgroundColor).toBe(css(row('design')).backgroundColor);
+  });
+
+  test('Space, Delete and Backspace are left to the page when tags can\'t be picked or removed', async () => {
+    const prevented: string[] = [];
+    await render(<div onKeyDown={(e) => { if (e.defaultPrevented) prevented.push(e.key); }}><TagGroup aria-label="Labels" items={tags} /></div>);
+    row('design').focus();
+    await userEvent.keyboard(' ');
+    await userEvent.keyboard('{Delete}');
+    await userEvent.keyboard('{Backspace}');
+    expect(prevented).toEqual([]);
+  });
+
+  test('every row has as many cells when a disabled tag sits among removable ones', async () => {
+    await render(<TagGroup aria-label="Labels" items={[{ id: 'auto', label: 'Auto', disabled: true }, ...tags.slice(0, 2)]} onRemove={() => {}} />);
+    const counts = page.getByRole('row').elements().map((r) => r.querySelectorAll('[role="gridcell"]').length);
+    expect(counts).toEqual([2, 2, 2]);
+  });
+});

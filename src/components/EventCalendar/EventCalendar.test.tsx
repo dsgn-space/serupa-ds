@@ -661,3 +661,38 @@ describe('EventCalendar creating and moving', () => {
     expect([across('Previous month'), across('Next month')]).toEqual([-1, -1]);
   });
 });
+
+describe('EventCalendar: the 18 December bug hunt, run 2', () => {
+
+  test('unmounted in the middle of a drag, releasing the pointer moves nothing, and Escape is left alone', async () => {
+    const moved = vi.fn();
+    const r = await render(<EventCalendar events={EVENTS} defaultMonth={MARCH} weekStartsOn={0} onEventMove={moved} />);
+    const b = eventIn('2025-03-04', 'b')!;
+    await drag(b, [middle(cell('2025-03-05')), middle(cell('2025-03-06'))], middle(b), 'mouse', false);
+    expect(document.querySelector('[data-dragging]')).not.toBeNull();
+    await r.unmount();
+    const esc = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    document.body.dispatchEvent(esc);
+    fire('pointerup', document, 100, 100);
+    await tick();
+    expect([moved.mock.calls.length, esc.defaultPrevented]).toEqual([0, false]);
+  });
+
+  test('a day that doesn\'t exist (2025-02-30) shows nowhere, and year 50 isn\'t 1950', async () => {
+    const r = await render(<EventCalendar events={[
+      { id: 'bad', title: 'Ghost day', start: '2025-02-30', allDay: true },
+      { id: 'old', title: 'Ancient event', start: '0050-03-10', allDay: true },
+    ]} defaultMonth={MARCH} weekStartsOn={0} />);
+    expect(names('2025-03-02')).toEqual([]);
+    await r.unmount();
+    await render(<EventCalendar events={[{ id: 'old', title: 'Ancient event', start: '0050-03-10', allDay: true }]} defaultMonth={new Date(1950, 2, 1)} weekStartsOn={0} />);
+    expect(names('1950-03-10')).toEqual([]);
+  });
+
+  test('maxPerDay Infinity shows every event of a day, with no "+N more"', async () => {
+    const busy: CalendarEvent[] = Array.from({ length: 5 }, (_, i) => ({ id: 'e' + i, title: 'Call ' + (i + 1), start: `2025-03-06T1${i}:00` }));
+    await render(<EventCalendar events={busy} defaultMonth={MARCH} maxPerDay={Infinity} />);
+    expect(cell('2025-03-06').querySelectorAll('button[data-event-id]')).toHaveLength(5);
+    expect(page.getByRole('button', { name: /more/ }).query()).toBeNull();
+  });
+});
