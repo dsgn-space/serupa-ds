@@ -320,3 +320,33 @@ test('turning disabled on while open closes it, and turning it off again leaves 
   await rerender(<EnUS><PeriodPicker aria-label="Month" defaultValue="2026-11" defaultOpen /></EnUS>);
   expect(button().getAttribute('aria-expanded')).toBe('false');
 });
+
+describe('PeriodPicker: the 18 December audit and bug hunt', () => {
+  test('controlled: a value set while closed, then opened by the app, opens on that value\'s page', async () => {
+    function Ctl() {
+      const [open, setOpen] = React.useState(false);
+      const [val, setVal] = React.useState('2026-06');
+      return <><PeriodPicker aria-label="M" open={open} onOpenChange={setOpen} value={val} onValueChange={setVal} /><button type="button" onClick={() => { setVal('2024-02'); setOpen(true); }}>Jump and open</button></>;
+    }
+    await render(<EnUS><Ctl /></EnUS>);
+    await userEvent.click(page.getByRole('button', { name: 'Jump and open' }));
+    await expect.poll(() => panel().querySelector('h2')?.textContent).toBe('2024');
+  });
+
+  test('controlled open that the app keeps true: Escape leaves focus in the grid', async () => {
+    await render(<EnUS><PeriodPicker aria-label="M" defaultValue="2025-05" open onOpenChange={() => {}} /></EnUS>);
+    const may = page.getByRole('button', { name: 'May 2025' }).element() as HTMLElement;
+    may.focus();
+    await userEvent.keyboard('{Escape}');
+    expect(document.activeElement).toBe(may);
+  });
+
+  test('a form reset takes away the required marking a failed submit left', async () => {
+    await render(<EnUS><form onSubmit={(e) => e.preventDefault()}><PeriodPicker aria-label="M" name="m" required /><button type="submit">Send</button><button type="reset">Reset</button></form></EnUS>);
+    await userEvent.click(page.getByRole('button', { name: 'Send' }));
+    await until(() => button().getAttribute('aria-invalid') === 'true');
+    await userEvent.click(page.getByRole('button', { name: 'Reset' }));
+    await until(() => !button().hasAttribute('aria-invalid'));
+    expect(button().hasAttribute('aria-invalid')).toBe(false);
+  });
+});

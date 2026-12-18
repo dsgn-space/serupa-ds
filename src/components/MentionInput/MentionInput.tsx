@@ -201,7 +201,7 @@ function MentionInputRender({ ref, ...props }: MentionInputProps & React.RefAttr
     const el = field.current;
     if (!q || !el || o.disabled) return;
     const end = q.start + trigger.length + q.text.length;
-    const after = text.slice(end).replace(/^[^\s]*/, '');   // the rest of a half-typed word goes too
+    const after = text.slice(end).replace(/^[\p{L}\p{M}\p{N}_-]*/u, '');   // the rest of a half-typed word goes too, not the ) or , after it
     const put = trigger + o.label + (after.startsWith(' ') ? '' : ' ');
     const next = text.slice(0, q.start) + put + after;
     caret.current = q.start + put.length + (after.startsWith(' ') ? 1 : 0);
@@ -253,18 +253,21 @@ function MentionInputRender({ ref, ...props }: MentionInputProps & React.RefAttr
     return () => { el.removeEventListener('scroll', sync); if (ro) ro.disconnect(); };
   }, [hasMarks, text]);
   useAnchoredLayer(open, pop, anchor, { placement: 'bottom-start', offsetVar: '--srp-mention-input-offset', watch: shown.length,
-    onOutside: () => setQuery(null), onFocusOutside: () => setQuery(null) });
+    onOutside: () => setQuery(null), onFocusOutside: () => setQuery(null), inside: field });
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (onKeyDownProp) onKeyDownProp(e);
     if (e.defaultPrevented || !open || isComposing(e)) return;
     const at = pickable.indexOf(current);
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    // With Shift, Alt, Ctrl or ⌘ the arrows select or move through the text; with Alt, Ctrl or ⌘, Enter is the app's
+    // (⌘+Enter sends a comment).
+    const mod = e.altKey || e.ctrlKey || e.metaKey;
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !mod && !e.shiftKey) {
       e.preventDefault();
       if (!pickable.length) return;
       const step = e.key === 'ArrowDown' ? 1 : -1;
       setActive(pickable[(at + step + pickable.length) % pickable.length] ?? -1);
-    } else if ((e.key === 'Enter' || e.key === 'Tab') && !e.shiftKey && shown[current]) {
+    } else if ((e.key === 'Enter' || e.key === 'Tab') && !e.shiftKey && !mod && shown[current]) {
       e.preventDefault();
       pick(shown[current]);
     } else if (e.key === 'Escape') {

@@ -8,7 +8,7 @@ import { useFieldControl } from '../../internal/field';
 import { useFormReset } from '../../internal/useFormReset';
 import { useAnchoredLayer } from '../../internal/useAnchoredLayer';
 import { useExit } from '../../internal/useExit';
-import { useFocusHandover } from '../../internal/focus';
+import { useFocusBack, useFocusHandover } from '../../internal/focus';
 import { isComposing } from '../../internal/ime';
 import { PickerButton, PickerValidity } from '../../internal/pickerButton';
 import { IconButton } from '../IconButton/IconButton';
@@ -128,12 +128,16 @@ function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttr
     if (!controlled && typeof chosen === 'number') setOwn(convertIndex(chosen, seenUnit, unit));
     setFocus(convertIndex(held, seenUnit, unit));
   }
+  // Each opening starts on the chosen period, however it opened (the button, or the app's open) and whatever the value
+  // became while closed.
+  const [wasOpen, setWasOpen] = React.useState(open);
+  if (wasOpen !== open) { setWasOpen(open); if (open) setFocus(clamp(value ?? current)); }
   const focus = clamp(held);
   const page = pageOf(focus, unit), count = pageSize(unit), cols = COLS[unit];
 
   const button = React.useRef<HTMLButtonElement | null>(null);
   const required = !!props.required;
-  const { missing, onInvalid } = useRequired(value != null, () => button.current?.focus());
+  const { missing, onInvalid, reset: unmark } = useRequired(value != null, () => button.current?.focus());
   const panel = React.useRef<HTMLDivElement | null>(null);
   const grid = React.useRef<HTMLTableElement | null>(null);
   const hidden = React.useRef<HTMLInputElement | null>(null);
@@ -158,7 +162,8 @@ function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttr
   };
   const title = unit === 'year' ? yearText(page) + '–' + yearText(page + 11) : yearText(page / PER[unit]);
 
-  const close = (toButton: boolean, reason: OpenChangeReason) => { setOpenState(false, reason); if (toButton && button.current) button.current.focus(); };
+  const focusBack = useFocusBack(open, props.open !== undefined, () => button.current, () => panel.current);
+  const close = (toButton: boolean, reason: OpenChangeReason) => { setOpenState(false, reason); focusBack(toButton); };
   const show = () => {
     if (disabled || readOnly) return;
     setFocus(clamp(value ?? current)); wantFocus.current = true; setOpenState(true, 'trigger');
@@ -181,7 +186,7 @@ function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttr
     if (k === 'pick') pick(focus);
     else move(periodCell(k, focus, page, cols, count));
   };
-  useFormReset(hidden, () => { if (!controlled) setOwn(periodIndex(props.defaultValue, unit)); setOpenState(false, 'api'); }, props.form);
+  useFormReset(hidden, () => { if (!controlled) setOwn(periodIndex(props.defaultValue, unit)); unmark(); setOpenState(false, 'api'); }, props.form);
   const exit = useExit(open, panel);
   useAnchoredLayer(open, panel, button, { placement: 'bottom-start', offsetVar: '--srp-pp-offset', onOutside: () => close(false, 'outside'), onFocusOutside: () => close(false, 'blur'), inside: button });
 

@@ -112,6 +112,9 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
   // Each opening starts at the top of the list, from an empty field unless the app holds what's in it (query).
   const [was, setWas] = React.useState(open);
   if (was !== open) { setWas(open); if (open) { if (!queryControlled) setOwnQuery(''); setActive(0); } }
+  // A new search, typed or set by the app (a filter tab, a reset), starts at its best match.
+  const [seenQuery, setSeenQuery] = React.useState(query);
+  if (seenQuery !== query) { setSeenQuery(query); setActive(0); }
 
   // What's typed goes to onQueryChange: at once when the app holds the query, else once it has changed here (the
   // clearing of a new opening included).
@@ -160,7 +163,10 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
 
   // How many match, said once typing stops (the rows change in silence otherwise).
   const empty = typeof props.emptyText === 'string' ? props.emptyText : labels.noCommands;
-  const said = !query.trim() || loading ? '' : usable.length ? labels.commandsCount(usable.length, numberFormat(locale).format(usable.length)) : empty;
+  // Only commands that can run are counted; matches that are all disabled are listed, so they say "0 commands", not
+  // "No matching commands", which is for a list with nothing in it.
+  const count = (n: number) => labels.commandsCount(n, numberFormat(locale).format(n));
+  const said = !query.trim() || loading ? '' : usable.length ? count(usable.length) : rows.length ? count(0) : empty;
   React.useEffect(() => {
     if (!open || !said) return;
     const t = setTimeout(() => announce(said), announcePause);
@@ -196,7 +202,8 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
   // it before the first, where typing went in front and Backspace did nothing (Cross-browser, 5 Dec).
   const toEnd = (e: React.FocusEvent<HTMLInputElement>) => { const n = e.currentTarget.value.length; e.currentTarget.setSelectionRange(n, n); };
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (isComposing(e)) return;
+    // With Alt, Ctrl or ⌘ these keys are the browser's or the system's (Ctrl+PageDown changes tabs, ⌘+↓ goes to the end).
+    if (isComposing(e) || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowDown') { e.preventDefault(); move(at + 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(at - 1); }
     else if (e.key === 'PageDown') { e.preventDefault(); move(usable.length - 1); }
@@ -220,7 +227,7 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
         ))}
       </div>
       {loading ? <p className="srp-command-palette__empty srp-command-palette__loading" role="status"><LoaderRing size="sm" />{props.loadingText || labels.loading}</p> : null}
-      {!usable.length && query.trim() && !loading ? <p className="srp-command-palette__empty">{props.emptyText != null ? props.emptyText : labels.noCommands}</p> : null}
+      {!rows.length && query.trim() && !loading ? <p className="srp-command-palette__empty">{props.emptyText != null ? props.emptyText : labels.noCommands}</p> : null}
     </Dialog>
   );
 }

@@ -420,3 +420,82 @@ test('turning disabled on while open closes it, and turning it off again leaves 
   await rerender(<CascadeSelect aria-label="Region" options={regions} defaultOpen onOpenChange={(o) => opens.push(o)} />);
   expect(btn().getAttribute('aria-expanded')).toBe('false');
 });
+
+describe('CascadeSelect: the 18 December audit and bug hunt', () => {
+  test('narrow: children loading, failing or loading as none keep focus in the panel, never on the page', async () => {
+    await page.viewport(375, 700);
+    let answer!: { ok: (k: CascadeOption[]) => void; no: () => void };
+    const opts: CascadeOption[] = [{ value: 'a', label: 'Area A' }, { value: 'b', label: 'Area B' }];
+    await render(<><button>Before</button><CascadeSelect aria-label="Area" options={opts} loadOptions={() => new Promise((ok, no) => { answer = { ok, no: () => no(new Error('down')) }; })} /></>);
+    button().focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await until(() => panel().contains(document.activeElement));
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await until(() => !!answer);
+    expect(panel().contains(document.activeElement)).toBe(true);
+    answer.no();
+    await settle(50);
+    expect(panel().contains(document.activeElement)).toBe(true);
+    await userEvent.keyboard('{Escape}');
+    await until(() => document.activeElement === button());
+    await userEvent.keyboard('{ArrowDown}');
+    await until(() => panel().contains(document.activeElement));
+    answer = undefined!;
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await until(() => !!answer);
+    answer.ok([]);
+    await until(() => focused() === 'Area A');
+  });
+
+  test('aria-labelledby names the panel too', async () => {
+    await render(<><h2 id="cs-h">Location</h2><CascadeSelect aria-labelledby="cs-h" options={regions} levels={levels} /></>);
+    await userEvent.click(button());
+    expect([panel().getAttribute('aria-labelledby'), panel().hasAttribute('aria-label')]).toEqual(['cs-h', false]);
+  });
+
+  test('in a disabled fieldset the button looks as disabled does: its fill, its text and the disabled cursor', async () => {
+    await render(<><fieldset disabled><CascadeSelect aria-label="In" options={regions} /></fieldset><CascadeSelect aria-label="Off" disabled options={regions} /></>);
+    const [inSet, off] = [...document.querySelectorAll<HTMLButtonElement>('[role=combobox]')];
+    const look = (b: HTMLElement) => [css(b).backgroundColor, css(b).color, css(b).cursor];
+    expect(look(inSet!)).toEqual(look(off!));
+  });
+
+  test('Alt, Ctrl or ⌘ with an arrow, Home or End is the browser\'s: focus and columns stay', async () => {
+    await render(<CascadeSelect aria-label="Wilayah" options={regions} defaultValue={['jabar', 'bandung']} defaultOpen />);
+    page.getByRole('option', { name: 'Kota Bandung' }).element().focus();
+    await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}{Control>}{ArrowDown}{/Control}{Meta>}{ArrowUp}{/Meta}{Control>}{End}{/Control}');
+    expect([focused(), lists().length]).toEqual(['Kota Bandung', 3]);
+  });
+
+  test('StrictMode: open on arrival (defaultOpen) leaves focus where it is', async () => {
+    await render(<React.StrictMode><button>Before</button><CascadeSelect aria-label="Wilayah" options={regions} defaultValue={['jabar']} defaultOpen /></React.StrictMode>);
+    await settle(50);
+    expect(panel().contains(document.activeElement)).toBe(false);
+  });
+
+  test('controlled open that the app keeps true: Escape leaves focus in the panel', async () => {
+    await render(<CascadeSelect aria-label="Wilayah" options={regions} defaultValue={['jabar', 'bandung', 'coblong']} open onOpenChange={() => {}} />);
+    const o = page.getByRole('option', { name: 'Coblong' }).element() as HTMLElement;
+    o.focus();
+    await userEvent.keyboard('{Escape}');
+    expect(document.activeElement).toBe(o);
+  });
+
+  test('ArrowUp in a column with nothing highlighted goes to its last option that can be picked', async () => {
+    await render(<CascadeSelect aria-label="Wilayah" options={regions} />);
+    button().focus();
+    await userEvent.keyboard('{ArrowUp}');
+    await until(() => document.activeElement === lists()[0]);
+    await userEvent.keyboard('{ArrowUp}');
+    expect(focused()).toBe('Bali');
+  });
+
+  test('a form reset takes away the required marking a failed submit left', async () => {
+    await render(<form onSubmit={(e) => e.preventDefault()}><CascadeSelect aria-label="Area" name="area" required options={regions} /><button type="submit">Send</button><button type="reset">Reset</button></form>);
+    await userEvent.click(page.getByRole('button', { name: 'Send' }));
+    await until(() => button().getAttribute('aria-invalid') === 'true');
+    await userEvent.click(page.getByRole('button', { name: 'Reset' }));
+    await until(() => !button().hasAttribute('aria-invalid'));
+    expect(button().hasAttribute('aria-invalid')).toBe(false);
+  });
+});

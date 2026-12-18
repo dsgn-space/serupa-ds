@@ -169,7 +169,9 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
     if (want !== undefined && !liveRef.current && wantKey !== haveKey) show(want, method);
   });
 
+  const { missing, onInvalid, reset: unmark } = useRequired(!!value, () => methodStop()?.focus());
   useFormReset(root, () => {
+    unmark();
     if (controlled) return;   // the app's value stays; a controlled field's reset is the app's, as with a native one
     setStrokes([]); setTyped(''); show(props.defaultValue, first);
     if (props.onValueChange) props.onValueChange(props.defaultValue ? valueOf(props.defaultValue.method === 'type' ? 'type' : 'draw', props.defaultValue.method === 'type' ? [] : strokesOf(props.defaultValue.svg), props.defaultValue.name, measure()) : null, { reason: 'reset' });
@@ -247,7 +249,6 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
 
   const shown = drawing ? [...strokes, drawing] : strokes;
   const empty = method === 'draw' ? !shown.length : !typed.trim();
-  const { missing, onInvalid } = useRequired(!!value, () => methodStop()?.focus());
   const invalid = own || missing;
   const labelledBy = props['aria-labelledby'] || (props['aria-label'] ? undefined : fieldLabel);
   const describedBy = cn(!readOnly && base + '-how', props['aria-describedby']) || undefined;

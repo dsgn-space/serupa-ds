@@ -38,7 +38,7 @@
 .srp-command-palette__option:where([data-active]) { --kbd-separator: currentColor; }   /* the shortcut's "+": muted, it is under 4.5:1 on the highlight */
 .srp-command-palette__label { flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }
 .srp-command-palette__text { display: flex; flex: auto; flex-direction: column; min-width: var(--spacing-0); }
-.srp-command-palette__description { font-size: var(--text-xs); line-height: var(--text-xs--line-height); color: var(--command-palette-muted, var(--fg-secondary)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.srp-command-palette__description { font-size: var(--text-xs); line-height: var(--text-xs--line-height); color: var(--command-palette-muted, var(--fg-secondary)); overflow-wrap: anywhere; }   /* wraps, as the label does: an ellipsis hid the rest with no way to read it */
 .srp-command-palette__option:where([data-active]) .srp-command-palette__description { color: inherit; }
 .srp-command-palette__keys { flex: none; margin-inline-start: auto; }
 .srp-command-palette__empty { margin: var(--spacing-0); padding: var(--spacing-6) var(--spacing-2); text-align: center; color: var(--command-palette-muted, var(--fg-secondary)); }

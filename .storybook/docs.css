@@ -66,6 +66,8 @@ html, body { background-color: var(--bg); }
 .sb-anatomy__stage [data-room-for-overlay] { min-block-size: 0 !important; }
 .sb-anatomy__frozen:not(:empty) { display: flex; flex-wrap: wrap; gap: 24px; margin-block-start: 16px; }
 .sb-anatomy__frozen > * { z-index: auto; pointer-events: none; display: block; position: relative; inset: auto; margin: 0; max-block-size: none; translate: none; transform: none; }
+/* A panel whose parts sit side by side keeps its own layout: CascadeSelect's columns (the block above stacked them). */
+.sb-anatomy__frozen > .srp-cascade-select__panel { display: flex; }
 .sb-anatomy__frozen * { transition: none !important; animation: none !important; }
 .sb-anatomy__stage .docs-story, .sb-anatomy__stage .sbdocs-preview { margin: 0; border: 0; box-shadow: none; }
 .sb-anatomy__box, .sb-anatomy__n { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; }

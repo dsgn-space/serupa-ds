@@ -81,11 +81,11 @@ function TransferListRender({ ref, ...given }: TransferListProps & React.RefAttr
   const [checkedRight, setCheckedRight] = React.useState<string[]>([]);
   const root = React.useRef<HTMLDivElement | null>(null);
   const id = domId('srp-transfer', React.useId());
-  useFormReset(root, () => { if (!controlled) setOwn(known(defaultValue)); setCheckedLeft([]); setCheckedRight([]); }, form);
+  const { missing, onInvalid, reset: unmark } = useRequired(chosen.length > 0, () => root.current?.querySelector<HTMLElement>('input:enabled')?.focus());
+  useFormReset(root, () => { if (!controlled) setOwn(known(defaultValue)); setCheckedLeft([]); setCheckedRight([]); unmark(); }, form);
   const inDisabledFieldset = useFieldsetDisabled(root);
   const off = !!disabled || inDisabledFieldset;
   const readOnly = !!props.readOnly && !off, required = !!props.required;
-  const { missing, onInvalid } = useRequired(chosen.length > 0, () => root.current?.querySelector<HTMLElement>('input:enabled')?.focus());
   const marked = !!invalid || missing;
 
   const left = options.filter((o) => !chosen.includes(o.value));

@@ -16,7 +16,8 @@
   position: fixed;
   inset: auto;
   z-index: var(--menu-z-index, var(--z-popover));
-  min-width: var(--menu-min-width, var(--spacing-48));
+  /* Never wider than the window, text at 200% on a phone included. */
+  min-width: min(var(--menu-min-width, var(--spacing-48)), calc(var(--sizing-full) - var(--spacing-4)));
   /* At most 20rem, so one long label wraps instead of stretching the menu across the window. */
   max-width: min(calc(var(--sizing-full) - var(--spacing-4)), var(--menu-max-width, var(--spacing-80)));
   max-height: calc(var(--sizing-dvh) - var(--spacing-4));

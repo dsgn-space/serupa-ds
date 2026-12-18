@@ -41,10 +41,14 @@ const TOP = ':scope > .srp-menubar__item';
 function MenubarRender({ ref, ...props }: MenubarProps & React.RefAttributes<HTMLDivElement>) {
   const menus = React.Children.toArray(props.children).filter(React.isValidElement);
   const [open, setOpen] = React.useState<number | null>(() => {
-    const first = menus.findIndex((m) => !!(m.props as MenubarMenuProps).defaultOpen);
+    const first = menus.findIndex((m) => { const p = m.props as MenubarMenuProps; return !!p.defaultOpen && !p.disabled; });
     return first < 0 ? null : first;
   });
   const [at, setAt] = React.useState(() => open ?? 0);
+  // A menu taken away or disabled while open closes, so pointing at another doesn't open it; the Tab stop stays on
+  // the bar when its menu goes (else no name would be reachable with Tab).
+  if (open !== null && (open >= menus.length || (menus[open]?.props as MenubarMenuProps).disabled)) setOpen(null);
+  if (at > 0 && at >= menus.length) setAt(Math.max(0, menus.length - 1));
   const typed = React.useRef<Typed>({ text: '', at: 0 });
   const bar = React.useMemo(() => ({ open, setOpen, at, setAt }), [open, at]);
   // One open menu swapped for another (pointing at the next name, or ← →) goes at once, both of them, as desktop menu
@@ -56,6 +60,13 @@ function MenubarRender({ ref, ...props }: MenubarProps & React.RefAttributes<HTM
     if (props.onKeyDown) props.onKeyDown(e);
     // With Alt, Ctrl or ⌘ the keys are the browser's or the page's.
     if (e.defaultPrevented || isComposing(e) || e.altKey || e.ctrlKey || e.metaKey) return;
+    // Shift+Tab in an open menu closes it (Menu does) and leaves the bar: from the menu's name, the step back goes
+    // past the bar, as Tab's step forward does, not onto that name.
+    if (e.key === 'Tab' && e.shiftKey && e.target instanceof Element && e.target.closest('[role="menu"]')) {
+      const name = e.currentTarget.querySelectorAll<HTMLElement>(TOP)[open ?? at];
+      if (name) name.focus();
+      return;
+    }
     const tops = Array.from(e.currentTarget.querySelectorAll<HTMLElement>(TOP));
     if (!tops.length) return;
     const top = tops.indexOf(e.target as HTMLElement);
@@ -104,6 +115,8 @@ function MenubarMenuRender({ ref, ...props }: MenubarMenuProps & React.RefAttrib
   const i = React.useContext(IndexContext);
   const { label, children, disabled, defaultOpen, className, onFocus, onPointerEnter, ...rest } = props;
   const [alone, setAlone] = React.useState(!!defaultOpen);
+  // Disabled while open closes it for good, so enabling it again doesn't open it by itself.
+  if (disabled && alone) setAlone(false);
   const open = !disabled && (bar ? bar.open === i : alone);
   const onOpenChange = (next: boolean) => {
     if (next && disabled) return;
