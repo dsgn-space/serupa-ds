@@ -60,7 +60,7 @@ export function Showcase() {
           </div>
         </div>
         {state && <Screen key={`${page.id}--${state.slug}`} story={`${page.id}--${state.slug}`} device={DEVICES.find((d) => d.value === device)} title={`${page.name}${state ? `, ${state.name}` : ''}: an example screen`}
-          address={`northwind.example/${page.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} />}
+          address={`acme.example/${page.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} />}
       </section>
     </div>
   </Shell>;

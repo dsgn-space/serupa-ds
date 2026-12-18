@@ -64,6 +64,20 @@ export function siteSections(root = ROOT) {
   return list.map((s) => ({ ...s, lead: s.lead?.replace('{count}', String(count)) }));
 }
 
+// The site's own pages, whose names a docs page may share (Foundations' Themes and /themes).
+const OWN_NAMES = ['The story', 'Themes', 'Showcase'];
+/**
+ * A docs page's title. A name two pages share ("Introduction" in Blocks and in Patterns, "Themes" in Foundations and
+ * the site's own /themes) takes its section too, so a tab or a search result tells them apart; the one whose section
+ * has that name keeps the name alone. site/src/pages.ts titleOf says the same.
+ * @param {{ name: string, section: string }} page
+ * @param {{ name: string }[]} all
+ */
+export function pageTitle(page, all) {
+  const shared = page.section !== page.name && (OWN_NAMES.includes(page.name) || all.some((q) => q !== page && q.name === page.name));
+  return shared ? `${page.name} · ${page.section} · ${SITE_NAME}` : `${page.name} · ${SITE_NAME}`;
+}
+
 /**
  * Every address the site answers, with the title its page sets (site/src/*.tsx set the same one as they draw) and its
  * description. /frame/<story> is left out: it is one story drawn alone for a frame on the site's own pages, not a page
@@ -78,7 +92,8 @@ export function siteRoutes(root = ROOT) {
     { path: '/showcase', title: `Showcase · ${SITE_NAME}`, description: 'Every Serupa pattern as a whole screen, at a phone’s, a tablet’s or a laptop’s width, in its loading, empty and error states.' },
   ];
   const indexes = siteSections(root).filter((s) => s.lead).map((s) => ({ path: s.path, title: `${s.label} · ${SITE_NAME}`, description: /** @type {string} */ (s.lead) }));
-  const pages = sitePages(root).map((p) => ({ path: p.path, title: `${p.name} · ${SITE_NAME}`, description: describe(p, root) }));
+  const all = sitePages(root);
+  const pages = all.map((p) => ({ path: p.path, title: pageTitle(p, all), description: describe(p, root) }));
   return [...mine, ...indexes, ...pages];
 }
 

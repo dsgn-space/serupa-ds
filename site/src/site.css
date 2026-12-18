@@ -47,7 +47,13 @@
 .site-title { margin-block-end: var(--spacing-8); }
 .site-eyebrow { margin-block-end: var(--spacing-2); color: var(--fg-accent); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-semibold); }
 .site-since { margin-block-start: var(--spacing-2); color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
-.site-get { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); margin-block-start: var(--spacing-4); }
+/* Before the page's script has measured the top bar (Navbar folds its links behind the menu button when they don't
+   fit), its nine links ran past the screen's edge between 768px and about 970px wide, and the page scrolled sideways
+   until then. They're cut off at the bar's edge instead, for that moment; the clip margin keeps a focus ring whole. */
+.site .srp-navbar:not([data-fold]) .srp-navbar__nav { overflow-x: clip; overflow-clip-margin: var(--spacing-1); }
+/* The import line wraps inside its own box on a phone, and its Copy button stays beside it rather than on a line alone. */
+.site-get { display: flex; align-items: center; gap: var(--spacing-2); margin-block-start: var(--spacing-4); }
+.site-get > :not(.site-get__line) { flex: none; }
 .site-get__line { min-inline-size: 0; overflow-wrap: anywhere; padding: var(--spacing-1) var(--spacing-2); border: var(--border-width-1) solid var(--separator); border-radius: var(--radius-inner); background: var(--bg-sunken); color: var(--fg); font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .site-h1 + .site-get { margin-block: calc(-1 * var(--spacing-2)) var(--spacing-6); }
 /* The guide (docs/blocks.tsx Guide) opens with the same line for Storybook, whose title block has none; here the title says it. */

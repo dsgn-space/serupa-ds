@@ -7,7 +7,7 @@ import { TableOfContents } from '../../src/components/TableOfContents/TableOfCon
 import { ApiAtEnd, Controls, DocsContext, PageHeading, type Docs } from './blocks';
 import { takingOver } from './drawn';
 import { elements } from './markdown';
-import { loadPage, loadProps, pagesOf, sectionOf, type ComponentDoc, type Page } from './pages';
+import { loadPage, loadProps, pagesOf, sectionOf, titleOf, type ComponentDoc, type Page } from './pages';
 import { href, resolve } from './router';
 import { Shell } from './Shell';
 import { storiesOf } from './stories';
@@ -84,7 +84,7 @@ export function Doc({ page, initial = null }: { page: Page; initial?: Loaded | n
     if (!ready || !article.current) return;
     // The page keeps its own title: an example that names the tab as a whole page would (the error pages) doesn't
     // rename the docs page it's shown on, for a reader or a crawler that runs the page.
-    const title = `${page.name} · Serupa`;
+    const title = titleOf(page);
     document.title = title;
     const keep = new MutationObserver(() => { if (document.title !== title) document.title = title; });
     keep.observe(document.head, { childList: true, subtree: true, characterData: true });

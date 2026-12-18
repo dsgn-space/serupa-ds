@@ -68,7 +68,11 @@ for (const f of changesets()) for (const m of fs.readFileSync(f, 'utf8').matchAl
 for (const f of walk(path.join(PROJECT, 'src', 'patterns'), (f) => /\.tsx$/.test(f) && !/\.(test|stories)\.tsx$/.test(f))) {
   for (const m of fs.readFileSync(f, 'utf8').matchAll(QUEUE_ID)) ids.push(`${rel(f)} "${m[0].trim()}"`);
 }
-t('pending changesets and the pattern code name no work-queue id ("(GR95)", "(41)")', !ids.length,
+// The changelog the docs site shows: its entries had 200 of them (the site audit of 16 December 2026). Ids such as
+// "L8E22" take a letter after the digits too.
+const LOGGED_ID = / \((?:GR|[A-Z]{1,3})\d+(?:[A-Z]\d+)?(?:, (?:(?:GR|[A-Z]{1,3})\d+(?:[A-Z]\d+)?|WCAG [\d.]+))*\)/g;
+for (const m of fs.readFileSync(path.join(PROJECT, 'CHANGELOG.md'), 'utf8').matchAll(LOGGED_ID)) ids.push(`CHANGELOG.md "${m[0].trim()}"`);
+t('pending changesets, the changelog and the pattern code name no work-queue id ("(GR95)", "(41)")', !ids.length,
   `${ids.join('; ')}: say what changed for the reader; the id belongs in the pull request`);
 
 // The strings a labels.ts says: what's inside its quotes, outside comments.

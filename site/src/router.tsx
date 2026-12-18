@@ -2,7 +2,8 @@
 // changes the path and the page without a reload; a modified click, a download or another site's link is the
 // browser's. Storybook's own links in the docs (?path=/docs/…--docs) are followed to the site's page for them.
 import * as React from 'react';
-import { pageForStorybook } from './pages';
+import { pageForFile, pageForStorybook } from './pages';
+import pkg from '../../package.json';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 /** A site path ("/components/button") as an address, under the folder the site is served from. */
@@ -35,8 +36,20 @@ export function usePath(): string {
   return React.useSyncExternalStore(subscribe, current, () => (typeof window === 'undefined' ? drawing : current()));
 }
 
-/** Where a link in the docs leads on the site: a Storybook link's page, or the href as it is. */
+// The repository's files on GitHub, for a link the docs write relative to a file of it (CONTRIBUTING.md, LICENSE).
+const REPO = pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '') + '/blob/main/';
+
+/** Where a link in the docs leads on the site: a Storybook link's page, a page's .mdx file's page, another file of the
+ *  repository on GitHub, or the href as it is. */
 export function resolve(to: string): string {
+  // A link written relative to its file, as GitHub follows it: on the site the browser would take it relative to the
+  // page's address, to a page there is none of (/versioning-and-tools linked /CONTRIBUTING.md).
+  // Only a file's name (README.md, LICENSE) or a folder's (docs/rfcs/): an example's own relative link stays as it is.
+  const file = /^(?![/#?]|[a-z][a-z0-9+.-]*:)(?:\.{1,2}\/)*((?:[\w.-]+\/)*(?:[\w-]+\.[a-z]+|[A-Z][A-Z_]+|[\w.-]+\/))(#.*)?$/.exec(to);
+  if (file) {
+    const page = file[1]!.endsWith('.mdx') ? pageForFile(file[1]!) : undefined;
+    return page ? page.path + (file[2] ?? '') : REPO + file[1]! + (file[2] ?? '');
+  }
   // A docs link may name a section of its page (#props): it leads to the same section of the site's page.
   const story = /^\?path=\/(docs|story)\/([a-z0-9-]+?)(?:--([a-z0-9-]+))?(#[\w-]+)?$/.exec(to);
   if (!story) return to;
