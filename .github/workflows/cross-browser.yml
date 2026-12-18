@@ -88,7 +88,7 @@ jobs:
           - { group: components, part: locale, browser: webkit, shard: 2 }
     runs-on: ${{ fromJSON(needs.runner.outputs.x86) }}
     container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      image: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
       options: --cpus 4
     env:
       # Firefox and WebKit from the image's own browsers.
@@ -148,7 +148,7 @@ jobs:
     name: components (Chrome floor)
     runs-on: ${{ fromJSON(needs.runner.outputs.x86) }}
     container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      image: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
       options: --cpus 4
     env:
       HOME: /root
@@ -203,7 +203,7 @@ jobs:
         browser: [firefox, webkit, chrome-floor]
     runs-on: ${{ fromJSON(needs.runner.outputs.x86) }}
     container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      image: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
       options: --cpus 4
     env:
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
