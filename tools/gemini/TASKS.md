@@ -33,12 +33,16 @@ Gemini adds a task it finds in its lane at the end of the right section, in the 
   Claim:
 - [ ] **Examples that reach outside their docs page,** from the docs site audit of 16 December 2026. ErrorSummary's live example links to `#es-name`, `#es-email` and `#es-date`, which nothing on the page has. Breadcrumb's examples link to `/projects` and `/projects/website`, which the site follows to its "no page here" (use `#` links, as the other examples do). AppShell (4), BottomNav (2) and Heading (4) put more h1s on a page that has its own: an example that isn't about the h1 takes `headingLevel` 2 or lower. And NotificationCenter's open button ("Notifications, 2 unread") says nothing about what it opens: give it `aria-haspopup="dialog"` and `aria-expanded`, as an app's should, in the stories and the guide's example.
   Claim:
+- [ ] **Stories the 18 December audit found missing or broken,** from Gemini's audit of that day. Skeleton's `DoMatchLayout` and `DontGenericBars` shrink to nothing in the docs page's Do and don't stage (the Don't one is blank): give their wrappers a width (`w-full`). Navbar's `DoFewLinks` and `DontEveryPage` both fold into the menu button in the 492px stage, so the two look the same: show them wide enough to stay above Navbar's 768px breakpoint. Navbar's `argTypes.size.options` lacks `'prose'`, which `Sizes` and the guide have. FormattedDate has no time-only story (`dateStyle={false}`) and its `argTypes.dateStyle.options` lacks `false`. FabMenu has no story of the Fab itself loading or disabled with a reason (as of the fix in Claude's pull request of 18 December, neither opens its menu). FormSteps has no story of `headingLevel` or of a controlled `step` with `onStepChange`.
+  Claim:
 
 ## 3. Tests
 
 - [ ] **Behavior tests for the thinnest test files:** IconTile and VisuallyHidden (4 tests each), Container, FabMenu, Illustration, PageSection and SplitButton (6 each). Write one `test()` for each row of the guide's keyboard table and each behavior its Behavior and Accessibility sections promise, found with `getByRole`. A test that fails on `main` shows a bug: keep it out of the pull request and report it under "Found outside my lane".
   Claim:
 - [ ] **The next seven:** Center, SidebarLayout (7 each), ContextualHelp, Highlight, Quote, ShowMore, SkipLink (8 each). Same rules.
+  Claim:
+- [ ] **Tests the 18 December audit found missing,** from Gemini's audit of that day: FabMenu's `extended` and `destructive` (loading and disabled-with-a-reason are tested since Claude's fix of 18 December), and FormSteps' `headingLevel` and controlled `step` with `onStepChange`. Same rules as above.
   Claim:
 
 ## 4. Polish what exists

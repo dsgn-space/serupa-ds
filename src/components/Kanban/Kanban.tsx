@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { flushSync } from 'react-dom';
 import { cn, domId, omit, useMergedRef, useIsoLayoutEffect, useLatest } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { announce } from '../../internal/announce';
@@ -146,6 +147,9 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     return null;
   };
   const from = drag ? find(drag.key) : null;
+  // The card being moved taken off the board by the app (a sync, another person): the move ends with it. Its handle
+  // went with it, so no blur would end it, and a move left on would hold every other card still.
+  if (drag && !from) setDrag(null);
   // While moving, the board shows the card at its new place; nothing is reported until it's dropped.
   const shown = drag && from ? moveCard(columns, from, drag.to) : columns;
   const sizeAt = (to: Place, moving: boolean) => (columns[to.column]?.items.length ?? 0) + (moving && from && from.column !== to.column ? 1 : 0);
@@ -192,7 +196,13 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     else if (k === 'Home') to = { ...to, index: 0 };
     else if (k === 'End') to = { ...to, index: last(to.column) };
     else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(drag, false); setRefocus(drag.key); return; }   // back in its first column, it's a new element: focus follows
-    else if (k === 'Tab') { finish(drag, false); return; }
+    else if (k === 'Tab') {
+      // Back in its own column first, so Tab goes on from there, not from where the card was shown.
+      flushSync(() => finish(drag, false));
+      const h = handles.current.get(drag.key);
+      if (h && document.activeElement !== h) h.focus({ preventScroll: true });
+      return;
+    }
     else if (k !== back && k !== on) return;
     e.preventDefault();
     const item = columns[from.column]?.items[from.index], col = columns[to.column];

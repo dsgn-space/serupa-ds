@@ -51,6 +51,8 @@ const OWN_MENU = { trigger: 1, children: 1, 'aria-label': 1, 'aria-labelledby': 
 
 interface Ctx { close: (reason: OpenChangeReason, focusTrigger: boolean) => void; open: boolean; typed: React.RefObject<Typed> }
 const MenuContext = /* @__PURE__ */ React.createContext<Ctx | null>(null);
+// A trigger that can't be used: disabled, or aria-disabled (a loading Button, or one disabled with a reason, stays focusable).
+const off = (el: Element) => el.matches(':disabled, [aria-disabled="true"]');
 const ITEMS = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]';
 /** The items of one panel (the menu or a submenu), not those of the submenus inside it. An item hidden by CSS or the
     hidden attribute can't take focus, so the keys skip it rather than stick on it (L8E80), unless the panel isn't
@@ -102,7 +104,21 @@ function MenuRender({ ref, ...props }: MenuProps & React.RefAttributes<HTMLDivEl
   const typed = React.useRef<Typed>({ text: '', at: 0 });
   const askRef = useLatest(props.onOpenChange);
   const set = React.useCallback((v: boolean, reason: OpenChangeReason) => { if (!controlled) setInner(v); if (askRef.current) askRef.current(v, { reason }); }, [controlled, setInner, askRef]);
-  const close = React.useCallback((reason: OpenChangeReason, focusTrigger: boolean) => { set(false, reason); if (focusTrigger && triggerRef.current) triggerRef.current.focus(); }, [set]);
+  // A close puts focus back on the button (an item's handler can then move it on, to a dialog it opens). A controlled
+  // menu closes only if the app says so: there focus moves once it has, so an app that keeps it open keeps it there.
+  const refocus = React.useRef(false);
+  const close = React.useCallback((reason: OpenChangeReason, focusTrigger: boolean) => {
+    set(false, reason);
+    if (controlled) refocus.current = focusTrigger;
+    else if (focusTrigger && triggerRef.current) triggerRef.current.focus();
+  }, [set, controlled]);
+  // every render: a controlled close sets refocus, and whether the app closed the menu is known only after this render.
+  useIsoLayoutEffect(() => {
+    if (!refocus.current) return;
+    refocus.current = false;
+    const a = document.activeElement;
+    if (!open && triggerRef.current && (!a || a === document.body || !!menuRef.current?.contains(a))) triggerRef.current.focus();
+  });
   const ctx = React.useMemo(() => ({ close, open, typed }), [close, open, typed]);
   const items = () => itemsOf(menuRef.current);
 
@@ -142,7 +158,7 @@ function MenuRender({ ref, ...props }: MenuProps & React.RefAttributes<HTMLDivEl
       if (cp.onPointerDown) cp.onPointerDown(e);
       // A mouse opens it on the press (a touch or pen, the keys, and a trigger with its own onClick, which may stop
       // it, keep the click), so it can be dragged onto an item and let go there.
-      if (e.defaultPrevented || cp.onClick || e.pointerType !== 'mouse' || e.button !== 0 || e.currentTarget.matches(':disabled, [aria-disabled="true"]')) return;
+      if (e.defaultPrevented || cp.onClick || e.pointerType !== 'mouse' || e.button !== 0 || off(e.currentTarget)) return;
       const at = pressed.current = e.timeStamp || 1;
       if (open) close('trigger', true);
       else { focusOn.current = 'first'; set(true, 'trigger'); }
@@ -159,11 +175,11 @@ function MenuRender({ ref, ...props }: MenuProps & React.RefAttributes<HTMLDivEl
     },
     // Keeps the focus on the item the press put it on.
     onMouseDown: (e: React.MouseEvent<HTMLElement>) => { if (cp.onMouseDown) cp.onMouseDown(e); if (pressed.current) e.preventDefault(); },
-    onClick: (e: React.MouseEvent<HTMLElement>) => { if (cp.onClick) cp.onClick(e); if (e.defaultPrevented || pressed.current) return; if (!open) focusOn.current = 'first'; set(!open, 'trigger'); },
+    onClick: (e: React.MouseEvent<HTMLElement>) => { if (cp.onClick) cp.onClick(e); if (e.defaultPrevented || pressed.current || off(e.currentTarget)) return; if (!open) focusOn.current = 'first'; set(!open, 'trigger'); },
     onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => {
       if (cp.onKeyDown) cp.onKeyDown(e);
       // With Alt, Ctrl or ⌘ the arrows are the browser's or the system's (⌘+↓ scrolls to the page's end): leave them (L8E36).
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || off(e.currentTarget)) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); focusOn.current = e.key === 'ArrowUp' ? 'last' : 'first'; set(true, 'trigger'); }
     },
   }} />;

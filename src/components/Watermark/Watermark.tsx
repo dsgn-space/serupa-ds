@@ -2,6 +2,7 @@
 import * as React from 'react';
 import { cn } from '../../internal/cn';
 import { named } from '../../internal/component';
+import { useServerStyles } from '../../internal/serverStyles';
 
 export interface WatermarkProps extends React.HTMLAttributes<HTMLDivElement> {
   /** The words repeated across the content: one line, or one line per item, such as a name and an email. */
@@ -50,8 +51,10 @@ function WatermarkRender({ ref, className, text, gap, rotate, fullPage, children
   const lines = (typeof text === 'string' ? [text] : [...text]).map((l) => l.trim()).filter(Boolean);
   const angle = Math.max(-90, Math.min(90, rotate != null && Number.isFinite(rotate) ? rotate : -22));
   const mark = tile(lines, GAP[gap ?? 'md'] ?? GAP.md, angle);
+  // The mark's picture is a style attribute: a page whose Content Security Policy blocks those gets it once hydrated.
+  const restyle = useServerStyles(ref);
   return (
-    <div {...rest} ref={ref} className={cn('srp-watermark', fullPage && 'srp-watermark--full-page', className)} data-component="watermark">
+    <div {...rest} ref={restyle} className={cn('srp-watermark', fullPage && 'srp-watermark--full-page', className)} data-component="watermark">
       {children}
       {lines.length > 0 && (
         <div

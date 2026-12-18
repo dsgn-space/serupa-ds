@@ -155,7 +155,7 @@ const Weeks = /* @__PURE__ */ React.memo(function Weeks(p: WeeksProps) {
           <td key={t} aria-selected={sel} role="gridcell">
             <button type="button" tabIndex={t === p.stop ? 0 : -1} aria-label={p.dayLabel ? p.dayLabel(d, full.format(d)) : full.format(d)} aria-disabled={off || undefined} aria-current={now ? 'date' : undefined}
               className={cn('srp-calendar__day', outside && 'srp-calendar__day--outside', sel && 'srp-calendar__day--selected', now && 'srp-calendar__day--today', off && 'srp-calendar__day--disabled', p.dayClassName && p.dayClassName(d))} data-outside={outside ? '' : undefined} data-selected={sel ? '' : undefined} data-today={now ? '' : undefined} data-disabled={off ? '' : undefined}
-              data-date={d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')}
+              data-date={isoDate(d)}
               onClick={() => p.on.pick(d)} onFocus={() => p.on.focus(d)} onMouseEnter={p.hover ? () => p.on.hover(d) : undefined}>
               {p.cal.date(d)}
             </button>
@@ -344,13 +344,21 @@ function CalendarRender({ ref, ...props }: CalendarProps & React.RefAttributes<H
   const live = useLatest(handlers);
   const on = React.useMemo<DayHandlers>(() => ({ pick: (d) => live.current.pick(d), focus: (d) => live.current.focus(d), hover: (d) => { if (live.current.hover) live.current.hover(d); } }), [live]);
   const prevNav = React.useRef<HTMLButtonElement | null>(null), nextNav = React.useRef<HTMLButtonElement | null>(null);
+  // Where focus goes when an arrow disables itself: the other arrow. With two months side by side this one's other
+  // arrow is hidden (pairedNav), and the one to land on is the neighbouring month's.
+  const otherNav = (own: React.RefObject<HTMLButtonElement | null>, side: 'prev' | 'next') => () => {
+    const b = own.current, shown = (x: HTMLElement) => getComputedStyle(x).visibility !== 'hidden';
+    if (!b || !props.pairedNav || shown(b)) return b;
+    const box = b.closest('.srp-calendar')?.parentElement;
+    return [...(box ? box.querySelectorAll<HTMLButtonElement>('.srp-calendar__nav--' + side) : [])].find((x) => x !== b && shown(x)) || b;
+  };
   return (
     <div {...rest} ref={ref} className={cn('srp-calendar', presets && 'srp-calendar--presets', props.weekNumbers && 'srp-calendar--weeks', props.pairedNav && 'srp-calendar--paired-' + props.pairedNav, props.className)} data-component="calendar">
       <div className="srp-calendar__header">
         {view === 'days' ? <IconButton icon={icons.ChevronLeft} className="srp-calendar__nav srp-calendar__nav--prev" label={props.previousLabel || sds.labels.previousMonth} size="sm" variant="ghost" hideTitle
-          disabled={!!min && compare(addDays(month, -1), min) < 0} onClick={(e) => { handover(e.currentTarget, () => nextNav.current); showMonth(cal.add(month, -1)); }} ref={prevNav} />
+          disabled={!!min && compare(addDays(month, -1), min) < 0} onClick={(e) => { handover(e.currentTarget, otherNav(nextNav, 'next')); showMonth(cal.add(month, -1)); }} ref={prevNav} />
           : <IconButton icon={icons.ChevronLeft} className="srp-calendar__nav srp-calendar__nav--prev" label={sds.labels.periodPrevious(view === 'months' ? 'month' : 'year')} size="sm" variant="ghost" hideTitle
-          disabled={minN(view) != null && pPage - 1 < minN(view)!} onClick={(e) => { handover(e.currentTarget, () => nextNav.current); setPFocus(clampN(view, pFocus - 12)); }} ref={prevNav} />}
+          disabled={minN(view) != null && pPage - 1 < minN(view)!} onClick={(e) => { handover(e.currentTarget, otherNav(nextNav, 'next')); setPFocus(clampN(view, pFocus - 12)); }} ref={prevNav} />}
         <H className={cn('srp-calendar__title', (props.monthYearPicker || drill) && 'srp-visually-hidden')} id={titleId} data-month={isoDate(month)} lang={lang} aria-live="polite">{view === 'days' ? title : periodTitle}</H>
         {props.monthYearPicker ? <MonthYear cal={cal} fmt={fmts} month={month} min={min} max={max} today={hydrated ? today : month} names={monthName} lang={lang} monthLabel={sds.labels.month} yearLabel={sds.labels.year} onPick={showMonth} /> : null}
         {drill && view !== 'years' ? <button ref={heading} type="button" className="srp-calendar__heading" lang={lang} aria-describedby={titleId + '-hint'}
@@ -360,9 +368,9 @@ function CalendarRender({ ref, ...props }: CalendarProps & React.RefAttributes<H
         </button> : null}
         {drill && view === 'years' ? <span className="srp-calendar__heading srp-calendar__heading--static" lang={lang} aria-hidden>{periodTitle}</span> : null}
         {view === 'days' ? <IconButton icon={icons.ChevronRight} className="srp-calendar__nav srp-calendar__nav--next" label={props.nextLabel || sds.labels.nextMonth} size="sm" variant="ghost" hideTitle
-          disabled={!!max && compare(cal.add(month, 1), max) > 0} onClick={(e) => { handover(e.currentTarget, () => prevNav.current); showMonth(cal.add(month, 1)); }} ref={nextNav} />
+          disabled={!!max && compare(cal.add(month, 1), max) > 0} onClick={(e) => { handover(e.currentTarget, otherNav(prevNav, 'prev')); showMonth(cal.add(month, 1)); }} ref={nextNav} />
           : <IconButton icon={icons.ChevronRight} className="srp-calendar__nav srp-calendar__nav--next" label={sds.labels.periodNext(view === 'months' ? 'month' : 'year')} size="sm" variant="ghost" hideTitle
-          disabled={maxN(view) != null && pPage + 12 > maxN(view)!} onClick={(e) => { handover(e.currentTarget, () => prevNav.current); setPFocus(clampN(view, pFocus + 12)); }} ref={nextNav} />}
+          disabled={maxN(view) != null && pPage + 12 > maxN(view)!} onClick={(e) => { handover(e.currentTarget, otherNav(prevNav, 'prev')); setPFocus(clampN(view, pFocus + 12)); }} ref={nextNav} />}
       </div>
       {view !== 'days' ? <table ref={periods} lang={lang} role="grid" className="srp-calendar__periods" data-view={view} aria-labelledby={titleId} onKeyDown={onPeriodKey}>
         <Periods view={view} page={pPage} focus={pFocus} value={value} today={marked} min={minN(view)} max={maxN(view)} fmt={fmts} cal={cal} onPick={pickPeriod} onFocus={setPFocus} />

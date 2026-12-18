@@ -175,11 +175,11 @@ function FieldListRender({ ref, ...props }: FieldListProps<unknown> & React.RefA
       </div>
     );
   };
-  const list = props.reorderable
+  const list = !rows.length ? null : props.reorderable
     ? <SortableList className="srp-field-list__rows" items={rows.map((value, at) => ({ value, at, key: keys[at] as number }))} getKey={(r) => r.key} getLabel={(r) => itemLabel(r.at)} disabled={props.disabled}
         renderItem={(r) => rowFor(r.value, r.at)}
         onReorder={(moved) => commit(moved.map((r) => r.value), moved.map((r) => r.key), latestRef.current.next)} />
-    : rows.length ? <ul role="list" className="srp-field-list__rows">{rows.map((value, at) => <li key={keys[at]}>{rowFor(value, at)}</li>)}</ul> : null;
+    : <ul role="list" className="srp-field-list__rows">{rows.map((value, at) => <li key={keys[at]}>{rowFor(value, at)}</li>)}</ul>;
   return (
     <fieldset {...rest} ref={setRef} className={cn('srp-field-list', props.className)} data-component="field-list" aria-describedby={cn(hintId, errorId, rest['aria-describedby']) || undefined}>
       <legend className="srp-field-list__label">{props.label}</legend>

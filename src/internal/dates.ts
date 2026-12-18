@@ -262,7 +262,9 @@ function fromParts(nums: string[], order: readonly string[], now: Date): Date | 
   return d.getFullYear() === year && d.getMonth() === month - 1 && d.getDate() === day ? d : null;
 }
 /** A date in the locale's short numeric form, as people type it: 11/22/2001. */
-export const formatDate = (d: Date, locale?: string) => numeric(locale).format(d);
+// A year before 1000 keeps four digits (0050): written as 50 it would read back as 2050.
+export const formatDate = (d: Date, locale?: string) => (d.getFullYear() >= 1000 ? numeric(locale).format(d)
+  : numeric(locale).formatToParts(d).map((p) => (p.type === 'year' ? p.value.padStart(4, '0') : p.value)).join(''));
 /** What to type, in the locale's order: mm/dd/yyyy, dd.mm.yyyy. */
 export function datePattern(locale?: string): string {
   return shape(locale).pattern;

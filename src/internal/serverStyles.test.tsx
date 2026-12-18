@@ -9,6 +9,7 @@ import { Rating } from '../components/Rating/Rating';
 import { Slider } from '../components/Slider/Slider';
 import { Splitter } from '../components/Splitter/Splitter';
 import { TreeView } from '../components/TreeView/TreeView';
+import { Watermark } from '../components/Watermark/Watermark';
 
 // A page served with a strict policy: style attributes in its HTML are ignored (style-src-attr 'none'), styles set
 // through the CSSOM are not. This file's page has the policy from the first test on (BF2).
@@ -89,6 +90,19 @@ describe('Splitter server HTML under a strict Content Security Policy (GR12)', (
     let root: Root | undefined;
     flushSync(() => { root = hydrateRoot(host, split); });
     await expect.poll(() => share()).toBe(30);
+    root?.unmount(); host.remove();
+  });
+
+  test('a Watermark\'s mark gets its picture once hydrated', async () => {
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const wm = <Watermark id="wm" text="Confidential"><p>Report</p></Watermark>;
+    host.innerHTML = renderToString(wm);
+    const mark = () => host.querySelector<HTMLElement>('[aria-hidden="true"]')!;
+    expect(mark().style.getPropertyValue('--srp-watermark-image')).toBe('');   // the policy holds
+    let root: Root | undefined;
+    flushSync(() => { root = hydrateRoot(host, wm); });
+    await expect.poll(() => mark().style.getPropertyValue('--srp-watermark-image')).toContain('data:image/svg+xml');
     root?.unmount(); host.remove();
   });
 });

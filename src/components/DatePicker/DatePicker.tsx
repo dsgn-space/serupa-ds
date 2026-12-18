@@ -89,7 +89,10 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
   // Focus goes into the calendar when the person opens it (the button, Alt+ArrowDown), not when it shows on arrival
   // (defaultOpen) or because the app set open.
   const [focusIn, setFocusIn] = React.useState(false);
-  const openByHand = () => { calendarPart.whenReady(() => { setFocusIn(true); setOpen(true, 'trigger'); }); };
+  // Each open draws the calendar anew: one opened again while the last is still fading out then takes focus too.
+  const [opens, setOpens] = React.useState(0);
+  const [rejected, setRejected] = React.useState('');   // what was said about typed text put back, shown under the field
+  const openByHand = () => { calendarPart.whenReady(() => { setFocusIn(true); setOpens((n) => n + 1); setOpen(true, 'trigger'); }); };
   const id = domId('srp-dp', React.useId());
   const field = React.useRef<HTMLInputElement | null>(null);
   const button = React.useRef<HTMLButtonElement | null>(null);
@@ -102,7 +105,7 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
   useFormReset(field, () => {
     if (controlled) return;
     const d = toDay(props.defaultValue);
-    setSeenAt(d ? d.getTime() : null); setOwn(d); setText(d ? formatDate(d, locale) : ''); setOpen(false, 'api');
+    setSeenAt(d ? d.getTime() : null); setOwn(d); setText(d ? formatDate(d, locale) : ''); setRejected(''); setOpen(false, 'api');
   });
   // A new value from outside, or a new locale (the browser's, once a server-rendered page hydrates), rewrites the text.
   if ((value ? value.getTime() : null) !== seenAt || locale !== seenLocale) {
@@ -118,7 +121,6 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
     if (!controlled) setOwn(d);
     if (onValueChange) onValueChange(d, { iso: d ? isoDate(d) : null });
   };
-  const [rejected, setRejected] = React.useState('');   // what was said about typed text put back, shown under the field
   const read = () => {
     if (text.trim() === '') return commit(null);
     const d = parseDate(text, locale);
@@ -158,7 +160,7 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
       {name ? <input type="hidden" name={name} form={rest.form} value={value ? isoDate(value) : ''} disabled={disabled} /> : null}
       <div ref={panel} id={id} role="dialog" aria-label={buttonLabel || sds.labels.chooseDate} {...{ popover: 'manual' }} hidden={!open || undefined} inert={!open || undefined} data-instant={exit.instant ? '' : undefined} className="srp-date-picker__popup"
         onKeyDown={(e) => { if (e.key === 'Escape' && !isComposing(e)) { e.preventDefault(); e.stopPropagation(); close(true, 'escape'); } }}>
-        {open || exit.leaving ? <calendarPart.Part value={value} defaultMonth={(typed && allowed(typed) ? typed : null) || value || undefined} min={min} max={max} isDateDisabled={isDateDisabled} locale={locale} calendar={calendar} weekStartsOn={weekStartsOn} weekNumbers={weekNumbers} presets={presets} autoFocus={focusIn}
+        {open || exit.leaving ? <calendarPart.Part key={opens} value={value} defaultMonth={(typed && allowed(typed) ? typed : null) || value || undefined} min={min} max={max} isDateDisabled={isDateDisabled} locale={locale} calendar={calendar} weekStartsOn={weekStartsOn} weekNumbers={weekNumbers} presets={presets} autoFocus={focusIn}
           onValueChange={(d) => { commit(d); close(true, 'select'); }} /> : null}
       </div>
     </span>
