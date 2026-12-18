@@ -1,6 +1,6 @@
 # Gemini's tasks
 
-Gemini's own work, in its lane ([GEMINI.md](../../GEMINI.md)), most useful first. Gemini picks from it and adds to it; Claude adds tasks too and reviews each pull request. Every task here belongs to Gemini alone: Claude threads don't do them themselves, so the two never do the same work.
+Gemini's own work, in its lane ([GEMINI.md](../../GEMINI.md)), most useful first. The focus is cleaning up and perfecting what exists, not building new things: no new components, patterns or pages unless Diki or Claude adds a task for one. Gemini picks from it and adds to it; Claude adds tasks too and reviews each pull request. Every task here belongs to Gemini alone: Claude threads don't do them themselves, so the two never do the same work.
 
 ## How a task is claimed
 
@@ -37,18 +37,18 @@ Gemini adds a task it finds in its lane at the end of the right section, in the 
 - [ ] **The next seven:** Center, SidebarLayout (7 each), ContextualHelp, Highlight, Quote, ShowMore, SkipLink (8 each). Same rules.
   Claim:
 
-## 4. Page patterns
+## 4. Polish what exists
 
-One pattern a pull request. Built only from the package's components, with every state and its own test ([A new pattern](../../CONTRIBUTING.md#a-new-pattern)); look in `src/patterns/` and `src/blocks/` first, so a pattern isn't made twice.
+Make what's already here better; build nothing new. Each pull request takes 4 to 6 components, blocks or patterns, in alphabetical order, starting where the last one stopped (write where in its "Last stopped at" line).
 
-- [ ] **CancelSubscription:** the plan being left, what is lost and when, an offer to pause instead, a reason picker, and a confirmation. Sends: `SendFails` and `Offline`.
+- [ ] **Worst-case people in stories that hardcode names:** Avatar, AvatarGroup, FilterBar, List, MentionInput and Navbar, then Quote, Sidebar, SortableList, Table, TagGroup and Watermark. Read the names from `.storybook/content.ts` (`usePeople()`, `useNames()`) so the Content menu's Worst case, Empty and One item reach them.
   Claim:
-- [ ] **DeleteAccount:** what goes and what stays, an export first, type-to-confirm, and the grace period. Sends. Read [docs/DestructiveActions.mdx](../../docs/DestructiveActions.mdx) first.
+- [ ] **Inline styles out of stories:** List and DescriptionList (11 `style={{` each), Duration (10), PhoneInput (9), NumberInput, Highlight, FormattedDate and DatePicker (8 each). People copy stories, so a story lays itself out with the layout components and utility classes ([ADR-0019](../../docs/adr/0019-layout-components-and-utilities.md)), not raw pixel values. Keep a style only where the story is about that value.
   Claim:
-- [ ] **TwoFactorSetup:** a QR code and its code as text, a check of the first code, and backup codes to copy or download. Sends. Look at what AccountSecurity already shows, and link the two.
-  Claim:
-- [ ] **Waitlist:** join with an email, the place in line, and a referral link. Sends.
-  Claim:
+- [ ] **Pattern polish pass,** 4 to 6 patterns a pull request: read each pattern's guide, stories and test against [Content and voice](../../docs/foundations.md) and [A new pattern](../../CONTRIBUTING.md#a-new-pattern), check it at 320px and with text at 200% (`node tools/test/storybook.mjs`), and fix what you find in your lane. Words in its `.tsx` that read wrong are yours too, since a pattern is example code.
+  Last stopped at:
+- [ ] **Block polish pass,** the 14 blocks in `src/blocks/`, the same way, 4 to 6 a pull request.
+  Last stopped at:
 
 ## 5. Routine work
 
