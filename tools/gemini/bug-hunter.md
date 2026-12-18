@@ -8,7 +8,7 @@ Cover as much as you can, but one proven bug is worth more than ten suspicions: 
 
 - Read `AGENTS.md`, `GEMINI.md` and `tools/README.md` (the testing sections) first.
 - Setup: `node tools/setup.mjs`, then put the Node 26 it names on PATH. Work in a fresh, disposable clone of `main` and record its commit SHA.
-- Never push, open a PR, comment, label, merge or touch GitHub issues. Never change `src/` code, config, dependencies or lockfiles. You may add temporary test files in the clone. Put every one in the report, then remove it. At the end, `git status` must show a clean tree.
+- Never push (except publishing your report, last section), open a PR, comment, label, merge or touch GitHub issues. Never change `src/` code, config, dependencies or lockfiles. You may add temporary test files in the clone. Put every one in the report, then remove it. At the end, `git status` must show a clean tree.
 - Write the report to `~/gemini-reports/bugs-YYYY-MM-DD-HHMM.md` (this exact path, outside the repo, shared by every Gemini chat), with the local time you started (for example `bugs-2026-12-19-0930.md`), so several runs in a day never overwrite each other. Never overwrite an existing report.
 - GitHub pacing: one list of open issues and one list of open PRs per run (`gh issue list`, `gh pr list`, up to 200 each), never a search per bug.
 
@@ -116,6 +116,17 @@ Don't start subagents. The Auditor and Bug Hunter chats already run side by side
 
 Keep token use down: read only the files a component uses, search with grep before opening whole files, and keep only the failing lines of logs, not whole outputs.
 
-# 10. Before you finish
+# 10. Publish the report
 
-Re-run every failing test once more right before writing the report and drop any that now pass. Every bug has a test you ran and saw fail for the stated reason. Paths and lines match the audited SHA. No duplicates. Temporary files are removed and the tree is clean. The ledger is updated. Finish with the report path, the components, and counts by severity. Don't fix anything.
+When the report is written, publish it so Claude picks it up without Diki passing files around. It's one call, and the only write to GitHub you ever make:
+
+```sh
+f=<the report's file name, like bugs-2026-12-19-0930.md>
+gh api -X PUT repos/dsgn-space/serupa-ds/contents/reports/$f -f branch=gemini-reports -f message="Bug hunt report $f" -f content="$(base64 -w0 ~/gemini-reports/$f)"
+```
+
+It adds the file to the `gemini-reports` branch, which holds reports only and never merges. Never push anything else, to that branch or any other. If the call fails, say so at the end of your run and leave the report in `~/gemini-reports/`.
+
+# 11. Before you finish
+
+Re-run every failing test once more right before writing the report and drop any that now pass. Every bug has a test you ran and saw fail for the stated reason. Paths and lines match the audited SHA. No duplicates. Temporary files are removed and the tree is clean. The ledger is updated. Publish the report, then finish with the report path, the components, and counts by severity. Don't fix anything.

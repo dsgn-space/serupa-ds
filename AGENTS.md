@@ -48,7 +48,7 @@ Releases are the Release workflow's job again: merging the Release pull request 
 
 ## Working beside Gemini
 
-Gemini audits the components and hunts bugs, and Claude fixes what it finds ([GEMINI.md](GEMINI.md)). Gemini is read-only: it opens no pull requests and changes nothing on GitHub. Its prompts are `tools/gemini/auditor.md` and `tools/gemini/bug-hunter.md`, and Diki uploads each report to the project.
+Gemini audits the components and hunts bugs, and Claude fixes what it finds ([GEMINI.md](GEMINI.md)). Gemini is read-only: it opens no pull requests and changes nothing on GitHub. Its prompts are `tools/gemini/auditor.md` and `tools/gemini/bug-hunter.md`, and Gemini publishes each report to `reports/` on the `gemini-reports` branch, which holds reports only and never merges.
 
 - **A report is a fix list, not gospel.** Check each finding against the current code before fixing it, and drop what the component's types or guide never promised. Findings of one kind go in one pull request, as any fix does.
 - **Start from Gemini's failing test.** A behavior finding carries the test Gemini ran and saw fail on the commit it audited: add it, see it fail on main, then fix.
