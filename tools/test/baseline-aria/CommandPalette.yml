@@ -17,11 +17,11 @@
       - option "Export as PDF" [disabled]
 
 # DoActionFirst
-- textbox "Search commands and pages"
+- searchbox "Search commands and pages"
 - text: Actions New project Invite people Export as PDF
 
 # DontWordyLabels
-- textbox "Search commands and pages"
+- searchbox "Search commands and pages"
 - text: Actions Click here to create a brand new project Use this to invite more people to the workspace This exports the current page as a PDF file
 
 # Loading
