@@ -99,99 +99,65 @@
 </div>
 
 <!-- DoActionFirst -->
-<div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px">
-<p style="margin:0">Press <kbd class="srp-kbd srp-kbd--size-md" data-component="kbd" data-size="md">
-<kbd class="srp-kbd__key" title="Control">
-<span aria-hidden="true">Ctrl</span>
-<span data-component="visually-hidden" class="srp-visually-hidden">Control</span>
-</kbd>
-<span class="srp-kbd__plus" aria-hidden="true">+</span>
-<kbd class="srp-kbd__key srp-kbd__key--char">K</kbd>
-</kbd> anywhere, or the button. Last chosen: <!-- -->Nothing yet.</p>
-<button data-component="button" data-variant="outline" data-size="md" type="button" class="srp-btn srp-btn--outline srp-btn--size-md">
-<span class="srp-btn__label">Search commands</span>
-</button>
-<dialog aria-label="Command palette" aria-modal="true" class="srp-dialog srp-dialog--md srp-command-palette" data-component="dialog" data-size="md" data-state="open" data-instant="">
-<div class="srp-dialog__panel">
-<div class="srp-dialog__body">
-<input class="srp-command-palette__field" type="text" role="combobox" aria-expanded="true" aria-controls="srp-cmdk_R_3_-list" aria-autocomplete="list" aria-activedescendant="srp-cmdk_R_3_-opt-0" aria-label="Search commands and pages" placeholder="Search commands and pages" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck="false" value=""/>
-<div id="srp-cmdk_R_3_-list" role="listbox" aria-label="Command palette" class="srp-command-palette__list">
-<div role="group" aria-labelledby="srp-cmdk_R_3_-g0" class="srp-command-palette__group">
-<div id="srp-cmdk_R_3_-g0" role="presentation" class="srp-command-palette__heading">Actions</div>
-<div id="srp-cmdk_R_3_-opt-0" role="option" tabindex="-1" aria-selected="true" class="srp-command-palette__option srp-command-palette__option--active" data-active="">
+<div class="srp-dialog__panel" style="width:100%;max-width:420px;box-shadow:none;border:1px solid var(--separator)">
+<input class="srp-command-palette__field" type="text" readOnly="" aria-label="Search commands and pages" placeholder="Search commands and pages"/>
+<div class="srp-command-palette__list">
+<div class="srp-command-palette__group">
+<div class="srp-command-palette__heading">Actions</div>
+<div class="srp-command-palette__option srp-command-palette__option--active" data-active="">
 <span class="srp-command-palette__icon" aria-hidden="true">
 <span aria-hidden="true" data-icon="add" class="srp-icon">
 </span>
 </span>
-<span class="srp-highlight srp-command-palette__label" data-component="highlight">New project</span>
+<span class="srp-command-palette__label">New project</span>
 </div>
-<div id="srp-cmdk_R_3_-opt-1" role="option" tabindex="-1" aria-selected="false" class="srp-command-palette__option">
+<div class="srp-command-palette__option">
 <span class="srp-command-palette__icon" aria-hidden="true">
 <span aria-hidden="true" data-icon="person_add" class="srp-icon">
 </span>
 </span>
-<span class="srp-highlight srp-command-palette__label" data-component="highlight">Invite people</span>
+<span class="srp-command-palette__label">Invite people</span>
 </div>
-<div id="srp-cmdk_R_3_-opt-2" role="option" tabindex="-1" aria-selected="false" class="srp-command-palette__option">
+<div class="srp-command-palette__option">
 <span class="srp-command-palette__icon" aria-hidden="true">
 <span aria-hidden="true" data-icon="download" class="srp-icon">
 </span>
 </span>
-<span class="srp-highlight srp-command-palette__label" data-component="highlight">Export as PDF</span>
+<span class="srp-command-palette__label">Export as PDF</span>
 </div>
 </div>
 </div>
-</div>
-</div>
-</dialog>
 </div>
 
 <!-- DontWordyLabels -->
-<div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px">
-<p style="margin:0">Press <kbd class="srp-kbd srp-kbd--size-md" data-component="kbd" data-size="md">
-<kbd class="srp-kbd__key" title="Control">
-<span aria-hidden="true">Ctrl</span>
-<span data-component="visually-hidden" class="srp-visually-hidden">Control</span>
-</kbd>
-<span class="srp-kbd__plus" aria-hidden="true">+</span>
-<kbd class="srp-kbd__key srp-kbd__key--char">K</kbd>
-</kbd> anywhere, or the button. Last chosen: <!-- -->Nothing yet.</p>
-<button data-component="button" data-variant="outline" data-size="md" type="button" class="srp-btn srp-btn--outline srp-btn--size-md">
-<span class="srp-btn__label">Search commands</span>
-</button>
-<dialog aria-label="Command palette" aria-modal="true" class="srp-dialog srp-dialog--md srp-command-palette" data-component="dialog" data-size="md" data-state="open" data-instant="">
-<div class="srp-dialog__panel">
-<div class="srp-dialog__body">
-<input class="srp-command-palette__field" type="text" role="combobox" aria-expanded="true" aria-controls="srp-cmdk_R_3_-list" aria-autocomplete="list" aria-activedescendant="srp-cmdk_R_3_-opt-0" aria-label="Search commands and pages" placeholder="Search commands and pages" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck="false" value=""/>
-<div id="srp-cmdk_R_3_-list" role="listbox" aria-label="Command palette" class="srp-command-palette__list">
-<div role="group" aria-labelledby="srp-cmdk_R_3_-g0" class="srp-command-palette__group">
-<div id="srp-cmdk_R_3_-g0" role="presentation" class="srp-command-palette__heading">Actions</div>
-<div id="srp-cmdk_R_3_-opt-0" role="option" tabindex="-1" aria-selected="true" class="srp-command-palette__option srp-command-palette__option--active" data-active="">
+<div class="srp-dialog__panel" style="width:100%;max-width:420px;box-shadow:none;border:1px solid var(--separator)">
+<input class="srp-command-palette__field" type="text" readOnly="" aria-label="Search commands and pages" placeholder="Search commands and pages"/>
+<div class="srp-command-palette__list">
+<div class="srp-command-palette__group">
+<div class="srp-command-palette__heading">Actions</div>
+<div class="srp-command-palette__option srp-command-palette__option--active" data-active="">
 <span class="srp-command-palette__icon" aria-hidden="true">
 <span aria-hidden="true" data-icon="add" class="srp-icon">
 </span>
 </span>
-<span class="srp-highlight srp-command-palette__label" data-component="highlight">Click here to create a brand new project</span>
+<span class="srp-command-palette__label">Click here to create a brand new project</span>
 </div>
-<div id="srp-cmdk_R_3_-opt-1" role="option" tabindex="-1" aria-selected="false" class="srp-command-palette__option">
+<div class="srp-command-palette__option">
 <span class="srp-command-palette__icon" aria-hidden="true">
 <span aria-hidden="true" data-icon="person_add" class="srp-icon">
 </span>
 </span>
-<span class="srp-highlight srp-command-palette__label" data-component="highlight">Use this to invite more people to the workspace</span>
+<span class="srp-command-palette__label">Use this to invite more people to the workspace</span>
 </div>
-<div id="srp-cmdk_R_3_-opt-2" role="option" tabindex="-1" aria-selected="false" class="srp-command-palette__option">
+<div class="srp-command-palette__option">
 <span class="srp-command-palette__icon" aria-hidden="true">
 <span aria-hidden="true" data-icon="download" class="srp-icon">
 </span>
 </span>
-<span class="srp-highlight srp-command-palette__label" data-component="highlight">This exports the current page as a PDF file</span>
+<span class="srp-command-palette__label">This exports the current page as a PDF file</span>
 </div>
 </div>
 </div>
-</div>
-</div>
-</dialog>
 </div>
 
 <!-- Loading -->
