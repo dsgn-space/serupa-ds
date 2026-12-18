@@ -46,6 +46,17 @@ toast.undo({ title: "Moved to trash", commit: () => deleteFile(file), onUndo: ()
 - A problem that stays until it's fixed, or a message about one part of the page: use an [Alert](../Alert/README.md) near that part instead.
 - An error on one field: use the error in [Field](../Field/README.md) instead.
 
+## Anatomy
+
+Drawn from the `Anatomy` story.
+
+1. **Toast** (`.srp-toast`): the card holding the message, border and shadow.
+2. **Icon** (`.srp-toast__icon`): shows the tone (`info`, `success`, `warning`, `danger`), left out on `neutral`.
+3. **Title** (`.srp-toast__title`): the short summary, read first.
+4. **Description** (`.srp-toast__description`): optional detail under the title.
+5. **Action** (`.srp-toast__action`): one quick button, such as Undo or Download.
+6. **Close** (`.srp-toast__close`): closes the toast.
+
 ## Usage
 
 - Keep the title short and say what happened, in a few words: "Changes saved", not "Your changes have been saved successfully."

@@ -1,3 +1,9 @@
+# Anatomy
+- paragraph: Export ready
+- paragraph: 42 files saved to Drive.
+- button "Download"
+- button "Dismiss"
+
 # BottomCenter
 - region "Notifications":
   - list:

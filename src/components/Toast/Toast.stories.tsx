@@ -97,6 +97,10 @@ function Sketch({ title, description, success, action }: { title: string; descri
     <IconButton className="srp-toast__close" icon={icons.Close} label="Dismiss" size="sm" hideTitle />
   </div>;
 }
+/** The parts of a toast: card, tone icon, title, description, one quick action, and close button. */
+export const Anatomy: Story = {
+  render: () => <Sketch success title="Export ready" description="42 files saved to Drive." action="Download" />,
+};
 /** Do: a few words that say what happened. */
 export const DoShortTitle: Story = {
   name: 'Do: say what happened',
