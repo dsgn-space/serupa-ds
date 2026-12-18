@@ -2,6 +2,7 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CommandPalette, type Command, type CommandPaletteProps } from './CommandPalette';
 import { Button } from '../Button/Button';
+import { Icon } from '../Icon/Icon';
 import { Kbd } from '../Kbd/Kbd';
 
 const COMMANDS: Command[] = [
@@ -76,22 +77,42 @@ export const LongText: Story = {
   },
 };
 
-// Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+// Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't"). A modal CommandPalette
+// opens over the whole page, so these draw its panel in place, with its own classes, to sit side by side.
+function Sketch({ commands }: { commands: { label: string; icon: string }[] }) {
+  return (
+    <div className="srp-dialog__panel" style={{ width: '100%', maxWidth: 420, boxShadow: 'none', border: '1px solid var(--separator)' }}>
+      <input className="srp-command-palette__field" type="text" readOnly aria-label="Search commands and pages" placeholder="Search commands and pages" />
+      <div className="srp-command-palette__list">
+        <div className="srp-command-palette__group">
+          <div className="srp-command-palette__heading">Actions</div>
+          {commands.map((c, i) => (
+            <div key={c.label} className="srp-command-palette__option" data-active={i === 0 ? '' : undefined}>
+              <span className="srp-command-palette__icon" aria-hidden="true"><Icon name={c.icon} /></span>
+              <span className="srp-command-palette__label">{c.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 /** Do: labels that start with the word people type ("New project"). */
 export const DoActionFirst: Story = {
   name: 'Do: start with the word people type',
-  args: { defaultOpen: true, commands: [
-    { id: 'new', label: 'New project', group: 'Actions', icon: 'add' },
-    { id: 'invite', label: 'Invite people', group: 'Actions', icon: 'person_add' },
-    { id: 'export', label: 'Export as PDF', group: 'Actions', icon: 'download' },
-  ] },
+  render: () => <Sketch commands={[
+    { label: 'New project', icon: 'add' },
+    { label: 'Invite people', icon: 'person_add' },
+    { label: 'Export as PDF', icon: 'download' },
+  ]} />,
 };
 /** Don't: wordy labels, which take longer to type toward and to scan. */
-export const DontWordyLabels: Story = { tags: ['!visual'],
+export const DontWordyLabels: Story = {
+  tags: ['!visual'],
   name: "Don't: write wordy labels",
-  args: { defaultOpen: true, commands: [
-    { id: 'new', label: 'Click here to create a brand new project', group: 'Actions', icon: 'add' },
-    { id: 'invite', label: 'Use this to invite more people to the workspace', group: 'Actions', icon: 'person_add' },
-    { id: 'export', label: 'This exports the current page as a PDF file', group: 'Actions', icon: 'download' },
-  ] },
+  render: () => <Sketch commands={[
+    { label: 'Click here to create a brand new project', icon: 'add' },
+    { label: 'Use this to invite more people to the workspace', icon: 'person_add' },
+    { label: 'This exports the current page as a PDF file', icon: 'download' },
+  ]} />,
 };
