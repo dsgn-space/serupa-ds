@@ -18,8 +18,8 @@ Gemini adds a task it finds in its lane at the end of the right section, in the 
   Claim: gemini/usage-do-dont-and-watermark (#2476)
 - [x] **"Also called" for Watermark,** the one guide without it (template: [docs/usage-guide-template.md](../../docs/usage-guide-template.md)). Batch it with the task above.
   Claim: gemini/usage-do-dont-and-watermark (#2476)
-- [ ] **Anatomy sections for FormattedNumber, Toast and TruncatedText,** whose CSS has parts (`srp-<name>__<part>`) but whose guide has no `## Anatomy`. Check first that each part is one a person sees; `node tools/test/anatomy.mjs` checks the section once it's there.
-  Claim:
+- [x] **Anatomy sections for FormattedNumber, Toast and TruncatedText,** whose CSS has parts (`srp-<name>__<part>`) but whose guide has no `## Anatomy`. Check first that each part is one a person sees; `node tools/test/anatomy.mjs` checks the section once it's there.
+  Claim: gemini/anatomy-formatted-number-toast-truncated-text (#2479 — Toast added; FormattedNumber and TruncatedText stay EXEMPT)
 - [ ] **A read-through of the beta guides** against [Writing the docs](../../CONTRIBUTING.md#writing-the-docs), 6 to 8 components a pull request, starting with AppShell, Chart, DataGrid, Table, Form and Input: a lead sentence that says what it is, "When not to use" bullets that each name the alternative, no history in the guide. `node tools/test/voice.mjs` catches only the words, so read each guide.
   Claim:
 - [ ] **The contrast matrix's lead, and the pages with a description too short.** From the docs site audit of 16 December 2026. [ContrastMatrix.mdx](../../docs/foundations/ContrastMatrix.mdx) says a pair below what it needs "fails the build before it reaches this page", right above 18 that are below 4.5:1: white text on the nine bright brands' fill is an accepted exception held to 1.9:1 (`BRIGHT_WHITE` in `tools/tokens/contrast-pairs.mjs`, Diki, 13 December 2026), so say so there. Then give a `{/* description: … */}` of 50 to 160 characters to the pages `node tools/site/head.mjs` shows under 50 (EmptyStates, Pricing and StatsRow blocks; EventCalendar, Form, Heading, Radio and Switch), and one to `docs/Introduction.mdx`, which shares the front page's.
@@ -67,3 +67,6 @@ Standing jobs with no box to tick: do one when its trigger comes up, between the
 ## Found outside Gemini's lane
 
 Gaps Gemini found in Claude's files (component code, tokens, CI), for Claude threads to pick up. One line each: what, where, and the pull request it came up in.
+
+- `Toast` now has an `## Anatomy` section drawn from its `Anatomy` story, so `Toast` can be removed from `EXEMPT` in `tools/test/anatomy.mjs` (#2479).
+- `FormattedNumber` (`.srp-formatted-number__changed`) and `TruncatedText` (`.srp-truncated-text__start`) remain in `EXEMPT` in `tools/test/anatomy.mjs`: each CSS file has only that one `__part` class, and both are created dynamically in the browser (during an `animate` value change / after middle-cut measurement) rather than existing in initial server markup (`tools/test/anatomy.mjs` requires at least two parts present in `baseline-server/<Name>.html`) (#2479).
