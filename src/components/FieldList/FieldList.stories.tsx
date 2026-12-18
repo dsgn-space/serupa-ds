@@ -50,3 +50,18 @@ export const LongText: Story = {
   args: { label: 'Telefonnummern für Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung und alle Rückfragen', defaultValue: [{ kind: 'work', number: '+49 30 1234 5678 9012 3456 7890 1234' }] },
   decorators: [(Story) => <div style={{ maxWidth: 280 }}><Story /></div>],
 };
+
+// Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+/** Do: say what Add adds and name each row after what it holds. */
+export const DoSpecificAddLabel: Story = {
+  name: 'Do: specific Add and row labels',
+};
+/** Don't: generic Add or Row labels that leave screen readers and Remove buttons vague. */
+export const DontGenericAddLabel: Story = {
+  tags: ['!visual'],
+  name: "Don't: generic Add and row labels",
+  args: {
+    itemLabel: (i: number) => 'Row ' + (i + 1),
+    addLabel: 'Add more',
+  },
+};

@@ -64,3 +64,16 @@ export const OtherScripts: Story = { args: { text: ['سري للغاية', '机�
 
 /** The stress story (G14): a long unbroken word and a long second line. The marks spread out to fit them. */
 export const LongText: Story = { args: { text: ['Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung', 'a second line long enough to make the mark wide'] } };
+
+// Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+/** Do: identify the viewer in one or two short lines so screenshots trace back to who opened it. */
+export const DoViewerIdentity: Story = {
+  name: 'Do: identify the viewer briefly',
+  args: { text: ['Ada Lovelace', 'ada@example.com'] },
+};
+/** Don't: repeat the product name or pack long sentences into the mark. */
+export const DontProductOrLongText: Story = {
+  tags: ['!visual'],
+  name: "Don't: product name or long sentences",
+  args: { text: ['Serupa Design System', 'Confidential internal document, do not share outside the team'] },
+};

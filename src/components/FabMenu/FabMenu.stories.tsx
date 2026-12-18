@@ -45,3 +45,23 @@ export const States: Story = {
 export const LongText: Story = {
   args: { open: true, actions: [{ label: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung', icon: 'description', onSelect: () => {} }, { label: 'A label long enough to wrap twice in a narrow column of a phone screen', icon: 'upload', onSelect: () => {} }, ...ACTIONS.slice(1)] },
 };
+
+// Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+/** Do: three to six related actions with clear verbs or phrases. */
+export const DoShortActionLabels: Story = {
+  name: 'Do: clear action labels',
+  args: { open: true },
+};
+/** Don't: single-word nouns that leave people guessing what choosing them does. */
+export const DontVagueLabels: Story = {
+  tags: ['!visual'],
+  name: "Don't: vague single-word labels",
+  args: {
+    open: true,
+    actions: [
+      { label: 'Document', icon: 'description', onSelect: () => {} },
+      { label: 'Folder', icon: 'create_new_folder', onSelect: () => {} },
+      { label: 'File', icon: 'upload', onSelect: () => {} },
+    ],
+  },
+};

@@ -64,3 +64,18 @@ export const LongTextNarrow: Story = {
   args: { value: '2026-09-30T14:45:00Z', dateStyle: 'full', timeStyle: 'full', timeZone: 'America/Argentina/Buenos_Aires' },
   render: (args) => <p style={{ inlineSize: 160, margin: 0 }}>Starts <FormattedDate {...args} /></p>,
 };
+
+// Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+/** Do: spell out the month where numeric dates can be misread across regions. */
+export const DoUnambiguousMonth: Story = {
+  name: 'Do: spell out the month',
+  args: { value: '2026-11-12', dateStyle: 'long' },
+  render: (args) => <p style={{ margin: 0 }}>Invoice due <FormattedDate {...args} /></p>,
+};
+/** Don't: numeric short dates when day and month order differs by region. */
+export const DontAmbiguousNumeric: Story = {
+  tags: ['!visual'],
+  name: "Don't: numeric short dates",
+  args: { value: '2026-11-12', dateStyle: 'short' },
+  render: (args) => <p style={{ margin: 0 }}>Invoice due <FormattedDate {...args} /></p>,
+};

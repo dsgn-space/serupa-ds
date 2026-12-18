@@ -2,6 +2,8 @@
 
 Repeats the viewer's name, or a word such as "Draft", faintly across a document preview or a whole screen, so a screenshot, a photo of the screen or a printout shows where it came from. It deters casual sharing; it doesn't protect anything.
 
+**Also called:** security stamp, draft stamp, screen watermark.
+
 ```tsx
 import { Watermark } from "@diki-stwn/serupa-ds";
 
@@ -37,6 +39,11 @@ Drawn from the `Viewer` story.
 - `fullPage` covers the whole window and stays put on scroll. Use one per page.
 - It is kept when printing, since a printout is the copy most often passed on, and it renders on the server.
 - There is no tamper detection: a mark someone removes stays removed. Re-adding it would fight the browser's own tools and give a false sense of security.
+
+### Do and don't
+
+- **Do:** Put the viewer's name and email (or ID) in one or two short lines so any screenshot shows who opened it. (`DoViewerIdentity`)
+- **Don't:** Repeat the product name or pack long sentences into the mark: a product name traces nothing, and long lines spread the marks apart. (`DontProductOrLongText`)
 
 ## Accessibility
 

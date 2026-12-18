@@ -53,6 +53,11 @@ The fill is the text color at 10% (`--skeleton-fill`), so it fits any surface an
 
 Like Loader, it waits 300ms before it shows, so a quick load never flashes it; while it waits it is hidden but its shapes keep their space. Once shown it stays at least 500ms: keep it mounted and pass `loading={false}` when the content arrives, rather than removing it, and it renders nothing once the 500ms are up.
 
+### Do and don't
+
+- **Do:** Match the shape of the content that's coming, and give one skeleton the label while marking the rest `label=""`. (`DoMatchLayout`)
+- **Don't:** Stack unrelated blocks of full-width bars or label every skeleton in a group, which makes screen readers repeat "Loading…" for each shape. (`DontGenericBars`)
+
 ## Accessibility
 
 - **Role and name:** a skeleton with a label is a `role="progressbar"` without a value, named by `label` ("Loading…"), and `label` is announced once through the shared polite status region when it appears. `label=""` makes it decorative (`aria-hidden`).

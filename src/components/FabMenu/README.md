@@ -33,6 +33,11 @@ import { FabMenu } from "@diki-stwn/serupa-ds";
 - Every Fab prop works the same (`extended`, `size`, `disabled`, `loading`). `open` and `onOpenChange` open it yourself.
 - A `disabled` action is still read and reached, so people learn it's there; `destructive` paints one in danger colors.
 
+### Do and don't
+
+- **Do:** Give it three to six related actions with clear labels ("New document", "New folder", "Upload a file"). (`DoShortActionLabels`)
+- **Don't:** Use generic single-word labels ("Document", "Folder") that leave people guessing what choosing them does. (`DontVagueLabels`)
+
 ## Accessibility
 
 - **Role and name:** the Fab is a button with `aria-haspopup="menu"` and `aria-expanded`, named by `label`. The actions are `menuitem`s in a `role="menu"` with the same name.

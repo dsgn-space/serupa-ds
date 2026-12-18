@@ -37,6 +37,56 @@
   - textbox "Postal code(optional)"
   - button "Save address"
 
+# DoActionableErrors
+- form "Create an account":
+  - region "There are 2 problems":
+    - heading "There are 2 problems" [level=2]
+    - list:
+      - listitem:
+        - link "Enter your full name":
+          - /url: "#srp-f_id1_-control"
+      - listitem:
+        - link "Enter an email address like name@example.com":
+          - /url: "#srp-f_id2_-control"
+  - text: Full name
+  - textbox "Full name" [invalid]
+  - text: Enter your full name Email
+  - textbox "Email" [invalid]
+  - text: Enter an email address like name@example.com Password
+  - textbox "Password"
+  - button "Show password"
+  - text: 12 characters or more Confirm password
+  - textbox "Confirm password"
+  - button "Show confirmed password"
+  - checkbox "I agree to the terms"
+  - text: I agree to the terms
+  - button "Create account"
+
+# DontVagueErrors
+- form "Create an account":
+  - region "There are 2 problems":
+    - heading "There are 2 problems" [level=2]
+    - list:
+      - listitem:
+        - link "Required":
+          - /url: "#srp-f_id1_-control"
+      - listitem:
+        - link "Invalid input":
+          - /url: "#srp-f_id2_-control"
+  - text: Full name
+  - textbox "Full name" [invalid]
+  - text: Required Email
+  - textbox "Email" [invalid]
+  - text: Invalid input Password
+  - textbox "Password"
+  - button "Show password"
+  - text: 12 characters or more Confirm password
+  - textbox "Confirm password"
+  - button "Show confirmed password"
+  - checkbox "I agree to the terms"
+  - text: I agree to the terms
+  - button "Create account"
+
 # Draft
 - form "Create an account":
   - text: Full name
