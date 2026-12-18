@@ -38,7 +38,14 @@ export const pageAt = (path: string): Page | undefined => byPath.get(path);
 export const pageForStorybook = (id: string): Page | undefined => byId.get(id)
   // A link written without the component's group ("components-stepper") still finds it by name.
   ?? pages.find((p) => p.section === 'Components' && `components-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '')}` === id);
-/** The page of a component, block or pattern by its folder's name, as the guides link to each other. */
+// The site's own pages, whose names a docs page may share (Foundations' Themes and /themes).
+const OWN_NAMES = ['The story', 'Themes', 'Showcase'];
+/** A docs page's title: with its section too when another page has its name, as tools/site/head.mjs pageTitle gives it. */
+export const titleOf = (page: Page): string => (page.section !== page.name && (OWN_NAMES.includes(page.name) || pages.some((q) => q !== page && q.name === page.name))
+  ? `${page.name} · ${page.section} · Serupa` : `${page.name} · Serupa`);
+/** The page whose .mdx file a link written for GitHub names, relative to its own file: "../../blocks/StatsRow/StatsRow.mdx"
+ *  (with the ../ steps taken off) is src/blocks/StatsRow/StatsRow.mdx's page. */
+export const pageForFile = (file: string): Page | undefined => pages.find((p) => p.file === file || p.file.endsWith('/' + file));
 
 type MdxModule = { default: React.ComponentType<{ components?: Record<string, React.ElementType> }> };
 const loaders = import.meta.glob<MdxModule>(['../../docs/**/*.mdx', '../../src/**/*.mdx']);

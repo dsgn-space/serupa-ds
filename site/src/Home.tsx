@@ -120,7 +120,7 @@ export function Home() {
 
       <Section id="home-showcase" eyebrow="Showcase" title="Whole screens, from the same parts" lead="A dashboard, a checkout, a sign-in: each pattern is a real screen with its loading, empty and error states, at any width."
         action={<Button href="/showcase" variant="outline" endIcon="arrow_forward">Open the showcase</Button>}>
-        <Screen story="patterns-dashboard--default" device={device} title="Dashboard, an example screen" address="northwind.example/dashboard" />
+        <Screen story="patterns-dashboard--default" device={device} title="Dashboard, an example screen" address="acme.example/dashboard" />
       </Section>
 
       <Section id="home-explore" eyebrow="Documentation" title="Explore the system" lead="Every page is drawn from the same sources as the components, so the docs can’t drift from what ships.">

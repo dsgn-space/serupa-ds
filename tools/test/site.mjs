@@ -58,6 +58,14 @@ const t = (name, ok, detail) => { R.push({ name, ok: !!ok, detail }); return !!o
   t('the site writes a component name in prose as text, and leaves code spans, of any backticks and lines, as they are',
     out === 'Use &lt;Avatar> or `<Avatar>`, `` <Badge>`x` `` and `<Card\n  padded>`.\n\n<b>bold</b> <kbd>K</kbd>', out);
 }
+// A README's token table ends right above "<!-- token-table:end -->", which Markdown drew as an empty last row (a row
+// with no cells on a phone, axe's aria-required-children); and "https://" in quotes became a link to https://%22.
+{
+  const md = '| a | b | c |\n| - | - | - |\n| 1 | 2 | 3 |\n<!-- token-table:end -->\n\nSuch as "https://", or https://example.com. `<!-- kept -->`';
+  const out = proseTags(md, false);
+  t('the site leaves out an HTML comment under a table, keeps a scheme alone as text, and leaves code spans as they are',
+    out === '| a | b | c |\n| - | - | - |\n| 1 | 2 | 3 |\n\nSuch as "https:\\/\\/", or https://example.com. `<!-- kept -->`', out);
+}
 const pages = sitePages(PROJECT);
 const walk = (dir, out = []) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -213,7 +221,11 @@ await inParallel(opened, workers, async (p, w) => {
   const seen = await w.page.evaluate(() => ({
     h1: [...document.querySelectorAll('#article h1')].filter((h) => !h.closest('[data-site-demo]')).map((h) => h.textContent.trim()),
     broken: document.querySelectorAll('.site-broken').length,
-    links: [...new Set([...document.querySelectorAll('#article a[href]')].filter((a) => !a.closest('[data-site-demo]')).map((a) => a.getAttribute('href')))],
+    // A link written relative to its file (CONTRIBUTING.md, ../../blocks/StatsRow/StatsRow.mdx) as the browser follows it.
+    links: [...new Set([...document.querySelectorAll('#article a[href]')].filter((a) => !a.closest('[data-site-demo]')).map((a) => {
+      const h = a.getAttribute('href');
+      return /^(?:\/|#|\?|[a-z][a-z0-9+.-]*:)/i.test(h) ? h : new URL(/** @type {HTMLAnchorElement} */ (a).href).pathname;
+    }))],
     // A link to a part of this page whose id isn't on it (a section that is on another page now) goes nowhere.
     noTarget: [...new Set([...document.querySelectorAll('#article a[href^="#"]')].filter((a) => !a.closest('[data-site-demo]') && a.getAttribute('href').length > 1
       && !document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))).map((a) => a.getAttribute('href')))],
@@ -619,7 +631,10 @@ if (!only || only.has('Accordion')) {
     const seen = await w.page.evaluate(() => ({
       h1: [...document.querySelectorAll('main h1')].map((h) => h.textContent.trim()),
       broken: document.querySelectorAll('.site-broken').length,
-      links: [...new Set([...document.querySelectorAll('main a[href]')].map((a) => a.getAttribute('href')))],
+      links: [...new Set([...document.querySelectorAll('main a[href]')].map((a) => {
+        const h = a.getAttribute('href');
+        return /^(?:\/|#|\?|[a-z][a-z0-9+.-]*:)/i.test(h) ? h : new URL(/** @type {HTMLAnchorElement} */ (a).href).pathname;
+      }))],
     }));
     const inScreen = await screens.count() ? await screens.first().contentFrame().locator('.site-broken').count() : 0;
     t(`${at} draws with no error`, !w.errors.length && !seen.broken && !inScreen, [...w.errors.slice(0, 3), seen.broken || inScreen ? 'part of the page shows an error instead of its content' : ''].filter(Boolean).join(' | '));

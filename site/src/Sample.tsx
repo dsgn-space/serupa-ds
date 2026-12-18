@@ -31,7 +31,7 @@ export function InviteCard({ headingLevel = 3 }: { headingLevel?: 2 | 3 | 4 }) {
   return <Card>
     <CardHeader headingLevel={headingLevel} title="Invite a teammate" />
     <CardBody className="flex flex-col gap-4">
-      <Field label="Work email" hint="We’ll send them a link to join."><Input type="email" defaultValue="sari@northwind.example" autoComplete="off" /></Field>
+      <Field label="Work email" hint="We’ll send them a link to join."><Input type="email" defaultValue="sari@acme.example" autoComplete="off" /></Field>
       <Field label="Role"><SegmentedControl defaultValue="editor" fullWidth options={[{ value: 'viewer', label: 'Viewer' }, { value: 'editor', label: 'Editor' }, { value: 'admin', label: 'Admin' }]} /></Field>
       <Switch defaultChecked>Email them a weekly summary</Switch>
     </CardBody>

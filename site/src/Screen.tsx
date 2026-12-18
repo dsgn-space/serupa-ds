@@ -28,7 +28,7 @@ export function Screen({ story, device = DEVICES[2]!, title, address }: { story:
   return <div className="site-screen" style={{ maxInlineSize: device.width }}>
     <div className="site-screen__bar" aria-hidden="true">
       <span className="site-screen__dots"><span /><span /><span /></span>
-      <span className="site-screen__address">{address ?? 'northwind.example'}</span>
+      <span className="site-screen__address">{address ?? 'acme.example'}</span>
     </div>
     <div ref={view} className="site-screen__view" style={{ blockSize: Math.round(device.height * scale) }}>
       <iframe className="site-screen__page" title={title} src={href(`/frame/${id}`)} loading="lazy"

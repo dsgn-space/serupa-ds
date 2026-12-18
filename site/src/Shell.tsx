@@ -13,6 +13,9 @@ import { SkipLink } from '../../src/components/SkipLink/SkipLink';
 import { pages, sectionOf, sections, type NavSection } from './pages';
 import { navigate, usePath } from './router';
 import { ThemeControls } from './theme';
+import { registerSiteIcons } from './icons';
+
+registerSiteIcons();
 
 // Every page, for the search: its section is its group, and its summary shows under the name and finds it by what it does.
 const commands: Command[] = [

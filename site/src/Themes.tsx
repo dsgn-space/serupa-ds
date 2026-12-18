@@ -26,7 +26,7 @@ export function Themes() {
       <header className="site-title">
         <p className="site-eyebrow">Theming</p>
         <Heading level={1} className="site-h1">Every theme, side by side</Heading>
-        <p className="site-lead">The same components and the same markup in every panel. Only the brand color differs, and each theme meets WCAG 2.2 AA on its own.</p>
+        <p className="site-lead">The same components and the same markup in every panel. Only the brand color differs. Each theme meets WCAG 2.2 AA on its own, but for one accepted exception: the white label on a filled button in the bright brands (orange, amber, lime, green, emerald, teal, cyan, sky and pink) is under 4.5:1. The <Link href="/foundations/contrast-matrix">contrast matrix</Link> has every ratio.</p>
       </header>
       <div className="site-themes__axes">
         {SHARED.map((a) => <Field key={a.key} label={a.label}>

@@ -6,7 +6,7 @@ The source of the Foundations pages in Storybook (`docs/foundations/*.mdx` show 
 
 | Group | Families | Character |
 | --- | --- | --- |
-| Neutrals | `zinc`, `slate` | `zinc` is the neutral every alias uses; `slate` is a cooler gray for your own CSS. 18.0.0 removed `gray`, `neutral` and `stone`, which nothing used. |
+| Neutrals | `zinc`, `slate` | `zinc` is the neutral every alias uses; `slate` is a cooler gray for your own CSS. |
 | Warm | `red`, `orange`, `amber`, `yellow` | Errors, warnings, highlights. |
 | Greens | `lime`, `green`, `emerald`, `teal` | Success, positive states. |
 | Blues | `cyan`, `sky`, `blue`, `indigo` | Links, primary actions, info. |
@@ -14,7 +14,7 @@ The source of the Foundations pages in Storybook (`docs/foundations/*.mdx` show 
 
 ## Naming
 
-A palette step is a token, not a class: `var(--blue-500)` in your own CSS. The color classes are the roles (`bg-accent`, `text-fg-secondary`, `border-border`), white and black, because a role follows the theme and a palette step doesn't (17.0.0 removed `bg-blue-500` and the rest).
+A palette step is a token, not a class: `var(--blue-500)` in your own CSS. The color classes are the roles (`bg-accent`, `text-fg-secondary`, `border-border`), white and black, because a role follows the theme and a palette step doesn't.
 
 ## Using the shades
 
@@ -398,7 +398,7 @@ Background utilities, as classes in `bundle.css`. Backgrounds have no scale of t
 | background-repeat | `bg-repeat`, `bg-repeat-x`, `bg-repeat-y`, `bg-repeat-space`, `bg-repeat-round`, `bg-no-repeat` |
 | background-size | `bg-auto`, `bg-cover`, `bg-contain` |
 
-There are no gradient classes (17.0.0): write a gradient in your own CSS from the role tokens, `background: linear-gradient(in oklab to right, var(--accent), var(--info))`. OKLab keeps blends between hues bright instead of gray.
+There are no gradient classes: write a gradient in your own CSS from the role tokens, `background: linear-gradient(in oklab to right, var(--accent), var(--info))`. OKLab keeps blends between hues bright instead of gray.
 
 Rules of thumb:
 
@@ -508,7 +508,7 @@ Rules of thumb:
 
 ## Effects
 
-Effect utilities, as classes in `bundle.css`. Box shadows are tokens in the `shadow` group; the opacity classes hold their numbers, since there are no opacity tokens. There are no mask, blend-mode, text-shadow or inner-shadow classes (17.0.0): write those properties in your own CSS.
+Effect utilities, as classes in `bundle.css`. Box shadows are tokens in the `shadow` group; the opacity classes hold their numbers, since there are no opacity tokens. There are no mask, blend-mode, text-shadow or inner-shadow classes: write those properties in your own CSS.
 
 **Shadow names.** `shadow-2xs` → `shadow-xs` → `shadow-sm` → `shadow-md` → `shadow-lg` → `shadow-xl` → `shadow-2xl`, all black at 5–25% opacity. Earlier versions of this system used other names: the old `shadow-sm` is now `shadow-xs` (Button uses it, so buttons look the same), and the old bare `shadow` is now `shadow-sm`. `shadow` still works, and `shadow-inner` draws an inner shadow.
 
@@ -568,7 +568,7 @@ In forced-colors mode, backgrounds and shadows are replaced, so only the edge su
 
 ## Filters
 
-There are no filter classes (17.0.0 removed `blur-*`, `brightness-*`, `grayscale`, `drop-shadow-*`, `backdrop-*` and the rest: nothing in the system used them). The scales are still tokens in the `filters` group, for your own CSS:
+There are no filter classes (`blur-*`, `brightness-*`, `grayscale`, `drop-shadow-*`, `backdrop-*`). The scales are still tokens in the `filters` group, for your own CSS:
 
 ```css
 .frosted { background: color-mix(in oklab, var(--bg-raised) 70%, transparent); backdrop-filter: blur(var(--blur-md)) saturate(150%); }
@@ -602,7 +602,7 @@ Rules of thumb:
 
 ## Transforms
 
-The translate classes, as classes in `bundle.css`, use the spacing scale. They set the CSS `translate` property, so they don't clash with a `rotate` or `scale` of your own. 17.0.0 removed the rotate, scale, skew, perspective, origin and zoom classes (nothing in the system used them); the scales are still tokens in the `transforms` group, for your own CSS (`rotate: var(--rotate-45)`).
+The translate classes, as classes in `bundle.css`, use the spacing scale. They set the CSS `translate` property, so they don't clash with a `rotate` or `scale` of your own. There are no rotate, scale, skew, perspective, origin or zoom classes; the scales are still tokens in the `transforms` group, for your own CSS (`rotate: var(--rotate-45)`).
 
 | Property | Classes | Tokens |
 | --- | --- | --- |
@@ -994,7 +994,7 @@ Two kinds of layout change get a direction:
 **Scales.** These are what the duration roles point at, and what utility classes use.
 
 - **Duration:** `duration-0`, `75`, `100`, `150`, `200`, `300`, `500`, `700`, `1000`, `1200` (ms).
-- **Easing:** no scale: the roles above (`ease-enter` to `ease-celebrate`) and `ease-linear` are every easing token and `ease-*` class. 15.x had a scale of raw curves too (`ease-in-out`, `ease-out-quart`, `ease-spring-snappy` and the rest); 16.0.0 removed them, and `serupa-migrate` moves each to the role with its curve.
+- **Easing:** no scale: the roles above (`ease-enter` to `ease-celebrate`) and `ease-linear` are every easing token and `ease-*` class. `serupa-migrate` moves a raw curve from an older version (`ease-in-out`, `ease-out-quart`) to the role with its curve.
 - **Delay:** `delay-0` to `delay-1000`, in the same steps as duration, plus `delay-50` for a stagger step.
 
 **Transition properties**: `transition` (the default set: colors, outline and gradient stops, opacity, shadow, transform and translate/scale/rotate, filters, and discrete properties like `display`), `transition-colors`, `transition-opacity`, `transition-shadow`, `transition-transform`, `transition-all`, `transition-none`. Each animates at `duration-150` with `ease-move` unless a `duration-*` or `ease-*` class says otherwise, whatever the class order; `duration-initial` and `ease-initial` go back to those defaults. Name the properties you animate; avoid `transition-all` in components because it also animates layout.
