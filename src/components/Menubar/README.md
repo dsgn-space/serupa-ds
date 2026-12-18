@@ -118,5 +118,5 @@ Each is an optional override: set it on the page, a container or one Menubar. Th
 | `--menubar-padding` | `spacing-1` | Space inside the bar, on every side (4px). |
 | `--menubar-gap` | `spacing-1` | Space between the menus' names (4px). |
 | `--menubar-item-padding-x` | `spacing-3` | Space each side of a menu's name (12px). |
-| `--menubar-item-height` | `control-height-sm` | A menu name's height (32px). |
+| `--menubar-item-height` | `control-height-sm` | A menu name's height (24px). |
 <!-- token-table:end -->

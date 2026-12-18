@@ -71,7 +71,7 @@
   box-shadow: var(--navbar-menu-shadow, var(--elevation-overlay));
   opacity: 1; transition: opacity var(--motion-enter-sm) var(--ease-enter);
 }
-@starting-style { .srp-navbar__menu-panel:not([hidden]) { opacity: 0; } }
+@starting-style { .srp-navbar__menu-panel:not([hidden]):not([data-instant]) { opacity: 0; } }   /* from the keyboard (data-instant, KW1) it's there at once */
 .srp-navbar__menu-panel[hidden] { display: none; }
 .srp-navbar__menu-inner { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--spacing-56), 1fr)); gap: var(--spacing-6); }
 .srp-navbar__menu-title { margin-block-end: var(--spacing-2); padding-inline: var(--spacing-3); color: var(--navbar-menu-title-text, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-semibold); }

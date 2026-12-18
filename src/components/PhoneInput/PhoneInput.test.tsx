@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent, page } from 'vitest/browser';
-import { THEMES, contrast, css, color, press } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, css, color, press, withMotion } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { Field } from '../Field/Field';
@@ -38,6 +38,24 @@ afterEach(() => { expect(errors).not.toHaveBeenCalled(); errors.mockRestore(); }
 const Wrap = ({ children }: { children: React.ReactNode }) => <SerupaProvider locale="en-US"><div style={{ width: '320px', display: 'flex', flexDirection: 'column', gap: '12px' }}>{children}</div></SerupaProvider>;
 
 describe('PhoneInput', () => {
+  // The country list opened and closed with no motion while Combobox's, TimePicker's and Menu's fade and grow.
+  test('the country list fades in and grows from the edge facing the field, and fades out with its countries still in it; from the keyboard it comes and goes at once (KW1)', async () => {
+    await withMotion(async () => {
+      await render(<Wrap><button id="mo-out">out</button><PhoneInput id="mo" aria-label="Phone" defaultCountry="ID" /></Wrap>);
+      const pop = () => box('mo').querySelector<HTMLElement>('[popover]')!;   // the list's layer
+      const moves = () => pop().getAnimations().filter((a) => a instanceof CSSTransition).map((a) => (a).transitionProperty).filter((x) => x === 'opacity' || x === 'scale').sort();
+      await userEvent.click(menu('mo'));
+      expect([moves(), pop().dataset.side, css(pop()).transformOrigin.split(' ')[1]]).toEqual([['opacity', 'scale'], 'bottom', '0px']);
+      await settled();
+      await userEvent.click(document.getElementById('mo-out')!);
+      expect([pop().hidden, moves(), pop().querySelectorAll('[role=option]').length > 0]).toEqual([true, ['opacity', 'scale'], true]);
+      await settled();
+      expect(pop().querySelectorAll('[role=option]').length).toBe(0);
+      menu('mo').focus();
+      await userEvent.keyboard('{ArrowDown}');
+      expect([pop().hidden, moves()]).toEqual([false, []]);
+    });
+  });
   test('a country held down in the list fills one step past the highlight (pressed), as a Combobox option does', async () => {
     await render(<Wrap><PhoneInput id="hp" aria-label="Phone" defaultCountry="ID" /></Wrap>);
     const o = (await options('hp')).find((x) => x.dataset.value === 'ID')!;   // the picked one, scrolled into view as the list opens

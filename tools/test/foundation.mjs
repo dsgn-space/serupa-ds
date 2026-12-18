@@ -295,6 +295,37 @@ for (const c of fs.readdirSync(path.join(P, 'src/components'))) {
 }
 check('component tokens: none under 3:1 on the page in every theme says it is 3:1', !softClaims.length, softClaims.join('; '));
 
+// A component token's description that gives its default in pixels, "(32px)", gives what the default is: Menubar's
+// item height said 32px after control-height-sm became 24px. A description that works a size out ("Unset, they nest
+// in the list's…") or names another value to set ("set it to…") isn't the default's, and is left alone.
+const cssDefault = {};
+for (const m of read('tokens.css').matchAll(/--([a-z0-9-]+(?:\\\.[0-9]+)?):\s*([^;]+);/g)) { const name = m[1].replaceAll('\\', ''); if (!(name in cssDefault)) cssDefault[name] = m[2].trim(); }   // tokens.css writes spacing-1\.5; the token is spacing-1.5
+const pxOf = (ref, depth = 0) => {
+  const v = depth > 10 ? null : cssDefault[ref];
+  if (v == null) return null;
+  const r = /^var\(--([^,)]+)\)$/.exec(v); if (r) return pxOf(r[1].replaceAll('\\', ''), depth + 1);
+  const n = /^(-?[\d.]+)(px|rem)$/.exec(v); return n ? (n[2] === 'rem' ? +n[1] * 16 : +n[1]) : v === '0' ? 0 : null;
+};
+const sizeClaims = [];
+for (const c of fs.readdirSync(path.join(P, 'src/components'))) {
+  const dir = path.join('src/components', c);
+  if (!fs.statSync(path.join(P, dir)).isDirectory()) continue;
+  for (const j of fs.readdirSync(path.join(P, dir)).filter((x) => x.endsWith('.tokens.json'))) {
+    const walk = (o, k) => {
+      if (!o || typeof o !== 'object') return;
+      const ref = o.$type === 'dimension' && /^\{[a-z]+\.(.+)\}$/.exec(o.$value ?? '')?.[1];
+      const said = [...(o.$description ?? '').matchAll(/\((\d+(?:\.\d+)?)px\)/g)].map((m) => +m[1]);
+      if (ref && said.length === 1 && !/unset|set it to|nest/i.test(o.$description)) {
+        const v = pxOf(ref);
+        if (v != null && v !== said[0]) sizeClaims.push(`${c} ${k}: says ${said[0]}px, ${o.$value} is ${v}px`);
+      }
+      for (const [kk, v] of Object.entries(o)) if (!kk.startsWith('$')) walk(v, kk);
+    };
+    walk(JSON.parse(read(path.join(dir, j))), '');
+  }
+}
+check('component tokens: a size in pixels in a description is the default\'s', !sizeClaims.length, sizeClaims.join('; '));
+
 // 9. responsive variants use the breakpoint tokens
 const SCR = Object.fromEntries(groups.layout.tokens.filter((x) => x.name.startsWith('screen-')).map((x) => [x.name.slice(7), x.value]));
 const badBp = [...css.matchAll(/@media \(min-width: ([0-9a-z.]+)\) \{ \.([a-z0-9]+)\\:/g)].filter((m) => SCR[m[2]] !== m[1]).map((m) => `${m[2]}: at ${m[1]}, token says ${SCR[m[2]]}`);

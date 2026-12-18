@@ -574,6 +574,21 @@ describe('NavbarMenu (RU14)', () => {
   const button = (name: string) => page.getByRole('button', { name, exact: true });
   const expanded = (name: string) => button(name).element().getAttribute('aria-expanded');
 
+  // The panel faded in from the keyboard too, while Menu's, Popover's and every list's are there at once from a key.
+  test('a press fades the panel in; Enter or Space on the button shows it at once, with no motion (KW1)', async () => withMotion(async () => {
+    await render(<Mega />);
+    const panel = () => document.getElementById(button('Products').element().getAttribute('aria-controls')!)!;
+    const fades = () => panel().getAnimations().filter((a) => a instanceof CSSTransition && (a).transitionProperty === 'opacity').length;
+    await userEvent.click(button('Products').element());
+    expect([expanded('Products'), fades()]).toEqual(['true', 1]);
+    await userEvent.click(button('Products').element());
+    await expect.poll(() => expanded('Products')).toBe('false');
+    (button('Products').element() as HTMLElement).focus();
+    await userEvent.keyboard('{Enter}');
+    expect([expanded('Products'), fades(), css(panel()).opacity]).toEqual(['true', 0, '1']);
+    await away();
+  }));
+
   test('active: the menu button says it holds the current page, with aria-current="true" (GR297)', async () => {
     await render(<><Navbar brand={<a href="#home">Serupa</a>}>
       <NavbarMenu label="Products" current><NavbarMenuLink href="#alerts" current>Alerts</NavbarMenuLink></NavbarMenu>
