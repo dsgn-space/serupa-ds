@@ -22,7 +22,7 @@ import chartTokens from '../src/components/Chart/chart.tokens.json';
 import { majorsIn, upcomingMajor, type Major } from './upgrades';
 import { transformsAfter } from '../bin/migrate/transforms.mjs';
 import acr from './acr.json';
-import { changesFor } from './changes';
+import type { Change } from './changes';
 import { labelWord } from './labelWord';
 import since from './since.json';
 import { sinceText, type Since } from './since';
@@ -148,15 +148,25 @@ function useLoaded<T>(load: () => Promise<T>): T | null {
   return data;
 }
 const loadChangelog = () => import('../CHANGELOG.md?raw').then((m) => m.default);
-const loadTests = () => import('./generated/tested').then((m) => m.componentTests);
+// A component's test names and its changelog entries, one small file a component (tools/build/registry.mjs): its page
+// loads that, not every component's tests and the whole changelog.
+type ComponentExtras = { tests: { group: string; tests: string[] }[]; changes: Change[] };
+const extras = new Map<string, () => Promise<ComponentExtras | null>>();
+const loadExtras = (name: string) => {
+  let load = extras.get(name);
+  if (!load) {
+    load = () => (import(`./generated/component/${name}.json`) as Promise<{ default: ComponentExtras }>).then((m) => m.default, () => null);
+    extras.set(name, load);
+  }
+  return load;
+};
 // Other names, label uses, component tokens and waiting changesets: some 480 KB only a few sections show.
 const loadFacts = () => import('./generated/facts');
 
 /** What changed in a component, release by release (134): the CHANGELOG.md entries that name it, newest first, the
  * latest few open and the rest folded away. */
 export function ComponentChanges({ name }: { name: string }) {
-  const changelog = useLoaded(loadChangelog);
-  const all = changelog ? changesFor(name, changelog) : [];
+  const all = useLoaded(loadExtras(name))?.changes ?? [];
   if (!all.length) return null;
   const SHOWN = 5;
   const md = (list: typeof all) => list.map((c) => `- **${c.version}**${c.kind ? ` (${c.kind.toLowerCase()})` : ''}: ${c.text}`).join('\n');
@@ -178,8 +188,7 @@ const plainName = (t: string) => t.replace(/\s*\((?:[A-Z]{0,3}\d+[a-z]?(?:,\s*)?
 /** What a component's tests check (131), by their names, read from its <Name>.test.tsx when the docs are built, so
  * the list is the suite and can't promise more than it runs. Closed by default: it's long, and for the curious. */
 export function TestedBehavior({ name }: { name: string }) {
-  const tests = useLoaded(loadTests);
-  const groups = tests?.[name] || [];
+  const groups = useLoaded(loadExtras(name))?.tests ?? [];
   const count = groups.reduce((n, g) => n + g.tests.length, 0);
   if (!count) return null;
   return <section className="sb-tested" aria-labelledby={`tested-${name}`}>

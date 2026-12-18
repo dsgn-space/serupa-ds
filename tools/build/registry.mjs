@@ -6,8 +6,11 @@
 //   components.css   @import of each <Name>.css, in the order of src/styles/cascade.txt, then the rest A to Z
 //   status.ts        each component that isn't stable (alpha, beta or deprecated, from the doc comment on its
 //                    export), for the docs pages
-//   tested.ts        each component's test names, grouped as its <Name>.test.tsx groups them, for the "What the
-//                    tests check" part of its docs page (docs/blocks.tsx)
+//   component/<Name>.json  in docs/generated/: each component's test names, grouped as its <Name>.test.tsx groups
+//                    them, and the CHANGELOG.md entries that name it, for the "What the tests check" and "Changes" parts
+//                    of its docs page (docs/blocks.tsx). One file a component, so its page loads its own few KB rather
+//                    than every component's tests and the whole changelog (1 MB together, the site audit of
+//                    16 December 2026)
 //   pages.ts         in docs/generated/ too: each component's docs page id, which every docs page reads to link
 //                    component names (docs/blocks.tsx)
 //   facts.ts         in docs/generated/ too: each component's other names, label uses and tokens, and the waiting
@@ -22,6 +25,7 @@
 // agents' skill (skills/serupa/SKILL.md) gets the same index as a plain list, at the same times.
 import fs from 'node:fs';
 import path from 'node:path';
+import { changesFor } from '../../docs/changes.ts';
 
 const HERE = import.meta.dirname;
 const ROOT = path.resolve(HERE, '..', '..');
@@ -178,10 +182,13 @@ export function buildRegistry(root = ROOT) {
     // Indonesian words to every project that never imports idLabels.
     + `export const componentEn: ComponentLabels = /* @__PURE__ */ Object.assign({}, ${worded.map((n) => `${n}.en`).join(', ')});\n`
     + `export const componentId: ComponentLabels = /* @__PURE__ */ Object.assign({}, ${worded.map((n) => `${n}.id`).join(', ')});\n`);
-  // For the docs pages too: what each component's tests check, by their names (131).
-  write(path.join(root, 'docs', 'generated', 'tested.ts'), BANNER
-    + '/** Each component\'s tests by name, in groups as its <Name>.test.tsx has them (describe blocks). */\n'
-    + `export const componentTests: Record<string, { group: string; tests: string[] }[]> = ${JSON.stringify(Object.fromEntries(all.map((n) => [n, testNames(n, root)])), null, 1)};\n`);
+  // For the docs pages too: what each component's tests check, by their names, and its changes, a file each.
+  const changelog = fs.existsSync(path.join(root, 'CHANGELOG.md')) ? fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8') : '';
+  const each = path.join(root, 'docs', 'generated', 'component');
+  fs.mkdirSync(each, { recursive: true });
+  for (const f of fs.readdirSync(each)) if (!all.includes(f.replace(/\.json$/, ''))) fs.rmSync(path.join(each, f));
+  for (const n of all) write(path.join(each, `${n}.json`), JSON.stringify({ tests: testNames(n, root), changes: changesFor(n, changelog) }) + '\n');
+  fs.rmSync(path.join(root, 'docs', 'generated', 'tested.ts'), { force: true });
   // For the docs pages (docs/blocks.tsx), not the package: each component that isn't stable, and its status.
   const unstable = all.map((n) => [n, status(n, root)]).filter(([, st]) => st !== 'stable');
   // In docs/generated/, not src/: nothing in the package reads it.
