@@ -491,9 +491,9 @@ describe('DateRangePicker: another calendar system (RX9)', () => {
     await render(<form><DateRangePicker data-testid="rst" aria-label="Stay" locale="en-US" /><button type="reset">Reset</button></form>);
     await userEvent.fill(fields('rst')[0]!, 'nope');
     await userEvent.keyboard('{Enter}');
-    expect(document.querySelector('.srp-input-rejected')).not.toBeNull();
+    expect(document.querySelector('[id$="-rejected"]')).not.toBeNull();
     await userEvent.click(page.getByRole('button', { name: 'Reset' }));
-    await expect.poll(() => document.querySelector('.srp-input-rejected')).toBeNull();
+    await expect.poll(() => document.querySelector('[id$="-rejected"]')).toBeNull();
   });
 
   test('a year before 1000 shows with four digits and reads back as that year: the arrows move from it', async () => {

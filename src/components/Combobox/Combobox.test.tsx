@@ -1354,7 +1354,7 @@ describe('Combobox: a list scrolled to its end', () => {
     await expect.poll(() => st('cl').open).toBe('true');
     await userEvent.fill(el('cl'), 'ban');
     await expect.poll(() => popOf('cl').querySelectorAll('[role=option]').length).toBe(1);
-    await userEvent.click(el('cl').closest('[data-component=combobox]')!.querySelector<HTMLButtonElement>('.srp-combobox__clear')!);
+    await userEvent.click(page.getByRole('button', { name: /^Clear/ }));
     await expect.poll(() => popOf('cl').querySelectorAll('[role=option]').length).toBe(3);
   });
 

@@ -98,7 +98,7 @@ describe('Splitter server HTML under a strict Content Security Policy (GR12)', (
     document.body.appendChild(host);
     const wm = <Watermark id="wm" text="Confidential"><p>Report</p></Watermark>;
     host.innerHTML = renderToString(wm);
-    const mark = () => host.querySelector<HTMLElement>('.srp-watermark__mark')!;
+    const mark = () => host.querySelector<HTMLElement>('[aria-hidden="true"]')!;
     expect(mark().style.getPropertyValue('--srp-watermark-image')).toBe('');   // the policy holds
     let root: Root | undefined;
     flushSync(() => { root = hydrateRoot(host, wm); });

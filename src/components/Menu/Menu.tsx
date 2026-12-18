@@ -107,6 +107,7 @@ function MenuRender({ ref, ...props }: MenuProps & React.RefAttributes<HTMLDivEl
   // Focus goes back to the button once the menu has closed: an app that keeps a controlled menu open keeps it there.
   const refocus = React.useRef(false);
   const close = React.useCallback((reason: OpenChangeReason, focusTrigger: boolean) => { refocus.current = focusTrigger; set(false, reason); }, [set]);
+  // every render: a close sets refocus, and whether the menu closed is known only once that render is on the page.
   useIsoLayoutEffect(() => {
     if (!refocus.current) return;
     refocus.current = false;

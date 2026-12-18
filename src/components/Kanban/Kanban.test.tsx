@@ -439,7 +439,7 @@ describe('Kanban', () => {
     expect(handle('Alpha').element().getAttribute('aria-pressed')).toBe('true');
     removeAlpha();
     await expect.poll(() => document.querySelector('[data-key="a"]')).toBeNull();
-    await expect.poll(() => document.querySelector('.srp-kanban--moving')).toBeNull();
+    await expect.poll(() => document.querySelector('[aria-pressed="true"]')).toBeNull();
     const h = handle('Bravo').element(), a = h.getBoundingClientRect(), b = document.querySelectorAll('ul[role=list]')[2]!.getBoundingClientRect();
     h.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerId: 9, clientX: a.x + 4, clientY: a.y + 4 }));
     for (let i = 1; i <= 5; i++) window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 9, clientX: a.x + 4 + (b.x + 40 - a.x) * i / 5, clientY: a.y + 4 + (b.y + 10 - a.y) * i / 5 }));

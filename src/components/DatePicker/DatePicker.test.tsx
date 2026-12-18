@@ -433,9 +433,9 @@ describe('DatePicker: another calendar system (RX9)', () => {
   test('a form reset takes away the note about typed text that wasn\'t accepted', async () => {
     await render(<form><DatePicker id="dprst" aria-label="Due" locale="en-US" /><button type="reset">Reset</button></form>);
     await type('dprst', 'nope');
-    expect(document.querySelector('.srp-input-rejected')).not.toBeNull();
+    expect(document.querySelector('[id$="-rejected"]')).not.toBeNull();
     await userEvent.click(page.getByRole('button', { name: 'Reset' }));
-    await expect.poll(() => document.querySelector('.srp-input-rejected')).toBeNull();
+    await expect.poll(() => document.querySelector('[id$="-rejected"]')).toBeNull();
   });
 
   test('opened again with Alt+ArrowDown while it is still fading out, focus goes into the calendar', async () => {
