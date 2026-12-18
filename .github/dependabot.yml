@@ -13,6 +13,11 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 10
+    ignore:
+      # Storybook 11's builder docgen accepts only ^0.7.0 and refuses to start with 0.9 (SB_CORE-COMMON_0035).
+      # Lift this when Storybook moves its range, or when the config drops builder docgen.
+      - dependency-name: "@joshwooding/vite-plugin-react-docgen-typescript"
+        versions: [">=0.8.0"]
     groups:
       npm:
         patterns: ["*"]
