@@ -42,7 +42,7 @@ describe('PhoneInput', () => {
   test('the country list fades in and grows from the edge facing the field, and fades out with its countries still in it; from the keyboard it comes and goes at once (KW1)', async () => {
     await withMotion(async () => {
       await render(<Wrap><button id="mo-out">out</button><PhoneInput id="mo" aria-label="Phone" defaultCountry="ID" /></Wrap>);
-      const pop = () => document.querySelector<HTMLElement>('.srp-phone-input__popup')!;
+      const pop = () => box('mo').querySelector<HTMLElement>('[popover]')!;   // the list's layer
       const moves = () => pop().getAnimations().filter((a) => a instanceof CSSTransition).map((a) => (a).transitionProperty).filter((x) => x === 'opacity' || x === 'scale').sort();
       await userEvent.click(menu('mo'));
       expect([moves(), pop().dataset.side, css(pop()).transformOrigin.split(' ')[1]]).toEqual([['opacity', 'scale'], 'bottom', '0px']);
