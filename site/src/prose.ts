@@ -8,6 +8,8 @@ const CODE = /```[\s\S]*?```|~~~[\s\S]*?~~~|(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n)[\s\
 // (axe's aria-required-children). And a scheme on its own, the "https://" a field's prefix shows, keeps its slashes as
 // text rather than becoming a link to https://%22.
 const tidy = (part: string) => part.replace(/^[ \t]*<!--[\s\S]*?-->[ \t]*(?:\n|$)/gm, '').replace(/<!--[\s\S]*?-->/g, '')
+  // One left open (no "-->") stays text, rather than hiding the rest of the page.
+  .replace(/<!--/g, '&lt;!--')
   .replace(/\b(https?):\/\/(?![\w%[-])/g, '$1:\\/\\/');
 const escape = (part: string, none: boolean) => tidy(part).replace(/<(?=\/?([A-Za-z][\w.-]*))/g, (lt, tag: string) => (!none && HTML.has(tag) ? lt : '&lt;'));
 export function proseTags(text: string, none: boolean): string {
