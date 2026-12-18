@@ -43,3 +43,26 @@ export const Inverse: Story = {
 
 // The stress story (G14): many lines in a narrow column.
 export const Overflow: Story = { args: { lines: 20 }, render: (args) => <div style={{ width: 120 }}><Skeleton {...args} /></div> };
+
+// Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+/** Do: match the shape of what's coming, and label one skeleton while the rest stay decorative. */
+export const DoMatchLayout: Story = {
+  name: 'Do: match the layout and label one skeleton',
+  render: () => (
+    <div className="flex items-center gap-3" style={{ maxWidth: 360 }} aria-busy="true">
+      <Skeleton shape="circle" size="lg" delay={0} label="" />
+      <Skeleton lines={2} delay={0} label="Loading profile" />
+    </div>
+  ),
+};
+/** Don't: stack unrelated blocks with repeated labels. */
+export const DontGenericBars: Story = {
+  tags: ['!visual'],
+  name: "Don't: generic bars with repeated labels",
+  render: () => (
+    <div className="flex flex-col gap-3" style={{ maxWidth: 360 }}>
+      <Skeleton shape="rect" delay={0} />
+      <Skeleton lines={4} delay={0} />
+    </div>
+  ),
+};

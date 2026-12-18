@@ -186,3 +186,16 @@ export const LongText: Story = {
     </>,
   },
 };
+
+// Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+/** Do: say what's wrong and how to fix it, on the field and in the summary. */
+export const DoActionableErrors: Story = {
+  name: 'Do: actionable error messages',
+  args: { errors: { name: 'Enter your full name', email: 'Enter an email address like name@example.com' } },
+};
+/** Don't: vague messages that tell people nothing about how to fix the answer. */
+export const DontVagueErrors: Story = {
+  tags: ['!visual'],
+  name: "Don't: vague error messages",
+  args: { errors: { name: 'Required', email: 'Invalid input' } },
+};
