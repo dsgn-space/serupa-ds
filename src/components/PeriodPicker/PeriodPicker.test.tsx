@@ -379,3 +379,18 @@ describe('PeriodPicker: the 18 December audit and bug hunt', () => {
     expect(input().value).toBe('2026-Q4');
   });
 });
+
+describe('PeriodPicker: a controlled close where the app moves focus', () => {
+  test('the app closes it and focuses another field: focus stays on that field', async () => {
+    function App() {
+      const [open, setOpen] = React.useState(true);
+      const other = React.useRef<HTMLInputElement>(null);
+      return <EnUS><PeriodPicker aria-label="M" defaultValue="2025-05" open={open} onOpenChange={(o) => { setOpen(o); if (!o) other.current?.focus(); }} /><input ref={other} aria-label="Next" /></EnUS>;
+    }
+    await render(<App />);
+    (page.getByRole('button', { name: 'May 2025' }).element() as HTMLElement).focus();
+    await userEvent.keyboard('{Escape}');
+    await settle();
+    expect(document.activeElement).toBe(page.getByRole('textbox', { name: 'Next' }).element());
+  });
+});

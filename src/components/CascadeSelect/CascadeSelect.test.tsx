@@ -509,3 +509,18 @@ describe('CascadeSelect: the 18 December audit and bug hunt', () => {
     expect(look(b!)).toEqual(look(c!));
   });
 });
+
+describe('CascadeSelect: a controlled close where the app moves focus', () => {
+  test('the app closes it and focuses another field: focus stays on that field', async () => {
+    function App() {
+      const [open, setOpen] = React.useState(true);
+      const other = React.useRef<HTMLInputElement>(null);
+      return <><CascadeSelect aria-label="Wilayah" options={regions} defaultValue={['jabar', 'bandung', 'coblong']} open={open} onOpenChange={(o) => { setOpen(o); if (!o) other.current?.focus(); }} /><input ref={other} aria-label="Next" /></>;
+    }
+    await render(<App />);
+    (page.getByRole('option', { name: 'Coblong' }).element() as HTMLElement).focus();
+    await userEvent.keyboard('{Escape}');
+    await settle();
+    expect(document.activeElement).toBe(page.getByRole('textbox', { name: 'Next' }).element());
+  });
+});
