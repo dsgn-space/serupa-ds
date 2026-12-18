@@ -131,7 +131,7 @@
       "item-height": {
         "$type": "dimension",
         "$value": "{sizing.control-height-sm}",
-        "$description": "A menu name's height (32px).",
+        "$description": "A menu name's height (24px).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--menubar-item-height"

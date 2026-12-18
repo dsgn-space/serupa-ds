@@ -24,6 +24,7 @@ import { announce } from '../../internal/announce';
 import { announcePause } from '../../internal/timing';
 import { displayNumber } from '../../internal/numbers';
 import { useAnchoredLayer } from '../../internal/useAnchoredLayer';
+import { useExit } from '../../internal/useExit';
 import { en as listWords } from '../Combobox/labels';
 
 /** What onValueChange reports with the E.164 number. */
@@ -250,6 +251,7 @@ function PhoneInputRender({ ref, ...props }: PhoneInputProps & React.RefAttribut
     if (back === 'field' && input.current) input.current.focus();
   };
   const choose = (c: PhoneCountry) => { commit(typed, c, true); close('field'); };
+  const exit = useExit(open, pop);   // the list fades out with its countries in it, as TimePicker's does
   useAnchoredLayer(open, pop, boxRef, { placement: 'bottom-start', offsetVar: '--srp-phone-input-offset', watch: shownList.length, inside: trigger,
     onOutside: () => setOpen(false), onFocusOutside: () => setOpen(false) });
   // Once the list is shown and placed: focus goes to its search field.
@@ -303,8 +305,8 @@ function PhoneInputRender({ ref, ...props }: PhoneInputProps & React.RefAttribut
       </button>
       <input autoComplete="tel" {...rest} aria-invalid={invalid || rest['aria-invalid']} ref={setRef} type="tel" inputMode="tel" className="srp-input__field" value={text} onChange={onChange} onKeyDown={onKeyDown} />
       {props.name ? <input type="hidden" name={props.name} form={props.form} value={toE164(shown, country)} disabled={rest.disabled} /> : null}
-      <div ref={pop} className="srp-phone-input__popup" {...{ popover: 'manual' }} hidden={!open || undefined} onMouseDown={(e) => e.stopPropagation()}>
-        {open ? (
+      <div ref={pop} className="srp-phone-input__popup" {...{ popover: 'manual' }} hidden={!open || undefined} inert={!open || undefined} data-instant={exit.instant ? '' : undefined} onMouseDown={(e) => e.stopPropagation()}>
+        {open || exit.leaving ? (
           <>
             <span className="srp-phone-input__search-box">
               <Icon icon={icons.Search} className="srp-phone-input__search-icon" />

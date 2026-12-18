@@ -13,6 +13,7 @@ import { useSettings } from '../../internal/provider';
 import * as icons from '../../material/builtin';
 import { activeIn } from '../../internal/root';
 import { useCloseWatcher } from '../../internal/closeWatcher';
+import { useExit } from '../../internal/useExit';
 import { TruncatedText } from '../TruncatedText/TruncatedText';
 import { onFontsLoaded } from '../../internal/fontsLoaded';
 
@@ -267,6 +268,9 @@ function NavbarMenuRender({ ref, ...props }: NavbarMenuProps & React.RefAttribut
   const set = React.useCallback((v: boolean) => { if (ctx) ctx.setMenu((was) => (v ? id : was === id ? null : was)); else setOwn(v); }, [ctx, id]);
   const root = React.useRef<HTMLDivElement | null>(null);
   const button = React.useRef<HTMLButtonElement>(null);
+  const panel = React.useRef<HTMLDivElement | null>(null);
+  // Opened from the keyboard, the panel is there at once, as Menu's and Popover's are (KW1); a press fades it in.
+  const exit = useExit(open, panel);
   // While open: a press outside it closes it, as a Popover does (focus stays where the press puts it), and so does
   // focus leaving it. Escape in it closes this panel only, the small-screen menu around it stays open, and focus goes
   // back to the button. Listened for on the element, not through JSX handlers on a <div>.
@@ -306,7 +310,7 @@ function NavbarMenuRender({ ref, ...props }: NavbarMenuProps & React.RefAttribut
         aria-current={props.current ? 'true' : undefined} aria-expanded={open} aria-controls={id} onClick={() => set(!open)}>
         {props.label}<Icon icon={icons.ExpandMore} className="srp-navbar__chevron" />
       </button>
-      <div id={id} className="srp-navbar__menu-panel" hidden={!open}>
+      <div ref={panel} id={id} className="srp-navbar__menu-panel" hidden={!open} data-instant={exit.instant ? '' : undefined}>
         <div className={cn('srp-navbar__menu-inner srp-container srp-container--padded', 'srp-container--' + (ctx ? ctx.size : 'xl'))}>{parts}</div>
       </div>
     </div>
