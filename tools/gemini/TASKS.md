@@ -1,16 +1,10 @@
-# Gemini's tasks
+# Docs, story and test backlog
 
-Gemini's own work, in its lane ([GEMINI.md](../../GEMINI.md)), most useful first. The focus is cleaning up and perfecting what exists, not building new things: no new components, patterns or pages unless Diki or Claude adds a task for one. Gemini picks from it and adds to it; Claude adds tasks too and reviews each pull request. Every task here belongs to Gemini alone: Claude threads don't do them themselves, so the two never do the same work.
+Docs, story, test and pattern work that is worth doing but belongs to no other thread, most useful first. Gemini used to take these; it now only audits and hunts bugs ([GEMINI.md](../../GEMINI.md)), so any Claude thread takes from here, batching tasks of one kind into one pull request.
 
-## How a task is claimed
-
-- **Pick the top task whose Claim is empty,** unless Diki names another. A task marked "From Claude:" goes first: a Claude thread is waiting on it.
-- **Before you start, look at the open pull requests** on GitHub. If one touches a component or pattern your task names, leave that one out of your batch, or pick another task: whoever has an open pull request on a component holds it until that pull request merges or closes.
-- **Claim it in your first push:** put `gemini/<branch>` in its Claim line, and open the pull request right after, so the claim is visible to everyone from the start.
-- **When it merges,** the task's box is `[x]` with the pull request number (you set both in the pull request itself).
-- A task Gemini can't finish without a file outside its lane goes back to an empty Claim, with a line saying what it needs.
-
-Gemini adds a task it finds in its lane at the end of the right section, in the pull request it found it in. Claude threads add tasks the same way and never edit a claimed one.
+- **Claim a task in your first push:** put your branch in its Claim line. When it merges, tick its box and add the pull request number.
+- **Before you start,** look at the open pull requests: one that touches a component your task names holds it until it merges.
+- **Add a task** you find at the end of the right section. A task marked "From Claude:" goes first: another thread is waiting on it.
 
 ## 1. Usage guides
 
@@ -36,7 +30,7 @@ Gemini adds a task it finds in its lane at the end of the right section, in the 
 
 ## 3. Tests
 
-- [ ] **Behavior tests for the thinnest test files:** IconTile and VisuallyHidden (4 tests each), Container, FabMenu, Illustration, PageSection and SplitButton (6 each). Write one `test()` for each row of the guide's keyboard table and each behavior its Behavior and Accessibility sections promise, found with `getByRole`. A test that fails on `main` shows a bug: keep it out of the pull request and report it under "Found outside my lane".
+- [ ] **Behavior tests for the thinnest test files:** IconTile and VisuallyHidden (4 tests each), Container, FabMenu, Illustration, PageSection and SplitButton (6 each). Write one `test()` for each row of the guide's keyboard table and each behavior its Behavior and Accessibility sections promise, found with `getByRole`. A test that fails on `main` shows a bug: fix it in a pull request of its own, starting from that test.
   Claim:
 - [ ] **The next seven:** Center, SidebarLayout (7 each), ContextualHelp, Highlight, Quote, ShowMore, SkipLink (8 each). Same rules.
   Claim:
@@ -56,17 +50,12 @@ Make what's already here better; build nothing new. Each pull request takes 4 to
 
 ## 5. Routine work
 
-Standing jobs with no box to tick: do one when its trigger comes up, between the tasks above. Each still goes through one pull request at a time.
-
-- **Your own review reports.** When your visual, keyboard and screen reader, or copy review finds something in your lane (a guide's wording, a missing story, a story that clips at 320px, a test that should exist), fix it yourself in your next pull request. Only what's outside your lane goes to Claude, as one list under "Found outside Gemini's lane" below.
-- **The nightly cross-browser issue.** When the issue "Nightly cross-browser failing" is open, take a first look: run each failing test in that browser (`SERUPA_BROWSER=firefox` or `webkit`), and comment once on the issue with the test, whether it fails on `main` for you, and whether the test assumes too much or the component has a bug. A test that assumes too much is yours to fix; a component bug is Claude's.
-- **Guide upkeep, weekly, 8 to 10 guides a pull request** in alphabetical order, starting where the last one stopped (write where in this line). Every link points at a component or page that exists, every example uses props the component still has, each "When not to use" bullet names its alternative, and one thing is called by one name across guides.
+- **Guide upkeep, 8 to 10 guides a pull request** in alphabetical order, starting where the last one stopped (write where in this line). Every link points at a component or page that exists, every example uses props the component still has, each "When not to use" bullet names its alternative, and one thing is called by one name across guides.
   Last stopped at:
-- **Indonesian words, read-only.** Read a few components' `labels.ts` a week for Indonesian that reads wrong or stiff, and list each with your suggested wording under "Found outside Gemini's lane". The labels ship in the package, so Claude changes them.
 
-## Found outside Gemini's lane
+## Found elsewhere
 
-Gaps Gemini found in Claude's files (component code, tokens, CI), for Claude threads to pick up. One line each: what, where, and the pull request it came up in.
+Gaps found in component code, tokens or CI while doing a task above, for the right thread to pick up. One line each: what, where, and the pull request it came up in.
 
 - `Toast` now has an `## Anatomy` section drawn from its `Anatomy` story, so `Toast` can be removed from `EXEMPT` in `tools/test/anatomy.mjs` (#2479).
 - `FormattedNumber` (`.srp-formatted-number__changed`) and `TruncatedText` (`.srp-truncated-text__start`) remain in `EXEMPT` in `tools/test/anatomy.mjs`: each CSS file has only that one `__part` class, and both are created dynamically in the browser (during an `animate` value change / after middle-cut measurement) rather than existing in initial server markup (`tools/test/anatomy.mjs` requires at least two parts present in `baseline-server/<Name>.html`) (#2479).

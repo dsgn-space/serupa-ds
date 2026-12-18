@@ -269,7 +269,7 @@ The setup action keeps npm's download cache and Chrome for Testing (`~/.cache/ms
 
 ## Gemini's lane
 
-`tools/gemini/` is for the second agent working on the repository ([GEMINI.md](../GEMINI.md)). `tools/gemini/TASKS.md` is the task list Claude writes for it, and `node tools/gemini/lane.mjs [base]` lists every file a branch changes outside Gemini's lane (docs, stories, tests and patterns) and exits 1 if there is one. Gemini runs it before each push, and the Claude thread that reviews a `gemini/…` pull request runs it before queueing it.
+`tools/gemini/` is for Gemini, the second agent, which audits the components and hunts bugs without changing anything ([GEMINI.md](../GEMINI.md)). `auditor.md` and `bug-hunter.md` are the prompts Diki starts its two chats with; `TASKS.md` is the backlog of docs, story and test work that any Claude thread takes from; and `node tools/gemini/lane.mjs [base]` lists every file a branch changes outside docs, stories, tests and patterns, for reviewing a `gemini/…` pull request from before Gemini stopped opening them.
 
 ## Releasing a version
 

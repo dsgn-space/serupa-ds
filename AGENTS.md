@@ -48,20 +48,12 @@ Releases are the Release workflow's job again: merging the Release pull request 
 
 ## Working beside Gemini
 
-Gemini works on the repository too, on its own, in its own lane: cleaning up and perfecting the docs, stories, tests and page patterns that exist ([GEMINI.md](GEMINI.md)). It picks and adds its tasks in `tools/gemini/TASKS.md` and opens its own pull requests; Claude keeps everything else, and reviews and queues Gemini's pull requests. So the two never do the same work:
+Gemini audits the components and hunts bugs, and Claude fixes what it finds ([GEMINI.md](GEMINI.md)). Gemini is read-only: it opens no pull requests and changes nothing on GitHub. Its prompts are `tools/gemini/auditor.md` and `tools/gemini/bug-hunter.md`, and Diki uploads each report to the project.
 
-- **Gemini is your helper: hand it the routine work.** A docs, story, test or pattern job you meet becomes a task in `tools/gemini/TASKS.md`, not a pull request of your own, unless it is part of a code change you're making anyway. Put one that blocks your own work at the top of its section, marked "From Claude:", and Gemini takes it next.
-- **A task in `tools/gemini/TASKS.md` is Gemini's.** Don't do it yourself.
-- **An open pull request holds its components.** Before you start on a component or pattern, look for an open pull request with the `gemini` label that touches it; leave that one out until it merges. Gemini checks Claude's open pull requests the same way.
-- **Never push to a branch of Gemini's (its name starts with gemini/).** Ask for changes in a review instead.
-
-**Reviewing a pull request of Gemini's.** The thread that runs Gemini's lane reviews each one within a day of it opening, and the daily audit sweep flags any older than that. Within the GitHub pacing rules:
-
-1. `node tools/gemini/lane.mjs origin/main` on its branch passes: every changed file is in Gemini's lane.
-2. It does the one task it names, holds to the conventions here and in [CONTRIBUTING.md](CONTRIBUTING.md), and its words follow [Writing the docs](CONTRIBUTING.md#writing-the-docs).
-3. Its checks are green. A failure inside the lane is Gemini's to fix; one outside it (main red, a runner down) is Claude's.
-4. Ask for every change in one review, ending with the footer for posts. When nothing is left, look at its pictures in all six themes and add `design-qa`, as for your own pull requests, then turn on auto-merge and confirm it is queued.
-5. Move what it lists under "Found outside my lane" into the right thread's work.
+- **A report is a fix list, not gospel.** Check each finding against the current code before fixing it, and drop what the component's types or guide never promised. Findings of one kind go in one pull request, as any fix does.
+- **Start from Gemini's failing test.** A behavior finding carries the test Gemini ran and saw fail on the commit it audited: add it, see it fail on main, then fix.
+- **Contrast is Diki's.** Leave any contrast or color finding to Diki.
+- **Docs, story and test work** you meet goes in `tools/gemini/TASKS.md`, the backlog any Claude thread takes from.
 
 ## Every pull request
 
