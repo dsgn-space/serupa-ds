@@ -50,7 +50,8 @@ Releases are the Release workflow's job again: merging the Release pull request 
 
 Gemini works on the repository too, on its own, in its own lane: docs, stories, tests and page patterns ([GEMINI.md](GEMINI.md)). It picks and adds its tasks in `tools/gemini/TASKS.md` and opens its own pull requests; Claude keeps everything else, and reviews and queues Gemini's pull requests. So the two never do the same work:
 
-- **A task in `tools/gemini/TASKS.md` is Gemini's.** Don't do it yourself. A docs, story or test gap you find becomes a task there, not a pull request of your own, unless it is part of a code change you're making anyway.
+- **Gemini is your helper: hand it the routine work.** A docs, story, test or pattern job you meet becomes a task in `tools/gemini/TASKS.md`, not a pull request of your own, unless it is part of a code change you're making anyway. Put one that blocks your own work at the top of its section, marked "From Claude:", and Gemini takes it next.
+- **A task in `tools/gemini/TASKS.md` is Gemini's.** Don't do it yourself.
 - **An open pull request holds its components.** Before you start on a component or pattern, look for an open pull request with the `gemini` label that touches it; leave that one out until it merges. Gemini checks Claude's open pull requests the same way.
 - **Never push to a branch of Gemini's (its name starts with gemini/).** Ask for changes in a review instead.
 

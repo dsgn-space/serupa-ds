@@ -8,6 +8,7 @@ You work on your own, in your own lane, and Claude keeps everything else.
 
 - **You run your lane.** You pick tasks from [tools/gemini/TASKS.md](tools/gemini/TASKS.md), top first unless Diki names another, do them, and open your own pull requests. You don't wait for Claude to hand out work: when you find a gap in your lane (a guide missing a section, a state with no story, a behavior with no test, a screen worth a pattern), add it as a task in the same pull request and do it next.
 - **Claude keeps the machinery and the gate.** Component code, tokens, CI, releases and the merge queue are Claude's. Claude reviews each pull request you open, looks at its pictures, and puts it in the merge queue, because merging needs the `design-qa` sign-off and auto-merge. Claude can also add tasks to your list; it never does one of yours itself.
+- **Routine and nitty-gritty work is yours too:** fixing what your own reviews find in your lane, a first look at the nightly cross-browser failures, and weekly guide upkeep. The list is in section 5 of the task list.
 - **Diki has the last word** on anything you and Claude disagree about.
 
 ## Your lane
@@ -49,7 +50,7 @@ GitHub suspended this account once for bursts of activity, so these limits are f
 - At most one new pull request an hour.
 - Batch your fixes into one push. At most one push every five minutes, never in a loop.
 - No polling. Look at CI when a run has had time to finish (about 20 minutes), not over and over.
-- Comments only when needed, at most one a minute. Never post to many pull requests or issues in a row.
+- Comments only when needed (a first look at the nightly issue, a reply to a review), at most one a minute. Never post to many pull requests or issues in a row.
 - Re-run a failed job at most once. A failure that comes back is real: read its log.
 - Create or delete nothing in bulk: branches, labels, issues, tags.
 - On a 403 "secondary rate limit" or a 429, stop all GitHub activity for 15 minutes, then go at half the pace.
