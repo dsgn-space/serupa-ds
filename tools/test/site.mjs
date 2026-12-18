@@ -66,6 +66,16 @@ const t = (name, ok, detail) => { R.push({ name, ok: !!ok, detail }); return !!o
   t('the site leaves out an HTML comment under a table, keeps a scheme alone as text, and leaves code spans as they are',
     out === '| a | b | c |\n| - | - | - |\n| 1 | 2 | 3 |\n\nSuch as "https:\\/\\/", or https://example.com. `<!-- kept -->`', out);
 }
+// The frame's icons are copies (site/src/icons.ts), so they don't bring every icon with them: each still draws what
+// src/material's icon of that name does.
+{
+  const ICON = /^export const (\w+): IconData = \{ name: ["'](\w+)["'], d: ["']([^"']+)["'] \};/gm;
+  const own = [...read('site/src/icons.ts').matchAll(ICON)];
+  const material = new Map();
+  for (const f of fs.readdirSync(path.join(PROJECT, 'src', 'material', 'part'))) for (const m of fs.readFileSync(path.join(PROJECT, 'src', 'material', 'part', f), 'utf8').matchAll(ICON)) material.set(m[2], m[3]);
+  const differ = own.filter((m) => material.get(m[2]) !== m[3]).map((m) => m[2]);
+  t(`the site's ${own.length} frame icons draw what src/material's do`, own.length > 0 && !differ.length, `${differ.join(', ')}: copy the drawing again from src/material/part`);
+}
 const pages = sitePages(PROJECT);
 const walk = (dir, out = []) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -122,6 +132,10 @@ const STYLED = classesIn(SHEETS.join('\n'));
 // Every page downloads the main stylesheet before it shows anything: with every utility class it was 2.4 MB.
 const sheet = Math.max(...SHEETS.map((css) => Buffer.byteLength(css)));
 t('the site\'s stylesheet is under 1 MB', sheet < 1024 * 1024, `it is ${(sheet / 1024 / 1024).toFixed(2)} MB`);
+// Every page runs the main script before it answers a tap: importing the frame's dozen icons from src/material put
+// all 4,000 in it (1.3 MB to 3.2 MB, 18 December 2026), because the Icons page loads that module whole.
+const script = Math.max(...fs.readdirSync(path.join(out, 'assets')).filter((f) => /^index-.*\.js$/.test(f)).map((f) => fs.statSync(path.join(out, 'assets', f)).size));
+t('the site\'s main script is under 1.6 MB', script < 1.6 * 1024 * 1024, `it is ${(script / 1024 / 1024).toFixed(2)} MB: look for a module it now imports whole`);
 
 // Served as Cloudflare Pages serves it (tools/site/host.mjs): /a/b from a/b.html, the rewrites in _redirects (a
 // story's frame is index.html), 404.html with a 404 for any other address, and the headers in _headers, the
