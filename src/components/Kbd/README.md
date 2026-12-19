@@ -72,6 +72,7 @@ Use `mod` for shortcuts that follow the platform. Any other text shows as it is,
 ## Accessibility
 
 - A combination is one `<kbd>` holding a `<kbd>` per key, as HTML recommends. Symbols are hidden from screen readers and replaced with the key's name, through the `keyName` label (so "Panah atas" and "Spasi" in `idLabels`); the + between keys is hidden.
+- In right-to-left text a combination keeps its order, as Arabic and Hebrew menus show it: Ctrl + K, never K + Ctrl.
 - Labels and the + keep 4.5:1 in every theme (`Kbd.test.tsx`).
 - **Keyboard:** none: it shows keys, it doesn't take them.
 

@@ -4,13 +4,14 @@
    one-character key is square, so ⌘ and K are the same width; a word gets 6px each side. Text-xs in the sans font,
    on surface-muted with an outline that's thicker at the bottom. A combination shows its keys with a muted +
    between them. Sits on the text's baseline, so it can go inline in a sentence.
+   A shortcut keeps its order in right-to-left text, as Arabic and Hebrew menus show it: Ctrl then K, never mirrored.
    size="sm" is the quiet key for inside a control, such as a search button: 16px, a 1px outline all round in the
    light border color, and no + between its keys.
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-kbd {
   --srp-kbd-h: var(--kbd-height-md, var(--spacing-5));
-  display: inline-flex; align-items: center; gap: var(--kbd-gap, var(--spacing-1)); vertical-align: baseline;
+  display: inline-flex; align-items: center; gap: var(--kbd-gap, var(--spacing-1)); vertical-align: baseline; direction: ltr;
   font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); white-space: nowrap;
 }
 .srp-kbd--size-sm {
