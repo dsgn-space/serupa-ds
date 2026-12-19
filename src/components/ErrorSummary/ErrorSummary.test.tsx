@@ -57,6 +57,16 @@ describe('ErrorSummary', () => {
     expect([...e.querySelectorAll('li > a')].map((a) => [a.getAttribute('href'), a.textContent])).toEqual([['#f-name', 'Enter your full name'], ['#f-plan-basic', 'Choose a plan']]);
   });
 
+  test('each link is underlined as a Link is: a softer 40% of the danger color at rest, the full color at 1px on hover', async () => {
+    await render(<ErrorSummary id="u" autoFocus={false} errors={ERRORS} />);
+    const a = el('u').querySelector('a')!;
+    const look = () => [css(a).textDecorationColor, css(a).textDecorationThickness];
+    expect(look()).toEqual([color('color-mix(in srgb, var(--fg-danger) 40%, transparent)'), '1px']);
+    await userEvent.hover(a);
+    await expect.poll(look).toEqual([css(a).color, '1px']);
+    await userEvent.hover(document.body, { position: { x: 5, y: 600 } });
+  });
+
   test('heading: one problem, a title, a level and a description; Indonesian from the provider; nothing with no errors', async () => {
     const screen = await render(<ErrorSummary id="s" autoFocus={false} errors={[ERRORS[0]!]} />);
     expect(el('s').querySelector('h2')!.textContent).toBe('There is a problem');

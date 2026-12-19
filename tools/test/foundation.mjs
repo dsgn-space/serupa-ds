@@ -340,7 +340,8 @@ if (fs.existsSync(path.join(P, 'src', 'styles', 'base.css'))) {
   const lits = [];
   for (const [, prop, val] of base.matchAll(/([a-z-]+)\s*:\s*([^;{}]+);/g)) {
     if (prop.endsWith('text-size-adjust')) continue;   // a browser behaviour switch (stop phones inflating text), not a design value
-    const out = val.replace(/var\((?:[^()]|\([^()]*\))*\)/g, '');
+    // calc(var(--x) * 100%) turns a token's 0–1 number into the percentage color-mix() takes: the 100% is the unit, not a value.
+    const out = val.replace(/var\((?:[^()]|\([^()]*\))*\)/g, '').replace(/\*\s*100%/g, '');
     if (/(?<![\w#-])\d*\.?\d+(?:px|rem|em|ms|s|%)(?![\w-])/.test(out)) lits.push(`${prop}: ${val.trim()}`);
   }
   check('base.css: every value is a token', !miss.length && !lits.length, [...miss, ...lits].join('; '));
