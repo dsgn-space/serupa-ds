@@ -1,6 +1,6 @@
 # Input
 
-A single-line text field: a native `<input>` in a box that can hold icons. Three sizes at the control heights (24, 32 and 44px, like Button), a focus ring, and invalid, read-only and disabled states. Field colors come from the alias tokens (`field`, `separator-strong`, `placeholder`), so text keeps 4.5:1 and the focus ring 3:1 in every theme.
+A single-line text field: a native `<input>` in a box that can hold icons. Three sizes at the control heights (24, 32 and 44px, like Button), a focus ring, and invalid, read-only and disabled states. Field colors come from the alias tokens (`fill-quaternary`, `separator-strong`, `fg-tertiary`), so text keeps 4.5:1 and the focus ring 3:1 in every theme.
 
 **Also called:** text input, text field.
 
@@ -69,29 +69,29 @@ Drawn from the `Icons` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `separator-strong` |
+| Rest | `fill-quaternary` background, 1px `separator-strong` |
 | Hover | the `fill-secondary` layer over the field |
-| Focus | The border and a 1px ring hugging it in `focus-ring` (2px in all), shown at once and faded out on blur; a visible outline in forced-colors mode |
+| Focus | The border and a 1px ring hugging it in `fg-accent` (2px in all), shown at once and faded out on blur; a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable |
-| Disabled | `fill-secondary` background, `separator-strong` edge and `fg-muted` at full opacity, `not-allowed` cursor |
+| Disabled | `fill-secondary` background, `separator-strong` edge and `fg-tertiary` text at full opacity, `not-allowed` cursor |
 
 ## Accessibility
 
 - A field the browser fills in (a saved address, a login) keeps the field's colors, and its border doubles inward until it's focused, so the fill shows in more than color.
 - On iOS the field's text is 16px at every size, so Safari doesn't zoom the page when it takes focus; the box keeps its height.
-- A `prefix` or `suffix` is added to the field's `aria-describedby` (after your own), so screen readers say "https://" or "kg" too. A press on it focuses the field. Its `fg-muted` keeps 4.5:1 on the field in every theme (`Input.test.tsx`).
+- A `prefix` or `suffix` is added to the field's `aria-describedby` (after your own), so screen readers say "https://" or "kg" too. A press on it focuses the field. Its `fg-secondary` keeps 4.5:1 on the field in every theme (`Input.test.tsx`).
 - Every input needs a name: a visible `<label htmlFor>` (best) or `aria-label`. A placeholder isn't a label: it disappears as soon as someone types.
 - `invalid` sets `aria-invalid`, but color alone doesn't explain the problem: put the message in text and link it with `aria-describedby`.
 - Native constraints (`required`, `type="email"`, `pattern`, `min`, `maxLength`…) show too: a field that fails them takes the `invalid` border once people have edited it or tried to send the form (`:user-invalid`), never on first paint. Inside a Field, the Field then says which constraint fails, in its error slot (in the provider's words), with `aria-invalid` and the description, so the border is never the only sign; an `error` you pass wins. On its own, the border is only a color: set `invalid` and say the problem in text when you check it yourself. To keep the browser out of it, leave out the attribute and check the value in your own code.
-- Each action is a `<button type="button">`, so it never sends a form, after the field in the Tab order. An icon action is named by its `label` (its icon is `aria-hidden`), a text action by its words. A disabled Input disables its actions too. A press on an action presses it, and doesn't move focus into the field. At size `sm` an action is 18px, so the area that takes a press reaches 24px (WCAG 2.5.8). A text action's `primary` words keep 4.5:1 on the field and on its hover, an icon action's icon 3:1, in every theme (`Input.test.tsx`).
+- Each action is a `<button type="button">`, so it never sends a form, after the field in the Tab order. An icon action is named by its `label` (its icon is `aria-hidden`), a text action by its words. A disabled Input disables its actions too. A press on an action presses it, and doesn't move focus into the field. At size `sm` an action is 22px, so the area that takes a press reaches 24px (WCAG 2.5.8). A text action's `fg-accent` words keep 4.5:1 on the field and on its hover, an icon action's icon 3:1, in every theme (`Input.test.tsx`).
 - Icons are decorative (`aria-hidden`). A press anywhere on the box, on an icon, the side padding or the count, focuses the field with the caret at the end, as the text cursor over the box promises; keep meaning in the label.
-- Text keeps 4.5:1 on `field`, and the placeholder, prefix, suffix and count 4.5:1, in every theme (`Input.test.tsx`). The resting border is soft on purpose (`separator-strong`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
+- Text keeps 4.5:1 on its `fill-quaternary` background, and the placeholder, prefix, suffix and count 4.5:1, in every theme (`Input.test.tsx`). The resting border is soft on purpose (`separator-strong`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
 - Use the right `type` (`email`, `tel`, `url`, `search`) and `autoComplete` so phones show the right keyboard and browsers can fill it in. Email and URL fields, masked fields, and ones with `autoComplete` `username`, `email`, `url`, `one-time-code`, `cc-number`, `cc-exp`, `cc-csc` or `postal-code`, get `autoCapitalize="off"`, `autoCorrect="off"` and `spellCheck={false}`, so a phone doesn't capitalize or "correct" an address or a code. Any of the three you pass wins.
 - The count is linked with `aria-describedby` (after any ids you pass), so screen readers read it when the field gets focus. While typing it's read out only near the limit: once when a few characters are left (10, or a fifth of a short limit) and once when it's reached. The words are the `charactersLeft` label.
 - A native constraint the value fails (`required`, `type`, `minLength`, `maxLength`, `min`, `max`, `step`, `pattern`) is reported by the browser in its own language. Inside a `SerupaProvider` whose labels set `invalidValue` (`idLabels` does), the message is in the provider's words instead ("Isi kolom ini."). It's set when the browser checks the field and cleared on the next keystroke or value change. A message you set yourself with `setCustomValidity` stays. In English the browser's own message is kept.
 - `maxLength` stops typing at the limit, counted in characters as people see them, like the count: an emoji such as 👨‍👩‍👧 is one. Input applies the limit itself, as Textarea does, so once the page is hydrated the `<input>` has no `maxlength` attribute. Server-rendered HTML keeps it, so the cap holds before the script runs. Say the limit in the label or hint too, since the count only shows it visually.
-- The count keeps 4.5:1 on `field` in every theme, as Textarea's does.
+- The count keeps 4.5:1 on the field in every theme, as Textarea's does.
 
 ### Keyboard
 
@@ -109,12 +109,12 @@ Drawn from the `Icons` story.
 | `id` | string | none | Goes to the native `<input>` (not the wrapper), so a `<label htmlFor>` or a Field can point at it. |
 | `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | 24px with `text-xs`, 32px with `text-sm`, 44px with `text-base` |
 | `invalid` | boolean | `false` | A danger border and focus ring, and `aria-invalid` |
-| `startIcon` | icon name or element | | A decorative icon before the text (14, 16 or 20px, in `fg-muted`) |
+| `startIcon` | icon name or element | | A decorative icon before the text (14, 16 or 20px, in `fg-tertiary`) |
 | `endIcon` | icon name or element | | A decorative icon after the text |
-| `prefix` | node | | Text in the box before the field, in `fg-muted`, such as "https://". Added to the field's description |
+| `prefix` | node | | Text in the box before the field, in `fg-secondary`, such as "https://". Added to the field's description |
 | `suffix` | node | | Text in the box after the field, such as "kg" or ".com". Added to the field's description |
-| `mask` | string | none | Keeps the text in a pattern as people type, paste or delete, with the caret where they left it: `9` a digit, `a` a letter, `A` a letter in capitals, `*` either, `\` makes the next character plain. `value`, `defaultValue` and `onChange` use the masked text, and a digits-only mask gets the number keyboard on phones |
-| `showCount` | boolean | `false` | A character count at the end of the field, in characters as people see them: "12 / 30" with `maxLength`, "12" without. It turns from `fg-muted` to `text` once `maxLength` is reached, in the locale's digits |
+| `mask` | string | none | Keeps the text in a pattern as people type, paste or delete, with the caret where they left it: `9` a digit, `a` a letter, `A` a letter in capitals, `*` either, `?` makes the slots after it optional (a number that can be longer or shorter), `\` makes the next character plain. `value`, `defaultValue` and `onChange` use the masked text, and a digits-only mask gets the number keyboard on phones |
+| `showCount` | boolean | `false` | A character count at the end of the field, in characters as people see them: "12 / 30" with `maxLength`, "12" without. It turns from `fg-secondary` to `fg` once `maxLength` is reached, in the locale's digits |
 | `maxLength` | number | | The most characters, counted as people see them (an emoji is one), applied by Input |
 | `actions` | node | | InputAction buttons at the end of the box, after the field in the Tab order, disabled with it |
 
@@ -123,8 +123,8 @@ Drawn from the `Icons` story.
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `label` | string | required | The action's name: the words on a text action, the accessible name of an icon action |
-| `icon` | icon name or element | | Makes it an icon action: the icon, at the field's icon size, in `fg-muted`, with 4px round it. SearchInput's clear button, PasswordInput's eye and the buttons of Combobox, DatePicker, DateRangePicker and TimePicker are icon actions, so they all look and behave the same |
-| `disabled` | boolean | the Input's | Disabled on its own, drawn in `fg-muted` as a disabled Button is; a disabled Input disables it anyway |
+| `icon` | icon name or element | | Makes it an icon action: the icon, at the field's icon size, in `fg-secondary`, with 4px round it. SearchInput's clear button, PasswordInput's eye and the buttons of Combobox, DatePicker, DateRangePicker and TimePicker are icon actions, so they all look and behave the same |
+| `disabled` | boolean | the Input's | Disabled on its own, drawn in `fg-tertiary` as a disabled Button is; a disabled Input disables it anyway |
 
 Every other button attribute (`onClick`, `aria-*`) and `ref` go to the `<button>`, which has `data-component="input-action"`.
 
@@ -146,7 +146,7 @@ Each is an optional override: set it on the page, a container or one input. The 
 | `--input-bg-hover` | `fill-secondary` | The layer laid over the field on hover, as over every neutral item: fill-secondary. |
 | `--input-placeholder` | `fg-tertiary` | Placeholder text |
 | `--input-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
-| `--input-icon-color` | `fg-tertiary` | Left and right icons |
+| `--input-icon-color` | `fg-tertiary` | Start and end icons |
 | `--input-affix` | `fg-secondary` | The `prefix` and `suffix` text |
 | `--input-count` | `fg-secondary` | The character count |
 | `--input-count-full` | `fg` | The count once `maxLength` is reached |

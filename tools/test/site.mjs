@@ -458,20 +458,23 @@ await inParallel(opened, workers, async (p, w) => {
 }
 
 // The search finds a page by the other names it gives (a guide's "**Also called:**", a page's {/* also: … */}): someone who types "modal"
-// or "snackbar" is looking for Dialog or Toast, and "dark mode" for Themes.
+// or "snackbar" is looking for Dialog or Toast, and "dark mode" for Themes. It takes the words in any order and forgives a slip
+// of the keys (site/src/search.ts).
 {
   const w = workers[0];
   await w.page.setViewportSize({ width: 1280, height: 900 });
   await openUrl(w.page, base + '/components/button'); await ready(w.page, true);
   await w.page.locator('.site-search').click();
   const missed = [];
-  for (const [query, page] of [['modal', 'Dialog'], ['snackbar', 'Toast'], ['spinner', 'Loader'], ['collapsible', 'Accordion'], ['facepile', 'AvatarGroup'], ['dark mode', 'Themes'], ['validation', 'Forms'], ['i18n', 'Localization']]) {
+  for (const [query, page] of [['modal', 'Dialog'], ['snackbar', 'Toast'], ['spinner', 'Loader'], ['collapsible', 'Accordion'], ['facepile', 'AvatarGroup'], ['dark mode', 'Themes'], ['validation', 'Forms'], ['i18n', 'Localization'],
+    // Words in any order, and a slip of the keys (Gemini's site review, 19 December): what people really type.
+    ['pick a date', 'DatePicker'], ['brand color', 'Themes'], ['buton', 'Button'], ['dialgo', 'Dialog'], ['combobx', 'Combobox']]) {
     await w.page.keyboard.press('ControlOrMeta+A'); await w.page.keyboard.type(query); await w.page.waitForTimeout(150);
     const found = await w.page.evaluate(() => [...document.querySelectorAll('[role="option"]')].map((o) => o.firstChild?.textContent?.trim() || o.textContent.trim()));
     if (!found.some((f) => f.startsWith(page))) missed.push(`"${query}" lists ${found.slice(0, 3).join(', ') || 'nothing'}, not ${page}`);
   }
   await w.page.keyboard.press('Escape');
-  t('the search finds a page by its other names', !missed.length, missed.join('; '));
+  t('the search finds a page by its other names, by words in any order and past a typo', !missed.length, missed.join('; '));
 }
 
 // Printed, a component's page is its guide: the screen's controls (search, the theme switches, the section list,

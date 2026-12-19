@@ -54,7 +54,7 @@ const config: StorybookConfig = {
     cfg.css = { ...cfg.css, lightningcss: { ...cfg.css?.lightningcss, exclude: (cfg.css?.lightningcss?.exclude ?? 0) | Features.DirSelector } };
     return cfg;
   },
-  // The docs pages and the Foundations pages keep their reading order; the component groups and the components in
+  // The docs pages, the Foundations pages and the first Guides keep their reading order; the component groups and the components in
   // them go A-Z. Stories in one component keep the order of their file. (In preview.tsx's options.storySort until
   // Storybook 11, which takes it here.)
   storySorts: [
@@ -62,10 +62,12 @@ const config: StorybookConfig = {
       const order = ['Introduction', 'Getting started', 'Foundations', 'Components', 'Versioning and tools', 'Upgrading', 'Changelog', 'Health'];
       const foundations = ['Design principles', 'Colors', 'Themes', 'Theme playground', 'Typography', 'Spacing', 'Layout', 'Corner radius', 'Effects and borders', 'Elevation and layers', 'Motion',
         'Content and voice', 'Data formats', 'Ethical design', 'Accessibility', 'Utility classes', 'Icons'];
+      const guides = ['Choose a component', 'Build a page', 'Build a form', 'Forms', 'Customizing components'];
       const at = (list, name) => { const i = list.indexOf(name); return i < 0 ? list.length : i; };
       const x = a.title.split('/'), y = b.title.split('/');
       if (x[0] !== y[0]) return at(order, x[0]) - at(order, y[0]);
       if (x[0] === 'Foundations') return at(foundations, x[1]) - at(foundations, y[1]);
+      if (x[0] === 'Guides') return at(guides, x[1]) - at(guides, y[1]) || x[1].localeCompare(y[1], 'en', { sensitivity: 'base' });
       if (x[0] !== 'Components') return 0;
       for (let i = 1; i < Math.min(x.length, y.length); i++) {
         const c = x[i].localeCompare(y[i], 'en', { sensitivity: 'base' });

@@ -65,3 +65,4 @@ Gaps found in component code, tokens or CI while doing a task above, for the rig
 
 - `Toast` now has an `## Anatomy` section drawn from its `Anatomy` story, so `Toast` can be removed from `EXEMPT` in `tools/test/anatomy.mjs` (#2479).
 - `FormattedNumber` (`.srp-formatted-number__changed`) and `TruncatedText` (`.srp-truncated-text__start`) remain in `EXEMPT` in `tools/test/anatomy.mjs`: each CSS file has only that one `__part` class, and both are created dynamically in the browser (during an `animate` value change / after middle-cut measurement) rather than existing in initial server markup (`tools/test/anatomy.mjs` requires at least two parts present in `baseline-server/<Name>.html`) (#2479).
+- `Kbd`: in right-to-left text, `keys={['mod', 'K']}` draws "K Ctrl", the keys reversed, as the site's search shortcut in the top bar shows with `dir="rtl"` (site review of 19 December 2026).
