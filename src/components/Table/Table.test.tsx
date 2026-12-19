@@ -1171,7 +1171,7 @@ describe('Table: the 18 December audit, run 3', () => {
   });
 
   test('TableActionBar: a slow "Select all" leaves focus where the reader moved it meanwhile', async () => {
-    const ui = (count: number) => <><TableActionBar count={count} total={10} onSelectAll={() => {}} onClear={() => {}} /><button type="button" id="elsewhere">Elsewhere</button></>;
+    const ui = (count: number) => <SerupaProvider locale="en-US"><TableActionBar count={count} total={10} onSelectAll={() => {}} onClear={() => {}} /><button type="button" id="elsewhere">Elsewhere</button></SerupaProvider>;
     const { rerender } = await render(ui(2));
     await userEvent.click(page.getByRole('button', { name: /Select all 10/ }));
     el('elsewhere').focus();

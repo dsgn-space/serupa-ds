@@ -657,9 +657,9 @@ describe('Chat: the 18 December audit, run 3', () => {
 
   test('scrolled up, a log that drops its oldest message as it adds one still shows "1 new message"', async () => {
     const ui = (start: number, count: number) => (
-      <div style={{ height: 160, display: 'flex', flexDirection: 'column' }}>
+      <SerupaProvider locale="en-US"><div style={{ height: 160, display: 'flex', flexDirection: 'column' }}>
         <Chat aria-label="Support" style={{ flex: 'auto' }}>{msgs(start, start + count)}</Chat>
-      </div>
+      </div></SerupaProvider>
     );
     const { rerender } = await render(ui(0, 20));
     const l = log();
@@ -690,7 +690,7 @@ describe('Chat: the 18 December audit, run 3', () => {
 
   test('ChatCitation with a relative href names the site it is on, read from the page; a full one names its own', async () => {
     const real = location.hostname;
-    await render(<><ChatCitation href="/docs/guide" index={1} /><ChatCitation href="https://www.example.com/a" index={2} /></>);
+    await render(<SerupaProvider locale="en-US"><ChatCitation href="/docs/guide" index={1} /><ChatCitation href="https://www.example.com/a" index={2} /></SerupaProvider>);
     const [a, b] = page.getByRole('link').elements();
     expect([a!.textContent, b!.textContent]).toEqual(['1' + real, '2example.com']);
     // On the server the site isn't known: the address, never a made-up "localhost".
