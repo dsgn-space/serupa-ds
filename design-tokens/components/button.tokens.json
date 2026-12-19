@@ -64,8 +64,8 @@
       },
       "secondary-bg-pressed": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The layer laid over the hover fill while it's held down, as on every neutral item.",
+        "$value": "{color.accent-subtle}",
+        "$description": "The layer laid over the hover tint while it's held down: the same accent-subtle again, so it deepens the tint and stays in its color.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-secondary-bg-pressed"
@@ -223,8 +223,8 @@
       },
       "destructive-secondary-bg-pressed": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The layer laid over the hover fill while it's held down, as on every neutral item.",
+        "$value": "{color.danger-subtle}",
+        "$description": "The layer laid over the hover tint while it's held down: the same danger-subtle again, so it deepens the tint and stays in its color.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-destructive-secondary-bg-pressed"
@@ -273,8 +273,8 @@
       },
       "destructive-outline-bg-pressed": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The layer laid over the hover fill while it's held down, as on every neutral item.",
+        "$value": "{color.danger-subtle}",
+        "$description": "The layer laid over the hover tint while it's held down: the same danger-subtle again, so it deepens the tint and stays in its color.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-destructive-outline-bg-pressed"
@@ -313,8 +313,8 @@
       },
       "destructive-ghost-bg-pressed": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The layer laid over the hover fill while it's held down, as on every neutral item.",
+        "$value": "{color.danger-subtle}",
+        "$description": "The layer laid over the hover tint while it's held down: the same danger-subtle again, so it deepens the tint and stays in its color.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-destructive-ghost-bg-pressed"
