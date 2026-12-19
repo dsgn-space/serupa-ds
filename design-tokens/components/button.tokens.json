@@ -112,10 +112,10 @@
           }
         }
       },
-      "outline-separator": {
+      "outline-border": {
         "$type": "color",
-        "$value": "{color.separator}",
-        "$description": "Outline border: separator, the line every control's edge reads.",
+        "$value": "{color.border}",
+        "$description": "Outline border: border, the edge every control and field reads at rest.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-outline-border"

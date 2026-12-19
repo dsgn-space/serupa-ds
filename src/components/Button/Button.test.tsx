@@ -547,6 +547,18 @@ describe('Button micro-interactions', () => {
     expect(bad.slice(0, 12)).toEqual([]);
   });
 
+  test('an outline button is edged in border, the edge a field beside it has, not the fainter separator, in every theme', async () => {
+    await render(<Button id="ob" variant="outline" style={vars({ transition: 'none' })}>Cancel</Button>);
+    const bad: string[] = [];
+    for (const th of THEMES) {
+      document.documentElement.setAttribute('data-theme', th);
+      const edge = getComputedStyle(el('ob')).borderTopColor;
+      if (edge !== color('var(--border)')) bad.push(`${th}: ${edge}, not border ${color('var(--border)')}`);
+    }
+    document.documentElement.removeAttribute('data-theme');
+    expect(bad.slice(0, 6)).toEqual([]);
+  });
+
   test('press: a primary button given its own background shows it at 88% opacity on hover (lighter) and darkened to 76% held (the rest black), in light and dark themes; surface takes a stronger wash of its ink', async () => {
     await render(<div>
       <div data-theme="blue-light"><Button id="own-l" style={vars({ '--button-primary-bg': '#0f766e' })}>Own</Button></div>
