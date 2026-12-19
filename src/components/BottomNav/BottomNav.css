@@ -6,7 +6,7 @@
    Toaster, OfflineBanner and Fab sit above it. It hides from hideFrom up (768px by default), where Navbar shows its
    links. Every value reads one of its own tokens (bottom-nav.tokens.json), which fall back to the shared ones.
    Structure: .srp-bottom-nav__spacer, .srp-bottom-nav (<nav>) > .srp-bottom-nav__list (<ul>) > .srp-bottom-nav__item (<li>)
-   > .srp-bottom-nav__link > .srp-bottom-nav__icon (> .srp-bottom-nav__glyph, .srp-bottom-nav__badge), .srp-bottom-nav__label.
+   > .srp-bottom-nav__link > .srp-bottom-nav__icon (> .srp-bottom-nav__badge), .srp-bottom-nav__label.
    --------------------------------------------------------------- */
 @layer srp.components {
 :root:has(.srp-bottom-nav--always) { --srp-bottom-nav-space: calc(var(--bottom-nav-height, var(--spacing-16)) + env(safe-area-inset-bottom)); scroll-padding-bottom: var(--srp-bottom-nav-space); }
@@ -37,7 +37,6 @@
 }
 .srp-bottom-nav__icon { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--spacing-14); block-size: var(--spacing-8); border-radius: var(--rounded-full); font-size: var(--spacing-6); transition: background-color var(--motion-hover) var(--ease-move); }
 .srp-bottom-nav__icon:has(> .srp-bottom-nav__badge) { position: relative; }
-.srp-bottom-nav__glyph { display: contents; }   /* hides the icon from screen readers without a box of its own */
 /* A count or dot on the icon's top-end corner: it starts 4px past the middle of the 56px pill, and a count grows away
    from the icon. */
 .srp-bottom-nav__badge { position: absolute; inset-block-start: var(--bottom-nav-badge-offset-y, var(--spacing-0)); inset-inline-start: var(--bottom-nav-badge-offset-x, var(--spacing-8)); display: inline-flex; font-size: var(--text-xs); line-height: var(--text-xs--line-height); }

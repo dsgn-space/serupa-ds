@@ -37,7 +37,7 @@ describe('BottomNav', () => {
     const n = nav();
     expect([n.tagName, n.getAttribute('aria-label'), ref.current === n, n.dataset.x, n.classList.contains('extra')]).toEqual(['NAV', 'Main', true, 'y', true]);
     expect([...n.querySelectorAll('li > a')].map((a) => [a.textContent, a.getAttribute('aria-current')])).toEqual([['Home', null], ['Inbox', 'page'], ['Account', null]]);
-    expect(n.querySelector('a > span > span')!.getAttribute('aria-hidden')).toBe('true');   // the icon
+    expect(n.querySelector('a > span')!.getAttribute('aria-hidden')).toBe('true');
   });
 
   test('fixed to the bottom edge, full width, links in equal columns at least 48px tall', async () => {
