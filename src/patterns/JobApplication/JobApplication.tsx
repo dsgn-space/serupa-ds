@@ -105,11 +105,13 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
   const [failed, setFailed] = React.useState(false);
   const [sent, setSent] = React.useState(false);
   const answer = React.useRef<HTMLHeadingElement>(null);
+  const inFlight = React.useRef(false);   // a second click before the button shows it's busy sends nothing
   const edit = (patch: Partial<JobApplicationAnswers>) => { setA((now) => ({ ...now, ...patch })); setFailed(false); };
   const linkErrors = problems.links ? linkProblems(a.links ?? []) : [];
   // A link's problem goes to its own field: the first link that has one.
   const fieldOf = (f: (typeof FIELDS)[number]) => (f === 'links' ? `job-link-${linkErrors.findIndex(Boolean)}` : `job-${f}`);
-  const errors: ErrorSummaryItem[] = FIELDS.filter((f) => problems[f]).map((f) => ({ field: fieldOf(f), message: problems[f] }));
+  // A links problem goes once no link has one left (the row was fixed or removed).
+  const errors: ErrorSummaryItem[] = FIELDS.filter((f) => problems[f] && (f !== 'links' || linkErrors.some(Boolean))).map((f) => ({ field: fieldOf(f), message: problems[f] }));
 
   const apply = (e: React.FormEvent) => {
     e.preventDefault();
@@ -117,10 +119,11 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
     const found = applicationProblems(a);
     setProblems(found);
     setTries((t) => t + 1);
-    if (Object.keys(found).length) return;
+    if (Object.keys(found).length || inFlight.current) return;
+    inFlight.current = true;
     const out = { ...a, links: (a.links ?? []).map((l) => l.trim()).filter(Boolean), name: a.name.trim(), email: a.email.trim(), phone: a.phone.trim(), letter: a.letter.trim() };
     setBusy(true);
-    void Promise.resolve().then(() => onApply?.(out)).then(() => setSent(true), () => setFailed(true)).finally(() => setBusy(false));
+    void Promise.resolve().then(() => onApply?.(out)).then(() => setSent(true), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
 

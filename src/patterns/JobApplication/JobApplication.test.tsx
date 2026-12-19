@@ -100,3 +100,27 @@ describe('Patterns/Job application', () => {
     expect(document.body.textContent).toContain('ana-lima-cv.pdf');
   });
 });
+
+describe('JobApplication (bug hunt, 19 December)', () => {
+  test('double-clicking Send application sends only once', async () => {
+    const onApply = vi.fn(() => new Promise<void>(() => {}));
+    const screen = await render(<JobApplication onApply={onApply} />);
+    await fill(screen);
+    const btn = screen.getByRole('button', { name: 'Send application' }).element() as HTMLButtonElement;
+    btn.click();
+    btn.click();
+    await expect.poll(() => onApply.mock.calls.length).toBeGreaterThanOrEqual(1);
+    expect(onApply).toHaveBeenCalledTimes(1);
+  });
+
+  test('removing an invalid FieldList link row clears or stops linking to #job-link--1', async () => {
+    const screen = await render(<JobApplication onApply={vi.fn()} />);
+    await fill(screen);
+    await screen.getByRole('button', { name: 'Add a link' }).click();
+    await userEvent.keyboard('not-a-url');
+    await screen.getByRole('button', { name: 'Send application' }).click();
+    await expect.poll(() => document.querySelector('[data-component="error-summary"] a')?.getAttribute('href')).toBe('#job-link-0');
+    await screen.getByRole('button', { name: 'Remove Link 1' }).click();
+    await expect.poll(() => document.querySelector('[data-component="error-summary"] a')?.getAttribute('href') ?? null).not.toBe('#job-link--1');
+  });
+});

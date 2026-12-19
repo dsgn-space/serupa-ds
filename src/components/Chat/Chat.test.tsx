@@ -750,3 +750,92 @@ describe('Chat with a long history', () => {
     expect(first.textContent).toBe('RinaMessage 0');
   });
 });
+
+describe('Chat (bug hunt, 19 December)', () => {
+  test('ChatMessage own with custom author and hideAuthor keeps custom author for screen readers', async () => {
+    await render(<ChatMessage id="fv-p1" own author="Admin Rina" hideAuthor>Second</ChatMessage>);
+    expect(document.getElementById('fv-p1')?.textContent).toContain('Admin Rina');
+    expect(document.getElementById('fv-p1')?.textContent).not.toContain('You');
+  });
+
+  test('ChatMessage thinking with false or empty array children still shows Thinking and no empty bubble', async () => {
+    await render(
+      <>
+        <ChatMessage author="Assistant" thinking>{false}</ChatMessage>
+        <ChatMessage author="Assistant" thinking>{[]}</ChatMessage>
+      </>
+    );
+    await expect.element(page.getByRole('progressbar', { name: 'Thinking…' }).first()).toBeInTheDocument();
+    expect(page.getByRole('progressbar', { name: 'Thinking…' }).elements()).toHaveLength(2);
+    // No empty bubble: the bubble is the only part with dir="auto" here.
+    expect(document.querySelectorAll('[data-component="chat-message"] [dir="auto"]')).toHaveLength(0);
+  });
+
+  test('Chat clears unread jump button when unread messages are removed while scrolled up', async () => {
+    const api: { set?: (from: number, to: number) => void } = {};
+    function Dyn() {
+      const [r, setR] = React.useState([10, 30]);
+      api.set = (a, b) => setR([a, b]);
+      return <div style={{ height: '300px', display: 'flex', flexDirection: 'column' }}><Chat aria-label="Support" style={{ flex: 'auto' }}>{msgs(r[0]!, r[1]!)}</Chat></div>;
+    }
+    await render(<EnUS><Dyn /></EnUS>);
+    await expect.poll(() => atBottom(log())).toBe(true);
+    log().scrollTop = 0;
+    log().dispatchEvent(new Event('scroll'));
+    React.act(() => api.set!(10, 32));
+    await expect.element(page.getByRole('button', { name: '2 new messages' })).toBeVisible();
+    React.act(() => api.set!(10, 30));
+    await expect.poll(() => jumpButton()).toBe(null);
+  });
+
+  test('ChatComposer uncontrolled mode calls onSend only once on rapid double-click or double-Enter', async () => {
+    const onSendClick = vi.fn();
+    await render(<ChatComposer defaultValue="Hello" onSend={onSendClick} />);
+    const btn = page.getByRole('button', { name: 'Send' }).element() as HTMLButtonElement;
+    btn.click();
+    btn.click();
+    expect(onSendClick).toHaveBeenCalledTimes(1);
+
+    const onSendKey = vi.fn();
+    await render(<ChatComposer aria-label="Reply" defaultValue="World" onSend={onSendKey} />);
+    const field = page.getByRole('textbox', { name: 'Reply' }).element() as HTMLTextAreaElement;
+    field.focus();
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    expect(onSendKey).toHaveBeenCalledTimes(1);
+  });
+
+  test('Chat clears asked state after a failed Load earlier messages attempt', async () => {
+    const ui = (loadingOlder: boolean, from: number) => (
+      <div style={{ height: '300px', display: 'flex', flexDirection: 'column' }}>
+        <Chat aria-label="Support" style={{ flex: 'auto' }} hasOlder loadingOlder={loadingOlder} onLoadOlder={() => {}}>{msgs(from, 30)}</Chat>
+      </div>
+    );
+    const { rerender } = await render(ui(false, 20));
+    (page.getByRole('button', { name: 'Load earlier messages' }).element() as HTMLElement).focus();
+    await userEvent.keyboard('{Enter}');
+    await rerender(ui(true, 20));
+    await rerender(ui(false, 20));
+    (document.activeElement as HTMLElement | null)?.blur?.();
+    await rerender(ui(false, 10));
+    await expect.poll(() => document.activeElement).toBe(document.body);
+  });
+
+  test('ChatMessage does not announce a new branch when parent keeps branch unchanged', async () => {
+    const onBranch = vi.fn();
+    await render(<EnUS><ChatMessage author="Assistant" branch={1} branches={3} onBranchChange={onBranch}>Version 1</ChatMessage></EnUS>);
+    await userEvent.click(page.getByRole('button', { name: 'Next response' }));
+    expect(onBranch).toHaveBeenCalledWith(2);
+    await expect.poll(() => announcerIdle()).toBe(true);
+    expect(said()).not.toBe('Response 2 of 3');
+  });
+
+  test('ChatApproval clears pressed state when status stays pending', async () => {
+    const ui = (status: ChatApprovalStatus) => <ChatApproval status={status} onApprove={() => {}}>Refund order 1042</ChatApproval>;
+    const { rerender } = await render(ui('pending'));
+    await userEvent.click(page.getByRole('button', { name: 'Approve' }));
+    (document.activeElement as HTMLElement | null)?.blur?.();
+    await rerender(ui('approved'));
+    await expect.poll(() => document.activeElement).toBe(document.body);
+  });
+});

@@ -1185,3 +1185,62 @@ describe('Table: the 18 December audit, run 3', () => {
     expect((page.getByRole('checkbox', { name: 'Role' }).element() as HTMLInputElement).disabled).toBe(false);
   });
 });
+
+describe('Table (bug hunt, 19 December)', () => {
+  test('TableVirtualBody updates aria-rowcount when TableFoot is added while count stays unchanged', async () => {
+    const ui = (withFoot: boolean) => (
+      <div style={{ height: 200 }}>
+        <Table id="tv" caption="Rows">
+          <TableHead><TableRow><TableHeaderCell>Name</TableHeaderCell></TableRow></TableHead>
+          <TableVirtualBody count={20} renderRow={(i) => <TableRow><TableCell>Row {i}</TableCell></TableRow>} />
+          {withFoot ? <TableFoot><TableRow><TableCell>Total 20</TableCell></TableRow></TableFoot> : null}
+        </Table>
+      </div>
+    );
+    const { rerender } = await render(ui(false));
+    expect(el('tv').getAttribute('aria-rowcount')).toBe('21');
+    await rerender(ui(true));
+    expect(el('tv').getAttribute('aria-rowcount')).toBe('22');
+  });
+
+  test('TableHeaderCell resizable does not fire duplicate onWidthChange at min/max bounds', async () => {
+    const changes: number[] = [];
+    await render(
+      <div style={{ width: 600 }}>
+        <Table caption="Team" layout="fixed">
+          <TableHead><TableRow><TableHeaderCell resizable width={100} minWidth={100} maxWidth={200} onWidthChange={(w) => changes.push(w)}>Name</TableHeaderCell><TableHeaderCell>Role</TableHeaderCell></TableRow></TableHead>
+          <TableBody><TableRow><TableCell>Ana</TableCell><TableCell>Admin</TableCell></TableRow></TableBody>
+        </Table>
+      </div>
+    );
+    const sep = page.getByRole('separator', { name: /Name/ }).element() as HTMLElement;
+    sep.focus();
+    await userEvent.keyboard('{ArrowLeft}{Home}');
+    expect(changes).toEqual([]);
+  });
+
+  test('TableActionBar does not steal focus when count reaches total externally after a rejected Select all click', async () => {
+    const ui = (count: number) => <SerupaProvider locale="en-US"><TableActionBar count={count} total={10} onSelectAll={() => {}} onClear={() => {}} /></SerupaProvider>;
+    const { rerender } = await render(ui(2));
+    await userEvent.click(page.getByRole('button', { name: /Select all 10/ }));
+    (document.activeElement as HTMLElement | null)?.blur?.();
+    await rerender(ui(10));
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  test('TableRow with href and cells wrapped in a Fragment still renders a link', async () => {
+    await render(
+      <Table caption="Links">
+        <TableBody>
+          <TableRow href="#item-1">
+            <>
+              <TableCell>Alpha</TableCell>
+              <TableCell>Beta</TableCell>
+            </>
+          </TableRow>
+        </TableBody>
+      </Table>
+    );
+    await expect.element(page.getByRole('link', { name: 'Alpha' })).toHaveAttribute('href', '#item-1');
+  });
+});

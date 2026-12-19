@@ -131,6 +131,8 @@ function parseDraft(raw: string | null): Record<string, unknown> | null {
   return values && typeof values === 'object' ? (values as Record<string, unknown>) : null;
 }
 const DRAFT_WAIT = 600, CHECK_WAIT = 500;
+/** The forms on the page whose failed submit shows, and the title before the first of them said "Error:". */
+const failedForms = { count: 0, before: '' };
 
 interface Live {
   flat: FlatValues;
@@ -145,6 +147,8 @@ interface Live {
   read: boolean;
   queued: boolean;
   draftTimer: number;
+  /** The form was just reset: the read after it isn't an answer to keep. */
+  wasReset: boolean;
   submitting: boolean;
   run: number;
   errorsSet: boolean;   // setErrors was called with something to show, since the submit started
@@ -177,15 +181,18 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
   if (given.errors !== errors || given.message !== message) {
     setGiven({ errors, message });
     const server = keyed(errors);
-    setSt((s) => ({ ...s, server, failed: Object.keys(server).length > 0, version: s.version + 1, message: shows(message) ? message : null }));
+    setSt((s) => ({ ...s, server, failed: Object.keys(s.shown).length + Object.keys(server).length > 0, version: s.version + 1, message: shows(message) ? message : null }));
   }
 
   // Draft: read from the browser's storage as the form first renders (after hydrating, on a page the server drew), then
   // kept: saving as people type doesn't change what was restored. The fields mount again when it arrives late.
   const stored = React.useSyncExternalStore(never, () => readDraft(draft), () => SERVER);
   const [taken, setTaken] = React.useState<string | null>(stored);
-  if (taken === SERVER && stored !== SERVER) setTaken(stored);
   const [discards, setDiscards] = React.useState(0);
+  if (taken === SERVER && stored !== SERVER) setTaken(stored);
+  // Another draft key is another draft: its answers come in, and the fields mount again with them.
+  const [draftWas, setDraftWas] = React.useState(draft);
+  if (draftWas !== draft) { setDraftWas(draft); setTaken(stored); setDiscards((d) => d + 1); }
   const restored = React.useMemo(() => parseDraft(taken), [taken]);
   const generation = (taken === SERVER ? 's' : 'c') + discards;
   const defaults = React.useMemo(() => (restored ? merge(defaultValues || {}, toNested(restored)) : defaultValues || {}) as Record<string, unknown>, [defaultValues, restored]);
@@ -205,6 +212,7 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     read: false,
     queued: false,
     draftTimer: 0,
+    wasReset: false,
     submitting: false,
     run: 0,
     errorsSet: false,
@@ -296,7 +304,7 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     if (!key || !el) return;
     window.clearTimeout(L.draftTimer);
     L.draftTimer = window.setTimeout(() => {
-      const secret = new Set(Array.from(el.querySelectorAll<HTMLInputElement>('input[type=password], [autocomplete~="current-password"], [autocomplete~="new-password"], [autocomplete^="cc-"], [autocomplete~="one-time-code"]'), (c) => pathKey(c.name)));
+      const secret = new Set(Array.from(el.querySelectorAll<HTMLInputElement>('input[type=password], [autocomplete~="current-password"], [autocomplete~="new-password"], [autocomplete^="cc-"], [autocomplete*=" cc-"], [autocomplete~="one-time-code"]'), (c) => pathKey(c.name)));
       const keep: Record<string, unknown> = {};
       L.flat.forEach((v, k) => { if (!secret.has(k) && !(typeof File !== 'undefined' && (v instanceof File || (Array.isArray(v) && v.some((f) => f instanceof File))))) keep[k] = v; });
       try { window.localStorage.setItem(draftKey(key), JSON.stringify({ at: Date.now(), values: keep })); } catch { return; }
@@ -336,7 +344,8 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
       // password" stops saying they don't match once the password is changed to match it.
       if (L.eager.size) void recheck(Array.from(L.eager), CHECK_WAIT);
       // The first read is the form as it came, not an answer: a form nobody has typed in keeps no draft.
-      if (!first) saveDraft();
+      // Nor is a reset: the form is back as it came, with the draft it came with.
+      if (!first && !L.wasReset) saveDraft();
     });
   }, [patch, recheck, latestRef, saveDraft]);
 
@@ -409,7 +418,8 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
         return;
       }
       // Sent: this is how the form starts now, and the draft has done its job.
-      L.baseline = stamp(L.flat);
+      // Read again: onSubmit may have reset the form while it ran.
+      L.baseline = stamp(form.current ? readFlat(form.current) : L.flat);
       patch(() => ({ dirty: false, draftSavedAt: null }));
       const key = latestRef.current.draft;
       if (key) { window.clearTimeout(L.draftTimer); try { window.localStorage.removeItem(draftKey(key)); } catch { /* storage blocked: nothing saved */ } }
@@ -433,8 +443,10 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     // The checks waiting or running were for the values just cleared: they stop, and "Checking…" goes.
     L.waits.forEach((t) => { window.clearTimeout(t); }); L.waits.clear();
     L.running.forEach((r) => { r.abort.abort(); }); L.running.clear();
+    window.clearTimeout(L.draftTimer); L.wasReset = true;   // the answers it would save are gone
     patch(() => ({ shown: {}, server: {}, failed: false, message: null, checking: new Set() }));
-    window.setTimeout(changed);   // after the controls have their defaults back
+    // After the controls have their defaults back; then edits are answers again.
+    window.setTimeout(() => { changed(); queueMicrotask(() => { L.wasReset = false; }); });
   };
 
   const [ids, setIds] = React.useState<ReadonlyMap<string, string>>(new Map());
@@ -473,11 +485,18 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
 
   // The page's title says "Error:" while a failed submit's messages show.
   const prefix = sds.labels.formErrorTitle('');
+  // Counted across the page: the title goes back once no form on it is failed.
   React.useEffect(() => {
     if (!st.failed || typeof document === 'undefined') return;
-    const before = document.title;
-    if (!before.startsWith(prefix)) document.title = sds.labels.formErrorTitle(before);
-    return () => { if (document.title === sds.labels.formErrorTitle(before)) document.title = before; };
+    failedForms.count += 1;
+    if (failedForms.count === 1) {
+      failedForms.before = document.title;
+      if (!failedForms.before.startsWith(prefix)) document.title = sds.labels.formErrorTitle(failedForms.before);
+    }
+    return () => {
+      failedForms.count -= 1;
+      if (failedForms.count === 0 && document.title === sds.labels.formErrorTitle(failedForms.before)) document.title = failedForms.before;
+    };
   }, [st.failed, prefix, sds.labels]);
 
   const tellDirty = useLatest(onUnsavedChanges);
@@ -514,7 +533,8 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     setErrors: (errs, message) => {
       const server = keyed(errs);
       if (Object.keys(server).length || shows(message)) live.current.errorsSet = true;
-      patch((s) => ({ server, failed: Object.keys(server).length > 0, version: s.version + 1, message: message ?? null }));
+      // The schema's messages still showing keep the summary, whatever the server says.
+      patch((s) => ({ server, failed: Object.keys(s.shown).length + Object.keys(server).length > 0, version: s.version + 1, message: message ?? null }));
     },
     validate: async (names) => {
       const el = form.current;
