@@ -215,11 +215,12 @@ describe('Radio', () => {
     const checked = ['ro-a', 'ro-b', 'ro-c'].filter((id) => input(id).checked);
     const sent = new FormData(document.getElementById('ro-form') as HTMLFormElement).get('plan');
     await userEvent.hover(input('rw'));
-    const hoverEditable = css(input('rw')).backgroundImage;   // an editable radio under the pointer takes the hover layer
+    await expect.poll(() => css(input('rw')).borderTopColor).toBe(color('var(--border-strong)'));   // an editable radio under the pointer darkens its edge
+    const hoverEditable = css(input('rw')).borderTopColor;
     await userEvent.hover(input('ro-c'));
     expect([at, checked, changes, sent, document.getElementById('ro')!.getAttribute('aria-readonly'), input('ro-a').disabled]).toEqual(['ro-b', ['ro-b'], [], 'b', 'true', false]);
     expect([css(wrap('ro-c')).cursor, wrap('ro-c').className]).toEqual(['default', expect.stringMatching(/srp-radio--readonly/)]);
-    expect([hoverEditable === 'none', css(input('ro-c')).backgroundImage === hoverEditable]).toEqual([false, false]);
+    expect(css(input('ro-c')).borderTopColor === hoverEditable).toBe(false);
   });
 
   test('on its own: name and defaultChecked as usual; an unknown size falls back to md; keyboard focus: a 2px focus-ring outline 2px out, like Button, with a transparent gap', async () => {
@@ -238,12 +239,13 @@ describe('Radio', () => {
     expect(`${s.outlineStyle} ${s.outlineWidth} ${s.outlineOffset} ${s.boxShadow}`).toBe('solid 2px 2px none');
   });
 
-  test('hover: field-border-hover; invalid keeps the danger border', async () => {
+  test('hover: an unchecked circle\'s edge darkens to border-strong, with no gray fill; invalid keeps the danger border', async () => {
     await render(<Grid><Numbers /><Invalid /></Grid>);
     await userEvent.hover(input('x2'));
     await expect.poll(() => css(input('x2')).borderTopColor).toBe(color('var(--danger)'));
     await userEvent.hover(input('n1'));
-    await expect.poll(() => css(input('n1')).borderTopColor).toBe(color('var(--border)'));
+    await expect.poll(() => css(input('n1')).borderTopColor).toBe(color('var(--border-strong)'));
+    expect(css(input('n1')).backgroundColor).toBe(color('var(--fill-quaternary)'));
   });
 
   test('in a Field group: a fieldset and legend described by the error in the hint\'s place; the error makes the RadioGroup invalid; a disabled Field group disables its radios', async () => {
@@ -331,14 +333,14 @@ describe('Radio', () => {
     ])).toEqual([]);
   });
 
-  test('pressed: while the row is held the circle takes its held colors, a step past hover (unchecked: the held control fill and a border-strong edge; checked: primary-pressed), and stays full size; not when disabled (ED1)', async () => {
+  test('pressed: while the row is held the circle takes its held colors, (unchecked: its own fill, no gray, and a border-strong edge; checked: the fill at 76%), and stays full size; not when disabled (ED1)', async () => {
     await render(<RadioGroup aria-label="Press" defaultValue="c"><Radio id="pr" value="a">Press me</Radio><Radio id="pq" value="b" disabled>Off</Radio><Radio id="pk" value="c">On</Radio></RadioGroup>);
     const input = (id: string) => document.getElementById(id) as HTMLElement;
     const dot = (id: string) => input(id).parentElement as HTMLElement;   // the control around the input
     const look = (id: string) => [css(input(id)).backgroundColor, css(input(id)).borderTopColor, css(dot(id)).scale.replace('none', '1')];
     const rest = look('pq');
     expect(await press(dot('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, var(--black))'), color('var(--accent)'), '1']);
-    expect(await press(dot('pr').closest('label')!, () => look('pr'))).toEqual([color('var(--fill)'), color('var(--border-strong)'), '1']);
+    expect(await press(dot('pr').closest('label')!, () => look('pr'))).toEqual([color('var(--fill-quaternary)'), color('var(--border-strong)'), '1']);
     expect(await press(dot('pq').closest('label')!, () => look('pq'))).toEqual(rest);
   });
 
