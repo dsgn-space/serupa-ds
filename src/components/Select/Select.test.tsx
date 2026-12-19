@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, forcedColors, lowContrast, withMotion, disabledLook, fillOf, layered, press } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, forcedColors, lowContrast, withMotion, disabledLook, press } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { isApple } from '../../internal/keys';
 import { Select } from './Select';
@@ -155,11 +155,13 @@ describe('Select', () => {
     expect([s.outlineWidth, s.outlineColor]).toEqual(['2px', 'rgba(0, 0, 0, 0)']);
   });
 
-  test('hover: the hover fill is laid over the field (select-bg-hover), its edge unchanged', async () => {
-    await render(<Grid><Select id="sm" size="sm" options={['x']} aria-label="Small" /><Select id="lg" size="lg" options={['x']} aria-label="Large" /></Grid>);
+  test('hover: the edge darkens to border-strong (select-border-hover), with no fill laid over the field; invalid keeps its danger edge', async () => {
+    await render(<Grid><Select id="sm" size="sm" options={['x']} aria-label="Small" /><Select id="lg" size="lg" options={['x']} aria-label="Large" /><Select id="inv" invalid options={['x']} aria-label="Invalid" /></Grid>);
     await userEvent.hover(field('sm'));
-    await expect.poll(() => fillOf(box('sm'))).toBe(layered(color('var(--fill-secondary)'), css(box('lg')).backgroundColor));
-    expect(css(box('sm')).borderTopColor).toBe(css(box('lg')).borderTopColor);
+    await expect.poll(() => css(box('sm')).borderTopColor).toBe(color('var(--border-strong)'));
+    expect([css(box('sm')).backgroundColor, css(box('lg')).borderTopColor]).toEqual([css(box('lg')).backgroundColor, color('var(--border)')]);
+    await userEvent.hover(field('inv'));
+    await expect.poll(() => css(box('inv')).borderTopColor).toBe(color('var(--danger)'));
   });
 
   test('invalid: aria-invalid and a danger border; disabled: native disabled, disabled-text, not-allowed', async () => {
@@ -228,8 +230,8 @@ describe('Select', () => {
       ['text', 'var(--fg)', 'var(--fill-quaternary)', 4.5],
       ['placeholder', 'var(--fg-secondary)', 'var(--fill-quaternary)', 4.5],
       ['chevron', 'var(--fg-tertiary)', 'var(--fill-quaternary)', 3],
-      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--fill-quaternary)', 1.3],
-      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
+      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border)', 'var(--fill-quaternary)', 1.3],
+      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border)', 'var(--bg-raised)', 1.3],
       ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3],
       ['invalid', 'var(--danger)', 'var(--fill-quaternary)', 3],
     ])).toEqual([]);

@@ -11,7 +11,7 @@
 .srp-cascade-select {
   --srp-cs-h: var(--cascade-select-height-md, var(--control-height-md));
   --srp-cs-px: var(--cascade-select-padding-x, var(--spacing-3));
-  --srp-cs-bd: var(--cascade-select-border, var(--separator-strong));
+  --srp-cs-bd: var(--cascade-select-border, var(--border));
   --srp-cs-ring: var(--cascade-select-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
   --srp-cs-offset: var(--spacing-1);
   position: relative; display: inline-flex; inline-size: var(--sizing-full); min-inline-size: var(--spacing-0); vertical-align: middle;
@@ -22,10 +22,10 @@
 .srp-cascade-select__button {
   display: flex; align-items: center; gap: var(--spacing-2); box-sizing: border-box; inline-size: var(--sizing-full); min-block-size: var(--srp-cs-h); margin: var(--spacing-0);
   padding-block: var(--spacing-0); padding-inline: var(--srp-cs-px) var(--spacing-2); border: var(--border-width-1) solid var(--srp-cs-bd); border-radius: var(--cascade-select-radius, var(--radius-control));
-  background: linear-gradient(var(--srp-cs-layer, transparent) 0 0), var(--cascade-select-bg, var(--fill-quaternary)); color: var(--cascade-select-text, var(--fg)); font: inherit; text-align: start; cursor: var(--cursor-interactive); touch-action: manipulation;
+  background: var(--cascade-select-bg, var(--fill-quaternary)); color: var(--cascade-select-text, var(--fg)); font: inherit; text-align: start; cursor: var(--cursor-interactive); touch-action: manipulation;
   transition: border-color var(--motion-hover) var(--ease-move);
 }
-@media (hover: hover) { .srp-cascade-select__button:hover:not(:disabled, [aria-readonly="true"], :focus-visible, [aria-expanded="true"]) { --srp-cs-layer: var(--cascade-select-bg-hover, var(--fill-secondary)); border-color: var(--srp-cs-bd); } }
+@media (hover: hover) { .srp-cascade-select:not([data-invalid]) .srp-cascade-select__button:hover:not(:disabled, [aria-readonly="true"], :focus-visible, [aria-expanded="true"]) { border-color: var(--cascade-select-border-hover, var(--border-strong)); } }
 /* Focus, as Select and Input: the border and a ring hugging it take the focus color (2px in all), and a transparent
    outline shows in forced colors. It stays while the panel is open, as a Select's does; invalid, both are danger. */
 .srp-cascade-select__button:is(:focus-visible, [aria-expanded="true"]) {
@@ -35,7 +35,7 @@
 .srp-cascade-select:where([data-invalid]) { --srp-cs-bd: var(--cascade-select-invalid, var(--danger)); --srp-cs-ring: var(--cascade-select-invalid, var(--danger)); }
 .srp-cascade-select:where([data-readonly]) .srp-cascade-select__button { background: var(--cascade-select-bg-disabled, var(--fill-secondary)); cursor: default; --fg-tertiary: var(--cascade-select-placeholder-readonly, var(--fg-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
 /* Disabled by its prop, or by a <fieldset disabled> around it (the button is :disabled then, with no data-disabled). */
-.srp-cascade-select:where([data-disabled]) .srp-cascade-select__button, .srp-cascade-select__button:disabled { --srp-cs-bd: var(--cascade-select-border-disabled, var(--separator-strong)); background: var(--cascade-select-bg-disabled, var(--fill-secondary)); color: var(--cascade-select-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
+.srp-cascade-select:where([data-disabled]) .srp-cascade-select__button, .srp-cascade-select__button:disabled { --srp-cs-bd: var(--cascade-select-border-disabled, var(--border)); background: var(--cascade-select-bg-disabled, var(--fill-secondary)); color: var(--cascade-select-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-cascade-select__value { flex: auto; min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .srp-cascade-select__value:where([data-empty]) { color: var(--cascade-select-placeholder, var(--fg-secondary)); }
 .srp-cascade-select__chevron { flex: none; color: var(--cascade-select-icon, var(--fg-tertiary)); font-size: var(--srp-cs-icon, var(--spacing-4)); }   /* 14, 16 or 20px by size, 8px inside the end edge, as Select's chevron */

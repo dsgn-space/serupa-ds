@@ -14,7 +14,7 @@
       },
       "indicator-border": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "An upcoming step's ring: soft by design, under 3:1 (its number carries the step).",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +134,7 @@
       },
       "connector": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "The line to an upcoming step.",
         "$extensions": {
           "com.serupa": {

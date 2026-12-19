@@ -64,7 +64,7 @@ Drawn from the `FooterLayouts` story.
 | State | Look |
 | --- | --- |
 | Rest | `surface` with a `separator` border and `shadow-xs` (outline); `bg-raised` with `shadow-md` and a `separator` edge (elevated: the edge only shows in dark); `bg-sunken` (filled), with a `separator` edge in dark only, where that fill is the page's own |
-| Hover (a linked card) | A `separator-strong` border |
+| Hover (a linked card) | A `border` border |
 | Focus (a linked card) | From the keyboard: a 2px `focus-ring` outline, 2px outside the card |
 
 The hover border fades in 150ms (`duration-150`, `ease-move`), at once with `prefers-reduced-motion`.
@@ -137,7 +137,7 @@ Each is an optional override: set it on the page, a container or one card. The l
 | `--card-title-color` | `fg` | The title |
 | `--card-description-color` | `fg-secondary` | The description |
 | `--card-text` | `fg` | Text in the body and footer |
-| `--card-border-hover` | `separator-strong` | A linked card's border on hover |
+| `--card-border-hover` | `border` | A linked card's border on hover |
 | `--card-wash-pressed` | `fg` | The color washed over a card with `href` while it's held down, at layer-pressed strength: darker in light themes, lighter in dark. |
 | `--card-focus-ring` | `fg-accent` | A linked card's keyboard focus ring |
 

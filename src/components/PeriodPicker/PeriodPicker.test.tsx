@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { css, lowContrast, settle } from '../../../tools/test/vitest/helpers';
+import { color, css, lowContrast, settle } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
@@ -256,6 +256,18 @@ describe('PeriodPicker', () => {
     await until(() => button().textContent === 'January 2025');
   });
 
+  test('hover: the edge darkens from border to border-strong (period-picker-border-hover), with no fill laid over it; invalid keeps its danger edge', async () => {
+    await render(<EnUS><PeriodPicker aria-label="Report month" /><PeriodPicker aria-label="Bad month" invalid /></EnUS>);
+    const [ok, bad] = [...document.querySelectorAll<HTMLButtonElement>('[role=combobox]')] as [HTMLButtonElement, HTMLButtonElement];
+    const rest = css(ok).backgroundColor;
+    expect(css(ok).borderTopColor).toBe(color('var(--border)'));
+    await userEvent.hover(ok);
+    await expect.poll(() => css(ok).borderTopColor).toBe(color('var(--border-strong)'));
+    expect(css(ok).backgroundColor).toBe(rest);
+    await userEvent.hover(bad);
+    await expect.poll(() => css(bad).borderTopColor).toBe(color('var(--danger)'));
+  });
+
   test('in a Field: its label names the button, and its error sets aria-invalid and the danger outline', async () => {
     await render(<EnUS><Field label="Billing month" error="Choose a month."><PeriodPicker /></Field></EnUS>);
     await expect.element(page.getByRole('combobox', { name: 'Billing month' })).toHaveAttribute('aria-invalid', 'true');
@@ -278,7 +290,7 @@ describe('PeriodPicker', () => {
       ['text', 'var(--fg)', 'var(--fill-quaternary)', 4.5],
       ['placeholder', 'var(--fg-secondary)', 'var(--fill-quaternary)', 4.5],
       ['icon', 'var(--fg-tertiary)', 'var(--fill-quaternary)', 3],
-      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
+      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border)', 'var(--bg-raised)', 1.3],
       ['period', 'var(--fg)', 'var(--bg-raised)', 4.5],
       ['hovered', 'var(--fg)', 'var(--bg-sunken)', 4.5],
       ['selected', 'var(--fg-on-accent)', 'var(--accent)', 4.5],

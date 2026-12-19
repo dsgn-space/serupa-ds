@@ -24,7 +24,7 @@
       },
       "divider": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "The line between the country part and the number: the field's own edge color.",
         "$extensions": {
           "com.serupa": {

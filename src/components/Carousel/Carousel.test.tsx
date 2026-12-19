@@ -324,7 +324,7 @@ describe('Carousel', () => {
     expect([Math.round(r.width), Math.round(r.height), Math.round(cr.width), a.width, a.height, a.clipPath, cur.width, cur.clipPath]).toEqual([24, 24, 24, '24px', '8px', 'inset(0px 8px round 9999px)', '24px', 'inset(0px round 9999px)']);
   });
 
-  test('a dot under the pointer turns a step darker (fg-tertiary over a separator-strong dot) in every theme: text-muted was the dot\'s own gray', async () => {
+  test('a dot under the pointer turns a step darker (fg-tertiary over a border dot) in every theme: text-muted was the dot\'s own gray', async () => {
     await render(<App />);
     const d = dot('car', 2);
     const rest = getComputedStyle(d, '::before').backgroundColor;
@@ -333,7 +333,7 @@ describe('Carousel', () => {
     const same: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      if (color('var(--fg-tertiary)') === color('var(--separator-strong)')) same.push(th);
+      if (color('var(--fg-tertiary)') === color('var(--border)')) same.push(th);
     }
     document.documentElement.removeAttribute('data-theme');
     expect([rest === getComputedStyle(d, '::before').backgroundColor, same]).toEqual([false, []]);
@@ -360,7 +360,7 @@ describe('Carousel', () => {
     expect(left()).toEqual(before);
   });
 
-  test('contrast: the current dot and the button icons keep 3:1, the other dots 1.3:1 (separator-strong, soft by design), in every theme', async () => {
+  test('contrast: the current dot and the button icons keep 3:1, the other dots 1.3:1 (border, soft by design), in every theme', async () => {
     await render(<App />);
     const low: string[] = [];
     let n = 0;

@@ -132,6 +132,16 @@ describe('PinInput', () => {
     expect([el('p').type, shown('p'), el('p').value]).toEqual(['password', '••__', '27']);
   });
 
+  test('hover: every box\'s edge darkens from border to border-strong (pin-input-border-hover), with no fill laid over it; invalid keeps its danger edge', async () => {
+    await render(<div><PinInput id="h" aria-label="Code" /><PinInput id="r" aria-label="Rest" /><PinInput id="v" aria-label="Bad" invalid /></div>);
+    expect(css(boxes('r')[0]!).borderTopColor).toBe(resolve('--border'));
+    await userEvent.hover(root('h'));
+    await expect.poll(() => boxes('h').map((b) => css(b).borderTopColor)).toEqual(boxes('h').map(() => resolve('--border-strong')));
+    expect(css(boxes('h')[0]!).backgroundColor).toBe(css(boxes('r')[0]!).backgroundColor);
+    await userEvent.hover(root('v'));
+    await expect.poll(() => css(boxes('v')[0]!).borderTopColor).toBe(resolve('--danger'));
+  });
+
   test('in a Field: labelled and described by it; its error makes every box danger-bordered and sets aria-invalid', async () => {
     await render(<Field label="Verification code" hint="Sent to your phone." error="That code has expired."><PinInput defaultValue="1" /></Field>);
     const i = page.getByRole('textbox', { name: 'Verification code' }).element() as HTMLInputElement;

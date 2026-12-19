@@ -24,7 +24,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "The drawing box's outline: the field's border, as a Textarea has, under 3:1 by design. The line to sign on carries the 3:1.",
         "$extensions": {
           "com.serupa": {

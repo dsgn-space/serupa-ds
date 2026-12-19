@@ -64,7 +64,7 @@
       },
       "status-offline": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "The status dot for status=\"offline\".",
         "$extensions": {
           "com.serupa": {

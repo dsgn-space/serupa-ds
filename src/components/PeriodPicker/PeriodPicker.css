@@ -11,7 +11,7 @@
 .srp-period-picker {
   --srp-pp-h: var(--period-picker-height-md, var(--control-height-md));
   --srp-pp-px: var(--period-picker-padding-x, var(--spacing-3));
-  --srp-pp-bd: var(--period-picker-border, var(--separator-strong));
+  --srp-pp-bd: var(--period-picker-border, var(--border));
   --srp-pp-ring: var(--period-picker-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
   --srp-pp-offset: var(--spacing-1);
   position: relative; display: inline-flex; inline-size: var(--sizing-full); min-inline-size: var(--spacing-0); vertical-align: middle;
@@ -22,10 +22,10 @@
 .srp-period-picker__button {
   display: flex; align-items: center; gap: var(--spacing-2); box-sizing: border-box; inline-size: var(--sizing-full); min-block-size: var(--srp-pp-h); margin: var(--spacing-0);
   padding-block: var(--spacing-0); padding-inline: var(--srp-pp-px) var(--spacing-2); border: var(--border-width-1) solid var(--srp-pp-bd); border-radius: var(--period-picker-radius, var(--radius-control));
-  background: linear-gradient(var(--srp-pp-layer, transparent) 0 0), var(--period-picker-bg, var(--fill-quaternary)); color: var(--period-picker-text, var(--fg)); font: inherit; text-align: start; cursor: var(--cursor-interactive); touch-action: manipulation;
+  background: var(--period-picker-bg, var(--fill-quaternary)); color: var(--period-picker-text, var(--fg)); font: inherit; text-align: start; cursor: var(--cursor-interactive); touch-action: manipulation;
   transition: border-color var(--motion-hover) var(--ease-move);
 }
-@media (hover: hover) { .srp-period-picker__button:hover:not(:disabled, [aria-readonly="true"], :focus-visible, [aria-expanded="true"]) { --srp-pp-layer: var(--period-picker-bg-hover, var(--fill-secondary)); border-color: var(--srp-pp-bd); } }
+@media (hover: hover) { .srp-period-picker:not([data-invalid]) .srp-period-picker__button:hover:not(:disabled, [aria-readonly="true"], :focus-visible, [aria-expanded="true"]) { border-color: var(--period-picker-border-hover, var(--border-strong)); } }
 /* Focus, as Select and Input: the border and a ring hugging it take the focus color (2px in all), and a transparent
    outline shows in forced colors. It stays while the popup is open; invalid, both are danger. */
 .srp-period-picker__button:is(:focus-visible, [aria-expanded="true"]) {
@@ -34,7 +34,7 @@
 }
 .srp-period-picker:where([data-invalid]) { --srp-pp-bd: var(--period-picker-invalid, var(--danger)); --srp-pp-ring: var(--period-picker-invalid, var(--danger)); }
 .srp-period-picker:where([data-readonly]) .srp-period-picker__button { background: var(--period-picker-bg-disabled, var(--fill-secondary)); cursor: default; --fg-tertiary: var(--period-picker-placeholder-readonly, var(--fg-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
-.srp-period-picker:where([data-disabled]) .srp-period-picker__button, .srp-period-picker__button:disabled { --srp-pp-bd: var(--period-picker-border-disabled, var(--separator-strong)); background: var(--period-picker-bg-disabled, var(--fill-secondary)); color: var(--period-picker-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
+.srp-period-picker:where([data-disabled]) .srp-period-picker__button, .srp-period-picker__button:disabled { --srp-pp-bd: var(--period-picker-border-disabled, var(--border)); background: var(--period-picker-bg-disabled, var(--fill-secondary)); color: var(--period-picker-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-period-picker__value { flex: auto; min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .srp-period-picker__value:where([data-empty]) { color: var(--period-picker-placeholder, var(--fg-secondary)); }
 .srp-period-picker__icon { flex: none; color: var(--period-picker-icon, var(--fg-tertiary)); font-size: var(--srp-pp-icon, var(--spacing-4)); }   /* 14, 16 or 20px by size, 8px inside the end edge, as Select's chevron */

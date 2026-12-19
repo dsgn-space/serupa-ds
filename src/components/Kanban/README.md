@@ -123,7 +123,7 @@ Each is an optional override: set it on the page, a container or one Kanban. The
 | `--kanban-card-bg` | `bg-raised` | A card's background. |
 | `--kanban-card-border` | `separator` | A card's outline. |
 | `--kanban-card-border-active` | `fg-accent` | The focus ring around the card being moved, as in SortableList (its handle's own ring hides). |
-| `--kanban-target-border` | `separator-strong` | The edge of the column a moving card would land in: light and neutral, since the dashed slot shows the place. |
+| `--kanban-target-border` | `border` | The edge of the column a moving card would land in: light and neutral, since the dashed slot shows the place. |
 | `--kanban-slot-border` | `fg-accent` | The dashed slot that shows where a card dragged by the pointer will land. |
 | `--kanban-over` | `fg-danger` | A count over its column's limit (4.5:1 on the column). |
 | `--kanban-handle-active` | `accent-subtle` | A picked-up card's handle. |

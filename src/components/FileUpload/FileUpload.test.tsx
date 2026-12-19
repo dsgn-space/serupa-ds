@@ -271,9 +271,9 @@ describe('FileUpload', () => {
       document.documentElement.setAttribute('data-theme', th);
       await userEvent.unhover(zone);
       await expect.poll(() => zone.matches(':hover')).toBe(false);
-      expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--separator-strong)')]);
+      expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--border)')]);
       await userEvent.hover(zone, { position: { x: 8, y: 8 } });
-      expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--separator-strong)')]);
+      expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--border)')]);
     }
     still.remove(); document.documentElement.setAttribute('data-theme', 'blue-light');
   });

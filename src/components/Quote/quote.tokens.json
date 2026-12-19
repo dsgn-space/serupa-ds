@@ -24,7 +24,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "The rule along the quote's start edge.",
         "$extensions": {
           "com.serupa": {

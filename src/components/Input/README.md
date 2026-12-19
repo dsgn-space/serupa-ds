@@ -1,6 +1,6 @@
 # Input
 
-A single-line text field: a native `<input>` in a box that can hold icons. Three sizes at the control heights (24, 32 and 44px, like Button), a focus ring, and invalid, read-only and disabled states. Field colors come from the alias tokens (`fill-quaternary`, `separator-strong`, `fg-tertiary`), so text keeps 4.5:1 and the focus ring 3:1 in every theme.
+A single-line text field: a native `<input>` in a box that can hold icons. Three sizes at the control heights (24, 32 and 44px, like Button), a focus ring, and invalid, read-only and disabled states. Field colors come from the alias tokens (`fill-quaternary`, `border`, `fg-tertiary`), so text keeps 4.5:1 and the focus ring 3:1 in every theme.
 
 **Also called:** text input, text field.
 
@@ -69,12 +69,12 @@ Drawn from the `Icons` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `fill-quaternary` background, 1px `separator-strong` |
-| Hover | the `fill-secondary` layer over the field |
+| Rest | `fill-quaternary` background, 1px `border` |
+| Hover | the edge darkens to `border-strong`; an invalid field keeps its `danger` edge |
 | Focus | The border and a 1px ring hugging it in `fg-accent` (2px in all), shown at once and faded out on blur; a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable |
-| Disabled | `fill-secondary` background, `separator-strong` edge and `fg-tertiary` text at full opacity, `not-allowed` cursor |
+| Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` text at full opacity, `not-allowed` cursor |
 
 ## Accessibility
 
@@ -86,7 +86,7 @@ Drawn from the `Icons` story.
 - Native constraints (`required`, `type="email"`, `pattern`, `min`, `maxLength`…) show too: a field that fails them takes the `invalid` border once people have edited it or tried to send the form (`:user-invalid`), never on first paint. Inside a Field, the Field then says which constraint fails, in its error slot (in the provider's words), with `aria-invalid` and the description, so the border is never the only sign; an `error` you pass wins. On its own, the border is only a color: set `invalid` and say the problem in text when you check it yourself. To keep the browser out of it, leave out the attribute and check the value in your own code.
 - Each action is a `<button type="button">`, so it never sends a form, after the field in the Tab order. An icon action is named by its `label` (its icon is `aria-hidden`), a text action by its words. A disabled Input disables its actions too. A press on an action presses it, and doesn't move focus into the field. At size `sm` an action is 22px, so the area that takes a press reaches 24px (WCAG 2.5.8). A text action's `fg-accent` words keep 4.5:1 on the field and on its hover, an icon action's icon 3:1, in every theme (`Input.test.tsx`).
 - Icons are decorative (`aria-hidden`). A press anywhere on the box, on an icon, the side padding or the count, focuses the field with the caret at the end, as the text cursor over the box promises; keep meaning in the label.
-- Text keeps 4.5:1 on its `fill-quaternary` background, and the placeholder, prefix, suffix and count 4.5:1, in every theme (`Input.test.tsx`). The resting border is soft on purpose (`separator-strong`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
+- Text keeps 4.5:1 on its `fill-quaternary` background, and the placeholder, prefix, suffix and count 4.5:1, in every theme (`Input.test.tsx`). The resting border is soft on purpose (`border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
 - Use the right `type` (`email`, `tel`, `url`, `search`) and `autoComplete` so phones show the right keyboard and browsers can fill it in. Email and URL fields, masked fields, and ones with `autoComplete` `username`, `email`, `url`, `one-time-code`, `cc-number`, `cc-exp`, `cc-csc` or `postal-code`, get `autoCapitalize="off"`, `autoCorrect="off"` and `spellCheck={false}`, so a phone doesn't capitalize or "correct" an address or a code. Any of the three you pass wins.
 - The count is linked with `aria-describedby` (after any ids you pass), so screen readers read it when the field gets focus. While typing it's read out only near the limit: once when a few characters are left (10, or a fifth of a short limit) and once when it's reached. The words are the `charactersLeft` label.
 - A native constraint the value fails (`required`, `type`, `minLength`, `maxLength`, `min`, `max`, `step`, `pattern`) is reported by the browser in its own language. Inside a `SerupaProvider` whose labels set `invalidValue` (`idLabels` does), the message is in the provider's words instead ("Isi kolom ini."). It's set when the browser checks the field and cleared on the next keystroke or value change. A message you set yourself with `setCustomValidity` stays. In English the browser's own message is kept.
@@ -142,8 +142,8 @@ Each is an optional override: set it on the page, a container or one input. The 
 | `--input-bg` | `fill-quaternary` | Background |
 | `--input-bg-readonly` | `fill-secondary` | Background when read-only or disabled |
 | `--input-text` | `fg` | The typed text |
-| `--input-border` | `separator-strong` | Border |
-| `--input-bg-hover` | `fill-secondary` | The layer laid over the field on hover, as over every neutral item: fill-secondary. |
+| `--input-border` | `border` | Border |
+| `--input-border-hover` | `border-strong` | The border under the pointer: a step past border. An invalid field keeps its danger border. |
 | `--input-placeholder` | `fg-tertiary` | Placeholder text |
 | `--input-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
 | `--input-icon-color` | `fg-tertiary` | Start and end icons |
@@ -160,7 +160,7 @@ Each is an optional override: set it on the page, a container or one input. The 
 | `--input-action-text-bg-hover` | `accent-subtle` | A text action's background on hover. |
 | `--input-action-focus-ring` | `fg-accent` | The ring around a focused action. |
 | `--input-rejected-color` | `fg-secondary` | The line under a DatePicker, DateRangePicker, TimePicker or NumberInput saying why typed text was put back. |
-| `--input-border-disabled` | `separator-strong` | Disabled: the edge. |
+| `--input-border-disabled` | `border` | Disabled: the edge. |
 | `--input-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 
 **Sizing**

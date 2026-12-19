@@ -285,7 +285,7 @@ describe('Kanban', () => {
       await frames();
       const slot = [...list.children].find((c) => !(c as HTMLElement).dataset.key) as HTMLElement | undefined;
       const probe = document.body.appendChild(document.createElement('div'));
-      probe.style.cssText = 'border: 1px solid var(--separator-strong)';
+      probe.style.cssText = 'border: 1px solid var(--border)';
       const got = [slot ? css(slot).borderTopStyle : 'none', slot ? Math.round(slot.getBoundingClientRect().height) : 0, css(target).borderTopColor === css(probe).borderTopColor];
       probe.remove();
       window.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: 7, clientX: x, clientY: y }));

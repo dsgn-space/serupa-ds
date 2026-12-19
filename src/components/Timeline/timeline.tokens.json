@@ -44,7 +44,7 @@
       },
       "dot-neutral": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "The dot of a neutral event.",
         "$extensions": {
           "com.serupa": {

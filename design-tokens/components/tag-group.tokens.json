@@ -24,7 +24,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "A tag's border: the light one a field and an outline Badge have. Its words mark the tag, so the edge needn't be 3:1; a picked tag's border is.",
         "$extensions": {
           "com.serupa": {
@@ -154,7 +154,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {

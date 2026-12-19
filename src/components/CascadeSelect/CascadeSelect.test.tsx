@@ -258,6 +258,18 @@ describe('CascadeSelect', () => {
     expect([css(on).backgroundColor !== 'rgba(0, 0, 0, 0)', bar]).toEqual([true, 0]);
   });
 
+  test('hover: the edge darkens from border to border-strong (cascade-select-border-hover), with no fill laid over it; invalid keeps its danger edge', async () => {
+    await render(<><CascadeSelect aria-label="Wilayah" options={regions} /><CascadeSelect aria-label="Salah" invalid options={regions} /></>);
+    const [ok, bad] = [...document.querySelectorAll<HTMLButtonElement>('[role=combobox]')] as [HTMLButtonElement, HTMLButtonElement];
+    const rest = css(ok).backgroundColor;
+    expect(css(ok).borderTopColor).toBe(color('var(--border)'));
+    await userEvent.hover(ok);
+    await expect.poll(() => css(ok).borderTopColor).toBe(color('var(--border-strong)'));
+    expect(css(ok).backgroundColor).toBe(rest);
+    await userEvent.hover(bad);
+    await expect.poll(() => css(bad).borderTopColor).toBe(color('var(--danger)'));
+  });
+
   test('in a Field: the label names the button and the dialog, the error makes it invalid and is its description, required reaches it', async () => {
     await render(<Field label="Alamat" error="Pilih kecamatan." required><CascadeSelect options={regions} /></Field>);
     const b = button();
@@ -343,8 +355,8 @@ describe('CascadeSelect', () => {
       ['text', 'var(--fg)', 'var(--fill-quaternary)', 4.5],
       ['placeholder', 'var(--fg-secondary)', 'var(--fill-quaternary)', 4.5],
       ['chevron', 'var(--fg-tertiary)', 'var(--fill-quaternary)', 3],
-      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--fill-quaternary)', 1.3],
-      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
+      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border)', 'var(--fill-quaternary)', 1.3],
+      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border)', 'var(--bg-raised)', 1.3],
       ['option', 'var(--fg)', 'var(--bg-raised)', 4.5],
       ['level', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5],
       ['highlighted', 'var(--fg)', 'var(--accent-subtle)', 4.5],

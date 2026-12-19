@@ -13,7 +13,7 @@
 .srp-file-upload__zone {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--file-upload-gap, var(--spacing-2)); text-align: center;
   padding: var(--file-upload-zone-padding, var(--spacing-6));
-  border: var(--border-width-1) dashed var(--file-upload-zone-border, var(--separator-strong)); border-radius: var(--file-upload-zone-radius, var(--radius-surface));
+  border: var(--border-width-1) dashed var(--file-upload-zone-border, var(--border)); border-radius: var(--file-upload-zone-radius, var(--radius-surface));
   background: linear-gradient(var(--srp-zone-layer, transparent) 0 0), var(--file-upload-zone-bg, var(--fill)); --surface-behind: var(--file-upload-zone-bg, var(--fill)); cursor: var(--cursor-interactive); touch-action: manipulation;
   transition: background-color var(--motion-hover) var(--ease-move), border-color var(--motion-hover) var(--ease-move);
 }
@@ -41,7 +41,7 @@
   --attachment-done: var(--file-upload-done-color, var(--fg-success)); --attachment-focus-ring: var(--file-upload-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
 }
 .srp-file-upload__thumbnail { flex: none; inline-size: var(--spacing-10); block-size: var(--spacing-10); border-radius: var(--radius-inner); }
-.srp-file-upload:where([data-disabled]) .srp-file-upload__zone, .srp-file-upload:where([data-disabled]) .srp-file-upload__zone * { border-color: var(--file-upload-border-disabled, var(--separator-strong)); color: var(--file-upload-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
+.srp-file-upload:where([data-disabled]) .srp-file-upload__zone, .srp-file-upload:where([data-disabled]) .srp-file-upload__zone * { border-color: var(--file-upload-border-disabled, var(--border)); color: var(--file-upload-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 /* The area's fade covers the button in it: the disabled Button's own fade on top took it to a quarter. */
 .srp-file-upload:where([data-disabled]) .srp-file-upload__zone .srp-btn { opacity: 1; }
 .srp-file-upload:where([data-invalid]) .srp-file-upload__zone { border-color: var(--file-upload-zone-border-invalid, var(--danger)); }

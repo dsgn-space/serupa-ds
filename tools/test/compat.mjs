@@ -216,7 +216,7 @@ try {
 
   // serupa-purge output renders the same in this engine
   const dir = path.join(PROJECT, '.test-tmp'); fs.mkdirSync(dir, { recursive: true });
-  const SAMPLE = '<div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-6 bg-surface-muted"><div class="rounded-lg shadow-md p-4 bg-bg-raised text-sm md:text-base divide-y divide-separator"><p class="py-2">a</p><p class="py-2">b</p></div><input class="h-control-md px-3 border border-separator-strong bg-fill-quaternary rounded-md" placeholder="Name"><p class="hidden lg:block text-primary">x</p></div>';
+  const SAMPLE = '<div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-6 bg-surface-muted"><div class="rounded-lg shadow-md p-4 bg-bg-raised text-sm md:text-base divide-y divide-separator"><p class="py-2">a</p><p class="py-2">b</p></div><input class="h-control-md px-3 border border-border bg-fill-quaternary rounded-md" placeholder="Name"><p class="hidden lg:block text-primary">x</p></div>';
   fs.writeFileSync(path.join(dir, 'sample.html'), SAMPLE);
   execFileSync(process.execPath, [path.join(PROJECT, 'bin', 'serupa-purge.mjs'), path.join(dir, 'sample.html'), '-o', path.join(dir, 'min.css'), '--css', path.join(PROJECT, 'dist', 'bundle.css')], { stdio: 'ignore' });
   const snap = async (bundle) => { await wd.goto(writePage('compat-purge.html', SAMPLE, { bundle })); await wd.evaluate(() => document.fonts.ready);

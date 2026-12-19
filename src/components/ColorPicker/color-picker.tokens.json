@@ -14,7 +14,7 @@
       },
       "swatch-border": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "The thin inset border on every swatch and round the native color well: a soft line by design, 1.5:1 or more on the page.",
         "$extensions": {
           "com.serupa": {
@@ -34,8 +34,8 @@
       },
       "ring-hover": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
-        "$description": "The ring round a swatch the pointer is on, before it is picked: soft by design, under 3:1 (the picked one's ring is 3:1).",
+        "$value": "{color.border-strong}",
+        "$description": "The ring round a swatch the pointer is on, before it is picked: border-strong, a step past the swatch's edge (the picked one's ring is 3:1).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--color-picker-ring-hover"

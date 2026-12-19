@@ -1,6 +1,6 @@
 {
   "chart": {
-    "$description": "Chart's component tokens. Each one is an optional override: set the CSS variable (--chart-<name>) on the page, a container or one Chart, and every Chart inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults. The series cycle through eight system colors (blue, red, fuchsia, green, indigo, orange, violet and pink), in the order that keeps neighbors furthest apart for color-blind readers; the grid, axis, labels and gaps at separator, separator-strong, fg-secondary and bg; heatmap shading is a scale color at an opacity.",
+    "$description": "Chart's component tokens. Each one is an optional override: set the CSS variable (--chart-<name>) on the page, a container or one Chart, and every Chart inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults. The series cycle through eight system colors (blue, red, fuchsia, green, indigo, orange, violet and pink), in the order that keeps neighbors furthest apart for color-blind readers; the grid, axis, labels and gaps at separator, border, fg-secondary and bg; heatmap shading is a scale color at an opacity.",
     "color": {
       "text": {
         "$type": "color",
@@ -124,8 +124,8 @@
       },
       "axis-line": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
-        "$description": "The zero line, the baseline and the hover cursor: separator-strong, soft as the grid is; the labels and the marks carry the values.",
+        "$value": "{color.border}",
+        "$description": "The zero line, the baseline and the hover cursor: border, soft as the grid is; the labels and the marks carry the values.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--chart-axis-line"

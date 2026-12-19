@@ -44,7 +44,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "Border while unchecked",
         "$extensions": {
           "com.serupa": {
@@ -64,8 +64,8 @@
       },
       "border-pressed": {
         "$type": "color",
-        "$value": "{color.fg-tertiary}",
-        "$description": "The unchecked box's border while held down, one step past border-hover.",
+        "$value": "{color.border-strong}",
+        "$description": "The unchecked box's border while held down, border-strong, a step past the resting border.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--checkbox-border-pressed"
@@ -134,7 +134,7 @@
       },
       "card-border": {
         "$type": "color",
-        "$value": "{color.separator}",
+        "$value": "{color.border-subtle}",
         "$description": "A card's border.",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "card-border-hover": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border-strong}",
         "$description": "A card's border under the pointer.",
         "$extensions": {
           "com.serupa": {
@@ -164,7 +164,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {
