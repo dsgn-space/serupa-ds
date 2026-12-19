@@ -27,7 +27,7 @@ Hunt in **4 to 5 interactive components per run**, plus the combinations below. 
 
 1. Read `~/gemini-reports/ledger.md` and skim every earlier report in `~/gemini-reports/`: anything they already reported is a duplicate.
    Read the ledger (create it if missing; this exact path, which every Gemini chat shares). Skip any component audited or hunted in the last 30 days.
-2. Prefer menus, comboboxes and selects, dialogs and popovers, date and time pickers, tables and data grids, forms and validation, drag and drop, tabs and accordions. Beta components first.
+2. Prefer menus, comboboxes and selects, dialogs and popovers, date and time pickers, tables and data grids, forms and validation, drag and drop, tabs and accordions. Beta components first. When none of those are left unhunted, take any component not hunted yet, so every component gets its turn.
 3. **Claim one component at a time, right before you start it**: append `YYYY-MM-DD-HHMM hunt <Component> <SHA>` to the ledger, then read the ledger again. If the auditor claimed the same component first, pick another. Claiming all at the start lets two runs that start together pick the same ones.
 4. **Then the combinations:** once your single components are done, check 2 places where they work together: a page pattern in `src/patterns/` that uses them, or one inside another (an overlay inside a Dialog, a picker inside a Form, a menu in a Table row). Bugs that only show when components meet are the ones single-component tests miss.
 5. **Stop cleanly.** If you are running out of time or context, finish the component you're on, write the report with what is done, and list the components you didn't reach under "Not reached".
