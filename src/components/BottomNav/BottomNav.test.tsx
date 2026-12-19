@@ -166,7 +166,7 @@ describe('BottomNav (audit, 19 December)', () => {
       </BottomNav>,
     );
     const inbox = page.getByRole('link', { name: 'Inbox', exact: true });
-    await expect.element(inbox).toHaveAccessibleDescription('120');
+    await expect.element(inbox).toHaveAccessibleDescription(new Intl.NumberFormat(navigator.language).format(120));
   });
 
   test('the list says it is a list (role="list"), which Safari drops from a list with no bullets', async () => {
