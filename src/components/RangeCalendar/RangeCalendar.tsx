@@ -106,7 +106,10 @@ function RangeCalendarRender({ ref, ...props }: RangeCalendarProps & React.RefAt
 
   const inPicker = React.useContext(RangePickContext);
   // The start waiting for its end: picked here, or a value with a start and no end yet (typed in DateRangePicker).
-  const open = anchor || (value.start && !value.end ? value.start : null);
+  // A start that min, max or isDateDisabled has since ruled out (a new day at midnight, nights booked meanwhile) waits
+  // for nothing: the next pick is a new start.
+  const waiting = anchor || (value.start && !value.end ? value.start : null);
+  const open = waiting && (!min || compare(waiting, min) >= 0) && (!max || compare(waiting, max) <= 0) && !props.isDateDisabled?.(waiting) ? waiting : null;
   // The one rule for picking a range (DateRangePicker's too): the first pick is the start; a day before the start moves
   // the start; a day on or after it is the end.
   const pick = (d: Date) => {
@@ -160,10 +163,11 @@ function RangeCalendarRender({ ref, ...props }: RangeCalendarProps & React.RefAt
     <div {...rest} ref={merged} role="group" aria-labelledby={labelledBy} aria-label={labelledBy ? undefined : rest['aria-label'] || L.chooseDates}
       className={cn('srp-range-calendar', two && 'srp-range-calendar--two', props.className)} data-component="range-calendar">
       {/* Escape drops a half-picked range, and goes no further (a Dialog around it stays open); in DateRangePicker the
-          start is already its value, so Escape is the popup's. Leaving the days takes the preview away. */}
+          start is already its value, so Escape is the popup's. Leaving the days, by pointer or focus, takes the preview away. */}
       <div className="srp-range-calendar__months" role="presentation" id={monthsId} data-month={isoDate(base)}
         onKeyDown={(e) => { if (e.key === 'Escape' && anchor && !inPicker) { e.preventDefault(); e.stopPropagation(); setAnchor(null); setHover(null); } }}
-        onMouseLeave={() => { if (open) setHover(null); }}>
+        onMouseLeave={() => { if (open) setHover(null); }}
+        onBlur={(e) => { if (open && !e.currentTarget.contains(e.relatedTarget)) setHover(null); }}>
         {cal(base, true)}{two ? cal(system.add(base, 1), false) : null}
       </div>
       <p className="srp-range-calendar__status" aria-live="polite">{status}</p>

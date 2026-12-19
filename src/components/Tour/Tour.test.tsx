@@ -290,3 +290,24 @@ describe('Tour: the 18 December audit, run 3', () => {
     } finally { spy.mockRestore(); }
   });
 });
+
+describe('Tour: the 19 December bug hunt', () => {
+  test('Escape on the page, outside the panel, ends a centered step as it ends an anchored one', async () => {
+    const onOpenChange = vi.fn();
+    const { rerender } = await render(<Page open onOpenChange={onOpenChange} steps={[{ title: 'Centered' }]} />);
+    el('opener').focus();
+    await userEvent.keyboard('{Escape}');
+    expect(onOpenChange.mock.calls).toEqual([[false, { reason: 'escape' }]]);
+    onOpenChange.mockClear();
+    await rerender(<Page open onOpenChange={onOpenChange} steps={[{ target: '#a', title: 'Anchored' }]} />);
+    el('opener').focus();
+    await userEvent.keyboard('{Escape}');
+    expect(onOpenChange).toHaveBeenCalledTimes(1);
+  });
+
+  test('a step whose content is an empty string has no text for the panel to be described by', async () => {
+    await render(<Page open steps={[{ title: 'No text', content: '' }]} />);
+    expect(el('t').getAttribute('aria-describedby')).toBeNull();
+    expect(document.getElementById('t-text')).toBeNull();
+  });
+});
