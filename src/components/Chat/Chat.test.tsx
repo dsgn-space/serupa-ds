@@ -87,6 +87,19 @@ describe('Chat', () => {
     expect(jumpButton()).toBe(null);
   });
 
+  test('at the bottom, a message above that grows and moves the scroll down (the browser keeping its place) keeps the reader at the bottom', async () => {
+    await render(<div style={{ height: '300px', display: 'flex' }}><Chat aria-label="Support" style={{ flex: 'auto' }}>{msgs(0, 20)}</Chat></div>);
+    await expect.poll(() => atBottom(log())).toBe(true);
+    // Scroll anchoring: a message above the view grows, and the browser moves the scroll down to keep the view still,
+    // with the scroll event before the ResizeObserver's report (as when a message out of view is first drawn).
+    const l = log(), top = l.scrollTop;
+    (l.children[2] as HTMLElement).style.paddingBlockEnd = '200px';
+    l.scrollTop = top + 20;
+    l.dispatchEvent(new Event('scroll'));
+    await expect.poll(() => atBottom(l)).toBe(true);
+    expect(jumpButton()).toBe(null);
+  });
+
   test('scrolled up, new messages leave the reader where they are and show "2 new messages", which jumps down and focuses the log', async () => {
     const api: { add?: (n: number) => void } = {};
     await render(<SerupaProvider locale="en-US"><Live api={api} /></SerupaProvider>);
