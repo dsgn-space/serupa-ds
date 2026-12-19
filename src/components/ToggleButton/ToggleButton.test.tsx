@@ -115,7 +115,7 @@ describe('ToggleButton', () => {
     for (const theme of THEMES) {
       document.documentElement.setAttribute('data-theme', theme);
       const on = getComputedStyle(el('don')), off = getComputedStyle(el('doff')), ghost = getComputedStyle(el('dghost'));
-      expect([theme, on.backgroundColor, on.color, on.borderTopColor]).toEqual([theme, color('var(--fill)'), color('var(--fg-tertiary)'), color('var(--separator-strong)')]);
+      expect([theme, on.backgroundColor, on.color, on.borderTopColor]).toEqual([theme, color('var(--fill)'), color('var(--fg-tertiary)'), color('var(--border)')]);
       expect([theme, on.backgroundColor === off.backgroundColor, on.borderTopColor === off.borderTopColor]).toEqual([theme, false, false]);
       expect(contrast(on.color, on.backgroundColor, color('var(--bg)')), theme).toBeGreaterThanOrEqual(3);
       expect(contrast(on.borderTopColor, color('var(--bg-raised)')), theme).toBeGreaterThanOrEqual(1.3);

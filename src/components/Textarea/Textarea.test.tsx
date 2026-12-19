@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { commands, server, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, withMotion, disabledLook, fillOf, layered } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, withMotion, disabledLook } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { Textarea } from './Textarea';
 import { Field } from '../Field/Field';
@@ -133,11 +133,11 @@ describe('Textarea', () => {
     expect([c.outlineWidth, c.outlineColor]).toEqual(['2px', 'rgba(0, 0, 0, 0)']);
   });
 
-  test('hover: the hover fill is laid over the field (textarea-bg-hover), its edge unchanged', async () => {
+  test('hover: the edge darkens to border-strong (textarea-border-hover), with no fill laid over the field', async () => {
     await setup();
     await userEvent.hover(el('sm'));
-    await expect.poll(() => fillOf(el('sm').parentElement!)).toBe(layered(color('var(--fill-secondary)'), box('lg').bg));
-    expect(box('sm').bc).toBe(box('lg').bc);
+    await expect.poll(() => box('sm').bc).toBe(color('var(--border-strong)'));
+    expect([box('sm').bg, box('lg').bc]).toEqual([box('lg').bg, color('var(--border)')]);
     await away();
   });
 
@@ -295,7 +295,7 @@ describe('Textarea', () => {
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const pairs: Array<[string, string, string, number]> = [['text', 'var(--fg)', 'var(--fill-quaternary)', 4.5], ['placeholder', 'var(--fg-tertiary)', 'var(--fill-quaternary)', 3], ['count', 'var(--fg-secondary)', 'var(--fill-quaternary)', 4.5], ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--fill-quaternary)', 1.3], ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3], ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3], ['invalid', 'var(--danger)', 'var(--fill-quaternary)', 3]];
+      const pairs: Array<[string, string, string, number]> = [['text', 'var(--fg)', 'var(--fill-quaternary)', 4.5], ['placeholder', 'var(--fg-tertiary)', 'var(--fill-quaternary)', 3], ['count', 'var(--fg-secondary)', 'var(--fill-quaternary)', 4.5], ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border)', 'var(--fill-quaternary)', 1.3], ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border)', 'var(--bg-raised)', 1.3], ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3], ['invalid', 'var(--danger)', 'var(--fill-quaternary)', 3]];
       for (const [n, fg, bg, need] of pairs) { const r = contrast(fg, bg); if (r < need) low.push(`${th} ${n} ${r.toFixed(2)}`); }
     }
     expect(low).toEqual([]);

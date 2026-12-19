@@ -43,13 +43,13 @@ Drawn from the `Invalid` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `separator-strong`, the search icon in `fg-muted` |
-| Hover | the `fill-secondary` layer over the field; the × that clears it takes a `fill-secondary` fill under the pointer |
+| Rest | `field` background, 1px `border`, the search icon in `fg-muted` |
+| Hover | the edge darkens to `border-strong`; an invalid field keeps its `danger` edge; the × that clears it takes a `fill-secondary` fill under the pointer |
 | Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
 | Loading | A small Loader in the search icon's place, announced as `loadingLabel` |
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable |
-| Disabled | `fill-secondary` background, `separator-strong` edge and `fg-muted` at full opacity, `not-allowed` cursor |
+| Disabled | `fill-secondary` background, `border` edge and `fg-muted` at full opacity, `not-allowed` cursor |
 
 ## Behavior
 

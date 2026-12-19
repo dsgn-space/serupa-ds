@@ -136,10 +136,10 @@ describe('Contrast axis', () => {
     ['muted text', 'var(--fg-secondary)', 'var(--bg-raised)', 7],
     ['muted text on muted surface', 'var(--fg-secondary)', 'var(--bg-sunken)', 7],
     ['placeholder', 'var(--fg-secondary)', 'var(--fill-quaternary)', 7],
-    // A field's edge with more contrast is separator-strong at 76% in light and 88% in dark: 3:1 against the surface
+    // A field's edge with more contrast is border at 76% in light and 88% in dark: 3:1 against the surface
     // round the field, WCAG 1.4.11's floor for a control's boundary (the token plan, Diki, 12 December 2026). A divider
     // (separator) is decoration, not a control: more contrast makes it stronger, checked below.
-    ['field border', 'var(--separator-strong)', 'var(--bg-raised)', 3],
+    ['field border', 'var(--border)', 'var(--bg-raised)', 3],
     // Status text and icons (V6): on the page, on a raised card and on its own subtle fill (an Alert, a Badge).
     ...['success', 'warning', 'danger', 'info'].flatMap((s): Array<[string, string, string, number]> => [
       [`${s} text`, `var(--fg-${s})`, 'var(--bg-raised)', 7],
@@ -357,7 +357,7 @@ describe('Density axis', () => {
       <Card id="co-el" variant="elevated">Card</Card>
       <Switch id="co-sw">Wi-Fi</Switch>
       <Input id="co-in" aria-label="Name" />
-      <div id="co-roles" style={{ borderRadius: 'var(--radius-surface)', padding: 'var(--space-section)', boxShadow: 'var(--elevation-modal)', background: 'var(--bg-sunken)', borderBlockStart: '1px solid var(--separator-strong)', outline: '1px solid var(--separator)', transition: 'opacity var(--motion-enter-lg) var(--ease-pop), scale var(--motion-release) var(--ease-spring)' }}>Roles</div>
+      <div id="co-roles" style={{ borderRadius: 'var(--radius-surface)', padding: 'var(--space-section)', boxShadow: 'var(--elevation-modal)', background: 'var(--bg-sunken)', borderBlockStart: '1px solid var(--border)', outline: '1px solid var(--separator)', transition: 'opacity var(--motion-enter-lg) var(--ease-pop), scale var(--motion-release) var(--ease-spring)' }}>Roles</div>
     </div>);
     const NOT_COLOR = ['borderTopLeftRadius', 'boxShadow', 'backgroundImage', 'paddingTop', 'paddingLeft', 'transitionDuration', 'transitionTimingFunction', 'transform', 'borderTopWidth'] as const;
     const NEUTRAL = ['borderTopColor', 'outlineColor'] as const;

@@ -283,16 +283,16 @@ export const TOKENS_20 = {
 // its new one; the surface and field names are removed in 21.0.0, the others stay, deprecated, until 22.0.0. A name whose uses went two ways maps to the common one,
 // and serupa-migrate lists each place it changed, with the other (SPLIT_21).
 export const TOKENS_21 = {
-  'background': 'bg', 'border-disabled': 'separator-strong', 'border-picture': 'separator',
+  'background': 'bg', 'border-disabled': 'border', 'border-picture': 'separator',
   'control': 'bg-sunken', 'control-disabled': 'fill-secondary', 'control-hover': 'fill-secondary',
   'control-pressed': 'fill', 'control-raised': 'bg-sunken',
   'control-raised-disabled': 'fill-secondary', 'control-raised-hover': 'fill-secondary',
-  'control-raised-pressed': 'fill', 'field': 'fill-quaternary', 'field-border': 'separator-strong',
-  'field-border-disabled': 'separator-strong', 'field-border-hover': 'separator-strong',
+  'control-raised-pressed': 'fill', 'field': 'fill-quaternary', 'field-border': 'border',
+  'field-border-disabled': 'border', 'field-border-hover': 'border-strong',
   'field-border-invalid': 'danger', 'field-border-invalid-hover': 'danger',
   'field-border-invalid-pressed': 'danger', 'field-border-pressed': 'fg-tertiary',
-  'field-border-raised': 'separator-strong', 'field-border-raised-disabled': 'separator-strong',
-  'field-border-raised-hover': 'separator-strong', 'field-border-raised-pressed': 'fg-tertiary',
+  'field-border-raised': 'border', 'field-border-raised-disabled': 'border',
+  'field-border-raised-hover': 'border-strong', 'field-border-raised-pressed': 'fg-tertiary',
   'field-disabled': 'fill-secondary', 'field-placeholder': 'fg-muted', 'field-raised': 'fill-quaternary',
   'field-raised-disabled': 'fill-secondary', 'field-raised-placeholder': 'fg-muted',
   'field-raised-readonly': 'fill-secondary', 'field-readonly': 'fill-secondary', 'surface': 'bg-raised',
@@ -320,10 +320,14 @@ export const TOKENS_21 = {
   'track-pressed': 'fill',
   'border-success': 'success', 'border-warning': 'warning', 'border-danger': 'danger', 'border-info': 'info',
   // 20.x names the neutral fills, lines and states replace in 21.0.0 (Diki, 12 December 2026): a state is a fill laid
-  // over the item, an edge or divider is a separator.
-  'border': 'separator', 'border-raised': 'separator', 'picture-edge': 'separator', 'border-strong': 'separator-strong',
-  'border-control': 'separator-strong', 'border-control-hover': 'separator-strong',
+  // over the item, a divider is a separator and a control's edge a border. 20.x's border was a divider's weight, so it is
+  // separator; its border-strong, a field's edge, is 21.0.0's border (Diki, 19 December 2026).
+  'border': 'separator', 'border-raised': 'separator', 'picture-edge': 'separator', 'border-strong': 'border',
+  'border-control': 'border', 'border-control-hover': 'border-strong',
 };
+// The 20.x names 21.0.0 gives a new job: 20.x's border (a divider) is separator, and its border-strong (a field's
+// edge) is border, while 21.0.0's border-strong is an edge under the pointer. Renamed only with --from.
+const REUSED_21 = ['border', 'border-strong'];
 // The 20.0.0 old names that are 21.0.0 tokens again: the four status
 // fills, which point at the red, green, amber and sky system colors, and their subtle fills (each at 8% · 20%).
 const AGAIN_21 = ['danger', 'success', 'warning', 'info', 'danger-subtle', 'success-subtle', 'warning-subtle', 'info-subtle'];
@@ -349,7 +353,7 @@ export const REMOVED_21 = {
   // The chart roles (Diki, 12 December 2026): a chart's lines and labels are the shared ones, and a heatmap shades a
   // system color by opacity (Chart's --chart-sequential, --chart-diverging-low and -high, and --chart-shade-1 to -5).
   'chart-grid': ['separator', 'removed: chart grid lines are `--separator`'],
-  'chart-axis': ['separator-strong', 'removed: a chart\'s zero line, baseline and cursor are `--separator-strong`'],
+  'chart-axis': ['border', 'removed: a chart\'s zero line, baseline and cursor are `--border`'],
   'chart-label': ['fg-secondary', 'removed: chart labels and the legend are `--fg-secondary`'],
   'chart-gap': ['bg', 'removed: the gap between chart marks is the page, `--bg`'],
   'chart-seq-1': ['blue', 'removed: a sequential heatmap step is a color at an opacity; step 1 is `--blue` at 20% (Chart\'s --chart-sequential and --chart-shade-1), so check this one'],
@@ -944,12 +948,14 @@ export const TRANSFORMS = [
     },
   },
   {
-    version: '21.0.0', id: 'token-names-bg-fg-border', exts: ALL,
-    title: 'Color tokens are bg-, fg- and border-: `--surface` is `--bg-raised`, `--text` `--fg`, `--surface-raised` `--bg-raised`, `--text-muted` `--fg-muted`, `--field` `--fill-quaternary`, `--field-border` `--border-control`, and 80 more (the CSS variable, `color.<name>` and the utility classes: `bg-surface-raised` is `bg-bg-raised`)',
-    run(src) {
+    // withFrom: 21.0.0 gives two 20.x names a new job (REUSED_21), so without --from, on code that may be 21.x already,
+    // those two are left and only the names 21.0.0 has no token for are renamed.
+    version: '21.0.0', id: 'token-names-bg-fg-border', exts: ALL, withFrom: true,
+    title: 'Color tokens are bg-, fg- and border-: `--surface` is `--bg-raised`, `--text` `--fg`, `--surface-raised` `--bg-raised`, `--text-muted` `--fg-muted`, `--field` `--fill-quaternary`, `--field-border` `--border`, `--border` `--separator`, and 80 more (the CSS variable, `color.<name>` and the utility classes: `bg-surface-raised` is `bg-bg-raised`)',
+    run(src, file, listOnly = false) {
       let count = 0;
       const notes = [];
-      const names = [...Object.keys(TOKENS_21), ...Object.keys(REMOVED_21)].sort((a, b) => b.length - a.length).join('|');
+      const names = [...Object.keys(TOKENS_21), ...Object.keys(REMOVED_21)].filter((n) => !listOnly || !REUSED_21.includes(n)).sort((a, b) => b.length - a.length).join('|');
       const renamed = (name, at, all) => {
         count++;
         if (SPLIT_21[name]) notes.push({ line: lineOf(all, at), message: `\`${name}\` is now ${SPLIT_21[name]}: check which this one is` });

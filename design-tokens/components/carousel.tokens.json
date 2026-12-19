@@ -4,7 +4,7 @@
     "color": {
       "dot": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "The dots for the slides not shown: soft by design, under 3:1 (the current dot carries the 3:1).",
         "$extensions": {
           "com.serupa": {

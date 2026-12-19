@@ -45,12 +45,12 @@ const LISTED = [
   ['info', 'bg-raised', 2.5, 'An info fill on a raised card (2.77:1 on white, the same accepted exception)'],
   ['fg-accent', 'bg-raised', 4.5, 'Brand text and icons on a raised card'],
   ['danger', 'bg', 3, 'Destructive secondary button border'],
-  // The resting control edge (separator-strong) is soft by design (zinc-500 at 32% in light and 52% in dark, so it
+  // The resting control edge (border) is soft by design (zinc-500 at 32% in light and 52% in dark, so it
   // follows the surface): below the 3:1 WCAG 1.4.11 asks of a control's boundary, a deliberate exception. These pairs
   // hold it to 1.3:1, so it never fades out entirely; the focus ring and more contrast keep 3:1. Foundations and the
   // ACR state its floor in each mode, which tools/test/foundation.mjs keeps in step with the tokens.
-  ['separator-strong', 'fill-quaternary', 1.3, 'Field border, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
-  ['separator-strong', 'bg', 1.3, 'Field border on the page, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
+  ['border', 'fill-quaternary', 1.3, 'Field border, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
+  ['border', 'bg', 1.3, 'Field border on the page, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
   ['fg-accent', 'fill-quaternary', 3, 'The focus ring on a field'],
   ['danger', 'fill-quaternary', 3, 'An invalid field border'],
   ['fg-secondary', 'fill-secondary', 4.5, 'A placeholder, affix or count in a read-only field'],
@@ -78,9 +78,9 @@ const LISTED = [
   ['success', 'bg-raised', 3, 'A success fill on a raised card'],
   ['warning', 'bg-raised', 2, 'A warning fill on a raised card (2.15:1 on white, the same accepted exception)'],
   ['danger', 'bg-sunken', 3, 'A Meter fill in danger on a muted surface'],
-  ['separator-strong', 'bg-sunken', 1.3, 'A field border on a muted surface, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
-  ['separator-strong', 'bg-raised', 1.3, 'A field border on a raised card, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
-  ['separator-strong', 'accent-subtle', 1.25, 'A field border on a primary-subtle row or zone, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields (the floor is the lowest theme, Cyan Dark at 1.28)'],
+  ['border', 'bg-sunken', 1.3, 'A field border on a muted surface, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
+  ['border', 'bg-raised', 1.3, 'A field border on a raised card, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields'],
+  ['border', 'accent-subtle', 1.25, 'A field border on a primary-subtle row or zone, soft by design, under the 3:1 of WCAG 1.4.11, a deliberate exception, see Foundations, Form fields (the floor is the lowest theme, Cyan Dark at 1.28)'],
   ['fg-danger', 'bg-raised', 4.5, 'An error message on a raised card'],
   ['danger', 'bg-raised', 3, 'A danger border on a raised card'],
 ];

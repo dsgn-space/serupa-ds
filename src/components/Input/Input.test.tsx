@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { color, css, lowContrast, settle, withMotion, press, THEMES, contrast, disabledLook, fillOf, layered } from '../../../tools/test/vitest/helpers';
+import { color, css, lowContrast, settle, withMotion, press, THEMES, contrast, disabledLook } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { labels as deLabels } from '../../labels/de';
@@ -153,21 +153,24 @@ describe('Input', () => {
     expect([s.outlineWidth, s.outlineColor]).toEqual(['2px', 'rgba(0, 0, 0, 0)']);
   });
 
-  test('hover lays the hover fill over the field, as over every neutral item; the edge stays separator-strong', async () => {
-    await render(<><Input id="h" aria-label="Hover" /><Input id="r" aria-label="Rest" /></>);
+  test('hover darkens the edge from border to border-strong and lays no fill over the field; an invalid field keeps its danger edge', async () => {
+    await render(<><Input id="h" aria-label="Hover" /><Input id="r" aria-label="Rest" /><Input id="i" invalid aria-label="Invalid" /></>);
+    expect(css(box('r')).borderTopColor).toBe(color('var(--border)'));
     await page.getByRole('textbox', { name: 'Hover' }).hover();
-    await expect.poll(() => fillOf(box('h'))).toBe(layered(color('var(--fill-secondary)'), css(box('r')).backgroundColor));
-    expect(css(box('h')).borderTopColor).toBe(css(box('r')).borderTopColor);
+    await expect.poll(() => css(box('h')).borderTopColor).toBe(color('var(--border-strong)'));
+    expect(css(box('h')).backgroundColor).toBe(css(box('r')).backgroundColor);
+    await page.getByRole('textbox', { name: 'Invalid' }).hover();
+    await expect.poll(() => css(box('i')).borderTopColor).toBe(color('var(--danger)'));
   });
 
-  test('a hovered field is a step off a resting one, in every theme: fill-secondary over fill-quaternary', async () => {
+  test('a hovered field is a step off a resting one, in every theme: border-strong over border', async () => {
     await render(<><Input id="hz" aria-label="Hover" /><Input id="rz" aria-label="Rest" /></>);
     await page.getByRole('textbox', { name: 'Hover' }).hover();
     const seen: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      await expect.poll(() => fillOf(box('hz'))).toBe(layered(color('var(--fill-secondary)'), color('var(--fill-quaternary)')));
-      if (fillOf(box('hz')) === fillOf(box('rz'))) seen.push(th);
+      await expect.poll(() => css(box('hz')).borderTopColor).toBe(color('var(--border-strong)'));
+      if (css(box('hz')).borderTopColor === css(box('rz')).borderTopColor) seen.push(th);
     }
     document.documentElement.removeAttribute('data-theme');
     expect(seen).toEqual([]);
@@ -233,8 +236,8 @@ describe('Input', () => {
       ['text', 'var(--fg)', 'var(--fill-quaternary)', 4.5],
       ['placeholder', 'var(--fg-tertiary)', 'var(--fill-quaternary)', 3],
       ['prefix and suffix', 'var(--fg-secondary)', 'var(--fill-quaternary)', 4.5],
-      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--fill-quaternary)', 1.3],
-      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
+      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border)', 'var(--fill-quaternary)', 1.3],
+      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border)', 'var(--bg-raised)', 1.3],
       ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3],
       ['invalid', 'var(--danger)', 'var(--fill-quaternary)', 3],
     ])).toEqual([]);

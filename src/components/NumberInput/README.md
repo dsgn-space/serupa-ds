@@ -47,12 +47,12 @@ Drawn from the `Controlled` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `separator-strong`, the − and + buttons in `fg-muted` |
-| Hover | the `fill-secondary` layer over the field; the − or + under the pointer takes a `fill-secondary` fill, `fill` while pressed |
+| Rest | `field` background, 1px `border`, the − and + buttons in `fg-muted` |
+| Hover | the edge darkens to `border-strong`; an invalid field keeps its `danger` edge; the − or + under the pointer takes a `fill-secondary` fill, `fill` while pressed |
 | Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable; − and + are off with a plain cursor |
-| Disabled | `fill-secondary` background, `separator-strong` edge and `fg-muted` at full opacity, `not-allowed` cursor; − and + are off too |
+| Disabled | `fill-secondary` background, `border` edge and `fg-muted` at full opacity, `not-allowed` cursor; − and + are off too |
 
 ## Behavior
 

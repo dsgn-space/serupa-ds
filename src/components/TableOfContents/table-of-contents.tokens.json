@@ -64,7 +64,7 @@
       },
       "dash": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "The rail's dashes (decorative: the links are in its panel).",
         "$extensions": {
           "com.serupa": {

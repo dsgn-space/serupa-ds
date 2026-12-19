@@ -62,7 +62,7 @@ Each is an optional override: set it on the page, a container or one Prose. The 
 | `--prose-link-visited` | `fg-accent` | A visited link: a shade apart from primary, 4.5:1 on the page in every theme. |
 | `--prose-marker` | `fg-secondary` | List bullets and numbers. |
 | `--prose-quote-text` | `fg-secondary` | A blockquote's text. |
-| `--prose-quote-border` | `separator-strong` | The bar at a blockquote's start. |
+| `--prose-quote-border` | `border` | The bar at a blockquote's start. |
 | `--prose-code-bg` | `fill-tertiary` | Behind inline code and code blocks. |
 | `--prose-table-border` | `separator` | The line under each table row. |
 | `--prose-caption` | `fg-secondary` | Figure captions, and the alt text of an image that failed to load. |

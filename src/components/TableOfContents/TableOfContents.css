@@ -34,7 +34,7 @@
    their place for screen readers and the Tab key, and take no presses. */
 .srp-toc--rail { position: relative; inline-size: var(--spacing-6); }
 .srp-toc__rail { display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-1\.5); padding-block: var(--spacing-2); cursor: default; }
-.srp-toc__dash { display: block; block-size: var(--border-width-2); inline-size: calc(var(--spacing-3) - var(--spacing-1) * var(--srp-toc-depth, 0)); border-radius: var(--radius-pill); background: var(--table-of-contents-dash, var(--separator-strong)); }
+.srp-toc__dash { display: block; block-size: var(--border-width-2); inline-size: calc(var(--spacing-3) - var(--spacing-1) * var(--srp-toc-depth, 0)); border-radius: var(--radius-pill); background: var(--table-of-contents-dash, var(--border)); }
 .srp-toc__dash[data-current] { background: var(--table-of-contents-line-current, var(--fg-accent)); }
 .srp-toc--rail .srp-toc__panel {
   box-sizing: border-box; position: absolute; inset-block-start: var(--spacing-0); inset-inline-end: var(--spacing-0); z-index: var(--z-popover);

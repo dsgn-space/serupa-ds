@@ -257,7 +257,7 @@ check(`an accent fill is 3:1 on ${FILL_SURFACES.length} surfaces in all ${THEMES
 // The resting field border's floor in each mode, over the surfaces a control sits on, is what Foundations ("Form
 // fields") and the ACR (1.4.11) say it is. Both still gave the numbers from before the backgrounds were restacked
 // (1.5:1 in dark, where black bg-sunken gives 1.39:1).
-const floor = (mode) => Math.min(...THEMES.filter((th) => th.endsWith('-' + mode)).flatMap((th) => CONTROL_SURFACES.map((bg) => { const back = resolve(bg, th); return ratio(blend(resolve('separator-strong', th), back), back); })));
+const floor = (mode) => Math.min(...THEMES.filter((th) => th.endsWith('-' + mode)).flatMap((th) => CONTROL_SURFACES.map((bg) => { const back = resolve(bg, th); return ratio(blend(resolve('border', th), back), back); })));
 const said = (mode) => (Math.floor(floor(mode) * 100) / 100).toFixed(2);
 const fieldText = read('docs/foundations.md'), acrText = read('docs/acr.json');
 const wantF = `${said('light')}:1 or more in light and ${said('dark')}:1 or more in dark`;
@@ -275,7 +275,7 @@ const stale = ['src/components/Badge/README.md', 'src/components/Badge/Badge.tsx
 check('Badge\'s docs and tests drop the old 3:1 exception for white on success and warning', !stale.length, stale.join('; '));
 
 // A component token whose color is under 3:1 on the page in every theme doesn't say "(3:1…)" of itself: twelve took the
-// soft separator-strong line (under 2:1 in every theme) and still said "(3:1 on the page)" in their README tables.
+// soft border line (under 2:1 in every theme) and still said "(3:1 on the page)" in their README tables.
 const softClaims = [];
 for (const c of fs.readdirSync(path.join(P, 'src/components'))) {
   const dir = path.join('src/components', c);

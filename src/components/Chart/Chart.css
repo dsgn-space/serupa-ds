@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------
    Chart: a title and a "Show as table" button over an SVG plot that takes the box's width, then the legend. Grid
-   lines, axis and labels read separator, separator-strong and fg-secondary; series 1 to 8 cycle through eight system colors,
+   lines, axis and labels read separator, border and fg-secondary; series 1 to 8 cycle through eight system colors,
    with the page's color (bg) between neighbours; a heatmap shades a system color by opacity. A line draws in and bars grow from zero once, on the first
    paint, and both stand still with reduced motion. The focused point gets the focus ring's color around it. Every
    other value reads one of its own tokens (chart.tokens.json), which fall back to the shared ones.
@@ -28,8 +28,8 @@
 .srp-chart__plot:focus { outline: none; }
 .srp-chart__label { fill: var(--chart-label-text, var(--srp-chart-fc-text, var(--fg-secondary))); font-size: var(--text-xs); font-variant-numeric: tabular-nums; unicode-bidi: plaintext; }
 .srp-chart__gridline { stroke: var(--chart-grid-line, var(--srp-chart-fc-grid, var(--separator))); stroke-width: var(--stroke-width-1); shape-rendering: crispEdges; }
-.srp-chart__zero, .srp-chart__baseline { stroke: var(--chart-axis-line, var(--srp-chart-fc-text, var(--separator-strong))); stroke-width: var(--stroke-width-1); shape-rendering: crispEdges; }
-.srp-chart__cursor { stroke: var(--chart-axis-line, var(--srp-chart-fc-text, var(--separator-strong))); stroke-width: var(--stroke-width-1); stroke-dasharray: var(--srp-chart-dash); pointer-events: none; }
+.srp-chart__zero, .srp-chart__baseline { stroke: var(--chart-axis-line, var(--srp-chart-fc-text, var(--border))); stroke-width: var(--stroke-width-1); shape-rendering: crispEdges; }
+.srp-chart__cursor { stroke: var(--chart-axis-line, var(--srp-chart-fc-text, var(--border))); stroke-width: var(--stroke-width-1); stroke-dasharray: var(--srp-chart-dash); pointer-events: none; }
 
 .srp-chart--s1 { --srp-chart-color: var(--chart-series-1, var(--blue)); } .srp-chart--s2 { --srp-chart-color: var(--chart-series-2, var(--red)); }
 .srp-chart--s3 { --srp-chart-color: var(--chart-series-3, var(--fuchsia)); } .srp-chart--s4 { --srp-chart-color: var(--chart-series-4, var(--green)); }

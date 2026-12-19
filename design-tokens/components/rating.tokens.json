@@ -14,7 +14,7 @@
       },
       "empty": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "A star's empty part: soft by design, under 3:1 (the filled stars carry the 3:1).",
         "$extensions": {
           "com.serupa": {
@@ -44,7 +44,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {

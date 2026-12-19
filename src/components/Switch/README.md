@@ -64,7 +64,7 @@ Drawn from the `LongLabel` story.
 | Invalid | A 2px `bg-danger` edge around the outside of the track, on or off, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover change |
 | Pending | A small `primary` ring turns on the thumb (3:1 on the thumb, on or off), with a `progress` cursor and no hover change |
-| Disabled | Neutral colors at full opacity: a `fill-secondary` track in a `separator-strong` edge, a `fg-muted` thumb and label, and a `not-allowed` cursor; also inside a disabled fieldset |
+| Disabled | Neutral colors at full opacity: a `fill-secondary` track in a `border` edge, a `fg-muted` thumb and label, and a `not-allowed` cursor; also inside a disabled fieldset |
 
 The thumb slides in 100ms (`motion-press`, `ease-move`: feedback for a toggle takes 100ms or less) and jumps with `prefers-reduced-motion`. It follows the text direction: in right-to-left pages it starts on the right.
 
@@ -126,7 +126,7 @@ Each is an optional override: set it on the page, a container or one switch. The
 | `--switch-invalid` | `danger` | The track's edge and the focus ring, when invalid |
 | `--switch-pending` | `fg-accent` | The loading ring on the off thumb (3:1 on it) |
 | `--switch-pending-checked` | `fg-accent` | The loading ring on the on thumb (3:1 on it) |
-| `--switch-border-disabled` | `separator-strong` | Disabled: the edge. |
+| `--switch-border-disabled` | `border` | Disabled: the edge. |
 | `--switch-fill-disabled` | `fill-secondary` | Disabled: the fill, whatever its color when enabled. |
 | `--switch-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 

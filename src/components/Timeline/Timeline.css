@@ -8,7 +8,7 @@
 @layer srp.components {
 .srp-timeline { margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; color: var(--timeline-text, var(--fg)); }
 .srp-timeline__item {
-  --srp-timeline-dot: var(--timeline-dot-neutral, var(--separator-strong)); --srp-timeline-tint: var(--timeline-icon-bg-neutral, var(--bg-sunken)); --srp-timeline-ink: var(--timeline-icon-neutral, var(--fg-tertiary));
+  --srp-timeline-dot: var(--timeline-dot-neutral, var(--border)); --srp-timeline-tint: var(--timeline-icon-bg-neutral, var(--bg-sunken)); --srp-timeline-ink: var(--timeline-icon-neutral, var(--fg-tertiary));
   display: grid; grid-template-columns: var(--timeline-marker-size, var(--spacing-6)) minmax(var(--spacing-0), auto); column-gap: var(--timeline-gap, var(--spacing-3)); grid-template-areas: "rail body";
   justify-content: start;
 }
