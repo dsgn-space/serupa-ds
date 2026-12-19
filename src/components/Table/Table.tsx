@@ -215,9 +215,15 @@ function TableVirtualBodyRender({ ref, ...props }: TableVirtualBodyProps & React
   const attach = r.ref;
   const [head, setHead] = React.useState(0);
   useIsoLayoutEffect(() => {
-    const b = body.current, f = b && b.closest<HTMLElement>('.srp-table'), t = b && b.closest('table');
+    const b = body.current, f = b && b.closest<HTMLElement>('.srp-table');
     attach(f);
     setSmall(!!f && f.classList.contains('srp-table--sm'));
+  }, [attach]);
+  // A head or foot row that comes or goes, with the count the same, changes the total (and the Table renders this body
+  // again when its other children change).
+  // every render: the rows of the head and foot are the Table's children, which no dependency here can name.
+  useIsoLayoutEffect(() => {
+    const b = body.current, t = b && b.closest('table');
     // The rows of the head and foot, by their <tr>s (a DOM without HTMLTableSectionElement.rows, as happy-dom, has these).
     const rowsOf = (s: Element | null | undefined) => (s ? s.querySelectorAll(':scope > tr').length : 0);
     const h = t ? rowsOf(t.querySelector(':scope > thead')) : 0;
@@ -226,7 +232,7 @@ function TableVirtualBodyRender({ ref, ...props }: TableVirtualBodyProps & React
     t.setAttribute('aria-rowcount', String(h + count + rowsOf(t.querySelector(':scope > tfoot'))));
     // Gone with the virtual body: a table that now draws every row has no hidden rows to count (GR270).
     return () => t.removeAttribute('aria-rowcount');
-  }, [attach, count]);
+  });
   const [focused, setFocused] = React.useState<number | null>(null);
   // Print: every row (the first PRINT_ROWS), drawn from beforeprint to afterprint, so the printout is the whole table
   // as the Table's print styles promise, not the rows in view (GR103). flushSync, as the browser lays out the page for
@@ -302,17 +308,29 @@ function TableRowRender({ ref, ...props }: TableRowProps & React.RefAttributes<H
     return isLink ? { href: props.href!, target: props.target, rel: props.target === '_blank' && props.rel == null ? 'noopener noreferrer' : props.rel } : null;
   }, [isLink, props.href, props.target, props.rel]);
   let children = props.children;
-  if (isLink) {
-    const kids = React.Children.toArray(children);
-    const marked = kids.some(function (k) { return React.isValidElement(k) && k.type === TableCell && (k.props as TableCellProps).link; });
-    if (!marked) {
-      const first = kids.findIndex(function (k) { return React.isValidElement(k) && k.type === TableCell; });
-      if (first >= 0) children = kids.map(function (k, i) { return i === first ? React.cloneElement(k as React.ReactElement<TableCellProps>, { link: true }) : k; });
-    }
-  }
+  if (isLink && !cellsOf(children).some(function (k) { return k.props.link; })) children = linkFirstCell(children);
   return <tr {...rest} ref={ref} className={cn('srp-table__row', props.selected && 'srp-table__row--selected', isLink && 'srp-table__row--link', props.className)} data-selected={props.selected ? '' : undefined}>
     {link ? <RowLinkContext.Provider value={link}>{children}</RowLinkContext.Provider> : children}
   </tr>;
+}
+
+// The row's TableCells, in order, inside fragments too (cells a component maps out as <>…</>).
+function cellsOf(nodes: React.ReactNode): Array<React.ReactElement<TableCellProps>> {
+  return React.Children.toArray(nodes).flatMap(function (k): Array<React.ReactElement<TableCellProps>> {
+    if (!React.isValidElement(k)) return [];
+    if (k.type === TableCell) return [k as React.ReactElement<TableCellProps>];
+    return k.type === React.Fragment ? cellsOf((k.props as { children?: React.ReactNode }).children) : [];
+  });
+}
+// The same children, with the first TableCell marked as the row's link.
+function linkFirstCell(nodes: React.ReactNode): React.ReactNode {
+  let done = false;
+  const walk = (list: React.ReactNode): React.ReactNode => React.Children.map(list, function (k) {
+    if (done || !React.isValidElement(k)) return k;
+    if (k.type === TableCell) { done = true; return React.cloneElement(k as React.ReactElement<TableCellProps>, { link: true }); }
+    return k.type === React.Fragment ? React.cloneElement(k, undefined, walk((k.props as { children?: React.ReactNode }).children)) : k;
+  });
+  return walk(nodes);
 }
 
 /* With href, the row is one link: an <a> in its link cell (the TableCell marked link, or else the first direct
@@ -377,6 +395,7 @@ const STEP = 16;   function TableHeaderCellRender({ ref, ...props }: TableHeader
     const now = () => (live.current.current != null ? live.current.current : Math.round(cell.getBoundingClientRect().width));
     const set = (n: number) => {
       const l = live.current, w = Math.round(Math.min(l.max, Math.max(l.min, n)));
+      if (w === now()) return;   // already there: at the edge, a key changes nothing
       if (!l.controlled) setOwn(w);
       if (l.onWidthChange) l.onWidthChange(w);
     };
@@ -597,7 +616,9 @@ function TableActionBarRender({ ref, ...props }: TableActionBarProps & React.Ref
     if (count) announce(said);   // not 0: the hidden bar says nothing, and the checkbox that cleared it says its own state
   }, [count, said]);
   return (
-    <div role="group" aria-labelledby={id} {...rest} ref={setRefs} hidden={!count || undefined} data-component="table-action-bar" className={cn('srp-table-action-bar', props.sticky && 'srp-table-action-bar--sticky', props.className)}>
+    <div role="group" aria-labelledby={id} {...rest} ref={setRefs} hidden={!count || undefined} data-component="table-action-bar" className={cn('srp-table-action-bar', props.sticky && 'srp-table-action-bar--sticky', props.className)}
+      // Focus taken off the bar before every row is selected: it stays where the reader took it.
+      onBlur={(e) => { rest.onBlur?.(e); if (!e.currentTarget.contains(e.relatedTarget)) moveOn.current = false; }}>
       <span id={id} className="srp-table-action-bar__count">{said}</span>
       {offer ? <Button variant="ghost" size="sm" className="srp-table-action-bar__all" onClick={() => { moveOn.current = !!self.current && self.current.contains(activeIn(self.current)); props.onSelectAll!(); }}>{labels.tableSelectAll(total, format(total))}</Button> : null}
       <div className="srp-table-action-bar__actions">{props.children}</div>

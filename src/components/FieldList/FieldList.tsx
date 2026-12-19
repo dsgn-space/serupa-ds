@@ -70,9 +70,12 @@ export interface FieldListProps<T> extends Omit<React.FieldsetHTMLAttributes<HTM
 const OWN = { label: 1, hint: 1, itemLabel: 1, value: 1, defaultValue: 1, onValueChange: 1, newItem: 1, children: 1, addLabel: 1, min: 1, max: 1, name: 1, error: 1, errors: 1, reorderable: 1, className: 1 } as const;
 const allWords = /* @__PURE__ */ Object.assign({}, words, tagWords, comboWords);
 // The first field of a row, skipping its Remove button and the reorder handle.
-const FIELD = 'input:not([type="hidden"]), select, textarea, button, a[href], [tabindex]:not([tabindex="-1"])';
+const FIELD = 'input:not([type="hidden"]):not(:disabled), select:not(:disabled), textarea:not(:disabled), button:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])';
 const firstField = (row: Element | null | undefined) => (row ? Array.from(row.querySelectorAll<HTMLElement>(FIELD)).find((e) => !e.closest('.srp-field-list__remove, .srp-sortable-list__handle')) || null : null);
 const shows = (v: React.ReactNode) => v != null && v !== false && v !== '';
+interface Keyed { keys: number[]; next: number; of: readonly unknown[]; asked: { keys: number[]; next: number; of: readonly unknown[] } | null }
+// The rows a change asked for, arrived: the same array, or one with the same items in the same places.
+const sameRows = (a: readonly unknown[], b: readonly unknown[]) => a === b || (a.length === b.length && a.every((v, i) => Object.is(v, b[i])));
 
 /* FieldList: a <fieldset> with a legend, its rows (each a group named by itemLabel, its fields from children and a
    Remove button), then Add. Rows keep their own keys as they come and go, so a field keeps its focus and its text
@@ -97,14 +100,20 @@ function FieldListRender({ ref, ...props }: FieldListProps<unknown> & React.RefA
   const [rows, setOwn] = useControllable<readonly unknown[]>(props.value, start, 'FieldList', 'value');
   // Each row's key, beside its value: kept in step by add, remove and move, and padded or cut when the caller
   // changes the number of rows some other way.
-  // State, so a render compares without reading a ref; next is the key the next new row takes.
-  const [keyed, setKeyed] = React.useState(() => ({ keys: rows.map((_, i) => i), next: rows.length }));
+  // State, so a render compares without reading a ref; next is the key the next new row takes, of the rows the keys
+  // are for, and asked the keys a change wants once its rows arrive. Controlled, the rows may never arrive (the app
+  // turned the change down): the keys stay with the rows shown.
+  const [keyed, setKeyed] = React.useState<Keyed>(() => ({ keys: rows.map((_, i) => i), next: rows.length, of: rows, asked: null }));
   let shown = keyed;
-  if (shown.keys.length !== rows.length) {
-    const padded = shown.keys.slice(0, rows.length);
-    let next = shown.next;
-    while (padded.length < rows.length) padded.push(next++);
-    shown = { keys: padded, next };
+  if (rows !== keyed.of) {
+    const asked = keyed.asked;
+    if (asked && sameRows(asked.of, rows)) shown = { keys: asked.keys, next: asked.next, of: rows, asked: null };
+    else {
+      const padded = keyed.keys.slice(0, rows.length);
+      let next = Math.max(keyed.next, asked ? asked.next : 0);
+      while (padded.length < rows.length) padded.push(next++);
+      shown = { keys: padded, next, of: rows, asked: null };
+    }
     setKeyed(shown);
   }
   const keys = shown.keys;
@@ -117,12 +126,12 @@ function FieldListRender({ ref, ...props }: FieldListProps<unknown> & React.RefA
   React.useEffect(() => { ensureAnnouncer(); }, []);   // no cleanup: the region is shared
   const commit = (list: unknown[], order: number[], next: number) => {
     latestRef.current = { rows: list, keys: order, next };
-    setKeyed({ keys: order, next });
+    setKeyed((k) => ({ ...k, asked: { keys: order, next, of: list } }));
     setOwn(list);
     if (onValueChange) onValueChange(list);
   };
   const add = () => {
-    if (rows.length >= max || props.disabled) return;
+    if (latestRef.current.rows.length >= max || props.disabled) return;   // the newest count: two quick clicks add one at max - 1
     const { rows: now, keys: order0, next } = latestRef.current;
     const list = now.concat([newItem()]);
     const order = order0.concat([next]);
@@ -131,6 +140,7 @@ function FieldListRender({ ref, ...props }: FieldListProps<unknown> & React.RefA
     announce(L.valueAdded(itemLabel(list.length - 1)));
   };
   const remove = (at: number) => {
+    if (latestRef.current.rows.length <= min) return;
     const label = itemLabel(at);
     const list = latestRef.current.rows.slice(), order = latestRef.current.keys.slice();
     list.splice(at, 1);

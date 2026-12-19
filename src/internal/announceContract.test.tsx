@@ -46,6 +46,12 @@ import { Splitter } from '../components/Splitter/Splitter';
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '../components/Table/Table';
 import { toast, Toaster } from '../components/Toast/Toast';
 
+// A reply whose versions the app keeps: the next one is said once it shows.
+function Versions() {
+  const [at, setAt] = React.useState(1);
+  return <ChatMessage branch={at} branches={3} onBranchChange={setAt}>One</ChatMessage>;
+}
+
 function RemovableTags() {
   const [items, setItems] = React.useState([{ id: 'a', label: 'Design' }, { id: 'b', label: 'Bug' }]);
   return <TagGroup aria-label="Labels" items={items} onRemove={(id) => setItems((t) => t.filter((x) => x.id !== id))} />;
@@ -172,7 +178,7 @@ const SITES: Record<string, Site> = {
     ui: () => <Pagination count={50} jump onPageChange={() => {}} />,
     act: async () => { $('dialog[open] input').focus(); await userEvent.keyboard('7{Enter}'); }, says: /Page [7٧]/ },
   'Chat: the next version of a reply': {
-    ui: () => <ChatMessage branch={1} branches={3} onBranchChange={() => {}}>One</ChatMessage>,
+    ui: () => <Versions />,
     act: async () => { await userEvent.click($('button[aria-label="Next response"]')); }, says: /Response 2 of 3/ },
   'CopyButton: copied': {
     ui: () => <CopyButton id="copy" value="https://serupa.dev" />,
