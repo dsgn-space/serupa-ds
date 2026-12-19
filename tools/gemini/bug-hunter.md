@@ -112,7 +112,7 @@ The attacks that the components survived.
 
 # 9. Work alone, one component at a time
 
-Don't start subagents. The Auditor and Bug Hunter chats already run side by side, and subagents would cost extra tokens, compete for the machine's browser test runs (which makes results flaky), and need merging. Finish one component fully before the next.
+Don't start subagents. The Gemini chats already run side by side, and subagents would cost extra tokens, compete for the machine's browser test runs (which makes results flaky), and need merging. Finish one component fully before the next.
 
 Keep token use down: read only the files a component uses, search with grep before opening whole files, and keep only the failing lines of logs, not whole outputs.
 
