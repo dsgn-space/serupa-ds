@@ -93,6 +93,7 @@ While the reader is further up and new messages arrive, a "3 new messages" butto
 ## Behavior
 
 - Opens at the newest message. A message that grows (a streamed reply, a picture that loads) keeps the conversation at the bottom when the reader was there.
+- A long conversation stays quick: messages out of view aren't drawn until they scroll near, so adding one to a thousand takes about a third of the time it did. They stay in the page, so find in page and screen readers reach all of them. Past a few thousand messages, load earlier ones on request with `hasOlder` and `onLoadOlder` rather than rendering the whole history.
 - The jump button scrolls to the newest message and moves focus to the conversation, so the next arrow key reads on from there.
 - When "Load earlier messages" had focus and the load is done, focus moves to the conversation, which stays where the reader was. The button may be gone (nothing more to load) or above the messages that came in.
 - Enter sends, Shift+Enter starts a new line, and Enter that confirms an input method's text (Japanese, Chinese, Korean) doesn't send. A field that's empty or only spaces sends nothing. Uncontrolled, the field empties after sending and keeps focus.
