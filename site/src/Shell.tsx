@@ -46,13 +46,34 @@ function SectionNav({ section, path }: { section: NavSection; path: string }) {
   </Sidebar>;
 }
 
+// The last search, kept for the whole visit. Each kind of page (a docs page, a section's index, the front page) draws
+// its own Shell, and a tab left open across a release reloads when it moves to another page (reload.ts), so a search
+// held in Shell's state alone was lost after some results and kept after others. It lives here and in the tab's
+// sessionStorage instead, and the search reopens on it every time, selected, so typing starts a new one. null until
+// the first Shell has read it: the page drawn ahead of time has no search, so hydration starts from "" too.
+const SEARCH = 'serupa-site-search';
+let kept: string | null = null;
+function useKeptQuery(): [string, (q: string) => void] {
+  const [query, set] = React.useState(kept ?? '');
+  React.useEffect(() => {
+    if (kept !== null) return;
+    try { kept = sessionStorage.getItem(SEARCH) || ''; } catch { kept = ''; }
+    if (kept) set(kept);
+  }, []);
+  return [query, React.useCallback((q: string) => {
+    kept = q;
+    set(q);
+    try { sessionStorage.setItem(SEARCH, q); } catch { /* storage off: kept for this page only */ }
+  }, [])];
+}
+
 export function Shell({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) {
   const path = usePath();
   const section = sectionOf(path);
   // A section's own index page lists its pages itself; the list beside the content is for the pages inside it.
   const side = section && section.path !== path || section?.id === 'start' ? section : undefined;
   const [search, setSearch] = React.useState(false);
-  const [query, setQuery] = React.useState('');
+  const [query, setQuery] = useKeptQuery();
   const found = React.useMemo(() => searchPages(commands, query), [query]);
   const [browse, setBrowse] = React.useState(false);
   React.useEffect(() => { setBrowse(false); }, [path]);

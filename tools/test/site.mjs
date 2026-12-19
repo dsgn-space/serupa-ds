@@ -478,6 +478,25 @@ await inParallel(opened, workers, async (p, w) => {
   t('the search finds a page by its other names, by words in any order and past a typo', !missed.length, missed.join('; '));
 }
 
+// The search reopens on the last one, whichever page its result opened (a docs page, a section's index, the front page
+// each draw their own frame), and selects it, so typing starts a new search: it was kept after "table" and lost after
+// "alert" (Diki, 19 December).
+{
+  const w = workers[0];
+  await openUrl(w.page, base + '/components/button'); await ready(w.page, true);
+  const kept = [];
+  for (const query of ['alert', 'patterns', 'table']) {
+    await w.page.locator('.site-search').click();
+    await w.page.keyboard.press('ControlOrMeta+A'); await w.page.keyboard.type(query); await w.page.waitForTimeout(150);
+    await w.page.keyboard.press('Enter'); await w.page.waitForTimeout(400);
+    await w.page.locator('.site-search').click(); await w.page.waitForTimeout(150);
+    const at = await w.page.evaluate(() => { const f = /** @type {HTMLInputElement | null} */ (document.querySelector('dialog[open] [role="combobox"]')); return f && [f.value, f.selectionStart, f.selectionEnd]; });
+    if (!at || at[0] !== query || at[1] !== 0 || at[2] !== query.length) kept.push(`after "${query}" (${w.page.url().replace(base, '')}) it reopened on ${JSON.stringify(at)}`);
+    await w.page.keyboard.press('Escape');
+  }
+  t('the search reopens on the last one, selected, whichever page its result opened', !kept.length, kept.join('; '));
+}
+
 // Printed, a component's page is its guide: the screen's controls (search, the theme switches, the section list,
 // "On this page", each example's Show code and the guide's Copy for AI) are left out, and the bar's links wrap
 // instead of running under each other on the narrower page.
