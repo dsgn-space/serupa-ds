@@ -13,6 +13,7 @@ import { en as comboWords } from '../Combobox/labels';
 import { en as moreWords } from '../ShowMore/labels';
 import { isRtl } from '../../internal/position';
 import { modified } from '../../internal/roving';
+import { activeIn } from '../../internal/root';
 
 const allWords = /* @__PURE__ */ Object.assign({}, words, comboWords, moreWords);
 
@@ -36,7 +37,8 @@ export interface TagGroupProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   /** The group's visible label, above the tags. Without it, give aria-label or aria-labelledby. */
   label?: React.ReactNode;
   /** Called with a tag's id when its × is pressed, or Delete or Backspace on it. Each tag shows a × while this is set.
-   *  Take the tag out of items: focus moves to the next one, and "Design removed" is said. */
+   *  Take the tag out of items: once it's gone, focus moves to the next one and "Design removed" is said (an app that
+   *  asks first, or waits on a server, keeps the tag and focus on it until then). */
   onRemove?: ((id: string) => void) | undefined;
   /** 'single' or 'multiple': a press or Space picks tags, shown with a tick and said as selected. Default: 'none'. */
   selectionMode?: 'none' | 'single' | 'multiple' | undefined;
@@ -67,20 +69,28 @@ function TagGroupRender({ ref, ...props }: TagGroupProps & React.RefAttributes<H
   const [active, setActive] = React.useState<string | null>(null);
   const current = shown.some((t) => t.id === active) ? active : shown[0] ? shown[0].id : null;
   const grid = React.useRef<HTMLDivElement | null>(null);
-  // After a removal, the tag to focus once the list has re-rendered without it (or the grid, when none is left).
-  const after = React.useRef<string | null | false>(false);
+  // A removal asked for: the tag, and the one to focus once items no longer hold it (or the grid, when none is left).
+  // It waits for the app: one that asks first, or waits on a server, keeps the tag (and focus on it) meanwhile.
+  const pending = React.useRef<{ id: string; label: string; next: string | null } | null>(null);
   const rowOf = (tid: string) => grid.current && grid.current.querySelector<HTMLElement>(`[data-tag-id="${CSS.escape(tid)}"]`);
 
-  // every render: a removal is seen only once the list has re-rendered without the tag, whatever changed it.
+  // A removal is seen once items no longer hold the tag, whatever changed them, and whenever.
   React.useLayoutEffect(() => {
-    if (after.current === false) return;
-    const to = after.current;
-    after.current = false;
+    const p = pending.current;
+    if (!p || props.items.some((x) => x.id === p.id)) return;
+    pending.current = null;
+    announce(L.valueRemoved(p.label));
+    const to = p.next != null && props.items.some((x) => x.id === p.next) ? p.next : null;
+    if (to) setActive(to);
+    // Focus follows only from where it was: in the group, or dropped to the page with the removed tag.
+    const now = activeIn(grid.current);
+    const root = grid.current && grid.current.parentElement;
+    if (now && now !== now.ownerDocument.body && !(root && root.contains(now))) return;
     const row = to != null ? rowOf(to) : null;
     // None left: the empty text when there is one, so the reader hears "No labels yet", else the (empty) grid.
     const none = !row && grid.current && grid.current.parentElement && grid.current.parentElement.querySelector<HTMLElement>('.srp-tag-group__empty');
     (row || none || grid.current)?.focus();
-  });
+  }, [props.items, L]);
 
   const select = (t: TagItem) => {
     if (mode === 'none' || t.disabled) return;
@@ -95,10 +105,8 @@ function TagGroupRender({ ref, ...props }: TagGroupProps & React.RefAttributes<H
     // The next tag in items, not only among those shown: past max, the first hidden one takes the removed one's place.
     const i = props.items.findIndex((x) => x.id === t.id);
     const next = props.items[i + 1] || props.items[i - 1];
-    after.current = next ? next.id : null;
-    if (next) setActive(next.id);
+    pending.current = { id: t.id, label: t.label, next: next ? next.id : null };
     props.onRemove(t.id);
-    announce(L.valueRemoved(t.label));
   };
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>, t: TagItem, i: number) => {
     if (modified(e)) return;
@@ -111,30 +119,33 @@ function TagGroupRender({ ref, ...props }: TagGroupProps & React.RefAttributes<H
       case 'ArrowUp': step(-1); break;
       case 'Home': step(-shown.length); break;
       case 'End': step(shown.length); break;
-      case 'Delete': case 'Backspace': remove(t); break;
+      // Keys the tags can't use (nothing to remove, nothing to pick) are left to the page.
+      case 'Delete': case 'Backspace': if (!props.onRemove) return; remove(t); break;
       // On the × (focused by a press), Space and Enter press it, as on any button: they don't pick the tag.
-      case ' ': case 'Enter': if (e.target !== e.currentTarget) return; select(t); break;
+      case ' ': case 'Enter': if (e.target !== e.currentTarget || mode === 'none') return; select(t); break;
       default: return;
     }
     e.preventDefault();
   };
 
-  const named = props.label != null ? labelId : props['aria-labelledby'];
+  // label="" is no label: the grid takes aria-label, rather than the name of an empty one.
+  const labelled = props.label != null && props.label !== '';
+  const named = labelled ? labelId : props['aria-labelledby'];
   return (
     <div {...rest} ref={ref} className={cn('srp-tag-group', props.className)} data-component="tag-group">
-      {props.label != null ? <div className="srp-tag-group__label" id={labelId}>{props.label}</div> : null}
+      {labelled ? <div className="srp-tag-group__label" id={labelId}>{props.label}</div> : null}
       {props.items.length === 0 && emptyText != null ? <div className="srp-tag-group__empty" tabIndex={-1}>{emptyText}</div> : null}
       <div ref={grid} role="grid" className="srp-tag-group__tags" tabIndex={shown.length ? undefined : -1}
         aria-labelledby={named} aria-label={named ? undefined : props['aria-label']}
         aria-multiselectable={mode === 'multiple' || undefined}>
         {shown.map((t, i) => {
-          const on = picked.includes(t.id);
+          const on = mode !== 'none' && picked.includes(t.id);   // with nothing to pick, nothing looks picked
           return (
             <div key={t.id} role="row" data-tag-id={t.id} tabIndex={t.id === current ? 0 : -1}
               className={cn('srp-tag-group__tag', on && 'srp-tag-group__tag--selected')} data-selected={on ? '' : undefined}
               aria-selected={mode !== 'none' ? on : undefined} aria-disabled={t.disabled || undefined}
               onFocus={() => setActive(t.id)} onKeyDown={(e) => onKeyDown(e, t, i)} onClick={() => select(t)}>
-              <span role="gridcell" className="srp-tag-group__text">
+              <span role="gridcell" className="srp-tag-group__text" aria-colspan={props.onRemove && t.disabled ? 2 : undefined /* no ×: it spans both columns, so every row is two wide */}>
                 {mode !== 'none' && on ? <Icon icon={icons.Check} className="srp-tag-group__check" />
                   : t.icon != null ? <span className="srp-tag-group__icon" aria-hidden="true">{asIcon(t.icon)}</span> : null}
                 {t.avatar != null ? <span className="srp-tag-group__avatar" aria-hidden="true">{t.avatar}</span> : null}

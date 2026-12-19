@@ -399,4 +399,97 @@ describe('MentionInput: rules no test covered', () => {
     await new Promise((r) => setTimeout(r, 50));
     expect(onSearch).not.toHaveBeenCalled();
   });
+
+  test('while the list is open, Shift or Ctrl with an arrow moves in the text, and Ctrl or ⌘ with Enter is the app\'s: no mention goes in', async () => {
+    await render(<Box defaultValue={'\nnext line'} />);
+    await userEvent.click(box());
+    await userEvent.keyboard('{Control>}{Home}{/Control}Hi @ay');
+    await expect.poll(isOpen).toBe(true);
+    await userEvent.keyboard('{Control>}{Enter}{/Control}{Meta>}{Enter}{/Meta}');
+    expect(box().value).toBe('Hi @ay\nnext line');
+    await userEvent.keyboard('{Shift>}{ArrowDown}{/Shift}');
+    expect([box().selectionStart, box().selectionEnd > 6]).toEqual([6, true]);
+  });
+
+  test('a click in the field while the list is open, with the caret still in the mention, keeps the list open', async () => {
+    const onSearch = vi.fn();
+    await render(<Box onSearch={onSearch} />);
+    await userEvent.click(box());
+    await userEvent.keyboard('Hi @a');
+    await expect.poll(isOpen).toBe(true);
+    onSearch.mockClear();
+    const r = box().getBoundingClientRect();
+    await userEvent.click(box(), { position: { x: r.width - 12, y: r.height - 8 } });
+    expect([isOpen(), onSearch.mock.calls.filter(([q]) => q === null)]).toEqual([true, []]);
+  });
+
+  test('picking a mention inside brackets keeps the )', async () => {
+    await render(<Box defaultValue="Hi ()" />);
+    await userEvent.click(box());
+    await userEvent.keyboard('{End}{ArrowLeft}@ay');
+    await expect.poll(isOpen).toBe(true);
+    await userEvent.keyboard('{Enter}');
+    expect(box().value).toBe('Hi (@Ayu Lestari)');
+  });
+
+  test('at 320px with text at 200%, the list stays inside the window', async () => {
+    await page.viewport(320, 640);
+    document.documentElement.style.fontSize = '200%';
+    try {
+      await render(<Box />);
+      await userEvent.click(box());
+      await userEvent.keyboard('@a');
+      await expect.poll(isOpen).toBe(true);
+      expect(list().closest('[popover]')!.getBoundingClientRect().right).toBeLessThanOrEqual(320);
+    } finally { document.documentElement.style.fontSize = ''; await page.viewport(900, 700); }
+  });
+});
+
+describe('MentionInput: the 18 December bug hunt, run 2', () => {
+
+  test('typing more after ArrowDown makes the best match active again', async () => {
+    await render(<Box />);
+    await userEvent.click(box());
+    await userEvent.keyboard('@');
+    await expect.poll(isOpen).toBe(true);
+    await userEvent.keyboard('{ArrowDown}');
+    expect(active()).toBe('Budi Santoso');
+    await userEvent.keyboard('a');
+    expect(names()[0]).toBe('Ayu Lestari');
+    expect(active()).toBe('Ayu Lestari');
+  });
+
+  test('Ctrl+Enter while the list is open is left to the app', async () => {
+    await render(<Box />);
+    await userEvent.click(box());
+    await userEvent.keyboard('@a');
+    await expect.poll(isOpen).toBe(true);
+    await userEvent.keyboard('{Control>}{Enter}{/Control}');
+    expect([isOpen(), box().value]).toEqual([true, '@a']);
+  });
+
+  test('mentionsIn doesn\'t find a mention inside an email-like word', () => {
+    expect(mentionsIn('Contact me@Ayu Lestari or test@Budi', PEOPLE)).toEqual([]);
+    expect(mentionsIn('Hi @Ayu Lestari', PEOPLE).map((m) => m.id)).toEqual(['ayu']);
+  });
+
+  test('picking a mention just before punctuation keeps the punctuation', async () => {
+    await render(<Box defaultValue="@ay, thanks!" />);
+    await userEvent.click(box());
+    await userEvent.keyboard('{Control>}{Home}{/Control}{ArrowRight}{ArrowRight}{ArrowRight}');
+    await expect.poll(isOpen).toBe(true);
+    await userEvent.keyboard('{Enter}');
+    expect(box().value).toBe('@Ayu Lestari, thanks!');
+  });
+
+  test('turned disabled while open and back, the list stays closed', async () => {
+    const { rerender } = await render(<MentionInput aria-label="Comment" options={PEOPLE} defaultValue="Hi " />);
+    await userEvent.click(box());
+    await userEvent.keyboard('{End}@a');
+    await expect.poll(isOpen).toBe(true);
+    await rerender(<MentionInput aria-label="Comment" options={PEOPLE} defaultValue="Hi " disabled />);
+    expect(isOpen()).toBe(false);
+    await rerender(<MentionInput aria-label="Comment" options={PEOPLE} defaultValue="Hi " />);
+    expect(isOpen()).toBe(false);
+  });
 });

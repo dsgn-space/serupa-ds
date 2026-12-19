@@ -34,7 +34,8 @@
 }
 .srp-cascade-select:where([data-invalid]) { --srp-cs-bd: var(--cascade-select-invalid, var(--danger)); --srp-cs-ring: var(--cascade-select-invalid, var(--danger)); }
 .srp-cascade-select:where([data-readonly]) .srp-cascade-select__button { background: var(--cascade-select-bg-disabled, var(--fill-secondary)); cursor: default; --fg-tertiary: var(--cascade-select-placeholder-readonly, var(--fg-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
-.srp-cascade-select:where([data-disabled]) .srp-cascade-select__button { --srp-cs-bd: var(--cascade-select-border-disabled, var(--separator-strong)); background: var(--cascade-select-bg-disabled, var(--fill-secondary)); color: var(--cascade-select-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
+/* Disabled by its prop, or by a <fieldset disabled> around it (the button is :disabled then, with no data-disabled). */
+.srp-cascade-select:where([data-disabled]) .srp-cascade-select__button, .srp-cascade-select__button:disabled { --srp-cs-bd: var(--cascade-select-border-disabled, var(--separator-strong)); background: var(--cascade-select-bg-disabled, var(--fill-secondary)); color: var(--cascade-select-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-cascade-select__value { flex: auto; min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .srp-cascade-select__value:where([data-empty]) { color: var(--cascade-select-placeholder, var(--fg-secondary)); }
 .srp-cascade-select__chevron { flex: none; color: var(--cascade-select-icon, var(--fg-tertiary)); font-size: var(--srp-cs-icon, var(--spacing-4)); }   /* 14, 16 or 20px by size, 8px inside the end edge, as Select's chevron */

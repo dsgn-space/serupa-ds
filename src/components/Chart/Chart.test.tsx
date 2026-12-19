@@ -499,3 +499,25 @@ describe('Chart', () => {
     expect(niceTicks(1e15, 1e15 + 3, 4)).toEqual([1e15, 1e15 + 1, 1e15 + 2, 1e15 + 3]);
   });
 });
+
+describe('Chart: the 18 December audit, run 3', () => {
+
+  test('hovered, then switched to the table: Escape is left to the page, as no tip shows', async () => {
+    await render(
+      <div style={{ width: 600 }}>
+        <Chart title="Sales" categories={['Jan', 'Feb', 'Mar']} series={[{ name: 'Revenue', values: [10, 20, 30] }]} />
+        <button type="button" id="after">After</button>
+      </div>,
+    );
+    const svg = page.getByRole('group', { name: 'Line chart' }).element();
+    const r = svg.getBoundingClientRect();
+    svg.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+    await expect.poll(() => [...document.querySelectorAll('[data-component="chart"] div[aria-hidden]')].some((d) => d.textContent?.includes('Feb'))).toBe(true);
+    await userEvent.click(page.getByRole('button', { name: 'Show as table' }));
+    await expect.element(page.getByRole('table')).toBeVisible();
+    el('after').focus();
+    const esc = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    el('after').dispatchEvent(esc);
+    expect(esc.defaultPrevented).toBe(false);
+  });
+});

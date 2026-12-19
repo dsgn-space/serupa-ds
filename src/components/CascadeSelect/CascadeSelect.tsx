@@ -10,6 +10,8 @@ import { useFormReset } from '../../internal/useFormReset';
 import { useAnchoredLayer } from '../../internal/useAnchoredLayer';
 import { useExit } from '../../internal/useExit';
 import { isComposing } from '../../internal/ime';
+import { useFocusBack } from '../../internal/focus';
+import { activeIn } from '../../internal/root';
 import { PickerButton, PickerValidity } from '../../internal/pickerButton';
 import { typeahead, type Typed } from '../../internal/typeahead';
 import { Icon } from '../Icon/Icon';
@@ -102,7 +104,7 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
   const [col, setCol] = React.useState(Math.max(0, value.length - 1));
   const button = React.useRef<HTMLButtonElement | null>(null);
   const required = !!props.required;
-  const { missing, onInvalid } = useRequired(value.length > 0, () => button.current?.focus());
+  const { missing, onInvalid, reset: unmark } = useRequired(value.length > 0, () => button.current?.focus());
   const panel = React.useRef<HTMLDivElement | null>(null);
   const hidden = React.useRef<HTMLInputElement | null>(null);
   const typed = React.useRef<Typed>({ text: '', at: 0 });
@@ -168,16 +170,19 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
     if (props.onValueChange) props.onValueChange(p, { options: opts });
     close(true, 'select');
   };
-  const close = (focus: boolean, reason: Reason) => { setOpen(false, reason); if (focus && button.current) button.current.focus(); };
+  const focusBack = useFocusBack(open, openControlled, () => button.current, () => panel.current);
+  const close = (focus: boolean, reason: Reason) => { setOpen(false, reason); focusBack(focus); };
   // The dialog is named as the field is: its aria-label, else its <label>'s text (a Field's), read when it opens.
   const [dialogName, setDialogName] = React.useState('');
   const show = () => { if (!disabled && !readOnly) setOpen(true, 'trigger'); };
   // Each time it opens: the chosen path highlighted, its column focused, the columns on it loaded, the dialog named.
   const focusCol = React.useRef<number | null>(null);
-  const first = React.useRef(true);
+  // Open on arrival (defaultOpen) isn't an opening: focus stays where it is. Kept across StrictMode's second run of
+  // the effect, which a flag flipped by the first run wasn't.
+  const was = React.useRef(open);
   useIsoLayoutEffect(() => {
-    const opening = open && !first.current;
-    first.current = false;
+    const opening = open && !was.current;
+    was.current = open;
     if (!open) return;
     const b = button.current, label = b && b.labels && b.labels[0];
     setDialogName(props['aria-label'] || (label && label.textContent) || (props.levels && props.levels[0]) || L.cascadePlaceholder);
@@ -186,18 +191,26 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
     if (opening) focusCol.current = c;
     start.forEach((_, i) => load(start.slice(0, i + 1)));
   }, [open]);
-  useFormReset(hidden, () => { if (!controlled) setOwn(props.defaultValue || []); setOpen(false, 'reset'); }, props.form);
+  useFormReset(hidden, () => { if (!controlled) setOwn(props.defaultValue || []); unmark(); setOpen(false, 'reset'); }, props.form);
   const exit = useExit(open, panel);
   useAnchoredLayer(open, panel, button, { placement: 'bottom-start', offsetVar: '--srp-cs-offset', onOutside: () => close(false, 'outside'), onFocusOutside: () => close(false, 'outside'), inside: button });
 
-  // Focus follows the focused column's highlighted option (or its first).
+  // Focus follows the focused column's highlighted option (or its first). A column still loading, or that failed, has
+  // no list: focus waits on its Back button, which is the one control a narrow screen shows then (else it would fall
+  // to the page), and goes into the list once it arrives. Children that loaded as none take the column away: focus
+  // goes back to the column before.
   // every render: a key or a load that moves focus sets focusCol, and the column it names is in this render's panel.
   React.useEffect(() => {
     if (!open || focusCol.current == null || !panel.current) return;
-    const lists = panel.current.querySelectorAll<HTMLElement>('[role=listbox]'), list = lists[focusCol.current];
-    if (!list) return;
+    const cols = panel.current.querySelectorAll<HTMLElement>(':scope > .srp-cascade-select__column');
+    if (focusCol.current > cols.length - 1) focusCol.current = cols.length - 1;
+    const column = cols[focusCol.current], list = column && column.querySelector<HTMLElement>('[role=listbox]');
+    if (!list) { const back = column && column.querySelector<HTMLElement>('.srp-cascade-select__back'); if (back && back.getClientRects().length) back.focus({ preventScroll: true }); return; }
     const target = list.querySelector<HTMLElement>("[role=option][tabindex='0']") || list;
     target.focus({ preventScroll: true });
+    // A column a narrow screen hides until this render's state lands (reopened on a shorter path) takes no focus:
+    // asked again on the next render.
+    if (activeIn(target) !== target) return;
     if (typeof target.scrollIntoView === 'function') target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     focusCol.current = null;
   });
@@ -212,7 +225,8 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
     if (!viaKey) { setCol(c + 1); focusCol.current = c + 1; }
   };
   const onKeyDown = (c: number, list: CascadeOption[]) => (e: React.KeyboardEvent<HTMLElement>) => {
-    if (isComposing(e)) return;
+    // With Alt, Ctrl or ⌘ the arrows, Home and End are the browser's or the system's (Alt+← goes back a page).
+    if (isComposing(e) || ((e.altKey || e.ctrlKey || e.metaKey) && e.key !== 'Escape' && e.key !== 'Tab')) return;
     const k = e.key, into = rtl() ? 'ArrowLeft' : 'ArrowRight', back = rtl() ? 'ArrowRight' : 'ArrowLeft';
     const enabled = list.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0);
     const at = list.findIndex((o) => o.value === path[c]);
@@ -222,7 +236,7 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
       setPath(next); setCol(c); focusCol.current = c;
     };
     if (k === 'ArrowDown') go(enabled.find((i) => i > at) ?? (at < 0 ? enabled[0] ?? -1 : -1));
-    else if (k === 'ArrowUp') go([...enabled].reverse().find((i) => i < at) ?? -1);
+    else if (k === 'ArrowUp') go([...enabled].reverse().find((i) => i < at) ?? (at < 0 ? enabled[enabled.length - 1] ?? -1 : -1));
     else if (k === 'Home') go(enabled[0] ?? -1);
     else if (k === 'End') go(enabled[enabled.length - 1] ?? -1);
     else if (k === into) {
@@ -263,12 +277,13 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
       {props.name ? <input ref={hidden} type="hidden" name={props.name} form={props.form} value={value[value.length - 1] || ''} disabled={disabled} /> : <input ref={hidden} type="hidden" disabled />}
       <PickerValidity block="srp-cascade-select" required={required} filled={value.length > 0} disabled={disabled || readOnly} form={props.form} onInvalid={onInvalid} />
       <span id={base + '-more'} hidden>{L.cascadeHasMore(open && openRtl)}</span>
-      <div ref={panel} id={base + '-panel'} role="dialog" aria-label={dialogName}
+      <div ref={panel} id={base + '-panel'} role="dialog" aria-labelledby={props['aria-labelledby']} aria-label={props['aria-labelledby'] ? undefined : dialogName}
         {...{ popover: 'manual' }} hidden={!open || undefined} inert={!open || undefined} data-instant={exit.instant ? '' : undefined} className="srp-cascade-select__panel">
         {open || exit.leaving ? columns.map((column, c) => (
           <div key={c} className="srp-cascade-select__column" data-active={c === Math.min(col, columns.length - 1) ? '' : undefined}>
             <div className="srp-cascade-select__level" id={base + '-level-' + c}>
-              {c > 0 ? <button type="button" className="srp-cascade-select__back" tabIndex={-1} aria-label={L.cascadeBack} onClick={() => { setPath(path.slice(0, c)); setCol(c - 1); focusCol.current = c - 1; }}><Icon icon={icons.ChevronLeft} /></button> : null}
+              {c > 0 ? <button type="button" className="srp-cascade-select__back" tabIndex={-1} aria-label={L.cascadeBack}
+                onKeyDown={(e) => { if (e.key === 'Escape' && !isComposing(e)) { e.preventDefault(); e.stopPropagation(); close(true, 'escape'); } }} onClick={() => { setPath(path.slice(0, c)); setCol(c - 1); focusCol.current = c - 1; }}><Icon icon={icons.ChevronLeft} /></button> : null}
               {labelFor(c)}
             </div>
             {Array.isArray(column.options) ? (

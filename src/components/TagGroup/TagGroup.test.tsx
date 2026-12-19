@@ -293,3 +293,62 @@ describe('TagGroup', () => {
     }
   });
 });
+
+describe('TagGroup: the 18 December bug hunt, run 2', () => {
+
+  test('label="" counts as no label: the grid takes its name from aria-label', async () => {
+    await render(<SerupaProvider locale="en-US"><TagGroup label="" aria-label="Skills" items={tags} /></SerupaProvider>);
+    await expect.element(page.getByRole('grid', { name: 'Skills' })).toBeInTheDocument();
+  });
+
+  test('selectionMode "none" shows no tag as selected, whatever selected says', async () => {
+    await render(<SerupaProvider locale="en-US"><TagGroup label="Labels" items={tags} selectionMode="none" selected={['bug']} /></SerupaProvider>);
+    expect(row('bug').hasAttribute('data-selected')).toBe(false);
+    expect(css(row('bug')).backgroundColor).toBe(css(row('design')).backgroundColor);
+  });
+
+  test('Space, Delete and Backspace are left to the page when tags can\'t be picked or removed', async () => {
+    const prevented: string[] = [];
+    await render(<div onKeyDown={(e) => { if (e.defaultPrevented) prevented.push(e.key); }}><TagGroup aria-label="Labels" items={tags} /></div>);
+    row('design').focus();
+    await userEvent.keyboard(' ');
+    await userEvent.keyboard('{Delete}');
+    await userEvent.keyboard('{Backspace}');
+    expect(prevented).toEqual([]);
+  });
+
+  test('every row is as wide when a disabled tag sits among removable ones: its one cell spans both columns', async () => {
+    await render(<TagGroup aria-label="Labels" items={[{ id: 'auto', label: 'Auto', disabled: true }, ...tags.slice(0, 2)]} onRemove={() => {}} />);
+    const widths = page.getByRole('row').elements().map((r) => [...r.querySelectorAll('[role="gridcell"]')].reduce((n, c) => n + Number(c.getAttribute('aria-colspan') || 1), 0));
+    expect(widths).toEqual([2, 2, 2]);
+  });
+});
+
+describe('TagGroup: the 18 December audit, run 3', () => {
+
+  test('an onRemove that keeps the tag (asking first, or waiting on a server) keeps focus on it and says nothing; once it goes, focus moves on and it is said', async () => {
+    const said: string[] = [];
+    const seen = new MutationObserver(() => { const t = document.querySelector('[data-srp-announcer]')?.textContent; if (t) said.push(t); });
+    seen.observe(document.body, { subtree: true, childList: true, characterData: true });
+    const ui = (items: TagItem[]) => <SerupaProvider locale="en-US"><TagGroup label="Labels" items={items} onRemove={() => {}} /></SerupaProvider>;
+    const { rerender } = await render(ui(tags));
+    row('bug').focus();
+    await userEvent.keyboard('{Delete}');
+    await new Promise((r) => setTimeout(r, 100));
+    expect([focused(), said.some((s) => s.includes('Bug removed'))]).toEqual(['bug', false]);
+    await rerender(ui(tags.filter((t) => t.id !== 'bug')));
+    await expect.poll(focused).toBe('checkout');
+    await expect.poll(() => said.some((s) => s.includes('Bug removed'))).toBe(true);
+    seen.disconnect();
+  });
+
+  test('a removal that lands after the reader moved on says so, and leaves focus where they put it', async () => {
+    const ui = (items: TagItem[]) => <SerupaProvider locale="en-US"><TagGroup label="Labels" items={items} onRemove={() => {}} /><button type="button" id="away">Away</button></SerupaProvider>;
+    const { rerender } = await render(ui(tags));
+    row('bug').focus();
+    await userEvent.keyboard('{Delete}');
+    (document.getElementById('away') as HTMLElement).focus();
+    await rerender(ui(tags.filter((t) => t.id !== 'bug')));
+    expect(document.activeElement?.id).toBe('away');
+  });
+});

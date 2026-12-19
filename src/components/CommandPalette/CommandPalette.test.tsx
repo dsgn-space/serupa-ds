@@ -399,4 +399,42 @@ describe('CommandPalette', () => {
     await expect.poll(() => isOpen('hq')).toBe(true);
     expect([field().value, asked]).toEqual(['pro', ['pro']]);
   });
+
+  test('Alt, Ctrl or ⌘ with an arrow, Page Up or Down, or Enter is the browser\'s or the app\'s: the highlight stays and nothing runs', async () => {
+    const onSelect = vi.fn();
+    await render(<CommandPalette id="pmod" defaultOpen commands={COMMANDS} onSelect={onSelect} />);
+    await userEvent.keyboard('{Control>}{PageDown}{/Control}{Meta>}{ArrowDown}{/Meta}{Alt>}{ArrowDown}{/Alt}');
+    expect(activeLabel()).toBe('Home');
+    await userEvent.keyboard('{Control>}{Enter}{/Control}');
+    expect([onSelect.mock.calls.length, isOpen('pmod')]).toEqual([0, true]);
+  });
+
+  test('a search that matches only a disabled command lists it, and says it matched, not "No matching commands"', async () => {
+    await render(<CommandPalette defaultOpen commands={COMMANDS} />);
+    await userEvent.type(field(), 'archive');
+    expect(labels()).toEqual(['Archive project']);
+    expect(page.getByText('No matching commands').elements()).toHaveLength(0);
+  });
+
+  test('a query the app sets (a reset, a filter tab) starts the highlight on its best match', async () => {
+    function App() {
+      const [q, setQ] = React.useState('');
+      return <><CommandPalette open commands={COMMANDS} query={q} onQueryChange={setQ} /><button type="button" onClick={() => setQ('e')}>Reset</button></>;
+    }
+    await render(<App />);
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+    expect(activeLabel()).toBe('New project');
+    [...document.querySelectorAll('button')].find((b) => b.textContent === 'Reset')!.click();
+    await expect.poll(() => field().value).toBe('e');
+    expect(activeLabel()).toBe(labels()[0]);
+  });
+
+  test('narrow: a long description wraps instead of cutting off with an ellipsis', async () => {
+    await page.viewport(320, 640);
+    try {
+      await render(<CommandPalette defaultOpen commands={[{ id: 's', label: 'Settings', description: 'Profile, notifications, appearance and everything else about your account' }]} />);
+      const d = [...options()[0]!.querySelectorAll<HTMLElement>('span')].find((s) => s.textContent?.startsWith('Profile'))!;
+      expect([css(d).whiteSpace, d.scrollWidth <= d.clientWidth]).toEqual(['normal', true]);
+    } finally { await page.viewport(900, 700); }
+  });
 });

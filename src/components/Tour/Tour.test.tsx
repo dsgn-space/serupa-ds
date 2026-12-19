@@ -247,3 +247,46 @@ describe('Tour ending on a step with no target (bug hunt C33)', () => {
     await expect.poll(() => el('t').matches(':popover-open')).toBe(false);
   });
 });
+
+describe('Tour: the 18 December audit, run 3', () => {
+
+  test('from a step whose element scrolled out of view to a step in the middle, the middle one shows', async () => {
+    const mixed: TourStep[] = [{ target: '#scrolled-target', title: 'Step 1', content: 'In scroller' }, { title: 'Step 2', content: 'Centered step' }];
+    const ui = (step: number) => (
+      <div>
+        <div id="scroller" style={{ height: 100, overflow: 'auto' }}><button type="button" id="scrolled-target">Target</button><div style={{ height: 600 }} /></div>
+        <Tour id="t" open step={step} steps={mixed} />
+      </div>
+    );
+    const { rerender } = await render(ui(0));
+    await expect.poll(() => el('t').matches(':popover-open')).toBe(true);
+    el('scroller').scrollTop = 500;
+    await expect.poll(() => el('t').style.visibility).toBe('hidden');
+    await rerender(ui(1));
+    await expect.element(page.getByText('Centered step')).toBeInTheDocument();
+    expect([css(el('t')).visibility, el('t').style.getPropertyValue('position-anchor')]).toEqual(['visible', '']);
+  });
+
+  test('taken off the page while open, it gives focus back to what opened it', async () => {
+    const ui = (show: boolean) => <><button type="button" id="open-btn">Start</button><button type="button" id="target">Target</button>{show ? <Tour id="t" open steps={[{ target: '#target', title: 'Hi' }]} /> : null}</>;
+    const { rerender } = await render(ui(false));
+    el('open-btn').focus();
+    await rerender(ui(true));
+    await expect.poll(() => document.activeElement).toBe(el('t'));
+    await rerender(ui(false));
+    expect(document.activeElement).toBe(el('open-btn'));
+  });
+
+  test('a page that writes its steps inline doesn\'t scroll to the same step\'s element again on every render', async () => {
+    function Host({ count }: { count: number }) {
+      return <div><span>{count}</span><button type="button" id="target">Target</button><Tour id="t" open steps={[{ target: '#target', title: 'One', content: 'Text' }]} /></div>;
+    }
+    const spy = vi.spyOn(Element.prototype, 'scrollIntoView');
+    try {
+      const { rerender } = await render(<Host count={0} />);
+      const first = spy.mock.calls.length;
+      await rerender(<Host count={1} />);
+      expect(spy.mock.calls.length).toBe(first);
+    } finally { spy.mockRestore(); }
+  });
+});

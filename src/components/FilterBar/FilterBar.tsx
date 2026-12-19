@@ -1,5 +1,6 @@
 'use client';
 import { numberFormat, dateFormat, listFormat } from '../../internal/intl';
+import { localDate } from '../../internal/dates';
 import * as React from 'react';
 import { isComposing } from '../../internal/ime';
 import { TruncatedText } from '../TruncatedText/TruncatedText';
@@ -69,7 +70,8 @@ function emptyFor(f: FilterField): FilterValue {
   if (f.type === 'boolean') return true;
   return '';
 }
-const toDate = (iso: string) => { const [y = NaN, m = NaN, d = NaN] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+// (localDate, so year 50 stays 50 rather than becoming 1950.)
+const toDate = (iso: string) => { const [y = NaN, m = NaN, d = NaN] = iso.split('-').map(Number); return localDate(y, m - 1, d); };
 // A "yyyy-mm-dd" that names a real day (not 2026-02-30 or 2026-13-01, which JavaScript rolls over), or null.
 const isDay = (x: unknown) => { if (typeof x !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(x)) return false; const d = toDate(x); return d.getDate() === Number(x.slice(8)) && d.getMonth() + 1 === Number(x.slice(5, 7)); };
 const isDayOrNull = (x: unknown) => x == null || isDay(x);
@@ -88,7 +90,10 @@ function clean(fields: FilterField[], raw: FilterValues): FilterValues {
       else if (typeof v === 'string') ok = f.multiple ? (v ? [v] : []) : v;
     } else if (f?.type === 'date-range') {
       const r = v as { start?: unknown; end?: unknown } | null;
-      if (r && typeof r === 'object' && !Array.isArray(r) && isDayOrNull(r.start) && isDayOrNull(r.end)) ok = { start: (r.start as string | null | undefined) ?? null, end: (r.end as string | null | undefined) ?? null };
+      if (r && typeof r === 'object' && !Array.isArray(r) && isDayOrNull(r.start) && isDayOrNull(r.end)) {
+        const a = (r.start as string | null | undefined) ?? null, b = (r.end as string | null | undefined) ?? null;
+        ok = a && b && a > b ? { start: b, end: a } : { start: a, end: b };   // written end first, it reads in order
+      }
     } else if (f?.type === 'boolean') {
       if (typeof v === 'boolean') ok = v;   // false: the switch turned off while its editor is open, removed when it closes
     } else if (f?.type === 'text') {
@@ -121,6 +126,9 @@ function FilterBarRender({ ref, ...props }: FilterBarProps & React.RefAttributes
   const without = (id: string) => { const next = { ...value }; delete next[id]; return next; };
   const active = props.fields.filter((f) => f.id in value);
   const unused = props.fields.filter((f) => !(f.id in value));
+  // A filter (or its field) taken away while its editor is open closes the editor, so it doesn't open by itself
+  // when the filter comes back.
+  if (editing && !active.some((f) => f.id === editing)) setEditing(null);
 
   // every render: a removal or an added filter sets focusNext, and what it names is in this render's chips.
   React.useEffect(() => {

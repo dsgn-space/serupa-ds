@@ -46,6 +46,11 @@ import { Splitter } from '../components/Splitter/Splitter';
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '../components/Table/Table';
 import { toast, Toaster } from '../components/Toast/Toast';
 
+function RemovableTags() {
+  const [items, setItems] = React.useState([{ id: 'a', label: 'Design' }, { id: 'b', label: 'Bug' }]);
+  return <TagGroup aria-label="Labels" items={items} onRemove={(id) => setItems((t) => t.filter((x) => x.id !== id))} />;
+}
+
 interface Site {
   /** What sits in the dialog, at step 0 and after next(). */
   ui: (step: number) => React.ReactElement;
@@ -137,7 +142,7 @@ const SITES: Record<string, Site> = {
     ui: () => <SerupaProvider locale="en-US"><EventCalendar events={[{ id: 'r', title: 'Design review', start: new Date(2025, 2, 4, 14), end: new Date(2025, 2, 4, 15) }]} defaultMonth={new Date(2025, 2, 1)} onEventMove={() => {}} /></SerupaProvider>,   // pinned: the dates follow the browser's locale
     act: async () => { $('[data-event-id="r"]').focus(); await userEvent.keyboard('{Shift>}{ArrowRight}{/Shift}'); }, says: /Design review.*March 5/ },
   'TagGroup: a tag removed with Delete': {
-    ui: () => <TagGroup aria-label="Labels" items={[{ id: 'a', label: 'Design' }, { id: 'b', label: 'Bug' }]} onRemove={() => {}} />,
+    ui: () => <RemovableTags />,   // the app takes it out of items: only then is it said removed
     act: async () => { $('[data-tag-id="a"]').focus(); await userEvent.keyboard('{Delete}'); }, says: /Design/ },
   'Splitter: a press on the handle that starts placing it': {
     ui: () => <Splitter style={{ width: '400px', height: '100px' }}><p>Start</p><p>End</p></Splitter>,

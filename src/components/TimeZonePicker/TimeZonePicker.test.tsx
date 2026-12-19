@@ -148,3 +148,21 @@ describe('TimeZonePicker: zones={[]} (C31)', () => {
     expect(document.querySelectorAll('[role="option"]').length).toBe(0);
   });
 });
+
+describe('TimeZonePicker: the 18 December bug hunt, run 2', () => {
+
+  test('an IANA name typed or pasted with its underscores finds its zone', async () => {
+    await render(<TimeZonePicker aria-label="Time zone" at={AT} zones={['America/New_York', 'Asia/Ho_Chi_Minh', 'America/Los_Angeles', 'Asia/Jakarta']} />);
+    await userEvent.click(input());
+    await userEvent.fill(input(), 'America/New_York');
+    expect(shown()).toEqual(['New York']);
+    await userEvent.fill(input(), 'Asia/Ho_Chi_Minh');
+    expect(shown()).toEqual(['Ho Chi Minh']);
+  });
+
+  test('an at that isn\'t a real date is read as now, so the zones still show', async () => {
+    await render(<TimeZonePicker aria-label="Time zone" at={new Date('invalid')} zones={['Asia/Jakarta', 'UTC']} />);
+    await userEvent.click(input());
+    await expect.poll(() => shown()).toEqual(['UTC', 'Jakarta']);
+  });
+});

@@ -238,3 +238,36 @@ describe('SignaturePad', () => {
     expect(vals[0]?.svg).toMatch(/<path d="M10 10L50 20"\/>/);
   });
 });
+
+describe('SignaturePad: the 18 December audit', () => {
+  for (const turn of ['disabled', 'readOnly'] as const) {
+    test(`a stroke still drawing as the pad turns ${turn} is dropped, not signed`, async () => {
+      const vals: (SignatureValue | null)[] = [];
+      const screen = await render(<SignaturePad id="sp" aria-label="Sign" onValueChange={(v) => vals.push(v)} />);
+      const svg = area(el('sp'));
+      const b = svg.getBoundingClientRect();
+      const at = (type: string, x: number, y: number) => svg.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, button: 0, clientX: b.left + x, clientY: b.top + y }));
+      at('pointerdown', 10, 10); at('pointermove', 40, 30);
+      await screen.rerender(<SignaturePad id="sp" aria-label="Sign" {...{ [turn]: true }} onValueChange={(v) => vals.push(v)} />);
+      at('pointermove', 80, 40); at('pointerup', 80, 40);
+      await new Promise((r) => requestAnimationFrame(() => r(null)));
+      expect([vals, paths(el('sp'))]).toEqual([[], 0]);
+    });
+  }
+
+  test('a typed name too long for the box is set smaller, so all of it shows, on the pad and in the signature', async () => {
+    const vals: (SignatureValue | null)[] = [];
+    await render(<div style={{ width: 280 }}><SignaturePad id="ln" aria-label="Sign" defaultMethod="type" onValueChange={(v) => vals.push(v)} /></div>);
+    await userEvent.fill(page.getByRole('textbox'), 'Donaudampfschifffahrtsgesellschaft');
+    const box = el('ln').querySelector('svg[role=presentation]')!.getBoundingClientRect();
+    await expect.poll(() => el('ln').querySelector('svg[role=presentation] text')!.getBoundingClientRect().right).toBeLessThanOrEqual(box.right);
+    expect(Number(/font-size="([\d.]+)"/.exec(vals[vals.length - 1]!.svg)![1])).toBeLessThan(30);
+  });
+
+  test('a short typed name keeps its full size', async () => {
+    await render(<div style={{ width: 280 }}><SignaturePad id="sn" aria-label="Sign" defaultMethod="type" /></div>);
+    await userEvent.fill(page.getByRole('textbox'), 'Ana');
+    await expect.element(page.getByText('Ana', { exact: true })).toBeInTheDocument();
+    expect((el('sn').querySelector('svg[role=presentation] text') as SVGTextElement).style.fontSize).toBe('');
+  });
+});

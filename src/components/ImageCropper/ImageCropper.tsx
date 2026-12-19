@@ -107,7 +107,7 @@ type Gesture = { x: number; y: number; cx: number; cy: number; moved: boolean };
    in the picture's own pixels, and cropImage draws it (2.5.7: every drag has a key and a button). The frame is an
    application: its arrow keys are its own (they move the picture), so a screen reader passes them through rather
    than reading on; its name and description say what they do. Until the picture loads, when it can't, or disabled,
-   it's a plain box: nothing in it works, and the failure text is read where it is. */
+   it's a plain box: nothing in it works, and the failure text is a status, read out as it comes. */
 function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttributes<HTMLDivElement>) {
   const props = useFieldControl(given);
   const nameRef = useNameCheck('ImageCropper', NAME_HOW.group);
@@ -225,6 +225,14 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
     } else if (k === '+' || k === '=') { e.preventDefault(); zoomTo(zoom + STEP); }
     else if (k === '-' || k === '_') { e.preventDefault(); zoomTo(zoom - STEP); }
   };
+  // A new aspect reshapes the crop of a loaded picture where it is: say the new one, as a drag or a zoom would.
+  const saidAspect = React.useRef(aspect);
+  // every render: compares the aspect said last with this render's, and says this render's crop.
+  React.useEffect(() => {
+    if (saidAspect.current === aspect) return;
+    saidAspect.current = aspect;
+    if (area && props.onCropChange) props.onCropChange(whole(area));
+  });
   // A trackpad pinch arrives as the wheel with Ctrl: zoom there rather than the page. A plain wheel scrolls the page.
   // every render: the listener reads this render's zoom and crop (React's own onWheel is passive, so it can't stop the page zooming).
   React.useEffect(() => {
@@ -260,7 +268,7 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}>
           <img ref={imgRef} key={props.src} className="srp-image-cropper__img" src={props.src} alt="" draggable={false} crossOrigin={props.crossOrigin}
             style={imgStyle} onLoad={(e) => loaded(e.currentTarget)} onError={() => { read.current = gen; setFailed(true); }} />
-          {failed ? <span className="srp-image-cropper__fallback"><Icon icon={icons.BrokenImage} />{L.cropFailed}</span> : null}
+          {failed ? <span className="srp-image-cropper__fallback" role="status"><Icon icon={icons.BrokenImage} />{L.cropFailed}</span> : null}
           <span className="srp-image-cropper__mask" aria-hidden="true" />
           <span className="srp-image-cropper__grid" aria-hidden="true" />
         </div>
@@ -270,7 +278,7 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
         {failed ? null : <div className="srp-image-cropper__zoom">
           <IconButton icon={icons.Remove} label={L.cropZoomOut} size="sm" disabled={off || zoom <= 1} onClick={() => zoomTo(zoom - STEP)} />
           <Slider className="srp-image-cropper__slider" size="sm" aria-label={L.cropZoom} min={1} max={maxZoom} step={0.01} largeStep={10}
-            value={zoom} disabled={off} formatValue={percent} onValueChange={(z) => zoomTo(z)} />
+            value={zoom} disabled={off || maxZoom <= 1} formatValue={percent} onValueChange={(z) => zoomTo(z)} />
           <IconButton icon={icons.Add} label={L.cropZoomIn} size="sm" disabled={off || zoom >= maxZoom} onClick={() => zoomTo(zoom + STEP)} />
         </div>}
       </FieldContext.Provider>

@@ -21,6 +21,8 @@ Docs, story, test and pattern work that is worth doing but belongs to no other t
 
 ## 2. Stories
 
+- [ ] **CascadeSelect's Do and Don't open panels overlap** (audit of 18 December 2026, AUD-013). On its docs page `Open` and `DontGenericLevels` keep `defaultOpen`, so two 682px panels open into 490px Do and Don't cards and Don't's covers Do's third column. Show the point closed (or open with fewer levels that fit the card) so each stays inside its own card; the Anatomy diagram's stacked columns are fixed in `.storybook/docs.css` already. Run `node tools/test/storybook.mjs` (320px reflow) before pushing.
+  Claim:
 - [ ] **Stories for the thinnest pages:** KeyboardShortcuts (4 stories), Prose (4), Divider, Skeleton, SkipLink and VisuallyHidden (5 each). Compare each guide's States, Behavior and Usage sections with its stories, and add one for every state or case the guide names that no story shows. Run `node tools/test/storybook.mjs` (320px reflow) before pushing.
   Claim:
 - [ ] **Worst-case content in the next six:** ContextualHelp, Menubar, OfflineBanner, RelativeTime, Sidebar, SortableList. Each story with people or names reads them from `.storybook/content.ts` (`usePeople()`, `useNames()`), so the Content menu's Worst case, Empty and One item reach it ([Worst-case review](../../CONTRIBUTING.md#worst-case-review)).

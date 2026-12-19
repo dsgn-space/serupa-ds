@@ -501,7 +501,18 @@ const STEP = 16;   function TableHeaderCellRender({ ref, ...props }: TableHeader
     'aria-valuemin': min, 'aria-valuemax': max, 'aria-valuenow': value != null ? value : undefined, tabIndex: 0,
     'aria-describedby': hint,   // that Enter opens the width buttons: a separator can't carry aria-haspopup
   } : null;
-  const step = (by: number) => { const a = act.current; if (a) a.set(a.now() + by); };
+  // Narrower or Wider pressed to the limit turns itself off, which would drop focus to the page: it goes to the next
+  // button in the panel that's on instead.
+  const stepped = React.useRef<HTMLButtonElement | null>(null);
+  const step = (by: number, e: React.MouseEvent<HTMLButtonElement>) => { stepped.current = e.currentTarget; const a = act.current; if (a) a.set(a.now() + by); };
+  // every render: the limit is reached in whichever render the width comes back in.
+  useIsoLayoutEffect(() => {
+    const b = stepped.current, p = panel.current;
+    if (!b || !p || !b.disabled) return;
+    stepped.current = null;
+    const next = Array.from(p.querySelectorAll<HTMLButtonElement>('button')).find((x) => !x.disabled);
+    if (next) next.focus();
+  });
   return (
     <th scope="col" {...rest} ref={setTh} style={style} aria-sort={sort && sort !== 'none' ? sort : undefined}
       className={cn('srp-table__cell srp-table__header', align !== 'start' && 'srp-table__cell--' + align, sort && 'srp-table__header--sortable', resizable && 'srp-table__header--resizable', props.className)}>
@@ -515,8 +526,8 @@ const STEP = 16;   function TableHeaderCellRender({ ref, ...props }: TableHeader
       {separator ? <span id={hint} hidden>{labels.tableResizeHint}</span> : null}
       {separator ? (
         <div ref={panel} {...{ popover: 'auto' }} role="dialog" aria-label={labels.tableResizeColumn(name)} tabIndex={-1} className="srp-popover srp-table-width">
-          <Button variant="outline" size="sm" disabled={value != null && value <= min} onClick={() => step(-STEP)}>{labels.tableNarrower}</Button>
-          <Button variant="outline" size="sm" disabled={value != null && value >= max} onClick={() => step(STEP)}>{labels.tableWider}</Button>
+          <Button variant="outline" size="sm" disabled={value != null && value <= min} onClick={(e) => step(-STEP, e)}>{labels.tableNarrower}</Button>
+          <Button variant="outline" size="sm" disabled={value != null && value >= max} onClick={(e) => step(STEP, e)}>{labels.tableWider}</Button>
           <Button variant="outline" size="sm" onClick={() => { if (act.current) act.current.fit(); }}>{labels.tableFitColumn}</Button>
         </div>
       ) : null}
@@ -563,7 +574,11 @@ function TableActionBarRender({ ref, ...props }: TableActionBarProps & React.Ref
   useIsoLayoutEffect(() => {
     if (!all || !moveOn.current) return;
     moveOn.current = false;
-    const next = self.current && self.current.querySelector<HTMLElement>('.srp-table-action-bar__clear, .srp-table-action-bar__actions button:not(:disabled)');
+    // Only from where the reader left it: on the bar, or dropped to the page as "Select all" went. One who moved on
+    // while a slow select-all ran keeps their place.
+    const bar = self.current, now = activeIn(bar);
+    if (!bar || (now && now !== bar.ownerDocument.body && !bar.contains(now))) return;
+    const next = bar.querySelector<HTMLElement>('.srp-table-action-bar__clear, .srp-table-action-bar__actions button:not(:disabled)');
     if (next) next.focus();
   }, [all]);
   // Hidden (not removed) at 0, so focus is still in it here and can go to the table's "Select all" before it's lost.
@@ -627,7 +642,7 @@ function TableColumnsMenuRender({ ref, ...props }: TableColumnsMenuProps & React
   const labels = useSettings(words).labels;
   const rest = omit(props, { columns: 1, onColumnsChange: 1, label: 1, children: 1 });
   const label = props.label || labels.tableColumns;
-  const shown = props.columns.filter((c) => c.visible).length;
+  const shown = props.columns.filter((c) => c.visible || c.required).length;   // as many as are ticked: a required one always is
   return (
     <Popover title={label} placement="bottom-end"
       trigger={<Button {...rest} ref={ref} variant="outline" size="sm">{label}</Button>}>

@@ -48,3 +48,22 @@ export function useFocusHandover(): (from: HTMLElement, to: () => HTMLElement | 
   });
   return React.useCallback((from: HTMLElement, to: () => HTMLElement | null | undefined) => { if (activeIn(from) === from) pending.current = { from, to }; }, []);
 }
+
+/** For a popup whose close puts focus back on its button: returns close's focus step. Uncontrolled, focus goes back at
+ *  once, as it always has. With open controlled, the app decides whether it closes, so focus goes back only after the
+ *  render in which it has, and only from inside the popup (or <body>): an app that keeps it open keeps focus in it. */
+export function useFocusBack(open: boolean, controlled: boolean, button: () => HTMLElement | null | undefined, popup: () => HTMLElement | null | undefined): (focus: boolean) => void {
+  const pending = React.useRef(false);
+  // every render: a controlled close asks, and whether the app closed it is known only once this render is on the page.
+  useIsoLayoutEffect(() => {
+    if (!pending.current) return;
+    pending.current = false;
+    const a = document.activeElement, b = button();
+    if (!open && b && (!a || a === document.body || !!popup()?.contains(a))) b.focus();
+  });
+  return (focus: boolean) => {
+    if (!focus) return;
+    if (controlled) pending.current = true;
+    else button()?.focus();
+  };
+}

@@ -40,7 +40,7 @@ Drawn from the `Playground` story.
 - Name it: a [Field](../Field/README.md) label ("Sign to accept the terms") or `aria-label`. In a Field, its hint and error describe it.
 - Keep Type: it's how people who can't draw with a pointer sign (WCAG 2.5.7 Dragging movements, 2.1.1 Keyboard), and some people prefer it. Treat a typed name as a signature as much as a drawing.
 - `onValueChange(value, details)` gives `{ method, svg, name }` (null while empty) after each stroke, undo, clear, typed change or switch, with `details.reason`. The SVG is a standalone document sized to the box, in black, so it prints on paper whatever the theme.
-- With `name`, a hidden input sends the SVG with the form ("" while empty), and `form.reset()` empties it. Check that it isn't empty yourself, and show the error in the Field.
+- With `name`, a hidden input sends the SVG with the form ("" while empty), and `form.reset()` empties it. With `required`, the form isn't sent without a signature (see `required` below); to show your own message, check that it isn't empty and give the Field its error.
 - To show a saved signature, pass it back as `defaultValue` (or `value`, controlled): a typed one by its `name`, a drawn one by the SVG SignaturePad made.
 - `defaultMethod="type"` starts on the name field, as on a page most people fill in with a keyboard.
 - A drawing and a typed name are kept apart while people switch; the value follows the method shown.
@@ -71,7 +71,7 @@ Drawn from the `Playground` story.
 | `form` | `string` | | The id of a form elsewhere on the page. |
 | `disabled` | `boolean` | `false` | Turns drawing, typing and the buttons off. |
 | `readOnly` | `boolean` | `false` | Shows a signature already given: nothing draws, the method switch and a typed name are read-only but still focusable, Undo, Clear and the how-to text are left out, and the form still sends it, unlike `disabled`. |
-| `invalid` | `boolean` | `false` | `aria-invalid` and a danger outline. Field sets it from its error. |
+| `invalid` | `boolean` | `false` | A danger outline, and `aria-invalid` on the method switch and the typed name (a group can't carry it). Field sets it from its error. |
 | `required` | `boolean` | `false` | A signature must be given: the form isn't sent without one (the pad is marked invalid and its method switch takes focus), and the typed name is `aria-required`. |
 
 `SignatureValue` is `{ method: "draw" | "type"; svg: string; name: string }`. `signatureToPng(svg, scale = 2)` resolves to a PNG `Blob` drawn in the browser (null on the server). `className`, `ref` and other props go to the group's `<div>`; `ref.current.focus()` and `autoFocus` focus the method switch.

@@ -44,7 +44,7 @@ Drawn from the `Playground` story.
 - `cropImage(src, area, { width, type, quality })` resolves to a Blob of the crop, `width` pixels wide (default: the crop's own width). A picture from another site needs CORS: give it `crossOrigin="anonymous"` here and in `cropImage`'s options, or crop on the server.
 - The picture always covers the frame, so a crop never has an empty edge, and zoom 1 is as far out as it goes.
 - To start from a crop saved before, give it as `defaultCrop` (or `crop` with `onCropChange`, controlled): the picture is moved and zoomed to show it.
-- A new `src` starts over: centered at `defaultZoom`. While it loads the zoom row waits; if it can't be loaded, the frame says so and the zoom row goes.
+- A new `src` starts over: centered at `defaultZoom`. While it loads the zoom row waits; if it can't be loaded, the frame says so in a status, which a screen reader reads out, and the zoom row goes.
 
 ### Do and don't
 
@@ -53,7 +53,7 @@ Drawn from the `Playground` story.
 
 ## Accessibility
 
-- **Role and name:** a `group` named by its Field label or `aria-label`. In it, the frame is a focusable group named "Crop area" and described by how to use it ("Drag the picture or use the arrow keys to move it, and plus or minus to zoom."). The zoom is a slider named "Zoom", read as a percentage, between the "Zoom out" and "Zoom in" buttons.
+- **Role and name:** a `group` named by its Field label or `aria-label`. In it, the frame is a focusable `application` named "Crop area" (its arrow keys move the picture, so a screen reader passes them through) and described by how to use it ("Drag the picture or use the arrow keys to move it, and plus or minus to zoom."). The zoom is a slider named "Zoom", read as a percentage, between the "Zoom out" and "Zoom in" buttons.
 - **Keyboard:** Tab reaches the frame, then the zoom row; the slider takes its usual keys.
 
 | Key | Does |
@@ -81,7 +81,6 @@ Drawn from the `Playground` story.
 | `onCropChange` | `(area: CropArea) => void` | | The crop in the picture's pixels, on load and after each change. |
 | `crossOrigin` | `'' \| 'anonymous' \| 'use-credentials'` | | For another site's picture, so `cropImage` can read it. |
 | `disabled` | `boolean` | | Turns moving and zooming off. |
-
 | `id` | `string` | | Goes to the root `<div role="group">`; inside a Field, the Field's label names it through this id. |
 
 `className`, `ref` and other props go to the root `<div>`.

@@ -279,4 +279,72 @@ describe('FilterBar', () => {
     expect(document.getElementById('month')!.querySelector('li button')!.textContent).toBe('Add filter');
     warn.mockRestore();
   });
+
+  test('at 320px with text at 200%, an editor fits inside its popover', async () => {
+    await page.viewport(320, 640);
+    document.documentElement.style.fontSize = '200%';
+    try {
+      await render(<Bar start={{ status: ['open'] }} />);
+      await userEvent.click(chip(/^Status/));
+      const dialog = page.getByRole('dialog', { name: 'Status' });
+      await expect.element(dialog).toBeVisible();
+      const d = dialog.element() as HTMLElement, pop = d.closest<HTMLElement>('[data-component="popover"]')!;
+      expect(pop.getBoundingClientRect().right).toBeLessThanOrEqual(320);
+      expect(Math.max(...[...d.querySelectorAll('*')].map((x) => x.getBoundingClientRect().right))).toBeLessThanOrEqual(pop.getBoundingClientRect().right + 0.5);
+      expect(pop.scrollWidth).toBeLessThanOrEqual(pop.clientWidth);
+    } finally { document.documentElement.style.fontSize = ''; }
+  });
+});
+
+describe('FilterBar: the 18 December bug hunt, run 2', () => {
+
+  test('a field taken away while its editor is open doesn\'t open its editor again when it comes back', async () => {
+    const f1: FilterField[] = [{ id: 'owner', label: 'Owner', type: 'select', options: ['Ana', 'Budi'] }, { id: 'q', label: 'Title', type: 'text' }];
+    const { rerender } = await render(<SerupaProvider locale="en-US"><FilterBar fields={f1} defaultValue={{ owner: 'Ana', q: 'hi' }} /></SerupaProvider>);
+    await userEvent.click(chip('Owner is Ana'));
+    await expect.element(page.getByRole('dialog', { name: 'Owner' })).toBeVisible();
+    await rerender(<SerupaProvider locale="en-US"><FilterBar fields={f1.slice(1)} defaultValue={{ owner: 'Ana', q: 'hi' }} /></SerupaProvider>);
+    expect(page.getByRole('dialog', { name: 'Owner' }).query()).toBe(null);
+    await rerender(<SerupaProvider locale="en-US"><FilterBar fields={f1} defaultValue={{ owner: 'Ana', q: 'hi' }} /></SerupaProvider>);
+    await new Promise((r) => setTimeout(r, 100));
+    expect(page.getByRole('dialog', { name: 'Owner' }).query()).toBe(null);
+  });
+
+  test('a filter the app takes away while its editor is open doesn\'t open its editor when it\'s back, from the app or from "Add filter"', async () => {
+    function Harness() {
+      const [v, setV] = React.useState<FilterValues>({ archived: true });
+      return (
+        <SerupaProvider locale="en-US">
+          <button type="button" id="reset-ext" onClick={() => setV({})}>Reset external</button>
+          <button type="button" id="back-ext" onClick={() => setV({ archived: true })}>Back</button>
+          <FilterBar fields={fields} value={v} onValueChange={setV} />
+        </SerupaProvider>
+      );
+    }
+    await render(<Harness />);
+    await userEvent.click(chip('Archived'));
+    await expect.element(page.getByRole('dialog', { name: 'Archived' })).toBeVisible();
+    (document.getElementById('reset-ext') as HTMLButtonElement).click();
+    await expect.poll(() => chip('Archived').query()).toBe(null);
+    (document.getElementById('back-ext') as HTMLButtonElement).click();
+    await expect.poll(() => chip('Archived').query()).not.toBe(null);
+    await new Promise((r) => setTimeout(r, 100));
+    expect(page.getByRole('dialog', { name: 'Archived' }).query()).toBe(null);
+    (document.getElementById('reset-ext') as HTMLButtonElement).click();
+    await expect.poll(() => chip('Archived').query()).toBe(null);
+    await userEvent.click(page.getByRole('button', { name: 'Add filter' }));
+    await userEvent.click(page.getByRole('menuitem', { name: 'Archived' }));
+    await new Promise((r) => setTimeout(r, 150));
+    expect(page.getByRole('dialog', { name: 'Archived' }).query()).toBe(null);
+  });
+
+  test('a date before year 100 reads as itself, not 19xx', async () => {
+    await render(<Bar start={{ due: { start: '0050-05-10', end: null } }} />);
+    expect(chip(/^Due/).element().textContent ?? '').not.toContain('1950');
+  });
+
+  test('a date range written end first reads in order', async () => {
+    await render(<Bar start={{ due: { start: '2026-11-10', end: '2026-11-02' } }} />);
+    expect(chip(/^Due/).element().textContent).toBe('Due is Nov 2 – 10, 2026');
+  });
 });

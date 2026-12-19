@@ -320,3 +320,77 @@ test('turning disabled on while open closes it, and turning it off again leaves 
   await rerender(<EnUS><PeriodPicker aria-label="Month" defaultValue="2026-11" defaultOpen /></EnUS>);
   expect(button().getAttribute('aria-expanded')).toBe('false');
 });
+
+describe('PeriodPicker: the 18 December audit and bug hunt', () => {
+  test('controlled: a value set while closed, then opened by the app, opens on that value\'s page', async () => {
+    function Ctl() {
+      const [open, setOpen] = React.useState(false);
+      const [val, setVal] = React.useState('2026-06');
+      return <><PeriodPicker aria-label="M" open={open} onOpenChange={setOpen} value={val} onValueChange={setVal} /><button type="button" onClick={() => { setVal('2024-02'); setOpen(true); }}>Jump and open</button></>;
+    }
+    await render(<EnUS><Ctl /></EnUS>);
+    await userEvent.click(page.getByRole('button', { name: 'Jump and open' }));
+    await expect.poll(() => panel().querySelector('h2')?.textContent).toBe('2024');
+  });
+
+  test('controlled open that the app keeps true: Escape leaves focus in the grid', async () => {
+    await render(<EnUS><PeriodPicker aria-label="M" defaultValue="2025-05" open onOpenChange={() => {}} /></EnUS>);
+    const may = page.getByRole('button', { name: 'May 2025' }).element() as HTMLElement;
+    may.focus();
+    await userEvent.keyboard('{Escape}');
+    expect(document.activeElement).toBe(may);
+  });
+
+  test('a form reset takes away the required marking a failed submit left', async () => {
+    await render(<EnUS><form onSubmit={(e) => e.preventDefault()}><PeriodPicker aria-label="M" name="m" required /><button type="submit">Send</button><button type="reset">Reset</button></form></EnUS>);
+    await userEvent.click(page.getByRole('button', { name: 'Send' }));
+    await until(() => button().getAttribute('aria-invalid') === 'true');
+    await userEvent.click(page.getByRole('button', { name: 'Reset' }));
+    await until(() => !button().hasAttribute('aria-invalid'));
+    expect(button().hasAttribute('aria-invalid')).toBe(false);
+  });
+
+  test('Ctrl or Meta with ArrowDown or ArrowUp is left to the browser; Alt+ArrowDown still opens, as a combobox\'s', async () => {
+    await render(<EnUS><PeriodPicker aria-label="Period" /></EnUS>);
+    button().focus();
+    for (const k of ['{Control>}{ArrowDown}{/Control}', '{Control>}{ArrowUp}{/Control}', '{Meta>}{ArrowDown}{/Meta}', '{Meta>}{ArrowUp}{/Meta}']) {
+      await userEvent.keyboard(k);
+      expect(button().getAttribute('aria-expanded'), k).toBe('false');
+    }
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    await until(() => button().getAttribute('aria-expanded') === 'true');
+  });
+
+  test('inside a disabled fieldset it looks as disabled does', async () => {
+    await render(<EnUS><fieldset disabled><PeriodPicker aria-label="In" /></fieldset><PeriodPicker aria-label="Off" disabled /></EnUS>);
+    const [a, b] = [...document.querySelectorAll<HTMLButtonElement>('[role=combobox]')];
+    const look = (x: Element) => [css(x).backgroundColor, css(x).color, css(x).cursor, css(x).borderColor];
+    expect(look(a!)).toEqual(look(b!));
+  });
+
+  test('a form reset after the unit changes goes back to the default in the new unit', async () => {
+    const Page = ({ unit }: { unit: 'month' | 'quarter' }) => <EnUS><form id="f"><PeriodPicker aria-label="Period" name="p" unit={unit} defaultValue="2026-11" /></form></EnUS>;
+    const screen = await render(<Page unit="month" />);
+    await screen.rerender(<Page unit="quarter" />);
+    const input = () => document.querySelector<HTMLInputElement>('input[name=p]')!;
+    expect(input().value).toBe('2026-Q4');
+    (document.getElementById('f') as HTMLFormElement).reset();
+    await settle(50);
+    expect(input().value).toBe('2026-Q4');
+  });
+});
+
+describe('PeriodPicker: a controlled close where the app moves focus', () => {
+  test('the app closes it and focuses another field: focus stays on that field', async () => {
+    function App() {
+      const [open, setOpen] = React.useState(true);
+      const other = React.useRef<HTMLInputElement>(null);
+      return <EnUS><PeriodPicker aria-label="M" defaultValue="2025-05" open={open} onOpenChange={(o) => { setOpen(o); if (!o) other.current?.focus(); }} /><input ref={other} aria-label="Next" /></EnUS>;
+    }
+    await render(<App />);
+    (page.getByRole('button', { name: 'May 2025' }).element() as HTMLElement).focus();
+    await userEvent.keyboard('{Escape}');
+    await settle();
+    expect(document.activeElement).toBe(page.getByRole('textbox', { name: 'Next' }).element());
+  });
+});

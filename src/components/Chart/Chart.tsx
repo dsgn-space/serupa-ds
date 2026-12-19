@@ -363,7 +363,8 @@ function ChartRender({ ref, series: givenSeries, ...props }: ChartProps & React.
     }
     if (to !== hover) { setHover(to); setHushed(false); }
   };
-  const shown = hushed ? null : focus ? focus.i : hover;
+  // Only the chart shows a tip: in the table (or while loading) a hover left from before shows none, and Escape is left alone.
+  const shown = hushed || view !== 'chart' || waiting ? null : focus ? focus.i : hover;
   const shownRow = focus ? focus.s : hoverRow;   // a heatmap shows one cell, not a whole category
   // The points call back through a ref, so the memoised marks redraw when the data or the layout change, not on every
   // pointer move; the shown category's markers are marked here instead.

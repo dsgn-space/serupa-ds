@@ -22,7 +22,7 @@
   --srp-mention-input-nest: max(var(--spacing-0), calc(var(--mention-input-listbox-radius, var(--radius-surface)) - var(--mention-input-listbox-padding, var(--spacing-1)) - var(--border-width-1)));
   --srp-mention-input-offset: var(--mention-input-offset, var(--spacing-1));
   box-sizing: border-box; position: fixed; inset: auto; z-index: var(--mention-input-z-index, var(--z-popover));
-  min-width: var(--spacing-60); max-width: min(calc(var(--sizing-full) - var(--spacing-4)), var(--mention-input-listbox-max-width, var(--container-md)));
+  min-width: min(var(--spacing-60), calc(var(--sizing-full) - var(--spacing-4))); max-width: min(calc(var(--sizing-full) - var(--spacing-4)), var(--mention-input-listbox-max-width, var(--container-md)));
   display: flex; flex-direction: column; max-height: var(--mention-input-listbox-max-height, var(--spacing-60)); overflow: hidden;
   margin: var(--spacing-0); padding: var(--mention-input-listbox-padding, var(--spacing-1));
   border: var(--border-width-1) solid var(--mention-input-listbox-border, var(--separator));

@@ -153,4 +153,58 @@ describe('Menubar', () => {
       expect(contrast(getComputedStyle(document.documentElement).getPropertyValue('--fg-accent').trim(), bg), th + ' ring').toBeGreaterThanOrEqual(3);
     }
   });
+
+  test('Shift+Tab in an open menu closes it and leaves the bar, as Tab does the other way', async () => {
+    await render(<><button>Before</button><Editor /><button>After</button></>);
+    top('Edit').focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.poll(() => !!openMenu()).toBe(true);
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+    await expect.poll(() => [openMenu(), focused()]).toEqual([undefined, 'Before']);
+  });
+
+  test('the open menu taken off the bar: the bar keeps its Tab stop, and pointing at another doesn\'t open it', async () => {
+    const bar = (both: boolean) => <Menubar aria-label="Editor"><MenubarMenu label="File"><MenuItem>New</MenuItem></MenubarMenu>{both ? <MenubarMenu label="Edit"><MenuItem>Undo</MenuItem></MenubarMenu> : null}</Menubar>;
+    const { rerender } = await render(bar(true));
+    await userEvent.click(top('Edit'));
+    expect(top('Edit').getAttribute('aria-expanded')).toBe('true');
+    await rerender(bar(false));
+    expect(top('File').tabIndex).toBe(0);
+    await userEvent.hover(top('File'));
+    expect(openMenu()).toBeUndefined();
+  });
+
+  test('a disabled menu never counts as open: defaultOpen on it, or disabled while open, leaves pointing at another doing nothing', async () => {
+    const bar = (editOff: boolean) => <Menubar aria-label="Editor"><MenubarMenu label="File" disabled defaultOpen><MenuItem>New</MenuItem></MenubarMenu><MenubarMenu label="Edit" disabled={editOff}><MenuItem>Undo</MenuItem></MenubarMenu><MenubarMenu label="View"><MenuItem>Zoom</MenuItem></MenubarMenu></Menubar>;
+    const { rerender } = await render(bar(false));
+    expect(openMenu()).toBeUndefined();
+    await userEvent.hover(top('Edit'));
+    expect(openMenu()).toBeUndefined();
+    await userEvent.click(top('Edit'));
+    expect(top('Edit').getAttribute('aria-expanded')).toBe('true');
+    await rerender(bar(true));
+    expect(openMenu()).toBeUndefined();
+    await userEvent.hover(top('View'));
+    expect(openMenu()).toBeUndefined();
+  });
+
+  test('a MenubarMenu on its own, disabled while open, stays closed when enabled again', async () => {
+    const { rerender } = await render(<MenubarMenu label="Alone" defaultOpen><MenuItem>One</MenuItem></MenubarMenu>);
+    const b = () => page.getByRole('menuitem', { name: 'Alone' }).element() as HTMLElement;
+    expect(b().getAttribute('aria-expanded')).toBe('true');
+    await rerender(<MenubarMenu label="Alone" defaultOpen disabled><MenuItem>One</MenuItem></MenubarMenu>);
+    await rerender(<MenubarMenu label="Alone" defaultOpen><MenuItem>One</MenuItem></MenubarMenu>);
+    expect(b().getAttribute('aria-expanded')).toBe('false');
+  });
+
+  test('at 320px with text at 200%, an open menu stays inside the window', async () => {
+    await page.viewport(320, 640);
+    document.documentElement.style.fontSize = '200%';
+    try {
+      await render(<Editor />);
+      await userEvent.click(top('File'));
+      await expect.poll(() => !!openMenu()).toBe(true);
+      expect(openMenu()!.getBoundingClientRect().right).toBeLessThanOrEqual(320);
+    } finally { document.documentElement.style.fontSize = ''; await page.viewport(900, 700); }
+  });
 });

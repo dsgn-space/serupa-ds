@@ -59,7 +59,7 @@ Drawn from the `Default` story.
 | `menu` | `ReactNode` | | Required. `MenuItem`, `MenuGroup` and `MenuSeparator` |
 | `menuLabel` | `string` | | Required. The arrow button's name ("More publish options") |
 | `variant` | `'primary'` \| `'secondary'` \| `'outline'` | `'primary'` | Both halves |
-| `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | Both halves |
+| `size` | `'sm'` \| `'md'` \| `'lg'` | the size around it, else `'md'` | Both halves; around it is a ButtonGroup's or a SerupaProvider's size, as for a Button |
 | `destructive` | `boolean` | `false` | The danger color, for a main action that deletes or can't be undone |
 | `startIcon` | icon | | An icon before the main label |
 | `disabled` | `boolean` | `false` | Turns off both halves |

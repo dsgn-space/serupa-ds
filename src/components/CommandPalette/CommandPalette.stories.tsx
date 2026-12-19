@@ -82,7 +82,7 @@ export const LongText: Story = {
 function Sketch({ commands }: { commands: { label: string; icon: string }[] }) {
   return (
     <div className="srp-dialog__panel" style={{ width: '100%', maxWidth: 420, boxShadow: 'none', border: '1px solid var(--separator)' }}>
-      <input className="srp-command-palette__field" type="text" readOnly aria-label="Search commands and pages" placeholder="Search commands and pages" />
+      <input className="srp-command-palette__field" type="search" readOnly aria-label="Search commands and pages" placeholder="Search commands and pages" />
       <div className="srp-command-palette__list">
         <div className="srp-command-palette__group">
           <div className="srp-command-palette__heading">Actions</div>

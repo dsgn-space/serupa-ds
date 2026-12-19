@@ -50,7 +50,7 @@ export interface SignaturePadProps extends Omit<React.HTMLAttributes<HTMLDivElem
   disabled?: boolean | undefined;
   /** Shows the signature without letting it change, such as one already given: nothing draws, the method switch and a typed name are read-only (still focusable and read out), Undo, Clear and the how-to text are left out, and a form still sends it, unlike disabled. */
   readOnly?: boolean | undefined;
-  /** Marks the signature invalid (aria-invalid on the group). Field sets it from its error. */
+  /** Marks the signature invalid: a danger outline, and aria-invalid on the method switch and the typed name (a group can't carry it). Field sets it from its error. */
   invalid?: boolean | undefined;
   /** A signature must be given: a form isn't sent without one (the pad is marked invalid and its first control takes
    *  focus), and the typed name is aria-required. A required Field's aria-required reaches the typed name too. */
@@ -80,8 +80,19 @@ const strokesOf = (svg: string): Stroke[] => [...svg.matchAll(/<path d="M([^"]+)
 ).filter((s) => s.length);
 const xml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const SVG = (w: number, h: number, body: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`;
-// The typed name as a signature, as the pad shows it: slanted serif, 30px, on the line.
-const typedSvg = (name: string, w: number, h: number) => SVG(w, h, `<text x="16" y="${r1(h * 0.68)}" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="30" fill="#000">${xml(name)}</text>`);
+// The typed name as a signature, as the pad shows it: slanted serif, 30px, on the line; a name too long for the
+// width is set smaller so all of it shows (measured on a canvas; 30px where there's none, on the server).
+const TYPED_FONT = "italic 30px Georgia, 'Times New Roman', serif";
+const typedSize = (name: string, w: number) => {
+  try {
+    const c = document.createElement('canvas').getContext('2d');
+    if (!c || w <= 32) return 30;
+    c.font = TYPED_FONT;
+    const len = c.measureText(name).width;
+    return len > w - 32 ? r1((30 * (w - 32)) / len) : 30;
+  } catch { return 30; }
+};
+const typedSvg = (name: string, w: number, h: number) => SVG(w, h, `<text x="16" y="${r1(h * 0.68)}" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="${typedSize(name, w)}" fill="#000">${xml(name)}</text>`);
 const drawnSvg = (strokes: Stroke[], w: number, h: number) => SVG(w, h, `<g fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${strokes.map((s) => `<path d="${pathOf(s)}"/>`).join('')}</g>`);
 
 /** A signature's SVG markup as a PNG image, drawn in the browser at `scale` times its size (default 2), for an app
@@ -144,6 +155,16 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
   const methodStop = () => root.current && root.current.querySelector<HTMLElement>('.srp-signature-pad__method [role=radio][tabindex="0"]');
   useAutoFocus(props.autoFocus, methodStop);
 
+  // A typed name too long for the box is set smaller, so all of it shows (16px in from each side, as it starts).
+  const typedRef = React.useRef<SVGTextElement | null>(null);
+  const [fit, setFit] = React.useState(1);
+  React.useLayoutEffect(() => {
+    const t = typedRef.current, a = area.current;
+    if (!t || !a) return;
+    const room = a.getBoundingClientRect().width - 32, natural = t.getComputedTextLength() / fit;
+    const next = natural > room && room > 0 ? Math.floor((room / natural) * 1000) / 1000 : 1;
+    if (Math.abs(next - fit) > 0.001) setFit(next);
+  }, [typed, size, fit]);
   const measure = () => { const b = area.current && area.current.getBoundingClientRect(); return b ? [Math.round(b.width), Math.round(b.height)] as [number, number] : size; };
   // The box's size, again whenever the method shows the other box.
   React.useLayoutEffect(() => { const b = area.current && area.current.getBoundingClientRect(); if (b) setSize([Math.round(b.width), Math.round(b.height)]); }, [method]);
@@ -169,7 +190,9 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
     if (want !== undefined && !liveRef.current && wantKey !== haveKey) show(want, method);
   });
 
+  const { missing, onInvalid, reset: unmark } = useRequired(!!value, () => methodStop()?.focus());
   useFormReset(root, () => {
+    unmark();
     if (controlled) return;   // the app's value stays; a controlled field's reset is the app's, as with a native one
     setStrokes([]); setTyped(''); show(props.defaultValue, first);
     if (props.onValueChange) props.onValueChange(props.defaultValue ? valueOf(props.defaultValue.method === 'type' ? 'type' : 'draw', props.defaultValue.method === 'type' ? [] : strokesOf(props.defaultValue.svg), props.defaultValue.name, measure()) : null, { reason: 'reset' });
@@ -181,6 +204,9 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
   ];
   // The pointer drawing the stroke: a second finger neither starts another nor adds to this one.
   const pointerRef = React.useRef<number | null>(null);
+  // A stroke dropped, not signed: one the browser took away, or one still drawing as the pad turns disabled or read-only.
+  const drop = () => { pointerRef.current = null; cancelDraw(); liveRef.current = null; setDrawing(null); };
+  if ((disabled || readOnly) && drawing) setDrawing(null);
   const onDown = (e: React.PointerEvent<SVGSVGElement>) => {
     if (disabled || readOnly || (e.pointerType === 'mouse' && e.button !== 0)) return;
     if (liveRef.current && pointerRef.current !== e.pointerId) return;
@@ -194,6 +220,7 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
   const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const s = liveRef.current;
     if (!s || e.pointerId !== pointerRef.current) return;
+    if (disabled || readOnly) { drop(); return; }
     const b = e.currentTarget.getBoundingClientRect();
     const raw = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [];
     const list = raw.length ? raw : [e];
@@ -214,6 +241,7 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
   const onUp = (e: React.PointerEvent<SVGSVGElement>) => {
     const s = liveRef.current;
     if (!s || e.pointerId !== pointerRef.current) return;
+    if (disabled || readOnly) { drop(); return; }
     pointerRef.current = null;
     cancelDraw();
     liveRef.current = null; setDrawing(null);
@@ -222,11 +250,10 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
     setStrokes(next);
     tell('draw', next, typed, 'draw');
   };
-  // A stroke the browser took away (a scroll, a palm, the system) is dropped, not signed.
+  // A stroke the browser took away (a scroll, a palm, the system) is dropped.
   const onCancel = (e: React.PointerEvent<SVGSVGElement>) => {
     if (!liveRef.current || e.pointerId !== pointerRef.current) return;
-    pointerRef.current = null;
-    cancelDraw(); liveRef.current = null; setDrawing(null);
+    drop();
   };
   const undo = (e: React.MouseEvent<HTMLButtonElement>) => {
     const next = strokes.slice(0, -1);
@@ -247,7 +274,6 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
 
   const shown = drawing ? [...strokes, drawing] : strokes;
   const empty = method === 'draw' ? !shown.length : !typed.trim();
-  const { missing, onInvalid } = useRequired(!!value, () => methodStop()?.focus());
   const invalid = own || missing;
   const labelledBy = props['aria-labelledby'] || (props['aria-label'] ? undefined : fieldLabel);
   const describedBy = cn(!readOnly && base + '-how', props['aria-describedby']) || undefined;
@@ -282,7 +308,7 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
               value={typed} onChange={(e) => { setTyped(e.target.value); tell('type', strokes, e.target.value, 'type'); }} />
             <div className="srp-signature-pad__box" aria-hidden>
               <svg ref={area} className="srp-signature-pad__area srp-signature-pad__area--typed" role="presentation">
-                {typed.trim() ? <text className="srp-signature-pad__typed" x="16" y="68%">{typed.trim()}</text> : null}
+                {typed.trim() ? <text ref={typedRef} className="srp-signature-pad__typed" x="16" y="68%" style={fit < 1 ? { fontSize: `calc(var(--text-3xl) * ${fit})` } : undefined}>{typed.trim()}</text> : null}
               </svg>
               <span className="srp-signature-pad__line" />
             </div>

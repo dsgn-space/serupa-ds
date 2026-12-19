@@ -200,3 +200,19 @@ describe('Patterns/Team calendar', () => {
     await expect.poll(() => document.querySelectorAll('[data-event-id]').length).toBeGreaterThan(0);
   });
 });
+
+describe('TeamCalendar: the 18 December bug hunt, run 2', () => {
+
+  test('no warning on a first render: the closed dialog still has a name', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      await render(<TeamCalendar events={events()} defaultMonth={MARCH} />);
+      expect(warn.mock.calls.filter((c) => String(c[0]).includes('no accessible name'))).toEqual([]);
+    } finally { warn.mockRestore(); }
+  });
+
+  test('draftProblems turns down a day that doesn\'t exist', () => {
+    expect(draftProblems({ ...good, day: '2025-02-30' })).toHaveProperty('day');
+    expect(draftProblems({ ...good, day: '2024-02-29' })).toEqual({});
+  });
+});

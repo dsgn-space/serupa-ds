@@ -92,4 +92,17 @@ describe('SplitButton', () => {
     }
     expect(sides).toEqual(['bottom', ...all.map((p) => p.split('-')[0])]);
   });
+
+  test('disabled, its menu stays closed: with defaultOpen, with open, and when it turns disabled while open', async () => {
+    const menu = <MenuItem>Save a copy</MenuItem>;
+    const r = await render(<SplitButton aria-label="Save" menuLabel="More" disabled defaultOpen menu={menu}>Save</SplitButton>);
+    expect(document.querySelector('[role="menu"]:not([hidden])')).toBeNull();
+    await r.rerender(<SplitButton aria-label="Save" menuLabel="More" disabled open menu={menu}>Save</SplitButton>);
+    expect(document.querySelector('[role="menu"]:not([hidden])')).toBeNull();
+    await r.rerender(<SplitButton aria-label="Save" menuLabel="More" defaultOpen menu={menu}>Save</SplitButton>);
+    await expect.element(page.getByRole('menu')).toBeVisible();
+    await r.rerender(<SplitButton aria-label="Save" menuLabel="More" disabled defaultOpen menu={menu}>Save</SplitButton>);
+    expect(document.querySelector('[role="menu"]:not([hidden])')).toBeNull();
+    await expect.element(page.getByRole('button', { name: 'More' })).toHaveAttribute('aria-expanded', 'false');
+  });
 });
