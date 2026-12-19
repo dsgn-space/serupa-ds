@@ -1,0 +1,72 @@
+// The docs search: the palette's own matching first (the label, then a word in it, then a keyword or summary), and
+// when that finds nothing, a match word by word, in any order, that forgives a slip of the keys. Someone who types
+// "pick a date", "brand color" or "buton" is looking for DatePicker, Themes and Button.
+import type { Command } from '../../src/components/CommandPalette/CommandPalette';
+
+const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+// Words that say nothing about what is looked for.
+const SKIP = new Set(['a', 'an', 'the', 'to', 'of', 'for', 'in', 'on', 'my', 'how', 'do', 'i', 'can', 'with', 'and', 'or']);
+// A label's words: "DatePicker" is "date" and "picker", and "datepicker" too.
+const wordsOf = (s: string) => {
+  const split = fold(s.replace(/([a-z])([A-Z])/g, '$1 $2')).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return split.length > 1 ? [...split, split.join('')] : split;
+};
+
+/** Edits between a and b (a letter added, dropped, changed, or two swapped), stopping past `most`. */
+export function edits(a: string, b: string, most: number): number {
+  if (Math.abs(a.length - b.length) > most) return most + 1;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0]![j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(d[i - 1]![j]! + 1, d[i]![j - 1]! + 1, d[i - 1]![j - 1]! + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, d[i - 2]![j - 2]! + 1);
+      d[i]![j] = v;
+    }
+  }
+  return d[a.length]![b.length]!;
+}
+
+// How well one typed word matches a word: 3 the same, 2 the start of it, 1 a slip away (one for a word of 4 to 7
+// letters, two from 8), 0 not at all. Short words must match as typed.
+function wordScore(typed: string, word: string): number {
+  if (word === typed) return 3;
+  if (word.startsWith(typed)) return 2;
+  if (typed.length < 4) return 0;
+  const most = typed.length >= 8 ? 2 : 1;
+  return edits(typed, word.slice(0, typed.length + most), most) <= most || edits(typed, word, most) <= most ? 1 : 0;
+}
+
+// As CommandPalette scores the whole query: 5 the label, 4 its start, 3 a word in it, 2 inside it, 1 a keyword or summary.
+function whole(c: Command, q: string): number {
+  const label = fold(c.label);
+  if (label === q) return 5;
+  if (label.startsWith(q)) return 4;
+  const at = label.indexOf(q);
+  if (at > 0 && /[\s\-_/.:]/.test(label.charAt(at - 1))) return 3;
+  if (at > 0) return 2;
+  return (c.keywords || []).concat(c.description || []).some((k) => fold(k).includes(q)) ? 1 : 0;
+}
+
+/** The commands that match what's typed, best first. Every word typed has to match (in the label, a keyword or the summary). */
+export function searchPages(commands: readonly Command[], query: string, limit = 50): Command[] {
+  const q = fold(query).trim().replace(/\s+/g, ' ');
+  if (!q) return [...commands];
+  const typed = q.split(' ').filter((w) => !SKIP.has(w));
+  const scored = commands.map((c, i) => {
+    const s = whole(c, q);
+    if (s) return { c, i, s: 10 + s };
+    if (!typed.length) return { c, i, s: 0 };
+    const label = wordsOf(c.label), rest = [...(c.keywords || []), c.description || ''].flatMap(wordsOf);
+    let sum = 0;
+    for (const t of typed) {
+      const inLabel = Math.max(0, ...label.map((w) => wordScore(t, w))), inRest = Math.max(0, ...rest.map((w) => wordScore(t, w)));
+      if (!inLabel && !inRest) return { c, i, s: 0 };
+      sum += Math.max(inLabel * 2, inRest);
+    }
+    return { c, i, s: sum / typed.length };
+  }).filter((r) => r.s > 0);
+  scored.sort((a, b) => b.s - a.s || a.c.label.length - b.c.label.length || a.i - b.i);
+  return scored.slice(0, limit).map((r) => r.c);
+}

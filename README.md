@@ -87,7 +87,7 @@ On a plain page without a bundler:
   <link rel="preload" href="fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="dist/base.css">
-  <link rel="stylesheet" href="dist/components.css">   <!-- not bundle.css: 1.3 MB of utility classes would hold up the first paint -->
+  <link rel="stylesheet" href="dist/components.css">   <!-- not bundle.css: 1.1 MB of utility classes would hold up the first paint -->
 </head>
 <body>
   <main id="root"></main>
