@@ -45,25 +45,32 @@ describe('SplitButton', () => {
     expect(log).toEqual(['template']);
   });
 
-  test('one control: the halves touch, share their height, and the menu opens under the arrow lined up with the group\'s end', async () => {
+  test('one control: the halves sit 2px apart, share their height, and the menu opens under the arrow lined up with the group\'s end', async () => {
     // Room on its start side, so the menu has space to line up with the group's end.
     await render(<div style={{ paddingInlineStart: '320px' }}><Save log={[]} /></div>);
     const [main, arrow] = [...el('sb').querySelectorAll('button')].map((b) => b.getBoundingClientRect());
-    expect([Math.round(arrow!.left - main!.right) <= 0, Math.round(arrow!.height), Math.round(arrow!.width)]).toEqual([true, Math.round(main!.height), Math.round(main!.height)]);
+    expect([Math.round(arrow!.left - main!.right), Math.round(arrow!.height), Math.round(arrow!.width)]).toEqual([2, Math.round(main!.height), Math.round(main!.height)]);
     await userEvent.click(page.getByRole('button', { name: 'More save options' }));
     const m = page.getByRole('menu').element().getBoundingClientRect();
     expect([Math.abs(m.right - arrow!.right) <= 1, m.top >= arrow!.bottom]).toEqual([true, true]);
     await userEvent.keyboard('{Escape}');
   });
 
-  test('primary: the line between the halves is one clean 1px line from top to bottom, not a border that meets the clear top and bottom borders at an angle', async () => {
+  test('primary: the halves stand a 2px gap apart that shows the page behind, left to right and right to left, hovered too; no line is drawn in it', async () => {
     await render(<><SplitButton id="ln" aria-label="Publish" menuLabel="More" menu={<MenuItem>Schedule</MenuItem>}>Publish</SplitButton>
       <div dir="rtl"><SplitButton id="lr" aria-label="Publish" menuLabel="More" menu={<MenuItem>Schedule</MenuItem>}>Publish</SplitButton></div></>);
-    for (const [id, side] of [['ln', 'left'], ['lr', 'right']] as const) {
-      const arrow = css(el(id).querySelectorAll('button')[1]!);
-      // Every border the same clear color, so no corner is cut where two of them meet; the line is drawn over the edge.
-      expect([new Set([arrow.borderTopColor, arrow.borderBottomColor, arrow.borderLeftColor, arrow.borderRightColor]).size, arrow.backgroundImage.startsWith('linear-gradient'), arrow.backgroundSize, arrow.backgroundPositionX, arrow.backgroundOrigin])
-        .toEqual([1, true, '1px 100%', side === 'left' ? '0%' : '100%', 'border-box']);
+    for (const id of ['ln', 'lr']) {
+      const [main, arrow] = [...el(id).querySelectorAll('button')] as HTMLElement[];
+      const gap = () => { const m = main!.getBoundingClientRect(), a = arrow!.getBoundingClientRect(); return Math.round(id === 'ln' ? a.left - m.right : m.left - a.right); };
+      // Nothing under the gap but the page: the middle of it hits neither half.
+      const hit = () => { const m = main!.getBoundingClientRect(), a = arrow!.getBoundingClientRect(); const x = id === 'ln' ? (m.right + a.left) / 2 : (a.right + m.left) / 2; return document.elementFromPoint(x, m.top + m.height / 2)?.closest('button') ?? null; };
+      const drawn = /rgba?\((?![^)]*,\s*0\))/.test(css(arrow!).backgroundImage);
+      expect([gap(), hit(), drawn]).toEqual([2, null, false]);
+      await userEvent.hover(main!);
+      expect([gap(), hit()]).toEqual([2, null]);
+      await userEvent.hover(arrow!);
+      expect([gap(), hit()]).toEqual([2, null]);
+      await userEvent.unhover(arrow!);
     }
   });
 
