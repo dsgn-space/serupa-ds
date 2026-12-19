@@ -34,8 +34,8 @@
       },
       "indicator-border": {
         "$type": "color",
-        "$value": "{color.border}",
-        "$description": "The selected segment's outline: the field's hairline, the selection standing out by its raised surface and shadow.",
+        "$value": "{color.border-subtle}",
+        "$description": "The selected segment's outline: a faint hairline, the selection standing out by its raised surface and shadow.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--segmented-control-indicator-border"
