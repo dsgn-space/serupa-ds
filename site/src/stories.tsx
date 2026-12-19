@@ -3,6 +3,7 @@
 // inside its decorators and then the file's.
 import * as React from 'react';
 import { ErrorBoundary } from '../../src/components/ErrorBoundary/ErrorBoundary';
+import { fromSite } from './reload';
 
 type Args = Record<string, unknown>;
 type Ctx = { args: Args; globals: Args; parameters: Args; viewMode: 'docs' };
@@ -103,14 +104,16 @@ export function StoryView({ entry }: { entry: StoryEntry }) {
 const modules = import.meta.glob(['../../src/**/*.stories.tsx']);
 /** A stories file's stories, once the file has loaded: for a page that shows stories no .mdx page brought with it. */
 export async function loadStories(file: string): Promise<StoryEntry[]> {
-  await modules[`../../${file}`]?.();
+  const load = modules[`../../${file}`];
+  if (load) await fromSite(load);
   return storiesOf(file);
 }
 
 const sources = import.meta.glob<string>(['../../src/**/*.stories.tsx'], { query: '?raw', import: 'default' });
 /** A story's code as its file has it: fetched when someone asks to see it. */
 export async function sourceOf(entry: StoryEntry): Promise<string> {
-  const text = await sources[`../../${entry.file}`]?.() ?? '';
+  const load = sources[`../../${entry.file}`];
+  const text = load ? await fromSite(load) : '';
   const at = new RegExp(`^export const ${entry.exportName}\\b`, 'm').exec(text);
   if (!at) return '';
   const rest = text.slice(at.index);

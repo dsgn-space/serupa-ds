@@ -2,6 +2,7 @@
 import type * as React from 'react';
 import list from 'virtual:site-pages';
 import propsOf from 'virtual:site-props';
+import { fromSite } from './reload';
 import SECTIONS from './sections.json';
 
 export interface Page {
@@ -52,10 +53,13 @@ const loaders = import.meta.glob<MdxModule>(['../../docs/**/*.mdx', '../../src/*
 /** Loads a page's content: the same .mdx file Storybook shows. */
 export const loadPage = (page: Page): Promise<MdxModule> => {
   const load = loaders[`../../${page.file}`];
-  return load ? load() : Promise.reject(new Error(`${page.file} is not one of the site's pages`));
+  return load ? fromSite(load) : Promise.reject(new Error(`${page.file} is not one of the site's pages`));
 };
 /** Loads a component's props, as read from its types. */
-export const loadProps = (component: string): Promise<ComponentDoc[]> => propsOf[component]?.().then((m) => m.default) ?? Promise.resolve([]);
+export const loadProps = (component: string): Promise<ComponentDoc[]> => {
+  const load = propsOf[component];
+  return load ? fromSite(load).then((m) => m.default) : Promise.resolve([]);
+};
 
 const az = (a: Page, b: Page) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
 const inSection = (section: string) => pages.filter((p) => p.section === section);
