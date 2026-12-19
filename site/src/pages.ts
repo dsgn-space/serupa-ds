@@ -39,7 +39,7 @@ export const pageForStorybook = (id: string): Page | undefined => byId.get(id)
   // A link written without the component's group ("components-stepper") still finds it by name.
   ?? pages.find((p) => p.section === 'Components' && `components-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '')}` === id);
 // The site's own pages, whose names a docs page may share (Foundations' Themes and /themes).
-const OWN_NAMES = ['The story', 'Themes', 'Showcase'];
+const OWN_NAMES = ['The story', 'Theme gallery', 'Showcase'];
 /** A docs page's title: with its section too when another page has its name, as tools/site/head.mjs pageTitle gives it. */
 export const titleOf = (page: Page): string => (page.section !== page.name && (OWN_NAMES.includes(page.name) || pages.some((q) => q !== page && q.name === page.name))
   ? `${page.name} · ${page.section} · Serupa` : `${page.name} · Serupa`);
@@ -78,6 +78,8 @@ export interface NavSection {
   groups: NavGroup[];
 }
 
+// The Guides that build an app come first, in the order to read them (.storybook/main.ts); the rest follow A to Z.
+const GUIDES = ['Choose a component', 'Build a page', 'Build a form', 'Forms', 'Customizing components'];
 const START = ['Introduction', 'Getting started', 'Versioning and tools', 'Upgrading', 'Changelog', 'Accessibility statement', 'Health'];
 const components = inSection('Components');
 // The sections' names, addresses and leads are in sections.json, which the build reads too for each index page's
@@ -89,7 +91,7 @@ const GROUPS: Record<string, NavGroup[]> = {
   components: [...new Set(components.map((p) => p.group))].sort().map((g) => ({ title: g, pages: components.filter((p) => p.group === g).sort(az) })),
   patterns: [{ title: '', pages: ordered(inSection('Patterns'), ['Introduction']) }],
   blocks: [{ title: '', pages: ordered(inSection('Blocks'), ['Introduction']) }],
-  guides: [{ title: '', pages: inSection('Guides').sort(az) }],
+  guides: [{ title: '', pages: ordered(inSection('Guides'), GUIDES) }],
 };
 export const sections: NavSection[] = SECTIONS.map((s) => ({ id: s.id, label: s.label, path: s.path, lead: lead(s.id), groups: GROUPS[s.id] ?? [] }));
 /** The section a path belongs to: a page's, or a section's own index. */

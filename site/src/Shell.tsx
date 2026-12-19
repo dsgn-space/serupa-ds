@@ -13,6 +13,7 @@ import { SkipLink } from '../../src/components/SkipLink/SkipLink';
 import { pages, sectionOf, sections, type NavSection } from './pages';
 import { navigate, usePath } from './router';
 import { ThemeControls } from './theme';
+import { searchPages } from './search';
 import { registerSiteIcons } from './icons';
 
 registerSiteIcons();
@@ -24,7 +25,7 @@ const commands: Command[] = [
 ];
 
 // The site's own pages, after the docs' sections.
-const EXTRA: Array<[string, string]> = [['/showcase', 'Showcase'], ['/themes', 'Themes'], ['/about', 'About']];
+const EXTRA: Array<[string, string]> = [['/showcase', 'Showcase'], ['/themes', 'Theme gallery'], ['/about', 'About']];
 
 function SectionNav({ section, path }: { section: NavSection; path: string }) {
   const nav = React.useRef<HTMLElement>(null);
@@ -51,6 +52,8 @@ export function Shell({ children, aside }: { children: React.ReactNode; aside?: 
   // A section's own index page lists its pages itself; the list beside the content is for the pages inside it.
   const side = section && section.path !== path || section?.id === 'start' ? section : undefined;
   const [search, setSearch] = React.useState(false);
+  const [query, setQuery] = React.useState('');
+  const found = React.useMemo(() => searchPages(commands, query), [query]);
   const [browse, setBrowse] = React.useState(false);
   React.useEffect(() => { setBrowse(false); }, [path]);
   return <div className="site">
@@ -66,7 +69,8 @@ export function Shell({ children, aside }: { children: React.ReactNode; aside?: 
       {sections.map((s) => <NavbarLink key={s.id} href={s.path} current={section?.id === s.id}>{s.label}</NavbarLink>)}
       {EXTRA.map(([to, label]) => <NavbarLink key={to} href={to} current={path === to}>{label}</NavbarLink>)}
     </Navbar>
-    <CommandPalette commands={commands} open={search} onOpenChange={setSearch} placeholder="Search the docs" emptyText="No page matches" />
+    {/* The site matches the words itself (searchPages): in any order, and past a slip of the keys. */}
+    <CommandPalette commands={found} filter={false} query={query} onQueryChange={setQuery} open={search} onOpenChange={setSearch} placeholder="Search the docs" emptyText="No page matches" />
     <div className="site-body" data-side={side ? '' : undefined} data-aside={aside ? '' : undefined}>
       {side && <div className="site-side" data-print="hide">{<SectionNav section={side} path={path} />}</div>}
       <main id="main" className="site-main">

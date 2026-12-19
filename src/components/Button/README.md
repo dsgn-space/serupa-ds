@@ -53,7 +53,7 @@ When an action succeeds (`success`), a check takes the loader's place for a mome
 - Over a photo, a video or a brand-colored panel, set `surface="dark"` (white controls for dark media) or `surface="light"` (black for light media). They stay the same in every theme. Put a scrim on the media under the buttons, a dark or light wash, so they keep 4.5:1 at its lightest or darkest point. IconButton, Link and Divider take the same prop, and Loader's `tone="inverse"` is its white.
 - Use `destructive` only for actions that delete or can't be undone, and only one solid (`primary`) destructive button per view, usually in the confirmation step.
 - An icon on its own is an IconButton, whose `label` is required. Prefer a label with an icon unless the icon is universally understood (close, search, settings).
-- Use a left icon to reinforce the action (`add` for create) and a right icon for direction (`arrow_forward` for next, `expand_more` for menus). Don't use both.
+- Use a start icon to reinforce the action (`add` for create) and an end icon for direction (`arrow_forward` for next, `expand_more` for menus). Don't use both.
 - Prefer `disabledReason` to a bare `disabled`: people can find out what to do instead of guessing.
 - Use `loading` (or return a promise from `onClick`) for actions that take longer than about a second, and keep the label as it was ("Save changes", not "Saving…") so the width doesn't jump.
 - Navigation is a link: give the Button an `href`, not an `onClick` that changes the URL.
@@ -70,11 +70,11 @@ When an action succeeds (`success`), a check takes the loader's place for a mome
 
 | `variant` | Looks | Use for |
 | --- | --- | --- |
-| `primary` *(default)* | Solid `primary`, `fg-on-brand` text | The one main action in a view. |
-| `secondary` | `primary` outline and text on `bg-raised`; `bg-brand-subtle` tint on hover | Alternative actions beside a primary: on-brand, a step quieter. |
-| `outline` | `bg-raised` with a `separator` | Neutral actions, toolbars, "Cancel". |
+| `primary` *(default)* | Solid `accent`, `fg-on-accent` text | The one main action in a view. |
+| `secondary` | `fg-accent` outline and text on a `fill-quaternary` fill; `accent-subtle` tint on hover | Alternative actions beside a primary: on-brand, a step quieter. |
+| `outline` | `fill-quaternary` with a `separator` | Neutral actions, toolbars, "Cancel". |
 | `ghost` | No fill until hover | Low-emphasis actions, icon buttons in dense UI. |
-| `link` | `primary` text, underline on hover | Inline actions that read like a link. |
+| `link` | `fg-accent` text, underline on hover | Inline actions that read like a link. |
 
 ### Destructive
 
@@ -82,13 +82,13 @@ Add `destructive` to any variant to give it danger colors. Pick the variant by e
 
 | `variant` + `destructive` | Looks | Use for |
 | --- | --- | --- |
-| `primary` | Solid `danger`, `fg-on-status` text | The confirming button in a delete dialog. |
-| `secondary` | Solid `danger` outline, `fg-danger`; `bg-danger-subtle` tint on hover | A destructive action beside a primary one. |
-| `outline` | Softer `border-danger`, `fg-danger` | "Delete" in a toolbar or settings row. |
+| `primary` | Solid `danger`, `white` text | The confirming button in a delete dialog. |
+| `secondary` | Solid `danger` outline, `fg-danger`; `danger-subtle` tint on hover | A destructive action beside a primary one. |
+| `outline` | `danger` border, `fg-danger`; `danger-subtle` tint on hover | "Delete" in a toolbar or settings row. |
 | `ghost` | `fg-danger`, tint on hover | "Remove" on list rows and in dense UI. |
 | `link` | `fg-danger`, underline on hover | Inline "Remove" or "Revoke" links. |
 
-Hover fills use `bg-danger-hover`, `bg-danger-subtle-hover` and `bg-danger-subtle`; keyboard focus shows a `danger` ring.
+On hover the solid `danger` fill lightens a little, as every solid fill does, and the others take a `danger-subtle` tint; keyboard focus shows a `danger` ring.
 
 ### Sizes
 
@@ -98,7 +98,7 @@ Hover fills use `bg-danger-hover`, `bg-danger-subtle-hover` and `bg-danger-subtl
 | `md` *(default)* | 32px (`control-height-md`) | 12px | `text-sm` (14px) | 16px | 6px |
 | `lg` | 44px (`control-height-lg`) | 20px | `text-base` (16px) | 20px | 8px |
 
-All sizes use `font-medium` and `radius-control` (6px; a brand can change it). `primary`, `secondary` and `outline` buttons (and their destructive versions) carry `shadow-xs` (a 1px, 5% black shadow); `ghost` and `link` stay flat, and disabled buttons drop the shadow. A disabled button is drawn in muted colors (`bg-sunken` with a `fg-muted` label and a `separator`; ghost and link keep no box), not faded: its label stays at least 3:1 in every theme, like a disabled field's, and 4.5:1 with more contrast, so a disabled button with a `disabledReason` can still be read. Use `lg` where touch matters: 44px is the minimum comfortable tap target. `sm` belongs in dense desktop UI like tables and toolbars. On a touch screen every size takes a press 44px across anyway, with nothing moving: an invisible box reaches past the button's edges. With other buttons in the same row it stops halfway into the gap (ButtonGroup and Toolbar tell it their gap; elsewhere it assumes 4px), so a press goes to the nearer button and never to a neighbor's face.
+All sizes use `font-medium` and `radius-control` (6px; a brand can change it). `primary`, `secondary` and `outline` buttons (and their destructive versions) carry `elevation-rest` (`shadow-xs`, a 1px, 5% black shadow); `ghost` and `link` stay flat, and disabled buttons drop the shadow. A disabled button is drawn in muted colors (`fill-secondary` with a `fg-tertiary` label and a `separator`; ghost and link keep no box), not faded: its label stays at least 3:1 in every theme, like a disabled field's, and 4.5:1 with more contrast, so a disabled button with a `disabledReason` can still be read. Use `lg` where touch matters: 44px is the minimum comfortable tap target. `sm` belongs in dense desktop UI like tables and toolbars. On a touch screen every size takes a press 44px across anyway, with nothing moving: an invisible box reaches past the button's edges. With other buttons in the same row it stops halfway into the gap (ButtonGroup and Toolbar tell it their gap; elsewhere it assumes 4px), so a press goes to the nearer button and never to a neighbor's face.
 
 ### Content
 
@@ -113,7 +113,7 @@ A button holds a label, an icon beside a label, or an icon alone:
 
 **Optical balance.** An icon reads lighter than text, so a button with one icon adds 4px of padding on the text side:
 
-| `size` | Label only | Left icon (left / right) | Right icon (left / right) |
+| `size` | Label only | Start icon (start / end) | End icon (start / end) |
 | --- | --- | --- | --- |
 | `sm` | 8 / 8px | 8 / 12px | 12 / 8px |
 | `md` | 12 / 12px | 12 / 16px | 16 / 12px |
@@ -184,8 +184,8 @@ Small motion that confirms what happened, all built in:
 
 | Interaction | What it does | Turn off or tune |
 | --- | --- | --- |
-| Press | While held (pointer, Space or Enter) the button takes its held fill, one step past hover: `bg-brand-pressed`, `bg-brand-subtle-pressed`, `fill` or `bg-danger-pressed` and `bg-danger-subtle-hover` when destructive. It never shrinks unless you ask: a shrink is hard to see under a finger and reads as a glitch on a small button | Fills: the `--button-…-bg-pressed` tokens. A shrink: `--button-press-scale: var(--scale-97)` |
-| Icon nudge (off by default) | When turned on, a right icon slides in its direction on hover (on devices that hover), mirrored in right-to-left text. Left icons stay still. It suits forward arrows ("Continue →"), not chevrons or other icons, so it's off unless you turn it on | On: `--button-icon-nudge: var(--spacing-0\.5)` (2px) |
+| Press | While held (pointer, Space or Enter) the button takes its held fill, one step past hover: a solid fill darkens (`--button-fill-pressed`), a tint takes a `fill-secondary` layer, and outline and ghost take `fill`. It never shrinks unless you ask: a shrink is hard to see under a finger and reads as a glitch on a small button | Fills: the `--button-…-bg-pressed` tokens. A shrink: `--button-press-scale: var(--scale-97)` |
+| Icon nudge (off by default) | When turned on, an end icon slides in its direction on hover (on devices that hover), mirrored in right-to-left text. Start icons stay still. It suits forward arrows ("Continue →"), not chevrons or other icons, so it's off unless you turn it on | On: `--button-icon-nudge: var(--spacing-0\.5)` (2px) |
 | Loading | The label and icons fade out while the spinner fades and grows in, in 150ms; both blur a little (`blur-xs`) as they cross, so it reads as one change; they fade back when done | `--button-loading-duration: 0ms` |
 
 - They animate only `scale`, `translate`, `opacity` and the loading blur (`filter`), so nothing around the button reflows, and they never change its size, name or behavior: clicks, keys, forms and your own `onPointerDown`, `onKeyDown` and `onKeyUp` work as before.
@@ -206,13 +206,13 @@ Small motion that confirms what happened, all built in:
 | State | Looks | Cursor |
 | --- | --- | --- |
 | Default | Variant colors, `shadow-xs` on filled and outline buttons | `pointer` |
-| Hover | `primary` darkens one step (`bg-brand-hover`); secondary gains a `bg-brand-subtle` tint and its text and border darken to `bg-brand-hover`; outline and ghost gain a `secondary` fill; link underlines; a right icon slides 2px forward | `pointer` |
-| Pressed | One step past hover: `bg-brand-pressed`; secondary `bg-brand-subtle-pressed`; outline and ghost `fill`; destructive `bg-danger-pressed` (primary) or `bg-danger-subtle-hover`. Full size | `pointer` |
-| Focus (keyboard) | A 2px `focus-ring` outline 2px out (`danger` when destructive). The gap is transparent, so it reads on tinted backgrounds; forced-colors (high-contrast) mode draws it in the system color | `pointer` |
-| Disabled | 50% opacity, no shadow, no hover change, ignores clicks | `not-allowed` |
+| Hover | A solid fill (primary, destructive primary) shows at 88% (`--button-fill-hover`), so it lightens a little; secondary gains an `accent-subtle` tint; outline and ghost gain a `fill-secondary` fill; link underlines; an end icon slides forward when `--button-icon-nudge` is on | `pointer` |
+| Pressed | One step past hover: a solid fill keeps 76% and darkens toward black (`--button-fill-pressed`); secondary lays `fill-secondary` over its hover tint; outline and ghost take `fill`. Full size | `pointer` |
+| Focus (keyboard) | A 2px `fg-accent` outline 2px out (`danger` when destructive). The gap is transparent, so it reads on tinted backgrounds; forced-colors (high-contrast) mode draws it in the system color | `pointer` |
+| Disabled | Muted, not faded: a `fill-secondary` fill, `fg-tertiary` label, `separator` border on outline and secondary; no shadow, no hover change, ignores clicks | `not-allowed` |
 | Loading | Full color, the content fades into a spinner, no hover change, no press, ignores clicks, keeps focus | `progress` |
 
-**Loading details.** `loading` shows the [Loader](../Loader/README.md) (ring, decorative, at the button's icon size) while an action runs. The spinner sits in the center of every loading button (label only, with a left or right icon, or icon only), over the hidden content, so the button keeps its width and nothing around it shifts. The button sets `aria-busy` and `aria-disabled` so screen readers announce it as busy. Under reduced motion the ring's arc holds still and it turns slower.
+**Loading details.** `loading` shows the [Loader](../Loader/README.md) (ring, decorative, at the button's icon size) while an action runs. The spinner sits in the center of every loading button (label only, with a start or end icon, or icon only), over the hidden content, so the button keeps its width and nothing around it shifts. The button sets `aria-busy` and `aria-disabled` so screen readers announce it as busy. Under reduced motion the ring's arc holds still and it turns slower.
 
 ## Accessibility
 
@@ -259,8 +259,8 @@ Button's colors, spacing, sizes, borders and micro-interactions go through its o
 /* a one-off brand color, only on this button: its hover color is worked out from it */
 <Button style={{ '--button-primary-bg': 'var(--emerald-600)' }}>Upgrade</Button>
 
-/* or pick the hover color too */
-<Button style={{ '--button-primary-bg': 'var(--emerald-600)', '--button-primary-bg-hover': 'var(--emerald-800)' }}>Upgrade</Button>
+/* or how much of that color shows on hover (88% by default) */
+<Button style={{ '--button-primary-bg': 'var(--emerald-600)', '--button-fill-hover': '0.8' }}>Upgrade</Button>
 ```
 
 Override with tokens (`var(--rounded-full)`), not raw values, so the result still follows the system. If you change a color, check its contrast: the tests only check the defaults.
@@ -281,7 +281,7 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-outline-bg-hover` | `fill-secondary` | Outline background on hover. |
 | `--button-outline-bg-pressed` | `fill` | Outline background while held down, one step past hover. |
 | `--button-outline-text` | `fg` | Outline text and icons. |
-| `--button-outline-border` | `separator` | Outline border: border-elevated, the line for the raised fill the button has: the same as border in light and a step above that fill in dark, where border would match it. |
+| `--button-outline-border` | `separator` | Outline border: separator, the line every control's edge reads. |
 | `--button-ghost-bg` | `transparent` | Ghost background (transparent). |
 | `--button-ghost-bg-hover` | `fill-secondary` | Ghost background on hover. |
 | `--button-ghost-bg-pressed` | `fill` | Ghost background while held down, one step past hover. |
@@ -320,10 +320,10 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-fill-hover` | `0.88` | How much of the solid fill shows on hover (88% opacity), as the plan sets it: the surface shows through, so the fill lightens a little. |
 | `--button-fill-pressed` | `0.76` | How much of the solid fill stays while held down (76%, the rest black): the fill darkens, so its white text only gains contrast. |
 | `--button-fill-layer-pressed` | `black` | What a solid fill is mixed with while held down (the rest past fill-pressed), so it darkens. |
-| `--button-ink-layer-hover` | `0.15` | On a photo or a colored band (onDark, onLight): how much of the ink an outline, secondary or ghost button lays over what is behind it on hover (15%). |
-| `--button-ink-layer-pressed` | `0.25` | On a photo or a colored band (onDark, onLight): how much of the ink an outline, secondary or ghost button lays over what is behind it while held (25%). |
-| `--button-ink-text-disabled` | `0.6` | On a photo or a colored band (onDark, onLight): how much of the ink a disabled button's text shows (60%). |
-| `--button-ink-border-disabled` | `0.4` | On a photo or a colored band (onDark, onLight): how much of the ink a disabled button's border shows (40%). |
+| `--button-ink-layer-hover` | `0.15` | On a photo or a colored band (surface dark or light): how much of the ink an outline, secondary or ghost button lays over what is behind it on hover (15%). |
+| `--button-ink-layer-pressed` | `0.25` | On a photo or a colored band (surface dark or light): how much of the ink an outline, secondary or ghost button lays over what is behind it while held (25%). |
+| `--button-ink-text-disabled` | `0.6` | On a photo or a colored band (surface dark or light): how much of the ink a disabled button's text shows (60%). |
+| `--button-ink-border-disabled` | `0.4` | On a photo or a colored band (surface dark or light): how much of the ink a disabled button's border shows (40%). |
 
 **Spacing**
 
@@ -363,8 +363,8 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | --- | --- | --- |
 | `--button-press-scale` | `scale-100` | Size while held down. 100%: off by default, since a press shows as the held fill (the `…-bg-pressed` tokens). Set it, e.g. to `var(--scale-97)`, to add a shrink. |
 | `--button-press-duration` | `motion-press` | How fast the press scales down (100ms). The release comes back over `motion-release`. |
-| `--button-icon-nudge` | `spacing-0` | How far a right icon slides on hover. Off by default (0); set it to `var(--spacing-0\.5)` (2px) where right icons are forward arrows. |
-| `--button-icon-nudge-duration` | `motion-change-sm` | How fast the right icon slides (150ms). |
+| `--button-icon-nudge` | `spacing-0` | How far an end icon slides on hover. Off by default (0); set it to `var(--spacing-0\.5)` (2px) where end icons are forward arrows. |
+| `--button-icon-nudge-duration` | `motion-change-sm` | How fast the end icon slides (150ms). |
 | `--button-loading-duration` | `motion-enter-sm` | Cross-fade between the content and the loading spinner (150ms). |
 <!-- token-table:end -->
 
@@ -374,13 +374,13 @@ Every value comes from a token. Colors, spacing, sizes, borders and micro-intera
 
 | Part | Tokens |
 | --- | --- |
-| Colors | `primary`, `bg-brand-hover`, `fg-on-brand`, `secondary`, `fill`, `bg-raised`, `text`, `separator`, `danger`, `bg-danger-hover`, `fg-on-status`, `bg-danger-subtle`, `bg-danger-subtle-hover`, `fg-danger`, `border-danger`, `focus-ring` |
+| Colors | `accent`, `fg-on-accent`, `accent-subtle`, `fg-accent`, `fill`, `fill-secondary`, `fill-quaternary`, `fg`, `separator`, `danger`, `danger-subtle`, `fg-danger`, `white`, `black` |
 | Height | `control-height-sm` / `control-height-md` / `control-height-lg` (shared with every control, so a Button lines up with an Input) |
 | Padding, gap, icon size | `spacing-2` / `spacing-3` / `spacing-5`; `spacing-1`, `spacing-1.5`, `spacing-2`; `spacing-3.5`, `spacing-4`, `spacing-5` |
 | Type | `font-sans`, `font-medium`, `tracking-normal`, `text-xs`, `text-sm`, `text-base` (each with its `--line-height`) |
-| Shape | `radius-control`, `border-width-1`, `shadow-xs`, `shadow-none` |
-| Focus ring | `focus-ring-width` (the ring), `focus-ring-offset` (the gap), `focus-ring` (the color) |
+| Shape | `radius-control`, `border-width-1`, `elevation-rest` (`shadow-xs`), `shadow-none` |
+| Focus ring | `focus-ring-width` (the ring), `focus-ring-offset` (the gap), `fg-accent` or `danger` (the color) |
 | States | `fill-secondary` and `fg-tertiary` (disabled), hidden content while loading, `underline-offset-4` (link) |
-| Motion | `duration-150` and `ease-move` for colors and the focus ring; `scale-97`, `duration-100`, `spacing-0.5`, `duration-150`, `duration-500`, `duration-300`, `ease-out` for the micro-interactions; `scale-50`, `scale-100`, `scale-0`, `spacing-0` and `rounded-full` inside them |
+| Motion | `motion-hover` and `ease-move` for colors and the focus ring; `motion-press`, `motion-release`, `motion-change-sm`, `motion-enter-sm`, `ease-enter` and `ease-settle` for the micro-interactions; `scale-50`, `scale-100`, `spacing-0` and `blur-xs` inside them |
 | Components and utilities it reuses | the Loader (ring) while loading, `sr-only` on the loading announcement |
 | Icons | `leading-none`, `spacing-6` (Icon's default size) |

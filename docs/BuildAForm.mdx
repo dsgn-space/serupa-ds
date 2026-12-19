@@ -10,7 +10,7 @@ A form is three things: a schema that says what each answer must be, a [Form](?p
 
 ## 1. Write the schema
 
-Use the schema library the project already has: Zod, Valibot and ArkType all work, because Form reads the [Standard Schema](https://standardschema.dev) they share. Serupa depends on none of them. Each rule carries the words people see, so write them as the fix: "Enter your email address", not "Invalid".
+Use the schema library the project already has: Zod, Valibot and ArkType all work, because Form reads the [Standard Schema](https://standardschema.dev) they share. Serupa depends on none of them, and the examples here use Zod 4 (`z.email`, and `z.literal` with a message, are new in it). Each rule carries the words people see, so write them as the fix: "Enter your email address", not "Invalid".
 
 ```tsx
 import * as z from "zod";
@@ -27,13 +27,13 @@ The values arrive as the controls hold them: text as strings, a lone checkbox as
 
 ## 2. Put a Field around each control, named as in the schema
 
-The control's `name` is the schema's path: `email`, `address.city`, or a [FieldList](?path=/docs/components-forms-fieldlist--docs) row's `people[1].email`. That's all the wiring: each Field finds its message by that name.
+The control's `name` is the schema's path: `email`, `address.city`, or a [FieldList](?path=/docs/components-forms-fieldlist--docs) row's `people[1].email`. That's all the wiring: each Field finds its message by that name. The Form doesn't read which answers the schema requires, so give each required Field `required` (its label gets the *) and each optional one `optional`, and say once above the form what the * means.
 
 ```tsx
 <Form aria-label="Create an account" schema={SignUp} onSubmit={signUp}>
-  <Field label="Full name"><Input name="name" autoComplete="name" /></Field>
-  <Field label="Email" hint="Like name@example.com"><Input name="email" type="email" autoComplete="email" /></Field>
-  <Field label="Password" hint="12 characters or more"><PasswordInput name="password" autoComplete="new-password" /></Field>
+  <Field label="Full name" required><Input name="name" autoComplete="name" /></Field>
+  <Field label="Email" required hint="Like name@example.com"><Input name="email" type="email" autoComplete="email" /></Field>
+  <Field label="Password" required hint="12 characters or more"><PasswordInput name="password" autoComplete="new-password" /></Field>
   <Field><Checkbox name="terms">I agree to the <Link href="/terms">terms</Link></Checkbox></Field>
   <Button type="submit">Create account</Button>
 </Form>
@@ -65,7 +65,7 @@ const SignUp = z.object({
   username: z.string().min(3, "Use 3 characters or more").regex(/^[a-z0-9_]+$/, "Use lowercase letters, numbers and _ only"),
   email: z.email("Enter an email address like name@example.com"),
   password: z.string().min(12, "Use 12 characters or more"),
-  confirm: z.string().min(1, "Type the password again"),
+  confirm: z.string().min(1, "Enter the password again"),
   terms: z.literal(true, "Agree to the terms to create an account"),
 }).refine((v) => v.password === v.confirm, { path: ["confirm"], message: "The passwords don’t match" });
 
@@ -80,11 +80,11 @@ export function SignUpPage() {
   return (
     <Form aria-labelledby="sign-up-title" schema={SignUp} checks={checks} onSubmit={signUp}>
       <h1 id="sign-up-title">Create an account</h1>
-      <Field label="Full name"><Input name="name" autoComplete="name" /></Field>
-      <Field label="Username" hint="Lowercase letters, numbers and _"><Input name="username" autoComplete="username" spellCheck={false} /></Field>
-      <Field label="Email"><Input name="email" type="email" autoComplete="email" /></Field>
-      <Field label="Password" hint="12 characters or more"><PasswordInput name="password" autoComplete="new-password" /></Field>
-      <Field label="Confirm password"><PasswordInput name="confirm" autoComplete="new-password" toggleLabel="Show confirmed password" /></Field>
+      <Field label="Full name" required><Input name="name" autoComplete="name" /></Field>
+      <Field label="Username" required hint="Lowercase letters, numbers and _"><Input name="username" autoComplete="username" spellCheck={false} /></Field>
+      <Field label="Email" required><Input name="email" type="email" autoComplete="email" /></Field>
+      <Field label="Password" required hint="12 characters or more"><PasswordInput name="password" autoComplete="new-password" /></Field>
+      <Field label="Confirm password" required><PasswordInput name="confirm" autoComplete="new-password" toggleLabel="Show confirmed password" /></Field>
       <Field><Checkbox name="terms">I agree to the terms</Checkbox></Field>
       <Button type="submit">Create account</Button>
     </Form>
@@ -116,7 +116,7 @@ const Checkout = z.object({
 function Province() {
   const country = useFormValue<string>("address.country");
   if (country !== "ID") return null;
-  return <Field label="Province"><Select name="address.province" placeholder="Choose a province" options={PROVINCES} /></Field>;
+  return <Field label="Province" required><Select name="address.province" placeholder="Choose a province" options={PROVINCES} /></Field>;
 }
 
 export function CheckoutPage() {
@@ -124,17 +124,17 @@ export function CheckoutPage() {
     <Form aria-label="Checkout" schema={Checkout} draft="checkout" onSubmit={pay}>
       <FormSteps submitLabel="Pay Rp 450.000">
         <FormStep title="Contact">
-          <Field label="Email" hint="For the receipt"><Input name="email" type="email" autoComplete="email" /></Field>
+          <Field label="Email" required hint="For the receipt"><Input name="email" type="email" autoComplete="email" /></Field>
         </FormStep>
         <FormStep title="Address">
-          <Field label="Street and number"><Input name="address.line1" autoComplete="address-line1" /></Field>
-          <Field label="City"><Input name="address.city" autoComplete="address-level2" /></Field>
-          <Field label="Country"><Select name="address.country" autoComplete="country" options={COUNTRIES} /></Field>
+          <Field label="Street and number" required><Input name="address.line1" autoComplete="address-line1" /></Field>
+          <Field label="City" required><Input name="address.city" autoComplete="address-level2" /></Field>
+          <Field label="Country" required><Select name="address.country" autoComplete="country" options={COUNTRIES} /></Field>
           <Province />
-          <Field label="Postal code"><Input name="address.postcode" inputMode="numeric" autoComplete="postal-code" /></Field>
+          <Field label="Postal code" required><Input name="address.postcode" inputMode="numeric" autoComplete="postal-code" /></Field>
         </FormStep>
         <FormStep title="Delivery">
-          <Field label="Delivery" group>
+          <Field label="Delivery" required group>
             <RadioGroup name="delivery">
               <Radio value="standard" description="3 to 5 days">Standard, free</Radio>
               <Radio value="express" description="Tomorrow">Express, Rp 40.000</Radio>
@@ -142,7 +142,7 @@ export function CheckoutPage() {
           </Field>
         </FormStep>
         <FormStep title="Payment">
-          <Field label="Card number"><Input name="card" inputMode="numeric" autoComplete="cc-number" /></Field>
+          <Field label="Card number" required><Input name="card" inputMode="numeric" autoComplete="cc-number" /></Field>
         </FormStep>
       </FormSteps>
     </Form>
@@ -173,12 +173,12 @@ const Settings = z.object({
 export function SettingsPage({ saved }: { saved: ReturnType<typeof Settings.parse> }) {
   return (
     <Form aria-label="Settings" schema={Settings} defaultValues={saved} warnUnsaved onSubmit={save}>
-      <Field label="Display name"><Input name="displayName" autoComplete="nickname" /></Field>
-      <Field label="Time zone"><TimeZonePicker name="timezone" /></Field>
+      <Field label="Display name" required><Input name="displayName" autoComplete="nickname" /></Field>
+      <Field label="Time zone" required><TimeZonePicker name="timezone" /></Field>
       <Field><Switch name="weekly">Weekly summary by email</Switch></Field>
       <FieldList label="Also notify" hint="Up to 5" name="notify" itemLabel={(i) => "Person " + (i + 1)} addLabel="Add a person"
         newItem={() => ({ email: "" })} defaultValue={saved.notify} max={5}>
-        {(_row, { name }) => <Field label="Email"><Input name={name("email")} type="email" /></Field>}
+        {(_row, { name }) => <Field label="Email" required><Input name={name("email")} type="email" /></Field>}
       </FieldList>
       <Button type="submit">Save changes</Button>
     </Form>
@@ -217,6 +217,6 @@ Passwords, card numbers and one-time codes are never kept, and the draft is forg
 ## What stays yours
 
 - A label on every field, and messages that say how to fix the answer.
-- `autoComplete` on every field about the person, and the right keyboard (see "The right keyboard and autofill" in [Forms](?path=/docs/guides-forms--docs)).
+- `autoComplete` on every field about the person, and the right keyboard (see [The right keyboard and autofill](?path=/docs/guides-forms--docs#the-right-keyboard-and-autofill) in Forms).
 - Checking again on the server: the browser's checks help people, the server's protect the data.
 - Where people go after a submit that worked, and saying it worked ([Messages and feedback](?path=/docs/guides-messages-and-feedback--docs)).
