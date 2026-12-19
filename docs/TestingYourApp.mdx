@@ -30,12 +30,12 @@ test('ships an order to Canada next week', async () => {
 
 | Tester | Give it | What it does |
 | --- | --- | --- |
-| `combobox()` | The field (`role="combobox"`), or an element holding it | `open()`, `choose(option)` by pointer or `{ by: 'keyboard' }`, `type(text)`, `close()`; reads `value()`, `options()`, `selected()`, `active()`. An option a long list hasn't drawn yet is found by typing its text. |
-| `menu()` | The button that opens the menu | `open()`, `choose(item)`, or a path into submenus: `choose(['Share', 'More apps', 'Chat'])`; `close()` (focus goes back to the button); reads `items()`. |
-| `tabs()` | The tab list, or an element holding it | `select(tab)`; reads `tabs()`, `selected()` and the selected tab's `panel()`. |
-| `table()` | The table, or an element holding it | `sort(column, 'ascending' \| 'descending')`, `selectRow(row)`, `selectAll()` (both take `false` to clear); reads `rows()`, `columns()`, `row()`, `cell(row, column)`, `sortDirection()`, `selectedRows()`. A row is found by the text of any of its cells. |
-| `calendar()` | A Calendar or RangeCalendar, or an element holding it | `pick(date)` moves to its month from the keyboard and presses the day; reads `days()` and `selected()` as `YYYY-MM-DD`. |
-| `datePicker()` | The DatePicker's field, or the element holding it | `open()`, `pick(date)` (a `Date` or `YYYY-MM-DD`), `close()`; reads `value()`, the text in the field. |
+| `combobox()` | The [Combobox](?path=/docs/components-forms-combobox--docs)'s field (`role="combobox"`), or an element holding it | `open()`, `choose(option)` by pointer or `{ by: 'keyboard' }`, `type(text)`, `close()`; reads `value()`, `options()`, `selected()`, `active()`. An option a long list hasn't drawn yet is found by typing its text. |
+| `menu()` | The button that opens the [Menu](?path=/docs/components-overlays-menu--docs) | `open()`, `choose(item)`, or a path into submenus: `choose(['Share', 'More apps', 'Chat'])`; `close()` (focus goes back to the button); reads `items()`. |
+| `tabs()` | The [Tabs](?path=/docs/components-navigation-tabs--docs)' tab list, or an element holding it | `select(tab)`; reads `tabs()`, `selected()` and the selected tab's `panel()`. |
+| `table()` | The [Table](?path=/docs/components-content-table--docs), or an element holding it | `sort(column, 'ascending' \| 'descending')`, `selectRow(row)`, `selectAll()` (both take `false` to clear); reads `rows()`, `columns()`, `row()`, `cell(row, column)`, `sortDirection()`, `selectedRows()`. A row is found by the text of any of its cells. |
+| `calendar()` | A [Calendar](?path=/docs/components-forms-calendar--docs) or RangeCalendar, or an element holding it | `pick(date)` moves to its month from the keyboard and presses the day; reads `days()` and `selected()` as `YYYY-MM-DD`. |
+| `datePicker()` | The [DatePicker](?path=/docs/components-forms-datepicker--docs)'s field, or the element holding it | `open()`, `pick(date)` (a `Date` or `YYYY-MM-DD`), `close()`; reads `value()`, the text in the field. |
 
 **Picking an option, item, tab, row or column.** Pass its name (`'Canada'`, exact), the text of one of its parts (an option's description), a `RegExp`, its index, or the element itself. When nothing matches, the error lists what's there.
 
@@ -45,7 +45,7 @@ test('ships an order to Canada next week', async () => {
 
 ## Screenshots in every theme
 
-`forEachTheme()` gives your own screens the check Serupa gives its components, in Playwright: it draws the page in each theme in turn, with transitions off and the color scheme to match, and calls you back to take the picture. By default that's all 34 themes (17 brands, light and dark), so the page needs `brands/all.css`; pass the ones your app offers to take fewer pictures: `forEachTheme(page, fn, { themes: ['blue-light', 'blue-dark'] })`.
+`forEachTheme()` gives your own screens the check Serupa gives its components, in Playwright: it draws the page in each theme in turn, with transitions off and the color scheme to match, and calls you back to take the picture. By default that's all 34 [themes](?path=/docs/foundations-themes--docs) (17 brands, light and dark), so the page needs `brands/all.css`; pass the ones your app offers to take fewer pictures: `forEachTheme(page, fn, { themes: ['blue-light', 'blue-dark'] })`.
 
 ```ts
 import { test, expect } from '@playwright/test';
@@ -59,4 +59,4 @@ test('checkout', async ({ page }) => {
 });
 ```
 
-Pass `{ themes: ['blue-light', 'blue-dark'] }` for fewer themes. Afterwards the page is as it was, even when a screenshot fails.
+Pass `still: false` to keep transitions and animations running. Afterwards the page is as it was, even when a screenshot fails.

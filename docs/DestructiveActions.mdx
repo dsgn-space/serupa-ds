@@ -22,8 +22,8 @@ Take the item out of the page at once, and hand the real work to `toast.undo` as
 
 - The title asks about the thing by name: "Delete Atlas?", not "Are you sure?".
 - The description says what will be lost and that it can't be undone: "Its 12 files and their history will be deleted. This can't be undone."
-- The buttons say what they do: "Delete project" and "Keep project", never "Yes" and "No" or "OK" and "Cancel".
-- The confirming button is the one `destructive` primary button on the screen. The other is `secondary`.
+- The buttons say what they do: "Delete project" and "Keep project", never "Yes" and "No" or "OK" and "Cancel". ("Cancel" alone is right where leaving changes nothing, as [Content and voice](?path=/docs/foundations-content-and-voice--docs) says; here it doesn't say what is kept.)
+- The confirming button is the one `destructive` primary button on the screen. The other is `outline` or `secondary`.
 - Focus starts on the safe button (`initialFocus`), so a quick Enter doesn't delete.
 - `alert` hides the ×, and a click on the backdrop doesn't close it, so the choice is made on purpose. Escape still cancels.
 

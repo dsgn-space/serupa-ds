@@ -60,7 +60,7 @@ function useRouteChange(pathname: string, title: string) {
 
 ## Motion
 
-`useReducedMotion()` is true when the visitor asked for less motion. CSS transitions already follow the setting through the [motion tokens](?path=/docs/foundations-motion--docs), so use it only for motion you run from JavaScript, such as a smooth scroll or a count going up.
+`useReducedMotion()` is true when the visitor asked for less motion, or your app's own setting put `data-motion="reduce"` on `<html>`. CSS transitions already follow both through the [motion tokens](?path=/docs/foundations-motion--docs), so use it only for motion you run from JavaScript, such as a smooth scroll or a count going up.
 
 ```tsx
 import { useReducedMotion } from "@diki-stwn/serupa-ds";
@@ -70,6 +70,8 @@ function BackToTop() {
   return <button onClick={() => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })}>Back to top</button>;
 }
 ```
+
+`prefersReducedMotion(el?)` gives the same answer once, outside rendering (an event handler, an effect), for `el`'s section of the page.
 
 `withViewTransition(update, { types? })` runs a state change as a View Transition, so what it moves glides to its new place instead of jumping. Mark what should travel with `view-transition-name` or the `view-transition-match` class. It uses `motion-change-md` with `ease-move`, only crossfades under reduced motion, and applies the change at once where the browser has no View Transitions.
 
@@ -108,7 +110,7 @@ Code that draws without CSS (a canvas, a map, a chart library) can't write `var(
 import { useTokenValue } from "@diki-stwn/serupa-ds";
 
 function SignupLine({ points }: { points: number[] }) {
-  const line = useTokenValue("primary");
+  const line = useTokenValue("fg-accent");
   const ref = React.useRef<HTMLCanvasElement>(null);
   React.useEffect(() => { if (ref.current && line) draw(ref.current, points, line); }, [points, line]);
   return <canvas ref={ref} width={120} height={32} role="img" aria-label="Sign-ups, rising" />;
