@@ -203,6 +203,23 @@ describe('FieldList (bug hunt, 19 December)', () => {
     expect(el('fl').querySelectorAll('input')[0]).toBe(input0);
   });
 
+  test('controlled FieldList whose parent copies the rows keeps the field of each remaining row', async () => {
+    function Copying() {
+      const [v, setV] = React.useState<readonly string[]>(['first', 'second', 'third']);
+      return (
+        <FieldList<string> id="fl" label="Phones" itemLabel={phone} addLabel="Add phone" newItem={() => ''} value={v} onValueChange={(next) => setV([...next])}>
+          {(row, s) => <input aria-label={'Note ' + (s.index + 1)} defaultValue={row} />}
+        </FieldList>
+      );
+    }
+    await render(<Copying />);
+    const third = el('fl').querySelectorAll('input')[2]!;
+    await userEvent.click(page.getByRole('button', { name: 'Remove Phone 1' }));
+    await expect.poll(() => el('fl').querySelectorAll('input').length).toBe(2);
+    expect(el('fl').querySelectorAll('input')[1]).toBe(third);
+    expect((third).value).toBe('third');
+  });
+
   test('reorderable controlled FieldList keeps row DOM identity when parent rejects reorder', async () => {
     await render(
       <FieldList<string> id="fl" label="Phones" itemLabel={phone} addLabel="Add phone" newItem={() => ''} reorderable value={['first', 'second']} onValueChange={() => {}}>
