@@ -23,7 +23,7 @@ Cover as much as you can, but never skim: a page you started is finished properl
 
 # 3. Picking pages
 
-Review **8 to 10 pages per run**, then one walk across the whole site (section 4, step G).
+Review **8 to 10 pages per run**, then one walk across the whole site (section 4, step H).
 
 1. Read `~/gemini-reports/ledger.md` (create it if missing; this exact path, which every Gemini chat shares). Skip any page reviewed in the last 30 days.
 2. Prefer, in order: the pages a new reader meets first (Introduction, Getting started, Choose a component, Build a page, Build a form), the guides in `docs/*.mdx`, the Foundations pages, then component pages, most used first (Button, Input, Select, Dialog, Table, Form fields), then any not reviewed yet, so every page gets its turn.
@@ -38,7 +38,8 @@ Review **8 to 10 pages per run**, then one walk across the whole site (section 4
 - **D. Links and navigation.** Every link on the page lands on the right place (no 404, no wrong anchor). The page is in the sidebar where a reader would look, its title matches its sidebar name, and search finds it by its name and by the word a reader would type.
 - **E. Layout.** At 320px, 768px and 1280px wide: nothing is cut off, overlaps or scrolls sideways except code blocks and tables made to scroll; code blocks, tables and examples fit; the page works in dark mode and right to left. Keyboard only: every control on the page can be reached and shows focus. Report contrast to no one: it is Diki's.
 - **F. Visual polish.** Look at every live example on the page, in light and dark, at rest, hovered, focused, pressed, disabled, open and with long text: misaligned icons and text, uneven spacing or padding, a control that is a different height from its neighbours of the same size, text cut off or wrapping badly, a focus ring that is clipped or hidden, a hover or pressed state that jumps the layout, an overlay or menu drawn under something, and a component that looks different from its siblings for the same state (a Select beside an Input, a Menu beside a Combobox list). Each finding names the token or CSS line that causes it, with a screenshot path or exact description. Leave color choices and contrast to Diki.
-- **G. The whole site, once per run.** Start at the home page and do three reader tasks with no prior knowledge: install Serupa and render a first Button; find the component for picking a date; find how to change the brand color. Report each place you got stuck, with the page and what was missing. Then check the site's 404 page, the sidebar order, and search with three typos of component names.
+- **G. Structure.** The page has the same sections, in the same order, as its siblings (a component page beside other component pages, a guide beside other guides), with one h1 and no skipped heading levels. Each section holds what its heading promises, the most needed part comes first, and nothing is said twice on the page or contradicts another page. Name the sibling page you compared with.
+- **H. The whole site, once per run.** Start at the home page and do three reader tasks with no prior knowledge: install Serupa and render a first Button; find the component for picking a date; find how to change the brand color. Report each place you got stuck, with the page and what was missing. Then check the site's information architecture: is the sidebar grouped and ordered the way a reader looks for things, is anything in two places or in none, does the home page lead to what most readers need, and does the 404 page help. Then search with three typos of component names.
 
 # 5. Severity
 
@@ -58,7 +59,7 @@ Sorted by severity, then page. One finding per fixable root cause, IDs `SITE-001
 
 ### [SITE-001] [Medium] Page — Short title
 
-- **Category:** Correctness / Words / Completeness / Links / Layout / Visual / Reader task
+- **Category:** Correctness / Words / Completeness / Links / Layout / Visual / Structure / Reader task
 - **Page:** the live URL
 - **Source:** `path/to/file.mdx:12-14` (every place, for a repeated slip)
 - **Problem:** what is wrong, quoting the exact text.
@@ -71,8 +72,8 @@ Sorted by severity, then page. One finding per fixable root cause, IDs `SITE-001
 For each of the three tasks: done or stuck, the path taken, and where it got hard.
 
 ## Coverage
-| Page | Correct | Words | Complete | Links | Layout | Visual |
-|---|---|---|---|---|---|---|
+| Page | Correct | Words | Complete | Links | Layout | Visual | Structure |
+|---|---|---|---|---|---|---|---|
 Use `Checked`, `Partial`, `N/A`, `Not checked`, and explain each Partial and Not checked below the table.
 
 ## Excluded
