@@ -169,4 +169,14 @@ describe('Kbd', () => {
     expect(low).toEqual([]);
     expect(css(caps('tok')[0]!).backgroundColor).toBe('rgb(1, 2, 3)');
   });
+  test('right-to-left text: a combination still reads ⌘ then K (Ctrl then K), start to end of the shortcut, not mirrored', async () => {
+    windows();
+    await render(<div dir="rtl" lang="ar">بحث <Kbd id="rtl" keys={['mod', 'K']} /> <Kbd id="rtl-sm" size="sm" keys={['mod', 'shift', 'P']} /></div>);
+    for (const id of ['rtl', 'rtl-sm']) {
+      const x = caps(id).map((k) => k.getBoundingClientRect().left);
+      expect(x, id).toEqual([...x].sort((a, b) => a - b));
+    }
+    // The keys stay in their order for screen readers too.
+    expect(spoken('rtl')).toBe('Control + K');
+  });
 });
