@@ -4,8 +4,8 @@
     "color": {
       "zone-bg": {
         "$type": "color",
-        "$value": "{color.fill}",
-        "$description": "The drop area's background: the sunken control fill, a step below a field, as a place to drop files into.",
+        "$value": "{color.fill-tertiary}",
+        "$description": "The drop area's background: fill-tertiary, a large quiet area one step off what's behind it, as a place to drop files into.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--file-upload-zone-bg"
@@ -15,27 +15,27 @@
       "zone-border": {
         "$type": "color",
         "$value": "{color.border}",
-        "$description": "The drop area's dashed outline: a field's edge; under the pointer the hover fill is laid over the area (zone-bg-hover). Its words and the Choose button mark it, as a field's label does.",
+        "$description": "The drop area's dashed outline: a field's edge, border-strong under the pointer (zone-border-hover). Its words and the Choose button mark it, as a field's label does.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--file-upload-zone-border"
           }
         }
       },
-      "zone-bg-hover": {
+      "zone-border-hover": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The layer laid over the drop area while the pointer is over it (a click there browses for files): fill-secondary.",
+        "$value": "{color.border-strong}",
+        "$description": "The drop area's dashed outline while the pointer is over it (a click there browses for files); the fill stays as it is.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--file-upload-zone-bg-hover"
+            "cssVar": "--file-upload-zone-border-hover"
           }
         }
       },
       "zone-bg-pressed": {
         "$type": "color",
         "$value": "{color.fill}",
-        "$description": "The layer laid over the drop area while pressed (a click there browses for files): fill, a step past hover.",
+        "$description": "The layer laid over the drop area while pressed (a click there browses for files): fill.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--file-upload-zone-bg-pressed"
@@ -55,7 +55,7 @@
       "zone-border-active": {
         "$type": "color",
         "$value": "{color.fg-accent}",
-        "$description": "Its outline then.",
+        "$description": "Its outline then, still dashed.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--file-upload-zone-border-active"
@@ -95,7 +95,7 @@
       "hint-color": {
         "$type": "color",
         "$value": "{color.fg-secondary}",
-        "$description": "The hint under the drop area's title (4.5:1 on its sunken fill), and the file sizes when set.",
+        "$description": "The hint under the drop area's title (4.5:1 on its fill), and the file sizes when set.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--file-upload-hint-color"
