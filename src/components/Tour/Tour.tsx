@@ -8,6 +8,7 @@ import { hideLayer, showLayer, type Placement } from '../../internal/position';
 import { deepActive, rootOf } from '../../internal/root';
 import { useLocale, useSettings } from '../../internal/provider';
 import { useAnchoredLayer } from '../../internal/useAnchoredLayer';
+import { useCloseWatcher } from '../../internal/closeWatcher';
 import { useExit } from '../../internal/useExit';
 import * as icons from '../../material/builtin';
 import { Button } from '../Button/Button';
@@ -122,6 +123,9 @@ function TourRender({ ref, ...props }: TourProps & React.RefAttributes<HTMLDivEl
   }, [stepTarget, at]);
   const exit = useExit(open, panel);
   useAnchoredLayer(open && !!target, panel, anchor, { placement: step && step.placement, offsetVar: '--srp-tour-offset', watch: target });
+  // A centered step has no anchored layer to take the system's close request (Escape on the page, Android's Back):
+  // it takes it here, so every step ends the same way.
+  useCloseWatcher(open && !target, () => close('escape'));
   // A step with nothing to point at: the panel in the middle of the screen (the class), shown here, and taken out
   // of the top layer here when the tour ends on it.
   useIsoLayoutEffect(() => {
@@ -176,17 +180,19 @@ function TourRender({ ref, ...props }: TourProps & React.RefAttributes<HTMLDivEl
 
   const mergedRef = useMergedRef(ref, (n) => { panel.current = n; });
   if (!step) return null;
+  // No text, or an empty string: no text box for the panel to be described by.
+  const text = step.content != null && step.content !== '' && step.content !== false;
   const H = ('h' + ([2, 3, 4, 5, 6].indexOf(props.headingLevel as number) >= 0 ? props.headingLevel : 2)) as 'h2';
   return (
     <div {...omit(props, OWN)} ref={mergedRef} id={id} role="dialog" tabIndex={-1} {...{ popover: 'manual' }}
-      hidden={!open || undefined} inert={!open || undefined} aria-labelledby={id + '-title'} aria-describedby={step.content != null ? id + '-text' : undefined}
+      hidden={!open || undefined} inert={!open || undefined} aria-labelledby={id + '-title'} aria-describedby={text ? id + '-text' : undefined}
       className={cn('srp-tour', !target && 'srp-tour--center', props.className)} data-component="tour" data-state={open ? 'open' : 'closed'} data-instant={exit.instant ? '' : undefined}>
       {open || exit.leaving ? <>
         <div className="srp-tour__head">
           <H id={id + '-title'} className="srp-tour__title">{step.title}</H>
           <IconButton className="srp-tour__close" icon={icons.Close} label={sds.labels.close} size="sm" hideTitle onClick={() => close('close')} />
         </div>
-        {step.content != null ? <div id={id + '-text'} className="srp-tour__text">{step.content}</div> : null}
+        {text ? <div id={id + '-text'} className="srp-tour__text">{step.content}</div> : null}
         <div className="srp-tour__foot">
           {steps.length > 1 ? <span className="srp-tour__count">{sds.labels.stepOf(at + 1, steps.length, numberFormat(locale).format(at + 1), numberFormat(locale).format(steps.length))}</span> : null}
           <span className="srp-tour__actions">

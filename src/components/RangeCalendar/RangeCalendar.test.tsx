@@ -269,3 +269,31 @@ test('a new value from outside, such as a preset, ends a half-picked range and s
   await userEvent.click(document.getElementById('preset')!);
   expect([day('2026-11-10').className.includes('range-start'), day('2026-11-12').className.includes('range-end'), day('2026-11-20').className.includes('range')]).toEqual([true, true, false]);
 });
+
+describe('RangeCalendar: the 19 December bug hunt', () => {
+  test('a start that min, then isDateDisabled, rules out after it was picked is dropped: the next day picked is a new start', async () => {
+    const log: [Got, { start: string; end: string }][] = [];
+    const r = await render(<Stay log={log} min="2026-11-01" />);
+    await userEvent.click(day('2026-11-10'));
+    await r.rerender(<Stay log={log} min="2026-11-15" />);
+    await userEvent.click(day('2026-11-16'));
+    expect(log).toEqual([]);
+    expect(status()).toBe('Choose the end date');
+    await userEvent.click(day('2026-11-18'));
+    expect(log.map(([, iso]) => iso)).toEqual([{ start: '2026-11-16', end: '2026-11-18' }]);
+    await userEvent.click(day('2026-11-19'));
+    await r.rerender(<Stay log={log} min="2026-11-15" isDateDisabled={(d) => d.getDate() === 19} />);
+    await userEvent.click(day('2026-11-22'));
+    expect(log).toHaveLength(1);
+  });
+
+  test('Tabbing out of the calendar mid-pick takes the keyboard preview away, and keeps the start', async () => {
+    await render(<div><Stay /><button type="button">After</button></div>);
+    day('2026-11-10').focus();
+    await userEvent.keyboard('{Enter}{ArrowRight}{ArrowRight}{ArrowRight}');
+    expect(day('2026-11-12').classList.contains('srp-calendar__day--in-range')).toBe(true);
+    await userEvent.tab();
+    expect(day('2026-11-12').classList.contains('srp-calendar__day--in-range')).toBe(false);
+    expect(status()).toBe('Choose the end date');
+  });
+});

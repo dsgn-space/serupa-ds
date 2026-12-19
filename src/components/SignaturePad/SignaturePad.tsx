@@ -305,7 +305,12 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
             <label className="srp-signature-pad__label" htmlFor={base + '-name'}>{L.signatureName}</label>
             <Input id={base + '-name'} className="srp-signature-pad__input" autoComplete="name" spellCheck={false} disabled={disabled} readOnly={readOnly} invalid={invalid || undefined}
               aria-required={props['aria-required'] ?? (required || undefined)}
-              value={typed} onChange={(e) => { setTyped(e.target.value); tell('type', strokes, e.target.value, 'type'); }} />
+              value={typed} onChange={(e) => {
+                // A space before or after the name changes no signature (it is signed trimmed): nothing to say.
+                const was = typed;
+                setTyped(e.target.value);
+                if (e.target.value.trim() !== was.trim()) tell('type', strokes, e.target.value, 'type');
+              }} />
             <div className="srp-signature-pad__box" aria-hidden>
               <svg ref={area} className="srp-signature-pad__area srp-signature-pad__area--typed" role="presentation">
                 {typed.trim() ? <text ref={typedRef} className="srp-signature-pad__typed" x="16" y="68%" style={fit < 1 ? { fontSize: `calc(var(--text-3xl) * ${fit})` } : undefined}>{typed.trim()}</text> : null}

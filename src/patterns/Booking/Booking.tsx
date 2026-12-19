@@ -116,7 +116,9 @@ const words = (locale: string | undefined, a: string, b?: string) => {
 export function stayProblem(stay: { start: string; end: string } | null, place: Pick<BookingPlace, 'taken' | 'minNights'>, locale?: string): string | null {
   if (!stay) return 'Choose the day you arrive and the day you leave.';
   const hit = takenIn(stay, place.taken);
-  if (hit.length) return `${hit.length === 1 ? 'The night of' : 'The nights of'} ${words(locale, hit[0]!, hit[hit.length - 1])} ${hit.length === 1 ? 'is' : 'are'} already booked. Choose other dates.`;
+  // Each run of booked nights on its own ("Nov 12 and Nov 26"), so the open nights between two runs aren't named.
+  const runs = bookedStays(hit).map((r) => words(locale, r.start, iso(shift(day(r.end), -1))));
+  if (hit.length) return `${hit.length === 1 ? 'The night of' : 'The nights of'} ${new Intl.ListFormat(locale, { type: 'conjunction' }).format(runs)} ${hit.length === 1 ? 'is' : 'are'} already booked. Choose other dates.`;
   if (nightsBetween(stay.start, stay.end) < place.minNights) return `Stay at least ${place.minNights} nights.`;
   return null;
 }
@@ -130,6 +132,7 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
   const guests = chosen && Math.min(chosen, Math.max(1, place.maxGuests));
   const [asked, setAsked] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const [booked, setBooked] = React.useState<BookingStay | null>(null);
   const calendar = React.useRef<HTMLDivElement>(null);
@@ -155,9 +158,12 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
       else calendar.current?.querySelector<HTMLElement>('.srp-calendar__day[tabindex="0"]')?.focus();
       return;
     }
+    // A second click before the button shows it is busy asks nothing more: one booking at a time.
+    if (inFlight.current) return;
+    inFlight.current = true;
     const s: BookingStay = { ...stay, guests };
     setBusy(true);
-    void Promise.resolve().then(() => onReserve?.(s)).then(() => setBooked(s), () => setFailed(true)).finally(() => setBusy(false));
+    void Promise.resolve().then(() => onReserve?.(s)).then(() => setBooked(s), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (booked) done.current?.focus(); }, [booked]);
 

@@ -144,3 +144,28 @@ describe('Patterns/Booking', () => {
     expect(onReserve).not.toHaveBeenCalled();
   });
 });
+
+describe('Booking: the 19 December bug hunt', () => {
+  test('two quick clicks on Reserve while the first is still asking send one booking; after a failure it can be sent again', async () => {
+    let fail: (e: Error) => void = () => {};
+    const onReserve = vi.fn(() => new Promise<void>((_, no) => { fail = no; }));
+    const screen = await render(<Booking place={place} onReserve={onReserve} />);
+    await pick('2026-11-05', '2026-11-09');
+    const btn = screen.getByRole('button', { name: 'Reserve' }).element() as HTMLButtonElement;
+    btn.click(); btn.click();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onReserve).toHaveBeenCalledTimes(1);
+    fail(new Error('down'));
+    await new Promise((r) => setTimeout(r, 50));
+    await userEvent.click(screen.getByRole('button', { name: 'Reserve' }));
+    expect(onReserve).toHaveBeenCalledTimes(2);
+  });
+
+  test('a stay over two separate bookings names each, not the open nights between them', () => {
+    const split: BookingPlace = { ...place, taken: ['2026-11-12', '2026-11-26'] };
+    const msg = stayProblem({ start: '2026-11-10', end: '2026-11-28' }, split, 'en-US')!;
+    expect(msg).toBe('The nights of Nov 12, 2026 and Nov 26, 2026 are already booked. Choose other dates.');
+    // A run of nights in a row is still one range.
+    expect(stayProblem({ start: '2026-11-10', end: '2026-11-20' }, place, 'en-US')).toBe('The nights of Nov 12 – 14, 2026 are already booked. Choose other dates.');
+  });
+});

@@ -142,7 +142,9 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
     const a = areaOf(n[0], n[1], aspect, zz, cx, cy);
     const c: [number, number] = [(a.x + a.width / 2) / n[0], (a.y + a.height / 2) / n[1]];
     setZoom(zz); setCenter(c);
-    if (props.onCropChange) props.onCropChange(whole(a));
+    // Against an edge or at a zoom limit nothing moves, and nothing is said.
+    const w = whole(a), was = area && whole(area);
+    if (props.onCropChange && !(was && w.x === was.x && w.y === was.y && w.width === was.width && w.height === was.height)) props.onCropChange(w);
   };
   // Zooms to z keeping the picture's point under (fx, fy) of the frame where it is: the frame's middle for keys and
   // the slider, the pointer for a pinch.
@@ -154,15 +156,14 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
   };
   // The src (by gen) whose size is known, so a load event after the ref saw it loaded doesn't say the crop twice.
   const read = React.useRef<number | null>(null);
-  const firstSrc = React.useRef(props.src);
   const loaded = (i: HTMLImageElement) => {
     if (read.current === gen) return;
     read.current = gen;
     if (!i.naturalWidth || !i.naturalHeight) { setFailed(true); return; }
     const n: [number, number] = [i.naturalWidth, i.naturalHeight];
     setNat(n); setFailed(false);
-    // The first view: the crop given (controlled, or defaultCrop while it's still the first src), or centered.
-    const at = props.crop || (props.src === firstSrc.current ? props.defaultCrop : null);
+    // The first view: the crop given (controlled, or defaultCrop for the first src only, not when it comes back), or centered.
+    const at = props.crop || (gen === 0 ? props.defaultCrop : null);
     if (at) { const v = viewOf(n[0], n[1], aspect, maxZoom, at); go(n, v.zoom, v.center[0], v.center[1]); } else go(n, first, 0.5, 0.5);
   };
   // A picture that loaded before hydration fires no load event for React: read it as it's attached.
@@ -172,7 +173,10 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
   const pointers = React.useRef(new Map<number, { x: number; y: number }>());
   const start = React.useRef<Gesture | null>(null);
   const pinch = React.useRef<{ d: number; z: number } | null>(null);
-  const [dragging, setDragging] = React.useState(false);
+  // The src (by gen) a drag started on: a new src, or disabled, ends it (the thirds go with it).
+  const [dragOn, setDragging] = React.useState<number | null>(null);
+  const dragging = dragOn === gen && !disabled;
+  React.useEffect(() => { pointers.current.clear(); start.current = null; pinch.current = null; }, [gen, disabled]);
   const spread = () => { const [p, q] = [...pointers.current.values()]; return p && q ? Math.hypot(p.x - q.x, p.y - q.y) : 0; };
   const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!live || (e.pointerType === 'mouse' && e.button !== 0)) return;
@@ -182,7 +186,7 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     start.current = { x: e.clientX, y: e.clientY, cx: center[0], cy: center[1], moved: pointers.current.size > 1 };
     pinch.current = pointers.current.size === 2 ? { d: spread(), z: zoom } : null;
-    setDragging(true);
+    setDragging(gen);
   };
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const s = start.current;
@@ -212,7 +216,7 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
     const left = [...pointers.current.values()][0];
     // One finger left after a pinch carries on moving from where it is.
     start.current = left ? { x: left.x, y: left.y, cx: center[0], cy: center[1], moved: true } : null;
-    if (!left) setDragging(false);
+    if (!left) setDragging(null);
   };
   const onKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (!live || !nat || !area || e.altKey || e.ctrlKey || e.metaKey) return;

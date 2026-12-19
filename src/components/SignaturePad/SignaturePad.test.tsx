@@ -271,3 +271,15 @@ describe('SignaturePad: the 18 December audit', () => {
     expect((el('sn').querySelector('svg[role=presentation] text') as SVGTextElement).style.fontSize).toBe('');
   });
 });
+
+describe('SignaturePad: the 19 December bug hunt', () => {
+  test('a space typed after the name changes nothing and says nothing; a letter still does', async () => {
+    const calls: Call[] = [];
+    await render(<SignaturePad aria-label="Sign" defaultMethod="type" defaultValue={{ method: 'type', name: 'Dewi', svg: '' }} onValueChange={(v, d) => calls.push([v, d])} />);
+    const name = page.getByRole('textbox', { name: 'Full name' });
+    await userEvent.type(name, ' ');
+    expect(calls).toEqual([]);
+    await userEvent.type(name, 'S');
+    expect(calls.map(([v]) => v && v.method === 'type' ? v.name : null)).toEqual(['Dewi S']);
+  });
+});

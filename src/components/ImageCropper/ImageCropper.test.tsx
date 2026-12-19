@@ -326,3 +326,44 @@ describe('ImageCropper: the 18 December audit', () => {
     expect(page.getByText('The picture couldn’t be loaded.').element().closest('[role=status]')).not.toBeNull();
   });
 });
+
+describe('ImageCropper: the 19 December bug hunt', () => {
+  test('back to the first src after another, the crop starts centered: defaultCrop was for the first load only', async () => {
+    const saved = { x: 300, y: 150, width: 300, height: 300 };
+    const calls: CropArea[] = [];
+    const ui = (src: string) => <ImageCropper aria-label="Photo" src={src} defaultCrop={saved} onCropChange={(a) => calls.push(a)} />;
+    const s = await render(ui(WIDE));
+    await loaded(calls, 1);
+    expect(last(calls)).toEqual(saved);
+    await s.rerender(ui(TALL));
+    await loaded(calls, 2);
+    await s.rerender(ui(WIDE));
+    await loaded(calls, 3);
+    expect(last(calls)).toEqual({ x: 150, y: 0, width: 600, height: 600 });
+  });
+
+  test.each([['a new src', { src: TALL, off: false }], ['disabled', { src: WIDE, off: true }]])('%s in the middle of a drag takes the thirds away', async (_, next) => {
+    const calls: CropArea[] = [];
+    const Page = ({ src, off }: { src: string; off: boolean }) => <div style={{ width: 300 }}><ImageCropper aria-label="Photo" src={src} disabled={off} onCropChange={(a) => calls.push(a)} /></div>;
+    const s = await render(<Page src={WIDE} off={false} />);
+    await loaded(calls, 1);
+    const f = frame(), r = f.getBoundingClientRect();
+    f.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 11, pointerType: 'mouse', button: 0, clientX: r.left + 150, clientY: r.top + 150 }));
+    await expect.poll(() => f.hasAttribute('data-dragging')).toBe(true);
+    await s.rerender(<Page {...next} />);
+    await expect.poll(() => frame().hasAttribute('data-dragging')).toBe(false);
+  });
+
+  test('an arrow against the edge, or a zoom key at its limit, moves nothing and says nothing', async () => {
+    const calls: CropArea[] = [];
+    await render(<ImageCropper aria-label="Photo" src={WIDE} maxZoom={1.1} onCropChange={(a) => calls.push(a)} />);
+    await loaded(calls, 1);
+    frame().focus();
+    await userEvent.keyboard('{ArrowUp}-');
+    expect(calls).toHaveLength(1);
+    await userEvent.keyboard('+');
+    expect(calls).toHaveLength(2);
+    await userEvent.keyboard('+');
+    expect(calls).toHaveLength(2);
+  });
+});
