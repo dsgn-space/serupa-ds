@@ -64,8 +64,8 @@
       },
       "border-pressed": {
         "$type": "color",
-        "$value": "{color.fg-tertiary}",
-        "$description": "The unchecked box's border while held down, one step past border-hover.",
+        "$value": "{color.border-strong}",
+        "$description": "The unchecked box's border while held down, border-strong, a step past the resting border.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--checkbox-border-pressed"

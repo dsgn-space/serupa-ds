@@ -86,7 +86,7 @@ Drawn from the `LongLabel` story.
 | Checked | `primary` fill and border, a check in `fg-on-brand` |
 | Indeterminate | `primary` fill and border, a dash in `fg-on-brand` |
 | Hover | the `fill-secondary` layer over the box; a checked or indeterminate box shows its fill at 88% |
-| Pressed | With a mouse, a step past hover (`fill`, `fg-tertiary`; checked, `bg-brand-pressed`). On a touch screen a tap changes no fill or edge of its own, as a native checkbox doesn't |
+| Pressed | With a mouse, a step past hover (`fill`, a `border-strong` edge; checked, `bg-brand-pressed`). On a touch screen a tap changes no fill or edge of its own, as a native checkbox doesn't |
 | Focus | From the keyboard: a 2px `focus-ring` outline 2px out (`focus-ring-width`, `focus-ring-offset`), like Button. The gap is transparent, so it reads on any background, and forced-colors mode draws it too |
 | Invalid | `danger` border while unchecked, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover change |
@@ -166,7 +166,7 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | `--checkbox-bg-pressed` | `fill` | The unchecked box's background while held down. |
 | `--checkbox-border` | `border` | Border while unchecked |
 | `--checkbox-bg-hover` | `fill-secondary` | The layer laid over the field on hover, as over every neutral item: fill-secondary. |
-| `--checkbox-border-pressed` | `fg-tertiary` | The unchecked box's border while held down, one step past border-hover. |
+| `--checkbox-border-pressed` | `border-strong` | The unchecked box's border while held down, border-strong, a step past the resting border. |
 | `--checkbox-icon-color` | `fg-on-accent` | The check and the dash |
 | `--checkbox-label-color` | `fg` | The label |
 | `--checkbox-description-color` | `fg-secondary` | The description |

@@ -71,7 +71,7 @@ Drawn from the `Disabled` story.
 | Unchecked | `field` background, 1px `border` |
 | Checked | `primary` fill and border, with a dot in `fg-on-brand` (6, 6 or 8px) |
 | Hover | the `fill-secondary` layer over the circle; a checked radio shows its fill at 88% |
-| Pressed | With a mouse, a step past hover (`fill`, `fg-tertiary`; checked, `bg-brand-pressed`). On a touch screen a tap changes no fill or edge of its own, as a native radio doesn't |
+| Pressed | With a mouse, a step past hover (`fill`, a `border-strong` edge; checked, `bg-brand-pressed`). On a touch screen a tap changes no fill or edge of its own, as a native radio doesn't |
 | Focus | From the keyboard: a 2px `focus-ring` outline 2px out (`focus-ring-width`, `focus-ring-offset`), like Button. The gap is transparent, so it reads on any background, and forced-colors mode draws it too |
 | Invalid | `danger` border while unchecked, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover or press change |
@@ -145,7 +145,7 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | `--radio-bg-pressed` | `fill` | The unchecked circle's background while held down. |
 | `--radio-border` | `border` | Border while unchecked |
 | `--radio-bg-hover` | `fill-secondary` | The layer laid over the field on hover, as over every neutral item: fill-secondary. |
-| `--radio-border-pressed` | `fg-tertiary` | The unchecked circle's border while held down, one step past border-hover. |
+| `--radio-border-pressed` | `border-strong` | The unchecked circle's border while held down, border-strong, a step past the resting border. |
 | `--radio-dot-color` | `fg-on-accent` | The dot |
 | `--radio-label-color` | `fg` | The label |
 | `--radio-description-color` | `fg-secondary` | The description |

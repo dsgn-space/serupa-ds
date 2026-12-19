@@ -48,7 +48,7 @@
    change of its own (a grey flash then the tick read as a glitch, the box seeming to shrink), as a native one doesn't. */
 @media (hover: hover) {
   .srp-checkbox:active .srp-checkbox__input:not(:disabled, [readonly]) { --srp-checkbox-bg: var(--checkbox-bg-pressed, var(--fill)); --srp-checkbox-fill: color-mix(in srgb, var(--checkbox-bg-checked, var(--accent)) calc(var(--checkbox-fill-pressed, 0.76) * 100%), var(--checkbox-fill-layer-pressed, var(--black))); }
-  .srp-checkbox:not([data-invalid]):active .srp-checkbox__input:not(:disabled, [readonly], :user-invalid) { --srp-checkbox-bd: var(--checkbox-border-pressed, var(--fg-tertiary)); }
+  .srp-checkbox:not([data-invalid]):active .srp-checkbox__input:not(:disabled, [readonly], :user-invalid) { --srp-checkbox-bd: var(--checkbox-border-pressed, var(--border-strong)); }
 }
 .srp-checkbox__input:checked, .srp-checkbox__input:indeterminate, .srp-checkbox__input[data-indeterminate] { background: var(--srp-checkbox-fill); border-color: var(--checkbox-edge-checked, var(--accent)); }   /* the border is the fill's own color */
 .srp-checkbox__icon { position: absolute; inset: var(--spacing-0); display: flex; align-items: center; justify-content: center; color: var(--checkbox-icon-color, var(--fg-on-accent)); pointer-events: none; visibility: hidden; }

@@ -331,14 +331,14 @@ describe('Radio', () => {
     ])).toEqual([]);
   });
 
-  test('pressed: while the row is held the circle takes its held colors, a step past hover (unchecked: the held control fill and a border-control-pressed edge; checked: primary-pressed), and stays full size; not when disabled (ED1)', async () => {
+  test('pressed: while the row is held the circle takes its held colors, a step past hover (unchecked: the held control fill and a border-strong edge; checked: primary-pressed), and stays full size; not when disabled (ED1)', async () => {
     await render(<RadioGroup aria-label="Press" defaultValue="c"><Radio id="pr" value="a">Press me</Radio><Radio id="pq" value="b" disabled>Off</Radio><Radio id="pk" value="c">On</Radio></RadioGroup>);
     const input = (id: string) => document.getElementById(id) as HTMLElement;
     const dot = (id: string) => input(id).parentElement as HTMLElement;   // the control around the input
     const look = (id: string) => [css(input(id)).backgroundColor, css(input(id)).borderTopColor, css(dot(id)).scale.replace('none', '1')];
     const rest = look('pq');
     expect(await press(dot('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, var(--black))'), color('var(--accent)'), '1']);
-    expect(await press(dot('pr').closest('label')!, () => look('pr'))).toEqual([color('var(--fill)'), color('var(--fg-tertiary)'), '1']);
+    expect(await press(dot('pr').closest('label')!, () => look('pr'))).toEqual([color('var(--fill)'), color('var(--border-strong)'), '1']);
     expect(await press(dot('pq').closest('label')!, () => look('pq'))).toEqual(rest);
   });
 
