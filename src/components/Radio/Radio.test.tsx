@@ -81,7 +81,7 @@ describe('Radio', () => {
       .toEqual(['INPUT:radio', 'LABEL', 'radio', 'none', '16px', '1px', '14px', true]);
     expect(parseFloat(s.borderTopLeftRadius)).toBeGreaterThanOrEqual(8);
     expect(mid('a')).toBeLessThan(1);
-    await expect.poll(() => css(input('a')).borderTopColor).toBe(color('var(--separator-strong)'));
+    await expect.poll(() => css(input('a')).borderTopColor).toBe(color('var(--border)'));
   });
 
   test('controlled: the group\'s value checks its radio (a radio\'s defaultChecked is ignored); checked: a primary fill with a centered 6px dot in on-primary', async () => {
@@ -243,7 +243,7 @@ describe('Radio', () => {
     await userEvent.hover(input('x2'));
     await expect.poll(() => css(input('x2')).borderTopColor).toBe(color('var(--danger)'));
     await userEvent.hover(input('n1'));
-    await expect.poll(() => css(input('n1')).borderTopColor).toBe(color('var(--separator-strong)'));
+    await expect.poll(() => css(input('n1')).borderTopColor).toBe(color('var(--border)'));
   });
 
   test('in a Field group: a fieldset and legend described by the error in the hint\'s place; the error makes the RadioGroup invalid; a disabled Field group disables its radios', async () => {
@@ -265,8 +265,8 @@ describe('Radio', () => {
     expect(lowContrast([
       ['label', 'var(--fg)', 'var(--bg-raised)', 4.5],
       ['description', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5],
-      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--separator-strong)', 'var(--fill-quaternary)', 1.3],
-      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--separator-strong)', 'var(--bg-raised)', 1.3],
+      ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border)', 'var(--fill-quaternary)', 1.3],
+      ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border)', 'var(--bg-raised)', 1.3],
       ['checked fill', 'var(--accent)', 'var(--bg-raised)', 3],
       ['dot on fill', 'var(--fg-on-accent)', 'var(--accent)', 3],
       ['dot on hover fill', 'var(--fg-on-accent)', 'color-mix(in srgb, var(--accent) 88%, transparent)', 3],
@@ -284,7 +284,7 @@ describe('Radio', () => {
     await userEvent.hover(a!);
     await expect.poll(() => css(a!).borderTopColor).toBe(color('var(--accent)'));
     await userEvent.hover(b!);
-    await expect.poll(() => css(b!).borderTopColor).toBe(color('var(--separator-strong)'));   // an unchecked one still answers
+    await expect.poll(() => css(b!).borderTopColor).toBe(color('var(--border-strong)'));   // an unchecked one still answers
   });
 
   test('variant card: a bordered card pressed as a whole, a 2px primary border once checked, the focus ring round the card; the arrows still move the choice', async () => {
@@ -304,7 +304,10 @@ describe('Radio', () => {
     expect(css(card(a!)).borderTopColor).toBe(color('var(--fg-accent)'));
     expect(css(card(a!)).boxShadow).toContain('0px 0px 0px 1px');
     expect(css(card(a!)).backgroundColor).toBe(css(card(b!)).backgroundColor);
-    expect(css(card(b!)).borderTopColor).toBe(color('var(--separator)'));
+    expect(css(card(b!)).borderTopColor).toBe(color('var(--border-subtle)'));
+    // Under the pointer an unchecked card's quiet edge steps up to border-strong.
+    await userEvent.hover(page.getByText('Next day', { exact: true }));
+    await expect.poll(() => css(card(b!)).borderTopColor).toBe(color('var(--border-strong)'));
     // Pressed anywhere on the card, the description included.
     await userEvent.click(page.getByText('Next day', { exact: true }));
     expect(b!.checked).toBe(true);

@@ -9,11 +9,11 @@
   --srp-select-h: var(--select-height-md, var(--control-height-md));
   --srp-select-px: var(--select-padding-x-md, var(--spacing-3));
   --srp-select-icon: var(--select-icon-size-md, var(--spacing-4));
-  --srp-select-bd: var(--select-border, var(--separator-strong));
+  --srp-select-bd: var(--select-border, var(--border));
   --srp-select-ring: var(--select-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
   position: relative; display: inline-flex;
   box-sizing: border-box; width: var(--sizing-full); height: var(--srp-select-h);
-  background: linear-gradient(var(--srp-select-layer, transparent) 0 0), var(--select-bg, var(--fill-quaternary)); color: var(--select-text, var(--fg));
+  background: var(--select-bg, var(--fill-quaternary)); color: var(--select-text, var(--fg));
   border: var(--select-border-width, var(--border-width-1)) solid var(--srp-select-bd);
   border-radius: var(--select-radius, var(--radius-control));
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height);
@@ -44,7 +44,7 @@
    theirs, so the chevrons of a column of fields line up. */
 .srp-select__icon--chevron { inset-inline-end: var(--spacing-2); }
 .srp-select__icon .srp-icon { font-size: var(--srp-select-icon); }
-@media (hover: hover) { .srp-select:hover:not([data-disabled], :has(.srp-select__field:disabled), [data-readonly], :focus-within) { --srp-select-layer: var(--select-bg-hover, var(--fill-secondary)); } }
+@media (hover: hover) { .srp-select:hover:not([data-disabled], :has(.srp-select__field:disabled), [data-readonly], :focus-within) { --srp-select-bd: var(--select-border-hover, var(--border-strong)); } }
 /* Focus: like Input, the border and a ring hugging it take the focus color (2px in all), and a transparent outline
    that forced-colors mode draws. */
 .srp-select:focus-within { transition-duration: var(--duration-0); --srp-select-bd: var(--srp-select-ring); box-shadow: 0 0 0 var(--select-border-width, var(--border-width-1)) var(--srp-select-ring); outline: var(--focus-ring-width) solid transparent; outline-offset: var(--spacing-0); }
@@ -54,7 +54,7 @@
 .srp-select:has(.srp-select__field:user-invalid) { --srp-select-bd: var(--select-invalid, var(--danger)); --srp-select-ring: var(--select-invalid, var(--danger)); }
 @media (hover: hover) { .srp-select:has(.srp-select__field:user-invalid):hover:not(:focus-within) { --srp-select-bd: var(--select-invalid, var(--danger)); } }
 /* Disabled by the prop, or by a <fieldset disabled> around it (the native select follows that on its own). */
-.srp-select:where([data-disabled]), .srp-select:where(:has(.srp-select__field:disabled)) { --srp-select-bd: var(--select-border-disabled, var(--separator-strong)); background: var(--select-bg-disabled, var(--fill-secondary)); color: var(--select-text-disabled, var(--fg-tertiary)); }
+.srp-select:where([data-disabled]), .srp-select:where(:has(.srp-select__field:disabled)) { --srp-select-bd: var(--select-border-disabled, var(--border)); background: var(--select-bg-disabled, var(--fill-secondary)); color: var(--select-text-disabled, var(--fg-tertiary)); }
 /* Full opacity: older Chrome (129, the floor) fades a disabled select to 0.7 on top of the disabled color. */
 .srp-select:where([data-disabled]) .srp-select__field, .srp-select__field:disabled { color: var(--select-text-disabled, var(--fg-tertiary)); opacity: 1; }
 .srp-select:where([data-disabled]) .srp-select__field, .srp-select__field:where(:disabled) { cursor: var(--cursor-disabled); }

@@ -70,12 +70,12 @@ Draw the box around the toolbar and the editable area with the field tokens, so 
 
 ```css
 [data-editor] {
-  border: var(--border-width-1) solid var(--separator-strong);
+  border: var(--border-width-1) solid var(--border);
   border-radius: var(--radius-control);
   background: var(--fill-quaternary);
   color: var(--fg);
 }
-@media (hover: hover) { [data-editor]:hover { border-color: var(--separator-strong); } }
+@media (hover: hover) { [data-editor]:hover { border-color: var(--border); } }
 [data-editor]:focus-within { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
 [data-editor] .ProseMirror { min-height: var(--spacing-32); padding: var(--spacing-2) var(--spacing-3); outline: none; }
 [data-editor] .ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--fg-tertiary); float: inline-start; height: 0; pointer-events: none; }

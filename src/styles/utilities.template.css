@@ -3447,8 +3447,8 @@
 .font-stretch-200\% { font-stretch: 200%; }
 .-underline-offset-0 { text-underline-offset: calc(var(--underline-offset-0) * -1); }
 .placeholder-black::placeholder { color: var(--black); }
-.placeholder-border::placeholder { color: var(--separator); }
-.placeholder-border-strong::placeholder { color: var(--separator-strong); }
+.placeholder-border::placeholder { color: var(--border); }
+.placeholder-border-strong::placeholder { color: var(--border-strong); }
 .placeholder-current::placeholder { color: currentColor; }
 .placeholder-danger::placeholder { color: var(--danger); }
 .placeholder-danger-border::placeholder { color: var(--danger); }

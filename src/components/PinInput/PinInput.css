@@ -9,7 +9,7 @@
 @layer srp.components {
 .srp-pin-input {
   --srp-pin-box: var(--pin-input-box-md, var(--control-height-md));
-  --srp-pin-bd: var(--pin-input-border, var(--separator-strong));
+  --srp-pin-bd: var(--pin-input-border, var(--border));
   --srp-pin-ring: var(--pin-input-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
   position: relative; display: inline-flex; max-width: var(--sizing-full); vertical-align: middle; direction: ltr;
   font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--text-base--line-height); font-variant-numeric: tabular-nums;
@@ -26,7 +26,7 @@
   position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
   flex: auto; flex-basis: var(--spacing-6); width: var(--srp-pin-box); min-width: var(--spacing-6); max-width: var(--srp-pin-box); aspect-ratio: var(--aspect-square);
   border: var(--pin-input-border-width, var(--border-width-1)) solid var(--srp-pin-bd); border-radius: var(--pin-input-radius, var(--radius-control));
-  background: linear-gradient(var(--srp-pin-layer, transparent) 0 0), var(--pin-input-bg, var(--fill-quaternary)); color: var(--pin-input-text, var(--fg)); font-weight: var(--font-medium);
+  background: var(--pin-input-bg, var(--fill-quaternary)); color: var(--pin-input-text, var(--fg)); font-weight: var(--font-medium);
   transition: border-color var(--motion-hover) var(--ease-move), box-shadow var(--motion-hover) var(--ease-move);
 }
 .srp-pin-input__field {
@@ -42,7 +42,7 @@
 /* iOS Safari zooms the page into a focused field whose text is under 16px. The field is transparent (the boxes show
    the digits), so sm's field takes 16px there and nothing changes on screen (PT2). */
 @supports (-webkit-touch-callout: none) { .srp-pin-input--size-sm .srp-pin-input__field { font-size: var(--text-base); } }
-@media (hover: hover) { .srp-pin-input:hover:not([data-disabled], [data-readonly], :focus-within) { --srp-pin-layer: var(--pin-input-bg-hover, var(--fill-secondary)); } }
+@media (hover: hover) { .srp-pin-input:hover:not([data-disabled], [data-readonly], [data-invalid], :focus-within) { --srp-pin-bd: var(--pin-input-border-hover, var(--border-strong)); } }
 /* The box the caret is in: the focus color on its border and a ring hugging it (2px in all), and a transparent
    outline that forced-colors mode draws, since box-shadow rings disappear there. */
 .srp-pin-input__box:where([data-active]) { transition-duration: var(--duration-0); --srp-pin-bd: var(--srp-pin-ring); box-shadow: 0 0 0 var(--pin-input-border-width, var(--border-width-1)) var(--srp-pin-ring); outline: var(--focus-ring-width) solid transparent; outline-offset: var(--spacing-0); }
@@ -54,7 +54,7 @@
 @media (prefers-reduced-motion: reduce) { .srp-pin-input__box--caret::after { animation: none; } }
 .srp-pin-input:where([data-invalid]) { --srp-pin-bd: var(--pin-input-invalid, var(--danger)); --srp-pin-ring: var(--pin-input-invalid, var(--danger)); }
 .srp-pin-input:where([data-readonly]) .srp-pin-input__box { background: var(--pin-input-bg-readonly, var(--fill-secondary)); }
-.srp-pin-input:where([data-disabled]) { --pin-input-text: var(--pin-input-text-disabled, var(--fg-tertiary)); --pin-input-border: var(--pin-input-border-disabled, var(--separator-strong)); }
+.srp-pin-input:where([data-disabled]) { --pin-input-text: var(--pin-input-text-disabled, var(--fg-tertiary)); --pin-input-border: var(--pin-input-border-disabled, var(--border)); }
 .srp-pin-input:where([data-disabled]) .srp-pin-input__box { background: var(--pin-input-bg-readonly, var(--fill-secondary)); }
 .srp-pin-input:where([data-disabled]) .srp-pin-input__field { cursor: var(--cursor-disabled); }
 }

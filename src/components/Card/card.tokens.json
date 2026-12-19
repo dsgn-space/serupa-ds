@@ -124,7 +124,7 @@
       },
       "hover-border-color": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "A linked card's border on hover",
         "$extensions": {
           "com.serupa": {

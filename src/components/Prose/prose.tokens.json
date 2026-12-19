@@ -54,7 +54,7 @@
       },
       "quote-border": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "The bar at a blockquote's start.",
         "$extensions": {
           "com.serupa": {

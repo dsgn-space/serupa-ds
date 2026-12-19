@@ -26,7 +26,7 @@
 .srp-calendar__menus { display: flex; flex: auto; justify-content: center; gap: var(--spacing-1); min-inline-size: var(--spacing-0); }
 .srp-calendar__menu {
   min-inline-size: var(--spacing-0); text-overflow: ellipsis;
-  height: var(--control-height-sm); padding-block: var(--spacing-0); padding-inline: var(--spacing-2); border: var(--border-width-1) solid var(--calendar-menu-border, var(--separator-strong));
+  height: var(--control-height-sm); padding-block: var(--spacing-0); padding-inline: var(--spacing-2); border: var(--border-width-1) solid var(--calendar-menu-border, var(--border));
   border-radius: var(--radius-control); background: var(--calendar-menu-bg, var(--fill-quaternary)); color: var(--calendar-title-color, var(--fg));
   font: inherit; font-weight: var(--calendar-title-weight, var(--font-semibold)); cursor: var(--cursor-interactive); touch-action: manipulation;
 }

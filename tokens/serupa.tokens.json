@@ -1637,7 +1637,30 @@
         }
       }
     },
-    "separator-strong": {
+    "border-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4431,
+          0.4431,
+          0.4784
+        ],
+        "hex": "#71717a",
+        "alpha": 0.2
+      },
+      "$description": "Alias. Quiet edges at rest: card-style Checkbox and Radio, swatches. zinc-500 at 20% in light and 28% in dark, the same step as separator, named for an edge.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#71717a47",
+          "contrastMore": {
+            "light": "#71717a52",
+            "dark": "#71717a85"
+          }
+        }
+      }
+    },
+    "border": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
@@ -1649,13 +1672,36 @@
         "hex": "#71717a",
         "alpha": 0.322
       },
-      "$description": "Alias. Field and control edges, outline Badges, Kbd, blockquote bars. zinc-500 at 32% in light and 52% in dark. With more contrast, 76% and 88%, 3:1 on the page.",
+      "$description": "Alias. Control and field edges at rest, outline Badges, Kbd, blockquote bars, connector lines, the chart axis. zinc-500 at 32% in light and 52% in dark. With more contrast, 76% and 88%, 3:1 on the page.",
       "$extensions": {
         "com.serupa": {
           "dark": "#71717a85",
           "contrastMore": {
             "light": "#71717ac2",
             "dark": "#a1a1aab8"
+          }
+        }
+      }
+    },
+    "border-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4431,
+          0.4431,
+          0.4784
+        ],
+        "hex": "#71717a",
+        "alpha": 0.478
+      },
+      "$description": "Alias. An edge under the pointer: a field's, a card-style Checkbox's or Radio's, a swatch's ring. zinc-500 at 48% in light and 72% in dark; with more contrast a step past border.",
+      "$extensions": {
+        "com.serupa": {
+          "dark": "#71717ab8",
+          "contrastMore": {
+            "light": "#71717aeb",
+            "dark": "#a1a1aae0"
           }
         }
       }
@@ -5704,9 +5750,9 @@
     },
     "border-disabled": {
       "$type": "color",
-      "$value": "{color.separator-strong}",
-      "$description": "Deprecated: the old name of `separator-strong`.",
-      "$deprecated": "Renamed `separator-strong` in 21.0.0. Removed in 22.0.0."
+      "$value": "{color.border}",
+      "$description": "Deprecated: the old name of `border`.",
+      "$deprecated": "Renamed `border` in 21.0.0. Removed in 22.0.0."
     },
     "border-picture": {
       "$type": "color",

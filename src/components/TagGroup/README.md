@@ -55,7 +55,7 @@ Past `max`, a Show more button follows the tags; with none, the `emptyText` word
 - **Role and name:** a grid (`role="grid"`) named by its label, with a row per tag; the tag's words are its first cell and its × the second, a button named "Remove Design". Picked tags have `aria-selected`, and a multiple-choice group `aria-multiselectable`.
 - **Keyboard:** one Tab stop, on the last tag focused (the table below).
 - **Focus:** removing a tag moves focus to the next one, so it's never dropped to the page.
-- **Contrast:** a tag's words read 4.5:1 in every theme, picked or not. A plain tag's border is the light `separator-strong` a field has, since its words mark it; a picked tag's border keeps 3:1 (`TagGroup.test.tsx`).
+- **Contrast:** a tag's words read 4.5:1 in every theme, picked or not. A plain tag's border is the light `border` a field has, since its words mark it; a picked tag's border keeps 3:1 (`TagGroup.test.tsx`).
 - **What's still yours:** the label, and what removing or picking a tag does in your app (saving it, undoing it).
 
 ### Keyboard
@@ -96,7 +96,7 @@ Each is an optional override: set it on the page, a container or one TagGroup. T
 | --- | --- | --- |
 | `--tag-group-bg` | `bg-raised` | A tag's background. |
 | `--tag-group-text` | `fg` | A tag's words (4.5:1 on bg). |
-| `--tag-group-border` | `separator-strong` | A tag's border: the light one a field and an outline Badge have. Its words mark the tag, so the edge needn't be 3:1; a picked tag's border is. |
+| `--tag-group-border` | `border` | A tag's border: the light one a field and an outline Badge have. Its words mark the tag, so the edge needn't be 3:1; a picked tag's border is. |
 | `--tag-group-bg-hover` | `fill-secondary` | A tag that can be picked, under the pointer. A picked tag keeps its own colors, as a pressed ToggleButton does. |
 | `--tag-group-bg-pressed` | `fill` | A tag that can be picked, while it's held down, one step past bg-hover. |
 | `--tag-group-bg-selected` | `accent-subtle` | A picked tag's background. |
@@ -109,7 +109,7 @@ Each is an optional override: set it on the page, a container or one TagGroup. T
 | `--tag-group-focus-ring` | `fg-accent` | The focus ring around the focused tag. |
 | `--tag-group-more` | `fg-accent` | The Show more and Show less button's words (4.5:1 on the page). |
 | `--tag-group-icon` | `fg-tertiary` | A tag's leading icon (decorative; the words name the tag). |
-| `--tag-group-border-disabled` | `separator-strong` | Disabled: the edge. |
+| `--tag-group-border-disabled` | `border` | Disabled: the edge. |
 | `--tag-group-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 
 **Radius**

@@ -141,7 +141,7 @@ Each is an optional override: set it on the page, a container or one Chart. The 
 | `--chart-series-7` | `violet` | Series 7's line, markers and bars. Unset, the system color violet. |
 | `--chart-series-8` | `pink` | Series 8's line, markers and bars. Unset, the system color pink. |
 | `--chart-grid-line` | `separator` | The grid lines: separator. |
-| `--chart-axis-line` | `separator-strong` | The zero line, the baseline and the hover cursor: separator-strong, soft as the grid is; the labels and the marks carry the values. |
+| `--chart-axis-line` | `border` | The zero line, the baseline and the hover cursor: border, soft as the grid is; the labels and the marks carry the values. |
 | `--chart-label-text` | `fg-secondary` | The axis labels and the legend: fg-secondary (4.5:1 on the surface). |
 | `--chart-separator` | `bg` | The ring around markers and bars and the marks in a bar's pattern: the color behind the chart, so each series has 3:1 against it. Unset, it takes the fill behind (--surface-behind, which the page and every surface set), else bg. |
 | `--chart-focus-ring` | `fg-accent` | The ring around a focused point or bar. |

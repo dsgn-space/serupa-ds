@@ -142,7 +142,7 @@ Each is an optional override: set it on the page, a container or one stepper. Th
 | Token | Default | Use |
 | --- | --- | --- |
 | `--stepper-indicator-bg` | `bg-raised` | An upcoming step's circle. |
-| `--stepper-indicator-border` | `separator-strong` | An upcoming step's ring: soft by design, under 3:1 (its number carries the step). |
+| `--stepper-indicator-border` | `border` | An upcoming step's ring: soft by design, under 3:1 (its number carries the step). |
 | `--stepper-indicator-text` | `fg-secondary` | An upcoming step's number. |
 | `--stepper-wash-pressed` | `fg` | The color washed over a step's indicator while its head is held down, at layer-pressed strength. |
 | `--stepper-bg-active` | `accent` | The current and completed steps' circle. |
@@ -154,7 +154,7 @@ Each is an optional override: set it on the page, a container or one stepper. Th
 | `--stepper-warning-text` | `fg-warning` | The mark on it. |
 | `--stepper-title-color` | `fg` | Step titles. |
 | `--stepper-description-color` | `fg-secondary` | The line under a title, and "Optional". |
-| `--stepper-connector` | `separator-strong` | The line to an upcoming step. |
+| `--stepper-connector` | `border` | The line to an upcoming step. |
 | `--stepper-connector-complete` | `accent` | The line after a completed step. |
 | `--stepper-focus-ring` | `fg-accent` | A clickable step's keyboard focus ring. |
 | `--stepper-edge-active` | `accent` | The current and complete steps' edge and the complete connector's: the fill's own color |

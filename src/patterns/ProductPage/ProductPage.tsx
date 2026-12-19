@@ -252,7 +252,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
               <Field key={o.id} group label={o.label} required error={missing.includes(o.id) ? `Choose a ${o.label.toLowerCase()}.` : undefined}>
                 <RadioGroup name={`option-${o.id}`} variant="card" orientation="horizontal" value={picked[o.id] ?? null} onValueChange={(v) => pick(o.id, String(v))}>
                   {o.choices.map((c) => <Radio key={c.value} value={c.value} disabled={!!c.soldOut} description={c.soldOut ? 'Sold out' : undefined}>
-                    {c.swatch ? <span aria-hidden="true" className="inline-block size-4 me-2 align-text-bottom rounded-full border border-separator-strong" style={{ backgroundColor: c.swatch }} /> : null}{c.label}
+                    {c.swatch ? <span aria-hidden="true" className="inline-block size-4 me-2 align-text-bottom rounded-full border border-border" style={{ backgroundColor: c.swatch }} /> : null}{c.label}
                   </Radio>)}
                 </RadioGroup>
               </Field>

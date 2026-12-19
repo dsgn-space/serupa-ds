@@ -55,12 +55,12 @@ Drawn from the `Alphanumeric` story.
 
 | State | Look |
 | --- | --- |
-| Rest | A row of `field` boxes with a 1px `separator-strong` and 6px corners |
-| Hover | the `fill-secondary` layer over every box |
+| Rest | A row of `field` boxes with a 1px `border` and 6px corners |
+| Hover | every box's edge darkens to `border-strong`; invalid boxes keep their `danger` edge |
 | Focus | The box the caret is in takes the `focus-ring` color on its border and a ring hugging it (2px in all), and an empty one shows a caret line, steady under reduced motion; a visible outline in forced-colors mode |
 | Invalid | `danger` borders, and a `danger` ring on the box with the caret |
 | Read-only | `fill-secondary` boxes, no hover change; still focusable |
-| Disabled | `fill-secondary` boxes, `separator-strong` edges and `fg-muted`, `not-allowed` cursor |
+| Disabled | `fill-secondary` boxes, `border` edges and `fg-muted`, `not-allowed` cursor |
 
 ## Accessibility
 
@@ -74,7 +74,7 @@ Drawn from the `Alphanumeric` story.
 | Arrows, Home, End | Nothing: the caret stays after the last character |
 | Ctrl+V / Cmd+V | Pastes a code into every box at once |
 
-- **Contrast:** the characters read 4.5:1 on the boxes, and the focus ring and danger border 3:1 on the surface, in every theme (`PinInput.test.tsx`). The resting border is soft on purpose (`separator-strong`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
+- **Contrast:** the characters read 4.5:1 on the boxes, and the focus ring and danger border 3:1 on the surface, in every theme (`PinInput.test.tsx`). The resting border is soft on purpose (`border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
 - **Target size:** the boxes are at least 24px, and the field under them takes a press anywhere on the row (WCAG 2.5.8).
 - **What's still yours:** say how many characters the code has, and where it was sent, in the label or hint. Don't put a time limit on it that people can't extend (WCAG 2.2.1).
 
@@ -104,12 +104,12 @@ Each is an optional override: set it on the page, a container or one PinInput. T
 | --- | --- | --- |
 | `--pin-input-bg` | `fill-quaternary` | A box's background. |
 | `--pin-input-text` | `fg` | The characters (4.5:1 on bg). |
-| `--pin-input-border` | `separator-strong` | A box's border: a soft line by design, under 3:1 as a field's border is. |
-| `--pin-input-bg-hover` | `fill-secondary` | The layer laid over the field on hover, as over every neutral item: fill-secondary. |
+| `--pin-input-border` | `border` | A box's border: a soft line by design, under 3:1 as a field's border is. |
+| `--pin-input-border-hover` | `border-strong` | The border under the pointer: a step past border. An invalid field keeps its danger border. |
 | `--pin-input-focus-ring` | `fg-accent` | The border and ring of the box the caret is in. |
 | `--pin-input-invalid` | `danger` | Every box's border when invalid (3:1 on the surface). |
 | `--pin-input-bg-readonly` | `fill-secondary` | The boxes' background when read-only or disabled. |
-| `--pin-input-border-disabled` | `separator-strong` | Disabled: the edge. |
+| `--pin-input-border-disabled` | `border` | Disabled: the edge. |
 | `--pin-input-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--pin-input-radius` | `radius-control` | A box's corners (6px). |
 | `--pin-input-box-sm` | `control-height-sm` | A box's width and height, size="sm" (24px). |

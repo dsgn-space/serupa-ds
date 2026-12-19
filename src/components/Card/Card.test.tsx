@@ -169,7 +169,7 @@ describe('Card', () => {
     for (const th of THEMES.filter((t) => t.endsWith('-dark'))) {
       document.documentElement.setAttribute('data-theme', th);
       expect([th, css(el('fe')).backgroundColor]).toEqual([th, color('var(--fill-quaternary)')]);
-      expect(contrast(color('var(--separator-strong)'), css(el('fel')).backgroundColor), th).toBeGreaterThanOrEqual(1.5);
+      expect(contrast(color('var(--border)'), css(el('fel')).backgroundColor), th).toBeGreaterThanOrEqual(1.5);
       expect([th, css(el('fd')).backgroundColor]).toEqual([th, color('var(--fill-quaternary)')]);
     }
     document.documentElement.setAttribute('data-theme', 'blue-light');
@@ -295,7 +295,7 @@ describe('Card', () => {
 
   test('hover: a border-strong border', async () => {
     await render(<Card id="lnk" href="#here"><CardHeader title="Atlas" description="Updated" /></Card>);
-    const before = css(el('lnk')).borderTopColor, strong = color('var(--separator-strong)');
+    const before = css(el('lnk')).borderTopColor, strong = color('var(--border)');
     expect(before).not.toBe(strong);
     await userEvent.hover(el('lnk'));
     await expect.poll(() => css(el('lnk')).borderTopColor).toBe(strong);
@@ -375,7 +375,7 @@ describe('Card', () => {
     await render(<Card id="pc" href="#pc"><CardHeader title="Atlas" description="Due Friday" /><CardFooter><Button id="pb">Save</Button></CardFooter></Card>);
     const desc = () => [...el('pc').querySelectorAll<HTMLElement>('*')].find((n) => !n.children.length && n.textContent === 'Due Friday')!;
     const look = () => [/gradient/.test(css(el('pc')).backgroundImage), css(el('pc')).borderTopColor, css(desc()).color, css(el('pc')).scale.replace('none', '1')];
-    expect(await press(el('pc'), look, { x: 8, y: 8 })).toEqual([true, color('var(--separator-strong)'), color('var(--fg-secondary)'), '1']);
+    expect(await press(el('pc'), look, { x: 8, y: 8 })).toEqual([true, color('var(--border)'), color('var(--fg-secondary)'), '1']);
     expect((await press(el('pb'), look))[0]).toBe(false);
     history.replaceState(null, '', location.pathname + location.search);   // the press followed #pc; the next pass starts clean
   });

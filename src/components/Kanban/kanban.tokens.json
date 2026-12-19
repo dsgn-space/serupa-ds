@@ -64,7 +64,7 @@
       },
       "target-border": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "The edge of the column a moving card would land in: light and neutral, since the dashed slot shows the place.",
         "$extensions": {
           "com.serupa": {

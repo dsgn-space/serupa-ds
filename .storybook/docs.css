@@ -25,7 +25,7 @@ html, body { background-color: var(--bg); }
 :is(.sbdocs-content pre:not(.docs-story *), .docblock-source) .token:is(.comment, .prolog, .doctype) { color: var(--fg-secondary, var(--fg-muted)) !important; }
 [data-theme$="-dark"] .docblock-argstable :is(tbody, tr, td, th) { background-color: var(--bg-raised) !important; color: var(--fg) !important; border-color: var(--separator) !important; }
 [data-theme$="-dark"] .docblock-argstable tbody { box-shadow: 0 0 0 1px var(--separator) !important; }
-[data-theme$="-dark"] .docblock-argstable :is(input, textarea, select, button) { background-color: var(--fill-quaternary); color: var(--fg); border-color: var(--separator-strong); }
+[data-theme$="-dark"] .docblock-argstable :is(input, textarea, select, button) { background-color: var(--fill-quaternary); color: var(--fg); border-color: var(--border); }
 [data-theme$="-dark"] .docblock-argstable td span:not(label span, [title="Required"]) { background-color: transparent !important; border-color: var(--separator) !important; color: var(--fg-muted) !important; }   /* type chips; not the boolean and radio controls, whose spans show the selected value, or the required mark */
 /* The boolean switch: a light chip for the chosen half and 50%-alpha dark text for the other, which vanishes on a
    dark page. Here the track is surface-muted, the chosen half a raised surface chip, both in readable text. */

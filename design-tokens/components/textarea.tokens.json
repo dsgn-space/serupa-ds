@@ -34,7 +34,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "Border",
         "$extensions": {
           "com.serupa": {
@@ -42,13 +42,13 @@
           }
         }
       },
-      "bg-hover": {
+      "border-hover": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The layer laid over the field on hover, as over every neutral item: fill-secondary.",
+        "$value": "{color.border-strong}",
+        "$description": "The border under the pointer: a step past border. An invalid field keeps its danger border.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--textarea-bg-hover"
+            "cssVar": "--textarea-border-hover"
           }
         }
       },
@@ -114,7 +114,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {

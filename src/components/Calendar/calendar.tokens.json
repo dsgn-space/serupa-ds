@@ -14,7 +14,7 @@
       },
       "menu-border": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "The Month and Year menus' border (`monthYearPicker`).",
         "$extensions": {
           "com.serupa": {

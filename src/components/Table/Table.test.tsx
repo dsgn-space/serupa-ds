@@ -388,7 +388,7 @@ describe('Table', () => {
       for (const [name, fg, on] of pairs) { const r = contrast(fg, on); n++; if (r < 4.5) low.push(`${th} ${name}: ${r.toFixed(2)}`); }
       // A TableSelectCell's unchecked box, on a shaded row: the field border is soft by design, under 3:1 on purpose
       // (Checkbox README, Accessibility), so it's held to 1.3:1, where it still shows.
-      const box = contrast('var(--separator-strong)', shaded); n++;
+      const box = contrast('var(--border)', shaded); n++;
       if (box < 1.3) low.push(`${th} checkbox outline on a shaded row: ${box.toFixed(2)}`);
     }
     still.remove();

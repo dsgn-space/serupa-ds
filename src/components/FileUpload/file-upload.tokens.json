@@ -14,7 +14,7 @@
       },
       "zone-border": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "The drop area's dashed outline: a field's edge; under the pointer the hover fill is laid over the area (zone-bg-hover). Its words and the Choose button mark it, as a field's label does.",
         "$extensions": {
           "com.serupa": {
@@ -144,7 +144,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.separator-strong}",
+        "$value": "{color.border}",
         "$description": "Disabled: the edge.",
         "$extensions": {
           "com.serupa": {

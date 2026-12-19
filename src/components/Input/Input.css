@@ -12,12 +12,12 @@
   --srp-input-h: var(--input-height-md, var(--control-height-md));
   --srp-input-px: var(--input-padding-x-md, var(--spacing-3));
   --srp-input-icon: var(--input-icon-size-md, var(--spacing-4));
-  --srp-input-bd: var(--input-border, var(--separator-strong));
+  --srp-input-bd: var(--input-border, var(--border));
   --srp-input-ring: var(--input-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
   display: inline-flex; align-items: center; gap: var(--input-gap, var(--spacing-2));
   box-sizing: border-box; width: var(--sizing-full); min-width: var(--spacing-0); height: var(--srp-input-h);
   padding: var(--spacing-0) var(--srp-input-px);
-  background: linear-gradient(var(--srp-input-layer, transparent) 0 0), var(--input-bg, var(--fill-quaternary)); color: var(--input-text, var(--fg));
+  background: var(--input-bg, var(--fill-quaternary)); color: var(--input-text, var(--fg));
   border: var(--input-border-width, var(--border-width-1)) solid var(--srp-input-bd);
   border-radius: var(--input-radius, var(--radius-control));
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height);
@@ -52,7 +52,7 @@
   font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; -webkit-user-select: none; user-select: none;
 }
 .srp-input__count--full { color: var(--input-count-full, var(--fg)); }
-@media (hover: hover) { .srp-input:hover:not([data-disabled], :has(.srp-input__field:disabled), [data-readonly], :focus-within) { --srp-input-layer: var(--input-bg-hover, var(--fill-secondary)); } }
+@media (hover: hover) { .srp-input:hover:not([data-disabled], :has(.srp-input__field:disabled), [data-readonly], :focus-within) { --srp-input-bd: var(--input-border-hover, var(--border-strong)); } }
 /* Focus: the border and a ring hugging it take the focus color (2px in all), and a transparent outline that
    forced-colors mode draws, since box-shadow rings disappear there. The ring shows at once (it fades only on the
    way out), so focus is never late, and a field a popup focuses as it opens doesn't animate on its first frame. */
@@ -66,7 +66,7 @@
 /* Read-only: zinc-500 gray text (placeholder, affix, count) is 4.4:1 on the zinc-100 fill, so it reads text-secondary. */
 .srp-input:where([data-readonly]) { background: var(--input-bg-readonly, var(--fill-secondary)); --fg-tertiary: var(--input-placeholder-readonly, var(--fg-secondary)); }
 /* Disabled by the prop, or by a <fieldset disabled> around it (the native field follows that on its own). */
-.srp-input:where([data-disabled]), .srp-input:where(:has(.srp-input__field:disabled)) { --srp-input-bd: var(--input-border-disabled, var(--separator-strong)); background: var(--input-bg-readonly, var(--fill-secondary)); color: var(--input-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
+.srp-input:where([data-disabled]), .srp-input:where(:has(.srp-input__field:disabled)) { --srp-input-bd: var(--input-border-disabled, var(--border)); background: var(--input-bg-readonly, var(--fill-secondary)); color: var(--input-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-input:where([data-disabled]) .srp-input__field, .srp-input__field:where(:disabled) { cursor: var(--cursor-disabled); }
 /* iOS Safari zooms the page into a focused field whose text is under 16px, and stays zoomed. There the field's
    own text is 16px; the box keeps its height. (maximum-scale=1 would stop the zoom but also pinch zoom: WCAG 1.4.4.) */
