@@ -154,9 +154,10 @@ const isFile = (f) => f.startsWith(out) && fs.existsSync(f) && fs.statSync(f).is
 // While true, the built files answer 404, as an old version's do once a new one is live, until the browser asks for a
 // page again (which, on the host, would be the new version's, naming its own files).
 let gone = false;
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   const at = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/(.)\/$/, '$1');
-  if (gone && !at.startsWith('/assets/')) gone = false;
+  // The new version's page takes a moment to arrive, as it does from the host: the old page stays on screen meanwhile.
+  if (gone && !at.startsWith('/assets/')) { gone = false; await new Promise((r) => setTimeout(r, 500)); }
   if (gone) {
     res.writeHead(404, { 'content-type': 'text/html' });
     fs.createReadStream(path.join(out, '404.html')).pipe(res);
@@ -682,18 +683,29 @@ if (!only || only.has('Accordion')) {
 
 // A tab opened before a new version went live asks for files the host no longer has (each version's files are named by
 // their content) as soon as it moves to another page: it loads the page again, the new version's, rather than saying
-// "Something went wrong".
-{
+// "Something went wrong", even for a moment while the new version's page is on its way (it flashed over the whole page,
+// 19 December 2026). From the front page, and from a docs page to another.
+for (const [from, to] of [['/', '/getting-started'], ['/components/button', '/components/badge']]) {
   const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
-  const failed = await openUrl(page, base + '/') || await ready(page, false);
+  // Whether the error showed at any moment, kept in the tab's session storage, which outlives the reload.
+  await page.addInitScript(() => {
+    // An error boundary's message, not the words: a page's own text can say "couldn’t load" (Badge's changes do).
+    const said = () => {
+      const shown = document.querySelector('[data-component="error-boundary"]');
+      if (shown && !sessionStorage.getItem('serupa-test-broke')) sessionStorage.setItem('serupa-test-broke', `${location.pathname}: ${shown.textContent}`);
+    };
+    new MutationObserver(said).observe(document, { childList: true, subtree: true, characterData: true });
+  });
+  const failed = await openUrl(page, base + from) || await ready(page, false);
   gone = true;
-  await page.evaluate(() => /** @type {HTMLAnchorElement} */ (document.querySelector('a[href$="/getting-started"]')).click());
+  await page.evaluate((to) => /** @type {HTMLAnchorElement} */ (document.querySelector(`a[href$="${to}"]`)).click(), to);
   const shown = failed || await ready(page, true);
   const broken = await page.evaluate(() => document.body.textContent?.includes('Something went wrong'));
+  const flashed = await page.evaluate(() => sessionStorage.getItem('serupa-test-broke'));
   gone = false;
-  t('a page still opens when the version it was loaded from is gone (it loads the new one)', !shown && !broken,
-    shown || 'it says "Something went wrong"');
+  t(`a page still opens when the version it was loaded from is gone (it loads the new one), ${from} to ${to}`, !shown && !broken && !flashed,
+    shown || (broken ? 'it says "Something went wrong"' : `it flashes an error before the new version's page arrives, on ${flashed}`));
   await context.close();
 }
 
