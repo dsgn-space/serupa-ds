@@ -474,6 +474,13 @@ await inParallel(opened, workers, async (p, w) => {
     const found = await w.page.evaluate(() => [...document.querySelectorAll('[role="option"]')].map((o) => o.firstChild?.textContent?.trim() || o.textContent.trim()));
     if (!found.some((f) => f.startsWith(page))) missed.push(`"${query}" lists ${found.slice(0, 3).join(', ') || 'nothing'}, not ${page}`);
   }
+  // A page that names the word as what it is about comes before one whose summary only mentions it (Gemini's site
+  // review, 19 December: "install" listed CodeBlock above Getting started).
+  for (const [query, page] of [['install', 'Getting started']]) {
+    await w.page.keyboard.press('ControlOrMeta+A'); await w.page.keyboard.type(query); await w.page.waitForTimeout(150);
+    const first = await w.page.evaluate(() => { const o = document.querySelector('[role="option"]'); return o ? o.firstChild?.textContent?.trim() || o.textContent.trim() : ''; });
+    if (!first.startsWith(page)) missed.push(`"${query}" lists ${first || 'nothing'} first, not ${page}`);
+  }
   await w.page.keyboard.press('Escape');
   t('the search finds a page by its other names, by words in any order and past a typo', !missed.length, missed.join('; '));
 }

@@ -7,7 +7,7 @@ import * as Stories from '../src/internal/provider.stories';
 
 {/* description: Show the components in another language and locale with SerupaProvider: one locale for the words, dates, numbers and direction, language packs, plurals, the pseudo-locale, writing copy that translates, server rendering and right to left. */}
 
-# Localization and app settings
+# Localization
 
 `<SerupaProvider>` gives every component inside it a locale, the words the components say on their own, and extra icons. It's React context, so it reaches client components from a server layout, differs between concurrent server requests, and can change for one part of a page.
 
@@ -30,7 +30,9 @@ export default function RootLayout({ children }) {
 | `locale` | Every component that writes a date, time or number. Calendar, DatePicker, DateRangePicker and TimePicker: how dates and times are written and typed, month and weekday names, the first day of the week. NumberInput: how numbers are typed and shown. FormattedNumber, Meter, Progress, Badge counts, Pagination's page numbers, Stepper's step numbers, Input and Textarea's character counts, and ColorPicker's values: the locale's digits and signs. RelativeTime: "3 hari yang lalu". PhoneInput: country names. `useCollator`: how text sorts. Default: the browser's. A tag with an underscore, such as `en_US` from a server's `LANG`, is read as `en-US`; one Intl can't read at all is skipped for the browser's, with a warning in development, so a bad locale never breaks the page. |
 | `languages` | Language packs to take the words from by `locale`, so one setting switches the words with the dates, numbers and direction (below). |
 | `labels` | The built-in words: close and dismiss buttons, loading text, pagination, date and time buttons, file upload text and so on (the `SerupaLabels` type lists every key). Pass `idLabels` for Indonesian, or only the keys you want to change. |
-| `icons` | Icons that work by name inside it, in the shape `registerIcons` takes. |
+| `icons` | Icons that work by name inside it, in the shape [`registerIcons`](?path=/docs/foundations-icons--docs) takes. |
+| `platform` | Kbd's key names, ⌘ or Ctrl: `'apple'` or `'other'`. Set it from the request (the `User-Agent` or `Sec-CH-UA-Platform` header) so the server writes the right keys and nothing changes on hydration. Default: found on the device after it mounts. |
+| `size` | The size of every Button and field inside that doesn't set its own (`'sm'`, `'md'` or `'lg'`), as on a dense admin screen. A control's own size, or a group's, still wins. Default: each control's own, `md`. |
 
 ## Language packs
 
@@ -59,7 +61,7 @@ Packs ship for English (`en`, the default), Indonesian (`id`, the same words as 
 - **risks overflow**: a short control word (16 characters or fewer in English) that grows past 24 characters and three times its English length;
 - **translates one term two ways**: the same English text gets the same words everywhere in a pack, unless it has its own sense there (a step that is "Done" beside a "Done" button).
 
-The words were also compared with the terms established design systems and operating systems use in each language. No pack has yet been read by a native speaker working with this package. The 11 added last (Bengali, Thai, Persian, Hebrew, Czech, Romanian, Greek, Hungarian, Danish, Finnish and Norwegian) are in beta until one has, so their words may still change in a minor release. That review matters most for the right-to-left Persian and Hebrew, then Bengali and Thai, whose scripts and counting words differ most from English. If you speak one of these languages, a correction is welcome as an issue or a pull request.
+The words were also compared with the terms established design systems and operating systems use in each language. No pack has yet been read by a native speaker working with this package. The 11 added last (Bengali, Thai, Persian, Hebrew, Czech, Romanian, Greek, Hungarian, Danish, Finnish and Norwegian) are in beta until one has, so their words may still change in a minor release. That review matters most for the right-to-left Persian and Hebrew, then Bengali and Thai, whose scripts and counting words differ most from English. If you speak one of these languages, a correction is welcome as a pull request ([Contributing](https://github.com/dsgn-space/serupa-ds/blob/main/CONTRIBUTING.md)).
 
 ## One locale for everything
 
@@ -137,10 +139,10 @@ The words in a component come from its labels, in every language the package shi
 - **Counts go through `plural()`.** Never `n + ' item' + (n === 1 ? '' : 's')`: it is wrong in every language with more or fewer forms than English.
 - **Let the locale write numbers, dates, money and lists.** `Intl.NumberFormat`, `Intl.DateTimeFormat` and `Intl.ListFormat` with `useLocale()`, never a hand-built "Rp" + amount or "A, B and C".
 - **One key for each meaning.** The same English word can be two words elsewhere: "Open" the verb is "Buka", "Open" the status is "Terbuka". Give each its own key, so one change doesn't break the other.
-- **Say where each word appears.** A short comment above the key ("the button that closes a dialog") is what a translator works from. The comments in the components' `labels.ts` files are shown with every word on the Content and voice page.
+- **Say where each word appears.** A short comment above the key ("the button that closes a dialog") is what a translator works from. The comments in the components' `labels.ts` files are shown with every word on the [Content and voice](?path=/docs/foundations-content-and-voice--docs) page.
 - **Leave room.** Don't give text a fixed width or height; let it wrap. Check with the pseudo-locale.
 - **No words in images, icons alone or CSS `content`.** They can't be translated or read out.
-- **Plain words.** No idioms, puns or abbreviations a translator has to guess at. Content and voice lists the terms to use for each act, one word for one thing, in English and Indonesian.
+- **Plain words.** No idioms, puns or abbreviations a translator has to guess at. [Content and voice](?path=/docs/foundations-content-and-voice--docs) lists the terms to use for each act, one word for one thing, in English and Indonesian.
 
 ## Adding a language
 
@@ -178,7 +180,7 @@ export default async function RootLayout({ children }) {
 
 ## In your own components
 
-`useSerupa()` gives the nearest provider's settings (`locale`, `labels`, `icons`, `platform`), and `useLocale(own?)` the locale the components use: `own` when given, else the provider's, else the browser's, always one Intl can read (`en_US` comes back as `en-US`). Use them so your components follow the same settings, for example `date.toLocaleDateString(useLocale())`. `announce(text)` says text through the same live regions the components use.
+`useSerupa()` gives the nearest provider's settings (`locale`, `labels`, `icons`, `platform`), and `useLocale(own?)` the locale the components use: `own` when given, else the provider's, else the browser's, always one Intl can read (`en_US` comes back as `en-US`). Use them so your components follow the same settings, for example `date.toLocaleDateString(useLocale())`. `announce(text)` says text through the same live regions the components use. [Hooks and helpers](?path=/docs/guides-hooks-and-helpers--docs) has the rest.
 
 ## Right to left
 

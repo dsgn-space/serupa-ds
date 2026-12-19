@@ -13,14 +13,14 @@ People wait best when they can see that something is happening and, where you kn
 | Content arriving whose layout you know, such as a list, a card or a profile | [Skeleton](?path=/docs/components-feedback-skeleton--docs), shaped like what's coming |
 | A result whose length you can't tell, such as a search | [Loader](?path=/docs/components-feedback-loader--docs) (a ring or dots) where the result will appear |
 | Something you can measure, such as an upload, an import or an export | [Progress](?path=/docs/components-feedback-progress--docs), with the value |
-| An action someone just clicked, such as Save or Send | The [Button](?path=/docs/components-actions-button--docs)'s own `loading` |
+| An action someone just selected, such as Save or Send | The [Button](?path=/docs/components-actions-button--docs)'s own `loading` |
 | A form or editor saving as people type | [SaveStatus](?path=/docs/components-feedback-savestatus--docs) |
 | Work that carries on in the background after people move on | A [Toast](?path=/docs/components-feedback-toast--docs) from `toast.promise`, replaced by its result |
 | The next page of a long list | [LoadMore](?path=/docs/components-navigation-loadmore--docs) |
 
 ## Timing
 
-- **300ms before it shows.** A Loader, and a Button's spinner, wait 300ms before appearing. Most requests finish sooner, so nothing flashes on and off. Use `delay={0}` only where the wait is sure to be long.
+- **300ms before it shows.** A Loader, and the spinner of a Button whose `onClick` returns a promise, wait 300ms before appearing (a `loading` you set shows at once). Most requests finish sooner, so nothing flashes on and off. Use `delay={0}` only where the wait is sure to be long.
 - **500ms once it shows.** Once a loader is showing, it stays at least 500ms, so work ending at 320ms doesn't flash a spinner for 20ms. For this to work, keep the Loader mounted and pass `loading={false}` when the work ends, rather than removing it.
 - **Past 10 seconds, show how far it has got.** People give up on a ring that turns for longer than about 10 seconds. Use [Progress](?path=/docs/components-feedback-progress--docs) with a value, count the items when the work goes one by one ("12 of 40 files"), give the time left when you can estimate it, and offer Cancel when stopping is safe.
 - **Keep the space.** A loader, a skeleton and a loading button keep the size of what they stand for, so nothing on the page jumps when the content arrives.
@@ -38,7 +38,7 @@ Each data view has its loading and failed states worked out, so the rows keep th
 - **A `loading` prop with placeholders:** [Table](?path=/docs/components-content-table--docs) (with TableLoadingRows), [List](?path=/docs/components-content-list--docs) (with ListLoadingItems), [DataGrid](?path=/docs/components-content-datagrid--docs), [Chart](?path=/docs/components-data-display-chart--docs) and [Kanban](?path=/docs/components-content-kanban--docs). Set `loading`, and name the wait in `loadingLabel` where there is one.
 - **A recipe in the README:** [DescriptionList](?path=/docs/components-content-descriptionlist--docs), [Timeline](?path=/docs/components-data-display-timeline--docs) and [TreeView](?path=/docs/components-navigation-treeview--docs), with skeletons sized to their text.
 
-Each one's "Loading and failed" story shows both states.
+Each one's "Loading and failed" story (or "Loading, empty and failed") shows the states.
 
 ## When the wait fails
 
