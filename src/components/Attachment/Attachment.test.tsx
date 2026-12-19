@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, contrast, css, splitWords, withMotion } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, splitWords, withMotion } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { labels as deLabels } from '../../labels/de';
@@ -104,7 +104,17 @@ describe('Attachment', () => {
     await render(<Attachment id="fade" name="Q3.xlsx" href="/files/q3" />);
     const a = page.getByRole('link', { name: /Q3\.xlsx/ }).element();
     const s = withMotion(() => [css(a).transitionProperty, css(a).transitionDuration]);
-    expect(s).toEqual(['color', '0.15s']);
+    expect(s).toEqual(['color, text-decoration-color', '0.15s, 0.15s']);
+  });
+
+  test('a linked name is underlined as a Link is: a softer 40% of its color at rest, the full color at 1px on hover', async () => {
+    await render(<Attachment id="soft" name="Q3.xlsx" href="/files/q3" />);
+    const a = page.getByRole('link', { name: /Q3\.xlsx/ }).element();
+    const look = () => [css(a).textDecorationColor, css(a).textDecorationThickness];
+    expect(look()).toEqual([color('color-mix(in srgb, var(--fg-accent) 40%, transparent)'), '1px']);
+    await userEvent.hover(a);
+    await expect.poll(look).toEqual([css(a).color, '1px']);
+    await userEvent.hover(document.body, { position: { x: 5, y: 600 } });
   });
 
   test('href makes the name a link named by the file and described by its kind and size; download passes through', async () => {

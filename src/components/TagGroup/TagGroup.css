@@ -58,10 +58,11 @@
 .srp-tag-group__more {
   margin: var(--spacing-0); padding: var(--spacing-0); border: var(--spacing-0); background: transparent; color: var(--tag-group-more, var(--fg-accent)); font: inherit; font-size: var(--text-sm); line-height: var(--text-sm--line-height);
   text-decoration: underline; text-decoration-thickness: var(--decoration-1); text-underline-offset: var(--underline-offset-2); cursor: var(--cursor-interactive); touch-action: manipulation;
+  text-decoration-color: color-mix(in srgb, currentColor calc(var(--link-underline-soft, 0.4) * 100%), transparent);
 }
-/* Show more is underlined as a link is (1px, 2px below the words), and answers a pointer as one does: primary-hover, and the underline thickens to 2px. */
-@media (hover: hover) { .srp-tag-group__more:hover { text-decoration-thickness: var(--decoration-2); } }
-.srp-tag-group__more { transition: color var(--motion-hover) var(--ease-move); }   /* fades as a Link does */
+/* Show more is underlined as a link is (1px, 2px below the words, softer than the text), and answers a pointer as one does: the underline takes the full color. */
+@media (hover: hover) { .srp-tag-group__more:hover { text-decoration-color: currentColor; } }
+.srp-tag-group__more { transition: color var(--motion-hover) var(--ease-move), text-decoration-color var(--motion-hover) var(--ease-move); }   /* fades as a Link does */
 @media (prefers-reduced-motion: reduce) { .srp-tag-group__more { transition: none; } }
 .srp-tag-group__more:focus-visible { outline: var(--focus-ring-width) solid var(--tag-group-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 @media (forced-colors: active) { .srp-tag-group__tag { border-color: CanvasText; } .srp-tag-group__tag:where([data-selected]) { border-width: var(--border-width-2); } }

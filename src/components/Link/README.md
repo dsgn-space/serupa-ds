@@ -84,13 +84,14 @@ Each is an optional override: set it on the page, a container or one link. The l
 <!-- token-table:start (made from link.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--link-text` | `fg-accent` | tone="primary" text and underline (4.5:1 on surface). |
+| `--link-text` | `fg-accent` | tone="primary" text, and the underline on hover (4.5:1 on surface). |
 | `--link-focus-ring` | `fg-accent` | The keyboard focus ring. |
 | `--link-on-dark` | `white` | surface="dark": the link, its hover and its focus ring over dark media. |
 | `--link-on-light` | `black` | surface="light": the link, its hover and its focus ring over light media. |
 | `--link-thickness` | `decoration-1` | The underline's thickness (1px). |
-| `--link-thickness-hover` | `decoration-2` | The underline's thickness on hover (2px). |
+| `--link-thickness-hover` | `decoration-1` | The underline's thickness on hover (1px, the same as at rest: hover darkens the underline instead). Raise it to thicken the underline on hover. |
 | `--link-offset` | `underline-offset-2` | The gap between the text and the underline (2px). |
 | `--link-icon-gap` | `spacing-0.5` | Space before the new-tab icon of an external link (2px). |
 | `--link-focus-radius` | `radius-inner` | The focus ring's corners (4px). |
+| `--link-underline-soft` | `0.4` | How much of the link's color the underline takes at rest (40%), so it sits softer than the text; on hover it takes the full color. 1 keeps it the text's color. |
 <!-- token-table:end -->

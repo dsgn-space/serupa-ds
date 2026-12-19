@@ -61,18 +61,19 @@
 :where(h1, h2, h3, h4, h5, h6):where(:lang(ja)) { word-break: auto-phrase; }   /* Japanese headings break between phrases */
 :where(p) { text-wrap: pretty; }
 
-/* A bare link (from Markdown, a CMS or plain HTML) looks and behaves like <Link>: its color, underline, offset and
-   hover thickening, read from the same --link-* tokens, so --link-text set on a section reaches both. A long URL
+/* A bare link (from Markdown, a CMS or plain HTML) looks and behaves like <Link>: its color, underline (soft at rest, the full
+   color on hover) and offset, read from the same --link-* tokens, so --link-text set on a section reaches both. A long URL
    wraps instead of widening the page (WCAG 1.4.10). An <a> with no href (an anchor target, a router link before it
    hydrates) can't be focused or followed, so it reads as text. */
 :where(a[href]) {
   color: var(--link-text, var(--fg-accent));
   text-decoration-line: underline; text-decoration-thickness: var(--link-thickness, var(--decoration-1)); text-underline-offset: var(--link-offset, var(--underline-offset-2));
+  text-decoration-color: color-mix(in srgb, currentColor calc(var(--link-underline-soft, 0.4) * 100%), transparent);
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
   overflow-wrap: anywhere;
 }
 :where(td, th) :where(a[href]) { overflow-wrap: break-word; }   /* in a table cell the words stay whole, as for <Link> */
-@media (hover: hover) { :where(a[href]:hover) { text-decoration-thickness: var(--link-thickness-hover, var(--decoration-2)); } }
+@media (hover: hover) { :where(a[href]:hover) { text-decoration-color: currentColor; text-decoration-thickness: var(--link-thickness-hover, var(--decoration-1)); } }
 :where(a:not([href])) { color: inherit; text-decoration: none; }
 
 :where(hr) { border: var(--border-width-0); border-top: var(--border-width-1) solid var(--separator); margin: var(--spacing-0); }

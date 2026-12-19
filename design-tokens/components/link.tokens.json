@@ -5,7 +5,7 @@
       "color": {
         "$type": "color",
         "$value": "{color.fg-accent}",
-        "$description": "tone=\"primary\" text and underline (4.5:1 on surface).",
+        "$description": "tone=\"primary\" text, and the underline on hover (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--link-text"
@@ -56,8 +56,8 @@
       },
       "thickness-hover": {
         "$type": "dimension",
-        "$value": "{typography.decoration-2}",
-        "$description": "The underline's thickness on hover (2px).",
+        "$value": "{typography.decoration-1}",
+        "$description": "The underline's thickness on hover (1px, the same as at rest: hover darkens the underline instead). Raise it to thicken the underline on hover.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--link-thickness-hover"
@@ -95,6 +95,18 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--link-focus-radius"
+          }
+        }
+      }
+    },
+    "state": {
+      "underline-soft": {
+        "$type": "number",
+        "$value": 0.4,
+        "$description": "How much of the link's color the underline takes at rest (40%), so it sits softer than the text; on hover it takes the full color. 1 keeps it the text's color.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--link-underline-soft"
           }
         }
       }

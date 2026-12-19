@@ -1,19 +1,21 @@
 /* ---------------------------------------------------------------
-   Link: inline, underlined (or on hover only), primary or the text's color; the underline thickens on hover.
+   Link: inline, underlined (or on hover only), primary or the text's color; the underline is a softer
+   share of the link's color at rest and takes the full color on hover, at the same thickness.
    Focus: a 2px ring that follows the text across lines. external adds a 1em new-tab icon.
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-link {
   color: var(--link-text, var(--fg-accent)); cursor: var(--cursor-interactive); touch-action: manipulation; border-radius: var(--link-focus-radius, var(--radius-inner));
   text-decoration-line: underline; text-decoration-thickness: var(--link-thickness, var(--decoration-1)); text-underline-offset: var(--link-offset, var(--underline-offset-2));
+  text-decoration-color: color-mix(in srgb, currentColor calc(var(--link-underline-soft, 0.4) * 100%), transparent);
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  transition: color var(--motion-hover) var(--ease-move);
+  transition: color var(--motion-hover) var(--ease-move), text-decoration-color var(--motion-hover) var(--ease-move);
   overflow-wrap: anywhere;
 }
 /* In a table cell the column takes its width from the narrowest the text can go, which anywhere would make one
    letter: the words stay whole there, and a URL longer than the column widens the table, which scrolls. */
 :where(td, th) .srp-link { overflow-wrap: break-word; }
-@media (hover: hover) { .srp-link:hover { text-decoration-thickness: var(--link-thickness-hover, var(--decoration-2)); } }
+@media (hover: hover) { .srp-link:hover { text-decoration-color: currentColor; text-decoration-thickness: var(--link-thickness-hover, var(--decoration-1)); } }
 .srp-link--neutral { color: inherit; }
 /* surface: white (on dark media) or black (on light), whatever the theme, hover and focus ring too. */
 .srp-link--on-dark { --srp-link-ink: var(--link-on-dark, var(--white)); }

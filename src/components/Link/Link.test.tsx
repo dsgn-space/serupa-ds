@@ -8,7 +8,7 @@ import { idLabels } from '../../internal/labels';
 import { SerupaProvider } from '../../internal/provider';
 
 const el = (id: string) => document.getElementById(id) as HTMLAnchorElement;
-const underline = (id: string) => { const s = css(el(id)); return { color: s.color, line: s.textDecorationLine, thickness: s.textDecorationThickness, offset: s.textUnderlineOffset }; };
+const underline = (id: string) => { const s = css(el(id)); return { color: s.color, line: s.textDecorationLine, thickness: s.textDecorationThickness, offset: s.textUnderlineOffset, ink: s.textDecorationColor }; };
 const away = () => userEvent.hover(document.body, { position: { x: 5, y: 600 } });
 const RouterLink = React.forwardRef<HTMLAnchorElement, { to: string } & React.AnchorHTMLAttributes<HTMLAnchorElement>>(function RouterLink({ to, ...p }, ref) {
   return <a {...p} ref={ref} href={'#router' + to} data-router="" />;
@@ -60,20 +60,21 @@ describe('Link', () => {
     expect([e.tagName, e.getAttribute('href'), e.className, e.dataset.component, r.current === e, e.dataset.x, e.target, css(e).display]).toEqual(['A', '#a', 'srp-link extra', 'link', true, 'y', '', 'inline']);
   });
 
-  test('primary, underlined 1px, 2px below the text; on hover the color stays and the underline thickens to 2px', async () => {
+  test('primary, underlined 1px, 2px below the text, the underline a softer 40% of the link\'s color; on hover it turns the full color and stays 1px', async () => {
     await render(<Para />);
     const primary = color('var(--fg-accent)');
-    expect(underline('ldef')).toEqual({ color: primary, line: 'underline', thickness: '1px', offset: '2px' });
+    const soft = color('color-mix(in srgb, var(--fg-accent) 40%, transparent)');
+    expect(underline('ldef')).toEqual({ color: primary, line: 'underline', thickness: '1px', offset: '2px', ink: soft });
     await userEvent.hover(el('ldef'));
-    await expect.poll(() => underline('ldef').thickness).toBe('2px');
-    expect(underline('ldef').color).toBe(primary);
+    await expect.poll(() => underline('ldef').ink).toBe(primary);
+    expect([underline('ldef').color, underline('ldef').thickness]).toEqual([primary, '1px']);
     await away();
   });
 
   test('tone="neutral": the surrounding text\'s color, still underlined', async () => {
     await render(<Para />);
     const s = underline('lneu');
-    expect([s.color, s.line]).toEqual(['rgb(9, 8, 7)', 'underline']);
+    expect([s.color, s.line, s.ink]).toEqual(['rgb(9, 8, 7)', 'underline', color('color-mix(in srgb, rgb(9, 8, 7) 40%, transparent)')]);
   });
 
   test('underline="hover": no underline until hovered', async () => {

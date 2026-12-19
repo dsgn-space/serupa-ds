@@ -143,7 +143,7 @@ describe('TagGroup', () => {
     await render(<SerupaProvider locale="en-US"><TagGroup label="Labels" items={tags} max={2} /></SerupaProvider>);
     const m = page.getByRole('button', { name: /Show/ }).element();
     const s = withMotion(() => [css(m).transitionProperty, css(m).transitionDuration]);
-    expect(s).toEqual(['color', '0.15s']);
+    expect(s).toEqual(['color, text-decoration-color', '0.15s, 0.15s']);
   });
 
   test('one Tab stop: the arrow keys move between tags, Home and End to the ends, and Tab returns to the last tag focused', async () => {
@@ -248,13 +248,13 @@ describe('TagGroup', () => {
     expect(page.getByRole('row').elements()).toHaveLength(2);
   });
 
-  test('"Show more" is underlined as a link is, 1px and 2px below the words, and pointed at keeps its color with a 2px underline', async () => {
+  test('"Show more" is underlined as a link is, 1px and 2px below the words in a softer 40% of its color, and pointed at keeps its color and 1px with the underline in the full color', async () => {
     await render(<Removable max={2} />);
     const more = page.getByRole('button', { name: 'Show more' });
-    const look = () => { const c = css(more.element()); return [c.color, c.textDecorationThickness, c.textUnderlineOffset]; };
-    expect(look()).toEqual([color('var(--fg-accent)'), '1px', '2px']);
+    const look = () => { const c = css(more.element()); return [c.color, c.textDecorationThickness, c.textUnderlineOffset, c.textDecorationColor]; };
+    expect(look()).toEqual([color('var(--fg-accent)'), '1px', '2px', color('color-mix(in srgb, var(--fg-accent) 40%, transparent)')]);
     await more.hover();
-    await expect.poll(look).toEqual([color('var(--fg-accent)'), '2px', '2px']);
+    await expect.poll(look).toEqual([color('var(--fg-accent)'), '1px', '2px', color('var(--fg-accent)')]);
     await userEvent.hover(document.body, { position: { x: 5, y: 600 } });
   });
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'vitest';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 
 let host: HTMLElement | null = null;
 const mount = (html: string) => { host = document.body.appendChild(document.createElement('div')); host.innerHTML = html; return host; };
@@ -12,6 +12,15 @@ describe('base.css: a bare link looks and behaves like Link (PT1)', () => {
     expect([css('bl-a').textDecorationLine, css('bl-a').textDecorationThickness, css('bl-a').textUnderlineOffset]).toEqual(['underline', '1px', '2px']);
     expect(css('bl-a').color).toBe(css('bl-l').color);
     expect([css('bl-tinted').color, css('bl-tl').color]).toEqual(['rgb(1, 2, 3)', 'rgb(1, 2, 3)']);
+  });
+
+  test('the underline is Link\'s softer 40% of the link\'s color at rest, and the full color at 1px on hover', async () => {
+    mount('<p><a id="bl-s" href="#x">Docs</a> <a id="bl-sl" class="srp-link" href="#y">Link</a></p>');
+    expect(css('bl-s').textDecorationColor).toBe(css('bl-sl').textDecorationColor);
+    expect(css('bl-s').textDecorationColor).not.toBe(css('bl-s').color);
+    await userEvent.hover(document.getElementById('bl-s')!);
+    await expect.poll(() => [css('bl-s').textDecorationColor, css('bl-s').textDecorationThickness]).toEqual([css('bl-s').color, '1px']);
+    await userEvent.hover(document.body, { position: { x: 5, y: 600 } });
   });
 
   test('a long URL wraps at 320px instead of widening the page (WCAG 1.4.10), as it does in Link', async () => {
