@@ -14,7 +14,7 @@
 /* Attached, a row that doesn't fit its container wraps as separate buttons instead (ButtonGroup.tsx sets data-wrapped
    and drops the attached class): the buttons keep their size so it can tell, rather than shrinking to ellipses. */
 .srp-button-group--attached > .srp-btn { position: relative; flex-shrink: 0; }
-/* Front to back: focused, then on (pressed), then hovered, so a hovered neighbour never paints over the border line
+/* Front to back: focused, then on (pressed), then hovered, so a hovered neighbor never paints over the border line
    an on toggle shares with it, nor an on one over a focus ring. */
 /* A solid one stays where it is: its border is clear, so it has nothing to show, and in front it would cover the edge
    the next one draws at its start (a split button's divider would vanish while the main half is hovered). */
@@ -32,7 +32,7 @@
 .srp-button-group--attached > .srp-btn:focus-visible { z-index: var(--z-30); }
 /* An outline button's line (--separator) is see-through, so what lies under it shows, and two lines laid one over the
    other make a darker one. A hovered or held button comes to the front, and its darker fill under its line would darken
-   the line it shares with each neighbour, and its top and bottom; so its fill stays inside the border, and under the
+   the line it shares with each neighbor, and its top and bottom; so its fill stays inside the border, and under the
    border it keeps its resting fill, laid as four edge strips. And one that another outline button follows leaves its
    last edge clear, line and strip, so the shared line is the next one's alone: the same color as the outer edge, in
    every theme and every state. (Not its first edge: then its own shadow would show through there.) An on toggle and a
