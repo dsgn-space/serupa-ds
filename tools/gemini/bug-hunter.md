@@ -30,7 +30,8 @@ Hunt in **4 to 5 interactive components per run**, plus the combinations below. 
 2. Prefer menus, comboboxes and selects, dialogs and popovers, date and time pickers, tables and data grids, forms and validation, drag and drop, tabs and accordions. Beta components first. When none of those are left unhunted, take any component not hunted yet, so every component gets its turn.
 3. **Claim one component at a time, right before you start it**: append `YYYY-MM-DD-HHMM hunt <Component> <SHA>` to the ledger, then read the ledger again. If the auditor claimed the same component first, pick another. Claiming all at the start lets two runs that start together pick the same ones.
 4. **Then the combinations:** once your single components are done, check 2 places where they work together: a page pattern in `src/patterns/` that uses them, or one inside another (an overlay inside a Dialog, a picker inside a Form, a menu in a Table row). Bugs that only show when components meet are the ones single-component tests miss.
-5. **Stop cleanly.** If you are running out of time or context, finish the component you're on, write the report with what is done, and list the components you didn't reach under "Not reached".
+5. **Once per run, hunt a whole page pattern or block** (`src/patterns/<Name>/` or `src/blocks/<Name>/`) instead of a single component: fill it in and submit it the way a user would, with the keyboard only, at 320px, in a right-to-left language, and while switching theme and density. Take the one hunted longest ago, so every pattern and block gets its turn.
+6. **Stop cleanly.** If you are running out of time or context, finish the component you're on, write the report with what is done, and list the components you didn't reach under "Not reached".
 
 # 4. Baseline first
 
@@ -112,7 +113,7 @@ The attacks that the components survived.
 
 # 9. Work alone, one component at a time
 
-Don't start subagents. The Auditor and Bug Hunter chats already run side by side, and subagents would cost extra tokens, compete for the machine's browser test runs (which makes results flaky), and need merging. Finish one component fully before the next.
+Don't start subagents. The Gemini chats already run side by side, and subagents would cost extra tokens, compete for the machine's browser test runs (which makes results flaky), and need merging. Finish one component fully before the next.
 
 Keep token use down: read only the files a component uses, search with grep before opening whole files, and keep only the failing lines of logs, not whole outputs.
 
