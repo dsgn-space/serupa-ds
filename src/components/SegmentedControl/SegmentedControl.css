@@ -38,8 +38,9 @@
    (GL1; scale stretched them): for the slide it covers both segments at once (SegmentedControl.tsx), drawn by two layers,
    the border's color and, 1px inside it, the surface, each cut to the selection's shape at --srp-seg-l and --srp-seg-r
    from its ends, and those insets move from the last segment to the new one. Its shadow follows the cut as a
-   drop-shadow meanwhile. */
-.srp-segmented__indicator[data-slide] { border-color: transparent; background: transparent; box-shadow: none; filter: drop-shadow(var(--drop-shadow-xs)); }
+   drop-shadow meanwhile: the script sets the filter to its resting box-shadow's own layers, so the shadow keeps its
+   strength and tint while it slides rather than coming in once it lands. */
+.srp-segmented__indicator[data-slide] { border-color: transparent; background: transparent; box-shadow: none; }
 .srp-segmented__indicator[data-slide]::before, .srp-segmented__indicator[data-slide]::after {
   --srp-seg-r1: var(--segmented-control-indicator-radius, var(--srp-seg-nest, var(--radius-inner)));
   content: ""; position: absolute; inset: calc(var(--spacing-0) - var(--border-width-1));

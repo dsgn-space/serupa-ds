@@ -430,6 +430,30 @@ describe('SegmentedControl', () => {
       expect(off('sl')).toEqual([0, 0]);
     });
   });
+  test('the selection keeps its own shadow while it slides, so the shadow does not pop in once it lands (brand-tinted shadows too)', async () => {
+    const root = document.documentElement;
+    try {
+      for (const shadow of ['neutral', 'brand']) {
+        root.setAttribute('data-shadow', shadow);
+        await withMotion(async () => {
+          const r = await render(<SegmentedControl id="sh" aria-label="View" options={[{ value: 'a', label: 'Day' }, { value: 'b', label: 'Week' }]} defaultValue="a" />);
+          await new Promise(requestAnimationFrame);
+          const ind = el('sh').firstElementChild as HTMLElement;
+          // Each layer as [color, x, y, blur]: a drop-shadow has no spread, and the resting box-shadow's -1px spread
+          // is too small to see in a 1px-offset shadow.
+          const layers = (s: string) => [...s.matchAll(/((?:rgba?|color)\([^)]*\))\s+(-?[\d.]+px)\s+(-?[\d.]+px)\s+(-?[\d.]+px)/g)].map((m) => m.slice(1, 5));
+          const rest = layers(css(ind).boxShadow);
+          expect(rest.length).toBeGreaterThan(0);
+          items('sh')[1]!.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }));
+          await expect.poll(() => ind.hasAttribute('data-slide')).toBe(true);
+          expect([shadow, layers(css(ind).filter)]).toEqual([shadow, rest]);
+          await expect.poll(() => ind.hasAttribute('data-slide')).toBe(false);
+          expect(css(ind).filter).toBe('none');
+          await r.unmount();
+        });
+      }
+    } finally { root.removeAttribute('data-shadow'); }
+  });
   test('a new choice mid-slide (clicks in quick succession) slides on from where the indicator is, rather than jumping to where the last slide was going first', async () => {
     await withMotion(async () => {
       await render(<SegmentedControl id="qs" aria-label="View" options={[{ value: 'a', label: 'Day' }, { value: 'b', label: 'Week' }, { value: 'c', label: 'Month' }]} defaultValue="a" />);
