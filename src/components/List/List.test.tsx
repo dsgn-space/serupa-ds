@@ -168,6 +168,10 @@ describe('List', () => {
     expect([li.querySelector('a')!.getAttribute('aria-current'), s.backgroundColor]).toEqual(['true', bg('var(--accent-subtle)')]);
     expect(s.boxShadow).toMatch(/\) 0px 0px 0px 0px inset$/);   // no width: nothing drawn, whatever the fill
     await withMoreContrast(() => { expect(s.boxShadow).toMatch(/\) 2px 0px 0px 0px inset$/); expect(s.boxShadow).toContain(color('var(--fg)')); });
+    // Under the pointer a selected row keeps its tint: hover shades only the rows that aren't selected.
+    await userEvent.hover(li);
+    await expect.poll(() => css(li).backgroundColor).toBe(bg('var(--accent-subtle)'));
+    await userEvent.hover(document.body, { position: { x: 880, y: 680 } });
   });
 
   test('an Avatar in a selected row steps its fill up to secondary-hover, so it stays apart from the shade; a plain row keeps secondary', async () => {

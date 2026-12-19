@@ -95,7 +95,8 @@
       "item-bg-active-hover": {
         "$type": "color",
         "$value": "{color.fill-secondary}",
-        "$description": "The layer laid over the current page's item under the pointer, as over every item.",
+        "$description": "Deprecated: no effect. The current page's item keeps its own look under the pointer, so nothing is laid over it. Removed in 22.0.0; drop it from your overrides.",
+        "$deprecated": "No effect: the current page keeps its look under the pointer. Removed in 22.0.0.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--sidebar-item-bg-active-hover"
