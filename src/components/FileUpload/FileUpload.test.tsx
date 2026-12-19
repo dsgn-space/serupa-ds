@@ -52,15 +52,15 @@ describe('FileUpload', () => {
     expect([inp.accept, inp.multiple, inp.name, inp.id, inp.getAttribute('aria-hidden'), inp.tabIndex]).toEqual(['image/*,.pdf', true, 'docs', 'many', 'true', -1]);
   });
 
-  test('pointing at the drop area lays the hover fill over it, as over a field; not while disabled, read-only or invalid', async () => {
+  test('pointing at the drop area darkens its dashed edge and leaves its fill as it is; not while disabled, read-only or invalid', async () => {
     await render(<div><FileUpload data-testid="live" /><FileUpload data-testid="off" disabled /><FileUpload data-testid="ro" readOnly /><FileUpload data-testid="bad" invalid /></div>);
     const zone = (id: string) => document.querySelector(`[data-testid=${id}] ${ZONE}`) as HTMLElement;
-    const edge = (id: string) => fillOf(zone(id));
+    const edge = (id: string) => css(zone(id)).borderTopColor;
     for (const id of ['live', 'off', 'ro', 'bad']) {
-      const at = edge(id);
+      const [at, fill] = [edge(id), fillOf(zone(id))];
       await userEvent.hover(zone(id));
       await new Promise((r) => setTimeout(r, 400));
-      expect(edge(id) !== at, id).toBe(id === 'live');
+      expect([id, edge(id) !== at, fillOf(zone(id)) === fill]).toEqual([id, id === 'live', true]);
       await userEvent.unhover(zone(id));
     }
     // Read-only shows the plain arrow over the area and its button, not not-allowed: nothing is refused.
@@ -138,7 +138,7 @@ describe('FileUpload', () => {
     for (const part of [zone, zone.querySelector('[data-icon]')!, root.querySelector(TITLE)!, root.querySelector(HINT)!, choose(root)]) await userEvent.click(part, part === zone ? { position: { x: 4, y: 4 } } : { force: true });
     expect(w.opened).toBe(5);
     const rest = getComputedStyle(zone).backgroundColor;
-    expect(rest).toBe(color('var(--fill)'));   // a sunken fill: a place to drop into, a step below a field
+    expect(rest).toBe(color('var(--fill-tertiary)'));   // a large quiet area, one step off what's behind it
     await press(zone, () => { expect(fillOf(zone)).toBe(layered(color('var(--fill)'), rest)); }, { x: 4, y: 4 });
   });
 
@@ -263,7 +263,7 @@ describe('FileUpload', () => {
     expect(names(q(many))).toBe('drop.gif');
   });
 
-  test('the drop area is outlined as a field is: field-border at rest, field-border-hover under the pointer, in every theme', async () => {
+  test('the drop area is fill-tertiary with a dashed border at rest, border-strong under the pointer, and stays dashed while files are dragged over it, in every theme', async () => {
     await render(<Many />);
     const zone = q(`${many} > ${ZONE}`);
     const still = document.createElement('style'); still.textContent = '*, *::before, *::after { transition: none !important; }'; document.head.appendChild(still);
@@ -271,9 +271,12 @@ describe('FileUpload', () => {
       document.documentElement.setAttribute('data-theme', th);
       await userEvent.unhover(zone);
       await expect.poll(() => zone.matches(':hover')).toBe(false);
-      expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--border)')]);
+      expect([th, css(zone).borderTopColor, css(zone).borderTopStyle, css(zone).backgroundColor]).toEqual([th, color('var(--border)'), 'dashed', color('var(--fill-tertiary)')]);
       await userEvent.hover(zone, { position: { x: 8, y: 8 } });
-      expect([th, css(zone).borderTopColor]).toEqual([th, color('var(--border)')]);
+      expect([th, css(zone).borderTopColor, css(zone).backgroundColor]).toEqual([th, color('var(--border-strong)'), color('var(--fill-tertiary)')]);
+      zone.setAttribute('data-over', '');
+      expect([th, css(zone).borderTopStyle, css(zone).borderTopColor]).toEqual([th, 'dashed', color('var(--fg-accent)')]);
+      zone.removeAttribute('data-over');
     }
     still.remove(); document.documentElement.setAttribute('data-theme', 'blue-light');
   });
@@ -289,7 +292,7 @@ describe('FileUpload', () => {
       await expect.poll(() => zone.className).toMatch(/zone--over/);
       return [css(zone).borderTopColor !== rest, css(zone).borderTopStyle];
     });
-    if (r) expect(r).toEqual([true, 'solid']);
+    if (r) expect(r).toEqual([true, 'dashed']);
   });
 
   test('single file (no multiple): "Drag a file here", "Choose a file"; a new file replaces the old one; onFilesChange gets the list; controlled: clearing it from outside empties it', async () => {

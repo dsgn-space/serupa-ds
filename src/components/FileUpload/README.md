@@ -117,16 +117,16 @@ Each is an optional override: set it on the page, a container or one upload. The
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--file-upload-zone-bg` | `fill` | The drop area's background: the sunken control fill, a step below a field, as a place to drop files into. |
-| `--file-upload-zone-border` | `border` | The drop area's dashed outline: a field's edge; under the pointer the hover fill is laid over the area (zone-bg-hover). Its words and the Choose button mark it, as a field's label does. |
-| `--file-upload-zone-bg-hover` | `fill-secondary` | The layer laid over the drop area while the pointer is over it (a click there browses for files): fill-secondary. |
-| `--file-upload-zone-bg-pressed` | `fill` | The layer laid over the drop area while pressed (a click there browses for files): fill, a step past hover. |
+| `--file-upload-zone-bg` | `fill-tertiary` | The drop area's background: fill-tertiary, a large quiet area one step off what's behind it, as a place to drop files into. |
+| `--file-upload-zone-border` | `border` | The drop area's dashed outline: a field's edge, border-strong under the pointer (zone-border-hover). Its words and the Choose button mark it, as a field's label does. |
+| `--file-upload-zone-border-hover` | `border-strong` | The drop area's dashed outline while the pointer is over it (a click there browses for files); the fill stays as it is. |
+| `--file-upload-zone-bg-pressed` | `fill` | The layer laid over the drop area while pressed (a click there browses for files): fill. |
 | `--file-upload-zone-bg-active` | `accent-subtle` | The drop area while files are dragged over it. |
-| `--file-upload-zone-border-active` | `fg-accent` | Its outline then. |
+| `--file-upload-zone-border-active` | `fg-accent` | Its outline then, still dashed. |
 | `--file-upload-zone-border-invalid` | `danger` | The drop area's outline when invalid (dashed, as at rest; 3:1 on the surface). |
 | `--file-upload-icon-color` | `fg-secondary` | The upload icon and file icons (3:1). |
 | `--file-upload-title-color` | `fg` | The drop area's title and file names. |
-| `--file-upload-hint-color` | `fg-secondary` | The hint under the drop area's title (4.5:1 on its sunken fill), and the file sizes when set. |
+| `--file-upload-hint-color` | `fg-secondary` | The hint under the drop area's title (4.5:1 on its fill), and the file sizes when set. |
 | `--file-upload-error-color` | `fg-danger` | Messages about files that weren't added. |
 | `--file-upload-done-color` | `fg-success` | A finished upload's "Complete" and its check (fileStatus). |
 | `--file-upload-item-bg` | `bg-raised` | A file row's background. |

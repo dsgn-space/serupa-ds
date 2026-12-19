@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------
-   FileUpload: a drop area (the sunken control fill, a dashed control-border outline, dashed when invalid too, as a field has, 8px corners, 24px inside) with an upload
-   icon, a title, an outline button and a muted hint, centered. While files are dragged over it, it turns
-   primary-subtle with a primary outline (a Highlight one in forced colors). Under it: messages about files that weren't added (danger), and the
+   FileUpload: a drop area (the tertiary fill, a dashed control-border outline, dashed when invalid too, as a field has, 8px corners, 24px inside) with an upload
+   icon, a title, an outline button and a muted hint, centered. Under the pointer its edge darkens to border-strong. While files are dragged over it, it turns
+   primary-subtle with a primary outline, still dashed (a Highlight one in forced colors). Under it: messages about files that weren't added (danger), and the
    chosen files as Attachment rows, the list's full width, with a type icon, the name, the kind and size and a remove
    button. With fileStatus, a row shows its upload: a small bar under the name, "Complete" with a success check
    after the size, or a danger outline and message with a retry button. With thumbnails, an image file shows a
@@ -14,18 +14,18 @@
   position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--file-upload-gap, var(--spacing-2)); text-align: center;
   padding: var(--file-upload-zone-padding, var(--spacing-6));
   border: var(--border-width-1) dashed var(--file-upload-zone-border, var(--border)); border-radius: var(--file-upload-zone-radius, var(--radius-surface));
-  background: linear-gradient(var(--srp-zone-layer, transparent) 0 0), var(--file-upload-zone-bg, var(--fill)); --surface-behind: var(--file-upload-zone-bg, var(--fill)); cursor: var(--cursor-interactive); touch-action: manipulation;
+  background: linear-gradient(var(--srp-zone-layer, transparent) 0 0), var(--file-upload-zone-bg, var(--fill-tertiary)); --surface-behind: var(--file-upload-zone-bg, var(--fill-tertiary)); cursor: var(--cursor-interactive); touch-action: manipulation;
   transition: background-color var(--motion-hover) var(--ease-move), border-color var(--motion-hover) var(--ease-move);
 }
-/* A click on the drop area browses for files, so pointing at it lays the hover fill over it, as over a field. */
-@media (hover: hover) { .srp-file-upload:not([data-disabled], [data-readonly], [data-invalid]) .srp-file-upload__zone:hover:not([data-over]) { --srp-zone-layer: var(--file-upload-zone-bg-hover, var(--fill-secondary)); } }
+/* A click on the drop area browses for files, so pointing at it darkens its dashed edge, as a field's; the fill stays. */
+@media (hover: hover) { .srp-file-upload:not([data-disabled], [data-readonly], [data-invalid]) .srp-file-upload__zone:hover:not([data-over]) { border-color: var(--file-upload-zone-border-hover, var(--border-strong)); } }
 /* Pressed: the pressed fill is laid over it while held, then the file dialog opens. */
 .srp-file-upload:not([data-disabled], [data-readonly]) .srp-file-upload__zone:active:not([data-over]) { --srp-zone-layer: var(--file-upload-zone-bg-pressed, var(--fill)); transition-duration: var(--duration-0); }
-.srp-file-upload__zone:where([data-over]) { border-style: solid; border-color: var(--file-upload-zone-border-active, var(--fg-accent)); background: var(--file-upload-zone-bg-active, var(--accent-subtle)); }
+.srp-file-upload__zone:where([data-over]) { border-color: var(--file-upload-zone-border-active, var(--fg-accent)); background: var(--file-upload-zone-bg-active, var(--accent-subtle)); }
 .srp-file-upload__zone:where([data-over]) .srp-file-upload__hint { color: var(--file-upload-title-color, var(--fg)); }
 .srp-file-upload__icon { color: var(--file-upload-icon-color, var(--fg-secondary)); font-size: var(--spacing-8); pointer-events: none; }
 .srp-file-upload__title { text-wrap: balance; margin: var(--spacing-0); font-weight: var(--font-medium); pointer-events: none; overflow-wrap: anywhere; }
-.srp-file-upload__hint { margin: var(--spacing-0); color: var(--file-upload-hint-color, var(--fg-secondary));   /* secondary, not muted: muted drops under 4.5:1 on the sunken fill */ font-size: var(--text-xs); line-height: var(--text-xs--line-height); pointer-events: none; overflow-wrap: anywhere; }
+.srp-file-upload__hint { margin: var(--spacing-0); color: var(--file-upload-hint-color, var(--fg-secondary));   /* secondary, not muted: muted drops under 4.5:1 on the drop area's fill */ font-size: var(--text-xs); line-height: var(--text-xs--line-height); pointer-events: none; overflow-wrap: anywhere; }
 .srp-file-upload__input, .srp-file-upload__required { position: absolute; width: var(--spacing-px); height: var(--spacing-px); margin: var(--spacing-0); padding: var(--spacing-0); overflow: hidden; clip-path: inset(var(--sizing-1-2)); white-space: nowrap; border: var(--spacing-0); opacity: 0; }
 .srp-file-upload__errors { display: flex; flex-direction: column; gap: var(--spacing-1); }
 .srp-file-upload__error { display: flex; align-items: flex-start; gap: var(--spacing-1); margin: var(--spacing-0); color: var(--file-upload-error-color, var(--fg-danger)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); overflow-wrap: anywhere; }   /* a Field error's size */
