@@ -83,7 +83,7 @@ The grid keeps its header row in every state, so the page doesn't move and peopl
 | Shift + any of these, Shift+click | Select a range from where it started. |
 | Ctrl+A | Select every cell. |
 | Enter, F2, double click | Edit the cell, keeping its text. Typing a character starts an edit with it. |
-| Enter, Tab (editing) | Save, and move down, or to the next cell (Shift+Tab: the one before). |
+| Enter, Tab (editing) | Save, and move down, or to the next cell, from a row's last cell to the next row's first (Shift+Tab: the one before, from a row's first cell to the row above's last). |
 | Escape (editing) | Cancel the edit. |
 | Delete, Backspace | Clear the range's editable cells. |
 | Ctrl+C, Ctrl+V | Copy the range as tab-separated text; paste a block. |

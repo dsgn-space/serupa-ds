@@ -295,3 +295,27 @@ describe('DateField', () => {
     await expect.poll(() => el('c06').getAttribute('aria-describedby') || '').toContain('error');
   });
 });
+
+describe('DateField: the 19 December audit and bug hunt', () => {
+  test('a form reset after a failed submit of an empty required date takes the invalid marks away', async () => {
+    await render(<SerupaProvider locale="en-GB"><form id="df-r"><DateField id="df2" aria-label="Birth date" required defaultValue="" /></form></SerupaProvider>);
+    const form = el('df-r') as HTMLFormElement;
+    const day = () => page.getByRole('textbox', { name: 'Day' }).element();
+    form.requestSubmit();
+    await expect.poll(() => day().getAttribute('aria-invalid')).toBe('true');
+    form.reset();
+    await expect.poll(() => day().getAttribute('aria-invalid')).toBeNull();
+  });
+
+  test('a letter typed in a box is dropped and says nothing; a digit still does', async () => {
+    const seen = vi.fn();
+    await render(<SerupaProvider locale="en-GB"><DateField aria-label="Date" defaultValue="1990-05-12" onValueChange={seen} /></SerupaProvider>);
+    const day = page.getByRole('textbox', { name: 'Day' });
+    await userEvent.type(day, 'a');
+    expect(seen).not.toHaveBeenCalled();
+    expect((day.element() as HTMLInputElement).value).toBe('12');
+    await userEvent.clear(day);
+    await userEvent.type(day, '3');
+    expect(seen).toHaveBeenLastCalledWith('1990-05-03', expect.objectContaining({ day: '3', reason: 'type' }));
+  });
+});

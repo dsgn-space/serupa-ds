@@ -178,6 +178,8 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
   const change = (p: Parts, reason: DateFieldChangeDetails['reason']) => { setParts(p); tell(p, reason); };
 
   useFormReset(root, () => {
+    // A reset takes away the marks a failed submit or a blur left, controlled or not.
+    setMissing(false); setChecked(false);
     if (controlled) return;   // the app's value stays; a controlled field's reset is the app's, as with a native one
     change(partsOf(props.defaultValue), 'reset');
   }, props.form);
@@ -268,7 +270,11 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
                 value={parts[k]} disabled={disabled} readOnly={props.readOnly} invalid={marked.includes(k) || undefined}
                 aria-required={ariaRequired} aria-describedby={marked.includes(k) && said ? errorId : undefined}
                 required={k === order[0] && required} onInvalid={k === order[0] ? onInvalid : undefined}
-                onChange={(e) => change({ ...parts, [k]: digits(k, e.target.value) }, 'type')} onKeyDown={onKeyDown(k)} onPaste={onPaste} />}
+                onChange={(e) => {
+                  // A letter dropped, or a digit past the box's length, leaves the box as it was: nothing to say.
+                  const next = digits(k, e.target.value);
+                  if (next !== parts[k]) change({ ...parts, [k]: next }, 'type');
+                }} onKeyDown={onKeyDown(k)} onPaste={onPaste} />}
           </div>
         ))}
       </FieldContext.Provider>

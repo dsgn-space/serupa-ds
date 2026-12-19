@@ -416,3 +416,26 @@ describe('TableOfContents rail', () => {
     });
   });
 });
+
+describe('TableOfContents rail: the 19 December audit', () => {
+  const items = [{ id: 'a', label: 'Alpha' }, { id: 'b', label: 'Beta' }];
+  const nav = () => document.getElementById('toc')!;
+
+  test('Escape on one of its links hides the panel and goes no further, so a Dialog or Drawer around it stays open', async () => {
+    const outer = vi.fn();
+    await render(<div onKeyDown={(e) => { if (e.key === 'Escape') outer(); }}><TableOfContents id="toc" variant="rail" items={items} /></div>);
+    nav().querySelector('a')!.focus();
+    await userEvent.keyboard('{Escape}');
+    expect('dismissed' in nav().dataset).toBe(true);
+    expect(outer).not.toHaveBeenCalled();
+  });
+
+  test('shown by the mouse over it while focus is elsewhere, Escape hides it without moving the mouse', async () => {
+    await render(<><button id="away">Away</button><TableOfContents id="toc" variant="rail" items={items} /></>);
+    document.getElementById('away')!.focus();
+    await userEvent.hover(nav());
+    await userEvent.keyboard('{Escape}');
+    expect('dismissed' in nav().dataset).toBe(true);
+    expect(document.activeElement?.id).toBe('away');
+  });
+});

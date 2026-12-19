@@ -696,3 +696,29 @@ describe('EventCalendar: the 18 December bug hunt, run 2', () => {
     expect(page.getByRole('button', { name: /more/ }).query()).toBeNull();
   });
 });
+
+describe('EventCalendar: the 19 December audit', () => {
+  test('Shift+ArrowDown into next month turns the page only once the app moves the event there', async () => {
+    const ev: CalendarEvent[] = [{ id: 'end', title: 'Month end', start: '2025-03-28T10:00', end: '2025-03-28T11:00' }];
+    const heading = () => page.getByRole('heading', { level: 2 }).element().textContent;
+    const button = () => document.querySelector<HTMLButtonElement>('button[data-event-id="end"]')!;
+    // The app turns the move down: the reader stays in March, on the event.
+    const no = vi.fn();
+    const s = await render(<SerupaProvider locale="en-US"><EventCalendar events={ev} defaultMonth={MARCH} onEventMove={no} /></SerupaProvider>);
+    button().focus();
+    await userEvent.keyboard('{Shift>}{ArrowDown}{/Shift}');
+    expect(no).toHaveBeenCalledTimes(1);
+    expect(heading()).toBe('March 2025');
+    await s.unmount();
+    // The app takes it: April, with focus on the moved event.
+    function Moves() {
+      const [list, setList] = React.useState(ev);
+      return <SerupaProvider locale="en-US"><EventCalendar events={list} defaultMonth={MARCH} onEventMove={(e, { start, end }) => setList([{ ...e, start, end }])} /></SerupaProvider>;
+    }
+    await render(<Moves />);
+    button().focus();
+    await userEvent.keyboard('{Shift>}{ArrowDown}{/Shift}');
+    await expect.poll(heading).toBe('April 2025');
+    await expect.poll(() => document.activeElement === button() && button().closest('td')?.dataset.date).toBe('2025-04-04');
+  });
+});

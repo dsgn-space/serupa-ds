@@ -51,7 +51,8 @@ describe('Patterns/Task board', () => {
     await expect.poll(shown).toEqual(['To do: Bravo', 'Doing: Charlie, Alpha', 'Done: ']);
     expect(onMove).toHaveBeenCalledTimes(1);
     expect((onMove.mock.calls[0] as unknown[])[0]).toMatchObject({ item: { id: 'a' }, from: { column: 'todo', index: 0 }, to: { column: 'doing', index: 1 } });
-    await expect.element(screen.getByRole('status').filter({ hasText: 'Doing has 2 tasks, over its limit of 1.' })).toBeVisible();
+    // In the page's digits (any language's run): read as Latin ones.
+    await expect.poll(() => latin([...document.querySelectorAll('[role=status]')].map((e) => e.textContent).join('|'))).toContain('Doing has 2 tasks, over its limit of 1.');
     expect(latin(document.body.textContent)).toContain('Finish or move a task before starting another.');
   });
 
@@ -131,5 +132,13 @@ describe('Patterns/Task board', () => {
     const screen = await render(<TaskBoard loading columns={[]} />);
     await screen.rerender(<TaskBoard columns={board()} />);
     await expect.poll(shown).toEqual(['To do: Alpha, Bravo', 'Doing: Charlie', 'Done: ']);
+  });
+});
+
+describe('TaskBoard: the 19 December audit', () => {
+  test('the over-limit line writes its numbers in the page\'s locale, as the task count above does', async () => {
+    const overBoard: BoardColumn[] = [{ id: 'doing', title: 'Doing', limit: 1, items: [a, b] }];
+    await render(<SerupaProvider locale="ar-EG"><TaskBoard columns={overBoard} /></SerupaProvider>);
+    await expect.poll(() => [...document.querySelectorAll('[role=status]')].map((e) => e.textContent).join('|')).toContain('Doing has ٢ tasks, over its limit of ١.');
   });
 });

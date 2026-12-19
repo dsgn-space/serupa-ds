@@ -148,8 +148,9 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   };
   const from = drag ? find(drag.key) : null;
   // The card being moved taken off the board by the app (a sync, another person): the move ends with it. Its handle
-  // went with it, so no blur would end it, and a move left on would hold every other card still.
-  if (drag && !from) setDrag(null);
+  // went with it, so no blur would end it, and a move left on would hold every other card still. A board disabled
+  // mid-move ends it the same way: its handles go, and the card goes back where it was.
+  if (drag && (!from || props.disabled)) setDrag(null);
   // While moving, the board shows the card at its new place; nothing is reported until it's dropped.
   const shown = drag && from ? moveCard(columns, from, drag.to) : columns;
   const sizeAt = (to: Place, moving: boolean) => (columns[to.column]?.items.length ?? 0) + (moving && from && from.column !== to.column ? 1 : 0);
@@ -178,7 +179,8 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   const onClick = (key: string | number) => {
     if (props.disabled) return;
     if (draggedRef.current) { draggedRef.current = false; return; }
-    if (drag && !drag.pointer) { finish(drag, true); return; }
+    // A click on the card being moved drops it; a click on another card's handle lets the move go.
+    if (drag && !drag.pointer) { finish(drag, drag.key === key); return; }
     const at = find(key), col = at && columns[at.column], item = at && col?.items[at.index];
     if (!at || !col || item === undefined) return;
     setDrag({ key, from: at, to: at, pointer: false });
