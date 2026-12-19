@@ -146,10 +146,11 @@ describe('Checkbox', () => {
     expect(label('b').querySelector(':scope > span + span')).toBeNull();
   });
 
-  test('hover darkens the border to field-border-hover', async () => {
+  test('hover darkens an unchecked box\'s edge to border-strong and lays no gray fill over it', async () => {
     await render(<Checkbox id="h">Hover me</Checkbox>);
     await page.getByText('Hover me').hover();
-    await expect.poll(() => css(input('h')).borderTopColor).toBe(color('var(--border)'));
+    await expect.poll(() => css(input('h')).borderTopColor).toBe(color('var(--border-strong)'));
+    expect(css(input('h')).backgroundColor).toBe(color('var(--fill-quaternary)'));
   });
 
   test('keyboard focus: a 2px focus-ring outline 2px out, like Button; the gap is transparent, with no box-shadow ring', async () => {
@@ -351,13 +352,13 @@ describe('CheckboxGroup', () => {
     await expect.element(page.getByRole('checkbox', { name: 'Mentions' })).toBeInTheDocument();
   });
 
-  test('pressed: while the row is held the box takes its held colors, a step past hover (unchecked: the held control fill and a border-strong edge; checked: primary-pressed), and stays full size; an invalid box keeps its danger edge; not when disabled (ED1)', async () => {
+  test('pressed: while the row is held the box takes its held colors, (unchecked: its own fill, no gray, and a border-strong edge; checked: the fill at 76%), and stays full size; an invalid box keeps its danger edge; not when disabled (ED1)', async () => {
     await render(<><Checkbox id="pc">Press me</Checkbox><Checkbox id="pk" defaultChecked>On</Checkbox><Checkbox id="pi" invalid>Wrong</Checkbox><Checkbox id="pd" disabled>Off</Checkbox></>);
     const el = (id: string) => document.getElementById(id) as HTMLElement;
     const box = (id: string) => el(id).parentElement as HTMLElement;   // the control around the input
     const look = (id: string) => [css(el(id)).backgroundColor, css(el(id)).borderTopColor, css(box(id)).scale.replace('none', '1')];
     const rest = look('pd');
-    expect(await press(el('pc').closest('label')!, () => look('pc'))).toEqual([color('var(--fill)'), color('var(--border-strong)'), '1']);
+    expect(await press(el('pc').closest('label')!, () => look('pc'))).toEqual([color('var(--fill-quaternary)'), color('var(--border-strong)'), '1']);
     expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, var(--black))'), color('var(--accent)'), '1']);
     expect((await press(el('pi').closest('label')!, () => look('pi')))[1]).toBe(color('var(--danger)'));
     expect(await press(el('pd').closest('label')!, () => look('pd'))).toEqual(rest);
