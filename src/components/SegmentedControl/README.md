@@ -160,5 +160,6 @@ Each is an optional override: set it on the page, a container or one control. Th
 | Token | Default | Use |
 | --- | --- | --- |
 | `--segmented-control-duration` | `motion-change-md` | How long the selection takes to slide to a new segment. |
+| `--segmented-control-press-scale` | `scale-100` | Size of a segment while it's held down. 100%: off by default, since a press shows as the held wash (layer-pressed). Set it, e.g. to `var(--scale-95)`, to add a shrink. |
 | `--segmented-control-layer-pressed` | `0.1` | How strong the wash of the text color is on a segment while it's held down (10%). |
 <!-- token-table:end -->
