@@ -26,7 +26,7 @@ Cover as much as you can, but never skim: a page you started is finished properl
 Review **8 to 10 pages per run**, then one walk across the whole site (section 4, step H).
 
 1. Read `~/gemini-reports/ledger.md` (create it if missing; this exact path, which every Gemini chat shares). Skip any page reviewed in the last 30 days.
-2. Prefer, in order: the pages a new reader meets first (Introduction, Getting started, Choose a component, Build a page, Build a form), the guides in `docs/*.mdx`, the Foundations pages, then component pages, most used first (Button, Input, Select, Dialog, Table, Form fields), then any not reviewed yet, so every page gets its turn.
+2. Prefer, in order: the pages a new reader meets first (Introduction, Getting started, Choose a component, Build a page, Build a form), the guides in `docs/*.mdx`, the Foundations pages, then component pages, most used first (Button, Input, Select, Dialog, Table, Form fields), then pattern and block pages, then the Changelog and Upgrading pages (every breaking change has a migration step that works), then any not reviewed yet, so every page gets its turn.
 3. **Claim one page at a time, right before you start it**: append `YYYY-MM-DD-HHMM site <Page path> <SHA>` to the ledger, then read the ledger again. If another chat claimed it first, pick another.
 4. **Stop cleanly.** If you are running out of time or context, finish the page you're on, write the report with what is done, and list the pages you didn't reach under "Not reached".
 

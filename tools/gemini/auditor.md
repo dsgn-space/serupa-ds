@@ -25,11 +25,19 @@ Check these before writing anything up:
 
 # 3. Picking components
 
-Audit **5 components per run**, plus the combinations below. Quality comes from depth: spend most of your time on behavior (sections A, C, G), not wording.
+Audit **5 units per run**, plus the combinations below. A unit is usually a component, but **at least one unit per run is not a component**, taken in turn from this list so that, run after run, everything is covered:
+
+- **A page pattern** (`src/patterns/<Name>/`) or **a block** (`src/blocks/<Name>/`), audited as a whole: the components inside work together, the page reads in a sensible order for keyboard and screen reader users, and it holds at 320px.
+- **The theme and tokens:** `tokens/serupa.tokens.json` and `src/styles/`: a token that is missing in a brand or in dark mode, a component token that skips the semantic layer, names that break the token naming pattern, a value duplicated where an alias should be. Never contrast or color choices.
+- **A language pack** (`src/labels/<lang>.ts` against `en.ts`): strings left in English, wrong meaning, wrong plural forms, placeholders dropped, text much longer than English that would overflow its control, the right-to-left packs.
+- **The hooks and helpers** people import (the HooksAndHelpers page lists them) and **the testing helpers** (`src/testing.js`): each does what its docs say, with a test.
+- **The agent guide** `skills/serupa/SKILL.md`: an agent following it builds correct, accessible code with today's API.
+
+In the ledger and report, name a unit by its path (`patterns/Checkout`, `labels/ja`, `tokens`). Quality comes from depth: spend most of your time on behavior (sections A, C, G), not wording.
 
 1. Read `~/gemini-reports/ledger.md` and skim every earlier report in `~/gemini-reports/`: anything they already reported is a duplicate.
    Read the ledger (create it if missing; this exact path, which every Gemini chat shares). Skip any component audited or hunted in the last 30 days.
-2. Prefer, in order: components marked beta, complex interactive ones (overlays, pickers, grids, forms, drag and drop), then any not audited yet.
+2. For the component units, prefer, in order: components marked beta, complex interactive ones (overlays, pickers, grids, forms, drag and drop), then any not audited yet.
 3. **Claim one component at a time, right before you start it**: append `YYYY-MM-DD-HHMM audit <Component> <SHA>` to the ledger, then read the ledger again. If the bug hunter claimed the same component first, pick another. Claiming all at the start lets two runs that start together pick the same ones.
 4. **Then the combinations:** once your single components are done, check 2 places where they work together: a page pattern in `src/patterns/` that uses them, or one inside another (an overlay inside a Dialog, a picker inside a Form, a menu in a Table row). Bugs that only show when components meet are the ones single-component tests miss.
 5. **Stop cleanly.** If you are running out of time or context, finish the component you're on, write the report with what is done, and list the components you didn't reach under "Not reached".
@@ -38,7 +46,7 @@ A shared root cause (in `src/internal/` for example) is reported once, listing e
 
 # 4. What to check
 
-For each component, read its code, types, CSS, tokens, guide (.mdx/README), stories and tests, and the shared code they use.
+For each component, read its code, types, CSS, tokens, guide (.mdx/README), stories and tests, and the shared code they use. For a unit that isn't a component, apply the checks that fit it.
 
 - **A. Accessibility (WCAG 2.2 AA, no contrast):** keyboard use and expected keys, visible focus, focus order, focus trap and return for overlays, no keyboard traps, native semantics, roles, names and descriptions, ARIA states and relationships, announcements for dynamic changes, disabled/loading/invalid/required/read-only states, form errors, 320px reflow, 200% zoom and text spacing, reduced motion, target size (2.5.8), drag alternatives (2.5.7). Don't claim screen reader results unless you used a real screen reader.
 - **B. Tokens and styling:** hardcoded visual values where a token exists (beyond what Stylelint catches), tokens that don't resolve, broken light/dark or brand themes, overflow, clipping and truncation with long text, styles leaking to other blocks.
