@@ -21,6 +21,12 @@
 .srp-chat__jump { position: absolute; inset-block-end: var(--spacing-3); inset-inline: var(--spacing-0); inline-size: var(--sizing-fit); margin-inline: auto; box-shadow: var(--elevation-raised); }
 
 .srp-chat-message { display: flex; align-items: flex-end; gap: var(--spacing-2); max-inline-size: var(--sizing-4-5); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+/* A message or divider out of view isn't styled or laid out until it scrolls near, at a guess of one message's height
+   while it waits (once drawn, the height it had). Every new message restyled and laid out the whole log: at 1,000
+   messages an append took 180 ms, and every message stays in the page, for find in page and screen readers. */
+/* It doesn't shrink while it waits, either: a flex item out of view has no content to hold it open, so a log that
+   overflows squeezed every message to a sliver. */
+.srp-chat-message, .srp-chat-divider { flex: none; content-visibility: auto; contain-intrinsic-block-size: auto var(--spacing-14); }
 .srp-chat-message--own { flex-direction: row-reverse; align-self: flex-end; }
 .srp-chat-message--follow { margin-block-start: calc(var(--spacing-1) - var(--chat-gap, var(--spacing-3))); }
 .srp-chat-message__avatar { display: flex; flex: none; inline-size: var(--spacing-8); }
@@ -117,6 +123,7 @@
 @media print {
   .srp-chat { block-size: auto !important; max-block-size: none !important; }
   .srp-chat__log { overflow: visible; flex: none; }
+  .srp-chat-message, .srp-chat-divider { content-visibility: visible; }
 }
 /* ChatReplyActions: a quiet row of small ghost buttons under a reply. */
 .srp-chat-reply-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-1); margin-block-start: var(--spacing-1); }

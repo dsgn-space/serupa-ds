@@ -110,7 +110,12 @@ function ChatRender({ ref, ...props }: ChatProps & React.RefAttributes<HTMLDivEl
     return () => { ro.disconnect(); if (mo) mo.disconnect(); };
   }, []);
   const onScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const el = e.currentTarget, bottom = atBottom(el);
+    const el = e.currentTarget;
+    let bottom = atBottom(el);
+    // Leaving the bottom takes a scroll up. A scroll down from it is the browser keeping its place while messages
+    // above change height (a message drawn as it scrolls near, a picture that loads), which can come before the
+    // ResizeObserver hears of it: the reader stays at the bottom.
+    if (!bottom && was.current && was.current.bottom && el.scrollTop >= was.current.top) { toEnd(el); bottom = true; }
     if (was.current) was.current = { ...was.current, bottom, top: el.scrollTop, height: el.scrollHeight };
     if (bottom && unread) setUnread(0);
   };

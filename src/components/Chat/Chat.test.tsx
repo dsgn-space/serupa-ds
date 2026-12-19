@@ -87,6 +87,19 @@ describe('Chat', () => {
     expect(jumpButton()).toBe(null);
   });
 
+  test('at the bottom, a message above that grows and moves the scroll down (the browser keeping its place) keeps the reader at the bottom', async () => {
+    await render(<div style={{ height: '300px', display: 'flex' }}><Chat aria-label="Support" style={{ flex: 'auto' }}>{msgs(0, 20)}</Chat></div>);
+    await expect.poll(() => atBottom(log())).toBe(true);
+    // Scroll anchoring: a message above the view grows, and the browser moves the scroll down to keep the view still,
+    // with the scroll event before the ResizeObserver's report (as when a message out of view is first drawn).
+    const l = log(), top = l.scrollTop;
+    (l.children[2] as HTMLElement).style.paddingBlockEnd = '200px';
+    l.scrollTop = top + 20;
+    l.dispatchEvent(new Event('scroll'));
+    await expect.poll(() => atBottom(l)).toBe(true);
+    expect(jumpButton()).toBe(null);
+  });
+
   test('scrolled up, new messages leave the reader where they are and show "2 new messages", which jumps down and focuses the log', async () => {
     const api: { add?: (n: number) => void } = {};
     await render(<SerupaProvider locale="en-US"><Live api={api} /></SerupaProvider>);
@@ -695,5 +708,45 @@ describe('Chat: the 18 December audit, run 3', () => {
     expect([a!.textContent, b!.textContent]).toEqual(['1' + real, '2example.com']);
     // On the server the site isn't known: the address, never a made-up "localhost".
     expect(renderToString(<ChatCitation href="/docs/guide" index={1} />)).not.toContain('localhost');
+  });
+});
+
+// AUD-004: every new message restyled the whole log, 7,000 elements at 1,000 messages (an append took 150 ms in a
+// production build). A message out of view is now skipped until it scrolls near (content-visibility), so an append
+// restyles about one element per message and lays out only what is in view. Counted from Chrome's own trace, not
+// timed, so a slow runner can't fail it.
+describe('Chat with a long history', () => {
+  type Trace = { name: string; args?: { elementCount?: number; beginData?: { totalObjects?: number } } };
+  type Session = { send: (m: string, p?: object) => Promise<unknown>; on: (e: string, f: (d: { value: Trace[] }) => void) => void; off: (e: string, f: (d: { value: Trace[] }) => void) => void };
+
+  test.runIf(server.browser === 'chromium')('adding a message to 1,000 restyles about one element per message and lays out what is in view, not the whole log', async () => {
+    const api: { add?: () => void } = {};
+    function Long() {
+      const [n, setN] = React.useState(1000);
+      api.add = () => setN((x) => x + 1);
+      return <div style={{ height: '300px', display: 'flex' }}><Chat aria-label="Support" style={{ flex: 'auto' }}>{msgs(0, n)}</Chat></div>;
+    }
+    await render(<Long />);
+    await expect.poll(() => atBottom(log())).toBe(true);
+    const session = cdp() as unknown as Session, events: Trace[] = [];
+    const collect = (d: { value: Trace[] }) => { events.push(...d.value); };
+    session.on('Tracing.dataCollected', collect);
+    try {
+      await session.send('Tracing.start', { traceConfig: { includedCategories: ['devtools.timeline'] }, transferMode: 'ReportEvents' });
+      React.act(() => api.add!());
+      await expect.poll(() => atBottom(log()) && log().children.length).toBe(1001);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await session.send('Tracing.end');
+      await expect.poll(() => events.some((e) => e.name === 'UpdateLayoutTree')).toBe(true);
+    } finally { session.off('Tracing.dataCollected', collect); }
+    const restyled = Math.max(...events.filter((e) => e.name === 'UpdateLayoutTree').map((e) => e.args?.elementCount ?? 0));
+    const laidOut = Math.max(...events.filter((e) => e.name === 'Layout').map((e) => e.args?.beginData?.totalObjects ?? 0));
+    // Before: 7,013 elements restyled and 8,015 boxes laid out. Now about 1,100 of each.
+    expect(restyled).toBeLessThan(2000);
+    expect(laidOut).toBeLessThan(2000);
+    // Out of view, the first message is skipped, and its text is still in the page for find in page and screen readers.
+    const first = log().firstElementChild!, text = find(first, 'Message 0')!;
+    await expect.poll(() => text.checkVisibility({ contentVisibilityAuto: true })).toBe(false);
+    expect(first.textContent).toBe('RinaMessage 0');
   });
 });
