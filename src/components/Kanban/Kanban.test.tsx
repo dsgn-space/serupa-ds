@@ -456,3 +456,28 @@ describe('Kanban', () => {
     expect(names()[0]).toBe('To do: abc');
   });
 });
+
+describe('Kanban: the 19 December audit', () => {
+  test('a board disabled while a card is being moved puts the card back where it was', async () => {
+    const ui = (off: boolean) => <Kanban aria-label="Sprint" disabled={off} columns={START()} getKey={(x) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={() => {}} />;
+    const screen = await render(ui(false));
+    const before = names();
+    handle('Alpha').element().focus();
+    await userEvent.keyboard(' {ArrowRight}');
+    expect(names()).not.toEqual(before);
+    await screen.rerender(ui(true));
+    expect(names()).toEqual(before);
+  });
+
+  test('clicking another card\'s handle while one is moved by keyboard lets the move go, and drops nothing', async () => {
+    const moves: KanbanMove<T>[] = [];
+    await render(<Board moves={moves} />);
+    const before = names();
+    handle('Alpha').element().focus();
+    await userEvent.keyboard(' {ArrowRight}');
+    await userEvent.click(handle('Bravo'));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(undefined))));
+    expect(moves).toHaveLength(0);
+    expect(names()).toEqual(before);
+  });
+});

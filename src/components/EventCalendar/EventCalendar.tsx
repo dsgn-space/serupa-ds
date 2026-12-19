@@ -417,11 +417,22 @@ function EventCalendarRender({ ref, events, locale: ownLocale, className, defaul
   const stopDrag = React.useRef<(() => void) | null>(null);
   React.useEffect(() => () => { if (stopDrag.current) stopDrag.current(); }, []);
   // The event moved with the keys, to focus on its new day once the app has moved it there.
-  const wantEvent = React.useRef<{ id: string; day: string; events: readonly CalendarEvent[] } | null>(null);
+  // A move into another month turns the page only once the app has moved the event there (turn): a move the app
+  // turns down, or leaves for later, keeps the month the reader is in.
+  const wantEvent = React.useRef<{ id: string; day: string; events: readonly CalendarEvent[]; turn?: boolean } | null>(null);
   // every render: the moved event's button is there only once the app has given the new events.
   React.useEffect(() => {
     const w = wantEvent.current;
     if (!w || !grid.current) return;
+    if (w.turn) {
+      if (events === w.events) return;
+      const moved = list.find((x) => x.e.id === w.id);
+      if (!moved || iso(day(moved.from)) !== w.day) { wantEvent.current = null; return; }
+      w.turn = false;
+      w.events = events;
+      go(when(w.day)!);
+      return;
+    }
     const cell = grid.current.querySelector<HTMLElement>('td[data-date="' + w.day + '"]');
     const b = cell && cell.querySelector<HTMLElement>('[data-event-id="' + CSS.escape(w.id) + '"]');
     // Not there with new events (it went under "+N more"): its day takes focus.
@@ -517,8 +528,9 @@ function EventCalendarRender({ ref, events, locale: ownLocale, className, defaul
       const days = side + (hours ? 0 : vert * 7), minutes = hours && !moving.allDay ? vert * QUARTER : 0;
       if (!days && !minutes) return;
       const from = shift(moving.from, days, minutes), landing = addDays(when(target.closest('td')?.dataset.date) || day(moving.from), daysBetween(moving.from, from));
-      wantEvent.current = { id: moving.e.id, day: iso(landing), events };
-      go(landing);
+      const turn = !sameMonth(landing, month);
+      wantEvent.current = { id: moving.e.id, day: iso(landing), events, turn };
+      if (!turn) go(landing);
       change(moving, from, shift(moving.to, days, minutes));
       return;
     }

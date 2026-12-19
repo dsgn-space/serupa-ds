@@ -108,7 +108,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
   const [wasLoading, setWasLoading] = React.useState(loading);
   if (wasLoading !== loading) { setWasLoading(loading); if (!loading) setColumns(start); }
   const total = columns.reduce((n, c) => n + c.items.length, 0);
-  const over = overLimit(columns);
+  const over = overLimit(columns, locale);
 
   // A move shows at once and is saved after. One that can't be saved goes back, and says so.
   const move = (next: KanbanColumn<BoardTask>[], m: KanbanMove<BoardTask>) => {

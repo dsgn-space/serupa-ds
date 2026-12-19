@@ -165,9 +165,19 @@ function TableOfContentsRender({ ref, ...props }: TableOfContentsProps & React.R
     document.addEventListener('pointerdown', away, true);
     return () => document.removeEventListener('pointerdown', away, true);
   }, [open]);
+  // The mouse over the rail shows the panel wherever focus is, so Escape anywhere on the page hides it then too.
+  const [hovered, setHovered] = React.useState(false);
+  React.useEffect(() => {
+    if (!(hovered || open) || dismissed) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && !e.defaultPrevented) { setDismissed(true); setOpen(false); } };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, [hovered, open, dismissed]);
   const railHandlers = rail ? {
-    onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => { if (props.onKeyDown) props.onKeyDown(e); if (e.key === 'Escape' && !e.defaultPrevented && !dismissed) { setDismissed(true); setOpen(false); } },
-    onPointerLeave: (e: React.PointerEvent<HTMLElement>) => { if (props.onPointerLeave) props.onPointerLeave(e); if (e.pointerType === 'mouse' && navEl.current && !navEl.current.contains(document.activeElement)) setDismissed(false); },
+    // Escape inside it is the panel's alone: a Dialog or Drawer around it stays open.
+    onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => { if (props.onKeyDown) props.onKeyDown(e); if (e.key === 'Escape' && !e.defaultPrevented && !dismissed) { e.preventDefault(); e.stopPropagation(); setDismissed(true); setOpen(false); } },
+    onPointerEnter: (e: React.PointerEvent<HTMLElement>) => { if (props.onPointerEnter) props.onPointerEnter(e); if (e.pointerType === 'mouse') setHovered(true); },
+    onPointerLeave: (e: React.PointerEvent<HTMLElement>) => { if (props.onPointerLeave) props.onPointerLeave(e); if (e.pointerType === 'mouse') setHovered(false); if (e.pointerType === 'mouse' && navEl.current && !navEl.current.contains(document.activeElement)) setDismissed(false); },
     onBlur: (e: React.FocusEvent<HTMLElement>) => { if (props.onBlur) props.onBlur(e); if (!e.currentTarget.contains(e.relatedTarget)) { setDismissed(false); setOpen(false); } },
   } : null;
 

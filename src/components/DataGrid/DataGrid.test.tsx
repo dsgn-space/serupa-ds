@@ -488,3 +488,46 @@ describe('DataGrid: the edges of copy, paste, Delete and editing', () => {
     await expect.poll(() => document.activeElement!.getAttribute('tabindex')).toBe('0');
   });
 });
+
+describe('DataGrid: the 19 December audit', () => {
+  test('pasting no text (a picture, or empty text) over a range leaves its cells as they are', async () => {
+    const onRowsChange = vi.fn();
+    await render(<DataGrid aria-label="Stock" columns={COLS} rows={ROWS} onRowsChange={onRowsChange} />);
+    await userEvent.click(cell('Kopi'));
+    await userEvent.keyboard('{Shift>}{ArrowDown}{/Shift}');
+    const dt = new DataTransfer();
+    dt.setData('text/plain', '');
+    page.getByRole('grid', { name: 'Stock' }).element().dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: dt }));
+    expect(onRowsChange).not.toHaveBeenCalled();
+  });
+
+  test('Tab while editing goes on from a row\'s last cell to the next row\'s first, and Shift+Tab back again; the grid\'s last cell stays', async () => {
+    const all = COLS.map((c) => ({ ...c, editable: true }));
+    const at = () => document.activeElement?.closest('[data-cell]')?.getAttribute('data-cell');
+    await render(<DataGrid aria-label="Stock" columns={all} rows={ROWS} onRowsChange={() => {}} />);
+    await userEvent.click(cell('K1'));
+    await userEvent.keyboard('{Enter}{Tab}');
+    expect(at()).toBe('2-0');
+    await userEvent.keyboard('{Enter}{Shift>}{Tab}{/Shift}');
+    expect(at()).toBe('1-2');
+    await userEvent.click(cell('G1'));
+    await userEvent.keyboard('{Enter}{Tab}');
+    expect(at()).toBe('3-2');
+  });
+
+  test('Shift+Tab while editing a row\'s first cell leaves it for the row above', async () => {
+    await render(<Live />);
+    await userEvent.click(cell('Kopi'));
+    await userEvent.keyboard('{Enter}');
+    await expect.element(page.getByRole('textbox', { name: 'Edit Name' })).toBeVisible();
+    await userEvent.tab({ shift: true });
+    expect(document.activeElement?.getAttribute('data-cell')).toBe('0-2');
+  });
+
+  test('with no rows and a message, the row count takes in the message\'s row', async () => {
+    await render(<DataGrid aria-label="Stock" columns={COLS} rows={[]} message="No stock yet" />);
+    const grid = page.getByRole('grid', { name: 'Stock' }).element();
+    expect(grid.getAttribute('aria-rowcount')).toBe('2');
+    expect(grid.querySelector('tbody [role=row]')!.getAttribute('aria-rowindex')).toBe('2');
+  });
+});

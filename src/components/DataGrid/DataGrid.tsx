@@ -195,9 +195,11 @@ function DataGridRender({ ref, ...props }: DataGridProps & React.RefAttributes<H
   };
   const onPaste = (e: React.ClipboardEvent<HTMLTableElement>) => {
     props.onPaste?.(e);
-    if (edit || e.defaultPrevented || cur.r < 1) return;
+    // No text on the clipboard (a picture, or nothing) pastes nothing: it doesn't empty the range.
+    const text = e.clipboardData.getData('text/plain');
+    if (edit || e.defaultPrevented || cur.r < 1 || !text) return;
     e.preventDefault();
-    const block = parseTsv(e.clipboardData.getData('text/plain'));
+    const block = parseTsv(text);
     // One value pasted over a range fills the range; a block fills from the active cell, as far as the grid goes.
     const lone = block.length === 1 && block[0]?.length === 1 ? block[0][0] : undefined, one = lone !== undefined && range;
     const list: DataGridCellChange[] = [];
@@ -223,11 +225,15 @@ function DataGridRender({ ref, ...props }: DataGridProps & React.RefAttributes<H
   const message = !rows.length && !placeholders && props.message != null && props.message !== false ? props.message : null;
   // Stable handlers for the memoised rows, reading the latest state through a ref: an arrow key then redraws the two
   // rows it moves between, not every cell of the grid (GR397).
-  const latest = useLatest({ pick, save, startEdit, lastRow, edit });
+  const latest = useLatest({ pick, save, startEdit, lastRow, edit, cur, end: columns.length - 1 });
   const api = React.useMemo<RowApi>(() => ({
     pick: (p, e) => latest.current.pick(p, e),
     begin: (p, text) => latest.current.startEdit(p, text),
-    save: (text, then) => latest.current.save(text, then && { r: Math.min(then.r, latest.current.lastRow), c: Math.max(0, then.c) }),
+    // Below the last row there is nowhere to go: Enter stays in its column, and Tab from the last cell stays on it.
+    save: (text, then) => {
+      const l = latest.current, past = !!then && then.r > l.lastRow, wrapped = past && then.c === 0 && l.cur.c === l.end;
+      l.save(text, then && { r: Math.min(then.r, l.lastRow), c: wrapped ? l.end : Math.max(0, then.c) });
+    },
     blur: (text) => { if (latest.current.edit) latest.current.save(text, null, false); },
     cancel: () => { setEdit(null); focusCell.current = true; },
   }), [latest]);
@@ -235,7 +241,7 @@ function DataGridRender({ ref, ...props }: DataGridProps & React.RefAttributes<H
   return (
     <div {...cp} ref={frame} className={cn('srp-data-grid', size !== 'md' && 'srp-data-grid--' + size, props.stickyHeader && 'srp-data-grid--sticky', props.className, cp.className)} data-component="data-grid" data-range={range && range.r1 === range.r2 && range.c1 === range.c2 ? 'cell' : undefined}>
       <table {...rest} ref={(n) => { table.current = n; setRef(ref, n); }}
-        role="grid" aria-busy={loading || undefined} aria-rowcount={placeholders ? -1 : rows.length + 1} aria-colcount={columns.length} aria-multiselectable="true" aria-describedby={cn(base + '-hint', props['aria-describedby']) || undefined}
+        role="grid" aria-busy={loading || undefined} aria-rowcount={placeholders ? -1 : rows.length + 1 + (message != null ? 1 : 0)} aria-colcount={columns.length} aria-multiselectable="true" aria-describedby={cn(base + '-hint', props['aria-describedby']) || undefined}
         className="srp-data-grid__table" onKeyDown={onKeyDown} onCopy={onCopy} onPaste={onPaste}>
         <thead>
           <tr role="row" aria-rowindex={1}>
@@ -299,7 +305,12 @@ const GridRow = /* @__PURE__ */ React.memo(function GridRow(p: { row: DataGridRo
                   if (isComposing(e)) return;
                   if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); api.cancel(); }
                   else if (e.key === 'Enter') { e.preventDefault(); api.save(e.currentTarget.value, { r: r + 1, c }); }
-                  else if (e.key === 'Tab') { e.preventDefault(); api.save(e.currentTarget.value, { r, c: Math.min(p.columns.length - 1, c + (e.shiftKey ? -1 : 1)) }); }
+                  else if (e.key === 'Tab') {
+                    // Past the row's last cell to the next row's first, and back from the first to the row before's last.
+                    e.preventDefault();
+                    const to = c + (e.shiftKey ? -1 : 1), end = p.columns.length - 1;
+                    api.save(e.currentTarget.value, to < 0 ? { r: r - 1, c: end } : to > end ? { r: r + 1, c: 0 } : { r, c: to });
+                  }
                 }} />
             ) : textOf(col, row)}
           </td>
