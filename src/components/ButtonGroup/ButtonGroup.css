@@ -22,11 +22,12 @@
 .srp-button-group--attached > .srp-btn[aria-pressed="true"] { z-index: var(--z-20); }
 /* The shared line is drawn by whichever button is on top, and the order above flips at once: so the border color
    switches at once too (the fill still fades), or the newly on button would cover the other's line in its old gray
-   for a moment. Button's own timings, with border-color's (the third) at 0s. */
-.srp-button-group--attached > .srp-btn {
+   for a moment. Button's own timings, with border-color's (the third) at 0s. A row that comes apart (data-wrapped)
+   keeps them, so its lines turn their own color at once rather than fading in as it lays itself out. */
+.srp-button-group:where(.srp-button-group--attached, [data-wrapped]) > .srp-btn {
   transition-duration: var(--motion-hover), var(--motion-hover), var(--duration-0), var(--motion-hover), var(--motion-hover), var(--motion-release);
 }
-.srp-button-group--attached > .srp-btn:not(.srp-btn--link):is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) {
+.srp-button-group:where(.srp-button-group--attached, [data-wrapped]) > .srp-btn:not(.srp-btn--link):is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) {
   transition-duration: var(--motion-hover), var(--motion-hover), var(--duration-0), var(--motion-hover), var(--motion-hover), var(--button-press-duration, var(--motion-press));
 }
 .srp-button-group--attached > .srp-btn:focus-visible { z-index: var(--z-30); }
