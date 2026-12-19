@@ -156,3 +156,80 @@ describe('FieldList', () => {
     expect(el('fl').querySelector('ul, ol')).toBeNull();
   });
 });
+
+describe('FieldList (bug hunt, 19 December)', () => {
+  test('rapid clicks respect max on Add and min on Remove', async () => {
+    await render(<Phones defaultValue={['a', 'b']} max={3} />);
+    const add = page.getByRole('button', { name: 'Add phone' }).element() as HTMLButtonElement;
+    add.click();
+    add.click();
+    await expect.poll(() => values().length).toBeGreaterThan(2);
+    expect(values().length).toBe(3);
+
+    await render(<FieldList<string> id="fl2" label="Backup" itemLabel={phone} addLabel="Add" newItem={() => ''} defaultValue={['a', 'b']} min={1}>
+      {(row, s) => <input aria-label={'Backup ' + (s.index + 1)} value={row} onChange={(e) => s.update(e.target.value)} />}
+    </FieldList>);
+    const r1 = page.getByRole('button', { name: 'Remove Phone 1' }).elements().at(-1) as HTMLButtonElement;
+    const r2 = page.getByRole('button', { name: 'Remove Phone 2' }).elements().at(-1) as HTMLButtonElement;
+    r2.click();
+    r1.click();
+    await expect.poll(() => el('fl2').querySelectorAll('input').length).toBeLessThan(2);
+    expect(el('fl2').querySelectorAll('input').length).toBe(1);
+  });
+
+  test('Add skips a disabled first input and focuses the first enabled field', async () => {
+    await render(
+      <FieldList<string> id="fl" label="Items" itemLabel={(i) => 'Item ' + (i + 1)} addLabel="Add item" newItem={() => ''} defaultValue={['a']}>
+        {(row, s) => (
+          <>
+            <input aria-label={'Locked ' + (s.index + 1)} disabled defaultValue="ID" />
+            <input aria-label={'Value ' + (s.index + 1)} value={row} onChange={(e) => s.update(e.target.value)} />
+          </>
+        )}
+      </FieldList>
+    );
+    await userEvent.click(page.getByRole('button', { name: 'Add item' }));
+    expect(document.activeElement).toBe(page.getByRole('textbox', { name: 'Value 2' }).element());
+  });
+
+  test('controlled FieldList keeps row DOM identity when parent rejects remove or reorder', async () => {
+    await render(
+      <FieldList<string> id="fl" label="Phones" itemLabel={phone} addLabel="Add phone" newItem={() => ''} value={['first', 'second']} onValueChange={() => {}}>
+        {(row, s) => <input aria-label={'Note ' + (s.index + 1)} defaultValue={row} data-origin={row} />}
+      </FieldList>
+    );
+    const input0 = el('fl').querySelectorAll('input')[0]!;
+    await userEvent.click(page.getByRole('button', { name: 'Remove Phone 1' }));
+    expect(el('fl').querySelectorAll('input')[0]).toBe(input0);
+  });
+
+  test('controlled FieldList whose parent copies the rows keeps the field of each remaining row', async () => {
+    function Copying() {
+      const [v, setV] = React.useState<readonly string[]>(['first', 'second', 'third']);
+      return (
+        <FieldList<string> id="fl" label="Phones" itemLabel={phone} addLabel="Add phone" newItem={() => ''} value={v} onValueChange={(next) => setV([...next])}>
+          {(row, s) => <input aria-label={'Note ' + (s.index + 1)} defaultValue={row} />}
+        </FieldList>
+      );
+    }
+    await render(<Copying />);
+    const third = el('fl').querySelectorAll('input')[2]!;
+    await userEvent.click(page.getByRole('button', { name: 'Remove Phone 1' }));
+    await expect.poll(() => el('fl').querySelectorAll('input').length).toBe(2);
+    expect(el('fl').querySelectorAll('input')[1]).toBe(third);
+    expect((third).value).toBe('third');
+  });
+
+  test('reorderable controlled FieldList keeps row DOM identity when parent rejects reorder', async () => {
+    await render(
+      <FieldList<string> id="fl" label="Phones" itemLabel={phone} addLabel="Add phone" newItem={() => ''} reorderable value={['first', 'second']} onValueChange={() => {}}>
+        {(row, s) => <input aria-label={'Note ' + (s.index + 1)} defaultValue={row} data-origin={row} />}
+      </FieldList>
+    );
+    const input0 = el('fl').querySelectorAll('input')[0]!;
+    const handle = page.getByRole('button', { name: /Phone 1/ }).elements().find((b) => b.classList.length && !/^Remove/.test(b.getAttribute('aria-label') || b.textContent || '')) as HTMLElement;
+    handle.focus();
+    await userEvent.keyboard(' {ArrowDown} ');
+    expect(el('fl').querySelectorAll('input')[0]).toBe(input0);
+  });
+});

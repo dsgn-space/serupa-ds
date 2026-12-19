@@ -57,6 +57,8 @@ function ChatRender({ ref, ...props }: ChatProps & React.RefAttributes<HTMLDivEl
   // Where things were at the last render: whether the reader was at the bottom, the first and last keys, the height.
   const was = React.useRef<{ bottom: boolean; first: string; last: string; height: number; top: number; messages: number } | null>(null);
   const [unread, setUnread] = React.useState(0);
+  // The last message the reader saw before new ones came in below it, while there are unread ones.
+  const readTo = React.useRef<string | null>(null);
   const toBottom = () => { const el = scroller.current; if (el) toEnd(el); };
   const first = keys[0] || '', last = keys[keys.length - 1] || '', all = '\n' + keys.join('\n') + '\n';
 
@@ -64,7 +66,7 @@ function ChatRender({ ref, ...props }: ChatProps & React.RefAttributes<HTMLDivEl
   React.useLayoutEffect(() => {
     const el = scroller.current;
     if (!el) return;
-    const before = was.current;
+    const before = was.current, order = all.slice(1, -1).split('\n');
     if (!before) toEnd(el);   // opens at the newest message
     else if (first !== before.first && last === before.last && all.includes('\n' + before.first + '\n')) {
       // earlier messages came in at the top: keep what the reader was looking at where it was
@@ -72,23 +74,34 @@ function ChatRender({ ref, ...props }: ChatProps & React.RefAttributes<HTMLDivEl
     } else if (last !== before.last) {
       if (before.bottom) toEnd(el);
       else {
-        const at = all.slice(1, -1).split('\n').indexOf(before.last);
+        const at = order.indexOf(before.last);
         const added = at >= 0 ? kinds.slice(at + 1).split('m').length - 1 : Math.max(0, messages - before.messages);
-        if (added) setUnread((n) => n + added);
+        if (added) { if (readTo.current == null) readTo.current = before.last; setUnread((n) => n + added); }
       }
     }
+    // The new messages counted since the last one the reader saw: fewer when some are taken away, none once the log
+    // is back to that one.
+    const seen = readTo.current == null ? -1 : order.indexOf(readTo.current);
+    if (seen >= 0) { const left = kinds.slice(seen + 1).split('m').length - 1; setUnread(left); if (!left) readTo.current = null; }
     was.current = { bottom: atBottom(el), first, last, height: el.scrollHeight, top: el.scrollTop, messages };
   }, [all, first, last, messages, kinds]);
   // A load the reader asked for with "Load earlier messages": the first key when they pressed it.
   const asked = React.useRef<string | null>(null);
+  const askedLoaded = React.useRef(false);   // loadingOlder has been on since the press
   const older = React.useRef<HTMLDivElement | null>(null);
   // When that load is done (earlier messages came in, or there are none left): if focus was on the button, it goes to
   // the conversation, which stays in view where the reader was. The button may be gone (no more to load), which would
   // drop focus to the page, or scrolled out of view above the messages that came in.
   React.useLayoutEffect(() => {
     const el = scroller.current;
-    if (asked.current == null || !el || props.loadingOlder || (first === asked.current && props.hasOlder)) return;
-    asked.current = null;
+    if (asked.current == null || !el) return;
+    if (props.loadingOlder) { askedLoaded.current = true; return; }
+    if (first === asked.current && props.hasOlder) {
+      // The load ended with nothing new (it failed): the press is spent, so a later load moves no focus.
+      if (askedLoaded.current) { asked.current = null; askedLoaded.current = false; }
+      return;
+    }
+    asked.current = null; askedLoaded.current = false;
     const active = activeIn(el);
     if (!active || active === el.ownerDocument.body || (older.current && older.current.contains(active))) el.focus({ preventScroll: true });
   }, [first, props.hasOlder, props.loadingOlder]);
@@ -98,7 +111,8 @@ function ChatRender({ ref, ...props }: ChatProps & React.RefAttributes<HTMLDivEl
   React.useEffect(() => {
     const el = scroller.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(() => { if (was.current && was.current.bottom) toBottom(); });
+    // A log grown tall enough to show the new messages has none left unread.
+    const ro = new ResizeObserver(() => { if (was.current && was.current.bottom) toBottom(); else if (atBottom(el)) { readTo.current = null; setUnread(0); } });
     for (const c of Array.from(el.children)) ro.observe(c);
     const mo = typeof MutationObserver === 'undefined' ? null : new MutationObserver((records) => {
       for (const r of records) {
@@ -117,11 +131,11 @@ function ChatRender({ ref, ...props }: ChatProps & React.RefAttributes<HTMLDivEl
     // ResizeObserver hears of it: the reader stays at the bottom.
     if (!bottom && was.current && was.current.bottom && el.scrollTop >= was.current.top) { toEnd(el); bottom = true; }
     if (was.current) was.current = { ...was.current, bottom, top: el.scrollTop, height: el.scrollHeight };
-    if (bottom && unread) setUnread(0);
+    if (bottom && unread) { readTo.current = null; setUnread(0); }
   };
   const jump = () => {
     const el = scroller.current;
-    toBottom(); setUnread(0);
+    toBottom(); readTo.current = null; setUnread(0);
     // Focus goes to the conversation, so the next Tab or arrow reads on from the newest message.
     if (el) el.focus({ preventScroll: true });
   };
@@ -199,7 +213,8 @@ function ChatMessageRender({ ref, ...props }: ChatMessageProps & React.RefAttrib
   const sds = useSettings(words), L = sds.labels;
   const rest = omit(props, { children: 1, author: 1, avatar: 1, time: 1, own: 1, hideAuthor: 1, status: 1, onRetry: 1, attachments: 1, streaming: 1, thinking: 1, reasoning: 1, reasoningTime: 1, steps: 1, branch: 1, branches: 1, onBranchChange: 1, className: 1 } as const);
   const own = !!props.own, failed = props.status === 'failed';
-  const hasText = props.children != null && props.children !== '';
+  // false, [] and '' are no text yet ({ready && reply}, an empty list of parts): it still says "Thinking…".
+  const hasText = React.Children.toArray(props.children).some((c) => c !== '');
   const time = Number(props.reasoningTime);
   const showAuthor = !props.hideAuthor && (props.author != null || own);
   const count = Math.floor(Number(props.branches)) || 0, at = Math.min(Math.max(Math.floor(Number(props.branch)) || 1, 1), count);
@@ -207,8 +222,16 @@ function ChatMessageRender({ ref, ...props }: ChatMessageProps & React.RefAttrib
   const go = (to: number) => {
     if (to < 1 || to > count || !props.onBranchChange) return;
     props.onBranchChange(to);
-    announce(L.chatResponseOf(to, count));   // the text changes in place, which the log doesn't read
+    pressed.current = true;
   };
+  // Said once the response shown has changed, which the log doesn't read; a press the app turned down says nothing.
+  const pressed = React.useRef(false), shown = React.useRef(at);
+  React.useEffect(() => {
+    if (shown.current === at) return;
+    shown.current = at;
+    if (pressed.current) announce(L.chatResponseOf(at, count));
+    pressed.current = false;
+  }, [at, count, L]);
   return (
     <div {...rest} ref={ref} className={cn('srp-chat-message', own && 'srp-chat-message--own', failed && 'srp-chat-message--failed', props.hideAuthor && 'srp-chat-message--follow', props.className)}
       data-component="chat-message" aria-busy={props.streaming || undefined}>
@@ -220,7 +243,7 @@ function ChatMessageRender({ ref, ...props }: ChatMessageProps & React.RefAttrib
             {/* Past a day, the time of day: the day divider above already says which day (the full date is on hover). */}
             {props.time != null ? <RelativeTime className="srp-chat-message__time" date={props.time} absoluteAfter={1} absoluteFormat={TIME_OF_DAY} /> : null}
           </div>
-        ) : props.hideAuthor ? <span className="srp-visually-hidden">{own ? L.chatYou : props.author}</span> : null}
+        ) : props.hideAuthor ? <span className="srp-visually-hidden">{own && props.author == null ? L.chatYou : props.author}</span> : null}
         {props.reasoning != null ? (
           <details className="srp-chat-message__reasoning">
             <summary className="srp-chat-message__reasoning-toggle">
@@ -342,7 +365,9 @@ function ChatApprovalRender({ ref, ...props }: ChatApprovalProps & React.RefAttr
     </div>
   );
   return (
-    <div {...rest} ref={own} role="group" aria-labelledby={titleId} className={cn('srp-chat-approval', props.className)} data-component="chat-approval" data-status={status}>
+    <div {...rest} ref={own} role="group" aria-labelledby={titleId} className={cn('srp-chat-approval', props.className)} data-component="chat-approval" data-status={status}
+      // Focus taken elsewhere while the answer is pending: when it comes, focus stays where the reader went.
+      onBlur={(e) => { rest.onBlur?.(e); if (!e.currentTarget.contains(e.relatedTarget)) pressed.current = false; }}>
       <div className="srp-chat-approval__title" id={titleId} dir="auto">{props.children}</div>
       {props.detail != null ? <div className="srp-chat-approval__detail" dir="auto">{props.detail}</div> : null}
       <div className="srp-chat-approval__actions">
@@ -513,13 +538,17 @@ function ChatComposerRender({ ref, ...props }: ChatComposerProps & React.RefAttr
   const [value, setOwn, controlled] = useControllable<string>(props.value, props.defaultValue || '', 'ChatComposer', 'value');
   const field = React.useRef<HTMLTextAreaElement | null>(null);
   const disabled = !!props.disabled;
-  const set = (v: string) => { if (!controlled) setOwn(v); if (props.onValueChange) props.onValueChange(v); };
-  useFormReset(field, () => { if (!controlled) setOwn(props.defaultValue || ''); });   // form.reset() puts the draft back
+  // Uncontrolled, the draft as typed, ahead of the render: a second click or Enter before the field shows empty
+  // finds nothing to send.
+  const typed = React.useRef<string | null>(null);
+  const set = (v: string) => { if (!controlled) { typed.current = v; setOwn(v); } if (props.onValueChange) props.onValueChange(v); };
+  useFormReset(field, () => { if (!controlled) { typed.current = null; setOwn(props.defaultValue || ''); } });   // form.reset() puts the draft back
   const empty = !value.trim();
   const send = () => {
-    if (disabled || empty || props.streaming) return;
-    if (props.onSend) props.onSend(value);
-    if (!controlled) setOwn('');
+    const text = controlled ? value : typed.current ?? value;
+    if (disabled || !text.trim() || props.streaming) return;
+    if (props.onSend) props.onSend(text);
+    if (!controlled) { typed.current = ''; setOwn(''); }
     if (field.current) field.current.focus();
   };
   return (

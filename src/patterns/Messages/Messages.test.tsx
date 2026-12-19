@@ -128,3 +128,26 @@ describe('Patterns/Messages', () => {
     await expect.element(screen.getByRole('link', { name: /Zed Quinn/ })).toBeVisible();
   });
 });
+
+describe('Messages (bug hunt, 19 December)', () => {
+  test('switching conversations clears the previous conversation draft in ChatComposer', async () => {
+    await page.viewport(1000, 800);
+    const screen = await render(<Messages conversations={talks()} defaultOpen="ana" />);
+    await userEvent.type(screen.getByRole('textbox', { name: 'Message to Ana Lima' }), 'Secret for Ana only');
+    await screen.getByRole('link', { name: /Budi Santoso/ }).click();
+    await expect.element(screen.getByRole('textbox', { name: 'Message to Budi Santoso' })).toHaveValue('');
+  });
+
+  test('double-clicking Try again on a failed message sends only once', async () => {
+    await page.viewport(1000, 800);
+    const onSend = vi.fn(() => Promise.reject(new Error('offline')));
+    const screen = await render(<Messages conversations={talks()} defaultOpen="budi" onSend={onSend} />);
+    await userEvent.type(screen.getByRole('textbox', { name: 'Message to Budi Santoso' }), 'Hello{Enter}');
+    await expect.poll(() => document.body.textContent).toContain('Not sent');
+    const retry = screen.getByRole('button', { name: /Try again/ }).element() as HTMLButtonElement;
+    retry.click();
+    retry.click();
+    await expect.poll(() => onSend.mock.calls.length).toBeGreaterThanOrEqual(2);
+    expect(onSend).toHaveBeenCalledTimes(2);
+  });
+});

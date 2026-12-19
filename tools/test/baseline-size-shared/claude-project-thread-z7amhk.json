@@ -1,6 +1,6 @@
 {
   "All components (index.js)": [
-    1.2,
-    "+0.4 KiB on 19 Dec 2026: 19 December audit: DataGrid's Tab wrap and paste check, EventCalendar's month turn after the app moves, TableOfContents' page-wide Escape for the hovered rail; +0.4 KiB on 19 Dec 2026: 19 December bug hunt: Booking's one-at-a-time Reserve, RangeCalendar's start check, ImageCropper's drag and crop guards, Tour's close watcher for centered steps; +0.4 KiB on 18 Dec 2026: Fixes from the 18 December audit and bug hunt: Menu's disabled trigger and Escape focus, Kanban and DataGrid stuck states, four-digit years before 1000, Watermark under a strict CSP"
+    1.8,
+    "+0.6 KiB on 19 Dec 2026: the second 19 December bug hunt's guards in Form, Chat, FieldList and Table (card fields in drafts, double sends, controlled row keys); +0.4 KiB on 19 Dec 2026: 19 December audit: DataGrid's Tab wrap and paste check, EventCalendar's month turn after the app moves, TableOfContents' page-wide Escape for the hovered rail; +0.4 KiB on 19 Dec 2026: 19 December bug hunt: Booking's one-at-a-time Reserve, RangeCalendar's start check, ImageCropper's drag and crop guards, Tour's close watcher for centered steps; +0.4 KiB on 18 Dec 2026: Fixes from the 18 December audit and bug hunt: Menu's disabled trigger and Escape focus, Kanban and DataGrid stuck states, four-digit years before 1000, Watermark under a strict CSP"
   ]
 }

@@ -111,6 +111,7 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
   const heading = React.useRef<HTMLHeadingElement>(null);
   const focus = React.useRef<string | null>(null);
   const made = React.useRef(0);
+  const sending = React.useRef(new Set<string>());   // the messages on their way
 
   // every render: a focus asked for by a handler moves once the render it caused is on screen.
   React.useEffect(() => {
@@ -133,8 +134,10 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
   const patch = (cid: string, mid: string, change: Partial<DirectMessage>) =>
     setList((now) => now.map((c) => (c.id === cid ? { ...c, messages: c.messages.map((m) => (m.id === mid ? { ...m, ...change } : m)) } : c)));
   const deliver = (cid: string, mid: string, text: string) => {
+    if (sending.current.has(mid)) return;   // a second click on Try again while it's on its way
+    sending.current.add(mid);
     patch(cid, mid, { status: 'sending' });
-    void Promise.resolve().then(() => onSend?.(cid, text)).then(
+    void Promise.resolve().then(() => onSend?.(cid, text)).finally(() => { sending.current.delete(mid); }).then(
       () => patch(cid, mid, { status: undefined }),
       () => { patch(cid, mid, { status: 'failed' }); announce('Your message wasn’t sent. Try again.', { assertive: true }); },
     );
@@ -174,7 +177,8 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
             time={m.at} status={m.status} onRetry={() => deliver(open.id, m.id, m.text)}>{m.text}</ChatMessage>
         ))}
       </Chat>
-      <ChatComposer aria-label={`Message to ${open.name}`} onSend={send} />
+      {/* Keyed to the conversation: another person's thread starts with an empty field, never the text typed to someone else. */}
+      <ChatComposer key={open.id} aria-label={`Message to ${open.name}`} onSend={send} />
     </section>
   ) : null;
 

@@ -32,16 +32,6 @@
           }
         }
       },
-      "bg-pressed": {
-        "$type": "color",
-        "$value": "{color.fill}",
-        "$description": "The unchecked circle's background while held down.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--radio-bg-pressed"
-          }
-        }
-      },
       "border": {
         "$type": "color",
         "$value": "{color.border}",
@@ -52,23 +42,13 @@
           }
         }
       },
-      "bg-hover": {
-        "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The layer laid over the field on hover, as over every neutral item: fill-secondary.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--radio-bg-hover"
-          }
-        }
-      },
-      "border-pressed": {
+      "border-hover": {
         "$type": "color",
         "$value": "{color.border-strong}",
-        "$description": "The unchecked circle's border while held down, border-strong, a step past the resting border.",
+        "$description": "The unchecked circle's border under the pointer: border-strong, as a field's, with no fill laid over it. An invalid circle keeps its danger border.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--radio-border-pressed"
+            "cssVar": "--radio-border-hover"
           }
         }
       },

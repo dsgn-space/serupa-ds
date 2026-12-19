@@ -85,8 +85,8 @@ Drawn from the `LongLabel` story.
 | Unchecked | `field` background, 1px `border` |
 | Checked | `primary` fill and border, a check in `fg-on-brand` |
 | Indeterminate | `primary` fill and border, a dash in `fg-on-brand` |
-| Hover | the `fill-secondary` layer over the box; a checked or indeterminate box shows its fill at 88% |
-| Pressed | With a mouse, a step past hover (`fill`, a `border-strong` edge; checked, `bg-brand-pressed`). On a touch screen a tap changes no fill or edge of its own, as a native checkbox doesn't |
+| Hover | an unchecked box's edge darkens to `border-strong`, with no fill laid over it (an invalid one stays `danger`); a checked or indeterminate box shows its fill at 88% |
+| Pressed | With a mouse, an unchecked box keeps its `border-strong` edge; a checked one shows its fill at 76%. On a touch screen a tap changes no fill or edge of its own, as a native checkbox doesn't |
 | Focus | From the keyboard: a 2px `focus-ring` outline 2px out (`focus-ring-width`, `focus-ring-offset`), like Button. The gap is transparent, so it reads on any background, and forced-colors mode draws it too |
 | Invalid | `danger` border while unchecked, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover change |
@@ -163,10 +163,8 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | `--checkbox-bg` | `fill-quaternary` | The box while unchecked |
 | `--checkbox-bg-disabled` | `fill-secondary` | The box when disabled and unchecked: a disabled field's fill, at or above the surface in dark rather than sunk below it |
 | `--checkbox-bg-checked` | `accent` | Fill and border when checked or indeterminate |
-| `--checkbox-bg-pressed` | `fill` | The unchecked box's background while held down. |
 | `--checkbox-border` | `border` | Border while unchecked |
-| `--checkbox-bg-hover` | `fill-secondary` | The layer laid over the field on hover, as over every neutral item: fill-secondary. |
-| `--checkbox-border-pressed` | `border-strong` | The unchecked box's border while held down, border-strong, a step past the resting border. |
+| `--checkbox-border-hover` | `border-strong` | The unchecked box's border under the pointer: border-strong, as a field's, with no fill laid over it. An invalid box keeps its danger border. |
 | `--checkbox-icon-color` | `fg-on-accent` | The check and the dash |
 | `--checkbox-label-color` | `fg` | The label |
 | `--checkbox-description-color` | `fg-secondary` | The description |

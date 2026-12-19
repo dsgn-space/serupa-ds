@@ -644,3 +644,145 @@ describe('FormSteps', () => {
     expect([matched, el('closed').hasAttribute('hidden')]).toEqual([1, false]);
   });
 });
+
+describe('Form (bug hunt, 19 December)', () => {
+  test('draft never saves credit card fields with section-prefixed autoComplete', async () => {
+    await render(
+      <SerupaProvider locale="en">
+        <Form draft="cc-sec">
+          <Field label="Name"><Input id="nm" name="name" /></Field>
+          <Field label="Card"><Input id="cc" name="card" autoComplete="section-billing cc-number" /></Field>
+          <Field label="CVC"><Input id="cvc" name="cvc" autoComplete="billing cc-csc" /></Field>
+        </Form>
+      </SerupaProvider>
+    );
+    await userEvent.type(el('nm'), 'Ani');
+    await userEvent.type(el('cc'), '4111222233334444');
+    await userEvent.type(el('cvc'), '123');
+    await expect.poll(() => window.localStorage.getItem('serupa-form-draft:cc-sec')).toContain('Ani');
+    const saved = window.localStorage.getItem('serupa-form-draft:cc-sec')!;
+    expect(saved).not.toContain('4111222233334444');
+    expect(saved).not.toContain('123');
+  });
+
+  test('resetting a dirty form cancels the pending draft save timer', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    try {
+      await render(
+        <SerupaProvider locale="en">
+          <Form draft="rst-draft" defaultValues={{ name: 'Init' }}>
+            <Field label="Name"><Input id="nm" name="name" /></Field>
+            <Button id="rst" type="reset">Reset</Button>
+          </Form>
+        </SerupaProvider>
+      );
+      await userEvent.type(el('nm'), ' Edited');
+      await userEvent.click(el('rst'));
+      await vi.advanceTimersByTimeAsync(700);
+      expect(window.localStorage.getItem('serupa-form-draft:rst-draft')).toBe(null);
+    } finally { vi.useRealTimers(); }
+  });
+
+  test('after a reset, the next edit is kept in the draft again', async () => {
+    await render(
+      <SerupaProvider locale="en">
+        <Form draft="rst-again" defaultValues={{ name: 'Init' }}>
+          <Field label="Name"><Input id="nm" name="name" /></Field>
+          <Button id="rst" type="reset">Reset</Button>
+        </Form>
+      </SerupaProvider>
+    );
+    await userEvent.type(el('nm'), ' Edited');
+    await userEvent.click(el('rst'));
+    await expect.poll(() => el('nm').value).toBe('Init');
+    await tick();
+    await userEvent.type(el('nm'), ' Again');
+    await expect.poll(() => window.localStorage.getItem('serupa-form-draft:rst-again')).toContain('Init Again');
+  });
+
+  test('calling form.reset() during async onSubmit leaves form clean after resolve', async () => {
+    let api: FormHandle;
+    let finish!: () => void;
+    function Spy() { api = useForm(); return null; }
+    await render(
+      <SerupaProvider locale="en">
+        <Form defaultValues={{ name: 'Start' }} onSubmit={async (_v, form) => {
+          await new Promise<void>((r) => { finish = r; });
+          form.reset();
+        }}>
+          <Field label="Name"><Input id="nm" name="name" /></Field>
+          <Button id="send" type="submit">Send</Button>
+          <Spy />
+        </Form>
+      </SerupaProvider>
+    );
+    await tick();
+    await userEvent.clear(el('nm'));
+    await userEvent.type(el('nm'), 'Submitted');
+    await userEvent.click(el('send'));
+    await expect.poll(() => api!.submitting).toBe(true);
+    finish();
+    await expect.poll(() => api!.submitting).toBe(false);
+    await expect.poll(() => el('nm').value).toBe('Start');
+    expect(api!.dirty).toBe(false);
+  });
+
+  test('setErrors(null, message) and message prop keep ErrorSummary when schema errors remain', async () => {
+    let api: FormHandle;
+    function Spy() { api = useForm(); return null; }
+    const ui = (message?: string) => (
+      <SerupaProvider locale="en">
+        <Form schema={z.object({ name: z.string().min(1, 'Enter your name') })} message={message}>
+          <Field label="Name"><Input id="nm" name="name" /></Field>
+          <Button id="send" type="submit">Send</Button>
+          <Spy />
+        </Form>
+      </SerupaProvider>
+    );
+    const { rerender } = await render(ui(undefined));
+    await userEvent.click(el('send'));
+    await expect.poll(() => links()).toEqual([['#nm', 'Enter your name']]);
+    React.act(() => { api!.setErrors(null, 'Banner'); });
+    await expect.poll(() => document.querySelector('[role="alert"]')?.textContent).toContain('Banner');
+    expect(links()).toEqual([['#nm', 'Enter your name']]);
+    await rerender(ui('Server notice'));
+    await expect.poll(() => document.querySelector('[role="alert"]')?.textContent).toContain('Server notice');
+    expect(links()).toEqual([['#nm', 'Enter your name']]);
+  });
+
+  test('two failed forms keep Error: title prefix when only the first is fixed', async () => {
+    document.title = 'Checkout';
+    await render(
+      <SerupaProvider locale="en">
+        <Form id="f1" schema={z.object({ a: z.string().min(1, 'Need A') })}>
+          <Field label="A"><Input id="a" name="a" /></Field>
+          <Button id="s1" type="submit">Send 1</Button>
+        </Form>
+        <Form id="f2" schema={z.object({ b: z.string().min(1, 'Need B') })}>
+          <Field label="B"><Input id="b" name="b" /></Field>
+          <Button id="s2" type="submit">Send 2</Button>
+        </Form>
+      </SerupaProvider>
+    );
+    await userEvent.click(el('s1'));
+    await expect.poll(() => document.title).toBe('Error: Checkout');
+    await userEvent.click(el('s2'));
+    await userEvent.type(el('a'), 'ok');
+    await expect.poll(() => errorOf('a')).toBe(null);
+    expect(document.title).toBe('Error: Checkout');
+  });
+
+  test('changing draft key loads the new key draft', async () => {
+    window.localStorage.setItem('serupa-form-draft:key-a', JSON.stringify({ at: 1, values: { name: 'From A' } }));
+    window.localStorage.setItem('serupa-form-draft:key-b', JSON.stringify({ at: 1, values: { name: 'From B' } }));
+    const ui = (k: string) => (
+      <SerupaProvider locale="en">
+        <Form draft={k}><Field label="Name"><Input id="nm" name="name" /></Field></Form>
+      </SerupaProvider>
+    );
+    const { rerender } = await render(ui('key-a'));
+    await expect.poll(() => el('nm').value).toBe('From A');
+    await rerender(ui('key-b'));
+    await expect.poll(() => el('nm').value).toBe('From B');
+  });
+});
