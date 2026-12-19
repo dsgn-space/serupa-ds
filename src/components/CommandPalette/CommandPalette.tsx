@@ -85,8 +85,8 @@ export interface CommandPaletteProps extends Omit<DialogProps, 'title' | 'descri
 
 interface Row { c: Command; i: number; s: number }
 
-// Its own words, and SearchInput's "Clear search" for the × (every language pack has it already).
-const words = { ...own, clearSearch: searchWords.clearSearch };
+// Its own words, and SearchInput's for the × ("Clear search", in every language pack already).
+const words = /* @__PURE__ */ Object.assign({}, own, searchWords);
 
 // How well a command matches the folded query: 0 for no match; the label itself beats a label that starts with it,
 // which beats one with a word that does, which beats one that has it inside, which beats a keyword.
