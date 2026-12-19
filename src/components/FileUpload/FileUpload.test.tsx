@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, forcedColors, disabledLook, press, fillOf, layered } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, forcedColors, disabledLook, press, fillOf } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { FileUpload, formatFileSize } from './FileUpload';
 import { formatNumber } from '../FormattedNumber/formatNumber';
@@ -132,14 +132,14 @@ describe('FileUpload', () => {
     expect(errs(root)).toBe('alert: catatan.txt bukan gambar atau PDF. / besar.png lebih besar dari 1 kB. / b.png tidak ditambahkan: maksimal 1 file.');
   });
 
-  test('a click anywhere on the drop area opens the picker once: its padding, icon, title and hint as well as the button; a press fills it while held', async () => {
+  test('a click anywhere on the drop area opens the picker once: its padding, icon, title and hint as well as the button; held down it keeps its fill', async () => {
     await render(<Many />);
     const root = q(many), w = watchPicker(root), zone = root.querySelector<HTMLElement>(ZONE)!;
     for (const part of [zone, zone.querySelector('[data-icon]')!, root.querySelector(TITLE)!, root.querySelector(HINT)!, choose(root)]) await userEvent.click(part, part === zone ? { position: { x: 4, y: 4 } } : { force: true });
     expect(w.opened).toBe(5);
     const rest = getComputedStyle(zone).backgroundColor;
     expect(rest).toBe(color('var(--fill-tertiary)'));   // a large quiet area, one step off what's behind it
-    await press(zone, () => { expect(fillOf(zone)).toBe(layered(color('var(--fill)'), rest)); }, { x: 4, y: 4 });
+    await press(zone, () => { expect(fillOf(zone)).toBe(rest); }, { x: 4, y: 4 });
   });
 
   test('the button opens the file picker (it clicks the native input, which allows several files)', async () => {
