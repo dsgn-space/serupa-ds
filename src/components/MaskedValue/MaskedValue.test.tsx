@@ -86,3 +86,12 @@ describe('MaskedValue', () => {
     expect(show.element().getAttribute('aria-pressed')).toBe('false');
   });
 });
+
+describe('MaskedValue (audit, 19 December)', () => {
+  test('start and end count characters people see: a flag, an accented letter, a family emoji stay whole', () => {
+    expect(maskValue('🇮🇩12345678', 1, 0)).toBe('🇮🇩••••');
+    expect(maskValue('e\u0301bcdefgh', 1, 0)).toBe('e\u0301••••');
+    expect(maskValue('👩\u200d👩\u200d👧12345678', 1, 0)).toBe('👩\u200d👩\u200d👧••••');
+    expect(maskValue('12345678🇮🇩', 0, 1)).toBe('•••• 🇮🇩');
+  });
+});

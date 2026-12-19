@@ -23,3 +23,22 @@ test('Indonesian names a bad URL, and says nothing for a reason it doesn\'t know
   const unknown = { reason: 'customError', type: 'text', length: 3 } as unknown as Parameters<typeof id.labels.invalidValue>[0];
   expect(id.labels.invalidValue(unknown)).toBe('');
 });
+
+// Audit of 19 December (labels/ar).
+test('Arabic says "copy code" with the word it uses for code elsewhere (شيفرة), not the one for a token', () => {
+  expect(ar.labels.codeCopy).toContain(ar.labels.codeName);
+});
+
+test('Arabic writes zero in the digits its other numbers use', () => {
+  expect(ar.labels.avatarMore(0, '0')).toBe('و0 آخرين');
+  expect(ar.labels.chatThoughtFor(0)).toBe('مدة التفكير: 0 ثوانٍ');
+  expect(ar.labels.statusSummary('99%', 0, 0)).toContain('0 أيام');
+  expect(ar.labels.tableSelected(0, '0')).toBe('0 محدد');
+});
+
+test('Arabic separates the Kanban announcements with the Arabic comma (،), as the reorder ones do', () => {
+  expect(ar.labels.kanbanGrabbed('Fix login', 'Done', 1, 3)).toContain('، الموضع ');
+  expect(ar.labels.kanbanMoved('Fix login', 'Done', 2, 3)).toContain('، الموضع ');
+  expect(ar.labels.kanbanDropped('Fix login', 'Done', 2, 3)).toContain('، الموضع ');
+  expect(ar.labels.kanbanCancelled('Fix login', 'Done', 1, 3)).toContain('، الموضع ');
+});

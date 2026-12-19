@@ -114,12 +114,16 @@
     - listitem:
       - link "Inbox":
         - /url: "#inbox"
+        - text: 4 Inbox
     - listitem:
       - link "Activity":
         - /url: "#activity"
+        - text: 120 Activity
     - listitem:
       - link "Account":
         - /url: "#account"
+        - img "New sign-in"
+        - text: Account
 
 # WithToast
 - main:

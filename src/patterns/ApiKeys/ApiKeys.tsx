@@ -124,7 +124,11 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
   const [createFailed, setCreateFailed] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const [secret, setSecret] = React.useState<string | null>(null);
+  // Each opening and closing of the dialog: a key that comes back after its dialog closed joins the list, but its
+  // secret doesn't wait in the next dialog.
+  const opened = React.useRef(0);
   const openCreate = (o: boolean) => {
+    opened.current++;
     setCreating(o);
     if (!o) { setSecret(null); setNameProblem(null); setCreateFailed(false); setDraft({ name: '', access: 'read', expiry: '90' }); }
   };
@@ -136,10 +140,12 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
     if (found) { document.getElementById('key-name')?.focus(); return; }
     const d: ApiKeyDraft = { name: draft.name.trim(), access: draft.access, expiresInDays: draft.expiry === 'never' ? null : Number(draft.expiry) };
     setBusy(true);
+    const mine = opened.current;
     void Promise.resolve().then(() => (onCreate ? onCreate(d) : demoSecret)).then((s) => {
       const now = Date.now();
       setMade((m) => [{ id: `new-${now}`, name: d.name, ends: s.slice(-4), access: d.access, created: now, lastUsed: null,
         expires: d.expiresInDays === null ? null : now + d.expiresInDays * 86400_000 }, ...m]);
+      if (mine !== opened.current) return;
       setSecret(s);
       // The form's button is gone: Copy, the one thing to do now, takes focus.
       requestAnimationFrame(() => document.getElementById('key-copy')?.focus());

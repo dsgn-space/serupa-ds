@@ -155,7 +155,7 @@ function InputActionRender({ ref, ...props }: InputActionProps & React.RefAttrib
   const node = props.icon != null ? asIcon(props.icon) : null;
   const iconOnly = node != null && node !== false;
   return (
-    <button type="button" {...rest} ref={ref} disabled={rest.disabled ?? box.disabled}
+    <button type="button" {...rest} ref={ref} disabled={!!rest.disabled || !!box.disabled}
       className={cn('srp-input-action', iconOnly ? 'srp-input-action--icon' : 'srp-input-action--text', props.className)} data-component="input-action"
       aria-label={iconOnly ? rest['aria-label'] ?? props.label : rest['aria-label']}>
       {iconOnly ? <span className="srp-input-action__icon" aria-hidden>{node}</span> : props.label}

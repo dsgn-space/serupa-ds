@@ -10,7 +10,7 @@ export interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Which way it scrolls: "vertical" (the default), "horizontal" or "both". Give it a height (style maxHeight or
    *  height) to scroll down, and its content a width past its own to scroll sideways. */
   orientation?: 'vertical' | 'horizontal' | 'both' | undefined;
-  /** Fades the content at an edge while there's more past it, as a hint that it scrolls. Default: false. */
+  /** Fades the content at an edge while there's more past it, as a hint that it scrolls (with orientation="both", the top and bottom edges). Default: false. */
   fade?: boolean | undefined;
   /** Its name while it scrolls, as a region. Default: the scrollArea label ("Scrolling content"). */
   'aria-label'?: string | undefined;

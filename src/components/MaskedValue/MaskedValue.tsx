@@ -7,6 +7,7 @@ import { IconButton } from '../IconButton/IconButton';
 import * as icons from '../../material/builtin';
 import { en as words } from './labels';
 import { useControllable } from '../../internal/controllable';
+import { graphemes } from '../../internal/graphemes';
 
 export interface MaskedValueProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'children'> {
   /** The whole value: a card or account number, a phone number, an email address, a key. Only the characters kept
@@ -77,7 +78,7 @@ export function maskValue(value: string, start = 0, end = 4): string {
 }
 
 function mask(value: string, start?: number, end?: number): { masked: string; kept: string } {
-  const chars = Array.from(String(value ?? ''));
+  const chars = graphemes(String(value ?? ''));   // what people see as one character: a flag, an accented letter
   const whole = (n: number | undefined, d: number) => (typeof n === 'number' && isFinite(n) && n > 0 ? Math.floor(n) : n === 0 ? 0 : d);
   let s = whole(start, 0), e = whole(end, 4);
   if (s + e > chars.length / 2) { s = 0; e = 0; }

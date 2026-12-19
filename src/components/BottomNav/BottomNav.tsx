@@ -25,7 +25,7 @@ function BottomNavRender({ ref, ...props }: BottomNavProps & React.RefAttributes
     <>
       <div className={cn('srp-bottom-nav__spacer', hide)} aria-hidden="true" />
       <nav {...rest} ref={ref} className={cn('srp-bottom-nav', hide, className)} data-component="bottom-nav">
-        <ul className="srp-bottom-nav__list">{React.Children.map(children, (c) => (c == null || c === false ? null : <li className="srp-bottom-nav__item">{c}</li>))}</ul>
+        <ul className="srp-bottom-nav__list" role="list">{React.Children.map(children, (c) => (c == null || c === false ? null : <li className="srp-bottom-nav__item">{c}</li>))}</ul>
       </nav>
     </>
   );
@@ -61,13 +61,16 @@ export type BottomNavLinkProps<C extends React.ElementType = 'a'> = BottomNavLin
 
 function BottomNavLinkBaseRender({ ref, ...props }: BottomNavLinkProps & React.RefAttributes<HTMLAnchorElement>) {
   const rest = omit(props, { current: 1, as: 1, className: 1, icon: 1, children: 1, badge: 1 });
-  // The badge sits in the icon's pill, which is hidden from screen readers with the icon; aria-describedby reads it
-  // after the name, as Sidebar's rail does.
-  const badgeId = React.useId(), badge = props.badge != null && props.badge !== false;
-  if (badge) rest['aria-describedby'] = cn(rest['aria-describedby'], badgeId);
+  // The badge sits in the icon's pill; aria-describedby reads it after the name. The name is the label alone
+  // (aria-labelledby), and only the icon is hidden, so the Badge's own hiding holds: "120", not "99+ 120".
+  const badgeId = React.useId(), labelId = React.useId(), badge = props.badge != null && props.badge !== false;
+  if (badge) {
+    rest['aria-describedby'] = cn(rest['aria-describedby'], badgeId);
+    if (rest['aria-label'] == null && rest['aria-labelledby'] == null) rest['aria-labelledby'] = labelId;
+  }
   const Tag = props.as || config.link;
   return <Tag {...rest} ref={ref} aria-current={props.current ? 'page' : undefined}
-    className={cn('srp-bottom-nav__link', props.current && 'srp-bottom-nav__link--active', props.className)} data-current={props.current ? '' : undefined}><span className="srp-bottom-nav__icon" aria-hidden="true">{asIcon(props.icon)}{badge ? <span className="srp-bottom-nav__badge" id={badgeId}>{props.badge}</span> : null}</span>{typeof props.children === 'string' ? <TruncatedText className="srp-bottom-nav__label">{props.children}</TruncatedText> : <span className="srp-bottom-nav__label">{props.children}</span>}</Tag>;
+    className={cn('srp-bottom-nav__link', props.current && 'srp-bottom-nav__link--active', props.className)} data-current={props.current ? '' : undefined}><span className="srp-bottom-nav__icon"><span className="srp-bottom-nav__glyph" aria-hidden="true">{asIcon(props.icon)}</span>{badge ? <span className="srp-bottom-nav__badge" id={badgeId}>{props.badge}</span> : null}</span>{typeof props.children === 'string' ? <TruncatedText id={labelId} className="srp-bottom-nav__label">{props.children}</TruncatedText> : <span id={labelId} className="srp-bottom-nav__label">{props.children}</span>}</Tag>;
 }
 
 const BottomNavLinkBase = /* @__PURE__ */ named('BottomNavLink', BottomNavLinkBaseRender);

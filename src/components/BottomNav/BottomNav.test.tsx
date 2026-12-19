@@ -37,7 +37,7 @@ describe('BottomNav', () => {
     const n = nav();
     expect([n.tagName, n.getAttribute('aria-label'), ref.current === n, n.dataset.x, n.classList.contains('extra')]).toEqual(['NAV', 'Main', true, 'y', true]);
     expect([...n.querySelectorAll('li > a')].map((a) => [a.textContent, a.getAttribute('aria-current')])).toEqual([['Home', null], ['Inbox', 'page'], ['Account', null]]);
-    expect(n.querySelector('a > span')!.getAttribute('aria-hidden')).toBe('true');
+    expect(n.querySelector('a > span > span')!.getAttribute('aria-hidden')).toBe('true');   // the icon
   });
 
   test('fixed to the bottom edge, full width, links in equal columns at least 48px tall', async () => {
@@ -155,5 +155,27 @@ describe('BottomNav motion', () => {
       const held = await press(a, () => css(pill).transitionDuration);
       expect(held).toBe('0s');
     });
+  });
+});
+
+describe('BottomNav (audit, 19 December)', () => {
+  test('a badge over its max is described by the full count alone ("120", not "99+ 120"), and the name stays the label', async () => {
+    await render(
+      <BottomNav aria-label="Main" hideFrom={false}>
+        <BottomNavLink href="#inbox" icon="inbox" badge={<Badge count={120} />}>Inbox</BottomNavLink>
+      </BottomNav>,
+    );
+    const inbox = page.getByRole('link', { name: 'Inbox', exact: true });
+    await expect.element(inbox).toHaveAccessibleDescription('120');
+  });
+
+  test('the list says it is a list (role="list"), which Safari drops from a list with no bullets', async () => {
+    await render(
+      <BottomNav aria-label="Main">
+        <BottomNavLink href="#home" icon="home">Home</BottomNavLink>
+        <BottomNavLink href="#me" icon="person">Account</BottomNavLink>
+      </BottomNav>,
+    );
+    expect(nav().querySelector('ul')!.getAttribute('role')).toBe('list');
   });
 });

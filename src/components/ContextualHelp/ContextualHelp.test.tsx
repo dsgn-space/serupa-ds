@@ -89,3 +89,11 @@ describe('ContextualHelp', () => {
     }
   });
 });
+
+describe('ContextualHelp (audit, 19 December)', () => {
+  test('caller aria-label on ContextualHelp reaches the dialog panel', async () => {
+    await render(<ContextualHelp aria-label="Billing help" defaultOpen>Explains billing.</ContextualHelp>);
+    await tick();
+    expect(panel().getAttribute('aria-label')).toBe('Billing help');
+  });
+});
