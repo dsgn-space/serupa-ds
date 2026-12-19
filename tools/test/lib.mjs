@@ -474,6 +474,28 @@ export const folderOf = (n) => FOLDERS.map((d) => `src/${d}/${n}/`).find((f) => 
 // A shared test that reads every folder of a kind through a glob ('../blocks/*/*.tsx' in labels.test.tsx) checks each
 // of them, so it comes with any name in that kind: #1792's ProductGrid merged with a straight apostrophe that the
 // labels test's glob catches, because a narrowed run went only by imports (13 Nov 2026).
+// The shared tests that go through every component's stories, so a change to any one component can break its line in
+// them: the fixed list below, and any test in src/internal/ that walks the covered stories (storiesToRun or
+// hydrationToRun from tools/test/vitest/stories). A narrowed run (run.mjs --since) brings these whenever it covers a
+// component with stories. Found by reading them rather than listing them by hand: fieldKinds and forcedColorStates walk the
+// stories but weren't listed, so a pull request that changed only CommandPalette's stories (#2483) ran neither, and
+// the field it typed wrong reached main (nightly, 18 Dec).
+const STORY_WIDE_LISTED = ['hydrateStories', 'hydrateStoriesCsp', 'serverHtml', 'ariaStories', 'tabWalk', 'leaks', 'mountTime', 'network', 'strictCsp', 'trustedTypes', 'activity', 'motion', 'listRole', 'digitsStories', 'layoutShift', 'propFuzz'];
+const sharedTestSources = () => {
+  const DIR = path.join(PROJECT, 'src', 'internal');
+  return fs.readdirSync(DIR).filter((f) => /\.test\.tsx?$/.test(f)).sort().map((f) => [`src/internal/${f}`, fs.readFileSync(path.join(DIR, f), 'utf8')]);
+};
+/** The shared tests a narrowed run brings when it covers a component with stories. */
+export function storyWideTests() {
+  const listed = STORY_WIDE_LISTED.map((f) => `src/internal/${f}.test.tsx`);
+  return [...new Set([...listed, ...sharedTestSources().filter(([, src]) => /\b(storiesToRun|hydrationToRun)\(/.test(src)).map(([f]) => f)])];
+}
+/** The shared tests that go through the blocks' and patterns' stories (`parts`): a narrowed run brings these when it
+ * covers a block or pattern with stories, as it does the hydration checks. */
+export function partWideTests() {
+  return sharedTestSources().filter(([, src]) => /import\s*\{[^}]*\bparts\b[^}]*\}\s*from\s*['"]\.\.\/\.\.\/tools\/test\/vitest\/stories['"]/.test(src)).map(([f]) => f);
+}
+
 export function internalTestsFor(names) {
   const DIR = path.join(PROJECT, 'src', 'internal');
   const kinds = new Set([...names].map((n) => folderOf(n)?.split('/')[1]).filter(Boolean));

@@ -13,7 +13,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { HERE, LOCALES, PROJECT, SHARED_TEST, affectedComponents, visualScope, scopeFiles, folderOf, internalTestsFor, languageTests, onlyComponents, withDependents, touchedComponents, builtUnchanged, siteUnchanged, BUILT_CHECKS } from './lib.mjs';
+import { HERE, LOCALES, PROJECT, SHARED_TEST, affectedComponents, visualScope, scopeFiles, folderOf, internalTestsFor, storyWideTests, partWideTests, languageTests, onlyComponents, withDependents, touchedComponents, builtUnchanged, siteUnchanged, BUILT_CHECKS } from './lib.mjs';
 
 const update = process.argv.includes('--update') ? ['--update'] : [];
 // --browser firefox|webkit runs the Playwright suites in that engine; --compat safari|firefox|webkitgtk adds the
@@ -45,7 +45,8 @@ const GROUPS = {
   storybook: [['Storybook', 'storybook.mjs']],
 };
 // The tests that check every story against a baseline or a rule: a change to one component can break its line in them.
-const STORY_WIDE = ['hydrateStories', 'hydrateStoriesCsp', 'serverHtml', 'ariaStories', 'tabWalk', 'leaks', 'mountTime', 'network', 'strictCsp', 'trustedTypes', 'activity', 'motion', 'listRole', 'digitsStories', 'layoutShift', 'propFuzz'].map((f) => `src/internal/${f}.test.tsx`);
+// (storyWideTests in lib.mjs: the listed ones and any shared test that walks the covered stories.)
+const STORY_WIDE = storyWideTests();
 // --since <ref> (CI on a pull request): when every changed file belongs to a component, block or pattern folder, the component tests,
 // visual snapshots and Storybook checks cover only those components and the ones that use them (SERUPA_ONLY). The checks run whole,
 // but for the built package's when the change builds the same package (BUILT_CHECKS in lib.mjs).
@@ -99,7 +100,8 @@ const only = onlyComponents();
 // left out there, SKIP in vitest/stories.tsx) most would find no test at all and fail for it.
 const storied = !!only && [...only].some((n) => n !== 'ErrorBoundary' && fs.existsSync(path.join(PROJECT, 'src', 'components', n, `${n}.stories.tsx`)));
 // A block or pattern with stories brings the hydration checks, which render those too (tools/test/vitest/stories.tsx).
-const HYDRATION = ['hydrateStories', 'hydrateStoriesCsp', 'strictCsp'].map((f) => `src/internal/${f}.test.tsx`);
+// So does a shared test that goes through every block's and pattern's stories (partWideTests in lib.mjs).
+const HYDRATION = [...new Set([...['hydrateStories', 'hydrateStoriesCsp', 'strictCsp'].map((f) => `src/internal/${f}.test.tsx`), ...partWideTests()])];
 const partStoried = !!only && [...only].some((n) => /^src\/(blocks|patterns)\//.test(folderOf(n) || '') && fs.existsSync(path.join(PROJECT, folderOf(n), `${n}.stories.tsx`)));
 // The components' own folders and the shared tests in src/internal/ that render one of them; with SERUPA_ONLY the
 // component tests (in English and in the second language) cover these.
