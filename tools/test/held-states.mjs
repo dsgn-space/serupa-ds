@@ -13,8 +13,6 @@ const EXEMPT = {
   'Calendar .srp-calendar__day--in-range': 'a day in the range keeps its range fill; the plain day has the held fill',
   'Calendar .srp-calendar__day:where([data-selected])': 'the chosen day keeps its primary fill; the plain day has the held fill',
   'Calendar .srp-calendar__period:where([data-selected])': 'the chosen month or year keeps its primary fill, as the chosen day does; the plain one has the held fill',
-  'Navbar .srp-navbar__link:where([data-current])': 'the current page keeps its fill; the plain link has the held fill',
-  'Navbar .srp-navbar__menu-link:where([data-current])': 'the current page keeps its fill; the plain menu link has the held fill',
 };
 const GAPS = {};
 
