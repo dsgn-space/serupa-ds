@@ -29,7 +29,7 @@
 .srp-segmented--full.srp-segmented--fit { grid-auto-columns: minmax(var(--spacing-0), auto); }
 .srp-segmented__indicator {
   position: absolute; inset-block: calc(var(--segmented-control-padding, var(--spacing-0\.5)) + var(--border-width-1)); box-sizing: border-box;
-  border: var(--border-width-1) solid var(--segmented-control-indicator-border, var(--border));
+  border: var(--border-width-1) solid var(--segmented-control-indicator-border, var(--border-subtle));
   border-radius: var(--segmented-control-indicator-radius, var(--srp-seg-nest, var(--radius-inner))); background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--fill-quaternary)));
   box-shadow: var(--segmented-control-indicator-shadow, var(--elevation-part));
 }
@@ -46,21 +46,21 @@
   content: ""; position: absolute; inset: calc(var(--spacing-0) - var(--border-width-1));
   transition: clip-path var(--segmented-control-duration, var(--motion-change-md)) var(--ease-settle);
 }
-.srp-segmented__indicator[data-slide]::before { background: var(--segmented-control-indicator-border, var(--border)); clip-path: inset(var(--spacing-0) var(--srp-seg-r) var(--spacing-0) var(--srp-seg-l) round var(--srp-seg-r1)); }
+.srp-segmented__indicator[data-slide]::before { background: var(--segmented-control-indicator-border, var(--border-subtle)); clip-path: inset(var(--spacing-0) var(--srp-seg-r) var(--spacing-0) var(--srp-seg-l) round var(--srp-seg-r1)); }
 .srp-segmented__indicator[data-slide]::after { background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--fill-quaternary))); clip-path: inset(var(--border-width-1) calc(var(--srp-seg-r) + var(--border-width-1)) var(--border-width-1) calc(var(--srp-seg-l) + var(--border-width-1)) round max(var(--spacing-0), calc(var(--srp-seg-r1) - var(--border-width-1)))); }
 .srp-segmented__indicator[data-flip]::before, .srp-segmented__indicator[data-flip]::after { transition: none; }
 /* Before the script runs, the selected segment carries the indicator's surface itself, so the first paint already
    shows the choice; the indicator takes over in the same place (FC1). */
 .srp-segmented:not(:has(> .srp-segmented__indicator)) .srp-segmented__item:where([data-selected]) {
   background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--fill-quaternary)));
-  box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--segmented-control-indicator-border, var(--border)), var(--segmented-control-indicator-shadow, var(--elevation-part));
+  box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--segmented-control-indicator-border, var(--border-subtle)), var(--segmented-control-indicator-shadow, var(--elevation-part));
 }
 .srp-segmented__item {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--segmented-control-gap, var(--spacing-1\.5));
   min-width: var(--spacing-0); margin: var(--spacing-0); padding: var(--spacing-0) var(--segmented-control-padding-x, var(--spacing-3));
   border: var(--spacing-0); border-radius: var(--segmented-control-indicator-radius, var(--srp-seg-nest, var(--radius-inner))); background: transparent;
   color: var(--segmented-control-text, var(--fg-secondary)); font: inherit; font-weight: var(--segmented-control-weight, var(--font-medium)); white-space: nowrap; cursor: var(--cursor-interactive); touch-action: manipulation;
-  transition: color var(--motion-hover) var(--ease-move), scale var(--motion-release) var(--ease-spring);
+  transition: color var(--motion-hover) var(--ease-move);
 }
 /* At least 24px wide, so in sm (18px inside a 24px box) the segments' centers are 24px apart: WCAG 2.5.8. */
 .srp-segmented__item--icon-only { width: max(var(--srp-seg-inner), var(--spacing-6)); padding: var(--spacing-0); }
@@ -75,16 +75,16 @@
 .srp-segmented__item:focus-visible { outline: var(--focus-ring-width) solid var(--segmented-control-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
 .srp-segmented__item:disabled { cursor: var(--cursor-disabled); color: var(--segmented-control-text-disabled, var(--fg-tertiary)); }
 /* Pressed: a held unselected segment takes a wash of the text color over the track (its held fill) and the hover
-   text, like a Button's held fill. Nothing shrinks by default; --segmented-control-press-scale opts in to one. Not
+   text, like a Button's held fill. Nothing shrinks. Not
    the selected segment, which a press doesn't change, and not read-only or disabled. */
-.srp-segmented:not([data-readonly]) .srp-segmented__item:active:not(:disabled, [data-selected]) { background-color: color-mix(in srgb, var(--segmented-control-wash-pressed, var(--fg)) calc(var(--segmented-control-layer-pressed, 0.1) * 100%), transparent); color: var(--segmented-control-text-hover, var(--fg)); scale: var(--segmented-control-press-scale, var(--scale-100)); transition: color var(--motion-hover) var(--ease-move), scale var(--motion-press) var(--ease-settle); }
+.srp-segmented:not([data-readonly]) .srp-segmented__item:active:not(:disabled, [data-selected]) { background-color: color-mix(in srgb, var(--segmented-control-wash-pressed, var(--fg)) calc(var(--segmented-control-layer-pressed, 0.1) * 100%), transparent); color: var(--segmented-control-text-hover, var(--fg)); }
 .srp-segmented:where([data-invalid]) { box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--segmented-control-invalid, var(--danger)); }   /* the track has no border, so an invalid one draws its edge inside */
 .srp-segmented:where([data-readonly]) .srp-segmented__item { cursor: default; }
 /* Read-only: hovering an unselected segment doesn't brighten it, since a click won't choose it. */
 @media (hover: hover) { .srp-segmented:where([data-readonly]) .srp-segmented__item:not([data-selected]):hover { color: var(--segmented-control-text, var(--fg-secondary)); } }
 .srp-segmented:where([data-disabled]) { --segmented-control-indicator-border: var(--segmented-control-border-disabled, var(--border)); }
 .srp-segmented:where([data-disabled]) .srp-segmented__item { color: var(--segmented-control-text-disabled, var(--fg-tertiary)); }
-@media (prefers-reduced-motion: reduce) { .srp-segmented__indicator::before, .srp-segmented__indicator::after, .srp-segmented__item { transition: none; } .srp-segmented .srp-segmented__item:active { scale: none; } }
+@media (prefers-reduced-motion: reduce) { .srp-segmented__indicator::before, .srp-segmented__indicator::after, .srp-segmented__item { transition: none; } }
 /* The selected label keeps HighlightText on hover too: the hover color, kept as is, was dark on the dark Highlight. */
 @media (forced-colors: active) { .srp-segmented { outline: var(--outline-width-1) solid CanvasText; outline-offset: calc(var(--spacing-0) - var(--outline-width-1)); } .srp-segmented__indicator[data-slide]::before, .srp-segmented__indicator[data-slide]::after { background: Highlight; } .srp-segmented__indicator, .srp-segmented:not(:has(> .srp-segmented__indicator)) .srp-segmented__item:where([data-selected]) { background: Highlight; border-color: Highlight; } .srp-segmented__item:where([data-selected]) { color: HighlightText; forced-color-adjust: none; } @media (hover: hover) { .srp-segmented__item:where([data-selected]):hover:not(:disabled) { color: HighlightText; } } }
 /* At least 24px to press (WCAG 2.5.8) without moving anything: when an option is shorter or narrower, a box behind

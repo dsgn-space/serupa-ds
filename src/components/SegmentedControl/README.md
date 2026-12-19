@@ -109,7 +109,7 @@ Each is an optional override: set it on the page, a container or one control. Th
 | `--segmented-control-bg` | `fill-secondary` | The track behind the segments: the `fill-secondary` layer, as Slider's and Progress's, with no border. |
 | `--segmented-control-indicator` | `fill-quaternary` | The selected segment's background: white in light themes (a dark theme takes indicator-dark). |
 | `--segmented-control-indicator-dark` | `fill` | The selected segment's background in a dark theme: solid zinc-500, so it stands out on the translucent track as white does in light, whatever surface the control is on, and white text keeps 4.5:1 on it. |
-| `--segmented-control-indicator-border` | `border` | The selected segment's outline: the field's hairline, the selection standing out by its raised surface and shadow. |
+| `--segmented-control-indicator-border` | `border-subtle` | The selected segment's outline: a faint hairline, the selection standing out by its raised surface and shadow. |
 | `--segmented-control-text` | `fg-secondary` | The other segments' labels: fg-secondary, so they keep 4.5:1 on the sunken track on any surface (fg-muted fell to about 3:1 on it). |
 | `--segmented-control-text-selected` | `fg` | The selected segment's label. |
 | `--segmented-control-text-hover` | `fg` | A segment's label on hover. |
@@ -160,6 +160,5 @@ Each is an optional override: set it on the page, a container or one control. Th
 | Token | Default | Use |
 | --- | --- | --- |
 | `--segmented-control-duration` | `motion-change-md` | How long the selection takes to slide to a new segment. |
-| `--segmented-control-press-scale` | `scale-100` | Size of a segment while it's held down. 100%: off by default, since a press shows as the held wash (layer-pressed). Set it, e.g. to `var(--scale-95)`, to add a shrink. |
 | `--segmented-control-layer-pressed` | `0.1` | How strong the wash of the text color is on a segment while it's held down (10%). |
 <!-- token-table:end -->

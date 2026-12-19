@@ -34,8 +34,8 @@
       },
       "indicator-border": {
         "$type": "color",
-        "$value": "{color.border}",
-        "$description": "The selected segment's outline: the field's hairline, the selection standing out by its raised surface and shadow.",
+        "$value": "{color.border-subtle}",
+        "$description": "The selected segment's outline: a faint hairline, the selection standing out by its raised surface and shadow.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--segmented-control-indicator-border"
@@ -256,16 +256,6 @@
       }
     },
     "motion": {
-      "press-scale": {
-        "$type": "number",
-        "$value": "{transforms.scale-100}",
-        "$description": "Size of a segment while it's held down. 100%: off by default, since a press shows as the held wash (layer-pressed). Set it, e.g. to `var(--scale-95)`, to add a shrink.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--segmented-control-press-scale"
-          }
-        }
-      },
       "layer-pressed": {
         "$type": "number",
         "$value": 0.1,

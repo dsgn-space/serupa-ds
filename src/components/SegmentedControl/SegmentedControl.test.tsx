@@ -267,7 +267,7 @@ describe('SegmentedControl', () => {
     await expect.poll(() => off('rtl')[0]).toBe(0);
   });
 
-  test('contrast: the outline is the field\'s soft hairline (1.3:1 on the page by design, 3:1 with more contrast), labels 4.5:1, in every theme', async () => {
+  test('contrast: the outline is a faint hairline (border-subtle, soft on the page by design, 3:1 with more contrast), labels 4.5:1, in every theme', async () => {
     await render(<Col><Period /></Col>);
     const e = el('per'), indi = e.querySelector(':scope > span[aria-hidden]')!;
     const low: string[] = [];
