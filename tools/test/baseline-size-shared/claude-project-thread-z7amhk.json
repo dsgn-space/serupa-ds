@@ -1,6 +1,6 @@
 {
   "All components (index.js)": [
-    0.4,
-    "+0.4 KiB on 18 Dec 2026: Fixes from the 18 December audit and bug hunt: Menu's disabled trigger and Escape focus, Kanban and DataGrid stuck states, four-digit years before 1000, Watermark under a strict CSP"
+    0.8,
+    "+0.4 KiB on 19 Dec 2026: 19 December bug hunt: Booking's one-at-a-time Reserve, RangeCalendar's start check, ImageCropper's drag and crop guards, Tour's close watcher for centered steps; +0.4 KiB on 18 Dec 2026: Fixes from the 18 December audit and bug hunt: Menu's disabled trigger and Escape focus, Kanban and DataGrid stuck states, four-digit years before 1000, Watermark under a strict CSP"
   ]
 }
