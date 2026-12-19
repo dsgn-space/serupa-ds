@@ -118,7 +118,7 @@ Alias tokens give a color a **job** instead of a hue. Each one points to a palet
 
 Every name says its job: `bg-` for a surface, `fill` for a see-through fill laid over one, `fg-` for text and icons, `separator` for a divider, `border` for an edge. Then comes the variant (`raised`, `secondary`, `danger`). There are no state tokens: hover and held down are fill layers, a solid fill changes its opacity, and an edge steps up the ramp (`border-subtle`, `border`, `border-strong`). Use a token only for its job: an edge reads a `border` or `separator` (or a status color), never a text or fill one. The `surface-` and `field-` names before 21.0.0 are gone; the others (`text-muted`, `control`) still work, deprecated until 22.0.0. `npx serupa-migrate` renames them all.
 
-`‹brand›` below is the theme's brand. The lighter ramps sit one step darker in light themes: `accent` is `‹brand›-700`; see [The brand shade](#the-brand-shade).
+`‹brand›` below is the theme's brand. Which step of its ramp `accent` is depends on the brand: see [The brand shade](#the-brand-shade).
 
 ### Backgrounds
 

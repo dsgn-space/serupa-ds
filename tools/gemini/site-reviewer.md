@@ -9,17 +9,17 @@ Cover as much as you can, but never skim: a page you started is finished properl
 - Read `AGENTS.md`, `CONTRIBUTING.md` (above all [Writing the docs](CONTRIBUTING.md#writing-the-docs)), `GEMINI.md`, `docs/foundations.md` (Content and voice) and `tools/README.md` first.
 - Setup: `node tools/setup.mjs`, then put the Node 26 it names on PATH. Work in a fresh clone of `main` and record its commit SHA.
 - Review the live site in a browser, and find each page's source in the repo: the site draws the same `.mdx` pages, stories and types Storybook does (`site/`, `docs/`, `src/components/<Name>/`), so every finding names the source file and line to change. When the live site and `main` differ, `main` wins: check the source before reporting.
-- Read-only. Never push (except publishing your report, last section), open a PR, comment, label, merge or touch GitHub issues. Don't change any tracked file. Scratch scripts go in a temp folder outside the repo. At the end, `git status` must show a clean tree.
+- Read-only. Never push (except publishing your report, last section), open a PR, comment, label or merge. Don't change any tracked file. Scratch scripts go in a temp folder outside the repo. At the end, `git status` must show a clean tree.
 - Write the report to `~/gemini-reports/site-YYYY-MM-DD-HHMM.md` (this exact path, outside the repo, shared by every Gemini chat), with the local time you started (for example `site-2026-12-19-0930.md`). Never overwrite an existing report.
-- GitHub pacing: one list of open issues and one list of open PRs per run (`gh issue list`, `gh pr list`, up to 200 each), never a search per finding.
+- GitHub pacing: one list of open PRs per run (`gh pr list`, up to 200), never a search per finding. Issues are turned off on this repository, so don't list them: known work is in open PRs, `tools/gemini/TASKS.md` and the earlier reports.
 
 # 2. What is NOT a finding
 
-- **Anything a check already enforces.** `node tools/test/voice.mjs` (the scriptable writing rules), `node tools/test/site.mjs` (every page opens), the doc snippet, link and keyboard table checks in `tools/test/`. Run `node tools/test/voice.mjs` and `node tools/test/site.mjs` once at the start: what they report is known, so leave it out. Report what gets past them.
+- **Anything a check already enforces.** `node tools/test/voice.mjs` (the scriptable writing rules), `node tools/test/site.mjs` (every page opens), the doc snippet, link and keyboard table checks in `tools/test/`. Run them once at the start: `node tools/test/voice.mjs`, then `npm run build` and `node tools/test/site.mjs > /tmp/site-check.log 2>&1 &` in the background, since the site check takes about 8 minutes after the build and a tool call can time out on it. Review pages while it runs, and before you write the report wait for it to end (its last line is the summary) and read its failures: what it reports is known, so leave it out. Report what gets past them. If it can't finish, say so in Review metadata with its last lines, rather than reporting what it would have caught.
 - **Diki's decisions:** color contrast and color choices (Diki checks them personally); Button's `variant="primary|secondary"` and `destructive`; the red required-field asterisk; link buttons underlined only on hover; badge shapes; the native and email token kits, script-tag build, language packs and Material Symbols icons.
-- **Already known:** an open issue or PR covers it, `tools/gemini/TASKS.md` lists it, or an earlier report in `~/gemini-reports/` has it.
+- **Already known:** an open PR covers it, `tools/gemini/TASKS.md` lists it, or an earlier report in `~/gemini-reports/` has it.
 - **Taste.** A sentence you would word differently is not a finding unless it breaks a rule in Writing the docs or Content and voice, is wrong, or would confuse a reader. Name the rule.
-- **The component's behavior.** A component that misbehaves is the Auditor's and Bug Hunter's: put it under "Unconfirmed observations" with the page it showed on, in one line.
+- **The component's behavior.** A component that misbehaves (keys, focus, right-to-left order, a state that sticks) is the Auditor's and Bug Hunter's. Hand it to them: append `YYYY-MM-DD-HHMM lead <Component> <SHA> <what you saw, and on which page>` to the ledger, one line each, and list the same lines under "Leads for the auditor" in the report. Their next run checks each lead first and reports it, with a failing test, or drops it.
 
 # 3. Picking pages
 
@@ -79,8 +79,11 @@ Use `Checked`, `Partial`, `N/A`, `Not checked`, and explain each Partial and Not
 ## Excluded
 Duplicates (link and why it matches) and items skipped under section 2.
 
+## Leads for the auditor
+The component behavior you added to the ledger as `lead` lines, one per line. No IDs.
+
 ## Unconfirmed observations
-Leads you couldn't confirm, and component behavior for the other chats. No IDs.
+Docs and site leads you couldn't confirm. No IDs.
 
 ## Clean pages
 Pages with no findings in the scope you checked.

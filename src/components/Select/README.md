@@ -1,6 +1,6 @@
 # Select
 
-A native `<select>` styled like Input: the same three heights (24, 32 and 44px), colors, focus ring and states, with a chevron and an optional left icon. It keeps everything the browser gives a select for free: the system picker on phones, type-to-find, and full keyboard and screen-reader support.
+A native `<select>` styled like Input: the same three heights (24, 32 and 44px), colors, focus ring and states, with a chevron and an optional start icon. It keeps everything the browser gives a select for free: the system picker on phones, type-to-find, and full keyboard and screen-reader support.
 
 Where the browser lets a page style the list (`appearance: base-select`, in Chromium-based browsers today), the open list is drawn like Combobox's: an overlay surface with the shared shadow and corners, rows at control height, the gray highlight fill on the option under the pointer or keyboard, and a tick on the chosen one. Everywhere else the browser draws its own list. Your code and the way it reads out are the same either way.
 
@@ -62,18 +62,18 @@ Drawn from the `WithIcon` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `border`, chevron in `fg-muted` |
-| Placeholder | The placeholder in the `placeholder` color until something is picked, and again after a form reset |
+| Rest | `fill-quaternary` background, 1px `border`, chevron in `fg-tertiary` |
+| Placeholder | The placeholder in `fg-secondary` until something is picked, and again after a form reset |
 | Hover | the edge darkens to `border-strong`; an invalid field keeps its `danger` edge |
-| Focus | The border and a 1px ring hugging it in `focus-ring` (2px in all), like Input; a visible outline in forced-colors mode |
+| Focus | The border and a 1px ring hugging it in `fg-accent` (2px in all), like Input; a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `fill-secondary` background, default cursor, no hover change; the value at full contrast |
-| Disabled | `fill-secondary` background, `border` edge and `fg-muted` at full opacity, `not-allowed` cursor |
+| Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` text at full opacity, `not-allowed` cursor |
 | Open, where the list is styled | `picker-bg` surface with a `picker-border` border, `picker-radius` corners and `picker-shadow`, at least as wide as the box and at most `picker-max-height` tall, then scrolling. Rows are `option-height` tall (`option-height-touch` on a touch screen) |
 | Option under the pointer or keyboard | `option-bg-active` fill; with more contrast also a 2px `option-indicator` bar at the start edge, and in forced-colors mode a `Highlight` outline |
 | Chosen option | A tick in `check` at the start |
 | Disabled option | At 50% |
-| Group label | `group-label`, `text-xs` medium |
+| Group label | `fg-secondary`, `text-xs` medium |
 
 ## Accessibility
 
@@ -82,8 +82,8 @@ Drawn from the `WithIcon` story.
 - It's the browser's own select, so screen readers, the keyboard (arrows, Home/End, type to find) and the phone's picker all work without extra code.
 - `readOnly` is for a value people should see but not change (a review step, a locked setting). The browser has no read-only select, so Select cancels the keys and press that would open or change it, and puts back a value a phone's picker sets. Unlike `disabled`, it stays in the Tab order and keeps its full contrast.
 - Every select needs a name: Field, a `<label htmlFor>` or `aria-label`. The placeholder isn't a label.
-- The chevron and left icon are decorative and don't take clicks: a click anywhere in the box opens the select.
-- Text and placeholder keep 4.5:1 on `field`; the chevron, focus ring and invalid border 3:1, in every theme. In a styled list, options and group labels keep 4.5:1 on the list and on the highlight fill, and the tick 3:1; with more contrast the bar keeps 3:1 on the fill (`Select.test.tsx`). The fill alone is under 3:1 on the list, by design, as in Combobox and Menu (see `fg`). The resting border is soft on purpose (`border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
+- The chevron and start icon are decorative and don't take clicks: a click anywhere in the box opens the select.
+- Text and placeholder keep 4.5:1 on the field's `fill-quaternary`; the chevron, focus ring and invalid border 3:1, in every theme. In a styled list, options and group labels keep 4.5:1 on the list and on the highlight fill, and the tick 3:1; with more contrast the bar keeps 3:1 on the fill (`Select.test.tsx`). The fill alone is under 3:1 on the list, by design, as in Combobox and Menu (see `fg`). The resting border is soft on purpose (`border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
 - Native constraints (`required` with an empty first option) show too: a field that fails them takes the `invalid` border once people have edited it or tried to send the form (`:user-invalid`), never on first paint. Inside a Field, the Field then says which constraint fails, in its error slot (in the provider's words), with `aria-invalid` and the description, so the border is never the only sign; an `error` you pass wins. On its own, the border is only a color: set `invalid` and say the problem in text when you check it yourself. To keep the browser out of it, leave out the attribute and check the value in your own code.
 
 ### Keyboard
@@ -105,7 +105,7 @@ Drawn from the `WithIcon` story.
 | `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | 24px with `text-xs`, 32px with `text-sm`, 44px with `text-base`, like Input |
 | `options` | array | | Strings (value and label), `{ value, label, disabled }`, or groups `{ label, options, disabled }`. `<option>` and `<optgroup>` children come after them |
 | `placeholder` | string | | A first, empty option shown in the placeholder color until something is picked. It can't be picked back. An uncontrolled Select starts on it |
-| `startIcon` | icon name or element | | A decorative icon before the text (14, 16 or 20px, in `fg-muted`) |
+| `startIcon` | icon name or element | | A decorative icon before the text (14, 16 or 20px, in `fg-tertiary`) |
 | `invalid` | boolean | `false` | A danger border and focus ring, and `aria-invalid` |
 | `readOnly` | boolean | `false` | Focusable and read out (`aria-readonly`), and a form still sends the value, unlike `disabled`; keys, a press and the phone's picker don't change it, and `onChange` doesn't run |
 
@@ -126,15 +126,15 @@ Each is an optional override: set it on the page, a container or one select. The
 | `--select-border` | `border` | Border |
 | `--select-border-hover` | `border-strong` | The border under the pointer: a step past border. An invalid field keeps its danger border. |
 | `--select-placeholder` | `fg-secondary` | The placeholder |
-| `--select-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
-| `--select-icon-color` | `fg-tertiary` | Chevron and left icon |
+| `--select-placeholder-readonly` | `fg-secondary` | The placeholder in a read-only select: fg-secondary. |
+| `--select-icon-color` | `fg-tertiary` | Chevron and start icon |
 | `--select-focus-ring` | `fg-accent` | Border and ring while focused |
 | `--select-invalid` | `danger` | Border and ring when invalid |
 | `--select-picker-bg` | `bg-raised` | The list of options, where the browser draws it with the page's styles (appearance: base-select). |
 | `--select-picker-border` | `separator` | The list's border. |
 | `--select-option-bg-active` | `fill-secondary` | The option under the pointer or the keyboard, as Combobox's. |
 | `--select-option-bg-pressed` | `fill` | An option in the styled list while it's held down, one step past option-bg-active, as a Combobox option is. |
-| `--select-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
+| `--select-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), fg with more contrast. |
 | `--select-check` | `fg-accent` | The tick by the chosen option. |
 | `--select-group-label` | `fg-secondary` | A group's name over its options. |
 | `--select-border-disabled` | `border` | Disabled: the edge. |

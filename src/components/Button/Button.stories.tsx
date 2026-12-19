@@ -91,7 +91,7 @@ export const States: Story = {
     <Button disabled>Disabled</Button>
     <Button loading>Saving</Button>
     <Button variant="outline" startIcon="download">Export</Button>
-    <IconButton icon="refresh" label="Refresh" loading />
+    <IconButton variant="outline" icon="refresh" label="Refresh" loading />
   </Row>,
 };
 

@@ -19,7 +19,7 @@ const SHARED = AXES.filter((a) => ['contrast', 'density', 'radius'].includes(a.k
 export function Themes() {
   const { theme, set } = useTheme();
   const [values, setValues] = React.useState<Record<string, string>>(() => Object.fromEntries(SHARED.map((a) => [a.key, a.initial])));
-  React.useEffect(() => { document.title = 'Themes · Serupa'; window.scrollTo(0, 0); }, []);
+  React.useEffect(() => { document.title = 'Theme gallery · Serupa'; window.scrollTo(0, 0); }, []);
   const attrs = Object.fromEntries(SHARED.filter((a) => values[a.key]).map((a) => [a.attr, values[a.key]]));
   return <Shell>
     <div className="site-index">

@@ -64,11 +64,11 @@ export function siteSections(root = ROOT) {
   return list.map((s) => ({ ...s, lead: s.lead?.replace('{count}', String(count)) }));
 }
 
-// The site's own pages, whose names a docs page may share (Foundations' Themes and /themes).
-const OWN_NAMES = ['The story', 'Themes', 'Showcase'];
+// The site's own pages, whose names a docs page may share.
+const OWN_NAMES = ['The story', 'Theme gallery', 'Showcase'];
 /**
- * A docs page's title. A name two pages share ("Introduction" in Blocks and in Patterns, "Themes" in Foundations and
- * the site's own /themes) takes its section too, so a tab or a search result tells them apart; the one whose section
+ * A docs page's title. A name two pages share ("Introduction" in Blocks and in Patterns, or a docs page named like one of
+ * the site's own) takes its section too, so a tab or a search result tells them apart; the one whose section
  * has that name keeps the name alone. site/src/pages.ts titleOf says the same.
  * @param {{ name: string, section: string }} page
  * @param {{ name: string }[]} all
@@ -88,7 +88,7 @@ export function siteRoutes(root = ROOT) {
   const mine = [
     { path: '/', title: HOME_TITLE, description: DEFAULT_DESCRIPTION },
     { path: '/about', title: `The story · ${SITE_NAME}`, description: 'Why Serupa exists and how it is made: the story, the principles it holds to and the decisions on record.' },
-    { path: '/themes', title: `Themes · ${SITE_NAME}`, description: 'One piece of product under every Serupa theme at once, each brand color in light and dark, with more contrast, density and roundness.' },
+    { path: '/themes', title: `Theme gallery · ${SITE_NAME}`, description: 'One piece of product under every Serupa theme at once, each brand color in light and dark, with more contrast, density and roundness.' },
     { path: '/showcase', title: `Showcase · ${SITE_NAME}`, description: 'Every Serupa pattern as a whole screen, at a phone’s, a tablet’s or a laptop’s width, in its loading, empty and error states.' },
   ];
   const indexes = siteSections(root).filter((s) => s.lead).map((s) => ({ path: s.path, title: `${s.label} · ${SITE_NAME}`, description: /** @type {string} */ (s.lead) }));

@@ -75,7 +75,7 @@
       "icon-color": {
         "$type": "color",
         "$value": "{color.fg-tertiary}",
-        "$description": "Left and right icons",
+        "$description": "Start and end icons",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--input-icon-color"

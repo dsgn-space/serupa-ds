@@ -65,7 +65,7 @@
       "placeholder-readonly": {
         "$type": "color",
         "$value": "{color.fg-secondary}",
-        "$description": "Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill.",
+        "$description": "The placeholder in a read-only select: fg-secondary.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--select-placeholder-readonly"
@@ -75,7 +75,7 @@
       "icon-color": {
         "$type": "color",
         "$value": "{color.fg-tertiary}",
-        "$description": "Chevron and left icon",
+        "$description": "Chevron and start icon",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--select-icon-color"
@@ -145,7 +145,7 @@
       "option-indicator": {
         "$type": "color",
         "$value": "{color.fg}",
-        "$description": "The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast.",
+        "$description": "The 2px bar at the highlighted item's start: none by default (the gray fill marks it), fg with more contrast.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--select-option-indicator"

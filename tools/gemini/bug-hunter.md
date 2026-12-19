@@ -8,16 +8,16 @@ Cover as much as you can, but one proven bug is worth more than ten suspicions: 
 
 - Read `AGENTS.md`, `GEMINI.md` and `tools/README.md` (the testing sections) first.
 - Setup: `node tools/setup.mjs`, then put the Node 26 it names on PATH. Work in a fresh, disposable clone of `main` and record its commit SHA.
-- Never push (except publishing your report, last section), open a PR, comment, label, merge or touch GitHub issues. Never change `src/` code, config, dependencies or lockfiles. You may add temporary test files in the clone. Put every one in the report, then remove it. At the end, `git status` must show a clean tree.
+- Never push (except publishing your report, last section), open a PR, comment, label or merge. Never change `src/` code, config, dependencies or lockfiles. You may add temporary test files in the clone. Put every one in the report, then remove it. At the end, `git status` must show a clean tree.
 - Write the report to `~/gemini-reports/bugs-YYYY-MM-DD-HHMM.md` (this exact path, outside the repo, shared by every Gemini chat), with the local time you started (for example `bugs-2026-12-19-0930.md`), so several runs in a day never overwrite each other. Never overwrite an existing report.
-- GitHub pacing: one list of open issues and one list of open PRs per run (`gh issue list`, `gh pr list`, up to 200 each), never a search per bug.
+- GitHub pacing: one list of open PRs per run (`gh pr list`, up to 200), never a search per bug. Issues are turned off on this repository, so don't list them: known work is in open PRs, `tools/gemini/TASKS.md` and the earlier reports.
 
 # 2. What is NOT a bug
 
 - **What the story-wide tests already cover.** Every story already gets hydration, server HTML, accessibility tree, keyboard walk, leak, layout shift, mount time, strict CSP and motion tests (`tools/README.md`, "story-wide tests"). Hunt in what they can't reach: sequences, timing, state changes, edge input, real forms.
 - **Deliberate exemptions:** anything in `tools/test/exemptions.mjs` or an `EXEMPT` list.
 - **Diki's decisions:** color and contrast (Diki handles those); Button's `variant="primary|secondary"` and `destructive`; the red required asterisk; link buttons underlined only on hover; badge shapes.
-- **Already known:** an open issue or PR covers it, or `tools/gemini/TASKS.md` lists it, or a recent `~/gemini-reports/audit-*.md` already reported it.
+- **Already known:** an open PR covers it, or `tools/gemini/TASKS.md` lists it, or a recent `~/gemini-reports/audit-*.md` already reported it.
 - **Input the component doesn't support.** Check its types and guide first. `Infinity`, `NaN`, negative counts, malformed strings, and props that contradict each other (say `selectionMode="single"` with two selected ids) are bugs only when the types or guide say the component handles them, or when they crash it. Otherwise list them under "What held up" or leave them out.
 - **Setup failures and existing failing tests.**
 
@@ -27,6 +27,7 @@ Hunt in **4 to 5 interactive components per run**, plus the combinations below. 
 
 1. Read `~/gemini-reports/ledger.md` and skim every earlier report in `~/gemini-reports/`: anything they already reported is a duplicate.
    Read the ledger (create it if missing; this exact path, which every Gemini chat shares). Skip any component audited or hunted in the last 30 days.
+   A `lead` line is a component bug another chat saw but didn't prove (the site reviewer leaves them): take the components with a lead no later report answered first, even if audited or hunted lately, and report each lead as a finding with its failing test, or under "Excluded" with why it doesn't hold.
 2. Prefer menus, comboboxes and selects, dialogs and popovers, date and time pickers, tables and data grids, forms and validation, drag and drop, tabs and accordions. Beta components first. When none of those are left unhunted, take any component not hunted yet, so every component gets its turn.
 3. **Claim one component at a time, right before you start it**: append `YYYY-MM-DD-HHMM hunt <Component> <SHA>` to the ledger, then read the ledger again. If the auditor claimed the same component first, pick another. Claiming all at the start lets two runs that start together pick the same ones.
 4. **Then the combinations:** once your single components are done, check 2 places where they work together: a page pattern in `src/patterns/` that uses them, or one inside another (an overlay inside a Dialog, a picker inside a Form, a menu in a Table row). Bugs that only show when components meet are the ones single-component tests miss.
@@ -58,7 +59,7 @@ A bug counts only when all of these hold:
 2. You reproduced it and cut it down to the smallest case.
 3. You wrote a test in the component's `.test.tsx` style: Vitest browser mode with `vitest-browser-react`, the helpers in `tools/test/vitest/helpers.ts`, finding things by role and name, and no fixed delays.
 4. You ran it with `npx vitest run src/components/<Name>` (adding `SERUPA_BROWSER=…` if needed), and it failed for the reason you report. It should pass once the bug is fixed.
-5. No open issue, PR or task already covers it.
+5. No open PR or task already covers it.
 
 Anything that misses a step goes under "Unconfirmed observations", without an ID.
 
