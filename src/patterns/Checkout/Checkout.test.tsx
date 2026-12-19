@@ -490,3 +490,47 @@ describe('Patterns/Checkout: a second press while a request runs (Audit 5)', () 
     expect(onApplyPromo).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Patterns/Checkout (audit, 19 December)', () => {
+  test('an in-flight promo check that resolves after order placement does not alter the placed summary', async () => {
+    let finishPromo!: (p: { code: string; discount: number; label: string }) => void;
+    const screen = await render(
+      <Checkout initial={filled} startAtReview
+        onPlaceOrder={async () => undefined}
+        onApplyPromo={() => new Promise((r) => { finishPromo = r; })} />
+    );
+    await screen.getByRole('button', { name: 'Add promo code' }).click();
+    await screen.getByLabelText('Promo code').fill('WELCOME10');
+    await screen.getByRole('button', { name: 'Apply' }).click();
+    await screen.getByRole('button', { name: /Place order/ }).click();
+    await expect.element(screen.getByRole('heading', { name: /Thank you, your order is placed/ })).toBeVisible();
+    finishPromo({ code: 'WELCOME10', discount: 605, label: '10% off' });
+    await new Promise((r) => setTimeout(r, 30));
+    expect(document.body.textContent).not.toContain('Discount (WELCOME10)');
+  });
+
+  test('promo Apply is disabled while Place order is in flight', async () => {
+    const onApplyPromo = vi.fn(async () => ({ code: 'WELCOME10', discount: 1000, label: '10% off' }));
+    const screen = await render(
+      <Checkout initial={filled} startAtReview onPlaceOrder={() => new Promise<void>(() => {})} onApplyPromo={onApplyPromo} />
+    );
+    await screen.getByRole('button', { name: 'Add promo code' }).click();
+    await screen.getByLabelText('Promo code').fill('WELCOME10');
+    await screen.getByRole('button', { name: /Place order/ }).click();
+    await expect.element(screen.getByRole('button', { name: 'Apply' })).toBeDisabled();
+    (screen.getByRole('button', { name: 'Apply' }).element() as HTMLButtonElement).form!.requestSubmit();
+    expect(onApplyPromo).not.toHaveBeenCalled();
+  });
+
+  test('applying a valid promo code moves focus to Remove instead of dropping it to body', async () => {
+    const screen = await render(
+      <Checkout lines={[{ id: 'a', name: 'A', quantity: 1, price: 10000 }]}
+        onApplyPromo={async () => ({ code: 'WELCOME10', discount: 1000, label: '10% off' })} />
+    );
+    await screen.getByRole('button', { name: 'Add promo code' }).click();
+    await screen.getByLabelText('Promo code').fill('WELCOME10');
+    await screen.getByRole('button', { name: 'Apply' }).click();
+    await expect.element(screen.getByRole('button', { name: 'Remove promo code WELCOME10' })).toBeVisible();
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Remove promo code WELCOME10' }).element());
+  });
+});

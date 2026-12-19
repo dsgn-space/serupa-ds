@@ -35,6 +35,7 @@ import { FieldList, Field, Input } from "@diki-stwn/serupa-ds";
 - Picking from a known set of things: use a [CheckboxGroup](../Checkbox/README.md), a multiple [Combobox](../Combobox/README.md) or a [TransferList](../TransferList/README.md).
 - Short values that need no fields of their own, such as tags or email addresses: use a [TagGroup](../TagGroup/README.md) with an [Input](../Input/README.md).
 - Rows with many fields, or rows people mostly read: use a [Table](../Table/README.md), with a [Dialog](../Dialog/README.md) to add or edit one.
+- More than a few dozen rows: every row draws again as one changes, which slows typing past a few hundred. Use a [Table](../Table/README.md) or a [DataGrid](../DataGrid/README.md) there.
 
 ## Anatomy
 

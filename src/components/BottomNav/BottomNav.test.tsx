@@ -157,3 +157,25 @@ describe('BottomNav motion', () => {
     });
   });
 });
+
+describe('BottomNav (audit, 19 December)', () => {
+  test('a badge over its max is described by the full count alone ("120", not "99+ 120"), and the name stays the label', async () => {
+    await render(
+      <BottomNav aria-label="Main" hideFrom={false}>
+        <BottomNavLink href="#inbox" icon="inbox" badge={<Badge count={120} />}>Inbox</BottomNavLink>
+      </BottomNav>,
+    );
+    const inbox = page.getByRole('link', { name: 'Inbox', exact: true });
+    await expect.element(inbox).toHaveAccessibleDescription(new Intl.NumberFormat(navigator.language).format(120));
+  });
+
+  test('the list says it is a list (role="list"), which Safari drops from a list with no bullets', async () => {
+    await render(
+      <BottomNav aria-label="Main">
+        <BottomNavLink href="#home" icon="home">Home</BottomNavLink>
+        <BottomNavLink href="#me" icon="person">Account</BottomNavLink>
+      </BottomNav>,
+    );
+    expect(nav().querySelector('ul')!.getAttribute('role')).toBe('list');
+  });
+});

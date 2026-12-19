@@ -46,7 +46,7 @@ function ContextualHelpRender({ ref, ...props }: ContextualHelpProps & React.Ref
   );
   return (
     <Popover {...rest} ref={ref} trigger={trigger} title={title} headingLevel={headingLevel} placement={placement}
-      aria-label={title == null ? name : undefined} className={cn('srp-contextual-help', className)}>
+      aria-label={rest['aria-label'] ?? (title == null ? name : undefined)} className={cn('srp-contextual-help', className)}>
       {children}
     </Popover>
   );

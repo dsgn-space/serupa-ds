@@ -115,3 +115,16 @@ describe('ScrollArea in print', () => {
     expect(Math.round(box.getBoundingClientRect().height)).toBe(120);
   });
 });
+
+describe('ScrollArea (audit, 19 December)', () => {
+  test('vertical ScrollArea with only clipped horizontal overflow is not a focusable region', async () => {
+    await render(
+      <ScrollArea id="sa-hx" orientation="vertical" aria-label="Box" style={{ width: 200, maxHeight: 200 }}>
+        <div style={{ width: 500, height: 40 }}>Wide content clipped by overflow-x: hidden</div>
+      </ScrollArea>
+    );
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(undefined))));
+    expect(el('sa-hx').getAttribute('role')).toBeNull();
+    expect(el('sa-hx').hasAttribute('tabindex')).toBe(false);
+  });
+});

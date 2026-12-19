@@ -786,3 +786,56 @@ describe('Form (bug hunt, 19 December)', () => {
     await expect.poll(() => el('nm').value).toBe('From B');
   });
 });
+
+describe('Form (audit, 19 December)', () => {
+  test('resetting a form inside a portal does not clear the outer Form errors', async () => {
+    const { createPortal } = await import('react-dom');
+    await render(
+      <SerupaProvider locale="en">
+        <Form id="outer" schema={SignUp}>
+          <Field label="Full name"><Input id="outer-name" name="name" /></Field>
+          <button id="outer-send" type="submit">Send</button>
+          {createPortal(
+            <form id="inner-portal">
+              <button id="inner-reset" type="reset">Reset inner</button>
+            </form>,
+            document.body
+          )}
+        </Form>
+      </SerupaProvider>
+    );
+    await userEvent.click(el('outer-send'));
+    await expect.poll(() => errorOf('outer-name')).toBe('Enter your full name');
+    el('inner-reset').click();
+    await tick();
+    expect(errorOf('outer-name')).toBe('Enter your full name');
+  });
+
+  test('reset cancels an in-flight async schema validation so stale errors do not reappear', async () => {
+    let finish!: (res: { issues: { path: string[]; message: string }[] }) => void;
+    const asyncSchema = {
+      '~standard': {
+        version: 1 as const,
+        vendor: 'test',
+        validate: () => new Promise<{ issues: { path: string[]; message: string }[] }>((r) => { finish = r; }),
+      },
+    };
+    await render(
+      <SerupaProvider locale="en">
+        <Form id="async-f" schema={asyncSchema}>
+          <Field label="Name"><Input id="async-name" name="name" /></Field>
+          <button id="async-other" type="button">Other</button>
+          <button id="async-reset" type="reset">Reset</button>
+        </Form>
+      </SerupaProvider>
+    );
+    el('async-name').focus();
+    el('async-other').focus();
+    await tick();
+    el('async-reset').click();
+    finish({ issues: [{ path: ['name'], message: 'Stale error' }] });
+    await tick();
+    await tick();
+    expect(errorOf('async-name')).toBeNull();
+  });
+});

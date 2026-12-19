@@ -28,7 +28,7 @@ import { ScrollArea } from "@diki-stwn/serupa-ds";
 
 - Give it a size: a `maxHeight` (or `height`) for `orientation="vertical"`, the default; a width narrower than its content for `"horizontal"`; both for `"both"`.
 - Name it with `aria-label` or `aria-labelledby` for what it holds ("Recent activity"). The name is used only while it scrolls; with none it's "Scrolling content".
-- With `fade`, an edge with more past it fades out over 32px, a hint that there's more: use it where the scrollbar alone can go unnoticed (a phone, a row of chips). The faded edge isn't for reading, so keep padding at the edges; it fades the box's own border there too, so put a border on a wrapper around it if it needs one. Something scrolled into view inside it (a control reached with Tab, a `scrollIntoView`) stops clear of the fade.
+- With `fade`, an edge with more past it fades out over 32px, a hint that there's more (with `orientation="both"`, the top and bottom edges only): use it where the scrollbar alone can go unnoticed (a phone, a row of chips). The faded edge isn't for reading, so keep padding at the edges; it fades the box's own border there too, so put a border on a wrapper around it if it needs one. Something scrolled into view inside it (a control reached with Tab, a `scrollIntoView`) stops clear of the fade.
 - The scrollbar is the browser's own, so dragging, clicking the track, touch and screen readers work as they do everywhere; only its width and colors change.
 
 ### Do and don't
@@ -56,7 +56,7 @@ import { ScrollArea } from "@diki-stwn/serupa-ds";
 | --- | --- | --- | --- |
 | `id` | `string` | | Goes to the box. |
 | `orientation` | `"vertical" \| "horizontal" \| "both"` | `"vertical"` | Which way it scrolls. |
-| `fade` | `boolean` | `false` | Fades an edge with more past it. |
+| `fade` | `boolean` | `false` | Fades an edge with more past it (with `orientation="both"`, the top and bottom). |
 | `aria-label` | `string` | `"Scrolling content"` | Its name while it scrolls. |
 | `aria-labelledby` | `string` | | The id of what names it, such as a heading. |
 | `children` | `ReactNode` | | What scrolls. |

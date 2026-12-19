@@ -161,3 +161,21 @@ describe('ApiKeys on a phone', () => {
     await expect.poll(() => active().getAttribute('aria-label')).toBe('Revoke Old staging test');
   });
 });
+
+describe('ApiKeys (audit, 19 December)', () => {
+  test('closing the Create dialog while onCreate is pending does not show a stale secret on the next Create key open', async () => {
+    let resolveCreate!: (s: string) => void;
+    const onCreate = vi.fn(() => new Promise<string>((r) => { resolveCreate = r; }));
+    const screen = await render(<ApiKeys onCreate={onCreate} />);
+    await screen.getByRole('button', { name: 'Create key' }).click();
+    await nameField().fill('Async key');
+    await screen.getByRole('button', { name: 'Create key' }).last().click();
+    await expect.poll(() => onCreate.mock.calls.length).toBe(1);
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => document.querySelector('dialog[open]')).toBeNull();
+    resolveCreate('acme_async_secret_1234');
+    await new Promise((r) => setTimeout(r, 50));
+    await screen.getByRole('button', { name: 'Create key' }).click();
+    await expect.element(screen.getByRole('dialog', { name: 'Create an API key' })).toBeVisible();
+  });
+});

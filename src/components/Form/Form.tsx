@@ -439,6 +439,7 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
   };
   const onFormReset = () => {
     const L = live.current;
+    L.run++;   // a check of the old values that answers after this shows nothing
     L.eager.clear(); L.found.clear(); L.issues = {};
     // The checks waiting or running were for the values just cleared: they stop, and "Checking…" goes.
     L.waits.forEach((t) => { window.clearTimeout(t); }); L.waits.clear();
@@ -574,7 +575,7 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
   return (
     <form noValidate {...rest} ref={mergedRef} className={cn('srp-form', className)} data-component="form" aria-busy={st.submitting || undefined}
       onSubmit={onFormSubmit}
-      onReset={(e) => { rest.onReset?.(e); onFormReset(); }}
+      onReset={(e) => { rest.onReset?.(e); if (e.target === e.currentTarget && !e.defaultPrevented) onFormReset(); }}   // a form in a portal isn't this one
       onInput={(e) => { rest.onInput?.(e); changed(); }}
       onChange={(e) => { rest.onChange?.(e); changed(); }}
       onBlur={(e) => { rest.onBlur?.(e); left(e); }}>

@@ -257,6 +257,8 @@ export function Checkout({
   };
   // One order at a time: a second press before the first answers (before busy has drawn) places nothing.
   const ordering = React.useRef(false);
+  // A promo code checked while the order was placed comes back too late to change it.
+  const done = React.useRef(false);
   const place = async () => {
     if (ordering.current) return;
     ordering.current = true;
@@ -266,6 +268,7 @@ export function Checkout({
       const got = await (onPlaceOrder ?? demoPlace)({ details: d, lines, total, promo });
       setPay({ ...demoInstructions(method), ...(got && typeof got === 'object' ? got : {}) });
       setTimeUp(false);
+      done.current = true;
       go('placed');
       announce(later(method) ? 'Order placed. Pay to finish it: the instructions are on the page.' : 'Order placed');
     } catch {
@@ -419,7 +422,7 @@ export function Checkout({
                   <DescriptionItem term="Total" emphasis>{money(total)}</DescriptionItem>
                 </DescriptionList>
                 {step === 'placed' ? null : <PromoCode applied={promo} locked={busy}
-                  onApply={(code) => onApplyPromo(code, subtotal).then((p) => { setPromo(p); return p; })} onRemove={() => setPromo(null)} />}
+                  onApply={(code) => onApplyPromo(code, subtotal).then((p) => { if (!ordering.current && !done.current) setPromo(p); return p; })} onRemove={() => setPromo(null)} />}
               </Card>
             </aside>
             {/* After the summary, so on a phone every line of the total is read before the button that pays; from lg
@@ -463,19 +466,24 @@ function PromoCode({ applied, locked, onApply, onRemove }: {
   const opener = React.useRef<HTMLButtonElement | null>(null);
   React.useEffect(() => { if (open && !applied) field.current?.focus(); }, [open, applied]);
   const asking = React.useRef(false);   // one check at a time
+  // A code that applies takes focus to its Remove button: the form it was typed in is gone.
+  const remove = React.useRef<HTMLButtonElement | null>(null), toRemove = React.useRef(false);
+  React.useEffect(() => { if (applied && toRemove.current) { toRemove.current = false; remove.current?.focus(); } }, [applied]);
   const apply = (e: React.FormEvent) => {
     e.preventDefault();
-    if (asking.current) return;
+    if (asking.current || locked) return;   // not while the order is being placed
     const c = code.trim();
     if (!c) { setError('Enter a promo code'); return; }
     asking.current = true;
     setChecking(true);
     setError('');
+    toRemove.current = true;   // before the answer: the summary may draw the code first
     onApply(c).then((p) => {
       setCode('');
       setOpen(false);
       announce(`Promo code ${p.code} applied${p.label ? `: ${p.label}` : ''}. The total is updated.`);
     }, (err: unknown) => {
+      toRemove.current = false;
       const why = err instanceof Error && err.message ? err.message : 'This code isn’t valid';
       setError(why);
       announce(why);
@@ -487,7 +495,7 @@ function PromoCode({ applied, locked, onApply, onRemove }: {
         <span>Promo code</span>
         <Badge>{applied.code}</Badge>
         {applied.label ? <span className="text-fg-secondary">{applied.label}</span> : null}
-        <Button variant="ghost" size="sm" className="ms-auto" disabled={locked} disabledReason={locked ? 'Your order is being placed' : undefined}
+        <Button ref={remove} variant="ghost" size="sm" className="ms-auto" disabled={locked} disabledReason={locked ? 'Your order is being placed' : undefined}
           aria-label={`Remove promo code ${applied.code}`}
           onClick={() => { onRemove(); setOpen(true); announce(`Promo code ${applied.code} removed. The total is updated.`); }}>Remove</Button>
       </div>
@@ -505,7 +513,8 @@ function PromoCode({ applied, locked, onApply, onRemove }: {
             <Input id="checkout-promo-code" ref={field} name="promo" autoComplete="off" spellCheck={false} autoCapitalize="characters"
               value={code} onChange={(e) => { setCode(e.target.value); setError(''); }} />
           </Field>
-          <div><Button type="submit" variant="secondary" size="sm" loading={checking} loadingLabel="Checking the code">Apply</Button></div>
+          <div><Button type="submit" variant="secondary" size="sm" loading={checking} loadingLabel="Checking the code"
+            disabled={locked} disabledReason={locked ? 'Your order is being placed' : undefined}>Apply</Button></div>
         </form>
       ) : null}
     </div>

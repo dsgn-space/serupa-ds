@@ -640,3 +640,13 @@ describe('Input held state', () => {
     expect((document.getElementById('iban27') as HTMLInputElement).value).toBe('FR76 3000 6000 0112 3456 7890 189');
   });
 });
+
+describe('Input (audit, 19 December)', () => {
+  test('disabled Input disables its InputAction even when disabled={false} is passed on the action', async () => {
+    await render(
+      <Input aria-label="Code" disabled actions={<InputAction label="Apply" disabled={false} onClick={() => {}} />} />
+    );
+    const btn = page.getByRole('button', { name: 'Apply' }).element() as HTMLButtonElement;
+    expect(btn.disabled).toBe(true);
+  });
+});
