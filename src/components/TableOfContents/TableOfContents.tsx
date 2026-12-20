@@ -169,7 +169,7 @@ function TableOfContentsRender({ ref, ...props }: TableOfContentsProps & React.R
   const [hovered, setHovered] = React.useState(false);
   React.useEffect(() => {
     if (!(hovered || open) || dismissed) return;
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && !e.defaultPrevented) { setDismissed(true); setOpen(false); } };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); setDismissed(true); setOpen(false); } };
     document.addEventListener('keydown', esc);
     return () => document.removeEventListener('keydown', esc);
   }, [hovered, open, dismissed]);
@@ -178,10 +178,14 @@ function TableOfContentsRender({ ref, ...props }: TableOfContentsProps & React.R
     onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => { if (props.onKeyDown) props.onKeyDown(e); if (e.key === 'Escape' && !e.defaultPrevented && !dismissed) { e.preventDefault(); e.stopPropagation(); setDismissed(true); setOpen(false); } },
     onPointerEnter: (e: React.PointerEvent<HTMLElement>) => { if (props.onPointerEnter) props.onPointerEnter(e); if (e.pointerType === 'mouse') setHovered(true); },
     onPointerLeave: (e: React.PointerEvent<HTMLElement>) => { if (props.onPointerLeave) props.onPointerLeave(e); if (e.pointerType === 'mouse') setHovered(false); if (e.pointerType === 'mouse' && navEl.current && !navEl.current.contains(document.activeElement)) setDismissed(false); },
+    // Focus coming in from outside shows the panel again, even under a mouse that hid it with Escape.
+    onFocus: (e: React.FocusEvent<HTMLElement>) => { if (props.onFocus) props.onFocus(e); if (!e.currentTarget.contains(e.relatedTarget)) setDismissed(false); },
     onBlur: (e: React.FocusEvent<HTMLElement>) => { if (props.onBlur) props.onBlur(e); if (!e.currentTarget.contains(e.relatedTarget)) { setDismissed(false); setOpen(false); } },
   } : null;
 
   const title = props.title === undefined ? L.tocTitle : props.title;
+  // An empty title ('' or false) is no title, as null is: no empty heading for the list to be named by.
+  const titled = title != null && title !== false && title !== '';
   const minLevel = items.reduce((m, i) => Math.min(m, i.level ?? 2), 6);
   const list = (
     <ul className="srp-toc__list" role="list">
@@ -192,11 +196,11 @@ function TableOfContentsRender({ ref, ...props }: TableOfContentsProps & React.R
       ))}
     </ul>
   );
-  const head = title != null ? <p className="srp-toc__title" id={titleId}>{title}</p> : null;
+  const head = titled ? <p className="srp-toc__title" id={titleId}>{title}</p> : null;
   return (
     <nav {...rest} {...railHandlers} ref={setNav} className={cn('srp-toc', rail && 'srp-toc--rail', props.className)} data-component="table-of-contents"
       data-variant={rail ? 'rail' : undefined} data-open={rail && open ? '' : undefined} data-dismissed={rail && dismissed ? '' : undefined}
-      aria-labelledby={props['aria-label'] || props['aria-labelledby'] || title == null ? props['aria-labelledby'] : titleId}>
+      aria-labelledby={props['aria-label'] || props['aria-labelledby'] || !titled ? props['aria-labelledby'] : titleId}>
       {rail ? <>
         {/* The dashes are a picture of the list: the links are in the panel, for the keyboard and screen readers. A
             tap (touch or pen) shows the panel, as the pointer over it does with a mouse. */}

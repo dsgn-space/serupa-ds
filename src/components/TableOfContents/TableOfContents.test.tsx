@@ -439,3 +439,39 @@ describe('TableOfContents rail: the 19 December audit', () => {
     expect(document.activeElement?.id).toBe('away');
   });
 });
+
+describe('from the bug hunt of 19 December', () => {
+  const items = [{ id: 'a', label: 'Alpha' }, { id: 'b', label: 'Beta' }];
+  const nav = () => document.getElementById('toc')!;
+  test('under the mouse after Escape, tabbing into the rail shows its panel again', async () => {
+    await render(<><button id="away">Away</button><TableOfContents id="toc" variant="rail" items={items} /></>);
+    document.getElementById('away')!.focus();
+    await userEvent.hover(nav());
+    await userEvent.keyboard('{Escape}');
+    expect('dismissed' in nav().dataset).toBe(true);
+    await userEvent.tab();
+    expect(nav().contains(document.activeElement)).toBe(true);
+    expect('dismissed' in nav().dataset).toBe(false);
+  });
+  test('Escape that hides the rail shown under the mouse is taken: a listener further out sees it as handled', async () => {
+    let sawDefaultPrevented: boolean | null = null;
+    const onOuter = (e: KeyboardEvent) => { if (e.key === 'Escape') sawDefaultPrevented = e.defaultPrevented; };
+    window.addEventListener('keydown', onOuter);   // a page's own shortcut handler, past the document
+    try {
+      await render(<><button id="away">Away</button><TableOfContents id="toc" variant="rail" items={items} /></>);
+      document.getElementById('away')!.focus();
+      await userEvent.hover(nav());
+      await userEvent.keyboard('{Escape}');
+      expect('dismissed' in nav().dataset).toBe(true);
+      expect(sawDefaultPrevented).toBe(true);
+    } finally {
+      window.removeEventListener('keydown', onOuter);
+    }
+  });
+  test("an empty title ('' or false) is no title: no empty heading, and the list isn't named by one", async () => {
+    const r = await render(<TableOfContents id="toc" title="" items={items} />);
+    expect([nav().querySelector('p'), nav().hasAttribute('aria-labelledby')]).toEqual([null, false]);
+    await r.rerender(<TableOfContents id="toc" title={false} items={items} />);
+    expect([nav().querySelector('p'), nav().hasAttribute('aria-labelledby')]).toEqual([null, false]);
+  });
+});

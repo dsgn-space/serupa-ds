@@ -113,3 +113,17 @@ describe('SplitButton', () => {
     await expect.element(page.getByRole('button', { name: 'More' })).toHaveAttribute('aria-expanded', 'false');
   });
 });
+
+describe('from the bug hunt of 19 December', () => {
+
+  test('a defaultOpen menu that was closed starts closed after the SplitButton is turned off and on again', async () => {
+    const menu = <MenuItem>Save a copy</MenuItem>;
+    const r = await render(<SplitButton aria-label="Save" menuLabel="More" defaultOpen menu={menu}>Save</SplitButton>);
+    await expect.element(page.getByRole('menu')).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(page.getByRole('button', { name: 'More' })).toHaveAttribute('aria-expanded', 'false');
+    await r.rerender(<SplitButton aria-label="Save" menuLabel="More" defaultOpen disabled menu={menu}>Save</SplitButton>);
+    await r.rerender(<SplitButton aria-label="Save" menuLabel="More" defaultOpen menu={menu}>Save</SplitButton>);
+    expect(document.querySelector('[role="menu"]:not([hidden])')).toBeNull();
+  });
+});
