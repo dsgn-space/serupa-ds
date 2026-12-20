@@ -79,7 +79,7 @@ describe('Navbar', () => {
     expect(vis('#nav .srp-navbar__toggle')).toBe(false);
   });
 
-  test('links: muted text-sm font-medium; hover and the current page (aria-current="page") are shaded and text-colored; no bar along the bottom of the current page (2px with more contrast), and it darkens under the pointer', async () => {
+  test('links: muted text-sm font-medium; hover and the current page (aria-current="page") are shaded and text-colored; no bar along the bottom of the current page (2px with more contrast), and it keeps its look under the pointer', async () => {
     await render(<Main />);
     const cur = q('#nav [aria-current]');
     expect([cur.textContent, cur.getAttribute('aria-current')]).toEqual(['Dashboard', 'page']);
@@ -94,9 +94,10 @@ describe('Navbar', () => {
     // Under the pointer a link takes the text color and the hover fill; only the current page draws the bar, with
     // more contrast.
     await expect.poll(() => [css(el('lp')).backgroundColor, css(el('lp')).color, css(el('lp')).boxShadow]).toEqual([color('var(--fill-secondary)'), color('var(--fg)'), 'none']);
-    // The current page under the pointer lays the hover fill over its tint, as every item does.
+    // The current page under the pointer keeps its own look, as BottomNav's current item does: the accent tint and
+    // fg-accent text, with no hover layer and no switch to the hover text color.
     await userEvent.hover(cur);
-    await expect.poll(() => [css(cur).backgroundColor, css(cur).backgroundImage]).toEqual([active.bg, expect.stringMatching(/^linear-gradient/)]);
+    await expect.poll(() => [css(cur).backgroundColor, css(cur).color, css(cur).backgroundImage]).toEqual([active.bg, active.color, 'none']);
     await away();
   });
 
@@ -606,6 +607,10 @@ describe('NavbarMenu (RU14)', () => {
     await userEvent.hover(dash);
     // The panel floats, so the link pointed at takes the raised hover step, and never the current link's bar.
     await expect.poll(() => [css(dash).backgroundColor, css(dash).boxShadow]).toEqual([color('var(--fill-secondary)'), 'none']);
+    // The current link under the pointer keeps its tint, with no hover layer over it.
+    const rest = css(alerts).backgroundColor;
+    await userEvent.hover(alerts);
+    await expect.poll(() => [css(alerts).backgroundColor, css(alerts).backgroundImage]).toEqual([rest, 'none']);
     document.documentElement.dir = 'rtl';
     try { await withMoreContrast(() => expect(css(alerts).boxShadow).toMatch(/\) -2px 0px 0px 0px inset$/)); } finally { document.documentElement.dir = ''; }
     await away();

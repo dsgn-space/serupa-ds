@@ -153,6 +153,10 @@ describe('Table', () => {
     await expect.poll(() => css(r).backgroundColor).toBe(bg('var(--accent-subtle)'));
     expect(bar.boxShadow).toMatch(/\) 0px 0px 0px 0px inset$/);
     await withMoreContrast(() => { expect(bar.boxShadow).toMatch(/\) 2px 0px 0px 0px inset$/); expect(bar.boxShadow).toContain(color('var(--fg)')); });
+    // Under the pointer a selected row keeps its tint: hover shades only the rows that aren't selected.
+    await userEvent.hover(r);
+    await expect.poll(() => css(r).backgroundColor).toBe(bg('var(--accent-subtle)'));
+    await away();
   });
 
   test('an Avatar in a shaded row steps its fill up to secondary-hover, so it stays apart from the shade (the same zinc-100 as secondary in light themes); a plain row keeps secondary', async () => {
