@@ -416,6 +416,14 @@ describe('CommandPalette', () => {
     expect(page.getByRole('button', { name: 'Clear search' }).elements()).toHaveLength(0);
   });
 
+  test('the search row is 44px with its line, empty or with the × in it, as the field alone was', async () => {
+    await render(<CommandPalette defaultOpen commands={COMMANDS} />);
+    const row = () => field().parentElement!.getBoundingClientRect().height;
+    expect(row()).toBe(44);
+    await userEvent.type(field(), 'a');
+    expect(row()).toBe(44);
+  });
+
   test('the × is "Hapus pencarian" in Indonesian', async () => {
     await render(<SerupaProvider labels={idLabels}><CommandPalette defaultOpen commands={COMMANDS} /></SerupaProvider>);
     await userEvent.type(field(), 'a');
