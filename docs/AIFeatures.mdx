@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # AI features
 
-An assistant, a generated summary or a suggested reply is still part of your app: people should know when it's at work, stay in charge of what it does, and be able to undo or improve what it made. The [Chat](?path=/docs/components-content-chat--docs) parts cover a conversation; the rules below go for any feature that generates.
+An assistant, a generated summary or a suggested reply is still part of your app: people should know when it's at work, stay in charge of what it does, and be able to undo or improve what it made. The [Chat](?path=/docs/components-content-chat--docs) parts cover a conversation, and the [AI chat](?path=/docs/blocks-ai-chat--docs) block puts them together; the rules below go for any feature that generates.
 
 ## Say where it's at work
 
@@ -20,7 +20,7 @@ An assistant, a generated summary or a suggested reply is still part of your app
 
 ## Let people change results
 
-- Offer another version rather than one fixed answer: Regenerate in [ChatReplyActions](?path=/docs/components-content-chat--docs) asks again, and `branch` keeps the earlier versions to go back to.
+- Offer another version rather than one fixed answer: Regenerate in [ChatReplyActions](?path=/docs/components-content-chat--docs) asks again, and `branch`, `branches` and `onBranchChange` let people step between the earlier versions your app keeps.
 - Let people edit a result, or correct the assistant, and correct that correction again. Never lock a generated value.
 - Undo an action it took the same way as any other: [toast.undo](?path=/docs/guides-destructive-actions--docs) and Ctrl+Z.
 
@@ -32,6 +32,6 @@ An assistant, a generated summary or a suggested reply is still part of your app
 
 ## While it works
 
-- Say what it's doing, specifically: "Reading 3 files", not only "Thinking…". The reply's `thinking`, `reasoning` and `steps` carry this.
+- Say what it's doing, specifically: "Reading 3 files", not only "Thinking…". The reply's `thinking` says "Thinking…" until the first words come; `reasoning` and `steps` carry what it's doing.
 - Stream long answers as they come (`streaming` on the reply); screen readers wait for the whole answer.
 - For a wait with no visible text, follow [Loading and waiting](?path=/docs/guides-loading-and-waiting--docs).

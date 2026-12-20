@@ -32,16 +32,6 @@
           }
         }
       },
-      "zone-bg-pressed": {
-        "$type": "color",
-        "$value": "{color.fill}",
-        "$description": "The layer laid over the drop area while pressed (a click there browses for files): fill.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--file-upload-zone-bg-pressed"
-          }
-        }
-      },
       "zone-bg-active": {
         "$type": "color",
         "$value": "{color.accent-subtle}",

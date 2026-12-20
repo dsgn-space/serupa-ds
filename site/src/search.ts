@@ -38,7 +38,8 @@ function wordScore(typed: string, word: string): number {
   return edits(typed, word.slice(0, typed.length + most), most) <= most || edits(typed, word, most) <= most ? 1 : 0;
 }
 
-// As CommandPalette scores the whole query: 5 the label, 4 its start, 3 a word in it, 2 inside it, 1 a keyword or summary.
+// As CommandPalette scores the whole query: 5 the label, 4 its start, 3 a word in it, 2 inside it, 1.5 a keyword (a
+// page's other names, which say what it is about), 1 its summary (which only mentions it).
 function whole(c: Command, q: string): number {
   const label = fold(c.label);
   if (label === q) return 5;
@@ -46,7 +47,8 @@ function whole(c: Command, q: string): number {
   const at = label.indexOf(q);
   if (at > 0 && /[\s\-_/.:]/.test(label.charAt(at - 1))) return 3;
   if (at > 0) return 2;
-  return (c.keywords || []).concat(c.description || []).some((k) => fold(k).includes(q)) ? 1 : 0;
+  if ((c.keywords || []).some((k) => fold(k).includes(q))) return 1.5;
+  return c.description && fold(c.description).includes(q) ? 1 : 0;
 }
 
 /** The commands that match what's typed, best first. Every word typed has to match (in the label, a keyword or the summary). */

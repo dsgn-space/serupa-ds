@@ -142,7 +142,7 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
     const [, r = 0, , l = 0] = (getComputedStyle(el, '::before').clipPath.match(/-?[\d.]+(?:e-?\d+)?px/g) || []).map(parseFloat);
     return { x: span.current.l + l, w: span.current.w - l - r };
   };
-  const settle = (el: HTMLElement, at: { x: number; w: number }) => { el.removeAttribute('data-slide'); el.style.left = at.x + 'px'; el.style.width = at.w + 'px'; };
+  const settle = (el: HTMLElement, at: { x: number; w: number }) => { el.removeAttribute('data-slide'); el.style.filter = ''; el.style.left = at.x + 'px'; el.style.width = at.w + 'px'; };
   useIsoLayoutEffect(() => {
     const el = indicator.current;
     let was = last.current;
@@ -157,6 +157,8 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
     if (!el || !box || !was || was.v === value || !box.w || (was.x === box.x && was.w === box.w) || lastInputKeyboard()) return;
     const l = Math.min(was.x, box.x), r = Math.max(was.x + was.w, box.x + box.w);
     const cut = (at: { x: number; w: number }) => { el.style.setProperty('--srp-seg-l', at.x - l + 'px'); el.style.setProperty('--srp-seg-r', r - at.x - at.w + 'px'); };
+    // Its resting shadow, read as it rests, goes with it as a drop-shadow, which follows the cut (CSS above).
+    el.style.filter = dropShadows(getComputedStyle(el).boxShadow);
     el.setAttribute('data-flip', '');
     el.setAttribute('data-slide', '');
     span.current = { l, w: r - l };
@@ -237,6 +239,24 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
       {props.name ? <input type="hidden" name={props.name} form={props.form} value={value ?? ''} disabled={disabled} /> : null}
     </div>
   );
+}
+
+/** A computed box-shadow as the same shadows in a filter: drop-shadow() has no spread or inset, so those are left out
+ *  (the indicator's shadow has a 1px spread at most). 'none' when there is no shadow. */
+function dropShadows(boxShadow: string): string {
+  const layers: string[] = [];
+  let depth = 0, from = 0;
+  for (let i = 0; i <= boxShadow.length; i++) {
+    const ch = boxShadow[i];
+    if (ch === '(') depth++;
+    else if (ch === ')') depth--;
+    else if ((ch === ',' && !depth) || ch === undefined) { layers.push(boxShadow.slice(from, i)); from = i + 1; }
+  }
+  const out = layers.filter((l) => !/\binset\b/.test(l)).flatMap((l) => {
+    const [x, y, blur = '0px'] = l.match(/-?[\d.]+px/g) || [];
+    return x && y ? ['drop-shadow(' + l.replace(/-?[\d.]+px/g, '').trim() + ' ' + x + ' ' + y + ' ' + blur + ')'] : [];
+  });
+  return out.join(' ') || 'none';
 }
 
 /* SegmentedControl: picks one of a few options shown side by side, such as a view (List, Board) or a period

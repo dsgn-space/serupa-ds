@@ -208,7 +208,15 @@ async function open(page, e, theme, more = '') {
   // NetworkError) draws in its fallback, which the picture shows; it doesn't stop the run.
   await page.evaluate(async () => { await Promise.all([...document.fonts].map((f) => f.load().catch(() => {}))); await document.fonts.ready; });
   await page.waitForTimeout(150);   // stories that open a popover do it on a short timer
+  await shown(page);
   return '';
+}
+
+// A Skeleton or Loader waits its delay (300 ms) before it draws, so a shot taken about then caught it on some runs
+// and not on others (Appointment's Loading: the card empty on main, its lines on the branch). The shot waits until
+// none is still waiting; one that never shows (a story with a long delay) is shot as it is after 2 s.
+async function shown(page) {
+  await page.waitForFunction(() => !document.querySelector('#storybook-root :is(.srp-skeleton--waiting, .srp-loader--waiting)'), null, { timeout: 2000 }).catch(() => {});
 }
 
 // The story already open at rest: the theme changes in place, through Storybook's own channel, as its toolbar changes
@@ -225,6 +233,7 @@ async function switchTo(page, theme) {
   if (!ok || (await page.evaluate(() => document.documentElement.getAttribute('data-theme'))) !== theme) return 'did not switch';
   await page.evaluate(async () => { await Promise.all([...document.fonts].map((f) => f.load().catch(() => {}))); await document.fonts.ready; });
   await page.waitForTimeout(150);
+  await shown(page);
   return '';
 }
 

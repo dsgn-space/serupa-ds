@@ -229,8 +229,9 @@ const NEUTRAL = new RegExp('^(' + [
   'tools/skill-eval/.*', String.raw`tools/(ci|setup|tag-release)\.mjs`,
   String.raw`(AGENTS|CLAUDE|ROADMAP|SECURITY)\.md`, 'skills/.*',
   // The docs' Markdown that no page shows (the dev warnings' sections, the ADRs, the RFCs: Storybook builds only
-  // .mdx, and docs/blocks.tsx imports foundations.md alone); the checks that read them run whole on every MR.
-  String.raw`docs/(?!foundations\.md$)[\w/-]+\.md`,
+  // .mdx, and docs/blocks.tsx imports foundations.md alone); the checks that read them run whole on every MR. A name
+  // can hold dots: an RFC is docs/rfcs/21.0.0.md.
+  String.raw`docs/(?!foundations\.md$)[\w/-]+(?:\.[\w-]+)*\.md`,
 ].join('|') + ')$');
 // Pull requests test only what they change (run.mjs --since <ref>); the merge queue and main run everything.
 // The components a list of changed files touches, or null when a file outside the component folders (shared code,

@@ -29,7 +29,7 @@
 .srp-segmented--full.srp-segmented--fit { grid-auto-columns: minmax(var(--spacing-0), auto); }
 .srp-segmented__indicator {
   position: absolute; inset-block: calc(var(--segmented-control-padding, var(--spacing-0\.5)) + var(--border-width-1)); box-sizing: border-box;
-  border: var(--border-width-1) solid var(--segmented-control-indicator-border, var(--border));
+  border: var(--border-width-1) solid var(--segmented-control-indicator-border, var(--border-subtle));
   border-radius: var(--segmented-control-indicator-radius, var(--srp-seg-nest, var(--radius-inner))); background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--fill-quaternary)));
   box-shadow: var(--segmented-control-indicator-shadow, var(--elevation-part));
 }
@@ -38,21 +38,22 @@
    (GL1; scale stretched them): for the slide it covers both segments at once (SegmentedControl.tsx), drawn by two layers,
    the border's color and, 1px inside it, the surface, each cut to the selection's shape at --srp-seg-l and --srp-seg-r
    from its ends, and those insets move from the last segment to the new one. Its shadow follows the cut as a
-   drop-shadow meanwhile. */
-.srp-segmented__indicator[data-slide] { border-color: transparent; background: transparent; box-shadow: none; filter: drop-shadow(var(--drop-shadow-xs)); }
+   drop-shadow meanwhile: the script sets the filter to its resting box-shadow's own layers, so the shadow keeps its
+   strength and tint while it slides rather than coming in once it lands. */
+.srp-segmented__indicator[data-slide] { border-color: transparent; background: transparent; box-shadow: none; }
 .srp-segmented__indicator[data-slide]::before, .srp-segmented__indicator[data-slide]::after {
   --srp-seg-r1: var(--segmented-control-indicator-radius, var(--srp-seg-nest, var(--radius-inner)));
   content: ""; position: absolute; inset: calc(var(--spacing-0) - var(--border-width-1));
   transition: clip-path var(--segmented-control-duration, var(--motion-change-md)) var(--ease-settle);
 }
-.srp-segmented__indicator[data-slide]::before { background: var(--segmented-control-indicator-border, var(--border)); clip-path: inset(var(--spacing-0) var(--srp-seg-r) var(--spacing-0) var(--srp-seg-l) round var(--srp-seg-r1)); }
+.srp-segmented__indicator[data-slide]::before { background: var(--segmented-control-indicator-border, var(--border-subtle)); clip-path: inset(var(--spacing-0) var(--srp-seg-r) var(--spacing-0) var(--srp-seg-l) round var(--srp-seg-r1)); }
 .srp-segmented__indicator[data-slide]::after { background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--fill-quaternary))); clip-path: inset(var(--border-width-1) calc(var(--srp-seg-r) + var(--border-width-1)) var(--border-width-1) calc(var(--srp-seg-l) + var(--border-width-1)) round max(var(--spacing-0), calc(var(--srp-seg-r1) - var(--border-width-1)))); }
 .srp-segmented__indicator[data-flip]::before, .srp-segmented__indicator[data-flip]::after { transition: none; }
 /* Before the script runs, the selected segment carries the indicator's surface itself, so the first paint already
    shows the choice; the indicator takes over in the same place (FC1). */
 .srp-segmented:not(:has(> .srp-segmented__indicator)) .srp-segmented__item:where([data-selected]) {
   background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--fill-quaternary)));
-  box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--segmented-control-indicator-border, var(--border)), var(--segmented-control-indicator-shadow, var(--elevation-part));
+  box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--segmented-control-indicator-border, var(--border-subtle)), var(--segmented-control-indicator-shadow, var(--elevation-part));
 }
 .srp-segmented__item {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--segmented-control-gap, var(--spacing-1\.5));
