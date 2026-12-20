@@ -36,7 +36,9 @@ function ShowMoreRender({ ref, ...props }: ShowMoreProps & React.RefAttributes<H
   const [expanded, setOwn, controlled] = useControllable(props.expanded, !!props.defaultExpanded, 'ShowMore', 'expanded');
   const open = !!expanded;
   const content = React.useRef<HTMLDivElement | null>(null);
-  const [cut, setCut] = React.useState(false);
+  // Until it's measured (on the server, and the first render), open text counts as long: open from the start is
+  // usually long text, so its Show less is in the page's first HTML, and short text drops it before the page paints.
+  const [cut, setCut] = React.useState(open);
   // Opened with the button: then Show less stays while it's open, even once a wider box would fit the text, so the
   // button someone is on doesn't go from under them. Opened from the start (defaultExpanded), it shows only for text
   // that would be cut.
