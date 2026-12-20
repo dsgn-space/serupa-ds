@@ -485,8 +485,8 @@ describe('Button micro-interactions', () => {
     take();
     const rest = getComputedStyle(el('press')).backgroundColor;
     const held = await hold(el('press'), () => ({ bg: fillOf(el('press')), scale: getComputedStyle(el('press')).scale }), { ms: 1500 });
-    // Held lays fill-secondary over the hover fill, accent-subtle, as on every neutral item.
-    expect(held.bg).toBe(layered(color('var(--fill-secondary)'), color('var(--accent-subtle)')));
+    // Held lays accent-subtle over the hover fill, accent-subtle: a deeper step of the same tint, not gray.
+    expect(held.bg).toBe(layered(color('var(--accent-subtle)'), color('var(--accent-subtle)')));
     expect(held.bg).not.toBe(color('var(--accent-subtle)'));
     expect(still).toContain(held.scale);
     await eased(el('press'));
@@ -513,11 +513,11 @@ describe('Button micro-interactions', () => {
     expect(Math.max(...seen)).toBeLessThanOrEqual(1);
   });
 
-  test('press: every variant, destructive or not, takes a held fill that is its own token and differs from its hover and rest fills, in every theme', async () => {
+  test('press: every variant, destructive or not, takes a held fill that is its own token and differs from its hover and rest fills (a tinted one deepens its tint, never turns gray), in every theme', async () => {
     const variants = ['primary', 'outline', 'secondary', 'ghost'] as const;
     await render(<div id="vs" style={vars({ transition: 'none' })}>{variants.flatMap((v) => [false, true].map((d) => <Button key={v + d} id={`h-${v}${d ? '-d' : ''}`} variant={v} destructive={d} style={vars({ transition: 'none' })}>Save</Button>))}</div>);
-    // A subtle hover held down takes fill-secondary over it (a layer), the rest a color of their own.
-    const onSubtle = (c: string) => () => layered(color('var(--fill-secondary)'), color(`var(--${c}-subtle)`));
+    // A tinted hover held down takes the same tint over it again (a deeper step of its own color, never gray), the rest a color of their own.
+    const onSubtle = (c: string) => () => layered(color(`var(--${c}-subtle)`), color(`var(--${c}-subtle)`));
     const want: Record<string, string | (() => string)> = {
       primary: 'color-mix(in srgb, var(--accent) 76%, var(--black))', outline: 'var(--fill)', secondary: onSubtle('accent'), ghost: 'var(--fill)',
       'primary-d': 'color-mix(in srgb, var(--danger) 76%, var(--black))', 'outline-d': onSubtle('danger'), 'secondary-d': onSubtle('danger'), 'ghost-d': onSubtle('danger'),
@@ -545,6 +545,18 @@ describe('Button micro-interactions', () => {
     }
     document.documentElement.removeAttribute('data-theme');
     expect(bad.slice(0, 12)).toEqual([]);
+  });
+
+  test('an outline button is edged in border-subtle, the quiet edge at rest, in every theme', async () => {
+    await render(<Button id="ob" variant="outline" style={vars({ transition: 'none' })}>Cancel</Button>);
+    const bad: string[] = [];
+    for (const th of THEMES) {
+      document.documentElement.setAttribute('data-theme', th);
+      const edge = getComputedStyle(el('ob')).borderTopColor;
+      if (edge !== color('var(--border-subtle)')) bad.push(`${th}: ${edge}, not border-subtle ${color('var(--border-subtle)')}`);
+    }
+    document.documentElement.removeAttribute('data-theme');
+    expect(bad.slice(0, 6)).toEqual([]);
   });
 
   test('press: a primary button given its own background shows it at 88% opacity on hover (lighter) and darkened to 76% held (the rest black), in light and dark themes; surface takes a stronger wash of its ink', async () => {
@@ -578,7 +590,7 @@ describe('Button micro-interactions', () => {
     take();
     el('press').focus();
     await userEvent.keyboard('{Enter>}');
-    await expect.poll(() => fillOf(el('press'))).toBe(layered(color('var(--fill-secondary)'), color('var(--accent-subtle)')));
+    await expect.poll(() => fillOf(el('press'))).toBe(layered(color('var(--accent-subtle)'), color('var(--accent-subtle)')));
     expect(el('press').hasAttribute('data-pressed')).toBe(true);
     await userEvent.keyboard('{/Enter}');
     expect(el('press').hasAttribute('data-pressed')).toBe(false);
