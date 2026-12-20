@@ -69,3 +69,33 @@ describe('Patterns/Send money', () => {
     expect((screen.getByRole('radio', { name: 'Lena Vogel' }).element() as HTMLInputElement).checked).toBe(false);
   });
 });
+
+describe('from the bug hunt of 19 December', () => {
+  const active = () => document.activeElement as HTMLElement;
+  test('a double press of Send sends one transfer (the Button takes no second press while the send is pending)', async () => {
+    const onSend = vi.fn(() => new Promise<void>(() => {}));
+    const screen = await render(<SendMoney onSend={onSend} />);
+    await screen.getByRole('radio', { name: 'Lena Vogel' }).click();
+    await screen.getByRole('spinbutton', { name: /^Amount in USD/ }).fill('100');
+    await screen.getByRole('button', { name: 'Review' }).click();
+    await expect.poll(() => active().textContent).toBe('Check and send');
+    const sendBtn = screen.getByRole('button', { name: /^Send / }).element() as HTMLButtonElement;
+    sendBtn.click();
+    sendBtn.click();
+    await expect.poll(() => onSend.mock.calls.length).toBeGreaterThanOrEqual(1);
+    expect(onSend).toHaveBeenCalledTimes(1);
+  });
+  test('a recipient who leaves the list while their transfer is on review takes it back to the form, never to a receipt', async () => {
+    const all = [
+      { id: 'dewi', name: 'Dewi Lestari', bank: 'Bank Mandiri', currency: 'IDR', rate: 15890, arrives: 'Today' },
+      { id: 'lena', name: 'Lena Vogel', bank: 'Sparkasse', currency: 'EUR', rate: 0.92, arrives: 'Tomorrow' },
+    ];
+    const screen = await render(<SendMoney recipients={all} onSend={vi.fn()} />);
+    await screen.getByRole('radio', { name: 'Lena Vogel' }).click();
+    await screen.getByRole('spinbutton', { name: /^Amount in USD/ }).fill('100');
+    await screen.getByRole('button', { name: 'Review' }).click();
+    await expect.poll(() => active().textContent).toBe('Check and send');
+    await screen.rerender(<SendMoney recipients={[all[0]!]} onSend={vi.fn()} />);
+    expect(document.body.textContent).not.toContain('We’ve emailed you a receipt');
+  });
+});

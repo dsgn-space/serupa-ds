@@ -106,3 +106,33 @@ describe('ShowMore in print', () => {
     expect(Math.round(t.getBoundingClientRect().height)).toBe(40);
   });
 });
+
+describe('from the bug hunt of 19 December', () => {
+  const LONG = 'A long review that runs over many lines in a narrow column, so only the first few show until the button is pressed. '.repeat(4);
+  const Narrow = ({ children }: { children: React.ReactNode }) => <div style={{ width: '200px', fontSize: '14px', lineHeight: '20px' }}>{children}</div>;
+  test('two presses before it redraws open it and close it again', async () => {
+    const onExpandedChange = vi.fn<(expanded: boolean) => void>();
+    await render(<Narrow><ShowMore lines={2} onExpandedChange={onExpandedChange}>{LONG}</ShowMore></Narrow>);
+    const btn = page.getByRole('button', { name: 'Show more' }).element() as HTMLButtonElement;
+    btn.click();
+    btn.click();
+    await expect.poll(() => onExpandedChange.mock.calls.length).toBe(2);
+    expect(onExpandedChange.mock.calls.map((c) => c[0])).toEqual([true, false]);
+  });
+  test('opened from the start (defaultExpanded), text that fits shows no Show less', async () => {
+    await render(<div style={{ width: '600px', fontSize: '14px', lineHeight: '20px' }}><ShowMore lines={2} defaultExpanded>Short review.</ShowMore></div>);
+    expect(page.getByRole('button', { name: 'Show less' }).query()).toBeNull();
+  });
+  test('Show less on text that a wider box now fits: the button goes, and focus goes to the text, not the page', async () => {
+    function Box({ width }: { width: number }) {
+      return <div style={{ width, fontSize: '14px', lineHeight: '20px' }}><ShowMore lines={2}>Fresh coffee, packed well and sent the same day.</ShowMore></div>;
+    }
+    const r = await render(<Box width={100} />);
+    await userEvent.click(page.getByRole('button', { name: 'Show more' }));
+    const less = page.getByRole('button', { name: 'Show less' }).element() as HTMLElement;
+    await r.rerender(<Box width={600} />);
+    less.click();
+    await expect.poll(() => less.isConnected).toBe(false);
+    expect(document.activeElement).not.toBe(document.body);
+  });
+});

@@ -51,14 +51,24 @@ function SplitButtonRender({ ref, ...props }: SplitButtonProps & React.RefAttrib
   // The name goes to the group, which has the role; everything else to the wrapper.
   const label = rest['aria-label'], labelledBy = rest['aria-labelledby'];
   delete rest['aria-label']; delete rest['aria-labelledby'];
+  // defaultOpen opens it until it has been closed once: by a pick, Escape or a press outside, or by turning disabled
+  // while open. Then, turned off and on again, its menu starts closed rather than opening as on arrival. One disabled
+  // from the start hasn't opened yet, so it opens once it's enabled.
+  const [startOpen, setStartOpen] = React.useState(!!props.defaultOpen);
+  const [wasDisabled, setWasDisabled] = React.useState(!!props.disabled);
+  if (!!props.disabled !== wasDisabled) {
+    setWasDisabled(!!props.disabled);
+    if (props.disabled && startOpen) setStartOpen(false);
+  }
+  const onOpenChange = (o: boolean, details: OpenChangeDetails) => { if (!o) setStartOpen(false); if (props.onOpenChange) props.onOpenChange(o, details); };
   return (
     <div {...rest} ref={ref} className={cn('srp-split-button', props.className)} data-component="split-button">
     {/* ButtonGroup's markup and classes, attached, but never coming apart: a long label shortens with an ellipsis instead. */}
     <div role="group" aria-label={label} aria-labelledby={labelledBy} data-component="button-group" data-orientation="horizontal" className="srp-button-group srp-button-group--attached">
       <Button size={size} variant={variant} destructive={props.destructive} startIcon={props.startIcon} disabled={props.disabled} loading={props.loading} onClick={props.onClick}>{props.children}</Button>
       {/* Disabled, its menu is closed whatever open or defaultOpen say, and one open as it turns disabled closes (keyed, so
-          an uncontrolled one starts again rather than keeping its open state). */}
-      <Menu key={props.disabled ? 'off' : 'on'} placement={props.placement ?? 'bottom-end'} open={props.open === undefined ? undefined : !props.disabled && props.open} defaultOpen={!props.disabled && props.defaultOpen} onOpenChange={props.onOpenChange}
+          an uncontrolled one starts again, closed, rather than keeping its open state). */}
+      <Menu key={props.disabled ? 'off' : 'on'} placement={props.placement ?? 'bottom-end'} open={props.open === undefined ? undefined : !props.disabled && props.open} defaultOpen={!props.disabled && startOpen} onOpenChange={onOpenChange}
         trigger={<IconButton className="srp-split-button__menu" size={size} variant={variant} destructive={props.destructive} disabled={props.disabled} icon={icons.ExpandMore} label={props.menuLabel} />}>
         {props.menu}
       </Menu>

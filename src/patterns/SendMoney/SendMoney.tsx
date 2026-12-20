@@ -84,6 +84,12 @@ export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, reci
   const moved = React.useRef(false);
   const heading = React.useRef<HTMLHeadingElement>(null);
   const who = recipients.find((r) => r.id === to);
+  // Who it went to and what they get, as they were when it was sent: a recipients list that changes later doesn't
+  // rewrite the receipt.
+  const [done, setDone] = React.useState<{ who: Recipient; receives: number } | null>(null);
+  // A recipient who leaves the list while their transfer is on review takes it back to the form, where the
+  // choice is asked again, rather than to a receipt for money that never moved.
+  const view = step === 'review' && !who ? 'form' : step;
   const q = transferQuote(amount ?? 0, who?.rate ?? 1, fee);
   const errors: ErrorSummaryItem[] = FIELDS.filter((f) => problems[f]).map((f) => ({ field: `send-${f}`, message: problems[f] }));
   const go = (next: typeof step) => { moved.current = true; setStep(next); };
@@ -95,13 +101,16 @@ export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, reci
     setTries((t) => t + 1);
     if (!Object.keys(found).length) go('review');
   };
+  // Returned to the Button, which takes no second press until it settles: one transfer, however fast the presses.
   const send = () => {
+    if (!who) return undefined;
     setFailed(false);
     setBusy(true);
-    void Promise.resolve().then(() => onSend?.({ to, amount: amount!, fee: q.fee, receives: q.receives, reference: reference.trim() }))
-      .then(() => go('sent'), () => setFailed(true)).finally(() => setBusy(false));
+    const receives = q.receives;
+    return Promise.resolve().then(() => onSend?.({ to, amount: amount!, fee: q.fee, receives, reference: reference.trim() }))
+      .then(() => { setDone({ who, receives }); go('sent'); }, () => setFailed(true)).finally(() => setBusy(false));
   };
-  React.useEffect(() => { if (moved.current) heading.current?.focus(); }, [step]);
+  React.useEffect(() => { if (moved.current) heading.current?.focus(); }, [view]);
   const h2 = 'm-0 text-lg font-semibold outline-none';
 
   return (
@@ -117,7 +126,7 @@ export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, reci
           <PageHeader breadcrumb={[{ label: 'Accounts', href: '#accounts' }, { label: 'Send money' }]} title="Send money"
             description={`You have ${money(account.balance)} in your account.`} />
           <div className="flex flex-col gap-5 pt-6">
-            {step === 'form' ? (
+            {view === 'form' ? (
               <form onSubmit={review} noValidate aria-labelledby="send-form" className="flex flex-col gap-4">
                 <h2 id="send-form" ref={heading} tabIndex={-1} className={h2}>Who and how much</h2>
                 <ErrorSummary key={tries} errors={errors} />
@@ -141,7 +150,7 @@ export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, reci
                 </Field>
                 <div><Button type="submit">Review</Button></div>
               </form>
-            ) : step === 'review' && who ? (
+            ) : view === 'review' && who ? (
               <section aria-labelledby="send-review" className="flex flex-col items-start gap-4">
                 <h2 id="send-review" ref={heading} tabIndex={-1} className={h2}>Check and send</h2>
                 <p className="m-0">Nothing has moved yet. Once you send, it can’t be stopped.</p>
@@ -160,16 +169,16 @@ export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, reci
                   <Button variant="secondary" onClick={() => { setFailed(false); go('form'); }} disabled={busy}>Change</Button>
                 </div>
               </section>
-            ) : (
+            ) : done ? (
               <section aria-labelledby="send-done" className="flex flex-col items-start gap-3">
-                <h2 id="send-done" ref={heading} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Sent to {who?.name}</h2>
-                <p className="m-0">{money(q.receives, who?.currency)} arrives {who?.arrives.toLowerCase()}. We’ve emailed you a receipt.</p>
+                <h2 id="send-done" ref={heading} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Sent to {done.who.name}</h2>
+                <p className="m-0">{money(done.receives, done.who.currency)} arrives {done.who.arrives.toLowerCase()}. We’ve emailed you a receipt.</p>
                 <div className="flex flex-wrap gap-3">
                   <Link href="#accounts">Back to accounts</Link>
                   <Link href="#send" onClick={(e) => { e.preventDefault(); setAmount(null); setReference(''); setTo(''); setProblems({}); go('form'); }}>Send more money</Link>
                 </div>
               </section>
-            )}
+            ) : null}
           </div>
         </Stack>
       </Container>
