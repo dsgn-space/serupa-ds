@@ -67,7 +67,7 @@
 @media (hover: hover) { .srp-btn--primary:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--srp-btn-hover, color-mix(in srgb, var(--button-primary-bg, var(--accent)) calc(var(--button-fill-hover, 0.88) * 100%), transparent)); } }
 .srp-btn--primary:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--srp-btn-pressed, color-mix(in srgb, var(--button-primary-bg, var(--accent)) calc(var(--button-fill-pressed, 0.76) * 100%), var(--button-fill-layer-pressed, var(--black)))); }
 
-.srp-btn--outline { background-color: var(--button-outline-bg, var(--fill-quaternary)); color: var(--button-outline-text, var(--fg)); border-color: var(--button-outline-border, var(--border)); }   /* border: the same edge as a field beside it */
+.srp-btn--outline { background-color: var(--button-outline-bg, var(--fill-quaternary)); color: var(--button-outline-text, var(--fg)); border-color: var(--button-outline-border, var(--border-subtle)); }   /* border-subtle: a quiet edge at rest */
 @media (hover: hover) { .srp-btn--outline:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-outline-bg-hover, var(--fill-secondary)); } }
 .srp-btn--outline:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background-color: var(--button-outline-bg-pressed, var(--fill)); }
 

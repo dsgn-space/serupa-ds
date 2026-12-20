@@ -112,10 +112,10 @@
           }
         }
       },
-      "outline-border": {
+      "outline-border-subtle": {
         "$type": "color",
-        "$value": "{color.border}",
-        "$description": "Outline border: border, the edge every control and field reads at rest.",
+        "$value": "{color.border-subtle}",
+        "$description": "Outline border: border-subtle, the quiet edge at rest.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-outline-border"

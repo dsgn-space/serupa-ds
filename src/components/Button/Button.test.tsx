@@ -547,13 +547,13 @@ describe('Button micro-interactions', () => {
     expect(bad.slice(0, 12)).toEqual([]);
   });
 
-  test('an outline button is edged in border, the edge a field beside it has, not the fainter separator, in every theme', async () => {
+  test('an outline button is edged in border-subtle, the quiet edge at rest, in every theme', async () => {
     await render(<Button id="ob" variant="outline" style={vars({ transition: 'none' })}>Cancel</Button>);
     const bad: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const edge = getComputedStyle(el('ob')).borderTopColor;
-      if (edge !== color('var(--border)')) bad.push(`${th}: ${edge}, not border ${color('var(--border)')}`);
+      if (edge !== color('var(--border-subtle)')) bad.push(`${th}: ${edge}, not border-subtle ${color('var(--border-subtle)')}`);
     }
     document.documentElement.removeAttribute('data-theme');
     expect(bad.slice(0, 6)).toEqual([]);
