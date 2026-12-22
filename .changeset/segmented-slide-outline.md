@@ -2,4 +2,4 @@
 "@diki-stwn/serupa-ds": patch
 ---
 
-SegmentedControl: the selection's outline no longer turns darker while it slides. While sliding, the faint hairline was drawn over the grey track, with the shadow showing through it, instead of over the selection's own fill as at rest, so it looked like a hard grey ring until it landed. It now looks the same moving and at rest, in every theme and in Safari.
+SegmentedControl: the selection looks the same while it slides as at rest, in every browser. It used to be redrawn for the slide from separate layers with a drop-shadow, so its outline turned into a darker grey ring and its shadow changed until it landed, most visibly in Safari on a phone. It now slides as itself, moving by `translate` (and `width` between segments of different widths), so its border, fill and shadow never change.
