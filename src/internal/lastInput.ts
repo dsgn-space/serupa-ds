@@ -9,11 +9,9 @@ import { activeIn } from './root';
 // repeat opens it again, 30 times a second (or submits the form a popover opened on). A press belongs to what it
 // went down on, so a repeat of Enter that lands on anything else does nothing. Held on one button, it still repeats.
 // pointed: whether the last input was a pointer or a touch; neither is set before the first input. was and down: what had
-// focus as a press began, and the press's mousedown.
+// focus as a press began, and the press's mousedown. quiet: what was last given focus without a ring.
 let keyed = false, pointed = false, listening = false, pressed: EventTarget | null = null, downOn: EventTarget | null = null;
-let was: Element | null = null, down: Event | null = null;
-// quiet: what was last given focus without a ring.
-let quiet: Element | null = null;
+let was: Element | null = null, down: Event | null = null, quiet: Element | null = null;
 
 // Safari leaves focus where it was when a button is clicked or tapped; every other browser moves it to the button. A
 // dialog opened there had no button to give focus back to, and focus moved by script next drew the keyboard's ring, as
