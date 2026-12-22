@@ -5,19 +5,14 @@
   - navigation "Main":
     - list:
       - listitem:
-        - link "Dashboard":
-          - /url: "#"
-      - listitem:
         - link "Projects":
-          - /url: "#"
+          - /url: "#projects"
       - listitem:
         - link "Team":
-          - /url: "#"
+          - /url: "#team"
       - listitem:
         - link "Reports":
-          - /url: "#"
-  - button "Docs"
-  - img "Ada Lovelace"
+          - /url: "#reports"
 
 # DontEveryPage
 - banner:

@@ -5,7 +5,7 @@ import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 
 // Room around the trigger so the menu opens on the side the story asks for instead of flipping.
-const frame = (style: React.CSSProperties) => function Frame(Story: React.ComponentType) { return <div style={{ minHeight: 300, ...style }}><Story /></div>; };
+const frame = (style: React.CSSProperties) => function Frame(Story: React.ComponentType) { return <div data-room-for-overlay="" style={{ minHeight: 300, ...style }}><Story /></div>; };
 
 const meta = {
   title: 'Components/Overlays/Menu',

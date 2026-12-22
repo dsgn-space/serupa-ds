@@ -9,7 +9,7 @@ import { Stack } from '../Stack/Stack';
 const meta = {
   title: 'Components/Layout and type/PageSection',
   component: PageSection,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '16rem' } } },   // a strip of a page, not a screen of blank
   args: { 'aria-labelledby': 'ps-title', children: <><Heading level={2} id="ps-title">Everything in one place</Heading><p className="m-0 max-w-prose text-fg-secondary">One band of a long page: the background spans the page, and the content keeps to the Container's width.</p></> },
   argTypes: { children: { control: false }, tone: { control: 'inline-radio', options: ['plain', 'muted'] }, spacing: { control: 'inline-radio', options: ['sm', 'md', 'lg'] }, align: { control: 'inline-radio', options: ['start', 'center'] }, size: { control: 'select', options: ['prose', 'md', 'lg', 'xl', '2xl', 'full'] } },
 } satisfies Meta<typeof PageSection>;
@@ -26,6 +26,7 @@ export const Muted: Story = { args: { tone: 'muted', divider: true } };
 
 /** spacing="lg", align="center", size="md": a hero, its heading, lead and buttons centered. */
 export const Hero: Story = {
+  parameters: { docs: { story: { height: '24rem' } } },
   args: {
     spacing: 'lg', align: 'center', size: 'md', gap: 6,
     children: <>
@@ -38,6 +39,7 @@ export const Hero: Story = {
 
 /** A band of features in a Grid: two columns from 640px. */
 export const Features: Story = {
+  parameters: { docs: { story: { height: '28rem' } } },
   args: {
     tone: 'muted', size: 'lg',
     children: <>

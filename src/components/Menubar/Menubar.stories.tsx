@@ -51,7 +51,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 /** A menu open: in the page, ↓ on the bar's focused name opens it on its first item, and ← → move to the next menu, open. */
-export const Open: Story = { render: () => <div style={{ minHeight: 280 }}><Editor open /></div> };
+export const Open: Story = { render: () => <div data-room-for-overlay="" style={{ minHeight: 280 }}><Editor open /></div> };
 /** A menu that can't open yet: still in the bar and reachable, but dimmed. */
 export const Disabled: Story = {
   render: () => (

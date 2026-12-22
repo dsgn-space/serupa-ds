@@ -8,7 +8,7 @@ import { Input } from '../Input/Input';
 import { Checkbox } from '../Checkbox/Checkbox';
 
 // Room on every side of the trigger, so the panel opens where the story asks instead of flipping.
-const centered = (Story: React.ComponentType) => <div className="flex items-center justify-center" style={{ minHeight: 520 }}><Story /></div>;
+const centered = (Story: React.ComponentType) => <div data-room-for-overlay="" className="flex items-center justify-center" style={{ minHeight: 520 }}><Story /></div>;
 
 const meta = {
   title: 'Components/Overlays/Popover',
@@ -29,7 +29,7 @@ const meta = {
   // page down to the last one.
   render: function Render(args: PopoverProps, ctx) {
     const popover = <Popover {...args} open={ctx.viewMode === 'docs' ? undefined : args.open} />;
-    return ctx.parameters.centered ? popover : <div className="py-6 ps-32 pe-28" style={{ minHeight: 260 }}>{popover}</div>;
+    return ctx.parameters.centered ? popover : <div data-room-for-overlay="" className="py-6 px-4 sm:px-32" style={{ minHeight: 260 }}>{popover}</div>;
   },
 } satisfies Meta<typeof Popover>;
 export default meta;
@@ -82,7 +82,7 @@ export const Filters: Story = {
       </div>
     ),
   },
-  decorators: [(Story) => <div style={{ minHeight: 300 }}><Story /></div>],
+  decorators: [(Story) => <div data-room-for-overlay="" style={{ minHeight: 300 }}><Story /></div>],
 };
 export const LongContent: Story = {
   name: 'Long content',
@@ -94,7 +94,7 @@ export const LongContent: Story = {
       <p className="mt-2">Storage goes from 10 GB to 100 GB, guests can comment on any project they’re invited to, and owners get a log of who changed what. You can switch back at any time from Billing.</p>
     </>,
   },
-  decorators: [(Story) => <div style={{ minHeight: 360 }}><Story /></div>],
+  decorators: [(Story) => <div data-room-for-overlay="" style={{ minHeight: 360 }}><Story /></div>],
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

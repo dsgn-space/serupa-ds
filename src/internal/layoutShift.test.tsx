@@ -27,6 +27,9 @@ const KNOWN = new Map<string, string>([
   // A Navbar in a box narrower than its links on a wide screen folds them behind the menu button once it has measured
   // them: the 768px media query is about the screen, not the box.
   ['Navbar/SmallScreen', 'folds to fit'],
+  // The bar measures the room it takes once it's mounted, and the Fab rises to sit over it: the server can't know the
+  // height. A page is only served offline here: in an app the bar arrives later, when the connection drops.
+  ['Fab/WithOfflineBanner', 'rises over the bar'],
   ['Navbar/MenusSmallScreen', 'folds to fit'],
   ['Navbar/Overflow', 'folds to fit'],
   ['Navbar/DontEveryPage', 'folds to fit'],

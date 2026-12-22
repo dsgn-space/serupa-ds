@@ -20,7 +20,7 @@ const meta = {
   title: 'Components/Navigation/Navbar',
   component: Navbar,
   subcomponents: { NavbarLink, NavbarMenu, NavbarMenuGroup, NavbarMenuLink },
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '8rem' } } },   // a strip of a page, not a screen of blank
   args: {
     brand: <a href="#" className="text-base font-semibold text-fg no-underline">Acme</a>,
     actions: <><Button variant="ghost" size="sm">Docs</Button><Me /></>,
@@ -33,11 +33,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-export const SmallScreen: Story = { parameters: { viewport: { defaultViewport: 'mobile1' } }, render: (args) => <div style={{ maxWidth: 375, minHeight: 280 }}><Navbar {...args} /></div> };
+export const SmallScreen: Story = { parameters: { docs: { story: { height: '20rem' } }, viewport: { defaultViewport: 'mobile1' } }, render: (args) => <div style={{ maxWidth: 375, minHeight: 280 }}><Navbar {...args} /></div> };
 
 export const SignedOut: Story = { args: { actions: <><Button variant="ghost" size="sm">Sign in</Button><Button size="sm">Sign up</Button></> } };
 
 export const Overflow: Story = {
+  parameters: { docs: { story: { height: '20rem' } } },
   args: {
     // A long name in the brand link: TruncatedText cuts it and shows it whole on hover and on the link's focus.
     brand: <a href="#" className="text-base font-semibold text-fg no-underline"><TruncatedText>Acme Corporation International</TruncatedText></a>,
@@ -47,6 +48,7 @@ export const Overflow: Story = {
 };
 
 export const Sizes: Story = {
+  parameters: { docs: { story: { height: '30rem' } } },
   render: (args) => <div className="flex flex-col gap-4">
     {(['prose', 'md', 'lg', 'xl', '2xl', 'full'] as const).map((size) => <Navbar key={size} {...args} size={size} aria-label={`Main, ${size}`} brand={<a href="#" className="text-base font-semibold text-fg no-underline">size="{size}"</a>} />)}
   </div>,
@@ -71,12 +73,15 @@ const menus = [
   </NavbarMenu>,
   <NavbarLink key="t" href="#m8">Team</NavbarLink>,
 ];
-export const Menus: Story = { args: { children: menus }, render: (args) => <div className="min-h-80"><Navbar {...args} /></div> };
-export const MenusSmallScreen: Story = { name: 'Menus, small screen', args: { children: menus }, render: (args) => <div style={{ maxWidth: 375, minHeight: 280 }}><Navbar {...args} /></div> };
+export const Menus: Story = { parameters: { docs: { story: { height: '22rem' } } }, args: { children: menus }, render: (args) => <div className="min-h-80"><Navbar {...args} /></div> };
+export const MenusSmallScreen: Story = { parameters: { docs: { story: { height: '20rem' } } }, name: 'Menus, small screen', args: { children: menus }, render: (args) => <div style={{ maxWidth: 375, minHeight: 280 }}><Navbar {...args} /></div> };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
 /** Do: links to the main pages only, a word or two each. */
-export const DoFewLinks: Story = { name: 'Do: keep to the main pages' };
+export const DoFewLinks: Story = {
+  name: 'Do: keep to the main pages',
+  args: { actions: undefined, children: ['Projects', 'Team', 'Reports'].map((l, i) => <NavbarLink key={l} href={`#${l.toLowerCase()}`} current={i === 0}>{l}</NavbarLink>) },   // few enough to stay in the bar in half a docs page
+};
 /** Don't: every page in the bar, which folds most of them away and buries the main ones. */
 export const DontEveryPage: Story = { tags: ['!visual'],
   name: "Don't: put every page in the bar",
