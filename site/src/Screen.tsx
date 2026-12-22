@@ -1,6 +1,7 @@
 // A story as a screen: the story's own page (Frame.tsx) in a frame as wide as a phone, a tablet or a laptop, so its
 // layout answers the frame's width. Where the page is narrower than the device, the screen is scaled down to fit.
 import * as React from 'react';
+import { ENGLISH, inLanguage, type ExampleLanguage } from './language';
 import { href } from './router';
 
 export interface Device { value: string; label: string; width: number; height: number }
@@ -10,7 +11,7 @@ export const DEVICES: Device[] = [
   { value: 'desktop', label: 'Desktop', width: 1280, height: 800 },
 ];
 
-export function Screen({ story, device = DEVICES[2]!, title, address }: { story: string; device?: Device; title: string; address?: string }) {
+export function Screen({ story, device = DEVICES[2]!, title, address, language = ENGLISH }: { story: string; device?: Device; title: string; address?: string; language?: ExampleLanguage }) {
   const view = React.useRef<HTMLDivElement>(null);
   const [room, setRoom] = React.useState(0);
   React.useEffect(() => {
@@ -31,7 +32,7 @@ export function Screen({ story, device = DEVICES[2]!, title, address }: { story:
       <span className="site-screen__address">{address ?? 'acme.example'}</span>
     </div>
     <div ref={view} className="site-screen__view" style={{ blockSize: Math.round(device.height * scale) }}>
-      <iframe className="site-screen__page" title={title} src={href(`/frame/${id}`)} loading="lazy"
+      <iframe className="site-screen__page" title={title} src={href(inLanguage(`/frame/${id}`, language))} loading="lazy"
         style={{ inlineSize: device.width, blockSize: device.height, transform: scale < 1 ? `scale(${scale})` : undefined }} />
     </div>
   </div>;

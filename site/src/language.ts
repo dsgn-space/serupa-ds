@@ -1,0 +1,73 @@
+// The language the live examples speak: the components' own words, their dates and numbers, and which way they read,
+// from the language packs the package ships (src/labels). It is one choice for every example on the site, kept in this
+// browser, and always English until someone picks another: the browser's own language never changes it. The text a
+// story passes in stays as written. A pack (about 20 KB) loads only once its language is picked.
+import * as React from 'react';
+import type { SerupaLabels } from '../../src/internal/labels';
+import { localeDir } from '../../src/internal/locale';
+import { fromSite } from './reload';
+
+/** A language with its words loaded. English has none: they are the components' defaults. */
+export interface ExampleLanguage { id: string; locale: string; labels?: SerupaLabels }
+export const ENGLISH: ExampleLanguage = { id: 'en', locale: 'en-US' };
+
+const packs = import.meta.glob<{ labels: SerupaLabels; locale: string }>(['../../src/labels/*.ts', '!**/en.ts', '!**/pseudo.ts']);
+const idOf = (file: string) => file.replace(/^.*\/|\.ts$/g, '');
+const loaders = new Map(Object.entries(packs).map(([file, load]) => [idOf(file), load]));
+
+const nameIn = (id: string, language: string) => { try { return new Intl.DisplayNames([language], { type: 'language' }).of(id) ?? id; } catch { return id; } };
+/** A language's name in English: "Japanese". */
+export const languageName = (id: string) => (id === ENGLISH.id ? 'English' : nameIn(id, 'en'));
+/** A language's name in itself: "日本語". */
+export const ownName = (id: string) => nameIn(id, id);
+/** Every language there is a pack for: English, then the rest by their English names. */
+export const languages = (): string[] => [ENGLISH.id, ...[...loaders.keys()].sort((a, b) => languageName(a).localeCompare(languageName(b), 'en'))];
+
+/** A language's words, loaded. One there is no pack for is English. */
+export async function loadLanguage(id: string | null): Promise<ExampleLanguage> {
+  const load = loaders.get(id ?? '');
+  return load && id ? { id, ...await fromSite(load).then(({ locale, labels }) => ({ locale, labels })) } : ENGLISH;
+}
+
+/** What an element around an example in this language carries: nothing for English, which the page is in already. */
+export const langProps = (language: ExampleLanguage): { lang?: string; dir?: 'ltr' | 'rtl' } =>
+  (language.labels ? { lang: language.locale, dir: localeDir(language.locale) ?? 'ltr' } : {});
+
+const KEPT = 'serupa-site-example-language';
+let shown = ENGLISH, asked = ENGLISH.id, started = false;
+const listeners = new Set<() => void>();
+
+// The examples change once the words are here, so nothing goes through a half-translated moment. When two are picked
+// quickly the last one wins, and a pack that can't load (offline) leaves the examples as they were.
+async function show(id: string) {
+  asked = id;
+  try {
+    const next = await loadLanguage(id);
+    if (asked !== id) return;
+    shown = next;
+    for (const fn of listeners) fn();
+  } catch { if (asked === id) asked = shown.id; }
+}
+
+/** Shows every example in this language, and keeps the choice for the next visit. */
+export function pickLanguage(id: string): void {
+  try { localStorage.setItem(KEPT, id); } catch { /* storage off: kept until the page reloads */ }
+  void show(id);
+}
+
+function subscribe(fn: () => void) {
+  listeners.add(fn);
+  if (!started) {
+    started = true;
+    let kept: string | null = null;
+    try { kept = localStorage.getItem(KEPT); } catch { /* storage off: English */ }
+    if (kept && kept !== ENGLISH.id) void show(kept);
+  }
+  return () => { listeners.delete(fn); };
+}
+
+/** The language the examples are in. */
+export const useExampleLanguage = (): ExampleLanguage => React.useSyncExternalStore(subscribe, () => shown, () => ENGLISH);
+
+/** The address of a story's frame in this language. */
+export const inLanguage = (address: string, language: ExampleLanguage) => (language.labels ? `${address}?lang=${language.id}` : address);
