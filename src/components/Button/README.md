@@ -72,7 +72,7 @@ When an action succeeds (`success`), a check takes the loader's place for a mome
 | --- | --- | --- |
 | `primary` *(default)* | Solid `accent`, `fg-on-accent` text | The one main action in a view. |
 | `secondary` | `fg-accent` outline and text on a `fill-quaternary` fill; `accent-subtle` tint on hover | Alternative actions beside a primary: on-brand, a step quieter. |
-| `outline` | `fill-quaternary` with a `separator` | Neutral actions, toolbars, "Cancel". |
+| `outline` | `fill-quaternary` with a `border-subtle` | Neutral actions, toolbars, "Cancel". |
 | `ghost` | No fill until hover | Low-emphasis actions, icon buttons in dense UI. |
 | `link` | `fg-accent` text, underline on hover | Inline actions that read like a link. |
 
@@ -184,7 +184,7 @@ Small motion that confirms what happened, all built in:
 
 | Interaction | What it does | Turn off or tune |
 | --- | --- | --- |
-| Press | While held (pointer, Space or Enter) the button takes its held fill, one step past hover: a solid fill darkens (`--button-fill-pressed`), a tint takes a `fill-secondary` layer, and outline and ghost take `fill`. It never shrinks unless you ask: a shrink is hard to see under a finger and reads as a glitch on a small button | Fills: the `--button-…-bg-pressed` tokens. A shrink: `--button-press-scale: var(--scale-97)` |
+| Press | While held (pointer, Space or Enter) the button takes its held fill, one step past hover: a solid fill darkens (`--button-fill-pressed`), a tint deepens (the same tint laid over it again), and outline and ghost take `fill`. It never shrinks unless you ask: a shrink is hard to see under a finger and reads as a glitch on a small button | Fills: the `--button-…-bg-pressed` tokens. A shrink: `--button-press-scale: var(--scale-97)` |
 | Icon nudge (off by default) | When turned on, an end icon slides in its direction on hover (on devices that hover), mirrored in right-to-left text. Start icons stay still. It suits forward arrows ("Continue →"), not chevrons or other icons, so it's off unless you turn it on | On: `--button-icon-nudge: var(--spacing-0\.5)` (2px) |
 | Loading | The label and icons fade out while the spinner fades and grows in, in 150ms; both blur a little (`blur-xs`) as they cross, so it reads as one change; they fade back when done | `--button-loading-duration: 0ms` |
 
@@ -207,7 +207,7 @@ Small motion that confirms what happened, all built in:
 | --- | --- | --- |
 | Default | Variant colors, `shadow-xs` on filled and outline buttons | `pointer` |
 | Hover | A solid fill (primary, destructive primary) shows at 88% (`--button-fill-hover`), so it lightens a little; secondary gains an `accent-subtle` tint; outline and ghost gain a `fill-secondary` fill; link underlines; an end icon slides forward when `--button-icon-nudge` is on | `pointer` |
-| Pressed | One step past hover: a solid fill keeps 76% and darkens toward black (`--button-fill-pressed`); secondary lays `fill-secondary` over its hover tint; outline and ghost take `fill`. Full size | `pointer` |
+| Pressed | One step past hover: a solid fill keeps 76% and darkens toward black (`--button-fill-pressed`); secondary (and destructive outline and ghost) lay their tint over the hover tint again, so it deepens and stays in its color; outline and ghost take `fill`. Full size | `pointer` |
 | Focus (keyboard) | A 2px `fg-accent` outline 2px out (`danger` when destructive). The gap is transparent, so it reads on tinted backgrounds; forced-colors (high-contrast) mode draws it in the system color | `pointer` |
 | Disabled | Muted, not faded: a `fill-secondary` fill, `fg-tertiary` label, `separator` border on outline and secondary; no shadow, no hover change, ignores clicks | `not-allowed` |
 | Loading | Full color, the content fades into a spinner, no hover change, no press, ignores clicks, keeps focus | `progress` |
@@ -276,12 +276,12 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-secondary-bg-hover` | `accent-subtle` | Secondary background on hover. |
 | `--button-secondary-text` | `fg-accent` | Secondary text and icons. |
 | `--button-secondary-border` | `fg-accent` | Secondary border. |
-| `--button-secondary-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
+| `--button-secondary-bg-pressed` | `accent-subtle` | The layer laid over the hover tint while it's held down: the same accent-subtle again, so it deepens the tint and stays in its color. |
 | `--button-outline-bg` | `fill-quaternary` | Outline background. |
 | `--button-outline-bg-hover` | `fill-secondary` | Outline background on hover. |
 | `--button-outline-bg-pressed` | `fill` | Outline background while held down, one step past hover. |
 | `--button-outline-text` | `fg` | Outline text and icons. |
-| `--button-outline-border` | `separator` | Outline border: separator, the line every control's edge reads. |
+| `--button-outline-border` | `border-subtle` | Outline border: border-subtle, the quiet edge at rest. |
 | `--button-ghost-bg` | `transparent` | Ghost background (transparent). |
 | `--button-ghost-bg-hover` | `fill-secondary` | Ghost background on hover. |
 | `--button-ghost-bg-pressed` | `fill` | Ghost background while held down, one step past hover. |
@@ -291,16 +291,16 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-destructive-primary-text` | `white` | Destructive primary text and icons. |
 | `--button-destructive-secondary-bg` | `fill-quaternary` | Destructive secondary background. |
 | `--button-destructive-secondary-bg-hover` | `danger-subtle` | Destructive secondary background on hover. |
-| `--button-destructive-secondary-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
+| `--button-destructive-secondary-bg-pressed` | `danger-subtle` | The layer laid over the hover tint while it's held down: the same danger-subtle again, so it deepens the tint and stays in its color. |
 | `--button-destructive-secondary-text` | `fg-danger` | Destructive secondary text and icons. |
 | `--button-destructive-secondary-border` | `danger` | Destructive secondary border (solid red, stronger than the outline's). |
 | `--button-destructive-outline-bg` | `fill-quaternary` | Destructive outline background. |
 | `--button-destructive-outline-bg-hover` | `danger-subtle` | Destructive outline background on hover. |
-| `--button-destructive-outline-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
+| `--button-destructive-outline-bg-pressed` | `danger-subtle` | The layer laid over the hover tint while it's held down: the same danger-subtle again, so it deepens the tint and stays in its color. |
 | `--button-destructive-outline-text` | `fg-danger` | Destructive outline text and icons. |
 | `--button-destructive-outline-border` | `danger` | Destructive outline border. |
 | `--button-destructive-ghost-bg-hover` | `danger-subtle` | Destructive ghost background on hover. |
-| `--button-destructive-ghost-bg-pressed` | `fill-secondary` | The layer laid over the hover fill while it's held down, as on every neutral item. |
+| `--button-destructive-ghost-bg-pressed` | `danger-subtle` | The layer laid over the hover tint while it's held down: the same danger-subtle again, so it deepens the tint and stays in its color. |
 | `--button-destructive-ghost-text` | `fg-danger` | Destructive ghost text and icons. |
 | `--button-destructive-link-text` | `fg-danger` | Destructive link text. |
 | `--button-focus-ring` | `fg-accent` | Keyboard focus ring. |
@@ -374,7 +374,7 @@ Every value comes from a token. Colors, spacing, sizes, borders and micro-intera
 
 | Part | Tokens |
 | --- | --- |
-| Colors | `accent`, `fg-on-accent`, `accent-subtle`, `fg-accent`, `fill`, `fill-secondary`, `fill-quaternary`, `fg`, `separator`, `danger`, `danger-subtle`, `fg-danger`, `white`, `black` |
+| Colors | `accent`, `fg-on-accent`, `accent-subtle`, `fg-accent`, `fill`, `fill-secondary`, `fill-quaternary`, `fg`, `border-subtle`, `separator`, `danger`, `danger-subtle`, `fg-danger`, `white`, `black` |
 | Height | `control-height-sm` / `control-height-md` / `control-height-lg` (shared with every control, so a Button lines up with an Input) |
 | Padding, gap, icon size | `spacing-2` / `spacing-3` / `spacing-5`; `spacing-1`, `spacing-1.5`, `spacing-2`; `spacing-3.5`, `spacing-4`, `spacing-5` |
 | Type | `font-sans`, `font-medium`, `tracking-normal`, `text-xs`, `text-sm`, `text-base` (each with its `--line-height`) |

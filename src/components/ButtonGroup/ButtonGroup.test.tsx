@@ -2,7 +2,7 @@ import * as React from 'react';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, contrast } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, fillOf, layered } from '../../../tools/test/vitest/helpers';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 import { ToggleButton } from '../ToggleButton/ToggleButton';
@@ -114,6 +114,62 @@ describe('ButtonGroup', () => {
     }
     expect(low).toEqual([]);
     expect(getComputedStyle(el('p3')).borderInlineStartColor).not.toBe('rgba(0, 0, 0, 0)');
+  });
+
+  test('two attached primary buttons: the edge between them stays in sight while the first is hovered, as a split button\'s main half is', async () => {
+    await render(<ButtonGroup id="gs" aria-label="Publish"><Button id="s1">Publish</Button><IconButton id="s2" variant="primary" icon="expand_more" label="More publish options" /></ButtonGroup>);
+    await userEvent.hover(el('s1'));
+    // The edge is the start of the second one; the first, hovered, mustn't come in front of it.
+    expect([getComputedStyle(el('s1')).zIndex, getComputedStyle(el('s2')).backgroundImage.startsWith('linear-gradient')]).toEqual(['auto', true]);
+    await userEvent.unhover(el('s1'));
+  });
+
+  test('outline buttons: the shared line and the edges look the same hovered and held as at rest, across and down, in every theme', async () => {
+    await render(<>
+      <ButtonGroup id="gl" aria-label="Clipboard"><Button variant="outline" id="l1">Copy</Button><Button variant="outline" id="l2">Cut</Button><Button variant="outline" id="l3">Paste</Button></ButtonGroup>
+      <ButtonGroup id="gv" aria-label="Align" orientation="vertical"><ToggleButton id="v1">Top</ToggleButton><ToggleButton id="v2">Middle</ToggleButton><ToggleButton id="v3">Bottom</ToggleButton></ButtonGroup>
+    </>);
+    // What the screen shows on a border: each button there, lowest first, lays what it has under its border (its fill,
+    // when that reaches under it, or the strips of resting fill laid there) and then its border. The --separator line is
+    // see-through, so a darker fill under it darkens it.
+    const under = (e: HTMLElement, side: 'Top' | 'Left' | 'Right' | 'Bottom') => {
+      const s = getComputedStyle(e), clips = s.backgroundClip.split(', ');
+      if (clips.at(-1) === 'border-box') return fillOf(e);
+      // The strips go top, bottom, left, right; one left out is 0px across.
+      const strip = s.backgroundSize.split(', ')[['Top', 'Bottom', 'Left', 'Right'].indexOf(side)] ?? '';
+      const gone = /(^|\s)0px/.test(strip);
+      return (!gone && clips[0] === 'border-box' && /^linear-gradient\((rgba?\([^)]*\)|color\([^)]*\))/.exec(s.backgroundImage)?.[1]) || 'rgba(0, 0, 0, 0)';
+    };
+    const drawn = (layers: Array<[HTMLElement, 'Top' | 'Left' | 'Right' | 'Bottom']>) => layers
+      .map(([e, side], i) => ({ e, side, i, z: Number.parseInt(getComputedStyle(e).zIndex, 10) || 0 }))
+      .sort((a, b) => a.z - b.z || a.i - b.i)
+      .reduce((below, { e, side }) => layered(getComputedStyle(e)[`border${side}Color`], layered(under(e, side), below)), 'rgb(255, 255, 255)')
+      .replace(/[\d.]+/g, (n) => String(Math.round(Number(n) * 100) / 100));
+    const lines = () => [
+      drawn([[el('l2'), 'Top']]), drawn([[el('l1'), 'Right'], [el('l2'), 'Left']]), drawn([[el('l2'), 'Right'], [el('l3'), 'Left']]),
+      drawn([[el('v2'), 'Left']]), drawn([[el('v1'), 'Bottom'], [el('v2'), 'Top']]), drawn([[el('v2'), 'Bottom'], [el('v3'), 'Top']]),
+    ].join(' / ');
+    const off: string[] = [];
+    for (const t of THEMES) {
+      document.documentElement.setAttribute('data-theme', t);
+      await userEvent.unhover(el('l2'));
+      const rest = lines();
+      // And the shared line is the outer edge's color.
+      if (drawn([[el('l1'), 'Right'], [el('l2'), 'Left']]) !== drawn([[el('l1'), 'Top']])) off.push(`${t} rest: shared line isn't the edge's color`);
+      await userEvent.hover(el('l2'));
+      const hoverAcross = lines().split(' / ').slice(0, 3).join(' / ');
+      await userEvent.hover(el('v2'));
+      const hoverDown = lines().split(' / ').slice(3).join(' / ');
+      if (`${hoverAcross} / ${hoverDown}` !== rest) off.push(`${t} hovered: ${hoverAcross} / ${hoverDown}, at rest ${rest}`);
+      await userEvent.unhover(el('v2'));
+      el('l2').setAttribute('data-pressed', '');
+      el('v2').setAttribute('data-pressed', '');
+      if (lines() !== rest) off.push(`${t} held: ${lines()}, at rest ${rest}`);
+      el('l2').removeAttribute('data-pressed');
+      el('v2').removeAttribute('data-pressed');
+    }
+    document.documentElement.removeAttribute('data-theme');
+    expect(off).toEqual([]);
   });
 });
 

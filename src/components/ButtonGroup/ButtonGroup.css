@@ -14,20 +14,41 @@
 /* Attached, a row that doesn't fit its container wraps as separate buttons instead (ButtonGroup.tsx sets data-wrapped
    and drops the attached class): the buttons keep their size so it can tell, rather than shrinking to ellipses. */
 .srp-button-group--attached > .srp-btn { position: relative; flex-shrink: 0; }
-/* Front to back: focused, then on (pressed), then hovered, so a hovered neighbour never paints over the border line
+/* Front to back: focused, then on (pressed), then hovered, so a hovered neighbor never paints over the border line
    an on toggle shares with it, nor an on one over a focus ring. */
-@media (hover: hover) { .srp-button-group--attached > .srp-btn:hover { z-index: var(--z-10); } }
+/* A solid one stays where it is: its border is clear, so it has nothing to show, and in front it would cover the edge
+   the next one draws at its start (a split button's divider would vanish while the main half is hovered). */
+@media (hover: hover) { .srp-button-group--attached > .srp-btn:where(:not(.srp-btn--primary)):hover { z-index: var(--z-10); } }
 .srp-button-group--attached > .srp-btn[aria-pressed="true"] { z-index: var(--z-20); }
 /* The shared line is drawn by whichever button is on top, and the order above flips at once: so the border color
    switches at once too (the fill still fades), or the newly on button would cover the other's line in its old gray
-   for a moment. Button's own timings, with border-color's (the third) at 0s. */
-.srp-button-group--attached > .srp-btn {
+   for a moment. Button's own timings, with border-color's (the third) at 0s. A row that comes apart (data-wrapped)
+   keeps them, so its lines turn their own color at once rather than fading in as it lays itself out. */
+.srp-button-group:where(.srp-button-group--attached, [data-wrapped]) > .srp-btn {
   transition-duration: var(--motion-hover), var(--motion-hover), var(--duration-0), var(--motion-hover), var(--motion-hover), var(--motion-release);
 }
-.srp-button-group--attached > .srp-btn:not(.srp-btn--link):is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) {
+.srp-button-group:where(.srp-button-group--attached, [data-wrapped]) > .srp-btn:not(.srp-btn--link):is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) {
   transition-duration: var(--motion-hover), var(--motion-hover), var(--duration-0), var(--motion-hover), var(--motion-hover), var(--button-press-duration, var(--motion-press));
 }
 .srp-button-group--attached > .srp-btn:focus-visible { z-index: var(--z-30); }
+/* An outline button's line (--separator) is see-through, so what lies under it shows, and two lines laid one over the
+   other make a darker one. A hovered or held button comes to the front, and its darker fill under its line would darken
+   the line it shares with each neighbor, and its top and bottom; so its fill stays inside the border, and under the
+   border it keeps its resting fill, laid as four edge strips. And one that another outline button follows leaves its
+   last edge clear, line and strip, so the shared line is the next one's alone: the same color as the outer edge, in
+   every theme and every state. (Not its first edge: then its own shadow would show through there.) An on toggle and a
+   destructive one keep their own colored edge all round. */
+.srp-button-group--attached > .srp-btn--outline:not(.srp-btn--destructive) {
+  --srp-btn-edge: linear-gradient(var(--button-outline-bg, var(--fill-quaternary)), var(--button-outline-bg, var(--fill-quaternary)));
+  background-image: var(--srp-btn-edge), var(--srp-btn-edge), var(--srp-btn-edge), var(--srp-btn-edge), none;
+  background-origin: border-box; background-repeat: no-repeat;
+  background-size: var(--sizing-full) var(--border-width-1), var(--sizing-full) var(--srp-btn-edge-bottom, var(--border-width-1)), var(--border-width-1) var(--sizing-full), var(--srp-btn-edge-end, var(--border-width-1)) var(--sizing-full), auto;
+  background-position: top, bottom, left, right, center;
+  background-clip: border-box, border-box, border-box, border-box, padding-box;
+}
+.srp-button-group--attached:where(:dir(rtl)) > .srp-btn--outline:not(.srp-btn--destructive) { background-position: top, bottom, right, left, center; }
+.srp-button-group--attached:not(.srp-button-group--vertical) > .srp-btn--outline:not(.srp-btn--destructive, [aria-pressed="true"]):where(:has(+ .srp-btn--outline, + :not(.srp-btn) + .srp-btn--outline)) { border-inline-end-color: transparent; --srp-btn-edge-end: var(--spacing-0); }
+.srp-button-group--attached.srp-button-group--vertical > .srp-btn--outline:not(.srp-btn--destructive, [aria-pressed="true"]):where(:has(+ .srp-btn--outline, + :not(.srp-btn) + .srp-btn--outline)) { border-bottom-color: transparent; --srp-btn-edge-bottom: var(--spacing-0); }
 .srp-button-group--attached:not(.srp-button-group--vertical) > .srp-btn ~ .srp-btn { margin-inline-start: calc(var(--spacing-0) - var(--button-group-overlap, var(--border-width-1))); border-start-start-radius: var(--spacing-0); border-end-start-radius: var(--spacing-0); }
 .srp-button-group--attached:not(.srp-button-group--vertical) > .srp-btn:has(~ .srp-btn) { border-start-end-radius: var(--spacing-0); border-end-end-radius: var(--spacing-0); }
 /* Two solid buttons side by side get an edge between them, in their text color, as a split button has: drawn over the

@@ -118,7 +118,13 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
   const focusId = (id: string) => () => document.getElementById(id)?.focus();
   const others = list.filter((p) => p.access !== 'owner' && !removed.has(p.id));
 
+  // Set as it closes, until it opens again: a second press of Done in the same moment (or Escape with it) tells the
+  // app of each removal once. And one invite at a time: Add takes no second press while one is being sent.
+  const shut = React.useRef(!defaultOpen);
+  const sending = React.useRef(false);
   const close = (o: boolean) => {
+    if (!o && shut.current) return;
+    shut.current = !o;
     setOpen(o);
     if (o) return;
     // Closing is when a removal is for good.
@@ -155,6 +161,8 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
     setProblem(found);
     setFailed(false);
     if (found) { later(focusId('share-emails')); return; }
+    if (sending.current) return;
+    sending.current = true;
     setBusy(true);
     void Promise.resolve().then(() => onInvite?.(emails, access)).then(() => {
       // Someone removed and invited again keeps their row, with the new access, rather than being removed on close.
@@ -165,7 +173,7 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
       setText('');
       announce(emails.length === 1 ? `Added ${emails[0]}` : `Added ${formatNumber(emails.length, locale)} people`);
       later(focusId('share-emails'));
-    }, () => setFailed(true)).finally(() => setBusy(false));
+    }, () => setFailed(true)).finally(() => { sending.current = false; setBusy(false); });
   };
 
   return (

@@ -103,7 +103,7 @@ describe('Sidebar', () => {
     expect([s.fontSize, s.fontWeight, s.paddingTop, s.paddingLeft]).toEqual(['14px', '500', '8px', '12px']);
   });
 
-  test('muted items, shaded (zinc-100 in light) and text-colored on hover; the current page has no bar (2px at its start with more contrast, which hover never draws), and darkens under the pointer', async () => {
+  test('muted items, shaded (zinc-100 in light) and text-colored on hover; the current page has no bar (2px at its start with more contrast, which hover never draws), and keeps its look under the pointer', async () => {
     await render(<App />);
     const keys: Array<keyof CSSStyleDeclaration> = ['color', 'backgroundColor', 'boxShadow'];
     await expect.poll(() => pick(el('iinbox'), keys)[1]).toBe('rgba(0, 0, 0, 0)');
@@ -117,9 +117,10 @@ describe('Sidebar', () => {
     // Under the pointer an item takes the text color and the hover fill, so the shade shows on white; only the
     // current page draws the bar.
     await expect.poll(() => pick(el('iinbox'), keys)).toEqual([color('var(--fg)'), color('var(--fill-secondary)'), 'none']);
-    // The current page under the pointer lays the hover fill over its tint, as every item does.
+    // The current page under the pointer keeps its own look, as BottomNav's current item does: the accent tint and
+    // fg-accent text, with no hover layer and no switch to the hover text color.
     await userEvent.hover(el('ihome'));
-    await expect.poll(() => [css(el('ihome')).backgroundColor, css(el('ihome')).backgroundImage]).toEqual([current[1], expect.stringMatching(/^linear-gradient/)]);
+    await expect.poll(() => [...pick(el('ihome'), keys), css(el('ihome')).backgroundImage]).toEqual([...current, 'none']);
     await away();
   });
 

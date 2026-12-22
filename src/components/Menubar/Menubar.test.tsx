@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, contrast, css } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css } from '../../../tools/test/vitest/helpers';
 import { MenuItem, MenuSub } from '../Menu/Menu';
 import { Menubar, MenubarMenu } from './Menubar';
 
@@ -107,6 +107,16 @@ describe('Menubar', () => {
     expect(openMenu()).toBeUndefined();
     await userEvent.hover(top('Edit'));
     expect(top('Edit').getAttribute('aria-expanded')).toBe('false');
+  });
+
+  test('an open name keeps its open fill under the pointer: hover never lightens it', async () => {
+    await render(<Editor />);
+    await userEvent.click(top('Edit'));
+    expect(top('Edit').getAttribute('aria-expanded')).toBe('true');
+    await userEvent.hover(top('Edit'));
+    await expect.poll(() => css(top('Edit')).backgroundColor).toBe(color('var(--fill)'));
+    await userEvent.hover(document.body, { position: { x: 5, y: 600 } });
+    await expect.poll(() => css(top('Edit')).backgroundColor).toBe(color('var(--fill)'));
   });
 
   test('pointing from one open menu to the next swaps them at once, as desktop menu bars do: no fade out and in; the first open still fades in', async () => {

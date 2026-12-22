@@ -4,11 +4,23 @@
     "opacity": {
       "divider": {
         "$type": "number",
-        "$value": 0.4,
-        "$description": "How strong the edge between two primary halves is: their text color at this opacity (40%).",
+        "$value": 0,
+        "$description": "A line between two primary halves, their text color at this opacity, drawn at the arrow half's start. None by default (0): the halves stand a gap apart instead.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--split-button-divider"
+          }
+        }
+      }
+    },
+    "spacing": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-0_5}",
+        "$description": "The empty space between two primary halves (2px): the page shows through it, so the split reads in every theme.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--split-button-gap"
           }
         }
       }

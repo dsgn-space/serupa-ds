@@ -166,3 +166,27 @@ describe('ShareDialog on a phone', () => {
     } finally { await page.viewport(900, 700); }
   });
 });
+
+describe('from the bug hunt of 19 December', () => {
+
+  test('a double press of Add invites the people once', async () => {
+    const onInvite = vi.fn(() => new Promise<void>(() => {}));
+    const screen = await render(<ShareDialog defaultOpen nativeShare={null} onInvite={onInvite} />);
+    await screen.getByRole('textbox', { name: 'Add people' }).fill('eko@example.com');
+    const add = screen.getByRole('button', { name: 'Add' }).element() as HTMLButtonElement;
+    add.click();
+    add.click();
+    await expect.poll(() => onInvite.mock.calls.length).toBeGreaterThanOrEqual(1);
+    expect(onInvite).toHaveBeenCalledTimes(1);
+  });
+  test('a double press of Done tells the app of each removal once', async () => {
+    const onRemove = vi.fn();
+    const screen = await render(<ShareDialog defaultOpen nativeShare={null} onRemove={onRemove} />);
+    await screen.getByRole('button', { name: 'Remove Chen Wei' }).click();
+    const done = screen.getByRole('button', { name: 'Done' }).element() as HTMLButtonElement;
+    done.click();
+    done.click();
+    await expect.poll(() => onRemove.mock.calls.length).toBeGreaterThanOrEqual(1);
+    expect(onRemove).toHaveBeenCalledTimes(1);
+  });
+});

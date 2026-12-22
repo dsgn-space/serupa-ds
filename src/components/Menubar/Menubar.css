@@ -24,7 +24,7 @@
   transition: background-color var(--motion-hover);
 }
 @media (pointer: coarse) { .srp-menubar__item { min-height: max(var(--menubar-item-height, var(--control-height-sm)), var(--spacing-11)); } }   /* 44px to press on a touch screen, as Menu's items */
-@media (hover: hover) { .srp-menubar__item:hover:not([aria-disabled="true"]) { background: var(--menubar-item-bg-hover, var(--fill-secondary)); } }
+@media (hover: hover) { .srp-menubar__item:hover:not([aria-disabled="true"], [aria-expanded="true"]) { background: var(--menubar-item-bg-hover, var(--fill-secondary)); } }   /* an open name keeps its open fill */
 .srp-menubar__item:active:not([aria-disabled="true"]) { background: var(--menubar-item-bg-pressed, var(--fill)); }   /* held down: one step past hover */
 .srp-menubar__item[aria-expanded="true"] { background: var(--menubar-item-bg-open, var(--fill)); }
 .srp-menubar__item:focus-visible { outline: var(--focus-ring-width) solid var(--menubar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
