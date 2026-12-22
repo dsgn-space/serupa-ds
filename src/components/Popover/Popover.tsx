@@ -7,7 +7,7 @@ import { NAME_HOW, useNameCheck } from '../../internal/nameCheck';
 import type { Placement } from '../../internal/position';
 import { useAnchoredLayer } from '../../internal/useAnchoredLayer';
 import { useExit } from '../../internal/useExit';
-import { lastInputKeyboard } from '../../internal/lastInput';
+import { lastInputKeyboard, moveFocus } from '../../internal/lastInput';
 import { named } from '../../internal/component';
 import { isComposing } from '../../internal/ime';
 import { warnOnce } from '../../internal/warn';
@@ -90,7 +90,7 @@ function PopoverRender({ ref, ...props }: PopoverProps & React.RefAttributes<HTM
     if (!focusTrigger) return;
     const back = finalRef.current && finalRef.current.current;
     const to = back && back.isConnected ? back : triggerRef.current;
-    if (to) to.focus();
+    if (to) moveFocus(to);
   }, [set, finalRef]);
   const closeFromContent = React.useCallback(() => close('close', true), [close]);
   const focusFirst = props.initialFocus !== 'panel';
@@ -117,9 +117,9 @@ function PopoverRender({ ref, ...props }: PopoverProps & React.RefAttributes<HTM
     const how = lastInputKeyboard() ? { focusVisible: true } : undefined;
     // initialFocus as a ref, when it points inside, wins over both.
     const pick = initialRef.current && initialRef.current.current;
-    if (pick && panel.contains(pick)) { pick.focus(how); if (activeIn(pick) === pick) return; }
-    const took = focusFirst && Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).some((el) => el.tabIndex >= 0 && (el.focus(how), activeIn(el) === el));   // its own root's focus, in a shadow root too (GR60)
-    if (!took) panel.focus(how);
+    if (pick && panel.contains(pick)) { moveFocus(pick, how); if (activeIn(pick) === pick) return; }
+    const took = focusFirst && Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).some((el) => el.tabIndex >= 0 && (moveFocus(el, how), activeIn(el) === el));   // its own root's focus, in a shadow root too (GR60)
+    if (!took) moveFocus(panel, how);
   }, [open]);
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {

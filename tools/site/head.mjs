@@ -10,7 +10,7 @@ import { sitePages } from './pages.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 
 /** The site's languages, English first (site/src/words.ts). */
-export const LANGUAGES = /** @type {{ id: string, name: string }[]} */ (JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'src', 'site-languages.json'), 'utf8')));
+export const LANGUAGES = /** @type {{ id: string, name: string, dir?: string }[]} */ (JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'src', 'site-languages.json'), 'utf8')));
 /** A path in a language, as site/src/words.ts pathIn gives it: "/components" is "/id/components" in Indonesian. */
 export const pathIn = (p, id) => (id === 'en' ? p : `/${id}${p === '/' ? '' : p}`);
 /** What a language's file calls each of the site's own phrases, given in English. */

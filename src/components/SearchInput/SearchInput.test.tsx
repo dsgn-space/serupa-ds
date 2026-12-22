@@ -55,6 +55,14 @@ describe('SearchInput', () => {
     expect([(ic.querySelector('[data-icon]') as HTMLElement).dataset.icon, ic.getAttribute('aria-hidden'), clearBtn('q')]).toEqual(['search', 'true', null]);
   });
 
+  test("the browser's own clear button takes no room, so only this one shows (WebKit kept drawing its own beside it)", async () => {
+    await render(<Wrap><SearchInput id="own" aria-label="Search" defaultValue="Every project of the whole company, archived ones too" /></Wrap>);
+    // A text field has no such button: with the same text, the room it leaves is the same.
+    const f = field('own'), search = f.scrollWidth;
+    f.type = 'text';
+    expect(search).toBe(f.scrollWidth);
+  });
+
   test('typing shows a × named "Clear search" controlling the field; Enter calls onSearch; the × clears the field, hides itself and keeps focus; Escape clears it (uncontrolled)', async () => {
     const calls: string[] = [];
     await render(<Wrap><Main calls={calls} /></Wrap>);

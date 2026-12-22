@@ -1,5 +1,5 @@
-// The site's own words in the language of the address: /id/components is Indonesian, /ja/components Japanese, and an
-// address with neither is English. The code says each phrase in English, say('Search'), and site/content/<language>.json
+// The site's own words in the language of the address: /id/components is Indonesian, /ja/components Japanese, /ar/components
+// Arabic (right to left), and an address with none is English. The code says each phrase in English, say('Search'), and site/content/<language>.json
 // has it in the others, so an English page downloads no translation. A page keeps one language for its whole life:
 // the same page in another is at that language's address, whose HTML is already drawn in it.
 // The docs' pages themselves are in English for now: site/src/Shell.tsx says so on each.
@@ -7,7 +7,7 @@ import list from './site-languages.json';
 import { loadLanguage, setPageLanguage } from './language';
 import { fromSite } from './reload';
 
-export interface SiteLanguage { id: string; name: string }
+export interface SiteLanguage { id: string; name: string; dir?: string }
 export const siteLanguages: SiteLanguage[] = list;
 export const DEFAULT = 'en';
 
@@ -26,6 +26,10 @@ let language = DEFAULT, spoken = NONE;
 export const siteLanguage = () => language;
 /** Whether the page is in another language than the docs are written in. */
 export const translated = () => language !== DEFAULT;
+/** What an element in the page's language carries, inside one that is in English. */
+export const spokenProps = () => ({ lang: language, dir: siteLanguages.find((l) => l.id === language)?.dir ?? 'ltr' });
+/** What an element whose text is in English carries, on a page in another language. */
+export const englishProps = () => (translated() ? { lang: DEFAULT, dir: 'ltr' } : {});
 
 /** Takes the language off the front of a path: "/id/components" is id and "/components". A frame has none. */
 export function splitLanguage(path: string): { language: string; path: string } {
@@ -41,7 +45,7 @@ export async function speak(id: string): Promise<void> {
   const [words, components] = await Promise.all([file && id !== DEFAULT ? fromSite(file) : NONE, loadLanguage(id)]);
   language = id; spoken = words;
   setPageLanguage(components);
-  if (typeof document !== 'undefined' && id !== DEFAULT) document.documentElement.lang = id;
+  if (typeof document !== 'undefined' && id !== DEFAULT) Object.assign(document.documentElement, spokenProps());
 }
 
 /** A phrase of the site's own, given in English, in the page's language, with {name} filled in. A phrase its file
@@ -50,4 +54,4 @@ export function say(english: string, values: Record<string, string | number> = {
   return (spoken.words[english] ?? english).replace(/\{(\w+)\}/g, (all, name: string) => String(values[name] ?? all));
 }
 /** The words people type in the page's language to find a page. */
-export const searchWords = (path: string): string[] => (spoken.search[path] ?? '').split(/[,、]\s*/).filter(Boolean);
+export const searchWords = (path: string): string[] => (spoken.search[path] ?? '').split(/[,、،]\s*/).filter(Boolean);

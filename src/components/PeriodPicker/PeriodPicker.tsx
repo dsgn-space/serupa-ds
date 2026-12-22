@@ -8,6 +8,7 @@ import { useFieldControl } from '../../internal/field';
 import { useFormReset } from '../../internal/useFormReset';
 import { useAnchoredLayer } from '../../internal/useAnchoredLayer';
 import { useExit } from '../../internal/useExit';
+import { moveFocus } from '../../internal/lastInput';
 import { useFocusBack, useFocusHandover } from '../../internal/focus';
 import { isComposing } from '../../internal/ime';
 import { PickerButton, PickerValidity } from '../../internal/pickerButton';
@@ -200,7 +201,7 @@ function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttr
     if (!open || !wantFocus.current || !grid.current) return;
     wantFocus.current = false;
     const b = grid.current.querySelector<HTMLElement>('[tabindex="0"]');
-    if (b) b.focus();
+    if (b) moveFocus(b);
   });
   const placeholder = props.placeholder ?? L.periodPlaceholder(unit);
   const cells: number[] = [];

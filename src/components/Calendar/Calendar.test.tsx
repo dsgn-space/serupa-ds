@@ -414,6 +414,12 @@ describe('Calendar: long jumps and midnight (EM1)', () => {
     expect([(page.getByTestId('cal').element() as HTMLElement).getBoundingClientRect().width <= 264, box.scrollWidth <= 264, menus().every((m) => m.getBoundingClientRect().right <= box.getBoundingClientRect().right + 1)]).toEqual([true, true, true]);
   });
 
+  test("monthYearPicker: the menus are drawn by the calendar, chevron and all, so Safari's native padding can't cut their text off", async () => {
+    await render(<Calendar data-testid="cal" monthYearPicker defaultMonth={new Date(2026, 8, 1)} locale="en-US" />);
+    expect(menus().map((m) => [getComputedStyle(m).appearance, !!m.nextElementSibling?.querySelector('svg')])).toEqual([['none', true], ['none', true]]);
+    for (const m of menus()) { const b = m.getBoundingClientRect(), i = m.nextElementSibling!.getBoundingClientRect(); expect([i.right <= b.right, i.left >= b.right - parseFloat(getComputedStyle(m).paddingInlineEnd)]).toEqual([true, true]); }
+  });
+
   test('monthYearPicker inside a form: a reset leaves the Month and Year menus on the month the grid shows (GR87)', async () => {
     await render(<form id="f87"><Calendar data-testid="cal" monthYearPicker defaultMonth={new Date(2026, 5, 1)} locale="en-US" /></form>);
     const f = document.getElementById('f87') as HTMLFormElement, shown = () => [menus()[0]!.selectedOptions[0]!.text, menus()[1]!.value, title()];
