@@ -33,7 +33,7 @@ const meta = {
   // themes. On the docs page it opens on hover instead, so the open cards don't cover the page.
   render: function Render(args: HoverCardProps, ctx) {
     const card = <HoverCard {...args} open={ctx.viewMode === 'docs' ? undefined : args.open} />;
-    return ctx.parameters.centered ? card : <div data-room-for-overlay="" className="py-6 px-4 sm:px-28" style={{ minHeight: 260 }}>Reviewed by {card} on Monday.</div>;
+    return ctx.parameters.centered ? card : <div data-room-for-overlay="" className="py-6 px-4 sm:px-32" style={{ minHeight: 260 }}>Reviewed by {card} on Monday.</div>;
   },
 } satisfies Meta<typeof HoverCard>;
 export default meta;
