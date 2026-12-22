@@ -150,25 +150,6 @@ describe('${name}', () => {
   // ${TODO}: a test for every behaviour: keyboard, focus, ARIA states, each variant.
 });
 `,
-  [`${name}.mdx`]: `import { Meta, Title, Description, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
-import { Guide } from '../../../docs/blocks';
-import * as Stories${name} from './${name}.stories';
-import guide from './README.md?raw';
-
-<Meta of={Stories${name}} />
-
-<Title />
-
-<Primary />
-
-<Controls />
-
-<Guide source={guide} />
-
-## Examples
-
-<Stories title="" includePrimary={false} />
-`,
   'README.md': `# ${name}
 
 ${TODO}: one or two sentences: what it is and the job it does for the person using the product.
