@@ -46,6 +46,21 @@ function SectionNav({ section, path }: { section: NavSection; path: string }) {
   </Sidebar>;
 }
 
+// Where the list stands beside the content (site.css); narrower, it is in a drawer.
+const WIDE = '(min-width: 64rem)';
+const watchWide = (fn: () => void) => { const m = window.matchMedia(WIDE); m.addEventListener('change', fn); return () => m.removeEventListener('change', fn); };
+// The page drawn ahead of time has the list, for a wide window and for a crawler to follow.
+const isWide = () => typeof window === 'undefined' || window.matchMedia(WIDE).matches;
+
+/** The list beside the content. A phone never shows it, so there it isn't drawn: taking the page over, the browser
+ *  empties the one drawn ahead of time rather than bringing a hundred and more hidden links to life. */
+function Side({ section, path }: { section: NavSection; path: string }) {
+  const wide = React.useSyncExternalStore(watchWide, isWide, isWide);
+  if (wide) return <div key="list" className="site-side" data-print="hide"><SectionNav section={section} path={path} /></div>;
+  return <div key="none" ref={empty} className="site-side" data-print="hide" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: '' }} />;
+}
+const empty = (el: HTMLElement | null) => { el?.replaceChildren(); };
+
 // The last search, kept for the whole visit. Each kind of page (a docs page, a section's index, the front page) draws
 // its own Shell, and a tab left open across a release reloads when it moves to another page (reload.ts), so a search
 // held in Shell's state alone was lost after some results and kept after others. It lives here and in the tab's
@@ -77,6 +92,9 @@ export function Shell({ children, aside }: { children: React.ReactNode; aside?: 
   const found = React.useMemo(() => searchPages(commands, query), [query]);
   const [browse, setBrowse] = React.useState(false);
   React.useEffect(() => { setBrowse(false); }, [path]);
+  // The drawer's list is drawn when it first opens, not hidden in every page; it stays, so closing doesn't empty it.
+  const [browsed, setBrowsed] = React.useState(false);
+  if (browse && !browsed) setBrowsed(true);
   return <div className="site">
     <SkipLink />
     <Navbar sticky size="full" aria-label="Main"
@@ -93,12 +111,12 @@ export function Shell({ children, aside }: { children: React.ReactNode; aside?: 
     {/* The site matches the words itself (searchPages): in any order, and past a slip of the keys. */}
     <CommandPalette commands={found} filter={false} query={query} onQueryChange={setQuery} open={search} onOpenChange={setSearch} placeholder="Search the docs" emptyText="No page matches" />
     <div className="site-body" data-side={side ? '' : undefined} data-aside={aside ? '' : undefined}>
-      {side && <div className="site-side" data-print="hide">{<SectionNav section={side} path={path} />}</div>}
+      {side && <Side section={side} path={path} />}
       <main id="main" className="site-main">
         {side && <div className="site-browse" data-print="hide">
           <Button variant="outline" size="sm" startIcon="menu" onClick={() => setBrowse(true)}>{side.label}</Button>
           <Drawer open={browse} onOpenChange={setBrowse} title={side.label} placement="start">
-            <SectionNav section={side} path={path} />
+            {(browse || browsed) && <SectionNav section={side} path={path} />}
           </Drawer>
         </div>}
         {children}

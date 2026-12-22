@@ -1,0 +1,98 @@
+// Throwaway: Diki's own brief. A bento of boxes that each change the whole page: color, language, light and dark, icons,
+// roundness, density and contrast; then a showcase, and the doors to foundations, components and patterns.
+import * as React from 'react';
+import { Button } from '../../../src/components/Button/Button';
+import { Calendar } from '../../../src/components/Calendar/Calendar';
+import { Heading } from '../../../src/components/Heading/Heading';
+import { Icon } from '../../../src/components/Icon/Icon';
+import { SegmentedControl } from '../../../src/components/SegmentedControl/SegmentedControl';
+import { Select } from '../../../src/components/Select/Select';
+import { SerupaProvider } from '../../../src/internal/provider';
+import * as F from '../../../src/material';
+import * as O from '../../../src/material/outlined';
+import { langProps, languageName, languages, ownName, pickLanguage, useExampleLanguage } from '../language';
+import { pages } from '../pages';
+import { RouterLink } from '../router';
+import { DEVICES, Screen } from '../Screen';
+import { Shell } from '../Shell';
+import { loadStories } from '../stories';
+import { BRANDS, useTheme } from '../theme';
+import { Swatches } from './Drafts';
+import { Squares } from './Drafts5';
+import { Pixels } from './pixel';
+import { SCENES } from './scenes';
+import { fill, WORDS, type Words } from './words';
+import './draft6.css';
+
+const NAMES = ['Favorite', 'ShoppingBag', 'Home', 'LocalCafe', 'Mail', 'Bolt'] as const;
+// The icons the site's own frame draws by name: outlined, they stand in for the filled ones.
+const FRAME = [O.Search, O.Palette, O.DarkMode, O.LightMode, O.Menu, O.ArrowBack, O.ArrowForward];
+const SCREENS = pages.filter((p) => p.section === 'Patterns' && p.stories).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+const PARTS = pages.filter((p) => p.section === 'Components' && p.component).length;
+/** A drawing in a brand color of its own. */
+function Drawn({ name, brand, className }: { name: string; brand: string; className?: string }) { return <span className={'di-drawn ' + (className ?? '')} data-brand={brand} data-mode={useTheme().theme.endsWith('-dark') ? 'dark' : 'light'}><Pixels from={SCENES} name={name} /></span>; }
+type Axis = 'radius' | 'density' | 'contrast';
+
+/** The settings the boxes change, on the page's own <html>, for as long as this page is open. */
+function useAxes() {
+  const [axes, setAxes] = React.useState<Partial<Record<Axis, string>>>({});
+  React.useEffect(() => { const d = document.documentElement.dataset; for (const [k, v] of Object.entries(axes)) d[k] = v; return () => { for (const k of Object.keys(axes)) delete d[k]; }; }, [axes]);
+  return { axes, pick: (k: Axis) => (v: string) => setAxes((a) => ({ ...a, [k]: v })) };
+}
+/** Gives the pages framed inside an element the same settings as this one. */
+function useFramed(axes: Partial<Record<Axis, string>>) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => { const el = ref.current!; const go = () => { for (const f of el.querySelectorAll('iframe')) { const d = f.contentDocument?.documentElement; if (d) Object.assign(d.dataset, axes); } }; go(); el.addEventListener('load', go, true); return () => el.removeEventListener('load', go, true); }, [axes]);
+  return ref;
+}
+
+interface BoxProps { className: string; title: string; text: string; brand?: string | undefined; mode: string; seed?: number; control?: React.ReactNode; children: React.ReactNode }
+/** A box: a field of color with something live in it, and under it the name, one line and the switch. */
+function Box({ className, title, text, brand, mode, seed = 1, control, children }: BoxProps) {
+  return <section className={'dj-box ' + className}>
+    <div className="dj-field" {...(brand ? { 'data-brand': brand, 'data-mode': mode } : {})}>{brand && <><Squares seed={seed} /><Squares seed={seed + 3} end /></>}{children}</div>
+    <div className="dj-text"><div><Heading level={2}>{title}</Heading><p>{text}</p></div>{control}</div></section>;
+}
+const Pick = ({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: Array<[string, string]> }) => <SegmentedControl aria-label={label} fullWidth value={value} onValueChange={onChange} options={options.map(([v, l]) => ({ value: v, label: l }))} />;
+
+function Showcase({ t, axes, mode }: { t: Words; mode: string; axes: Partial<Record<Axis, string>> }) {
+  const [path, setPath] = React.useState(() => (SCREENS.find((p) => p.name === 'Product page') ?? SCREENS[0]!).path), [story, setStory] = React.useState('');
+  const [device, setDevice] = React.useState(() => (window.innerWidth < 640 ? 'phone' : 'desktop'));
+  const language = useExampleLanguage(), ref = useFramed(axes), page = SCREENS.find((p) => p.path === path)!;
+  React.useEffect(() => { let live = true; void loadStories(page.stories!).then((all) => { if (live && all[0]) setStory(`${page.id}--${all[0].slug}`); }, () => {}); return () => { live = false; }; }, [page]);
+  const labels: Record<string, string> = { phone: t.phone, tablet: t.tablet, desktop: t.laptop };
+  return <section className="dj-box dj-show">
+    <div className="dj-text"><div><Heading level={2}>{t.show}</Heading><p>{fill(t.showText, SCREENS.length)}</p></div>
+      <div className="dj-show__pick"><Select aria-label={t.screen} value={path} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPath(e.target.value)} options={SCREENS.map((p) => ({ value: p.path, label: p.name }))} /><Pick label={t.width} value={device} onChange={setDevice} options={DEVICES.map((d) => [d.value, labels[d.value] ?? d.label])} /></div></div>
+    <div className="dj-field" data-brand="amber" data-mode={mode}><Squares seed={5} /><Squares seed={8} end /><div ref={ref} className="dj-stage" style={{ maxInlineSize: DEVICES.find((d) => d.value === device)!.width }}><Drawn className="dj-perch" name="chameleon" brand="amber" />{story && <Screen key={story + language.id} story={story} device={DEVICES.find((d) => d.value === device)!} language={language} title={page.name + ', an example page'} address={'acme.example/' + page.path.split('/').pop()} />}</div></div>
+  </section>;
+}
+
+export function DraftJ() {
+  const { theme, brand, set } = useTheme(), mode = theme.endsWith('-dark') ? 'dark' : 'light';
+  const { axes, pick } = useAxes(), [outline, setOutline] = React.useState(false);
+  const language = useExampleLanguage(), spoken = WORDS[language.id], t = spoken ?? WORDS.en!;
+  const more = axes.contrast ?? (window.matchMedia('(prefers-contrast: more)').matches ? 'more' : 'normal');
+  const set4 = outline ? O : F, offered = ['en', 'id', 'ja', 'ar', ...(spoken ? [] : [language.id])];
+  const doors: Array<[string, string, string, string, string]> = [
+    [t.foundations, t.foundationsText, '/foundations', 'foundations', 'yellow'],
+    [t.components, fill(t.componentsText, PARTS), '/components', 'components', 'orange'],
+    [t.patterns, fill(t.patternsText, SCREENS.length), '/patterns', 'patterns', 'sky'],
+  ];
+  return <SerupaProvider {...(outline ? { icons: FRAME } : {})}><Shell>
+    <SerupaProvider locale={language.locale} {...(language.labels ? { labels: language.labels } : {})}><div className="dj" {...(spoken ? langProps(language) : {})}>
+      <header className="dj-box dj-hero"><Squares seed={2} end /><div className="dj-hero__words"><Heading level={1}>{t.by}</Heading><p>{fill(t.intro, PARTS)}</p>
+        <div className="dj-go"><span data-theme={brand + '-light'}><Button href="/components" size="lg" variant="secondary">{t.see}</Button></span><RouterLink href="/about">{t.story}</RouterLink></div></div>
+        <div className="di-layers" dir="ltr"><Drawn className="dj-top" name="chameleon" brand={brand} />{([['layerPhone', brand], ['layerButton', 'orange'], ['layerSwitch', 'emerald'], ['layerCalendar', 'rose'], ['layerRating', 'amber'], ['layerMessage', 'violet']] as const).map(([n, b]) => <Drawn key={n} name={n} brand={b} />)}</div></header>
+      <Box className="dj-color" title={t.color} text={fill(t.colorText, BRANDS.length)} mode={mode}><div className="dj-branch"><Squares seed={12} /><Drawn name="chameleon" brand={brand} /></div><Swatches className="di-sw" /></Box>
+      <Box className="dj-mode" title={t.mode} text={t.modeText} mode={mode} control={<Pick label={t.mode} value={mode} onChange={(v) => set({ mode: v as 'light' | 'dark' })} options={[['light', t.light], ['dark', t.dark]]} />}><Drawn name={mode === 'dark' ? 'lampOn' : 'lampOff'} brand="amber" /></Box>
+      <Box className="dj-icons" title={t.icons} text={t.iconsText} brand="emerald" seed={9} mode={mode} control={<Pick label={t.icons} value={outline ? 'outline' : 'fill'} onChange={(v) => setOutline(v === 'outline')} options={[['fill', t.filled], ['outline', t.outlined]]} />}><div className="dj-ink"><Drawn name={outline ? 'stampOutline' : 'stampFill'} brand="sky" /><div className="dj-glyphs" data-theme={theme} aria-hidden="true">{NAMES.map((n) => <span key={n}><Icon icon={set4[n]} /></span>)}</div></div></Box>
+      <Box className="dj-lang" title={t.language} text={fill(t.languageText, languages().length)} brand="rose" seed={4} mode={mode} control={<Pick label={t.language} value={language.id} onChange={pickLanguage} options={offered.map((l) => [l, l === 'en' ? languageName(l) : l === 'id' ? 'Indonesia' : ownName(l)])} />}>
+        <div className="dj-world"><Drawn name="globe" brand="sky" /><div className="dj-piece" data-theme={theme} {...langProps(language)}><Calendar key={language.id} defaultValue={new Date(2026, 11, 22)} defaultMonth={new Date(2026, 11, 22)} /></div></div></Box>
+      <Box className="dj-round" title={t.round} text={t.roundText} brand="violet" seed={6} mode={mode} control={<Pick label={t.round} value={axes.radius ?? 'default'} onChange={pick('radius')} options={[['sharp', t.sharp], ['default', t.standard], ['round', t.soft]]} />}><Drawn name={axes.radius === 'sharp' ? 'diceSharp' : axes.radius === 'round' ? 'diceRound' : 'diceDefault'} brand="rose" /></Box>
+      <Box className="dj-density" title={t.density} text={t.densityText} brand="sky" seed={7} mode={mode} control={<Pick label={t.density} value={axes.density ?? 'comfortable'} onChange={pick('density')} options={[['comfortable', t.roomy], ['compact', t.compact]]} />}><Drawn name={axes.density === 'compact' ? 'shelfFull' : 'shelfRoomy'} brand="orange" /></Box>
+      <Box className="dj-contrast" title={t.contrast} text={t.contrastText} brand="orange" seed={3} mode={mode} control={<Pick label={t.contrast} value={more} onChange={pick('contrast')} options={[['normal', t.standard], ['more', t.high]]} />}><Drawn name={more === 'more' ? 'chartClear' : 'chartFaint'} brand="blue" /></Box>
+      <Showcase mode={mode} t={t} axes={axes} />
+      {doors.map(([l, text, to, art, b], i) => <RouterLink key={to} href={to} className="dj-box dj-door"><span className="dj-field" data-brand={b} data-mode={mode}><Squares seed={11 + i} /><Squares seed={14 + i} end /><Drawn name={art} brand={['violet', 'blue', 'rose'][i]!} /></span><span className="dj-text"><span><b>{l}</b><span>{text}</span></span></span></RouterLink>)}
+    </div></SerupaProvider></Shell></SerupaProvider>;
+}

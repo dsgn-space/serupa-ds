@@ -9,7 +9,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { PROJECT, read, report, done } from './lib.mjs';
 import { parseChangeset } from '../changesets.mjs';
-import { removeProp, COMPONENT_TOKENS_REMOVED_16, DEPTH_TOKENS_16, EASINGS_16, EASINGS_NEAREST_16, migrate, MOTION_TOKENS_16, packageNameChange, TOKENS_15, TOKENS_20, TOKENS_21, SPLIT_21, REMOVED_21, TRANSFORMS, transformsAfter } from '../../bin/serupa-migrate.mjs';
+import { removeProp, COMPONENT_TOKENS_REMOVED_16, DEPTH_TOKENS_16, EASINGS_16, EASINGS_NEAREST_16, migrate, MOTION_TOKENS_16, packageNameChange, TOKENS_15, TOKENS_20, TOKENS_21, SPLIT_21, REMOVED_21, SCALES_21, TRANSFORMS, transformsAfter } from '../../bin/serupa-migrate.mjs';
 import { majorsIn, nextMajor, upcomingMajor } from '../../docs/upgrades.ts';
 
 const R = [];
@@ -141,6 +141,15 @@ one('15.0.0: a migration note naming `--border-raised` in its own code span keep
   t('every color token name 20.0.0 gave is a token in 21.0.0 or one serupa-migrate renames', !lost.length, lost.join(', '));
   const left = Object.keys(TOKENS_21).filter((a) => !again.includes(a) && new RegExp(`(?<![\\w-])--${a}(?![\\w-])`).test(css));
   t('the component CSS reads none of the color token names 21.0.0 renamed', !left.length, left.join(', '));
+}
+// 21.0.0 removes the scales nothing reads: none of them is a token any more, and serupa-migrate writes each value in place.
+{
+  const all = new Set(Object.values(JSON.parse(read('tokens.json'))).flatMap((g) => (Array.isArray(g?.tokens) ? g.tokens.map((x) => x.name) : [])));
+  const still = Object.entries(SCALES_21).flatMap(([s, steps]) => Object.keys(steps).map((k) => `${s}-${k}`)).filter((n) => all.has(n));
+  t('the scale steps 21.0.0 removed are gone from tokens.json', !still.length, still.join(', '));
+  one('21.0.0: a removed scale step becomes the value it held; a step that stays, a step the file sets itself, and a longer name are left',
+    '.a { rotate: var(--rotate-45); scale: var(--scale-95) var(--scale-105); filter: blur(var(--blur-md)); columns: var(--columns-3xs); zoom: var(--my-zoom-50); } :root { --tab-4: 6; } .b { tab-size: var(--tab-4); }',
+    '.a { rotate: 45deg; scale: var(--scale-95) 105%; filter: blur(12px); columns: 16rem; zoom: var(--my-zoom-50); } :root { --tab-4: 6; } .b { tab-size: var(--tab-4); }', 'a.css', 21, '20.0.0');
 }
 one('20.0.0: a color token read, set by a theme of the project\'s own, or referenced, takes its new name; a longer name that ends the same is left', '.a { color: var(--primary-text); background: var(--surface-muted); border-color: var(--my-primary); } :root { --primary: #0f766e; } {"$value": "{color.surface-overlay}"}', '.a { color: var(--text-brand); background: var(--surface-sunken); border-color: var(--my-primary); } :root { --surface-brand: #0f766e; } {"$value": "{color.surface-raised}"}', 'x.css', 20);
 one('20.0.0: the utility classes take the new names, with their variants and opacity; a name in its own code span is left', '<div className="bg-primary hover:bg-primary-hover text-danger-text md:border-border-control/50" /> `bg-primary`', '<div className="bg-surface-brand hover:bg-surface-brand-hover text-text-danger md:border-border-strong/50" /> `bg-primary`', 'a.tsx', 20, '19.0.0');

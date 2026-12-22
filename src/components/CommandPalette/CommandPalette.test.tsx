@@ -209,6 +209,17 @@ describe('CommandPalette', () => {
     });
   });
 
+  test('closed, its commands aren\'t on the page: they are drawn when it first opens, with the first highlighted, and stay as it closes', async () => {
+    const page = (open: boolean) => <CommandPalette id="p" open={open} onOpenChange={() => {}} commands={COMMANDS} />;
+    const screen = await render(page(false));
+    expect([options().length, field().hasAttribute('aria-activedescendant')]).toEqual([0, false]);
+    await screen.rerender(page(true));
+    expect([labels().length, activeLabel()]).toEqual([5, 'Home']);
+    await screen.rerender(page(false));
+    await expect.poll(() => isOpen('p')).toBe(false);
+    expect(options().length).toBe(5);
+  });
+
   test('Ctrl+K (⌘K on Apple devices), or its hotkey, opens it from anywhere; each opening starts empty; hotkey false turns it off', async () => {
     const page = (hotkey?: string[] | false) => <SerupaProvider platform="other"><button id="b">B</button><CommandPalette id="p" commands={COMMANDS} hotkey={hotkey} /></SerupaProvider>;
     const screen = await render(page());

@@ -1,31 +1,5 @@
 {
-  "$description": "Tokens the W3C Design Tokens format (2025.10) has no type for yet: degrees, em, percentages of a box, viewport units, keywords, CSS shorthands, and text shadows (the shadow type in the format always has a spread, which CSS text-shadow does not allow). Use the CSS value as-is.",
-  "shadow": {
-    "text-shadow-2xs": {
-      "css": "0px 1px 0px rgb(0 0 0 / 0.15)",
-      "description": "`text-shadow-2xs`. Crisp edge on small text over images."
-    },
-    "text-shadow-xs": {
-      "css": "0px 1px 1px rgb(0 0 0 / 0.2)",
-      "description": "`text-shadow-xs`. Text over busy backgrounds."
-    },
-    "text-shadow-sm": {
-      "css": "0px 1px 0px rgb(0 0 0 / 0.075), 0px 1px 1px rgb(0 0 0 / 0.075), 0px 2px 2px rgb(0 0 0 / 0.075)",
-      "description": "`text-shadow-sm`. Headings over photos."
-    },
-    "text-shadow-md": {
-      "css": "0px 1px 1px rgb(0 0 0 / 0.1), 0px 1px 2px rgb(0 0 0 / 0.1), 0px 2px 4px rgb(0 0 0 / 0.1)",
-      "description": "`text-shadow-md`. Large display text."
-    },
-    "text-shadow-lg": {
-      "css": "0px 1px 2px rgb(0 0 0 / 0.1), 0px 3px 2px rgb(0 0 0 / 0.1), 0px 4px 8px rgb(0 0 0 / 0.1)",
-      "description": "`text-shadow-lg`. Hero text."
-    },
-    "text-shadow-none": {
-      "css": "none",
-      "description": "`text-shadow-none`. Removes a text shadow."
-    }
-  },
+  "$description": "Tokens the W3C Design Tokens format (2025.10) has no type for yet: em, percentages of a box, viewport units, keywords and CSS shorthands. Use the CSS value as-is.",
   "typography": {
     "tracking-tighter": {
       "css": "-0.05em",
@@ -344,94 +318,6 @@
     "grid-auto-fr": {
       "css": "minmax(0, 1fr)",
       "description": "`auto-cols-fr` / `auto-rows-fr`, and each track of `grid-cols-<n>` / `grid-rows-<n>`."
-    }
-  },
-  "filters": {
-    "hue-rotate-0": {
-      "css": "0deg",
-      "description": "`hue-rotate-0`, `-hue-rotate-0`, `backdrop-hue-rotate-0`."
-    },
-    "hue-rotate-15": {
-      "css": "15deg",
-      "description": "`hue-rotate-15`, `-hue-rotate-15`, `backdrop-hue-rotate-15`."
-    },
-    "hue-rotate-30": {
-      "css": "30deg",
-      "description": "`hue-rotate-30`, `-hue-rotate-30`, `backdrop-hue-rotate-30`."
-    },
-    "hue-rotate-60": {
-      "css": "60deg",
-      "description": "`hue-rotate-60`, `-hue-rotate-60`, `backdrop-hue-rotate-60`."
-    },
-    "hue-rotate-90": {
-      "css": "90deg",
-      "description": "`hue-rotate-90`, `-hue-rotate-90`, `backdrop-hue-rotate-90`."
-    },
-    "hue-rotate-180": {
-      "css": "180deg",
-      "description": "`hue-rotate-180`, `-hue-rotate-180`, `backdrop-hue-rotate-180`."
-    }
-  },
-  "transforms": {
-    "rotate-0": {
-      "css": "0deg",
-      "description": "`rotate-0`, `-rotate-0`, `rotate-x-0`, `rotate-y-0`, `rotate-z-0`."
-    },
-    "rotate-1": {
-      "css": "1deg",
-      "description": "`rotate-1`, `-rotate-1`, `rotate-x-1`, `rotate-y-1`, `rotate-z-1`."
-    },
-    "rotate-2": {
-      "css": "2deg",
-      "description": "`rotate-2`, `-rotate-2`, `rotate-x-2`, `rotate-y-2`, `rotate-z-2`."
-    },
-    "rotate-3": {
-      "css": "3deg",
-      "description": "`rotate-3`, `-rotate-3`, `rotate-x-3`, `rotate-y-3`, `rotate-z-3`."
-    },
-    "rotate-6": {
-      "css": "6deg",
-      "description": "`rotate-6`, `-rotate-6`, `rotate-x-6`, `rotate-y-6`, `rotate-z-6`."
-    },
-    "rotate-12": {
-      "css": "12deg",
-      "description": "`rotate-12`, `-rotate-12`, `rotate-x-12`, `rotate-y-12`, `rotate-z-12`."
-    },
-    "rotate-45": {
-      "css": "45deg",
-      "description": "`rotate-45`, `-rotate-45`, `rotate-x-45`, `rotate-y-45`, `rotate-z-45`."
-    },
-    "rotate-90": {
-      "css": "90deg",
-      "description": "`rotate-90`, `-rotate-90`, `rotate-x-90`, `rotate-y-90`, `rotate-z-90`. Quarter turns."
-    },
-    "rotate-180": {
-      "css": "180deg",
-      "description": "`rotate-180`, `-rotate-180`, `rotate-x-180`, `rotate-y-180`, `rotate-z-180`. Chevrons and expand icons."
-    },
-    "skew-0": {
-      "css": "0deg",
-      "description": "`skew-0`, `-skew-0`, `skew-x-0`, `skew-y-0`."
-    },
-    "skew-1": {
-      "css": "1deg",
-      "description": "`skew-1`, `-skew-1`, `skew-x-1`, `skew-y-1`."
-    },
-    "skew-2": {
-      "css": "2deg",
-      "description": "`skew-2`, `-skew-2`, `skew-x-2`, `skew-y-2`."
-    },
-    "skew-3": {
-      "css": "3deg",
-      "description": "`skew-3`, `-skew-3`, `skew-x-3`, `skew-y-3`."
-    },
-    "skew-6": {
-      "css": "6deg",
-      "description": "`skew-6`, `-skew-6`, `skew-x-6`, `skew-y-6`."
-    },
-    "skew-12": {
-      "css": "12deg",
-      "description": "`skew-12`, `-skew-12`, `skew-x-12`, `skew-y-12`."
     }
   },
   "transitions": {

@@ -118,7 +118,10 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
   const [active, setActive] = React.useState(0);
   // Each opening starts at the top of the list, from an empty field unless the app holds what's in it (query).
   const [was, setWas] = React.useState(open);
-  if (was !== open) { setWas(open); if (open) { if (!queryControlled) setOwnQuery(''); setActive(0); } }
+  // The list is drawn from the first opening on, not with the page: closed, hundreds of commands nobody sees made the
+  // page around it slow to start on a phone. It stays once drawn, so closing doesn't empty it on the way out.
+  const [drawn, setDrawn] = React.useState(open);
+  if (was !== open) { setWas(open); if (open) { setDrawn(true); if (!queryControlled) setOwnQuery(''); setActive(0); } }
   // A new search, typed or set by the app (a filter tab, a reset), starts at its best match.
   const [seenQuery, setSeenQuery] = React.useState(query);
   if (seenQuery !== query) { setSeenQuery(query); setActive(0); }
@@ -161,7 +164,7 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
   const optId = (r: Row) => base + '-opt-' + r.i;
   const list = React.useRef<HTMLDivElement | null>(null);
   const field = React.useRef<HTMLInputElement | null>(null);
-  const currentId = current ? optId(current) : null;
+  const currentId = drawn && current ? optId(current) : null;
   React.useEffect(() => {
     if (!open || !currentId || !list.current) return;
     const el = list.current.querySelector<HTMLElement>('#' + currentId);
@@ -233,7 +236,7 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
         aria-controls={base + '-field'} onMouseDown={(e) => e.preventDefault()} onClick={clear} /> : null}
       </div>
       <div ref={list} id={base + '-list'} role="listbox" aria-label={labels.commandPalette} aria-busy={loading || undefined} className="srp-command-palette__list">
-        {groups.map(([name, rs], g) => (
+        {drawn && groups.map(([name, rs], g) => (
           <div key={name} role="group" aria-labelledby={base + '-g' + g} className="srp-command-palette__group">
             <div id={base + '-g' + g} role="presentation" className="srp-command-palette__heading">{name}</div>
             {rs.map((r) => <Option key={r.c.id} r={r} id={optId(r)} on={current === r} query={query} act={act} />)}

@@ -1199,7 +1199,7 @@
 
 /* ---------------------------------------------------------------
    Backgrounds: Background utilities.
-   Colors are the role colors (bg-bg-raised, bg-accent), white and black; the surface and field names before 21.0.0 (bg-surface) are gone; the other old names still work until 22.0.0.
+   Colors are the role colors (bg-bg-raised, bg-accent), white and black; the surface and field names before 21.0.0 (bg-surface) and the other old names are gone.
    --------------------------------------------------------------- */
 
 /* background-attachment */

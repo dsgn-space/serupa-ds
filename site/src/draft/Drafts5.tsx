@@ -27,11 +27,11 @@ const useMode = () => (useTheme().theme.endsWith('-dark') ? 'dark' : 'light');
 const Words = ({ title, art, brand, children }: { title: string; art?: string; brand?: string; children: React.ReactNode }) => <div className="di-words">{art && <Drawn name={art} brand={brand!} />}<div><Heading level={2}>{title}</Heading><p>{children}</p></div></div>;
 
 /** A drawing in a brand color of its own. */
-function Drawn({ name, brand, className }: { name: string; brand: string; className?: string }) { return <span className={'di-drawn ' + (className ?? '')} data-brand={brand} data-mode={useMode()}><Pixels from={OBJECTS} name={name} /></span>; }
+export function Drawn({ name, brand, className }: { name: string; brand: string; className?: string }) { return <span className={'di-drawn ' + (className ?? '')} data-brand={brand} data-mode={useMode()}><Pixels from={OBJECTS} name={name} /></span>; }
 
 const S = 44, hash = (x: number, y: number, s: number) => { const v = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); };
 /** Squares gathered in one corner, a few of them darker, over the field's color. */
-function Squares({ seed, end }: { seed: number; end?: boolean }) {
+export function Squares({ seed, end }: { seed: number; end?: boolean }) {
   const cells: React.ReactNode[] = [];
   for (let y = 0; y < 12; y++) for (let x = 0; x < 16; x++) { const v = hash(x, y, seed); if (v > Math.max(0, 0.78 - (x + y * 1.3) * 0.085)) continue; cells.push(<rect key={x + '-' + y} x={x * S} y={y * S} width={S} height={S} className={v < 0.16 ? 'di-sq--deep' : v < 0.4 ? 'di-sq--pale' : 'di-sq'} />); }
   return <svg className={'di-squares' + (end ? ' di-squares--end' : '')} width={16 * S} height={12 * S} aria-hidden="true">{cells}</svg>;

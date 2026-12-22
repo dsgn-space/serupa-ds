@@ -7,6 +7,7 @@ import { Field } from '../../src/components/Field/Field';
 import { Heading } from '../../src/components/Heading/Heading';
 import { SegmentedControl } from '../../src/components/SegmentedControl/SegmentedControl';
 import { Select } from '../../src/components/Select/Select';
+import { ENGLISH, languageName, languages, ownName, pickLanguage, useExampleLanguage } from './language';
 import { pages } from './pages';
 import { DEVICES, Screen } from './Screen';
 import { Shell } from './Shell';
@@ -23,6 +24,7 @@ export function Showcase() {
   // The server's HTML has the laptop: the first render draws it too, so taking it over matches, then a phone swaps.
   const [device, setDevice] = React.useState('desktop');
   React.useLayoutEffect(() => { if (window.innerWidth < 640) setDevice('phone'); }, []);
+  const language = useExampleLanguage();
   const page = SCREENS.find((p) => p.path === path) ?? FIRST;
   React.useEffect(() => { document.title = 'Showcase · Serupa'; window.scrollTo(0, 0); }, []);
   React.useEffect(() => {
@@ -46,6 +48,7 @@ export function Showcase() {
         <Field label="Screen"><Select value={page.path} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPath(e.target.value)} options={SCREENS.map((p) => ({ value: p.path, label: p.name }))} /></Field>
         <Field label="State"><Select value={slug} disabled={states.length < 2} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setSlug(e.target.value)} options={states.length ? states.map((s) => ({ value: s.slug, label: s.name })) : [{ value: '', label: 'Loading' }]} /></Field>
         <Field label="Width"><SegmentedControl value={device} onValueChange={setDevice} options={DEVICES.map((d) => ({ value: d.value, label: d.label }))} /></Field>
+        <Field label="Language"><Select value={language.id} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => pickLanguage(e.target.value)} options={languages().map((l) => ({ value: l, label: l === ENGLISH.id ? languageName(l) : `${languageName(l)} (${ownName(l)})` }))} /></Field>
       </div>
       <section aria-labelledby="showcase-screen" className="site-showcase__stage">
         <div className="site-showcase__about">
@@ -59,7 +62,7 @@ export function Showcase() {
             <Button variant="ghost" size="sm" href={page.path}>Read its guide</Button>
           </div>
         </div>
-        {state && <Screen key={`${page.id}--${state.slug}`} story={`${page.id}--${state.slug}`} device={DEVICES.find((d) => d.value === device)} title={`${page.name}${state ? `, ${state.name}` : ''}: an example screen`}
+        {state && <Screen language={language} key={`${page.id}--${state.slug}`} story={`${page.id}--${state.slug}`} device={DEVICES.find((d) => d.value === device)} title={`${page.name}${state ? `, ${state.name}` : ''}: an example screen`}
           address={`acme.example/${page.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} />}
       </section>
     </div>
