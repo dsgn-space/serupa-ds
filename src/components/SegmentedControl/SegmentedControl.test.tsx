@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, forcedColors, press, withMotion, disabledLook } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, forcedColors, layered, press, withMotion, disabledLook } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { SegmentedControl, type SegmentedControlOption } from './SegmentedControl';
 
@@ -429,6 +429,32 @@ describe('SegmentedControl', () => {
       await expect.poll(() => ind.hasAttribute('data-slide')).toBe(false);
       expect(off('sl')).toEqual([0, 0]);
     });
+  });
+  test('the selection keeps its own outline while it slides: the hairline over its own fill, as at rest, not over the track (which drew it darker), in every theme', async () => {
+    const root = document.documentElement, got: string[] = [];
+    try {
+      for (const th of THEMES) {
+        root.setAttribute('data-theme', th);
+        await withMotion(async () => {
+          const r = await render(<SegmentedControl id="ol" aria-label="View" options={[{ value: 'a', label: 'Day' }, { value: 'b', label: 'Week' }]} defaultValue="a" />);
+          await new Promise(requestAnimationFrame);
+          const ind = el('ol').firstElementChild as HTMLElement, track = css(el('ol')).backgroundColor;
+          // A border is drawn over its box's own background (background-clip: border-box), so at rest the outline
+          // shows as the hairline over the selection's fill, over the track.
+          const rest = layered(layered(css(ind).borderTopColor, css(ind).backgroundColor), track);
+          items('ol')[1]!.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }));
+          await expect.poll(() => ind.hasAttribute('data-slide')).toBe(true);
+          // Sliding, the outline is the border layer (::before) where the surface layer (::after) leaves it showing.
+          const b = getComputedStyle(ind, '::before'), top = /^linear-gradient\((rgba?\([^)]*\)|color\([^)]*\))/.exec(b.backgroundImage)?.[1];
+          const sliding = layered(top ? layered(top, b.backgroundColor) : b.backgroundColor, track);
+          const round = (c: string) => c.replace(/[\d.]+/g, (n) => String(Math.round(parseFloat(n) * 100) / 100));
+          if (round(sliding) !== round(rest)) got.push(`${th}: ${sliding} sliding, ${rest} at rest`);
+          await expect.poll(() => ind.hasAttribute('data-slide')).toBe(false);
+          await r.unmount();
+        });
+      }
+    } finally { root.setAttribute('data-theme', 'blue-light'); }
+    expect(got).toEqual([]);
   });
   test('the selection keeps its own shadow while it slides, so the shadow does not pop in once it lands (brand-tinted shadows too)', async () => {
     const root = document.documentElement;
