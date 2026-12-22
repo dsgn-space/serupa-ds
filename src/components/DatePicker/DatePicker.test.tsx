@@ -67,6 +67,21 @@ describe('DatePicker', () => {
     await expect.poll(() => el('dwb').value).toBe('05/12/2026');
   });
 
+  test('open, the field keeps its focus look while focus is in the calendar, and a wrong one keeps its danger color', async () => {
+    await render(<><DatePicker id="look" aria-label="Date" defaultValue={new Date(2026, 5, 17)} /><DatePicker id="bad" aria-label="Wrong" invalid defaultValue={new Date(2026, 5, 17)} /></>);
+    for (const id of ['look', 'bad']) {
+      const field = document.getElementById(id)!, frame = field.closest<HTMLElement>('[data-component="date-picker"]')!;
+      const edge = () => { const s = getComputedStyle(frame); return [s.borderTopColor, s.boxShadow]; };
+      field.focus();
+      const focused = edge();
+      await userEvent.click(frame.querySelector('button')!);
+      // The calendar is in the top layer: focus there is not :focus-within the field.
+      await expect.poll(() => frame.querySelector('[role="dialog"]')!.contains(document.activeElement)).toBe(true);
+      expect(edge()).toEqual(focused);
+      await userEvent.keyboard('{Escape}');
+    }
+  });
+
   test('the box says data-state open while the calendar is open, closed otherwise (G11, ADR 0012)', async () => {
     await render(<DatePicker id="ds" aria-label="Due" locale="en-US" />);
     const box = () => el('ds').closest<HTMLElement>('[data-component="date-picker"]')!;

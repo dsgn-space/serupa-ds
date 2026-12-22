@@ -62,6 +62,7 @@
 }
 /* Show more is underlined as a link is (1px, 2px below the words, softer than the text), and answers a pointer as one does: the underline takes the full color. */
 @media (hover: hover) { .srp-tag-group__more:hover { text-decoration-color: currentColor; } }
+.srp-tag-group__more:active { text-decoration-color: currentColor; }   /* held: on a touch screen, the only sign the press landed */
 .srp-tag-group__more { transition: color var(--motion-hover) var(--ease-move), text-decoration-color var(--motion-hover) var(--ease-move); }   /* fades as a Link does */
 @media (prefers-reduced-motion: reduce) { .srp-tag-group__more { transition: none; } }
 .srp-tag-group__more:focus-visible { outline: var(--focus-ring-width) solid var(--tag-group-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }

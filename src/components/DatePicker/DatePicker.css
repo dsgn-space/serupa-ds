@@ -8,6 +8,12 @@
 /* The calendar button is an InputAction (Input's button inside the box), 4px from its edge; this picker's tokens still
    set its colors and focus ring. */
 .srp-date-picker, .srp-date-range-picker { --input-actions-inset: var(--spacing-1); --input-action: var(--date-picker-button, var(--fg-tertiary)); --input-action-hover: var(--date-picker-button-hover, var(--fg)); --input-action-bg-hover: var(--date-picker-button-bg-hover, var(--fill-secondary)); --input-action-bg-pressed: var(--date-picker-button-bg-pressed, var(--fill)); --input-action-focus-ring: var(--date-picker-focus-ring, var(--srp-focus-ring, var(--fg-accent))); }
+/* Open, the field keeps the focus look while focus is in the calendar, as PeriodPicker's and CascadeSelect's do, so it
+   shows which field the calendar belongs to. */
+:is(.srp-date-picker, .srp-date-range-picker)[data-state="open"] {
+  transition-duration: var(--duration-0); border-color: var(--srp-input-ring);
+  box-shadow: 0 0 0 var(--input-border-width, var(--border-width-1)) var(--srp-input-ring); outline: var(--focus-ring-width) solid transparent; outline-offset: var(--spacing-0);
+}
 .srp-date-picker__popup {
   box-sizing: border-box; position: fixed; inset: auto; z-index: var(--date-picker-z-index, var(--z-popover));
   margin: var(--spacing-0); padding: var(--date-picker-popup-padding, var(--spacing-3));

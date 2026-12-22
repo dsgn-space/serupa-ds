@@ -69,6 +69,7 @@
 }
 .srp-chat-message__reasoning-toggle::-webkit-details-marker { display: none; }
 @media (hover: hover) { .srp-chat-message__reasoning-toggle:hover { color: var(--chat-text, var(--fg)); } }
+.srp-chat-message__reasoning-toggle:active { color: var(--chat-text, var(--fg)); }   /* held: on a touch screen, the only sign the press landed */
 .srp-chat-message__reasoning-toggle { transition: color var(--motion-hover) var(--ease-move); }   /* fades as a Link does */
 @media (prefers-reduced-motion: reduce) { .srp-chat-message__reasoning-toggle { transition: none; } }
 .srp-chat-message__reasoning-toggle:focus-visible { outline: var(--focus-ring-width) solid var(--chat-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
@@ -117,6 +118,7 @@
   background: var(--chat-citation-bg, var(--bg-raised)); --surface-behind: var(--chat-citation-bg, var(--bg-raised)); color: var(--chat-text, var(--fg)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); text-decoration: none;
 }
 @media (hover: hover) { .srp-chat-citation:hover .srp-chat-citation__source { text-decoration: underline; } }
+.srp-chat-citation:active .srp-chat-citation__source { text-decoration: underline; }   /* held: on a touch screen, the only sign the press landed */
 .srp-chat-citation:focus-visible { outline: var(--focus-ring-width) solid var(--chat-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-chat-citation__index { font-weight: var(--font-semibold); font-variant-numeric: tabular-nums; }
 .srp-chat-citation__source { min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

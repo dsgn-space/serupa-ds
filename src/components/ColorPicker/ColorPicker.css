@@ -29,6 +29,7 @@
 /* Pointed at, a swatch not yet picked shows a ring in border-strong where the picked one's ring goes, so the
    pointer gets an answer before the press, as other controls give. */
 @media (hover: hover) { .srp-color-picker:not([data-readonly]) .srp-color-picker__swatch:hover:not([data-checked], :disabled) { outline: var(--outline-width-2) solid var(--color-picker-ring-hover, var(--border-strong)); outline-offset: var(--outline-width-2); } }
+.srp-color-picker:not([data-readonly]) .srp-color-picker__swatch:active:not([data-checked], :disabled) { outline: var(--outline-width-2) solid var(--color-picker-ring-hover, var(--border-strong)); outline-offset: var(--outline-width-2); }   /* held: on a touch screen, the only sign the press landed */
 .srp-color-picker__swatch:focus-visible { outline: var(--focus-ring-width) solid var(--color-picker-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-color-picker__check { font-size: var(--srp-cp-check); }
 /* With contrastWith: a swatch under minContrast is struck through (in its check color), so it's seen before it's picked. */
