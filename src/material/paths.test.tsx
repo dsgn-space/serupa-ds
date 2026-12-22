@@ -54,4 +54,26 @@ describe('Material Symbol paths', () => {
       expect(at(smooth)).toEqual(at(full));
     } finally { svg.remove(); }
   });
+
+  // Compares what is drawn, not the path data: an outline whose hole is filled by a contour of its own is different
+  // data and the same picture.
+  test('every outlined icon is drawn differently from its filled one, and the open ones have an open middle', () => {
+    const S = 48, g = new OffscreenCanvas(S, S).getContext('2d', { willReadFrequently: true })!;
+    const draw = (d: string) => {
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, S, S);
+      g.setTransform(S / 960, 0, 0, S / 960, 0, S);   // viewBox 0 -960 960 960
+      g.fill(new Path2D(d));
+      return g.getImageData(0, 0, S, S).data;
+    };
+    const ink = (d: string) => { const px = draw(d); let n = 0; for (let i = 3; i < px.length; i += 4) n += px[i]! / 255; return n; };
+    const differs = (a: string, b: string) => { const p = draw(a), q = draw(b); let n = 0; for (let i = 3; i < p.length; i += 4) if (Math.abs(p[i]! - q[i]!) > 64) n++; return n; };
+    const f = filled as unknown as Record<string, IconData>, o = outlined as unknown as Record<string, IconData>;
+    const own = Object.keys(o).filter((k) => o[k] !== f[k]);
+    expect(own.length).toBeGreaterThan(2000);
+    // Five of the 2,304 pixels: less is the font's rounding, and such an icon is re-exported from the filled set.
+    const same = own.filter((k) => differs(o[k]!.d, f[k]!.d) < 5);
+    expect([same.length, same.slice(0, 5)]).toEqual([0, []]);
+    const solid = ['Home', 'Favorite', 'Mail', 'Settings', 'Bookmark', 'Schedule', 'RadioButtonUnchecked'].filter((k) => ink(o[k]!.d) > ink(f[k]!.d) * 0.85);
+    expect(solid).toEqual([]);
+  });
 });
