@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn, omit } from '../../internal/cn';
+import { cn, hasContent, omit } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { useSettings } from '../../internal/provider';
 import { characterKey, current, none, on, parse, setSingleKeys, singleKeysOn, useShortcut, watch } from '../../internal/shortcuts';
@@ -61,7 +61,7 @@ function KeyboardShortcutsRender({ ref, ...props }: KeyboardShortcutsProps & Rea
   }
   return (
     <Dialog {...rest} ref={ref} className={cn('srp-keyboard-shortcuts', props.className)}
-      title={props.title != null ? props.title : labels.keyboardShortcuts} open={open} onOpenChange={change}
+      title={hasContent(props.title) ? props.title : labels.keyboardShortcuts} open={open} onOpenChange={change}
       footer={hasSingle ? <Switch className="srp-keyboard-shortcuts__single" checked={singleKeys} onCheckedChange={setSingleKeys}
         description={labels.singleKeyHint}>{labels.singleKeyShortcuts}</Switch> : undefined}>
       {[...groups].map(([name, items]) => (

@@ -213,3 +213,12 @@ describe('Timeline orientation="horizontal" (RU12)', () => {
     expect(heights()).toEqual(busy);
   });
 });
+
+
+describe('an empty title', () => {
+  test("'' or false is no title: the event draws as one without a title, with no empty line for it", async () => {
+    const r = await render(<Timeline aria-label="Order history"><TimelineItem id="none">Two items.</TimelineItem><TimelineItem id="empty" title="">Two items.</TimelineItem><TimelineItem id="off" title={false}>Two items.</TimelineItem></Timeline>);
+    const parts = (id: string) => r.container.querySelector(`#${id}`)!.querySelectorAll('*').length;
+    expect([parts('empty'), parts('off')]).toEqual([parts('none'), parts('none')]);
+  });
+});

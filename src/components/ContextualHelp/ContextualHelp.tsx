@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn } from '../../internal/cn';
+import { cn, hasContent } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { useSettings } from '../../internal/provider';
 import type { OpenChangeDetails } from '../../internal/openChange';
@@ -46,7 +46,7 @@ function ContextualHelpRender({ ref, ...props }: ContextualHelpProps & React.Ref
   );
   return (
     <Popover {...rest} ref={ref} trigger={trigger} title={title} headingLevel={headingLevel} placement={placement}
-      aria-label={rest['aria-label'] ?? (title == null ? name : undefined)} className={cn('srp-contextual-help', className)}>
+      aria-label={rest['aria-label'] ?? (hasContent(title) ? undefined : name)} className={cn('srp-contextual-help', className)}>
       {children}
     </Popover>
   );
