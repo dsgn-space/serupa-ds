@@ -91,6 +91,7 @@
 .srp-menu__item:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
 .srp-menu__item:focus-visible { box-shadow: inset var(--srp-bar) 0 0 var(--menu-item-indicator, var(--fg)); }
 .srp-menu__item:active:not([aria-disabled="true"], .srp-menu__item--destructive) { background: var(--menu-item-bg-pressed, var(--fill)); }
+@media (hover: none) { .srp-menu__item:active:not([aria-disabled="true"], .srp-menu__item--destructive) { transition: background-color var(--duration-0) var(--delay-200); } }   /* touch: the fill waits, so a finger that starts a scroll here doesn't flash it */
 .srp-menu__item:focus-visible { outline: var(--focus-ring-width) solid transparent; }   /* shows in forced colors */
 /* MenuCheckboxItem and MenuRadioItem: a check before the label, its space kept while unchecked so labels line up. */
 .srp-menu__check { display: inline-flex; flex-shrink: 0; color: var(--menu-item-text, var(--fg)); }
