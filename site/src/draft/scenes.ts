@@ -1,5 +1,6 @@
 // Throwaway: the drawings for the boxes. Each is the thing its setting is about, drawn once for every choice, and a
 // chameleon, who takes the color of whatever it sits on: "serupa" means alike.
+import { GLOBES } from './globes';
 import { OBJECTS } from './objects';
 import { BAYER, chk, lit, paint, paper, shadow, solid, type Tone } from './pixel';
 
@@ -64,12 +65,29 @@ const stamp = (outline: boolean) => paint((box, set) => {
   box(50, 51, 38, 12, 2, shadow); box(48, 40, 38, 18, 3, solid('d')); box(49, 41, 36, 12, 2, lit); box(49, 54, 36, 3, 0, solid('1')); box(60, 22, 14, 20, 3, solid('d')); box(61, 23, 12, 18, 2, solid('2')); box(61, 23, 3, 18, 1, solid('w')); disc(set, 66.5, 15, 11, 'd'); disc(set, 66.5, 15, 10, (x, y) => (x + y < 74 ? 'w' : x + y < 80 && chk(x, y) ? 'w' : x + y > 92 ? '1' : '2'));
 }, 92, 66);
 
-// Language: a globe on its stand.
-const globe = paint((box, set) => {
-  box(20, 63, 36, 6, 3, shadow); box(16, 60, 36, 7, 3, solid('d')); box(17, 61, 34, 3, 1.5, solid('2')); box(31, 53, 6, 9, 0, solid('d')); box(32, 53, 4, 8, 0, solid('2'));
-  for (let i = 0; i <= 60; i++) { const a = -1.25 + i / 60 * 3.3; disc(set, 33 + Math.cos(a) * 28, 30 + Math.sin(a) * 27, 1.9, 'd'); } for (let i = 0; i <= 90; i++) { const a = -1.25 + i / 90 * 3.3; disc(set, 33 + Math.cos(a) * 28, 30 + Math.sin(a) * 27, 0.8, '2'); }
-  const land = (x: number, y: number) => ((x - 24) / 9) ** 2 + ((y - 19) / 6) ** 2 < 1 + Math.sin(x * 1.1) * 0.25 || ((x - 28) / 5) ** 2 + ((y - 37) / 9) ** 2 < 1 + Math.sin(y) * 0.2 || ((x - 45) / 8) ** 2 + ((y - 24) / 8) ** 2 < 1 + Math.cos(x + y) * 0.25 || ((x - 45) / 5) ** 2 + ((y - 41) / 3) ** 2 < 1;
-  disc(set, 33, 30, 24, 'd'); disc(set, 33, 30, 23, (x, y) => { const q = (x - 33 + y - 30) / 46; return land(x, y) ? '3' : q < -0.42 ? 'w' : q < -0.3 ? (chk(x, y) ? 'w' : 'h') : q < 0 ? 'h' : q < 0.12 ? (chk(x, y) ? 'h' : 'l') : q < 0.36 ? 'l' : '#'; });
-}, 68, 70);
+// Localization: a globe on its stand, turned to where the language is spoken.
+const globe = (map: string) => paint((box, set) => {
+  box(28, 80, 38, 6, 3, shadow); box(24, 77, 38, 7, 3, solid('d')); box(25, 78, 36, 3, 1.5, solid('2')); box(40, 68, 6, 11, 0, solid('d')); box(41, 68, 4, 10, 0, solid('2'));
+  for (const [r, t] of [[1.9, 'd'], [0.8, '2']] as const) for (let i = 0; i <= 120; i++) { const a = -1.25 + i / 120 * 3.3; disc(set, 43 + Math.cos(a) * 36.5, 37 + Math.sin(a) * 35.5, r, t); }
+  disc(set, 43, 37, 32.4, 'd');
+  map.split('/').forEach((runs, y) => { let x = 0; for (const [, n, c] of runs.matchAll(/(\d+)(.)/g)) for (let k = 0; k < Number(n); k++, x++) { if (c === '.') continue; const q = (x - 31 + y - 31) / 62; set(12 + x, 6 + y, c === 'x' ? '1' : c === 'l' ? '3' : q < -0.5 ? 'w' : q < -0.38 ? (chk(x, y) ? 'w' : 'h') : q < 0.05 ? 'h' : q < 0.17 ? (chk(x, y) ? 'h' : 'l') : q < 0.42 ? 'l' : '#'); } });
+}, 84, 88);
 
-export const SCENES: Record<string, string[]> = { ...OBJECTS, chameleon, diceSharp: dice(0), diceDefault: dice(8), diceRound: dice(16), shelfRoomy: shelf(false), shelfFull: shelf(true), chartFaint: chart(false), chartClear: chart(true), stampFill: stamp(false), stampOutline: stamp(true), globe };
+// Light and dark: the same window by day and by night.
+const pane = (night: boolean) => paint((box, set) => {
+  box(18, 6, 66, 62, 1, shadow); box(14, 2, 66, 62, 1, solid('d')); box(15, 3, 64, 60, 0, paper); box(19, 7, 56, 52, 0, solid('d'));
+  const sky: Array<Tone> = night ? ['d', 'd', '#', '#'] : ['l', 'h', 'h', 's'];
+  for (let y = 0; y < 50; y++) for (let x = 0; x < 54; x++) { const v = y / 50 * 3, k = Math.floor(v); set(20 + x, 8 + y, sky[v - k > BAYER[(y & 3) * 4 + (x & 3)]! ? k + 1 : k]!); }
+  if (night) { for (const [x, y] of [[26, 14], [34, 24], [30, 35], [44, 12], [40, 33], [52, 31], [69, 14], [66, 34]] as const) { set(x, y, 'w'); } for (const [x, y] of [[38, 17], [70, 27]] as const) for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] as const) set(x + a, y + b, 'w'); for (let y = -8; y <= 8; y++) for (let x = -8; x <= 8; x++) if (x * x + y * y <= 66 && (x - 4) ** 2 + (y + 3) ** 2 > 46) set(59 + x, 21 + y, x + y < -5 ? 'w' : '2'); }
+  else { disc(set, 59, 21, 8, (x, y) => (x + y < 75 ? 'w' : '2')); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; for (const r of [11, 12, 13]) set(Math.round(59 + Math.cos(a) * r), Math.round(21 + Math.sin(a) * r), '2'); } for (const [x, y] of [[25, 18], [40, 31]] as const) { box(x, y, 14, 4, 2, solid('w')); box(x + 3, y - 3, 7, 6, 3, solid('w')); } }
+  // Two hills, and a house with its light on at night.
+  for (let x = 0; x < 54; x++) { const far = 40 + Math.round(5 * Math.sin(x * 0.09 + 2.2)), near = 45 + Math.round(3 * Math.sin(x * 0.12)); for (let y = far; y < 50; y++) set(20 + x, 8 + y, y < near ? (night ? 'd' : y === far ? '2' : '3') : night ? (chk(x, y) ? 'd' : '3') : chk(x, y) && y > near + 1 ? 'd' : '3'); }
+  box(28, 43, 11, 9, 0, solid('d')); box(29, 44, 9, 8, 0, solid(night ? 'l' : 'w')); for (let i = 0; i < 6; i++) box(27 + i, 43 - i, 13 - i * 2, 1, 0, solid('1')); box(32, 46, 3, 4, 0, solid(night ? '2' : 'd'));
+  // The bars of the window, its curtains and the sill with a plant.
+  box(45, 7, 5, 52, 0, solid('d')); box(46, 7, 3, 52, 0, solid('w')); box(19, 33, 56, 4, 0, solid('d')); box(19, 34, 56, 2, 0, solid('w'));
+  for (const side of [0, 1]) for (let y = 0; y < 55; y++) { const w = Math.round(15 - 9 * Math.sin(Math.min(1, y / 40) * Math.PI / 2) + (y > 42 ? (y - 42) * 0.35 : 0)); for (let x = 0; x <= w; x++) set(side ? 79 - x : 14 + x, 5 + y, x === w || y === 54 ? 'd' : x % 4 === 3 ? 'd' : x % 4 === 0 ? 'h' : '1'); }
+  box(8, 1, 78, 5, 2, solid('d')); box(9, 2, 76, 2, 1, solid('2')); box(10, 61, 74, 8, 1, solid('d')); box(11, 62, 72, 4, 0, paper);
+  for (const [a, b] of [[-6, -8], [0, -12], [6, -8], [-3, -4], [4, -4]] as const) { stroke(set, [[66, 53, 1.6], [66 + a, 54 + b, 2.6]], 'd'); } for (const [a, b] of [[-6, -8], [0, -12], [6, -8], [-3, -4], [4, -4]] as const) stroke(set, [[66, 53, 0.8], [66 + a, 54 + b, 1.7]], '3'); box(59, 53, 15, 11, 2, solid('d')); box(60, 54, 13, 9, 1, solid('2')); box(60, 54, 13, 2, 0, solid('w'));
+}, 94, 72);
+
+export const SCENES: Record<string, string[]> = { ...OBJECTS, chameleon, diceSharp: dice(0), diceDefault: dice(8), diceRound: dice(16), shelfRoomy: shelf(false), shelfFull: shelf(true), chartFaint: chart(false), chartClear: chart(true), stampFill: stamp(false), stampOutline: stamp(true), globeEn: globe(GLOBES.en!), globeId: globe(GLOBES.id!), globeJa: globe(GLOBES.ja!), globeAr: globe(GLOBES.ar!), windowDay: pane(false), windowNight: pane(true) };

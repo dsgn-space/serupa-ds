@@ -3,13 +3,18 @@
 import * as React from 'react';
 import { Button } from '../../../src/components/Button/Button';
 import { Calendar } from '../../../src/components/Calendar/Calendar';
+import { Checkbox } from '../../../src/components/Checkbox/Checkbox';
 import { Heading } from '../../../src/components/Heading/Heading';
 import { Icon } from '../../../src/components/Icon/Icon';
+import { Radio, RadioGroup } from '../../../src/components/Radio/Radio';
 import { SegmentedControl } from '../../../src/components/SegmentedControl/SegmentedControl';
 import { Select } from '../../../src/components/Select/Select';
+import { Slider } from '../../../src/components/Slider/Slider';
+import { Switch } from '../../../src/components/Switch/Switch';
+import { ToggleButton } from '../../../src/components/ToggleButton/ToggleButton';
+import { ToggleGroup } from '../../../src/components/ToggleGroup/ToggleGroup';
 import { SerupaProvider } from '../../../src/internal/provider';
 import * as F from '../../../src/material';
-import * as O from '../../../src/material/outlined';
 import { langProps, languageName, languages, ownName, pageLanguage, pickLanguage } from '../language';
 import { pages } from '../pages';
 import { RouterLink } from '../router';
@@ -19,18 +24,23 @@ import { loadStories } from '../stories';
 import { BRANDS, useTheme } from '../theme';
 import { pathIn, siteLanguage, siteLanguages } from '../words';
 import { Swatches } from './Drafts';
-import { Squares } from './Drafts5';
+import { Flag } from './flags';
 import { Pixels } from './pixel';
 import { SCENES } from './scenes';
+import { Squares } from './squares';
 import { OutlinedIcons } from './outlined';
+import { OUTLINES } from './outlines';
 import { fill, WORDS, type Words } from './words';
 import './draft6.css';
 
 const NAMES = ['Favorite', 'ShoppingBag', 'Home', 'LocalCafe', 'Mail', 'Bolt'] as const;
+const drawn = (name: string) => ({ name: name + ':outlined', d: OUTLINES[name]! });
+const O = { Favorite: drawn('favorite'), ShoppingBag: drawn('shopping_bag'), Home: drawn('home'), LocalCafe: drawn('local_cafe'), Mail: drawn('mail'), Bolt: drawn('bolt') };
 const SCREENS = pages.filter((p) => p.section === 'Patterns' && p.stories).sort((a, b) => a.name.localeCompare(b.name, 'en'));
 const PARTS = pages.filter((p) => p.section === 'Components' && p.component).length;
 /** A drawing in a brand color of its own. */
 function Drawn({ name, brand, className }: { name: string; brand: string; className?: string }) { return <span className={'di-drawn ' + (className ?? '')} data-brand={brand} data-mode={useTheme().theme.endsWith('-dark') ? 'dark' : 'light'}><Pixels from={SCENES} name={name} /></span>; }
+const ROUND = ['sharp', 'default', 'round'];
 type Axis = 'radius' | 'density' | 'contrast';
 
 type Axes = Partial<Record<Axis | 'icons', string>>;
@@ -69,7 +79,7 @@ interface BoxProps { className: string; title: string; text: string; brand?: str
 /** A box: a field of color with something live in it, and under it the name, one line and the switch. */
 function Box({ className, title, text, brand, mode, seed = 1, control, children }: BoxProps) {
   return <section className={'dj-box ' + className}>
-    <div className="dj-field" {...(brand ? { 'data-brand': brand, 'data-mode': mode } : {})}>{brand && <><Squares seed={seed} /><Squares seed={seed + 3} end /></>}{children}</div>
+    <div className="dj-field" {...(brand ? { 'data-brand': brand, 'data-mode': mode } : {})}>{brand && <Squares seed={seed} />}{children}</div>
     <div className="dj-text"><div><Heading level={2}>{title}</Heading><p>{text}</p></div>{control}</div></section>;
 }
 const Pick = ({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: Array<[string, string]> }) => <SegmentedControl aria-label={label} fullWidth value={value} onValueChange={onChange} options={options.map(([v, l]) => ({ value: v, label: l }))} />;
@@ -85,7 +95,7 @@ function Showcase({ t, axes, mode, language }: { t: Words; mode: string; axes: A
   return <section className="dj-box dj-show">
     <div className="dj-text"><div><Heading level={2}>{t.show}</Heading><p>{fill(t.showText, SCREENS.length)}</p></div>
       <div className="dj-show__pick"><Select aria-label={t.screen} value={path} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPath(e.target.value)} options={SCREENS.map((p) => ({ value: p.path, label: p.name }))} /><Pick label={t.width} value={device} onChange={setDevice} options={WINDOWS.map((d) => [d.value, labels[d.value] ?? d.label])} /></div></div>
-    <div className="dj-field" data-brand="amber" data-mode={mode}><Squares seed={5} /><Squares seed={8} end /><div ref={ref} className="dj-stage" style={{ maxInlineSize: WINDOWS.find((d) => d.value === device)!.width }}><Drawn className="dj-perch" name="chameleon" brand="amber" />{story && <Screen key={story + language.id} story={story} device={WINDOWS.find((d) => d.value === device)!} language={language} title={page.name + ', an example page'} address={'acme.example/' + page.path.split('/').pop()} />}</div></div>
+    <div className="dj-field" data-brand="amber" data-mode={mode}><Squares seed={5} /><div ref={ref} className="dj-stage" style={{ maxInlineSize: WINDOWS.find((d) => d.value === device)!.width }}><Drawn className="dj-perch" name="chameleon" brand="amber" />{story && <Screen key={story + language.id} story={story} device={WINDOWS.find((d) => d.value === device)!} language={language} title={page.name + ', an example page'} address={'acme.example/' + page.path.split('/').pop()} />}</div></div>
   </section>;
 }
 
@@ -102,18 +112,18 @@ export function DraftJ() {
   ];
   return <OutlinedIcons on={outline}><Shell>
     <SerupaProvider locale={language.locale} {...(language.labels ? { labels: language.labels } : {})}><div className="dj" {...langProps(language)}>
-      <header className="dj-box dj-hero"><Squares seed={2} end /><div className="dj-hero__words"><Heading level={1}>{t.by}</Heading><p>{fill(t.intro, PARTS)}</p>
+      <header className="dj-box dj-hero"><Squares seed={2} from="end" /><div className="dj-hero__words"><Heading level={1}>{t.by}</Heading><p>{fill(t.intro, PARTS)}</p>
         <div className="dj-go"><span data-theme={brand + '-light'}><Button href="/components" size="lg" variant="secondary">{t.see}</Button></span><RouterLink href="/about">{t.story}</RouterLink></div></div>
         <div className="di-layers" dir="ltr"><Drawn className="dj-top" name="chameleon" brand={brand} />{([['layerPhone', brand], ['layerButton', 'orange'], ['layerSwitch', 'emerald'], ['layerCalendar', 'rose'], ['layerRating', 'amber'], ['layerMessage', 'violet']] as const).map(([n, b]) => <Drawn key={n} name={n} brand={b} />)}</div></header>
       <Box className="dj-color" title={t.color} text={fill(t.colorText, BRANDS.length)} mode={mode}><div className="dj-branch"><Squares seed={12} /><Drawn name="chameleon" brand={brand} /></div><Swatches className="di-sw" /></Box>
-      <Box className="dj-mode" title={t.mode} text={t.modeText} mode={mode} control={<Pick label={t.mode} value={mode} onChange={(v) => set({ mode: v as 'light' | 'dark' })} options={[['light', t.light], ['dark', t.dark]]} />}><Drawn name={mode === 'dark' ? 'lampOn' : 'lampOff'} brand="amber" /></Box>
-      <Box className="dj-icons" title={t.icons} text={t.iconsText} brand="emerald" seed={9} mode={mode} control={<Pick label={t.icons} value={outline ? 'outline' : 'fill'} onChange={pick('icons')} options={[['fill', t.filled], ['outline', t.outlined]]} />}><div className="dj-ink"><Drawn name={outline ? 'stampOutline' : 'stampFill'} brand="sky" /><div className="dj-glyphs" data-theme={theme} aria-hidden="true">{NAMES.map((n) => <span key={n}><Icon icon={set4[n]} /></span>)}</div></div></Box>
-      <Box className="dj-lang" title={t.language} text={fill(t.languageText, languages().length)} brand="rose" seed={4} mode={mode} control={<Pick label={t.language} value={language.id} onChange={speak} options={offered.map((l) => [l, l === 'en' ? languageName(l) : l === 'id' ? 'Indonesia' : ownName(l)])} />}>
-        <div className="dj-world"><Drawn name="globe" brand="sky" /><div className="dj-piece" data-theme={theme} {...langProps(language)}><Calendar key={language.id} defaultValue={new Date(2026, 11, 22)} defaultMonth={new Date(2026, 11, 22)} /></div></div></Box>
-      <Box className="dj-round" title={t.round} text={t.roundText} brand="violet" seed={6} mode={mode} control={<Pick label={t.round} value={axes.radius ?? 'default'} onChange={pick('radius')} options={[['sharp', t.sharp], ['default', t.standard], ['round', t.soft]]} />}><Drawn name={axes.radius === 'sharp' ? 'diceSharp' : axes.radius === 'round' ? 'diceRound' : 'diceDefault'} brand="rose" /></Box>
-      <Box className="dj-density" title={t.density} text={t.densityText} brand="sky" seed={7} mode={mode} control={<Pick label={t.density} value={axes.density ?? 'comfortable'} onChange={pick('density')} options={[['comfortable', t.roomy], ['compact', t.compact]]} />}><Drawn name={axes.density === 'compact' ? 'shelfFull' : 'shelfRoomy'} brand="orange" /></Box>
-      <Box className="dj-contrast" title={t.contrast} text={t.contrastText} brand="orange" seed={3} mode={mode} control={<Pick label={t.contrast} value={more} onChange={pick('contrast')} options={[['normal', t.standard], ['more', t.high]]} />}><Drawn name={more === 'more' ? 'chartClear' : 'chartFaint'} brand="blue" /></Box>
+      <Box className="dj-mode" title={t.mode} text={t.modeText} brand={mode === 'dark' ? 'indigo' : 'yellow'} seed={8} mode={mode} control={<Switch checked={mode === 'dark'} onCheckedChange={(v: boolean) => set({ mode: v ? 'dark' : 'light' })}>{t.darkMode}</Switch>}><Drawn name={mode === 'dark' ? 'windowNight' : 'windowDay'} brand={mode === 'dark' ? 'indigo' : 'sky'} /></Box>
+      <Box className="dj-icons" title={t.icons} text={t.iconsText} brand="emerald" seed={9} mode={mode} control={<ToggleGroup aria-label={t.icons} required value={[outline ? 'outline' : 'fill']} onValueChange={([v]) => { if (v) pick('icons')(v); }}><ToggleButton value="fill" startIcon={F.Favorite}>{t.filled}</ToggleButton><ToggleButton value="outline" startIcon={O.Favorite}>{t.outlined}</ToggleButton></ToggleGroup>}><div className="dj-ink"><Drawn name={outline ? 'stampOutline' : 'stampFill'} brand="sky" /><div className="dj-glyphs" data-theme={theme} aria-hidden="true">{NAMES.map((n) => <span key={n}><Icon icon={set4[n]} /></span>)}</div></div></Box>
+      <Box className="dj-lang" title={t.language} text={fill(t.languageText, languages().length)} brand="rose" seed={4} mode={mode} control={<RadioGroup aria-label={t.language} variant="card" orientation="horizontal" className="dj-flags" value={language.id} onValueChange={speak}>{offered.map((l) => <Radio key={l} value={l} lang={l}><span className="dj-tongue"><Flag of={l} />{l === 'en' ? languageName(l) : l === 'id' ? 'Indonesia' : ownName(l)}</span></Radio>)}</RadioGroup>}>
+        <div className="dj-world"><Drawn name={'globe' + language.id.charAt(0).toUpperCase() + language.id.slice(1)} brand="sky" /><div className="dj-piece" data-theme={theme} {...langProps(language)}><Calendar key={language.id} defaultValue={new Date(2026, 11, 22)} defaultMonth={new Date(2026, 11, 22)} /></div></div></Box>
+      <Box className="dj-round" title={t.round} text={t.roundText} brand="violet" seed={6} mode={mode} control={<Slider aria-label={t.round} min={0} max={2} step={1} value={ROUND.indexOf(axes.radius ?? 'default')} onValueChange={(v: number) => pick('radius')(ROUND[v]!)} formatValue={(v) => [t.sharp, t.standard, t.soft][v]!} marks={[t.sharp, t.standard, t.soft].map((label, value) => ({ value, label }))} />}><Drawn name={axes.radius === 'sharp' ? 'diceSharp' : axes.radius === 'round' ? 'diceRound' : 'diceDefault'} brand="rose" /></Box>
+      <Box className="dj-density" title={t.density} text={t.densityText} brand="sky" seed={7} mode={mode} control={<RadioGroup aria-label={t.density} orientation="horizontal" value={axes.density ?? 'comfortable'} onValueChange={pick('density')}><Radio value="comfortable">{t.roomy}</Radio><Radio value="compact">{t.compact}</Radio></RadioGroup>}><Drawn name={axes.density === 'compact' ? 'shelfFull' : 'shelfRoomy'} brand="orange" /></Box>
+      <Box className="dj-contrast" title={t.contrast} text={t.contrastText} brand="orange" seed={3} mode={mode} control={<Checkbox checked={more === 'more'} onCheckedChange={(v) => pick('contrast')(v ? 'more' : 'normal')}>{t.high}</Checkbox>}><Drawn name={more === 'more' ? 'chartClear' : 'chartFaint'} brand="blue" /></Box>
       <Showcase language={language} mode={mode} t={t} axes={axes} />
-      {doors.map(([l, text, to, art, b], i) => <RouterLink key={to} href={to} className="dj-box dj-door"><span className="dj-field" data-brand={b} data-mode={mode}><Squares seed={11 + i} /><Squares seed={14 + i} end /><Drawn name={art} brand={['violet', 'blue', 'rose'][i]!} /></span><span className="dj-text"><span><b>{l}</b><span>{text}</span></span></span></RouterLink>)}
+      {doors.map(([l, text, to, art, b], i) => <RouterLink key={to} href={to} className="dj-box dj-door"><span className="dj-field" data-brand={b} data-mode={mode}><Squares seed={11 + i} /><Drawn name={art} brand={['violet', 'blue', 'rose'][i]!} /></span><span className="dj-text"><span><b>{l}</b><span>{text}</span></span></span></RouterLink>)}
     </div></SerupaProvider></Shell></OutlinedIcons>;
 }
