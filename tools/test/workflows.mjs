@@ -27,7 +27,7 @@ const UNTRUSTED = /\$\{\{\s*github\.(head_ref|event\.(?!(pull_request\.)?(number
 
 for (const f of files) {
   const lines = fs.readFileSync(path.join(GH, f), 'utf8').split('\n');
-  const unpinned = [], injected = [], checkouts = [], headPipes = [];
+  const unpinned = [], injected = [], checkouts = [], headPipes = [], quietGreps = [];
   let inRun = -1, relaxed = false;
   lines.forEach((line, i) => {
     const indent = line.search(/\S/);
@@ -36,6 +36,9 @@ for (const f of files) {
     // then fails the step, so a script that cuts output short says set +o pipefail first.
     if (inRun >= 0 && /^\s*set \+o pipefail\b/.test(line)) relaxed = true;
     if (inRun >= 0 && !/^\s*#/.test(line) && /\|\s*head\b/.test(line) && !relaxed) headPipes.push(`${i + 1}`);
+    // grep -q does the same at its first match, and inside an if or after || the pipe then reads as "no match":
+    // a pull request that changed 109 stories drew no picture (#2521, 22 Dec).
+    if (inRun >= 0 && !/^\s*#/.test(line) && /\|\s*grep\s+(-\w+\s+)*(-\w*q|--quiet)/.test(line) && !relaxed) quietGreps.push(`${i + 1}`);
     const uses = line.match(/^\s*-?\s*uses:\s*(\S+)(.*)$/);
     if (uses && !uses[1].startsWith('./')) {
       if (!/@[0-9a-f]{40}$/.test(uses[1]) || !/#\s*v\d+\.\d+\.\d+/.test(uses[2])) unpinned.push(`${i + 1}: ${uses[1]}`);
@@ -51,6 +54,7 @@ for (const f of files) {
   t(`${f}: every action is pinned to a commit SHA, with its version as a comment`, !unpinned.length, unpinned.join(', '));
   t(`${f}: no pull request text is pasted into a run: script (pass it through env:)`, !injected.length, `line ${injected.join(', ')}`);
   if (headPipes.length || lines.some((l) => /\|\s*head\b/.test(l))) t(`${f}: a run: script that pipes into head says set +o pipefail first`, !headPipes.length, `line ${headPipes.join(', ')}`);
+  if (quietGreps.length || lines.some((l) => /\|\s*grep\b/.test(l))) t(`${f}: a run: script pipes into grep > /dev/null, not grep -q`, !quietGreps.length, `line ${quietGreps.join(', ')}`);
   if (checkouts.length) {
     const keeps = checkouts.filter((c) => c.keeps).map((c) => c.line);
     t(`${f}: its checkouts keep no token (persist-credentials: false)`, !keeps.length, `line ${keeps.join(', ')}`);

@@ -7,7 +7,7 @@ const meta = {
   title: 'Components/Data display/StatTile',
   component: StatTile,
   args: { label: 'Revenue', value: '€48,200', change: { amount: '12%', direction: 'up' }, period: 'vs last month', trend: REVENUE, trendFormat: { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 } },
-  decorators: [(Story) => <div style={{ maxWidth: 320 }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-xs"><Story /></div>],
 } satisfies Meta<typeof StatTile>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -25,9 +25,9 @@ export const ValueOnly: Story = { args: { label: 'Customers', value: '8,312', ch
 export const Loading: Story = { args: { loading: true, loadingLabel: 'Loading revenue' } };
 /** Tiles in a list: each one an li, so a screen reader says how many numbers there are. */
 export const InAList: Story = {
-  decorators: [(Story) => <div style={{ maxWidth: 'none' }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-none"><Story /></div>],
   render: () => (
-    <ul role="list" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(12rem, 1fr))', gap: 16, margin: 0, padding: 0, listStyle: 'none' }}>
+    <ul role="list" className="grid gap-4 m-0 p-0 list-none" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(12rem, 1fr))' }}>
       <StatTile as="li" label="Revenue" value="€48,200" change={{ amount: '12%', direction: 'up' }} period="vs last month" trend={REVENUE} />
       <StatTile as="li" label="Orders" value="1,930" change={{ amount: '3%', direction: 'up' }} period="vs last month" trend={[1700, 1760, 1810, 1870, 1930]} />
       <StatTile as="li" label="Refunds" value="23" change={{ amount: '31%', direction: 'down', good: true }} period="vs last month" trend={[41, 38, 35, 30, 23]} />

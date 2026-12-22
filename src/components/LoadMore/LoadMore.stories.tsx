@@ -22,7 +22,7 @@ function Paged() {
   const load = () => new Promise<void>((done) => setTimeout(() => { setN((x) => Math.min(x + 10, 30)); done(); }, 600));
   return (
     <div style={{ maxWidth: 360 }}>
-      <ul style={{ margin: 0, paddingInlineStart: 20 }}>{Array.from({ length: n }, (_, i) => <li key={i}>Invoice {i + 1}</li>)}</ul>
+      <ul className="m-0 ps-5">{Array.from({ length: n }, (_, i) => <li key={i}>Invoice {i + 1}</li>)}</ul>
       <LoadMore onLoadMore={load} count={n} total={30} hasMore={n < 30} />
     </div>
   );
@@ -32,7 +32,7 @@ export const InAList: Story = { name: 'In a list', render: () => <Paged /> };
 // The stress story (G14): a long label and end text in a narrow column, and big numbers.
 export const LongText: Story = {
   render: () => (
-    <div style={{ width: 240 }}>
+    <div className="w-60">
       <LoadMore onLoadMore={(): void => undefined} count={1234567} total={98765432} label="Show the next fifty Donaudampfschifffahrtsgesellschaft results" />
       <LoadMore onLoadMore={(): void => undefined} hasMore={false} endText="That’s every Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung record there is" />
     </div>

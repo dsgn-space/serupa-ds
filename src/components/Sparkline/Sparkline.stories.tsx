@@ -40,6 +40,6 @@ export const DoShowLatest: Story = {
   name: 'Do: show the latest number',
   render: function Render(args) {
     const n = new Intl.NumberFormat(useLocale());
-    return <p style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}><strong>{n.format(WEEKS.at(-1) ?? 0)}</strong> sign-ups this week <Sparkline {...args} /></p>;
+    return <p className="m-0 flex items-center gap-2"><strong>{n.format(WEEKS.at(-1) ?? 0)}</strong> sign-ups this week <Sparkline {...args} /></p>;
   },
 };

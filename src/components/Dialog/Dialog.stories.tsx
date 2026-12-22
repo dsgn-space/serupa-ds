@@ -75,7 +75,7 @@ export const UnsavedChanges: Story = {
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't"). A modal dialog opens
 // over the whole page, so these draw its panel in place, with the Dialog's own classes, to sit side by side.
 function Sketch({ title, description, footer }: { title: string; description?: string; footer: React.ReactNode }) {
-  return <div className="srp-dialog__panel" style={{ width: 360, boxShadow: 'none', border: '1px solid var(--separator)' }}>
+  return <div className="srp-dialog__panel border border-separator" style={{ width: 360, boxShadow: 'none' }}>
     <div className="srp-dialog__header"><div className="srp-dialog__heading"><h2 className="srp-dialog__title">{title}</h2>{description ? <p className="srp-dialog__description">{description}</p> : null}</div></div>
     <div className="srp-dialog__footer">{footer}</div>
   </div>;

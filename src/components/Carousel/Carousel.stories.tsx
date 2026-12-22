@@ -57,7 +57,7 @@ export const Peek: Story = {
 
 export const LongText: Story = {
   render: (args) => (
-    <div style={{ width: 240 }}>
+    <div className="w-60">
       <Carousel {...args} aria-label="Customer stories from every region we work in">
         <Card><CardBody>Our team cut its release time in half, and Donaudampfschifffahrtsgesellschaftskapitänskajüte now ships every week.</CardBody></Card>
         <Card><CardBody>A second slide with a much longer quote that wraps over several lines in a narrow column.</CardBody></Card>

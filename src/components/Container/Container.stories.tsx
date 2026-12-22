@@ -45,10 +45,10 @@ const band = (text: string) => <div className="rounded-md bg-bg-sunken p-3 text-
 /** Do: the same `size` for the header, main content and footer, so their edges line up. */
 export const DoSameSize: Story = {
   name: 'Do: one size for the page',
-  render: () => <div style={{ display: 'grid', gap: 8 }}>{['Header', 'Main content', 'Footer'].map((t) => <Container key={t} size="md">{band(t)}</Container>)}</div>,
+  render: () => <div className="grid gap-2">{['Header', 'Main content', 'Footer'].map((t) => <Container key={t} size="md">{band(t)}</Container>)}</div>,
 };
 /** Don't: a different size for each part, so the edges step in and out down the page. */
 export const DontMixedSizes: Story = { tags: ['!visual'],
   name: "Don't: mix sizes on one page",
-  render: () => <div style={{ display: 'grid', gap: 8 }}>{([['Header', 'xl'], ['Main content', 'md'], ['Footer', 'lg']] as const).map(([t, s]) => <Container key={t} size={s}>{band(t)}</Container>)}</div>,
+  render: () => <div className="grid gap-2">{([['Header', 'xl'], ['Main content', 'md'], ['Footer', 'lg']] as const).map(([t, s]) => <Container key={t} size={s}>{band(t)}</Container>)}</div>,
 };

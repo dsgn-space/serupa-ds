@@ -17,7 +17,7 @@ const meta = {
     placement: { control: 'inline-radio', options: ['static', 'bottom-end', 'bottom-start', 'top-end', 'top-start'] },
   },
   parameters: { docs: { description: { component: 'The examples use placement="static" so they stay in the page, with room above for the menu; a real FabMenu is fixed to a corner (bottom-end by default), and its menu opens toward the middle of the screen.' } } },
-  decorators: [(Story) => <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', minHeight: 240, padding: 16 }}><Story /></div>],
+  decorators: [(Story) => <div className="flex justify-end items-end min-h-60 p-4"><Story /></div>],
 } satisfies Meta<typeof FabMenu>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -31,7 +31,7 @@ export const Open: Story = { args: { open: true } };
 export const Extended: Story = { args: { extended: true, open: true } };
 /** Sizes: md (56px) by default, sm (40px) where a full Fab would cover too much of a small screen. */
 export const Sizes: Story = {
-  render: (args) => <div style={{ display: 'flex', gap: 16, alignItems: 'flex-end' }}>
+  render: (args) => <div className="flex gap-4 items-end">
     {(['md', 'sm'] as const).map((z) => <FabMenu key={z} {...args} size={z} label={'Create, ' + z} />)}
   </div>,
 };

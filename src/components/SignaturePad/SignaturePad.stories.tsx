@@ -32,9 +32,9 @@ export const Disabled: Story = { args: { disabled: true } };
 function WithValueDemo() {
   const [value, setValue] = React.useState<SignatureValue | null>(null);
   return (
-    <div style={{ display: 'grid', gap: 12 }}>
+    <div className="grid gap-3">
       <SignaturePad aria-label="Courier signature" onValueChange={(v) => setValue(v)} />
-      <p style={{ margin: 0 }}>{value ? (value.method === 'type' ? 'Typed: ' + value.name : 'Drawn, ' + value.svg.length + ' characters of SVG') : 'Not signed yet'}</p>
+      <p className="m-0">{value ? (value.method === 'type' ? 'Typed: ' + value.name : 'Drawn, ' + value.svg.length + ' characters of SVG') : 'Not signed yet'}</p>
     </div>
   );
 }

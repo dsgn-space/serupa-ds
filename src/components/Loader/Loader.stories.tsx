@@ -53,7 +53,7 @@ export const Text: Story = { args: { variant: 'text', label: 'Generating summary
 
 export const LongLabel: Story = {
   args: { variant: 'text', label: 'Loading every report for the last twelve months' },
-  render: (args) => <div style={{ width: 160 }}><Loader {...args} /></div>,
+  render: (args) => <div className="w-40"><Loader {...args} /></div>,
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
@@ -61,12 +61,12 @@ const ROWS = ['Atlas', 'Northwind', 'Lumen'];
 /** Do: one ring for the area that's loading. */
 export const DoOnePerArea: Story = {
   name: 'Do: one per area',
-  render: () => <div style={{ display: 'grid', placeItems: 'center', maxWidth: 320, height: 132, border: '1px solid var(--separator)', borderRadius: 'var(--radius-surface)' }}><Loader label="Loading projects" /></div>,
+  render: () => <div className="grid place-items-center max-w-xs border border-separator" style={{ height: 132, borderRadius: 'var(--radius-surface)' }}><Loader label="Loading projects" /></div>,
 };
 /** Don't: a ring on every row, which spins in many places at once. */
 export const DontOnePerRow: Story = { tags: ['!visual'],
   name: "Don't: one per row",
-  render: () => <div style={{ display: 'flex', flexDirection: 'column', maxWidth: 320, border: '1px solid var(--separator)', borderRadius: 'var(--radius-surface)' }}>
-    {ROWS.map((r) => <div key={r} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: 'var(--spacing-3)' }}>{r}<Loader size="sm" label={`Loading ${r}`} /></div>)}
+  render: () => <div className="flex flex-col max-w-xs border border-separator" style={{ borderRadius: 'var(--radius-surface)' }}>
+    {ROWS.map((r) => <div key={r} className="flex justify-between items-center p-3">{r}<Loader size="sm" label={`Loading ${r}`} /></div>)}
   </div>,
 };

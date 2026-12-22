@@ -26,7 +26,7 @@ export const InAField: Story = {
 };
 export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defaultValue: undefined, value: 4.3, 'aria-label': 'Average' } };
 export const Sizes: Story = {
-  render: () => <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)' }}>
+  render: () => <div className="flex flex-col gap-3">
     <Rating aria-label="Small" size="sm" defaultValue={2} />
     <Rating aria-label="Medium" defaultValue={3} />
     <Rating aria-label="Large" size="lg" defaultValue={4} />
@@ -42,13 +42,13 @@ export const Disabled: Story = { args: { disabled: true, defaultValue: 2 } };
 
 export const Overflow: Story = {
   args: { max: 10, defaultValue: 7 },
-  render: (args) => <div style={{ width: 160 }}><Rating {...args} /></div>,
+  render: (args) => <div className="w-40"><Rating {...args} /></div>,
 };
 /** Ten large stars in a 288px grid column, as in a form on a phone: they shrink alike to fit. */
 export const InAGrid: Story = {
   name: 'In a grid',
   args: { max: 10, size: 'lg', defaultValue: 7 },
-  render: (args) => <div style={{ display: 'grid', maxWidth: 288 }}><div><Rating {...args} /></div></div>,
+  render: (args) => <div className="grid max-w-2xs"><div><Rating {...args} /></div></div>,
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

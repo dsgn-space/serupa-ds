@@ -34,7 +34,7 @@ export const German: Story = { args: { locale: 'de-DE', previousLabel: 'Vorherig
 export const Controlled: Story = {
   render: function Render() {
     const [day, setDay] = React.useState<Date | null>(new Date(2025, 2, 10));
-    return <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-2)' }}>
+    return <div className="flex flex-col gap-2">
       <Calendar value={day} onValueChange={setDay} />
       <span style={{ fontSize: 'var(--text-sm)' }}>Picked: {day ? day.toDateString() : 'nothing'}</span>
     </div>;
@@ -44,7 +44,7 @@ export const Controlled: Story = {
 export const LongText: Story = {
   name: 'Long month names (Portuguese), narrow',
   args: { locale: 'pt-BR', defaultValue: new Date(2025, 8, 10), defaultMonth: new Date(2025, 8, 10) },
-  render: (args) => <div style={{ width: 240 }}><Calendar {...args} /></div>,
+  render: (args) => <div className="w-60"><Calendar {...args} /></div>,
 };
 
 export const WithPresets: Story = {
@@ -59,7 +59,7 @@ export const DoSayWhatFor: Story = {
   render: function Render(args) {
     const heading = React.useId();
     return <section aria-labelledby={heading}>
-      <h3 id={heading} style={{ margin: '0 0 8px', fontSize: 16 }}>Pick a delivery day</h3>
+      <h3 id={heading} className="mx-0 mt-0 mb-2 text-base">Pick a delivery day</h3>
       <Calendar {...args} />
     </section>;
   },

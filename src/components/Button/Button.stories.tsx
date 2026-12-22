@@ -38,10 +38,10 @@ export const Variants: Story = {
 const DUSK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200"><defs><linearGradient id="a" x2="0" y2="1"><stop offset="0" stop-color="#2b3a67"/><stop offset="1" stop-color="#e0805a"/></linearGradient></defs><rect width="600" height="200" fill="url(#a)"/><path d="M0 160 Q150 110 300 150 T600 130 V200 H0Z" fill="#1b1f3a"/></svg>');
 const NOON = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200"><defs><linearGradient id="b" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f7"/><stop offset="1" stop-color="#f6f1dc"/></linearGradient></defs><rect width="600" height="200" fill="url(#b)"/><path d="M0 170 Q200 130 380 165 T600 150 V200 H0Z" fill="#a9cf8e"/></svg>');
 const Photo = ({ src, scrim, children }: { src: string; scrim: string; children: React.ReactNode }) => (
-  <div style={{ padding: '24px', borderRadius: '12px', backgroundImage: `linear-gradient(${scrim}, ${scrim}), url("${src}")`, backgroundSize: 'cover' }}>{children}</div>
+  <div className="p-6 rounded-xl" style={{ backgroundImage: `linear-gradient(${scrim}, ${scrim}), url("${src}")`, backgroundSize: 'cover' }}>{children}</div>
 );
 export const OnMedia: Story = {
-  render: () => <div style={{ display: 'grid', gap: '16px' }}>
+  render: () => <div className="grid gap-4">
     <Photo src={DUSK} scrim="rgb(0 0 0 / 0.45)"><Row>
       <Button surface="dark">Book the tour</Button>
       <Button variant="outline" surface="dark">Tour details</Button>
@@ -127,7 +127,7 @@ export const AsyncSuccess: Story = {
 /** A long label in a narrow column: cut with an ellipsis (the full label shows as its title on hover), or with wrap, on as many lines as it needs. */
 export const LongLabel: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '160px' }}>
+    <div className="flex flex-col gap-2 w-40">
       <Button {...args}>Save every change to this document</Button>
       <Button {...args} wrap>Save every change to this document</Button>
     </div>

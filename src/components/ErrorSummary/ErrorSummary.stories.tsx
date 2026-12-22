@@ -30,7 +30,7 @@ export const InAForm: Story = {
     const form = React.useId();
     const id = (field: string) => `${form}-${field}`;
     return (
-      <form noValidate style={{ display: 'grid', gap: 16, maxWidth: 480 }}>
+      <form noValidate className="grid gap-4" style={{ maxWidth: 480 }}>
         <ErrorSummary {...args} errors={args.errors?.map((e) => ({ ...e, field: id(e.field) }))} />
         <Field label="Full name" error="Enter your full name"><Input id={id('es-name')} /></Field>
         <Field label="Email" error="Enter an email address in the right format, like name@example.com"><Input id={id('es-email')} type="email" defaultValue="name@" /></Field>
@@ -46,7 +46,7 @@ export const FromTheServer: Story = {
   render: function Render(args) {
     const [errors, setErrors] = React.useState<Record<string, string> | null>({ email: 'That email is already registered', username: 'Choose a username with no spaces' });
     return (
-      <form noValidate style={{ display: 'grid', gap: 16, maxWidth: 480 }} onSubmit={(e) => { e.preventDefault(); setErrors({ email: 'That email is already registered', username: 'Choose a username with no spaces' }); }}>
+      <form noValidate className="grid gap-4" style={{ maxWidth: 480 }} onSubmit={(e) => { e.preventDefault(); setErrors({ email: 'That email is already registered', username: 'Choose a username with no spaces' }); }}>
         <FormErrors errors={errors}>
           <ErrorSummary {...args} />
           <Field label="Email"><Input id="es-srv-email" name="email" type="email" defaultValue="sam@example.com" /></Field>

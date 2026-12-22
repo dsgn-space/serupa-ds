@@ -58,7 +58,7 @@ export const DontVagueCards: Story = { tags: ['!visual'],
 function States() {
   const [state, setState] = React.useState<'loading' | 'loaded' | 'failed'>('loading');
   return (
-    <div style={{ display: 'grid', gap: '12px' }}>
+    <div className="grid gap-3">
       <SegmentedControl aria-label="State" size="sm" value={state} onValueChange={setState}
         options={[{ value: 'loading', label: 'Loading' }, { value: 'loaded', label: 'Loaded' }, { value: 'failed', label: 'Failed' }]} />
       {state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" onClick={() => setState('loading')}>Retry</Button>}>The board didn't load. Check your connection and try again.</Alert>

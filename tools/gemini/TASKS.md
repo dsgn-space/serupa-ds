@@ -41,8 +41,8 @@ Make what's already here better; build nothing new. Each pull request takes 4 to
 
 - [ ] **Worst-case people in stories that hardcode names:** Avatar, AvatarGroup, FilterBar, List, MentionInput and Navbar, then Quote, Sidebar, SortableList, Table, TagGroup and Watermark. Read the names from `.storybook/content.ts` (`usePeople()`, `useNames()`) so the Content menu's Worst case, Empty and One item reach them.
   Claim:
-- [ ] **Inline styles out of stories:** List and DescriptionList (11 `style={{` each), Duration (10), PhoneInput (9), NumberInput, Highlight, FormattedDate and DatePicker (8 each). People copy stories, so a story lays itself out with the layout components and utility classes ([ADR-0019](../../docs/adr/0019-layout-components-and-utilities.md)), not raw pixel values. Keep a style only where the story is about that value.
-  Claim:
+- [x] **Inline styles out of stories:** List and DescriptionList (11 `style={{` each), Duration (10), PhoneInput (9), NumberInput, Highlight, FormattedDate and DatePicker (8 each). People copy stories, so a story lays itself out with the layout components and utility classes ([ADR-0019](../../docs/adr/0019-layout-components-and-utilities.md)), not raw pixel values. Keep a style only where the story is about that value.
+  Claim: claude/stories-inline-styles
 - [ ] **Pattern polish pass,** 4 to 6 patterns a pull request: read each pattern's guide, stories and test against [Content and voice](../../docs/foundations.md) and [A new pattern](../../CONTRIBUTING.md#a-new-pattern), check it at 320px and with text at 200% (`node tools/test/storybook.mjs`), and fix what you find in your lane. Words in its `.tsx` that read wrong are yours too, since a pattern is example code.
   Last stopped at:
 - [ ] **Block polish pass,** the 14 blocks in `src/blocks/`, the same way, 4 to 6 a pull request.

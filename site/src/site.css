@@ -180,16 +180,16 @@ ol.site-list { list-style: decimal; }
 [dir="rtl"] .site-card__stage { translate: 50% -50%; }
 .site-card__stage[data-tall] { inset-block-start: var(--spacing-3); overflow: hidden; translate: -50% 0; transform-origin: 50% 0; }
 [dir="rtl"] .site-card__stage[data-tall] { translate: 50% 0; }
-/* The room a story keeps around a field or a button for its menu, card, tooltip or tour step to open into (an inline
-   min-height, or padding on the plain frame around it) holds nothing in a picture, where nothing opens: what's drawn
-   keeps its size, not shrunk to fit the room. A frame that's only room fits what it holds, so that's centered like
-   every other picture (Index.tsx keeps an inline one its own size); one that also sets a width keeps it. These have to
-   beat the story's own style attribute. */
-.site-card__stage [style*="min-height"] { min-height: 0 !important; }
-.site-card__stage > div:not([class]):is([style*="min-height"], [style*="padding"]):not([style*="width"]) { display: inline-block !important; padding: 0 !important; }
+/* The room a story keeps around a field or a button for its menu, card, tooltip or tour step to open into (a minimum
+   height or padding on the plain frame around it, inline or as a utility class) holds nothing in a picture, where
+   nothing opens: what's drawn keeps its size, not shrunk to fit the room. A frame that's only room fits what it holds,
+   so that's centered like every other picture (Index.tsx keeps an inline one its own size); one that also sets a
+   width keeps it. These have to beat the story's own style attribute. */
+.site-card__stage [style*="min-height"], .site-card__stage > div:is([class^="min-h-"], [class*=" min-h-"]) { min-height: 0 !important; }
+.site-card__stage > div:not([class*="srp-"], [class*="site-"]):is([style*="min-height"], [style*="padding"], [class^="min-h-"], [class*=" min-h-"], [class^="p-"], [class*=" p-"], [class^="px-"], [class*=" px-"], [class^="py-"], [class*=" py-"], [class^="ps-"], [class*=" ps-"]):not([style*="width"], [class^="w-"], [class*=" w-"], [class*="max-w-"]) { display: inline-block !important; padding: 0 !important; }
 /* A plain row a story sets its parts in (ContextualHelp's label and button) fits them too, centered, not drawn at the
    start of a page-wide row. */
-.site-card__stage > div:not([class])[style*="display: flex"]:not([style*="width"], [style*="height"]) { display: inline-flex !important; }
+.site-card__stage > div:is(.flex, [style*="display: flex"]):not(.flex-col, [class*="srp-"], [class*="site-"], [style*="width"], [style*="height"], [class^="w-"], [class*=" w-"], [class*="max-w-"], [class^="h-"], [class*=" h-"], [class*="min-h-"]) { display: inline-flex !important; }
 /* A floating action button pinned to the screen's corner, or an OfflineBanner to its edge, sits in its card's picture
    instead; over a story taller than the picture it keeps to the picture's corner, as a BottomNav does (Index.tsx). */
 .site-card__stage:not([data-tall]) :is(.srp-fab--bottom-end, .srp-fab--bottom-start, .srp-fab--top-end, .srp-fab--top-start),

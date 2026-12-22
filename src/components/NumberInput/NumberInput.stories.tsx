@@ -8,7 +8,7 @@ const meta = {
   component: NumberInput,
   args: { 'aria-label': 'Quantity', defaultValue: 1, min: 0, max: 99, step: 1, size: 'md', steppers: true, disabled: false },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
-  decorators: [(Story) => <div style={{ maxWidth: 'var(--container-3xs)' }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-3xs"><Story /></div>],
 } satisfies Meta<typeof NumberInput>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -17,13 +17,13 @@ export const Playground: Story = {};
 
 /** Sizes: sm for a table cell or a dense form, md by default, lg for a touch-first form. */
 export const Sizes: Story = {
-  render: (args) => <div style={{ display: 'grid', gap: 16 }}>
+  render: (args) => <div className="grid gap-4">
     {(['sm', 'md', 'lg'] as const).map((s) => <NumberInput key={s} {...args} aria-label={'Quantity, ' + s} size={s} />)}
   </div>,
 };
 export const Decimals: Story = { args: { 'aria-label': 'Price', defaultValue: 9.5, step: 0.25, max: undefined, startIcon: 'attach_money' } };
 export const Locales: Story = {
-  render: () => <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
+  render: () => <div className="grid gap-3">
     <Field label="Harga (id-ID, rupiah)"><NumberInput locale="id-ID" defaultValue={1500000} step={500} min={0} formatOptions={{ style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }} /></Field>
     <Field label="Gewicht (de-DE)" hint="9,5 or 9.5 both work"><NumberInput locale="de-DE" defaultValue={9.5} step={0.1} /></Field>
     <Field label="Rate (en-US, percent)"><NumberInput locale="en-US" defaultValue={0.15} min={0} max={1} formatOptions={{ style: 'percent' }} /></Field>
@@ -40,7 +40,7 @@ export const Controlled: Story = {
 export const Currency: Story = {
   render: function Render() {
     const [cents, setCents] = React.useState<number | null>(1999);
-    return <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
+    return <div className="grid gap-3">
       <Field label="Price (en-US, US dollars)" hint={`Stored as ${cents ?? 'nothing'} cents`}><NumberInput locale="en-US" currency="USD" minorUnits value={cents} onValueChange={setCents} min={0} /></Field>
       <Field label="Preis (de-DE, euros)"><NumberInput locale="de-DE" currency="EUR" defaultValue={19.99} min={0} /></Field>
       <Field label="Harga (id-ID, rupiah)"><NumberInput locale="id-ID" currency="IDR" defaultValue={150000} step={1000} min={0} /></Field>
@@ -56,7 +56,7 @@ export const LongValue: Story = {
 
 // Invalid shows through its Field's error; disabled and read-only both turn the steppers off.
 export const States: Story = {
-  render: () => <div style={{ maxWidth: 320, display: 'grid', gap: 12 }}>
+  render: () => <div className="max-w-xs grid gap-3">
     <Field label="Invalid" error="Order at most 99."><NumberInput defaultValue={120} min={0} max={99} /></Field>
     <Field label="Disabled"><NumberInput defaultValue={4} disabled /></Field>
     <Field label="Read-only"><NumberInput defaultValue={12} readOnly /></Field>
@@ -67,10 +67,10 @@ export const States: Story = {
 /** Do: the unit in the label, and min, max and step set to the real limits. */
 export const DoUnitInLabel: Story = {
   name: 'Do: put the unit in the label',
-  render: () => <div style={{ maxWidth: 240 }}><Field label="Weight (kg)"><NumberInput defaultValue={2.5} min={0} max={30} step={0.5} /></Field></div>,
+  render: () => <div className="max-w-60"><Field label="Weight (kg)"><NumberInput defaultValue={2.5} min={0} max={30} step={0.5} /></Field></div>,
 };
 /** Don't: a bare number, where people have to guess the unit. */
 export const DontNoUnit: Story = { tags: ['!visual'],
   name: "Don't: leave the unit out",
-  render: () => <div style={{ maxWidth: 240 }}><Field label="Weight"><NumberInput defaultValue={2.5} /></Field></div>,
+  render: () => <div className="max-w-60"><Field label="Weight"><NumberInput defaultValue={2.5} /></Field></div>,
 };

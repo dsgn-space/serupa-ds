@@ -42,7 +42,7 @@ function OpenMention({ args, docs }: { args: React.ComponentProps<typeof Mention
     return (
       <span className="srp-mention-input" data-component="mention-input" data-state="open">
         <Textarea aria-label="Comment" rows={3} readOnly value="Thanks @" />
-        <div className="srp-mention-input__popup" style={{ position: 'static', marginTop: 'var(--spacing-1)' }}>
+        <div className="srp-mention-input__popup static mt-1">
           <div role="listbox" className="srp-mention-input__listbox" aria-label="Comment">
             {people.slice(0, 3).map((o, i) => (
               <div key={o.id} role="option" aria-selected={i === 0}
@@ -72,7 +72,7 @@ function Comment(args: React.ComponentProps<typeof MentionInput>) {
   const [text, setText] = React.useState('');
   const named = mentionsIn(text, people);
   return (
-    <div style={{ display: 'grid', gap: '8px' }}>
+    <div className="grid gap-2">
       <Field label="Comment" hint={named.length ? 'Will notify: ' + named.map((p) => p.label).join(', ') : 'Type @ to mention someone; they get a notification.'}>
         <MentionInput {...args} aria-label={undefined} value={text} onValueChange={setText} autoResize maxRows={8}
           actions={<Button size="sm" disabled={!text.trim()}>Comment</Button>} />
@@ -83,7 +83,7 @@ function Comment(args: React.ComponentProps<typeof MentionInput>) {
 /** In a Field, with the people it will notify said under it. */
 export const InAField: Story = { name: 'In a Field', render: (args) => <Comment {...args} /> };
 export const Sizes: Story = {
-  render: (args) => <div style={{ display: 'grid', gap: '12px' }}>
+  render: (args) => <div className="grid gap-3">
     {(['sm', 'md', 'lg'] as const).map((s) => <MentionInput key={s} {...args} size={s} aria-label={'Comment, ' + s} rows={2} defaultValue={'Size ' + s + ', with @Citra Dewi'} />)}
   </div>,
 };

@@ -67,7 +67,7 @@ export const LongLabel: Story = {
 /** Do: icons people know at a glance. */
 export const DoKnownIcons: Story = {
   name: 'Do: icons people know',
-  render: () => <div style={{ display: 'flex', gap: 8 }}><IconButton icon="search" label="Search" variant="ghost" /><IconButton icon="settings" label="Settings" variant="ghost" /><IconButton icon="close" label="Close" variant="ghost" /></div>,
+  render: () => <div className="flex gap-2"><IconButton icon="search" label="Search" variant="ghost" /><IconButton icon="settings" label="Settings" variant="ghost" /><IconButton icon="close" label="Close" variant="ghost" /></div>,
 };
 /** Don't: an icon few people would guess, with nothing in words. */
 export const DontGuessIcon: Story = { tags: ['!visual'],

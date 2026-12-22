@@ -2,13 +2,13 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Splitter } from './Splitter';
 
-const Pane = (p: { children: React.ReactNode }) => <div style={{ padding: 'var(--spacing-4)', fontFamily: 'var(--font-sans)', fontSize: 'var(--text-sm)', color: 'var(--fg)' }}>{p.children}</div>;
+const Pane = (p: { children: React.ReactNode }) => <div className="p-4 text-fg" style={{ fontFamily: 'var(--font-sans)', fontSize: 'var(--text-sm)' }}>{p.children}</div>;
 const meta = {
   title: 'Components/Layout and type/Splitter',
   component: Splitter,
   args: { orientation: 'horizontal', defaultSize: 30, min: 15, max: 70, collapsible: true, separatorLabel: 'Folders', children: [<Pane key="a">Folders</Pane>, <Pane key="b">Messages</Pane>] },
   argTypes: { orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] } },
-  decorators: [(Story) => <div style={{ height: 'var(--spacing-64)', border: 'var(--border-width-1) solid var(--separator)', borderRadius: 'var(--rounded-md)', overflow: 'hidden' }}><Story /></div>],
+  decorators: [(Story) => <div className="h-64 border border-separator rounded-md overflow-hidden"><Story /></div>],
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof Splitter>;
 export default meta;
@@ -28,7 +28,7 @@ export const Collapsed: Story = {
 
 export const LongText: Story = {
   render: (args) => (
-    <div style={{ width: '100%', maxWidth: 280, height: 'var(--sizing-full)' }}>
+    <div className="w-full h-full" style={{ maxWidth: 280 }}>
       <Splitter {...args} style={{ height: 'var(--sizing-full)' }}>
         <Pane>Donaudampfschifffahrtsgesellschaftskapitänskajüte</Pane>
         <Pane>Messages from every team, with long subjects that wrap over several lines</Pane>

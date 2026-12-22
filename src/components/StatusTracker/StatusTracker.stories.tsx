@@ -34,7 +34,7 @@ export const OwnSummary: Story = { name: 'Its own summary', args: { summary: 'La
 // The stress story (G14): many bars in a narrow box, a long note; the visual baselines show how it copes.
 export const LongText: Story = {
   args: { label: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung', days: sampleDays(365), summary: 'A summary long enough to wrap twice in a narrow column, with Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung' },
-  decorators: [(Story) => <div style={{ width: 240 }}><Story /></div>],
+  decorators: [(Story) => <div className="w-60"><Story /></div>],
 };
 /** Don't: count days without data as up: the strip and the share claim uptime nobody measured. */
 export const DontGuessUp: Story = { tags: ['!visual'], name: "Don't: count them as up", args: { days: sampleDays(30).map((d) => (d.state === 'none' ? { ...d, state: 'up' as const } : d)) } };

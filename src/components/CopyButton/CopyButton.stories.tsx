@@ -16,7 +16,7 @@ export const Playground: Story = {};
 export const IconOnly: Story = { args: { iconOnly: true, children: 'Copy the API key', variant: 'ghost' } };
 export const WithAField: Story = {
   name: 'Next to a field',
-  render: () => <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-2)', alignItems: 'center', maxWidth: 'var(--container-sm)' }}>
+  render: () => <div className="flex flex-wrap gap-2 items-center max-w-sm">
     <Input readOnly value="https://serupa.app/invite/7Hq2" aria-label="Invite link" />
     <CopyButton value="https://serupa.app/invite/7Hq2" size="md">Copy link</CopyButton>
   </div>,

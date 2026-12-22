@@ -30,7 +30,7 @@ export const DropAndReturn: Story = {
   render: function Render(args) {
     const [online, setOnline] = React.useState(true);
     return (
-      <div style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
+      <div className="grid gap-3 justify-items-start">
         <Button size="sm" variant="secondary" onClick={() => setOnline(!online)}>{online ? 'Drop the connection' : 'Bring it back'}</Button>
         <OfflineBanner {...args} online={online} placement="inline" />
       </div>

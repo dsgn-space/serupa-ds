@@ -24,15 +24,15 @@ const CONTENT: Record<string, { trigger: string; body: React.ReactNode; footer?:
   },
   Nearby: {
     trigger: 'Cafés nearby',
-    body: <div style={stack}><p style={{ margin: 0 }}>Kopi Kenangan, 3 minutes</p><p style={{ margin: 0 }}>Tanamera, 6 minutes</p><p style={{ margin: 0 }}>Anomali, 9 minutes</p></div>,
+    body: <div style={stack}><p className="m-0">Kopi Kenangan, 3 minutes</p><p className="m-0">Tanamera, 6 minutes</p><p className="m-0">Anomali, 9 minutes</p></div>,
   },
   Announcements: {
     trigger: 'What’s new',
-    body: <div style={stack}><p style={{ margin: 0 }}>Search now finds archived projects.</p><p style={{ margin: 0 }}>Exports include comments.</p></div>,
+    body: <div style={stack}><p className="m-0">Search now finds archived projects.</p><p className="m-0">Exports include comments.</p></div>,
   },
   'Project details': {
     trigger: 'Project details',
-    body: <div style={stack}><p style={{ margin: 0 }}>Atlas is the new customer portal, due on 28 November.</p><p style={{ margin: 0 }}>Owner: Dewi Lestari. 12 people, 48 tasks, 9 open.</p></div>,
+    body: <div style={stack}><p className="m-0">Atlas is the new customer portal, due on 28 November.</p><p className="m-0">Owner: Dewi Lestari. 12 people, 48 tasks, 9 open.</p></div>,
     footer: (close) => <Button onClick={close}>Open project</Button>,
   },
 };
@@ -110,7 +110,7 @@ function OpenDrawer(props: DrawerProps & { docs: boolean }) {
   const [open, setOpen] = React.useState(!docs);
   return <><Button onClick={() => setOpen(true)}>Open filters</Button><Drawer {...args} open={open} onOpenChange={setOpen} /></>;
 }
-const filters = <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-4)' }}><Field label="Name"><Input placeholder="Search projects" /></Field><Checkbox>Only mine</Checkbox></div>;
+const filters = <div className="flex flex-col gap-4"><Field label="Name"><Input placeholder="Search projects" /></Field><Checkbox>Only mine</Checkbox></div>;
 /** Do: the actions in `footer`, where they stay in view, with the main action last. */
 export const DoFooterActions: Story = {
   name: 'Do: put the actions in the footer',
@@ -119,5 +119,5 @@ export const DoFooterActions: Story = {
 /** Don't: the actions in the body, main action first, where they scroll away with the content. */
 export const DontBodyActions: Story = { tags: ['!visual'],
   name: "Don't: bury the actions in the body",
-  render: (args, ctx) => <OpenDrawer {...args} docs={ctx.viewMode === 'docs'}>{filters}<div style={{ display: 'flex', gap: 'var(--spacing-2)', marginTop: 'var(--spacing-4)' }}><Button>Apply</Button><Button variant="secondary">Reset</Button></div></OpenDrawer>,
+  render: (args, ctx) => <OpenDrawer {...args} docs={ctx.viewMode === 'docs'}>{filters}<div className="flex gap-2 mt-4"><Button>Apply</Button><Button variant="secondary">Reset</Button></div></OpenDrawer>,
 };

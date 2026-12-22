@@ -34,11 +34,11 @@ function ProfilePhotoDemo(args: React.ComponentProps<typeof ImageCropper>) {
   const [area, setArea] = React.useState<CropArea | null>(null);
   const [out, setOut] = React.useState<string | null>(null);
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-start' }}>
+    <div className="flex flex-wrap gap-6 items-start">
       <Field label="Profile photo" hint="Shown round, beside your name." style={{ inlineSize: 320 }}>
         <ImageCropper {...args} aria-label={undefined} onCropChange={setArea} />
       </Field>
-      <div style={{ display: 'grid', gap: 8, justifyItems: 'start' }}>
+      <div className="grid gap-2 justify-items-start">
         <Button size="sm" onClick={async () => { if (!area) return; const b = await cropImage(args.src, area, { width: 160 }); if (b) setOut(URL.createObjectURL(b)); }}>Save</Button>
         {out ? <img src={out} alt="Your new avatar, cropped" width={80} height={80} style={{ borderRadius: '50%' }} /> : null}
       </div>
