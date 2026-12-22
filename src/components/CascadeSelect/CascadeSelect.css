@@ -74,6 +74,7 @@
 @media (pointer: coarse) { .srp-cascade-select__option { min-block-size: var(--spacing-11); } }   /* 44px to pick on a touch screen, as Menu's items */
 @media (hover: hover) { .srp-cascade-select__option:hover:not([aria-disabled="true"]) { background: var(--cascade-select-option-hover, var(--fill-secondary)); } }
 .srp-cascade-select__option:active:not([aria-disabled="true"]) { background: var(--cascade-select-option-bg-pressed, var(--fill)); }
+@media (hover: none) { .srp-cascade-select__option:active:not([aria-disabled="true"]) { transition: background-color var(--duration-0) var(--delay-200); } }   /* touch: the fill waits, so a finger that starts a scroll here doesn't flash it */
 /* The chosen path: a tint, at the weight of the others so a long name wraps the same once picked. A bar at the start
    (right in rtl) shows only with more contrast, as in menus and lists (highlight-indicator-width). */
 .srp-cascade-select__option { --srp-bar: var(--highlight-indicator-width); }

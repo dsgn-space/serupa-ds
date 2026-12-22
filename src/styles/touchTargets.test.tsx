@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { describe, expect, test } from 'vitest';
+import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
-import { coarsePointer, css, press } from '../../tools/test/vitest/helpers';
+import { coarsePointer, css, press, withMotion } from '../../tools/test/vitest/helpers';
 import { Breadcrumb, BreadcrumbItem } from '../components/Breadcrumb/Breadcrumb';
 import { Checkbox, CheckboxGroup } from '../components/Checkbox/Checkbox';
 import { Radio, RadioGroup } from '../components/Radio/Radio';
@@ -25,7 +26,8 @@ import { Carousel } from '../components/Carousel/Carousel';
 import { CascadeSelect } from '../components/CascadeSelect/CascadeSelect';
 import { TreeView } from '../components/TreeView/TreeView';
 import { Menubar, MenubarMenu } from '../components/Menubar/Menubar';
-import { MenuItem } from '../components/Menu/Menu';
+import { List, ListItem } from '../components/List/List';
+import { Menu, MenuItem } from '../components/Menu/Menu';
 
 // Touch-sized targets (EQ1): on a touch screen ((pointer: coarse)) the small controls take a press 44px high (Apple
 // and Material ask for 44 to 48px), the Splitter's 8px handle a 24px-wide one, with nothing moving and no two
@@ -279,5 +281,33 @@ describe('a checkbox or radio pressed on a touch screen', () => {
         expect([id, ...(await press(input(id).closest('label')!, () => look(id)))]).toEqual([id, ...rest]);
       }
     });
+  });
+});
+
+describe('a row under a finger that starts a scroll', () => {
+  // On an iPhone a row was gray from the touch until the scroll took over, 0.1 to 0.2 seconds, on every swipe.
+  test('a row\'s pressed fill waits on a touch screen: none at first, there once the finger has rested', async () => {
+    await coarsePointer((active) => withMotion(async () => {
+      if (!active) return;
+      const look = async (row: HTMLElement) => {
+        const fill = () => getComputedStyle(row).backgroundColor, rest = fill(), seen: Array<[number, string]> = [];
+        // userEvent calls start once awaited, so chain one now and look while the row is held.
+        const held = userEvent.click(row, { delay: 700, force: true }).then(() => {});
+        await expect.poll(() => row.matches(':active') || !!row.querySelector(':active'), { interval: 5, timeout: 5000 }).toBe(true);
+        const from = performance.now();
+        while (performance.now() - from < 500) { seen.push([performance.now() - from, fill()]); await new Promise((f) => requestAnimationFrame(f)); }
+        await held;
+        // Against the pressed fill, not the one at rest: the emulated finger is a mouse, which focuses a Menu's item first.
+        const pressed = seen.at(-1)![1];
+        return [seen.filter(([t]) => t < 100).every(([, c]) => c !== pressed), pressed !== rest];
+      };
+      const list = await render(<List aria-label="Files"><ListItem title="Report" onClick={() => {}} /></List>);
+      expect(await look(list.getByRole('listitem').element() as HTMLElement), 'List').toEqual([true, true]);
+      await list.unmount();
+      const menu = await render(<Menu defaultOpen trigger={<Button>Actions</Button>}><MenuItem>Edit</MenuItem><MenuItem>Delete</MenuItem></Menu>);
+      const item = menu.getByRole('menuitem', { name: 'Delete' }).element() as HTMLElement;
+      await expect.poll(() => item.closest('[role="menu"]')!.getAnimations().length).toBe(0);
+      expect(await look(item), 'Menu').toEqual([true, true]);
+    }));
   });
 });
