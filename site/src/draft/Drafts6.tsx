@@ -15,6 +15,7 @@ import { ToggleButton } from '../../../src/components/ToggleButton/ToggleButton'
 import { ToggleGroup } from '../../../src/components/ToggleGroup/ToggleGroup';
 import { SerupaProvider } from '../../../src/internal/provider';
 import * as F from '../../../src/material';
+import * as O from '../../../src/material/outlined';
 import { langProps, languageName, languages, ownName, pageLanguage, pickLanguage } from '../language';
 import { pages } from '../pages';
 import { RouterLink } from '../router';
@@ -29,13 +30,10 @@ import { Pixels } from './pixel';
 import { SCENES } from './scenes';
 import { Squares } from './squares';
 import { OutlinedIcons } from './outlined';
-import { OUTLINES } from './outlines';
 import { fill, WORDS, type Words } from './words';
 import './draft6.css';
 
 const NAMES = ['Favorite', 'ShoppingBag', 'Home', 'LocalCafe', 'Mail', 'Bolt'] as const;
-const drawn = (name: string) => ({ name: name + ':outlined', d: OUTLINES[name]! });
-const O = { Favorite: drawn('favorite'), ShoppingBag: drawn('shopping_bag'), Home: drawn('home'), LocalCafe: drawn('local_cafe'), Mail: drawn('mail'), Bolt: drawn('bolt') };
 const SCREENS = pages.filter((p) => p.section === 'Patterns' && p.stories).sort((a, b) => a.name.localeCompare(b.name, 'en'));
 const PARTS = pages.filter((p) => p.section === 'Components' && p.component).length;
 /** A drawing in a brand color of its own. */
