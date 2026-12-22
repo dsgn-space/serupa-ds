@@ -210,9 +210,9 @@ function Stage({ entry, className, language = ENGLISH }: { entry: StoryEntry; cl
 function OwnFrame({ entry, language = ENGLISH }: { entry: StoryEntry; language?: ExampleLanguage }) {
   const page = pages.find((p) => p.stories === entry.file);
   if (!page) return null;
-  return <iframe className="site-demo__frame" style={{ blockSize: frameOf(entry)?.height }} title={`${entry.name}, example`} src={href(inLanguage(`/frame/${page.id}--${entry.slug}`, language))} loading="lazy" />;
+  return <iframe className="site-demo__frame" style={{ blockSize: heightOf(entry) }} title={`${entry.name}, example`} src={href(inLanguage(`/frame/${page.id}--${entry.slug}`, language))} loading="lazy" />;
 }
-const frameOf = (entry: StoryEntry) => (parameter(entry, 'docs') as { story?: { inline?: boolean; height?: string } } | undefined)?.story;
+const heightOf = (entry: StoryEntry) => (parameter(entry, 'docs') as { story?: { height?: string } } | undefined)?.story?.height;
 
 /** One story in its frame: the live example, and its code on request. */
 function Demo({ entry }: { entry: StoryEntry }) {
@@ -249,12 +249,13 @@ export function Canvas({ of }: { of?: unknown }) {
   return entry ? <Demo entry={entry} /> : null;
 }
 
-/** A story on its own, without a frame: the docs' diagrams draw over it. One that says docs.story.inline: false (a page
- *  shell, whose layout answers the window) gets a frame, so it lays itself out for the width it has here. */
+/** A story on its own, without a frame: the docs' diagrams draw over it. One with the siteFrame parameter (a page shell,
+ *  whose layout answers the window) gets a frame, so it lays itself out for the width it has here. Not Storybook's own
+ *  docs.story.inline: false: its frame starts in the light theme and turns the docs page around it light too. */
 export function Story({ of }: { of?: unknown }) {
   const entry = entryOf(of);
   if (!entry) return null;
-  return frameOf(entry)?.inline === false ? <div className="w-full" data-site-demo=""><OwnFrame entry={entry} /></div> : <Stage entry={entry} />;
+  return parameter(entry, 'siteFrame') === true ? <div className="w-full" data-site-demo=""><OwnFrame entry={entry} /></div> : <Stage entry={entry} />;
 }
 
 /** The first story: the component as it usually looks. On a component's page the guide draws it under its lead
