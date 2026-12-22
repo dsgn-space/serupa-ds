@@ -377,7 +377,7 @@ describe('CommandPalette', () => {
     await r.rerender(<SerupaProvider labels={idLabels}><CommandPalette id="ld" defaultOpen commands={[]} loading /></SerupaProvider>);
     await expect.poll(() => [...document.querySelectorAll('dialog [role="status"]')].find((x) => x.querySelector('[data-component="loader"]'))?.textContent).toBe('Memuat…');
   });
-  test('query held by the app: it opens on that search, typing goes to onQueryChange at once, and reopening keeps it', async () => {
+  test('query held by the app: it opens on that search, selected, typing goes to onQueryChange at once, and reopening keeps it selected so typing replaces it', async () => {
     const asked: string[] = [];
     function Held() {
       const [open, setOpen] = React.useState(true);
@@ -390,14 +390,44 @@ describe('CommandPalette', () => {
     await render(<Held />);
     await expect.poll(() => document.activeElement).toBe(field());
     expect([field().value, labels()]).toEqual(['proj', ['New project', 'Archive project']]);
-    expect([field().selectionStart, field().selectionEnd]).toEqual([4, 4]);   // after the search, in every engine
-    await userEvent.keyboard('{Backspace}');
+    expect([field().selectionStart, field().selectionEnd]).toEqual([0, 4]);   // all of it, in every engine
+    await userEvent.keyboard('{ArrowRight}{Backspace}');
     expect(asked).toEqual(['pro']);
     await userEvent.keyboard('{Escape}');
     await expect.poll(() => isOpen('hq')).toBe(false);
     await userEvent.click(el('reopen'));
     await expect.poll(() => isOpen('hq')).toBe(true);
-    expect([field().value, asked]).toEqual(['pro', ['pro']]);
+    await expect.poll(() => document.activeElement).toBe(field());
+    expect([field().value, field().selectionStart, field().selectionEnd, asked]).toEqual(['pro', 0, 3, ['pro']]);
+    await userEvent.keyboard('t');
+    expect(asked).toEqual(['pro', 't']);
+  });
+
+  test('a × named "Clear search" shows once something is typed: it empties the search, lists every command again and puts focus back in the field', async () => {
+    const asked: string[] = [];
+    await render(<CommandPalette id="clr" defaultOpen commands={COMMANDS} onQueryChange={(x) => asked.push(x)} />);
+    expect(page.getByRole('button', { name: 'Clear search' }).elements()).toHaveLength(0);
+    await userEvent.type(field(), 'proj');
+    expect(labels()).toEqual(['New project', 'Archive project']);
+    await userEvent.click(page.getByRole('button', { name: 'Clear search' }));
+    expect([field().value, document.activeElement === field(), isOpen('clr')]).toEqual(['', true, true]);
+    expect(labels()).toEqual(COMMANDS.map((c) => c.label));
+    await expect.poll(() => asked.at(-1)).toBe('');
+    expect(page.getByRole('button', { name: 'Clear search' }).elements()).toHaveLength(0);
+  });
+
+  test('the search row is 44px with its line, empty or with the × in it, as the field alone was', async () => {
+    await render(<CommandPalette defaultOpen commands={COMMANDS} />);
+    const row = () => field().parentElement!.getBoundingClientRect().height;
+    expect(row()).toBe(44);
+    await userEvent.type(field(), 'a');
+    expect(row()).toBe(44);
+  });
+
+  test('the × is "Hapus pencarian" in Indonesian', async () => {
+    await render(<SerupaProvider labels={idLabels}><CommandPalette defaultOpen commands={COMMANDS} /></SerupaProvider>);
+    await userEvent.type(field(), 'a');
+    expect(page.getByRole('button', { name: 'Hapus pencarian' }).elements()).toHaveLength(1);
   });
 
   test('Alt, Ctrl or ⌘ with an arrow, Page Up or Down, or Enter is the browser\'s or the app\'s: the highlight stays and nothing runs', async () => {

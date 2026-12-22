@@ -17,7 +17,10 @@ import { Dialog, type DialogProps } from '../Dialog/Dialog';
 import { Highlight } from '../Highlight/Highlight';
 import { Kbd } from '../Kbd/Kbd';
 import { useShortcut } from '../../internal/shortcuts';
-import { en as words } from './labels';
+import { en as own } from './labels';
+import { en as searchWords } from '../SearchInput/labels';
+import { IconButton } from '../IconButton/IconButton';
+import * as icons from '../../material/builtin';
 import { warnOnce } from '../../internal/warn';
 import { leave } from '../../internal/leave';
 
@@ -65,7 +68,8 @@ export interface CommandPaletteProps extends Omit<DialogProps, 'title' | 'descri
   emptyText?: React.ReactNode | undefined;
   /** How many it lists at most while searching, the best matches first. Default: 50. */
   limit?: number | undefined;
-  /** What's in the search field (controlled): an opening then keeps it, so you can open the palette on a search. Use with onQueryChange. */
+  /** What's in the search field (controlled): an opening then keeps it, selected so typing replaces it, so you can open
+   *  the palette on a search or on the last one. Use with onQueryChange. */
   query?: string | undefined;
   /** Called with what's typed, as it changes (and with "" when an opening clears it): to fetch the commands that match
    *  from a server, with filter={false} and loading. */
@@ -80,6 +84,9 @@ export interface CommandPaletteProps extends Omit<DialogProps, 'title' | 'descri
 }
 
 interface Row { c: Command; i: number; s: number }
+
+// Its own words, and SearchInput's for the × ("Clear search", in every language pack already).
+const words = /* @__PURE__ */ Object.assign({}, own, searchWords);
 
 // How well a command matches the folded query: 0 for no match; the label itself beats a label that starts with it,
 // which beats one with a word that does, which beats one that has it inside, which beats a keyword.
@@ -198,9 +205,12 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
   const live = useLatest(handlers);
   const act = React.useMemo<OptionActs>(() => ({ choose: (r) => live.current.choose(r), hover: (r) => live.current.hover(r) }), [live]);
   const at = current ? usable.indexOf(current) : 0;
-  // Opened on a search, the caret goes after it, so typing adds to it and Backspace takes its last letter: WebKit put
-  // it before the first, where typing went in front and Backspace did nothing (Cross-browser, 5 Dec).
-  const toEnd = (e: React.FocusEvent<HTMLInputElement>) => { const n = e.currentTarget.value.length; e.currentTarget.setSelectionRange(n, n); };
+  // Opened on a search (one the app keeps from last time, or sets), the whole of it is selected, as Spotlight does:
+  // typing replaces it at once, while Enter or the arrows still use it and → puts the caret after it to add to it.
+  // Set in every engine: WebKit left the caret before the first letter (Cross-browser, 5 Dec).
+  const selectAll = (e: React.FocusEvent<HTMLInputElement>) => e.currentTarget.setSelectionRange(0, e.currentTarget.value.length);
+  // The ×: empties the search and puts focus back in the field, which lists every command again from the top.
+  const clear = () => { setQuery(''); setActive(0); if (field.current) field.current.focus(); };
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     // With Alt, Ctrl or ⌘ these keys are the browser's or the system's (Ctrl+PageDown changes tabs, ⌘+↓ goes to the end).
     if (isComposing(e) || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -214,10 +224,14 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
   return (
     <Dialog {...rest} ref={ref} className={cn('srp-command-palette', props.className)} aria-label={rest['aria-label'] || labels.commandPalette}
       open={open} onOpenChange={change} closeButton={false} initialFocus={field} closeOnBackdrop={props.closeOnBackdrop} finalFocus={props.finalFocus}>
-      <input ref={field} className="srp-command-palette__field" type="text" role="combobox" aria-expanded="true" aria-controls={base + '-list'}
+      <div className="srp-command-palette__search">
+      <input ref={field} id={base + '-field'} className="srp-command-palette__field" type="text" role="combobox" aria-expanded="true" aria-controls={base + '-list'}
         aria-autocomplete="list" aria-activedescendant={currentId || undefined} aria-label={props.placeholder || labels.searchCommands}
         placeholder={props.placeholder || labels.searchCommands} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}
-        value={query} onChange={(e) => { setQuery(e.currentTarget.value); setActive(0); }} onKeyDown={onKeyDown} onFocus={toEnd} />
+        value={query} onChange={(e) => { setQuery(e.currentTarget.value); setActive(0); }} onKeyDown={onKeyDown} onFocus={selectAll} />
+      {query ? <IconButton className="srp-command-palette__clear" icon={icons.Close} label={labels.clearSearch} size="sm" hideTitle
+        aria-controls={base + '-field'} onMouseDown={(e) => e.preventDefault()} onClick={clear} /> : null}
+      </div>
       <div ref={list} id={base + '-list'} role="listbox" aria-label={labels.commandPalette} aria-busy={loading || undefined} className="srp-command-palette__list">
         {groups.map(([name, rs], g) => (
           <div key={name} role="group" aria-labelledby={base + '-g' + g} className="srp-command-palette__group">
@@ -233,7 +247,7 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
 }
 
 /* CommandPalette: a Dialog with a search field over a list of commands and pages, opened with ⌘K or Ctrl+K (hotkey)
-   from anywhere on the page. Typing filters the list (ignoring case and accents, best matches first) and marks what
+   from anywhere on the page. A × after the search clears it. Typing filters the list (ignoring case and accents, best matches first) and marks what
    matched; ArrowUp and ArrowDown move through it while focus stays in the field (role="combobox" with
    aria-activedescendant over a role="listbox"), Enter or a click chooses. Choosing closes the palette, then runs the
    command's onSelect (or goes to its href) and onSelect. The number of matches is said once typing stops. Other props

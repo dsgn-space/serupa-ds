@@ -660,7 +660,8 @@ describe('Form (bug hunt, 19 December)', () => {
     await userEvent.type(el('cc'), '4111222233334444');
     await userEvent.type(el('cvc'), '123');
     await expect.poll(() => window.localStorage.getItem('serupa-form-draft:cc-sec')).toContain('Ani');
-    const saved = window.localStorage.getItem('serupa-form-draft:cc-sec')!;
+    // The values alone: the draft's own time ("at") can hold "123" among its digits.
+    const saved = JSON.stringify((JSON.parse(window.localStorage.getItem('serupa-form-draft:cc-sec')!) as { values: unknown }).values);
     expect(saved).not.toContain('4111222233334444');
     expect(saved).not.toContain('123');
   });
