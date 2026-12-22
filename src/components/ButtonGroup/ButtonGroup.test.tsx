@@ -124,27 +124,44 @@ describe('ButtonGroup', () => {
     await userEvent.unhover(el('s1'));
   });
 
+  test('outline and disabled buttons: the resting fill under the border follows its rounded corners, and no shadow falls across the shared line', async () => {
+    await render(<>
+      <ButtonGroup id="ro" aria-label="View"><Button variant="outline" id="o1">Day</Button><Button variant="outline" id="o2">Week</Button><Button variant="outline" id="o3">Month</Button></ButtonGroup>
+      <ButtonGroup id="rd" aria-label="Publish"><Button id="d1" disabled>Publish</Button><IconButton id="d2" variant="primary" disabled icon="expand_more" label="More" /></ButtonGroup>
+    </>);
+    for (const id of ['o1', 'o2', 'o3', 'd1', 'd2']) {
+      const s = getComputedStyle(el(id));
+      // One layer clipped to the border's own shape, curves and all (where the browser can; elsewhere the plain fill
+      // reaches under the border); never straight strips laid along the edges.
+      expect([id, s.backgroundClip.split(', ')[0], s.backgroundSize.split(', ').every((v) => v === 'auto')]).toEqual([id, CSS.supports('background-clip', 'border-area') ? 'border-area' : 'border-box', true]);
+    }
+    // Each one's shadow is cut off 1px past where it meets its neighbor (not at the edge itself, where a cut at a
+    // fraction of a pixel lets the page show through a hairline), so it can't show through the neighbor's fill.
+    const sides = (id: string) => {
+      const v = (/inset\(([^)]*)\)/.exec(getComputedStyle(el(id)).clipPath)?.[1] ?? '').split(' ').map((x) => x === '-1px');
+      return [v[0], v[1] ?? v[0], v[2] ?? v[0], v[3] ?? v[1] ?? v[0]];   // top, right, bottom, left, written short when equal
+    };
+    expect(['o1', 'o2', 'o3'].map(sides)).toEqual([[false, true, false, false], [false, true, false, true], [false, false, false, true]]);
+  });
+
   test('outline buttons: the shared line and the edges look the same hovered and held as at rest, across and down, in every theme', async () => {
     await render(<>
       <ButtonGroup id="gl" aria-label="Clipboard"><Button variant="outline" id="l1">Copy</Button><Button variant="outline" id="l2">Cut</Button><Button variant="outline" id="l3">Paste</Button></ButtonGroup>
       <ButtonGroup id="gv" aria-label="Align" orientation="vertical"><ToggleButton id="v1">Top</ToggleButton><ToggleButton id="v2">Middle</ToggleButton><ToggleButton id="v3">Bottom</ToggleButton></ButtonGroup>
     </>);
     // What the screen shows on a border: each button there, lowest first, lays what it has under its border (its fill,
-    // when that reaches under it, or the strips of resting fill laid there) and then its border. The --separator line is
-    // see-through, so a darker fill under it darkens it.
-    const under = (e: HTMLElement, side: 'Top' | 'Left' | 'Right' | 'Bottom') => {
+    // when that reaches under it, or the resting fill clipped to the border's shape) and then its border. The
+    // --separator line is see-through, so a darker fill under it darkens it.
+    const under = (e: HTMLElement) => {
       const s = getComputedStyle(e), clips = s.backgroundClip.split(', ');
       if (clips.at(-1) === 'border-box') return fillOf(e);
-      // The strips go top, bottom, left, right; one left out is 0px across.
-      const strip = s.backgroundSize.split(', ')[['Top', 'Bottom', 'Left', 'Right'].indexOf(side)] ?? '';
-      const gone = /(^|\s)0px/.test(strip);
-      return (!gone && clips[0] === 'border-box' && /^linear-gradient\((rgba?\([^)]*\)|color\([^)]*\))/.exec(s.backgroundImage)?.[1]) || 'rgba(0, 0, 0, 0)';
+      return (clips[0] === 'border-area' && /^linear-gradient\((rgba?\([^)]*\)|color\([^)]*\))/.exec(s.backgroundImage)?.[1]) || 'rgba(0, 0, 0, 0)';
     };
     const drawn = (layers: Array<[HTMLElement, 'Top' | 'Left' | 'Right' | 'Bottom']>) => layers
       .map(([e, side], i) => ({ e, side, i, z: Number.parseInt(getComputedStyle(e).zIndex, 10) || 0 }))
       .sort((a, b) => a.z - b.z || a.i - b.i)
       // A button with no border on that side (the second of a pair leaves the line to the first) lays nothing there.
-      .reduce((below, { e, side }) => getComputedStyle(e)[`border${side}Width`] === '0px' ? below : layered(getComputedStyle(e)[`border${side}Color`], layered(under(e, side), below)), 'rgb(255, 255, 255)')
+      .reduce((below, { e, side }) => getComputedStyle(e)[`border${side}Width`] === '0px' ? below : layered(getComputedStyle(e)[`border${side}Color`], layered(under(e), below)), 'rgb(255, 255, 255)')
       .replace(/[\d.]+/g, (n) => String(Math.round(Number(n) * 100) / 100));
     const lines = () => [
       drawn([[el('l2'), 'Top']]), drawn([[el('l1'), 'Right'], [el('l2'), 'Left']]), drawn([[el('l2'), 'Right'], [el('l3'), 'Left']]),
@@ -161,8 +178,10 @@ describe('ButtonGroup', () => {
       const hoverAcross = lines().split(' / ').slice(0, 3).join(' / ');
       await userEvent.hover(el('v2'));
       const hoverDown = lines().split(' / ').slice(3).join(' / ');
-      if (`${hoverAcross} / ${hoverDown}` !== rest) off.push(`${t} hovered: ${hoverAcross} / ${hoverDown}, at rest ${rest}`);
+      // A browser that can't clip the resting fill to the border's shape lets a hovered or held fill darken the lines.
       await userEvent.unhover(el('v2'));
+      if (!CSS.supports('background-clip', 'border-area')) continue;
+      if (`${hoverAcross} / ${hoverDown}` !== rest) off.push(`${t} hovered: ${hoverAcross} / ${hoverDown}, at rest ${rest}`);
       el('l2').setAttribute('data-pressed', '');
       el('v2').setAttribute('data-pressed', '');
       if (lines() !== rest) off.push(`${t} held: ${lines()}, at rest ${rest}`);
