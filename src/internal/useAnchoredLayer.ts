@@ -11,10 +11,10 @@ type Ref = React.RefObject<HTMLElement | null>;
 // it sits in, if any (a submenu's item in its menu): that layer is in the top layer, drawn where it's placed, so what
 // holds it in the page doesn't clip it.
 const TOP = ':popover-open, :modal';
+// Past a shadow root to its host: a box outside it can hold the anchor too.
+const up = (e: Element): Element | null => e.parentElement ?? (e.parentNode instanceof ShadowRoot ? e.parentNode.host : null);
 function clippers(a: HTMLElement): Element[] {
   const out: Element[] = [];
-  // Past a shadow root to its host: a box outside it can clip the anchor too.
-  const up = (e: Element): Element | null => e.parentElement ?? (e.parentNode instanceof ShadowRoot ? e.parentNode.host : null);
   for (let e = up(a); e && e !== document.body && e !== document.documentElement; e = up(e)) {
     const cs = getComputedStyle(e);
     if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') out.push(e);
@@ -28,15 +28,28 @@ function inPath(e: Event, node: Node): boolean {
   return path.length ? path.includes(node) : e.target instanceof Node && node.contains(e.target);
 }
 function inTopLayer(e: Element): boolean { try { return e.matches(TOP); } catch { return false; } }
-/** True when the anchor moves only as the page scrolls: nothing between it and the page clips it, is fixed or sticky to
-    the screen, or is in the top layer. Its layer is then placed in the page, not on the screen (see placeLayer). */
-function inPage(a: HTMLElement, clips: Element[]): boolean {
-  if (clips.length) return false;
-  for (let e: Element | null = a; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+/** Whether `e` or a box it sits in is held to the screen: fixed, sticky, or in the top layer (`top` leaves that out). */
+function held(e: Element | null, top = true): boolean {
+  for (; e && e !== document.body && e !== document.documentElement; e = up(e)) {
     const p = getComputedStyle(e).position;
-    if (p === 'fixed' || p === 'sticky' || inTopLayer(e)) return false;
+    if (p === 'fixed' || p === 'sticky') return true;
+    if (inTopLayer(e)) return top;
   }
-  return true;
+  return false;
+}
+/** Whether a finger can scroll the box up and down: many boxes only clip, scroll sideways (a wide table's), or could
+    scroll but hold nothing taller than they are (overflow-x: auto makes overflow-y auto too). */
+const scrolls = (e: Element): boolean => e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY);
+/** True when a bar held to the screen (a sticky header, a bottom bar) covers the anchor from top to bottom. */
+function covered(a: Element, layer: Element): boolean {
+  let host = a;
+  for (let root = a.getRootNode(); root instanceof ShadowRoot; root = host.getRootNode()) host = root.host;
+  const r = a.getBoundingClientRect(), x = r.left + r.width / 2;
+  return [r.top + 1, r.bottom - 1].every((y) => {
+    // The first thing drawn there, past the layer itself. Off the screen there is nothing, which counts as covered.
+    const over = document.elementsFromPoint(x, y).find((e) => !layer.contains(e));
+    return !over || (!over.contains(host) && !host.contains(over) && held(over, false));
+  });
 }
 /** True when nothing of the anchor can be seen: it has scrolled out of the window or out of a box that clips it. An
     anchor with no box (display: none) counts as seen, so its layer is placed as before. */
@@ -103,22 +116,24 @@ export function useAnchoredLayer(open: boolean, layer: Ref, anchor: Ref, opts: A
     showLayer(p);
     // The gap and the anchor's direction are style reads: once, and again only when sizes change (a density or
     // theme switch), not on every scroll.
-    let offset = 0, rtl = false, clips: Element[] = [], page = false;
-    const measure = () => { offset = cssLength(p, offsetVar); rtl = isRtl(a); clips = clippers(a); page = matchMedia('(pointer: coarse)').matches && inPage(a, clips); };
+    let offset = 0, rtl = false, clips: Element[] = [], free = false, page = false;
+    const measure = () => { offset = cssLength(p, offsetVar); rtl = isRtl(a); clips = clippers(a); free = !held(a); page = free && matchMedia('(pointer: coarse)').matches && !clips.some(scrolls); };
     // Once its anchor has scrolled out of view the layer hides, rather than staying pinned to the window's edge with
     // nothing under it (over a sticky header), and shows again, placed, when the anchor comes back. Focus in it
-    // leaves as it hides, which closes the layers that close when focus leaves (onFocusOutside).
-    // On a touch screen, an anchor that moves only with the page (a Button in the text) places its layer in the page, so
+    // leaves as it hides, which closes the layers that close when focus leaves (onFocusOutside). It hides too once a
+    // sticky header or a bottom bar covers the anchor, unless focus is in the layer: someone typing in a Popover whose
+    // button goes under the header, as a phone's keyboard opens, keeps it.
+    // On a touch screen, an anchor that moves with the page (a Button in the text) places its layer in the page, so
     // the page's scroll carries both together in the same frame. A phone (Safari on iPhone above all) scrolls on its
     // own thread and moved a layer placed on the screen a frame late, in anchor() or in script, so it wobbled against
-    // its button. With a mouse, and elsewhere (in a scrolling box, a fixed bar, another layer), it is placed on the
-    // screen, where a window made narrower can't leave it past the page's new edge for a frame:
+    // its button. With a mouse, and elsewhere (in a box that scrolls up and down, a fixed bar, another layer), it is
+    // placed on the screen, where a window made narrower can't leave it past the page's new edge for a frame:
     // the layer follows the anchor in CSS between the handlers below (anchor positioning); an anchor that isn't an
     // HTML element (an SVG's), or a browser without anchor() (Chrome before 125, which would drop the whole left and
     // top and leave the layer mid-screen), is placed in px, as before.
     const named = a instanceof HTMLElement && canAnchor() ? anchorName(a) : undefined, name = named && named[0];
     const update = () => {
-      const gone = anchorGone(a, clips);
+      const gone = anchorGone(a, clips) || (free && !p.contains(deepActive()) && covered(a, p));
       p.style.visibility = gone ? 'hidden' : '';
       if (gone) return;
       if (matchWidth) p.style.minWidth = a.offsetWidth + 'px';
