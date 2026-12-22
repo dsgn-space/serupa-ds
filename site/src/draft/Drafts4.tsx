@@ -30,12 +30,12 @@ export function DraftH() {
     ['Components', '/components', 'components', `${parts} components, each with examples and a short guide.`],
     ['Patterns', '/patterns', 'patterns', `${examples} example pages, such as sign in, checkout and booking.`],
     ['Foundations', '/foundations', 'foundations', 'The colors, type sizes, spacing and icons that every component uses.'],
-    ['Guides', '/guides', 'guides', 'How to install it, change how it looks and update to a new version.'],
+    ['The story', '/about', 'guides', 'Why Serupa exists, how it is made and the decisions behind it.'],
   ];
   return <Shell><div className="site-home dh">
-    <section className="dh-t dh-hero"><div className="dh-hero__words"><Heading level={1}>Serupa, a design system for React</Heading>
-      <p>{parts} components and {examples} example pages that share the same colors, type and spacing. The same set works for a shop, a booking site, a dashboard or a chat app.</p>
-      <div className="dh-go" data-mode="light" data-brand={brand}><Button href="/getting-started" size="lg" variant="secondary">Get started</Button></div></div><Pixels name="assembly" /></section>
+    <section className="dh-t dh-hero"><div className="dh-hero__words"><Heading level={1}>Serupa, a design system by Diki</Heading>
+      <p>{parts} React components that every project starts from, whether it’s a shop, a booking site, a dashboard or a chat app. This page is made with them too.</p>
+      <div className="dh-go"><span data-mode="light" data-brand={brand}><Button href="/components" size="lg" variant="secondary">See the components</Button></span><RouterLink href="/about">Read the story</RouterLink></div></div><Pixels name="assembly" /></section>
     <section className="dh-t dh-color"><Words title="Color">There are {BRANDS.length} brand colors. Choosing one here changes this page, drawings included.</Words><Pixels name="palette" /><Swatches className="d-chips" /></section>
     <section className="dh-t dh-lamp" data-mode="dark" data-brand={brand}><Words title="Light and dark">Each color has a light and a dark version. The lamp switches this page between them.</Words><Pixels name={dark ? 'lampOn' : 'lampOff'} /><div className="dh-switch"><Switch checked={dark} onCheckedChange={(v: boolean) => set({ mode: v ? 'dark' : 'light' })} aria-label="Dark mode" /></div></section>
     <section className="dh-t dh-icons"><Words title="Icons">Material Symbols, filled or outlined. They line up with the text beside them.</Words><div aria-hidden="true">{ICONS.map((n) => <Icon key={n.name} icon={n} />)}</div></section>

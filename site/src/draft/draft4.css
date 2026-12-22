@@ -10,7 +10,7 @@
 .dh-hero h1 { color: inherit; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.025em; font-weight: 600; text-wrap: balance; }
 .dh-hero p { line-height: 1.55; max-inline-size: 34rem; }
 .dh-t.dh-hero > .pix { inline-size: 100%; max-inline-size: 450px; margin-inline: auto; }
-.dh-go { background: none; }
+.dh-go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-3) var(--spacing-5); } .dh-go > span { background: none; } .dh-go > a { color: inherit; text-underline-offset: 4px; padding-block: var(--spacing-2); }
 .dh-color, .dh-lamp, .dh-cal, .dh-talk > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: var(--spacing-4); }
 .dh-color { background: color-mix(in oklab, var(--accent) 12%, var(--bg)); } .dh-color .d-chips { grid-column: 1 / -1; }
 .dh-lamp { background: color-mix(in oklab, var(--accent) 26%, #06070d); color: var(--fg); } .dh-lamp > .pix { grid-row: span 2; } .dh-switch { zoom: 1.4; }
