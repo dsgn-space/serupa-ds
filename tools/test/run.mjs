@@ -13,7 +13,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { HERE, LOCALES, PROJECT, SHARED_TEST, affectedComponents, visualScope, scopeFiles, folderOf, internalTestsFor, storyWideTests, partWideTests, languageTests, onlyComponents, withDependents, touchedComponents, builtUnchanged, siteUnchanged, BUILT_CHECKS } from './lib.mjs';
+import { HERE, LOCALES, PROJECT, SHARED_TEST, affectedComponents, visualScope, scopeFiles, folderOf, internalTestsFor, storyWideTests, partWideTests, languageTests, onlyComponents, withDependents, touchedComponents, builtUnchanged, siteUnchanged, SITE_ONLY, BUILT_CHECKS } from './lib.mjs';
 
 const update = process.argv.includes('--update') ? ['--update'] : [];
 // --browser firefox|webkit runs the Playwright suites in that engine; --compat safari|firefox|webkitgtk adds the
@@ -85,6 +85,8 @@ if (arg('--since')) {
     process.env.SERUPA_SITE_AS_BASE = '1';
     if (!arg('--group') || arg('--group') === 'checks') console.log(`Leaving out site: the change builds the same docs site as ${arg('--since')}`);
   }
+  // A change to the site's own code reaches every page of it, though no component (SITE_ONLY).
+  if (diff.status === 0 && diff.stdout.split('\n').some((l) => SITE_ONLY.test(l.split('\t')[2] || ''))) process.env.SERUPA_SITE_WHOLE = '1';
   if (names) process.env.SERUPA_ONLY = [...names].sort().join(',');
   console.log(names ? `Testing the changed components and the ones that use them: ${[...names].sort().join(', ') || 'none'} (main runs everything)` : 'Testing everything: the change reaches beyond the component folders');
   // --narrowed-only (a pull request's cross-browser jobs): a change that reaches beyond the component folders (shared
