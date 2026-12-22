@@ -249,3 +249,13 @@ describe('ErrorSummary inside FormErrors', () => {
     expect(document.activeElement).toBe(box);
   });
 });
+
+
+describe('an empty title', () => {
+  test("'' or false is no title: the heading says how many problems there are, as with none, rather than being empty", async () => {
+    const r = await render(<ErrorSummary title="" autoFocus={false} errors={[{ field: 'name', message: 'Enter your name' }]} />);
+    await expect.element(r.getByRole('heading', { level: 2 })).toHaveTextContent('There is a problem');
+    await r.rerender(<ErrorSummary title={false} autoFocus={false} errors={[{ field: 'name', message: 'Enter your name' }]} />);
+    await expect.element(r.getByRole('heading', { level: 2 })).toHaveTextContent('There is a problem');
+  });
+});

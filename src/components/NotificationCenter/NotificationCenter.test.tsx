@@ -256,3 +256,11 @@ describe('NotificationCenter snap points (bug hunt C27)', () => {
     expect(drawer()!.classList.contains('srp-drawer--snaps')).toBe(true);
   });
 });
+
+
+describe('an empty title', () => {
+  test("'' or false is no title: the drawer keeps its own name, Notifications, rather than having none", async () => {
+    const r = await render(<NotificationCenter title={false} defaultOpen items={[]} />);
+    await expect.element(r.getByRole('dialog', { name: 'Notifications' })).toBeVisible();
+  });
+});
