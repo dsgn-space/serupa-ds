@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { THEMES, color, contrast, css, fillOf, layered, press, withMotion } from '../../../tools/test/vitest/helpers';
 import { Avatar, type AvatarSize } from '../Avatar/Avatar';
 import { Tooltip } from '../Tooltip/Tooltip';
@@ -139,6 +139,13 @@ describe('AvatarGroup', () => {
       });
     });
     expect(covered).toEqual([]);
+  });
+
+  test('the avatars in the "+N" popup are whole: no cut-out and no ring, round or square', async () => {
+    await render(<AvatarGroup max={2} showMore>{P.slice(0, 4).map((x, i) => <Avatar key={x} name={x} shape={i === 3 ? 'square' : 'circle'} />)}</AvatarGroup>);
+    await page.getByRole('button', { name: /2/ }).click();
+    const rows = page.getByRole('dialog').getByRole('listitem').elements();
+    expect(rows.map((r) => { const f = css(r.querySelector(`${AV} > span:first-child`)); return [f.maskImage, f.boxShadow]; })).toEqual([['none', 'none'], ['none', 'none']]);
   });
 
   test('every avatar after the first, "+N" included, is cut out 2px clear of the one before; earlier avatars sit on top of the next one; every status dot shows, not only the last one', async () => {

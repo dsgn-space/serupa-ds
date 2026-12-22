@@ -167,7 +167,7 @@
       "head-scrolled": {
         "$type": "shadow",
         "$value": "{shadow.elevation-part}",
-        "$description": "A sticky header's shadow once rows have scrolled under it (where scroll-state container queries are supported).",
+        "$description": "A sticky header's shadow once rows have scrolled under it (where the browser has scroll-state queries or scroll timelines).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--table-head-shadow-scrolled"
@@ -177,7 +177,7 @@
       "pin-scrolled": {
         "$type": "shadow",
         "$value": "{shadow.elevation-part}",
-        "$description": "A pinned column's shadow on its inner edge while there's more to scroll to under it (where scroll-state container queries are supported).",
+        "$description": "A pinned column's shadow on its inner edge while there's more to scroll to under it (where the browser has scroll-state queries or scroll timelines).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--table-pin-shadow-scrolled"

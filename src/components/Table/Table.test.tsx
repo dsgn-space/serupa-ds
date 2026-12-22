@@ -351,12 +351,12 @@ describe('Table', () => {
     expect([at('Select all'), hit.closest('thead') !== null]).toEqual(['Select all', true]);
   });
 
-  test('stickyHeader: the header lifts with a shadow once rows scroll under it, and is flat at the top (KW16); without scroll-state queries it stays flat', async () => {
+  test('stickyHeader: the header lifts with a shadow once rows scroll under it, and is flat at the top (KW16); with neither scroll-state queries nor scroll timelines it stays flat', async () => {
     await setup();
     const f = el('tsticky').parentElement!, th = f.querySelector('th')!;
     // A shadow shows when one of its colors isn't fully transparent.
     const lifted = () => (css(th).boxShadow.match(/rgba?\([^)]*\)/g) || []).some((c) => { const n = c.match(/[\d.]+/g)!; return n.length < 4 || Number(n[3]) > 0; });
-    const lifts = CSS.supports('container-type: scroll-state');
+    const lifts = CSS.supports('container-type: scroll-state') || CSS.supports('animation-timeline: scroll()');
     await withMotion(async () => {
       f.scrollTop = 0;
       await expect.poll(lifted).toBe(false);
@@ -993,6 +993,21 @@ describe('Table column tools (RU10)', () => {
     await settle();
     expect(at()[0]).toBeCloseTo(start[0]!, 0);
     expect(at()[1]).toBeCloseTo(start[1]!, 0);
+  });
+
+  test('a pinned column has a shadow on its inner edge while there is more to scroll to under it, and none at the end of the scroll', async () => {
+    await render(<Wide pin />);
+    const frame = el('tw').parentElement as HTMLElement;
+    const lifted = (id: string) => (getComputedStyle(el(id), '::after').boxShadow.match(/rgba?\([^)]*\)/g) || []).some((c) => { const n = c.match(/[\d.]+/g)!; return n.length < 4 || Number(n[3]) > 0; });
+    const both = () => [lifted('first'), lifted('last')];
+    if (!CSS.supports('container-type: scroll-state') && !CSS.supports('animation-timeline: scroll()')) return;
+    await withMotion(async () => {
+      await expect.poll(both).toEqual([false, true]);
+      frame.scrollLeft = 60;
+      await expect.poll(both).toEqual([true, true]);
+      frame.scrollLeft = frame.scrollWidth;
+      await expect.poll(both).toEqual([true, false]);
+    });
   });
 
   test('a pinned cell of a selected row is solid, so the cells scrolling under it never show through', async () => {

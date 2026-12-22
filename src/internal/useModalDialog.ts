@@ -3,7 +3,7 @@ import { useControllable } from './controllable';
 import { useIsoLayoutEffect, useLatest } from './cn';
 import { warnOnce } from './warn';
 import { modalClosed, modalOpened, modalOpening } from './layers';
-import { listenForInput } from './lastInput';
+import { listenForInput, moveFocus } from './lastInput';
 import { deepActive } from './root';
 import type { OpenChangeDetails, OpenChangeReason } from './openChange';
 
@@ -68,7 +68,7 @@ export function useModalDialog(o: ModalDialogOptions) {
     if (!back.current) return;   // never opened, or already given back
     const f = final.current && final.current.current, b = f && f.isConnected ? f : back.current;
     if (!keep) back.current = null;
-    if (go && b && b.isConnected && typeof b.focus === 'function') b.focus();
+    if (go && b && b.isConnected && typeof b.focus === 'function') moveFocus(b);
   };
   // Bumped when the browser closed it while open was true: open again, unless the parent said false.
   const [reopened, reopen] = React.useState(0);
@@ -89,7 +89,9 @@ export function useModalDialog(o: ModalDialogOptions) {
       // initialFocus, when it points inside, wins over both.
       const want = initial.current && initial.current.current;
       const own = want && d.contains(want) ? want : d.querySelector<HTMLElement>('[data-autofocus], [autofocus]');
-      if (own && typeof own.focus === 'function') own.focus();
+      // Without one, what showModal() focused is focused again after a press: Safari rings it as if a key had opened it.
+      const on = own || deepActive() as HTMLElement | null;
+      if (on && d.contains(on) && typeof on.focus === 'function') moveFocus(on);
     } else if (open) {
       // Already open: StrictMode ran the unmount cleanup (which took it off the modal stack) and mounts it again.
       if (modal) modalOpened(d);

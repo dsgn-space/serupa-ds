@@ -8,6 +8,7 @@ import type { Placement } from '../../internal/position';
 import { typeahead, typing, type Typed } from '../../internal/typeahead';
 import { useAnchoredLayer } from '../../internal/useAnchoredLayer';
 import { useExit } from '../../internal/useExit';
+import { moveFocus } from '../../internal/lastInput';
 import { Icon, type IconSource } from '../Icon/Icon';
 import { asIcon } from '../Icon/asIcon';
 import { named } from '../../internal/component';
@@ -110,14 +111,14 @@ function MenuRender({ ref, ...props }: MenuProps & React.RefAttributes<HTMLDivEl
   const close = React.useCallback((reason: OpenChangeReason, focusTrigger: boolean) => {
     set(false, reason);
     if (controlled) refocus.current = focusTrigger;
-    else if (focusTrigger && triggerRef.current) triggerRef.current.focus();
+    else if (focusTrigger && triggerRef.current) moveFocus(triggerRef.current);
   }, [set, controlled]);
   // every render: a controlled close sets refocus, and whether the app closed the menu is known only after this render.
   useIsoLayoutEffect(() => {
     if (!refocus.current) return;
     refocus.current = false;
     const a = document.activeElement;
-    if (!open && triggerRef.current && (!a || a === document.body || !!menuRef.current?.contains(a))) triggerRef.current.focus();
+    if (!open && triggerRef.current && (!a || a === document.body || !!menuRef.current?.contains(a))) moveFocus(triggerRef.current);
   });
   const ctx = React.useMemo(() => ({ close, open, typed }), [close, open, typed]);
   const items = () => itemsOf(menuRef.current);
@@ -134,7 +135,7 @@ function MenuRender({ ref, ...props }: MenuProps & React.RefAttributes<HTMLDivEl
     const list = items();
     const target = focusOn.current === 'last' ? list[list.length - 1] : list[0];
     focusOn.current = null;
-    if (target) target.focus(); else menu.focus();
+    moveFocus(target || menu);
   }, [open]);
 
   const keys = (e: React.KeyboardEvent<HTMLDivElement>) => menuKeys(menuRef, typed, close)(e);
@@ -241,7 +242,7 @@ function ContextMenuRender({ ref, ...props }: ContextMenuProps & React.RefAttrib
   const close = React.useCallback((reason: OpenChangeReason, focusBack: boolean) => {
     set(false, reason);
     const to = back.current || targetRef.current;
-    if (focusBack && to) to.focus();
+    if (focusBack && to) moveFocus(to);
   }, [set]);
   const ctx = React.useMemo(() => ({ close, open, typed }), [close, open, typed]);
   // Opened from outside (controlled) before any right-click: at the target's corner, measured before paint.
@@ -259,7 +260,7 @@ function ContextMenuRender({ ref, ...props }: ContextMenuProps & React.RefAttrib
     const menu = menuRef.current;
     if (!open || !menu) return;
     const first = itemsOf(menu)[0];
-    if (first) first.focus(); else menu.focus();
+    moveFocus(first || menu);
   }, [open, at]);
 
   const show = (x: number, y: number) => {
@@ -546,10 +547,10 @@ function MenuSubRender({ ref, ...props }: MenuSubProps & React.RefAttributes<HTM
   const show = (focus: boolean) => {
     stop();
     if (props.disabled) return;
-    if (open) { if (focus) { const first = itemsOf(panelRef.current)[0]; if (first) first.focus(); } return; }
+    if (open) { if (focus) { const first = itemsOf(panelRef.current)[0]; if (first) moveFocus(first); } return; }
     focusFirst.current = focus; setLeft(rtl()); setOpen(true);
   };
-  const hide = (focusItem: boolean) => { stop(); setOpen(false); if (focusItem && itemRef.current) itemRef.current.focus(); };
+  const hide = (focusItem: boolean) => { stop(); setOpen(false); if (focusItem && itemRef.current) moveFocus(itemRef.current); };
   React.useEffect(() => stop, []);
 
   // Its items stay, inert, while it fades out (DZ1).
@@ -559,7 +560,8 @@ function MenuSubRender({ ref, ...props }: MenuSubProps & React.RefAttributes<HTM
     if (!open || !focusFirst.current) return;
     focusFirst.current = false;
     const first = itemsOf(panelRef.current)[0];
-    if (first) first.focus(); else if (panelRef.current) panelRef.current.focus();
+    const to = first || panelRef.current;
+    if (to) moveFocus(to);
   }, [open]);
   // Focus settling on another item of this item's menu (by pointer or keys) closes it, after a moment.
   React.useEffect(() => {
