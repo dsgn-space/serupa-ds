@@ -6,7 +6,7 @@ const meta = {
   title: 'Components/Forms/FileUpload',
   component: FileUpload,
   args: { multiple: true, accept: 'image/*,.pdf', maxSize: 5_000_000, maxFiles: 5, hint: 'Images or PDF, up to 5 MB each', disabled: false },
-  decorators: [(Story) => <div style={{ maxWidth: 'var(--container-sm)' }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-sm"><Story /></div>],
 } satisfies Meta<typeof FileUpload>;
 export default meta;
 type Story = StoryObj<typeof meta>;

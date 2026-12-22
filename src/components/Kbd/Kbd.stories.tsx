@@ -14,23 +14,23 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 export const Single: Story = { args: { keys: undefined, children: 'Esc' } };
-export const InText: Story = { render: () => <p style={{ margin: 0 }}>Press <Kbd>/</Kbd> to search, or <Kbd keys={['mod', 'shift', 'P']} /> for commands.</p> };
+export const InText: Story = { render: () => <p className="m-0">Press <Kbd>/</Kbd> to search, or <Kbd keys={['mod', 'shift', 'P']} /> for commands.</p> };
 /** size="sm" inside a control: 16px quiet keys with no +, so they don't crowd the button's edges. */
 export const InControl: Story = {
-  render: () => <div style={{ display: 'flex', gap: 'var(--spacing-3)', alignItems: 'center' }}>
+  render: () => <div className="flex gap-3 items-center">
     <Button variant="outline" size="sm" startIcon="search">Find <Kbd keys={['mod', 'K']} size="sm" /></Button>
     <Button variant="outline" startIcon="search">Search <Kbd keys={['mod', 'K']} size="sm" /></Button>
   </div>,
 };
 export const NamedKeys: Story = {
-  render: () => <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-3)' }}>
+  render: () => <div className="flex flex-wrap gap-3">
     {['mod', 'ctrl', 'alt', 'shift', 'enter', 'backspace', 'tab', 'esc', 'space', 'up', 'down', 'left', 'right'].map((k) => <Kbd key={k} keys={[k]} />)}
   </div>,
 };
 
 export const LongKeys: Story = {
   render: () => (
-    <p style={{ margin: 0, width: 200 }}>Press <Kbd keys={['mod', 'shift', 'alt', 'P']} /> to open every command, or <Kbd>Page Down</Kbd> to move on.</p>
+    <p className="m-0" style={{ width: 200 }}>Press <Kbd keys={['mod', 'shift', 'alt', 'P']} /> to open every command, or <Kbd>Page Down</Kbd> to move on.</p>
   ),
 };
 
@@ -38,10 +38,10 @@ export const LongKeys: Story = {
 /** Do: `mod` for a shortcut that follows the platform: ⌘K on a Mac, Ctrl+K elsewhere. */
 export const DoMod: Story = {
   name: 'Do: use mod',
-  render: () => <p style={{ margin: 0 }}>Press <Kbd keys={['mod', 'K']} /> to search.</p>,
+  render: () => <p className="m-0">Press <Kbd keys={['mod', 'K']} /> to search.</p>,
 };
 /** Don't: Ctrl written in for a shortcut that is ⌘ on a Mac, so Mac users press the wrong keys. */
 export const DontHardcodeCtrl: Story = { tags: ['!visual'],
   name: "Don't: write Ctrl for everyone",
-  render: () => <p style={{ margin: 0 }}>Press <Kbd keys={['ctrl', 'K']} /> to search.</p>,
+  render: () => <p className="m-0">Press <Kbd keys={['ctrl', 'K']} /> to search.</p>,
 };

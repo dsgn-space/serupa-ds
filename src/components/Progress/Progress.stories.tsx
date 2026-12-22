@@ -13,14 +13,14 @@ const meta = {
     tone: { control: 'inline-radio', options: ['primary', 'success', 'warning', 'danger'] },
     value: { control: { type: 'range', min: 0, max: 100 } },
   },
-  decorators: [(Story) => <div style={{ maxWidth: 'var(--container-sm)' }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-sm"><Story /></div>],
 } satisfies Meta<typeof Progress>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 export const Tones: Story = {
-  render: () => <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-4)' }}>
+  render: () => <div className="flex flex-col gap-4">
     <Progress value={45} label="Uploading" showValue />
     <Progress tone="success" value={100} label="Uploaded" showValue />
     <Progress tone="warning" value={92} label="Storage" showValue formatValue={(v) => `${v} of 100 GB`} />
@@ -28,7 +28,7 @@ export const Tones: Story = {
   </div>,
 };
 export const Circle: Story = {
-  render: () => <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
+  render: () => <div className="flex items-center gap-4">
     <Progress variant="circle" size="sm" value={30} aria-label="Storage used" />
     <Progress variant="circle" value={30} showValue aria-label="Storage used" />
     <Progress variant="circle" size="lg" value={72} showValue aria-label="Course progress" />
@@ -49,7 +49,7 @@ export const AnnounceComplete: Story = {
       const t = setTimeout(() => setV((x) => Math.min(100, x + 2 + Math.round(Math.random() * 6))), 120 + Math.random() * 260);
       return () => clearTimeout(t);
     }, [on, v]);
-    return <div style={{ display: 'grid', gap: 'var(--spacing-3)', maxWidth: 320 }}>
+    return <div className="grid gap-3 max-w-xs">
       <Progress label="Upload" value={v} showValue announceComplete />
       {/* The system's Button, not a bare <button>: WebKit draws a bare one in the dark themes with text that fails contrast. */}
       <Button variant="secondary" onClick={() => { setV(0); setOn(true); }}>Start</Button>

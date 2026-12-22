@@ -8,7 +8,7 @@ const meta = {
   title: 'Components/Content/ShowMore',
   component: ShowMore,
   args: { lines: 3, children: REVIEW },
-  decorators: [(Story) => <div style={{ width: 'var(--spacing-80)', maxWidth: '100%' }}><Story /></div>],
+  decorators: [(Story) => <div className="w-80 max-w-full"><Story /></div>],
 } satisfies Meta<typeof ShowMore>;
 export default meta;
 type Story = StoryObj<typeof meta>;

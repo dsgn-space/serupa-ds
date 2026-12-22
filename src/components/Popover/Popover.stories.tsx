@@ -8,7 +8,7 @@ import { Input } from '../Input/Input';
 import { Checkbox } from '../Checkbox/Checkbox';
 
 // Room on every side of the trigger, so the panel opens where the story asks instead of flipping.
-const centered = (Story: React.ComponentType) => <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 520 }}><Story /></div>;
+const centered = (Story: React.ComponentType) => <div className="flex items-center justify-center" style={{ minHeight: 520 }}><Story /></div>;
 
 const meta = {
   title: 'Components/Overlays/Popover',
@@ -29,7 +29,7 @@ const meta = {
   // page down to the last one.
   render: function Render(args: PopoverProps, ctx) {
     const popover = <Popover {...args} open={ctx.viewMode === 'docs' ? undefined : args.open} />;
-    return ctx.parameters.centered ? popover : <div style={{ padding: '24px 120px', minHeight: 260 }}>{popover}</div>;
+    return ctx.parameters.centered ? popover : <div className="py-6 px-28" style={{ minHeight: 260 }}>{popover}</div>;
   },
 } satisfies Meta<typeof Popover>;
 export default meta;
@@ -39,7 +39,7 @@ export const Playground: Story = { args: { open: true } };
 
 export const Info: Story = {
   render: () => (
-    <div style={{ padding: 24, minHeight: 160 }}>
+    <div className="p-6 min-h-40">
       <Popover aria-label="About billing" placement="right-start" initialFocus="panel" trigger={<IconButton icon="info" label="About billing" />}>
         You're billed on the 1st of each month. Changes apply from the next bill.
       </Popover>
@@ -91,7 +91,7 @@ export const LongContent: Story = {
     trigger: <Button variant="outline" startIcon="info">Plan details</Button>,
     children: <>
       <p>Your workspace moves to the Team plan on the 1st of next month. Every member keeps their projects, files and comments, and nothing needs to be exported or set up again.</p>
-      <p style={{ marginTop: 'var(--spacing-2)' }}>Storage goes from 10 GB to 100 GB, guests can comment on any project they’re invited to, and owners get a log of who changed what. You can switch back at any time from Billing.</p>
+      <p className="mt-2">Storage goes from 10 GB to 100 GB, guests can comment on any project they’re invited to, and owners get a log of who changed what. You can switch back at any time from Billing.</p>
     </>,
   },
   decorators: [(Story) => <div style={{ minHeight: 360 }}><Story /></div>],

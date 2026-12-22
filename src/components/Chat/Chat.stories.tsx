@@ -89,7 +89,7 @@ export const AgentReply: Story = {
 
 // The composer's tools for an assistant: which model answers, and how much of its context is used, in words.
 function AgentTools() {
-  return <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)', flex: 'none' }}>
+  return <div className="flex items-center gap-2" style={{ flex: 'none' }}>
     <Select aria-label="Model" size="sm" defaultValue="balanced" style={{ inlineSize: 'var(--spacing-28)' }} options={[{ value: 'fast', label: 'Fast' }, { value: 'balanced', label: 'Balanced' }, { value: 'deep', label: 'Deep' }]} />
     <Meter aria-label="Context used" size="sm" value={12_400} max={200_000} style={{ inlineSize: 'var(--spacing-12)', flex: 'none' }}
       formatValue={(v, _min, max) => `${v.toLocaleString('en')} of ${max.toLocaleString('en')} tokens used`} />

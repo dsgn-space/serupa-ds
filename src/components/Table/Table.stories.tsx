@@ -206,7 +206,7 @@ export const Virtual: Story = {
 
 export const Overflow: Story = {
   render: (args) => (
-    <div style={{ width: '100%', maxWidth: 280 }}>
+    <div className="w-full" style={{ maxWidth: 280 }}>
       <Table {...args} caption="Team members, with every role and how many calls each made this quarter">
         <TableHead>
           <TableRow><TableHeaderCell>Name</TableHeaderCell><TableHeaderCell>Role and permissions</TableHeaderCell><TableHeaderCell align="end">Calls this quarter</TableHeaderCell></TableRow>
@@ -305,8 +305,8 @@ export const PinnedColumns: Story = { name: 'Pinned columns', render: (args) => 
 function States(args: React.ComponentProps<typeof Table>) {
   const [state, setState] = React.useState<'loading' | 'loaded' | 'empty' | 'failed'>('loading');
   return (
-    <div style={{ display: 'grid', gap: '12px' }}>
-      <div style={{ display: 'flex', gap: '8px' }}>
+    <div className="grid gap-3">
+      <div className="flex gap-2">
         <SegmentedControl aria-label="State" size="sm" value={state} onValueChange={setState} options={(['loading', 'loaded', 'empty', 'failed'] as const).map((s) => ({ value: s, label: s.charAt(0).toUpperCase() + s.slice(1) }))} />
       </div>
       <Table {...args} caption="Team members" loading={state === 'loading'}>

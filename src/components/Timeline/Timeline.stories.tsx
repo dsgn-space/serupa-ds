@@ -53,7 +53,7 @@ export const LongText: Story = {
       <TimelineItem title="Donaudampfschifffahrtsgesellschaftskapitänskajüte" time="13 Mar, 18:40" dateTime="2026-03-13T18:40" tone="warning" icon="schedule" />
     </>,
   },
-  render: (args) => <div style={{ width: 240 }}><Timeline {...args} /></div>,
+  render: (args) => <div className="w-60"><Timeline {...args} /></div>,
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
@@ -74,7 +74,7 @@ export const DontColorOnly: Story = { tags: ['!visual'],
 function States(args: React.ComponentProps<typeof Timeline>) {
   const [state, setState] = React.useState<'loading' | 'loaded' | 'failed'>('loading');
   return (
-    <div style={{ maxWidth: 560, display: 'grid', gap: '12px' }}>
+    <div className="grid gap-3" style={{ maxWidth: 560 }}>
       <SegmentedControl aria-label="State" size="sm" value={state} onValueChange={setState}
         options={[{ value: 'loading', label: 'Loading' }, { value: 'loaded', label: 'Loaded' }, { value: 'failed', label: 'Failed' }]} />
       {state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" onClick={() => setState('loading')}>Retry</Button>}>The order history didn't load. Check your connection and try again.</Alert>

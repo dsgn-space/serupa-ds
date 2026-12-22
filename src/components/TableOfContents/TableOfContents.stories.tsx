@@ -21,7 +21,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const narrow = [(Story: React.ComponentType) => <div style={{ maxWidth: 240 }}><Story /></div>];
+const narrow = [(Story: React.ComponentType) => <div className="max-w-60"><Story /></div>];
 
 export const Playground: Story = { decorators: narrow };
 
@@ -35,16 +35,16 @@ export const FromHeadings: Story = {
   render: function Render(args) {
     const article = React.useId();
     return (
-      <div style={{ display: 'flex', flexWrap: 'wrap-reverse', alignItems: 'flex-end', gap: 32 }}>
-        <div id={article} style={{ flex: '1 1 240px', minWidth: 0 }}>
+      <div className="flex flex-wrap-reverse items-end gap-8">
+        <div id={article} className="min-w-0" style={{ flex: '1 1 240px' }}>
           {sections.map((s) => (
             <section key={s.id}>
               {React.createElement(s.level === 2 ? 'h2' : 'h3', { id: `${article}-${s.id}` }, s.title)}
-              <p style={{ minHeight: 160 }}>Text of the {s.title.toLowerCase()} section.</p>
+              <p className="min-h-40">Text of the {s.title.toLowerCase()} section.</p>
             </section>
           ))}
         </div>
-        <div style={{ position: 'sticky', top: 16, flex: '0 1 200px' }}><TableOfContents {...args} container={`[id="${article}"]`} /></div>
+        <div className="sticky top-4" style={{ flex: '0 1 200px' }}><TableOfContents {...args} container={`[id="${article}"]`} /></div>
       </div>
     );
   },
@@ -61,7 +61,7 @@ export const LongText: Story = {
 /** The rail: a dash per section beside the text; point at it, Tab into it or tap it for the full list. */
 export const Rail: Story = {
   args: { variant: 'rail' },
-  decorators: [(Story) => <div style={{ display: 'flex', justifyContent: 'flex-end', minHeight: 280, paddingInlineStart: 'min(280px, 40%)' }}><Story /></div>],
+  decorators: [(Story) => <div className="flex justify-end" style={{ minHeight: 280, paddingInlineStart: 'min(280px, 40%)' }}><Story /></div>],
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

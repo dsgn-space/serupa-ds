@@ -14,7 +14,7 @@ const meta = {
     variant: 'help',
   },
   render: (args) => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 4, margin: 0 }}>
+    <div className="flex items-center gap-1 m-0">
       Workspace <ContextualHelp {...args} />
     </div>
   ),
@@ -30,7 +30,7 @@ export const Info: Story = { args: { variant: 'info', title: undefined, label: '
 /** Beside a field's label, with a link to more. */
 export const InAField: Story = {
   render: () => (
-    <div style={{ maxWidth: 320 }}>
+    <div className="max-w-xs">
       <Field label={<>Tax ID <ContextualHelp label="Help: tax ID" title="Where to find it">It’s the 15-digit NPWP on your tax card. <Link href="#help">More about tax IDs</Link></ContextualHelp></>}>
         <Input />
       </Field>

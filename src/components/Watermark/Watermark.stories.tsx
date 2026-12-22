@@ -49,7 +49,7 @@ export const Draft: Story = { args: { text: 'Draft', gap: 'lg' } };
 /** rotate: level text, and a steeper angle. */
 export const Rotation: Story = {
   render: (args) => (
-    <div style={{ display: 'grid', gap: 24 }}>
+    <div className="grid gap-6">
       <Watermark {...args} rotate={0} />
       <Watermark {...args} rotate={45} />
     </div>

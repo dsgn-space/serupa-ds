@@ -40,7 +40,7 @@ export const Playground: Story = {};
 export const IconTrigger: Story = {
   name: 'From an icon button',
   args: { open: undefined, placement: 'bottom-end', trigger: <IconButton icon="more_vert" label="Row actions" /> },
-  decorators: [(Story) => <div style={{ display: 'flex', justifyContent: 'flex-end', maxWidth: 400 }}><Story /></div>],
+  decorators: [(Story) => <div className="flex justify-end" style={{ maxWidth: 400 }}><Story /></div>],
 };
 
 export const BottomEnd: Story = {
@@ -214,7 +214,7 @@ export const Submenus: Story = {
 export const Context: Story = {
   render: function Render(_args, ctx) {
     const open = ctx.viewMode === 'docs' ? undefined : true;
-    return <ContextMenu aria-label="File actions" open={open} target={<div tabIndex={0} style={{ maxWidth: 280, padding: 16, border: '1px dashed var(--separator)', borderRadius: 8 }}>Right-click, or focus and press Shift+F10</div>}>
+    return <ContextMenu aria-label="File actions" open={open} target={<div tabIndex={0} className="p-4 border border-dashed border-separator rounded-lg" style={{ maxWidth: 280 }}>Right-click, or focus and press Shift+F10</div>}>
       <MenuItem icon="open_in_new">Open</MenuItem>
       <MenuItem icon="edit">Rename</MenuItem>
       <MenuSeparator />

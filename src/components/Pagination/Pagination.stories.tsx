@@ -28,7 +28,7 @@ export const Large: Story = { args: { count: 8, size: 'lg', siblings: 1, total: 
 
 export const Overflow: Story = {
   args: { count: 120, defaultPage: 60 },
-  render: (args) => <div style={{ width: 240 }}><Pagination {...args} /></div>,
+  render: (args) => <div className="w-60"><Pagination {...args} /></div>,
 };
 
 export const Summary: Story = {

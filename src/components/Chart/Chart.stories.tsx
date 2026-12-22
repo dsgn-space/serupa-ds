@@ -20,7 +20,7 @@ const meta = {
     ],
   },
   argTypes: { type: { control: 'inline-radio', options: ['line', 'bar', 'area', 'donut'] } },
-  decorators: [(Story) => <div style={{ maxWidth: 'var(--container-md)' }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-md"><Story /></div>],
 } satisfies Meta<typeof Chart>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -106,7 +106,7 @@ export const LongText: Story = {
     categories: Array.from({ length: 30 }, (_, i) => `Day ${i + 1}`),
     series: [{ name: 'Donaudampfschifffahrtsgesellschaft', values: Array.from({ length: 30 }, (_, i) => 1000 + ((i * 377) % 900)) }, { name: 'A second series with a long name', values: Array.from({ length: 30 }, (_, i) => 600 + ((i * 211) % 700)) }],
   },
-  decorators: [(Story) => <div style={{ maxWidth: 320 }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-xs"><Story /></div>],
 };
 
 // Loading, empty and failed: the placeholder is as tall as the plot, and a failure offers Retry.
@@ -114,8 +114,8 @@ function States(args: ChartProps) {
   const [state, setState] = React.useState<'loading' | 'loaded' | 'empty' | 'failed'>('loading');
   const loaded = state === 'loaded';
   return (
-    <div style={{ display: 'grid', gap: '12px' }}>
-      <div style={{ display: 'flex', gap: '8px' }}>
+    <div className="grid gap-3">
+      <div className="flex gap-2">
         <SegmentedControl aria-label="State" size="sm" value={state} onValueChange={setState} options={(['loading', 'loaded', 'empty', 'failed'] as const).map((s) => ({ value: s, label: s.charAt(0).toUpperCase() + s.slice(1) }))} />
       </div>
       {state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" onClick={() => setState('loading')}>Retry</Button>}>Visitors didn't load. Check your connection and try again.</Alert>

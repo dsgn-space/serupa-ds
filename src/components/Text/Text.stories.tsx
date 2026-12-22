@@ -37,7 +37,7 @@ export const Truncate: Story = {
 
 /** Lines: a long review cut after three lines; the rest is still in the page. */
 export const Lines: Story = {
-  render: () => <div style={{ maxWidth: 320 }}><Text lines={3}>Arrived two days early and well packed. The coffee is fresher than what I buy at the market: bright, a little fruity, and not bitter even as a strong espresso. I've ordered it three times now and it has been the same every time, which matters more to me than anything else. The 250 g bag lasts about two weeks.</Text></div>,
+  render: () => <div className="max-w-xs"><Text lines={3}>Arrived two days early and well packed. The coffee is fresher than what I buy at the market: bright, a little fruity, and not bitter even as a strong espresso. I've ordered it three times now and it has been the same every time, which matters more to me than anything else. The 250 g bag lasts about two weeks.</Text></div>,
 };
 
 export const LongText: Story = {
@@ -54,10 +54,10 @@ const REVIEW = 'Arrived two days early and well packed. The coffee is fresher th
 /** Do: a cut preview with a link to the full review. */
 export const DoLinesWithLink: Story = {
   name: 'Do: lines with a link',
-  render: () => <div style={{ maxWidth: 320 }}><Text lines={2}>{REVIEW}</Text><Link href="#review-1">Read the whole review</Link></div>,
+  render: () => <div className="max-w-xs"><Text lines={2}>{REVIEW}</Text><Link href="#review-1">Read the whole review</Link></div>,
 };
 /** Don't: a cut preview with no way to the rest. */
 export const DontLinesAlone: Story = { tags: ['!visual'],
   name: "Don't: lines alone",
-  render: () => <div style={{ maxWidth: 320 }}><Text lines={2}>{REVIEW}</Text></div>,
+  render: () => <div className="max-w-xs"><Text lines={2}>{REVIEW}</Text></div>,
 };

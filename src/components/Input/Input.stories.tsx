@@ -14,7 +14,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const Col = ({ children }: { children: React.ReactNode }) => <div className="flex flex-col gap-3" style={{ maxWidth: 320 }}>{children}</div>;
+const Col = ({ children }: { children: React.ReactNode }) => <div className="flex flex-col gap-3 max-w-xs">{children}</div>;
 
 export const Playground: Story = {};
 
@@ -88,7 +88,7 @@ export const Actions: Story = { render: () => <ActionsDemo /> };
 /** A <fieldset disabled> disables the fields inside, and they look disabled too. */
 export const InDisabledFieldset: Story = {
   name: 'In a disabled fieldset',
-  render: () => <fieldset disabled style={{ border: 0, margin: 0, padding: 0 }}>
+  render: () => <fieldset disabled className="border-0 m-0 p-0">
     <Col>
       <Input aria-label="Company" defaultValue="Atlas Ltd" />
       <Input aria-label="Tax ID" placeholder="Tax ID" />
@@ -98,7 +98,7 @@ export const InDisabledFieldset: Story = {
 
 export const LongValue: Story = {
   render: (args) => (
-    <div style={{ width: 200, display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <div className="flex flex-col gap-2" style={{ width: 200 }}>
       <Input {...args} defaultValue="grace.brewster.murray.hopper@navy.example.com" startIcon="mail" />
       <Input {...args} placeholder="A placeholder far longer than the input is wide" />
     </div>

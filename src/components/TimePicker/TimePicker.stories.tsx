@@ -8,7 +8,7 @@ const meta = {
   component: TimePicker,
   args: { 'aria-label': 'Time', size: 'md', step: 30, invalid: false, disabled: false },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
-  decorators: [(Story) => <div style={{ width: 'var(--spacing-56)' }}><Story /></div>],
+  decorators: [(Story) => <div className="w-56"><Story /></div>],
 } satisfies Meta<typeof TimePicker>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -22,7 +22,7 @@ export const WorkingHours: Story = {
 };
 export const TwentyFourHour: Story = { args: { hour12: false, defaultValue: '14:30' } };
 export const Sizes: Story = {
-  render: () => <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)' }}>
+  render: () => <div className="flex flex-col gap-3">
     {(['sm', 'md', 'lg'] as const).map((s) => <TimePicker key={s} size={s} aria-label={s} defaultValue="09:30" />)}
   </div>,
 };
