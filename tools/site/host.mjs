@@ -14,7 +14,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { siteRoutes } from './head.mjs';
+import { LANGUAGES, siteRoutes } from './head.mjs';
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -68,8 +68,9 @@ export async function writeHostFiles(outDir, { base = '/', siteUrl = '', root, d
       ...(url ? also.map(([lang, to]) => `<link rel="alternate" hreflang="${lang}" href="${escape(absolute(to))}" />`) : []),
       ...(noindex ? ['<meta name="robots" content="noindex" />'] : []),
     ];
+    const dir = LANGUAGES.find((l) => l.id === language)?.dir;
     return index
-      .replace('<html lang="en"', `<html lang="${language}"`)
+      .replace('<html lang="en"', `<html lang="${language}"${dir ? ` dir="${dir}"` : ''}`)
       .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`)
       .replace(/<meta name="description" content="[^"]*"\s*\/?>/, () => `<meta name="description" content="${escape(description)}" />`)
       .replace('</head>', () => `    ${tags.join('\n    ')}\n  </head>`)
