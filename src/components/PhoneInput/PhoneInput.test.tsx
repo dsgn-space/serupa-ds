@@ -43,16 +43,29 @@ describe('PhoneInput', () => {
     await withMotion(async () => {
       await render(<Wrap><button id="mo-out">out</button><PhoneInput id="mo" aria-label="Phone" defaultCountry="ID" /></Wrap>);
       const pop = () => box('mo').querySelector<HTMLElement>('[popover]')!;   // the list's layer
-      const moves = () => pop().getAnimations().filter((a) => a instanceof CSSTransition).map((a) => (a).transitionProperty).filter((x) => x === 'opacity' || x === 'scale').sort();
+      // What starts on the list, heard as it starts (transitionrun), with the countries in it then: on a busy machine the
+      // click can come back once the fade is over.
+      let ran: string[] = [], held: number[] = [];
+      box('mo').addEventListener('transitionrun', (e) => {
+        if (e.target !== pop() || !['opacity', 'scale'].includes(e.propertyName)) return;
+        ran.push(e.propertyName);
+        held.push(pop().querySelectorAll('[role=option]').length);
+      });
+      const moves = () => [...new Set(ran)].sort();
       await userEvent.click(menu('mo'));
-      expect([moves(), pop().dataset.side, css(pop()).transformOrigin.split(' ')[1]]).toEqual([['opacity', 'scale'], 'bottom', '0px']);
+      await expect.poll(moves).toEqual(['opacity', 'scale']);
+      expect([pop().dataset.side, css(pop()).transformOrigin.split(' ')[1]]).toEqual(['bottom', '0px']);
       await settled();
+      ran = []; held = [];
       await userEvent.click(document.getElementById('mo-out')!);
-      expect([pop().hidden, moves(), pop().querySelectorAll('[role=option]').length > 0]).toEqual([true, ['opacity', 'scale'], true]);
+      await expect.poll(moves).toEqual(['opacity', 'scale']);
+      expect([pop().hidden, held.every((n) => n > 0)]).toEqual([true, true]);
       await settled();
-      expect(pop().querySelectorAll('[role=option]').length).toBe(0);
+      await expect.poll(() => pop().querySelectorAll('[role=option]').length).toBe(0);
+      ran = [];
       menu('mo').focus();
       await userEvent.keyboard('{ArrowDown}');
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));   // a transition would have started by now
       expect([pop().hidden, moves()]).toEqual([false, []]);
     });
   });

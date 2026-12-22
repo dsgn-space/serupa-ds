@@ -5,6 +5,9 @@
    to the shared ones.
    --------------------------------------------------------------- */
 @layer srp.components {
+/* On a phone it stands on the bottom margin instead of the middle of the screen: the arrows are its last row, so they
+   stay under the finger from one picture to the next, whatever its shape, title or caption. */
+@media (max-width: 639.98px) { .srp-dialog.srp-lightbox { align-items: end; } }
 .srp-lightbox__body { display: grid; justify-items: center; gap: var(--lightbox-gap, var(--spacing-3)); touch-action: pan-y pinch-zoom; }
 .srp-lightbox__figure { display: grid; justify-items: center; gap: var(--lightbox-gap, var(--spacing-3)); margin: var(--spacing-0); min-inline-size: var(--spacing-0); inline-size: var(--sizing-full); }
 /* The stage has the picture's shape (--srp-lightbox-ratio) at its own width (--srp-lightbox-w) at most, within the

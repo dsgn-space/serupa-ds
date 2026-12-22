@@ -105,6 +105,7 @@
 /* On a touch screen the × takes a 44px press (WCAG 2.5.5), as the other small controls do (Button, Breadcrumb). */
 @media (pointer: coarse) { .srp-badge__remove { --srp-badge-rm-reach: calc((var(--spacing-11) - var(--srp-badge-icon)) / 2); --srp-badge-rm-reach-y: calc((var(--spacing-11) - var(--srp-badge-h)) / 2); } }
 @media (hover: hover) { .srp-badge__remove:hover { opacity: 1; } }
+.srp-badge__remove:active { opacity: 1; }   /* held: on a touch screen, the only sign the press landed */
 .srp-badge__remove:focus-visible { opacity: 1; }
 .srp-badge__remove:focus-visible::after { outline: var(--focus-ring-width) solid var(--badge-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }   /* the ring goes round the whole 24×24 target */
 /* On a solid fill the focus color can be the fill's own (a primary badge) or close to it, so the ring has an inner

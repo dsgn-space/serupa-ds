@@ -10,6 +10,7 @@ import { named } from '../../internal/component';
 import { useLocale, useOwnLang, useSettings } from '../../internal/provider';
 import * as icons from '../../material/builtin';
 import { useFocusHandover } from '../../internal/focus';
+import { moveFocus } from '../../internal/lastInput';
 import { dayPresets, PresetList, type PresetItem } from '../../internal/datePresets';
 import { en as calendarWords } from './labels';
 import { en as periodWords } from '../PeriodPicker/labels';
@@ -260,7 +261,7 @@ function CalendarRender({ ref, ...props }: CalendarProps & React.RefAttributes<H
     if (!wantFocus.current || !grid.current) return;
     wantFocus.current = false;
     const b = grid.current.querySelector<HTMLButtonElement>('button[tabindex="0"]');
-    if (b) b.focus();
+    if (b) moveFocus(b);
   });
 
   const move = (d: Date) => {
@@ -311,7 +312,7 @@ function CalendarRender({ ref, ...props }: CalendarProps & React.RefAttributes<H
     if (!want) return;
     wantPeriod.current = null;
     const b = want === 'heading' ? heading.current : periods.current && periods.current.querySelector<HTMLButtonElement>('button[tabindex="0"]');
-    if (b) b.focus();
+    if (b) moveFocus(b);
   });
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -450,14 +451,15 @@ function MonthYear(p: { cal: Cal; fmt: Formats; month: Date; min: Date | null; m
   const go = (k: number) => p.onPick(cal.at(lo != null && k < lo ? lo : hi != null && k > hi ? hi : k));
   const years: number[] = [];
   for (let i = from; i <= to; i++) years.push(i);
+  const chevron = <Icon icon={icons.ExpandMore} className="srp-calendar__menu-icon" />;
   return (
     <span className="srp-calendar__menus">
-      <select className="srp-calendar__menu" form="" aria-label={p.monthLabel} lang={p.lang} value={m} onChange={(e) => go(y * 12 + +e.currentTarget.value)}>
+      <span className="srp-calendar__menu-box"><select className="srp-calendar__menu" form="" aria-label={p.monthLabel} lang={p.lang} value={m} onChange={(e) => go(y * 12 + +e.currentTarget.value)}>
         {Array.from({ length: 12 }, (_, i) => <option key={i} value={i} disabled={out(y * 12 + i)}>{p.names.format(cal.at(y * 12 + i))}</option>)}
-      </select>
-      <select className="srp-calendar__menu" form="" aria-label={p.yearLabel} lang={cal.id === 'gregory' ? undefined : p.lang} value={y} onChange={(e) => go(+e.currentTarget.value * 12 + m)}>
+      </select>{chevron}</span>
+      <span className="srp-calendar__menu-box"><select className="srp-calendar__menu" form="" aria-label={p.yearLabel} lang={cal.id === 'gregory' ? undefined : p.lang} value={y} onChange={(e) => go(+e.currentTarget.value * 12 + m)}>
         {years.map((yy) => <option key={yy} value={yy}>{cal.id === 'gregory' ? yy : yearText(p.fmt, cal, yy)}</option>)}
-      </select>
+      </select>{chevron}</span>
     </span>
   );
 }

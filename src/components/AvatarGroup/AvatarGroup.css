@@ -52,5 +52,7 @@ button.srp-avatar-group__more:active > .srp-avatar__frame { --srp-more-layer: va
 button.srp-avatar-group__more:focus-visible { outline: var(--focus-ring-width) solid var(--avatar-group-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-avatar-group__list { display: flex; flex-direction: column; gap: var(--spacing-2); margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; font-size: var(--text-sm); }
 .srp-avatar-group__list > li { display: flex; align-items: center; gap: var(--spacing-2); }
+/* In the "+N" popup each avatar has a row to itself: whole, with no cut and no ring. */
+.srp-avatar-group .srp-avatar-group__item .srp-avatar-group__list .srp-avatar__frame { box-shadow: none; mask: none; }
 @media (forced-colors: active) { .srp-avatar-group .srp-avatar__frame { box-shadow: none; } }
 }
