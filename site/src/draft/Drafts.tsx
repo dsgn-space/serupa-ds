@@ -2,7 +2,6 @@ import * as React from 'react';
 import { Avatar } from '../../../src/components/Avatar/Avatar';
 import { Button } from '../../../src/components/Button/Button';
 import { Calendar } from '../../../src/components/Calendar/Calendar';
-import { Chart } from '../../../src/components/Chart/Chart';
 import { Chat, ChatMessage } from '../../../src/components/Chat/Chat';
 import { CopyButton } from '../../../src/components/CopyButton/CopyButton';
 import { Heading } from '../../../src/components/Heading/Heading';
@@ -19,19 +18,18 @@ import { BRANDS, brandName, useTheme } from '../theme';
 import { Cloth, Dots } from './art';
 import './draft.css';
 
-const INSTALL = 'npm install @diki-stwn/serupa-ds';
-const Install = () => <div className="d-install"><code>{INSTALL}</code><CopyButton value={INSTALL} iconOnly variant="ghost" size="md">Copy the install command</CopyButton></div>;
-function Swatches({ className }: { className?: string }) {
+export const INSTALL = 'npm install @diki-stwn/serupa-ds';
+export const Install = () => <div className="d-install"><code>{INSTALL}</code><CopyButton value={INSTALL} iconOnly variant="ghost" size="md">Copy the install command</CopyButton></div>;
+export function Swatches({ className }: { className?: string }) {
   const { brand, theme, set } = useTheme(); const mode = theme.endsWith('-dark') ? 'dark' : 'light';
   return <div role="radiogroup" aria-label="Brand color" className={className}>{BRANDS.map((b) => <label key={b} data-brand={b} data-mode={mode} title={brandName(b)}>
     <input type="radio" name="d-brand" value={b} checked={b === brand} onChange={() => set({ brand: b })} aria-label={brandName(b)} /></label>)}</div>;
 }
-const Orders = (p: { h?: number; labels?: boolean }) => <Chart title="Orders" type="bar" height={p.h ?? 180} categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']} series={[{ name: 'Orders', values: [42, 58, 51, 74, 88, 120, 96] }]} />;
 const Cal = () => <Calendar defaultValue={new Date(2026, 11, 22)} defaultMonth={new Date(2026, 11, 22)} />;
 function DarkSwitch() { const { theme, set } = useTheme(); const dark = theme.endsWith('-dark'); return <Switch checked={dark} onCheckedChange={(v: boolean) => set({ mode: v ? 'dark' : 'light' })} aria-label="Dark mode" />; }
 const DOORS: Array<[string, string, string]> = [['Components', '/components', 'switch'], ['Patterns', '/patterns', 'window'], ['Foundations', '/foundations', 'type'], ['Guides', '/guides', 'check']];
 const ICONS = [M.Favorite, M.ShoppingBag, M.CalendarMonth, M.Flight, M.PhotoCamera, M.MusicNote, M.LocalCafe, M.Pets, M.Map, M.Lock, M.Bolt, M.Headphones, M.Eco, M.Palette, M.RocketLaunch, M.Savings, M.Mail, M.Cloud, M.SportsSoccer, M.Cake];
-function Mini({ story, w, h, title, className }: { story: string; w: number; h: number; title: string; className?: string }) {
+export function Mini({ story, w, h, title, className }: { story: string; w: number; h: number; title: string; className?: string }) {
   const ref = React.useRef<HTMLDivElement>(null); const [s, setS] = React.useState(0);
   React.useEffect(() => { const el = ref.current!; const m = () => setS(el.clientWidth / w); m(); const o = new ResizeObserver(m); o.observe(el); return () => o.disconnect(); }, [w]);
   return <div ref={ref} className={'d-mini ' + (className ?? '')} style={{ blockSize: s ? h * s : undefined }}>{s ? <iframe title={title} src={href('/frame/' + story)} style={{ inlineSize: w, blockSize: h, transform: `scale(${s})` }} /> : null}</div>;
@@ -76,7 +74,7 @@ export function DraftC() {
     <header className="dc-head"><Heading level={1}>React components in your color.</Heading><Button href="/getting-started" size="lg">Get started</Button></header>
     <Swatches className="dc-strips" />
     <div className="dc-stage"><SegmentedControl aria-label="Screen" options={SCREENS} value={s} onValueChange={setS} />
-      <Mini key={s + phone} className="dc-screen" story={`patterns-${s}--default`} w={phone ? 390 : 1280} h={phone ? 700 : 780} title={`${s}, an example screen`} /></div>
+      <Mini key={s + phone} className="dc-screen" story={`patterns-${s}--${s === 'checkout' ? 'details' : 'default'}`} w={phone ? 390 : 1280} h={phone ? 700 : 780} title={`${s}, an example screen`} /></div>
     <nav aria-label="Explore" className="dc-nav">{DOORS.map(([l, to, g]) => <a key={to} href={href(to)}><Dots name={g} crop /><span>{l}</span></a>)}</nav>
     <Install />
   </div></Shell>;
