@@ -148,7 +148,6 @@ Each is an optional override: set it on the page, a container or one navbar. The
 | `--navbar-link-bg-hover` | `fill-secondary` | A link's background on hover: zinc-100 in light, like the current page's; only the current page draws the bar. |
 | `--navbar-menu-link-bg-hover` | `fill-secondary` | A link in a menu panel on hover: the raised hover step, since the panel floats. |
 | `--navbar-link-bg-active` | `accent-subtle` | The current page's link background: the accent tint, as every other selection. |
-| `--navbar-link-bg-active-hover` | `fill-secondary` | Deprecated: no effect. The current page's link keeps its own look under the pointer, so nothing is laid over it. Removed in 22.0.0; drop it from your overrides. |
 | `--navbar-link-indicator` | `fg` | The 2px bar under the current page's link (at the start of a menu link), which hover never draws. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--navbar-focus-ring` | `fg-accent` | The keyboard focus ring. |
 | `--navbar-link-bg-pressed` | `fill` | A link's fill while it's held down. |

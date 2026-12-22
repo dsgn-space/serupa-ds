@@ -298,7 +298,7 @@ Rules of thumb:
 
 ### Text utilities
 
-Every typography property has classes in `bundle.css`. The values that form a scale are tokens in the `typography` group: weights, tracking, leading, font stretch, underline thickness and offset, line clamp and tab size.
+Every typography property has classes in `bundle.css`. The values that form a scale are tokens in the `typography` group: weights, tracking, leading, font stretch, underline thickness and offset, and line clamp.
 
 | Property | Classes |
 | --- | --- |
@@ -570,10 +570,10 @@ In forced-colors mode, backgrounds and shadows are replaced, so only the edge su
 
 ## Filters
 
-There are no filter classes (`blur-*`, `brightness-*`, `grayscale`, `drop-shadow-*`, `backdrop-*`). The scales are still tokens in the `filters` group, for your own CSS:
+There are no filter classes (`blur-*`, `brightness-*`, `grayscale`, `drop-shadow-*`, `backdrop-*`). There are no filter tokens for them either: write the value in your own CSS:
 
 ```css
-.frosted { background: color-mix(in oklab, var(--bg-raised) 70%, transparent); backdrop-filter: blur(var(--blur-md)) saturate(150%); }
+.frosted { background: color-mix(in oklab, var(--bg-raised) 70%, transparent); backdrop-filter: blur(12px) saturate(150%); }
 .logo-wall img { filter: grayscale(100%); }
 ```
 
@@ -604,7 +604,7 @@ Rules of thumb:
 
 ## Transforms
 
-The translate classes, as classes in `bundle.css`, use the spacing scale. They set the CSS `translate` property, so they don't clash with a `rotate` or `scale` of your own. There are no rotate, scale, skew, perspective, origin or zoom classes; the scales are still tokens in the `transforms` group, for your own CSS (`rotate: var(--rotate-45)`).
+The translate classes, as classes in `bundle.css`, use the spacing scale. They set the CSS `translate` property, so they don't clash with a `rotate` or `scale` of your own. There are no rotate, scale, skew, perspective, origin or zoom classes: write the value in your own CSS (`rotate: 45deg`). The `scale-*` tokens are the sizes components grow from and shrink to.
 
 | Property | Classes | Tokens |
 | --- | --- | --- |
