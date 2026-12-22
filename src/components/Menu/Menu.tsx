@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { useControllable } from '../../internal/controllable';
-import { cn, domId, elementRef, omit, useLatest, useMergedRef, useIsoLayoutEffect } from '../../internal/cn';
+import { cn, domId, elementRef, hasContent, omit, useIsoLayoutEffect, useLatest, useMergedRef } from '../../internal/cn';
 import { oneElement, useTriggerRef } from '../../internal/trigger';
 import { config } from '../../internal/config';
 import type { Placement } from '../../internal/position';
@@ -635,8 +635,8 @@ function MenuGroupRender({ ref, ...props }: MenuGroupProps & React.RefAttributes
   const rest = omit(props, { label: 1, className: 1, children: 1 });
   const id = domId('srp-mg', React.useId());
   return (
-    <Box {...rest} ref={ref} role="group" aria-labelledby={props.label != null ? id : undefined} className={cn('srp-menu__group', props.className)}>
-      {props.label != null ? <span className="srp-menu__group-label" id={id} role="presentation">{props.label}</span> : null}
+    <Box {...rest} ref={ref} role="group" aria-labelledby={hasContent(props.label) ? id : undefined} className={cn('srp-menu__group', props.className)}>
+      {hasContent(props.label) ? <span className="srp-menu__group-label" id={id} role="presentation">{props.label}</span> : null}
       {props.children}
     </Box>
   );

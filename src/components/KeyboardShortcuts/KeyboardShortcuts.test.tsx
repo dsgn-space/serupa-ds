@@ -248,3 +248,11 @@ describe('KeyboardShortcuts', () => {
     }
   });
 });
+
+
+describe('an empty title', () => {
+  test("'' or false is no title: the dialog keeps its own name, Keyboard shortcuts, rather than having none", async () => {
+    const r = await render(<KeyboardShortcuts title="" defaultOpen shortcuts={[{ keys: ['mod', 'B'], description: 'Bold' }]} />);
+    await expect.element(r.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
+  });
+});

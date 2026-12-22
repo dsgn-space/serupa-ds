@@ -97,3 +97,11 @@ describe('ContextualHelp (audit, 19 December)', () => {
     expect(panel().getAttribute('aria-label')).toBe('Billing help');
   });
 });
+
+
+describe('an empty title', () => {
+  test("'' or false is no title: the panel is named by the button's name, as with none, rather than having no name", async () => {
+    await render(<ContextualHelp title="" defaultOpen>Billing runs on the first of the month.</ContextualHelp>);
+    await expect.element(page.getByRole('dialog', { name: 'Help' })).toBeVisible();
+  });
+});

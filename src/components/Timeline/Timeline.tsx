@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn, oneOf } from '../../internal/cn';
+import { cn, hasContent, oneOf } from '../../internal/cn';
 import { named } from '../../internal/component';
 import type { IconSource } from '../Icon/Icon';
 import { asIcon } from '../Icon/asIcon';
@@ -82,7 +82,7 @@ function TimelineItemRender({ ref, ...props }: TimelineItemProps & React.RefAttr
         <span className={cn('srp-timeline__marker', icon != null && 'srp-timeline__marker--icon')}>{icon != null ? asIcon(icon) : null}</span>
       </span>
       <div className="srp-timeline__body">
-        {title != null ? <div className="srp-timeline__title">{title}</div> : null}
+        {hasContent(title) ? <div className="srp-timeline__title">{title}</div> : null}
         {/* A <time> only with dateTime: "13 Mar" or "2 hours ago" alone isn't a date a machine can read, and a
             <RelativeTime> passed as time is a <time> already (L8E59). */}
         {time != null ? dateTime ? <time className="srp-timeline__time" dateTime={dateTime}>{time}</time> : <span className="srp-timeline__time">{time}</span> : null}
