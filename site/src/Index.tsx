@@ -50,7 +50,7 @@ function Preview({ file }: { file: string }) {
     inner.style.display = '';
     // As wide as the stage up to its own max-width, centered; one the story gave a width keeps it.
     // A picture keeps its own size.
-    for (const child of blocks as HTMLElement[]) if (!child.style.width && !child.style.inlineSize && !child.matches('svg, img, canvas, video')) child.style.inlineSize = '100%';
+    for (const child of blocks as HTMLElement[]) if (!child.style.width && !child.style.inlineSize && !/(^| )w-/.test(child.className) && !child.matches('svg, img, canvas, video')) child.style.inlineSize = '100%';
     const fit = () => {
       // A story wider than the stage (a board, a grid) widens it, and is shrunk to fit like the rest.
       inner.style.inlineSize = '';
