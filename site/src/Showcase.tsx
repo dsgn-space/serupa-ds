@@ -7,8 +7,10 @@ import { Field } from '../../src/components/Field/Field';
 import { Heading } from '../../src/components/Heading/Heading';
 import { SegmentedControl } from '../../src/components/SegmentedControl/SegmentedControl';
 import { Select } from '../../src/components/Select/Select';
-import { ENGLISH, languageName, languages, ownName, pickLanguage, useExampleLanguage } from './language';
+import { languages, pickLanguage, useExampleLanguage } from './language';
+import { besideName, pickerName } from './LanguageMenu';
 import { pages } from './pages';
+import { say } from './words';
 import { DEVICES, Screen } from './Screen';
 import { Shell } from './Shell';
 import { loadStories, type StoryEntry } from './stories';
@@ -26,29 +28,29 @@ export function Showcase() {
   React.useLayoutEffect(() => { if (window.innerWidth < 640) setDevice('phone'); }, []);
   const language = useExampleLanguage();
   const page = SCREENS.find((p) => p.path === path) ?? FIRST;
-  React.useEffect(() => { document.title = 'Showcase · Serupa'; window.scrollTo(0, 0); }, []);
+  React.useEffect(() => { document.title = `${say('Showcase')} · Serupa`; window.scrollTo(0, 0); }, []);
   React.useEffect(() => {
     let live = true;
     setStates([]); setSlug('');
     if (page?.stories) void loadStories(page.stories).then((all) => { if (live) { setStates(all); setSlug(all[0]?.slug ?? ''); } }, () => {});
     return () => { live = false; };
   }, [page]);
-  if (!page) return <Shell><Heading level={1} className="site-h1">Showcase</Heading></Shell>;
+  if (!page) return <Shell><Heading level={1} className="site-h1">{say('Showcase')}</Heading></Shell>;
   const at = SCREENS.indexOf(page);
   const step = (by: number) => setPath(SCREENS[(at + by + SCREENS.length) % SCREENS.length]!.path);
   const state = states.find((s) => s.slug === slug);
   return <Shell>
     <div className="site-index">
       <header className="site-title">
-        <p className="site-eyebrow">Showcase</p>
-        <Heading level={1} className="site-h1">Whole screens, built from the system</Heading>
-        <p className="site-lead">{SCREENS.length} patterns, each a working screen made only of Serupa’s components. Pick one, choose a state, and change the width to see it reflow.</p>
+        <p className="site-eyebrow">{say('Showcase')}</p>
+        <Heading level={1} className="site-h1">{say('Whole screens, built from the system')}</Heading>
+        <p className="site-lead">{say('{count} patterns, each a working screen made only of Serupa’s components. Pick one, choose a state, and change the width to see it reflow.', { count: SCREENS.length })}</p>
       </header>
       <div className="site-showcase__bar">
-        <Field label="Screen"><Select value={page.path} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPath(e.target.value)} options={SCREENS.map((p) => ({ value: p.path, label: p.name }))} /></Field>
-        <Field label="State"><Select value={slug} disabled={states.length < 2} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setSlug(e.target.value)} options={states.length ? states.map((s) => ({ value: s.slug, label: s.name })) : [{ value: '', label: 'Loading' }]} /></Field>
-        <Field label="Width"><SegmentedControl value={device} onValueChange={setDevice} options={DEVICES.map((d) => ({ value: d.value, label: d.label }))} /></Field>
-        <Field label="Language"><Select value={language.id} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => pickLanguage(e.target.value)} options={languages().map((l) => ({ value: l, label: l === ENGLISH.id ? languageName(l) : `${languageName(l)} (${ownName(l)})` }))} /></Field>
+        <Field label={say('Screen')}><Select value={page.path} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPath(e.target.value)} options={SCREENS.map((p) => ({ value: p.path, label: p.name }))} /></Field>
+        <Field label={say('State')}><Select value={slug} disabled={states.length < 2} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setSlug(e.target.value)} options={states.length ? states.map((s) => ({ value: s.slug, label: s.name })) : [{ value: '', label: say('Loading') }]} /></Field>
+        <Field label={say('Width')}><SegmentedControl value={device} onValueChange={setDevice} options={DEVICES.map((d) => ({ value: d.value, label: say(d.label) }))} /></Field>
+        <Field label={say('Example language')}><Select value={language.id} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => pickLanguage(e.target.value)} options={languages().map((l) => ({ value: l, label: besideName(l) ? `${pickerName(l)} (${besideName(l)})` : pickerName(l) }))} /></Field>
       </div>
       <section aria-labelledby="showcase-screen" className="site-showcase__stage">
         <div className="site-showcase__about">
@@ -57,9 +59,9 @@ export function Showcase() {
             <p className="site-showcase__summary">{state?.description || page.summary}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" startIcon="arrow_back" onClick={() => step(-1)}>Previous</Button>
-            <Button variant="outline" size="sm" endIcon="arrow_forward" onClick={() => step(1)}>Next</Button>
-            <Button variant="ghost" size="sm" href={page.path}>Read its guide</Button>
+            <Button variant="outline" size="sm" startIcon="arrow_back" onClick={() => step(-1)}>{say('Previous')}</Button>
+            <Button variant="outline" size="sm" endIcon="arrow_forward" onClick={() => step(1)}>{say('Next')}</Button>
+            <Button variant="ghost" size="sm" href={page.path}>{say('Read its guide')}</Button>
           </div>
         </div>
         {state && <Screen language={language} key={`${page.id}--${state.slug}`} story={`${page.id}--${state.slug}`} device={DEVICES.find((d) => d.value === device)} title={`${page.name}${state ? `, ${state.name}` : ''}: an example screen`}

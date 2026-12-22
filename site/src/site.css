@@ -41,6 +41,14 @@
    away as the page arrives (a layout shift, CLS 0.11 on a phone before). */
 .site-loading { display: grid; place-items: center; min-block-size: 100dvh; }
 
+/* A page whose text is in English only, on the site in another language, says so above it. */
+.site-untranslated { max-inline-size: var(--container-4xl); margin: 0 auto var(--spacing-6); padding: var(--spacing-3) var(--spacing-4); border: var(--border-width-1) solid var(--separator); border-radius: var(--radius-surface); background: var(--bg-sunken); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+/* Japanese uses the fonts the device has: one to download is megabytes. Its characters each fill a square, so the tight
+   tracking of large Latin titles comes off, and a title breaks between phrases where the browser can tell them apart. */
+:root:lang(ja) { --font-sans: Inter, "Inter Fallback", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; }
+:lang(ja) { line-break: strict; }
+:is(.site-h1, .site-h2, .site-h3, .site-hero__title):lang(ja) { letter-spacing: normal; word-break: auto-phrase; }
+
 /* ── A page's text ─────────────────────────────────────────────────────────────────────────────────────────── */
 .site-doc, .site-prevnext { max-inline-size: var(--container-4xl); margin-inline: auto; }
 .site-doc[aria-busy] { opacity: 0.6; }
