@@ -67,11 +67,24 @@ export function AnatomyDiagram({ parts, story, opened }: Anatomy) {
     // the first time it's there with content: a menu or popover a story opens on arrival may close once the stage
     // turns inert.
     const copied = new WeakSet<Element>();
+    // The copy is what's numbered, so the live one closes: a menu or popover a story opens on arrival would otherwise
+    // stay over the docs page. A panel the component keeps drawn while its state says open (Tour's, which also
+    // outlines its step's element) is asked to close as a person would, with Escape, so its state agrees.
+    const shut = (o: HTMLElement) => {
+      if (o instanceof HTMLDialogElement) { if (!o.open) return; o.close(); }
+      else if (o.matches(':popover-open')) { try { o.hidePopover(); } catch { /* closed already */ } }
+      else if (o.dataset.state !== 'open') return;
+      if (o.getAttribute('role') === 'dialog' && !(o instanceof HTMLDialogElement)) o.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    };
     const freeze = () => {
       const box = frozen.current;
       if (!box) return;
       for (const o of el.querySelectorAll<HTMLElement>('dialog, [popover]')) {
-        if (box.contains(o) || copied.has(o) || !o.childElementCount) continue;
+        if (box.contains(o)) continue;
+        // Copied already and open again (the story opened it once more: a Tour shown again as it lays out): closed
+        // again, as the picture has its copy. Left open, it stayed over the docs page (nightly, 21 Dec).
+        if (copied.has(o)) { shut(o); continue; }
+        if (!o.childElementCount) continue;
         // A picture still loading is copied blank (Lightbox's stage hides it until it says it's loaded): wait for it,
         // as its arrival changes the markup and measures again.
         if ([...o.querySelectorAll('img')].some((i) => !i.complete) || o.querySelector('[data-state="loading"]')) continue;
@@ -86,13 +99,7 @@ export function AnatomyDiagram({ parts, story, opened }: Anatomy) {
         for (const x of [c, ...c.querySelectorAll('[id]')]) x.removeAttribute('id');
         if (c instanceof HTMLDialogElement) c.setAttribute('open', '');
         if (!dup) box.append(c);
-        // The copy is what's numbered, so the live one closes: a menu or popover a story opens on arrival would
-        // otherwise stay over the docs page.
-        if (o instanceof HTMLDialogElement) { if (o.open) o.close(); }
-        else if (o.matches(':popover-open')) { try { o.hidePopover(); } catch { /* closed already */ } }
-        // A panel the component keeps drawn while its state says open (Tour's, which also outlines its step's element)
-        // is asked to close as a person would, with Escape, so its state agrees.
-        if (o.getAttribute('role') === 'dialog' && !(o instanceof HTMLDialogElement)) o.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        shut(o);
       }
     };
     // "opened": a menu or popover that only has content while open is opened once the story is there, copied, and
@@ -140,9 +147,11 @@ export function AnatomyDiagram({ parts, story, opened }: Anatomy) {
     ro.observe(el);
     const mo = new MutationObserver(later);
     mo.observe(el, { subtree: true, childList: true, attributes: true });
+    // Showing a popover changes no markup the observer sees: its toggle says so.
+    el.addEventListener('toggle', later, true);
     const t = setTimeout(measure, 300);   // after the story's fonts and its own first layout
     later();
-    return () => { ro.disconnect(); mo.disconnect(); cancelAnimationFrame(frame); clearTimeout(t); clearTimeout(open); clearTimeout(release); unstay(); };
+    return () => { el.removeEventListener('toggle', later, true); ro.disconnect(); mo.disconnect(); cancelAnimationFrame(frame); clearTimeout(t); clearTimeout(open); clearTimeout(release); unstay(); };
   }, [parts, chosen?.id, opened]);
   // Each number outside its outline's top-left corner; one that would sit on an earlier number (parts nested or side
   // by side: an alert's icon and title, an accordion's header and title) moves along the top edge until it's clear.
