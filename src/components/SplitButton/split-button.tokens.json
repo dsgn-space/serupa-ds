@@ -4,8 +4,8 @@
     "opacity": {
       "divider": {
         "$type": "number",
-        "$value": 0,
-        "$description": "A line between two primary halves, their text color at this opacity, drawn at the arrow half's start. None by default (0): the halves stand a gap apart instead.",
+        "$value": 0.35,
+        "$description": "The line between two solid halves: their text color at this opacity (35%), so the fill shows through it. Set 0 for none.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--split-button-divider"
@@ -16,8 +16,8 @@
     "spacing": {
       "gap": {
         "$type": "dimension",
-        "$value": "{spacing.spacing-0_5}",
-        "$description": "The empty space between two primary halves (2px): the page shows through it, so the split reads in every theme.",
+        "$value": "{spacing.spacing-0}",
+        "$description": "Space between two solid halves (none: they join, with the divider between them). Set it to open a gap that shows the page behind.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--split-button-gap"

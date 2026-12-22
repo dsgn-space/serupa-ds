@@ -76,6 +76,6 @@ Each is an optional override: set it on the page, a container or one SplitButton
 <!-- token-table:start (made from split-button.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--split-button-divider` | `0` | A line between two primary halves, their text color at this opacity, drawn at the arrow half's start. None by default (0): the halves stand a gap apart instead. |
-| `--split-button-gap` | `spacing-0.5` | The empty space between two primary halves (2px): the page shows through it, so the split reads in every theme. |
+| `--split-button-divider` | `0.35` | The line between two solid halves: their text color at this opacity (35%), so the fill shows through it. Set 0 for none. |
+| `--split-button-gap` | `spacing-0` | Space between two solid halves (none: they join, with the divider between them). Set it to open a gap that shows the page behind. |
 <!-- token-table:end -->
