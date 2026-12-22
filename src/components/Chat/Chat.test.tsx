@@ -472,7 +472,7 @@ describe('ChatDivider', () => {
 describe('ChatComposer', () => {
   test('beside wide actions on a phone the field keeps room to type, and the actions go under it', async () => {
     await render(<div style={{ width: 290 }}><ChatComposer onSend={() => {}} actions={<div id="tools" style={{ width: 168, height: 24 }} />} /></div>);
-    const field = document.querySelector('.srp-chat-composer__field')!.getBoundingClientRect();
+    const field = page.getByRole('textbox').element().getBoundingClientRect();
     expect(field.width).toBeGreaterThanOrEqual(160);
     expect(document.getElementById('tools')!.getBoundingClientRect().top).toBeGreaterThanOrEqual(field.bottom);
   });
