@@ -94,7 +94,7 @@ export const ART: Record<string, string[]> = {
     box(47, 7, 6, 6, 0, solid('d')); box(48, 7, 4, 7, 0, solid('#'));
   }),
 };
-export function Pixels({ name, className }: { name: string; className?: string }) {
-  const rows = ART[name]!, W = rows[0]!.length;
+export function Pixels({ name, from = ART, className }: { name: string; from?: Record<string, string[]>; className?: string }) {
+  const rows = from[name]!, W = rows[0]!.length;
   return <svg className={'pix ' + (className ?? '')} viewBox={`0 0 ${W} ${rows.length}`} shapeRendering="crispEdges" aria-hidden="true">{(Object.keys(TONES) as Tone[]).map((t) => { let d = ''; rows.forEach((row, y) => { for (let x = 0; x < W; x++) { if (row[x] !== t) continue; const f = x; while (row[x + 1] === t) x++; d += `M${f} ${y}h${x - f + 1}v1h-${x - f + 1}z`; } }); return d && <path key={t} className={'pix__' + TONES[t]} d={d} />; })}</svg>;
 }

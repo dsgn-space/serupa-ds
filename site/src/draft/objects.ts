@@ -58,3 +58,5 @@ ART.assembly = paint((box, set) => {
   part(box, 4, 35, 40, 14, 3); for (let i = 0; i < 5; i++) { const x = 8 + i * 7, t: Tone = i < 4 ? '#' : '+'; for (const [a, b] of [[2, 0], [2, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [1, 3], [2, 3], [3, 3], [1, 4], [3, 4]] as const) set(x + a, 39 + b, t); }
   part(box, 12, 59, 32, 19, 5); box(17, 64, 20, 2, 1, solid('+')); box(17, 69, 13, 2, 1, solid('+'));
 }, 150, 84);
+
+export const OBJECTS = ART;
