@@ -1,7 +1,7 @@
 // Figma variables from design-tokens/ (27): the tokens as variables in a Figma file, through Figma's REST API, so a
-// design file uses the same values as the code. The Figma variables workflow runs it on main when the tokens change;
-// it needs a Figma plan with the Variables REST API (Enterprise) and two repository secrets, FIGMA_TOKEN (a personal
-// access token with the file_variables:read and file_variables:write scopes) and FIGMA_FILE (the file's key).
+// design file uses the same values as the code. Run it by hand when the tokens change; it needs a Figma plan with the
+// Variables REST API (Enterprise) and two environment variables, FIGMA_TOKEN (a personal access token with the
+// file_variables:read and file_variables:write scopes) and FIGMA_FILE (the file's key).
 //
 //   node tools/tokens/figma-variables.mjs            show what it would send (no token needed)
 //   node tools/tokens/figma-variables.mjs --send     read the file's variables, then create or update ours

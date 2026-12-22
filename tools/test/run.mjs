@@ -7,8 +7,6 @@
 //   node tools/test/run.mjs --list               the steps it would run
 //   node tools/test/run.mjs --browser <engine>   firefox or webkit instead of Chromium
 //   node tools/test/run.mjs --locale <code>      the component tests with the browser in that language
-//   node tools/test/run.mjs --compat <engine>    add the cross-browser comparison (safari, firefox, webkitgtk), with
-//                                                --driver <path> for its WebDriver
 // --help prints this; an unknown option or one missing its value stops it before any test runs (GR275).
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -16,11 +14,10 @@ import path from 'node:path';
 import { HERE, LOCALES, PROJECT, SHARED_TEST, affectedComponents, visualScope, scopeFiles, folderOf, internalTestsFor, storyWideTests, partWideTests, languageTests, onlyComponents, withDependents, touchedComponents, builtUnchanged, siteUnchanged, SITE_ONLY, BUILT_CHECKS } from './lib.mjs';
 
 const update = process.argv.includes('--update') ? ['--update'] : [];
-// --browser firefox|webkit runs the Playwright suites in that engine; --compat safari|firefox|webkitgtk adds the
-// cross-browser comparison through WebDriver (see compat.mjs).
+// --browser firefox|webkit runs the Playwright suites in that engine.
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 {
-  const VALUED = ['--group', '--since', '--browser', '--locale', '--compat', '--driver'], FLAGS = ['--update', '--list', '--narrowed-only'];
+  const VALUED = ['--group', '--since', '--browser', '--locale'], FLAGS = ['--update', '--list', '--narrowed-only'];
   if (process.argv.includes('--help') || process.argv.includes('-h')) {
     console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//   ') || l.startsWith('// --help')).map((l) => l.slice(3)).join('\n'));
     process.exit(0);
@@ -217,7 +214,6 @@ if (process.env.SERUPA_PART) {
 if (only && !only.size) steps.splice(0, steps.length, ...steps.filter((step) => step[3] === 'checks' || (sharedTests.length && step[3] === 'components')));
 // Only an Introduction page changed: no folder of tests to run, and the component step with no paths would run them all.
 if (only && only.size && !covered.length) steps.splice(0, steps.length, ...steps.filter((step) => step[3] !== 'components'));
-if (arg('--compat')) steps.push([`Cross-browser (${arg('--compat')})`, 'node', [path.join(HERE, 'compat.mjs'), '--engine', arg('--compat'), ...(arg('--driver') ? ['--driver', arg('--driver')] : [])]]);
 // --list prints the steps (of the --group, if one is given) without running them.
 if (process.argv.includes('--list')) { for (const [name, , args, g] of steps) console.log(`${g}\t${name}\t${path.basename(args[0])}`); process.exit(0); }
 const summary = [];

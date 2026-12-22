@@ -14,7 +14,7 @@ const R = [];
 const t = (name, ok, detail) => R.push({ name, ok: !!ok, detail });
 const pkg = JSON.parse(read('package.json'));
 
-// 0. From 15.0.0 the package is @diki-stwn/serupa-ds on GitHub Packages, and never on the public npm registry (docs/rfcs/15.0.0.md):
+// 0. From 15.0.0 the package is @diki-stwn/serupa-ds on GitHub Packages, and never on the public npm registry:
 // publishConfig pins the registry, so an npm publish without one still goes there.
 t('package.json is @diki-stwn/serupa-ds, and publishConfig sends it to GitHub Packages, never to the public npm registry', pkg.name === '@diki-stwn/serupa-ds' && pkg.publishConfig?.registry === 'https://npm.pkg.github.com' && !/registry\.npmjs\.org/.test(JSON.stringify(pkg)), `name: ${pkg.name}, publishConfig: ${JSON.stringify(pkg.publishConfig)}`);
 // Every component is built by tools in devDependencies, so a project installs nothing else (J7).
