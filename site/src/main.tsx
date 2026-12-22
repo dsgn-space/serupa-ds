@@ -10,7 +10,8 @@ import './site.css';
 import { App, preload } from './App';
 import { takeOver } from './drawn';
 import { reloadWhenFilesAreGone } from './reload';
-import { current } from './router';
+import { current, languageAsked } from './router';
+import { speak } from './words';
 
 // A tab opened before a new version went live loads the new one when it moves to another page (reload.ts).
 reloadWhenFilesAreGone();
@@ -19,5 +20,7 @@ reloadWhenFilesAreGone();
 // any script has run. React takes it over once the page's own content has loaded, rather than drawing it again.
 const root = document.getElementById('root')!;
 const app = (initial: Awaited<ReturnType<typeof preload>>) => <React.StrictMode><App initial={initial} /></React.StrictMode>;
-if (root.hasChildNodes()) void preload(current()).then((initial) => { takeOver(true); hydrateRoot(root, app(initial)); });
-else createRoot(root).render(app(null));
+void speak(languageAsked()).then(() => {
+  if (root.hasChildNodes()) void preload(current()).then((initial) => { takeOver(true); hydrateRoot(root, app(initial)); });
+  else createRoot(root).render(app(null));
+});

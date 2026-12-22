@@ -17,7 +17,7 @@ const title = (id: string) => facts.decisions.find((d) => d.id === id)?.title.re
 
 export function About() {
   React.useEffect(() => { document.title = 'The story · Serupa'; window.scrollTo(0, 0); }, []);
-  return <Shell>
+  return <Shell english>
     <article className="site-doc site-about">
       <header className="site-title">
         <p className="site-eyebrow">About</p>
