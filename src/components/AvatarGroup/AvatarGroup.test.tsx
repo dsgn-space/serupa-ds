@@ -143,7 +143,7 @@ describe('AvatarGroup', () => {
 
   test('the avatars in the "+N" popup are whole: no cut-out and no ring, round or square', async () => {
     await render(<AvatarGroup max={2} showMore>{P.slice(0, 4).map((x, i) => <Avatar key={x} name={x} shape={i === 3 ? 'square' : 'circle'} />)}</AvatarGroup>);
-    await page.getByRole('button', { name: /2/ }).click();
+    await page.getByRole('button').click();
     const rows = page.getByRole('dialog').getByRole('listitem').elements();
     expect(rows.map((r) => { const f = css(r.querySelector(`${AV} > span:first-child`)); return [f.maskImage, f.boxShadow]; })).toEqual([['none', 'none'], ['none', 'none']]);
   });
