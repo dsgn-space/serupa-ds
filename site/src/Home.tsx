@@ -76,7 +76,7 @@ export function Home() {
   const [device, setDevice] = React.useState(DEVICES[2]);
   React.useLayoutEffect(() => { if (window.innerWidth < 640) setDevice(DEVICES[0]); }, []);
   React.useEffect(() => { document.title = 'Serupa design system'; window.scrollTo(0, 0); }, []);
-  return <Shell>
+  return <Shell english>
     <div className="site-home">
       <header className="site-hero">
         <div className="site-hero__text">

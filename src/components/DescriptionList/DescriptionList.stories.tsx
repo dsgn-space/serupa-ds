@@ -65,7 +65,7 @@ export const RightToLeft: Story = {
         <DescriptionItem term="Name">Northwind redesign</DescriptionItem>
         <DescriptionItem term="Owner">Ayu Lestari</DescriptionItem>
       </DescriptionList>
-      <DescriptionList layout="split" style={{ marginTop: 16 }}>
+      <DescriptionList layout="split" className="mt-4">
         <DescriptionItem term="Total">SAR 120</DescriptionItem>
       </DescriptionList>
     </div>
@@ -77,8 +77,8 @@ function States(args: React.ComponentProps<typeof DescriptionList>) {
   const [state, setState] = React.useState<'loading' | 'loaded' | 'failed'>('loading');
   const terms = ['Name', 'Owner', 'Status', 'Created'];
   return (
-    <div style={{ maxWidth: 560, display: 'grid', gap: '12px' }}>
-      <div style={{ display: 'flex', gap: '8px' }}>
+    <div className="grid gap-3" style={{ maxWidth: 560 }}>
+      <div className="flex gap-2">
         <SegmentedControl aria-label="State" size="sm" value={state} onValueChange={setState} options={(['loading', 'loaded', 'failed'] as const).map((s) => ({ value: s, label: s.charAt(0).toUpperCase() + s.slice(1) }))} />
       </div>
       {state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" onClick={() => setState('loading')}>Retry</Button>}>The project didn't load. Check your connection and try again.</Alert>

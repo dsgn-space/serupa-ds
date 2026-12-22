@@ -37,7 +37,7 @@ export const AsList: Story = {
 
 export const Overflow: Story = {
   args: { columns: 3, gap: 2, children: [<Box key="a" wrap>Donaudampfschifffahrtsgesellschaftskapitänskajüte</Box>, <Box key="b">A cell with a long sentence that wraps</Box>, <Box key="c">Short</Box>] },
-  render: (args) => <div style={{ width: 240 }}><Grid {...args} /></div>,
+  render: (args) => <div className="w-60"><Grid {...args} /></div>,
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
@@ -45,11 +45,11 @@ export const Overflow: Story = {
 export const DoAutoColumns: Story = {
   name: 'Do: let the columns fit',
   args: { minColumnWidth: '8rem', gap: 2, children: cells(4) },
-  decorators: [(Story) => <div style={{ maxWidth: 320 }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-xs"><Story /></div>],
 };
 /** Don't: a fixed four columns, which stay four on a phone and squeeze each cell. */
 export const DontFixedColumns: Story = { tags: ['!visual'],
   name: "Don't: fix the column count",
   args: { columns: 4, gap: 2, children: cells(4) },
-  decorators: [(Story) => <div style={{ maxWidth: 320 }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-xs"><Story /></div>],
 };

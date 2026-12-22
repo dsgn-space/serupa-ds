@@ -13,17 +13,18 @@ import { Index } from './Index';
 import { pageAt, sections } from './pages';
 import { RouterLink, usePath } from './router';
 import { Shell } from './Shell';
+import { say } from './words';
 import { loadView, View, VIEWS } from './views';
 
 // Every Serupa component with an href (Navbar, Sidebar, Card, Button, Link) goes through the site's router.
 configure({ link: RouterLink });
 
 function NotFound() {
-  React.useEffect(() => { document.title = 'Page not found · Serupa'; }, []);
+  React.useEffect(() => { document.title = `${say('Page not found')} · Serupa`; }, []);
   return <Shell>
-    <Heading level={1} className="sr-only">Page not found</Heading>
-    <EmptyState icon="explore_off" title="There’s no page here" description="The address may be old, or mistyped." headingLevel={2}
-      actions={<><Button href="/">Go to the front page</Button><Button href="/components" variant="outline">Browse the components</Button></>} />
+    <Heading level={1} className="sr-only">{say('Page not found')}</Heading>
+    <EmptyState icon="explore_off" title={say('There’s no page here')} description={say('The address may be old, or mistyped.')} headingLevel={2}
+      actions={<><Button href="/">{say('Go to the front page')}</Button><Button href="/components" variant="outline">{say('Browse the components')}</Button></>} />
   </Shell>;
 }
 

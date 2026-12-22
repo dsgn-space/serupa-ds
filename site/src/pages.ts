@@ -77,7 +77,8 @@ export interface NavSection {
   label: string;
   /** Where the top bar's link goes. */
   path: string;
-  /** What its index page says under the title; a section without one has no index page. */
+  /** What its index page says under the title, with {count} for how many components there are; a section without one
+   *  has no index page. */
   lead?: string;
   groups: NavGroup[];
 }
@@ -88,7 +89,8 @@ const START = ['Introduction', 'Getting started', 'Versioning and tools', 'Upgra
 const components = inSection('Components');
 // The sections' names, addresses and leads are in sections.json, which the build reads too for each index page's
 // description (tools/site/head.mjs).
-const lead = (id: string) => SECTIONS.find((s) => s.id === id)?.lead?.replace('{count}', String(components.filter((p) => p.component).length));
+/** How many components there are. */
+export const COUNT = components.filter((p) => p.component).length;
 const GROUPS: Record<string, NavGroup[]> = {
   start: [{ title: '', pages: ordered(pages.filter((p) => START.includes(p.title)), START) }],
   foundations: [{ title: '', pages: ordered(inSection('Foundations'), FOUNDATIONS) }],
@@ -97,7 +99,7 @@ const GROUPS: Record<string, NavGroup[]> = {
   blocks: [{ title: '', pages: ordered(inSection('Blocks'), ['Introduction']) }],
   guides: [{ title: '', pages: ordered(inSection('Guides'), GUIDES) }],
 };
-export const sections: NavSection[] = SECTIONS.map((s) => ({ id: s.id, label: s.label, path: s.path, lead: lead(s.id), groups: GROUPS[s.id] ?? [] }));
+export const sections: NavSection[] = SECTIONS.map((s) => ({ id: s.id, label: s.label, path: s.path, lead: s.lead, groups: GROUPS[s.id] ?? [] }));
 /** The section a path belongs to: a page's, or a section's own index. */
 export const sectionOf = (path: string): NavSection | undefined => sections.find((s) => s.path === path || s.groups.some((g) => g.pages.some((p) => p.path === path)));
 /** A section's pages in reading order, for "previous" and "next". */

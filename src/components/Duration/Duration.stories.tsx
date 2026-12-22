@@ -17,11 +17,11 @@ export const Playground: Story = {};
 // The same 75 minutes in each display.
 export const Displays: Story = {
   render: () => (
-    <dl style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '4px 16px', margin: 0 }}>
-      <dt>short</dt><dd style={{ margin: 0 }}><Duration value={75} unit="minute" /></dd>
-      <dt>long</dt><dd style={{ margin: 0 }}><Duration value={75} unit="minute" display="long" /></dd>
-      <dt>narrow</dt><dd style={{ margin: 0 }}><Duration value={75} unit="minute" display="narrow" /></dd>
-      <dt>digital</dt><dd style={{ margin: 0 }}><Duration value={75} unit="minute" display="digital" /></dd>
+    <dl className="grid gap-x-4 gap-y-1 m-0" style={{ gridTemplateColumns: 'auto 1fr' }}>
+      <dt>short</dt><dd className="m-0"><Duration value={75} unit="minute" /></dd>
+      <dt>long</dt><dd className="m-0"><Duration value={75} unit="minute" display="long" /></dd>
+      <dt>narrow</dt><dd className="m-0"><Duration value={75} unit="minute" display="narrow" /></dd>
+      <dt>digital</dt><dd className="m-0"><Duration value={75} unit="minute" display="digital" /></dd>
     </dl>
   ),
 };
@@ -29,7 +29,7 @@ export const Displays: Story = {
 // Media lengths as a clock, in a column: tabular digits keep them lined up.
 export const Digital: Story = {
   render: () => (
-    <ul role="list" style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 4, justifyItems: 'end', inlineSize: 'max-content' }}>
+    <ul role="list" className="list-none p-0 m-0 grid gap-1 justify-items-end w-max">
       {[45, 724, 3725, 11.4].map((s) => <li key={s}><Duration value={s} display="digital" /></li>)}
     </ul>
   ),
@@ -43,12 +43,12 @@ export const Zero: Story = { args: { value: 0, unit: 'minute' } };
 // Each display in Indonesian and Egyptian Arabic (its own digits).
 export const Locales: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 8 }}>
-      <SerupaProvider locale="id"><p style={{ margin: 0 }}>Persiapan <Duration value={75} unit="minute" /> · <Duration value={75} unit="minute" display="long" /></p></SerupaProvider>
-      <SerupaProvider locale="ar-EG"><p dir="rtl" style={{ margin: 0 }}><Duration value={75} unit="minute" /> · <Duration value={4530} display="digital" /></p></SerupaProvider>
+    <div className="grid gap-2">
+      <SerupaProvider locale="id"><p className="m-0">Persiapan <Duration value={75} unit="minute" /> · <Duration value={75} unit="minute" display="long" /></p></SerupaProvider>
+      <SerupaProvider locale="ar-EG"><p dir="rtl" className="m-0"><Duration value={75} unit="minute" /> · <Duration value={4530} display="digital" /></p></SerupaProvider>
     </div>
   ),
 };
 
 // The stress story (G14): days to seconds in long words in a narrow column; it wraps only between units.
-export const LongWordsNarrow: Story = { args: { value: 2 * 86400 + 3 * 3600 + 4 * 60 + 5, display: 'long' }, render: (args) => <p style={{ inlineSize: 140, margin: 0 }}>Ran for <Duration {...args} /></p> };
+export const LongWordsNarrow: Story = { args: { value: 2 * 86400 + 3 * 3600 + 4 * 60 + 5, display: 'long' }, render: (args) => <p className="m-0" style={{ inlineSize: 140 }}>Ran for <Duration {...args} /></p> };

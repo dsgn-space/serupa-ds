@@ -6,8 +6,10 @@ import { Card, CardHeader } from '../../src/components/Card/Card';
 import { EmptyState } from '../../src/components/EmptyState/EmptyState';
 import { Heading } from '../../src/components/Heading/Heading';
 import { SearchInput } from '../../src/components/SearchInput/SearchInput';
-import { pagesOf, type NavSection, type Page } from './pages';
+import { pageLanguage } from './language';
+import { COUNT, pagesOf, type NavSection, type Page } from './pages';
 import { Shell } from './Shell';
+import { say, translated } from './words';
 import { loadStories, StoryView, type StoryEntry } from './stories';
 
 const STATUS = { alpha: 'warning', beta: 'info', deprecated: 'danger' } as const;
@@ -50,7 +52,7 @@ function Preview({ file }: { file: string }) {
     inner.style.display = '';
     // As wide as the stage up to its own max-width, centered; one the story gave a width keeps it.
     // A picture keeps its own size.
-    for (const child of blocks as HTMLElement[]) if (!child.style.width && !child.style.inlineSize && !child.matches('svg, img, canvas, video')) child.style.inlineSize = '100%';
+    for (const child of blocks as HTMLElement[]) if (!child.style.width && !child.style.inlineSize && !/(^| )w-/.test(child.className) && !child.matches('svg, img, canvas, video')) child.style.inlineSize = '100%';
     const fit = () => {
       // A story wider than the stage (a board, a grid) widens it, and is shrunk to fit like the rest.
       inner.style.inlineSize = '';
@@ -76,7 +78,7 @@ function Preview({ file }: { file: string }) {
     return () => ro.disconnect();
   }, [entry]);
   return <div ref={box} className="site-card__preview" aria-hidden="true" inert>
-    {entry && <div ref={stage} className="site-card__stage"><StoryView entry={entry} /></div>}
+    {entry && <div ref={stage} className="site-card__stage"><StoryView entry={entry} language={pageLanguage()} /></div>}
   </div>;
 }
 
@@ -86,13 +88,16 @@ export function PageCard({ page, headingLevel = 3 }: { page: Page; headingLevel?
     {/* The status sits beside the name, not in the header's action column, which would hold the summary to a
         narrower column for the card's whole height. */}
     <CardHeader headingLevel={headingLevel} description={page.summary || undefined}
-      title={page.status !== 'stable' ? <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">{page.name}<Badge tone={STATUS[page.status]}>{page.status[0]!.toUpperCase() + page.status.slice(1)}</Badge></span> : page.name} />
+      title={page.status !== 'stable' ? <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">{page.name}<Badge tone={STATUS[page.status]}>{say(page.status[0]!.toUpperCase() + page.status.slice(1))}</Badge></span> : page.name} />
   </Card>;
 }
 
+// A section's name inside a sentence.
+const inText = (label: string) => say(label).toLowerCase();
+
 export function Index({ section }: { section: NavSection }) {
   const [query, setQuery] = React.useState('');
-  React.useEffect(() => { document.title = `${section.label} · Serupa`; window.scrollTo(0, 0); }, [section]);
+  React.useEffect(() => { document.title = `${say(section.label)} · Serupa`; window.scrollTo(0, 0); }, [section]);
   const total = pagesOf(section).length;
   const q = query.trim().toLowerCase();
   const groups = section.groups.map((g) => ({ ...g, pages: g.pages.filter((p) => !q || `${p.name} ${p.summary} ${p.group} ${p.also.join(' ')}`.toLowerCase().includes(q)) })).filter((g) => g.pages.length);
@@ -101,18 +106,18 @@ export function Index({ section }: { section: NavSection }) {
     <div className="site-index">
       <header className="site-title">
         <p className="site-eyebrow">Serupa</p>
-        <Heading level={1} className="site-h1">{section.label}</Heading>
-        <p className="site-lead">{section.lead}</p>
+        <Heading level={1} className="site-h1">{say(section.label)}</Heading>
+        <p className="site-lead">{say(section.lead ?? '', { count: COUNT })}</p>
       </header>
       {total > 12 && <div className="site-index__filter">
-        <SearchInput aria-label={`Filter ${section.label.toLowerCase()}`} placeholder={`Filter ${total} ${section.label.toLowerCase()}`} value={query} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)} />
-        <p className="sr-only" role="status">{q ? `${found} of ${total} shown` : ''}</p>
+        <SearchInput aria-label={say('Filter {section}', { section: inText(section.label) })} placeholder={say('Filter {count} {section}', { count: total, section: inText(section.label) })} value={query} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)} />
+        <p className="sr-only" role="status">{q ? say('{found} of {count} shown', { found, count: total }) : ''}</p>
       </div>}
-      {groups.map((g) => <section key={g.title} aria-label={g.title || section.label} className="site-index__group">
-        {g.title && <Heading level={2} className="site-h site-h2">{g.title}</Heading>}
-        <ul className="site-grid" role="list">{g.pages.map((p) => <PageCard key={p.path} page={p} headingLevel={g.title ? 3 : 2} />)}</ul>
+      {groups.map((g) => <section key={g.title} aria-label={say(g.title || section.label)} className="site-index__group">
+        {g.title && <Heading level={2} className="site-h site-h2">{say(g.title)}</Heading>}
+        <ul className="site-grid" role="list" lang={translated() ? 'en' : undefined}>{g.pages.map((p) => <PageCard key={p.path} page={p} headingLevel={g.title ? 3 : 2} />)}</ul>
       </section>)}
-      {!groups.length && <EmptyState announce icon="search_off" title={`Nothing matches “${query}”`} description={`Try a shorter word, or what ${section.label === 'Components' ? 'the component does' : 'it’s for'}.`} />}
+      {!groups.length && <EmptyState announce icon="search_off" title={say('Nothing matches “{query}”', { query })} description={say(section.label === 'Components' ? 'Try a shorter word, or what the component does.' : 'Try a shorter word, or what it’s for.')} />}
     </div>
   </Shell>;
 }

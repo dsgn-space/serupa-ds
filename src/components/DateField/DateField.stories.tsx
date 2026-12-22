@@ -61,12 +61,12 @@ function CheckedDemo() {
   const [shown, setShown] = React.useState(false);
   const error = shown && details && details.problem ? MESSAGES[details.problem] : undefined;
   return (
-    <form noValidate onSubmit={(e) => { e.preventDefault(); setShown(true); }} style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
+    <form noValidate onSubmit={(e) => { e.preventDefault(); setShown(true); }} className="grid gap-3 justify-items-start">
       <Field label="Date of birth" hint="For example, 27 3 2007" error={error}>
         <DateField name="dob" autoComplete="bday" order="dmy" min="1900-01-01" max="2026-11-09" value={value} onValueChange={(v, d) => { setValue(v); setDetails(d); }} />
       </Field>
       <Button type="submit">Continue</Button>
-      <p style={{ margin: 0 }}>Value: {value || '(none yet)'}</p>
+      <p className="m-0">Value: {value || '(none yet)'}</p>
     </form>
   );
 }
@@ -93,7 +93,7 @@ export const Indonesian: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 16 }}>
+    <div className="grid gap-4">
       <DateField aria-label="Small" size="sm" defaultValue="2031-11-12" />
       <DateField aria-label="Medium" size="md" defaultValue="2031-11-12" />
       <DateField aria-label="Large" size="lg" defaultValue="2031-11-12" />

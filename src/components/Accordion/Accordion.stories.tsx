@@ -45,7 +45,7 @@ export const LongText: Story = {
     ],
     defaultValue: ['a'],
   },
-  render: (args) => <div style={{ width: 240 }}><Accordion {...args} /></div>,
+  render: (args) => <div className="w-60"><Accordion {...args} /></div>,
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

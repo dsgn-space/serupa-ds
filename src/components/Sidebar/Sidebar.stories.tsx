@@ -34,7 +34,7 @@ const meta = {
     children: items,
   },
   argTypes: { header: { control: false }, footer: { control: false }, children: { control: false } },
-  render: (args) => <div style={{ display: 'flex', height: 520 }}><Sidebar {...args} /></div>,
+  render: (args) => <div className="flex" style={{ height: 520 }}><Sidebar {...args} /></div>,
 } satisfies Meta<typeof Sidebar>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -49,7 +49,7 @@ export const Toggle: Story = {
   render: function Render(args) {
     const [collapsed, setCollapsed] = React.useState(false);
     return (
-      <div style={{ display: 'flex', height: 520 }}>
+      <div className="flex" style={{ height: 520 }}>
         <Sidebar {...args} collapsed={collapsed} footer={<IconButton icon={collapsed ? 'left_panel_open' : 'left_panel_close'} label={collapsed ? 'Expand the sidebar' : 'Collapse the sidebar'} onClick={() => setCollapsed(!collapsed)} />} />
       </div>
     );
@@ -65,7 +65,7 @@ export const LongLabels: Story = {
       </SidebarSection>,
     ],
   },
-  render: (args) => <div style={{ display: 'flex', height: 320, width: 200 }}><Sidebar {...args} /></div>,
+  render: (args) => <div className="flex h-80" style={{ width: 200 }}><Sidebar {...args} /></div>,
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

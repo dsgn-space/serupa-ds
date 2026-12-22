@@ -64,7 +64,7 @@ export const Disabled: Story = {
 // Several in a row wrap onto the next line, as in a message or a form.
 export const InARow: Story = {
   name: 'In a row',
-  render: () => <ul role="list" className="flex flex-wrap gap-2" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+  render: () => <ul role="list" className="flex flex-wrap gap-2 list-none m-0 p-0">
     {['Contract signed.pdf', 'Site photo.jpg', 'Q3 budget.xlsx', 'Notes.docx'].map((n) => <li key={n}><Attachment name={n} bytes={240_000} onRemove={() => {}} /></li>)}
   </ul>,
 };

@@ -63,7 +63,7 @@ export const LongText: Story = {
     <Card style={{ maxWidth: 280 }}>
       <div className="flex items-start gap-3">
         <IconTile {...args} icon={icons.Schedule} tone="warning" size="lg" />
-        <div style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+        <div className="min-w-0" style={{ overflowWrap: 'anywhere' }}>
           <Text as="p" weight="semibold">Donaudampfschifffahrtsgesellschaftskapitänskajüte renewal</Text>
           <Text as="p" tone="muted" size="sm">Your subscription for Kartini’s workspace, with 48 members and 312 projects, ends in 3 days unless you add a payment method.</Text>
         </div>
@@ -74,7 +74,7 @@ export const LongText: Story = {
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
 const tiles = (rows: Array<[React.ComponentProps<typeof IconTile>['tone'], React.ComponentProps<typeof IconTile>['icon'], string]>) => (
-  <ul role="list" className="flex flex-col gap-3" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+  <ul role="list" className="flex flex-col gap-3 list-none m-0 p-0">
     {rows.map(([tone, icon, label]) => <li key={label} className="flex items-center gap-3"><IconTile icon={icon} tone={tone} size="sm" />{label}</li>)}
   </ul>
 );

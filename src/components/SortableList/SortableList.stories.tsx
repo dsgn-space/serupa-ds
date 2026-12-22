@@ -11,9 +11,9 @@ const TASKS: Task[] = [
 ];
 function Tasks(props: { disabled?: boolean }) {
   const [items, setItems] = React.useState(TASKS);
-  return <div style={{ maxWidth: '24rem' }}>
+  return <div className="max-w-sm">
     <SortableList aria-label="Launch tasks" items={items} getKey={(t) => t.id} getLabel={(t) => t.title} onReorder={setItems} disabled={props.disabled}
-      renderItem={(t) => <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-3)' }}><span>{t.title}</span><span style={{ color: 'var(--fg-secondary)' }}>{t.owner}</span></div>} />
+      renderItem={(t) => <div className="flex justify-between gap-3"><span>{t.title}</span><span className="text-fg-secondary">{t.owner}</span></div>} />
   </div>;
 }
 
@@ -56,5 +56,5 @@ export const DoShortNames: Story = { name: 'Do: keep item names short' };
 /** Don't: long names, which every handle and announcement repeats in full. */
 export const DontLongNames: Story = { tags: ['!visual'],
   name: "Don't: name items in sentences",
-  render: () => <div style={{ maxWidth: '24rem' }}><SortableList aria-label="Launch tasks" items={WORDY} getKey={(t) => t.id} getLabel={(t) => t.title} onReorder={() => undefined} renderItem={(t) => t.title} /></div>,
+  render: () => <div className="max-w-sm"><SortableList aria-label="Launch tasks" items={WORDY} getKey={(t) => t.id} getLabel={(t) => t.title} onReorder={() => undefined} renderItem={(t) => t.title} /></div>,
 };

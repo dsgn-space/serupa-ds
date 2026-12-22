@@ -14,7 +14,7 @@ const meta = {
   component: Combobox as React.ComponentType<ComboboxSingleProps>,   // one pick; several are in Multiple
   args: { 'aria-label': 'Country', placeholder: 'Choose a country', options: COUNTRIES, size: 'md', clearable: false, disabled: false },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
-  decorators: [(Story) => <div style={{ maxWidth: 'var(--container-xs)' }}><Story /></div>],   // no room kept for the list: it opens over the page
+  decorators: [(Story) => <div className="max-w-xs"><Story /></div>],   // no room kept for the list: it opens over the page
 } satisfies Meta<ComboboxSingleProps>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -68,7 +68,7 @@ export const SearchWithRecent: Story = {
       ? [{ label: 'Suggestions', options: TOPICS.filter((t) => t.toLowerCase().includes(typed)) }]
       : recent.length ? [{ label: 'Recent searches', options: recent }] : [];
     const search = (q: string) => { if (q.trim()) setRecent((r) => [q.trim(), ...r.filter((x) => x !== q.trim())].slice(0, 5)); };
-    return <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 360 }}>
+    return <div className="flex flex-col gap-2" style={{ maxWidth: 360 }}>
       <Field label="Search help articles">
         <Combobox freeText startIcon="search" filter={false} placeholder="Search help" value={text} onValueChange={setText} options={options}
           emptyText={typed ? 'No suggestions' : 'No recent searches'}
@@ -111,7 +111,7 @@ export const FromAServer: Story = {
   },
 };
 
-const Col = ({ children }: { children: React.ReactNode }) => <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)' }}>{children}</div>;
+const Col = ({ children }: { children: React.ReactNode }) => <div className="flex flex-col gap-3">{children}</div>;
 
 export const Sizes: Story = {
   render: () => <Col>

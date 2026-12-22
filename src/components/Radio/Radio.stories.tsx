@@ -21,7 +21,7 @@ export const Playground: Story = {};
 
 /** Sizes: sm for dense settings, md by default, lg for a touch-first form. */
 export const Sizes: Story = {
-  render: (args) => <div style={{ display: 'flex', gap: 32, flexWrap: 'wrap' }}>
+  render: (args) => <div className="flex gap-8 flex-wrap">
     {(['sm', 'md', 'lg'] as const).map((s) => <RadioGroup key={s} {...args} aria-label={'Plan, ' + s} size={s}>
       <Radio value="free">Free</Radio>
       <Radio value="pro" description="Unlimited projects">Pro</Radio>
@@ -58,7 +58,7 @@ export const Controlled: Story = {
 
 export const LongLabels: Story = {
   render: (args) => (
-    <div style={{ width: 240 }}>
+    <div className="w-60">
       <RadioGroup {...args}>
         <Radio value="free">Free, for one person working on a handful of projects</Radio>
         <Radio value="pro" description="Everything in Free, plus unlimited projects, guests and a full year of version history">Pro</Radio>

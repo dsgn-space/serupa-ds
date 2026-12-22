@@ -7,6 +7,7 @@ import { drawAloneWith } from './drawn';
 import { drawFor } from './router';
 import { pages } from './pages';
 import { loadStories, parameter } from './stories';
+import { speak, splitLanguage } from './words';
 
 drawAloneWith((node) => renderToString(node));
 
@@ -24,7 +25,9 @@ export async function frames(): Promise<string[]> {
   return [...new Set(out)];
 }
 
-export async function render(path: string): Promise<string> {
+export async function render(address: string): Promise<string> {
+  const { language, path } = splitLanguage(address);
+  await speak(language);
   const initial = await preload(path);
   drawFor(path);
   return renderToString(<React.StrictMode><App initial={initial} /></React.StrictMode>);

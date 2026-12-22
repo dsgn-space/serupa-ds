@@ -9,8 +9,9 @@ import { takingOver } from './drawn';
 import { elements } from './markdown';
 import { loadPage, loadProps, pagesOf, sectionOf, titleOf, type ComponentDoc, type Page } from './pages';
 import { href, resolve } from './router';
-import { Shell } from './Shell';
+import { PageWords, Shell } from './Shell';
 import { storiesOf } from './stories';
+import { say } from './words';
 
 export type Loaded = { page: Page; Content: React.ComponentType<{ components?: Record<string, React.ElementType> }>; docs: ComponentDoc[] };
 
@@ -48,9 +49,9 @@ function PrevNext({ page }: { page: Page }) {
   const i = list.findIndex((p) => p.path === page.path);
   const prev = list[i - 1], next = list[i + 1];
   if (!prev && !next) return null;
-  return <nav className="site-prevnext" aria-label="More pages">
-    {prev ? <a className="site-prevnext__link" href={prev.path}><span className="site-prevnext__dir">Previous</span><span className="site-prevnext__name">{prev.name}</span></a> : <span />}
-    {next ? <a className="site-prevnext__link site-prevnext__link--next" href={next.path}><span className="site-prevnext__dir">Next</span><span className="site-prevnext__name">{next.name}</span></a> : <span />}
+  return <nav className="site-prevnext" aria-label={say('More pages')}>
+    {prev ? <a className="site-prevnext__link" href={href(prev.path)}><span className="site-prevnext__dir">{say('Previous')}</span><span className="site-prevnext__name">{prev.name}</span></a> : <span />}
+    {next ? <a className="site-prevnext__link site-prevnext__link--next" href={href(next.path)}><span className="site-prevnext__dir">{say('Next')}</span><span className="site-prevnext__name">{next.name}</span></a> : <span />}
   </nav>;
 }
 
@@ -110,15 +111,15 @@ export function Doc({ page, initial = null }: { page: Page; initial?: Loaded | n
   }, [ready, page]);
   const docs = React.useMemo<Docs>(() => ({ componentStories: () => storiesOf(shown?.page.stories), page: shown?.page ?? null, docs: shown?.docs ?? [] }), [shown]);
   if (failed) throw failed;
-  return <Shell aside={shown && <TableOfContents key={`${shown.page.path}:${named}`} variant="rail" container="#article" headings={HEADINGS} />}>
-    {!shown ? <div className="site-loading"><Loader size="lg" label={`Loading ${page.name}`} /></div> : <DocsContext.Provider value={docs}>
+  return <Shell english aside={shown && <TableOfContents key={`${shown.page.path}:${named}`} variant="rail" container="#article" headings={HEADINGS} />}>
+    {!shown ? <div className="site-loading"><Loader size="lg" label={say('Loading {page}', { page: page.name })} /></div> : <DocsContext.Provider value={docs}>
       <article id="article" ref={article} className="site-doc" aria-busy={!ready || undefined} key={shown.page.path}>
         <ErrorBoundary className="site-broken" title="This page couldn’t be shown" resetKeys={[shown.page.path]}>
           <ApiAtEnd.Provider value><shown.Content components={{ ...elements, h1: PageHeading }} /></ApiAtEnd.Provider>
           <Controls />
         </ErrorBoundary>
       </article>
-      <PrevNext page={shown.page} />
+      <PageWords><PrevNext page={shown.page} /></PageWords>
     </DocsContext.Provider>}
   </Shell>;
 }

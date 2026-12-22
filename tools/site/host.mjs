@@ -55,7 +55,7 @@ export async function writeHostFiles(outDir, { base = '/', siteUrl = '', root, d
   const index = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
 
   /** index.html with this title and description, and the tags that go with them. */
-  const page = (title, description, p, { noindex = false, body = '' } = {}) => {
+  const page = (title, description, p, { noindex = false, body = '', language = 'en', also = /** @type {[string, string][]} */ ([]) } = {}) => {
     const tags = [
       `<meta property="og:type" content="website" />`,
       `<meta property="og:site_name" content="Serupa" />`,
@@ -65,9 +65,11 @@ export async function writeHostFiles(outDir, { base = '/', siteUrl = '', root, d
       ...(url && p ? [`<link rel="canonical" href="${escape(absolute(p))}" />`, `<meta property="og:url" content="${escape(absolute(p))}" />`] : []),
       ...(url ? [`<meta property="og:image" content="${escape(absolute('/og.png'))}" />`, `<meta property="og:image:width" content="1200" />`,
         `<meta property="og:image:height" content="630" />`, `<meta property="og:image:alt" content="Serupa, a design system" />`] : []),
+      ...(url ? also.map(([lang, to]) => `<link rel="alternate" hreflang="${lang}" href="${escape(absolute(to))}" />`) : []),
       ...(noindex ? ['<meta name="robots" content="noindex" />'] : []),
     ];
     return index
+      .replace('<html lang="en"', `<html lang="${language}"`)
       .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`)
       .replace(/<meta name="description" content="[^"]*"\s*\/?>/, () => `<meta name="description" content="${escape(description)}" />`)
       .replace('</head>', () => `    ${tags.join('\n    ')}\n  </head>`)
@@ -80,7 +82,11 @@ export async function writeHostFiles(outDir, { base = '/', siteUrl = '', root, d
   for (const r of routes) {
     const file = r.path === '/' ? 'index.html' : r.path.slice(1) + '.html';
     fs.mkdirSync(path.dirname(path.join(outDir, file)), { recursive: true });
-    fs.writeFileSync(path.join(outDir, file), page(r.title, r.description, r.path, { body: drawn.get(r.path) ?? '' }));
+    // A page still in English points a search engine to the English address, and is no other language's version of it.
+    const versions = routes.filter((v) => v.english === r.english && v.translated);
+    /** @type {[string, string][]} */
+    const also = r.translated && versions.length > 1 ? [...versions.map((v) => /** @type {[string, string]} */ ([v.language, v.path])), ['x-default', r.english]] : [];
+    fs.writeFileSync(path.join(outDir, file), page(r.title, r.description, r.translated ? r.path : r.english, { body: drawn.get(r.path) ?? '', language: r.language, also }));
   }
   fs.writeFileSync(path.join(outDir, '404.html'), page('Page not found · Serupa', 'There’s no page at this address on the Serupa site.', '', { noindex: true }));
   // Each story the site shows in a frame of its own (a pattern's screens, a whole-screen example on a docs page), drawn
@@ -109,7 +115,7 @@ export async function writeHostFiles(outDir, { base = '/', siteUrl = '', root, d
     fs.writeFileSync(path.join(outDir, 'sitemap.xml'), [
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-      ...routes.map((r) => `  <url><loc>${escape(absolute(r.path))}</loc></url>`),
+      ...routes.filter((r) => r.translated).map((r) => `  <url><loc>${escape(absolute(r.path))}</loc></url>`),
       '</urlset>',
       '',
     ].join('\n'));

@@ -47,7 +47,7 @@ export const LongLabels: Story = {
       <BreadcrumbItem key="n">Notes from the session with the support team about the new onboarding</BreadcrumbItem>,
     ],
   },
-  decorators: [(Story) => <div style={{ maxWidth: 'var(--container-sm)' }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-sm"><Story /></div>],
 };
 
 export const TwoLevels: Story = {

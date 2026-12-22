@@ -89,8 +89,8 @@ export const LongText: Story = {
 function States(args: ListProps) {
   const [state, setState] = React.useState<'loading' | 'loaded' | 'empty' | 'failed'>('loading');
   return (
-    <div style={{ maxWidth: 480, display: 'grid', gap: '12px' }}>
-      <div style={{ display: 'flex', gap: '8px' }}>
+    <div className="grid gap-3" style={{ maxWidth: 480 }}>
+      <div className="flex gap-2">
         <SegmentedControl aria-label="State" size="sm" value={state} onValueChange={setState} options={(['loading', 'loaded', 'empty', 'failed'] as const).map((s) => ({ value: s, label: s.charAt(0).toUpperCase() + s.slice(1) }))} />
       </div>
       {state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" onClick={() => setState('loading')}>Retry</Button>}>Members didn't load. Check your connection and try again.</Alert>

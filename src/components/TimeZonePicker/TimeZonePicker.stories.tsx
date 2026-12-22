@@ -10,7 +10,7 @@ const meta = {
   title: 'Components/Forms/TimeZonePicker',
   component: TimeZonePicker,
   args: { 'aria-label': 'Time zone', at: AT },
-  decorators: [(Story) => <div style={{ maxWidth: 'var(--container-sm)' }}><Story /></div>],   // no room kept for the list: it opens over the page
+  decorators: [(Story) => <div className="max-w-sm"><Story /></div>],   // no room kept for the list: it opens over the page
 } satisfies Meta<typeof TimeZonePicker>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -34,16 +34,16 @@ export const Controlled: Story = {
   render: function Render(args) {
     const [zone, setZone] = React.useState<string | null>('America/New_York');
     return (
-      <div style={{ display: 'grid', gap: 8 }}>
+      <div className="grid gap-2">
         <TimeZonePicker {...args} value={zone} onValueChange={setZone} />
-        <p style={{ margin: 0 }}>Saved: {zone ?? 'none'}</p>
+        <p className="m-0">Saved: {zone ?? 'none'}</p>
       </div>
     );
   },
 };
 
 const ZONES = ['Asia/Jakarta', 'Asia/Tokyo', 'Europe/Berlin', 'America/New_York'];
-const Col = ({ children }: { children: React.ReactNode }) => <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)' }}>{children}</div>;
+const Col = ({ children }: { children: React.ReactNode }) => <div className="flex flex-col gap-3">{children}</div>;
 
 export const Sizes: Story = {
   render: (args) => <Col>

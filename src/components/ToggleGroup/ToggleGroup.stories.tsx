@@ -55,7 +55,7 @@ export const LongLabels: Story = {
     defaultValue: ['week'],
     'aria-label': 'Schedule',
   },
-  render: (args) => <div style={{ width: 240 }}><ToggleGroup {...args} /></div>,
+  render: (args) => <div className="w-60"><ToggleGroup {...args} /></div>,
 };
 
 /** Variants: outline (default) where the group stands alone, ghost inside a toolbar that already has an edge. */

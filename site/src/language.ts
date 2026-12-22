@@ -1,7 +1,7 @@
 // The language the live examples speak: the components' own words, their dates and numbers, and which way they read,
 // from the language packs the package ships (src/labels). It is one choice for every example on the site, kept in this
-// browser, and always English until someone picks another: the browser's own language never changes it. The text a
-// story passes in stays as written. A pack (about 20 KB) loads only once its language is picked.
+// browser, and the page's own language (words.ts) until someone picks another: the browser's language never changes it.
+// The text a story passes in stays as written. A pack (about 20 KB) loads only once its language is picked.
 import * as React from 'react';
 import type { SerupaLabels } from '../../src/internal/labels';
 import { localeDir } from '../../src/internal/locale';
@@ -32,13 +32,20 @@ export async function loadLanguage(id: string | null): Promise<ExampleLanguage> 
   return { id: pack[0], locale, labels };
 }
 
-/** What an element around an example in this language carries: nothing for English, which the page is in already. */
+// The page's own language, set before the first render.
+let page = ENGLISH;
+/** The components' words in the page's own language. */
+export const pageLanguage = (): ExampleLanguage => page;
+
+/** What an element around an example in this language carries: nothing for English on an English page. */
 export const langProps = (language: ExampleLanguage): { lang?: string; dir?: 'ltr' | 'rtl' } =>
-  (language.labels ? { lang: language.locale, dir: localeDir(language.locale) ?? 'ltr' } : {});
+  (language.labels || page.labels ? { lang: language.locale, dir: localeDir(language.locale) ?? 'ltr' } : {});
 
 const KEPT = 'serupa-site-example-language';
 let shown = ENGLISH, asked = ENGLISH.id, started = false;
 const listeners = new Set<() => void>();
+/** Sets the page's own language, which the examples start in (words.ts). */
+export function setPageLanguage(language: ExampleLanguage): void { page = shown = language; asked = language.id; }
 
 // The examples change once the words are here, so nothing goes through a half-translated moment. When two are picked
 // quickly the last one wins, and a pack that can't load (offline) leaves the examples as they were.
@@ -63,14 +70,14 @@ function subscribe(fn: () => void) {
   if (!started) {
     started = true;
     let kept: string | null = null;
-    try { kept = localStorage.getItem(KEPT); } catch { /* storage off: English */ }
-    if (kept && kept !== ENGLISH.id) void show(kept);
+    try { kept = localStorage.getItem(KEPT); } catch { /* storage off: the page's language */ }
+    if (kept && kept !== page.id) void show(kept);
   }
   return () => { listeners.delete(fn); };
 }
 
 /** The language the examples are in. */
-export const useExampleLanguage = (): ExampleLanguage => React.useSyncExternalStore(subscribe, () => shown, () => ENGLISH);
+export const useExampleLanguage = (): ExampleLanguage => React.useSyncExternalStore(subscribe, () => shown, () => page);
 
 /** The address of a story's frame in this language. */
 export const inLanguage = (address: string, language: ExampleLanguage) => (language.labels ? `${address}?lang=${language.id}` : address);

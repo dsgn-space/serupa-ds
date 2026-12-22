@@ -47,7 +47,7 @@ export const LongText: Story = {
     defaultValue: { long: ['A label long enough to wrap twice in a narrow column', 'Another one'], status: ['open', 'pending', 'closed'], owner: 'Dewi', archived: true },
     resultsCount: 12345,
   },
-  decorators: [(Story) => <div style={{ maxWidth: 320 }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-xs"><Story /></div>],
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

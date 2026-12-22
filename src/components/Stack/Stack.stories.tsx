@@ -59,7 +59,7 @@ export const Align: Story = {
 
 export const Overflow: Story = {
   args: { direction: 'row', wrap: true, gap: 2, children: [<Box key="1" wrap>Donaudampfschifffahrtsgesellschaftskapitänskajüte</Box>, <Box key="2">A box with a long label</Box>, <Box key="3">Three</Box>, <Box key="4">Four</Box>] },
-  render: (args) => <div style={{ width: 240 }}><Stack {...args} /></div>,
+  render: (args) => <div className="w-60"><Stack {...args} /></div>,
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

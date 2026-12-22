@@ -21,7 +21,7 @@ export const Playground: Story = {};
 
 /** Sizes: sm for a stepper inside a Card or Dialog, md on a page. */
 export const Sizes: Story = {
-  render: (args) => <div style={{ display: 'grid', gap: 32 }}>
+  render: (args) => <div className="grid gap-8">
     <Stepper {...args} size="sm" />
     <Stepper {...args} size="md" />
   </div>,
@@ -29,9 +29,9 @@ export const Sizes: Story = {
 export const Interactive: Story = {
   render: function Render() {
     const [step, setStep] = React.useState(0);
-    return <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-6)' }}>
+    return <div className="flex flex-col gap-6">
       <Stepper steps={STEPS} current={step} onStepClick={setStep} />
-      <div style={{ display: 'flex', gap: 'var(--spacing-2)' }}>
+      <div className="flex gap-2">
         <Button variant="secondary" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</Button>
         <Button disabled={step === STEPS.length} onClick={() => setStep(step + 1)}>{step >= STEPS.length - 1 ? 'Finish' : 'Next'}</Button>
       </div>
@@ -49,11 +49,11 @@ export const NonLinear: Story = {
   },
 };
 /** Too narrow for the titles side by side (a phone, or 400% zoom): the circles, and the current step under them. */
-export const Narrow: Story = { args: { current: 1 }, decorators: [(S) => <div style={{ maxWidth: '320px' }}><S /></div>] };
+export const Narrow: Story = { args: { current: 1 }, decorators: [(S) => <div className="max-w-xs"><S /></div>] };
 
 export const LongLabels: Story = {
   args: { steps: [{ title: 'Account and sign-in details', description: 'Email address, password and two-step verification' }, { title: 'Donaudampfschifffahrtsgesellschaftskapitänskajüte', optional: true }, { title: 'Billing', description: 'Card or invoice' }, { title: 'Review everything and confirm' }] },
-  render: (args) => <div style={{ maxWidth: 320 }}><Stepper {...args} /></div>,
+  render: (args) => <div className="max-w-xs"><Stepper {...args} /></div>,
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

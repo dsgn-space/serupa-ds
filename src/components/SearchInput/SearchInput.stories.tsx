@@ -7,7 +7,7 @@ const meta = {
   component: SearchInput,
   args: { 'aria-label': 'Search projects', placeholder: 'Search projects', size: 'md', loading: false, disabled: false },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
-  decorators: [(Story) => <div style={{ maxWidth: 'var(--container-xs)' }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-xs"><Story /></div>],
 } satisfies Meta<typeof SearchInput>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -16,7 +16,7 @@ export const Playground: Story = {};
 
 /** Sizes: sm in a table's toolbar, md by default, lg as a page's main search. */
 export const Sizes: Story = {
-  render: (args) => <div style={{ display: 'grid', gap: 16 }}>
+  render: (args) => <div className="grid gap-4">
     {(['sm', 'md', 'lg'] as const).map((s) => <SearchInput key={s} {...args} aria-label={'Search projects, ' + s} size={s} />)}
   </div>,
 };
@@ -31,9 +31,9 @@ export const Filtering: Story = {
   render: function Render() {
     const [q, setQ] = React.useState('');
     const shown = PROJECTS.filter((p) => p.toLowerCase().includes(q.toLowerCase()));
-    return <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)' }}>
+    return <div className="flex flex-col gap-3">
       <SearchInput aria-label="Filter projects" placeholder="Filter projects" value={q} onChange={(e) => setQ(e.target.value)} />
-      <ul style={{ margin: 0 }}>{shown.map((p) => <li key={p}>{p}</li>)}</ul>
+      <ul className="m-0">{shown.map((p) => <li key={p}>{p}</li>)}</ul>
     </div>;
   },
 };

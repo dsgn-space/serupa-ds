@@ -66,8 +66,8 @@ export const ReadOnly: Story = {};
 function States() {
   const [state, setState] = React.useState<'loading' | 'loaded' | 'empty' | 'failed'>('loading');
   return (
-    <div style={{ display: 'grid', gap: '12px' }}>
-      <div style={{ display: 'flex', gap: '8px' }}>
+    <div className="grid gap-3">
+      <div className="flex gap-2">
         <SegmentedControl aria-label="State" size="sm" value={state} onValueChange={setState} options={(['loading', 'loaded', 'empty', 'failed'] as const).map((s) => ({ value: s, label: s.charAt(0).toUpperCase() + s.slice(1) }))} />
       </div>
       <DataGrid aria-label="Stock" columns={COLUMNS} rows={state === 'loaded' ? ROWS : []} loading={state === 'loading'} loadingRows={5} loadingLabel="Loading stock"
