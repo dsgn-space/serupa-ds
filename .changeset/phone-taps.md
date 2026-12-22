@@ -3,6 +3,7 @@
 ---
 
 - Fixed (Dialog): opened with a tap or a click in Safari, the first button no longer shows the keyboard's focus ring, and closing it puts focus back on the button that opened it, without a ring. The same goes for Drawer, Menu, FabMenu, Popover, Calendar, the pickers and removed tags. From the keyboard the ring shows as before, and a text field keeps its own.
+- Fixed (Slider, Splitter, ImageCropper): dragged with a finger or a mouse, they no longer keep the keyboard's focus ring after you let go. The next key brings it back.
 - Fixed (Tooltip): in Chrome, a menu or dialog closed by a tap no longer leaves its button's tooltip popping up.
 - Fixed (Tabs): in the pill variant, the fill slides under the labels it crosses instead of blanking them, and the new tab's label changes color as the fill arrives.
 - Fixed (AvatarGroup): the avatars in the "+N" popup are whole; each had a bite cut out of its side.

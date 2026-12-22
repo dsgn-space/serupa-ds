@@ -3,6 +3,7 @@ import * as React from 'react';
 import { announce } from '../../internal/announce';
 import { useMergedRef, cn, domId, useIsoLayoutEffect } from '../../internal/cn';
 import { named } from '../../internal/component';
+import { listenForInput, moveFocus } from '../../internal/lastInput';
 import { useSettings } from '../../internal/provider';
 import { useServerStyles } from '../../internal/serverStyles';
 import { useScrolls } from '../../internal/useScrolls';
@@ -72,6 +73,7 @@ function SplitterRender({ ref, ...props }: SplitterProps & React.RefAttributes<H
   if (size > 0 && size !== restore) setRestore(size);
   const root = React.useRef<HTMLDivElement | null>(null);
   const base = domId('srp-splitter', React.useId());
+  useIsoLayoutEffect(listenForInput, []);
   const panes = React.Children.toArray(children);
   if (process.env.NODE_ENV !== 'production' && panes.length !== 2) warnOnce('splitter-two', 'Splitter: give it exactly two children, the two panes (it got ' + panes.length + ').');
 
@@ -141,7 +143,7 @@ function SplitterRender({ ref, ...props }: SplitterProps & React.RefAttributes<H
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
     e.preventDefault();   // no text selection while dragging; focus moves to the handle below
-    e.currentTarget.focus();
+    moveFocus(e.currentTarget);
     drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, off: reach(e, e.currentTarget.getBoundingClientRect()) };
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* a pointer that already ended */ }
   };
@@ -172,7 +174,7 @@ function SplitterRender({ ref, ...props }: SplitterProps & React.RefAttributes<H
     setTimeout(() => window.removeEventListener('click', swallow, { capture: true }), clickAfterDrag);
     setPlacing(false);
     change(at(e));
-    if (handle.current) handle.current.focus();
+    if (handle.current) moveFocus(handle.current);
   };
 
   const first = base + '-first';

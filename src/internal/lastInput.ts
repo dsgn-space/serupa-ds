@@ -12,6 +12,8 @@ import { activeIn } from './root';
 // focus as a press began, and the press's mousedown.
 let keyed = false, pointed = false, listening = false, pressed: EventTarget | null = null, downOn: EventTarget | null = null;
 let was: Element | null = null, down: Event | null = null;
+// quiet: what was last given focus without a ring.
+let quiet: Element | null = null;
 
 // Safari leaves focus where it was when a button is clicked or tapped; every other browser moves it to the button. A
 // dialog opened there had no button to give focus back to, and focus moved by script next drew the keyboard's ring, as
@@ -21,12 +23,26 @@ function focusPressed(e: MouseEvent): void {
   if (b && now !== b && now === was && down && !down.defaultPrevented) b.focus({ preventScroll: true, focusVisible: false });
 }
 
+// A key pressed on what has focus without a ring shows the ring, as after a click. Chromium doesn't do that by itself
+// for focus() with focusVisible: false, and asking again on what already has focus changes nothing there. So focus
+// leaves and comes back, with nobody told: it never went anywhere.
+function showRing(el: HTMLElement): void {
+  const types = ['blur', 'focusout', 'focus', 'focusin'], hush = (e: Event) => { e.stopImmediatePropagation(); };
+  for (const t of types) window.addEventListener(t, hush, true);
+  el.blur();
+  el.focus({ preventScroll: true, focusVisible: true });
+  for (const t of types) window.removeEventListener(t, hush, true);
+}
+
 /** Starts noting the last input, once for the page. Call it from a layout effect when the component mounts. */
 export function listenForInput(): void {
   if (listening || typeof document === 'undefined') return;
   listening = true;
   document.addEventListener('keydown', (e) => {
     keyed = true; pointed = false;
+    const on = e.composedPath()[0] as HTMLElement;
+    if (on === quiet && !on.matches(':focus-visible')) showRing(on);
+    quiet = null;
     if (!e.repeat) downOn = e.target;
     else if (e.key === 'Enter' && e.target !== downOn) e.preventDefault();
   }, true);
@@ -49,10 +65,11 @@ const TYPED = 'input:not([type=button], [type=checkbox], [type=color], [type=fil
 
 /** Moves focus to el for a layer or a view that just opened, closed or changed. After a pointer or a touch the keyboard's
  *  ring stays off, which the browsers don't work out on their own when what was pressed is gone, or for a dialog's first
- *  button in Safari. A field keeps its ring: people type there. The component calls listenForInput on mount. */
+ *  button in Safari; the next key brings it back. A field keeps its ring: people type there. The component calls listenForInput on mount. */
 export function moveFocus(el: HTMLElement, how?: FocusOptions): void {
-  const quiet = pointed && !el.matches(TYPED) && !Object.hasOwn(el, 'focus');   // its own focus(): a control inside takes it (delegateFocus)
+  const calm = pointed && !el.matches(TYPED) && !Object.hasOwn(el, 'focus');   // its own focus(): a control inside takes it (delegateFocus)
   // focus() on what already has it changes nothing, so the ring goes only with a new one.
-  if (quiet && activeIn(el) === el && el.matches(':focus-visible')) el.blur();
-  el.focus(quiet ? { ...how, focusVisible: false } : how);
+  if (calm && activeIn(el) === el && el.matches(':focus-visible')) el.blur();
+  if (calm) quiet = el;
+  el.focus(calm ? { ...how, focusVisible: false } : how);
 }

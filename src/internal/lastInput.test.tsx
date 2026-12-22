@@ -7,9 +7,14 @@ import { Button } from '../components/Button/Button';
 import { Calendar } from '../components/Calendar/Calendar';
 import { Dialog } from '../components/Dialog/Dialog';
 import { IconButton } from '../components/IconButton/IconButton';
+import { ImageCropper } from '../components/ImageCropper/ImageCropper';
 import { Input } from '../components/Input/Input';
 import { Menu, MenuItem } from '../components/Menu/Menu';
 import { Popover } from '../components/Popover/Popover';
+import { Slider } from '../components/Slider/Slider';
+import { Splitter } from '../components/Splitter/Splitter';
+
+const PIC = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="300" height="200" fill="tomato"/></svg>');
 
 // Safari on an iPhone and a Mac doesn't focus a button that's tapped or clicked. Playwright's WebKit does, as every other
 // browser does, so the press's own focus is taken away again here before its click arrives.
@@ -90,6 +95,18 @@ describe('focus after a press, in a browser that leaves a pressed button unfocus
     expect(ringed()).toBe(false);
   });
 
+  test('what got focus without a ring shows it at the next key, and nobody hears focus leave', async () => {
+    const heard: string[] = [];
+    await render(<div onBlur={() => heard.push('blur')} onFocus={() => heard.push('focus')}><Boxes /></div>);
+    await button('Rename').click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
+    await expect.element(button('Rename')).toHaveFocus();
+    expect(ringed()).toBe(false);
+    heard.length = 0;
+    await userEvent.keyboard('{ArrowDown}');
+    expect([now() === button('Rename').element(), ringed(), heard]).toEqual([true, true, []]);
+  });
+
   test('removing a tag moves on to the next one without a ring', async () => {
     function Tags() {
       const [tags, setTags] = React.useState(['Design', 'Docs']);
@@ -115,5 +132,21 @@ describe('focus after a press, in a browser that leaves a pressed button unfocus
     </>);
     await button('Bold').click();
     expect(now()).toBe(document.body);
+  });
+
+  // Each moves focus itself on the press, which the browsers take for the keyboard's.
+  test.each([
+    ['a slider', <Slider key="s" aria-label="Volume" defaultValue={40} />, 'slider'],
+    ['a splitter', <div key="p" style={{ height: 200 }}><Splitter separatorLabel="Folders" defaultSize={40}><p>Folders</p><p>Messages</p></Splitter></div>, 'separator'],
+    ['an image cropper', <ImageCropper key="c" src={PIC} aria-label="Photo" />, 'application'],
+  ])('%s pressed shows no ring, and shows it at the next key', async (_, ui, role) => {
+    await render(<div style={{ width: 300 }}>{ui}</div>);
+    const at = page.getByRole(role);
+    await expect.element(at).toBeInTheDocument();   // the cropper's appears once its picture has loaded
+    const el = at.element() as HTMLElement;
+    await userEvent.click(el, { force: true });   // forced: the slider's own input lies under its thumb
+    expect([now() === el, ringed()]).toEqual([true, false]);
+    await userEvent.keyboard('{ArrowRight}');
+    expect([now() === el, ringed()]).toEqual([true, true]);
   });
 });
