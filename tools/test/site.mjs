@@ -694,6 +694,55 @@ if (!only || only.has('Accordion')) {
   t('/components/accordion: the Do and the Don\'t are as wide as each other', widths.length === 2 && widths[0] === widths[1] && widths[0] >= 280, `widths ${widths.join(', ')}`);
 }
 
+// Every example has a language picker (site/src/language.ts): English until someone picks another, whatever the browser
+// speaks, then every example on the site, kept for the next page, with the page around them still English. The words of
+// a language are fetched only once it is picked, so a page costs a phone nothing more.
+{
+  const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', locale: 'ar-EG' });
+  const page = await context.newPage();
+  const errors = [], packs = [];
+  page.on('pageerror', (e) => errors.push(String(e).split('\n')[0]));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().split('\n')[0]); });
+  page.on('request', (r) => { const m = /\/assets\/((?:id|ja|ar|de|zh)-[^/]*\.js)$/.exec(r.url()); if (m) packs.push(m[1]); });
+  const awake = () => page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
+  const stage = page.locator('#article .site-demo__stage').first();
+  const now = () => page.evaluate(() => {
+    const e = document.querySelector('#article .site-demo__stage');
+    return { page: `${document.documentElement.lang} ${getComputedStyle(document.documentElement).direction}`, lang: e?.getAttribute('lang') ?? '', dir: e ? getComputedStyle(e).direction : '', text: e?.textContent ?? '' };
+  });
+  /** @param {string} name */
+  const pick = async (name) => {
+    await page.locator('.site-demo__bar').first().getByRole('button', { name: /^Example language/ }).click();
+    await page.getByRole('menuitemradio', { name }).click();
+  };
+  const said = (e) => String(e.message).split('\n')[0];
+  await openUrl(page, base + '/components/calendar'); await ready(page, true); await awake();
+  const first = await now();
+  t('the examples are in English until another language is picked, in an Arabic browser too', !first.lang && first.dir === 'ltr' && /January|February|March|April|May|June|July|August|September|October|November|December/.test(first.text) && !packs.length,
+    JSON.stringify({ ...first, text: first.text.slice(0, 80), packs }));
+  const turned = await pick('Arabic').then(() => stage.and(page.locator('[lang="ar"]')).waitFor({ timeout: 10000 })).then(() => '', said);
+  const arabic = await now();
+  t('Arabic picked: the examples speak it and read right to left, and the page around them stays English', !turned && arabic.dir === 'rtl' && /[\u0600-\u06ff]/.test(arabic.text) && arabic.page === 'en ltr' && packs.length === 1,
+    turned || JSON.stringify({ ...arabic, text: arabic.text.slice(0, 80), packs }));
+  await openUrl(page, base + '/components/pagination'); await ready(page, true); await awake();
+  const kept = await stage.and(page.locator('[lang="ar"]')).waitFor({ timeout: 10000 }).then(() => '', said);
+  t('the picked language is kept on the next page', !kept, kept);
+  const japanese = await pick('Japanese').then(() => stage.and(page.locator('[lang="ja"]')).waitFor({ timeout: 10000 })).then(() => '', said);
+  t('Japanese picked after Arabic reads left to right again', !japanese && (await now()).dir === 'ltr', japanese);
+  // A whole screen is a page of its own in a frame: its document takes the language.
+  await openUrl(page, base + '/showcase'); await ready(page, false);
+  const screen = page.frameLocator('iframe.site-screen__page');
+  const framed = await page.getByLabel('Language', { exact: true }).selectOption('ar', { timeout: 10000 })
+    .then(() => screen.locator('html[lang="ar"][dir="rtl"] [data-site-frame] > *').first().waitFor({ timeout: 30000 })).then(() => '', said);
+  t('/showcase shows its screen in the picked language, right to left', !framed, framed);
+  await page.getByLabel('Language', { exact: true }).selectOption('en');
+  await openUrl(page, base + '/components/pagination'); await ready(page, true); await awake();
+  const back = await now();
+  t('English picked again is kept too', !back.lang && back.dir === 'ltr', JSON.stringify({ lang: back.lang, dir: back.dir }));
+  t('the language picker works with no error', !errors.length, errors.slice(0, 3).join(' | '));
+  await context.close();
+}
+
 // The front page and the site's own pages: each draws, has one title, and links only to pages the site has.
 {
   const w = workers[0];
