@@ -7,61 +7,63 @@ import { BAYER, chk, lit, paint, paper, shadow, solid, type Tone } from './pixel
 type Put = (x: number, y: number, t: Tone) => void;
 const disc = (set: Put, cx: number, cy: number, r: number, t: Tone | ((x: number, y: number) => Tone)) => { for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) if ((x - cx) ** 2 + (y - cy) ** 2 <= r * r + 0.3) set(x, y, typeof t === 'string' ? t : t(x, y)); };
 const stroke = (set: Put, pts: Array<[number, number, number]>, t: Tone | ((x: number, y: number) => Tone)) => { for (let i = 1; i < pts.length; i++) { const [a, b, r] = pts[i - 1]!, [c, d, q] = pts[i]!, n = Math.ceil(Math.hypot(c - a, d - b) * 2) || 1; for (let k = 0; k <= n; k++) disc(set, a + (c - a) * k / n, b + (d - b) * k / n, r + (q - r) * k / n, t); } };
-/** Draws a dark edge around everything in the picture. */
-const edged = (rows: string[]) => rows.map((row, y) => [...row].map((c, x) => (c === '.' && [[0, 1], [0, -1], [1, 0], [-1, 0]].some(([a, b]) => (rows[y + b!]?.[x + a!] ?? '.') !== '.') ? 'd' : c)).join(''));
 
-const chameleon = edged(paint((_box, set) => {
-  // The tail winds in on itself, getting thinner.
-  const tail: Array<[number, number, number]> = [[57, 25, 6]]; for (let i = 0; i <= 44; i++) { const q = i / 44, a = -2.5 + q * 10.4, r = 11.5 - q * 9.5; tail.push([73 + Math.cos(a) * r, 33 + Math.sin(a) * r, 3.4 - q * 2.2]); }
-  stroke(set, tail, (x, y) => ((x + y) % 9 < 3 ? 'l' : '#'));
-  // Far legs, then the body: an arched back with bands across it and a pale belly.
-  stroke(set, [[37, 33, 2.4], [40, 40, 1.8], [37, 46, 1.6], [34, 47, 1.4]], 'd'); stroke(set, [[50, 32, 2.4], [48, 40, 1.8], [51, 46, 1.6], [54, 47, 1.4]], 'd');
-  for (let y = 8; y < 42; y++) for (let x = 24; x < 64; x++) { const u = (x - 44) / 20, top = 24 - 13 * Math.sqrt(Math.max(0, 1 - u * u)), low = 26 + 11 * Math.sqrt(Math.max(0, 1 - u * u)); if (Math.abs(u) > 1 || y < top || y > low) continue; const band = Math.sin(x * 0.72 + (y - 24) * 0.12) > 0.35, q = (y - top) / (low - top); set(x, y, q < 0.1 ? 'h' : q > 0.86 ? 's' : q > 0.74 ? (chk(x, y) ? 's' : 'h') : band ? (q < 0.5 ? 'h' : 'l') : q > 0.55 && chk(x, y) ? 'l' : '#'); }
-  for (let i = 0; i < 8; i++) { const x = 30 + i * 4, u = (x - 44) / 20; set(x, Math.round(24 - 13 * Math.sqrt(1 - u * u)) - 1, 'h'); }
-  // The head, with its tall crest, one round eye and a small smile.
-  for (let y = 6; y < 24; y++) for (let x = 12; x < 36; x++) { if (y >= 21 - (x - 15) * 0.86 && y >= 7 + Math.max(0, x - 31) * 3.4 && x < 34) set(x, y, x - y > 14 ? 'l' : '#'); }
-  for (let y = 14; y < 36; y++) for (let x = 5; x < 34; x++) { const a = ((x - 22) / 11) ** 2 + ((y - 25) / 8) ** 2 <= 1, b = ((x - 13) / 7) ** 2 + ((y - 27) / 4.8) ** 2 <= 1; if (a || b) set(x, y, y > 30 ? 's' : y > 28 ? 'h' : y < 21 ? 'l' : '#'); }
-  for (let i = 0; i < 15; i++) set(7 + i, i < 11 ? 29 : 29 - (i - 10 >> 1), 'd'); set(8, 25, 'd');
-  disc(set, 20, 21, 6.6, 'd'); disc(set, 20, 21, 5.6, (x, y) => (x + y < 38 ? 'h' : 'l')); disc(set, 20, 21, 4.8, 'w'); disc(set, 19.5, 21.4, 3.7, 'd'); disc(set, 18, 20, 1, 'w'); set(21, 23, 'h');
-  for (let y = 28; y < 32; y++) for (let x = 21; x < 27; x++) if (chk(x, y) && ((x - 23.5) / 3) ** 2 + ((y - 29.5) / 2) ** 2 <= 1) set(x, y, '1');
-  // Near legs, each with its two-fingered grip.
-  stroke(set, [[33, 32, 3], [28, 39, 2.2], [31, 45, 1.8]], (x, y) => (chk(x, y) && y < 36 ? 'l' : '#')); stroke(set, [[27, 47, 1.4], [34, 47, 1.4]], 'l'); stroke(set, [[55, 31, 3.4], [60, 39, 2.2], [56, 45, 1.8]], (x, y) => (chk(x, y) && y < 36 ? 'l' : '#')); stroke(set, [[52, 47, 1.4], [59, 47, 1.4]], 'l');
-}, 90, 50));
+// Drawn small and shown at twice the size, the way a game draws its characters: few dots, three tones and a plain face.
+const twice = (rows: string[]) => rows.flatMap((r) => { const w = [...r].map((c) => c + c).join(''); return [w, w]; });
+type Ball = [x: number, y: number, rx: number, ry: number];
+const inside = (x: number, y: number, [cx, cy, rx, ry]: Ball) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
+/** A part of the body: its balls run together, edged in the dark tone, lit from the upper left. */
+const part = (set: Put, balls: Ball[], tones: [Tone, Tone, Tone] = ['h', 'l', '#'], edge = true) => {
+  const any = (x: number, y: number) => balls.some((b) => inside(x, y, b)), on = (x: number, y: number) => any(x, y) && [any(x + 1, y), any(x - 1, y), any(x, y + 1), any(x, y - 1)].filter(Boolean).length > 1;
+  for (let y = 0; y < 60; y++) for (let x = 0; x < 60; x++) { if (!on(x, y)) { if (edge && (on(x + 1, y) || on(x - 1, y) || on(x, y + 1) || on(x, y - 1))) set(x, y, 'd'); continue; } const up = Math.min(...balls.filter((b) => inside(x, y, b)).map(([cx, cy, rx, ry]) => (x - cx) / rx + (y - cy) / ry)), low = Math.max(...balls.filter((b) => inside(x, y, b)).map(([cx, cy, rx, ry]) => (x - cx) / rx + (y - cy) / ry)); set(x, y, up < -0.78 && low < -0.2 ? tones[0] : up > 0.55 ? tones[2] : tones[1]); }
+};
+const line = (a: [number, number, number], b: [number, number, number]): Ball[] => Array.from({ length: 9 }, (_, i) => { const t = i / 8, r = a[2] + (b[2] - a[2]) * t; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, r, r]; });
+const dots = (set: Put, t: Tone, ...at: Array<[number, number]>) => { for (const [x, y] of at) set(x, y, t); };
+const rowsAt = (set: Put, x: number, y: number, rows: string[]) => rows.forEach((r, b) => [...r].forEach((c, a) => { if (c !== '.') set(x + a, y + b, c as Tone); }));
+/** Walking, seen from the side. */
+const chameleon = twice(paint((_box, set) => {
+  part(set, [[38, 15, 6, 6], [32, 16, 4, 4]]); dots(set, 'd', [38, 12], [39, 12], [40, 13], [41, 14], [41, 15], [41, 16], [40, 17], [39, 18], [38, 18], [37, 18], [36, 17], [36, 16], [36, 15], [37, 14], [38, 14], [39, 15], [38, 16]);
+  for (const x of [28, 15]) { part(set, [...line([x, 18, 2.8], [x, 21, 2.6]), [x - 1, 22.6, 3.6, 1.6]], ['l', 'l', '#']); dots(set, 'w', [x - 4, 23], [x - 2, 23], [x, 23]); dots(set, 'd', [x - 3, 23], [x - 1, 23]); }
+  part(set, [[23, 14, 11, 7.2]], ['h', 'l', 'l']); for (const [x, h] of [[18, 6], [23, 8], [28, 7]] as const) for (let y = 6; y < 7 + h; y++) for (let k = 0; k < (y > 4 + h ? 1 : y < 9 ? 3 : 2); k++) if (inside(x + k, y, [23, 14, 11, 7.2])) set(x + k + (y > 9 ? 1 : 0), y, '#');
+  for (let x = 17; x < 28; x++) { set(x, 20, 's'); if (x > 18 && x < 26) set(x, 19, 's'); }
+  part(set, [[9.5, 13, 8, 6.6], ...line([13, 9, 4], [16.5, 3.6, 1.6])]); for (let y = 16; y < 20; y++) for (let x = 3; x < 14; x++) if (inside(x, y, [9.5, 13, 8, 6.6]) && y > 16 + (x < 5 ? 1 : 0)) set(x, y, 's');
+  rowsAt(set, 5, 8, ['..hhhh..', '.hddddh.', 'hdwwdddh', 'hdwwdddh', 'hdddddsh', '.hddddh.', '..hhhh..']); dots(set, 'd', [2, 15], [3, 16], [4, 16], [5, 16], [6, 15]);
+}, 46, 26));
+/** Saying hello: on two feet, one paw on its belly and the other waving. Three frames. */
+const waver = (hand: -1 | 0 | 1) => twice(paint((_box, set) => {
+  const n = hand > 0 ? 1 : 0, belly: Ball = [24.6, 30.5, 5.8, 7.4], trunk: Ball[] = [[22.5, 25, 6, 5], [22.5, 31, 8, 7.6]];
+  // The tail, round behind and up into its curl.
+  part(set, [...line([18, 36, 3.2], [10, 37.5, 2.6]), ...line([10, 37.5, 2.6], [4.5, 34, 2.3]), [6.5, 28, 5.3, 5.3]]);
+  dots(set, 'd', [6, 25], [7, 25], [8, 26], [9, 27], [9, 28], [9, 29], [8, 30], [7, 31], [6, 31], [5, 30], [4, 29], [4, 28], [5, 27], [6, 27], [7, 28], [6, 29]); dots(set, '#', [2, 32], [3, 32], [3, 33], [6, 36], [7, 36], [7, 37], [7, 38], [11, 36], [12, 36], [12, 37], [12, 38]);
+  // Feet with small white toes, then the body with its belly.
+  for (const [x, y] of [[17, 39], [28, 40]] as const) { part(set, [[x, y - 3, 3.8, 3.6], [x + 1, y, 4.4, 1.9]]); dots(set, 'w', [x + 1, y + 1], [x + 3, y + 1], [x + 5, y]); dots(set, 'd', [x + 2, y + 1], [x + 4, y + 1]); }
+  part(set, trunk); for (let y = 21; y < 40; y++) for (let x = 15; x < 33; x++) if (inside(x, y, belly) && trunk.some((b) => inside(x, y, b))) set(x, y, x > 28 || y > 35 ? 'h' : 's'); for (const y of [27, 31, 35]) for (let x = 22; x < 28; x++) set(x, y, 'h');
+  // One paw on the belly.
+  part(set, [...line([17, 25, 2], [17.5, 29, 1.9]), ...line([17.5, 29, 1.9], [21, 30, 1.7])]); dots(set, 'd', [22, 29], [22, 31]);
+  // The other one waves.
+  const [hx, hy] = hand < 0 ? [40, 20] as const : hand > 0 ? [38, 12] as const : [40, 16] as const; part(set, [...line([28, 25, 2.1], [33.5, 24.5, 1.9]), ...line([33.5, 24.5, 1.9], [hx, hy + 2, 1.6])]);
+  const paw = ['l.l.l', 'ldldl', 'lllll', 'hlll#', '.ll#.'], at = (x: number, y: number) => (paw[y]?.[x] ?? '.') !== '.'; for (let y = -1; y < 6; y++) for (let x = -1; x < 6; x++) { if (at(x, y)) set(hx - 2 + x, hy - 3 + y, paw[y]![x] as Tone); else if (y < 4 && (at(x + 1, y) || at(x - 1, y) || at(x, y + 1) || at(x, y - 1))) set(hx - 2 + x, hy - 3 + y, 'd'); }
+  // The head: a crest that rises to a point at the back, then a round face looking our way.
+  part(set, [[22 + n, 14, 9.6, 7.4], ...line([19 + n, 9, 5.4], [16.5 + n, 3, 1.7]), [27.5 + n, 16, 5.8, 4.8]]);
+  dots(set, '#', [18 + n, 4], [18 + n, 5], [19 + n, 6], [19 + n, 7], [14 + n, 11], [15 + n, 11], [14 + n, 12], [15 + n, 12], [16 + n, 12], [14 + n, 15], [15 + n, 15], [15 + n, 16], [16 + n, 16]);
+  // The eyes stand on small cones, in a ring lighter than the face.
+  rowsAt(set, 19 + n, 8, ['..hhhh..', '.hddddh.', 'hdwwdddh', 'hdwwdddh', 'hdddddsh', '.hddddh.', '..hhhh..']); rowsAt(set, 29 + n, 9, ['.hh', 'hdd', 'hwd', 'hwd', 'hdd', '.hh']);
+  dots(set, 'd', [27 + n, 15], [30 + n, 15]); rowsAt(set, 23 + n, 17, ['d.......d', '.ddddddd.', '..d111d..', '...ddd...']);
+}, 47, 43));
 
-// The same chameleon saying hello: a big round head on a small body, up on one front leg, the back running in one curve
-// into the tail. Three frames of a wave; the head leans with the hand.
-const waver = (hand: -1 | 0 | 1) => edged(paint((_box, dot) => {
-  const set: Put = (x, y, t) => dot(x + 8, y - 1, t), lean = hand, spine: Array<[number, number, number]> = [];
-  // The back: from the chest, along the ground and up into the curl.
-  const knots: Array<[number, number, number]> = [[31, 42, 8.5], [30, 51, 10.5], [36, 59, 11.5], [50, 62, 10], [64, 62, 6.8], [75, 56, 4.4]];
-  for (let i = 0; i < knots.length - 1; i++) { const at = (k: number) => knots[Math.max(0, Math.min(knots.length - 1, k))]!, [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)]; for (let k = 0; k < 24; k++) { const t = k / 24; spine.push([0, 1, 2].map((n) => 0.5 * (2 * b[n]! + (c[n]! - a[n]!) * t + (2 * a[n]! - 5 * b[n]! + 4 * c[n]! - d[n]!) * t * t + (3 * b[n]! - a[n]! - 3 * c[n]! + d[n]!) * t ** 3)) as [number, number, number]); } }
-  for (let i = 0; i <= 90; i++) { const q = i / 90, a = 0.85 - q * 8.4, r = 11 - q * 9; spine.push([68 + Math.cos(a) * r, 47.5 + Math.sin(a) * r, 4.3 - q * 2.8]); }
-  // The waving arm: short, with a round mitten of a hand.
-  const palm = hand < 0 ? [1.5, 42] as const : hand > 0 ? [5, 31] as const : [2, 36] as const, tilt = hand * 0.35 - 0.45;
-  for (const [t, g] of [['d', 1.1], ['#', 0]] as const) stroke(set, [[24, 50, 3.4 + g], [12, 48 - hand, 3 + g], [palm[0], palm[1], 2.6 + g]], t);
-  for (const [t, g] of [['d', 1.1], ['l', 0]] as const) { disc(set, palm[0], palm[1], 3 + g, t); for (const a of [-1, 0, 1]) disc(set, palm[0] + Math.sin(a + tilt) * 5, palm[1] - Math.cos(a + tilt) * 5, 1.6 + g, t); }
-  // Every dot of the body takes its shade from where it is along the back and across it.
-  const seen = new Map<string, number>(); spine.forEach(([x, y, r], n) => { const [px, py] = spine[Math.max(0, n - 1)]!, [nx, ny] = spine[Math.min(spine.length - 1, n + 1)]!, l = Math.hypot(nx - px, ny - py) || 1; for (let b = Math.floor(y - r); b <= Math.min(71, y + r); b++) for (let a = Math.floor(x - r); a <= x + r; a++) { const d = ((a - x) ** 2 + (b - y) ** 2) / (r * r); if (d > 1.02) continue; const key = a + ',' + b, side = ((a - x) * (ny - py) - (b - y) * (nx - px)) / l / r, old = seen.get(key); if (old === undefined || d < old) { seen.set(key, d); set(a, b, side < -0.3 && n < 60 ? (side > -0.46 && chk(a, b) ? 'h' : 's') : side > 0.72 ? 'h' : side > 0.5 && chk(a, b) ? 'h' : (n + side * 5) % 17 < 5 ? 'l' : '#'); } } });
-  // The haunch, and the front leg it leans on.
-  disc(set, 53, 64, 7.6, 'd'); disc(set, 53, 64, 6.6, (x, y) => (x + y < 111 ? 'h' : x + y < 115 && chk(x, y) ? 'h' : '#'));
-  for (const [t, g] of [['d', 1.1], ['l', 0]] as const) stroke(set, [[49, 71, 2.2 + g], [55, 71, 2.2 + g]], t);
-  for (const [t, g] of [['d', 1.1], ['#', 0]] as const) stroke(set, [[38, 53, 3.6 + g], [38, 62, 3.4 + g], [36, 69, 3 + g]], t);
-  for (const [t, g] of [['d', 1.1], ['l', 0]] as const) stroke(set, [[33, 71, 2.2 + g], [38, 71, 2.2 + g]], t);
-  // The head. Everything on it is placed on a face tipped to one side.
-  const ang = 0.1 + lean * 0.07, cx = 32 + lean * 1.5, cy = 26, at = (u: number, v: number): [number, number] => [cx + u * Math.cos(ang) - v * Math.sin(ang), cy + u * Math.sin(ang) + v * Math.cos(ang)];
-  const face = (f: (u: number, v: number, x: number, y: number) => Tone | null) => { for (let y = -1; y < 52; y++) for (let x = 4; x < 62; x++) { const a = x - cx, b = y - cy, t = f(a * Math.cos(ang) + b * Math.sin(ang), -a * Math.sin(ang) + b * Math.cos(ang), x, y); if (t) set(x, y, t); } };
-  const oval = (u: number, v: number, a: number, b: number, p: number, q: number) => ((u - a) / p) ** 2 + ((v - b) / q) ** 2 <= 1;
-  // A soft crest, then a round head with full cheeks and a pale chin.
-  face((u, v) => (oval(u, v, 0.5, -12, 7.5, 7.5) ? (u < -2 ? 'h' : u < 0.5 ? 'l' : '#') : null));
-  const head = (u: number, v: number, g: number) => oval(u, v, 0, 0, 19 + g, 13.5 + g) || oval(u, v, 0, 5, 20 + g, 11 + g);
-  face((u, v) => (head(u, v, 1) ? 'd' : null)); face((u, v, x, y) => (head(u, v, 0) ? (oval(u, v, 0, 14, 17, 8.5) ? 's' : oval(u, v, 0, 13, 19, 9.5) && chk(x, y) ? 's' : v < -8 ? 'h' : v < -5 && chk(x, y) ? 'h' : '#') : null));
-  // Rosy cheeks, and a small open smile with the tongue in it.
-  for (const u of [-14.5, 14.5]) face((a, v, x, y) => (oval(a, v, u, 6.5, 3.6, 2.4) && chk(x, y) ? '1' : null));
-  face((u, v) => (v > 5.4 && oval(u, v, 0, 5.4, 6.4, 6.6) ? (v > 6.6 && oval(u, v, 0, 5.8, 5.2, 5) ? (v > 8.4 ? '1' : 'd') : 'd') : null)); for (const u of [-7, 7]) { const [x, y] = at(u, 5); set(Math.round(x), Math.round(y), 'd'); }
-  for (const u of [-1.6, 1.6]) { const [x, y] = at(u, 1.6); set(Math.round(x), Math.round(y), 'd'); }
-  // Big eyes, mostly pupil, with the light in them.
-  for (const u of [-11, 11]) { const [x, y] = at(u, -7).map(Math.round) as [number, number]; disc(set, x, y, 8.8, 'd'); disc(set, x, y, 7.8, (p, q) => (p + q < x + y - 5 ? 'h' : 'l')); disc(set, x, y, 6.6, 'w'); disc(set, x + (u < 0 ? 0.6 : -0.6), y + 0.5, 5.2, 'd'); disc(set, x - 2, y - 2, 1.7, 'w'); set(x + 2, y + 3, 'w'); set(x + 3, y + 2, 'h'); set(x + 3, y + 3, 'h'); }
-}, 94, 74));
+// What it says, in pixel letters (GNU Unifont), in an outlined bubble.
+const HELLO: Record<string, string> = {
+  en: '..................ddd.....ddd/dd...dd............dd......dd..............dd/dd...dd............dd......dd..............dd/dd...dd..ddddd.....dd......dd....ddddd.....dd/dd...dd.dd...dd....dd......dd...dd...dd....dd/ddddddd.dd...dd....dd......dd...dd...dd....dd/dd...dd.ddddddd....dd......dd...dd...dd....dd/dd...dd.dd.........dd......dd...dd...dd....dd/dd...dd.dd.........dd......dd...dd...dd/dd...dd.dd...dd....dd......dd...dd...dd....dd/dd...dd..ddddd...dddddd..dddddd..ddddd.....dd',
+  id: '..................ddd/dd...dd............dd..............dd/dd...dd............dd..............dd/dd...dd..ddddd.....dd....ddddd.....dd/dd...dd.dd...dd....dd...dd...dd....dd/ddddddd......dd....dd...dd...dd....dd/dd...dd..dddddd....dd...dd...dd....dd/dd...dd.dd...dd....dd...dd...dd....dd/dd...dd.dd...dd....dd...dd...dd/dd...dd.dd..ddd....dd...dd...dd....dd/dd...dd..dddddd..dddddd..ddddd.....dd',
+  ja: '....................d...............................d...........d.......d/..ddd...............d............d..................d...........d.......d..........d/.....dddd...........d............d...ddddd..........d..dd.......d.......d.........ddd/......d............d............d.......d.......ddddddd........d....dddddddd......ddd/.....d.............d............d..................d...........d........d.........ddd/...................d............d..................d...........d........d.........ddd/..................d.............d.................d............d........d..........d/..................d.dd..........d.................d..dddd......d........d..........d/.d................dd..d.........d................d.dd....d.....d........d..........d/d................d....d.........d....d...........dd.......d....d........d/d................d....d....d....d.d..d....................d....d.....dddd/.d..............d.....d...d......d....ddddd..............d.....d.d..d...ddd........d/..dddddddd......d......ddd.......d.....................dd.......d...d...d..d.......d/....................................................ddd.........d....ddd',
+  ar: '................ddd/..............ddd/................ddd/......dd......ddd/dd....dd/dd....dd/dd....dd/dd....dd........dd......................dd/dd....dd.........dd..dddd........dd....dddd/dd....dd.........dd.....ddd.......dd..ddd.d/dd.....dddddddddddddddddddd.......ddddddddd/..................................dd/dd...............................dd/dd.............dd............dd.dd/..............................ddd',
+};
+const bubble = (word: string) => { const rows = HELLO[word]!.split('/'), w = Math.ceil((Math.max(...rows.map((r) => r.length)) + 20) / 2), h = 14; return paint((box, dot) => {
+  const set = (x: number, y: number, t: Tone) => box(x * 2, y * 2, 2, 2, 0, solid(t));
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const a = Math.min(x, w - 1 - x), b = Math.min(y, h - 1 - y); if (a + b < 2) continue; set(x, y, a === 0 || b === 0 || a + b === 2 ? 'd' : 'w'); }
+  const t = w - 21 > 4 ? w - 21 : 5; ['dwwwwd', 'dwwwd.', 'dwwd..', 'dwd...', 'dd....'].forEach((r, y) => [...r].forEach((c, x) => { if (c !== '.') set(t + x, h - 1 + y, c as Tone); }));
+  rows.forEach((r, y) => [...r].forEach((c, x) => { if (c === 'd') dot(x + 10, y + Math.round((h * 2 - rows.length) / 2), 'd'); }));
+}, w * 2, (h + 4) * 2); };
 
 // Roundness: two dice, cut square, eased or worn round.
 const dice = (r: number) => paint((box, set) => {
@@ -126,4 +128,4 @@ const pane = (night: boolean) => paint((box, set) => {
   for (const [a, b] of [[-6, -8], [0, -12], [6, -8], [-3, -4], [4, -4]] as const) { stroke(set, [[66, 53, 1.6], [66 + a, 54 + b, 2.6]], 'd'); } for (const [a, b] of [[-6, -8], [0, -12], [6, -8], [-3, -4], [4, -4]] as const) stroke(set, [[66, 53, 0.8], [66 + a, 54 + b, 1.7]], '3'); box(59, 53, 15, 11, 2, solid('d')); box(60, 54, 13, 9, 1, solid('2')); box(60, 54, 13, 2, 0, solid('w'));
 }, 94, 72);
 
-export const SCENES: Record<string, string[]> = { ...OBJECTS, chameleon, waveIn: waver(1), wave: waver(0), waveOut: waver(-1), diceSharp: dice(0), diceDefault: dice(8), diceRound: dice(16), shelfRoomy: shelf(false), shelfFull: shelf(true), chartFaint: chart(false), chartClear: chart(true), stampFill: stamp(false), stampOutline: stamp(true), globeEn: globe(GLOBES.en!), globeId: globe(GLOBES.id!), globeJa: globe(GLOBES.ja!), globeAr: globe(GLOBES.ar!), windowDay: pane(false), windowNight: pane(true) };
+export const SCENES: Record<string, string[]> = { ...OBJECTS, chameleon, waveIn: waver(1), wave: waver(0), waveOut: waver(-1), sayEn: bubble('en'), sayId: bubble('id'), sayJa: bubble('ja'), sayAr: bubble('ar'), diceSharp: dice(0), diceDefault: dice(8), diceRound: dice(16), shelfRoomy: shelf(false), shelfFull: shelf(true), chartFaint: chart(false), chartClear: chart(true), stampFill: stamp(false), stampOutline: stamp(true), globeEn: globe(GLOBES.en!), globeId: globe(GLOBES.id!), globeJa: globe(GLOBES.ja!), globeAr: globe(GLOBES.ar!), windowDay: pane(false), windowNight: pane(true) };
