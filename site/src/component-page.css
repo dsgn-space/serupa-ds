@@ -1,8 +1,15 @@
-/* A component's short page (ComponentPage.tsx) and the dot drawings (nitik.tsx). Every value is a Serupa token. */
+/* A component's short page (ComponentPage.tsx) and the pixel drawings (nitik.tsx). Every value is a Serupa token. */
 .site-nitik { display: block; block-size: auto; }
+.site-nitik__deep { fill: color-mix(in oklab, var(--accent) 68%, var(--black)); }
 .site-nitik__ink { fill: var(--accent); }
-.site-nitik__quiet { fill: var(--border); }
-@media (forced-colors: active) { .site-nitik__ink { fill: CanvasText; } .site-nitik__quiet { fill: GrayText; } }
+.site-nitik__light { fill: color-mix(in oklab, var(--accent) 76%, var(--white)); }
+.site-nitik__bright { fill: color-mix(in oklab, var(--accent) 48%, var(--white)); }
+.site-nitik__white { fill: var(--white); }
+.site-nitik__shade { fill: color-mix(in oklab, var(--accent) 22%, var(--white)); }
+.site-nitik__faint { fill: color-mix(in oklab, var(--fg) 12%, var(--bg)); }
+.site-nitik__quiet { fill: color-mix(in oklab, var(--fg) 20%, var(--bg)); }
+.site-nitik__dim { fill: color-mix(in oklab, var(--fg) 36%, var(--bg)); }
+@media (forced-colors: active) { .site-nitik :is(path) { fill: CanvasText; } .site-nitik :is(.site-nitik__white, .site-nitik__shade) { fill: Canvas; } }
 
 /* The opening: the name and its one sentence, with the drawing at the end of the row. */
 .site-open { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--spacing-4); margin-block-end: var(--spacing-6); }
@@ -10,9 +17,9 @@
 .site-open .site-title__text { grid-column: 1; }
 .site-open .site-get { grid-column: 1 / -1; flex-wrap: wrap; margin-block-start: 0; }
 .site-open .site-get__line { flex: 0 1 auto; max-inline-size: calc(100% - var(--spacing-10)); }
-.site-open__art { grid-area: 1 / 2; inline-size: var(--spacing-20); }
+.site-open__art { grid-area: 1 / 2; inline-size: var(--spacing-24); }
 [dir="rtl"] .site-open__art { scale: -1 1; }
-@media (min-width: 40rem) { .site-open { column-gap: var(--spacing-12); } .site-open__art { inline-size: var(--spacing-40); } }
+@media (min-width: 40rem) { .site-open { column-gap: var(--spacing-12); } .site-open__art { inline-size: var(--spacing-48); } }
 
 .site-part { margin-block-start: var(--spacing-12); }
 .site-part > .site-h2 { margin: 0; padding: 0; border: 0; }
