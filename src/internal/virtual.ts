@@ -148,7 +148,9 @@ export function useVirtual(options: VirtualOptions): VirtualRange {
   // The rows' top: the view's row where it is now, so measuring keeps that row where it was. Past CAP, the scroll
   // position (view.p) is put at the same fraction of CAP, and the rows are drawn shifted by the difference.
   const total = at(offsets, count), scaled = total > CAP;
-  const top = view ? clamp(at(offsets, Math.min(view.i, count)) - view.at, 0, Math.max(0, total - view.height)) : 0;
+  // kept: the same before it is held to the rows. Past the last row (a list's padding, a table's footer) they differ.
+  const kept = view ? at(offsets, Math.min(view.i, count)) - view.at : 0;
+  const top = view ? clamp(kept, 0, Math.max(0, total - view.height)) : 0;
   const shift = scaled && view ? view.p - top : 0;
   let start: number, end: number;
   // Until the scroller has a height (a popup still hidden when it was read: WebKit reports the opened one's a frame
@@ -236,11 +238,13 @@ export function useVirtual(options: VirtualOptions): VirtualRange {
     // A pinned row is put back even when the browser has clamped the scroll position meanwhile (the rows below
     // measured shorter): its scroll event comes after this, and finds the position set here.
     const pin = L.pin && L.pin.i < count ? L.pin : null;
-    if (view && !scaled && (pin || (Math.abs(el.scrollTop - L.seen) < 1 && el.scrollTop >= L.origin))) {
+    // Nor while the list is past its end: Safari (every iPhone browser) bounces it there and back, and setting the
+    // position then cut the bounce short, again and again, so the list shook. Before its start the check on L.origin does it.
+    const max = el.scrollHeight - el.clientHeight;
+    if (el.scrollTop - max < 1 && view && !scaled && (pin || (Math.abs(el.scrollTop - L.seen) < 1 && el.scrollTop >= L.origin))) {
       // The last row pinned at the bottom edge goes to the very end, and the first at the top to the very start: the
       // offsets can be a pixel off the drawn rows (measured while the list was still growing in), the ends can't (GR101).
-      const max = el.scrollHeight - el.clientHeight;
-      const want = pin ? (pin.end ? (pin.i === count - 1 ? max - L.origin : at(offsets, pin.i + 1) - el.clientHeight) : pin.i === 0 ? 0 : at(offsets, pin.i)) : top;
+      const want = pin ? (pin.end ? (pin.i === count - 1 ? max - L.origin : at(offsets, pin.i + 1) - el.clientHeight) : pin.i === 0 ? 0 : at(offsets, pin.i)) : kept;
       const to = clamp(want + L.origin, 0, max);
       if (Math.abs(to - el.scrollTop) >= 1) { el.scrollTop = to; L.seen = el.scrollTop; }
       // Already there, as the browser clamped it when the rows below measured shorter: the scroll event the clamp sent
