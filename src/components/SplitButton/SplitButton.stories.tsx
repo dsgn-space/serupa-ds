@@ -36,7 +36,7 @@ export const Sizes: Story = {
   </div>,
 };
 /** The menu open, under the arrow. */
-export const Open: Story = { args: { defaultOpen: true }, decorators: [(Story) => <div style={{ minHeight: 200 }}><Story /></div>] };
+export const Open: Story = { args: { defaultOpen: true }, decorators: [(Story) => <div data-room-for-overlay="" style={{ minHeight: 200 }}><Story /></div>] };
 export const States: Story = {
   render: (args) => <div className="flex flex-wrap gap-4">
     <SplitButton {...args} loading>Publishing</SplitButton>
@@ -50,11 +50,11 @@ export const LongText: Story = { args: { children: 'Donaudampfschifffahrtsgesell
 export const DoVariations: Story = {
   name: 'Do: other ways to publish',
   args: { defaultOpen: true, menu: <><MenuItem icon="schedule">Schedule</MenuItem><MenuItem icon="draft">Save as draft</MenuItem></> },
-  decorators: [(Story) => <div className="min-h-40"><Story /></div>],
+  decorators: [(Story) => <div data-room-for-overlay="" className="min-h-40"><Story /></div>],
 };
 /** Don't: unrelated actions in the menu, which nobody looks for behind Publish. */
 export const DontUnrelated: Story = { tags: ['!visual'],
   name: "Don't: unrelated actions",
   args: { defaultOpen: true, menu: <><MenuItem icon="edit">Rename</MenuItem><MenuItem icon="share">Share</MenuItem><MenuItem icon="delete">Delete</MenuItem></> },
-  decorators: [(Story) => <div style={{ minHeight: 190 }}><Story /></div>],
+  decorators: [(Story) => <div data-room-for-overlay="" style={{ minHeight: 190 }}><Story /></div>],
 };

@@ -26,7 +26,7 @@ export const Neutral: Story = {
 };
 
 export const UnderlineOnHover: Story = {
-  render: () => <nav aria-label="Footer"><ul className="flex gap-4 text-sm">{['Pricing', 'Docs', 'Blog'].map((l) => <li key={l}><Link href="#" underline="hover">{l}</Link></li>)}</ul></nav>,
+  render: () => <nav aria-label="Footer"><ul className="m-0 flex list-none gap-4 p-0 text-sm">{['Pricing', 'Docs', 'Blog'].map((l) => <li key={l}><Link href="#" underline="hover">{l}</Link></li>)}</ul></nav>,
 };
 
 export const LongText: Story = {

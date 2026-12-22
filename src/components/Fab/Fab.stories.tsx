@@ -74,7 +74,7 @@ export const WithOfflineBanner: Story = {
   parameters: { layout: 'fullscreen' },
   render: (args) => (
     <div className="min-h-80">
-      <Fab {...args} />
+      <Fab {...args} placement="bottom-end" />
       <OfflineBanner online={false} />
     </div>
   ),

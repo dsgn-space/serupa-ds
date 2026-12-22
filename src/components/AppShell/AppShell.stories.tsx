@@ -83,8 +83,10 @@ export const LongText: Story = {
   },
 };
 
-// Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+// Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't"). Each in a frame of its
+// own: the shell answers the window's width, and squeezed into half a page its cards broke a letter a line.
+const framed = { docs: { story: { inline: false, height: '28rem' } } };
 /** Do: the muted background behind a page built from Cards. */
-export const DoMutedCards: Story = { name: 'Do: muted behind Cards', args: { ...MutedForCards.args, mainId: 'shell-do' } };
+export const DoMutedCards: Story = { name: 'Do: muted behind Cards', parameters: framed, args: { ...MutedForCards.args, mainId: 'shell-do' } };
 /** Don't: Cards on the plain background: their edges barely show. */
-export const DontPlainCards: Story = { tags: ['!visual'], name: "Don't: Cards on the plain page", args: { ...MutedForCards.args, background: 'plain', mainId: 'shell-dont' } };
+export const DontPlainCards: Story = { tags: ['!visual'], name: "Don't: Cards on the plain page", parameters: framed, args: { ...MutedForCards.args, background: 'plain', mainId: 'shell-dont' } };

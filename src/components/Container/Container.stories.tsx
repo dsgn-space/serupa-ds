@@ -5,7 +5,7 @@ import { Container } from './Container';
 const meta = {
   title: 'Components/Layout and type/Container',
   component: Container,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '12rem' } } },   // a strip of a page, not a screen of blank
   args: { children: <div className="rounded-md bg-bg-sunken p-4 text-sm text-fg">The content stays this wide and centered, with padding at the sides.</div> },
   argTypes: { size: { control: 'select', options: ['prose', 'md', 'lg', 'xl', '2xl', 'full'] }, children: { control: false } },
 } satisfies Meta<typeof Container>;
@@ -15,6 +15,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 export const Sizes: Story = {
+  parameters: { docs: { story: { height: '20rem' } } },
   render: () => (
     <div className="flex flex-col gap-3 py-4">
       {(['prose', 'md', 'lg', 'xl', '2xl'] as const).map((s) => <Container key={s} size={s}><div className="rounded-md bg-bg-sunken p-3 text-sm text-fg">size="{s}"</div></Container>)}

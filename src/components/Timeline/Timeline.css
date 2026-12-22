@@ -41,13 +41,16 @@
    on to the next marker), the body under it. In a box that scrolls sideways on its own (no scroll chaining to the
    page), with a focus ring when the keyboard is in it. stackWhenNarrow: under 480px of container, back to the
    vertical layout. The row follows the text direction, so right-to-left runs right to left. */
-.srp-timeline-scroll { container: srp-timeline / inline-size; max-inline-size: var(--sizing-full); overflow-x: auto; overscroll-behavior-inline: contain; border-radius: var(--timeline-radius, var(--radius-inner)); }
+.srp-timeline-scroll { max-inline-size: var(--sizing-full); overflow-x: auto; overscroll-behavior-inline: contain; border-radius: var(--timeline-radius, var(--radius-inner)); }
 .srp-timeline-scroll:focus-visible { outline: var(--focus-ring-width) solid var(--timeline-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-timeline--horizontal { display: flex; align-items: start; inline-size: max-content; min-inline-size: var(--sizing-full); }
 .srp-timeline--horizontal .srp-timeline__item { flex: auto; inline-size: var(--timeline-item-width, var(--spacing-48)); min-inline-size: var(--timeline-item-width, var(--spacing-48)); grid-template-columns: minmax(var(--spacing-0), 1fr); grid-template-areas: "rail" "body"; row-gap: var(--timeline-gap, var(--spacing-3)); }
 .srp-timeline--horizontal .srp-timeline__rail { flex-direction: row; }
 .srp-timeline--horizontal .srp-timeline__rail::after { inline-size: auto; block-size: var(--timeline-line-width, var(--border-width-2)); margin-block: var(--spacing-0); margin-inline: var(--spacing-1); }
 .srp-timeline--horizontal .srp-timeline__body { padding-block-end: var(--spacing-0); padding-inline-end: var(--timeline-gap, var(--spacing-3)); }
+/* Only a list that can stack measures its box. A container's content says nothing about its width, so in a box that
+   takes its content's width it would be 0 wide: it asks for one item's width there instead. */
+.srp-timeline-scroll--stack { container: srp-timeline / inline-size; contain-intrinsic-inline-size: var(--timeline-item-width, var(--spacing-48)); }
 @container srp-timeline (max-width: 480px) {
   .srp-timeline-scroll--stack .srp-timeline--horizontal { display: block; inline-size: auto; min-inline-size: var(--spacing-0); }
   .srp-timeline-scroll--stack .srp-timeline--horizontal .srp-timeline__item { inline-size: auto; min-inline-size: var(--spacing-0); grid-template-columns: var(--timeline-marker-size, var(--spacing-6)) minmax(var(--spacing-0), auto); grid-template-areas: "rail body"; row-gap: var(--spacing-0); }

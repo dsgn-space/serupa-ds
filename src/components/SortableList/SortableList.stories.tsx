@@ -13,7 +13,7 @@ function Tasks(props: { disabled?: boolean }) {
   const [items, setItems] = React.useState(TASKS);
   return <div className="max-w-sm">
     <SortableList aria-label="Launch tasks" items={items} getKey={(t) => t.id} getLabel={(t) => t.title} onReorder={setItems} disabled={props.disabled}
-      renderItem={(t) => <div className="flex justify-between gap-3"><span>{t.title}</span><span className="text-fg-secondary">{t.owner}</span></div>} />
+      renderItem={(t) => <div className="flex justify-between gap-3"><span>{t.title}</span><span className="shrink-0 text-fg-secondary">{t.owner}</span></div>} />
   </div>;
 }
 

@@ -148,6 +148,8 @@ ol.site-list { list-style: decimal; }
 .site-demo__stage:focus-visible { outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: calc(-1 * var(--focus-ring-width)); }
 .site-demo__bar { display: flex; flex-wrap: wrap; gap: var(--spacing-1); justify-content: flex-end; padding: var(--spacing-1) var(--spacing-2); border-block-start: var(--border-width-1) solid var(--separator); background: var(--bg-sunken); }
 .site-demo__code:not([hidden]) { padding: var(--spacing-3); border-block-start: var(--border-width-1) solid var(--separator); background: var(--bg-sunken); }
+/* The room a story keeps for a panel that is open in Storybook's canvas: here it opens on a press, over the page. */
+[data-site-demo] [data-room-for-overlay] { min-block-size: 0 !important; }
 [data-site-away] [role="tooltip"] { visibility: hidden; }
 .site-held { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--spacing-3) var(--spacing-4); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .site-story > .site-p { margin-block-start: var(--spacing-2); color: var(--fg-secondary); }
