@@ -31,6 +31,11 @@ const KNOWN: Record<Rule, Record<string, [string, string[]]>> = {
     // The press stretch is one pill (::before) whose insets ease, inside the thumb's fixed, absolutely placed box, so
     // the layout it redoes is that one pseudo-element's. To go: the same pill drawn with transforms only, one shadow kept.
     'srp-switch__thumb': ['Switch: draw the press stretch with transforms only', ['Switch']],
+    // The selection slides as itself, so its border, fill and shadow look the same moving as at rest in every engine
+    // (cut layers and a drop-shadow drew it darker in Safari). Its position moves by translate; only its width, between
+    // segments of different widths, lays out, and that of one absolutely placed box. To go: a compositor-only slide
+    // that keeps the 1px border and corners (scale stretched them) and the real shadow.
+    'srp-segmented__indicator': ['SegmentedControl: slide between segments of different widths without width', ['SegmentedControl']],
   },
   'paint loop': {
   },
