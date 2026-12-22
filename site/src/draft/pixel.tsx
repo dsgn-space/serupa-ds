@@ -55,20 +55,20 @@ export function Valley({ px = 4, mode }: { px?: number; mode?: 'light' | 'dark' 
 }
 
 /* ── the 64 by 64 drawings ── */
-const TONES = { d: 'deep', '#': 'ink', l: 'light', h: 'bright', w: 'white', s: 'shade', '-': 'faint', '+': 'quiet', '=': 'dim' } as const;
-type Tone = keyof typeof TONES; type Shade = (a: number, b: number, x: number, y: number) => Tone | null;
-const chk = (x: number, y: number) => (x + y) % 2 === 0;
-type Box = (x: number, y: number, w: number, h: number, r: number, shade: Shade) => void;
-function paint(draw: (box: Box, set: (x: number, y: number, t: Tone) => void) => void): string[] {
-  const g = Array.from({ length: 64 }, () => Array<string>(64).fill('.')); const set = (x: number, y: number, t: Tone) => { if (g[y]?.[x]) g[y]![x] = t; };
+const TONES = { d: 'deep', '#': 'ink', l: 'light', h: 'bright', w: 'white', s: 'shade', '-': 'faint', '+': 'quiet', '=': 'dim', '1': 'red', '2': 'yellow', '3': 'green', '4': 'violet' } as const;
+export type Tone = keyof typeof TONES; export type Shade = (a: number, b: number, x: number, y: number) => Tone | null;
+export const chk = (x: number, y: number) => (x + y) % 2 === 0;
+export type Box = (x: number, y: number, w: number, h: number, r: number, shade: Shade) => void;
+export function paint(draw: (box: Box, set: (x: number, y: number, t: Tone) => void) => void, W = 64, H = 64): string[] {
+  const g = Array.from({ length: H }, () => Array<string>(W).fill('.')); const set = (x: number, y: number, t: Tone) => { if (g[y]?.[x]) g[y]![x] = t; };
   draw((l, t, w, h, r, shade) => { for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const cx = Math.min(Math.max(x + 0.5, r), w - r), cy = Math.min(Math.max(y + 0.5, r), h - r); if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 > r * r + 0.3) continue; const c = shade((x + 0.5) / w, (y + 0.5) / h, x, y); if (c) set(l + x, t + y, c); } }, set);
   return g.map((r) => r.join(''));
 }
-const lit: Shade = (_a, b, x, y) => (b < 0.12 ? 'h' : b < 0.34 ? 'l' : b < 0.48 ? (chk(x, y) ? 'l' : '#') : b > 0.86 ? (chk(x, y) ? 'd' : '#') : '#');
-const paper: Shade = (a, b, x, y) => (a + b > 1.72 ? 's' : a + b > 1.5 ? (chk(x, y) ? 's' : 'w') : 'w');
-const shadow: Shade = (_a, _b, x, y) => (chk(x, y) ? '+' : null);
-const solid = (t: Tone): Shade => () => t;
-const block = (box: Box, x: number, y: number, w: number, h: number, r: number, s: Shade) => { box(x + 2, y + 3, w, h, r, shadow); box(x, y, w, h, r, solid('d')); box(x + 1, y + 1, w - 2, h - 3, Math.max(0, r - 1), s); };
+export const lit: Shade = (_a, b, x, y) => (b < 0.12 ? 'h' : b < 0.34 ? 'l' : b < 0.48 ? (chk(x, y) ? 'l' : '#') : b > 0.86 ? (chk(x, y) ? 'd' : '#') : '#');
+export const paper: Shade = (a, b, x, y) => (a + b > 1.72 ? 's' : a + b > 1.5 ? (chk(x, y) ? 's' : 'w') : 'w');
+export const shadow: Shade = (_a, _b, x, y) => (chk(x, y) ? '+' : null);
+export const solid = (t: Tone): Shade => () => t;
+export const block = (box: Box, x: number, y: number, w: number, h: number, r: number, s: Shade) => { box(x + 2, y + 3, w, h, r, shadow); box(x, y, w, h, r, solid('d')); box(x + 1, y + 1, w - 2, h - 3, Math.max(0, r - 1), s); };
 export const ART: Record<string, string[]> = {
   components: paint((box) => {
     block(box, 2, 5, 40, 17, 4, lit); box(9, 12, 20, 3, 1, solid('w')); box(33, 11, 4, 4, 2, solid('h'));
@@ -95,6 +95,6 @@ export const ART: Record<string, string[]> = {
   }),
 };
 export function Pixels({ name, className }: { name: string; className?: string }) {
-  const rows = ART[name]!;
-  return <svg className={'pix ' + (className ?? '')} viewBox="0 0 64 64" shapeRendering="crispEdges" aria-hidden="true">{(Object.keys(TONES) as Tone[]).map((t) => { let d = ''; rows.forEach((row, y) => { for (let x = 0; x < 64; x++) { if (row[x] !== t) continue; const f = x; while (row[x + 1] === t) x++; d += `M${f} ${y}h${x - f + 1}v1h-${x - f + 1}z`; } }); return d && <path key={t} className={'pix__' + TONES[t]} d={d} />; })}</svg>;
+  const rows = ART[name]!, W = rows[0]!.length;
+  return <svg className={'pix ' + (className ?? '')} viewBox={`0 0 ${W} ${rows.length}`} shapeRendering="crispEdges" aria-hidden="true">{(Object.keys(TONES) as Tone[]).map((t) => { let d = ''; rows.forEach((row, y) => { for (let x = 0; x < W; x++) { if (row[x] !== t) continue; const f = x; while (row[x + 1] === t) x++; d += `M${f} ${y}h${x - f + 1}v1h-${x - f + 1}z`; } }); return d && <path key={t} className={'pix__' + TONES[t]} d={d} />; })}</svg>;
 }

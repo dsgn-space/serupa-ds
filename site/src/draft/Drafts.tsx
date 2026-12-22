@@ -32,7 +32,7 @@ const ICONS = [M.Favorite, M.ShoppingBag, M.CalendarMonth, M.Flight, M.PhotoCame
 export function Mini({ story, w, h, title, className }: { story: string; w: number; h: number; title: string; className?: string }) {
   const ref = React.useRef<HTMLDivElement>(null); const [s, setS] = React.useState(0);
   React.useEffect(() => { const el = ref.current!; const m = () => setS(el.clientWidth / w); m(); const o = new ResizeObserver(m); o.observe(el); return () => o.disconnect(); }, [w]);
-  return <div ref={ref} className={'d-mini ' + (className ?? '')} style={{ blockSize: s ? h * s : undefined }}>{s ? <iframe title={title} src={href('/frame/' + story)} style={{ inlineSize: w, blockSize: h, transform: `scale(${s})` }} /> : null}</div>;
+  return <div ref={ref} className={'d-mini ' + (className ?? '')} style={{ blockSize: s ? h * s : undefined }}>{s ? <iframe loading="lazy" title={title} src={href('/frame/' + story)} style={{ inlineSize: w, blockSize: h, transform: `scale(${s})` }} /> : null}</div>;
 }
 
 /* ── A: bento ── */
