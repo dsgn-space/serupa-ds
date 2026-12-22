@@ -31,6 +31,7 @@ import { SCENES } from './scenes';
 import { Squares } from './squares';
 import { OutlinedIcons } from './outlined';
 import { fill, WORDS, type Words } from './words';
+import { DAY, NIGHT, ZZZ } from './windows';
 import './draft6.css';
 
 const NAMES = ['Favorite', 'ShoppingBag', 'Home', 'LocalCafe', 'Mail', 'Bolt'] as const;
@@ -38,11 +39,19 @@ const SCREENS = pages.filter((p) => p.section === 'Patterns' && p.stories).sort(
 const PARTS = pages.filter((p) => p.section === 'Components' && p.component).length;
 /** A drawing in a brand color of its own. */
 function Drawn({ name, brand, className }: { name: string; brand: string; className?: string }) { return <span className={'di-drawn ' + (className ?? '')} data-brand={brand} data-mode={useTheme().theme.endsWith('-dark') ? 'dark' : 'light'}><Pixels from={SCENES} name={name} /></span>; }
-/** The chameleon says hello: it waves when it comes into view, and again under the pointer. */
-function Hello({ brand, children }: { brand: string; children: React.ReactNode }) {
+/** Whether the drawing is in view: it moves for a few seconds then, and again under the pointer. */
+function useSeen() {
   const ref = React.useRef<HTMLDivElement>(null), [seen, setSeen] = React.useState(false);
   React.useEffect(() => { const o = new IntersectionObserver(([e]) => setSeen(e!.isIntersecting), { threshold: 0.8 }); o.observe(ref.current!); return () => o.disconnect(); }, []);
-  return <div ref={ref} className="dj-hello" data-seen={seen || undefined}>{children}{['wave', 'waveIn', 'waveOut'].map((n) => <Drawn key={n} name={n} brand={brand} />)}</div>;
+  return { ref, 'data-seen': seen || undefined };
+}
+/** The chameleon waves hello. */
+function Hello({ brand, children }: { brand: string; children: React.ReactNode }) {
+  return <div {...useSeen()} className="dj-hello">{children}{['wave', 'waveIn', 'waveOut'].map((n) => <Drawn key={n} name={n} brand={brand} />)}</div>;
+}
+/** The window: a plant by day, and at night the lamp is on and the chameleon sleeps on the sill. */
+function Sill({ night, brand }: { night: boolean; brand: string }) {
+  return <div {...useSeen()} className="dj-sill" dir="ltr" aria-hidden="true"><img src={night ? NIGHT : DAY} alt="" />{night && <><Drawn name="asleep" brand={brand} /><i style={{ backgroundImage: `url(${ZZZ})` }} /></>}</div>;
 }
 const ROUND = ['sharp', 'default', 'round'];
 type Axis = 'radius' | 'density' | 'contrast';
@@ -119,8 +128,8 @@ export function DraftJ() {
       <header className="dj-box dj-hero"><Squares seed={2} from="end" /><div className="dj-hero__words"><Heading level={1}>{t.by}</Heading><p>{fill(t.intro, PARTS)}</p>
         <div className="dj-go"><span data-theme={brand + '-light'}><Button href="/components" size="lg" variant="secondary">{t.see}</Button></span><RouterLink href="/about">{t.story}</RouterLink></div></div>
         <div className="di-layers" dir="ltr">{([['layerPhone', brand], ['layerButton', 'orange'], ['layerSwitch', 'emerald'], ['layerCalendar', 'rose'], ['layerRating', 'amber'], ['layerMessage', 'violet']] as const).map(([n, b]) => <Drawn key={n} name={n} brand={b} />)}</div></header>
-      <Box className="dj-color" title={t.color} text={fill(t.colorText, BRANDS.length)} mode={mode}><div className="dj-branch"><Squares seed={12} /><Drawn name="camo" brand={brand} /></div><Swatches className="di-sw" /></Box>
-      <Box className="dj-mode" title={t.mode} text={t.modeText} brand={mode === 'dark' ? 'indigo' : 'yellow'} seed={8} mode={mode} control={<Switch checked={mode === 'dark'} onCheckedChange={(v: boolean) => set({ mode: v ? 'dark' : 'light' })}>{t.darkMode}</Switch>}><div className="dj-sill"><Drawn name={mode === 'dark' ? 'windowNight' : 'windowDay'} brand={mode === 'dark' ? 'indigo' : 'sky'} />{mode === 'dark' && <Drawn className="dj-asleep" name="asleep" brand={brand} />}</div></Box>
+      <Box className="dj-color" title={t.color} text={fill(t.colorText, BRANDS.length)} mode={mode}><div className="dj-branch"><Squares seed={12} /><Drawn name="balance" brand={brand} /></div><Swatches className="di-sw" /></Box>
+      <Box className="dj-mode" title={t.mode} text={t.modeText} brand={mode === 'dark' ? 'indigo' : 'yellow'} seed={8} mode={mode} control={<Switch checked={mode === 'dark'} onCheckedChange={(v: boolean) => set({ mode: v ? 'dark' : 'light' })}>{t.darkMode}</Switch>}><Sill night={mode === 'dark'} brand={brand} /></Box>
       <Box className="dj-icons" title={t.icons} text={t.iconsText} brand="emerald" seed={9} mode={mode} control={<ToggleGroup aria-label={t.icons} required value={[outline ? 'outline' : 'fill']} onValueChange={([v]) => { if (v) pick('icons')(v); }}><ToggleButton value="fill" startIcon={F.Favorite}>{t.filled}</ToggleButton><ToggleButton value="outline" startIcon={O.Favorite}>{t.outlined}</ToggleButton></ToggleGroup>}><div className="dj-ink"><Drawn name={outline ? 'stampOutline' : 'stampFill'} brand="sky" /><div className="dj-glyphs" data-theme={theme} aria-hidden="true">{NAMES.map((n) => <span key={n}><Icon icon={set4[n]} /></span>)}</div></div></Box>
       <Box className="dj-lang" title={t.language} text={fill(t.languageText, languages().length)} brand="rose" seed={4} mode={mode} control={<RadioGroup aria-label={t.language} variant="card" orientation="horizontal" className="dj-flags" value={language.id} onValueChange={speak}>{offered.map((l) => <Radio key={l} value={l} lang={l}><span className="dj-tongue"><Flag of={l} />{l === 'en' ? languageName(l) : l === 'id' ? 'Indonesia' : ownName(l)}</span></Radio>)}</RadioGroup>}>
         <div className="dj-world"><div className="dj-guests" dir="ltr"><Drawn name={'globe' + language.id.charAt(0).toUpperCase() + language.id.slice(1)} brand="sky" /><Hello brand={brand}><div className="dj-say"><span {...langProps(language)}>{t.hello}</span><Drawn name={'say' + language.id.charAt(0).toUpperCase() + language.id.slice(1)} brand={brand} /></div></Hello></div><div className="dj-piece" data-theme={theme} {...langProps(language)}><Calendar key={language.id} defaultValue={new Date(2026, 11, 22)} defaultMonth={new Date(2026, 11, 22)} /></div></div></Box>

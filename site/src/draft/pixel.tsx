@@ -55,7 +55,7 @@ export function Valley({ px = 4, mode }: { px?: number; mode?: 'light' | 'dark' 
 }
 
 /* ── the 64 by 64 drawings ── */
-const TONES = { d: 'deep', '#': 'ink', l: 'light', h: 'bright', w: 'white', s: 'shade', '-': 'faint', '+': 'quiet', '=': 'dim', '1': 'red', '2': 'yellow', '3': 'green', '4': 'violet' } as const;
+const TONES = { d: 'deep', '#': 'ink', l: 'light', h: 'bright', w: 'white', s: 'shade', '-': 'faint', '+': 'quiet', '=': 'dim', '1': 'red', '2': 'yellow', '3': 'green', '4': 'violet', k: 'pupil', p: 'tongue' } as const;
 export type Tone = keyof typeof TONES; export type Shade = (a: number, b: number, x: number, y: number) => Tone | null;
 export const chk = (x: number, y: number) => (x + y) % 2 === 0;
 export type Box = (x: number, y: number, w: number, h: number, r: number, shade: Shade) => void;
