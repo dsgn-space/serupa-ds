@@ -27,26 +27,40 @@ const chameleon = edged(paint((_box, set) => {
   stroke(set, [[33, 32, 3], [28, 39, 2.2], [31, 45, 1.8]], (x, y) => (chk(x, y) && y < 36 ? 'l' : '#')); stroke(set, [[27, 47, 1.4], [34, 47, 1.4]], 'l'); stroke(set, [[55, 31, 3.4], [60, 39, 2.2], [56, 45, 1.8]], (x, y) => (chk(x, y) && y < 36 ? 'l' : '#')); stroke(set, [[52, 47, 1.4], [59, 47, 1.4]], 'l');
 }, 90, 50));
 
-// The same chameleon on its hind legs, facing us with each eye looking its own way, one hand up. Two frames of a wave.
-const waver = (out: boolean) => edged(paint((_box, set) => {
-  const skin = (x: number, y: number): Tone => (Math.sin(y * 0.62 + Math.abs(x - 28) * 0.16) > 0.5 ? 'l' : '#');
-  // The tail comes round from behind and winds in on itself.
-  const tail: Array<[number, number, number]> = [[34, 62, 4.4], [44, 66, 4]]; for (let i = 0; i <= 40; i++) { const q = i / 40, a = 1.9 - q * 9.2, r = 10.5 - q * 8.6; tail.push([56 + Math.cos(a) * r, 57 + Math.sin(a) * r, 3.4 - q * 2.2]); }
-  stroke(set, tail, (x, y) => ((x + y) % 9 < 3 ? 'l' : '#'));
-  // Feet, then the body with its pale belly.
-  for (const [x, f] of [[20, -1], [36, 1]] as const) { stroke(set, [[x, 62, 4.6], [x + f * 2, 68, 3]], '#'); stroke(set, [[x - 3 + f * 2, 70, 1.8], [x + 4 + f * 3, 70, 1.8]], 'l'); }
-  for (let y = 34; y < 68; y++) for (let x = 12; x < 45; x++) { const h = (y - 34) / 34, w = 9.5 + 5 * Math.sin(h * Math.PI * 0.78); if (Math.abs(x - 28) > w || (y > 64 && Math.abs(x - 28) > w - (y - 64) * 2)) continue; const b = Math.abs(x - 28) / (w * 0.6); set(x, y, b < 1 && y > 40 ? (b > 0.82 && chk(x, y) ? 'h' : y % 6 === 0 && b < 0.7 ? 'h' : 's') : skin(x, y)); }
-  // One hand on the hip, the other in the air.
-  const arm = (pts: Array<[number, number, number]>) => { stroke(set, pts.map(([x, y, r]) => [x, y, r + 1]), 'd'); stroke(set, pts, (x, y) => (chk(x, y) && (x + y) % 3 === 0 ? 'l' : '#')); };
-  arm([[18, 42, 2.8], [10, 49, 2.4], [16, 55, 2.2]]); arm(out ? [[38, 44, 2.8], [53, 43, 2.5], [65, 32, 2.4]] : [[38, 44, 2.8], [53, 42, 2.5], [59, 28, 2.4]]);
-  const [hx, hy, k] = out ? [66, 29, 3] : [59, 24, 0]; for (const [t, g] of [['d', 1], ['l', 0]] as const) { disc(set, hx, hy, 3.8 + g, t); for (const [a, b] of [[-5, -5 + k], [0, -8], [5, -6 + k]] as const) stroke(set, [[hx, hy, 2 + g], [hx + a + k * 0.7, hy + b + k * 0.4, 1.7 + g]], t); }
-  // The head: a tall crest, a wide smile, and eyes on turrets out to the sides.
-  for (let y = 1; y < 18; y++) { const w = 3 + (y - 1) * 0.75; for (let x = Math.ceil(28 - w); x <= 28 + w; x++) set(x, y, x - 28 < -w + 3 ? 'h' : Math.abs(x - 28) < 1 ? 'l' : '#'); }
-  for (let y = 10; y < 38; y++) for (let x = 6; x < 51; x++) { const u = (x - 28) / 20, v = (y - 25) / 13; if (u * u + v * v > 1) continue; set(x, y, y > 34 ? 's' : y > 32 ? (chk(x, y) ? 's' : 'h') : y < 15 ? 'h' : y < 18 && chk(x, y) ? 'h' : skin(x, y - 3) === 'l' && Math.abs(x - 28) > 13 ? 'l' : '#'); }
-  for (let x = 15; x <= 41; x++) { const u = (x - 28) / 13, top = 27 - Math.round(2 * u * u), low = 27 + Math.round(7 * Math.sqrt(Math.max(0, 1 - u * u))); for (let y = top; y <= low; y++) set(x, y, y === top || y === low || Math.abs(u) > 0.94 ? 'd' : y > low - 3 && Math.abs(u) < 0.55 ? 'h' : '1'); }
-  set(26, 23, 'd'); set(30, 23, 'd');
-  for (const [x, f] of [[12, -1], [44, 1]] as const) { disc(set, x, 15, 9.2, 'd'); disc(set, x, 15, 8.2, (a, b) => (a + b < x + 9 ? 'h' : (a - x) ** 2 + (b - 15) ** 2 > 46 ? '#' : 'l')); disc(set, x + f, 15, 5.6, 'd'); disc(set, x + f, 15, 4.8, 'w'); disc(set, x + f * 3, f < 0 ? 14 : 16, 2.4, 'd'); set(x + f * 3 - 1, f < 0 ? 13 : 15, 'w'); }
-}, 80, 74));
+// The same chameleon saying hello: up on one front leg, chest out, mouth wide open, and the whole back running in one
+// curve into the tail. Three frames of a wave; the head leans with the hand.
+const waver = (hand: -1 | 0 | 1) => edged(paint((_box, dot) => {
+  const set: Put = (x, y, t) => dot(x + 5, y + 1, t), lean = hand, spine: Array<[number, number, number]> = [];
+  // The back: from the neck down the chest, along the ground and up into the curl.
+  const knots: Array<[number, number, number]> = [[32 + lean, 30, 8], [29, 41, 9], [31, 53, 10.5], [41, 61, 9.5], [54, 64, 7.5], [66, 62.5, 5.2], [76, 55, 4.2]];
+  for (let i = 0; i < knots.length - 1; i++) { const at = (k: number) => knots[Math.max(0, Math.min(knots.length - 1, k))]!, [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)]; for (let k = 0; k < 24; k++) { const t = k / 24; spine.push([0, 1, 2].map((n) => 0.5 * (2 * b[n]! + (c[n]! - a[n]!) * t + (2 * a[n]! - 5 * b[n]! + 4 * c[n]! - d[n]!) * t * t + (3 * b[n]! - a[n]! - 3 * c[n]! + d[n]!) * t ** 3)) as [number, number, number]); } }
+  for (let i = 0; i <= 90; i++) { const q = i / 90, a = 0.85 - q * 8.6, r = 11 - q * 9; spine.push([69 + Math.cos(a) * r, 46.5 + Math.sin(a) * r, 4.1 - q * 2.7]); }
+  // Far hind foot, then the waving arm behind the chest.
+  stroke(set, [[60, 65, 3], [64, 71, 2], [68, 72, 1.6]], 'd');
+  const palm = hand < 0 ? [5, 35] as const : hand > 0 ? [12, 25] as const : [7, 29] as const, tilt = hand * 0.32 - 0.35;
+  for (const [t, g] of [['d', 1.1], ['#', 0]] as const) stroke(set, [[24, 45, 3 + g], [14, 43 - (hand + 1), 2.5 + g], [palm[0], palm[1], 2.1 + g]], t);
+  for (const [t, g] of [['d', 1.1], ['l', 0]] as const) { disc(set, palm[0], palm[1], 2.8 + g, t); for (const a of [-0.75, 0, 0.75]) stroke(set, [[palm[0], palm[1], 1.7 + g], [palm[0] + Math.sin(a + tilt) * 6.5, palm[1] - Math.cos(a + tilt) * 6.5, 1.5 + g]], t); }
+  // Every dot of the body takes its shade from where it is along the back and across it.
+  const seen = new Map<string, [number, number]>(); spine.forEach(([x, y, r], n) => { const [px, py] = spine[Math.max(0, n - 1)]!, [nx, ny] = spine[Math.min(spine.length - 1, n + 1)]!, l = Math.hypot(nx - px, ny - py) || 1; for (let b = Math.floor(y - r); b <= y + r; b++) for (let a = Math.floor(x - r); a <= x + r; a++) { const d = ((a - x) ** 2 + (b - y) ** 2) / (r * r); if (d > 1.02) continue; const key = a + ',' + b, side = ((a - x) * (ny - py) - (b - y) * (nx - px)) / l / r, old = seen.get(key); if (!old || d < old[1]) { seen.set(key, [n, d]); set(a, b, side < -0.42 && n < 66 ? (side > -0.56 && chk(a, b) ? 'h' : 's') : side < -0.3 && n < 66 && chk(a, b) ? 'h' : side > 0.72 ? 'h' : side > 0.5 && chk(a, b) ? 'h' : (n + side * 5) % 15 < 5 ? 'l' : '#'); } } });
+  // The haunch, and the front leg it leans on.
+  disc(set, 53, 64, 7.4, 'd'); disc(set, 53, 64, 6.4, (x, y) => (x + y < 111 ? 'h' : x + y < 115 && chk(x, y) ? 'h' : (x - y + 40) % 7 < 2 ? 'l' : '#'));
+  for (const [t, g] of [['d', 1.1], ['#', 0]] as const) stroke(set, [[51, 69, 2.2 + g], [47, 72, 1.6 + g], [56, 72, 1.6 + g]], t);
+  for (const [t, g] of [['d', 1.1], ['#', 0]] as const) { stroke(set, [[38, 46, 3.4 + g], [40, 57, 2.7 + g], [36, 69, 2.2 + g]], t); for (const x of [-5, 0, 5]) stroke(set, [[36, 69, 1.4 + g], [36 + x, 72, 1.4 + g]], t === '#' ? 'l' : t); }
+  stroke(set, [[37, 45, 1], [39, 56, 0.8]], 'h');
+  // The head. Everything on it is placed on a face tipped to one side.
+  const ang = 0.2 + lean * 0.07, cx = 33 + lean * 1.5, cy = 22, at = (u: number, v: number): [number, number] => [cx + u * Math.cos(ang) - v * Math.sin(ang), cy + u * Math.sin(ang) + v * Math.cos(ang)];
+  const face = (f: (u: number, v: number, x: number, y: number) => Tone | null) => { for (let y = 0; y < 50; y++) for (let x = 8; x < 60; x++) { const a = x - cx, b = y - cy, t = f(a * Math.cos(ang) + b * Math.sin(ang), -a * Math.sin(ang) + b * Math.cos(ang), x, y); if (t) set(x, y, t); } };
+  face((u, v) => { const h = (-v - 5) / 14, l = -7 + h * 4.5, r = 6 - h * 6; return h >= 0 && h <= 1 && u >= l && u <= r ? (u < l + 2.2 ? 'h' : Math.abs(u - (l + r) / 2) < 0.6 ? 'l' : '#') : null; });
+  const jaw = (u: number, v: number, g: number) => (u / (15.5 + g)) ** 2 + ((v - 4) / (14.5 + g)) ** 2 <= 1 && v > 0, brow = (u: number, v: number, g: number) => (u / (18.5 + g)) ** 2 + ((v + 1) / (8 + g)) ** 2 <= 1;
+  face((u, v) => (jaw(u, v, 1) || brow(u, v, 1) ? 'd' : null)); face((u, v, x, y) => (jaw(u, v, 0) ? (v > 13 ? 's' : chk(x, y) ? 's' : 'h') : null));
+  // The mouth: dark inside, with the tongue filling the bottom of it.
+  face((u, v) => { const m = (u / 13) ** 2 + ((v - 4) / 10.8) ** 2; return m <= 1 && v > 1 ? (((u - 1) / 9) ** 2 + ((v - 13) / 7) ** 2 <= 1 && m < 0.86 ? (((u + 2) / 3.4) ** 2 + ((v - 8.4) / 1.1) ** 2 <= 1 ? 'h' : '1') : 'd') : null; });
+  face((u, v, x, y) => (brow(u, v, 0) && v < 5.2 - (u / 18.5) ** 2 * 5 ? (v < -6 ? 'h' : v < -4 && chk(x, y) ? 'h' : v > 2.4 - (u / 18.5) ** 2 * 5 ? 'l' : '#') : null));
+  face((u, v) => (v > 4.4 - (u / 18.5) ** 2 * 5.4 && v < 5.6 - (u / 18.5) ** 2 * 5.4 && Math.abs(u) < 17.5 ? 'd' : null));
+  for (const u of [1.5, 5.5]) { const [x, y] = at(u, 0.2); set(Math.round(x), Math.round(y), 'd'); }
+  // Eyes up on turrets, each minding its own business.
+  for (const [u, v, a, b] of [[-11, -7.5, -1.2, -1.2], [11, -7.5, 1.8, 0.6]] as const) { const [x, y] = at(u, v).map(Math.round) as [number, number]; disc(set, x, y, 7.6, 'd'); disc(set, x, y, 6.6, (p, q) => (p + q < x + y - 3 ? 'h' : p + q > x + y + 5 ? '#' : 'l')); disc(set, x + a * 0.5, y + b * 0.5, 5.2, 'd'); disc(set, x + a * 0.5, y + b * 0.5, 4.4, 'w'); disc(set, x + a * 1.2, y + b * 1.2, 2, 'd'); set(Math.round(x + a * 1.2) - 1, Math.round(y + b * 1.2) - 1, 'w'); }
+}, 91, 76));
 
 // Roundness: two dice, cut square, eased or worn round.
 const dice = (r: number) => paint((box, set) => {
@@ -111,4 +125,4 @@ const pane = (night: boolean) => paint((box, set) => {
   for (const [a, b] of [[-6, -8], [0, -12], [6, -8], [-3, -4], [4, -4]] as const) { stroke(set, [[66, 53, 1.6], [66 + a, 54 + b, 2.6]], 'd'); } for (const [a, b] of [[-6, -8], [0, -12], [6, -8], [-3, -4], [4, -4]] as const) stroke(set, [[66, 53, 0.8], [66 + a, 54 + b, 1.7]], '3'); box(59, 53, 15, 11, 2, solid('d')); box(60, 54, 13, 9, 1, solid('2')); box(60, 54, 13, 2, 0, solid('w'));
 }, 94, 72);
 
-export const SCENES: Record<string, string[]> = { ...OBJECTS, chameleon, waveIn: waver(false), waveOut: waver(true), diceSharp: dice(0), diceDefault: dice(8), diceRound: dice(16), shelfRoomy: shelf(false), shelfFull: shelf(true), chartFaint: chart(false), chartClear: chart(true), stampFill: stamp(false), stampOutline: stamp(true), globeEn: globe(GLOBES.en!), globeId: globe(GLOBES.id!), globeJa: globe(GLOBES.ja!), globeAr: globe(GLOBES.ar!), windowDay: pane(false), windowNight: pane(true) };
+export const SCENES: Record<string, string[]> = { ...OBJECTS, chameleon, waveIn: waver(1), wave: waver(0), waveOut: waver(-1), diceSharp: dice(0), diceDefault: dice(8), diceRound: dice(16), shelfRoomy: shelf(false), shelfFull: shelf(true), chartFaint: chart(false), chartClear: chart(true), stampFill: stamp(false), stampOutline: stamp(true), globeEn: globe(GLOBES.en!), globeId: globe(GLOBES.id!), globeJa: globe(GLOBES.ja!), globeAr: globe(GLOBES.ar!), windowDay: pane(false), windowNight: pane(true) };

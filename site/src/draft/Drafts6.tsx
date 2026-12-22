@@ -42,7 +42,7 @@ function Drawn({ name, brand, className }: { name: string; brand: string; classN
 function Hello({ brand, children }: { brand: string; children: React.ReactNode }) {
   const ref = React.useRef<HTMLDivElement>(null), [seen, setSeen] = React.useState(false);
   React.useEffect(() => { const o = new IntersectionObserver(([e]) => setSeen(e!.isIntersecting), { threshold: 0.8 }); o.observe(ref.current!); return () => o.disconnect(); }, []);
-  return <div ref={ref} className="dj-hello" data-seen={seen || undefined}>{children}<Drawn name="waveIn" brand={brand} /><Drawn name="waveOut" brand={brand} /></div>;
+  return <div ref={ref} className="dj-hello" data-seen={seen || undefined}>{children}{['wave', 'waveIn', 'waveOut'].map((n) => <Drawn key={n} name={n} brand={brand} />)}</div>;
 }
 const ROUND = ['sharp', 'default', 'round'];
 type Axis = 'radius' | 'density' | 'contrast';
