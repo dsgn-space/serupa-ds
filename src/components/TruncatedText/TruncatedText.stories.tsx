@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { TruncatedText } from './TruncatedText';
 import { Link } from '../Link/Link';
 
-const box = (width: number, children: React.ReactNode) => <div style={{ width, maxWidth: '100%' }}>{children}</div>;
+const box = (width: number, children: React.ReactNode) => <div className="max-w-full" style={{ width }}>{children}</div>;
 
 const meta = {
   title: 'Components/Layout and type/TruncatedText',
@@ -27,7 +27,7 @@ const FILES = ['quarterly-report-final-version-2-reviewed-by-finance.pdf', 'logo
 /** In a list of files: only the names that are cut take a tab stop. The grid's column is `minmax(0, 1fr)`, so a long name can't widen it. */
 export const FileList: Story = {
   render: (args) => (
-    <ul role="list" style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 8 }}>
+    <ul role="list" className="m-0 p-0 list-none grid grid-cols-1 gap-2">
       {FILES.map((f) => <li key={f}><TruncatedText {...args}>{f}</TruncatedText></li>)}
     </ul>
   ),
@@ -37,7 +37,7 @@ const REPORTS = ['quarterly-report-final-version-2025.pdf', 'quarterly-report-fi
 /** mode="middle": names told apart by their ends keep them in view, so the two reports still look different. */
 export const Middle: Story = {
   render: (args) => (
-    <ul role="list" style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 8 }}>
+    <ul role="list" className="m-0 p-0 list-none grid grid-cols-1 gap-2">
       {REPORTS.map((f) => <li key={f}><TruncatedText {...args} mode="middle">{f}</TruncatedText></li>)}
     </ul>
   ),
@@ -52,7 +52,7 @@ export const InLink: Story = {
 export const Placement: Story = {
   argTypes: { placement: { control: 'select', options: ['top', 'bottom', 'left', 'right', 'top-start', 'top-end', 'bottom-start', 'bottom-end', 'left-start', 'left-end', 'right-start', 'right-end'] } },
   render: (args) => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 8 }}>
+    <div className="grid grid-cols-1 gap-2">
       {(['top', 'bottom', 'left', 'right', 'top-start', 'top-end', 'bottom-start', 'bottom-end', 'left-start', 'left-end', 'right-start', 'right-end'] as const).map((p) => <TruncatedText key={p} {...args} placement={p}>{`${p}: ${args.children}`}</TruncatedText>)}
     </div>
   ),

@@ -35,7 +35,7 @@ export const SingleChoice: Story = { name: 'Single choice', args: { label: 'Topi
 /** Recipients with their pictures, and labels with an icon for their kind. Both are decorative: the words name each tag. */
 function IconsAndAvatars() {
   const [ada, grace] = useNames(['Ada Lovelace', 'Grace Hopper']) as [string, string];
-  return <div style={{ display: 'grid', gap: 16 }}>
+  return <div className="grid gap-4">
     <Removable label="To" initial={[{ id: 'ada', label: ada, avatar: <Avatar name={ada} size="xs" /> }, { id: 'grace', label: grace, avatar: <Avatar name={grace} size="xs" /> }]} />
     <TagGroup label="Labels" items={[{ id: 'bug', label: 'Bug', icon: 'bug_report' }, { id: 'docs', label: 'Docs', icon: 'description' }, { id: 'urgent', label: 'Urgent', icon: 'priority_high' }]} selectionMode="multiple" defaultSelected={['docs']} />
   </div>;
@@ -51,7 +51,7 @@ export const Empty: Story = { args: { label: 'Labels', items: [], emptyText: 'No
 export const WithDisabled: Story = { name: 'With disabled', render: () => <Removable initial={[{ id: 'auto', label: 'Auto-assigned', disabled: true }, ...labels.slice(0, 3)]} /> };
 // The stress story (G14): long words, long labels, more items than fit; the visual baselines show how it copes.
 export const LongText: Story = {
-  render: () => <div style={{ maxWidth: 320 }}><Removable initial={[
+  render: () => <div className="max-w-xs"><Removable initial={[
     { id: 'a', label: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung' },
     { id: 'b', label: 'A label long enough to wrap twice in a narrow column of a phone screen' }, ...labels,
   ]} /></div>,
@@ -62,5 +62,5 @@ export const DoShortTags: Story = { name: 'Do: a word or two' };
 export const DontSentences: Story = { tags: ['!visual'],
   name: "Don't: sentences",
   args: { items: [{ id: 'a', label: 'Needs a review from the design team' }, { id: 'b', label: 'Only happens at checkout on a phone' }, { id: 'c', label: 'Urgent' }] },
-  decorators: [(Story) => <div style={{ maxWidth: 320 }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-xs"><Story /></div>],
 };

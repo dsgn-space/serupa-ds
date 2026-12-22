@@ -36,10 +36,10 @@ function Gallery(args: React.ComponentProps<typeof Lightbox>) {
   const [index, setIndex] = React.useState(0);
   return (
     <>
-      <ul role="list" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: 8, listStyle: 'none', margin: 0, padding: 0, maxWidth: 560 }}>
+      <ul role="list" className="grid gap-2 list-none m-0 p-0" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', maxWidth: 560 }}>
         {photos.map((p, i) => (
           <li key={p.src}>
-            <button type="button" aria-haspopup="dialog" onClick={() => { setIndex(i); setOpen(true); }} style={{ display: 'block', margin: 0, padding: 0, border: 0, background: 'none', font: 'inherit', cursor: 'zoom-in', borderRadius: 8 }}>
+            <button type="button" aria-haspopup="dialog" onClick={() => { setIndex(i); setOpen(true); }} className="block m-0 p-0 border-0 rounded-lg" style={{ background: 'none', font: 'inherit', cursor: 'zoom-in' }}>
               <Image src={p.src} alt={p.alt} ratio="square" />
             </button>
           </li>

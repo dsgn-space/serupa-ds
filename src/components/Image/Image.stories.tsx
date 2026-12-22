@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 export const Ratios: Story = {
-  render: (args) => <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--spacing-4)' }}>
+  render: (args) => <div className="flex flex-wrap items-start gap-4">
     {(['auto', 'square', '4:3', 'video'] as const).map((r) => <Image key={r} {...args} ratio={r} alt={'A hillside at dusk, ' + r} frameProps={{ style: { width: 180 } }} />)}
   </div>,
 };

@@ -22,7 +22,7 @@ export const InField: Story = {
 };
 export const OneMonth: Story = { args: { months: 1 } };
 export const Sizes: Story = {
-  render: () => <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--spacing-3)' }}>
+  render: () => <div className="flex flex-col items-start gap-3">
     {(['sm', 'md', 'lg'] as const).map((s) => <DateRangePicker key={s} size={s} aria-label={s} defaultValue={{ start: new Date(2025, 2, 10), end: new Date(2025, 2, 14) }} />)}
   </div>,
 };

@@ -47,7 +47,7 @@ export const WithName: Story = {
 
 export const LongName: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', gap: 8 }}>
+    <div className="flex gap-2">
       <Avatar {...args} name="Maria Magdalena Wilhelmina von Hohenzollern-Sigmaringen" />
       <Avatar {...args} name={'Donaudampfschifffahrtsgesellschaftskapitänskajüte'} />
     </div>

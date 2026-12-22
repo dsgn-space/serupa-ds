@@ -71,7 +71,7 @@ const menus = [
   </NavbarMenu>,
   <NavbarLink key="t" href="#m8">Team</NavbarLink>,
 ];
-export const Menus: Story = { args: { children: menus }, render: (args) => <div style={{ minHeight: 320 }}><Navbar {...args} /></div> };
+export const Menus: Story = { args: { children: menus }, render: (args) => <div className="min-h-80"><Navbar {...args} /></div> };
 export const MenusSmallScreen: Story = { name: 'Menus, small screen', args: { children: menus }, render: (args) => <div style={{ maxWidth: 375, minHeight: 280 }}><Navbar {...args} /></div> };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

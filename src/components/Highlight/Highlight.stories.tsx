@@ -23,9 +23,9 @@ export const SearchResults: Story = {
   render: function Render() {
     const [q, setQ] = React.useState('sa');
     return (
-      <div style={{ maxWidth: 320, display: 'grid', gap: 12 }}>
+      <div className="max-w-xs grid gap-3">
         <SearchInput aria-label="Search cities" value={q} onChange={(e) => setQ(e.target.value)} />
-        <ul style={{ margin: 0, paddingInlineStart: 20, display: 'grid', gap: 4 }}>
+        <ul className="m-0 ps-5 grid gap-1">
           {CITIES.map((c) => <li key={c}><Highlight query={q}>{c}</Highlight></li>)}
         </ul>
       </div>
@@ -38,11 +38,11 @@ export const InOptions: Story = {
   render: function Render() {
     const [q, setQ] = React.useState('sa');
     return (
-      <div style={{ maxWidth: 200, display: 'grid', gap: 12 }}>
+      <div className="grid gap-3" style={{ maxWidth: 200 }}>
         <SearchInput aria-label="Filter cities" value={q} onChange={(e) => setQ(e.target.value)} />
-        <ul role="listbox" aria-label="Cities" style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 4 }}>
+        <ul role="listbox" aria-label="Cities" className="m-0 p-0 list-none grid gap-1">
           {CITIES.map((c) => (
-            <li key={c} role="option" aria-selected={false} style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <li key={c} role="option" aria-selected={false} className="overflow-hidden" style={{ whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
               <Highlight query={q}>{c}</Highlight>
             </li>
           ))}
@@ -66,7 +66,7 @@ export const LongText: Story = {
 export const DoMarkMatches: Story = {
   name: 'Do: mark what was searched',
   render: () => (
-    <ul style={{ margin: 0, paddingInlineStart: 20 }}>
+    <ul className="m-0 ps-5">
       {['São Paulo, Brazil', 'Santiago, Chile', 'San José, Costa Rica'].map((c) => <li key={c}><Highlight query="sa">{c}</Highlight></li>)}
     </ul>
   ),
@@ -74,5 +74,5 @@ export const DoMarkMatches: Story = {
 /** Don't: a highlight for emphasis in running text; nothing was searched, so use `<strong>`. */
 export const DontEmphasis: Story = { tags: ['!visual'],
   name: "Don't: highlight for emphasis",
-  render: () => <p style={{ margin: 0, maxWidth: 360 }}><Highlight query="free">Shipping is free on every order this week.</Highlight></p>,
+  render: () => <p className="m-0" style={{ maxWidth: 360 }}><Highlight query="free">Shipping is free on every order this week.</Highlight></p>,
 };

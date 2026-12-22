@@ -21,7 +21,7 @@ export const Playground: Story = {};
 
 /** Sizes: sm for a dense toolbar or table row, md by default, lg beside large fields. */
 export const Sizes: Story = {
-  render: (args) => <div style={{ display: 'grid', gap: 16, justifyItems: 'start' }}>
+  render: (args) => <div className="grid gap-4 justify-items-start">
     {(['sm', 'md', 'lg'] as const).map((s) => <ButtonGroup key={s} aria-label={'Clipboard, ' + s} size={s}>{args.children}</ButtonGroup>)}
   </div>,
 };
@@ -54,12 +54,12 @@ export const SplitButton: Story = {
 /** Six buttons in a 288px column: the attached row doesn't fit, so it wraps as separate buttons. */
 export const Narrow: Story = {
   args: { 'aria-label': 'Format', children: ['Bold', 'Italic', 'Underline', 'Strike', 'Code', 'Link'].map((t) => <Button key={t} variant="outline">{t}</Button>) },
-  decorators: [(Story) => <div style={{ maxWidth: '288px' }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-2xs"><Story /></div>],
 };
 
 export const LongLabels: Story = {
   render: (args) => (
-    <div style={{ maxWidth: 240 }}>
+    <div className="max-w-60">
       <ButtonGroup {...args}>
         <Button variant="outline">Copy every selected row</Button>
         <Button variant="outline">Cut</Button>

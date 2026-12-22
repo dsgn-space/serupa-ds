@@ -5,9 +5,9 @@ import { Toaster, toast } from '../Toast';
 import { BottomNav, BottomNavLink } from './BottomNav';
 
 const Page = () => (
-  <main style={{ padding: 16 }}>
-    <h1 style={{ margin: '0 0 8px', fontSize: 'var(--text-xl)' }}>Inbox</h1>
-    {Array.from({ length: 4 }, (_, i) => <p key={i} style={{ margin: '0 0 12px' }}>Message {i + 1}: the page scrolls under the bar, and the spacer keeps its last line clear of it.</p>)}
+  <main className="p-4">
+    <h1 className="mx-0 mt-0 mb-2" style={{ fontSize: 'var(--text-xl)' }}>Inbox</h1>
+    {Array.from({ length: 4 }, (_, i) => <p key={i} className="mx-0 mt-0 mb-3">Message {i + 1}: the page scrolls under the bar, and the spacer keeps its last line clear of it.</p>)}
   </main>
 );
 

@@ -26,10 +26,10 @@ export const Weights: Story = {
 
 export const Color: Story = {
   render: () => <div className="flex gap-4 text-2xl">
-    <span style={{ color: 'var(--fg)' }}><Icon name="info" /></span>
-    <span style={{ color: 'var(--fg-accent)' }}><Icon name="check_circle" /></span>
-    <span style={{ color: 'var(--fg-danger)' }}><Icon name="error" /></span>
-    <span style={{ color: 'var(--fg-tertiary)' }}><Icon name="schedule" /></span>
+    <span className="text-fg"><Icon name="info" /></span>
+    <span className="text-fg-accent"><Icon name="check_circle" /></span>
+    <span className="text-fg-danger"><Icon name="error" /></span>
+    <span className="text-fg-tertiary"><Icon name="schedule" /></span>
   </div>,
 };
 
@@ -43,8 +43,8 @@ export const CommonIcons: Story = {
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
 const row = (items: Array<[string, string]>) => (
-  <ul role="list" style={{ display: 'grid', gap: 8, margin: 0, padding: 0, listStyle: 'none' }}>
-    {items.map(([name, label]) => <li key={label} style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Icon name={name} />{label}</li>)}
+  <ul role="list" className="grid gap-2 m-0 p-0 list-none">
+    {items.map(([name, label]) => <li key={label} className="flex items-center gap-2"><Icon name={name} />{label}</li>)}
   </ul>
 );
 /** Do: one icon for one meaning everywhere: `delete` wherever something is deleted. */

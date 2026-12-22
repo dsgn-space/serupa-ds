@@ -160,9 +160,11 @@ jobs:
           # runs (this workflow, its actions, Node's version, setup.mjs) or to how the tests are picked (lib.mjs, run.mjs)
           # draws main and the branch alike, so it draws nothing: #2261, one line of this file, drew 311 stories twice in
           # each of four shards, 23 minutes (21 Nov). The nightly flake hunt draws main whole.
+          # No `| grep -q` under pipefail: it stops reading at the first match, a long list still being written then ends in
+          # SIGPIPE, and the pipe reads as "no match". #2521 changed 109 stories and drew no picture (22 Dec).
           visual=1
           if [ -n "$since" ] && [ "$EVENT" = pull_request ]; then
-            if ! git diff --name-only "$since" HEAD | grep -qE '^(src/|docs/|\.storybook/|design-tokens/|tokens/|tokens\.(css|json)$|fonts/|package(-lock)?\.json$|tsconfig\.json$|tsup\.config\.mjs$|README\.md$|CHANGELOG\.md$|\.changeset/[^/]+\.md$|bin/migrate/|tools/(build|tokens|utilities|typescript|icons|fonts)/|tools/test/(visual|visual-base|storybook)\.mjs$)'; then visual=""; fi
+            if ! git diff --name-only "$since" HEAD | grep -E '^(src/|docs/|\.storybook/|design-tokens/|tokens/|tokens\.(css|json)$|fonts/|package(-lock)?\.json$|tsconfig\.json$|tsup\.config\.mjs$|README\.md$|CHANGELOG\.md$|\.changeset/[^/]+\.md$|bin/migrate/|tools/(build|tokens|utilities|typescript|icons|fonts)/|tools/test/(visual|visual-base|storybook)\.mjs$)' > /dev/null; then visual=""; fi
           fi
           # All the component tests in the other languages run in the merge queue only, on the commit that becomes main: a
           # pull request's own run tests its components in English, with the changed components' own tests in the other
@@ -201,7 +203,7 @@ jobs:
           storybook="$full"; [ -n "$visual" ] && storybook=1
           if [ -n "$since" ]; then
             [ "$EVENT" = merge_group ] && git fetch -q --depth=1 origin "$since"
-            has() { node tools/test/run.mjs --since "$since" --group "$1" --list | grep -q $'\t'; }
+            has() { node tools/test/run.mjs --since "$since" --group "$1" --list | grep $'\t' > /dev/null; }
             # Shards scale with what a narrowed run covers: each pays about a minute of setup, so a group that changes
             # two components took 17 jobs of under 30 s of tests each (15 Nov), and the queue's demand for the burst
             # slots, not the tests, set how long a merge took. One shard per ten components covered, up to the counts above.
@@ -232,8 +234,8 @@ jobs:
           # site's (a change to tools, tests or workflows): what is left took 36 to 96 s of tests a shard (25 Nov), and
           # each shard paid about two minutes of container, checkout, setup and build around them.
           nc=3
-          if [ -n "$since" ] && node tools/test/run.mjs --since "$since" --group checks --list | grep -q '^Leaving out tree-shake' \
-            && node tools/test/run.mjs --since "$since" --group checks --list | grep -q '^Leaving out site'; then nc=1; fi
+          if [ -n "$since" ] && node tools/test/run.mjs --since "$since" --group checks --list | grep '^Leaving out tree-shake' > /dev/null \
+            && node tools/test/run.mjs --since "$since" --group checks --list | grep '^Leaving out site' > /dev/null; then nc=1; fi
           portable='{"include":['"$(seq 1 "$nc" | sed "s|.*|{\"group\":\"checks\",\"shard\":\"&/$nc\"}|" | paste -sd,)"
           # Storybook in four shards: in three, a queue run that checks every page took up to 11 minutes in one (13 Nov),
           # the longest job of the run. They go on GitHub's runners, so a fourth costs no x86 runner.

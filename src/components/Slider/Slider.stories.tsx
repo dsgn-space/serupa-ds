@@ -9,7 +9,7 @@ const meta = {
   component: Slider,
   args: { 'aria-label': 'Volume', defaultValue: 50, min: 0, max: 100, step: 1, size: 'md', disabled: false, invalid: false, readOnly: false },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
-  decorators: [(Story) => <div style={{ maxWidth: 'var(--container-sm)' }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-sm"><Story /></div>],
 } satisfies Meta<typeof Slider>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -56,7 +56,7 @@ export const EveryStep: Story = { args: { 'aria-label': 'Rating', defaultValue: 
 
 export const LongMarks: Story = {
   args: { marks: [{ value: 0, label: 'Completely silent' }, { value: 50, label: 'Halfway there' }, { value: 100, label: 'As loud as it goes' }] },
-  decorators: [(Story) => <div style={{ width: 200, paddingBlockEnd: 32 }}><Story /></div>],
+  decorators: [(Story) => <div className="pb-8" style={{ width: 200 }}><Story /></div>],
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
@@ -67,7 +67,7 @@ export const DoFormatValue: Story = {
     const money = new Intl.NumberFormat(useLocale(), { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
     return <Slider {...args} aria-label="Highest price" min={0} max={200} step={5} defaultValue={40} formatValue={(v) => money.format(v)} marks={[0, 100, 200].map((v) => ({ value: v, label: money.format(v) }))} />;
   },
-  decorators: [(Story) => <div style={{ inlineSize: 280, maxInlineSize: '100%', paddingBlockEnd: 32 }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-full pb-8" style={{ inlineSize: 280 }}><Story /></div>],
 };
 /** Don't: a bare number for a price, so nobody can tell its unit. */
 export const DontBareNumber: Story = { tags: ['!visual'],
@@ -76,5 +76,5 @@ export const DontBareNumber: Story = { tags: ['!visual'],
     const number = new Intl.NumberFormat(useLocale());
     return <Slider {...args} aria-label="Highest price" min={0} max={200} step={5} defaultValue={40} marks={[0, 100, 200].map((v) => ({ value: v, label: number.format(v) }))} />;
   },
-  decorators: [(Story) => <div style={{ inlineSize: 280, maxInlineSize: '100%', paddingBlockEnd: 32 }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-full pb-8" style={{ inlineSize: 280 }}><Story /></div>],
 };

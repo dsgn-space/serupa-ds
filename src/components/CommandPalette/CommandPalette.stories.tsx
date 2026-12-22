@@ -22,8 +22,8 @@ const meta = {
   render: function Render(args: CommandPaletteProps) {
     const [open, setOpen] = React.useState(!!args.defaultOpen);
     const [ran, setRan] = React.useState('Nothing yet.');
-    return <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12 }}>
-      <p style={{ margin: 0 }}>Press <Kbd keys={['mod', 'K']} /> anywhere, or the button. Last chosen: {ran}</p>
+    return <div className="flex flex-col items-start gap-3">
+      <p className="m-0">Press <Kbd keys={['mod', 'K']} /> anywhere, or the button. Last chosen: {ran}</p>
       <Button variant="outline" onClick={() => setOpen(true)}>Search commands</Button>
       <CommandPalette {...args} open={open} onOpenChange={setOpen} onSelect={(c) => setRan(c.label)} />
     </div>;
@@ -81,7 +81,7 @@ export const LongText: Story = {
 // opens over the whole page, so these draw its panel in place, with its own classes, to sit side by side.
 function Sketch({ commands }: { commands: { label: string; icon: string }[] }) {
   return (
-    <div className="srp-dialog__panel" style={{ width: '100%', maxWidth: 420, boxShadow: 'none', border: '1px solid var(--separator)' }}>
+    <div className="srp-dialog__panel w-full border border-separator" style={{ maxWidth: 420, boxShadow: 'none' }}>
       <div className="srp-command-palette__search"><input className="srp-command-palette__field" type="search" readOnly aria-label="Search commands and pages" placeholder="Search commands and pages" /></div>
       <div className="srp-command-palette__list">
         <div className="srp-command-palette__group">

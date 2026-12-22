@@ -29,7 +29,7 @@ export const States: Story = {
     <Switch readOnly defaultChecked>Read-only and on</Switch>
     <Switch disabled>Disabled</Switch>
     <Switch disabled defaultChecked>Disabled and on</Switch>
-    <div style={{ maxWidth: 320 }}><Switch labelPlacement="start" className="w-full justify-between">Label first</Switch></div>
+    <div className="max-w-xs"><Switch labelPlacement="start" className="w-full justify-between">Label first</Switch></div>
   </Col>,
 };
 
@@ -48,7 +48,7 @@ export const WithIcon: Story = {
 
 export const LongLabel: Story = {
   render: (args) => (
-    <div style={{ width: 240 }}>
+    <div className="w-60">
       <Switch {...args} description="Updates install overnight while the device is charging and connected to Wi-Fi.">
         Install updates automatically, including {'Donaudampfschifffahrtsgesellschaft'} add-ons
       </Switch>
