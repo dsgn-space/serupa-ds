@@ -39,7 +39,7 @@ export const CustomText: Story = { args: { title: "Couldn't load the chart", des
 /** A fallback of your own, as a function of { error, reset }. */
 export const CustomFallback: Story = {
   args: {
-    fallback: ({ reset }) => <Card style={{ padding: 16 }}><p style={{ marginTop: 0 }}>The sales chart is unavailable.</p><Button size="sm" onClick={reset}>Reload chart</Button></Card>,
+    fallback: ({ reset }) => <Card className="p-4"><p className="mt-0">The sales chart is unavailable.</p><Button size="sm" onClick={reset}>Reload chart</Button></Card>,
   },
 };
 
@@ -48,7 +48,7 @@ export const Interactive: Story = { args: { children: <Flaky /> } };
 
 export const LongText: Story = {
   args: { title: "We couldn't load the quarterly revenue chart for every region", description: 'The rest of the page still works. Donaudampfschifffahrtsgesellschaftskapitänskajüte reported the problem, so try again in a moment.' },
-  render: (args) => <div style={{ width: 240 }}><ErrorBoundary {...args} /></div>,
+  render: (args) => <div className="w-60"><ErrorBoundary {...args} /></div>,
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
@@ -57,5 +57,5 @@ export const DoSayWhatFailed: Story = { name: 'Do: say what failed', args: { tit
 /** Don't: the error's message, which is written for developers. */
 export const DontShowErrorMessage: Story = { tags: ['!visual'],
   name: "Don't: show the error message",
-  args: { fallback: ({ error }) => <p style={{ margin: 0 }}>{error instanceof Error ? error.message : String(error)}</p> },
+  args: { fallback: ({ error }) => <p className="m-0">{error instanceof Error ? error.message : String(error)}</p> },
 };

@@ -62,6 +62,8 @@ jobs:
       id-token: write
     steps:
       - run: npx some-tool
+      - run: |
+          if git diff --name-only | grep -qE '^src/'; then echo changed; fi
 `,
   '.github/dependabot.yml': `version: 2
 updates:
@@ -76,6 +78,7 @@ updates:
   ['workflows/bad.yml: its checkouts keep no token', 'line 6'],
   ['workflows/bad.yml: job deploy runs dependencies, so it gets no secrets', 'line 15'],
   ['workflows/bad.yml: job attest runs dependencies, so it can\'t ask for an OIDC token', 'line 19'],
+  ['workflows/bad.yml: a run: script pipes into grep', 'line 23'],
   ['dependabot.yml: npm updates wait', 'default-days: 0'],
 ]);
 

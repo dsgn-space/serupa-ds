@@ -12,7 +12,7 @@ const meta = {
     unit: { control: 'inline-radio', options: ['month', 'quarter', 'year'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
   },
-  decorators: [(Story, c) => <div style={{ maxWidth: 320, minHeight: c.args.defaultOpen ? 320 : undefined }}><Story /></div>],   // room for the panel only where it opens by itself: a closed one opens over the page
+  decorators: [(Story, c) => <div className="max-w-xs" style={{ minHeight: c.args.defaultOpen ? 320 : undefined }}><Story /></div>],   // room for the panel only where it opens by itself: a closed one opens over the page
 } satisfies Meta<typeof PeriodPicker>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -34,7 +34,7 @@ export const Chosen: Story = { name: 'With a period chosen', args: { defaultValu
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: '2025-03' } };
 export const Disabled: Story = { args: { disabled: true, defaultValue: '2025-03' } };
 export const Sizes: Story = {
-  render: (args) => <div style={{ display: 'grid', gap: 8 }}>{(['sm', 'md', 'lg'] as const).map((s) => <PeriodPicker key={s} {...args} size={s} aria-label={'Month, ' + s} defaultValue="2025-03" />)}</div>,
+  render: (args) => <div className="grid gap-2">{(['sm', 'md', 'lg'] as const).map((s) => <PeriodPicker key={s} {...args} size={s} aria-label={'Month, ' + s} defaultValue="2025-03" />)}</div>,
 };
 export const InAField: Story = {
   name: 'In a Field',
@@ -44,7 +44,7 @@ export const InAField: Story = {
 /** In Indonesian and German: month names and the quarter's short name follow the locale. */
 export const Locales: Story = {
   render: (args) => (
-    <div style={{ display: 'grid', gap: 8 }}>
+    <div className="grid gap-2">
       <PeriodPicker {...args} aria-label="Bulan laporan" locale="id-ID" defaultValue="2025-08" />
       <PeriodPicker {...args} aria-label="Berichtsmonat" locale="de-DE" defaultValue="2025-12" />
       <PeriodPicker {...args} aria-label="Kuartal" unit="quarter" locale="id-ID" defaultValue="2025-Q3" />
@@ -60,7 +60,7 @@ export const RightToLeft: Story = {
 // The stress story (G14): a long placeholder in a narrow column, and a long month name.
 export const LongText: Story = {
   render: (args) => (
-    <div style={{ width: 160, display: 'grid', gap: 8 }}>
+    <div className="w-40 grid gap-2">
       <PeriodPicker {...args} placeholder="Choose the month the statement covers" />
       <PeriodPicker {...args} locale="pt-BR" defaultValue="2025-09" />
     </div>

@@ -18,7 +18,7 @@ export const Playground: Story = {};
 export const Default: Story = {};
 /** The three sizes, quiet zone included. */
 export const Sizes: Story = {
-  render: (args) => <div style={{ display: 'flex', gap: 24, alignItems: 'end', flexWrap: 'wrap' }}>
+  render: (args) => <div className="flex gap-6 items-end flex-wrap">
     <QRCode {...args} size="sm" />
     <QRCode {...args} />
     <QRCode {...args} size="lg" />
@@ -28,7 +28,7 @@ export const Sizes: Story = {
 export const WithLogo: Story = { args: { logo: MARK, size: 'lg' } };
 /** Each status over the code. */
 export const Statuses: Story = {
-  render: (args) => <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
+  render: (args) => <div className="flex gap-6 flex-wrap">
     <QRCode {...args} label="Sign-in code, loading" status="loading" />
     <QRCode {...args} label="Sign-in code, expired" status="expired" onRefresh={() => {}} />
     <QRCode {...args} label="Sign-in code, scanned" status="scanned" />
@@ -36,7 +36,7 @@ export const Statuses: Story = {
 };
 // The stress story (G14): a long value makes a denser code at the smallest size, and the expired status at sm.
 export const LongText: Story = {
-  render: (args) => <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
+  render: (args) => <div className="flex gap-6 flex-wrap">
     <QRCode {...args} size="sm" value={'otpauth://totp/Serupa:ada.lovelace@example.com?secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP&issuer=Serupa&algorithm=SHA1&digits=6&period=30'} label="Authenticator setup code" />
     <QRCode {...args} size="sm" status="expired" onRefresh={() => {}} label="Expired code" />
   </div>,

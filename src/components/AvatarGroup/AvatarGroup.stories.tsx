@@ -26,7 +26,7 @@ export const Playground: Story = {};
 export const Sizes: Story = {
   render: function Render(args) {
     const names = useNames(DEMO);
-    return <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--spacing-4)' }}>
+    return <div className="flex flex-col items-start gap-4">
       {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((s) => <AvatarGroup key={s} {...args} size={s} aria-label={'Assigned to, ' + s}>{avatars(names)}</AvatarGroup>)}
     </div>;
   },
@@ -45,7 +45,7 @@ export const ShowMore: Story = { args: { max: 3, showMore: true } };
 export const Overflow: Story = {
   args: { max: 3 },
   render: (args) => (
-    <div style={{ width: 160 }}>
+    <div className="w-40">
       <AvatarGroup {...args}>{[...DEMO, ...DEMO.map((n) => n + ' II'), 'Donaudampfschifffahrtsgesellschaftskapitänskajüte'].map((n) => <Avatar key={n} name={n} />)}</AvatarGroup>
     </div>
   ),

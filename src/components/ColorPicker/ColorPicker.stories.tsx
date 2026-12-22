@@ -21,7 +21,7 @@ export const Playground: Story = {};
 
 /** Sizes: sm in a toolbar, md by default, lg as a form's main choice. */
 export const Sizes: Story = {
-  render: (args) => <div style={{ display: 'grid', gap: 16, justifyItems: 'start' }}>
+  render: (args) => <div className="grid gap-4 justify-items-start">
     {(['sm', 'md', 'lg'] as const).map((s) => <ColorPicker key={s} {...args} aria-label={'Label color, ' + s} size={s} />)}
   </div>,
 };
@@ -30,11 +30,11 @@ export const ContrastCheck: Story = {
   render: function Render() {
     // Amber passes AA (5:1 on white), so the sample text stays readable, and still shows the warning against 7:1.
     const [color, setColor] = React.useState<string>('#b45309');
-    return <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
+    return <div className="grid gap-3">
       <Field label="Text color" hint="Checked for 7:1 (AAA) against the white card it goes on">
         <ColorPicker swatches={SWATCHES} value={color} onValueChange={setColor} contrastWith="#ffffff" minContrast={7} />
       </Field>
-      <p style={{ margin: 0, padding: 'var(--spacing-3)', background: '#ffffff', color, border: '1px solid var(--separator)', borderRadius: 'var(--rounded-md)' }}>The quick brown fox</p>
+      <p className="m-0 p-3 border border-separator rounded-md" style={{ background: '#ffffff', color }}>The quick brown fox</p>
     </div>;
   },
 };
@@ -44,7 +44,7 @@ export const Large: Story = { args: { size: 'lg' } };
 
 export const LongLabels: Story = {
   args: { swatches: [{ value: '#1d4ed8', label: 'Deep ocean blue for headings' }, { value: '#047857', label: 'Forest green for success' }, { value: '#b91c1c', label: 'Signal red for errors' }] },
-  render: (args) => <div style={{ width: 160 }}><ColorPicker {...args} /></div>,
+  render: (args) => <div className="w-40"><ColorPicker {...args} /></div>,
 };
 
 export const Invalid: Story = {

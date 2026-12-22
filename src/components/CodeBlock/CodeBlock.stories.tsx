@@ -16,7 +16,7 @@ const meta = {
   title: 'Components/Content/CodeBlock',
   component: CodeBlock,
   args: { code: APP, language: 'tsx', title: 'SignIn.tsx' },
-  decorators: [(Story) => <div style={{ maxWidth: 'var(--container-md)' }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-md"><Story /></div>],
 } satisfies Meta<typeof CodeBlock>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -35,7 +35,7 @@ export const LongText: Story = {
     lineNumbers: true,
     code: Array.from({ length: 12 }, (_, i) => `const line${i + 1} = "Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung";`).join('\n'),
   },
-  decorators: [(Story) => <div style={{ width: '100%', maxWidth: 280 }}><Story /></div>],
+  decorators: [(Story) => <div className="w-full" style={{ maxWidth: 280 }}><Story /></div>],
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

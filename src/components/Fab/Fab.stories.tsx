@@ -32,7 +32,7 @@ export const Extended: Story = { args: { icon: 'edit', label: 'Compose', extende
 export const ExtendedAuto: Story = {
   name: 'Extended, shrinks on scroll',
   args: { icon: 'edit', label: 'Compose', extended: 'auto' },
-  render: (args) => <div style={{ minHeight: '200vh', padding: 16 }}><p>Scroll down: the button folds to its icon. Scroll up: the label comes back.</p><Fab {...args} /></div>,
+  render: (args) => <div className="p-4" style={{ minHeight: '200vh' }}><p>Scroll down: the button folds to its icon. Scroll up: the label comes back.</p><Fab {...args} /></div>,
 };
 export const ExtendedSmall: Story = { name: 'Extended, small', args: { icon: 'edit', label: 'Compose', extended: true, size: 'sm' } };
 export const Disabled: Story = {
@@ -60,7 +60,7 @@ export const Destructive: Story = {
 export const Positions: Story = {
   name: 'Positions (in a frame)',
   render: () => (
-    <div aria-label="Screen" role="group" style={{ position: 'relative', transform: 'translateZ(0)', height: 280, maxWidth: 480, border: '1px solid var(--separator)', borderRadius: 'var(--rounded-lg)' }}>
+    <div aria-label="Screen" role="group" className="relative border border-separator rounded-lg" style={{ transform: 'translateZ(0)', height: 280, maxWidth: 480 }}>
       <Fab icon="add" label="Add (bottom-end)" placement="bottom-end" />
       <Fab icon="chat" label="Chat (bottom-start)" placement="bottom-start" />
       <Fab icon="search" label="Search (top-end)" size="sm" placement="top-end" />
@@ -73,7 +73,7 @@ export const Positions: Story = {
 export const WithOfflineBanner: Story = {
   parameters: { layout: 'fullscreen' },
   render: (args) => (
-    <div style={{ minHeight: 320 }}>
+    <div className="min-h-80">
       <Fab {...args} />
       <OfflineBanner online={false} />
     </div>

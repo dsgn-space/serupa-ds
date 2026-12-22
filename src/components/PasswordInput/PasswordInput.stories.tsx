@@ -8,7 +8,7 @@ const meta = {
   component: PasswordInput,
   args: { 'aria-label': 'Password', placeholder: 'Your password' },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
-  render: (args) => <div style={{ maxWidth: 320 }}><PasswordInput {...args} /></div>,
+  render: (args) => <div className="max-w-xs"><PasswordInput {...args} /></div>,
 } satisfies Meta<typeof PasswordInput>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -17,13 +17,13 @@ export const Playground: Story = {};
 
 /** Sizes: sm for a dense form, md by default, lg for a touch-first sign-in. */
 export const Sizes: Story = {
-  render: (args) => <div style={{ display: 'grid', gap: 16, maxWidth: 320 }}>
+  render: (args) => <div className="grid gap-4 max-w-xs">
     {(['sm', 'md', 'lg'] as const).map((s) => <PasswordInput key={s} {...args} aria-label={'Password, ' + s} size={s} />)}
   </div>,
 };
 
 export const InAField: Story = {
-  render: () => <div style={{ maxWidth: 320 }}><Field label="New password" hint="At least 12 characters"><PasswordInput autoComplete="new-password" /></Field></div>,
+  render: () => <div className="max-w-xs"><Field label="New password" hint="At least 12 characters"><PasswordInput autoComplete="new-password" /></Field></div>,
 };
 
 export const Shown: Story = { args: { defaultValue: 'correct horse battery staple', defaultRevealed: true } };
@@ -33,7 +33,7 @@ export const Disabled: Story = { args: { defaultValue: 'correct horse', disabled
 export const ReadOnly: Story = { name: 'Read-only', args: { defaultValue: 'correct horse', readOnly: true } };
 
 export const Invalid: Story = {
-  render: () => <div style={{ maxWidth: 320 }}><Field label="Password" error="That password is wrong."><PasswordInput defaultValue="hunter2" /></Field></div>,
+  render: () => <div className="max-w-xs"><Field label="Password" error="That password is wrong."><PasswordInput defaultValue="hunter2" /></Field></div>,
 };
 
 // Caps Lock on: a key event with Caps Lock held shows the hint, as typing with it on does.
@@ -55,5 +55,5 @@ export const LongValue: Story = {
 /** Don't: the rules only in an error, after people have tried. */
 export const DontRulesOnlyInError: Story = { tags: ['!visual'],
   name: "Don't: rules only in an error",
-  render: () => <div style={{ maxWidth: 320 }}><Field label="New password" error="Use at least 12 characters"><PasswordInput autoComplete="new-password" defaultValue="hunter2" /></Field></div>,
+  render: () => <div className="max-w-xs"><Field label="New password" error="Use at least 12 characters"><PasswordInput autoComplete="new-password" defaultValue="hunter2" /></Field></div>,
 };

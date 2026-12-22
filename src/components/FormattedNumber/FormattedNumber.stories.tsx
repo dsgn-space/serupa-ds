@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 const row = { display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-6)' } as const;
 export const Playground: Story = {};
 export const Formats: Story = {
-  render: () => <dl style={{ display: 'grid', gap: 'var(--spacing-1)', margin: 0, maxWidth: '20rem' }}>
+  render: () => <dl className="grid gap-1 m-0 max-w-xs">
     {([
       ['Decimal', <FormattedNumber key="d" value={1234.5} />],
       ['Compact', <FormattedNumber key="c" value={1234567} format="compact" />],
@@ -24,11 +24,11 @@ export const Formats: Story = {
       ['Bytes', <FormattedNumber key="b" value={1500000} format="bytes" />],
       ['Unit', <FormattedNumber key="u" value={50} format="unit" unit="kilometer-per-hour" />],
       ['Change', <FormattedNumber key="s" value={0.031} format="percent" options={{ signDisplay: 'always', maximumFractionDigits: 1 }} />],
-    ] as const).map(([k, v]) => <div key={k} style={row}><dt>{k}</dt><dd style={{ margin: 0 }}>{v}</dd></div>)}
+    ] as const).map(([k, v]) => <div key={k} style={row}><dt>{k}</dt><dd className="m-0">{v}</dd></div>)}
   </dl>,
 };
 export const Locales: Story = {
-  render: () => <ul style={{ display: 'grid', gap: 'var(--spacing-1)', margin: 0, paddingInlineStart: 'var(--spacing-5)' }}>
+  render: () => <ul className="grid gap-1 m-0 ps-5">
     {['en-US', 'id-ID', 'de-DE', 'fr-FR', 'ar-EG', 'hi-IN'].map((l) => <li key={l} style={row}><span>{l}</span><FormattedNumber value={1234567.89} locale={l} /></li>)}
   </ul>,
 };
@@ -38,9 +38,9 @@ export const Animated: Story = {
   render: function Animated() {
     const [total, setTotal] = React.useState(1_485_000);
     return (
-      <div style={{ display: 'grid', gap: 'var(--spacing-3)', justifyItems: 'start' }}>
-        <p style={{ margin: 0 }}>Total: <FormattedNumber value={total} format="currency" currency="IDR" animate /></p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-2)' }}>
+      <div className="grid gap-3 justify-items-start">
+        <p className="m-0">Total: <FormattedNumber value={total} format="currency" currency="IDR" animate /></p>
+        <div className="flex flex-wrap gap-2">
           <Button variant="secondary" onClick={() => setTotal((t) => t + 15_000)}>Add <FormattedNumber value={15_000} format="currency" currency="IDR" /></Button>
           <Button variant="secondary" onClick={() => setTotal((t) => t + 1_000_000)}>Add <FormattedNumber value={1_000_000} format="currency" currency="IDR" /></Button>
         </div>
@@ -51,7 +51,7 @@ export const Animated: Story = {
 
 export const LongValue: Story = {
   render: () => (
-    <p style={{ margin: 0, width: 120 }}>
+    <p className="m-0" style={{ width: 120 }}>
       Total: <FormattedNumber value={123456789012345.67} format="currency" currency="IDR" /> this year.
     </p>
   ),

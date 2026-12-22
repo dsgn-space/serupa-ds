@@ -12,7 +12,7 @@ const meta = {
   args: { 'aria-label': 'Date', size: 'md', invalid: false, disabled: false },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
   // One field's width, except for the story that sets out three side by side.
-  decorators: [(Story, ctx) => (ctx.parameters.wide ? <Story /> : <div style={{ width: 'var(--spacing-64)' }}><Story /></div>)],
+  decorators: [(Story, ctx) => (ctx.parameters.wide ? <Story /> : <div className="w-64"><Story /></div>)],
 } satisfies Meta<typeof DatePicker>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -34,7 +34,7 @@ export const DateOfBirth: Story = {
   },
 };
 export const Sizes: Story = {
-  render: () => <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)' }}>
+  render: () => <div className="flex flex-col gap-3">
     {(['sm', 'md', 'lg'] as const).map((s) => <DatePicker key={s} size={s} aria-label={s} defaultValue={new Date(2025, 10, 22)} />)}
   </div>,
 };
@@ -63,12 +63,12 @@ export const DateAndTime: Story = {
     // After a failed check, focus moves to the part at fault, where the group's error is read with the legend.
     React.useEffect(() => { if (tries) form.current?.querySelector<HTMLElement>('input[aria-invalid="true"]')?.focus(); }, [tries]);
     return (
-      <form ref={form} noValidate onSubmit={(e) => { e.preventDefault(); check(); }} style={{ display: 'grid', gap: 'var(--spacing-4)', justifyItems: 'start' }}>
+      <form ref={form} noValidate onSubmit={(e) => { e.preventDefault(); check(); }} className="grid gap-4 justify-items-start">
         <Field group label="Meeting starts" hint="In the time zone you choose" error={error}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-3)' }}>
-            <div style={{ width: 'var(--spacing-48)' }}><Field label="Date"><DatePicker value={day} onValueChange={(_, { iso }) => setDay(iso)} invalid={!!error && !day} /></Field></div>
-            <div style={{ width: 'var(--spacing-32)' }}><Field label="Time"><TimePicker value={time} onValueChange={setTime} step={900} invalid={!!error && !time} /></Field></div>
-            <div style={{ width: 'var(--spacing-60)' }}><Field label="Time zone"><TimeZonePicker value={zone} onValueChange={setZone} invalid={!!error && !zone} /></Field></div>
+          <div className="flex flex-wrap gap-3">
+            <div className="w-48"><Field label="Date"><DatePicker value={day} onValueChange={(_, { iso }) => setDay(iso)} invalid={!!error && !day} /></Field></div>
+            <div className="w-32"><Field label="Time"><TimePicker value={time} onValueChange={setTime} step={900} invalid={!!error && !time} /></Field></div>
+            <div className="w-60"><Field label="Time zone"><TimeZonePicker value={zone} onValueChange={setZone} invalid={!!error && !zone} /></Field></div>
           </div>
         </Field>
         <Button type="submit">Schedule</Button>

@@ -17,19 +17,19 @@ export const Playground: Story = {};
 
 /** Sizes: sm beside a chart's title, md by default, lg as a page's main switch. */
 export const Sizes: Story = {
-  render: (args) => <div style={{ display: 'grid', gap: 16, justifyItems: 'start' }}>
+  render: (args) => <div className="grid gap-4 justify-items-start">
     {(['sm', 'md', 'lg'] as const).map((s) => <SegmentedControl key={s} {...args} aria-label={'Period, ' + s} size={s} />)}
   </div>,
 };
 export const WithIcons: Story = { args: { 'aria-label': 'View', defaultValue: 'list', options: [{ value: 'list', icon: 'list', label: 'List' }, { value: 'board', icon: 'view_kanban', label: 'Board' }, { value: 'calendar', icon: 'calendar_month', label: 'Calendar' }] } };
 export const IconOnly: Story = { args: { 'aria-label': 'Text alignment', size: 'sm', defaultValue: 'left', options: [{ value: 'left', icon: 'format_align_left', 'aria-label': 'Left' }, { value: 'center', icon: 'format_align_center', 'aria-label': 'Center' }, { value: 'right', icon: 'format_align_right', 'aria-label': 'Right' }] } };
-export const FullWidth: Story = { args: { fullWidth: true }, decorators: [(Story) => <div style={{ maxWidth: 'var(--container-sm)' }}><Story /></div>] };
+export const FullWidth: Story = { args: { fullWidth: true }, decorators: [(Story) => <div className="max-w-sm"><Story /></div>] };
 export const Disabled: Story = { args: { disabled: true } };
 export const ReadOnly: Story = { args: { readOnly: true } };
 export const Invalid: Story = { render: (args) => <Field label="Period" required error="Choose the period to report on"><SegmentedControl {...args} /></Field> };
 export const LongLabels: Story = {
   args: { 'aria-label': 'Report', defaultValue: 'long', options: [{ value: 'long', label: 'Donaudampfschifffahrtsgesellschaftskapitänskajüte' }, { value: 'wrap', label: 'Quarterly revenue by region and product line' }, { value: 'short', label: 'Day' }] },
-  decorators: [(Story) => <div style={{ maxWidth: '16rem' }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-3xs"><Story /></div>],
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
@@ -42,5 +42,5 @@ export const DoShortLabels: Story = {
 export const DontSentences: Story = { tags: ['!visual'],
   name: "Don't: sentences as labels",
   args: { 'aria-label': 'Sort by', defaultValue: 'newest', options: [{ value: 'newest', label: 'Newest first' }, { value: 'oldest', label: 'Show the oldest ones first' }, { value: 'popular', label: 'Most popular this week' }] },
-  decorators: [(Story) => <div style={{ maxWidth: '20rem' }}><Story /></div>],
+  decorators: [(Story) => <div className="max-w-xs"><Story /></div>],
 };

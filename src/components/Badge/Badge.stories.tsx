@@ -57,7 +57,7 @@ export const Interactive: Story = {
 
 export const LongLabel: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8, width: 160 }}>
+    <div className="flex flex-col items-start gap-2 w-40">
       <Badge {...args}>Waiting for approval from finance</Badge>
       <Badge {...args}>{'Donaudampfschifffahrtsgesellschaft'}</Badge>
     </div>
@@ -73,7 +73,7 @@ export const DoShortLabel: Story = {
 /** Don't: a sentence in a badge. */
 export const DontSentence: Story = { tags: ['!visual'],
   name: "Don't: a sentence",
-  render: () => <div style={{ maxWidth: 160 }}><Badge tone="warning">This invoice is overdue by 3 days</Badge></div>,
+  render: () => <div className="max-w-40"><Badge tone="warning">This invoice is overdue by 3 days</Badge></div>,
 };
 /** Do: palette tones for categories, status tones for status. */
 export const DoPaletteForCategories: Story = {
