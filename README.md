@@ -258,7 +258,7 @@ function Cards({ items }: { items: { id: string; title: string }[] }) {
 
 Every utility class works on its own, with no framework or build step, and every class whose value is on a scale reads it from its token: `p-4` is `var(--spacing-4)`, `duration-300` is `var(--duration-300)`. Change a token on a page and its classes follow. Three deliberate exceptions: breakpoints (CSS can't read variables inside `@media`), shadow classes (they write the token's shape out so a color class can recolor it), and `rounded-full` (9999px). Border and divide style classes (`border-dashed`) only change a line that a width class draws, so the system needs no CSS reset.
 
-The palette has 19 color families with 11 shades each (`50`–`950`) plus `white` and `black`, and alias tokens that give colors a job (`bg-brand`, `fg`, `separator`…). Build with the aliases; they change per theme.
+The palette has 19 color families with 11 shades each (`50`–`950`) plus `white` and `black`, and alias tokens that give colors a job (`accent`, `fg`, `separator`…). Build with the aliases; they change per theme.
 
 ## Components
 
@@ -499,7 +499,7 @@ To check a token file of your own (a theme you add, a component's overrides) as 
 
 ### In Figma
 
-The Figma variables workflow keeps a Figma file's variables in step with the tokens: three collections (Serupa palette, Serupa themes with a mode per theme, Serupa scales), each variable named by its path (`spacing/spacing-4`) with its description and its CSS variable as the code syntax Dev Mode shows. It runs on `main` when the tokens change, once the repository has a `FIGMA_TOKEN` (with the `file_variables:read` and `file_variables:write` scopes) and a `FIGMA_FILE` secret; Figma's Variables REST API needs an Enterprise plan. `node tools/tokens/figma-variables.mjs` shows what it would send.
+`node tools/tokens/figma-variables.mjs --send` puts the tokens in a Figma file as variables: three collections (Serupa palette, Serupa themes with a mode per theme, Serupa scales), each variable named by its path (`spacing/spacing-4`) with its description and its CSS variable as the code syntax Dev Mode shows. Run it yourself with `FIGMA_TOKEN` (with the `file_variables:read` and `file_variables:write` scopes) and `FIGMA_FILE` set; Figma's Variables REST API needs an Enterprise plan. Without `--send` it shows what it would send.
 
 ## Tokens for native apps
 
@@ -569,7 +569,7 @@ Or install the skill with the `skills` command, `npx skills add dsgn-space/serup
 
 ## Browser support
 
-Current Chrome, Edge, Safari and Firefox. The tests run in Chromium, and the cross-browser test (`tools/test/compat.mjs`) runs the system in Safari's engine (WebKit) or Firefox and compares every utility class and the behavior of `base.css`, `theme.js`, responsive classes and Button with Chromium. A few classes depend on newer CSS that not every browser has yet; they do nothing where it's missing:
+Current Chrome, Edge, Safari and Firefox. The tests run in Chromium, and every night in Firefox and WebKit (Safari's engine) too, with the pictures of each kept apart. A few classes depend on newer CSS that not every browser has yet; they do nothing where it's missing:
 
 | Classes | Where they don't work yet |
 | --- | --- |
@@ -598,7 +598,7 @@ The source is in `src/`: one folder per component in `src/components/<Name>/` (t
 
 `npm run new-component -- <Name> --group <Storybook group>` starts one: it writes the folder with every file the contract asks for, already wired to the tokens, the layers and the docs, plus its server-render case, and marks each place that needs your words `TODO(new-component)` (the contract check fails while one is left), then prints the remaining steps. A new component lives in its own folder and nothing else needs a line for it: its `index.ts` says what the package exports, its words go in its `labels.ts` (with the Indonesian), and `tools/build/registry.mjs` builds the export list, the CSS import list and the label sets from the folders into `src/generated/` (not committed). Its stylesheet joins `components.css` after the ones listed in `src/styles/cascade.txt`; list it there only when it must come before another component's styles. Its server-render case is `tools/test/ssr/<Name>.mjs`, and `node tools/test/api.mjs --update` writes its `tools/test/baseline-api/<Name>.d.ts`, and `node tools/test/size.mjs --update <Name>` its size budgets, `tools/test/baseline-size/<Name>.json`. So two pull requests that add or change different components don't conflict.
 
-What's coming next, by theme: [ROADMAP.md](ROADMAP.md). How to make a change, and a new component, step by step: [CONTRIBUTING.md](CONTRIBUTING.md). `tools/` holds the build, the test suite, the design tokens export, the release script and the CSS trimmer; see `tools/README.md`. Run `npm test` before publishing a change; it builds first. It checks the package (every export exists, the components render on the server, the types), audits the foundation (every value reads its token, fallbacks match, contrast in every theme, one version everywhere, nothing loads from outside), checks the design tokens export and builds it through Style Dictionary, compares every utility class (its count is in `tools/README.md`) and every Storybook story with saved screenshots, tests Button's behavior, the custom icon build and the page groundwork, and opens every Storybook story and page, checking each story against WCAG 2.2 AA in every theme. The documentation is Storybook: `npm run storybook`. Add `--compat safari` (or `firefox`, `webkitgtk`) to compare another browser engine. Products don't need `tools/`.
+What's coming next, by theme: [ROADMAP.md](ROADMAP.md). How to make a change, and a new component, step by step: [CONTRIBUTING.md](CONTRIBUTING.md). `tools/` holds the build, the test suite, the design tokens export, the release script and the CSS trimmer; see `tools/README.md`. Run `npm test` before publishing a change; it builds first. It checks the package (every export exists, the components render on the server, the types), audits the foundation (every value reads its token, fallbacks match, contrast in every theme, one version everywhere, nothing loads from outside), checks the design tokens export and builds it through Style Dictionary, compares every utility class (its count is in `tools/README.md`) and every Storybook story with saved screenshots, tests Button's behavior, the custom icon build and the page groundwork, and opens every Storybook story and page, checking each story against WCAG 2.2 AA in every theme. The documentation is Storybook: `npm run storybook`.. Products don't need `tools/`.
 
 ## Credits
 

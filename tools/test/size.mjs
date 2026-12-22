@@ -6,7 +6,8 @@
 //   node tools/test/size.mjs --update Name --only alone    raise that one budget only
 //   node tools/test/size.mjs --update Name --exact   set Name.json from what it weighs now, lower too, and remove
 //                                             its raise files
-//   node tools/test/size.mjs --fold           fold every raise file into its Name.json (the Release pull request)
+//   node tools/test/size.mjs --fold           fold every raise file into its Name.json, and the shared ones into
+//                                             baseline-size-shared/released.json (the Release pull request)
 //   node tools/test/size.mjs --raise-shared "what grew"   raise each shared line that is over (a total, LABELS,
 //                                             STARTER) in tools/test/baseline-size-shared/<branch>.json
 //   node tools/test/size.mjs --json size.json --previous last.json   and compare with last night's (nightly, below)
@@ -93,6 +94,32 @@ const NO_SPLIT = 505;
 
 const DIR = path.join(HERE, 'baseline-size');
 const COMP = path.join(PROJECT, 'src', 'components');
+const SHARED_DIR = path.join(HERE, 'baseline-size-shared'), RELEASED = 'released.json';
+const sharedFiles = () => (fs.existsSync(SHARED_DIR) ? fs.readdirSync(SHARED_DIR).filter((f) => /^[\w-]+\.json$/.test(f)) : []);
+// --fold first: it reads only the budget files, so the Release pull request runs it without a build.
+const sizeFiles = () => (fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => SIZE_FILE.test(f)) : []);
+const readSize = (f) => [f, JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'))];
+const raisesOf = (n) => sizeFiles().filter((f) => SIZE_FILE.exec(f)[1] === n && SIZE_FILE.exec(f)[2]);
+const write = (f, b) => fs.writeFileSync(path.join(DIR, f), JSON.stringify(b, null, 2) + '\n');
+if (process.argv.includes('--fold')) {
+  const all = sizeBudgets(sizeFiles().map(readSize));
+  const folded = [...new Set(sizeFiles().filter((f) => SIZE_FILE.exec(f)[2]).map((f) => SIZE_FILE.exec(f)[1]))];
+  for (const n of folded) {
+    const { alone, share, css } = all[n];
+    write(`${n}.json`, { alone, share, css });
+    for (const f of raisesOf(n)) fs.rmSync(path.join(DIR, f));
+  }
+  // The shared raises add up, so they fold into one file that holds each line's sum. What each one grew stays in git.
+  const shared = sharedFiles();
+  if (shared.some((f) => f !== RELEASED)) {
+    const raises = shared.map((f) => JSON.parse(fs.readFileSync(path.join(SHARED_DIR, f), 'utf8')));
+    const lines = [...new Set(raises.flatMap((r) => Object.keys(r)))].sort();
+    for (const f of shared) fs.rmSync(path.join(SHARED_DIR, f));
+    fs.writeFileSync(path.join(SHARED_DIR, RELEASED), JSON.stringify(Object.fromEntries(lines.map((l) => [l, [sharedRaise(raises, l), 'the raises of every release so far, folded']])), null, 2) + '\n');
+  }
+  console.log(folded.length ? `Folded the raises of ${folded.join(', ')}` : 'No raise files');
+  process.exit(0);
+}
 const folders = fs.readdirSync(COMP).filter((n) => fs.statSync(path.join(COMP, n)).isDirectory()).sort();
 const KEYS = ['alone', 'share', 'css'];
 // "share" is the difference of two gzipped builds, so it moves when any other code changes: one unrelated edit
@@ -144,27 +171,10 @@ const budgetFile = (n) => path.join(DIR, `${n}.json`);
 // own tools/test/baseline-size-shared/<branch>.json, { "<line>": [KiB added, "what grew, dated"] }, rather than editing
 // the line every such pull request edited (16 Nov 2026: #2067, #2074, #2078 and #2081 each conflicted on STARTER or
 // serupa.iife.js and waited for a merge of main). The raises add up: each file is its own pull request's growth.
-const SHARED_DIR = path.join(HERE, 'baseline-size-shared');
-const sharedFiles = () => (fs.existsSync(SHARED_DIR) ? fs.readdirSync(SHARED_DIR).filter((f) => /^[\w-]+\.json$/.test(f)) : []);
 const sharedRaises = sharedFiles().map((f) => JSON.parse(fs.readFileSync(path.join(SHARED_DIR, f), 'utf8')));
 const raisedBy = (line) => sharedRaise(sharedRaises, line);
 const STARTER_AT = +(STARTER + raisedBy('STARTER')).toFixed(1);
 const LABELS_AT = +(LABELS[0] + raisedBy('LABELS')).toFixed(1);
-const sizeFiles = () => (fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => SIZE_FILE.test(f)) : []);
-const readSize = (f) => [f, JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'))];
-const raisesOf = (n) => sizeFiles().filter((f) => SIZE_FILE.exec(f)[1] === n && SIZE_FILE.exec(f)[2]);
-const write = (f, b) => fs.writeFileSync(path.join(DIR, f), JSON.stringify(b, null, 2) + '\n');
-if (process.argv.includes('--fold')) {
-  const all = sizeBudgets(sizeFiles().map(readSize));
-  const folded = [...new Set(sizeFiles().filter((f) => SIZE_FILE.exec(f)[2]).map((f) => SIZE_FILE.exec(f)[1]))];
-  for (const n of folded) {
-    const { alone, share, css } = all[n];
-    write(`${n}.json`, { alone, share, css });
-    for (const f of raisesOf(n)) fs.rmSync(path.join(DIR, f));
-  }
-  console.log(folded.length ? `Folded the raises of ${folded.join(', ')}` : 'No raise files');
-  process.exit(0);
-}
 const ui = process.argv.indexOf('--update');
 if (ui > 0) {
   const asked = process.argv.slice(ui + 1).filter((a, i, all) => !a.startsWith('-') && all[i - 1] !== '--only');

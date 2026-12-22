@@ -9,7 +9,7 @@ node tools/skill-eval/run.mjs --only sign-in     # some tasks
 node tools/skill-eval/grade.mjs <answers dir>    # grade a folder of <task>.tsx answers again
 ```
 
-`run.mjs` needs the `claude` CLI signed in. The agent runs in an empty folder with no tools, so it has only the prompt and, in one of the two runs, the skill. The answers go to `results/<date>/with/` and `results/<date>/without/` as `<task>.<run>.tsx`, with each run's cost, tokens, time and length in `meta.json` beside them. The two score tables go to `results/<date>.md`. Commit them. Run it again whenever the skill changes.
+`run.mjs` needs the `claude` CLI signed in. The agent runs in an empty folder with no tools, so it has only the prompt and, in one of the two runs, the skill. The answers go to `results/<date>/with/` and `results/<date>/without/` as `<task>.<run>.tsx`, with each run's cost, tokens, time and length in `meta.json` beside them. The two score tables go to `results/<date>.md`. Commit the tables; git ignores the answers, which are the agent's own and only the tables are read later. Run it again whenever the skill changes.
 
 ## The tasks
 
@@ -77,6 +77,6 @@ node tools/skill-eval/agentic.mjs --only sign-in,filters        # some tasks
 node tools/skill-eval/agentic.mjs --grade <app dir>             # grade one app
 ```
 
-Each run takes about a minute and costs about $0.25. The apps' `src/` and each run's `grade.json` go to `results/<date>-agentic/`, and the table goes to `results/<date>-agentic.md`. The tasks are `tasks.json`'s, except the surgical ones, which start from a file. The code-reading grader stays the fast mode.
+Each run takes about a minute and costs about $0.25. The apps' `src/` and each run's `grade.json` go to `results/<date>-agentic/`, and the table goes to `results/<date>-agentic.md`, the one to commit. The tasks are `tasks.json`'s, except the surgical ones, which start from a file. The code-reading grader stays the fast mode.
 
 The first run, 2026-11-06, had five tasks, two runs each way. All 50 checks passed both with and without the skill. That means these checks don't separate the two modes on these tasks: an agent with tools fixes what typecheck and lint report, and the components carry their own accessibility. Harder tasks are what would separate them, such as a page with several widgets or a change to an existing app.

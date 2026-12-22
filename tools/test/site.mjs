@@ -221,7 +221,8 @@ const heldPages = new Map();
 // SERUPA_ONLY (run.mjs --since, a narrowed pull request or queue group): only the pages of the components, blocks and
 // patterns it covers, as Storybook's check does; a change beyond their folders (site/, this check, shared code) leaves
 // it unset and opens every page. Every page took 6 of the checks' 15 minutes in each run (16 Nov).
-const only = onlyComponents();
+// A change to the site's own code (SERUPA_SITE_WHOLE, run.mjs) opens every page, whatever components it also covers.
+const only = process.env.SERUPA_SITE_WHOLE ? null : onlyComponents();
 const opened = only ? pages.filter((p) => only.has(sitePageKey(p.file))) : pages;
 if (only) console.log(`Opening the ${opened.length} of ${pages.length} pages SERUPA_ONLY covers`);
 await inParallel(opened, workers, async (p, w) => {

@@ -33,22 +33,14 @@
   border-radius: var(--segmented-control-indicator-radius, var(--srp-seg-nest, var(--radius-inner))); background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--fill-quaternary)));
   box-shadow: var(--segmented-control-indicator-shadow, var(--elevation-part));
 }
-/* The indicator sits on the selected segment by left and width, which don't animate. A new choice slides it there by
-   clip-path, which the compositor runs (EG1), and which keeps its 1px border and round corners whatever the widths
-   (GL1; scale stretched them): for the slide it covers both segments at once (SegmentedControl.tsx), drawn by two layers,
-   the border's color and, 1px inside it, the surface, each cut to the selection's shape at --srp-seg-l and --srp-seg-r
-   from its ends, and those insets move from the last segment to the new one. Its shadow follows the cut as a
-   drop-shadow meanwhile: the script sets the filter to its resting box-shadow's own layers, so the shadow keeps its
-   strength and tint while it slides rather than coming in once it lands. */
-.srp-segmented__indicator[data-slide] { border-color: transparent; background: transparent; box-shadow: none; }
-.srp-segmented__indicator[data-slide]::before, .srp-segmented__indicator[data-slide]::after {
-  --srp-seg-r1: var(--segmented-control-indicator-radius, var(--srp-seg-nest, var(--radius-inner)));
-  content: ""; position: absolute; inset: calc(var(--spacing-0) - var(--border-width-1));
-  transition: clip-path var(--segmented-control-duration, var(--motion-change-md)) var(--ease-settle);
-}
-.srp-segmented__indicator[data-slide]::before { background: var(--segmented-control-indicator-border, var(--border-subtle)); clip-path: inset(var(--spacing-0) var(--srp-seg-r) var(--spacing-0) var(--srp-seg-l) round var(--srp-seg-r1)); }
-.srp-segmented__indicator[data-slide]::after { background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--fill-quaternary))); clip-path: inset(var(--border-width-1) calc(var(--srp-seg-r) + var(--border-width-1)) var(--border-width-1) calc(var(--srp-seg-l) + var(--border-width-1)) round max(var(--spacing-0), calc(var(--srp-seg-r1) - var(--border-width-1)))); }
-.srp-segmented__indicator[data-flip]::before, .srp-segmented__indicator[data-flip]::after { transition: none; }
+/* The indicator sits on the selected segment by left and width. A new choice slides it there as itself, its own
+   border, fill and shadow all the way, so it looks the same moving as at rest in every engine (a slide drawn by cut
+   layers and a drop-shadow looked darker in Safari): it starts where the last choice was by translate and width, at
+   once (data-flip), and both ease to the new segment (SegmentedControl.tsx). translate runs on the compositor (EG1);
+   width only changes between segments of different widths, and keeps the 1px border and round corners (GL1; scale
+   stretched them). */
+.srp-segmented__indicator[data-slide] { transition: translate var(--segmented-control-duration, var(--motion-change-md)) var(--ease-settle), width var(--segmented-control-duration, var(--motion-change-md)) var(--ease-settle); }
+.srp-segmented__indicator[data-flip] { transition: none; }
 /* Before the script runs, the selected segment carries the indicator's surface itself, so the first paint already
    shows the choice; the indicator takes over in the same place (FC1). */
 .srp-segmented:not(:has(> .srp-segmented__indicator)) .srp-segmented__item:where([data-selected]) {
@@ -82,11 +74,11 @@
 .srp-segmented:where([data-readonly]) .srp-segmented__item { cursor: default; }
 /* Read-only: hovering an unselected segment doesn't brighten it, since a click won't choose it. */
 @media (hover: hover) { .srp-segmented:where([data-readonly]) .srp-segmented__item:not([data-selected]):hover { color: var(--segmented-control-text, var(--fg-secondary)); } }
-.srp-segmented:where([data-disabled]) { --segmented-control-indicator-border: var(--segmented-control-border-disabled, var(--border)); }
+.srp-segmented:where([data-disabled]) { --segmented-control-indicator-border: var(--segmented-control-border-disabled, var(--border-subtle)); }
 .srp-segmented:where([data-disabled]) .srp-segmented__item { color: var(--segmented-control-text-disabled, var(--fg-tertiary)); }
-@media (prefers-reduced-motion: reduce) { .srp-segmented__indicator::before, .srp-segmented__indicator::after, .srp-segmented__item { transition: none; } .srp-segmented .srp-segmented__item:active { scale: none; } }
+@media (prefers-reduced-motion: reduce) { .srp-segmented__indicator[data-slide], .srp-segmented__item { transition: none; } .srp-segmented .srp-segmented__item:active { scale: none; } }
 /* The selected label keeps HighlightText on hover too: the hover color, kept as is, was dark on the dark Highlight. */
-@media (forced-colors: active) { .srp-segmented { outline: var(--outline-width-1) solid CanvasText; outline-offset: calc(var(--spacing-0) - var(--outline-width-1)); } .srp-segmented__indicator[data-slide]::before, .srp-segmented__indicator[data-slide]::after { background: Highlight; } .srp-segmented__indicator, .srp-segmented:not(:has(> .srp-segmented__indicator)) .srp-segmented__item:where([data-selected]) { background: Highlight; border-color: Highlight; } .srp-segmented__item:where([data-selected]) { color: HighlightText; forced-color-adjust: none; } @media (hover: hover) { .srp-segmented__item:where([data-selected]):hover:not(:disabled) { color: HighlightText; } } }
+@media (forced-colors: active) { .srp-segmented { outline: var(--outline-width-1) solid CanvasText; outline-offset: calc(var(--spacing-0) - var(--outline-width-1)); } .srp-segmented__indicator, .srp-segmented:not(:has(> .srp-segmented__indicator)) .srp-segmented__item:where([data-selected]) { background: Highlight; border-color: Highlight; } .srp-segmented__item:where([data-selected]) { color: HighlightText; forced-color-adjust: none; } @media (hover: hover) { .srp-segmented__item:where([data-selected]):hover:not(:disabled) { color: HighlightText; } } }
 /* At least 24px to press (WCAG 2.5.8) without moving anything: when an option is shorter or narrower, a box behind
    it reaches past its edges. The stacking context keeps that box under the content, so the parts keep their hover. */
 .srp-segmented__item { position: relative; isolation: isolate; }

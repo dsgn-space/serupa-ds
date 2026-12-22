@@ -99,7 +99,7 @@
       "label-dim": {
         "$type": "number",
         "$value": 0.65,
-        "$description": "How strong the text variant's words are between shines (keeps 4.5:1 on `surface`)",
+        "$description": "How strong the text variant's words are between shines (keeps 4.5:1 on `bg-raised`)",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--loader-label-dim"

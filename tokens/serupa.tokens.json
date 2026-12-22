@@ -811,7 +811,7 @@
     "bg-sunken": {
       "$type": "color",
       "$value": "{color.zinc-50}",
-      "$description": "Alias. Recessed areas inside the page or a surface: wells, table headers, filled Cards, sidebars (zinc-50 light, black dark). One step below `bg`.",
+      "$description": "Alias. Recessed areas inside the page or a surface: wells, filled Cards, sidebars (zinc-50 light, black dark). One step below `bg`.",
       "$extensions": {
         "com.serupa": {
           "dark": "{black}"
@@ -1017,7 +1017,7 @@
         "hex": "#18181b",
         "alpha": 0.522
       },
-      "$description": "Alias. The quietest text: placeholders, empty-state hints, icons, a field's pressed edge. zinc-900 at 52% in light and zinc-50 at 44% in dark: 3:1 or more on every surface, below 4.5:1 on purpose.",
+      "$description": "Alias. The quietest text: placeholders, empty-state hints, icons, disabled text. zinc-900 at 52% in light and zinc-50 at 44% in dark: 3:1 or more on every surface, below 4.5:1 on purpose.",
       "$extensions": {
         "com.serupa": {
           "dark": "#fafafa70",
@@ -1649,7 +1649,7 @@
         "hex": "#71717a",
         "alpha": 0.2
       },
-      "$description": "Alias. Quiet edges at rest: card-style Checkbox and Radio, swatches. zinc-500 at 20% in light and 28% in dark, the same step as separator, named for an edge.",
+      "$description": "Alias. Quiet edges at rest: the outline Button, card-style Checkbox and Radio, SegmentedControl's selection. zinc-500 at 20% in light and 28% in dark, the same step as separator, named for an edge.",
       "$extensions": {
         "com.serupa": {
           "dark": "#71717a47",
@@ -1672,7 +1672,7 @@
         "hex": "#71717a",
         "alpha": 0.322
       },
-      "$description": "Alias. Control and field edges at rest, outline Badges, Kbd, blockquote bars, connector lines, the chart axis. zinc-500 at 32% in light and 52% in dark. With more contrast, 76% and 88%, 3:1 on the page.",
+      "$description": "Alias. Control and field edges at rest, swatches, outline Badges, Kbd, blockquote bars, connector lines, the chart axis. zinc-500 at 32% in light and 52% in dark. With more contrast, 76% and 88%, 3:1 on the page.",
       "$extensions": {
         "com.serupa": {
           "dark": "#71717a85",
@@ -7438,7 +7438,7 @@
     "focus-ring-width": {
       "$type": "dimension",
       "$value": "{borders.outline-width-2}",
-      "$description": "The focus ring's width: `outline: var(--focus-ring-width) solid var(--focus-ring)`. Every component's focus ring uses it. A third thicker (3px) with more contrast.",
+      "$description": "The focus ring's width: `outline: var(--focus-ring-width) solid var(--fg-accent)`. Every component's focus ring uses it. A third thicker (3px) with more contrast.",
       "$extensions": {
         "com.serupa": {
           "contrastMore": "calc({outline-width-2} + {outline-width-1})"

@@ -67,7 +67,7 @@ Drawn from the `Pill` story.
 
 - `role="tablist"`, `"tab"` and `"tabpanel"`, with `aria-selected`, `aria-controls` and `aria-labelledby` set for you.
 - Only the selected tab is in the Tab order, and the shown panel itself can take focus when it starts with text, so keyboard users always reach the content. A panel that starts with a link, button or field leaves the stop to that, so Tab from the tab lands on it directly; a kept panel of another tab is out of the Tab order. When a controlled `value` matches no tab (a stale link, data still loading), the first enabled tab takes the Tab stop instead, so the list can still be reached.
-- Tab labels keep 4.5:1, and the selected line and pill 3:1 against `surface`, in every theme (`Tabs.test.tsx`). The focus ring sits inside the tab so the scrolling row can't clip it.
+- Tab labels keep 4.5:1, and the selected line and pill 3:1 against `bg-raised`, in every theme (`Tabs.test.tsx`). The focus ring sits inside the tab so the scrolling row can't clip it.
 - The selected line or fill slides from the tab selected before. Pick another tab mid-slide and it turns back from where it is, not from the last tab. With reduced motion it moves at once, and so it does when an arrow, Home or End picks the tab.
 - In forced-colors mode the selected tab is marked in `Highlight`.
 - A closable tab's × is for the pointer and is hidden from screen readers: a tab can't hold a second button. The tab's description says "Press Delete to close." instead (`aria-keyshortcuts="Delete"`). The + after the tabs is a button beside the tab list, with `addLabel` as its visible words.
@@ -92,7 +92,7 @@ Drawn from the `Pill` story.
 | `value` | string | | The selected tab (controlled), with `onValueChange` |
 | `defaultValue` | string | the first enabled tab | The tab selected at first (uncontrolled) |
 | `onValueChange` | `(value) => void` | | Called when a tab is chosen |
-| `variant` | `'line'` \| `'pill'` | `'line'` | A line under the selected tab, or the selected tab filled in `primary` |
+| `variant` | `'line'` \| `'pill'` | `'line'` | A line under the selected tab, or the selected tab filled in `accent` |
 | `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | 32px, 36px or 44px tabs; `lg` has 16px text, to sit beside large fields and buttons and give a touch-sized target |
 | `activation` | `'auto'` \| `'manual'` | `'auto'` | Whether arrow keys also select, or only move (then Enter or Space selects). Use manual when a panel is slow to show |
 | `orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | A row over the panels, or a column beside them (`aria-orientation`, ↑ ↓). The line variant's line moves to the column's end side |

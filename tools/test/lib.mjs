@@ -60,7 +60,7 @@ export function cleanup() { fs.rmSync(path.join(PROJECT, '.test-tmp'), { recursi
 export const LOCALES = ['ar-EG', 'id-ID', 'th', 'ja'];
 
 // Which engine the Playwright suites run in: SERUPA_BROWSER=chromium (default) | firefox | webkit.
-// Baselines are kept per engine (Chromium's are the reference; tools/test/compat.mjs compares engines).
+// Baselines are kept per engine (Chromium's are the reference).
 export const ENGINE = process.env.SERUPA_BROWSER || 'chromium';
 export const suffix = ENGINE === 'chromium' ? '' : '-' + ENGINE;
 /** @param {string[]} [args] extra Chromium switches (other engines ignore them) */
@@ -226,13 +226,17 @@ const NEUTRAL = new RegExp('^(' + [
   String.raw`tools/test/(?!(lib|run|visual|visual-base|storybook|site)\.mjs$)[\w-]+\.mjs`, String.raw`tools/test/baseline-utilities\.json`, String.raw`tools/test/baseline-size-shared/[\w-]+\.json`,
   // The skill eval's tasks and graded apps, the local-check and release tooling, and the notes no story shows
   // (README.md and CHANGELOG.md are shown, in docs/, so they're not here).
-  'tools/skill-eval/.*', String.raw`tools/(ci|setup|tag-release)\.mjs`,
+  'tools/skill-eval/.*', String.raw`tools/(ci|setup)\.mjs`,
   String.raw`(AGENTS|CLAUDE|ROADMAP|SECURITY)\.md`, 'skills/.*',
   // The docs' Markdown that no page shows (the dev warnings' sections, the ADRs, the RFCs: Storybook builds only
   // .mdx, and docs/blocks.tsx imports foundations.md alone); the checks that read them run whole on every MR. A name
   // can hold dots: an RFC is docs/rfcs/21.0.0.md.
   String.raw`docs/(?!foundations\.md$)[\w/-]+(?:\.[\w-]+)*\.md`,
 ].join('|') + ')$');
+// The docs site's own code and the check that opens it: no component's tests, pictures or Storybook pages read them
+// (Storybook reads tools/site/props.mjs alone), so they narrow to no component, and the site check opens every page
+// (SERUPA_SITE_WHOLE, run.mjs). A site-only change took 22 jobs, as many as one to shared code (WASTE-RUNNERS).
+export const SITE_ONLY = /^(?:site\/.+|tools\/test\/site\.mjs|tools\/site\/(?!props\.mjs$)[\w.-]+\.mjs)$/;
 // Pull requests test only what they change (run.mjs --since <ref>); the merge queue and main run everything.
 // The components a list of changed files touches, or null when a file outside the component folders (shared code,
 // tokens, tooling, Storybook's setup) could change any of them. Their tests, API baseline,
@@ -367,7 +371,7 @@ export function affectedComponents(files, { shared = false } = {}) {
     if (m) names.add(m[1]);
     // A tokens file of no folder (its component removed or renamed) can change nothing: test everything to be sure.
     else if (tokens) { const n = folderForKebab(tokens[1]); if (!n) return null; names.add(n); }
-    else if (!NEUTRAL.test(f)) return null;
+    else if (!NEUTRAL.test(f) && !SITE_ONLY.test(f)) return null;
   }
   return names;
 }

@@ -119,6 +119,7 @@ Each is an optional override: set it on the page, a container or one EventCalend
 | `--event-calendar-today` | `fg-accent` | Today's date, in the month and the agenda. |
 | `--event-calendar-border` | `separator` | The lines between days. |
 | `--event-calendar-focus-ring` | `fg-accent` | The focus ring on a day and an event. |
+| `--event-calendar-slot-border` | `fg-accent` | The dashed outline round the hours a drag is choosing. |
 | `--event-calendar-event-bg` | `accent-subtle` | A primary event's fill (other tones use their own subtle color). |
 | `--event-calendar-event-text` | `fg` | An event's time and title (4.5:1 on each tone's fill). |
 | `--event-calendar-event-tone` | `fg-accent` | The bar at the start of an event with no tone. |

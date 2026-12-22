@@ -42,6 +42,16 @@
           }
         }
       },
+      "ring-hover": {
+        "$type": "color",
+        "$value": "{color.fg}",
+        "$description": "The 1px ring around the day under the pointer.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--status-tracker-ring-hover"
+          }
+        }
+      },
       "text": {
         "$type": "color",
         "$value": "{color.fg}",

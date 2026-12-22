@@ -5598,7 +5598,7 @@
     "focus-ring-width": {
       "$type": "dimension",
       "$value": "{borders.outline-width-2}",
-      "$description": "The focus ring's width: `outline: var(--focus-ring-width) solid var(--focus-ring)`. Every component's focus ring uses it. A third thicker (3px) with more contrast.",
+      "$description": "The focus ring's width: `outline: var(--focus-ring-width) solid var(--fg-accent)`. Every component's focus ring uses it. A third thicker (3px) with more contrast.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--focus-ring-width"

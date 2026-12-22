@@ -116,7 +116,7 @@ Each is an optional override: set it on the page, a container or one control. Th
 | `--segmented-control-wash-pressed` | `fg` | The color washed over an unselected segment while it's held down, at layer-pressed strength. The selected one shows no pressed state. |
 | `--segmented-control-focus-ring` | `fg-accent` | A segment's keyboard focus ring. |
 | `--segmented-control-invalid` | `danger` | The outline when invalid (3:1 on the surface). |
-| `--segmented-control-border-disabled` | `border` | Disabled: the edge. |
+| `--segmented-control-border-disabled` | `border-subtle` | The selected segment's outline while the control is disabled: the same faint hairline as at rest. |
 | `--segmented-control-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 
 **Shadow**

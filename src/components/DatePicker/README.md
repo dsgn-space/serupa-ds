@@ -36,7 +36,7 @@ Drawn from the `Disabled` story.
 ## Usage
 
 - Always wrap it in [Field](../Field/README.md) with a label, and put the expected format in the `hint` ("mm/dd/yyyy") for people who type.
-- Set `min`, `max` or `isDateDisabled` rather than rejecting a date after it's entered: blocked days show in `fg-muted` and struck through in the calendar and a blocked typed date puts back the last good value.
+- Set `min`, `max` or `isDateDisabled` rather than rejecting a date after it's entered: blocked days show in `fg-tertiary` and struck through in the calendar and a blocked typed date puts back the last good value.
 - Leave `locale` unset in most products so the format follows the visitor's browser. Set it only when the whole product uses one locale.
 - Use `name` in a plain form: it sends `yyyy-mm-dd`, whatever the display format.
 - Keep a day from an API or database as the plain `"yyyy-mm-dd"` string and pass it as is: `value="2026-10-24"`, and store `iso` from `onValueChange`. `new Date("2026-10-24")` is UTC midnight, which is 23 October anywhere west of Greenwich; DatePicker warns once in the console when it's given such a Date there.
@@ -64,12 +64,12 @@ For "when" (a meeting, a scheduled post, a delivery slot), pair DatePicker with 
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `border`, the calendar button in `fg-muted` |
+| Rest | `fill-quaternary` background, 1px `border`, the calendar button in `fg-tertiary` |
 | Hover | the edge darkens to `border-strong`; an invalid field keeps its `danger` edge; the calendar button under the pointer takes a `fill-secondary` fill, `fill` while pressed |
-| Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
+| Focus | Like Input: the border and a 1px ring hugging it in `fg-accent` (2px in all), and a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the calendar button is off with a plain cursor, so the calendar doesn't open |
-| Disabled | `fill-secondary` background, `border` edge and `fg-muted` at full opacity, `not-allowed` cursor; the calendar button is off and the calendar doesn't open |
+| Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; the calendar button is off and the calendar doesn't open |
 
 ## Behavior
 

@@ -1,7 +1,7 @@
 // Which components a pull request's CI covers (run.mjs --since): only changes inside component, block and pattern folders narrow it,
 // and a component brings the ones that use it. No browser needed.
 //   node tools/test/affected.mjs
-import { affectedComponents, visualScope, touchedComponents, folderForKebab, folderOf, inParallelRetry, RETRY_UP_TO, internalTestsFor, storyWideTests, partWideTests, kebab, scopeFiles, withDependents, inShard, sizeBudgets, sharedRaise, raiseTag, sitePageKey, builtUnchanged, siteUnchanged, report, done } from './lib.mjs';
+import { affectedComponents, visualScope, touchedComponents, folderForKebab, folderOf, inParallelRetry, RETRY_UP_TO, internalTestsFor, storyWideTests, partWideTests, kebab, scopeFiles, withDependents, inShard, sizeBudgets, sharedRaise, raiseTag, sitePageKey, builtUnchanged, siteUnchanged, SITE_ONLY, report, done } from './lib.mjs';
 
 const R = [];
 const t = (name, ok, detail) => R.push({ name, ok: !!ok, detail });
@@ -23,7 +23,12 @@ t('a site page answers to its folder\'s name, a docs page to its file', sitePage
 const wide = storyWideTests();
 t('a narrowed run brings every shared test that walks the covered stories (fieldKinds missed #2483\'s CommandPalette field)', ['fieldKinds', 'forcedColorStates', 'ariaStories', 'propFuzz'].every((f) => wide.includes(`src/internal/${f}.test.tsx`)), wide.join(' '));
 t('and every shared test that goes through the blocks\' and patterns\' stories, when it covers one', ['requiredMarks', 'sectionHeadings', 'appBar'].every((f) => partWideTests().includes(`src/internal/${f}.test.tsx`)), partWideTests().join(' '));
-t('a change to the site check itself opens every page', affectedComponents(['tools/test/site.mjs']) === null, list(affectedComponents(['tools/test/site.mjs'])));
+// The site's own code reaches no component's tests, pictures or Storybook pages: a change to it alone took 22 jobs
+// (WASTE-RUNNERS). The site check still opens every page for it (SERUPA_SITE_WHOLE, run.mjs).
+const siteCode = ['tools/test/site.mjs', 'site/src/Shell.tsx', 'site/content/about.mdx', 'tools/site/head.mjs', 'tools/site/vite.config.mjs'];
+t('a change to the site\'s own code covers no component', affectedComponents(siteCode)?.size === 0, list(affectedComponents(siteCode)));
+t('and opens every page of the site', siteCode.every((f) => SITE_ONLY.test(f)), siteCode.filter((f) => !SITE_ONLY.test(f)).join(', '));
+t('tools/site/props.mjs, which Storybook reads too, tests everything', affectedComponents(['tools/site/props.mjs']) === null && !SITE_ONLY.test('tools/site/props.mjs'));
 t('the shared raise files add up, and a line no file names gets nothing', sharedRaise([{ STARTER: [0.1, 'a'] }, { STARTER: [0.2, 'b'], LABELS: [0.1, 'c'] }, {}], 'STARTER') === 0.3 && sharedRaise([{ STARTER: [0.1, 'a'] }], 'LABELS') === 0, String(sharedRaise([{ STARTER: [0.1, 'a'] }, { STARTER: [0.2, 'b'] }], 'STARTER')));
 t('a shared size raise file covers no component', affectedComponents(['tools/test/baseline-size-shared/claude-fix-x.json'])?.size === 0, list(affectedComponents(['tools/test/baseline-size-shared/claude-fix-x.json'])));
 const raiseFile = affectedComponents(['tools/test/baseline-size/Meter.claude-fix-x.json']);

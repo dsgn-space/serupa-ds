@@ -383,7 +383,7 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.separator}",
+        "$value": "{color.border-subtle}",
         "$description": "A disabled outline or secondary button's border.",
         "$extensions": {
           "com.serupa": {

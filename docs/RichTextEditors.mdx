@@ -76,7 +76,7 @@ Draw the box around the toolbar and the editable area with the field tokens, so 
   color: var(--fg);
 }
 @media (hover: hover) { [data-editor]:hover { border-color: var(--border); } }
-[data-editor]:focus-within { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+[data-editor]:focus-within { outline: var(--focus-ring-width) solid var(--fg-accent); outline-offset: var(--focus-ring-offset); }
 [data-editor] .ProseMirror { min-height: var(--spacing-32); padding: var(--spacing-2) var(--spacing-3); outline: none; }
 [data-editor] .ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--fg-tertiary); float: inline-start; height: 0; pointer-events: none; }
 ```

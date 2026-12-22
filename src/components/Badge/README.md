@@ -76,9 +76,9 @@ Drawn from the `Extras` story.
 
 ### Tones
 
-- **`neutral`** (default): `secondary` fill and `text` (subtle, outlined in the text color at 20% like every subtle badge), `bg-inverse` and `fg-inverse` (solid), `border` and `text` (outline).
-- **`primary`**: the theme's brand color, through the alias colors (`bg-brand-subtle`, `primary`, `fg-on-brand`), so it follows Blue, Violet and Emerald.
-- **Statuses**: `success` (green), `warning` (amber), `danger` (red), `info` (sky), through the status roles (`bg-success-subtle`, `fg-success`, `success`, `fg-on-status` and the same for the others), so a theme or page that sets `--success` or `--danger` moves its badges too.
+- **`neutral`** (default): `fill-tertiary` fill and `fg` (subtle, outlined in the text color at 20% like every subtle badge), `bg-inverse` and `fg-inverse` (solid), `border` and `fg` (outline).
+- **`primary`**: the theme's brand color, through the alias colors (`accent-subtle`, `accent`, `fg-on-accent`), so it follows Blue, Violet and Emerald.
+- **Statuses**: `success` (green), `warning` (amber), `danger` (red), `info` (sky), through the status roles (`success-subtle`, `fg-success`, `success` and the same for the others, with `white` text on the solid fill), so a theme or page that sets `--success` or `--danger` moves its badges too.
 - **Palette**: `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `rose`, for categories and tags.
 
 Palette tones use the fixed palette steps in the Styles table. Status tones use their roles: subtle is the status tint with its text color, solid the status fill with its `on-` color, outline the status text color on a border in the status fill. Solid uses 600 where white text keeps 4.5:1 on it (red, blue, indigo, violet, purple, fuchsia, pink, rose) and 700 for the lighter families. The steps follow the nearest theme: a badge in a dark area nested in a light page takes the dark steps.
@@ -101,9 +101,9 @@ Only a clickable badge (`onClick` or `href`) has hover, focus and active states,
 | --- | --- |
 | Hover | A layer over the fill at 10%: the text color on subtle and outline (and the text moves 30% toward black in light themes, white in dark), black (light) or white (dark) on solid, and black on the bright success and warning solids in dark too. The layer always moves away from the text, so no tone or style loses contrast on hover |
 | Active (pressed) | The same layer at 15% |
-| Focus | Keyboard focus only: a 2px `focus-ring` outline 2px out, like Button. The gap is transparent, and forced-colors mode draws it too |
+| Focus | Keyboard focus only: a 2px `fg-accent` outline 2px out, like Button. The gap is transparent, and forced-colors mode draws it too |
 | Loading | Any badge: a 12px ring in the text color, centered over the hidden content; the badge keeps its width and colors |
-| Disabled | A disabled clickable badge: `fill-secondary` fill, `border` edge and `fg-muted` label at full opacity, `not-allowed` cursor, no layer |
+| Disabled | A disabled clickable badge: `fill-secondary` fill, `border` edge and `fg-tertiary` label at full opacity, `not-allowed` cursor, no layer |
 
 ## Behavior
 

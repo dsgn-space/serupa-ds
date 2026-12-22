@@ -56,15 +56,15 @@ Drawn from the `LongLabel` story.
 
 | State | Look |
 | --- | --- |
-| Off | A `track` track (the light gray Apple uses), a white thumb at the start, with the `elevation-part` shadow and no edge, as Apple's, in every theme |
-| On | A `primary` track with no edge, the white thumb at the end |
-| Hover | `fill` off, `bg-brand-hover` on |
-| Pressed | One step past hover: `fill` off, `bg-brand-pressed` on. The thumb stretches 4px toward the middle as one pill, and its icon hides until it's let go |
-| Focus | From the keyboard: a 2px `focus-ring` outline 2px out (`focus-ring-width`, `focus-ring-offset`), like Button. The gap is transparent, so it reads on any background, and forced-colors mode draws it too |
-| Invalid | A 2px `bg-danger` edge around the outside of the track, on or off, and a `danger` focus ring |
+| Off | A `fill` track (the light gray Apple uses), a white thumb at the start, with the `elevation-part` shadow and no edge, as Apple's, in every theme |
+| On | An `accent` track with no edge, the white thumb at the end |
+| Hover | `fill-secondary` laid over the track off, `accent` at 88% on |
+| Pressed | One step past hover: `fill` laid over the track off, `accent` at 76% on. The thumb stretches 4px toward the middle as one pill, and its icon hides until it's let go |
+| Focus | From the keyboard: a 2px `fg-accent` outline 2px out (`focus-ring-width`, `focus-ring-offset`), like Button. The gap is transparent, so it reads on any background, and forced-colors mode draws it too |
+| Invalid | A 2px `danger` edge around the outside of the track, on or off, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover change |
-| Pending | A small `primary` ring turns on the thumb (3:1 on the thumb, on or off), with a `progress` cursor and no hover change |
-| Disabled | Neutral colors at full opacity: a `fill-secondary` track in a `border` edge, a `fg-muted` thumb and label, and a `not-allowed` cursor; also inside a disabled fieldset |
+| Pending | A small `fg-accent` ring turns on the thumb (3:1 on the thumb, on or off), with a `progress` cursor and no hover change |
+| Disabled | Neutral colors at full opacity: a `fill-secondary` track in a `border` edge, a `fg-tertiary` thumb and label, and a `not-allowed` cursor; also inside a disabled fieldset |
 
 The thumb slides in 100ms (`motion-press`, `ease-move`: feedback for a toggle takes 100ms or less) and jumps with `prefers-reduced-motion`. It follows the text direction: in right-to-left pages it starts on the right.
 

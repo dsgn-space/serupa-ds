@@ -18,6 +18,7 @@ import { createHash } from 'node:crypto';
 import { isLatest, previousTag } from './release-screenshots.mjs';
 import { diffRefs, releaseNotes } from './api-diff.mjs';
 import { releaseKits } from './release-kits.mjs';
+import { forRelease, repoUrl } from './changelog.mjs';
 
 const P = path.resolve(import.meta.dirname, '..');
 const run = (cmd, args, opts = {}) => (execFileSync(cmd, args, { cwd: P, encoding: 'utf8', ...opts }) ?? '').trim();   // null when stdio is inherited
@@ -73,7 +74,9 @@ if (tagged) {
   const who = named ? [] : ['-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com'];
   run('git', ['checkout', '--detach', '--quiet']);
   fs.writeFileSync(path.join(P, 'package.json'), JSON.stringify(prebuilt, null, 2) + '\n');
-  run('git', ['add', '--force', 'dist', 'package.json']);
+  // The changelog of this major only; the whole one stays on main (tools/changelog.mjs).
+  fs.writeFileSync(path.join(P, 'CHANGELOG.md'), forRelease(log, pkg.version, repoUrl(P)));
+  run('git', ['add', '--force', 'dist', 'package.json', 'CHANGELOG.md']);
   run('git', [...who, 'commit', '--quiet', '-m', `Release ${tag} (prebuilt)`]);
 }
 const tarball = path.join(P, run('npm', ['pack', '--silent']).split('\n').pop());

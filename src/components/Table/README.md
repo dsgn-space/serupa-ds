@@ -186,7 +186,7 @@ Each is an optional override: set it on the page, a container or one table's fra
 | `--table-border` | `separator` | The frame and the lines between rows. |
 | `--table-header-bg` | `fill-tertiary` | The header row's background, laid over the table's own so a sticky header stays opaque: zinc-50 on white, a step lighter in dark. |
 | `--table-header-text` | `fg-secondary` | Header text (4.5:1 on header-bg). |
-| `--table-avatar-bg-shaded` | `fill` | An Avatar's fill in a hovered, striped or selected row: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade. |
+| `--table-avatar-bg-shaded` | `fill` | An Avatar's fill in a hovered, striped or selected row: one step up, since `fill-secondary`, its usual fill, is the same as the shade. |
 | `--table-row-bg-hover` | `fill-secondary` | A body row on hover (muted text keeps 4.5:1). |
 | `--table-row-bg-striped` | `fill-tertiary` | Every other body row when striped: the quiet large-area fill, a step under hover, the same fill as the header. |
 | `--table-row-bg-pressed` | `fill` | A linked row's background while it is held down, a step past its hover, as a List row's. |

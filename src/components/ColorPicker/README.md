@@ -50,8 +50,8 @@ Drawn from the `ContrastCheck` story.
 | State | Look |
 | --- | --- |
 | Rest | Round swatches, each with a thin inset `border` edge (a soft line by design, 1.5:1 or more on the page), so white shows on white and black on black |
-| Picked | A `primary` ring outside the swatch and a check in white or black, whichever stands out on it |
-| Focus | A `focus-ring` outline around the swatch |
+| Picked | A `fg-accent` ring outside the swatch and a check in white or black, whichever stands out on it |
+| Focus | A `fg-accent` outline around the swatch |
 | Invalid | Every swatch's edge turns into a 2px `danger` one, as a field's border does |
 | Read-only | As at rest, with a plain cursor; nothing can be picked |
 | Disabled | The whole picker faded to 50% (`--color-picker-disabled-opacity`), with a `not-allowed` cursor |

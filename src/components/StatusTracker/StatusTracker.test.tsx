@@ -98,7 +98,10 @@ describe('StatusTracker', () => {
 
   test('pointing at a bar shows its day in the caption', async () => {
     await render(<Days />);
+    // The ring round the day pointed at has its own color: recoloring the caption leaves it alone.
+    bar(47).parentElement!.style.setProperty('--status-tracker-text', 'rgb(1, 2, 3)');
     await userEvent.hover(bar(47));
+    expect(css(bar(47)).boxShadow).not.toContain('rgb(1, 2, 3)');
     await expect.element(page.getByText('Sep 25, 2026: Down. Outage, 42 minutes', { exact: true })).toBeVisible();
   });
 
