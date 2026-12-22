@@ -147,6 +147,15 @@ function useLoaded<T>(load: () => Promise<T>): T | null {
   }, [load]);
   return data;
 }
+/** A long list folded under a line, drawn when it is first opened: folded, its hundreds of lines still cost a phone
+ * the time to draw them. */
+function Folded({ summary, children }: { summary: string; children: () => React.ReactNode }) {
+  const [opened, setOpened] = React.useState(false);
+  return <details onToggle={(e) => { if (e.currentTarget.open) setOpened(true); }}>
+    <summary>{summary}</summary>
+    {opened && children()}
+  </details>;
+}
 const loadChangelog = () => import('../CHANGELOG.md?raw').then((m) => m.default);
 // A component's test names and its changelog entries, one small file a component (tools/build/registry.mjs): its page
 // loads that, not every component's tests and the whole changelog.
@@ -174,10 +183,7 @@ export function ComponentChanges({ name }: { name: string }) {
     <h2 id={`changes-${name}`}>Changes</h2>
     <p>The entries of the <a href="?path=/docs/changelog--docs">changelog</a> that name {name}, newest first.</p>
     <Markdown>{relink(md(all.slice(0, SHOWN)))}</Markdown>
-    {all.length > SHOWN && <details>
-      <summary>Earlier changes ({all.length - SHOWN})</summary>
-      <Markdown>{relink(md(all.slice(SHOWN)))}</Markdown>
-    </details>}
+    {all.length > SHOWN && <Folded summary={`Earlier changes (${all.length - SHOWN})`}>{() => <Markdown>{relink(md(all.slice(SHOWN)))}</Markdown>}</Folded>}
   </section>;
 }
 
@@ -194,13 +200,12 @@ export function TestedBehavior({ name }: { name: string }) {
   return <section className="sb-tested" aria-labelledby={`tested-${name}`}>
     <h2 id={`tested-${name}`}>What the tests check</h2>
     <p>{count} {count === 1 ? 'test' : 'tests'} in <code>{name}.test.tsx</code> run in Chromium on every pull request that changes it, and in Firefox and WebKit every night. Besides these, every story is checked with axe in every theme, at 200% text, with wider text spacing and at 320px wide, and compared with its screenshots.</p>
-    <details>
-      <summary>Every test, by name</summary>
-      {groups.map((g, i) => <React.Fragment key={i}>
+    <Folded summary="Every test, by name">
+      {() => groups.map((g, i) => <React.Fragment key={i}>
         {groups.length > 1 && <h3>{plainName(g.group)}</h3>}
         <ul>{g.tests.map((t, j) => <li key={j}>{plainName(t)}</li>)}</ul>
       </React.Fragment>)}
-    </details>
+    </Folded>
   </section>;
 }
 

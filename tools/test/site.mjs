@@ -519,6 +519,32 @@ await inParallel(opened, workers, async (p, w) => {
   t('the search reopens on the last one, selected, whichever page its result opened', !kept.length, kept.join('; '));
 }
 
+// On a phone a docs page holds what the phone shows: the closed search and drawer hold no list, and the list a wide
+// window has beside the content is let go of. All three were drawn in every page, hidden, more than half of its
+// elements, and a phone took seconds to bring them to life (/components/datagrid, 22 Dec 2026). Each comes when asked for.
+{
+  const context = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e).split('\n')[0]));
+  await openUrl(page, base + '/components/datagrid'); await ready(page, true);
+  await page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
+  const hidden = await page.evaluate(() => ({ side: document.querySelectorAll('.site-side *').length, drawer: document.querySelectorAll('.site-browse dialog a').length, search: document.querySelectorAll('.srp-command-palette [role=option]').length }));
+  t('/components/datagrid on a phone holds no hidden page lists', !hidden.side && !hidden.drawer && !hidden.search, JSON.stringify(hidden));
+  await page.locator('.site-browse > button').click();
+  const link = page.locator('.site-browse dialog').getByRole('link', { name: 'Table', exact: true });
+  const went = await link.click({ timeout: 5000 }).then(() => page.waitForURL(/\/components\/table$/, { timeout: 5000 })).then(() => '', (e) => String(e.message).split('\n')[0]);
+  t('on a phone the section\'s drawer lists its pages and opens one', !went, went);
+  // Turned or widened past the breakpoint, the list is there beside the content.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const beside = await page.locator('.site-side').getByRole('link', { name: 'DataGrid', exact: true }).waitFor({ timeout: 5000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
+  t('widened, the page has its section\'s list beside it', !beside, beside);
+  // The site's own pages load when someone goes to one.
+  const story = await page.locator('.site-footer').getByRole('link', { name: 'The story' }).click({ timeout: 5000 }).then(() => page.waitForFunction(() => /story/i.test(document.querySelector('main h1')?.textContent ?? ''), null, { timeout: 10000 })).then(() => '', (e) => String(e.message).split('\n')[0]);
+  t('a link from a docs page opens the story', !story && !errors.length, story || errors.join('; '));
+  await context.close();
+}
+
 // Printed, a component's page is its guide: the screen's controls (search, the theme switches, the section list,
 // "On this page", each example's Show code and the guide's Copy for AI) are left out, and the bar's links wrap
 // instead of running under each other on the narrower page.
