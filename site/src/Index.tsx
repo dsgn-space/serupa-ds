@@ -9,7 +9,7 @@ import { SearchInput } from '../../src/components/SearchInput/SearchInput';
 import { pageLanguage } from './language';
 import { COUNT, pagesOf, type NavSection, type Page } from './pages';
 import { Shell } from './Shell';
-import { say, translated } from './words';
+import { englishProps, say } from './words';
 import { loadStories, StoryView, type StoryEntry } from './stories';
 
 const STATUS = { alpha: 'warning', beta: 'info', deprecated: 'danger' } as const;
@@ -83,7 +83,7 @@ function Preview({ file }: { file: string }) {
 }
 
 export function PageCard({ page, headingLevel = 3 }: { page: Page; headingLevel?: 2 | 3 }) {
-  return <Card as="li" href={page.path} className="site-card">
+  return <Card as="li" href={page.path} className="site-card" {...englishProps()}>
     {page.component && page.stories && <Preview file={page.stories} />}
     {/* The status sits beside the name, not in the header's action column, which would hold the summary to a
         narrower column for the card's whole height. */}
@@ -115,7 +115,7 @@ export function Index({ section }: { section: NavSection }) {
       </div>}
       {groups.map((g) => <section key={g.title} aria-label={say(g.title || section.label)} className="site-index__group">
         {g.title && <Heading level={2} className="site-h site-h2">{say(g.title)}</Heading>}
-        <ul className="site-grid" role="list" lang={translated() ? 'en' : undefined}>{g.pages.map((p) => <PageCard key={p.path} page={p} headingLevel={g.title ? 3 : 2} />)}</ul>
+        <ul className="site-grid" role="list" lang={englishProps().lang}>{g.pages.map((p) => <PageCard key={p.path} page={p} headingLevel={g.title ? 3 : 2} />)}</ul>
       </section>)}
       {!groups.length && <EmptyState announce icon="search_off" title={say('Nothing matches “{query}”', { query })} description={say(section.label === 'Components' ? 'Try a shorter word, or what the component does.' : 'Try a shorter word, or what it’s for.')} />}
     </div>

@@ -28,7 +28,7 @@
 @media (min-width: 64rem) {
   .site-body[data-aside] { grid-template-columns: minmax(0, 1fr) var(--spacing-12); }
   .site-body[data-side][data-aside] { grid-template-columns: 17rem minmax(0, 1fr) var(--spacing-12); }
-  .site-aside { display: block; position: sticky; z-index: var(--z-10); inset-block-start: var(--srp-navbar-offset, 0px); align-self: start; padding: var(--spacing-12) var(--spacing-6) var(--spacing-8) 0; }
+  .site-aside { display: block; position: sticky; z-index: var(--z-10); inset-block-start: var(--srp-navbar-offset, 0px); align-self: start; padding-block: var(--spacing-12) var(--spacing-8); padding-inline-end: var(--spacing-6); }
   .site-body[data-aside] .site-main { padding-inline-end: var(--spacing-6); }
   /* A long page's list stays inside the window and scrolls there: the rail keeps this much of the window clear, here
      the bar above the strip, the strip's own padding and a margin below. */
@@ -47,6 +47,17 @@
    tracking of large Latin titles comes off, and a title breaks between phrases where the browser can tell them apart. */
 :root:lang(ja) { --font-sans: Inter, "Inter Fallback", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; }
 :lang(ja) { line-break: strict; }
+/* Arabic letters join, so nothing sets them apart. */
+.site :lang(ar) { letter-spacing: normal; }
+/* A search result's summary is in English: its full stop stays at its end, and it starts where the page's name does. */
+.srp-command-palette__description:dir(rtl) { unicode-bidi: plaintext; text-align: right; }
+/* Arabic and Japanese take taller lines (tokens.css). English inside such a page has its own back, or a large title
+   comes apart. */
+.site [lang|="en"] {
+  --text-xs--line-height: 1.3333; --text-sm--line-height: 1.4286; --text-base--line-height: 1.5; --text-lg--line-height: 1.5556; --text-xl--line-height: 1.4;
+  --text-2xl--line-height: 1.3333; --text-3xl--line-height: 1.2; --text-4xl--line-height: 1.1111; --text-5xl--line-height: 1;
+  --text-6xl--line-height: 1; --text-7xl--line-height: 1; --text-8xl--line-height: 1;
+}
 :is(.site-h1, .site-h2, .site-h3, .site-hero__title):lang(ja) { letter-spacing: normal; word-break: auto-phrase; }
 
 /* ── A page's text ─────────────────────────────────────────────────────────────────────────────────────────── */
@@ -185,9 +196,9 @@ ol.site-list { list-style: decimal; }
 .site-card .srp-card__description { grid-column: 1 / -1; }
 .site-card__preview { position: relative; block-size: var(--spacing-36); margin: calc(var(--card-padding-md, var(--spacing-5)) * -1) calc(var(--card-padding-md, var(--spacing-5)) * -1) 0; overflow: hidden; border-block-end: 1px solid var(--separator); border-start-start-radius: inherit; border-start-end-radius: inherit; background: var(--bg-sunken); pointer-events: none; user-select: none; }
 .site-card__stage { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; display: flex; flex-direction: column; align-items: safe center; inline-size: 22rem; translate: -50% -50%; scale: var(--site-preview-scale, 1); }
-[dir="rtl"] .site-card__stage { translate: 50% -50%; }
+.site-card__stage:dir(rtl) { translate: 50% -50%; }
 .site-card__stage[data-tall] { inset-block-start: var(--spacing-3); overflow: hidden; translate: -50% 0; transform-origin: 50% 0; }
-[dir="rtl"] .site-card__stage[data-tall] { translate: 50% 0; }
+.site-card__stage[data-tall]:dir(rtl) { translate: 50% 0; }
 /* The room a story keeps around a field or a button for its menu, card, tooltip or tour step to open into (a minimum
    height or padding on the plain frame around it, inline or as a utility class) holds nothing in a picture, where
    nothing opens: what's drawn keeps its size, not shrunk to fit the room. A frame that's only room fits what it holds,
@@ -262,7 +273,7 @@ ol.site-list { list-style: decimal; }
 .site-screen__address { flex: auto; min-inline-size: 0; padding: var(--spacing-px) var(--spacing-3); border-radius: var(--radius-pill); background: var(--bg-raised); color: var(--fg-secondary); font-size: var(--text-xs); line-height: var(--text-xs--line-height); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .site-screen__view { overflow: hidden; }
 .site-screen__page { display: block; border: 0; transform-origin: 0 0; background: var(--bg-sunken); }
-[dir="rtl"] .site-screen__page { transform-origin: 100% 0; }
+.site-screen__page:dir(rtl) { transform-origin: 100% 0; }
 .site-frame { min-block-size: 100dvh; background: var(--bg); color: var(--fg); }
 
 /* ── The showcase and the themes page ────────────────────────────────────────────────────────────────────────── */

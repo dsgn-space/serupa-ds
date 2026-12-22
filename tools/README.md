@@ -390,7 +390,7 @@ The site has four pages of its own, which show the system rather than document i
 
 `tools/site/vite.config.mjs` is the build. `site/src/` holds the frame (`Shell.tsx`), the page (`Doc.tsx`), the indexes, the front page and the styles (`site.css`, tokens only).
 
-**Languages.** Every page is at three addresses: `/components`, `/id/components` and `/ja/components` (`site/src/site-languages.json`). The site's own words are written in English in the code, `say('Search')`, and translated in `site/content/id.json` and `ja.json`, which also hold the words people type to find a page. A page given `<Shell english>` has no translation yet: it shows in English with a note, and search engines are pointed to its English address. To add a language, list it, add its file, and `node tools/test/site.mjs` names each phrase it misses.
+**Languages.** Every page is at four addresses: `/components`, `/id/components`, `/ja/components` and `/ar/components`, which reads right to left (`site/src/site-languages.json`). The site's own words are written in English in the code, `say('Search')`, and translated in `site/content/id.json`, `ja.json` and `ar.json`, which also hold the words people type to find a page. A page given `<Shell english>` has no translation yet: it shows in English with a note, and search engines are pointed to its English address. To add a language, list it (with `"dir": "rtl"` if it reads right to left), add its file, and `node tools/test/site.mjs` names each phrase it misses.
 
 ### Going live
 

@@ -766,18 +766,19 @@ if (!only || only.has('Accordion')) {
   await context.close();
 }
 
-// The site in its other languages, at /id and /ja: the frame, the section pages and the examples speak it, a docs page
+// The site in its other languages, at /id, /ja and /ar (right to left): the frame, the section pages and the examples speak it, a docs page
 // says it's still in English and is marked so, links stay in the language, and the search finds a page by the words
-// people type there, in Japanese with no spaces between them (site/src/words.ts, search.ts).
-for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diterjemahkan', 'pilih tanggal', 'DatePicker'], ['ja', 'コンポーネント', '翻訳されていない', '日付を選ぶ', 'DatePicker']]) {
+// people type there, in Japanese with no spaces between them and in Arabic with "the" written onto the word (site/src/words.ts, search.ts).
+for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diterjemahkan', 'pilih tanggal', 'DatePicker'], ['ja', 'コンポーネント', '翻訳されていない', '日付を選ぶ', 'DatePicker'], ['ar', 'المكونات', 'لم تُترجم', 'اختيار تاريخ', 'DatePicker']]) {
+  const direction = LANGUAGES.find((l) => l.id === id)?.dir ?? 'ltr';
   const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e).split('\n')[0]));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().split('\n')[0]); });
   await openUrl(page, `${base}/${id}/components`); await ready(page, false);
-  const index = await page.evaluate(() => ({ lang: document.documentElement.lang, h1: document.querySelector('main h1')?.textContent, title: document.title }));
-  t(`/${id}/components is in its language`, index.lang === id && index.h1 === section && index.title === titles.get(`/${id}/components`), JSON.stringify(index));
+  const index = await page.evaluate(() => ({ lang: document.documentElement.lang, dir: getComputedStyle(document.documentElement).direction, card: getComputedStyle(document.querySelector('.site-card .srp-card__description')).direction, h1: document.querySelector('main h1')?.textContent, title: document.title }));
+  t(`/${id}/components is in its language and reads its way, its cards' English left to right`, index.lang === id && index.dir === direction && index.card === 'ltr' && index.h1 === section && index.title === titles.get(`/${id}/components`), JSON.stringify(index));
   await page.locator('.site-search').click();
   await page.keyboard.type(query); await page.waitForTimeout(200);
   const first = await page.evaluate(() => document.querySelector('[role="option"]')?.textContent ?? '');
@@ -786,11 +787,14 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
   const went = await page.waitForURL(`${base}/${id}/components/datepicker`, { timeout: 5000 }).then(() => ready(page, true)).catch((e) => String(e.message).split('\n')[0]);
   await page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
   const doc = await page.evaluate(() => ({
-    note: document.querySelector('.site-untranslated')?.textContent ?? '', article: document.querySelector('#article')?.closest('[lang]')?.getAttribute('lang'),
+    note: document.querySelector('.site-untranslated')?.textContent ?? '', article: document.querySelector('#article')?.closest('[lang]')?.getAttribute('lang'), reads: getComputedStyle(document.querySelector('#article')).direction,
     example: document.querySelector('#article .site-demo__stage')?.getAttribute('lang'),
-    out: [...document.querySelectorAll('.site a[href^="/"]')].filter((a) => !a.closest('[data-site-demo]')).map((a) => a.getAttribute('href')).filter((h) => !/^\/(id|ja)(\/|$)/.test(h ?? '')),
+    out: [...document.querySelectorAll('.site a[href^="/"]')].filter((a) => !a.closest('[data-site-demo]')).map((a) => a.getAttribute('href')).filter((h) => !/^\/(id|ja|ar)(\/|$)/.test(h ?? '')),
   }));
-  t(`/${id}/components/datepicker says it's in English, and its examples speak ${id}`, !went && doc.note.includes(note) && doc.article === 'en' && doc.example === id, went || JSON.stringify({ ...doc, out: undefined }));
+  t(`/${id}/components/datepicker says it's in English, and its examples speak ${id}`, !went && doc.note.includes(note) && doc.article === 'en' && doc.reads === 'ltr' && doc.example === id, went || JSON.stringify({ ...doc, out: undefined }));
+  await openUrl(page, `${base}/${id}`); await ready(page, false);
+  const title = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('main h1')); return parseFloat(s.lineHeight) / parseFloat(s.fontSize); });
+  t(`/${id}: a large English title keeps English line spacing`, title < 1.2, `its lines are ${title} times its size apart`);
   t(`/${id}/components/datepicker: its links stay in the language`, !doc.out.length, [...new Set(doc.out)].slice(0, 6).join(', '));
   await page.setViewportSize({ width: 320, height: 640 });
   for (const at of ['', '/components', '/showcase', '/themes', '/components/datepicker']) {
