@@ -11,6 +11,7 @@ import type { StoryEntry } from './stories';
 import { takeOver } from './drawn';
 import { Frame, frameEntry } from './Frame';
 import { Home } from './Home';
+import { DraftA, DraftB, DraftC } from './draft/Drafts';
 import { Index } from './Index';
 import { pageAt, sections } from './pages';
 import { RouterLink, usePath } from './router';
@@ -47,7 +48,7 @@ export function App({ initial = null }: { initial?: Initial }) {
   // The page drawn ahead of time is taken over once the first render is in: what draws after it is the browser's own.
   React.useEffect(() => takeOver(false), []);
   return <ErrorBoundary resetKeys={[path]}>
-    {path === '/' ? <Home /> : page ? <Doc page={page} initial={initial && 'Content' in initial ? initial : null} /> : section ? <Index key={section.path} section={section} />
+    {path === '/' ? <Home /> : path === '/draft-a' ? <DraftA /> : path === '/draft-b' ? <DraftB /> : path === '/draft-c' ? <DraftC /> : page ? <Doc page={page} initial={initial && 'Content' in initial ? initial : null} /> : section ? <Index key={section.path} section={section} />
       : path === '/about' ? <About /> : path === '/themes' ? <Themes /> : path === '/showcase' ? <Showcase />
       : path.startsWith('/frame/') ? <Frame id={path.slice(7)} initial={initial && 'slug' in initial ? initial : null} /> : <NotFound />}
   </ErrorBoundary>;
