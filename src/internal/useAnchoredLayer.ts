@@ -31,9 +31,10 @@ function inTopLayer(e: Element): boolean { try { return e.matches(TOP); } catch 
 /** Whether `e` or a box it sits in is held to the screen: fixed, sticky, or in the top layer (`top` leaves that out). */
 function held(e: Element | null, top = true): boolean {
   for (; e && e !== document.body && e !== document.documentElement; e = up(e)) {
+    // Asked first: a modal dialog is fixed too, and what it covers is behind it, not under a bar.
+    if (inTopLayer(e)) return top;
     const p = getComputedStyle(e).position;
     if (p === 'fixed' || p === 'sticky') return true;
-    if (inTopLayer(e)) return top;
   }
   return false;
 }
@@ -132,12 +133,16 @@ export function useAnchoredLayer(open: boolean, layer: Ref, anchor: Ref, opts: A
     // HTML element (an SVG's), or a browser without anchor() (Chrome before 125, which would drop the whole left and
     // top and leave the layer mid-screen), is placed in px, as before.
     const named = a instanceof HTMLElement && canAnchor() ? anchorName(a) : undefined, name = named && named[0];
+    // Whether something covers the anchor is asked only once the layer is placed: a hit test has the browser take the
+    // layer's position down, and placing it after that counted as a layout shift as it opened.
+    let placed = false;
     const update = () => {
-      const gone = anchorGone(a, clips) || (free && !p.contains(deepActive()) && covered(a, p));
+      const gone = anchorGone(a, clips) || (placed && free && !p.contains(deepActive()) && covered(a, p));
       p.style.visibility = gone ? 'hidden' : '';
       if (gone) return;
       if (matchWidth) p.style.minWidth = a.offsetWidth + 'px';
       placeLayer(p, a, placement, offset, fallback, rtl, name, page);
+      placed = true;
     };
     const resized = () => { measure(); update(); };
     // Scrolling inside the layer doesn't move it. A scroll places it once a frame, however many scroll events the
