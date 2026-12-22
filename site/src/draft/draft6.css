@@ -20,7 +20,7 @@
 .dj-door { color: var(--fg); text-decoration: none; } .dj-door .dj-field > .di-drawn { max-inline-size: 144px; } .dj-door:hover b { text-decoration: underline; text-underline-offset: 4px; } .dj-door:focus-visible { outline: 3px solid var(--border-focus, var(--fg)); outline-offset: 2px; }
 @media (min-width: 48rem) {
   .dj { grid-template-columns: repeat(12, minmax(0, 1fr)); } .dj-box { grid-column: span 6; } .dj-hero, .dj-show { grid-column: 1 / -1; } .dj-door { grid-column: span 4; }
-  .dj-hero { flex-direction: row; min-block-size: 24rem; } .dj-hero > * { flex: 1; } .dj-hero__words { align-content: space-between; } .dj-hero > .di-squares { flex: none; } .dj-hero .di-layers { align-self: end; margin: 0; }
+  .dj-hero { flex-direction: row; min-block-size: 24rem; } .dj-hero > * { flex: 1; } .dj-hero__words { align-content: center; } .dj-hero > .di-squares { flex: none; } .dj-hero .di-layers { align-self: end; margin: 0; }
   .dj-show__pick { grid-template-columns: 13rem 18rem; } .dj-lang { grid-row: span 2; }
 }
 @media (min-width: 64rem) { .dj-show .dj-text { flex-direction: row; align-items: end; } }
@@ -28,3 +28,9 @@
   .dj h1 { font-size: 4rem; } .dj:is([lang='ja'], [lang^='ar']) h1 { font-size: 3.25rem; } .dj-hero { grid-column: span 9; grid-row: span 2; } .dj-hero__words { flex: 0 0 47%; padding: calc(var(--pad) * 1.5); } .dj-color, .dj-mode, .dj-round, .dj-density, .dj-icons, .dj-contrast { grid-column: span 3; } .dj-lang { grid-column: span 6; }
 }
 @media (max-width: 24rem) { .dj-mode, .dj-icons, .dj-density, .dj-contrast { grid-column: 1 / -1; --pad: var(--space-surface); } .dj-glyphs span:nth-child(n + 4) { display: grid; } }
+/* The hero on a laptop: the title runs across the top, its text and buttons follow right under it, and the drawing takes the corner. */
+@media (min-width: 75rem) {
+  .dj-hero { display: grid; grid-template-columns: minmax(0, 1fr); } .dj-hero > * { grid-area: 1 / 1; } .dj-hero__words { align-content: start; gap: var(--spacing-6); padding: calc(var(--pad) * 1.75); z-index: 1; }
+  .dj h1 { font-size: clamp(4.25rem, 6vw, 5.75rem); max-inline-size: 12em; } .dj:is([lang='ja'], [lang^='ar']) h1 { font-size: clamp(3.25rem, 4.4vw, 4.25rem); } .dj-hero__words p { font-size: var(--text-xl); max-inline-size: 23rem; } .dj-go { margin-block-start: var(--spacing-2); }
+  .dj-hero .di-layers { inline-size: 58%; max-inline-size: 660px; justify-self: end; align-self: end; }
+}
