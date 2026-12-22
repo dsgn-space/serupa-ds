@@ -44,9 +44,9 @@ Drawn from the `LongLabel` story.
 
 ### Good to know
 
-- With no visible label, give it an `aria-label`.
-- If saving fails, flip it back and say so beside it.
-- In a form, a read-only switch that's on is still submitted; a disabled one isn't.
+- If there's no text beside it, add an `aria-label` so screen readers can say what it's for.
+- If saving fails, flip it back and say what went wrong next to it.
+- A form sends a read-only switch that's on, but never a disabled one.
 
 ### Do and don't
 

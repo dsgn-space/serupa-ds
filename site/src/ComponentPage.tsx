@@ -1,5 +1,5 @@
 // A component's page on the site: what someone choosing or using it needs, in the order they need it. One sentence, the
-// component live, when to use it and what to use instead (each shown as itself), the rules as pairs of live examples, the
+// component live, the examples, when to use it and what to use instead (each shown as itself), the rules as pairs of live
 // examples, the keys, the props. What the README says beyond that is for people going deeper, a link away, and for coding
 // agents, a press away. tools/site/guide-parts.mjs picks the parts and sets how long each may be.
 import * as React from 'react';
@@ -59,6 +59,10 @@ export function ComponentPage({ page, source }: { page: Page; source: string }) 
     </div>
     <Primary placed />
 
+    <Section id="examples" title="Examples">
+      <Stories includePrimary={false} />
+    </Section>
+
     <Section id="when-to-use" title="When to use">
       <ul className="site-checks" role="list">
         {parts.use.map((text) => <li key={text}><Icon icon={Check} className="site-checks__icon" /><Markdown plain>{relink(text)}</Markdown></li>)}
@@ -70,10 +74,6 @@ export function ComponentPage({ page, source }: { page: Page; source: string }) 
     </Section>
 
     {pairs.length > 0 && <Section id="do-and-dont" title="Do and don’t"><DoDont pairs={pairs} /></Section>}
-
-    <Section id="examples" title="Examples">
-      <Stories includePrimary={false} />
-    </Section>
 
     {(parts.keys.length > 0 || parts.know.length > 0) && <Section id="good-to-know" title="Good to know">
       {parts.keys.length > 0 && <dl className="site-keys">
