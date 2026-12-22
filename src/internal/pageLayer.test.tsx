@@ -68,12 +68,12 @@ describe('a layer on a button in the page, on a phone', () => {
         const field = document.querySelector<HTMLElement>('[role="combobox"]')!;
         await page.elementLocator(field).click();
         await expect.poll(() => !!document.querySelector(':popover-open')).toBe(true);
-        const list = document.querySelector<HTMLElement>(':popover-open')!, box = field.closest('.srp-combobox') ?? field;
+        const list = document.querySelector<HTMLElement>(':popover-open')!;
         await frames();
-        const before = gap(list, box);
+        const before = gap(list, field);
         document.documentElement.scrollTop = 60;
         await frames();
-        expect([getComputedStyle(list).position, gap(list, box)]).toEqual(['absolute', before]);
+        expect([getComputedStyle(list).position, gap(list, field)]).toEqual(['absolute', before]);
       });
     });
   });
