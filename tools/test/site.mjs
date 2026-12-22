@@ -248,7 +248,7 @@ await inParallel(opened, workers, async (p, w) => {
     api: !!document.getElementById('api'),
     // What sits on top of the page: an open modal dialog, or an open menu or panel. A tooltip shown beside its button
     // is left: it is a line of text that takes no focus.
-    over: [...document.querySelectorAll('dialog, [popover]')].filter((e) => e.matches(':modal, :popover-open') && e.getAttribute('role') !== 'tooltip').map((e) => String(e.className || e.localName).split(' ')[0]),
+    over: [...document.querySelectorAll('dialog, [popover]')].filter((e) => e.matches(':modal, :popover-open') && e.getAttribute('role') !== 'tooltip').map((e) => String(e.className || e.localName).split(' ')[0] + (e.closest('.sb-anatomy__stage') ? ' (in an anatomy picture)' : e.closest('[data-site-armed]') ? ' (in an example pointed at)' : '')),
     heldInFrame: document.querySelectorAll('.site-demo .site-held').length,
     classes: [...new Set([...document.querySelectorAll('[class]')].flatMap((e) => [...e.classList]))],
     // A reference inside an example (a label's for, an aria-labelledby, -describedby or -controls, a #link) that leads
@@ -264,6 +264,20 @@ await inParallel(opened, workers, async (p, w) => {
   t(`${p.path} has the utility classes it uses`, !unstyled.length, `the site's stylesheet left out ${unstyled.slice(0, 8).join(', ')}`);
   // A story that opens something as it arrives waits behind a button (site/src/blocks.tsx): the page itself comes first.
   t(`${p.path} opens nothing over the page on arrival`, !seen.over.length, `open on top of the page: ${[...new Set(seen.over)].join(', ')}`);
+  // An anatomy picture keeps its copy of the story's overlay and closes the live one, and closes it again whenever the
+  // story opens it again: a Tour shown once more as it laid out stayed over the docs page (nightly, 21 Dec). Its
+  // button is pressed here, as the story would open it, and a moment later nothing is over the page.
+  const again = await w.page.evaluate(() => {
+    const opened = [...document.querySelectorAll('.sb-anatomy__stage')].filter((s) => s.querySelector('.sb-anatomy__frozen')?.childElementCount)
+      .map((s) => [...s.querySelectorAll('[aria-haspopup][aria-expanded="false"]')].find((b) => !b.closest('.sb-anatomy__frozen'))).filter(Boolean);
+    for (const b of opened) /** @type {HTMLElement} */ (b).click();
+    return opened.length;
+  });
+  if (again) {
+    await w.page.waitForTimeout(300);
+    const still = await w.page.evaluate(() => [...document.querySelectorAll('.sb-anatomy__stage :is(dialog, [popover])')].filter((e) => e.matches(':modal, :popover-open') && e.getAttribute('role') !== 'tooltip').map((e) => String(e.className || e.localName).split(' ')[0]));
+    t(`${p.path}: an anatomy picture closes its story's overlay when it opens again`, !still.length, `open on top of the page: ${[...new Set(still)].join(', ')}`);
+  }
   if (seen.heldInFrame) heldPages.set(p.path, seen.heldInFrame);
   t(`${p.path} draws with no error`, !w.errors.length && !seen.broken, [...w.errors.slice(0, 3), seen.broken ? `${seen.broken} part(s) of the page show an error instead of their content` : ''].filter(Boolean).join(' | '));
   t(`${p.path} has one title`, seen.h1.length === 1, `its h1s: ${JSON.stringify(seen.h1)}`);
