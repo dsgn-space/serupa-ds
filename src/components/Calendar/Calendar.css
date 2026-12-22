@@ -24,12 +24,18 @@
 /* In a box narrower than the menus' natural width (Safari draws native selects wider) the calendar stops at the box's
    edge and the menus shrink, rather than pushing it out. */
 .srp-calendar__menus { display: flex; flex: auto; justify-content: center; gap: var(--spacing-1); min-inline-size: var(--spacing-0); }
+.srp-calendar__menu-box { position: relative; display: inline-flex; align-items: center; min-inline-size: var(--spacing-0); }
+.srp-calendar__menu-icon { position: absolute; inset-inline-end: var(--spacing-1); color: var(--calendar-weekday-color, var(--fg-secondary)); font-size: var(--spacing-4); pointer-events: none; }
+/* appearance: none and the calendar's own chevron: Safari's native select keeps padding of its own, which cut the
+   text off at the foot of a box this low. */
 .srp-calendar__menu {
-  min-inline-size: var(--spacing-0); text-overflow: ellipsis;
-  height: var(--control-height-sm); padding-block: var(--spacing-0); padding-inline: var(--spacing-2); border: var(--border-width-1) solid var(--calendar-menu-border, var(--border));
+  appearance: none; -webkit-appearance: none; min-inline-size: var(--spacing-0); text-overflow: ellipsis;
+  height: var(--control-height-sm); padding-block: var(--spacing-0); padding-inline: var(--spacing-2) calc(var(--spacing-4) + var(--spacing-1) + var(--spacing-1)); border: var(--border-width-1) solid var(--calendar-menu-border, var(--border));
   border-radius: var(--radius-control); background: var(--calendar-menu-bg, var(--fill-quaternary)); color: var(--calendar-title-color, var(--fg));
   font: inherit; font-weight: var(--calendar-title-weight, var(--font-semibold)); cursor: var(--cursor-interactive); touch-action: manipulation;
 }
+/* iOS Safari zooms the page into a menu whose text is under 16px, and stays zoomed: 16px there, as Select's. */
+@supports (-webkit-touch-callout: none) { .srp-calendar__menu { font-size: var(--text-base); } }
 .srp-calendar__menu:focus { outline: none; }
 .srp-calendar__menu:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-calendar__grid { border-collapse: collapse; border-spacing: var(--spacing-0); }

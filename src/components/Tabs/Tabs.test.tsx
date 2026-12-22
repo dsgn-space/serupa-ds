@@ -2,7 +2,7 @@ import * as React from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { color, contrast, css, forcedColors, press, settled, tabTo, THEMES, withMotion, seen, planFill } from '../../../tools/test/vitest/helpers';
 import { Tab, TabList, TabPanel, Tabs } from './Tabs';
 
@@ -560,6 +560,16 @@ describe('Tabs on the server', () => {
       expect([Math.round(box.w - box.cut[1]! - box.cut[3]!), box.cut[0], box.cut[2], /round/.test(rest.clipPath)]).toEqual([Math.round(r.width), 0, 0, true]);
     });
   });
+
+  test("the pill fill slides under the other tabs' labels, and the new tab's label waits for it to take its color, so no label is blanked on the way", async () => sliding(async () => {
+    await render(<Tabs variant="pill" defaultValue="Overview"><TabList aria-label="Views">{['Overview', 'Activity', 'Members'].map((v) => <Tab key={v} value={v}>{v}</Tab>)}</TabList></Tabs>);
+    const tabs = page.getByRole('tab').elements() as HTMLElement[], z = () => tabs.map((t) => Number(getComputedStyle(t).zIndex));
+    await userEvent.click(tabs[2]!);
+    // Over a neighbour, the fill (inside its own tab) shows below that neighbour's label: the picked tab is the lowest.
+    expect([z()[2]! < z()[0]!, z()[2]! < z()[1]!]).toEqual([true, true]);
+    const st = getComputedStyle(tabs[2]!), color = st.transitionProperty.split(', ').indexOf('color');
+    expect(parseFloat(st.transitionDelay.split(', ')[color]!)).toBeGreaterThan(0);
+  }));
 
   test('where the browser starts no slide for the line or the fill (Safari, on a pseudo-element), the script runs it: from the same start, then at rest in place', async () => {
     await sliding(async () => {

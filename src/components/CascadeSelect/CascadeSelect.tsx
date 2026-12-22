@@ -10,6 +10,7 @@ import { useFormReset } from '../../internal/useFormReset';
 import { useAnchoredLayer } from '../../internal/useAnchoredLayer';
 import { useExit } from '../../internal/useExit';
 import { isComposing } from '../../internal/ime';
+import { moveFocus } from '../../internal/lastInput';
 import { useFocusBack } from '../../internal/focus';
 import { activeIn } from '../../internal/root';
 import { PickerButton, PickerValidity } from '../../internal/pickerButton';
@@ -205,9 +206,9 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
     const cols = panel.current.querySelectorAll<HTMLElement>(':scope > .srp-cascade-select__column');
     if (focusCol.current > cols.length - 1) focusCol.current = cols.length - 1;
     const column = cols[focusCol.current], list = column && column.querySelector<HTMLElement>('[role=listbox]');
-    if (!list) { const back = column && column.querySelector<HTMLElement>('.srp-cascade-select__back'); if (back && back.getClientRects().length) back.focus({ preventScroll: true }); return; }
+    if (!list) { const back = column && column.querySelector<HTMLElement>('.srp-cascade-select__back'); if (back && back.getClientRects().length) moveFocus(back, { preventScroll: true }); return; }
     const target = list.querySelector<HTMLElement>("[role=option][tabindex='0']") || list;
-    target.focus({ preventScroll: true });
+    moveFocus(target, { preventScroll: true });
     // A column a narrow screen hides until this render's state lands (reopened on a shorter path) takes no focus:
     // asked again on the next render.
     if (activeIn(target) !== target) return;

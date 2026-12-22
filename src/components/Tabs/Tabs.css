@@ -119,8 +119,15 @@
 @media (hover: hover) { .srp-tabs--pill .srp-tabs__tab:hover:not(:disabled):not([aria-selected="true"], [aria-current="page"]) { background: var(--tabs-pill-bg-hover, var(--fill-secondary)); } }
 .srp-tabs--pill .srp-tabs__tab:active:not(:disabled):not([aria-selected="true"], [aria-current="page"]) { background: var(--tabs-pill-bg-pressed, var(--fill)); }
 /* The fill is a layer of its own under the label, so it can slide from the tab selected before (below). */
-.srp-tabs--pill .srp-tabs__tab { isolation: isolate; }
-.srp-tabs--pill .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"]) { color: var(--tabs-pill-text-selected, var(--fg-on-accent)); }
+.srp-tabs--pill .srp-tabs__tab { isolation: isolate; z-index: var(--z-10); }
+/* On its way it passes under the other tabs' labels, and the new tab's label takes its color as the fill gets there:
+   over them, it was an empty box that blanked every label it crossed. */
+.srp-tabs--pill .srp-tabs__list { isolation: isolate; }
+.srp-tabs--pill .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"]) {
+  z-index: var(--z-0); color: var(--tabs-pill-text-selected, var(--fg-on-accent));
+  transition: color var(--motion-hover) var(--ease-move) var(--motion-sequence), background-color var(--motion-hover) var(--ease-move);   /* as the fill gets there */
+}
+.srp-tabs--pill .srp-tabs__tab[data-instant] { transition-delay: var(--duration-0); }
 /* The fill spans this tab and the one selected before it (Tabs.tsx sets the span), cut to this tab by clip-path with
    the tab's round corners (GO1). */
 .srp-tabs--pill .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"])::before {
@@ -165,7 +172,7 @@
 /* A kept panel of another tab is hidden="until-found": hidden, but find-in-page still searches it (Tabs.tsx). Its
    box stays in the page with no height, so it keeps no padding either. */
 .srp-tabs__panel[hidden="until-found"] { padding: var(--spacing-0); }
-@media (prefers-reduced-motion: reduce) { .srp-tabs__tab, .srp-tabs__close { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .srp-tabs__tab, .srp-tabs--pill .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"]), .srp-tabs__close { transition: none; } }
 @media (forced-colors: active) {
   .srp-tabs--line .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"])::after { background: Highlight; }
   .srp-tabs--pill .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"]) { outline: var(--outline-width-2) solid Highlight; }

@@ -11,6 +11,7 @@ import { snap as snapToGrid } from '../../internal/step';
 import { useFieldLabel } from '../../internal/fieldLabel';
 import { FieldContext, useFieldControl } from '../../internal/field';
 import { delegateFocus, useAutoFocus } from '../../internal/focus';
+import { listenForInput, moveFocus } from '../../internal/lastInput';
 import { useLocale, useSettings } from '../../internal/provider';
 import { displayNumber } from '../../internal/numbers';
 import { NAME_HOW, useNameCheck } from '../../internal/nameCheck';
@@ -180,6 +181,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   const liveRef = useLatest(disabled);
   const first = () => (liveRef.current ? null : thumbs.current[0]);
   useAutoFocus(props.autoFocus, first);
+  useIsoLayoutEffect(listenForInput, []);
 
   const set = (i: number, v: number) => {
     const vs = latestRef.current.slice();
@@ -220,11 +222,12 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
     let i = 0;
     if (isRange) { const d0 = Math.abs(v - at(vs, 0)), d1 = Math.abs(v - at(vs, 1)); i = d1 < d0 || (d1 === d0 && v > at(vs, 1)) ? 1 : 0; }
     // Read-only: a press focuses the nearest thumb, as it would a read-only input, and moves nothing.
-    if (readOnly) { thumbs.current[i]?.focus({ preventScroll: true }); return; }
+    const t = thumbs.current[i];
+    if (readOnly) { if (t) moveFocus(t, { preventScroll: true }); return; }
     drag.current = i; from.current = vs.slice();
     e.currentTarget.setPointerCapture(e.pointerId);
     set(i, v);
-    const t = thumbs.current[i]; if (t) t.focus({ preventScroll: true });
+    if (t) moveFocus(t, { preventScroll: true });
   };
   // A press in a number field (inputs) is the field's: it places the caret, it doesn't move a thumb.
   const inField = (t: EventTarget) => t instanceof Element && !!t.closest('.srp-slider__input');

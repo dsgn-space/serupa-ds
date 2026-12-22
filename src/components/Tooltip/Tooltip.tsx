@@ -100,8 +100,10 @@ export const Tooltip = /* @__PURE__ */ named('Tooltip', function Tooltip(props: 
   // is canceled and the tooltip shows itself; an interest while the pointer is over the element or it has keyboard
   // focus is one this component already handles (with its delay, its warm-up and Escape canceling a waiting hover),
   // so it's left alone.
-  const hovered = React.useRef(false), focused = React.useRef(false);
-  const fromInterest = () => { if (!hovered.current && !focused.current) { setInstant(true); set(true, 'hover'); } };
+  // given: it has focus that no key brought, as when a menu or dialog it opened gives focus back after a tap. The
+  // browser takes that for interest too, and the tooltip popped up over what people did next. A new press ends it.
+  const hovered = React.useRef(false), focused = React.useRef(false), given = React.useRef(false);
+  const fromInterest = () => { if (!hovered.current && !focused.current && !given.current) { setInstant(true); set(true, 'hover'); } };
   const interest = useLatest(fromInterest);
   React.useEffect(() => {
     const tip = tipRef.current;
@@ -194,9 +196,9 @@ export const Tooltip = /* @__PURE__ */ named('Tooltip', function Tooltip(props: 
     // tooltip opened 400ms after a tap and stayed. A touch pointer doesn't hover; focus still shows it from the keyboard.
     onPointerEnter: chain('onPointerEnter', (e) => { if (!touch(e)) { hovered.current = true; const w = !!warm.owner || Date.now() < warm.until; setInstant(w); if (w) set(true, 'hover'); else later(true, delay); } }),
     onPointerLeave: chain('onPointerLeave', (e) => { if (!touch(e)) { hovered.current = false; later(false, hoverLeave); } }),
-    onFocus: chain('onFocus', (e) => { const t = e.target as HTMLElement; if (!t.matches || t.matches(':focus-visible')) { focused.current = true; setInstant(!!warm.owner || Date.now() < warm.until); set(true, 'focus'); } }),
-    onBlur: chain('onBlur', () => { focused.current = false; set(false, 'blur'); }),
-    onPointerDown: chain('onPointerDown', () => set(false, 'trigger')),
+    onFocus: chain('onFocus', (e) => { const t = e.target as HTMLElement; if (!t.matches || t.matches(':focus-visible')) { focused.current = true; setInstant(!!warm.owner || Date.now() < warm.until); set(true, 'focus'); } else given.current = true; }),
+    onBlur: chain('onBlur', () => { focused.current = given.current = false; set(false, 'blur'); }),
+    onPointerDown: chain('onPointerDown', () => { given.current = false; set(false, 'trigger'); }),
   });
   // The cut line's full text (visual) is drawn only while there is something to show: its text shouldn't carry a
   // second copy while it fits. The tip is a <span>, typed as a <div> (a fixed span lays out as a block too): its trigger

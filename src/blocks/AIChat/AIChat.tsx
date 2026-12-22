@@ -135,7 +135,7 @@ export function AIChat({ messages, suggestions = [], onSend, onStop, onRegenerat
       ) : suggestions.length ? (
         <div className="flex flex-col gap-3">
           <p className="text-fg-secondary">{l.intro}</p>
-          <ul role="list" aria-label={l.suggestions} className="flex flex-wrap gap-2">
+          <ul role="list" aria-label={l.suggestions} className="m-0 flex list-none flex-wrap gap-2 p-0">
             {suggestions.map((s) => <li key={s} className="min-w-0 max-w-full"><Button variant="secondary" size="sm" wrap onClick={() => suggest(s)}>{s}</Button></li>)}
           </ul>
         </div>

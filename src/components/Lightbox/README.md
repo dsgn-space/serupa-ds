@@ -60,6 +60,7 @@ Drawn from the `Default` story.
 - A picture that fails to load shows a broken-image icon on its stage; the arrows still move on.
 - A sideways swipe with a finger or a pen moves to the next or previous picture. A mouse drag doesn't, so the page can still be selected as usual.
 - With one picture there are no arrows and no count.
+- On a phone it stands at the bottom of the screen, so the arrows stay under the finger from one picture to the next, whatever its shape.
 
 ## Accessibility
 

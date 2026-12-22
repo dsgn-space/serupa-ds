@@ -1,7 +1,8 @@
 'use client';
 import * as React from 'react';
-import { cn, domId, omit, useMergedRef } from '../../internal/cn';
+import { cn, domId, omit, useIsoLayoutEffect, useMergedRef } from '../../internal/cn';
 import { named } from '../../internal/component';
+import { listenForInput, moveFocus } from '../../internal/lastInput';
 import { useSettings } from '../../internal/provider';
 import { useFieldsetDisabled } from '../../internal/useFieldsetDisabled';
 import { FieldContext, useFieldControl } from '../../internal/field';
@@ -116,6 +117,7 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
   const rest = omit(props, OWN);
   const L = useSettings(words).labels;
   const base = domId('srp-crop', React.useId());
+  useIsoLayoutEffect(listenForInput, []);
   const root = React.useRef<HTMLDivElement | null>(null);
   const frame = React.useRef<HTMLDivElement | null>(null);
   const disabled = useFieldsetDisabled(root) || !!props.disabled;
@@ -181,7 +183,7 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
   const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!live || (e.pointerType === 'mouse' && e.button !== 0)) return;
     e.preventDefault();
-    e.currentTarget.focus({ preventScroll: true });
+    moveFocus(e.currentTarget, { preventScroll: true });
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* a synthetic pointer has no capture */ }
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     start.current = { x: e.clientX, y: e.clientY, cx: center[0], cy: center[1], moved: pointers.current.size > 1 };

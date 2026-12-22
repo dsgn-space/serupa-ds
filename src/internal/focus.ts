@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { useIsoLayoutEffect } from './cn';
+import { listenForInput, moveFocus } from './lastInput';
 import { activeIn } from './root';
 
 /* A control drawn inside a wrapper (Slider's thumbs, SegmentedControl's segments) keeps its ref on the wrapper, so
@@ -34,6 +35,7 @@ export function useAutoFocus(on: boolean | undefined, target: () => HTMLElement 
  *  held focus and is now disabled, gone, or focus fell to <body>, focus moves to that other control (as Calendar's
  *  and Pagination's arrows do), so a keyboard user isn't thrown back to the top of the page. */
 export function useFocusHandover(): (from: HTMLElement, to: () => HTMLElement | null | undefined) => void {
+  useIsoLayoutEffect(listenForInput, []);
   const pending = React.useRef<{ from: HTMLElement; to: () => HTMLElement | null | undefined } | null>(null);
   // every render: acts only after a handler asked, once the render it caused has disabled the control or not.
   useIsoLayoutEffect(() => {
@@ -44,7 +46,7 @@ export function useFocusHandover(): (from: HTMLElement, to: () => HTMLElement | 
     const a = activeIn(p.from);
     const lost = a === p.from ? !p.from.isConnected || p.from.matches(':disabled, [aria-disabled="true"]') : !a || a === document.body;
     const t = lost ? p.to() : null;
-    if (t && t !== p.from) t.focus();
+    if (t && t !== p.from) moveFocus(t);
   });
   return React.useCallback((from: HTMLElement, to: () => HTMLElement | null | undefined) => { if (activeIn(from) === from) pending.current = { from, to }; }, []);
 }
@@ -59,11 +61,11 @@ export function useFocusBack(open: boolean, controlled: boolean, button: () => H
     if (!pending.current) return;
     pending.current = false;
     const a = document.activeElement, b = button();
-    if (!open && b && (!a || a === document.body || !!popup()?.contains(a))) b.focus();
+    if (!open && b && (!a || a === document.body || !!popup()?.contains(a))) moveFocus(b);
   });
   return (focus: boolean) => {
     if (!focus) return;
     if (controlled) pending.current = true;
-    else button()?.focus();
+    else { const b = button(); if (b) moveFocus(b); }
   };
 }

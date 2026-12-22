@@ -2,6 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
+import { css } from '../../../tools/test/vitest/helpers';
 import { AIChat, type AIChatMessage } from './AIChat';
 
 // Text read out by the shared polite announcer, wherever it lives on the page.
@@ -34,6 +35,9 @@ describe('Blocks/AI chat', () => {
     await expect.element(page.getByRole('region', { name: 'Assistant' })).toBeInTheDocument();
     const list = page.getByRole('list', { name: 'Suggestions' });
     expect(list.getByRole('button').all()).toHaveLength(2);
+    // Buttons in a row, not a bulleted list: no markers, and they start where the text above them does.
+    const ul = list.element();
+    expect([css(ul).listStyleType, css(ul).paddingInlineStart, css(ul).marginBlockStart]).toEqual(['none', '0px', '0px']);
     await userEvent.click(page.getByRole('button', { name: 'How do I wash linen?' }));
     await expect.element(page.getByRole('log', { name: 'Assistant' })).toBeInTheDocument();
     expect(log().textContent).toContain('How do I wash linen?');
@@ -107,6 +111,6 @@ describe('Blocks/AI chat', () => {
     await render(<div id="col" style={{ width: 220 }}><AIChat messages={[]} suggestions={[long]} onSend={() => {}} /></div>);
     const b = page.getByRole('button', { name: long }).element() as HTMLElement;
     expect([b.getBoundingClientRect().width <= 220, document.getElementById('col')!.scrollWidth <= 220, b.textContent]).toEqual([true, true, long]);
-    expect(b.getBoundingClientRect().height).toBeGreaterThan(40);
+    expect(b.getBoundingClientRect().height).toBeGreaterThan(30);   // two lines: one is 24px
   });
 });

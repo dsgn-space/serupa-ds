@@ -172,6 +172,24 @@ describe('Lightbox', () => {
     await screen.unmount();
   });
 
+  test('on a phone the arrows stay under the finger from one picture to the next, whatever their shapes', async () => {
+    await page.viewport(390, 844);
+    const shapes = [pic('red', 800, 500), pic('blue', 500, 800), pic('green', 900, 300)].map((src, i) => ({ src, alt: 'Shape ' + (i + 1), caption: i === 1 ? 'Only this one has a caption' : undefined }));
+    const screen = await render(<Lightbox items={shapes} defaultOpen />);
+    const at: number[] = [], heights: number[] = [];
+    for (let i = 0; i < 3; i++) {
+      await expect.element(page.getByText(`${i + 1} of 3`)).toBeInTheDocument();
+      await expect.poll(() => dialog().querySelector('img')?.parentElement?.getAttribute('data-state')).toBe('loaded');
+      at.push(Math.round(page.getByText(`${i + 1} of 3`).element().getBoundingClientRect().top));
+      heights.push(dialog().querySelector('img')!.getBoundingClientRect().height);
+      if (i < 2) await userEvent.click(next());
+    }
+    expect(new Set(heights.map(Math.round)).size).toBe(3);   // the shapes do differ
+    expect(at).toEqual([at[0], at[0], at[0]]);
+    await page.viewport(1000, 700);
+    await screen.unmount();
+  });
+
   test('the arrows\' focus rings show whole at the bottom of the dialog, whose body scrolls and clips', async () => {
     await render(<Lightbox items={PHOTOS} defaultOpen defaultIndex={1} />);
     await expect.element(next()).toBeEnabled();
