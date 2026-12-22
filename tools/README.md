@@ -267,7 +267,7 @@ The setup action keeps npm's download cache and Chrome for Testing (`~/.cache/ms
 
 ## Gemini's lane
 
-`tools/gemini/` is for Gemini, the second agent, which audits the components, hunts bugs and reviews the docs site without changing anything ([GEMINI.md](../GEMINI.md)). `auditor.md`, `bug-hunter.md` and `site-reviewer.md` are the prompts Diki starts its three chats with; `TASKS.md` is the backlog of docs, story and test work that any Claude thread takes from; and `node tools/gemini/lane.mjs [base]` lists every file a branch changes outside docs, stories, tests and patterns, for reviewing a `gemini/…` pull request from before Gemini stopped opening them.
+`tools/gemini/` is for Gemini, the second agent, which audits the components, hunts bugs and reviews the docs site without changing anything ([GEMINI.md](../GEMINI.md)). `auditor.md`, `bug-hunter.md` and `site-reviewer.md` are the prompts Diki starts its three chats with, and `TASKS.md` is the backlog of docs, story and test work that any Claude thread takes from.
 
 ## Releasing a version
 
@@ -371,7 +371,7 @@ npm run build-site   # a static copy in site-static/ (the Docs site check builds
 
 The site (`site/`) is a second home for the pages Storybook shows, built with Serupa's own components: a top bar, a list of the section's pages, the page, its sections and a search (Ctrl or ⌘ K). It can go live on Cloudflare Pages: see [Going live](#going-live) below.
 
-Nothing is written twice. Every page is the `.mdx` file Storybook reads (`docs/`, `src/components/<Name>/<Name>.mdx`, the blocks' and the patterns'), every example is a story, and every props table is read from the types:
+Nothing is written twice. Every page is the `.mdx` file Storybook reads (`docs/`, the blocks' and the patterns', and each component's `src/components/<Name>/<Name>.mdx`, which `tools/build/registry.mjs` writes, the same for every component, and git ignores), every example is a story, and every props table is read from the types:
 
 - **Pages.** `tools/site/pages.mjs` lists the `.mdx` files with the title their `<Meta />` gives them; the title is also the address (`Components/Actions/Button` is `/components/button`). A new component's page appears with its folder, with nothing to add.
 - **Blocks.** The pages import Storybook's blocks (`Meta`, `Title`, `Primary`, `Controls`, `Stories`, `Canvas`, `Source`, `Markdown`); on the site that import leads to `site/src/blocks.tsx`, which draws each with Serupa's components. A page that starts using another Storybook block needs it there too, and the check says so.

@@ -2,7 +2,7 @@
 // component can't pass CI with something missing. No browser needed.
 //   node tools/test/contract.mjs
 // Each component needs: <Name>.tsx, index.ts (what the package exports from it), <Name>.css, <name>.tokens.json,
-// <Name>.stories.tsx, <Name>.mdx, README.md, preview.html, a test next to it (<Name>.test.tsx, Vitest), and a
+// <Name>.stories.tsx, README.md, preview.html, a test next to it (<Name>.test.tsx, Vitest), and a
 // stress story (G14): one exported as Long…, Stress… or Overflow… that fills it with long words, long labels and
 // more items than fit, so Visual's pictures show how it wraps, truncates or scrolls.
 import fs from 'node:fs';
@@ -40,7 +40,6 @@ for (const c of comps) {
     css: has(`${c}.css`),
     tokens: fs.readdirSync(path.join(COMP, c)).some((f) => f.endsWith('.tokens.json')),
     stories: has(`${c}.stories.tsx`),
-    docs: has(`${c}.mdx`),
     guide: has('README.md'),
     preview: has('preview.html'),
     test: has(`${c}.test.tsx`),
@@ -52,7 +51,7 @@ for (const c of comps) {
     if (GAPS[c]?.[part]) { if (ok) fixed.push(part); continue; }
     if (!ok) missing.push(part);
   }
-  const what = { code: `${c}.tsx`, index: 'index.ts (its public exports)', css: `${c}.css`, tokens: `${kebab(c)}.tokens.json`, stories: `${c}.stories.tsx`, docs: `${c}.mdx`, guide: 'README.md', preview: 'preview.html', test: `${c}.test.tsx`, stress: 'a stress story (export const LongText, LongLabels, Overflow…): long words, long labels, more items than fit' };
+  const what = { code: `${c}.tsx`, index: 'index.ts (its public exports)', css: `${c}.css`, tokens: `${kebab(c)}.tokens.json`, stories: `${c}.stories.tsx`, guide: 'README.md', preview: 'preview.html', test: `${c}.test.tsx`, stress: 'a stress story (export const LongText, LongLabels, Overflow…): long words, long labels, more items than fit' };
   t(`${c} has everything a component ships with`, !missing.length && !fixed.length,
     [missing.length && `missing: ${missing.map((p) => what[p]).join(', ')}`, fixed.length && `known gap now fixed, remove it from GAPS in contract.mjs: ${fixed.join(', ')}`].filter(Boolean).join('; '));
 }

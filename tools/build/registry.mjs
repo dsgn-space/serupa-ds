@@ -15,6 +15,8 @@
 //                    component names (docs/blocks.tsx)
 //   facts.ts         in docs/generated/ too: each component's other names, label uses and tokens, and the waiting
 //                    changesets, which only a few docs sections read, so the blocks load it when one is drawn
+//   src/components/<Name>/<Name>.mdx  each component's docs page, which Storybook and the docs site read: the same page
+//                    for every component (docsPage below), so it is written here and never committed
 //   labels.ts        each component's own words (src/components/<Name>/labels.ts: <Name>Labels, en, id), merged into one English and
 //                    one Indonesian set (src/internal/labels.ts adds the shared ones)
 // The build, Storybook, Vitest, typecheck and lint run it first: node tools/build/registry.mjs.
@@ -159,7 +161,35 @@ export function docsFacts(root = ROOT) {
     + `export const pendingChangesets: Record<string, string> = ${json(pending)};\n` };
 }
 
+/** A component's docs page: its title, first example and controls, its guide (README.md) and the rest of its stories. */
+const docsPage = (n) => `{/* ${BANNER.slice(3, -1)} */}
+import { Meta, Title, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import { Guide } from '../../../docs/blocks';
+import * as Stories${n} from './${n}.stories';
+import guide from './README.md?raw';
+
+<Meta of={Stories${n}} />
+
+<Title />
+
+<Primary />
+
+<Controls />
+
+<Guide source={guide} />
+
+## Examples
+
+<Stories title="" includePrimary={false} />
+`;
+
 export function buildRegistry(root = ROOT) {
+  // git leaves a removed component's page behind (it is ignored), and the folder with it: clear both away.
+  const base = path.join(root, 'src', 'components');
+  for (const n of fs.readdirSync(base)) {
+    const left = fs.statSync(path.join(base, n)).isDirectory() ? fs.readdirSync(path.join(base, n)) : [];
+    if (left.length === 1 && left[0] === `${n}.mdx`) fs.rmSync(path.join(base, n), { recursive: true });
+  }
   const out = path.join(root, 'src', 'generated');
   const all = components(root);
   const missing = all.filter((n) => !fs.existsSync(path.join(root, 'src', 'components', n, 'index.ts')));
@@ -196,6 +226,7 @@ export function buildRegistry(root = ROOT) {
   write(path.join(root, 'docs', 'generated', 'status.ts'), BANNER
     + '/** Each component that isn\'t stable, by name: alpha, beta or deprecated, from the doc comment on its export. */\n'
     + `export const componentStatus: Record<string, 'alpha' | 'beta' | 'deprecated'> = {${unstable.map(([n, st]) => ` ${n}: '${st}'`).join(',')}${unstable.length ? ' ' : ''}};\n`);
+  for (const n of all) if (fs.existsSync(path.join(base, n, `${n}.stories.tsx`))) write(path.join(base, n, `${n}.mdx`), docsPage(n));
   const { pages, facts } = docsFacts(root);
   write(path.join(root, 'docs', 'generated', 'pages.ts'), BANNER + pages);
   write(path.join(root, 'docs', 'generated', 'facts.ts'), BANNER + facts);
