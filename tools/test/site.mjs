@@ -840,6 +840,13 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     t(`/${id}${at} doesn't scroll sideways at 320px`, wide <= 0, `the page is ${wide}px wider: ${wide > 0 ? await page.evaluate(STICKS_OUT) : ''}`);
   }
+  // The components' own words are longer in some languages: beside them an example's title still keeps its words whole.
+  for (const at of ['/components/chart', '/components/kanban']) {
+    await openUrl(page, `${base}/${id}${at}`); await ready(page, true);
+    await page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
+    const cramped = await page.evaluate(SQUEEZED);
+    t(`/${id}${at}: no example is squeezed until it can't be read at 320px`, !cramped.length, cramped.slice(0, 4).join('; '));
+  }
   t(`/${id}: its pages draw with no error`, !errors.length, errors.slice(0, 3).join(' | '));
   await context.close();
 }

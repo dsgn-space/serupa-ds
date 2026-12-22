@@ -2,6 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render as draw } from 'vitest-browser-react';
 import { SerupaProvider } from '../../internal/provider';
+import { idLabels } from '../../internal/labels';
 import { commands, page, userEvent } from 'vitest/browser';
 import { THEMES, color, contrast, css, withMotion } from '../../../tools/test/vitest/helpers';
 import { Chart, markerPath, niceTicks } from './Chart';
@@ -22,6 +23,13 @@ async function tabIn(chart: Element = document.querySelector('figure[data-compon
 }
 
 describe('Chart', () => {
+  test('beside a long toggle in a narrow box, a short title stays on one line and the toggle shows all its words', async () => {
+    await draw(<SerupaProvider locale="id" labels={idLabels}><div style={{ width: 230 }}><Chart id="narrow" title="Readings" categories={CATS} series={TWO} /></div></SerupaProvider>);
+    expect(el('narrow').querySelector('figcaption')!.getBoundingClientRect().height).toBeLessThan(25);
+    const label = page.getByRole('button', { name: idLabels.chartShowTable }).element();
+    expect([...label.querySelectorAll('span'), label].every((x) => x.scrollWidth <= x.clientWidth + 1 || css(x).display === 'inline')).toBe(true);
+  });
+
   test('a heatmap with no series yet draws its category labels at real positions, not NaN', async () => {
     const errors = vi.spyOn(console, 'error');
     await render(<Chart id="hm" type="heatmap" title="Visits" categories={['Mon', 'Tue', 'Wed']} series={[]} />);

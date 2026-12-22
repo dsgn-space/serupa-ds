@@ -28,6 +28,14 @@ function Board({ moves, dir, start }: { moves?: KanbanMove<T>[]; dir?: 'rtl'; st
 }
 
 describe('Kanban', () => {
+  test('in a narrow column a long "over the limit" goes under the title, so the title keeps its words whole', async () => {
+    const over = [{ id: 'p', title: 'In progress', limit: 1, items: [{ id: 'a', t: 'Alpha' }, { id: 'b', t: 'Bravo' }] }];
+    await render(<SerupaProvider locale="id" labels={idLabels}><div style={{ width: 230 }}><Kanban aria-label="Sprint" columns={over} getKey={(x) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={() => {}} /></div></SerupaProvider>);
+    const title = page.getByRole('heading', { name: 'In progress' }).element().getBoundingClientRect();
+    expect(title.height).toBeLessThan(25);
+    expect(count(columns()[0]!).getBoundingClientRect().top).toBeGreaterThanOrEqual(title.bottom);
+  });
+
   test('a big board: picking a card up, moving it and dropping it redraws only the cards whose place changes, not all 300', async () => {
     const draws = new Map<string, number>();
     const big = ['To do', 'Doing', 'Done'].map((title, c) => ({ id: title, title, items: Array.from({ length: 100 }, (_, i) => ({ id: c + '-' + i, t: title + ' ' + i })) }));

@@ -7,7 +7,9 @@
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-chart {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  /* The title keeps 80px beside the button, whose words are longer in some languages and wrap instead: on a phone in
+     Indonesian a short title broke in the middle of a word. */
+  display: grid; grid-template-columns: minmax(min(var(--spacing-20), var(--sizing-1-2)), 1fr) minmax(0, auto); align-items: center;
   gap: var(--chart-gap-size, var(--spacing-2)) var(--spacing-3);
   margin: 0; min-inline-size: 0; color: var(--chart-text, var(--fg));
   /* Numbers the parts share, in one place: the grid's columns, the line's drawn length (its pathLength is 1), the
