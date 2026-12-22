@@ -31,7 +31,7 @@ const dir = path.join(root, 'src', 'components', 'DateBadge');
 const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
 t('it makes a component folder', made.status === 0 && fs.existsSync(dir), made.stderr);
 if (made.status === 0) {
-  const want = ['DateBadge.tsx', 'index.ts', 'DateBadge.css', 'date-badge.tokens.json', 'DateBadge.stories.tsx', 'DateBadge.mdx', 'README.md', 'preview.html', 'DateBadge.test.tsx'];
+  const want = ['DateBadge.tsx', 'index.ts', 'DateBadge.css', 'date-badge.tokens.json', 'DateBadge.stories.tsx', 'README.md', 'preview.html', 'DateBadge.test.tsx'];
   const have = fs.readdirSync(dir).sort();
   t('with every file contract.mjs asks for, named the way it asks', JSON.stringify(have) === JSON.stringify([...want].sort()), have.join(', '));
   t('and the server-render case package.mjs runs', fs.existsSync(path.join(root, 'tools', 'test', 'ssr', 'DateBadge.mjs')));
@@ -57,7 +57,7 @@ if (made.status === 0) {
   const REQUIRED = ['When to use', 'When not to use', 'Usage', 'Accessibility', 'Props', 'Component tokens'];
   const headings = [...guide.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
   t('the guide has the headings guides.mjs requires, in order', JSON.stringify(headings) === JSON.stringify(REQUIRED), headings.join(', '));
-  const marked = fs.readdirSync(dir).filter((f) => f !== 'index.ts' && f !== 'date-badge.tokens.json' && f !== 'DateBadge.mdx' && f !== 'preview.html' && !read(f).includes('TODO(new-component)'));
+  const marked = fs.readdirSync(dir).filter((f) => f !== 'index.ts' && f !== 'date-badge.tokens.json' && f !== 'preview.html' && !read(f).includes('TODO(new-component)'));
   t('every file that needs its author\'s words says TODO(new-component), so contract.mjs holds it back', !marked.length, marked.join(', '));
 
   // The generated code passes the repository's ESLint config as it is, so a new style rule can't drift from the
