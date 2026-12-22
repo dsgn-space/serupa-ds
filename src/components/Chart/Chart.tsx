@@ -466,7 +466,7 @@ function ChartRender({ ref, series: givenSeries, ...props }: ChartProps & React.
       {hasTitle ? <figcaption className="srp-chart__title" id={base + '-title'}>{props.title}</figcaption> : null}
       {/* While the first numbers load, the toggle and the legend's line are there already (the toggle disabled, the line
           empty), so nothing below moves when the chart arrives. */}
-      <Button className="srp-chart__toggle" variant="ghost" size="sm" disabled={waiting || undefined} onClick={() => changeView(view === 'chart' ? 'table' : 'chart')}>
+      <Button className="srp-chart__toggle" variant="ghost" size="sm" wrap disabled={waiting || undefined} onClick={() => changeView(view === 'chart' ? 'table' : 'chart')}>
         {view === 'chart' ? labels.chartShowTable : labels.chartShowChart}
       </Button>
       {waiting ? (
