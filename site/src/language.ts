@@ -25,8 +25,11 @@ export const languages = (): string[] => [ENGLISH.id, ...[...loaders.keys()].sor
 
 /** A language's words, loaded. One there is no pack for is English. */
 export async function loadLanguage(id: string | null): Promise<ExampleLanguage> {
-  const load = loaders.get(id ?? '');
-  return load && id ? { id, ...await fromSite(load).then(({ locale, labels }) => ({ locale, labels })) } : ENGLISH;
+  // The id may come from the address or from storage: it only picks a pack from the list, and what runs is the list's own.
+  const pack = [...loaders].find(([known]) => known === id);
+  if (!pack) return ENGLISH;
+  const { locale, labels } = await fromSite(pack[1]);
+  return { id: pack[0], locale, labels };
 }
 
 /** What an element around an example in this language carries: nothing for English, which the page is in already. */
