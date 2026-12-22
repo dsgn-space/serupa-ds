@@ -233,6 +233,10 @@ const NEUTRAL = new RegExp('^(' + [
   // can hold dots: an RFC is docs/rfcs/21.0.0.md.
   String.raw`docs/(?!foundations\.md$)[\w/-]+(?:\.[\w-]+)*\.md`,
 ].join('|') + ')$');
+// The docs site's own code and the check that opens it: no component's tests, pictures or Storybook pages read them
+// (Storybook reads tools/site/props.mjs alone), so they narrow to no component, and the site check opens every page
+// (SERUPA_SITE_WHOLE, run.mjs). A site-only change took 22 jobs, as many as one to shared code (WASTE-RUNNERS).
+export const SITE_ONLY = /^(?:site\/.+|tools\/test\/site\.mjs|tools\/site\/(?!props\.mjs$)[\w.-]+\.mjs)$/;
 // Pull requests test only what they change (run.mjs --since <ref>); the merge queue and main run everything.
 // The components a list of changed files touches, or null when a file outside the component folders (shared code,
 // tokens, tooling, Storybook's setup) could change any of them. Their tests, API baseline,
@@ -367,7 +371,7 @@ export function affectedComponents(files, { shared = false } = {}) {
     if (m) names.add(m[1]);
     // A tokens file of no folder (its component removed or renamed) can change nothing: test everything to be sure.
     else if (tokens) { const n = folderForKebab(tokens[1]); if (!n) return null; names.add(n); }
-    else if (!NEUTRAL.test(f)) return null;
+    else if (!NEUTRAL.test(f) && !SITE_ONLY.test(f)) return null;
   }
   return names;
 }
