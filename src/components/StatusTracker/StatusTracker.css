@@ -11,7 +11,7 @@
 .srp-status-tracker__day, .srp-status-tracker__swatch { box-sizing: border-box; border-radius: var(--status-tracker-radius, var(--rounded-xs)); background: var(--srp-st-fill); }
 .srp-status-tracker__day { flex: auto; min-inline-size: var(--spacing-0\.5); block-size: var(--sizing-full); cursor: default; outline: none; }
 .srp-status-tracker__day:focus-visible { outline: var(--focus-ring-width) solid var(--status-tracker-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
-@media (hover: hover) { .srp-status-tracker__day:hover { box-shadow: 0 0 0 var(--border-width-1) var(--status-tracker-text, var(--fg)); } }
+@media (hover: hover) { .srp-status-tracker__day:hover { box-shadow: 0 0 0 var(--border-width-1) var(--status-tracker-ring-hover, var(--fg)); } }
 .srp-status-tracker [data-state="up"] { --srp-st-fill: var(--status-tracker-up, var(--success)); }
 .srp-status-tracker [data-state="degraded"] { --srp-st-fill: repeating-linear-gradient(135deg, var(--status-tracker-degraded, var(--warning)) 0 var(--spacing-1), transparent var(--spacing-1) var(--spacing-1\.5)); }
 .srp-status-tracker__day[data-state="degraded"], .srp-status-tracker__key[data-state="degraded"] .srp-status-tracker__swatch { border: var(--border-width-1) solid var(--status-tracker-degraded, var(--warning)); }

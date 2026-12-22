@@ -105,7 +105,7 @@
       "option-indicator": {
         "$type": "color",
         "$value": "{color.fg}",
-        "$description": "The 2px bar at the highlighted country's start: none by default (the gray fill marks it), `text`-dark with more contrast.",
+        "$description": "The 2px bar at the highlighted country's start: none by default (the gray fill marks it), `fg`-dark with more contrast.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--phone-input-option-indicator"

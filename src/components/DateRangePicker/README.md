@@ -45,12 +45,12 @@ Drawn from the `Disabled` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `border`, the calendar button in `fg-muted` |
+| Rest | `fill-quaternary` background, 1px `border`, the calendar button in `fg-tertiary` |
 | Hover | the edge darkens to `border-strong`; an invalid field keeps its `danger` edge; the calendar button under the pointer takes a `fill-secondary` fill, `fill` while pressed |
-| Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
+| Focus | Like Input: the border and a 1px ring hugging it in `fg-accent` (2px in all), and a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the calendar button is off with a plain cursor, so the calendar doesn't open |
-| Disabled | `fill-secondary` background, `border` edge and `fg-muted` at full opacity, `not-allowed` cursor; the calendar button is off and the calendar doesn't open |
+| Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; the calendar button is off and the calendar doesn't open |
 
 ## Behavior
 

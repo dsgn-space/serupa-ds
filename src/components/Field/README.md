@@ -93,7 +93,7 @@ Label, control and hint stack with 6px between them (`--field-gap`): the hint si
 - If nothing on the page has the control's id (a control Field can't reach, with no `id` passed), Field warns once in the console: the label would name nothing.
 - For radios and checkboxes use `group`: screen readers announce the legend when focus enters the set.
 - A warning and "checking…" join the control's description like an error, and are announced politely when they appear, but don't make the control invalid. While checking, the Field has `aria-busy`. The warning's icon and the spinner are decorative.
-- Label, hint, error, warning and `*` keep 4.5:1 on `surface` in every theme (`Field.test.tsx`).
+- Label, hint, error, warning and `*` keep 4.5:1 on `bg-raised` in every theme (`Field.test.tsx`).
 - **Keyboard:** nothing of its own. Tab goes to the control it wraps, and a click on the label focuses that control.
 
 ## Props
@@ -101,13 +101,13 @@ Label, control and hint stack with 6px between them (`--field-gap`): the hint si
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `label` | text or element | | A `<label>` linked to the control; with `group`, the fieldset's `<legend>` |
-| `hint` | text or element | | Help under the control (with `group`, under the choices), in `fg-muted`; added to the control's `aria-describedby`. An error takes its place while there is one |
+| `hint` | text or element | | Help under the control (with `group`, under the choices), in `fg-secondary`; added to the control's `aria-describedby`. An error takes its place while there is one |
 | `warning` | text or element | | Advice under the control, in `fg-warning` with an icon, that doesn't block sending: the control stays valid. Added to its `aria-describedby` and said politely. An error takes its place |
 | `checking` | text or element | | While the answer is being checked: the words ("Checking the address…") with a small spinner, under the control; `aria-busy` on the Field. Added to the description and said politely. Takes a warning's place; an error takes its place |
 | `error` | text or element | | A message under the control, in `fg-danger` with an icon; makes the control invalid (`invalid` on Serupa components, `aria-invalid` on DOM elements) and is added to its `aria-describedby`. It takes the hint's place, so say again what the hint asked for |
 | `required` | boolean | `false` | A `*` after the label (hidden from screen readers) and `aria-required` on the control; with `group`, "Required" in words in the legend for screen readers. Add the control's own `required` too if you want the browser's check |
 | `optional` | boolean or text | `false` | "(optional)" after the label (the `fieldOptional` label, "(opsional)" in `idLabels`), or your own words. Ignored with `required` |
-| `disabled` | boolean | `false` | Disables the control (with `group`, every control in the fieldset) and draws the label and hint in `fg-muted` |
+| `disabled` | boolean | `false` | Disables the control (with `group`, every control in the fieldset) and draws the label and hint in `fg-tertiary` |
 | `group` | boolean | `false` | A `<fieldset>` and `<legend>` around a set of controls; the hint, or the error in its place, describes the fieldset |
 | `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | `'horizontal'`: the label in a column beside the control, the hint or error under the control. It stacks again when narrow. Not with `group` |
 | `id` | string | | The control's id; by default the control's own `id`, or a generated one |

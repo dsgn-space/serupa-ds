@@ -15,7 +15,7 @@ import { Loader } from '@diki-stwn/serupa-ds';
 <Loader tone="inverse" />                    // white, on a dark scrim or a photo
 
 // next to text that already says it: decorative
-<span className="flex items-center gap-2 text-fg-muted">
+<span className="flex items-center gap-2 text-fg-secondary">
   <Loader size="sm" label="" /> Loading projects…
 </span>
 ```
@@ -73,7 +73,7 @@ Use one look per kind of wait across the product: the ring for loading content y
 <Loader variant="text" size="sm" label="Saving…" />
 ```
 
-The words rest at 65% of the text color, and a band of full color sweeps through them from left to right every 2 seconds, easing in and out (`ease-move`), a shine that shows it's still working. The resting words keep 4.5:1 contrast on `surface` in every theme (the tests check it), so the text stays in the text color around it: `primary` and `muted` don't apply to it, only `inverse`. Its size is the type size: `text-xs` for `sm`, `text-sm` for `md`, `text-base` for `lg`, in `font-medium`. Screen readers hear the words once, as the loader's name; the visible copy is hidden from them so it isn't read twice. With `label=""` it still shows "Loading" but is decorative. Under reduced motion it's plain text, without the shine.
+The words rest at 65% of the text color, and a band of full color sweeps through them from left to right every 2 seconds, easing in and out (`ease-move`), a shine that shows it's still working. The resting words keep 4.5:1 contrast on `bg-raised` in every theme (the tests check it), so the text stays in the text color around it: `primary` and `muted` don't apply to it, only `inverse`. Its size is the type size: `text-xs` for `sm`, `text-sm` for `md`, `text-base` for `lg`, in `font-medium`. Screen readers hear the words once, as the loader's name; the visible copy is hidden from them so it isn't read twice. With `label=""` it still shows "Loading" but is decorative. Under reduced motion it's plain text, without the shine.
 
 To put words next to a ring, place a Text loader beside a decorative ring, or a ring beside your own text with `label=""`.
 
@@ -115,7 +115,7 @@ Once it shows, a loader stays at least 500ms. Without that, work ending at 320ms
 - A loader with a label is a `role="progressbar"` without a value, which is how ARIA says "busy, progress unknown". Its name is `label` ("Loading…").
 - When it appears, `label` is announced once through the system's shared polite status region (the same one Button's loading uses), so screen-reader users hear that something started loading.
 - `label=""` makes it decorative (`aria-hidden`), for when visible text next to it already says what's loading, or when a parent announces it (as Button does).
-- It draws in the text color, so it keeps the contrast of the text it sits with. With `tone`, use it on `surface` backgrounds, where `primary` and `fg-muted` meet the 3:1 non-text contrast.
+- It draws in the text color, so it keeps the contrast of the text it sits with. With `tone`, use it on `bg-raised` backgrounds, where `fg-accent` and `fg-secondary` meet the 3:1 non-text contrast.
 - The text variant's visible words are hidden from screen readers, which already hear the same text as its name.
 - Under reduced motion the text variant is plain text, the ring stands still and breathes between full and half strength (opacity, 2s), and the dots fade without growing. Nothing turns.
 - **Keyboard:** none: it isn't focusable.
@@ -127,7 +127,7 @@ Once it shows, a loader stays at least 500ms. Without that, work ending at 320ms
 | `id` | string | none | Goes to the root `<span>`. |
 | `variant` | `'ring'` \| `'dots'` \| `'text'` | `'ring'` | The look |
 | `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | 16px, 24px or 40px, the same steps as icons; for `text`, `text-xs`, `text-sm` or `text-base` |
-| `tone` | `'neutral'` \| `'primary'` \| `'muted'` \| `'inverse'` | `'neutral'` | `neutral` takes the text color, so it fits any surface (white on a primary button, `text` on a page). `primary` and `muted` color the ring or dots with those aliases (`text` stays in the text color). `inverse` makes it white in every theme, for dark scrims, overlays and media |
+| `tone` | `'neutral'` \| `'primary'` \| `'muted'` \| `'inverse'` | `'neutral'` | `neutral` takes the text color, so it fits any surface (white on a primary button, `fg` on a page). `primary` and `muted` color the ring or dots with `fg-accent` and `fg-secondary` (`text` stays in the text color). `inverse` makes it white in every theme, for dark scrims, overlays and media |
 | `label` | string | `'Loading…'` | Its accessible name, announced when it appears, and the words `text` shows. `''` makes it decorative |
 | `delay` | number (ms) | `300` | Waits this long before showing. `0` shows it at once |
 | `loading` | boolean | `true` | Pass `false` when the work ends. Once shown, it stays at least 500ms, then renders nothing |
@@ -155,7 +155,7 @@ Each is an optional override: set it on the page, a container or one loader. Uns
 | `--loader-stroke-width` | `stroke-width-2` | Ring thickness in its 24-unit drawing (about 8% of its size) |
 | `--loader-track-opacity` | `0.2` | Strength of the ring's track |
 | `--loader-dots-dim` | `0.25` | How faint a dot gets between pulses |
-| `--loader-label-dim` | `0.65` | How strong the text variant's words are between shines (keeps 4.5:1 on `surface`) |
+| `--loader-label-dim` | `0.65` | How strong the text variant's words are between shines (keeps 4.5:1 on `bg-raised`) |
 | `--loader-dots-duration` | `duration-1000` | One pulse of the dots |
 | `--loader-dots-stagger` | `delay-150` | Delay from one dot to the next |
 | `--loader-breathe-opacity` | `0.5` | How far the pulse variant fades at the middle of its breath (50% opacity). |

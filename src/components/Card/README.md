@@ -63,9 +63,9 @@ Drawn from the `FooterLayouts` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `surface` with a `separator` border and `shadow-xs` (outline); `bg-raised` with `shadow-md` and a `separator` edge (elevated: the edge only shows in dark); `bg-sunken` (filled), with a `separator` edge in dark only, where that fill is the page's own |
+| Rest | `bg-raised` with a `separator` border and `shadow-xs` (outline); `bg-raised` with `shadow-md` and a `separator` edge (elevated: the edge only shows in dark); `bg-sunken` (filled), with a `separator` edge in dark only, where that fill is the page's own |
 | Hover (a linked card) | A `border` border |
-| Focus (a linked card) | From the keyboard: a 2px `focus-ring` outline, 2px outside the card |
+| Focus (a linked card) | From the keyboard: a 2px `fg-accent` outline, 2px outside the card |
 
 The hover border fades in 150ms (`duration-150`, `ease-move`), at once with `prefers-reduced-motion`.
 

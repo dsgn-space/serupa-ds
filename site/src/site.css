@@ -35,7 +35,7 @@
   .site-aside { --table-of-contents-panel-gap: calc(var(--srp-navbar-offset, 0px) + var(--spacing-16)); }
 }
 .site-sidebar { inline-size: 100%; border: 0; background: transparent; }
-.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-3) var(--spacing-6); padding: var(--spacing-6) var(--spacing-4); border-block-start: var(--border-width-1) solid var(--separator); color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-3) var(--spacing-6); padding: var(--spacing-6) var(--spacing-4); border-block-start: var(--border-width-1) solid var(--separator); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 @media (min-width: 40rem) { .site-footer { padding-inline: var(--spacing-8); } }
 /* A page that is still loading fills the screen, so the footer waits below it rather than showing and then jumping
    away as the page arrives (a layout shift, CLS 0.11 on a phone before). */
@@ -46,7 +46,7 @@
 .site-doc[aria-busy] { opacity: 0.6; }
 .site-title { margin-block-end: var(--spacing-8); }
 .site-eyebrow { margin-block-end: var(--spacing-2); color: var(--fg-accent); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-semibold); }
-.site-since { margin-block-start: var(--spacing-2); color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.site-since { margin-block-start: var(--spacing-2); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 /* Before the page's script has measured the top bar (Navbar folds its links behind the menu button when they don't
    fit), its nine links ran past the screen's edge between 768px and about 970px wide, and the page scrolled sideways
    until then. They're cut off at the bar's edge instead, for that moment; the clip margin keeps a focus ring whole. */
@@ -59,7 +59,7 @@
 /* The guide (docs/blocks.tsx Guide) opens with the same line for Storybook, whose title block has none; here the title says it. */
 .sb-since { display: none; }
 .site-h1 { font-size: var(--text-4xl); line-height: var(--text-4xl--line-height); letter-spacing: var(--tracking-tight); }
-.site-lead { max-inline-size: var(--container-prose); margin-block-start: var(--spacing-3); color: var(--fg-muted); font-size: var(--text-lg); line-height: var(--leading-relaxed); }
+.site-lead { max-inline-size: var(--container-prose); margin-block-start: var(--spacing-3); color: var(--fg-secondary); font-size: var(--text-lg); line-height: var(--leading-relaxed); }
 .site-lead > .site-p { max-inline-size: none; margin: 0; }
 .site-h { scroll-margin-block-start: var(--spacing-6); }
 .site-h1.site-h { margin-block-end: var(--spacing-6); }
@@ -76,7 +76,7 @@ ol.site-list { list-style: decimal; }
 .site-list > li > .site-p + * { margin-block-start: var(--spacing-2); }
 :is(td, th, .sb-dodont__caption, figcaption) > .site-p { margin: 0; line-height: inherit; }
 :is(td, th) > .site-p + .site-p { margin-block-start: var(--spacing-2); }
-.site-quote { padding-inline-start: var(--spacing-4); border-inline-start: var(--border-width-4) solid var(--border); color: var(--fg-muted); }
+.site-quote { padding-inline-start: var(--spacing-4); border-inline-start: var(--border-width-4) solid var(--border); color: var(--fg-secondary); }
 .site-hr { margin-block: var(--spacing-10); }
 .site-img { max-inline-size: 100%; block-size: auto; margin-block-start: var(--spacing-4); border-radius: var(--radius-surface); }
 .site-code { padding: var(--spacing-px) var(--spacing-1); border: var(--border-width-1) solid var(--separator); border-radius: var(--radius-inner); background: var(--bg-sunken); color: var(--fg); font-family: var(--font-mono); font-size: 0.875em; overflow-wrap: anywhere; }
@@ -94,7 +94,7 @@ ol.site-list { list-style: decimal; }
 /* The docs' own blocks (a token table, the theme playground, a diagram) keep a step of space from the text above. */
 .site-doc > :where(div, figure, table, details):not([class*="site-"], .sb-copy-guide) { margin-block-start: var(--spacing-6); }
 /* The docs' own blocks: the note under a guide's title, the tests list and the changes list. */
-.sb-copy-guide { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); margin-block-start: var(--spacing-4); color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.sb-copy-guide { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); margin-block-start: var(--spacing-4); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 :is(.sb-tested, .sb-changes) { margin-block-start: var(--spacing-12); padding-block-start: var(--spacing-8); border-block-start: var(--border-width-1) solid var(--separator); }
 :is(.sb-tested, .sb-changes) > h2 { font-size: var(--text-2xl); line-height: var(--text-2xl--line-height); font-weight: var(--font-semibold); letter-spacing: var(--tracking-tight); }
 :is(.sb-tested, .sb-changes) > p { max-inline-size: var(--container-prose); margin-block-start: var(--spacing-4); line-height: var(--leading-relaxed); }
@@ -130,7 +130,7 @@ ol.site-list { list-style: decimal; }
   :is(.site-table--stack, .sb-doc-table--stack) td :is(.site-code, code) { overflow-wrap: anywhere; }
   :is(.site-table--stack, .sb-doc-table--stack) tr > :first-child { font-weight: var(--font-semibold) !important; }
   :is(.site-table--stack, .sb-doc-table--stack) tr > * + td { margin-block-start: var(--spacing-1); }
-  :is(.site-table--stack, .sb-doc-table--stack) tr > * + td::before { content: attr(data-label) ": " / ""; color: var(--fg-muted); font-weight: var(--font-medium); }
+  :is(.site-table--stack, .sb-doc-table--stack) tr > * + td::before { content: attr(data-label) ": " / ""; color: var(--fg-secondary); font-weight: var(--font-medium); }
   :is(.site-table--stack, .sb-doc-table--stack) td:empty { display: none; }
 }
 
@@ -149,15 +149,15 @@ ol.site-list { list-style: decimal; }
 .site-demo__bar { display: flex; flex-wrap: wrap; gap: var(--spacing-1); justify-content: flex-end; padding: var(--spacing-1) var(--spacing-2); border-block-start: var(--border-width-1) solid var(--separator); background: var(--bg-sunken); }
 .site-demo__code:not([hidden]) { padding: var(--spacing-3); border-block-start: var(--border-width-1) solid var(--separator); background: var(--bg-sunken); }
 [data-site-away] [role="tooltip"] { visibility: hidden; }
-.site-held { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--spacing-3) var(--spacing-4); color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
-.site-story > .site-p { margin-block-start: var(--spacing-2); color: var(--fg-muted); }
+.site-held { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--spacing-3) var(--spacing-4); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.site-story > .site-p { margin-block-start: var(--spacing-2); color: var(--fg-secondary); }
 
 .site-prevnext { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-4); margin-block-start: var(--spacing-16); }
 .site-prevnext__link { display: flex; flex-direction: column; gap: var(--spacing-1); padding: var(--spacing-4); border: var(--border-width-1) solid var(--separator); border-radius: var(--radius-surface); color: var(--fg); text-decoration: none; transition: var(--transition-colors); }
 .site-prevnext__link:hover { border-color: var(--border); background: var(--fill-secondary); }
 .site-prevnext__link:focus-visible { outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: var(--focus-ring-offset); }
 .site-prevnext__link--next { text-align: end; }
-.site-prevnext__dir { color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.site-prevnext__dir { color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .site-prevnext__name { font-weight: var(--font-semibold); overflow-wrap: anywhere; }
 
 /* ── Index pages and the front page ────────────────────────────────────────────────────────────────────────── */
@@ -192,16 +192,16 @@ ol.site-list { list-style: decimal; }
    instead; over a story taller than the picture it keeps to the picture's corner, as a BottomNav does (Index.tsx). */
 .site-card__stage:not([data-tall]) :is(.srp-fab--bottom-end, .srp-fab--bottom-start, .srp-fab--top-end, .srp-fab--top-start),
 .site-card__stage :is(.srp-offline-banner--bottom, .srp-offline-banner--top) { position: static; }
-.site-card__count { margin-block-start: var(--spacing-3); color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.site-card__count { margin-block-start: var(--spacing-3); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 
 .site-hero { padding-block: var(--spacing-12) var(--spacing-16); }
 .site-hero__title { font-size: var(--text-6xl); line-height: var(--text-6xl--line-height); letter-spacing: var(--tracking-tight); }   /* tight, as Heading sets its largest sizes: tighter made the letters touch */
-.site-hero__lead { max-inline-size: var(--container-2xl); margin-block: var(--spacing-4) var(--spacing-8); color: var(--fg-muted); font-size: var(--text-xl); line-height: var(--leading-relaxed); }
+.site-hero__lead { max-inline-size: var(--container-2xl); margin-block: var(--spacing-4) var(--spacing-8); color: var(--fg-secondary); font-size: var(--text-xl); line-height: var(--leading-relaxed); }
 @media (min-width: 64rem) { .site-hero { padding-block: var(--spacing-20) var(--spacing-24); } .site-hero__title { font-size: var(--text-8xl); line-height: var(--text-8xl--line-height); } }
 .site-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-6); max-inline-size: var(--container-2xl); margin-block-start: var(--spacing-12); }
 @media (min-width: 40rem) { .site-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .site-stats__item { display: flex; flex-direction: column-reverse; padding-inline-start: var(--spacing-4); border-inline-start: var(--border-width-2) solid var(--fg-accent); }
-.site-stats__item > dt { color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.site-stats__item > dt { color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .site-stats__item > dd { margin: 0; font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); font-weight: var(--font-semibold); letter-spacing: var(--tracking-tight); font-variant-numeric: tabular-nums; }
 .site-home__section > .site-h2 { margin-block-start: 0; }
 
@@ -211,7 +211,7 @@ ol.site-list { list-style: decimal; }
 /* The page color, not bg-sunken: the status badges here are tints, and the token plan keeps tints off bg-sunken. */
 .site-hero__art { min-inline-size: 0; padding: var(--spacing-4); border: var(--border-width-1) solid var(--separator); border-radius: var(--radius-container); background: var(--bg); }
 .site-hero__switch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-3); margin-block-end: var(--spacing-4); }
-.site-hero__hint { color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.site-hero__hint { color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .site-hero__cards { display: grid; gap: var(--spacing-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); align-items: start; }
 .site-hero__row { grid-column: 1 / -1; }
 .site-hero__col { display: flex; flex-direction: column; gap: var(--spacing-4); min-inline-size: 0; }
@@ -224,22 +224,22 @@ ol.site-list { list-style: decimal; }
 .site-band { padding-block: var(--spacing-16); border-block-start: var(--border-width-1) solid var(--separator); }
 .site-band__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--spacing-4) var(--spacing-8); margin-block-end: var(--spacing-8); }
 .site-band__title { font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); letter-spacing: var(--tracking-tight); }
-.site-band__lead { max-inline-size: var(--container-2xl); margin-block-start: var(--spacing-2); color: var(--fg-muted); font-size: var(--text-lg); line-height: var(--leading-relaxed); }
+.site-band__lead { max-inline-size: var(--container-2xl); margin-block-start: var(--spacing-2); color: var(--fg-secondary); font-size: var(--text-lg); line-height: var(--leading-relaxed); }
 @media (min-width: 64rem) { .site-band { padding-block: var(--spacing-20); } .site-band__title { font-size: var(--text-4xl); line-height: var(--text-4xl--line-height); } }
 .site-band .site-grid { margin-block-start: 0; }
 
 /* One theme in small. The view carries the theme's attributes, so its surface and text are that theme's. */
 .site-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-4); padding: 0; list-style: none; }
 .site-tile__view { display: flex; flex-direction: column; gap: var(--spacing-4); padding: var(--spacing-4); border: var(--border-width-1) solid var(--separator); border-radius: var(--radius-surface); background: var(--bg-raised); color: var(--fg); }
-.site-tile__name { margin-block-start: var(--spacing-2); color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-medium); }
+.site-tile__name { margin-block-start: var(--spacing-2); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-medium); }
 
 .site-principles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--spacing-8) var(--spacing-6); padding: 0; list-style: none; }
 .site-principles--two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); margin-block-start: var(--spacing-8); }
 .site-principle { padding-block-start: var(--spacing-4); border-block-start: var(--border-width-2) solid var(--fg-accent); }
 .site-principle__icon { display: inline-grid; place-items: center; inline-size: var(--spacing-12); block-size: var(--spacing-12); margin-block-end: var(--spacing-3); border-radius: var(--radius-control); background: var(--accent-subtle); color: var(--fg-accent); }
-.site-principle__n { display: block; color: var(--fg-muted); font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-variant-numeric: tabular-nums; }
+.site-principle__n { display: block; color: var(--fg-secondary); font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-variant-numeric: tabular-nums; }
 .site-principle__name { margin-block-start: var(--spacing-1); font-size: var(--text-xl); line-height: var(--text-xl--line-height); }
-.site-principle__line { margin-block-start: var(--spacing-2); color: var(--fg-muted); line-height: var(--leading-relaxed); }
+.site-principle__line { margin-block-start: var(--spacing-2); color: var(--fg-secondary); line-height: var(--leading-relaxed); }
 
 @media (min-width: 48rem) { .site-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 80rem) { .site-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } .site-band .site-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
@@ -249,7 +249,7 @@ ol.site-list { list-style: decimal; }
 .site-screen__bar { display: flex; align-items: center; gap: var(--spacing-3); padding: var(--spacing-2) var(--spacing-3); border-block-end: var(--border-width-1) solid var(--separator); background: var(--bg-sunken); }
 .site-screen__dots { display: inline-flex; gap: var(--spacing-1); }
 .site-screen__dots > span { inline-size: var(--spacing-2); block-size: var(--spacing-2); border-radius: var(--radius-pill); background: var(--border); }
-.site-screen__address { flex: auto; min-inline-size: 0; padding: var(--spacing-px) var(--spacing-3); border-radius: var(--radius-pill); background: var(--bg-raised); color: var(--fg-muted); font-size: var(--text-xs); line-height: var(--text-xs--line-height); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site-screen__address { flex: auto; min-inline-size: 0; padding: var(--spacing-px) var(--spacing-3); border-radius: var(--radius-pill); background: var(--bg-raised); color: var(--fg-secondary); font-size: var(--text-xs); line-height: var(--text-xs--line-height); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .site-screen__view { overflow: hidden; }
 .site-screen__page { display: block; border: 0; transform-origin: 0 0; background: var(--bg-sunken); }
 [dir="rtl"] .site-screen__page { transform-origin: 100% 0; }
@@ -262,8 +262,8 @@ ol.site-list { list-style: decimal; }
 @media (min-width: 40rem) { .site-showcase__stage { padding: var(--spacing-8); } }
 .site-showcase__about { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--spacing-4); margin-block-end: var(--spacing-6); }
 .site-showcase__name { font-size: var(--text-2xl); line-height: var(--text-2xl--line-height); letter-spacing: var(--tracking-tight); }
-.site-showcase__state { color: var(--fg-muted); font-weight: var(--font-normal); }
-.site-showcase__summary { max-inline-size: var(--container-2xl); margin-block-start: var(--spacing-1); color: var(--fg-muted); line-height: var(--leading-relaxed); }
+.site-showcase__state { color: var(--fg-secondary); font-weight: var(--font-normal); }
+.site-showcase__summary { max-inline-size: var(--container-2xl); margin-block-start: var(--spacing-1); color: var(--fg-secondary); line-height: var(--leading-relaxed); }
 
 .site-themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--spacing-6); margin-block-end: var(--spacing-8); padding: 0; list-style: none; }
 /* The page color, not bg-sunken: the samples hold status tints, which the token plan keeps off bg-sunken. */
@@ -275,8 +275,8 @@ ol.site-list { list-style: decimal; }
 /* ── The story ───────────────────────────────────────────────────────────────────────────────────────────────── */
 .site-decisions { margin-block-start: var(--spacing-6); padding: 0; list-style: none; border-block-start: var(--border-width-1) solid var(--separator); }
 .site-decision { display: flex; gap: var(--spacing-4); padding-block: var(--spacing-3); border-block-end: var(--border-width-1) solid var(--separator); }
-.site-decision__n { flex: none; color: var(--fg-muted); font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--leading-relaxed); font-variant-numeric: tabular-nums; }
+.site-decision__n { flex: none; color: var(--fg-secondary); font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--leading-relaxed); font-variant-numeric: tabular-nums; }
 .site-decision > .site-p { max-inline-size: none; margin: 0; }
 /* A decision a later one replaced: its title quieter, and which one replaced it at the end of the row. */
-.site-decision:has(.site-decision__note) > .site-p { color: var(--fg-muted); }
-.site-decision__note { flex: none; margin-inline-start: auto; color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+.site-decision:has(.site-decision__note) > .site-p { color: var(--fg-secondary); }
+.site-decision__note { flex: none; margin-inline-start: auto; color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--leading-relaxed); }

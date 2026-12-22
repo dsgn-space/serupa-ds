@@ -104,8 +104,8 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border}",
-        "$description": "Disabled: the edge.",
+        "$value": "{color.border-subtle}",
+        "$description": "The selected segment's outline while the control is disabled: the same faint hairline as at rest.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--segmented-control-border-disabled"

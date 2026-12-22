@@ -550,6 +550,9 @@ describe('EventCalendar creating and moving', () => {
     await drag(hours, [at('2025-03-05', 10.6), at('2025-03-05', 11.4)], at('2025-03-05', 10.2), 'mouse', false);
     const ghost = ghostIn('2025-03-05')!;
     expect([ghost.style.getPropertyValue('--srp-evc-at'), ghost.style.getPropertyValue('--srp-evc-for')]).toEqual(['10', '1.5']);
+    // Its outline is a color of its own: a page that recolors the calendar's focus ring leaves it alone.
+    ghost.parentElement!.style.setProperty('--event-calendar-focus-ring', 'rgb(1, 2, 3)');
+    expect(css(ghost).borderTopColor).toBe(color('var(--fg-accent)'));
     fire('pointerup', document, ...at('2025-03-05', 11.4)); await tick();
     // The all-day row is the whole day, as the month's days are.
     await drag(pinned('2025-03-05'), []);

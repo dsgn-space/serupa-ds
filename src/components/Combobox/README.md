@@ -65,12 +65,12 @@ Drawn from the `Multiple` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `border`, the arrow in `fg-muted` |
+| Rest | `fill-quaternary` background, 1px `border`, the arrow in `fg-tertiary` |
 | Hover | the edge darkens to `border-strong`; an invalid field keeps its `danger` edge; the arrow under the pointer takes a `fill-secondary` fill, `fill` while pressed |
-| Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
+| Focus | Like Input: the border and a 1px ring hugging it in `fg-accent` (2px in all), and a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the arrow is off with a plain cursor, and the list doesn't open |
-| Disabled | `fill-secondary` background, `border` edge and `fg-muted` at full opacity, `not-allowed` cursor; the list doesn't open |
+| Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; the list doesn't open |
 
 ## Behavior
 
@@ -160,9 +160,9 @@ Each is an optional override: set it on the page, a container or one combobox. T
 | `--combobox-listbox-bg` | `bg-raised` | The list's background. |
 | `--combobox-listbox-border` | `separator` | The list's outline. |
 | `--combobox-option-color` | `fg` | An option's label. |
-| `--combobox-option-bg-active` | `fill-secondary` | The highlighted option (hover or arrow keys). Its second line turns to `text` on it. |
+| `--combobox-option-bg-active` | `fill-secondary` | The highlighted option (hover or arrow keys). Its second line turns to `fg` on it. |
 | `--combobox-option-bg-pressed` | `fill` | An option while it's held down, one step past option-bg-active, as a Menu item is. |
-| `--combobox-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
+| `--combobox-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `fg`-dark with more contrast. |
 | `--combobox-description-color` | `fg-secondary` | An option's second line, the group headings, and the empty and loading messages. |
 | `--combobox-check` | `fg-accent` | The check next to the selected option. |
 | `--combobox-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |

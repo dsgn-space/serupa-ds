@@ -103,7 +103,7 @@ Every icon is the 24px design (Material Symbols' optical size 24), scaled.
 
 ### Color
 
-Icons take the text color (`currentColor`). Set it with an alias, never a palette color: `text` or `fg-muted` for neutral icons, and `success`, `warning`, `danger` or `info` for status icons. Icons that carry meaning need 3:1 contrast against their background.
+Icons take the text color (`currentColor`). Set it with an alias, never a palette color: `fg` or `fg-tertiary` for neutral icons, and `fg-success`, `fg-warning`, `fg-danger` or `fg-info` for status icons. Icons that carry meaning need 3:1 contrast against their background.
 
 ### Common icons
 

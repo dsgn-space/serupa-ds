@@ -22,18 +22,18 @@ html, body { background-color: var(--bg); }
 .sbdocs-content pre:not(.docs-story *), .docblock-source { background-color: var(--bg-sunken) !important; border-color: var(--separator) !important; }
 :is(.sbdocs-content pre:not(.docs-story *), .docblock-source) :is(code, span) { color: var(--fg) !important; }
 :is(.sbdocs-content pre:not(.docs-story *), .docblock-source) .token:is(.keyword, .tag, .attr-name, .class-name, .boolean, .number, .builtin) { color: var(--fg-accent) !important; }
-:is(.sbdocs-content pre:not(.docs-story *), .docblock-source) .token:is(.comment, .prolog, .doctype) { color: var(--fg-secondary, var(--fg-muted)) !important; }
+:is(.sbdocs-content pre:not(.docs-story *), .docblock-source) .token:is(.comment, .prolog, .doctype) { color: var(--fg-secondary) !important; }
 [data-theme$="-dark"] .docblock-argstable :is(tbody, tr, td, th) { background-color: var(--bg-raised) !important; color: var(--fg) !important; border-color: var(--separator) !important; }
 [data-theme$="-dark"] .docblock-argstable tbody { box-shadow: 0 0 0 1px var(--separator) !important; }
 [data-theme$="-dark"] .docblock-argstable :is(input, textarea, select, button) { background-color: var(--fill-quaternary); color: var(--fg); border-color: var(--border); }
-[data-theme$="-dark"] .docblock-argstable td span:not(label span, [title="Required"]) { background-color: transparent !important; border-color: var(--separator) !important; color: var(--fg-muted) !important; }   /* type chips; not the boolean and radio controls, whose spans show the selected value, or the required mark */
+[data-theme$="-dark"] .docblock-argstable td span:not(label span, [title="Required"]) { background-color: transparent !important; border-color: var(--separator) !important; color: var(--fg-secondary) !important; }   /* type chips; not the boolean and radio controls, whose spans show the selected value, or the required mark */
 /* The boolean switch: a light chip for the chosen half and 50%-alpha dark text for the other, which vanishes on a
    dark page. Here the track is surface-muted, the chosen half a raised surface chip, both in readable text. */
 [data-theme$="-dark"] .docblock-argstable label:has(> input[role="switch"]) { background-color: var(--bg-sunken) !important; box-shadow: inset 0 0 0 1px var(--separator) !important; }
-[data-theme$="-dark"] .docblock-argstable label:has(> input[role="switch"]) > span { background-color: transparent !important; color: var(--fg-muted) !important; box-shadow: none !important; }
+[data-theme$="-dark"] .docblock-argstable label:has(> input[role="switch"]) > span { background-color: transparent !important; color: var(--fg-secondary) !important; box-shadow: none !important; }
 [data-theme$="-dark"] .docblock-argstable label:has(> input[role="switch"]:not(:checked)) > span:first-of-type,
 [data-theme$="-dark"] .docblock-argstable label:has(> input[role="switch"]:checked) > span:last-of-type { background-color: var(--bg-raised) !important; color: var(--fg) !important; box-shadow: 0 0 0 1px var(--separator) !important; }
-[data-theme$="-dark"] .docblock-argstable td div:not(:has(input, textarea, select, button)) { color: var(--fg-muted) !important; }
+[data-theme$="-dark"] .docblock-argstable td div:not(:has(input, textarea, select, button)) { color: var(--fg-secondary) !important; }
 [data-theme$="-dark"] .docblock-argstable td:first-child, [data-theme$="-dark"] .docblock-argstable td:first-child * { color: var(--fg) !important; }
 [data-theme$="-dark"] .sbdocs-content .sb-unstyled { color: var(--fg); }
 
@@ -121,7 +121,7 @@ html, body { background-color: var(--bg); }
 .sb-wide { overflow-x: auto; }
 :is(.sbdocs-content .sb-wide, .sb-wide--scrolls):has(> table) { margin-block: 16px; }
 .sb-wide > table { margin-block: 0; }
-.sbdocs-content .sb-copy-guide { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); color: var(--fg-muted); }
+.sbdocs-content .sb-copy-guide { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); color: var(--fg-secondary); }
 
 /* Reflow (WCAG 1.4.10 on the docs themselves): at 320px, which is a 1280px screen at 400% zoom, a page scrolls
    only up and down. On a narrow screen inline code wraps and breaks anywhere it must (token names, signatures and

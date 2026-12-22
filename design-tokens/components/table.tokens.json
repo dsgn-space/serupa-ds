@@ -55,7 +55,7 @@
       "avatar-bg-shaded": {
         "$type": "color",
         "$value": "{color.fill}",
-        "$description": "An Avatar's fill in a hovered, striped or selected row: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade.",
+        "$description": "An Avatar's fill in a hovered, striped or selected row: one step up, since `fill-secondary`, its usual fill, is the same as the shade.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--table-avatar-bg-shaded"

@@ -98,7 +98,7 @@ On hover the solid `danger` fill lightens a little, as every solid fill does, an
 | `md` *(default)* | 32px (`control-height-md`) | 12px | `text-sm` (14px) | 16px | 6px |
 | `lg` | 44px (`control-height-lg`) | 20px | `text-base` (16px) | 20px | 8px |
 
-All sizes use `font-medium` and `radius-control` (6px; a brand can change it). `primary`, `secondary` and `outline` buttons (and their destructive versions) carry `elevation-rest` (`shadow-xs`, a 1px, 5% black shadow); `ghost` and `link` stay flat, and disabled buttons drop the shadow. A disabled button is drawn in muted colors (`fill-secondary` with a `fg-tertiary` label and a `separator`; ghost and link keep no box), not faded: its label stays at least 3:1 in every theme, like a disabled field's, and 4.5:1 with more contrast, so a disabled button with a `disabledReason` can still be read. Use `lg` where touch matters: 44px is the minimum comfortable tap target. `sm` belongs in dense desktop UI like tables and toolbars. On a touch screen every size takes a press 44px across anyway, with nothing moving: an invisible box reaches past the button's edges. With other buttons in the same row it stops halfway into the gap (ButtonGroup and Toolbar tell it their gap; elsewhere it assumes 4px), so a press goes to the nearer button and never to a neighbor's face.
+All sizes use `font-medium` and `radius-control` (6px; a brand can change it). `primary`, `secondary` and `outline` buttons (and their destructive versions) carry `elevation-rest` (`shadow-xs`, a 1px, 5% black shadow); `ghost` and `link` stay flat, and disabled buttons drop the shadow. A disabled button is drawn in muted colors (`fill-secondary` with a `fg-tertiary` label and a `border-subtle` edge; ghost and link keep no box), not faded: its label stays at least 3:1 in every theme, like a disabled field's, and 4.5:1 with more contrast, so a disabled button with a `disabledReason` can still be read. Use `lg` where touch matters: 44px is the minimum comfortable tap target. `sm` belongs in dense desktop UI like tables and toolbars. On a touch screen every size takes a press 44px across anyway, with nothing moving: an invisible box reaches past the button's edges. With other buttons in the same row it stops halfway into the gap (ButtonGroup and Toolbar tell it their gap; elsewhere it assumes 4px), so a press goes to the nearer button and never to a neighbor's face.
 
 ### Content
 
@@ -307,7 +307,7 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-destructive-focus-ring` | `danger` | Keyboard focus ring on a destructive button. |
 | `--button-bg-disabled` | `fill-secondary` | A disabled filled, outline or secondary button's background, in place of fading its own colors: muted, so it reads as off, with its label still at least 3:1. |
 | `--button-text-disabled` | `fg-tertiary` | A disabled button's label and icon, in every variant (at least 3:1 on bg-disabled, more with more contrast). |
-| `--button-border-disabled` | `separator` | A disabled outline or secondary button's border. |
+| `--button-border-disabled` | `border-subtle` | A disabled outline or secondary button's border. |
 | `--button-on-dark` | `white` | surface="dark": the ink every variant is drawn in over dark media (a primary button's fill; the others' text, border and ring). |
 | `--button-on-dark-text` | `black` | surface="dark": a primary button's text, on the ink. |
 | `--button-on-light` | `black` | surface="light": the ink every variant is drawn in over light media. |
