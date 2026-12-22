@@ -10,19 +10,30 @@ import { Link } from '../../src/components/Link/Link';
 import { Navbar, NavbarLink } from '../../src/components/Navbar/Navbar';
 import { Sidebar, SidebarItem, SidebarSection } from '../../src/components/Sidebar/Sidebar';
 import { SkipLink } from '../../src/components/SkipLink/SkipLink';
+import { SerupaProvider } from '../../src/internal/provider';
+import { pageLanguage } from './language';
 import { pages, sectionOf, sections, type NavSection } from './pages';
-import { navigate, usePath } from './router';
+import { href, navigate, usePath } from './router';
+import { say, searchWords, siteLanguage, translated } from './words';
 import { ThemeControls } from './theme';
 import { searchPages } from './search';
 import { registerSiteIcons } from './icons';
 
 registerSiteIcons();
 
-// Every page, for the search: its section is its group, and its summary shows under the name and finds it by what it does.
-const commands: Command[] = [
-  ...sections.filter((s) => s.lead).map((s) => ({ id: s.path, label: s.label, group: 'Sections', onSelect: () => navigate(s.path) })),
-  ...pages.map((p) => ({ id: p.path, label: p.name, group: p.section, description: p.summary || undefined, keywords: [p.group, ...p.also].filter(Boolean), onSelect: () => navigate(p.path) })),
+// Every page, for the search: its section is its group, and its summary shows under the name and finds it by what it
+// does, as do the words people type for it in the page's language. A page's own name is as the page has it.
+const commandsNow = (): Command[] => [
+  ...sections.filter((s) => s.lead).map((s) => ({ id: s.path, label: say(s.label), group: say('Sections'), keywords: [s.label], onSelect: () => navigate(s.path) })),
+  ...pages.map((p) => ({ id: p.path, label: p.name, group: say(p.section), description: p.summary || undefined, keywords: [p.group, ...searchWords(p.path), ...p.also].filter(Boolean), onSelect: () => navigate(p.path) })),
 ];
+
+/** The components inside speak the page's language, inside a page whose text is English too. */
+export function PageWords({ children }: { children: React.ReactNode }) {
+  if (!translated()) return children;
+  const { locale, labels } = pageLanguage();
+  return <SerupaProvider locale={locale} labels={labels}><div className="contents" lang={siteLanguage()}>{children}</div></SerupaProvider>;
+}
 
 // The site's own pages, after the docs' sections.
 const EXTRA: Array<[string, string]> = [['/showcase', 'Showcase'], ['/themes', 'Theme gallery'], ['/about', 'About']];
@@ -39,8 +50,8 @@ function SectionNav({ section, path }: { section: NavSection; path: string }) {
     const a = at.getBoundingClientRect(), b = box.getBoundingClientRect();
     if (a.top < b.top || a.bottom > b.bottom) box.scrollTop += a.top - b.top - (b.height - a.height) / 2;
   }, [path]);
-  return <Sidebar ref={nav} aria-label={section.label} className="site-sidebar">
-    {section.groups.map((g) => <SidebarSection key={g.title} title={g.title || undefined}>
+  return <Sidebar ref={nav} aria-label={say(section.label)} className="site-sidebar">
+    {section.groups.map((g) => <SidebarSection key={g.title} title={g.title ? say(g.title) : undefined}>
       {g.pages.map((p) => <SidebarItem key={p.path} href={p.path} label={p.name} current={p.path === path} />)}
     </SidebarSection>)}
   </Sidebar>;
@@ -82,55 +93,61 @@ function useKeptQuery(): [string, (q: string) => void] {
   }, [])];
 }
 
-export function Shell({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) {
+/** english: the page's text isn't in the site's other languages, so there it says so and is marked as English. */
+export function Shell({ children, aside, english = false }: { children: React.ReactNode; aside?: React.ReactNode; english?: boolean }) {
   const path = usePath();
   const section = sectionOf(path);
   // A section's own index page lists its pages itself; the list beside the content is for the pages inside it.
   const side = section && section.path !== path || section?.id === 'start' ? section : undefined;
   const [search, setSearch] = React.useState(false);
   const [query, setQuery] = useKeptQuery();
-  const found = React.useMemo(() => searchPages(commands, query), [query]);
+  const commands = React.useMemo(commandsNow, []);
+  const foreign = english && translated();
+  const found = React.useMemo(() => searchPages(commands, query), [commands, query]);
   const [browse, setBrowse] = React.useState(false);
   React.useEffect(() => { setBrowse(false); }, [path]);
   // The drawer's list is drawn when it first opens, not hidden in every page; it stays, so closing doesn't empty it.
   const [browsed, setBrowsed] = React.useState(false);
   if (browse && !browsed) setBrowsed(true);
   return <div className="site">
+    <PageWords>
     <SkipLink />
-    <Navbar sticky size="full" aria-label="Main"
-      brand={<a href="/" className="site-brand" aria-label="Serupa, home"><svg className="site-brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 2h2v2h-2zM5 2h2v2h-2zM17 2h2v2h-2zM20 2h2v2h-2zM2 5h2v2h-2zM5 5h2v2h-2zM8 5h2v2h-2zM14 5h2v2h-2zM17 5h2v2h-2zM20 5h2v2h-2zM5 8h2v2h-2zM8 8h2v2h-2zM14 8h2v2h-2zM17 8h2v2h-2zM11 11h2v2h-2zM5 14h2v2h-2zM8 14h2v2h-2zM14 14h2v2h-2zM17 14h2v2h-2zM2 17h2v2h-2zM5 17h2v2h-2zM8 17h2v2h-2zM14 17h2v2h-2zM17 17h2v2h-2zM20 17h2v2h-2zM2 20h2v2h-2zM5 20h2v2h-2zM17 20h2v2h-2zM20 20h2v2h-2z" /></svg>Serupa</a>}
+    <Navbar sticky size="full" aria-label={say('Main')}
+      brand={<a href={href('/')} className="site-brand" aria-label={say('Serupa, home')}><svg className="site-brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 2h2v2h-2zM5 2h2v2h-2zM17 2h2v2h-2zM20 2h2v2h-2zM2 5h2v2h-2zM5 5h2v2h-2zM8 5h2v2h-2zM14 5h2v2h-2zM17 5h2v2h-2zM20 5h2v2h-2zM5 8h2v2h-2zM8 8h2v2h-2zM14 8h2v2h-2zM17 8h2v2h-2zM11 11h2v2h-2zM5 14h2v2h-2zM8 14h2v2h-2zM14 14h2v2h-2zM17 14h2v2h-2zM2 17h2v2h-2zM5 17h2v2h-2zM8 17h2v2h-2zM14 17h2v2h-2zM17 17h2v2h-2zM20 17h2v2h-2zM2 20h2v2h-2zM5 20h2v2h-2zM17 20h2v2h-2zM20 20h2v2h-2z" /></svg>Serupa</a>}
       // Search and the theme switches are for the screen: a printed page leaves them out.
       actions={<div className="contents" data-print="hide">
-        <Button className="site-search" variant="outline" size="sm" startIcon="search" onClick={() => setSearch(true)}>Search <Kbd keys={['mod', 'K']} size="sm" /></Button>
-        <IconButton className="site-search-compact" icon="search" label="Search" variant="ghost" onClick={() => setSearch(true)} />
+        <Button className="site-search" variant="outline" size="sm" startIcon="search" onClick={() => setSearch(true)}>{say('Search')} <Kbd keys={['mod', 'K']} size="sm" /></Button>
+        <IconButton className="site-search-compact" icon="search" label={say('Search')} variant="ghost" onClick={() => setSearch(true)} />
         <ThemeControls />
       </div>}>
-      {sections.map((s) => <NavbarLink key={s.id} href={s.path} current={section?.id === s.id}>{s.label}</NavbarLink>)}
-      {EXTRA.map(([to, label]) => <NavbarLink key={to} href={to} current={path === to}>{label}</NavbarLink>)}
+      {sections.map((s) => <NavbarLink key={s.id} href={s.path} current={section?.id === s.id}>{say(s.label)}</NavbarLink>)}
+      {EXTRA.map(([to, label]) => <NavbarLink key={to} href={to} current={path === to}>{say(label)}</NavbarLink>)}
     </Navbar>
     {/* The site matches the words itself (searchPages): in any order, and past a slip of the keys. */}
-    <CommandPalette commands={found} filter={false} query={query} onQueryChange={setQuery} open={search} onOpenChange={setSearch} placeholder="Search the docs" emptyText="No page matches" />
+    <CommandPalette commands={found} filter={false} query={query} onQueryChange={setQuery} open={search} onOpenChange={setSearch} placeholder={say('Search the docs')} emptyText={say('No page matches')} />
+    </PageWords>
     <div className="site-body" data-side={side ? '' : undefined} data-aside={aside ? '' : undefined}>
-      {side && <Side section={side} path={path} />}
+      {side && <PageWords><Side section={side} path={path} /></PageWords>}
       <main id="main" className="site-main">
-        {side && <div className="site-browse" data-print="hide">
-          <Button variant="outline" size="sm" startIcon="menu" onClick={() => setBrowse(true)}>{side.label}</Button>
-          <Drawer open={browse} onOpenChange={setBrowse} title={side.label} placement="start">
+        {side && <PageWords><div className="site-browse" data-print="hide">
+          <Button variant="outline" size="sm" startIcon="menu" onClick={() => setBrowse(true)}>{say(side.label)}</Button>
+          <Drawer open={browse} onOpenChange={setBrowse} title={say(side.label)} placement="start">
             {(browse || browsed) && <SectionNav section={side} path={path} />}
           </Drawer>
-        </div>}
-        {children}
+        </div></PageWords>}
+        {foreign ? <><p className="site-untranslated">{say('This page isn’t translated yet, so it’s in English.')}</p><div lang="en">{children}</div></>
+          : english ? children : <PageWords>{children}</PageWords>}
       </main>
-      {aside && <aside className="site-aside" aria-label="On this page" data-print="hide">{aside}</aside>}
+      {aside && <aside className="site-aside" aria-label={foreign ? 'On this page' : say('On this page')} lang={foreign ? 'en' : undefined} data-print="hide">{aside}</aside>}
     </div>
-    <footer className="site-footer">
-      <p>Serupa {__VERSION__}, designed and built by Diki.</p>
+    <PageWords><footer className="site-footer">
+      <p>{say('Serupa {version}, designed and built by Diki.', { version: __VERSION__ })}</p>
       <p className="flex flex-wrap gap-4">
-        <Link href="/about" tone="neutral" underline="hover">The story</Link>
-        <Link href="/changelog" tone="neutral" underline="hover">Changelog</Link>
-        <Link href="/accessibility-statement" tone="neutral" underline="hover">Accessibility</Link>
-        <Link href="/versioning-and-tools" tone="neutral" underline="hover">Versioning</Link>
+        <Link href="/about" tone="neutral" underline="hover">{say('The story')}</Link>
+        <Link href="/changelog" tone="neutral" underline="hover">{say('Changelog')}</Link>
+        <Link href="/accessibility-statement" tone="neutral" underline="hover">{say('Accessibility')}</Link>
+        <Link href="/versioning-and-tools" tone="neutral" underline="hover">{say('Versioning')}</Link>
       </p>
-    </footer>
+    </footer></PageWords>
   </div>;
 }

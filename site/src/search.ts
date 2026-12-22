@@ -3,7 +3,7 @@
 // "pick a date", "brand color" or "buton" is looking for DatePicker, Themes and Button.
 import type { Command } from '../../src/components/CommandPalette/CommandPalette';
 
-const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const fold = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
 // Words that say nothing about what is looked for.
 const SKIP = new Set(['a', 'an', 'the', 'to', 'of', 'for', 'in', 'on', 'my', 'how', 'do', 'i', 'can', 'with', 'and', 'or']);
 // A label's words: "DatePicker" is "date" and "picker", and "datepicker" too.
@@ -11,6 +11,17 @@ const wordsOf = (s: string) => {
   const split = fold(s.replace(/([a-z])([A-Z])/g, '$1 $2')).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   return split.length > 1 ? [...split, split.join('')] : split;
 };
+
+// Japanese is written without spaces: "日付を選ぶ" is 日付, を and 選ぶ. The browser splits it, and the short kana between
+// the words (を, の, から) say nothing about what is looked for.
+const CJK = /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]/u;
+const particle = (w: string) => /^\p{sc=Hiragana}{1,2}$/u.test(w);
+function typedWords(q: string): string[] {
+  const list = q.split(' ').filter((w) => !SKIP.has(w));
+  if (!CJK.test(q) || typeof Intl.Segmenter !== 'function') return list;
+  const words = new Intl.Segmenter('ja', { granularity: 'word' });
+  return list.flatMap((w) => (CJK.test(w) ? [...words.segment(w)].filter((s) => s.isWordLike && !particle(s.segment)).map((s) => s.segment) : [w]));
+}
 
 /** Edits between a and b (a letter added, dropped, changed, or two swapped), stopping past `most`. */
 export function edits(a: string, b: string, most: number): number {
@@ -33,6 +44,8 @@ export function edits(a: string, b: string, most: number): number {
 function wordScore(typed: string, word: string): number {
   if (word === typed) return 3;
   if (word.startsWith(typed)) return 2;
+  // A Japanese word has no space before it to start after: 選択 is in 日付選択.
+  if (CJK.test(typed)) return word.includes(typed) ? 1 : 0;
   if (typed.length < 4) return 0;
   const most = typed.length >= 8 ? 2 : 1;
   return edits(typed, word.slice(0, typed.length + most), most) <= most || edits(typed, word, most) <= most ? 1 : 0;
@@ -55,7 +68,7 @@ function whole(c: Command, q: string): number {
 export function searchPages(commands: readonly Command[], query: string, limit = 50): Command[] {
   const q = fold(query).trim().replace(/\s+/g, ' ');
   if (!q) return [...commands];
-  const typed = q.split(' ').filter((w) => !SKIP.has(w));
+  const typed = typedWords(q);
   const scored = commands.map((c, i) => {
     const s = whole(c, q);
     if (s) return { c, i, s: 10 + s };

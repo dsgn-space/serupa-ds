@@ -4,6 +4,7 @@ import * as React from 'react';
 import { Loader } from '../../src/components/Loader/Loader';
 import { fromSite } from './reload';
 import { Shell } from './Shell';
+import { say } from './words';
 
 export const VIEWS: Record<string, () => Promise<React.ComponentType>> = {
   '/': () => import('./Home').then((m) => m.Home),
@@ -27,5 +28,5 @@ export function View({ path }: { path: string }) {
     return () => { live = false; };
   }, [path, Page]);
   if (failed) throw failed;
-  return Page ? <Page /> : <Shell><div className="site-loading"><Loader size="lg" label="Loading the page" /></div></Shell>;
+  return Page ? <Page /> : <Shell><div className="site-loading"><Loader size="lg" label={say('Loading the page')} /></div></Shell>;
 }

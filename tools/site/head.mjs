@@ -9,6 +9,17 @@ import { sitePages } from './pages.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 
+/** The site's languages, English first (site/src/words.ts). */
+export const LANGUAGES = /** @type {{ id: string, name: string }[]} */ (JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'src', 'site-languages.json'), 'utf8')));
+/** A path in a language, as site/src/words.ts pathIn gives it: "/components" is "/id/components" in Indonesian. */
+export const pathIn = (p, id) => (id === 'en' ? p : `/${id}${p === '/' ? '' : p}`);
+/** What a language's file calls each of the site's own phrases, given in English. */
+function wordsOf(id, root) {
+  /** @type {Record<string, string>} */
+  const words = id === 'en' ? {} : JSON.parse(fs.readFileSync(path.join(root, 'site', 'content', `${id}.json`), 'utf8')).words;
+  return (/** @type {string} */ english) => words[english] ?? english;
+}
+
 export const SITE_NAME = 'Serupa';
 /** The front page's title, and the description of any page that has none of its own. */
 export const HOME_TITLE = 'Serupa design system';
@@ -64,7 +75,7 @@ export function siteSections(root = ROOT) {
   /** @type {{ id: string, label: string, path: string, lead?: string }[]} */
   const list = JSON.parse(fs.readFileSync(path.join(root, 'site', 'src', 'sections.json'), 'utf8'));
   const count = sitePages(root).filter((p) => p.component).length;
-  return list.map((s) => ({ ...s, lead: s.lead?.replace('{count}', String(count)) }));
+  return list.map((s) => ({ ...s, count }));
 }
 
 // The site's own pages, whose names a docs page may share.
@@ -84,20 +95,27 @@ export function pageTitle(page, all) {
 /**
  * Every address the site answers, with the title its page sets (site/src/*.tsx set the same one as they draw) and its
  * description. /frame/<story> is left out: it is one story drawn alone for a frame on the site's own pages, not a page
- * to share or find.
- * @returns {{ path: string, title: string, description: string }[]}
+ * to share or find. Every address is there in each language; translated says whether its text is, since a page that is
+ * still in English there shouldn't be found beside the English one.
+ * @returns {{ path: string, title: string, description: string, language: string, english: string, translated: boolean }[]}
  */
 export function siteRoutes(root = ROOT) {
-  const mine = [
+  return LANGUAGES.flatMap(({ id }) => routesIn(id, root));
+}
+function routesIn(language, root) {
+  const say = wordsOf(language, root);
+  const own = [
     { path: '/', title: HOME_TITLE, description: DEFAULT_DESCRIPTION },
     { path: '/about', title: `The story · ${SITE_NAME}`, description: 'Why Serupa exists and how it is made: the story, the principles it holds to and the decisions on record.' },
     { path: '/themes', title: `Theme gallery · ${SITE_NAME}`, description: 'One piece of product under every Serupa theme at once, each brand color in light and dark, with more contrast, density and roundness.' },
     { path: '/showcase', title: `Showcase · ${SITE_NAME}`, description: 'Every Serupa pattern as a whole screen, at a phone’s, a tablet’s or a laptop’s width, in its loading, empty and error states.' },
   ];
-  const indexes = siteSections(root).filter((s) => s.lead).map((s) => ({ path: s.path, title: `${s.label} · ${SITE_NAME}`, description: /** @type {string} */ (s.lead) }));
+  // The front page and the story are in English only, as the docs' pages are.
+  const mine = own.map((r) => (r.path === '/' || r.path === '/about' ? r : { ...r, title: r.title.replace(/^(.*) · /, (_, name) => `${say(name)} · `), description: say(r.description), translated: true }));
+  const indexes = siteSections(root).filter((s) => s.lead).map((s) => ({ path: s.path, title: `${say(s.label)} · ${SITE_NAME}`, description: say(/** @type {string} */ (s.lead)).replace('{count}', String(s.count)), translated: true }));
   const all = sitePages(root);
   const pages = all.map((p) => ({ path: p.path, title: pageTitle(p, all), description: describe(p, root) }));
-  return [...mine, ...indexes, ...pages];
+  return [...mine, ...indexes, ...pages].map((r) => ({ ...r, path: pathIn(r.path, language), language, english: r.path, translated: language === 'en' || 'translated' in r }));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {

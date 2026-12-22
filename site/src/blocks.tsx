@@ -19,6 +19,8 @@ import { href } from './router';
 import { Drawn } from './drawn';
 import { ENGLISH, inLanguage, langProps, useExampleLanguage, type ExampleLanguage } from './language';
 import { LanguageMenu } from './LanguageMenu';
+import { PageWords } from './Shell';
+import { say } from './words';
 import { StoryView, entryOf, parameter, sourceOf, type StoryEntry } from './stories';
 
 export { Markdown };
@@ -197,10 +199,10 @@ function Stage({ entry, className, language = ENGLISH }: { entry: StoryEntry; cl
   const whole = parameter(entry, 'layout') === 'fullscreen' ? '' : undefined;
   return <div ref={stage} className={className} data-site-demo="" data-site-whole={whole} inert={!awake} {...(mode === 'held' ? {} : langProps(language))} {...(mode === 'run' ? { [ARMED]: '', tabIndex: -1 } : {})} onPointerEnter={arm} onFocus={arm}>
     {mode === 'held'
-      ? <div className="site-held">
-        <p>This example opens over the page.</p>
-        <Button ref={(n: HTMLElement | null) => { again.current = n; }} variant="outline" startIcon="play_arrow" onClick={() => setMode('run')}>Open the example<span className="sr-only">: {entry.name}</span></Button>
-      </div>
+      ? <PageWords><div className="site-held">
+        <p>{say('This example opens over the page.')}</p>
+        <Button ref={(n: HTMLElement | null) => { again.current = n; }} variant="outline" startIcon="play_arrow" onClick={() => setMode('run')}>{say('Open the example')}<span className="sr-only">: {entry.name}</span></Button>
+      </div></PageWords>
       : <Drawn key={mode}><StoryView entry={entry} language={language} /></Drawn>}
   </div>;
 }
@@ -223,11 +225,11 @@ function Demo({ entry }: { entry: StoryEntry }) {
     {own
       ? <div className="site-demo__stage" data-site-demo=""><iframe className="site-demo__frame" title={`${entry.name}, example`} src={href(inLanguage(`/frame/${own.id}--${entry.slug}`, language))} loading="lazy" /></div>
       : <Stage entry={entry} className="site-demo__stage" language={language} />}
-    <div className="site-demo__bar" data-print="hide">
+    <PageWords><div className="site-demo__bar" data-print="hide">
       <LanguageMenu />
-      <Button variant="ghost" size="sm" startIcon="code" aria-expanded={open} aria-controls={id} onClick={toggle}>{open ? 'Hide code' : 'Show code'}</Button>
-      <CopyButton value={() => sourceOf(entry)} variant="ghost" size="sm">Copy code<span className="sr-only">: {entry.name}</span></CopyButton>
-    </div>
+      <Button variant="ghost" size="sm" startIcon="code" aria-expanded={open} aria-controls={id} onClick={toggle}>{say(open ? 'Hide code' : 'Show code')}</Button>
+      <CopyButton value={() => sourceOf(entry)} variant="ghost" size="sm">{say('Copy code')}<span className="sr-only">: {entry.name}</span></CopyButton>
+    </div></PageWords>
     <div id={id} className="site-demo__code" hidden={!open}>
       {open && (code == null ? <Loader size="sm" label="Loading the code" /> : <CodeBlock language="tsx" title={`${entry.exportName} in ${entry.file.split('/').pop()}`} code={code} />)}
     </div>
