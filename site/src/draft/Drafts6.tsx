@@ -4,14 +4,13 @@ import * as React from 'react';
 import { Button } from '../../../src/components/Button/Button';
 import { Calendar } from '../../../src/components/Calendar/Calendar';
 import { Heading } from '../../../src/components/Heading/Heading';
-import { IconButton } from '../../../src/components/IconButton/IconButton';
 import { Icon } from '../../../src/components/Icon/Icon';
 import { SegmentedControl } from '../../../src/components/SegmentedControl/SegmentedControl';
 import { Select } from '../../../src/components/Select/Select';
 import { SerupaProvider } from '../../../src/internal/provider';
 import * as F from '../../../src/material';
 import * as O from '../../../src/material/outlined';
-import { langProps, languageName, languages, ownName, pageLanguage, pickLanguage, useExampleLanguage } from '../language';
+import { langProps, languageName, languages, ownName, pageLanguage, pickLanguage } from '../language';
 import { pages } from '../pages';
 import { RouterLink } from '../router';
 import { DEVICES, Screen } from '../Screen';
@@ -44,18 +43,18 @@ const keep = (v: { axes: Axes; y?: number }) => { try { sessionStorage.setItem(K
 function useAxes() {
   const [axes, setAxes] = React.useState<Axes>(() => kept().axes);
   React.useEffect(() => { const d = document.documentElement.dataset; for (const [k, v] of Object.entries(axes)) d[k] = v; keep({ axes }); return () => { for (const k of Object.keys(axes)) delete d[k]; }; }, [axes]);
-  return { axes, pick: (k: keyof Axes) => (v: string) => setAxes((a) => ({ ...a, [k]: v })), clear: () => setAxes({}) };
+  return { axes, pick: (k: keyof Axes) => (v: string) => setAxes((a) => ({ ...a, [k]: v })) };
 }
-/** The language the page is in. The site's own languages each have an address, so choosing one opens it, at the same
- *  place on the page; Arabic isn't one of them and changes this page where it stands. */
+/** The language the page is in. Each of the site's languages has an address, so choosing one opens it, at the same place
+ *  on the page. */
 function useSpoken(axes: Axes) {
-  const example = useExampleLanguage(), demo = example.id === 'ar', language = demo ? example : pageLanguage();
+  const language = pageLanguage();
   React.useLayoutEffect(() => { const y = kept().y; if (y) { window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } }, []);
   const speak = (id: string) => {
     pickLanguage(id);
-    if (id === 'ar' || id === siteLanguage()) return;
+    if (id === siteLanguage()) return;
     keep({ axes, y: window.scrollY });
-    window.location.assign(import.meta.env.BASE_URL.replace(/\/$/, '') + pathIn(window.location.pathname.replace(/^\/(id|ja)(?=\/|$)/, '') || '/', id));
+    window.location.assign(import.meta.env.BASE_URL.replace(/\/$/, '') + pathIn(window.location.pathname.replace(/^\/(id|ja|ar)(?=\/|$)/, '') || '/', id));
   };
   return { language, speak };
 }
@@ -92,11 +91,10 @@ function Showcase({ t, axes, mode, language }: { t: Words; mode: string; axes: A
 
 export function DraftJ() {
   const { theme, brand, set } = useTheme(), mode = theme.endsWith('-dark') ? 'dark' : 'light';
-  const { axes, pick, clear } = useAxes(), outline = axes.icons === 'outline';
+  const { axes, pick } = useAxes(), outline = axes.icons === 'outline';
   const { language, speak } = useSpoken(axes), t = WORDS[language.id] ?? WORDS.en!;
   const more = axes.contrast ?? (window.matchMedia('(prefers-contrast: more)').matches ? 'more' : 'normal');
-  const set4 = outline ? O : F, offered = [...siteLanguages.map((l) => l.id), 'ar'];
-  const reset = () => { clear(); set({ brand: 'blue', mode: 'auto' }); speak('en'); };
+  const set4 = outline ? O : F, offered = siteLanguages.map((l) => l.id);
   const doors: Array<[string, string, string, string, string]> = [
     [t.foundations, t.foundationsText, '/foundations', 'foundations', 'yellow'],
     [t.components, fill(t.componentsText, PARTS), '/components', 'components', 'orange'],
@@ -107,7 +105,7 @@ export function DraftJ() {
       <header className="dj-box dj-hero"><Squares seed={2} end /><div className="dj-hero__words"><Heading level={1}>{t.by}</Heading><p>{fill(t.intro, PARTS)}</p>
         <div className="dj-go"><span data-theme={brand + '-light'}><Button href="/components" size="lg" variant="secondary">{t.see}</Button></span><RouterLink href="/about">{t.story}</RouterLink></div></div>
         <div className="di-layers" dir="ltr"><Drawn className="dj-top" name="chameleon" brand={brand} />{([['layerPhone', brand], ['layerButton', 'orange'], ['layerSwitch', 'emerald'], ['layerCalendar', 'rose'], ['layerRating', 'amber'], ['layerMessage', 'violet']] as const).map(([n, b]) => <Drawn key={n} name={n} brand={b} />)}</div></header>
-      <Box className="dj-color" title={t.color} text={fill(t.colorText, BRANDS.length)} mode={mode}><div className="dj-branch"><Squares seed={12} /><Drawn name="chameleon" brand={brand} /></div><div className="dj-paints"><Swatches className="di-sw" /><IconButton className="dj-reset" icon={F.RestartAlt} label={t.reset} variant="ghost" onClick={reset} /></div></Box>
+      <Box className="dj-color" title={t.color} text={fill(t.colorText, BRANDS.length)} mode={mode}><div className="dj-branch"><Squares seed={12} /><Drawn name="chameleon" brand={brand} /></div><Swatches className="di-sw" /></Box>
       <Box className="dj-mode" title={t.mode} text={t.modeText} mode={mode} control={<Pick label={t.mode} value={mode} onChange={(v) => set({ mode: v as 'light' | 'dark' })} options={[['light', t.light], ['dark', t.dark]]} />}><Drawn name={mode === 'dark' ? 'lampOn' : 'lampOff'} brand="amber" /></Box>
       <Box className="dj-icons" title={t.icons} text={t.iconsText} brand="emerald" seed={9} mode={mode} control={<Pick label={t.icons} value={outline ? 'outline' : 'fill'} onChange={pick('icons')} options={[['fill', t.filled], ['outline', t.outlined]]} />}><div className="dj-ink"><Drawn name={outline ? 'stampOutline' : 'stampFill'} brand="sky" /><div className="dj-glyphs" data-theme={theme} aria-hidden="true">{NAMES.map((n) => <span key={n}><Icon icon={set4[n]} /></span>)}</div></div></Box>
       <Box className="dj-lang" title={t.language} text={fill(t.languageText, languages().length)} brand="rose" seed={4} mode={mode} control={<Pick label={t.language} value={language.id} onChange={speak} options={offered.map((l) => [l, l === 'en' ? languageName(l) : l === 'id' ? 'Indonesia' : ownName(l)])} />}>

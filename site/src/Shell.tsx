@@ -135,7 +135,7 @@ export function Shell({ children, aside, english = false }: { children: React.Re
             {(browse || browsed) && <SectionNav section={side} path={path} />}
           </Drawer>
         </div></PageWords>}
-        {foreign ? <><p className="site-untranslated">{say('This page isn’t translated yet, so it’s in English.')}</p><div lang="en">{children}</div></>
+        {foreign ? <><p className="site-untranslated">{say('This page isn’t translated yet, so it’s in English.')}</p><div lang="en" dir="ltr">{children}</div></>
           : english ? children : <PageWords>{children}</PageWords>}
       </main>
       {aside && <aside className="site-aside" aria-label={foreign ? 'On this page' : say('On this page')} lang={foreign ? 'en' : undefined} data-print="hide">{aside}</aside>}

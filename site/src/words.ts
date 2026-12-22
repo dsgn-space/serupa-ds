@@ -41,7 +41,7 @@ export async function speak(id: string): Promise<void> {
   const [words, components] = await Promise.all([file && id !== DEFAULT ? fromSite(file) : NONE, loadLanguage(id)]);
   language = id; spoken = words;
   setPageLanguage(components);
-  if (typeof document !== 'undefined' && id !== DEFAULT) document.documentElement.lang = id;
+  if (typeof document !== 'undefined' && id !== DEFAULT) Object.assign(document.documentElement, { lang: id, dir: id === 'ar' ? 'rtl' : '' });
 }
 
 /** A phrase of the site's own, given in English, in the page's language, with {name} filled in. A phrase its file
