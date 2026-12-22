@@ -12,13 +12,12 @@ import { Link } from '../../src/components/Link/Link';
 import { DoDont, doDontAt, type DoDontPair } from '../../docs/doDont';
 import { forAgent, relink } from '../../docs/guideText';
 import { guideParts } from '../../tools/site/guide-parts.mjs';
-import { PropsSection, Stories, Title } from './blocks';
+import { Primary, PropsSection, Stories, Title } from './blocks';
 import { Check } from './icons';
 import { Preview } from './Index';
 import { Markdown } from './markdown';
 import { DRAWINGS, Nitik } from './nitik';
 import { pages, type Page } from './pages';
-import { TryIt } from './TryIt';
 
 const REPO = 'https://github.com/dsgn-space/serupa-ds/blob/main';
 
@@ -58,7 +57,7 @@ export function ComponentPage({ page, source }: { page: Page; source: string }) 
       <Title lead={parts.lead} actions={<CopyButton value={() => forAgent(name, source)} variant="outline" size="sm">Copy for AI</CopyButton>} />
       {drawing && <Nitik rows={drawing} className="site-open__art" />}
     </div>
-    <TryIt />
+    <Primary placed />
 
     <Section id="when-to-use" title="When to use">
       <ul className="site-checks" role="list">
@@ -73,7 +72,7 @@ export function ComponentPage({ page, source }: { page: Page; source: string }) 
     {pairs.length > 0 && <Section id="do-and-dont" title="Do and don’t"><DoDont pairs={pairs} /></Section>}
 
     <Section id="examples" title="Examples">
-      <div className="site-examples"><Stories includePrimary={false} /></div>
+      <Stories includePrimary={false} />
     </Section>
 
     {(parts.keys.length > 0 || parts.know.length > 0) && <Section id="good-to-know" title="Good to know">

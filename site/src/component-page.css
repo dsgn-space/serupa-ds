@@ -37,13 +37,6 @@
 .site-alt .site-card__preview { block-size: var(--spacing-24); }
 .site-alt .site-p { margin: 0; line-height: inherit; }
 
-/* The examples, two to a row where there's room. */
-.site-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--spacing-8) var(--spacing-6); margin-block-start: var(--spacing-4); }
-.site-examples > .site-story { display: grid; grid-template-rows: auto auto 1fr; align-content: start; min-inline-size: 0; }
-.site-examples .site-h3 { margin: 0; }
-.site-examples .site-story > .site-p { margin-block-start: var(--spacing-1); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
-.site-examples .site-demo { display: flex; flex-direction: column; margin-block-start: var(--spacing-3); }
-.site-examples .site-demo__stage { flex: auto; }
 /* A prop's name and what it does fit a phone, one under the other. */
 @media (max-width: 39.99rem) { .site-table--props.site-table--stack table { min-inline-size: 0; } }
 
@@ -60,15 +53,3 @@
 .site-fold > :not(summary) { margin-inline: var(--spacing-4); }
 .site-fold > :last-child { margin-block-end: var(--spacing-4); }
 .site-deeper { margin-block-start: var(--spacing-6); color: var(--fg-secondary); }
-
-/* The live example and its options: beside each other where there's room, stacked on a phone. */
-.site-try { display: grid; border: var(--border-width-1) solid var(--separator); border-radius: var(--radius-container); background: var(--bg-raised); overflow: clip; }
-.site-try__stage { display: grid; place-items: safe center; min-block-size: var(--spacing-40); padding: var(--spacing-8) var(--spacing-6); overflow-x: auto; }
-.site-try__options { display: grid; align-content: center; gap: var(--spacing-3); padding: var(--spacing-4); border-block-start: var(--border-width-1) solid var(--separator); background: var(--bg-sunken); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
-.site-try__choice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-2); }
-.site-try__switches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-2) var(--spacing-4); }
-.site-try__code { grid-column: 1 / -1; border-width: var(--border-width-1) 0 0; border-radius: 0; }
-@media (min-width: 40rem) {
-  .site-try { grid-template-columns: minmax(0, 1fr) minmax(0, 18rem); }
-  .site-try__options { border-block-start: 0; border-inline-start: var(--border-width-1) solid var(--separator); }
-}
