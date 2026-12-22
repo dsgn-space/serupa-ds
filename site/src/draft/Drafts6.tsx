@@ -99,7 +99,7 @@ function Showcase({ t, axes, mode, language }: { t: Words; mode: string; axes: A
   return <section className="dj-box dj-show">
     <div className="dj-text"><div><Heading level={2}>{t.show}</Heading><p>{fill(t.showText, SCREENS.length)}</p></div>
       <div className="dj-show__pick"><Select aria-label={t.screen} value={path} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPath(e.target.value)} options={SCREENS.map((p) => ({ value: p.path, label: p.name }))} /><Pick label={t.width} value={device} onChange={setDevice} options={WINDOWS.map((d) => [d.value, labels[d.value] ?? d.label])} /></div></div>
-    <div className="dj-field" data-brand="amber" data-mode={mode}><Squares seed={5} /><div ref={ref} className="dj-stage" style={{ maxInlineSize: WINDOWS.find((d) => d.value === device)!.width }}><Drawn className="dj-perch" name="walk" brand="amber" />{story && <Screen key={story + language.id} story={story} device={WINDOWS.find((d) => d.value === device)!} language={language} title={page.name + ', an example page'} address={'acme.example/' + page.path.split('/').pop()} />}</div></div>
+    <div className="dj-field" data-brand="amber" data-mode={mode}><Squares seed={5} /><div ref={ref} className="dj-stage" style={{ maxInlineSize: WINDOWS.find((d) => d.value === device)!.width }}>{story && <Screen key={story + language.id} story={story} device={WINDOWS.find((d) => d.value === device)!} language={language} title={page.name + ', an example page'} address={'acme.example/' + page.path.split('/').pop()} />}</div></div>
   </section>;
 }
 
