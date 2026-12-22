@@ -30,12 +30,12 @@ describe('ButtonGroup', () => {
     expect(ref.current).toBe(e);
   });
 
-  test('attached: buttons overlap by the 1px border, so the borders make one line; only the group\'s outer corners are rounded; a hovered button comes to the front, so its border shows whole', async () => {
+  test('attached: the borders make one line (outline buttons side by side: the second has no first edge, so they touch); only the group\'s outer corners are rounded; a hovered button comes to the front, so its border shows whole', async () => {
     await render(<ButtonGroup id="gatt" aria-label="View">
       <Button variant="outline" id="b1">Day</Button><Button variant="outline" id="b2">Week</Button><Button variant="outline" id="b3">Month</Button>
     </ButtonGroup>);
     const r = rects('gatt');
-    expect([r[1]!.l - r[0]!.r, r[2]!.l - r[1]!.r]).toEqual([-1, -1]);
+    expect([r[1]!.l - r[0]!.r, r[2]!.l - r[1]!.r, getComputedStyle(el('b2')).borderLeftWidth, getComputedStyle(el('b1')).borderRightWidth]).toEqual([0, 0, '0px', '1px']);
     expect(['b1', 'b2', 'b3'].map((id) => corners(el(id)))).toEqual(['6px 0px 0px 6px', '0px 0px 0px 0px', '0px 6px 6px 0px']);
     await userEvent.hover(el('b2'));
     expect(['b1', 'b2'].map((id) => getComputedStyle(el(id)).zIndex)).toEqual(['auto', '10']);
@@ -64,12 +64,12 @@ describe('ButtonGroup', () => {
     expect(t[1]!.l - t[0]!.r).toBe(13);
   });
 
-  test('vertical: stacked, overlapping by 1px, the same width, inner corners square, data-orientation="vertical"', async () => {
+  test('vertical: stacked into one line between them, the same width, inner corners square, data-orientation="vertical"', async () => {
     await render(<div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
       <ButtonGroup id="gv" orientation="vertical"><Button variant="outline">Top</Button><Button variant="outline">Bottom</Button></ButtonGroup>
     </div>);
     const r = rects('gv'), c = el('gv').children;
-    expect([r[1]!.t - r[0]!.b, r[0]!.l === r[1]!.l, r[0]!.w === r[1]!.w]).toEqual([-1, true, true]);
+    expect([r[1]!.t - r[0]!.b, r[0]!.l === r[1]!.l, r[0]!.w === r[1]!.w]).toEqual([0, true, true]);
     expect([el('gv').dataset.orientation, getComputedStyle(c[0]!).borderBottomLeftRadius, getComputedStyle(c[1]!).borderTopRightRadius]).toEqual(['vertical', '0px', '0px']);
   });
   test('split button: a Menu trigger at the end (its menu comes after it) and a Tooltip at the start still get the outer corners', async () => {
@@ -143,7 +143,8 @@ describe('ButtonGroup', () => {
     const drawn = (layers: Array<[HTMLElement, 'Top' | 'Left' | 'Right' | 'Bottom']>) => layers
       .map(([e, side], i) => ({ e, side, i, z: Number.parseInt(getComputedStyle(e).zIndex, 10) || 0 }))
       .sort((a, b) => a.z - b.z || a.i - b.i)
-      .reduce((below, { e, side }) => layered(getComputedStyle(e)[`border${side}Color`], layered(under(e, side), below)), 'rgb(255, 255, 255)')
+      // A button with no border on that side (the second of a pair leaves the line to the first) lays nothing there.
+      .reduce((below, { e, side }) => getComputedStyle(e)[`border${side}Width`] === '0px' ? below : layered(getComputedStyle(e)[`border${side}Color`], layered(under(e, side), below)), 'rgb(255, 255, 255)')
       .replace(/[\d.]+/g, (n) => String(Math.round(Number(n) * 100) / 100));
     const lines = () => [
       drawn([[el('l2'), 'Top']]), drawn([[el('l1'), 'Right'], [el('l2'), 'Left']]), drawn([[el('l2'), 'Right'], [el('l3'), 'Left']]),

@@ -1,14 +1,13 @@
 /* ---------------------------------------------------------------
    SplitButton: a Button and an arrow IconButton joined into one control with an attached ButtonGroup's classes, which draw the
-   shared edge and the outer corners. Two primary halves join with a see-through line in their text color between them
-   (--split-button-divider); disabled, they share one border line, as an outline pair does. --split-button-gap opens a
-   gap between solid halves instead. The wrapper only keeps it inline
+   shared edge and the outer corners. Two solid halves (primary, destructive) stand 1px apart, a see-through cut that
+   shows the page behind (--split-button-gap); disabled, they join and share one border line, as an outline pair does. The wrapper only keeps it inline
    and inside its container; the arrow half is as wide as the control is tall.
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-split-button { display: inline-flex; vertical-align: middle; max-inline-size: var(--sizing-full); }
-.srp-split-button > .srp-button-group { --button-group-divider: var(--split-button-divider, 0.35); }
-.srp-split-button > .srp-button-group--attached > .srp-btn--primary + .srp-btn--primary:not(:disabled) { margin-inline-start: calc(var(--split-button-gap, var(--spacing-0)) - var(--button-group-overlap, var(--border-width-1))); }
+.srp-split-button > .srp-button-group { --button-group-divider: var(--split-button-divider, 0); }
+.srp-split-button > .srp-button-group--attached > .srp-btn--primary + .srp-btn--primary:not(:disabled) { margin-inline-start: var(--split-button-gap, var(--border-width-1)); }
 /* The main half gives way in a narrow container, its label ending in an ellipsis; the arrow keeps its size. */
 .srp-split-button > .srp-button-group > .srp-btn:first-child { flex-shrink: initial; min-inline-size: var(--spacing-0); }
 }

@@ -45,38 +45,36 @@ describe('SplitButton', () => {
     expect(log).toEqual(['template']);
   });
 
-  test('one control: the halves join (overlapping by their 1px border), share their height, and the menu opens under the arrow lined up with the group\'s end', async () => {
+  test('one control: the halves stand 1px apart, share their height, and the menu opens under the arrow lined up with the group\'s end', async () => {
     // Room on its start side, so the menu has space to line up with the group's end.
     await render(<div style={{ paddingInlineStart: '320px' }}><Save log={[]} /></div>);
     const [main, arrow] = [...el('sb').querySelectorAll('button')].map((b) => b.getBoundingClientRect());
-    expect([Math.round(arrow!.left - main!.right), Math.round(arrow!.height), Math.round(arrow!.width)]).toEqual([-1, Math.round(main!.height), Math.round(main!.height)]);
+    expect([Math.round(arrow!.left - main!.right), Math.round(arrow!.height), Math.round(arrow!.width)]).toEqual([1, Math.round(main!.height), Math.round(main!.height)]);
     await userEvent.click(page.getByRole('button', { name: 'More save options' }));
     const m = page.getByRole('menu').element().getBoundingClientRect();
     expect([Math.abs(m.right - arrow!.right) <= 1, m.top >= arrow!.bottom]).toEqual([true, true]);
     await userEvent.keyboard('{Escape}');
   });
 
-  test('primary: the halves join with a see-through line in their text color, left to right and right to left, hovered too; disabled, they share one line the color of their edge', async () => {
+  test('primary: a 1px see-through cut between the halves, no line drawn, left to right and right to left, hovered too; disabled, they join with one line the color of their edge', async () => {
     await render(<><SplitButton id="ln" aria-label="Publish" menuLabel="More" menu={<MenuItem>Schedule</MenuItem>}>Publish</SplitButton>
       <div dir="rtl"><SplitButton id="lr" aria-label="Publish" menuLabel="More" menu={<MenuItem>Schedule</MenuItem>}>Publish</SplitButton></div>
       <SplitButton id="ld" aria-label="Publish" menuLabel="More" disabled menu={<MenuItem>Schedule</MenuItem>}>Publish</SplitButton></>);
-    for (const [id, side] of [['ln', 'left'], ['lr', 'right']] as const) {
+    for (const id of ['ln', 'lr']) {
       const [main, arrow] = [...el(id).querySelectorAll('button')] as HTMLElement[];
-      const a = css(arrow!);
-      const joined = () => { const m = main!.getBoundingClientRect(), r = arrow!.getBoundingClientRect(); return Math.round(id === 'ln' ? r.left - m.right : m.left - r.right); };
-      // One clean 1px line over the start of the arrow, in its text color at 35%: see-through, so the fill shows.
-      expect([joined(), a.backgroundSize, a.backgroundPositionX, /\/ 0\.35\)|, 0\.35\)/.test(a.backgroundImage)]).toEqual([-1, '1px 100%', side === 'left' ? '0%' : '100%', true]);
-      // Hovered, the main half stays behind the line.
+      const gap = () => { const m = main!.getBoundingClientRect(), r = arrow!.getBoundingClientRect(); return Math.round(id === 'ln' ? r.left - m.right : m.left - r.right); };
+      // Real space between them, so the page shows through, and no line drawn over the arrow's start.
+      expect([gap(), /0\.35/.test(css(arrow!).backgroundImage)]).toEqual([1, false]);
       await userEvent.hover(main!);
-      expect([css(main!).zIndex, joined()]).toEqual(['auto', -1]);
+      expect([css(main!).zIndex, gap()]).toEqual(['auto', 1]);
       await userEvent.unhover(main!);
     }
-    // Disabled: the main half leaves its end clear and the arrow's start border is the one line, over the same fill
-    // as its other edges, so it is the edge's color.
+    // Disabled: they touch, and the line between them is the main half's end border alone: the arrow has no start
+    // border, so no second line lies over it and the corners are the edge's color too.
     const [dm, da] = [...el('ld').querySelectorAll('button')] as HTMLElement[];
     const m = css(dm!), a = css(da!);
-    expect([m.borderRightColor, m.backgroundSize.split(', ')[3], a.borderLeftColor, a.backgroundImage.includes(', none') && a.backgroundSize.split(', ')[2]])
-      .toEqual(['rgba(0, 0, 0, 0)', '0px 100%', a.borderTopColor, '1px 100%']);
+    expect([Math.round(da!.getBoundingClientRect().left - dm!.getBoundingClientRect().right), a.borderLeftWidth, m.borderRightWidth, m.borderRightColor])
+      .toEqual([0, '0px', '1px', m.borderTopColor]);
   });
 
   test('disabled turns off both halves; loading only the main one, and the menu stays usable', async () => {
