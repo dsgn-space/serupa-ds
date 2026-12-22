@@ -29,8 +29,9 @@ const sentence = (s) => (/^.*?[.!?](?=\s|$)/.exec(s) || [s])[0];
 const firstProse = (md) => /^(?![ \t]*(?:[<#|>`{-]|\d+\.|import |export ))[ \t]*([A-Za-z"“(][^\n]*)$/m.exec(md)?.[1] ?? '';
 
 /** A description the page gives itself, for when its first sentence doesn't say what the page is: an MDX comment
- * `{/* description: … *\/}` anywhere in its .mdx. */
-const own = (mdx) => /\{\/\*\s*description:\s*([\s\S]*?)\s*\*\/\}/.exec(mdx)?.[1].replace(/\s+/g, ' ') ?? '';
+ * `{/* description: … *\/}` anywhere in its .mdx, or for a component, whose .mdx is generated, `<!-- description: … -->`
+ * in its README.md. */
+const own = (text) => /(?:\{\/\*|<!--)\s*description:\s*([\s\S]*?)\s*(?:\*\/\}|-->)/.exec(text)?.[1].replace(/\s+/g, ' ') ?? '';
 
 /**
  * A page's description: one its .mdx gives itself, else its guide's first sentence (a component, block or pattern),
@@ -40,7 +41,9 @@ const own = (mdx) => /\{\/\*\s*description:\s*([\s\S]*?)\s*\*\/\}/.exec(mdx)?.[1
  */
 export function describe(page, root = ROOT) {
   const mdx = fs.readFileSync(path.join(root, page.file), 'utf8').replace(/^```[\s\S]*?^```/gm, '');
-  if (own(mdx)) return own(mdx);
+  const guide = path.join(root, path.dirname(page.file), 'README.md');
+  const given = own(mdx) || (/^src\/components\//.test(page.file) && fs.existsSync(guide) ? own(fs.readFileSync(guide, 'utf8')) : '');
+  if (given) return given;
   if (page.summary) return plain(page.summary);
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
   const foundations = fs.readFileSync(path.join(root, 'docs', 'foundations.md'), 'utf8');
