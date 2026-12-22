@@ -88,3 +88,33 @@ test('past the height limit with a header above the rows (origin), ArrowDown mov
   }
   expect(seen[1]! > seen[0]! && seen[2]! > seen[1]!, seen.join(' → ')).toBe(true);
 });
+
+test('past its end, as an iPhone bounces a list there, the scroll position is left to the browser: putting it back at the end cut the bounce short, and the list shook', async () => {
+  await render(<Rows count={14} out={{}} />);
+  const s = document.getElementById('s')!, max = 14 * 20 - 100;
+  s.scrollTop = max;
+  await expect.poll(() => shown()).toContain(13);
+  await frame();
+  // The bounce, which only Safari on iPhone and Mac has: scrollTop reads past the end, then comes back to it.
+  let past = 0;
+  const set: number[] = [];
+  Object.defineProperty(s, 'scrollTop', { configurable: true, get: () => max + past, set: (v: number) => { set.push(v); } });
+  for (past of [12, 40, 54, 31, 8, 2, 0]) { s.dispatchEvent(new Event('scroll')); await frame(); }
+  expect([set, shown().at(-1)]).toEqual([[], 13]);
+});
+
+test('content below the last row (a list\'s padding, a footer) can be scrolled to and stays: the list was pulled back to its last row', async () => {
+  function Footed() {
+    const r = useVirtual({ count: 14, estimate: 20, overscan: 0 });
+    const rows: React.ReactNode[] = [];
+    for (let i = r.start; i < r.end; i++) rows.push(<div key={i} data-index={i} style={{ height: 20 }}>{i}</div>);
+    return <div ref={r.ref} id="s" style={{ height: 100, overflowY: 'auto' }}><div style={{ height: r.before }} />{rows}<div style={{ height: r.after }} /><div style={{ height: 30 }}>Footer</div></div>;
+  }
+  await render(<Footed />);
+  const s = document.getElementById('s')!;
+  await frame();
+  s.scrollTop = 9999;
+  await frame();
+  await frame();
+  expect(s.scrollTop).toBe(s.scrollHeight - s.clientHeight);
+});
