@@ -15,7 +15,7 @@
 // fails every check, with the error as the reason, rather than scoring the untouched starter.
 // The code-reading grader (run.mjs, grade.mjs) stays the fast mode: these runs take minutes each.
 // Results go to tools/skill-eval/results/<date>-agentic/{with,without}/<task>.<run>/ (the app's src/ and grade.json)
-// and the table to results/<date>-agentic.md.
+// and the table to results/<date>-agentic.md. Commit the table; git ignores the apps.
 //   node tools/skill-eval/agentic.mjs [--runs 3] [--jobs 3] [--model <name>] [--only sign-in,filters]
 //   node tools/skill-eval/agentic.mjs --grade <app dir>    grade one app folder (its node_modules in place)
 // Needs the build (npm run build), the `claude` CLI signed in, and Playwright's Chromium.

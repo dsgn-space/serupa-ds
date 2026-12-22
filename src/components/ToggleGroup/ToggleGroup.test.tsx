@@ -28,7 +28,8 @@ describe('ToggleGroup', () => {
     expect([e.getAttribute('role'), e.getAttribute('aria-label'), ref.current === e, e.dataset.x, e.dataset.component, e.dataset.type, e.dataset.orientation]).toEqual(['group', 'Text alignment', true, 'y', 'toggle-group', 'single', 'horizontal']);
     expect(e.className).toBe('srp-button-group srp-button-group--attached srp-toggle-group extra');
     const [a, b] = [...e.querySelectorAll('button')].map((x) => x.getBoundingClientRect());
-    expect(Math.round(b!.left - a!.right)).toBe(-1);   // attached: the borders overlap into one line
+    // Attached: one line between them, the first one's (the second has no first edge).
+    expect([Math.round(b!.left - a!.right), getComputedStyle(e.querySelectorAll('button')[1]!).borderLeftWidth]).toEqual([0, '0px']);
   });
 
   test('the line an on toggle shares with a hovered neighbour is the on one\'s, in a row, a column and right to left; a focused one comes above both', async () => {

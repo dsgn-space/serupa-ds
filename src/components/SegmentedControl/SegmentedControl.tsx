@@ -128,21 +128,22 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
     setBox((p) => (p && p.x === x && p.w === w ? p : { x, w }));   // the same box when nothing moved, so a slide under way runs on
   }, [value, fullWidth]);
   useIsoLayoutEffect(measure, [measure, options.length, size, tight]);
-  // A new choice slides the indicator from the last one (CSS above it, EG1, GL1): for the slide it spans both segments,
-  // cut to the last one's shape at once (data-flip, no transition), then to the new one's, which the CSS animates.
-  // When the cut has arrived (or straight away, when nothing animates) it sits on the new segment alone again. A new
-  // choice mid-slide starts from where the last one was going. Chosen from the keyboard (an arrow), it is there at once (KW1).
+  // A new choice slides the indicator from the last one (CSS above it, EG1, GL1): React has already put it on the new
+  // segment by left and width, so it is moved back to where the last one was by translate and width at once (data-flip,
+  // no transition), and both then ease to nothing and the new width. When they have arrived (or straight away, when
+  // nothing animates) the slide's styles come off. A new choice mid-slide starts from where the indicator is drawn
+  // then. Chosen from the keyboard (an arrow), it is there at once (KW1).
   const indicator = React.useRef<HTMLSpanElement | null>(null);
   const last = React.useRef<{ x: number; w: number; v: string | undefined } | null>(null);
   const sliding = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  // Where a sliding indicator is drawn this moment: the span it slides across less the cut its border layer has
-  // reached. The span is kept, since React has already put the new choice's left and width on it by now.
-  const span = React.useRef({ l: 0, w: 0 });
+  // Where a sliding indicator is drawn this moment: the left it slides to, moved by its translate so far. That left is
+  // kept, since React has already put the new choice's left on it by now.
+  const to = React.useRef(0);
   const drawnAt = (el: HTMLElement) => {
-    const [, r = 0, , l = 0] = (getComputedStyle(el, '::before').clipPath.match(/-?[\d.]+(?:e-?\d+)?px/g) || []).map(parseFloat);
-    return { x: span.current.l + l, w: span.current.w - l - r };
+    const cs = getComputedStyle(el);
+    return { x: to.current + (parseFloat(cs.translate) || 0), w: parseFloat(cs.width) };
   };
-  const settle = (el: HTMLElement, at: { x: number; w: number }) => { el.removeAttribute('data-slide'); el.style.filter = ''; el.style.left = at.x + 'px'; el.style.width = at.w + 'px'; };
+  const settle = (el: HTMLElement, at: { x: number; w: number }) => { el.removeAttribute('data-slide'); el.style.translate = ''; el.style.left = at.x + 'px'; el.style.width = at.w + 'px'; };
   useIsoLayoutEffect(() => {
     const el = indicator.current;
     let was = last.current;
@@ -155,20 +156,17 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
       settle(el, box);
     }
     if (!el || !box || !was || was.v === value || !box.w || (was.x === box.x && was.w === box.w) || lastInputKeyboard()) return;
-    const l = Math.min(was.x, box.x), r = Math.max(was.x + was.w, box.x + box.w);
-    const cut = (at: { x: number; w: number }) => { el.style.setProperty('--srp-seg-l', at.x - l + 'px'); el.style.setProperty('--srp-seg-r', r - at.x - at.w + 'px'); };
-    // Its resting shadow, read as it rests, goes with it as a drop-shadow, which follows the cut (CSS above).
-    el.style.filter = dropShadows(getComputedStyle(el).boxShadow);
     el.setAttribute('data-flip', '');
     el.setAttribute('data-slide', '');
-    span.current = { l, w: r - l };
-    el.style.left = l + 'px';
-    el.style.width = r - l + 'px';
-    cut(was);
+    to.current = box.x;
+    el.style.left = box.x + 'px';
+    el.style.translate = was.x - box.x + 'px';
+    el.style.width = was.w + 'px';
     reflow(el);
     el.removeAttribute('data-flip');
-    const t = getComputedStyle(el, '::after'), ms = (parseFloat(t.transitionDuration) + parseFloat(t.transitionDelay)) * 1000 || 0;
-    cut(box);
+    const t = getComputedStyle(el), ms = (Math.max(...t.transitionDuration.split(',').map(parseFloat)) + parseFloat(t.transitionDelay)) * 1000 || 0;
+    el.style.translate = '0px';
+    el.style.width = box.w + 'px';
     if (ms > 0) sliding.current = setTimeout(() => settle(el, box), ms); else settle(el, box);
   }, [box]);
   React.useEffect(() => () => clearTimeout(sliding.current), []);
@@ -239,24 +237,6 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
       {props.name ? <input type="hidden" name={props.name} form={props.form} value={value ?? ''} disabled={disabled} /> : null}
     </div>
   );
-}
-
-/** A computed box-shadow as the same shadows in a filter: drop-shadow() has no spread or inset, so those are left out
- *  (the indicator's shadow has a 1px spread at most). 'none' when there is no shadow. */
-function dropShadows(boxShadow: string): string {
-  const layers: string[] = [];
-  let depth = 0, from = 0;
-  for (let i = 0; i <= boxShadow.length; i++) {
-    const ch = boxShadow[i];
-    if (ch === '(') depth++;
-    else if (ch === ')') depth--;
-    else if ((ch === ',' && !depth) || ch === undefined) { layers.push(boxShadow.slice(from, i)); from = i + 1; }
-  }
-  const out = layers.filter((l) => !/\binset\b/.test(l)).flatMap((l) => {
-    const [x, y, blur = '0px'] = l.match(/-?[\d.]+px/g) || [];
-    return x && y ? ['drop-shadow(' + l.replace(/-?[\d.]+px/g, '').trim() + ' ' + x + ' ' + y + ' ' + blur + ')'] : [];
-  });
-  return out.join(' ') || 'none';
 }
 
 /* SegmentedControl: picks one of a few options shown side by side, such as a view (List, Board) or a period

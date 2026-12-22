@@ -53,7 +53,7 @@ function keep(name, shot, kind, detail) {
 const update = process.argv.includes('--update');
 // Firefox and WebKit (SERUPA_BROWSER): what differs between engines is layout, text and
 // the CSS each supports, not the theme's colours, so a lighter set: each story at rest in blue-light and on the other
-// axes, two pictures where Chromium has up to twenty. Nightly (cross-browser visual in .gitlab-ci.yml).
+// axes, two pictures where Chromium has up to twenty. Nightly (.github/workflows/cross-browser.yml).
 const LIGHT = ENGINE !== 'chromium';
 const REST = process.env.SERUPA_VISUAL_REST === '1';
 const THEMES = LIGHT || REST ? ['blue-light'] : SHOWN_THEMES;   // the themes with pictures (tools/design-qa.mjs)

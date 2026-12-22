@@ -8,6 +8,7 @@
 //      baselines since the last release (tools/since.mjs), for the "Added in" line on its page.
 //   4. When the new version has an RFC (docs/rfcs/<version>.md), its status line says it is released, as the upgrades
 //      check asks of a shipped version: without it, the Release pull request for 15.0.0 failed in the queue.
+//   5. Each component's size raise files (tools/test/baseline-size/<Name>.<branch>.json) fold into its <Name>.json.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -66,6 +67,8 @@ const { version } = JSON.parse(fs.readFileSync(path.join(P, 'package.json'), 'ut
 // Each component page's "Added in / changed in" line (docs/since.json): what the API baselines gained since the last
 // release belongs to this one.
 execFileSync(process.execPath, [path.join(P, 'tools', 'since.mjs'), '--release', version], { stdio: 'inherit' });
+// 5. Every component's size raise files fold into its budget, so the files don't pile up between releases.
+execFileSync(process.execPath, [path.join(P, 'tools', 'test', 'size.mjs'), '--fold'], { stdio: 'inherit' });
 const rfc = path.join(P, 'docs', 'rfcs', `${version}.md`);
 if (fs.existsSync(rfc)) {
   const day = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

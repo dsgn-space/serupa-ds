@@ -89,7 +89,7 @@ const NAME_FOR = { direction: 'orientation', layout: 'orientation', position: 'p
 // A name that ends in one of them is held to it too: labelPosition is labelPlacement.
 const nameFor = (n) => NAME_FOR[n] ?? (/[a-z](?:Position|Side)$/.test(n) ? n.replace(/(?:Position|Side)$/, 'Placement') : undefined);
 // Props that still use one of those names, each with why. A deprecated alias of the table's name is fine: it goes in
-// the next scheduled major (docs/rfcs/15.0.0.md). Like the lists above, this one only shrinks.
+// the next scheduled major. Like the lists above, this one only shrinks.
 const NAME_GAPS = {};
 // Names that look like the ones above but mean something else, each with why. They stay.
 const NAME_KEPT = {

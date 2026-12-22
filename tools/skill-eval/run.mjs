@@ -4,7 +4,8 @@
 // that passes 3 times in 5 is a different result from 5 in 5, where one run would show either as a pass or a fail.
 // Writes the answers to tools/skill-eval/results/<date>/{with,without}/<task>.<run>.tsx, each run's cost, tokens and
 // time to meta.json beside them, and the two tables to tools/skill-eval/results/<date>.md. Run it again when the skill
-// changes, and commit the results: an edit that makes agents worse shows up as lower pass counts.
+// changes, and commit the table (the answers stay on your machine: git ignores them): an edit that makes agents
+// worse shows up as lower pass counts.
 //   node tools/skill-eval/run.mjs [--runs 5] [--jobs 4] [--model <name>] [--only sign-in,filters]
 import fs from 'node:fs';
 import os from 'node:os';
