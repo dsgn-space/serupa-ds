@@ -62,6 +62,16 @@
           }
         }
       },
+      "slot-border": {
+        "$type": "color",
+        "$value": "{color.fg-accent}",
+        "$description": "The dashed outline round the hours a drag is choosing.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--event-calendar-slot-border"
+          }
+        }
+      },
       "event-bg": {
         "$type": "color",
         "$value": "{color.accent-subtle}",

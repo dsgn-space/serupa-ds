@@ -145,7 +145,7 @@ Each is an optional override: set it on the page, a container or one input. The 
 | `--input-border` | `border` | Border |
 | `--input-border-hover` | `border-strong` | The border under the pointer: a step past border. An invalid field keeps its danger border. |
 | `--input-placeholder` | `fg-tertiary` | Placeholder text |
-| `--input-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
+| `--input-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-tertiary` is under 4.5:1 on the read-only fill. |
 | `--input-icon-color` | `fg-tertiary` | Start and end icons |
 | `--input-affix` | `fg-secondary` | The `prefix` and `suffix` text |
 | `--input-count` | `fg-secondary` | The character count |

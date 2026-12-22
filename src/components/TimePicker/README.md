@@ -43,12 +43,12 @@ Drawn from the `Disabled` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `border`, the clock button in `fg-muted` |
+| Rest | `fill-quaternary` background, 1px `border`, the clock button in `fg-tertiary` |
 | Hover | the edge darkens to `border-strong`; an invalid field keeps its `danger` edge; the clock button under the pointer takes a `fill-secondary` fill, `fill` while pressed |
-| Focus | Like Input: the border and a 1px ring hugging it in `focus-ring` (2px in all), and a visible outline in forced-colors mode |
+| Focus | Like Input: the border and a 1px ring hugging it in `fg-accent` (2px in all), and a visible outline in forced-colors mode |
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the clock button is off with a plain cursor, so the list of times doesn't open |
-| Disabled | `fill-secondary` background, `border` edge and `fg-muted` at full opacity, `not-allowed` cursor; the clock button is off and the list of times doesn't open |
+| Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; the clock button is off and the list of times doesn't open |
 
 ## Behavior
 
@@ -122,7 +122,7 @@ Each is an optional override: set it on the page, a container or one picker. The
 | `--time-picker-option-color` | `fg` | A time in the list. |
 | `--time-picker-option-bg-active` | `fill-secondary` | The highlighted time (pointer or keyboard). |
 | `--time-picker-option-bg-pressed` | `fill` | An option while it's held down, one step past option-bg-active, as a Combobox option is. |
-| `--time-picker-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast. |
+| `--time-picker-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `fg`-dark with more contrast. |
 | `--time-picker-check` | `fg-accent` | The check by the chosen time (3:1 on surface). |
 | `--time-picker-list-shadow` | `elevation-overlay` | The list's shadow. |
 | `--time-picker-list-radius` | `radius-surface` | The list's corners (8px). |

@@ -35,4 +35,33 @@ const cases = [
 const wrong = cases.filter(([s, want]) => cell(s) !== want);
 R.push({ name: 'a cell escapes every backslash and pipe in prose, and only pipes in code', ok: !wrong.length, detail: wrong.map(([s, want]) => `${JSON.stringify(s)} gave ${JSON.stringify(cell(s))}, not ${JSON.stringify(want)}`).join('; ') });
 
+// A token that isn't there draws nothing and says nothing: var(--color-border) left two Loader stories without their
+// frame, and var(--focus-ring) the editor recipe without a focus ring. foundation.mjs checks the shipped CSS; this
+// checks what people read and copy: stories, preview pages, guides, READMEs, the skills and the docs site. A var()
+// with a fallback, one the file sets itself, and the internal --srp-, --sb- and --site- names are left alone.
+const PREFIX = /^--(?:srp|sb|site)-/;
+const plain = (s) => s.replace(/\\/g, '');
+const known = new Set([...fs.readFileSync(path.join(PROJECT, 'tokens.css'), 'utf8').matchAll(/(--[\w.\\-]+)\s*:/g)].map((m) => plain(m[1])));
+for (const c of components()) for (const m of fs.readFileSync(c.tokens, 'utf8').matchAll(/"cssVar": "([^"]+)"/g)) known.add(m[1]);
+const files = ['src', 'docs', 'skills', 'site/src', '.storybook'].flatMap((d) => fs.readdirSync(path.join(PROJECT, d), { recursive: true }).map((f) => `${d}/${f}`))
+  .filter((f) => /\.(?:mdx?|tsx|css|html)$/.test(f) && !/(?:^|\/)(?:generated|adr|rfcs)\/|\.test\.tsx$/.test(f));
+const missing = [], retired = [];
+for (const f of files) {
+  const text = fs.readFileSync(path.join(PROJECT, f), 'utf8');
+  const own = new Set([...text.matchAll(/(--[\w-]+)['"]?\s*:/g)].map((m) => m[1]));
+  text.split('\n').forEach((line, i) => {
+    for (const [, raw] of line.matchAll(/var\((--[\w.\\-]+)\s*\)/g)) {
+      const name = plain(raw);
+      if (name !== '--name' && !PREFIX.test(name) && !known.has(name) && !own.has(name)) missing.push(`${f}:${i + 1} ${name}`);
+    }
+    // A README that names a color by a bg- or fg- token that is gone, or by fg-muted, which no component reads.
+    if (f.endsWith('/README.md')) for (const [, name] of line.matchAll(/`(?:--)?((?:bg|fg)-[a-z-]+)`/g)) {
+      const cls = name.replace(/^bg-/, '');
+      if (name === 'fg-muted' || !(known.has(`--${name}`) || known.has(`--${cls}`))) retired.push(`${f}:${i + 1} ${name}`);
+    }
+  });
+}
+R.push({ name: 'stories, previews and docs read only tokens that exist', ok: !missing.length, detail: missing.join('; ') });
+R.push({ name: 'READMEs name the bg- and fg- tokens components read today', ok: !retired.length, detail: retired.join('; ') });
+
 done(report('Token tables', R));

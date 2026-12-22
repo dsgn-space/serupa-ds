@@ -164,7 +164,7 @@ It draws the rows in view and 4 more on each side (`overscan`); an empty `<li>` 
 | `as` | a component | the `configure({ link })` link, else `'a'` | Your router's link component; its props (such as `to`) go in `linkProps`. Set it once for the app with `configure({ link })`; `as` wins for one link. |
 | `linkProps` | object | none | Extra props for the link or button |
 | `selected` | boolean | `false` | Shaded (with a bar at its start when more contrast is asked for); `aria-current="true"` on a link (an `aria-current` in `linkProps`, such as `"page"` for the current page of a nav list, wins), `aria-pressed` on a button |
-| `disabled` | boolean | `false` | Draws a link or button row in `fg-muted` and stops it; with `selectionMode`, it can't be picked |
+| `disabled` | boolean | `false` | Draws a link or button row in `fg-tertiary` and stops it; with `selectionMode`, it can't be picked |
 | `value` | string | | With `selectionMode`: what `onSelectedChange` reports for this row |
 
 `className`, `ref` and everything else go to the `<li>`.
@@ -218,7 +218,7 @@ Each is an optional override: set it on the page, a container or one list. The l
 | `--list-bg` | `bg-raised` | The background of variant="card". |
 | `--list-title-color` | `fg` | An item's title. |
 | `--list-description-color` | `fg-secondary` | An item's description (4.5:1 on bg and bg-hover). |
-| `--list-avatar-bg-shaded` | `fill` | An Avatar's fill in a hovered or selected item: one step up, since in light themes `secondary`, its usual fill, is the same zinc-100 as the shade. |
+| `--list-avatar-bg-shaded` | `fill` | An Avatar's fill in a hovered or selected item: one step up, since `fill-secondary`, its usual fill, is the same as the shade. |
 | `--list-bg-hover` | `fill-secondary` | A link or button item on hover. |
 | `--list-bg-selected` | `accent-subtle` | A selected item's background: the accent tint, as every other selection. |
 | `--list-bg-pressed` | `fill` | A link or button item while it's pressed (not while its trailing action is), one step past hover. |

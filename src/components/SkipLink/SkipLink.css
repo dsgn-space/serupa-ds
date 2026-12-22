@@ -17,7 +17,7 @@
   border-radius: var(--skip-link-radius, var(--radius-control)); box-shadow: var(--skip-link-shadow, var(--elevation-overlay));
   font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-medium);
   max-inline-size: calc(var(--sizing-full) - var(--skip-link-offset, var(--spacing-3)) - var(--skip-link-offset, var(--spacing-3))); overflow-wrap: anywhere;
-  text-decoration: underline; text-underline-offset: var(--spacing-0\.5);
+  text-decoration: underline; text-underline-offset: var(--underline-offset-2);
   outline: var(--focus-ring-width) solid var(--skip-link-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset);
 }
 @media (forced-colors: active) { .srp-skip-link:focus { border-color: CanvasText; } }

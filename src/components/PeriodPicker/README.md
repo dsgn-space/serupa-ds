@@ -36,7 +36,7 @@ Drawn from the `Months` story.
 1. **Button** (`.srp-period-picker__button`): the chosen period in words, or the placeholder, and a calendar icon at the end.
 2. **Popup** (`.srp-period-picker__panel`): a dialog named "Choose a month" (or quarter, or year).
 3. **Header** (`.srp-period-picker__header`): the year, or the twelve years shown, between the arrows to the page before and after.
-4. **Period** (`.srp-period-picker__period`): one month, quarter or year in the grid. The chosen one is filled with `primary`, the current one is `primary` text in semibold, and ones outside `min` and `max` are faded and struck through.
+4. **Period** (`.srp-period-picker__period`): one month, quarter or year in the grid. The chosen one is filled with `accent`, the current one is `fg-accent` text in semibold, and ones outside `min` and `max` are faded and struck through.
 
 ## Usage
 
@@ -55,21 +55,21 @@ Drawn from the `Months` story.
 
 | State | Look |
 | --- | --- |
-| Rest | `field` background, 1px `border`, the icon in `fg-muted` |
+| Rest | `fill-quaternary` background, 1px `border`, the icon in `fg-tertiary` |
 | Placeholder | "Choose a month" (or `placeholder`) in the `placeholder` color |
-| Hover | the edge darkens to `border-strong`; an invalid field keeps its `danger` edge; a period under the pointer is `secondary`, as in Calendar |
-| Focus | Like the other fields: the border and a 1px ring hugging it take the `focus-ring` color (danger when invalid), and stay while the popup is open; a period in the popup gets an outline |
+| Hover | the edge darkens to `border-strong`; an invalid field keeps its `danger` edge; a period under the pointer is `fill-secondary`, as in Calendar |
+| Focus | Like the other fields: the border and a 1px ring hugging it take the `fg-accent` color (danger when invalid), and stay while the popup is open; a period in the popup gets an outline |
 | Open | The popup under the button (above it when there's no room), fading in |
 | Invalid | `danger` border, and `aria-invalid` |
 | Read-only | `fill-secondary` background; it doesn't open |
-| Disabled | `fill-secondary` background, `border` edge and `fg-muted` at full opacity, `not-allowed` cursor; it doesn't open |
+| Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; it doesn't open |
 
 ## Accessibility
 
 - **Role and name:** the button is a `combobox` with `aria-haspopup="dialog"` and `aria-expanded`, named by a Field, a `<label>` or `aria-label`, and it reads the chosen period in words. The popup is a `dialog`; its grid is named by the year over it, which is announced when it changes. Each period is a button named in full ("February 2025", "Q1 2025"), the chosen one's cell is `aria-selected`, the current one is `aria-current="date"`, and ones outside `min` and `max` are `aria-disabled`.
 - **Long values:** a period or placeholder that doesn't fit (a long month name in a narrow field) ends in an ellipsis and shows whole on hover and on the button's keyboard focus ([TruncatedText](../TruncatedText/README.md)); the button reads all of it.
 - **Keyboard:** see the table. Focus moves into the grid when it opens, onto the chosen period (else the current one), and back to the button when it closes. In right-to-left text the left and right arrows swap.
-- **Contrast:** text and placeholder keep 4.5:1 on `field`, the icon 3:1; periods and the year 4.5:1 on the popup, the chosen one on `primary` and the current one in `primary`, in every theme (`PeriodPicker.test.tsx`). The resting border is soft on purpose (`border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
+- **Contrast:** text and placeholder keep 4.5:1 on `fill-quaternary`, the icon 3:1; periods and the year 4.5:1 on the popup, the chosen one on `accent` and the current one in `fg-accent`, in every theme (`PeriodPicker.test.tsx`). The resting border is soft on purpose (`border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
 - **What's still yours:** a name for it (Field, `<label>` or `aria-label`), and the error text when a required period is missing.
 
 ### Keyboard
@@ -121,7 +121,7 @@ Each is an optional override: set it on the page, a container or one PeriodPicke
 | `--period-picker-bg` | `fill-quaternary` | The button's background. |
 | `--period-picker-text` | `fg` | The chosen period on the button, and the popup's text (4.5:1 on both backgrounds). |
 | `--period-picker-placeholder` | `fg-secondary` | The placeholder on the button. |
-| `--period-picker-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-muted` is 4.4:1 on the read-only fill. |
+| `--period-picker-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-tertiary` is under 4.5:1 on the read-only fill. |
 | `--period-picker-border` | `border` | The button's outline: a soft line by design, under 3:1 as a field's border is. |
 | `--period-picker-border-hover` | `border-strong` | The border under the pointer: a step past border. An invalid field keeps its danger border. |
 | `--period-picker-invalid` | `danger` | The outline and focus ring when invalid. |

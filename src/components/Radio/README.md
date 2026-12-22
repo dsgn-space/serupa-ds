@@ -68,15 +68,15 @@ Drawn from the `Disabled` story.
 
 | State | Look |
 | --- | --- |
-| Unchecked | `field` background, 1px `border` |
-| Checked | `primary` fill and border, with a dot in `fg-on-brand` (6, 6 or 8px) |
+| Unchecked | `fill-quaternary` background, 1px `border` |
+| Checked | `accent` fill and border, with a dot in `fg-on-accent` (6, 6 or 8px) |
 | Hover | an unchecked circle's edge darkens to `border-strong`, with no fill laid over it (an invalid one stays `danger`); a checked radio shows its fill at 88% |
 | Pressed | With a mouse, an unchecked circle keeps its `border-strong` edge; a checked one shows its fill at 76%. On a touch screen a tap changes no fill or edge of its own, as a native radio doesn't |
-| Focus | From the keyboard: a 2px `focus-ring` outline 2px out (`focus-ring-width`, `focus-ring-offset`), like Button. The gap is transparent, so it reads on any background, and forced-colors mode draws it too |
+| Focus | From the keyboard: a 2px `fg-accent` outline 2px out (`focus-ring-width`, `focus-ring-offset`), like Button. The gap is transparent, so it reads on any background, and forced-colors mode draws it too |
 | Invalid | `danger` border while unchecked, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover or press change |
-| Disabled | Neutral colors at full opacity: a `border` circle with a `fg-muted` dot when chosen, and a `fg-muted` label; `not-allowed` cursor; also inside a disabled fieldset (`Field group disabled`) |
-| Card | A `surface` card with a 1px `separator` and 16px padding, the label in `font-medium`; `border` under the pointer; checked, a 2px `primary` border drawn inside, so nothing moves (the dot shows it too); the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
+| Disabled | Neutral colors at full opacity: a `border` circle with a `fg-tertiary` dot when chosen, and a `fg-tertiary` label; `not-allowed` cursor; also inside a disabled fieldset (`Field group disabled`) |
+| Card | A `bg-raised` card with a 1px `border-subtle` edge and 16px padding, the label in `font-medium`; `border-strong` under the pointer; checked, a 2px `fg-accent` border drawn inside, so nothing moves (the dot shows it too); the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
 
 ## Accessibility
 

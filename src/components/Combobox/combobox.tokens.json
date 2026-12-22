@@ -75,7 +75,7 @@
       "option-bg-active": {
         "$type": "color",
         "$value": "{color.fill-secondary}",
-        "$description": "The highlighted option (hover or arrow keys). Its second line turns to `text` on it.",
+        "$description": "The highlighted option (hover or arrow keys). Its second line turns to `fg` on it.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--combobox-option-bg-active"
@@ -95,7 +95,7 @@
       "option-indicator": {
         "$type": "color",
         "$value": "{color.fg}",
-        "$description": "The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `text`-dark with more contrast.",
+        "$description": "The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `fg`-dark with more contrast.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--combobox-option-indicator"

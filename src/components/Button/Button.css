@@ -132,7 +132,7 @@
      the disabled fields beside it (3.4:1 and up), and stayed there with more contrast. The muted pair follows the
      contrast axis like every other text. */
   background: var(--button-bg-disabled, var(--fill-secondary)); color: var(--button-text-disabled, var(--fg-tertiary));
-  border-color: var(--button-border-disabled, var(--separator));
+  border-color: var(--button-border-disabled, var(--border-subtle));
   cursor: var(--cursor-disabled);          /* no hover change; disabled buttons ignore clicks */
 }
 /* Ghost and link buttons have no box of their own, disabled or not. */
