@@ -78,8 +78,7 @@ function shadow(s) {
 export function typed(group, name, v) {
   v = String(v).trim();
   if (group === 'color') return /^(#|rgb)/.test(v) ? ['color', color(v)] : null;
-  if (name.startsWith('text-shadow')) return null;   // CSS text-shadow has no spread; the format's shadow type always has one
-  if (group === 'shadow' || name.startsWith('drop-shadow-')) {
+  if (group === 'shadow') {
     const s = v !== 'none' ? shadow(v) : null;
     return s ? ['shadow', s] : null;
   }
@@ -95,7 +94,7 @@ export function typed(group, name, v) {
   const d = dim(v);
   if (d) return ['dimension', d];
   if (full(/-?\d*\.?\d+/, v)) return ['number', parseFloat(v)];
-  if (full(/-?\d*\.?\d+%/, v) && ['opacity', 'filters', 'transforms'].includes(group)) return ['number', round(parseFloat(v) / 100, 6)];   // opacity, brightness, scale… as ratios
+  if (full(/-?\d*\.?\d+%/, v) && group === 'transforms') return ['number', round(parseFloat(v) / 100, 6)];   // a scale as a ratio
   return null;
 }
 
@@ -148,7 +147,7 @@ export function exportTokens(t, componentFiles) {
   const ref = (v) => { const m = full(/\{(.+)\}/, v); return m ? `{color.${pathName(m[1])}}` : color(v); };
   const files = {
     [BASE_FILE]: base,
-    'css-values.json': { $description: 'Tokens the W3C Design Tokens format (2025.10) has no type for yet: degrees, em, percentages of a box, viewport units, keywords, CSS shorthands, and text shadows (the shadow type in the format always has a spread, which CSS text-shadow does not allow). Use the CSS value as-is.', ...cssOnly },
+    'css-values.json': { $description: 'Tokens the W3C Design Tokens format (2025.10) has no type for yet: em, percentages of a box, viewport units, keywords and CSS shorthands. Use the CSS value as-is.', ...cssOnly },
   };
   // A theme is a mode's aliases (themes/light, themes/dark: the default brand's, blue) and its brand's overlay
   // (brands/<theme>): only the aliases the brand sets differently, 7 to 9 of the 101. Load the mode, then the overlay.

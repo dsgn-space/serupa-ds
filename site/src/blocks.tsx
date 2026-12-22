@@ -17,6 +17,8 @@ import { sinceText, type Since } from '../../docs/since';
 import { pages, type ComponentDoc, type Page } from './pages';
 import { href } from './router';
 import { Drawn } from './drawn';
+import { ENGLISH, inLanguage, langProps, useExampleLanguage, type ExampleLanguage } from './language';
+import { LanguageMenu } from './LanguageMenu';
 import { StoryView, entryOf, parameter, sourceOf, type StoryEntry } from './stories';
 
 export { Markdown };
@@ -139,7 +141,7 @@ if (typeof window !== 'undefined') {
 /** A story's stage. It starts inert and wakes a moment later: a story that takes focus as it mounts (an error
  *  summary, a field with autoFocus) would otherwise pull the page down to it before anyone has read a line. A story
  *  that opens something over the page waits behind a button (see holdBack above). */
-function Stage({ entry, className }: { entry: StoryEntry; className?: string }) {
+function Stage({ entry, className, language = ENGLISH }: { entry: StoryEntry; className?: string; language?: ExampleLanguage }) {
   const [awake, setAwake] = React.useState(false);
   // 'live': drawn, and held back until someone points at it or tabs into it. 'held': it tried to open something on
   // arrival, so the button stands in for it. 'run': someone pressed the button.
@@ -193,22 +195,22 @@ function Stage({ entry, className }: { entry: StoryEntry; className?: string }) 
   // (an anatomy picture, a Do or Don't): its stage holds its fixed parts (site.css), so they stay in the picture rather
   // than pinning themselves to the window over the docs.
   const whole = parameter(entry, 'layout') === 'fullscreen' ? '' : undefined;
-  return <div ref={stage} className={className} data-site-demo="" data-site-whole={whole} inert={!awake} {...(mode === 'run' ? { [ARMED]: '', tabIndex: -1 } : {})} onPointerEnter={arm} onFocus={arm}>
+  return <div ref={stage} className={className} data-site-demo="" data-site-whole={whole} inert={!awake} {...(mode === 'held' ? {} : langProps(language))} {...(mode === 'run' ? { [ARMED]: '', tabIndex: -1 } : {})} onPointerEnter={arm} onFocus={arm}>
     {mode === 'held'
       ? <div className="site-held">
         <p>This example opens over the page.</p>
         <Button ref={(n: HTMLElement | null) => { again.current = n; }} variant="outline" startIcon="play_arrow" onClick={() => setMode('run')}>Open the example<span className="sr-only">: {entry.name}</span></Button>
       </div>
-      : <Drawn key={mode}><StoryView entry={entry} /></Drawn>}
+      : <Drawn key={mode}><StoryView entry={entry} language={language} /></Drawn>}
   </div>;
 }
 
 /** The story in a frame of its own, or null when its page can't be found. height is the story's docs.story.height
  *  parameter, Storybook's own: a strip of a page (a Container, a PageSection) says how much of a screen it needs. */
-function OwnFrame({ entry }: { entry: StoryEntry }) {
+function OwnFrame({ entry, language = ENGLISH }: { entry: StoryEntry; language?: ExampleLanguage }) {
   const page = pages.find((p) => p.stories === entry.file);
   if (!page) return null;
-  return <iframe className="site-demo__frame" style={{ blockSize: frameOf(entry)?.height }} title={`${entry.name}, example`} src={href(`/frame/${page.id}--${entry.slug}`)} loading="lazy" />;
+  return <iframe className="site-demo__frame" style={{ blockSize: frameOf(entry)?.height }} title={`${entry.name}, example`} src={href(inLanguage(`/frame/${page.id}--${entry.slug}`, language))} loading="lazy" />;
 }
 const frameOf = (entry: StoryEntry) => (parameter(entry, 'docs') as { story?: { inline?: boolean; height?: string } } | undefined)?.story;
 
@@ -217,6 +219,7 @@ function Demo({ entry }: { entry: StoryEntry }) {
   const [code, setCode] = React.useState<string | null>(null);
   const [open, setOpen] = React.useState(false);
   const id = React.useId();
+  const language = useExampleLanguage();
   const toggle = () => {
     setOpen((o) => !o);
     if (code == null) void sourceOf(entry).then(setCode, () => setCode(''));
@@ -227,9 +230,10 @@ function Demo({ entry }: { entry: StoryEntry }) {
   const own = parameter(entry, 'layout') === 'fullscreen' && pages.some((p) => p.stories === entry.file);
   return <div className="site-demo" data-layout={String(parameter(entry, 'layout') ?? 'padded')}>
     {own
-      ? <div className="site-demo__stage" data-site-demo=""><OwnFrame entry={entry} /></div>
-      : <Stage entry={entry} className="site-demo__stage" />}
+      ? <div className="site-demo__stage" data-site-demo=""><OwnFrame entry={entry} language={language} /></div>
+      : <Stage entry={entry} className="site-demo__stage" language={language} />}
     <div className="site-demo__bar" data-print="hide">
+      <LanguageMenu />
       <Button variant="ghost" size="sm" startIcon="code" aria-expanded={open} aria-controls={id} onClick={toggle}>{open ? 'Hide code' : 'Show code'}</Button>
       <CopyButton value={() => sourceOf(entry)} variant="ghost" size="sm">Copy code<span className="sr-only">: {entry.name}</span></CopyButton>
     </div>

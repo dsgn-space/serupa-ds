@@ -102,17 +102,6 @@
           }
         }
       },
-      "link-bg-active-hover": {
-        "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "Deprecated: no effect. The current page's link keeps its own look under the pointer, so nothing is laid over it. Removed in 22.0.0; drop it from your overrides.",
-        "$deprecated": "No effect: the current page keeps its look under the pointer. Removed in 22.0.0.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--navbar-link-bg-active-hover"
-          }
-        }
-      },
       "link-indicator": {
         "$type": "color",
         "$value": "{color.fg}",

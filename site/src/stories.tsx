@@ -3,6 +3,8 @@
 // inside its decorators and then the file's.
 import * as React from 'react';
 import { ErrorBoundary } from '../../src/components/ErrorBoundary/ErrorBoundary';
+import { SerupaProvider } from '../../src/internal/provider';
+import { ENGLISH, type ExampleLanguage } from './language';
 import { fromSite } from './reload';
 
 type Args = Record<string, unknown>;
@@ -94,11 +96,12 @@ function Drawn({ entry }: { entry: StoryEntry }) {
   return <Inner />;
 }
 
-/** One story, live. A story that throws shows the error in its place, and the rest of the page stays. */
-export function StoryView({ entry }: { entry: StoryEntry }) {
+/** One story, live, in English unless given another language. A story that throws shows the error in its place, and the
+ *  rest of the page stays. */
+export function StoryView({ entry, language = ENGLISH }: { entry: StoryEntry; language?: ExampleLanguage }) {
   // The element is made once per story: decorators build new component types, which would remount on every render.
   const ui = React.useMemo(() => <Drawn entry={entry} />, [entry]);
-  return <ErrorBoundary className="site-broken" title={`${entry.name} couldn’t be shown`}>{ui}</ErrorBoundary>;
+  return <ErrorBoundary className="site-broken" title={`${entry.name} couldn’t be shown`}><SerupaProvider locale={language.locale} labels={language.labels}>{ui}</SerupaProvider></ErrorBoundary>;
 }
 
 const modules = import.meta.glob(['../../src/**/*.stories.tsx']);
