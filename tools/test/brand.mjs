@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { PROJECT, browser, report, done } from './lib.mjs';
+import { PROJECT, browser, read, report, done } from './lib.mjs';
 import { PAIRS, BRIGHT_WHITE, BRIGHT_WHITE_FLOOR } from '../tokens/contrast-pairs.mjs';
 import { brandTheme, contrast, oklchOf, readTokens, darkFillShift, lighter, BRAND_ALIASES, over } from '../../bin/brand/generate.mjs';
 
@@ -148,20 +148,21 @@ try {
     t('more contrast gives the stronger primary', got.probe.m.primary === rgb(L['srp-more-accent']) && got.probe.m.primary !== got.probe.l.primary, JSON.stringify(got.probe.m));
     await b.close();
   }
-  // A token that names a themed one (the deprecated --background is var(--bg)) follows a theme set on a section,
-  // not only one set on the page.
+  // A token that names a themed one (a deprecated name is var() of its new one) follows a theme set on a section, not
+  // only one set on the page. With no such token, only the rest of this block has anything to check.
   {
     const b = await browser();
     const page = await b.newPage();
     await page.setContent(`<!doctype html><html><head><style>${tokensCss}</style></head><body>
       <section id="dark" data-mode="dark"></section><section id="theme" data-theme="blue-dark"></section>
       <section id="brand" data-brand="blue" data-mode="dark"></section><section id="more" data-contrast="more"></section></body></html>`);
-    const got = await page.evaluate(() => Object.fromEntries(['dark', 'theme', 'brand', 'more'].map((id) => {
+    const named = JSON.parse(read('tokens.json')).color.tokens.flatMap((x) => { const to = typeof x.value === 'string' && /^\{(.+)\}$/.exec(x.value)?.[1]; return to ? [[x.name, to]] : []; });
+    const got = await page.evaluate((pairs) => Object.fromEntries(['dark', 'theme', 'brand', 'more'].map((id) => {
       const p = document.getElementById(id).appendChild(document.createElement('span'));
       const read = (v) => { p.style.color = `var(--${v})`; return getComputedStyle(p).color; };
-      return [id, { alias: read('background'), to: read('bg'), field: read('text-muted'), border: read('fg-muted') }];
-    })));
-    const off = Object.entries(got).filter(([, v]) => v.alias !== v.to || v.field !== v.border);
+      return [id, pairs.filter(([name, to]) => read(name) !== read(to)).map(([name]) => name)];
+    })), named);
+    const off = Object.entries(got).filter(([, names]) => names.length);
     t('a deprecated color token follows the theme of the section it is read in', !off.length, JSON.stringify(off));
     // With the system's more contrast, a section that asks for normal contrast keeps it, data-mode and all.
     await page.emulateMedia({ contrast: 'more' });

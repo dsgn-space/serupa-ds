@@ -147,6 +147,8 @@ ol.site-list { list-style: decimal; }
 .site-demo__frame { display: block; inline-size: 100%; block-size: min(44rem, 90dvh); border: 0; background: var(--bg); }
 .site-demo__stage:focus-visible { outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: calc(-1 * var(--focus-ring-width)); }
 .site-demo__bar { display: flex; flex-wrap: wrap; gap: var(--spacing-1); justify-content: flex-end; padding: var(--spacing-1) var(--spacing-2); border-block-start: var(--border-width-1) solid var(--separator); background: var(--bg-sunken); }
+.site-demo__bar > .site-languages { max-block-size: min(var(--spacing-96), calc(100dvh - var(--spacing-4))); }
+.site-languages__own { color: var(--fg-secondary); }
 .site-demo__code:not([hidden]) { padding: var(--spacing-3); border-block-start: var(--border-width-1) solid var(--separator); background: var(--bg-sunken); }
 [data-site-away] [role="tooltip"] { visibility: hidden; }
 .site-held { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--spacing-3) var(--spacing-4); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }

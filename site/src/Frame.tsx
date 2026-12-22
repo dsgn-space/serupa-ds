@@ -4,6 +4,7 @@ import * as React from 'react';
 import { EmptyState } from '../../src/components/EmptyState/EmptyState';
 import { Heading } from '../../src/components/Heading/Heading';
 import { Loader } from '../../src/components/Loader/Loader';
+import { ENGLISH, langProps, loadLanguage } from './language';
 import { pages } from './pages';
 import { Drawn } from './drawn';
 import { loadStories, StoryView, type StoryEntry } from './stories';
@@ -38,7 +39,12 @@ export function Frame({ id, initial }: { id: string; initial?: StoryEntry | null
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new address loads another story
   }, [file, slug]);
   React.useEffect(() => { if (entry) document.title = `${entry.name} · ${entry.meta.title?.split('/').pop() ?? 'Example'} · Serupa`; }, [entry]);
+  // The page around the frame names the language in the address (?lang=ar). The frame's whole document takes it, so what
+  // a screen fixes to the window turns with the rest.
+  const [language, setLanguage] = React.useState(ENGLISH);
+  React.useEffect(() => { void loadLanguage(new URLSearchParams(window.location.search).get('lang')).then(setLanguage, () => { /* it stays in English */ }); }, []);
+  React.useEffect(() => { Object.assign(document.documentElement, { lang: 'en', dir: '' }, langProps(language)); }, [language]);
   if (entry === undefined) return <div className="site-loading"><Loader label="Loading the example" /></div>;
   if (entry === null) return <main className="site-loading"><Heading level={1} className="sr-only">Example not found</Heading><EmptyState icon="explore_off" title="There’s no example here" description="The address may be old, or mistyped." headingLevel={2} /></main>;
-  return <div className="site-frame" data-site-frame=""><Drawn><StoryView entry={entry} /></Drawn></div>;
+  return <div className="site-frame" data-site-frame=""><Drawn><StoryView entry={entry} language={language} /></Drawn></div>;
 }

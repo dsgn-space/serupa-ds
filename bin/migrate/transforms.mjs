@@ -280,7 +280,7 @@ export const TOKENS_20 = {
 };
 // 21.0.0 cuts the color tokens to a smaller set named for their job: bg- for a fill, fg- for text and icons,
 // border- for an edge (surface-raised is bg-raised, text-muted fg-muted, field-border border-control). Each old name and
-// its new one; the surface and field names are removed in 21.0.0, the others stay, deprecated, until 22.0.0. A name whose uses went two ways maps to the common one,
+// its new one. A name whose uses went two ways maps to the common one,
 // and serupa-migrate lists each place it changed, with the other (SPLIT_21).
 export const TOKENS_21 = {
   'background': 'bg', 'border-disabled': 'border', 'border-picture': 'separator',
@@ -334,6 +334,60 @@ const AGAIN_21 = ['danger', 'success', 'warning', 'info', 'danger-subtle', 'succ
 // 21.0.0 removes the opacity tokens: a share a component uses is in its own tokens (Diki, 11 December 2026). The
 // component tokens that were a percentage (var(--opacity-20)) and are a number now (0.2).
 export const OPACITY_NUMBERS_21 = ['alert-border-strength', 'badge-active-layer', 'badge-hover-layer', 'badge-state-text', 'badge-subtle-border', 'button-group-divider', 'card-layer-pressed', 'image-cropper-grid-opacity', 'loader-dots-dim', 'loader-label-dim', 'loader-track-opacity', 'qr-code-faded', 'segmented-control-layer-pressed', 'skeleton-fill', 'skeleton-shine', 'split-button-divider', 'stepper-layer-pressed', 'watermark-opacity'];
+// 21.0.0 removes the scales no component or utility class reads, each step with the value it held: serupa-migrate writes
+// the value where the token was read.
+export const SCALES_21 = {
+  'inset-shadow': {
+    '2xs': 'inset 0 1px rgb(0 0 0 / 0.05)', xs: 'inset 0 1px 1px rgb(0 0 0 / 0.05)', sm: 'inset 0 2px 4px rgb(0 0 0 / 0.05)', none: 'inset 0 0 #0000',
+  },
+  'text-shadow': {
+    '2xs': '0px 1px 0px rgb(0 0 0 / 0.15)', xs: '0px 1px 1px rgb(0 0 0 / 0.2)',
+    sm: '0px 1px 0px rgb(0 0 0 / 0.075), 0px 1px 1px rgb(0 0 0 / 0.075), 0px 2px 2px rgb(0 0 0 / 0.075)',
+    md: '0px 1px 1px rgb(0 0 0 / 0.1), 0px 1px 2px rgb(0 0 0 / 0.1), 0px 2px 4px rgb(0 0 0 / 0.1)',
+    lg: '0px 1px 2px rgb(0 0 0 / 0.1), 0px 3px 2px rgb(0 0 0 / 0.1), 0px 4px 8px rgb(0 0 0 / 0.1)', none: 'none',
+  },
+  tab: {
+    2: '2', 4: '4', 8: '8',
+  },
+  columns: {
+    '3xs': '16rem', '2xs': '18rem', xs: '20rem', sm: '24rem', md: '28rem', lg: '32rem', xl: '36rem', '2xl': '42rem', '3xl': '48rem', '4xl': '56rem',
+    '5xl': '64rem', '6xl': '72rem', '7xl': '80rem',
+  },
+  blur: {
+    sm: '8px', md: '12px', lg: '16px', xl: '24px', '2xl': '40px', '3xl': '64px',
+  },
+  'drop-shadow': {
+    xs: '0 1px 1px rgb(0 0 0 / 0.05)', sm: '0 1px 2px rgb(0 0 0 / 0.15)', md: '0 3px 3px rgb(0 0 0 / 0.12)', lg: '0 4px 4px rgb(0 0 0 / 0.15)',
+    xl: '0 9px 7px rgb(0 0 0 / 0.1)', '2xl': '0 25px 25px rgb(0 0 0 / 0.15)', none: '0 0 #0000',
+  },
+  brightness: {
+    0: '0%', 50: '50%', 75: '75%', 90: '90%', 95: '95%', 100: '100%', 105: '105%', 110: '110%', 125: '125%', 150: '150%', 200: '200%',
+  },
+  contrast: {
+    0: '0%', 50: '50%', 75: '75%', 100: '100%', 125: '125%', 150: '150%', 200: '200%',
+  },
+  saturate: {
+    0: '0%', 50: '50%', 100: '100%', 150: '150%', 200: '200%',
+  },
+  'hue-rotate': {
+    0: '0deg', 15: '15deg', 30: '30deg', 60: '60deg', 90: '90deg', 180: '180deg',
+  },
+  perspective: {
+    dramatic: '100px', near: '300px', normal: '500px', midrange: '800px', distant: '1200px',
+  },
+  rotate: {
+    0: '0deg', 1: '1deg', 2: '2deg', 3: '3deg', 6: '6deg', 12: '12deg', 45: '45deg', 90: '90deg', 180: '180deg',
+  },
+  scale: {
+    105: '105%', 125: '125%', 150: '150%', 200: '200%',
+  },
+  skew: {
+    0: '0deg', 1: '1deg', 2: '2deg', 3: '3deg', 6: '6deg', 12: '12deg',
+  },
+  zoom: {
+    50: '50%', 75: '75%', 90: '90%', 95: '95%', 100: '100%', 105: '105%', 110: '110%', 125: '125%', 150: '150%', 200: '200%',
+  },
+};
 const OPACITY_NAMED_21 = { disabled: '50%', 'state-hover': '8%', 'state-pressed': '12%', 'state-dragged': '16%' };
 export const TYPE_ROLES_21 = {
   'type-heading-1': 'type-title-1', 'type-heading-2': 'type-title-2', 'type-heading-3': 'type-title-3', 'type-heading-4': 'type-title-3',
@@ -1006,6 +1060,21 @@ export const TRANSFORMS = [
         return OPACITY_NAMED_21[name];
       });
       return { text, count, notes };
+    },
+  },
+  {
+    version: '21.0.0', id: 'unused-scales-removed', exts: ALL,
+    title: 'The scales nothing in Serupa reads are removed (`--brightness-*`, `--rotate-*`, `--zoom-*`, `--columns-*`, `--text-shadow-*` and 10 more): `var(--rotate-45)` is `45deg`, the value it held',
+    run(src) {
+      let count = 0;
+      // A step the file sets itself is the project's own token, so it stays.
+      const text = src.replace(new RegExp(`var\\(\\s*--(${Object.keys(SCALES_21).join('|')})-(\\w+)\\s*\\)`, 'g'), (m, scale, step) => {
+        const value = SCALES_21[scale][step];
+        if (value == null || new RegExp(`--${scale}-${step}['"]?\\s*:`).test(src)) return m;
+        count++;
+        return value;
+      });
+      return { text, count, notes: [] };
     },
   },
 ];

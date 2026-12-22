@@ -133,7 +133,6 @@ Each is an optional override: set it on the page, a container or one sidebar. Th
 | `--sidebar-item-bg-hover` | `fill-secondary` | An item's background on hover: zinc-100 in light themes, as the current page's, so the shade shows on a white sidebar. Only the current page draws the bar, with more contrast. |
 | `--sidebar-item-bg-pressed` | `fill` | An item's background while it's pressed, one step past hover. |
 | `--sidebar-item-bg-active` | `accent-subtle` | The current page's item background: the accent tint, as every other selection. |
-| `--sidebar-item-bg-active-hover` | `fill-secondary` | Deprecated: no effect. The current page's item keeps its own look under the pointer, so nothing is laid over it. Removed in 22.0.0; drop it from your overrides. |
 | `--sidebar-item-indicator` | `fg` | The 2px bar at the start of the current page's item, which hover never draws. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--sidebar-section-title-color` | `fg-secondary` | A section's title (4.5:1 on bg). |
 | `--sidebar-focus-ring` | `fg-accent` | The keyboard focus ring. |
