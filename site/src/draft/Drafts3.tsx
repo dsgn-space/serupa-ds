@@ -36,7 +36,7 @@ function useWide() { return React.useSyncExternalStore((fn) => { const m = windo
 const useMode = () => (useTheme().theme.endsWith('-dark') ? 'dark' : 'light');
 
 /** An example screen in a theme of its own, whatever the page's is. */
-function Screen({ story, w, h, title, brand, mode }: { story: string; w: number; h: number; title: string; brand: string; mode: string }) {
+export function Screen({ story, w, h, title, brand, mode }: { story: string; w: number; h: number; title: string; brand: string; mode: string }) {
   const ref = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => { const t = setInterval(() => { const d = ref.current?.querySelector('iframe')?.contentDocument?.documentElement; if (d && d.dataset.theme !== `${brand}-${mode}`) d.dataset.theme = `${brand}-${mode}`; }, 80); return () => clearInterval(t); }, [brand, mode]);
   return <div ref={ref}><Mini story={story} w={w} h={h} title={title} /></div>;

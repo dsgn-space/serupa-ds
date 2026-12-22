@@ -59,4 +59,28 @@ ART.assembly = paint((box, set) => {
   part(box, 12, 59, 32, 19, 5); box(17, 64, 20, 2, 1, solid('+')); box(17, 69, 13, 2, 1, solid('+'));
 }, 150, 84);
 
+// The same picture in layers, one a part, so each part can have a brand color of its own.
+ART.layerPhone = paint((box, set) => {
+  box(56, 7, 47, 90, 8, (_a, _b, i, j) => (chk(i, j) ? 'd' : null)); box(52, 2, 47, 92, 8, solid('d')); box(53, 3, 45, 90, 7, solid('h')); box(55, 5, 41, 90, 5, solid('d')); box(56, 6, 39, 90, 4, paper); box(69, 8, 13, 3, 1.5, solid('d'));
+  box(60, 15, 31, 22, 2, (_a, b, x, y) => (b < 0.45 ? (chk(x, y) ? 'h' : 's') : b < 0.7 ? 'h' : 'l')); box(79, 18, 6, 6, 3, solid('w')); for (let i = 0; i < 10; i++) box(62 + i, 36 - i, 24 - i * 2, 1, 0, solid(i % 3 ? '#' : 'd')); box(60, 41, 22, 3, 1, solid('d')); box(60, 47, 31, 2, 1, solid('+')); box(60, 51, 25, 2, 1, solid('+'));
+  // The empty place, dashed, and the button on its way to it.
+  for (let x = 0; x < 31; x++) if (x % 4 < 2) { set(60 + x, 58, '#'); set(60 + x, 69, '#'); } for (let y = 0; y < 12; y++) if (y % 4 < 2) { set(60, 58 + y, '#'); set(90, 58 + y, '#'); }
+}, 150, 84);
+ART.layerButton = paint((box) => {
+  part(box, 104, 54, 36, 16, 4, lit); box(112, 60, 20, 3, 1, solid('w'));
+  for (const x of [100, 97, 94]) box(x, 61, 2, 2, 0, solid('w'));
+}, 150, 84);
+ART.layerSwitch = paint((box) => {
+  part(box, 10, 9, 32, 17, 8.5, lit); box(26, 10, 14, 14, 7, solid('d')); box(26, 10, 13, 13, 6.5, paper);
+}, 150, 84);
+ART.layerCalendar = paint((box) => {
+  part(box, 112, 10, 32, 31, 3); box(113, 11, 30, 7, 2, lit); for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) box(117 + c * 6, 21 + r * 6, 3, 3, 0, solid(r === 1 && c === 2 ? '#' : '+'));
+}, 150, 84);
+ART.layerRating = paint((box, set) => {
+  part(box, 4, 35, 40, 14, 3); for (let i = 0; i < 5; i++) { const x = 8 + i * 7, t: Tone = i < 4 ? '#' : '+'; for (const [a, b] of [[2, 0], [2, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [1, 3], [2, 3], [3, 3], [1, 4], [3, 4]] as const) set(x + a, 39 + b, t); }
+}, 150, 84);
+ART.layerMessage = paint((box) => {
+  part(box, 12, 59, 32, 19, 5); box(17, 64, 20, 2, 1, solid('+')); box(17, 69, 13, 2, 1, solid('+'));
+}, 150, 84);
+
 export const OBJECTS = ART;
