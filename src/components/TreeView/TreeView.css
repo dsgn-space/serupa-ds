@@ -37,6 +37,7 @@
 @media (hover: hover) { .srp-tree-view__row:hover { background: var(--tree-view-item-bg-hover, var(--fill-secondary)); } }
 /* Pressed: one step past hover while held, at once. Not on the picked row or a disabled one. */
 .srp-tree-view__item:not([data-selected], [data-disabled]) > .srp-tree-view__row:active { background: var(--tree-view-item-bg-pressed, var(--fill)); }
+@media (hover: none) { .srp-tree-view__item:not([data-selected], [data-disabled]) > .srp-tree-view__row:active { transition: background-color var(--duration-0) var(--delay-200); } }   /* touch: the fill waits, so a finger that starts a scroll here doesn't flash it */
 .srp-tree-view__item:where([data-selected]) > .srp-tree-view__row {
   background: var(--tree-view-item-bg-selected, var(--accent-subtle));
   box-shadow: inset var(--srp-bar) 0 0 var(--tree-view-item-indicator, var(--fg));

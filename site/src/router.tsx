@@ -3,13 +3,17 @@
 // browser's. Storybook's own links in the docs (?path=/docs/…--docs) are followed to the site's page for them.
 import * as React from 'react';
 import { pageForFile, pageForStorybook } from './pages';
+import { pathIn, siteLanguage, splitLanguage } from './words';
 import pkg from '../../package.json';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
-/** A site path ("/components/button") as an address, under the folder the site is served from. */
-export const href = (to: string) => BASE + to;
-/** The site path in the address bar. */
-export const current = () => (window.location.pathname.startsWith(BASE) ? window.location.pathname.slice(BASE.length) : window.location.pathname).replace(/\/+$/, '') || '/';
+/** A site path ("/components/button") as an address, under the folder the site is served from, in the page's language. */
+export const href = (to: string) => BASE + pathIn(to);
+const whole = () => (window.location.pathname.startsWith(BASE) ? window.location.pathname.slice(BASE.length) : window.location.pathname).replace(/\/+$/, '') || '/';
+/** The site path in the address bar, without its language. */
+export const current = () => splitLanguage(whole()).path;
+/** The language the address bar names. */
+export const languageAsked = () => splitLanguage(whole()).language;
 
 const listeners = new Set<() => void>();
 const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
@@ -70,8 +74,11 @@ if (typeof window !== 'undefined') {
     if (to.startsWith('?path=')) { e.preventDefault(); return; }   // a Storybook page the site doesn't have
     if (!to.startsWith('/') || to.startsWith('//')) return;        // another site, #section, mailto:
     const path = to.startsWith(BASE + '/') || to === BASE ? to.slice(BASE.length) || '/' : to;
+    // Another language's address is a page of its own: the browser opens it.
+    const at = splitLanguage(path);
+    if (at.path !== path && at.language !== siteLanguage()) return;
     e.preventDefault();
-    navigate(path);
+    navigate(at.path);
   });
   // Opened at a Storybook address (a link copied from the docs): go to the site's page for it.
   const asked = new URLSearchParams(window.location.search).get('path');

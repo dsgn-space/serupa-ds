@@ -14,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { PROJECT, PAGES, FOLDERS, browser, done, fail, inParallel, onlyComponents, openUrl, sitePageKey, read, report, tokens } from './lib.mjs';
 import { sitePages } from '../site/pages.mjs';
-import { siteRoutes } from '../site/head.mjs';
+import { LANGUAGES, siteRoutes, siteSections } from '../site/head.mjs';
 import { componentProps } from '../site/props.mjs';
 import { usedUtilities } from '../site/vite.config.mjs';
 import { components } from '../build/registry.mjs';
@@ -115,6 +115,28 @@ const t = (name, ok, detail) => { R.push({ name, ok: !!ok, detail }); return !!o
   t(`the site's ${own.length} frame icons draw what src/material's do`, own.length > 0 && !differ.length, `${differ.join(', ')}: copy the drawing again from src/material/part`);
 }
 const pages = sitePages(PROJECT);
+// Each of the site's other languages has every phrase the site says (site/src/words.ts), with the same {values} in it,
+// and none it no longer says; the words it gives the search are for pages there are.
+{
+  const said = new Set(siteSections(PROJECT).flatMap((s) => [s.label, s.lead]).concat(pages.flatMap((p) => [p.section, p.group]),
+    ['Phone', 'Tablet', 'Desktop', 'Alpha', 'Beta', 'Deprecated', 'Showcase', 'Theme gallery', 'About'],
+    ['Contrast', 'Normal', 'More contrast', 'Density', 'Default', 'Compact', 'Roundness', 'Sharp', 'Round'],
+    siteRoutes(PROJECT).filter((r) => r.language === 'en' && ['/themes', '/showcase'].includes(r.path)).map((r) => r.description)).filter(Boolean));
+  for (const f of fs.readdirSync(path.join(PROJECT, 'site', 'src')).filter((f) => /\.tsx?$/.test(f))) {
+    // Each phrase in a call of say(): one, or the two of a condition. A comparison's own text isn't said.
+    for (const [, call] of read(`site/src/${f}`).matchAll(/\bsay\(((?:[^()']|'[^']*')*)/g)) {
+      for (const [, phrase] of call.replace(/===\s*'[^']*'/g, '').matchAll(/'([^']+)'/g)) said.add(phrase);
+    }
+  }
+  const values = (x) => [...x.matchAll(/\{\w+\}/g)].map(String).sort().join();
+  const places = new Set(pages.map((p) => p.path));
+  for (const { id } of LANGUAGES.filter((l) => l.id !== 'en')) {
+    const { words, search } = JSON.parse(read(`site/content/${id}.json`));
+    const wrong = [...[...said].filter((p) => !words[p]).map((p) => `no "${p}"`), ...Object.keys(words).filter((p) => !said.has(p)).map((p) => `"${p}" is said nowhere`),
+      ...Object.entries(words).filter(([p, w]) => values(p) !== values(w)).map(([p]) => `"${p}" has other {values}`), ...Object.keys(search).filter((p) => !places.has(p)).map((p) => `search words for ${p}, which is no page`)];
+    t(`site/content/${id}.json has each of the site's ${said.size} phrases`, !wrong.length, wrong.slice(0, 8).join('; '));
+  }
+}
 const walk = (dir, out = []) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (e.isDirectory()) walk(path.join(dir, e.name), out); else if (/\.(mdx|tsx)$/.test(e.name)) out.push(path.join(dir, e.name));
@@ -219,15 +241,16 @@ const headless = routes.filter((r) => {
   const f = path.join(out, r.path === '/' ? 'index.html' : r.path.slice(1) + '.html');
   const html = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
   return !html.includes(`<title>${esc(r.title)}</title>`) || !html.includes(`<meta name="description" content="${esc(r.description)}"`)
-    || !html.includes(`<link rel="canonical" href="${SITE_URL}${r.path}"`) || !html.includes(`<meta property="og:image" content="${SITE_URL}/og.png"`);
+    || !html.includes(`<html lang="${r.language}"`) || !html.includes(`<link rel="canonical" href="${SITE_URL}${r.translated ? r.path : r.english}"`) || !html.includes(`<meta property="og:image" content="${SITE_URL}/og.png"`);
 }).map((r) => r.path);
 t(`each of the ${routes.length} addresses has a page with its own title, description, canonical address and preview picture`, !headless.length,
   `missing or not its own for ${headless.slice(0, 8).join(', ')}`);
 const sitemap = fs.existsSync(path.join(out, 'sitemap.xml')) ? fs.readFileSync(path.join(out, 'sitemap.xml'), 'utf8') : '';
-const unmapped = routes.filter((r) => !sitemap.includes(`<loc>${SITE_URL}${r.path}</loc>`)).map((r) => r.path);
+// A page still in English in another language's part of the site is left out: the English address is the one to find.
+const unmapped = routes.filter((r) => sitemap.includes(`<loc>${SITE_URL}${r.path}</loc>`) !== r.translated).map((r) => r.path);
 const robots = fs.existsSync(path.join(out, 'robots.txt')) ? fs.readFileSync(path.join(out, 'robots.txt'), 'utf8') : '';
-t('the sitemap lists every address, and robots.txt points to it', !unmapped.length && robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`),
-  unmapped.length ? `not in sitemap.xml: ${unmapped.slice(0, 8).join(', ')}` : 'robots.txt has no Sitemap line');
+t('the sitemap lists every address with a text of its own, and robots.txt points to it', !unmapped.length && robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`),
+  unmapped.length ? `missing from sitemap.xml, or there though still in English: ${unmapped.slice(0, 8).join(', ')}` : 'robots.txt has no Sitemap line');
 
 // Each page's HTML holds the page itself (tools/site/prerender.mjs), so a visitor reads it before any script has run,
 // and the browser takes it over rather than drawing it again (any mismatch is an error on the page, checked below).
@@ -773,14 +796,51 @@ if (!only || only.has('Accordion')) {
   // A whole screen is a page of its own in a frame: its document takes the language.
   await openUrl(page, base + '/showcase'); await ready(page, false);
   const screen = page.frameLocator('iframe.site-screen__page');
-  const framed = await page.getByLabel('Language', { exact: true }).selectOption('ar', { timeout: 10000 })
+  const framed = await page.getByLabel('Example language', { exact: true }).selectOption('ar', { timeout: 10000 })
     .then(() => screen.locator('html[lang="ar"][dir="rtl"] [data-site-frame] > *').first().waitFor({ timeout: 30000 })).then(() => '', said);
   t('/showcase shows its screen in the picked language, right to left', !framed, framed);
-  await page.getByLabel('Language', { exact: true }).selectOption('en');
+  await page.getByLabel('Example language', { exact: true }).selectOption('en');
   await openUrl(page, base + '/components/pagination'); await ready(page, true); await awake();
   const back = await now();
   t('English picked again is kept too', !back.lang && back.dir === 'ltr', JSON.stringify({ lang: back.lang, dir: back.dir }));
   t('the language picker works with no error', !errors.length, errors.slice(0, 3).join(' | '));
+  await context.close();
+}
+
+// The site in its other languages, at /id and /ja: the frame, the section pages and the examples speak it, a docs page
+// says it's still in English and is marked so, links stay in the language, and the search finds a page by the words
+// people type there, in Japanese with no spaces between them (site/src/words.ts, search.ts).
+for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diterjemahkan', 'pilih tanggal', 'DatePicker'], ['ja', 'コンポーネント', '翻訳されていない', '日付を選ぶ', 'DatePicker']]) {
+  const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e).split('\n')[0]));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().split('\n')[0]); });
+  await openUrl(page, `${base}/${id}/components`); await ready(page, false);
+  const index = await page.evaluate(() => ({ lang: document.documentElement.lang, h1: document.querySelector('main h1')?.textContent, title: document.title }));
+  t(`/${id}/components is in its language`, index.lang === id && index.h1 === section && index.title === titles.get(`/${id}/components`), JSON.stringify(index));
+  await page.locator('.site-search').click();
+  await page.keyboard.type(query); await page.waitForTimeout(200);
+  const first = await page.evaluate(() => document.querySelector('[role="option"]')?.textContent ?? '');
+  t(`/${id}: the search finds ${found} by "${query}"`, first.startsWith(found), first.slice(0, 60) || 'nothing');
+  await page.keyboard.press('Enter');
+  const went = await page.waitForURL(`${base}/${id}/components/datepicker`, { timeout: 5000 }).then(() => ready(page, true)).catch((e) => String(e.message).split('\n')[0]);
+  await page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
+  const doc = await page.evaluate(() => ({
+    note: document.querySelector('.site-untranslated')?.textContent ?? '', article: document.querySelector('#article')?.closest('[lang]')?.getAttribute('lang'),
+    example: document.querySelector('#article .site-demo__stage')?.getAttribute('lang'),
+    out: [...document.querySelectorAll('.site a[href^="/"]')].filter((a) => !a.closest('[data-site-demo]')).map((a) => a.getAttribute('href')).filter((h) => !/^\/(id|ja)(\/|$)/.test(h ?? '')),
+  }));
+  t(`/${id}/components/datepicker says it's in English, and its examples speak ${id}`, !went && doc.note.includes(note) && doc.article === 'en' && doc.example === id, went || JSON.stringify({ ...doc, out: undefined }));
+  t(`/${id}/components/datepicker: its links stay in the language`, !doc.out.length, [...new Set(doc.out)].slice(0, 6).join(', '));
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const at of ['', '/components', '/showcase', '/themes', '/components/datepicker']) {
+    await openUrl(page, `${base}/${id}${at}`); await ready(page, at.includes('datepicker'));
+    await page.waitForTimeout(300);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    t(`/${id}${at} doesn't scroll sideways at 320px`, wide <= 0, `the page is ${wide}px wider: ${wide > 0 ? await page.evaluate(STICKS_OUT) : ''}`);
+  }
+  t(`/${id}: its pages draw with no error`, !errors.length, errors.slice(0, 3).join(' | '));
   await context.close();
 }
 

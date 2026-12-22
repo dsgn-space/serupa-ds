@@ -29,6 +29,7 @@
 .srp-list__item:where([data-selected]) { background: var(--list-bg-selected, var(--accent-subtle)); --avatar-bg: var(--list-avatar-bg-shaded, var(--fill)); }
 @media (hover: hover) { .srp-list__item--interactive:hover:not([data-disabled], [data-selected]) { background: var(--list-bg-hover, var(--srp-row-hover, var(--fill-secondary))); --avatar-bg: var(--list-avatar-bg-shaded, var(--fill)); } }
 .srp-list__item--interactive:not([data-disabled]):has(.srp-list__main:active) { background: var(--list-bg-pressed, var(--fill)); }   /* the row, not its trailing action */
+@media (hover: none) { .srp-list__item--interactive:not([data-disabled]):has(.srp-list__main:active) { transition: background-color var(--duration-0) var(--delay-200); } }   /* touch: the fill waits, so a finger that starts a scroll here doesn't flash it */
 .srp-list__item:where([data-selected]) { box-shadow: inset var(--list-indicator-width, var(--highlight-indicator-width)) 0 0 var(--list-indicator-selected, var(--fg)); }
 .srp-list__item:where([data-selected]):dir(rtl) { box-shadow: inset calc(var(--spacing-0) - var(--list-indicator-width, var(--highlight-indicator-width))) 0 0 var(--list-indicator-selected, var(--fg)); }
 .srp-list__main:focus-visible { outline: var(--focus-ring-width) solid var(--list-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
@@ -50,6 +51,7 @@
 .srp-list__item--pickable { cursor: var(--cursor-interactive); touch-action: manipulation; }
 @media (hover: hover) { .srp-list__item--pickable:hover:not([data-disabled], [data-selected]) { background: var(--list-bg-hover, var(--srp-row-hover, var(--fill-secondary))); --avatar-bg: var(--list-avatar-bg-shaded, var(--fill)); } }
 .srp-list__item--pickable:not([data-disabled]):active { background: var(--list-bg-pressed, var(--fill)); }
+@media (hover: none) { .srp-list__item--pickable:not([data-disabled]):active { transition: background-color var(--duration-0) var(--delay-200); } }   /* touch: the fill waits, so a finger that starts a scroll here doesn't flash it */
 .srp-list__item--pickable.srp-list__item:where([data-disabled]) { cursor: var(--cursor-disabled); }
 /* Placeholder rows: the text lines fill the row, and the circle is the size of what will lead it. */
 .srp-list__loading .srp-list__text { flex: auto; }

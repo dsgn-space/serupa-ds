@@ -4,6 +4,7 @@ import * as React from 'react';
 import tokens from '../../tokens.json';
 import { IconButton } from '../../src/components/IconButton/IconButton';
 import { Menu, MenuRadioGroup, MenuRadioItem } from '../../src/components/Menu/Menu';
+import { say } from './words';
 
 interface ThemeState { brand: string; mode: 'auto' | 'light' | 'dark'; theme: string }
 interface ThemeApi { get: () => ThemeState; set: (next: Partial<Pick<ThemeState, 'brand' | 'mode'>>) => void; onChange: (fn: (s: ThemeState) => void) => () => void }
@@ -30,11 +31,11 @@ export function ThemeControls() {
   const { brand, theme, set } = useTheme();
   const dark = theme.endsWith('-dark');
   return <>
-    <Menu placement="bottom-end" trigger={<IconButton icon="palette" label={`Brand: ${brandName(brand)}`} variant="ghost" />}>
-      <MenuRadioGroup label="Brand" value={brand} onValueChange={(b: string) => set({ brand: b })}>
+    <Menu placement="bottom-end" trigger={<IconButton icon="palette" label={say('Brand: {brand}', { brand: brandName(brand) })} variant="ghost" />}>
+      <MenuRadioGroup label={say('Brand')} value={brand} onValueChange={(b: string) => set({ brand: b })}>
         {BRANDS.map((b) => <MenuRadioItem key={b} value={b}>{brandName(b)}</MenuRadioItem>)}
       </MenuRadioGroup>
     </Menu>
-    <IconButton icon={dark ? 'light_mode' : 'dark_mode'} label={dark ? 'Switch to the light theme' : 'Switch to the dark theme'} variant="ghost" onClick={() => set({ mode: dark ? 'light' : 'dark' })} />
+    <IconButton icon={dark ? 'light_mode' : 'dark_mode'} label={say(dark ? 'Switch to the light theme' : 'Switch to the dark theme')} variant="ghost" onClick={() => set({ mode: dark ? 'light' : 'dark' })} />
   </>;
 }
