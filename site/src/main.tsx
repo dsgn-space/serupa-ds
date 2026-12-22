@@ -7,6 +7,7 @@ import '../../src/styles/base.css';
 import '../../src/styles/index.css';
 import '../../.storybook/docs.css';
 import './site.css';
+import './component-page.css';
 import { App, preload } from './App';
 import { takeOver } from './drawn';
 import { reloadWhenFilesAreGone } from './reload';

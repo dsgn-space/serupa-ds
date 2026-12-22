@@ -28,6 +28,7 @@ import since from './since.json';
 import { sinceText, type Since } from './since';
 import { AnatomyDiagram, parseAnatomy, type Anatomy } from './anatomy';
 import { DoDont, doDontAt } from './doDont';
+import { forAgent, relink } from './guideText';
 import { ComponentBudgets } from './health';
 // What the blocks need from every component folder at once (each one's docs page id, other names, label uses, tokens)
 // is read once by tools/build/registry.mjs, not here: a glob of every README, story file and stylesheet made each
@@ -80,13 +81,6 @@ function WideTable(props: React.ComponentProps<'table'>) {
   return <Wide label={label}><table ref={ref} {...props} /></Wide>;
 }
 
-// Links between component guides (../Loader/README.md) become links to their Storybook pages, to the same section
-// when they name one (#props).
-function relink(md: string): string {
-  return md.replace(/\]\((?:\.\.\/)?(?:src\/components\/)?(\w+)\/README\.md(#[\w-]+)?\)/g, (_, name: string, hash?: string) => `](?path=/docs/${docsId[name] || `components-${name.toLowerCase()}`}--docs${hash ?? ''})`)
-    .replace(/\]\(README\.md(#[\w-]+)?\)/g, (_, hash?: string) => `](?path=/docs/introduction--docs${hash ?? ''})`);
-}
-
 // The guide in pieces, with the anatomy diagram after the "## Anatomy" heading and the text before its list.
 function anatomyAt(md: string): (string | Anatomy)[] {
   const at = md.search(/^## Anatomy\s*$/m);
@@ -98,12 +92,6 @@ function anatomyAt(md: string): (string | Anatomy)[] {
 }
 
 /** A component's guidelines (its README.md), without the title the page already has. */
-/** A component's guide as an agent reads it: a line saying what it is and where it comes from, then the README as it
- *  is, so an agent pasted it knows the import, the props and the accessibility rules without a link it can't open. */
-export function forAgent(name: string, source: string): string {
-  return `<!-- ${pkg.name} ${pkg.version}: the ${name} component's usage guide. Import it with: import { ${name} } from "${pkg.name}"; -->\n\n${source.trim()}\n`;
-}
-
 export function Guide({ source }: { source: string }) {
   const name = /^# (\w+)/.exec(source)?.[1];
   const slugify = useSlugify();

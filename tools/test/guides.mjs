@@ -3,10 +3,12 @@
 // tool file a guide names (`tools/test/menu.mjs`, `Menu.test.tsx`) exists; and every class the docs name exists in
 // dist/bundle.css (npm run build first), so a page never recommends one that does nothing; and every Storybook link
 // in the docs, guides and stories opens a page or story that exists.
+// A component whose page on the docs site is the short one also keeps what that page shows within its limits.
 //   node tools/test/guides.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, report, done } from './lib.mjs';
+import { SHORT_PAGES, guideParts, overLimit } from '../site/guide-parts.mjs';
 
 const REQUIRED = ['When to use', 'When not to use', 'Usage', 'Accessibility', 'Props', 'Component tokens'];
 const DIR = path.join(PROJECT, 'src', 'components');
@@ -47,6 +49,16 @@ for (const name of fs.readdirSync(DIR).sort()) {
   const ok = said && (!keys || table);
   const why = !said ? 'no "### Keyboard" part or "**Keyboard:**" line under Accessibility' : 'it handles keys: add a | Key | Does | table';
   t(`${name}: the guide says what the keyboard does`, ok, why);
+  // What the site shows of the guide (tools/site/guide-parts.mjs) stays short enough to scan, and names a component to
+  // use instead that the page can draw. Detail beyond that goes elsewhere in the README, which the site links to.
+  if (SHORT_PAGES.includes(name)) {
+    const long = overLimit(raw), { instead, know } = guideParts(raw);
+    t(`${name}: what the docs site shows of the guide stays short`, !long.length, `${long.join('; ')}. Move the detail to another section of the README`);
+    const loose = instead.filter((i) => !i.name && /\]\(\.\.\//.test(i.text)).map((i) => i.text.slice(0, 50));
+    t(`${name}: "When not to use" names each alternative as the site reads it`, !loose.length, `write "<Situation>: use [Name](../Name/README.md)": ${loose.join('; ')}`);
+    const ours = know.filter((k) => /\b(?:tests?|CI|baselines?|WCAG|contrast ratio)\b|\d(?:\.\d+)?:1\b/i.test(k)).map((k) => k.slice(0, 50));
+    t(`${name}: "Good to know" is about using it, not how it is built or checked`, !ours.length, ours.join('; '));
+  }
   // Do and don't (docs/doDont.tsx): each Do followed by its Don't, and every story they name exported from the stories file.
   const dd = (md.split(/^### Do and don't\s*$/m)[1] || '').split(/^##+ /m)[0];
   if (dd) {

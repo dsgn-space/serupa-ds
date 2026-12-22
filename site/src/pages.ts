@@ -48,7 +48,7 @@ export const titleOf = (page: Page): string => (page.section !== page.name && (O
  *  (with the ../ steps taken off) is src/blocks/StatsRow/StatsRow.mdx's page. */
 export const pageForFile = (file: string): Page | undefined => pages.find((p) => p.file === file || p.file.endsWith('/' + file));
 
-type MdxModule = { default: React.ComponentType<{ components?: Record<string, React.ElementType> }> };
+type MdxModule = { default: React.ComponentType<{ components?: Record<string, React.ElementType> }>; /** A component's guide (its README.md), as text. */ source?: string };
 const loaders = import.meta.glob<MdxModule>(['../../docs/**/*.mdx', '../../src/**/*.mdx']);
 /** Loads a page's content: the same .mdx file Storybook shows. */
 export const loadPage = (page: Page): Promise<MdxModule> => {

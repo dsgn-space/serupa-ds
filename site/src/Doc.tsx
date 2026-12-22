@@ -4,6 +4,8 @@ import * as React from 'react';
 import { ErrorBoundary } from '../../src/components/ErrorBoundary/ErrorBoundary';
 import { Loader } from '../../src/components/Loader/Loader';
 import { TableOfContents } from '../../src/components/TableOfContents/TableOfContents';
+import { SHORT_PAGES } from '../../tools/site/guide-parts.mjs';
+import { ComponentPage } from './ComponentPage';
 import { ApiAtEnd, Controls, DocsContext, PageHeading, type Docs } from './blocks';
 import { takingOver } from './drawn';
 import { elements } from './markdown';
@@ -12,10 +14,10 @@ import { href, resolve } from './router';
 import { Shell } from './Shell';
 import { storiesOf } from './stories';
 
-export type Loaded = { page: Page; Content: React.ComponentType<{ components?: Record<string, React.ElementType> }>; docs: ComponentDoc[] };
+export type Loaded = { page: Page; Content: React.ComponentType<{ components?: Record<string, React.ElementType> }>; docs: ComponentDoc[]; /** A component's guide, when its page is the short one. */ source?: string };
 
 // The page's sections: its h2 and h3, without the headings inside a story or the docs' long lists (the tests, the changes).
-const HEADINGS = ['h2', 'h3'].map((h) => `${h}[id]:not([data-site-demo] *, .sb-tested h3, .sb-changes h3, .sb-anatomy *, .sb-dodont *, .sb-unstyled *)`).join(', ');
+const HEADINGS = ['h2', 'h3'].map((h) => `${h}[id]:not([data-site-demo] *, .sb-tested h3, .sb-changes h3, .sb-anatomy *, .sb-dodont *, .sb-unstyled *, .site-alt *)`).join(', ');
 
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
 
@@ -56,7 +58,7 @@ function PrevNext({ page }: { page: Page }) {
 
 /** A page's content and its props, loaded: what a page needs before it can be drawn. */
 export const loadDoc = (page: Page): Promise<Loaded> =>
-  Promise.all([loadPage(page), page.component ? loadProps(page.component) : Promise.resolve([])]).then(([mod, docs]) => ({ page, Content: mod.default, docs }));
+  Promise.all([loadPage(page), page.component ? loadProps(page.component) : Promise.resolve([])]).then(([mod, docs]) => ({ page, Content: mod.default, docs, source: page.component && SHORT_PAGES.includes(page.component) ? mod.source : undefined }));
 
 /** A docs page. With initial, it starts drawn: its HTML was drawn ahead of time (tools/site/prerender.mjs), or loaded
  *  before the page was taken over. */
@@ -114,8 +116,10 @@ export function Doc({ page, initial = null }: { page: Page; initial?: Loaded | n
     {!shown ? <div className="site-loading"><Loader size="lg" label={`Loading ${page.name}`} /></div> : <DocsContext.Provider value={docs}>
       <article id="article" ref={article} className="site-doc" aria-busy={!ready || undefined} key={shown.page.path}>
         <ErrorBoundary className="site-broken" title="This page couldn’t be shown" resetKeys={[shown.page.path]}>
-          <ApiAtEnd.Provider value><shown.Content components={{ ...elements, h1: PageHeading }} /></ApiAtEnd.Provider>
-          <Controls />
+          {shown.source != null ? <ComponentPage page={shown.page} source={shown.source} /> : <>
+            <ApiAtEnd.Provider value><shown.Content components={{ ...elements, h1: PageHeading }} /></ApiAtEnd.Provider>
+            <Controls />
+          </>}
         </ErrorBoundary>
       </article>
       <PrevNext page={shown.page} />

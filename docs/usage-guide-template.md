@@ -55,6 +55,15 @@ Drawn from the `<Story>` story.
 
 - <Guidance.>
 
+### Good to know
+
+<!-- Optional, at most 5 bullets of 24 words: what goes wrong if nobody says it, such as a label the person must give.
+How it is built or checked doesn't go here. The docs site shows this section, the first sentence, "When to use", "When
+not to use", "Do and don't", "Keyboard" and the token table; the rest of the guide is for GitHub, Storybook and coding
+agents (tools/site/guide-parts.mjs). -->
+
+- <A pitfall, and what to do about it.>
+
 ### Do and don't
 
 <!-- Recommended for the main usage rules. Each Do is followed by its Don't, and each names the story that shows it
