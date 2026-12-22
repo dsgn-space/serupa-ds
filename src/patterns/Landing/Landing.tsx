@@ -114,12 +114,14 @@ export function Landing({ product = 'Acme', logo = acmeLogo, headline = 'Plan th
       <Navbar brand={<a href="#top" aria-label={logo ? product : undefined} className="text-base font-semibold text-fg no-underline">
         {logo ? <Logo {...logo} alt="" variant="auto" /> : product}
       </a>} actions={<>
-        <Button variant="ghost" href="#sign-in">Sign in</Button>
+        {/* Side by side on a phone the two push Start past the bar's edge: there, Sign in goes in the menu. */}
+        <Button variant="ghost" href="#sign-in" className="hidden sm:inline-flex">Sign in</Button>
         {start}
       </>}>
         <NavbarLink href="#features">Features</NavbarLink>
         <NavbarLink href="#pricing">Pricing</NavbarLink>
         <NavbarLink href="#questions">Questions</NavbarLink>
+        <NavbarLink href="#sign-in" className="sm:hidden">Sign in</NavbarLink>
       </Navbar>
       <main id="main" className="outline-none">
         <PageSection spacing="lg" size="md" align="center" gap={6} aria-labelledby="landing-title">

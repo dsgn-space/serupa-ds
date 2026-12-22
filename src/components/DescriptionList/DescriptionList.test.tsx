@@ -56,6 +56,16 @@ describe('DescriptionList', () => {
     expect(box(d2).top).toBeGreaterThanOrEqual(box(t2).bottom - 1);
   });
 
+  test('in a box that takes its content\'s width, no layout breaks its words a letter a line', async () => {
+    for (const layout of ['split', 'stacked', 'inline'] as const) {
+      const { unmount } = await render(<div style={{ display: 'grid', justifyItems: 'center', width: 400 }}><div id="shrinks"><List layout={layout} width={'auto' as unknown as number} /></div></div>);
+      const [dt, dd] = parts('b');
+      expect(box(el('dl')).width, layout).toBeGreaterThan(80);
+      expect([box(dt).height, box(dd).height].every((h) => h < 30), layout).toBe(true);
+      await unmount();
+    }
+  });
+
   test('right to left: inline puts the term on the right, split puts the details on the left', async () => {
     await render(<div dir="rtl"><List /><DescriptionList layout="split" style={{ width: 600 }}><DescriptionItem id="s" term="T">D</DescriptionItem></DescriptionList></div>);
     const [dt, dd] = parts('a');

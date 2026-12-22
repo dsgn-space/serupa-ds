@@ -6,7 +6,7 @@ import { Link } from '../Link/Link';
 import { useName } from '../../../.storybook/content';
 
 // Room on every side of the link, so the card opens where the story asks instead of flipping.
-const centered = (Story: React.ComponentType) => <div className="flex items-center justify-center" style={{ minHeight: 420 }}><Story /></div>;
+const centered = (Story: React.ComponentType) => <div data-room-for-overlay="" className="flex items-center justify-center" style={{ minHeight: 420 }}><Story /></div>;
 
 // The person follows Storybook's Content menu (.storybook/content.ts): a long name in the worst case.
 const Person = () => { const name = useName('Dewi Lestari'); return (
@@ -33,7 +33,7 @@ const meta = {
   // themes. On the docs page it opens on hover instead, so the open cards don't cover the page.
   render: function Render(args: HoverCardProps, ctx) {
     const card = <HoverCard {...args} open={ctx.viewMode === 'docs' ? undefined : args.open} />;
-    return ctx.parameters.centered ? card : <div className="py-6 ps-32 pe-28" style={{ minHeight: 260 }}>Reviewed by {card} on Monday.</div>;
+    return ctx.parameters.centered ? card : <div data-room-for-overlay="" className="py-6 px-4 sm:px-32" style={{ minHeight: 260 }}>Reviewed by {card} on Monday.</div>;
   },
 } satisfies Meta<typeof HoverCard>;
 export default meta;

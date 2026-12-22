@@ -61,12 +61,12 @@ const ROWS = ['Atlas', 'Northwind', 'Lumen'];
 /** Do: one ring for the area that's loading. */
 export const DoOnePerArea: Story = {
   name: 'Do: one per area',
-  render: () => <div className="grid place-items-center max-w-xs border border-separator" style={{ height: 132, borderRadius: 'var(--radius-surface)' }}><Loader label="Loading projects" /></div>,
+  render: () => <div className="grid place-items-center w-full max-w-xs border border-separator" style={{ height: 132, borderRadius: 'var(--radius-surface)' }}><Loader label="Loading projects" /></div>,
 };
 /** Don't: a ring on every row, which spins in many places at once. */
 export const DontOnePerRow: Story = { tags: ['!visual'],
   name: "Don't: one per row",
-  render: () => <div className="flex flex-col max-w-xs border border-separator" style={{ borderRadius: 'var(--radius-surface)' }}>
+  render: () => <div className="flex flex-col w-full max-w-xs border border-separator" style={{ borderRadius: 'var(--radius-surface)' }}>
     {ROWS.map((r) => <div key={r} className="flex justify-between items-center p-3">{r}<Loader size="sm" label={`Loading ${r}`} /></div>)}
   </div>,
 };

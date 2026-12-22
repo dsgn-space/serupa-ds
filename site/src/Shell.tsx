@@ -14,7 +14,7 @@ import { SerupaProvider } from '../../src/internal/provider';
 import { pageLanguage } from './language';
 import { pages, sectionOf, sections, type NavSection } from './pages';
 import { href, navigate, usePath } from './router';
-import { say, searchWords, siteLanguage, translated } from './words';
+import { englishProps, say, searchWords, spokenProps, translated } from './words';
 import { ThemeControls } from './theme';
 import { searchPages } from './search';
 import { registerSiteIcons } from './icons';
@@ -32,7 +32,7 @@ const commandsNow = (): Command[] => [
 export function PageWords({ children }: { children: React.ReactNode }) {
   if (!translated()) return children;
   const { locale, labels } = pageLanguage();
-  return <SerupaProvider locale={locale} labels={labels}><div className="contents" lang={siteLanguage()}>{children}</div></SerupaProvider>;
+  return <SerupaProvider locale={locale} labels={labels}><div className="contents" {...spokenProps()}>{children}</div></SerupaProvider>;
 }
 
 // The site's own pages, after the docs' sections.
@@ -135,7 +135,7 @@ export function Shell({ children, aside, english = false }: { children: React.Re
             {(browse || browsed) && <SectionNav section={side} path={path} />}
           </Drawer>
         </div></PageWords>}
-        {foreign ? <><p className="site-untranslated">{say('This page isn’t translated yet, so it’s in English.')}</p><div lang="en" dir="ltr">{children}</div></>
+        {foreign ? <><p className="site-untranslated">{say('This page isn’t translated yet, so it’s in English.')}</p><div {...englishProps()}>{children}</div></>
           : english ? children : <PageWords>{children}</PageWords>}
       </main>
       {aside && <aside className="site-aside" aria-label={foreign ? 'On this page' : say('On this page')} lang={foreign ? 'en' : undefined} data-print="hide">{aside}</aside>}

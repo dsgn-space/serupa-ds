@@ -2,5 +2,5 @@
   { "id": "en", "name": "English" },
   { "id": "id", "name": "Bahasa Indonesia" },
   { "id": "ja", "name": "日本語" },
-  { "id": "ar", "name": "العربية" }
+  { "id": "ar", "name": "العربية", "dir": "rtl" }
 ]

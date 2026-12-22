@@ -25,12 +25,12 @@ const ja: Words = {
   foundations: '基礎', foundationsText: '色、文字、余白、アイコン。', components: 'コンポーネント', componentsText: '例とガイドが付いた{n}個の部品。', patterns: 'パターン', patternsText: 'ログインや購入手続きなど、{n}の完成したページ。',
 };
 const ar: Words = {
-  by: 'Serupa، نظام تصميم من Diki', intro: '{n} مكوّن React يمكن أن يبدأ منها أي مشروع، سواء كان متجرًا أو موقع حجز أو لوحة معلومات. المربعات أدناه تغيّر هذه الصفحة نفسها لترى إلى أي حد يمكن تغييرها.', see: 'عرض المكوّنات', story: 'اقرأ القصة',
+  by: 'Serupa، نظام تصميم من Diki', intro: '{n} مكوّن React يمكن أن يبدأ منها أي مشروع، سواء كان متجرًا أو موقع حجز أو لوحة معلومات. المربعات أدناه تغيّر هذه الصفحة نفسها لترى إلى أي حد يمكن تغييرها.', see: 'عرض المكونات', story: 'اقرأ القصة',
   color: 'اللون', colorText: '{n} لونًا للعلامة. اختر واحدًا فتتلوّن الصفحة به، والحرباء معها.', language: 'اللغة', languageText: 'تتغيّر الكلمات والتواريخ واتجاه القراءة معًا. تتوفر {n} لغة.',
   mode: 'فاتح وداكن', modeText: 'يتبع إعداد الجهاز حتى يختار المستخدم.', light: 'فاتح', dark: 'داكن', icons: 'الأيقونات', iconsText: 'كل أيقونة مرسومة بالطريقتين.', filled: 'ممتلئة', outlined: 'مفرغة',
   round: 'استدارة الزوايا', roundText: 'إعداد واحد لكل الزوايا.', sharp: 'حادة', standard: 'عادية', soft: 'دائرية', density: 'الكثافة', densityText: 'مساحة أوسع، أو محتوى أكثر على الشاشة.', roomy: 'واسعة', compact: 'مدمجة',
   contrast: 'التباين', contrastText: 'نصوص وخطوط وألوان أوضح.', high: 'عالٍ', show: 'معرض الصفحات', showText: '{n} صفحة نموذجية. اختر واحدة وشاهدها بثلاثة أحجام.', screen: 'الصفحة', width: 'العرض', phone: 'هاتف', tablet: 'لوحي', laptop: 'حاسوب',
-  foundations: 'الأساسيات', foundationsText: 'الألوان والخطوط والمسافات والأيقونات.', components: 'المكوّنات', componentsText: '{n} جزءًا، لكل منها أمثلة ودليل.', patterns: 'الأنماط', patternsText: '{n} صفحة كاملة، مثل تسجيل الدخول والدفع.',
+  foundations: 'الأسس', foundationsText: 'الألوان والخطوط والمسافات والأيقونات.', components: 'المكونات', componentsText: '{n} جزءًا، لكل منها أمثلة ودليل.', patterns: 'الأنماط', patternsText: '{n} صفحة كاملة، مثل تسجيل الدخول والدفع.',
 };
 export const WORDS: Record<string, Words> = { en, id, ja, ar };
 export const fill = (text: string, n: number) => text.replace('{n}', String(n));

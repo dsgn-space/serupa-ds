@@ -67,7 +67,7 @@ export const Overflow: Story = {
 export const DoNestedGaps: Story = {
   name: 'Do: space groups apart',
   render: () => (
-    <Stack gap={6}>
+    <Stack gap={6} className="w-full">
       <Stack gap={2}><Box>Name</Box><Box>Email</Box></Stack>
       <Stack gap={2}><Box>Street</Box><Box>City</Box></Stack>
     </Stack>
@@ -76,5 +76,5 @@ export const DoNestedGaps: Story = {
 /** Don't: one gap for everything, so nothing shows which items belong together. */
 export const DontOneGap: Story = { tags: ['!visual'],
   name: "Don't: use one gap everywhere",
-  args: { gap: 4, children: [<Box key="n">Name</Box>, <Box key="e">Email</Box>, <Box key="s">Street</Box>, <Box key="c">City</Box>] },
+  args: { gap: 4, className: 'w-full', children: [<Box key="n">Name</Box>, <Box key="e">Email</Box>, <Box key="s">Street</Box>, <Box key="c">City</Box>] },
 };

@@ -3,9 +3,10 @@
 // "pick a date", "brand color" or "buton" is looking for DatePicker, Themes and Button.
 import type { Command } from '../../src/components/CommandPalette/CommandPalette';
 
-const fold = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+// Arabic writes "the" (ال) and "and the" (وال) onto the word: التاريخ is تاريخ. People also type ه for ة and ي for ى.
+const fold = (s: string) => s.replace(/(?<!\p{L})و?ال(?=\p{sc=Arabic}{3})/gu, '').normalize('NFKD').replace(/\p{M}/gu, '').replaceAll('ة', 'ه').replaceAll('ى', 'ي').toLowerCase();
 // Words that say nothing about what is looked for.
-const SKIP = new Set(['a', 'an', 'the', 'to', 'of', 'for', 'in', 'on', 'my', 'how', 'do', 'i', 'can', 'with', 'and', 'or']);
+const SKIP = new Set(['a', 'an', 'the', 'to', 'of', 'for', 'in', 'on', 'my', 'how', 'do', 'i', 'can', 'with', 'and', 'or', 'في', 'من', 'علي', 'الي', 'عن']);
 // A label's words: "DatePicker" is "date" and "picker", and "datepicker" too.
 const wordsOf = (s: string) => {
   const split = fold(s.replace(/([a-z])([A-Z])/g, '$1 $2')).split(/[^\p{L}\p{N}]+/u).filter(Boolean);

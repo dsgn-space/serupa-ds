@@ -207,6 +207,15 @@ function Stage({ entry, className, language = ENGLISH }: { entry: StoryEntry; cl
   </div>;
 }
 
+/** The story in a frame of its own, or null when its page can't be found. height is the story's docs.story.height
+ *  parameter, Storybook's own: a strip of a page (a Container, a PageSection) says how much of a screen it needs. */
+function OwnFrame({ entry, language = ENGLISH }: { entry: StoryEntry; language?: ExampleLanguage }) {
+  const page = pages.find((p) => p.stories === entry.file);
+  if (!page) return null;
+  return <iframe className="site-demo__frame" style={{ blockSize: heightOf(entry) }} title={`${entry.name}, example`} src={href(inLanguage(`/frame/${page.id}--${entry.slug}`, language))} loading="lazy" />;
+}
+const heightOf = (entry: StoryEntry) => (parameter(entry, 'docs') as { story?: { height?: string } } | undefined)?.story?.height;
+
 /** One story in its frame: the live example, and its code on request. */
 function Demo({ entry }: { entry: StoryEntry }) {
   const [code, setCode] = React.useState<string | null>(null);
@@ -220,10 +229,10 @@ function Demo({ entry }: { entry: StoryEntry }) {
   // A whole screen (a pattern, a page shell, a bar fixed to the window) is a page of its own in a frame, as it is in
   // Storybook's canvas: its ids, its fixed parts and its rules on the page (:root:has()) stay inside, so two screens
   // on one page don't answer each other's labels and links, and its layout answers the frame's width, not the window's.
-  const own = parameter(entry, 'layout') === 'fullscreen' ? pages.find((p) => p.stories === entry.file) : undefined;
+  const own = parameter(entry, 'layout') === 'fullscreen' && pages.some((p) => p.stories === entry.file);
   return <div className="site-demo" data-layout={String(parameter(entry, 'layout') ?? 'padded')}>
     {own
-      ? <div className="site-demo__stage" data-site-demo=""><iframe className="site-demo__frame" title={`${entry.name}, example`} src={href(inLanguage(`/frame/${own.id}--${entry.slug}`, language))} loading="lazy" /></div>
+      ? <div className="site-demo__stage" data-site-demo=""><OwnFrame entry={entry} language={language} /></div>
       : <Stage entry={entry} className="site-demo__stage" language={language} />}
     <PageWords><div className="site-demo__bar" data-print="hide">
       <LanguageMenu />
@@ -242,10 +251,13 @@ export function Canvas({ of }: { of?: unknown }) {
   return entry ? <Demo entry={entry} /> : null;
 }
 
-/** A story on its own, without a frame: the docs' diagrams draw over it. */
+/** A story on its own, without a frame: the docs' diagrams draw over it. One with the siteFrame parameter (a page shell,
+ *  whose layout answers the window) gets a frame, so it lays itself out for the width it has here. Not Storybook's own
+ *  docs.story.inline: false: its frame starts in the light theme and turns the docs page around it light too. */
 export function Story({ of }: { of?: unknown }) {
   const entry = entryOf(of);
-  return entry ? <Stage entry={entry} /> : null;
+  if (!entry) return null;
+  return parameter(entry, 'siteFrame') === true ? <div className="w-full" data-site-demo=""><OwnFrame entry={entry} /></div> : <Stage entry={entry} />;
 }
 
 /** The first story: the component as it usually looks. On a component's page the guide draws it under its lead

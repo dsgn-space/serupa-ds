@@ -41,6 +41,44 @@ const STICKS_OUT = () => {
   return widest.length ? 'nothing past the edge; widest content: ' + widest.slice(0, 3).map((e) => `${name(e)} (${e.scrollWidth}px)`).join(', ') : 'nothing wider than the screen inside the page; the page itself is';
 };
 
+// An example squeezed until it can't be read, in the page (a frame lays itself out): a short word broken across lines,
+// a field too narrow to type in, a Do or Don't with nothing to see. DescriptionList's Do and Don't stood a letter a
+// line, and Skeleton's Don't was blank, because their stage takes its content's width and theirs was 0 (22 December
+// 2026). A story about long text or overflow is narrow on purpose, and hyphenated text breaks where a dictionary says.
+const SQUEEZED = () => {
+  const out = [];
+  // What is off the screen is laid out too, or its words measure as nothing.
+  const all = document.createElement('style');
+  all.textContent = '#article [data-site-demo] :not([hidden]) { content-visibility: visible !important; }';
+  document.head.append(all);
+  // Text kept for screen readers sits in a box a pixel wide.
+  const forReaders = (e) => { for (let x = e; x && !x.matches('[data-site-demo]'); x = x.parentElement) if (x.clientWidth <= 1 && getComputedStyle(x).position === 'absolute') return true; return false; };
+  const seen = (e) => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && e.getBoundingClientRect().height > 0 && !e.closest('[inert]:not([data-site-demo])') && !forReaders(e);
+  for (const demo of document.querySelectorAll('#article [data-site-demo]')) {
+    const figure = demo.closest('.sb-dodont__item');
+    const name = figure ? figure.querySelector('.sb-dodont__caption')?.textContent.slice(0, 50) : demo.closest('section')?.querySelector('h3')?.textContent || 'the first example';
+    if (!figure && /long|overflow|stress|narrow/i.test(name)) continue;
+    const say = (what) => out.push(`"${name}": ${what}`);
+    if (figure && ![...demo.querySelectorAll('*')].some((e) => { const r = e.getBoundingClientRect(); return r.width > 24 && r.height > 3 && seen(e); })) say('nothing to see');
+    for (const e of demo.querySelectorAll('textarea, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="hidden"])')) {
+      const w = e.getBoundingClientRect().width;
+      if (w > 1 && w < 30 && seen(e)) say(`a field ${Math.round(w)}px wide`);
+    }
+    const walk = document.createTreeWalker(demo, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const n = /** @type {Text} */ (walk.currentNode), p = n.parentElement;
+      if (!n.data.trim() || p.closest('code, pre, style, svg') || getComputedStyle(p).hyphens === 'auto') continue;
+      const cut = [...n.data.matchAll(/[\p{Script=Latin}\p{N}]{3,12}(?=[.,:;!?)]*(?:\s|$))/gu)].filter((m) => /[\s(]/.test(n.data[m.index - 1] ?? ' ')).find((m) => {
+        const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+        return new Set([...r.getClientRects()].filter((x) => x.width > 0.5).map((x) => Math.round(x.top / 4))).size > 1;
+      });
+      if (cut && seen(p)) { say(`"${cut[0]}" broken across lines`); break; }
+    }
+  }
+  all.remove();
+  return out;
+};
+
 const R = [];
 const t = (name, ok, detail) => { R.push({ name, ok: !!ok, detail }); return !!ok; };
 
@@ -307,6 +345,7 @@ await inParallel(opened, workers, async (p, w) => {
   t(`${p.path} has one title`, seen.h1.length === 1, `its h1s: ${JSON.stringify(seen.h1)}`);
   const title = await w.page.title();
   t(`${p.path} keeps the title its address serves`, title === titles.get(p.path), `it sets "${title}", its page says "${titles.get(p.path)}" (tools/site/head.mjs)`);
+  const crampedWide = await w.page.evaluate(SQUEEZED);
   // On a 320px phone the page doesn't scroll sideways (WCAG 1.4.10); a wide example scrolls in its own box.
   await w.page.setViewportSize({ width: 320, height: 640 });
   // The frame swaps its sidebar for a drawer on the next render, and the examples lay out again after it: the page has
@@ -339,6 +378,7 @@ await inParallel(opened, workers, async (p, w) => {
     .filter((t) => [...t.querySelectorAll('tbody tr')].some((tr) => getComputedStyle(tr).display !== 'block'
       || [...tr.children].slice(1).some((td) => td.textContent.trim() && !td.getAttribute('data-label'))))
     .map((t) => [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim()).join(' | ')));
+  const cramped = await w.page.evaluate(SQUEEZED);
   // A row's name in a written table's first column keeps its words whole at 320px: broken anywhere, the column shrank
   // to two letters and Page Down stood "Pa ge Do wn" beside a wide second column.
   const broken = await w.page.evaluate(() => [...document.querySelectorAll('#article :is(.site-table:not(.site-table--props), .sb-doc-table) tbody tr > :first-child')]
@@ -359,6 +399,7 @@ await inParallel(opened, workers, async (p, w) => {
   await w.page.setViewportSize({ width: 1280, height: 800 });
   t(`${p.path} doesn't scroll sideways at 320px`, wide <= 0, `the page is ${wide}px wider than the screen: ${sticks}`);
   t(`${p.path}: no example scrolls sideways in its box at 320px`, !boxes.length, `wider than their box: ${boxes.join(', ')}`);
+  t(`${p.path}: no example is squeezed until it can't be read`, !crampedWide.length && !cramped.length, [...crampedWide.map((x) => `at 1280px, ${x}`), ...cramped.map((x) => `at 320px, ${x}`)].slice(0, 6).join('; '));
   t(`${p.path}: its written tables stack their rows at 320px`, !squeezed.length, `squeezed into the width: ${squeezed.slice(0, 3).join('; ')}`);
   t(`${p.path}: a written table's first column keeps its words whole at 320px`, !broken.length, `broken across lines: ${broken.slice(0, 6).join(', ')}`);
   // Storybook's own links have been pointed at the site's pages by now; one that is left has no page here.
@@ -766,18 +807,19 @@ if (!only || only.has('Accordion')) {
   await context.close();
 }
 
-// The site in its other languages, at /id and /ja: the frame, the section pages and the examples speak it, a docs page
+// The site in its other languages, at /id, /ja and /ar (right to left): the frame, the section pages and the examples speak it, a docs page
 // says it's still in English and is marked so, links stay in the language, and the search finds a page by the words
-// people type there, in Japanese with no spaces between them (site/src/words.ts, search.ts).
-for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diterjemahkan', 'pilih tanggal', 'DatePicker'], ['ja', 'コンポーネント', '翻訳されていない', '日付を選ぶ', 'DatePicker']]) {
+// people type there, in Japanese with no spaces between them and in Arabic with "the" written onto the word (site/src/words.ts, search.ts).
+for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diterjemahkan', 'pilih tanggal', 'DatePicker'], ['ja', 'コンポーネント', '翻訳されていない', '日付を選ぶ', 'DatePicker'], ['ar', 'المكونات', 'لم تُترجم', 'اختيار تاريخ', 'DatePicker']]) {
+  const direction = LANGUAGES.find((l) => l.id === id)?.dir ?? 'ltr';
   const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e).split('\n')[0]));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().split('\n')[0]); });
   await openUrl(page, `${base}/${id}/components`); await ready(page, false);
-  const index = await page.evaluate(() => ({ lang: document.documentElement.lang, h1: document.querySelector('main h1')?.textContent, title: document.title }));
-  t(`/${id}/components is in its language`, index.lang === id && index.h1 === section && index.title === titles.get(`/${id}/components`), JSON.stringify(index));
+  const index = await page.evaluate(() => ({ lang: document.documentElement.lang, dir: getComputedStyle(document.documentElement).direction, card: getComputedStyle(document.querySelector('.site-card .srp-card__description')).direction, h1: document.querySelector('main h1')?.textContent, title: document.title }));
+  t(`/${id}/components is in its language and reads its way, its cards' English left to right`, index.lang === id && index.dir === direction && index.card === 'ltr' && index.h1 === section && index.title === titles.get(`/${id}/components`), JSON.stringify(index));
   await page.locator('.site-search').click();
   await page.keyboard.type(query); await page.waitForTimeout(200);
   const first = await page.evaluate(() => document.querySelector('[role="option"]')?.textContent ?? '');
@@ -786,11 +828,14 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
   const went = await page.waitForURL(`${base}/${id}/components/datepicker`, { timeout: 5000 }).then(() => ready(page, true)).catch((e) => String(e.message).split('\n')[0]);
   await page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
   const doc = await page.evaluate(() => ({
-    note: document.querySelector('.site-untranslated')?.textContent ?? '', article: document.querySelector('#article')?.closest('[lang]')?.getAttribute('lang'),
+    note: document.querySelector('.site-untranslated')?.textContent ?? '', article: document.querySelector('#article')?.closest('[lang]')?.getAttribute('lang'), reads: getComputedStyle(document.querySelector('#article')).direction,
     example: document.querySelector('#article .site-demo__stage')?.getAttribute('lang'),
-    out: [...document.querySelectorAll('.site a[href^="/"]')].filter((a) => !a.closest('[data-site-demo]')).map((a) => a.getAttribute('href')).filter((h) => !/^\/(id|ja)(\/|$)/.test(h ?? '')),
+    out: [...document.querySelectorAll('.site a[href^="/"]')].filter((a) => !a.closest('[data-site-demo]')).map((a) => a.getAttribute('href')).filter((h) => !/^\/(id|ja|ar)(\/|$)/.test(h ?? '')),
   }));
-  t(`/${id}/components/datepicker says it's in English, and its examples speak ${id}`, !went && doc.note.includes(note) && doc.article === 'en' && doc.example === id, went || JSON.stringify({ ...doc, out: undefined }));
+  t(`/${id}/components/datepicker says it's in English, and its examples speak ${id}`, !went && doc.note.includes(note) && doc.article === 'en' && doc.reads === 'ltr' && doc.example === id, went || JSON.stringify({ ...doc, out: undefined }));
+  await openUrl(page, `${base}/${id}`); await ready(page, false);
+  const title = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('main h1')); return parseFloat(s.lineHeight) / parseFloat(s.fontSize); });
+  t(`/${id}: a large English title keeps English line spacing`, title < 1.2, `its lines are ${title} times its size apart`);
   t(`/${id}/components/datepicker: its links stay in the language`, !doc.out.length, [...new Set(doc.out)].slice(0, 6).join(', '));
   await page.setViewportSize({ width: 320, height: 640 });
   for (const at of ['', '/components', '/showcase', '/themes', '/components/datepicker']) {

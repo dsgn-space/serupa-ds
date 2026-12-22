@@ -10,7 +10,7 @@ import { Select } from '../../src/components/Select/Select';
 import { languages, pickLanguage, useExampleLanguage } from './language';
 import { besideName, pickerName } from './LanguageMenu';
 import { pages } from './pages';
-import { say } from './words';
+import { englishProps, say } from './words';
 import { DEVICES, Screen } from './Screen';
 import { Shell } from './Shell';
 import { loadStories, type StoryEntry } from './stories';
@@ -54,7 +54,7 @@ export function Showcase() {
       </div>
       <section aria-labelledby="showcase-screen" className="site-showcase__stage">
         <div className="site-showcase__about">
-          <div>
+          <div {...englishProps()}>
             <Heading level={2} id="showcase-screen" className="site-showcase__name">{page.name}{state && states.length > 1 ? <span className="site-showcase__state">, {state.name.toLowerCase()}</span> : null}</Heading>
             <p className="site-showcase__summary">{state?.description || page.summary}</p>
           </div>

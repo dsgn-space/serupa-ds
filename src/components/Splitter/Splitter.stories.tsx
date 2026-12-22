@@ -6,7 +6,7 @@ const Pane = (p: { children: React.ReactNode }) => <div className="p-4 text-fg" 
 const meta = {
   title: 'Components/Layout and type/Splitter',
   component: Splitter,
-  args: { orientation: 'horizontal', defaultSize: 30, min: 15, max: 70, collapsible: true, separatorLabel: 'Folders', children: [<Pane key="a">Folders</Pane>, <Pane key="b">Messages</Pane>] },
+  args: { orientation: 'horizontal', defaultSize: 40, min: 15, max: 70, collapsible: true, separatorLabel: 'Folders', children: [<Pane key="a">Folders</Pane>, <Pane key="b">Messages</Pane>] },
   argTypes: { orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] } },
   decorators: [(Story) => <div className="h-64 border border-separator rounded-md overflow-hidden"><Story /></div>],
   parameters: { layout: 'padded' },

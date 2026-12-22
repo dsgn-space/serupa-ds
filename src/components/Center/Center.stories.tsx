@@ -13,7 +13,7 @@ const Box = ({ children }: { children?: React.ReactNode }) => <div className="ro
 const meta = {
   title: 'Components/Layout and type/Center',
   component: Center,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '10rem' } } },   // a strip of a page, not a screen of blank
   args: { children: <Box>The content keeps to 448px, in the middle of the space it's in.</Box> },
   argTypes: { children: { control: false } },
 } satisfies Meta<typeof Center>;
@@ -28,6 +28,7 @@ export const Default: Story = {};
 /** maxWidth takes a sizing token name or a CSS length: here container-sm (384px), container-md (448px) and container-2xl (672px). */
 export const MaxWidths: Story = {
   name: 'Max widths',
+  parameters: { docs: { story: { height: '12rem' } } },
   render: () => (
     <Stack gap={3} className="py-4">
       {['container-sm', 'container-md', 'container-2xl'].map((w) => <Center key={w} maxWidth={w}><Box>maxWidth="{w}"</Box></Center>)}
@@ -37,6 +38,7 @@ export const MaxWidths: Story = {
 
 /** vertical: a sign-in card in the middle of the screen, from top to bottom as well as side to side. */
 export const Vertical: Story = {
+  parameters: { docs: { story: { height: '32rem' } } },
   render: () => (
     <Center vertical maxWidth="container-sm">
       <Card>
@@ -53,6 +55,7 @@ export const Vertical: Story = {
 
 /** intrinsic and centerText: each child at its own width, centered, with its lines of text centered too, as an error page or an empty screen. */
 export const Intrinsic: Story = {
+  parameters: { docs: { story: { height: '16rem' } } },
   render: () => (
     <Center intrinsic centerText maxWidth="container-xl" className="py-12">
       <Stack gap={4} align="center">

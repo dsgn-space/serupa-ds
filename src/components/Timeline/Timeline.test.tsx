@@ -157,6 +157,11 @@ describe('Timeline orientation="horizontal" (RU12)', () => {
     await expect.element(page.getByRole('list', { name: 'Stacked' })).toBeInTheDocument();
   });
 
+  test('in a box that takes its content\'s width, one that stacks when narrow still has a width', async () => {
+    await render(<div style={{ display: 'grid', justifyItems: 'center', width: 900 }}><Timeline id="shrinks" orientation="horizontal" stackWhenNarrow aria-label="Phases"><TimelineItem title="One" /><TimelineItem title="Two" /></Timeline></div>);
+    expect(rect(el('shrinks').parentElement!).width).toBeGreaterThan(100);
+  });
+
   test('past its width it scrolls sideways in its own box, not the page; Tab reaches the box and an arrow key scrolls it', async () => {
     await render(<div style={{ width: 320 }}><Row /></div>);
     const box = el('h').parentElement!;
