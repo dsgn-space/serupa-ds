@@ -184,7 +184,7 @@ ol.site-list { list-style: decimal; }
    so that's centered like every other picture (Index.tsx keeps an inline one its own size); one that also sets a
    width keeps it. These have to beat the story's own style attribute. */
 .site-card__stage [style*="min-height"], .site-card__stage > div:is([class^="min-h-"], [class*=" min-h-"]) { min-height: 0 !important; }
-.site-card__stage > div:not([class*="srp-"], [class*="site-"]):is([style*="min-height"], [style*="padding"], [class^="min-h-"], [class*=" min-h-"], [class^="p-"], [class*=" p-"], [class^="px-"], [class*=" px-"], [class^="py-"], [class*=" py-"]):not([style*="width"], [class^="w-"], [class*=" w-"], [class*="max-w-"]) { display: inline-block !important; padding: 0 !important; }
+.site-card__stage > div:not([class*="srp-"], [class*="site-"]):is([style*="min-height"], [style*="padding"], [class^="min-h-"], [class*=" min-h-"], [class^="p-"], [class*=" p-"], [class^="px-"], [class*=" px-"], [class^="py-"], [class*=" py-"], [class^="ps-"], [class*=" ps-"]):not([style*="width"], [class^="w-"], [class*=" w-"], [class*="max-w-"]) { display: inline-block !important; padding: 0 !important; }
 /* A plain row a story sets its parts in (ContextualHelp's label and button) fits them too, centered, not drawn at the
    start of a page-wide row. */
 .site-card__stage > div:is(.flex, [style*="display: flex"]):not(.flex-col, [class*="srp-"], [class*="site-"], [style*="width"], [style*="height"], [class^="w-"], [class*=" w-"], [class*="max-w-"], [class^="h-"], [class*=" h-"], [class*="min-h-"]) { display: inline-flex !important; }

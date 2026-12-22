@@ -29,7 +29,7 @@ const meta = {
   // page down to the last one.
   render: function Render(args: PopoverProps, ctx) {
     const popover = <Popover {...args} open={ctx.viewMode === 'docs' ? undefined : args.open} />;
-    return ctx.parameters.centered ? popover : <div className="py-6 px-28" style={{ minHeight: 260 }}>{popover}</div>;
+    return ctx.parameters.centered ? popover : <div className="py-6 ps-32 pe-28" style={{ minHeight: 260 }}>{popover}</div>;
   },
 } satisfies Meta<typeof Popover>;
 export default meta;
