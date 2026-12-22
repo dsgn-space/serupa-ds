@@ -499,7 +499,7 @@ To check a token file of your own (a theme you add, a component's overrides) as 
 
 ### In Figma
 
-The Figma variables workflow keeps a Figma file's variables in step with the tokens: three collections (Serupa palette, Serupa themes with a mode per theme, Serupa scales), each variable named by its path (`spacing/spacing-4`) with its description and its CSS variable as the code syntax Dev Mode shows. It runs on `main` when the tokens change, once the repository has a `FIGMA_TOKEN` (with the `file_variables:read` and `file_variables:write` scopes) and a `FIGMA_FILE` secret; Figma's Variables REST API needs an Enterprise plan. `node tools/tokens/figma-variables.mjs` shows what it would send.
+`node tools/tokens/figma-variables.mjs --send` puts the tokens in a Figma file as variables: three collections (Serupa palette, Serupa themes with a mode per theme, Serupa scales), each variable named by its path (`spacing/spacing-4`) with its description and its CSS variable as the code syntax Dev Mode shows. Run it yourself with `FIGMA_TOKEN` (with the `file_variables:read` and `file_variables:write` scopes) and `FIGMA_FILE` set; Figma's Variables REST API needs an Enterprise plan. Without `--send` it shows what it would send.
 
 ## Tokens for native apps
 
@@ -569,7 +569,7 @@ Or install the skill with the `skills` command, `npx skills add dsgn-space/serup
 
 ## Browser support
 
-Current Chrome, Edge, Safari and Firefox. The tests run in Chromium, and the cross-browser test (`tools/test/compat.mjs`) runs the system in Safari's engine (WebKit) or Firefox and compares every utility class and the behavior of `base.css`, `theme.js`, responsive classes and Button with Chromium. A few classes depend on newer CSS that not every browser has yet; they do nothing where it's missing:
+Current Chrome, Edge, Safari and Firefox. The tests run in Chromium, and every night in Firefox and WebKit (Safari's engine) too, with the pictures of each kept apart. A few classes depend on newer CSS that not every browser has yet; they do nothing where it's missing:
 
 | Classes | Where they don't work yet |
 | --- | --- |

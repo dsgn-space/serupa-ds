@@ -8,12 +8,6 @@ Docs, story, test and pattern work that is worth doing but belongs to no other t
 
 ## 1. Usage guides
 
-- [x] **Do and don't pairs for the six guides without one:** FabMenu, FieldList, Form, FormattedDate, Skeleton, Watermark. Each pair is a Do followed by its Don't, each naming the story that shows it (copy Combobox's `### Do and don't` section). Add the `DoX` and `DontX` stories in the same pull request. Most of these are beta, and a Do and don't pair is one of the four things a beta needs to leave beta ([CONTRIBUTING.md](../../CONTRIBUTING.md#a-new-component), step 6).
-  Claim: gemini/usage-do-dont-and-watermark (#2476)
-- [x] **"Also called" for Watermark,** the one guide without it (template: [docs/usage-guide-template.md](../../docs/usage-guide-template.md)). Batch it with the task above.
-  Claim: gemini/usage-do-dont-and-watermark (#2476)
-- [x] **Anatomy sections for FormattedNumber, Toast and TruncatedText,** whose CSS has parts (`srp-<name>__<part>`) but whose guide has no `## Anatomy`. Check first that each part is one a person sees; `node tools/test/anatomy.mjs` checks the section once it's there.
-  Claim: gemini/anatomy-formatted-number-toast-truncated-text (#2479 — Toast added; FormattedNumber and TruncatedText stay EXEMPT)
 - [ ] **A read-through of the beta guides** against [Writing the docs](../../CONTRIBUTING.md#writing-the-docs), 6 to 8 components a pull request, starting with AppShell, Chart, DataGrid, Table, Form and Input: a lead sentence that says what it is, "When not to use" bullets that each name the alternative, no history in the guide. `node tools/test/voice.mjs` catches only the words, so read each guide.
   Claim:
 - [ ] **The contrast matrix's lead, and the pages with a description too short.** From the docs site audit of 16 December 2026. [ContrastMatrix.mdx](../../docs/foundations/ContrastMatrix.mdx) says a pair below what it needs "fails the build before it reaches this page", right above 18 that are below 4.5:1: white text on the nine bright brands' fill is an accepted exception held to 1.9:1 (`BRIGHT_WHITE` in `tools/tokens/contrast-pairs.mjs`, Diki, 13 December 2026), so say so there. Then give a `{/* description: … */}` of 50 to 160 characters to the pages `node tools/site/head.mjs` shows under 50 (EmptyStates, Pricing and StatsRow blocks; EventCalendar, Form, Heading, Radio and Switch), and one to `docs/Introduction.mdx`, which shares the front page's.

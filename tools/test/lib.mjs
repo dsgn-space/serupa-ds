@@ -60,7 +60,7 @@ export function cleanup() { fs.rmSync(path.join(PROJECT, '.test-tmp'), { recursi
 export const LOCALES = ['ar-EG', 'id-ID', 'th', 'ja'];
 
 // Which engine the Playwright suites run in: SERUPA_BROWSER=chromium (default) | firefox | webkit.
-// Baselines are kept per engine (Chromium's are the reference; tools/test/compat.mjs compares engines).
+// Baselines are kept per engine (Chromium's are the reference).
 export const ENGINE = process.env.SERUPA_BROWSER || 'chromium';
 export const suffix = ENGINE === 'chromium' ? '' : '-' + ENGINE;
 /** @param {string[]} [args] extra Chromium switches (other engines ignore them) */
@@ -226,7 +226,7 @@ const NEUTRAL = new RegExp('^(' + [
   String.raw`tools/test/(?!(lib|run|visual|visual-base|storybook|site)\.mjs$)[\w-]+\.mjs`, String.raw`tools/test/baseline-utilities\.json`, String.raw`tools/test/baseline-size-shared/[\w-]+\.json`,
   // The skill eval's tasks and graded apps, the local-check and release tooling, and the notes no story shows
   // (README.md and CHANGELOG.md are shown, in docs/, so they're not here).
-  'tools/skill-eval/.*', String.raw`tools/(ci|setup|tag-release)\.mjs`,
+  'tools/skill-eval/.*', String.raw`tools/(ci|setup)\.mjs`,
   String.raw`(AGENTS|CLAUDE|ROADMAP|SECURITY)\.md`, 'skills/.*',
   // The docs' Markdown that no page shows (the dev warnings' sections, the ADRs, the RFCs: Storybook builds only
   // .mdx, and docs/blocks.tsx imports foundations.md alone); the checks that read them run whole on every MR. A name

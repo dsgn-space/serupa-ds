@@ -30,3 +30,6 @@ site-static/
 .release-kits/
 
 tools/test/baseline-visual/
+
+# The skill eval's answers stay local; its tables (results/*.md) are committed.
+tools/skill-eval/results/*/

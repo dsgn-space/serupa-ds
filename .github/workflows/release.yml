@@ -228,7 +228,7 @@ jobs:
         with:
           subject-path: ${{ needs.release.outputs.tarball }}
 
-  # The private registry (docs/rfcs/15.0.0.md): the released tarball goes to GitHub Packages, never to the public npm
+  # The private registry: the released tarball goes to GitHub Packages, never to the public npm
   # registry. It waits for 15.0.0, which scopes the package's name (`@diki-stwn/serupa-ds`): until then the name isn't
   # scoped and the job says so and stops. It holds REGISTRY_TOKEN, Diki's `write:packages` token, so it runs no
   # dependency code: no checkout, no npm ci, and `--ignore-scripts` on the publish of the already-built tarball.
@@ -253,7 +253,7 @@ jobs:
             @*/*) ;;
             *) echo "::notice::$name isn't scoped, so it stays off the registry until 15.0.0 scopes it."; exit 0 ;;
           esac
-          if [ -z "$NODE_AUTH_TOKEN" ]; then echo "::error::REGISTRY_TOKEN isn't set: see Registry in docs/rfcs/15.0.0.md."; exit 1; fi
+          if [ -z "$NODE_AUTH_TOKEN" ]; then echo "::error::REGISTRY_TOKEN isn't set: add it under Settings > Secrets and variables > Actions, a token with write:packages."; exit 1; fi
           registry=https://npm.pkg.github.com
           printf '%s:registry=%s\n//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}\n' "${name%%/*}" "$registry" > "$RUNNER_TEMP/.npmrc"
           NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/.npmrc" npm publish "$TARBALL" --registry "$registry" --ignore-scripts
