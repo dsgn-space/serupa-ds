@@ -233,6 +233,7 @@
       "typescript": "$typescript"
     },
     "minimatch": "11.0.10",
-    "glob": "14.0.7"
+    "glob": "14.0.7",
+    "plist": "5.2.2"
   }
 }

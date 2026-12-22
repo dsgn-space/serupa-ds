@@ -1098,3 +1098,13 @@ describe('Menu: a link item whose onClick prevents the default (C26)', () => {
     expect(document.activeElement).toBe(el('ci'));
   });
 });
+
+
+describe('an empty group label', () => {
+  test("'' or false is no label: the group isn't named by an empty heading", async () => {
+    await render(<Menu defaultOpen trigger={<Button>Actions</Button>}><MenuGroup label=""><MenuItem>Delete</MenuItem></MenuGroup></Menu>);
+    const group = page.getByRole('group');
+    await expect.element(group).toBeInTheDocument();
+    expect(group.element().hasAttribute('aria-labelledby')).toBe(false);
+  });
+});

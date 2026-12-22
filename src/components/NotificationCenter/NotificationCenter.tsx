@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn, domId, omit, oneOf, useIsoLayoutEffect } from '../../internal/cn';
+import { cn, domId, hasContent, omit, oneOf, useIsoLayoutEffect } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { useSettings } from '../../internal/provider';
 import { Drawer, type DrawerProps } from '../Drawer/Drawer';
@@ -149,7 +149,7 @@ function NotificationCenterRender({ ref, ...props }: NotificationCenterProps & R
     <Drawer {...rest} ref={ref} className={cn('srp-notification-center', props.className)} open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}
       placement={props.placement} size={props.size} modal={props.modal} closeButton={props.closeButton} closeLabel={props.closeLabel} closeOnBackdrop={props.closeOnBackdrop} swipeToClose={props.swipeToClose} initialFocus={props.initialFocus} finalFocus={props.finalFocus}
       snapPoints={props.snapPoints} snap={props.snap} defaultSnap={props.defaultSnap} onSnapChange={props.onSnapChange}
-      title={props.title != null ? props.title : labels.notificationCenter} footer={footer}>
+      title={hasContent(props.title) ? props.title : labels.notificationCenter} footer={footer}>
       {items.length ? (
         <ul role="list" className="srp-notification-center__list" ref={list}
           onFocus={(e) => { at.current = rowOf(e.target); fromFooter.current = false; }} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) at.current = -1; }}>
