@@ -540,9 +540,8 @@ await inParallel(opened, workers, async (p, w) => {
   const beside = await page.locator('.site-side').getByRole('link', { name: 'DataGrid', exact: true }).waitFor({ timeout: 5000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
   t('widened, the page has its section\'s list beside it', !beside, beside);
   // The site's own pages load when someone goes to one.
-  await page.getByRole('link', { name: 'Theme gallery' }).first().click();
-  const themes = await page.waitForFunction(() => /theme/i.test(document.querySelector('main h1')?.textContent ?? ''), null, { timeout: 10000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
-  t('a link from a docs page opens the theme gallery', !themes && !errors.length, themes || errors.join('; '));
+  const story = await page.locator('.site-footer').getByRole('link', { name: 'The story' }).click({ timeout: 5000 }).then(() => page.waitForFunction(() => /story/i.test(document.querySelector('main h1')?.textContent ?? ''), null, { timeout: 10000 })).then(() => '', (e) => String(e.message).split('\n')[0]);
+  t('a link from a docs page opens the story', !story && !errors.length, story || errors.join('; '));
   await context.close();
 }
 
