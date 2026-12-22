@@ -36,6 +36,14 @@ describe('Kanban', () => {
     expect(count(columns()[0]!).getBoundingClientRect().top).toBeGreaterThanOrEqual(title.bottom);
   });
 
+  test('a short count stays beside a title long enough to wrap', async () => {
+    const long = [{ id: 'l', title: 'Waiting for the customer to reply and approve', items: [{ id: 'a', t: 'Alpha' }] }];
+    await render(<div style={{ width: 230 }}><Kanban aria-label="Sprint" columns={long} getKey={(x) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={() => {}} /></div>);
+    const title = page.getByRole('heading', { name: /^Waiting/ }).element().getBoundingClientRect();
+    expect(title.height).toBeGreaterThan(30);
+    expect(count(columns()[0]!).getBoundingClientRect().bottom).toBeLessThanOrEqual(title.bottom);
+  });
+
   test('a big board: picking a card up, moving it and dropping it redraws only the cards whose place changes, not all 300', async () => {
     const draws = new Map<string, number>();
     const big = ['To do', 'Doing', 'Done'].map((title, c) => ({ id: title, title, items: Array.from({ length: 100 }, (_, i) => ({ id: c + '-' + i, t: title + ' ' + i })) }));
