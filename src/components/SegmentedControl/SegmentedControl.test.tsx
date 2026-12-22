@@ -269,7 +269,7 @@ describe('SegmentedControl', () => {
 
   test('disabled, the selected segment keeps the faint outline it has at rest: turning a control off never makes its edge darker', async () => {
     await render(<><Period /><SegmentedControl id="off" aria-label="Period" options={PERIODS} defaultValue="day" disabled /></>);
-    const edge = (id: string) => css(document.querySelector(`#${id} .srp-segmented__indicator`)).borderTopColor;
+    const edge = (id: string) => css(el(id).querySelector(':scope > span[aria-hidden]')).borderTopColor;
     expect([edge('off'), edge('per')]).toEqual([color('var(--border-subtle)'), color('var(--border-subtle)')]);
   });
 
