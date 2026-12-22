@@ -125,7 +125,7 @@
 .srp-tabs--pill .srp-tabs__list { isolation: isolate; }
 .srp-tabs--pill .srp-tabs__tab:is([aria-selected="true"], [aria-current="page"]) {
   z-index: var(--z-0); color: var(--tabs-pill-text-selected, var(--fg-on-accent));
-  transition: color var(--duration-100) var(--ease-move) var(--duration-75), background-color var(--motion-hover) var(--ease-move);   /* as the fill gets there */
+  transition: color var(--motion-hover) var(--ease-move) var(--motion-sequence), background-color var(--motion-hover) var(--ease-move);   /* as the fill gets there */
 }
 .srp-tabs--pill .srp-tabs__tab[data-instant] { transition-delay: var(--duration-0); }
 /* The fill spans this tab and the one selected before it (Tabs.tsx sets the span), cut to this tab by clip-path with

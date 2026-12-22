@@ -426,9 +426,10 @@ function ToasterRender({ ref, ...props }: ToasterProps & React.RefAttributes<HTM
       for (const a of e.getAnimations()) if (a.id === 'srp-toast-move') a.cancel();
       const dy = from - e.getBoundingClientRect().top;
       if (Math.abs(dy) < 0.5) continue;
-      // One flicked away is on its way out sideways (its own translate, set by the swipe): the glide adds to that.
-      // Replacing it put the toast back at its place for the length of the glide before it carried on.
-      e.animate([{ translate: '0 ' + dy + 'px' }, { translate: '0 0' }], { duration: ms, easing: cs.getPropertyValue('--srp-toast-move-ease').trim() || 'ease', id: 'srp-toast-move', composite: e.style.translate ? 'add' : 'replace' });
+      // One flicked away is on its way out sideways (its own translate, set by the swipe): it keeps the height it was
+      // let go at, moved by its top, so it leaves straight sideways instead of sinking as the stack closes up.
+      if (e.style.translate && e.hasAttribute('data-gone')) { e.style.top = parseFloat(e.style.top) + dy + 'px'; continue; }
+      e.animate([{ translate: '0 ' + dy + 'px' }, { translate: '0 0' }], { duration: ms, easing: cs.getPropertyValue('--srp-toast-move-ease').trim() || 'ease', id: 'srp-toast-move', composite: e.style.translate ? 'add' : 'replace' });   // add: one still under a finger
     }
   });
   // The stack can't run past the far edge of the screen out of reach (GQ1b): when the toasts shown and the waiting

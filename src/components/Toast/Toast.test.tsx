@@ -100,6 +100,31 @@ describe('Toast', () => {
       expect(lefts.filter((l) => l < 99).map(Math.round)).toEqual([]);
     });
   });
+  test('a toast flicked away leaves straight sideways: it does not sink as the stack closes up', async () => {
+    await withMotion(async () => {
+      await render(<App />);
+      React.act(() => { toast({ title: 'Older', duration: 0 }); });
+      React.act(() => { toast({ title: 'Flick me', duration: 0 }); });
+      await landed();
+      for (const title of ['Older', 'Flick me']) {
+        const t = toasts().find((e) => e.textContent.includes(title))!, r = t.getBoundingClientRect(), x = r.left + 40, y = r.top + 10, t0 = performance.now();
+        const ev = (name: string, cx: number, at: number) => {
+          const e = new PointerEvent(name, { bubbles: true, cancelable: true, pointerId: 9, isPrimary: true, pointerType: 'touch', clientX: cx, clientY: y });
+          Object.defineProperty(e, 'timeStamp', { value: t0 + at });
+          t.dispatchEvent(e);
+        };
+        ev('pointerdown', x, 0);
+        for (let i = 1; i <= 5; i++) ev('pointermove', x + 20 * i, 16 * i);
+        React.act(() => { ev('pointerup', x + 100, 80); });
+        const off: number[] = [];
+        for (let i = 0; t.isConnected && i < 120; i++) { off.push(Math.abs(t.getBoundingClientRect().top - r.top)); await new Promise(requestAnimationFrame); }
+        expect(off.length).toBeGreaterThan(2);
+        expect(off.filter((d) => d > 1).map(Math.round)).toEqual([]);
+        await expect.poll(() => t.isConnected).toBe(false);
+        await landed();
+      }
+    });
+  });
   test('swipe to dismiss: a touch drag sideways past a third, or a flick (even a gentle one), carries on at the finger\'s speed on ease-fling and closes it; a short slow drag, a vertical one or a mouse drag leave it', async () => {
     await withMotion(async () => {
       await render(<App />);
