@@ -44,7 +44,7 @@ function Said({ text }: { text: string }) {
 function Slots({ t, tile }: { t: Words; tile: string }) {
   const { brand, theme, set } = useTheme(), mode = theme.endsWith('-dark') ? 'dark' : 'light';
   const [spin, setSpin] = React.useState({ n: 0, from: brand, to: brand }), [busy, setBusy] = React.useState(false), [pulled, setPulled] = React.useState(false), [shown, setShown] = React.useState(false);
-  const timers = React.useRef<number[]>([]);
+  const timers = React.useRef<number[]>([]), again = React.useRef<HTMLButtonElement>(null);
   const stop = () => { timers.current.forEach((id) => window.clearTimeout(id)); timers.current = []; };
   React.useEffect(() => stop, []);
   const go = () => {
@@ -57,12 +57,12 @@ function Slots({ t, tile }: { t: Words; tile: string }) {
   };
   // Closed while it spins: the page keeps the color it had.
   const onOpenChange = (open: boolean) => { setShown(open); if (open) go(); else { stop(); setBusy(false); setPulled(false); } };
-  return <Popover className="dj-slots" aria-label={t.random} placement="bottom-end" open={shown} onOpenChange={onOpenChange} trigger={<Tooltip content={t.random} disabled={shown} role="label" openDelay={150}><button type="button" className={tile}><span data-brand="rose" data-mode={mode}><Pixels from={ART} name="small" /></span></button></Tooltip>}>
-    <span className="dj-slots__wall" data-brand="violet" data-mode={mode} dir="ltr"><Squares seed={6} />
+  return <Popover className="dj-slots" aria-label={t.random} placement="bottom-end" open={shown} initialFocus={again} onOpenChange={onOpenChange} trigger={<Tooltip content={t.random} disabled={shown} role="label" openDelay={150}><button type="button" className={tile}><span data-brand="rose" data-mode={mode}><Pixels from={ART} name="small" /></span></button></Tooltip>}>
+    {(close) => <><span className={'dj-slots__wall dj-slots__wall--' + mode} dir="ltr"><Squares seed={6} />
       <span className="dj-slots__machine" data-brand="rose" data-mode={mode}><Pixels from={ART} name={pulled ? 'pulled' : 'up'} />
         {REELS.map((r, i) => <span key={i} className="dj-reel" aria-hidden="true"><span key={spin.n} className={spin.n ? 'dj-reel__strip' : undefined} style={{ '--turns': r.turns, animationDuration: r.ms + 'ms' } as React.CSSProperties}>{strip(spin.from, spin.to, r.turns, i * 4 + 2).map((b, k) => <i key={k} data-brand={b} data-mode={mode} />)}</span></span>)}
         <Said text={busy ? t.spinning : t.colors[brand] ?? brandName(brand)} /></span></span>
-    <span className="dj-slots__foot"><Button onClick={go} aria-disabled={busy || undefined}>{t.again}</Button></span>
+    <span className="dj-slots__foot"><Button variant="secondary" onClick={close}>{t.finish}</Button><Button ref={again} onClick={go} aria-disabled={busy || undefined}>{t.again}</Button></span></>}
   </Popover>;
 }
 
