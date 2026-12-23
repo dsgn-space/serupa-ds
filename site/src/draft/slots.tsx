@@ -37,8 +37,8 @@ const strip = (from: string, to: string, turns: number, shift: number) => [BRAND
 
 /** The display's words, drawn in pixel letters over the text that screen readers hear. */
 function Said({ text }: { text: string }) {
-  const drawn = LETTERS[text];
-  return <span className="dj-said">{drawn && <svg width={drawn[0]} height={16} viewBox={`0 0 ${drawn[0]} 16`} shapeRendering="crispEdges" aria-hidden="true"><path fill="currentColor" d={drawn[1]} /></svg>}<span role="status" dir="auto" className={drawn && 'sr-only'}>{text}</span></span>;
+  const drawn = LETTERS[text];   // cut to its letters, so it sits in the middle of the display
+  return <span className="dj-said">{drawn && <svg width={drawn[0]} height={drawn[1]} viewBox={`0 0 ${drawn[0]} ${drawn[1]}`} shapeRendering="crispEdges" aria-hidden="true"><path fill="currentColor" d={drawn[2]} /></svg>}<span role="status" dir="auto" className={drawn && 'sr-only'}>{text}</span></span>;
 }
 
 function Slots({ t, tile }: { t: Words; tile: string }) {
