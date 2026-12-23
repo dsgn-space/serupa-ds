@@ -51,7 +51,7 @@ function statusOf(file, name) {
 
 /**
  * Every page, in no particular order.
- * @returns {{ file: string, title: string, id: string, path: string, section: string, group: string, name: string, summary: string, also: string[], status: string, stories: string | null, component: string | null }[]}
+ * @returns {{ file: string, title: string, id: string, path: string, section: string, group: string, name: string, summary: string, also: string[], status: string, stories: string | null, example: string | null, component: string | null }[]}
  */
 export function sitePages(root = ROOT) {
   const files = [...walk(path.join(root, 'docs')), ...walk(path.join(root, 'src'))];
@@ -62,14 +62,18 @@ export function sitePages(root = ROOT) {
     const meta = /<Meta\s+([^>]*?)\s*\/>/.exec(mdx)?.[1];
     if (meta == null) throw new Error(`${file}: no <Meta … />, so it has no title`);
     let title = /title="([^"]+)"/.exec(meta)?.[1];
-    let stories = null;
+    let stories = null, example = null;
     const of = /of=\{(\w+)\}/.exec(meta)?.[1];
     if (!title && of) {
       const from = new RegExp(`import \\* as ${of} from '([^']+)'`).exec(mdx)?.[1];
       if (!from) throw new Error(`${file}: <Meta of={${of}} /> but no import * as ${of}`);
       const storiesAbs = path.resolve(path.dirname(abs), from) + '.tsx';
       stories = path.relative(root, storiesAbs).split(path.sep).join('/');
-      title = /const meta[\s\S]*?\btitle: '([^']+)'/.exec(fs.readFileSync(storiesAbs, 'utf8'))?.[1];
+      const source = fs.readFileSync(storiesAbs, 'utf8');
+      title = /const meta[\s\S]*?\btitle: '([^']+)'/.exec(source)?.[1];
+      // The first story, which is the one that shows it as it is.
+      const first = /^export const (\w+): Story\b/m.exec(source)?.[1];
+      if (first) example = storyIdPart(first);
     }
     if (!title) throw new Error(`${file}: its <Meta /> gives no title`);
     const parts = title.split('/');
@@ -81,7 +85,7 @@ export function sitePages(root = ROOT) {
     const summary = guide ? summaryOf(guide) : '', also = guide ? alsoOf(guide) : alsoComment(mdx);
     const component = folder?.[1] === 'components' ? folder[2] : null;
     pages.push({
-      file, title, id: storybookId(title), section, group, name, summary, also, stories, component,
+      file, title, id: storybookId(title), section, group, name, summary, also, stories, example, component,
       path: '/' + (parts.length > 1 ? [section, name] : [name]).map(storybookId).join('/'),
       status: component ? statusOf(path.join(path.dirname(abs), `${component}.tsx`), component) : 'stable',
     });

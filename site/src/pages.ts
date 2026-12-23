@@ -25,6 +25,8 @@ export interface Page {
   status: 'alpha' | 'beta' | 'stable' | 'deprecated';
   /** Its stories file, when its <Meta /> names one. */
   stories: string | null;
+  /** The id part of its first story: "default". */
+  example: string | null;
   /** The component folder it documents, for a page under src/components/. */
   component: string | null;
 }

@@ -1,15 +1,69 @@
-// Throwaway: the drawings for the boxes. Each is the thing its setting is about, drawn once for every choice, and a
-// chameleon, who takes the color of whatever it sits on: "serupa" means alike.
+// The front page's drawings: pixel art in the theme's tones, painted from shapes (pixels.tsx). Each is the thing its
+// setting is about, drawn once for every choice, lit from the top left with its shadow to the lower right.
+import { CHAMELEON } from './chameleon';
 import { GLOBES } from './globes';
-import { OBJECTS } from './objects';
-import { BAYER, chk, lit, paint, paper, shadow, solid, type Tone } from './pixel';
-import { MASCOT } from './mascot';
+import { BAYER, block, type Box, chk, lit, paint, paper, type Shade, shadow, solid, type Tone } from './pixels';
 
 type Put = (x: number, y: number, t: Tone) => void;
-const disc = (set: Put, cx: number, cy: number, r: number, t: Tone | ((x: number, y: number) => Tone)) => { for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) if ((x - cx) ** 2 + (y - cy) ** 2 <= r * r + 0.3) set(x, y, typeof t === 'string' ? t : t(x, y)); };
-const stroke = (set: Put, pts: Array<[number, number, number]>, t: Tone | ((x: number, y: number) => Tone)) => { for (let i = 1; i < pts.length; i++) { const [a, b, r] = pts[i - 1]!, [c, d, q] = pts[i]!, n = Math.ceil(Math.hypot(c - a, d - b) * 2) || 1; for (let k = 0; k <= n; k++) disc(set, a + (c - a) * k / n, b + (d - b) * k / n, r + (q - r) * k / n, t); } };
+type Fill = Tone | ((x: number, y: number) => Tone);
+/** A filled circle. */
+function disc(set: Put, cx: number, cy: number, r: number, t: Fill) {
+  for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) {
+    if ((x - cx) ** 2 + (y - cy) ** 2 <= r * r + 0.3) set(x, y, typeof t === 'string' ? t : t(x, y));
+  }
+}
+/** A line through points, each with its own thickness. */
+function stroke(set: Put, points: Array<[number, number, number]>, t: Fill) {
+  for (let i = 1; i < points.length; i++) {
+    const [a, b, r] = points[i - 1]!, [c, d, q] = points[i]!, n = Math.ceil(Math.hypot(c - a, d - b) * 2) || 1;
+    for (let k = 0; k <= n; k++) disc(set, a + (c - a) * k / n, b + (d - b) * k / n, r + (q - r) * k / n, t);
+  }
+}
 
-// What it says, in pixel letters (GNU Unifont), in an outlined bubble.
+// The hero: a phone being put together. Its parts are on their way in, and one place is still empty. Each part is a
+// layer of its own on the same grid, so each can have a brand color of its own.
+const part = (box: Box, x: number, y: number, w: number, h: number, r: number, s = paper) => { box(x + 3, y + 4, w, h, r, (_a, _b, i, j) => (chk(i, j) ? 'd' : null)); box(x, y, w, h, r, solid('d')); box(x + 1, y + 1, w - 2, h - 3, Math.max(0, r - 1), s); box(x + 1, y + h - 2, w - 2, 1, 0, solid('h')); };
+const phone = () => paint((box, set) => {
+  box(56, 7, 47, 90, 8, (_a, _b, i, j) => (chk(i, j) ? 'd' : null)); box(52, 2, 47, 92, 8, solid('d')); box(53, 3, 45, 90, 7, solid('h')); box(55, 5, 41, 90, 5, solid('d')); box(56, 6, 39, 90, 4, paper); box(69, 8, 13, 3, 1.5, solid('d'));
+  box(60, 15, 31, 22, 2, (_a, b, x, y) => (b < 0.45 ? (chk(x, y) ? 'h' : 's') : b < 0.7 ? 'h' : 'l')); box(79, 18, 6, 6, 3, solid('w')); for (let i = 0; i < 10; i++) box(62 + i, 36 - i, 24 - i * 2, 1, 0, solid(i % 3 ? '#' : 'd')); box(60, 41, 22, 3, 1, solid('d')); box(60, 47, 31, 2, 1, solid('+')); box(60, 51, 25, 2, 1, solid('+'));
+  // The empty place, dashed, and the button on its way to it.
+  for (let x = 0; x < 31; x++) if (x % 4 < 2) { set(60 + x, 58, '#'); set(60 + x, 69, '#'); } for (let y = 0; y < 12; y++) if (y % 4 < 2) { set(60, 58 + y, '#'); set(90, 58 + y, '#'); }
+}, 150, 84);
+const button = () => paint((box) => {
+  part(box, 104, 54, 36, 16, 4, lit); box(112, 60, 20, 3, 1, solid('w'));
+  for (const x of [100, 97, 94]) box(x, 61, 2, 2, 0, solid('w'));
+}, 150, 84);
+const toggle = () => paint((box) => {
+  part(box, 10, 9, 32, 17, 8.5, lit); box(26, 10, 14, 14, 7, solid('d')); box(26, 10, 13, 13, 6.5, paper);
+}, 150, 84);
+const calendar = () => paint((box) => {
+  part(box, 112, 10, 32, 31, 3); box(113, 11, 30, 7, 2, lit); for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) box(117 + c * 6, 21 + r * 6, 3, 3, 0, solid(r === 1 && c === 2 ? '#' : '+'));
+}, 150, 84);
+const rating = () => paint((box, set) => {
+  part(box, 4, 35, 40, 14, 3); for (let i = 0; i < 5; i++) { const x = 8 + i * 7, t: Tone = i < 4 ? '#' : '+'; for (const [a, b] of [[2, 0], [2, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [1, 3], [2, 3], [3, 3], [1, 4], [3, 4]] as const) set(x + a, 39 + b, t); }
+}, 150, 84);
+const message = () => paint((box) => {
+  part(box, 12, 59, 32, 19, 5); box(17, 64, 20, 2, 1, solid('+')); box(17, 69, 13, 2, 1, solid('+'));
+}, 150, 84);
+
+// The doors: the parts, whole pages, and the type and rulers under both.
+const foundations = () => paint((box, set) => {
+    const fan: Array<[number, Shade]> = [[0, solid('s')], [1, solid('h')], [2, solid('l')], [3, solid('#')], [4, solid('d')]];
+    fan.forEach(([i, s]) => { const x = 4 + i * 8, y = 24 - i * 4; box(x + 2, y + 3, 22, 34, 3, shadow); box(x, y, 22, 34, 3, solid('d')); box(x + 1, y + 1, 20, 32, 2, paper); box(x + 1, y + 1, 20, 21, 2, s); box(x + 2, y + 2, 18, 1, 0, solid(i < 2 ? 'w' : 'h')); box(x + 4, y + 26, 9, 2, 1, solid('+')); });
+    for (let i = 0; i < 9; i++) { set(47 - Math.floor(i / 2) + 0, 14 + i, 'w'); set(47 + Math.ceil(i / 2), 14 + i, 'w'); set(48 + Math.ceil(i / 2), 14 + i, 'w'); set(46 - Math.floor(i / 2), 14 + i, 'w'); } box(44, 19, 8, 1, 0, solid('w'));
+    box(4, 57, 56, 6, 1, solid('=')); box(5, 58, 54, 4, 0, solid('-')); for (let i = 0; i < 13; i++) box(7 + i * 4, 58, 1, i % 4 ? 2 : 3, 0, solid('='));
+  });
+const components = () => paint((box) => {
+    block(box, 2, 5, 40, 17, 4, lit); box(9, 12, 20, 3, 1, solid('w')); box(33, 11, 4, 4, 2, solid('h'));
+    block(box, 20, 26, 40, 20, 10, lit); box(42, 28, 15, 15, 7.5, solid('d')); box(41, 27, 15, 15, 7.5, paper);
+    box(3, 53, 46, 5, 2.5, solid('+')); box(3, 53, 26, 4, 2, lit); box(24, 49, 12, 12, 6, solid('d')); box(25, 50, 10, 9, 4.5, paper);
+  });
+const patterns = () => paint((box) => {
+    block(box, 24, 3, 36, 40, 3, paper); box(25, 4, 34, 6, 2, lit); box(28, 6, 2, 2, 1, solid('w')); box(32, 6, 2, 2, 1, solid('w')); box(46, 14, 10, 3, 1, solid('+')); box(46, 20, 10, 3, 1, solid('+')); box(46, 26, 7, 3, 1, solid('+')); box(46, 33, 11, 5, 1, lit);
+    block(box, 4, 12, 28, 49, 5, paper); box(7, 16, 21, 15, 2, (_a, b, x, y) => (b < 0.4 ? (chk(x, y) ? 'h' : 's') : b < 0.6 ? 'h' : 'l')); box(19, 18, 5, 5, 2.5, solid('w')); for (let i = 0; i < 8; i++) box(8 + i, 30 - i, 20 - i * 2, 1, 0, solid(i % 3 ? '#' : 'd')); box(7, 35, 16, 3, 1, solid('d')); box(7, 41, 21, 2, 1, solid('+')); box(7, 45, 17, 2, 1, solid('+')); box(7, 51, 21, 6, 2, lit);
+  });
+
+// What the chameleon says, in pixel letters (GNU Unifont, SIL Open Font License 1.1), in an outlined bubble.
 const HELLO: Record<string, string> = {
   en: '..................ddd.....ddd/dd...dd............dd......dd..............dd/dd...dd............dd......dd..............dd/dd...dd..ddddd.....dd......dd....ddddd.....dd/dd...dd.dd...dd....dd......dd...dd...dd....dd/ddddddd.dd...dd....dd......dd...dd...dd....dd/dd...dd.ddddddd....dd......dd...dd...dd....dd/dd...dd.dd.........dd......dd...dd...dd....dd/dd...dd.dd.........dd......dd...dd...dd/dd...dd.dd...dd....dd......dd...dd...dd....dd/dd...dd..ddddd...dddddd..dddddd..ddddd.....dd',
   id: '..................ddd/dd...dd............dd..............dd/dd...dd............dd..............dd/dd...dd..ddddd.....dd....ddddd.....dd/dd...dd.dd...dd....dd...dd...dd....dd/ddddddd......dd....dd...dd...dd....dd/dd...dd..dddddd....dd...dd...dd....dd/dd...dd.dd...dd....dd...dd...dd....dd/dd...dd.dd...dd....dd...dd...dd/dd...dd.dd..ddd....dd...dd...dd....dd/dd...dd..dddddd..dddddd..ddddd.....dd',
@@ -24,9 +78,9 @@ const bubble = (word: string) => { const rows = HELLO[word]!.split('/'), w = Mat
 }, w * 2, (h + 4) * 2); };
 
 // Roundness: two dice, cut square, eased or worn round.
-const dice = (r: number) => paint((box, set) => {
+const dice = (r: number) => paint((box) => {
   const die = (x: number, y: number, s: number, k: number, pips: Array<[number, number]>, face: Tone, side: Tone, dot: Tone) => { box(x + 5, y + 6, s, s, k, shadow); box(x + 3, y + 3, s, s, k, solid('d')); box(x + 2, y + 2, s, s, k, solid(side)); box(x, y, s, s, k, solid('d')); box(x + 1, y + 1, s - 2, s - 2, Math.max(0, k - 1), (a, b, i, j) => (face === 'w' ? paper(a, b, i, j) : a + b < 0.3 ? 'h' : face)); for (const [a, b] of pips) { const p = s > 32 ? 7 : 5; box(Math.round(x + a * s - p / 2), Math.round(y + b * s - p / 2), p, p, Math.min(p / 2, r / 4), solid(dot)); } };
-  die(48, 7, 28, r * 0.72, [[0.5, 0.5], [0.25, 0.25], [0.75, 0.75]], '2', 'd', 'd'); die(12, 14, 42, r, [[0.27, 0.27], [0.73, 0.27], [0.5, 0.5], [0.27, 0.73], [0.73, 0.73]], 'w', 'l', '1'); void set;
+  die(48, 7, 28, r * 0.72, [[0.5, 0.5], [0.25, 0.25], [0.75, 0.75]], '2', 'd', 'd'); die(12, 14, 42, r, [[0.27, 0.27], [0.73, 0.27], [0.5, 0.5], [0.27, 0.73], [0.73, 0.73]], 'w', 'l', '1');
 }, 88, 66);
 
 // Density: a bookcase, with room to spare or full.
@@ -69,5 +123,24 @@ const globe = (map: string) => paint((box, set) => {
   map.split('/').forEach((runs, y) => { let x = 0; for (const [, n, c] of runs.matchAll(/(\d+)(.)/g)) for (let k = 0; k < Number(n); k++, x++) { if (c === '.') continue; const q = (x - 31 + y - 31) / 62; set(12 + x, 6 + y, c === 'x' ? '1' : c === 'l' ? '3' : q < -0.5 ? 'w' : q < -0.38 ? (chk(x, y) ? 'w' : 'h') : q < 0.05 ? 'h' : q < 0.17 ? (chk(x, y) ? 'h' : 'l') : q < 0.42 ? 'l' : '#'); } });
 }, 84, 88);
 
-// Light and dark: the same window by day and by night.
-export const SCENES: Record<string, string[]> = { ...OBJECTS, ...MASCOT, sayEn: bubble('en'), sayId: bubble('id'), sayJa: bubble('ja'), sayAr: bubble('ar'), diceSharp: dice(0), diceDefault: dice(8), diceRound: dice(16), shelfRoomy: shelf(false), shelfFull: shelf(true), chartFaint: chart(false), chartClear: chart(true), stampFill: stamp(false), stampOutline: stamp(true), globeEn: globe(GLOBES.en!), globeId: globe(GLOBES.id!), globeJa: globe(GLOBES.ja!), globeAr: globe(GLOBES.ar!), };
+// Each is painted the first time it is drawn.
+const PAINTERS = {
+  phone, button, toggle, calendar, rating, message, foundations, components, patterns,
+  diceSharp: () => dice(0), diceDefault: () => dice(8), diceRound: () => dice(16),
+  shelfRoomy: () => shelf(false), shelfFull: () => shelf(true),
+  chartFaint: () => chart(false), chartClear: () => chart(true),
+  stampFill: () => stamp(false), stampOutline: () => stamp(true),
+};
+export type Drawing = keyof typeof PAINTERS | keyof typeof CHAMELEON | `globe-${string}` | `hello-${string}`;
+const painted = new Map<Drawing, readonly string[]>();
+/** A drawing's rows. globe-<language> and hello-<language> are English's for a language that has none of its own. */
+export function drawing(name: Drawing): readonly string[] {
+  const seen = painted.get(name);
+  if (seen) return seen;
+  const [kind, language = 'en'] = name.split('-');
+  const rows = kind === 'globe' ? globe(GLOBES[language] ?? GLOBES.en!)
+    : kind === 'hello' ? bubble(HELLO[language] ? language : 'en')
+      : name in CHAMELEON ? CHAMELEON[name as keyof typeof CHAMELEON] : PAINTERS[name as keyof typeof PAINTERS]();
+  painted.set(name, rows);
+  return rows;
+}

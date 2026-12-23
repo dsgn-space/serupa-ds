@@ -383,12 +383,12 @@ Nothing is written twice. Every page is the `.mdx` file Storybook reads (`docs/`
 
 The site has four pages of its own, which show the system rather than document it. They read from the sources too:
 
-- **The front page** (`/`). Live components with a brand switch, the six themes in small, the principles and a pattern as a screen. Its numbers and the principles come from `tools/site/facts.mjs`, which reads the design principles' page, `docs/adr/`, the stories and `tokens.css`.
-- **The story** (`/about`). `site/content/story.md` is the one text written for the site alone: edit it there. The principles and the decisions under it are read from their sources.
+- **The front page** (`/`). Boxes that each change the page they are on: color, light and dark, icons, language, roundness, density and contrast, then any pattern as a screen. It is in every language of the site. `site/src/Home.tsx` lists the boxes, `site/src/home/` holds their parts and `site/src/home.css` their styles. The drawings are pixel art in the theme's own tones, painted from shapes (`drawings.ts`) or written out a dot a character (`chameleon.ts`), so they follow the brand color. The settings sit on `<html>` while the page is open and last for the visit (`settings.ts`).
+- **The story** (`/about`). `site/content/story.md` is the one text written for the site alone: edit it there. The principles and the decisions under it are read from the design principles' page and `docs/adr/` (`tools/site/facts.mjs`).
 - **Themes** (`/themes`). One piece of product (`site/src/Sample.tsx`) under every theme in `tokens.json` at once, each panel a section with that theme's attributes.
 - **Showcase** (`/showcase`). Every pattern as a screen, in each of its stories, at a phone's, a tablet's or a laptop's width. A screen (`site/src/Screen.tsx`) frames the story's own page (`/frame/<story id>`, `site/src/Frame.tsx`), so the story lays itself out for the frame's width. A new pattern appears with its folder.
 
-`tools/site/vite.config.mjs` is the build. `site/src/` holds the frame (`Shell.tsx`), the page (`Doc.tsx`), the indexes, the front page and the styles (`site.css`, tokens only).
+`tools/site/vite.config.mjs` is the build. `site/src/` holds the frame (`Shell.tsx`), the page (`Doc.tsx`), the indexes, the front page and the styles (`site.css` and `home.css`, tokens only).
 
 **Languages.** Every page is at four addresses: `/components`, `/id/components`, `/ja/components` and `/ar/components`, which reads right to left (`site/src/site-languages.json`). The site's own words are written in English in the code, `say('Search')`, and translated in `site/content/id.json`, `ja.json` and `ar.json`, which also hold the words people type to find a page. A page given `<Shell english>` has no translation yet: it shows in English with a note, and search engines are pointed to its English address. To add a language, list it (with `"dir": "rtl"` if it reads right to left), add its file, and `node tools/test/site.mjs` names each phrase it misses.
 

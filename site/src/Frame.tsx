@@ -7,7 +7,7 @@ import { Loader } from '../../src/components/Loader/Loader';
 import { ENGLISH, langProps, loadLanguage } from './language';
 import { pages } from './pages';
 import { Drawn } from './drawn';
-import { FramedIcons } from './draft/outlined';
+import { FramedIcons } from './home/OutlinedIcons';
 import { loadStories, StoryView, type StoryEntry } from './stories';
 
 // Inside a screen (an iframe on the front page or the showcase) a theme change is applied at once, with no crossfade

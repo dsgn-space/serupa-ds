@@ -11,16 +11,6 @@ export const VIEWS: Record<string, () => Promise<React.ComponentType>> = {
   '/about': () => import('./About').then((m) => m.About),
   '/themes': () => import('./Themes').then((m) => m.Themes),
   '/showcase': () => import('./Showcase').then((m) => m.Showcase),
-  '/draft-a': () => import('./draft/Drafts').then((m) => m.DraftA),
-  '/draft-b': () => import('./draft/Drafts').then((m) => m.DraftB),
-  '/draft-c': () => import('./draft/Drafts').then((m) => m.DraftC),
-  '/draft-d': () => import('./draft/Drafts2').then((m) => m.DraftD),
-  '/draft-e': () => import('./draft/Drafts2').then((m) => m.DraftE),
-  '/draft-f': () => import('./draft/Drafts2').then((m) => m.DraftF),
-  '/draft-g': () => import('./draft/Drafts3').then((m) => m.DraftG),
-  '/draft-h': () => import('./draft/Drafts4').then((m) => m.DraftH),
-  '/draft-i': () => import('./draft/Drafts5').then((m) => m.DraftI),
-  '/draft-j': () => import('./draft/Drafts6').then((m) => m.DraftJ),
 };
 const loaded = new Map<string, React.ComponentType>();
 /** Loads one of VIEWS, which View then draws at once. */

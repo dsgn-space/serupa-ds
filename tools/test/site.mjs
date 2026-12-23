@@ -121,8 +121,9 @@ const pages = sitePages(PROJECT);
   const said = new Set(siteSections(PROJECT).flatMap((s) => [s.label, s.lead]).concat(pages.flatMap((p) => [p.section, p.group]),
     ['Phone', 'Tablet', 'Desktop', 'Alpha', 'Beta', 'Deprecated', 'Showcase', 'Theme gallery', 'About'],
     ['Contrast', 'Normal', 'More contrast', 'Density', 'Default', 'Compact', 'Roundness', 'Sharp', 'Round'],
-    siteRoutes(PROJECT).filter((r) => r.language === 'en' && ['/themes', '/showcase'].includes(r.path)).map((r) => r.description)).filter(Boolean));
-  for (const f of fs.readdirSync(path.join(PROJECT, 'site', 'src')).filter((f) => /\.tsx?$/.test(f))) {
+    tokens().color.themes.filter((x) => x.id.endsWith('-light')).map((x) => x.name.replace(/ Light$/, '')),
+    siteRoutes(PROJECT).filter((r) => r.language === 'en' && ['/', '/themes', '/showcase'].includes(r.path)).map((r) => r.description)).filter(Boolean));
+  for (const f of /** @type {string[]} */ (fs.readdirSync(path.join(PROJECT, 'site', 'src'), { recursive: true })).filter((f) => /\.tsx?$/.test(f))) {
     // Each phrase in a call of say(): one, or the two of a condition. A comparison's own text isn't said.
     for (const [, call] of read(`site/src/${f}`).matchAll(/\bsay\(((?:[^()']|'[^']*')*)/g)) {
       for (const [, phrase] of call.replace(/===\s*'[^']*'/g, '').matchAll(/'([^']+)'/g)) said.add(phrase);
@@ -850,9 +851,9 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
     out: [...document.querySelectorAll('.site a[href^="/"]')].filter((a) => !a.closest('[data-site-demo]')).map((a) => a.getAttribute('href')).filter((h) => !/^\/(id|ja|ar)(\/|$)/.test(h ?? '')),
   }));
   t(`/${id}/components/datepicker says it's in English, and its examples speak ${id}`, !went && doc.note.includes(note) && doc.article === 'en' && doc.reads === 'ltr' && doc.example === id, went || JSON.stringify({ ...doc, out: undefined }));
-  await openUrl(page, `${base}/${id}`); await ready(page, false);
+  await openUrl(page, `${base}/${id}/about`); await ready(page, false);
   const title = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('main h1')); return parseFloat(s.lineHeight) / parseFloat(s.fontSize); });
-  t(`/${id}: a large English title keeps English line spacing`, title < 1.2, `its lines are ${title} times its size apart`);
+  t(`/${id}/about: a large English title keeps English line spacing`, title < 1.2, `its lines are ${title} times its size apart`);
   t(`/${id}/components/datepicker: its links stay in the language`, !doc.out.length, [...new Set(doc.out)].slice(0, 6).join(', '));
   await page.setViewportSize({ width: 320, height: 640 });
   for (const at of ['', '/components', '/showcase', '/themes', '/components/datepicker']) {
@@ -1031,6 +1032,45 @@ for (const [from, to] of [['/', '/getting-started'], ['/components/button', '/co
   await page.waitForTimeout(1000);
   const shift = await page.evaluate(() => /** @type {any} */ (window).__shift);
   t('/components/button doesn\'t jump as it arrives on a phone (layout shift under 0.1)', !failed && shift < 0.1, failed || `layout shift ${shift.toFixed(3)}`);
+  await context.close();
+}
+
+// The front page's boxes change the page they are on: each choice lands on <html>, where the tokens read it, and in the
+// screen's frame; another language opens that language's page with them; and leaving takes them off.
+{
+  const context = await b.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'light', reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  const on = () => page.evaluate(() => { const { radius, density, contrast, icons } = document.documentElement.dataset; return [radius, density, contrast, icons].join(); });
+  const press = (group, name) => page.getByRole('group', { name: group, exact: true }).getByRole('button', { name, exact: true }).click();
+  const went = await (async () => {
+    await page.goto(base + '/'); await ready(page, false);
+    for (const [group, name] of [['Roundness', 'Sharp'], ['Density', 'Compact'], ['Contrast', 'High contrast'], ['Icons', 'Outline'], ['Light and dark', 'Dark']]) await press(group, name);
+  })().then(() => '', (e) => String(e.message).split('\n')[0]);
+  const chosen = went ? '' : await on(), WANT = 'sharp,compact,more,outline';
+  t('/: the boxes change the roundness, density, contrast, icons and theme of the page', chosen === WANT && await page.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'blue-dark', went || chosen);
+  await page.locator('.site-screen').scrollIntoViewIfNeeded();
+  const framed = await page.frameLocator('.site-screen__page').locator('html[data-radius="sharp"][data-density="compact"][data-icons="outline"]').waitFor({ state: 'attached', timeout: 15000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
+  t('/: its screen takes the same settings', !framed, framed);
+  // The slot machine lands on another color, says its name, and Finish closes it with the focus back on its square.
+  const spin = page.getByRole('button', { name: 'Random color' });
+  await spin.click();
+  const machine = page.getByRole('dialog', { name: 'Random color' });
+  const name = await machine.getByRole('status').textContent({ timeout: 5000 }).catch((e) => String(e.message).split('\n')[0]);
+  const brand = await page.evaluate(() => document.documentElement.getAttribute('data-theme').replace(/-dark$/, ''));
+  t('/: the slot machine picks another color and says its name', brand !== 'blue' && name.toLowerCase() === brand, `the page is ${brand}, the machine says "${name}"`);
+  await machine.getByRole('button', { name: 'Finish' }).click();
+  const closed = await machine.waitFor({ state: 'hidden', timeout: 5000 }).then(() => spin.evaluate((e) => e === document.activeElement), () => false);
+  t('/: Finish closes the slot machine and gives the focus back', closed);
+  await press('Localization', '日本語');
+  const there = await page.waitForURL(`${base}/ja`, { timeout: 10000 }).then(() => ready(page, false)).then((x) => x || '', (e) => String(e.message).split('\n')[0]);
+  const kept = there ? '' : await on();
+  t('/: another language opens with the same settings', kept === WANT, there || kept);
+  await page.locator('.site-box--door').first().click();
+  const left = await page.waitForURL(`${base}/ja/foundations`, { timeout: 10000 }).then(() => page.waitForFunction(() => !document.querySelector('.site-home'), null, { timeout: 10000 })).then(() => on(), (e) => String(e.message).split('\n')[0]);
+  t('/: its settings stay on the front page', left === ',,,', left);
+  t('/: its boxes work with no error', !errors.length, errors.slice(0, 3).join(' | '));
   await context.close();
 }
 
