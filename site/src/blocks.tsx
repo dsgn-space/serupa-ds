@@ -160,11 +160,15 @@ function Stage({ entry, className, language = ENGLISH }: { entry: StoryEntry; cl
   }, [mode]);
   // A tooltip follows its button to the edge of the window and waits there once the button has scrolled away: a page
   // of them would pile up at the edge. While most of a stage is out of view, its tooltips are hidden (site.css).
+  // All of it out of view, its endless motion (a spinner, a progress bar) waits too: each kept the page redrawing as it
+  // scrolled.
   React.useEffect(() => {
     const el = stage.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
     const seen = new IntersectionObserver(([e]) => {
-      if (e) el.toggleAttribute('data-site-away', e.intersectionRatio < 0.75 && e.intersectionRect.height < (e.rootBounds?.height ?? 0) * 0.75);
+      if (!e) return;
+      el.toggleAttribute('data-site-off', !e.isIntersecting);
+      el.toggleAttribute('data-site-away', e.intersectionRatio < 0.75 && e.intersectionRect.height < (e.rootBounds?.height ?? 0) * 0.75);
     }, { rootMargin: '-72px 0px 0px 0px', threshold: [0, 0.25, 0.5, 0.75, 1] });
     seen.observe(el);
     return () => seen.disconnect();
