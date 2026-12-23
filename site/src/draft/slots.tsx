@@ -64,7 +64,7 @@ function Slots({ t, tile }: { t: Words; tile: string }) {
       <span className="dj-slots__machine" data-brand="rose" data-mode={mode}><Pixels from={ART} name={pulled ? 'pulled' : 'up'} />
         {REELS.map((r, i) => <span key={i} className="dj-reel" aria-hidden="true"><span key={spin.n} className={spin.n ? 'dj-reel__strip' : undefined} style={{ '--turns': r.turns, animationDuration: r.ms + 'ms' } as React.CSSProperties}>{strip(spin.from, spin.to, r.turns, i * 4 + 2).map((b, k) => <i key={k} data-brand={b} data-mode={mode} />)}</span></span>)}
         <Said text={busy ? t.spinning : t.colors[brand] ?? brandName(brand)} /></span></span>
-    <span className="dj-slots__foot"><Button variant="secondary" onClick={go} aria-disabled={busy || undefined}>{t.again}</Button><IconButton variant="primary" icon={Check} label={t.finish} onClick={close} /></span></>}
+    <span className="dj-slots__foot"><Button variant="secondary" onClick={go} aria-disabled={busy || undefined}>{t.again}</Button><IconButton variant="primary" icon={Check} label={t.finish} onClick={close} disabled={busy} /></span></>}
   </Popover>;
 }
 
