@@ -12,6 +12,8 @@ const PHOTOS: LightboxItem[] = [
   { src: pic('green'), alt: 'A green square' },
   { src: pic('blue', 50, 80), alt: 'A blue tower', caption: 'Third' },
 ];
+// The count is written in the language's digits, so a test that reads "2 of 3" says which language.
+const EnUS = ({ children }: { children: React.ReactNode }) => <SerupaProvider locale="en-US">{children}</SerupaProvider>;
 const dialog = () => document.querySelector('dialog') as HTMLDialogElement;
 const title = () => document.getElementById(dialog().getAttribute('aria-labelledby') || '')?.textContent;
 const described = () => document.getElementById(dialog().getAttribute('aria-describedby') || '')?.textContent;
@@ -33,7 +35,7 @@ function Gallery(p: Partial<React.ComponentProps<typeof Lightbox>>) {
 describe('Lightbox', () => {
   test('a modal dialog titled with the picture\'s alt and described by where it is; ref, className and props reach it', async () => {
     const ref = React.createRef<HTMLDialogElement>();
-    await render(<Lightbox id="x" ref={ref} className="extra" data-x="y" items={PHOTOS} defaultOpen defaultIndex={1} />);
+    await render(<Lightbox id="x" ref={ref} className="extra" data-x="y" items={PHOTOS} defaultOpen defaultIndex={1} />, { wrapper: EnUS });
     const d = dialog();
     expect([d.id, ref.current === d, d.classList.contains('extra'), d.dataset.x, d.open, title(), described()]).toEqual(['x', true, true, 'y', true, 'A green square', '2 of 3']);
     expect(d.querySelector('img')!.getAttribute('alt')).toBe('');   // the title names it; not read twice
@@ -43,7 +45,7 @@ describe('Lightbox', () => {
 
   test('the arrows move through the pictures, say each one, and stop at the ends; the caption follows', async () => {
     const onIndexChange = vi.fn<(i: number) => void>();
-    await render(<Lightbox items={PHOTOS} defaultOpen onIndexChange={onIndexChange} />);
+    await render(<Lightbox items={PHOTOS} defaultOpen onIndexChange={onIndexChange} />, { wrapper: EnUS });
     await expect.element(prev()).toBeDisabled();
     expect(prev().element().className).toContain('srp-btn--outline');
     await expect.element(page.getByText('First')).toBeVisible();
@@ -154,7 +156,7 @@ describe('Lightbox', () => {
   });
 
   test('the caption and the count read 4.5:1 on the dialog in every theme', async () => {
-    await render(<Lightbox items={PHOTOS} defaultOpen />);
+    await render(<Lightbox items={PHOTOS} defaultOpen />, { wrapper: EnUS });
     const caption = page.getByText('First').element() as HTMLElement, count = page.getByText('1 of 3', { exact: true }).last().element() as HTMLElement;
     const still = document.createElement('style'); still.textContent = '* { transition: none !important; animation: none !important; }'; document.head.appendChild(still);
     for (const th of THEMES) {
@@ -184,7 +186,7 @@ describe('Lightbox', () => {
   test('on a phone the arrows stay under the finger from one picture to the next, whatever their shapes', async () => {
     await page.viewport(390, 844);
     const shapes = [pic('red', 800, 500), pic('blue', 500, 800), pic('green', 900, 300)].map((src, i) => ({ src, alt: 'Shape ' + (i + 1), caption: i === 1 ? 'Only this one has a caption' : undefined }));
-    const screen = await render(<Lightbox items={shapes} defaultOpen />);
+    const screen = await render(<Lightbox items={shapes} defaultOpen />, { wrapper: EnUS });
     const at: number[] = [], heights: number[] = [];
     for (let i = 0; i < 3; i++) {
       await expect.element(page.getByText(`${i + 1} of 3`)).toBeInTheDocument();
