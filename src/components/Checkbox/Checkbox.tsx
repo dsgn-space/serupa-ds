@@ -74,7 +74,7 @@ interface GroupState {
   size: unknown;
   variant: unknown;
   invalid: boolean;
-  /** While invalid, the id of the message that says why: each box points at it, as each carries aria-invalid. */
+  /** While invalid, the id of the message that says why: each box points at it and is described by it, as each carries aria-invalid. */
   errorMessage: string | undefined;
   disabled: boolean;
   required: boolean;
@@ -245,7 +245,11 @@ function CheckboxRender({ ref, ...props }: CheckboxProps & React.RefAttributes<H
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
   // A group's invalid goes on each box: role="group" can't carry aria-invalid (TF1a).
   if (invalid || (group && group.invalid)) rest['aria-invalid'] = true;
-  if (group && group.invalid && group.errorMessage && rest['aria-errormessage'] == null) rest['aria-errormessage'] = group.errorMessage;
+  // ...with the message that says why, in its description too: the message isn't live, and not every screen reader reads aria-errormessage yet.
+  if (group && group.invalid && group.errorMessage && rest['aria-errormessage'] == null) {
+    rest['aria-errormessage'] = group.errorMessage;
+    rest['aria-describedby'] = cn(rest['aria-describedby'], group.errorMessage);
+  }
   let mixed = !!props.indeterminate;
   let need = false;
   const counted = !!group && !all && key !== '';

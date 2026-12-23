@@ -170,10 +170,11 @@ describe('TransferList with many options', () => {
 
 
 describe('the error link', () => {
-  test("in a Field with an error, every box marked invalid points at the Field's error", async () => {
+  test("in a Field with an error, every box marked invalid points at, and is described by, the Field's error", async () => {
     await render(en(<Field label="Columns" error="Choose at least one column"><TransferList options={options} /></Field>));
     const marked = page.getByRole('checkbox').elements().filter((b) => b.getAttribute('aria-invalid') === 'true');
     expect(marked.length).toBeGreaterThan(0);
     expect([...new Set(marked.map((b) => document.getElementById(b.getAttribute('aria-errormessage') ?? '')?.textContent))]).toEqual(['Choose at least one column']);
+    expect(marked.every((b) => (b.getAttribute('aria-describedby') ?? '').split(' ').includes(b.getAttribute('aria-errormessage') ?? '-'))).toBe(true);
   });
 });

@@ -286,9 +286,9 @@ describe('SignaturePad: the 19 December bug hunt', () => {
 
 
 describe('the error link', () => {
-  test("in a Field with an error, the method switch, which carries aria-invalid, points at the Field's error", async () => {
+  test("in a Field with an error, the method switch, which carries aria-invalid, points at, and is described by, the Field's error", async () => {
     await render(<Field label="Signature" error="Sign to agree"><SignaturePad /></Field>);
     const method = page.getByRole('radiogroup').element();
-    expect([method.getAttribute('aria-invalid'), document.getElementById(method.getAttribute('aria-errormessage') ?? '')?.textContent]).toEqual(['true', 'Sign to agree']);
+    expect([method.getAttribute('aria-invalid'), document.getElementById(method.getAttribute('aria-errormessage') ?? '')?.textContent, (method.getAttribute('aria-describedby') ?? '').split(' ').includes(method.getAttribute('aria-errormessage') ?? '-')]).toEqual(['true', 'Sign to agree', true]);
   });
 });
