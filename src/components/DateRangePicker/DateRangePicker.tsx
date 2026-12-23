@@ -11,6 +11,7 @@ import { RangePickContext } from '../RangeCalendar/pickContext';
 import { InputAction } from '../Input/Input';
 import { named } from '../../internal/component';
 import { useFieldControl } from '../../internal/field';
+import { useFieldLabel } from '../../internal/fieldLabel';
 import { useLocale, useOwnLang, useSettings } from '../../internal/provider';
 import { useFormReset } from '../../internal/useFormReset';
 import * as icons from '../../material/builtin';
@@ -110,6 +111,9 @@ const key = (d: Date | null) => (d ? d.getTime() : null);
 
 function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.RefAttributes<HTMLSpanElement>) {
   props = useFieldControl(props);   // the props a surrounding Field hands it, at any depth
+  // A Field's <label for> reaches the start field, which has a name of its own ("Start date"); the range's name
+  // ("Stay") goes on the group, as Rating's and TransferList's does, so it isn't lost.
+  const fieldLabel = useFieldLabel(props.id);
   const sds = useSettings(words);
   const { value: _v, defaultValue: _d, onValueChange, open: _o, defaultOpen: _do, onOpenChange, onInvalidInput, min: minIn, max: maxIn, isDateDisabled, locale: localeProp, calendar, weekStartsOn, weekNumbers, size: _s, invalid: _i, disabled, readOnly, required: requiredProp, id, startLabel, endLabel, startName, endName, form, buttonLabel, months: _m, presets: presetsProp, autoFocus, className, ...rest } = props;
   // lang: the fields' dates are written in the locale prop's format, so read in its voice when it differs (F13), as
@@ -224,7 +228,7 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   const mergedRef = useMergedRef(ref, (n) => { box.current = n; delegateFocus(n, start); });
   return (
     <>
-    <span {...rest} ref={mergedRef} role="group"
+    <span {...rest} ref={mergedRef} role="group" aria-labelledby={rest['aria-labelledby'] ?? (rest['aria-label'] ? undefined : fieldLabel)}
       className={cn('srp-input', 'srp-input--size-' + size, 'srp-date-range-picker', invalid && 'srp-input--invalid', disabled && 'srp-input--disabled', readOnly && 'srp-input--readonly', className)} data-invalid={invalid ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined}
       data-component="date-range-picker" data-state={open ? 'open' : 'closed'} data-size={size}
       onPointerEnter={(e) => { rangeCalendarPart.warm(); rest.onPointerEnter?.(e); }} onFocus={(e) => { rangeCalendarPart.warm(); rest.onFocus?.(e); }}>

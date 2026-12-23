@@ -69,7 +69,7 @@ function TransferListRender({ ref, ...given }: TransferListProps & React.RefAttr
   const props = useFieldControl(given);   // a surrounding Field's id, hint, required, invalid and disabled
   const fieldLabel = React.useContext(FieldContext)?.labelId;   // a Field's <label for> can't name a group, so it's aria-labelledby
   // A Field's required (aria-required) isn't kept: role="group" can't carry it. Its own required checks the count.
-  const rest = omit(props, { options: 1, value: 1, defaultValue: 1, onValueChange: 1, name: 1, form: 1, disabled: 1, readOnly: 1, invalid: 1, required: 1, 'aria-required': 1, availableLabel: 1, chosenLabel: 1, className: 1, autoFocus: 1 } as const);
+  const rest = omit(props, { options: 1, value: 1, defaultValue: 1, onValueChange: 1, name: 1, form: 1, disabled: 1, readOnly: 1, invalid: 1, required: 1, 'aria-required': 1, 'aria-errormessage': 1, availableLabel: 1, chosenLabel: 1, className: 1, autoFocus: 1 } as const);
   const { options, value: valueIn, defaultValue, onValueChange, name, form, disabled, invalid, availableLabel, chosenLabel, className, autoFocus } = props;
   const nameRef = useNameCheck('TransferList', NAME_HOW.group);
   const sds = useSettings(words), locale = useLocale();
@@ -124,7 +124,7 @@ function TransferListRender({ ref, ...given }: TransferListProps & React.RefAttr
         <p id={titleId} className="srp-transfer-list__title">{names[which]} <span className="srp-transfer-list__count">({displayNumber(list.length, locale)})</span></p>
         {list.length ? (
           <CheckboxGroup className="srp-transfer-list__options" aria-labelledby={titleId} size="sm" value={checked.filter((v) => list.some((o) => o.value === v))}
-            onValueChange={(v) => setChecked(v.map(String))} invalid={marked} disabled={off} readOnly={readOnly}>
+            onValueChange={(v) => setChecked(v.map(String))} invalid={marked} aria-errormessage={marked ? props['aria-errormessage'] : undefined} disabled={off} readOnly={readOnly}>
             {list.length > 1 ? <Checkbox selectAll>{sds.labels.transferAll}</Checkbox> : null}
             {list.map(boxOf)}
           </CheckboxGroup>

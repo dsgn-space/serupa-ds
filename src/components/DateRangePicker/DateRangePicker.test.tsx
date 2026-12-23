@@ -505,3 +505,15 @@ describe('DateRangePicker: another calendar system (RX9)', () => {
     await expect.poll(focused).toBe('0050-04-01');
   });
 });
+
+describe('in a Field', () => {
+  test('the Field\'s label names the range: the group is "Stay", its fields "Start date" and "End date" (the start field\'s own name hid the label)', async () => {
+    await render(<Field label="Stay"><DateRangePicker /></Field>);
+    await expect.element(page.getByRole('group', { name: 'Stay' })).toBeInTheDocument();
+    await expect.element(page.getByRole('group', { name: 'Stay' }).getByRole('textbox', { name: 'Start date' })).toBeInTheDocument();
+  });
+  test('its own aria-label or aria-labelledby still wins over the Field\'s', async () => {
+    await render(<Field label="Stay"><DateRangePicker aria-label="Dates away" /></Field>);
+    await expect.element(page.getByRole('group', { name: 'Dates away' })).toBeInTheDocument();
+  });
+});

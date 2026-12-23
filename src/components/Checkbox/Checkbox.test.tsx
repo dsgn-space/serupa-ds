@@ -516,3 +516,13 @@ describe('CheckboxGroup, controlled, in a form that resets (bug hunt C20)', () =
     expect([input('cr-a').checked, input('cr-b').checked]).toEqual([false, true]);
   });
 });
+
+
+describe('the error link', () => {
+  test('an invalid CheckboxGroup points each box at the message that says why, as each box carries aria-invalid', async () => {
+    await render(<><p id="why">Pick at least one</p><CheckboxGroup aria-label="Topics" invalid aria-errormessage="why"><Checkbox value="a">News</Checkbox><Checkbox value="b">Offers</Checkbox></CheckboxGroup></>);
+    const boxes = page.getByRole('checkbox').elements();
+    expect(boxes.map((b) => [b.getAttribute('aria-invalid'), document.getElementById(b.getAttribute('aria-errormessage') ?? '')?.textContent, (b.getAttribute('aria-describedby') ?? '').split(' ').includes(b.getAttribute('aria-errormessage') ?? '-')])).toEqual([['true', 'Pick at least one', true], ['true', 'Pick at least one', true]]);
+    expect(page.getByRole('group', { name: 'Topics' }).element().hasAttribute('aria-errormessage')).toBe(false);
+  });
+});
