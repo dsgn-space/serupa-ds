@@ -348,7 +348,7 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
       {shown.map((col, c) => {
         const count = columns[c]?.items.length ?? 0, over = col.limit != null && count > col.limit, titleId = base + '-col-' + c;
         return (
-          <section key={col.id} className={cn('srp-kanban__column', drag && drag.to.column === c && 'srp-kanban__column--target', over && 'srp-kanban__column--over')} aria-labelledby={titleId} data-column={col.id}>
+          <section key={col.id} className={cn('srp-kanban__column', over && 'srp-kanban__column--over')} aria-labelledby={titleId} data-column={col.id}>
             <div className="srp-kanban__header">
               <H className="srp-kanban__title" id={titleId}>{col.title}</H>
               <span className={cn('srp-kanban__count', over && 'srp-kanban__count--over')} data-over={over ? '' : undefined}>

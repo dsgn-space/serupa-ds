@@ -292,7 +292,7 @@ describe('Kanban', () => {
       expect(seen).toBe(true);
     });
 
-    test('a dashed slot as big as the card shows where it will land; the column it lands in gets a light neutral edge, not the brand outline', async () => {
+    test('a dashed slot as big as the card shows where it will land; the column it lands in keeps its look', async () => {
       await render(<Board />);
       const target = columns()[2]!, list = target.querySelector('ul')!, b = list.getBoundingClientRect();
       const h0 = handle('Alpha').element().getBoundingClientRect();
@@ -300,12 +300,9 @@ describe('Kanban', () => {
       const { x, y } = lift(b.x + 40 - h0.x - 4, b.y + 10 - h0.y - 4);
       await frames();
       const slot = [...list.children].find((c) => !(c as HTMLElement).dataset.key) as HTMLElement | undefined;
-      const probe = document.body.appendChild(document.createElement('div'));
-      probe.style.cssText = 'border: 1px solid var(--border)';
-      const got = [slot ? css(slot).borderTopStyle : 'none', slot ? Math.round(slot.getBoundingClientRect().height) : 0, css(target).borderTopColor === css(probe).borderTopColor];
-      probe.remove();
+      const got = [slot ? css(slot).borderTopStyle : 'none', slot ? Math.round(slot.getBoundingClientRect().height) : 0, css(target).borderTopColor];
       window.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: 7, clientX: x, clientY: y }));
-      expect(got).toEqual(['dashed', Math.round(height), true]);
+      expect(got).toEqual(['dashed', Math.round(height), 'rgba(0, 0, 0, 0)']);
     });
 
     test('dropped with the mouse, the handle shows no keyboard focus ring', async () => {

@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------
-   ShowMore: the text, cut after `lines` lines with an ellipsis while closed (line-clamp), and a small link-style
-   button under it, 4px away, its words lined up with the text's start (its padding reaches out past it). Every value reads one of its own tokens (show-more.tokens.json), which
+   ShowMore: the text, cut after `lines` lines with an ellipsis while closed (line-clamp), and a link-style
+   button under it, 4px away, in the text's own size, its words lined up with the text's start (its padding reaches out past it). Every value reads one of its own tokens (show-more.tokens.json), which
    fall back to the shared ones.
    --------------------------------------------------------------- */
 @layer srp.components {
@@ -8,7 +8,8 @@
 .srp-show-more__text { align-self: stretch; overflow-wrap: anywhere; }
 .srp-show-more__text > :first-child { margin-block-start: var(--spacing-0); }
 .srp-show-more__text > :last-child { margin-block-end: var(--spacing-0); }
-.srp-show-more > .srp-show-more__toggle { margin-inline-start: calc(var(--spacing-0) - var(--button-padding-x-sm, var(--spacing-2))); }
+/* As big as the text it opens, whatever size that is, and never under the 24px a press needs. */
+.srp-show-more > .srp-show-more__toggle { block-size: auto; min-block-size: var(--button-height-sm, var(--control-height-sm)); margin-inline-start: calc(var(--spacing-0) - var(--button-padding-x-sm, var(--spacing-2)) - var(--button-border-width, var(--border-width-1))); font-size: inherit; line-height: inherit; }
 .srp-show-more__text--cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--srp-show-more-lines); line-clamp: var(--srp-show-more-lines); overflow: hidden; }
 .srp-show-more__text--cut[data-lines="1"] { --srp-show-more-lines: var(--line-clamp-1); }
 .srp-show-more__text--cut[data-lines="2"] { --srp-show-more-lines: var(--line-clamp-2); }

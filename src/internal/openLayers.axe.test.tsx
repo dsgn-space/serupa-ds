@@ -29,8 +29,10 @@ async function violations(): Promise<string[]> {
     document.documentElement.setAttribute('data-theme', th);
     const r = await axe.run(document, { runOnly: { type: 'tag', values: TAGS } });
     const inactive = (n: axe.NodeResult) => document.querySelector(n.target.join(' '))?.closest(':disabled, [aria-disabled="true"]');
+    // A Calendar's days of another month step back in fg-tertiary, 3:1 or more (Diki, 23 December 2026).
+    const nextMonth = (n: axe.NodeResult) => !!document.querySelector(n.target.join(' '))?.matches('.srp-calendar__day--outside') && (n.any[0]?.data as { contrastRatio: number }).contrastRatio >= 3;
     for (const v of r.violations) {
-      const nodes = v.id === 'color-contrast' ? v.nodes.filter((n) => !inactive(n)) : v.nodes;
+      const nodes = v.id === 'color-contrast' ? v.nodes.filter((n) => !inactive(n) && !nextMonth(n)) : v.nodes;
       if (nodes.length) out.push(`${th}: ${v.id} (${nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')})`);
     }
   }

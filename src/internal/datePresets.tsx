@@ -3,7 +3,8 @@ import { addDays, day, sameDay } from './dates';
 
 // Preset shortcuts beside a calendar (RU11): "Today", "Last 7 days", "This month" or the app's own. Calendar and
 // DatePicker take single days, DateRangePicker ranges; both draw the same list here. A preset whose day (or either
-// end) can't be chosen is aria-disabled, and the one the value matches is pressed.
+// end) can't be chosen is aria-disabled, and the one the value matches is pressed (the
+// first, when two are the same days: Today and This month so far, on the 1st).
 
 /** A preset as the list draws it: its name and the days it picks (end null for a single day). */
 export interface PresetItem { label: string; start: Date | null; end: Date | null }
@@ -38,13 +39,13 @@ export function PresetList(p: { label: string; items: PresetItem[]; allowed: (d:
   // visitor in Jakarta before 7am): which one is pressed, or out of range, is only decided after hydration, as the
   // today mark is (GR210), so the server HTML and the first render agree and the visitor's day wins (GR286).
   const hydrated = React.useSyncExternalStore(never, yes, no);
+  const pressed = hydrated ? p.items.findIndex((it) => sameDay(it.start, p.current.start) && (it.end ? sameDay(it.end, p.current.end) : true)) : -1;
   return (
     <div role="group" aria-label={p.label} className="srp-calendar__presets">
       {p.items.map((it, i) => {
         const off = !it.start || (hydrated && (!p.allowed(it.start) || (!!it.end && !p.allowed(it.end))));
-        const on = hydrated && sameDay(it.start, p.current.start) && (it.end ? sameDay(it.end, p.current.end) : true);
         return (
-          <button key={i} type="button" className="srp-calendar__preset" aria-pressed={on} aria-disabled={off || undefined} onClick={() => { if (!off) p.onPick(it); }}>
+          <button key={i} type="button" className="srp-calendar__preset" aria-pressed={i === pressed} aria-disabled={off || undefined} onClick={() => { if (!off) p.onPick(it); }}>
             {it.label}
           </button>
         );

@@ -74,8 +74,8 @@
 .srp-checkbox__input:disabled:is(:checked, :indeterminate, [data-indeterminate]) { border-color: var(--checkbox-border-disabled, var(--border)); }
 .srp-checkbox__input:disabled + .srp-checkbox__icon { color: var(--checkbox-text-disabled, var(--fg-tertiary)); }
 .srp-checkbox__input:disabled:not(:checked, :indeterminate, [data-indeterminate]) { background: var(--checkbox-bg-disabled, var(--fill-secondary)); }   /* a disabled field's fill: surface-muted is a recess, a black hole in dark */
-/* Card: the box, label and description in a bordered card, pressed as a whole, a 2px primary border once checked
-   (drawn inside, so nothing moves; the tick says it too, so it isn't colour alone), the focus ring around the card.
+/* Card: the box, label and description in a bordered card, pressed as a whole, a primary-subtle fill and a primary border
+   once checked (the tick says it too, so it isn't colour alone), the focus ring around the card.
    In a group the cards fill the column, or share a wrapping row. */
 .srp-checkbox-group--card { align-items: stretch; gap: var(--checkbox-card-group-gap, var(--spacing-3)); }
 .srp-checkbox-group--card.srp-checkbox-group--horizontal > .srp-checkbox { flex: auto; flex-basis: var(--checkbox-card-min-width, var(--spacing-48)); }
@@ -83,11 +83,14 @@
   gap: var(--checkbox-card-gap, var(--spacing-3)); padding: var(--checkbox-card-padding, var(--spacing-4));
   border: var(--checkbox-border-width, var(--border-width-1)) solid var(--checkbox-card-border, var(--border)); border-radius: var(--checkbox-card-radius, var(--radius-surface));
   background: var(--checkbox-card-bg, var(--bg-raised));
-  transition: border-color var(--motion-press) var(--ease-move);
+  transition: border-color var(--motion-press) var(--ease-move), background-color var(--motion-press) var(--ease-move);
 }
 .srp-checkbox--card .srp-checkbox__label { font-weight: var(--checkbox-card-label-weight, var(--font-medium)); }
 @media (hover: hover) { .srp-checkbox--card:hover:not([data-readonly], :has(.srp-checkbox__input:disabled), :has(.srp-checkbox__input:checked)) { border-color: var(--checkbox-card-border-hover, var(--border-strong)); } }
-.srp-checkbox--card:has(.srp-checkbox__input:checked) { --srp-checkbox-card-on: var(--checkbox-card-border-checked, var(--fg-accent)); border-color: var(--srp-checkbox-card-on); box-shadow: inset 0 0 0 var(--checkbox-border-width, var(--border-width-1)) var(--srp-checkbox-card-on); }
+.srp-checkbox--card:has(.srp-checkbox__input:checked) { --srp-checkbox-card-on: var(--checkbox-card-border-checked, var(--fg-accent)); border-color: var(--srp-checkbox-card-on); background: var(--checkbox-card-bg-checked, var(--accent-subtle)); }
+/* Disabled, the card steps back with its text: a fainter edge, and once checked a neutral fill in place of the primary one. */
+.srp-checkbox--card:has(.srp-checkbox__input:disabled) { border-color: var(--checkbox-card-border-disabled, var(--border-subtle)); }
+.srp-checkbox--card:has(.srp-checkbox__input:disabled:checked) { border-color: var(--checkbox-card-border, var(--border)); background: var(--checkbox-card-bg-checked-disabled, var(--fill-secondary)); }
 .srp-checkbox--card:has(.srp-checkbox__input:is(:focus-visible, [data-key-focus])) { outline: var(--focus-ring-width) solid var(--checkbox-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-checkbox--card .srp-checkbox__input:is(:focus-visible, [data-key-focus]) { outline: none; }
 .srp-checkbox--card.srp-checkbox:where([data-invalid]):not(:has(.srp-checkbox__input:checked)) { border-color: var(--checkbox-invalid, var(--danger)); }

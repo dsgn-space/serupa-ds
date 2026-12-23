@@ -204,6 +204,17 @@ describe('Card', () => {
     expect(row('wide')).toEqual([false, false, false]);
   });
 
+  test('a narrow card keeps a between footer on one row, Back at the start and the group at the end; when it doesn\'t fit, the group wraps and stays at the end', async () => {
+    const card = (id: string, w: string) => <div style={{ width: w }}><Card id={id}><CardBody>Step 2 of 3</CardBody><CardFooter justify="between"><Button variant="ghost">Back</Button><div style={{ display: 'flex', gap: 8 }}><Button variant="secondary">Skip</Button><Button>Next</Button></div></CardFooter></Card></div>;
+    await render(<Col>{card('phone', '280px')}{card('tiny', '190px')}</Col>);
+    const at = (id: string) => {
+      const [back, skip, next] = [...el(id).querySelectorAll('button')].map((b) => b.getBoundingClientRect()), text = q('#' + id + ' .srp-card__body').getBoundingClientRect();
+      return { row: back!.top === skip!.top && skip!.top === next!.top, end: Math.round(text.right - next!.right), start: Math.round(back!.left - text.left) };
+    };
+    expect(at('phone')).toEqual({ row: true, end: 0, start: -12 });   // Back's label lines up with the text, 12px inside its edge
+    expect([at('tiny').row, at('tiny').end]).toEqual([false, 0]);
+  });
+
   test('footer: justify end (default, and for unknown values), start, between', async () => {
     await render(<Col>
       <Card id="def"><Parts /></Card>

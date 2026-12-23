@@ -108,6 +108,20 @@ export function lowContrast(pairs: Array<[string, string | (() => string), strin
   return low;
 }
 
+/** The places in a table where a line between two cells is drawn twice, by both cells or by a collapsed table (Safari
+ *  paints a collapsed table's shared border twice, which shows with a see-through color). */
+export function linesDrawnTwice(table: Element): string[] {
+  if (getComputedStyle(table).borderCollapse !== 'separate') return ['collapsed'];
+  const out: string[] = [], width = (e: Element, side: 'left' | 'right' | 'top' | 'bottom') => parseFloat(getComputedStyle(e).getPropertyValue(`border-${side}-width`));
+  const rows = [...table.querySelectorAll('tr')].map((r) => [...r.children]);
+  rows.forEach((r, y) => r.forEach((c, x) => {
+    const next = r[x + 1], under = rows[y + 1]?.[x];
+    if (next && width(c, 'right') && width(next, 'left')) out.push(`${y},${x} right`);
+    if (under && width(c, 'bottom') && width(under, 'top')) out.push(`${y},${x} below`);
+  }));
+  return out;
+}
+
 /** The computed style of the element a selector finds (fails loudly when nothing matches). */
 /** A computed alignment as Firefox, WebKit and Chromium before 158 write it: Chromium 158 reports `flex-start` and
  * `flex-end` as `flow-start` and `flow-end` (the boxes sit where they did; only the name changed). */

@@ -69,6 +69,13 @@
 /* A small button is 24px across, the WCAG 2.2 minimum target (2.5.8). The buttons on either side overlap it by 1px (the
    next one, and the one before when it comes to the front pressed, hovered or focused), which would leave 22px of it
    showing: an icon-only one is wider by both overlaps in a row, and every one taller by them in a column. */
-.srp-button-group--attached:not(.srp-button-group--vertical) > .srp-btn--icon-only.srp-btn--size-sm { width: calc(var(--button-height-sm, var(--control-height-sm)) + var(--button-group-overlap, var(--border-width-1)) + var(--button-group-overlap, var(--border-width-1))); }
-.srp-button-group--attached.srp-button-group--vertical > .srp-btn--size-sm { height: calc(var(--button-height-sm, var(--control-height-sm)) + var(--button-group-overlap, var(--border-width-1)) + var(--button-group-overlap, var(--border-width-1))); }
+.srp-button-group--attached:not(.srp-button-group--vertical) > .srp-btn--icon-only.srp-btn--size-sm { width: var(--srp-btn-side); }
+.srp-button-group--attached.srp-button-group--vertical > .srp-btn--size-sm { height: var(--srp-btn-side); }
+/* An on or focused one overlaps the button before it, where at rest it only touches it: a fixed size makes up for that
+   pixel, so the group keeps its size as its buttons turn on and off. */
+.srp-button-group--attached:not(.srp-button-group--vertical) > :where(.srp-btn:is(.srp-btn--outline:not(.srp-btn--destructive), :disabled, [aria-disabled="true"]:not([data-loading])), .srp-btn:is(.srp-btn--outline:not(.srp-btn--destructive), :disabled, [aria-disabled="true"]:not([data-loading])) + :not(.srp-btn)) + .srp-btn:where(:is(.srp-btn--outline:not(.srp-btn--destructive), :disabled, [aria-disabled="true"]:not([data-loading]))):where([aria-pressed="true"], :focus-visible):not(.srp-btn--ghost, .srp-btn--link).srp-btn--icon-only { width: calc(var(--srp-btn-side) + var(--button-group-overlap, var(--border-width-1))); }
+.srp-button-group--attached.srp-button-group--vertical > :where(.srp-btn:is(.srp-btn--outline:not(.srp-btn--destructive), :disabled, [aria-disabled="true"]:not([data-loading])), .srp-btn:is(.srp-btn--outline:not(.srp-btn--destructive), :disabled, [aria-disabled="true"]:not([data-loading])) + :not(.srp-btn)) + .srp-btn:where(:is(.srp-btn--outline:not(.srp-btn--destructive), :disabled, [aria-disabled="true"]:not([data-loading]))):where([aria-pressed="true"], :focus-visible):not(.srp-btn--ghost, .srp-btn--link, .srp-btn--wrap) { height: calc(var(--srp-btn-side) + var(--button-group-overlap, var(--border-width-1))); }
+.srp-button-group--attached > .srp-btn { --srp-btn-side: var(--button-height-md, var(--control-height-md)); }
+.srp-button-group--attached > .srp-btn--size-lg { --srp-btn-side: var(--button-height-lg, var(--control-height-lg)); }
+.srp-button-group--attached > .srp-btn--size-sm { --srp-btn-side: calc(var(--button-height-sm, var(--control-height-sm)) + var(--button-group-overlap, var(--border-width-1)) + var(--button-group-overlap, var(--border-width-1))); }
 }

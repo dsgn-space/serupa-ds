@@ -5,6 +5,7 @@ import { cn, omit } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { announce } from '../../internal/announce';
 import { useSettings } from '../../internal/provider';
+import { Button } from '../Button/Button';
 import { Icon, type IconSource } from '../Icon/Icon';
 import { asIcon } from '../Icon/asIcon';
 import * as icons from '../../material/builtin';
@@ -164,10 +165,9 @@ function TagGroupRender({ ref, ...props }: TagGroupProps & React.RefAttributes<H
         })}
       </div>
       {hidden > 0 || (all && props.items.length > max) ? (
-        <button type="button" className="srp-tag-group__more" aria-expanded={all}
-          onClick={() => setAll(!all)}>
+        <Button variant="link" size="sm" className="srp-tag-group__more" aria-expanded={all} onClick={() => setAll(!all)}>
           {all ? L.showLess : L.showMore}
-        </button>
+        </Button>
       ) : null}
     </div>
   );

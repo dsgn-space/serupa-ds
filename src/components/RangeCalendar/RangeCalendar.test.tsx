@@ -297,3 +297,9 @@ describe('RangeCalendar: the 19 December bug hunt', () => {
     expect(status()).toBe('Choose the end date');
   });
 });
+
+test('in a box narrower than a full week, such as a card on a phone, the months shrink to it rather than running past its edge', async () => {
+  await render(<div id="narrow" style={{ width: 200 }}><RangeCalendar aria-label="Stay" /></div>);
+  const box = document.getElementById('narrow')!;
+  expect([box.scrollWidth, ...[...box.querySelectorAll('[role=grid]')].map((g) => g.getBoundingClientRect().width)].filter((w) => w > 200)).toEqual([]);
+});

@@ -55,16 +55,10 @@
 @media (hover: hover) { .srp-tag-group__remove:hover { background: var(--tag-group-remove-hover, var(--fill-secondary)); } }
 .srp-tag-group__remove:active { background: var(--tag-group-remove-pressed, var(--fill)); transition-duration: var(--duration-0); }
 @media (prefers-reduced-motion: reduce) { .srp-tag-group__remove { transition: none; } }
-.srp-tag-group__more {
-  margin: var(--spacing-0); padding: var(--spacing-0); border: var(--spacing-0); background: transparent; color: var(--tag-group-more, var(--fg-accent)); font: inherit; font-size: var(--text-sm); line-height: var(--text-sm--line-height);
-  text-decoration: underline; text-decoration-thickness: var(--decoration-1); text-underline-offset: var(--underline-offset-2); cursor: var(--cursor-interactive); touch-action: manipulation;
-  text-decoration-color: color-mix(in srgb, currentColor calc(var(--link-underline-soft, 0.4) * 100%), transparent);
+/* Show more: the link-style button ShowMore has, as big as the group's label, its words lined up with the tags' start. */
+.srp-tag-group > .srp-tag-group__more {
+  --button-link-text: var(--tag-group-more, var(--fg-accent)); --button-focus-ring: var(--tag-group-focus-ring, var(--srp-focus-ring, var(--fg-accent)));
+  margin-inline-start: calc(var(--spacing-0) - var(--button-padding-x-sm, var(--spacing-2)) - var(--button-border-width, var(--border-width-1))); font-size: var(--text-sm); line-height: var(--text-sm--line-height);
 }
-/* Show more is underlined as a link is (1px, 2px below the words, softer than the text), and answers a pointer as one does: the underline takes the full color. */
-@media (hover: hover) { .srp-tag-group__more:hover { text-decoration-color: currentColor; } }
-.srp-tag-group__more:active { text-decoration-color: currentColor; }   /* held: on a touch screen, the only sign the press landed */
-.srp-tag-group__more { transition: color var(--motion-hover) var(--ease-move), text-decoration-color var(--motion-hover) var(--ease-move); }   /* fades as a Link does */
-@media (prefers-reduced-motion: reduce) { .srp-tag-group__more { transition: none; } }
-.srp-tag-group__more:focus-visible { outline: var(--focus-ring-width) solid var(--tag-group-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 @media (forced-colors: active) { .srp-tag-group__tag { border-color: CanvasText; } .srp-tag-group__tag:where([data-selected]) { border-width: var(--border-width-2); } }
 }

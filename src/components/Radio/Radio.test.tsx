@@ -277,19 +277,28 @@ describe('Radio', () => {
     ]).filter((x) => !x.startsWith('yellow-light checked fill'))).toEqual([]);   // the token plan keeps Yellow Light's yellow 500 fill (1.9:1)
   });
 
-  test('variant card: a checked card under the pointer keeps its whole 2px primary border, not a gray outer half', async () => {
+  test('variant card: a checked card under the pointer keeps its primary border, not the gray hover edge', async () => {
     await render(<RadioGroup aria-label="Add-ons" variant="card" defaultValue={'a'}>
       <Radio value="a" description="Rp 15.000">Gift wrap</Radio>
       <Radio value="b" description="A printed note">Greeting card</Radio>
     </RadioGroup>);
     const [a, b] = page.getByRole('radio').elements().map((i) => i.closest('label') as HTMLElement);
     await userEvent.hover(a!);
-    await expect.poll(() => css(a!).borderTopColor).toBe(color('var(--accent)'));
+    await expect.poll(() => css(a!).borderTopColor).toBe(color('var(--fg-accent)'));
     await userEvent.hover(b!);
     await expect.poll(() => css(b!).borderTopColor).toBe(color('var(--border-strong)'));   // an unchecked one still answers
   });
 
-  test('variant card: a bordered card pressed as a whole, a 2px primary border once checked, the focus ring round the card; the arrows still move the choice', async () => {
+  test('variant card, disabled: a fainter edge, and a checked one a neutral fill in place of the tint', async () => {
+    await render(<RadioGroup aria-label="Add-ons" variant="card" disabled defaultValue="a">
+      <Radio value="a">Gift wrap</Radio>
+      <Radio value="b">Greeting card</Radio>
+    </RadioGroup>);
+    const [a, b] = page.getByRole('radio').elements().map((i) => css(i.closest('label') as HTMLElement));
+    expect([a!.backgroundColor, a!.borderTopColor, b!.borderTopColor]).toEqual([color('var(--fill-secondary)'), color('var(--border)'), color('var(--border-subtle)')]);
+  });
+
+  test('variant card: a bordered card pressed as a whole, a primary border and tint once checked, the focus ring round the card; the arrows still move the choice', async () => {
     const onValueChange = vi.fn();
     await render(<RadioGroup aria-label="Delivery" variant="card" defaultValue="a" onValueChange={onValueChange}>
       <Radio value="a" description="3 to 5 days">Standard</Radio>
@@ -304,8 +313,7 @@ describe('Radio', () => {
     const shell = css(card(b!));
     expect([shell.borderTopWidth, shell.paddingTop, shell.borderTopLeftRadius]).toEqual(['1px', '16px', '8px']);
     expect(css(card(a!)).borderTopColor).toBe(color('var(--fg-accent)'));
-    expect(css(card(a!)).boxShadow).toContain('0px 0px 0px 1px');
-    expect(css(card(a!)).backgroundColor).toBe(css(card(b!)).backgroundColor);
+    expect([css(card(a!)).borderTopWidth, css(card(a!)).boxShadow, css(card(a!)).backgroundColor]).toEqual(['1px', 'none', color('var(--accent-subtle)')]);
     // At rest a card has border, the edge every control has.
     expect(css(card(b!)).borderTopColor).toBe(color('var(--border)'));
     // Under the pointer an unchecked card's quiet edge steps up to border-strong.

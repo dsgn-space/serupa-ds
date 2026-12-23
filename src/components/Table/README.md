@@ -181,6 +181,8 @@ Each is an optional override: set it on the page, a container or one table's fra
 
 | Token | Default | Use |
 | --- | --- | --- |
+| `--table-pin-line` | `separator` | The line at a pinned column's inner edge while there's more to scroll to under it (where the browser has scroll-state queries or scroll timelines). |
+| `--table-pin-shade-color` | `black` | The color of the shade beside that line. |
 | `--table-bg` | `bg-raised` | The table's background. |
 | `--table-text` | `fg` | Cell text. |
 | `--table-border` | `separator` | The frame and the lines between rows. |
@@ -203,7 +205,12 @@ Each is an optional override: set it on the page, a container or one table's fra
 | Token | Default | Use |
 | --- | --- | --- |
 | `--table-head-shadow-scrolled` | `elevation-part` | A sticky header's shadow once rows have scrolled under it (where the browser has scroll-state queries or scroll timelines). |
-| `--table-pin-shadow-scrolled` | `elevation-part` | A pinned column's shadow on its inner edge while there's more to scroll to under it (where the browser has scroll-state queries or scroll timelines). |
+
+**Opacity**
+
+| Token | Default | Use |
+| --- | --- | --- |
+| `--table-pin-shade` | `0.14` | How strong that shade starts, before it fades out over 12px. |
 
 **Type**
 

@@ -2,6 +2,26 @@
   "table": {
     "$description": "Table's component tokens. Each one is an optional override: set the CSS variable (--table-<name>) on the page, a container or one table, and everything inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults.",
     "color": {
+      "pin-line": {
+        "$type": "color",
+        "$value": "{color.separator}",
+        "$description": "The line at a pinned column's inner edge while there's more to scroll to under it (where the browser has scroll-state queries or scroll timelines).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--table-pin-line"
+          }
+        }
+      },
+      "pin-shade-color": {
+        "$type": "color",
+        "$value": "{color.black}",
+        "$description": "The color of the shade beside that line.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--table-pin-shade-color"
+          }
+        }
+      },
       "bg": {
         "$type": "color",
         "$value": "{color.bg-raised}",
@@ -173,14 +193,16 @@
             "cssVar": "--table-head-shadow-scrolled"
           }
         }
-      },
-      "pin-scrolled": {
-        "$type": "shadow",
-        "$value": "{shadow.elevation-part}",
-        "$description": "A pinned column's shadow on its inner edge while there's more to scroll to under it (where the browser has scroll-state queries or scroll timelines).",
+      }
+    },
+    "opacity": {
+      "pin-shade": {
+        "$type": "number",
+        "$value": 0.14,
+        "$description": "How strong that shade starts, before it fades out over 12px.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--table-pin-shadow-scrolled"
+            "cssVar": "--table-pin-shade"
           }
         }
       }

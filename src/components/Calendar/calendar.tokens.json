@@ -42,6 +42,66 @@
           }
         }
       },
+      "preset-bg": {
+        "$type": "color",
+        "$value": "{color.fill-quaternary}",
+        "$description": "A shortcut at rest.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--calendar-preset-bg"
+          }
+        }
+      },
+      "preset-border": {
+        "$type": "color",
+        "$value": "{color.border}",
+        "$description": "A shortcut's edge.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--calendar-preset-border"
+          }
+        }
+      },
+      "preset-bg-active": {
+        "$type": "color",
+        "$value": "{color.accent-subtle}",
+        "$description": "The shortcut the value matches.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--calendar-preset-bg-active"
+          }
+        }
+      },
+      "preset-border-active": {
+        "$type": "color",
+        "$value": "{color.fg-accent}",
+        "$description": "Its edge.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--calendar-preset-border-active"
+          }
+        }
+      },
+      "preset-text-active": {
+        "$type": "color",
+        "$value": "{color.fg-accent}",
+        "$description": "Its text.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--calendar-preset-text-active"
+          }
+        }
+      },
+      "preset-border-disabled": {
+        "$type": "color",
+        "$value": "{color.border-subtle}",
+        "$description": "The edge of a shortcut that can't be picked.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--calendar-preset-border-disabled"
+          }
+        }
+      },
       "weekday-color": {
         "$type": "color",
         "$value": "{color.fg-secondary}",
@@ -74,8 +134,8 @@
       },
       "outside-color": {
         "$type": "color",
-        "$value": "{color.fg-secondary}",
-        "$description": "Days of the months before and after.",
+        "$value": "{color.fg-tertiary}",
+        "$description": "Days of the months before and after: 3:1 or more on surface, below 4.5:1 on purpose, so the month shown stands out.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--calendar-outside-color"

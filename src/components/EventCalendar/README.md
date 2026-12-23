@@ -117,7 +117,7 @@ Each is an optional override: set it on the page, a container or one EventCalend
 | `--event-calendar-text` | `fg` | The month's title and the dates (4.5:1 on bg). |
 | `--event-calendar-muted` | `fg-secondary` | Weekday names, the dates of other months, "+N more" and the empty agenda (4.5:1 on bg). |
 | `--event-calendar-today` | `fg-accent` | Today's date, in the month and the agenda. |
-| `--event-calendar-border` | `separator` | The lines between days. |
+| `--event-calendar-border` | `border-subtle` | The lines between days. |
 | `--event-calendar-focus-ring` | `fg-accent` | The focus ring on a day and an event. |
 | `--event-calendar-slot-border` | `fg-accent` | The dashed outline round the hours a drag is choosing. |
 | `--event-calendar-event-bg` | `accent-subtle` | A primary event's fill (other tones use their own subtle color). |

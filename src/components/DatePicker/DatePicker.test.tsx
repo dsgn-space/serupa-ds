@@ -287,7 +287,7 @@ describe('DatePicker', () => {
     await expect.poll(() => disabledLook(el('dis').parentElement)).toBe('neutral');
   });
 
-  test('contrast: day, weekday, outside, today, hover and selected text 4.5:1, the selected fill and calendar icon 3:1, in every theme', async () => {
+  test('contrast: day, weekday, today, hover and selected text 4.5:1, days of another month (accepted, Diki, 23 December 2026), the selected fill and calendar icon 3:1, in every theme', async () => {
     await render(<><Ctl calls={[]} /><Calendar data-testid="today" /></>);
     await userEvent.click(button('ctl'));
     const still = document.createElement('style'); still.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }'; document.head.appendChild(still);
@@ -298,7 +298,7 @@ describe('DatePicker', () => {
       // A plain day: the third week is always in the month shown; not the picked day, not today.
       const day = pop.querySelector<HTMLElement>('tbody tr:nth-child(3) td:not([aria-selected=true]) > button:not([aria-current])')!;
       const sel = cs('.srp-calendar__day--selected');
-      const pairs: Array<[string, string, string, number]> = [['title', cs('.srp-calendar__title').color, bg, 4.5], ['weekday', cs('th').color, bg, 4.5], ['day', getComputedStyle(day).color, bg, 4.5], ['outside day', cs('.srp-calendar__day--outside:not([data-disabled])').color, bg, 4.5], ['selected day', sel.color, sel.backgroundColor, 4.5], ['selected day vs popup', seen(pop.querySelector('td[aria-selected="true"] > button')!), bg, 3]];
+      const pairs: Array<[string, string, string, number]> = [['title', cs('.srp-calendar__title').color, bg, 4.5], ['weekday', cs('th').color, bg, 4.5], ['day', getComputedStyle(day).color, bg, 4.5], ['outside day', cs('.srp-calendar__day--outside:not([data-disabled])').color, bg, 3], ['selected day', sel.color, sel.backgroundColor, 4.5], ['selected day vs popup', seen(pop.querySelector('td[aria-selected="true"] > button')!), bg, 3]];
       day.style.background = 'var(--calendar-day-bg-hover, var(--bg-sunken))';
       pairs.push(['day on hover', getComputedStyle(day).color, getComputedStyle(day).backgroundColor, 4.5]);
       day.style.background = '';

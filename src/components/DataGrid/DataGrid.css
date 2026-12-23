@@ -12,18 +12,19 @@
 }
 /* Set straight in a Card with no padding, the card is the frame: no second border inside its own. */
 .srp-card--padding-none > .srp-data-grid { border: var(--spacing-0); border-radius: var(--srp-card-inner-radius); }
-.srp-data-grid__table { width: var(--sizing-full); border-collapse: collapse; color: var(--data-grid-text, var(--fg)); font-family: var(--font-sans); font-size: var(--data-grid-font-size, var(--text-sm)); line-height: var(--text-sm--line-height); }
+.srp-data-grid__table { width: var(--sizing-full); border-collapse: separate; border-spacing: var(--spacing-0); color: var(--data-grid-text, var(--fg)); font-family: var(--font-sans); font-size: var(--data-grid-font-size, var(--text-sm)); line-height: var(--text-sm--line-height); }
+/* Each line is drawn once, by the cell before it: the line color is see-through, and Safari paints a collapsed table's
+   shared border twice, which came out twice as dark. */
 .srp-data-grid__header, .srp-data-grid__cell {
   position: relative; padding: var(--data-grid-padding-y, var(--space-item)) var(--data-grid-padding-x, var(--spacing-3)); text-align: start; white-space: nowrap;
-  border: var(--data-grid-border-width, var(--border-width-1)) solid var(--data-grid-line, var(--separator));
+  border: var(--spacing-0) solid var(--data-grid-line, var(--border-subtle)); border-inline-end-width: var(--data-grid-border-width, var(--border-width-1)); border-block-end-width: var(--data-grid-border-width, var(--border-width-1));
 }
 .srp-data-grid--sm :is(.srp-data-grid__header, .srp-data-grid__cell) { padding-block: var(--data-grid-padding-y-sm, var(--spacing-1)); }
 .srp-data-grid--lg .srp-data-grid__table { font-size: var(--data-grid-font-size-lg, var(--text-base)); line-height: var(--text-base--line-height); }
 .srp-data-grid--lg :is(.srp-data-grid__header, .srp-data-grid__cell:not(.srp-data-grid__cell--editing), .srp-data-grid__input) { padding: var(--data-grid-padding-y-lg, var(--spacing-2\.5)) var(--data-grid-padding-x-lg, var(--spacing-4)); }
 .srp-data-grid--lg .srp-data-grid__loading > .srp-data-grid__cell { height: calc(var(--text-base--line-height) + var(--data-grid-padding-y-lg, var(--spacing-2\.5)) + var(--data-grid-padding-y-lg, var(--spacing-2\.5))); }   /* a placeholder row as tall as a 16px row */
-.srp-data-grid__table tr > :first-child { border-inline-start: var(--spacing-0); }
+/* The frame draws the outer edge, so the last cells draw none. */
 .srp-data-grid__table tr > :last-child { border-inline-end: var(--spacing-0); }
-.srp-data-grid__table thead > tr > * { border-top: var(--spacing-0); }
 .srp-data-grid__table tbody > tr:last-child > * { border-bottom: var(--spacing-0); }
 .srp-data-grid__header { background-color: var(--data-grid-bg, var(--bg-raised)); background-image: linear-gradient(var(--data-grid-header-bg, var(--fill-tertiary)), var(--data-grid-header-bg, var(--fill-tertiary))); --surface-behind: var(--data-grid-bg, var(--bg-raised)); color: var(--data-grid-header-text, var(--fg-secondary)); font-weight: var(--data-grid-header-weight, var(--font-medium)); }
 /* stickyHeader: the header row stays at the top of a frame with a height while the rows scroll under it, over the

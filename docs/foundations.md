@@ -157,7 +157,7 @@ Four fills, strongest first. Each is `zinc-500` at an opacity, laid over whateve
 | --- | --- | --- | --- |
 | `fg` | `zinc-900` | `zinc-50` | Body text and headings. A read-only field's value. |
 | `fg-secondary` | `zinc-900` at 76% | `zinc-50` at 72% | Secondary text: descriptions, help text, captions, times and counts. See-through, so it keeps 4.5:1 or more on every surface, a hovered, selected or striped row included. |
-| `fg-tertiary` | `zinc-900` at 52% | `zinc-50` at 44% | Placeholders, icons, separators and the labels and marks of a disabled control. 3:1 or more on every surface, below 4.5:1 on purpose: never for text a person needs to read. |
+| `fg-tertiary` | `zinc-900` at 52% | `zinc-50` at 44% | Placeholders, icons, separators, the labels and marks of a disabled control, and a Calendar's days of another month. 3:1 or more on every surface, below 4.5:1 on purpose: never for other text a person needs to read. |
 | `fg-muted` | `zinc-500` | `zinc-400` | On its way out: Serupa's components no longer use it. Use `fg-secondary` for text and `fg-tertiary` for placeholders and icons. |
 | `fg-inverse` | `white` | `zinc-900` | Text on `bg-inverse`. |
 

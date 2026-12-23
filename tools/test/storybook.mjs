@@ -109,10 +109,12 @@ async function docsAxe(w) {
     // A subtle badge on a shaded surface (a selected, striped or hovered row, a sunken panel) lays its tint over the
     // shade: the plan's layers add up (4.0 to 4.5:1), and Diki accepts it (12 December 2026).
     const stacked = (n) => { const d = n.any?.[0]?.data, e = document.querySelector(n.target.join(' ')); return !!d && d.contrastRatio >= 4 && !!e?.closest('.srp-badge--subtle'); };
+    // A Calendar's days of another month step back in fg-tertiary, 3:1 or more (Diki, 23 December 2026).
+    const nextMonth = (n) => { const d = n.any?.[0]?.data; return !!d && d.contrastRatio >= 3 && !!document.querySelector(n.target.join(' '))?.matches('.srp-calendar__day--outside'); };
     // White text on the bright fills (the success and warning solids, and the bright brands' accent) is under 4.5:1, an
     // accepted exception (Diki, 13 December 2026), held to BRIGHT_WHITE_FLOOR (1.9:1).
     const brightWhite = (d) => d.fgColor === '#ffffff' && ['#ea580c', '#f59e0b', '#84cc16', '#16a34a', '#10b981', '#14b8a6', '#06b6d4', '#0ea5e9', '#ec4899'].includes(d.bgColor) && d.contrastRatio >= 1.9;
-    const planned = (n) => { const d = n.any?.[0]?.data; return !!d && ((d.fgColor === '#b45309' && d.contrastRatio >= 4.45) || brightWhite(d) || stacked(n)); };
+    const planned = (n) => { const d = n.any?.[0]?.data; return !!d && ((d.fgColor === '#b45309' && d.contrastRatio >= 4.45) || brightWhite(d) || stacked(n) || nextMonth(n)); };
     return r.violations.map((v) => ({ ...v, nodes: v.id === 'color-contrast' ? v.nodes.filter((n) => !planned(n)) : v.nodes }))
       .filter((v) => v.nodes.length).map((v) => `${v.id}: ${v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')}`);
   });
@@ -293,10 +295,12 @@ async function themeRun(w, e, th, loaded) {
     // A subtle badge on a shaded surface (a selected, striped or hovered row, a sunken panel) lays its tint over the
     // shade: the plan's layers add up (4.0 to 4.5:1), and Diki accepts it (12 December 2026).
     const stacked = (n) => { const d = n.any?.[0]?.data, e = document.querySelector(n.target.join(' ')); return !!d && d.contrastRatio >= 4 && !!e?.closest('.srp-badge--subtle'); };
+    // A Calendar's days of another month step back in fg-tertiary, 3:1 or more (Diki, 23 December 2026).
+    const nextMonth = (n) => { const d = n.any?.[0]?.data; return !!d && d.contrastRatio >= 3 && !!document.querySelector(n.target.join(' '))?.matches('.srp-calendar__day--outside'); };
     // White text on the bright fills (the success and warning solids, and the bright brands' accent) is under 4.5:1, an
     // accepted exception (Diki, 13 December 2026), held to BRIGHT_WHITE_FLOOR (1.9:1).
     const brightWhite = (d) => d.fgColor === '#ffffff' && ['#ea580c', '#f59e0b', '#84cc16', '#16a34a', '#10b981', '#14b8a6', '#06b6d4', '#0ea5e9', '#ec4899'].includes(d.bgColor) && d.contrastRatio >= 1.9;
-    const planned = (n) => { const d = n.any?.[0]?.data; return !!d && ((d.fgColor === '#b45309' && d.contrastRatio >= 4.45) || brightWhite(d) || stacked(n)); };
+    const planned = (n) => { const d = n.any?.[0]?.data; return !!d && ((d.fgColor === '#b45309' && d.contrastRatio >= 4.45) || brightWhite(d) || stacked(n) || nextMonth(n)); };
     return r.violations.map((x) => ({ ...x, nodes: x.id === 'color-contrast' ? x.nodes.filter((n) => !inactive(n) && !planned(n)) : x.nodes }))
       .filter((x) => x.nodes.length).map((x) => `${x.id} (${x.nodes.map((n) => n.target.join(' ')).slice(0, 2).join(', ')})`);
   });

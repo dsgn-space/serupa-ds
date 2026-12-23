@@ -134,8 +134,10 @@ async function attempt(el: React.ReactElement, rtl: boolean, theme: string, surf
         const around = el?.closest('[data-component="field"], [data-component="input"]');
         return !!around && (around.matches(':disabled') || !!around.querySelector(':disabled'));
       };
+      // A Calendar's days of another month step back in fg-tertiary, 3:1 or more (Diki, 23 December 2026).
+      const nextMonth = (n: axe.NodeResult) => !!document.querySelector(n.target.join(' '))?.matches('.srp-calendar__day--outside') && (n.any[0]?.data as { contrastRatio: number }).contrastRatio >= 3;
       for (const v of result.violations) {
-        const nodes = v.id === 'color-contrast' ? v.nodes.filter((n) => !inactive(n)) : v.nodes;
+        const nodes = v.id === 'color-contrast' ? v.nodes.filter((n) => !inactive(n) && !nextMonth(n)) : v.nodes;
         if (nodes.length) problems.push(`axe ${v.id}: ${nodes.slice(0, 2).map((n) => n.target.join(' ') + (v.id === 'color-contrast' ? ` ${JSON.stringify(n.any[0]?.data)}` : '')).join(', ')}`);
       }
     }

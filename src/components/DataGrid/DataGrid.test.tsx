@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { commands, page, userEvent } from 'vitest/browser';
-import { THEMES, contrast, css } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, css, linesDrawnTwice } from '../../../tools/test/vitest/helpers';
 import { idLabels } from '../../internal/labels';
 import { SerupaProvider } from '../../internal/provider';
 import { DataGrid, type DataGridCellChange, type DataGridColumn, type DataGridRow } from './DataGrid';
@@ -530,4 +530,10 @@ describe('DataGrid: the 19 December audit', () => {
     expect(grid.getAttribute('aria-rowcount')).toBe('2');
     expect(grid.querySelector('tbody [role=row]')!.getAttribute('aria-rowindex')).toBe('2');
   });
+});
+
+test('each line between cells is drawn once, so a see-through line color isn\'t twice as dark in Safari', async () => {
+  await render(<DataGrid aria-label="Stock" columns={COLS} rows={ROWS} />);
+  expect(linesDrawnTwice(page.getByRole('grid').element())).toEqual([]);
+  expect([css(cell('Teh')).borderInlineEndWidth, css(cell('Teh')).borderBottomWidth, css(cell('T1')).borderInlineEndWidth, css(cell('Gula')).borderBottomWidth]).toEqual(['1px', '1px', '0px', '0px']);
 });
