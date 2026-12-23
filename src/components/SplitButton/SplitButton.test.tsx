@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { css } from '../../../tools/test/vitest/helpers';
-import { MenuItem } from '../Menu/Menu';
+import { Menu, MenuItem } from '../Menu/Menu';
 import { SplitButton } from './SplitButton';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
@@ -128,5 +128,37 @@ describe('from the bug hunt of 19 December', () => {
     await r.rerender(<SplitButton aria-label="Save" menuLabel="More" defaultOpen disabled menu={menu}>Save</SplitButton>);
     await r.rerender(<SplitButton aria-label="Save" menuLabel="More" defaultOpen menu={menu}>Save</SplitButton>);
     expect(document.querySelector('[role="menu"]:not([hidden])')).toBeNull();
+  });
+});
+
+describe('rendered again by its parent', () => {
+  // The props React holds for the SplitButton's Menu: the same object when the Menu was skipped, a new one when it
+  // rendered again.
+  const menuProps = (button: Element): unknown => {
+    let f = (button as unknown as Record<string, { return: unknown }>)[Object.keys(button).find((k) => k.startsWith('__reactFiber$'))!] as { elementType?: unknown; memoizedProps?: unknown; return?: unknown } | undefined;
+    while (f && f.elementType !== Menu) f = f.return as typeof f;
+    return f?.memoizedProps;
+  };
+
+  test('with nothing changed, its Menu isn\'t rendered again (each page render cost the whole menu, 22 Dec nightly)', async () => {
+    const menu = <MenuItem>Save a copy</MenuItem>;
+    const onOpenChange = () => {};
+    const ui = () => <SplitButton aria-label="Save" menuLabel="More" menu={menu} onOpenChange={onOpenChange}>Save</SplitButton>;
+    const r = await render(ui());
+    const arrow = page.getByRole('button', { name: 'More' }).element();
+    const before = menuProps(arrow);
+    expect(before).toBeTruthy();
+    await r.rerender(ui());
+    expect(menuProps(arrow)).toBe(before);
+  });
+
+  test('the onOpenChange it was given last is the one called', async () => {
+    const menu = <MenuItem>Save a copy</MenuItem>;
+    const calls: string[] = [];
+    const r = await render(<SplitButton aria-label="Save" menuLabel="More" menu={menu} onOpenChange={() => calls.push('first')}>Save</SplitButton>);
+    await r.rerender(<SplitButton aria-label="Save" menuLabel="More" menu={menu} onOpenChange={(o) => calls.push(`second ${o}`)}>Save</SplitButton>);
+    await userEvent.click(page.getByRole('button', { name: 'More' }));
+    await expect.element(page.getByRole('menu')).toBeVisible();
+    expect(calls).toEqual(['second true']);
   });
 });
