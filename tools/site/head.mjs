@@ -110,8 +110,8 @@ function routesIn(language, root) {
     { path: '/themes', title: `Theme gallery · ${SITE_NAME}`, description: 'One piece of product under every Serupa theme at once, each brand color in light and dark, with more contrast, density and roundness.' },
     { path: '/showcase', title: `Showcase · ${SITE_NAME}`, description: 'Every Serupa pattern as a whole screen, at a phone’s, a tablet’s or a laptop’s width, in its loading, empty and error states.' },
   ];
-  // The front page and the story are in English only, as the docs' pages are.
-  const mine = own.map((r) => (r.path === '/' || r.path === '/about' ? r : { ...r, title: r.title.replace(/^(.*) · /, (_, name) => `${say(name)} · `), description: say(r.description), translated: true }));
+  // The story is in English only, as the docs' pages are.
+  const mine = own.map((r) => (r.path === '/about' ? r : { ...r, title: r.path === '/' ? say(r.title) : r.title.replace(/^(.*) · /, (_, name) => `${say(name)} · `), description: say(r.description), translated: true }));
   const indexes = siteSections(root).filter((s) => s.lead).map((s) => ({ path: s.path, title: `${say(s.label)} · ${SITE_NAME}`, description: say(/** @type {string} */ (s.lead)).replace('{count}', String(s.count)), translated: true }));
   const all = sitePages(root);
   const pages = all.map((p) => ({ path: p.path, title: pageTitle(p, all), description: describe(p, root) }));

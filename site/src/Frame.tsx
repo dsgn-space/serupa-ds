@@ -7,6 +7,7 @@ import { Loader } from '../../src/components/Loader/Loader';
 import { ENGLISH, langProps, loadLanguage } from './language';
 import { pages } from './pages';
 import { Drawn } from './drawn';
+import { FramedIcons } from './home/OutlinedIcons';
 import { loadStories, StoryView, type StoryEntry } from './stories';
 
 // Inside a screen (an iframe on the front page or the showcase) a theme change is applied at once, with no crossfade
@@ -46,5 +47,5 @@ export function Frame({ id, initial }: { id: string; initial?: StoryEntry | null
   React.useEffect(() => { Object.assign(document.documentElement, { lang: 'en', dir: '' }, langProps(language)); }, [language]);
   if (entry === undefined) return <div className="site-loading"><Loader label="Loading the example" /></div>;
   if (entry === null) return <main className="site-loading"><Heading level={1} className="sr-only">Example not found</Heading><EmptyState icon="explore_off" title="There’s no example here" description="The address may be old, or mistyped." headingLevel={2} /></main>;
-  return <div className="site-frame" data-site-frame=""><Drawn><StoryView entry={entry} language={language} /></Drawn></div>;
+  return <div className="site-frame" data-site-frame=""><Drawn><FramedIcons><StoryView entry={entry} language={language} /></FramedIcons></Drawn></div>;
 }
