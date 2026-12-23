@@ -1,0 +1,55 @@
+/* A component's short page (ComponentPage.tsx) and the pixel drawings (nitik.tsx). Every value is a Serupa token. */
+.site-nitik { display: block; block-size: auto; }
+.site-nitik__deep { fill: color-mix(in oklab, var(--accent) 68%, var(--black)); }
+.site-nitik__ink { fill: var(--accent); }
+.site-nitik__light { fill: color-mix(in oklab, var(--accent) 76%, var(--white)); }
+.site-nitik__bright { fill: color-mix(in oklab, var(--accent) 48%, var(--white)); }
+.site-nitik__white { fill: var(--white); }
+.site-nitik__shade { fill: color-mix(in oklab, var(--accent) 22%, var(--white)); }
+.site-nitik__faint { fill: color-mix(in oklab, var(--fg) 12%, var(--bg)); }
+.site-nitik__quiet { fill: color-mix(in oklab, var(--fg) 20%, var(--bg)); }
+.site-nitik__dim { fill: color-mix(in oklab, var(--fg) 36%, var(--bg)); }
+@media (forced-colors: active) { .site-nitik :is(path) { fill: CanvasText; } .site-nitik :is(.site-nitik__white, .site-nitik__shade) { fill: Canvas; } }
+
+/* The opening: the name and its one sentence, with the drawing at the end of the row. */
+.site-open { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--spacing-4); margin-block-end: var(--spacing-6); }
+.site-open .site-title { display: contents; }
+.site-open .site-title__text { grid-column: 1; }
+.site-open .site-get { grid-column: 1 / -1; flex-wrap: wrap; margin-block-start: 0; }
+.site-open .site-get__line { flex: 0 1 auto; max-inline-size: calc(100% - var(--spacing-10)); }
+.site-open__art { grid-area: 1 / 2; inline-size: var(--spacing-24); }
+[dir="rtl"] .site-open__art { scale: -1 1; }
+@media (min-width: 40rem) { .site-open { column-gap: var(--spacing-12); } .site-open__art { inline-size: var(--spacing-48); } }
+
+.site-part { margin-block-start: var(--spacing-12); }
+.site-part > .site-h2 { margin: 0; padding: 0; border: 0; }
+.site-part > .site-h3 { margin-block-start: var(--spacing-8); }
+
+/* When to use it: a tick beside each situation. */
+.site-checks { display: grid; gap: var(--spacing-2); margin-block-start: var(--spacing-4); padding: 0; list-style: none; }
+.site-checks > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--spacing-2); align-items: start; }
+.site-checks .site-p { margin: 0; line-height: var(--text-base--line-height); }
+.site-checks__icon { block-size: var(--text-base--line-height); color: var(--fg-success); }
+
+/* What to use instead: each component, drawn, two to a row even on a phone. */
+.site-alts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: var(--spacing-3); margin-block-start: var(--spacing-4); padding: 0; list-style: none; }
+@media (min-width: 40rem) { .site-alts { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); } }
+.site-alt .site-card__preview { block-size: var(--spacing-24); }
+.site-alt .site-p { margin: 0; line-height: inherit; }
+
+/* A prop's name and what it does fit a phone, one under the other. */
+@media (max-width: 39.99rem) { .site-table--props.site-table--stack table { min-inline-size: 0; } }
+
+/* The keys, as keycaps. */
+.site-keys { display: grid; gap: var(--spacing-3); margin-block-start: var(--spacing-4); }
+.site-keys > div { display: grid; grid-template-columns: minmax(var(--spacing-20), auto) minmax(0, 1fr); gap: var(--spacing-3); align-items: baseline; }
+.site-keys dd { margin: 0; }
+.site-keys .site-p { margin: 0; line-height: inherit; }
+
+/* What few people need, a press away. */
+.site-fold { margin-block-start: var(--spacing-8); border: var(--border-width-1) solid var(--separator); border-radius: var(--radius-container); }
+.site-fold > summary { padding: var(--spacing-3) var(--spacing-4); cursor: var(--cursor-interactive); font-weight: var(--font-semibold); border-radius: inherit; }
+.site-fold > summary:focus-visible { outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: var(--focus-ring-offset); }
+.site-fold > :not(summary) { margin-inline: var(--spacing-4); }
+.site-fold > :last-child { margin-block-end: var(--spacing-4); }
+.site-deeper { margin-block-start: var(--spacing-6); color: var(--fg-secondary); }

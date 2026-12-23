@@ -21,7 +21,7 @@ const STATUS = { alpha: 'warning', beta: 'info', deprecated: 'danger' } as const
 // story that starts closed: Lightbox's gallery, Tooltip's trigger.
 const closed = (e: StoryEntry) => { const args = { ...e.meta.args, ...e.moduleExport.args }; return args['open'] !== true && args['defaultOpen'] !== true; };
 
-function Preview({ file }: { file: string }) {
+export function Preview({ file }: { file: string }) {
   const box = React.useRef<HTMLDivElement>(null);
   const stage = React.useRef<HTMLDivElement>(null);
   const [entry, setEntry] = React.useState<StoryEntry | null>(null);

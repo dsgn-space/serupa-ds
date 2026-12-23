@@ -7,6 +7,9 @@
 // The site's Vite config hands this list to the page (virtual:site-pages), and tools/test/site.mjs checks it.
 import fs from 'node:fs';
 import path from 'node:path';
+import { summaryOf } from './guide-parts.mjs';
+
+export { summaryOf };
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 
@@ -21,12 +24,6 @@ const walk = (dir, out = []) => {
   }
   return out;
 };
-
-/** The first sentence of a guide (README.md), without its Markdown links, code ticks or emphasis: what the component is for. */
-export function summaryOf(guide) {
-  const intro = (/^# .*\n+([^\n#`|<{-][^\n]*)/m.exec(guide) || [])[1] ?? '';
-  return (/^.*?[.!?](?=\s|$)/.exec(intro) || [intro])[0].replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/`/g, '').replace(/\*\*([^*]+)\*\*|\*([^*\s][^*]*)\*/g, '$1$2');
-}
 
 /** The other names a guide gives under its first paragraph ("**Also called:** modal, popup."), so the docs' search
  *  finds Dialog for "modal" as the package's registry does (tools/build/registry.mjs). */

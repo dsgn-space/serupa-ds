@@ -168,6 +168,9 @@ import { Guide } from '../../../docs/blocks';
 import * as Stories${n} from './${n}.stories';
 import guide from './README.md?raw';
 
+{/* The site draws a component's short page from the guide itself (site/src/ComponentPage.tsx). */}
+export const source = guide;
+
 <Meta of={Stories${n}} />
 
 <Title />

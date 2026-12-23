@@ -18,9 +18,12 @@ const ITEM = /^- \*\*(Do|Don't):\*\* (.+?) \(`(\w+)`\)\s*$/;
 /** The pairs in a "### Do and don't" section's bullets: each Do followed by its Don't. */
 export function parseDoDont(section: string): DoDontPair[] {
   const items = section.split('\n').map((l) => ITEM.exec(l)).filter((m): m is RegExpExecArray => !!m)
-    .map((m): DoDontItem => ({ kind: m[1] === 'Do' ? 'do' : 'dont', text: m[2], story: m[3] }));
+    .map((m): DoDontItem => ({ kind: m[1] === 'Do' ? 'do' : 'dont', text: m[2]!, story: m[3]! }));
   const pairs: DoDontPair[] = [];
-  for (let i = 0; i + 1 < items.length; i += 2) if (items[i].kind === 'do' && items[i + 1].kind === 'dont') pairs.push({ do: items[i], dont: items[i + 1] });
+  for (let i = 0; i + 1 < items.length; i += 2) {
+    const a = items[i], b = items[i + 1];
+    if (a?.kind === 'do' && b?.kind === 'dont') pairs.push({ do: a, dont: b });
+  }
   return pairs;
 }
 

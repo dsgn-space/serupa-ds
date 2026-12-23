@@ -1,6 +1,6 @@
 # Switch
 
-An on/off setting that takes effect at once. It's a native checkbox with `role="switch"`, so screen readers announce "on" and "off", drawn as a track (the input, `appearance: none`) and a thumb that slides along it. The track sits centered on the label's first line (each size's track is as tall as its line), and a click anywhere on the label flips it.
+Turns one setting on or off, right away. It's a native checkbox with `role="switch"`, so screen readers say "on" and "off", and a click anywhere on the label flips it.
 
 **Also called:** toggle, toggle switch, lightswitch.
 
@@ -20,12 +20,12 @@ import { Switch } from '@diki-stwn/serupa-ds';
 
 ## When to use
 
-- A setting that applies right away, like turning on Wi-Fi.
-- A list of settings, each turned on or off on its own row.
+- A setting that applies the moment it's flipped, such as Wi-Fi.
+- A list of settings, one to a row.
 
 ## When not to use
 
-- If the change waits for a Save button, use a [Checkbox](../Checkbox/README.md).
+- A choice that waits for a Save button: use [Checkbox](../Checkbox/README.md).
 - An on/off button in a toolbar, such as bold: use [ToggleButton](../ToggleButton/README.md).
 
 ## Anatomy
@@ -39,11 +39,14 @@ Drawn from the `LongLabel` story.
 
 ## Usage
 
-- Label the setting, not the state: "Wi-Fi", not "Turn Wi-Fi on". The switch shows on or off.
-- Don't change the label with the state, and don't add "On" and "Off" text beside it.
-- In a settings list, put the label first and the switch at the end of the row.
-- Add `icon` where color alone may not tell on from off, such as a switch on a busy or tinted surface: a check appears on the thumb while it's on.
-- When a flip saves to a server, set `loading` while the request runs. Flip `checked` in `onChange` (optimistic) or once the save succeeds, and if it fails, put it back and say so in text nearby.
+- In a settings list, put the label first and the switch at the end of the row (`labelPlacement="start"`).
+- When a flip saves to a server, set `loading` while the request runs. Flip `checked` in `onChange` (optimistic) or once the save succeeds.
+
+### Good to know
+
+- If there's no text beside it, add an `aria-label` so screen readers can say what it's for.
+- If saving fails, flip it back and say what went wrong next to it.
+- A form sends a read-only switch that's on, but never a disabled one.
 
 ### Do and don't
 

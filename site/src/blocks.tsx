@@ -50,17 +50,20 @@ const STATUS = {
 } as const;
 
 /** The page's title, with where it sits and, for a component that isn't stable, its status. */
-export function Title({ children }: { children?: React.ReactNode }) {
+export function Title({ children, lead, actions }: { children?: React.ReactNode; /** A component's short page: its one sentence, in place of the release it came in. */ lead?: string; actions?: React.ReactNode }) {
   const { page } = useDocs();
   const status = page && page.status !== 'stable' ? STATUS[page.status] : null;
   return <header className="site-title">
-    {page && <p className="site-eyebrow">{[page.section, page.group].filter(Boolean).join(' · ')}</p>}
-    <div className="flex flex-wrap items-center gap-3">
-      <Heading level={1} className="site-h1">{children ?? page?.name}</Heading>
-      {status && <Badge tone={status.tone} title={status.title}>{status.label}</Badge>}
+    <div className="site-title__text">
+      {page && <p className="site-eyebrow">{[page.section, page.group].filter(Boolean).join(' · ')}</p>}
+      <div className="flex flex-wrap items-center gap-3">
+        <Heading level={1} className="site-h1">{children ?? page?.name}</Heading>
+        {status && <Badge tone={status.tone} title={status.title}>{status.label}</Badge>}
+      </div>
+      {lead && <p className="site-lead">{lead}</p>}
+      {!lead && page?.component && <SinceLine name={page.component} />}
     </div>
-    {page?.component && <SinceLine name={page.component} />}
-    {page && <GetIt page={page} />}
+    {page && <GetIt page={page}>{actions}</GetIt>}
   </header>;
 }
 
@@ -83,13 +86,14 @@ export function PageHeading(props: React.ComponentProps<typeof H1>) {
   return <><H1 {...props} />{page && !page.component && <GetIt page={page} />}</>;
 }
 
-function GetIt({ page }: { page: Page }) {
+function GetIt({ page, children }: { page: Page; children?: React.ReactNode }) {
   const it = getIt(page);
   if (!it) return null;
   return <div className="site-get" data-print="hide">
     <code className="site-get__line">{it.line}</code>
     <CopyButton value={it.line} variant="ghost" size="sm" iconOnly>{page.component ? 'Copy the import' : 'Copy the command'}</CopyButton>
     {it.prompt && <CopyButton value={it.prompt} variant="outline" size="sm">Copy for AI</CopyButton>}
+    {children}
   </div>;
 }
 
@@ -301,26 +305,27 @@ export function Stories({ title, includePrimary = true }: { title?: string; incl
 
 // A long table starts with its first rows; the rest are a press away, so the guide under it isn't a screen further down.
 const FIRST = 8;
-function PropsTable({ doc }: { doc: ComponentDoc }) {
+/* eslint-disable jsx-a11y-x/no-interactive-element-to-noninteractive-role -- on a phone CSS may draw this table as blocks (site.css), and the roles give a browser that then drops its table semantics those back, as in markdown.tsx */
+function PropsTable({ doc, stack = false }: { doc: ComponentDoc; /** On a phone each prop stands as a block, as the docs' written tables do (site.css), rather than scrolling sideways. */ stack?: boolean }) {
   const [all, setAll] = React.useState(doc.props.length <= FIRST + 2);
   const defaults = doc.props.some((p) => p.default != null);
   const rows = all ? doc.props : doc.props.slice(0, FIRST);
   return <>
-    <Table size="sm" caption={`${doc.name} props`} hideCaption containerProps={{ className: 'site-table site-table--props' }}>
-      <TableHead>
-        <TableRow>
-          <TableHeaderCell>Prop</TableHeaderCell>
-          <TableHeaderCell>Type</TableHeaderCell>
-          {defaults && <TableHeaderCell>Default</TableHeaderCell>}
-          <TableHeaderCell>What it does</TableHeaderCell>
+    <Table size="sm" caption={`${doc.name} props`} hideCaption role="table" containerProps={{ className: `site-table site-table--props${stack ? ' site-table--stack' : ''}` }}>
+      <TableHead role="rowgroup">
+        <TableRow role="row">
+          <TableHeaderCell role="columnheader">Prop</TableHeaderCell>
+          <TableHeaderCell role="columnheader">Type</TableHeaderCell>
+          {defaults && <TableHeaderCell role="columnheader">Default</TableHeaderCell>}
+          <TableHeaderCell role="columnheader">What it does</TableHeaderCell>
         </TableRow>
       </TableHead>
-      <TableBody>
-        {rows.map((p) => <TableRow key={p.name}>
-          <TableCell><code className="site-code site-code--name">{p.name}</code>{p.required && <span className="site-required"> required</span>}</TableCell>
-          <TableCell><code className="site-code">{p.type}</code></TableCell>
-          {defaults && <TableCell>{p.default != null ? <code className="site-code">{p.default}</code> : null}</TableCell>}
-          <TableCell>
+      <TableBody role="rowgroup">
+        {rows.map((p) => <TableRow key={p.name} role="row">
+          <TableCell role="cell"><code className="site-code site-code--name">{p.name}</code>{p.required && <span className="site-required"> required</span>}</TableCell>
+          <TableCell role="cell" data-label="Type"><code className="site-code">{p.type}</code></TableCell>
+          {defaults && <TableCell role="cell" data-label="Default">{p.default != null ? <code className="site-code">{p.default}</code> : null}</TableCell>}
+          <TableCell role="cell" data-label="What it does">
             {p.deprecated != null && <Badge tone="danger" className="me-2">Deprecated</Badge>}
             {p.deprecated || p.description ? <Markdown plain>{[p.deprecated, p.description].filter(Boolean).join(' ')}</Markdown> : null}
           </TableCell>
@@ -330,6 +335,7 @@ function PropsTable({ doc }: { doc: ComponentDoc }) {
     {!all && <div className="site-more"><Button variant="outline" size="sm" endIcon="expand_more" onClick={() => setAll(true)}>Show all {doc.props.length} props</Button></div>}
   </>;
 }
+/* eslint-enable jsx-a11y-x/no-interactive-element-to-noninteractive-role */
 
 /** True inside a page's Markdown: there <Controls /> draws nothing, and the page draws the API after the guide and the
  * examples, so a reader learns what the component is for and sees it at work before the props reference (as Radix and
@@ -338,14 +344,17 @@ export const ApiAtEnd = React.createContext(false);
 
 /** The props, read from the TypeScript types: the component's own, and those of the parts it exports beside it. */
 export function Controls() {
+  return React.useContext(ApiAtEnd) ? null : <PropsSection title="API" note="Read from the component’s TypeScript types, so it is always what this version takes." />;
+}
+export function PropsSection({ title, note }: { title: string; note?: string }) {
   const { docs } = useDocs();
-  if (React.useContext(ApiAtEnd) || !docs.length) return null;
-  return <section aria-labelledby="api">
-    <Heading level={2} id="api" className="site-h site-h2">API</Heading>
-    <p className="site-p">Read from the component’s TypeScript types, so it is always what this version takes.</p>
-    {docs.length === 1 ? <PropsTable doc={docs[0]!} /> : <Tabs defaultValue={docs[0]!.name} size="sm">
+  if (!docs.length) return null;
+  return <section id={title === 'API' ? undefined : 'props'} aria-labelledby="api" className={note ? undefined : 'site-part'}>
+    <Heading level={2} id="api" className="site-h site-h2">{title}</Heading>
+    {note && <p className="site-p">{note}</p>}
+    {docs.length === 1 ? <PropsTable doc={docs[0]!} stack={!note} /> : <Tabs defaultValue={docs[0]!.name} size="sm">
       <TabList aria-label="Components">{docs.map((d) => <Tab key={d.name} value={d.name}>{d.name}</Tab>)}</TabList>
-      {docs.map((d) => <TabPanel key={d.name} value={d.name}><PropsTable doc={d} /></TabPanel>)}
+      {docs.map((d) => <TabPanel key={d.name} value={d.name}><PropsTable doc={d} stack={!note} /></TabPanel>)}
     </Tabs>}
   </section>;
 }
