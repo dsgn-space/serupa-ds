@@ -43,7 +43,7 @@
    phone), where the columns share what there is and the days keep their height. An empty line sets that width, not the
    table: a fixed-layout table's own can't shrink, and WebKit sizes a box around one less its border spacing. The most it
    takes is a multiple of seven pixels, so each day is a whole number of them (178). */
-@supports (width: round(down, 1px, 1px)) { .srp-calendar { max-inline-size: round(down, var(--sizing-full), calc(7 * var(--border-width-1))); } }   /* stylelint-disable-line serupa/no-raw-value -- a week's seven days: a count, not a length */
+.srp-calendar { max-inline-size: round(down, var(--sizing-full), calc(7 * var(--border-width-1))); }   /* stylelint-disable-line serupa/no-raw-value -- a week's seven days: a count, not a length */
 .srp-calendar::before {
   content: ""; width: var(--srp-cal-week);
   max-width: var(--sizing-full); margin-block-end: calc(var(--spacing-0) - var(--calendar-gap, var(--spacing-2)));
