@@ -4,6 +4,7 @@ import { Button, type ButtonAsButtonProps } from './Button';
 import { iconArg } from '../../../.storybook/icon-arg';
 import { Tooltip } from '../Tooltip/Tooltip';
 import { IconButton } from '../IconButton/IconButton';
+import { DUSK, NOON } from './buttonPictures';
 
 const meta = {
   title: 'Components/Actions/Button',
@@ -35,14 +36,12 @@ export const Variants: Story = {
 
 // Over a photo: surface="dark" draws every variant in white, surface="light" in black, the same in all six themes.
 // Each photo has a scrim (a dark or light wash) under the controls, so they keep 4.5:1 at its lightest or darkest point.
-const DUSK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200"><defs><linearGradient id="a" x2="0" y2="1"><stop offset="0" stop-color="#2b3a67"/><stop offset="1" stop-color="#e0805a"/></linearGradient></defs><rect width="600" height="200" fill="url(#a)"/><path d="M0 160 Q150 110 300 150 T600 130 V200 H0Z" fill="#1b1f3a"/></svg>');
-const NOON = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200"><defs><linearGradient id="b" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f7"/><stop offset="1" stop-color="#f6f1dc"/></linearGradient></defs><rect width="600" height="200" fill="url(#b)"/><path d="M0 170 Q200 130 380 165 T600 150 V200 H0Z" fill="#a9cf8e"/></svg>');
 const Photo = ({ src, scrim, children }: { src: string; scrim: string; children: React.ReactNode }) => (
-  <div className="p-6 rounded-xl" style={{ backgroundImage: `linear-gradient(${scrim}, ${scrim}), url("${src}")`, backgroundSize: 'cover' }}>{children}</div>
+  <div className="p-6 rounded-xl" style={{ backgroundImage: `linear-gradient(${scrim}, ${scrim}), url("${src}")`, backgroundSize: 'cover', backgroundPosition: 'center' }}>{children}</div>
 );
 export const OnMedia: Story = {
   render: () => <div className="grid gap-4">
-    <Photo src={DUSK} scrim="rgb(0 0 0 / 0.45)"><Row>
+    <Photo src={DUSK} scrim="rgb(0 0 0 / 0.6)"><Row>
       <Button surface="dark">Book the tour</Button>
       <Button variant="outline" surface="dark">Tour details</Button>
       <Button variant="ghost" surface="dark">Save the tour</Button>

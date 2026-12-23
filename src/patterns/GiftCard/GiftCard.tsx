@@ -21,6 +21,7 @@ import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { CONFETTI, LEAVES, PLAIN } from './giftCardPictures';
 
 /* Gift card: choose an amount and a design, say who it's for and when to send it, see what they'll get, and add it to
    the bag. For an app to copy. What it carries (WCAG 2.2):
@@ -62,11 +63,10 @@ export interface GiftCardProps {
   online?: boolean | undefined;
 }
 
-const art = (bg: string, fg: string, shape: string) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300"><rect width="480" height="300" fill="${bg}"/>${shape.replaceAll('F', fg)}</svg>`);
 export const GIFT_DESIGNS = [
-  { id: 'confetti', label: 'Confetti', image: art('#28305e', '#f2c14e', '<circle cx="60" cy="50" r="10" fill="F"/><circle cx="400" cy="80" r="14" fill="F"/><rect x="200" y="200" width="18" height="18" fill="F" transform="rotate(30 209 209)"/><circle cx="120" cy="230" r="8" fill="F"/><rect x="330" y="220" width="14" height="14" fill="F"/>') },
-  { id: 'leaves', label: 'Leaves', image: art('#e5eedc', '#4c7a3d', '<path d="M60 260 Q120 140 240 120 Q180 240 60 260Z" fill="F"/><path d="M420 40 Q380 140 280 170 Q300 70 420 40Z" fill="F"/>') },
-  { id: 'plain', label: 'Plain', image: art('#ece8e1', '#1f1f1f', '<rect x="24" y="24" width="432" height="252" fill="none" stroke="F" stroke-width="2"/>') },
+  { id: 'confetti', label: 'Confetti', image: CONFETTI },
+  { id: 'leaves', label: 'Leaves', image: LEAVES },
+  { id: 'plain', label: 'Plain', image: PLAIN },
 ];
 const FIELDS = ['amount', 'other', 'to', 'email', 'message', 'send', 'from'] as const;
 type Problems = Partial<Record<(typeof FIELDS)[number], string>>;

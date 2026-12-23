@@ -130,7 +130,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **SortableList**: A list people put in their own order: tasks by priority, steps in a flow, columns in a table. Also called: reorderable list, drag and drop list.
 - **Table**: A data table built on native table markup: a header row, body rows and an optional footer, in a bordered frame that scrolls sideways when the table is too wide. Also called: data table.
 - **TagGroup** (beta): Short labels people remove or pick: the labels on a ticket, the recipients of a message, the skills on a profile. Also called: chip group, tag list.
-- **Watermark** (beta): Repeats the viewer's name, or a word such as "Draft", faintly across a document preview or a whole screen, so a screenshot, a photo of the screen or a printout shows where it came from.
+- **Watermark** (beta): Repeats the viewer's name, or a word such as "Draft", faintly across a document preview or a whole screen, so a screenshot, a photo of the screen or a printout shows where it came from. Also called: security stamp, draft stamp, screen watermark.
 
 ### Data display
 
@@ -148,7 +148,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **Badge**: A short label for status, counts and categories, optionally clickable. Also called: tag, chip, pill, label.
 - **EmptyState**: What a page or a panel shows when there's nothing in it yet, or nothing matches: an icon, a few words saying what's empty, what it means, and the action that fills it. Also called: blank slate, zero state.
 - **ErrorBoundary**: Catches an error thrown while rendering anything inside it and shows a message with "Try again" in its place, so one broken widget doesn't blank the whole page. Also called: error fallback, crash screen.
-- **Illustration** (beta): A small line drawing for an empty state, an error page or a finished flow. Also called: spot illustration, artwork.
+- **Illustration** (beta): A small pixel drawing for an empty state, an error page or a finished flow. Also called: spot illustration, artwork.
 - **Loader**: Shows that something is loading when you can't say how far along it is. Also called: spinner, loading indicator.
 - **Meter**: Shows a measurement within a known range: storage used, a plan's seats, a password's strength, a battery level. Also called: gauge.
 - **OfflineBanner** (beta): Says when the connection drops and when it comes back, on screen and to screen readers. Also called: connection banner, offline indicator.
@@ -187,7 +187,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **Rating**: Stars to pick a score (how was your stay, how useful was this article) or to show one (a product's average). Also called: star rating.
 - **SearchInput**: A search field: a search icon at the start, and a × at the end once something is typed. Also called: search, search field, search box.
 - **SegmentedControl**: Picks one of a few options shown side by side, such as a view (List, Board) or a period (Day, Week, Month). Also called: segmented button, button toggle group.
-- **Select**: A native `<select>` styled like Input: the same three heights (24, 32 and 44px), colors, focus ring and states, with a chevron and an optional left icon. Also called: dropdown, select input, picker.
+- **Select**: A native `<select>` styled like Input: the same three heights (24, 32 and 44px), colors, focus ring and states, with a chevron and an optional start icon. Also called: dropdown, select input, picker.
 - **SignaturePad** (beta): A place to sign: people draw their signature with a mouse, pen or finger, or type their full name instead. Also called: signature field, e-signature input.
 - **Slider**: Picks a number, or a range with two thumbs, by dragging along a track or with the keyboard. Also called: range input, range slider.
 - **Switch**: An on/off setting that takes effect at once. Also called: toggle, toggle switch, lightswitch.

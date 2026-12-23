@@ -10,7 +10,7 @@
 <div id="root"></div>
 <script>
   var T = window.Serupa, h = React.createElement;
-  var PHOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#db2777"/><circle cx="40" cy="32" r="14" fill="#fff"/><ellipse cx="40" cy="74" rx="26" ry="20" fill="#fff"/></svg>');
+  var PHOTO = /* picture:ADA */ 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEABAMAAACuXLVVAAAAHlBMVEX+88d8Px382b20Xzz1uJUnJypKJBD5qKAeQK8lY+szAQdxAAABjUlEQVR42u3a7YmEMBSFYZkObGFasAVbsAVb2BZsYbpdhA2EkKzOB+zm+pxfAwZ54ZA3V8dh+OPcAAAAMFw9KgAAgAdUAAAAD6gAAIC+PDCejAoAAIjngfHFqAAAgBgeGN+MCgAA4AEVAADQtwfGD0UFAADwgAoAAOjTA+OHowIAAGJ74J6FBwAAiOeBaZqmM/u/zDzPMw8AABDHA+VZfz+Z3CEqAAAghgeeyT4P8AAAADE9sCzL0tr76druAPMAAADX9oB5AAAAzwXmAQAAYnhgXdc198DXT44ckNbl88B+LxUAANC/B2r/BdR+p3mABwAAiOOBIxfUHFA+E/AAAABxPdB6L1C+I+QBAAD690ByQe38r80H5TeIPAAAQAwPpKSzvpbyW2IeAAAgpgeOng14AACAWB5I2bIceSBfm99DBQAA9OeBPWk/P4q0HLBf2ypRAQAAfXqgtv9bPkhrt1+iAgAA+vLAGQeUedUFKgAA4HYZB7RcoAIAAPr3wDMO4AEAAMwDPAAAwL8E+AaktvwYoeP1MQAAAABJRU5ErkJggg==';
   ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
     h('div', { className: 'row' }, ['xs', 'sm', 'md', 'lg', 'xl'].map(function (s) { return h(T.Avatar, { key: s, size: s, name: 'Grace Hopper' }); })),
     h('div', { className: 'row' }, h(T.Avatar, { src: PHOTO, name: 'Ada Lovelace' }), h(T.Avatar, null), h(T.Avatar, { name: 'Atlas', shape: 'square' }),

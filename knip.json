@@ -27,6 +27,7 @@
     "src/**/*.{ts,tsx,js}!",
     "!src/patterns/**!",
     "!src/blocks/**!",
+    "!src/components/*/*Pictures.ts!",
     "tools/**/*.mjs",
     "bin/*.mjs!",
     ".storybook/*.{ts,tsx}",

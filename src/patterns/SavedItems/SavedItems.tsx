@@ -18,6 +18,7 @@ import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { BEANIE, LINEN, POUR_OVER, TOTE } from './savedItemsPictures';
 
 /* Saved items: things kept for later, with what changed since (a lower price, few left, sold out), and a way to move
    each to the cart or let it go. For an app to copy. What it carries (WCAG 2.2):
@@ -67,18 +68,11 @@ export interface SavedItemsProps {
   online?: boolean | undefined;
 }
 
-// A drawn thing in a colored square, so the demo loads nothing from another server.
-const pic = (fill: string, bg: string, shape: string) => 'data:image/svg+xml,' + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="${bg}"/><path d="${shape}" fill="${fill}"/></svg>`);
-const SHIRT = 'M150 90 L110 110 L70 170 L115 195 L130 175 V320 H270 V175 L285 195 L330 170 L290 110 L250 90 Q200 130 150 90Z';
-const BAG = 'M110 150 H290 L305 330 H95Z M160 150 Q160 90 200 90 Q240 90 240 150 H225 Q225 105 200 105 Q175 105 175 150Z';
-const CUP = 'M120 150 H280 L265 300 Q260 320 240 320 H160 Q140 320 135 300Z M280 180 Q330 180 325 220 Q320 255 272 255 L275 235 Q305 235 305 218 Q305 200 278 200Z';
-const HAT = 'M110 260 Q110 120 200 120 Q290 120 290 260Z M95 255 H305 V300 H95Z';
 const demo: SavedItem[] = [
-  { id: 's1', name: 'Linen shirt', href: '#linen-shirt', image: pic('#f5f0e6', '#d6cfc0', SHIRT), price: 39, savedPrice: 52, saved: '2026-02-12' },
-  { id: 's2', name: 'Canvas tote bag', href: '#tote', image: pic('#c9b48a', '#eee6d6', BAG), price: 24, savedPrice: 24, left: 2, saved: '2026-02-08' },
-  { id: 's3', name: 'Ceramic pour-over set', href: '#pour-over', image: pic('#e8e4dc', '#9fb3a8', CUP), price: 68, savedPrice: 68, left: 0, saved: '2026-01-30' },
-  { id: 's4', name: 'Wool beanie', href: '#beanie', image: pic('#9b2c2c', '#e5dada', HAT), price: 18, savedPrice: 18, saved: '2026-01-21' },
+  { id: 's1', name: 'Linen shirt', href: '#linen-shirt', image: LINEN, price: 39, savedPrice: 52, saved: '2026-02-12' },
+  { id: 's2', name: 'Canvas tote bag', href: '#tote', image: TOTE, price: 24, savedPrice: 24, left: 2, saved: '2026-02-08' },
+  { id: 's3', name: 'Ceramic pour-over set', href: '#pour-over', image: POUR_OVER, price: 68, savedPrice: 68, left: 0, saved: '2026-01-30' },
+  { id: 's4', name: 'Wool beanie', href: '#beanie', image: BEANIE, price: 18, savedPrice: 18, saved: '2026-01-21' },
 ];
 const SORTS: { value: SavedSort; label: string }[] = [
   { value: 'newest', label: 'Newest saved first' },

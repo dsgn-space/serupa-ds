@@ -18,6 +18,7 @@ import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { LINEN } from './writeReviewPictures';
 
 /* Write a review: stars, a few words and, if you like, photos, for something you bought; then a thank-you that says
    when it will show. For an app to copy. What it carries (WCAG 2.2):
@@ -53,8 +54,7 @@ export interface WriteReviewProps {
   online?: boolean | undefined;
 }
 
-const shirt = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#d6cfc0"/><path d="M150 90 L110 110 L70 170 L115 195 L130 175 V320 H270 V175 L285 195 L330 170 L290 110 L250 90 Q200 130 150 90Z" fill="#f5f0e6"/></svg>');
-const demo = { name: 'Linen shirt, sand, size M', image: shirt, bought: '2026-02-02' };
+const demo = { name: 'Linen shirt, sand, size M', image: LINEN, bought: '2026-02-02' };
 const MIN = 30, MAX = 2000;
 const FIELDS = ['stars', 'body', 'name'] as const;
 type Problems = Partial<Record<(typeof FIELDS)[number], string>>;

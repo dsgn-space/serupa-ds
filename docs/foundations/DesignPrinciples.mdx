@@ -1,24 +1,26 @@
 import { Meta, Source } from '@storybook/addon-docs/blocks';
 import { DoDontExample } from '../doDont';
+import { PrinciplePicture } from '../illustrations';
 import { Badge } from '../../src/components/Badge/Badge';
 import { Button } from '../../src/components/Button/Button';
 import { EmptyState } from '../../src/components/EmptyState/EmptyState';
 import { Field } from '../../src/components/Field/Field';
 import { Input } from '../../src/components/Input/Input';
-import { Progress } from '../../src/components/Progress/Progress';
 import { Select } from '../../src/components/Select/Select';
 
 <Meta title="Foundations/Design principles" />
 
 # Design principles
 
-Five principles guide how Serupa's components, tokens and docs are made, and how the screens built with them should behave. Use them to decide cases a guide doesn't cover, and to settle design reviews.
+Four principles guide how Serupa's components, tokens and docs are made, and how the screens built with them should behave. Use them to decide cases a guide doesn't cover, and to settle design reviews.
 
 They are for weighing choices, not a checklist to tick. Each one gives the idea, then what it means in practice. When they conflict, accessibility comes first.
 
 ## Purpose
 
 Give everything a reason to exist.
+
+<PrinciplePicture name="Purpose" />
 
 Know what people came to do, and let everything on the screen serve that.
 
@@ -42,44 +44,11 @@ Know what people came to do, and let everything on the screen serve that.
   dontExample={<div style={{ display: 'flex', gap: 8 }}><Button variant="outline">No</Button><Button destructive>Yes</Button></div>}
 />
 
-## Trust
-
-Earn trust in every interaction.
-
-People give a product their time, their effort and their data, so treat all three with honesty and care.
-
-**In practice**
-
-- Progress reflects real work, and "Saved" appears only after the save finishes.
-- Act at once and offer Undo rather than asking "Are you sure?"; confirm only what can't be undone. See [Destructive actions](?path=/docs/guides-destructive-actions--docs).
-- A tour, an onboarding checklist or a multi-step form can be left, skipped or finished later, and Back, Cancel and Escape keep people's work.
-- Explain before the browser's prompt for the camera, location or notifications. See [Permission request](?path=/docs/patterns-permission-request--docs).
-- Make the private choice the default.
-
-<DoDontExample
-  doText="Act at once, and offer Undo."
-  doExample={<Source language="tsx" dark={false} code={"hide(project);\ntoast.undo({\n  title: 'Project archived',\n  commit: () => archive(project),\n  onUndo: () => show(project),\n});"} />}
-  dontText="Ask first for something that can be undone."
-  dontExample={<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>Archive this project? <Button variant="outline" size="sm">Cancel</Button><Button size="sm">Archive</Button></div>}
-/>
-
-<DoDontExample
-  doText="Report real progress."
-  doExample={<div style={{ inlineSize: 260 }}><Progress value={40} label="Uploading 4 of 10 files" /></div>}
-  dontText="Fill a bar on a timer."
-  dontExample={<Source language="tsx" dark={false} code={'useEffect(() => {\n  const t = setInterval(() =>\n    setValue((v) => Math.min(v + 10, 99)), 500);\n  return () => clearInterval(t);\n}, []);'} />}
-/>
-
-<DoDontExample
-  doText="Say why you ask, and make it optional when it is."
-  doExample={<div style={{ inlineSize: 260 }}><Field label="Phone" optional hint="For signing in if you lose your password."><Input type="tel" /></Field></div>}
-  dontText="Require details the task doesn't need."
-  dontExample={<div style={{ inlineSize: 260 }}><Field label="Phone" required><Input type="tel" /></Field></div>}
-/>
-
 ## Familiarity
 
 Build on what people already know.
+
+<PrinciplePicture name="Familiarity" />
 
 Use familiar patterns, and solve the same problem the same way everywhere.
 
@@ -101,6 +70,8 @@ Use familiar patterns, and solve the same problem the same way everywhere.
 
 Design for everyone from the start.
 
+<PrinciplePicture name="Inclusion" />
+
 People use different devices, inputs and abilities. Treat accessibility as a requirement, not an afterthought.
 
 **In practice**
@@ -121,6 +92,8 @@ People use different devices, inputs and abilities. Treat accessibility as a req
 ## Craft
 
 Care about every detail.
+
+<PrinciplePicture name="Craft" />
 
 People may never name the details, but they feel them. Let every detail add delight, never distraction.
 
