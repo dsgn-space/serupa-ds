@@ -178,7 +178,9 @@ if (D) {
   // 18 Dec 2026: 335 KB. Gemini's four 18 December reports, about 60 keyboard, focus and state fixes in some 25
   // components, took it to 332 KB; each line in size.mjs raised with them.
   const indexJs = esbuild.buildSync({ entryPoints: [path.join(PROJECT, 'dist', 'index.js')], bundle: true, minify: true, write: false, format: 'esm', external: ['react', 'react-dom', './material/icons.js', './material/named.js', './material/parts.js'], logLevel: 'silent' }).outputFiles[0].text;
-  t('index.js leaves the full icon set out (loaded on demand) and stays under 335 KB gzipped, minified', !indexJs.includes('"sports_cricket"') && zlib.gzipSync(indexJs).length < 335 * 1024, `${Math.round(zlib.gzipSync(indexJs).length / 1024)} KB`);
+  // 23 Dec 2026: 340 KB. Diki's design round took it to 335.0, and Illustration's pixel pictures, next, to 338; this
+  // stays a backstop.
+  t('index.js leaves the full icon set out (loaded on demand) and stays under 340 KB gzipped, minified', !indexJs.includes('"sports_cricket"') && zlib.gzipSync(indexJs).length < 340 * 1024, `${Math.round(zlib.gzipSync(indexJs).length / 1024)} KB`);
   // Tree-shaking: a bundler keeps only what a project imports. Every component is made by named()
   // with a /* @__PURE__ */ mark and nothing else runs at the top of a module, so Divider alone is a few hundred bytes.
   const alone = (name) => zlib.gzipSync(esbuild.buildSync({ stdin: { contents: `import { ${name} } from './dist/index.js'; console.log(${name});`, resolveDir: PROJECT }, bundle: true, minify: true, write: false, format: 'esm', external: ['react', 'react-dom', './material/icons.js', './material/named.js', './material/parts.js'], logLevel: 'silent' }).outputFiles[0].contents).length;

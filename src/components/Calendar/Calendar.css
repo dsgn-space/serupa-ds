@@ -6,11 +6,12 @@
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-calendar {
-  /* Seven days fit a narrow screen with large text (320px at 125%, GR71): a day shrinks to a seventh of the screen
+  /* Seven days fit a narrow screen with large text (320px at 125%, GR71), and the grid never passes its box (below): a day shrinks to a seventh of the screen
      less a gutter for the page and a popover's padding, never past the day size. It snaps down to a whole pixel (178): a
      seventh of the screen is a fraction (37.14px at 320px), which blurs the day circles' and the range band's edges
      and leaves the columns a hair apart. */
   --srp-cal-day: min(var(--calendar-day-size, var(--control-height-md)), round(down, calc((100vw - var(--spacing-12) - var(--srp-cal-weeks, var(--spacing-0))) / 7), var(--border-width-1)));   /* stylelint-disable-line serupa/no-raw-value -- the screen's width and a week's seven days: no token measures either */
+  --srp-cal-week: calc(7 * var(--srp-cal-day) + var(--srp-cal-weeks, var(--spacing-0)));   /* stylelint-disable-line serupa/no-raw-value -- a week's seven days: a count, not a length */
   /* Space between the weeks, so the rows read apart and a range is a band per week. */
   --srp-cal-row-gap: var(--calendar-row-gap, var(--spacing-1));
   display: inline-flex; flex-direction: column; gap: var(--calendar-gap, var(--spacing-2)); max-inline-size: var(--sizing-full);
@@ -38,8 +39,20 @@
 @supports (-webkit-touch-callout: none) { .srp-calendar__menu { font-size: var(--text-base); } }
 .srp-calendar__menu:focus { outline: none; }
 .srp-calendar__menu:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
-.srp-calendar__grid { border-collapse: collapse; border-spacing: var(--spacing-0); }
-.srp-calendar__grid th { width: var(--srp-cal-day); height: var(--srp-cal-day); padding: var(--spacing-0); color: var(--calendar-weekday-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); text-align: center; }
+/* The calendar is a week wide, seven days and the week numbers, or as wide as its box when that's narrower (a card on a
+   phone), where the columns share what there is and the days keep their height. An empty line sets that width, not the
+   table: a fixed-layout table's own can't shrink, and WebKit sizes a box around one less its border spacing. The most it
+   takes is a multiple of seven pixels, so each day is a whole number of them (178). A column that stretches what's in it
+   leaves the calendar its own width. The empty line comes last: first, a calendar in a line of text would hang from it,
+   a line's height too low. */
+.srp-calendar { inline-size: fit-content; max-inline-size: round(down, var(--sizing-full), calc(7 * var(--border-width-1))); }   /* stylelint-disable-line serupa/no-raw-value -- a week's seven days: a count, not a length */
+.srp-calendar::after {
+  content: ""; width: var(--srp-cal-week);
+  max-width: var(--sizing-full); margin-block-start: calc(var(--spacing-0) - var(--calendar-gap, var(--spacing-2)));
+}
+.srp-calendar__grid { width: var(--sizing-full); max-width: var(--srp-cal-week); table-layout: fixed; border-collapse: collapse; border-spacing: var(--spacing-0); }
+.srp-calendar__header:has(> .srp-calendar__menus) ~ .srp-calendar__grid { width: var(--spacing-0); min-width: var(--sizing-full); max-width: none; }   /* the month and year menus can be wider than a week: the days spread under them, and set no width of their own */
+.srp-calendar__grid th { height: var(--srp-cal-day); padding: var(--spacing-0); color: var(--calendar-weekday-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); text-align: center; white-space: nowrap; }
 .srp-calendar__grid td { padding: var(--spacing-0); text-align: center; }
 .srp-calendar__grid tbody tr + tr td { padding-block-start: var(--srp-cal-row-gap); }
 /* The heading (Calendar.tsx): the month and year as a button that opens the year's months, and there the year, which
@@ -59,10 +72,8 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 /* The months or years: three by four, the size of the weekday row and six weeks with their gaps. Each is a day tall,
    with the rest of the height as space between the rows, not as taller cells. */
 .srp-calendar__periods {
-  --srp-cal-periods-w: calc(7 * var(--srp-cal-day));   /* stylelint-disable-line serupa/no-raw-value -- a week's seven days: a count, not a length */
   --srp-cal-periods-h: calc(7 * var(--srp-cal-day) + 5 * var(--srp-cal-row-gap));   /* stylelint-disable-line serupa/no-raw-value -- the weekday row and six weeks, with the five gaps between them: counts */
-  /* min-width too: WebKit sizes the calendar around a fixed-layout table less its border spacing (208px for 224px). */
-  width: var(--srp-cal-periods-w); min-width: var(--srp-cal-periods-w); height: var(--srp-cal-periods-h);
+  width: var(--sizing-full); max-width: var(--srp-cal-week); height: var(--srp-cal-periods-h);
   border-collapse: separate; border-spacing: var(--spacing-1); table-layout: fixed;
 }
 .srp-calendar__periods td { padding: var(--spacing-0); }
@@ -85,7 +96,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 .srp-calendar__grid .srp-calendar__week { width: var(--srp-cal-weeks); color: var(--calendar-week-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-normal); font-variant-numeric: tabular-nums; text-align: center; }
 .srp-calendar__grid tbody tr + tr th.srp-calendar__week { padding-block-start: var(--srp-cal-row-gap); }
 .srp-calendar__day {
-  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: var(--srp-cal-day); height: var(--srp-cal-day);
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: var(--sizing-full); height: var(--srp-cal-day);
   margin: var(--spacing-0); padding: var(--spacing-0); border: var(--spacing-0); border-radius: var(--calendar-day-radius, var(--radius-control));
   background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: var(--cursor-interactive); touch-action: manipulation;
 }
@@ -93,7 +104,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 .srp-calendar__day:active:not([aria-disabled="true"], [data-selected], .srp-calendar__day--in-range) { background: var(--calendar-day-bg-pressed, var(--fill)); }
 .srp-calendar__day:focus { outline: none; }
 .srp-calendar__day:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
-.srp-calendar__day:where([data-outside]) { color: var(--calendar-outside-color, var(--fg-secondary)); }
+.srp-calendar__day:where([data-outside]) { color: var(--calendar-outside-color, var(--fg-tertiary)); }   /* under 4.5:1, 3:1 or more: Diki's choice, as the days beside the month step back */
 @media (hover: hover) { .srp-calendar__day:where([data-outside]):hover:not([aria-disabled="true"]) { color: var(--calendar-outside-color-hover, var(--fg)); } }   /* muted text would drop under 4.5:1 on the hover fill */
 .srp-calendar__day:where([data-today]) { color: var(--calendar-today-color, var(--fg-accent)); font-weight: var(--calendar-today-weight, var(--font-normal)); }
 /* Today is set apart by its color alone, as Diki decided: no dot, no underline. aria-current="date" names it to a screen
@@ -114,33 +125,37 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 .srp-calendar__day:focus-visible { position: relative; z-index: var(--z-10); }
 @media (hover: hover) { .srp-calendar__day--in-range:hover:not([aria-disabled="true"]) { background: var(--calendar-range-bg, var(--accent-subtle)); color: var(--calendar-range-color, var(--fg)); } }
 @media (forced-colors: active) { .srp-calendar__day:where([data-selected]), .srp-calendar__period:where([data-selected]) { background: Highlight; color: HighlightText; forced-color-adjust: none; } .srp-calendar__day:where([data-today]), .srp-calendar__period:where([data-today]) { text-decoration: underline; } .srp-calendar__day--in-range { border: var(--border-width-1) dashed Highlight; } }
-/* Presets (RU11): shortcuts in a column after the days, past a divider, each a button as tall as a day. The one the
-   value matches is pressed and filled like a range; one that can't be picked is faded. On a narrow screen they wrap
-   in rows under the days. */
-.srp-calendar--presets { display: inline-grid; grid-template-columns: auto auto; grid-template-areas: "header presets" "grid presets"; column-gap: var(--spacing-4); align-items: start; }
+/* Presets (RU11): shortcuts in a column after the days, past a divider, each with an outline toggle's look. The one the
+   value matches is pressed: brand text and edge on the brand tint. One that can't be picked is faded. On a narrow screen
+   they wrap in rows under the days. */
+.srp-calendar--presets { display: inline-grid; grid-template-columns: minmax(0, auto) auto; grid-template-areas: "header presets" "grid presets"; column-gap: var(--spacing-4); align-items: start; }
+.srp-calendar--presets::after { grid-area: header; margin: var(--spacing-0); }
 .srp-calendar--presets > .srp-calendar__header { grid-area: header; }
 .srp-calendar--presets > .srp-calendar__grid { grid-area: grid; }
 .srp-calendar--presets > .srp-calendar__presets { grid-area: presets; }
-.srp-calendar__presets { display: flex; flex-direction: column; gap: var(--spacing-1); padding-inline-start: var(--spacing-4); border-inline-start: var(--border-width-1) solid var(--calendar-presets-border, var(--separator)); }
+.srp-calendar__presets { display: flex; flex-direction: column; gap: var(--spacing-2); padding-inline-start: var(--spacing-4); border-inline-start: var(--border-width-1) solid var(--calendar-presets-border, var(--separator)); }
 .srp-calendar__preset {
-  display: inline-flex; align-items: center; box-sizing: border-box; min-height: var(--srp-cal-day, var(--calendar-day-size, var(--control-height-md)));
-  margin: var(--spacing-0); padding: var(--spacing-0) var(--spacing-3); border: var(--spacing-0); border-radius: var(--calendar-day-radius, var(--radius-control));
-  background: transparent; color: inherit; font: inherit; text-align: start; white-space: nowrap; cursor: var(--cursor-interactive); touch-action: manipulation;
+  display: inline-flex; align-items: center; box-sizing: border-box; min-height: var(--control-height-md); max-width: var(--sizing-full);
+  margin: var(--spacing-0); padding: var(--spacing-0) var(--spacing-3); border: var(--border-width-1) solid var(--calendar-preset-border, var(--border)); border-radius: var(--calendar-day-radius, var(--radius-control));
+  background: var(--calendar-preset-bg, var(--fill-quaternary)); color: inherit; font: inherit; font-weight: var(--font-medium); text-align: start; white-space: nowrap; cursor: var(--cursor-interactive); touch-action: manipulation;
 }
 @media (hover: hover) { .srp-calendar__preset:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--fill-secondary)); } }
 /* Hover and press fade at motion-hover, as on every control that stays put (foundations.md, Motion). */
-.srp-calendar__preset { transition: background-color var(--motion-hover) var(--ease-move); }
+.srp-calendar__preset { transition: background-color var(--motion-hover) var(--ease-move), border-color var(--motion-hover) var(--ease-move); }
 @media (prefers-reduced-motion: reduce) { .srp-calendar__preset, .srp-calendar__heading { transition: none; } }
 .srp-calendar__preset:active:not([aria-disabled="true"], [aria-pressed="true"]) { background: var(--calendar-day-bg-pressed, var(--fill)); }
 .srp-calendar__preset:focus { outline: none; }
 .srp-calendar__preset:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
-.srp-calendar__preset[aria-pressed="true"] { background: var(--calendar-range-bg, var(--accent-subtle)); color: var(--calendar-range-color, var(--fg)); font-weight: var(--font-medium); }
-@media (hover: hover) { .srp-calendar__preset[aria-pressed="true"]:hover { background: var(--calendar-range-bg, var(--accent-subtle)); } }
-.srp-calendar__preset[aria-disabled="true"] { color: var(--calendar-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
+.srp-calendar__preset[aria-pressed="true"] { background: var(--calendar-preset-bg-active, var(--accent-subtle)); color: var(--calendar-preset-text-active, var(--fg-accent)); border-color: var(--calendar-preset-border-active, var(--fg-accent)); }
+@media (hover: hover) { .srp-calendar__preset[aria-pressed="true"]:hover:not([aria-disabled="true"]) { background: var(--calendar-preset-bg-active, var(--accent-subtle)); } }
+.srp-calendar__preset[aria-disabled="true"] { color: var(--calendar-text-disabled, var(--fg-tertiary)); border-color: var(--calendar-preset-border-disabled, var(--border-subtle)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-calendar__preset[aria-disabled="true"] { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 @media (max-width: 639.98px) {
-  .srp-calendar--presets { display: inline-flex; }
-  .srp-calendar__presets { flex-direction: row; flex-wrap: wrap; padding-inline-start: var(--spacing-0); padding-block-start: var(--spacing-2); border-inline-start: var(--spacing-0); border-block-start: var(--border-width-1) solid var(--calendar-presets-border, var(--separator)); }
+  .srp-calendar--presets { display: inline-flex; align-items: stretch; }
+  .srp-calendar--presets::after { margin-block-start: calc(var(--spacing-0) - var(--calendar-gap, var(--spacing-2))); }
+  /* The days set the calendar's width and the shortcuts wrap to it, rather than a long row of them widening it. */
+  .srp-calendar--presets > .srp-calendar__presets { width: var(--spacing-0); min-width: var(--sizing-full); box-sizing: border-box; }
+  .srp-calendar__presets { flex-direction: row; flex-wrap: wrap; padding-inline-start: var(--spacing-0); padding-block-start: var(--spacing-3); border-inline-start: var(--spacing-0); border-block-start: var(--border-width-1) solid var(--calendar-presets-border, var(--separator)); }
 }
 @media (forced-colors: active) { .srp-calendar__preset[aria-pressed="true"] { border: var(--border-width-1) solid Highlight; } }
 }

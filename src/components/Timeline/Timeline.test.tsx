@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, contrast, css, lowContrast } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, lowContrast } from '../../../tools/test/vitest/helpers';
 import { Skeleton } from '../Skeleton/Skeleton';
 import { Timeline, TimelineItem } from './Timeline';
 
@@ -59,13 +59,13 @@ describe('Timeline', () => {
     expect(Math.round(rect(q(el('a'), '.srp-timeline__rail')).bottom)).toBe(Math.round(rect(el('b')).top));
   });
 
-  test('tone colors the dot, or tints an icon\'s circle; unknown values fall back to neutral', async () => {
+  test('tone colors the dot, or fills an icon\'s circle; unknown values fall back to neutral', async () => {
     await render(<Timeline><TimelineItem id="s" title="S" tone="danger" /><TimelineItem id="n" title="N" tone={'bogus' as 'info'} /><TimelineItem id="ic" title="I" icon="check" tone="success" /></Timeline>);
     const dot = (id: string) => getComputedStyle(q(el(id), '.srp-timeline__marker'), '::before').backgroundColor;
     expect([el('s').classList.contains('srp-timeline__item--danger'), el('n').classList.contains('srp-timeline__item--neutral')]).toEqual([true, true]);
     expect(dot('s')).not.toBe(dot('n'));
     const ic = q(el('ic'), '.srp-timeline__marker');
-    expect([getComputedStyle(ic, '::before').content, q(ic, '.srp-icon') !== null, css(ic).backgroundColor !== 'rgba(0, 0, 0, 0)']).toEqual(['none', true, true]);
+    expect([getComputedStyle(ic, '::before').content, q(ic, '.srp-icon') !== null, css(ic).backgroundColor, css(ic).color]).toEqual(['none', true, color('var(--success)'), color('var(--white)')]);
   });
 
   test('align="alternate": from 768px up the rail is centered and bodies take turns; narrower they stay on one side', async () => {
@@ -96,8 +96,9 @@ describe('Timeline', () => {
     }
   });
 
-  test('an icon reads 3:1 on its circle, for every status in every theme', async () => {
-    const all = ['neutral', 'primary', 'success', 'warning', 'danger', 'info'] as const;
+  // White on the bright warning and info fills is 2.15:1 and 2.77:1: Diki's choice (23 December 2026), as on their Badge.
+  test('an icon reads 3:1 on its filled circle, for every status in every theme but the bright warning and info', async () => {
+    const all = ['neutral', 'primary', 'success', 'danger'] as const;
     await render(<Timeline>{all.map((st) => <TimelineItem key={st} id={'i-' + st} title={st} icon="check" tone={st} />)}</Timeline>);
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);

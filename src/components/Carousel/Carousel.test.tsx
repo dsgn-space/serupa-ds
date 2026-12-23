@@ -177,6 +177,7 @@ describe('Carousel', () => {
     await render(<App />);
     expect(state('car')).toEqual({ index: 0, shown: 0, active: 0, inert: '0111', hidden: '0111', dots: 'C0 --1 --1 --1', prev: true, next: false });
     expect(getComputedStyle(arrow('car', 'prev')).visibility).toBe('hidden');
+    expect(arrow('car', 'next').className).toContain('srp-btn--outline');
   });
 
   test('next moves one slide at a time and hides at the last slide (no loop); previous goes back, and a dot goes to its slide', async () => {

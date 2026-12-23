@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------
-   Carousel: one slide at a time across the full width, with 12px corners. Round secondary previous and next
+   Carousel: one slide at a time across the full width, with 12px corners. Round outline previous and next
    buttons sit over the sides, 8px in, with shadow-sm; the dots sit centered 12px below: 8px circles in
    border-control, the current one primary and 24px wide, each in a 24px target. The slides sit in a native
    scroll container that snaps to each one, its scroll bar hidden; the buttons and dots scroll it smoothly (at once

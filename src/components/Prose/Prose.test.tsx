@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { THEMES, contrast, css } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, css, linesDrawnTwice } from '../../../tools/test/vitest/helpers';
 import { Prose } from './Prose';
 import { Kbd } from '../Kbd';
 import { Pagination } from '../Pagination';
@@ -116,4 +116,10 @@ describe('Prose', () => {
     expect(look(el('in'))).toEqual(look(el('out')));
     expect(parseFloat(css(el('in').children[1] as HTMLElement).marginTop)).toBe(16);   // still spaced from the paragraph before it
   });
+});
+
+test('tables: a column marked align="right" or "center" keeps it, and each line is drawn once', async () => {
+  await render(<Prose dangerouslySetInnerHTML={{ __html: '<table id="num"><tr><th>Plan</th><th align="center">Seats</th><th align="right">Price</th></tr><tr><td>Team</td><td align="center">25</td><td align="right">$12</td></tr></table>' }} />);
+  for (const r of el('num').querySelectorAll('tr')) expect([...r.children].map((c) => css(c).textAlign)).toEqual(['start', 'center', 'end']);
+  expect(linesDrawnTwice(el('num'))).toEqual([]);
 });

@@ -3,7 +3,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import { render as draw } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, contrast, css, color, press } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, css, color, linesDrawnTwice, press } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { EventCalendar, type CalendarEvent } from './EventCalendar';
@@ -724,4 +724,16 @@ describe('EventCalendar: the 19 December audit', () => {
     await expect.poll(heading).toBe('April 2025');
     await expect.poll(() => document.activeElement === button() && button().closest('td')?.dataset.date).toBe('2025-04-04');
   });
+});
+
+test('the lines between days are border-subtle, each drawn once, in the month and in the hours', async () => {
+  for (const view of ['month', 'week'] as const) {
+    const r = await render(<EventCalendar events={[]} defaultMonth={MARCH} defaultView={view} />);
+    const grid = page.getByRole('grid').element(), days = [...grid.querySelectorAll('[role="gridcell"]')];
+    expect(linesDrawnTwice(grid), view).toEqual([]);
+    expect([css(days[1]!).borderInlineEndWidth, css(days[1]!).borderInlineEndColor], view).toEqual(['1px', color('var(--border-subtle)')]);
+    // The month closes its own frame; in the hours the box round them does, so the last day adds none beside it.
+    expect(css(days[6]!).borderInlineEndWidth, view).toBe(view === 'month' ? '1px' : '0px');
+    await r.unmount();
+  }
 });

@@ -161,7 +161,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
                   </article>
                 );
               })}
-              {list.length > shown ? <div><Button variant="secondary" onClick={more}>Show more reviews</Button></div> : null}
+              {list.length > shown ? <div><Button variant="outline" onClick={more}>Show more reviews</Button></div> : null}
             </section>
           </div>
           </>)}

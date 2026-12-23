@@ -98,11 +98,37 @@ describe('StatusTracker', () => {
 
   test('pointing at a bar shows its day in the caption', async () => {
     await render(<Days />);
-    // The ring round the day pointed at has its own color: recoloring the caption leaves it alone.
-    bar(47).parentElement!.style.setProperty('--status-tracker-text', 'rgb(1, 2, 3)');
     await userEvent.hover(bar(47));
-    expect(css(bar(47)).boxShadow).not.toContain('rgb(1, 2, 3)');
     await expect.element(page.getByText('Sep 25, 2026: Down. Outage, 42 minutes', { exact: true })).toBeVisible();
+  });
+
+  test('the day pointed at or focused keeps its color, with no edge of its own, and every other bar fades', async () => {
+    await render(<Days />);
+    const look = () => [47, 20, 0, 89].map((i) => css(bar(i)).opacity);
+    await userEvent.hover(bar(47));
+    await expect.poll(look).toEqual(['1', '0.3', '0.3', '0.3']);
+    expect(css(bar(47)).boxShadow).toBe('none');
+    await userEvent.unhover(bar(47));
+    await expect.poll(look).toEqual(['1', '1', '1', '1']);
+    bar(20).focus();
+    await expect.poll(look).toEqual(['0.3', '1', '0.3', '0.3']);
+  });
+
+  test('a day without data darkens while it is shown (lightens in dark mode), and no other bar changes', async () => {
+    await render(<Days />);
+    const rest = css(bar(0)).backgroundColor;
+    await userEvent.hover(bar(0));
+    await expect.poll(() => css(bar(0)).backgroundColor).toBe(color('var(--fg-tertiary)'));
+    expect(rest).toBe(color('var(--fill)'));
+    expect([1, 20, 47, 89].map((i) => css(bar(i)).opacity)).toEqual(['1', '1', '1', '1']);
+  });
+
+  test('the focused day has a 1px ring tight against the bar, in front of the bars beside it', async () => {
+    await render(<><button>before</button><Days /></>);
+    await userEvent.click(page.getByRole('button', { name: 'before' }));
+    await userEvent.tab();
+    const s = css(bar(89));
+    expect([s.outlineStyle, s.outlineWidth, s.outlineOffset, s.outlineColor, Number(s.zIndex) > 0]).toEqual(['solid', '1px', '0px', color('var(--fg-accent)'), true]);
   });
 
   test('states differ by shape, not color alone: down is half as tall, degraded striped, no data a light fill', async () => {

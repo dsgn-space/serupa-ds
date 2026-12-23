@@ -40,13 +40,13 @@ const toDate = (d: Date | string) => {
 
 const wordOf = (L: typeof words, s: StatusState) => (s === 'up' ? L.statusUp : s === 'degraded' ? L.statusDegraded : s === 'down' ? L.statusDown : L.statusNone);
 
-// The bars, each named in words. Memoized: pointing at a day changes only the caption, so the 90 bars and their names
+// A bar, named in words. Memoized: pointing at a day changes only it, the one before and the caption, so the 90 bars
 // aren't drawn again on every move of the pointer, nor when a parent renders with the same days.
-const Bars = /* @__PURE__ */ React.memo(function Bars(p: { days: StatusDay[]; current: number; say: (d: StatusDay) => string; on: (i: number, focus: boolean) => void }) {
-  return p.days.map((d, i) => (
-    <li key={i} className="srp-status-tracker__day" data-state={d.state} aria-label={p.say(d)} {...{ tabIndex: i === p.current ? 0 : -1 }}
-      onFocus={() => p.on(i, true)} onMouseEnter={() => p.on(i, false)} />
-  ));
+const Bar = /* @__PURE__ */ React.memo(function Bar(p: { i: number; day: StatusDay; say: (d: StatusDay) => string; tab: 0 | -1; shown: boolean; on: (i: number, focus: boolean) => void }) {
+  return (
+    <li className="srp-status-tracker__day" data-state={p.day.state} data-shown={p.shown ? '' : undefined} aria-label={p.say(p.day)} {...{ tabIndex: p.tab }}
+      onFocus={() => p.on(p.i, true)} onMouseEnter={() => p.on(p.i, false)} />
+  );
 });
 
 function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAttributes<HTMLDivElement>) {
@@ -99,18 +99,18 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
     const el = list.current;
     if (el && el.scrollWidth - el.clientWidth > 1) el.scrollLeft = isRtl(el) ? -el.scrollWidth : el.scrollWidth;
   }, [days.length]);
-  // The bars read the latest setAt through this, so Bars' props stay the same while only the pointed day changes.
+  // The bars read the latest setAt through this, so their props stay the same while only the pointed day changes.
   const live = useLatest(setAt);
   const on = React.useCallback((i: number, focus: boolean) => { if (focus) live.current(i); setShown(i); }, [live]);
-  const caption = shown != null && days[shown] ? say(days[shown]) : null;
+  const day = shown != null ? days[shown] : undefined;
   return (
     <div {...rest} ref={(n) => setRef(ref, n)} className={cn('srp-status-tracker', props.className)} data-component="status-tracker">
       {/* One tab stop for the days (roving tabindex, as Table's and CodeBlock's scroll areas spread theirs): the keys
           move focus between the list's own items, so the list takes them. */}
-      <ol className="srp-status-tracker__days" role="list" ref={list} aria-label={props.label} {...listEvents}>
-        <Bars days={days} current={current} say={say} on={on} />
+      <ol className="srp-status-tracker__days" role="list" ref={list} aria-label={props.label} data-fade={day && day.state !== 'none' ? '' : undefined} {...listEvents}>
+        {days.map((d, i) => <Bar key={i} i={i} day={d} say={say} tab={i === current ? 0 : -1} shown={i === shown} on={on} />)}
       </ol>
-      <div className="srp-status-tracker__caption" aria-hidden>{caption || ' '}</div>
+      <div className="srp-status-tracker__caption" aria-hidden>{(day && say(day)) || ' '}</div>
       {summary != null ? <p className="srp-status-tracker__summary">{summary}</p> : null}
       {props.legend !== false ? (
         <ul className="srp-status-tracker__legend" role="list">
@@ -122,9 +122,9 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
 }
 
 /* StatusTracker: a strip of bars, one a day, for uptime or job history. Each state differs by shape as well as color:
-   up a solid bar, degraded a striped one, down a short one, no data an outline. The strip is one tab stop: the arrow
+   up a solid bar, degraded a striped one, down a short one, no data a light one. The strip is one tab stop: the arrow
    keys, Home and End move between days, and the caption under it says the focused or pointed day in words ("Nov 3,
-   2026: Degraded. API slow"), as each bar's name does for screen readers. A summary line and a legend follow. */
+   2026: Degraded. API slow"), as each bar's name does for screen readers, while the other bars fade. A summary line and a legend follow. */
 /** A strip of day bars for uptime or job history, with each day in words and a summary.
  *  @beta New: its API may still change in a minor release. Take this tag off once it has shipped with its bug bash done (CONTRIBUTING.md). */
 export const StatusTracker = /* @__PURE__ */ named('StatusTracker', StatusTrackerRender);

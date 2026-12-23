@@ -4,12 +4,13 @@ import { Alert } from '../Alert/Alert';
 import { Button } from '../Button/Button';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl';
 import { Skeleton } from '../Skeleton/Skeleton';
+import { Schedule } from '../../material/outlined';
 import { Timeline, TimelineItem } from './Timeline';
 
 const events = <>
   <TimelineItem title="Order placed" time="12 Mar, 09:14" dateTime="2026-03-12T09:14" tone="primary" icon="shopping_cart">Two items, paid by card.</TimelineItem>
   <TimelineItem title="Payment confirmed" time="12 Mar, 09:15" dateTime="2026-03-12T09:15" tone="success" icon="check" />
-  <TimelineItem title="Delivery delayed" time="13 Mar, 18:40" dateTime="2026-03-13T18:40" tone="warning" icon="schedule">The courier missed the evening run. New estimate: 15 March.</TimelineItem>
+  <TimelineItem title="Delivery delayed" time="13 Mar, 18:40" dateTime="2026-03-13T18:40" tone="warning" icon={Schedule}>The courier missed the evening run. New estimate: 15 March.</TimelineItem>
   <TimelineItem title="Out for delivery" time="15 Mar, 08:02" dateTime="2026-03-15T08:02" />
 </>;
 
@@ -50,7 +51,7 @@ export const LongText: Story = {
   args: {
     children: <>
       <TimelineItem title="Order placed for delivery to the warehouse on the far side of town" time="12 Mar, 09:14" dateTime="2026-03-12T09:14" tone="primary" icon="shopping_cart">Two items, paid by card. Donaudampfschifffahrtsgesellschaftskapitänskajüte.</TimelineItem>
-      <TimelineItem title="Donaudampfschifffahrtsgesellschaftskapitänskajüte" time="13 Mar, 18:40" dateTime="2026-03-13T18:40" tone="warning" icon="schedule" />
+      <TimelineItem title="Donaudampfschifffahrtsgesellschaftskapitänskajüte" time="13 Mar, 18:40" dateTime="2026-03-13T18:40" tone="warning" icon={Schedule} />
     </>,
   },
   render: (args) => <div className="w-60"><Timeline {...args} /></div>,

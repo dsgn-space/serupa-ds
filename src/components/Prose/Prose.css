@@ -60,9 +60,11 @@
     direction: ltr; unicode-bidi: isolate; text-align: start;   /* code reads left to right in every script, so an rtl page doesn't turn run(); into ;()run (GR78) */
   }
   /* A wide table scrolls in its own box (display: block keeps its rows and cells for screen readers in current
-     browsers); its cells wrap long words. */
-  :scope :where(table) { display: block; max-inline-size: var(--sizing-full); overflow-x: auto; overscroll-behavior-x: contain; border-collapse: collapse; font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+     browsers); its cells wrap long words. Not collapsed: Safari paints a collapsed table's see-through lines twice, twice as dark. */
+  :scope :where(table) { display: block; max-inline-size: var(--sizing-full); overflow-x: auto; overscroll-behavior-x: contain; border-collapse: separate; border-spacing: var(--spacing-0); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
   :scope :where(th, td) { padding: var(--spacing-2) var(--spacing-3); border-bottom: var(--border-width-1) solid var(--prose-table-border, var(--separator)); text-align: start; vertical-align: top; font-variant-numeric: tabular-nums; }
+  :scope :where(th, td):where([align="right" i]) { text-align: end; }   /* a column of numbers, as Markdown's ---: writes it */
+  :scope :where(th, td):where([align="center" i]) { text-align: center; }
   :scope :where(th) { font-weight: var(--font-semibold); }
   /* A bare image never overflows the column. One that fails to load shows its alt text, muted and italic. */
   :scope :where(img, video, svg, canvas) { max-inline-size: var(--sizing-full); block-size: auto; }

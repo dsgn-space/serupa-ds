@@ -13,6 +13,15 @@ const text = (id: string) => el(id).querySelector('[id$="-text"]') as HTMLElemen
 const Narrow = ({ children }: { children: React.ReactNode }) => <div style={{ width: '200px', fontSize: '14px', lineHeight: '20px' }}>{children}</div>;
 
 describe('ShowMore', () => {
+  test('the toggle is the size of the text it opens and starts where it does, whatever that size is', async () => {
+    await render(<>{[14, 18].map((n) => <div key={n} style={{ width: 200, fontSize: n, lineHeight: 1.5 }}><ShowMore id={'z' + n} lines={2}>{LONG}</ShowMore></div>)}</>);
+    for (const n of [14, 18]) {
+      const b = el('z' + n).querySelector('button')!, words = document.createRange(); words.selectNodeContents(b);
+      expect([css(b).fontSize, Math.round(words.getBoundingClientRect().left - text('z' + n).getBoundingClientRect().left)]).toEqual([n + 'px', 0]);
+      expect(b.getBoundingClientRect().height).toBeGreaterThanOrEqual(24);
+    }
+  });
+
   test('renders a <div>; ref, className and other props reach it', async () => {
     const ref = React.createRef<HTMLDivElement>();
     await render(<ShowMore id="x" ref={ref} className="extra" data-x="y">Hello</ShowMore>);

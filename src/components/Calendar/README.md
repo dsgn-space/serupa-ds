@@ -49,7 +49,7 @@ Drawn from the `MonthYearPicker` story.
 - Always six weeks tall, so the layout doesn't jump between months. Days of the months before and after are muted and can be picked.
 - Today is in primary (its month and year in the pickers too), with `aria-current="date"`, in the same weight as the other days. The selected day is filled in primary. The weeks are 4px apart (`--calendar-row-gap`).
 - In a range (RangeCalendar, DateRangePicker), the days between the ends are one square band per week, and each end is rounded only on its outer side, where it joins the band.
-- With `presets`, a group of shortcut buttons named "Shortcuts" follows the days: beside them, or under them below 640px. The one the value matches is pressed (`aria-pressed`), and one whose day can't be picked is disabled.
+- With `presets`, a group of shortcut buttons named "Shortcuts" follows the days: beside them, or under them below 640px, where they wrap to the days' width. They look like outline toggles, and the one the value matches is pressed (`aria-pressed`): brand text and edge on the brand tint. They stay shortcuts, so pressing it again keeps the date, and one whose day can't be picked is disabled.
 - The heading ("March 2025") is a button: it opens the year's months, three by four, and their heading ("2025") opens twelve years. Pick a year for its months, and a month for its days: a date of birth in 1990 is four clicks from today. The previous and next buttons turn a year, or twelve years, there. Focus keeps its day of the month (the 17th in August to the 17th in the month picked). The months and years keep the days' size, so the calendar doesn't jump. Not in DateRangePicker's two months side by side, which turn together, nor with `monthYearPicker`.
 - With `monthYearPicker`, the header shows a Month and a Year menu in place of the title, so people can jump years at once (a date of birth, an expiry). Years run from `min` to `max`, or from 100 years back to 10 ahead when unset; months outside `min` and `max` are disabled. Off by default.
 - Today follows the clock: a calendar left open past midnight moves today to the new day without needing a re-render.
@@ -66,7 +66,7 @@ Drawn from the `MonthYearPicker` story.
 - The heading button is named by the month it shows and described by what it does ("Choose a month", in the month grid "Choose a year"). The month and year grids are `role="grid"` too, named by the hidden title, which says "2025" or "2016–2027" as the view changes. Months are shown short and read in full ("March 2025").
 - Each day is named by its full date ("Monday, March 10, 2025"). The selected cell is `aria-selected`, today is `aria-current="date"`, and refused days are `aria-disabled` (in `fg-tertiary` and struck through).
 - Weekday headers show the short name, and screen readers read the full one ("Monday", from visually hidden text, and in `abbr`), since "Mon" or "M" is read letter by letter or not at all by some.
-- Text keeps 4.5:1 and the selected fill 3:1 in every theme (`Calendar.test.tsx`).
+- Text keeps 4.5:1 and the selected fill 3:1 in every theme (`Calendar.test.tsx`). Days of another month are the exception, on purpose: `fg-tertiary`, 3:1 or more, so the month shown stands out. Each reads at 4.5:1 in its own month, and under the pointer it's in full text.
 - In forced colors (Windows high contrast) the selected day is drawn in Highlight with HighlightText, exactly as set, so the browser's text backplate can't hide its number. The same goes for DatePicker's and DateRangePicker's pop-ups.
 
 ### Keyboard
@@ -122,10 +122,16 @@ Each is an optional override: set it on the page, a container or one calendar. T
 | `--calendar-menu-border` | `border` | The Month and Year menus' border (`monthYearPicker`). |
 | `--calendar-menu-bg` | `fill-quaternary` | The Month and Year menus' fill (`monthYearPicker`). |
 | `--calendar-presets-border` | `separator` | The line between the days and the `presets` shortcuts. |
+| `--calendar-preset-bg` | `fill-quaternary` | A shortcut at rest. |
+| `--calendar-preset-border` | `border` | A shortcut's edge. |
+| `--calendar-preset-bg-active` | `accent-subtle` | The shortcut the value matches. |
+| `--calendar-preset-border-active` | `fg-accent` | Its edge. |
+| `--calendar-preset-text-active` | `fg-accent` | Its text. |
+| `--calendar-preset-border-disabled` | `border-subtle` | The edge of a shortcut that can't be picked. |
 | `--calendar-weekday-color` | `fg-secondary` | The weekday names (4.5:1 on surface). |
 | `--calendar-week-color` | `fg-secondary` | The week numbers, with weekNumbers (4.5:1 on surface). |
 | `--calendar-day-color` | `fg` | Days of the shown month. |
-| `--calendar-outside-color` | `fg-secondary` | Days of the months before and after. |
+| `--calendar-outside-color` | `fg-tertiary` | Days of the months before and after: 3:1 or more on surface, below 4.5:1 on purpose, so the month shown stands out. |
 | `--calendar-outside-color-hover` | `fg` | A day of the months before and after, under the pointer: full text, so it keeps 4.5:1 on the hover fill. |
 | `--calendar-day-bg-hover` | `fill-secondary` | A day or preset under the pointer, as Pagination's pages. |
 | `--calendar-day-bg-pressed` | `fill` | A day while it's pressed, one step past hover. |

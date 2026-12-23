@@ -15,6 +15,7 @@ import { NumberInput } from '../components/NumberInput/NumberInput';
 import { Combobox } from '../components/Combobox/Combobox';
 import { DatePicker } from '../components/DatePicker/DatePicker';
 import { TimePicker } from '../components/TimePicker/TimePicker';
+import { Attachment } from '../components/Attachment/Attachment';
 import { Button } from '../components/Button/Button';
 import { ButtonGroup } from '../components/ButtonGroup/ButtonGroup';
 import { IconButton } from '../components/IconButton/IconButton';
@@ -309,5 +310,17 @@ describe('a row under a finger that starts a scroll', () => {
       await expect.poll(() => item.closest('[role="menu"]')!.getAnimations().length).toBe(0);
       expect(await look(item), 'Menu').toEqual([true, true]);
     }));
+  });
+});
+
+test('Attachment: Try again and Remove stand together, and on a touch screen each takes a press 28px wide or more', async () => {
+  await render(<div style={{ width: 400, padding: 40 }}><Attachment name="Pitch.pptx" error onRetry={() => {}} onRemove={() => {}} /></div>);
+  const buttons = [...document.querySelectorAll<HTMLElement>('[data-component=attachment] button')], [retry, remove] = buttons.map((b) => b.getBoundingClientRect());
+  expect(Math.round(remove!.left - retry!.right)).toBe(0);
+  await coarsePointer((active) => {
+    if (!active) return;
+    const y = retry!.top + retry!.height / 2, xs = Array.from({ length: 100 }, (_, i) => Math.floor(retry!.left) - 20 + i + 0.5);
+    const takes = buttons.map((b) => xs.filter((x) => document.elementFromPoint(x, y)?.closest('button') === b).length);
+    expect(Math.min(...takes)).toBeGreaterThanOrEqual(28);
   });
 });

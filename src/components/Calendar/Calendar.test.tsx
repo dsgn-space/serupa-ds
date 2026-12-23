@@ -503,9 +503,9 @@ describe('Calendar weekday headers in Arabic, Persian, Hebrew and Thai (GR6)', (
       // The week, edge to edge, leaves a 3rem gutter (60px here) for the page's and a popover's padding.
       const week = Math.max(...days.map((d) => d.getBoundingClientRect().right)) - Math.min(...days.map((d) => d.getBoundingClientRect().left));
       expect([week <= 320 - 60 + 1, Math.min(...days.map((d) => d.getBoundingClientRect().width)) >= 24]).toEqual([true, true]);
-      // Each day a whole pixel wide (178), not a seventh of the screen (37.14px), so the edges stay sharp. Chrome and
-      // Edge 123 and 124 have no round(): there the day keeps the unrounded size the CSS falls back to.
-      expect([...new Set(days.map((d) => d.getBoundingClientRect().width))]).toEqual([CSS.supports('width: round(down, 1px, 1px)') ? 37 : 37.140625]);
+      // Each day a whole pixel wide (178), not a seventh of its box (34.29px of 240), so the edges stay sharp. Chrome and
+      // Edge 123 and 124 have no round(): there a day is the seventh it comes to.
+      if (CSS.supports('width: round(down, 1px, 1px)')) expect([...new Set(days.map((d) => d.getBoundingClientRect().width))]).toEqual([34]);
     } finally { document.documentElement.style.fontSize = ''; await page.viewport(900, 700); }
   });
 });
@@ -624,6 +624,48 @@ describe('Calendar presets (RU11)', () => {
     expect(got).toEqual([iso(tomorrow)]);
     expect(btns[1]!.getAttribute('aria-pressed')).toBe('true');
     expect(document.querySelector(`#cp [data-date="${iso(tomorrow)}"]`)!.closest('td')!.getAttribute('aria-selected')).toBe('true');
+  });
+  test('the shortcut the value matches has brand text and edge on the tint; pressed again it keeps the date; two for the same day light only the first', async () => {
+    const got: string[] = [];
+    await render(<Calendar id="ct" locale="en-US" defaultValue={new Date(2025, 5, 15)} presets={[{ label: 'Launch', value: '2025-06-15' }, { label: 'Party', value: '2025-06-15' }, { label: 'Review', value: '2025-06-20' }]} onValueChange={(_d, { iso: s }) => got.push(s)} />);
+    const btns = [...document.querySelectorAll<HTMLElement>('#ct [role=group] button')];
+    expect(btns.map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false']);
+    expect(btns.map((b) => css(b).borderTopColor)).toEqual([color('var(--fg-accent)'), color('var(--border)'), color('var(--border)')]);
+    expect([css(btns[0]!).color, css(btns[0]!).backgroundColor]).toEqual([color('var(--fg-accent)'), color('var(--accent-subtle)')]);
+    await userEvent.click(btns[0]!);
+    expect([got.filter((s) => s !== '2025-06-15'), btns[0]!.getAttribute('aria-pressed')]).toEqual([[], 'true']);
+  });
+  test('it keeps its own width and starts at the top of its box: in a wide page, in a column that stretches, with the menus and with shortcuts', async () => {
+    const presets = [{ label: 'Launch', value: '2025-06-15' }];
+    await render(<div style={{ width: 800 }}>
+      <div><Calendar id="plain" locale="en-US" /></div>
+      <div><Calendar id="menus" locale="en-US" monthYearPicker /></div>
+      <div><Calendar id="short" locale="en-US" presets={presets} /></div>
+      <div style={{ display: 'flex', flexDirection: 'column' }}><Calendar id="column" locale="en-US" /></div>
+    </div>);
+    for (const id of ['plain', 'menus', 'short', 'column']) {
+      const box = document.getElementById(id)!, wide = (sel: string) => Math.round(box.querySelector(sel)!.getBoundingClientRect().width);
+      expect([id, Math.round(box.getBoundingClientRect().top - box.parentElement!.getBoundingClientRect().top)]).toEqual([id, 0]);
+      expect([id, wide('.srp-calendar__header')]).toEqual([id, wide('[role=grid]')]);
+      expect(wide('[role=grid]')).toBeLessThan(320);
+    }
+  });
+  test('a weekday name wider than a compact day stays on one line', async () => {
+    await render(<div data-density="compact"><Calendar id="dom" locale="pt-BR" /></div>);
+    const [heading] = document.querySelectorAll<HTMLElement>('#dom th'), day = document.querySelector('#dom td button')!;
+    expect(heading!.textContent).toContain('dom.');
+    expect(heading!.getBoundingClientRect().height).toBeLessThanOrEqual(day.getBoundingClientRect().height + 0.5);
+  });
+  test('on a phone the header is as wide as the days, the shortcuts wrap under them, and nothing runs past a padded box', async () => {
+    await page.viewport(375, 700);
+    try {
+      await render(<div id="pad" style={{ padding: 24, border: '1px solid' }}><Calendar id="ph" locale="en-US" weekNumbers defaultMonth={new Date(2025, 5, 1)} presets={['Start of term', 'Mid-term break', 'End of term'].map((label, i) => ({ label, value: '2025-06-1' + i }))} /></div>);
+      const wide = (sel: string) => Math.round(document.querySelector('#ph ' + sel)!.getBoundingClientRect().width);
+      expect([wide('.srp-calendar__header'), wide('[role=group]')]).toEqual([wide('[role=grid]'), wide('[role=grid]')]);
+      expect(wide('[role=grid]')).toBeLessThanOrEqual(document.getElementById('pad')!.clientWidth - 48);
+      const last = document.querySelectorAll('#ph [data-date]')[6]!.getBoundingClientRect().right;
+      expect(last).toBeLessThanOrEqual(document.querySelector('#ph [role=grid]')!.getBoundingClientRect().right + 0.5);
+    } finally { await page.viewport(900, 700); }
   });
   test('your own presets jump to their month; without presets there is no list', async () => {
     await render(<><Calendar id="co" locale="en-US" defaultMonth={new Date(2025, 0, 1)} presets={[{ label: 'Launch', value: '2025-06-15' }]} /><Calendar id="cn" locale="en-US" /></>);
