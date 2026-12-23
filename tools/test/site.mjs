@@ -1040,6 +1040,13 @@ for (const [from, to] of [['/', '/getting-started'], ['/components/button', '/co
 {
   const context = await b.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'light', reducedMotion: 'reduce' });
   const page = await context.newPage();
+  // Until it has loaded, the screen's frame has a document with nothing in it. On a busy machine the page sometimes looked
+  // into it then, and the whole page said "Something went wrong" (23 December 2026).
+  await page.addInitScript(() => {
+    const real = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'contentDocument').get, loaded = new WeakSet();
+    document.addEventListener('load', (e) => loaded.add(e.target), true);
+    Object.defineProperty(HTMLIFrameElement.prototype, 'contentDocument', { configurable: true, get() { return loaded.has(this) ? real.call(this) : new Document(); } });
+  });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   const on = () => page.evaluate(() => { const { radius, density, contrast, icons } = document.documentElement.dataset; return [radius, density, contrast, icons].join(); });
@@ -1050,26 +1057,28 @@ for (const [from, to] of [['/', '/getting-started'], ['/components/button', '/co
   })().then(() => '', (e) => String(e.message).split('\n')[0]);
   const chosen = went ? '' : await on(), WANT = 'sharp,compact,more,outline';
   t('/: the boxes change the roundness, density, contrast, icons and theme of the page', chosen === WANT && await page.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'blue-dark', went || chosen);
-  await page.locator('.site-screen').scrollIntoViewIfNeeded();
-  const framed = await page.frameLocator('.site-screen__page').locator('html[data-radius="sharp"][data-density="compact"][data-icons="outline"]').waitFor({ state: 'attached', timeout: 15000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
-  t('/: its screen takes the same settings', !framed, framed);
-  // The slot machine lands on another color, says its name, and Finish closes it with the focus back on its square.
-  const spin = page.getByRole('button', { name: 'Random color' });
-  await spin.click();
-  const machine = page.getByRole('dialog', { name: 'Random color' });
-  const name = await machine.getByRole('status').textContent({ timeout: 5000 }).catch((e) => String(e.message).split('\n')[0]);
-  const brand = await page.evaluate(() => document.documentElement.getAttribute('data-theme').replace(/-dark$/, ''));
-  t('/: the slot machine picks another color and says its name', brand !== 'blue' && name.toLowerCase() === brand, `the page is ${brand}, the machine says "${name}"`);
-  await machine.getByRole('button', { name: 'Finish' }).click();
-  const closed = await machine.waitFor({ state: 'hidden', timeout: 5000 }).then(() => spin.evaluate((e) => e === document.activeElement), () => false);
-  t('/: Finish closes the slot machine and gives the focus back', closed);
-  await press('Localization', '日本語');
-  const there = await page.waitForURL(`${base}/ja`, { timeout: 10000 }).then(() => ready(page, false)).then((x) => x || '', (e) => String(e.message).split('\n')[0]);
-  const kept = there ? '' : await on();
-  t('/: another language opens with the same settings', kept === WANT, there || kept);
-  await page.locator('.site-box--door').first().click();
-  const left = await page.waitForURL(`${base}/ja/foundations`, { timeout: 10000 }).then(() => page.waitForFunction(() => !document.querySelector('.site-home'), null, { timeout: 10000 })).then(() => on(), (e) => String(e.message).split('\n')[0]);
-  t('/: its settings stay on the front page', left === ',,,', left);
+  if (!went) {
+    await page.locator('.site-screen').scrollIntoViewIfNeeded();
+    const framed = await page.frameLocator('.site-screen__page').locator('html[data-radius="sharp"][data-density="compact"][data-icons="outline"]').waitFor({ state: 'attached', timeout: 15000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
+    t('/: its screen takes the same settings', !framed, framed);
+    // The slot machine lands on another color, says its name, and Finish closes it with the focus back on its square.
+    const spin = page.getByRole('button', { name: 'Random color' });
+    await spin.click();
+    const machine = page.getByRole('dialog', { name: 'Random color' });
+    const name = await machine.getByRole('status').textContent({ timeout: 5000 }).catch((e) => String(e.message).split('\n')[0]);
+    const brand = await page.evaluate(() => document.documentElement.getAttribute('data-theme').replace(/-dark$/, ''));
+    t('/: the slot machine picks another color and says its name', brand !== 'blue' && name.toLowerCase() === brand, `the page is ${brand}, the machine says "${name}"`);
+    await machine.getByRole('button', { name: 'Finish' }).click();
+    const closed = await machine.waitFor({ state: 'hidden', timeout: 5000 }).then(() => spin.evaluate((e) => e === document.activeElement), () => false);
+    t('/: Finish closes the slot machine and gives the focus back', closed);
+    await press('Localization', '日本語');
+    const there = await page.waitForURL(`${base}/ja`, { timeout: 10000 }).then(() => ready(page, false)).then((x) => x || '', (e) => String(e.message).split('\n')[0]);
+    const kept = there ? '' : await on();
+    t('/: another language opens with the same settings', kept === WANT, there || kept);
+    await page.locator('.site-box--door').first().click().catch(() => { /* the check below says so */ });
+    const left = await page.waitForURL(`${base}/ja/foundations`, { timeout: 10000 }).then(() => page.waitForFunction(() => !document.querySelector('.site-home'), null, { timeout: 10000 })).then(() => on(), (e) => String(e.message).split('\n')[0]);
+    t('/: its settings stay on the front page', left === ',,,', left);
+  }
   t('/: its boxes work with no error', !errors.length, errors.slice(0, 3).join(' | '));
   await context.close();
 }

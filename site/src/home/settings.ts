@@ -48,7 +48,13 @@ export function useFramed(settings: Settings) {
   const ref = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     const el = ref.current!;
-    const share = () => { for (const f of el.querySelectorAll('iframe')) if (f.contentDocument) put(f.contentDocument.documentElement, settings); };
+    // A frame that is only starting has a document with nothing in it yet: it takes the settings when it has loaded.
+    const share = () => {
+      for (const frame of el.querySelectorAll('iframe')) {
+        const root = frame.contentDocument?.documentElement as HTMLElement | null | undefined;
+        if (root) put(root, settings);
+      }
+    };
     share();
     el.addEventListener('load', share, true);
     return () => el.removeEventListener('load', share, true);
