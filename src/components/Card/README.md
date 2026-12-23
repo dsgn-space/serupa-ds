@@ -114,7 +114,7 @@ Children come after the description.
 
 ### CardBody and CardFooter
 
-`CardBody` holds the main content. `CardFooter` lays its children out in a wrapping row: `justify` is `'end'` (default), `'start'` or `'between'`. When the footer is narrower than 20rem (a card on a phone, or in a narrow column), each child takes the full row, one under the other, so each action gets a full-width tap target.
+`CardBody` holds the main content. `CardFooter` lays its children out in a wrapping row: `justify` is `'end'` (default), `'start'` or `'between'`. When the footer is narrower than 20rem (a card on a phone, or in a narrow column), each child takes the full row, one under the other, so each action gets a full-width tap target. A `'between'` footer doesn't stack: its first and last child stay at either end of one row (Back on one side, Skip and Next on the other), and the last wraps under the first, still at the end, only when they don't fit.
 
 ## Component tokens
 

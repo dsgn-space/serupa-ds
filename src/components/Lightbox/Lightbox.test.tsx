@@ -44,6 +44,7 @@ describe('Lightbox', () => {
     const onIndexChange = vi.fn<(i: number) => void>();
     await render(<Lightbox items={PHOTOS} defaultOpen onIndexChange={onIndexChange} />);
     await expect.element(prev()).toBeDisabled();
+    expect(prev().element().className).toContain('srp-btn--outline');
     await expect.element(page.getByText('First')).toBeVisible();
     await userEvent.click(next());
     expect([title(), described(), onIndexChange.mock.calls[0]![0]]).toEqual(['A green square', '2 of 3', 1]);

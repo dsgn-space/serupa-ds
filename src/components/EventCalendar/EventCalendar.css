@@ -16,13 +16,17 @@
 .srp-event-calendar__heading { flex: auto; margin: var(--spacing-0); font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-semibold); }
 /* Previous and Next point the way the month goes: in right-to-left text Icon turns the chevrons round itself. */
 
-.srp-event-calendar__grid { width: var(--sizing-full); table-layout: fixed; border-collapse: collapse; }
+/* Each line is drawn once, by the cell before it, and the first row and column close the grid: the lines are see-through,
+   so two over each other, or crossing, would read darker. */
+.srp-event-calendar__grid { width: var(--sizing-full); table-layout: fixed; border-collapse: separate; border-spacing: var(--spacing-0); }
 .srp-event-calendar__grid th { padding: var(--spacing-1) var(--spacing-2); font-weight: var(--font-medium); color: var(--event-calendar-muted, var(--fg-secondary)); text-align: start; }
 .srp-event-calendar__day {
   box-sizing: border-box; height: var(--event-calendar-day-height, var(--spacing-24)); padding: var(--spacing-1);
-  border: var(--border-width-1) solid var(--event-calendar-border, var(--separator)); vertical-align: top;
+  border: var(--spacing-0) solid var(--event-calendar-border, var(--border-subtle)); border-inline-end-width: var(--border-width-1); border-block-end-width: var(--border-width-1); vertical-align: top;
   background: var(--event-calendar-bg, var(--bg-raised)); --surface-behind: var(--event-calendar-bg, var(--bg-raised));
 }
+.srp-event-calendar__day:first-child { border-inline-start-width: var(--border-width-1); }
+.srp-event-calendar__grid :where(tbody tr:first-child) .srp-event-calendar__day { border-block-start-width: var(--border-width-1); }
 .srp-event-calendar__day:focus { outline: none; }
 .srp-event-calendar__day:focus-visible { outline: var(--focus-ring-width) solid var(--event-calendar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-event-calendar__date { display: block; padding-inline: var(--spacing-1); font-variant-numeric: tabular-nums; }
@@ -75,31 +79,33 @@
   --srp-evc-pin: calc(var(--srp-evc-row) * var(--srp-evc-all-day) + var(--spacing-1));
   max-height: var(--event-calendar-hours-max-height, var(--container-xl));
   overflow: auto; overscroll-behavior: contain;
-  border: var(--border-width-1) solid var(--event-calendar-border, var(--separator));
+  border: var(--border-width-1) solid var(--event-calendar-border, var(--border-subtle));
   background: var(--event-calendar-bg, var(--bg-raised)); --surface-behind: var(--event-calendar-bg, var(--bg-raised));
 }
-.srp-event-calendar__hours-grid { border-style: hidden; }
 /* A day is never narrower than --spacing-24, in rem, so larger text widens the week and the box scrolls sideways
    rather than cutting off an event's time. */
 .srp-event-calendar__hours-grid[data-days="7"] { --srp-evc-days: 7; min-width: calc(var(--spacing-16) + var(--spacing-24) * var(--srp-evc-days)); }
 .srp-event-calendar__hours-grid thead th, .srp-event-calendar__zone {
   position: sticky; top: var(--spacing-0); z-index: var(--z-20); box-sizing: border-box; height: var(--srp-evc-head);
-  background: var(--event-calendar-bg, var(--bg-raised)); --surface-behind: var(--event-calendar-bg, var(--bg-raised)); border-bottom: var(--border-width-1) solid var(--event-calendar-border, var(--separator));
+  background: var(--event-calendar-bg, var(--bg-raised)); --surface-behind: var(--event-calendar-bg, var(--bg-raised)); border-bottom: var(--border-width-1) solid var(--event-calendar-border, var(--border-subtle));
 }
 .srp-event-calendar__zone { width: var(--spacing-16); padding: var(--spacing-1); color: var(--event-calendar-muted, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); vertical-align: bottom; }
 .srp-event-calendar__head-date { font-variant-numeric: tabular-nums; color: var(--event-calendar-text, var(--fg)); font-weight: var(--font-semibold); }
 .srp-event-calendar__head:where([data-today]), .srp-event-calendar__head:where([data-today]) .srp-event-calendar__head-date { color: var(--event-calendar-today, var(--fg-accent)); }
-.srp-event-calendar__column { height: auto; padding: var(--spacing-0); }
-.srp-event-calendar__scale { padding: var(--spacing-0); vertical-align: top; border-inline-end: var(--border-width-1) solid var(--event-calendar-border, var(--separator)); }
+/* In the hours the box has the line round them: a day keeps only the one to the next day. */
+.srp-event-calendar__hours-grid .srp-event-calendar__column { height: auto; padding: var(--spacing-0); border-block-width: var(--spacing-0); }
+.srp-event-calendar__column:last-child { border-inline-end-width: var(--spacing-0); }
+.srp-event-calendar__scale { padding: var(--spacing-0); vertical-align: top; border-inline-end: var(--border-width-1) solid var(--event-calendar-border, var(--border-subtle)); }
 /* The all-day row, as tall in every day as the day with the most of them. */
 .srp-event-calendar__pinned {
   position: sticky; top: var(--srp-evc-head); z-index: var(--z-10); box-sizing: border-box; height: var(--srp-evc-pin); padding: var(--spacing-0\.5) var(--spacing-1);
-  background: var(--event-calendar-bg, var(--bg-raised)); --surface-behind: var(--event-calendar-bg, var(--bg-raised)); border-bottom: var(--border-width-1) solid var(--event-calendar-border, var(--separator));
+  background: var(--event-calendar-bg, var(--bg-raised)); --surface-behind: var(--event-calendar-bg, var(--bg-raised)); border-bottom: var(--border-width-1) solid var(--event-calendar-border, var(--border-subtle));
 }
 .srp-event-calendar__hours {
   position: relative; height: calc(var(--srp-evc-hour) * var(--srp-evc-hours));
   --srp-evc-hours: 24;
-  background-image: linear-gradient(to bottom, var(--event-calendar-border, var(--separator)) var(--border-width-1), transparent var(--border-width-1));
+  /* A line at the end of each hour, so the first doesn't double the one over the hours. */
+  background-image: linear-gradient(to top, var(--event-calendar-border, var(--border-subtle)) var(--border-width-1), transparent var(--border-width-1));
   background-size: var(--sizing-full) var(--srp-evc-hour);
 }
 .srp-event-calendar__scale .srp-event-calendar__hours { background-image: none; }

@@ -46,7 +46,7 @@ Drawn from the `Alternate` story.
 - Keep one order, oldest first or newest first, and say which if it isn't obvious.
 - Put the status in the title ("Delivery delayed"), not only in the marker's color.
 - Give `dateTime` a machine-readable value whenever `time` is relative or shortened ("2 hours ago"), so the moment stays exact. Without `dateTime` the time is a plain `<span>`: a `<time>` needs a value machines can read.
-- Use icons for a few kinds of event that people learn to scan for; dots are enough otherwise.
+- Use icons for a few kinds of event that people learn to scan for; dots are enough otherwise. Pick an outlined icon over one that is itself a filled disc (`schedule`, `info`), which would read as a white dot on its circle.
 - `align="alternate"` suits a wide page with short entries. Below 768px it falls back to one side.
 - `orientation="horizontal"` suits a few milestones with short titles: order tracking, a project's phases. Each event is 192px wide (wider when there's room), and past the width it has the timeline scrolls sideways in its own box, so the page never does. Set `stackWhenNarrow` to show the events down a line when its box is under 480px wide, as on a phone, instead of scrolling. A long history of events reads better vertical.
 
@@ -77,7 +77,7 @@ Drawn from the `Alternate` story.
 
 - **Role and name:** an `<ol>`: screen readers announce a list and how many events it has (with `role="list"`, so Safari does too). Name it with `aria-label` or `aria-labelledby` when the page has more than one list.
 - **Keyboard:** nothing in a vertical timeline is focusable. Links and buttons you put in the content keep their own focus. While a horizontal timeline scrolls, its box takes focus, with a focus ring, so arrow keys scroll it (WCAG 2.1.1), and it's a region named by the `aria-label` or `aria-labelledby` you give the Timeline, or by the `timeline` label ("Timeline"). When the events fit, or `stackWhenNarrow` has stacked them, it's no Tab stop, and the name stays on the list.
-- **Contrast:** titles and content read 4.5:1 on the page, and times do too, in every theme (`Timeline.test.tsx`).
+- **Contrast:** titles and content read 4.5:1 on the page, and times do too, in every theme (`Timeline.test.tsx`). Icons are white on a circle filled with their tone, 3:1 or more, except on the bright warning (2.15:1) and info (2.77:1) fills, which Diki accepted (23 December 2026): the title says what happened, so nothing rests on the icon alone.
 - **Markers:** the marker and line are `aria-hidden`. Color is decoration, so the title has to carry the status. In forced colors, the dots and line draw in the system text color.
 - **What's still yours:** a meaningful order, a title for every event, and a `dateTime` when the shown time is relative.
 
@@ -109,7 +109,7 @@ Drawn from the `Alternate` story.
 | `title` | `ReactNode` | | What happened |
 | `time` | `ReactNode` | | When, as people read it, in a `<time>` |
 | `dateTime` | `string` | | The same moment for machines, on the `<time>` |
-| `icon` | an icon name or element | | An icon in a tinted circle instead of a dot |
+| `icon` | an icon name or element | | A light icon in a circle filled with the tone, instead of a dot |
 | `tone` | `'neutral' \| 'primary' \| 'success' \| 'warning' \| 'danger' \| 'info'` | `'neutral'` | The marker's color |
 | `children` | `ReactNode` | | More about the event, below the title and time |
 
@@ -129,23 +129,23 @@ Each is an optional override: set it on the page, a container or one Timeline. T
 | `--timeline-time-color` | `fg-secondary` | An event's time (4.5:1 on the page). |
 | `--timeline-line` | `separator` | The line joining the markers. |
 | `--timeline-dot-neutral` | `border` | The dot of a neutral event. |
-| `--timeline-icon-neutral` | `fg-tertiary` | The icon of a neutral event (3:1 on its circle). |
-| `--timeline-icon-bg-neutral` | `bg-sunken` | The circle behind a neutral event's icon. |
+| `--timeline-icon-neutral` | `white` | The icon of a neutral event. |
+| `--timeline-icon-bg-neutral` | `zinc-500` | The filled circle behind a neutral event's icon. |
 | `--timeline-dot-primary` | `accent` | The dot of a primary event. |
-| `--timeline-icon-primary` | `fg-accent` | The icon of a primary event (3:1 on its circle). |
-| `--timeline-icon-bg-primary` | `accent-subtle` | The circle behind a primary event's icon. |
+| `--timeline-icon-primary` | `fg-on-accent` | The icon of a primary event. |
+| `--timeline-icon-bg-primary` | `accent` | The filled circle behind a primary event's icon. |
 | `--timeline-dot-success` | `success` | The dot of a success event. |
-| `--timeline-icon-success` | `fg-success` | The icon of a success event (3:1 on its circle). |
-| `--timeline-icon-bg-success` | `success-subtle` | The circle behind a success event's icon. |
+| `--timeline-icon-success` | `white` | The icon of a success event. |
+| `--timeline-icon-bg-success` | `success` | The filled circle behind a success event's icon. |
 | `--timeline-dot-warning` | `warning` | The dot of a warning event. |
-| `--timeline-icon-warning` | `fg-warning` | The icon of a warning event (3:1 on its circle). |
-| `--timeline-icon-bg-warning` | `warning-subtle` | The circle behind a warning event's icon. |
+| `--timeline-icon-warning` | `white` | The icon of a warning event. White by choice: under 3:1 on this fill. |
+| `--timeline-icon-bg-warning` | `warning` | The filled circle behind a warning event's icon. |
 | `--timeline-dot-danger` | `danger` | The dot of a danger event. |
-| `--timeline-icon-danger` | `fg-danger` | The icon of a danger event (3:1 on its circle). |
-| `--timeline-icon-bg-danger` | `danger-subtle` | The circle behind a danger event's icon. |
+| `--timeline-icon-danger` | `white` | The icon of a danger event. |
+| `--timeline-icon-bg-danger` | `danger` | The filled circle behind a danger event's icon. |
 | `--timeline-dot-info` | `info` | The dot of a info event. |
-| `--timeline-icon-info` | `fg-info` | The icon of a info event (3:1 on its circle). |
-| `--timeline-icon-bg-info` | `info-subtle` | The circle behind a info event's icon. |
+| `--timeline-icon-info` | `white` | The icon of an info event. White by choice: under 3:1 on this fill. |
+| `--timeline-icon-bg-info` | `info` | The filled circle behind an info event's icon. |
 | `--timeline-focus-ring` | `fg-accent` | The ring around a horizontal timeline's scrolling box when the keyboard is in it. |
 | `--timeline-dot-edge` | `accent` | A primary dot's 1px edge: the fill's own color |
 

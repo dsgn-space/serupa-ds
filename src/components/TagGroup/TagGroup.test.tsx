@@ -139,11 +139,15 @@ describe('TagGroup', () => {
     expect(css(tag(on)).backgroundColor).toBe(picked);
   });
 
-  test('"Show more" fades to its hover color over motion-hover, as a Link does', async () => {
+  test('"Show more" is a link button as big as the group\'s label, plain until the pointer is on it', async () => {
     await render(<SerupaProvider locale="en-US"><TagGroup label="Labels" items={tags} max={2} /></SerupaProvider>);
-    const m = page.getByRole('button', { name: /Show/ }).element();
-    const s = withMotion(() => [css(m).transitionProperty, css(m).transitionDuration]);
-    expect(s).toEqual(['color, text-decoration-color', '0.15s, 0.15s']);
+    const m = page.getByRole('button', { name: /Show/ });
+    const look = () => { const c = css(m.element()); return [c.color, c.fontSize, c.textDecorationLine]; };
+    const size = css(page.getByText('Labels', { exact: true }).element()).fontSize;
+    expect(look()).toEqual([color('var(--fg-accent)'), size, 'none']);
+    await m.hover();
+    await expect.poll(look).toEqual([color('var(--fg-accent)'), size, 'underline']);
+    await userEvent.hover(document.body, { position: { x: 5, y: 600 } });
   });
 
   test('one Tab stop: the arrow keys move between tags, Home and End to the ends, and Tab returns to the last tag focused', async () => {
@@ -246,16 +250,6 @@ describe('TagGroup', () => {
     expect(page.getByRole('row').elements()).toHaveLength(4);
     await userEvent.click(page.getByRole('button', { name: 'Show less' }));
     expect(page.getByRole('row').elements()).toHaveLength(2);
-  });
-
-  test('"Show more" is underlined as a link is, 1px and 2px below the words in a softer 40% of its color, and pointed at keeps its color and 1px with the underline in the full color', async () => {
-    await render(<Removable max={2} />);
-    const more = page.getByRole('button', { name: 'Show more' });
-    const look = () => { const c = css(more.element()); return [c.color, c.textDecorationThickness, c.textUnderlineOffset, c.textDecorationColor]; };
-    expect(look()).toEqual([color('var(--fg-accent)'), '1px', '2px', color('color-mix(in srgb, var(--fg-accent) 40%, transparent)')]);
-    await more.hover();
-    await expect.poll(look).toEqual([color('var(--fg-accent)'), '1px', '2px', color('var(--fg-accent)')]);
-    await userEvent.hover(document.body, { position: { x: 5, y: 600 } });
   });
 
   test('with max, removing the last tag shown moves focus to the next one, which takes its place, not back to the one before', async () => {

@@ -42,13 +42,13 @@
           }
         }
       },
-      "ring-hover": {
+      "none-shown": {
         "$type": "color",
-        "$value": "{color.fg}",
-        "$description": "The 1px ring around the day under the pointer.",
+        "$value": "{color.fg-tertiary}",
+        "$description": "A day without data while it's shown: a step darker, or lighter in dark mode.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--status-tracker-ring-hover"
+            "cssVar": "--status-tracker-none-shown"
           }
         }
       },
@@ -75,10 +75,22 @@
       "focus-ring": {
         "$type": "color",
         "$value": "{color.fg-accent}",
-        "$description": "The ring around the focused day.",
+        "$description": "The 1px ring around the focused day (2px with more contrast).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--status-tracker-focus-ring"
+          }
+        }
+      }
+    },
+    "opacity": {
+      "fade": {
+        "$type": "number",
+        "$value": 0.3,
+        "$description": "How strongly the other days show while one is shown.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--status-tracker-fade"
           }
         }
       }

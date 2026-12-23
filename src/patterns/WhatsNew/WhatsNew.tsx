@@ -132,7 +132,7 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
               </section>
             ))}
             {!visible.length ? <p className="m-0 text-fg-secondary">No changes of this kind yet.</p> : null}
-            {groups.length > shown ? <div><Button variant="secondary" onClick={more}>Show older months</Button></div> : null}
+            {groups.length > shown ? <div><Button variant="outline" onClick={more}>Show older months</Button></div> : null}
           </div>
           </>)}
         </Stack>

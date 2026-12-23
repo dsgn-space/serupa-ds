@@ -41,6 +41,21 @@ describe('ButtonGroup', () => {
     expect(['b1', 'b2'].map((id) => getComputedStyle(el(id)).zIndex)).toEqual(['auto', '10']);
   });
 
+  test('a joined group keeps its size as its toggles turn on, off and take focus, in a row and in a column, at every size', async () => {
+    const Icons = (p: { id: string; size?: 'sm' | 'md' | 'lg'; vertical?: boolean; on: readonly number[] }) => (
+      <ButtonGroup id={p.id} size={p.size} orientation={p.vertical ? 'vertical' : 'horizontal'} aria-label="Style">
+        {['format_bold', 'format_italic', 'format_underlined'].map((icon, i) => <ToggleButton key={icon} pressed={p.on.includes(i)} icon={icon} aria-label={icon} />)}
+      </ButtonGroup>
+    );
+    const all = (on: readonly number[]) => <>{(['sm', 'md', 'lg'] as const).flatMap((s) => [<Icons key={s} id={'r' + s} size={s} on={on} />, <Icons key={'v' + s} id={'c' + s} size={s} vertical on={on} />])}</>;
+    const sizes = () => ['rsm', 'csm', 'rmd', 'cmd', 'rlg', 'clg'].map((id) => { const r = el(id).getBoundingClientRect(); return id[0] === 'r' ? r.width : r.height; });
+    const r = await render(all([]));
+    const rest = sizes();
+    for (const on of [[0], [1], [2], [1, 2], [0, 1, 2]]) { await r.rerender(all(on)); expect(sizes(), 'on: ' + on.join(', ')).toEqual(rest); }
+    await r.rerender(all([]));
+    for (const id of ['rmd', 'cmd']) { (el(id).querySelectorAll('button')[1] as HTMLElement).focus({ focusVisible: true }); expect(sizes(), id + ' focused').toEqual(rest); }
+  });
+
   test('size: every Button, IconButton and ToggleButton in it without a size of its own takes the group\'s (sm 24, md 32, lg 44px); one with its own keeps it; none leaves them at md', async () => {
     const Group = (p: { id: string; size?: 'sm' | 'md' | 'lg' }) => (
       <ButtonGroup id={p.id} size={p.size} aria-label="Edit">

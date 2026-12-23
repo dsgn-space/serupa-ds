@@ -995,10 +995,10 @@ describe('Table column tools (RU10)', () => {
     expect(at()[1]).toBeCloseTo(start[1]!, 0);
   });
 
-  test('a pinned column has a shadow on its inner edge while there is more to scroll to under it, and none at the end of the scroll', async () => {
+  test('a pinned column has a line and a shade beside its inner edge while there is more to scroll to under it, and none at the end of the scroll', async () => {
     await render(<Wide pin />);
     const frame = el('tw').parentElement as HTMLElement;
-    const lifted = (id: string) => (getComputedStyle(el(id), '::after').boxShadow.match(/rgba?\([^)]*\)/g) || []).some((c) => { const n = c.match(/[\d.]+/g)!; return n.length < 4 || Number(n[3]) > 0; });
+    const lifted = (id: string) => { const s = getComputedStyle(el(id), '::after'); return s.backgroundImage.startsWith('linear-gradient') && s.width === '12px' && Number(s.opacity) > 0; };
     const both = () => [lifted('first'), lifted('last')];
     if (!CSS.supports('container-type: scroll-state') && !CSS.supports('animation-timeline: scroll()')) return;
     await withMotion(async () => {

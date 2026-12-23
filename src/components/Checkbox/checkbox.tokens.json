@@ -135,10 +135,40 @@
       "card-border-checked": {
         "$type": "color",
         "$value": "{color.fg-accent}",
-        "$description": "A checked card's border, 2px.",
+        "$description": "A checked card's border.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--checkbox-card-border-checked"
+          }
+        }
+      },
+      "card-bg-checked": {
+        "$type": "color",
+        "$value": "{color.accent-subtle}",
+        "$description": "A checked card's background.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--checkbox-card-bg-checked"
+          }
+        }
+      },
+      "card-border-disabled": {
+        "$type": "color",
+        "$value": "{color.border-subtle}",
+        "$description": "A disabled card's border.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--checkbox-card-border-disabled"
+          }
+        }
+      },
+      "card-bg-checked-disabled": {
+        "$type": "color",
+        "$value": "{color.fill-secondary}",
+        "$description": "A checked card's background while disabled.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--checkbox-card-bg-checked-disabled"
           }
         }
       },

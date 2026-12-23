@@ -53,16 +53,20 @@
 .srp-card__body { min-width: var(--spacing-0); }
 .srp-card__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--spacing-2); }
 .srp-card__footer--start { justify-content: flex-start; }
-/* Footer under 20rem: each action takes the full row (75). Like a container query, without size containment. */
+/* Footer under 20rem: each action takes the full row (75), but for between (below). Like a container query, without size containment. */
 .srp-card__footer > * {
   /* stylelint-disable-next-line serupa/no-raw-value -- all-or-nothing multiplier */
   --srp-card-stack: calc((var(--spacing-80) - var(--sizing-full)) * 999);
   min-width: clamp(var(--spacing-0), var(--srp-card-stack), var(--sizing-full));
 }
 .srp-card__footer--between { justify-content: space-between; }
+/* between is a step back and a step on: they stay at either end of one row however narrow the card, and when they don't
+   fit, the last wraps under the first and keeps to the end. */
+.srp-card__footer--between > * { --srp-card-stack: calc(var(--spacing-0) - var(--sizing-full)); }
+.srp-card__footer--between > :last-child:not(:first-child) { margin-inline-start: auto; }
 /* A ghost button first in a footer that starts at the edge (start or between) pulls out by its own padding, so its
    label lines up with the text above, as a link there would; its hover fill reaches into the card's padding. Not once
-   the footer stacks (under 20rem), where every action takes the row. */
+   a start footer stacks (under 20rem), where every action takes the row. */
 .srp-card__footer:is(.srp-card__footer--start, .srp-card__footer--between) > .srp-btn--ghost:first-child:not(.srp-btn--icon-only) {
   margin-inline-start: min(var(--spacing-0), max(calc(var(--spacing-0) - var(--srp-card-ghost-px)), var(--srp-card-stack)));
 }

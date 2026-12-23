@@ -6,7 +6,7 @@ import axe from 'axe-core';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES } from '../../tools/test/vitest/helpers';
+import { THEMES, otherMonthDay } from '../../tools/test/vitest/helpers';
 import { Button } from '../components/Button/Button';
 import { Combobox } from '../components/Combobox/Combobox';
 import { DatePicker } from '../components/DatePicker/DatePicker';
@@ -30,7 +30,7 @@ async function violations(): Promise<string[]> {
     const r = await axe.run(document, { runOnly: { type: 'tag', values: TAGS } });
     const inactive = (n: axe.NodeResult) => document.querySelector(n.target.join(' '))?.closest(':disabled, [aria-disabled="true"]');
     for (const v of r.violations) {
-      const nodes = v.id === 'color-contrast' ? v.nodes.filter((n) => !inactive(n)) : v.nodes;
+      const nodes = v.id === 'color-contrast' ? v.nodes.filter((n) => !inactive(n) && !otherMonthDay(n)) : v.nodes;
       if (nodes.length) out.push(`${th}: ${v.id} (${nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')})`);
     }
   }

@@ -75,4 +75,12 @@ a.srp-attachment__name:focus-visible { outline: var(--focus-ring-width) solid va
   margin-inline-start: calc(var(--spacing-0) - var(--attachment-padding-start, var(--spacing-3)) - var(--border-width-1));
 }
 .srp-attachment__retry, .srp-attachment__remove { flex: none; }
+/* Two actions on the same file, so they stand together, with the grid's gap before the pair only. */
+.srp-attachment__retry:has(~ .srp-attachment__remove) { max-inline-size: none; margin-inline-end: calc(var(--spacing-0) - var(--attachment-gap, var(--spacing-2))); }
+/* On a touch screen each one's press area grows away from the other: halfway into the gap before Try again, and into the
+   card's padding after Remove. */
+@media (pointer: coarse) {
+  .srp-attachment__retry:has(~ .srp-attachment__remove)::after { inset-inline: calc(var(--spacing-0) - var(--attachment-gap, var(--spacing-2)) / 2 - var(--srp-btn-bw)) calc(var(--spacing-0) - var(--srp-btn-bw)); }   /* stylelint-disable-line serupa/no-raw-value -- half the gap: a share, not a length */
+  .srp-attachment__retry ~ .srp-attachment__remove::after { inset-inline: calc(var(--spacing-0) - var(--srp-btn-bw)) calc(var(--spacing-0) - var(--attachment-padding, var(--spacing-2)) - var(--srp-btn-bw)); }
+}
 }

@@ -11,12 +11,12 @@ function Payslip() {
       <h2>Payslip, November 2026</h2>
       <p>Your salary for November was paid into your account ending 4821 on 25 November. The breakdown below shows your base pay, allowances and deductions.</p>
       <table>
-        <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+        <thead><tr><th>Item</th><th align="right">Amount</th></tr></thead>
         <tbody>
-          <tr><td>Base pay</td><td>Rp 18.500.000</td></tr>
-          <tr><td>Transport allowance</td><td>Rp 1.200.000</td></tr>
-          <tr><td>Income tax</td><td>−Rp 2.140.000</td></tr>
-          <tr><td>Paid</td><td>Rp 17.560.000</td></tr>
+          <tr><td>Base pay</td><td align="right">Rp 18.500.000</td></tr>
+          <tr><td>Transport allowance</td><td align="right">Rp 1.200.000</td></tr>
+          <tr><td>Income tax</td><td align="right">−Rp 2.140.000</td></tr>
+          <tr><td>Paid</td><td align="right">Rp 17.560.000</td></tr>
         </tbody>
       </table>
       <p>Questions about this payslip go to the payroll team. Keep it private: the mark shows it was opened by you.</p>

@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------
-   Timeline: events down a line. Each item is a grid: the rail (a 24px marker, a dot or an icon in a tinted
-   circle, and the line down to the next marker) and the body (title, muted time, content). align="alternate"
+   Timeline: events down a line. Each item is a grid: the rail (a 24px marker, a dot or a white icon in a
+   circle filled with its tone, and the line down to the next marker) and the body (title, muted time, content). align="alternate"
    centers the rail from 768px up and puts every other body on the far side. Every value reads one of its own
    tokens (timeline.tokens.json), which fall back to the shared ones. A word longer than the body (a URL, a German
    compound) breaks inside, so a 320px page doesn't scroll sideways (WCAG 1.4.10).
@@ -8,22 +8,22 @@
 @layer srp.components {
 .srp-timeline { margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; color: var(--timeline-text, var(--fg)); }
 .srp-timeline__item {
-  --srp-timeline-dot: var(--timeline-dot-neutral, var(--border)); --srp-timeline-tint: var(--timeline-icon-bg-neutral, var(--bg-sunken)); --srp-timeline-ink: var(--timeline-icon-neutral, var(--fg-tertiary));
+  --srp-timeline-dot: var(--timeline-dot-neutral, var(--border)); --srp-timeline-fill: var(--timeline-icon-bg-neutral, var(--zinc-500)); --srp-timeline-ink: var(--timeline-icon-neutral, var(--white));
   display: grid; grid-template-columns: var(--timeline-marker-size, var(--spacing-6)) minmax(var(--spacing-0), auto); column-gap: var(--timeline-gap, var(--spacing-3)); grid-template-areas: "rail body";
   justify-content: start;
 }
-.srp-timeline__item--primary { --srp-timeline-edge: var(--timeline-dot-edge, var(--accent)); --srp-timeline-dot: var(--timeline-dot-primary, var(--accent)); --srp-timeline-tint: var(--timeline-icon-bg-primary, var(--accent-subtle)); --srp-timeline-ink: var(--timeline-icon-primary, var(--fg-accent)); }
-.srp-timeline__item--success { --srp-timeline-dot: var(--timeline-dot-success, var(--success)); --srp-timeline-tint: var(--timeline-icon-bg-success, var(--success-subtle)); --srp-timeline-ink: var(--timeline-icon-success, var(--fg-success)); }
-.srp-timeline__item--warning { --srp-timeline-dot: var(--timeline-dot-warning, var(--warning)); --srp-timeline-tint: var(--timeline-icon-bg-warning, var(--warning-subtle)); --srp-timeline-ink: var(--timeline-icon-warning, var(--fg-warning)); }
-.srp-timeline__item--danger { --srp-timeline-dot: var(--timeline-dot-danger, var(--danger)); --srp-timeline-tint: var(--timeline-icon-bg-danger, var(--danger-subtle)); --srp-timeline-ink: var(--timeline-icon-danger, var(--fg-danger)); }
-.srp-timeline__item--info { --srp-timeline-dot: var(--timeline-dot-info, var(--info)); --srp-timeline-tint: var(--timeline-icon-bg-info, var(--info-subtle)); --srp-timeline-ink: var(--timeline-icon-info, var(--fg-info)); }
+.srp-timeline__item--primary { --srp-timeline-edge: var(--timeline-dot-edge, var(--accent)); --srp-timeline-dot: var(--timeline-dot-primary, var(--accent)); --srp-timeline-fill: var(--timeline-icon-bg-primary, var(--accent)); --srp-timeline-ink: var(--timeline-icon-primary, var(--fg-on-accent)); }
+.srp-timeline__item--success { --srp-timeline-dot: var(--timeline-dot-success, var(--success)); --srp-timeline-fill: var(--timeline-icon-bg-success, var(--success)); --srp-timeline-ink: var(--timeline-icon-success, var(--white)); }
+.srp-timeline__item--warning { --srp-timeline-dot: var(--timeline-dot-warning, var(--warning)); --srp-timeline-fill: var(--timeline-icon-bg-warning, var(--warning)); --srp-timeline-ink: var(--timeline-icon-warning, var(--white)); }
+.srp-timeline__item--danger { --srp-timeline-dot: var(--timeline-dot-danger, var(--danger)); --srp-timeline-fill: var(--timeline-icon-bg-danger, var(--danger)); --srp-timeline-ink: var(--timeline-icon-danger, var(--white)); }
+.srp-timeline__item--info { --srp-timeline-dot: var(--timeline-dot-info, var(--info)); --srp-timeline-fill: var(--timeline-icon-bg-info, var(--info)); --srp-timeline-ink: var(--timeline-icon-info, var(--white)); }
 .srp-timeline__rail { display: flex; flex-direction: column; align-items: center; grid-area: rail; }
 /* The line from this marker to the next one; the last item has none. */
 .srp-timeline__rail::after { content: ""; flex: auto; width: var(--timeline-line-width, var(--border-width-2)); margin-block: var(--spacing-1); background: var(--timeline-line, var(--separator)); }
 .srp-timeline__item:last-child .srp-timeline__rail::after { visibility: hidden; }
 .srp-timeline__marker { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: var(--timeline-marker-size, var(--spacing-6)); height: var(--timeline-marker-size, var(--spacing-6)); border-radius: var(--rounded-full); }
 .srp-timeline__marker::before { content: ""; width: var(--timeline-dot-size, var(--spacing-2\.5)); height: var(--timeline-dot-size, var(--spacing-2\.5)); border-radius: var(--rounded-full); background: var(--srp-timeline-dot); box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--srp-timeline-edge, transparent); }
-.srp-timeline__marker--icon { background: var(--srp-timeline-tint); color: var(--srp-timeline-ink); }
+.srp-timeline__marker--icon { background: var(--srp-timeline-fill); color: var(--srp-timeline-ink); }
 .srp-timeline__marker--icon::before { content: none; }
 .srp-timeline__marker--icon .srp-icon { font-size: var(--timeline-icon-size, var(--spacing-4)); }
 .srp-timeline__body { grid-area: body; min-width: var(--spacing-0); overflow-wrap: anywhere; padding-block-end: var(--timeline-item-gap, var(--spacing-6)); }

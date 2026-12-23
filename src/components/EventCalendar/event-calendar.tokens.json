@@ -44,7 +44,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.separator}",
+        "$value": "{color.border-subtle}",
         "$description": "The lines between days.",
         "$extensions": {
           "com.serupa": {

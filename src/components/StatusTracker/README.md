@@ -32,7 +32,7 @@ import { StatusTracker } from '@diki-stwn/serupa-ds';
 Drawn from the `Playground` story.
 
 1. **Day** (`.srp-status-tracker__day`): one bar. Up is solid, degraded striped, down half as tall, no data a light fill.
-2. **Caption** (`.srp-status-tracker__caption`): the focused or pointed day in words.
+2. **Caption** (`.srp-status-tracker__caption`): the focused or pointed day in words. While it's shown, the other bars fade; a day without data darkens instead (lightens in dark mode) and the others stay as they are.
 3. **Summary** (`.srp-status-tracker__summary`): the share of days up and the number of incidents, or your own line.
 4. **Legend** (`.srp-status-tracker__legend`): the four states with their shapes.
 
@@ -87,10 +87,11 @@ Each is an optional override: set it on the page, a container or one StatusTrack
 | `--status-tracker-degraded` | `warning` | A degraded day's stripes and outline (3:1). |
 | `--status-tracker-down` | `danger` | A down day's bar (3:1). |
 | `--status-tracker-none` | `fill` | A day without data: the sunken control fill Switch's track has, a fill so a thin bar still shows (the legend and the day's name say it, so it needn't be 3:1). |
-| `--status-tracker-ring-hover` | `fg` | The 1px ring around the day under the pointer. |
+| `--status-tracker-none-shown` | `fg-tertiary` | A day without data while it's shown: a step darker, or lighter in dark mode. |
 | `--status-tracker-text` | `fg` | The caption (4.5:1). |
 | `--status-tracker-muted` | `fg-secondary` | The summary and legend (4.5:1). |
-| `--status-tracker-focus-ring` | `fg-accent` | The ring around the focused day. |
+| `--status-tracker-focus-ring` | `fg-accent` | The 1px ring around the focused day (2px with more contrast). |
+| `--status-tracker-fade` | `0.3` | How strongly the other days show while one is shown. |
 | `--status-tracker-radius` | `rounded-xs` | A bar's corners (2px). |
 | `--status-tracker-gap` | `spacing-0.5` | Space between bars (2px). |
 | `--status-tracker-height` | `spacing-8` | The bars' height (32px). |

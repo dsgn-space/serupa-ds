@@ -54,8 +54,8 @@
       },
       "icon-neutral": {
         "$type": "color",
-        "$value": "{color.fg-tertiary}",
-        "$description": "The icon of a neutral event (3:1 on its circle).",
+        "$value": "{color.white}",
+        "$description": "The icon of a neutral event.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--timeline-icon-neutral"
@@ -64,8 +64,8 @@
       },
       "icon-bg-neutral": {
         "$type": "color",
-        "$value": "{color.bg-sunken}",
-        "$description": "The circle behind a neutral event's icon.",
+        "$value": "{color.zinc-500}",
+        "$description": "The filled circle behind a neutral event's icon.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--timeline-icon-bg-neutral"
@@ -84,8 +84,8 @@
       },
       "icon-primary": {
         "$type": "color",
-        "$value": "{color.fg-accent}",
-        "$description": "The icon of a primary event (3:1 on its circle).",
+        "$value": "{color.fg-on-accent}",
+        "$description": "The icon of a primary event.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--timeline-icon-primary"
@@ -94,8 +94,8 @@
       },
       "icon-bg-primary": {
         "$type": "color",
-        "$value": "{color.accent-subtle}",
-        "$description": "The circle behind a primary event's icon.",
+        "$value": "{color.accent}",
+        "$description": "The filled circle behind a primary event's icon.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--timeline-icon-bg-primary"
@@ -114,8 +114,8 @@
       },
       "icon-success": {
         "$type": "color",
-        "$value": "{color.fg-success}",
-        "$description": "The icon of a success event (3:1 on its circle).",
+        "$value": "{color.white}",
+        "$description": "The icon of a success event.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--timeline-icon-success"
@@ -124,8 +124,8 @@
       },
       "icon-bg-success": {
         "$type": "color",
-        "$value": "{color.success-subtle}",
-        "$description": "The circle behind a success event's icon.",
+        "$value": "{color.success}",
+        "$description": "The filled circle behind a success event's icon.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--timeline-icon-bg-success"
@@ -144,8 +144,8 @@
       },
       "icon-warning": {
         "$type": "color",
-        "$value": "{color.fg-warning}",
-        "$description": "The icon of a warning event (3:1 on its circle).",
+        "$value": "{color.white}",
+        "$description": "The icon of a warning event. White by choice: under 3:1 on this fill.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--timeline-icon-warning"
@@ -154,8 +154,8 @@
       },
       "icon-bg-warning": {
         "$type": "color",
-        "$value": "{color.warning-subtle}",
-        "$description": "The circle behind a warning event's icon.",
+        "$value": "{color.warning}",
+        "$description": "The filled circle behind a warning event's icon.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--timeline-icon-bg-warning"
@@ -174,8 +174,8 @@
       },
       "icon-danger": {
         "$type": "color",
-        "$value": "{color.fg-danger}",
-        "$description": "The icon of a danger event (3:1 on its circle).",
+        "$value": "{color.white}",
+        "$description": "The icon of a danger event.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--timeline-icon-danger"
@@ -184,8 +184,8 @@
       },
       "icon-bg-danger": {
         "$type": "color",
-        "$value": "{color.danger-subtle}",
-        "$description": "The circle behind a danger event's icon.",
+        "$value": "{color.danger}",
+        "$description": "The filled circle behind a danger event's icon.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--timeline-icon-bg-danger"
@@ -204,8 +204,8 @@
       },
       "icon-info": {
         "$type": "color",
-        "$value": "{color.fg-info}",
-        "$description": "The icon of a info event (3:1 on its circle).",
+        "$value": "{color.white}",
+        "$description": "The icon of an info event. White by choice: under 3:1 on this fill.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--timeline-icon-info"
@@ -214,8 +214,8 @@
       },
       "icon-bg-info": {
         "$type": "color",
-        "$value": "{color.info-subtle}",
-        "$description": "The circle behind a info event's icon.",
+        "$value": "{color.info}",
+        "$description": "The filled circle behind an info event's icon.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--timeline-icon-bg-info"

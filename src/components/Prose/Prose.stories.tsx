@@ -16,7 +16,7 @@ function Article() {
     <ol><li>Run the installer.</li><li>Restart the dev server.</li></ol>
     <pre><code>{'npm install @diki-stwn/serupa-ds\nimport "@diki-stwn/serupa-ds/styles.css";'}</code></pre>
     <blockquote><p>Good defaults make the right thing the easy thing.</p></blockquote>
-    <table><thead><tr><th>Plan</th><th>Seats</th><th>Price</th></tr></thead><tbody><tr><td>Free</td><td>3</td><td>$0</td></tr><tr><td>Team</td><td>25</td><td>$12 a seat</td></tr></tbody></table>
+    <table><thead><tr><th>Plan</th><th align="right">Seats</th><th align="right">Price</th></tr></thead><tbody><tr><td>Free</td><td align="right">3</td><td align="right">$0</td></tr><tr><td>Team</td><td align="right">25</td><td align="right">$12 a seat</td></tr></tbody></table>
     <hr />
     <dl><dt>Token</dt><dd>A named value, such as a color or a space.</dd></dl>
     <p><img src={DIAGRAM} alt="A diagram of the install steps: install, import the styles, then use a component" width={320} height={120} /></p>
@@ -44,7 +44,7 @@ export const LongContent: Story = {
     <h2>Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung</h2>
     <p>See https://example.com/a/very/long/path/that/does/not/break/anywhere/on/its/own/without/help/from/css for details.</p>
     <pre><code>const veryLongVariableName = someFunctionWithALongName(argumentNumberOne, argumentNumberTwo, argumentNumberThree);</code></pre>
-    <table><thead><tr><th>Name</th><th>Role</th><th>Team</th><th>Location</th><th>Started</th><th>Calls</th></tr></thead><tbody><tr><td>Maximiliana Wolfeschlegelsteinhausen</td><td>Administrator</td><td>Billing and invoicing</td><td>Jakarta Selatan</td><td>2024-03-01</td><td>1,204</td></tr></tbody></table>
+    <table><thead><tr><th>Name</th><th>Role</th><th>Team</th><th>Location</th><th>Started</th><th align="right">Calls</th></tr></thead><tbody><tr><td>Maximiliana Wolfeschlegelsteinhausen</td><td>Administrator</td><td>Billing and invoicing</td><td>Jakarta Selatan</td><td>2024-03-01</td><td align="right">1,204</td></tr></tbody></table>
   </Prose></div>,
 };
 
