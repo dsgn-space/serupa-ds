@@ -42,14 +42,16 @@
 /* The calendar is a week wide, seven days and the week numbers, or as wide as its box when that's narrower (a card on a
    phone), where the columns share what there is and the days keep their height. An empty line sets that width, not the
    table: a fixed-layout table's own can't shrink, and WebKit sizes a box around one less its border spacing. The most it
-   takes is a multiple of seven pixels, so each day is a whole number of them (178). */
-.srp-calendar { max-inline-size: round(down, var(--sizing-full), calc(7 * var(--border-width-1))); }   /* stylelint-disable-line serupa/no-raw-value -- a week's seven days: a count, not a length */
-.srp-calendar::before {
+   takes is a multiple of seven pixels, so each day is a whole number of them (178). A column that stretches what's in it
+   leaves the calendar its own width. The empty line comes last: first, a calendar in a line of text would hang from it,
+   a line's height too low. */
+.srp-calendar { inline-size: fit-content; max-inline-size: round(down, var(--sizing-full), calc(7 * var(--border-width-1))); }   /* stylelint-disable-line serupa/no-raw-value -- a week's seven days: a count, not a length */
+.srp-calendar::after {
   content: ""; width: var(--srp-cal-week);
-  max-width: var(--sizing-full); margin-block-end: calc(var(--spacing-0) - var(--calendar-gap, var(--spacing-2)));
+  max-width: var(--sizing-full); margin-block-start: calc(var(--spacing-0) - var(--calendar-gap, var(--spacing-2)));
 }
 .srp-calendar__grid { width: var(--sizing-full); max-width: var(--srp-cal-week); table-layout: fixed; border-collapse: collapse; border-spacing: var(--spacing-0); }
-.srp-calendar__header:has(> .srp-calendar__menus) ~ .srp-calendar__grid { max-width: none; }   /* the month and year menus can be wider than a week: the days spread under them */
+.srp-calendar__header:has(> .srp-calendar__menus) ~ .srp-calendar__grid { width: var(--spacing-0); min-width: var(--sizing-full); max-width: none; }   /* the month and year menus can be wider than a week: the days spread under them, and set no width of their own */
 .srp-calendar__grid th { height: var(--srp-cal-day); padding: var(--spacing-0); color: var(--calendar-weekday-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); text-align: center; }
 .srp-calendar__grid td { padding: var(--spacing-0); text-align: center; }
 .srp-calendar__grid tbody tr + tr td { padding-block-start: var(--srp-cal-row-gap); }
@@ -127,7 +129,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
    value matches is pressed: brand text and edge on the brand tint. One that can't be picked is faded. On a narrow screen
    they wrap in rows under the days. */
 .srp-calendar--presets { display: inline-grid; grid-template-columns: minmax(0, auto) auto; grid-template-areas: "header presets" "grid presets"; column-gap: var(--spacing-4); align-items: start; }
-.srp-calendar--presets::before { grid-area: header; margin: var(--spacing-0); }
+.srp-calendar--presets::after { grid-area: header; margin: var(--spacing-0); }
 .srp-calendar--presets > .srp-calendar__header { grid-area: header; }
 .srp-calendar--presets > .srp-calendar__grid { grid-area: grid; }
 .srp-calendar--presets > .srp-calendar__presets { grid-area: presets; }
@@ -150,7 +152,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 @media (forced-colors: active) { .srp-calendar__preset[aria-disabled="true"] { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 @media (max-width: 639.98px) {
   .srp-calendar--presets { display: inline-flex; align-items: stretch; }
-  .srp-calendar--presets::before { margin-block-end: calc(var(--spacing-0) - var(--calendar-gap, var(--spacing-2))); }
+  .srp-calendar--presets::after { margin-block-start: calc(var(--spacing-0) - var(--calendar-gap, var(--spacing-2))); }
   /* The days set the calendar's width and the shortcuts wrap to it, rather than a long row of them widening it. */
   .srp-calendar--presets > .srp-calendar__presets { width: var(--spacing-0); min-width: var(--sizing-full); box-sizing: border-box; }
   .srp-calendar__presets { flex-direction: row; flex-wrap: wrap; padding-inline-start: var(--spacing-0); padding-block-start: var(--spacing-3); border-inline-start: var(--spacing-0); border-block-start: var(--border-width-1) solid var(--calendar-presets-border, var(--separator)); }

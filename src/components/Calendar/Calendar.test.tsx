@@ -635,6 +635,21 @@ describe('Calendar presets (RU11)', () => {
     await userEvent.click(btns[0]!);
     expect([got.filter((s) => s !== '2025-06-15'), btns[0]!.getAttribute('aria-pressed')]).toEqual([[], 'true']);
   });
+  test('it keeps its own width and starts at the top of its box: in a wide page, in a column that stretches, with the menus and with shortcuts', async () => {
+    const presets = [{ label: 'Launch', value: '2025-06-15' }];
+    await render(<div style={{ width: 800 }}>
+      <div><Calendar id="plain" locale="en-US" /></div>
+      <div><Calendar id="menus" locale="en-US" monthYearPicker /></div>
+      <div><Calendar id="short" locale="en-US" presets={presets} /></div>
+      <div style={{ display: 'flex', flexDirection: 'column' }}><Calendar id="column" locale="en-US" /></div>
+    </div>);
+    for (const id of ['plain', 'menus', 'short', 'column']) {
+      const box = document.getElementById(id)!, wide = (sel: string) => Math.round(box.querySelector(sel)!.getBoundingClientRect().width);
+      expect([id, Math.round(box.getBoundingClientRect().top - box.parentElement!.getBoundingClientRect().top)]).toEqual([id, 0]);
+      expect([id, wide('.srp-calendar__header')]).toEqual([id, wide('[role=grid]')]);
+      expect(wide('[role=grid]')).toBeLessThan(320);
+    }
+  });
   test('on a phone the header is as wide as the days, the shortcuts wrap under them, and nothing runs past a padded box', async () => {
     await page.viewport(375, 700);
     try {

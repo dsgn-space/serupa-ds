@@ -211,6 +211,7 @@ Each is an optional override: set it on the page, a container or one table's fra
 | Token | Default | Use |
 | --- | --- | --- |
 | `--table-pin-shade` | `0.14` | How strong that shade starts, before it fades out over 12px. |
+| `--table-pin-shade-dark` | `0.5` | The same in a dark theme, where a shade has to be stronger to show. |
 
 **Type**
 

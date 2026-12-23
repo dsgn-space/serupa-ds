@@ -126,7 +126,7 @@
    what slides under it. A gradient in a strip beside the cell, not a box-shadow: a shadow fades at each cell's top and
    bottom, which breaks it up row by row, and the cell's own box-shadow is the selected row's bar. */
 .srp-table--pin-start :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:first-child:where(:not(:last-child))::after, .srp-table--pin-end :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:last-child:where(:not(:first-child))::after {
-  --srp-table-shade: color-mix(in srgb, var(--table-pin-shade-color, var(--black)) calc(var(--table-pin-shade, 0.14) * 100%), transparent);
+  --srp-table-shade: light-dark(color-mix(in srgb, var(--table-pin-shade-color, var(--black)) calc(var(--table-pin-shade, 0.14) * 100%), transparent), color-mix(in srgb, var(--table-pin-shade-color, var(--black)) calc(var(--table-pin-shade-dark, 0.5) * 100%), transparent));
   content: ""; position: absolute; inset-block: var(--spacing-0); width: var(--spacing-3); opacity: 0; pointer-events: none;
   background: linear-gradient(var(--srp-table-away), var(--table-pin-line, var(--separator)) var(--border-width-1), var(--srp-table-shade) var(--border-width-1), transparent);
 }

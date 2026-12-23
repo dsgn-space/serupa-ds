@@ -205,6 +205,16 @@
             "cssVar": "--table-pin-shade"
           }
         }
+      },
+      "pin-shade-dark": {
+        "$type": "number",
+        "$value": 0.5,
+        "$description": "The same in a dark theme, where a shade has to be stronger to show.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--table-pin-shade-dark"
+          }
+        }
       }
     },
     "typography": {
