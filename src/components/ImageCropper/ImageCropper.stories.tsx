@@ -3,11 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ImageCropper, cropImage, type CropArea } from './ImageCropper';
 import { Field } from '../Field/Field';
 import { Button } from '../Button/Button';
+import { PHOTO, STRIP } from './imageCropperPictures';
 
-// Local pictures, so the stories load nothing from other servers. A person against a hillside, off centre, so the
-// crop has something to find; a strip far wider than tall for the stress story.
-const PHOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"><defs><linearGradient id="s" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs><rect width="900" height="600" fill="url(#s)"/><path d="M0 420 Q220 320 450 400 T900 380 V600 H0z" fill="#65a30d"/><path d="M0 500 Q300 430 600 500 T900 480 V600 H0z" fill="#3f6212"/><circle cx="600" cy="230" r="80" fill="#f5d0a9"/><path d="M600 140 q-95 0-92 95 q30-50 92-50 t92 50 q3-95-92-95z" fill="#78350f"/><path d="M470 600 q0-190 130-190 t130 190z" fill="#be123c"/></svg>');
-const STRIP = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="300" viewBox="0 0 2400 300"><defs><linearGradient id="s" x2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect width="2400" height="300" fill="url(#s)"/><path d="M0 220 L300 120 L600 210 L900 90 L1200 200 L1500 110 L1800 220 L2100 100 L2400 200 V300 H0z" fill="#0f172a"/></svg>');
 
 const meta = {
   title: 'Components/Forms/ImageCropper',

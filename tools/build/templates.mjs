@@ -55,10 +55,14 @@ export function templates(root) {
       const folder = path.join(base, name);
       const sources = fs.readdirSync(folder).filter((f) => /\.tsx?$/.test(f) && !/\.(stories|test)\.tsx?$/.test(f));
       if (!sources.includes(`${name}.tsx`)) continue;
-      const files = {}, blocks = new Set(), missing = [];
-      for (const f of sources) {
+      // Its own file, then the ones that one imports: a file only the stories use (their pictures) stays here.
+      const files = {}, blocks = new Set(), missing = [], next = [`${name}.tsx`];
+      while (next.length) {
+        const f = next.shift();
+        if (files[f]) continue;
         const r = rewrite(fs.readFileSync(path.join(folder, f), 'utf8'));
         files[f] = r.code;
+        next.push(...sources.filter((x) => r.local.includes(x.replace(/\.tsx?$/, ''))));
         r.blocks.forEach((b) => blocks.add(b));
         missing.push(...r.missing);
       }

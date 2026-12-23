@@ -14,6 +14,7 @@ import { announce } from '../../internal/announce';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { SOUP } from './recipePictures';
 
 /* Recipe: what it is and how long it takes, the ingredients for as many people as you're cooking for, ticked off as
    you gather them, and the steps in order, ticked off as you go. For an app to copy. What it carries (WCAG 2.2):
@@ -33,9 +34,8 @@ export interface RecipeData {
 
 export interface RecipeProps { recipe?: RecipeData | undefined }
 
-const bowl = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><rect width="800" height="450" fill="#efe6d8"/><ellipse cx="400" cy="250" rx="230" ry="120" fill="#ffffff"/><ellipse cx="400" cy="235" rx="200" ry="90" fill="#e08a3c"/><circle cx="330" cy="215" r="22" fill="#5a8f3d"/><circle cx="450" cy="245" r="18" fill="#5a8f3d"/><circle cx="400" cy="200" r="14" fill="#f4d35e"/><circle cx="480" cy="210" r="12" fill="#f4d35e"/></svg>');
 const demo: RecipeData = {
-  title: 'Red lentil soup', about: 'A thick, warming soup from the cupboard, ready in under an hour.', image: bowl,
+  title: 'Red lentil soup', about: 'A thick, warming soup from the cupboard, ready in under an hour.', image: SOUP,
   imageAlt: 'A bowl of orange lentil soup topped with herbs and a swirl of yoghurt',
   prep: 10, cook: 35, serves: 4,
   ingredients: [

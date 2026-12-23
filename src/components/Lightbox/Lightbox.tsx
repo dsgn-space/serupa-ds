@@ -2,7 +2,8 @@
 import * as React from 'react';
 import { cn } from '../../internal/cn';
 import { named } from '../../internal/component';
-import { useSettings } from '../../internal/provider';
+import { displayNumber } from '../../internal/numbers';
+import { useLocale, useSettings } from '../../internal/provider';
 import { announce } from '../../internal/announce';
 import { useFocusHandover } from '../../internal/focus';
 import { useServerStyles } from '../../internal/serverStyles';
@@ -75,6 +76,7 @@ function Stage({ item }: { item: LightboxItem }) {
 function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<HTMLDialogElement>) {
   const { items, open: openProp, defaultOpen, onOpenChange, index: indexProp, defaultIndex, onIndexChange, loop, className, ...rest } = props;
   const sds = useSettings(words);
+  const locale = useLocale();
   const [ownOpen, setOwnOpen] = React.useState(!!defaultOpen);
   const [ownIndex, setOwnIndex] = React.useState(defaultIndex || 0);
   const open = openProp ?? ownOpen;
@@ -92,13 +94,15 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
     if (onIndexChange) onIndexChange(next);
   };
 
+  // The label writes plain digits; they're shown in the language's own, as other numbers are.
+  const place = sds.labels.imageOf(index + 1, count).replace(/\d+/g, (n) => displayNumber(Number(n), locale, { useGrouping: false }));
   // Say the new picture when it changes while open; opening is said by the Dialog's title.
   const said = React.useRef<number | null>(null);
   React.useEffect(() => {
     if (!open || !item) { said.current = null; return; }
-    if (said.current != null && said.current !== index) announce(item.alt + ', ' + sds.labels.imageOf(index + 1, count));
+    if (said.current != null && said.current !== index) announce(item.alt + ', ' + place);
     said.current = index;
-  }, [open, index, item, count, sds.labels]);
+  }, [open, index, item, place]);
 
   // Load the pictures on either side, so the next one is there when it's asked for.
   React.useEffect(() => {
@@ -159,7 +163,7 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
           {count > 1 ? (
             <div className="srp-lightbox__nav">
               <IconButton icon={prevIcon} label={sds.labels.previousImage} variant="outline" shape="circle" ref={prevNav} disabled={first} onClick={(e) => { handover(e.currentTarget, () => nextNav.current); go(index - 1); }} />
-              <span className="srp-lightbox__count" id={countId}>{sds.labels.imageOf(index + 1, count)}</span>
+              <span className="srp-lightbox__count" id={countId}>{place}</span>
               <IconButton icon={nextIcon} label={sds.labels.nextImage} variant="outline" shape="circle" ref={nextNav} disabled={last} onClick={(e) => { handover(e.currentTarget, () => prevNav.current); go(index + 1); }} />
             </div>
           ) : null}

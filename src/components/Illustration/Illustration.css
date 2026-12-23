@@ -1,18 +1,31 @@
 /* ---------------------------------------------------------------
-   Illustration: a small line drawing for an empty state, 4:3, 96, 160 (default) or 224px wide. Muted 3px outlines
-   over a soft secondary fill, with one primary detail. Every value reads one of its own tokens
-   (illustration.tokens.json), which fall back to the shared ones. In forced colors the lines take CanvasText.
+   Illustration: a small pixel drawing for an empty state, 4:3, 80 by 60 dots, 80, 160 (default) or 240px wide, so a dot
+   is always whole pixels. Most of it is five tones of one accent, mixed here from its token; paper, the floor's shadow
+   and the red, yellow and green touches have their own (illustration.tokens.json). In forced colors its edges take
+   CanvasText, its light tones Canvas and its colors Highlight.
    --------------------------------------------------------------- */
 @layer srp.components {
-.srp-illustration { display: block; flex-shrink: 0; width: var(--illustration-size-md, var(--spacing-40)); height: auto; overflow: visible; }
-.srp-illustration--sm { width: var(--illustration-size-sm, var(--spacing-24)); }
-.srp-illustration--lg { width: var(--illustration-size-lg, var(--spacing-56)); }
-.srp-illustration__fill { fill: var(--illustration-fill, var(--fill-secondary)); }
-.srp-illustration__line { fill: none; stroke: var(--illustration-line, var(--fg-tertiary)); stroke-linecap: round; stroke-linejoin: round; }
-.srp-illustration__accent { fill: none; stroke: var(--illustration-accent, var(--fg-accent)); stroke-linecap: round; stroke-linejoin: round; }
+.srp-illustration { --srp-illustration-main: var(--illustration-accent, var(--accent)); display: block; flex-shrink: 0; width: var(--illustration-size-md, var(--spacing-40)); height: auto; overflow: visible; shape-rendering: crispEdges; }
+.srp-illustration--sm { width: var(--illustration-size-sm, var(--spacing-20)); }
+.srp-illustration--lg { width: var(--illustration-size-lg, var(--spacing-60)); }
+/* stylelint-disable serupa/no-raw-value, serupa/color-through-component-token -- how far each tone leans to black or white is how the drawing is shaded, not a design value: --illustration-accent sets them all */
+.srp-illustration__ink { stroke: color-mix(in oklab, var(--srp-illustration-main), var(--black) 45%); }
+.srp-illustration__deep { stroke: color-mix(in oklab, var(--srp-illustration-main), var(--black) 22%); }
+.srp-illustration__main { stroke: var(--srp-illustration-main); }
+.srp-illustration__soft { stroke: color-mix(in oklab, var(--srp-illustration-main), var(--white) 48%); }
+.srp-illustration__light { stroke: color-mix(in oklab, var(--srp-illustration-main), var(--white) 80%); }
+.srp-illustration__paper { stroke: var(--illustration-paper, var(--white)); }
+.srp-illustration__shadow { stroke: var(--illustration-shadow, var(--border-strong)); }
+.srp-illustration__red { stroke: var(--illustration-red, var(--red-600)); }
+.srp-illustration__red-edge { stroke: color-mix(in oklab, var(--illustration-red, var(--red-600)), var(--black) 32%); }
+.srp-illustration__yellow { stroke: var(--illustration-yellow, var(--yellow-400)); }
+.srp-illustration__yellow-edge { stroke: color-mix(in oklab, var(--illustration-yellow, var(--yellow-400)), var(--black) 45%); }
+.srp-illustration__green { stroke: var(--illustration-green, var(--emerald-500)); }
+.srp-illustration__green-edge { stroke: color-mix(in oklab, var(--illustration-green, var(--emerald-500)), var(--black) 32%); }
+/* stylelint-enable serupa/no-raw-value, serupa/color-through-component-token */
 @media (forced-colors: active) {
-  .srp-illustration__fill { fill: Canvas; }
-  .srp-illustration__line { stroke: CanvasText; }
-  .srp-illustration__accent { stroke: Highlight; }
+  .srp-illustration :is(.srp-illustration__ink, .srp-illustration__red-edge, .srp-illustration__yellow-edge, .srp-illustration__green-edge) { stroke: CanvasText; }
+  .srp-illustration :is(.srp-illustration__soft, .srp-illustration__light, .srp-illustration__paper, .srp-illustration__shadow) { stroke: Canvas; }
+  .srp-illustration :is(.srp-illustration__deep, .srp-illustration__main, .srp-illustration__red, .srp-illustration__yellow, .srp-illustration__green) { stroke: Highlight; }
 }
 }

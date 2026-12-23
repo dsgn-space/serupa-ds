@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ProductPage } from './ProductPage';
+import { FLANNEL } from '../../blocks/ProductGrid/productGridPictures';
 
 /* Product page: one product with its pictures, price, choices and Add to cart. ProductPage.mdx says why each part
    is there and what stays the app's job. The links go nowhere here. */
@@ -22,7 +23,7 @@ export const SoldOut: Story = {
   args: {
     product: {
       name: 'Flannel shirt', summary: 'A brushed cotton flannel for cold mornings.', price: 48, rating: 3.9, left: 0,
-      pictures: [{ src: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 400 400"><rect width="400" height="400" fill="#e5dada"/><path d="M150 90 L110 110 L70 170 L115 195 L125 180 L125 320 L275 320 L275 180 L285 195 L330 170 L290 110 L250 90 Q200 125 150 90 Z" fill="#9b2c2c"/></svg>'), alt: 'The front of the shirt in Red' }],
+      pictures: [{ src: FLANNEL, alt: 'The front of the shirt in Red check' }],
       options: [{ id: 'size', label: 'Size', choices: [{ value: 'm', label: 'M', soldOut: true }] }],
       details: [{ term: 'Fabric', value: '100% cotton' }],
       delivery: 'Free delivery in 3 to 5 working days.',

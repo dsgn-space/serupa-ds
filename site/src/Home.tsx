@@ -8,32 +8,16 @@ import { Badge } from '../../src/components/Badge/Badge';
 import { Button } from '../../src/components/Button/Button';
 import { Card, CardHeader } from '../../src/components/Card/Card';
 import { Heading } from '../../src/components/Heading/Heading';
-import { Icon } from '../../src/components/Icon/Icon';
 import { Progress } from '../../src/components/Progress/Progress';
 import { Select } from '../../src/components/Select/Select';
 import { Switch } from '../../src/components/Switch/Switch';
-import { Diversity3, Extension, Favorite, PartnerExchange, Target } from '../../src/material';
-import type { IconData } from '../../src/material';
 import { pages, pagesOf, sections } from './pages';
+import { Principle, PRINCIPLES } from './principles';
 import { InviteCard, ProjectCard, StatusBadges, WaitingAlert } from './Sample';
 import { DEVICES, Screen } from './Screen';
 import { Shell } from './Shell';
 import { BRANDS, brandName, useTheme } from './theme';
 
-export const PRINCIPLES = facts.principles.filter((p) => p.name !== 'Influences');
-// Each principle's icon, by its heading on the principles page. A principle not named here shows without one.
-const PRINCIPLE_ICONS: Record<string, IconData> = { Purpose: Target, Trust: PartnerExchange, Familiarity: Extension, Inclusion: Diversity3, Craft: Favorite };
-
-/** One principle as the home and About pages list it: its icon, number, name and line. */
-export function Principle({ name, line, n }: { name: string; line: string; n: number }) {
-  const icon = PRINCIPLE_ICONS[name];
-  return <li className="site-principle">
-    {icon && <span className="site-principle__icon"><Icon icon={icon} size="lg" /></span>}
-    <span className="site-principle__n" aria-hidden="true">{String(n).padStart(2, '0')}</span>
-    <Heading level={3} className="site-principle__name">{name}</Heading>
-    <p className="site-principle__line">{line}</p>
-  </li>;
-}
 const number = (n: number) => n.toLocaleString('en');
 const STATS: Array<[string, string]> = [
   [number(pages.filter((p) => p.component).length), 'components'],

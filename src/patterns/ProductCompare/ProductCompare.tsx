@@ -17,6 +17,7 @@ import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { CALM_200, CALM_300, STREET_ONE } from './productComparePictures';
 
 /* Product compare: two to four products side by side, a row for each thing they differ on, and a way to see only the
    differences. For an app to copy. What it carries (WCAG 2.2):
@@ -70,9 +71,6 @@ export interface ProductCompareProps {
   online?: boolean | undefined;
 }
 
-const pic = (band: string, cup: string, bg: string) => 'data:image/svg+xml,' + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="${bg}"/>` +
-  `<path d="M100 230 Q100 90 200 90 Q300 90 300 230" fill="none" stroke="${band}" stroke-width="22"/><rect x="72" y="210" width="62" height="100" rx="24" fill="${cup}"/><rect x="266" y="210" width="62" height="100" rx="24" fill="${cup}"/></svg>`);
 const demoFeatures: CompareFeature[] = [
   { key: 'battery', label: 'Battery', unit: 'hours' },
   { key: 'weight', label: 'Weight', unit: 'g' },
@@ -82,9 +80,9 @@ const demoFeatures: CompareFeature[] = [
   { key: 'colors', label: 'Colors' },
 ];
 const demo: CompareProduct[] = [
-  { id: 'h1', name: 'Calm 300', href: '#calm-300', image: pic('#27272a', '#3f3f46', '#e4e4e7'), price: 199, values: { battery: 30, weight: 250, noise: true, wired: true, fold: true, colors: 'Black, sand' } },
-  { id: 'h2', name: 'Calm 200', href: '#calm-200', image: pic('#52525b', '#71717a', '#f4f4f5'), price: 129, values: { battery: 24, weight: 262, noise: true, wired: true, fold: false, colors: 'Black' } },
-  { id: 'h3', name: 'Street One', href: '#street-one', image: pic('#1e3a8a', '#2563eb', '#dbeafe'), price: 79, values: { battery: 40, weight: 190, noise: false, wired: true, fold: true, colors: null } },
+  { id: 'h1', name: 'Calm 300', href: '#calm-300', image: CALM_300, price: 199, values: { battery: 30, weight: 250, noise: true, wired: true, fold: true, colors: 'Black, sand' } },
+  { id: 'h2', name: 'Calm 200', href: '#calm-200', image: CALM_200, price: 129, values: { battery: 24, weight: 262, noise: true, wired: true, fold: false, colors: 'Black' } },
+  { id: 'h3', name: 'Street One', href: '#street-one', image: STREET_ONE, price: 79, values: { battery: 40, weight: 190, noise: false, wired: true, fold: true, colors: null } },
 ];
 
 /** The features whose values aren't all the same across the products. */
