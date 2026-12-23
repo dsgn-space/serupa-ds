@@ -5,7 +5,7 @@ import facts from 'virtual:site-facts';
 import story from '../content/story.md?raw';
 import { Button } from '../../src/components/Button/Button';
 import { Heading } from '../../src/components/Heading/Heading';
-import { Principle, PRINCIPLES } from './Home';
+import { Principle, PRINCIPLES } from './principles';
 import { Markdown } from './markdown';
 import { Shell } from './Shell';
 

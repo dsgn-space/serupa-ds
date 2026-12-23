@@ -2,33 +2,63 @@
   "illustration": {
     "$description": "Illustration's component tokens. Each one is an optional override: set the CSS variable (--illustration-<name>) on the page, a container or one Illustration, and every Illustration inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults.",
     "color": {
-      "line": {
-        "$type": "color",
-        "$value": "{color.fg-tertiary}",
-        "$description": "The outlines (3:1 on the surface behind).",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--illustration-line"
-          }
-        }
-      },
-      "fill": {
-        "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The shapes' soft fill.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--illustration-fill"
-          }
-        }
-      },
       "accent": {
         "$type": "color",
-        "$value": "{color.fg-accent}",
-        "$description": "The one detail that says what happened: the lens, the check, the slash (3:1 on the surface behind).",
+        "$value": "{color.accent}",
+        "$description": "The color most of the drawing is made of: its outline, shadows and lights are mixed from it.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--illustration-accent"
+          }
+        }
+      },
+      "paper": {
+        "$type": "color",
+        "$value": "{color.white}",
+        "$description": "The white parts: a page, a cloud, the check.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--illustration-paper"
+          }
+        }
+      },
+      "shadow": {
+        "$type": "color",
+        "$value": "{color.border-strong}",
+        "$description": "The shadow on the floor.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--illustration-shadow"
+          }
+        }
+      },
+      "red": {
+        "$type": "color",
+        "$value": "{color.red-600}",
+        "$description": "The red touches; their darker edge is mixed from it.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--illustration-red"
+          }
+        }
+      },
+      "yellow": {
+        "$type": "color",
+        "$value": "{color.yellow-400}",
+        "$description": "The yellow touches; their darker edge is mixed from it.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--illustration-yellow"
+          }
+        }
+      },
+      "green": {
+        "$type": "color",
+        "$value": "{color.emerald-500}",
+        "$description": "The green touches; their darker edge is mixed from it.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--illustration-green"
           }
         }
       }
@@ -36,8 +66,8 @@
     "sizing": {
       "size-sm": {
         "$type": "dimension",
-        "$value": "{spacing.spacing-24}",
-        "$description": "size=\"sm\" (96px wide).",
+        "$value": "{spacing.spacing-20}",
+        "$description": "size=\"sm\" (80px wide, one pixel a dot).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--illustration-size-sm"
@@ -47,7 +77,7 @@
       "size-md": {
         "$type": "dimension",
         "$value": "{spacing.spacing-40}",
-        "$description": "size=\"md\" (160px wide).",
+        "$description": "size=\"md\" (160px wide, two pixels a dot).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--illustration-size-md"
@@ -56,8 +86,8 @@
       },
       "size-lg": {
         "$type": "dimension",
-        "$value": "{spacing.spacing-56}",
-        "$description": "size=\"lg\" (224px wide).",
+        "$value": "{spacing.spacing-60}",
+        "$description": "size=\"lg\" (240px wide, three pixels a dot).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--illustration-size-lg"

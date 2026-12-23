@@ -1,6 +1,6 @@
 # Default
-- dialog "The sea under a pale sky":
-  - heading "The sea under a pale sky" [level=2]
+- dialog "A sailing boat on a blue sea":
+  - heading "A sailing boat on a blue sea" [level=2]
   - button "Close"
   - figure "Lombok"
   - button "Previous image"
@@ -40,14 +40,14 @@
     - button "A hillside at dusk":
       - img "A hillside at dusk"
   - listitem:
-    - button "The sea under a pale sky":
-      - img "The sea under a pale sky"
+    - button "A sailing boat on a blue sea":
+      - img "A sailing boat on a blue sea"
   - listitem:
-    - button "A tall blue tower":
-      - img "A tall blue tower"
+    - button "A tall violet tower with a clock, above the roofs":
+      - img "A tall violet tower with a clock, above the roofs"
   - listitem:
-    - button "A green field under a yellow sky":
-      - img "A green field under a yellow sky"
+    - button "Sunflowers under a blue sky, with a red barn behind them":
+      - img "Sunflowers under a blue sky, with a red barn behind them"
 
 # LongText
 - dialog "Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung and a title long enough to wrap twice":
@@ -59,10 +59,10 @@
   - button "Next image"
 
 # Loop
-- dialog "A green field under a yellow sky":
-  - heading "A green field under a yellow sky" [level=2]
+- dialog "Sunflowers under a blue sky, with a red barn behind them":
+  - heading "Sunflowers under a blue sky, with a red barn behind them" [level=2]
   - button "Close"
-  - figure "Rice fields near Ubud"
+  - figure "Sunflower fields near Lembang"
   - button "Previous image"
   - text: 4 of 4
   - button "Next image"
@@ -83,8 +83,8 @@
   - figure "Bromo, before sunrise"
 
 # Tall
-- dialog "A tall blue tower":
-  - heading "A tall blue tower" [level=2]
+- dialog "A tall violet tower with a clock, above the roofs":
+  - heading "A tall violet tower with a clock, above the roofs" [level=2]
   - button "Close"
   - figure
   - button "Previous image"

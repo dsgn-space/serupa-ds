@@ -25,6 +25,7 @@ import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { LINEN, LINEN_BACK, LINEN_NAVY } from './productPagePictures';
 
 /* Product page: one product in a shop, with its pictures, its price, the choices to make (color, size), how many,
    and Add to cart. For an app to copy. What it carries (WCAG 2.2):
@@ -120,21 +121,17 @@ export interface ProductPageProps {
   online?: boolean | undefined;
 }
 
-// A drawn shirt, so the demo loads nothing from another server.
-const shirt = (fill: string, bg: string, extra = '') => 'data:image/svg+xml,' + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 400 400"><rect width="400" height="400" fill="${bg}"/>` +
-  `<path d="M150 90 L110 110 L70 170 L115 195 L125 180 L125 320 L275 320 L275 180 L285 195 L330 170 L290 110 L250 90 Q200 125 150 90 Z" fill="${fill}" stroke="#00000033" stroke-width="2"/>${extra}</svg>`);
 const demo: ProductInfo = {
   name: 'Linen shirt',
   summary: 'A loose shirt in washed linen that softens with every wash. Cut straight, with a box pleat at the back.',
   price: 39, was: 52, rating: 4.5, left: 4,
   pictures: [
-    { src: shirt('#e9dfc8', '#d6cfc0', '<path d="M200 108 L200 320" stroke="#00000033" stroke-width="2"/>'), alt: 'The front of the shirt in Sand, with a button placket' },
-    { src: shirt('#e9dfc8', '#cfc8b8', '<path d="M185 112 L185 160 M215 112 L215 160" stroke="#00000033" stroke-width="2"/>'), alt: 'The back, with a box pleat under the collar' },
-    { src: shirt('#3c5a80', '#d9e0ea', '<path d="M200 108 L200 320" stroke="#00000033" stroke-width="2"/>'), alt: 'The front of the shirt in Navy' },
+    { src: LINEN, alt: 'The front of the shirt in Sand, with a button placket' },
+    { src: LINEN_BACK, alt: 'The back, with a box pleat under the collar' },
+    { src: LINEN_NAVY, alt: 'The front of the shirt in Navy' },
   ],
   options: [
-    { id: 'color', label: 'Color', choices: [{ value: 'sand', label: 'Sand', swatch: '#e9dfc8' }, { value: 'navy', label: 'Navy', swatch: '#3c5a80' }] },
+    { id: 'color', label: 'Color', choices: [{ value: 'sand', label: 'Sand', swatch: '#e8d5ae' }, { value: 'navy', label: 'Navy', swatch: '#2f55a4' }] },
     { id: 'size', label: 'Size', choices: [{ value: 's', label: 'S' }, { value: 'm', label: 'M' }, { value: 'l', label: 'L' }, { value: 'xl', label: 'XL', soldOut: true }] },
   ],
   details: [

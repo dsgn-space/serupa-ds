@@ -6,17 +6,17 @@ import { Card } from '../../components/Card/Card';
 import { Toaster } from '../../components/Toast/Toast';
 import { SerupaProvider } from '../../internal/provider';
 import { CartSummary, type CartItem, type CartSummaryProps } from './CartSummary';
+import { BATIK, LINEN, OXFORD } from './cartSummaryPictures';
 
 /* Cart summary (RU19): the cart's items, a coupon and the total, as a block an app copies. CartSummary.mdx says what
    each part is for. The stories put it on a small page (a skip link, main and an h1) in a Card, with a Toaster for
    Remove's Undo, and keep the items in state so quantities and Remove work. SAVE10 takes 10 off; any other code
    doesn't apply. The pictures are drawn here, so the stories need no network. */
 const wait = () => new Promise((resolve) => { window.setTimeout(resolve, 600); });
-const pic = (shirt: string, bg: string) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 400 400"><rect width="400" height="400" fill="${bg}"/><path d="M150 90 L110 110 L70 170 L115 195 L130 175 V320 H270 V175 L285 195 L330 170 L290 110 L250 90 Q200 130 150 90Z" fill="${shirt}"/></svg>`);
 const items: CartItem[] = [
-  { id: 'linen', name: 'Linen shirt', href: '#linen', image: pic('#f5f0e6', '#d6cfc0'), price: 39, quantity: 2, max: 5 },
-  { id: 'oxford', name: 'Oxford shirt', href: '#oxford', image: pic('#9db4d9', '#e3e8f0'), price: 32, quantity: 1 },
-  { id: 'batik', name: 'Batik shirt, short sleeves', href: '#batik', image: pic('#7a3b1d', '#ecd9c6'), price: 45.5, quantity: 1, max: 1 },
+  { id: 'linen', name: 'Linen shirt', href: '#linen', image: LINEN, price: 39, quantity: 2, max: 5 },
+  { id: 'oxford', name: 'Oxford shirt', href: '#oxford', image: OXFORD, price: 32, quantity: 1 },
+  { id: 'batik', name: 'Batik shirt, short sleeves', href: '#batik', image: BATIK, price: 45.5, quantity: 1, max: 1 },
 ];
 
 /** Keeps the items in state, so the quantities and Remove work in the story. */
@@ -75,6 +75,6 @@ export const Indonesian: Story = {
 export const LongText: Story = {
   args: {
     currency: 'EUR',
-    items: [{ id: 'lang', name: 'Langärmeliges Baumwollhemd mit Knopfleiste und Brusttasche', href: '#lang', image: pic('#5b6c8f', '#dde2ec'), price: 1249999.99, quantity: 3 }, ...items.slice(1, 2)],
+    items: [{ id: 'lang', name: 'Langärmeliges Baumwollhemd mit Knopfleiste und Brusttasche', href: '#lang', image: OXFORD, price: 1249999.99, quantity: 3 }, ...items.slice(1, 2)],
   },
 };

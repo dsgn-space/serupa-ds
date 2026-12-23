@@ -2,19 +2,14 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Image } from '../Image/Image';
 import { Lightbox, type LightboxItem } from './Lightbox';
+import { DUSK, FIELD, SEA, TOWER } from './lightboxPictures';
 
-// Local pictures, so stories load nothing from other servers.
-const svg = (w: number, h: number, body: string) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`);
-const DUSK = svg(800, 500, '<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect width="800" height="500" fill="url(#s)"/><circle cx="560" cy="300" r="60" fill="#fde68a"/><path d="M0 380 Q200 300 400 370 T800 340 V500 H0Z" fill="#14532d"/>');
-const SEA = svg(800, 500, '<rect width="800" height="500" fill="#bae6fd"/><rect y="280" width="800" height="220" fill="#0369a1"/><circle cx="200" cy="140" r="50" fill="#fef9c3"/>');
-const TOWER = svg(400, 600, '<rect width="400" height="600" fill="#e0e7ff"/><rect x="150" y="120" width="100" height="480" fill="#4338ca"/><rect x="175" y="60" width="50" height="60" fill="#6366f1"/>');
-const FIELD = svg(800, 800, '<rect width="800" height="800" fill="#fef3c7"/><rect y="500" width="800" height="300" fill="#65a30d"/>');
 
 const photos: LightboxItem[] = [
-  { src: DUSK, alt: 'A hillside at dusk', caption: 'Bromo, before sunrise', width: 800, height: 500 },
-  { src: SEA, alt: 'The sea under a pale sky', caption: 'Lombok', width: 800, height: 500 },
-  { src: TOWER, alt: 'A tall blue tower', width: 400, height: 600 },
-  { src: FIELD, alt: 'A green field under a yellow sky', caption: 'Rice fields near Ubud', width: 800, height: 800 },
+  { src: DUSK, alt: 'A hillside at dusk', caption: 'Bromo, before sunrise', width: 800, height: 504 },
+  { src: SEA, alt: 'A sailing boat on a blue sea', caption: 'Lombok', width: 800, height: 504 },
+  { src: TOWER, alt: 'A tall violet tower with a clock, above the roofs', width: 480, height: 720 },
+  { src: FIELD, alt: 'Sunflowers under a blue sky, with a red barn behind them', caption: 'Sunflower fields near Lembang', width: 640, height: 640 },
 ];
 
 const meta = {

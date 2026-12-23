@@ -340,7 +340,7 @@ Storybook's sidebar lists them by group: Actions, Forms, Feedback, Overlays, Nav
 | [Badge](src/components/Badge/README.md) | A short label for status, counts and categories, optionally clickable. |
 | [EmptyState](src/components/EmptyState/README.md) | What a page or a panel shows when there's nothing in it yet, or nothing matches: an icon, a few words saying what's empty, what it means, and the action that fills it. |
 | [ErrorBoundary](src/components/ErrorBoundary/README.md) | Catches an error thrown while rendering anything inside it and shows a message with "Try again" in its place, so one broken widget doesn't blank the whole page. |
-| [Illustration](src/components/Illustration/README.md) (beta) | A small line drawing for an empty state, an error page or a finished flow. |
+| [Illustration](src/components/Illustration/README.md) (beta) | A small pixel drawing for an empty state, an error page or a finished flow. |
 | [Loader](src/components/Loader/README.md) | Shows that something is loading when you can't say how far along it is. |
 | [Meter](src/components/Meter/README.md) | Shows a measurement within a known range: storage used, a plan's seats, a password's strength, a battery level. |
 | [OfflineBanner](src/components/OfflineBanner/README.md) (beta) | Says when the connection drops and when it comes back, on screen and to screen readers. |
@@ -381,7 +381,7 @@ Storybook's sidebar lists them by group: Actions, Forms, Feedback, Overlays, Nav
 | [Rating](src/components/Rating/README.md) | Stars to pick a score (how was your stay, how useful was this article) or to show one (a product's average). |
 | [SearchInput](src/components/SearchInput/README.md) | A search field: a search icon at the start, and a × at the end once something is typed. |
 | [SegmentedControl](src/components/SegmentedControl/README.md) | Picks one of a few options shown side by side, such as a view (List, Board) or a period (Day, Week, Month). |
-| [Select](src/components/Select/README.md) | A native `<select>` styled like Input: the same three heights (24, 32 and 44px), colors, focus ring and states, with a chevron and an optional left icon. |
+| [Select](src/components/Select/README.md) | A native `<select>` styled like Input: the same three heights (24, 32 and 44px), colors, focus ring and states, with a chevron and an optional start icon. |
 | [SignaturePad](src/components/SignaturePad/README.md) (beta) | A place to sign: people draw their signature with a mouse, pen or finger, or type their full name instead. |
 | [Slider](src/components/Slider/README.md) | Picks a number, or a range with two thumbs, by dragging along a track or with the keyboard. |
 | [Switch](src/components/Switch/README.md) | An on/off setting that takes effect at once. |

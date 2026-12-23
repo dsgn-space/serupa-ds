@@ -385,6 +385,26 @@ Use the `Icon` component (`<Icon name="delete" />`) or pass a name to Button (`s
 
 **Custom icons.** For what Material Symbols doesn't have, draw your own on the same 24×24 grid, in one color, and put the SVGs in `assets/Icons/` (`serupa-sparkle.svg`). `node tools/icons/build.mjs` cleans them and builds them into the components, so `<Icon name="serupa-sparkle" />` and `startIcon="serupa-sparkle"` work with the same sizes, colors and accessibility as Material Symbols. The build refuses anything unsafe or off-system with the reason. Drawing rules and details are in the Icon guidelines.
 
+## Illustration style
+
+Illustrations are **pixel drawings**: friendly, bright and shaded, built from square dots. They all follow the same rules, so a shirt, a face and an empty box look drawn by one hand.
+
+- **Dots:** every dot in a picture is the same size and sits on one grid. A moment is 80 by 60 dots, a face 32 by 32, a thing or a place about 100 across. Show a drawing at whole pixels a dot, as the Illustration component's sizes do.
+- **Light:** it comes from the top left. The highlight is there, and the shadow is at the bottom right.
+- **Shading:** five tones of one color, from outline to highlight, with a checkerboard where two meet. No gradients and no blur.
+- **Outline:** one dot wide, in the shape's own darkest tone. Never black.
+- **Shadow:** a checkerboard on the floor, a little to the right, so a thing stands on something.
+- **Color:** a drawing for a moment is made of the theme's accent, with white and small touches of red, yellow and green. Products, people and places keep their own natural colors on a light tint.
+- **Background:** a moment in a page has none. A drawing that opens a section or fills a card stands on a field: one bright brand color, with larger squares in lighter and darker tones of it gathered in two opposite corners. Give the drawing another color than its field.
+- **Faces:** simple and kind. Two dots for each eye, a short smile, a little pink on the cheeks. Skin and hair keep natural colors, and the shirt brings the bright one. No half-closed eyes, no teeth, no drawn lips.
+- **Subject:** one clear thing in a picture, large enough to read at its smallest size.
+
+Use an illustration where a picture helps: an empty or failed page, a finished flow, a stand-in for a photo. Use an [icon](?path=/docs/foundations-icons--docs) for an action, a status or a place in the navigation. Don't put two illustrations side by side to decorate, and don't mix this style with flat, outlined or 3D art.
+
+**Accessibility.** The words beside a picture say what happened, so the picture is hidden from screen readers. When it says something the words don't, give it a name (`label`) or alternative text (`alt`). Never put words in a picture.
+
+**Drawing another.** The pictures are code, in `tools/pictures/`: `spots.mjs` (moments and principles), `faces.mjs`, `products.mjs` and `scenes.mjs`, on the drawing kit in `draw.mjs`, which does the tones, the checkerboards and the outlines. Add the drawing there, list it in `build.mjs`, and run `npm run pictures`.
+
 ## Backgrounds
 
 Background utilities, as classes in `bundle.css`. Backgrounds have no scale of their own: the colors are the role tokens, so there are no new tokens.

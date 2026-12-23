@@ -3,14 +3,13 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Carousel } from './Carousel';
 import { Image } from '../Image/Image';
 import { Card, CardBody } from '../Card/Card';
+import { DUSK, NIGHT, NOON, SUNSET } from './carouselPictures';
 
-// Local pictures, so stories load nothing from other servers.
-const pic = (sky: string, sun: string, hill: string) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="${sky}"/><circle cx="560" cy="260" r="70" fill="${sun}"/><path d="M0 440 Q200 340 400 420 T800 400 V600 H0Z" fill="${hill}"/></svg>`);
 const PICS = [
-  { src: pic('#1e3a8a', '#fde68a', '#14532d'), alt: 'Hills at dusk' },
-  { src: pic('#0ea5e9', '#fef9c3', '#166534'), alt: 'Hills at noon' },
-  { src: pic('#7c2d12', '#fdba74', '#3f2a1d'), alt: 'Desert at sunset' },
-  { src: pic('#0f172a', '#e2e8f0', '#1e293b'), alt: 'Hills at night' },
+  { src: DUSK, alt: 'Hills at dusk' },
+  { src: NOON, alt: 'Hills at noon' },
+  { src: SUNSET, alt: 'Desert at sunset' },
+  { src: NIGHT, alt: 'Hills at night' },
 ];
 
 const meta = {

@@ -2,9 +2,8 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar } from './Avatar';
 import { useName } from '../../../.storybook/content';
+import { ADA, ATLAS, DESIGN } from './avatarPictures';
 
-// A stand-in photo, so the stories work offline.
-const PHOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs><rect width="80" height="80" fill="url(#g)"/><circle cx="40" cy="32" r="14" fill="#fff" opacity=".85"/><ellipse cx="40" cy="74" rx="26" ry="20" fill="#fff" opacity=".85"/></svg>');
 
 const meta = {
   title: 'Components/Content/Avatar',
@@ -24,7 +23,7 @@ const Row = ({ children }: { children: React.ReactNode }) => <div className="fle
 export const Playground: Story = {};
 
 // The names follow Storybook's Content menu (.storybook/content.ts): the worst case's initials and words.
-const Kind = () => { const ada = useName('Ada Lovelace'), grace = useName('Grace Hopper'); return <Row><Avatar src={PHOTO} name={ada} /><Avatar name={grace} /><Avatar /><Avatar name="Atlas" shape="square" /></Row>; };
+const Kind = () => { const ada = useName('Ada Lovelace'), grace = useName('Grace Hopper'); return <Row><Avatar src={ADA} name={ada} /><Avatar name={grace} /><Avatar /><Avatar src={ATLAS} name="Atlas" shape="square" /></Row>; };
 export const Kinds: Story = {
   name: 'Picture, initials and icon',
   render: () => <Kind />,
@@ -36,10 +35,10 @@ export const Sizes: Story = {
 };
 
 export const Status: Story = {
-  render: () => <Row>{(['online', 'busy', 'away', 'offline'] as const).map((s) => <Avatar key={s} status={s} src={PHOTO} name="Ada Lovelace" />)}</Row>,
+  render: () => <Row>{(['online', 'busy', 'away', 'offline'] as const).map((s) => <Avatar key={s} status={s} src={ADA} name="Ada Lovelace" />)}</Row>,
 };
 
-const Named = () => { const ada = useName('Ada Lovelace'); return <div className="flex items-center gap-2 text-sm"><Avatar src={PHOTO} name={ada} alt="" size="sm" />{ada}</div>; };
+const Named = () => { const ada = useName('Ada Lovelace'); return <div className="flex items-center gap-2 text-sm"><Avatar src={ADA} name={ada} alt="" size="sm" />{ada}</div>; };
 export const WithName: Story = {
   name: 'Next to a name',
   render: () => <Named />,
@@ -58,10 +57,10 @@ export const LongName: Story = {
 /** Do: circles for people, squares for a team, workspace or app. */
 export const DoShapeByKind: Story = {
   name: 'Do: circles for people, squares for things',
-  render: () => <Row><Avatar src={PHOTO} name="Ada Lovelace" /><Avatar name="Grace Hopper" /><Avatar name="Atlas" shape="square" /><Avatar name="Design team" shape="square" /></Row>,
+  render: () => <Row><Avatar src={ADA} name="Ada Lovelace" /><Avatar name="Grace Hopper" /><Avatar src={ATLAS} name="Atlas" shape="square" /><Avatar src={DESIGN} name="Design team" shape="square" /></Row>,
 };
 /** Don't: a workspace in a circle among people, where it reads as one more person. */
 export const DontMixShapes: Story = { tags: ['!visual'],
   name: "Don't: one shape for everything",
-  render: () => <Row><Avatar src={PHOTO} name="Ada Lovelace" /><Avatar name="Grace Hopper" /><Avatar name="Atlas" /><Avatar name="Design team" /></Row>,
+  render: () => <Row><Avatar src={ADA} name="Ada Lovelace" /><Avatar name="Grace Hopper" /><Avatar src={ATLAS} name="Atlas" /><Avatar src={DESIGN} name="Design team" /></Row>,
 };
