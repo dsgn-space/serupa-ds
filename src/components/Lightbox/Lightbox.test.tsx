@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { THEMES, contrast, css, safeArea, ringCut } from '../../../tools/test/vitest/helpers';
+import { SerupaProvider } from '../../internal/provider';
 import { Lightbox, type LightboxItem } from './Lightbox';
 
 const pic = (color: string, w = 80, h = 50) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="${color}"/></svg>`);
@@ -143,6 +144,13 @@ describe('Lightbox', () => {
     await expect.poll(() => stage.getAttribute('data-state')).toBe('loaded');
     const r = stage.getBoundingClientRect();
     expect(Math.round((r.width / r.height) * 100) / 100).toBeCloseTo(0.63, 1);
+  });
+
+  test("the count is in the language's own digits, shown and said", async () => {
+    await render(<SerupaProvider locale="ar-EG"><Lightbox items={PHOTOS} defaultOpen /></SerupaProvider>);
+    expect(described()).toBe('١ of ٣');
+    await userEvent.click(next());
+    await said('A green square, ٢ of ٣');
   });
 
   test('the caption and the count read 4.5:1 on the dialog in every theme', async () => {
