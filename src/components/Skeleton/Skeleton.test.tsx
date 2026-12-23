@@ -111,10 +111,7 @@ describe('Skeleton', () => {
 
   test('fill: the text color at 10%, with a lighter band (5%) sweeping left to right every 2s, ease-in-out, on translate (EE1)', async () => {
     await render(<Skeletons />);
-    const b = q('#sk1 span:empty');
-    // the browser works out the shine once it has drawn the bone in view: before that its width reads "300%", not pixels
-    await expect.poll(() => getComputedStyle(b, '::after').width).toMatch(/px$/);
-    const s = getComputedStyle(b, '::after'), stops = s.backgroundImage.match(/color\(srgb [^)]*\)|rgba?\([^)]*\)/g) || [];
+    const b = q('#sk1 span:empty'), s = getComputedStyle(b, '::after'), stops = s.backgroundImage.match(/color\(srgb [^)]*\)|rgba?\([^)]*\)/g) || [];
     expect(stops.length).toBe(13);
     expect(stops[0]).toMatch(/15 23 42|0\.0588/);
     expect(stops[0]).toMatch(/\/ 0\.1\)|, 0\.1\)/);
@@ -134,15 +131,16 @@ describe('Skeleton', () => {
     expect(Math.round(moved)).toBe(2);
   });
 
-  test('far off screen the shine doesn\'t run until the skeleton scrolls near: placeholders below the fold don\'t slow a phone\'s scrolling', async () => {
-    await render(<div><div style={{ height: '8000px' }} /><Skeleton id="skf" delay={0} /></div>);
-    const sweeps = () => q('#skf span:empty').getAnimations({ subtree: true }).filter((a) => a instanceof CSSAnimation && a.animationName === 'srp-skeleton-sweep' && a.playState === 'running').length;
-    const box = () => { const r = q('#skf span:empty').getBoundingClientRect(); return [r.width, r.height]; };
-    const away = box();
-    await expect.poll(sweeps).toBe(0);
+  test('off screen the shine stops and the fill stays, on the page and in a scrolling box: placeholders below the fold don\'t slow a phone\'s scrolling', async () => {
+    await render(<div><Skeleton id="skn" delay={0} /><div id="pane" style={{ height: '100px', overflow: 'auto' }}><div style={{ height: '900px' }} /><Skeleton id="skp" delay={0} /></div><div style={{ height: '8000px' }} /><Skeleton id="skf" delay={0} /></div>);
+    const shine = (id: string) => getComputedStyle(q('#' + id + ' span:empty'), '::after');
+    const running = () => ['skn', 'skp', 'skf'].map((id) => shine(id).animationName !== 'none');
+    await expect.poll(running).toEqual([true, false, false]);
+    expect([shine('skp').backgroundImage, shine('skf').backgroundImage]).toEqual([shine('skn').backgroundImage, shine('skn').backgroundImage]);
     el('skf').scrollIntoView();
-    await expect.poll(sweeps).toBe(1);
-    expect(box()).toEqual(away);
+    await expect.poll(running).toEqual([false, false, true]);
+    el('skp').scrollIntoView();
+    await expect.poll(() => running()[1]).toBe(true);
   });
 
   test('reduced motion: the skeleton is a still fill (the text color at 10%), no shimmer', async () => {
