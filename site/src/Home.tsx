@@ -17,25 +17,21 @@ import { Hello, Window } from './home/Scenes';
 import { SCREENS, Screens } from './home/Screens';
 import { keep, type Settings, useMedia, useSettings } from './home/settings';
 import { Squares } from './home/Squares';
-import { languages, ownName, pageLanguage, pickLanguage } from './language';
+import { languages, pageLanguage } from './language';
 import { COUNT } from './pages';
 import { RouterLink } from './router';
 import { Shell } from './Shell';
 import { BRANDS, useTheme } from './theme';
-import { pathIn, say, siteLanguage, siteLanguages } from './words';
+import { openIn, say, siteLanguage, siteLanguages } from './words';
 
 /** The hero's drawing: the phone in the page's color, and each part on its way into it in one of its own. */
 const PARTS: Array<[Drawing, string?]> = [['phone'], ['button', 'orange'], ['toggle', 'emerald'], ['calendar', 'rose'], ['rating', 'amber'], ['message', 'violet']];
 const DICE: Record<string, Drawing> = { sharp: 'diceSharp', default: 'diceDefault', round: 'diceRound' };
-// How the switch names a language: English says which one, since dates differ between them.
-const LANGUAGE_NAMES: Record<string, string> = { en: 'English (US)', id: 'Bahasa Indonesia' };
 
 /** Opens the page in another language, at the same place and with the same settings: each language has an address. */
 function speak(id: string, settings: Settings) {
-  pickLanguage(id);
-  if (id === siteLanguage()) return;
   keep({ settings, scroll: window.scrollY });
-  window.location.assign(import.meta.env.BASE_URL.replace(/\/$/, '') + pathIn('/', id));
+  openIn(id, '/');
 }
 
 /** The way in to a part of the docs. */
@@ -92,7 +88,7 @@ export function Home() {
     </Box>
 
     <Box name="language" title={say('Localization')} text={say('Words, dates and reading direction change together. {count} languages are included.', { count: languages().length })} field={{ brand: 'rose', seed: 4 }}
-      control={<Choices label={say('Localization')} value={language} onChange={(id) => speak(id, settings)} options={siteLanguages.map(({ id }) => ({ value: id, lang: id, label: LANGUAGE_NAMES[id] ?? ownName(id) }))} />}>
+      control={<Choices label={say('Localization')} value={language} onChange={(id) => speak(id, settings)} options={siteLanguages.map(({ id, name }) => ({ value: id, lang: id, label: name }))} />}>
       <div className="site-world">
         <Hello language={language} brand={brand} />
         <div className="site-world__calendar" data-brand={brand}><Calendar key={pageLanguage().id} defaultValue={new Date(2026, 11, 22)} defaultMonth={new Date(2026, 11, 22)} /></div>

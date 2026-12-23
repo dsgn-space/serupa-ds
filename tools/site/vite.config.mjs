@@ -15,7 +15,7 @@ import postcss from 'postcss';
 import { buildUtilities } from '../utilities/build.mjs';
 import { buildRegistry, components } from '../build/registry.mjs';
 import { sitePages } from './pages.mjs';
-import { describe, DEFAULT_DESCRIPTION } from './head.mjs';
+import { describe, DEFAULT_DESCRIPTION, LANGUAGES } from './head.mjs';
 import { componentProps } from './props.mjs';
 import { siteFacts } from './facts.mjs';
 import { writeLocalHealth } from '../health.mjs';
@@ -89,6 +89,14 @@ function utilities() {
   };
 }
 
+/** The script that opens an address without a language in the one the visitor picked (site/src/words.ts openIn), before
+ *  anything shows. Nobody is sent anywhere until they have picked one. A frame has no language of its own. */
+function openKeptLanguage(base) {
+  const ids = LANGUAGES.map((l) => l.id).filter((id) => id !== 'en');
+  return `(function(){try{var k=localStorage.getItem('serupa-site-language'),b=${js(base.replace(/\/$/, ''))},p=location.pathname.slice(b.length),l=${js(ids)};`
+    + `if(l.indexOf(k)>=0&&l.concat('frame').indexOf(p.split('/')[1])<0&&!/[?&]path=/.test(location.search))location.replace(b+'/'+k+(p==='/'?'':p)+location.search+location.hash)}catch(e){}})()`;
+}
+
 /** The site's own data: its page list, each component's props, and the stories' names for the doc blocks. */
 function site() {
   /** @type {Promise<Awaited<ReturnType<typeof componentProps>>> | null} */
@@ -134,7 +142,7 @@ function site() {
     // The types changed: read the props again on the next request.
     handleHotUpdate({ file }) { if (/src[\\/]components[\\/].*\.tsx?$/.test(file) && !/\.(stories|test)\.tsx$/.test(file)) props = null; },
     // theme.js runs in <head>, before the first paint, so a visitor with a dark system never sees a light page first.
-    transformIndexHtml: (html) => html.replace('<!-- theme.js -->', () => `<script>${fs.readFileSync(path.join(ROOT, 'src', 'theme.js'), 'utf8').replaceAll('__VERSION__', version)}</script>`),
+    transformIndexHtml: (html) => html.replace('<!-- language.js -->', () => `<script>${openKeptLanguage(process.env.SERUPA_SITE_BASE || '/')}</script>`).replace('<!-- theme.js -->', () => `<script>${fs.readFileSync(path.join(ROOT, 'src', 'theme.js'), 'utf8').replaceAll('__VERSION__', version)}</script>`),
   };
 }
 

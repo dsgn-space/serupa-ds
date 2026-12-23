@@ -7,6 +7,7 @@ import { Drawer } from '../../src/components/Drawer/Drawer';
 import { IconButton } from '../../src/components/IconButton/IconButton';
 import { Kbd } from '../../src/components/Kbd/Kbd';
 import { Link } from '../../src/components/Link/Link';
+import { Menu, MenuRadioGroup, MenuRadioItem } from '../../src/components/Menu/Menu';
 import { Navbar, NavbarLink } from '../../src/components/Navbar/Navbar';
 import { Sidebar, SidebarItem, SidebarSection } from '../../src/components/Sidebar/Sidebar';
 import { SkipLink } from '../../src/components/SkipLink/SkipLink';
@@ -14,7 +15,7 @@ import { SerupaProvider } from '../../src/internal/provider';
 import { pageLanguage } from './language';
 import { pages, sectionOf, sections, type NavSection } from './pages';
 import { href, navigate, usePath } from './router';
-import { englishProps, say, searchWords, spokenProps, translated } from './words';
+import { englishProps, openIn, say, searchWords, siteLanguage, siteLanguages, spokenProps, translated } from './words';
 import { ThemeControls } from './theme';
 import { searchPages } from './search';
 import { registerSiteIcons } from './icons';
@@ -33,6 +34,15 @@ export function PageWords({ children }: { children: React.ReactNode }) {
   if (!translated()) return children;
   const { locale, labels } = pageLanguage();
   return <SerupaProvider locale={locale} labels={labels}><div className="contents" {...spokenProps()}>{children}</div></SerupaProvider>;
+}
+
+/** The switch between the site's languages: the same page at the other's address. */
+function SiteLanguageMenu({ path }: { path: string }) {
+  return <Menu placement="bottom-end" trigger={<IconButton icon="language" label={`${say('Language')}: ${siteLanguages.find((l) => l.id === siteLanguage())?.name}`} variant="ghost" />}>
+    <MenuRadioGroup label={say('Language')} value={siteLanguage()} onValueChange={(id: string) => openIn(id, path)}>
+      {siteLanguages.map((l) => <MenuRadioItem key={l.id} value={l.id}><span lang={l.id}>{l.name}</span></MenuRadioItem>)}
+    </MenuRadioGroup>
+  </Menu>;
 }
 
 // The site's own pages, after the docs' sections.
@@ -118,6 +128,7 @@ export function Shell({ children, aside, english = false }: { children: React.Re
       actions={<div className="contents" data-print="hide">
         <Button className="site-search" variant="outline" size="sm" startIcon="search" onClick={() => setSearch(true)}>{say('Search')} <Kbd keys={['mod', 'K']} size="sm" /></Button>
         <IconButton className="site-search-compact" icon="search" label={say('Search')} variant="ghost" onClick={() => setSearch(true)} />
+        <SiteLanguageMenu path={path} />
         <ThemeControls />
       </div>}>
       {sections.map((s) => <NavbarLink key={s.id} href={s.path} current={section?.id === s.id}>{say(s.label)}</NavbarLink>)}

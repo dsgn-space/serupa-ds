@@ -1,7 +1,8 @@
 // The site's own words in the language of the address: /id/components is Indonesian, /ja/components Japanese, /ar/components
-// Arabic (right to left), and an address with none is English. The code says each phrase in English, say('Search'), and site/content/<language>.json
-// has it in the others, so an English page downloads no translation. A page keeps one language for its whole life:
-// the same page in another is at that language's address, whose HTML is already drawn in it.
+// Arabic (right to left), and an address with none is English. The code says each phrase in English, say('Search'), and
+// site/content/<language>.json has it in the others, so an English page downloads no translation. A page keeps one
+// language for its whole life: the switcher opens the same page at the other language's address, whose HTML is already
+// drawn in it.
 // The docs' pages themselves are in English for now: site/src/Shell.tsx says so on each.
 import list from './site-languages.json';
 import { loadLanguage, setPageLanguage } from './language';
@@ -55,3 +56,11 @@ export function say(english: string, values: Record<string, string | number> = {
 }
 /** The words people type in the page's language to find a page. */
 export const searchWords = (path: string): string[] => (spoken.search[path] ?? '').split(/[,、،]\s*/).filter(Boolean);
+
+/** Opens a page in another language, and keeps the choice: from then on an address without a language opens in it
+ *  (index.html's script). The examples go along, whatever they were in. */
+export function openIn(id: string, path: string): void {
+  try { localStorage.setItem('serupa-site-language', id); localStorage.removeItem('serupa-site-example-language'); } catch { /* storage off: this page only */ }
+  if (id === language) return;
+  window.location.assign(import.meta.env.BASE_URL.replace(/\/$/, '') + pathIn(path, id) + window.location.hash);
+}
