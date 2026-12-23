@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { cn } from './cn';
 import { announce, ensureAnnouncer } from './announce';
+import { watchOffScreen } from './offScreen';
 import { useShowAfter } from './showAfter';
 import { spinnerDelay } from './timing';
 
@@ -11,7 +12,7 @@ export function SkeletonArt({ shape = 'text', lines = 1, waiting, className }: {
   if (shape === 'text') for (let i = 0; i < lines; i++) bones.push(<span className="srp-skeleton__line" key={i}><span className="srp-skeleton__bone" /></span>);
   else bones.push(<span className="srp-skeleton__bone" key="bone" />);
   return (
-    <span data-component="skeleton" data-size="md" data-shape={shape} aria-hidden
+    <span ref={watchOffScreen} data-component="skeleton" data-size="md" data-shape={shape} aria-hidden
       className={cn('srp-skeleton', 'srp-skeleton--' + shape, 'srp-skeleton--size-md', waiting && 'srp-skeleton--waiting', className)}>
       {bones}
     </span>
