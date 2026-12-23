@@ -21,7 +21,6 @@ import { BRANDS, useTheme } from '../theme';
 import { pathIn, siteLanguage, siteLanguages } from '../words';
 import { Swatches } from './Drafts';
 import { CORNERS } from './corners';
-import { Flag, hasFlag } from './flags';
 import { Pixels } from './pixel';
 import { SCENES } from './scenes';
 import { Squares } from './squares';
@@ -90,7 +89,7 @@ function Box({ className, title, text, brand, mode, seed = 1, control, children 
     <div className="dj-field" {...(brand ? { 'data-brand': brand, 'data-mode': mode } : {})}>{brand && <Squares seed={seed} />}{children}</div>
     <div className="dj-text"><div><Heading level={2}>{title}</Heading><p>{text}</p></div>{control}</div></section>;
 }
-interface Choice { value: string; label: string; icon?: IconSource | undefined; lang?: string }
+interface Choice { value: string; label: string; icon?: IconSource; lang?: string }
 /** Where a row of choices has no room, so they stand in a column: boxes half a phone wide, small phones, and the narrow
  *  boxes of a small laptop. */
 const HALF = '(min-width: 24.01rem) and (max-width: 47.99rem)', SMALL = '(max-width: 22rem)', SNUG = SMALL + ', (min-width: 75rem) and (max-width: 83.99rem)';
@@ -131,9 +130,9 @@ export function DraftJ() {
         <div className="dj-go"><span data-theme={brand + '-light'}><Button href="/components" size="lg" variant="secondary">{t.see}</Button></span><RouterLink href="/about">{t.story}</RouterLink></div></div>
         <div className="di-layers" dir="ltr">{([['layerPhone', brand], ['layerButton', 'orange'], ['layerSwitch', 'emerald'], ['layerCalendar', 'rose'], ['layerRating', 'amber'], ['layerMessage', 'violet']] as const).map(([n, b]) => <Drawn key={n} name={n} brand={b} />)}</div></header>
       <Box className="dj-color" title={t.color} text={fill(t.colorText, BRANDS.length)} mode={mode}><div className="dj-branch"><Squares seed={12} /><Drawn name="balance" brand={brand} /></div><Swatches className="di-sw" /></Box>
-      <Box className="dj-mode" title={t.mode} text={t.modeText} brand={mode === 'dark' ? 'indigo' : 'yellow'} seed={8} mode={mode} control={<Pick stack={HALF} label={t.mode} value={chosen} onChange={(v) => set({ mode: v as 'auto' | 'light' | 'dark' })} options={[{ value: 'auto', label: t.system }, { value: 'light', label: t.light }, { value: 'dark', label: t.dark }]} />}><Sill night={mode === 'dark'} brand={brand} /></Box>
+      <Box className="dj-mode" title={t.mode} text={t.modeText} brand={mode === 'dark' ? 'indigo' : 'yellow'} seed={8} mode={mode} control={<Pick stack={HALF + ', ' + SNUG} label={t.mode} value={chosen} onChange={(v) => set({ mode: v as 'auto' | 'light' | 'dark' })} options={[{ value: 'auto', label: t.system, icon: F.Computer }, { value: 'light', label: t.light, icon: F.LightMode }, { value: 'dark', label: t.dark, icon: F.DarkMode }]} />}><Sill night={mode === 'dark'} brand={brand} /></Box>
       <Box className="dj-icons" title={t.icons} text={t.iconsText} brand="emerald" seed={9} mode={mode} control={<Pick stack={HALF} label={t.icons} value={outline ? 'outline' : 'fill'} onChange={pick('icons')} options={[{ value: 'fill', label: t.filled, icon: F.Favorite }, { value: 'outline', label: t.outlined, icon: O.Favorite }]} />}><div className="dj-ink"><Drawn name={outline ? 'stampOutline' : 'stampFill'} brand="sky" /><div className="dj-glyphs" data-theme={theme} aria-hidden="true">{NAMES.map((n) => <span key={n}><Icon icon={set4[n]} /></span>)}</div></div></Box>
-      <Box className="dj-lang" title={t.language} text={fill(t.languageText, languages().length)} brand="rose" seed={4} mode={mode} control={<Pick label={t.language} value={language.id} onChange={speak} options={offered.map((l) => ({ value: l, lang: l, icon: hasFlag(l) ? <Flag of={l} /> : undefined, label: l === 'en' ? 'English (US)' : l === 'id' ? 'Indonesia' : ownName(l) }))} />}>
+      <Box className="dj-lang" title={t.language} text={fill(t.languageText, languages().length)} brand="rose" seed={4} mode={mode} control={<Pick label={t.language} value={language.id} onChange={speak} options={offered.map((l) => ({ value: l, lang: l, label: l === 'en' ? 'English (US)' : l === 'id' ? 'Bahasa Indonesia' : ownName(l) }))} />}>
         <div className="dj-world"><div className="dj-guests" dir="ltr"><Drawn name={'globe' + language.id.charAt(0).toUpperCase() + language.id.slice(1)} brand="sky" /><Hello brand={brand}><div className="dj-say"><span {...langProps(language)}>{t.hello}</span><Drawn name={'say' + language.id.charAt(0).toUpperCase() + language.id.slice(1)} brand={brand} /></div></Hello></div><div className="dj-piece" data-theme={theme} {...langProps(language)}><Calendar key={language.id} defaultValue={new Date(2026, 11, 22)} defaultMonth={new Date(2026, 11, 22)} /></div></div></Box>
       <Box className="dj-round" title={t.round} text={t.roundText} brand="violet" seed={6} mode={mode} control={<Pick stack={SNUG} label={t.round} value={axes.radius ?? 'default'} onChange={pick('radius')} options={[{ value: 'sharp', label: t.sharp, icon: CORNERS.sharp }, { value: 'default', label: t.standard, icon: CORNERS.default }, { value: 'round', label: t.soft, icon: CORNERS.round }]} />}><Drawn name={axes.radius === 'sharp' ? 'diceSharp' : axes.radius === 'round' ? 'diceRound' : 'diceDefault'} brand="rose" /></Box>
       <Box className="dj-density" title={t.density} text={t.densityText} brand="sky" seed={7} mode={mode} control={<Pick stack={HALF} label={t.density} value={axes.density ?? 'comfortable'} onChange={pick('density')} options={[{ value: 'comfortable', label: t.standard, icon: F.DensityMedium }, { value: 'compact', label: t.compact, icon: F.DensitySmall }]} />}><Drawn name={axes.density === 'compact' ? 'shelfFull' : 'shelfRoomy'} brand="orange" /></Box>

@@ -19,7 +19,7 @@ const id: Words = {
 const ja: Words = {
   by: 'Serupa、Dikiが作るデザインシステム', intro: 'ショップ、予約サイト、ダッシュボードなど、どんなプロジェクトもここから始められる{n}個のReactコンポーネントです。下のボックスでこのページそのものを変えて、どこまで変えられるかを確かめられます。', see: 'コンポーネントを見る', story: 'ストーリーを読む',
   color: 'カラー', colorText: '{n}のブランドカラー。選ぶとページ全体が変わります。カメレオンも一緒です。', language: 'ローカライズ', languageText: '言葉、日付、読む方向がまとめて変わります。{n}言語に対応しています。', hello: 'こんにちは！',
-  mode: 'ライトとダーク', modeText: '選ぶまでは端末の設定に合わせます。', system: 'システム', light: 'ライト', dark: 'ダーク', icons: 'アイコン', iconsText: 'すべてのアイコンに2つの描き方があります。', filled: '塗り', outlined: '線',
+  mode: 'ライトとダーク', modeText: '選ぶまでは端末の設定に合わせます。', system: '自動', light: 'ライト', dark: 'ダーク', icons: 'アイコン', iconsText: 'すべてのアイコンに2つの描き方があります。', filled: '塗り', outlined: '線',
   round: '角の丸み', roundText: 'ひとつの設定ですべての角が変わります。', sharp: '角', standard: '標準', soft: '丸', density: '密度', densityText: 'ゆったり、または一画面に多く。', compact: '狭め',
   contrast: 'コントラスト', contrastText: '文字、線、色をはっきりさせます。', high: '高コントラスト', show: 'ショーケース', showText: '{n}のサンプルページ。ひとつ選んで、3つの幅で見られます。', screen: 'ページ', width: '幅', phone: 'スマホ', tablet: 'タブレット', desktop: 'PC',
   foundations: '基礎', foundationsText: '色、文字、余白、アイコン。', components: 'コンポーネント', componentsText: '例とガイドが付いた{n}個の部品。', patterns: 'パターン', patternsText: 'ログインや購入手続きなど、{n}の完成したページ。',
