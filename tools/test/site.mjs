@@ -609,6 +609,23 @@ await inParallel(opened, workers, async (p, w) => {
   await context.close();
 }
 
+// An example out of view holds its endless motion still: the DataGrid page's loading rows shimmered below the fold and
+// a phone redid the page on every frame it scrolled (23 Dec 2026). In view, it moves.
+{
+  const context = await b.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await openUrl(page, base + '/components/datagrid'); await ready(page, true);
+  await page.waitForSelector('.srp-data-grid__loading .srp-skeleton:not(.srp-skeleton--waiting)', { state: 'attached', timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(500);
+  const endless = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.timeline instanceof DocumentTimeline && a.effect?.getTiming().iterations === Infinity).length);
+  const top = await endless();
+  await page.locator('.srp-data-grid__loading').first().evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(500);
+  const shown = await endless();
+  t('/components/datagrid: the loading rows shimmer in view and stand still out of it', top === 0 && shown > 0, `${top} endless animations run at the top of the page, ${shown} with the rows in view`);
+  await context.close();
+}
+
 // Printed, a component's page is its guide: the screen's controls (search, the theme switches, the section list,
 // "On this page", each example's Show code and the guide's Copy for AI) are left out, and the bar's links wrap
 // instead of running under each other on the narrower page.

@@ -530,4 +530,20 @@ describe('DataGrid: the 19 December audit', () => {
     expect(grid.getAttribute('aria-rowcount')).toBe('2');
     expect(grid.querySelector('tbody [role=row]')!.getAttribute('aria-rowindex')).toBe('2');
   });
+
+  test('only the cell with the ring is positioned, over its neighbors: a long grid gives a phone no layer per cell to scroll', async () => {
+    await render(<Live />);
+    const layers = () => [...page.getByRole('grid').element().querySelectorAll('[role=gridcell], [role=columnheader]')].filter((c) => css(c).position !== 'static');
+    expect(layers()).toEqual([]);
+    await userEvent.click(cell('Kopi'));
+    await userEvent.keyboard('{ArrowRight}');
+    expect([layers(), css(document.activeElement).zIndex]).toEqual([[document.activeElement], '10']);
+    await userEvent.keyboard('{Enter}');
+    expect(layers()).toEqual([document.activeElement!.closest('[role=gridcell]')]);
+  });
+
+  test('hidden text in a cell scrolls with the grid: it can\'t widen the page', async () => {
+    await render(<div style={{ width: '200px' }}><DataGrid aria-label="Stock" columns={COLS} rows={[]} message={<span style={{ display: 'block', width: '3000px', textAlign: 'end' }}>No stock<span className="srp-visually-hidden" style={{ position: 'absolute', width: '1px' }}> yet</span></span>} /></div>);
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  });
 });

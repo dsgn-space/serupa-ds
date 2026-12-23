@@ -72,7 +72,7 @@ When an action succeeds (`success`), a check takes the loader's place for a mome
 | --- | --- | --- |
 | `primary` *(default)* | Solid `accent`, `fg-on-accent` text | The one main action in a view. |
 | `secondary` | `fg-accent` outline and text on a `fill-quaternary` fill; `accent-subtle` tint on hover | Alternative actions beside a primary: on-brand, a step quieter. |
-| `outline` | `fill-quaternary` with a `border-subtle` | Neutral actions, toolbars, "Cancel". |
+| `outline` | `fill-quaternary` with a `border` | Neutral actions, toolbars, "Cancel". |
 | `ghost` | No fill until hover | Low-emphasis actions, icon buttons in dense UI. |
 | `link` | `fg-accent` text, underline on hover | Inline actions that read like a link. |
 
@@ -281,7 +281,7 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-outline-bg-hover` | `fill-secondary` | Outline background on hover. |
 | `--button-outline-bg-pressed` | `fill` | Outline background while held down, one step past hover. |
 | `--button-outline-text` | `fg` | Outline text and icons. |
-| `--button-outline-border` | `border-subtle` | Outline border: border-subtle, the quiet edge at rest. |
+| `--button-outline-border` | `border` | Outline border: border, the edge every control has at rest. |
 | `--button-ghost-bg` | `transparent` | Ghost background (transparent). |
 | `--button-ghost-bg-hover` | `fill-secondary` | Ghost background on hover. |
 | `--button-ghost-bg-pressed` | `fill` | Ghost background while held down, one step past hover. |
@@ -374,7 +374,7 @@ Every value comes from a token. Colors, spacing, sizes, borders and micro-intera
 
 | Part | Tokens |
 | --- | --- |
-| Colors | `accent`, `fg-on-accent`, `accent-subtle`, `fg-accent`, `fill`, `fill-secondary`, `fill-quaternary`, `fg`, `border-subtle`, `separator`, `danger`, `danger-subtle`, `fg-danger`, `white`, `black` |
+| Colors | `accent`, `fg-on-accent`, `accent-subtle`, `fg-accent`, `fill`, `fill-secondary`, `fill-quaternary`, `fg`, `border`, `border-subtle`, `separator`, `danger`, `danger-subtle`, `fg-danger`, `white`, `black` |
 | Height | `control-height-sm` / `control-height-md` / `control-height-lg` (shared with every control, so a Button lines up with an Input) |
 | Padding, gap, icon size | `spacing-2` / `spacing-3` / `spacing-5`; `spacing-1`, `spacing-1.5`, `spacing-2`; `spacing-3.5`, `spacing-4`, `spacing-5` |
 | Type | `font-sans`, `font-medium`, `tracking-normal`, `text-xs`, `text-sm`, `text-base` (each with its `--line-height`) |

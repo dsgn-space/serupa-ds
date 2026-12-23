@@ -1,8 +1,9 @@
 'use client';
 import * as React from 'react';
-import { cn, oneOf, omit, SIZES } from '../../internal/cn';
+import { cn, oneOf, omit, SIZES, useMergedRef } from '../../internal/cn';
 import { announce, ensureAnnouncer } from '../../internal/announce';
 import { named } from '../../internal/component';
+import { watchOffScreen } from '../../internal/offScreen';
 import { useSettings } from '../../internal/provider';
 import { useShowAfter } from '../../internal/showAfter';
 import { spinnerDelay } from '../../internal/timing';
@@ -47,6 +48,7 @@ function SkeletonRender({ ref, ...props }: SkeletonProps & React.RefAttributes<H
   const [wait] = React.useState(delay);   // the delay it mounted with: a later change doesn't restart the wait
   const loading = props.loading !== false;
   const shown = useShowAfter(loading, wait);
+  const setRoot = useMergedRef(ref, undefined, watchOffScreen);   // off screen, the shine stops (Skeleton.css)
   React.useEffect(function () { ensureAnnouncer(); }, []);   // no cleanup: the region is shared
   // Announced once, when it shows, with the label it has then (a later label change isn't announced again).
   const latestLabel = React.useRef(label);
@@ -65,7 +67,7 @@ function SkeletonRender({ ref, ...props }: SkeletonProps & React.RefAttributes<H
   const bones: React.ReactNode[] = [];
   if (shape === 'text') for (let i = 0; i < lines; i++) bones.push(<span className="srp-skeleton__line" key={i}><span className="srp-skeleton__bone" /></span>);
   else bones.push(<span className="srp-skeleton__bone" key="bone" />);
-  return <span {...rest} ref={ref} className={cn('srp-skeleton', 'srp-skeleton--' + shape, 'srp-skeleton--size-' + size, tone === 'inverse' && 'srp-skeleton--inverse', !shown && 'srp-skeleton--waiting', props.className)}>{bones}</span>;
+  return <span {...rest} ref={setRoot} className={cn('srp-skeleton', 'srp-skeleton--' + shape, 'srp-skeleton--size-' + size, tone === 'inverse' && 'srp-skeleton--inverse', !shown && 'srp-skeleton--waiting', props.className)}>{bones}</span>;
 }
 
 /* Skeleton: placeholder shapes where content is loading, so the page keeps its layout while it waits. Shapes:

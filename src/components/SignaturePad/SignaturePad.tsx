@@ -60,7 +60,7 @@ export interface SignaturePadProps extends Omit<React.HTMLAttributes<HTMLDivElem
 type Point = readonly [number, number];
 type Stroke = Point[];
 
-const OWN = { value: 1, defaultValue: 1, onValueChange: 1, defaultMethod: 1, name: 1, form: 1, required: 1, disabled: 1, readOnly: 1, invalid: 1, 'aria-invalid': 1, 'aria-required': 1, autoFocus: 1, className: 1 } as const;
+const OWN = { value: 1, defaultValue: 1, onValueChange: 1, defaultMethod: 1, name: 1, form: 1, required: 1, disabled: 1, readOnly: 1, invalid: 1, 'aria-invalid': 1, 'aria-required': 1, 'aria-errormessage': 1, autoFocus: 1, className: 1 } as const;
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const pathOf = (s: Stroke) => {
   if (!s.length || !s[0]) return '';
@@ -275,6 +275,9 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
   const shown = drawing ? [...strokes, drawing] : strokes;
   const empty = method === 'draw' ? !shown.length : !typed.trim();
   const invalid = own || missing;
+  // The message that says why (a Field's error): the controls that carry aria-invalid point at it and are described
+  // by it, as the group can't carry it and the message isn't live.
+  const errorMessage = own ? props['aria-errormessage'] : undefined;
   const labelledBy = props['aria-labelledby'] || (props['aria-label'] ? undefined : fieldLabel);
   const describedBy = cn(!readOnly && base + '-how', props['aria-describedby']) || undefined;
   const mergedRef = useMergedRef(ref, (n) => { root.current = n; delegateFocus(n, methodStop); nameRef(n); });
@@ -283,7 +286,7 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
       aria-labelledby={labelledBy} aria-describedby={describedBy}
       className={cn('srp-signature-pad', disabled && 'srp-signature-pad--disabled', readOnly && 'srp-signature-pad--readonly', invalid && 'srp-signature-pad--invalid', props.className)} data-disabled={disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined} data-invalid={invalid ? '' : undefined} data-component="signature-pad">
       <FieldContext.Provider value={null}>
-        <SegmentedControl className="srp-signature-pad__method" size="sm" aria-label={L.signatureMethod} disabled={disabled} readOnly={readOnly} invalid={invalid || undefined} value={method} onValueChange={pick}
+        <SegmentedControl className="srp-signature-pad__method" size="sm" aria-label={L.signatureMethod} disabled={disabled} readOnly={readOnly} invalid={invalid || undefined} aria-errormessage={errorMessage} aria-describedby={errorMessage} value={method} onValueChange={pick}
           options={[{ value: 'draw', label: L.signatureDraw }, { value: 'type', label: L.signatureType }]} />
         {readOnly ? null : <p className="srp-signature-pad__how" id={base + '-how'}>{method === 'draw' ? L.signatureDrawHint : L.signatureTypeHint}</p>}
         {method === 'draw' ? (
@@ -303,7 +306,7 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
         ) : (
           <>
             <label className="srp-signature-pad__label" htmlFor={base + '-name'}>{L.signatureName}</label>
-            <Input id={base + '-name'} className="srp-signature-pad__input" autoComplete="name" spellCheck={false} disabled={disabled} readOnly={readOnly} invalid={invalid || undefined}
+            <Input id={base + '-name'} className="srp-signature-pad__input" autoComplete="name" spellCheck={false} disabled={disabled} readOnly={readOnly} invalid={invalid || undefined} aria-errormessage={errorMessage} aria-describedby={errorMessage}
               aria-required={props['aria-required'] ?? (required || undefined)}
               value={typed} onChange={(e) => {
                 // A space before or after the name changes no signature (it is signed trimmed): nothing to say.

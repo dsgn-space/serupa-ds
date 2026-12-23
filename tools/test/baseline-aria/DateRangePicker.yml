@@ -10,7 +10,7 @@
 
 # DoNameEnds
 - text: Stay
-- group:
+- group "Stay":
   - textbox "Check-in":
     - /placeholder: mm/dd/yyyy
   - textbox "Check-out":
@@ -28,7 +28,7 @@
 
 # InField
 - text: Stay
-- group:
+- group "Stay":
   - textbox "Start date":
     - /placeholder: mm/dd/yyyy
   - textbox "End date":

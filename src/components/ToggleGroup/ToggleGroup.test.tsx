@@ -4,7 +4,7 @@ import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { ToggleGroup } from './ToggleGroup';
 import { ToggleButton } from '../ToggleButton/ToggleButton';
-import { withMotion } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, withMotion } from '../../../tools/test/vitest/helpers';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
 const pressed = () => [...document.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')].map((b) => b.getAttribute('aria-pressed') === 'true' ? b.value : '').filter(Boolean).join();
@@ -30,6 +30,19 @@ describe('ToggleGroup', () => {
     const [a, b] = [...e.querySelectorAll('button')].map((x) => x.getBoundingClientRect());
     // Attached: one line between them, the first one's (the second has no first edge).
     expect([Math.round(b!.left - a!.right), getComputedStyle(e.querySelectorAll('button')[1]!).borderLeftWidth]).toEqual([0, '0px']);
+  });
+
+  test('outline (the default), an off toggle is edged in border, the edge every control has at rest, in every theme', async () => {
+    await render(<Align />);
+    const bad: string[] = [];
+    for (const th of THEMES) {
+      document.documentElement.setAttribute('data-theme', th);
+      for (const b of el('g').querySelectorAll('button')) {
+        const edge = getComputedStyle(b).borderBottomColor;
+        if (edge !== color('var(--border)')) bad.push(`${th} ${b.value}: ${edge}, not border ${color('var(--border)')}`);
+      }
+    }
+    expect(bad.slice(0, 6)).toEqual([]);
   });
 
   test('the line an on toggle shares with a hovered neighbour is the on one\'s, in a row, a column and right to left; a focused one comes above both', async () => {

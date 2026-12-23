@@ -414,7 +414,8 @@ describe('CheckboxGroup', () => {
     expect([shell.borderTopWidth, shell.paddingTop, shell.borderTopLeftRadius]).toEqual(['1px', '16px', '8px']);
     expect(css(card(a!)).borderTopColor).toBe(color('var(--fg-accent)'));
     expect(css(card(a!)).boxShadow).toContain('0px 0px 0px 1px');
-    expect(css(card(b!)).borderTopColor).toBe(color('var(--border-subtle)'));
+    // At rest a card has border, the edge every control has.
+    expect(css(card(b!)).borderTopColor).toBe(color('var(--border)'));
     // Under the pointer an unchecked card's quiet edge steps up to border-strong.
     await userEvent.hover(page.getByText('A printed note', { exact: true }));
     await expect.poll(() => css(card(b!)).borderTopColor).toBe(color('var(--border-strong)'));
@@ -514,5 +515,15 @@ describe('CheckboxGroup, controlled, in a form that resets (bug hunt C20)', () =
     (document.getElementById('cr') as HTMLFormElement).reset();
     await new Promise((r) => setTimeout(r, 50));
     expect([input('cr-a').checked, input('cr-b').checked]).toEqual([false, true]);
+  });
+});
+
+
+describe('the error link', () => {
+  test('an invalid CheckboxGroup points each box at the message that says why, as each box carries aria-invalid', async () => {
+    await render(<><p id="why">Pick at least one</p><CheckboxGroup aria-label="Topics" invalid aria-errormessage="why"><Checkbox value="a">News</Checkbox><Checkbox value="b">Offers</Checkbox></CheckboxGroup></>);
+    const boxes = page.getByRole('checkbox').elements();
+    expect(boxes.map((b) => [b.getAttribute('aria-invalid'), document.getElementById(b.getAttribute('aria-errormessage') ?? '')?.textContent, (b.getAttribute('aria-describedby') ?? '').split(' ').includes(b.getAttribute('aria-errormessage') ?? '-')])).toEqual([['true', 'Pick at least one', true], ['true', 'Pick at least one', true]]);
+    expect(page.getByRole('group', { name: 'Topics' }).element().hasAttribute('aria-errormessage')).toBe(false);
   });
 });

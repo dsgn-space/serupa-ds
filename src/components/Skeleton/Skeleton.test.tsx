@@ -131,6 +131,18 @@ describe('Skeleton', () => {
     expect(Math.round(moved)).toBe(2);
   });
 
+  test('off screen the shine stops and the fill stays, on the page and in a scrolling box: placeholders below the fold don\'t slow a phone\'s scrolling', async () => {
+    await render(<div><Skeleton id="skn" delay={0} /><div id="pane" style={{ height: '100px', overflow: 'auto' }}><div style={{ height: '900px' }} /><Skeleton id="skp" delay={0} /></div><div style={{ height: '8000px' }} /><Skeleton id="skf" delay={0} /></div>);
+    const shine = (id: string) => getComputedStyle(q('#' + id + ' span:empty'), '::after');
+    const running = () => ['skn', 'skp', 'skf'].map((id) => shine(id).animationName !== 'none');
+    await expect.poll(running).toEqual([true, false, false]);
+    expect([shine('skp').backgroundImage, shine('skf').backgroundImage]).toEqual([shine('skn').backgroundImage, shine('skn').backgroundImage]);
+    el('skf').scrollIntoView();
+    await expect.poll(running).toEqual([false, false, true]);
+    el('skp').scrollIntoView();
+    await expect.poll(() => running()[1]).toBe(true);
+  });
+
   test('reduced motion: the skeleton is a still fill (the text color at 10%), no shimmer', async () => {
     await render(<div style={{ width: '300px', color: 'rgb(15, 23, 42)' }}><Skeleton id="sk1" delay={0} /></div>);
     const restore = reduceMotion();
