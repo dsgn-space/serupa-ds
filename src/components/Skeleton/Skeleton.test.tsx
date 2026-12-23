@@ -111,7 +111,10 @@ describe('Skeleton', () => {
 
   test('fill: the text color at 10%, with a lighter band (5%) sweeping left to right every 2s, ease-in-out, on translate (EE1)', async () => {
     await render(<Skeletons />);
-    const b = q('#sk1 span:empty'), s = getComputedStyle(b, '::after'), stops = s.backgroundImage.match(/color\(srgb [^)]*\)|rgba?\([^)]*\)/g) || [];
+    const b = q('#sk1 span:empty');
+    // the browser works out the shine once it has drawn the bone in view: before that its width reads "300%", not pixels
+    await expect.poll(() => getComputedStyle(b, '::after').width).toMatch(/px$/);
+    const s = getComputedStyle(b, '::after'), stops = s.backgroundImage.match(/color\(srgb [^)]*\)|rgba?\([^)]*\)/g) || [];
     expect(stops.length).toBe(13);
     expect(stops[0]).toMatch(/15 23 42|0\.0588/);
     expect(stops[0]).toMatch(/\/ 0\.1\)|, 0\.1\)/);
