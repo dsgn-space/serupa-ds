@@ -1,3 +1,4 @@
+// module state: refs attach only in a browser, so a server request never sets it.
 let seen: IntersectionObserver | undefined;
 
 /** Marks an element with `data-off-screen` while none of it shows, so its CSS can stop motion nobody sees: an endless
