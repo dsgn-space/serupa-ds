@@ -1111,7 +1111,9 @@ await inParallel(FRAME, workers, async (at, w) => {
       // White text on the bright fills (orange-600, amber-500, lime-500, green-600, emerald-500, teal-500, cyan-500, sky-500,
       // pink-500) is under 4.5:1, an accepted exception (Diki, 13 December 2026), held to BRIGHT_WHITE_FLOOR (1.9:1).
       const brightWhite = (d) => d.fgColor === '#ffffff' && ['#ea580c', '#f59e0b', '#84cc16', '#16a34a', '#10b981', '#14b8a6', '#06b6d4', '#0ea5e9', '#ec4899'].includes(d.bgColor) && d.contrastRatio >= 1.9;
-      const planned = (n) => { const d = n.any?.[0]?.data; return !!d && ((d.fgColor === '#b45309' && d.contrastRatio >= 4.45) || brightWhite(d)); };
+      // A Calendar's days of another month step back in fg-tertiary, 3:1 or more (Diki, 23 December 2026).
+      const nextMonth = (n) => { const d = n.any?.[0]?.data; return !!d && d.contrastRatio >= 3 && !!document.querySelector(n.target.join(' '))?.matches('.srp-calendar__day--outside'); };
+      const planned = (n) => { const d = n.any?.[0]?.data; return !!d && ((d.fgColor === '#b45309' && d.contrastRatio >= 4.45) || brightWhite(d) || nextMonth(n)); };
       return r.violations.map((x) => ({ ...x, nodes: x.id === 'color-contrast' ? x.nodes.filter((n) => !planned(n)) : x.nodes }))
         .filter((x) => x.nodes.length).map((x) => `${x.id}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')}`);
     });
