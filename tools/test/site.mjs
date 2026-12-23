@@ -873,6 +873,49 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
   await context.close();
 }
 
+// The language menu in the top bar opens the same page in the picked language, and an address without a language opens in
+// it from then on, until English is picked again. Nothing changes before someone picks (site/src/words.ts openIn).
+{
+  const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', locale: 'ja-JP' });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e).split('\n')[0]));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().split('\n')[0]); });
+  const at = () => new URL(page.url()).pathname + new URL(page.url()).hash;
+  /** Picks a language in the top bar and waits for its address. */
+  const pick = async (name, to) => {
+    await page.locator('.srp-navbar').getByRole('button', { name: /: (English \(US\)|Bahasa Indonesia|日本語|العربية)$/ }).click();
+    await page.getByRole('menuitemradio', { name, exact: true }).click();
+    return page.waitForURL(base + to, { timeout: 10000 }).then(() => ready(page, false)).then((x) => x || '', (e) => String(e.message).split('\n')[0]);
+  };
+  await openUrl(page, base + '/components'); await ready(page, false);
+  t('a Japanese browser gets the English page until someone picks a language', at() === '/components', at());
+  await page.locator('.srp-navbar').getByRole('button', { name: 'Language: English (US)' }).click();
+  const names = await page.getByRole('menuitemradio').allTextContents();
+  t("the top bar's menu has the site's languages by their own names", names.join() === LANGUAGES.map((l) => l.name).join(), names.join());
+  await page.keyboard.press('Escape');
+  const arabic = await pick('العربية', '/ar/components');
+  t('Arabic picked in the top bar opens the same page in Arabic, right to left', !arabic && await page.evaluate(() => getComputedStyle(document.documentElement).direction) === 'rtl', arabic || at());
+  await openUrl(page, base + '/components/button?x=1#usage'); await ready(page, true);
+  t('an address without a language then opens in Arabic, at the same place', at() === '/ar/components/button#usage' && page.url().includes('?x=1'), page.url());
+  await openUrl(page, base + '/ja/components'); await ready(page, false);
+  t('an address with a language stays in it', at() === '/ja/components', at());
+  const english = await pick('English (US)', '/components');
+  await openUrl(page, base + '/themes'); await ready(page, false);
+  t('English picked again is kept too', !english && at() === '/themes', english || at());
+  t("the top bar's links are in sight on a 1280px laptop", await page.locator('.srp-navbar__nav a').last().isVisible());
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const path of ['/', '/ar']) {
+    await openUrl(page, base + path); await ready(page, false);
+    if (path === '/') await page.waitForTimeout(300);
+    const out = await page.evaluate(() => [...document.querySelectorAll('.srp-navbar a, .srp-navbar button')].filter((e) => e.checkVisibility()).map((e) => ({ e, r: e.getBoundingClientRect() }))
+      .filter(({ r }, i, all) => r.width && (r.left < 0 || r.right > innerWidth || all.some((o, j) => j > i && o.r.width && !o.e.contains(all[i].e) && !all[i].e.contains(o.e) && Math.min(o.r.right, r.right) - Math.max(o.r.left, r.left) > 1 && Math.min(o.r.bottom, r.bottom) - Math.max(o.r.top, r.top) > 1))).map(({ e }) => e.getAttribute('aria-label') || e.textContent));
+    t(`${path}: the top bar's buttons fit at 320px`, !out.length, out.join(', '));
+  }
+  t('the language menu works with no error', !errors.length, errors.slice(0, 3).join(' | '));
+  await context.close();
+}
+
 // The front page and the site's own pages: each draws, has one title, and links only to pages the site has.
 {
   const w = workers[0];

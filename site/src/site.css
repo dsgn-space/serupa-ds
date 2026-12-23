@@ -66,6 +66,10 @@
 .site-title { margin-block-end: var(--spacing-8); }
 .site-eyebrow { margin-block-end: var(--spacing-2); color: var(--fg-accent); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-semibold); }
 .site-since { margin-block-start: var(--spacing-2); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+/* On a laptop the search leaves its keys out, so the bar's links stay in sight rather than folding into the menu button. */
+@media (max-width: 83.99rem) { .site-search .srp-kbd { display: none; } }
+/* The narrowest phones have room for the mark and the bar's buttons, not the name too: it stays in the link's label. */
+@media (max-width: 22.49rem) { .site-brand { font-size: 0; gap: 0; } }
 /* Before the page's script has measured the top bar (Navbar folds its links behind the menu button when they don't
    fit), its nine links ran past the screen's edge between 768px and about 970px wide, and the page scrolled sideways
    until then. They're cut off at the bar's edge instead, for that moment; the clip margin keeps a focus ring whole. */
