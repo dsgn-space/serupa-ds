@@ -1,10 +1,9 @@
 // Throwaway: the brand colors, each named on hover, and in the last square a slot machine that picks one of them.
 import * as React from 'react';
 import { Button } from '../../../src/components/Button/Button';
-import { IconButton } from '../../../src/components/IconButton/IconButton';
 import { Popover } from '../../../src/components/Popover/Popover';
 import { Tooltip } from '../../../src/components/Tooltip/Tooltip';
-import { Check } from '../../../src/material';
+import { Autorenew, Check } from '../../../src/material';
 import { BRANDS, brandName, useTheme } from '../theme';
 import { LETTERS } from './letters';
 import { lit, paint, Pixels, shadow, solid } from './pixel';
@@ -64,7 +63,7 @@ function Slots({ t, tile }: { t: Words; tile: string }) {
       <span className="dj-slots__machine" data-brand="rose" data-mode={mode}><Pixels from={ART} name={pulled ? 'pulled' : 'up'} />
         {REELS.map((r, i) => <span key={i} className="dj-reel" aria-hidden="true"><span key={spin.n} className={spin.n ? 'dj-reel__strip' : undefined} style={{ '--turns': r.turns, animationDuration: r.ms + 'ms' } as React.CSSProperties}>{strip(spin.from, spin.to, r.turns, i * 4 + 2).map((b, k) => <i key={k} data-brand={b} data-mode={mode} />)}</span></span>)}
         <Said text={busy ? t.spinning : t.colors[brand] ?? brandName(brand)} /></span></span>
-    <span className="dj-slots__foot"><Button variant="secondary" onClick={go} aria-disabled={busy || undefined}>{t.again}</Button><IconButton variant="primary" icon={Check} label={t.finish} onClick={close} disabled={busy} /></span></>}
+    <span className="dj-slots__foot"><Button variant="secondary" startIcon={Autorenew} onClick={go} aria-disabled={busy || undefined}>{t.spin}</Button><Button startIcon={Check} onClick={close} disabled={busy}>{t.finish}</Button></span></>}
   </Popover>;
 }
 
