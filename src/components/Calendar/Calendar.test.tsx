@@ -650,6 +650,12 @@ describe('Calendar presets (RU11)', () => {
       expect(wide('[role=grid]')).toBeLessThan(320);
     }
   });
+  test('a weekday name wider than a compact day stays on one line', async () => {
+    await render(<div data-density="compact"><Calendar id="dom" locale="pt-BR" /></div>);
+    const [heading] = document.querySelectorAll<HTMLElement>('#dom th'), day = document.querySelector('#dom td button')!;
+    expect(heading!.textContent).toContain('dom.');
+    expect(heading!.getBoundingClientRect().height).toBeLessThanOrEqual(day.getBoundingClientRect().height + 0.5);
+  });
   test('on a phone the header is as wide as the days, the shortcuts wrap under them, and nothing runs past a padded box', async () => {
     await page.viewport(375, 700);
     try {

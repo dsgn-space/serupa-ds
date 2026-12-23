@@ -52,7 +52,7 @@
 }
 .srp-calendar__grid { width: var(--sizing-full); max-width: var(--srp-cal-week); table-layout: fixed; border-collapse: collapse; border-spacing: var(--spacing-0); }
 .srp-calendar__header:has(> .srp-calendar__menus) ~ .srp-calendar__grid { width: var(--spacing-0); min-width: var(--sizing-full); max-width: none; }   /* the month and year menus can be wider than a week: the days spread under them, and set no width of their own */
-.srp-calendar__grid th { height: var(--srp-cal-day); padding: var(--spacing-0); color: var(--calendar-weekday-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); text-align: center; }
+.srp-calendar__grid th { height: var(--srp-cal-day); padding: var(--spacing-0); color: var(--calendar-weekday-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); text-align: center; white-space: nowrap; }
 .srp-calendar__grid td { padding: var(--spacing-0); text-align: center; }
 .srp-calendar__grid tbody tr + tr td { padding-block-start: var(--srp-cal-row-gap); }
 /* The heading (Calendar.tsx): the month and year as a button that opens the year's months, and there the year, which
