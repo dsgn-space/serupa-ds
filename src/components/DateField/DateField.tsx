@@ -264,11 +264,13 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
               ? <Select id={`${base}-${k}`} className="srp-date-field__input srp-date-field__input--select" size={props.size} options={months} placeholder={L.dateFieldMonth}
                 autoComplete={props.autoComplete === 'bday' ? 'bday-month' : 'off'} value={parts.month} disabled={disabled} readOnly={props.readOnly} required={k === order[0] && required} onInvalid={k === order[0] ? onInvalid : undefined}
                 invalid={marked.includes(k) || undefined} aria-required={ariaRequired} aria-describedby={marked.includes(k) && said ? errorId : undefined}
+                aria-errormessage={marked.includes(k) ? (said ? errorId : props['aria-errormessage']) : undefined}
                 onChange={(e) => change({ ...parts, month: e.target.value }, 'type')} />
               : <Input id={`${base}-${k}`} className="srp-date-field__input" size={props.size} inputMode="numeric" spellCheck={false}
                 autoComplete={props.autoComplete === 'bday' ? `bday-${k}` : 'off'} maxLength={k === 'year' ? 4 : 2}
                 value={parts[k]} disabled={disabled} readOnly={props.readOnly} invalid={marked.includes(k) || undefined}
                 aria-required={ariaRequired} aria-describedby={marked.includes(k) && said ? errorId : undefined}
+                aria-errormessage={marked.includes(k) ? (said ? errorId : props['aria-errormessage']) : undefined}
                 required={k === order[0] && required} onInvalid={k === order[0] ? onInvalid : undefined}
                 onChange={(e) => {
                   // A letter dropped, or a digit past the box's length, leaves the box as it was: nothing to say.

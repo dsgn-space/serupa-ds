@@ -319,3 +319,12 @@ describe('DateField: the 19 December audit and bug hunt', () => {
     expect(seen).toHaveBeenLastCalledWith('1990-05-03', expect.objectContaining({ day: '3', reason: 'type' }));
   });
 });
+
+
+describe('the error link', () => {
+  test("in a Field with an error, each box marked invalid points at the Field's error, not only the group", async () => {
+    await render(<Field label="Date of birth" error="Enter a date in the past"><DateField /></Field>);
+    const boxes = page.getByRole('textbox').elements();
+    expect(boxes.map((b) => [b.getAttribute('aria-invalid'), document.getElementById(b.getAttribute('aria-errormessage') ?? '')?.textContent])).toEqual(boxes.map(() => ['true', 'Enter a date in the past']));
+  });
+});

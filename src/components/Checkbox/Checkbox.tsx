@@ -74,6 +74,8 @@ interface GroupState {
   size: unknown;
   variant: unknown;
   invalid: boolean;
+  /** While invalid, the id of the message that says why: each box points at it, as each carries aria-invalid. */
+  errorMessage: string | undefined;
   disabled: boolean;
   required: boolean;
   readOnly: boolean;
@@ -96,7 +98,7 @@ interface GroupContextValue {
 
 /** What a box draws from the group, as one string: it changes only when that box has to draw again. */
 function boxView(g: GroupState, key: string, all: boolean): string {
-  const head = [g.name, g.size, g.variant, g.invalid, g.disabled, g.required, g.readOnly, g.resets].join('|');
+  const head = [g.name, g.size, g.variant, g.invalid, g.errorMessage, g.disabled, g.required, g.readOnly, g.resets].join('|');
   if (all) {
     let enabled = 0, on = 0;
     g.boxes.forEach((dis, k) => { if (!dis) { enabled++; if (g.values.includes(k)) on++; } });
@@ -151,6 +153,8 @@ function CheckboxGroupRender({ ref, ...props }: CheckboxGroupProps & React.RefAt
   const raw = chosen || [];
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
   delete rest['aria-invalid'];   // it goes on the boxes
+  const errorMessage = invalid ? rest['aria-errormessage'] : undefined;
+  delete rest['aria-errormessage'];   // so does the message that says why, as role="group" can't carry it either
   const orientation = props.orientation === 'horizontal' ? 'horizontal' : 'vertical';
   const root = React.useRef<HTMLDivElement | null>(null);
   const [resets, rerender] = React.useState(0);
@@ -173,7 +177,7 @@ function CheckboxGroupRender({ ref, ...props }: CheckboxGroupProps & React.RefAt
   // stand in, so select-all is enabled, and checked or mixed, from the first paint.
   const known = boxes.size ? boxes : childBoxes(props.children, !!props.disabled);
   const around = useControlSize(props.size);   // its own size, else a SerupaProvider's around it
-  const state: GroupState = { name: props.name || autoName, values: raw.map(String), size: around, variant: props.variant, invalid, disabled: !!props.disabled, required: !!props.required, readOnly: !!props.readOnly, resets, boxes: known };
+  const state: GroupState = { name: props.name || autoName, values: raw.map(String), size: around, variant: props.variant, invalid, errorMessage, disabled: !!props.disabled, required: !!props.required, readOnly: !!props.readOnly, resets, boxes: known };
   const api: GroupApi = {
     register(v: string | number, dis: boolean) {
       const k = String(v);
@@ -241,6 +245,7 @@ function CheckboxRender({ ref, ...props }: CheckboxProps & React.RefAttributes<H
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
   // A group's invalid goes on each box: role="group" can't carry aria-invalid (TF1a).
   if (invalid || (group && group.invalid)) rest['aria-invalid'] = true;
+  if (group && group.invalid && group.errorMessage && rest['aria-errormessage'] == null) rest['aria-errormessage'] = group.errorMessage;
   let mixed = !!props.indeterminate;
   let need = false;
   const counted = !!group && !all && key !== '';
