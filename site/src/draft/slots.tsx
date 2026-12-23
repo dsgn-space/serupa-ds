@@ -4,6 +4,7 @@ import { Button } from '../../../src/components/Button/Button';
 import { Popover } from '../../../src/components/Popover/Popover';
 import { Tooltip } from '../../../src/components/Tooltip/Tooltip';
 import { BRANDS, brandName, useTheme } from '../theme';
+import { LETTERS } from './letters';
 import { lit, paint, Pixels, shadow, solid } from './pixel';
 import { Squares } from './squares';
 import type { Words } from './words';
@@ -22,7 +23,7 @@ const machine = (pulled: boolean) => paint((box) => {
   // The window of the reels, and the marks of the winning line.
   box(11, 27, 82, 42, 4, solid('d')); box(12, 28, 80, 40, 3, solid('2')); box(14, 30, 76, 36, 1, solid('d'));
   // The display, for the color's name.
-  box(11, 73, 82, 20, 4, solid('d')); box(12, 74, 80, 18, 3, solid('2')); box(14, 76, 76, 14, 1, solid('d'));
+  box(21, 75, 62, 16, 3, solid('d')); box(22, 76, 60, 14, 2, solid('2')); box(23, 77, 58, 12, 1, solid('d'));
 }, 120, 110);
 const SMALL = '...dddddd...../..d222222d..22/.dddddddddd.22/.d########d.d./.d44d22d33d.d./.d44d22d33ddd./.d44d22d33d.../.d########d.../.d#dddddd#d.../.dddddddddd...'.split('/');
 const ART = { up: machine(false), pulled: machine(true), small: SMALL };
@@ -33,6 +34,12 @@ const PULL = 260;
 const other = (brand: string) => { const rest = BRANDS.filter((b) => b !== brand); return rest[Math.floor(Math.random() * rest.length)]!; };
 /** A reel's strip, from the color it shows to the one it stops on, with a neighbor past each end. */
 const strip = (from: string, to: string, turns: number, shift: number) => [BRANDS[shift]!, from, ...Array.from({ length: turns - 1 }, (_, i) => BRANDS[(i * 5 + shift) % BRANDS.length]!), to, BRANDS[(shift + 7) % BRANDS.length]!];
+
+/** The display's words, drawn in pixel letters over the text that screen readers hear. */
+function Said({ text }: { text: string }) {
+  const drawn = LETTERS[text];
+  return <span className="dj-said">{drawn && <svg width={drawn[0]} height={16} viewBox={`0 0 ${drawn[0]} 16`} shapeRendering="crispEdges" aria-hidden="true"><path fill="currentColor" d={drawn[1]} /></svg>}<span role="status" dir="auto" className={drawn && 'sr-only'}>{text}</span></span>;
+}
 
 function Slots({ t, tile }: { t: Words; tile: string }) {
   const { brand, theme, set } = useTheme(), mode = theme.endsWith('-dark') ? 'dark' : 'light';
@@ -54,7 +61,7 @@ function Slots({ t, tile }: { t: Words; tile: string }) {
     <span className="dj-slots__wall" data-brand="violet" data-mode={mode} dir="ltr"><Squares seed={6} />
       <span className="dj-slots__machine" data-brand="rose" data-mode={mode}><Pixels from={ART} name={pulled ? 'pulled' : 'up'} />
         {REELS.map((r, i) => <span key={i} className="dj-reel" aria-hidden="true"><span key={spin.n} className={spin.n ? 'dj-reel__strip' : undefined} style={{ '--turns': r.turns, animationDuration: r.ms + 'ms' } as React.CSSProperties}>{strip(spin.from, spin.to, r.turns, i * 4 + 2).map((b, k) => <i key={k} data-brand={b} data-mode={mode} />)}</span></span>)}
-        <span role="status" dir="auto">{busy ? t.spinning : t.colors[brand] ?? brandName(brand)}</span></span></span>
+        <Said text={busy ? t.spinning : t.colors[brand] ?? brandName(brand)} /></span></span>
     <span className="dj-slots__foot"><Button onClick={go} aria-disabled={busy || undefined}>{t.again}</Button></span>
   </Popover>;
 }
