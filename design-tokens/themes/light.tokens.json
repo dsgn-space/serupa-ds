@@ -430,7 +430,7 @@
         "hex": "#71717a",
         "alpha": 0.2
       },
-      "$description": "Alias. Quiet edges at rest that aren't a control's own, and a disabled outline Button's or SegmentedControl's selection. zinc-500 at 20% in light and 28% in dark, the same step as separator, named for an edge.",
+      "$description": "Alias. Quiet edges at rest: SegmentedControl's selection, a disabled outline Button. zinc-500 at 20% in light and 28% in dark, the same step as separator, named for an edge.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--border-subtle"
@@ -449,7 +449,7 @@
         "hex": "#71717a",
         "alpha": 0.322
       },
-      "$description": "Alias. Control and field edges at rest (the outline Button and ToggleGroup, card-style Checkbox and Radio, SegmentedControl's selection), swatches, outline Badges, Kbd, blockquote bars, connector lines, the chart axis. zinc-500 at 32% in light and 52% in dark. With more contrast, 76% and 88%, 3:1 on the page.",
+      "$description": "Alias. Control and field edges at rest (the outline Button and ToggleGroup, card-style Checkbox and Radio), swatches, outline Badges, Kbd, blockquote bars, connector lines, the chart axis. zinc-500 at 32% in light and 52% in dark. With more contrast, 76% and 88%, 3:1 on the page.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--border"
