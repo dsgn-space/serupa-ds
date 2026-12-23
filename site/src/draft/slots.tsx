@@ -4,11 +4,11 @@ import { Button } from '../../../src/components/Button/Button';
 import { Popover } from '../../../src/components/Popover/Popover';
 import { Tooltip } from '../../../src/components/Tooltip/Tooltip';
 import { BRANDS, brandName, useTheme } from '../theme';
-import { lit, paint, paper, Pixels, shadow, solid } from './pixel';
+import { lit, paint, Pixels, shadow, solid } from './pixel';
 import { Squares } from './squares';
 import type { Words } from './words';
 
-/** The machine, 120 by 108 dots: a sign with bulbs, a window for the three reels, the tray, and the lever up or pulled. */
+/** The machine, 120 by 108 dots: a sign with bulbs, a window for the three reels, the display, and the lever up or pulled. */
 const machine = (pulled: boolean) => paint((box) => {
   box(12, 20, 92, 87, 6, shadow);
   // The lever: its socket, the rod and the ball.
@@ -21,8 +21,8 @@ const machine = (pulled: boolean) => paint((box) => {
   box(18, 2, 68, 19, 7, solid('d')); box(19, 3, 66, 16, 6, solid('2')); box(24, 7, 56, 8, 3, solid('d')); for (let i = 0; i < 7; i++) { box(27 + i * 7.5 | 0, 9, 4, 4, 2, solid(i % 2 ? '2' : 'w')); }
   // The window of the reels, and the marks of the winning line.
   box(11, 27, 82, 42, 4, solid('d')); box(12, 28, 80, 40, 3, solid('2')); box(14, 30, 76, 36, 1, solid('d'));
-  // The tray.
-  box(26, 75, 52, 16, 4, solid('d')); box(28, 77, 48, 5, 2, solid('l')); box(30, 82, 44, 7, 2, paper);
+  // The display, for the color's name.
+  box(11, 73, 82, 20, 4, solid('d')); box(12, 74, 80, 18, 3, solid('2')); box(14, 76, 76, 14, 1, solid('d'));
 }, 120, 110);
 const SMALL = '...dddddd...../..d222222d..22/.dddddddddd.22/.d########d.d./.d44d22d33d.d./.d44d22d33ddd./.d44d22d33d.../.d########d.../.d#dddddd#d.../.dddddddddd...'.split('/');
 const ART = { up: machine(false), pulled: machine(true), small: SMALL };
@@ -51,10 +51,11 @@ function Slots({ t, tile }: { t: Words; tile: string }) {
   // Closed while it spins: the page keeps the color it had.
   const onOpenChange = (open: boolean) => { setShown(open); if (open) go(); else { stop(); setBusy(false); setPulled(false); } };
   return <Popover className="dj-slots" aria-label={t.random} placement="bottom-end" open={shown} onOpenChange={onOpenChange} trigger={<Tooltip content={t.random} disabled={shown} role="label" openDelay={150}><button type="button" className={tile}><span data-brand="rose" data-mode={mode}><Pixels from={ART} name="small" /></span></button></Tooltip>}>
-    <span className="dj-slots__wall" data-brand="violet" data-mode={mode} dir="ltr" aria-hidden="true"><Squares seed={6} />
+    <span className="dj-slots__wall" data-brand="violet" data-mode={mode} dir="ltr"><Squares seed={6} />
       <span className="dj-slots__machine" data-brand="rose" data-mode={mode}><Pixels from={ART} name={pulled ? 'pulled' : 'up'} />
-        {REELS.map((r, i) => <span key={i} className="dj-reel"><span key={spin.n} className={spin.n ? 'dj-reel__strip' : undefined} style={{ '--turns': r.turns, animationDuration: r.ms + 'ms' } as React.CSSProperties}>{strip(spin.from, spin.to, r.turns, i * 4 + 2).map((b, k) => <i key={k} data-brand={b} data-mode={mode} />)}</span></span>)}</span></span>
-    <span className="dj-slots__foot"><span role="status">{busy ? t.spinning : t.colors[brand] ?? brandName(brand)}</span><Button variant="secondary" onClick={go} aria-disabled={busy || undefined}>{t.again}</Button></span>
+        {REELS.map((r, i) => <span key={i} className="dj-reel" aria-hidden="true"><span key={spin.n} className={spin.n ? 'dj-reel__strip' : undefined} style={{ '--turns': r.turns, animationDuration: r.ms + 'ms' } as React.CSSProperties}>{strip(spin.from, spin.to, r.turns, i * 4 + 2).map((b, k) => <i key={k} data-brand={b} data-mode={mode} />)}</span></span>)}
+        <span role="status" dir="auto">{busy ? t.spinning : t.colors[brand] ?? brandName(brand)}</span></span></span>
+    <span className="dj-slots__foot"><Button onClick={go} aria-disabled={busy || undefined}>{t.again}</Button></span>
   </Popover>;
 }
 
