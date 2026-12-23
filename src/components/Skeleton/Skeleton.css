@@ -31,6 +31,9 @@
   position: relative;
   overflow: hidden;
   display: block; flex-shrink: 0; width: var(--sizing-full); height: var(--sizing-full); border-radius: var(--skeleton-radius, var(--radius-control));
+  /* Off screen, the shine isn't drawn or moved: 20 placeholders shimmering below the fold made a phone redo the page on
+     every frame it scrolled. The shape's size is its own, never its content's, so skipping the shine moves nothing. */
+  content-visibility: auto;
 }
 .srp-skeleton__line > .srp-skeleton__bone { height: 1em; border-radius: var(--skeleton-text-radius, var(--radius-inner)); }
 .srp-skeleton__line:last-child:not(:first-child) > .srp-skeleton__bone { width: var(--sizing-3-5); }   /* a paragraph's last line: 3/5 wide */

@@ -131,6 +131,17 @@ describe('Skeleton', () => {
     expect(Math.round(moved)).toBe(2);
   });
 
+  test('far off screen the shine doesn\'t run until the skeleton scrolls near: placeholders below the fold don\'t slow a phone\'s scrolling', async () => {
+    await render(<div><div style={{ height: '8000px' }} /><Skeleton id="skf" delay={0} /></div>);
+    const sweeps = () => q('#skf span:empty').getAnimations({ subtree: true }).filter((a) => a instanceof CSSAnimation && a.animationName === 'srp-skeleton-sweep' && a.playState === 'running').length;
+    const box = () => { const r = q('#skf span:empty').getBoundingClientRect(); return [r.width, r.height]; };
+    const away = box();
+    await expect.poll(sweeps).toBe(0);
+    el('skf').scrollIntoView();
+    await expect.poll(sweeps).toBe(1);
+    expect(box()).toEqual(away);
+  });
+
   test('reduced motion: the skeleton is a still fill (the text color at 10%), no shimmer', async () => {
     await render(<div style={{ width: '300px', color: 'rgb(15, 23, 42)' }}><Skeleton id="sk1" delay={0} /></div>);
     const restore = reduceMotion();
