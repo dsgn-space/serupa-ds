@@ -29,7 +29,7 @@
 .srp-segmented--full.srp-segmented--fit { grid-auto-columns: minmax(var(--spacing-0), auto); }
 .srp-segmented__indicator {
   position: absolute; inset-block: calc(var(--segmented-control-padding, var(--spacing-0\.5)) + var(--border-width-1)); box-sizing: border-box;
-  border: var(--border-width-1) solid var(--segmented-control-indicator-border, var(--border-subtle));
+  border: var(--border-width-1) solid var(--segmented-control-indicator-border, var(--border));
   border-radius: var(--segmented-control-indicator-radius, var(--srp-seg-nest, var(--radius-inner))); background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--fill-quaternary)));
   box-shadow: var(--segmented-control-indicator-shadow, var(--elevation-part));
 }
@@ -45,7 +45,7 @@
    shows the choice; the indicator takes over in the same place (FC1). */
 .srp-segmented:not(:has(> .srp-segmented__indicator)) .srp-segmented__item:where([data-selected]) {
   background: var(--segmented-control-indicator, var(--srp-seg-indicator, var(--fill-quaternary)));
-  box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--segmented-control-indicator-border, var(--border-subtle)), var(--segmented-control-indicator-shadow, var(--elevation-part));
+  box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--segmented-control-indicator-border, var(--border)), var(--segmented-control-indicator-shadow, var(--elevation-part));
 }
 .srp-segmented__item {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--segmented-control-gap, var(--spacing-1\.5));

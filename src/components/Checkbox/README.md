@@ -91,7 +91,7 @@ Drawn from the `LongLabel` story.
 | Invalid | `danger` border while unchecked, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover change |
 | Disabled | Neutral colors at full opacity: a `border` box, filled `fill-secondary` with a `fg-tertiary` tick when checked, and a `fg-tertiary` label; `not-allowed` cursor; also when a parent fieldset (`Field group disabled`) is disabled |
-| Card | A `bg-raised` card with a 1px `border-subtle` edge and 16px padding, the label in `font-medium`; `border-strong` under the pointer; checked, a 2px `fg-accent` border drawn inside, so nothing moves (the tick shows it too); the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
+| Card | A `bg-raised` card with a 1px `border` edge and 16px padding, the label in `font-medium`; `border-strong` under the pointer; checked, a 2px `fg-accent` border drawn inside, so nothing moves (the tick shows it too); the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
 
 ## Accessibility
 
@@ -171,7 +171,7 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | `--checkbox-focus-ring` | `fg-accent` | The focus ring |
 | `--checkbox-invalid` | `danger` | Border and focus ring when invalid |
 | `--checkbox-card-bg` | `bg-raised` | A card checkbox's background. |
-| `--checkbox-card-border` | `border-subtle` | A card's border. |
+| `--checkbox-card-border` | `border` | A card's border: border, the edge every control has at rest. |
 | `--checkbox-card-border-hover` | `border-strong` | A card's border under the pointer. |
 | `--checkbox-card-border-checked` | `fg-accent` | A checked card's border, 2px. |
 | `--checkbox-border-disabled` | `border` | Disabled: the edge. |

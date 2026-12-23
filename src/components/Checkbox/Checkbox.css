@@ -81,7 +81,7 @@
 .srp-checkbox-group--card.srp-checkbox-group--horizontal > .srp-checkbox { flex: auto; flex-basis: var(--checkbox-card-min-width, var(--spacing-48)); }
 .srp-checkbox--card {
   gap: var(--checkbox-card-gap, var(--spacing-3)); padding: var(--checkbox-card-padding, var(--spacing-4));
-  border: var(--checkbox-border-width, var(--border-width-1)) solid var(--checkbox-card-border, var(--border-subtle)); border-radius: var(--checkbox-card-radius, var(--radius-surface));
+  border: var(--checkbox-border-width, var(--border-width-1)) solid var(--checkbox-card-border, var(--border)); border-radius: var(--checkbox-card-radius, var(--radius-surface));
   background: var(--checkbox-card-bg, var(--bg-raised));
   transition: border-color var(--motion-press) var(--ease-move);
 }

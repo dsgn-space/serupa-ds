@@ -34,8 +34,8 @@
       },
       "indicator-border": {
         "$type": "color",
-        "$value": "{color.border-subtle}",
-        "$description": "The selected segment's outline: a faint hairline, the selection standing out by its raised surface and shadow.",
+        "$value": "{color.border}",
+        "$description": "The selected segment's outline: border, the edge every control has at rest, with its raised surface and shadow.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--segmented-control-indicator-border"
@@ -105,7 +105,7 @@
       "border-disabled": {
         "$type": "color",
         "$value": "{color.border-subtle}",
-        "$description": "The selected segment's outline while the control is disabled: the same faint hairline as at rest.",
+        "$description": "The selected segment's outline while the control is disabled: border-subtle, a step fainter than at rest.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--segmented-control-border-disabled"

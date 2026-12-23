@@ -267,13 +267,13 @@ describe('SegmentedControl', () => {
     await expect.poll(() => off('rtl')[0]).toBe(0);
   });
 
-  test('disabled, the selected segment keeps the faint outline it has at rest: turning a control off never makes its edge darker', async () => {
+  test('the selected segment is edged in border at rest, the edge every control has, and in the fainter border-subtle disabled: turning a control off never makes its edge darker', async () => {
     await render(<><Period /><SegmentedControl id="off" aria-label="Period" options={PERIODS} defaultValue="day" disabled /></>);
     const edge = (id: string) => css(el(id).querySelector(':scope > span[aria-hidden]')).borderTopColor;
-    expect([edge('off'), edge('per')]).toEqual([color('var(--border-subtle)'), color('var(--border-subtle)')]);
+    expect([edge('off'), edge('per')]).toEqual([color('var(--border-subtle)'), color('var(--border)')]);
   });
 
-  test('contrast: the outline is a faint hairline (border-subtle, soft on the page by design, 3:1 with more contrast), labels 4.5:1, in every theme', async () => {
+  test('contrast: the outline is border (soft on the page by design, 3:1 with more contrast), labels 4.5:1, in every theme', async () => {
     await render(<Col><Period /></Col>);
     const e = el('per'), indi = e.querySelector(':scope > span[aria-hidden]')!;
     const low: string[] = [];

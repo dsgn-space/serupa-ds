@@ -114,8 +114,8 @@
       },
       "card-border": {
         "$type": "color",
-        "$value": "{color.border-subtle}",
-        "$description": "A card's border.",
+        "$value": "{color.border}",
+        "$description": "A card's border: border, the edge every control has at rest.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--radio-card-border"
