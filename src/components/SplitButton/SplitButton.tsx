@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn, omit } from '../../internal/cn';
+import { cn, omit, useLatest } from '../../internal/cn';
 import { named } from '../../internal/component';
 import type { OpenChangeDetails } from '../../internal/openChange';
 import type { Placement } from '../../internal/position';
@@ -60,7 +60,10 @@ function SplitButtonRender({ ref, ...props }: SplitButtonProps & React.RefAttrib
     setWasDisabled(!!props.disabled);
     if (props.disabled && startOpen) setStartOpen(false);
   }
-  const onOpenChange = (o: boolean, details: OpenChangeDetails) => { if (!o) setStartOpen(false); if (props.onOpenChange) props.onOpenChange(o, details); };
+  // One function for good, calling the newest onOpenChange: a new one each render gave Menu new props, so a page's
+  // every render rendered the whole menu again (×7.5 in the nightly benchmark, 22 Dec).
+  const latest = useLatest(props.onOpenChange);
+  const onOpenChange = React.useCallback((o: boolean, details: OpenChangeDetails) => { if (!o) setStartOpen(false); latest.current?.(o, details); }, [latest]);
   return (
     <div {...rest} ref={ref} className={cn('srp-split-button', props.className)} data-component="split-button">
     {/* ButtonGroup's markup and classes, attached, but never coming apart: a long label shortens with an ellipsis instead. */}
