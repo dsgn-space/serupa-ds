@@ -108,6 +108,12 @@ export function lowContrast(pairs: Array<[string, string | (() => string), strin
   return low;
 }
 
+/** Whether an axe contrast finding is a Calendar's day of another month, which steps back in fg-tertiary and keeps 3:1
+ *  rather than 4.5:1 (Diki, 23 December 2026; tools/test/storybook.mjs has the same rule). */
+export function otherMonthDay(node: { target: unknown[]; any: { data?: unknown }[] }): boolean {
+  return !!document.querySelector(node.target.join(' '))?.matches('.srp-calendar__day--outside') && (node.any[0]?.data as { contrastRatio: number }).contrastRatio >= 3;
+}
+
 /** The places in a table where a line between two cells is drawn twice, by both cells or by a collapsed table (Safari
  *  paints a collapsed table's shared border twice, which shows with a see-through color). */
 export function linesDrawnTwice(table: Element): string[] {

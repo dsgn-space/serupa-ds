@@ -346,11 +346,11 @@ describe('CascadeSelect', () => {
     expect(shown()[0]!.textContent).toContain('Kota Bandung');
     const back = shown()[0]!.querySelector<HTMLButtonElement>('button')!;
     expect([css(back).display, back.getAttribute('aria-label')]).toEqual(['flex', 'Back']);
-    const size = css(back.querySelector('.srp-icon')).fontSize;
+    const size = css(back.querySelector('svg')).fontSize;
     await userEvent.click(back);
     await until(() => shown()[0]!.textContent.includes('Jawa Tengah'));
     // Its chevron is as big as the options' own.
-    expect(size).toBe(css(shown()[0]!.querySelector('[role=option] .srp-icon')).fontSize);
+    expect(size).toBe(css(shown()[0]!.querySelector('[role=option] svg')).fontSize);
   });
 
   test('contrast in every theme: text and placeholder 4.5:1 on the field, chevron 3:1, the soft border 1.3:1; option text, level names and notes 4.5:1 on the panel and on the highlight; the check 3:1', () => {

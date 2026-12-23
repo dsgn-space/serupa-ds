@@ -6,7 +6,7 @@ import axe from 'axe-core';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES } from '../../tools/test/vitest/helpers';
+import { THEMES, otherMonthDay } from '../../tools/test/vitest/helpers';
 import { Button } from '../components/Button/Button';
 import { Combobox } from '../components/Combobox/Combobox';
 import { DatePicker } from '../components/DatePicker/DatePicker';
@@ -29,10 +29,8 @@ async function violations(): Promise<string[]> {
     document.documentElement.setAttribute('data-theme', th);
     const r = await axe.run(document, { runOnly: { type: 'tag', values: TAGS } });
     const inactive = (n: axe.NodeResult) => document.querySelector(n.target.join(' '))?.closest(':disabled, [aria-disabled="true"]');
-    // A Calendar's days of another month step back in fg-tertiary, 3:1 or more (Diki, 23 December 2026).
-    const nextMonth = (n: axe.NodeResult) => !!document.querySelector(n.target.join(' '))?.matches('.srp-calendar__day--outside') && (n.any[0]?.data as { contrastRatio: number }).contrastRatio >= 3;
     for (const v of r.violations) {
-      const nodes = v.id === 'color-contrast' ? v.nodes.filter((n) => !inactive(n) && !nextMonth(n)) : v.nodes;
+      const nodes = v.id === 'color-contrast' ? v.nodes.filter((n) => !inactive(n) && !otherMonthDay(n)) : v.nodes;
       if (nodes.length) out.push(`${th}: ${v.id} (${nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')})`);
     }
   }
