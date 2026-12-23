@@ -414,7 +414,8 @@ describe('CheckboxGroup', () => {
     expect([shell.borderTopWidth, shell.paddingTop, shell.borderTopLeftRadius]).toEqual(['1px', '16px', '8px']);
     expect(css(card(a!)).borderTopColor).toBe(color('var(--fg-accent)'));
     expect(css(card(a!)).boxShadow).toContain('0px 0px 0px 1px');
-    expect(css(card(b!)).borderTopColor).toBe(color('var(--border-subtle)'));
+    // At rest a card has border, the edge every control has.
+    expect(css(card(b!)).borderTopColor).toBe(color('var(--border)'));
     // Under the pointer an unchecked card's quiet edge steps up to border-strong.
     await userEvent.hover(page.getByText('A printed note', { exact: true }));
     await expect.poll(() => css(card(b!)).borderTopColor).toBe(color('var(--border-strong)'));

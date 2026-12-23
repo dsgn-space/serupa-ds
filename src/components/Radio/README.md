@@ -76,7 +76,7 @@ Drawn from the `Disabled` story.
 | Invalid | `danger` border while unchecked, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover or press change |
 | Disabled | Neutral colors at full opacity: a `border` circle with a `fg-tertiary` dot when chosen, and a `fg-tertiary` label; `not-allowed` cursor; also inside a disabled fieldset (`Field group disabled`) |
-| Card | A `bg-raised` card with a 1px `border-subtle` edge and 16px padding, the label in `font-medium`; `border-strong` under the pointer; checked, a 2px `fg-accent` border drawn inside, so nothing moves (the dot shows it too); the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
+| Card | A `bg-raised` card with a 1px `border` edge and 16px padding, the label in `font-medium`; `border-strong` under the pointer; checked, a 2px `fg-accent` border drawn inside, so nothing moves (the dot shows it too); the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
 
 ## Accessibility
 
@@ -150,7 +150,7 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | `--radio-focus-ring` | `fg-accent` | The focus ring |
 | `--radio-invalid` | `danger` | Border and focus ring when invalid |
 | `--radio-card-bg` | `bg-raised` | A card radio's background. |
-| `--radio-card-border` | `border-subtle` | A card's border. |
+| `--radio-card-border` | `border` | A card's border: border, the edge every control has at rest. |
 | `--radio-card-border-hover` | `border-strong` | A card's border under the pointer. |
 | `--radio-card-border-checked` | `fg-accent` | A checked card's border, 2px. |
 | `--radio-border-disabled` | `border` | Disabled: the edge. |
