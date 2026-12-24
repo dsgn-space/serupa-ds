@@ -191,3 +191,30 @@ describe('StatusTracker', () => {
     await expect.poll(() => ringCut(bar(0))).toBeLessThan(1);
   });
 });
+
+describe('rendered again by its parent', () => {
+  type Fiber = { type?: { name?: string }; child?: Fiber | null; sibling?: Fiber | null; stateNode?: { current?: Fiber } };
+  // React's own record of the first day's bar, as it stands now: the same object when the bar was left alone, the other
+  // of its two when React went over it again, as it did for all 90 on every render of the page.
+  const firstBar = (container: HTMLElement): Fiber | undefined => {
+    const host = (container as unknown as Record<string, Fiber>)[Object.keys(container).find((k) => k.startsWith('__reactContainer$'))!];
+    const stack: Fiber[] = [host!.stateNode!.current!];
+    while (stack.length) {
+      const f = stack.pop()!;
+      if (f.type?.name === 'Bar') return f;
+      if (f.sibling) stack.push(f.sibling);
+      if (f.child) stack.push(f.child);
+    }
+    return undefined;
+  };
+
+  test('with nothing changed, its bars aren\'t gone over again (each page render cost all 90, 23 Dec nightly)', async () => {
+    const days = sampleDays();
+    const ui = () => <Days days={days} />;
+    const r = await render(ui());
+    const before = firstBar(r.container);
+    expect(before).toBeTruthy();
+    await r.rerender(ui());
+    expect(firstBar(r.container)).toBe(before);
+  });
+});
