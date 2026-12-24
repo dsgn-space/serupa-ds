@@ -36,7 +36,7 @@
 .srp-period-picker:where([data-readonly]) .srp-period-picker__button { background: var(--period-picker-bg-disabled, var(--fill-secondary)); cursor: default; --fg-tertiary: var(--period-picker-placeholder-readonly, var(--fg-secondary)); }   /* a placeholder keeps 4.5:1 on the fill */
 .srp-period-picker:where([data-disabled]) .srp-period-picker__button, .srp-period-picker__button:disabled { --srp-pp-bd: var(--period-picker-border-disabled, var(--border)); background: var(--period-picker-bg-disabled, var(--fill-secondary)); color: var(--period-picker-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 .srp-period-picker__value { flex: auto; min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.srp-period-picker__value:where([data-empty]) { color: var(--period-picker-placeholder, var(--fg-secondary)); }
+.srp-period-picker__value:where([data-empty]) { color: var(--period-picker-placeholder, var(--fg-tertiary)); }
 .srp-period-picker__icon { flex: none; color: var(--period-picker-icon, var(--fg-tertiary)); font-size: var(--srp-pp-icon, var(--spacing-4)); }   /* 14, 16 or 20px by size, 8px inside the end edge, as Select's chevron */
 
 .srp-period-picker__panel {

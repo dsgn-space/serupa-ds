@@ -32,7 +32,7 @@
 }
 .srp-select--has-icon .srp-select__field { padding-inline-start: calc(var(--srp-select-px) + var(--srp-select-icon) + var(--select-gap, var(--spacing-2))); }
 .srp-select__field option, .srp-select__field optgroup { background-color: var(--select-picker-bg, var(--bg-raised)); color: var(--select-text, var(--fg)); }
-.srp-select:where([data-empty]) .srp-select__field { color: var(--select-placeholder, var(--fg-secondary)); }
+.srp-select:where([data-empty]) .srp-select__field { color: var(--select-placeholder, var(--fg-tertiary)); }
 /* Filled in by the browser (a country, a card's month): the box keeps its look, as Input's does (GR411). */
 .srp-select__field:autofill { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: var(--select-text, var(--fg)); }
 /* And it says so in more than the browser's colour (WCAG 1.4.1): the border doubles inward, so nothing moves, until
@@ -99,6 +99,11 @@
   }
   /* Held down: one step past the highlight, as a Combobox option and a Menu item are, so a press shows before the list closes. */
   .srp-select__field option:active:not(:disabled) { background: var(--select-option-bg-pressed, var(--fill)); }
+  /* The chosen one is tinted, as well as ticked; highlighted, its tint is laid once more, and held twice more. */
+  .srp-select__field option:checked { background: var(--select-option-bg-selected, var(--accent-subtle)); }
+  .srp-select__field option:checked:focus-visible:not(:disabled) { background: linear-gradient(var(--select-option-bg-selected, var(--accent-subtle)), var(--select-option-bg-selected, var(--accent-subtle))), var(--select-option-bg-selected, var(--accent-subtle)); }
+  @media (hover: hover) { .srp-select__field option:checked:hover:not(:disabled) { background: linear-gradient(var(--select-option-bg-selected, var(--accent-subtle)), var(--select-option-bg-selected, var(--accent-subtle))), var(--select-option-bg-selected, var(--accent-subtle)); } }
+  .srp-select__field option:checked:active:not(:disabled) { background: linear-gradient(var(--select-option-bg-selected, var(--accent-subtle)), var(--select-option-bg-selected, var(--accent-subtle))), linear-gradient(var(--select-option-bg-selected, var(--accent-subtle)), var(--select-option-bg-selected, var(--accent-subtle))), var(--select-option-bg-selected, var(--accent-subtle)); }
   /* The tick: Combobox's own (the Material check, drawn as a clip-path shape), at the end of the row, so an option's
      text lines up with the field's text as Combobox's does. The row runs reversed and packs to its start, so the tick
      (the browser puts it first) lands at the end, pushed there by its auto margin. Only the chosen option has one: no

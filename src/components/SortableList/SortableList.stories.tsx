@@ -9,10 +9,10 @@ const TASKS: Task[] = [
   { id: 't3', title: 'Record the demo', owner: 'Alan' },
   { id: 't4', title: 'Update the changelog', owner: 'Katherine' },
 ];
-function Tasks(props: { disabled?: boolean }) {
+function Tasks(props: { disabled?: boolean; dragFrom?: 'handle' | 'item' }) {
   const [items, setItems] = React.useState(TASKS);
   return <div className="max-w-sm">
-    <SortableList aria-label="Launch tasks" items={items} getKey={(t) => t.id} getLabel={(t) => t.title} onReorder={setItems} disabled={props.disabled}
+    <SortableList aria-label="Launch tasks" items={items} getKey={(t) => t.id} getLabel={(t) => t.title} onReorder={setItems} disabled={props.disabled} dragFrom={props.dragFrom}
       renderItem={(t) => <div className="flex justify-between gap-3"><span>{t.title}</span><span className="shrink-0 text-fg-secondary">{t.owner}</span></div>} />
   </div>;
 }
@@ -27,6 +27,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** dragFrom="item": the mouse can take a row anywhere, as well as by its handle, which keyboards, screen readers and touch use. */
+export const DragFromItem: Story = { name: 'Drag from the item', render: () => <Tasks dragFrom="item" /> };
 export const Disabled: Story = { render: () => <Tasks disabled /> };
 
 export const LongText: Story = {

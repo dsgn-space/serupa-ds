@@ -34,8 +34,8 @@
       },
       "bg-pressed-held": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The layer laid over an on toggle's fill while it's held down, as on every neutral item.",
+        "$value": "{color.accent-subtle}",
+        "$description": "Laid twice over an on toggle's fill while it's held down, a step past its hover.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--toggle-button-bg-pressed-held"
@@ -54,8 +54,8 @@
       },
       "bg-pressed-disabled": {
         "$type": "color",
-        "$value": "{color.fill}",
-        "$description": "The background while on and disabled.",
+        "$value": "{color.fill-secondary}",
+        "$description": "On and disabled: the fill every disabled control has.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--toggle-button-bg-pressed-disabled"
@@ -79,6 +79,25 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--toggle-button-border-pressed-disabled"
+          }
+        }
+      },
+      "bg-disabled": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "hex": "#000000"
+        },
+        "$description": "Off and disabled: no fill, so it reads apart from one that's on.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--toggle-button-bg-disabled"
           }
         }
       }

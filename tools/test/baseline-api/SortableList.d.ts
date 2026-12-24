@@ -22,6 +22,7 @@ interface SortableListProps<T> extends Omit<React.HTMLAttributes<HTMLUListElemen
     }) => void;
     disabled?: boolean | undefined;
     reorderLabel?: string | undefined;
+    dragFrom?: "handle" | "item" | undefined;
     orientation?: "horizontal" | "vertical" | undefined;
 }
 declare const SortableList: <T>(props: SortableListProps<T> & {

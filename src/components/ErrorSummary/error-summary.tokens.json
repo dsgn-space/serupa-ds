@@ -24,8 +24,8 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.danger}",
-        "$description": "The border, which marks it as errors.",
+        "$value": "{color.fg-danger}",
+        "$description": "The border, which marks it as errors, softened to 30% as an Alert's is.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--error-summary-border"
@@ -56,8 +56,8 @@
     "border": {
       "border-width": {
         "$type": "dimension",
-        "$value": "{borders.border-width-2}",
-        "$description": "The border's width (2px).",
+        "$value": "{borders.border-width-1}",
+        "$description": "The border's width (1px), as an Alert's.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--error-summary-border-width"
@@ -66,8 +66,8 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{radius.radius-control}",
-        "$description": "The corners (6px).",
+        "$value": "{radius.radius-surface}",
+        "$description": "The corners, as an Alert's (8px).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--error-summary-radius"
@@ -105,6 +105,18 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--error-summary-title-weight"
+          }
+        }
+      }
+    },
+    "opacity": {
+      "--error-summary-border-strength": {
+        "$type": "number",
+        "$value": 0.3,
+        "$description": "How strongly the border shows its color (30%).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--error-summary-border-strength"
           }
         }
       }

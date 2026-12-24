@@ -160,6 +160,24 @@ describe('Alert', () => {
     expect(low).toEqual([]);
   });
 
+  test('an outline action, the one the guide asks for, reads 4.5:1 on every tone in every theme, resting and hovered', async () => {
+    await render(<Box>{TONES.map((t) => <Alert key={t} data-t={t} tone={t} actions={<Button size="sm" variant="outline">Act</Button>}>{'Message ' + t}</Alert>)}</Box>);
+    const low: string[] = [];
+    for (const th of THEMES) {
+      document.documentElement.setAttribute('data-theme', th);
+      for (const t of TONES) {
+        const b = tone(t).querySelector('button')!;
+        for (const state of ['rest', 'hover'] as const) {
+          if (state === 'hover') await userEvent.hover(b); else await userEvent.unhover(b);
+          const r = contrast(css(b).color, layered(fillOf(b), layered(css(tone(t)).backgroundColor, color('var(--bg)'))));
+          if (r < 4.5) low.push(`${th} ${t} ${state}: ${r.toFixed(2)}`);
+        }
+      }
+    }
+    document.documentElement.removeAttribute('data-theme');
+    expect(low).toEqual([]);
+  });
+
   test('forced colors: a visible border', async () => {
     const restore = forcedColors();
     try {

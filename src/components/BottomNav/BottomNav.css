@@ -41,8 +41,7 @@
    from the icon. */
 .srp-bottom-nav__badge { position: absolute; inset-block-start: var(--bottom-nav-badge-offset-y, var(--spacing-0)); inset-inline-start: var(--bottom-nav-badge-offset-x, var(--spacing-8)); display: inline-flex; font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
 .srp-bottom-nav__label { max-inline-size: var(--sizing-full); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* Not on the current item: under the pointer it keeps its own color and fill, as it does while held (GR414).
-   The hover rule used to outrank the current one, so the current item looked like any other item pointed at. */
+/* Not on the current item (GR414): it keeps its own color, and its tint gets stronger instead (below). */
 @media (hover: hover) { .srp-bottom-nav__link:not([data-current]):hover { color: var(--bottom-nav-text-hover, var(--fg)); } .srp-bottom-nav__link:not([data-current]):hover .srp-bottom-nav__icon { background: var(--bottom-nav-icon-bg-hover, var(--fill-secondary)); } }
 /* The label and the pill fade to their hover colors as the controls beside them do, and the pill fills at once while held. */
 .srp-bottom-nav__link { transition: color var(--motion-hover) var(--ease-move); }
@@ -51,6 +50,9 @@
 @media (prefers-reduced-motion: reduce) { .srp-bottom-nav__link, .srp-bottom-nav__icon { transition: none; } }
 .srp-bottom-nav__link:where([data-current]) { color: var(--bottom-nav-text-active, var(--fg-accent)); }
 .srp-bottom-nav__link:where([data-current]) .srp-bottom-nav__icon { background: var(--bottom-nav-icon-bg-active, var(--accent-subtle)); }
+/* The current item's tint, laid once more under the pointer and twice more while held. */
+@media (hover: hover) { .srp-bottom-nav__link:where([data-current]):hover .srp-bottom-nav__icon { background-image: linear-gradient(var(--bottom-nav-icon-bg-active, var(--accent-subtle)), var(--bottom-nav-icon-bg-active, var(--accent-subtle))); } }
+.srp-bottom-nav__link:where([data-current]):active .srp-bottom-nav__icon { background-image: linear-gradient(var(--bottom-nav-icon-bg-active, var(--accent-subtle)), var(--bottom-nav-icon-bg-active, var(--accent-subtle))), linear-gradient(var(--bottom-nav-icon-bg-active, var(--accent-subtle)), var(--bottom-nav-icon-bg-active, var(--accent-subtle))); }
 .srp-bottom-nav__link:focus-visible { outline: var(--focus-ring-width) solid var(--bottom-nav-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 @media print { .srp-bottom-nav, .srp-bottom-nav__spacer { display: none; } }
 @media (forced-colors: active) { .srp-bottom-nav__link:where([data-current]) .srp-bottom-nav__icon { outline: var(--outline-width-2) solid CanvasText; } }

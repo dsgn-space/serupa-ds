@@ -61,7 +61,7 @@ The grid keeps its header row in every state, so the page doesn't move and peopl
 <DataGrid aria-label="Stock" columns={columns} rows={state === 'loaded' ? rows : []}
   loading={state === 'loading'} loadingRows={5} loadingLabel="Loading stock"
   message={state === 'failed'
-    ? <Alert tone="danger" actions={<Button size="sm" onClick={load}>Retry</Button>}>Stock didn't load.</Alert>
+    ? <Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={load}>Retry</Button>}>Stock didn't load.</Alert>
     : <EmptyState size="sm" title="No products yet" />} />
 ```
 

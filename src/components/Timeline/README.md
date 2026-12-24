@@ -56,7 +56,7 @@ Drawn from the `Alternate` story.
 - **Failed:** in place of the list, a danger [Alert](../Alert/README.md) that says what didn't load and offers Retry in `actions`. It's `role="alert"`, so the failure is heard as it appears. On Retry, go back to loading.
 
 ```tsx
-{state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" onClick={load}>Retry</Button>}>The order history didn't load.</Alert>
+{state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={load}>Retry</Button>}>The order history didn't load.</Alert>
   : state === 'loading' ? (
     <Timeline aria-label="Order history" aria-busy>
       {[0, 1, 2].map((i) => (

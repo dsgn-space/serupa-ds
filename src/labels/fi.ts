@@ -382,6 +382,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: 'Päivä',
   dateFieldMonth: 'Kuukausi',
   dateFieldYear: 'Vuosi',
+  dateFieldPlaceholders: 'PP KK VVVV',
+  dateFieldHint: (parts, example) => `${parts}. Esimerkiksi ${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `Päivän on oltava ${n(1)}–${n(31)}`,
     month: `Kuukauden on oltava ${n(1)}–${n(12)}`,

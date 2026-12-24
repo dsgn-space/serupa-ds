@@ -10,9 +10,9 @@ const KINDS = [{ value: 'mobile', label: 'Mobile' }, { value: 'work', label: 'Wo
 const blank = (): Phone => ({ kind: 'mobile', number: '' });
 const phone = (i: number) => 'Phone ' + (i + 1);
 // The fields of one phone row: what kind, and the number, named for a plain form submit.
-const fields = (row: Phone, s: { name: (f?: string) => string | undefined; update: (next: Phone | ((r: Phone) => Phone)) => void; error: React.ReactNode }) => [
-  <Field key="kind" label="Kind"><Select name={s.name('kind')} options={KINDS} value={row.kind} onChange={(e) => s.update((r) => ({ ...r, kind: e.target.value }))} /></Field>,
-  <Field key="number" label="Number"><Input name={s.name('number')} type="tel" autoComplete="tel" value={row.number} invalid={!!s.error} onChange={(e) => s.update((r) => ({ ...r, number: e.target.value }))} /></Field>,
+const fields = (row: Phone, s: { name: (f?: string) => string | undefined; update: (next: Phone | ((r: Phone) => Phone)) => void; error: React.ReactNode; errorFor: (f: string) => React.ReactNode }) => [
+  <Field key="kind" label="Kind" error={s.errorFor('kind')}><Select name={s.name('kind')} options={KINDS} value={row.kind} onChange={(e) => s.update((r) => ({ ...r, kind: e.target.value }))} /></Field>,
+  <Field key="number" label="Number" error={s.errorFor('number')}><Input name={s.name('number')} type="tel" autoComplete="tel" value={row.number} invalid={!!s.error} onChange={(e) => s.update((r) => ({ ...r, number: e.target.value }))} /></Field>,
 ];
 
 const meta = {
@@ -33,8 +33,11 @@ export const AtMin: Story = { name: 'At min', args: { defaultValue: [blank()] } 
 /** At max: Add stays in the Tab order and says why it does nothing, and the limit shows beside it. */
 export const AtMax: Story = { name: 'At max', args: { max: 2 } };
 
-/** Errors: one under the row it belongs to, and one for the whole list. */
-export const Errors: Story = { args: { errors: [undefined, 'Enter a number with its area code'], error: 'Add a mobile number we can text' } };
+/** Errors: one under the field it's about, and one for the whole list under its legend. */
+export const Errors: Story = { args: { errors: [undefined, { number: 'Enter a number with its area code' }], error: 'Add a mobile number we can text' } };
+
+/** An error about a whole row, not one of its fields: under the row, with the fields that use `error` marked. */
+export const RowError: Story = { name: 'An error about a row', args: { defaultValue: [{ kind: 'mobile', number: '0812 3456 7890' }, { kind: 'mobile', number: '0812 3456 7890' }], errors: [undefined, 'This number is already in the list'] } };
 
 /** With a hint under the legend, and no rows yet (min 0). */
 export const Empty: Story = { args: { min: 0, defaultValue: [], hint: 'We call the first one first.' } };

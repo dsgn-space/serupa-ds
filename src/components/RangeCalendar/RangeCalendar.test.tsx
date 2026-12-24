@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, contrast, css } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, css, color } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { Field } from '../Field/Field';
@@ -302,4 +302,10 @@ test('in a box narrower than a full week, such as a card on a phone, the months 
   await render(<div id="narrow" style={{ width: 200 }}><RangeCalendar aria-label="Stay" /></div>);
   const box = document.getElementById('narrow')!;
   expect([box.scrollWidth, ...[...box.querySelectorAll('[role=grid]')].map((g) => g.getBoundingClientRect().width)].filter((w) => w > 200)).toEqual([]);
+});
+
+test('a thin line stands between the days and what is selected, with the same space on both sides', async () => {
+  await render(<RangeCalendar aria-label="Dates" locale="en-US" defaultValue={{ start: new Date(2025, 2, 10), end: new Date(2025, 2, 14) }} />);
+  const s = css(document.querySelector('[data-component="range-calendar"] > p[aria-live]'));
+  expect([s.borderTopWidth, s.borderTopStyle, s.borderTopColor, s.marginTop === s.paddingTop]).toEqual(['1px', 'solid', color('var(--border-subtle)'), true]);
 });

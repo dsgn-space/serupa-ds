@@ -72,7 +72,7 @@ function States() {
       </div>
       <DataGrid aria-label="Stock" columns={COLUMNS} rows={state === 'loaded' ? ROWS : []} loading={state === 'loading'} loadingRows={5} loadingLabel="Loading stock"
         message={state === 'failed'
-          ? <Alert tone="danger" actions={<Button size="sm" onClick={() => setState('loading')}>Retry</Button>}>Stock didn't load. Check your connection and try again.</Alert>
+          ? <Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={() => setState('loading')}>Retry</Button>}>Stock didn't load. Check your connection and try again.</Alert>
           : <EmptyState size="sm" title="No products yet" description="Add a product to start tracking its stock." />} />
     </div>
   );

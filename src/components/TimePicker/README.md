@@ -124,6 +124,7 @@ Each is an optional override: set it on the page, a container or one picker. The
 | `--time-picker-option-bg-pressed` | `fill` | An option while it's held down, one step past option-bg-active, as a Combobox option is. |
 | `--time-picker-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `fg`-dark with more contrast. |
 | `--time-picker-check` | `fg-accent` | The check by the chosen time (3:1 on surface). |
+| `--time-picker-option-bg-selected` | `accent-subtle` | The chosen option's background, beside its check. Highlighted, it's laid on once more, and held down twice more. |
 | `--time-picker-list-shadow` | `elevation-overlay` | The list's shadow. |
 | `--time-picker-list-radius` | `radius-surface` | The list's corners (8px). |
 | `--time-picker-list-max-height` | `spacing-60` | The list's tallest before it scrolls (240px). |

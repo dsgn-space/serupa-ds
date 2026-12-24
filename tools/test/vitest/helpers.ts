@@ -35,10 +35,18 @@ export function layered(top: string, under: string): string {
 /**
  * An element's fill as the screen shows it: its background-color with the layer a state lays over it (a held fill's
  * linear-gradient of one color, such as --fill-secondary over --accent-subtle), as one rgba color for contrast().
+ * A held tint is laid more than once: each layer counts, the last one first.
  */
 export function fillOf(el: Element): string {
-  const s = getComputedStyle(el), top = /^linear-gradient\((rgba?\([^)]*\)|color\([^)]*\))/.exec(s.backgroundImage)?.[1];
-  return top ? layered(top, s.backgroundColor) : s.backgroundColor;
+  const s = getComputedStyle(el), layers = Array.from(s.backgroundImage.matchAll(/linear-gradient\((rgba?\([^)]*\)|color\([^)]*\))/g), (m) => m[1]!);
+  return layers.reduceRight((under, top) => layered(top, under), s.backgroundColor);
+}
+
+/** A tint laid `times` over itself: 2 is a chosen item under the pointer, 3 one held down (docs/foundations.md). */
+export function tinted(times: 1 | 2 | 3, token = '--accent-subtle', under = 'transparent'): string {
+  let fill = color(under);
+  for (let i = 0; i < times; i++) fill = layered(color(`var(${token})`), fill);
+  return fill;
 }
 
 /** A CSS color (or var()) as the browser resolves it, "rgb(r, g, b)", in the page's current theme. */
@@ -108,10 +116,12 @@ export function lowContrast(pairs: Array<[string, string | (() => string), strin
   return low;
 }
 
-/** Whether an axe contrast finding is a Calendar's day of another month, which steps back in fg-tertiary and keeps 3:1
- *  rather than 4.5:1 (Diki, 23 December 2026; tools/test/storybook.mjs has the same rule). */
-export function otherMonthDay(node: { target: unknown[]; any: { data?: unknown }[] }): boolean {
-  return !!document.querySelector(node.target.join(' '))?.matches('.srp-calendar__day--outside') && (node.any[0]?.data as { contrastRatio: number }).contrastRatio >= 3;
+// What steps back in fg-tertiary: a calendar's days of another month, and the placeholder of a control that isn't an input.
+const STEPS_BACK = '.srp-calendar__day--outside, .srp-event-calendar__day--outside .srp-event-calendar__date, .srp-select[data-empty] .srp-select__field, :is(.srp-cascade-select__value, .srp-period-picker__value)[data-empty], .srp-inline-edit__text--placeholder';
+/** Whether an axe contrast finding is one of those, which keep 3:1 rather than 4.5:1 (Diki, 23 and 24 December 2026;
+ *  tools/test/storybook.mjs and site.mjs have the same rule). */
+export function stepsBack(node: { target: unknown[]; any: { data?: unknown }[] }): boolean {
+  return !!document.querySelector(node.target.join(' '))?.matches(STEPS_BACK) && (node.any[0]?.data as { contrastRatio: number }).contrastRatio >= 3;
 }
 
 /** The places in a table where a line between two cells is drawn twice, by both cells or by a collapsed table (Safari

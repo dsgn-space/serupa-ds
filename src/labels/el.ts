@@ -381,6 +381,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: 'Ημέρα',
   dateFieldMonth: 'Μήνας',
   dateFieldYear: 'Έτος',
+  dateFieldPlaceholders: 'ΗΗ ΜΜ ΕΕΕΕ',
+  dateFieldHint: (parts, example) => `${parts}. Για παράδειγμα, ${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `Η ημέρα πρέπει να είναι από ${n(1)} έως ${n(31)}`,
     month: `Ο μήνας πρέπει να είναι από ${n(1)} έως ${n(12)}`,

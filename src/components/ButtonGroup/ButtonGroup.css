@@ -56,7 +56,7 @@
 .srp-button-group--attached > .srp-btn:is(:disabled, [aria-disabled="true"]:not([data-loading])) { --srp-btn-edge-fill: var(--button-bg-disabled, var(--fill-secondary)); }
 @supports (background-clip: border-area) {
   .srp-button-group--attached > .srp-btn:is(.srp-btn--outline:not(.srp-btn--destructive), :disabled, [aria-disabled="true"]:not([data-loading])):not(.srp-btn--ghost, .srp-btn--link, [aria-pressed="true"]) {
-    background-image: linear-gradient(var(--srp-btn-edge-fill), var(--srp-btn-edge-fill)), none;
+    background-image: linear-gradient(var(--srp-btn-edge-fill), var(--srp-btn-edge-fill)), linear-gradient(var(--srp-btn-layer), var(--srp-btn-layer));
     background-origin: border-box; background-clip: border-area, padding-box; background-size: auto; background-position: left top; background-repeat: repeat;
   }
 }

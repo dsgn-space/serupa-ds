@@ -316,7 +316,7 @@ function States(args: React.ComponentProps<typeof Table>) {
             <TableBody>
               <TableMessageRow colSpan={4}>
                 {state === 'failed'
-                  ? <Alert tone="danger" actions={<Button size="sm" onClick={() => setState('loading')}>Retry</Button>}>Team members didn't load. Check your connection and try again.</Alert>
+                  ? <Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={() => setState('loading')}>Retry</Button>}>Team members didn't load. Check your connection and try again.</Alert>
                   : <EmptyState size="sm" title="No team members yet" description="Invite people to work on this project with you." />}
               </TableMessageRow>
             </TableBody>

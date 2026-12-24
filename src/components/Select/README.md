@@ -125,7 +125,7 @@ Each is an optional override: set it on the page, a container or one select. The
 | `--select-text` | `fg` | The chosen value, and the options where the browser draws them |
 | `--select-border` | `border` | Border |
 | `--select-border-hover` | `border-strong` | The border under the pointer: a step past border. An invalid field keeps its danger border. |
-| `--select-placeholder` | `fg-secondary` | The placeholder |
+| `--select-placeholder` | `fg-tertiary` | The placeholder: a step back from a value, as in Input (3:1 or more). |
 | `--select-placeholder-readonly` | `fg-secondary` | The placeholder in a read-only select: fg-secondary. |
 | `--select-icon-color` | `fg-tertiary` | Chevron and start icon |
 | `--select-focus-ring` | `fg-accent` | Border and ring while focused |
@@ -139,6 +139,7 @@ Each is an optional override: set it on the page, a container or one select. The
 | `--select-group-label` | `fg-secondary` | A group's name over its options. |
 | `--select-border-disabled` | `border` | Disabled: the edge. |
 | `--select-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--select-option-bg-selected` | `accent-subtle` | The chosen option's background, beside its check, where the browser lets a page style the list. Highlighted, it's laid on once more, and held down twice more. |
 
 **Sizing**
 

@@ -737,3 +737,12 @@ test('the lines between days are border-subtle, each drawn once, in the month an
     await r.unmount();
   }
 });
+
+test('day names are 12px in the month and the week, and days of other months step back to fg-tertiary', async () => {
+  const { rerender } = await render(<EventCalendar data-testid="small" events={[]} defaultMonth={MARCH} weekStartsOn={0} />);
+  const root = () => document.querySelector('[data-testid=small]')!;
+  expect(css(root().querySelector('[role=grid] th')).fontSize).toBe('12px');
+  expect(css(root().querySelector('td[data-date^="2025-04"] > span[aria-hidden]')).color).toBe(color('var(--fg-tertiary)'));
+  await rerender(<EventCalendar key="w" data-testid="small" events={[]} defaultMonth={MARCH} weekStartsOn={0} defaultView="week" />);
+  await expect.poll(() => css(root().querySelector('[role=grid] th')).fontSize).toBe('12px');
+});

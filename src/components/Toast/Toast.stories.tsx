@@ -93,7 +93,7 @@ function Sketch({ title, description, success, action }: { title: string; descri
   return <div className={success ? 'srp-toast srp-toast--success w-full' : 'srp-toast w-full'} data-instant="" style={{ maxWidth: 360, boxShadow: 'none' }}>
     {success ? <span className="srp-toast__icon" aria-hidden="true"><Icon icon={icons.CheckCircle} /></span> : null}
     <div className="srp-toast__content"><p className="srp-toast__title">{title}</p>{description ? <p className="srp-toast__description">{description}</p> : null}</div>
-    {action ? <Button className="srp-toast__action" size="sm" variant="secondary">{action}</Button> : null}
+    {action ? <Button className="srp-toast__action" size="sm" variant="outline">{action}</Button> : null}
     <IconButton className="srp-toast__close" icon={icons.Close} label="Dismiss" size="sm" hideTitle />
   </div>;
 }

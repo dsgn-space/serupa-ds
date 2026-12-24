@@ -11,6 +11,16 @@
             "cssVar": "--range-calendar-status-color"
           }
         }
+      },
+      "--range-calendar-status-border": {
+        "$type": "color",
+        "$value": "{color.border-subtle}",
+        "$description": "The line between the months and the status line.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--range-calendar-status-border"
+          }
+        }
       }
     },
     "spacing": {

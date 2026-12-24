@@ -11,7 +11,7 @@ import axe from 'axe-core';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { describe, expect, inject, test, vi } from 'vitest';
-import { THEMES, otherMonthDay } from '../../tools/test/vitest/helpers';
+import { THEMES, stepsBack } from '../../tools/test/vitest/helpers';
 import { files, storyElement, type Args, type Meta, type Story } from '../../tools/test/vitest/stories';
 
 const SEED = 20261102;
@@ -131,11 +131,11 @@ async function attempt(el: React.ReactElement, rtl: boolean, theme: string, surf
       const inactive = (n: axe.NodeResult) => {
         const el = document.querySelector(n.target.join(' '));
         if (el?.closest(':disabled, [aria-disabled="true"]')) return true;
-        const around = el?.closest('[data-component="field"], [data-component="input"]');
+        const around = el?.closest('[data-component="field"], [data-component="input"], [data-component="date-field"]');
         return !!around && (around.matches(':disabled') || !!around.querySelector(':disabled'));
       };
       for (const v of result.violations) {
-        const nodes = v.id === 'color-contrast' ? v.nodes.filter((n) => !inactive(n) && !otherMonthDay(n)) : v.nodes;
+        const nodes = v.id === 'color-contrast' ? v.nodes.filter((n) => !inactive(n) && !stepsBack(n)) : v.nodes;
         if (nodes.length) problems.push(`axe ${v.id}: ${nodes.slice(0, 2).map((n) => n.target.join(' ') + (v.id === 'color-contrast' ? ` ${JSON.stringify(n.any[0]?.data)}` : '')).join(', ')}`);
       }
     }

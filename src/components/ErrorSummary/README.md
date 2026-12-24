@@ -28,7 +28,7 @@ Drawn from the `WithDescription` story.
 
 1. **Title** (`.srp-error-summary__title`): how many problems there are; focus moves here when the form is sent.
 2. **Description** (`.srp-error-summary__description`): optional words on what to do.
-3. **List** (`.srp-error-summary__list`): one line per problem.
+3. **List** (`.srp-error-summary__list`): one line per problem, with a bullet each when there are several.
 4. **Link** (`.srp-error-summary__link`): takes you to the field to fix.
 
 ## Usage
@@ -81,12 +81,13 @@ Each is an optional override: set it on the page, a container or one ErrorSummar
 | --- | --- | --- |
 | `--error-summary-bg` | `danger-subtle` | The background: the danger tint a danger Alert has. |
 | `--error-summary-text` | `fg` | The heading and description (4.5:1 on bg). |
-| `--error-summary-border` | `danger` | The border, which marks it as errors. |
+| `--error-summary-border` | `fg-danger` | The border, which marks it as errors, softened to 30% as an Alert's is. |
 | `--error-summary-link` | `fg-danger` | Each error's link (4.5:1 on bg). |
 | `--error-summary-focus-ring` | `fg-accent` | The focus ring, on the box when it takes focus and on each link. |
-| `--error-summary-border-width` | `border-width-2` | The border's width (2px). |
-| `--error-summary-radius` | `radius-control` | The corners (6px). |
+| `--error-summary-border-width` | `border-width-1` | The border's width (1px), as an Alert's. |
+| `--error-summary-radius` | `radius-surface` | The corners, as an Alert's (8px). |
 | `--error-summary-padding` | `spacing-4` | Space inside, on every side (16px). |
 | `--error-summary-gap` | `spacing-2` | Space between the heading, the description and the list (8px). |
 | `--error-summary-title-weight` | `font-semibold` | The heading's weight. |
+| `--error-summary-border-strength` | `0.3` | How strongly the border shows its color (30%). |
 <!-- token-table:end -->

@@ -382,6 +382,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: '일',
   dateFieldMonth: '월',
   dateFieldYear: '연도',
+  dateFieldPlaceholders: '일 월 년',
+  dateFieldHint: (parts, example) => `${parts}. 예: ${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `일은 ${n(1)}~${n(31)} 사이여야 합니다`,
     month: `월은 ${n(1)}~${n(12)} 사이여야 합니다`,

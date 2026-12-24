@@ -61,6 +61,16 @@
             "cssVar": "--carousel-dot-edge-active"
           }
         }
+      },
+      "arrow-bg": {
+        "$type": "color",
+        "$value": "{color.bg-raised}",
+        "$description": "The arrows' background: solid, so the slide never shows through.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--carousel-arrow-bg"
+          }
+        }
       }
     },
     "border": {

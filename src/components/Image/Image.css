@@ -74,7 +74,7 @@
   content: ""; position: absolute; inset: var(--spacing-0); pointer-events: none; border-radius: inherit;
   background: light-dark(transparent, color-mix(in srgb, var(--image-dim, var(--black)) calc(var(--image-dim-strength, 0.2) * 100%), transparent));
 }
-.srp-image__remove { position: absolute; z-index: var(--z-10); inset-block-start: var(--image-remove-offset, var(--spacing-2)); inset-inline-end: var(--image-remove-offset, var(--spacing-2)); box-shadow: var(--image-remove-shadow, var(--elevation-part)); }
+.srp-image__remove { --button-outline-bg: var(--image-remove-bg, var(--bg-raised)); position: absolute; z-index: var(--z-10); inset-block-start: var(--image-remove-offset, var(--spacing-2)); inset-inline-end: var(--image-remove-offset, var(--spacing-2)); box-shadow: var(--image-remove-shadow, var(--elevation-part)); }
 .srp-image__viewer { --srp-image-full-max: calc(var(--sizing-dvh) - var(--spacing-40)); }
 .srp-image__viewer .srp-dialog__body { display: flex; justify-content: center; }
 /* The viewer's stage has the picture's shape (--srp-image-ratio) at its own width (--srp-image-w) at most, within the dialog

@@ -13,13 +13,46 @@ const text = (id: string) => el(id).querySelector('[id$="-text"]') as HTMLElemen
 const Narrow = ({ children }: { children: React.ReactNode }) => <div style={{ width: '200px', fontSize: '14px', lineHeight: '20px' }}>{children}</div>;
 
 describe('ShowMore', () => {
-  test('the toggle is the size of the text it opens and starts where it does, whatever that size is', async () => {
-    await render(<>{[14, 18].map((n) => <div key={n} style={{ width: 200, fontSize: n, lineHeight: 1.5 }}><ShowMore id={'z' + n} lines={2}>{LONG}</ShowMore></div>)}</>);
+  test('the toggle has the size and weight of the text it opens and sits at the end of its last line, closed and open, whatever that size is', async () => {
+    await render(<>{[14, 18].map((n) => <div key={n} style={{ width: 240, fontSize: n, lineHeight: 1.5, fontWeight: 400 }}><ShowMore id={'z' + n} lines={2}>{LONG}</ShowMore></div>)}</>);
     for (const n of [14, 18]) {
-      const b = el('z' + n).querySelector('button')!, words = document.createRange(); words.selectNodeContents(b);
-      expect([css(b).fontSize, Math.round(words.getBoundingClientRect().left - text('z' + n).getBoundingClientRect().left)]).toEqual([n + 'px', 0]);
+      const b = el('z' + n).querySelector('button')!, t = text('z' + n);
+      const inLastLine = () => { const r = b.getBoundingClientRect(), box = t.getBoundingClientRect(); return [Math.abs((r.top + r.bottom) / 2 - (box.bottom - n * 0.75)) <= 1, r.left >= box.left, r.right <= box.right + 1]; };
+      expect([css(b).fontSize, css(b).fontWeight, inLastLine()]).toEqual([n + 'px', '400', [true, true, true]]);
+      expect(t.getBoundingClientRect().height).toBe(n * 3);   // the room for it is taken from the last line, which stays one line
       expect(b.getBoundingClientRect().height).toBeGreaterThanOrEqual(24);
+      b.click();
+      await expect.poll(() => b.textContent).toBe('Show less');
+      const words = document.createRange(); words.selectNodeContents(t);
+      const last = [...words.getClientRects()].at(-1)!, r = b.getBoundingClientRect();
+      // After the last word, or on a line of its own where that line is full.
+      expect(b.hasAttribute('data-inline') ? r.left - last.right : r.left - t.getBoundingClientRect().left).toBeLessThan(10);
     }
+  });
+
+  test('only the last line gives way to the button; in several paragraphs it ends the last line that shows, and right to left it sits at the left', async () => {
+    const P = 'Our Toraja beans are grown at 1,400 m on smallholder farms around Rantepao.';
+    await render(<div style={{ width: '260px', fontSize: '14px', lineHeight: '20px' }}>
+      <ShowMore id="w" lines={3}>{LONG}</ShowMore>
+      <ShowMore id="p" lines={3}><p>{P}</p><p>{P}</p></ShowMore>
+      <div dir="rtl"><ShowMore id="r" lines={2}>{LONG}</ShowMore></div>
+    </div>);
+    const lines = (id: string) => { const r = document.createRange(); r.selectNodeContents(text(id).querySelector('p') || text(id).firstChild!.firstChild!); return [...r.getClientRects()].filter((x) => x.height < 30); };
+    const cut = lines('w').slice(0, 2).map((r) => Math.round(r.width));
+    text('w').removeAttribute('data-room');   // as the lines are with no button
+    expect(cut).toEqual(lines('w').slice(0, 2).map((r) => Math.round(r.width)));
+    const at = (id: string) => { const b = el(id).querySelector('button')!.getBoundingClientRect(), t = text(id).getBoundingClientRect(); return { mid: Math.round(t.bottom - (b.top + b.bottom) / 2), left: b.left - t.left, right: t.right - b.right }; };
+    expect([Math.abs(at('p').mid - 10) <= 1, at('p').right >= -1, Math.abs(at('r').mid - 10) <= 1, at('r').left < at('r').right]).toEqual([true, true, true, true]);
+  });
+
+  test('where not even a word fits beside the button, or the text doesn\'t end in words, it has a line of its own under the text', async () => {
+    await render(<><div style={{ width: '70px', fontSize: '14px', lineHeight: '20px' }}><ShowMore id="n" lines={2}>{LONG}</ShowMore></div>
+      <Narrow><ShowMore id="i" defaultExpanded lines={2}>{LONG}<div style={{ height: 60 }} /></ShowMore></Narrow></>);
+    for (const id of ['n', 'i']) {
+      const b = el(id).querySelector('button')!;
+      expect([b.hasAttribute('data-inline'), b.getBoundingClientRect().top >= text(id).getBoundingClientRect().bottom - 1]).toEqual([false, true]);
+    }
+    expect(Math.round(text('n').getBoundingClientRect().height)).toBe(40);
   });
 
   test('renders a <div>; ref, className and other props reach it', async () => {
@@ -75,9 +108,9 @@ describe('ShowMore', () => {
     } finally { rule.remove(); document.fonts.delete(wide); }
   });
 
-  test('lines runs from 1 to 6 (more counts as 6), set without a style attribute so a strict CSP keeps it', async () => {
+  test('lines runs from 1 to 6 (more counts as 6), from an attribute, so the cut is there before any script and under a strict CSP', async () => {
     await render(<Narrow><ShowMore id="l1" lines={1}>{LONG}</ShowMore><ShowMore id="l9" lines={9}>{LONG}</ShowMore></Narrow>);
-    expect([Math.round(text('l1').getBoundingClientRect().height), Math.round(text('l9').getBoundingClientRect().height), text('l9').hasAttribute('style')]).toEqual([20, 120, false]);
+    expect([Math.round(text('l1').getBoundingClientRect().height), Math.round(text('l9').getBoundingClientRect().height), text('l9').dataset.lines]).toEqual([20, 120, '6']);
   });
 
   test('controlled: expanded with onExpandedChange; the default is 3 lines', async () => {

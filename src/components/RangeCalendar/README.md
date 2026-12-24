@@ -89,5 +89,6 @@ Each is an optional override: set it on the page, a container or one RangeCalend
 | Token | Default | Use |
 | --- | --- | --- |
 | `--range-calendar-status-color` | `fg-secondary` | The line under the months that says what to pick next, and the range once it's picked (4.5:1 on the page). |
+| `--range-calendar-status-border` | `border-subtle` | The line between the months and the status line. |
 | `--range-calendar-months-gap` | `spacing-6` | The space between two months side by side, or stacked. |
 <!-- token-table:end -->

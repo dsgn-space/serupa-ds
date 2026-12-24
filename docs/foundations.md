@@ -133,12 +133,12 @@ Every name says its job: `bg-` for a surface, `fill` for a see-through fill laid
 
 ### Fills
 
-Four fills, strongest first. Each is `zinc-500` at an opacity, laid over whatever is behind it, so one fill reads the same on the page, a card, a menu or a selected row; `fill-quaternary` is the one that lifts, white in light. A state is a layer, not a token: hover lays `fill-secondary` over the item and held down lays `fill`, so layers add up (a gray Badge still shows on a hovered row). A disabled control sits on `fill-secondary` with `fg-tertiary` text and icons, with no fade.
+Four fills, strongest first. Each is `zinc-500` at an opacity, laid over whatever is behind it, so one fill reads the same on the page, a card, a menu or a selected row; `fill-quaternary` is the one that lifts, white in light. A state is a layer, not a token: hover lays `fill-secondary` over the item and held down lays `fill`, so layers add up (a gray Badge still shows on a hovered row). A tinted item, such as a chosen row or the current page, never turns gray: hover lays its own tint over it once more, and held down twice more. A disabled control sits on `fill-secondary` with `fg-tertiary` text and icons, with no fade.
 
 | Alias | Light themes | Dark themes | Use |
 | --- | --- | --- | --- |
 | `fill` | `zinc-500` at 20% | `zinc-500` at 52% | Small or thin shapes that must stand out: the track of Switch (off), Meter, Progress, Slider, StatusTracker and FileUpload's drop zone. Also the pressed layer. |
-| `fill-secondary` | `zinc-500` at 12% | `zinc-500` at 28% | The hover layer, and quiet fills: IconTile, Avatar's fallback, the EmptyState icon, SegmentedControl's track, a disabled control's background. |
+| `fill-secondary` | `zinc-500` at 10% | `zinc-500` at 28% | The hover layer, and quiet fills: IconTile, Avatar's fallback, the EmptyState icon, SegmentedControl's track, a disabled control's background. |
 | `fill-tertiary` | `zinc-500` at 4% | `zinc-500` at 16% | A large quiet area a step off what's behind it: Table and DataGrid headers, striped Table rows, and the gray Badge. |
 | `fill-quaternary` | `white` | `zinc-500` at 16% | What sits up off a surface: fields, the Checkbox and Radio box, the secondary Button, SegmentedControl's thumb. White in light so a field lifts off a gray area. |
 
@@ -192,7 +192,7 @@ Each status (`success`, `warning`, `danger`, `info`) has the same set. `danger` 
 
 - `bg-`, `fill`, `fg-`, `separator`, `border`: the job. `bg-raised` and `fg` alone are the main surface and text.
 - `<job>-<variant>`: the same job, in a variant (`bg-raised`, `fill-secondary`, `fg-secondary`, `border`). `-subtle` is a light tint for backgrounds.
-- No state names: hover lays `fill-secondary` and held down `fill` over the item. `fg-on-<fill>` is the text that goes **on top of** a fill (`fg-on-accent` on an `accent` button).
+- No state names: hover lays `fill-secondary` and held down `fill` over the item, or its own tint again over a tinted one. `fg-on-<fill>` is the text that goes **on top of** a fill (`fg-on-accent` on an `accent` button).
 
 ### Adding an alias
 
@@ -1068,10 +1068,10 @@ Every interactive component moves through the same eight states, in this order o
 | State | When | How it looks | Tokens |
 | --- | --- | --- | --- |
 | Rest | Nothing is happening | The component's own colors | — |
-| Hover | A pointer is over it (`:hover`, only on devices that hover) | The `fill-secondary` layer over the item, or darker text | `fill-secondary` |
-| Pressed | It's held down (`:active`, or Space and Enter on a Button) | One step past hover, as a color, never a shrink: the `fill` layer over rows, tabs, days, page buttons, buttons and tints; a solid fill at 76% opacity (`accent`, `danger`); an `fg-tertiary` edge for a held field, checkbox or radio; a wash of the text color over a linked card. A shrink is hard to see under a finger and reads as a glitch on a small control, so only Slider's thumb changes size, growing while it's dragged | `fill`, `accent at 76%`, `danger at 76%`, the `…-bg-pressed` component tokens |
+| Hover | A pointer is over it (`:hover`, only on devices that hover) | The `fill-secondary` layer over the item, or darker text. On a tinted item, the tint once more | `fill-secondary`, `accent-subtle` |
+| Pressed | It's held down (`:active`, or Space and Enter on a Button) | One step past hover, as a color, never a shrink: the `fill` layer over rows, tabs, days, page buttons and buttons; a tinted item's own tint twice more; a solid fill at 76% opacity (`accent`, `danger`); an `fg-tertiary` edge for a held field, checkbox or radio; a wash of the text color over a linked card. A shrink is hard to see under a finger and reads as a glitch on a small control, so only Slider's thumb changes size, growing while it's dragged | `fill`, `accent at 76%`, `danger at 76%`, the `…-bg-pressed` component tokens |
 | Focus | Keyboard focus (`:focus-visible`) | A 2px `fg-accent` outline, 2px out (inset where the box clips it) | `fg-accent`, `focus-ring-width`, `focus-ring-offset` |
-| Selected | It's the current choice (`aria-selected`, `aria-current`, `aria-checked`, `aria-pressed`) | `accent` fill or indicator, or `fill-secondary` for the current page in a list | `accent`, `fg-on-accent`, `fill-secondary` |
+| Selected | It's the current choice (`aria-selected`, `aria-current`, `aria-checked`, `aria-pressed`) | `accent` fill or indicator, or an `accent-subtle` tint for a chosen row or option and the current page. An option in a list has a check too | `accent`, `fg-on-accent`, `accent-subtle`, `fg-accent` |
 | Dragged | It's being moved, by pointer or by keyboard (SortableList, Kanban) | Lifted: a `fg-accent` border and the `elevation-raised` shadow, a `grabbing` cursor; a `Highlight` outline in forced colors | `fg-accent`, `elevation-raised` |
 | Disabled | It can't be used (`disabled`, `aria-disabled`) | Neutral colors at full opacity: `fg-tertiary` for labels and marks (at least 3:1 on every surface), `fill-secondary` for a fill, `border` for an edge; a `not-allowed` cursor and no hover or pressed | `fg-tertiary`, `fill-secondary`, `border` |
 | Invalid | Its value is wrong (`aria-invalid`) | A `border-danger` border or edge, with a danger focus ring; the fill stays, so on and off still read correctly | `border-danger`, `fg-danger` |

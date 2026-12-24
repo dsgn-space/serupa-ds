@@ -1,6 +1,6 @@
 {
   "All components (index.js)": [
-    0.1,
-    "+0.1 KiB on 23 Dec 2026: TagGroup's Show more is a link Button, StatusTracker's bars can be chosen, and the calendar's new look"
+    0.3,
+    "+0.2 KiB on 24 Dec 2026: DateField's line of order in words, FieldList's errors under their field, dragging a whole row or card, ShowMore at the end of the last line; +0.1 KiB on 23 Dec 2026: TagGroup's Show more is a link Button, StatusTracker's bars can be chosen, and the calendar's new look"
   ]
 }

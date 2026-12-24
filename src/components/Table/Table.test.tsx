@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { color, contrast, css, forcedColors, press, settle, settled, THEMES, withMotion, withMoreContrast, flexAlign, fillOf, layered } from '../../../tools/test/vitest/helpers';
+import { color, contrast, css, forcedColors, press, settle, THEMES, withMotion, withMoreContrast, flexAlign, fillOf, layered, tabTo } from '../../../tools/test/vitest/helpers';
 import { idLabels } from '../../internal/labels';
 import { Text } from '../Text/Text';
 import { Button } from '../Button/Button';
@@ -159,15 +159,17 @@ describe('Table', () => {
     await away();
   });
 
-  test('an Avatar in a shaded row steps its fill up to secondary-hover, so it stays apart from the shade (the same zinc-100 as secondary in light themes); a plain row keeps secondary', async () => {
+  test('an Avatar keeps its color in a selected or striped row, resting and hovered', async () => {
     await render(<Table aria-label="People"><TableBody>
       <TableRow data-i="p"><TableCell><Avatar id="avp" name="Ada Lovelace" size="sm" /></TableCell></TableRow>
       <TableRow data-i="s" selected><TableCell><Avatar id="avs" name="Grace Hopper" size="sm" /></TableCell></TableRow>
     </TableBody></Table>);
     const fill = (i: string) => css(q(`#av${i}`).firstElementChild).backgroundColor;   // the Avatar's frame
     await expect.poll(() => css(q('[data-i="s"]')).backgroundColor).toBe(bg('var(--accent-subtle)'));
-    expect([fill('p'), fill('s')]).toEqual([bg('var(--fill-secondary)'), bg('var(--fill)')]);
-    expect(fill('s')).not.toBe(css(q('[data-i="s"]')).backgroundColor);
+    expect([fill('p'), fill('s')]).toEqual([bg('var(--fill-secondary)'), bg('var(--fill-secondary)')]);
+    await userEvent.hover(q('[data-i="s"]'));
+    expect(fill('s')).toBe(bg('var(--fill-secondary)'));
+    await away();
   });
 
   test('forced colors: a selected row, which the shading alone would lose, keeps its bar at its start in Highlight; a plain row has none', async () => {
@@ -220,16 +222,16 @@ describe('Table', () => {
     expect([f.borderTopWidth, f.fontWeight]).toEqual(['1px', '500']);
   });
 
-  test('size sm: 8px top and bottom; striped: every other row shaded with the quiet fill-tertiary, unchanged on hover; no aria-selected', async () => {
+  test('size sm: 8px top and bottom; striped: every other row shaded with the quiet fill-tertiary, and every row takes the hover fill; no aria-selected', async () => {
     await setup();
     const rows = [...el('tsm').querySelectorAll('tbody tr')];
     expect(css(q('#tsm td')).paddingTop).toBe('8px');
     await expect.poll(() => rows.map((x) => css(x).backgroundColor)).toEqual([NONE, bg('var(--fill-tertiary)'), NONE]);
     expect(rows[0]!.hasAttribute('aria-selected')).toBe(false);
     await userEvent.hover(rows[0]!.querySelector('td')!);
-    await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
-    await settled(rows[0]);
-    expect(css(rows[0]!).backgroundColor).toBe(NONE);
+    await expect.poll(() => css(rows[0]!).backgroundColor).toBe(bg('var(--fill-secondary)'));
+    await userEvent.hover(rows[1]!.querySelector('td')!);
+    await expect.poll(() => css(rows[1]!).backgroundColor).toBe(bg('var(--fill-secondary)'));
     await away();
   });
 
@@ -998,7 +1000,7 @@ describe('Table column tools (RU10)', () => {
   test('a pinned column has a line and a shade beside its inner edge while there is more to scroll to under it, and none at the end of the scroll', async () => {
     await render(<Wide pin />);
     const frame = el('tw').parentElement as HTMLElement;
-    const lifted = (id: string) => { const s = getComputedStyle(el(id), '::after'); return s.backgroundImage.startsWith('linear-gradient') && s.width === '12px' && Number(s.opacity) > 0; };
+    const lifted = (id: string) => { const s = getComputedStyle(el(id), '::after'); return s.backgroundImage.startsWith('linear-gradient') && s.width === '4px' && Number(s.opacity) > 0; };
     const both = () => [lifted('first'), lifted('last')];
     if (!CSS.supports('container-type: scroll-state') && !CSS.supports('animation-timeline: scroll()')) return;
     await withMotion(async () => {
@@ -1078,11 +1080,47 @@ describe('Table column tools (RU10)', () => {
     await expect.element(s.getByText('Notes for 2')).not.toBeVisible();
   });
 
+  test('a row whose name is a link shows it in the brand color, underlined under the pointer; on a tint it takes the text color', async () => {
+    await render(<Table aria-label="Projects"><TableBody>
+      <TableRow data-i="l" href="#a"><TableCell>Apollo</TableCell></TableRow>
+      <TableRow data-i="ls" href="#b" selected><TableCell>Borealis</TableCell></TableRow>
+    </TableBody></Table>);
+    const link = (i: string) => q(`[data-i="${i}"] a`), look = (i: string) => [css(link(i)).color, css(link(i)).textDecorationLine];
+    await away();
+    expect([look('l'), look('ls')]).toEqual([[color('var(--fg-accent)'), 'none'], [color('var(--fg-accent)'), 'none']]);
+    await userEvent.hover(q('[data-i="l"]'));
+    await expect.poll(() => look('l')).toEqual([color('var(--fg-accent)'), 'underline']);
+    await userEvent.hover(q('[data-i="ls"]'));
+    await expect.poll(() => look('ls')).toEqual([color('var(--fg)'), 'underline']);
+    await away();
+  });
+
+  test('in a fixed layout the column of expand buttons is as wide as its square button, not a sliver', async () => {
+    await render(<Table aria-label="Orders" layout="fixed"><TableBody><TableRow><TableExpandCell label="Order 1" expanded={false} onExpandedChange={() => {}} /><TableCell>Order 1</TableCell></TableRow></TableBody></Table>);
+    const b = page.getByRole('button', { name: 'Details, Order 1' }).element().getBoundingClientRect(), cell = q('.srp-table__expand').getBoundingClientRect();
+    expect([b.width, b.height]).toEqual([24, 24]);
+    expect([true, b.left >= cell.left, b.right <= cell.right]).toEqual([true, true, true]);
+  });
+
+  test('a column resizer is a 1px line about as tall as the header text; focused, the line itself turns the brand color at 2px, with no box round it', async () => {
+    await render(<Table aria-label="Projects" layout="fixed"><TableHead><TableRow><TableHeaderCell width={200} resizable>Name</TableHeaderCell><TableHeaderCell>Status</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableCell>Apollo</TableCell><TableCell>Open</TableCell></TableRow></TableBody></Table>);
+    const grip = q('.srp-table__resize'), line = () => getComputedStyle(grip, '::after');
+    expect([line().width, line().height, grip.getBoundingClientRect().width]).toEqual(['1px', '16px', 12]);
+    await tabTo(grip);
+    expect([line().width, line().backgroundColor, css(grip).outlineColor, css(grip).backgroundColor]).toEqual(['2px', color('var(--fg-accent)'), 'rgba(0, 0, 0, 0)', NONE]);
+  });
+
+  test('the action bar says its count at the regular weight', async () => {
+    await render(<TableActionBar id="bar-w" count={3} />);
+    expect(css(q('#bar-w .srp-table-action-bar__count, #bar-w [class*=count]')).fontWeight).toBe('400');
+  });
+
   test('striped shades every other data row, whether or not detail rows sit between them', async () => {
     const s = await render(<Expanding striped />);
     const shade = () => ['1', '2', '3'].map((n) => getComputedStyle(q('[data-row="' + n + '"]')).backgroundColor !== NONE);
     expect(shade()).toEqual([false, true, false]);
     await s.getByRole('button', { name: 'Details, Order 1' }).click();
+    await away();
     expect(shade()).toEqual([false, true, false]);
   });
 

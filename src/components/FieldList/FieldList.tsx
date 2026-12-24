@@ -26,9 +26,15 @@ export interface FieldListRow<T> {
   name: (field?: string) => string | undefined;
   /** Changes the row's value: a new value, or a function of the current one. */
   update: (next: T | ((row: T) => T)) => void;
-  /** The row's error, from errors, so its fields can show it as invalid. */
+  /** The error of the whole row, from errors, so its fields can show it as invalid. Undefined when errors names fields. */
   error: React.ReactNode;
+  /** One field's error, from an errors entry that names it: `<Field label="Number" error={errorFor('number')}>` shows
+   *  it under that field. */
+  errorFor: (field: string) => React.ReactNode;
 }
+
+/** A row's errors by field: `{ number: 'Enter a number with its area code' }`. */
+export type FieldListRowErrors = Readonly<Record<string, React.ReactNode>>;
 
 export interface FieldListProps<T> extends Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, 'children' | 'onChange' | 'defaultValue'> {
   /** The list's name, its legend: "Phone numbers". */
@@ -56,11 +62,12 @@ export interface FieldListProps<T> extends Omit<React.FieldsetHTMLAttributes<HTM
   max?: number | undefined;
   /** The start of each field's native form name ("phones"), so a plain form submit sends phones[0].number and so on. */
   name?: string | undefined;
-  /** An error for the whole list ("Add at least one phone"), under the rows. The hint is hidden while it shows, so say
+  /** An error for the whole list ("Add at least one phone"), under the legend, where the hint goes. The hint is hidden while it shows, so say
    *  again what the hint asked for. */
   error?: React.ReactNode | undefined;
-  /** An error for each row, by place, under that row. */
-  errors?: readonly React.ReactNode[] | undefined;
+  /** An error for each row, by place. Name the field it's about, `{ number: 'Enter a number with its area code' }`, and
+   *  the row's errorFor('number') gives it to that Field. Words alone are about the whole row, and show under it. */
+  errors?: readonly (React.ReactNode | FieldListRowErrors)[] | undefined;
   /** People can put the rows in their own order, with a handle on each (SortableList). */
   reorderable?: boolean | undefined;
   /** Disables every field, Add and Remove (the fieldset's own disabled). */
@@ -72,6 +79,8 @@ const allWords = /* @__PURE__ */ Object.assign({}, words, tagWords, comboWords);
 // The first field of a row, skipping its Remove button and the reorder handle.
 const FIELD = 'input:not([type="hidden"]):not(:disabled), select:not(:disabled), textarea:not(:disabled), button:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])';
 const firstField = (row: Element | null | undefined) => (row ? Array.from(row.querySelectorAll<HTMLElement>(FIELD)).find((e) => !e.closest('.srp-field-list__remove, .srp-sortable-list__handle')) || null : null);
+// An errors entry that names fields: a plain object, not an element, a list or another node React draws.
+const byField = (v: React.ReactNode | FieldListRowErrors): v is FieldListRowErrors => v != null && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype && !('$$typeof' in v);
 const shows = (v: React.ReactNode) => v != null && v !== false && v !== '';
 interface Keyed { keys: number[]; next: number; of: readonly unknown[]; asked: { keys: number[]; next: number; of: readonly unknown[] } | null }
 // The rows a change asked for, arrived: the same array, or one with the same items in the same places.
@@ -168,7 +177,8 @@ function FieldListRender({ ref, ...props }: FieldListProps<unknown> & React.RefA
   // The list's error takes the hint's place while there is one, as a Field's does.
   const hintId = shows(props.hint) && !shows(props.error) ? base + '-hint' : undefined, errorId = shows(props.error) ? base + '-error' : undefined;
   const rowFor = (value: unknown, at: number) => {
-    const label = itemLabel(at), rowError = props.errors ? props.errors[at] : undefined;
+    const label = itemLabel(at), given = props.errors ? props.errors[at] : undefined;
+    const fieldErrors = byField(given) ? given : undefined, rowError = byField(given) ? undefined : given;
     const rowErrorId = shows(rowError) ? `${base}-${keys[at]}-error` : undefined;
     const state: FieldListRow<unknown> = {
       index: at,
@@ -176,6 +186,7 @@ function FieldListRender({ ref, ...props }: FieldListProps<unknown> & React.RefA
       name: (field) => (props.name ? `${props.name}[${at}]${field ? '.' + field : ''}` : undefined),
       update: (v) => update(at, v),
       error: rowError,
+      errorFor: (field) => (fieldErrors ? fieldErrors[field] : undefined),
     };
     return (
       <div className="srp-field-list__row" role="group" aria-label={label} aria-describedby={rowErrorId} data-row-key={keys[at]}>
@@ -194,8 +205,8 @@ function FieldListRender({ ref, ...props }: FieldListProps<unknown> & React.RefA
     <fieldset {...rest} ref={setRef} className={cn('srp-field-list', props.className)} data-component="field-list" aria-describedby={cn(hintId, errorId, rest['aria-describedby']) || undefined}>
       <legend className="srp-field-list__label">{props.label}</legend>
       {hintId ? <div className="srp-field-list__hint" id={hintId}>{props.hint}</div> : null}
-      {list}
       {errorId ? <div className="srp-field-list__error"><Icon icon={icons.Error} className="srp-field-list__error-icon" /><span id={errorId}>{props.error}</span></div> : null}
+      {list}
       <div className="srp-field-list__add">
         <Button ref={addRef} variant="secondary" size="sm" startIcon={icons.Add} disabled={atMax} disabledReason={limit || undefined} onClick={add}>{props.addLabel}</Button>
         {atMax ? <span className="srp-field-list__limit" aria-hidden>{limit}</span> : null}

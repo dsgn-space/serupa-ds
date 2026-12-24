@@ -382,6 +382,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: 'Nap',
   dateFieldMonth: 'Hónap',
   dateFieldYear: 'Év',
+  dateFieldPlaceholders: 'NN HH ÉÉÉÉ',
+  dateFieldHint: (parts, example) => `${parts}. Például ${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `A nap ${n(1)} és ${n(31)} között legyen`,
     month: `A hónap ${n(1)} és ${n(12)} között legyen`,

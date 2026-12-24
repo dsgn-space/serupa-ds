@@ -1,6 +1,6 @@
 # ShowMore
 
-Long text cut after a few lines, with a "Show more" button under it that shows the rest. It keeps a list of reviews, comments or product descriptions short enough to scan, while each one is a press away from in full.
+Long text cut after a few lines, with a "Show more" button at the end of the last line that shows the rest. It keeps a list of reviews, comments or product descriptions short enough to scan, while each one is a press away from in full.
 
 **Also called:** read more, expandable text.
 
@@ -27,13 +27,13 @@ import { ShowMore } from "@diki-stwn/serupa-ds";
 Drawn from the `Expanded` story.
 
 1. **Text** (`.srp-show-more__text`): the long text, cut after `lines` lines with an ellipsis while closed.
-2. **Toggle** (`.srp-show-more__toggle`): the link-style button under the text, in the text's own size, "Show more" or "Show less"; there only when the text is cut, or open.
+2. **Toggle** (`.srp-show-more__toggle`): the link-style button at the end of the last line, in the text's own size and weight, "Show more" or "Show less"; there only when the text is cut, or open.
 
 ## Usage
 
 - Pick `lines` for the shortest useful preview: 2 or 3 in a dense list, 4 to 6 for a description on its own page.
 - The button only appears when the text is cut, and its check runs again when the width changes, so a short comment shows as it is and a phone shows the button where a wide screen may not.
-- Keep the children to text and inline content (links, emphasis) or a few paragraphs. A cut line is drawn with an ellipsis; a table or image inside would be cut off without one.
+- Keep the children to text and inline content (links, emphasis) or a few paragraphs. A cut line is drawn with an ellipsis, then the button; a table or image inside would be cut off without one.
 - Controlled, `expanded` with `onExpandedChange`, when something else opens it too (a "Show all" for the page). Otherwise `defaultExpanded`.
 
 ### Do and don't
@@ -45,7 +45,7 @@ Drawn from the `Expanded` story.
 
 - **Role and name:** the button is a `<button>` named "Show more", then "Show less" (the `showMore` and `showLess` labels), with `aria-expanded` and `aria-controls` pointing at the text.
 - **Hidden lines:** they are cut for the eye only. Screen readers read the whole text and find-in-page finds it, so nobody who can't see the screen misses any of it.
-- **Keyboard:** Tab reaches the button; Enter or Space opens and closes. Focus stays on the button, which keeps its place under the text.
+- **Keyboard:** Tab reaches the button; Enter or Space opens and closes. Focus stays on the button, which moves to the end of the text as it opens.
 - **Contrast:** the button is a link-style [Button](../Button/README.md), 4.5:1 in every theme; the text keeps the color of where it sits.
 - **What's still yours:** a heading or the author's name before each item, so people know whose text they're reading.
 
@@ -69,5 +69,5 @@ Each is an optional override: set it on the page, a container or one ShowMore. T
 <!-- token-table:start (made from show-more.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--show-more-gap` | `spacing-1` | Space between the text and the button (4px). |
+| `--show-more-gap` | `spacing-1` | Space between the text and the button after it (4px). |
 <!-- token-table:end -->

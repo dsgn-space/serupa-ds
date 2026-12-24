@@ -1,7 +1,8 @@
 /* ---------------------------------------------------------------
    Table: a 1px-bordered, rounded frame that scrolls when the table is too wide; text-sm cells with 12px padding
    (sm: 8px top and bottom) and a line between rows; a surface-muted header in muted, font-medium text. Body rows
-   shade on hover (or every other one, striped); a selected row is shaded (with a 2px bar at its start with more contrast).
+   shade on hover (striped, every other one is shaded at rest too); a selected row is tinted, more on hover (with a 2px bar at its
+   start with more contrast).
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-table {
@@ -38,13 +39,15 @@
    per row (GR168). Reduced motion keeps it off. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .srp-table__body:hover .srp-table__row { transition: background-color var(--motion-hover) var(--ease-move); } }
 /* Every other row of data, not counting the detail rows under them. --srp-table-row carries a row's shading to its
-   pinned cells, which paint their own background over the cells scrolling under them. */
-/* A shaded row also steps an Avatar's fill up one (secondary-hover), which in light themes is the same zinc-100 as the shade. */
-.srp-table--striped .srp-table__body .srp-table__row:nth-child(even of :is(.srp-table__row, .srp-table__spacer)) { --srp-table-row: var(--table-row-bg-striped, var(--fill-tertiary)); --avatar-bg: var(--table-avatar-bg-shaded, var(--fill)); background: var(--srp-table-row); }
+   pinned cells, which paint their own background over the cells scrolling under them, and --srp-table-tint the layers
+   a selected row adds under the pointer. The stripe is the weakest, so hover, selection and a press show on it too. */
+.srp-table--striped .srp-table__body .srp-table__row:where(:nth-child(even of :is(.srp-table__row, .srp-table__spacer))) { --srp-table-row: var(--table-row-bg-striped, var(--fill-tertiary)); background: var(--srp-table-row); }
 @media (hover: hover) {
-  .srp-table:not(.srp-table--striped) .srp-table__body .srp-table__row:hover:not(:where([data-selected], :has(> .srp-table__select :checked))) { --srp-table-row: var(--table-row-bg-hover, var(--fill-secondary)); --avatar-bg: var(--table-avatar-bg-shaded, var(--fill)); background: var(--srp-table-row); }
+  .srp-table .srp-table__body .srp-table__row:hover:not(:where([data-selected], :has(> .srp-table__select :checked))) { --srp-table-row: var(--table-row-bg-hover, var(--fill-secondary)); background: var(--srp-table-row); }
 }
-.srp-table__row:where([data-selected]), .srp-table .srp-table__body .srp-table__row:where([data-selected]), .srp-table .srp-table__body .srp-table__row:has(> .srp-table__select :checked) { --srp-table-row: var(--table-row-bg-selected, var(--accent-subtle)); --avatar-bg: var(--table-avatar-bg-shaded, var(--fill)); background: var(--srp-table-row); }
+.srp-table__row:where([data-selected]), .srp-table .srp-table__body .srp-table__row:where([data-selected]), .srp-table .srp-table__body .srp-table__row:has(> .srp-table__select :checked) { --srp-table-row: var(--table-row-bg-selected, var(--accent-subtle)); background: var(--srp-table-tint, none), var(--srp-table-row); }
+/* Under the pointer the tint is laid once more, and in a held link row (below) twice more: stronger, never gray. */
+@media (hover: hover) { .srp-table .srp-table__body .srp-table__row:hover:where([data-selected], :has(> .srp-table__select :checked)) { --srp-table-tint: linear-gradient(var(--table-row-bg-selected, var(--accent-subtle)), var(--table-row-bg-selected, var(--accent-subtle))); } }
 .srp-table__row:where([data-selected]) > :first-child, .srp-table__body .srp-table__row:has(> .srp-table__select :checked) > :first-child { box-shadow: inset var(--table-indicator-width, var(--highlight-indicator-width)) 0 0 var(--table-row-indicator-selected, var(--fg)); }
 .srp-table__row:where([data-selected]):dir(rtl) > :first-child, .srp-table__body .srp-table__row:has(> .srp-table__select :checked):dir(rtl) > :first-child { box-shadow: inset calc(var(--spacing-0) - var(--table-indicator-width, var(--highlight-indicator-width))) 0 0 var(--table-row-indicator-selected, var(--fg)); }
 .srp-table__select { width: var(--spacing-px); padding-inline-end: var(--spacing-0); }
@@ -100,34 +103,40 @@
    any row does. Buttons, checkboxes and links in other cells sit above it, so they work on their own; the row shows
    the link's focus ring. */
 .srp-table__row--link { position: relative; cursor: var(--cursor-interactive); touch-action: manipulation; }
-.srp-table__row-link { color: inherit; text-decoration: none; outline: none; }
+.srp-table__row-link { color: var(--table-link, var(--fg-accent)); text-decoration: none; outline: none; }
 .srp-table__row-link::after { content: ""; position: absolute; inset: var(--spacing-0); z-index: var(--z-0); }
 .srp-table__row--link :is(a[href], button, input:not(label input), select, textarea, label, summary, [tabindex]):not(.srp-table__row-link) { position: relative; z-index: var(--z-10); }
 @media (hover: hover) { .srp-table__row--link:hover .srp-table__row-link { text-decoration: underline; } }
+/* On the deeper tint of a selected row under the pointer, and on any held row, the name takes the text color: the brand
+   color is under 4.5:1 there. */
+@media (hover: hover) { .srp-table__row--link:hover:where([data-selected], :has(> .srp-table__select :checked)) .srp-table__row-link { color: var(--table-link-on-tint, var(--fg)); } }
+.srp-table__row--link .srp-table__row-link:active { color: var(--table-link-on-tint, var(--fg)); }
 /* Held down, a linked row shades a step past its hover, as a List row does; its own buttons and checkboxes press on their own. */
-.srp-table .srp-table__body .srp-table__row--link:has(.srp-table__row-link:active) { --srp-table-row: var(--table-row-bg-pressed, var(--fill)); --avatar-bg: var(--table-avatar-bg-shaded, var(--fill)); }
+.srp-table .srp-table__body .srp-table__row--link:has(.srp-table__row-link:active):not(:where([data-selected], :has(> .srp-table__select :checked))) { --srp-table-row: var(--table-row-bg-pressed, var(--fill)); background: var(--srp-table-row); }
+.srp-table .srp-table__body .srp-table__row--link:has(.srp-table__row-link:active):where([data-selected], :has(> .srp-table__select :checked)) { --srp-table-tint: linear-gradient(var(--table-row-bg-selected, var(--accent-subtle)), var(--table-row-bg-selected, var(--accent-subtle))), linear-gradient(var(--table-row-bg-selected, var(--accent-subtle)), var(--table-row-bg-selected, var(--accent-subtle))); }
 .srp-table__row--link:has(.srp-table__row-link:focus-visible) { outline: var(--focus-ring-width) solid var(--table-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 @media (forced-colors: active) { .srp-table__row:where([data-selected]) > :first-child, .srp-table__body .srp-table__row:has(> .srp-table__select :checked) > :first-child { border-inline-start: var(--border-width-2) solid Highlight; } }
-/* Resizable columns: a handle on the header's end edge, a line that darkens on hover, while dragged and on focus. */
+/* Resizable columns: a handle on the header's end edge, a thin line as tall as the header's text,
+   in the brand color under the pointer. Focused or dragged, the line itself thickens, with round ends: no box around it. */
 .srp-table__header--resizable { position: relative; }
 .srp-table__resize { position: absolute; inset-block: var(--spacing-0); inset-inline-end: var(--spacing-0); z-index: var(--z-10); width: var(--spacing-3); cursor: col-resize; touch-action: none; -webkit-user-select: none; user-select: none; }
-.srp-table__resize::after { content: ""; position: absolute; inset-block: var(--spacing-2); inset-inline-end: var(--spacing-0); width: var(--border-width-2); background: var(--table-border, var(--separator)); }
+.srp-table__resize::after { content: ""; position: absolute; inset-block-start: var(--sizing-1-2); inset-inline-end: var(--spacing-0); width: var(--border-width-1); height: var(--table-resize-height, var(--spacing-4)); translate: 0 calc(var(--spacing-0) - var(--sizing-1-2)); background: var(--table-border, var(--separator)); }
 @media (hover: hover) { .srp-table__resize:hover::after { background: var(--table-resize-active, var(--fg-accent)); } }
-.srp-table__resize:active::after, .srp-table__resize:focus-visible::after { background: var(--table-resize-active, var(--fg-accent)); }
-.srp-table__resize:focus-visible { outline: var(--focus-ring-width) solid var(--table-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
+.srp-table__resize:active::after, .srp-table__resize:focus-visible::after { width: var(--focus-ring-width); border-radius: var(--rounded-full); background: var(--table-resize-active, var(--fg-accent)); }
+.srp-table__resize:focus-visible { outline: var(--focus-ring-width) solid transparent; outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }   /* seen in forced colors only */
 @media (forced-colors: active) { .srp-table__resize::after { background: CanvasText; } }
 /* pinStart and pinEnd: the first or last cell of each row stays put while the rest scroll under it, on the row's own
    shading. Header cells keep the header's. */
-.srp-table--pin-start :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:first-child { position: sticky; inset-inline-start: var(--spacing-0); z-index: var(--z-20); background: linear-gradient(var(--srp-table-row, transparent) 0 0), var(--table-bg, var(--bg-raised)); }
-.srp-table--pin-end :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:last-child { position: sticky; inset-inline-end: var(--spacing-0); z-index: var(--z-20); background: linear-gradient(var(--srp-table-row, transparent) 0 0), var(--table-bg, var(--bg-raised)); }
+.srp-table--pin-start :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:first-child { position: sticky; inset-inline-start: var(--spacing-0); z-index: var(--z-20); background: var(--srp-table-tint, none), linear-gradient(var(--srp-table-row, transparent) 0 0), var(--table-bg, var(--bg-raised)); }
+.srp-table--pin-end :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:last-child { position: sticky; inset-inline-end: var(--spacing-0); z-index: var(--z-20); background: var(--srp-table-tint, none), linear-gradient(var(--srp-table-row, transparent) 0 0), var(--table-bg, var(--bg-raised)); }
 .srp-table--pin-start .srp-table__head tr > .srp-table__cell:first-child, .srp-table--pin-end .srp-table__head tr > .srp-table__cell:last-child { background-color: var(--table-bg, var(--bg-raised)); background-image: linear-gradient(var(--table-header-bg, var(--fill-tertiary)), var(--table-header-bg, var(--fill-tertiary))); --surface-behind: var(--table-bg, var(--bg-raised)); }
 .srp-table--sticky.srp-table--pin-start .srp-table__head .srp-table__cell:first-child, .srp-table--sticky.srp-table--pin-end .srp-table__head .srp-table__cell:last-child { z-index: var(--z-30); }
 /* While there's more to scroll to under a pinned column, its inner edge has a line and a shade that falls sideways onto
-   what slides under it. A gradient in a strip beside the cell, not a box-shadow: a shadow fades at each cell's top and
+   what slides under it, as strong and as short as the shadow under a sticky header (elevation-part). A gradient in a strip beside the cell, not a box-shadow: a shadow fades at each cell's top and
    bottom, which breaks it up row by row, and the cell's own box-shadow is the selected row's bar. */
 .srp-table--pin-start :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:first-child:where(:not(:last-child))::after, .srp-table--pin-end :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:last-child:where(:not(:first-child))::after {
-  --srp-table-shade: light-dark(color-mix(in srgb, var(--table-pin-shade-color, var(--black)) calc(var(--table-pin-shade, 0.14) * 100%), transparent), color-mix(in srgb, var(--table-pin-shade-color, var(--black)) calc(var(--table-pin-shade-dark, 0.5) * 100%), transparent));
-  content: ""; position: absolute; inset-block: var(--spacing-0); width: var(--spacing-3); opacity: 0; pointer-events: none;
+  --srp-table-shade: color-mix(in srgb, var(--table-pin-shade-color, var(--black)) calc(var(--table-pin-shade, 0.12) * 100%), transparent);
+  content: ""; position: absolute; inset-block: var(--spacing-0); width: var(--table-pin-shade-width, var(--spacing-1)); opacity: 0; pointer-events: none;
   background: linear-gradient(var(--srp-table-away), var(--table-pin-line, var(--separator)) var(--border-width-1), var(--srp-table-shade) var(--border-width-1), transparent);
 }
 .srp-table--pin-start :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:first-child:where(:not(:last-child))::after { --srp-table-away: to right; inset-inline-start: var(--sizing-full); }
@@ -147,6 +156,7 @@
 /* Expandable rows: a narrow cell with a chevron that turns down while the row's details, the full-width row under it,
    are shown. */
 .srp-table__expand { width: var(--spacing-px); padding-inline-end: var(--spacing-0); }
+.srp-table--fixed .srp-table__expand { width: calc(var(--button-height-sm, var(--control-height-sm)) + var(--table-padding-x, var(--srp-table-pad-x, var(--spacing-3)))); }   /* a fixed layout keeps to the width it is given: the button and the padding before it */
 .srp-table__expand-button .srp-icon { --srp-table-turn: 90deg; transition: rotate var(--motion-change-sm) var(--ease-move); }
 .srp-table__expand-button:dir(rtl) .srp-icon { --srp-table-turn: -90deg; }
 .srp-table__expand-button:where([aria-expanded="true"]) .srp-icon { rotate: var(--srp-table-turn); }
@@ -169,7 +179,7 @@
 .srp-table__spacer { border: var(--spacing-0); }
 /* TableActionBar: a tinted bar above the table while rows are selected: the count, the actions, then Clear at the end. */
 .srp-table-action-bar:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2) var(--spacing-3); margin-bottom: var(--spacing-2); padding: var(--table-action-bar-padding, var(--spacing-2)) var(--spacing-3); border-radius: var(--table-radius, var(--radius-surface)); background: var(--table-action-bar-bg, var(--accent-subtle)); color: var(--table-action-bar-text, var(--fg)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
-.srp-table-action-bar__count { font-weight: var(--table-action-bar-weight, var(--font-semibold)); font-variant-numeric: tabular-nums; }
+.srp-table-action-bar__count { font-weight: var(--table-action-bar-weight, var(--font-normal)); font-variant-numeric: tabular-nums; }
 .srp-table-action-bar__actions { display: flex; flex-wrap: wrap; gap: var(--spacing-2); margin-inline-end: auto; }
 /* sticky: stays at the top of the page's scroll while the table scrolls under it: one step above the table's pinned
    header corner (z-30), which comes after it, and still under a sticky Navbar (z-40). */

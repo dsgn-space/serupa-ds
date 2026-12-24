@@ -616,7 +616,7 @@ function ToastView(props: { item: Item; leaving: false | 'closed' | 'queued'; in
         <p className="srp-toast__title" id={titleId}>{t.title}{t.count > 1 ? <span className="srp-toast__count"><span aria-hidden="true">{'×' + displayNumber(t.count, locale, { useGrouping: false })}</span><span className="srp-visually-hidden">{', ' + sds.labels.toastRepeated(t.count, displayNumber(t.count, locale))}</span></span> : null}</p>
         {t.description != null ? <p className="srp-toast__description" id={descId}>{t.description}</p> : null}
       </div>
-      {t.action ? <Button className="srp-toast__action" size="sm" variant="secondary" onClick={() => { t.action!.onClick(); if (page.items.includes(t)) toast.dismiss(t.id); }}>{t.action.label}</Button> : null}
+      {t.action ? <Button className="srp-toast__action" size="sm" variant="outline" onClick={() => { t.action!.onClick(); if (page.items.includes(t)) toast.dismiss(t.id); }}>{t.action.label}</Button> : null}
       <IconButton className="srp-toast__close" icon={icons.Close} label={props.dismissLabel} aria-describedby={titleId} size="sm" hideTitle onClick={() => toast.dismiss(t.id)} />
     </li>
   );

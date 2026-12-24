@@ -78,6 +78,10 @@
 .srp-phone-input__option:where([data-active]) { background: var(--phone-input-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--phone-input-option-indicator, var(--fg)); }
 /* Held down: one step past the highlight, as a Combobox option and a Menu item are, so a press shows before the list closes. */
 .srp-phone-input__option:active:not([aria-disabled="true"]) { background: var(--phone-input-option-bg-pressed, var(--fill)); }
+/* The chosen one is tinted, as well as ticked, so it's found at a glance; highlighted, its tint is laid once more, and held twice more. */
+.srp-phone-input__option[aria-selected="true"] { background: var(--phone-input-option-bg-selected, var(--accent-subtle)); }
+.srp-phone-input__option[aria-selected="true"]:where([data-active]) { background-image: linear-gradient(var(--phone-input-option-bg-selected, var(--accent-subtle)), var(--phone-input-option-bg-selected, var(--accent-subtle))); }
+.srp-phone-input__option[aria-selected="true"]:active:not([aria-disabled="true"]) { background: linear-gradient(var(--phone-input-option-bg-selected, var(--accent-subtle)), var(--phone-input-option-bg-selected, var(--accent-subtle))), linear-gradient(var(--phone-input-option-bg-selected, var(--accent-subtle)), var(--phone-input-option-bg-selected, var(--accent-subtle))), var(--phone-input-option-bg-selected, var(--accent-subtle)); }
 @media (hover: none) { .srp-phone-input__option:active:not([aria-disabled="true"]) { transition: background-color var(--duration-0) var(--delay-200); } }   /* touch: the fill waits, so a finger that starts a scroll here doesn't flash it */
 .srp-phone-input__name { flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }
 .srp-phone-input__code { flex: none; color: var(--phone-input-muted, var(--fg-secondary)); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }

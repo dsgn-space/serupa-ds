@@ -239,7 +239,7 @@ describe('FilterBar', () => {
     }
   });
 
-  test('a chip answers as a button does: border-strong as a tag; under the pointer a gray fill, not an underline; open, a pressed fill with its text unchanged', async () => {
+  test('a chip answers as a button does: border-strong as a tag; under the pointer a gray fill, not an underline; open, the same gray fill, with its text unchanged', async () => {
     await render(<Bar start={{ owner: 'Ana' }} />);
     const edit = chip('Owner is Ana').element() as HTMLElement, li = edit.closest('li')!;
     const still = document.createElement('style'); still.textContent = '*, *::before, *::after { transition: none !important; }'; document.head.appendChild(still);
@@ -249,7 +249,7 @@ describe('FilterBar', () => {
     await userEvent.click(edit);
     await expect.element(page.getByRole('dialog', { name: 'Owner' })).toBeVisible();
     await userEvent.unhover(edit);
-    expect([css(edit).color, css(li).backgroundColor]).toEqual([color('var(--fg)'), color('var(--fill)')]);
+    expect([css(edit).color, css(li).backgroundColor]).toEqual([color('var(--fg)'), color('var(--fill-secondary)')]);
     await userEvent.keyboard('{Escape}');
     still.remove();
   });

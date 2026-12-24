@@ -380,6 +380,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: 'Hari',
   dateFieldMonth: 'Bulan',
   dateFieldYear: 'Tahun',
+  dateFieldPlaceholders: 'HH BB TTTT',
+  dateFieldHint: (parts, example) => `${parts}. Contohnya, ${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `Hari mesti antara ${n(1)} dan ${n(31)}`,
     month: `Bulan mesti antara ${n(1)} dan ${n(12)}`,

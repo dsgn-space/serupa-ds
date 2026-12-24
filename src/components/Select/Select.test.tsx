@@ -104,7 +104,7 @@ describe('Select', () => {
     const o = field('ph').options[0]!;
     expect([o.value, o.textContent, o.disabled, field('ph').value]).toEqual(['', 'Choose one', true, '']);
     expect(box('ph').className).toMatch(/srp-select--empty/);
-    expect(css(field('ph')).color).toBe(color('var(--fg-secondary)'));
+    expect(css(field('ph')).color).toBe(color('var(--fg-tertiary)'));
     await userEvent.selectOptions(field('ph'), 'Two');
     await expect.poll(() => box('ph').className).not.toMatch(/srp-select--empty/);
     expect([field('ph').value, css(field('ph')).color]).toEqual(['Two', color('var(--fg)')]);

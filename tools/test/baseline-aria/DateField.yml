@@ -1,96 +1,111 @@
 # Checked
 - text: Date of birth
 - group "Date of birth":
-  - text: Day
-  - textbox "Day"
-  - text: Month
-  - textbox "Month"
-  - text: Year
-  - textbox "Year"
-- text: For example, 27 3 2007
+  - textbox "Day":
+    - /placeholder: DD
+  - textbox "Month":
+    - /placeholder: MM
+  - textbox "Year":
+    - /placeholder: YYYY
+  - text: Day, month, year. For example, 27 3 2007
 - button "Continue"
 - paragraph: "Value: (none yet)"
 
 # Disabled
 - group "Date of birth":
-  - text: Month
-  - textbox "Month" [disabled]: "5"
-  - text: Day
-  - textbox "Day" [disabled]: "1"
-  - text: Year
-  - textbox "Year" [disabled]: "1990"
+  - textbox "Month" [disabled]:
+    - /placeholder: MM
+    - text: "5"
+  - textbox "Day" [disabled]:
+    - /placeholder: DD
+    - text: "1"
+  - textbox "Year" [disabled]:
+    - /placeholder: YYYY
+    - text: "1990"
+  - text: Month, day, year. For example, 3 27 2007
 
-# DoExampleHint
+# DoWhereHint
+- text: Passport expiry date
+- group "Passport expiry date":
+  - textbox "Day":
+    - /placeholder: DD
+  - textbox "Month":
+    - /placeholder: MM
+  - textbox "Year":
+    - /placeholder: YYYY
+  - text: Day, month, year. For example, 27 3 2007
+- text: On the photo page, under your nationality
+
+# DontRepeatExample
 - text: Date of birth
 - group "Date of birth":
-  - text: Day
-  - textbox "Day"
-  - text: Month
-  - textbox "Month"
-  - text: Year
-  - textbox "Year"
-- text: For example, 27 3 2007
-
-# DontNoExample
-- text: Date of birth
-- group "Date of birth":
-  - text: Day
-  - textbox "Day"
-  - text: Month
-  - textbox "Month"
-  - text: Year
-  - textbox "Year"
+  - textbox "Day":
+    - /placeholder: DD
+  - textbox "Month":
+    - /placeholder: MM
+  - textbox "Year":
+    - /placeholder: YYYY
+  - text: Day, month, year. For example, 27 3 2007
+- text: Day, month, year. For example, 27 3 2007
 
 # InField
 - text: Date of birth
 - group "Date of birth":
-  - text: Day
-  - textbox "Day"
-  - text: Month
-  - textbox "Month"
-  - text: Year
-  - textbox "Year"
-- text: For example, 27 3 2007
+  - textbox "Day":
+    - /placeholder: DD
+  - textbox "Month":
+    - /placeholder: MM
+  - textbox "Year":
+    - /placeholder: YYYY
+  - text: Day, month, year. For example, 27 3 2007
+- text: As it's written on your birth certificate
 
 # Indonesian
 - text: Tanggal lahir
 - group "Tanggal lahir":
-  - text: Tanggal
-  - textbox "Tanggal": "17"
-  - text: Bulan
-  - textbox "Bulan": "8"
-  - text: Tahun
-  - textbox "Tahun": "1945"
-- text: "Contoh: 17 8 1945"
+  - textbox "Tanggal":
+    - /placeholder: DD
+    - text: "17"
+  - textbox "Bulan":
+    - /placeholder: MM
+    - text: "8"
+  - textbox "Tahun":
+    - /placeholder: YYYY
+    - text: "1945"
+  - text: "Tanggal, bulan, tahun. Contoh: 27 3 2007"
 
 # Invalid
 - text: Passport expiry date
 - group "Passport expiry date":
-  - text: Day
-  - textbox "Day" [invalid]
-  - text: Month
-  - textbox "Month" [invalid]
-  - text: Year
-  - textbox "Year" [invalid]
+  - textbox "Day" [invalid]:
+    - /placeholder: DD
+  - textbox "Month" [invalid]:
+    - /placeholder: MM
+  - textbox "Year" [invalid]:
+    - /placeholder: YYYY
+  - text: Day, month, year. For example, 27 3 2007
 - text: The expiry date must include a year, for example 27 11 2031
 
 # LongText
 - text: Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung start date
 - group "Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung start date":
-  - text: Month
-  - textbox "Month": "1"
-  - text: Day
-  - textbox "Day": "31"
-  - text: Year
-  - textbox "Year": "2024"
+  - textbox "Month":
+    - /placeholder: MM
+    - text: "1"
+  - textbox "Day":
+    - /placeholder: DD
+    - text: "31"
+  - textbox "Year":
+    - /placeholder: YYYY
+    - text: "2024"
+  - text: Month, day, year. For example, 3 27 2007
 - text: The date on the letter from the insurance office, which is usually at the top right
 
 # MonthNames
 - text: Date of birth
 - group "Date of birth":
-  - text: Day
-  - textbox "Day"
-  - text: Month
+  - textbox "Day":
+    - /placeholder: DD
   - combobox "Month":
     - option "January"
     - option "February"
@@ -104,61 +119,80 @@
     - option "October"
     - option "November"
     - option "December"
-  - text: Year
-  - textbox "Year"
-- text: For example, 27 March 2007
+  - textbox "Year":
+    - /placeholder: YYYY
+  - text: Day, month, year. For example, 27 March 2007
 
 # Playground
 - text: Date of birth
 - group "Date of birth":
-  - text: Day
-  - textbox "Day"
-  - text: Month
-  - textbox "Month"
-  - text: Year
-  - textbox "Year"
-- text: For example, 27 3 2007
+  - textbox "Day":
+    - /placeholder: DD
+  - textbox "Month":
+    - /placeholder: MM
+  - textbox "Year":
+    - /placeholder: YYYY
+  - text: Day, month, year. For example, 27 3 2007
 
 # ReadOnly
 - group "Date of birth":
-  - text: Month
-  - textbox "Month": "5"
-  - text: Day
-  - textbox "Day": "1"
-  - text: Year
-  - textbox "Year": "1990"
+  - textbox "Month":
+    - /placeholder: MM
+    - text: "5"
+  - textbox "Day":
+    - /placeholder: DD
+    - text: "1"
+  - textbox "Year":
+    - /placeholder: YYYY
+    - text: "1990"
+  - text: Month, day, year. For example, 3 27 2007
 
 # Sizes
 - group "Small":
-  - text: Month
-  - textbox "Month": "11"
-  - text: Day
-  - textbox "Day": "12"
-  - text: Year
-  - textbox "Year": "2031"
+  - textbox "Month":
+    - /placeholder: MM
+    - text: "11"
+  - textbox "Day":
+    - /placeholder: DD
+    - text: "12"
+  - textbox "Year":
+    - /placeholder: YYYY
+    - text: "2031"
+  - text: Month, day, year. For example, 3 27 2007
 - group "Medium":
-  - text: Month
-  - textbox "Month": "11"
-  - text: Day
-  - textbox "Day": "12"
-  - text: Year
-  - textbox "Year": "2031"
+  - textbox "Month":
+    - /placeholder: MM
+    - text: "11"
+  - textbox "Day":
+    - /placeholder: DD
+    - text: "12"
+  - textbox "Year":
+    - /placeholder: YYYY
+    - text: "2031"
+  - text: Month, day, year. For example, 3 27 2007
 - group "Large":
-  - text: Month
-  - textbox "Month": "11"
-  - text: Day
-  - textbox "Day": "12"
-  - text: Year
-  - textbox "Year": "2031"
+  - textbox "Month":
+    - /placeholder: MM
+    - text: "11"
+  - textbox "Day":
+    - /placeholder: DD
+    - text: "12"
+  - textbox "Year":
+    - /placeholder: YYYY
+    - text: "2031"
+  - text: Month, day, year. For example, 3 27 2007
 
 # UnitedStates
 - text: Date of birth
 - group "Date of birth":
-  - text: Month
-  - textbox "Month": "3"
-  - text: Day
-  - textbox "Day": "27"
-  - text: Year
-  - textbox "Year": "2007"
-- text: For example, 3 27 2007
+  - textbox "Month":
+    - /placeholder: MM
+    - text: "3"
+  - textbox "Day":
+    - /placeholder: DD
+    - text: "27"
+  - textbox "Year":
+    - /placeholder: YYYY
+    - text: "2007"
+  - text: Month, day, year. For example, 3 27 2007
 

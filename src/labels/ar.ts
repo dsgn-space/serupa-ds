@@ -386,6 +386,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: 'اليوم',
   dateFieldMonth: 'الشهر',
   dateFieldYear: 'السنة',
+  dateFieldPlaceholders: 'يوم شهر سنة',
+  dateFieldHint: (parts, example) => `${parts.replaceAll(', ', '، ')}. مثال: ${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `يجب أن يكون اليوم بين ${n(1)} و${n(31)}`,
     month: `يجب أن يكون الشهر بين ${n(1)} و${n(12)}`,

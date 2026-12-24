@@ -9,7 +9,7 @@ import { Alert, Button } from '@diki-stwn/serupa-ds';
 
 <Alert>Your trial ends in 3 days.</Alert>
 
-<Alert tone="danger" title="Payment failed" actions={<Button size="sm" variant="secondary">Update card</Button>}>
+<Alert tone="danger" title="Payment failed" actions={<Button size="sm" variant="outline">Update card</Button>}>
   We couldn't charge the card ending 4242.
 </Alert>
 
@@ -44,6 +44,7 @@ Drawn from the `LongText` story.
 - Pick the `tone` from what happened: `danger` for something that failed, `warning` for a risk, `success` for a done task, `info` or `neutral` for something to know.
 - Put the alert near what it's about: at the top of the form or section, not far from it.
 - Keep the `title` to a few words and let the message say what happened and what to do. Put the way out in `actions`, such as "Update card".
+- Draw that button with `variant="outline"` in every tone: its neutral color doesn't clash with the tint, as the brand color does. A second, quieter one takes `ghost`.
 - Add `onDismiss` only when the message can be safely ignored; leave it out for problems that still need fixing.
 
 ### Do and don't

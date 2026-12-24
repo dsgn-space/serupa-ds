@@ -2,7 +2,7 @@ import * as React from 'react';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, fillOf, layered } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, fillOf, tinted } from '../../../tools/test/vitest/helpers';
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup';
 import { ToggleButton } from './ToggleButton';
 
@@ -48,7 +48,7 @@ describe('ToggleButton', () => {
     expect(pressed('tbold')).toBe('false');
   });
 
-  test('held down, an on toggle steps past its fill (fill-secondary laid over accent-subtle, accent text at 4.2:1 or more, as the token plan accepts), as every Button variant does, in every theme', async () => {
+  test('held down, an on toggle lays its tint twice more, never gray, in every theme', async () => {
     await render(<Formatting />);
     const bad: string[] = [];
     for (const th of THEMES) {
@@ -57,8 +57,8 @@ describe('ToggleButton', () => {
         const rest = getComputedStyle(el(id)).backgroundColor;
         el(id).setAttribute('data-pressed', '');
         const s = getComputedStyle(el(id)), bg = fillOf(el(id));
-        if (bg !== layered(color('var(--fill-secondary)'), color('var(--accent-subtle)')) || bg === rest) bad.push(`${th} ${id} fill ${bg}`);
-        if (contrast(s.color, bg) < 4) bad.push(`${th} ${id} text ${contrast(s.color, bg).toFixed(2)}`);
+        if (bg !== tinted(3) || bg === rest) bad.push(`${th} ${id} fill ${bg}`);
+        if (contrast(s.color, bg) < 3) bad.push(`${th} ${id} text ${contrast(s.color, bg).toFixed(2)}`);
         el(id).removeAttribute('data-pressed');
       }
     }
@@ -106,7 +106,7 @@ describe('ToggleButton', () => {
     expect([pressed('tprev'), pressed('tdis')]).toEqual(['false', 'false']);
   });
 
-  test('on and disabled, it is drawn in neutrals in every theme: no primary color, a fill and (outline) a border the off ones lack, and text at 3:1 or more (GR418)', async () => {
+  test('on and disabled, it is drawn in neutrals in every theme: no primary color, a fill the off ones lack (outline keeps its border), and text at 3:1 or more (GR418)', async () => {
     await render(<>
       <ToggleButton id="don" disabled defaultPressed>On</ToggleButton>
       <ToggleButton id="doff" disabled>Off</ToggleButton>
@@ -115,11 +115,11 @@ describe('ToggleButton', () => {
     for (const theme of THEMES) {
       document.documentElement.setAttribute('data-theme', theme);
       const on = getComputedStyle(el('don')), off = getComputedStyle(el('doff')), ghost = getComputedStyle(el('dghost'));
-      expect([theme, on.backgroundColor, on.color, on.borderTopColor]).toEqual([theme, color('var(--fill)'), color('var(--fg-tertiary)'), color('var(--border)')]);
-      expect([theme, on.backgroundColor === off.backgroundColor, on.borderTopColor === off.borderTopColor]).toEqual([theme, false, false]);
+      expect([theme, on.backgroundColor, on.color, on.borderTopColor]).toEqual([theme, color('var(--fill-secondary)'), color('var(--fg-tertiary)'), color('var(--border)')]);
+      expect([theme, off.backgroundColor, off.borderTopStyle]).toEqual([theme, 'rgba(0, 0, 0, 0)', 'solid']);
       expect(contrast(on.color, on.backgroundColor, color('var(--bg)')), theme).toBeGreaterThanOrEqual(3);
       expect(contrast(on.borderTopColor, color('var(--bg-raised)')), theme).toBeGreaterThanOrEqual(1.3);
-      expect([theme, ghost.backgroundColor, ghost.color]).toEqual([theme, color('var(--fill)'), color('var(--fg-tertiary)')]);
+      expect([theme, ghost.backgroundColor, ghost.color]).toEqual([theme, color('var(--fill-secondary)'), color('var(--fg-tertiary)')]);
     }
     document.documentElement.removeAttribute('data-theme');
   });

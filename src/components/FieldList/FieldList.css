@@ -1,21 +1,24 @@
 /* ---------------------------------------------------------------
-   FieldList: a fieldset with no frame of its own: the legend, written like a field's label, an optional hint, then
-   the rows, each the row's fields side by side (they wrap in a narrow column) with Remove at the end, lined up with
-   the fields' controls, and the row's error under it. Add comes last, with the limit beside it once the list is full.
+   FieldList: a fieldset with no frame of its own: the legend, written like a field's label, an optional hint or the
+   list's error in its place, then the rows, each the row's fields side by side (they wrap in a narrow column) with
+   Remove at the end, on the line of the first field's control. A field's error sits under that field, and an error
+   about the whole row under the row. Add comes last, with the limit beside it once the list is full.
    Every value reads one of its own tokens (field-list.tokens.json), which fall back to the shared ones.
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-field-list { display: flex; flex-direction: column; gap: var(--field-list-gap, var(--spacing-3)); min-inline-size: var(--spacing-0); margin: var(--spacing-0); padding: var(--spacing-0); border: var(--spacing-0); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .srp-field-list__label { float: inline-start; width: var(--sizing-full); padding: var(--spacing-0); color: var(--field-list-label-color, var(--fg)); font-weight: var(--field-list-label-weight, var(--font-medium)); overflow-wrap: anywhere; }
 .srp-field-list__label + * { clear: both; }
-.srp-field-list__hint, .srp-field-list__limit { color: var(--field-list-hint-color, var(--fg-secondary)); overflow-wrap: anywhere; }
+.srp-field-list__hint, .srp-field-list__limit { color: var(--field-list-hint-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); overflow-wrap: anywhere; }
 .srp-field-list__rows { display: flex; flex-direction: column; gap: var(--field-list-gap, var(--spacing-3)); margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }
-.srp-field-list__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--field-list-row-gap, var(--spacing-3)); min-inline-size: var(--spacing-0); }
+.srp-field-list__row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--field-list-row-gap, var(--spacing-3)); min-inline-size: var(--spacing-0); }
 .srp-field-list__fields { display: flex; flex: auto; flex-basis: var(--spacing-0); flex-wrap: wrap; gap: var(--field-list-row-gap, var(--spacing-3)); min-inline-size: var(--spacing-0); }
 .srp-field-list__fields > * { flex: auto; flex-basis: var(--field-list-field-min-width, var(--spacing-40)); min-inline-size: var(--spacing-0); }
 .srp-field-list__remove { flex: none; }
+/* Down past the first field's label, to its control: measured from the top, so an error under a field doesn't move it. */
+.srp-field-list__fields:where(:has(> :first-child .srp-field__label):not(:has(> .srp-field--horizontal:first-child))) + .srp-field-list__remove { margin-block-start: calc(var(--text-sm--line-height) + var(--field-gap, var(--spacing-1\.5))); }
 .srp-field-list__row-error { flex-basis: var(--sizing-full); }
-.srp-field-list__error { display: flex; align-items: flex-start; gap: var(--field-list-error-gap, var(--spacing-1)); color: var(--field-list-error-color, var(--fg-danger)); overflow-wrap: anywhere; }
-.srp-field-list__error-icon { flex: none; font-size: var(--spacing-4); height: var(--text-sm--line-height); line-height: var(--text-sm--line-height); }
+.srp-field-list__error { display: flex; align-items: flex-start; gap: var(--field-list-error-gap, var(--spacing-1)); color: var(--field-list-error-color, var(--fg-danger)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); overflow-wrap: anywhere; }
+.srp-field-list__error-icon { flex: none; font-size: var(--spacing-3\.5); height: var(--text-xs--line-height); line-height: var(--text-xs--line-height); }
 .srp-field-list__add { display: flex; flex-wrap: wrap; align-items: center; gap: var(--field-list-row-gap, var(--spacing-3)); }
 }

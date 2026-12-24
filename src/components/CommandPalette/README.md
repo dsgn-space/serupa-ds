@@ -124,6 +124,7 @@ Each is an optional override: set it on the page, a container or one CommandPale
 | `--command-palette-muted` | `fg-secondary` | The placeholder, icons and the empty message (4.5:1 on the dialog). |
 | `--command-palette-indicator-active` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `fg`-dark with more contrast. |
 | `--command-palette-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--command-palette-placeholder` | `fg-tertiary` | The search field's placeholder: a step back from what's typed, as in Input (3:1 or more). |
 | `--command-palette-list-height` | `spacing-80` | The most the list grows to before it scrolls (320px). |
 | `--command-palette-offset` | `spacing-24` | How far below the top of the window it opens, on screens 640px wide and up (96px). On a phone it sits the dialog's margin from the top, so the keyboard coming up doesn't move it. |
 | `--command-palette-option-height` | `control-height-lg` | A row's least height (44px). |

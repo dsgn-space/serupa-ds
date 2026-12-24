@@ -131,6 +131,16 @@
             "cssVar": "--phone-input-focus-ring"
           }
         }
+      },
+      "option-bg-selected": {
+        "$type": "color",
+        "$value": "{color.accent-subtle}",
+        "$description": "The chosen option's background, beside its check. Highlighted, it's laid on once more, and held down twice more.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--phone-input-option-bg-selected"
+          }
+        }
       }
     },
     "spacing": {

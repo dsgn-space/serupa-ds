@@ -382,6 +382,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: 'วัน',
   dateFieldMonth: 'เดือน',
   dateFieldYear: 'ปี',
+  dateFieldPlaceholders: 'วว ดด ปปปป',
+  dateFieldHint: (parts, example) => `${parts.replaceAll(', ', ' ')} เช่น ${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `วันต้องอยู่ระหว่าง ${n(1)} ถึง ${n(31)}`,
     month: `เดือนต้องอยู่ระหว่าง ${n(1)} ถึง ${n(12)}`,

@@ -166,6 +166,7 @@ Each is an optional override: set it on the page, a container or one combobox. T
 | `--combobox-description-color` | `fg-secondary` | An option's second line, the group headings, and the empty and loading messages. |
 | `--combobox-check` | `fg-accent` | The check next to the selected option. |
 | `--combobox-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--combobox-option-bg-selected` | `accent-subtle` | The chosen option's background, beside its check. Highlighted, it's laid on once more, and held down twice more. |
 
 **Shadow**
 

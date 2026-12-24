@@ -25,7 +25,7 @@
       "muted": {
         "$type": "color",
         "$value": "{color.fg-secondary}",
-        "$description": "Weekday names, the dates of other months, \"+N more\" and the empty agenda (4.5:1 on bg).",
+        "$description": "Weekday names, \"+N more\" and the empty agenda (4.5:1 on bg).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--event-calendar-muted"
@@ -209,6 +209,16 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--event-calendar-now"
+          }
+        }
+      },
+      "--event-calendar-outside": {
+        "$type": "color",
+        "$value": "{color.fg-tertiary}",
+        "$description": "The dates of other months, a step back from the month's own, as in Calendar (3:1 or more).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--event-calendar-outside"
           }
         }
       }
