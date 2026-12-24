@@ -310,9 +310,9 @@ test('disabling capsLockHint hides an already-shown Caps Lock indicator', async 
   input.focus();
   const ev = new KeyboardEvent('keydown', { key: 'A', modifierCapsLock: true, bubbles: true });
   input.dispatchEvent(ev);
-  await expect.poll(() => !!box('fv-pw2').querySelector('.srp-password-input__caps')).toBe(true);
+  await expect.poll(() => !!box('fv-pw2').querySelector('[title="Caps Lock is on"]')).toBe(true);
   await view.rerender(<PasswordInput id="fv-pw2" aria-label="Password" capsLockHint={false} />);
-  expect(box('fv-pw2').querySelector('.srp-password-input__caps')).toBeNull();
+  expect(box('fv-pw2').querySelector('[title="Caps Lock is on"]')).toBeNull();
 });
 
 });

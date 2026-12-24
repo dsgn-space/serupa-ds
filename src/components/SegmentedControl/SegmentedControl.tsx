@@ -73,7 +73,7 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
   const [value, setOwn, controlled] = useControllable<string | undefined>(props.value, props.defaultValue ?? (options.find((o) => !o.disabled) || {}).value, 'SegmentedControl', 'value');
   // The value as last rendered, or as the last key or click set it (uncontrolled): two quick arrows move two segments.
   const live = React.useRef(value);
-  useIsoLayoutEffect(() => { live.current = value; });
+  useIsoLayoutEffect(() => { live.current = value; }, [value]);
   const root = React.useRef<HTMLDivElement | null>(null);
   useFormReset(root, () => { if (!controlled) setOwn(props.defaultValue ?? (options.find((o) => !o.disabled) || {}).value); }, props.form);
   const buttons = React.useRef<Record<string, HTMLButtonElement | null>>(Object.create(null) as Record<string, HTMLButtonElement | null>);   // no prototype: a value "toString" is no button

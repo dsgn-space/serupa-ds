@@ -123,7 +123,7 @@ function PaginationRender({ ref, ...props }: PaginationProps & React.RefAttribut
   const handover = useFocusHandover();
   // The page as last rendered, or as the last press set it (uncontrolled): two quick presses of an arrow move two pages.
   const live = React.useRef(page);
-  useIsoLayoutEffect(() => { live.current = page; });
+  useIsoLayoutEffect(() => { live.current = page; }, [page]);
   // Goes from page at to page n; says whether it went.
   const go = (n: number, e: React.MouseEvent, from: HTMLElement, at: number) => {
     if (n < 1 || n > count || n === at) { if (!props.getHref || n === at) e.preventDefault(); return false; }

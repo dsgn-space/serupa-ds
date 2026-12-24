@@ -700,18 +700,18 @@ describe('NumberInput: Gemini, 24 December (2)', () => {
       await render(<form id="ni-rf"><NumberInput id="ni-r" aria-label="Qty" defaultValue={5} /></form>);
       await fill('ni-r', 'nope');
       await blur('ni-r');
-      await expect.poll(() => !!document.querySelector('.srp-input-rejected')).toBe(true);
+      await expect.poll(() => !!document.querySelector('[id$="-rejected"]')).toBe(true);
       (document.getElementById('ni-rf') as HTMLFormElement).reset();
-      await expect.poll(() => document.querySelector('.srp-input-rejected')).toBeNull();
+      await expect.poll(() => document.querySelector('[id$="-rejected"]')).toBeNull();
     });
 
     test('rejected error message clears on external controlled value change', async () => {
       const { rerender } = await render(<NumberInput id="ni-c" aria-label="Qty" value={5} onValueChange={() => {}} />);
       await fill('ni-c', 'nope');
       await blur('ni-c');
-      await expect.poll(() => !!document.querySelector('.srp-input-rejected')).toBe(true);
+      await expect.poll(() => !!document.querySelector('[id$="-rejected"]')).toBe(true);
       await rerender(<NumberInput id="ni-c" aria-label="Qty" value={8} onValueChange={() => {}} />);
-      expect(document.querySelector('.srp-input-rejected')).toBeNull();
+      expect(document.querySelector('[id$="-rejected"]')).toBeNull();
     });
   });
 });

@@ -196,7 +196,7 @@ function SidebarItemBaseRender({ ref, ...props }: ItemProps & React.RefAttribute
   const open = !!held;
   // Open as last rendered, or as the last click set it (uncontrolled): two quick clicks open and close it again.
   const now = React.useRef(open);
-  useIsoLayoutEffect(() => { now.current = open; });
+  useIsoLayoutEffect(() => { now.current = open; }, [open]);
   const toggle = () => {
     const next = !now.current;
     if (!controlled) { now.current = next; setOwn(next); }   // controlled, it's the app's until it renders it

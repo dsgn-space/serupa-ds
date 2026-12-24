@@ -25,7 +25,7 @@ function ToggleButtonRender({ ref, ...props }: ToggleButtonProps & React.RefAttr
   const on = !!pressedIn;
   // Pressed as last rendered, or as the last click set it (uncontrolled): two quick clicks turn it on and off again.
   const now = React.useRef(on);
-  useIsoLayoutEffect(() => { now.current = on; });
+  useIsoLayoutEffect(() => { now.current = on; }, [on]);
   const v = oneOf(['outline', 'ghost'] as const, variant, 'outline');
   return (
     <ButtonBase {...rest} ref={ref} variant={v} aria-pressed={on}

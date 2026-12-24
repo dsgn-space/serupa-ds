@@ -89,7 +89,7 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
   const setOpen = (o: boolean, d: OpenChangeDetails) => { if (openProp === undefined) setOwnOpen(o); if (onOpenChange) onOpenChange(o, d); };
   // The picture as last rendered, or as the last move set it (uncontrolled): two quick presses of Next move two pictures.
   const live = React.useRef(index);
-  useIsoLayoutEffect(() => { live.current = index; });
+  useIsoLayoutEffect(() => { live.current = index; }, [index]);
   const go = (to: number) => {
     const next = loop ? ((to % count) + count) % count : Math.min(Math.max(0, to), count - 1);
     if (next === live.current || !count) return;

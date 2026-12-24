@@ -52,7 +52,7 @@ function PasswordInputRender({ ref, ...props }: PasswordInputProps & React.RefAt
   const shown = !!revealed;
   // Shown as last rendered, or as the last press set it (uncontrolled): two quick presses show and hide again.
   const now = React.useRef(shown);
-  useIsoLayoutEffect(() => { now.current = shown; });
+  useIsoLayoutEffect(() => { now.current = shown; }, [shown]);
   const left = asIcon(props.startIcon);
   // Caps Lock, read from the key events while the field has focus (there's no event for the key itself).
   const [caps, setCaps] = React.useState(false);
