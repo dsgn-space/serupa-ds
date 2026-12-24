@@ -113,6 +113,7 @@ const children = kids === 'loading' ? [{ id: 'docs-wait', label: 'Loading…', d
 | `expanded` | `string[]` | | The open ids (controlled). |
 | `defaultExpanded` | `string[]` | `[]` | The open ids at first. |
 | `onExpandedChange` | `(expanded: string[]) => void` | | Called when an item opens or closes. |
+| `invalid` | boolean | `false` | Sets `aria-invalid` on the tree. A Field with an `error` sets it for you. |
 | `aria-label` | string | | What the tree holds ("Files"). |
 
 `className`, `style`, `ref` and other props go to the `<ul role="tree">`, which has `data-component="tree-view"`.
