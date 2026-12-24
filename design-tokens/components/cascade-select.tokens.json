@@ -24,8 +24,8 @@
       },
       "placeholder": {
         "$type": "color",
-        "$value": "{color.fg-secondary}",
-        "$description": "The placeholder (4.5:1 on bg).",
+        "$value": "{color.fg-tertiary}",
+        "$description": "The placeholder: a step back from a value, as in Input (3:1 or more).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--cascade-select-placeholder"
@@ -115,7 +115,7 @@
       "focus-ring": {
         "$type": "color",
         "$value": "{color.fg-accent}",
-        "$description": "The ring around the focused button, column or option.",
+        "$description": "The ring around the focused button, and around a column with nothing to pick.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--cascade-select-focus-ring"
@@ -155,7 +155,7 @@
       "option-hover": {
         "$type": "color",
         "$value": "{color.fill-secondary}",
-        "$description": "An option under the pointer, as Combobox's and Menu's.",
+        "$description": "The option being looked at: under the pointer, with focus, or open with its children beside it.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--cascade-select-option-hover"
@@ -165,7 +165,7 @@
       "option-bg-pressed": {
         "$type": "color",
         "$value": "{color.fill}",
-        "$description": "An option's background while it's held down, one step past hover.",
+        "$description": "An option's background while it's held down, one step past hover; a chosen one deepens its tint instead.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--cascade-select-option-bg-pressed"
@@ -175,7 +175,7 @@
       "option-on": {
         "$type": "color",
         "$value": "{color.accent-subtle}",
-        "$description": "The highlighted option in each column.",
+        "$description": "The chosen path, one option in each column until another is chosen. Laid once more under the pointer or with focus, twice more held down.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--cascade-select-option-on"
@@ -184,7 +184,7 @@
       },
       "option-indicator": {
         "$type": "color",
-        "$value": "{color.fg-accent}",
+        "$value": "{color.fg}",
         "$description": "The bar at the start of each option on the chosen path, shown only with more contrast, as in menus (3:1 on option-on).",
         "$extensions": {
           "com.serupa": {
@@ -209,6 +209,16 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--cascade-select-text-disabled"
+          }
+        }
+      },
+      "option-indicator-open": {
+        "$type": "color",
+        "$value": "{color.fg}",
+        "$description": "The bar at the start of an option with focus or open but not chosen, shown only with more contrast.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--cascade-select-option-indicator-open"
           }
         }
       }

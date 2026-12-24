@@ -54,8 +54,8 @@
       },
       "item-bg-open": {
         "$type": "color",
-        "$value": "{color.fill}",
-        "$description": "The background of the name whose menu is open.",
+        "$value": "{color.fill-secondary}",
+        "$description": "The name whose menu is open: the hover fill, kept while it's open.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--menubar-item-bg-open"

@@ -81,7 +81,7 @@ function States(args: React.ComponentProps<typeof DescriptionList>) {
       <div className="flex gap-2">
         <SegmentedControl aria-label="State" size="sm" value={state} onValueChange={setState} options={(['loading', 'loaded', 'failed'] as const).map((s) => ({ value: s, label: s.charAt(0).toUpperCase() + s.slice(1) }))} />
       </div>
-      {state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" onClick={() => setState('loading')}>Retry</Button>}>The project didn't load. Check your connection and try again.</Alert>
+      {state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={() => setState('loading')}>Retry</Button>}>The project didn't load. Check your connection and try again.</Alert>
         : state === 'loaded' ? <Record {...args} />
         : <DescriptionList {...args} aria-busy>
             {terms.map((t, i) => <DescriptionItem key={t} term={t}><Skeleton size="lg" label={i === 0 ? 'Loading project' : ''} /></DescriptionItem>)}

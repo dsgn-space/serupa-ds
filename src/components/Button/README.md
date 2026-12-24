@@ -273,13 +273,13 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-primary-bg` | `accent` | Primary background. |
 | `--button-primary-text` | `fg-on-accent` | Primary text and icons. |
 | `--button-secondary-bg` | `fill-quaternary` | Secondary background. |
-| `--button-secondary-bg-hover` | `accent-subtle` | Secondary background on hover. |
+| `--button-secondary-bg-hover` | `accent-subtle` | The layer laid over the secondary background on hover; the background stays under it. |
 | `--button-secondary-text` | `fg-accent` | Secondary text and icons. |
 | `--button-secondary-border` | `fg-accent` | Secondary border. |
 | `--button-secondary-bg-pressed` | `accent-subtle` | The layer laid over the hover tint while it's held down: the same accent-subtle again, so it deepens the tint and stays in its color. |
 | `--button-outline-bg` | `fill-quaternary` | Outline background. |
-| `--button-outline-bg-hover` | `fill-secondary` | Outline background on hover. |
-| `--button-outline-bg-pressed` | `fill` | Outline background while held down, one step past hover. |
+| `--button-outline-bg-hover` | `fill-secondary` | The layer laid over the outline background on hover; the background stays under it. |
+| `--button-outline-bg-pressed` | `fill` | The layer laid over the outline background while held down, one step past hover. |
 | `--button-outline-text` | `fg` | Outline text and icons. |
 | `--button-outline-border` | `border` | Outline border: border, the edge every control has at rest. |
 | `--button-ghost-bg` | `transparent` | Ghost background (transparent). |
@@ -290,12 +290,12 @@ Override with tokens (`var(--rounded-full)`), not raw values, so the result stil
 | `--button-destructive-primary-bg` | `danger` | Destructive primary background. |
 | `--button-destructive-primary-text` | `white` | Destructive primary text and icons. |
 | `--button-destructive-secondary-bg` | `fill-quaternary` | Destructive secondary background. |
-| `--button-destructive-secondary-bg-hover` | `danger-subtle` | Destructive secondary background on hover. |
+| `--button-destructive-secondary-bg-hover` | `danger-subtle` | The layer laid over the destructive secondary background on hover; the background stays under it. |
 | `--button-destructive-secondary-bg-pressed` | `danger-subtle` | The layer laid over the hover tint while it's held down: the same danger-subtle again, so it deepens the tint and stays in its color. |
 | `--button-destructive-secondary-text` | `fg-danger` | Destructive secondary text and icons. |
 | `--button-destructive-secondary-border` | `danger` | Destructive secondary border (solid red, stronger than the outline's). |
 | `--button-destructive-outline-bg` | `fill-quaternary` | Destructive outline background. |
-| `--button-destructive-outline-bg-hover` | `danger-subtle` | Destructive outline background on hover. |
+| `--button-destructive-outline-bg-hover` | `danger-subtle` | The layer laid over the destructive outline background on hover; the background stays under it. |
 | `--button-destructive-outline-bg-pressed` | `danger-subtle` | The layer laid over the hover tint while it's held down: the same danger-subtle again, so it deepens the tint and stays in its color. |
 | `--button-destructive-outline-text` | `fg-danger` | Destructive outline text and icons. |
 | `--button-destructive-outline-border` | `danger` | Destructive outline border. |

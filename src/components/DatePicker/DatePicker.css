@@ -24,6 +24,8 @@
   transform-origin: var(--srp-layer-origin, top);
 }
 .srp-date-picker__popup[hidden] { display: none; }
+/* The shortcuts' divider runs from edge to edge of the popup: Calendar carries it across this much padding. */
+.srp-date-picker__popup { --srp-calendar-inset: var(--date-picker-popup-padding, var(--spacing-3)); }
 /* Motion (DZ1): transitions, not keyframes, so closing while it opens turns back from where it is. In from
    @starting-style over motion-enter-sm; out over motion-exit-sm, kept shown and in the top layer (display and overlay,
    allow-discrete) until it has faded, inert meanwhile (the calendar stays, DatePicker.tsx). A browser that can't keep

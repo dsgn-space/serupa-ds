@@ -53,7 +53,7 @@ Drawn from the `Default` story.
 - **Failed:** in place of the list, a danger [Alert](../Alert/README.md) that says what didn't load and offers Retry in `actions`. It's `role="alert"`, so the failure is heard as it appears. On Retry, go back to loading.
 
 ```tsx
-{state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" onClick={load}>Retry</Button>}>The order didn't load.</Alert>
+{state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={load}>Retry</Button>}>The order didn't load.</Alert>
   : <DescriptionList aria-busy={state === 'loading' || undefined}>
       {FIELDS.map((f, i) => (
         <DescriptionItem key={f.key} term={f.term}>

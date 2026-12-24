@@ -57,7 +57,7 @@ function Sink() {
       <Alert tone="info" title="Review on Friday">The client sees the new home page at 10:00.</Alert>
       <Alert tone="success">Changes saved.</Alert>
       <Alert tone="warning" title="Storage almost full">Atlas uses 92% of its space.</Alert>
-      <Alert tone="danger" title="Payment failed" actions={<Button size="sm" variant="secondary">Update card</Button>}>We couldn't charge the card ending 4242.</Alert>
+      <Alert tone="danger" title="Payment failed" actions={<Button size="sm" variant="outline">Update card</Button>}>We couldn't charge the card ending 4242.</Alert>
     </div>
 
     <Tabs defaultValue="tasks">

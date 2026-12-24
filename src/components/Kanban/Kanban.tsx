@@ -15,7 +15,7 @@ import * as icons from '../../material/builtin';
 import { en as words } from './labels';
 import { isRtl } from '../../internal/position';
 import { modified } from '../../internal/roving';
-import { edgeScroll, useHandleDrag, type HandlePointer } from '../../internal/handleDrag';
+import { edgeScroll, onControl, useHandleDrag, type HandlePointer } from '../../internal/handleDrag';
 
 /** One column of a Kanban board. */
 export interface KanbanColumn<T> {
@@ -47,6 +47,9 @@ export interface KanbanProps<T> extends Omit<React.HTMLAttributes<HTMLDivElement
   renderCard: (item: T, state: { column: string; index: number; dragging: boolean }) => React.ReactNode;
   /** Called with the new columns when a card is dropped somewhere new, and the move. */
   onMove: (columns: KanbanColumn<T>[], move: KanbanMove<T>) => void;
+  /** What the mouse can drag a card by: "handle" (default), or "item", anywhere on the card as well as its handle, except its
+   *  links, buttons and fields. Touch keeps to the handle either way, so a finger on the card still scrolls the page. */
+  dragFrom?: 'handle' | 'item' | undefined;
   /** The column headings' level. Default: 3. */
   headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined;
   /** Shows the cards without handles or "Move to…" menus. Default: false. */
@@ -97,9 +100,6 @@ interface KanbanCardProps {
   renderCard: KanbanProps<unknown>['renderCard']; labels: typeof words; hint: string; api: React.RefObject<KanbanCardApi>;
 }
 
-// A press on something of its own (the handle, the "Move to…" button, a link in the app's content), not on the card.
-const onControl = (t: EventTarget | null) => t instanceof Element && !!t.closest('button, a, input, select, textarea, label, [contenteditable="true"], [role="button"]');
-
 /* One card: memoised on what it shows, so moving a card by keyboard or pointer redraws the cards whose place
    changes, not every card on the board (3 columns of 1,000 took a fifth of a second per arrow press). */
 const KanbanCard = /* @__PURE__ */ React.memo(function KanbanCard(props: KanbanCardProps) {
@@ -125,7 +125,7 @@ const KanbanCard = /* @__PURE__ */ React.memo(function KanbanCard(props: KanbanC
 });
 
 function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttributes<HTMLDivElement>) {
-  const rest = omit(props, { columns: 1, getKey: 1, getLabel: 1, renderCard: 1, onMove: 1, headingLevel: 1, disabled: 1, loading: 1, loadingLabel: 1, className: 1 } as const);
+  const rest = omit(props, { columns: 1, getKey: 1, getLabel: 1, renderCard: 1, onMove: 1, dragFrom: 1, headingLevel: 1, disabled: 1, loading: 1, loadingLabel: 1, className: 1 } as const);
   const sds = useSettings(words), L = sds.labels, locale = useLocale();
   const { getKey, getLabel } = props;
   const columns = props.columns || [];
@@ -179,8 +179,8 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   const onClick = (key: string | number) => {
     if (props.disabled) return;
     if (draggedRef.current) { draggedRef.current = false; return; }
-    // A click on the card being moved drops it; a click on another card's handle lets the move go.
-    if (drag && !drag.pointer) { finish(drag, drag.key === key); return; }
+    // A click on the card being moved, or on another card's handle, drops it where it stands.
+    if (drag && !drag.pointer) { finish(drag, true); return; }
     const at = find(key), col = at && columns[at.column], item = at && col?.items[at.index];
     if (!at || !col || item === undefined) return;
     setDrag({ key, from: at, to: at, pointer: false });
@@ -199,8 +199,8 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     else if (k === 'End') to = { ...to, index: last(to.column) };
     else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(drag, false); setRefocus(drag.key); return; }   // back in its first column, it's a new element: focus follows
     else if (k === 'Tab') {
-      // Back in its own column first, so Tab goes on from there, not from where the card was shown.
-      flushSync(() => finish(drag, false));
+      // Leaving it drops it where it stands. Rendered first, so Tab goes on from its new place.
+      flushSync(() => finish(drag, true));
       const h = handles.current.get(drag.key);
       if (h && document.activeElement !== h) h.focus({ preventScroll: true });
       return;
@@ -213,10 +213,10 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
       announce(L.kanbanMoved(getLabel(item), col.title, to.index + 1, sizeAt(to, true)));
     }
   };
-  // Focus leaving a picked-up card (a click elsewhere) puts it back. Checked a frame later: a move refocuses it first.
+  // Focus leaving a picked-up card (a click elsewhere) drops it where it stands; only Escape puts it back. Checked a frame later: a move refocuses it first.
   const onBlur = () => requestAnimationFrame(() => {
     const d = current.current;
-    if (d && !d.pointer && handles.current.get(d.key) !== document.activeElement) finish(d, false);
+    if (d && !d.pointer && handles.current.get(d.key) !== document.activeElement) finish(d, true);
   });
   // every render: a keyboard move re-renders the cards; nothing is read unless a card is being moved by keyboard.
   useIsoLayoutEffect(() => {
@@ -234,14 +234,13 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     setRefocus(key);
   };
 
-  // Pointer: press a handle and move a few pixels to drag; the card follows the pointer over the columns.
+  // Pointer: press a handle (or, with dragFrom="item", the card) and move a few pixels to drag; the card follows the pointer over the columns.
   // The card's size when it was pressed: the floating card keeps it, and the slot holding its place takes it.
   const liftSize = React.useRef({ width: 0, height: 0 });
   const latest = useLatest({ columns, find, finish });
   const onPointerDown = (key: string | number, e: { pointerId: number; button: number; clientX: number; clientY: number }, row: HTMLElement) => {
     draggedRef.current = false;
-    // While a card is picked up from the keyboard, only that card can be pressed and dragged on (from anywhere on it).
-    if (props.disabled || e.button !== 0 || (drag && !drag.pointer && drag.key !== key)) return;
+    if (props.disabled || e.button !== 0) return;
     const box = row.getBoundingClientRect();
     liftSize.current = { width: box.width, height: box.height };
     if (board.current) board.current.style.setProperty('--srp-kanban-slot', box.height + 'px');
@@ -249,6 +248,9 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     const placeAt = (p: HandlePointer): Drag | undefined => {
       const at = latest.current.find(p.key);
       if (!at) return undefined;
+      // Another card picked up from the keyboard is dropped where it stands as this one is dragged.
+      const picked = current.current;
+      if (picked && !picked.pointer && picked.key !== p.key) latest.current.finish(picked, true);
       // The column: the one whose box the pointer is across from, or the nearest one.
       const ls = lists();
       let column = 0, best = Infinity;
@@ -308,12 +310,17 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   };
   const followRef = useLatest(follow);
   // Picked up from the keyboard, the card can be dragged from anywhere on it, not only by its handle (by touch too:
-  // its CSS takes touch-action then). Focus stays on the handle, so the pick-up isn't put back.
+  // its CSS takes touch-action then). Focus stays on the handle, so the card isn't dropped first. With dragFrom="item",
+  // the mouse can take any card so.
   const press = useLatest((e: PointerEvent | MouseEvent) => {
     const d = current.current, li = e.target instanceof Element && !onControl(e.target) ? e.target.closest<HTMLElement>('li[data-key]') : null;
-    if (!d || d.pointer || !li || li.dataset.key !== String(d.key)) return;
-    if (e.type === 'mousedown') { e.preventDefault(); return; }
-    onPointerDown(d.key, e as PointerEvent, li);
+    if (!li || li.closest('.srp-kanban') !== board.current || e.defaultPrevented) return;
+    if (d && !d.pointer && li.dataset.key === String(d.key)) {
+      if (e.type === 'mousedown') e.preventDefault();
+      else onPointerDown(d.key, e as PointerEvent, li);
+    } else if (props.dragFrom === 'item' && e.type === 'pointerdown' && (e as PointerEvent).pointerType === 'mouse') {
+      for (const col of columns) for (const it of col.items) if (String(getKey(it)) === li.dataset.key) { onPointerDown(getKey(it), e as PointerEvent, li); return; }
+    }
   });
   React.useEffect(() => {
     const b = board.current;
@@ -344,7 +351,8 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   return (<>
     {/* Disabled or loading, nothing inside takes focus, so the board does: keyboard people can still scroll a wide one. */}
     <div tabIndex={off ? 0 : undefined} aria-busy={props.loading || undefined} {...rest} ref={mergedRef} role={rest.role ?? 'group'}
-      className={cn('srp-kanban', drag && 'srp-kanban--moving', props.disabled && 'srp-kanban--disabled', props.className)} data-component="kanban">
+      className={cn('srp-kanban', drag && 'srp-kanban--moving', props.disabled && 'srp-kanban--disabled', props.className)} data-component="kanban"
+      data-drag-from={props.dragFrom === 'item' && !off ? 'item' : undefined} data-carrying={drag && drag.pointer ? '' : undefined}>
       {shown.map((col, c) => {
         const count = columns[c]?.items.length ?? 0, over = col.limit != null && count > col.limit, titleId = base + '-col-' + c;
         return (
@@ -378,7 +386,7 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
 
 /* Kanban: a board of columns of cards. A card moves by dragging its handle, by keyboard (Space or Enter on the handle
    picks it up, Up and Down move it within its column, Left and Right to the next column in reading order, Home and
-   End to the top and bottom, Space or Enter drops it and Escape puts it back), or with its "Move to…" menu, the
+   End to the top and bottom, Space or Enter drops it, as leaving it does, and Escape puts it back), or with its "Move to…" menu, the
    single-pointer way (WCAG 2.5.7). Each step is said ("Fix login, Done, position 2 of 5"). Nothing is reported until
    a drop (onMove), so a canceled move changes nothing. The board scrolls sideways in its own box, and a drag near an
    edge scrolls the board or the column. */

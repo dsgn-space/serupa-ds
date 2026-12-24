@@ -29,7 +29,7 @@ export const Tones: Story = {
 export const WithActions: Story = {
   name: 'With a title and actions',
   render: () => <Col>
-    <Alert tone="danger" title="Payment failed" actions={<><Button size="sm" variant="secondary">Update card</Button><Button size="sm" variant="ghost">Later</Button></>}>We couldn't charge the card ending 4242.</Alert>
+    <Alert tone="danger" title="Payment failed" actions={<><Button size="sm" variant="outline">Update card</Button><Button size="sm" variant="ghost">Later</Button></>}>We couldn't charge the card ending 4242.</Alert>
   </Col>,
 };
 
@@ -54,7 +54,7 @@ export const LongText: Story = {
 /** Do: what happened, and the way out. */
 export const DoWhatAndNext: Story = {
   name: 'Do: what happened and what to do',
-  render: () => <Col><Alert tone="danger" title="Payment failed" actions={<Button size="sm" variant="secondary">Update card</Button>}>Your card was declined. Update it by Friday to keep your plan.</Alert></Col>,
+  render: () => <Col><Alert tone="danger" title="Payment failed" actions={<Button size="sm" variant="outline">Update card</Button>}>Your card was declined. Update it by Friday to keep your plan.</Alert></Col>,
 };
 /** Don't: a generic error with no way forward. */
 export const DontGenericError: Story = { tags: ['!visual'],

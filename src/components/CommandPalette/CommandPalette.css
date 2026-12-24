@@ -20,7 +20,7 @@
   background: transparent; color: inherit; font: inherit; font-size: var(--text-base); outline: none;
 }
 .srp-command-palette__clear { flex: none; align-self: center; }
-.srp-command-palette__field::placeholder { color: var(--command-palette-muted, var(--fg-secondary)); }
+.srp-command-palette__field::placeholder { color: var(--command-palette-placeholder, var(--fg-tertiary)); }
 /* Its rows lay out and paint inside it (it scrolls, so it clips already): a row changing never relays out the dialog (I3). */
 .srp-command-palette__list { max-height: var(--command-palette-list-height, var(--spacing-80)); overflow-y: auto; overscroll-behavior: contain; contain: layout paint; }
 .srp-command-palette__group + .srp-command-palette__group { margin-top: var(--spacing-2); }

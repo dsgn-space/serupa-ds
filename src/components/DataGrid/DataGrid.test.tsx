@@ -553,3 +553,18 @@ test('each line between cells is drawn once, so a see-through line color isn\'t 
   expect(linesDrawnTwice(page.getByRole('grid').element())).toEqual([]);
   expect([css(cell('Teh')).borderInlineEndWidth, css(cell('Teh')).borderBottomWidth, css(cell('T1')).borderInlineEndWidth, css(cell('Gula')).borderBottomWidth]).toEqual(['1px', '1px', '0px', '0px']);
 });
+
+test('a column keeps its width and the row its height while a cell is edited, however long the text; saving then fits it', async () => {
+  await render(<Live />);
+  const size = () => { const r = cell('Teh').getBoundingClientRect(); return [r.width, r.height]; };
+  await userEvent.click(cell('Teh'));
+  await document.fonts.ready;   // the font changes the widths as it loads
+  const before = size(), td = cell('Teh');
+  await userEvent.dblClick(td);
+  const during = () => { const r = td.getBoundingClientRect(); return [r.width, r.height]; };
+  expect(during()).toEqual(before);
+  await userEvent.keyboard(' melati wangi dari kebun di lereng gunung');
+  expect(during()).toEqual(before);
+  await userEvent.keyboard('{Enter}');
+  await expect.poll(() => cell('Teh melati wangi dari kebun di lereng gunung').getBoundingClientRect().width).toBeGreaterThan(before[0]!);
+});

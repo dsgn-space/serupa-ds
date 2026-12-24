@@ -379,6 +379,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: '日',
   dateFieldMonth: '月',
   dateFieldYear: '年',
+  dateFieldPlaceholders: '日 月 年',
+  dateFieldHint: (parts, example) => `${parts.replaceAll(', ', '、')}。例：${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `日は${n(1)}〜${n(31)}で入力してください`,
     month: `月は${n(1)}〜${n(12)}で入力してください`,

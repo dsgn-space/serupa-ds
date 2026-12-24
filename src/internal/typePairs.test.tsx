@@ -37,13 +37,14 @@ describe('type pairs', () => {
     expect(lh(byText('⌘E'))).toBe(pair('xs'));
   });
 
-  test("TreeView's labels, DateField's Day, Month and Year, and TableActionBar's count are 14/20", async () => {
+  test("TreeView's labels and TableActionBar's count are 14/20, and the line under DateField's boxes is 12/16", async () => {
     await render(<>
       <TreeView aria-label="Fruit" items={[{ id: 'a', label: 'Apples' }]} />
       <DateField aria-label="Date" />
       <TableActionBar count={2} />
     </>);
-    for (const t of ['Apples', 'Day', 'Month', 'Year', '2 selected']) expect(lh(byText(t)), t).toBe(pair('sm'));
+    for (const t of ['Apples', '2 selected']) expect(lh(byText(t)), t).toBe(pair('sm'));
+    expect(lh(document.querySelector('.srp-date-field__hint')!)).toBe(pair('xs'));
   });
 
   test("Prose's h6 is Heading level 6's size", async () => {

@@ -21,9 +21,9 @@ const count = (col: Element) => col.querySelector('h1, h2, h3, h4, h5, h6')!.nex
 const names = () => columns().map((c) => c.querySelector('h3')!.textContent + ': ' + [...c.querySelectorAll<HTMLElement>('li[data-key]')].map((li) => li.dataset.key).join(''));
 const handle = (name: string) => page.getByRole('button', { name: 'Move ' + name, exact: true });
 
-function Board({ moves, dir, start }: { moves?: KanbanMove<T>[]; dir?: 'rtl'; start?: KanbanColumn<T>[] }) {
+function Board({ moves, dir, start, dragFrom }: { moves?: KanbanMove<T>[]; dir?: 'rtl'; dragFrom?: 'handle' | 'item'; start?: KanbanColumn<T>[] }) {
   const [cols, setCols] = React.useState(start || START());
-  return <div dir={dir} style={{ width: '1000px' }}><Kanban aria-label="Sprint" columns={cols} getKey={(x) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t}
+  return <div dir={dir} style={{ width: '1000px' }}><Kanban aria-label="Sprint" columns={cols} getKey={(x) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} dragFrom={dragFrom}
     onMove={(next, m) => { if (moves) moves.push(m); setCols(next); }} /></div>;
 }
 
@@ -200,13 +200,13 @@ describe('Kanban', () => {
     await userEvent.keyboard('{Escape}');
   });
 
-  test('Tab away cancels the move', async () => {
+  test('Tab away drops the card where it stands', async () => {
     await render(<Board />);
     await userEvent.click(handle('Alpha'));
     await userEvent.keyboard('{ArrowRight}');
     await userEvent.tab();
-    await said('Canceled. Alpha is back in To do, position 1 of 3.');
-    expect(names()).toEqual(['To do: abc', 'Doing: d', 'Done: ']);
+    await said('Alpha moved to Doing, position 1 of 2.');
+    expect(names()).toEqual(['To do: bc', 'Doing: ad', 'Done: ']);
   });
 
   test('"Move to…" moves the card to the end of the chosen column and keeps focus on it (a way without dragging)', async () => {
@@ -354,15 +354,40 @@ describe('Kanban', () => {
     await expect.poll(() => li.style.transform).toBe('');
   });
 
-  test('a picked-up card puts itself back when focus leaves it (a click elsewhere on the page); nothing is reported', async () => {
+  test('a picked-up card is dropped where it stands when focus leaves it (a click elsewhere on the page)', async () => {
     const moves: KanbanMove<T>[] = [];
     await render(<><Board moves={moves} /><button id="elsewhere">Elsewhere</button></>);
     await userEvent.click(handle('Alpha'));
     await userEvent.keyboard('{ArrowDown}');
     await said('Alpha, To do, position 2 of 3.');
     await userEvent.click(document.getElementById('elsewhere')!);
-    await said('Canceled. Alpha is back in To do, position 1 of 3.');
-    expect([names(), moves.length]).toEqual([['To do: abc', 'Doing: d', 'Done: '], 0]);
+    await said('Alpha moved to To do, position 2 of 3.');
+    expect([names(), moves.map((m) => m.to)]).toEqual([['To do: bac', 'Doing: d', 'Done: '], [{ column: 'todo', index: 1 }]]);
+  });
+
+  test('dragFrom="item": the mouse drags a card by its text; touch, a control on it, and the default only by the handle; the hands follow', async () => {
+    const moves: KanbanMove<T>[] = [];
+    const { rerender } = await render(<Board moves={moves} dragFrom="item" />);
+    const board = document.querySelector<HTMLElement>('[data-component="kanban"]')!;
+    const pull = async (el: Element, pointerType: string) => {
+      const a = el.getBoundingClientRect(), b = document.querySelectorAll('ul[role=list]')[2]!.getBoundingClientRect();
+      const at = (type: string, i: number, target: EventTarget = window) => target.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, button: 0, pointerId: 31, pointerType, clientX: a.x + 4 + (b.x + 40 - a.x) * i / 4, clientY: a.y + 4 + (b.y + 10 - a.y) * i / 4 }));
+      at('pointerdown', 0, el);
+      for (let i = 1; i <= 4; i++) { at('pointermove', i); await new Promise((r) => requestAnimationFrame(r)); }
+      const cursor = css(board).cursor;
+      at('pointerup', 4);
+      return cursor;
+    };
+    const body = (name: string) => handle(name).element().nextElementSibling!;
+    expect([css(handle('Alpha').element().closest('li')).cursor, css(board).cursor]).toEqual(['grab', 'auto']);
+    expect(await pull(body('Alpha'), 'mouse')).toBe('grabbing');
+    await expect.poll(names).toEqual(['To do: bc', 'Doing: d', 'Done: a']);
+    await pull(body('Bravo'), 'touch');
+    await pull(page.getByRole('button', { name: 'Move Bravo to…' }).element(), 'mouse');
+    await userEvent.click(body('Bravo'));
+    await rerender(<Board moves={moves} />);
+    await pull(body('Bravo'), 'mouse');
+    expect([names(), moves.length]).toEqual([['To do: bc', 'Doing: d', 'Done: a'], 1]);
   });
 
   test('a pointer drag that is cancelled changes nothing', async () => {
@@ -460,13 +485,13 @@ describe('Kanban', () => {
     await expect.poll(names).toEqual(['To do: c', 'Doing: d', 'Done: b']);
   });
 
-  test('Tab after moving a picked-up card to another column puts it back and goes on from its own column: to its "Move to" button', async () => {
+  test('Tab after moving a picked-up card to another column drops it there and goes on from its new place: to its "Move to" button', async () => {
     await render(<Board />);
     handle('Alpha').element().focus();
     await userEvent.keyboard(' {ArrowRight}');
     await userEvent.tab();
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Move Alpha to…');
-    expect(names()[0]).toBe('To do: abc');
+    expect(names()).toEqual(['To do: bc', 'Doing: ad', 'Done: ']);
   });
 });
 
@@ -482,15 +507,14 @@ describe('Kanban: the 19 December audit', () => {
     expect(names()).toEqual(before);
   });
 
-  test('clicking another card\'s handle while one is moved by keyboard lets the move go, and drops nothing', async () => {
+  test('clicking another card\'s handle while one is moved by keyboard drops it where it stands', async () => {
     const moves: KanbanMove<T>[] = [];
     await render(<Board moves={moves} />);
-    const before = names();
     handle('Alpha').element().focus();
     await userEvent.keyboard(' {ArrowRight}');
     await userEvent.click(handle('Bravo'));
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(undefined))));
-    expect(moves).toHaveLength(0);
-    expect(names()).toEqual(before);
+    await expect.poll(names).toEqual(['To do: bc', 'Doing: ad', 'Done: ']);
+    expect(moves.map((m) => m.to)).toEqual([{ column: 'doing', index: 0 }]);
+    await userEvent.keyboard('{Escape}');
   });
 });

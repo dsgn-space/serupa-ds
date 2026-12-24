@@ -19,6 +19,12 @@ const EDGE = 48;   // px from a scrolling edge where a drag starts scrolling
 const STEP = 16;   // px per frame at the very edge
 const SLOP = 4;    // px a press moves before it counts as a drag
 
+/** Which part of an item the mouse drags it by: its handle, or anywhere on it that isn't a control of its own. */
+export type DragFrom = 'handle' | 'item';
+
+/** A press on something of its own (the handle, a button, a link or a field in the app's content), not on the item. */
+export const onControl = (t: EventTarget | null) => t instanceof Element && !!t.closest('button, a, input, select, textarea, label, summary, audio, video, [contenteditable="true"], [draggable="true"], [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="slider"], [role="menuitem"]');
+
 /** Scrolls box along one axis when `at` is near its edge (lo to hi), faster the closer it is; true when it moved. */
 export function edgeScroll(box: Element, horizontal: boolean, at: number, lo: number, hi: number): boolean {
   const edge = Math.min(EDGE, (hi - lo) / 4);
@@ -33,7 +39,8 @@ export function edgeScroll(box: Element, horizontal: boolean, at: number, lo: nu
 /* The pointer half of a reorderable list's drag handles (SortableList, Kanban): a press that moves a few pixels is a
    drag, followed on the window (the row moves in the DOM as the order changes, which would drop a pointer capture),
    scrolling near an edge once a frame, until it's let go or canceled. draggedRef is true from the first move until
-   the click that ends it, so that click doesn't also pick the row up; pointerRef is the press while it lasts. */
+   the click that ends it, so that click doesn't also pick the row up (nor does anything in the row hear it); pointerRef is
+   the press while it lasts. */
 export function useHandleDrag() {
   const pointerRef = React.useRef<HandlePointer | null>(null);
   const draggedRef = React.useRef(false);
@@ -68,20 +75,27 @@ export function useHandleDrag() {
       if (!p || p.id !== ev.pointerId) return;
       off();
       if (!p.moved) return;
-      setTimeout(() => { draggedRef.current = false; });   // no click came after it (let go off the handle)
+      // The click a drag ends in is part of the drag: nothing under the pointer is pressed by it.
+      const swallow = (c: MouseEvent) => { c.stopPropagation(); c.preventDefault(); };
+      window.addEventListener('click', swallow, { capture: true, once: true });
+      setTimeout(() => { draggedRef.current = false; window.removeEventListener('click', swallow, true); });
       // Placed where it's let go, not where the last render put it: a release right after a move comes before that
       // move's render.
       p.x = ev.clientX; p.y = ev.clientY;
       h.end(p, cancel);
     };
     const up = end(false), cancel = end(true);
+    // Taken by its text or a picture in it, the item moves: nothing is selected, and the browser's own drag doesn't start.
+    const own = (ev: Event) => ev.preventDefault();
     const off = () => {
       pointerRef.current = null; stop.current = null;
       if (frame) { cancelAnimationFrame(frame); frame = 0; }
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel);
+      window.removeEventListener('selectstart', own); window.removeEventListener('dragstart', own);
     };
     stop.current = off;
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
+    window.addEventListener('selectstart', own); window.addEventListener('dragstart', own);
   };
   return { pointerRef, draggedRef, begin };
 }

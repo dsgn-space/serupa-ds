@@ -31,6 +31,6 @@ test('a brand that rounds controls and surfaces more reaches CodeBlock, ErrorSum
   host.innerHTML = '<div class="srp-code-block" id="rr-code"></div><div class="srp-error-summary" id="rr-err"></div><div class="srp-offline-banner" id="rr-off"></div>';
   try {
     const r = (id: string) => getComputedStyle(document.getElementById(id)!).borderStartStartRadius;
-    expect([r('rr-code'), r('rr-err'), r('rr-off')]).toEqual(['13px', '13px', '17px']);
+    expect([r('rr-code'), r('rr-err'), r('rr-off')]).toEqual(['13px', '17px', '17px']);
   } finally { host.remove(); }
 });

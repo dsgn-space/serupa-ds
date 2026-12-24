@@ -51,13 +51,14 @@ const SAMPLES = {
   statusSummary: [['99.8%', 90, 2], ['100%', 1, 0], ['97%', 30, 1]], statusDay: [['Nov 3, 2026', 'Degraded']],
   periodPlaceholder: [['month'], ['quarter'], ['year']], periodPrevious: [['month'], ['year']], periodNext: [['month'], ['year']], periodQuarter: [[4], [4, '2026']],
   filterIs: [['Status', 'Open or Closed']], filterFrom: [['Due', 'Nov 2, 2026']], filterUntil: [['Due', 'Nov 8, 2026']], filterContains: [['Title', 'bug']], filterAny: [['Status']], filterRemove: [['Status']], tagRemove: [['Design']], rangeSelected: [['Nov 3 – 8, 2026']], filterResults: [[1, '1'], [24, '24']],
+  dateFieldHint: [['Day, month, year', '27 3 2007']],
   dateFieldError: [['day'], ['month'], ['year'], ['missing-day'], ['missing-month'], ['missing-year'], ['not-real', 'February 2026', 28], ['before-min', 'Jan 1, 1900'], ['after-max', 'Nov 14, 2026']],
   toastShortcut: [['F8']], moreToasts: [[2]], toastRepeated: [[3]], typePhraseFirst: [['delete']], page: [[3]],
 };
 // English's own invalidValue says nothing (the browser's message stays); a translation words each reason.
 const SILENT_IN_ENGLISH = new Set(['invalidValue']);
 // Words that are often the same in another language (a brand, an abbreviation, a loanword).
-const SAME_OK = new Set(['menu', 'agendaView', 'formatHint', 'hexCode', 'keyName', 'avatarStatus', 'carouselRole', 'slideRole', 'contrast', 'ratingValue', 'moreToasts', 'sliderMinimum', 'chartPoint', 'attachmentPdf', 'cascadePath', 'chartShare', 'statusDay', 'cropZoom']);   // cropZoom: "Zoom" is the word in de, es, fr, it, nl, pt and sv
+const SAME_OK = new Set(['menu', 'dateFieldPlaceholders', 'agendaView', 'formatHint', 'hexCode', 'keyName', 'avatarStatus', 'carouselRole', 'slideRole', 'contrast', 'ratingValue', 'moreToasts', 'sliderMinimum', 'chartPoint', 'attachmentPdf', 'cascadePath', 'chartShare', 'statusDay', 'cropZoom']);   // cropZoom: "Zoom" is the word in de, es, fr, it, nl, pt and sv
 
 // …and in one language only: words that language shares with English.
 const SAME_IN = {
@@ -80,7 +81,7 @@ const SAME_IN = {
   ro: ['attachmentDoc', 'attachmentAudio', 'chartTotal'],
 };
 // Labels that turn what the caller passes into the language's own words (a key name, a kind of file, a direction).
-const PASSED_MAY_CHANGE = new Set(['keyName', 'avatarStatus', 'chartKind', 'colorName', 'meterZone', 'periodPlaceholder', 'periodPrevious', 'periodNext', 'dateFieldError', 'tableSorted', 'fileWrongType', 'invalidValue', 'statusDay', 'chartSummary']);
+const PASSED_MAY_CHANGE = new Set(['keyName', 'avatarStatus', 'chartKind', 'colorName', 'meterZone', 'periodPlaceholder', 'periodPrevious', 'periodNext', 'dateFieldError', 'dateFieldHint', 'tableSorted', 'fileWrongType', 'invalidValue', 'statusDay', 'chartSummary']);
 const NUMBER_MAY_CHANGE = new Set(['ratingStars', 'cascadeLevel', 'periodQuarter']);
 // contrast takes the ratio already formatted, and a pack may write its own decimal sign.
 PASSED_MAY_CHANGE.add('contrast');

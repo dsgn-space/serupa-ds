@@ -1,15 +1,19 @@
 /* ---------------------------------------------------------------
    ShowMore: the text, cut after `lines` lines with an ellipsis while closed (line-clamp), and a link-style
-   button under it, 4px away, in the text's own size, its words lined up with the text's start (its padding reaches out past it). Every value reads one of its own tokens (show-more.tokens.json), which
+   button in the text's own size and weight: closed, at the end of the last line, after the ellipsis; open, after the last word. The
+   script measures where that is (ShowMore.tsx, place); with no room there, the button has a line of its own under the text. Every value reads one of its own tokens (show-more.tokens.json), which
    fall back to the shared ones.
    --------------------------------------------------------------- */
 @layer srp.components {
-.srp-show-more { display: flex; flex-direction: column; align-items: flex-start; gap: var(--show-more-gap, var(--spacing-1)); }
+.srp-show-more { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
 .srp-show-more__text { align-self: stretch; overflow-wrap: anywhere; }
-.srp-show-more__text > :first-child { margin-block-start: var(--spacing-0); }
-.srp-show-more__text > :last-child { margin-block-end: var(--spacing-0); }
+.srp-show-more__body > :first-child { margin-block-start: var(--spacing-0); }
+.srp-show-more__body > :last-child { margin-block-end: var(--spacing-0); }
 /* As big as the text it opens, whatever size that is, and never under the 24px a press needs. */
-.srp-show-more > .srp-show-more__toggle { block-size: auto; min-block-size: var(--button-height-sm, var(--control-height-sm)); margin-inline-start: calc(var(--spacing-0) - var(--button-padding-x-sm, var(--spacing-2)) - var(--button-border-width, var(--border-width-1))); font-size: inherit; line-height: inherit; }
+.srp-show-more > .srp-show-more__toggle { block-size: auto; min-block-size: var(--button-height-sm, var(--control-height-sm)); padding: var(--spacing-0); border: var(--spacing-0); font: inherit; letter-spacing: inherit; }
+.srp-show-more > .srp-show-more__toggle[data-inline] { position: absolute; inset-inline-start: var(--srp-sm-at); inset-block-start: var(--srp-sm-middle); translate: 0 calc(var(--spacing-0) - var(--sizing-1-2)); margin-inline-start: var(--show-more-gap, var(--spacing-1)); }
+/* Cut, the last line leaves room for the button: a float as tall as the text that only the last line goes round. */
+.srp-show-more__text[data-room] > .srp-show-more__body::before { content: ""; float: inline-end; inline-size: var(--srp-sm-room); block-size: var(--srp-sm-height); shape-outside: inset(calc(var(--srp-sm-height) - var(--srp-sm-line)) 0 0 0); }
 .srp-show-more__text--cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--srp-show-more-lines); line-clamp: var(--srp-show-more-lines); overflow: hidden; }
 .srp-show-more__text--cut[data-lines="1"] { --srp-show-more-lines: var(--line-clamp-1); }
 .srp-show-more__text--cut[data-lines="2"] { --srp-show-more-lines: var(--line-clamp-2); }
@@ -20,6 +24,7 @@
 /* Printed, the whole text, and no Show more button, which paper can't press. */
 @media print {
   .srp-show-more__text--cut[data-lines] { --srp-show-more-lines: none; display: block; overflow: visible; }
+  .srp-show-more__text[data-room] > .srp-show-more__body::before { display: none; }
   .srp-show-more > .srp-show-more__toggle { display: none; }
 }
 }

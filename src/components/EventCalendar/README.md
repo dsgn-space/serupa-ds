@@ -115,7 +115,7 @@ Each is an optional override: set it on the page, a container or one EventCalend
 | --- | --- | --- |
 | `--event-calendar-bg` | `bg-raised` | The days and the hours box. The toolbar, the weekday names and the agenda sit on the page. |
 | `--event-calendar-text` | `fg` | The month's title and the dates (4.5:1 on bg). |
-| `--event-calendar-muted` | `fg-secondary` | Weekday names, the dates of other months, "+N more" and the empty agenda (4.5:1 on bg). |
+| `--event-calendar-muted` | `fg-secondary` | Weekday names, "+N more" and the empty agenda (4.5:1 on bg). |
 | `--event-calendar-today` | `fg-accent` | Today's date, in the month and the agenda. |
 | `--event-calendar-border` | `border-subtle` | The lines between days. |
 | `--event-calendar-focus-ring` | `fg-accent` | The focus ring on a day and an event. |
@@ -134,6 +134,7 @@ Each is an optional override: set it on the page, a container or one EventCalend
 | `--event-calendar-more-bg-hover` | `fill-secondary` | "+N more" under the pointer. |
 | `--event-calendar-more-bg-pressed` | `fill` | The "+N more" button's background while it's held down, one step past hover. |
 | `--event-calendar-now` | `fg-accent` | The line across today at the time now, in the week and day views. |
+| `--event-calendar-outside` | `fg-tertiary` | The dates of other months, a step back from the month's own, as in Calendar (3:1 or more). |
 
 **Radius**
 

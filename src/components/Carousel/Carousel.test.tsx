@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { renderToString } from 'react-dom/server';
 import { page, userEvent } from 'vitest/browser';
-import { color, contrast, keepMotion, press, THEMES, seen, planFill } from '../../../tools/test/vitest/helpers';
+import { color, contrast, keepMotion, press, THEMES, seen, planFill, fillOf } from '../../../tools/test/vitest/helpers';
 import { idLabels } from '../../internal/labels';
 import { resetWarnings } from '../../internal/warn';
 import { SerupaProvider } from '../../internal/provider';
@@ -520,4 +520,13 @@ describe('Carousel token names', () => {
     expect(w('tk-new')).toBe('40px');
     expect(w('tk-old')).not.toBe('32px');
   });
+});
+
+test('an arrow stays solid under the pointer and when held, so the slide never shows through it', async () => {
+  await render(<div style={{ width: 400 }}><Carousel id="solid" aria-label="Photos">{slides(3, 'solid')}</Carousel></div>);
+  const next = arrow('solid', 'next'), alpha = () => /^rgba?\([^,]+,[^,]+,[^,)]+(?:, ?([\d.]+))?\)$/.exec(fillOf(next))?.[1] ?? '1';
+  await userEvent.hover(next);
+  await expect.poll(() => getComputedStyle(next).backgroundImage).toContain('linear-gradient');
+  expect(alpha()).toBe('1');
+  expect(await press(next, alpha)).toBe('1');
 });

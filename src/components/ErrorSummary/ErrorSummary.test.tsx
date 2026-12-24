@@ -259,3 +259,13 @@ describe('an empty title', () => {
     await expect.element(r.getByRole('heading', { level: 2 })).toHaveTextContent('There is a problem');
   });
 });
+
+test('its title and links are 14px, as an Alert\'s, in a 1px soft border; several errors take a bullet each, one takes none', async () => {
+  await render(<><ErrorSummary id="many" autoFocus={false} errors={ERRORS} /><ErrorSummary id="one" autoFocus={false} errors={ERRORS.slice(0, 1)} /></>);
+  const title = css(el('many').querySelector('h2')), link = css(el('many').querySelector('a')), box = css(el('many'));
+  expect([title.fontSize, title.fontWeight, link.fontSize, box.borderTopWidth, box.borderTopLeftRadius]).toEqual(['14px', '600', '14px', '1px', '8px']);
+  const list = (id: string) => el(id).querySelector('ul')!;
+  expect([css(list('many')).listStyleType, css(list('one')).listStyleType]).toEqual(['disc', 'none']);
+  expect(getComputedStyle(list('many').querySelector('li')!, '::marker').color).toBe(link.color);
+  expect(list('many').querySelector('a')!.getBoundingClientRect().left).toBeGreaterThan(list('one').querySelector('a')!.getBoundingClientRect().left);
+});

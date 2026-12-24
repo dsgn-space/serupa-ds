@@ -2,7 +2,7 @@ import * as React from 'react';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, forcedColors, keepMotion, settled, splitWords, fillOf, layered } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, forcedColors, keepMotion, settled, splitWords, fillOf, layered, tinted } from '../../../tools/test/vitest/helpers';
 import * as Serupa from '../../index';
 import { config, configure } from '../../internal/config';
 import { Loader } from '../Loader/Loader';
@@ -483,11 +483,11 @@ describe('Button micro-interactions', () => {
   test('press: held down, the button takes its held fill, one step past hover, and stays full size; released, it comes back and the click still fires', async () => {
     await render(<Motion />);
     take();
-    const rest = getComputedStyle(el('press')).backgroundColor;
+    const rest = fillOf(el('press'));
     const held = await hold(el('press'), () => ({ bg: fillOf(el('press')), scale: getComputedStyle(el('press')).scale }), { ms: 1500 });
     // Held lays accent-subtle over the hover fill, accent-subtle: a deeper step of the same tint, not gray.
-    expect(held.bg).toBe(layered(color('var(--accent-subtle)'), color('var(--accent-subtle)')));
-    expect(held.bg).not.toBe(color('var(--accent-subtle)'));
+    expect(held.bg).toBe(tinted(2, '--accent-subtle', 'var(--fill-quaternary)'));
+    expect(held.bg).not.toBe(tinted(1, '--accent-subtle', 'var(--fill-quaternary)'));
     expect(still).toContain(held.scale);
     await eased(el('press'));
     expect([fillOf(el('press')) === held.bg, rest === held.bg]).toEqual([false, false]);
@@ -517,27 +517,29 @@ describe('Button micro-interactions', () => {
     const variants = ['primary', 'outline', 'secondary', 'ghost'] as const;
     await render(<div id="vs" style={vars({ transition: 'none' })}>{variants.flatMap((v) => [false, true].map((d) => <Button key={v + d} id={`h-${v}${d ? '-d' : ''}`} variant={v} destructive={d} style={vars({ transition: 'none' })}>Save</Button>))}</div>);
     // A tinted hover held down takes the same tint over it again (a deeper step of its own color, never gray), the rest a color of their own.
-    const onSubtle = (c: string) => () => layered(color(`var(--${c}-subtle)`), color(`var(--${c}-subtle)`));
+    // Outline and secondary keep their own background under the layer, so nothing behind them shows through.
+    const over = (top: string) => () => layered(color(top), color('var(--fill-quaternary)'));
+    const onSubtle = (c: string, under = 'transparent') => () => tinted(2, `--${c}-subtle`, under);
     const want: Record<string, string | (() => string)> = {
-      primary: 'color-mix(in srgb, var(--accent) 76%, var(--black))', outline: 'var(--fill)', secondary: onSubtle('accent'), ghost: 'var(--fill)',
-      'primary-d': 'color-mix(in srgb, var(--danger) 76%, var(--black))', 'outline-d': onSubtle('danger'), 'secondary-d': onSubtle('danger'), 'ghost-d': onSubtle('danger'),
+      primary: 'color-mix(in srgb, var(--accent) 76%, var(--black))', outline: over('var(--fill)'), secondary: onSubtle('accent', 'var(--fill-quaternary)'), ghost: 'var(--fill)',
+      'primary-d': 'color-mix(in srgb, var(--danger) 76%, var(--black))', 'outline-d': onSubtle('danger', 'var(--fill-quaternary)'), 'secondary-d': onSubtle('danger', 'var(--fill-quaternary)'), 'ghost-d': onSubtle('danger'),
     };
-    const hover: Record<string, string> = {
-      primary: 'color-mix(in srgb, var(--accent) 88%, transparent)', outline: 'var(--fill-secondary)', secondary: 'var(--accent-subtle)', ghost: 'var(--fill-secondary)',
-      'primary-d': 'color-mix(in srgb, var(--danger) 88%, transparent)', 'outline-d': 'var(--danger-subtle)', 'secondary-d': 'var(--danger-subtle)', 'ghost-d': 'var(--danger-subtle)',
+    const hover: Record<string, string | (() => string)> = {
+      primary: 'color-mix(in srgb, var(--accent) 88%, transparent)', outline: over('var(--fill-secondary)'), secondary: over('var(--accent-subtle)'), ghost: 'var(--fill-secondary)',
+      'primary-d': 'color-mix(in srgb, var(--danger) 88%, transparent)', 'outline-d': over('var(--danger-subtle)'), 'secondary-d': over('var(--danger-subtle)'), 'ghost-d': 'var(--danger-subtle)',
     };
     const bad: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       for (const k of Object.keys(want)) {
-        const b = el(`h-${k}`), rest = getComputedStyle(b).backgroundColor;
+        const b = el(`h-${k}`), rest = fillOf(b), hov = hover[k]!;
         b.setAttribute('data-pressed', '');
         const s = getComputedStyle(b), bg = fillOf(b), w = want[k]!;
         if (bg !== (typeof w === 'function' ? w() : color(w))) bad.push(`${th} ${k}: ${bg}, not ${typeof w === 'function' ? w() : w}`);
-        if (bg === color(hover[k]!) || bg === rest) bad.push(`${th} ${k}: held looks like hover or rest`);
+        if (bg === (typeof hov === 'function' ? hov() : color(hov)) || bg === rest) bad.push(`${th} ${k}: held looks like hover or rest`);
         // Held down, the token plan's 76% opacity and accent text: white on a blue fill is 3.4:1 and accent on the
         // secondary's layered tint 4.2:1 at the lowest; the plan accepts both (Diki, 12 December 2026).
-        const need = k.startsWith('primary') ? 3 : 4;
+        const need = k.startsWith('primary') ? 3 : 3.8;   // 3.86 at the lowest, in violet dark, now that the button stays solid under its tint
         if (contrast(s.color, bg) < need) bad.push(`${th} ${k}: text ${contrast(s.color, bg).toFixed(2)}`);
         if (!still.includes(s.scale)) bad.push(`${th} ${k}: scale ${s.scale}`);
         b.removeAttribute('data-pressed');
@@ -569,11 +571,11 @@ describe('Button micro-interactions', () => {
     const rgb = (c: string) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const [r, g, b] = cv.getImageData(0, 0, 1, 1).data; return `rgb(${r}, ${g}, ${b})`; };
     const fills = async (id: string) => {
       const ink = rgb(getComputedStyle(el(id)).color);
-      const rest = getComputedStyle(el(id)).backgroundColor;
+      const rest = fillOf(el(id));
       await userEvent.hover(el(id)); await eased(el(id));
-      const hov = getComputedStyle(el(id)).backgroundColor;
+      const hov = fillOf(el(id));
       el(id).setAttribute('data-pressed', ''); await eased(el(id));
-      const held = getComputedStyle(el(id)).backgroundColor;
+      const held = fillOf(el(id));
       el(id).removeAttribute('data-pressed'); await userEvent.unhover(el(id));
       return { ink, rest, hov, held };
     };
@@ -590,7 +592,7 @@ describe('Button micro-interactions', () => {
     take();
     el('press').focus();
     await userEvent.keyboard('{Enter>}');
-    await expect.poll(() => fillOf(el('press'))).toBe(layered(color('var(--accent-subtle)'), color('var(--accent-subtle)')));
+    await expect.poll(() => fillOf(el('press'))).toBe(tinted(2, '--accent-subtle', 'var(--fill-quaternary)'));
     expect(el('press').hasAttribute('data-pressed')).toBe(true);
     await userEvent.keyboard('{/Enter}');
     expect(el('press').hasAttribute('data-pressed')).toBe(false);

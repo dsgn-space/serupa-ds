@@ -2,35 +2,23 @@
   "dateField": {
     "$description": "DateField's component tokens. Each one is an optional override: set the CSS variable (--date-field-<name>) on the page, a container or one DateField, and every DateField inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults.",
     "color": {
-      "label": {
-        "$type": "color",
-        "$value": "{color.fg}",
-        "$description": "The labels over the boxes (4.5:1 on the surface).",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--date-field-label"
-          }
-        }
-      },
       "text-disabled": {
         "$type": "color",
         "$value": "{color.fg-tertiary}",
-        "$description": "Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast).",
+        "$description": "Disabled: the line under the boxes, in place of fading it (3:1 or more on its background, more with more contrast).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--date-field-text-disabled"
           }
         }
-      }
-    },
-    "typography": {
-      "label-size": {
-        "$type": "dimension",
-        "$value": "{fontSize.text-sm}",
-        "$description": "The labels' text (14px).",
+      },
+      "--date-field-hint": {
+        "$type": "color",
+        "$value": "{color.fg-secondary}",
+        "$description": "The line under the boxes, with their order and an example (4.5:1 on the surface).",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--date-field-label-size"
+            "cssVar": "--date-field-hint"
           }
         }
       }
@@ -38,21 +26,11 @@
     "spacing": {
       "gap": {
         "$type": "dimension",
-        "$value": "{spacing.spacing-4}",
-        "$description": "Space between the boxes (16px).",
+        "$value": "{spacing.spacing-2}",
+        "$description": "Space between the boxes (8px).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--date-field-gap"
-          }
-        }
-      },
-      "label-gap": {
-        "$type": "dimension",
-        "$value": "{spacing.spacing-1}",
-        "$description": "Space between a label and its box (4px).",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--date-field-label-gap"
           }
         }
       }
@@ -80,8 +58,8 @@
       },
       "error-icon-size": {
         "$type": "dimension",
-        "$value": "{spacing.spacing-4}",
-        "$description": "The error icon beside the 14px message (16px).",
+        "$value": "{spacing.spacing-3_5}",
+        "$description": "The error icon beside the 12px message (14px).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--date-field-error-icon-size"

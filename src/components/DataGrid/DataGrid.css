@@ -1,8 +1,8 @@
 /* ---------------------------------------------------------------
    DataGrid: a bordered, rounded frame (scrolling sideways when too wide) around a grid of text-sm cells with a 1px
    line between each, a surface-muted header row in muted, font-medium text, and a primary-subtle wash on the
-   selected range. The active cell has a 2px focus ring inside it; one being edited holds a borderless input that
-   fills it. Every value reads one of its own tokens (data-grid.tokens.json), which fall back to the shared ones.
+   selected range. The active cell has a 2px focus ring inside it; one being edited holds a borderless input laid
+   over it, so the column keeps its width: longer text scrolls in the input. Every value reads one of its own tokens (data-grid.tokens.json), which fall back to the shared ones.
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-data-grid {
@@ -21,7 +21,7 @@
 }
 .srp-data-grid--sm :is(.srp-data-grid__header, .srp-data-grid__cell) { padding-block: var(--data-grid-padding-y-sm, var(--spacing-1)); }
 .srp-data-grid--lg .srp-data-grid__table { font-size: var(--data-grid-font-size-lg, var(--text-base)); line-height: var(--text-base--line-height); }
-.srp-data-grid--lg :is(.srp-data-grid__header, .srp-data-grid__cell:not(.srp-data-grid__cell--editing), .srp-data-grid__input) { padding: var(--data-grid-padding-y-lg, var(--spacing-2\.5)) var(--data-grid-padding-x-lg, var(--spacing-4)); }
+.srp-data-grid--lg :is(.srp-data-grid__header, .srp-data-grid__cell, .srp-data-grid__input) { padding: var(--data-grid-padding-y-lg, var(--spacing-2\.5)) var(--data-grid-padding-x-lg, var(--spacing-4)); }
 .srp-data-grid--lg .srp-data-grid__loading > .srp-data-grid__cell { height: calc(var(--text-base--line-height) + var(--data-grid-padding-y-lg, var(--spacing-2\.5)) + var(--data-grid-padding-y-lg, var(--spacing-2\.5))); }   /* a placeholder row as tall as a 16px row */
 /* The frame draws the outer edge, so the last cells draw none. */
 .srp-data-grid__table tr > :last-child { border-inline-end: var(--spacing-0); }
@@ -44,9 +44,9 @@
 /* Only a cell with a ring is positioned, to draw it over its neighbors: positioned, every cell is a layer of its own
    for the browser to go through as the page scrolls, hundreds in a long grid. */
 .srp-data-grid__cell:focus-visible, .srp-data-grid__cell--editing, .srp-data-grid:not(.srp-data-grid--sticky) .srp-data-grid__header:focus-visible { position: relative; z-index: var(--z-10); }
-.srp-data-grid__cell--editing { padding: var(--spacing-0); }
+.srp-data-grid__sizer { visibility: hidden; }
 .srp-data-grid__input {
-  box-sizing: border-box; width: var(--sizing-full); min-width: var(--spacing-16); margin: var(--spacing-0); border: var(--spacing-0); outline: none;
+  position: absolute; inset: var(--spacing-0); box-sizing: border-box; width: var(--sizing-full); height: var(--sizing-full); margin: var(--spacing-0); border: var(--spacing-0); outline: none;
   padding: var(--data-grid-padding-y, var(--space-item)) var(--data-grid-padding-x, var(--spacing-3)); font: inherit; text-align: inherit;
   background: var(--data-grid-input-bg, var(--fill-quaternary)); color: var(--data-grid-text, var(--fg));
 }

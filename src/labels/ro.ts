@@ -385,6 +385,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: 'Ziua',
   dateFieldMonth: 'Luna',
   dateFieldYear: 'Anul',
+  dateFieldPlaceholders: 'ZZ LL AAAA',
+  dateFieldHint: (parts, example) => `${parts}. De exemplu, ${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `Ziua trebuie să fie între ${n(1)} și ${n(31)}`,
     month: `Luna trebuie să fie între ${n(1)} și ${n(12)}`,

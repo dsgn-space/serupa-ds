@@ -78,7 +78,7 @@ function States(args: React.ComponentProps<typeof Timeline>) {
     <div className="grid gap-3" style={{ maxWidth: 560 }}>
       <SegmentedControl aria-label="State" size="sm" value={state} onValueChange={setState}
         options={[{ value: 'loading', label: 'Loading' }, { value: 'loaded', label: 'Loaded' }, { value: 'failed', label: 'Failed' }]} />
-      {state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" onClick={() => setState('loading')}>Retry</Button>}>The order history didn't load. Check your connection and try again.</Alert>
+      {state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={() => setState('loading')}>Retry</Button>}>The order history didn't load. Check your connection and try again.</Alert>
         : state === 'loaded' ? <Timeline {...args} />
         : <Timeline {...args} aria-busy>
             {[0, 1, 2, 3].map((i) => <TimelineItem key={i}

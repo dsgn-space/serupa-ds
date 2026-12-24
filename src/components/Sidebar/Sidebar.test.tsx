@@ -4,7 +4,7 @@ import { render } from 'vitest-browser-react';
 import { SerupaProvider } from '../../internal/provider';
 import { config, configure } from '../../internal/config';
 import { cdp, server, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, forcedColors, press, tabTo, withMotion, settled, withMoreContrast } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, forcedColors, press, tabTo, withMotion, settled, withMoreContrast, fillOf, tinted } from '../../../tools/test/vitest/helpers';
 import { Badge } from '../Badge/Badge';
 import { Tooltip } from '../Tooltip/Tooltip';
 import { Sidebar, SidebarItem as I, SidebarSection as S } from './Sidebar';
@@ -103,7 +103,7 @@ describe('Sidebar', () => {
     expect([s.fontSize, s.fontWeight, s.paddingTop, s.paddingLeft]).toEqual(['14px', '500', '8px', '12px']);
   });
 
-  test('muted items, shaded (zinc-100 in light) and text-colored on hover; the current page has no bar (2px at its start with more contrast, which hover never draws), and keeps its look under the pointer', async () => {
+  test('muted items, shaded (zinc-100 in light) and text-colored on hover; the current page has no bar (2px at its start with more contrast, which hover never draws), and its tint gets stronger under the pointer', async () => {
     await render(<App />);
     const keys: Array<keyof CSSStyleDeclaration> = ['color', 'backgroundColor', 'boxShadow'];
     await expect.poll(() => pick(el('iinbox'), keys)[1]).toBe('rgba(0, 0, 0, 0)');
@@ -120,7 +120,7 @@ describe('Sidebar', () => {
     // The current page under the pointer keeps its own look, as BottomNav's current item does: the accent tint and
     // fg-accent text, with no hover layer and no switch to the hover text color.
     await userEvent.hover(el('ihome'));
-    await expect.poll(() => [...pick(el('ihome'), keys), css(el('ihome')).backgroundImage]).toEqual([...current, 'none']);
+    await expect.poll(() => [...pick(el('ihome'), keys), fillOf(el('ihome'))]).toEqual([...current, tinted(2)]);
     await away();
   });
 

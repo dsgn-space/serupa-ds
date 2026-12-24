@@ -12,7 +12,7 @@ import * as icons from '../../material/builtin';
 import { en as words } from './labels';
 import { isRtl } from '../../internal/position';
 import { modified } from '../../internal/roving';
-import { edgeScroll, useHandleDrag, type HandlePointer } from '../../internal/handleDrag';
+import { edgeScroll, onControl, useHandleDrag, type HandlePointer } from '../../internal/handleDrag';
 
 export interface SortableListProps<T> extends Omit<React.HTMLAttributes<HTMLUListElement>, 'children' | 'onChange'> {
   /** The items, in order. Controlled: pass the new order back from onReorder. */
@@ -30,6 +30,9 @@ export interface SortableListProps<T> extends Omit<React.HTMLAttributes<HTMLULis
   disabled?: boolean | undefined;
   /** The word before an item's name on its handle. Default: "Reorder" (from SerupaProvider labels). */
   reorderLabel?: string | undefined;
+  /** What the mouse can drag a row by: "handle" (default), or "item", anywhere on the row as well as its handle, except its
+   *  links, buttons and fields. Touch keeps to the handle either way, so a finger on the row still scrolls the page. */
+  dragFrom?: 'handle' | 'item' | undefined;
   /** Which way the items run: "vertical" (default), a column, or "horizontal", a row (tabs, chips, a board's columns)
    *  that drags and auto-scrolls sideways. In a row, Left and Right follow the reading direction, so in right-to-left
    *  ArrowLeft moves an item later. */
@@ -39,7 +42,7 @@ export interface SortableListProps<T> extends Omit<React.HTMLAttributes<HTMLULis
 type Drag = { key: string | number; from: number; to: number; pointer: boolean };
 
 function SortableListRender({ ref, ...props }: SortableListProps<unknown> & React.RefAttributes<HTMLUListElement>) {
-  const rest = omit(props, { items: 1, getKey: 1, getLabel: 1, renderItem: 1, onReorder: 1, disabled: 1, reorderLabel: 1, orientation: 1, className: 1, autoFocus: 1 } as const);
+  const rest = omit(props, { items: 1, getKey: 1, getLabel: 1, renderItem: 1, onReorder: 1, disabled: 1, reorderLabel: 1, orientation: 1, dragFrom: 1, className: 1, autoFocus: 1 } as const);
   const sds = useSettings(words);
   const { getKey, getLabel } = props;
   const items: readonly unknown[] = props.items || [];   // missing items (a plain-JS caller): an empty list, not a TypeError
@@ -78,7 +81,7 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
   // A click picks the item up or drops it: from the keyboard, a screen reader's virtual click, or a press that didn't
   // move (WCAG 2.5.7: a single pointer can reorder without dragging). With one picked up, a click on another row's
   // handle drops it in that row's place.
-  // A press on another row's handle while one is picked up: its click drops there, so the blur it causes doesn't cancel.
+  // A press on another row's handle while one is picked up: its click drops there, so the blur it causes doesn't drop it first.
   const dropping = React.useRef(false);
   const onClick = (key: string | number, index: number) => () => {
     dropping.current = false;
@@ -97,7 +100,7 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
     else if (k === 'Home') to = 0;
     else if (k === 'End') to = total - 1;
     else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(drag, false); return; }
-    else if (k === 'Tab') { finish(drag, false); return; }
+    else if (k === 'Tab') { finish(drag, true); return; }   // leaving it drops it where it stands
     else return;
     e.preventDefault();
     if (to !== drag.to) {
@@ -105,10 +108,10 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
       announce(sds.labels.reorderMoved(label(items[from]), to + 1, total));
     }
   };
-  // Focus leaving a picked-up item (a click elsewhere) puts it back. Checked a frame later: a move refocuses it first.
+  // Focus leaving a picked-up item (a click elsewhere) drops it where it stands; only Escape puts it back. Checked a frame later: a move refocuses it first.
   const onBlur = () => requestAnimationFrame(() => {
     const d = current.current;
-    if (d && !d.pointer && !dropping.current && handles.current.get(d.key) !== document.activeElement) finish(d, false);
+    if (d && !d.pointer && !dropping.current && handles.current.get(d.key) !== document.activeElement) finish(d, true);
   });
   // Moving a row in the DOM can take focus off its handle: give it back. And keep the moved row on screen (GR69): in
   // a list or row longer than its box, the arrows would carry it out of view while focus stays on it (WCAG 2.4.11).
@@ -126,17 +129,18 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
     if (row && typeof row.scrollIntoView === 'function') row.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
 
-  // Pointer: press a handle and move more than a few pixels to drag; the row follows the pointer.
+  // Pointer: press a handle (or, with dragFrom="item", the row) and move more than a few pixels to drag; the row follows
+  // the pointer.
   const latest = useLatest({ items, getKey, finish });
-  const onPointerDown = (key: string | number) => (e: React.PointerEvent<HTMLButtonElement>) => {
+  const onPointerDown = (key: string | number) => (e: { pointerId: number; button: number; clientX: number; clientY: number }, item: HTMLElement, byHandle: boolean) => {
     draggedRef.current = false;
-    if (drag && !drag.pointer && e.button === 0 && !props.disabled) {
+    if (byHandle && drag && !drag.pointer && e.button === 0 && !props.disabled) {
       dropping.current = true;
       // Released off the handle, there's no click: then the blur counts after all.
       window.addEventListener('pointerup', () => setTimeout(() => { if (dropping.current) { dropping.current = false; onBlur(); } }), { once: true });
     }
     // A press works while a row is picked up from the keyboard too: dragging that row's handle carries it on with the
-    // pointer, dragging another row's handle puts the picked-up one back and drags that one, and a press that doesn't
+    // pointer, dragging another row drops the picked-up one where it stands and drags that one, and a press that doesn't
     // move still drops it there (onClick).
     if (props.disabled || e.button !== 0) return;
     // In a right-to-left row the first item is on the right, so "before" is further right.
@@ -145,6 +149,8 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
       const { items: all, getKey: keyOf } = latest.current;
       const at = all.findIndex((it) => keyOf(it) === p.key);
       if (at < 0) return undefined;
+      const picked = current.current;
+      if (picked && !picked.pointer && picked.key !== p.key) latest.current.finish(picked, true);
       // The new place: how many of the other rows have their middle before the dragged row's middle.
       const rows = list.current ? [...list.current.children] as HTMLElement[] : [];
       const self = rows.find((r) => r.dataset.key === String(p.key));
@@ -170,7 +176,7 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
       }
       return (document.scrollingElement || document.documentElement) as HTMLElement;
     };
-    begin(key, e, e.currentTarget.closest('li') as HTMLElement, {
+    begin(key, e, item, {
       axis: row ? 'x' : 'y',
       place: placeAt,
       scroll: (p) => {
@@ -181,6 +187,20 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
       end: (p, cancel) => { const d = placeAt(p) || current.current; if (d && d.pointer) latest.current.finish(d, !cancel); },
     });
   };
+  // dragFrom="item": a mouse press anywhere on a row, except on what it holds that's pressed itself. Heard on the list,
+  // not through React, so a press in a menu or dialog a row opens elsewhere on the page isn't one.
+  const press = useLatest((e: PointerEvent) => {
+    if (props.dragFrom !== 'item' || e.pointerType !== 'mouse' || e.defaultPrevented || onControl(e.target)) return;
+    const li = e.target instanceof Element ? e.target.closest<HTMLElement>('li[data-key]') : null, it = items.find((x) => String(getKey(x)) === li?.dataset.key);
+    if (li && it !== undefined && li.parentElement === list.current) onPointerDown(getKey(it))(e, li, false);
+  });
+  React.useEffect(() => {
+    const n = list.current;
+    if (!n) return;
+    const on = (e: PointerEvent) => press.current(e);
+    n.addEventListener('pointerdown', on);
+    return () => n.removeEventListener('pointerdown', on);
+  }, [press]);
   const tops = React.useRef(new Map<string, number>());
   // The rows that change place glide there (FLIP): each starts where it showed (mid-way through an earlier move, or
   // where the pointer left it), offset by translate, and the transition in the CSS takes it to its new slot. The row
@@ -223,13 +243,14 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
   // Stable handlers for the memoised rows, reading the latest through a ref: moving an item redraws the rows whose
   // place changes, not every row.
   const api = useLatest<RowApi>({
-    click: (key, index) => onClick(key, index)(), keyDown: onKeyDown, blur: onBlur, pointerDown: (key, e) => onPointerDown(key)(e),
+    click: (key, index) => onClick(key, index)(), keyDown: onKeyDown, blur: onBlur, pointerDown: (key, e) => onPointerDown(key)(e, e.currentTarget.closest('li') as HTMLElement, true),
     handle: (key, n) => { if (n) handles.current.set(key, n); else handles.current.delete(key); },
   });
   const mergedRef = useMergedRef(ref, (n) => { list.current = n; });
   return (<>
     <ul role="list" {...rest} ref={mergedRef}
-      className={cn('srp-sortable-list', drag && 'srp-sortable-list--sorting', props.disabled && 'srp-sortable-list--disabled', props.className)} data-disabled={props.disabled ? '' : undefined} data-component="sortable-list" data-orientation={row ? 'horizontal' : undefined}>
+      className={cn('srp-sortable-list', drag && 'srp-sortable-list--sorting', props.disabled && 'srp-sortable-list--disabled', props.className)} data-disabled={props.disabled ? '' : undefined} data-component="sortable-list" data-orientation={row ? 'horizontal' : undefined}
+      data-drag-from={props.dragFrom === 'item' && !props.disabled ? 'item' : undefined} data-carrying={drag && drag.pointer ? '' : undefined}>
       {shown.map((it, index) => {
         const key = getKey(it), dragging = !!drag && drag.key === key;
         return <SortableRow key={key} item={it} itemKey={key} name={name + ' ' + label(it)} index={index} dragging={dragging}
@@ -241,7 +262,8 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
 }
 
 /* SortableList: a list people reorder by dragging a handle, or from the keyboard: Space or Enter on a handle picks
-   the item up, the arrow keys (Home, End) move it, Space or Enter drops it and Escape puts it back. Each step is
+   the item up, the arrow keys (Home, End) move it, Space or Enter drops it, as leaving it does, and
+   Escape puts it back. Each step is
    announced ("Apollo, position 3 of 5"). A drag moves the other items out of the way as it goes and is only
    reported on drop (onReorder), so a canceled one changes nothing. A <ul> of <li>; className and props go to the <ul>. */
 /** A list people reorder by dragging a handle or with the keyboard, with every move announced. */

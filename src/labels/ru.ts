@@ -386,6 +386,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: 'День',
   dateFieldMonth: 'Месяц',
   dateFieldYear: 'Год',
+  dateFieldPlaceholders: 'ДД ММ ГГГГ',
+  dateFieldHint: (parts, example) => `${parts}. Например, ${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `День должен быть от ${n(1)} до ${n(31)}`,
     month: `Месяц должен быть от ${n(1)} до ${n(12)}`,

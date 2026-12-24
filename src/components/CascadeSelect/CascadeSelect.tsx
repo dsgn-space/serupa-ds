@@ -196,7 +196,7 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
   const exit = useExit(open, panel);
   useAnchoredLayer(open, panel, button, { placement: 'bottom-start', offsetVar: '--srp-cs-offset', onOutside: () => close(false, 'outside'), onFocusOutside: () => close(false, 'outside'), inside: button });
 
-  // Focus follows the focused column's highlighted option (or its first). A column still loading, or that failed, has
+  // Focus follows the focused column's open option (or its first). A column still loading, or that failed, has
   // no list: focus waits on its Back button, which is the one control a narrow screen shows then (else it would fall
   // to the page), and goes into the list once it arrives. Children that loaded as none take the column away: focus
   // goes back to the column before.
@@ -231,33 +231,33 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
     const k = e.key, into = rtl() ? 'ArrowLeft' : 'ArrowRight', back = rtl() ? 'ArrowRight' : 'ArrowLeft';
     const enabled = list.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0);
     const at = list.findIndex((o) => o.value === path[c]);
+    // Nothing opened in the column yet: the option with focus (its first) is the one the keys act on.
+    const el = e.target instanceof Element ? e.target.closest<HTMLElement>('[role=option]') : null, here = at < 0 && el ? Number(el.dataset.index) : at;
     const go = (i: number) => {
       if (i < 0 || !list[i]) return;
       const next = path.slice(0, c).concat(list[i].value);
       setPath(next); setCol(c); focusCol.current = c;
     };
-    if (k === 'ArrowDown') go(enabled.find((i) => i > at) ?? (at < 0 ? enabled[0] ?? -1 : -1));
+    // Into the option's column, on its first item.
+    const openInto = (o: CascadeOption) => {
+      const p = path.slice(0, c).concat(o.value), kids = childrenOf(o, p), first = Array.isArray(kids) ? kids.find((x) => !x.disabled) : undefined;
+      load(p); setPath(first ? p.concat(first.value) : p); setCol(c + 1); focusCol.current = c + 1;
+    };
+    if (k === 'ArrowDown') go(enabled.find((i) => i > here) ?? -1);
     else if (k === 'ArrowUp') go([...enabled].reverse().find((i) => i < at) ?? (at < 0 ? enabled[enabled.length - 1] ?? -1 : -1));
     else if (k === 'Home') go(enabled[0] ?? -1);
     else if (k === 'End') go(enabled[enabled.length - 1] ?? -1);
     else if (k === into) {
-      const o = list[at];
-      if (!o || !hasMore(o, path.slice(0, c + 1))) return;
-      load(path.slice(0, c + 1)); setCol(c + 1); focusCol.current = c + 1;
-      const kids = childrenOf(o, path.slice(0, c + 1));
-      if (Array.isArray(kids)) { const first = kids.find((x) => !x.disabled); if (first) setPath(path.slice(0, c + 1).concat(first.value)); }
+      const o = list[here];
+      if (!o || o.disabled || !hasMore(o, path.slice(0, c).concat(o.value))) return;
+      openInto(o);
     } else if (k === back) { if (c > 0) { setPath(path.slice(0, c)); setCol(c - 1); focusCol.current = c - 1; } }
     else if (k === 'Enter' || k === ' ') {
-      const o = list[at];
+      const o = list[here];
       if (!o || o.disabled) return;
-      const p = path.slice(0, c + 1);
+      const p = path.slice(0, c).concat(o.value);
       if (!hasMore(o, p) || props.selectParents) choose(p);
-      else {
-        // Into its column, on its first item, as the arrow into it does.
-        load(p); setCol(c + 1); focusCol.current = c + 1;
-        const kids = childrenOf(o, p);
-        if (Array.isArray(kids)) { const first = kids.find((x) => !x.disabled); if (first) setPath(p.concat(first.value)); }
-      }
+      else openInto(o);
     } else if (k === 'Escape') { e.stopPropagation(); close(true, 'escape'); }
     else if (k === 'Tab') return;
     else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -268,6 +268,11 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
 
   const labelFor = (c: number) => (props.levels && props.levels[c]) || L.cascadeLevel(c + 1, displayNumber(c + 1, locale));
   const empty = !value.length;
+  // The chosen path stays marked while another one is looked at, until a new choice: its first step always, a deeper
+  // one while the steps before it are the ones open.
+  const chosenAt = (c: number, o: CascadeOption) => value[c] === o.value && value.slice(0, c).every((v, i) => path[i] === v);
+  // The option Tab reaches in a column: the open one, else the first that can be picked.
+  const stop = (c: number, list: CascadeOption[]) => { const i = list.findIndex((o) => o.value === path[c]); return i < 0 ? list.findIndex((o) => !o.disabled) : i; };
   const mergedRef = useMergedRef(ref, (n) => { button.current = n; });
   return (
     <div className={cn('srp-cascade-select', 'srp-cascade-select--size-' + size, (invalid || missing) && 'srp-cascade-select--invalid', disabled && 'srp-cascade-select--disabled', readOnly && 'srp-cascade-select--readonly', open && 'srp-cascade-select--open', props.className)} data-invalid={(invalid || missing) ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-component="cascade-select" data-state={open ? 'open' : 'closed'}>
@@ -288,16 +293,16 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
               {labelFor(c)}
             </div>
             {Array.isArray(column.options) ? (
-              <div role="listbox" className="srp-cascade-select__list" aria-labelledby={base + '-level-' + c} tabIndex={column.options.length && column.options.some((o) => o.value === path[c]) ? -1 : 0}
+              <div role="listbox" className="srp-cascade-select__list" aria-labelledby={base + '-level-' + c} tabIndex={stop(c, column.options) < 0 ? 0 : -1}
                 onKeyDown={onKeyDown(c, column.options)} onFocus={() => setCol(c)}
                 onClick={(e) => { const el = e.target instanceof Element ? e.target.closest<HTMLElement>('[role=option]') : null, o = el && Array.isArray(column.options) ? column.options[Number(el.dataset.index)] : null; if (o) { setCol(c); pick(c, o, false); } }}>
                 {column.options.length ? column.options.map((o, i) => {
-                  const on = path[c] === o.value, more = hasMore(o, path.slice(0, c).concat(o.value));
+                  const on = path[c] === o.value, chosen = chosenAt(c, o), more = hasMore(o, path.slice(0, c).concat(o.value));
                   return (
-                    <div key={o.value} role="option" id={base + '-' + c + '-' + o.value} className={cn('srp-cascade-select__option', on && 'srp-cascade-select__option--on')} aria-selected={on} aria-disabled={o.disabled || undefined}
-                      aria-describedby={more ? base + '-more' : undefined} tabIndex={on ? 0 : -1} dir="auto" data-index={i}>
+                    <div key={o.value} role="option" id={base + '-' + c + '-' + o.value} className={cn('srp-cascade-select__option', on && 'srp-cascade-select__option--on')} aria-selected={chosen} aria-disabled={o.disabled || undefined}
+                      aria-describedby={more ? base + '-more' : undefined} tabIndex={i === stop(c, column.options as CascadeOption[]) ? 0 : -1} dir="auto" data-index={i}>
                       <span className="srp-cascade-select__label">{o.label}</span>
-                      {more ? <Icon icon={icons.ChevronRight} className="srp-cascade-select__more" /> : (value[c] === o.value && value.length === c + 1 ? <Icon icon={icons.Check} className="srp-cascade-select__check" /> : null)}
+                      {more ? <Icon icon={icons.ChevronRight} className="srp-cascade-select__more" /> : (chosen && value.length === c + 1 ? <Icon icon={icons.Check} className="srp-cascade-select__check" /> : null)}
                     </div>
                   );
                 }) : <div className="srp-cascade-select__note">{L.cascadeEmpty}</div>}

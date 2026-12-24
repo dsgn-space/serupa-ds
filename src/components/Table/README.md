@@ -101,7 +101,7 @@ The table keeps its header and caption in every state, so the page doesn't move 
   <TableHead>…</TableHead>
   {state === 'loading' ? <TableLoadingRows columns={4} rows={5} label="Loading projects" />
     : <TableBody>
-        {state === 'failed' ? <TableMessageRow colSpan={4}><Alert tone="danger" actions={<Button size="sm" onClick={load}>Retry</Button>}>Projects didn't load.</Alert></TableMessageRow>
+        {state === 'failed' ? <TableMessageRow colSpan={4}><Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={load}>Retry</Button>}>Projects didn't load.</Alert></TableMessageRow>
           : projects.length ? projects.map((p) => <TableRow key={p.id}>…</TableRow>)
           : <TableMessageRow colSpan={4}><EmptyState size="sm" title="No projects yet" /></TableMessageRow>}
       </TableBody>}
@@ -188,17 +188,18 @@ Each is an optional override: set it on the page, a container or one table's fra
 | `--table-border` | `separator` | The frame and the lines between rows. |
 | `--table-header-bg` | `fill-tertiary` | The header row's background, laid over the table's own so a sticky header stays opaque: zinc-50 on white, a step lighter in dark. |
 | `--table-header-text` | `fg-secondary` | Header text (4.5:1 on header-bg). |
-| `--table-avatar-bg-shaded` | `fill` | An Avatar's fill in a hovered, striped or selected row: one step up, since `fill-secondary`, its usual fill, is the same as the shade. |
-| `--table-row-bg-hover` | `fill-secondary` | A body row on hover (muted text keeps 4.5:1). |
+| `--table-row-bg-hover` | `fill-secondary` | A body row on hover, striped or not (muted text keeps 4.5:1). |
 | `--table-row-bg-striped` | `fill-tertiary` | Every other body row when striped: the quiet large-area fill, a step under hover, the same fill as the header. |
 | `--table-row-bg-pressed` | `fill` | A linked row's background while it is held down, a step past its hover, as a List row's. |
-| `--table-row-bg-selected` | `accent-subtle` | A selected row's background: the accent tint, as every other selection. |
+| `--table-row-bg-selected` | `accent-subtle` | A selected row's background: the accent tint, as every other selection. Laid once more under the pointer, twice more in a held link row. |
 | `--table-row-indicator-selected` | `fg` | The bar at the start of a selected row. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
-| `--table-focus-ring` | `fg-accent` | The keyboard focus ring (sort buttons, a scrolling table). |
+| `--table-focus-ring` | `fg-accent` | The keyboard focus ring (sort buttons, a scrolling table, a linked row). |
 | `--table-sort-bg-pressed` | `fill` | A sortable header's fill while it's held down. |
 | `--table-action-bar-bg` | `accent-subtle` | TableActionBar's background. |
 | `--table-action-bar-text` | `fg` | TableActionBar's count (4.5:1 on its background). |
-| `--table-resize-active` | `fg-accent` | A column's resize handle on hover, while dragged and on focus. |
+| `--table-resize-active` | `fg-accent` | A column's resize line on hover, while dragged and on focus. |
+| `--table-link` | `fg-accent` | A linked row's name, underlined under the pointer. |
+| `--table-link-on-tint` | `fg` | The name in a selected row under the pointer and in a held row, whose fills are too strong for the brand color. |
 
 **Shadow**
 
@@ -210,8 +211,7 @@ Each is an optional override: set it on the page, a container or one table's fra
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--table-pin-shade` | `0.14` | How strong that shade starts, before it fades out over 12px. |
-| `--table-pin-shade-dark` | `0.5` | The same in a dark theme, where a shade has to be stronger to show. |
+| `--table-pin-shade` | `0.12` | How strong that shade starts before it fades out: as strong as a sticky header's shadow. |
 
 **Type**
 
@@ -219,7 +219,7 @@ Each is an optional override: set it on the page, a container or one table's fra
 | --- | --- | --- |
 | `--table-font-size` | `text-sm` | Cell text (14px). |
 | `--table-header-weight` | `font-medium` | Header text weight (500). |
-| `--table-action-bar-weight` | `font-semibold` | TableActionBar's count. |
+| `--table-action-bar-weight` | `font-normal` | TableActionBar's count: regular, as the buttons beside it stand out on their own. |
 
 **Spacing**
 
@@ -230,6 +230,8 @@ Each is an optional override: set it on the page, a container or one table's fra
 | `--table-padding-y-sm` | `space-item` | At size sm: 8px, 4px in the compact density. |
 | `--table-action-bar-padding` | `spacing-2` | Space inside TableActionBar (8px). |
 | `--table-action-bar-top` | `spacing-0` | How far below the top of the page a sticky TableActionBar stops: the height of your own sticky header, if the page has one. |
+| `--table-pin-shade-width` | `spacing-1` | How far that shade reaches (4px). |
+| `--table-resize-height` | `spacing-4` | A resize handle's line: about as tall as the header's text (16px). |
 
 **Border**
 

@@ -387,6 +387,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: 'روز',
   dateFieldMonth: 'ماه',
   dateFieldYear: 'سال',
+  dateFieldPlaceholders: 'روز ماه سال',
+  dateFieldHint: (parts, example) => `${parts.replaceAll(', ', '، ')}. برای مثال: ${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `روز باید بین ${n(1)} و ${n(31)} باشد`,
     month: `ماه باید بین ${n(1)} و ${n(12)} باشد`,

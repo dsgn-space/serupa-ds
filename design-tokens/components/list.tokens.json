@@ -42,16 +42,6 @@
           }
         }
       },
-      "avatar-bg-shaded": {
-        "$type": "color",
-        "$value": "{color.fill}",
-        "$description": "An Avatar's fill in a hovered or selected item: one step up, since `fill-secondary`, its usual fill, is the same as the shade.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--list-avatar-bg-shaded"
-          }
-        }
-      },
       "bg-hover": {
         "$type": "color",
         "$value": "{color.fill-secondary}",

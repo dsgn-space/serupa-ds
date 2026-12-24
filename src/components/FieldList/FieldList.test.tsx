@@ -5,6 +5,8 @@ import { page, userEvent } from 'vitest/browser';
 import { THEMES, contrast, css } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
+import { Field } from '../Field/Field';
+import { Input } from '../Input/Input';
 import { FieldList, type FieldListProps } from './FieldList';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
@@ -232,4 +234,24 @@ describe('FieldList (bug hunt, 19 December)', () => {
     await userEvent.keyboard(' {ArrowDown} ');
     expect(el('fl').querySelectorAll('input')[0]).toBe(input0);
   });
+});
+
+test('an error that names a field shows under that field at 12px, marks only it, and leaves Remove on the line of the inputs; the list\'s error sits under the legend', async () => {
+  await render(
+    <FieldList<{ kind: string; number: string }> id="by" label="Phone numbers" itemLabel={phone} addLabel="Add phone" newItem={() => ({ kind: '', number: '' })}
+      defaultValue={[{ kind: 'Home', number: '0812' }, { kind: 'Work', number: '555' }]} errors={[undefined, { number: 'Enter a number with its area code' }]} error="Add a mobile number">
+      {(row, { index, errorFor }) => <>
+        <Field label="Kind" error={errorFor('kind')}><Input id={'k' + index} defaultValue={row.kind} /></Field>
+        <Field label="Number" error={errorFor('number')}><Input id={'n' + index} defaultValue={row.number} /></Field>
+      </>}
+    </FieldList>,
+  );
+  const [, second] = groups(), message = page.getByText('Enter a number with its area code').element();
+  await expect.element(page.elementLocator(el('n1'))).toHaveAccessibleDescription('Enter a number with its area code');
+  expect(['k0', 'n0', 'k1', 'n1'].map((id) => el(id).getAttribute('aria-invalid'))).toEqual([null, null, null, 'true']);
+  expect([second!.hasAttribute('aria-describedby'), css(message).fontSize]).toEqual([false, '12px']);
+  const middle = (e: Element) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; };
+  expect(Math.abs(middle(page.getByRole('button', { name: 'Remove Phone 2' }).element()) - middle(el('n1')))).toBeLessThan(2);
+  const y = (e: Element) => e.getBoundingClientRect().top, listError = page.getByText('Add a mobile number').element();
+  expect(y(el('by').querySelector('legend')!) < y(listError) && y(listError) < y(el('k0'))).toBe(true);
 });

@@ -2,9 +2,10 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, contrast, css, pasteText } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, css, pasteText, color } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
+import { labels as deLabels } from '../../labels/de';
 import { Field } from '../Field/Field';
 import { DateField, type DateFieldChangeDetails } from './DateField';
 
@@ -29,8 +30,8 @@ describe('DateField', () => {
 
   test('a day, month or year that can\'t be right says so once focus leaves the date, in words, and marks only that box; not while typing', async () => {
     await render(<SerupaProvider locale="en-GB"><DateField id="e" aria-label="Date of birth" /><button>Next</button></SerupaProvider>);
-    const said = () => { const ids = (el('e').getAttribute('aria-describedby') || '').split(' ').filter(Boolean); return ids.map((x) => document.getElementById(x)?.textContent).join(' | '); };
-    const marked = () => boxes(el('e')).filter((b) => b.getAttribute('aria-invalid') === 'true').map((b) => document.querySelector(`label[for="${b.id}"]`)!.textContent);
+    const said = () => { const ids = (el('e').getAttribute('aria-describedby') || '').split(' ').filter(Boolean); return ids.filter((x) => x.endsWith('-error')).map((x) => document.getElementById(x)?.textContent).join(' | '); };
+    const marked = () => boxes(el('e')).filter((b) => b.getAttribute('aria-invalid') === 'true').map((b) => b.getAttribute('aria-label'));
     await userEvent.type(box('Day'), '55');
     await userEvent.type(box('Month'), '55');
     await userEvent.type(box('Year'), '55');
@@ -106,7 +107,7 @@ describe('DateField', () => {
 
   test('three labelled numeric boxes, in the locale\'s order: day month year, or month day year in en-US', async () => {
     const { rerender } = await render(<SerupaProvider locale="en-GB"><DateField id="d" aria-label="Date" /></SerupaProvider>);
-    const names = () => boxes(el('d')).map((i) => document.querySelector(`label[for="${i.id}"]`)!.textContent);
+    const names = () => boxes(el('d')).map((i) => i.getAttribute('aria-label'));
     expect(names()).toEqual(['Day', 'Month', 'Year']);
     expect(boxes(el('d')).map((i) => [i.inputMode, i.type])).toEqual([['numeric', 'text'], ['numeric', 'text'], ['numeric', 'text']]);
     await userEvent.type(box('Day'), '123');
@@ -194,13 +195,13 @@ describe('DateField', () => {
   test('in a Field: the label names the group, the error describes it in the hint\'s place, and only the wrong box is marked', async () => {
     await render(
       <SerupaProvider locale="en-GB">
-        <Field label="Passport expiry" hint="For example, 12 11 2031" error="The expiry date must include a year, for example 12 11 2031">
+        <Field label="Passport expiry" hint="On the photo page" error="The expiry date must include a year, for example 12 11 2031">
           <DateField defaultValue="" />
         </Field>
       </SerupaProvider>,
     );
     const group = page.getByRole('group', { name: 'Passport expiry' });
-    await expect.element(group).toHaveAccessibleDescription('The expiry date must include a year, for example 12 11 2031');
+    await expect.element(group).toHaveAccessibleDescription(/^Day, month, year\. For example, 27.3.2007 The expiry date must include a year, for example 12 11 2031$/);
     expect(group.element().hasAttribute('aria-invalid')).toBe(false);
     expect(boxes(group.element()).map((i) => i.getAttribute('aria-invalid'))).toEqual(['true', 'true', 'true']);   // empty: all three
     await userEvent.type(box('Day'), '12');
@@ -261,12 +262,12 @@ describe('DateField', () => {
     for (const n of ['Tanggal', 'Bulan', 'Tahun']) await expect.element(page.getByRole('textbox', { name: n })).toBeInTheDocument();
   });
 
-  test('its labels read 4.5:1 on the surface in every theme', async () => {
+  test('the line under its boxes reads 4.5:1 on the surface in every theme', async () => {
     await render(<div id="s" style={{ background: 'var(--bg-raised)' }}><DateField aria-label="Date" /></div>);
-    const label = el('s').querySelector('label')!;
+    const hint = el('s').querySelector('.srp-date-field__hint')!;
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      expect(contrast(css(label).color, css(el('s')).backgroundColor), th).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(css(hint).color, css(el('s')).backgroundColor), th).toBeGreaterThanOrEqual(4.5);
     }
     document.documentElement.removeAttribute('data-theme');
   });
@@ -275,6 +276,23 @@ describe('DateField', () => {
     await render(<SerupaProvider locale="en-GB"><DateField aria-label="Date" onValueChange={(_v, d) => seen.push(d.problem)} /></SerupaProvider>);
     await userEvent.type(box('Year'), '20');
     expect(seen.at(-1)).toBe('missing-day');
+  });
+
+  test('each box says what it takes while it is empty, and a line under them says their order and an example, in the language and order it has', async () => {
+    const shown = () => [...boxes(el('d')).map((b) => b.placeholder), el('d').querySelector('.srp-date-field__hint')!.textContent.replaceAll('\u00a0', ' ')];
+    const { rerender } = await render(<SerupaProvider locale="en-GB"><DateField id="d" aria-label="Date" /></SerupaProvider>);
+    expect(shown()).toEqual(['DD', 'MM', 'YYYY', 'Day, month, year. For example, 27 3 2007']);
+    expect(el('d').querySelector('label')).toBe(null);   // nothing written over the boxes
+    expect(getComputedStyle(boxes(el('d'))[0]!, '::placeholder').color).toBe(color('var(--fg-tertiary)'));
+    const at = [...el('d').querySelectorAll('.srp-date-field__part')].map((b) => b.getBoundingClientRect());
+    expect(at[1]!.left - at[0]!.right).toBe(8);
+    await rerender(<SerupaProvider locale="en-US"><DateField id="d" aria-label="Date" /></SerupaProvider>);
+    expect(shown()).toEqual(['MM', 'DD', 'YYYY', 'Month, day, year. For example, 3 27 2007']);
+    await rerender(<SerupaProvider locale="de" labels={deLabels}><DateField id="d" aria-label="Datum" /></SerupaProvider>);
+    expect(shown()).toEqual(['TT', 'MM', 'JJJJ', 'Tag, Monat, Jahr. Zum Beispiel 27 3 2007']);
+    await rerender(<SerupaProvider locale="id-ID" labels={idLabels}><DateField id="d" aria-label="Tanggal" monthInput="select" /></SerupaProvider>);
+    expect(el('d').querySelector('.srp-date-field__hint')!.textContent.replaceAll('\u00a0', ' ')).toBe('Tanggal, bulan, tahun. Contoh: 27 Maret 2007');
+    await expect.element(page.getByRole('group', { name: 'Tanggal' })).toHaveAccessibleDescription(/27.Maret.2007/);
   });
 
   test('its own onBlur runs as focus leaves (bug hunt C17)', async () => {

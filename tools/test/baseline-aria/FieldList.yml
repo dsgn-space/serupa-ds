@@ -124,7 +124,7 @@
 
 # Errors
 - group "Phone numbers":
-  - text: Phone numbers
+  - text: Phone numbers Add a mobile number we can text
   - list:
     - listitem:
       - group "Phone 1":
@@ -145,9 +145,8 @@
           - option "Home"
         - text: Number
         - textbox "Number" [invalid]: 021 555 0199
-        - button "Remove Phone 2"
         - text: Enter a number with its area code
-  - text: Add a mobile number we can text
+        - button "Remove Phone 2"
   - button "Add phone"
 
 # LongText
@@ -228,5 +227,32 @@
         - text: Number
         - textbox "Number": 022 420 1188
         - button "Remove Phone 3"
+  - button "Add phone"
+
+# RowError
+- group "Phone numbers":
+  - text: Phone numbers
+  - list:
+    - listitem:
+      - group "Phone 1":
+        - text: Kind
+        - combobox "Kind":
+          - option "Mobile" [selected]
+          - option "Work"
+          - option "Home"
+        - text: Number
+        - textbox "Number": 0812 3456 7890
+        - button "Remove Phone 1"
+    - listitem:
+      - group "Phone 2":
+        - text: Kind
+        - combobox "Kind":
+          - option "Mobile" [selected]
+          - option "Work"
+          - option "Home"
+        - text: Number
+        - textbox "Number" [invalid]: 0812 3456 7890
+        - button "Remove Phone 2"
+        - text: This number is already in the list
   - button "Add phone"
 

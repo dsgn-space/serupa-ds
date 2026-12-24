@@ -383,6 +383,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: 'Día',
   dateFieldMonth: 'Mes',
   dateFieldYear: 'Año',
+  dateFieldPlaceholders: 'DD MM AAAA',
+  dateFieldHint: (parts, example) => `${parts}. Por ejemplo, ${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `El día debe estar entre ${n(1)} y ${n(31)}`,
     month: `El mes debe estar entre ${n(1)} y ${n(12)}`,

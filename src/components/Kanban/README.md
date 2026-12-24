@@ -15,7 +15,7 @@ const [columns, setColumns] = useState<KanbanColumn<Task>[]>([
   { id: "done", title: "Done", items: tasks.done },
 ]);
 
-<Kanban aria-label="Sprint 42" columns={columns} getKey={(t) => t.id} getLabel={(t) => t.title}
+<Kanban aria-label="Sprint 42" dragFrom="item" columns={columns} getKey={(t) => t.id} getLabel={(t) => t.title}
   renderCard={(t) => <TaskCard task={t} />} onMove={(next, move) => { setColumns(next); save(move); }} />
 ```
 
@@ -46,13 +46,14 @@ Drawn from the `Default` story.
 - `columns` is controlled: apply the new columns from `onMove`, which also gives the move (`item`, `from` and `to`, each a column id and index) for saving.
 - `getLabel` names each card in words; it's read on its buttons and in every announcement, so keep it short and unique on the board ("Fix login", not "Task").
 - `renderCard` draws what's on the card. Put links and buttons there as you like; the handle and the menu are Kanban's. Each card redraws only when its item, place or `renderCard` changes, so on a big board define `renderCard` outside the component or in a `useCallback`: a new function every render redraws every card.
+- Set `dragFrom="item"` on most boards, so the mouse can take a card anywhere. Leave the default, `"handle"`, where people select or copy the words on a card.
 - `limit` warns, it doesn't block: a column past its limit says "Over limit", and cards can still move in. Refuse a move in `onMove` if your process needs that.
 - Name the board with `aria-label` ("Sprint 42"). Set `headingLevel` to fit the page's outline (3 by default).
 
 ## Behavior
 
-- **Pointer:** press the handle and move; the card lifts above the board and follows the pointer, a dashed slot shows where it will land, and the other cards make room. The card being moved carries the focus ring around the whole card. Near the board's edge the board scrolls sideways, and near a column's top or bottom the column scrolls. Let go to drop, or let the drag be canceled (a pointer cancel) to put it back.
-- **Keyboard:** Tab to a handle, Space or Enter picks the card up. Up and Down move it within its column, Left and Right to the column before or after in reading order (mirrored right to left), Home and End to the top and bottom. Space or Enter drops it; Escape, Tab or a click elsewhere puts it back. Focus stays on the card's handle as it moves.
+- **Pointer:** press the handle and move; the card lifts above the board and follows the pointer, a dashed slot shows where it will land, and the other cards make room. The card being moved carries the focus ring around the whole card. Near the board's edge the board scrolls sideways, and near a column's top or bottom the column scrolls. With `dragFrom="item"`, the mouse can press anywhere on the card except its buttons, links and fields; a click still moves nothing, and touch keeps to the handle, so a finger on a card scrolls. Let go to drop, or let the drag be canceled (a pointer cancel) to put it back.
+- **Keyboard:** Tab to a handle, Space or Enter picks the card up. Up and Down move it within its column, Left and Right to the column before or after in reading order (mirrored right to left), Home and End to the top and bottom. Space or Enter drops it, and so does leaving it, with Tab or a click elsewhere: it stays where it stands. Escape puts it back. Focus stays on the card's handle as it moves.
 - **Move to…:** each card's menu lists the other columns; picking one puts the card at the end of that column and keeps focus on it. It's the way to move a card with one tap or click (WCAG 2.5.7).
 - A narrow board scrolls sideways in its own box, so the page doesn't.
 
@@ -63,8 +64,8 @@ Drawn from the `Default` story.
 
 ```tsx
 type Task = { id: string; title: string };
-{state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" onClick={load}>Retry</Button>}>The board didn't load.</Alert>
-  : <Kanban aria-label="Sprint 42" columns={state === 'loading' ? STAGES : columns} loading={state === 'loading'} loadingLabel="Loading tasks"
+{state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={load}>Retry</Button>}>The board didn't load.</Alert>
+  : <Kanban aria-label="Sprint 42" dragFrom="item" columns={state === 'loading' ? STAGES : columns} loading={state === 'loading'} loadingLabel="Loading tasks"
       getKey={(t: Task) => t.id} getLabel={(t: Task) => t.title} renderCard={(t: Task) => t.title} onMove={setColumns} />}
 ```
 
@@ -92,7 +93,8 @@ type Task = { id: string; title: string };
 | ↑ ↓ | Moves the picked-up card within its column |
 | ← → | Moves it to the column before or after (mirrored right to left) |
 | Home, End | To the top or bottom of its column |
-| Escape, Tab | Puts it back where it was |
+| Tab, or a click elsewhere | Drops it where it stands and goes on |
+| Escape | Puts it back where it was |
 
 ## Props
 
@@ -103,6 +105,7 @@ type Task = { id: string; title: string };
 | `getLabel` | `(item: T) => string` | | Required. The card's name in words. |
 | `renderCard` | `(item: T, state) => ReactNode` | | Required. What the card shows; `state` has `column`, `index` and `dragging`. |
 | `onMove` | `(columns, move) => void` | | Required. The new columns and the move, when a card is dropped somewhere new. |
+| `dragFrom` | `'handle' \| 'item'` | `'handle'` | What the mouse drags by: the handle, or anywhere on the card too. Touch keeps to the handle. |
 | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | The column headings' level. |
 | `disabled` | `boolean` | `false` | Shows the cards without handles or menus. |
 | `loading` | `boolean` | `false` | Its cards are loading: sets `aria-busy`, and while no column has cards yet, each shows two placeholder cards and no count. |

@@ -313,14 +313,14 @@ describe('InlineEdit', () => {
     expect(out).toEqual(['sm 24 24 0', 'md 32 32 0', 'lg 44 44 0']);
   });
 
-  test('contrast: the text and placeholder keep 4.5:1 on the page and on the hover background, in every theme', async () => {
+  test('contrast: the text keeps 4.5:1 and the placeholder 3:1, as in an Input, on the page and on the hover background, in every theme', async () => {
     await render(<Box><InlineEdit id="c" label="Name" defaultValue="Apollo" /><InlineEdit id="cp" label="Name" placeholder="Add a name" /><div id="hover-bg" style={{ background: 'var(--fill-secondary)' }} /></Box>);
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined)));
       const page = css(root('c').parentElement).backgroundColor, hover = css(document.getElementById('hover-bg')).backgroundColor;
-      for (const [id, need] of [['c', 4.5], ['cp', 4.5]] as const) {
+      for (const [id, need] of [['c', 4.5], ['cp', 3]] as const) {
         const fg = css(view(id).querySelector(TEXT)).color;
         { const r = contrast(fg, page); if (r < need) low.push(`${th} ${id} on page ${r.toFixed(2)}`); }
         // Under the pointer the placeholder steps to text-muted-shaded, read from the hovered button itself.

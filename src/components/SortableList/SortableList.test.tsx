@@ -14,9 +14,9 @@ const handle = (name: string) => document.querySelector(`#sl button[aria-label$=
 const announcer = () => document.querySelector<HTMLElement>('[data-srp-announcer]');
 const said = (text: string | RegExp) => expect.poll(() => announcer()?.textContent || '', { timeout: 3000 }).toMatch(text);
 
-function List({ moves, disabled }: { moves?: Array<{ from: number; to: number }>; disabled?: boolean }) {
+function List({ moves, disabled, dragFrom }: { moves?: Array<{ from: number; to: number }>; disabled?: boolean; dragFrom?: 'handle' | 'item' }) {
   const [items, setItems] = React.useState(ITEMS);
-  return <div style={{ width: '320px' }}><SortableList id="sl" aria-label="Missions" items={items} getKey={(i) => i.id} getLabel={(i) => i.name} disabled={disabled}
+  return <div style={{ width: '320px' }}><SortableList id="sl" aria-label="Missions" items={items} getKey={(i) => i.id} getLabel={(i) => i.name} disabled={disabled} dragFrom={dragFrom}
     renderItem={(i, s) => <span data-index={s.index} data-dragging={s.dragging || undefined}>{i.name}</span>}
     onReorder={(next, m) => { moves?.push({ from: m.from, to: m.to }); setItems(next); }} /><button id="after">After</button></div>;
 }
@@ -128,18 +128,79 @@ describe('SortableList', () => {
     await said('Dropped Apollo at position 2 of 2.');
   });
 
-  test('Tab or a click elsewhere while an item is picked up puts it back', async () => {
+  test('Tab or a click elsewhere while an item is picked up drops it where it stands; only Escape puts it back', async () => {
     const moves: Array<{ from: number; to: number }> = [];
     await render(<List moves={moves} />);
     handle('Apollo').focus();
     await userEvent.keyboard(' {ArrowDown}');
     await userEvent.tab();
-    expect([names(), moves, handle('Apollo').getAttribute('aria-pressed')]).toEqual([['Apollo', 'Gemini', 'Mercury', 'Artemis'], [], 'false']);
+    expect([names(), moves, handle('Apollo').getAttribute('aria-pressed')]).toEqual([['Gemini', 'Apollo', 'Mercury', 'Artemis'], [{ from: 0, to: 1 }], 'false']);
+    // Tab went on from its new place: to the next row's handle.
+    expect(document.activeElement).toBe(handle('Mercury'));
     handle('Apollo').focus();
     await userEvent.keyboard(' {ArrowDown}');
     await userEvent.click(document.getElementById('after')!);
-    await expect.poll(() => names()).toEqual(['Apollo', 'Gemini', 'Mercury', 'Artemis']);
-    expect(moves).toEqual([]);
+    await said('Dropped Apollo at position 3 of 4.');
+    expect([names(), moves.at(-1)]).toEqual([['Gemini', 'Mercury', 'Apollo', 'Artemis'], { from: 1, to: 2 }]);
+  });
+
+  // A mouse (or a finger) pressed on el and moved down by dy, in steps.
+  const pull = async (el: Element, dy: number, pointerType = 'mouse', then?: () => void) => {
+    const b = el.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2;
+    const at = (type: string, to: number, target: EventTarget = window) => target.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, button: 0, pointerId: 21, pointerType, clientX: x, clientY: to }));
+    at('pointerdown', y, el);
+    for (let i = 1; i <= 4; i++) { at('pointermove', y + dy * i / 4); await new Promise((r) => requestAnimationFrame(r)); }
+    if (then) then();
+    at('pointerup', y + dy);
+    (document.elementFromPoint(x, y + dy) || el).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+  };
+
+  test('dragFrom="item": the mouse drags a row by its text as well as its handle; touch, and the default, only by the handle; a plain click changes nothing', async () => {
+    const moves: Array<{ from: number; to: number }> = [];
+    const { rerender } = await render(<List moves={moves} dragFrom="item" />);
+    const text = (name: string) => handle(name).closest('li')!.querySelector('span[data-index]')!;
+    const step = handle('Gemini').getBoundingClientRect().top - handle('Apollo').getBoundingClientRect().top;
+    await pull(text('Apollo'), step + 4);
+    await expect.poll(() => names()).toEqual(['Gemini', 'Apollo', 'Mercury', 'Artemis']);
+    await pull(handle('Apollo'), step + 4);
+    await expect.poll(() => names()).toEqual(['Gemini', 'Mercury', 'Apollo', 'Artemis']);
+    await pull(text('Gemini'), step + 4, 'touch');
+    await userEvent.click(text('Gemini'));
+    expect([names(), moves.length, handle('Gemini').getAttribute('aria-pressed')]).toEqual([['Gemini', 'Mercury', 'Apollo', 'Artemis'], 2, 'false']);
+    await rerender(<List moves={moves} />);
+    await pull(text('Gemini'), step + 4);
+    expect(moves.length).toBe(2);
+  });
+
+  test('dragFrom="item": a button, a link or a field in a row keeps its press; the click a drag ends in presses nothing', async () => {
+    const pressed: string[] = [], moves: number[] = [];
+    function Rows() {
+      const [items, setItems] = React.useState(ITEMS);
+      return <SortableList id="sl" aria-label="Missions" dragFrom="item" items={items} getKey={(i) => i.id} getLabel={(i) => i.name} onReorder={(next, m) => { moves.push(m.to); setItems(next); }}
+        renderItem={(i) => <div onClick={() => pressed.push('row')}><b>{i.name}</b> <button type="button" onClick={(e) => { e.stopPropagation(); pressed.push('Open'); }}>Open</button> <a href="#x">Link</a> <input aria-label={'Note ' + i.name} /></div>} />;
+    }
+    await render(<Rows />);
+    const li = handle('Apollo').closest('li')!;
+    for (const el of li.querySelectorAll('div > button, a, input')) await pull(el, 60);
+    expect([moves, li.hasAttribute('data-dragging')]).toEqual([[], false]);
+    pressed.length = 0;
+    await pull(li.querySelector('b')!, 60);
+    expect([moves, pressed]).toEqual([[1], []]);
+    await userEvent.click(li.querySelector('b')!);
+    expect(pressed).toEqual(['row']);
+  });
+
+  test('the closed hand shows only while the pointer carries a row, not on one picked up with a click; dragFrom="item" shows the open hand over the row', async () => {
+    await render(<List dragFrom="item" />);
+    const li = handle('Apollo').closest('li')!, hands = () => [css(li).cursor, css(handle('Apollo')).cursor, css(li.parentElement).cursor];
+    expect(hands()).toEqual(['grab', 'grab', 'auto']);
+    await userEvent.click(handle('Apollo'));
+    await expect.poll(() => handle('Apollo').getAttribute('aria-pressed')).toBe('true');
+    expect(hands()).toEqual(['grab', 'grab', 'auto']);
+    await userEvent.keyboard('{Escape}');
+    let held: string[] = [];
+    await pull(handle('Apollo'), 40, 'mouse', () => { held = hands(); });
+    expect(held).toEqual(['grabbing', 'grabbing', 'grabbing']);
   });
 
   test('pointer: dragging a handle moves the row under the pointer, the others make room, and dropping reports the move', async () => {
@@ -262,7 +323,7 @@ describe('SortableList', () => {
     expect([names(), moves.at(-1), handle('Artemis').getAttribute('aria-pressed')]).toEqual([['Mercury', 'Gemini', 'Apollo', 'Artemis'], { from: 0, to: 1 }, 'false']);
   });
 
-  test('a slow press on another row\'s handle still drops there: focus moving to it on the press doesn\'t cancel first', async () => {
+  test('a slow press on another row\'s handle still drops there: focus moving to it on the press doesn\'t drop it first', async () => {
     const moves: Array<{ from: number; to: number }> = [];
     await render(<List moves={moves} />);
     await userEvent.click(handle('Apollo'));

@@ -174,14 +174,15 @@ describe('List', () => {
     await userEvent.hover(document.body, { position: { x: 880, y: 680 } });
   });
 
-  test('an Avatar in a selected row steps its fill up to secondary-hover, so it stays apart from the shade; a plain row keeps secondary', async () => {
+  test('an Avatar keeps its color in a selected row, resting and hovered', async () => {
     await render(<List aria-label="People">
       <ListItem id="ap" title="Ada Lovelace" leading={<Avatar id="avp" name="Ada Lovelace" size="sm" />} />
       <ListItem id="as" href="#grace" title="Grace Hopper" selected leading={<Avatar id="avs" name="Grace Hopper" size="sm" />} />
     </List>);
     const fill = (id: string) => css(el(id).firstElementChild).backgroundColor;   // the Avatar's frame
-    expect([fill('avp'), fill('avs')]).toEqual([bg('var(--fill-secondary)'), bg('var(--fill)')]);
-    expect(fill('avs')).not.toBe(css(el('as')).backgroundColor);
+    expect([fill('avp'), fill('avs')]).toEqual([bg('var(--fill-secondary)'), bg('var(--fill-secondary)')]);
+    await userEvent.hover(el('as'));
+    expect(fill('avs')).toBe(bg('var(--fill-secondary)'));
   });
 
   test('linkProps\' aria-current wins over selected\'s "true", so a nav list can mark the current page (GF3)', async () => {

@@ -64,7 +64,7 @@ While the pointer is over a category or a point has focus, a tooltip beside it l
 - **Failed:** in place of the Chart, a danger [Alert](../Alert/README.md) that says what didn't load and offers Retry in `actions`. It's `role="alert"`, so the failure is heard as it appears. On Retry, go back to loading.
 
 ```tsx
-{state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" onClick={load}>Retry</Button>}>Visitors didn't load.</Alert>
+{state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={load}>Retry</Button>}>Visitors didn't load.</Alert>
   : state === 'loaded' && !months.length ? <EmptyState size="sm" title="No visitors yet" />
   : <Chart title="Visitors" loading={state === 'loading'} loadingLabel="Loading visitors"
       categories={months} series={[{ name: "Visitors", values: visits }]} />}

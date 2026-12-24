@@ -16,6 +16,7 @@ const ARGS: Record<string, unknown[]> = {
   clearValue: ['Email'],
   colorName: ['blue', 'dark'],
   contrast: ['4.5'],
+  dateFieldHint: ['Day, month, year', '27 3 2007'],
   dateFieldError: ['not-real', 'February 2026', 28],
   statusDay: ['Nov 3, 2026', 'Degraded'],
   statusSummary: ['99.8%', 90, 2],
@@ -56,7 +57,7 @@ function said(set: Record<string, unknown>): Record<string, string> {
 }
 // Words that are the same in both languages. "Slide" and "Format" are the usual loanwords in Indonesian, and
 // Indonesian writes PDF, Audio and Video too (Attachment's kinds). cascadePath and statusDay only join what they're given.
-const SAME = new Set(['menu', 'ok', 'hexCode', 'sliderMinimum', 'slideRole', 'formatHint', 'attachmentPdf', 'attachmentAudio', 'attachmentVideo', 'attachmentOther', 'cascadePath', 'agendaView', 'statusDay']);
+const SAME = new Set(['menu', 'dateFieldPlaceholders', 'ok', 'hexCode', 'sliderMinimum', 'slideRole', 'formatHint', 'attachmentPdf', 'attachmentAudio', 'attachmentVideo', 'attachmentOther', 'cascadePath', 'agendaView', 'statusDay']);
 // English labels left empty on purpose: invalidValue's "" keeps the browser's own message, already in its user's language.
 const EMPTY_IN_EN = new Set(['invalidValue']);
 

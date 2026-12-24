@@ -54,8 +54,8 @@
       },
       "chip-open": {
         "$type": "color",
-        "$value": "{color.fill}",
-        "$description": "A chip's fill while held and while its editor is open (its text keeps 4.5:1 on it).",
+        "$value": "{color.fill-secondary}",
+        "$description": "A chip whose editor is open: the hover fill, kept while it's open.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--filter-bar-chip-open"
@@ -69,6 +69,16 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--filter-bar-focus-ring"
+          }
+        }
+      },
+      "chip-bg-pressed": {
+        "$type": "color",
+        "$value": "{color.fill}",
+        "$description": "A chip while it's held down, one step past hover.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--filter-bar-chip-bg-pressed"
           }
         }
       }

@@ -254,21 +254,27 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
   }, [locale]);
   const labelledBy = props['aria-labelledby'] || (props['aria-label'] ? undefined : fieldLabel);
   const label = { day: L.dateFieldDay, month: L.dateFieldMonth, year: L.dateFieldYear };
+  const [day = '', month = '', year = ''] = L.dateFieldPlaceholders.split(' ');
+  const placeholder = { day, month, year };
+  // The line under the boxes: their order in words, then a date written in it. Its day is over 12, so it shows which
+  // box is which.
+  const hintId = base + '-hint', select = props.monthInput === 'select';
+  const sample = { day: '27', month: select ? months[2]?.label : '3', year: '2007' };
+  const hint = L.dateFieldHint(order.map((k, i) => (i ? label[k].toLocaleLowerCase(locale) : label[k])).join(', '), order.map((k) => sample[k]).join('\u00a0'));   // the example stays on one line
   return (
     <div {...rest} ref={(n) => { root.current = n; delegateFocus(n, firstBox); setRef(ref, n); nameRef(n); }} role="group"
-      aria-labelledby={labelledBy} aria-describedby={cn(props['aria-describedby'], said && errorId) || undefined}
+      aria-labelledby={labelledBy} aria-describedby={cn(hintId, props['aria-describedby'], said && errorId)}
       onBlur={(e) => { props.onBlur?.(e); if (!(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) && (parts.day || parts.month || parts.year)) check(); }}
       className={cn('srp-date-field', disabled && 'srp-date-field--disabled', props.className)} data-disabled={disabled ? '' : undefined} data-component="date-field">
       <FieldContext.Provider value={null}>
         {order.map((k) => (
           <div key={k} className={cn('srp-date-field__part', 'srp-date-field__part--' + k)}>
-            <label className="srp-date-field__label" htmlFor={`${base}-${k}`}>{label[k]}</label>
-            {k === 'month' && props.monthInput === 'select'
-              ? <Select id={`${base}-${k}`} className="srp-date-field__input srp-date-field__input--select" size={props.size} options={months} placeholder={L.dateFieldMonth}
+            {k === 'month' && select
+              ? <Select id={`${base}-${k}`} aria-label={label[k]} className="srp-date-field__input srp-date-field__input--select" size={props.size} options={months} placeholder={L.dateFieldMonth}
                 autoComplete={props.autoComplete === 'bday' ? 'bday-month' : 'off'} value={parts.month} disabled={disabled} readOnly={props.readOnly} required={k === order[0] && required} onInvalid={k === order[0] ? onInvalid : undefined}
                 invalid={marked.includes(k) || undefined} aria-required={ariaRequired} aria-describedby={marked.includes(k) ? pointAt : undefined} aria-errormessage={marked.includes(k) ? pointAt : undefined}
                 onChange={(e) => change({ ...parts, month: e.target.value }, 'type')} />
-              : <Input id={`${base}-${k}`} className="srp-date-field__input" size={props.size} inputMode="numeric" spellCheck={false}
+              : <Input id={`${base}-${k}`} aria-label={label[k]} placeholder={placeholder[k]} className="srp-date-field__input" size={props.size} inputMode="numeric" spellCheck={false}
                 autoComplete={props.autoComplete === 'bday' ? `bday-${k}` : 'off'} maxLength={k === 'year' ? 4 : 2}
                 value={parts[k]} disabled={disabled} readOnly={props.readOnly} invalid={marked.includes(k) || undefined}
                 aria-required={ariaRequired} aria-describedby={marked.includes(k) ? pointAt : undefined} aria-errormessage={marked.includes(k) ? pointAt : undefined}
@@ -281,6 +287,7 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
           </div>
         ))}
       </FieldContext.Provider>
+      <div className="srp-date-field__hint" id={hintId}>{hint}</div>
       {said ? <div className="srp-date-field__error"><Icon icon={icons.Error} className="srp-date-field__error-icon" /><span id={errorId}>{said}</span></div> : null}
       {props.name ? <input type="hidden" name={props.name} form={props.form} value={now.value} disabled={disabled} /> : null}
     </div>
@@ -288,7 +295,8 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
 }
 
 /* DateField: a date people know by heart or copy from a document (a date of birth, a passport's expiry), as three
-   labeled boxes, Day, Month and Year, in the locale's order, under one name: GOV.UK's date input. Typing is free:
+   boxes, Day, Month and Year, in the locale's order, under one name, as GOV.UK's date input is. Each box shows what it
+   takes (DD, MM, YYYY), and a line under them says the order and gives an example. Typing is free:
    nothing is blocked or moved on its own, so a mistake can be read and fixed. A separator (/ . - or a space) typed
    after a number moves to the next box, and a whole date pasted into any box fills all three. The root is a group
    named by the Field's label and described by its hint and error; the boxes are numeric text fields (not

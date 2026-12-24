@@ -83,7 +83,7 @@ describe('CascadeSelect', () => {
     expect(lists().map((l) => document.getElementById(l.getAttribute('aria-labelledby')!)!.textContent)).toEqual(['Level ١', 'Level ٢', 'Level ٣']);
   });
 
-  test('a click opens a dialog named like the field, with a listbox per level of the chosen path, named by levels; the chosen options are highlighted and the last one has focus', async () => {
+  test('a click opens a dialog named like the field, with a listbox per level of the chosen path, named by levels; the chosen options are selected and the last one has focus', async () => {
     await render(<CascadeSelect aria-label="Wilayah" options={regions} levels={levels} defaultValue={['jabar', 'bandung', 'coblong']} />);
     await userEvent.click(button());
     expect(button().getAttribute('aria-expanded')).toBe('true');
@@ -100,9 +100,11 @@ describe('CascadeSelect', () => {
     await render(<CascadeSelect aria-label="Wilayah" options={regions} levels={levels} onValueChange={(v) => changes.push(v)} />);
     button().focus();
     await userEvent.keyboard('{ArrowDown}');
-    await until(() => document.activeElement === lists()[0]);
+    // Nothing chosen: focus goes to the first option, not to the column, so no ring is drawn round it.
+    await until(() => focused() === 'Jawa Barat');
+    expect([css(document.activeElement).outlineStyle, css(document.activeElement).backgroundColor]).toEqual(['none', color('var(--fill-secondary)')]);
     await userEvent.keyboard('{ArrowDown}');
-    expect(focused()).toBe('Jawa Barat');
+    expect(focused()).toBe('Jawa Tengah');
     await userEvent.keyboard('{End}');
     expect(focused()).toBe('Bali');   // Papua is disabled
     await userEvent.keyboard('{Home}{ArrowRight}');
@@ -124,11 +126,11 @@ describe('CascadeSelect', () => {
     await render(<CascadeSelect aria-label="Wilayah" options={regions} onValueChange={(v) => changes.push(v)} />);
     button().focus();
     await userEvent.keyboard('{ArrowUp}');
-    await until(() => document.activeElement === lists()[0]);
+    await until(() => focused() === 'Jawa Barat');
     await userEvent.keyboard('{Escape}');
     await until(() => document.activeElement === button());
     await userEvent.keyboard('{Space}');
-    await until(() => document.activeElement === lists()[0]);
+    await until(() => focused() === 'Jawa Barat');
     await userEvent.keyboard('{End}{ArrowUp}');
     expect(focused()).toBe('Jawa Timur');   // up from Bali
     await userEvent.keyboard('{ArrowRight}');
@@ -258,6 +260,39 @@ describe('CascadeSelect', () => {
     expect([css(on).backgroundColor !== 'rgba(0, 0, 0, 0)', bar]).toEqual([true, 0]);
   });
 
+  test('the chosen path stays tinted while another is looked at, which is gray; the tint deepens with focus, with no outline', async () => {
+    await render(<CascadeSelect aria-label="Wilayah" options={regions} defaultValue={['jabar', 'bandung', 'coblong']} />);
+    button().focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await until(() => focused() === 'Coblong');
+    const option = (label: string) => page.getByRole('option', { name: label, exact: true }).element() as HTMLElement;
+    const tint = color('var(--accent-subtle)'), gray = color('var(--fill-secondary)');
+    // With focus: the tint, once more over itself, and no outline (forced colors draw one).
+    expect([css(option('Coblong')).backgroundColor, css(option('Coblong')).backgroundImage.startsWith('linear-gradient'), css(option('Coblong')).outlineStyle]).toEqual([tint, true, 'none']);
+    expect([css(option('Jawa Barat')).backgroundColor, css(option('Jawa Barat')).backgroundImage]).toEqual([tint, 'none']);
+    await userEvent.click(option('Jawa Tengah'));
+    await until(() => !!page.getByRole('option', { name: 'Kota Semarang' }).query());
+    await userEvent.hover(button());
+    expect([css(option('Jawa Barat')).backgroundColor, css(option('Jawa Tengah')).backgroundColor]).toEqual([tint, gray]);
+    expect([...panel().querySelectorAll('[aria-selected=true]')].map((o) => o.textContent)).toEqual(['Jawa Barat']);
+    await userEvent.click(option('Kota Semarang'));
+    await userEvent.click(option('Tembalang'));
+    await userEvent.click(button());
+    expect([...panel().querySelectorAll('[aria-selected=true]')].map((o) => o.textContent)).toEqual(['Jawa Tengah', 'Kota Semarang', 'Tembalang']);
+  });
+
+  test('the panel is spaced as Combobox\'s list: 32px rows 4px in from the edges, their corners inside the panel\'s, names in line with the rows\' text, lines between columns full height', async () => {
+    await render(<CascadeSelect aria-label="Wilayah" options={regions} levels={levels} defaultValue={['jabar', 'bandung', 'coblong']} />);
+    await userEvent.click(button());
+    await settle();
+    const p = panel().getBoundingClientRect(), row = panel().querySelector<HTMLElement>('[role=option]')!, r = row.getBoundingClientRect();
+    const col = lists()[1]!.parentElement!, words = document.createRange(); words.selectNodeContents(lists()[0]!.previousElementSibling!);
+    const label = row.firstElementChild!.getBoundingClientRect();
+    expect([r.height, r.left - p.left, css(row).paddingInlineStart, css(row).borderRadius]).toEqual([32, 5, '8px', '3px']);
+    expect(Math.round(words.getBoundingClientRect().left - label.left)).toBe(0);
+    expect([col.getBoundingClientRect().height, css(col).borderInlineStartWidth]).toEqual([p.height - 2, '1px']);
+  });
+
   test('hover: the edge darkens from border to border-strong (cascade-select-border-hover), with no fill laid over it; invalid keeps its danger edge', async () => {
     await render(<><CascadeSelect aria-label="Wilayah" options={regions} /><CascadeSelect aria-label="Salah" invalid options={regions} /></>);
     const [ok, bad] = [...document.querySelectorAll<HTMLButtonElement>('[role=combobox]')] as [HTMLButtonElement, HTMLButtonElement];
@@ -353,17 +388,17 @@ describe('CascadeSelect', () => {
     expect(size).toBe(css(shown()[0]!.querySelector('[role=option] svg')).fontSize);
   });
 
-  test('contrast in every theme: text and placeholder 4.5:1 on the field, chevron 3:1, the soft border 1.3:1; option text, level names and notes 4.5:1 on the panel and on the highlight; the check 3:1', () => {
+  test('contrast in every theme: text 4.5:1 on the field, placeholder and chevron 3:1, the soft border 1.3:1; option text, level names and notes 4.5:1 on the panel and on the highlight; the check 3:1', () => {
     expect(lowContrast([
       ['text', 'var(--fg)', 'var(--fill-quaternary)', 4.5],
-      ['placeholder', 'var(--fg-secondary)', 'var(--fill-quaternary)', 4.5],
+      ['placeholder, a step back from a value as in Input', 'var(--fg-tertiary)', 'var(--fill-quaternary)', 3],
       ['chevron', 'var(--fg-tertiary)', 'var(--fill-quaternary)', 3],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border)', 'var(--fill-quaternary)', 1.3],
       ['border on page, soft by design: under 3:1 on purpose, held to 1.3:1', 'var(--border)', 'var(--bg-raised)', 1.3],
       ['option', 'var(--fg)', 'var(--bg-raised)', 4.5],
       ['level', 'var(--fg-secondary)', 'var(--bg-raised)', 4.5],
       ['highlighted', 'var(--fg)', 'var(--accent-subtle)', 4.5],
-      ['hovered', 'var(--fg)', 'var(--bg-sunken)', 4.5],
+      ['hovered', 'var(--fg)', 'var(--fill-secondary)', 4.5],
       ['check', 'var(--fg-accent)', 'var(--bg-raised)', 3],
       ['focus', 'var(--srp-focus-ring, var(--fg-accent))', 'var(--bg-raised)', 3],
     ])).toEqual([]);
@@ -418,7 +453,7 @@ describe('CascadeSelect: Enter on a parent (Audit 5 CMP-09)', () => {
     await render(<CascadeSelect aria-label="Wilayah" options={regions} levels={levels} />);
     button().focus();
     await userEvent.keyboard('{ArrowDown}');
-    await until(() => document.activeElement === lists()[0]);
+    await until(() => focused() === 'Jawa Barat');
     await userEvent.keyboard('{Home}{Enter}');
     await until(() => focused() === 'Kota Bandung');
     expect(lists().length).toBe(3);
@@ -445,7 +480,7 @@ describe('CascadeSelect: the 18 December audit and bug hunt', () => {
     button().focus();
     await userEvent.keyboard('{ArrowDown}');
     await until(() => panel().contains(document.activeElement));
-    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await userEvent.keyboard('{Enter}');
     await until(() => !!answer);
     expect(panel().contains(document.activeElement)).toBe(true);
     answer.no();
@@ -456,7 +491,7 @@ describe('CascadeSelect: the 18 December audit and bug hunt', () => {
     await userEvent.keyboard('{ArrowDown}');
     await until(() => panel().contains(document.activeElement));
     answer = undefined!;
-    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await userEvent.keyboard('{Enter}');
     await until(() => !!answer);
     answer.ok([]);
     await until(() => focused() === 'Area A');
@@ -500,7 +535,7 @@ describe('CascadeSelect: the 18 December audit and bug hunt', () => {
     await render(<CascadeSelect aria-label="Wilayah" options={regions} />);
     button().focus();
     await userEvent.keyboard('{ArrowUp}');
-    await until(() => document.activeElement === lists()[0]);
+    await until(() => focused() === 'Jawa Barat');
     await userEvent.keyboard('{ArrowUp}');
     expect(focused()).toBe('Bali');
   });
