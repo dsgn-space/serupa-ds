@@ -112,3 +112,17 @@ describe('Patterns/Return request', () => {
     await expect.poll(() => screen.getByRole('link', { name: 'Choose why you’re returning it.' }).elements().map((e) => e.getAttribute('href'))).toEqual(['#reason-i1']);
   });
 });
+
+describe('ReturnRequest: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Start return twice starts once', async () => {
+    const onSend = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<ReturnRequest onSend={onSend} />);
+    await screen.getByRole('checkbox', { name: /Canvas tote/ }).click();
+    await screen.getByRole('combobox', { name: /Canvas tote/ }).selectOptions('looks');
+    twice(screen.getByRole('button', { name: 'Start return' }));
+    await expect.poll(() => onSend.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSend).toHaveBeenCalledTimes(1);
+  });
+});

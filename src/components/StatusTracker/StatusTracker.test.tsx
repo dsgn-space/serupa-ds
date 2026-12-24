@@ -192,6 +192,106 @@ describe('StatusTracker', () => {
   });
 });
 
+describe('StatusTracker (bug hunt, 23 December)', () => {
+  describe('StatusTracker — Pressing Escape while a day caption is shown does not stop Escape from reaching outer listeners', () => {
+    function sampleDays(count = 90): StatusDay[] {
+      const end = new Date(2026, 10, 6);
+      return Array.from({ length: count }, (_, i) => {
+        const date = new Date(end.getFullYear(), end.getMonth(), end.getDate() - (count - 1 - i));
+        const state: StatusState = i < 5 ? 'none' : i === 20 || i === 61 ? 'degraded' : i === 47 ? 'down' : 'up';
+        return { date, state, note: state === 'down' ? 'Outage, 42 minutes' : state === 'degraded' ? 'Slow responses' : undefined };
+      });
+    }
+
+    const Days = (props: Partial<React.ComponentProps<typeof StatusTracker>>) => <SerupaProvider locale="en-US"><div style={{ width: '600px' }}><StatusTracker id="st" label="API" days={sampleDays()} {...props} /></div></SerupaProvider>;
+    const bar = (i: number) => page.getByRole('list', { name: 'API' }).element().children[i] as HTMLElement;
+
+    test('Escape while caption is shown stops Escape from reaching an outer listener', async () => {
+      const outer = vi.fn();
+      await render(<div onKeyDown={(e) => { if (e.key === 'Escape') outer(e.defaultPrevented); }}><Days /></div>);
+      bar(47).focus();
+      await expect.element(page.getByText('Sep 25, 2026: Down. Outage, 42 minutes', { exact: true })).toBeVisible();
+      await userEvent.keyboard('{Escape}');
+      expect(outer).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('StatusTracker — summary="" and summary={false} render empty <p class="srp-status-tracker__summary"> elements', () => {
+    function sampleDays(count = 90): StatusDay[] {
+      const end = new Date(2026, 10, 6);
+      return Array.from({ length: count }, (_, i) => {
+        const date = new Date(end.getFullYear(), end.getMonth(), end.getDate() - (count - 1 - i));
+        const state: StatusState = i < 5 ? 'none' : i === 20 || i === 61 ? 'degraded' : i === 47 ? 'down' : 'up';
+        return { date, state, note: state === 'down' ? 'Outage, 42 minutes' : state === 'degraded' ? 'Slow responses' : undefined };
+      });
+    }
+
+    const Days = (props: Partial<React.ComponentProps<typeof StatusTracker>>) => <SerupaProvider locale="en-US"><div style={{ width: '600px' }}><StatusTracker id="st" label="API" days={sampleDays()} {...props} /></div></SerupaProvider>;
+    const root = () => document.getElementById('st')!;
+
+    test('summary="" and summary={false} render no empty summary element', async () => {
+      const r = await render(<Days summary="" />);
+      const empty = root().querySelector('p');
+      await r.rerender(<Days summary={false} />);
+      const falseEl = root().querySelector('p');
+      expect([empty, falseEl]).toEqual([null, null]);
+    });
+  });
+
+  describe('StatusTracker — Empty days={[]} claims "100% up over 0 days, no incidents"', () => {
+    const root = () => document.getElementById('st')!;
+
+    test('empty days does not claim 100% up over 0 days', async () => {
+      await render(<SerupaProvider locale="en-US"><StatusTracker id="st" label="API" days={[]} /></SerupaProvider>);
+      expect(root().textContent).not.toContain('100% up over 0 days');
+    });
+  });
+
+  describe('StatusTracker — 2000 days with 1 down day rounds 99.95% to "100% up over 2000 days, 1 incident"', () => {
+    function sampleDays(count = 90): StatusDay[] {
+      const end = new Date(2026, 10, 6);
+      return Array.from({ length: count }, (_, i) => {
+        const date = new Date(end.getFullYear(), end.getMonth(), end.getDate() - (count - 1 - i));
+        const state: StatusState = i < 5 ? 'none' : i === 20 || i === 61 ? 'degraded' : i === 47 ? 'down' : 'up';
+        return { date, state, note: state === 'down' ? 'Outage, 42 minutes' : state === 'degraded' ? 'Slow responses' : undefined };
+      });
+    }
+
+    const root = () => document.getElementById('st')!;
+
+    test('2000 days with 1 down day does not claim 100% up', async () => {
+      const days: StatusDay[] = sampleDays(2000).map((d, i) => ({ ...d, state: (i === 500 ? 'down' : 'up'), note: i === 500 ? 'Down' : undefined }));
+      await render(<SerupaProvider locale="en-US"><StatusTracker id="st" label="API" days={days} /></SerupaProvider>);
+      expect(root().textContent).not.toContain('100%');
+    });
+  });
+
+  describe('StatusTracker — Unhovering another bar blanks the caption of a still-focused bar', () => {
+    function sampleDays(count = 90): StatusDay[] {
+      const end = new Date(2026, 10, 6);
+      return Array.from({ length: count }, (_, i) => {
+        const date = new Date(end.getFullYear(), end.getMonth(), end.getDate() - (count - 1 - i));
+        const state: StatusState = i < 5 ? 'none' : i === 20 || i === 61 ? 'degraded' : i === 47 ? 'down' : 'up';
+        return { date, state, note: state === 'down' ? 'Outage, 42 minutes' : state === 'degraded' ? 'Slow responses' : undefined };
+      });
+    }
+
+    const Days = (props: Partial<React.ComponentProps<typeof StatusTracker>>) => <SerupaProvider locale="en-US"><div style={{ width: '600px' }}><StatusTracker id="st" label="API" days={sampleDays()} {...props} /></div></SerupaProvider>;
+    const bar = (i: number) => page.getByRole('list', { name: 'API' }).element().children[i] as HTMLElement;
+    const root = () => document.getElementById('st')!;
+
+    test('unhovering another bar preserves the focused bar caption', async () => {
+      await render(<Days />);
+      bar(20).focus();
+      await expect.element(page.getByText('Aug 29, 2026: Degraded. Slow responses', { exact: true })).toBeVisible();
+      await userEvent.hover(bar(47));
+      await expect.element(page.getByText('Sep 25, 2026: Down. Outage, 42 minutes', { exact: true })).toBeVisible();
+      await userEvent.unhover(bar(47));
+      expect(root().querySelector('div[aria-hidden]')?.textContent).toBe('Aug 29, 2026: Degraded. Slow responses');
+    });
+  });
+});
+
 describe('rendered again by its parent', () => {
   type Fiber = { type?: { name?: string }; child?: Fiber | null; sibling?: Fiber | null; stateNode?: { current?: Fiber } };
   // React's own record of the first day's bar, as it stands now: the same object when the bar was left alone, the other

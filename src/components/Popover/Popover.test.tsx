@@ -560,3 +560,30 @@ describe('Popover sheet="mobile": the narrow-screen query (GR278)', () => {
   });
 });
 
+describe('Popover (bug hunt, 24 December)', () => {
+  describe('Popover — Controlled open={true} still pulls focus back to trigger when parent refuses close', () => {
+    const el = (id: string) => document.getElementById(id) as HTMLElement;
+    const panel = (tid: string) => el(tid).nextElementSibling as HTMLElement;
+
+    test('controlled open={true} keeps focus inside panel when parent refuses close on Escape or close()', async () => {
+      const onOpenChange = vi.fn();
+      let closeFn!: () => void;
+      const screen = await render(
+        <Popover title="Stay open" open={true} onOpenChange={onOpenChange} trigger={<Button id="tstay">Open</Button>}>
+          {(close) => {
+            closeFn = close;
+            return <input id="stay-input" aria-label="Note" />;
+          }}
+        </Popover>,
+      );
+      const input = screen.getByRole('textbox', { name: 'Note' }).element() as HTMLInputElement;
+      await expect.poll(() => document.activeElement === input).toBe(true);
+      await userEvent.keyboard('{Escape}');
+      expect(onOpenChange).toHaveBeenCalledWith(false, { reason: 'escape' });
+      expect(panel('tstay').contains(document.activeElement)).toBe(true);
+      closeFn();
+      expect(onOpenChange).toHaveBeenCalledWith(false, { reason: 'close' });
+      expect(panel('tstay').contains(document.activeElement)).toBe(true);
+    });
+  });
+});

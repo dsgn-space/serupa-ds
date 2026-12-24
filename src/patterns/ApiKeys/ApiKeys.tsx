@@ -123,6 +123,7 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
   const [nameProblem, setNameProblem] = React.useState<string | null>(null);
   const [createFailed, setCreateFailed] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [secret, setSecret] = React.useState<string | null>(null);
   // Each opening and closing of the dialog: a key that comes back after its dialog closed joins the list, but its
   // secret doesn't wait in the next dialog.
@@ -139,6 +140,8 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
     setCreateFailed(false);
     if (found) { document.getElementById('key-name')?.focus(); return; }
     const d: ApiKeyDraft = { name: draft.name.trim(), access: draft.access, expiresInDays: draft.expiry === 'never' ? null : Number(draft.expiry) };
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     const mine = opened.current;
     void Promise.resolve().then(() => (onCreate ? onCreate(d) : demoSecret)).then((s) => {
@@ -149,18 +152,21 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
       setSecret(s);
       // The form's button is gone: Copy, the one thing to do now, takes focus.
       requestAnimationFrame(() => document.getElementById('key-copy')?.focus());
-    }, () => setCreateFailed(true)).finally(() => setBusy(false));
+    }, () => setCreateFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   // Revoking: asks first, since whatever uses the key stops working at once.
   const [revoking, setRevoking] = React.useState<ApiKey | null>(null);
   const [revokeFailed, setRevokeFailed] = React.useState(false);
   const [revokeBusy, setRevokeBusy] = React.useState(false);
+  const revokeInFlight = React.useRef(false);
   // Opening the dialog forgets where the last revoke sent focus, so Keep it goes back to this key's Revoke.
   const askRevoke = (k: ApiKey | null) => { if (k) afterRevoke.current = null; setRevoking(k); setRevokeFailed(false); };
   const revoke = () => {
     const k = revoking;
     if (!k) return;
+    if (revokeInFlight.current) return;
+    revokeInFlight.current = true;
     setRevokeBusy(true);
     setRevokeFailed(false);
     void Promise.resolve().then(() => onRevoke?.(k.id)).then(() => {
@@ -169,7 +175,7 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
       setGone((g) => new Set(g).add(k.id));
       setRevoking(null);
       toast({ title: `Revoked ${k.name}`, tone: 'success' });
-    }, () => setRevokeFailed(true)).finally(() => setRevokeBusy(false));
+    }, () => setRevokeFailed(true)).finally(() => { revokeInFlight.current = false; setRevokeBusy(false); });
   };
 
   const date = (t: number | string) => <FormattedDate value={t} />;

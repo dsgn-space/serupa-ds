@@ -108,6 +108,8 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
   const [gone, setGone] = React.useState<ReadonlySet<string>>(new Set());
   const [sort, setSort] = React.useState<SavedSort>('newest');
   const [busy, setBusy] = React.useState<string | null>(null);
+  // What's being sent, per item: a second press before its button shows it's busy sends nothing.
+  const inFlight = React.useRef(new Set<string>());
   const heading = React.useRef<HTMLHeadingElement>(null);
   const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency });
   const shown = sortSaved(list.filter((i) => !gone.has(i.id)), sort);
@@ -127,12 +129,14 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
     });
   };
   const move = (item: SavedItem) => {
+    if (inFlight.current.has(item.id)) return;
+    inFlight.current.add(item.id);
     setBusy(item.id);
     void Promise.resolve().then(() => onMoveToCart?.(item.id)).then(() => {
       focusAfter(item);
       setList((l) => l.filter((i) => i.id !== item.id));
       toast({ title: `Moved ${item.name} to your cart`, tone: 'success' });
-    }, () => toast({ title: `Couldn’t move ${item.name} to your cart. Try again.`, tone: 'danger' })).finally(() => setBusy(null));
+    }, () => toast({ title: `Couldn’t move ${item.name} to your cart. Try again.`, tone: 'danger' })).finally(() => { inFlight.current.delete(item.id); setBusy(null); });
   };
 
   return (

@@ -224,18 +224,18 @@ It makes the brand's eleven shades, 50 to 950, from the color's hue, with the co
 
 The type scales and font families, named by role (`text-xl`, `font-semibold`, `tracking-tight`, `leading-relaxed`).
 
-**Families**
+### Families
 
 | Token | Font | Use |
 | --- | --- | --- |
 | `font-sans` | Inter | Default for UI and body text. |
 | `font-heading` | Unset: headings use `font-sans` | Your own face for headings: the display and heading roles, Heading, and Dialog and Drawer titles read it. |
 | `font-serif` | Georgia | Editorial or long-form accents. |
-| `font-mono` | The system's monospace: SF Mono, Menlo, Consolas or Liberation Mono | Code, IDs, tabular figures. A bare `<kbd>` uses `font-sans`, like `<Kbd>`. |
+| `font-mono` | The system's monospace: SF Mono, Menlo, Consolas or Liberation Mono | Code, IDs, tabular figures. A bare `<kbd>` uses `font-sans`, like `<Kbd>`, except inside Prose, where it's monospace like `<code>`. |
 
 **Your own heading face.** Set `--font-heading` to the face, or faces, to try first: `:root { --font-heading: "Fraunces"; }`. Name faces only, not a generic family such as `serif`: the language's sans stack follows it, so a character the face doesn't have, such as Japanese or Arabic text, still finds its Noto font. Body text stays in `font-sans`.
 
-Fonts ship with the system in `fonts/` and are declared by `tokens.css`: Inter (upright and italic, variable 100–900). Icons are SVGs, not a font. Nothing loads from another server. Georgia and Courier New are pre-installed on most computers.
+Fonts ship with the system in `fonts/` and are declared by `tokens.css`: Inter (upright and italic, variable 100–900). Icons are SVGs, not a font. Nothing loads from another server. Georgia, for `font-serif`, is pre-installed on most computers, and `font-mono` uses the system's own monospace.
 
 **Sizes**: each size carries its own line height. Both are tokens in the `fontSize` group (`var(--text-sm)`, `var(--text-sm--line-height)`) that the `text-*` classes and the components read. A `text-*` class sets only size and line height.
 
@@ -251,7 +251,7 @@ Fonts ship with the system in `fonts/` and are declared by `tokens.css`: Inter (
 | `text-2xl` | 24px | 32px |
 | `text-3xl` | 30px | 36px |
 | `text-4xl` | 36px | 40px |
-| `text-5xl` – `text-9xl` | 48, 60, 72, 96, 128px | 1 (tight) |
+| `text-5xl` – `text-9xl` | 48, 60, 72, 96, 128px | 1 (as `leading-none`) |
 
 **Type roles**: styles named for what the text is for, built from the same sizes, weights and tracking. Prefer a role to a size style: it carries the weight and tracking the system uses for that job, so a page title set with a class matches a `<Heading level={1}>`.
 
@@ -284,7 +284,7 @@ Each role is also a `font` shorthand token (`var(--text-type-label)`) and a typo
 | `font-medium` | Medium (500) | Buttons, labels, tabs, table headers, emphasis inside body text. |
 | `font-semibold` | Semibold (600) | Headings and titles at every size. |
 
-Reach for these first, and use only these in components. The other weights stay available for special cases such as marketing pages, display type or charts: `font-thin` (100), `font-extralight` (200), `font-light` (300), `font-bold` (700), `font-extrabold` (800) and `font-black` (900). Load Inter with the full range (`family=Inter:wght@100..900`), or just `400;500;600` on pages that only use the defaults.
+Reach for these first, and use only these in components. The other weights stay available for special cases such as marketing pages, display type or charts: `font-thin` (100), `font-extralight` (200), `font-light` (300), `font-bold` (700), `font-extrabold` (800) and `font-black` (900). The bundled Inter has every weight. If you load Inter from Google Fonts instead, ask for the full range (`family=Inter:wght@100..900`), or just `400;500;600` on pages that only use the defaults.
 
 **Tracking** `tracking-tighter` (-0.05em) to `tracking-widest` (0.1em); **leading** `leading-none` (1) to `leading-loose` (2), plus fixed `leading-3` to `leading-10` (12–40px).
 
@@ -345,7 +345,7 @@ Text rules of thumb:
 
 Icons are **Material Symbols**, **Rounded** style, **Fill** on, weight 400, plus custom icons drawn to the same rules. Use no other icon set or style. Each icon is an inline SVG, so there's nothing to load and nothing flashes.
 
-Use the `Icon` component (`<Icon name="delete" />`) or pass a name to Button (`startIcon="add"`, `icon="settings"`). Every Material Symbol works by name; find one on the Foundations › Icons page of the docs, which searches all of them and copies the name. You can also pass an icon imported from `@diki-stwn/serupa-ds/icons` (`icon={RocketLaunch}`). Details are in the Icon guidelines.
+Use the `Icon` component (`<Icon name="delete" />`) or pass a name to Button (`startIcon="add"`) or IconButton (`<IconButton icon="settings" label="Settings" />`). Every Material Symbol works by name; find one on the Foundations › Icons page of the docs, which searches all of them and copies the name. You can also pass an icon imported from `@diki-stwn/serupa-ds/icons` (`icon={RocketLaunch}`). Details are in the [Icon guidelines](../src/components/Icon/README.md).
 
 - **Sizes:** the `icon-size-*` tokens, `<Icon size="xs">` to `"xl"`: 14px (`sm` buttons, `text-xs`), 16px (`md` buttons, inline with `text-sm`), 20px (`lg` buttons, list rows, `text-base`), 24px (default, toolbars and navigation), 40px (empty states).
 - **Weight:** match the text beside the icon: weight 400 as drawn for regular and medium text, `weight="semibold"` or `weight="bold"` (the `icon-weight-*` tokens) next to semibold or bold text and headings.
@@ -383,7 +383,7 @@ Use the `Icon` component (`<Icon name="delete" />`) or pass a name to Button (`s
 
   The one exception is inside a marker too small for its usual icon: Stepper's error step shows `priority_high` in its circle, because `error` is itself a circle.
 
-**Custom icons.** For what Material Symbols doesn't have, draw your own on the same 24×24 grid, in one color, and put the SVGs in `assets/Icons/` (`serupa-sparkle.svg`). `node tools/icons/build.mjs` cleans them and builds them into the components, so `<Icon name="serupa-sparkle" />` and `startIcon="serupa-sparkle"` work with the same sizes, colors and accessibility as Material Symbols. The build refuses anything unsafe or off-system with the reason. Drawing rules and details are in the Icon guidelines.
+**Custom icons.** For what Material Symbols doesn't have, draw your own on the same 24×24 grid, in one color, and put the SVGs in `assets/Icons/` (`serupa-sparkle.svg`). `node tools/icons/build.mjs` cleans them and builds them into the components, so `<Icon name="serupa-sparkle" />` and `startIcon="serupa-sparkle"` work with the same sizes, colors and accessibility as Material Symbols. The build refuses anything unsafe or off-system with the reason. Drawing rules and details are in the [Icon guidelines](../src/components/Icon/README.md).
 
 ## Illustration style
 
@@ -438,7 +438,7 @@ The spacing scale, named `spacing-<step>`: 1 step = 4px (`spacing-4` = 16px = `p
 - Stay on the scale: `1` (4px), `2` (8px), `3` (12px), `4` (16px), `6` (24px), `8` (32px), `12` (48px) and `16` (64px) cover most layouts.
 - Spacing inside a group should be smaller than the spacing between groups.
 
-**Roles.** Ten steps have names for what they space, for layouts and your own components: `space-inline` (4px, an icon and its label), `space-related` (8px, the parts of one control, or items that belong together such as a label and its input), `space-content` (16px, the default padding and gap), `space-card` (20px, a card's padding), `space-row` (12px, the block padding of a table or list row), `space-item` (8px, the block padding of a denser row: a small table's, a data grid's cell, a sidebar item), `space-surface` (24px, the padding of a dialog, a drawer or a large card), `space-section` (32px, between the sections of a long-form page), `space-page` (24px, an app screen's page header, sections and cards) and `space-band` (64px, a long-form or marketing page's bands and its page header). The last three are the page rhythms in [Spacing rhythm](#page-layout).
+**Roles.** Ten steps have names for what they space, for layouts and your own components: `space-inline` (4px, an icon and its label), `space-related` (8px, the parts of one control, or items that belong together such as a label and its input), `space-content` (16px, the default padding and gap), `space-card` (20px, a card's padding), `space-row` (12px, the block padding of a table or list row), `space-item` (8px, the block padding of a denser row: a small table's, a data grid's cell, a sidebar item), `space-surface` (24px, the padding of a dialog, a drawer or a large card), `space-section` (32px, between the sections of a long-form page), `space-page` (24px, an app screen's page header, sections and cards) and `space-band` (64px, a long-form or marketing page's bands and its page header). The last three are the page rhythms in [Spacing rhythm](#spacing-rhythm).
 
 Dialog, Drawer and Card `padding="lg"` read `space-surface` for their padding; Popover, HoverCard, Tour and Accordion read `space-content`; Card reads `space-card`; Table and List rows read `space-row`; and small tables, DataGrid cells and Sidebar items read `space-item`. So setting a role on `:root` (or on a part of the page) makes them denser or roomier with it, and the compact density does exactly that. A component's own token still wins: `--dialog-padding` changes only dialogs. `space-inline`, `space-related`, `space-section`, `space-page` and `space-band` are names for your own layouts; no component reads them yet.
 
@@ -467,17 +467,17 @@ Rules of thumb:
 
 ## Corner radius
 
-The corner radius scale. `rounded-sm` is 4px; the 2px step is `rounded-xs`.
+The corner radius scale. `rounded-sm` is 4px; the 2px step is `rounded-xs`. The components take their corners from the roles below, not from these steps; the last column is where each step is used.
 
 | Token | Value | Use |
 | --- | --- | --- |
 | `rounded-none` | 0 | Square |
-| `rounded-xs` | 2px | Tags, small chips |
-| `rounded-sm` | 4px | Inputs, small buttons, checkboxes |
-| `rounded-md` | 6px | Buttons |
-| `rounded-lg` | 8px | Cards, menus |
-| `rounded-xl` | 12px | Panels |
-| `rounded-2xl` | 16px | Modals |
+| `rounded-xs` | 2px | Fine details: a highlight in text, a status tracker's days |
+| `rounded-sm` | 4px | `radius-inner`: checkboxes, keys, small buttons inside a control |
+| `rounded-md` | 6px | `radius-control`: buttons, inputs, badges, tags |
+| `rounded-lg` | 8px | `radius-surface`: menus, popovers, alerts, tables |
+| `rounded-xl` | 12px | `radius-container`: cards, dialogs, drawers |
+| `rounded-2xl` | 16px | Large panels of your own |
 | `rounded-3xl` | 24px | Hero blocks |
 | `rounded-4xl` | 32px | Very large surfaces |
 | `rounded-full` | 9999px | Pills, avatars |
@@ -512,7 +512,7 @@ Border and outline utilities, as classes in `bundle.css`. Widths and offsets are
 | Property | Classes |
 | --- | --- |
 | border-radius | `rounded-<size>` on all corners; sides `rounded-t-`, `-r-`, `-b-`, `-l-`, `-s-`, `-e-`; corners `rounded-tl-`, `-tr-`, `-br-`, `-bl-`, `-ss-`, `-se-`, `-ee-`, `-es-` |
-| border-width | `separator` (1px), `border-0`, `-2`, `-4`, `-8`; sides `border-x`, `-y`, `-s`, `-e`, `-bs`, `-be`, `-t`, `-r`, `-b`, `-l` (each with the same widths); between children `divide-x`, `divide-y` (and `-0`, `-2`, `-4`, `-8`, `-reverse`) |
+| border-width | `border` (1px), `border-0`, `-2`, `-4`, `-8`; sides `border-x`, `-y`, `-s`, `-e`, `-bs`, `-be`, `-t`, `-r`, `-b`, `-l` (each with the same widths); between children `divide-x`, `divide-y` (and `-0`, `-2`, `-4`, `-8`, `-reverse`) |
 | border-color | `border-<color>` for every role, white and black, on all four sides (a top-only colored edge is `border-t border-danger`: only the top has a width); `divide-<color>`; `inherit`, `current`, `transparent` |
 | border-style | `border-solid`, `-dashed`, `-dotted`, `-double`, `-hidden`, `-none`; `divide-dashed`… |
 | outline-width | `outline` (1px), `outline-0`, `-1`, `-2`, `-4`, `-8` |
@@ -520,19 +520,19 @@ Border and outline utilities, as classes in `bundle.css`. Widths and offsets are
 | outline-style | `outline-solid`, `-dashed`, `-dotted`, `-double`, `outline-none`, `outline-hidden` (transparent, still visible in forced-colors mode) |
 | outline-offset | `outline-offset-0`, `-1`, `-2`, `-4`, `-8` and negatives |
 
-Width classes draw a solid line on the sides they set, so `separator` alone draws a box and `border-t-4` only a top line. Style classes (`border-dashed`) change the line of any width class on the same element; on their own they draw nothing. Its color is the text color unless you add one: use `border-separator` (the alias) for dividers and `border-border` for inputs.
+Width classes draw a solid line on the sides they set, so `border` alone draws a box and `border-t-4` only a top line. Style classes (`border-dashed`) change the line of any width class on the same element; on their own they draw nothing. Its color is the text color unless you add one: use `border-separator` (the alias) for dividers and `border-border` for inputs.
 
 Rules of thumb:
 
-- Borders: `border border-separator` for cards and dividers, `border-border` for form fields (`border-danger` when invalid, with the message in `fg-danger`), `border-danger-border` for destructive outline buttons.
+- Borders: `border border-separator` for cards and dividers, `border-border` for form fields (`border-danger` when invalid, with the message in `fg-danger`), `border-danger` for destructive outline buttons.
 - Focus: one recipe everywhere, `outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: var(--focus-ring-offset)` on `:focus-visible` (the utilities `outline-2 outline-offset-2 outline-focus-ring` give the same). An outline follows the corner radius and its gap is transparent, so the ring reads on tinted backgrounds such as an Alert, Card or Navbar, and forced-colors mode draws it. Use an inset ring only where an outline would be clipped, as in Tabs. Never remove a focus style without replacing it; prefer `outline-hidden` over `outline-none`.
-- Lists and tables: `divide-y divide-border` instead of a border on each row.
+- Lists and tables: `divide-y divide-separator` instead of a border on each row.
 
 ## Effects
 
-Effect utilities, as classes in `bundle.css`. Box shadows are tokens in the `shadow` group; the opacity classes hold their numbers, since there are no opacity tokens. There are no mask, blend-mode, text-shadow or inner-shadow classes: write those properties in your own CSS.
+Effect utilities, as classes in `bundle.css`. Box shadows are tokens in the `shadow` group; the opacity classes hold their numbers, since there are no opacity tokens. There are no mask, blend-mode or text-shadow classes: write those properties in your own CSS.
 
-**Shadow names.** `shadow-2xs` → `shadow-xs` → `shadow-sm` → `shadow-md` → `shadow-lg` → `shadow-xl` → `shadow-2xl`, all black at 5–25% opacity. Earlier versions of this system used other names: the old `shadow-sm` is now `shadow-xs` (Button uses it, so buttons look the same), and the old bare `shadow` is now `shadow-sm`. `shadow` still works, and `shadow-inner` draws an inner shadow.
+**Shadow names.** `shadow-2xs` → `shadow-xs` → `shadow-sm` → `shadow-md` → `shadow-lg` → `shadow-xl` → `shadow-2xl`, all black at 5–25% opacity. `shadow` is the same as `shadow-sm`, and `shadow-inner` draws an inner shadow.
 
 | Property | Classes | Tokens |
 | --- | --- | --- |
@@ -546,15 +546,15 @@ Effect utilities, as classes in `bundle.css`. Box shadows are tokens in the `sha
 Rules of thumb:
 
 - Elevation: inputs and buttons `shadow-xs`, cards `shadow-sm` (or `shadow-md` on hover), menus and popovers `shadow-lg`, dialogs `shadow-xl`/`shadow-2xl`. Higher elements get bigger shadows.
-- Shadows barely show in dark themes, so elevation there comes from the surface: put raised content on `bg-raised` with a `separator` edge, and anything in the top layer on `bg-raised` with a `separator` edge and its shadow. Both are white in light themes, so the same classes work in every theme.
+- Shadows barely show in dark themes, so elevation there comes from the surface: put raised content on `bg-raised` with a `border border-separator` edge, and anything in the top layer on `bg-raised` with a `border border-separator` edge and its shadow. Both are white in light themes, so the same classes work in every theme.
 - Focus: use the outline recipe from Borders, not a ring. A `ring-offset` paints its gap in one color, which shows as a band on any tinted background, and box-shadow rings disappear in forced-colors mode.
-- Fade a disabled thing of your own whose colors you don't choose, such as a picture or a user's color swatch, to 50% (`opacity-50`); there are no opacity tokens, so a component keeps the number in its own tokens (ColorPicker's `--color-picker-disabled-opacity`). Serupa's controls draw disabled in neutral colors instead (`fg-tertiary`, `fill-secondary`, `border`; see States), which stay readable where a fade may not. Don't lower the opacity of text to make it secondary: use `fg-secondary`.
+- Fade a disabled thing of your own whose colors you don't choose, such as a picture or a user's color swatch, to 50% (`opacity-50`); there are no opacity tokens, so a component keeps the number in its own tokens (ColorPicker's `--color-picker-disabled-opacity`). Serupa's controls draw disabled in neutral colors instead (`fg-tertiary`, `fill-secondary`, `border`; see [States](#states)), which stay readable where a fade may not. Don't lower the opacity of text to make it secondary: use `fg-secondary`.
 
 ## Elevation and layers
 
 How things sit above one another: the page, raised cards, floating menus and dialogs. Elevation is shown three ways at once, so it reads in every theme: the surface color, an edge, and a shadow.
 
-**The levels**
+### The levels
 
 The levels are numbered from the page (0) and named for their surface token: sunken sits below the page at -1. Each is one shade lighter in dark; in light every surface above the page is white and the shadow shows the height.
 
@@ -575,16 +575,16 @@ The levels are numbered from the page (0) and named for their surface token: sun
 
 **Roles.** The components take their shadow from a role named for the level, not from a step of the shadow scale: `elevation-rest` (level 1, `shadow-xs`), `elevation-raised` (level 2 and the tooltip, `shadow-md`), `elevation-overlay` (level 3, `shadow-lg`) and `elevation-modal` (level 4, `shadow-xl`). The light is above the page, so a shadow falls toward what the surface sits over: `elevation-modal-up` for a panel against the bottom edge (a bottom sheet), and `elevation-modal-left` and `elevation-modal-right` for one against the right or left edge, cast toward the page. Drawer picks the one for its side. `elevation-part` (`shadow-sm`) lifts a part over the control it sits on: a slider thumb, a segmented control's indicator, carousel arrows, a table head once rows scroll under it. Give your own surfaces the same roles. They follow `data-shadow="brand"` like the shadows they name, in a section as well as on the page.
 
-**Light and dark**
+### Light and dark
 
 In light themes, shadows and edges carry the lift: the page, cards and overlays are all white, and only recessed areas are `zinc-50`. In dark themes (a `zinc-950` page, `zinc-900` cards and overlays, a black recess), shadows hardly show, so the lighter surface and its translucent edge (`separator`) carry the lift. Because the tokens change with the theme, the same classes work in both: `bg-bg-raised border border-separator shadow-lg` is a correct floating panel in every theme.
 
 In forced-colors mode, backgrounds and shadows are replaced, so only the edge survives. Every floating surface has a real border for that reason; keep it if you restyle one.
 
-**Layers and z-index**
+### Layers and z-index
 
 - The floating components (Menu, Popover, Tooltip, the Combobox, DatePicker, DateRangePicker and TimePicker lists) and the modal ones (Dialog, Drawer) open in the browser's **top layer** (`popover` and `showModal()`). The top layer is above every z-index on the page, so they can't be hidden by a parent's `overflow: hidden` or a high z-index, and you never need to raise them. Toasts move into an open Dialog or Drawer so they stay visible and clickable there.
-- Your own fixed and sticky elements use the named layers (`z-sticky`, `z-dropdown`, `z-overlay`, `z-modal`, `z-popover`, `z-toast`, `z-tooltip`, listed in Layout under Utility classes), so they stack in the same order as the components.
+- Your own fixed and sticky elements use the named layers (`z-sticky`, `z-dropdown`, `z-overlay`, `z-modal`, `z-popover`, `z-toast`, `z-tooltip`, listed in [Layout](#layout) under Utility classes), so they stack in the same order as the components.
 - Use the numbered steps (`z-10`, `z-20`) only inside one component, such as a badge over an avatar. Wrap that component in `isolate` so its z-indexes can't compete with the page's.
 - A new stacking context traps z-index: `transform`, `filter`, `opacity` below 1, `isolation: isolate` and `position: sticky` with a z-index all create one. If something won't come to the front, look for one of these on an ancestor before raising a number.
 
@@ -634,7 +634,7 @@ Transforms move how an element is drawn, not where it sits in the layout, so nei
 
 Rules of thumb:
 
-- Micro-interactions: show a press as a darker layer, one step past hover, not a shrink, as the components do (see States): a shrink is hard to see under a finger and breaks the look of small controls. In your own CSS (utilities have no `hover:` or `active:` prefix):
+- Micro-interactions: show a press as a darker layer, one step past hover, not a shrink, as the components do (see [States](#states)): a shrink is hard to see under a finger and breaks the look of small controls. In your own CSS (utilities have no `hover:` or `active:` prefix):
 
   ```css
   @media (hover: hover) { .pressable:hover { background-image: linear-gradient(var(--fill-secondary) 0 0); } }
@@ -649,7 +649,7 @@ Rules of thumb:
 
 How to lay out a page: the breakpoints it adapts at, the containers that hold its content, and the spacing between its parts. The tokens and classes are in Layout under Utility classes; this is how to use them together.
 
-**Breakpoints**
+### Breakpoints
 
 Design for a phone first, then add what changes on wider screens. The five breakpoints are minimum widths:
 
@@ -666,7 +666,7 @@ Design for a phone first, then add what changes on wider screens. The five break
 - Test at 320px wide. WCAG 1.4.10 asks that content reflows without scrolling sideways at that width (400% zoom on a 1280px screen); only data tables, maps and diagrams may scroll.
 - For a component that sits in places of different widths (a card in a sidebar and in the main column), let its width decide, not the screen's: Grid's `columns="auto"` and `minColumnWidth`, or a container query (`@container`).
 
-**Navigation by width**
+### Navigation by width
 
 Give an app's main places the navigation that fits the window, and keep the same places in the same order at every width:
 
@@ -678,15 +678,16 @@ Give an app's main places the navigation that fits the window, and keep the same
 
 - Switch on the window's width, not the device: a narrow desktop window gets the rail too. BottomNav hides from `md` by itself (`hideFrom`); collapse the Sidebar below `lg` and hide it below `md`.
 - Let people still collapse the full Sidebar by hand, and keep their choice.
-- The Page shell pattern's AdaptiveNavigation story does all three: resize the window to see it switch.
+- The [Page shell](?path=/docs/patterns-page-shell--docs) pattern's AdaptiveNavigation story does all three: resize the window to see it switch.
 
-**Containers**
+### Containers
 
 Wrap each band of the page (header, main content, footer) in a Container of the same `size`, so their edges line up.
 
 | Content | Container | Max content width |
 | --- | --- | --- |
 | Articles, help pages, settings forms | `size="prose"` | 672px, about 70 characters a line |
+| A form or a detail page a little wider than reading text | `size="md"` | 768px |
 | A page of cards or a form with a side panel | `size="lg"` | 1024px |
 | Most app pages (the default) | `size="xl"` | 1280px |
 | Dashboards and wide tables | `size="2xl"` | 1536px |
@@ -697,7 +698,7 @@ Wrap each band of the page (header, main content, footer) in a Container of the 
 - Don't nest Containers. Inside one, lay things out with Stack and Grid.
 - An app shell (Sidebar and Navbar) fills the window; put a Container inside the content area, not around the shell.
 
-**Spacing rhythm**
+### Spacing rhythm
 
 Use spacing to show what belongs together: the closer two things are, the more related they look. Pick from a few steps of the spacing scale and use them the same way on every page.
 
@@ -718,10 +719,10 @@ Pages come in two rhythms. An app screen (a dashboard, a list and its detail, se
 - Compact density (`data-density="compact"`) shrinks controls, rows and the padding inside cards and dialogs, not the space between your page's sections: that stays 24px, so the page keeps its groups.
 - The patterns follow this: every app pattern puts 24px between its page header, its sections and its cards; Article, a long-form page, puts 32–40px between its parts.
 
-**A typical app page**
+### A typical app page
 
 ```jsx
-<div style={{ display: 'flex', minHeight: '100vh' }}>
+<div className="flex min-h-dvh">
   <Sidebar header={<Logo src="/logo.svg" alt="Acme" />}>…</Sidebar>
   <Container as="main" size="xl" className="py-8">
     <Stack gap={6}>   {/* space-page: an app screen's header, sections and cards sit 24px apart */}
@@ -842,14 +843,14 @@ The full sizing set: **width**, **min-width**, **max-width**, **height**, **min-
 
 Inline and block sizes follow the writing direction: in left-to-right horizontal text, inline is width and block is height. Prefer them in components that must work in other writing modes. `.block` and `.inline` (display) stay separate from `.block-*` and `.inline-*` (size).
 
-**The scale**
+### The scale
 
 - **Numbers**: the spacing scale: `w-4` = `spacing-4` (16px), `h-10` = 40px, `block-8` = 32px. Every spacing step from `0` to `96` exists for every prefix.
 - **Container sizes** (width-axis prefixes only): tokens `container-3xs` (256px) to `container-7xl` (1280px): `max-w-md`, `inline-lg`, `min-w-xs`…
 - **Fractions**: `1/2`, thirds, quarters, fifths, sixths and twelfths (tokens `sizing-1-2` … `sizing-11-12`). In CSS the slash is escaped: `.w-1\/2`.
 - **Keywords**: `auto` (not for max), `px`, `full`, `screen` (100vw on the inline axis, 100vh on the block axis), `dvw`/`dvh`, `lvw`/`lvh`, `svw`/`svh`, `min`, `max`, `fit`, `none` (max only) and `lh` (one line, height axis).
 
-**Container scale**
+### Container scale
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -893,7 +894,7 @@ Motion explains a change: where a menu came from, that a press registered, that 
 **Should it animate?** Ask before choosing a duration. Motion earns its place by doing one of these, and only these:
 
 - **Shows where something came from or went**: a menu growing from its button, a drawer sliding from its edge, a row gliding to its new place.
-- **Confirms the hand was felt**: a press scaling down, a switch thumb travelling, a check popping in.
+- **Confirms the hand was felt**: a press darkening the control's fill, a switch thumb stretching and travelling, a check popping in.
 - **Shows that something is still happening**: a spinner, a placeholder's pulse, an indeterminate bar.
 - **Joins two states that would otherwise jump**: a panel opening, an indicator sliding between segments, a fill arriving at its value.
 
@@ -924,12 +925,12 @@ If none fits, it doesn't move. How often someone sees it decides how much it may
 
 Transition and animation tokens are in one `transitions` group (`var(--duration-150)`, `var(--ease-enter)`, `var(--animate-spin)`), with matching utility classes in `bundle.css` (`.transition`, `.duration-200`, `.ease-enter`, `.animate-pulse`). Components use the **roles**. A duration role names what is moving rather than how long it takes, and points at a step of the scale, so one change to a role moves every component that uses it. Easing has no scale behind it: the easing roles are the only curves, each named for what it moves.
 
-**Roles**
+### Roles
 
 | Role | Today | What moves |
 | --- | --- | --- |
-| `motion-press` | `duration-100` | A control answering while it's held down (Button scales down). |
-| `motion-release` | `duration-300` | A press let go coming back to size with `ease-enter`, settling with no overshoot (Button, Badge). |
+| `motion-press` | `duration-100` | A control answering while it's held down: the darker held fill, a switch thumb stretching. |
+| `motion-release` | `duration-300` | A press let go coming back, where a `--*-press-scale` token opts in to a shrink: with `ease-enter`, no overshoot, on Button and Badge; with `ease-spring` on Checkbox, Radio, Switch and Card. |
 | `motion-hover` | `duration-150` | Hover and focus changes on a control that stays put: colors, borders, shadows. |
 | `motion-enter-sm` | `duration-150` | A small surface appearing: tooltips, popovers, menus, date pickers. |
 | `motion-enter-md` | `duration-200` | A medium surface appearing: dialogs, toasts. |
@@ -979,20 +980,20 @@ Transition and animation tokens are in one `transitions` group (`var(--duration-
 | `repeatQuiet` | 1000ms | The same toast again within this long is a repeat, not a new toast. |
 | `relativeTick` | 15s | How often RelativeTime refreshes. |
 
-**Timing**
+### Timing
 
 - Bigger surfaces take longer, because they travel further: a tooltip enters in 150ms, a dialog in 200ms, a drawer in 300ms.
 - An exit takes about two thirds of its enter. What was closed should get out of the way, and nobody waits to watch it go.
 - Feedback for an action (a press, a toggle, a check) starts within a frame and takes 100ms or less, so the control feels like it answered the hand.
 - Nothing over 300ms answers a click. `duration-500` and longer are for loops and large page-level changes only.
 
-**Easing.** Most of what makes motion feel smooth is its curve. Enter with `ease-enter`, leave with `ease-exit`, change in place with `ease-move`, and arrive at a new value with `ease-settle`. Pop small things into place with `ease-pop`, and let a press go with `ease-spring`. Spinners and progress bars turn at constant speed (`ease-linear`). Steps (`steps()`, `step-end`) are for ticking spinners.
+**Easing.** Most of what makes motion feel smooth is its curve. Enter with `ease-enter`, leave with `ease-exit`, change in place with `ease-move`, and arrive at a new value with `ease-settle`. Pop small things into place with `ease-pop`, and let a press that shrank go with `ease-spring`. Spinners and progress bars turn at constant speed (`ease-linear`). Steps (`steps()`, `step-end`) are for ticking spinners.
 
 - **Exits ease out too.** A closed surface should be mostly gone in the first frames, because that is when the eye is on it. An ease-in spends those frames barely moving and saves its speed for the end, when nobody is watching any more. So `ease-exit` is the same strong ease-out as `ease-enter`, over the shorter exit duration. Something the hand sends off the screen, like a toast swiped away, carries on with `ease-fling`.
 - **Strength.** The ease-out roles differ in how much of their travel they do at the start: `ease-fling` is gentle, `ease-enter` firm and `ease-settle` hard. A stronger curve makes the same duration feel quicker and smoother, so surfaces enter with `ease-enter` and values arrive with `ease-settle`.
 - **Overshoot.** `ease-pop` passes the end by about 4% and comes back; keep it for small things (a check, a dot, a count), never a dialog or a page.
 - **Elastic.** `ease-celebrate` wobbles: it overshoots by about 37%, swings back and settles over a few bounces. It's delightful once and tiring the tenth time, so it has rules of its own. Use it for a small thing at a rare, good moment: a success check landing, a count bumping, an item dropped into its slot, a first-run hint arriving. Give it `motion-change-lg` or longer so the wobble reads. Never use it for surfaces (menus, popovers, dialogs, drawers), for page or layout moves, for hover or press, or for anything people do over and over. Animate `scale` or `translate`, not size. Under reduced motion it's off, like every overshoot.
-- **Springs.** `ease-spring` and `ease-celebrate` are damped springs written as CSS `linear()`, generated by `tools/tokens/spring.mjs` (damping ratio 0.6 and 0.3). A spring settles in the duration you give it, so give it about twice the motion it answers: a press held for `motion-press` springs back over `motion-change-md`. Browsers without `linear()` (before Chrome 113, Safari 17.2, Firefox 112) use their default `ease`, which still arrives.
+- **Springs.** `ease-spring` and `ease-celebrate` are damped springs written as CSS `linear()`, generated by `tools/tokens/spring.mjs` (damping ratio 0.6 and 0.3). A spring settles in the duration you give it, so give it about twice the motion it answers: a press that shrank over `motion-press` springs back over `motion-release`. Browsers without `linear()` (before Chrome 113, Safari 17.2, Firefox 112) use their default `ease`, which still arrives.
 - **Fling.** What the hand lets go of mid-motion (a drawer swiped, a carousel flicked) carries on at the hand's speed and slows to rest, instead of jumping to a speed of its own. The speed is the pointer's over its last 100ms, and the settle runs on `ease-fling` for 3 × distance ÷ speed, since that curve starts at three times its average speed (between 150 and 400ms).
 - **Interruptible.** Animate opening and closing with transitions, not keyframes. A transition turns around from where it is when the state flips half way (a menu closed while it opens), where a keyframe animation jumps to its start. The overlays enter from `@starting-style` for this reason.
 
@@ -1005,7 +1006,7 @@ Two kinds of layout change get a direction:
 - **Open in place.** When a list item opens into its own view (a message, an order, a file), give the item's title and the new view's heading the same `view-transition-name`, only while that item is the open one, so the title is seen to travel to its place and back again on close. Return focus to the item on close. The ListDetail pattern does this on a phone.
 - **Steps.** When a flow moves between steps (an import, a checkout, a setup wizard), give the panel that changes a `view-transition-name` and `view-transition-class: step`, and run the change with `withViewTransition(update, { types: ['forward'] })`, or `['back']` for Back. The next step comes in from the end and the one before from the start, mirrored right to left, over `motion-enter-md` and `motion-exit-md` (the rules are in `base.css`). Starting over goes forward: it is a new run, not a return. The DataImport pattern does this.
 
-**Motion you run from JavaScript.** CSS transitions and animations follow reduced motion through these tokens on their own. A smooth scroll, a count going up or anything else you move from a script doesn't, so check `useReducedMotion()` first and jump straight to the end when it's true (Guides › Hooks and helpers has an example).
+**Motion you run from JavaScript.** CSS transitions and animations follow reduced motion through these tokens on their own. A smooth scroll, a count going up or anything else you move from a script doesn't, so check `useReducedMotion()` first and jump straight to the end when it's true ([Hooks and helpers](?path=/docs/guides-hooks-and-helpers--docs) has an example).
 
 **Performance.** Animate `opacity`, `transform`, `translate`, `scale` and `rotate`, which the compositor runs without laying the page out again. Animate colors only on small controls. Never animate `width`, `height`, `top`, `left`, margins or padding, and avoid `transition-all`, which animates them too. The one exception is a disclosure panel's height (Accordion), where a jump of everything below reads as a glitch: one panel, only while it moves, never under reduced motion.
 
@@ -1023,7 +1024,7 @@ Two kinds of layout change get a direction:
 
 **Transition behavior**: `transition-normal`, `transition-discrete`. `transition-discrete` lets `display`, `visibility` and other discrete properties take part, for fading an element in from `hidden`.
 
-**Animations**
+### Animations
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -1056,7 +1057,7 @@ SVG utilities, as classes in `bundle.css`. Colors come from the palette and alia
 Rules of thumb:
 
 - Inline icons and logos: `fill-current` (or `stroke-current` for outline art) so they take the text color, then color the parent with `text-*` aliases. That keeps them in step with the theme.
-- Use role colors (`fill-primary`, `stroke-border`, `fill-success`) for meaning; for a palette color in an illustration, use its token in the SVG (`fill="var(--blue-500)"`).
+- Use role colors (`fill-accent`, `stroke-border`, `fill-success`) for meaning; for a palette color in an illustration, use its token in the SVG (`fill="var(--blue-500)"`).
 - Outline drawings: `fill-none stroke-current stroke-2`. Because the width is in the SVG's units, a 24-unit icon drawn at 48px gets a 4px line; add `vector-effect="non-scaling-stroke"` on the shapes for a fixed width.
 - The system's icons (Material Symbols and custom icons) already fill with `currentColor`: color them with `text-*` on the icon or its parent.
 
@@ -1107,9 +1108,9 @@ Interactivity utilities, as classes in `bundle.css`. Colors are the role colors,
 
 Rules of thumb:
 
-- Cursors: the components read four tokens, `--cursor-interactive` (`pointer`), `--cursor-disabled` (`not-allowed`), `--cursor-grab` and `--cursor-grabbing`, so one line on `:root` changes them everywhere (`--cursor-interactive: default` for a desktop-app feel). Write `var(--cursor-interactive)` in your own CSS too: the `serupa/no-raw-cursor` stylelint rule warns about the written-out keywords. `cursor-pointer` on anything clickable that isn't a link (Button does this), `cursor-not-allowed` when disabled, `cursor-progress` while loading, `cursor-grab`/`cursor-grabbing` on draggable items, `cursor-text` on editable areas.
-- Form controls: `accent-primary` makes checkboxes, radios, range sliders and progress bars match the theme; `caret-primary` colors the text cursor. Use `appearance-none` only when you redraw the control yourself, and keep its focus style.
-- `state-layer` gives the system's hover, pressed and dragged states to a surface whose color serupa doesn't know: a tile in a category color, a brand panel, a row tinted by data. Put it on the clickable element itself; its text color sets the tint, so check that text against the background as usual. Components keep their own tuned hover colors.
+- Cursors: the components read four tokens, `--cursor-interactive` (`pointer`), `--cursor-disabled` (`not-allowed`), `--cursor-grab` and `--cursor-grabbing`, so one line on `:root` changes them everywhere (`--cursor-interactive: default` for a desktop-app feel). Write `var(--cursor-interactive)` in your own CSS too: the `serupa/no-raw-cursor` stylelint rule warns about the written-out keywords. The classes write the keywords themselves: `cursor-pointer` (the keyword `pointer`, not the token) on anything clickable that isn't a link, `cursor-not-allowed` when disabled, `cursor-progress` while loading, `cursor-grab`/`cursor-grabbing` on draggable items, `cursor-text` on editable areas.
+- Form controls: `accent-accent` makes checkboxes, radios, range sliders and progress bars match the theme; `caret-accent` colors the text cursor. Use `appearance-none` only when you redraw the control yourself, and keep its focus style.
+- `state-layer` gives the system's hover, pressed and dragged states to a surface whose color Serupa doesn't know: a tile in a category color, a brand panel, a row tinted by data. Put it on the clickable element itself; its text color sets the tint, so check that text against the background as usual. Components keep their own tuned hover colors.
 - Dark themes: put `scheme-dark` on the root (or `scheme-light-dark`) so native scrollbars, inputs and date pickers turn dark too.
 - `field-sizing-content` for comment boxes and tag inputs that should grow as people type; give them a `max-h-*`.
 - Anchors under a sticky header: `scroll-mt-16` on the targets (or `scroll-pt-16` on the scrolling container) so the header doesn't cover them. Pair `scroll-smooth` with reduced-motion handling.
@@ -1124,7 +1125,7 @@ Rules of thumb:
 
 How the words in a product built with the system should read: buttons, labels, hints, errors, empty states, confirmations and the words the components say on their own. Write plainly, for someone who is busy and may be using a screen reader, a translation tool or a small screen. Each example has its Indonesian beside the English: the same rules hold in both, and In Indonesian, at the end, adds the ones only Indonesian needs.
 
-**Voice**
+### Voice
 
 - Plain and direct. Short sentences, everyday words, one idea per sentence.
 - Say "you" to the person and talk about what they can do, not about the system.
@@ -1135,7 +1136,7 @@ How the words in a product built with the system should read: buttons, labels, h
 - Leave out "your" and "my" where the page already says whose it is: "Favorites", "Settings", not "My favorites", "Your settings". Keep them only where two people's things meet, such as "Your files" beside "Shared with you".
 - Use plain, neutral terms: "allow list" and "block list", not "whitelist" and "blacklist"; "main" and "replica" (or "primary" and "secondary"), not "master" and "slave".
 
-**Tone for the moment**
+### Tone for the moment
 
 The voice stays the same; the tone moves with what just happened to the person.
 
@@ -1148,7 +1149,7 @@ The voice stays the same; the tone moves with what just happened to the person.
 | Something that can't be undone | Plain, names what's lost | Delete 3 files? This can't be undone. | Hapus 3 file? Tindakan ini tidak dapat dibatalkan. |
 | A first visit, nothing here yet | Inviting, one next step | Add your first customer | Tambahkan pelanggan pertama Anda |
 
-**Words to use**
+### Words to use
 
 One word for one act, so a form reads in one voice and someone using voice control can say what they see. The components' own words follow this list, in both languages.
 
@@ -1161,7 +1162,7 @@ One word for one act, so a form reads in one voice and someone using voice contr
 | remove | delete | hapus, keluarkan | taking something out of a list or a field, when the thing itself stays: a Badge's remove button, "Hapus Desain" |
 | delete | remove | hapus | destroying the thing itself, usually after a confirmation: "Delete project", "Hapus proyek" |
 
-**Capitalization and punctuation**
+### Capitalization and punctuation
 
 - Sentence case everywhere: titles, buttons, labels, menu items, tabs and column headings. "Save changes", not "Save Changes". Proper nouns keep their capitals.
 - No full stop on a label, button, heading or single-line hint. Use one when a message has more than one sentence, and on Alert and Toast bodies.
@@ -1169,7 +1170,7 @@ One word for one act, so a form reads in one voice and someone using voice contr
 - Avoid ampersands, slashes and abbreviations people have to decode: "and", "or", "for example".
 - American spelling, as the tokens, props and CSS already spell it: color, center, behavior, organization, neighbor. One spelling keeps the docs in one voice, and a search for "color" finds every page about it.
 
-**Buttons and links**
+### Buttons and links
 
 - Start with a verb that says what happens: "Save", "Send invite", "Delete project". Avoid "OK", "Yes", "Submit" and "Click here".
 - Use the same verb in the title and the button: a dialog titled "Delete project?" has a "Delete" button, not "Confirm".
@@ -1187,13 +1188,13 @@ One word for one act, so a form reads in one voice and someone using voice contr
 | Brings a file in or out | Upload file, Download report | Unggah file, Unduh laporan | Upload, Download (alone, when it isn't clear what) |
 | Opens another page | Billing settings | Pengaturan tagihan | Learn more, Selengkapnya, Click here, Klik di sini |
 
-**Labels and hints**
+### Labels and hints
 
 - A field label is a noun phrase: "Email", "Start date", "Project name". Don't use the placeholder as the label; it disappears as soon as someone types.
 - A hint says what's expected before someone gets it wrong: "At least 12 characters", "As shown on your ID".
 - Mark both kinds of field: a `*` on each required one (Field's `required`) and "(optional)" on each optional one (Field's `optional`), and say once before the form what the `*` means. People skim past a note at the top, so each field says what it is.
 
-**Errors**
+### Errors
 
 Say what happened and how to fix it, in that order, next to the thing that needs fixing.
 
@@ -1213,7 +1214,7 @@ In Indonesian, "Kolom ini wajib diisi" and "Terjadi kesalahan" are the same mist
 - If nothing the person does will fix it, say so and say what happens next: "We couldn't reach the server. Your changes are kept and will be sent when you're back online."
 - Don't show an error while someone is still typing. Check on blur or on submit.
 
-**Empty states and confirmations**
+### Empty states and confirmations
 
 - An empty state says what will be here and how to add the first one: "No projects yet" and a "Create project" button.
 - A confirmation names the thing and the consequence: "Delete Website redesign? Its 12 tasks are deleted too." Keep destructive confirmations for actions that can't be undone; for the rest, act and offer Undo in a Toast.
@@ -1231,9 +1232,9 @@ In Indonesian, "Kolom ini wajib diisi" and "Terjadi kesalahan" are the same mist
 
 A confirmation's title asks with the verb on its button, in both languages: "Hapus Website redesign?" has a "Hapus" button, not "Ya" or "OK".
 
-**Numbers, dates and units**
+### Numbers, dates and units
 
-The Data formats page has the full rules, with money, missing values and masked values.
+The [Data formats](#data-formats) page has the full rules, with money, missing values and masked values.
 
 - Let the locale write them. `SerupaProvider`'s `locale` sets how the date and time components show and read dates; use `Intl.NumberFormat` and `Intl.DateTimeFormat` with the same locale for your own text.
 - In English, write dates with the month as a word, "24 Oct 2026", so they can't be read as day-month or month-day. Use relative dates ("2 hours ago", "Yesterday") only where the exact time doesn't matter, and give the exact one in a tooltip or title.
@@ -1241,7 +1242,7 @@ The Data formats page has the full rules, with money, missing values and masked 
 - A space between a number and its unit, "12 MB", "30 s", except % and °. `formatFileSize()` writes file sizes this way.
 - Ranges with an en dash and no spaces: "1–5", "Mon–Fri".
 
-**The words the components say**
+### The words the components say
 
 Close buttons, loading text, pagination and the other built-in words come from one set, below. `<SerupaProvider labels>` replaces any of them for a subtree, and each component's own prop (`closeLabel`, `dismissLabel`, `loadingLabel`, …) still wins for one instance. `idLabels` is the full Indonesian set. `labels` and `icons` can be written inline (`labels={{ close: "Tutup" }}`): a re-render with the same contents doesn't re-render the components under the provider.
 
@@ -1249,7 +1250,7 @@ Close buttons, loading text, pagination and the other built-in words come from o
 - Loading is "Loading…" everywhere; give a specific one when you can: `loadingLabel="Saving…"`.
 - When you change one, keep the patterns above: a verb for a button, sentence case, no full stop.
 
-**In Indonesian**
+### In Indonesian
 
 `idLabels` and any Indonesian copy follow the rules above, and these as well.
 
@@ -1264,9 +1265,9 @@ Close buttons, loading text, pagination and the other built-in words come from o
 
 ## Data formats
 
-How values read on a screen: numbers, money, dates, values that are missing and values that are partly hidden. One app writes each kind one way everywhere, and the reader's locale decides the marks, so "Rp 1.200.000" and "IDR 1,200,000.00" never meet on the same page. Content and voice covers the words around them.
+How values read on a screen: numbers, money, dates, values that are missing and values that are partly hidden. One app writes each kind one way everywhere, and the reader's locale decides the marks, so "Rp 1.200.000" and "IDR 1,200,000.00" never meet on the same page. [Content and voice](#content-and-voice) covers the words around them.
 
-**Numbers**
+### Numbers
 
 | Value | Write it | With |
 | --- | --- | --- |
@@ -1282,14 +1283,14 @@ How values read on a screen: numbers, money, dates, values that are missing and 
 - Give every number in a column the same number of decimals.
 - Round for reading and keep the exact value where someone can reach it: a tooltip, the detail page or the export.
 
-**Money**
+### Money
 
 - The amount and its currency always go together. With one currency in the app, the symbol is enough ("Rp 12.400", "$19.99"). When two or more can appear, write the code so "$" can't be read as the wrong dollar ("US$19.99", or "USD 19.99" with `options={{ currencyDisplay: "code" }}`).
 - The currency sets the decimals: two for dollars, none for rupiah or yen. `format="currency"` knows; don't add ",00" by hand.
 - A total is exact. Shorten ("Rp 1,2 jt") only on a chart axis or a summary tile, with the exact amount one step away.
 - Negative amounts take a minus sign, and say what they are in words: "Refund −Rp 50.000". Never color alone.
 
-**Dates and times**
+### Dates and times
 
 | Value | Write it | With |
 | --- | --- | --- |
@@ -1305,16 +1306,16 @@ How values read on a screen: numbers, money, dates, values that are missing and 
 - Never write a date as numbers alone ("03/04/2026") or to a fixed pattern (`YYYY-MM-DD`) in the interface. Keep that pattern for exports, file names and the `datetime` attribute.
 - Send and store dates with their offset (ISO 8601 with `Z` or `+07:00`) and format them in the reader's zone on the screen.
 
-**Missing values**
+### Missing values
 
-- A value that isn't there shows an em dash (`—`), never an empty cell: an empty cell reads as "still loading" or "nothing went wrong", and a screen reader says nothing at all. Give it words for screen readers ("Not set", "No data"), with `VisuallyHidden` beside a dash that has `aria-hidden`.
+- A value that isn't there shows an em dash (`—`), never an empty cell: an empty cell reads as "still loading" or "something went wrong", and a screen reader says nothing at all. Give it words for screen readers ("Not set", "No data"), with `VisuallyHidden` beside a dash that has `aria-hidden`.
 - Zero is a value. Write "0", not a dash.
 - Say why when the reason matters: "Not set" (nobody entered it), "Not applicable", "No access". A dash can't tell them apart.
 - While a value loads, show a skeleton in its place (`<Skeleton>`), not a dash that later turns into a number.
 
-**Hidden and partly hidden values**
+### Hidden and partly hidden values
 
-Mask what a passer-by, a screenshot or a shared screen shouldn't show. Keep just enough for the owner to recognize it.
+Mask what a passer-by, a screenshot or a shared screen shouldn't show. Keep just enough for the owner to recognize it. [MaskedValue](../src/components/MaskedValue/README.md) does this: the bullets, the words for screen readers and, with `revealable`, the Show button.
 
 | Value | Keep | Example |
 | --- | --- | --- |
@@ -1335,40 +1336,40 @@ Mask what a passer-by, a screenshot or a shared screen shouldn't show. Keep just
 
 A product built with the system asks for people's time, money and data honestly. Each choice is one the person makes for themselves, with what it costs in plain sight, and a "no" counts as much as a "yes". These rules sit beside Content and voice and Accessibility: a page can pass WCAG and still push someone into a choice they didn't mean to make.
 
-**Choices of equal weight**
+### Choices of equal weight
 
-- Two answers to one question look alike: the same kind of button, side by side, in the same words ("Accept analytics cookies", "Reject analytics cookies"). Neither is a link, a paler color or one more step away. ConsentBanner works this way.
+- Two answers to one question look alike: the same kind of button, side by side, in the same words ("Accept analytics cookies", "Reject analytics cookies"). Neither is a link, a paler color or one more step away. [ConsentBanner](?path=/docs/patterns-consent-banner--docs) works this way.
 - A recommended option says so in words ("Recommended"), and the others stay as clear to see and to choose.
 - A safe default (staying signed in, keeping a draft) can be the main button. A choice that earns the product money or data can't be the only one that looks like a button.
 
-**No confirmshaming**
+### No confirmshaming
 
 - The way out starts with a verb that says what it does, as any button does: "Skip", "Keep my current plan", "Close offer". Never "No, I don't want to save money" or "I prefer to pay full price".
 - No guilt, no sad faces, no "Are you sure you want to miss out?".
 
-**Nothing extra ticked for them**
+### Nothing extra ticked for them
 
 - Extras are off until the person turns them on: newsletters, add-ons, insurance, a tip, sharing with partners. A Checkbox or Switch for one of them starts unchecked.
 - Agreeing to the terms and agreeing to marketing are separate questions. Never fold one into the other.
 - The cheapest way to get what they came for is the default (standard delivery, monthly billing, the plan they're on), unless they choose otherwise.
 
-**Leaving takes no more than joining**
+### Leaving takes no more than joining
 
 - Canceling, unsubscribing, deleting an account or turning notifications off takes no more steps than signing up or turning them on, and happens in the product, not by phone or email.
 - Say when a plan renews and what it will cost before someone chooses it, and how to cancel.
 - One confirmation is enough. No offer screens between the person and the button they asked for, and no "Contact us to cancel".
 
-**Honest time and numbers**
+### Honest time and numbers
 
 - A timer counts down to something real, such as a session ending or a code expiring, and says what happens at zero. No timers that start again on reload, and no "offer ends in 10:00" that never ends.
 - Scarcity and popularity are true, current and checkable: "3 left" only when there are 3, "Popular with teams" only when it is.
 - The price shown is the price paid. Delivery, fees and taxes show before the last step, and the total on the button or next to it is the total charged.
 - Counts are true counts: an unread badge counts things the person hasn't seen, never a made-up nudge to come back.
 
-**Their data, their call**
+### Their data, their call
 
 - Ask for data when it's needed and say why ("For the receipt and the delivery updates"). Mark what's optional.
-- Keep only what the feature needs, for as long as it needs it, and say what's kept in the browser (SECURITY.md lists what the components store).
+- Keep only what the feature needs, for as long as it needs it, and say what's kept in the browser ([SECURITY.md](https://github.com/dsgn-space/serupa-ds/blob/main/SECURITY.md) lists what the components store).
 
 When a pattern breaks one of these, the fix is in the pattern, not in the words around it.
 
@@ -1376,14 +1377,14 @@ When a pattern breaks one of these, the fix is in the pattern, not in the words 
 
 The target is **WCAG 2.2 level AA**, in every theme, at any zoom up to 400%, with a keyboard, a screen reader, a touch screen, and in forced-colors (high-contrast) mode. The components meet their share of it; a page meets the rest only if the app does its part. This is who does what.
 
-**What the system guarantees**
+### What the system guarantees
 
 - **Contrast.** Text, placeholder, icon, control-border and focus-ring colors meet 4.5:1 or 3:1 in every theme; the foundation check measures every pair on every change. `data-contrast="more"` (or the system's "increase contrast" setting) raises body, muted, placeholder, status and brand-colored text to 7:1.
 - **Keyboard.** Every component works with the keys its pattern in the ARIA Authoring Practices expects: Tab into it, arrows inside composite widgets (menus, tabs, lists, calendars), Enter and Space to act, Escape to close. On a phone, the Back gesture or button closes what's open the way Escape does, innermost first: a Menu, Popover, picker list, HoverCard or Tour step, the Navbar's small-screen menu and its NavbarMenu panels, as well as a Dialog or Drawer (modal or not), before it leaves the page. Each README has a Keyboard table.
 - **Focus.** Focus is always visible: a 2px ring in the brand color, plus an outline that survives forced colors. Inside a strong fill (`bg-accent`, `bg-danger`, `bg-bg-inverse`) the ring takes the fill's text color, so it still stands out at 3:1; a light surface nested inside such a fill gets the page's ring back. Dialogs and drawers move focus in, keep it there, and return it to the button that opened them. Menus and lists return focus to their button when they close.
 - **Names, roles and states.** Each component renders the right element or ARIA role and keeps `aria-expanded`, `aria-selected`, `aria-invalid`, `aria-current` and the rest in step. Built-in buttons have names (the words in Content and voice), and Field ties a control to its label, hint and error.
 - **Announcements.** Loading, toasts and other status changes are announced through live regions that work inside an open Dialog too. One rule sets how urgent each is: **danger interrupts, everything else waits.** A danger Alert is `role="alert"`, a danger toast and a failed save (SaveStatus) are said at once; info, success, neutral and warning are `role="status"` or polite, and wait for a pause. A warning that must stop people before they act passes `role="alert"` itself.
-- **Focus on open and close.** Dialog, Drawer and Popover take the same two props: `initialFocus`, a ref to the element inside that takes focus when it opens, and `finalFocus`, a ref to where focus goes when it closes, used while that element is still on the page (else focus goes back to the trigger).
+- **Focus on open and close.** Dialog, Drawer and Popover take the same two props: `initialFocus`, a ref to the element inside that takes focus when it opens (Popover also takes `'first'`, its first control, or `'panel'`, the panel itself), and `finalFocus`, a ref to where focus goes when it closes, used while that element is still on the page (else focus goes back to the trigger).
 - **Target size.** Buttons, fields and other sized controls are at least 24px tall (2.5.8), including `sm` and compact density; `lg` is 44px for touch-first screens. On a touch screen, buttons, pages in Pagination, and checkbox, radio, switch and slider rows take a press 44px across whatever their size, without moving anything; between two neighbors side by side the press goes to the nearer one. Buttons in a row keep their full 44px above and below, so where a row wraps, a press between its lines goes to the line below. The items of a menu or menubar, the options of a Combobox, TimePicker, CascadeSelect or MentionInput, and the rows of a TreeView or Sidebar are 44px high on a touch screen. A checkbox, radio or switch takes clicks on its label too; one without a visible label is smaller than 24px, so leave space around it (the spacing exception in 2.5.8).
 - **Reflow and zoom.** Components fit a 320px-wide screen and wrap instead of clipping, and sizes are in `rem`, so text zoom works.
 - **Fields on iOS.** Safari on iPhone and iPad zooms into a focused field whose text is under 16px. There, Input, Textarea and Select (and the components built on them) draw their own text at 16px at every size, keeping the box height. Don't stop the zoom with `maximum-scale=1` in the viewport tag: it also stops pinch zoom, which WCAG 1.4.4 needs.
@@ -1393,7 +1394,7 @@ The target is **WCAG 2.2 level AA**, in every theme, at any zoom up to 400%, wit
 
 These are checked on every change: axe on every Storybook story in every theme, the contrast pairs, and component tests for keyboard, focus, names and announcements.
 
-**What the app must do**
+### What the app must do
 
 The system can't know your content, your page structure or your flows. For a page to meet WCAG 2.2 AA, the app must:
 

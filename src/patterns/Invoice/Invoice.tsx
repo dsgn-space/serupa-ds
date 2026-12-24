@@ -122,6 +122,7 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
   const [wasLoading, setWasLoading] = React.useState(loading);
   if (wasLoading !== loading) { setWasLoading(loading); if (!loading) { setInv(start); } }
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const heading = React.useRef<HTMLHeadingElement>(null);
   const money = (n: number) => <FormattedNumber value={n} format="currency" currency={currency} />;
@@ -135,11 +136,13 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
 
   const pay = () => {
     setFailed(false);
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     void Promise.resolve().then(() => onPay?.(sums.total)).then(() => {
       setInv((i) => ({ ...i, paid: today }));
       toast({ title: `${name} is paid`, tone: 'success' });
-    }, () => setFailed(true)).finally(() => setBusy(false));
+    }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   // The Pay button goes once it's paid, so focus goes to the page's h1.
   const was = React.useRef(!!inv.paid);

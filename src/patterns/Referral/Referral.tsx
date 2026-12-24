@@ -91,6 +91,7 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
   const [text, setText] = React.useState('');
   const [problem, setProblem] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency, maximumFractionDigits: 0 });
   const joined = list.filter((r) => r.state !== 'invited').length;
@@ -103,6 +104,8 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
     setProblem(found);
     setFailed(false);
     if (found) { document.getElementById('referral-emails')?.focus(); return; }
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     void Promise.resolve().then(() => onInvite?.(emails)).then(() => {
       const today = new Date();
@@ -110,7 +113,7 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
       setList((l) => [...emails.map((email) => ({ email, state: 'invited' as const, invited: iso })), ...l]);
       setText('');
       toast({ title: emails.length === 1 ? `Invite sent to ${emails[0]!}` : `${formatNumber(emails.length, locale)} invites sent`, tone: 'success' });
-    }, () => setFailed(true)).finally(() => setBusy(false));
+    }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   return (

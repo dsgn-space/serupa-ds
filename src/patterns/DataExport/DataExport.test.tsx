@@ -102,3 +102,25 @@ describe('Patterns/Download your data', () => {
     await expect.poll(() => document.querySelectorAll('section[aria-labelledby="export-list"] li').length).toBeGreaterThan(0);
   });
 });
+
+describe('DataExport: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Ask for my data twice asks once', async () => {
+    const onRequest = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<DataExport today="2026-11-16" onRequest={onRequest} />);
+    twice(screen.getByRole('button', { name: 'Ask for my data' }));
+    await expect.poll(() => onRequest.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onRequest).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('DataExport (audit, 24 December)', () => {
+  describe('patterns/DataExport — Past exports <ul> with list-none omits role="list"', () => {
+    test('past exports ul with list-none keeps role="list" for Safari/VoiceOver', async () => {
+      await render(<DataExport today="2026-11-16" />);
+      const ul = document.querySelector('section[aria-labelledby="export-list"] ul')!;
+      expect(ul.getAttribute('role')).toBe('list');
+    });
+  });
+});

@@ -179,3 +179,26 @@ describe('ApiKeys (audit, 19 December)', () => {
     await expect.element(screen.getByRole('dialog', { name: 'Create an API key' })).toBeVisible();
   });
 });
+
+describe('ApiKeys: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Create key twice in the dialog creates once', async () => {
+    const onCreate = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<ApiKeys onCreate={onCreate} />);
+    await screen.getByRole('button', { name: 'Create key' }).click();
+    await screen.getByRole('textbox', { name: /^Name/ }).fill('CI runner');
+    twice(screen.getByRole('button', { name: 'Create key' }).last());
+    await expect.poll(() => onCreate.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onCreate).toHaveBeenCalledTimes(1);
+  });
+  test('pressing Revoke twice in the dialog revokes once', async () => {
+    const onRevoke = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<ApiKeys onRevoke={onRevoke} />);
+    await screen.getByRole('button', { name: 'Revoke Deploy bot' }).click();
+    twice(screen.getByRole('alertdialog').getByRole('button', { name: /^Revoke/ }));
+    await expect.poll(() => onRevoke.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onRevoke).toHaveBeenCalledTimes(1);
+  });
+});

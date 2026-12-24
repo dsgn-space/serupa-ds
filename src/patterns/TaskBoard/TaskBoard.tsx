@@ -126,6 +126,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
   const [titleError, setTitleError] = React.useState<string | null>(null);
   const [addFailed, setAddFailed] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const made = React.useRef(0);
   const ask = (open: boolean) => {
     if (open) { setDraft({ title: '', column: columns[0]?.id ?? '' }); setTitleError(null); setAddFailed(false); }
@@ -137,13 +138,15 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
     if (!kept) { setTitleError('Enter a title for the task.'); document.getElementById('task-title')?.focus(); return; }
     const sent = { title: kept, column: draft.column };
     setAddFailed(false);
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     void Promise.resolve().then(() => onAdd?.(sent)).then((id) => {
       const task: BoardTask = { id: typeof id === 'string' && id ? id : `new-${++made.current}`, title: kept };
       setColumns((now) => now.map((c) => (c.id === sent.column ? { ...c, items: [...c.items, task] } : c)));
       setAdding(false);
       toast({ title: `Added “${kept}” to ${columns.find((c) => c.id === sent.column)?.title ?? ''}`, tone: 'success' });
-    }, () => setAddFailed(true)).finally(() => setBusy(false));
+    }, () => setAddFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   const card = (t: BoardTask) => (

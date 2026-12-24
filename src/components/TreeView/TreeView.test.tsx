@@ -523,3 +523,95 @@ describe('TreeView: cascade, a checkbox tree', () => {
     expect(css(row('a').lastElementChild as HTMLElement).userSelect).toBe('text');
   });
 });
+
+describe('TreeView (bug hunt, 24 December)', () => {
+  describe('TreeView — Blurring to document.body leaves focusedIn true, so removing the focused item steals focus back', () => {
+    const TREE: TreeViewItem[] = [
+      { id: 'a', label: 'Apples', children: [
+        { id: 'a1', label: 'Braeburn' },
+        { id: 'a2', label: 'Cox', children: [{ id: 'a2x', label: 'Orange Pippin' }] },
+      ] },
+      { id: 'b', label: 'Bananas', disabled: true, children: [{ id: 'b1', label: 'Cavendish' }] },
+      { id: 'c', label: 'Cherries' },
+      { id: 'd', label: 'Dates', children: [{ id: 'd1', label: 'Medjool' }] },
+    ];
+    const items = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>('[role=treeitem]')];
+    const item = (id: string) => items().find((i) => i.dataset.id === id)!;
+
+    test('removing focused item after blur to document.body does not steal focus back', async () => {
+      function DynamicTree() {
+        const [list, setList] = React.useState(TREE);
+        return (
+          <>
+            <button type="button" onClick={() => setList(TREE.filter((x) => x.id !== 'c'))}>Drop Cherries</button>
+            <TreeView aria-label="Fruit" items={list} />
+          </>
+        );
+      }
+      await render(<DynamicTree />);
+      const c = item('c');
+      c.focus();
+      expect(document.activeElement).toBe(c);
+      c.blur();
+      expect(document.activeElement).toBe(document.body);
+      (document.querySelector('button') as HTMLButtonElement).click();
+      await expect.poll(() => !items().some((x) => x.dataset.id === 'c')).toBe(true);
+      expect(document.activeElement).toBe(document.body);
+    });
+  });
+
+  describe('TreeView — Shift+ArrowUp/Shift+ArrowDown onto an already-selected item toggles it off in selectionMode="multiple"', () => {
+    const TREE: TreeViewItem[] = [
+      { id: 'a', label: 'Apples', children: [
+        { id: 'a1', label: 'Braeburn' },
+        { id: 'a2', label: 'Cox', children: [{ id: 'a2x', label: 'Orange Pippin' }] },
+      ] },
+      { id: 'b', label: 'Bananas', disabled: true, children: [{ id: 'b1', label: 'Cavendish' }] },
+      { id: 'c', label: 'Cherries' },
+      { id: 'd', label: 'Dates', children: [{ id: 'd1', label: 'Medjool' }] },
+    ];
+    const items = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>('[role=treeitem]')];
+    const item = (id: string) => items().find((i) => i.dataset.id === id)!;
+
+    test('Shift+ArrowUp onto an already-selected item keeps it selected in multiple mode', async () => {
+      await render(<TreeView aria-label="Fruit" items={TREE} selectionMode="multiple" defaultValue={['c']} />);
+      const d = item('d');
+      d.focus();
+      await userEvent.keyboard('{Shift>}{ArrowUp}{/Shift}');
+      expect(item('c').getAttribute('aria-selected')).toBe('true');
+    });
+  });
+
+  describe('TreeView — pick() and setOpen() read stale closures, so rapid double-clicks emit duplicate callbacks', () => {
+    const TREE: TreeViewItem[] = [
+      { id: 'a', label: 'Apples', children: [
+        { id: 'a1', label: 'Braeburn' },
+        { id: 'a2', label: 'Cox', children: [{ id: 'a2x', label: 'Orange Pippin' }] },
+      ] },
+      { id: 'b', label: 'Bananas', disabled: true, children: [{ id: 'b1', label: 'Cavendish' }] },
+      { id: 'c', label: 'Cherries' },
+      { id: 'd', label: 'Dates', children: [{ id: 'd1', label: 'Medjool' }] },
+    ];
+    const items = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>('[role=treeitem]')];
+    const item = (id: string) => items().find((i) => i.dataset.id === id)!;
+    const row = (id: string) => item(id).firstElementChild as HTMLElement;
+
+    test('rapid double-click on a row in multiple mode toggles instead of emitting duplicate selection', async () => {
+      const onValueChange = vi.fn();
+      await render(<TreeView aria-label="Fruit" items={TREE} selectionMode="multiple" onValueChange={onValueChange} />);
+      const cRow = row('c');
+      cRow.click();
+      cRow.click();
+      expect(onValueChange.mock.calls).toEqual([[['c']], [[]]]);
+    });
+
+    test('rapid double-click on a chevron toggles instead of emitting duplicate expansion', async () => {
+      const onExpandedChange = vi.fn();
+      await render(<TreeView aria-label="Fruit" items={TREE} onExpandedChange={onExpandedChange} />);
+      const chevron = row('a').firstElementChild as HTMLElement;   // the chevron, first in the row
+      chevron.click();
+      chevron.click();
+      expect(onExpandedChange.mock.calls).toEqual([[['a']], [[]]]);
+    });
+  });
+});

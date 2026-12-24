@@ -9,6 +9,7 @@ interface TreeViewItem {
 }
 interface TreeViewProps extends Omit<React.HTMLAttributes<HTMLUListElement>, "defaultValue" | "onChange"> {
     items: TreeViewItem[];
+    invalid?: boolean | undefined;
     selectionMode?: "multiple" | "none" | "single" | undefined;
     value?: string[] | undefined;
     defaultValue?: string[] | undefined;

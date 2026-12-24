@@ -88,3 +88,18 @@ describe('Patterns/Event registration', () => {
     expect(onRegister).toHaveBeenLastCalledWith({ ticket: '', count: 0, name: 'Ana', email: 'ana@example.com', needs: '', waitlist: true });
   });
 });
+
+describe('EventRegistration: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Register twice registers once', async () => {
+    const onRegister = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<EventRegistration event={event} onRegister={onRegister} />);
+    await screen.getByRole('radio', { name: /^General/ }).click();
+    await screen.getByRole('textbox', { name: /^Your name/ }).fill('Ana Lima');
+    await screen.getByRole('textbox', { name: /^Email/ }).fill('ana@example.com');
+    twice(screen.getByRole('button', { name: 'Register' }));
+    await expect.poll(() => onRegister.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onRegister).toHaveBeenCalledTimes(1);
+  });
+});

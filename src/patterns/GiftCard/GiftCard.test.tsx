@@ -101,3 +101,20 @@ describe('Patterns/Gift card', () => {
     expect(onAdd).toHaveBeenLastCalledWith(expect.objectContaining({ send: '2027-03-10' }));
   });
 });
+
+describe('GiftCard: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Add to bag twice adds once', async () => {
+    const onAdd = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<GiftCard today={today} onAdd={onAdd} />);
+    await screen.getByRole('radio', { name: 'Another amount' }).click();
+    await screen.getByRole('spinbutton', { name: /^Your amount/ }).fill('75');
+    await screen.getByRole('textbox', { name: /^Who it’s for/ }).fill('Dewi');
+    await screen.getByRole('textbox', { name: /^Their email/ }).fill('dewi@example.com');
+    await screen.getByRole('textbox', { name: /^From/ }).fill('Ana');
+    twice(screen.getByRole('button', { name: 'Add to bag' }));
+    await expect.poll(() => onAdd.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onAdd).toHaveBeenCalledTimes(1);
+  });
+});

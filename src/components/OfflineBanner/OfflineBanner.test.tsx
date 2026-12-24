@@ -117,16 +117,16 @@ describe('OfflineBanner', () => {
       if (r.bottom > b.top && r.top < b.bottom) covered.push(f.id);
     }
     expect([covered, document.activeElement!.id]).toEqual([[], 'f39']);
-    expect(document.documentElement.style.getPropertyValue('--srp-offline-banner-space')).toMatch(/^\d+px$/);
+    expect(document.documentElement.style.getPropertyValue('--srp-offline-banner-space-bottom')).toMatch(/^\d+px$/);
     await screen.rerender(<OfflineBanner online />);
     await expect.poll(() => document.querySelector('[data-component=offline-banner]')).toBe(null);
-    expect([document.documentElement.style.getPropertyValue('--srp-offline-banner-space'), getComputedStyle(document.documentElement).scrollPaddingBottom, document.body.style.paddingBlockEnd]).toEqual(['', 'auto', '']);
+    expect([document.documentElement.style.getPropertyValue('--srp-offline-banner-space-bottom'), getComputedStyle(document.documentElement).scrollPaddingBottom, document.body.style.paddingBlockEnd]).toEqual(['', 'auto', '']);
   });
   test('GR124: the room is measured where the bar comes to rest, not where it is as it slides in', async () => withMotion(async () => {
     const screen = await render(<OfflineBanner online />);
     await screen.rerender(<OfflineBanner online={false}>Changes are kept and sent when you're back.</OfflineBanner>);
     const banner = document.querySelector<HTMLElement>('[data-component=offline-banner]')!;
-    const space = () => parseFloat(document.documentElement.style.getPropertyValue('--srp-offline-banner-space'));
+    const space = () => parseFloat(document.documentElement.style.getPropertyValue('--srp-offline-banner-space-bottom'));
     const early = space();
     await wait(600);
     const settled = Math.ceil(window.innerHeight - banner.getBoundingClientRect().top + 8);
@@ -182,7 +182,7 @@ describe('OfflineBanner', () => {
 
   test('GR172: two bottom bars at once: the page gets the larger room, keeps it while one shows, and gets its own padding back after both, in either order', async () => {
     const room = () => Number(/^calc\((\d+)px\)$/.exec(document.body.style.paddingBlockEnd)?.[1] ?? 0);
-    const space = () => document.documentElement.style.getPropertyValue('--srp-offline-banner-space');
+    const space = () => document.documentElement.style.getPropertyValue('--srp-offline-banner-space-bottom');
     const A = <OfflineBanner key="a" online={false}>Changes are kept.</OfflineBanner>, B = <OfflineBanner key="b" online={false} />;
     document.body.style.paddingBlockEnd = '3px';
     try {
@@ -198,5 +198,22 @@ describe('OfflineBanner', () => {
       await rerender(<>{null}{null}</>);
       expect([document.body.style.paddingBlockEnd, space()], 'b went first').toEqual(['3px', '']);
     } finally { document.body.style.paddingBlockEnd = ''; }
+  });
+});
+
+describe('OfflineBanner (bug hunt, 23 December)', () => {
+  describe('OfflineBanner — Simultaneous top and bottom banners share --srp-offline-banner-space, inflating scroll-padding-top', () => {
+
+    test('a tall bottom banner does not inflate a simultaneous top banner scroll-padding-top', async () => {
+      await render(<>
+        <OfflineBanner online={false} placement="top">Top</OfflineBanner>
+        <OfflineBanner online={false} placement="bottom">{'A much taller bottom offline banner message that wraps across several lines. '.repeat(4)}</OfflineBanner>
+      </>);
+      const bars = document.querySelectorAll<HTMLElement>('[data-component=offline-banner]'), topBar = bars[0]!, botBar = bars[1]!;
+      expect(botBar.offsetHeight).toBeGreaterThan(topBar.offsetHeight + 20);
+      const padTop = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      const expectedTop = Math.ceil(topBar.offsetHeight + 16 + 8);
+      expect(padTop).toBeLessThanOrEqual(expectedTop + 2);
+    });
   });
 });

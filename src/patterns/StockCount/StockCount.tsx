@@ -117,6 +117,7 @@ export function StockCount({ items: initial = demo, place = 'Main Street shop', 
   const [shown, setShown] = React.useState<string[]>(['location', 'expected', 'difference']);
   const [choosing, setChoosing] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [result, setResult] = React.useState<'saved' | 'failed' | null>(null);
   const [clearing, setClearing] = React.useState(false);
   const keep = React.useRef<HTMLButtonElement>(null);
@@ -139,8 +140,10 @@ export function StockCount({ items: initial = demo, place = 'Main Street shop', 
 
   const save = () => {
     setResult(null);
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
-    void Promise.resolve().then(() => onSave?.(items)).then(() => setResult('saved'), () => setResult('failed')).finally(() => setBusy(false));
+    void Promise.resolve().then(() => onSave?.(items)).then(() => setResult('saved'), () => setResult('failed')).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   return (

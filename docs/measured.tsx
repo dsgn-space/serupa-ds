@@ -191,7 +191,7 @@ const shown = (v?: Value) => !v ? '…' : <>
   <span style={{ whiteSpace: 'nowrap' }}>{v[0]}</span>
   {v[1] && <><br />{v[1] === 'off scale' ? <strong>off scale</strong> : <code style={{ whiteSpace: 'nowrap', fontSize: 12 }}>{v[1]}</code>}</>}
 </>;
-const cell: React.CSSProperties = { borderBlockEnd: '1px solid var(--separator)', padding: '8px 8px 8px 0', textAlign: 'start', verticalAlign: 'middle', fontWeight: 'normal' };
+const cell: React.CSSProperties = { borderBlockEnd: '1px solid var(--separator)', padding: '8px 16px 8px 0', textAlign: 'start', verticalAlign: 'middle', fontWeight: 'normal' };
 
 /** Every sample component measured in this browser, at the density of the section it sits in. */
 export function MeasuredStates() {

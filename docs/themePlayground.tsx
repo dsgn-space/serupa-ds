@@ -60,7 +60,7 @@ export function ThemePlayground() {
         <code className="type-code" data-playground-attributes>{html}</code>
         <CopyButton value={html}>Copy the attributes</CopyButton>
       </div>
-      <section aria-label="Preview" {...Object.fromEntries(attrs)} className="border border-separator p-6 bg-bg-raised text-fg" style={{ borderRadius: 'var(--radius-container)' }}>
+      <section aria-label="Preview" data-site-demo="" {...Object.fromEntries(attrs)} className="border border-separator p-6 bg-bg-raised text-fg" style={{ borderRadius: 'var(--radius-container)' }}>
         <Gallery />
       </section>
     </div>

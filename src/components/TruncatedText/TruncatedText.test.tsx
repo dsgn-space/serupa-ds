@@ -210,3 +210,34 @@ describe('TruncatedText', () => {
     }
   });
 });
+
+describe('TruncatedText (bug hunt, 23 December)', () => {
+  describe('TruncatedText — Switching as="span" to as="div" leaves ResizeObserver attached to the detached element', () => {
+    const el = (id: string) => document.getElementById(id) as HTMLElement;
+    const LONG = 'quarterly-report-final-version-2-reviewed-by-finance.pdf';
+
+    test('switching as="span" to as="div" and narrowing container still detects truncation', async () => {
+      function Demo({ as, width }: { as: 'span' | 'div'; width: number }) {
+        return <div style={{ width }}><TruncatedText id="sw" as={as}>{LONG}</TruncatedText></div>;
+      }
+      const r = await render(<Demo as="span" width={900} />);
+      expect(el('sw').hasAttribute('data-truncated')).toBe(false);
+      await r.rerender(<Demo as="div" width={900} />);
+      await r.rerender(<Demo as="div" width={120} />);
+      await expect.poll(() => el('sw').hasAttribute('data-truncated'), { timeout: 1500 }).toBe(true);
+    });
+  });
+
+  describe('TruncatedText — mode="middle" with a newline expands from one line to two lines', () => {
+    const el = (id: string) => document.getElementById(id) as HTMLElement;
+    const narrow = (children: React.ReactNode, width = 160) => <div style={{ width }}>{children}</div>;
+
+    test('mode="middle" with newline keeps single-line layout', async () => {
+      const withNewline = 'quarterly-report\nfinal-version-2-reviewed-by-finance-2026.pdf';
+      await render(narrow(<TruncatedText id="nl" mode="middle">{withNewline}</TruncatedText>));
+      await expect.poll(() => el('nl').hasAttribute('data-truncated')).toBe(true);
+      const lineH = parseFloat(css(el('nl')).lineHeight);
+      expect(el('nl').getBoundingClientRect().height).toBeLessThanOrEqual(lineH + 2);
+    });
+  });
+});

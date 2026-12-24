@@ -115,3 +115,24 @@ describe('Patterns/Integrations', () => {
     expect(bodyText()).toContain('٦ apps');
   });
 });
+
+describe('Integrations: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Connect twice connects once', async () => {
+    const onConnect = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<Integrations onConnect={onConnect} />);
+    twice(screen.getByRole('button', { name: 'Connect Zapier' }));
+    await expect.poll(() => onConnect.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onConnect).toHaveBeenCalledTimes(1);
+  });
+  test('pressing Disconnect twice in the dialog disconnects once', async () => {
+    const onDisconnect = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<Integrations onDisconnect={onDisconnect} />);
+    await screen.getByRole('button', { name: 'Disconnect Slack' }).click();
+    twice(screen.getByRole('button', { name: 'Disconnect', exact: true }));
+    await expect.poll(() => onDisconnect.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onDisconnect).toHaveBeenCalledTimes(1);
+  });
+});

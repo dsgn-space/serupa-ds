@@ -142,3 +142,18 @@ describe('TaskBoard: the 19 December audit', () => {
     await expect.poll(() => [...document.querySelectorAll('[role=status]')].map((e) => e.textContent).join('|')).toContain('Doing has ٢ tasks, over its limit of ١.');
   });
 });
+
+describe('TaskBoard: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Add task twice adds once', async () => {
+    const onAdd = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<TaskBoard columns={board()} onAdd={onAdd} />);
+    await screen.getByRole('button', { name: 'New task' }).click();
+    const dialog = screen.getByRole('dialog', { name: 'New task' });
+    await dialog.getByRole('textbox', { name: /^Title/ }).fill('Delta');
+    twice(dialog.getByRole('button', { name: 'Add task' }));
+    await expect.poll(() => onAdd.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onAdd).toHaveBeenCalledTimes(1);
+  });
+});

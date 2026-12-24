@@ -173,7 +173,7 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
                 </Field>
                 <Field label="New password" error={passwordProblem ?? undefined}
                   hint={
-                    <ul aria-label="Your password needs" className="m-0 flex list-none flex-col gap-1 p-0">
+                    <ul role="list" aria-label="Your password needs" className="m-0 flex list-none flex-col gap-1 p-0">
                       {rules.map((r) => (
                         <li key={r.text} className={`flex items-center gap-2 ${r.met ? 'text-fg' : 'text-fg-secondary'}`}>
                           <Icon name={r.met ? 'check_circle' : 'trip_origin'} size="sm" />

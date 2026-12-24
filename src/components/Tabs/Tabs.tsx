@@ -92,8 +92,9 @@ function TabsRender({ ref, ...props }: TabsProps & React.RefAttributes<HTMLDivEl
   const size = oneOf(['sm', 'md', 'lg'] as const, props.size, 'md');
   // Which values have a TabPanel, so a tab only points (aria-controls) at a panel that exists: a tab row can
   // drive content of its own (a filter, say) with no TabPanel at all.
-  const [panels, setPanels] = React.useState<Record<string, number>>({});
-  const register = React.useCallback((v: string, d: number) => setPanels((p) => Object.assign({}, p, { [v]: (p[v] || 0) + d })), []);
+  // With no prototype, so a tab whose value is "toString" or "constructor" finds only a panel that registered.
+  const [panels, setPanels] = React.useState<Record<string, number>>(() => Object.create(null) as Record<string, number>);
+  const register = React.useCallback((v: string, d: number) => setPanels((p) => Object.assign(Object.create(null) as Record<string, number>, p, { [v]: (p[v] || 0) + d })), []);
   // Controlled with a value no tab has (a stale link, data still loading): the first enabled tab takes the Tab stop,
   // so the tab list can still be reached from the keyboard.
   const [stop, setStop] = React.useState<string | null>(null);
@@ -169,7 +170,12 @@ function TabsRender({ ref, ...props }: TabsProps & React.RefAttributes<HTMLDivEl
     <TabsContext.Provider value={ctx}>
       <div {...rest} ref={mergedRef}
         onFocus={(e) => { focusedIn.current = true; if (rest.onFocus) rest.onFocus(e); }}
-        onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) focusedIn.current = false; if (rest.onBlur) rest.onBlur(e); }}
+        onBlur={(e) => {
+          // Focus going elsewhere, or to the page itself from a tab still there: the Tabs no longer hold it. A tab
+          // closed drops focus to the page too, and that focus is the Tabs' to hand on.
+          if (e.relatedTarget ? !e.currentTarget.contains(e.relatedTarget) : e.target.isConnected) focusedIn.current = false;
+          if (rest.onBlur) rest.onBlur(e);
+        }}
         className={cn('srp-tabs', 'srp-tabs--' + variant, size !== 'md' && 'srp-tabs--' + size, vertical && 'srp-tabs--vertical', props.className)} data-component="tabs" data-variant={variant} data-orientation={vertical ? 'vertical' : 'horizontal'} />
     </TabsContext.Provider>
   );
@@ -305,7 +311,8 @@ export interface TabPanelProps extends React.HTMLAttributes<HTMLDivElement> {
 const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), summary, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
 /** Whether the first thing in el, in reading order, is something Tab lands on rather than text. */
 function startsFocusable(el: HTMLElement): boolean {
-  const first = el.querySelector(FOCUSABLE);
+  // Only one that is drawn: a control with display: none (or in a hidden part) isn't in the Tab order.
+  const first = Array.from(el.querySelectorAll<HTMLElement>(FOCUSABLE)).find((x) => x.getClientRects().length > 0);
   if (!first) return false;
   const before = el.ownerDocument.createRange();
   before.setStart(el, 0); before.setEndBefore(first);
@@ -350,7 +357,7 @@ function TabPanelRender({ ref, ...props }: TabPanelProps & React.RefAttributes<H
     const look = () => { const t = startsFocusable(el) ? -1 : 0; if (el.tabIndex !== t) el.tabIndex = t; };
     look();
     const watch = new MutationObserver(look);
-    watch.observe(el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['disabled', 'href', 'tabindex', 'hidden'] });
+    watch.observe(el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['disabled', 'href', 'tabindex', 'hidden', 'style', 'class'] });
     return () => watch.disconnect();
   }, [selected, props.tabIndex]);
   const mergedRef3 = useMergedRef(ref, (n) => { own.current = n; });

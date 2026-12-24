@@ -7,7 +7,8 @@
 .srp-truncated-text { display: block; min-inline-size: 0; max-inline-size: var(--sizing-full); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 /* Cut in the middle: the whole text shrinks to an ellipsis and its last few characters (data-end) are drawn after
    it, as generated content with empty alternative text: screen readers skip it and a copy leaves it out. */
-.srp-truncated-text--middle { display: flex; text-overflow: clip; white-space: pre; }
+/* nowrap, not pre: a line break in the text is a space here, so it stays one line. */
+.srp-truncated-text--middle { display: flex; text-overflow: clip; white-space: nowrap; }
 .srp-truncated-text--middle::after { content: attr(data-end); content: attr(data-end) / ""; flex: none; }
 .srp-truncated-text__start { overflow: hidden; min-inline-size: var(--spacing-0); text-overflow: ellipsis; }
 .srp-truncated-text--clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--srp-truncated-text-lines); line-clamp: var(--srp-truncated-text-lines); white-space: normal; overflow-wrap: anywhere; }

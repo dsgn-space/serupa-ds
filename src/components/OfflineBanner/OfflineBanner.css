@@ -36,10 +36,10 @@
 }
 /* What the keyboard focuses, or a #link jumps to, scrolls into view clear of the bar, not under it (GR122, WCAG
    2.4.11): OfflineBanner measures the bar, its gap from the edge and --srp-offline-gap of room into
-   --srp-offline-banner-space while it shows. A top bar sits below a sticky Navbar (GR134), so its space holds both. */
+   --srp-offline-banner-space-bottom or -top (one for each edge) while it shows. A top bar sits below a sticky Navbar (GR134), so its space holds both. */
 .srp-offline-banner { --srp-offline-gap: var(--spacing-2); }
-:root:has(.srp-offline-banner--bottom:not([data-leaving])) { scroll-padding-bottom: var(--srp-offline-banner-space, var(--spacing-16)); }
-:root:has(.srp-offline-banner--top:not([data-leaving])) { scroll-padding-top: var(--srp-offline-banner-space, calc(var(--srp-navbar-offset, var(--spacing-0)) + var(--spacing-16))); }
+:root:has(.srp-offline-banner--bottom:not([data-leaving])) { scroll-padding-bottom: var(--srp-offline-banner-space-bottom, var(--spacing-16)); }
+:root:has(.srp-offline-banner--top:not([data-leaving])) { scroll-padding-top: var(--srp-offline-banner-space-top, calc(var(--srp-navbar-offset, var(--spacing-0)) + var(--spacing-16))); }
 .srp-offline-banner--bottom { inset-block-end: max(var(--offline-banner-offset, var(--spacing-4)), env(safe-area-inset-bottom), calc(var(--srp-bottom-nav-space, var(--spacing-0)) + var(--offline-banner-offset, var(--spacing-4)))); }   /* above a BottomNav */
 .srp-offline-banner--top { inset-block-start: max(var(--offline-banner-offset, var(--spacing-4)), env(safe-area-inset-top)); }
 /* Below a sticky Navbar, which already keeps clear of the notch: over it, the bar hid its brand, its actions and the

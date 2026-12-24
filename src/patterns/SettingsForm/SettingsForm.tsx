@@ -97,19 +97,28 @@ function useSection<K extends keyof SettingsValues>(key: K, saved0: SettingsValu
   const [status, setStatus] = React.useState<SaveState>('idle');
   const [savedAt, setSavedAt] = React.useState<number | undefined>(undefined);
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
+  // One save at a time, however fast the presses; and an edit made while it's on its way isn't what was saved, so
+  // the section doesn't say "Saved" over it.
+  const saving = React.useRef(false), editedSince = React.useRef(false);
   const save = async () => {
+    if (saving.current) return;
     const found = check(draft);
     setErrors(found);
     if (found.length) { setStatus('idle'); return; }
+    saving.current = true; editedSince.current = false;
     setStatus('saving');
+    const sent = draft;
     try {
-      await onSave?.(key, draft);
-      setSaved(draft);
+      await onSave?.(key, sent);
+      setSaved(sent);
       setSavedAt(Date.now());
-      setStatus('saved');
-    } catch { setStatus('error'); }
+      setStatus(editedSince.current ? 'idle' : 'saved');
+    } catch { setStatus('error'); } finally { saving.current = false; }
   };
-  const set = (patch: Partial<SettingsValues[K]>) => { setDraft({ ...draft, ...patch }); if (status === 'saved') setStatus('idle'); };
+  const set = (patch: Partial<SettingsValues[K]>) => {
+    if (saving.current) editedSince.current = true;
+    setDraft({ ...draft, ...patch }); if (status === 'saved') setStatus('idle');
+  };
   return { draft, set, dirty, errors, status, savedAt, save: () => void save() };
 }
 

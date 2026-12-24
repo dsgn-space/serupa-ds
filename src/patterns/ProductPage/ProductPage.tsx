@@ -183,6 +183,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
   const [picture, setPicture] = React.useState(0);
   const [viewing, setViewing] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [inCart, setInCart] = React.useState(cartCount);
 
   const pick = (id: string, value: string) => {
@@ -196,11 +197,13 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
     if (gaps.length) { e.currentTarget.querySelector<HTMLInputElement>(`input[name="option-${gaps[0]}"]:not(:disabled)`)?.focus(); return; }
     const line: ProductCartLine = { options: picked, quantity: Math.min(Math.max(1, quantity ?? 1), max ?? Infinity) };
     setFailed(false);
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     void Promise.resolve().then(() => onAddToCart?.(line)).then(() => {
       setInCart((n) => n + line.quantity);
       toast({ title: 'Added to your cart', description: lineName(product, line, formatNumber(line.quantity, locale)), tone: 'success' });
-    }, () => setFailed(true)).finally(() => setBusy(false));
+    }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   // The name isn't known while it loads or after a failed load, so the h1 says only what the page is.

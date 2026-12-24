@@ -59,6 +59,8 @@ function intlOptions(day: boolean, o: FormatDateOptions, zone: string | undefine
   if (!parts && !styles.dateStyle && !styles.timeStyle) styles.dateStyle = 'medium';
   const out: Intl.DateTimeFormatOptions = { ...styles, ...own, timeZone: day ? 'UTC' : o.timeZone ?? own.timeZone ?? zone };
   if (day) for (const p of ['hour', 'minute', 'second', 'dayPeriod', 'fractionalSecondDigits', 'timeZoneName'] as const) delete out[p];
+  // Only time parts asked for, on a day: the day in its default style, not Intl's bare numbers ("11/20/2026").
+  if (day && parts && !PARTS.some((p) => out[p] !== undefined)) out.dateStyle = o.dateStyle || 'medium';
   return out;
 }
 

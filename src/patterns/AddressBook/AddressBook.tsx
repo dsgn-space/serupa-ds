@@ -107,6 +107,7 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
   const [problems, setProblems] = React.useState<ReturnType<typeof addressProblems>>({});
   const [tries, setTries] = React.useState(0);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const heading = React.useRef<HTMLHeadingElement>(null);
   const shown = list.filter((a) => !gone.has(a.id));
@@ -127,6 +128,8 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
     setTries((t) => t + 1);
     if (REQUIRED.some((k) => found[k])) return;
     const out: Draft = Object.fromEntries(Object.entries(draft).map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v])) as Draft;
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     setFailed(false);
     void Promise.resolve().then(() => onSave?.(out)).then((id) => {
@@ -136,7 +139,7 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
       if (makeDefault || !shown.some((x) => x.id === def)) { setDef(saved.id); onDefaultChange?.(saved.id); }
       setDraft(null);
       toast({ title: out.id ? `Saved ${saved.label}` : `Added ${saved.label}`, tone: 'success' });
-    }, () => setFailed(true)).finally(() => setBusy(false));
+    }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   const remove = (a: SavedAddress) => {
@@ -168,7 +171,7 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
               : loading ? <Card><Skeleton shape="text" lines={5} label="Loading addresses" /></Card>
               : !shown.length ? <EmptyState icon="location_on" title="No addresses yet" description="Add one, and it’s ready at checkout." headingLevel={3} />
               : (
-                <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
+                <ul role="list" className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
                   {shown.map((a) => {
                     const isDef = a.id === def;
                     return (

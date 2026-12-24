@@ -421,3 +421,64 @@ describe('TimePicker held state', () => {
     expect(await page2('ltr', 'ar-EG', '٣:٣٠ م')).toEqual(['rtl', false, 'left']);
   });
 });
+
+describe('TimePicker (bug hunt, 24 December)', () => {
+  describe('TimePicker — Required TimePicker with unreadable text passes native validation and submits empty', () => {
+    test('required TimePicker with unreadable text does not pass native validation and submit empty', async () => {
+      let sent: string | null | undefined;
+      const screen = await render(
+        <form onSubmit={(e) => { e.preventDefault(); sent = new FormData(e.currentTarget).get('time') as string | null; }}>
+          <TimePicker aria-label="Start time" name="time" required />
+          <button type="submit">Submit</button>
+        </form>,
+      );
+      const input = screen.getByRole('combobox', { name: 'Start time' }).element() as HTMLInputElement;
+      await screen.getByRole('combobox', { name: 'Start time' }).fill('abc');
+      expect(input.value).toBe('abc');
+      const form = input.form!;
+      form.requestSubmit();
+      expect(sent).not.toBe('');
+    });
+  });
+
+  describe('TimePicker — Rejected-input error message is not cleared on form.reset() or external controlled value change', () => {
+    test('rejected error message clears on form reset', async () => {
+      const screen = await render(
+        <form id="tp-reset-form">
+          <TimePicker aria-label="Uncontrolled time" defaultValue="09:00" />
+        </form>,
+      );
+      const input = screen.getByRole('combobox', { name: 'Uncontrolled time' });
+      await input.fill('nonsense');
+      await userEvent.keyboard('{Tab}');
+      await expect.poll(() => input.element().getAttribute('aria-describedby') || '').toMatch(/-rejected/);
+      (document.getElementById('tp-reset-form') as HTMLFormElement).reset();
+      await expect.poll(() => input.element().getAttribute('aria-describedby') || '').not.toMatch(/-rejected/);
+    });
+
+    test('rejected error message clears on external controlled value change', async () => {
+      const controlled = await render(<TimePicker aria-label="Controlled time" value="09:00" onValueChange={() => {}} />);
+      const cInput = controlled.getByRole('combobox', { name: 'Controlled time' });
+      await cInput.fill('25:00');
+      await userEvent.keyboard('{Tab}');
+      await expect.poll(() => cInput.element().getAttribute('aria-describedby') || '').toMatch(/-rejected/);
+      await controlled.rerender(<TimePicker aria-label="Controlled time" value="10:30" onValueChange={() => {}} />);
+      expect(cInput.element().getAttribute('aria-describedby') || '').not.toMatch(/-rejected/);
+    });
+  });
+
+  describe('TimePicker — Pressing Enter on invalid typed text with list open reports reason: ’select’', () => {
+    test('pressing Enter on unreadable typed text with the list open keeps the list open, so nothing reports "select"', async () => {
+      const reasons: string[] = [];
+      const screen = await render(<TimePicker aria-label="Alarm" onOpenChange={(o, d) => { if (!o) reasons.push(d.reason); }} />);
+      const input = screen.getByRole('combobox', { name: 'Alarm' });
+      await input.click();
+      await userEvent.keyboard('{ArrowDown}');
+      await input.fill('99:99');
+      await userEvent.keyboard('{Enter}');
+      await expect.poll(() => input.element().getAttribute('aria-describedby') || '').toMatch(/-rejected/);
+      expect(reasons).not.toContain('select');
+      expect(input.element().getAttribute('aria-expanded')).toBe('true');
+    });
+  });
+});

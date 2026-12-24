@@ -121,7 +121,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
                 <Rating readOnly value={average} allowHalf size="lg" />
                 <p className="m-0 text-fg-secondary">{formatNumber(average, locale, { minimumFractionDigits: 1 })} from {reviewsWords(reviews.length)}</p>
               </div>
-              <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0">
                 {counts.map((c) => (
                   <li key={c.stars}>
                     <Meter label={c.stars === 1 ? '1 star' : `${num(c.stars)} stars`} showValue size="sm" value={c.count} max={Math.max(1, reviews.length)}

@@ -82,3 +82,16 @@ describe('Patterns/Status page', () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('StatusPage: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Subscribe twice subscribes once', async () => {
+    const onSubscribe = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<StatusPage onSubscribe={onSubscribe} />);
+    await screen.getByRole('textbox', { name: /^Email/ }).fill('ana@example.com');
+    twice(screen.getByRole('button', { name: 'Subscribe' }));
+    await expect.poll(() => onSubscribe.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSubscribe).toHaveBeenCalledTimes(1);
+  });
+});

@@ -139,7 +139,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
                     <span>{num(mi + 1)}. {m.title}</span>
                     <span className="text-sm font-normal text-fg-secondary">{d === m.lessons.length ? 'Done' : lessonsWords(d, m.lessons.length)}</span>
                   </span>}>
-                    <ol className="m-0 flex list-none flex-col gap-3 pt-2">
+                    <ol role="list" className="m-0 flex list-none flex-col gap-3 pt-2">
                       {m.lessons.map((l) => (
                         <li key={l.id} className="flex flex-wrap items-center justify-between gap-3">
                           <span className="min-w-0">

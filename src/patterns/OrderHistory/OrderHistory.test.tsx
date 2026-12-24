@@ -98,3 +98,15 @@ describe('Patterns/Order history', () => {
     await expect.poll(() => toasted('Added to your cart: Linen shirt, Notebook and')).toBe(true);
   });
 });
+
+describe('OrderHistory: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Buy again twice adds the order once', async () => {
+    const onBuyAgain = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<OrderHistory orders={few} onBuyAgain={onBuyAgain} />);
+    twice(screen.getByRole('button', { name: 'Buy again: order A-2' }));
+    await expect.poll(() => onBuyAgain.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onBuyAgain).toHaveBeenCalledTimes(1);
+  });
+});

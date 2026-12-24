@@ -85,13 +85,28 @@ function PopoverRender({ ref, ...props }: PopoverProps & React.RefAttributes<HTM
   }, [controlled, setInner, askRef, shownRef]);
   const finalRef = useLatest(props.finalFocus);
   // Back to finalFocus when it's still on the page, else to the trigger (Dialog does the same).
-  const close = React.useCallback((reason: OpenChangeReason, focusTrigger: boolean) => {
-    set(false, reason);
-    if (!focusTrigger) return;
+  const goBack = React.useCallback(() => {
     const back = finalRef.current && finalRef.current.current;
     const to = back && back.isConnected ? back : triggerRef.current;
     if (to) moveFocus(to);
-  }, [set, finalRef]);
+  }, [finalRef]);
+  // Asked to close while open is controlled, focus waits for the app to close it: an app that keeps it open keeps
+  // focus inside, where the person is still working.
+  const backWhenClosed = React.useRef(false);
+  const close = React.useCallback((reason: OpenChangeReason, focusTrigger: boolean) => {
+    set(false, reason);
+    if (!focusTrigger) return;
+    if (shownRef.current) { backWhenClosed.current = true; return; }
+    goBack();
+  }, [set, shownRef, goBack]);
+  useIsoLayoutEffect(() => {
+    if (open || !backWhenClosed.current) return;
+    backWhenClosed.current = false;
+    // Only when focus was in the panel, or fell to the page as it closed: a close that came after focus moved
+    // elsewhere leaves it there.
+    const active = document.activeElement;
+    if (!active || active === document.body || !active.isConnected || (panelRef.current && panelRef.current.contains(active))) goBack();
+  }, [open, goBack]);
   const closeFromContent = React.useCallback(() => close('close', true), [close]);
   const focusFirst = props.initialFocus !== 'panel';
   const initialRef = useLatest(typeof props.initialFocus === 'object' ? props.initialFocus : undefined);
