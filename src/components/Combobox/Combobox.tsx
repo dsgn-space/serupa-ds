@@ -24,10 +24,8 @@ import { announce } from '../../internal/announce';
 import { NAME_HOW, useNameCheck } from '../../internal/nameCheck';
 import { Badge } from '../Badge/Badge';
 import { Highlight } from '../Highlight/Highlight';
-import { en as ownWords } from './labels';
+import { en as words } from './labels';
 import { en as checkboxWords } from '../Checkbox/labels';
-// A required field with text that picked nothing says what Checkbox's required group says.
-const words = { ...ownWords, selectAtLeastOne: checkboxWords.selectAtLeastOne };
 import { windowBlur } from '../../internal/focus';
 import { announcePause, typingPause } from '../../internal/timing';
 import { useVirtual } from '../../internal/virtual';
@@ -183,6 +181,8 @@ function ComboboxRender({ ref, ...given }: ComboboxProps & React.RefAttributes<H
   const props = useFieldControl(given as AnyProps);   // the props a surrounding Field hands it, at any depth
   const fieldLabel = React.useContext(FieldContext)?.labelId;   // names the listbox when a Field's <label for> names the field
   const sds = useSettings(words);
+  // A required field with text that picked nothing says what Checkbox's required group says.
+  const pickOne = useSettings(checkboxWords).labels.selectAtLeastOne;
   const locale = useLocale();
   const rest = omit(props, { size: 1, invalid: 1, startIcon: 1, className: 1, style: 1, options: 1, value: 1, defaultValue: 1, onValueChange: 1, onInputValueChange: 1, inputValue: 1, defaultInputValue: 1, filter: 1, clearable: 1, loading: 1, emptyText: 1, loadingText: 1, toggleLabel: 1, clearLabel: 1, name: 1, multiple: 1, loadOptions: 1, debounce: 1, open: 1, defaultOpen: 1, onOpenChange: 1, onCreate: 1, limit: 1, freeText: 1, inlineComplete: 1 } as const);
   const multi = props.multiple === true;
@@ -310,7 +310,7 @@ function ComboboxRender({ ref, ...given }: ComboboxProps & React.RefAttributes<H
   });
   // Required, with text that picked nothing (the answer to it still on its way): the field isn't filled, though its
   // text box is, so the form isn't sent with nothing for it.
-  const unpicked = !!rest.required && !multi && !free && value == null && text.trim() !== '' ? sds.labels.selectAtLeastOne : '';
+  const unpicked = !!rest.required && !multi && !free && value == null && text.trim() !== '' ? pickOne : '';
   useIsoLayoutEffect(() => { if (input.current) input.current.setCustomValidity(unpicked); }, [unpicked]);
 
   // A new value (or a new label for it) puts its label in the field, unless the person is typing. Done while
