@@ -318,3 +318,13 @@ describe('rendered again by its parent', () => {
     expect(firstBar(r.container)).toBe(before);
   });
 });
+
+describe('StatusTracker: quick keys', () => {
+  test('two arrows before it renders move two days', async () => {
+    await render(<Days />);
+    bar(80).focus();
+    bar(80).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    (document.activeElement as HTMLElement).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    await expect.poll(() => document.activeElement).toBe(bar(82));
+  });
+});

@@ -2,7 +2,7 @@
 import * as React from 'react';
 import { useControlSize } from '../../internal/controlSize';
 import { pressFocuses } from '../../internal/affix';
-import { useMergedRef, cn, domId, isInvalid, oneOf, SIZES } from '../../internal/cn';
+import { useIsoLayoutEffect, useMergedRef, cn, domId, isInvalid, oneOf, SIZES } from '../../internal/cn';
 import { compare, datePattern, formatDate, isoDate, parseDate, toDay } from '../../internal/dates';
 import { reject } from '../../internal/rejectInput';
 import { useAnchoredLayer } from '../../internal/useAnchoredLayer';
@@ -136,10 +136,14 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
   useAnchoredLayer(open, panel, box, { placement: 'bottom-start', offsetVar: '--srp-dp-offset', onOutside: () => close(false, 'outside'), onFocusOutside: () => close(false, 'blur'), inside: button });
 
   const typed = parseDate(text, locale);
+  // Text a form would send as nothing, or as another day, stops the form until it's read: "abc" in a required field
+  // isn't an answer. As TimePicker and NumberInput do.
+  const unread = text.trim() === '' || text === (value ? formatDate(value, locale) : '') || (typed && allowed(typed)) ? '' : sds.labels.inputNotAccepted(text.trim());
+  useIsoLayoutEffect(() => { if (field.current) field.current.setCustomValidity(unread); }, [unread]);
   const mergedRef = useMergedRef(ref, (n) => { field.current = n; nameRef(n); });
   return (
     <>
-    <span ref={box} className={cn('srp-input', 'srp-input--size-' + size, 'srp-date-picker', invalid && 'srp-input--invalid', disabled && 'srp-input--disabled', readOnly && 'srp-input--readonly', className)} data-invalid={invalid ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={style} data-component="date-picker" data-state={open ? 'open' : 'closed'} data-size={size} onMouseDown={(e) => pressFocuses(field)(e)} onPointerEnter={calendarPart.warm} onFocus={calendarPart.warm}>
+    <span ref={box} className={cn('srp-input', 'srp-input--size-' + size, 'srp-date-picker', invalid && 'srp-input--invalid', disabled && 'srp-input--disabled', readOnly && !disabled && 'srp-input--readonly', className)} data-invalid={invalid ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly && !disabled ? '' : undefined} style={style} data-component="date-picker" data-state={open ? 'open' : 'closed'} data-size={size} onMouseDown={(e) => pressFocuses(field)(e)} onPointerEnter={calendarPart.warm} onFocus={calendarPart.warm}>
       <input {...rest} ref={mergedRef}
         lang={rest.lang ?? lang} type="text" inputMode="numeric" autoComplete={rest.autoComplete || 'off'} className="srp-input__field" value={text} disabled={disabled} readOnly={readOnly}
         placeholder={placeholder != null ? placeholder : datePattern(locale)} aria-invalid={invalid || undefined} aria-describedby={cn(rest['aria-describedby'], id + '-format', rejected && id + '-rejected')}

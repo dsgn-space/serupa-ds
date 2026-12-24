@@ -129,3 +129,36 @@ describe('Patterns/Timesheet: a second press while sending (Audit 5)', () => {
     expect(onSend).toHaveBeenCalledTimes(1);
   });
 });
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('Timesheet: Gemini, 24 December (1)', () => {
+  const active = () => document.activeElement as HTMLElement;
+  const cell = (id: string, i: number) => document.getElementById(`ts-${id}-${i}`) as HTMLInputElement;
+
+  describe('Timesheet', () => {
+    test('editing hours while Send for approval is in flight does not show unsent hours on Sent confirmation', async () => {
+      let finish!: () => void;
+      const onSend = vi.fn(() => new Promise<void>((r) => { finish = r; }));
+      const screen = await render(<Timesheet onSend={onSend} />);
+      await screen.getByRole('button', { name: 'Send for approval' }).click();
+      await expect.poll(() => !!finish).toBe(true);
+      await userEvent.fill(cell('web', 0), '10');
+      await userEvent.tab();
+      finish();
+      await expect.poll(() => active().textContent).toBe('Sent to Maya Chen for approval');
+      const summary = document.querySelector('section[aria-labelledby="ts-sent"] p')!.textContent;
+      // In the page's digits (Arabic-Indic in ar-EG): read as Latin ones.
+      expect((summary ?? '').replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660))).toContain('16 hours');
+    });
+  });
+});
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('Timesheet: Gemini, 24 December (2)', () => {
+  describe('Timesheet', () => {
+    test('with no projects to add hours to, Send is off rather than pointing its error at a disabled field', async () => {
+      const screen = await render(<Timesheet projects={[]} defaultHours={{}} />);
+      expect((screen.getByRole('button', { name: 'Send for approval' }).element() as HTMLButtonElement).disabled).toBe(true);
+    });
+  });
+});

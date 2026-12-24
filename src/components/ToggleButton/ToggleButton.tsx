@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { useControllable } from '../../internal/controllable';
-import { cn, oneOf } from '../../internal/cn';
+import { cn, oneOf, useIsoLayoutEffect } from '../../internal/cn';
 import { ButtonBase, type ButtonAsButtonProps } from '../Button/Button';
 import type { IconSource } from '../Icon/Icon';
 import { named } from '../../internal/component';
@@ -23,6 +23,9 @@ function ToggleButtonRender({ ref, ...props }: ToggleButtonProps & React.RefAttr
   const { pressed, defaultPressed, onPressedChange, variant, className, onClick, ...rest } = props;
   const [pressedIn, setOwn, controlled] = useControllable<boolean>(pressed, !!defaultPressed, 'ToggleButton', 'pressed');
   const on = !!pressedIn;
+  // Pressed as last rendered, or as the last click set it (uncontrolled): two quick clicks turn it on and off again.
+  const now = React.useRef(on);
+  useIsoLayoutEffect(() => { now.current = on; }, [on]);
   const v = oneOf(['outline', 'ghost'] as const, variant, 'outline');
   return (
     <ButtonBase {...rest} ref={ref} variant={v} aria-pressed={on}
@@ -30,8 +33,9 @@ function ToggleButtonRender({ ref, ...props }: ToggleButtonProps & React.RefAttr
       onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
         if (onClick) onClick(e);
         if (e.defaultPrevented) return;
-        if (!controlled) setOwn(!on);
-        if (onPressedChange) onPressedChange(!on);
+        const next = !now.current;
+        if (!controlled) { now.current = next; setOwn(next); }   // controlled, it's the app's until it renders it
+        if (onPressedChange) onPressedChange(next);
       }} />
   );
 }

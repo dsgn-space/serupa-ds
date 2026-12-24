@@ -125,6 +125,9 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
   // What the app passes once loading ends replaces what was there, which was empty or the demo.
   const [wasLoading, setWasLoading] = React.useState(loading);
   if (wasLoading !== loading) { setWasLoading(loading); if (!loading) setEvents(start); }
+  // A retry that loads them (loadFailed turns off) reads the events again, as the end of loading does.
+  const [wasFailed, setWasFailed] = React.useState(loadFailed);
+  if (wasFailed !== loadFailed) { setWasFailed(loadFailed); if (!loadFailed) setEvents(start); }
   const calendar = React.useRef<HTMLDivElement>(null);
   const newButton = React.useRef<HTMLElement | null>(null);
   // Back to the calendar after a dialog closes on something that's gone: its focused day, or the calendar.
@@ -153,7 +156,9 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
   const [busy, setBusy] = React.useState(false);
   const inFlight = React.useRef(false);
   const made = React.useRef(0);
-  const ask = (slot?: CalendarSlot) => { setDraft(blank(slot)); setProblems({}); setAddFailed(false); };
+  // Each opening of the form: an add that finishes after the form was closed and opened again doesn't close the new one.
+  const asked = React.useRef(0);
+  const ask = (slot?: CalendarSlot) => { asked.current++; setDraft(blank(slot)); setProblems({}); setAddFailed(false); };
   const edit = (patch: Partial<CalendarEventDraft>) => {
     if (!draft) return;
     setDraft({ ...draft, ...patch });
@@ -172,10 +177,11 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
     if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
     inFlight.current = true;
     setBusy(true);
+    const mine = asked.current;
     void Promise.resolve().then(() => onAdd?.(sent)).then((id) => {
       const made1 = eventFrom(sent, typeof id === 'string' && id ? id : `new-${++made.current}`);
       setEvents((now) => [...now, made1]);
-      setDraft(null);
+      if (asked.current === mine) setDraft(null);
       toast({ title: `Added “${made1.title}”`, description: whenWords(made1, locale), tone: 'success' });
     }, () => setAddFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
@@ -186,14 +192,18 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
   // never a dialog without a name.
   const [detailsTitle, setDetailsTitle] = React.useState('Event');
   if (open && open.title && open.title !== detailsTitle) setDetailsTitle(open.title);
+  // Events on their way out: a second press of Delete before the dialog closes deletes nothing more.
+  const going = React.useRef(new Set<string>());
   const remove = (e: CalendarEvent) => {
+    if (going.current.has(e.id)) return;
+    going.current.add(e.id);
     setOpen(null);
     setEvents((now) => now.filter((x) => x.id !== e.id));
     toCalendar();
     toast.undo({
       title: `Deleted “${e.title}”`,
-      commit: () => onDelete?.(e),
-      onUndo: () => setEvents((now) => (now.some((x) => x.id === e.id) ? now : [...now, e])),
+      commit: () => { going.current.delete(e.id); onDelete?.(e); },
+      onUndo: () => { going.current.delete(e.id); setEvents((now) => (now.some((x) => x.id === e.id) ? now : [...now, e])); },
     });
   };
 

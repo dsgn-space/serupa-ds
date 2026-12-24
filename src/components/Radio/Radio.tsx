@@ -117,7 +117,7 @@ function RadioGroupRender({ ref, ...props }: RadioGroupProps & React.RefAttribut
     nameRef(n);
   });
   return (
-    <div {...rest} ref={groupRef} role="radiogroup" aria-invalid={invalid || undefined} aria-required={props.required || rest['aria-required'] || undefined} aria-disabled={props.disabled || undefined} aria-readonly={props.readOnly || undefined}
+    <div {...rest} ref={groupRef} role="radiogroup" aria-invalid={invalid || undefined} aria-required={props.required || rest['aria-required'] || undefined} aria-disabled={props.disabled || undefined} aria-readonly={(props.readOnly && !props.disabled) || undefined}
       className={cn('srp-radio-group', 'srp-radio-group--' + orientation, props.variant === 'card' && 'srp-radio-group--card', invalid && 'srp-radio-group--invalid', props.className)} data-component="radio-group" data-orientation={orientation}>
       <RadioContext.Provider value={ctx}>{props.children}</RadioContext.Provider>
     </div>
@@ -156,7 +156,7 @@ function RadioRender({ ref, ...props }: RadioProps & React.RefAttributes<HTMLInp
   // Read-only (the group's, or its own): the native readonly does nothing on a radio, so a click (Space clicks too) is
   // canceled, which puts the check back, as Checkbox does. Your onClick still runs; onChange doesn't, and the change
   // event React makes from the click stops here, so a form's onChange around it hears nothing either.
-  const readOnly = !!rest.readOnly;
+  const readOnly = !!rest.readOnly && !rest.disabled;
   if (readOnly) {
     rest.onChange = (e) => { e.stopPropagation(); };
     const onClick = rest.onClick;

@@ -84,3 +84,17 @@ describe('Patterns/Poll', () => {
     expect(screen.getByRole('button', { name: /vote/i }).elements()).toHaveLength(0);
   });
 });
+
+describe('Poll: one vote at a time', () => {
+  test('a second press before the first vote settles sends nothing', async () => {
+    const onVote = vi.fn(() => new Promise<Record<string, number>>(() => {}));
+    const screen = await render(<Poll onVote={onVote} />);
+    await screen.getByRole('radio', { name: 'A boat trip on the river' }).click();
+    const form = (screen.getByRole('button', { name: 'Vote' }).element() as HTMLButtonElement).form!;
+    form.requestSubmit();
+    form.requestSubmit();
+    await expect.poll(() => onVote.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onVote).toHaveBeenCalledTimes(1);
+  });
+});

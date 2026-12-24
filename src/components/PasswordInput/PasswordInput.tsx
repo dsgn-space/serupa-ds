@@ -44,11 +44,15 @@ function PasswordInputRender({ ref, ...props }: PasswordInputProps & React.RefAt
   const sds = useSettings(words);
   const rest = omit(props, { size: 1, invalid: 1, startIcon: 1, className: 1, style: 1, revealed: 1, defaultRevealed: 1, onRevealedChange: 1, toggleLabel: 1, capsLockHint: 1 } as const);
   const size = oneOf(SIZES, useControlSize(props.size), 'md');
+  const readOnly = !!rest.readOnly && !rest.disabled;   // disabled says it all: a disabled field isn't also read-only
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
   if (invalid) rest['aria-invalid'] = true;
   if (rest.autoComplete === undefined) rest.autoComplete = 'current-password';
   const [revealed, setOwn, controlled] = useControllable(props.revealed, !!props.defaultRevealed, 'PasswordInput', 'revealed');
   const shown = !!revealed;
+  // Shown as last rendered, or as the last press set it (uncontrolled): two quick presses show and hide again.
+  const now = React.useRef(shown);
+  useIsoLayoutEffect(() => { now.current = shown; }, [shown]);
   const left = asIcon(props.startIcon);
   // Caps Lock, read from the key events while the field has focus (there's no event for the key itself).
   const [caps, setCaps] = React.useState(false);
@@ -63,7 +67,9 @@ function PasswordInputRender({ ref, ...props }: PasswordInputProps & React.RefAt
   rest.onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => { sense(e); if (onKeyDown) onKeyDown(e); };
   rest.onKeyUp = (e: React.KeyboardEvent<HTMLInputElement>) => { sense(e); if (onKeyUp) onKeyUp(e); };
   rest.onBlur = (e: React.FocusEvent<HTMLInputElement>) => { setCaps(false); if (onBlur) onBlur(e); };
-  if (caps) rest['aria-describedby'] = cn(rest['aria-describedby'], capsId);
+  // Turning capsLockHint off hides a hint already shown.
+  const capsShown = caps && hint;
+  if (capsShown) rest['aria-describedby'] = cn(rest['aria-describedby'], capsId);
   // Switching the type puts the caret at the start: keep where it was, so typing goes on where it stopped.
   const field = React.useRef<HTMLInputElement | null>(null);
   const caret = React.useRef<[number, number, 'forward' | 'backward' | 'none', number, number] | null>(null);
@@ -116,15 +122,16 @@ function PasswordInputRender({ ref, ...props }: PasswordInputProps & React.RefAt
   };
   const toggle = () => {
     if (!caret.current || msSince(pressed.current) > 1000) capture();
-    if (!controlled) setOwn(!shown);
-    if (props.onRevealedChange) props.onRevealedChange(!shown);
+    const next = !now.current;
+    if (!controlled) { now.current = next; setOwn(next); }   // controlled, it's the app's until it renders it
+    if (props.onRevealedChange) props.onRevealedChange(next);
   };
   return (
-    <span className={cn('srp-input srp-password-input', 'srp-input--size-' + size, invalid && 'srp-input--invalid', rest.disabled && 'srp-input--disabled', rest.readOnly && 'srp-input--readonly', props.className)} data-invalid={invalid ? '' : undefined} data-disabled={rest.disabled ? '' : undefined} data-readonly={rest.readOnly ? '' : undefined}
+    <span className={cn('srp-input srp-password-input', 'srp-input--size-' + size, invalid && 'srp-input--invalid', rest.disabled && 'srp-input--disabled', readOnly && 'srp-input--readonly', props.className)} data-invalid={invalid ? '' : undefined} data-disabled={rest.disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined}
       style={props.style} data-component="password-input" data-size={size} onMouseDown={(e) => pressFocuses(field)(e)}>
       {left != null && left !== false ? <span className="srp-input__icon srp-input__icon--start" aria-hidden>{left}</span> : null}
       <input {...rest} ref={fieldRef} type={shown ? 'text' : 'password'} className="srp-input__field" spellCheck={false} autoCapitalize="off" autoCorrect="off" />
-      {caps ? (
+      {capsShown ? (
         // An icon, with the words for screen readers (they describe the field) and as a tooltip for the pointer.
         <span className="srp-password-input__caps" id={capsId} title={sds.labels.capsLockOn}>
           <Icon icon={icons.KeyboardCapslock} /><VisuallyHidden>{sds.labels.capsLockOn}</VisuallyHidden>

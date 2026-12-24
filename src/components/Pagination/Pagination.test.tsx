@@ -413,3 +413,33 @@ describe('Pagination before the script runs (GR62)', () => {
     expect([l.hasAttribute('data-fit'), l.scrollWidth <= l.clientWidth + 1, new Set(items.map((i) => i.offsetTop)).size]).toEqual([true, true, 1]);
   });
 });
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('Pagination: Gemini, 24 December (1)', () => {
+  const EnUS = ({ children }: { children: React.ReactNode }) => <SerupaProvider locale="en-US">{children}</SerupaProvider>;
+  const named = (id: string, name: string) => document.getElementById(id)!.querySelector(`[aria-label="${name}"]`) as HTMLElement;
+
+  describe('Pagination', () => {
+    test('rapid double-click on Next page in uncontrolled mode advances 1 -> 3 instead of emitting 2 twice', async () => {
+      const calls: number[] = [];
+      await render(<EnUS><Pagination id="pg-dbl" count={10} onPageChange={(n) => calls.push(n)} /></EnUS>);
+      const next = named('pg-dbl', 'Next page') as HTMLButtonElement;
+      next.click();
+      next.click();
+      expect(calls).toEqual([2, 3]);
+    });
+  });
+});
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('Pagination: Gemini, 24 December (2)', () => {
+  const el = (id: string) => document.getElementById(id) as HTMLElement;
+
+  describe('Pagination', () => {
+    test('passing aria-labelledby does not also keep aria-label="Pagination" on nav', async () => {
+      await render(<><h2 id="pg-h">Search results</h2><Pagination id="pg-lbl" count={5} aria-labelledby="pg-h" /></>);
+      expect(el('pg-lbl').hasAttribute('aria-label')).toBe(false);
+      expect(el('pg-lbl').getAttribute('aria-labelledby')).toBe('pg-h');
+    });
+  });
+});

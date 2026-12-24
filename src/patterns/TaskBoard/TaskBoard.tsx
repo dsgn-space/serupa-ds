@@ -127,9 +127,11 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
   const [addFailed, setAddFailed] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const inFlight = React.useRef(false);
+  // Each opening of the form: an add that finishes after the form was closed and opened again doesn't close the new one.
+  const asked = React.useRef(0);
   const made = React.useRef(0);
   const ask = (open: boolean) => {
-    if (open) { setDraft({ title: '', column: columns[0]?.id ?? '' }); setTitleError(null); setAddFailed(false); }
+    if (open) { asked.current++; setDraft({ title: '', column: columns[0]?.id ?? '' }); setTitleError(null); setAddFailed(false); }
     setAdding(open);
   };
   const add = (e: React.FormEvent) => {
@@ -141,10 +143,11 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
     if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
     inFlight.current = true;
     setBusy(true);
+    const mine = asked.current;
     void Promise.resolve().then(() => onAdd?.(sent)).then((id) => {
       const task: BoardTask = { id: typeof id === 'string' && id ? id : `new-${++made.current}`, title: kept };
       setColumns((now) => now.map((c) => (c.id === sent.column ? { ...c, items: [...c.items, task] } : c)));
-      setAdding(false);
+      if (asked.current === mine) setAdding(false);
       toast({ title: `Added “${kept}” to ${columns.find((c) => c.id === sent.column)?.title ?? ''}`, tone: 'success' });
     }, () => setAddFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
@@ -171,7 +174,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
           <OfflineBanner online={online} placement="inline" className="mb-6">This is the board as it was when the page loaded. Moving or adding cards needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Boards', href: '#boards' }, { label: title }]} title={title}
             description={loading || loadFailed ? undefined : countTasks(total, locale)}
-            primary={{ label: 'New task', icon: 'add', onSelect: () => ask(true), disabled: loading || loadFailed }} />
+            primary={{ label: 'New task', icon: 'add', onSelect: () => ask(true), disabled: loading || loadFailed || !columns.length }} />
 
           <div className="flex flex-col gap-4 pt-6">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load the board" onRetry={() => onRetry?.()} headingLevel={2} /> : <>

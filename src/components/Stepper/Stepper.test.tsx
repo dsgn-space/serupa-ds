@@ -339,3 +339,35 @@ describe('Stepper when web fonts load (GR65)', () => {
     await expect.poll(() => nav.classList.contains('srp-stepper--compact')).toBe(true);
   });
 });
+
+describe('Gemini, 24 December, BUG-013', () => {
+test('a blocked onStepClick does not leave going ref stale to later steal focus', async () => {
+  function Demo() {
+    const [c, setC] = React.useState(0);
+    const [showJump, setShowJump] = React.useState(true);
+    return (
+      <div>
+        <Stepper
+          id="fv-st1"
+          steps={STEPS}
+          current={c}
+          clickable="all"
+          onStepClick={() => {}}
+        />
+        {showJump ? (
+          <button type="button" id="fv-st1-jump" onClick={() => { setShowJump(false); setC(2); }}>
+            Jump
+          </button>
+        ) : null}
+      </div>
+    );
+  }
+  await render(<Demo />);
+  await userEvent.click(lis('fv-st1')[2]!.querySelector('button')!);
+  expect(document.activeElement).toBe(lis('fv-st1')[2]!.querySelector('button'));
+  await userEvent.click(el('fv-st1-jump'));
+  await expect.poll(() => steps('fv-st1')[2]!.state).toBe('current');
+  expect(document.activeElement).toBe(document.body);
+});
+
+});

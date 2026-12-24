@@ -126,7 +126,7 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
   const root = React.useRef<HTMLDivElement | null>(null);
   const area = React.useRef<SVGSVGElement | null>(null);
   const inDisabledFieldset = useFieldsetDisabled(root);
-  const disabled = !!props.disabled || inDisabledFieldset, readOnly = !!props.readOnly;
+  const disabled = !!props.disabled || inDisabledFieldset, readOnly = !!props.readOnly && !disabled;
   const own = isInvalid(props.invalid, props['aria-invalid']);
   const required = !!props.required;
   const first: SignatureMethod = props.defaultMethod === 'type' ? 'type' : 'draw';

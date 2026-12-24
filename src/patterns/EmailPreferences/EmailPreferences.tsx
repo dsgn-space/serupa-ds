@@ -80,27 +80,30 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
   const focusFirst = React.useRef(false);
   const page = React.useRef<HTMLElement>(null);
 
-  const save = (next: Record<string, boolean>) => Promise.resolve().then(() => onSave?.(next));
+  // One save at a time: a second press (of Save, Unsubscribe from all or Turn back on) before the first answers saves nothing.
+  const inFlight = React.useRef(false);
+  const save = (next: Record<string, boolean>, done: () => void) => {
+    if (inFlight.current) return;
+    inFlight.current = true;
+    setFailed(false); setBusy(true);
+    void Promise.resolve().then(() => onSave?.(next)).then(done, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
+  };
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    setFailed(false); setBusy(true); setSaid('');
     const next = { ...choices };
-    void save(next).then(() => {
+    if (!inFlight.current) setSaid('');
+    save(next, () => {
       const words = changeWords(emailChanges(topics, saved, next));
       setSaved(next); setSaid(words);
-    }, () => setFailed(true)).finally(() => setBusy(false));
+    });
   };
   const stopAll = () => {
-    setFailed(false);
     const none = Object.fromEntries(topics.map((t) => [t.id, false]));
-    setBusy(true);
-    void save(none).then(() => { setStopped(saved); setSaved(none); setChoices(none); }, () => setFailed(true)).finally(() => setBusy(false));
+    save(none, () => { setStopped(saved); setSaved(none); setChoices(none); });
   };
   const turnBack = () => {
     const back = stopped!;
-    setFailed(false);
-    setBusy(true);
-    void save(back).then(() => { focusFirst.current = true; setSaved(back); setChoices(back); setStopped(null); setSaid(''); }, () => setFailed(true)).finally(() => setBusy(false));
+    save(back, () => { focusFirst.current = true; setSaved(back); setChoices(back); setStopped(null); setSaid(''); });
   };
   React.useEffect(() => {
     if (stopped) answer.current?.focus();

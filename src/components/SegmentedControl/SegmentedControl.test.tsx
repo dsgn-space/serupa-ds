@@ -558,3 +558,55 @@ describe('SegmentedControl', () => {
     expect([r, r]).toEqual([want, 9]);
   });
 });
+
+describe('Gemini, 24 December, BUG-011', () => {
+test('uncontrolled SegmentedControl clears stale hidden input when options drop selected value', async () => {
+  const view = await render(
+    <form id="fv-sc1-form">
+      <SegmentedControl
+        id="fv-sc1"
+        name="period"
+        aria-label="Period"
+        defaultValue="week"
+        options={[{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }]}
+      />
+    </form>,
+  );
+  expect(new FormData(document.getElementById('fv-sc1-form') as HTMLFormElement).get('period')).toBe('week');
+  await view.rerender(
+    <form id="fv-sc1-form">
+      <SegmentedControl
+        id="fv-sc1"
+        name="period"
+        aria-label="Period"
+        defaultValue="week"
+        options={[{ value: 'day', label: 'Day' }, { value: 'month', label: 'Month' }]}
+      />
+    </form>,
+  );
+  expect(new FormData(document.getElementById('fv-sc1-form') as HTMLFormElement).get('period')).not.toBe('week');
+});
+
+});
+
+describe('Gemini, 24 December, BUG-012', () => {
+test('two rapid ArrowRight keydowns before re-render advance two segments', async () => {
+  const onValueChange = vi.fn();
+  await render(<SegmentedControl id="fv-sc2" aria-label="Period" options={PERIODS} defaultValue={PERIODS[0]!.value} onValueChange={onValueChange} />);
+  const first = items('fv-sc2')[0]!;
+  first.focus();
+  first.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+  document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+  expect(onValueChange.mock.calls.map((c) => c[0] as string)).toEqual([PERIODS[1]!.value, PERIODS[2]!.value]);
+});
+
+});
+
+describe('Gemini, 24 December, BUG-023', () => {
+test('disabled and readOnly together should not expose aria-readonly or data-readonly', async () => {
+  await render(<SegmentedControl id="fv-sc3" aria-label="View" options={PERIODS} disabled readOnly />);
+  const g = el('fv-sc3');
+  expect([g.hasAttribute('aria-readonly'), g.hasAttribute('data-readonly')]).toEqual([false, false]);
+});
+
+});

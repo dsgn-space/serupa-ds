@@ -50,7 +50,9 @@ export function useSteps(options: UseStepsOptions): UseSteps {
   const id = React.useId();
   const count = options.steps.length;
   // A whole step within the steps: NaN is the first, 1.5 the second (no step is halfway).
-  const [current, setCurrent] = React.useState(() => Math.min(Math.max(Math.floor(Number(options.defaultStep ?? 0)) || 0, 0), Math.max(count - 1, 0)));
+  const [held, setCurrent] = React.useState(() => Math.min(Math.max(Math.floor(Number(options.defaultStep ?? 0)) || 0, 0), Math.max(count - 1, 0)));
+  // Fewer steps than the one open (the app took some away): the last one is open, so a step is always shown.
+  const current = Math.min(held, Math.max(count - 1, 0));
   const [failed, setFailed] = React.useState<ReadonlySet<number>>(() => new Set());
   const opts = React.useRef(options);
   const now = React.useRef(current);
@@ -67,7 +69,8 @@ export function useSteps(options: UseStepsOptions): UseSteps {
   }, [current]);
 
   const move = (to: number) => {
-    const update = () => { moved.current = true; setCurrent(to); };
+    // now moves at once, so a second back() before the render goes back from here.
+    const update = () => { moved.current = true; now.current = to; setCurrent(to); };
     if (opts.current.transition) void withViewTransition(update, { types: [to > now.current ? 'forward' : 'back'] });
     else update();
   };

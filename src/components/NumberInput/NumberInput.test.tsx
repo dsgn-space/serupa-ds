@@ -663,3 +663,113 @@ describe('NumberInput, compact, with a currency or unit whose text has a k or an
     expect(['mxn', 'km', 'mxk'].map((id) => field(id).getAttribute('aria-valuenow'))).toEqual(['10', '2', '1500']);
   });
 });
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('NumberInput: Gemini, 24 December (1)', () => {
+  const EnUS = ({ children }: { children: React.ReactNode }) => <SerupaProvider locale="en-US">{children}</SerupaProvider>;
+
+  describe('NumberInput', () => {
+    test('required NumberInput with unreadable text does not pass native validation and submit empty', async () => {
+      let sent: string | null | undefined;
+      const screen = await render(
+        <form onSubmit={(e) => { e.preventDefault(); sent = new FormData(e.currentTarget).get('qty') as string | null; }}>
+          <NumberInput aria-label="Quantity" name="qty" required />
+          <button type="submit">Submit</button>
+        </form>,
+        { wrapper: EnUS },
+      );
+      const input = screen.getByRole('spinbutton', { name: 'Quantity' }).element() as HTMLInputElement;
+      await screen.getByRole('spinbutton', { name: 'Quantity' }).fill('abc');
+      expect(input.value).toBe('abc');
+      input.form!.requestSubmit();
+      expect(sent).not.toBe('');
+    });
+  });
+});
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('NumberInput: Gemini, 24 December (2)', () => {
+  const EnUS = ({ children }: { children: React.ReactNode }) => <SerupaProvider locale="en-US">{children}</SerupaProvider>;
+  const render: typeof mount = (ui, options) => mount(ui, { wrapper: EnUS, ...options });
+  const field = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const fill = async (id: string, text: string) => { await userEvent.fill(field(id), text); };
+  const blur = async (id: string) => { field(id).blur(); await expect.poll(() => document.activeElement !== field(id)).toBe(true); };
+
+  describe('NumberInput', () => {
+    test('rejected error message clears on form reset', async () => {
+      await render(<form id="ni-rf"><NumberInput id="ni-r" aria-label="Qty" defaultValue={5} /></form>);
+      await fill('ni-r', 'nope');
+      await blur('ni-r');
+      await expect.poll(() => !!document.querySelector('[id$="-rejected"]')).toBe(true);
+      (document.getElementById('ni-rf') as HTMLFormElement).reset();
+      await expect.poll(() => document.querySelector('[id$="-rejected"]')).toBeNull();
+    });
+
+    test('rejected error message clears on external controlled value change', async () => {
+      const { rerender } = await render(<NumberInput id="ni-c" aria-label="Qty" value={5} onValueChange={() => {}} />);
+      await fill('ni-c', 'nope');
+      await blur('ni-c');
+      await expect.poll(() => !!document.querySelector('[id$="-rejected"]')).toBe(true);
+      await rerender(<NumberInput id="ni-c" aria-label="Qty" value={8} onValueChange={() => {}} />);
+      expect(document.querySelector('[id$="-rejected"]')).toBeNull();
+    });
+  });
+});
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('NumberInput: Gemini, 24 December (3)', () => {
+  const EnUS = ({ children }: { children: React.ReactNode }) => <SerupaProvider locale="en-US">{children}</SerupaProvider>;
+  const render: typeof mount = (ui, options) => mount(ui, { wrapper: EnUS, ...options });
+  const field = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const plus = (id: string) => [...field(id).parentElement!.querySelectorAll<HTMLButtonElement>(`button[aria-controls="${field(id).id}"]`)][1]!;
+
+  describe('NumberInput', () => {
+    test('rapid double-click on Increase steps twice (5 -> 7)', async () => {
+      await render(<NumberInput id="ni-dbl" aria-label="Qty" defaultValue={5} />);
+      const btn = plus('ni-dbl');
+      btn.click();
+      btn.click();
+      await expect.poll(() => field('ni-dbl').value, { timeout: 500 }).toBe('7');
+    });
+  });
+});
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('NumberInput: Gemini, 24 December (4)', () => {
+  const EnUS = ({ children }: { children: React.ReactNode }) => <SerupaProvider locale="en-US">{children}</SerupaProvider>;
+  const render: typeof mount = (ui, options) => mount(ui, { wrapper: EnUS, ...options });
+  const field = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const fill = async (id: string, text: string) => { await userEvent.fill(field(id), text); };
+
+  describe('NumberInput', () => {
+    test('Enter on unreadable text rejects and restores previous value instead of submitting stale value', async () => {
+      const invalid: string[] = [];
+      let sent: string | null | undefined;
+      await render(
+        <form onSubmit={(e) => { e.preventDefault(); sent = new FormData(e.currentTarget).get('qty') as string | null; }}>
+          <NumberInput id="ni-ent" name="qty" aria-label="Qty" defaultValue={5} onInvalidInput={(t, r) => invalid.push(t + ':' + r)} />
+        </form>,
+      );
+      await fill('ni-ent', 'abc');
+      field('ni-ent').focus();
+      await userEvent.keyboard('{Enter}');
+      expect(invalid).toEqual(['abc:unreadable']);
+      expect(field('ni-ent').value).toBe('5');
+      expect(sent).toBeUndefined();
+    });
+  });
+});
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('NumberInput: Gemini, 24 December (5)', () => {
+  const EnUS = ({ children }: { children: React.ReactNode }) => <SerupaProvider locale="en-US">{children}</SerupaProvider>;
+  const render: typeof mount = (ui, options) => mount(ui, { wrapper: EnUS, ...options });
+  const field = (id: string) => document.getElementById(id) as HTMLInputElement;
+
+  describe('NumberInput', () => {
+    test('disabled and readOnly together does not set data-readonly', async () => {
+      await render(<NumberInput id="ni-dr" aria-label="Qty" disabled readOnly defaultValue={1} />);
+      expect(field('ni-dr').parentElement!.hasAttribute('data-readonly')).toBe(false);
+    });
+  });
+});

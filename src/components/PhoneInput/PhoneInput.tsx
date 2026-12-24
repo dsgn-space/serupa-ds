@@ -2,7 +2,7 @@
 import * as React from 'react';
 import { useControlSize } from '../../internal/controlSize';
 import { pressFocuses } from '../../internal/affix';
-import { useMergedRef, cn, domId, isInvalid, omit, oneOf, SIZES } from '../../internal/cn';
+import { useIsoLayoutEffect, useMergedRef, cn, domId, isInvalid, omit, oneOf, SIZES } from '../../internal/cn';
 import { Icon } from '../Icon/Icon';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden';
 import type { InputProps } from '../Input/Input';
@@ -151,6 +151,10 @@ function PhoneInputRender({ ref, ...props }: PhoneInputProps & React.RefAttribut
   });
   const caret = React.useRef<number | null>(null);
   const text = lead != null && !shown ? lead : formatNational(shown, country);
+  // A required field holding only a calling code being typed ("+", "+4", "00") has no number: the form would send
+  // nothing, so it stops the form, as an empty required field does.
+  const noNumber = !!rest.required && !shown && text !== '' ? sds.labels.required : '';
+  useIsoLayoutEffect(() => { if (input.current) input.current.setCustomValidity(noNumber); }, [noNumber]);
   // every render: an edit that reformats the number asks for the caret back, and the new text is there only after the render.
   React.useLayoutEffect(function () {
     if (caret.current == null || !input.current || activeIn(input.current) !== input.current) return;   // its own root's focus, in a shadow root too (GR90)
@@ -234,6 +238,9 @@ function PhoneInputRender({ ref, ...props }: PhoneInputProps & React.RefAttribut
   const [query, setQuery] = React.useState('');
   const [active, setActive] = React.useState(0);
   const locked = !!(rest.disabled || rest.readOnly);
+  const readOnly = !!rest.readOnly && !rest.disabled;   // disabled says it all: a disabled field isn't also read-only
+  // Turned disabled or read-only with the menu open: the menu closes, as its button can't be used any more.
+  if (open && locked) setOpen(false);
   const shownList = useFiltered(list, open ? query : '');
   const here = list.find((x) => x.c.code === country.code);
   const trigger = React.useRef<HTMLButtonElement | null>(null), pop = React.useRef<HTMLDivElement | null>(null), search = React.useRef<HTMLInputElement | null>(null);
@@ -294,7 +301,7 @@ function PhoneInputRender({ ref, ...props }: PhoneInputProps & React.RefAttribut
   };
 
   return (
-    <span ref={boxRef} className={cn('srp-input srp-phone-input', 'srp-input--size-' + size, invalid && 'srp-input--invalid', rest.disabled && 'srp-input--disabled', rest.readOnly && 'srp-input--readonly', props.className)} data-invalid={invalid ? '' : undefined} data-disabled={rest.disabled ? '' : undefined} data-readonly={rest.readOnly ? '' : undefined}
+    <span ref={boxRef} className={cn('srp-input srp-phone-input', 'srp-input--size-' + size, invalid && 'srp-input--invalid', rest.disabled && 'srp-input--disabled', readOnly && 'srp-input--readonly', props.className)} data-invalid={invalid ? '' : undefined} data-disabled={rest.disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined}
       style={props.style} data-component="phone-input" data-size={size} data-state={open ? 'open' : 'closed'} onMouseDown={(e) => pressFocuses(input)(e)}>
       <button ref={trigger} type="button" className="srp-phone-input__country" disabled={locked} data-value={country.code}
         aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? listId : undefined}

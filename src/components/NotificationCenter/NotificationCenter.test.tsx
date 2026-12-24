@@ -264,3 +264,48 @@ describe('an empty title', () => {
     await expect.element(r.getByRole('dialog', { name: 'Notifications' })).toBeVisible();
   });
 });
+
+describe('Gemini, 24 December, BUG-002', () => {
+test('closing and reopening resets the Clear all confirmation prompt', async () => {
+  const view = await render(<NotificationCenter open items={list} onClear={() => {}} />);
+  await expect.poll(() => !!drawer()).toBe(true);
+  await userEvent.click(button('Clear all'));
+  await expect.poll(() => !!button('Keep them')).toBe(true);
+  await view.rerender(<NotificationCenter open={false} items={list} onClear={() => {}} />);
+  await expect.poll(() => !drawer()).toBe(true);
+  await view.rerender(<NotificationCenter open items={list} onClear={() => {}} />);
+  await expect.poll(() => !!drawer()).toBe(true);
+  expect(button('Keep them')).toBeUndefined();
+});
+
+});
+
+describe('Gemini, 24 December, BUG-003', () => {
+test('removing an item after focus blurred to document.body does not steal focus', async () => {
+  const view = await render(<NotificationCenter open items={list} onMarkRead={() => {}} />);
+  await expect.poll(() => rows().length).toBe(2);
+  rows()[0]!.focus();
+  expect(document.activeElement).toBe(rows()[0]);
+  rows()[0]!.blur();
+  expect(document.activeElement).toBe(document.body);
+  await view.rerender(<NotificationCenter open items={[list[1]!]} onMarkRead={() => {}} />);
+  await expect.poll(() => rows().length).toBe(1);
+  expect(document.activeElement).toBe(document.body);
+});
+
+});
+
+describe('Gemini, 24 December, BUG-004', () => {
+test('double-clicking the confirm Clear all button before re-render calls onClear once', async () => {
+  const onClear = vi.fn();
+  await render(<NotificationCenter open items={list} onClear={onClear} />);
+  await expect.poll(() => !!drawer()).toBe(true);
+  await userEvent.click(button('Clear all'));
+  await expect.poll(() => !!button('Keep them')).toBe(true);
+  const confirmBtn = button('Clear all');
+  confirmBtn.click();
+  confirmBtn.click();
+  expect(onClear).toHaveBeenCalledTimes(1);
+});
+
+});

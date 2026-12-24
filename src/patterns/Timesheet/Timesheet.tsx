@@ -106,7 +106,8 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
   const [tries, setTries] = React.useState(0);
   const [busy, setBusy] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
-  const [sent, setSent] = React.useState(false);
+  // The week as it was sent: hours changed while it was sending aren't in it, so the answer says what was sent.
+  const [sent, setSent] = React.useState<Week | null>(null);
   const answer = React.useRef<HTMLHeadingElement>(null);
   const dates = blankDays().map((_, i) => { const d = new Date(`${weekStart}T00:00`); d.setDate(d.getDate() + i); return d; });
   const dayLong = dates.map((d) => d.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' }));
@@ -157,7 +158,8 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
     if (Object.keys(found).length) return;
     setBusy(true);
     inFlight.current = true;
-    void Promise.resolve().then(() => onSend?.(hours, note.trim())).then(() => setSent(true), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
+    const week = hours;
+    void Promise.resolve().then(() => onSend?.(week, note.trim())).then(() => setSent(week), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
   // The week as one range, its shared month and year said once: "February 9 – 15, 2026", "9.–15. Februar 2026".
@@ -183,7 +185,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
           {sent ? (
             <section aria-labelledby="ts-sent" className="flex flex-col items-start gap-3 pt-6">
               <h2 id="ts-sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Sent to {approver} for approval</h2>
-              <p className="m-0">{hoursWords(totals.week)} on {rows.length === 1 ? '1 project' : `${num(rows.length)} projects`}. We’ll email you once it’s approved, or if anything needs a change.</p>
+              <p className="m-0">{hoursWords(weekTotals(sent).week)} on {Object.keys(sent).length === 1 ? '1 project' : `${num(Object.keys(sent).length)} projects`}. We’ll email you once it’s approved, or if anything needs a change.</p>
               <Link href="#timesheets">Back to your timesheets</Link>
             </section>
           ) : (
@@ -241,7 +243,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
               </Field>
               <div className="flex flex-col items-start gap-3">
                 {failed ? <Alert tone="danger">Couldn’t send your timesheet. Try again; every hour is still here.</Alert> : null}
-                <Button type="submit" loading={busy}>Send for approval</Button>
+                <Button type="submit" loading={busy} disabled={!ids.length && !left.length}>Send for approval</Button>
               </div>
             </form>
           )}

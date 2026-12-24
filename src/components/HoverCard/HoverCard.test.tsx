@@ -218,3 +218,23 @@ describe('HoverCard disabled (bug hunt C23)', () => {
     expect([asked, isOpen('hc')]).toEqual([[], false]);
   });
 });
+
+describe('Gemini, 24 December, AUD-002', () => {
+  // Add to src/components/HoverCard/HoverCard.test.tsx
+  describe('the audit\'s case', () => {
+    test('pointer leaving the card does not close HoverCard while keyboard focus is inside the card', async () => {
+      await render(<Card openDelay={0} closeDelay={40} />);
+      el('before').focus();
+      await userEvent.tab();
+      await expect.poll(() => isOpen('hc')).toBe(true);
+      await userEvent.tab();
+      expect(el('hc').contains(document.activeElement)).toBe(true);
+      await userEvent.hover(el('hc'));
+      await away();
+      await settle(150);
+      expect(isOpen('hc')).toBe(true);
+      expect(el('hc').contains(document.activeElement)).toBe(true);
+    });
+  });
+  
+});

@@ -602,3 +602,50 @@ describe('PhoneInput held state', () => {
     expect(at()).not.toBe(before);
   });
 });
+
+describe('Gemini, 24 December, BUG-001', () => {
+test('required PhoneInput rejects a lone calling prefix "+" instead of submitting empty string', async () => {
+  await render(
+    <form id="fv-ph1-form">
+      <PhoneInput id="fv-ph1" name="phone" aria-label="Phone" required />
+    </form>,
+  );
+  await userEvent.type(field('fv-ph1'), '+');
+  const form = document.getElementById('fv-ph1-form') as HTMLFormElement;
+  if (form.checkValidity()) {
+    expect(new FormData(form).get('phone')).not.toBe('');
+  } else {
+    expect(form.checkValidity()).toBe(false);
+  }
+});
+
+});
+
+describe('Gemini, 24 December, BUG-006', () => {
+test('setting disabled while country menu is open closes the listbox popup', async () => {
+  const view = await render(<PhoneInput id="fv-ph2" aria-label="Phone" />);
+  await userEvent.click(menu('fv-ph2'));
+  await expect.poll(() => !!list()).toBe(true);
+  await view.rerender(<PhoneInput id="fv-ph2" aria-label="Phone" disabled />);
+  await expect.poll(() => menu('fv-ph2').disabled).toBe(true);
+  expect(list()).toBeNull();
+});
+
+test('setting readOnly while country menu is open closes the listbox popup', async () => {
+  const view = await render(<PhoneInput id="fv-ph3" aria-label="Phone" />);
+  await userEvent.click(menu('fv-ph3'));
+  await expect.poll(() => !!list()).toBe(true);
+  await view.rerender(<PhoneInput id="fv-ph3" aria-label="Phone" readOnly />);
+  await expect.poll(() => menu('fv-ph3').disabled).toBe(true);
+  expect(list()).toBeNull();
+});
+
+});
+
+describe('Gemini, 24 December, BUG-022', () => {
+test('disabled and readOnly together should not expose data-readonly', async () => {
+  await render(<PhoneInput id="fv-ph4" aria-label="Phone" disabled readOnly />);
+  expect(box('fv-ph4').hasAttribute('data-readonly')).toBe(false);
+});
+
+});

@@ -66,10 +66,14 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
   const disabled = !!props.disabled;
   const invalid = isInvalid(props.invalid, props['aria-invalid']);
   const truthy = (a: unknown) => a === true || a === 'true';
-  const readOnly = !!props.readOnly || truthy(props['aria-readonly']);
+  // Disabled says it all: a disabled control isn't also read-only.
+  const readOnly = !disabled && (!!props.readOnly || truthy(props['aria-readonly']));
   const required = !!props.required || truthy(props['aria-required']);
   const usable = options.filter((o) => !o.disabled && !disabled);
   const [value, setOwn, controlled] = useControllable<string | undefined>(props.value, props.defaultValue ?? (options.find((o) => !o.disabled) || {}).value, 'SegmentedControl', 'value');
+  // The value as last rendered, or as the last key or click set it (uncontrolled): two quick arrows move two segments.
+  const live = React.useRef(value);
+  useIsoLayoutEffect(() => { live.current = value; }, [value]);
   const root = React.useRef<HTMLDivElement | null>(null);
   useFormReset(root, () => { if (!controlled) setOwn(props.defaultValue ?? (options.find((o) => !o.disabled) || {}).value); }, props.form);
   const buttons = React.useRef<Record<string, HTMLButtonElement | null>>(Object.create(null) as Record<string, HTMLButtonElement | null>);   // no prototype: a value "toString" is no button
@@ -85,8 +89,8 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
 
   const choose = (v: string, focus?: boolean) => {
     if (focus) { const b = buttons.current[v]; if (b) b.focus(); }
-    if (v === value || readOnly) return;
-    if (!controlled) setOwn(v);
+    if (v === live.current || readOnly) return;
+    if (!controlled) { live.current = v; setOwn(v); }   // controlled, the value is the app's until it renders it
     if (props.onValueChange) props.onValueChange(v);
   };
   // A label cut with an ellipsis shows in full as its segment's title on hover (the same words as its name, so nothing
@@ -190,7 +194,8 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
     const rtl = isRtl(e.currentTarget);
     // Read-only, the arrows move focus from the focused segment and leave the selection where it is. With nothing
     // checked that can be chosen (no value, or a disabled one), they go from the focused segment too (L8E72).
-    const from = readOnly || !usable.some((o) => o.value === value) ? e.currentTarget.dataset.value : value;
+    const now = live.current;
+    const from = readOnly || !usable.some((o) => o.value === now) ? e.currentTarget.dataset.value : now;
     const i = usable.findIndex((o) => o.value === from);
     let n: number;
     switch (e.key) {
@@ -234,7 +239,8 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
           </button>
         );
       })}
-      {props.name ? <input type="hidden" name={props.name} form={props.form} value={value ?? ''} disabled={disabled} /> : null}
+      {/* A value no option has any more (the options changed) isn't sent: the form gets what's shown, nothing checked. */}
+      {props.name ? <input type="hidden" name={props.name} form={props.form} value={value != null && options.some((o) => o.value === value) ? value : ''} disabled={disabled} /> : null}
     </div>
   );
 }

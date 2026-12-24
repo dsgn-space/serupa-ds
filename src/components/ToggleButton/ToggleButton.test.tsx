@@ -161,3 +161,14 @@ describe('ToggleButton surface', () => {
     expect(inks('om-light')).toContain('rgb(0, 0, 0)');
   });
 });
+
+describe('ToggleButton: quick presses', () => {
+  test('two clicks before it renders turn it on and off again', async () => {
+    const calls: boolean[] = [];
+    await render(<ToggleButton id="tb-dbl" onPressedChange={(p) => calls.push(p)}>Bold</ToggleButton>);
+    el('tb-dbl').click();
+    el('tb-dbl').click();
+    expect(calls).toEqual([true, false]);
+    await expect.poll(() => pressed('tb-dbl')).toBe('false');
+  });
+});

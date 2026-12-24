@@ -108,7 +108,7 @@ function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttr
   const sized = useControlSize(props.size);
   const size = (sized === 'sm' || sized === 'lg' ? sized : 'md');
   const invalid = isInvalid(props.invalid, props['aria-invalid']);
-  const disabled = !!props.disabled, readOnly = !!props.readOnly;
+  const disabled = !!props.disabled, readOnly = !!props.readOnly && !disabled;
   const [chosen, setOwn, controlled] = useControllable<string | number | null>(props.value, periodIndex(props.defaultValue, unit), 'PeriodPicker', 'value');
   const value = controlled ? periodIndex(chosen as string | null, unit) : (chosen as number | null);
   // Year 0000 is the first a value can be written as (four digits), so the grid stops there with no min (or an earlier one).

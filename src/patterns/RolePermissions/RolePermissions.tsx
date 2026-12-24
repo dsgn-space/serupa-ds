@@ -101,6 +101,9 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
   // What the app passes once loading ends replaces what was there, which was empty or the demo.
   const [wasLoading, setWasLoading] = React.useState(loading);
   if (wasLoading !== loading) { setWasLoading(loading); if (!loading) { setSaved(grants); setDraft(grants); } }
+  // A retry that loads them (loadFailed turns off) reads the grants again, as the end of loading does.
+  const [wasFailed, setWasFailed] = React.useState(loadFailed);
+  if (wasFailed !== loadFailed) { setWasFailed(loadFailed); if (!loadFailed) { setSaved(grants); setDraft(grants); } }
   const [also, setAlso] = React.useState('');
   const [busy, setBusy] = React.useState(false);
   const inFlight = React.useRef(false);
@@ -119,16 +122,22 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
   };
   // Save and Discard go once nothing is left to save, so focus moves to the line that says so (2.4.3).
   const changesLine = React.useRef<HTMLParagraphElement>(null);
+  const saveButton = React.useRef<HTMLButtonElement>(null);
   const save = () => {
     if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
     inFlight.current = true;
     setBusy(true);
     setFailed(false);
-    const now = draft;
+    const now = draft, before = saved;
     void Promise.resolve().then(() => onSave?.(now)).then(() => {
       setSaved(now);
+      // Discarded while it saved: what's saved is what's there now, so nothing is left unsaved.
+      setDraft((d) => (countChanges(before, d) === 0 ? now : d));
       setAlso('');
-      changesLine.current?.focus();
+      // Focus moves only from Save (or the page, where it went if Save went away): someone who went on to another
+      // box while it saved stays there.
+      const a = document.activeElement;
+      if (!a || a === document.body || a === saveButton.current) changesLine.current?.focus();
       announce('Roles saved');
     }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
@@ -181,7 +190,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
             </p>
             {changes ? (
               <div className="flex flex-wrap gap-2">
-                <Button loading={busy} onClick={save}>{changes === 1 ? 'Save 1 change' : `Save ${formatNumber(changes, locale)} changes`}</Button>
+                <Button ref={saveButton} loading={busy} onClick={save}>{changes === 1 ? 'Save 1 change' : `Save ${formatNumber(changes, locale)} changes`}</Button>
                 <Button variant="outline" onClick={() => { setDraft(saved); setAlso(''); setFailed(false); changesLine.current?.focus(); announce('Changes discarded'); }}>Discard changes</Button>
               </div>
             ) : null}

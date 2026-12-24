@@ -629,3 +629,15 @@ describe('Sidebar group whose onClick prevents the default (Audit 5)', () => {
     });
   });
 });
+
+describe('Sidebar: quick presses', () => {
+  test('two clicks on a group before it renders open and close it again', async () => {
+    const calls: boolean[] = [];
+    await render(<Sidebar id="sdbl"><I label="Teams" icon="group" id="gdbl" onOpenChange={(o) => calls.push(o)}><I href="/t1" label="One" /></I></Sidebar>);
+    const b = el('gdbl');
+    b.click();
+    b.click();
+    expect(calls).toEqual([true, false]);
+    await expect.poll(() => b.getAttribute('aria-expanded')).toBe('false');
+  });
+});

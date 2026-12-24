@@ -222,3 +222,29 @@ describe('Lightbox arrows in right-to-left text (bug hunt C24)', () => {
     await expect.poll(() => [way(prev().element()), way(next().element())]).toEqual(['right', 'left']);
   });
 });
+
+describe('Gemini, 24 December, AUD-002', () => {
+  // Add to src/components/Lightbox/Lightbox.test.tsx
+  describe('the audit\'s case', () => {
+    test('pressing ArrowRight on Next image when reaching the last image hands focus to Previous image', async () => {
+      await render(<Lightbox items={PHOTOS} defaultOpen defaultIndex={1} />, { wrapper: EnUS });
+      (next().element() as HTMLElement).focus();
+      await userEvent.keyboard('{ArrowRight}');
+      expect(title()).toBe('A blue tower');
+      expect(next().element()).toBeDisabled();
+      expect(document.activeElement).toBe(prev().element());
+    });
+  });
+  
+});
+
+describe('Lightbox: quick presses', () => {
+  test('two presses of Next before it renders move two pictures', async () => {
+    const seen: number[] = [];
+    await render(<Lightbox items={PHOTOS} defaultOpen onIndexChange={(i) => seen.push(i)} />, { wrapper: EnUS });
+    const b = next().element() as HTMLButtonElement;
+    b.click();
+    b.click();
+    expect(seen).toEqual([1, 2]);
+  });
+});

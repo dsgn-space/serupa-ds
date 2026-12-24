@@ -10,6 +10,7 @@ import { isComposing } from '../../internal/ime';
 import type { OpenChangeDetails, OpenChangeReason } from '../../internal/openChange';
 import { cardIntent, cardLeave } from '../../internal/timing';
 import { useControllable } from '../../internal/controllable';
+import { activeIn } from '../../internal/root';
 
 /** The trigger element's props this component reads and adds to. */
 type TriggerProps = React.HTMLAttributes<HTMLElement> & React.RefAttributes<HTMLElement>;
@@ -111,6 +112,8 @@ function HoverCardRender({ ref, ...props }: HoverCardProps & React.RefAttributes
 
   // Focus moving somewhere other than the trigger or the card closes it, after the same grace as the pointer.
   const within = (to: EventTarget | null) => !!to && ((!!cardRef.current && cardRef.current.contains(to as Node)) || (!!triggerRef.current && triggerRef.current.contains(to as Node)));
+  // Keyboard focus on the trigger or in the card keeps it open when the pointer leaves: it closes once both have gone.
+  const keyboardIn = () => { const a = activeIn(cardRef.current || triggerRef.current); return !!a && within(a) && (!a.matches || a.matches(':focus-visible')); };
   const blurred = (e: React.SyntheticEvent) => { if (!within((e as React.FocusEvent).relatedTarget)) { unmute(); later(false, closeDelay, 'blur'); } };
   const touch = (e: React.SyntheticEvent) => 'pointerType' in e && (e as React.PointerEvent).pointerType === 'touch';
   // Interest invokers (174): the trigger points at the card with interestfor, so where the browser has them, a long
@@ -141,7 +144,7 @@ function HoverCardRender({ ref, ...props }: HoverCardProps & React.RefAttributes
     ...({ interestfor: id } as Record<string, string>),   // not in React's types yet
     // Pointer events, not mouse events: a tap sends a mouseenter and never a mouseleave. A touch pointer doesn't hover.
     onPointerEnter: (e: React.PointerEvent<HTMLElement>) => { theirs(cp.onPointerEnter, e); if (touch(e)) return; hovered.current = true; if (openRef.current) stay(); else later(true, openDelay, 'hover'); },
-    onPointerLeave: (e: React.PointerEvent<HTMLElement>) => { theirs(cp.onPointerLeave, e); if (!touch(e)) { hovered.current = false; unmute(); later(false, closeDelay, 'hover'); } },
+    onPointerLeave: (e: React.PointerEvent<HTMLElement>) => { theirs(cp.onPointerLeave, e); if (!touch(e)) { hovered.current = false; unmute(); if (!keyboardIn()) later(false, closeDelay, 'hover'); } },
     // Keyboard focus only (focus-visible): a click on the link is on its way to the page it opens.
     onFocus: (e: React.FocusEvent<HTMLElement>) => { theirs(cp.onFocus, e); const t = e.target; if (openRef.current) stay(); else if (!t.matches || t.matches(':focus-visible')) { focused.current = true; later(true, openDelay, 'focus'); } },
     onBlur: (e: React.FocusEvent<HTMLElement>) => { theirs(cp.onBlur, e); focused.current = false; blurred(e); },
@@ -154,7 +157,7 @@ function HoverCardRender({ ref, ...props }: HoverCardProps & React.RefAttributes
         className={cn('srp-hover-card', props.className)} style={props.style} data-component="hover-card" data-state={open ? 'open' : 'closed'} data-instant={exit.instant ? '' : undefined}
         inert={!open || undefined}
         onPointerEnter={(e) => { if (props.onPointerEnter) props.onPointerEnter(e); stay(); }}
-        onPointerLeave={(e) => { if (props.onPointerLeave) props.onPointerLeave(e); if (!touch(e)) later(false, closeDelay, 'hover'); }}
+        onPointerLeave={(e) => { if (props.onPointerLeave) props.onPointerLeave(e); if (!touch(e) && !keyboardIn()) later(false, closeDelay, 'hover'); }}
         onFocus={(e) => { if (props.onFocus) props.onFocus(e); stay(); }}
         onBlur={(e) => { if (props.onBlur) props.onBlur(e); blurred(e); }}>
         {open || exit.leaving ? props.children : null}

@@ -231,3 +231,51 @@ describe('TeamCalendar: a second press before the first send settles sends nothi
     expect(onAdd).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Gemini, 24 December, BUG-017', () => {
+test('closing and reopening New event while a previous add is pending does not close the new dialog', async () => {
+  let finish: (id: string) => void = () => {};
+  const onAdd = vi.fn(() => new Promise<string>((r) => { finish = r; }));
+  const screen = await render(<TeamCalendar events={events()} defaultMonth={MARCH} onAdd={onAdd} />);
+  await screen.getByRole('button', { name: 'New event' }).click();
+  let dialog = screen.getByRole('dialog', { name: 'New event' });
+  await userEvent.fill(dialog.getByRole('textbox', { name: /Title/ }), 'First');
+  await dialog.getByRole('button', { name: 'Add event' }).click();
+  await expect.poll(() => onAdd.mock.calls.length).toBe(1);
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await expect.poll(() => document.querySelectorAll('dialog[open]').length).toBe(0);
+  await screen.getByRole('button', { name: 'New event' }).click();
+  dialog = screen.getByRole('dialog', { name: 'New event' });
+  await userEvent.fill(dialog.getByRole('textbox', { name: /Title/ }), 'Second');
+  finish('first-id');
+  await expect.poll(() => toasted('Added “First”')).toBe(true);
+  expect(document.querySelectorAll('dialog[open]').length).toBe(1);
+});
+
+});
+
+describe('Gemini, 24 December, BUG-018', () => {
+test('rapid double-click on Delete event before re-render queues one Undo toast and calls onDelete once', async () => {
+  const onDelete = vi.fn();
+  const screen = await render(<TeamCalendar events={events()} defaultMonth={MARCH} onDelete={onDelete} />);
+  await userEvent.click(eventIn('2025-03-12', 'launch')!);
+  const delBtn = screen.getByRole('dialog', { name: 'Launch day' }).getByRole('button', { name: 'Delete event' }).element() as HTMLButtonElement;
+  delBtn.click();
+  delBtn.click();
+  await expect.poll(() => toasted('Deleted “Launch day”')).toBe(true);
+  const toasts = [...document.querySelectorAll('li')].filter((e) => e.textContent?.includes('Deleted “Launch day”') && e.querySelector('button[aria-label="Dismiss"]'));
+  for (const t of toasts) await userEvent.click(t.querySelector<HTMLElement>('button[aria-label="Dismiss"]')!);
+  await expect.poll(() => onDelete.mock.calls.length).toBeGreaterThanOrEqual(1);
+  expect([toasts.length, onDelete.mock.calls.length]).toEqual([1, 1]);
+});
+
+});
+
+describe('Gemini, 24 December, BUG-019', () => {
+test('retrying from loadFailed with fresh events displays the loaded events', async () => {
+  const screen = await render(<TeamCalendar loadFailed events={[]} defaultMonth={MARCH} />);
+  await screen.rerender(<TeamCalendar loadFailed={false} events={events()} defaultMonth={MARCH} />);
+  expect(document.querySelectorAll('[data-event-id]').length).toBeGreaterThan(0);
+});
+
+});

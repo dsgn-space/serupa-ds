@@ -121,15 +121,27 @@ function PaginationRender({ ref, ...props }: PaginationProps & React.RefAttribut
   }, []);
   // An arrow that takes you to the first or last page turns disabled under focus (FJ1): focus goes to the other one.
   const handover = useFocusHandover();
-  const go = (n: number, e: React.MouseEvent) => {
-    if (n < 1 || n > count || n === page) { if (!props.getHref || n === page) e.preventDefault(); return; }
-    const from = e.currentTarget as HTMLElement;
-    if (from.classList.contains('srp-pagination__arrow')) handover(from, () => { const all = from.closest('nav')?.querySelectorAll<HTMLElement>('.srp-pagination__arrow'); return all && all[n < page ? all.length - 1 : 0]; });
+  // The page as last rendered, or as the last press set it (uncontrolled): two quick presses of an arrow move two pages.
+  const live = React.useRef(page);
+  useIsoLayoutEffect(() => { live.current = page; }, [page]);
+  // Goes from page at to page n; says whether it went.
+  const go = (n: number, e: React.MouseEvent, from: HTMLElement, at: number) => {
+    if (n < 1 || n > count || n === at) { if (!props.getHref || n === at) e.preventDefault(); return false; }
+    if (from.classList.contains('srp-pagination__arrow')) handover(from, () => { const all = from.closest('nav')?.querySelectorAll<HTMLElement>('.srp-pagination__arrow'); return all && all[n < at ? all.length - 1 : 0]; });
     if (!controlled) setOwn(n);
     if (props.onPageChange) props.onPageChange(n);
+    return true;
   };
-  const item = (n: number, content: React.ReactNode, aria: React.AriaAttributes & { rel?: string }, disabled: boolean, cls: string) => {
-    const common = Object.assign({ className: cn('srp-pagination__item', cls), 'data-current': cls === 'srp-pagination__item--current' ? '' : undefined, onClick: (e: React.MouseEvent) => go(n, e) }, aria);
+  // The arrows, through the list: each steps from the page the last press went to.
+  const onArrow = (e: React.MouseEvent<HTMLUListElement>) => {
+    const t = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-step]') : null;
+    if (!t || !e.currentTarget.contains(t)) return;
+    const at = live.current, n = at + Number(t.dataset.step);
+    if (go(n, e, t, at) && !controlled) live.current = n;
+  };
+  const item = (n: number, content: React.ReactNode, aria: React.AriaAttributes & { rel?: string }, disabled: boolean, cls: string, step?: number) => {
+    const common = Object.assign({ className: cn('srp-pagination__item', cls), 'data-current': cls === 'srp-pagination__item--current' ? '' : undefined,
+      ...(step ? { 'data-step': step } : { onClick: (e: React.MouseEvent<HTMLElement>) => { go(n, e, e.currentTarget, page); } }) }, aria);
     if (props.getHref) return disabled ? <a {...common} role="link" aria-disabled="true">{content}</a> : React.createElement(props.linkAs || config.link, Object.assign(common, { href: props.getHref(n) }), content);
     return <button type="button" {...common} disabled={disabled}>{content}</button>;
   };
@@ -137,7 +149,7 @@ function PaginationRender({ ref, ...props }: PaginationProps & React.RefAttribut
     const n = dir === 'prev' ? page - 1 : page + 1;
     // The chevrons flip in right-to-left text by themselves (Icon's mirror).
     const arrows = <Icon icon={dir === 'prev' ? icons.ChevronLeft : icons.ChevronRight} />;
-    return <li key={dir}>{item(n, arrows, { 'aria-label': dir === 'prev' ? props.previousLabel || sds.labels.previousPage : props.nextLabel || sds.labels.nextPage, rel: props.getHref ? dir : undefined }, n < 1 || n > count, 'srp-pagination__arrow')}</li>;
+    return <li key={dir}>{item(n, arrows, { 'aria-label': dir === 'prev' ? props.previousLabel || sds.labels.previousPage : props.nextLabel || sds.labels.nextPage, rel: props.getHref ? dir : undefined }, n < 1 || n > count, 'srp-pagination__arrow', dir === 'prev' ? -1 : 1)}</li>;
   };
   // O7: with total and pageSize, which items this page shows, in the locale's digits and grouping ("1,001–1,010 of 12,345").
   const total = int(props.total, 0, -1), per = int(props.pageSize, 1, 0);
@@ -175,11 +187,11 @@ function PaginationRender({ ref, ...props }: PaginationProps & React.RefAttribut
     <span className={cn('srp-input', 'srp-input--size-' + size, 'srp-pagination__jump-field')}><input id={jumpId} className="srp-input__field" type="text" inputMode="numeric" autoComplete="off" enterKeyHint="go" value={typed} onChange={(e) => setTyped(e.currentTarget.value)} onKeyDown={jumpTo} /></span></span> : null;
   const bar = summary != null || sizes != null || jump != null;
   return (
-    <nav aria-label={sds.labels.pagination} {...rest} ref={ref} data-component="pagination" className={cn('srp-pagination', size !== 'md' && 'srp-pagination--' + size, bar && 'srp-pagination--summary', props.className)}>
+    <nav aria-label={rest['aria-labelledby'] ? undefined : sds.labels.pagination} {...rest} ref={ref} data-component="pagination" className={cn('srp-pagination', size !== 'md' && 'srp-pagination--' + size, bar && 'srp-pagination--summary', props.className)}>
       {summary != null ? <p className="srp-pagination__summary">{summary}</p> : null}
       {sizes ? <span className="srp-pagination__page-size"><label htmlFor={sizeId}>{sds.labels.perPage}</label>
         <Select id={sizeId} size={size} value={String(per)} onChange={resize} options={(sizes.indexOf(per) < 0 ? sizes.concat(per).sort((a, b) => a - b) : sizes).map((n) => ({ value: String(n), label: displayNumber(n, locale) }))} /></span> : null}
-      <ul className="srp-pagination__list" ref={list}>
+      <ul className="srp-pagination__list" ref={list} onClickCapture={onArrow}>
         {arrow('prev')}
         {paginationRange(page, count, Math.max(siblings - cut, 0), Math.max(boundaries - Math.max(cut - siblings, 0), 0)).map((e) => typeof e === 'number'
           ? <li key={e}>{item(e, displayNumber(e, locale), { 'aria-label': said(e), 'aria-current': e === page ? 'page' : undefined }, false, e === page ? 'srp-pagination__item--current' : '')}</li>

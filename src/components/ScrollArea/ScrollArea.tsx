@@ -36,12 +36,13 @@ function ScrollAreaRender({ ref, ...props }: ScrollAreaProps & React.RefAttribut
     setEdges((e) => (e.start === next.start && e.end === next.end ? e : next));
   }, [across]);
   // ...and whenever the box or its content changes size (rows added, a line that wraps once a font loads).
-  const scrolls = useScrolls(box, props.fade ? read : undefined);
+  const scrolls = useScrolls(box, props.fade ? read : undefined, orientation);
   React.useLayoutEffect(() => { if (props.fade) read(); }, [props.fade, scrolls, read]);
 
+  // While it scrolls: a Tab stop and a named region, unless the app gave its own role ("log") or tabIndex (-1).
   const name = props['aria-labelledby'] ? { 'aria-labelledby': props['aria-labelledby'] } : { 'aria-label': props['aria-label'] || L.scrollArea };
   return (
-    <div {...rest} {...(scrolls ? { tabIndex: 0, role: 'region', ...name } : {})}
+    <div {...rest} {...(scrolls ? { tabIndex: rest.tabIndex ?? 0, role: rest.role ?? 'region', ...name } : {})}
       ref={(n) => { box.current = n; setRef(ref, n); }}
       onScroll={(e) => { if (props.fade) read(); props.onScroll?.(e); }}
       className={cn('srp-scroll-area', 'srp-scroll-area--' + orientation, props.fade && scrolls && !edges.start && 'srp-scroll-area--more-start',

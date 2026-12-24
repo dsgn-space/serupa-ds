@@ -290,3 +290,37 @@ describe('PasswordInput held state', () => {
     expect(low).toEqual([]);
   });
 });
+
+describe('Gemini, 24 December, BUG-005', () => {
+test('double-clicking Show password before re-render emits [true, false]', async () => {
+  const calls: boolean[] = [];
+  await render(<PasswordInput id="fv-pw1" aria-label="Password" onRevealedChange={(v) => calls.push(v)} />);
+  const btn = toggle('fv-pw1');
+  btn.click();
+  btn.click();
+  expect(calls).toEqual([true, false]);
+});
+
+});
+
+describe('Gemini, 24 December, BUG-020', () => {
+test('disabling capsLockHint hides an already-shown Caps Lock indicator', async () => {
+  const view = await render(<PasswordInput id="fv-pw2" aria-label="Password" capsLockHint />);
+  const input = field('fv-pw2');
+  input.focus();
+  const ev = new KeyboardEvent('keydown', { key: 'A', modifierCapsLock: true, bubbles: true });
+  input.dispatchEvent(ev);
+  await expect.poll(() => !!box('fv-pw2').querySelector('[title="Caps Lock is on"]')).toBe(true);
+  await view.rerender(<PasswordInput id="fv-pw2" aria-label="Password" capsLockHint={false} />);
+  expect(box('fv-pw2').querySelector('[title="Caps Lock is on"]')).toBeNull();
+});
+
+});
+
+describe('Gemini, 24 December, BUG-021', () => {
+test('disabled and readOnly together should not expose data-readonly', async () => {
+  await render(<PasswordInput id="fv-pw3" aria-label="Password" disabled readOnly />);
+  expect(box('fv-pw3').hasAttribute('data-readonly')).toBe(false);
+});
+
+});

@@ -157,3 +157,47 @@ describe('TaskBoard: a second press before the first send settles sends nothing'
     expect(onAdd).toHaveBeenCalledTimes(1);
   });
 });
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('TaskBoard: Gemini, 24 December (1)', () => {
+  const latin = (t: string | null | undefined) => (t ?? '').replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660));
+  const toasted = (text: string) => [...document.querySelectorAll('li')].some((e) => latin(e.textContent).includes(latin(text)) && e.querySelector('button[aria-label="Dismiss"]'));
+  const a = { id: 'a', title: 'Alpha' }, b = { id: 'b', title: 'Bravo' }, c = { id: 'c', title: 'Charlie' };
+  const board = (): BoardColumn[] => [
+    { id: 'todo', title: 'To do', items: [a, b] },
+    { id: 'doing', title: 'Doing', limit: 1, items: [c] },
+    { id: 'done', title: 'Done', items: [] },
+  ];
+
+  describe('TaskBoard', () => {
+    test('earlier pending add resolving after Cancel and reopen does not close the reopened dialog', async () => {
+      let finishFirst!: (id: string) => void;
+      const onAdd = vi.fn(() => new Promise<string>((r) => { finishFirst = r; }));
+      const screen = await render(<TaskBoard columns={board()} onAdd={onAdd} />);
+      await screen.getByRole('button', { name: 'New task' }).click();
+      const dialog = screen.getByRole('dialog', { name: 'New task' });
+      await dialog.getByRole('textbox', { name: /^Title/ }).fill('First');
+      await dialog.getByRole('button', { name: 'Add task' }).click();
+      await expect.poll(() => !!finishFirst).toBe(true);
+      await dialog.getByRole('button', { name: 'Cancel' }).click();
+      await expect.poll(() => screen.getByRole('dialog').elements().length).toBe(0);
+      await screen.getByRole('button', { name: 'New task' }).click();
+      const reopened = screen.getByRole('dialog', { name: 'New task' });
+      await reopened.getByRole('textbox', { name: /^Title/ }).fill('Second');
+      finishFirst('first-id');
+      await expect.poll(() => toasted('Added “First” to To do')).toBe(true);
+      expect(screen.getByRole('dialog', { name: 'New task' }).elements()).toHaveLength(1);
+      expect((reopened.getByRole('textbox', { name: /^Title/ }).element() as HTMLInputElement).value).toBe('Second');
+    });
+  });
+});
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('TaskBoard: Gemini, 24 December (2)', () => {
+  describe('TaskBoard', () => {
+    test('New task button is disabled when columns is empty', async () => {
+      const screen = await render(<TaskBoard columns={[]} />);
+      const btn = screen.getByRole('button', { name: 'New task' }).element() as HTMLButtonElement;
+      expect(btn.disabled).toBe(true);
+    });
+  });
+});

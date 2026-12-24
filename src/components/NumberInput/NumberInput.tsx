@@ -2,7 +2,7 @@
 import * as React from 'react';
 import { useControllable } from '../../internal/controllable';
 import { useControlSize } from '../../internal/controlSize';
-import { useLatest, useMergedRef, cn, domId, isInvalid, omit, oneOf, SIZES } from '../../internal/cn';
+import { useIsoLayoutEffect, useLatest, useMergedRef, cn, domId, isInvalid, omit, oneOf, SIZES } from '../../internal/cn';
 import { NAME_HOW, useNameCheck } from '../../internal/nameCheck';
 import { pressFocuses, useAffixes } from '../../internal/affix';
 import { Icon } from '../Icon/Icon';
@@ -159,13 +159,20 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
   const [held, setOwnValue, controlled] = useControllable<number | null>(props.value, asShown(major(props.defaultValue)), 'NumberInput', 'value');
   const value = controlled ? asShown(major(held)) : held;
   const shown = show(value);
-  const [text, setText] = React.useState(shown);
+  const [text, setShownText] = React.useState(shown);
+  // The text as last written, for steps that come before the next render: two quick presses of + step twice.
+  const live = React.useRef(shown);
+  const setText = (t: string) => { live.current = t; setShownText(t); };
   const typing = React.useRef(false);
+  const [rejected, setRejected] = React.useState('');   // what was said about typed text put back, shown under the field
+  // A new value from outside replaces the text that was put back, so what was said about it goes too.
+  const [seen, setSeen] = React.useState(value);
+  if (value !== seen) { setSeen(value); if (rejected) setRejected(''); }
   // A new value, locale or format from outside rewrites the field, unless people are typing in it. After a step, a
   // blur or Enter it's rewritten from the value too (synced), so a controlled field whose parent kept its value, or
   // changed it, shows that value and not what was typed.
   const [synced, resync] = React.useState(0);
-  React.useEffect(() => { if (!typing.current) setText(shown); }, [shown, synced]);
+  React.useEffect(() => { if (!typing.current) { live.current = shown; setShownText(shown); } }, [shown, synced]);
   const el = React.useRef<HTMLInputElement | null>(null);
   // The form gets the number itself ("1500000", or cents with minorUnits) from a hidden input, not the shown text
   // ("Rp 1.500.000"), so the visible field has no name. form (the attribute) goes to both, so a field outside its form works.
@@ -176,12 +183,14 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
   const [, rerender] = React.useState(0);
   useFormReset(name ? raw : el, () => {
     typing.current = false;
+    setRejected('');
     const v = controlled ? value : asShown(major(props.defaultValue));
     if (!controlled) setOwnValue(v);
     setText(show(v));
     rerender((n) => n + 1);
   });
   const locked = !!rest.disabled || !!rest.readOnly;
+  const readOnly = !!rest.readOnly && !rest.disabled;   // disabled says it all: a disabled field isn't also read-only
 
   const fit = (v: number) => {
     let n = roundTo(v, places);
@@ -207,7 +216,7 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
   };
   const nudge = (by: number) => {
     if (locked) return;
-    const base = parse(text);
+    const base = parse(live.current);
     const from = typeof base === 'number' ? base : (value ?? (min !== undefined && min > 0 ? min - step : max !== undefined && max < 0 ? max + step : 0));
     // From a typed value off the grid of min and step, the first step lands on the grid point in that direction, as
     // the native field and Slider do: 0.1 and ↑ with step 0.25 gives 0.25, not 0.35. Money shown with finer decimals
@@ -217,7 +226,6 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
     const to = onGrid ? k + by : by > 0 ? Math.floor(k) + by : Math.ceil(k) + by;
     put(fit(origin + to * step));
   };
-  const [rejected, setRejected] = React.useState('');   // what was said about typed text put back, shown under the field
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setRejected('');
     setText(e.target.value); typing.current = true;
@@ -254,13 +262,19 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
     else if (k === 'Enter') {
       if (!typing.current) return;   // nothing typed (or read-only): the value stays as it is, as on blur (GR236)
       const n = finished(text);
-      if (n != null) { put(fit(n)); if (outside(n) && onInvalidInput) onInvalidInput(text.trim(), 'range'); }
+      if (n != null) { put(fit(n)); if (outside(n) && onInvalidInput) onInvalidInput(text.trim(), 'range'); return; }
+      // Text that isn't a number is put back, as on blur, and the form isn't sent with the old value under it.
+      if (n === undefined) { put(value); reject(text, 'unreadable', onInvalidInput, sds.labels.inputNotAccepted, setRejected); e.preventDefault(); }
       return;
     }
     else return;
     e.preventDefault();
   };
   const current = parse(text);
+  // Text that isn't a number stops the form until it's read: "abc" in a required field isn't an answer, and the form
+  // would send the old number (or nothing) under it.
+  const unread = text.trim() !== '' && finished(text) === undefined ? sds.labels.inputNotAccepted(text.trim()) : '';
+  useIsoLayoutEffect(() => { if (el.current) el.current.setCustomValidity(unread); }, [unread]);
   const now = typeof current === 'number' ? current : value;
   const left = asIcon(props.startIcon);
   const niId = domId('srp-ni', React.useId());
@@ -296,7 +310,7 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
   const mergedRef = useMergedRef(ref, nameRef, el);
   return (
     <>
-    <span className={cn('srp-input srp-number-input', 'srp-input--size-' + size, invalid && 'srp-input--invalid', rest.disabled && 'srp-input--disabled', rest.readOnly && 'srp-input--readonly', props.steppers !== false && 'srp-number-input--steppers', props.className)} data-invalid={invalid ? '' : undefined} data-disabled={rest.disabled ? '' : undefined} data-readonly={rest.readOnly ? '' : undefined}
+    <span className={cn('srp-input srp-number-input', 'srp-input--size-' + size, invalid && 'srp-input--invalid', rest.disabled && 'srp-input--disabled', readOnly && 'srp-input--readonly', props.steppers !== false && 'srp-number-input--steppers', props.className)} data-invalid={invalid ? '' : undefined} data-disabled={rest.disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined}
       style={props.style} data-component="number-input" data-size={size} onMouseDown={(e) => pressFocuses(el)(e)}>
       {left != null && left !== false ? <span className="srp-input__icon srp-input__icon--start" aria-hidden>{left}</span> : null}
       {affix.prefix}

@@ -151,3 +151,36 @@ test('a start step that isn\'t whole (NaN, 1.5) opens a real step; with no steps
   const r = await Promise.all([none!.goTo(0), none!.next()]);
   expect([r, calls, none!.isLast, none!.current]).toEqual([[false, false], [], true, 0]);
 });
+
+describe('Gemini, 24 December, BUG-014', () => {
+test('two rapid back() calls before re-render step back twice', async () => {
+  await render(<Form defaultStep={2} />);
+  expect(api.current).toBe(2);
+  api.back();
+  api.back();
+  await expect.poll(() => api.current).toBe(0);
+});
+
+});
+
+describe('Gemini, 24 December, BUG-015', () => {
+test('shrinking steps below current clamps current so a panel stays visible', async () => {
+  function Shrink({ count }: { count: number }) {
+    const list = STEPS.slice(0, count);
+    const s = useSteps({ steps: list, defaultStep: 2 });
+    return (
+      <div>
+        <Stepper id="fv-st3" {...s.stepperProps} />
+        {list.map((step, i) => (
+          <section key={i} data-testid={'fv-st3-' + i} {...s.panelProps(i)}>{step.title}</section>
+        ))}
+      </div>
+    );
+  }
+  const screen = await render(<Shrink count={3} />);
+  await screen.rerender(<Shrink count={2} />);
+  const visible = [...document.querySelectorAll<HTMLElement>('[data-testid^="fv-st3-"]')].filter((e) => !e.hidden);
+  expect(visible.length).toBe(1);
+});
+
+});

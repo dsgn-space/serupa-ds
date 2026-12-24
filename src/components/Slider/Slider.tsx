@@ -165,7 +165,8 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   const size = (sized === 'sm' || sized === 'lg' ? sized : 'md');
   const disabled = !!props.disabled || inDisabledFieldset;
   const invalid = isInvalid(props.invalid, props['aria-invalid']);
-  const readOnly = !!props.readOnly || props['aria-readonly'] === true || props['aria-readonly'] === 'true';
+  // Disabled says it all: a disabled slider isn't also read-only.
+  const readOnly = !disabled && (!!props.readOnly || props['aria-readonly'] === true || props['aria-readonly'] === 'true');
   const still = disabled || readOnly;   // nothing moves the value
   const pct = (v: number) => ((v - min) / (max - min)) * 100;
   // Vertical: the track is laid out top to bottom (writing-mode in Slider.css), so a point's place is counted from
