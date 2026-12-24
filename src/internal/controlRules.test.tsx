@@ -16,10 +16,12 @@ import { DateRangePicker } from '../components/DateRangePicker/DateRangePicker';
 import { Checkbox, CheckboxGroup } from '../components/Checkbox/Checkbox';
 import { Select } from '../components/Select/Select';
 import { NumberInput } from '../components/NumberInput/NumberInput';
+import { CascadeSelect } from '../components/CascadeSelect/CascadeSelect';
+import { Combobox } from '../components/Combobox/Combobox';
+import { TimePicker } from '../components/TimePicker/TimePicker';
 
 /* Rules every form control keeps, checked across them at once: Gemini found each broken in one control after
-   another (24 December), so the rule is tested everywhere it applies rather than once per report. CascadeSelect,
-   Combobox and TimePicker join the first list once the pull request that changes them has merged. */
+   another (24 December), so the rule is tested everywhere it applies rather than once per report. */
 const opts = [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }];
 const cases: [string, React.ReactElement][] = [
   ['Switch', <Switch disabled readOnly>Wifi</Switch>],
@@ -37,6 +39,9 @@ const cases: [string, React.ReactElement][] = [
   ['Checkbox', <Checkbox disabled readOnly>A</Checkbox>],
   ['CheckboxGroup', <CheckboxGroup aria-label="C" disabled readOnly><Checkbox value="a">A</Checkbox></CheckboxGroup>],
   ['Select', <Select aria-label="S" options={opts} disabled readOnly />],
+  ['CascadeSelect', <CascadeSelect aria-label="C" options={opts} disabled readOnly />],
+  ['Combobox', <Combobox aria-label="C" options={opts} disabled readOnly />],
+  ['TimePicker', <TimePicker aria-label="T" disabled readOnly />],
 ];
 
 describe('a control both disabled and readOnly shows only as disabled', () => {

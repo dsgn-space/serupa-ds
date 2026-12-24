@@ -85,7 +85,7 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
   const sized = useControlSize(props.size);
   const size = (sized === 'sm' || sized === 'lg' ? sized : 'md');
   const invalid = isInvalid(props.invalid, props['aria-invalid']);
-  const disabled = !!props.disabled, readOnly = !!props.readOnly;
+  const disabled = !!props.disabled, readOnly = !!props.readOnly && !disabled;
   const [value, setOwn, controlled] = useControllable<string[]>(props.value, props.defaultValue || [], 'CascadeSelect', 'value');
   const [loaded, setLoaded] = React.useState<Loaded>(() => new Map());
   // Options chosen before, kept so a path whose children were loaded still reads in words.
