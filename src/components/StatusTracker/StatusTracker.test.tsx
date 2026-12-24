@@ -260,7 +260,7 @@ describe('StatusTracker (bug hunt, 23 December)', () => {
     const root = () => document.getElementById('st')!;
 
     test('2000 days with 1 down day does not claim 100% up', async () => {
-      const days = sampleDays(2000).map((d, i) => ({ ...d, state: (i === 500 ? 'down' : 'up'), note: i === 500 ? 'Down' : undefined }));
+      const days: StatusDay[] = sampleDays(2000).map((d, i) => ({ ...d, state: (i === 500 ? 'down' : 'up'), note: i === 500 ? 'Down' : undefined }));
       await render(<SerupaProvider locale="en-US"><StatusTracker id="st" label="API" days={days} /></SerupaProvider>);
       expect(root().textContent).not.toContain('100%');
     });
