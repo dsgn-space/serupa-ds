@@ -252,6 +252,7 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
     else if (k === 'Home' && min !== undefined && !locked) put(min);
     else if (k === 'End' && max !== undefined && !locked) put(max);
     else if (k === 'Enter') {
+      if (!typing.current) return;   // nothing typed (or read-only): the value stays as it is, as on blur (GR236)
       const n = finished(text);
       if (n != null) { put(fit(n)); if (outside(n) && onInvalidInput) onInvalidInput(text.trim(), 'range'); }
       return;

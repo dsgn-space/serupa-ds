@@ -517,3 +517,16 @@ describe('in a Field', () => {
     await expect.element(page.getByRole('group', { name: 'Dates away' })).toBeInTheDocument();
   });
 });
+
+describe('read-only', () => {
+  test('Enter or leaving a field keeps a range whose start is past its end as it is, as nothing was typed', async () => {
+    const onValueChange = vi.fn();
+    const screen = await render(<DateRangePicker aria-label="Stay" readOnly defaultValue={{ start: new Date(2025, 2, 14), end: new Date(2025, 2, 10) }} onValueChange={onValueChange} />);
+    const start = screen.getByRole('textbox', { name: 'Start date' }).element();
+    start.focus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.tab();
+    expect([onValueChange.mock.calls.length, (screen.getByRole('textbox', { name: 'End date' }).element() as HTMLInputElement).value]).toEqual([0, '03/10/2025']);
+  });
+});
+

@@ -498,6 +498,16 @@ describe('NumberInput', () => {
     expect([got, seen, field('ctl').value]).toEqual([[], [], '150']);
   });
 
+  test('Enter on a value nobody typed leaves it alone, as tabbing through does: editable outside min and max, and read-only', async () => {
+    const seen: string[] = [], got: Array<number | null> = [];
+    await render(<Col>
+      <NumberInput id="ent" aria-label="Quantity" value={150} max={100} onValueChange={(v) => got.push(v)} onInvalidInput={(t, why) => seen.push(t + ':' + why)} />
+      <NumberInput id="ro" aria-label="Price" readOnly defaultValue={1.37} step={0.5} onValueChange={(v) => got.push(v)} />
+    </Col>);
+    for (const id of ['ent', 'ro']) { field(id).focus(); await userEvent.keyboard('{Enter}'); }
+    expect([got, seen, field('ent').value, field('ro').value]).toEqual([[], [], '150', '1.37']);
+  });
+
   test('onInvalidInput: a number out of range is brought back and reported as "range" (blur and Enter); text that isn\'t a number as "unreadable", and said', async () => {
     const seen: string[] = [];
     await render(<Col><NumberInput id="inv" aria-label="Quantity" defaultValue={5} min={0} max={100} onInvalidInput={(t, why) => seen.push(t + ':' + why)} /></Col>);

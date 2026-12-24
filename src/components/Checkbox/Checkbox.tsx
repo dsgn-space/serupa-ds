@@ -291,10 +291,11 @@ function CheckboxRender({ ref, ...props }: CheckboxProps & React.RefAttributes<H
   }
   // Read-only: the native readonly does nothing on a checkbox, so a click (Space clicks too) is canceled, which
   // puts the box back, and aria-readonly says why. Your onClick still runs first; onChange doesn't, since nothing changes.
+  // React still makes a change event from the click, so it stops here: a form's onChange around it hears nothing either.
   const readOnly = !!rest.readOnly;
   if (readOnly) {
     rest['aria-readonly'] = true;
-    delete rest.onChange;
+    rest.onChange = (e) => { e.stopPropagation(); };
     const onClick = rest.onClick;
     rest.onClick = (e) => { if (onClick) onClick(e); e.preventDefault(); };
   }

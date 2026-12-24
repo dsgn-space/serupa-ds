@@ -536,3 +536,16 @@ describe('the error link', () => {
     expect(page.getByRole('group', { name: 'Topics' }).element().hasAttribute('aria-errormessage')).toBe(false);
   });
 });
+
+describe('read-only, inside a form', () => {
+  test("a click tells the form's onChange nothing, as nothing changed", async () => {
+    const onChange = vi.fn();
+    const screen = await render(<form onChange={onChange}><Checkbox readOnly>Terms</Checkbox></form>);
+    const box = screen.getByRole('checkbox', { name: 'Terms' });
+    await userEvent.click(box);
+    box.element().focus();
+    await userEvent.keyboard(' ');
+    expect([onChange.mock.calls.length, (box.element() as HTMLInputElement).checked]).toEqual([0, false]);
+  });
+});
+

@@ -384,3 +384,15 @@ describe('Switch', () => {
   });
 });
 
+describe('read-only, inside a form', () => {
+  test("a click tells the form's onChange nothing, as nothing changed", async () => {
+    const onChange = vi.fn();
+    const screen = await render(<form onChange={onChange}><Switch readOnly>Wi-Fi</Switch></form>);
+    const box = screen.getByRole('switch', { name: 'Wi-Fi' });
+    await userEvent.click(box);
+    box.element().focus();
+    await userEvent.keyboard(' ');
+    expect([onChange.mock.calls.length, (box.element() as HTMLInputElement).checked]).toEqual([0, false]);
+  });
+});
+
