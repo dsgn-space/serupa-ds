@@ -65,3 +65,15 @@ describe('Patterns/Accept invite', () => {
     expect(document.querySelector('h1')?.textContent).toBe('This invite has been used');
   });
 });
+
+describe('AcceptInvite: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Join twice joins once', async () => {
+    const onJoin = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<AcceptInvite invite={invite} now={before} onJoin={onJoin} />);
+    twice(screen.getByRole('button', { name: 'Join Acme Design' }));
+    await expect.poll(() => onJoin.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onJoin).toHaveBeenCalledTimes(1);
+  });
+});

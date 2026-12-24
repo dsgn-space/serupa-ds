@@ -63,7 +63,10 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
   // The day with the tab stop; null is the latest, so days loaded after it mounts, or a new day, keep it there.
   const [at, setAtIndex] = React.useState<number | null>(null);
   const setAt = (i: number) => setAtIndex(i === days.length - 1 ? null : i);
-  const [shown, setShown] = React.useState<number | null>(null);
+  // The day pointed at wins over the focused one; the pointer leaving shows the focused day again.
+  const [focused, setFocused] = React.useState<number | null>(null);
+  const [hovered, setHovered] = React.useState<number | null>(null);
+  const shown = hovered ?? focused;
   const list = React.useRef<HTMLOListElement | null>(null);
   const dateFmt = React.useMemo(() => dateFormat(locale, { dateStyle: 'medium' }), [locale]);
   // A date that doesn't read as one leaves that day unnamed rather than throwing the whole strip away.
@@ -72,13 +75,15 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
   const known = days.filter((d) => d.state !== 'none');
   const upShare = known.length ? known.filter((d) => d.state === 'up').length / known.length : 1;
   const incidents = known.filter((d) => d.state !== 'up').length;
-  const percent = numberFormat(locale, { style: 'percent', maximumFractionDigits: 1 }).format(upShare);
-  const summary = props.summary === undefined ? L.statusSummary(percent, days.length, incidents) : props.summary;
+  // A day not up never rounds to 100% up: 99.95% says 99.9%.
+  const percent = numberFormat(locale, { style: 'percent', maximumFractionDigits: 1 }).format(upShare < 1 ? Math.min(upShare, 0.999) : 1);
+  // With no days there's nothing to sum up, rather than "100% up over 0 days".
+  const summary = props.summary === undefined ? (days.length ? L.statusSummary(percent, days.length, incidents) : null) : props.summary;
 
   const current = Math.min(Math.max(at ?? days.length - 1, 0), days.length - 1);
   const move = (i: number) => {
     const n = Math.min(Math.max(i, 0), days.length - 1);
-    setAt(n); setShown(n);
+    setAt(n); setFocused(n);
     const el = list.current && list.current.children[n];
     if (el instanceof HTMLElement) el.focus();
   };
@@ -90,15 +95,16 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
     else if (k === prev) move(current - 1);
     else if (k === 'Home') move(0);
     else if (k === 'End') move(days.length - 1);
-    else if (k === 'Escape') { setShown(null); return; }
+    // Escape hides the caption; only then is it the strip's, so an outer Escape (a Dialog's) isn't also run.
+    else if (k === 'Escape') { if (shown == null) return; setHovered(null); setFocused(null); e.stopPropagation(); }
     else return;
     e.preventDefault();
   };
 
   const listEvents = {
     onKeyDown,
-    onMouseLeave: () => setShown(null),
-    onBlur: (e: React.FocusEvent<HTMLOListElement>) => { if (!e.currentTarget.contains(e.relatedTarget)) setShown(null); },
+    onMouseLeave: () => setHovered(null),
+    onBlur: (e: React.FocusEvent<HTMLOListElement>) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(null); },
   };
   // Too many days for the width: the strip scrolls in its own box, starting at the latest day. Not for a pixel over,
   // which is only rounding (Chrome 129 measures 601 of 600) and would cut the first day's ring by that pixel.
@@ -108,7 +114,7 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
   }, [days.length]);
   // The bars read the latest setAt through this, so their props stay the same while only the pointed day changes.
   const live = useLatest(setAt);
-  const on = React.useCallback((i: number, focus: boolean) => { if (focus) live.current(i); setShown(i); }, [live]);
+  const on = React.useCallback((i: number, focus: boolean) => { if (focus) { live.current(i); setFocused(i); } else setHovered(i); }, [live]);
   const day = shown != null ? days[shown] : undefined;
   return (
     <div {...rest} ref={(n) => setRef(ref, n)} className={cn('srp-status-tracker', props.className)} data-component="status-tracker">
@@ -118,7 +124,7 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
         <Bars days={days} current={current} shown={shown} say={say} on={on} />
       </ol>
       <div className="srp-status-tracker__caption" aria-hidden>{(day && say(day)) || ' '}</div>
-      {summary != null ? <p className="srp-status-tracker__summary">{summary}</p> : null}
+      {summary != null && summary !== false && summary !== '' ? <p className="srp-status-tracker__summary">{summary}</p> : null}
       {props.legend !== false ? (
         <ul className="srp-status-tracker__legend" role="list">
           {STATES.map((s) => <li key={s} className="srp-status-tracker__key" data-state={s}><span className="srp-status-tracker__swatch" aria-hidden />{wordOf(L, s)}</li>)}

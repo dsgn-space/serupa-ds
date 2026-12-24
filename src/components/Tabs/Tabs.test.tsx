@@ -875,3 +875,73 @@ describe('Tabs: tabs people open and close', () => {
     });
   });
 });
+
+describe('Tabs (bug hunt, 24 December)', () => {
+  describe('Tabs — Blurring to document.body leaves focusedIn true, so removing the selected tab steals focus back', () => {
+    test('removing selected tab after blur to document.body does not steal focus back', async () => {
+      function DynamicTabs() {
+        const [items, setItems] = React.useState(['a', 'b']);
+        return (
+          <>
+            <button type="button" onClick={() => setItems(['b'])}>Drop a</button>
+            <Tabs defaultValue="a">
+              <TabList aria-label="Docs">
+                {items.map((v) => <Tab key={v} value={v}>{v}</Tab>)}
+              </TabList>
+              {items.map((v) => <TabPanel key={v} value={v}>{v} panel</TabPanel>)}
+            </Tabs>
+          </>
+        );
+      }
+      const screen = await render(<DynamicTabs />);
+      const tabA = screen.getByRole('tab', { name: 'a' }).element() as HTMLElement;
+      tabA.focus();
+      expect(document.activeElement).toBe(tabA);
+      tabA.blur();
+      expect(document.activeElement).toBe(document.body);
+      (screen.getByRole('button', { name: 'Drop a' }).element() as HTMLElement).click();
+      await expect.poll(() => screen.getByRole('tab', { name: 'a' }).elements().length).toBe(0);
+      expect(document.activeElement).toBe(document.body);
+    });
+  });
+
+  describe('Tabs — startsFocusable matches a display: none first control and removes the panel from the Tab order', () => {
+    test('TabPanel starting with a display:none button stays in Tab order', async () => {
+      const screen = await render(
+        <Tabs defaultValue="one">
+          <TabList aria-label="Sections">
+            <Tab value="one">One</Tab>
+          </TabList>
+          <TabPanel value="one">
+            <button type="button" style={{ display: 'none' }}>Hidden action</button>
+            <p>Visible text content</p>
+          </TabPanel>
+        </Tabs>,
+      );
+      const panelEl = screen.getByRole('tabpanel', { name: 'One' }).element() as HTMLElement;
+      await expect.poll(() => panelEl.tabIndex).toBe(0);
+    });
+  });
+
+  describe('Tabs — Plain-object panels lookup leaves dangling aria-controls for value="toString" after unmount', () => {
+    test('Tab value="toString" does not keep dangling aria-controls after TabPanel unmounts', async () => {
+      const { rerender } = await render(
+        <Tabs defaultValue="toString">
+          <TabList aria-label="Methods">
+            <Tab value="toString">toString</Tab>
+          </TabList>
+          <TabPanel value="toString">Panel</TabPanel>
+        </Tabs>,
+      );
+      await rerender(
+        <Tabs defaultValue="toString">
+          <TabList aria-label="Methods">
+            <Tab value="toString">toString</Tab>
+          </TabList>
+        </Tabs>,
+      );
+      const tab = document.querySelector<HTMLElement>('[role="tab"]')!;
+      expect(tab.hasAttribute('aria-controls')).toBe(false);
+    });
+  });
+});

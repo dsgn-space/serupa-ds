@@ -119,3 +119,15 @@ describe('Invoice printed', () => {
     } finally { await commands.printMedia(false); }
   });
 });
+
+describe('Invoice: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Pay twice pays once', async () => {
+    const onPay = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<Invoice invoice={inv()} today="2025-03-20" onPay={onPay} />);
+    twice(screen.getByRole('button', { name: /^Pay/ }));
+    await expect.poll(() => onPay.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onPay).toHaveBeenCalledTimes(1);
+  });
+});

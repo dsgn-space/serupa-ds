@@ -178,3 +178,24 @@ describe('the error link', () => {
     expect(marked.every((b) => (b.getAttribute('aria-describedby') ?? '').split(' ').includes(b.getAttribute('aria-errormessage') ?? '-'))).toBe(true);
   });
 });
+
+describe('TransferList (bug hunt, 23 December)', () => {
+  describe('TransferList — Double-clicking Add or Remove calls onValueChange twice', () => {
+    const options = [
+      { value: 'name', label: 'Name' }, { value: 'email', label: 'Email' }, { value: 'phone', label: 'Phone' },
+      { value: 'company', label: 'Company' }, { value: 'id', label: 'ID', disabled: true },
+    ];
+    const en = (ui: React.ReactNode) => <SerupaProvider locale="en-US">{ui}</SerupaProvider>;
+
+    test('double-clicking Add calls onValueChange only once', async () => {
+      const onValueChange = vi.fn();
+      const screen = await render(en(<TransferList aria-label="Columns" options={options} onValueChange={onValueChange} />));
+      await screen.getByRole('checkbox', { name: 'Name' }).click();
+      const add = screen.getByRole('button', { name: 'Add' }).element() as HTMLButtonElement;
+      add.click();
+      add.click();
+      await expect.poll(() => onValueChange.mock.calls.length).toBeGreaterThanOrEqual(1);
+      expect(onValueChange).toHaveBeenCalledTimes(1);
+    });
+  });
+});

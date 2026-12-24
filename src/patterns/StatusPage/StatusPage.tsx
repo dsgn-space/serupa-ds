@@ -99,6 +99,7 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
   const [email, setEmail] = React.useState('');
   const [problem, setProblem] = React.useState('');
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [done, setDone] = React.useState('');
   const overall = overallState(services);
   const open = incidents.filter((i) => !i.resolved);
@@ -112,16 +113,18 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
     setProblem(wrong);
     setDone('');
     if (wrong) { document.getElementById('status-email')?.focus(); return; }
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     void Promise.resolve().then(() => onSubscribe?.(v)).then(() => { setDone(`Subscribed. Updates go to ${v}.`); setEmail(''); },
-      () => setProblem('Couldn’t subscribe you. Try again in a moment.')).finally(() => setBusy(false));
+      () => setProblem('Couldn’t subscribe you. Try again in a moment.')).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   const incident = (i: Incident) => (
     <article key={i.id} aria-labelledby={`incident-${i.id}`} className="flex flex-col gap-3 text-sm">
       <h3 id={`incident-${i.id}`} className="m-0 text-base font-semibold">{i.title}</h3>
       <p className="m-0 text-sm text-fg-secondary">Affects {names(i.services)}</p>
-      <ol className="m-0 flex list-none flex-col gap-3 border-s-2 border-separator ps-4">
+      <ol role="list" className="m-0 flex list-none flex-col gap-3 border-s-2 border-separator ps-4">
         {i.updates.map((u) => (
           <li key={u.at}>
             <p className="m-0"><strong>{u.status}</strong> · <FormattedDate value={u.at} options={{ day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }} className="text-sm text-fg-secondary" /></p>
@@ -157,7 +160,7 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
             ) : null}
             <section aria-labelledby="status-services" className="flex flex-col gap-4">
               <h2 id="status-services" className="m-0 text-lg font-semibold">Services</h2>
-              <ul className="m-0 flex list-none flex-col gap-4 p-0">
+              <ul role="list" className="m-0 flex list-none flex-col gap-4 p-0">
                 {services.map((s, n) => (
                   <li key={s.id}>
                     <Card className="flex flex-col gap-3">

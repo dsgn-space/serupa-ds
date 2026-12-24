@@ -147,3 +147,11 @@ describe('FormattedDate', () => {
     expect(el('d').querySelector('span')).toBeNull();
   });
 });
+
+describe('FormattedDate (audit, 24 December)', () => {
+  describe('FormattedDate — Time-only options on a "yyyy-mm-dd" day renders ambiguous numeric "11/20/2026" instead of falling back to dateStyle: ’medium’', () => {
+    test('a yyyy-mm-dd day with only time parts in options falls back to medium date style rather than numeric 11/20/2026', () => {
+      expect(formatDate('2026-11-20', 'en', { options: { hour: 'numeric', minute: 'numeric' } })).toBe('Nov 20, 2026');
+    });
+  });
+});

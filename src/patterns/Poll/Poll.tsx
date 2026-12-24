@@ -143,7 +143,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
                   {closed ? 'Results' : 'Results so far'}
                 </h2>
                 <p className="m-0 text-fg-secondary">{votesWords(total)} in all.{vote ? ` You voted for “${options.find((o) => o.id === vote)?.label}”.` : ''}</p>
-                <ul className="m-0 flex w-full list-none flex-col gap-4 p-0">
+                <ul role="list" className="m-0 flex w-full list-none flex-col gap-4 p-0">
                   {rows.map((r) => (
                     <li key={r.id}>
                       <Card padding="sm" className="flex flex-col gap-2">

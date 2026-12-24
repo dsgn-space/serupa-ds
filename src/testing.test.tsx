@@ -238,3 +238,24 @@ describe('calendar() on two months (bug hunt C37)', () => {
     await expect.poll(() => document.querySelector('button[data-date="2026-04-20"]:not([data-outside])')?.closest('[aria-selected]')?.getAttribute('aria-selected')).toBe('true');
   });
 });
+
+describe('testing (audit, 24 December)', () => {
+  describe('testing — menu().choose() hardcodes ArrowRight and times out on submenus in RTL', () => {
+    // Add to src/testing.test.tsx
+    test('menu().choose() opens a submenu path in dir="rtl"', async () => {
+      const onSelect = vi.fn<(v: string) => void>();
+      await render(
+        <div dir="rtl">
+          <Menu trigger={<Button>File</Button>}>
+            <MenuSub label="Share">
+              <MenuItem onSelect={() => onSelect('email')}>Email</MenuItem>
+            </MenuSub>
+          </Menu>
+        </div>,
+      );
+      const trigger = document.querySelector<HTMLElement>('[aria-haspopup="menu"]')!;
+      await menu(trigger, { user, timeout: 600 }).choose(['Share', 'Email']);
+      expect(onSelect).toHaveBeenCalledWith('email');
+    });
+  });
+});

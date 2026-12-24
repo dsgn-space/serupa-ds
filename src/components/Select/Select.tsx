@@ -68,16 +68,18 @@ function SelectRender({ ref, ...props }: SelectProps & React.RefAttributes<HTMLS
   });
   // A value that matches no option shows the first one instead, and a form sends that, while the app holds its own
   // value (GR161). Read from the <select> itself, so options passed as children count too.
+  // every render: the options can change under the same value and drop it, as children no dependency can name.
   React.useEffect(() => {
     const s = ownRef.current;
     if (process.env.NODE_ENV !== 'production' && controlled && cur != null && s && ![...s.options].some((o) => o.value === String(cur))) warnOnce('select-value', `Select: value "${String(cur)}" matches no option, so it shows "${s.value}" and a form sends that. Set value to one of the options' values, or add an option for it.`);
-  }, [controlled, cur]);
+  });
   const shownRef = React.useRef('');
   // every render: the value it shows, which a read-only change goes back to.
   React.useEffect(() => { if (ownRef.current) shownRef.current = ownRef.current.value; });
   // Read-only: a native <select> has no readonly, so the keys and the press that open or change it are canceled,
   // and a change that still gets through (a phone's picker) is put back, without onChange.
-  const readOnly = !!props.readOnly;
+  // Disabled wins: a disabled Select isn't also read-only, which a screen reader would say as well.
+  const readOnly = !!props.readOnly && !props.disabled;
   if (readOnly) rest['aria-readonly'] = true;
   // The handlers go on the <select> beside rest, not into it, so rest stays plain props.
   const handlers = readOnly ? {

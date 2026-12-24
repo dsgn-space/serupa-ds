@@ -84,3 +84,20 @@ describe('Patterns/Contact form', () => {
     expect((document.getElementById('contact-message') as HTMLTextAreaElement).value).toBe('A question about gift cards.');
   });
 });
+
+describe('ContactForm: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Send message twice sends once', async () => {
+    const onSend = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<ContactForm onSend={onSend} />);
+    await screen.getByRole('textbox', { name: /^Name/ }).fill('Ana Lima');
+    await screen.getByRole('textbox', { name: /^Email/ }).fill('ana@example.com');
+    await pick('An order', 'It hasn’t arrived');
+    await screen.getByRole('textbox', { name: /^Order number/ }).fill('A-10432');
+    await screen.getByRole('textbox', { name: /^Message/ }).fill('My parcel hasn’t arrived yet.');
+    twice(screen.getByRole('button', { name: 'Send message' }));
+    await expect.poll(() => onSend.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSend).toHaveBeenCalledTimes(1);
+  });
+});

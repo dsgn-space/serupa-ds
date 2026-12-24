@@ -157,3 +157,23 @@ describe('Patterns/Address book', () => {
     await expect.poll(() => document.querySelectorAll('main li h3').length).toBeGreaterThan(0);
   });
 });
+
+describe('AddressBook: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Save address twice saves once', async () => {
+    const onSave = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<AddressBook onSave={onSave} />);
+    await screen.getByRole('button', { name: 'Add address' }).click();
+    const dialog = screen.getByRole('dialog', { name: 'Add an address' });
+    await dialog.getByRole('textbox', { name: /^Name for this address/ }).fill('Studio');
+    await dialog.getByRole('textbox', { name: /^Full name/ }).fill('Ana Lima');
+    await dialog.getByRole('textbox', { name: /^Street and number/ }).fill('Jl. Dago 3');
+    await dialog.getByRole('textbox', { name: /^Town or city/ }).fill('Bandung');
+    await dialog.getByRole('textbox', { name: /^Postal code/ }).fill('40135');
+    await dialog.getByRole('combobox', { name: /^Country/ }).selectOptions('Indonesia');
+    twice(dialog.getByRole('button', { name: 'Save address' }));
+    await expect.poll(() => onSave.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSave).toHaveBeenCalledTimes(1);
+  });
+});

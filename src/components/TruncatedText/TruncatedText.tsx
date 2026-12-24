@@ -63,7 +63,7 @@ function TruncatedTextRender({ ref, ...props }: TruncatedTextProps & React.RefAt
       if (ro) ro.disconnect();
       stop();
     };
-  }, [children, clamp, middle]);
+  }, [children, clamp, middle, as]);   // a new as is a new element to watch
 
   // Inside a link, a button or another element that takes focus, that control's keyboard focus shows the full text.
   useIsoLayoutEffect(() => {
@@ -75,7 +75,7 @@ function TruncatedTextRender({ ref, ...props }: TruncatedTextProps & React.RefAt
     control.addEventListener('focus', focus);
     control.addEventListener('blur', blur);
     return () => { control.removeEventListener('focus', focus); control.removeEventListener('blur', blur); };
-  }, []);
+  }, [as]);
 
   // A tap (touch or pen) shows it and the next tap hides it; a mouse has its hover. The Tooltip hides on the press,
   // so whether it was showing is read before that. Inside a control the tap is the control's (a picker opening, a

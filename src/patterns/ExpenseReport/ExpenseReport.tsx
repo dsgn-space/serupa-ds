@@ -125,6 +125,7 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
   const [tries, setTries] = React.useState(0);
   const [reportProblem, setReportProblem] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const [sent, setSent] = React.useState(false);
   const answer = React.useRef<HTMLHeadingElement>(null);
@@ -165,8 +166,10 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
     const found = !list.length ? 'Add at least one expense first.' : missing.length ? `Add the receipt for ${missing.map((m) => m.what).join(', ')}: receipts are needed over ${money(receiptOver)}.` : null;
     setReportProblem(found);
     if (found) return;
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
-    void Promise.resolve().then(() => onSubmit?.(list)).then(() => setSent(true), () => setFailed(true)).finally(() => setBusy(false));
+    void Promise.resolve().then(() => onSubmit?.(list)).then(() => setSent(true), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
 

@@ -98,6 +98,7 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
   const [problem, setProblem] = React.useState('');
   const [tries, setTries] = React.useState(0);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const [list, setList] = React.useState(exports);
   // What the app passes once loading ends replaces what was there, which was empty or the demo.
@@ -116,13 +117,15 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
     setProblem(found);
     setTries((t) => t + 1);
     if (found) return;
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     const req: ExportRequest = { parts: chosen, format };
     void Promise.resolve().then(() => onRequest?.(req)).then(() => {
       const on = today ?? new Date().toISOString().slice(0, 10);
       setList((now) => [{ id: `new-${now.length}`, asked: on, parts: chosen, format, bytes: total, state: 'preparing' }, ...now]);
       setAsked((n) => n + 1);
-    }, () => setFailed(true)).finally(() => setBusy(false));
+    }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (asked) listHeading.current?.focus(); }, [asked]);
 
@@ -168,7 +171,7 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
             <h2 id="export-list" ref={listHeading} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Your exports</h2>
             {asked ? <p role="status" id="export-asked" className="m-0">We’re preparing your data. We’ll email you when it’s ready to download.</p> : null}
             {list.length ? (
-              <ul className="m-0 flex list-none flex-col gap-3 p-0">
+              <ul role="list" className="m-0 flex list-none flex-col gap-3 p-0">
                 {list.map((x) => (
                   <li key={x.id}>
                     <Card padding="sm" className="flex-row flex-wrap items-start justify-between gap-3">

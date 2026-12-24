@@ -84,6 +84,7 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
   const locale = useLocale();
   const state = inviteState(invite, now ?? new Date());
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const [done, setDone] = React.useState<'joined' | 'declined' | null>(null);
   const answer = React.useRef<HTMLHeadingElement>(null);
@@ -93,8 +94,10 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
 
   const join = () => {
     setFailed(false);
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
-    void Promise.resolve().then(() => onJoin?.()).then(() => setDone('joined'), () => setFailed(true)).finally(() => setBusy(false));
+    void Promise.resolve().then(() => onJoin?.()).then(() => setDone('joined'), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   const decline = () => { onDecline?.(); setDone('declined'); };
   React.useEffect(() => { if (done) answer.current?.focus(); }, [done]);

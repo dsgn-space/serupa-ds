@@ -75,3 +75,96 @@ describe('Patterns/Support ticket', () => {
     expect(onReopen).toHaveBeenCalledOnce();
   });
 });
+
+describe('SupportTicket (bug hunt, 23 December)', () => {
+  describe('SupportTicket — Double-clicking Send reply calls onReply twice', () => {
+    const ticket: Ticket = {
+      reference: 'SR-1', subject: 'Refund missing', state: 'waiting', opened: '2026-02-10T09:12:00Z', priority: 'Normal',
+      messages: [
+        { id: 'a', from: 'you', body: 'Where is my refund?', at: '2026-02-10T09:12:00Z' },
+        { id: 'b', from: 'Rina Wijaya', body: 'Send a photo, please.', at: '2026-02-10T13:40:00Z' },
+      ],
+    };
+
+    test('double-clicking Send reply calls onReply only once', async () => {
+      const onReply = vi.fn(() => new Promise<void>(() => {}));
+      const screen = await render(<SupportTicket ticket={ticket} onReply={onReply} />);
+      await screen.getByRole('textbox', { name: /^Your reply/ }).fill('Hello');
+      const send = screen.getByRole('button', { name: 'Send reply' }).element() as HTMLButtonElement;
+      send.click();
+      send.click();
+      await expect.poll(() => onReply.mock.calls.length).toBeGreaterThanOrEqual(1);
+      expect(onReply).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('SupportTicket — Typing while Send reply is in flight wipes the newly typed draft when the reply resolves', () => {
+    const ticket: Ticket = {
+      reference: 'SR-1', subject: 'Refund missing', state: 'waiting', opened: '2026-02-10T09:12:00Z', priority: 'Normal',
+      messages: [
+        { id: 'a', from: 'you', body: 'Where is my refund?', at: '2026-02-10T09:12:00Z' },
+        { id: 'b', from: 'Rina Wijaya', body: 'Send a photo, please.', at: '2026-02-10T13:40:00Z' },
+      ],
+    };
+
+    test('typing while Send reply is in flight does not wipe the newly typed draft when the reply resolves', async () => {
+      let resolveReply!: () => void;
+      const onReply = vi.fn(() => new Promise<void>((r) => { resolveReply = r; }));
+      const screen = await render(<SupportTicket ticket={ticket} onReply={onReply} />);
+      const box = screen.getByRole('textbox', { name: /^Your reply/ });
+      await box.fill('First message');
+      await screen.getByRole('button', { name: 'Send reply' }).click();
+      await expect.poll(() => onReply.mock.calls.length).toBe(1);
+      await box.fill('Second draft typed while sending');
+      resolveReply();
+      await expect.poll(() => screen.getByRole('article').elements()).toHaveLength(3);
+      expect((box.element() as HTMLTextAreaElement).value).toBe('Second draft typed while sending');
+    });
+  });
+
+  describe('SupportTicket — Clicking Send reply then Mark as solved before re-render lets the resolved reply reopen the ticket', () => {
+    const ticket: Ticket = {
+      reference: 'SR-1', subject: 'Refund missing', state: 'waiting', opened: '2026-02-10T09:12:00Z', priority: 'Normal',
+      messages: [
+        { id: 'a', from: 'you', body: 'Where is my refund?', at: '2026-02-10T09:12:00Z' },
+        { id: 'b', from: 'Rina Wijaya', body: 'Send a photo, please.', at: '2026-02-10T13:40:00Z' },
+      ],
+    };
+
+    test('clicking Send reply then Mark as solved before re-render keeps the ticket solved when the reply resolves', async () => {
+      let resolveReply!: () => void;
+      const onReply = vi.fn(() => new Promise<void>((r) => { resolveReply = r; }));
+      const screen = await render(<SupportTicket ticket={ticket} onReply={onReply} />);
+      await screen.getByRole('textbox', { name: /^Your reply/ }).fill('Got it, thanks');
+      const send = screen.getByRole('button', { name: 'Send reply' }).element() as HTMLButtonElement;
+      const solve = screen.getByRole('button', { name: 'Mark as solved' }).element() as HTMLButtonElement;
+      send.click();
+      solve.click();
+      await expect.poll(() => onReply.mock.calls.length).toBe(1);
+      expect(document.body.textContent).toContain('This request is solved');
+      resolveReply();
+      await expect.poll(() => screen.getByRole('article').elements()).toHaveLength(3);
+      expect(document.body.textContent).toContain('This request is solved');
+    });
+  });
+
+  describe('SupportTicket — Double-clicking Mark as solved calls onSolve twice', () => {
+    const ticket: Ticket = {
+      reference: 'SR-1', subject: 'Refund missing', state: 'waiting', opened: '2026-02-10T09:12:00Z', priority: 'Normal',
+      messages: [
+        { id: 'a', from: 'you', body: 'Where is my refund?', at: '2026-02-10T09:12:00Z' },
+        { id: 'b', from: 'Rina Wijaya', body: 'Send a photo, please.', at: '2026-02-10T13:40:00Z' },
+      ],
+    };
+
+    test('double-clicking Mark as solved calls onSolve only once', async () => {
+      const onSolve = vi.fn();
+      const screen = await render(<SupportTicket ticket={ticket} onSolve={onSolve} />);
+      const solve = screen.getByRole('button', { name: 'Mark as solved' }).element() as HTMLButtonElement;
+      solve.click();
+      solve.click();
+      await expect.poll(() => onSolve.mock.calls.length).toBeGreaterThanOrEqual(1);
+      expect(onSolve).toHaveBeenCalledTimes(1);
+    });
+  });
+});

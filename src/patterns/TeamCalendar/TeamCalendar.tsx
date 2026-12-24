@@ -151,6 +151,7 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
   const [problems, setProblems] = React.useState<ReturnType<typeof draftProblems>>({});
   const [addFailed, setAddFailed] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const made = React.useRef(0);
   const ask = (slot?: CalendarSlot) => { setDraft(blank(slot)); setProblems({}); setAddFailed(false); };
   const edit = (patch: Partial<CalendarEventDraft>) => {
@@ -168,13 +169,15 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
     if (first) { document.getElementById(`event-${first}`)?.focus(); return; }
     const sent = { ...draft, title: draft.title.trim() };
     setAddFailed(false);
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     void Promise.resolve().then(() => onAdd?.(sent)).then((id) => {
       const made1 = eventFrom(sent, typeof id === 'string' && id ? id : `new-${++made.current}`);
       setEvents((now) => [...now, made1]);
       setDraft(null);
       toast({ title: `Added “${made1.title}”`, description: whenWords(made1, locale), tone: 'success' });
-    }, () => setAddFailed(true)).finally(() => setBusy(false));
+    }, () => setAddFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   // An event's own dialog: when it is, and Delete.

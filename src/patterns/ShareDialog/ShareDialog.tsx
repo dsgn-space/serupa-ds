@@ -218,7 +218,7 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
 
           <section aria-labelledby="share-people" className="flex flex-col gap-1">
             <Heading level={3} size="sm" id="share-people">People with access</Heading>
-            <ul className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+            <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
               {list.map((p) => (
                 <li key={p.id} className="flex flex-wrap items-center gap-3 py-2">
                   {removed.has(p.id) ? (

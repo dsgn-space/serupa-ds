@@ -178,3 +178,16 @@ describe('Billing on a phone', () => {
     expect(onRetry).toHaveBeenCalledOnce();
   });
 });
+
+describe('Billing: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Cancel plan twice in the dialog cancels once', async () => {
+    const onCancel = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<Billing onCancel={onCancel} />);
+    await screen.getByRole('button', { name: 'Cancel plan' }).click();
+    twice(screen.getByRole('alertdialog').getByRole('button', { name: 'Cancel plan' }));
+    await expect.poll(() => onCancel.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onCancel).toHaveBeenCalledTimes(1);
+  });
+});

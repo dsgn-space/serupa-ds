@@ -166,6 +166,7 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
   const [moveError, setMoveError] = React.useState<string | null>(null);
   const [moveFailed, setMoveFailed] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const askMove = (ids: string[]) => { setTarget(''); setMoveError(null); setMoveFailed(false); setMoving(ids); };
   const move = (e: React.FormEvent) => {
     e.preventDefault();
@@ -174,6 +175,8 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
     const to = findFolder(folders, target)?.name ?? '';
     const what = said(ids);
     setMoveFailed(false);
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     void Promise.resolve().then(() => onMove?.(ids, target)).then(() => {
       setMoving(null);
@@ -181,7 +184,7 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
       setPicked((p) => p.filter((id) => !ids.includes(id)));
       toast({ title: `Moved ${what} to ${to}`, tone: 'success' });
       toList(files.length - ids.length);
-    }, () => setMoveFailed(true)).finally(() => setBusy(false));
+    }, () => setMoveFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   // Renaming: a dialog with the name, checked before it's sent.
@@ -203,12 +206,14 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
     const kept = name.trim();
     if (kept === f.name) { setRenaming(null); return; }
     setRenameFailed(false);
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     void Promise.resolve().then(() => onRename?.(f.id, kept)).then(() => {
       setNames((n) => ({ ...n, [f.id]: kept }));
       setRenaming(null);
       toast({ title: `Renamed to “${kept}”`, tone: 'success' });
-    }, () => setRenameFailed(true)).finally(() => setBusy(false));
+    }, () => setRenameFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   const upload = { label: 'Upload files', icon: 'upload', onSelect: () => onUpload?.() };

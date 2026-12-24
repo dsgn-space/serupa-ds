@@ -422,3 +422,26 @@ describe('Select: the styled list', () => {
     expect(new FormData(document.getElementById('rf') as HTMLFormElement).get('size')).toBe('b');
   });
 });
+
+describe('Select (bug hunt, 24 December)', () => {
+  describe('Select — disabled and readOnly together still sets aria-readonly="true" and data-readonly=""', () => {
+    test('disabled and readOnly together does not set aria-readonly or data-readonly', async () => {
+      const screen = await render(<Select aria-label="Plan" disabled readOnly options={['a', 'b']} defaultValue="a" />);
+      const select = screen.getByRole('combobox', { name: 'Plan' }).element() as HTMLSelectElement;
+      expect(select.hasAttribute('aria-readonly') || select.parentElement!.hasAttribute('data-readonly')).toBe(false);
+    });
+  });
+
+  describe('Select — Controlled Select does not warn when options change and drop the current value', () => {
+    let warnings: MockInstance<typeof console.warn>;
+    beforeEach(() => { warnings = vi.spyOn(console, 'warn'); });
+    afterEach(() => { warnings.mockRestore(); });
+
+    test('controlled Select warns when options change and drop the current value', async () => {
+      const { rerender } = await render(<Select aria-label="Plan" value="b" onChange={() => {}} options={['a', 'b']} />);
+      await rerender(<Select aria-label="Plan" value="b" onChange={() => {}} options={['a', 'c']} />);
+      await expect.poll(() => true).toBe(true);
+      expect(warnings.mock.calls.some((args) => String(args[0]).includes('matches no option'))).toBe(true);
+    });
+  });
+});

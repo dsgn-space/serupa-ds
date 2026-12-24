@@ -316,7 +316,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
                   {[0, 1, 2].map((i) => <li key={i} className="py-3"><Skeleton shape="text" size="sm" lines={2} label={i === 0 ? 'Loading where you’re signed in' : ''} /></li>)}
                 </ul>
               ) : <>
-              <ul className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+              <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                 {shown.map((d) => (
                   <li key={d.id} className="flex flex-wrap items-center gap-3 py-3">
                     <div className="flex min-w-0 flex-1 flex-col">
@@ -356,7 +356,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
               : 'Scan the code with your authenticator app, or type or paste the key, then enter the 6-digit code the app shows.'}>
             {setup === 'codes' ? (
               <div className="flex flex-col gap-4">
-                <ul aria-label="Recovery codes" className="m-0 grid list-none grid-cols-2 gap-2 p-0 font-mono">
+                <ul role="list" aria-label="Recovery codes" className="m-0 grid list-none grid-cols-2 gap-2 p-0 font-mono">
                   {recoveryCodes.map((c) => <li key={c}>{c}</li>)}
                 </ul>
                 <div className="flex flex-wrap gap-2">

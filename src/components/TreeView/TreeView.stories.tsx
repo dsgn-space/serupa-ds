@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import * as React from 'react';
+import { Field } from '../Field/Field';
 import { TreeView, type TreeViewItem } from './TreeView';
 
 const files: TreeViewItem[] = [
@@ -26,6 +28,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+/** In a Field with an error: the tree is marked invalid (aria-invalid) and the message describes it. */
+export const InAFieldWithAnError: Story = {
+  render: (args) => <Field group label="Folder" error="Choose a folder." required><TreeView {...args} defaultValue={[]} /></Field>,
+};
 
 export const Multiple: Story = {
   args: { selectionMode: 'multiple', defaultExpanded: ['src', 'components', 'docs'], defaultValue: ['button', 'index', 'intro'] },

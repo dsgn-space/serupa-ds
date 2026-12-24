@@ -106,6 +106,8 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
   const [state, setState] = React.useState<OrderState | ''>('');
   const [shown, setShown] = React.useState(pageSize);
   const [buying, setBuying] = React.useState<string | null>(null);
+  // What's being sent, per item: a second press before its button shows it's busy sends nothing.
+  const inFlight = React.useRef(new Set<string>());
   const found = matchOrders(orders, q, state);
   const page = found.slice(0, shown);
   const n = (x: number) => formatNumber(x, locale);
@@ -121,11 +123,13 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
     requestAnimationFrame(() => mainRef.current?.querySelectorAll<HTMLElement>('[data-order-heading]')[first]?.focus());
   };
   const buyAgain = (o: PastOrder) => {
+    if (inFlight.current.has(o.number)) return;
+    inFlight.current.add(o.number);
     setBuying(o.number);
     void Promise.resolve().then(() => onBuyAgain?.(o.number)).then(
       () => toast({ title: `Added to your cart: ${itemWords(o.items, (k) => `${n(k)} more`)}`, tone: 'success' }),
       () => toast({ title: `Couldn’t add order ${o.number} to your cart. Try again.`, tone: 'danger' }),
-    ).finally(() => setBuying(null));
+    ).finally(() => { inFlight.current.delete(o.number); setBuying(null); });
   };
 
   return (
@@ -160,7 +164,7 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                   <EmptyNoResults query={q.trim()} title={(text) => (text ? `No orders match “${text}”` : 'No orders match this filter')}
                     description="Check the spelling, or clear the search to see every order." headingLevel={2} onClearFilters={() => filter({ q: '', state: '' })} />
                 ) : (
-                  <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                  <ul role="list" className="m-0 flex list-none flex-col gap-3 p-0">
                     {page.map((o) => (
                       <li key={o.number}>
                         <Card className="flex flex-col gap-3">

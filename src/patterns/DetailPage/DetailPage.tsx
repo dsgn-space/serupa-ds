@@ -198,7 +198,7 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
                   <Card className="flex flex-col gap-4">
                     <Heading level={2} size="lg" ref={tasksHeading} tabIndex={-1} className="outline-none">Tasks ({formatNumber(tasks.length, locale)})</Heading>
                     {tasks.length ? (
-                      <ul className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+                      <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                         {tasks.map((t) => (
                           <li key={t.id} className="flex flex-wrap items-center justify-between gap-3 py-2">
                             <span className="min-w-0">{t.title}</span>

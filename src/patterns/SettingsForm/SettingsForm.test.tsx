@@ -130,3 +130,36 @@ describe('Patterns/Settings form', () => {
     expect(onRetry).toHaveBeenCalledOnce();
   });
 });
+
+describe('SettingsForm (bug hunt, 24 December)', () => {
+  describe('SettingsForm — Double-clicking Save profile calls onSave twice', () => {
+    test('double-clicking Save profile calls onSave only once', async () => {
+      let finish!: () => void;
+      const onSave = vi.fn(() => new Promise<void>((r) => { finish = r; }));
+      const screen = await render(<SettingsForm onSave={onSave} />);
+      const btn = screen.getByRole('button', { name: 'Save profile' }).element() as HTMLButtonElement;
+      btn.click();
+      btn.click();
+      await expect.poll(() => !!finish).toBe(true);
+      finish();
+      expect(onSave).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('SettingsForm — Editing a field while a save is in flight marks the unsaved newer draft "Saved now"', () => {
+    test('editing Name while Save profile is in flight does not mark the newer draft Saved now', async () => {
+      let finish!: () => void;
+      const onSave = vi.fn(() => new Promise<void>((r) => { finish = r; }));
+      const screen = await render(<SettingsForm onSave={onSave} />);
+      const section = screen.getByRole('region', { name: 'Profile' }).element() as HTMLElement;
+      const nameInput = screen.getByRole('textbox', { name: /Name/ });
+      await nameInput.fill('Grace');
+      await screen.getByRole('button', { name: 'Save profile' }).click();
+      await expect.poll(() => section.textContent?.includes('Saving') ?? false).toBe(true);
+      await nameInput.fill('Grace Brewster');
+      finish();
+      await expect.poll(() => !(section.textContent?.includes('Saving') ?? false)).toBe(true);
+      expect(section.textContent).not.toContain('Saved');
+    });
+  });
+});

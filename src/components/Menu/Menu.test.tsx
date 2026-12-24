@@ -1108,3 +1108,34 @@ describe('an empty group label', () => {
     expect(group.element().hasAttribute('aria-labelledby')).toBe(false);
   });
 });
+
+describe('Menu (audit, 24 December)', () => {
+  describe('Menu — Unmounting between pointerdown and pointerup leaves document pointer listeners attached', () => {
+    // Add to src/components/Menu/Menu.test.tsx
+    test('unmounting Menu between pointerdown and pointerup removes document pointerup/pointercancel listeners', async () => {
+      const added: Array<[string, EventListenerOrEventListenerObject]> = [];
+      const removed: Array<[string, EventListenerOrEventListenerObject]> = [];
+      const origAdd = document.addEventListener.bind(document);
+      const origRem = document.removeEventListener.bind(document);
+      document.addEventListener = ((type: string, fn: EventListenerOrEventListenerObject, opts?: boolean | AddEventListenerOptions) => {
+        if (type === 'pointerup' || type === 'pointercancel') added.push([type, fn]);
+        return origAdd(type, fn, opts);
+      }) as typeof document.addEventListener;
+      document.removeEventListener = ((type: string, fn: EventListenerOrEventListenerObject, opts?: boolean | EventListenerOptions) => {
+        if (type === 'pointerup' || type === 'pointercancel') removed.push([type, fn]);
+        return origRem(type, fn, opts);
+      }) as typeof document.removeEventListener;
+      try {
+        const r = await render(<Menu trigger={<Button id="mpd">Actions</Button>}><MenuItem>Edit</MenuItem></Menu>);
+        el('mpd').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, pointerType: 'mouse' }));
+        expect(added.length).toBe(2);
+        await r.unmount();
+        const leaked = added.filter(([t, f]) => !removed.some(([rt, rf]) => rt === t && rf === f));
+        expect(leaked.length).toBe(0);
+      } finally {
+        document.addEventListener = origAdd;
+        document.removeEventListener = origRem;
+      }
+    });
+  });
+});

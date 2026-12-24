@@ -82,6 +82,7 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
   const [answers, setAnswers] = React.useState<SurveyAnswers>(empty);
   const [problems, setProblems] = React.useState<ReturnType<typeof surveyProblems>>({});
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const [sent, setSent] = React.useState(false);
   const rating = React.useRef<HTMLDivElement>(null);
@@ -96,8 +97,10 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
     if (found.rating) { rating.current?.querySelector<HTMLInputElement>('input')?.focus(); return; }
     if (found.email) { document.getElementById('survey-email')?.focus(); return; }
     const out: SurveyAnswers = { ...answers, comments: answers.comments.trim(), email: answers.contact ? answers.email.trim() : '' };
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
-    void Promise.resolve().then(() => onSend?.(out)).then(() => setSent(true), () => setFailed(true)).finally(() => setBusy(false));
+    void Promise.resolve().then(() => onSend?.(out)).then(() => setSent(true), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (sent) thanks.current?.focus(); }, [sent]);
 

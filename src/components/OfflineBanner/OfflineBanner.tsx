@@ -34,7 +34,7 @@ const listen = (cb: () => void) => {
 // back after both had gone (GR172).
 type Claim = { had: string; base: string; spaces: Map<object, number> };
 // module state: only the browser fills these, from effects, keyed by page elements and mounted banners; a server render never touches them.
-const claims = new WeakMap<HTMLElement, Record<string, Claim | undefined>>(), rootSpaces = new Map<object, number>();
+const claims = new WeakMap<HTMLElement, Record<string, Claim | undefined>>(), rootSpaces = { top: new Map<object, number>(), bottom: new Map<object, number>() };
 const claimRoom = (el: HTMLElement, prop: 'paddingBlockEnd' | 'paddingBlockStart' | 'marginBlockEnd', who: object) => {
   const mine = claims.get(el) || {};
   claims.set(el, mine);
@@ -50,10 +50,12 @@ const claimRoom = (el: HTMLElement, prop: 'paddingBlockEnd' | 'paddingBlockStart
     },
   };
 };
-const setRootSpace = (root: HTMLElement, who: object, space: number | null) => {
-  if (space === null) rootSpaces.delete(who); else rootSpaces.set(who, space);
-  if (rootSpaces.size) root.style.setProperty('--srp-offline-banner-space', Math.max(...rootSpaces.values()) + 'px');
-  else root.style.removeProperty('--srp-offline-banner-space');
+// Each edge keeps its own room: a tall bar at the foot of the page doesn't push what's focused down from the top.
+const setRootSpace = (root: HTMLElement, edge: 'top' | 'bottom', who: object, space: number | null) => {
+  const spaces = rootSpaces[edge], name = '--srp-offline-banner-space-' + edge;
+  if (space === null) spaces.delete(who); else spaces.set(who, space);
+  if (spaces.size) root.style.setProperty(name, Math.max(...spaces.values()) + 'px');
+  else root.style.removeProperty(name);
 };
 const browserOnline = () => navigator.onLine;
 const serverOnline = () => true;
@@ -92,7 +94,7 @@ function OfflineBannerRender({ ref, ...props }: OfflineBannerProps & React.RefAt
   if (open && shown !== (online ? 'back' : 'offline')) setShown(online ? 'back' : 'offline');
   const placement = props.placement === 'top' || props.placement === 'inline' ? props.placement : 'bottom';
   // While the fixed bar shows, the page keeps what it covers clear of it (GR122, WCAG 2.4.11): its height and its gap
-  // from the edge, plus a little room, go to --srp-offline-banner-space on the root, which OfflineBanner.css makes the
+  // from the edge, plus a little room, go to --srp-offline-banner-space-top or -bottom on the root, which OfflineBanner.css makes the
   // root's scroll-padding on that edge, so a field Tab moves to scrolls into view clear of the bar, not under it.
   // At the foot of the page there's nothing left to scroll, so a bottom bar also adds its space to the end of the
   // body: the last field (a form's Submit) can scroll up clear of it too. A top bar adds it to the start, so the first
@@ -117,7 +119,7 @@ function OfflineBannerRender({ ref, ...props }: OfflineBannerProps & React.RefAt
       const gap = /rem$/.test(g) ? parseFloat(g) * parseFloat(getComputedStyle(root).fontSize) : parseFloat(g) || 8;
       const inset = parseFloat(placement === 'bottom' ? cs.bottom : cs.top) || 0;
       const space = Math.ceil(n.offsetHeight + inset + gap);
-      setRootSpace(root, me, space);
+      setRootSpace(root, placement, me, space);
       claim.set(Math.max(0, space - (nav ? Math.floor(nav.getBoundingClientRect().height) : 0)));
     };
     set();
@@ -145,7 +147,7 @@ function OfflineBannerRender({ ref, ...props }: OfflineBannerProps & React.RefAt
       cancelAnimationFrame(raf);
       document.removeEventListener('focusin', onFocus);
       window.removeEventListener('resize', set);
-      setRootSpace(root, me, null);
+      setRootSpace(root, placement, me, null);
       claim.drop();
     };
   }, [open, placement]);

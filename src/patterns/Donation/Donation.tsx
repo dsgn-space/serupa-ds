@@ -82,6 +82,7 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, min = 2, fee
   const [problems, setProblems] = React.useState<Problems>({});
   const [tries, setTries] = React.useState(0);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const [given, setGiven] = React.useState<Gift | null>(null);
   const answer = React.useRef<HTMLHeadingElement>(null);
@@ -99,9 +100,11 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, min = 2, fee
     setProblems(found);
     setTries((t) => t + 1);
     if (Object.keys(found).length) return;
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     const gift: Gift = { amount, fee: added, monthly, name: d.name.trim(), email: d.email.trim() };
-    void Promise.resolve().then(() => onGive?.(gift)).then(() => setGiven(gift), () => setFailed(true)).finally(() => setBusy(false));
+    void Promise.resolve().then(() => onGive?.(gift)).then(() => setGiven(gift), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (given) answer.current?.focus(); }, [given]);
 

@@ -110,3 +110,15 @@ describe('Patterns/Saved items', () => {
     expect(active().tagName).toBe('H1');
   });
 });
+
+describe('SavedItems: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Move to cart twice moves once', async () => {
+    const onMoveToCart = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<SavedItems items={[items[0]!]} onMoveToCart={onMoveToCart} />);
+    twice(screen.getByRole('button', { name: 'Move to cart: Linen shirt' }));
+    await expect.poll(() => onMoveToCart.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onMoveToCart).toHaveBeenCalledTimes(1);
+  });
+});

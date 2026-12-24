@@ -181,3 +181,17 @@ describe('Patterns/Product page', () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('ProductPage: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Add to cart twice adds once', async () => {
+    const onAdd = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<ProductPage product={mug} onAddToCart={onAdd} />);
+    await screen.getByRole('radio', { name: 'Blue' }).click();
+    await screen.getByRole('radio', { name: 'Medium' }).click();
+    twice(screen.getByRole('button', { name: 'Add to cart' }));
+    await expect.poll(() => onAdd.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onAdd).toHaveBeenCalledTimes(1);
+  });
+});

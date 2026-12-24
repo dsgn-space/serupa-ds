@@ -144,7 +144,7 @@ export function Quiz({ title = 'Accessible forms: check what you learned', quest
             )}
             <form ref={top} onSubmit={check} noValidate aria-label="Quiz" className="flex flex-col gap-6">
               <ErrorSummary key={tries} errors={errors} {...(editedAt === tries ? { autoFocus: false } : null)} />
-              <ol className="m-0 flex list-none flex-col gap-6 p-0">
+              <ol role="list" className="m-0 flex list-none flex-col gap-6 p-0">
                 {questions.map((q, i) => {
                   const many = q.answer.length > 1;
                   const mine = answers[q.id] ?? [];

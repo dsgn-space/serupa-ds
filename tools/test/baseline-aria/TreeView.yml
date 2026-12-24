@@ -36,6 +36,23 @@
   - treeitem "docs" [level=1]
   - treeitem "README.md" [level=1]
 
+# InAFieldWithAnError
+- group "Folder Required":
+  - text: Folder Required
+  - tree "Files" [invalid]:
+    - treeitem "src" [expanded] [level=1]:
+      - text: src
+      - group:
+        - treeitem "components" [expanded] [level=2]:
+          - text: components
+          - group:
+            - treeitem "Button.tsx" [level=3]
+            - treeitem "Menu.tsx" [level=3]
+        - treeitem "index.ts" [level=2]
+    - treeitem "docs" [level=1]
+    - treeitem "README.md" [level=1]
+  - text: Choose a folder.
+
 # LoadingAndErrors
 - tree "Files":
   - treeitem "src" [expanded] [level=1]:

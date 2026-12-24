@@ -220,7 +220,8 @@ export function menu(trigger, { user, ...options } = {}) {
         if (i === steps.length - 1) { await user.click(item); break; }
         if (item.getAttribute('aria-haspopup') !== 'menu') throw new Error(`@diki-stwn/serupa-ds/testing: ${JSON.stringify(nameOf(item))} doesn't open a submenu.`);
         item.focus();
-        await user.keyboard('{ArrowRight}');
+        // The arrow that opens a submenu points the way it opens: left in a right-to-left page.
+        await user.keyboard(getComputedStyle(item).direction === 'rtl' ? '{ArrowLeft}' : '{ArrowRight}');
         p = await until(() => (expanded(item) ? byId(item, 'aria-controls') : null), `the submenu of ${JSON.stringify(nameOf(item))}`, options);
       }
     },

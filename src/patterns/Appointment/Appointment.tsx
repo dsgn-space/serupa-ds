@@ -132,6 +132,7 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
   const [problems, setProblems] = React.useState<ReturnType<typeof detailProblems>>({});
   const [pickProblem, setPickProblem] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const [booked, setBooked] = React.useState<AppointmentRequest | null>(null);
   const calendar = React.useRef<HTMLDivElement>(null);
@@ -164,8 +165,10 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
     const firstProblem = (['name', 'email'] as const).find((k) => found[k]);
     if (firstProblem) { document.getElementById(`appointment-${firstProblem}`)?.focus(); return; }
     const request: AppointmentRequest = { day: picked, time, name: details.name.trim(), email: details.email.trim(), note: details.note.trim() };
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
-    void Promise.resolve().then(() => onBook?.(request)).then(() => setBooked(request), () => setFailed(true)).finally(() => setBusy(false));
+    void Promise.resolve().then(() => onBook?.(request)).then(() => setBooked(request), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (booked) done.current?.focus(); }, [booked]);
 

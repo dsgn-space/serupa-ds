@@ -163,7 +163,7 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
                 </Field>
                 <Field label="Password" error={error('sign-up-password')} required
                   hint={
-                    <ul aria-label="Your password needs" className="m-0 flex list-none flex-col gap-1 p-0">
+                    <ul role="list" aria-label="Your password needs" className="m-0 flex list-none flex-col gap-1 p-0">
                       {rules.map((r) => (
                         <li key={r.text} className={`flex items-center gap-2 ${r.met ? 'text-fg' : 'text-fg-secondary'}`}>
                           <Icon name={r.met ? 'check_circle' : 'trip_origin'} size="sm" />

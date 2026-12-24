@@ -46,10 +46,18 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
   const sds = useSettings(words);
   const { getKey, getLabel } = props;
   const items: readonly unknown[] = props.items || [];   // missing items (a plain-JS caller): an empty list, not a TypeError
-  const [held, setDrag] = React.useState<Drag | null>(null);
+  const [held, setHeld] = React.useState<Drag | null>(null);
+  // The row held taken out of items (another user deleted it), or the list disabled, puts it down: there's nothing
+  // left to move.
+  const lost = !!held && (!!props.disabled || !items.some((it) => getKey(it) === held.key));
+  if (lost) setHeld(null);
   // Rows taken away while one is held (another user deleted them) bring its place back inside the list.
-  const drag = held && held.to > items.length - 1 ? { ...held, to: Math.max(0, items.length - 1) } : held;
-  const current = useLatest(drag);
+  const drag = !held || lost ? null : held.to > items.length - 1 ? { ...held, to: Math.max(0, items.length - 1) } : held;
+  const current = React.useRef(drag);
+  // every render: the drawn drag, which a press then moves on ahead of the next render.
+  useIsoLayoutEffect(() => { current.current = drag; });
+  // As each press leaves it, before React draws it: a second click in the same frame drops what the first picked up.
+  const setDrag = (d: Drag | null) => { current.current = d; setHeld(d); };
   const hintId = domId('srp-sl', React.useId()) + '-hint';
   const list = React.useRef<HTMLUListElement | null>(null);
   const handles = React.useRef(new Map<string | number, HTMLButtonElement>());
@@ -87,6 +95,7 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
     dropping.current = false;
     if (props.disabled) return;
     if (draggedRef.current) { draggedRef.current = false; return; }   // the click that ends a drag
+    const drag = current.current;
     if (drag && !drag.pointer) finish(key === drag.key ? drag : { ...drag, to: index }, true);
     else { setDrag({ key, from: index, to: index, pointer: false }); announce(sds.labels.reorderGrabbed(label(items[index]), index + 1, total)); }
   };
