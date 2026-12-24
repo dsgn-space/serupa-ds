@@ -86,7 +86,10 @@ function TimePickerRender({ ref, ...props }: TimePickerProps & React.RefAttribut
   const fmt = (n: number | null) => (n == null ? '' : formatTime(n, locale, h12));
   const [text, setText] = React.useState(fmt(value));
   const [shown, setShown] = React.useState({ value, as: locale + '|' + h12 });
+  const [rejected, setRejected] = React.useState('');   // what was said about typed text put back, shown under the field
   if (value !== shown.value || shown.as !== locale + '|' + h12) {   // a new value, or a new locale or hour12
+    // A new value replaces the text that was put back, so what was said about it goes too.
+    if (value !== shown.value && rejected) setRejected('');
     setShown({ value, as: locale + '|' + h12 });
     if (fmt(value) !== text) setText(fmt(value));
   }
@@ -96,13 +99,12 @@ function TimePickerRender({ ref, ...props }: TimePickerProps & React.RefAttribut
   const [open, setOpen] = useOpenState(props.open, props.defaultOpen, onOpenChange, 'TimePicker', !!disabled || !!readOnly);
   const [held, setActive] = React.useState(0);
   const id = domId('srp-tp', React.useId());
-  const [rejected, setRejected] = React.useState('');   // what was said about typed text put back, shown under the field
   const box = React.useRef<HTMLSpanElement | null>(null);
   const field = React.useRef<HTMLInputElement | null>(null);
   useFormReset(field, () => {
     if (controlled) return;
     const n = toMinutes(props.defaultValue);
-    showAs(n); setOwn(n); setText(fmt(n)); setOpen(false, 'api');
+    showAs(n); setOwn(n); setText(fmt(n)); setRejected(''); setOpen(false, 'api');
   });
   const list = React.useRef<HTMLUListElement | null>(null);
   const typed = React.useRef(false);   // text typed since the list opened or the active time last moved
@@ -123,13 +125,23 @@ function TimePickerRender({ ref, ...props }: TimePickerProps & React.RefAttribut
     if (!controlled) setOwn(n);
     if (onValueChange) onValueChange(n == null ? null : toHHmm(n));
   };
+  // Whether the typed text was taken: false when it was put back.
   const read = () => {
-    if (text.trim() === '') return commit(null);
+    if (text.trim() === '') { commit(null); return true; }
     const n = parseTime(text, locale);
-    if (n != null && n >= lo && n <= hi) return commit(n);
+    if (n != null && n >= lo && n <= hi) { commit(n); return true; }
     reject(text, n != null ? 'unavailable' : 'unreadable', onInvalidInput, sds.labels.inputNotAccepted, setRejected);
     commit(value);
+    return false;
   };
+  // Text a form would send as nothing, or as another time, stops the form until it's read: "abc" in a required field
+  // isn't an answer. Read on blur, so a submit from the keyboard (Enter in another field) still finds it.
+  const unread = (() => {
+    if (text.trim() === '' || text === fmt(value)) return '';
+    const n = parseTime(text, locale);
+    return n != null && n >= lo && n <= hi ? '' : sds.labels.inputNotAccepted(text.trim());
+  })();
+  useIsoLayoutEffect(() => { if (field.current) field.current.setCustomValidity(unread); }, [unread]);
   // Shown another way (defaultOpen, or the app's open), the highlight starts at the chosen (or nearest) time too.
   const [seenOpen, setSeenOpen] = React.useState(false);
   if (open !== seenOpen) { setSeenOpen(open); if (open) setActive(nearest(value)); }
@@ -173,7 +185,7 @@ function TimePickerRender({ ref, ...props }: TimePickerProps & React.RefAttribut
       case 'PageUp': move(Math.max(0, active - page)); break;
       case 'Home': if (e.altKey || e.ctrlKey) move(0); break;
       case 'End': if (e.altKey || e.ctrlKey) move(last); break;
-      case 'Enter': e.preventDefault(); if (typed.current) { read(); setOpen(false, 'select'); } else { const t = times[active]; if (t !== undefined) pick(t); } break;   // what was typed wins over the highlight
+      case 'Enter': e.preventDefault(); if (typed.current) { if (read()) setOpen(false, 'select'); } else { const t = times[active]; if (t !== undefined) pick(t); } break;   // what was typed wins over the highlight
       case 'Escape': e.preventDefault(); e.stopPropagation(); setOpen(false, 'escape'); break;
       case 'Tab': setOpen(false, 'blur'); break;
     }

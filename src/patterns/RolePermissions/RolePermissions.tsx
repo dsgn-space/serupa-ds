@@ -103,6 +103,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
   if (wasLoading !== loading) { setWasLoading(loading); if (!loading) { setSaved(grants); setDraft(grants); } }
   const [also, setAlso] = React.useState('');
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const changes = countChanges(saved, draft);
   const label = (id: string) => permissions.find((p) => p.id === id)?.label ?? id;
@@ -119,6 +120,8 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
   // Save and Discard go once nothing is left to save, so focus moves to the line that says so (2.4.3).
   const changesLine = React.useRef<HTMLParagraphElement>(null);
   const save = () => {
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     setFailed(false);
     const now = draft;
@@ -127,7 +130,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
       setAlso('');
       changesLine.current?.focus();
       announce('Roles saved');
-    }, () => setFailed(true)).finally(() => setBusy(false));
+    }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   return (

@@ -216,3 +216,18 @@ describe('TeamCalendar: the 18 December bug hunt, run 2', () => {
     expect(draftProblems({ ...good, day: '2024-02-29' })).toEqual({});
   });
 });
+
+describe('TeamCalendar: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Add event twice adds once', async () => {
+    const onAdd = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<TeamCalendar events={events()} defaultMonth={MARCH} onAdd={onAdd} />);
+    await userEvent.click(cell('2025-03-20'));
+    const dialog = screen.getByRole('dialog', { name: 'New event' });
+    await userEvent.fill(dialog.getByRole('textbox', { name: /Title/ }), 'Board meeting');
+    twice(dialog.getByRole('button', { name: 'Add event' }));
+    await expect.poll(() => onAdd.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onAdd).toHaveBeenCalledTimes(1);
+  });
+});

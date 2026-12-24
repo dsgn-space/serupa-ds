@@ -168,3 +168,22 @@ describe('Patterns/Data import', () => {
     expect(bodyText()).toMatch(/[٠-٩] rows? (is|are) ready/);
   });
 });
+
+describe('DataImport (audit, 24 December)', () => {
+  describe('patterns/DataImport — Going Back and continuing after uploading a file wipes custom column mappings', () => {
+    // Add to src/patterns/DataImport/DataImport.test.tsx
+    test('uploaded file: changing mappings, going Back, and pressing Continue keeps the chosen mappings', async () => {
+      await render(<DataImport />);
+      await userEvent.upload(document.getElementById('import-file') as HTMLInputElement, [new File([CSV], 'customers.csv', { type: 'text/csv' })]);
+      await userEvent.click(page.getByRole('button', { name: 'Continue' }));
+      await expect.poll(() => latin(active().textContent)).toBe('Match columns');
+      await userEvent.selectOptions(select('import-email'), 'Not in the file');
+      await userEvent.selectOptions(select('import-city'), 'Full name');
+      await userEvent.click(page.getByRole('button', { name: 'Back' }));
+      await expect.poll(() => latin(active().textContent)).toBe('Choose a file');
+      await userEvent.click(page.getByRole('button', { name: 'Continue' }));
+      await expect.poll(() => latin(active().textContent)).toBe('Match columns');
+      expect([select('import-email').value, select('import-city').value]).toEqual(['-1', '0']);
+    });
+  });
+});

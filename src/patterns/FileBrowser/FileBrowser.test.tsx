@@ -213,3 +213,45 @@ describe('Patterns/File browser', () => {
     expect(whens.map((w) => [w.textContent.startsWith('changed'), getComputedStyle(w).whiteSpace])).toEqual(whens.map(() => [true, 'nowrap']));
   });
 });
+
+describe('FileBrowser: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Move twice in the dialog moves once', async () => {
+    const onMove = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<FileBrowser files={files} folders={folders} onMove={onMove} defaultSelected={['a']} />);
+    await screen.getByRole('group', { name: /selected$/ }).getByRole('button', { name: 'Move' }).click();
+    const dialog = screen.getByRole('dialog');
+    await dialog.getByRole('treeitem', { name: 'Archive' }).click();
+    twice(dialog.getByRole('button', { name: 'Move' }));
+    await expect.poll(() => onMove.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onMove).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('FileBrowser (audit, 24 December)', () => {
+  describe('patterns/FileBrowser (TreeView + Field) — Field error leaks non-boolean invalid={true} onto TreeView’s <ul role="tree"> and leaves aria-invalid unset', () => {
+    // Add to src/patterns/FileBrowser/FileBrowser.test.tsx
+    test('Move dialog error does not leak invalid attribute onto TreeView and marks role="tree" aria-invalid', async () => {
+      const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+      try {
+        await render(<FileBrowser files={files} folders={folders} />);
+        await userEvent.click(document.getElementById('more-a')!);
+        await userEvent.click([...document.querySelectorAll('[role="menuitem"]')].find((m) => m.textContent?.includes('Move'))!);
+        await expect.poll(() => document.querySelector('dialog [role="tree"]')).toBeTruthy();
+        await userEvent.click([...document.querySelectorAll('dialog button[type="submit"]')][0]!);
+        await expect.poll(() => document.querySelector('dialog')?.textContent?.includes('Choose a folder.')).toBe(true);
+        const tree = document.querySelector('dialog [role="tree"]')!;
+        const leakedInvalid = spy.mock.calls.some((args) => {
+          const s = args.map(String).join(' ');
+          return s.includes('non-boolean attribute') && s.includes('invalid');
+        });
+        console.log('AUDIT_FB_ERR', JSON.stringify(spy.mock.calls.map((a) => a.map(String))));
+        expect({ leakedInvalid, ariaInvalid: tree.getAttribute('aria-invalid') })
+          .toEqual({ leakedInvalid: false, ariaInvalid: 'true' });
+      } finally {
+        spy.mockRestore();
+      }
+    });
+  });
+});

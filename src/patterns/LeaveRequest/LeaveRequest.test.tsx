@@ -141,3 +141,16 @@ describe('LeaveRequest: two on one page', () => {
     await expect.poll(() => [...document.querySelectorAll<HTMLInputElement>('input[type="radio"]')].filter((r) => r.checked).length).toBe(2);
   });
 });
+
+describe('LeaveRequest: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Send request twice sends once', async () => {
+    const onSubmit = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(page({ onSubmit }));
+    await pick('2025-03-24', '2025-03-25');
+    twice(screen.getByRole('button', { name: 'Send request' }));
+    await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+});

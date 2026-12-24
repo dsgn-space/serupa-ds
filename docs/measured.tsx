@@ -52,7 +52,7 @@ const SAMPLES: [string, () => React.ReactElement][] = [
   ['Progress', () => <Progress aria-label="Upload" value={40} />],
   ['Alert', () => <Alert title="Saved">Your changes are live.</Alert>],
   ['Card', () => <Card>A card</Card>],
-  ['Accordion', () => <Accordion headingLevel={2}><AccordionItem value="a" title="Shipping">Two days.</AccordionItem></Accordion>],
+  ['Accordion', () => <Accordion headingLevel={3}><AccordionItem value="a" title="Shipping">Two days.</AccordionItem></Accordion>],
 ];
 
 type Scale = [string, number][];
@@ -191,12 +191,12 @@ const shown = (v?: Value) => !v ? '…' : <>
   <span style={{ whiteSpace: 'nowrap' }}>{v[0]}</span>
   {v[1] && <><br />{v[1] === 'off scale' ? <strong>off scale</strong> : <code style={{ whiteSpace: 'nowrap', fontSize: 12 }}>{v[1]}</code>}</>}
 </>;
-const cell: React.CSSProperties = { borderBlockEnd: '1px solid var(--separator)', padding: '8px 8px 8px 0', textAlign: 'start', verticalAlign: 'middle', fontWeight: 'normal' };
+const cell: React.CSSProperties = { borderBlockEnd: '1px solid var(--separator)', padding: '8px 16px 8px 0', textAlign: 'start', verticalAlign: 'middle', fontWeight: 'normal' };
 
 /** Every sample component measured in this browser, at the density of the section it sits in. */
 export function MeasuredStates() {
   // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex -- a region that scrolls sideways must take focus so a keyboard can scroll it (WCAG 2.1.1)
-  return <div data-measured role="region" aria-label="Measured components" tabIndex={0} style={{ overflowX: 'auto' }}>
+  return <div data-measured data-site-demo="" role="region" aria-label="Measured components" tabIndex={0} style={{ overflowX: 'auto' }}>
     <table className="sb-unstyled" style={{ borderCollapse: 'collapse', inlineSize: '100%', fontSize: 13 }}>
       <caption style={{ textAlign: 'start', paddingBlockEnd: 8 }}>Measured at the default size, in this browser and theme</caption>
       <thead><tr>{['Component', 'As drawn', 'Height', 'Corner radius', 'Padding (start)', 'Text size / line', 'Focus ring'].map((h) => <th key={h} scope="col" style={{ ...cell, fontWeight: 600 }}>{h}</th>)}</tr></thead>

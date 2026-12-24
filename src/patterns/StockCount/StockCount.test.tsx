@@ -116,3 +116,15 @@ describe('Patterns/StockCount', () => {
     await expect.poll(() => document.body.textContent).toContain('Toraja coffee, 250 g');
   });
 });
+
+describe('StockCount: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Save counts twice saves once', async () => {
+    const onSave = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<StockCount onSave={onSave} />);
+    twice(screen.getByRole('button', { name: 'Save counts' }));
+    await expect.poll(() => onSave.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSave).toHaveBeenCalledTimes(1);
+  });
+});

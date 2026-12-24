@@ -135,3 +135,18 @@ describe('Patterns/Appointment', () => {
     expect(document.querySelector('main [role="grid"], main form')).toBeNull();
   });
 });
+
+describe('Appointment: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Book twice books once', async () => {
+    const onBook = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(page({ onBook }));
+    await userEvent.click(day('2025-03-04'));
+    await userEvent.click(radio('10:00'));
+    await fill(screen, 'Ana Lima', 'ana@example.com');
+    twice(screen.getByRole('button', { name: 'Book' }));
+    await expect.poll(() => onBook.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onBook).toHaveBeenCalledTimes(1);
+  });
+});

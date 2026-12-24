@@ -1373,3 +1373,83 @@ describe('Combobox: a list scrolled to its end', () => {
     expect([el('cunc').value, got]).toEqual(['', [null]]);
   });
 });
+
+describe('Combobox (audit, 24 December)', () => {
+  describe('Combobox — Required single Combobox passes native form validation with non-matching text while loadOptions is pending', () => {
+    const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+
+    test('required single combobox with pending loadOptions rejects non-matching text instead of validating an empty hidden value', async () => {
+      const load = () => new Promise<ComboboxOption[]>(() => {});
+      await render(
+        <form id="cbx-req">
+          <Combobox id="cbx-r" aria-label="City" name="city" required loadOptions={load} debounce={0} />
+          <button id="cbx-out" type="button">Out</button>
+        </form>,
+      );
+      await userEvent.click(el('cbx-r'));
+      await userEvent.fill(el('cbx-r'), 'zzz');
+      await userEvent.tab();
+      const f = document.getElementById('cbx-req') as HTMLFormElement;
+      expect(f.checkValidity()).toBe(false);
+    });
+  });
+
+  describe('Combobox — useFormReset clears the field text when defaultValue is no longer in the latest loadOptions results', () => {
+    const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const popOf = (id: string) => el(id).parentElement!.querySelector('[role=listbox]')!.parentElement as HTMLElement;
+
+    test('form reset with loadOptions keeps the default option label from seen when current loaded options omit it', async () => {
+      const load = async (q: string) => (q ? [{ value: 'de', label: 'Germany' }] : [{ value: 'fr', label: 'France' }]);
+      await render(
+        <form id="cbx-rst">
+          <Combobox id="cbx-l" aria-label="Country" name="country" defaultValue="fr" loadOptions={load} debounce={0} />
+        </form>,
+      );
+      await userEvent.click(el('cbx-l'));
+      await expect.poll(() => popOf('cbx-l').querySelectorAll('[role=option]').length).toBe(1);
+      await userEvent.fill(el('cbx-l'), 'ge');
+      await expect.poll(() => popOf('cbx-l').textContent).toContain('Germany');
+      (document.getElementById('cbx-rst') as HTMLFormElement).reset();
+      await expect.poll(() => el('cbx-l').value).toBe('France');
+    });
+  });
+
+  describe('Combobox — multiple + onCreate returning an already-selected value removes it instead of keeping it selected', () => {
+    const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+
+    test('multiple + onCreate returning an already-selected value keeps it selected instead of removing it', async () => {
+      await render(
+        <Combobox
+          id="cbx-dup"
+          aria-label="Tags"
+          multiple
+          defaultValue={['design']}
+          options={[{ value: 'design', label: 'Design' }]}
+          onCreate={() => 'design'}
+        />,
+      );
+      await userEvent.click(el('cbx-dup'));
+      await userEvent.fill(el('cbx-dup'), 'design-alias');
+      await userEvent.keyboard('{ArrowDown}{Enter}');
+      const tags = [...el('cbx-dup').closest('[data-component=combobox]')!.querySelectorAll('[data-component=badge]')].map((b) => b.firstChild!.textContent);
+      expect(tags).toEqual(['Design']);
+    });
+  });
+
+  describe('Combobox — limit announces nothing when all shown matches are disabled but additional matches remain', () => {
+    const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+
+    test('limit with only disabled matches shown still announces remaining matches', async () => {
+      const opts: ComboboxOption[] = [
+        { value: '1', label: 'Apple', disabled: true },
+        { value: '2', label: 'Apricot' },
+      ];
+      await render(<Combobox id="cbx-lim" aria-label="Fruit" options={opts} limit={1} />);
+      await userEvent.click(el('cbx-lim'));
+      await userEvent.fill(el('cbx-lim'), 'ap');
+      await new Promise((r) => setTimeout(r, 900));
+      const ann = document.querySelector('[data-srp-announcer]')?.textContent ?? '';
+      expect(ann).toContain('more');
+    });
+  });
+});

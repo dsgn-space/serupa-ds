@@ -2,7 +2,7 @@
 import * as React from 'react';
 import { useControlSize } from '../../internal/controlSize';
 import { pressFocuses } from '../../internal/affix';
-import { useMergedRef, useLatest, cn, domId, isInvalid, omit, oneOf, SIZES } from '../../internal/cn';
+import { useMergedRef, useLatest, useIsoLayoutEffect, cn, domId, isInvalid, omit, oneOf, SIZES } from '../../internal/cn';
 import { useAnchoredLayer } from '../../internal/useAnchoredLayer';
 import { useExit } from '../../internal/useExit';
 import { warnOnce } from '../../internal/warn';
@@ -24,7 +24,10 @@ import { announce } from '../../internal/announce';
 import { NAME_HOW, useNameCheck } from '../../internal/nameCheck';
 import { Badge } from '../Badge/Badge';
 import { Highlight } from '../Highlight/Highlight';
-import { en as words } from './labels';
+import { en as ownWords } from './labels';
+import { en as checkboxWords } from '../Checkbox/labels';
+// A required field with text that picked nothing says what Checkbox's required group says.
+const words = { ...ownWords, selectAtLeastOne: checkboxWords.selectAtLeastOne };
 import { windowBlur } from '../../internal/focus';
 import { announcePause, typingPause } from '../../internal/timing';
 import { useVirtual } from '../../internal/virtual';
@@ -302,9 +305,13 @@ function ComboboxRender({ ref, ...given }: ComboboxProps & React.RefAttributes<H
   useFormReset(input, () => {
     if (controlled) return;
     const v = one(props.defaultValue), o = opts.find((x) => x.value === v);
-    // With freeText the value is the text itself, an option's or not.
-    setHeld(multi ? list(props.defaultValue) : v); setText(free ? v ?? '' : o ? o.label : ''); setTyped(false); setOpen(false, 'api');
+    // With freeText the value is the text itself, an option's or not. An option loaded earlier keeps its label (seen).
+    setHeld(multi ? list(props.defaultValue) : v); setText(free ? v ?? '' : o ? o.label : v != null ? seen.get(v) ?? '' : ''); setTyped(false); setOpen(false, 'api');
   });
+  // Required, with text that picked nothing (the answer to it still on its way): the field isn't filled, though its
+  // text box is, so the form isn't sent with nothing for it.
+  const unpicked = !!rest.required && !multi && !free && value == null && text.trim() !== '' ? sds.labels.selectAtLeastOne : '';
+  useIsoLayoutEffect(() => { if (input.current) input.current.setCustomValidity(unpicked); }, [unpicked]);
 
   // A new value (or a new label for it) puts its label in the field, unless the person is typing. Done while
   // rendering, not in an effect, so the field never shows the old label for a frame.
@@ -386,7 +393,8 @@ function ComboboxRender({ ref, ...given }: ComboboxProps & React.RefAttributes<H
     }
     if (multi) {
       // Toggles it and keeps the list open on it; the search text empties so the next pick starts from every option.
-      if (chosen.has(o.value)) remove(o.value);
+      // An option the add row made that's picked already stays picked.
+      if (chosen.has(o.value)) { if (o.i >= 0) remove(o.value); }
       else commitMany(values.concat(o.value), sds.labels.valueAdded(o.label));
       setActive(o.i); setTyped(false);
       if (text) { setText(''); load('', 0); }
@@ -541,7 +549,7 @@ function ComboboxRender({ ref, ...given }: ComboboxProps & React.RefAttributes<H
   const count = usable.length - (adding ? 1 : 0);
   const empty = typeof props.emptyText === 'string' ? props.emptyText : sds.labels.noResults;
   const moreText = more ? sds.labels.moreResults(more, displayNumber(more, locale)) : '';
-  const said = failed ? sds.labels.loadFailed : shown.length === 0 ? empty : count ? sds.labels.resultsCount(count + more, displayNumber(count + more, locale)) + (moreText ? '. ' + moreText : '') : adding ? sds.labels.createOption(adding.add!) : '';
+  const said = failed ? sds.labels.loadFailed : shown.length === 0 ? empty : count ? sds.labels.resultsCount(count + more, displayNumber(count + more, locale)) + (moreText ? '. ' + moreText : '') : adding ? sds.labels.createOption(adding.add!) : moreText;   // shown ones all unavailable: still says more match
   React.useEffect(() => {
     if (!open || !typed || loading || !said) return;
     const t = setTimeout(() => announce(said), announcePause);

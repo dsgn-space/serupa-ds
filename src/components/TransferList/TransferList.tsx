@@ -98,9 +98,14 @@ function TransferListRender({ ref, ...given }: TransferListProps & React.RefAttr
   if (keep(right, checkedRight).length !== checkedRight.length) setCheckedRight(keep(right, checkedRight));
   const moveable = (list: TransferListOption[], checked: string[]) => list.filter((o) => !o.disabled && checked.includes(o.value));
 
+  // The checked set a press last moved: a second press before React draws the move finds the same set and moves
+  // nothing more (each check makes a new one, and a move empties it).
+  const spent = React.useRef<string[] | null>(null);
   const move = (to: 'left' | 'right') => {
+    const from = to === 'right' ? checkedLeft : checkedRight;
     const moving = to === 'right' ? moveable(left, checkedLeft) : moveable(right, checkedRight);
-    if (!moving.length || off || readOnly) return;
+    if (!moving.length || off || readOnly || spent.current === from) return;
+    spent.current = from;
     const vs = moving.map((o) => o.value);
     const next = to === 'right' ? [...chosen, ...vs] : chosen.filter((v) => !vs.includes(v));
     if (!controlled) setOwn(next);

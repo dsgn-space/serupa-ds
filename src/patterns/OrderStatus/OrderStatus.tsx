@@ -147,16 +147,19 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
   // Canceling: asked first, and done only once the server says so.
   const [asking, setAsking] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const ask = (open: boolean) => { if (open) setFailed(false); setAsking(open); };
   const cancel = () => {
     setFailed(false);
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     void Promise.resolve().then(() => onCancel?.()).then(() => {
       setOrder((o) => ({ ...o, cancelled: true, delay: undefined, events: [{ id: 'cancelled', at: new Date().toISOString(), title: 'Order canceled' }, ...o.events] }));
       setAsking(false);
       toast({ title: `${name} is canceled`, tone: 'success' });
-    }, () => setFailed(true)).finally(() => setBusy(false));
+    }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   // The Cancel button goes with the order, so focus goes to the page's h1.
   const was = React.useRef(!!order.cancelled);

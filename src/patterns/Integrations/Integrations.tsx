@@ -85,6 +85,8 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
   const [on, setOn] = React.useState<Record<string, boolean>>({});
   const [query, setQuery] = React.useState('');
   const [busy, setBusy] = React.useState<string | null>(null);
+  // What's being sent, per item: a second press before its button shows it's busy sends nothing.
+  const inFlight = React.useRef(new Set<string>());
   const [failed, setFailed] = React.useState<string | null>(null);
   const [asking, setAsking] = React.useState<Integration | null>(null);
   const [disconnectFailed, setDisconnectFailed] = React.useState(false);
@@ -94,18 +96,21 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
   const later = (id: string) => requestAnimationFrame(() => document.getElementById(id)?.focus());
 
   const connect = (a: Integration) => {
+    if (inFlight.current.has(a.id)) return;
+    inFlight.current.add(a.id);
     setBusy(a.id);
     setFailed(null);
     void Promise.resolve().then(() => onConnect?.(a.id)).then(() => {
       setOn((o) => ({ ...o, [a.id]: true }));
       toast({ title: `Connected ${a.name}`, tone: 'success' });
       later(`disconnect-${a.id}`);
-    }, () => setFailed(a.id)).finally(() => setBusy(null));
+    }, () => setFailed(a.id)).finally(() => { inFlight.current.delete(a.id); setBusy(null); });
   };
   const ask = (a: Integration | null) => { setAsking(a); setDisconnectFailed(false); };
   const disconnect = () => {
     const a = asking;
-    if (!a) return;
+    if (!a || inFlight.current.has(a.id)) return;
+    inFlight.current.add(a.id);
     setBusy(a.id);
     setDisconnectFailed(false);
     void Promise.resolve().then(() => onDisconnect?.(a.id)).then(() => {
@@ -114,7 +119,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
       toast({ title: `Disconnected ${a.name}`, tone: 'success' });
       // The dialog gives focus back to its opener, which moved lists: Connect, in the available list, takes it.
       later(`connect-${a.id}`);
-    }, () => setDisconnectFailed(true)).finally(() => setBusy(null));
+    }, () => setDisconnectFailed(true)).finally(() => { inFlight.current.delete(a.id); setBusy(null); });
   };
 
   const card = (a: Integration) => {
@@ -145,7 +150,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
   const list = (title: string, items: Integration[], none: string) => (
     <section aria-labelledby={`integrations-${title.toLowerCase()}`} className="flex flex-col gap-4">
       <Heading level={2} size="lg" id={`integrations-${title.toLowerCase()}`}>{title} ({formatNumber(items.length, locale)})</Heading>
-      {items.length ? <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">{items.map(card)}</ul>
+      {items.length ? <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">{items.map(card)}</ul>
         : <p className="m-0 text-fg-secondary">{none}</p>}
     </section>
   );

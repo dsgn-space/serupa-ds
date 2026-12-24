@@ -146,7 +146,8 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
     }, () => setFailed(true));
   };
   const [busy, setBusy] = React.useState(false);
-  const confirm = () => { setBusy(true); void cancel().finally(() => setBusy(false)); };
+  const inFlight = React.useRef(false);
+  const confirm = () => { if (inFlight.current) return; inFlight.current = true; setBusy(true); void cancel().finally(() => { inFlight.current = false; setBusy(false); }); };
   const resume = () => { setCancelled(false); onResume?.(); toast({ title: `Resumed. ${plan.name} renews on ${date(plan.renews)}.`, tone: 'success' }); };
 
   const full = (used: number, limit: number) => (used >= limit * 0.8 ? ', almost full' : '');

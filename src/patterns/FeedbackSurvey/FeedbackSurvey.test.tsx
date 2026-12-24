@@ -94,3 +94,17 @@ describe('Patterns/Feedback survey', () => {
     await expect.poll(alertText).toBe('');
   });
 });
+
+describe('FeedbackSurvey: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Send twice sends once', async () => {
+    const onSend = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<FeedbackSurvey onSend={onSend} />);
+    await userEvent.click(star(5));
+    await screen.getByRole('radio', { name: 'To ask a question' }).click();
+    twice(screen.getByRole('button', { name: 'Send' }));
+    await expect.poll(() => onSend.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSend).toHaveBeenCalledTimes(1);
+  });
+});

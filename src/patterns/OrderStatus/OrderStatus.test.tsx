@@ -145,3 +145,16 @@ describe('OrderStatus printed', () => {
     } finally { await commands.printMedia(false); }
   });
 });
+
+describe('OrderStatus: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Cancel order twice in the dialog cancels once', async () => {
+    const onCancel = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<OrderStatus order={order()} onCancel={onCancel} />);
+    await screen.getByRole('button', { name: 'Cancel order' }).click();
+    twice(screen.getByRole('dialog').getByRole('button', { name: 'Cancel order' }));
+    await expect.poll(() => onCancel.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onCancel).toHaveBeenCalledTimes(1);
+  });
+});

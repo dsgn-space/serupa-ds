@@ -75,3 +75,18 @@ describe('Patterns/Donation', () => {
     expect(document.body.textContent).toContain('change or stop your monthly gift');
   });
 });
+
+describe('Donation: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Give twice gives once', async () => {
+    const onGive = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<Donation onGive={onGive} />);
+    await userEvent.click(radioFor('A week of school meals for one child'));
+    await screen.getByRole('textbox', { name: /^Your name/ }).fill('Ana');
+    await screen.getByRole('textbox', { name: /^Your email/ }).fill('ana@example.com');
+    twice(screen.getByRole('button', { name: /^Give / }));
+    await expect.poll(() => onGive.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onGive).toHaveBeenCalledTimes(1);
+  });
+});

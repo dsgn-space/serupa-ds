@@ -143,6 +143,7 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
   const [note, setNote] = React.useState('');
   const [asked, setAsked] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const calendar = React.useRef<HTMLDivElement>(null);
   const list = React.useRef<HTMLUListElement>(null);
@@ -169,6 +170,8 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
       return;
     }
     const draft: LeaveDraft = { kind, ...range, days, note: note.trim() };
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     void Promise.resolve().then(() => onSubmit?.(draft)).then(() => {
       setRequests((rs) => [{ id: `new-${draft.start}-${rs.length}`, kind, start: draft.start, end: draft.end, days, status: 'waiting' }, ...rs]);
@@ -178,7 +181,7 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
       toast({ title: `Leave requested: ${dayWords(locale, draft.start, draft.end)}`, description: 'Your manager will approve or decline it.', tone: 'success' });
       // The form is cleared, so focus goes to the new request.
       requestAnimationFrame(() => list.current?.querySelector<HTMLElement>('li')?.focus());
-    }, () => setFailed(true)).finally(() => setBusy(false));
+    }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   const h2 = 'm-0 text-lg font-semibold';
@@ -246,7 +249,7 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
                     <section aria-labelledby="mine" className="flex flex-col gap-4">
                       <h2 id="mine" className={h2}>Your requests</h2>
                       {requests.length ? (
-                        <ul ref={list} aria-labelledby="mine" className="m-0 flex list-none flex-col gap-2 p-0">
+                        <ul role="list" ref={list} aria-labelledby="mine" className="m-0 flex list-none flex-col gap-2 p-0">
                           {requests.map((r) => (
                             <li key={r.id} tabIndex={-1} className="flex flex-col gap-1 rounded-md border border-separator p-3">
                               <span className="flex flex-wrap items-center justify-between gap-2">

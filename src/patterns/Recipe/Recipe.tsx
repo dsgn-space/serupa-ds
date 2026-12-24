@@ -105,7 +105,7 @@ export function Recipe({ recipe = demo }: RecipeProps) {
                 <Field label="Servings" hint="From 1 to 24." id="recipe-serves">
                   <NumberInput min={1} max={24} value={serves} onValueChange={setServes} className="max-w-32" />
                 </Field>
-                <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0">
                   {recipe.ingredients.map((i) => (
                     <li key={i.id}>
                       <Checkbox checked={got.includes(i.id)} onCheckedChange={(on) => setGot((g) => (on ? [...g, i.id] : g.filter((x) => x !== i.id)))}>
@@ -118,7 +118,7 @@ export function Recipe({ recipe = demo }: RecipeProps) {
               <section aria-labelledby="recipe-steps" className="flex flex-col gap-4 md:col-span-2">
                 <h2 id="recipe-steps" className="m-0 text-lg font-semibold">Method</h2>
                 <p className="m-0 text-fg-secondary">{done.length === recipe.steps.length ? 'Every step done. Enjoy!' : `${num(done.length)} of ${num(recipe.steps.length)} steps done.`}</p>
-                <ol className="m-0 flex list-none flex-col gap-4 p-0">
+                <ol role="list" className="m-0 flex list-none flex-col gap-4 p-0">
                   {recipe.steps.map((s, n) => (
                     <li key={n}>
                       <h3 className="m-0 text-base font-semibold">Step {num(n + 1)}{done.includes(n) ? ', done' : ''}</h3>

@@ -247,7 +247,8 @@ export function InStorybook({ children }: { children: React.ReactNode }) {
 }
 const slug = (heading: string) => heading.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-');
 /** The page each `##` section of docs/foundations.md is on, by its id. In the file one section links to another with
- * `#id`; on a page that doesn't have that section, the link goes to the page that does. */
+ * `#id`; on a page that doesn't have that section, the link goes to the page that does. A `###` subsection a link
+ * names (listed after a "#") keeps its #id, so the link lands on it. */
 const SECTION_PAGE: Record<string, string> = Object.fromEntries(Object.entries({
   'foundations-colors': ['Color families', 'Naming', 'Using the shades', 'Contrast'],
   'foundations-themes': ['Themes', 'Alias tokens'],
@@ -257,14 +258,14 @@ const SECTION_PAGE: Record<string, string> = Object.fromEntries(Object.entries({
   'foundations-corner-radius': ['Corner radius'],
   'foundations-effects-and-borders': ['Borders and outlines', 'Effects'],
   'foundations-elevation-and-layers': ['Elevation and layers'],
-  'foundations-layout': ['Page layout'],
+  'foundations-layout': ['Page layout', '#Spacing rhythm'],
   'foundations-motion': ['Motion'],
   'foundations-content-and-voice': ['Content and voice'],
   'foundations-data-formats': ['Data formats'],
   'foundations-ethical-design': ['Ethical design'],
-  'foundations-accessibility': ['Accessibility standard'],
+  'foundations-accessibility': ['Accessibility standard', 'States'],
   'foundations-utility-classes': ['Backgrounds', 'Layout', 'Flexbox and grid', 'Filters', 'Tables', 'Transforms', 'SVG', 'Interactivity'],
-}).flatMap(([page, sections]) => sections.map((s) => [slug(s), page])));
+}).flatMap(([page, sections]) => sections.map((s) => (s.startsWith('#') ? [slug(s.slice(1)), `${page}--docs#${slug(s.slice(1))}`] : [slug(s), `${page}--docs`]))));
 
 /** Sections of README.md and docs/foundations.md by their headings (## level), each with its subsections. */
 /** A section whose heading the page writes itself (reserve, such as its title) comes without that heading, so the page
@@ -285,7 +286,7 @@ export function ReadmeSections({ headings, reserve }: { headings: string[]; /** 
   }).join('\n\n');
   return <DocMarkdown reserve={reserve}>{relink(md.replace(/\]\(#([\w-]+)\)/g, (link, id: string) => {
     const page = SECTION_PAGE[id];
-    return page && !headings.some((h) => slug(h) === id) ? `](?path=/docs/${page}--docs)` : link;
+    return page && !headings.some((h) => slug(h) === id) ? `](?path=/docs/${page})` : link;
   }))}</DocMarkdown>;
 }
 
@@ -631,7 +632,7 @@ export function TokenExplorer() {
     </div>
     {/* On a phone the rows stand as blocks (sb-doc-table--stack, site.css); the roles keep it a table to screen readers. */}
     {hits.length ? <Table size="sm" caption="Design tokens" hideCaption className="sb-doc-table--stack" role="table">
-      <TableHead role="rowgroup"><TableRow role="row"><TableHeaderCell role="columnheader" style={{ minWidth: '15rem' }}>Token</TableHeaderCell><TableHeaderCell role="columnheader">{valueHead}</TableHeaderCell><TableHeaderCell role="columnheader" style={{ minWidth: '9rem' }}>Used by</TableHeaderCell><TableHeaderCell role="columnheader" style={{ minWidth: '14rem' }}>Use</TableHeaderCell></TableRow></TableHead>
+      <TableHead role="rowgroup"><TableRow role="row"><TableHeaderCell role="columnheader" style={{ minWidth: '12rem' }}>Token</TableHeaderCell><TableHeaderCell role="columnheader">{valueHead}</TableHeaderCell><TableHeaderCell role="columnheader" style={{ minWidth: '7rem' }}>Used by</TableHeaderCell><TableHeaderCell role="columnheader" style={{ minWidth: '11rem' }}>Use</TableHeaderCell></TableRow></TableHead>
       <TableBody role="rowgroup">{hits.slice(0, limit).map((t) => <TableRow key={t.css} role="row">
         <TableCell role="cell" style={atTop}><div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><code style={{ overflowWrap: 'break-word', minWidth: 0 }}>{t.css}</code><CopyButton value={asVar(t.css)} iconOnly size="sm" variant="ghost">{`Copy ${asVar(t.css)}`}</CopyButton></div><div style={{ color: 'var(--fg-secondary)', fontSize: 12 }}>{t.group}</div></TableCell>
         <TableCell role="cell" data-label={valueHead} style={atTop}>{t.themed

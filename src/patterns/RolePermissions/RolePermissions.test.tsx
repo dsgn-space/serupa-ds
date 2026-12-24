@@ -124,3 +124,16 @@ describe('Patterns/Roles and permissions on a phone', () => {
     await expect.poll(() => document.activeElement?.id).toBe('roles-changes');
   });
 });
+
+describe('RolePermissions: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Save twice saves once', async () => {
+    const onSave = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<RolePermissions onSave={onSave} />);
+    await screen.getByRole('checkbox', { name: 'Member: Invite people' }).click();
+    twice(screen.getByRole('button', { name: 'Save 1 change' }));
+    await expect.poll(() => onSave.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSave).toHaveBeenCalledTimes(1);
+  });
+});

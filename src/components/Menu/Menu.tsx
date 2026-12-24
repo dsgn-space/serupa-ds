@@ -149,6 +149,8 @@ function MenuRender({ ref, ...props }: MenuProps & React.RefAttributes<HTMLDivEl
   // The trigger's id as the page has it: a trigger wrapped in another component (a Tooltip) can keep an id of its own.
   const [triggerId, setTriggerId] = React.useState<string | undefined>(undefined);
   const mergedRef = useMergedRef(childRef, (n: HTMLElement | null) => { if (n) setTriggerId(n.id || undefined); }, triggerRef);
+  const release = React.useRef<(() => void) | null>(null);
+  React.useEffect(() => () => { if (release.current) release.current(); }, []);
   const Tag = child.type as React.ElementType;   // drawn with JSX, not cloneElement, which the React Compiler skips
   const trigger = <Tag {...cp} key={child.key} ref={mergedRef} {...{
     id: cp.id || own + '-button',
@@ -164,13 +166,18 @@ function MenuRender({ ref, ...props }: MenuProps & React.RefAttributes<HTMLDivEl
       if (open) close('trigger', true);
       else { focusOn.current = 'first'; set(true, 'trigger'); }
       const up = (u: PointerEvent) => {
-        document.removeEventListener('pointerup', up, true);
-        document.removeEventListener('pointercancel', up, true);
+        stop();
         // The click that follows (on the button, or wherever the press and release meet) is this press's.
         setTimeout(() => { pressed.current = 0; });
         const item = !open && u.type === 'pointerup' && u.timeStamp - at > 200 && u.target instanceof Element ? u.target.closest<HTMLElement>('[role^="menuitem"]') : null;
         if (item && menuRef.current && menuRef.current.contains(item)) item.click();
       };
+      const stop = () => {
+        document.removeEventListener('pointerup', up, true);
+        document.removeEventListener('pointercancel', up, true);
+        release.current = null;
+      };
+      release.current = stop;   // unmounted before the release: the page's listeners go with it
       document.addEventListener('pointerup', up, true);
       document.addEventListener('pointercancel', up, true);
     },

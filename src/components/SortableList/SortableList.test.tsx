@@ -438,3 +438,73 @@ describe('SortableList held state', () => {
     expect(low).toEqual([]);
   });
 });
+
+describe('SortableList (bug hunt, 23 December)', () => {
+  describe('SortableList — Removing the held row from items leaves stale drag state and crashes on ArrowDown', () => {
+    type Item = { id: string; name: string };
+    const ITEMS: Item[] = ['Apollo', 'Gemini', 'Mercury', 'Artemis'].map((name) => ({ id: name.toLowerCase(), name }));
+    const handle = (name: string) => document.querySelector(`#sl button[aria-label$=" ${name}"]`) as HTMLButtonElement;
+
+    test('removing the held row and pressing ArrowDown on another handle does not throw TypeError', async () => {
+      const caught: string[] = [];
+      const onError = (e: ErrorEvent) => { e.preventDefault(); caught.push(e.message); };
+      window.addEventListener('error', onError);
+      try {
+        const list = (items: Item[]) => <SortableList id="sl" aria-label="Missions" items={items} getKey={(i) => i.id} getLabel={(i) => i.name} renderItem={(i) => i.name} onReorder={() => undefined} />;
+        const r = await render(list(ITEMS));
+        handle('Apollo').focus();
+        await userEvent.keyboard(' ');
+        await r.rerender(list(ITEMS.filter((i) => i.id !== 'apollo')));
+        handle('Gemini').focus();
+        await userEvent.keyboard('{ArrowDown}');
+        expect(caught).toEqual([]);
+      } finally {
+        window.removeEventListener('error', onError);
+      }
+    });
+  });
+
+  describe('SortableList — Disabling and re-enabling SortableList while a row is picked up leaves dragging state stuck', () => {
+    type Item = { id: string; name: string };
+    const ITEMS: Item[] = ['Apollo', 'Gemini', 'Mercury', 'Artemis'].map((name) => ({ id: name.toLowerCase(), name }));
+    const handle = (name: string) => document.querySelector(`#sl button[aria-label$=" ${name}"]`) as HTMLButtonElement;
+
+    function List({ disabled }: { disabled?: boolean }) {
+      const [items, setItems] = React.useState(ITEMS);
+      return <SortableList id="sl" aria-label="Missions" items={items} getKey={(i) => i.id} getLabel={(i) => i.name} disabled={disabled}
+        renderItem={(i) => <span>{i.name}</span>} onReorder={(next) => setItems(next)} />;
+    }
+
+    test('disabling SortableList while a row is picked up and re-enabling clears the dragging state', async () => {
+      const r = await render(<List />);
+      handle('Apollo').focus();
+      await userEvent.keyboard(' ');
+      expect(handle('Apollo').getAttribute('aria-pressed')).toBe('true');
+      await r.rerender(<List disabled />);
+      await r.rerender(<List />);
+      expect(handle('Apollo').getAttribute('aria-pressed')).toBe('false');
+      expect(document.getElementById('sl')!.classList.contains('srp-sortable-list--sorting')).toBe(false);
+    });
+  });
+
+  describe('SortableList — Rapid double-clicking a handle picks up twice instead of toggling off', () => {
+    type Item = { id: string; name: string };
+    const ITEMS: Item[] = ['Apollo', 'Gemini', 'Mercury', 'Artemis'].map((name) => ({ id: name.toLowerCase(), name }));
+    const handle = (name: string) => document.querySelector(`#sl button[aria-label$=" ${name}"]`) as HTMLButtonElement;
+
+    function List() {
+      const [items, setItems] = React.useState(ITEMS);
+      return <SortableList id="sl" aria-label="Missions" items={items} getKey={(i) => i.id} getLabel={(i) => i.name}
+        renderItem={(i) => <span>{i.name}</span>} onReorder={(next) => setItems(next)} />;
+    }
+
+    test('two rapid clicks on the same handle pick up then drop (ending aria-pressed=false)', async () => {
+      await render(<List />);
+      const h = handle('Apollo');
+      h.click();
+      h.click();
+      await expect.poll(() => document.getElementById('sl')!.classList.contains('srp-sortable-list--sorting')).toBe(false);
+      expect(h.getAttribute('aria-pressed')).toBe('false');
+    });
+  });
+});

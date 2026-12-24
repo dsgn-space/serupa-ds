@@ -31,9 +31,9 @@
 .srp-toaster--top-start, .srp-toaster--top-center, .srp-toaster--top-end { inset-block-start: max(var(--srp-toast-offset), env(safe-area-inset-top)); }
 .srp-toaster--bottom-start, .srp-toaster--bottom-center, .srp-toaster--bottom-end { inset-block-end: max(var(--srp-toast-offset), env(safe-area-inset-bottom), calc(var(--srp-bottom-nav-space, var(--spacing-0)) + var(--srp-toast-offset))); }
 /* Stacked above an OfflineBanner on the same edge rather than on it (GR123): while one shows, it measures the room
-   it takes into --srp-offline-banner-space (its height, its gap from the edge and a little more). */
-:root:has(.srp-offline-banner--bottom:not([data-leaving])) :is(.srp-toaster--bottom-start, .srp-toaster--bottom-center, .srp-toaster--bottom-end) { inset-block-end: var(--srp-offline-banner-space, max(var(--srp-toast-offset), env(safe-area-inset-bottom), calc(var(--srp-bottom-nav-space, var(--spacing-0)) + var(--srp-toast-offset)))); }
-:root:has(.srp-offline-banner--top:not([data-leaving])) :is(.srp-toaster--top-start, .srp-toaster--top-center, .srp-toaster--top-end) { inset-block-start: var(--srp-offline-banner-space, max(var(--srp-toast-offset), env(safe-area-inset-top))); }
+   it takes into --srp-offline-banner-space-bottom or -top (its height, its gap from the edge and a little more). */
+:root:has(.srp-offline-banner--bottom:not([data-leaving])) :is(.srp-toaster--bottom-start, .srp-toaster--bottom-center, .srp-toaster--bottom-end) { inset-block-end: var(--srp-offline-banner-space-bottom, max(var(--srp-toast-offset), env(safe-area-inset-bottom), calc(var(--srp-bottom-nav-space, var(--spacing-0)) + var(--srp-toast-offset)))); }
+:root:has(.srp-offline-banner--top:not([data-leaving])) :is(.srp-toaster--top-start, .srp-toaster--top-center, .srp-toaster--top-end) { inset-block-start: var(--srp-offline-banner-space-top, max(var(--srp-toast-offset), env(safe-area-inset-top))); }
 .srp-toaster--top-start, .srp-toaster--bottom-start { inset-inline-start: max(var(--srp-toast-offset), env(safe-area-inset-left)); }
 .srp-toaster--top-end, .srp-toaster--bottom-end { inset-inline-end: max(var(--srp-toast-offset), env(safe-area-inset-right)); }
 .srp-toaster--top-center, .srp-toaster--bottom-center { inset-inline: var(--spacing-0); margin-inline: auto; }

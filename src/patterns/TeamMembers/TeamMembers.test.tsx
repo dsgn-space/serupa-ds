@@ -207,3 +207,67 @@ describe('TeamMembers on a phone', () => {
     } finally { await page.viewport(900, 700); }
   });
 });
+
+describe('TeamMembers (bug hunt, 24 December)', () => {
+  describe('TeamMembers — send() lacks an in-flight guard, so double-clicking or resubmitting Send invites calls onInvite twice', () => {
+    const latin = (t: string | null | undefined) => (t ?? '').replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660));
+    const toastOf = (text: string) => [...document.querySelectorAll('li')].filter((e) => latin(e.textContent).includes(latin(text)) && e.querySelector('button[aria-label="Dismiss"]')).at(-1) as HTMLElement;
+
+    test('double-clicking Send invites or submitting while in flight calls onInvite only once', async () => {
+      let finish!: () => void;
+      const onInvite = vi.fn(() => new Promise<void>((r) => { finish = r; }));
+      const screen = await render(<TeamMembers onInvite={onInvite} />);
+      await screen.getByRole('button', { name: 'Invite people' }).click();
+      await screen.getByRole('textbox', { name: /^Email addresses/ }).fill('fay@example.com');
+      const sendBtn = screen.getByRole('button', { name: 'Send invites' }).element() as HTMLButtonElement;
+      sendBtn.click();
+      sendBtn.click();
+      await expect.poll(() => !!finish).toBe(true);
+      finish();
+      await expect.poll(() => !!toastOf('Invited fay@example.com')).toBe(true);
+      expect(onInvite).toHaveBeenCalledTimes(1);
+    });
+
+    test('submitting invite form again while send is in flight calls onInvite only once', async () => {
+      let finish!: () => void;
+      const onInvite = vi.fn(() => new Promise<void>((r) => { finish = r; }));
+      const screen = await render(<TeamMembers onInvite={onInvite} />);
+      await screen.getByRole('button', { name: 'Invite people' }).click();
+      await screen.getByRole('textbox', { name: /^Email addresses/ }).fill('fay@example.com');
+      await screen.getByRole('button', { name: 'Send invites' }).click();
+      await expect.poll(() => !!finish).toBe(true);
+      screen.getByRole('dialog').element().querySelector('form')!.requestSubmit();
+      finish();
+      await expect.poll(() => !!toastOf('Invited fay@example.com')).toBe(true);
+      expect(onInvite).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('TeamMembers — takeOut() does not guard against an already-removed key, so double-clicking Remove or Revoke fires callbacks twice', () => {
+    test('double-clicking Remove calls onRemove only once when toasts close', async () => {
+      const onRemove = vi.fn();
+      const screen = await render(<TeamMembers onRemove={onRemove} />);
+      const rem = screen.getByRole('button', { name: 'Remove Chen Wei' }).element() as HTMLButtonElement;
+      rem.click();
+      rem.click();
+      await expect.poll(() => [...document.querySelectorAll('li')].filter((e) => e.textContent?.includes('Removed Chen Wei') && e.querySelector('button[aria-label="Dismiss"]')).length).toBeGreaterThanOrEqual(1);
+      const remToasts = [...document.querySelectorAll('li')].filter((e) => e.textContent?.includes('Removed Chen Wei') && e.querySelector('button[aria-label="Dismiss"]'));
+      for (const t of remToasts) await page.elementLocator(t).getByRole('button', { name: 'Dismiss' }).click();
+      await expect.poll(() => onRemove.mock.calls.length).toBeGreaterThanOrEqual(1);
+      expect(onRemove).toHaveBeenCalledTimes(1);
+    });
+
+    test('double-clicking Revoke calls onRevoke only once when toasts close', async () => {
+      const onRevoke = vi.fn();
+      const screen = await render(<TeamMembers onRevoke={onRevoke} />);
+      const rev = screen.getByRole('button', { name: 'Revoke the invite to eko@example.com' }).element() as HTMLButtonElement;
+      rev.click();
+      rev.click();
+      await expect.poll(() => [...document.querySelectorAll('li')].filter((e) => e.textContent?.includes('Revoked the invite to eko@example.com') && e.querySelector('button[aria-label="Dismiss"]')).length).toBeGreaterThanOrEqual(1);
+      const revToasts = [...document.querySelectorAll('li')].filter((e) => e.textContent?.includes('Revoked the invite to eko@example.com') && e.querySelector('button[aria-label="Dismiss"]'));
+      for (const t of revToasts) await page.elementLocator(t).getByRole('button', { name: 'Dismiss' }).click();
+      await expect.poll(() => onRevoke.mock.calls.length).toBeGreaterThanOrEqual(1);
+      expect(onRevoke).toHaveBeenCalledTimes(1);
+    });
+  });
+});

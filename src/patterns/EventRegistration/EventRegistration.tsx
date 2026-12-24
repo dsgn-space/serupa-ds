@@ -124,6 +124,7 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
   const [problems, setProblems] = React.useState<Problems>({});
   const [tries, setTries] = React.useState(0);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const [done, setDone] = React.useState<Registration | null>(null);
   const answer = React.useRef<HTMLHeadingElement>(null);
@@ -143,8 +144,10 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
     if (Object.keys(found).length) return;
     const out: Registration = full ? { ...r, ticket: '', count: 0, name: r.name.trim(), email: r.email.trim(), needs: r.needs.trim() }
       : { ...r, name: r.name.trim(), email: r.email.trim(), needs: r.needs.trim() };
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
-    void Promise.resolve().then(() => onRegister?.(out)).then(() => setDone(out), () => setFailed(true)).finally(() => setBusy(false));
+    void Promise.resolve().then(() => onRegister?.(out)).then(() => setDone(out), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (done) answer.current?.focus(); }, [done]);
 

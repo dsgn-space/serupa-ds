@@ -120,18 +120,22 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
   const open = all.filter((i, n) => !gone.has(i.email) && !all.some((j, k) => k > n && j.email === i.email));
   // Revokes whose toast is still up, and those of them invited again since, which mustn't be revoked when it closes.
   const pending = React.useRef(new Set<string>()), again = React.useRef(new Set<string>());
+  // The rows taken out, as the presses left them before React draws it.
+  const out = React.useRef(new Set<string>());
   const later = (f: () => void) => requestAnimationFrame(f);
   const focusId = (id: string) => () => document.getElementById(id)?.focus();
 
   // Takes a row out with Undo, and moves focus to the next row's button, or the one before, or the list's heading.
   const takeOut = <T,>(rows: readonly T[], row: T, key: string, button: (r: T) => string, heading: React.RefObject<HTMLHeadingElement | null>,
     title: string, commit: () => void, undone?: () => void) => {
+    if (out.current.has(key)) return;   // a second press before the row has gone takes nothing more out
+    out.current.add(key);
     const at = rows.indexOf(row), next = rows[at + 1] ?? rows[at - 1];
     setGone((g) => new Set(g).add(key));
     later(next !== undefined ? focusId(button(next)) : () => heading.current?.focus());
     toast.undo({
       title, commit,
-      onUndo: () => { undone?.(); setGone((g) => { const n = new Set(g); n.delete(key); return n; }); later(focusId(button(row))); },
+      onUndo: () => { out.current.delete(key); undone?.(); setGone((g) => { const n = new Set(g); n.delete(key); return n; }); later(focusId(button(row))); },
     });
   };
   const remove = (m: TeamMember) => takeOut(shown.filter((r) => r.role !== 'owner'), m, m.id, (r) => `remove-${r.id}`, membersHeading, `Removed ${m.name}`, () => onRemove?.(m.id));
@@ -151,23 +155,26 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
 
   const ask = (o: boolean) => { setInviting(o); if (!o) { setProblem(null); setFailed(false); } };
   const [busy, setBusy] = React.useState(false);
+  const sending = React.useRef(false);   // a second press, or Enter again, before the button shows it's busy sends nothing
   const send = (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending.current) return;
     const emails = emailsIn(text);
     const found = inviteProblem(emails, [...members.map((m) => m.email.toLowerCase()), ...open.map((i) => i.email)]);
     setProblem(found);
     setFailed(false);
     if (found) { later(focusId('invite-emails')); return; }
     // A failed invite, by rejecting or by throwing, keeps the dialog open and says so; the addresses stay typed.
+    sending.current = true;
     setBusy(true);
     void Promise.resolve().then(() => onInvite?.(emails, role)).then(() => {
-      emails.forEach((x) => { if (pending.current.has(x)) again.current.add(x); });
+      emails.forEach((x) => { if (pending.current.has(x)) again.current.add(x); out.current.delete(x); });
       setGone((g) => new Set([...g].filter((x) => !emails.includes(x))));
       setSent((s) => [...s, ...emails.map((email) => ({ email, role }))]);
       setInviting(false);
       setText('');
       toast({ title: emails.length === 1 ? `Invited ${emails[0]}` : `Invited ${formatNumber(emails.length, locale)} people`, tone: 'success' });
-    }, () => setFailed(true)).finally(() => setBusy(false));
+    }, () => setFailed(true)).finally(() => { sending.current = false; setBusy(false); });
   };
 
   return (
@@ -193,7 +200,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
           ) : <>
           <Card className="flex flex-col gap-4">
             <Heading level={2} size="lg" ref={membersHeading} tabIndex={-1} className="outline-none">Members ({formatNumber(shown.length, locale)})</Heading>
-            <ul className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+            <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
               {shown.map((m) => {
                 const r = m.role === 'owner' ? 'owner' : roles[m.id] ?? m.role;
                 return (
@@ -222,7 +229,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
             <Heading level={2} size="lg" ref={invitesHeading} tabIndex={-1} className="outline-none">{invitesFailed ? 'Invites' : `Invites (${formatNumber(open.length, locale)})`}</Heading>
             {invitesFailed ? <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load the invites" description="The members above are up to date." onRetry={() => onRetry?.()} />
             : open.length ? (
-              <ul className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+              <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                 {open.map((i) => (
                   <li key={i.email} className="flex flex-wrap items-center gap-3 py-3">
                     <div className="flex min-w-0 grow basis-40 flex-col">

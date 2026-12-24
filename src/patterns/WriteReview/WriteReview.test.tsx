@@ -58,3 +58,20 @@ describe('Patterns/Write a review', () => {
     expect(document.body.textContent).toContain('It will show as Ana;');
   });
 });
+
+describe('WriteReview: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Send review twice sends once', async () => {
+    const onSend = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<WriteReview onSend={onSend} />);
+    await userEvent.click(star(4));
+    await screen.getByRole('textbox', { name: /^Title/ }).fill('Lovely shirt');
+    await screen.getByRole('textbox', { name: /^Your review/ }).fill('Soft linen, fits true to size, a little long.');
+    await screen.getByRole('radio', { name: 'Yes' }).click();
+    await screen.getByRole('textbox', { name: /^Show it as/ }).fill('Ana');
+    twice(screen.getByRole('button', { name: 'Send review' }));
+    await expect.poll(() => onSend.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSend).toHaveBeenCalledTimes(1);
+  });
+});

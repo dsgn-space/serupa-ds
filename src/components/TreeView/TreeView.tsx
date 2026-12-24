@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn, omit, useMergedRef, useIsoLayoutEffect, useLatest } from '../../internal/cn';
+import { cn, isInvalid, omit, useMergedRef, useIsoLayoutEffect, useLatest } from '../../internal/cn';
 import { NAME_HOW, useNameCheck } from '../../internal/nameCheck';
 import { named } from '../../internal/component';
 import { isComposing } from '../../internal/ime';
@@ -31,6 +31,8 @@ export interface TreeViewItem {
 export interface TreeViewProps extends Omit<React.HTMLAttributes<HTMLUListElement>, 'defaultValue' | 'onChange'> {
   /** The items at the top level, each with its own children. */
   items: TreeViewItem[];
+  /** aria-invalid on the tree, as a Field with an error sets it: a required choice that's missing. */
+  invalid?: boolean | undefined;
   /** 'single' (default): one item is picked at a time. 'multiple': any number, toggled with Space or a click. 'none': items are only opened and closed. */
   selectionMode?: 'single' | 'multiple' | 'none' | undefined;
   /** The picked items' ids (controlled). Use with onValueChange. */
@@ -106,12 +108,18 @@ function leavesOf(items: TreeViewItem[]): Leaves {
 
 function TreeViewRender({ ref, ...props }: TreeViewProps & React.RefAttributes<HTMLUListElement>) {
   const nameRef = useNameCheck('TreeView', NAME_HOW.label);   // warns when it has no accessible name
-  const rest = omit(props, { cascade: 1, cascadeValue: 1, items: 1, selectionMode: 1, value: 1, defaultValue: 1, onValueChange: 1, expanded: 1, defaultExpanded: 1, onExpandedChange: 1, className: 1, onKeyDown: 1 });
+  const rest = omit(props, { cascade: 1, cascadeValue: 1, items: 1, selectionMode: 1, value: 1, defaultValue: 1, onValueChange: 1, expanded: 1, defaultExpanded: 1, onExpandedChange: 1, className: 1, onKeyDown: 1, invalid: 1 });
+  const invalid = isInvalid(props.invalid, props['aria-invalid']);
   const mode = props.selectionMode || 'single';
   const multi = mode === 'multiple';
   const cascade = multi && !!props.cascade;
   const [value, setOwnValue, valueControlled] = useControllable<string[]>(props.value, props.defaultValue || [], 'TreeView', 'value');
   const [open, setOwnOpen, openControlled] = useControllable<string[]>(props.expanded, props.defaultExpanded || [], 'TreeView', 'expanded');
+  // The picks and open items as the last press left them, before React draws them: a second click in the same frame
+  // toggles again rather than repeating the first.
+  const valueNow = React.useRef(value), openNow = React.useRef(open);
+  // every render: the drawn picks and open items, which a press then moves on ahead of the next render.
+  useIsoLayoutEffect(() => { valueNow.current = value; openNow.current = open; });
   const root = React.useRef<HTMLUListElement | null>(null);
   const styled = useServerStyles<HTMLUListElement>();   // each row's level, from server HTML under a strict CSP (GR11)
   const typed = React.useRef<Typed>({ text: '', at: 0 });
@@ -201,8 +209,9 @@ function TreeViewRender({ ref, ...props }: TreeViewProps & React.RefAttributes<H
 
   const pick = (next: string[]) => {
     // Ctrl+A or a Shift range over items all picked already changes nothing.
-    if (next.length === value.length && next.every((v, n) => (cascade ? value[n] === v : valueSet.has(v)))) return;
-    if (!valueControlled) setOwnValue(next);
+    const cur = valueNow.current;
+    if (next.length === cur.length && next.every((v, n) => (cascade ? cur[n] === v : cur.includes(v)))) return;
+    if (!valueControlled) { valueNow.current = next; setOwnValue(next); }
     if (props.onValueChange) props.onValueChange(next);
   };
   // Opened or closed by a key, the chevron is turned in the same frame, as focus and selection move (KW1, KW15); a
@@ -211,20 +220,21 @@ function TreeViewRender({ ref, ...props }: TreeViewProps & React.RefAttributes<H
   useIsoLayoutEffect(listenForInput, []);
   const setOpen = (next: string[]) => {
     setKeyed(lastInputKeyboard());
-    if (!openControlled) setOwnOpen(next);
+    if (!openControlled) { openNow.current = next; setOwnOpen(next); }
     if (props.onExpandedChange) props.onExpandedChange(next);
   };
   const toggleOpen = (item: TreeViewItem) => {
     if (item.disabled || !opens(item)) return;
-    const was = openSet.has(item.id);
-    setOpen(was ? open.filter((x) => x !== item.id) : open.concat(item.id));
+    const now = openNow.current, was = now.includes(item.id);
+    setOpen(was ? now.filter((x) => x !== item.id) : now.concat(item.id));
     // Closing an item that holds the focused one brings focus up to it.
     if (was && focusId && within(item, focusId)) go(item.id);
   };
   const choose = (item: TreeViewItem, range = false) => {
     if (item.disabled || mode === 'none') return;
     const id = item.id;
-    if (!multi) { if (value.length !== 1 || value[0] !== id) pick([id]); anchor.current = id; return; }
+    const cur = valueNow.current;
+    if (!multi) { if (cur.length !== 1 || cur[0] !== id) pick([id]); anchor.current = id; return; }
     const a = index(anchor.current);
     if (cascade && range && a >= 0) {
       flip(rows.slice(Math.min(a, index(id)), Math.max(a, index(id)) + 1).map((x) => x.item), true);
@@ -235,10 +245,10 @@ function TreeViewRender({ ref, ...props }: TreeViewProps & React.RefAttributes<H
       const b = index(id);
       const span = rows.slice(Math.min(a, b), Math.max(a, b) + 1).filter((x) => !x.item.disabled).map((x) => x.item.id);
       const inSpan = new Set(span);
-      pick(value.filter((v) => !inSpan.has(v)).concat(span));
+      pick(cur.filter((v) => !inSpan.has(v)).concat(span));
       return;
     }
-    pick(valueSet.has(id) ? value.filter((v) => v !== id) : value.concat(id));
+    pick(cur.includes(id) ? cur.filter((v) => v !== id) : cur.concat(id));
     anchor.current = id;
   };
 
@@ -255,7 +265,8 @@ function TreeViewRender({ ref, ...props }: TreeViewProps & React.RefAttributes<H
     let to = -1;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       to = Math.min(rows.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)));
-      { const row = rows[to]; if (multi && e.shiftKey && to !== i && row) { if (cascade) flip([row.item], true); else choose(row.item); } }
+      // Shift with an arrow picks as it moves: an item picked already stays picked.
+      { const row = rows[to]; if (multi && e.shiftKey && to !== i && row && !row.item.disabled) { if (cascade) flip([row.item], true); else if (!valueNow.current.includes(row.item.id)) choose(row.item); else anchor.current = row.item.id; } }
     }
     else if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) {
       if (opens(item) && !isOpen) toggleOpen(item);
@@ -303,10 +314,15 @@ function TreeViewRender({ ref, ...props }: TreeViewProps & React.RefAttributes<H
   const mergedRef = useMergedRef(ref, (n) => { root.current = n; nameRef(n); styled(n); });
   return (
     <ul {...rest} ref={mergedRef} role="tree"
-      aria-multiselectable={(multi && !cascade) || undefined}
+      aria-multiselectable={(multi && !cascade) || undefined} aria-invalid={invalid || undefined}
       className={cn('srp-tree-view', props.className)} data-component="tree-view" data-instant={keyed ? '' : undefined} onKeyDown={onKeyDown}
       onFocus={(e) => { focusedIn.current = true; if (rest.onFocus) rest.onFocus(e); }}
-      onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) focusedIn.current = false; if (rest.onBlur) rest.onBlur(e); }}>
+      onBlur={(e) => {
+        // Focus going elsewhere, or to the page itself from an item still there: the tree no longer holds it. An item
+        // taken out drops focus to the page too, and that focus is the tree's to put back.
+        if (e.relatedTarget ? !e.currentTarget.contains(e.relatedTarget) : e.target.isConnected) focusedIn.current = false;
+        if (rest.onBlur) rest.onBlur(e);
+      }}>
       <TreeContext.Provider value={ctx}><Rows list={props.items} level={1} /></TreeContext.Provider>
     </ul>
   );

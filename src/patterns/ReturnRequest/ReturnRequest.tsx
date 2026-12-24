@@ -106,6 +106,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
   // The summary takes focus for a submit; an answer that fixes an error after it doesn't pull focus out of the field.
   const [editedAt, setEditedAt] = React.useState(-1);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const [sent, setSent] = React.useState<string | null>(null);
   const next = React.useRef<HTMLHeadingElement>(null);
@@ -129,9 +130,11 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
     setTries((t) => t + 1);
     if (Object.keys(found).length) return;
     setFailed(false);
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     const choice: ReturnChoice = { items: chosen.map((id) => ({ id, reason: reasons[id]! })), method, refund: refundTo };
-    void Promise.resolve().then(() => onSend?.(choice)).then((n) => setSent(typeof n === 'string' ? n : ''), () => setFailed(true)).finally(() => setBusy(false));
+    void Promise.resolve().then(() => onSend?.(choice)).then((n) => setSent(typeof n === 'string' ? n : ''), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (sent != null) next.current?.focus(); }, [sent]);
 

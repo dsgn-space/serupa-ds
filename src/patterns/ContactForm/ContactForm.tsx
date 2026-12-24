@@ -83,6 +83,7 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
   const [problems, setProblems] = React.useState<Problems>({});
   const [tries, setTries] = React.useState(0);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const [sent, setSent] = React.useState<{ reference: string; email: string } | null>(null);
   const answer = React.useRef<HTMLHeadingElement>(null);
@@ -97,9 +98,11 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
     setTries((t) => t + 1);
     if (Object.keys(found).length) return;
     const out: ContactMessage = { ...m, name: m.name.trim(), email: m.email.trim(), order: aboutOrder(m.topic) ? m.order.trim().toUpperCase() : '', message: m.message.trim() };
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     void Promise.resolve().then(() => onSend?.(out)).then((ref) => setSent({ reference: typeof ref === 'string' ? ref : '', email: out.email }), () => setFailed(true))
-      .finally(() => setBusy(false));
+      .finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
 

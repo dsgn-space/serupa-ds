@@ -100,6 +100,7 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
   const [problems, setProblems] = React.useState<Problems>({});
   const [tries, setTries] = React.useState(0);
   const [busy, setBusy] = React.useState(false);
+  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const [added, setAdded] = React.useState<Gift | null>(null);
   const answer = React.useRef<HTMLHeadingElement>(null);
@@ -115,9 +116,11 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
     setProblems(found);
     setTries((t) => t + 1);
     if (Object.keys(found).length) return;
+    if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
+    inFlight.current = true;
     setBusy(true);
     const gift: Gift = { amount: amount!, design: d.design, to: d.to.trim(), email: d.email.trim(), message: d.message.trim(), send: d.send, from: d.from.trim() };
-    void Promise.resolve().then(() => onAdd?.(gift)).then(() => setAdded(gift), () => setFailed(true)).finally(() => setBusy(false));
+    void Promise.resolve().then(() => onAdd?.(gift)).then(() => setAdded(gift), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (added) answer.current?.focus(); }, [added]);
 

@@ -6,17 +6,17 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Rich text editors
 
-Serupa has no rich text editor of its own: a good one is a large project, and the open source ones are better than one a design system could keep up. Use an editor built on ProseMirror (Tiptap) or Lexical, and give it Serupa's look: its content inside [Prose](?path=/docs/components-layout-and-type-prose--docs), its box drawn with the field tokens, and its buttons a [Toolbar](?path=/docs/components-actions-toolbar--docs) of [ToggleButton](?path=/docs/components-actions-togglebutton--docs)s. Then it looks and behaves like a Textarea that formats.
+Serupa has no rich text editor of its own: a good one is a large project, and the open source ones are better than one a design system could keep up. Use an editor built on ProseMirror (Tiptap) or Lexical, and give it Serupa's look: its content inside [Prose](?path=/docs/components-layout-and-type-prose--docs), its box drawn with the field tokens, and its buttons [ToggleButton](?path=/docs/components-actions-togglebutton--docs) components in a [Toolbar](?path=/docs/components-actions-toolbar--docs). Then it looks and behaves like a Textarea that formats.
 
 ## The parts
 
 | Part | Use | Why |
 | --- | --- | --- |
 | The editable area | The editor's own element, inside `Prose` | Headings, lists, quotes and code read as they will once published, in every theme |
-| Its box | Your own class, read from the field tokens | The same border, background, hover and focus ring as Input and Textarea |
-| Bold, italic, lists | `Toolbar` of `ToggleButton`s (`variant="ghost"`), in `ButtonGroup`s | One Tab stop, the arrow keys across, `aria-pressed` for what's on |
-| Less-used commands | A `Menu` in the Toolbar, or a [Menubar](?path=/docs/components-overlays-menubar--docs) for a full editor | Insert table, export, page setup: out of the way, still one keyboard path |
-| Its label, hint and error | `Field` | The hint and error describe the editable area, and an error marks it invalid |
+| Its box | Your own class, read from the field tokens | The same border, background, hover and focus ring as [Input](?path=/docs/components-forms-input--docs) and [Textarea](?path=/docs/components-forms-textarea--docs) |
+| Bold, italic, lists | `Toolbar` of `ToggleButton`s (`variant="ghost"`), in [ButtonGroup](?path=/docs/components-actions-buttongroup--docs) groups | One Tab stop, the arrow keys across, `aria-pressed` for what's on |
+| Less-used commands | A [Menu](?path=/docs/components-overlays-menu--docs) in the Toolbar, or a [Menubar](?path=/docs/components-overlays-menubar--docs) for a full editor | Insert table, export, page setup: out of the way, still one keyboard path |
+| Its label, hint and error | [Field](?path=/docs/components-forms-field--docs) | The hint and error describe the editable area, and an error marks it invalid |
 
 ## With Tiptap
 
@@ -75,8 +75,11 @@ Draw the box around the toolbar and the editable area with the field tokens, so 
   background: var(--fill-quaternary);
   color: var(--fg);
 }
-@media (hover: hover) { [data-editor]:hover { border-color: var(--border); } }
+@media (hover: hover) { [data-editor]:hover:not(:focus-within) { border-color: var(--border-strong); } }
 [data-editor]:focus-within { outline: var(--focus-ring-width) solid var(--fg-accent); outline-offset: var(--focus-ring-offset); }
+/* An error from Field (aria-invalid on the editable area) marks the box, hovered and focused too. */
+[data-editor]:has([aria-invalid="true"]) { border-color: var(--danger); }
+[data-editor]:has([aria-invalid="true"]):focus-within { outline-color: var(--danger); }
 [data-editor] .ProseMirror { min-height: var(--spacing-32); padding: var(--spacing-2) var(--spacing-3); outline: none; }
 [data-editor] .ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--fg-tertiary); float: inline-start; height: 0; pointer-events: none; }
 ```

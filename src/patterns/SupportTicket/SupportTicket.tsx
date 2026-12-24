@@ -103,24 +103,33 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
   const solvedHeading = React.useRef<HTMLHeadingElement>(null);
   const reply = React.useRef<HTMLTextAreaElement>(null);
   const focusNext = React.useRef<'solved' | 'reply' | null>(null);
+  // The state as the last press left it, before React renders it: a second press, or a reply that lands after
+  // Mark as solved, reads this rather than the render it was made in.
+  const live = React.useRef<TicketState>(ticket.state);
+  const move = (to: TicketState) => { live.current = to; setState(to); };
+  const sending = React.useRef(false);   // a second press before the button shows it's busy sends nothing
 
   const send = (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending.current) return;
     setFailed(false);
     const found = replyProblem(body, files);
     setProblem(found);
     if (found) { reply.current?.focus(); return; }
+    sending.current = true;
     setBusy(true);
+    const sent = { body, files };
     const out = { body: body.trim(), files };
     void Promise.resolve().then(() => onReply?.(out)).then(() => {
       setMessages((m) => [...m, { id: `r${m.length + 1}`, from: 'you', body: out.body, at: new Date().toISOString(), files: out.files.map((f) => f.name) }]);
-      setBody(''); setFiles([]);
-      if (state === 'waiting') setState('open');
+      // Only what was sent goes: words typed while it was on its way stay in the box.
+      setBody((b) => (b === sent.body ? '' : b)); setFiles((f) => (f === sent.files ? [] : f));
+      if (live.current === 'waiting') move('open');
       toast({ title: 'Reply sent', tone: 'success' });
-    }, () => setFailed(true)).finally(() => setBusy(false));
+    }, () => setFailed(true)).finally(() => { sending.current = false; setBusy(false); });
   };
-  const solve = () => { onSolve?.(); focusNext.current = 'solved'; setState('solved'); };
-  const reopen = () => { onReopen?.(); focusNext.current = 'reply'; setState('open'); };
+  const solve = () => { if (live.current === 'solved') return; onSolve?.(); focusNext.current = 'solved'; move('solved'); };
+  const reopen = () => { if (live.current !== 'solved') return; onReopen?.(); focusNext.current = 'reply'; move('open'); };
   React.useEffect(() => {
     if (focusNext.current === 'solved') solvedHeading.current?.focus();
     if (focusNext.current === 'reply') reply.current?.focus();
@@ -156,7 +165,7 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
 
             <section aria-labelledby="conversation" className="flex flex-col gap-4">
               <h2 id="conversation" className="m-0 text-lg font-semibold">Conversation</h2>
-              <ol className="m-0 flex list-none flex-col gap-4 p-0">
+              <ol role="list" className="m-0 flex list-none flex-col gap-4 p-0">
                 {messages.map((m) => {
                   const mine = m.from === 'you';
                   const who = mine ? 'You' : m.from;

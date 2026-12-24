@@ -96,3 +96,16 @@ describe('Referral on a phone', () => {
     } finally { await page.viewport(900, 700); }
   });
 });
+
+describe('Referral: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Send invites twice invites once', async () => {
+    const onInvite = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    const screen = await render(<Referral onInvite={onInvite} />);
+    await screen.getByRole('textbox', { name: /^Or invite by email/ }).fill('fajar@example.com');
+    twice(screen.getByRole('button', { name: 'Send invites' }));
+    await expect.poll(() => onInvite.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onInvite).toHaveBeenCalledTimes(1);
+  });
+});

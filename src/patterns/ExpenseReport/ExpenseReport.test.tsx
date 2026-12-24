@@ -159,3 +159,15 @@ describe('ExpenseReport printed', () => {
     } finally { await commands.printMedia(false); }
   });
 });
+
+describe('ExpenseReport: a second press before the first send settles sends nothing', () => {
+  const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
+  test('pressing Send for approval twice sends once', async () => {
+    const onSubmit = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
+    await render(<ExpenseReport expenses={[expenses[0]!]} today={today} onSubmit={onSubmit} />);
+    twice({ element: () => [...document.querySelectorAll('button')].find((b) => b.textContent === 'Send for approval')! });
+    await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+});
