@@ -61,8 +61,9 @@ function SwitchRender({ ref, ...props }: SwitchProps & React.RefAttributes<HTMLI
   if (readOnly || pending) {
     if (readOnly) rest['aria-readonly'] = true;
     // React calls a checkbox's onChange from its click, so yours is left out; a no-op one in its place keeps React from
-    // warning about a checked field without onChange while a controlled switch is pending (L8E74).
-    rest.onChange = () => {};
+    // warning about a checked field without onChange while a controlled switch is pending (L8E74). The change event
+    // React makes from the click stops there, so a form's onChange around it hears nothing either.
+    rest.onChange = (e) => { e.stopPropagation(); };
     const onClick = rest.onClick;
     rest.onClick = (e) => { if (onClick) onClick(e); e.preventDefault(); };
   }

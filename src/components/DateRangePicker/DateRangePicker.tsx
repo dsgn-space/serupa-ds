@@ -176,6 +176,8 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
     if (onValueChange) onValueChange(r, { iso: { start: r.start ? isoDate(r.start) : null, end: r.end ? isoDate(r.end) : null } });
   };
   const read = (which: 'start' | 'end') => {
+    // Read-only text can't have changed, so there is nothing to read; reading would still put a start past the end right.
+    if (readOnly) return;
     const raw = text[which].trim();
     let d: Date | null = raw === '' ? null : parseDate(raw, locale);
     if (raw !== '' && !(d && allowed(d))) { reject(raw, d ? 'unavailable' : 'unreadable', onInvalidInput, sds.labels.inputNotAccepted, setRejected); d = value[which]; }

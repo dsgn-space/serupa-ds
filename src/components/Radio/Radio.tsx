@@ -154,10 +154,11 @@ function RadioRender({ ref, ...props }: RadioProps & React.RefAttributes<HTMLInp
     if (ctx.readOnly) rest.readOnly = true;
   }
   // Read-only (the group's, or its own): the native readonly does nothing on a radio, so a click (Space clicks too) is
-  // canceled, which puts the check back, as Checkbox does. Your onClick still runs; onChange doesn't.
+  // canceled, which puts the check back, as Checkbox does. Your onClick still runs; onChange doesn't, and the change
+  // event React makes from the click stops here, so a form's onChange around it hears nothing either.
   const readOnly = !!rest.readOnly;
   if (readOnly) {
-    delete rest.onChange;
+    rest.onChange = (e) => { e.stopPropagation(); };
     const onClick = rest.onClick;
     rest.onClick = (e) => { if (onClick) onClick(e); e.preventDefault(); };
   }

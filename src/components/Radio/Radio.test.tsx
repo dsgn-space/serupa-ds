@@ -380,3 +380,16 @@ describe('Radio', () => {
     await expect.poll(() => (document.activeElement as HTMLInputElement).value).toBe('m');
   });
 });
+
+describe('read-only, inside a form', () => {
+  test("a click tells the form's onChange nothing, as nothing changed", async () => {
+    const onChange = vi.fn();
+    const screen = await render(<form onChange={onChange}><RadioGroup aria-label="Plan" readOnly defaultValue="a"><Radio value="a">Free</Radio><Radio value="b">Pro</Radio></RadioGroup></form>);
+    const box = screen.getByRole('radio', { name: 'Pro' });
+    await userEvent.click(box);
+    box.element().focus();
+    await userEvent.keyboard(' ');
+    expect([onChange.mock.calls.length, (box.element() as HTMLInputElement).checked]).toEqual([0, false]);
+  });
+});
+
