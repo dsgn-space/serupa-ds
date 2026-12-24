@@ -1114,7 +1114,7 @@ for (const [from, to] of [['/', '/getting-started'], ['/components/button', '/co
     await machine.getByRole('button', { name: 'Finish' }).click();
     const closed = await machine.waitFor({ state: 'hidden', timeout: 5000 }).then(() => spin.evaluate((e) => e === document.activeElement), () => false);
     t('/: Finish closes the slot machine and gives the focus back', closed);
-    await press('Localization', '日本語');
+    await press('Language', '日本語');
     const there = await page.waitForURL(`${base}/ja`, { timeout: 10000 }).then(() => ready(page, false)).then((x) => x || '', (e) => String(e.message).split('\n')[0]);
     const kept = there ? '' : await on();
     t('/: another language opens with the same settings', kept === WANT, there || kept);
