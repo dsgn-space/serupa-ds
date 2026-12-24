@@ -86,7 +86,9 @@ export function recheck(slower) {
   return names.length ? `(^| )(${names.join('|')}) stories each ` : '';
 }
 
-const line = (c) => `${{ mount: 'mount ', update: 'update', inp: 'INP   ' }[c.suite]}  ${c.name}: ${c.was.toFixed(1)} → ${c.now.toFixed(1)} ms (×${c.ratio.toFixed(2)})`;
+// A time that was too short to measure has no ratio: "from 0" says so, where ×1.00 read as no change (StatusTracker,
+// 23 Dec: 0.0 → 7.0 ms, a real slowdown, printed as ×1.00).
+const line = (c) => `${{ mount: 'mount ', update: 'update', inp: 'INP   ' }[c.suite]}  ${c.name}: ${c.was.toFixed(1)} → ${c.now.toFixed(1)} ms (${Math.max(c.was, LEAST[c.suite]) ? `×${c.ratio.toFixed(2)}` : 'from 0'})`;
 
 const args = process.argv.slice(2);
 const value = (flag) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : null);
@@ -101,8 +103,12 @@ if (dir) {
   const prevFile = value('--previous');
   if (!prevFile || !fs.existsSync(prevFile)) { console.log('No earlier run to compare with: this one is the first.'); process.exit(0); }
   const result = compare(JSON.parse(fs.readFileSync(prevFile, 'utf8')), now), { slower, changes } = result;
-  for (const c of slower) console.log(`FAIL  ${line(c)}`);
-  if (value('--recheck')) fs.writeFileSync(value('--recheck'), recheck(slower));
+  // With --recheck, what got slower is measured again before anything fails, and most of it is a busy runner (23 Dec:
+  // four of five components were back within bounds), so this first pass says it will look again rather than FAIL.
+  const again = value('--recheck') ? recheck(slower) : '';
+  if (value('--recheck')) fs.writeFileSync(value('--recheck'), again);
+  for (const c of slower) console.log(`${again && c.suite !== 'inp' && c.name.endsWith(' (its stories together)') ? 'AGAIN' : 'FAIL '} ${line(c)}`);
+  if (again) console.log('AGAIN: slower on this pass; measured twice more, alone, and the comparison after that decides.');
   console.log('\nLargest changes:');
   for (const c of [...changes.slice(0, 10), ...changes.slice(-5).reverse()]) console.log(`      ${line(c)}`);
   console.log(`\nEvery story together: ${result.all.was.toFixed(0)} → ${result.all.now.toFixed(0)} ms`);

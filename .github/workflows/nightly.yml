@@ -225,6 +225,9 @@ jobs:
         run: |
           for i in 1 2; do SERUPA_BENCH=.bench npx vitest run --project components --no-file-parallelism src/internal/mountTime.test.tsx src/internal/inp.test.tsx; done
           if [ -f .bench-history/last.json ]; then PREVIOUS="--previous .bench-history/last.json"; fi
+          # A kind of machine can come round again only days later (an EPYC 9V45 on 18 and 23 Dec), and then every
+          # change merged in between counts as one night's: say which night it is.
+          if [ -f .bench-history/when.txt ]; then echo "Compared with the last run on this kind of machine: $(cat .bench-history/when.txt)"; fi
           # Tonight's times are tomorrow's "last night" whether or not tonight passed (see size-trend below).
           status=0
           node tools/test/bench.mjs .bench --json bench.json $PREVIOUS --recheck recheck.txt || status=$?
@@ -235,7 +238,7 @@ jobs:
             status=0
             node tools/test/bench.mjs .bench --json bench.json $PREVIOUS || status=$?
           fi
-          if [ -f bench.json ]; then mkdir -p .bench-history && cp bench.json .bench-history/last.json; fi
+          if [ -f bench.json ]; then mkdir -p .bench-history && cp bench.json .bench-history/last.json && echo "$(date -u +%F), ${GITHUB_SHA::9}" > .bench-history/when.txt; fi
           exit $status
       - if: ${{ !cancelled() && hashFiles('bench.json') != '' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
