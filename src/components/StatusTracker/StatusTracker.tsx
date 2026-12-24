@@ -49,6 +49,13 @@ const Bar = /* @__PURE__ */ React.memo(function Bar(p: { i: number; day: StatusD
   );
 });
 
+// The strip of bars, one element for the parent: the parent renders again on every pointer move and every page render,
+// and handing it 90 new bar elements each time cost all 90 a comparison (×10 in the nightly benchmark, 23 Dec). With
+// the same days it's skipped whole; a pointer move goes on to the two bars it changes.
+const Bars = /* @__PURE__ */ React.memo(function Bars(p: { days: StatusDay[]; current: number; shown: number | null; say: (d: StatusDay) => string; on: (i: number, focus: boolean) => void }) {
+  return p.days.map((d, i) => <Bar key={i} i={i} day={d} say={p.say} tab={i === p.current ? 0 : -1} shown={i === p.shown} on={p.on} />);
+});
+
 function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAttributes<HTMLDivElement>) {
   const sds = useSettings(words), L = sds.labels, locale = useLocale();
   const rest = omit(props, { days: 1, label: 1, summary: 1, legend: 1, className: 1 } as const);
@@ -114,7 +121,7 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
       {/* One tab stop for the days (roving tabindex, as Table's and CodeBlock's scroll areas spread theirs): the keys
           move focus between the list's own items, so the list takes them. */}
       <ol className="srp-status-tracker__days" role="list" ref={list} aria-label={props.label} data-fade={day && day.state !== 'none' ? '' : undefined} {...listEvents}>
-        {days.map((d, i) => <Bar key={i} i={i} day={d} say={say} tab={i === current ? 0 : -1} shown={i === shown} on={on} />)}
+        <Bars days={days} current={current} shown={shown} say={say} on={on} />
       </ol>
       <div className="srp-status-tracker__caption" aria-hidden>{(day && say(day)) || ' '}</div>
       {summary != null && summary !== false && summary !== '' ? <p className="srp-status-tracker__summary">{summary}</p> : null}
