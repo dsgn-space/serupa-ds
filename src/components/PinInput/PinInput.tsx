@@ -45,7 +45,9 @@ function PinInputRender({ ref, ...props }: PinInputProps & React.RefAttributes<H
   // ٤٥٦, a Japanese IME ４５６ or ＡＢ, and a code read off the screen is the same code (GR42).
   const clean = (s: string | undefined) => latinDigits((s || '').normalize('NFKC')).replace(KEEP[type], '').slice(0, length);
   const [held, setOwn, controlled] = useControllable<string>(props.value, clean(props.defaultValue), 'PinInput', 'value');
-  const code = controlled ? clean(held) : held;
+  // Cleaned either way: a shorter length or a narrower type keeps only what the new one allows, held or controlled.
+  const code = clean(held);
+  const readOnly = !!rest.readOnly && !rest.disabled;   // disabled says it all: a disabled field isn't also read-only
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
   if (invalid) rest['aria-invalid'] = true;
   const input = React.useRef<HTMLInputElement | null>(null);
@@ -76,7 +78,7 @@ function PinInputRender({ ref, ...props }: PinInputProps & React.RefAttributes<H
   }
   const mergedRef = useMergedRef(ref, (n) => { input.current = n; nameRef(n); });
   return (
-    <span className={cn('srp-pin-input', 'srp-pin-input--size-' + size, invalid && 'srp-pin-input--invalid', rest.disabled && 'srp-pin-input--disabled', rest.readOnly && 'srp-pin-input--readonly', props.className)} data-invalid={invalid ? '' : undefined} data-disabled={rest.disabled ? '' : undefined} data-readonly={rest.readOnly ? '' : undefined}
+    <span className={cn('srp-pin-input', 'srp-pin-input--size-' + size, invalid && 'srp-pin-input--invalid', rest.disabled && 'srp-pin-input--disabled', readOnly && 'srp-pin-input--readonly', props.className)} data-invalid={invalid ? '' : undefined} data-disabled={rest.disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined}
       style={props.style} data-component="pin-input" data-size={size}>
       <span className="srp-pin-input__boxes" aria-hidden>{boxes}</span>
       <input autoComplete="one-time-code" pattern={type === 'numeric' ? '[0-9]{' + length + '}' : '[0-9A-Za-z]{' + length + '}'}

@@ -137,3 +137,50 @@ describe('RolePermissions: a second press before the first send settles sends no
     expect(onSave).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Gemini, 24 December, BUG-008', () => {
+test('clicking Discard while Save is in flight does not re-create unsaved changes when Save resolves', async () => {
+  let finish: () => void = () => {};
+  let settled = false;
+  const onSave = vi.fn(() => new Promise<void>((r) => { finish = r; }).then(() => { settled = true; }));
+  const screen = await render(<RolePermissions onSave={onSave} />);
+  await screen.getByRole('checkbox', { name: 'Member: Invite people' }).click();
+  await screen.getByRole('button', { name: 'Save 1 change' }).click();
+  await expect.poll(() => onSave.mock.calls.length).toBe(1);
+  await screen.getByRole('button', { name: 'Discard changes' }).click();
+  await expect.poll(() => document.getElementById('roles-changes')!.textContent).toBe('Everything is saved.');
+  finish();
+  await expect.poll(() => settled).toBe(true);
+  await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+  expect(document.getElementById('roles-changes')!.textContent).toBe('Everything is saved.');
+});
+
+});
+
+describe('Gemini, 24 December, BUG-009', () => {
+test('editing another permission while Save is in flight does not steal focus when Save resolves', async () => {
+  let finish: () => void = () => {};
+  const onSave = vi.fn(() => new Promise<void>((r) => { finish = r; }));
+  const screen = await render(<RolePermissions onSave={onSave} />);
+  await screen.getByRole('checkbox', { name: 'Member: Invite people' }).click();
+  await screen.getByRole('button', { name: 'Save 1 change' }).click();
+  await expect.poll(() => onSave.mock.calls.length).toBe(1);
+  const other = screen.getByRole('checkbox', { name: 'Guest: Manage billing' });
+  await other.click();
+  expect(active()).toBe(other.element());
+  finish();
+  await expect.poll(() => document.getElementById('roles-changes')!.textContent).toContain('1 change not saved yet');
+  expect(active()).toBe(other.element());
+});
+
+});
+
+describe('Gemini, 24 December, BUG-010', () => {
+test('retrying from loadFailed with fresh grants displays the loaded unlocked grants', async () => {
+  const screen = await render(<RolePermissions loadFailed grants={{}} />);
+  await screen.rerender(<RolePermissions loadFailed={false} />);
+  const memberView = screen.getByRole('checkbox', { name: 'Member: View projects' }).element() as HTMLInputElement;
+  expect(memberView.checked).toBe(true);
+});
+
+});

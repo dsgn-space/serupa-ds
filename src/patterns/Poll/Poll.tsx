@@ -95,16 +95,20 @@ export function Poll({ question = 'Where should the summer party be?', options =
   const closeDay = formatDate(closes, locale, { options: { day: 'numeric', month: 'long' } });
   const votesWords = (n: number) => (n === 1 ? '1 vote' : `${formatNumber(n, locale)} votes`);
 
+  // One vote at a time: a second press before the first answers sends nothing.
+  const inFlight = React.useRef(false);
   const send = (e: React.FormEvent) => {
     e.preventDefault();
+    if (inFlight.current) return;
     setFailed(false);
     setTries((t) => t + 1);
     setMissing(!choice);
     if (!choice) return;
+    inFlight.current = true;
     setBusy(true);
     void Promise.resolve().then(() => onVote?.(choice, vote) ?? recount(counts, choice, vote)).then((next) => {
       setCounts(next); setVote(choice); setVoting(false); shown.current = true;
-    }, () => setFailed(true)).finally(() => setBusy(false));
+    }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (!voting && shown.current) results.current?.focus(); }, [voting]);
 

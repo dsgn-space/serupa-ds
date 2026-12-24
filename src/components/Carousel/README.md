@@ -43,7 +43,7 @@ Drawn from the `Controlled` story.
 - Keep it to a handful of slides (about 3 to 7). With more, people lose track and the dots get small to hit.
 - Give every slide the same size and ratio (Image's `ratio` helps), so the controls don't jump.
 - Put what matters most on the first slide; that's the one everyone sees.
-- Write a `label` that says what the slides are ("Product photos"). Pass `slideLabel` when "2 of 5" isn't the best name, such as each photo's subject. The default comes from the `slideOf` label, so `SerupaProvider labels` translates it ("2 dari 5" with `idLabels`).
+- Write an `aria-label` that says what the slides are ("Product photos"). Pass `slideLabel` when "2 of 5" isn't the best name, such as each photo's subject. The default comes from the `slideOf` label, so `SerupaProvider labels` translates it ("2 dari 5" with `idLabels`).
 - Use `loop` for photos with no natural order, and leave it off when the slides have a start and an end.
 - For a row of product cards or testimonials, show two or three at once with `perView`. Set it per screen width, such as `perView={{ base: 1, md: 2, lg: 3 }}`, so phones still get one at a time.
 - On a phone, `peek` shows the edge of the next slide, which tells people they can swipe without them having to find the dots.
@@ -66,7 +66,7 @@ Drawn from the `Controlled` story.
 
 ## Accessibility
 
-- **Role and name:** the `<section>` is a region named by `label`, with `aria-roledescription` "carousel" (the `carouselRole` label, "korsel" in Indonesian). Each slide is a group named "2 of 5" (`aria-roledescription` from `slideRole`). The slides not shown are `inert` and hidden, so Tab and screen readers only reach the current one (the ones in view, with `perView`). In server HTML, before JavaScript runs, none is: every slide can be scrolled to, read and used. The slides' scroll area is a keyboard stop of its own, a group named by the slides in view ("2 of 5"): focused, the arrow keys scroll it a slide at a time, and the index follows.
+- **Role and name:** the `<section>` is a region named by `aria-label` (or `aria-labelledby`), with `aria-roledescription` "carousel" (the `carouselRole` label, "korsel" in Indonesian). Each slide is a group named "2 of 5" (`aria-roledescription` from `slideRole`). The slides not shown are `inert` and hidden, so Tab and screen readers only reach the current one (the ones in view, with `perView`). In server HTML, before JavaScript runs, none is: every slide can be scrolled to, read and used. The slides' scroll area is a keyboard stop of its own, a group named by the slides in view ("2 of 5"): focused, the arrow keys scroll it a slide at a time, and the index follows.
 - **Keyboard:**
 
   | Key | Does |
@@ -79,7 +79,7 @@ Drawn from the `Controlled` story.
 - **ARIA states:** the current dot has `aria-current="true"` and is the only one in the Tab order. The slides are in a polite live region, so a screen reader reads the new slide after a button press.
 - **Motion:** it never moves on its own, so nothing needs pausing (WCAG 2.2.2), and slides change at once with reduced motion.
 - **Contrast:** the dots and the buttons keep 3:1 in every theme (`Carousel.test.tsx`).
-- **What's still yours:** a `label`, and alt text on every picture in the slides.
+- **What's still yours:** an `aria-label` (or `aria-labelledby`), and alt text on every picture in the slides.
 
 ## Props
 

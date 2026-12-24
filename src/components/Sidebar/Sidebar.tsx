@@ -194,9 +194,13 @@ function SidebarItemBaseRender({ ref, ...props }: ItemProps & React.RefAttribute
   const [wasActive, setWasActive] = React.useState(childActive);
   if (wasActive !== childActive) { setWasActive(childActive); if (childActive && !held && props.defaultOpen == null && !controlled) setOwn(true); }
   const open = !!held;
+  // Open as last rendered, or as the last click set it (uncontrolled): two quick clicks open and close it again.
+  const now = React.useRef(open);
+  useIsoLayoutEffect(() => { now.current = open; });
   const toggle = () => {
-    if (!controlled) setOwn(!open);
-    if (props.onOpenChange) props.onOpenChange(!open, { reason: 'trigger' });
+    const next = !now.current;
+    if (!controlled) { now.current = next; setOwn(next); }   // controlled, it's the app's until it renders it
+    if (props.onOpenChange) props.onOpenChange(next, { reason: 'trigger' });
   };
   const listId = domId('srp-sbi', React.useId());
   // A group's nested list unfolds and folds as Accordion's panel does (GM4): it stays (inert) while it folds away.

@@ -177,7 +177,7 @@ function CheckboxGroupRender({ ref, ...props }: CheckboxGroupProps & React.RefAt
   // stand in, so select-all is enabled, and checked or mixed, from the first paint.
   const known = boxes.size ? boxes : childBoxes(props.children, !!props.disabled);
   const around = useControlSize(props.size);   // its own size, else a SerupaProvider's around it
-  const state: GroupState = { name: props.name || autoName, values: raw.map(String), size: around, variant: props.variant, invalid, errorMessage, disabled: !!props.disabled, required: !!props.required, readOnly: !!props.readOnly, resets, boxes: known };
+  const state: GroupState = { name: props.name || autoName, values: raw.map(String), size: around, variant: props.variant, invalid, errorMessage, disabled: !!props.disabled, required: !!props.required, readOnly: !!props.readOnly && !props.disabled, resets, boxes: known };
   const api: GroupApi = {
     register(v: string | number, dis: boolean) {
       const k = String(v);
@@ -292,7 +292,7 @@ function CheckboxRender({ ref, ...props }: CheckboxProps & React.RefAttributes<H
   // Read-only: the native readonly does nothing on a checkbox, so a click (Space clicks too) is canceled, which
   // puts the box back, and aria-readonly says why. Your onClick still runs first; onChange doesn't, since nothing changes.
   // React still makes a change event from the click, so it stops here: a form's onChange around it hears nothing either.
-  const readOnly = !!rest.readOnly;
+  const readOnly = !!rest.readOnly && !rest.disabled;
   if (readOnly) {
     rest['aria-readonly'] = true;
     rest.onChange = (e) => { e.stopPropagation(); };

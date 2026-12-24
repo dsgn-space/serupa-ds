@@ -249,3 +249,44 @@ describe('PinInput', () => {
     expect([f.value.length, f.parentElement!.parentElement!.querySelectorAll('[aria-hidden] > *').length]).toEqual([32, 32]);
   });
 });
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('PinInput: Gemini, 24 December (1)', () => {
+  const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const root = (id: string) => el(id).closest('[data-component="pin-input"]') as HTMLElement;
+  const boxes = (id: string) => [...root(id).querySelectorAll<HTMLElement>(':scope > span[aria-hidden] > span')];
+  const shown = (id: string) => boxes(id).map((b) => b.textContent || '_').join('');
+
+  describe('PinInput', () => {
+    test('shrinking length in uncontrolled mode cleans value and submitted FormData', async () => {
+      const { rerender } = await render(
+        <form id="pin-shrink"><PinInput id="ps" aria-label="Code" name="code" length={6} defaultValue="123456" /></form>,
+      );
+      await rerender(
+        <form id="pin-shrink"><PinInput id="ps" aria-label="Code" name="code" length={4} defaultValue="123456" /></form>,
+      );
+      expect(el('ps').value).toBe('1234');
+      expect(new FormData(document.getElementById('pin-shrink') as HTMLFormElement).get('code')).toBe('1234');
+    });
+
+    test('switching type from alphanumeric to numeric in uncontrolled mode drops letters', async () => {
+      const { rerender } = await render(<PinInput id="pt" aria-label="Code" type="alphanumeric" length={4} defaultValue="AB12" />);
+      await rerender(<PinInput id="pt" aria-label="Code" type="numeric" length={4} defaultValue="AB12" />);
+      expect(el('pt').value).toBe('12');
+      expect(shown('pt')).toBe('12__');
+    });
+  });
+});
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('PinInput: Gemini, 24 December (2)', () => {
+  const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const root = (id: string) => el(id).closest('[data-component="pin-input"]') as HTMLElement;
+
+  describe('PinInput', () => {
+    test('disabled and readOnly together does not set data-readonly', async () => {
+      await render(<PinInput id="pdr" aria-label="Code" disabled readOnly length={4} />);
+      expect(root('pdr').hasAttribute('data-readonly')).toBe(false);
+    });
+  });
+});

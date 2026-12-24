@@ -102,13 +102,17 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
     // A problem goes as soon as it's fixed; new ones wait for Send.
     if (problems.length) setProblems(messageProblems(next).filter((p) => problems.some((q) => q.field === p.field)));
   };
+  // One message at a time: a second press before the first answers sends nothing.
+  const inFlight = React.useRef(false);
   const send = (e: React.FormEvent) => {
     e.preventDefault();
+    if (inFlight.current) return;
     const found = messageProblems(value);
     setProblems(found);
     if (found[0]) { document.getElementById(`help-${found[0].field}`)?.focus(); return; }
     setState('sending');
-    void Promise.resolve().then(() => onSend?.(value)).then(() => { sentHere.current = true; setState('sent'); }, () => setState('failed'));
+    inFlight.current = true;
+    void Promise.resolve().then(() => onSend?.(value)).then(() => { sentHere.current = true; setState('sent'); }, () => setState('failed')).finally(() => { inFlight.current = false; });
   };
 
   return (

@@ -231,7 +231,7 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   return (
     <>
     <span {...rest} ref={mergedRef} role="group" aria-labelledby={rest['aria-labelledby'] ?? (rest['aria-label'] ? undefined : fieldLabel)}
-      className={cn('srp-input', 'srp-input--size-' + size, 'srp-date-range-picker', invalid && 'srp-input--invalid', disabled && 'srp-input--disabled', readOnly && 'srp-input--readonly', className)} data-invalid={invalid ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined}
+      className={cn('srp-input', 'srp-input--size-' + size, 'srp-date-range-picker', invalid && 'srp-input--invalid', disabled && 'srp-input--disabled', readOnly && !disabled && 'srp-input--readonly', className)} data-invalid={invalid ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly && !disabled ? '' : undefined}
       data-component="date-range-picker" data-state={open ? 'open' : 'closed'} data-size={size}
       onPointerEnter={(e) => { rangeCalendarPart.warm(); rest.onPointerEnter?.(e); }} onFocus={(e) => { rangeCalendarPart.warm(); rest.onFocus?.(e); }}>
       {field('start')}

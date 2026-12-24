@@ -108,12 +108,19 @@ function StepperRender({ ref, ...props }: StepperProps & React.RefAttributes<HTM
     const head = el.querySelectorAll<HTMLElement>('.srp-stepper__head')[current];
     if (head) head.focus();
   }, [current]);
+  // Focus moved on to something else (the app didn't go to the step clicked, and people went on): a later move to
+  // that step isn't theirs, and focus stays where they put it. Focus dropping to the page (relatedTarget null) is the
+  // head being replaced, which the effect above handles.
+  const leave = (e: React.FocusEvent<HTMLElement>) => {
+    if (e.relatedTarget instanceof Node && !e.currentTarget.contains(e.relatedTarget)) going.current = null;
+    if (rest.onBlur) rest.onBlur(e);
+  };
   const shown = Math.min(current, steps.length - 1);
   const mergedRef = useMergedRef(ref, (node) => { nav.current = node; });
   return (
     <nav {...rest} ref={mergedRef} aria-label={rest['aria-label'] || (rest['aria-labelledby'] ? undefined : sds.labels.progress)}
       className={cn('srp-stepper', vertical ? 'srp-stepper--vertical' : 'srp-stepper--horizontal', compact && 'srp-stepper--compact', compact && tight && 'srp-stepper--tight', 'srp-stepper--size-' + size, props.className)}
-      data-component="stepper" data-orientation={vertical ? 'vertical' : 'horizontal'} data-size={size}>
+      data-component="stepper" data-orientation={vertical ? 'vertical' : 'horizontal'} data-size={size} onBlur={leave}>
       <ol className="srp-stepper__list">
         {steps.map((s, i) => {
           const state = s.status === 'error' || s.status === 'warning' ? s.status : i < current ? 'complete' : i === current ? 'current' : 'upcoming';

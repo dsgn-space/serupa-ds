@@ -91,8 +91,11 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
     if (modified(e)) return;
     const rtl = isRtl(e.currentTarget);
     const k = e.key, next = rtl ? 'ArrowLeft' : 'ArrowRight', prev = rtl ? 'ArrowRight' : 'ArrowLeft';
-    if (k === next) move(current + 1);
-    else if (k === prev) move(current - 1);
+    // From the day focus is on: a second arrow before the render goes on from where the first one moved focus.
+    const on = list.current ? Array.prototype.indexOf.call(list.current.children, e.target) : -1;
+    const from = on >= 0 ? on : current;
+    if (k === next) move(from + 1);
+    else if (k === prev) move(from - 1);
     else if (k === 'Home') move(0);
     else if (k === 'End') move(days.length - 1);
     // Escape hides the caption; only then is it the strip's, so an outer Escape (a Dialog's) isn't also run.

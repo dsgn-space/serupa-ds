@@ -85,7 +85,7 @@ function ColorPickerRender({ ref, ...props }: ColorPickerProps & React.RefAttrib
   const root = React.useRef<HTMLDivElement | null>(null);
   const [held, setOwn, controlled] = useControllable<string | null>(props.value, normalizeHex(props.defaultValue || ''), 'ColorPicker', 'value');
   const value = controlled ? normalizeHex(held || '') : held;
-  const disabled = !!props.disabled, readOnly = !!props.readOnly, custom = props.custom !== false;
+  const disabled = !!props.disabled, readOnly = !!props.readOnly && !disabled, custom = props.custom !== false;
   const truthy = (v: unknown) => v === true || v === 'true';
   const required = !!props.required || truthy(props['aria-required']);
   // A form submitted with nothing picked: the swatches are marked invalid and take focus, until a color is picked.

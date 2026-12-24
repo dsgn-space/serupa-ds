@@ -191,3 +191,27 @@ describe('Patterns/Sign-up', () => {
     await expect.poll(() => onResend.mock.calls).toEqual([['ana@example.com']]);
   });
 });
+
+describe('SignUp: one request at a time', () => {
+  test('a second press of Create account before the first settles sends nothing', async () => {
+    const onSubmit = vi.fn(() => new Promise<void>(() => {}));
+    const screen = await render(<SignUp onSubmit={onSubmit} initial={{ name: 'Ana', email: 'ana@example.com', password: 'blue whales sing', terms: true }} />);
+    const form = (screen.getByRole('button', { name: 'Create account' }).element() as HTMLButtonElement).form!;
+    form.requestSubmit();
+    form.requestSubmit();
+    await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
+  test('two presses of Send a new code before it renders send one code', async () => {
+    const onResend = vi.fn(() => new Promise<void>(() => {}));
+    const screen = await render(<SignUp start="code" onResend={onResend} initial={{ email: 'ana@example.com' }} />);
+    const button = screen.getByRole('button', { name: 'Send a new code' }).element() as HTMLButtonElement;
+    button.click();
+    button.click();
+    await expect.poll(() => onResend.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onResend).toHaveBeenCalledTimes(1);
+  });
+});

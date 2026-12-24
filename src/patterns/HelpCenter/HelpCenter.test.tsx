@@ -94,3 +94,18 @@ describe('Patterns/Help center', () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('HelpCenter: one send at a time', () => {
+  test('a second press before the first send settles sends nothing', async () => {
+    const onSend = vi.fn(() => new Promise<void>(() => {}));
+    const screen = await render(<HelpCenter onSend={onSend} />);
+    await screen.getByRole('combobox', { name: /^What is it about/ }).selectOptions('Billing');
+    await screen.getByRole('textbox', { name: /^Your message/ }).fill('I was charged twice.');
+    const form = (screen.getByRole('button', { name: 'Send' }).element() as HTMLButtonElement).form!;
+    form.requestSubmit();
+    form.requestSubmit();
+    await expect.poll(() => onSend.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSend).toHaveBeenCalledTimes(1);
+  });
+});

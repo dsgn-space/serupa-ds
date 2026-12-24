@@ -100,10 +100,13 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
   // Each answer to "Send a new code" is a new keyed line in the status region, so it's said every time.
   const [sent, setSent] = React.useState<{ n: number; ok: boolean }>({ n: 0, ok: true });
   const [resending, setResending] = React.useState(false);
+  // One request at a time, for each: a second press before the first answers sends nothing.
+  const resendInFlight = React.useRef(false), submitInFlight = React.useRef(false);
   const resend = () => {
-    if (resending) return;
+    if (resendInFlight.current) return;
+    resendInFlight.current = true;
     setCode(''); setCodeError('');
-    const done = (ok: boolean) => { setResending(false); setSent((s) => ({ n: s.n + 1, ok })); };
+    const done = (ok: boolean) => { resendInFlight.current = false; setResending(false); setSent((s) => ({ n: s.n + 1, ok })); };
     setResending(true);
     Promise.resolve().then(() => onResend?.(v.email)).then(() => done(true), () => done(false));
   };
@@ -117,6 +120,7 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitInFlight.current) return;
     const found = signUpProblems(v);
     setErrors(found);
     setTries((t) => t + 1);
@@ -124,9 +128,10 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
     // A space that autofill or a paste left around the address is checked without it, so it's sent without it too.
     const sent = { ...v, email: v.email.trim() };
     setV(sent);
+    submitInFlight.current = true;
     setBusy(true);
     setFailed(false);
-    Promise.resolve().then(() => onSubmit?.(sent)).then(() => go('code'), () => setFailed(true)).finally(() => setBusy(false));
+    Promise.resolve().then(() => onSubmit?.(sent)).then(() => go('code'), () => setFailed(true)).finally(() => { submitInFlight.current = false; setBusy(false); });
   };
   const check = (e: React.FormEvent) => {
     e.preventDefault();

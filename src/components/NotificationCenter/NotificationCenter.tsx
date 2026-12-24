@@ -112,16 +112,21 @@ function NotificationCenterRender({ ref, ...props }: NotificationCenterProps & R
   const keep = React.useRef<HTMLButtonElement | null>(null);
   const askId = base + '-ask';
   useIsoLayoutEffect(() => { if (asking) keep.current?.focus(); }, [asking]);
-  // The list emptied some other way while it asked: the question goes with it, in this render, not an effect after.
-  if (asking && !clear) setAsking(false);
+  // The list emptied some other way while it asked, or the app closed it: the question goes with it, in this render,
+  // not an effect after, so it isn't still asking when it opens again.
+  if (asking && (!clear || props.open === false)) setAsking(false);
+  // One answer per question: a second press of the destructive "Clear all" before the render clears nothing more.
+  const answered = React.useRef(false);
+  const ask = () => { answered.current = false; setAsking(true); };
+  const onOpenChange: typeof props.onOpenChange = (open, details) => { if (!open) setAsking(false); props.onOpenChange?.(open, details); };
   const footer = asking && clear ? <>
     <p className="srp-notification-center__ask" id={askId}>{labels.clearNotificationsConfirm}</p>
-    <Button destructive variant="outline" size="sm" onClick={() => { fromFooter.current = true; setAsking(false); onClear?.(); }}>{labels.clearNotifications}</Button>
+    <Button destructive variant="outline" size="sm" onClick={() => { if (answered.current) return; answered.current = true; fromFooter.current = true; setAsking(false); onClear?.(); }}>{labels.clearNotifications}</Button>
     <Button ref={keep} variant="ghost" size="sm" aria-describedby={askId} onClick={() => { setAsking(false); requestAnimationFrame(() => clearButton.current?.focus()); }}>{labels.keepNotifications}</Button>
   </> : markAll || clear || props.settingsHref ? <>
     {props.settingsHref ? <Button className="srp-notification-center__settings" href={props.settingsHref} variant="link" size="sm">{labels.notificationSettings}</Button> : null}
     {markAll ? <Button variant="ghost" size="sm" onClick={() => { fromFooter.current = true; onMarkAllRead?.(); }}>{labels.markAllRead}</Button> : null}
-    {clear ? <Button ref={clearButton} variant="ghost" size="sm" onClick={() => setAsking(true)}>{labels.clearNotifications}</Button> : null}
+    {clear ? <Button ref={clearButton} variant="ghost" size="sm" onClick={ask}>{labels.clearNotifications}</Button> : null}
   </> : null;
   // The row focus is in, if any. When the app takes that row away (an inbox that hides read ones, so "Mark as read"
   // removes the row it just focused), focus goes to the row now in its place, else the last, else the empty line,
@@ -146,13 +151,17 @@ function NotificationCenterRender({ ref, ...props }: NotificationCenterProps & R
     if (to) to.focus();
   }, [items]);
   return (
-    <Drawer {...rest} ref={ref} className={cn('srp-notification-center', props.className)} open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}
+    <Drawer {...rest} ref={ref} className={cn('srp-notification-center', props.className)} open={props.open} defaultOpen={props.defaultOpen} onOpenChange={onOpenChange}
       placement={props.placement} size={props.size} modal={props.modal} closeButton={props.closeButton} closeLabel={props.closeLabel} closeOnBackdrop={props.closeOnBackdrop} swipeToClose={props.swipeToClose} initialFocus={props.initialFocus} finalFocus={props.finalFocus}
       snapPoints={props.snapPoints} snap={props.snap} defaultSnap={props.defaultSnap} onSnapChange={props.onSnapChange}
       title={hasContent(props.title) ? props.title : labels.notificationCenter} footer={footer}>
       {items.length ? (
         <ul role="list" className="srp-notification-center__list" ref={list}
-          onFocus={(e) => { at.current = rowOf(e.target); fromFooter.current = false; }} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) at.current = -1; }}>
+          onFocus={(e) => { at.current = rowOf(e.target); fromFooter.current = false; }} onBlur={(e) => {
+            // Focus went elsewhere, or to the page from a row still there (a click on nothing): a row taken away later
+            // isn't the one focus is in. A row being removed is the effect's to follow.
+            if (e.relatedTarget ? !e.currentTarget.contains(e.relatedTarget) : e.target.isConnected) at.current = -1;
+          }}>
           {items.map((n, i) => {
             const tone = oneOf(TONES, n.tone, 'neutral'), icon = ICONS[tone], titleId = base + '-' + i;
             return (

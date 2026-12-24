@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn } from '../../internal/cn';
+import { cn, useIsoLayoutEffect } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { displayNumber } from '../../internal/numbers';
 import { useLocale, useSettings } from '../../internal/provider';
@@ -87,10 +87,13 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
   const restyle = useServerStyles(root);   // the stage's shape, under a strict Content Security Policy after hydrating
 
   const setOpen = (o: boolean, d: OpenChangeDetails) => { if (openProp === undefined) setOwnOpen(o); if (onOpenChange) onOpenChange(o, d); };
+  // The picture as last rendered, or as the last move set it (uncontrolled): two quick presses of Next move two pictures.
+  const live = React.useRef(index);
+  useIsoLayoutEffect(() => { live.current = index; });
   const go = (to: number) => {
     const next = loop ? ((to % count) + count) % count : Math.min(Math.max(0, to), count - 1);
-    if (next === index || !count) return;
-    if (indexProp === undefined) setOwnIndex(next);
+    if (next === live.current || !count) return;
+    if (indexProp === undefined) { live.current = next; setOwnIndex(next); }
     if (onIndexChange) onIndexChange(next);
   };
 
@@ -115,14 +118,21 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
 
   const rtl = () => !!root.current && isRtl(root.current);
 
+  // The arrow that reaches an end turns off under focus: focus goes to the other one, so it stays in the dialog.
+  const handover = useFocusHandover();
+  const prevNav = React.useRef<HTMLButtonElement | null>(null), nextNav = React.useRef<HTMLButtonElement | null>(null);
   // On the dialog, so the keys work wherever focus is in it: the × it starts on, or the arrows.
   const onKeyDown = (e: React.KeyboardEvent<HTMLDialogElement>) => {
     if (rest.onKeyDown) rest.onKeyDown(e);
     // With Alt, Ctrl or ⌘ the keys are the browser's (Alt+← goes back a page); in a field they move the caret.
     if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented || (e.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"]')) return;
     const back = rtl() ? 'ArrowRight' : 'ArrowLeft', fwd = rtl() ? 'ArrowLeft' : 'ArrowRight';
-    if (e.key === back) go(index - 1);
-    else if (e.key === fwd) go(index + 1);
+    // From an arrow button, a key that reaches an end turns that button off under focus, as a press does: focus goes
+    // to the other arrow.
+    const on = e.target;
+    if ([back, fwd, 'Home', 'End'].includes(e.key) && (on === prevNav.current || on === nextNav.current)) handover(on as HTMLElement, () => (on === prevNav.current ? nextNav.current : prevNav.current));
+    if (e.key === back) go(live.current - 1);
+    else if (e.key === fwd) go(live.current + 1);
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(count - 1);
     else return;
@@ -139,15 +149,12 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
     const dx = e.clientX - s.x, dy = e.clientY - s.y;
     if (Math.abs(dx) < SWIPE || Math.abs(dx) < Math.abs(dy) * 2) return;
     const forward = dx < 0 !== rtl();   // a swipe to the left brings the next picture in left-to-right text
-    go(index + (forward ? 1 : -1));
+    go(live.current + (forward ? 1 : -1));
   };
 
   const first = !loop && index === 0, last = !loop && index === count - 1;
   // The count between the arrows describes the dialog: shown once, not again under the title.
   const countId = React.useId();
-  // The arrow that reaches an end turns off under focus: focus goes to the other one, so it stays in the dialog.
-  const handover = useFocusHandover();
-  const prevNav = React.useRef<HTMLButtonElement | null>(null), nextNav = React.useRef<HTMLButtonElement | null>(null);
   // Icon mirrors chevrons in a right-to-left page itself.
   const prevIcon = icons.ChevronLeft, nextIcon = icons.ChevronRight;
   return (
@@ -162,9 +169,9 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
           </figure>
           {count > 1 ? (
             <div className="srp-lightbox__nav">
-              <IconButton icon={prevIcon} label={sds.labels.previousImage} variant="outline" shape="circle" ref={prevNav} disabled={first} onClick={(e) => { handover(e.currentTarget, () => nextNav.current); go(index - 1); }} />
+              <IconButton icon={prevIcon} label={sds.labels.previousImage} variant="outline" shape="circle" ref={prevNav} disabled={first} onClick={(e) => { handover(e.currentTarget, () => nextNav.current); go(live.current - 1); }} />
               <span className="srp-lightbox__count" id={countId}>{place}</span>
-              <IconButton icon={nextIcon} label={sds.labels.nextImage} variant="outline" shape="circle" ref={nextNav} disabled={last} onClick={(e) => { handover(e.currentTarget, () => prevNav.current); go(index + 1); }} />
+              <IconButton icon={nextIcon} label={sds.labels.nextImage} variant="outline" shape="circle" ref={nextNav} disabled={last} onClick={(e) => { handover(e.currentTarget, () => prevNav.current); go(live.current + 1); }} />
             </div>
           ) : null}
         </div>

@@ -748,3 +748,16 @@ describe('Slider: pointer handlers it is given (C29)', () => {
     expect(ups.length).toBe(1);
   });
 });
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('Slider: Gemini, 24 December', () => {
+  const el = (id: string) => document.getElementById(id) as HTMLElement;
+  const thumb = (id: string, i = 0) => el(id).querySelectorAll<HTMLInputElement>('input[type=range]')[i]!;
+
+  describe('Slider', () => {
+    test('disabled and readOnly together does not set data-readonly or aria-readonly', async () => {
+      await render(<Slider id="sl-dr" aria-label="Volume" disabled readOnly defaultValue={40} />);
+      expect(el('sl-dr').hasAttribute('data-readonly') || thumb('sl-dr').hasAttribute('aria-readonly')).toBe(false);
+    });
+  });
+});

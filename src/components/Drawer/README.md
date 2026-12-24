@@ -91,7 +91,7 @@ Drawn from the `Bottom` story.
 | `id` | string | none | Goes to the root `<dialog>`. Point a Button's `commandfor` at it. |
 | `open` | `boolean` | | Controlled: close it yourself in `onOpenChange`. |
 | `defaultOpen` | `boolean` | `false` | Open at first, then it closes itself (uncontrolled). Escape, the × or the backdrop close it, and `onOpenChange(false)` still comes. |
-| `onOpenChange` | `(open, { reason }) => void` | | Called with `false` on Escape, the ×, or a click on the backdrop. `reason` says which: `'escape'`, `'close'` (the ×), `'outside'` (the backdrop) or `'api'` (the browser closed it, as `dialog.close()` or a `method="dialog"` form do) |
+| `onOpenChange` | `(open, { reason }) => void` | | Called with `false` on Escape, the ×, or a click on the backdrop. `reason` says which: `'escape'`, `'close'` (the ×), `'outside'` (the backdrop), `'swipe'` (dragged shut) or `'api'` (the browser closed it, as `dialog.close()` or a `method="dialog"` form do) |
 | `placement` | `'start' \| 'end' \| 'top' \| 'bottom'` | `'end'` | The edge it slides in from. `start` and `end` are the edges the reading starts and ends at: `end` is the right in a left-to-right page and the left in a right-to-left one. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | The width of a left or right drawer: 320, 384 or 512px, never wider than the screen. |
 | `title` | `ReactNode` | | The heading; it also names the drawer. Without one, give it an `aria-label`. |

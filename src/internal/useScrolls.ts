@@ -8,7 +8,7 @@ import { useIsoLayoutEffect } from './cn';
  *  from the first render on. Measured before paint, so a box that scrolls from the start is never drawn without it.
  *  onMeasure runs on every measure, for a caller whose own state depends on the sizes too (ScrollArea's fades: more
  *  content past the end while it already scrolls changes no boolean here). */
-export function useScrolls(target: HTMLElement | null | React.RefObject<HTMLElement | null>, onMeasure?: () => void): boolean {
+export function useScrolls(target: HTMLElement | null | React.RefObject<HTMLElement | null>, onMeasure?: () => void, styleKey?: string): boolean {
   const [scrolls, setScrolls] = React.useState(false);
   const measured = React.useRef(onMeasure);
   // every render: keeps the latest callback (often a new function each render), before the measuring effect below runs.
@@ -30,6 +30,7 @@ export function useScrolls(target: HTMLElement | null | React.RefObject<HTMLElem
     if (mo) mo.observe(el, { childList: true });
     watch();
     return () => { ro.disconnect(); if (mo) mo.disconnect(); setScrolls(false); };
-  }, [target]);
+    // styleKey: what sets the box's overflow (ScrollArea's orientation), so a new one is measured again.
+  }, [target, styleKey]);
   return scrolls;
 }

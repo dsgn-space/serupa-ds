@@ -128,3 +128,54 @@ describe('ScrollArea (audit, 19 December)', () => {
     expect(el('sa-hx').hasAttribute('tabindex')).toBe(false);
   });
 });
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('ScrollArea: Gemini, 24 December (1)', () => {
+  const el = (id: string) => document.getElementById(id) as HTMLElement;
+
+  describe('ScrollArea', () => {
+    test('switching orientation from vertical to horizontal updates role and tabIndex', async () => {
+      const { rerender } = await render(
+        <ScrollArea id="sa-ori" orientation="vertical" aria-label="Wide" style={{ width: 200, maxHeight: 200 }}>
+          <div style={{ width: 500, height: 40 }}>Wide content</div>
+        </ScrollArea>,
+      );
+      await expect.poll(() => el('sa-ori').getAttribute('role')).toBeNull();
+      await rerender(
+        <ScrollArea id="sa-ori" orientation="horizontal" aria-label="Wide" style={{ width: 200, maxHeight: 200 }}>
+          <div style={{ width: 500, height: 40 }}>Wide content</div>
+        </ScrollArea>,
+      );
+      await expect.poll(() => el('sa-ori').getAttribute('role'), { timeout: 500 }).toBe('region');
+      expect(el('sa-ori').tabIndex).toBe(0);
+    });
+  });
+});
+
+// Gemini's bug hunt of 24 December: each test failed on main before its fix.
+describe('ScrollArea: Gemini, 24 December (2)', () => {
+  const el = (id: string) => document.getElementById(id) as HTMLElement;
+  const rows = (n: number) => Array.from({ length: n }, (_, i) => <p key={i} style={{ margin: 0, height: 40 }}>Row {i + 1}</p>);
+
+  describe('ScrollArea', () => {
+    test('consumer role="log" is not overwritten with role="region" when content overflows', async () => {
+      await render(
+        <ScrollArea id="sa-log" role="log" aria-label="Build output" style={{ maxHeight: 100 }}>
+          {rows(10)}
+        </ScrollArea>,
+      );
+      await expect.poll(() => el('sa-log').hasAttribute('tabindex')).toBe(true);
+      expect(el('sa-log').getAttribute('role')).toBe('log');
+    });
+
+    test('consumer tabIndex={-1} is not overwritten with tabIndex={0} when content overflows', async () => {
+      await render(
+        <ScrollArea id="sa-tab" tabIndex={-1} aria-label="Programmatic" style={{ maxHeight: 100 }}>
+          {rows(10)}
+        </ScrollArea>,
+      );
+      await expect.poll(() => el('sa-tab').getAttribute('role')).toBe('region');
+      expect(el('sa-tab').tabIndex).toBe(-1);
+    });
+  });
+});

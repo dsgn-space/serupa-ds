@@ -84,3 +84,17 @@ describe('Patterns/Email preferences', () => {
     expect(alertText()).not.toContain('Couldn’t');
   });
 });
+
+describe('EmailPreferences: one save at a time', () => {
+  test('a second press before the first save settles saves nothing', async () => {
+    const onSave = vi.fn(() => new Promise<void>(() => {}));
+    const screen = await render(<EmailPreferences topics={topics} onSave={onSave} />);
+    await screen.getByRole('switch', { name: 'News' }).click();
+    const form = (screen.getByRole('button', { name: 'Save choices' }).element() as HTMLButtonElement).form!;
+    form.requestSubmit();
+    form.requestSubmit();
+    await expect.poll(() => onSave.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onSave).toHaveBeenCalledTimes(1);
+  });
+});
