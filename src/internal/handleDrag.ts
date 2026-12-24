@@ -19,9 +19,6 @@ const EDGE = 48;   // px from a scrolling edge where a drag starts scrolling
 const STEP = 16;   // px per frame at the very edge
 const SLOP = 4;    // px a press moves before it counts as a drag
 
-/** Which part of an item the mouse drags it by: its handle, or anywhere on it that isn't a control of its own. */
-type DragFrom = 'handle' | 'item';
-
 /** A press on something of its own (the handle, a button, a link or a field in the app's content), not on the item. */
 export const onControl = (t: EventTarget | null) => t instanceof Element && !!t.closest('button, a, input, select, textarea, label, summary, audio, video, [contenteditable="true"], [draggable="true"], [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="slider"], [role="menuitem"]');
 
