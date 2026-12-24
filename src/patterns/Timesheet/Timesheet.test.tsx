@@ -147,7 +147,8 @@ describe('Timesheet: Gemini, 24 December (1)', () => {
       finish();
       await expect.poll(() => active().textContent).toBe('Sent to Maya Chen for approval');
       const summary = document.querySelector('section[aria-labelledby="ts-sent"] p')!.textContent;
-      expect(summary).toContain('16 hours');
+      // In the page's digits (Arabic-Indic in ar-EG): read as Latin ones.
+      expect((summary ?? '').replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660))).toContain('16 hours');
     });
   });
 });
