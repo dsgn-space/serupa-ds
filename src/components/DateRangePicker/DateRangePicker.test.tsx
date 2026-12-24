@@ -532,3 +532,9 @@ describe('read-only', () => {
   });
 });
 
+test('in the popup, the line above what is selected runs edge to edge', async () => {
+  await render(<div style={{ width: 300 }}><DateRangePicker aria-label="Trip" locale="en-US" defaultValue={{ start: new Date(2025, 2, 10), end: new Date(2025, 2, 14) }} defaultOpen /></div>);
+  await expect.poll(() => document.querySelector('[role=dialog] p[aria-live]')).not.toBe(null);
+  const line = document.querySelector('[role=dialog] p[aria-live]')!, popup = line.closest<HTMLElement>('[popover]')!;
+  await expect.poll(() => { const a = line.getBoundingClientRect(), b = popup.getBoundingClientRect(); return Math.max(Math.abs(a.left - b.left), Math.abs(a.right - b.right)); }).toBeLessThanOrEqual(1);   // the popup's own border
+});

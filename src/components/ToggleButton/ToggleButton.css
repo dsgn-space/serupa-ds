@@ -1,8 +1,8 @@
 /* ---------------------------------------------------------------
    ToggleButton: an outline or ghost Button; pressed (aria-pressed="true"), it's primary-subtle with primary
-   text and, for outline, a primary border. Hover keeps the pressed colors; held down, it steps past them. On and disabled, it's drawn in neutrals:
-   the highlight fill with muted text and, for outline, the control border. It still reads as on beside the off
-   ones, and no longer looks like something to press.
+   text and, for outline, a primary border. Hover lays the tint on once more, and held down twice more. On and disabled, it's drawn in
+   neutrals: the gray fill every disabled control has, with muted text and, for outline, the control border. Off and
+   disabled, it has no fill, so on and off still read apart.
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]) {
@@ -10,18 +10,19 @@
 }
 @media (hover: hover) {
   .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]):hover:not(:disabled, [aria-disabled="true"]) {
-    background: var(--toggle-button-bg-pressed, var(--accent-subtle)); color: var(--toggle-button-text-pressed, var(--fg-accent));
+    background: linear-gradient(var(--toggle-button-bg-pressed, var(--accent-subtle)), var(--toggle-button-bg-pressed, var(--accent-subtle))), var(--toggle-button-bg-pressed, var(--accent-subtle)); color: var(--toggle-button-text-pressed, var(--fg-accent));
   }
 }
 .srp-toggle-button.srp-btn--outline.srp-toggle-button:where([aria-pressed="true"]) { border-color: var(--toggle-button-border-pressed, var(--fg-accent)); }
-/* Held down, an on toggle takes a step past its fill, as every Button variant does (Button's held fills). */
+/* Held down, an on toggle takes one more step, as every Button variant does (Button's held fills). */
 .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]):is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) {
-  background-color: var(--toggle-button-bg-pressed, var(--accent-subtle)); background-image: linear-gradient(var(--toggle-button-bg-pressed-held, var(--fill-secondary)), var(--toggle-button-bg-pressed-held, var(--fill-secondary))); color: var(--toggle-button-text-pressed-held, var(--fg-accent));
+  background-color: var(--toggle-button-bg-pressed, var(--accent-subtle)); background-image: linear-gradient(var(--toggle-button-bg-pressed-held, var(--accent-subtle)), var(--toggle-button-bg-pressed-held, var(--accent-subtle))), linear-gradient(var(--toggle-button-bg-pressed-held, var(--accent-subtle)), var(--toggle-button-bg-pressed-held, var(--accent-subtle))); color: var(--toggle-button-text-pressed-held, var(--fg-accent));
 }
 .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]):is(:disabled, [aria-disabled="true"]) {
-  background: var(--toggle-button-bg-pressed-disabled, var(--fill)); color: var(--toggle-button-text-pressed-disabled, var(--fg-tertiary));
+  background: var(--toggle-button-bg-pressed-disabled, var(--fill-secondary)); color: var(--toggle-button-text-pressed-disabled, var(--fg-tertiary));
   --srp-btn-depth: var(--shadow-none);
 }
+.srp-toggle-button.srp-toggle-button:where([aria-pressed="false"]):is(:disabled, [aria-disabled="true"]) { background: var(--toggle-button-bg-disabled, transparent); }
 .srp-toggle-button.srp-btn--outline.srp-toggle-button:where([aria-pressed="true"]):is(:disabled, [aria-disabled="true"]) { border-color: var(--toggle-button-border-pressed-disabled, var(--border)); }
 @media (forced-colors: active) { .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]) { background: Highlight; color: HighlightText; forced-color-adjust: none; } .srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]):is(:disabled, [aria-disabled="true"]) { background: GrayText; color: Canvas; border-color: GrayText; } }
 }

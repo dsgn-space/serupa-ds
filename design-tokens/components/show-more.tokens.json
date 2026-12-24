@@ -5,7 +5,7 @@
       "gap": {
         "$type": "dimension",
         "$value": "{spacing.spacing-1}",
-        "$description": "Space between the text and the button (4px).",
+        "$description": "Space between the text and the button after it (4px).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--show-more-gap"

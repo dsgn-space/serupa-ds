@@ -82,6 +82,9 @@
 .srp-radio--card .srp-radio__label { font-weight: var(--radio-card-label-weight, var(--font-medium)); }
 @media (hover: hover) { .srp-radio--card:hover:not([data-readonly], :has(.srp-radio__input:disabled), :has(.srp-radio__input:checked)) { border-color: var(--radio-card-border-hover, var(--border-strong)); } }
 .srp-radio--card:has(.srp-radio__input:checked) { --srp-radio-card-on: var(--radio-card-border-checked, var(--fg-accent)); border-color: var(--srp-radio-card-on); background: var(--radio-card-bg-checked, var(--accent-subtle)); }
+/* Under the pointer a checked card's tint is laid once more, and while held twice more. */
+@media (hover: hover) { .srp-radio--card:has(.srp-radio__input:checked):hover:where(:not([data-readonly], :has(.srp-radio__input:disabled))) { background-image: linear-gradient(var(--radio-card-bg-checked, var(--accent-subtle)), var(--radio-card-bg-checked, var(--accent-subtle))); } }
+.srp-radio--card:has(.srp-radio__input:checked):active:where(:not([data-readonly], :has(.srp-radio__input:disabled))) { background-image: linear-gradient(var(--radio-card-bg-checked, var(--accent-subtle)), var(--radio-card-bg-checked, var(--accent-subtle))), linear-gradient(var(--radio-card-bg-checked, var(--accent-subtle)), var(--radio-card-bg-checked, var(--accent-subtle))); }
 /* Disabled, the card steps back with its text: a fainter edge, and once checked a neutral fill in place of the primary one. */
 .srp-radio--card:has(.srp-radio__input:disabled) { border-color: var(--radio-card-border-disabled, var(--border-subtle)); }
 .srp-radio--card:has(.srp-radio__input:disabled:checked) { border-color: var(--radio-card-border, var(--border)); background: var(--radio-card-bg-checked-disabled, var(--fill-secondary)); }

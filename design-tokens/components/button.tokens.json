@@ -35,7 +35,7 @@
       "secondary-bg-hover": {
         "$type": "color",
         "$value": "{color.accent-subtle}",
-        "$description": "Secondary background on hover.",
+        "$description": "The layer laid over the secondary background on hover; the background stays under it.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-secondary-bg-hover"
@@ -85,7 +85,7 @@
       "outline-fill-secondary": {
         "$type": "color",
         "$value": "{color.fill-secondary}",
-        "$description": "Outline background on hover.",
+        "$description": "The layer laid over the outline background on hover; the background stays under it.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-outline-bg-hover"
@@ -95,7 +95,7 @@
       "outline-fill": {
         "$type": "color",
         "$value": "{color.fill}",
-        "$description": "Outline background while held down, one step past hover.",
+        "$description": "The layer laid over the outline background while held down, one step past hover.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-outline-bg-pressed"
@@ -214,7 +214,7 @@
       "destructive-secondary-bg-hover": {
         "$type": "color",
         "$value": "{color.danger-subtle}",
-        "$description": "Destructive secondary background on hover.",
+        "$description": "The layer laid over the destructive secondary background on hover; the background stays under it.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-destructive-secondary-bg-hover"
@@ -264,7 +264,7 @@
       "destructive-outline-bg-hover": {
         "$type": "color",
         "$value": "{color.danger-subtle}",
-        "$description": "Destructive outline background on hover.",
+        "$description": "The layer laid over the destructive outline background on hover; the background stays under it.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--button-destructive-outline-bg-hover"

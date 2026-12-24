@@ -51,6 +51,10 @@
 .srp-time-picker__option:where([data-active]) { background: var(--time-picker-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--time-picker-option-indicator, var(--fg)); }
 /* Held down: one step past the highlight, as a Combobox option and a Menu item are, so a press shows before the list closes. */
 .srp-time-picker__option:active:not([aria-disabled="true"]) { background: var(--time-picker-option-bg-pressed, var(--fill)); }
+/* The chosen one is tinted, as well as ticked, so it's found at a glance; highlighted, its tint is laid once more, and held twice more. */
+.srp-time-picker__option[aria-selected="true"] { background: var(--time-picker-option-bg-selected, var(--accent-subtle)); }
+.srp-time-picker__option[aria-selected="true"]:where([data-active]) { background-image: linear-gradient(var(--time-picker-option-bg-selected, var(--accent-subtle)), var(--time-picker-option-bg-selected, var(--accent-subtle))); }
+.srp-time-picker__option[aria-selected="true"]:active:not([aria-disabled="true"]) { background: linear-gradient(var(--time-picker-option-bg-selected, var(--accent-subtle)), var(--time-picker-option-bg-selected, var(--accent-subtle))), linear-gradient(var(--time-picker-option-bg-selected, var(--accent-subtle)), var(--time-picker-option-bg-selected, var(--accent-subtle))), var(--time-picker-option-bg-selected, var(--accent-subtle)); }
 @media (hover: none) { .srp-time-picker__option:active:not([aria-disabled="true"]) { transition: background-color var(--duration-0) var(--delay-200); } }   /* touch: the fill waits, so a finger that starts a scroll here doesn't flash it */
 .srp-time-picker__check { color: var(--time-picker-check, var(--fg-accent)); font-size: var(--spacing-4); }
 @media (forced-colors: active) { .srp-time-picker__option:where([data-active]) { outline: var(--focus-ring-width) solid Highlight; outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); } .srp-time-picker__list { border-color: CanvasText; } }

@@ -385,6 +385,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: 'দিন',
   dateFieldMonth: 'মাস',
   dateFieldYear: 'বছর',
+  dateFieldPlaceholders: 'দিন মাস বছর',
+  dateFieldHint: (parts, example) => `${parts}। উদাহরণ: ${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `দিন ${n(1)} থেকে ${n(31)}-এর মধ্যে হতে হবে`,
     month: `মাস ${n(1)} থেকে ${n(12)}-এর মধ্যে হতে হবে`,

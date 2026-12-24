@@ -109,14 +109,14 @@ describe('Menubar', () => {
     expect(top('Edit').getAttribute('aria-expanded')).toBe('false');
   });
 
-  test('an open name keeps its open fill under the pointer: hover never lightens it', async () => {
+  test('an open name has the gray fill of a hovered one, and keeps it under the pointer', async () => {
     await render(<Editor />);
     await userEvent.click(top('Edit'));
     expect(top('Edit').getAttribute('aria-expanded')).toBe('true');
     await userEvent.hover(top('Edit'));
-    await expect.poll(() => css(top('Edit')).backgroundColor).toBe(color('var(--fill)'));
+    await expect.poll(() => css(top('Edit')).backgroundColor).toBe(color('var(--fill-secondary)'));
     await userEvent.hover(document.body, { position: { x: 5, y: 600 } });
-    await expect.poll(() => css(top('Edit')).backgroundColor).toBe(color('var(--fill)'));
+    await expect.poll(() => css(top('Edit')).backgroundColor).toBe(color('var(--fill-secondary)'));
   });
 
   test('pointing from one open menu to the next swaps them at once, as desktop menu bars do: no fade out and in; the first open still fades in', async () => {

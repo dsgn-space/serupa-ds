@@ -42,7 +42,7 @@
 @media (min-width: 1024px) { .srp-carousel__dot[data-past~="lg"] { display: none; } }
 .srp-carousel__track { display: flex; flex: none; inline-size: var(--sizing-full); gap: var(--srp-carousel-space); }
 .srp-carousel__slide { flex: none; inline-size: calc(var(--srp-carousel-step) - var(--srp-carousel-space)); min-width: var(--spacing-0); scroll-snap-align: start; scroll-snap-stop: always; }
-.srp-carousel__arrow { position: absolute; inset-block-start: var(--sizing-1-2); translate: 0 calc(var(--spacing-0) - var(--sizing-1-2)); box-shadow: var(--carousel-arrow-shadow, var(--elevation-part)); }
+.srp-carousel__arrow { --button-outline-bg: var(--carousel-arrow-bg, var(--bg-raised)); position: absolute; inset-block-start: var(--sizing-1-2); translate: 0 calc(var(--spacing-0) - var(--sizing-1-2)); box-shadow: var(--carousel-arrow-shadow, var(--elevation-part)); }
 .srp-carousel__arrow--prev { inset-inline-start: var(--carousel-arrow-offset, var(--spacing-2)); }
 .srp-carousel__arrow--next { inset-inline-end: var(--carousel-arrow-offset, var(--spacing-2)); }
 .srp-carousel__arrow:disabled { visibility: hidden; }

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, forcedColors, iconPoints, press, disabledLook } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, forcedColors, iconPoints, press, disabledLook, tabTo } from '../../../tools/test/vitest/helpers';
 import { Calendar, type CalendarProps } from './Calendar';
 
 const q = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector(sel) as T;
@@ -795,4 +795,16 @@ describe('Calendar: an Invalid Date as defaultMonth (C03)', () => {
     await render(<Calendar data-testid="cal" locale="en-US" defaultMonth={new Date(NaN)} defaultValue={new Date(2025, 2, 10)} />);
     expect(title()).toBe('March 2025');
   });
+});
+
+test('the presets\' divider is as tall as the calendar, and a focus ring stands off its day by the ring\'s own gap', async () => {
+  await render(<div data-testid="cal"><Calendar aria-label="Day" locale="en-US" presets defaultValue={new Date(2026, 10, 8)} /></div>);
+  const presets = cal('.srp-calendar__presets').getBoundingClientRect(), days = cal('table').getBoundingClientRect();
+  expect(presets.height).toBeGreaterThanOrEqual(days.height);
+  expect(cal('.srp-calendar__preset').getBoundingClientRect().top - presets.top).toBeLessThan(2);   // the buttons stay at the top
+  const day = cal('td [tabindex="0"], td button[tabindex="0"]');
+  await tabTo(day);
+  const gap = document.createElement('div'); gap.style.width = 'var(--focus-ring-offset)'; document.body.appendChild(gap);
+  expect([css(day).outlineStyle, css(day).outlineOffset]).toEqual(['solid', css(gap).width]);
+  gap.remove();
 });

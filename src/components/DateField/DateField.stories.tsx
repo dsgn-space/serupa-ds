@@ -14,24 +14,24 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A date of birth, the date it's for: the Field's label names the three boxes, and the hint gives an example. Type a
+/** A date of birth, the date it's for: the Field's label names the three boxes, and the line under them says their order. Type a
  *  day over 31 or a month over 12 and leave the boxes to see what it says. */
 export const Playground: Story = {
   args: { 'aria-label': undefined, order: 'dmy', autoComplete: 'bday', max: '2026-11-14' },
-  render: (args) => <Field label="Date of birth" hint="For example, 27 3 2007"><DateField {...args} /></Field>,
+  render: (args) => <Field label="Date of birth"><DateField {...args} /></Field>,
 };
 
 /** The month as a menu of its names (`monthInput="select"`), for people who know it by name; the value is the same. */
 export const MonthNames: Story = {
   name: 'Month by name',
-  render: () => <Field label="Date of birth" hint="For example, 27 March 2007"><DateField monthInput="select" autoComplete="bday" order="dmy" /></Field>,
+  render: () => <Field label="Date of birth"><DateField monthInput="select" autoComplete="bday" order="dmy" /></Field>,
 };
 
 
-/** In a Field: its label names the three boxes as a group, and the hint gives an example in the boxes' order (set with `order`, since fixed text can't follow the locale). */
+/** In a Field: its label names the three boxes as a group, and its hint shows under the line with the order. */
 export const InField: Story = {
   render: () => (
-    <Field label="Date of birth" hint="For example, 27 3 2007">
+    <Field label="Date of birth" hint="As it's written on your birth certificate">
       <DateField name="dob" autoComplete="bday" order="dmy" />
     </Field>
   ),
@@ -40,7 +40,7 @@ export const InField: Story = {
 /** With an error: only the box the problem is in is marked, as GOV.UK does. */
 export const Invalid: Story = {
   render: () => (
-    <Field label="Passport expiry date" hint="For example, 27 11 2031" error="The expiry date must include a year, for example 27 11 2031">
+    <Field label="Passport expiry date" error="The expiry date must include a year, for example 27 11 2031">
       <DateField name="expiry" defaultValue="" order="dmy" />
     </Field>
   ),
@@ -62,7 +62,7 @@ function CheckedDemo() {
   const error = shown && details && details.problem ? MESSAGES[details.problem] : undefined;
   return (
     <form noValidate onSubmit={(e) => { e.preventDefault(); setShown(true); }} className="grid gap-3 justify-items-start">
-      <Field label="Date of birth" hint="For example, 27 3 2007" error={error}>
+      <Field label="Date of birth" error={error}>
         <DateField name="dob" autoComplete="bday" order="dmy" min="1900-01-01" max="2026-11-09" value={value} onValueChange={(v, d) => { setValue(v); setDetails(d); }} />
       </Field>
       <Button type="submit">Continue</Button>
@@ -77,7 +77,7 @@ export const Checked: Story = { render: () => <CheckedDemo /> };
 export const UnitedStates: Story = {
   render: () => (
     <SerupaProvider locale="en-US">
-      <Field label="Date of birth" hint="For example, 3 27 2007"><DateField defaultValue="2007-03-27" order="mdy" /></Field>
+      <Field label="Date of birth"><DateField defaultValue="2007-03-27" /></Field>
     </SerupaProvider>
   ),
 };
@@ -86,7 +86,7 @@ export const UnitedStates: Story = {
 export const Indonesian: Story = {
   render: () => (
     <SerupaProvider locale="id-ID" labels={idLabels}>
-      <Field label="Tanggal lahir" hint="Contoh: 17 8 1945"><DateField name="lahir" autoComplete="bday" defaultValue="1945-08-17" order="dmy" /></Field>
+      <Field label="Tanggal lahir"><DateField name="lahir" autoComplete="bday" defaultValue="1945-08-17" /></Field>
     </SerupaProvider>
   ),
 };
@@ -116,7 +116,7 @@ export const LongText: Story = {
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
-/** Do: an example in the hint, in the boxes' order. */
-export const DoExampleHint: Story = { name: 'Do: give an example in the hint', render: () => <Field label="Date of birth" hint="For example, 27 3 2007"><DateField order="dmy" /></Field> };
-/** Don't: no example, so people guess whether the day or the month comes first. */
-export const DontNoExample: Story = { tags: ['!visual'], name: "Don't: leave out the example", render: () => <Field label="Date of birth"><DateField order="dmy" /></Field> };
+/** Do: the hint says where to find the date. */
+export const DoWhereHint: Story = { name: 'Do: say where to find the date', render: () => <Field label="Passport expiry date" hint="On the photo page, under your nationality"><DateField order="dmy" /></Field> };
+/** Don't: the order and an example in the hint, which the DateField already says. */
+export const DontRepeatExample: Story = { tags: ['!visual'], name: "Don't: repeat the example", render: () => <Field label="Date of birth" hint="Day, month, year. For example, 27 3 2007"><DateField order="dmy" /></Field> };

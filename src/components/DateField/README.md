@@ -1,13 +1,13 @@
 # DateField
 
-A date people know or copy from a document, such as a date of birth or a passport's expiry, typed as day, month and year in three labeled boxes, in the locale's order. The app gets `YYYY-MM-DD`, and is told what's wrong while it isn't a date, so it can word the error.
+A date people know or copy from a document, such as a date of birth or a passport's expiry, typed as day, month and year in three boxes, in the locale's order, with a line under them that says the order and gives an example. The app gets `YYYY-MM-DD`, and is told what's wrong while it isn't a date, so it can word the error.
 
 **Also called:** date input, segmented date input.
 
 ```tsx
 import { DateField, Field } from "@diki-stwn/serupa-ds";
 
-<Field label="Date of birth" hint="For example, 27 3 2007" error={error}>
+<Field label="Date of birth" error={error}>
   <DateField name="dob" autoComplete="bday" order="dmy" max={today} onValueChange={(value, { problem }) => setProblem(problem)} />
 </Field>
 ```
@@ -28,15 +28,15 @@ import { DateField, Field } from "@diki-stwn/serupa-ds";
 Drawn from the `Playground` story.
 
 1. **Group** (`.srp-date-field`): the three parts in a row, named by the Field's label. In a narrow column the parts wrap.
-2. **Part** (`.srp-date-field__part`): a small label (`.srp-date-field__label`), Day, Month or Year, over its box.
-3. **Box** (`.srp-date-field__input`): an [Input](../Input/README.md) sized for two digits, or four for the year.
+2. **Box** (`.srp-date-field__input`): an [Input](../Input/README.md) sized for two digits, or four for the year, with DD, MM or YYYY in it while it's empty.
+3. **Order and example** (`.srp-date-field__hint`): "Day, month, year. For example, 27 3 2007", in the boxes' order.
 
 ## Usage
 
-- Name it with a [Field](../Field/README.md) label ("Date of birth") or `aria-label`, and give an example in the hint, in the boxes' order ("For example, 27 3 2007" with `order="dmy"`, "3 27 2007" with `"mdy"`). Without `order` the boxes follow the locale, so set it whenever the hint is fixed text, and use a day over 12 so the example shows which box is which.
+- Name it with a [Field](../Field/README.md) label ("Date of birth") or `aria-label`. The DateField says its own order and gives an example under the boxes, in the language and order it has, so leave both out of the Field's hint. Use the hint for what else helps, such as where to find the date ("On the back of your card").
 - The boxes take digits only, up to 2, 2 and 4: a letter typed or pasted is dropped, and digits in any script are read as 0–9. A wrong number isn't blocked or changed (a day of 55 stays), so a mistake can be read and fixed. A `/`, `.`, `-` or space after a number moves to the next box, and a whole date pasted into any box ("17/08/1945", "1945-08-17", "17 Agustus 1945") fills all three.
 - `onValueChange(value, details)` gives `YYYY-MM-DD`, or `""` until the boxes make a real date. `details.problem` says what's wrong: `"empty"`, `"missing-day"`, `"missing-month"`, `"missing-year"` (also a year under 4 digits), `"not-a-date"` (31 April, month 13), `"before-min"` or `"after-max"`; `details.parts` says in which boxes. Word the error from it, GOV.UK style: "Date of birth must include a month", "Date of birth must be in the past".
-- Once focus leaves the date, or the form is sent, it says what's wrong under the boxes and marks the box to fix: "Day must be between 1 and 31", "Month must be between 1 and 12", "Year must have 4 numbers", "Enter the month", "Enter a real date: February 2025 has 28 days", "Enter a date on or before 14 November 2026". It's about the first box that's wrong, and follows what's typed after that. A form isn't sent while the date is wrong: focus goes to the box instead. The message waits until a click that took focus away has landed, so it doesn't move the button from under the pointer. When the app marks it `invalid` (a Field with an error), the Field's words show instead, so nothing is said twice.
+- Once focus leaves the date, or the form is sent, it says what's wrong under that line and marks the box to fix: "Day must be between 1 and 31", "Month must be between 1 and 12", "Year must have 4 numbers", "Enter the month", "Enter a real date: February 2025 has 28 days", "Enter a date on or before 14 November 2026". It's about the first box that's wrong, and follows what's typed after that. A form isn't sent while the date is wrong: focus goes to the box instead. The message waits until a click that took focus away has landed, so it doesn't move the button from under the pointer. When the app marks it `invalid` (a Field with an error), the Field's words show instead, so nothing is said twice.
 - `monthInput="select"` makes the month a menu of the locale's month names (Januari, Februari… in id-ID), for people who know the month by name. The value is the same.
 - `min` and `max` don't stop anything being typed; a date outside them still comes as its value, with its problem, and its message names the date.
 - With `invalid` (a Field with an error sets it), only the boxes the problem is in are marked, or all three when it's about the whole date.
@@ -46,12 +46,12 @@ Drawn from the `Playground` story.
 
 ### Do and don't
 
-- **Do:** Give an example in the hint, in the boxes' order ("For example, 27 3 2007" with `order="dmy"`). (`DoExampleHint`)
-- **Don't:** Leave out the example: people guess whether the day or the month comes first. (`DontNoExample`)
+- **Do:** Use the hint for where to find the date ("On the photo page, under your nationality"). (`DoWhereHint`)
+- **Don't:** Say the order or an example in the hint: the DateField already does, so it's said twice. (`DontRepeatExample`)
 
 ## Accessibility
 
-- **Role and name:** a `group` named by its Field label or `aria-label`, and described by the Field's hint and error. Each box is a text field named by its own label, Day, Month or Year; `inputmode="numeric"` brings up a number keypad without `type="number"`'s spin buttons, its dropped leading zeros or its "e". The boxes the problem is in carry `aria-invalid` (the group can't); the error is read with the group, as its description, when focus enters it.
+- **Role and name:** a `group` named by its Field label or `aria-label`, and described by its line with the order and an example, then by the Field's hint and error. Each box is a text field named Day, Month or Year (`aria-label`), which stays once its placeholder goes; `inputmode="numeric"` brings up a number keypad without `type="number"`'s spin buttons, its dropped leading zeros or its "e". The boxes the problem is in carry `aria-invalid` (the group can't); the error is read with the group, as its description, when focus enters it.
 - **Keyboard:** Tab moves through the three boxes. Focus never jumps by itself when a box is full, which would surprise people who look at the keyboard while typing and those who use a screen reader; a typed separator moves on instead. Clicking the Field's label focuses the first box.
 
 | Key | Does |
@@ -60,9 +60,9 @@ Drawn from the `Playground` story.
 | `/` `.` `-` Space | After a number, moves to the next box. In an empty box or the last one, does nothing. |
 | Ctrl+V, ⌘V | A whole date fills all three boxes; a number alone goes in the box. |
 
-- **Contrast:** the labels read 4.5:1 on the surface in every theme (`DateField.test.tsx`); the boxes are Inputs.
+- **Contrast:** the line under the boxes reads 4.5:1 on the surface in every theme (`DateField.test.tsx`); the boxes are Inputs.
 - **The message:** its line is the group's description and each marked box's, so it's read on entering the date and on the box to fix. It comes in all 20 languages, from the `dateFieldError` label.
-- **What's still yours:** the label and example, and the error's words when you want your own (`details.problem` says which, and `invalid` on the DateField or an error on its Field takes the message's place).
+- **What's still yours:** the label, and the error's words when you want your own (`details.problem` says which, and `invalid` on the DateField or an error on its Field takes the message's place).
 
 ## Props
 
@@ -94,12 +94,10 @@ Each is an optional override: set it on the page, a container or one DateField. 
 <!-- token-table:start (made from date-field.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--date-field-label` | `fg` | The labels over the boxes (4.5:1 on the surface). |
-| `--date-field-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
-| `--date-field-label-size` | `text-sm` | The labels' text (14px). |
-| `--date-field-gap` | `spacing-4` | Space between the boxes (16px). |
-| `--date-field-label-gap` | `spacing-1` | Space between a label and its box (4px). |
+| `--date-field-text-disabled` | `fg-tertiary` | Disabled: the line under the boxes, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--date-field-hint` | `fg-secondary` | The line under the boxes, with their order and an example (4.5:1 on the surface). |
+| `--date-field-gap` | `spacing-2` | Space between the boxes (8px). |
 | `--date-field-short-width` | `spacing-16` | The day and month boxes' width, for two digits (64px). |
 | `--date-field-year-width` | `spacing-24` | The year box's width, for four digits (96px). |
-| `--date-field-error-icon-size` | `spacing-4` | The error icon beside the 14px message (16px). |
+| `--date-field-error-icon-size` | `spacing-3.5` | The error icon beside the 12px message (14px). |
 <!-- token-table:end -->

@@ -54,8 +54,8 @@
       },
       "placeholder": {
         "$type": "color",
-        "$value": "{color.fg-secondary}",
-        "$description": "The placeholder",
+        "$value": "{color.fg-tertiary}",
+        "$description": "The placeholder: a step back from a value, as in Input (3:1 or more).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--select-placeholder"
@@ -189,6 +189,16 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--select-text-disabled"
+          }
+        }
+      },
+      "option-bg-selected": {
+        "$type": "color",
+        "$value": "{color.accent-subtle}",
+        "$description": "The chosen option's background, beside its check, where the browser lets a page style the list. Highlighted, it's laid on once more, and held down twice more.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--select-option-bg-selected"
           }
         }
       }

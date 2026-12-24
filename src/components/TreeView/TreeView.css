@@ -42,6 +42,9 @@
   background: var(--tree-view-item-bg-selected, var(--accent-subtle));
   box-shadow: inset var(--srp-bar) 0 0 var(--tree-view-item-indicator, var(--fg));
 }
+/* A picked row keeps its tint: laid once more under the pointer, twice more while held. */
+@media (hover: hover) { .srp-tree-view__item:where([data-selected]:not([data-disabled])) > .srp-tree-view__row:hover { background-image: linear-gradient(var(--tree-view-item-bg-selected, var(--accent-subtle)), var(--tree-view-item-bg-selected, var(--accent-subtle))); } }
+.srp-tree-view__item:where([data-selected]:not([data-disabled])) > .srp-tree-view__row:active { background-image: linear-gradient(var(--tree-view-item-bg-selected, var(--accent-subtle)), var(--tree-view-item-bg-selected, var(--accent-subtle))), linear-gradient(var(--tree-view-item-bg-selected, var(--accent-subtle)), var(--tree-view-item-bg-selected, var(--accent-subtle))); }
 .srp-tree-view__item:focus-visible > .srp-tree-view__row { outline: var(--focus-ring-width) solid var(--tree-view-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row, .srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row * { color: var(--tree-view-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row, .srp-tree-view__item:where([data-disabled]) > .srp-tree-view__row * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */

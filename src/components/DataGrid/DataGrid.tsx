@@ -297,7 +297,10 @@ const GridRow = /* @__PURE__ */ React.memo(function GridRow(p: { row: DataGridRo
             aria-selected={sel} aria-readonly={p.canEdit && !col.editable ? true : undefined}
             className={cn('srp-data-grid__cell', col.align && col.align !== 'start' && 'srp-data-grid__cell--' + col.align, sel && 'srp-data-grid__cell--selected', editing && 'srp-data-grid__cell--editing')} data-selected={sel ? '' : undefined}
             onClick={(e) => api.pick({ r, c }, e)} onDoubleClick={() => api.begin({ r, c }, textOf(col, row))}>
-            {editing ? (
+            {/* The cell keeps the text it had, unseen, under the input: the column stays as wide as it was, and takes the new
+                text's width once it's saved. */}
+            {editing ? <>
+              <span className="srp-data-grid__sizer" aria-hidden="true">{textOf(col, row)}</span>
               <input className="srp-data-grid__input" aria-label={p.editLabel(col.header)} ref={(n) => { if (n && document.activeElement !== n) n.focus(); }} defaultValue={editing.text}
                 onFocus={(e) => { const n = e.currentTarget.value.length; e.currentTarget.setSelectionRange(n, n); }}
                 onBlur={(e) => api.blur(e.currentTarget.value)}
@@ -312,7 +315,7 @@ const GridRow = /* @__PURE__ */ React.memo(function GridRow(p: { row: DataGridRo
                     api.save(e.currentTarget.value, to < 0 ? { r: r - 1, c: end } : to > end ? { r: r + 1, c: 0 } : { r, c: to });
                   }
                 }} />
-            ) : textOf(col, row)}
+            </> : textOf(col, row)}
           </td>
         );
       })}

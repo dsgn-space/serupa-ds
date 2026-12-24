@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent, page } from 'vitest/browser';
-import { THEMES, contrast, css, color, press, withMotion } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, css, color, press, withMotion, fillOf, tinted } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { Field } from '../Field/Field';
@@ -69,10 +69,11 @@ describe('PhoneInput', () => {
       expect([pop().hidden, moves()]).toEqual([false, []]);
     });
   });
-  test('a country held down in the list fills one step past the highlight (pressed), as a Combobox option does', async () => {
+  test('the chosen country is tinted in the list, and held down its tint is laid twice more, as in a Combobox', async () => {
     await render(<Wrap><PhoneInput id="hp" aria-label="Phone" defaultCountry="ID" /></Wrap>);
     const o = (await options('hp')).find((x) => x.dataset.value === 'ID')!;   // the picked one, scrolled into view as the list opens
-    expect(await press(o, () => css(o).backgroundColor)).toBe(color('var(--fill)'));
+    expect(css(o).backgroundColor).toBe(color('var(--accent-subtle)'));
+    expect(await press(o, () => fillOf(o))).toBe(tinted(3));
   });
   // The dialling code in the country button is in tabular figures, as the code beside it and the button are (+62 and
   // +44 take the same room).

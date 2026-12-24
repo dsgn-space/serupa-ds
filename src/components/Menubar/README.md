@@ -111,7 +111,7 @@ Each is an optional override: set it on the page, a container or one Menubar. Th
 | `--menubar-item-text` | `fg` | A menu's name (4.5:1 on bg, on the hover and on the open background). |
 | `--menubar-item-bg-hover` | `fill-secondary` | A menu name's background under the pointer. |
 | `--menubar-item-bg-pressed` | `fill` | Its background while held down, one step past hover. |
-| `--menubar-item-bg-open` | `fill` | The background of the name whose menu is open. |
+| `--menubar-item-bg-open` | `fill-secondary` | The name whose menu is open: the hover fill, kept while it's open. |
 | `--menubar-focus-ring` | `fg-accent` | The focus ring around a menu's name (3:1 on bg). |
 | `--menubar-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--menubar-item-radius` | `radius-control` | A menu name's corners (6px). |

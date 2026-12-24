@@ -45,7 +45,7 @@
   .srp-sortable-list__handle { position: relative; isolation: isolate; }
   .srp-sortable-list__handle::after { --srp-under: calc(var(--z-10) * -1); --srp-reach-block: min(var(--spacing-0), calc((100% - var(--spacing-11)) / 2)); content: ""; position: absolute; z-index: var(--srp-under); inset-block: var(--srp-reach-block); inset-inline: var(--spacing-0); }
 }
-.srp-sortable-list__item:where([data-dragging]) .srp-sortable-list__handle { cursor: var(--cursor-grabbing); color: var(--sortable-list-handle-active, var(--fg)); }
+.srp-sortable-list__item:where([data-dragging]) .srp-sortable-list__handle { color: var(--sortable-list-handle-active, var(--fg)); }
 /* Picked up, the whole row can be dragged, by touch too. */
 .srp-sortable-list__item:where([data-dragging]) { touch-action: none; }
 @media (hover: hover) { .srp-sortable-list__handle:hover { color: var(--sortable-list-handle-active, var(--fg)); background: var(--sortable-list-handle-bg-hover, var(--fill-secondary)); } }
@@ -54,7 +54,11 @@
 @media (prefers-reduced-motion: reduce) { .srp-sortable-list__handle { transition: none; } }
 .srp-sortable-list__handle:active { background: var(--sortable-list-handle-bg-pressed, var(--fill)); color: var(--sortable-list-handle-active, var(--fg)); }
 .srp-sortable-list__handle:focus-visible { outline: var(--focus-ring-width) solid var(--sortable-list-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
-.srp-sortable-list--sorting { cursor: var(--cursor-grabbing); -webkit-user-select: none; user-select: none; }
+.srp-sortable-list--sorting { -webkit-user-select: none; user-select: none; }
+/* dragFrom="item": the whole row can be taken by the mouse. The closed hand is only for a row the pointer carries: one
+   picked up with a click or the keyboard isn't in anyone's hand. */
+.srp-sortable-list[data-drag-from="item"] .srp-sortable-list__item { cursor: var(--cursor-grab); }
+.srp-sortable-list[data-carrying], .srp-sortable-list[data-carrying] :is(.srp-sortable-list__item, .srp-sortable-list__handle) { cursor: var(--cursor-grabbing); }
 .srp-sortable-list__content { flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }   /* a long word wraps inside its row (RF1) */
 @media (prefers-reduced-motion: reduce) { .srp-sortable-list__item { transition: none; } }
 @media (forced-colors: active) { .srp-sortable-list__item:where([data-dragging]) { outline: var(--outline-width-2) solid Highlight; } }

@@ -38,6 +38,7 @@ interface KanbanProps<T> extends Omit<React.HTMLAttributes<HTMLDivElement>, "chi
         dragging: boolean;
     }) => React.ReactNode;
     onMove: (columns: KanbanColumn<T>[], move: KanbanMove<T>) => void;
+    dragFrom?: "handle" | "item" | undefined;
     headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined;
     disabled?: boolean | undefined;
     loading?: boolean | undefined;

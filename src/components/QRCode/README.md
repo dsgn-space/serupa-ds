@@ -83,6 +83,7 @@ Each is an optional override: set it on the page, a container or one QRCode. The
 | `--qr-code-status-bg` | `bg-raised` | Behind a status, where the faded code shows through. |
 | `--qr-code-status-text` | `fg` | A status message over the faded code (4.5:1). |
 | `--qr-code-scanned-icon` | `fg-success` | The check beside "Scanned". |
+| `--qr-code-refresh-bg` | `bg-raised` | The refresh button's background: solid, so the faded code never shows through. |
 | `--qr-code-radius` | `radius-inner` | The corners, kept small: the quiet zone is part of the code. |
 | `--qr-code-size-sm` | `spacing-24` | size="sm", quiet zone included (96px): a code beside text, for a short URL. |
 | `--qr-code-size-md` | `spacing-40` | size="md", the default (160px). |

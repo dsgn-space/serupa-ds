@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, contrast, css, color } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, css, color, fillOf } from '../../../tools/test/vitest/helpers';
 import { QRCode } from './QRCode';
 import { encodeQR } from './encode';
 import { SerupaProvider } from '../../internal/provider';
@@ -140,4 +140,12 @@ describe('QRCode', () => {
     </SerupaProvider>);
     expect(el('i').textContent).toBe('Kode kedaluwarsaMinta kode baru');
   });
+});
+
+test('the Refresh button of an expired code is solid, hovered too, so the faded code never shows through it', async () => {
+  await render(<QRCode id="solid" value="a" label="a" status="expired" onRefresh={() => {}} />);
+  const b = el('solid').querySelector('button')!, alpha = () => /, ?([\d.]+)\)$/.exec(fillOf(b).replace(/^rgb\(.*/, 'rgba(0, 0, 0, 1)'))![1];
+  expect(alpha()).toBe('1');
+  await userEvent.hover(b);
+  expect(alpha()).toBe('1');
 });

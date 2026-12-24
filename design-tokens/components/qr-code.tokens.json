@@ -51,6 +51,16 @@
             "cssVar": "--qr-code-scanned-icon"
           }
         }
+      },
+      "--qr-code-refresh-bg": {
+        "$type": "color",
+        "$value": "{color.bg-raised}",
+        "$description": "The refresh button's background: solid, so the faded code never shows through.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--qr-code-refresh-bg"
+          }
+        }
       }
     },
     "radius": {

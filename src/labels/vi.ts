@@ -380,6 +380,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: 'Ngày',
   dateFieldMonth: 'Tháng',
   dateFieldYear: 'Năm',
+  dateFieldPlaceholders: 'DD MM YYYY',
+  dateFieldHint: (parts, example) => `${parts}. Ví dụ: ${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `Ngày phải từ ${n(1)} đến ${n(31)}`,
     month: `Tháng phải từ ${n(1)} đến ${n(12)}`,

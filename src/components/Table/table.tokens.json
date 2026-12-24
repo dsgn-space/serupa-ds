@@ -72,20 +72,10 @@
           }
         }
       },
-      "avatar-bg-shaded": {
-        "$type": "color",
-        "$value": "{color.fill}",
-        "$description": "An Avatar's fill in a hovered, striped or selected row: one step up, since `fill-secondary`, its usual fill, is the same as the shade.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--table-avatar-bg-shaded"
-          }
-        }
-      },
       "row-bg-hover": {
         "$type": "color",
         "$value": "{color.fill-secondary}",
-        "$description": "A body row on hover (muted text keeps 4.5:1).",
+        "$description": "A body row on hover, striped or not (muted text keeps 4.5:1).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--table-row-bg-hover"
@@ -115,7 +105,7 @@
       "row-bg-selected": {
         "$type": "color",
         "$value": "{color.accent-subtle}",
-        "$description": "A selected row's background: the accent tint, as every other selection.",
+        "$description": "A selected row's background: the accent tint, as every other selection. Laid once more under the pointer, twice more in a held link row.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--table-row-bg-selected"
@@ -135,7 +125,7 @@
       "focus-ring": {
         "$type": "color",
         "$value": "{color.fg-accent}",
-        "$description": "The keyboard focus ring (sort buttons, a scrolling table).",
+        "$description": "The keyboard focus ring (sort buttons, a scrolling table, a linked row).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--table-focus-ring"
@@ -175,10 +165,30 @@
       "resize-active": {
         "$type": "color",
         "$value": "{color.fg-accent}",
-        "$description": "A column's resize handle on hover, while dragged and on focus.",
+        "$description": "A column's resize line on hover, while dragged and on focus.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--table-resize-active"
+          }
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.fg-accent}",
+        "$description": "A linked row's name, underlined under the pointer.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--table-link"
+          }
+        }
+      },
+      "link-on-tint": {
+        "$type": "color",
+        "$value": "{color.fg}",
+        "$description": "The name in a selected row under the pointer and in a held row, whose fills are too strong for the brand color.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--table-link-on-tint"
           }
         }
       }
@@ -198,21 +208,11 @@
     "opacity": {
       "pin-shade": {
         "$type": "number",
-        "$value": 0.14,
-        "$description": "How strong that shade starts, before it fades out over 12px.",
+        "$value": 0.12,
+        "$description": "How strong that shade starts before it fades out: as strong as a sticky header's shadow.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--table-pin-shade"
-          }
-        }
-      },
-      "pin-shade-dark": {
-        "$type": "number",
-        "$value": 0.5,
-        "$description": "The same in a dark theme, where a shade has to be stronger to show.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--table-pin-shade-dark"
           }
         }
       }
@@ -240,8 +240,8 @@
       },
       "action-bar-weight": {
         "$type": "fontWeight",
-        "$value": "{typography.font-semibold}",
-        "$description": "TableActionBar's count.",
+        "$value": "{typography.font-normal}",
+        "$description": "TableActionBar's count: regular, as the buttons beside it stand out on their own.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--table-action-bar-weight"
@@ -297,6 +297,26 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--table-action-bar-top"
+          }
+        }
+      },
+      "pin-shade-width": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-1}",
+        "$description": "How far that shade reaches (4px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--table-pin-shade-width"
+          }
+        }
+      },
+      "resize-height": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-4}",
+        "$description": "A resize handle's line: about as tall as the header's text (16px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--table-resize-height"
           }
         }
       }

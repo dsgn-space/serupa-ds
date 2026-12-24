@@ -93,7 +93,7 @@ function States(args: ListProps) {
       <div className="flex gap-2">
         <SegmentedControl aria-label="State" size="sm" value={state} onValueChange={setState} options={(['loading', 'loaded', 'empty', 'failed'] as const).map((s) => ({ value: s, label: s.charAt(0).toUpperCase() + s.slice(1) }))} />
       </div>
-      {state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" onClick={() => setState('loading')}>Retry</Button>}>Members didn't load. Check your connection and try again.</Alert>
+      {state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={() => setState('loading')}>Retry</Button>}>Members didn't load. Check your connection and try again.</Alert>
         : state === 'empty' ? <EmptyState size="sm" title="No members yet" description="Invite people to work on this project with you." />
         : state === 'loaded' ? <Members {...args} />
         : <List {...args} loading><ListLoadingItems rows={4} showDescription leading="sm" label="Loading members" /></List>}

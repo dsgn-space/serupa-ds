@@ -125,7 +125,7 @@ Each is an optional override: set it on the page, a container or one CascadeSele
 | --- | --- | --- |
 | `--cascade-select-bg` | `fill-quaternary` | The button's background. |
 | `--cascade-select-text` | `fg` | The chosen path and the options (4.5:1). |
-| `--cascade-select-placeholder` | `fg-secondary` | The placeholder (4.5:1 on bg). |
+| `--cascade-select-placeholder` | `fg-tertiary` | The placeholder: a step back from a value, as in Input (3:1 or more). |
 | `--cascade-select-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-tertiary` is under 4.5:1 on the read-only fill. |
 | `--cascade-select-border` | `border` | The button's outline: a soft line by design, under 3:1 as a field's border is. |
 | `--cascade-select-border-hover` | `border-strong` | The border under the pointer: a step past border. An invalid field keeps its danger border. |
@@ -134,16 +134,17 @@ Each is an optional override: set it on the page, a container or one CascadeSele
 | `--cascade-select-icon` | `fg-tertiary` | The chevron (3:1). |
 | `--cascade-select-muted` | `fg-secondary` | Level names, notes and the children chevrons (4.5:1 on the panel). |
 | `--cascade-select-check` | `fg-accent` | The chosen last step's check (3:1). |
-| `--cascade-select-focus-ring` | `fg-accent` | The ring around the focused button, column or option. |
+| `--cascade-select-focus-ring` | `fg-accent` | The ring around the focused button, and around a column with nothing to pick. |
 | `--cascade-select-panel-bg` | `bg-raised` | The panel's background. |
 | `--cascade-select-panel-border` | `separator` | The panel's outline. |
 | `--cascade-select-divider` | `separator` | The line between columns. |
-| `--cascade-select-option-hover` | `fill-secondary` | An option under the pointer, as Combobox's and Menu's. |
-| `--cascade-select-option-bg-pressed` | `fill` | An option's background while it's held down, one step past hover. |
-| `--cascade-select-option-on` | `accent-subtle` | The highlighted option in each column. |
-| `--cascade-select-option-indicator` | `fg-accent` | The bar at the start of each option on the chosen path, shown only with more contrast, as in menus (3:1 on option-on). |
+| `--cascade-select-option-hover` | `fill-secondary` | The option being looked at: under the pointer, with focus, or open with its children beside it. |
+| `--cascade-select-option-bg-pressed` | `fill` | An option's background while it's held down, one step past hover; a chosen one deepens its tint instead. |
+| `--cascade-select-option-on` | `accent-subtle` | The chosen path, one option in each column until another is chosen. Laid once more under the pointer or with focus, twice more held down. |
+| `--cascade-select-option-indicator` | `fg` | The bar at the start of each option on the chosen path, shown only with more contrast, as in menus (3:1 on option-on). |
 | `--cascade-select-border-disabled` | `border` | Disabled: the edge. |
 | `--cascade-select-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--cascade-select-option-indicator-open` | `fg` | The bar at the start of an option with focus or open but not chosen, shown only with more contrast. |
 
 **Radius**
 

@@ -61,6 +61,16 @@
             "cssVar": "--image-edge"
           }
         }
+      },
+      "remove-bg": {
+        "$type": "color",
+        "$value": "{color.bg-raised}",
+        "$description": "The remove button's background: solid, so the picture never shows through.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--image-remove-bg"
+          }
+        }
       }
     },
     "border": {

@@ -33,6 +33,8 @@ const KNOWN = new Map<string, string>([
   ['Navbar/MenusSmallScreen', 'folds to fit'],
   ['Navbar/Overflow', 'folds to fit'],
   ['Navbar/DontEveryPage', 'folds to fit'],
+  // Open from the start, its Show less moves up to the end of the last line once that is measured, as it was wrapped.
+  ['ShowMore/Expanded', 'joins the last line'],
   // Drops page numbers one by one until the row fits.
   ['Pagination/Overflow', 'cuts to fit'],
   // Opens its months after it mounts, as a click on the heading would, to show them.

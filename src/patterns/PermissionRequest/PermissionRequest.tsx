@@ -91,7 +91,7 @@ export function PermissionRequest({ initial = 'before', request = demo, onAnswer
               </div>
             ) : step === 'denied' ? (
               <Alert tone="warning" title="Your browser is blocking the camera"
-                actions={<Button variant="secondary" onClick={ask}>Try again</Button>}>
+                actions={<Button variant="outline" onClick={ask}>Try again</Button>}>
                 To use it, allow the camera for this site in your browser’s site settings (the icon beside the address), then try again. You can still join with audio only.
               </Alert>
             ) : step === 'unsupported' ? (

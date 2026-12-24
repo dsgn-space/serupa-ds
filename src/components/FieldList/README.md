@@ -45,8 +45,8 @@ Drawn from the `Errors` story.
 2. **Row** (`.srp-field-list__row`): one item, a group named by `itemLabel`.
 3. **Fields** (`.srp-field-list__fields`): the row's fields, side by side, wrapping in a narrow column.
 4. **Remove** (`.srp-field-list__remove`): takes the row away; hidden at `min`.
-5. **Row error** (`.srp-field-list__row-error`): what's wrong with that row.
-6. **List error** (`.srp-field-list__error`): what's wrong with the list as a whole.
+5. **Field error** (`.srp-field__error`): what's wrong with one field, under it.
+6. **List error** (`.srp-field-list__error`): what's wrong with the list as a whole, under the legend.
 7. **Add** (`.srp-field-list__add`): adds a row at the end; at `max`, the limit shows beside it.
 
 ## Usage
@@ -56,7 +56,17 @@ Drawn from the `Errors` story.
 - Set `min` when the form needs at least that many: the list starts with `min` empty rows, and Remove is hidden while it has no more. Set `max` when there is a limit: Add then says why it does nothing ("Limit reached: 5.").
 - Give each row's fields a `Field` with a visible label. Rows can repeat the same labels: the row's name tells them apart for screen readers.
 - Pass `name` for a plain form submit: `name("number")` in a row gives `phones[1].number`.
-- Show an error by row with `errors` (the row's place to its message), and one for the whole list with `error` ("Add a mobile number"). A row's error reaches its fields as `error` in the render function, to mark them invalid.
+- Put an error under the field it's about: name the field in the row's `errors` entry, and hand it to that Field with `errorFor`:
+
+  ```tsx
+  <FieldList errors={[undefined, { number: "Enter a number with its area code" }]} …>
+    {(row, { name, update, errorFor }) => (
+      <Field label="Number" error={errorFor("number")}>…</Field>
+    )}
+  </FieldList>
+  ```
+
+- An `errors` entry that's only words is about the whole row ("This phone is already in the list"): it shows under the row, and reaches its fields as `error`, to mark them invalid. `error` is about the whole list ("Add a mobile number"), and shows under the legend.
 - `reorderable` puts a handle on each row when the order matters, such as the stops of a trip. Leave it off otherwise.
 
 ### Do and don't
@@ -81,7 +91,7 @@ Drawn from the `Errors` story.
 | `label` | `ReactNode` | | The legend: the list's name |
 | `hint` | `ReactNode` | none | Under the legend. The list's `error` takes its place while there is one |
 | `itemLabel` | `(index) => string` | | Each row's name from its place, counted from 0 |
-| `children` | `(row, { index, label, name, update, error }) => ReactNode` | | One row's fields. `name(field)` gives its native name, `update(next)` changes the row (a value, or a function of the current one), `error` is the row's error |
+| `children` | `(row, { index, label, name, update, error, errorFor }) => ReactNode` | | One row's fields. `name(field)` gives its native name, `update(next)` changes the row (a value, or a function of the current one), `errorFor(field)` is one field's error, `error` the whole row's |
 | `newItem` | `() => T` | | The value of a row people add |
 | `addLabel` | `string` | | The Add button's words |
 | `value` / `defaultValue` | `T[]` | `min` new rows | The rows, controlled or to start with |
@@ -89,8 +99,8 @@ Drawn from the `Errors` story.
 | `min` | number | `0` | The fewest rows: Remove is hidden while it has this many |
 | `max` | number | none | The most rows: Add then does nothing and says why |
 | `name` | `string` | none | The start of each field's native name (`phones[0].number`) |
-| `error` | `ReactNode` | none | An error for the whole list, under the rows. It takes the hint's place while it shows, so say again what the hint asked for |
-| `errors` | `ReactNode[]` | none | An error for each row, by place |
+| `error` | `ReactNode` | none | An error for the whole list, under the legend. It takes the hint's place while it shows, so say again what the hint asked for |
+| `errors` | `(ReactNode \| Record<string, ReactNode>)[]` | none | An error for each row, by place: `{ number: "…" }` names the field it's about, words alone are about the whole row |
 | `reorderable` | boolean | `false` | A handle on each row puts the rows in order ([SortableList](../SortableList/README.md)) |
 | `disabled` | boolean | `false` | Disables every field, Remove and Add |
 

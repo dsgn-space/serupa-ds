@@ -77,7 +77,7 @@ const [picked, setPicked] = React.useState<string[]>([]);
 - **Failed:** in place of the List, a danger `Alert` that says what didn't load and offers Retry in `actions`. It's `role="alert"`, so the failure is heard as it appears. On Retry, go back to loading.
 
 ```tsx
-{state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" onClick={load}>Retry</Button>}>Members didn't load.</Alert>
+{state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={load}>Retry</Button>}>Members didn't load.</Alert>
   : state === 'loaded' && !members.length ? <EmptyState size="sm" title="No members yet" />
   : <List aria-label="Members" loading={state === 'loading'}>
       {state === 'loading' ? <ListLoadingItems rows={4} showDescription leading="sm" label="Loading members" />
@@ -218,7 +218,6 @@ Each is an optional override: set it on the page, a container or one list. The l
 | `--list-bg` | `bg-raised` | The background of variant="card". |
 | `--list-title-color` | `fg` | An item's title. |
 | `--list-description-color` | `fg-secondary` | An item's description (4.5:1 on bg and bg-hover). |
-| `--list-avatar-bg-shaded` | `fill` | An Avatar's fill in a hovered or selected item: one step up, since `fill-secondary`, its usual fill, is the same as the shade. |
 | `--list-bg-hover` | `fill-secondary` | A link or button item on hover. |
 | `--list-bg-selected` | `accent-subtle` | A selected item's background: the accent tint, as every other selection. |
 | `--list-bg-pressed` | `fill` | A link or button item while it's pressed (not while its trailing action is), one step past hover. |

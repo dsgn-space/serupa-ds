@@ -4,7 +4,7 @@ import { render } from 'vitest-browser-react';
 import { renderToString } from 'react-dom/server';
 import { hydrateRoot } from 'react-dom/client';
 import { userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, keepMotion } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, keepMotion, fillOf, press } from '../../../tools/test/vitest/helpers';
 import { Image, type ImageProps } from './Image';
 
 const PIC = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect width="400" height="200" fill="#3b82f6"/></svg>');
@@ -432,4 +432,13 @@ describe('Image loading motion', () => {
     } finally { document.documentElement.removeAttribute('data-theme'); }
     expect(img('ec').outlineStyle).toBe('none');
   });
+});
+
+test('the × stays solid under the pointer and when held, so the picture never shows through it', async () => {
+  await render(<Pic id="solid" src={PIC} alt="Harbor" onRemove={() => {}} />);
+  const x = frame('solid').querySelector<HTMLElement>(REMOVE)!, alpha = () => /, ?([\d.]+)\)$/.exec(fillOf(x).replace(/^rgb\(.*/, 'rgba(0, 0, 0, 1)'))![1];
+  await userEvent.hover(x);
+  await finished();
+  expect(alpha()).toBe('1');
+  expect(await press(x, alpha)).toBe('1');
 });

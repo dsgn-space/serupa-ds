@@ -14,8 +14,8 @@
       },
       "placeholder": {
         "$type": "color",
-        "$value": "{color.fg-secondary}",
-        "$description": "The placeholder when the text is empty.",
+        "$value": "{color.fg-tertiary}",
+        "$description": "The placeholder: a step back from a value, as in Input (3:1 or more).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--inline-edit-placeholder"

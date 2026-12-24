@@ -379,6 +379,8 @@ export const labels: SerupaLabels = {
   dateFieldDay: '日',
   dateFieldMonth: '月',
   dateFieldYear: '年',
+  dateFieldPlaceholders: '日 月 年',
+  dateFieldHint: (parts, example) => `${parts.replaceAll(', ', '、')}。例如：${example}`,
   dateFieldError: (what, detail, days) => ({
     day: `日应在 ${n(1)} 到 ${n(31)} 之间`,
     month: `月应在 ${n(1)} 到 ${n(12)} 之间`,

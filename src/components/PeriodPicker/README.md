@@ -120,7 +120,7 @@ Each is an optional override: set it on the page, a container or one PeriodPicke
 | --- | --- | --- |
 | `--period-picker-bg` | `fill-quaternary` | The button's background. |
 | `--period-picker-text` | `fg` | The chosen period on the button, and the popup's text (4.5:1 on both backgrounds). |
-| `--period-picker-placeholder` | `fg-secondary` | The placeholder on the button. |
+| `--period-picker-placeholder` | `fg-tertiary` | The placeholder: a step back from a value, as in Input (3:1 or more). |
 | `--period-picker-placeholder-readonly` | `fg-secondary` | Gray text in a read-only field (the placeholder, an affix, a count): `fg-secondary`, since `fg-tertiary` is under 4.5:1 on the read-only fill. |
 | `--period-picker-border` | `border` | The button's outline: a soft line by design, under 3:1 as a field's border is. |
 | `--period-picker-border-hover` | `border-strong` | The border under the pointer: a step past border. An invalid field keeps its danger border. |

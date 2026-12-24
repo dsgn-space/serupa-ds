@@ -15,9 +15,9 @@ const BOARD: KanbanColumn<Task>[] = [
 ];
 
 const Card = (t: Task) => <div className="flex flex-col items-start gap-1"><span>{t.title}</span>{t.tag ? <Badge tone={t.tag === 'Bug' ? 'danger' : 'info'}>{t.tag}</Badge> : null}</div>;
-function Board(props: { columns?: KanbanColumn<Task>[]; disabled?: boolean; width?: number }) {
+function Board(props: { columns?: KanbanColumn<Task>[]; disabled?: boolean; width?: number; dragFrom?: 'handle' | 'item' }) {
   const [cols, setCols] = React.useState(props.columns || BOARD);
-  return <div style={{ maxWidth: props.width }}><Kanban aria-label="Sprint 42" columns={cols} getKey={(t) => t.id} getLabel={(t) => t.title} renderCard={Card} onMove={setCols} disabled={props.disabled} /></div>;
+  return <div style={{ maxWidth: props.width }}><Kanban aria-label="Sprint 42" columns={cols} getKey={(t) => t.id} getLabel={(t) => t.title} renderCard={Card} onMove={setCols} disabled={props.disabled} dragFrom={props.dragFrom || 'item'} /></div>;
 }
 
 const meta = {
@@ -33,6 +33,8 @@ export const Playground: Story = { render: () => <Board /> };
 export const Default: Story = { render: () => <Board /> };
 // Narrower than the board: it scrolls sideways in its own box.
 export const Narrow: Story = { render: () => <Board width={420} /> };
+/** dragFrom="handle", the default: only the handle drags, so the words on a card can be selected. */
+export const DragFromHandle: Story = { name: 'Drag from the handle', render: () => <Board dragFrom="handle" /> };
 export const Disabled: Story = { render: () => <Board disabled /> };
 export const HeadingLevel: Story = { name: 'Heading level', render: () => <Kanban aria-label="Board" headingLevel={2} columns={BOARD.slice(0, 2)} getKey={(t) => t.id} getLabel={(t) => t.title} renderCard={Card} onMove={() => {}} /> };
 // The stress story (G14): long titles and words, many cards in a column.
@@ -61,7 +63,7 @@ function States() {
     <div className="grid gap-3">
       <SegmentedControl aria-label="State" size="sm" value={state} onValueChange={setState}
         options={[{ value: 'loading', label: 'Loading' }, { value: 'loaded', label: 'Loaded' }, { value: 'failed', label: 'Failed' }]} />
-      {state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" onClick={() => setState('loading')}>Retry</Button>}>The board didn't load. Check your connection and try again.</Alert>
+      {state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={() => setState('loading')}>Retry</Button>}>The board didn't load. Check your connection and try again.</Alert>
         : state === 'loaded' ? <Board />
         : <Kanban aria-label="Sprint 42" loading loadingLabel="Loading tasks" columns={BOARD.map((c) => ({ ...c, items: [] }))} getKey={(t) => t.id} getLabel={(t) => t.title} renderCard={Card} onMove={() => {}} />}
     </div>

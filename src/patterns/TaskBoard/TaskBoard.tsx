@@ -181,7 +181,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
               {!loading && over.length ? (
                 <Alert tone="warning" role="status" title={over.join(' ')}>Finish or move a task before starting another.</Alert>
               ) : null}
-              <Kanban aria-label={title} headingLevel={2} loading={loading} loadingLabel="Loading tasks"
+              <Kanban aria-label={title} headingLevel={2} dragFrom="item" loading={loading} loadingLabel="Loading tasks"
                 columns={loading ? columns.map((c) => ({ ...c, items: [] })) : columns}
                 getKey={(t) => t.id} getLabel={(t) => t.title} renderCard={card} onMove={move} />
             </>}

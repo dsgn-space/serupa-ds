@@ -59,9 +59,9 @@
           0.4784
         ],
         "hex": "#71717a",
-        "alpha": 0.122
+        "alpha": 0.102
       },
-      "$description": "Alias. The hover layer, and quiet fills: IconTile, Avatar's fallback, a disabled control's background. zinc-500 at 12% in light (between zinc-100 and zinc-200 on white, as Apple's tertiary fill) and 28% in dark (about zinc-800 on the page).",
+      "$description": "Alias. The hover layer, and quiet fills: IconTile, Avatar's fallback, a disabled control's background. zinc-500 at 10% in light (zinc-100, a shade darker, on white) and 28% in dark (about zinc-800 on the page).",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--fill-secondary"

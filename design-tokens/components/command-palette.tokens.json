@@ -71,6 +71,16 @@
             "cssVar": "--command-palette-text-disabled"
           }
         }
+      },
+      "--command-palette-placeholder": {
+        "$type": "color",
+        "$value": "{color.fg-tertiary}",
+        "$description": "The search field's placeholder: a step back from what's typed, as in Input (3:1 or more).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--command-palette-placeholder"
+          }
+        }
       }
     },
     "spacing": {
