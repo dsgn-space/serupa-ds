@@ -306,6 +306,6 @@ test('in a box narrower than a full week, such as a card on a phone, the months 
 
 test('a thin line stands between the days and what is selected, with the same space on both sides', async () => {
   await render(<RangeCalendar aria-label="Dates" locale="en-US" defaultValue={{ start: new Date(2025, 2, 10), end: new Date(2025, 2, 14) }} />);
-  const s = css(document.querySelector('.srp-range-calendar__status'));
+  const s = css(document.querySelector('[data-component="range-calendar"] > p[aria-live]'));
   expect([s.borderTopWidth, s.borderTopStyle, s.borderTopColor, s.marginTop === s.paddingTop]).toEqual(['1px', 'solid', color('var(--border-subtle)'), true]);
 });

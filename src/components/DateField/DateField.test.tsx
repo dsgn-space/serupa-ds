@@ -10,6 +10,8 @@ import { Field } from '../Field/Field';
 import { DateField, type DateFieldChangeDetails } from './DateField';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
+// The line under the boxes: their order and an example.
+const line = (root: Element) => root.querySelector('[id$="-hint"]')!;
 const boxes = (root: Element) => [...root.querySelectorAll<HTMLInputElement>('input:not([type=hidden])')];
 const box = (name: string) => page.getByRole('textbox', { name }).element() as HTMLInputElement;
 
@@ -264,7 +266,7 @@ describe('DateField', () => {
 
   test('the line under its boxes reads 4.5:1 on the surface in every theme', async () => {
     await render(<div id="s" style={{ background: 'var(--bg-raised)' }}><DateField aria-label="Date" /></div>);
-    const hint = el('s').querySelector('.srp-date-field__hint')!;
+    const hint = line(el('s'));
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       expect(contrast(css(hint).color, css(el('s')).backgroundColor), th).toBeGreaterThanOrEqual(4.5);
@@ -279,19 +281,21 @@ describe('DateField', () => {
   });
 
   test('each box says what it takes while it is empty, and a line under them says their order and an example, in the language and order it has', async () => {
-    const shown = () => [...boxes(el('d')).map((b) => b.placeholder), el('d').querySelector('.srp-date-field__hint')!.textContent.replaceAll('\u00a0', ' ')];
+    const shown = () => [...boxes(el('d')).map((b) => b.placeholder), line(el('d')).textContent.replaceAll('\u00a0', ' ')];
     const { rerender } = await render(<SerupaProvider locale="en-GB"><DateField id="d" aria-label="Date" /></SerupaProvider>);
     expect(shown()).toEqual(['DD', 'MM', 'YYYY', 'Day, month, year. For example, 27 3 2007']);
     expect(el('d').querySelector('label')).toBe(null);   // nothing written over the boxes
     expect(getComputedStyle(boxes(el('d'))[0]!, '::placeholder').color).toBe(color('var(--fg-tertiary)'));
-    const at = [...el('d').querySelectorAll('.srp-date-field__part')].map((b) => b.getBoundingClientRect());
+    const at = boxes(el('d')).map((b) => b.closest('[data-component="input"]')!.getBoundingClientRect());
     expect(at[1]!.left - at[0]!.right).toBe(8);
     await rerender(<SerupaProvider locale="en-US"><DateField id="d" aria-label="Date" /></SerupaProvider>);
+    expect(shown()).toEqual(['MM', 'DD', 'YYYY', 'Month, day, year. For example, 3 27 2007']);
+    await rerender(<SerupaProvider locale="en-GB"><DateField id="d" aria-label="Date" order="mdy" /></SerupaProvider>);
     expect(shown()).toEqual(['MM', 'DD', 'YYYY', 'Month, day, year. For example, 3 27 2007']);
     await rerender(<SerupaProvider locale="de" labels={deLabels}><DateField id="d" aria-label="Datum" /></SerupaProvider>);
     expect(shown()).toEqual(['TT', 'MM', 'JJJJ', 'Tag, Monat, Jahr. Zum Beispiel 27 3 2007']);
     await rerender(<SerupaProvider locale="id-ID" labels={idLabels}><DateField id="d" aria-label="Tanggal" monthInput="select" /></SerupaProvider>);
-    expect(el('d').querySelector('.srp-date-field__hint')!.textContent.replaceAll('\u00a0', ' ')).toBe('Tanggal, bulan, tahun. Contoh: 27 Maret 2007');
+    expect(line(el('d')).textContent.replaceAll('\u00a0', ' ')).toBe('Tanggal, bulan, tahun. Contoh: 27 Maret 2007');
     await expect.element(page.getByRole('group', { name: 'Tanggal' })).toHaveAccessibleDescription(/27.Maret.2007/);
   });
 

@@ -93,7 +93,7 @@ type Task = { id: string; title: string };
 | ↑ ↓ | Moves the picked-up card within its column |
 | ← → | Moves it to the column before or after (mirrored right to left) |
 | Home, End | To the top or bottom of its column |
-| Tab, or a click elsewhere | Drops it where it stands and goes on |
+| Tab (with one picked up) | Drops it where it stands and goes on, as a click elsewhere does |
 | Escape | Puts it back where it was |
 
 ## Props

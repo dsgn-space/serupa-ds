@@ -70,7 +70,7 @@ describe('a chosen item: its tint gets stronger on hover and again when held', (
       await expect.poll(() => document.querySelectorAll('[role=option][aria-selected=true]').length).toBe(1);
       const o = q('[role=option][aria-selected=true]');
       await expect.poll(() => getComputedStyle(o).backgroundColor).toBe(color('var(--accent-subtle)'));
-      expect(o.querySelector('.srp-icon')).not.toBe(null);
+      expect(o.querySelector('svg')).not.toBe(null);
       await userEvent.hover(o);
       await expect.poll(() => fillOf(o)).toBe(tinted(2));
     });

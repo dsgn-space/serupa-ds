@@ -74,7 +74,7 @@ Drawn from the `Horizontal` story.
 | Space / Enter | On a handle, picks the row up; again, drops it where it is |
 | Up / Left, Down / Right | Moves the picked-up row one place, announcing where it is |
 | Home / End | Moves it to the top or the bottom |
-| Tab, or a click elsewhere | Drops it where it stands and goes on |
+| Tab (with one picked up) | Drops it where it stands and goes on, as a click elsewhere does |
 | Escape | Puts it back where it was |
 
 ## Props

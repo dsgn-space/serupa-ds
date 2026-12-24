@@ -1,6 +1,6 @@
 // Hover on touch screens: a phone keeps :hover on the last element tapped, so a hover color would stay on a tapped
 // Button ("still selected"). On an emulated phone (touch, no hover) a tapped Button, Checkbox and Tab go back to their
-// resting colors; with a mouse, hover still tints them.
+// resting colors; with a mouse, hover still tints them (a secondary Button's hover is a layer over its own fill).
 //   node tools/test/touch-hover.mjs
 import { writePage, browser, cleanup, report, done } from './lib.mjs';
 
@@ -16,7 +16,7 @@ const R = [];
 const t = (name, ok, detail) => R.push({ name, ok: !!ok, detail });
 const b = await browser();
 const url = writePage('touch-hover.html', APP, { react: true });
-const bg = (p, id) => p.evaluate((i) => getComputedStyle(document.getElementById(i)).backgroundColor, id);
+const bg = (p, id) => p.evaluate((i) => { const s = getComputedStyle(document.getElementById(i)); return s.backgroundColor + ' ' + s.backgroundImage; }, id);
 
 for (const touch of [true, false]) {
   const ctx = await b.newContext(touch ? { hasTouch: true, isMobile: b.browserType().name() !== 'firefox' } : {});

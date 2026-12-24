@@ -44,7 +44,7 @@ describe('type pairs', () => {
       <TableActionBar count={2} />
     </>);
     for (const t of ['Apples', '2 selected']) expect(lh(byText(t)), t).toBe(pair('sm'));
-    expect(lh(document.querySelector('.srp-date-field__hint')!)).toBe(pair('xs'));
+    expect(lh(document.querySelector('[data-component="date-field"] [id$="-hint"]')!)).toBe(pair('xs'));
   });
 
   test("Prose's h6 is Heading level 6's size", async () => {
