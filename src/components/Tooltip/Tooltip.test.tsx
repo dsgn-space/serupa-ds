@@ -476,4 +476,14 @@ describe('Tooltip: Gemini, 25 December (the kind of Sidebar BUG-009)', () => {
     const name = (id: string) => { const by = el(id).getAttribute('aria-labelledby'); return by ? document.getElementById(by)?.textContent : el(id).getAttribute('aria-label'); };
     expect([name('g-named'), name('g-bare')]).toEqual(['Inbox, 4 unread', 'Sent']);
   });
+
+  test('HUNT: focused from the keyboard, it stays shown when the pointer passes over the element and leaves', async () => {
+    await render(<div style={{ padding: '120px 200px' }}><Tooltip content="Save draft" openDelay={50}><button id="t">Save</button></Tooltip></div>);
+    await userEvent.keyboard('{Tab}');
+    expect([document.activeElement!.id, isOpen('t')]).toEqual(['t', true]);
+    await userEvent.hover(el('t'));
+    await away();
+    await new Promise((r) => setTimeout(r, hoverLeave + 200));
+    expect([document.activeElement!.id, isOpen('t')]).toEqual(['t', true]);
+  });
 });

@@ -649,3 +649,15 @@ test('disabled and readOnly together should not expose data-readonly', async () 
 });
 
 });
+
+describe('bug hunt s5', () => {
+  test('a Russian number whose own digits start with 8 (St Petersburg, +7 812) keeps them when its last digit is erased', async () => {
+    const got: string[] = [];
+    await render(<Wrap><PhoneInput id="p" aria-label="Phone" defaultValue="+78121234567" onValueChange={(v) => got.push(v)} /></Wrap>);
+    expect(field('p').value).toBe('812 123-45-67');
+    await userEvent.click(field('p'));
+    field('p').setSelectionRange(field('p').value.length, field('p').value.length);
+    await userEvent.keyboard('{Backspace}');
+    expect([field('p').value, got.at(-1)]).toEqual(['812 123-45-6', '+7812123456']);
+  });
+});

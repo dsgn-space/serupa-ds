@@ -474,4 +474,15 @@ describe('from the bug hunt of 19 December', () => {
     await r.rerender(<TableOfContents id="toc" title={false} items={items} />);
     expect([nav().querySelector('p'), nav().hasAttribute('aria-labelledby')]).toEqual([null, false]);
   });
+
+  test('HUNT: clicking the link to a heading with a non-Latin id ("Café", "日本") again adds no second history entry', async () => {
+    await render(<><main id="art2"><h2 id="café">Café</h2><p style={{ height: '900px' }}>…</p><h2 id="日本">日本</h2><p style={{ height: '900px' }}>…</p></main>
+      <div style={{ position: 'fixed', top: 0, right: 0 }}><TableOfContents id="toc" container="#art2" /></div></>);
+    await expect.poll(() => links().length).toBe(2);
+    await userEvent.click(page.getByRole('link', { name: '日本' }));
+    const after1 = history.length;
+    await userEvent.click(page.getByRole('link', { name: '日本' }));
+    await userEvent.click(page.getByRole('link', { name: '日本' }));
+    expect(history.length - after1).toBe(0);
+  });
 });

@@ -55,7 +55,7 @@ export interface PopoverProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
 // The panel is a <span>, typed as the <div> it lays out as (a popover in the top layer is fixed, so a block): its
 // trigger often sits in a line of text, and a <div> there ends the paragraph when the browser reads the server's HTML.
 const Panel = 'span' as 'div';
-const OWN = { trigger: 1, children: 1, title: 1, 'aria-label': 1, 'aria-labelledby': 1, headingLevel: 1, placement: 1, open: 1, defaultOpen: 1, onOpenChange: 1, sheet: 1, initialFocus: 1, finalFocus: 1, className: 1, style: 1, onKeyDown: 1, onBlur: 1 } as const;
+const OWN = { trigger: 1, children: 1, title: 1, 'aria-label': 1, 'aria-labelledby': 1, headingLevel: 1, placement: 1, open: 1, defaultOpen: 1, onOpenChange: 1, sheet: 1, initialFocus: 1, finalFocus: 1, className: 1, style: 1, onKeyDown: 1, onFocus: 1, onBlur: 1 } as const;
 // 'mobile': under the sm breakpoint, as Dialog's fullScreen="mobile" (Dialog.css).
 const NARROW = '(max-width: 639.98px)';
 const noSubscribe = () => () => {};
@@ -99,13 +99,19 @@ function PopoverRender({ ref, ...props }: PopoverProps & React.RefAttributes<HTM
     if (shownRef.current) { backWhenClosed.current = true; return; }
     goBack();
   }, [set, shownRef, goBack]);
+  // A controlled one the app closes (a Save button inside that sets open to false) with focus inside sends it back too.
+  // focusIn: focus went into the panel and hasn't moved anywhere else since (hiding the panel drops it to the page).
+  const wasOpen = React.useRef(open), focusIn = React.useRef(false);
   useIsoLayoutEffect(() => {
-    if (open || !backWhenClosed.current) return;
+    const was = wasOpen.current, asked = backWhenClosed.current, wasIn = focusIn.current;
+    wasOpen.current = open;
+    if (open || !was) return;
     backWhenClosed.current = false;
+    focusIn.current = false;
     // Only when focus was in the panel, or fell to the page as it closed: a close that came after focus moved
     // elsewhere leaves it there.
     const active = document.activeElement;
-    if (!active || active === document.body || !active.isConnected || (panelRef.current && panelRef.current.contains(active))) goBack();
+    if ((panelRef.current && active && panelRef.current.contains(active)) || ((asked || wasIn) && (!active || active === document.body || !active.isConnected))) goBack();
   }, [open, goBack]);
   const closeFromContent = React.useCallback(() => close('close', true), [close]);
   const focusFirst = props.initialFocus !== 'panel';
@@ -133,7 +139,9 @@ function PopoverRender({ ref, ...props }: PopoverProps & React.RefAttributes<HTM
     // initialFocus as a ref, when it points inside, wins over both.
     const pick = initialRef.current && initialRef.current.current;
     if (pick && panel.contains(pick)) { moveFocus(pick, how); if (activeIn(pick) === pick) return; }
-    const took = focusFirst && Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).some((el) => el.tabIndex >= 0 && (moveFocus(el, how), activeIn(el) === el));   // its own root's focus, in a shadow root too (GR60)
+    // An unchecked radio whose group has a checked one is skipped, as Tab skips it: focus lands on the checked one.
+    const passed = (el: HTMLElement) => el instanceof HTMLInputElement && el.type === 'radio' && !el.checked && !!el.name && !!panel.querySelector('input[type="radio"][name="' + CSS.escape(el.name) + '"]:checked');
+    const took = focusFirst && Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).some((el) => el.tabIndex >= 0 && !passed(el) && (moveFocus(el, how), activeIn(el) === el));   // its own root's focus, in a shadow root too (GR60)
     if (!took) moveFocus(panel, how);
   }, [open]);
 
@@ -148,6 +156,7 @@ function PopoverRender({ ref, ...props }: PopoverProps & React.RefAttributes<HTM
     const to = e.relatedTarget as Node | null;
     if (!to) return;
     if (panelRef.current && panelRef.current.contains(to)) return;
+    focusIn.current = false;
     if (triggerRef.current && triggerRef.current.contains(to)) return;
     close('blur', false);
   };
@@ -174,7 +183,7 @@ function PopoverRender({ ref, ...props }: PopoverProps & React.RefAttributes<HTM
       <Panel {...omit(props, OWN)} ref={mergedRef} id={id} role="dialog" tabIndex={-1} {...{ popover: 'manual' }} hidden={!open || undefined}
         aria-labelledby={titled ? id + '-title' : props['aria-labelledby']} aria-label={titled ? undefined : props['aria-label']}
         className={cn('srp-popover', sheet && 'srp-popover--sheet', props.className)} style={props.style} data-component="popover" data-state={open ? 'open' : 'closed'} data-instant={exit.instant ? '' : undefined}
-        inert={!open || undefined} onKeyDown={onKeyDown} onBlur={onBlur}>
+        inert={!open || undefined} onKeyDown={onKeyDown} onFocus={(e: React.FocusEvent<HTMLDivElement>) => { focusIn.current = true; if (props.onFocus) props.onFocus(e); }} onBlur={onBlur}>
         {open || exit.leaving ? <>
           {titled ? <H id={id + '-title'} className="srp-popover__title">{props.title}</H> : null}
           <span className="srp-popover__body">{content}</span>

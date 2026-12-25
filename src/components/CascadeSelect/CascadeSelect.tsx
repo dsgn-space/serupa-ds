@@ -287,10 +287,11 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
         {...{ popover: 'manual' }} hidden={!open || undefined} inert={!open || undefined} data-instant={exit.instant ? '' : undefined} className="srp-cascade-select__panel">
         {open || exit.leaving ? columns.map((column, c) => (
           <div key={c} className="srp-cascade-select__column" data-active={c === Math.min(col, columns.length - 1) ? '' : undefined}>
-            <div className="srp-cascade-select__level" id={base + '-level-' + c}>
+            <div className="srp-cascade-select__level">
               {c > 0 ? <button type="button" className="srp-cascade-select__back" tabIndex={-1} aria-label={L.cascadeBack}
                 onKeyDown={(e) => { if (e.key === 'Escape' && !isComposing(e)) { e.preventDefault(); e.stopPropagation(); close(true, 'escape'); } }} onClick={() => { setPath(path.slice(0, c)); setCol(c - 1); focusCol.current = c - 1; }}><Icon icon={icons.ChevronLeft} /></button> : null}
-              {labelFor(c)}
+              {/* The level's text alone names the listbox: the Back button beside it isn't part of the name. */}
+              <span id={base + '-level-' + c}>{labelFor(c)}</span>
             </div>
             {Array.isArray(column.options) ? (
               <div role="listbox" className="srp-cascade-select__list" aria-labelledby={base + '-level-' + c} tabIndex={stop(c, column.options) < 0 ? 0 : -1}

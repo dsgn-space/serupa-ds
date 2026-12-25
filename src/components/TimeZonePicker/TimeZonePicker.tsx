@@ -146,13 +146,14 @@ function TimeZonePickerRender({ ref, ...props }: TimeZonePickerProps & React.Ref
     }));
   }, [infos, byZone, mine, labels, dir]);
   // A typed offset ("+7", "07:00", "utc-5", "−3:30") finds the zones at it; anything else is looked for in the city,
-  // the zone's name and its IANA name.
+  // the zone's name and its IANA name. The offset's text only once it has a digit or a sign: every one starts "UTC",
+  // so "utc" alone would find them all.
   const filter = React.useCallback((o: { value: string; label: string }, text: string) => {
     const i = byZone.get(o.value), t = fold(text.trim().replace(/_/g, ' '));   // "America/New_York" as pasted
     if (!i || !t) return true;
     const m = /^(?:utc|gmt)?\s*([+\-−])\s*(\d{1,2})(?::?(\d{2}))?$/.exec(t);
     if (m) return i.offset === (m[1] === '+' ? 1 : -1) * (Number(m[2]) * 60 + Number(m[3] || 0));
-    return [i.city, i.name, i.zone.replace(/_/g, ' '), oldName(i.zone).replace(/_/g, ' '), ALSO[i.zone] || '', i.offsetText].some((s) => s && fold(s).includes(t));
+    return [i.city, i.name, i.zone.replace(/_/g, ' '), oldName(i.zone).replace(/_/g, ' '), ALSO[i.zone] || '', /[\d+\-−]/.test(t) ? i.offsetText : ''].some((s) => s && fold(s).includes(t));
   }, [byZone]);
   return <Combobox placeholder={labels.timeZonePlaceholder} {...rest} ref={ref} className={cn('srp-time-zone-picker', className)} options={options} filter={filter}
     onFocus={(e) => { wake(); if (rest.onFocus) rest.onFocus(e); }} onPointerEnter={(e) => { wake(); if (rest.onPointerEnter) rest.onPointerEnter(e); }}

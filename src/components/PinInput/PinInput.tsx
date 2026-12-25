@@ -85,6 +85,9 @@ function PinInputRender({ ref, ...props }: PinInputProps & React.RefAttributes<H
         inputMode={type === 'numeric' ? 'numeric' : 'text'} autoCapitalize="off" autoCorrect="off" spellCheck={false} {...rest}
         type={props.mask ? 'password' : 'text'} value={code} onChange={onChange}
         onFocus={function (e) { setFocused(true); if (rest.onFocus) rest.onFocus(e); }}
+        // The browser selects the whole code when Tab brings focus in (Tab's keyup comes here), and the next digit
+        // would replace it: the caret goes to the end instead. A select-all asked for (Ctrl+A) still stays.
+        onKeyUp={function (e) { if (rest.onKeyUp) rest.onKeyUp(e); const n = e.currentTarget.value.length; if (e.key === 'Tab' && !e.defaultPrevented) e.currentTarget.setSelectionRange(n, n); }}
         onBlur={function (e) { setFocused(false); if (rest.onBlur) rest.onBlur(e); }}
         // With Alt, Ctrl or ⌘ the keys are the browser's or the system's (Alt+← goes back a page): leave them (L8E29).
         onKeyDown={function (e) { if (rest.onKeyDown) rest.onKeyDown(e); if (e.defaultPrevented || isComposing(e)) return; if (!(e.altKey || e.ctrlKey || e.metaKey) && /^(Arrow(Left|Right|Up|Down)|Home|End|PageUp|PageDown)$/.test(e.key)) e.preventDefault(); else toEnd(e); }}

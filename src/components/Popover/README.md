@@ -63,7 +63,7 @@ Drawn from the `Playground` story, opened.
 
 - The panel is a `role="dialog"` named by its title (or `aria-label`); the trigger has `aria-expanded` and `aria-controls`.
 - The title is an `<h2>`, as in Dialog, so screen reader users can jump to it by heading; set `headingLevel` to fit the page's outline.
-- Opening moves focus inside; Escape and `close()` return it to the trigger. It sits right after the trigger in the tab order, so Tab moves from the trigger into it.
+- Opening moves focus inside, to the checked radio of a group rather than its first; Escape, `close()` and an app that sets `open` to false while focus is inside return it to the trigger. It sits right after the trigger in the tab order, so Tab moves from the trigger into it.
 - A click outside or focus moving elsewhere closes it, without moving focus.
 - Text and the title keep 4.5:1 on the panel in every theme (`Popover.test.tsx`).
 - It fades and grows in out of its trigger over 150ms, and fades and shrinks back over 100ms when it closes; with reduced motion it only fades. The motion is a transition, so closing it while it opens turns back from where it is. Its content stays while it fades out, inert, and focus goes back to the trigger at once. One open on arrival (`defaultOpen`, or `open` on the first render) is there from the first frame. Firefox and Safari can't keep a closing popover in the top layer yet, so there it closes at once. From the keyboard there is no motion: opened by Enter or Space it is there at once, and Escape takes it away at once.
@@ -91,7 +91,7 @@ Drawn from the `Playground` story, opened.
 | `aria-label` | string | none | Its name when there's no title |
 | `sheet` | boolean \| `'mobile'` | none | Show it as a sheet along the foot of the screen, the screen's width: `true` always, `'mobile'` under 640px. On the server, a `'mobile'` one is next to its trigger until the screen is known |
 | `initialFocus` | `'first'` \| `'panel'` \| ref | `'first'` | Focus the first control inside that can take it (not a hidden one, or one in a disabled fieldset), the panel itself (for text only), or the element a ref points at inside, as on Dialog |
-| `finalFocus` | ref | none | Where focus goes when Escape or `close()` closes it: that element while it's on the page, else the trigger, as on Dialog |
+| `finalFocus` | ref | none | Where focus goes when Escape, `close()` or the app closes it with focus inside: that element while it's on the page, else the trigger, as on Dialog |
 | `className`, `style`, other HTML attributes and a ref | | | Go to the panel, which has `data-component="popover"` and `data-side`: `data-testid`, an `id`, other `aria-*` and a ref reach it, as on Radix's and React Aria's popover content. Its `onKeyDown` runs first and can call `preventDefault()` to keep Escape from closing it |
 
 The panel's id is made for you unless you pass one, and the trigger's `aria-controls` points at it while it's open. An id on the trigger stays on the trigger.

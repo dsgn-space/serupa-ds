@@ -31,7 +31,7 @@ import { Progress } from "@diki-stwn/serupa-ds";
 Drawn from the `AnnounceComplete` story.
 
 1. **Label** (`.srp-progress__label`): what is in progress.
-2. **Value** (`.srp-progress__value`): how far along, as a percentage.
+2. **Value** (`.srp-progress__value`): how far along, as a whole percentage rounded down, so only a full bar says 100%.
 3. **Track** (`.srp-progress__track`): the whole task.
 4. **Fill** (`.srp-progress__fill`): the part done.
 

@@ -277,3 +277,11 @@ describe('Progress: done', () => {
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
   });
 });
+
+describe('hunt s2', () => {
+  test('hunt: a bar that is not done yet (99.6 of 100) does not say 100%', async () => {
+    await render(<Wrap><Progress id="almost" value={99.6} label="Upload" showValue /></Wrap>);
+    expect(el('almost').getAttribute('data-state')).toBe('loading');
+    expect([value('almost'), aria('almost')[3]]).toEqual(['99%', '99%']);
+  });
+});

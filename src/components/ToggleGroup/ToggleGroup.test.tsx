@@ -193,4 +193,17 @@ describe('ToggleGroup: Gemini, 24 December', () => {
     expect([...g.querySelectorAll('button')].every((b) => b.disabled)).toBe(true);
     expect(g.getAttribute('aria-disabled')).toBe('true');
   });
+
+  test('buttons inside a Fragment (shown on a condition) share the value too: turning one on turns the other off', async () => {
+    const justify = true;
+    await render(
+      <ToggleGroup aria-label="Text alignment">
+        <ToggleButton value="left">Left</ToggleButton>
+        {justify && <><ToggleButton value="center">Center</ToggleButton><ToggleButton value="right">Right</ToggleButton></>}
+      </ToggleGroup>,
+    );
+    await btn('Center').click();
+    await btn('Left').click();
+    expect(pressed()).toBe('left');
+  });
 });

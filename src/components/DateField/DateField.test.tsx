@@ -350,3 +350,14 @@ describe('the error link', () => {
     expect(boxes.map((b) => [b.getAttribute('aria-invalid'), document.getElementById(b.getAttribute('aria-errormessage') ?? '')?.textContent, (b.getAttribute('aria-describedby') ?? '').split(' ').includes(b.getAttribute('aria-errormessage') ?? '-')])).toEqual(boxes.map(() => ['true', 'Enter a date in the past', true]));
   });
 });
+
+describe('bug hunt s5', () => {
+  test('monthInput="select" in a locale whose calendar isn\'t Gregorian (fa-IR, ar-SA): the menu names the Gregorian months the value means', async () => {
+    const { rerender } = await render(<SerupaProvider locale="fa-IR"><DateField aria-label="Date" monthInput="select" /></SerupaProvider>);
+    const names = () => [...(page.getByRole('combobox').element() as HTMLSelectElement).options].slice(1).map((o) => o.text);
+    const gregorian = (l: string) => Array.from({ length: 12 }, (_, i) => new Intl.DateTimeFormat(l, { calendar: 'gregory', month: 'long' }).format(new Date(2000, i, 15)));
+    expect(names()).toEqual(gregorian('fa-IR'));   // January is ژانویه, not دی
+    await rerender(<SerupaProvider locale="ar-SA"><DateField aria-label="Date" monthInput="select" /></SerupaProvider>);
+    expect(names()).toEqual(gregorian('ar-SA'));
+  });
+});

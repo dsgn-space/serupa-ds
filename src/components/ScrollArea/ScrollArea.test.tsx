@@ -25,6 +25,9 @@ describe('ScrollArea', () => {
     await userEvent.tab();
     expect(document.activeElement === el('s')).toBe(true);
     await rerender(<><button>Before</button><ScrollArea id="s" aria-label="Recent activity" style={{ maxHeight: 100 }}>{rows(1)}</ScrollArea></>);
+    // Focus stays on it (tabindex -1) until it leaves; then it's a plain div.
+    await expect.poll(() => el('s').getAttribute('tabindex')).toBe('-1');
+    await userEvent.click(page.getByRole('button', { name: 'Before' }));
     await expect.poll(() => el('s').getAttribute('role')).toBe(null);
     expect([el('s').hasAttribute('tabindex'), el('s').hasAttribute('aria-label')]).toEqual([false, false]);
   });
@@ -177,5 +180,19 @@ describe('ScrollArea: Gemini, 24 December (2)', () => {
       await expect.poll(() => el('sa-tab').getAttribute('role')).toBe('region');
       expect(el('sa-tab').tabIndex).toBe(-1);
     });
+  });
+});
+
+describe('bug hunt s5', () => {
+  test('focused while it scrolls, then its content shrinks to fit: keyboard focus stays on it rather than dropping to the page', async () => {
+    const { rerender } = await render(<><button>Before</button><ScrollArea id="s" aria-label="Results" style={{ maxHeight: 100 }}>{rows(10)}</ScrollArea><button>After</button></>);
+    await expect.element(page.getByRole('region', { name: 'Results' })).toBeInTheDocument();
+    await userEvent.click(page.getByRole('button', { name: 'Before' }));
+    await userEvent.tab();
+    expect(document.activeElement === el('s')).toBe(true);
+    await rerender(<><button>Before</button><ScrollArea id="s" aria-label="Results" style={{ maxHeight: 100 }}>{rows(1)}</ScrollArea><button>After</button></>);
+    await expect.poll(() => el('s').classList.length).toBeGreaterThan(0);
+    await new Promise((r) => setTimeout(r, 100));
+    expect(document.activeElement === document.body).toBe(false);
   });
 });

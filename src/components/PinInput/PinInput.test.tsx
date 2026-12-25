@@ -103,6 +103,15 @@ describe('PinInput', () => {
     expect(shown('p')).toBe('123_');
   });
 
+  test('Tab back into a part-typed code: the next digit is added after it, in the box that shows the caret, not typed over it', async () => {
+    await render(<div><button id="pin-before">Before</button><PinInput id="p" aria-label="Code" length={4} defaultValue="12" /></div>);
+    document.getElementById('pin-before')!.focus();
+    await userEvent.tab();
+    expect(document.activeElement).toBe(el('p'));
+    await userEvent.keyboard('3');
+    expect(shown('p')).toBe('123_');
+  });
+
   test('the caret stays at the end, and the box it\'s in gets the focus ring (the last one once full)', async () => {
     await render(<PinInput id="p" aria-label="Code" length={3} defaultValue="4" />);
     expect(boxes('p').some((b) => b.classList.contains('srp-pin-input__box--active'))).toBe(false);

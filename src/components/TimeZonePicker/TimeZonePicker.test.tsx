@@ -165,4 +165,11 @@ describe('TimeZonePicker: the 18 December bug hunt, run 2', () => {
     await userEvent.click(input());
     await expect.poll(() => shown()).toEqual(['UTC', 'Jakarta']);
   });
+
+  test('HUNT: typing "UTC" or "GMT" finds UTC, not every zone (each offset reads "UTC±…")', async () => {
+    await render(<TimeZonePicker aria-label="Time zone" at={AT} zones={['Asia/Jakarta', 'UTC', 'America/New_York', 'Asia/Tokyo']} />);
+    const typed = async (text: string) => { await userEvent.clear(input()); await userEvent.type(input(), text); return shown(); };
+    expect(await typed('gmt')).toEqual(['UTC']);   // GMT already works
+    expect(await typed('utc')).toEqual(['UTC']);
+  });
 });

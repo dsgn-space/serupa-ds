@@ -249,7 +249,7 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
   // can't carry aria-errormessage and neither message is live.
   const pointAt = said ? errorId : outer ? props['aria-errormessage'] : undefined;
   const months = React.useMemo(() => {
-    const f = dateFormat(locale, { month: 'long' });
+    const f = dateFormat(locale, { calendar: 'gregory', month: 'long' });   // the value's months, in fa-IR too
     return Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: f.format(new Date(2000, i, 1)) }));
   }, [locale]);
   const labelledBy = props['aria-labelledby'] || (props['aria-label'] ? undefined : fieldLabel);
