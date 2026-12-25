@@ -22,7 +22,7 @@ import { TransferList } from "@diki-stwn/serupa-ds";
 
 - A handful of choices: a [CheckboxGroup](../Checkbox/README.md) shows them all at once with one box each.
 - Choosing from hundreds by typing: a multiple [Combobox](../Combobox/README.md) finds them faster.
-- Reordering what's chosen: pair it with a [SortableList](../SortableList/README.md), or use that alone.
+- Reordering what's already chosen: pair it with a [SortableList](../SortableList/README.md), or use that alone.
 
 ## Anatomy
 
@@ -40,7 +40,7 @@ Drawn from the `NothingChosen` story.
 - `value` and `onValueChange` (controlled) or `defaultValue` hold the chosen values. Add puts the checked ones at the end of Chosen; Remove puts them back in their place in Available.
 - Name it with a [Field](../Field/README.md) label (`Field` names the group), or `aria-label`. `availableLabel` and `chosenLabel` rename the two lists ("Hidden" and "Shown", "Not on the team" and "On the team"); the default words follow `SerupaProvider` labels in all its languages.
 - With `name`, each chosen value is a hidden input, so a form submits them in order (`formData.getAll(name)`), and resetting the form puts `defaultValue` back.
-- A choice it requires is yours to check: say so in the label, and count the values on submit.
+- Set `required` when at least one must be chosen, and say so in the label. Any other count, such as "at least three", is yours to check on submit.
 
 ### Do and don't
 

@@ -17,7 +17,7 @@ import { Sparkline } from "@diki-stwn/serupa-ds";
 
 ## When not to use
 
-- When the reader needs exact values, dates or more than one series: use a chart with axes and a table view.
+- When the reader needs exact values, dates or more than one series: use a [Chart](../Chart/README.md), which has axes and a table view.
 - For one value against a range or a goal: use [Meter](../Meter/README.md) or [Progress](../Progress/README.md).
 
 ## Anatomy

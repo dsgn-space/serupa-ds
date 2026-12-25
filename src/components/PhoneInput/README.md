@@ -10,10 +10,12 @@ import { PhoneInput, Field, formatPhone } from '@diki-stwn/serupa-ds';
 <Field label="Mobile number"><PhoneInput defaultCountry="ID" name="phone" /></Field>
 
 // Controlled, in E.164
-<PhoneInput value={phone} onValueChange={(value, { complete }) => { setPhone(value); setDone(complete); }} />
+<Field label="Mobile number">
+  <PhoneInput value={phone} onValueChange={(value, { complete }) => { setPhone(value); setDone(complete); }} />
+</Field>
 
 // Only the countries you serve
-<PhoneInput countries={["ID", "SG", "MY"]} />
+<Field label="Mobile number"><PhoneInput countries={["ID", "SG", "MY"]} /></Field>
 
 formatPhone("+6281234567890");   // "+62 812-3456-7890"
 ```

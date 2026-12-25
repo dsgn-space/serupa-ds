@@ -6,6 +6,7 @@
 //     rendered on the server, Button through its "use client" boundary in Next.js and as an island in Astro;
 //   - theme.js is inline in <head>, whole and before the body, so the theme is set before the first paint;
 //   - a stylesheet the page links holds the components' styles in Serupa's cascade layers;
+//   - with the purge plugin in the app's postcss.config.mjs (Next.js), that stylesheet is trimmed;
 //   - in the browser the page hydrates with no error or warning in the console (no hydration mismatch), theme.js
 //     has set the theme on <html>, and Button is styled.
 // Each app's framework version is pinned in its package.json; Dependabot doesn't see them, so move them by hand.
@@ -107,6 +108,7 @@ for (const app of names) {
     const sheets = [...inline, ...(await Promise.all(links.map((h) => page.get(h).catch(() => ''))))];
     const has = sheets.some((s) => s.includes('.srp-button') && /@layer srp\b/.test(s));
     t(app, "a stylesheet on the page holds the components' styles in Serupa's layers", has, `${links.length} linked (${links.join(', ')}), ${inline.length} inline`);
+    if (fs.existsSync(path.join(dir, 'postcss.config.mjs'))) t(app, 'the stylesheet is trimmed to the utility classes the app uses', has && !sheets.some((s) => s.includes('.grid-cols-7')), `${sheets.map((s) => Math.round(s.length / 1024)).join(' and ')} KB, with .grid-cols-7, which the app never uses`);
     const tab = await br.newPage();
     const said = [];
     tab.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') said.push(`${m.type()}: ${m.text()}`); });

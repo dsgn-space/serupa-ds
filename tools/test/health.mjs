@@ -76,7 +76,7 @@ t(`CHANGELOG.md's latest release leads (${latest})`, plain.releases[0]?.version 
 // The page draws each part
 const page = fs.readFileSync(path.join(PROJECT, 'docs', 'Health.mdx'), 'utf8');
 const blocks = fs.readFileSync(path.join(PROJECT, 'docs', 'health.tsx'), 'utf8');
-const used = [...page.matchAll(/<(Health\w+) \/>/g)].map((m) => m[1]);
+const used = [...page.matchAll(/<(Health\w+)[^>]*\/>/g)].map((m) => m[1]);
 const missingBlocks = used.filter((n) => !new RegExp(`export function ${n}\\b`).test(blocks));
 t('docs/Health.mdx draws each part from docs/health.tsx', used.length >= 4 && !missingBlocks.length, missingBlocks.join(', '));
 

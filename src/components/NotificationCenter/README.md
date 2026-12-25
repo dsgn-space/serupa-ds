@@ -78,7 +78,7 @@ Drawn from the `Open` story.
 
 | Key | Does |
 | --- | --- |
-| <kbd>Tab</kbd> | Moves through the drawer: each "Mark as read", the footer buttons and the ×. |
+| <kbd>Tab</kbd> | Moves through the drawer: the ×, each "Mark as read", then the footer's settings link and buttons. |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Chooses the focused button. |
 | <kbd>Escape</kbd> | Closes it, and focus goes back to where it was. |
 

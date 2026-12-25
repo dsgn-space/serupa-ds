@@ -78,7 +78,7 @@ function BackToTop() {
 ```tsx
 import { withViewTransition } from "@diki-stwn/serupa-ds";
 
-<SegmentedControl value={view} onValueChange={(v) => withViewTransition(() => setView(v))} options={views} />
+<SegmentedControl aria-label="View" value={view} onValueChange={(v) => withViewTransition(() => setView(v))} options={views} />
 ```
 
 `withoutTransitions(change, element?)` runs `change`, such as setting `data-theme` on a section, and finishes the color transitions it starts inside `element` (the whole page by default), so the new theme's colors arrive at once instead of fading control by control. Motion such as a menu fading out runs on. `theme.js` does this for the page's own theme switch, so use it for a section with a theme of its own.

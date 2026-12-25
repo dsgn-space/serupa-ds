@@ -53,7 +53,7 @@ Drawn from the `LongText` story.
 | Key | Does |
 | --- | --- |
 | Tab | To the Load more button |
-| Enter | Loads the next page. Focus stays on the button, or moves to the end text after the last page |
+| Enter, Space | Loads the next page. Focus stays on the button, or moves to the end text after the last page |
 
 ## Props
 

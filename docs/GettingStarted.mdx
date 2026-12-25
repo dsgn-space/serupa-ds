@@ -2,13 +2,13 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Getting started" />
 
-{/* also: install, setup, Next.js, Vite */}
+{/* also: install, setup, Next.js, Vite, npm, TypeScript, CSP, Content Security Policy, ESLint, Stylelint */}
 
 {/* description: Install Serupa, use its components in a React app or on a plain page, pick a theme, and check your work before you ship. */}
 
 # Getting started
 
-The [Design principles](?path=/docs/foundations-design-principles--docs) describe how Serupa is made. Use them to decide cases the component guides don't cover.
+Install the package, load its stylesheets, pick a theme, and check your work before you ship. For how Serupa is made, and cases the component guides don't cover, read the [Design principles](?path=/docs/foundations-design-principles--docs).
 
 ## 1. Install
 
@@ -59,7 +59,7 @@ export function SignUp() {
 }
 ```
 
-A bundler hashes and compresses the files for you, so the only advice in [Before you ship](#4-before-you-ship) that applies is trimming the CSS. For router links, set the link component once at startup: `configure({ link: Link })`. For another language, wrap the app in `<SerupaProvider locale="id-ID" labels={idLabels}>` (see [Localization](?path=/docs/guides-localization--docs)). The components render on the server too, and types ship with the package.
+A bundler hashes and compresses the files for you, so the only advice in [Before you ship](#4-before-you-ship) that applies is trimming the CSS. For router links, set the link component once at startup: `configure({ link: Link })`. In the Next.js App Router, call it in `app/layout.tsx` and again in a file that starts with `'use client'`, because pages drawn on the server and components in the browser each keep their own setting. For another language, wrap the app in `<SerupaProvider locale="id-ID" labels={idLabels}>` (see [Localization](?path=/docs/guides-localization--docs)). The components render on the server too, and types ship with the package.
 
 ### Or on a plain page
 
@@ -90,7 +90,7 @@ A bundler hashes and compresses the files for you, so the only advice in [Before
 </html>
 ```
 
-The stylesheet is `components.css` (about 530 KB), not `bundle.css`, because a plain page links it as is and the browser waits for it before drawing anything: `bundle.css` adds the utility classes, about 1.1 MB. If the page uses utility classes, link the output of `serupa-purge` instead (see [Before you ship](#4-before-you-ship)). `theme.js` stays in `<head>`, since it has to run before the first paint, and the other scripts go at the end of `<body>`. What else a page needs, its title, landmarks, skip link and focus after a route change, is in [Build a page](?path=/docs/guides-build-a-page--docs). Which component fits a job, among the ones that look alike, is in [Choose a component](?path=/docs/guides-choose-a-component--docs).
+The stylesheet is `components.css` (about 590 KB), not `bundle.css`, because a plain page links it as is and the browser waits for it before drawing anything: `bundle.css` adds the utility classes, about 1.1 MB. If the page uses utility classes, link the output of `serupa-purge` instead (see [Before you ship](#4-before-you-ship)). `theme.js` stays in `<head>`, since it has to run before the first paint, and the other scripts go at the end of `<body>`. What else a page needs, its title, landmarks, skip link and focus after a route change, is in [Build a page](?path=/docs/guides-build-a-page--docs). Which component fits a job, among the ones that look alike, is in [Choose a component](?path=/docs/guides-choose-a-component--docs).
 
 ## 3. Pick a theme
 
@@ -98,8 +98,8 @@ The stylesheet is `components.css` (about 530 KB), not `bundle.css`, because a p
 
 ## 4. Before you ship
 
-- **Trim the CSS.** `bundle.css` carries the utility classes (about 1.1 MB). The package trims it to the component styles (about 530 KB) and only the utility classes your code uses. With Vite, add `serupaPurge()` from `@diki-stwn/serupa-ds/purge` to the plugins in `vite.config.js` and keep importing `bundle.css`. With Next.js, webpack, or a stylesheet that `@import`s `bundle.css`, add `serupaPurgePostcss()` from the same place to `postcss.config.mjs`. Without a bundler, run `npx serupa-purge src -o public/bundle.min.css`. Add `components: true` (or `--components`) to keep only the styles of the components your code names.
-- **Compress and cache the files (plain page).** Serve them with Brotli or gzip: `bundle.css` goes from 1.1 MB to about 89 KB with Brotli, and `components.css` to about 55 KB. The file names in `dist/` and `fonts/` carry no hash, so serve them from a folder named for the version (`/serupa/<version>/`) and cache them for a year: an update is a new folder, never a changed file under an old name.
+- **Trim the CSS.** `bundle.css` carries the utility classes (about 1.1 MB). The package trims it to the component styles (about 590 KB) and only the utility classes your code uses. With Vite, add `serupaPurge()` from `@diki-stwn/serupa-ds/purge` to the plugins in `vite.config.js` and keep importing `bundle.css`. With Next.js, put `export default { plugins: ['@diki-stwn/serupa-ds/purge'] };` in `postcss.config.mjs`. With webpack, or a stylesheet that `@import`s `bundle.css`, add `serupaPurgePostcss()` from the same place to that file instead. Without a bundler, run `npx serupa-purge src -o public/bundle.min.css`. Add `components: true` (or `--components`) to keep only the styles of the components your code names.
+- **Compress and cache the files (plain page).** Serve them with Brotli or gzip: `bundle.css` goes from 1.1 MB to about 90 KB with Brotli, and `components.css` to about 58 KB. The file names in `dist/` and `fonts/` carry no hash, so serve them from a folder named for the version (`/serupa/<version>/`) and cache them for a year: an update is a new folder, never a changed file under an old name.
 - **Fonts and icons are included.** `tokens.css` loads Inter from the package's `fonts/` folder, and icons are SVGs inside the components. Nothing loads from another server. Every Material Symbol works by name, such as `<Icon name="category" />`. On a plain page, an icon outside the everyday set loads `serupa-icons.iife.js` from beside `serupa.iife.js` the first time it's drawn, so copy the two together. The icons drawn by name load as separate files the first time a page uses them, so your bundler must split dynamic imports (Vite, Next.js, webpack and Rollup do by default). A single-file build without splitting takes in the whole icon set, about 510 KB gzipped: see Icon's Usage.
 - **A strict Content Security Policy works.** The package never uses `eval` or an inline script, and everything loads from your own server, so `script-src 'self'; style-src 'self'; font-src 'self'` is enough for a React app. On a plain page, move the inline `<script>` above into a file of its own (or give it a nonce). One thing to know if you render on the server: a policy without `'unsafe-inline'` in `style-src` (or `style-src-attr`) makes the browser ignore `style` attributes in the server HTML, and hydrating keeps them as sent. AvatarGroup, Carousel, Chart, CodeBlock, ColorPicker, Drawer, EventCalendar, Icon, Image, ImageCropper, Lightbox, Meter, Progress, Rating, Slider, Splitter, Table, TableOfContents, Textarea, TreeView and Watermark apply theirs again right after hydration, through the DOM, which the policy allows, so they work under it. Grid, Stack, Center, SidebarLayout and PageSection stay Server Components, which don't hydrate, so the columns, gaps and widths you give them need `style-src-attr 'unsafe-inline'` in server HTML (their defaults need nothing). A `style` you pass to any other element in server HTML is still ignored until it next changes. If you rely on one, add `style-src-attr 'unsafe-inline'`, which allows style attributes and nothing else (no `<style>` elements, no stylesheets from elsewhere). A page rendered only in the browser needs none of this, because React sets styles through the DOM, which the policy allows. Trusted Types work too (`require-trusted-types-for 'script'`) with no policy, because nothing in the package writes HTML, your custom icons included.
 - **Console warnings are for development.** A component warns once in the console about a mistake it can see, such as an icon-only button with no label or a Tabs value that matches no tab. Your bundler's production build (`NODE_ENV=production`, the default for `vite build` and `next build`) drops the warnings and their text. On a plain page, `serupa.iife.js` keeps them.
@@ -107,21 +107,21 @@ The stylesheet is `components.css` (about 530 KB), not `bundle.css`, because a p
 
 ## Lint your JSX for accessibility
 
-eslint-plugin-jsx-a11y checks a plain `<img>` for its `alt`, but it skips a component it doesn't know, so `<Image src="team.png" />` with no `alt` passes. `@diki-stwn/serupa-ds/eslint` tells it what each Serupa component renders (Image is an `img`, Link an `a`, IconButton a `button`), so the same rules check them. Add it after the plugin's config in `eslint.config.js`:
+eslint-plugin-jsx-a11y-x, the maintained fork of eslint-plugin-jsx-a11y that runs on ESLint 9 and 10, checks a plain `<img>` for its `alt`, but it skips a component it doesn't know, so `<Image src="team.png" />` with no `alt` passes. `@diki-stwn/serupa-ds/eslint` tells it what each Serupa component renders (Image is an `img`, Link an `a`, IconButton a `button`), so the same rules check them. Install `eslint` and `eslint-plugin-jsx-a11y-x`, then add it after the plugin's config in `eslint.config.js`:
 
 ```js
-import jsxA11y from 'eslint-plugin-jsx-a11y';
+import jsxA11y from 'eslint-plugin-jsx-a11y-x';
 import serupa, { labelAttributes } from '@diki-stwn/serupa-ds/eslint';
 
 export default [
-  jsxA11y.flatConfigs.recommended,
+  { files: ['**/*.{jsx,tsx}'], ...jsxA11y.configs.recommended },
   serupa,
   // Optional: IconButton and TableSelectCell take their name as label.
-  { rules: { 'jsx-a11y/control-has-associated-label': ['error', { labelAttributes }] } },
+  { rules: { 'jsx-a11y-x/control-has-associated-label': ['error', { labelAttributes }] } },
 ];
 ```
 
-It sets the settings for eslint-plugin-jsx-a11y and for its maintained fork, eslint-plugin-jsx-a11y-x, so it works with either. Oxlint reads the same `jsx-a11y` settings from `.oxlintrc.json`. Print them once with `node -e "import('@diki-stwn/serupa-ds/eslint').then((m) => console.log(JSON.stringify({ settings: m.default.settings }, null, 2)))"` and paste them in, then print them again after you update the package.
+It works with eslint-plugin-jsx-a11y too, which stops at ESLint 9: there the config is `jsxA11y.flatConfigs.recommended` and the rules start with `jsx-a11y/`. Oxlint reads the same `jsx-a11y` settings from `.oxlintrc.json`. Print them once with `node -e "import('@diki-stwn/serupa-ds/eslint').then((m) => console.log(JSON.stringify({ settings: m.default.settings }, null, 2)))"` and paste them in, then print them again after you update the package.
 
 ## Lint your CSS for raw values
 

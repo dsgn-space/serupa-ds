@@ -115,12 +115,12 @@ try {
   }
   const ok = cli('acme', '#0f766e', '-o', 'themes/acme.css');
   const file = path.join(dir, 'themes', 'acme.css');
-  t('the command writes the file and says what it picked', ok.status === 0 && fs.existsSync(file) && /acme-light: primary acme-\d+/.test(ok.stdout), ok.stderr.slice(0, 300));
+  t('the command writes the file and says what it picked', ok.status === 0 && fs.existsSync(file) && /acme-light: accent acme-\d+/.test(ok.stdout), ok.stderr.slice(0, 300));
   // A theme is its colors: the looks (--look) are gone in 16.0.0, and the option is an error rather than ignored.
   const look = cli('acme', '#0f766e', '--look', 'modern');
   t('--look is no longer an option', look.status === 2 && /unknown option --look/.test(look.stderr), look.stderr.slice(0, 300));
   const piped = cli('acme', '#0f766e');
-  t('without -o the CSS goes to the standard output', piped.status === 0 && piped.stdout.startsWith('/* acme') && piped.stderr.includes('acme-dark: primary'), piped.stderr.slice(0, 300));
+  t('without -o the CSS goes to the standard output', piped.status === 0 && piped.stdout.startsWith('/* acme') && piped.stderr.includes('acme-dark: accent'), piped.stderr.slice(0, 300));
 
   // In a browser, after tokens.css: each way of choosing the theme gets the brand's values.
   if (fs.existsSync(file)) {

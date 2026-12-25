@@ -28,13 +28,13 @@ import { Timeline, TimelineItem } from "@diki-stwn/serupa-ds";
 
 - Steps someone still has to work through, with a current one: use [Stepper](../Stepper/README.md).
 - Rows to sort, filter or compare: use [Table](../Table/README.md).
-- A plain list without times: use a list, or [Sidebar](../Sidebar/README.md) for navigation.
+- A plain list without times: use a [List](../List/README.md), or [Sidebar](../Sidebar/README.md) for navigation.
 
 ## Anatomy
 
 Drawn from the `Alternate` story.
 
-1. **Rail** (`.srp-timeline__rail`): the line the events hang on, oldest to newest.
+1. **Rail** (`.srp-timeline__rail`): the line the events hang on, in the order you give them.
 2. **Event** (`.srp-timeline__item`): one thing that happened.
 3. **Marker** (`.srp-timeline__marker`): a dot or an icon on the rail, in the event's tone.
 4. **Time** (`.srp-timeline__time`): when it happened.
@@ -77,7 +77,7 @@ Drawn from the `Alternate` story.
 
 - **Role and name:** an `<ol>`: screen readers announce a list and how many events it has (with `role="list"`, so Safari does too). Name it with `aria-label` or `aria-labelledby` when the page has more than one list.
 - **Keyboard:** nothing in a vertical timeline is focusable. Links and buttons you put in the content keep their own focus. While a horizontal timeline scrolls, its box takes focus, with a focus ring, so arrow keys scroll it (WCAG 2.1.1), and it's a region named by the `aria-label` or `aria-labelledby` you give the Timeline, or by the `timeline` label ("Timeline"). When the events fit, or `stackWhenNarrow` has stacked them, it's no Tab stop, and the name stays on the list.
-- **Contrast:** titles and content read 4.5:1 on the page, and times do too, in every theme (`Timeline.test.tsx`). Icons are white on a circle filled with their tone, 3:1 or more, except on the bright warning (2.15:1) and info (2.77:1) fills, which Diki accepted (23 December 2026): the title says what happened, so nothing rests on the icon alone.
+- **Contrast:** titles and content read 4.5:1 on the page, and times do too, in every theme (`Timeline.test.tsx`). Icons are white on a circle filled with their tone, 3:1 or more, except on the bright warning (2.15:1) and info (2.77:1) fills, an accepted exception: the title says what happened, so nothing rests on the icon alone.
 - **Markers:** the marker and line are `aria-hidden`. Color is decoration, so the title has to carry the status. In forced colors, the dots and line draw in the system text color.
 - **What's still yours:** a meaningful order, a title for every event, and a `dateTime` when the shown time is relative.
 

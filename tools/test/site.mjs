@@ -238,12 +238,17 @@ const base = `http://127.0.0.1:${/** @type {import('node:net').AddressInfo} */ (
 const routes = siteRoutes(PROJECT);
 const titles = new Map(routes.map((r) => [r.path, r.title]));
 const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const pageHtml = (r) => { const f = path.join(out, r.path === '/' ? 'index.html' : r.path.slice(1) + '.html'); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''; };
 const headless = routes.filter((r) => {
-  const f = path.join(out, r.path === '/' ? 'index.html' : r.path.slice(1) + '.html');
-  const html = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
+  const html = pageHtml(r);
   return !html.includes(`<title>${esc(r.title)}</title>`) || !html.includes(`<meta name="description" content="${esc(r.description)}"`)
     || !html.includes(`<html lang="${r.language}"`) || !html.includes(`<link rel="canonical" href="${SITE_URL}${r.translated ? r.path : r.english}"`) || !html.includes(`<meta property="og:image" content="${SITE_URL}/og.png"`);
 }).map((r) => r.path);
+const jumpy = routes.filter((r) => {
+  const font = pageHtml(r).match(/<link rel="preload" href="([^"]+)" as="font" type="font\/woff2" crossorigin/)?.[1];
+  return !font || !fs.existsSync(path.join(out, font));
+}).map((r) => r.path);
+t('each page asks for its text font first, so its lines do not move as the font comes', !jumpy.length, `not asked for by ${jumpy.slice(0, 8).join(', ')}`);
 t(`each of the ${routes.length} addresses has a page with its own title, description, canonical address and preview picture`, !headless.length,
   `missing or not its own for ${headless.slice(0, 8).join(', ')}`);
 const sitemap = fs.existsSync(path.join(out, 'sitemap.xml')) ? fs.readFileSync(path.join(out, 'sitemap.xml'), 'utf8') : '';
@@ -507,6 +512,33 @@ await inParallel(opened, workers, async (p, w) => {
   t('/guides/localization: a press inside an example keeps the page where it was', before > 0 && after === before, `the page was at ${before}px before the press and at ${after}px after it`);
 }
 
+// Another page without a reload tells a screen reader so: the focus goes to the new page's heading, from a page whose
+// text has to load, from the search and on the way back. It once stayed on a link that was gone, and nothing was said.
+{
+  const p = workers[0].page;
+  const focused = (name) => p.waitForFunction((n) => { const e = document.activeElement; return e?.tagName === 'H1' && e.textContent === n; }, name, { timeout: 5000 }).then(() => '', () => p.evaluate(() => document.activeElement?.outerHTML.slice(0, 120) ?? 'nothing'));
+  await openUrl(p, base + '/components/button'); await ready(p, true);
+  await p.setViewportSize({ width: 1280, height: 800 });
+  const at = [];
+  await p.locator('.site-side a', { hasText: /^Card$/ }).focus();
+  await p.keyboard.press('Enter');
+  at.push(['a link to Card', await focused('Card')]);
+  await p.keyboard.press('Control+k');
+  await p.getByRole('combobox', { name: /search/i }).fill('checkbox');
+  await p.getByRole('option', { name: /^Checkbox/ }).first().waitFor();
+  await p.keyboard.press('Enter');
+  at.push(['the search to Checkbox', await focused('Checkbox')]);
+  await p.goBack();
+  at.push(['back to Card', await focused('Card')]);
+  const lost = at.filter(([, on]) => on);
+  t('another page without a reload puts the focus on its heading (a link, the search, back)', !lost.length, lost.map(([how, on]) => `${how}: the focus is on ${on}`).join('; '));
+  await openUrl(p, base + '/?path=/docs/components-forms-nothing--docs'); await ready(p, true);
+  t('a Storybook link to a page the site does not have says so', (await p.locator('h1').first().textContent()) === 'Page not found', await p.locator('h1').first().textContent());
+}
+
+// The Health page's numbers are in its HTML: they once came after the page, which then jumped down by a screen.
+t('/health: the numbers are drawn with the page', !/Loading the health numbers/.test(pageHtml({ path: '/health' })) && /<dd/.test(pageHtml({ path: '/health' })));
+
 // A component's own focus ring stays its own on the page. The site's ring for its scrolling regions once took over
 // CodeBlock's: drawn outside the code, which the block clips, it showed as one line along the top.
 {
@@ -549,7 +581,9 @@ await inParallel(opened, workers, async (p, w) => {
   const missed = [];
   for (const [query, page] of [['modal', 'Dialog'], ['snackbar', 'Toast'], ['spinner', 'Loader'], ['collapsible', 'Accordion'], ['facepile', 'AvatarGroup'], ['dark mode', 'Themes'], ['validation', 'Forms'], ['i18n', 'Localization'],
     // Words in any order, and a slip of the keys (Gemini's site review, 19 December): what people really type.
-    ['pick a date', 'DatePicker'], ['brand color', 'Themes'], ['buton', 'Button'], ['dialgo', 'Dialog'], ['combobx', 'Combobox']]) {
+    ['pick a date', 'DatePicker'], ['brand color', 'Themes'], ['buton', 'Button'], ['dialgo', 'Dialog'], ['combobx', 'Combobox'],
+    // Tools and formats people know by name, and another form of a page's own name.
+    ['npm', 'Getting started'], ['upgrade', 'Upgrading'], ['zod', 'Build a form'], ['react hook form', 'Forms'], ['playwright', 'Testing your app'], ['tailwind', 'Utility classes'], ['css variables', 'Token explorer'], ['figma', 'Versioning'], ['theme switcher', 'Themes'], ['credit card', 'Checkout']]) {
     await w.page.keyboard.press('ControlOrMeta+A'); await w.page.keyboard.type(query); await w.page.waitForTimeout(150);
     const found = await w.page.evaluate(() => [...document.querySelectorAll('[role="option"]')].map((o) => o.firstChild?.textContent?.trim() || o.textContent.trim()));
     if (!found.some((f) => f.startsWith(page))) missed.push(`"${query}" lists ${found.slice(0, 3).join(', ') || 'nothing'}, not ${page}`);

@@ -76,7 +76,7 @@ Drawn from the `Controlled` story.
 
 | Key | Does |
 | --- | --- |
-| Tab | Reaches the current slide's content, the previous and next buttons, then the current dot. |
+| Tab | Reaches the slides' scroll area, the current slide's content, the previous and next buttons, then the current dot. |
 | Enter, Space | Press a button or a dot. |
 | ←, → (on the dots) | The previous or next slide, following the reading direction. |
 | Home, End (on the dots) | The first or last slide. |

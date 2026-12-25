@@ -30,7 +30,7 @@ const [index, setIndex] = React.useState(0);
 ## When not to use
 
 - One picture on its own: give the [Image](../Image/README.md) `viewable`, which opens it full size by itself.
-- Pictures people should see together on the page, side by side, with no need to enlarge them: a [Carousel](../Carousel/README.md) or a grid of Images.
+- Pictures people should see together on the page, side by side, with no need to enlarge them: a [Grid](../Grid/README.md) of Images, or a [Carousel](../Carousel/README.md) with `perView`.
 - Files that aren't pictures, such as PDFs: list them as [Attachments](../Attachment/README.md), each opening in its own viewer.
 
 ## Anatomy

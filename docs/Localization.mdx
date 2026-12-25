@@ -12,18 +12,19 @@ import * as Stories from '../src/internal/provider.stories';
 `<SerupaProvider>` gives every component inside it a locale, the words the components say on their own, and extra icons. It's React context, so it reaches client components from a server layout, differs between concurrent server requests, and can change for one part of a page.
 
 ```tsx
-import { SerupaProvider, idLabels } from '@diki-stwn/serupa-ds';
+import { DatePicker, Field, SerupaProvider, idLabels } from '@diki-stwn/serupa-ds';
+import { createRoot } from 'react-dom/client';
 
-export default function RootLayout({ children }) {
-  return (
-    <html lang="id">
-      <body>
-        <SerupaProvider locale="id-ID" labels={idLabels}>{children}</SerupaProvider>
-      </body>
-    </html>
-  );
+function App() {
+  return <Field label="Tanggal lahir"><DatePicker /></Field>;
 }
+
+createRoot(document.getElementById('root')!).render(
+  <SerupaProvider locale="id-ID" labels={idLabels}><App /></SerupaProvider>,
+);
 ```
+
+In Next.js, put the provider in a file that starts with `'use client'`: see [Server-rendered pages](#server-rendered-pages).
 
 | Prop | What it changes |
 |---|---|
@@ -163,16 +164,37 @@ To add one to the package, copy an existing pack in `src/labels/` to `src/labels
 
 ## Server-rendered pages
 
-A server can't know the visitor's locale. Without a `locale`, the components that write dates, times and numbers render the server HTML in `en-US`, hydrate in `en-US` too so React sees no mismatch, and switch to the browser's locale right after. To show the visitor's format from the first paint, set the provider's `locale` from the request, for example from the `Accept-Language` header or the user's saved setting. Without one, the server logs a warning once ("Serupa: rendered on the server without a locale…") so the change after hydration doesn't go unnoticed:
+A server can't know the visitor's locale. Without a `locale`, the components that write dates, times and numbers render the server HTML in `en-US`, hydrate in `en-US` too so React sees no mismatch, and switch to the browser's locale right after. Without one, the server also logs a warning once ("Serupa: rendered on the server without a locale…"), so the change after hydration doesn't go unnoticed.
+
+To show the visitor's language and formats from the first paint, set the provider's `locale` from the request: the user's saved setting, or the `Accept-Language` header. In the Next.js App Router that takes two files. The provider goes in a client file, because a language pack holds functions and a server layout can't pass those as props:
 
 ```tsx
-import { headers } from 'next/headers';
+// app/providers.tsx
+'use client';
+import { SerupaProvider } from '@diki-stwn/serupa-ds';
+import * as en from '@diki-stwn/serupa-ds/labels/en';
+import * as id from '@diki-stwn/serupa-ds/labels/id';
 
-export default async function RootLayout({ children }) {
-  // "id-ID,id;q=0.9,en;q=0.8" gives "id-ID". A "*", an empty header or none falls back to en-US.
-  const first = (await headers()).get('accept-language')?.split(',')[0]?.split(';')[0]?.trim();
-  const locale = first && first !== '*' ? first : 'en-US';
-  return <html lang={locale}><body><SerupaProvider locale={locale}>{children}</SerupaProvider></body></html>;
+export function Providers({ locale, children }: { locale: string; children: React.ReactNode }) {
+  return <SerupaProvider locale={locale} languages={[en, id]}>{children}</SerupaProvider>;
+}
+```
+
+The layout picks the first language the visitor asks for that your app has, and sets `lang` and `dir` from it. Don't set `lang` to a language your words aren't in: a screen reader would read English with another language's sounds.
+
+```tsx
+// app/layout.tsx
+import { headers } from 'next/headers';
+import { localeDir } from '@diki-stwn/serupa-ds';
+import { Providers } from '@/app/providers';
+
+const LANGUAGES = ['en', 'id'];   // the first is the default
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // "fr-FR,id-ID;q=0.9,en;q=0.8" gives "id-ID", since this app has no French.
+  const asked = ((await headers()).get('accept-language') ?? '').split(',').map((tag) => tag.split(';')[0].trim());
+  const locale = asked.find((tag) => LANGUAGES.includes(tag.split('-')[0])) ?? LANGUAGES[0];
+  return <html lang={locale} dir={localeDir(locale)}><body><Providers locale={locale}>{children}</Providers></body></html>;
 }
 ```
 

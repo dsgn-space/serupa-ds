@@ -38,7 +38,11 @@ export function main(argv) {
   let r;
   try { r = brandTheme({ name: rest[0], color: rest[1], tokens }); } catch (e) { stop(e.message); }
   const [name] = rest;
-  const said = ['light', 'dark'].map((m) => `${name}-${m}: primary ${r.picks[m].fill ? `${r.picks[m].fill} (${name}-${r.picks[m].fillFrom}${r.picks[m].fill === r.shades[r.picks[m].fillFrom] ? '' : ', a little lighter'}), text ${name}-${r.picks[m].primary}` : `${name}-${r.picks[m].primary}`}, hover ${r.picks[m].hover}, focus ring ${r.picks[m].focus}; more contrast ${r.picks[m].more}`);
+  const said = ['light', 'dark'].map((m) => {
+    const { primary, fill, fillFrom, more } = r.picks[m];
+    const accent = fill ? `${fill} (${name}-${fillFrom}${fill === r.shades[fillFrom] ? '' : ', a little lighter'})` : `${name}-${primary}`;
+    return `${name}-${m}: accent ${accent}, fg-accent and the focus ring ${name}-${primary}; more contrast ${name}-${more}`;
+  });
   if (out) {
     fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
     fs.writeFileSync(out, r.css);

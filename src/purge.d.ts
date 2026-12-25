@@ -25,3 +25,6 @@ export declare function serupaPurgePostcss(options?: SerupaPurgeOptions & {
   root?: string;
 }): { postcssPlugin: string; Once(root: unknown, helpers: unknown): void };
 export declare namespace serupaPurgePostcss { const postcss: true; }
+/** The PostCSS plugin again, for a tool that takes plugins by name (Next.js): `plugins: ['@diki-stwn/serupa-ds/purge']`.
+ *  @alias */
+export default serupaPurgePostcss;

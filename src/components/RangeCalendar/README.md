@@ -13,7 +13,7 @@ import { RangeCalendar } from "@diki-stwn/serupa-ds";
 ## When to use
 
 - A range picked on a page or panel where the calendar can stay open: a booking page, an analytics side panel, a request form with room for it.
-- Days that some can't be picked from, shown as such (`isDateDisabled`): booked nights, holidays.
+- Some days can't be picked, and people should see which (`isDateDisabled`): booked nights, holidays.
 
 ## When not to use
 

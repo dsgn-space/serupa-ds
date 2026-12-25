@@ -25,13 +25,17 @@ import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { ButtonGroup, Field, Prose, ToggleButton, Toolbar } from '@diki-stwn/serupa-ds';
 
-// Field hands its one child the control's id, aria-describedby (the hint and error) and aria-invalid: pass them on to
-// the editable element, with the label's words as its name (a <label for> doesn't name a contenteditable).
-function Editor({ label, value, onChange, ...field }) {
+// Field hands its one child the control's id, aria-describedby (the hint and error) and invalid: pass them on to the
+// editable element, with the label's words as its name (a <label for> doesn't name a contenteditable).
+function Editor({ label, value, onChange, invalid = false, disabled = false, ...field }) {
   const editor = useEditor({
     extensions: [StarterKit],
     content: value,
-    editorProps: { attributes: { ...field, role: 'textbox', 'aria-multiline': 'true', 'aria-label': label } },
+    editable: !disabled,
+    shouldRerenderOnTransaction: true,   // so the buttons follow the cursor: Tiptap 3 leaves it off
+    editorProps: {
+      attributes: { ...field, role: 'textbox', 'aria-multiline': 'true', 'aria-label': label, 'aria-invalid': String(invalid) },
+    },
     onUpdate: ({ editor }) => onChange(editor.getHTML()),
   });
   if (!editor) return null;

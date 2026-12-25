@@ -35,15 +35,17 @@ export interface Health {
 
 // Not imported directly: the file is made as Storybook and the site start, and a missing one shows a note, not an error.
 const files = import.meta.glob<{ default: Health }>('./generated/health.json');
-function useHealth(): Health | null | undefined {
-  const [h, setH] = React.useState<Health | null | undefined>(undefined);
+/** The numbers: given with the Health page, so it draws them at once and nothing moves down, or loaded on their own. */
+function useHealth(given?: Health): Health | null | undefined {
+  const [h, setH] = React.useState<Health | null | undefined>(given);
   React.useEffect(() => {
+    if (given) return;
     const load = files['./generated/health.json'];
     let live = true;
     if (!load) { setH(null); return; }
     void load().then((m) => { if (live) setH(m.default); }, () => { if (live) setH(null); });
     return () => { live = false; };
-  }, []);
+  }, [given]);
   return h;
 }
 
@@ -62,8 +64,8 @@ function Missing({ health }: { health: Health | null | undefined }) {
 }
 
 /** Where the numbers come from, and the figures at a glance. */
-export function HealthSummary() {
-  const h = useHealth();
+export function HealthSummary({ health }: { health?: Health }) {
+  const h = useHealth(health);
   if (!h) return <Missing health={h} />;
   const t = h.totals;
   const statuses = Object.entries(t.byStatus).map(([k, v]) => `${v} ${k}`).join(', ');
@@ -93,8 +95,8 @@ export function HealthSummary() {
 }
 
 /** The components that need a look: axe failures, low coverage, compiler skips. */
-export function HealthAttention() {
-  const h = useHealth();
+export function HealthAttention({ health }: { health?: Health }) {
+  const h = useHealth(health);
   if (!h) return <Missing health={h} />;
   const rows = h.components.flatMap((c) => [
     ...(c.a11y && c.a11y.passed < c.a11y.stories ? [{ c, what: `axe: ${c.a11y.stories - c.a11y.passed} of ${c.a11y.stories} stories fail`, more: c.a11y.problems.join('; ') }] : []),
@@ -114,8 +116,8 @@ export function HealthAttention() {
 }
 
 /** Every component's figures, one row each. */
-export function HealthComponents() {
-  const h = useHealth();
+export function HealthComponents({ health }: { health?: Health }) {
+  const h = useHealth(health);
   if (!h) return <Missing health={h} />;
   const size = (m: number | null | undefined, b: number | null | undefined) => kib(m) ?? (b != null ? `up to ${b} KiB` : '–');
   return <Table size="sm" striped stickyHeader caption={`${h.components.length} components`} containerProps={{ style: { maxBlockSize: 'var(--container-2xl)' } }}>
@@ -145,8 +147,8 @@ export function HealthComponents() {
 }
 
 /** The newest releases and what each brought, from CHANGELOG.md. */
-export function HealthReleases() {
-  const h = useHealth();
+export function HealthReleases({ health }: { health?: Health }) {
+  const h = useHealth(health);
   if (!h) return <Missing health={h} />;
   const KINDS = ['Added', 'Changed', 'Fixed', 'Removed'];
   return <Table size="sm" caption="The latest releases">

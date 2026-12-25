@@ -259,7 +259,7 @@ Made with \`serupa-create\`: React, Vite and TypeScript, with the Serupa design 
 - \`npm run typecheck\` checks the types
 - \`npm run check\` checks the types, then lints: jsx-a11y on every component (an \`<Image>\` needs \`alt\`) and Serupa's tokens in your CSS (\`var(--fg-muted)\`, not \`#6b7280\`). Run it before you call a change done.
 
-To update Serupa, change the tag of \`serupa-ds\` in \`package.json\`, run \`npm install\`, and read its CHANGELOG.md entries in between.
+To update Serupa, change the tag of \`@diki-stwn/serupa-ds\` in \`package.json\`, run \`npm install\`, and read its CHANGELOG.md entries in between.
 `,
   };
 }

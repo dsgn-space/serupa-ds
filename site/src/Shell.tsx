@@ -14,7 +14,7 @@ import { SkipLink } from '../../src/components/SkipLink/SkipLink';
 import { SerupaProvider } from '../../src/internal/provider';
 import { pageLanguage } from './language';
 import { pages, sectionOf, sections, type NavSection } from './pages';
-import { href, navigate, usePath } from './router';
+import { href, navigate, takeFocus, usePath } from './router';
 import { englishProps, openIn, say, searchWords, siteLanguage, siteLanguages, spokenProps, translated } from './words';
 import { ThemeControls } from './theme';
 import { searchPages } from './search';
@@ -122,6 +122,9 @@ export function Shell({ children, aside, english = false }: { children: React.Re
   const found = React.useMemo(() => (opened ? matches : matches.slice(0, FIRST)), [opened, matches]);
   const [browse, setBrowse] = React.useState(false);
   React.useEffect(() => { setBrowse(false); }, [path]);
+  const main = React.useRef<HTMLElement>(null);
+  // After every render, because a page whose text is still loading has no heading yet.
+  React.useEffect(() => takeFocus(main.current));
   // The drawer's list is drawn when it first opens, not hidden in every page; it stays, so closing doesn't empty it.
   const [browsed, setBrowsed] = React.useState(false);
   if (browse && !browsed) setBrowsed(true);
@@ -145,7 +148,7 @@ export function Shell({ children, aside, english = false }: { children: React.Re
     </PageWords>
     <div className="site-body" data-side={side ? '' : undefined} data-aside={aside ? '' : undefined}>
       {side && <PageWords><Side section={side} path={path} /></PageWords>}
-      <main id="main" className="site-main">
+      <main ref={main} id="main" className="site-main">
         {side && <PageWords><div className="site-browse" data-print="hide">
           <Button variant="outline" size="sm" startIcon="menu" onClick={() => setBrowse(true)}>{say(side.label)}</Button>
           <Drawer open={browse} onOpenChange={setBrowse} title={say(side.label)} placement="start">
