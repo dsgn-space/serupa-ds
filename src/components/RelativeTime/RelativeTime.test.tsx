@@ -154,3 +154,25 @@ describe('RelativeTime', () => {
     expect([el('rtl').textContent, readsLeftToRight(el('rtl'))]).toEqual(['3 minutes ago', true]);
   });
 });
+
+describe('RelativeTime: Gemini, 25 December', () => {
+  afterEach(() => { vi.useRealTimers(); });
+
+  test('BUG-014: a clock set back while none were shown is read again, not kept from the future', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] });
+    const base = new Date(2026, 9, 24, 12, 0, 0).getTime();
+    vi.setSystemTime(base + 120_000);
+    const first = await render(<SerupaProvider locale="en-US"><RelativeTime id="g-rt-a" date={base} /></SerupaProvider>);
+    expect(document.getElementById('g-rt-a')!.textContent).toBe('2 minutes ago');
+    await first.unmount();
+    vi.setSystemTime(base);
+    await render(<SerupaProvider locale="en-US"><RelativeTime id="g-rt-b" date={base} /></SerupaProvider>);
+    expect(document.getElementById('g-rt-b')!.textContent).toBe('now');
+  });
+
+  test('BUG-015: a year and a day across a new year is "last year", and Jan 31 to Mar 1 still "last month"', () => {
+    expect(relativeTime(new Date(2025, 11, 31, 12).getTime(), new Date(2027, 0, 1, 12).getTime(), 'en-US')).toBe('last year');
+    expect(relativeTime(new Date(2026, 0, 31, 12).getTime(), new Date(2026, 2, 1, 12).getTime(), 'en-US')).toBe('last month');
+    expect(relativeTime(new Date(2025, 0, 10, 12).getTime(), new Date(2027, 0, 12, 12).getTime(), 'en-US')).toBe('2 years ago');
+  });
+});

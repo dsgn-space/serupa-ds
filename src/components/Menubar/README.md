@@ -85,7 +85,7 @@ Drawn from the `Open` story.
 | `children` | `ReactNode` | | Its `MenubarMenu`s, in order. |
 | `id` | `string` | | Goes to the root `<div role="menubar">`. |
 
-`className`, `ref` and other props go to the `<div role="menubar">`. Its `onKeyDown` runs first and can call `preventDefault()` to stop the bar's keys.
+`className`, `ref` and other props go to the `<div role="menubar">`, but `role`. Its `onKeyDown` runs first and can call `preventDefault()` to stop the bar's keys.
 
 ### MenubarMenu
 
@@ -97,7 +97,7 @@ Drawn from the `Open` story.
 | `defaultOpen` | `boolean` | `false` | Open on arrival. |
 | `id` | `string` | | Goes to the name's `<button>`; its menu is named by it. |
 
-`className`, `ref` and other props go to the name's `<button>`. Outside a Menubar it is a plain Menu behind that button.
+`className`, `ref` and other props go to the name's `<button>`, but `role`. Outside a Menubar it is a plain Menu behind that button.
 
 ## Component tokens
 

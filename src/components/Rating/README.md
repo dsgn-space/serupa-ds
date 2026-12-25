@@ -60,7 +60,7 @@ Drawn from the `Disabled` story.
 
 - **Role and name:** interactive, it's a `role="radiogroup"` named by its Field label or `aria-label`, holding a native radio per choice, named by the `ratingStars` label ("1 star", "3.5 stars"; "3,5 bintang" in `idLabels`). `readOnly` is one `role="img"` named by the `ratingValue` label ("4.3 out of 5", after its own `aria-label`: "Average, 4.3 out of 5").
 - **Keyboard:** native radio group keys, below. The focused star gets the focus ring.
-- **Contrast:** the filled and empty star colors are 3:1 on the page in every theme (`Rating.test.tsx`). In forced colors, empty stars use the system's gray text and filled ones its text color.
+- **Contrast:** the filled star color is 3:1 on the page in every theme, and the empty one 1.3:1 (`border`, soft by design; `danger`, 3:1, when `invalid`) (`Rating.test.tsx`). In forced colors, filled stars are the system's text color and empty ones an outline in it on `Canvas`; `GrayText` is kept for disabled.
 - **What's still yours:** say what the rating is for in the label, and show the count of reviews in text next to a read-only average.
 
 ### Keyboard
@@ -90,9 +90,9 @@ Drawn from the `Disabled` story.
 | `name` | `string` | a generated one | Sends the rating with a form. |
 | `form` | `string` | | The id of a form elsewhere on the page that the radios belong to. |
 | `required` | `boolean` | `false` | Marks the radios required. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Stars of 20, 24 or 32px. In a narrower box the stars shrink alike to fit, down to 20px, so ten `lg` stars fit a phone. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Stars of 20, 24 or 32px. In a narrower box the stars shrink alike to fit, down to 22px when they can be picked (20px read-only), so ten `lg` stars fit a phone. |
 
-`className`, `style`, `ref` and other props go to the root `<div>`, which has `data-component="rating"` and `data-size`.
+`className`, `style`, `ref` and other props go to the root `<div>`, but `onChange` (use `onValueChange`); it has `data-component="rating"` and `data-size`.
 
 ## Component tokens
 

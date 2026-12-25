@@ -191,3 +191,21 @@ describe('Billing: a second press before the first send settles sends nothing', 
     expect(onCancel).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Billing: Gemini, 25 December, AUD-001', () => {
+  test('a cancel that fails after its dialog closed shows no error when Cancel plan opens it again', async () => {
+    let fail!: () => void;
+    const onCancel = vi.fn(() => new Promise<void>((_, no) => { fail = () => no(new Error('offline')); }));
+    const screen = await render(<Billing onCancel={onCancel} />);
+    await screen.getByRole('button', { name: 'Cancel plan' }).click();
+    await screen.getByRole('alertdialog').getByRole('button', { name: 'Cancel plan' }).click();
+    await expect.poll(() => onCancel.mock.calls.length).toBe(1);
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => document.querySelector('dialog[open]')).toBeNull();
+    React.act(() => { fail(); });
+    await new Promise((r) => setTimeout(r, 50));
+    await screen.getByRole('button', { name: 'Cancel plan' }).click();
+    await expect.element(screen.getByRole('alertdialog', { name: 'Cancel Team?' })).toBeVisible();
+    expect(screen.getByText('Couldn’t cancel Team. Try again.').elements()).toHaveLength(0);
+  });
+});

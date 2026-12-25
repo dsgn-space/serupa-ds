@@ -90,7 +90,7 @@ Drawn from the `Removable` story.
 | `sources` | `{ srcSet, media?, type?, sizes?, width?, height? }[]` | | Other versions, each a `<source>` in a `<picture>` ahead of `src`: for a media query (art direction) or a format. `width` and `height` for a version with another shape. |
 | `frameProps` | `HTMLAttributes` | | For the frame, such as `style={{ width: 240 }}`. |
 
-`ref`, `className`, `loading`, `width`, `height`, `srcSet`, `sizes`, `onLoad`, `onError` and other `<img>` props go to the `<img>`.
+`ref`, `className`, `loading`, `width`, `height`, `srcSet`, `sizes`, `onLoad`, `onError` and other `<img>` props go to the `<img>`, but `placeholder` and `children` (`alt` and `src` are its own, above).
 
 ## Component tokens
 

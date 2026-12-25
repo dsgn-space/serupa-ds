@@ -39,7 +39,7 @@ Drawn from the `Overflow` story.
 
 ## Usage
 
-- Give the group a `label` that says what the people are to the thing ("Assigned to", "Members"), so a screen reader hears more than a run of names.
+- Give the group an `aria-label` that says what the people are to the thing ("Assigned to", "Members"), so a screen reader hears more than a run of names.
 - Keep `max` small (3 to 5). Past that, the row reads as texture rather than people.
 - When you only have some of the people loaded, pass `total` so "+N" counts everyone not shown.
 - Use one `size` for the group; mixed sizes in one row look like a mistake.
@@ -64,10 +64,10 @@ Drawn from the `Overflow` story.
 
 ## Accessibility
 
-- **Role and name:** `role="group"`, named by `label`. Each avatar keeps its own name (and status), so a screen reader reads every person shown, then "N more".
+- **Role and name:** `role="group"`, named by `aria-label`. Each avatar keeps its own name (and status), so a screen reader reads every person shown, then "N more".
 - **Keyboard:** with `showMore` or `onMore`, "+N" is a button that Tab reaches and Enter or Space opens, named like the picture ("2 more"). Otherwise nothing of its own; avatars inside links or Tooltips are reached by Tab as usual.
 - **Contrast:** the "+N" text keeps 4.5:1 on its background in every theme (`AvatarGroup.test.tsx`).
-- **What's still yours:** a `label` for the group, and a `name` on every Avatar.
+- **What's still yours:** an `aria-label` for the group, and a `name` on every Avatar.
 
 ## Props
 

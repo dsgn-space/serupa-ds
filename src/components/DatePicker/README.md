@@ -117,7 +117,7 @@ For "when" (a meeting, a scheduled post, a delivery slot), pair DatePicker with 
 | `weekStartsOn` | `0`–`6` | the locale's | |
 | `weekNumbers` | boolean | `false` | Week numbers before the days, as Calendar's `weekNumbers` |
 | `calendar` | as Calendar's | `'gregory'` | The calendar system the popup's months follow (`'persian'`, `'islamic-umalqura'`, `'buddhist'` and more, as in Calendar). The typed date stays Gregorian, so what people type reads back as the same day. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Like Input. |
+| `size` | `'sm' \| 'md' \| 'lg'` | a `SerupaProvider`'s, or `'md'` | Like Input. |
 | `invalid` | `boolean` | `false` | Like Input. |
 | `name` | `string` | | Adds a hidden input that sends `yyyy-mm-dd`. With `form`, the hidden input belongs to that form too. |
 | `placeholder` | `string` | the locale's pattern, such as `mm/dd/yyyy` | |

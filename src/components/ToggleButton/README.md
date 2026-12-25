@@ -1,6 +1,6 @@
 # ToggleButton
 
-A Button that stays on or off, for a setting that applies right away: bold in a text editor, mute, show the grid. It has `aria-pressed`, and when it's on it turns primary-subtle with primary text.
+A Button that stays on or off, for a setting that applies right away: bold in a text editor, mute, show the grid. It has `aria-pressed`, and when it's on it turns `accent-subtle` with `fg-accent` text.
 
 **Also called:** on/off button, state button.
 
@@ -62,7 +62,7 @@ import { ToggleButton, ButtonGroup } from '@diki-stwn/serupa-ds';
 | `onPressedChange` | `(pressed) => void` | none | Called with the new state |
 | `variant` | `'outline'` \| `'ghost'` | `'outline'` | Ghost suits toolbars |
 
-Every other Button prop works (`size`, `icon`, `startIcon`, `endIcon`, `disabled`, `onClick`…), except `destructive` and `loading`. An `onClick` that calls `preventDefault()` stops the toggle. Disabled while on, it is drawn in neutrals (the highlight fill, muted text, the control border), so it still reads as on but not as something to press. It renders Button's element, with `data-component="button"` and the class `srp-toggle-button`.
+Every other prop of a Button that is a `<button>` works (`size`, `icon`, `startIcon`, `endIcon`, `disabled`, `onClick`…), except `variant`, `destructive`, `loading` and `loadingLabel`; it can't be a link (`href`). An `onClick` that calls `preventDefault()` stops the toggle. Disabled while on, it is drawn in neutrals (the highlight fill, muted text, the control border), so it still reads as on but not as something to press. It renders Button's element, with `data-component="button"` and the class `srp-toggle-button`.
 
 ## Component tokens
 

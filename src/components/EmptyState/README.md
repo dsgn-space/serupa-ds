@@ -80,7 +80,7 @@ Drawn from the `LongText` story.
 | `actions` | node | none | One or two Buttons |
 | `size` | `'sm'` \| `'md'` | `'md'` | `sm` fits inside a card, a table or a menu |
 | `variant` | `'plain'` \| `'dashed'` | `'plain'` | A dashed frame, for a drop zone or a slot to fill |
-| `headingLevel` | `2`–`6` | `3` | The title's heading level |
+| `headingLevel` | `1`–`6` | `3` | The title's heading level |
 | `suggestions` | string[] | none | Searches to try instead, after "Did you mean:" |
 | `onSuggestion` | `(suggestion: string) => void` | none | Called with the suggestion picked; without it suggestions are plain text |
 | `onClearFilters` | `() => void` | none | Adds a "Clear filters" button after the actions, which calls it |

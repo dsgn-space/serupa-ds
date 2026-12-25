@@ -97,7 +97,7 @@ Keys stop at `min` and `max`.
 | `min`, `max` | string | | The earliest and latest periods that can be chosen, written as `value` is |
 | `locale` | string | the provider's, else the browser's | Month names and digits |
 | `placeholder` | string | "Choose a month" | Shown with nothing chosen |
-| `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | 24, 32 or 44px, like Select |
+| `size` | `'sm'` \| `'md'` \| `'lg'` | a `SerupaProvider`'s, or `'md'` | 24, 32 or 44px, like Select |
 | `invalid` | boolean | `false` | A danger border and `aria-invalid`; set for you in a Field with an error |
 | `required` | boolean | `false` | A period must be chosen: `aria-required` on the button, and the form isn't sent without one (the button is marked invalid and takes focus). A required Field sets only `aria-required`, as it does on an Input |
 | `name` | string | | A form gets the value under it, and a form reset brings back `defaultValue` |

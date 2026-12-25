@@ -68,7 +68,7 @@ export interface DataGridProps<R extends object = DataGridRow> extends Omit<Reac
   loading?: boolean | undefined;
   /** How many placeholder rows show while loading with no rows: about as many as will load. Default: 3. */
   loadingRows?: number | undefined;
-  /** Said once as the placeholders appear ("Loading timesheet"), after the loader's delay. Default: "Loading" (labels.loading). */
+  /** Said once as the placeholders appear ("Loading timesheet"), after the loader's delay. Default: "Loading…" (labels.loading). */
   loadingLabel?: string | undefined;
   /** Shown in one row across every column when there are no rows and it isn't loading: an EmptyState when there are
    *  none, or an Alert with Retry when they didn't load. */

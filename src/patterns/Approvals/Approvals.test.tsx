@@ -139,3 +139,13 @@ describe('Patterns/Approvals: a second press on Approve (Audit 5)', () => {
     await expect.poll(() => document.activeElement?.getAttribute('aria-label') ?? '').toMatch(/^Decline Dewi/);
   });
 });
+
+describe('Patterns/Approvals: Gemini, 25 December, AUD-002', () => {
+  test('its decline dialog, closed, has a name, so nothing warns', async () => {
+    const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      await render(<Approvals />);
+      expect(spy.mock.calls.map((c) => String(c[0])).filter((m) => m.includes('no-name'))).toEqual([]);
+    } finally { spy.mockRestore(); }
+  });
+});

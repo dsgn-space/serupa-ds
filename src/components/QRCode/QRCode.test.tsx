@@ -149,3 +149,29 @@ test('the Refresh button of an expired code is solid, hovered too, so the faded 
   await userEvent.hover(b);
   expect(alpha()).toBe('1');
 });
+
+describe('QRCode: Gemini, 25 December', () => {
+  function App() {
+    const [status, setStatus] = React.useState<'expired' | 'loading'>('expired');
+    return <SerupaProvider locale="en-US"><QRCode id="g-q" value="https://acme.example/pair/1" label="Pair your phone" status={status} onRefresh={() => setStatus('loading')} /><button>After</button></SerupaProvider>;
+  }
+
+  test('BUG-005: Get a new code leaves focus on the code, not the page, and the code is no stop once focus leaves', async () => {
+    await render(<App />);
+    const again = el('g-q').querySelector('button')!;
+    again.focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => el('g-q').querySelector('button')).toBeNull();
+    await expect.poll(() => document.activeElement).toBe(el('g-q'));
+    await userEvent.tab();
+    expect(el('g-q').hasAttribute('tabindex')).toBe(false);
+  });
+
+  test('BUG-013: a code that can\'t be scanned now is hidden from a screen reader, and named again once it can', async () => {
+    const screen = await render(<SerupaProvider locale="en-US"><QRCode id="g-h" value="x" label="Pair your phone" status="expired" /></SerupaProvider>);
+    const svg = () => el('g-h').querySelector('svg')!;
+    expect([svg().getAttribute('aria-hidden'), svg().getAttribute('role')]).toEqual(['true', null]);
+    await screen.rerender(<SerupaProvider locale="en-US"><QRCode id="g-h" value="x" label="Pair your phone" /></SerupaProvider>);
+    expect([svg().getAttribute('aria-hidden'), svg().getAttribute('role'), svg().getAttribute('aria-label')]).toEqual([null, 'img', 'Pair your phone']);
+  });
+});

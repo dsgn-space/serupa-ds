@@ -149,7 +149,8 @@ function NotificationCenterRender({ ref, ...props }: NotificationCenterProps & R
     const to = (rows && rows.length ? rows[Math.min(at.current, rows.length - 1)] : none.current) as HTMLElement | null;
     at.current = -1;
     if (to) to.focus();
-  }, [items]);
+    // asking too: "Clear all" confirmed against an app that empties the list later still keeps focus in the drawer.
+  }, [items, asking]);
   return (
     <Drawer {...rest} ref={ref} className={cn('srp-notification-center', props.className)} open={props.open} defaultOpen={props.defaultOpen} onOpenChange={onOpenChange}
       placement={props.placement} size={props.size} modal={props.modal} closeButton={props.closeButton} closeLabel={props.closeLabel} closeOnBackdrop={props.closeOnBackdrop} swipeToClose={props.swipeToClose} initialFocus={props.initialFocus} finalFocus={props.finalFocus}

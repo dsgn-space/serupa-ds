@@ -78,7 +78,7 @@ Drawn from the `VariantsAndSizes` story.
 | `onCopyError` | `(error) => void` | | When copying fails (it also shows and says so). |
 | `variant`, `size` | as Button | `'outline'`, `'sm'` | |
 
-Every other [Button](../Button/README.md) prop and `ref` go to the `<button>`, which has `data-component="button"`, the `srp-copy-btn` class, `data-copied` while it shows "Copied", and `data-failed` while it shows "Couldn’t copy".
+Every other [Button](../Button/README.md) prop and `ref` go to the `<button>`, but `icon`, `startIcon`, `endIcon`, `loading`, `loadingLabel` and `loadingText`, since it draws its own icon and states (`value` and `onCopy` are its own, above). The `<button>` has `data-component="button"`, the `srp-copy-btn` class, `data-copied` while it shows "Copied", and `data-failed` while it shows "Couldn’t copy".
 
 ## Component tokens
 

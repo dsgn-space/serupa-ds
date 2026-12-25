@@ -203,3 +203,19 @@ describe('from the bug hunt of 19 December', () => {
     expect(onRemove).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Patterns/Share dialog: Gemini, 25 December (the kind of Billing AUD-001)', () => {
+  test('an invite that fails after the dialog closed shows no error when it opens again', async () => {
+    let fail!: () => void;
+    const screen = await render(<ShareDialog defaultOpen nativeShare={null} onInvite={() => new Promise<void>((_, no) => { fail = () => no(new Error('offline')); })} />);
+    await screen.getByRole('textbox', { name: 'Add people' }).fill('eko@example.com');
+    await screen.getByRole('button', { name: 'Add' }).click();
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => document.querySelector('dialog[open]')).toBeNull();
+    React.act(() => { fail(); });
+    await new Promise((r) => setTimeout(r, 50));
+    await screen.getByRole('button', { name: 'Share' }).click();
+    await expect.poll(() => document.querySelector('dialog[open]')).not.toBeNull();
+    expect(screen.getByText('Couldn’t add them. Try again.').elements()).toHaveLength(0);
+  });
+});

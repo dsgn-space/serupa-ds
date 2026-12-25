@@ -117,3 +117,12 @@ describe('Watermark', () => {
     expect(tile(['机密文件'], 3, 0).w).toBeGreaterThan(tile(['abcd'], 3, 0).w);
   });
 });
+
+describe('Watermark: Gemini, 25 December, BUG-011', () => {
+  test('a control character or half a surrogate pair in text still makes a mark that reads as SVG', () => {
+    const svg = decodeURIComponent(tile(['Draft\u0008 copy', 'Half \ud83d pair 😀'], 3, -30).url.slice('url("data:image/svg+xml,'.length, -2));
+    const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+    expect(doc.querySelector('parsererror')).toBeNull();
+    expect([...doc.querySelectorAll('tspan')].map((t) => t.textContent)).toEqual(['Draft copy', 'Half  pair 😀']);
+  });
+});

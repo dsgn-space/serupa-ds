@@ -299,7 +299,11 @@ function PhoneInputRender({ ref, ...props }: PhoneInputProps & React.RefAttribut
       e.preventDefault();
       e.stopPropagation();   // a dialog the field is in stays open
       close('trigger');
-    } else if (e.key === 'Tab') setOpen(false);
+    } else if (e.key === 'Tab') {
+      // The list sits after the number in the page, so Tab would pass the number by: it goes there, Shift+Tab to the button.
+      e.preventDefault();
+      close(e.shiftKey ? 'trigger' : 'field');
+    }
   };
 
   return (

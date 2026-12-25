@@ -75,25 +75,31 @@ export function byMonth(changes: Change[]) {
 export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, loading = false, loadFailed = false, onRetry, online }: WhatsNewProps) {
   const locale = useLocale();
   const [kind, setKind] = React.useState<'all' | ChangeKind>('all');
-  const [shown, setShown] = React.useState(months);
+  // How many months show at first and each press adds: at least one, whatever months says. The months a press added
+  // are kept apart, so a new months prop shows at once.
+  const step = Number.isFinite(months) && months >= 1 ? Math.floor(months) : 1;
+  const [extra, setExtra] = React.useState(0);
+  const shown = step + extra;
   const firstAdded = React.useRef<string | null>(null);
   const shownList = kind === 'all' ? changes : changes.filter((c) => c.kind === kind);
   const groups = byMonth(shownList);
   const visible = groups.slice(0, shown);
   const count = visible.reduce((n, g) => n + g.changes.length, 0);
-  const unseen = changes.filter((c) => c.date > lastSeen).length;
+  // Newer than the last visit: a day on either side is compared as a day, so a change from that day isn't new.
+  const isNew = (d: string) => (d.length > 10 && lastSeen.length > 10 ? d > lastSeen : d.slice(0, 10) > lastSeen.slice(0, 10));
+  const unseen = changes.filter((c) => isNew(c.date)).length;
   const monthName = (m: string) => formatDate(`${m}-01`, locale, { options: { month: 'long', year: 'numeric' } });
   const dayName = (d: string) => formatDate(d, locale, { options: { day: 'numeric', month: 'long' } });
 
   const more = () => {
     firstAdded.current = groups[shown]?.changes[0]?.id ?? null;
-    setShown((s) => s + months);
+    setExtra((x) => x + step);
   };
   React.useEffect(() => {
     if (!firstAdded.current) return;
     document.getElementById(`change-${firstAdded.current}-title`)?.focus();
     firstAdded.current = null;
-  }, [shown]);
+  }, [extra]);
 
   return (
     <div className="min-h-screen bg-bg text-fg">
@@ -105,11 +111,11 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the changes loaded before you went offline.</OfflineBanner>
-          <PageHeader title="What’s new" description={loading || loadFailed ? undefined : unseen ? `${unseen === 1 ? '1 change' : `${formatNumber(unseen, locale)} changes`} since your last visit, marked below.` : 'You’ve seen every change. New ones show here first.'} />
+          <PageHeader title="What’s new" description={loading || loadFailed ? undefined : !changes.length ? 'Nothing has changed yet. New changes show here first.' : unseen ? `${unseen === 1 ? '1 change' : `${formatNumber(unseen, locale)} changes`} since your last visit, marked below.` : 'You’ve seen every change. New ones show here first.'} />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load what’s new" onRetry={() => onRetry?.()} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading what’s new" /></Card> : (<>
+            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading what’s new" /></Card> : !changes.length ? null : (<>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-6">
-            <SegmentedControl aria-label="Show" value={kind} onValueChange={(v) => { setKind(v); setShown(months); }}
+            <SegmentedControl aria-label="Show" value={kind} onValueChange={(v) => { setKind(v); setExtra(0); }}
               options={[{ value: 'all', label: 'All' }, { value: 'new', label: 'New' }, { value: 'improved', label: 'Improved' }, { value: 'fixed', label: 'Fixed' }]} />
             <p role="status" id="changes-count" className="m-0 text-sm text-fg-secondary">{count === 1 ? 'Showing 1 change' : `Showing ${formatNumber(count, locale)} changes`}</p>
           </div>
@@ -121,7 +127,7 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
                   <article key={c.id} aria-labelledby={`change-${c.id}-title`} className="flex flex-col gap-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge tone={KINDS[c.kind].tone}>{KINDS[c.kind].label}</Badge>
-                      {c.date > lastSeen ? <Badge tone="primary" variant="outline">Since your last visit</Badge> : null}
+                      {isNew(c.date) ? <Badge tone="primary" variant="outline">Since your last visit</Badge> : null}
                       <time dateTime={c.date} className="text-sm text-fg-secondary">{dayName(c.date)}</time>
                     </div>
                     <h3 id={`change-${c.id}-title`} tabIndex={-1} className="m-0 text-base font-semibold outline-none">{c.title}</h3>

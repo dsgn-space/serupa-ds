@@ -58,7 +58,7 @@ Drawn from the `Playground` story.
 ## Accessibility
 
 - It's a `<header>` (the banner landmark, when it's the page's top-level header) holding a `<nav>` named "Main", so people can jump to the links.
-- The current page has `aria-current="page"`, a shaded background and, when more contrast is asked for, a 2px bar along its bottom (at the start of a link in a menu panel). Hover shades a link (`fill-secondary`; `fill-secondary` in a menu panel; zinc-100 in light, like the current page) but never draws the bar; the current page darkens one step under the pointer. In forced colors (Windows High Contrast), where the shading is dropped, it has an outline.
+- The current page has `aria-current="page"`, a shaded background and, when more contrast is asked for, a 2px bar along its bottom (at the start of a link in a menu panel). Hover shades a link (`fill-secondary`, in a menu panel too, like the current page) but never draws the bar; the current page darkens one step under the pointer. In forced colors (Windows High Contrast), where the shading is dropped, it has an outline.
 - On small screens the menu button has `aria-expanded` and `aria-controls`. Escape closes the menu and returns focus to the button. On a phone, the Back gesture or button closes it the same way, an open NavbarMenu panel first, before it leaves the page.
 - With the menu open, Tab goes from the button into the links, in the order they appear, since the panel opens under the bar: the links come after the button in the DOM while it's open. Tab past the last link, any move of focus out of the bar, or a press outside it closes the menu.
 - The panel fades in as it opens and unrolls down from the bar, over 150ms, and fades back out when it closes, as Popover and Menu do. While it fades out it stays after the button and can't be used. With reduced motion it only fades.
@@ -95,7 +95,7 @@ Drawn from the `Playground` story.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `current` | boolean | `false` | The current page: shaded, with a bar in the primary color and `aria-current="page"` |
+| `current` | boolean | `false` | The current page: shaded, with `aria-current="page"` (and a 2px `fg` bar with more contrast) |
 | `as` | a component | the `configure({ link })` link, else `'a'` | Your router's link component. Set it once for the app with `configure({ link })`; `as` wins for one link. Typed: the props and `ref` are those of the element `as` names, so `as={RouterLink} to="/team"` checks `to`, and without `as` they're an `<a>`'s. A link set only with `configure({ link })` is typed as an `<a>`, so pass it `href`. |
 
 Following a link closes the small-screen menu. `href`, `className`, `ref` and everything else go to the link (an `<a>`, or what `as` names).
@@ -124,7 +124,7 @@ Following a link closes the small-screen menu. `href`, `className`, `ref` and ev
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `description` | node | none | A line under the name saying what's there, read as the link's description |
-| `current` | boolean | `false` | The current page: shaded, with a bar in the primary color and `aria-current="page"` |
+| `current` | boolean | `false` | The current page: shaded, with `aria-current="page"` (and a 2px `fg` bar with more contrast) |
 | `as` | a component | the `configure({ link })` link, else `'a'` | Your router's link component, as on NavbarLink |
 
 Following one closes its panel and the small-screen menu. `id`, `href`, `className`, `ref` and everything else go to the link.
@@ -145,7 +145,7 @@ Each is an optional override: set it on the page, a container or one navbar. The
 | `--navbar-link-text` | `fg-secondary` | A link (4.5:1 on bg and link-bg-hover). |
 | `--navbar-link-text-hover` | `fg` | A link on hover. |
 | `--navbar-link-text-active` | `fg-accent` | The current page's link: fg-accent, as BottomNav's current item. |
-| `--navbar-link-bg-hover` | `fill-secondary` | A link's background on hover: zinc-100 in light, like the current page's; only the current page draws the bar. |
+| `--navbar-link-bg-hover` | `fill-secondary` | A link's background on hover, like the current page's; only the current page draws the bar. |
 | `--navbar-menu-link-bg-hover` | `fill-secondary` | A link in a menu panel on hover: the raised hover step, since the panel floats. |
 | `--navbar-link-bg-active` | `accent-subtle` | The current page's link background: the accent tint, as every other selection. |
 | `--navbar-link-indicator` | `fg` | The 2px bar under the current page's link (at the start of a menu link), which hover never draws. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |

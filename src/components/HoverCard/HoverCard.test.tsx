@@ -254,3 +254,30 @@ describe('bug hunt s5', () => {
     expect(isOpen('hc')).toBe(false);
   });
 });
+
+describe('HoverCard: Gemini, 25 December, BUG-001', () => {
+  test('in a shadow root, Escape from inside the card closes it and focus goes back to the trigger', async () => {
+    const { createRoot } = await import('react-dom/client');
+    const host = document.createElement('div');
+    document.body.append(host);
+    const sr = host.attachShadow({ mode: 'open' });
+    const mount = document.createElement('div');
+    sr.append(mount);
+    const root = createRoot(mount);
+    try {
+      await React.act(async () => {
+        root.render(<HoverCard id="g-hcs" openDelay={0} closeDelay={0} trigger={<a id="g-ts" href="#dewi">@dewi</a>}><a id="g-ins" href="#projects">Projects</a></HoverCard>);
+      });
+      const t = sr.getElementById('g-ts')!;
+      await userEvent.hover(t);
+      await expect.poll(() => !sr.getElementById('g-hcs')!.hidden).toBe(true);
+      sr.getElementById('g-ins')!.focus();
+      await userEvent.keyboard('{Escape}');
+      await expect.poll(() => sr.getElementById('g-hcs')!.hidden).toBe(true);
+      expect(sr.activeElement).toBe(t);
+    } finally {
+      await React.act(async () => { root.unmount(); });
+      host.remove();
+    }
+  });
+});

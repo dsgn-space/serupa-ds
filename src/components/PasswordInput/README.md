@@ -83,12 +83,12 @@ Drawn from the `CapsLockOn` story.
 | `defaultRevealed` | boolean | `false` | Shows it at first (uncontrolled) |
 | `onRevealedChange` | `(revealed) => void` | none | Called when the button is pressed |
 | `toggleLabel` | string | `"Show password"` | The button's name |
-| `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | 24, 32 or 44px, like Input |
+| `size` | `'sm'` \| `'md'` \| `'lg'` | a `SerupaProvider`'s, or `'md'` | 24, 32 or 44px, like Input |
 | `invalid` | boolean | `false` | A danger border and `aria-invalid` |
 | `startIcon` | an icon name or element | none | A decorative icon before the text |
 | `capsLockHint` | boolean | `true` | Shows a caps-lock icon and reads out "Caps Lock is on" while it is |
 
-`autoComplete` defaults to `"current-password"`; use `"new-password"` when creating one. `ref`, `value`, `onChange` and every other input attribute go to the `<input>`; `className` and `style` go to the box, which has `data-component="password-input"`.
+`autoComplete` defaults to `"current-password"`; use `"new-password"` when creating one. Every Input prop works but `type`, `actions`, `showCount`, `prefix`, `suffix` and `endIcon` (the eye button takes the end); `spellCheck`, `autoCapitalize` and `autoCorrect` are always off. `ref`, `value`, `onChange` and every other input attribute go to the `<input>`; `className` and `style` go to the box, which has `data-component="password-input"`.
 
 ## Component tokens
 

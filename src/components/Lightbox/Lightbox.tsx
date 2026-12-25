@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn, useIsoLayoutEffect } from '../../internal/cn';
+import { cn, hasContent, useIsoLayoutEffect } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { displayNumber } from '../../internal/numbers';
 import { useLocale, useSettings } from '../../internal/provider';
@@ -124,8 +124,8 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
   // On the dialog, so the keys work wherever focus is in it: the × it starts on, or the arrows.
   const onKeyDown = (e: React.KeyboardEvent<HTMLDialogElement>) => {
     if (rest.onKeyDown) rest.onKeyDown(e);
-    // With Alt, Ctrl or ⌘ the keys are the browser's (Alt+← goes back a page); in a field they move the caret.
-    if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented || (e.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"]')) return;
+    // With Alt, Ctrl, ⌘ or Shift the keys are the browser's (Alt+← goes back a page); in a field they move the caret.
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented || (e.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"]')) return;
     const back = rtl() ? 'ArrowRight' : 'ArrowLeft', fwd = rtl() ? 'ArrowLeft' : 'ArrowRight';
     // From an arrow button, a key that reaches an end turns that button off under focus, as a press does: focus goes
     // to the other arrow.
@@ -152,6 +152,15 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
     go(live.current + (forward ? 1 : -1));
   };
 
+  // The arrows go when the pictures come down to one: if one had focus, the close button takes it, not the page.
+  const keepFocus = (nav: HTMLDivElement | null) => {
+    if (!nav) return;
+    return () => {
+      if (!nav.contains(nav.ownerDocument.activeElement)) return;
+      const close = nav.closest('dialog')?.querySelector<HTMLElement>('.srp-dialog__close');
+      queueMicrotask(() => { if (close && close.isConnected) close.focus(); });
+    };
+  };
   const first = !loop && index === 0, last = !loop && index === count - 1;
   // The count between the arrows describes the dialog: shown once, not again under the title.
   const countId = React.useId();
@@ -159,16 +168,16 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
   const prevIcon = icons.ChevronLeft, nextIcon = icons.ChevronRight;
   return (
     <Dialog {...rest} ref={ref} onKeyDown={onKeyDown} open={open && !!item} onOpenChange={setOpen} size="lg" title={item ? item.alt : undefined}
-      aria-describedby={rest['aria-describedby'] || (count > 1 ? countId : undefined)}
+      aria-describedby={cn(rest['aria-describedby'], count > 1 && countId) || undefined}
       className={cn('srp-lightbox', className)} data-component="lightbox">
       {item ? (
         <div ref={restyle} className="srp-lightbox__body" data-index={index} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => { start.current = null; }}>
           <figure className="srp-lightbox__figure">
             <Stage key={item.src} item={item} />
-            {item.caption != null ? <figcaption className="srp-lightbox__caption">{item.caption}</figcaption> : null}
+            {hasContent(item.caption) ? <figcaption className="srp-lightbox__caption">{item.caption}</figcaption> : null}
           </figure>
           {count > 1 ? (
-            <div className="srp-lightbox__nav">
+            <div className="srp-lightbox__nav" ref={keepFocus}>
               <IconButton icon={prevIcon} label={sds.labels.previousImage} variant="outline" shape="circle" ref={prevNav} disabled={first} onClick={(e) => { handover(e.currentTarget, () => nextNav.current); go(live.current - 1); }} />
               <span className="srp-lightbox__count" id={countId}>{place}</span>
               <IconButton icon={nextIcon} label={sds.labels.nextImage} variant="outline" shape="circle" ref={nextNav} disabled={last} onClick={(e) => { handover(e.currentTarget, () => prevNav.current); go(live.current + 1); }} />

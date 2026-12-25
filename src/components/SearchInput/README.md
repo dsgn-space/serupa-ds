@@ -54,7 +54,7 @@ Drawn from the `Invalid` story.
 ## Behavior
 
 - The × shows only when there's text and the field isn't disabled or read-only. Clicking it clears the field and keeps focus there.
-- Escape clears a field that has text, and stops there, so a surrounding Dialog or Popover stays open. On an empty field Escape passes through.
+- Escape clears a field that has text and isn't disabled or read-only, and stops there, so a surrounding Dialog or Popover stays open. On an empty, disabled or read-only field Escape passes through.
 - A form reset empties the field, or puts `defaultValue` back, and the × follows it.
 - The browser's own clear button is hidden, so there's only one ×.
 - A press anywhere else on the box, on the search icon or the side padding, focuses the field with the caret at the end, as Input's box does.
@@ -80,7 +80,7 @@ Drawn from the `Invalid` story.
 
 ## Props
 
-Every Input prop works (`size`, `invalid`, `value`, `defaultValue`, `onChange`, `placeholder`, `disabled`…), except `type`, `startIcon` and `endIcon`.
+Every Input prop works (`size`, `invalid`, `value`, `defaultValue`, `onChange`, `placeholder`, `disabled`…), except `type`, `actions`, `showCount`, `prefix`, `suffix`, `startIcon` and `endIcon`.
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |

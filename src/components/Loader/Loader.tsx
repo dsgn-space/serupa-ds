@@ -17,7 +17,7 @@ export interface LoaderProps extends React.HTMLAttributes<HTMLSpanElement> {
   size?: 'sm' | 'md' | 'lg' | undefined;
   /** 'neutral' (default): the text color, so it fits any surface. 'primary' or 'muted' color the ring or dots with those aliases (the text variant stays in the text color). 'inverse': white in every theme, for dark scrims, overlays and media. */
   tone?: LoaderTone | undefined;
-  /** Announced to screen readers when the loader appears, and its accessible name (role="progressbar"); the words the text variant shows. Default: 'Loading'. Pass '' when something nearby already announces it (the loader is then decorative). */
+  /** Announced to screen readers when the loader appears, and its accessible name (role="progressbar"); the words the text variant shows. Default: 'Loading…'. Pass '' when something nearby already announces it (the loader is then decorative). */
   label?: string | undefined;
   /** Milliseconds to wait before showing, so fast requests don't flash a loader. Its space is kept meanwhile. Default: 300. 0 shows it at once. */
   delay?: number | undefined;
@@ -30,7 +30,7 @@ export interface LoaderProps extends React.HTMLAttributes<HTMLSpanElement> {
    (the label's words, with a shine sweeping through them); sizes sm, md, lg (16, 24, 40px drawings; text-xs, text-sm,
    text-base words); tone "neutral" (the text color), "primary", "muted" (the ring or dots) or "inverse" (white, for
    dark scrims and media). By default it waits delay ms (300) before it appears, so fast requests don't flash it, then
-   stays at least 500ms (loading={false} ends it), and announces label ("Loading") to screen readers; label="" makes it
+   stays at least 500ms (loading={false} ends it), and announces label ("Loading…") to screen readers; label="" makes it
    decorative, for when something nearby already says it's loading. */
 const VARIANTS: readonly LoaderVariant[] = ['ring', 'dots', 'text'];
 const TONES: readonly LoaderTone[] = ['neutral', 'primary', 'muted', 'inverse'];

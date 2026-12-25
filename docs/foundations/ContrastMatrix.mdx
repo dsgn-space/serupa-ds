@@ -3,10 +3,12 @@ import { ContrastMatrix } from '../contrast';
 
 <Meta title="Foundations/Contrast matrix" />
 
+{/* description: Every text, icon, border and focus-ring color pair the components draw, with its contrast ratio in each theme. */}
+
 # Contrast matrix
 
 Every text, icon, border and focus-ring color pair the components put on screen, with its WCAG 2.2 contrast ratio in each theme. Text needs 4.5:1. Icons, borders and the focus ring need 3:1. Where `data-contrast="more"` (or the system's more-contrast setting) changes a pair, the ratio it reaches then is shown under it.
 
-The page is worked out from `tokens.json` on each build. The pairs come from `tools/tokens/contrast-pairs.mjs`, which the foundation test checks in every theme too, so a pair that falls below what it needs fails the build before it reaches this page.
+The page is worked out from `tokens.json` on each build. The pairs come from `tools/tokens/contrast-pairs.mjs`, which the foundation test checks in every theme too, so a pair that falls below what it needs fails the build before it reaches this page. The colors themselves are in [Colors](?path=/docs/foundations-colors--docs), and the themes in [Themes](?path=/docs/foundations-themes--docs).
 
 <ContrastMatrix />

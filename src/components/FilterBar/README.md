@@ -61,7 +61,7 @@ Drawn from the `Playground` story.
 - **Keyboard:** see the table. After a chip is removed, focus moves to the next chip (or the one before, or "Add filter"); after "Clear all", to "Add filter"; closing an editor returns focus to its chip.
 - **Long chips:** a chip too long for the bar ends in an ellipsis and shows what it says in full in a tooltip on hover and on keyboard focus; its name is still the whole sentence.
 - **Announcements:** the count is a `status`, so a change is read out politely.
-- **Contrast:** chip text reads 4.5:1 on the chip and its outline 3:1, the count 4.5:1 on the page, in every theme (`FilterBar.test.tsx`).
+- **Contrast:** chip text reads 4.5:1 on the chip and the count 4.5:1 on the page, in every theme. A chip's outline is the soft `border`, as a tag's is: its words mark the chip.
 - **What's still yours:** labels and option names that make sense read aloud in a sentence ("Owner is Ana").
 
 ### Keyboard
@@ -86,7 +86,7 @@ Drawn from the `Playground` story.
 | `actions` | `ReactNode` | | Before the count, such as a sort Select |
 | `id` | `string` | | Goes to the root `<div>`. |
 
-`className`, `ref` and other props go to the root `<div>`.
+`className`, `ref` and other props go to the root `<div>`, but `onChange` and `children` (the filters are `fields` and `value`, above).
 
 ## Component tokens
 

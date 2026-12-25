@@ -25,7 +25,7 @@
       "indicator-dark": {
         "$type": "color",
         "$value": "{color.fill}",
-        "$description": "The selected segment's background in a dark theme: solid zinc-500, so it stands out on the translucent track as white does in light, whatever surface the control is on, and white text keeps 4.5:1 on it.",
+        "$description": "The selected segment's background in a dark theme: the fill layer (zinc-500 at 52%), laid over the translucent track, so it stands out as white does in light, and white text keeps 4.5:1 on it.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--segmented-control-indicator-dark"

@@ -122,9 +122,12 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
   // app of each removal once. And one invite at a time: Add takes no second press while one is being sent.
   const shut = React.useRef(!defaultOpen);
   const sending = React.useRef(false);
+  // Each opening is a round: an invite that fails after the dialog closed says nothing when it opens again.
+  const round = React.useRef(0);
   const close = (o: boolean) => {
     if (!o && shut.current) return;
     shut.current = !o;
+    round.current++;
     setOpen(o);
     if (o) return;
     // Closing is when a removal is for good.
@@ -164,7 +167,7 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
     if (sending.current) return;
     sending.current = true;
     setBusy(true);
-    const typed = text;
+    const typed = text, mine = round.current;
     void Promise.resolve().then(() => onInvite?.(emails, access)).then(() => {
       // Someone removed and invited again keeps their row, with the new access, rather than being removed on close.
       const back = list.filter((p) => removed.has(p.id) && emails.includes(p.email.toLowerCase()));
@@ -174,8 +177,8 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
       // What was typed while they were added isn't added yet, so it stays.
       setText((now) => (now === typed ? '' : now));
       announce(emails.length === 1 ? `Added ${emails[0]}` : `Added ${formatNumber(emails.length, locale)} people`);
-      later(focusId('share-emails'));
-    }, () => setFailed(true)).finally(() => { sending.current = false; setBusy(false); });
+      if (mine === round.current) later(focusId('share-emails'));
+    }, () => { if (mine === round.current) setFailed(true); }).finally(() => { sending.current = false; setBusy(false); });
   };
 
   return (

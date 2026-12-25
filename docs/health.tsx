@@ -84,7 +84,7 @@ export function HealthSummary() {
       <DescriptionItem term="Tests">{t.tests.toLocaleString('en')} in the components' own test files{t.untested.length ? `; none for ${t.untested.join(', ')}` : ', every component has some'}</DescriptionItem>
       <DescriptionItem term="Stories">{t.stories.toLocaleString('en')}</DescriptionItem>
       {t.coverage && <DescriptionItem term="Test coverage">{`${pct(t.coverage.lines)} of lines, ${pct(t.coverage.functions)} of functions, ${pct(t.coverage.branches)} of branches`}</DescriptionItem>}
-      {t.a11y && <DescriptionItem term="Accessibility (axe, WCAG 2.2 AA)">{`${t.a11y.passed} of ${t.a11y.stories} stories pass in every theme and with more contrast; ${t.a11y.docsPassed} of ${t.a11y.docs} docs page checks pass`}</DescriptionItem>}
+      {t.a11y && <DescriptionItem term="Accessibility (axe, WCAG 2.2 AA)">{`${t.a11y.passed} of ${t.a11y.stories} stories pass in the six themes with pictures and with more contrast; ${t.a11y.docsPassed} of ${t.a11y.docs} docs page checks pass`}</DescriptionItem>}
       <DescriptionItem term="Conformance report">{h.conformance.standard}, reviewed for {h.conformance.reviewed.version}: {conf['Supports'] ?? 0} supported, {conf['Partially Supports'] ?? 0} partly, {conf['Not Applicable'] ?? 0} the app's alone</DescriptionItem>
       <DescriptionItem term="Role and name baselines">{t.ariaBaselines} of {t.components} components</DescriptionItem>
       <DescriptionItem term="React Compiler">{whole} of {t.components} compile whole; {t.compilerSkipped.length} have a function it skips</DescriptionItem>
@@ -107,7 +107,14 @@ export function HealthAttention() {
     ...(c.size.measured?.alone != null && c.size.budget?.alone != null && c.size.measured.alone > c.size.budget.alone * 1024 ? [{ c, what: `size: ${kib(c.size.measured.alone)}, over its ${c.size.budget.alone} KiB budget`, more: '' }] : []),
     ...(!c.tests ? [{ c, what: 'no tests', more: '' }] : []),
   ]);
-  if (!rows.length) return <p>Nothing needs a look{h.totals.a11y && h.totals.coverage ? '' : ' in what this file holds'}: no axe failures, no component under 80% of lines covered, none over its size budget and none without tests.</p>;
+  if (!rows.length) {
+    // Each check is named only when this build has its numbers: one the nightly run didn't bring here didn't pass.
+    const measured = h.components.some((c) => c.size.measured?.alone != null);
+    const checked = [h.totals.a11y && 'no axe failures', h.totals.coverage && 'no component under 80% of lines covered', measured && 'none over its size budget', 'none without tests'].filter(Boolean) as string[];
+    const missing = [!h.totals.a11y && 'axe results', !h.totals.coverage && 'coverage', !measured && 'measured sizes'].filter(Boolean) as string[];
+    const list = (x: string[]) => (x.length > 1 ? `${x.slice(0, -1).join(', ')} and ${x.at(-1)}` : x[0]);
+    return <p>Nothing needs a look: {list(checked)}.{missing.length ? ` This build doesn't have its ${list(missing)}: they come from the nightly run.` : ''}</p>;
+  }
   return <ul>{rows.map((r, i) => <li key={i}><a href={link(r.c.name)} target="_top">{r.c.name}</a>, {r.what}{r.more ? `: ${r.more}` : ''}</li>)}</ul>;
 }
 

@@ -127,6 +127,8 @@ function PaginationRender({ ref, ...props }: PaginationProps & React.RefAttribut
   // Goes from page at to page n; says whether it went.
   const go = (n: number, e: React.MouseEvent, from: HTMLElement, at: number) => {
     if (n < 1 || n > count || n === at) { if (!props.getHref || n === at) e.preventDefault(); return false; }
+    // A link opened in a new tab or window (Ctrl, ⌘, Shift, a middle click) leaves this tab on its page.
+    if (props.getHref && (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return false;
     if (from.classList.contains('srp-pagination__arrow')) handover(from, () => { const all = from.closest('nav')?.querySelectorAll<HTMLElement>('.srp-pagination__arrow'); return all && all[n < at ? all.length - 1 : 0]; });
     if (!controlled) setOwn(n);
     if (props.onPageChange) props.onPageChange(n);

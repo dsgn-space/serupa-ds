@@ -63,12 +63,24 @@ const QUIET = 4;   function QRCodeRender({ ref, ...props }: QRCodeProps & React.
     said.current = status;
   }, [status, sds.labels]);
   const n = path ? path.size : 21;
+  // "Get a new code" goes when the code does: if it had focus, the code's box takes it rather than the page.
+  const keepFocus = (b: HTMLButtonElement | null) => {
+    if (!b) return;
+    return () => {
+      const box = b.closest<HTMLElement>('.srp-qr-code');
+      if (!box || !b.matches(':focus')) return;
+      const made = !box.hasAttribute('tabindex');
+      if (made) { box.tabIndex = -1; box.addEventListener('blur', () => box.removeAttribute('tabindex'), { once: true }); }
+      queueMicrotask(() => { if (box.isConnected) box.focus({ preventScroll: true }); });
+    };
+  };
   const box = n + QUIET * 2;
   const logo = props.logo && path ? Math.round(n * 0.2) | 1 : 0;   // an odd number of modules, centred on a module
   const at = QUIET + (n - logo) / 2;
   return (
     <div {...rest} ref={ref} className={cn('srp-qr-code', 'srp-qr-code--' + size, status !== 'active' && 'srp-qr-code--' + status, props.className)} data-component="qr-code" data-status={status}>
-      <svg className="srp-qr-code__code" viewBox={'0 0 ' + box + ' ' + box} role="img" aria-label={props.label} shapeRendering="crispEdges" focusable="false">
+      {/* A code that can't be scanned now (loading, expired, scanned) isn't shown to a screen reader: the status says why. */}
+      <svg className="srp-qr-code__code" viewBox={'0 0 ' + box + ' ' + box} {...(status === 'active' ? { role: 'img', 'aria-label': props.label } : { 'aria-hidden': true })} shapeRendering="crispEdges" focusable="false">
         <rect className="srp-qr-code__light" width={box} height={box} />
         {path ? <path className="srp-qr-code__dark" d={path.d} /> : null}
         {logo ? <>
@@ -81,7 +93,7 @@ const QUIET = 4;   function QRCodeRender({ ref, ...props }: QRCodeProps & React.
         {status === 'scanned' ? <p className="srp-qr-code__message"><Icon icon={icons.CheckCircle} className="srp-qr-code__icon" />{sds.labels.qrScanned}</p> : null}
         {status === 'expired' ? <>
           <p className="srp-qr-code__message">{sds.labels.qrExpired}</p>
-          {props.onRefresh ? <Button size="sm" variant="outline" onClick={props.onRefresh}>{sds.labels.qrRefresh}</Button> : null}
+          {props.onRefresh ? <Button ref={keepFocus} size="sm" variant="outline" onClick={props.onRefresh}>{sds.labels.qrRefresh}</Button> : null}
         </> : null}
       </div> : null}
     </div>

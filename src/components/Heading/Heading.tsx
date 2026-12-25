@@ -8,7 +8,7 @@ export type HeadingSize = 'sm' | 'base' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 
 export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
   /** The heading element, h1 to h6: pick the level that fits the page's outline. Default: 2. */
   level?: HeadingLevel | undefined;
-  /** The look, from the type scale, separate from the level. Default: the level's own (1: 3xl, 2: 2xl, 3: xl, 4: lg, 5: base, 6: sm). */
+  /** The look, from the type scale, separate from the level. Default: the level's own (1: 3xl, 2: 2xl, 3: lg, 4: base, 5: sm, 6: xs). */
   size?: HeadingSize | undefined;
 }
 

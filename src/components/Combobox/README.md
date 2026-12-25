@@ -112,7 +112,7 @@ Focus stays in the field the whole time.
 
 ## Props
 
-Every Input prop works (`size`, `invalid`, `startIcon`, `placeholder`, `disabled`, `readOnly`…), except `type`, `value`, `defaultValue`, `endIcon` and `onChange`.
+Every Input prop works (`size`, `invalid`, `startIcon`, `placeholder`, `disabled`, `readOnly`…), except `type`, `actions`, `showCount`, `prefix`, `suffix` and `endIcon`; `value`, `defaultValue` and `onChange` are its own, below.
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |

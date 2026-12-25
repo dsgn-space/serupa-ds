@@ -27,7 +27,7 @@ import { SegmentedControl } from "@diki-stwn/serupa-ds";
 ## When not to use
 
 - Switching panels of content: use [Tabs](../Tabs/README.md).
-- Tools that share one value, such as alignment (one on) or text styles (any number on): use a [ToggleGroup](../ToggleGroup/README.md). On/off buttons that each keep their own state: [ToggleButton](../ToggleButton/README.md)s in a [ButtonGroup](../ButtonGroup/README.md). A SegmentedControl picks a view or a value, and is one Tab stop with arrows, as [Choose a component](../../../docs/ChooseAComponent.mdx) explains.
+- Tools that share one value, such as alignment (one on) or text styles (any number on): use a [ToggleGroup](../ToggleGroup/README.md). On/off buttons that each keep their own state: [ToggleButtons](../ToggleButton/README.md) in a [ButtonGroup](../ButtonGroup/README.md). A SegmentedControl picks a view or a value, and is one Tab stop with arrows, as [Choose a component](../../../docs/ChooseAComponent.mdx) explains.
 - More than about five options: use [RadioGroup](../Radio/README.md) or [Select](../Select/README.md).
 
 ## Anatomy
@@ -86,7 +86,7 @@ Your `onKeyDown` runs before the control's own keys, so `e.preventDefault()` in 
 | `value` | `V` | | Controlled. `V` is the segments' values, a `string` by default: it's inferred from `options`, or given as `SegmentedControl<'list' \| 'board'>`, so `onValueChange` gets that union; given, a value outside it is a type error. |
 | `defaultValue` | `V` | the first enabled option | Uncontrolled. |
 | `onValueChange` | `(value: V) => void` | | When a different segment is chosen. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 24, 32 or 44px tall, like the control heights, so it lines up with an Input, Select or Button of the same size. |
+| `size` | `'sm' \| 'md' \| 'lg'` | a `SerupaProvider`'s, or `'md'` | 24, 32 or 44px tall, like the control heights, so it lines up with an Input, Select or Button of the same size. |
 | `fullWidth` | `boolean` | `false` | Fills its container with equal segments. When a label doesn't fit its equal share, the segments share the width by content instead, still filling it, so short labels give their spare room to long ones. |
 | `disabled` | `boolean` | `false` | |
 | `invalid` | `boolean` | `false` | A danger outline and `aria-invalid`. Field's `error` sets it. |
@@ -108,7 +108,7 @@ Each is an optional override: set it on the page, a container or one control. Th
 | --- | --- | --- |
 | `--segmented-control-bg` | `fill-secondary` | The track behind the segments: the `fill-secondary` layer, as Slider's and Progress's, with no border. |
 | `--segmented-control-indicator` | `fill-quaternary` | The selected segment's background: white in light themes (a dark theme takes indicator-dark). |
-| `--segmented-control-indicator-dark` | `fill` | The selected segment's background in a dark theme: solid zinc-500, so it stands out on the translucent track as white does in light, whatever surface the control is on, and white text keeps 4.5:1 on it. |
+| `--segmented-control-indicator-dark` | `fill` | The selected segment's background in a dark theme: the fill layer (zinc-500 at 52%), laid over the translucent track, so it stands out as white does in light, and white text keeps 4.5:1 on it. |
 | `--segmented-control-indicator-border` | `border-subtle` | The selected segment's outline: a faint hairline, the selection standing out by its raised surface and shadow. |
 | `--segmented-control-text` | `fg-secondary` | The other segments' labels: fg-secondary, so they keep 4.5:1 on the sunken track on any surface (fg-muted fell to about 3:1 on it). |
 | `--segmented-control-text-selected` | `fg` | The selected segment's label. |

@@ -108,7 +108,7 @@ Drawn from the `Disabled` story.
 | `onValueChange` | `(value, details: { event }) => void` | | Called with the picked radio's value and details (`event`: the change event), like SegmentedControl's and Tabs' |
 | `name` | string | generated | The radios' name, for forms |
 | `orientation` | `'vertical'` \| `'horizontal'` | `'vertical'` | A stack 8px apart, or a wrapping row 16px apart |
-| `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | Every radio's size, unless one sets its own |
+| `size` | `'sm'` \| `'md'` \| `'lg'` | a `SerupaProvider`'s, or `'md'` | Every radio's size, unless one sets its own |
 | `variant` | `'plain'` \| `'card'` | `'plain'` | Every radio's look, unless one sets its own. Cards fill the column, or share a wrapping row (each at least 192px) with `orientation="horizontal"`, 12px apart |
 | `invalid` | boolean | `false` | `aria-invalid` on the group, and a danger border on each unchecked radio. Field sets it from its error |
 | `disabled` | boolean | `false` | Disables every radio (and sets `aria-disabled` on the group) |
@@ -124,7 +124,7 @@ Other props (`aria-label`, `aria-labelledby`, `className`…) and `ref` go to th
 | `value` | string \| number | | What the group reports when this radio is picked |
 | `children` | node | | The label. Without one, give the radio an `aria-label` |
 | `description` | node | | A muted second line under the label, linked with `aria-describedby` (and kept out of the name) |
-| `size` | `'sm'` \| `'md'` \| `'lg'` | the group's, or `'md'` | A 14px circle with `text-xs`, 16px with `text-sm`, 20px with `text-base` |
+| `size` | `'sm'` \| `'md'` \| `'lg'` | the group's, a `SerupaProvider`'s, or `'md'` | A 14px circle with `text-xs`, 16px with `text-sm`, 20px with `text-base` |
 | `invalid` | boolean | `false` | A danger border and `aria-invalid`. In a group, set `invalid` on the RadioGroup instead |
 | `variant` | `'plain'` \| `'card'` | the group's, or `'plain'` | `'card'`: the radio, label and description in a bordered card pressed as a whole |
 

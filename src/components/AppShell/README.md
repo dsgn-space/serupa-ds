@@ -26,7 +26,7 @@ import { AppShell, Navbar, Sidebar, SidebarItem } from "@diki-stwn/serupa-ds";
 ## When not to use
 
 - A sign-in, sign-up or error page with no navigation: use [Center](../Center/README.md) as main instead.
-- A marketing page of full-width bands: use a [Navbar](../Navbar/README.md), [PageSection](../PageSection/README.md)s and a Footer instead.
+- A marketing page of full-width bands: use a [Navbar](../Navbar/README.md), [PageSections](../PageSection/README.md) and a Footer instead.
 - Two columns inside a page, such as filters beside results: use [SidebarLayout](../SidebarLayout/README.md) inside main.
 
 ## Anatomy
@@ -43,7 +43,7 @@ Drawn from the `WithBottomNav` story.
 
 - Pass a sticky [Navbar](../Navbar/README.md) as `header`: the sidebar then sticks below it and is the screen's height less the bar, with its own scroll. With a header that doesn't stick, the sidebar runs down beside main and the footer.
 - Pass a [Sidebar](../Sidebar/README.md) as `sidebar`. It's gone below `sidebarFrom` (640px by default), so put its links in the Navbar's menu or a [BottomNav](../BottomNav/README.md) for phones, with `hideFrom` set to the same width.
-- Set `background="muted"` when the page is built from Cards or panels: a dashboard, settings in Card sections, a board, a list beside its detail. Keep `plain` for a page people read or fill in (the Build a page guide, "The page's background").
+- Set `background="muted"` when the page is built from Cards or panels: a dashboard, settings in Card sections, a board, a list beside its detail. Keep `plain` for a page people read or fill in ([Build a page](?path=/docs/guides-build-a-page--docs), "The page's background").
 - Pass the footer's content, not a `<footer>`: AppShell renders the footer landmark.
 - `padded` gives main 16px of padding, 24px from 640px and 32px from 1024px. Set `padded={false}` for content that brings its own, such as a full-bleed map.
 

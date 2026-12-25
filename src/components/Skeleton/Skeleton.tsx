@@ -72,7 +72,7 @@ function SkeletonRender({ ref, ...props }: SkeletonProps & React.RefAttributes<H
 
 /* Skeleton: placeholder shapes where content is loading, so the page keeps its layout while it waits. Shapes:
    "text" (lines, the last of several shorter), "circle" (an avatar) and "rect" (an image or a card). Like Loader,
-   it waits delay ms (300) before it shows, stays at least 500ms, and says label ("Loading") once. */
+   it waits delay ms (300) before it shows, stays at least 500ms, and says label ("Loading…") once. */
 /** Placeholder shapes (lines, a circle, a rectangle) where content is loading, so the layout holds while it waits.
  *  @beta New: its API may still change in a minor release. Take this tag off once it has shipped with its bug bash done (CONTRIBUTING.md). */
 export const Skeleton = /* @__PURE__ */ named('Skeleton', SkeletonRender);

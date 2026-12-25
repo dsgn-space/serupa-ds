@@ -56,7 +56,7 @@ import { IconButton } from '@diki-stwn/serupa-ds';
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `id` | string | none | Goes to the root `<button>`. |
+| `id` | string | none | Goes to the root `<button>` (or `<a>`, with `href`). |
 | `icon` | icon name \| element | required | A custom or Material Symbols name, or any element |
 | `label` | string | required | Its `aria-label`, and a Tooltip on hover and focus. An `aria-label` passed instead (from JavaScript, or props spread from a Button) is used as the label |
 | `shape` | `'square'` \| `'circle'` | `'square'` | The Button's corners, or a circle. `'round'`, the old name for `'circle'`, still works until the next major release |
