@@ -50,6 +50,11 @@ Drawn from the `Controlled` story.
 - Turn off `dots` for 2 slides or when the arrows are enough, and `arrows` only when swiping or your own controls (`index` and `onIndexChange`) replace them.
 - The previous and next buttons sit over the slide's sides, 8px in and 32px wide. A picture can run under them, but give a slide with text at least 40px of inline padding while the arrows are on (`padding-inline: var(--spacing-10)`), or the buttons cover the ends of its lines on a phone. With `--carousel-arrow-offset` changed, that's the offset plus 32px.
 
+### Do and don't
+
+- **Do:** Give every slide the same size and ratio (Image's `ratio` helps), so the controls don't jump. (`DoSameRatio`)
+- **Don't:** Mix ratios: the height changes and the arrows and dots jump as people move through. (`DontMixedRatios`)
+
 ## Behavior
 
 - The previous and next buttons move one slide. A click on a dot goes to that slide. On the dots, the arrow keys move to the previous or next slide, and Home and End go to the first and last.
@@ -59,27 +64,22 @@ Drawn from the `Controlled` story.
 - With `perView`, the slides share the width, 16px apart (`--carousel-slide-gap`). `index` is the first slide shown, the buttons and a swipe still move one slide, and they stop once the last slide is in view. The dots count pages: with 3 per view and 7 slides, three dots for slides 1–3, 4–6 and 5–7, named "1–3 of 7" (the `slidesOf` label). `{ base, sm, md, lg }` follows the screen width (from 640, 768 and 1024px up) as it changes. With as many slides as fit, or fewer, there are no buttons or dots.
 - In RTL (a `dir` attribute or CSS `direction`) the row runs right to left, and the buttons and arrow keys follow it.
 
-### Do and don't
-
-- **Do:** Give every slide the same size and ratio (Image's `ratio` helps), so the controls don't jump. (`DoSameRatio`)
-- **Don't:** Mix ratios: the height changes and the arrows and dots jump as people move through. (`DontMixedRatios`)
-
 ## Accessibility
 
 - **Role and name:** the `<section>` is a region named by `aria-label` (or `aria-labelledby`), with `aria-roledescription` "carousel" (the `carouselRole` label, "korsel" in Indonesian). Each slide is a group named "2 of 5" (`aria-roledescription` from `slideRole`). The slides not shown are `inert` and hidden, so Tab and screen readers only reach the current one (the ones in view, with `perView`). In server HTML, before JavaScript runs, none is: every slide can be scrolled to, read and used. The slides' scroll area is a keyboard stop of its own, a group named by the slides in view ("2 of 5"): focused, the arrow keys scroll it a slide at a time, and the index follows.
-- **Keyboard:**
-
-  | Key | Does |
-  | --- | --- |
-  | Tab | Reaches the current slide's content, the previous and next buttons, then the current dot. |
-  | Enter, Space | Press a button or a dot. |
-  | ←, → (on the dots) | The previous or next slide, following the reading direction. |
-  | Home, End (on the dots) | The first or last slide. |
-
 - **ARIA states:** the current dot has `aria-current="true"` and is the only one in the Tab order. The slides are in a polite live region, so a screen reader reads the new slide after a button press.
 - **Motion:** it never moves on its own, so nothing needs pausing (WCAG 2.2.2), and slides change at once with reduced motion.
 - **Contrast:** the dots and the buttons keep 3:1 in every theme (`Carousel.test.tsx`).
 - **What's still yours:** an `aria-label` (or `aria-labelledby`), and alt text on every picture in the slides.
+
+### Keyboard
+
+| Key | Does |
+| --- | --- |
+| Tab | Reaches the current slide's content, the previous and next buttons, then the current dot. |
+| Enter, Space | Press a button or a dot. |
+| ←, → (on the dots) | The previous or next slide, following the reading direction. |
+| Home, End (on the dots) | The first or last slide. |
 
 ## Props
 

@@ -44,6 +44,11 @@ Drawn from the `Playground` story.
 - Set `calendar` where people date things in another calendar: `"persian"` in Iran and Afghanistan, `"islamic-umalqura"` for Hijri dates in Saudi Arabia, `"buddhist"` in Thailand, `"japanese"` for era years. The grid then shows that calendar's months, with their own first and last days, and the title, the day names and the month and year grids follow it. Values stay `Date`s, and digits stay Latin. A locale's own calendar (`th`, `fa`, or a `-u-ca-` extension) isn't followed on its own: name it here.
 - The weekday headers use the locale's short names, or its one-letter names where the short name is the full word or two words (Arabic, Persian, Hebrew, Vietnamese), so they fit their 32px columns. Screen readers always hear the full name.
 
+### Do and don't
+
+- **Do:** Put a heading or a line of text near it that says what the day is for ("Pick a delivery day"). (`DoSayWhatFor`)
+- **Don't:** Show it on its own: the grid is named by its month only, so nobody knows what the day is for. (`DontUnexplained`)
+
 ## Behavior
 
 - Always six weeks tall, so the layout doesn't jump between months. Days of the months before and after are muted and can be picked.
@@ -53,11 +58,6 @@ Drawn from the `Playground` story.
 - The heading ("March 2025") is a button: it opens the year's months, three by four, and their heading ("2025") opens twelve years. Pick a year for its months, and a month for its days: a date of birth in 1990 is four clicks from today. The previous and next buttons turn a year, or twelve years, there. Focus keeps its day of the month (the 17th in August to the 17th in the month picked). The months and years keep the days' size, so the calendar doesn't jump. Not in DateRangePicker's two months side by side, which turn together.
 - Today follows the clock: a calendar left open past midnight moves today to the new day without needing a re-render.
 - Today is the visitor's day, not the server's. A server-rendered page marks it once it hydrates, since the server's date can differ (a UTC server and a visitor in Jakarta before 7am). Until then, the Tab stop is on the value or on the month's first day. With no value and no `defaultMonth`, the month shown at first is today's on each side. Around a month's turn that differs between the server and the visitor: the page hydrates on the month the server drew (the title carries it as `data-month`), and the visitor's month shows right after, with no mismatch; `onMonthChange` is called with it. A controlled `month` is left as it is.
-
-### Do and don't
-
-- **Do:** Put a heading or a line of text near it that says what the day is for ("Pick a delivery day"). (`DoSayWhatFor`)
-- **Don't:** Show it on its own: the grid is named by its month only, so nobody knows what the day is for. (`DontUnexplained`)
 
 ## Accessibility
 

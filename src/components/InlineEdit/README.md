@@ -43,6 +43,11 @@ Drawn from the `States` story.
 - Set a `placeholder` when the text can be empty, so the empty button still shows something to click.
 - Match `size` to what's around it; both modes use Input's heights and padding at every size.
 
+### Do and don't
+
+- **Do:** Set a `placeholder` when the text can be empty, so the empty button still shows something to click. (`DoPlaceholder`)
+- **Don't:** Leave an empty value without a placeholder: there's nothing to see or click. (`DontEmpty`)
+
 ## Behavior
 
 - Opening selects the text, so typing replaces it.
@@ -53,11 +58,6 @@ Drawn from the `States` story.
 - With `editing` and `onEditingChange` you open and close it yourself, for example from a Rename item in a [Menu](../Menu/README.md). Each time it opens, the field starts from the current text.
 - `disabled` and `readOnly` show the text without a button; `disabled` also mutes it (`--inline-edit-text-disabled`, still 4.5:1). Inside a `<fieldset disabled>` the button is disabled: the text is muted the same way, with no hover, pointer or pencil.
 - While someone types with an input method (Japanese, Chinese, Korean), Enter and Escape confirm or cancel the composition, not the edit.
-
-### Do and don't
-
-- **Do:** Set a `placeholder` when the text can be empty, so the empty button still shows something to click. (`DoPlaceholder`)
-- **Don't:** Leave an empty value without a placeholder: there's nothing to see or click. (`DontEmpty`)
 
 ## Accessibility
 

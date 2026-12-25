@@ -48,6 +48,11 @@ Drawn from the `Bottom` story.
 - Set `modal={false}` for a panel people use alongside the page, such as an item's details next to a list they keep clicking through.
 - Keep it outside any `<form>`. The panel renders where it's placed, so inside a form its own form nests in the page's (Enter reloads the page) and Enter in its field submits the page's form. Place it after the form; a field that belongs to the page's form can say so with the `form` attribute. In development it warns (`overlay-in-form`).
 
+### Do and don't
+
+- **Do:** Put the actions in `footer` so they stay in view, with the main action last. (`DoFooterActions`)
+- **Don't:** Put the actions at the end of the body: they scroll away with the content. (`DontBodyActions`)
+
 ## Behavior
 
 - It's a native `<dialog>` opened with `showModal()`, like Dialog. Focus moves inside and stays there, the page behind can't be reached and doesn't scroll (or shift sideways when a classic scrollbar goes away), and closing moves focus back to where it was. Focus goes to the first thing that takes it; pass another's ref as `initialFocus`, or put `data-autofocus` on it, to choose. When closing takes away what opened it (a panel that deletes its row), pass `finalFocus`, such as the next row, so focus doesn't fall to the top of the page. A backdrop press while a popup is open inside closes only the popup.
@@ -61,11 +66,6 @@ Drawn from the `Bottom` story.
 
 - On a phone with a notch or a home bar, the panel's padding and the footer clear them. This needs `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`; without `viewport-fit=cover` the browser keeps the page out of those areas itself.
 - Scrolling to the end of the body doesn't scroll the page behind it (`overscroll-behavior: contain`).
-
-### Do and don't
-
-- **Do:** Put the actions in `footer` so they stay in view, with the main action last. (`DoFooterActions`)
-- **Don't:** Put the actions at the end of the body: they scroll away with the content. (`DontBodyActions`)
 
 ## Accessibility
 

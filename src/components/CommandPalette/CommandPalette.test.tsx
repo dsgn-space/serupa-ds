@@ -220,13 +220,16 @@ describe('CommandPalette', () => {
     expect(options().length).toBe(5);
   });
 
-  test('Ctrl+K (⌘K on Apple devices), or its hotkey, opens it from anywhere; each opening starts empty; hotkey false turns it off', async () => {
+  test('Ctrl+K (⌘K on Apple devices), or its hotkey, opens it from anywhere; each opening starts empty, and Tab stays on its field; hotkey false turns it off', async () => {
     const page = (hotkey?: string[] | false) => <SerupaProvider platform="other"><button id="b">B</button><CommandPalette id="p" commands={COMMANDS} hotkey={hotkey} /></SerupaProvider>;
     const screen = await render(page());
     el('b').focus();
     await userEvent.keyboard('{Control>}k{/Control}');
     await expect.poll(() => isOpen('p')).toBe(true);
     await expect.poll(() => document.activeElement).toBe(field());
+    // The field is the dialog's only stop: Tab leaves for the browser's own controls, never the page behind.
+    await userEvent.tab();
+    expect([document.activeElement === el('b'), isOpen('p')]).toEqual([false, true]);
     await userEvent.type(field(), 'set');
     await userEvent.keyboard('{Escape}');
     await expect.poll(() => isOpen('p')).toBe(false);

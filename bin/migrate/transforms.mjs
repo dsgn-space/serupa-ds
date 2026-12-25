@@ -318,6 +318,7 @@ export const TOKENS_21 = {
   'text-on-warning': 'white', 'text-secondary': 'fg-secondary', 'text-success': 'fg-success',
   'text-warning': 'fg-warning', 'track': 'fill', 'track-hover': 'fill',
   'track-pressed': 'fill',
+  'focus-ring': 'fg-accent', 'border-brand': 'accent',
   'border-success': 'success', 'border-warning': 'warning', 'border-danger': 'danger', 'border-info': 'info',
   // 20.x names the neutral fills, lines and states replace in 21.0.0 (Diki, 12 December 2026): a state is a fill laid
   // over the item, a divider is a separator and a control's edge a border. 20.x's border was a divider's weight, so it is
@@ -980,8 +981,9 @@ export const TRANSFORMS = [
     },
   },
   {
-    // Safe to run before upgrading: 19.x has only the old names, and 20.x has both.
-        version: '20.0.0', id: 'token-names-thing-first', exts: ALL, withFrom: true,
+    // Safe to run before upgrading: 19.x has only the old names, and 20.x has both, the old ones deprecated until
+    // 21.0.0. So a 20.x project can still hold them, and --from 20 runs this too (worksUntil).
+    version: '20.0.0', worksUntil: '21.0.0', id: 'token-names-thing-first', exts: ALL, withFrom: true,
     title: 'Color tokens name the thing first: `--primary` is `--surface-brand`, `--primary-text` `--text-brand`, `--surface-muted` `--surface-sunken`, `--danger-text` `--text-danger`, and 59 more (the CSS variable, `color.<name>` and the utility classes: `bg-primary` is `bg-surface-brand`)',
     run(src, file, listOnly = false) {
       let count = 0;
@@ -1022,7 +1024,7 @@ export const TRANSFORMS = [
         return pre + renamed(name, at, all);
       });
       text = text.replace(new RegExp(`(?<![\\w$./-])((?:[a-z0-9@[\\]-]+:)*(?:${COLOR_CLASSES})-)(${names})(?![\\w-])`, 'g'), (m, head, name, at, all) => {
-        if (!inClasses(all, at)) return m;
+        if (!inClasses(all, at) || (name === 'focus-ring' && head.endsWith('outline-'))) return m;   // outline-focus-ring is still a class
         return head + renamed(name, at, all);
       });
       return { text, count, notes };
@@ -1094,8 +1096,9 @@ const PALETTE_CLASS = new RegExp(`(?<![\\w$./-])(?:[a-z0-9@[\\]-]+:)*-?(?!(?:fro
 const major = (v) => Number(/^v?(\d+)/.exec(String(v))?.[1]);
 
 /** The changes for a project on `from` (a version, or null for all of them; then a change that alters what code means,
- * rather than a name, only lists where to look). */
-export const transformsAfter = (from) => (from == null ? TRANSFORMS.map((t) => (t.withFrom ? { ...t, run: (src, file) => /** @type {(src: string, file: string, listOnly: boolean) => any} */ (t.run)(src, file, true) } : t)) : TRANSFORMS.filter((t) => major(t.version) > major(from)));
+ * rather than a name, only lists where to look). A change whose old names kept working for a major (worksUntil) runs
+ * for a project on that major as well. */
+export const transformsAfter = (from) => (from == null ? TRANSFORMS.map((t) => (t.withFrom ? { ...t, run: (src, file) => /** @type {(src: string, file: string, listOnly: boolean) => any} */ (t.run)(src, file, true) } : t)) : TRANSFORMS.filter((t) => major(t.worksUntil ?? t.version) > major(from)));
 
 /** One file's text through the changes: the new text, the count per change and what to check by hand. */
 export function migrate(src, file, transforms = TRANSFORMS) {

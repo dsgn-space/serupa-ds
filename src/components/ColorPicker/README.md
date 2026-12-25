@@ -45,6 +45,11 @@ Drawn from the `ContrastCheck` story.
 - Turn off `custom` when only the swatches are allowed.
 - Colors come out as lowercase `#rrggbb`, whatever case or short form people type.
 
+### Do and don't
+
+- **Do:** Set `contrastWith` to the background (or the text color) when people can pick freely, so they see the ratio. (`DoShowContrast`)
+- **Don't:** Let people pick any color with no contrast shown: they choose colors that can't be read where they're used. (`DontPickBlind`)
+
 ## States
 
 | State | Look |
@@ -63,11 +68,6 @@ Drawn from the `ContrastCheck` story.
 - The hex field picks the color as soon as six digits are typed, and a three-digit code (`f0a`) on Enter or blur. A code on its way to six digits isn't marked invalid; one that can't be a color (`1g`, seven digits) is marked at once, and a short one (`1d4e`) when Enter is pressed. A bad code goes back to the picked color on blur. The `#` is optional, and a pasted code is trimmed first, so ` #1d4ed8 ` copied with spaces works. Switching to another window or browser tab isn't leaving the field: the text waits until people come back.
 - The browser's color picker (the square before the field) picks any color too; when the picked color isn't a swatch, no swatch is checked. With nothing picked, its square shows empty rather than black, and black chosen there is picked when it closes.
 - The contrast ratio is rounded down to one decimal, so 4.49 shows as 4.4 and never looks like a pass. It's written in the locale's numbers ("4,5:1" in Indonesian).
-
-### Do and don't
-
-- **Do:** Set `contrastWith` to the background (or the text color) when people can pick freely, so they see the ratio. (`DoShowContrast`)
-- **Don't:** Let people pick any color with no contrast shown: they choose colors that can't be read where they're used. (`DontPickBlind`)
 
 ## Accessibility
 

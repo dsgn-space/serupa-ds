@@ -79,7 +79,13 @@ const children = kids === 'loading' ? [{ id: 'docs-wait', label: 'Loading…', d
 ## Accessibility
 
 - **Role and name:** a `role="tree"` of `role="treeitem"`s with `aria-level`, `aria-posinset`, `aria-setsize` and `aria-expanded`. The children of an open item are in a `role="group"`. Picked items have `aria-selected`. With `selectionMode="multiple"`, the tree has `aria-multiselectable`. With `cascade`, rows have `aria-checked` (`true`, `false` or `"mixed"`) in place of `aria-selected`, and the box beside each label is hidden from screen readers, since `aria-checked` already says it. Name it with `aria-label` or `aria-labelledby`.
-- **Keyboard:** the [WAI-ARIA tree pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/). It has one Tab stop: the item used last, or else the first picked one, or else the first.
+- **Pointer:** a click on a row picks it (Shift+click picks a range with `"multiple"`), and a click on its chevron opens or closes it without picking. The chevron is a 24px target (WCAG 2.5.8) around its 20px icon.
+- **Contrast:** labels read 4.5:1 on the background, and the picked row's on its highlight, in every theme (`TreeView.test.tsx`). With more contrast the picked row also has a 2px bar at its start.
+- **What's still yours:** a name for the tree, and labels that make sense read alone ("Invoices", not "Folder 3").
+
+### Keyboard
+
+The [WAI-ARIA tree pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/). It has one Tab stop: the item used last, or else the first picked one, or else the first.
 
 | Key | Does |
 | --- | --- |
@@ -93,10 +99,6 @@ const children = kids === 'loading' ? [{ id: 'docs-wait', label: 'Loading…', d
 | Shift + Down / Up | With `"multiple"`: moves and picks |
 | Shift + Space | With `"multiple"`: picks every item from the one picked last |
 | Ctrl / Cmd + A | With `"multiple"`: picks every item in view. With `cascade`: checks every item, or clears them all when all are checked |
-
-- **Pointer:** a click on a row picks it (Shift+click picks a range with `"multiple"`), and a click on its chevron opens or closes it without picking. The chevron is a 24px target (WCAG 2.5.8) around its 20px icon.
-- **Contrast:** labels read 4.5:1 on the background, and the picked row's on its highlight, in every theme (`TreeView.test.tsx`). With more contrast the picked row also has a 2px bar at its start.
-- **What's still yours:** a name for the tree, and labels that make sense read alone ("Invoices", not "Folder 3").
 
 ## Props
 

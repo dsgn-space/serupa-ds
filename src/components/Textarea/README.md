@@ -51,6 +51,11 @@ Drawn from the `Actions` story.
 - Put a form's own buttons in `actions` only when they act on this text, such as Attach or Send. Use `size="sm"` buttons in a `md` Textarea, so the row stays low. The buttons go at the end of the row. To start a toolbar (bold, italic, a mention), give it `className="me-auto"`. They come after the field in the Tab order and are disabled with it. With `showCount`, the count starts the row.
 - Show a count only when there's a limit people need to plan around, and match the textarea's size to the inputs in the same form.
 
+### Do and don't
+
+- **Do:** Size `rows` to the answer you expect: 5 or more for a description. (`DoSizeRows`)
+- **Don't:** Give a long answer one row: it reads as a one-line answer, and people write less. (`DontOneRow`)
+
 ## States
 
 | State | Look |
@@ -62,11 +67,6 @@ Drawn from the `Actions` story.
 | Read-only | `fill-secondary` background, no hover change, no resize handle; still focusable and selectable |
 | Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor, no resize handle |
 | Printed | Grows to all of its text, `rows` lines at least, so nothing is cut off at the visible lines (where the browser has `field-sizing: content`) |
-
-### Do and don't
-
-- **Do:** Size `rows` to the answer you expect: 5 or more for a description. (`DoSizeRows`)
-- **Don't:** Give a long answer one row: it reads as a one-line answer, and people write less. (`DontOneRow`)
 
 ## Accessibility
 

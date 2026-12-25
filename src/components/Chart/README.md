@@ -78,25 +78,28 @@ While the pointer is over a category or a point has focus, a tooltip beside it l
 ## Accessibility
 
 - **Role and name:** a `<figure>` named by its title (`figcaption`). The plot is a group named by its kind ("Line chart") and described by a summary: how many series and points, from which category to which, and each series' lowest and highest value.
-- **Keyboard:** the plot is one tab stop, after the table button. Each point is named with its series, category and value ("Visitors, Feb: 132"), and shows its category's values beside it and a focus ring around it.
-
-  | Key | Does |
-  | --- | --- |
-  | Tab | To the point focused last (or the first point), then out of the chart |
-  | ArrowRight | The next category's point in the same series, skipping missing values; ArrowLeft in a right-to-left page |
-  | ArrowLeft | The category before; ArrowRight in a right-to-left page |
-  | ArrowDown, ArrowUp | The same category in the next or the previous series |
-  | Home, End | The series' first or last point |
-
-  In a heatmap, the arrows move along a row and between rows, as they do between series, and each cell is named with its row, column and value ("Mon, 12: 44").
-
-  In a donut, ArrowRight and ArrowDown go to the next slice, clockwise, and ArrowLeft and ArrowUp to the one before (ArrowLeft and ArrowRight swap in a right-to-left page, where the slices go round the other way). Home and End go to the first and last slice. Its summary adds the total and the smallest and largest share.
 - **A heatmap's shades:** the steps get darker (sequential) or stronger away from the middle (diverging), so their order reads in lightness, for every reader; the exact numbers are in each cell's name, the tooltip and the table, and the legend gives the scale's lowest and highest values. In forced colors the cells are the system text color, as strong as their step.
 - **Not by color alone:** each series has its own marker shape on a line or an area, and its own pattern on a bar or a donut slice after the first, in the legend and tooltip too. A donut's legend also names each slice with its share, in words. The series colors (eight system colors) are 3:1 on the surface, with the page's color between neighbors, in every theme.
 - **The numbers as a table:** "Show as table" swaps the chart for a [Table](../Table/README.md) of the same numbers, sortable by any column, with "No value" where one is missing.
 - **Motion:** the line draws in, the bars grow, and areas and slices fade in once, on the first paint; with reduced motion they're drawn at once.
 - **Contrast:** labels and title read 4.5:1 on the surface in every theme (`Chart.test.tsx`). In forced colors the series take the system's colors and the markers and patterns tell them apart.
 - **What's still yours:** say in the text around it what the chart shows that matters ("Sign-ups doubled since June"). The summary describes the numbers, not what they mean.
+
+### Keyboard
+
+The plot is one tab stop, after the table button. Each point is named with its series, category and value ("Visitors, Feb: 132"), and shows its category's values beside it and a focus ring around it.
+
+| Key | Does |
+| --- | --- |
+| Tab | To the point focused last (or the first point), then out of the chart |
+| ArrowRight | The next category's point in the same series, skipping missing values; ArrowLeft in a right-to-left page |
+| ArrowLeft | The category before; ArrowRight in a right-to-left page |
+| ArrowDown, ArrowUp | The same category in the next or the previous series |
+| Home, End | The series' first or last point |
+
+In a heatmap, the arrows move along a row and between rows, as they do between series, and each cell is named with its row, column and value ("Mon, 12: 44").
+
+In a donut, ArrowRight and ArrowDown go to the next slice, clockwise, and ArrowLeft and ArrowUp to the one before (ArrowLeft and ArrowRight swap in a right-to-left page, where the slices go round the other way). Home and End go to the first and last slice. Its summary adds the total and the smallest and largest share.
 
 ## Props
 
