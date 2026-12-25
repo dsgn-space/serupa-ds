@@ -47,9 +47,14 @@ for (const name of fs.readdirSync(DIR).sort()) {
   const ok = said && (!keys || table);
   const why = !said ? 'no "### Keyboard" part or "**Keyboard:**" line under Accessibility' : 'it handles keys: add a | Key | Does | table';
   t(`${name}: the guide says what the keyboard does`, ok, why);
+  // A keys table sits under its own "### Keyboard" heading, where readers and the page's contents find it, not inside a bullet.
+  if (table) t(`${name}: the keys table sits under "### Keyboard"`, /^### Keyboard\b[\s\S]*^\| Key \|/m.test(a11y), 'put "### Keyboard" over the | Key | Does | table, after the Accessibility bullets, and take the table out of the list');
   // Do and don't (docs/doDont.tsx): each Do followed by its Don't, and every story they name exported from the stories file.
   const dd = (md.split(/^### Do and don't\s*$/m)[1] || '').split(/^##+ /m)[0];
   if (dd) {
+    // It closes Usage: the rules of thumb sit beside the other advice on when and how to use it, in every guide alike.
+    const under = [...md.split(/^### Do and don't\s*$/m)[0].matchAll(/^## (.+?)\s*$/gm)].pop()?.[1];
+    t(`${name}: Do and don't sits under Usage`, under === 'Usage', `it's under "${under}": move "### Do and don't" to the end of "## Usage"`);
     const items = [...dd.matchAll(/^- \*\*(Do|Don't):\*\* .+? \(`(\w+)`\)\s*$/gm)].map((m) => ({ kind: m[1], story: m[2] }));
     const bullets = (dd.match(/^- /gm) || []).length;
     const paired = items.length > 0 && items.length === bullets && items.length % 2 === 0 && items.every((it, i) => it.kind === (i % 2 ? "Don't" : 'Do'));

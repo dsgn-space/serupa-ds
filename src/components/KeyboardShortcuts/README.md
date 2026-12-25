@@ -48,6 +48,11 @@ Drawn from the `WithListedShortcuts` story.
 - Keep custom shortcuts for what people do most. Everything a shortcut does must also be reachable with a button or a menu item.
 - Prefer shortcuts with `mod`. A single character key (<kbd>?</kbd>, <kbd>N</kbd>) is quick, but speech input or a stray key can set it off, so [WCAG 2.1.4](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) asks that people can turn it off. The dialog has a **Single-key shortcuts** switch for that whenever one is set up (<kbd>?</kbd> itself, by default): off, every shortcut that is one character key with no mod, ctrl, cmd or alt stops working on every page of the app (kept in `localStorage`), and named keys such as <kbd>F2</kbd> or <kbd>Esc</kbd> keep working. With it off, <kbd>?</kbd> no longer opens the dialog, so keep a help menu item or button that opens it.
 
+### Do and don't
+
+- **Do:** Give each shortcut a `description` and a `group`, so the list has headings to scan by. (`WithListedShortcuts`)
+- **Don't:** Leave shortcuts without a group: they pile up in one long list. (`DontUngrouped`)
+
 ## Behavior
 
 - A shortcut runs when its keys are pressed anywhere on the page, and the browser's default for those keys is prevented.
@@ -58,24 +63,19 @@ Drawn from the `WithListedShortcuts` story.
 - Symbols such as <kbd>?</kbd> match whatever the keyboard layout needs to type them, so Shift isn't checked. Letters and digits also match by their position, so <kbd>alt</kbd>+<kbd>K</kbd> works on a Mac, where Option changes the character. A letter matches by position only when the key types no Latin letter (Option on a Mac, a Cyrillic or Greek layout), so on AZERTY or Dvorak it goes by the letter typed.
 - The dialog lists each group in the order its first shortcut was set up, with "Show keyboard shortcuts" under General. With one group, it has no heading. The same keys and description are listed once, however many components set them up.
 
-### Do and don't
-
-- **Do:** Give each shortcut a `description` and a `group`, so the list has headings to scan by. (`WithListedShortcuts`)
-- **Don't:** Leave shortcuts without a group: they pile up in one long list. (`DontUngrouped`)
-
 ## Accessibility
 
-- **Keyboard:**
+- The dialog is a [Dialog](../Dialog/README.md), titled "Keyboard shortcuts". Each group is a heading over a `<dl>`: what a shortcut does, then its keys in [Kbd](../Kbd/README.md), so screen readers hear "Search, Control K".
+- **Contrast:** group headings read 4.5:1 on the dialog in every theme (`KeyboardShortcuts.test.tsx`).
+- **What's still yours:** don't take keys the browser or screen readers use (such as Ctrl+L, Ctrl+T, or a screen reader's single-letter keys in browse mode, which it handles before the page), and let people turn off single-key shortcuts (WCAG 2.1.4).
+
+### Keyboard
 
 | Key | Does |
 | --- | --- |
 | <kbd>?</kbd> | Opens the list (`helpKeys`), unless **Single-key shortcuts** is off. |
 | <kbd>Tab</kbd> | Moves through the dialog: its close button. |
 | <kbd>Escape</kbd> | Closes it, and focus goes back to where it was. |
-
-- The dialog is a [Dialog](../Dialog/README.md), titled "Keyboard shortcuts". Each group is a heading over a `<dl>`: what a shortcut does, then its keys in [Kbd](../Kbd/README.md), so screen readers hear "Search, Control K".
-- **Contrast:** group headings read 4.5:1 on the dialog in every theme (`KeyboardShortcuts.test.tsx`).
-- **What's still yours:** don't take keys the browser or screen readers use (such as Ctrl+L, Ctrl+T, or a screen reader's single-letter keys in browse mode, which it handles before the page), and let people turn off single-key shortcuts (WCAG 2.1.4).
 
 ## useShortcut(keys, handler, options)
 

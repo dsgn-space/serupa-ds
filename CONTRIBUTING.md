@@ -14,7 +14,7 @@ Work on the repository with **Node 26**: `nvm use` (or `fnm use`) reads `.nvmrc`
 
 ## A new component
 
-**Before any code, a proposal.** Open an issue titled "Proposal: <Name>" and answer the four questions below. A component joins the system only when it clears the bar: it solves one problem that at least three real screens have, in different products or flows, and nothing already in the system covers it. A maintainer answers with accepted, parked or declined, and the reason.
+**Before any code, a proposal.** Open a draft pull request titled "Proposal: <Name>" that answers the four questions below in its description. A component joins the system only when it clears the bar: it solves one problem that at least three real screens have, in different products or flows, and nothing already in the system covers it. A maintainer answers with accepted, parked or declined, and the reason.
 
 ```md
 ## The problem

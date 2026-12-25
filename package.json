@@ -13,9 +13,6 @@
     "url": "git+https://github.com/dsgn-space/serupa-ds.git"
   },
   "homepage": "https://github.com/dsgn-space/serupa-ds#readme",
-  "bugs": {
-    "url": "https://github.com/dsgn-space/serupa-ds/issues"
-  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",

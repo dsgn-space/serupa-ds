@@ -56,6 +56,11 @@ Drawn from the `Default` story.
 - Keep `commands` the same array between renders (state, a constant or `useMemo`). While searching it lists the best 50 matches (`limit`).
 - To search a server (records, documents, people), set `filter={false}` and pass what it finds as `commands`. `onQueryChange` gets what's typed, so wait for a pause in typing, fetch, and set `loading` until the answer comes. The palette lists the commands as given and still marks what was typed in them. It shows a loading row and holds back "No matching commands" until `loading` ends. Keep the commands people need without a search (pages, actions) in the list you pass when nothing is typed.
 
+### Do and don't
+
+- **Do:** Write each `label` as the action in a few words, starting with the word people would type ("New project"). (`DoActionFirst`)
+- **Don't:** Write wordy labels ("Click here to create a brand new project"): they're slow to type toward and to scan. (`DontWordyLabels`)
+
 ## Behavior
 
 - Each opening starts with an empty field (unless you hold it with `query`) and the first command active.
@@ -63,11 +68,6 @@ Drawn from the `Default` story.
 - The list grows to 320px, then scrolls, keeping the active row in view.
 - Escape or a click on the backdrop closes it with nothing chosen.
 - While `loading`, a row with a ring and "Loading…" (`loadingText`, `labels.loading`) sits under what's listed, the list says `aria-busy`, and the number of matches is said once the answer is in.
-
-### Do and don't
-
-- **Do:** Write each `label` as the action in a few words, starting with the word people would type ("New project"). (`DoActionFirst`)
-- **Don't:** Write wordy labels ("Click here to create a brand new project"): they're slow to type toward and to scan. (`DontWordyLabels`)
 
 ## Accessibility
 
@@ -77,6 +77,8 @@ Drawn from the `Default` story.
 - **Contrast:** the field, headings, rows and active row read 4.5:1 in every theme (`CommandPalette.test.tsx`). In forced colors (Windows high contrast) the active row has an outline in Highlight, since the highlight and its bar are dropped there.
 - **What's still yours:** labels people can guess, and a visible way to open it (a Button showing the keys) for people who don't know ⌘K.
 
+### Keyboard
+
 | Key | Does |
 | --- | --- |
 | ⌘K (Ctrl+K off Apple devices), or `hotkey` | Opens it from anywhere on the page |
@@ -84,7 +86,7 @@ Drawn from the `Default` story.
 | PageDown, PageUp | Go to the last or first command |
 | Enter | Runs the active command (or, on a command focused another way, that one; Space too) |
 | Escape | Closes it with nothing chosen |
-| Tab | Stays in the dialog: the field is its only stop |
+| Tab | The field is the dialog's only stop: Tab goes to the browser's own controls, never to the page behind |
 
 ## Props
 

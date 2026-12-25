@@ -57,16 +57,16 @@ Drawn from the `Upload` story.
 </ul>
 ```
 
+### Do and don't
+
+- **Do:** Say what went wrong in `error`, and pass `onRetry` only when trying again can work. (`DoNoFutileRetry`)
+- **Don't:** Offer a retry for a file that will be refused again, such as one over the size limit. (`DontFutileRetry`)
+
 ## Behavior
 
 - A long name is cut in the middle, as Finder and Drive do: "Laporan keuangan tri…2026 final.xlsx". The last few characters and the extension stay, so files that differ only by year or version still look different. A cut name shows in full in a tooltip on hover and on keyboard focus: the link's focus, or, without a link, its own tab stop. It's laid out in its own direction.
 - The remove button calls `onRemove`; removing the file is yours. Move focus somewhere sensible afterwards, such as the next file's remove button, since the button goes away with the file.
 - `disabled` turns off the link and both buttons; the name and size stay readable.
-
-### Do and don't
-
-- **Do:** Say what went wrong in `error`, and pass `onRetry` only when trying again can work. (`DoNoFutileRetry`)
-- **Don't:** Offer a retry for a file that will be refused again, such as one over the size limit. (`DontFutileRetry`)
 
 ## Accessibility
 

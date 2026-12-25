@@ -41,6 +41,11 @@ Drawn from the `Disabled` story.
 - In narrow places, such as a side panel, set `months={1}`. Two months stack below 640px anyway, and the popup is then one month wide, 8px clear of both sides of the screen.
 - In a plain form, use `startName` and `endName`: each end is sent as `yyyy-mm-dd`.
 
+### Do and don't
+
+- **Do:** Wrap it in a [Field](../Field/README.md) with one label and the format in the `hint`, and name the ends for the task ("Check-in", "Check-out"). (`DoNameEnds`)
+- **Don't:** Show a bare range: people can't tell what the dates are for or how to type them. (`DontBareRange`)
+
 ## States
 
 | State | Look |
@@ -58,11 +63,6 @@ Drawn from the `Disabled` story.
 - In the popup, the first pick is the start and the second the end; a day before the start moves the start instead. Pointing at days previews the range. The popup closes once both ends are set, on Escape, on a click outside and when Tab moves focus past it. A finger that starts a scroll outside leaves it open.
 - Opening it with only a start asks for the end.
 - Each field reads typed text on blur and Enter, like DatePicker. Text that can't be used puts back the last good day, and a typed start after the end clears the end. Switching to another window or browser tab isn't leaving the field: the text waits until people come back.
-
-### Do and don't
-
-- **Do:** Wrap it in a [Field](../Field/README.md) with one label and the format in the `hint`, and name the ends for the task ("Check-in", "Check-out"). (`DoNameEnds`)
-- **Don't:** Show a bare range: people can't tell what the dates are for or how to type them. (`DontBareRange`)
 
 ## Accessibility
 

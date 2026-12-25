@@ -44,6 +44,8 @@ import { HoverCard, Link, Avatar } from "@diki-stwn/serupa-ds";
 - **Contrast:** its text reads 4.5:1 on its background in every theme (`HoverCard.test.tsx`).
 - **What's still yours:** the same details reachable without hover (the page the link opens), and links in the card with names that make sense on their own.
 
+### Keyboard
+
 | Key | Does |
 | --- | --- |
 | Tab | To the link: once focus rests there, the card opens. Tab again goes into the card |
