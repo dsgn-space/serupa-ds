@@ -3,7 +3,7 @@ import * as React from 'react';
 import { cn, oneOf, omit } from '../../internal/cn';
 import { Icon } from '../Icon/Icon';
 import { named } from '../../internal/component';
-import { useSettings } from '../../internal/provider';
+import { useLocale, useSettings } from '../../internal/provider';
 import { initials } from './initials';
 import * as icons from '../../material/builtin';
 import { en as words } from './labels';
@@ -72,7 +72,7 @@ function AvatarRender({ ref, ...props }: AvatarProps & React.RefAttributes<HTMLS
     const t = setTimeout(() => { if (!i.complete) setLate([src, false]); }, quickArrival);
     return () => clearTimeout(t);
   }, [props.src]);
-  const text = initials(props.name);
+  const text = initials(props.name, useLocale());
   const under = late && late[0] === props.src ? late : null;
   const img = props.imgProps;
   const fallback = text ? <span className="srp-avatar__initials" aria-hidden="true">{text}</span> : <Icon className="srp-avatar__icon" icon={icons.Person} />;

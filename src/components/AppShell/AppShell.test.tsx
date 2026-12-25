@@ -102,4 +102,10 @@ describe('AppShell', () => {
     await render(shell({ bottomNav: <nav id="bn" aria-label="Phone">x</nav> }));
     expect([el('shell').lastElementChild?.className, el('shell').lastElementChild?.firstElementChild?.id]).toEqual(['srp-app-shell__bottom', 'bn']);
   });
+
+  test('a footer or sidebar left out with a condition (false) draws nothing: no empty footer landmark with its line, no empty sidebar', async () => {
+    const signedIn = false;
+    await render(shell({ sidebar: signedIn && <nav aria-label="Workspace">Links</nav>, footer: signedIn && '© Acme' }));
+    expect([q('.srp-app-shell__side'), q('footer')]).toEqual([null, null]);
+  });
 });

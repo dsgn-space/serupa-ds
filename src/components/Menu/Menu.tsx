@@ -356,7 +356,15 @@ interface MenuItemBaseProps extends MenuItemOwnProps, Omit<React.HTMLAttributes<
 
 const KEY_NAMES: Record<string, string> = { '⌘': 'Meta', cmd: 'Meta', command: 'Meta', meta: 'Meta', '⌥': 'Alt', opt: 'Alt', option: 'Alt', alt: 'Alt',
   '⇧': 'Shift', shift: 'Shift', '⌃': 'Control', ctrl: 'Control', control: 'Control', '⏎': 'Enter', '↵': 'Enter', enter: 'Enter', return: 'Enter',
-  '⌫': 'Backspace', del: 'Delete', delete: 'Delete', esc: 'Escape', '⎋': 'Escape', tab: 'Tab', space: 'Space', '↑': 'ArrowUp', '↓': 'ArrowDown', '←': 'ArrowLeft', '→': 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', arrowup: 'ArrowUp', arrowdown: 'ArrowDown', arrowleft: 'ArrowLeft', arrowright: 'ArrowRight', escape: 'Escape', '+': 'Plus', plus: 'Plus' };
+  '⌫': 'Backspace', del: 'Delete', delete: 'Delete', esc: 'Escape', '⎋': 'Escape', tab: 'Tab', space: 'Space', '↑': 'ArrowUp', '↓': 'ArrowDown', '←': 'ArrowLeft', '→': 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', arrowup: 'ArrowUp', arrowdown: 'ArrowDown', arrowleft: 'ArrowLeft', arrowright: 'ArrowRight', escape: 'Escape', '+': 'Plus', plus: 'Plus',
+  backspace: 'Backspace', home: 'Home', end: 'End', pageup: 'PageUp', pgup: 'PageUp', pagedown: 'PageDown', pgdn: 'PageDown', insert: 'Insert', ins: 'Insert' };
+/** One key by its KeyboardEvent.key name: "backspace" is "Backspace", " " is "Space", "f5" is "F5", "k" is "K". */
+function keyName(k: string): string {
+  if (k === ' ') return 'Space';
+  const named = KEY_NAMES[k] || KEY_NAMES[k.toLowerCase()];
+  if (named) return named;
+  return k.length === 1 || /^f\d{1,2}$/i.test(k) ? k.toUpperCase() : k.charAt(0).toUpperCase() + k.slice(1);
+}
 /** "⌘⇧K", "Ctrl+Shift+P", "Cmd-K" or "Alt F4" as aria-keyshortcuts wants it: "Meta+Shift+K", "Control+Shift+P",
     "Meta+K", "Alt+F4". A + or - key at the end stays a key ("Ctrl++" is "Control+Plus"), and "G then I" is two
     presses, space-separated: "G I". */
@@ -375,8 +383,7 @@ function chord(text: string): string {
     // Mac symbols are written together ("⌘⇧K"): split off each modifier symbol.
     let rest = token;
     for (let mod = KEY_NAMES[rest.charAt(0)]; rest.length > 1 && mod && /[⌘⌥⇧⌃]/.test(rest.charAt(0)); mod = KEY_NAMES[rest.charAt(0)]) { parts.push(mod); rest = rest.slice(1); }
-    const named = KEY_NAMES[rest] || KEY_NAMES[rest.toLowerCase()];
-    parts.push(named || (rest.length === 1 ? rest.toUpperCase() : rest));
+    parts.push(keyName(rest));
   }
   return parts.join('+');
 }
@@ -412,7 +419,7 @@ function MenuItemBaseRender({ ref, ...props }: MenuItemBaseProps & React.RefAttr
   // Keys follow the platform: "mod" is ⌘ (Meta) on an Apple device and Ctrl (Control) elsewhere.
   const apple = useApple(), keys = props.shortcut, list = typeof keys === 'string' ? null : keys && keys.length ? keys : null;
   const shown = list ? shortcutShown(list, apple) : keys as string | undefined;
-  if (shown && rest['aria-keyshortcuts'] == null) rest['aria-keyshortcuts'] = keyShortcuts(list ? list.map((k) => (k.toLowerCase() === 'mod' ? (apple ? 'Meta' : 'Control') : k)).join('+') : shown);
+  if (shown && rest['aria-keyshortcuts'] == null) rest['aria-keyshortcuts'] = list ? list.map((k) => (k.toLowerCase() === 'mod' ? (apple ? 'Meta' : 'Control') : keyName(k))).join('+') : keyShortcuts(shown);
   if (isLink && rest.target === '_blank' && rest.rel == null) rest.rel = 'noopener noreferrer';
   // MenuCheckboxItem and MenuRadioItem pass their role and aria-checked: a check slot goes before the label.
   const checkable = !isLink && (rest.role === 'menuitemcheckbox' || rest.role === 'menuitemradio');

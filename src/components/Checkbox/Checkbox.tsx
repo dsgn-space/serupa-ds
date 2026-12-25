@@ -307,6 +307,16 @@ function CheckboxRender({ ref, ...props }: CheckboxProps & React.RefAttributes<H
   // The server markup can't carry the DOM property, so the box also renders data-indeterminate, which draws the
   // dash until this runs (GI3); from then on the property alone draws it.
   useIsoLayoutEffect(function () { const i = own.current; if (i) { i.indeterminate = mixed; i.removeAttribute('data-indeterminate'); } });   // every render: a click clears it natively
+  // A click clears the dash natively, and when the parent keeps its state no render follows to put it back: so the
+  // dash is put back once the click's change is done (a render that follows sets it again from the new state).
+  const mixedNow = useLatest(mixed);
+  React.useEffect(function () {
+    const i = own.current;
+    if (!i) return;
+    const put = () => { queueMicrotask(function () { i.indeterminate = mixedNow.current; }); };
+    i.addEventListener('change', put);
+    return () => { i.removeEventListener('change', put); };
+  }, [mixedNow]);
   const said = React.useRef(false);   // only clears a message it set
   // every render: whether the group needs a box checked changes with any box's state, not with this box's props.
   useIsoLayoutEffect(function () {

@@ -11,9 +11,9 @@ function graphemes(s: string): string[] {
 const INITIAL = /^[\p{L}\p{N}\p{Extended_Pictographic}]/u;
 /** A word's initial: its first letter, digit or pictograph (a quote or bracket is skipped), upper-cased and cut to one
     character ("ß" is "S", not "SS"). */
-function initial(word: string): string {
+function initial(word: string, locale?: string): string {
   const g = graphemes(word).find((c) => INITIAL.test(c));
-  return g ? graphemes(g.toUpperCase())[0] ?? '' : '';
+  return g ? graphemes(g.toLocaleUpperCase(locale))[0] ?? '' : '';
 }
 
 const HONORIFIC = /^(?:mr|mrs|ms|miss|mx|dr|prof|rev|sir|madam|lady|lord|capt|col|gen|lt|sgt)\.?$/i;
@@ -22,14 +22,14 @@ const SUFFIX = /^(?:jr|sr|ii|iii|iv|v|phd|md|dds|esq)\.?$/i;
 /** The initials of a name: the first letters of the first and last words ("Ada Lovelace" → "AL"), or one letter.
     Words with no letter, digit or pictograph ("—"), and leading titles or trailing suffixes when other words remain,
     are left out. In a joining script they're kept apart ("م‌ع"). */
-export function initials(name?: string): string {
+export function initials(name?: string, locale?: string): string {
   const words = (name || '').trim().split(/\s+/).filter((w) => initial(w));
   if (!words.length) return '';
   let start = 0, end = words.length;
   while (end - start > 1 && HONORIFIC.test(words[start]!)) start++;
   while (end - start > 1 && SUFFIX.test(words[end - 1]!)) end--;
   const picked = words.slice(start, end);
-  const first = initial(picked[0]!), last = initial(picked[picked.length - 1]!);
+  const first = initial(picked[0]!, locale), last = initial(picked[picked.length - 1]!, locale);
   if (picked.length === 1) return first;
   // In a script whose letters join (Arabic, Syriac, N'Ko, Mongolian…), two initials side by side join into what reads
   // as a word: "محمد عبد الله" would show "ما" ("what"). A zero-width non-joiner keeps them two letters (GR28).

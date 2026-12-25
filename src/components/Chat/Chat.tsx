@@ -486,7 +486,9 @@ function ChatDividerRender({ ref, ...props }: ChatDividerProps & React.RefAttrib
   const today = React.useSyncExternalStore(subscribeDay, getDay, getServerDay);
   let text: React.ReactNode = props.children;
   if (text == null && props.date != null) {
-    const d = new Date(props.date), days = today == null ? NaN : Math.round((dayStart(d) - today) / DAY);
+    const day = typeof props.date === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(props.date) : null;
+    // A date with no time ("2026-01-05") is that day where the reader is, not UTC midnight (the day before west of UTC); the server writes it in UTC.
+    const d = !day ? new Date(props.date) : today == null ? new Date(Date.UTC(+day[1]!, +day[2]! - 1, +day[3]!)) : new Date(+day[1]!, +day[2]! - 1, +day[3]!), days = today == null ? NaN : Math.round((dayStart(d) - today) / DAY);
     if (!isFinite(d.getTime())) text = '';
     else if (today == null) text = dateFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(d);
     else if (Math.abs(days) <= 1) {

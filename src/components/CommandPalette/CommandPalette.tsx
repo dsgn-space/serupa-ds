@@ -95,9 +95,11 @@ function score(c: Command, q: string): number {
   const label = fold(c.label);
   if (label === q) return 5;
   if (label.startsWith(q)) return 4;
-  const at = label.indexOf(q);
-  if (at > 0 && /[\s\-_/.:]/.test(label.charAt(at - 1))) return 3;
-  if (at > 0) return 2;
+  // every place it appears: "set" in "Asset settings" is inside a word first, then starts one
+  let at = label.indexOf(q);
+  const inside = at > 0;
+  for (; at > 0; at = label.indexOf(q, at + 1)) if (/[\s\-_/.:]/.test(label.charAt(at - 1))) return 3;
+  if (inside) return 2;
   return (c.keywords || []).concat(c.description || []).some((k) => fold(k).includes(q)) ? 1 : 0;
 }
 

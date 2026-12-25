@@ -845,3 +845,17 @@ describe('Chat (bug hunt, 19 December)', () => {
     await expect.poll(() => document.activeElement).toBe(document.body);
   });
 });
+
+describe('hunt s2', () => {
+  test('hunt: a divider given a date-only string ("2026-01-05") names that day west of UTC too', async () => {
+    const session = server.browser === 'chromium' ? (cdp() as unknown as { send: (m: string, p?: object) => Promise<unknown> }) : null;
+    if (!session) return;
+    await session.send('Emulation.setTimezoneOverride', { timezoneId: 'America/New_York' });
+    try {
+      await render(<SerupaProvider locale="en-US"><ChatDivider id="iso" date="2026-01-05" /></SerupaProvider>);
+      expect(document.getElementById('iso')!.textContent).toBe('Jan 5, 2026');
+    } finally {
+      await session.send('Emulation.setTimezoneOverride', { timezoneId: '' });
+    }
+  });
+});

@@ -238,3 +238,19 @@ describe('Gemini, 24 December, AUD-002', () => {
   });
   
 });
+
+describe('bug hunt s5', () => {
+  test('disabled while open, then the pointer leaves: turning it back on doesn\'t reopen it by itself', async () => {
+    const asked: string[] = [];
+    const { rerender } = await render(<Card openDelay={0} closeDelay={0} onOpenChange={(o, d) => asked.push(o + ' ' + d.reason)} />);
+    await userEvent.hover(el('t'));
+    await expect.poll(() => isOpen('hc')).toBe(true);
+    await rerender(<Card disabled openDelay={0} closeDelay={0} onOpenChange={(o, d) => asked.push(o + ' ' + d.reason)} />);
+    await expect.poll(() => isOpen('hc')).toBe(false);
+    await away();
+    await settle(100);
+    await rerender(<Card openDelay={0} closeDelay={0} onOpenChange={(o, d) => asked.push(o + ' ' + d.reason)} />);
+    await settle(100);
+    expect(isOpen('hc')).toBe(false);
+  });
+});
