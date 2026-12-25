@@ -33,7 +33,6 @@ export interface FormattedNumberProps extends Omit<React.DataHTMLAttributes<HTML
  *  (Adlam's 𞥑) is one character. */
 function changedChars(prev: string, next: string): boolean[] {
   const before = Array.from(prev), after = Array.from(next), offset = before.length - after.length;
-  if (!before.length) return after.map(() => true);
   let head = 0;
   while (head < after.length && head < before.length && head + Math.max(0, offset) < before.length && before[head] === after[head] && head < after.length + Math.min(0, offset)) head++;
   return after.map((c, i) => i >= head && before[i + offset] !== c);
