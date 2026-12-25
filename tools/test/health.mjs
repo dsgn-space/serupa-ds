@@ -36,7 +36,7 @@ const phone = plain.components.find((c) => c.name === 'PhoneInput'), plainOne = 
 t('each component has the render budgets its stories are held to, the highest of a story\'s own among them (PhoneInput\'s ByArea)',
   plain.components.every((c) => c.render.mount === rb.mount && c.render.update === rb.update) && phone?.render.mountMost === Math.max(...Object.values(rb.ownMount)) && plainOne?.render.mountMost === rb.mount,
   JSON.stringify(phone?.render));
-t('no run results in a repository-only file', plain.totals.coverage === null && plain.totals.a11y === null && plain.issues === null && plain.components.every((c) => !c.coverage && !c.a11y && !c.size.measured));
+t('no run results in a repository-only file', plain.totals.coverage === null && plain.totals.a11y === null && plain.components.every((c) => !c.coverage && !c.a11y && !c.size.measured));
 
 // A run's results, made up: two files of the first component, one of the second, and stories of both.
 const root = '/__w/serupa-ds/serupa-ds';
@@ -53,7 +53,7 @@ const ax = write('a11y.json', { runs: ['blue-light'], stories: [
   { name: 'three', ok: true, file: `src/components/${b}/${b}.stories.tsx` },
 ], docs: [{ name: 'docs · Health · axe', ok: true }] });
 const size = write('size.json', { totals: { 'index.js': 300000 }, starter: 20000, alone: { [a]: 4096 }, css: { [a]: 1024 } });
-const run = collectHealth(PROJECT, { coverage: cov, size, a11y: ax, issues: { open: 2, url: 'https://github.com/x/y/issues', labels: { bug: 2 }, newest: [] } });
+const run = collectHealth(PROJECT, { coverage: cov, size, a11y: ax });
 const ca = run.components.find((c) => c.name === a), cb = run.components.find((c) => c.name === b);
 t('coverage is summed over each component\'s files (95% of lines from 90 of 100 and 100 of 100), and shared code stays out',
   ca.coverage?.lines === 95 && ca.coverage.functions === 95 && ca.coverage.branches === 75 && cb.coverage?.lines === 50 && cb.coverage.branches === null && run.totals.coverage?.lines === 99.1,
@@ -62,7 +62,7 @@ t('the axe results are counted by component, with the failing story named', ca.a
   JSON.stringify(ca.a11y));
 t('the measured sizes join the budgets', ca.size.measured?.alone === 4096 && ca.size.measured.css === 1024 && cb.size.measured?.alone === null && run.totals.starter === 20000);
 const md = healthMarkdown(run);
-t('the summary page has the figures and a row per component', run.components.every((c) => md.includes(`\n| ${c.name} | ${c.status} |`)) && /lines 99\.1%/.test(md) && /2 of 3 stories/.test(md) && /\[2\]\(https:\/\/github\.com\/x\/y\/issues\)/.test(md));
+t('the summary page has the figures and a row per component', run.components.every((c) => md.includes(`\n| ${c.name} | ${c.status} |`)) && /lines 99\.1%/.test(md) && /2 of 3 stories/.test(md) && !('issues' in run));
 
 // Releases, from CHANGELOG.md and from a made-up one
 const log = '# Changelog\n\n## [Unreleased]\n\n## [2.0.0] - 2026-01-02\n\n### Removed\n\n- a\n- b\n\n### Fixed\n\n- c\n\n## [1.1.0] - 2026-01-01\n\n### Added\n\n- d\n';

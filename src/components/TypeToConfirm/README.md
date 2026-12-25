@@ -34,6 +34,11 @@ Drawn from the `Default` story.
 - Name the action on the button (`confirmLabel`): "Delete this repository", not "Confirm". A long one wraps onto more lines rather than widening the page on a phone.
 - `onConfirm` can return a promise: the button shows loading until it settles and takes no second press.
 
+### Do and don't
+
+- **Do:** Make the phrase the thing's own name (`acme/web`), and name the action on the button. (`Default`)
+- **Don't:** Ask for a word like "DELETE" with a "Confirm" button: typing it checks nothing about which thing is going. (`DontGenericWord`)
+
 ## Behavior
 
 - The button takes no press until what's typed matches the phrase. Spaces around it don't count. Letter case must match unless `caseSensitive={false}`, which also takes Turkish "İ" and "ı" as "i". An accent typed or pasted as a separate mark ("e" + "´", as in macOS file names) matches the same letter written as one ("é"), but a missing accent doesn't. Full-width letters (an IME left in full-width mode) match the usual ones, and a run of spaces counts as one.
@@ -41,11 +46,6 @@ Drawn from the `Default` story.
 - Pasting is allowed (WCAG 3.3.8): the point is reading the phrase, not retyping it.
 - The field turns off autocomplete, spellcheck, autocapitalize and autocorrect, which would change what's typed.
 - `onMatch` is called when it starts or stops matching.
-
-### Do and don't
-
-- **Do:** Make the phrase the thing's own name (`acme/web`), and name the action on the button. (`Default`)
-- **Don't:** Ask for a word like "DELETE" with a "Confirm" button: typing it checks nothing about which thing is going. (`DontGenericWord`)
 
 ## Accessibility
 

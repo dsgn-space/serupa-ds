@@ -32,16 +32,16 @@ import { RelativeTime } from "@diki-stwn/serupa-ds";
 - More than 7 days away, ago or ahead, it shows the date instead of words: "Oct 24, 2026" rather than "340 days ago". Set `absoluteAfter` to another number of days, or `false` to keep the words however far, and `absoluteFormat` to write the date another way.
 - An invalid `date` shows nothing; in development it warns once in the console.
 
+### Do and don't
+
+- **Do:** Use `numeric="always"` where elapsed time matters more than the calendar, such as in logs ("1 day ago"). (`DoNumericInLogs`)
+- **Don't:** Use calendar words in a log: "yesterday" says less about how long ago it was. (`DontCalendarWordsInLogs`)
+
 ## Behavior
 
 - Under 45 seconds it says "now", then minutes (under 45), hours (under 22), days (under 26), months (under 11) and years, rounded.
 - Every RelativeTime on the page updates on one shared clock every 15 seconds, and at once when the tab comes back into view. The clock stops when none is mounted.
 - Rendered on the server, it shows the server's words at the time of the request (one moment for every RelativeTime rendered in the same second), hydrates without a mismatch, and switches to the browser's clock straight after.
-
-### Do and don't
-
-- **Do:** Use `numeric="always"` where elapsed time matters more than the calendar, such as in logs ("1 day ago"). (`DoNumericInLogs`)
-- **Don't:** Use calendar words in a log: "yesterday" says less about how long ago it was. (`DontCalendarWordsInLogs`)
 
 ## Accessibility
 

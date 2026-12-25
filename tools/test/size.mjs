@@ -37,7 +37,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import * as esbuild from 'esbuild';
 import { HERE, PROJECT, done, report, sizeBudgets, sharedRaise, raiseTag, SIZE_FILE } from './lib.mjs';
 import { execFileSync } from 'node:child_process';
 import { purge, unusedComponentClasses, usedClasses } from '../../bin/serupa-purge.mjs';
@@ -120,6 +119,8 @@ if (process.argv.includes('--fold')) {
   console.log(folded.length ? `Folded the raises of ${folded.join(', ')}` : 'No raise files');
   process.exit(0);
 }
+// Imported here, after --fold, which the Release pull request's job runs with no package installed.
+const esbuild = await import('esbuild');
 const folders = fs.readdirSync(COMP).filter((n) => fs.statSync(path.join(COMP, n)).isDirectory()).sort();
 const KEYS = ['alone', 'share', 'css'];
 // "share" is the difference of two gzipped builds, so it moves when any other code changes: one unrelated edit

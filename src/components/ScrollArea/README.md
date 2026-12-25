@@ -39,16 +39,16 @@ import { ScrollArea } from "@diki-stwn/serupa-ds";
 ## Accessibility
 
 - **Role and name:** while its content overflows, `role="region"` named by `aria-label`, `aria-labelledby` or "Scrolling content"; when everything fits, a plain `<div>` with no role, no name and no Tab stop. One that has focus as its content shrinks to fit keeps it (`tabindex="-1"`, still a region) until focus leaves.
-- **Keyboard:**
+- **Contrast:** the focus ring reads 3:1 on the surface in every theme, and the scrollbar thumb 1.3:1 or more (`border`, soft by design) (`ScrollArea.test.tsx`). In forced colors the scrollbar is the system's.
+- **What's still yours:** its size and name, and keeping a box that scrolls out of another box that scrolls the same way.
+
+### Keyboard
 
 | Key | Does |
 | --- | --- |
 | Tab | Reaches it while it scrolls (WCAG 2.1.1), with a focus ring inside its edge. |
 | Arrow keys | Scroll it a step. |
 | Page Up, Page Down, Home, End | Scroll it a page, or to the start or end. |
-
-- **Contrast:** the focus ring reads 3:1 on the surface in every theme, and the scrollbar thumb 1.3:1 or more (`border`, soft by design) (`ScrollArea.test.tsx`). In forced colors the scrollbar is the system's.
-- **What's still yours:** its size and name, and keeping a box that scrolls out of another box that scrolls the same way.
 
 ## Props
 

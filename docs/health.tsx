@@ -1,7 +1,7 @@
 // The Health page (17): how the design system is doing, from docs/generated/health.json, which tools/health.mjs
 // writes. Storybook and the site write it from the repository as they start (components, tests, stories, size budgets,
 // the compiler's skip list, the conformance report, releases); the nightly run adds coverage, the axe results, the
-// measured sizes and the open issues, and node tools/health.mjs --from-nightly brings that file here.
+// measured sizes, and node tools/health.mjs --from-nightly brings that file here.
 import * as React from 'react';
 import { Badge } from '../src/components/Badge/Badge';
 import { DescriptionItem, DescriptionList } from '../src/components/DescriptionList/DescriptionList';
@@ -9,7 +9,6 @@ import { Meter } from '../src/components/Meter/Meter';
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '../src/components/Table/Table';
 import { Text } from '../src/components/Text/Text';
 import { componentDocs as docsId } from './generated/pages';
-import pkg from '../package.json';
 
 type Pct = number | null;
 export interface Health {
@@ -31,7 +30,6 @@ export interface Health {
     a11y: { stories: number; passed: number; problems: string[] } | null;
     compilerSkipped: string[];
   }[];
-  issues: { open: number; url: string; labels: Record<string, number>; newest: { number: number; title: string; url: string; labels: string[]; opened: string }[] } | null;
   releases: { version: string; date: string | null; breaking: boolean; sections: Record<string, number> }[];
 }
 
@@ -55,10 +53,8 @@ const link = (name: string) => `?path=/docs/${docsId[name] || `components-${name
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const STATUS_TONE: Record<string, 'neutral' | 'info' | 'warning' | 'danger'> = { stable: 'neutral', beta: 'info', alpha: 'warning', deprecated: 'danger' };
 const nowrap: React.CSSProperties = { whiteSpace: 'nowrap' };
-// What the nightly run measures (coverage, the axe results, the starter page, the issues) is left out of a build
+// What the nightly run measures (coverage, the axe results, the starter page) is left out of a build
 // without its numbers, such as the docs site's: a row saying "not measured here" told a reader nothing.
-const NOT_RUN = 'The nightly run counts these, and this build doesn\'t have its numbers.';
-const ISSUES = pkg.bugs.url;
 
 function Missing({ health }: { health: Health | null | undefined }) {
   if (health === undefined) return <Text tone="muted">Loading the health numbers…</Text>;
@@ -77,7 +73,7 @@ export function HealthSummary() {
     <p>
       {h.made.by === 'ci' && h.made.at
         ? <>From the <a href={h.made.run ?? undefined} target="_top">nightly run</a> of {day(h.made.at)}, on version {h.version}.</>
-        : <>From the repository, version {h.version}. Coverage, the axe results, measured sizes and open issues come from the nightly run: <code>node tools/health.mjs --from-nightly</code> brings them here.</>}
+        : <>From the repository, version {h.version}. Coverage, the axe results and measured sizes come from the nightly run: <code>node tools/health.mjs --from-nightly</code> brings them here.</>}
     </p>
     <DescriptionList layout="split" dividers>
       <DescriptionItem term="Components">{t.components} ({statuses})</DescriptionItem>
@@ -89,7 +85,6 @@ export function HealthSummary() {
       <DescriptionItem term="Role and name baselines">{t.ariaBaselines} of {t.components} components</DescriptionItem>
       <DescriptionItem term="React Compiler">{whole} of {t.components} compile whole; {t.compilerSkipped.length} have a function it skips</DescriptionItem>
       {t.starter != null && <DescriptionItem term="Starter page">{`${kib(t.starter)} gzipped: a sign-in form's tokens, base styles, CSS and components`}</DescriptionItem>}
-      {h.issues && <DescriptionItem term="Open issues"><a href={h.issues.url} target="_top">{h.issues.open}</a></DescriptionItem>}
     </DescriptionList>
     {t.coverage && <div style={{ display: 'grid', gap: 'var(--spacing-3)', marginBlockStart: 'var(--spacing-6)', maxInlineSize: 'var(--container-md)' }}>
       {(['lines', 'functions', 'branches'] as const).map((k) => <Meter key={k} value={t.coverage?.[k] ?? 0} max={100} low={80} high={90} optimum={100} label={`Coverage: ${k}`} showValue formatValue={(v) => `${v}%`} />)}
@@ -166,18 +161,6 @@ export function HealthReleases() {
       {KINDS.map((k) => <TableCell key={k} align="end">{r.sections[k] ?? 0}</TableCell>)}
     </TableRow>)}</TableBody>
   </Table>;
-}
-
-/** The open issues by label, and the newest few. */
-export function HealthIssues() {
-  const h = useHealth();
-  if (!h) return <Missing health={h} />;
-  if (!h.issues) return <p>{NOT_RUN} Until then, they're <a href={ISSUES} target="_top">on GitHub</a>.</p>;
-  const labels = Object.entries(h.issues.labels).sort((a, b) => b[1] - a[1]);
-  return <>
-    <p><a href={h.issues.url} target="_top">{h.issues.open} open</a>{labels.length ? `: ${labels.map(([k, v]) => `${v} ${k}`).join(', ')}.` : '.'}</p>
-    {h.issues.newest.length > 0 && <ul>{h.issues.newest.map((i) => <li key={i.number}><a href={i.url} target="_top">#{i.number} {i.title}</a>, opened {day(i.opened)}</li>)}</ul>}
-  </>;
 }
 
 const sizeText = (measured: number | null | undefined, budget: number | null | undefined) =>
