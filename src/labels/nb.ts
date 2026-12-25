@@ -254,7 +254,7 @@ export const labels: SerupaLabels = {
   clearNotificationsConfirm: 'Vil du fjerne alle varsler? Dette kan ikke angres.',
   keepNotifications: 'Behold dem',
   notificationSettings: 'Varslingsinnstillinger',
-  notificationsUnread: (count) => (count ? 'Varsler, ' + n(count) + ' uleste' : 'Varsler'),
+  notificationsUnread: (count) => (count ? 'Varsler, ' + n(count) + (count === 1 ? ' ulest' : ' uleste') : 'Varsler'),
   decrease: 'Reduser',
   increase: 'Øk',
   pagination: 'Sidenavigasjon',

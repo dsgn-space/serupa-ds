@@ -330,4 +330,11 @@ describe('Rating: Gemini, 24 December', () => {
     expect(el('fv-rt4').hasAttribute('data-readonly')).toBe(false);
     expect(el('fv-rt4').hasAttribute('data-disabled')).toBe(true);
   });
+  test('a read-only rating with a name is still sent with its form, as read-only fields are', async () => {
+    await render(<form id="rt-ro-form"><Rating aria-label="Score" name="score" readOnly value={4} /></form>);
+    const sent = new FormData(document.getElementById('rt-ro-form') as HTMLFormElement);
+    expect(sent.get('score')).toBe('4');
+    // Still one image, with nothing to pick.
+    expect(document.querySelectorAll('#rt-ro-form input:not([type="hidden"])')).toHaveLength(0);
+  });
 });
