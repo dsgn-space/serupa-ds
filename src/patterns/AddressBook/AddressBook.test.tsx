@@ -177,3 +177,22 @@ describe('AddressBook: a second press before the first send settles sends nothin
     expect(onSave).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('AddressBook: Gemini, 25 December, AUD-002', () => {
+  test('an address removed for good comes back if a reload still has it (its remove failed)', async () => {
+    const onRemove = vi.fn();
+    const initial = [
+      { id: 'a1', label: 'Home', name: 'Ana Lima', line1: 'Jl. Braga 12', city: 'Bandung', postalCode: '40111', country: 'Indonesia' },
+      { id: 'a2', label: 'Office', name: 'Ana Lima', line1: 'Jl. Asia Afrika 8', city: 'Bandung', postalCode: '40112', country: 'Indonesia' },
+    ];
+    const screen = await render(<SerupaProvider locale="en-US"><AddressBook addresses={initial} onRemove={onRemove} /></SerupaProvider>);
+    await screen.getByRole('button', { name: 'Remove Office' }).click();
+    await expect.poll(() => !!card('Office')).toBe(false);
+    (toastOf('Removed Office').querySelector('button[aria-label="Dismiss"]') as HTMLButtonElement).click();
+    await expect.poll(() => onRemove.mock.calls).toEqual([['a2']]);
+    expect(!!card('Office')).toBe(false);
+    await screen.rerender(<SerupaProvider locale="en-US"><AddressBook addresses={initial} onRemove={onRemove} loading /></SerupaProvider>);
+    await screen.rerender(<SerupaProvider locale="en-US"><AddressBook addresses={initial} onRemove={onRemove} loading={false} /></SerupaProvider>);
+    await expect.poll(() => !!card('Office')).toBe(true);
+  });
+});

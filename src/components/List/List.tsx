@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { useControllable } from '../../internal/controllable';
-import { cn, oneOf, omit, useIsoLayoutEffect, useMergedRef } from '../../internal/cn';
+import { cn, oneOf, omit, useIsoLayoutEffect, useMergedRef, hasContent } from '../../internal/cn';
 import { config } from '../../internal/config';
 import type { IconSource } from '../Icon/Icon';
 import { asIcon } from '../Icon/asIcon';
@@ -183,7 +183,7 @@ function ListItemBaseRender({ ref, ...props }: ListItemProps<React.ElementType> 
     {lead != null && lead !== false ? <span className={cn('srp-list__leading', typeof props.leading === 'string' && 'srp-list__leading--icon')}>{lead}</span> : null}
     <span className="srp-list__text">
       <span className="srp-list__title" id={pick ? titleId : undefined}>{props.title}</span>
-      {props.description != null ? <span className="srp-list__description">{props.description}</span> : null}
+      {hasContent(props.description) ? <span className="srp-list__description">{props.description}</span> : null}
     </span>
   </>;
   const lp: Record<string, unknown> = Object.assign({}, props.linkProps);

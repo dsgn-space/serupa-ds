@@ -29,7 +29,7 @@ Drawn from the `Extended` story. It's a primary [Button](../Button/README.md), s
 
 1. **Button** (`.srp-fab`): the round, raised primary button, fixed to a corner of the screen; extended, a pill with the label.
 2. **Icon** (`.srp-btn__icon`): what the action does, the whole button when it isn't extended.
-3. **Label** (`.srp-btn__label`): the action in words beside the icon, when `extended`. With `extended="auto"` it folds to nothing while the page scrolls down and opens again on the way up.
+3. **Label** (`.srp-btn__label`, holding `.srp-fab__label` with `extended="auto"`): the action in words beside the icon, when `extended`. With `extended="auto"` it folds to nothing while the page scrolls down and opens again on the way up.
 
 ## Usage
 
@@ -49,7 +49,7 @@ Drawn from the `Extended` story. It's a primary [Button](../Button/README.md), s
 ## Accessibility
 
 - It's a real `<button>` named by `label`. Put it where it comes in the reading order (often after the main content), since it's fixed but still focused in source order.
-- `shadow-lg` at rest and `shadow-xl` on hover lift it off the page; the colors and focus ring are Button's primary (checked in Button's tests and `Fab.test.tsx`).
+- `elevation-overlay` at rest and `elevation-modal` on hover lift it off the page; the colors and focus ring are Button's primary (checked in Button's tests and `Fab.test.tsx`).
 - While it's fixed to a corner, the page gets that much scroll padding at that edge (the FAB's size and twice its offset, 104px by default), so what the keyboard focuses scrolls into view clear of it, not under it (WCAG 2.4.11). With a sticky Navbar at the top, the larger padding wins.
 - It isn't printed: fixed to the viewport, it would repeat on every page.
 
@@ -67,7 +67,7 @@ Drawn from the `Extended` story. It's a primary [Button](../Button/README.md), s
 | `id` | string | none | Goes to the root `<button>`. |
 | `icon` | icon name \| element | required | A custom or Material Symbols name, or any element (24px) |
 | `label` | string | required | Shown next to the icon when extended; otherwise its `aria-label`, and a Tooltip on hover and keyboard focus |
-| `extended` | boolean \| `'auto'` | `false` | Shows the label: a 56px pill instead of a circle. In a corner it is never wider than the screen less its offset on both sides, so a long label ends in an ellipsis. `'auto'`: shrinks to the 56px circle while the page scrolls down, and shows the label again scrolling up or at the top |
+| `extended` | boolean \| `'auto'` | `false` | Shows the label: a 56px pill instead of a circle. In a corner it is never wider than the screen less its offset on both sides, so a long label ends in an ellipsis. `'auto'`: shrinks to the circle (56px, or 40px with `size="sm"`) while the page scrolls down, and shows the label again scrolling up or at the top |
 | `size` | `'md'` \| `'sm'` | `'md'` | 56px or 40px |
 | `placement` | `'bottom-end'` \| `'bottom-start'` \| `'top-end'` \| `'top-start'` \| `'static'` | `'bottom-end'` | The corner of the screen it's fixed to, 24px in; start and end follow the text direction. `static` leaves it in the page for you to place |
 

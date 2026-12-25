@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { cn, oneOf, omit } from '../../internal/cn';
+import { cn, oneOf, omit, hasContent } from '../../internal/cn';
 import type { IconSource } from '../Icon/Icon';
 import { asIcon } from '../Icon/asIcon';
 import { named } from '../../internal/component';
@@ -47,7 +47,7 @@ function EmptyStateRender({ ref, ...props }: EmptyStateProps & React.RefAttribut
       {icon != null ? <div className={cn('srp-empty-state__icon', typeof props.icon !== 'string' && 'srp-empty-state__icon--custom')} aria-hidden="true">{icon}</div> : null}
       <div className="srp-empty-state__text">
         <H className="srp-empty-state__title">{props.title}</H>
-        {props.description != null ? <p className="srp-empty-state__description">{props.description}</p> : null}
+        {hasContent(props.description) ? <p className="srp-empty-state__description">{props.description}</p> : null}
         {suggestions.length ? <Suggestions items={suggestions} pick={props.onSuggestion} /> : null}
         {props.announce ? <AnnounceText /> : null}
       </div>

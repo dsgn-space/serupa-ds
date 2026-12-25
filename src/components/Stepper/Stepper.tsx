@@ -121,7 +121,7 @@ function StepperRender({ ref, ...props }: StepperProps & React.RefAttributes<HTM
     <nav {...rest} ref={mergedRef} aria-label={rest['aria-label'] || (rest['aria-labelledby'] ? undefined : sds.labels.progress)}
       className={cn('srp-stepper', vertical ? 'srp-stepper--vertical' : 'srp-stepper--horizontal', compact && 'srp-stepper--compact', compact && tight && 'srp-stepper--tight', 'srp-stepper--size-' + size, props.className)}
       data-component="stepper" data-orientation={vertical ? 'vertical' : 'horizontal'} data-size={size} onBlur={leave}>
-      <ol className="srp-stepper__list">
+      <ol role="list" className="srp-stepper__list">
         {steps.map((s, i) => {
           const state = s.status === 'error' || s.status === 'warning' ? s.status : i < current ? 'complete' : i === current ? 'current' : 'upcoming';
           const clickable = !!props.onStepClick && (props.clickable === 'all' ? i !== current : i < current);

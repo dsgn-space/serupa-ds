@@ -5,7 +5,7 @@
       "bg-info": {
         "$type": "color",
         "$value": "{color.info-subtle}",
-        "$description": "The background of a info alert.",
+        "$description": "The background of an info alert.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--alert-bg-info"
@@ -15,7 +15,7 @@
       "icon-info": {
         "$type": "color",
         "$value": "{color.fg-info}",
-        "$description": "The icon and the border tint of a info alert (3:1 on its background).",
+        "$description": "The icon and the border tint of an info alert (3:1 on its background).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--alert-icon-info"

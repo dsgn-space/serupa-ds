@@ -173,7 +173,7 @@ function NotificationCenterRender({ ref, ...props }: NotificationCenterProps & R
                     {n.read ? null : <span className="srp-visually-hidden">{labels.unreadNotification + ': '}</span>}
                     <span id={titleId}>{n.title}</span>
                   </p>
-                  {n.description != null ? <p className="srp-notification-center__description">{n.description}</p> : null}
+                  {hasContent(n.description) ? <p className="srp-notification-center__description">{n.description}</p> : null}
                   {n.time != null ? <RelativeTime className="srp-notification-center__time" date={n.time} format="short" /> : null}
                 </div>
                 {n.read ? null : <span className="srp-notification-center__dot" aria-hidden="true" />}

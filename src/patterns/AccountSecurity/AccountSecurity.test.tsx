@@ -271,3 +271,37 @@ describe('Patterns/Account security: a second press while a request runs (Audit 
     expect([onChangePassword.mock.calls.length, onKeepAccount.mock.calls.length]).toEqual([1, 1]);
   });
 });
+
+describe('AccountSecurity: Gemini, 25 December, AUD-001', () => {
+  const start = async (onEnableTwoStep: ReturnType<typeof vi.fn<() => Promise<void>>>) => {
+    const screen = await render(<SerupaProvider locale="en-US"><AccountSecurity onEnableTwoStep={onEnableTwoStep} /></SerupaProvider>);
+    await screen.getByRole('button', { name: 'Turn on' }).click();
+    const dialog = screen.getByRole('dialog', { name: 'Turn on two-step verification' });
+    await dialog.getByRole('textbox').first().click();
+    await userEvent.keyboard('123456');
+    await dialog.getByRole('button', { name: 'Turn on' }).click();
+    await expect.poll(() => onEnableTwoStep.mock.calls.length).toBe(1);
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => document.querySelectorAll('dialog[open]').length).toBe(0);
+    return screen;
+  };
+  test('setup closed while its code is checked stays closed when the check passes, and two-step is on', async () => {
+    let pass!: () => void;
+    const onEnableTwoStep = vi.fn(() => new Promise<void>((r) => { pass = r; }));
+    const screen = await start(onEnableTwoStep);
+    pass();
+    await expect.poll(() => screen.getByRole('button', { name: 'Turn off' }).elements().length).toBe(1);
+    expect(document.querySelectorAll('dialog[open]').length).toBe(0);
+  });
+  test('nor does a check that fails afterwards say anything', async () => {
+    let fail!: () => void;
+    const onEnableTwoStep = vi.fn(() => new Promise<void>((_, no) => { fail = () => no(new Error('wrong')); }));
+    const screen = await start(onEnableTwoStep);
+    fail();
+    await new Promise((r) => setTimeout(r, 100));
+    expect(document.querySelectorAll('dialog[open]').length).toBe(0);
+    await screen.getByRole('button', { name: 'Turn on' }).click();
+    await expect.poll(() => document.body.textContent).toContain('Turn on two-step verification');
+    expect(document.body.textContent).not.toContain('That code didn’t work');
+  });
+});

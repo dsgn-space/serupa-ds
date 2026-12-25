@@ -124,7 +124,8 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
     setGone((g) => new Set(g).add(item.id));
     toast.undo({
       title: `Removed ${item.name}`,
-      commit: () => onRemove?.(item.id),
+      // Gone for good: out of the list, and no longer hidden, so a reload that still has it (the remove failed) shows it.
+      commit: () => { onRemove?.(item.id); setList((l) => l.filter((x) => x.id !== item.id)); setGone((g) => { const n = new Set(g); n.delete(item.id); return n; }); },
       onUndo: () => { setGone((g) => { const n = new Set(g); n.delete(item.id); return n; }); later(() => document.getElementById(`remove-${item.id}`)?.focus()); },
     });
   };

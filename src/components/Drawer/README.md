@@ -105,8 +105,8 @@ Drawn from the `Bottom` story.
 | `snap` | `number` | | Which stop it's at, from 0 (controlled). |
 | `defaultSnap` | `number` | `0` | Which stop it opens at (uncontrolled). |
 | `onSnapChange` | `(snap: number) => void` | | Called with the stop a drag or the handle moves it to. |
-| `initialFocus` | `RefObject<HTMLElement>` | | The element that takes focus when it opens, instead of the first that can. A ref to something outside the drawer is ignored. |
-| `finalFocus` | `RefObject<HTMLElement>` | | Where focus goes when it closes, instead of back to the opener. Used when it's on the page then; otherwise focus goes back to the opener. |
+| `initialFocus` | `RefObject<HTMLElement \| null>` | | The element that takes focus when it opens, instead of the first that can. A ref to something outside the drawer is ignored. |
+| `finalFocus` | `RefObject<HTMLElement \| null>` | | Where focus goes when it closes, instead of back to the opener. Used when it's on the page then; otherwise focus goes back to the opener. |
 | `modal` | `boolean` | `true` | `false`: a side panel beside a usable page, with no backdrop, opened with `show()`. |
 | `unsaved` | `boolean` | `false` | There are changes that would be lost: closing asks "Discard changes?" first (Keep editing or Discard), and leaving the page asks too. `onOpenChange(false)` comes after Discard. |
 

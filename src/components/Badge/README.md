@@ -130,7 +130,7 @@ The same as Button's, each with a component token to tune it or turn it off. Onl
 
 | Key | Does |
 | --- | --- |
-| Tab | To a clickable badge (a `<button>` or link), then to its remove button |
+| Tab | To a clickable badge (a `<button>` or link), or to a badge's remove button (a clickable badge has none) |
 | Enter, Space | Press a clickable badge (Enter only, on a link), or the remove button |
 
 ## Props
@@ -154,7 +154,7 @@ The same as Button's, each with a component token to tune it or turn it off. Onl
 | `loading` | boolean | `false` | A ring at the icon size replaces the content and the badge keeps its width. Sets `aria-busy`; on a clickable badge also `aria-disabled`, and clicks, Enter and Space do nothing while focus stays. A remove button is disabled meanwhile. Once the ring shows, it stays at least 500ms, so loading that ends a moment later doesn't flash it |
 | `loadingLabel` | string | `'Loading…'` | Said to screen readers when loading starts, not shown ("" says nothing) |
 
-Any other attribute (`className`, `style`, `title`, `type`, `aria-*`, `data-*`, `ref`) goes to the outer element: a `<span>`, or the `<button>` or link when clickable. Every badge has `data-component="badge"`, `data-variant`, `data-tone` and `data-size` for tests, plus `data-interactive` when clickable and `data-loading` while loading.
+Any other attribute (`className`, `style`, `title`, `type`, `aria-*`, `data-*`, `ref`) goes to the outer element: a `<span>`, or the `<button>` or link when clickable. Every badge has `data-component="badge"`, `data-variant` and `data-tone` for tests, plus `data-interactive` when clickable and `data-loading` while loading.
 
 ## Component tokens
 

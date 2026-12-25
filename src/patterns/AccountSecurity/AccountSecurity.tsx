@@ -176,7 +176,10 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
   const [checking, setChecking] = React.useState(false);
   const [asking, setAsking] = React.useState(false);
   const twoStepButton = React.useRef<HTMLButtonElement>(null);
+  // Each opening of setup is a round: a code checked in one that was closed meanwhile doesn't open it again.
+  const round = React.useRef(0);
   const openSetup = (o: boolean) => {
+    round.current++;
     if (o) { setCode(''); setCodeError(null); setSetup('code'); return; }
     // Closing after the codes were shown ends setup; closing before it leaves two-step off.
     if (setup === 'codes') toast({ title: 'Two-step verification is on', tone: 'success' });
@@ -187,8 +190,14 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
     if (!/^\d{6}$/.test(code)) { setCodeError('Enter the 6-digit code from your authenticator app.'); return; }
     if (inFlight.current.has('code')) return;
     setChecking(true);
-    void once('code', () => Promise.resolve().then(() => onEnableTwoStep?.(code)).then(() => { setOn(true); setSetup('codes'); },
+    const mine = round.current;
+    void once('code', () => Promise.resolve().then(() => onEnableTwoStep?.(code)).then(() => {
+      setOn(true);
+      // Closed while it was checked: two-step is on, and says so, without opening the dialog again.
+      if (mine === round.current) setSetup('codes'); else toast({ title: 'Two-step verification is on', tone: 'success' });
+    },
       () => {
+        if (mine !== round.current) return;
         // The old code is no use any more: the boxes clear, ready for the next one.
         setCode('');
         setCodeError('That code didn’t work. Check that your phone’s clock is right, then enter the newest code.');

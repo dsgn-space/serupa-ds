@@ -256,3 +256,27 @@ describe('an empty title', () => {
     await expect.element(r.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
   });
 });
+
+describe('useShortcut: Gemini, 25 December, AUD-001', () => {
+  test('a lone Space or Enter shortcut leaves the key to a focused button or link, and still runs elsewhere', async () => {
+    const log: string[] = [];
+    await render(
+      <SerupaProvider platform="other">
+        <button id="g-save" type="button" onClick={() => log.push('button')}>Save</button>
+        <a id="g-link" href="#g-there" onClick={(e) => { e.preventDefault(); log.push('link'); }}>There</a>
+        <div id="g-plain" tabIndex={-1}>Plain</div>
+        <Shortcut keys={['space']} log={log} name="space" />
+        <Shortcut keys={['enter']} log={log} name="enter" />
+        <Shortcut keys={['N']} log={log} name="n" />
+      </SerupaProvider>,
+    );
+    el('g-save').focus();
+    await userEvent.keyboard(' ');
+    await userEvent.keyboard('n');
+    el('g-link').focus();
+    await userEvent.keyboard('{Enter}');
+    el('g-plain').focus();
+    await userEvent.keyboard(' ');
+    expect(log).toEqual(['button', 'n', 'link', 'space']);
+  });
+});

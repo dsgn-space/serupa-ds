@@ -124,14 +124,19 @@ export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, 
   // The saved progress the app passes once loading ends replaces where it started.
   const [wasLoading, setWasLoading] = React.useState(loading);
   if (wasLoading !== loading) { setWasLoading(loading); if (!loading) setState(null); }
+  // Another saveKey is another workspace: its own saved progress, not this one's.
+  const [wasKey, setWasKey] = React.useState(saveKey);
+  if (wasKey !== saveKey) { setWasKey(saveKey); setState(null); }
   const update = (next: OnboardingState) => { setState(next); save(saveKey, next); onChange?.(next); };
   const count = (n: number) => `${formatNumber(n, locale)} of ${formatNumber(steps.length, locale)} steps done`;
-  const finished = state.done.length === steps.length;
+  // What's done, counted from the steps there are now: each once, and none that has been taken away.
+  const doneIds = steps.map((s) => s.id).filter((x) => state.done.includes(x));
+  const finished = steps.length > 0 && doneIds.length === steps.length;
 
   const tick = (id: string, on: boolean) => {
     const done = steps.map((s) => s.id).filter((x) => (x === id ? on : state.done.includes(x)));
     update({ ...state, done });
-    announce(done.length === steps.length ? `${count(done.length)}. You’re all set.` : count(done.length));
+    announce(done.length && done.length === steps.length ? `${count(done.length)}. You’re all set.` : count(done.length));
   };
 
   // After hiding or showing, focus goes to what took the place of the button that was pressed.
@@ -164,7 +169,7 @@ export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, 
           <section aria-labelledby="setup-title" className="flex flex-col gap-4">
             {state.hidden ? (
               <Card padding="sm" className="flex flex-row flex-wrap items-center justify-between gap-3">
-                <Heading level={2} size="base" id="setup-title">Set up your workspace: {count(state.done.length)}</Heading>
+                <Heading level={2} size="base" id="setup-title">Set up your workspace: {count(doneIds.length)}</Heading>
                 <Button ref={showButton} variant="secondary" size="sm" onClick={() => setHidden(false)}>Show the checklist</Button>
               </Card>
             ) : (
@@ -173,8 +178,8 @@ export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, 
                   <Heading level={2} size="lg" id="setup-title" ref={heading} tabIndex={-1} className="outline-none">Set up your workspace</Heading>
                   <Button variant="ghost" size="sm" onClick={() => setHidden(true)}>Hide the checklist</Button>
                 </div>
-                <Progress label="Setup progress" value={state.done.length} max={steps.length} showValue tone={finished ? 'success' : 'primary'}
-                  formatValue={(v) => count(v)} />
+                {steps.length ? <Progress label="Setup progress" value={doneIds.length} max={steps.length} showValue tone={finished ? 'success' : 'primary'}
+                  formatValue={(v) => count(v)} /> : null}
                 {finished ? (
                   <Card>
                     <EmptyState icon="check_circle" size="sm" headingLevel={3} title="You’re all set"

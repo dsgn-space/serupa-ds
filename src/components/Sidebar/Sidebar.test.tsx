@@ -641,3 +641,37 @@ describe('Sidebar: quick presses', () => {
     await expect.poll(() => b.getAttribute('aria-expanded')).toBe('false');
   });
 });
+
+describe('Sidebar: Gemini, 25 December', () => {
+  test('BUG-008: an item\'s badge in a group shows in the rail\'s menu too', async () => {
+    await render(<EnUS><Sidebar id="g1" collapsed><I icon="folder" label="Mail" id="g1-g"><I href="#inbox" label="Inbox" badge={4} /><I href="#sent" label="Sent" /></I></Sidebar></EnUS>);
+    await userEvent.click(el('g1-g'));
+    const menu = () => document.querySelector('[role="menu"]:popover-open');
+    await expect.poll(() => !!menu()).toBe(true);
+    const items = [...menu()!.querySelectorAll('[role="menuitem"]')].map((i) => i.textContent);
+    expect(items).toEqual(['Inbox 4', 'Sent']);
+    await userEvent.keyboard('{Escape}');
+  });
+  test('BUG-009: an item in the rail keeps the aria-label it is given', async () => {
+    await render(<EnUS><Sidebar id="g4" collapsed><I href="#inbox" icon="inbox" label="Inbox" aria-label="Inbox, 4 unread" id="g4-i" /><I href="#sent" icon="send" label="Sent" id="g4-s" /></Sidebar></EnUS>);
+    const name = (id: string) => { const by = el(id).getAttribute('aria-labelledby'); return by ? document.getElementById(by)?.textContent : el(id).getAttribute('aria-label'); };
+    expect([name('g4-i'), name('g4-s')]).toEqual(['Inbox, 4 unread', 'Sent']);
+  });
+  test('BUG-019: a badge of "" or false draws no dot and no empty badge, and 0 still shows', async () => {
+    await render(<EnUS>
+      <Sidebar id="g2" collapsed><I href="#a" icon="inbox" label="A" badge="" id="g2-a" /><I href="#z" icon="inbox" label="Z" id="g2-z" /></Sidebar>
+      <Sidebar id="g3"><I href="#b" icon="inbox" label="B" badge={false} id="g3-b" /><I href="#c" icon="inbox" label="C" badge={0} id="g3-c" /><I href="#d" icon="inbox" label="D" id="g3-d" /></Sidebar>
+    </EnUS>);
+    const count = (id: string) => el(id).querySelectorAll('*').length;
+    expect([el('g2-a').querySelector(DOT), el('g2-a').getAttribute('aria-describedby'), count('g2-a')]).toEqual([null, null, count('g2-z')]);
+    expect([count('g3-b'), el('g3-c').textContent]).toEqual([count('g3-d'), 'C0']);
+  });
+});
+
+describe('Sidebar list: Gemini, 25 December (the kind of Breadcrumb AUD-003)', () => {
+  test('its list keeps role="list", as its markers are off (Safari drops a list\'s role then)', async () => {
+    await render(<Sidebar id="g-l"><I href="#a" label="A" /><I label="Group" defaultOpen><I href="#b" label="B" /></I></Sidebar>);
+    const l = document.querySelector('#g-l ul')!;
+    expect([getComputedStyle(l).listStyleType, l.getAttribute('role')]).toEqual(['none', 'list']);
+  });
+});

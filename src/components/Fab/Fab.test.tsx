@@ -236,3 +236,15 @@ describe('Fab surface', () => {
     expect(inks('om-light')).toContain('rgb(0, 0, 0)');
   });
 });
+
+describe('Fab: Gemini, 25 December, AUD-002', () => {
+  test('size="sm" with extended="auto" shrinks to a 40px circle, and the default size to 56px', async () => {
+    await render(<div style={{ height: '4000px' }}><Fab id="g-sm" size="sm" extended="auto" icon="add" label="Add item" placement="static" /><Fab id="g-md" extended="auto" icon="add" label="Add item" placement="static" /></div>);
+    await document.fonts.ready;
+    const size = (id: string) => { const r = el(id).getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; };
+    window.scrollTo(0, 400); window.dispatchEvent(new Event('scroll'));
+    try {
+      await expect.poll(() => [size('g-sm'), size('g-md')], { timeout: 3000 }).toEqual([[40, 40], [56, 56]]);
+    } finally { window.scrollTo(0, 0); }
+  });
+});

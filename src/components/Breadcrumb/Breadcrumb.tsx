@@ -122,7 +122,7 @@ function BreadcrumbRender({ ref, ...props }: BreadcrumbProps & React.RefAttribut
   if (!items.length) return null;   // no pages: no empty nav landmark
   return (
     <nav aria-label={sds.labels.breadcrumb} {...rest} ref={ref} data-component="breadcrumb" className={cn('srp-breadcrumb', props.className)}>
-      <ol className="srp-breadcrumb__list">{out}</ol>
+      <ol role="list" className="srp-breadcrumb__list">{out}</ol>
     </nav>
   );
 }

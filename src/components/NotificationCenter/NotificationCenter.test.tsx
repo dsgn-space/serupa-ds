@@ -309,3 +309,12 @@ test('double-clicking the confirm Clear all button before re-render calls onClea
 });
 
 });
+
+describe('NotificationCenter: Gemini, 25 December (the kind of SaveStatus BUG-017)', () => {
+  test('an empty description draws no empty line', async () => {
+    await render(<NotificationCenter defaultOpen items={[{ id: 'g', title: 'Invoice sent', description: '' }, { id: 'h', title: 'Invoice paid' }]} />);
+    await expect.poll(() => drawer() !== null).toBe(true);
+    const rows = [...drawer()!.querySelectorAll('li')].map((li) => li.querySelectorAll('p').length);
+    expect(rows[0]).toBe(rows[1]);
+  });
+});
