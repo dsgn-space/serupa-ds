@@ -28,7 +28,8 @@ import { Stack } from '../../components/Stack/Stack';
    - 1.3.1: the price is a description list: the nightly price times the nights, the cleaning fee and the total, in words.
    - 3.3.4, 4.1.3: Reserve shows it's busy and books only once the server says so; a booking that fails says so next to
      the button and keeps the dates.
-   - 2.4.3, 4.1.3: once booked, the form gives way to a confirmation whose heading takes focus and says the dates.
+   - 2.4.3, 4.1.3: once booked, the form gives way to a confirmation whose heading takes focus and says the dates;
+     "Book other dates" brings the form back with focus on its first heading.
    - 4.1.3, 3.3.1: while the place loads, a placeholder named once; a failed load says so, with Try again.
    Booking is the app's job: onReserve gets the stay; reject its promise when it can't be booked. */
 
@@ -137,6 +138,8 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
   const [booked, setBooked] = React.useState<BookingStay | null>(null);
   const calendar = React.useRef<HTMLDivElement>(null);
   const done = React.useRef<HTMLHeadingElement>(null);
+  const datesHeading = React.useRef<HTMLHeadingElement>(null);
+  const again = React.useRef(false);
   const who = React.useRef<HTMLDivElement>(null);
   const taken = React.useMemo(() => new Set(place.taken), [place.taken]);
   // A day closes only when the night before it is booked too: the first day of a booked run can still end a stay,
@@ -165,7 +168,8 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
     setBusy(true);
     void Promise.resolve().then(() => onReserve?.(s)).then(() => setBooked(s), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
-  React.useEffect(() => { if (booked) done.current?.focus(); }, [booked]);
+  // Booked, focus goes to the confirmation; "Book other dates" takes it to the form's first heading, not <body>.
+  React.useEffect(() => { if (booked) done.current?.focus(); else if (again.current) { again.current = false; datesHeading.current?.focus(); } }, [booked]);
 
   const h2 = 'm-0 text-lg font-semibold';
   return (
@@ -187,13 +191,13 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
                 <section aria-labelledby="booked" className="flex flex-col items-start gap-3">
                   <h2 id="booked" ref={done} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">You’re booked</h2>
                   <p className="m-0">{words(locale, booked.start, booked.end)}, {nightWords(nightsBetween(booked.start, booked.end))}, for {formatNumber(booked.guests, locale)} {booked.guests === 1 ? 'guest' : 'guests'}. We’ve sent the details to your email.</p>
-                  <Button variant="outline" onClick={() => { setBooked(null); setStay(null); setAsked(false); }}>Book other dates</Button>
+                  <Button variant="outline" onClick={() => { again.current = true; setBooked(null); setStay(null); setAsked(false); }}>Book other dates</Button>
                 </section>
               ) : (
                 <div className="grid items-start gap-6 md:grid-cols-3">
                   <div className="flex flex-col gap-8 md:col-span-2">
                     <section aria-labelledby="dates" className="flex flex-col gap-4">
-                      <h2 id="dates" className={h2}>Your dates</h2>
+                      <h2 id="dates" ref={datesHeading} tabIndex={-1} className={`${h2} outline-none`}>Your dates</h2>
                       <p className="m-0 text-sm text-fg-secondary">Choose the day you arrive, then the day you leave. Stays are {formatNumber(place.minNights, locale)} nights at least.</p>
                       <RangeCalendar ref={calendar} aria-labelledby="dates" aria-describedby={shownProblem ? 'stay-problem' : undefined} months={2}
                         defaultMonth={day(today)} min={today} isDateDisabled={closed} value={stay}

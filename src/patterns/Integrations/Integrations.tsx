@@ -82,7 +82,9 @@ export function matchIntegrations(apps: readonly Integration[], query: string): 
 /** The integrations page: a skip link, a header, then main with the h1, a search, and the connected and available apps. */
 export function Integrations({ apps = demo, onConnect, onDisconnect, loading = false, loadFailed = false, onRetry, online }: IntegrationsProps) {
   const locale = useLocale();
-  const [on, setOn] = React.useState<Record<string, boolean>>({});
+  // Connected or not as changed here, with what `apps` said then: once `apps` says otherwise, that is shown, and
+  // the change made here is forgotten.
+  const [on, setOn] = React.useState<Record<string, { to: boolean; from: boolean }>>({});
   const [query, setQuery] = React.useState('');
   const [busy, setBusy] = React.useState<string | null>(null);
   // What's being sent, per item: a second press before its button shows it's busy sends nothing.
@@ -90,7 +92,13 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
   const [failed, setFailed] = React.useState<string | null>(null);
   const [asking, setAsking] = React.useState<Integration | null>(null);
   const [disconnectFailed, setDisconnectFailed] = React.useState(false);
-  const isOn = (a: Integration) => on[a.id] ?? !!a.connected;
+  const [seen, setSeen] = React.useState(apps);
+  if (seen !== apps) {
+    setSeen(apps);
+    const moved = Object.keys(on).filter((id) => { const a = apps.find((x) => x.id === id); return !a || !!a.connected !== on[id]!.from; });
+    if (moved.length) setOn((o) => Object.fromEntries(Object.entries(o).filter(([id]) => !moved.includes(id))));
+  }
+  const isOn = (a: Integration) => { const mine = on[a.id]; return mine && mine.from === !!a.connected ? mine.to : !!a.connected; };
   const found = matchIntegrations(apps, query);
   const connected = found.filter(isOn), available = found.filter((a) => !isOn(a));
   const later = (id: string) => requestAnimationFrame(() => document.getElementById(id)?.focus());
@@ -101,7 +109,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
     setBusy(a.id);
     setFailed(null);
     void Promise.resolve().then(() => onConnect?.(a.id)).then(() => {
-      setOn((o) => ({ ...o, [a.id]: true }));
+      setOn((o) => ({ ...o, [a.id]: { to: true, from: !!a.connected } }));
       toast({ title: `Connected ${a.name}`, tone: 'success' });
       later(`disconnect-${a.id}`);
     }, () => setFailed(a.id)).finally(() => { inFlight.current.delete(a.id); setBusy(null); });
@@ -114,7 +122,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
     setBusy(a.id);
     setDisconnectFailed(false);
     void Promise.resolve().then(() => onDisconnect?.(a.id)).then(() => {
-      setOn((o) => ({ ...o, [a.id]: false }));
+      setOn((o) => ({ ...o, [a.id]: { to: false, from: !!a.connected } }));
       setAsking(null);
       toast({ title: `Disconnected ${a.name}`, tone: 'success' });
       // The dialog gives focus back to its opener, which moved lists: Connect, in the available list, takes it.

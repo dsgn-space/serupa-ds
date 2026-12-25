@@ -136,3 +136,13 @@ describe('Integrations: a second press before the first send settles sends nothi
     expect(onDisconnect).toHaveBeenCalledTimes(1);
   });
 });
+
+test('an app connected here and then disconnected elsewhere shows as available once apps says so', async () => {
+  const apps: Integration[] = [{ id: 'gd', name: 'Google Drive', icon: 'folder', description: 'Attaches files to projects.' }];
+  const screen = await render(<Integrations apps={apps} onConnect={() => Promise.resolve()} />);
+  await screen.getByRole('button', { name: 'Connect Google Drive' }).click();
+  await expect.element(screen.getByRole('button', { name: 'Disconnect Google Drive' })).toBeVisible();
+  await screen.rerender(<Integrations apps={[{ ...apps[0]!, connected: true }]} onConnect={() => Promise.resolve()} />);
+  await screen.rerender(<Integrations apps={[{ ...apps[0]!, connected: false }]} onConnect={() => Promise.resolve()} />);
+  await expect.element(screen.getByRole('button', { name: 'Connect Google Drive' })).toBeVisible();
+});

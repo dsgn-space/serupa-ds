@@ -17,6 +17,9 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 
+// The decimals a currency is shown in (none for yen or rupiah), as formatNumber writes it in every engine.
+const shownDigits = (currency: string) => (formatNumber(0, 'en-US', { format: 'currency', currency, currencyDisplay: 'code' }).split('.')[1] ?? '').length;
+
 /* Price estimate: choose a plan, how many people and any extras, and see what it costs, line by line, as you go.
    For an app to copy. What it carries (WCAG 2.2):
    - 1.3.1: the plans and the extras are groups named by their question; each says its price as its description.
@@ -52,20 +55,24 @@ const demoExtras: Extra[] = [
   { id: 'support', name: 'Priority support', price: 3, perSeat: true, about: 'Answers within 2 hours, any day' },
 ];
 
-/** The lines of an estimate, a month at a time, and its total. Seats are kept within the plan's range. */
-export function estimate(plan: Plan, seats: number, extras: Extra[], yearly: boolean, yearlyOff: number, locale = 'en-US') {
+/** The lines of an estimate, a month at a time, and its total. Seats are kept within the plan's range; what's off and
+    the yearly total are rounded to the cent, or to `digits` decimals (0 for yen, which has no cents). */
+export function estimate(plan: Plan, seats: number, extras: Extra[], yearly: boolean, yearlyOff: number, locale = 'en-US', digits = 2) {
+  const unit = 10 ** digits;
   const n = Math.min(plan.maxSeats, Math.max(plan.minSeats, Math.round(seats) || plan.minSeats));
   const lines = [{ id: plan.id, name: `${plan.name}, ${n === 1 ? '1 person' : `${formatNumber(n, locale)} people`}`, amount: plan.perSeat * n },
     ...extras.map((e) => ({ id: e.id, name: e.name, amount: e.perSeat ? e.price * n : e.price }))];
   const subtotal = lines.reduce((a, l) => a + l.amount, 0);
-  const off = yearly ? Math.round(subtotal * yearlyOff * 100) / 100 : 0;
-  return { seats: n, lines, subtotal, off, monthly: subtotal - off, yearlyTotal: yearly ? Math.round((subtotal - off) * 12 * 100) / 100 : 0 };
+  const off = yearly ? Math.round(subtotal * yearlyOff * unit) / unit : 0;
+  return { seats: n, lines, subtotal, off, monthly: subtotal - off, yearlyTotal: yearly ? Math.round((subtotal - off) * 12 * unit) / unit : 0 };
 }
 
 /** The price estimate page: a skip link, a header, then main with the h1, the choices and the estimate. */
 export function PriceEstimate({ currency = 'USD', plans = demoPlans, extras = demoExtras, yearlyOff = 0.2, trialHref = '#trial', online }: PriceEstimateProps) {
   const locale = useLocale();
-  const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency, minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
+  // In the decimals the currency is shown in (none for yen), whole amounts without them.
+  const digits = shownDigits(currency);
+  const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency, minimumFractionDigits: Number.isInteger(n) ? 0 : digits, maximumFractionDigits: digits });
   const [planId, setPlanId] = React.useState(plans[1]?.id ?? plans[0]!.id);
   // The radios' name is the estimate's own: two estimates on a page (a docs page shows several) don't share one group.
   const planName = React.useId();
@@ -73,7 +80,7 @@ export function PriceEstimate({ currency = 'USD', plans = demoPlans, extras = de
   const [chosen, setChosen] = React.useState<string[]>([]);
   const [yearly, setYearly] = React.useState(true);
   const plan = plans.find((p) => p.id === planId)!;
-  const e = estimate(plan, seats ?? 0, extras.filter((x) => chosen.includes(x.id)), yearly, yearlyOff, locale);
+  const e = estimate(plan, seats ?? 0, extras.filter((x) => chosen.includes(x.id)), yearly, yearlyOff, locale, digits);
   const pct = formatNumber(yearlyOff, locale, { style: 'percent' });
   const query = new URLSearchParams({ plan: planId, seats: String(e.seats), billing: yearly ? 'yearly' : 'monthly', ...(chosen.length ? { extras: extras.filter((x) => chosen.includes(x.id)).map((x) => x.id).join(',') } : {}) });
 

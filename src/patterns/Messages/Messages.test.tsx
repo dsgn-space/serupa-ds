@@ -151,3 +151,29 @@ describe('Messages (bug hunt, 19 December)', () => {
     expect(onSend).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('hunt r4', () => {
+  test('hunt r4: a new message passed in conversations while the conversation is open shows in it (the guide: pass new conversations as they arrive)', async () => {
+    await page.viewport(1000, 800);
+    const first = talks();
+    const screen = await render(<Messages conversations={first} defaultOpen="ana" />);
+    await expect.element(screen.getByRole('log').getByText('Nearly.')).toBeVisible();
+    const next = first.map((c) => (c.id === 'ana' ? { ...c, messages: [...c.messages, { id: 'a3', text: 'Could you look at the forms?', at: '2025-03-04T09:21:00' }] } : c));
+    await screen.rerender(<Messages conversations={next} defaultOpen="ana" />);
+    await expect.element(screen.getByRole('log').getByText('Could you look at the forms?')).toBeVisible();
+  });
+
+  test('a message sent here shows once when the app passes its own copy of it, and a read conversation stays read', async () => {
+    await page.viewport(1000, 800);
+    const first = talks();
+    const screen = await render(<Messages conversations={first} onSend={() => Promise.resolve()} />);
+    await screen.getByRole('link', { name: /Ana Lima/ }).click();
+    await screen.getByRole('link', { name: /Budi Santoso/ }).click();
+    await userEvent.type(screen.getByRole('textbox', { name: 'Message to Budi Santoso' }), 'Thanks!{Enter}');
+    await expect.poll(() => screen.getByRole('log').getByText('Thanks!').elements().length).toBe(1);
+    const next = first.map((c) => (c.id === 'budi' ? { ...c, messages: [...c.messages, { id: 'b2', own: true, text: 'Thanks!', at: new Date().toISOString() }] } : c));
+    await screen.rerender(<Messages conversations={next} onSend={() => Promise.resolve()} />);
+    await expect.poll(() => screen.getByRole('log').getByText('Thanks!').elements().length).toBe(1);
+    expect(screen.getByRole('link', { name: /Ana Lima/ }).element().textContent).not.toContain('unread');
+  });
+});

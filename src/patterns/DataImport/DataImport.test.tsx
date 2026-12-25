@@ -187,3 +187,42 @@ describe('DataImport (audit, 24 December)', () => {
     });
   });
 });
+
+describe('DataImport (bug hunt r4)', () => {
+  test('pressing Import twice before it shows it is busy imports once', async () => {
+    const onImport = vi.fn(() => new Promise<void>(() => {}));
+    await render(<DataImport start="check" file={{ name: 'ok.csv', text: 'Name,Email\nAni,ani@example.com\n' }} onImport={onImport} />);
+    const b = page.getByRole('button', { name: digits('Import 1 customer') }).element() as HTMLButtonElement;
+    b.click(); b.click();
+    await expect.poll(() => onImport.mock.calls.length).toBeGreaterThanOrEqual(1);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onImport).toHaveBeenCalledTimes(1);
+  });
+
+  test('Back while an import is on its way: the import that lands does not jump past the step the person went back to', async () => {
+    let done!: () => void;
+    const onImport = vi.fn(() => new Promise<void>((r) => { done = r; }));
+    await render(<DataImport start="check" file={FILE} onImport={onImport} />);
+    await userEvent.click(page.getByRole('checkbox', { name: digits('Skip the 1 row with problems') }));
+    await userEvent.click(page.getByRole('button', { name: digits('Import 2 customers') }));
+    await expect.poll(() => onImport.mock.calls.length).toBe(1);
+    (page.getByRole('button', { name: 'Back' }).element() as HTMLButtonElement).click();
+    await new Promise((r) => setTimeout(r, 100));
+    // Still on Check rows while it saves: going back to change the columns of rows already being saved can't be undone.
+    expect(page.getByRole('heading', { name: 'Check rows' }).elements()).toHaveLength(1);
+    done();
+  });
+
+  test('a file removed on the first step is not imported: Continue asks for a file', async () => {
+    await render(<DataImport />);
+    await userEvent.upload(document.getElementById('import-file') as HTMLInputElement, [new File([CSV], 'customers.csv', { type: 'text/csv' })]);
+    await userEvent.click(page.getByRole('button', { name: 'Continue' }));
+    await expect.poll(() => latin(active().textContent)).toBe('Match columns');
+    await userEvent.click(page.getByRole('button', { name: 'Back' }));
+    await expect.poll(() => latin(active().textContent)).toBe('Choose a file');
+    await userEvent.click(page.getByRole('button', { name: 'Remove customers.csv' }));
+    expect(page.getByRole('list', { name: /chosen/i }).elements()).toHaveLength(0);
+    await userEvent.click(page.getByRole('button', { name: 'Continue' }));
+    await expect.poll(() => active().textContent).toMatch(/There is a problem/);
+  });
+});

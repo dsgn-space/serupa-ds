@@ -20,6 +20,9 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 
+// The decimals a currency is shown in (none for yen or rupiah), as formatNumber writes it in every engine.
+const shownDigits = (currency: string) => (formatNumber(0, 'en-US', { format: 'currency', currency, currencyDisplay: 'code' }).split('.')[1] ?? '').length;
+
 /* Invoice: one bill, as the person paying it reads it: whether it's due, paid or overdue in words, who it's from and
    to, its lines as a table, the totals, and a way to pay or keep a copy. For an app to copy. What it carries (WCAG 2.2):
    - 1.4.1, 1.3.1: its state is a word in a badge and a sentence with the day ("Due on March 31, 2025", "Overdue by
@@ -94,10 +97,12 @@ const demo: InvoiceInfo = {
 const DAY = 864e5;
 const day = (s: string) => { const [y, m, d] = s.split('-').map(Number); return new Date(y!, m! - 1, d); };
 
-/** The invoice's sums, each in whole cents: before tax, the tax, and the total. */
-export function invoiceTotals(lines: readonly InvoiceLine[], taxRate: number): { subtotal: number; tax: number; total: number } {
+/** The invoice's sums, each in whole cents (or to `digits` decimals: 0 for yen, which has no cents): before tax, the
+    tax, and the total. */
+export function invoiceTotals(lines: readonly InvoiceLine[], taxRate: number, digits = 2): { subtotal: number; tax: number; total: number } {
   // Rounded to cents, so 3 × 0.10 is 0.30 and not the arithmetic's 0.30000000000000004, which onPay would get.
-  const cents = (n: number) => Math.round(n * 100) / 100;
+  const unit = 10 ** digits;
+  const cents = (n: number) => Math.round(n * unit) / unit;
   const subtotal = cents(lines.reduce((n, l) => n + l.quantity * l.price, 0));
   const tax = cents(subtotal * taxRate);
   return { subtotal, tax, total: cents(subtotal + tax) };
@@ -127,7 +132,8 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
   const heading = React.useRef<HTMLHeadingElement>(null);
   const money = (n: number) => <FormattedNumber value={n} format="currency" currency={currency} />;
   const date = (s: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'long', calendar: 'gregory', numberingSystem: 'latn' }).format(day(s));
-  const sums = invoiceTotals(inv.lines, inv.taxRate);
+  // In the decimals the amounts are shown in, so onPay gets the total the page shows.
+  const sums = invoiceTotals(inv.lines, inv.taxRate, shownDigits(currency));
   const where = invoiceState(inv, today);
   const name = `Invoice ${inv.number}`;
   const sentence = where.state === 'paid' ? `Paid on ${date(inv.paid)}.`

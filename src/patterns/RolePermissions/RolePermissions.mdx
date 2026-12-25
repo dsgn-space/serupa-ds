@@ -32,5 +32,5 @@ What each role in a workspace can do, as a grid of checkboxes, where a permissio
 
 ## What stays your app's job
 
-- **Storing the roles.** `onSave` gets every role's permissions; reject when they can't be saved.
+- **Storing the roles.** `onSave` gets every role's permissions; reject when they can't be saved. A role that comes or goes in `roles` while the page is open shows with its `grants`, or is no longer counted or saved.
 - **Checking on the server.** The grid only shows what's allowed; your server must check every permission too.

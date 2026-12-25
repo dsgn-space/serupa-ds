@@ -103,7 +103,8 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
   const [tries, setTries] = React.useState(0);
   const [busy, setBusy] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
-  const [sent, setSent] = React.useState(false);
+  // The answers as they were sent: a name or email changed while sending isn't where the copy went.
+  const [sent, setSent] = React.useState<JobApplicationAnswers | null>(null);
   const answer = React.useRef<HTMLHeadingElement>(null);
   const inFlight = React.useRef(false);   // a second click before the button shows it's busy sends nothing
   const edit = (patch: Partial<JobApplicationAnswers>) => { setA((now) => ({ ...now, ...patch })); setFailed(false); };
@@ -123,7 +124,7 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
     inFlight.current = true;
     const out = { ...a, links: (a.links ?? []).map((l) => l.trim()).filter(Boolean), name: a.name.trim(), email: a.email.trim(), phone: a.phone.trim(), letter: a.letter.trim() };
     setBusy(true);
-    void Promise.resolve().then(() => onApply?.(out)).then(() => setSent(true), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
+    void Promise.resolve().then(() => onApply?.(out)).then(() => setSent(out), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
 
@@ -154,7 +155,7 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
             {sent ? (
               <section aria-labelledby="applied" className="flex flex-col items-start gap-3">
                 <h2 id="applied" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Application sent</h2>
-                <p className="m-0">Thank you, {a.name.trim()}. We’ve sent a copy to {a.email.trim()}. What happens next:</p>
+                <p className="m-0">Thank you, {sent.name}. We’ve sent a copy to {sent.email}. What happens next:</p>
                 <ol className="m-0 flex flex-col gap-1 ps-6">
                   <li>Someone from the {job.team} team reads it within 10 working days.</li>
                   <li>If it’s a match, we email you to book a 30-minute call.</li>

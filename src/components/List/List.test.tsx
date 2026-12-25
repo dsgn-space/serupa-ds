@@ -347,7 +347,7 @@ describe('List with selectionMode', () => {
     await render(<Files start={['Photo.jpg']} />);
     await expect.element(page.getByRole('grid', { name: 'Files' })).toBeVisible();
     const grid = page.getByRole('grid', { name: 'Files' }).element();
-    expect([grid.tagName, grid.getAttribute('aria-multiselectable')]).toEqual(['UL', 'true']);
+    expect([grid.tagName, grid.getAttribute('aria-multiselectable')]).toEqual(['DIV', 'true']);   // a <div>: a <ul> can't be a grid
     expect(page.getByRole('row').elements().map((r) => r.getAttribute('aria-selected'))).toEqual(['false', 'false', 'true', 'false']);
     expect([box('Photo.jpg').checked, box('Budget.xlsx').checked, box('Plan.pdf').disabled]).toEqual([true, false, true]);
     expect(row('Photo.jpg').classList.contains('srp-list__item--selected')).toBe(true);
@@ -504,5 +504,18 @@ describe('List: Gemini, 25 December, evening', () => {
     document.querySelector<HTMLElement>('[data-list-value="a"]')!.focus();
     await userEvent.keyboard('{Control>}{Shift>}a{/Shift}{/Control}{Control>}{Alt>}a{/Alt}{/Control}');
     expect(calls).toEqual([]);
+  });
+});
+
+describe('List with selectionMode: the roles are ones its elements allow (docs site review)', () => {
+  test('a selectable list is a grid of rows that axe allows: no grid on a <ul>, no row on an <li>', async () => {
+    const { default: axe } = await import('axe-core');
+    const screen = await render(<>
+      <List aria-label="Files" selectionMode="multiple"><ListItem value="a" title="A" /><ListItem value="b" title="B" /></List>
+      <List aria-label="Pick one" selectionMode="single"><ListItem value="c" title="C" /></List>
+    </>);
+    const r = await axe.run(screen.container, { runOnly: ['aria-allowed-role', 'aria-required-children', 'aria-required-parent', 'list', 'listitem'] });
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+    expect(screen.getByRole('grid', { name: 'Files' }).getByRole('row').elements().length).toBe(2);
   });
 });

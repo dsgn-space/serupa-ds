@@ -108,12 +108,16 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
   const [busy, setBusy] = React.useState(false);
   const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
-  const changes = countChanges(saved, draft);
+  // The grants of the roles there are now: a role the app adds later starts from its grants, and one it takes away
+  // is no longer counted or saved.
+  const ofRoles = (g: Grants, rest: Grants): Grants => Object.fromEntries(roles.map((r) => [r.id, g[r.id] ?? rest[r.id] ?? []]));
+  const savedNow = ofRoles(saved, grants), draftNow = ofRoles(draft, savedNow);
+  const changes = countChanges(savedNow, draftNow);
   const label = (id: string) => permissions.find((p) => p.id === id)?.label ?? id;
   const locked = roles.filter((r) => r.locked);
 
   const toggle = (role: Role, perm: string, on: boolean) => {
-    const r = applyGrant(permissions, draft[role.id] ?? [], perm, on);
+    const r = applyGrant(permissions, draftNow[role.id] ?? [], perm, on);
     setDraft((d) => ({ ...d, [role.id]: r.now }));
     setFailed(false);
     const names = r.also.map(label);
@@ -128,7 +132,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
     inFlight.current = true;
     setBusy(true);
     setFailed(false);
-    const now = draft, before = saved;
+    const now = draftNow, before = savedNow;
     void Promise.resolve().then(() => onSave?.(now)).then(() => {
       setSaved(now);
       // Discarded while it saved: what's saved is what's there now, so nothing is left unsaved.
@@ -173,7 +177,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
                     {roles.map((r) => (
                       <TableCell key={r.id} align="center">
                         <Checkbox aria-label={`${r.name}: ${p.label}`} readOnly={r.locked}
-                          checked={r.locked ? true : (draft[r.id] ?? []).includes(p.id)}
+                          checked={r.locked ? true : (draftNow[r.id] ?? []).includes(p.id)}
                           onCheckedChange={(on) => toggle(r, p.id, on)} />
                       </TableCell>
                     ))}
@@ -191,7 +195,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
             {changes ? (
               <div className="flex flex-wrap gap-2">
                 <Button ref={saveButton} loading={busy} onClick={save}>{changes === 1 ? 'Save 1 change' : `Save ${formatNumber(changes, locale)} changes`}</Button>
-                <Button variant="outline" onClick={() => { setDraft(saved); setAlso(''); setFailed(false); changesLine.current?.focus(); announce('Changes discarded'); }}>Discard changes</Button>
+                <Button variant="outline" onClick={() => { setDraft(savedNow); setAlso(''); setFailed(false); changesLine.current?.focus(); announce('Changes discarded'); }}>Discard changes</Button>
               </div>
             ) : null}
           </div>

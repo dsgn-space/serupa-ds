@@ -267,6 +267,17 @@ describe('SegmentedControl', () => {
     await expect.poll(() => off('rtl')[0]).toBe(0);
   });
 
+  test('the page\'s direction flipped after it mounts: the indicator stays under the selected segment', async () => {
+    await render(<Col><div id="flip" dir="ltr"><SegmentedControl id="dirflip" aria-label="Period" options={PERIODS.slice(0, 3)} defaultValue="day" /></div></Col>);
+    await expect.poll(() => off('dirflip')).toEqual([0, 0]);
+    el('flip').setAttribute('dir', 'rtl');
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    expect(off('dirflip')).toEqual([0, 0]);
+    el('flip').setAttribute('dir', 'ltr');
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    expect(off('dirflip')).toEqual([0, 0]);
+  });
+
   test('disabled, the selected segment keeps the faint outline it has at rest: turning a control off never makes its edge darker', async () => {
     await render(<><Period /><SegmentedControl id="off" aria-label="Period" options={PERIODS} defaultValue="day" disabled /></>);
     const edge = (id: string) => css(el(id).querySelector(':scope > span[aria-hidden]')).borderTopColor;

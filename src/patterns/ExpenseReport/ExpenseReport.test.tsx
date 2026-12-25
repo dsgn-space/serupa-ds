@@ -171,3 +171,22 @@ describe('ExpenseReport: a second press before the first send settles sends noth
     expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('ExpenseReport (bug hunt r4)', () => {
+  test('an expense added while the report is being sent is not said to be sent', async () => {
+    let done!: () => void;
+    const onSubmit = vi.fn((..._a: unknown[]) => new Promise<void>((r) => { done = r; }));
+    const screen = await render(<ExpenseReport expenses={[expenses[0]!]} today={today} onSubmit={onSubmit} />);
+    await screen.getByRole('button', { name: 'Send for approval' }).click();
+    await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
+    await screen.getByRole('combobox', { name: /^What for/ }).selectOptions('travel');
+    await screen.getByRole('textbox', { name: /^What it was/ }).fill('Taxi');
+    await screen.getByRole('spinbutton', { name: /^Amount/ }).fill('12');
+    await screen.getByRole('button', { name: 'Add expense' }).click();
+    await expect.poll(rows).toEqual(['Train', 'Taxi']);
+    done();
+    await expect.poll(() => active().textContent).toBe('Sent for approval');
+    const sent = (onSubmit.mock.calls[0]![0] as Expense[]).length;
+    expect(document.querySelector('section[aria-labelledby="report-sent"] p')?.textContent).toMatch(new RegExp(`^${sent} expense`));
+  });
+});

@@ -28,7 +28,7 @@ Time off, asked for on a calendar: the working days counted, weekends and holida
 - **Annual leave past what's left is said at once**, with the numbers and a way out: fewer days, or unpaid leave. The calendar points to the alert with aria-describedby (3.3.1, 3.3.3).
 - **Send with no dates says what to choose** and puts focus on the calendar (3.3.1).
 - **Send adds the request only once the server says so.** One that fails says so next to the button and keeps what was chosen (3.3.1, 4.1.3).
-- **A sent request goes to the top of "Your requests"** as Waiting, takes focus, and a toast says so; the form clears for the next one (2.4.3, 4.1.3).
+- **A sent request goes to the top of "Your requests"** as Waiting, takes focus, and a toast says so; the form clears for the next one. Dates or a note chosen while it was sending are the next one already, so they stay, and focus stays with them (2.4.3, 4.1.3).
 - **Each request's state is a word**, Waiting, Approved or Declined, not only a color (1.4.1).
 - **While the balance loads**, set `loading`: one placeholder, named "Loading leave". **A load that fails says so**: set `loadFailed` and pass `onRetry`.
 - **A skip link** first, into main, as on every page.

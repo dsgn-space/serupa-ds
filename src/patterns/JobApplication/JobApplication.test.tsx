@@ -124,3 +124,19 @@ describe('JobApplication (bug hunt, 19 December)', () => {
     await expect.poll(() => document.querySelector('[data-component="error-summary"] a')?.getAttribute('href') ?? null).not.toBe('#job-link--1');
   });
 });
+
+describe('JobApplication (bug hunt r4)', () => {
+  test('an email changed while the application is being sent: the answer names the address it was sent with', async () => {
+    let done!: () => void;
+    const onApply = vi.fn((_a: JobApplicationAnswers) => new Promise<void>((r) => { done = r; }));
+    const screen = await render(<JobApplication onApply={onApply} />);
+    await fill(screen);
+    await screen.getByRole('button', { name: 'Send application' }).click();
+    await expect.poll(() => onApply.mock.calls.length).toBe(1);
+    await screen.getByRole('textbox', { name: /^Email/ }).fill('typo@example.com');
+    done();
+    await expect.poll(() => active().textContent).toBe('Application sent');
+    expect(onApply.mock.calls[0]![0].email).toBe('ana@example.com');
+    expect(document.body.textContent).toContain('We’ve sent a copy to ana@example.com.');
+  });
+});
