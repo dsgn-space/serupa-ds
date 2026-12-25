@@ -29,7 +29,7 @@ Drawn from the `Extended` story. It's a primary [Button](../Button/README.md), s
 
 1. **Button** (`.srp-fab`): the round, raised primary button, fixed to a corner of the screen; extended, a pill with the label.
 2. **Icon** (`.srp-btn__icon`): what the action does, the whole button when it isn't extended.
-3. **Label** (`.srp-btn__label`, holding `.srp-fab__label` with `extended="auto"`): the action in words beside the icon, when `extended`. With `extended="auto"` it folds to nothing while the page scrolls down and opens again on the way up.
+3. **Label** (`.srp-btn__label`): the action in words beside the icon, when `extended`. With `extended="auto"` it sits in a `.srp-fab__label` inside, and folds to nothing while the page scrolls down and opens again on the way up.
 
 ## Usage
 
