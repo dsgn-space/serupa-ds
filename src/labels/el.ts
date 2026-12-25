@@ -254,7 +254,7 @@ export const labels: SerupaLabels = {
   clearNotificationsConfirm: 'Απαλοιφή όλων των ειδοποιήσεων; Δεν είναι δυνατή η αναίρεση.',
   keepNotifications: 'Διατήρηση',
   notificationSettings: 'Ρυθμίσεις ειδοποιήσεων',
-  notificationsUnread: (count) => (count ? 'Ειδοποιήσεις, ' + n(count) + ' μη αναγνωσμένες' : 'Ειδοποιήσεις'),
+  notificationsUnread: (count) => (count ? 'Ειδοποιήσεις, ' + n(count) + (count === 1 ? ' μη αναγνωσμένη' : ' μη αναγνωσμένες') : 'Ειδοποιήσεις'),
   decrease: 'Μείωση',
   increase: 'Αύξηση',
   pagination: 'Σελιδοποίηση',

@@ -73,7 +73,7 @@ export const labels: SerupaLabels = {
   showOptions: 'Zobrazit možnosti',
   clearValue: (label) => (label ? 'Vymazat: ' + label : 'Vymazat'),
   createOption: (text) => 'Přidat „' + text + '“',
-  moreResults: (c) => '+' + n(c) + ' dalších, pokračujte v psaní',
+  moreResults: (c) => '+' + p(c, 'další', 'další', 'dalších') + ', pokračujte v psaní',
   valueAdded: (label) => 'Přidáno: ' + label,
   valueRemoved: (label) => 'Odebráno: ' + label,
   copied: 'Zkopírováno',
