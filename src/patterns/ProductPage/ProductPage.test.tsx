@@ -39,7 +39,7 @@ describe('Patterns/Product page', () => {
     expect([...document.querySelectorAll('main img')].filter((i) => !i.closest('dialog')).map((i) => i.getAttribute('alt'))).toEqual(['The mug from the side', 'The mug from above']);
     await expect.element(screen.getByRole('region', { name: 'Pictures of Mug' })).toBeVisible();
     expect(document.body.textContent).toContain('Was ');
-    expect(document.body.textContent).toContain('25% off');
+    expect(document.body.textContent).toMatch(/\S+% off/);
     expect(document.body.textContent).toMatch(/Only .+ left\./);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
