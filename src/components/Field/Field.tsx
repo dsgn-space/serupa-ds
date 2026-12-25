@@ -147,7 +147,7 @@ function FieldRender({ ref, ...props }: FieldProps & React.RefAttributes<HTMLEle
   const described = cn(hintId, errorId, noteId);
   const pass = function (el: React.ReactNode, isControl: boolean) {   // the props Field hands a control: components get invalid, DOM elements aria-invalid
     if (!React.isValidElement(el)) return el;
-    const p = el.props as ControlProps & { children?: React.ReactNode };
+    const p = el.props as ControlProps & { children?: React.ReactNode; role?: string };
     const add: ControlProps = {}, dom = typeof el.type === 'string';
     // A plain element holding other elements is a wrapper, not the control: the control inside reads FieldContext.
     // A labelable element is the control even with element children (a <select>'s options, a <button>'s icon).
@@ -159,7 +159,10 @@ function FieldRender({ ref, ...props }: FieldProps & React.RefAttributes<HTMLEle
       if (errorId && p['aria-errormessage'] == null) add['aria-errormessage'] = errorId;
       if (props.required && p['aria-required'] == null) add['aria-required'] = true;
     }
-    if (hasError) { if (dom) add['aria-invalid'] = true; else add.invalid = true; }
+    // In a group, a plain element (a <div> or <label> around the choices) isn't a control: aria-invalid on it is
+    // invalid ARIA. Its inputs, or an element with a role, take it.
+    const takesInvalid = isControl || el.type === 'input' || LABELABLE.has(el.type as string) || p.role != null;
+    if (hasError) { if (!dom) add.invalid = true; else if (takesInvalid) add['aria-invalid'] = true; }
     // Inside a Form with defaultValues: the value it starts with, unless the control has its own.
     const start = form && form.defaultValue && p.name ? form.defaultValue(p.name) : undefined;
     if (start !== undefined && !('value' in p) && !('defaultValue' in p) && !('checked' in p) && !('defaultChecked' in p)) {
@@ -177,7 +180,7 @@ function FieldRender({ ref, ...props }: FieldProps & React.RefAttributes<HTMLEle
     return (
       // The fieldset carries the id an error summary's link goes to (its own, or the one made up), unless a control in
       // it has that id.
-      <fieldset {...rest} {...listen(rest, edited)} id={child && child.props.id === controlId ? undefined : controlId} ref={rootRef} className={cls} data-disabled={props.disabled ? '' : undefined} disabled={props.disabled || undefined} aria-describedby={described || undefined} aria-busy={busy} data-component="field">
+      <fieldset {...rest} {...listen(rest, edited)} id={child && child.props.id === controlId ? undefined : controlId} ref={rootRef} className={cls} data-disabled={props.disabled ? '' : undefined} disabled={props.disabled || undefined} aria-describedby={cn(rest['aria-describedby'], described) || undefined} aria-busy={busy} data-component="field">
         {label}
         <FieldContext.Provider value={null}>
           <div className="srp-field__control" key="control">{React.Children.map(props.children, function (c) { return pass(c, false); })}</div>

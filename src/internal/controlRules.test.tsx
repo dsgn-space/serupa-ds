@@ -16,6 +16,14 @@ import { DateRangePicker } from '../components/DateRangePicker/DateRangePicker';
 import { Checkbox, CheckboxGroup } from '../components/Checkbox/Checkbox';
 import { Select } from '../components/Select/Select';
 import { NumberInput } from '../components/NumberInput/NumberInput';
+import { PasswordInput } from '../components/PasswordInput/PasswordInput';
+import { PhoneInput } from '../components/PhoneInput/PhoneInput';
+import { PinInput } from '../components/PinInput/PinInput';
+import { SegmentedControl } from '../components/SegmentedControl/SegmentedControl';
+import { Slider } from '../components/Slider/Slider';
+import { Rating } from '../components/Rating/Rating';
+import { DateField } from '../components/DateField/DateField';
+import { TransferList } from '../components/TransferList/TransferList';
 import { CascadeSelect } from '../components/CascadeSelect/CascadeSelect';
 import { Combobox } from '../components/Combobox/Combobox';
 import { TimePicker } from '../components/TimePicker/TimePicker';
@@ -42,6 +50,15 @@ const cases: [string, React.ReactElement][] = [
   ['CascadeSelect', <CascadeSelect aria-label="C" options={opts} disabled readOnly />],
   ['Combobox', <Combobox aria-label="C" options={opts} disabled readOnly />],
   ['TimePicker', <TimePicker aria-label="T" disabled readOnly />],
+  ['NumberInput', <NumberInput aria-label="N" disabled readOnly />],
+  ['PasswordInput', <PasswordInput aria-label="P" disabled readOnly />],
+  ['PhoneInput', <PhoneInput aria-label="P" disabled readOnly />],
+  ['PinInput', <PinInput aria-label="P" disabled readOnly />],
+  ['SegmentedControl', <SegmentedControl aria-label="S" options={opts} disabled readOnly />],
+  ['Slider', <Slider aria-label="S" disabled readOnly />],
+  ['Rating', <Rating aria-label="R" defaultValue={3} disabled readOnly />],
+  ['DateField', <DateField aria-label="D" disabled readOnly />],
+  ['TransferList', <TransferList aria-label="T" options={opts} disabled readOnly />],
 ];
 
 describe('a control both disabled and readOnly shows only as disabled', () => {

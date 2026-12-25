@@ -459,3 +459,19 @@ describe('List with selectionMode', () => {
     document.documentElement.removeAttribute('data-theme');
   });
 });
+
+describe('List: quick presses (Gemini, 24 December, the kind of ToggleGroup BUG-006)', () => {
+  test('two rows picked before the list redraws are both picked', async () => {
+    const calls: string[][] = [];
+    await render(
+      <List aria-label="Files" selectionMode="multiple" onSelectedChange={(v) => calls.push(v)}>
+        <ListItem value="a" title="A" />
+        <ListItem value="b" title="B" />
+      </List>,
+    );
+    const rows = [...document.querySelectorAll<HTMLElement>('[data-list-value]')];
+    rows[0]!.click();
+    rows[1]!.click();
+    expect(calls.at(-1)).toEqual(['a', 'b']);
+  });
+});

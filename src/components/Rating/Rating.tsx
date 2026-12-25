@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { useControllable } from '../../internal/controllable';
-import { useMergedRef, cn, domId, oneOf, SIZES } from '../../internal/cn';
+import { useMergedRef, cn, domId, oneOf, SIZES, useIsoLayoutEffect } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { useLocale, useSettings } from '../../internal/provider';
 import { displayNumber } from '../../internal/numbers';
@@ -60,7 +60,8 @@ function RatingRender({ ref, ...given }: RatingProps & React.RefAttributes<HTMLD
   const step = allowHalf ? 0.5 : 1;
   const fit = (n: number | null | undefined) => (typeof n === 'number' && isFinite(n) && n > 0 ? Math.min(max, n) : null);
   const [chosen, setOwn, controlled] = useControllable<number | null>(valueIn, fit(defaultValue), 'Rating', 'value');
-  const value = controlled ? fit(chosen) : chosen;
+  // Kept within max both ways: a defaultValue above a max that later shrinks would read "5 out of 3".
+  const value = fit(chosen);
   const [hover, setHover] = React.useState<number | null>(null);
   const root = React.useRef<HTMLDivElement | null>(null);
   const auto = domId('srp-rating', React.useId());
@@ -69,15 +70,24 @@ function RatingRender({ ref, ...given }: RatingProps & React.RefAttributes<HTMLD
   // A disabled <fieldset> around it turns the radios off natively; the stars then act and look disabled too (L8E71).
   const inDisabledFieldset = useFieldsetDisabled(root);
   const off = !!disabled || inDisabledFieldset;
+  // Disabled wins over read-only: given both, it's a disabled rating, not one that says it's read-only.
+  const readOnlyNow = !!readOnly && !disabled;
+  // Turned off under the pointer, no pointerleave comes: the preview goes, and the stars show the rating again.
+  if (off && hover != null) setHover(null);
 
+  // The value a second quick press starts from: the one just set, before React draws it, so a double press on the
+  // picked star of a clearable rating clears it and picks it again, not clears it twice. A controlled value stays
+  // the app's until it renders it.
+  const live = React.useRef(value);
+  useIsoLayoutEffect(() => { live.current = value; }, [value]);
   const set = (n: number | null) => {
-    if (n === value) return;
-    if (!controlled) setOwn(n);
+    if (n === live.current) return;
+    if (!controlled) { live.current = n; setOwn(n); }
     if (onValueChange) onValueChange(n);
   };
   // The choice the stars draw: a value between the choices (3.3, or 3.7 with halves) checks the radio of the star it shows (L8E61).
   const picked = value == null ? null : round(value, step);
-  const shown = readOnly ? value : hover ?? picked;
+  const shown = readOnlyNow || off ? value : hover ?? picked;
   const stars = Array.from({ length: max }, (_, i) => {
     const share = shown == null ? 0 : Math.min(1, Math.max(0, shown - i));
     return { i, fill: Math.round(share * 100) + '%' };
@@ -95,17 +105,17 @@ function RatingRender({ ref, ...given }: RatingProps & React.RefAttributes<HTMLD
   // A read-only Rating has no inputs, so the delegated focus finds nothing there and does nothing, as the <div>'s own.
   const ref2 = useMergedRef(ref, (n: HTMLDivElement | null) => { root.current = n; delegateFocus(n, () => n && (n.querySelector<HTMLElement>('input:checked:enabled') || n.querySelector<HTMLElement>('input:enabled'))); nameRef(n); styled(n); });
   useAutoFocus(autoFocus, () => root.current);   // through the delegation above; the <div> ignored it (L8E92)
-  const classes = cn('srp-rating', 'srp-rating--size-' + size, readOnly && 'srp-rating--readonly', off && 'srp-rating--disabled', className);
+  const classes = cn('srp-rating', 'srp-rating--size-' + size, readOnlyNow && 'srp-rating--readonly', off && 'srp-rating--disabled', className);
 
-  if (readOnly) {
+  if (readOnlyNow) {
     const said = value == null ? 0 : Math.round(value * 10) / 10;
     return <div {...rest} ref={ref2} role="img" aria-label={rest['aria-label'] ? rest['aria-label'] + ', ' + sds.labels.ratingValue(said, max, displayNumber(said, locale), displayNumber(max, locale)) : sds.labels.ratingValue(said, max, displayNumber(said, locale), displayNumber(max, locale))}
-      className={classes} data-readonly={readOnly ? '' : undefined} data-disabled={off ? '' : undefined} data-component="rating" data-size={size}>{stars.map((s) => box(null, s.i, s.fill))}</div>;
+      className={classes} data-readonly="" data-disabled={off ? '' : undefined} data-component="rating" data-size={size}>{stars.map((s) => box(null, s.i, s.fill))}</div>;
   }
   // With allowHalf the whole star's radio takes the presses (the half's is for keys and screen readers, Rating.css):
   // a press in the star's start half picks the half. A click from a key (Space, an arrow) has no pointer (detail 0).
-  const startHalf = (e: React.MouseEvent<HTMLInputElement>) => {
-    const t = e.currentTarget, r = (t.parentElement || t).getBoundingClientRect(), x = e.clientX - r.left;
+  const startHalf = (t: HTMLElement, clientX: number) => {
+    const r = (t.parentElement || t).getBoundingClientRect(), x = clientX - r.left;
     return isRtl(t) ? x > r.width / 2 : x < r.width / 2;
   };
   const radios = (i: number) => {
@@ -114,24 +124,40 @@ function RatingRender({ ref, ...given }: RatingProps & React.RefAttributes<HTMLD
       const whole = v === i + 1, split = allowHalf && whole;
       return <input key={v} type="radio" className={cn('srp-rating__choice', allowHalf && !whole && 'srp-rating__choice--half')}
         name={name || auto} form={form} value={v} checked={picked === v} disabled={disabled} required={required} aria-label={sds.labels.ratingStars(v, displayNumber(v, locale))}
-        onChange={(e) => { if (!split || !((e.nativeEvent as MouseEvent).detail > 0)) set(v); }}
-        onClick={(e) => {
-          const pointer = e.detail > 0, want = split && pointer && startHalf(e) ? i + 0.5 : v;
-          if (clearable && picked === want) set(null);
-          else if (split && pointer) set(want);
-          // The half picked by a press takes focus from the whole star's radio, so Tab and the arrow keys go on from it.
-          if (want !== v) { const half = e.currentTarget.previousElementSibling as HTMLElement | null; if (half) half.focus(); }
-        }}
-        onPointerMove={split ? (e) => { if (!off && e.pointerType !== 'touch') setHover(e.clientX && startHalf(e) ? i + 0.5 : v); } : undefined}
+        onChange={held}
+        data-star={i}
+        onPointerMove={split ? (e) => { if (!off && e.pointerType !== 'touch') setHover(e.clientX && startHalf(e.currentTarget, e.clientX) ? i + 0.5 : v); } : undefined}
         onPointerEnter={split ? undefined : (e) => { if (!off && e.pointerType !== 'touch') setHover(v); }} />;
     });
   };
+  // The radios' changes and presses are handled on the group (onChange, onClick below), which reads the value just set.
+  const held = () => {};
   // A Field's required arrives as aria-required (L8E88): it was dropped, since the group's own attribute came after rest.
   return (
     <div {...rest} ref={ref2} role="radiogroup" aria-labelledby={rest['aria-labelledby'] || (rest['aria-label'] ? undefined : fieldLabel)}
-      aria-invalid={invalid || undefined} aria-disabled={off || undefined} aria-required={required || rest['aria-required'] === true || rest['aria-required'] === 'true' || undefined} className={classes} data-readonly={readOnly ? '' : undefined} data-disabled={off ? '' : undefined}
+      aria-invalid={invalid || undefined} aria-disabled={off || undefined} aria-required={required || rest['aria-required'] === true || rest['aria-required'] === 'true' || undefined} className={classes} data-disabled={off ? '' : undefined}
       data-component="rating" data-size={size}
       onPointerLeave={(e) => { if (onPointerLeave) onPointerLeave(e); setHover(null); }}
+      onChange={(e) => {
+        const t = e.target as HTMLInputElement, i = Number(t.dataset.star);
+        if (t.type !== 'radio' || !Number.isFinite(i)) return;
+        const v = Number(t.value), split = allowHalf && v === i + 1;
+        // A pointer press on a split star is the click's to place (start half or whole); a key's change is the value.
+        if (!split || !((e.nativeEvent as MouseEvent).detail > 0)) set(v);
+      }}
+      onClick={(e) => {
+        if (rest.onClick) rest.onClick(e);
+        // A press on a star's radio (handled here, for all of them: it reads the value just set, see live).
+        const t = e.target as HTMLInputElement, i = Number(t.dataset.star);
+        if (t.type !== 'radio' || !Number.isFinite(i)) return;
+        const v = Number(t.value), whole = v === i + 1, split = allowHalf && whole;
+        const pointer = e.detail > 0, want = split && pointer && startHalf(t, e.clientX) ? i + 0.5 : v;
+        const now = live.current == null ? null : round(live.current, step);
+        if (clearable && now === want) set(null);
+        else if (split && pointer) set(want);
+        // The half picked by a press takes focus from the whole star's radio, so Tab and the arrow keys go on from it.
+        if (want !== v) { const half = t.previousElementSibling as HTMLElement | null; if (half) half.focus(); }
+      }}
       onKeyDown={(e) => {
         if (onKeyDown) onKeyDown(e);
         if (!e.defaultPrevented && clearable && !off && (e.key === 'Backspace' || e.key === 'Delete'

@@ -299,3 +299,39 @@ describe('Splitter inside a shadow root (GR60)', () => {
   });
 });
 
+
+describe('Splitter: Gemini, 24 December', () => {
+  test('BUG-006: collapsing the first pane after focus left it for the page leaves focus where it is', async () => {
+    const ui = (size: number) => (
+      <Splitter id="fv-sp1" collapsible size={size} style={{ width: '400px', height: '80px' }}>
+        <div><button id="fv-sp1-in" type="button">In pane A</button></div>
+        <div>B</div>
+      </Splitter>
+    );
+    const view = await render(ui(40));
+    const b = document.getElementById('fv-sp1-in') as HTMLButtonElement;
+    b.focus();
+    b.blur();
+    expect(document.activeElement).toBe(document.body);
+    await view.rerender(ui(0));
+    expect(document.activeElement).toBe(document.body);
+  });
+  test('BUG-007: two quick arrow presses make two steps', async () => {
+    const calls: number[] = [];
+    await render(<Splitter id="fv-sp2a" defaultSize={50} step={5} onSizeChange={(n) => calls.push(n)}><div>A</div><div>B</div></Splitter>);
+    const sep = document.getElementById('fv-sp2a')!.querySelector<HTMLElement>('[role=separator]')!;
+    sep.focus();
+    sep.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    sep.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    expect(calls).toEqual([55, 60]);
+  });
+  test('BUG-007: two quick Enters close the pane and open it again', async () => {
+    const calls: number[] = [];
+    await render(<Splitter id="fv-sp2b" collapsible defaultSize={50} onSizeChange={(n) => calls.push(n)}><div>A</div><div>B</div></Splitter>);
+    const sep = document.getElementById('fv-sp2b')!.querySelector<HTMLElement>('[role=separator]')!;
+    sep.focus();
+    sep.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    sep.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    expect(calls).toEqual([0, 50]);
+  });
+});

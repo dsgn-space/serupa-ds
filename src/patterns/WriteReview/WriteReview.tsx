@@ -78,7 +78,8 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
   const [busy, setBusy] = React.useState(false);
   const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
-  const [sent, setSent] = React.useState(false);
+  // The review as it was sent: the thank-you names the name that went, not one typed while it was sending.
+  const [sent, setSent] = React.useState<ReviewDraft | null>(null);
   const answer = React.useRef<HTMLHeadingElement>(null);
   const edit = (patch: Partial<ReviewDraft>) => { setR((now) => ({ ...now, ...patch })); setFailed(false); };
   const errors: ErrorSummaryItem[] = FIELDS.filter((f) => problems[f]).map((f) => ({ field: `review-${f}`, message: problems[f] }));
@@ -94,7 +95,7 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
     inFlight.current = true;
     setBusy(true);
     const out = { ...r, title: r.title.trim(), body: r.body.trim(), name: r.name.trim() };
-    void Promise.resolve().then(() => onSend?.(out)).then(() => setSent(true), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
+    void Promise.resolve().then(() => onSend?.(out)).then(() => setSent(out), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
 
@@ -120,7 +121,7 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
             {sent ? (
               <section aria-labelledby="review-sent" className="flex flex-col items-start gap-3">
                 <h2 id="review-sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Thank you for your review</h2>
-                <p className="m-0">We read every review before it shows, usually within 2 days. It will show as {r.name.trim()}; we’ll email you if we can’t show it, and why.</p>
+                <p className="m-0">We read every review before it shows, usually within 2 days. It will show as {sent.name}; we’ll email you if we can’t show it, and why.</p>
                 <Link href="#orders">Back to your orders</Link>
               </section>
             ) : (

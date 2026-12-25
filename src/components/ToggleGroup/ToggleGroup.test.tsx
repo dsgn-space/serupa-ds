@@ -164,3 +164,33 @@ describe('ToggleGroup at 320px (GP1)', () => {
     await expect.poll(() => document.getElementById('gp1-b')!.dataset.wrapped).toBeUndefined();
   });
 });
+
+describe('ToggleGroup: Gemini, 24 December', () => {
+  test('BUG-006: two quick presses on two buttons of a multiple group keep both', async () => {
+    const calls: string[][] = [];
+    await render(<Align selectionMode="multiple" onValueChange={(v) => calls.push(v)} />);
+    (btn('Left').element() as HTMLButtonElement).click();
+    (btn('Right').element() as HTMLButtonElement).click();
+    expect(calls.at(-1)).toEqual(['left', 'right']);
+  });
+  test('BUG-007: pressing the one that is on in a required single group tells its button nothing', async () => {
+    const own = vi.fn();
+    const onValueChange = vi.fn();
+    await render(
+      <ToggleGroup aria-label="Align" selectionMode="single" required defaultValue={['left']} onValueChange={onValueChange}>
+        <ToggleButton value="left" onPressedChange={own}>Left</ToggleButton>
+        <ToggleButton value="right">Right</ToggleButton>
+      </ToggleGroup>,
+    );
+    await btn('Left').click();
+    expect(own).not.toHaveBeenCalled();
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(btn('Left').element().getAttribute('aria-pressed')).toBe('true');
+  });
+  test('BUG-011: a disabled group says so on the group too', async () => {
+    await render(<Align disabled />);
+    const g = el('g');
+    expect([...g.querySelectorAll('button')].every((b) => b.disabled)).toBe(true);
+    expect(g.getAttribute('aria-disabled')).toBe('true');
+  });
+});

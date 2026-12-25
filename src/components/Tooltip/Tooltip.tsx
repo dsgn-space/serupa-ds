@@ -59,7 +59,9 @@ const OWN = { content: 1, children: 1, placement: 1, openDelay: 1, delay: 1, rol
 export const Tooltip = /* @__PURE__ */ named('Tooltip', function Tooltip(props: TooltipProps): React.ReactElement {
   const id = domId('srp-tip', React.useId());
   const [held, setInner, controlled] = useControllable(props.open, !!props.defaultOpen, 'Tooltip', 'open');
-  const open = !props.disabled && !!held;
+  // Nothing to say (content "", null or false, as a caller passes when there's no hint) shows nothing, as disabled.
+  const blank = props.content == null || props.content === false || props.content === '';
+  const open = !props.disabled && !blank && !!held;
   const tipRef = React.useRef<HTMLDivElement | null>(null);
   const anchorRef = React.useRef<HTMLElement | null>(null);
   const timer = React.useRef<number | undefined>(undefined);
@@ -67,7 +69,7 @@ export const Tooltip = /* @__PURE__ */ named('Tooltip', function Tooltip(props: 
   // What it shows, and whether it may show: a press, a blur or the pointer leaving while it's hidden (or one of them
   // while disabled) asked onOpenChange to hide it, or to show it, when nothing was to change (L8E106).
   const shown = useLatest(open);
-  const off = useLatest(props.disabled);
+  const off = useLatest(props.disabled || blank);
   const set = React.useCallback((v: boolean, reason: OpenChangeReason) => {
     window.clearTimeout(timer.current);
     if (v === shown.current || (v && off.current)) return;
@@ -186,7 +188,7 @@ export const Tooltip = /* @__PURE__ */ named('Tooltip', function Tooltip(props: 
   const childRef = elementRef<HTMLElement>(child);
   const anchorRefs = useMergedRef(childRef, (n) => { anchorRef.current = n; }, passedRef);
   const aria = props.role === 'label' ? 'aria-labelledby' : 'aria-describedby';
-  const merged = [cp[aria], id].filter(Boolean).join(' ');
+  const merged = [cp[aria], blank ? null : id].filter(Boolean).join(' ') || undefined;
   const trigger = React.cloneElement(child, {
     ...fwd,
     ref: anchorRefs,

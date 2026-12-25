@@ -98,3 +98,50 @@ describe('Poll: one vote at a time', () => {
     expect(onVote).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Poll: Gemini, 24 December', () => {
+  test('BUG-002: a poll that closes while it is open to vote shows the results', async () => {
+    const screen = await render(<Poll closed={false} />);
+    expect(screen.getByRole('button', { name: 'Vote' }).elements()).toHaveLength(1);
+    await screen.rerender(<Poll closed />);
+    expect(screen.getByRole('button', { name: 'Vote' }).elements()).toHaveLength(0);
+    expect(screen.getByRole('heading', { name: 'Results' }).elements()).toHaveLength(1);
+  });
+  test('BUG-003: Keep my vote while a change is sending keeps the vote when it answers', async () => {
+    let finish: (c: Record<string, number>) => void = () => {};
+    let settled = false;
+    const onVote = vi.fn(() => new Promise<Record<string, number>>((r) => { finish = r; }).then((x) => { settled = true; return x; }));
+    const screen = await render(<Poll defaultVote="garden" onVote={onVote} />);
+    await screen.getByRole('button', { name: 'Change your vote' }).click();
+    await screen.getByRole('radio', { name: 'A day at the beach' }).click();
+    await screen.getByRole('button', { name: 'Change vote' }).click();
+    await expect.poll(() => onVote.mock.calls.length).toBe(1);
+    await screen.getByRole('button', { name: 'Keep my vote' }).click();
+    await expect.poll(() => active().textContent).toBe('Results so far');
+    finish({ beach: 10, boat: 14, garden: 4, escape: 2 });
+    await expect.poll(() => settled).toBe(true);
+    await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+    expect(document.body.textContent).toContain('You voted for “Barbecue in the office garden”');
+  });
+  test('BUG-003: Keep my vote while a change is sending shows no error when it fails', async () => {
+    let fail: () => void = () => {};
+    let settled = false;
+    const onVote = vi.fn(() => new Promise<Record<string, number>>((_, no) => { fail = () => no(new Error('offline')); }).catch(() => { settled = true; throw new Error('offline'); }));
+    const screen = await render(<Poll defaultVote="garden" onVote={onVote} />);
+    await screen.getByRole('button', { name: 'Change your vote' }).click();
+    await screen.getByRole('radio', { name: 'A day at the beach' }).click();
+    await screen.getByRole('button', { name: 'Change vote' }).click();
+    await expect.poll(() => onVote.mock.calls.length).toBe(1);
+    await screen.getByRole('button', { name: 'Keep my vote' }).click();
+    fail();
+    await expect.poll(() => settled).toBe(true);
+    await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+    await screen.getByRole('button', { name: 'Change your vote' }).click();
+    expect(alertText()).not.toContain('Couldn’t send your vote.');
+    expect(screen.getByRole('button', { name: 'Change vote' }).element().getAttribute('aria-busy')).not.toBe('true');
+  });
+  test('BUG-004: a vote for an answer no longer listed names none', async () => {
+    await render(<Poll options={opts} defaultVote="removed-id" />);
+    expect(document.body.textContent).not.toContain('undefined');
+  });
+});

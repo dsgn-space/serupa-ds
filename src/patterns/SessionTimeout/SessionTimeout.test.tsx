@@ -310,3 +310,43 @@ describe('Patterns/Session time-out: onExtend that is slow, throws or fails (bug
     expect(failed()).toBe(false);
   });
 });
+
+describe('SessionTimeout: Gemini, 24 December', () => {
+  const sendThenSignOutAndIn = async (onSend: () => Promise<void>) => {
+    const screen = await render(<SessionTimeout duration={30} warnBefore={29} saveKey={KEY} onSend={onSend} />);
+    await userEvent.fill(screen.getByRole('textbox', { name: 'Subject', exact: true }), 'First');
+    await userEvent.fill(screen.getByRole('textbox', { name: 'Message', exact: true }), 'Body');
+    await screen.getByRole('button', { name: 'Send message' }).click();
+    await screen.getByRole('button', { name: 'Sign out' }).click();
+    await screen.getByRole('button', { name: 'Sign in again' }).click();
+    await expect.element(screen.getByRole('textbox', { name: 'Subject', exact: true })).toBeVisible();
+    return screen;
+  };
+  const settle = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+  test('BUG-004: a message still sending at sign-out says nothing in the new session when it is sent', async () => {
+    let finish: () => void = () => {};
+    const screen = await sendThenSignOutAndIn(() => new Promise<void>((r) => { finish = r; }));
+    expect(screen.getByRole('button', { name: 'Send message' }).element().getAttribute('aria-busy')).not.toBe('true');
+    await userEvent.fill(screen.getByRole('textbox', { name: 'Subject', exact: true }), 'Second');
+    finish();
+    await settle();
+    expect(document.body.textContent).not.toContain('Message sent.');
+    expect((screen.getByRole('textbox', { name: 'Subject', exact: true }).element() as HTMLInputElement).value).toBe('Second');
+  });
+  test('BUG-004: nor when it fails', async () => {
+    let fail: () => void = () => {};
+    await sendThenSignOutAndIn(() => new Promise<void>((_, no) => { fail = () => no(new Error('offline')); }));
+    fail();
+    await settle();
+    expect(document.body.textContent).not.toContain('The message wasn’t sent.');
+  });
+  test('BUG-005: two quick presses of Sign out sign out once', async () => {
+    const onExpire = vi.fn();
+    const screen = await render(<SessionTimeout duration={30} warnBefore={29} onExpire={onExpire} />);
+    await vi.waitFor(() => expect(latin(active().textContent)).toBe('Stay signed in'), WAIT);
+    const out = screen.getByRole('button', { name: 'Sign out' }).element() as HTMLButtonElement;
+    out.click();
+    out.click();
+    expect(onExpire).toHaveBeenCalledTimes(1);
+  });
+});

@@ -80,7 +80,8 @@ function CopyButtonRender({ ref, ...props }: CopyButtonProps & React.RefAttribut
   if (iconOnly) {
     // Its name shows in a Tooltip on hover and on keyboard focus, as IconButton's does: a title shows on hover only.
     // The tooltip names it, so it says "Copied" too while the check shows. None when you describe or name it yourself.
-    const said = copied ? done : failed ? failedShort : name;
+    // An aria-label given with no children is its name, in the tooltip too, until a copy says how it went.
+    const said = copied ? done : failed ? failedShort : children == null && rest['aria-label'] ? rest['aria-label'] : name;
     const button = <ButtonBase {...common} icon={glyph} aria-label={said} />;
     const own = rest.title != null || rest['aria-describedby'] != null || rest['aria-labelledby'] != null;
     return own ? button : <Tooltip content={said} role="label">{button}</Tooltip>;

@@ -7,7 +7,7 @@ const meta = {
   title: 'Components/Actions/CopyButton',
   component: CopyButton,
   args: { value: 'sk_live_51H8xQ2' },
-  argTypes: { variant: { control: 'inline-radio', options: ['primary', 'secondary', 'outline', 'ghost'] }, size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
+  argTypes: { variant: { control: 'inline-radio', options: ['primary', 'secondary', 'outline', 'ghost', 'link'] }, size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
 } satisfies Meta<typeof CopyButton>;
 export default meta;
 type Story = StoryObj<typeof meta>;

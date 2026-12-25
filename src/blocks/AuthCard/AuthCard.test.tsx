@@ -165,3 +165,21 @@ describe('Blocks/Auth card', () => {
     expect([...active().querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Isi alamat email Anda', 'Isi kata sandi Anda']);
   });
 });
+
+describe('AuthCard: Gemini, 24 December, AUD-002', () => {
+  test('a new code still on its way at Back leaves the next round idle and says nothing when it comes', async () => {
+    let finishResend!: () => void;
+    const onResend = vi.fn(() => new Promise<void>((ok) => { finishResend = ok; }));
+    await render(<AuthCard start="code" defaultEmail="ada@example.com" check={() => true} verify={() => true} onResend={onResend} forgotHref="#" />);
+    await userEvent.click(page.getByRole('button', { name: 'Send a new code' }));
+    await expect.element(page.getByRole('button', { name: 'Send a new code' })).toHaveAttribute('aria-busy', 'true');
+    await userEvent.click(page.getByRole('button', { name: 'Back to email and password' }));
+    await userEvent.fill(page.getByLabelText('Password', { exact: true }), 'right');
+    await userEvent.click(page.getByRole('button', { name: 'Sign in' }));
+    await expect.element(page.getByRole('heading', { name: 'Enter your sign-in code' })).toBeVisible();
+    expect(page.getByRole('button', { name: 'Send a new code' }).element().getAttribute('aria-busy')).toBeNull();
+    finishResend();
+    await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+    expect(document.querySelector('section [role="status"]')?.textContent || '').toBe('');
+  });
+});

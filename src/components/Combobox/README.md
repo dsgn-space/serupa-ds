@@ -120,7 +120,7 @@ Every Input prop works (`size`, `invalid`, `startIcon`, `placeholder`, `disabled
 | `options` | `string[]`, `{ value, label, description?, disabled? }[]`, or groups `{ label, options, disabled? }` among them | | The label is what's typed to find an option and shown once it's picked. With `loadOptions`, what shows before the first answer (or leave it out). |
 | `loadOptions` | `(text, { signal }) => Promise<options>` | | Loads the options for the typed text (and `""` on opening), after `debounce`; older requests are aborted and their answers dropped. |
 | `debounce` | `number` | `250` | With `loadOptions`, how long typing must pause before loading, in ms. |
-| `multiple` | `boolean` | `false` | Picks any number of options, shown as tags. `value`, `defaultValue` and `onValueChange` then use `string[]`. |
+| `multiple` | `boolean` | `false` | Picks any number of options, shown as tags. `value`, `defaultValue` and `onValueChange` then use `V[]`. |
 | `value` | `V \| null` (`V[]` with `multiple`) | | Controlled. `V` is the options' values, a `string` by default: it's inferred from `options`, or given as `Combobox<'red' \| 'green'>`, so `onValueChange` gets that union; given, a value outside it is a type error. |
 | `defaultValue` | `V \| null` (`V[]` with `multiple`) | | Uncontrolled. |
 | `onValueChange` | `(value: V \| null) => void` (`(value: V[]) => void` with `multiple`) | | When an option is picked, or `null` when the field is emptied or cleared. With `multiple`, every picked value in the order picked. |

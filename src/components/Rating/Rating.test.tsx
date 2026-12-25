@@ -301,3 +301,33 @@ describe('Rating in forced colors (GR270)', () => {
     expect(page.getByRole('radio').elements().length).toBe(20);
   });
 });
+
+describe('Rating: Gemini, 24 December', () => {
+  test('BUG-001: turned off under the pointer, it shows the rating again, not the preview', async () => {
+    const view = await render(<Rating id="fv-rt1" aria-label="Score" defaultValue={1} />);
+    await userEvent.hover(radios('fv-rt1')[3]!);
+    expect(filled('fv-rt1')).toEqual([24, 24, 24, 24, 0]);
+    await view.rerender(<Rating id="fv-rt1" aria-label="Score" defaultValue={1} disabled />);
+    expect(filled('fv-rt1')).toEqual([24, 0, 0, 0, 0]);
+  });
+  test('BUG-002: a rating above a max that shrinks reads as the max', async () => {
+    const view = await render(<SerupaProvider locale="en-US"><Rating id="fv-rt2" readOnly defaultValue={5} max={5} /></SerupaProvider>);
+    expect(el('fv-rt2').getAttribute('aria-label')).toBe('5 out of 5');
+    await view.rerender(<SerupaProvider locale="en-US"><Rating id="fv-rt2" readOnly defaultValue={5} max={3} /></SerupaProvider>);
+    expect(el('fv-rt2').getAttribute('aria-label')).toBe('3 out of 3');
+  });
+  test('BUG-003: two quick presses on the picked star of a clearable rating clear it once', async () => {
+    const calls: (number | null)[] = [];
+    await render(<Rating id="fv-rt3" aria-label="Score" clearable defaultValue={3} onValueChange={(v) => calls.push(v)} />);
+    const third = radios('fv-rt3')[2]!;
+    third.click();
+    third.click();
+    expect(calls).not.toEqual([null, null]);
+    expect(calls[0]).toBeNull();
+  });
+  test('BUG-009: disabled and read-only together is a disabled rating', async () => {
+    await render(<Rating id="fv-rt4" aria-label="Score" disabled readOnly value={3} />);
+    expect(el('fv-rt4').hasAttribute('data-readonly')).toBe(false);
+    expect(el('fv-rt4').hasAttribute('data-disabled')).toBe(true);
+  });
+});

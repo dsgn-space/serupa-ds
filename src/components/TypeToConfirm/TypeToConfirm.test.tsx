@@ -164,3 +164,22 @@ describe('TypeToConfirm clears what was typed (L8E101)', () => {
     await expect.poll(() => [parts('l8e101b').input.value, parts('l8e101b').button.getAttribute('aria-disabled')]).toEqual(['', 'true']);
   });
 });
+
+describe('TypeToConfirm: Gemini, 24 December', () => {
+  test('BUG-001: a phrase of only spaces never unlocks the button, even with nothing typed', async () => {
+    await render(<Confirm id="fv-tc1" phrase="   " />);
+    expect(parts('fv-tc1').button.getAttribute('aria-disabled')).toBe('true');
+    await userEvent.type(parts('fv-tc1').input, '   ');
+    expect(parts('fv-tc1').button.getAttribute('aria-disabled')).toBe('true');
+  });
+  test('BUG-008: resetting a form inside a dialog clears what was typed', async () => {
+    await render(<dialog id="fv-tc2-d"><form id="fv-tc2-f"><Confirm id="fv-tc2" /></form></dialog>);
+    const d = document.getElementById('fv-tc2-d') as HTMLDialogElement;
+    d.showModal();
+    await userEvent.type(parts('fv-tc2').input, 'acme/web');
+    expect(parts('fv-tc2').button.getAttribute('aria-disabled')).toBeNull();
+    (document.getElementById('fv-tc2-f') as HTMLFormElement).reset();
+    await expect.poll(() => parts('fv-tc2').input.value).toBe('');
+    d.close();
+  });
+});

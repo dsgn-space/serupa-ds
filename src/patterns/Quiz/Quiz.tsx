@@ -99,17 +99,22 @@ export function Quiz({ title = 'Accessible forms: check what you learned', quest
   const choose = (id: string, v: string[]) => { setAnswers((a) => ({ ...a, [id]: v })); setMissing((m) => m.filter((x) => x !== id)); setEditedAt(tries); };
   const errors: ErrorSummaryItem[] = missing.map((id) => ({ field: `quiz-${id}`, message: `Answer question ${n(questions.findIndex((q) => q.id === id) + 1)}.` }));
 
+  // Scored once: a second press before the score shows sends nothing more, until Try again. A quiz with no
+  // questions has nothing to check, so no pass.
+  const scored = React.useRef(false);
   const check = (e: React.FormEvent) => {
     e.preventDefault();
+    if (scored.current || !questions.length) return;
     const left = questions.filter((q) => !answers[q.id]?.length).map((q) => q.id);
     setMissing(left);
     setTries((t) => t + 1);
     if (left.length) return;
     const s = scoreQuiz(questions, answers);
+    scored.current = true;
     setScore(s);
     onCheck?.(answers, s);
   };
-  const again = () => { setAnswers({}); setScore(null); setMissing([]); requestAnimationFrame(() => top.current?.querySelector<HTMLInputElement>('input')?.focus()); };
+  const again = () => { scored.current = false; setAnswers({}); setScore(null); setMissing([]); requestAnimationFrame(() => top.current?.querySelector<HTMLInputElement>('input')?.focus()); };
   React.useEffect(() => { if (score !== null) result.current?.focus(); }, [score]);
   const checked = score !== null;
 
@@ -173,7 +178,7 @@ export function Quiz({ title = 'Accessible forms: check what you learned', quest
                   );
                 })}
               </ol>
-              {checked ? null : <Button type="submit" className="self-start">Check answers</Button>}
+              {checked || !questions.length ? null : <Button type="submit" className="self-start">Check answers</Button>}
             </form>
           </div>
           )}

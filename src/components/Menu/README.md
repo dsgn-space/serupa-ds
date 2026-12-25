@@ -5,7 +5,7 @@ A list of actions behind a button: a row's "More" menu, an "Actions" dropdown, a
 **Also called:** dropdown menu, action menu, overflow menu.
 
 ```jsx
-import { Menu, ContextMenu, MenuItem, MenuGroup, MenuSeparator, Button, IconButton, Card } from '@diki-stwn/serupa-ds';
+import { Menu, ContextMenu, MenuItem, MenuGroup, MenuSeparator, MenuSub, Button, IconButton, Card } from '@diki-stwn/serupa-ds';
 
 <Menu trigger={<Button variant="secondary" endIcon="expand_more">Actions</Button>}>
   <MenuItem icon="edit" shortcut={['mod', 'E']} onSelect={edit}>Edit</MenuItem>
@@ -47,7 +47,7 @@ import { Menu, ContextMenu, MenuItem, MenuGroup, MenuSeparator, Button, IconButt
 
 - Picking a value: use [Select](../Select/README.md) instead (or [Combobox](../Combobox/README.md) for a long list).
 - Navigation links: use a plain list of links instead, or [Navbar](../Navbar/README.md) or [Sidebar](../Sidebar/README.md) for an app's pages.
-- One or two actions: show them as [Button](../Button/README.md)s instead, so people don't have to open anything.
+- One or two actions: show them as [Buttons](../Button/README.md) instead, so people don't have to open anything.
 - Content with fields or text: use [Popover](../Popover/README.md) instead.
 - A `ContextMenu` as the only way to an action: people rarely look for right-click menus, and many can't right-click. Put each of its actions on a button or a `Menu` too.
 
@@ -118,7 +118,7 @@ A mouse opens the menu as the button is pressed, so it can be dragged onto an it
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `trigger` | one element | required | The button that opens it. It gets `aria-haspopup`, `aria-expanded`, `aria-controls` and the keys, and keeps its own handlers and ref. It can be wrapped in a [Tooltip](../Tooltip/README.md) |
-| `children` | nodes | required | `MenuItem`, `MenuGroup` and `MenuSeparator` |
+| `children` | nodes | required | `MenuItem`, `MenuGroup`, `MenuSub`, `MenuCheckboxItem`, `MenuRadioGroup` with `MenuRadioItem`s, and `MenuSeparator` |
 | `placement` | as Tooltip | `'bottom-start'` | Where it opens; it flips when there's no room and slides to stay on screen. With no room on either side it opens on the roomier one and scrolls inside, so every item can be reached |
 | `open`, `onOpenChange` | boolean, function | | Control it yourself. onOpenChange(open, { reason }) says why: `'trigger'`, `'select'` (an item chosen), `'escape'`, `'blur'` (Tab) or `'outside'` |
 | `defaultOpen` | boolean | `false` | Open at first, without controlling it |
@@ -132,7 +132,7 @@ The menu panel's id is made for you unless you pass one, and the trigger's `aria
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `target` | one element | required | The area it belongs to. A right-click, a long press, Shift+F10 or the Menu key in it opens the menu. It keeps its own handlers and ref, and its `onContextMenu` can call `preventDefault()` to stop it |
-| `children` | nodes | required | `MenuItem`, `MenuGroup`, `MenuSub` and `MenuSeparator` |
+| `children` | nodes | required | `MenuItem`, `MenuGroup`, `MenuSub`, `MenuCheckboxItem`, `MenuRadioGroup` with `MenuRadioItem`s, and `MenuSeparator` |
 | `aria-label` | string | required | The menu's name ("File actions"), since there's no button to take it from |
 | `open`, `onOpenChange` | boolean, function | | Control it yourself. Opened this way, it shows at the target's corner. onOpenChange(open, { reason }) says why: `'trigger'`, `'select'` (an item chosen), `'escape'`, `'blur'` (Tab) or `'outside'` |
 | `disabled` | boolean | `false` | Leaves the browser's own menu in place |
@@ -158,7 +158,7 @@ An id on the target stays on the target.
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `checked` | boolean | required | Whether it's on |
-| `onCheckedChange` | `(checked) => void` | | Called with the other state when it's chosen. The menu then closes, unless `onSelect` calls `event.preventDefault()` |
+| `onCheckedChange` | `(checked) => void` | | Called with the other state when it's chosen. The menu then closes, except with Space, which keeps it open, or when `onSelect` calls `event.preventDefault()` |
 
 It also takes MenuItem's `onSelect`, `icon`, `shortcut` and `disabled`.
 

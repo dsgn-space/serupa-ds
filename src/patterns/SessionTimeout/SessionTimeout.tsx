@@ -101,12 +101,15 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
   const signedOut = React.useRef<HTMLHeadingElement | null>(null);
   const [byChoice, setByChoice] = React.useState(false);
 
+  // The session ends once: a second press of Sign out before the page redraws, or the clock running out after it,
+  // doesn't call onExpire again. Signing in again starts a new one.
+  const ended = React.useRef(false);
   React.useEffect(() => {
     if (expired) return;
     const id = window.setInterval(() => {
       const next = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
       setLeft(next);
-      if (!next) onExpire?.();
+      if (!next && !ended.current) { ended.current = true; onExpire?.(); }
     }, TICK);
     return () => window.clearInterval(id);
   }, [deadline, expired, onExpire]);
@@ -132,6 +135,7 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
   const run = React.useRef(0);
   const restart = React.useCallback(() => {
     run.current++;
+    ended.current = false;
     extendingNow.current = false;
     setDeadline(Date.now() + duration * 1000); setLeft(duration); setByChoice(false); setExtendFailed(false); setExtending(false);
   }, [duration]);
@@ -157,7 +161,11 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
   }, [expired, warning, deadline, duration, activityEvery, onExtend, restart]);
 
   const signOut = () => {
+    if (ended.current) return;
+    ended.current = true;
     session.current++;
+    // A message still sending belongs to the session that ended: the new one starts with the form idle and nothing said.
+    sendingNow.current = false; setSending(false); setOutcome(null); setMissing({});
     forget(saveKey);
     setDraft({ subject: '', message: '' });
     setByChoice(true);
@@ -201,7 +209,12 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
     sendingNow.current = true;
     setSending(true);
     setOutcome(null);
-    try { await onSend?.(draft); } catch { setOutcome('failed'); return; } finally { sendingNow.current = false; setSending(false); }
+    const now = session.current;
+    let ok = true;
+    try { await onSend?.(draft); } catch { ok = false; }
+    if (now !== session.current) return;   // signed out meanwhile: its answer is the old session's
+    sendingNow.current = false; setSending(false);
+    if (!ok) { setOutcome('failed'); return; }
     forget(saveKey);
     setDraft({ subject: '', message: '' });
     setOutcome('sent');
