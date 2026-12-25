@@ -65,3 +65,36 @@ describe('Illustration', () => {
     expect([slot.classList.contains('srp-empty-state__icon--custom'), slot.getBoundingClientRect().width, css(slot).backgroundColor]).toEqual([true, 160, 'rgba(0, 0, 0, 0)']);
   });
 });
+
+describe('rendered again by its parent', () => {
+  type Fiber = { type?: unknown; child?: Fiber | null; sibling?: Fiber | null; stateNode?: { current?: Fiber } };
+  // React's own record of the picture's first line, as it stands now: the same object when the drawing was left
+  // alone, the other of its two when React drew it again, as it did on every render of the page (24 Dec nightly).
+  const firstLine = (container: HTMLElement): Fiber | undefined => {
+    const host = (container as unknown as Record<string, Fiber>)[Object.keys(container).find((k) => k.startsWith('__reactContainer$'))!];
+    const stack: Fiber[] = [host!.stateNode!.current!];
+    while (stack.length) {
+      const f = stack.pop()!;
+      if (f.type === 'path') return f;
+      if (f.sibling) stack.push(f.sibling);
+      if (f.child) stack.push(f.child);
+    }
+    return undefined;
+  };
+
+  test('with nothing changed, the drawing isn\'t worked out and drawn again', async () => {
+    const ui = () => <Illustration id="x" name="empty" />;
+    const r = await render(ui());
+    const before = firstLine(r.container);
+    expect(before).toBeTruthy();
+    await r.rerender(ui());
+    expect(firstLine(r.container)).toBe(before);
+  });
+
+  test('a new picture is still drawn', async () => {
+    const r = await render(<Illustration id="x" name="empty" />);
+    const d = tone(el('x'), 'ink').getAttribute('d');
+    await r.rerender(<Illustration id="x" name="search" />);
+    expect(tone(el('x'), 'ink').getAttribute('d')).not.toBe(d);
+  });
+});
