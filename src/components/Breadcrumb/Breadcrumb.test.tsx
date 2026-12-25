@@ -235,3 +235,11 @@ describe('Breadcrumb on another page (L8E102)', () => {
     expect(trail('l8e102')).toBe('Home > … > C2 > D2');
   });
 });
+
+describe('Breadcrumb: Gemini, 25 December, AUD-003', () => {
+  test('its list keeps role="list", as its markers are off (Safari drops a list\'s role then)', async () => {
+    await render(<Breadcrumb><BreadcrumbItem href="/">Home</BreadcrumbItem><BreadcrumbItem>Website</BreadcrumbItem></Breadcrumb>);
+    const ol = document.querySelector('nav ol')!;
+    expect([getComputedStyle(ol).listStyleType, ol.getAttribute('role')]).toEqual(['none', 'list']);
+  });
+});

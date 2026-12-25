@@ -269,3 +269,10 @@ test('its title and links are 14px, as an Alert\'s, in a 1px soft border; severa
   expect(getComputedStyle(list('many').querySelector('li')!, '::marker').color).toBe(link.color);
   expect(list('many').querySelector('a')!.getBoundingClientRect().left).toBeGreaterThan(list('one').querySelector('a')!.getBoundingClientRect().left);
 });
+
+describe('ErrorSummary: Gemini, 25 December (the kind of SaveStatus BUG-017)', () => {
+  test('an empty description draws no empty box', async () => {
+    await render(<SerupaProvider locale="en-US"><ErrorSummary id="g-s" errors={[{ field: 'x', message: 'Enter a name' }]} description="" /><ErrorSummary id="g-t" errors={[{ field: 'x', message: 'Enter a name' }]} /><input id="x" /></SerupaProvider>);
+    expect(el('g-s').querySelectorAll('*').length).toBe(el('g-t').querySelectorAll('*').length);
+  });
+});

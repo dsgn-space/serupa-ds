@@ -57,6 +57,11 @@ function matches(c: Combo, e: KeyboardEvent, apple: boolean): boolean {
   // in Q's place types "a", and Ctrl+A was running a Ctrl+Q shortcut (L8E16).
   return /^[a-z]$/.test(c.key) ? !/^[\x20-\x7e]$/.test(e.key) && e.code === 'Key' + c.key.toUpperCase() : /^[0-9]$/.test(c.key) ? e.code === 'Digit' + c.key : false;
 }
+// What Space or Enter already does on the focused element: press a button, tick a box, follow a link. A lone Space or
+// Enter shortcut leaves those keys to it (Gemini, 25 December, AUD-001).
+const PRESSES = 'button, summary, input:is([type=checkbox], [type=radio], [type=button], [type=submit], [type=reset], [type=image]), [role=button], [role=checkbox], [role=radio], [role=switch], [role=tab], [role=option], [role^=menuitem]';
+const activates = (t: EventTarget | null, key: string): boolean =>
+  t instanceof Element && (key === ' ' || key === 'Enter') && t.matches(key === ' ' ? PRESSES : PRESSES + ', a[href], [role=link]');
 const NOT_TYPED = /^(checkbox|radio|button|submit|reset|range|color|file|image)$/;
 const typing = (t: EventTarget | null): boolean =>
   t instanceof HTMLElement && (t.isContentEditable || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || (t.tagName === 'INPUT' && !NOT_TYPED.test((t as HTMLInputElement).type)));
@@ -75,7 +80,9 @@ function onKey(e: KeyboardEvent): void {
     if (characterKey(x) && !singleKeysOn()) continue;   // turned off in the help dialog
     // The field itself, not its web component's host: a keydown from a shadow root's <input> reaches the document
     // retargeted to the host element, and a lone "g" typed there ran the page's "g" (L8E43).
-    if (typing(e.composedPath()[0] || e.target) && !x.inInputs && !x.mod && !x.ctrl && !x.meta) continue;
+    const at = e.composedPath()[0] || e.target, bare = !x.mod && !x.ctrl && !x.meta && !x.alt;
+    if (typing(at) && !x.inInputs && !x.mod && !x.ctrl && !x.meta) continue;
+    if (bare && activates(at, x.key)) continue;
     e.preventDefault();
     x.run.current(e);
     return;

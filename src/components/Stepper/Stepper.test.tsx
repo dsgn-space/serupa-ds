@@ -371,3 +371,11 @@ test('a blocked onStepClick does not leave going ref stale to later steal focus'
 });
 
 });
+
+describe('Stepper: Gemini, 25 December (the kind of Breadcrumb AUD-003)', () => {
+  test('its list keeps role="list", as its markers are off (Safari drops a list\'s role then)', async () => {
+    await render(<Stepper id="g-s" steps={STEPS} current={1} />);
+    const l = document.querySelector('#g-s ol')!;
+    expect([getComputedStyle(l).listStyleType, l.getAttribute('role')]).toEqual(['none', 'list']);
+  });
+});

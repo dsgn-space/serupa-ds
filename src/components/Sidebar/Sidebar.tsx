@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn, domId, omit, useMergedRef, useIsoLayoutEffect } from '../../internal/cn';
+import { cn, domId, omit, useMergedRef, useIsoLayoutEffect, hasContent } from '../../internal/cn';
 import { useExit } from '../../internal/useExit';
 import { Icon, type IconSource } from '../Icon/Icon';
 import { asIcon } from '../Icon/asIcon';
@@ -126,7 +126,7 @@ function SidebarRender({ ref, ...props }: SidebarProps & React.RefAttributes<HTM
   // runs of loose items get their own list
   const body: React.ReactNode[] = [];
   let run: React.ReactNode[] = [];
-  const flush = () => { if (run.length) { body.push(<ul key={'l' + body.length} className="srp-sidebar__list">{run}</ul>); run = []; } };
+  const flush = () => { if (run.length) { body.push(<ul role="list" key={'l' + body.length} className="srp-sidebar__list">{run}</ul>); run = []; } };
   flattenChildren(props.children).forEach((c) => { if (isSection(c)) { flush(); body.push(c); } else run.push(c); });
   flush();
   const mergedRef = useMergedRef(ref, (n) => { nav.current = n; });
@@ -156,7 +156,7 @@ function SidebarSectionRender({ ref, ...props }: SidebarSectionProps & React.Ref
   return (
     <div {...rest} ref={ref} className={cn('srp-sidebar__section', props.className)}>
       {titled ? <div id={id} className="srp-sidebar__section-title">{props.title}</div> : null}
-      <ul className="srp-sidebar__list" aria-labelledby={titled ? id : undefined}>{props.children}</ul>
+      <ul role="list" className="srp-sidebar__list" aria-labelledby={titled ? id : undefined}>{props.children}</ul>
     </div>
   );
 }
@@ -164,6 +164,8 @@ function SidebarSectionRender({ ref, ...props }: SidebarSectionProps & React.Ref
 /** A group of items in a Sidebar, with an optional small heading. */
 export const SidebarSection = /* @__PURE__ */ named('SidebarSection', SidebarSectionRender);
 
+// A badge of "" or false is none: no dot in the rail, no empty span (a 0 still shows).
+const shows = hasContent;
 const ITEM_OWN = { label: 1, icon: 1, current: 1, badge: 1, children: 1, defaultOpen: 1, open: 1, onOpenChange: 1, as: 1, className: 1 } as const;
 type ItemElement = React.ReactElement<ItemProps>;
 const itemsOf = (children: React.ReactNode) => flattenChildren(children).filter(React.isValidElement) as ItemElement[];
@@ -178,7 +180,9 @@ function railItems(kids: ItemElement[]): React.ReactNode {
     const common = { icon: k.props.icon, 'aria-current': activeWithin(k) ? ('page' as const) : undefined, className: cn('srp-sidebar__menu-item', k.props.className) };
     if (inner.length) return <MenuSub key={key} {...common} label={k.props.label}>{railItems(inner)}</MenuSub>;
     return <MenuItem key={key} {...omit(k.props, ITEM_OWN) as object} onClick={undefined} as={k.props.as} {...common}
-      onSelect={k.props.onClick as ((e: React.SyntheticEvent) => void) | undefined}>{k.props.label}</MenuItem>;
+      onSelect={k.props.onClick as ((e: React.SyntheticEvent) => void) | undefined}>
+      {k.props.label}{shows(k.props.badge) ? <>{' '}<span className="srp-sidebar__menu-badge">{k.props.badge}</span></> : null}
+    </MenuItem>;
   });
 }
 
@@ -223,7 +227,7 @@ function SidebarItemBaseRender({ ref, ...props }: ItemProps & React.RefAttribute
   }, [shut]);
   const rail = ctx.collapsed && ctx.depth === 0;
   // In the rail the badge is hidden on screen, like the label, and a dot on the icon says there is one.
-  const dot = rail && props.badge != null && props.badge !== false;
+  const dot = rail && shows(props.badge);
   // There the tooltip is the item's name (aria-labelledby replaces its text), so the badge is read as its
   // description: "Inbox", then "4".
   const badgeId = listId + '-badge';
@@ -237,7 +241,7 @@ function SidebarItemBaseRender({ ref, ...props }: ItemProps & React.RefAttribute
   const inner = (chevron: boolean) => <>
     {props.icon ? <span className="srp-sidebar__icon">{asIcon(props.icon)}{dot ? <span className="srp-sidebar__dot" aria-hidden="true" /> : null}</span> : null}
     <span className="srp-sidebar__label">{tipOk ? <TruncatedText>{text}</TruncatedText> : props.label}</span>
-    {props.badge != null ? <span className="srp-sidebar__badge" id={dot ? badgeId : undefined}>{props.badge}</span> : null}
+    {shows(props.badge) ? <span className="srp-sidebar__badge" id={dot ? badgeId : undefined}>{props.badge}</span> : null}
     {chevron && !rail ? <Icon icon={icons.ExpandMore} className="srp-sidebar__chevron" /> : null}
   </>;
   // An item with children is a button, not a link: its other attributes and handlers go to the button. Its events and
@@ -264,7 +268,7 @@ function SidebarItemBaseRender({ ref, ...props }: ItemProps & React.RefAttribute
       <li className="srp-sidebar__li" data-state={open ? 'open' : 'closed'}>
         <button type="button" {...btnProps} ref={ref as React.Ref<HTMLButtonElement>} className={cls} data-current={here} aria-expanded={open} aria-controls={listId} onClick={(e) => { if (props.onClick) props.onClick(e); if (!e.defaultPrevented) toggle(); }}>{inner(true)}</button>
         <SidebarContext.Provider value={{ collapsed: ctx.collapsed, depth: ctx.depth + 1 }}>
-          <ul ref={nested} id={listId} className="srp-sidebar__list srp-sidebar__list--nested" hidden={shut} inert={(!open && exit.leaving) || undefined} data-instant={exit.instant || undefined}>{kids}</ul>
+          <ul role="list" ref={nested} id={listId} className="srp-sidebar__list srp-sidebar__list--nested" hidden={shut} inert={(!open && exit.leaving) || undefined} data-instant={exit.instant || undefined}>{kids}</ul>
         </SidebarContext.Provider>
       </li>
     );

@@ -466,3 +466,14 @@ describe('Tooltip: Gemini, 24 December, BUG-010', () => {
     expect(onOpenChange).not.toHaveBeenCalled();
   });
 });
+
+describe('Tooltip: Gemini, 25 December (the kind of Sidebar BUG-009)', () => {
+  test('role="label" on an element with an aria-label leaves that name, and names one without', async () => {
+    await render(<>
+      <Tooltip content="Inbox" role="label"><button id="g-named" aria-label="Inbox, 4 unread">i</button></Tooltip>
+      <Tooltip content="Sent" role="label"><button id="g-bare">s</button></Tooltip>
+    </>);
+    const name = (id: string) => { const by = el(id).getAttribute('aria-labelledby'); return by ? document.getElementById(by)?.textContent : el(id).getAttribute('aria-label'); };
+    expect([name('g-named'), name('g-bare')]).toEqual(['Inbox, 4 unread', 'Sent']);
+  });
+});

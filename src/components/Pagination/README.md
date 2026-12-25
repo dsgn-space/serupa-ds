@@ -55,7 +55,7 @@ Drawn from the `PageSize` story.
   other labels.
 
 - With `total` and `pageSize`, a summary before the pages says which items show: "21–30 of 245", in the locale's digits and grouping ("1.001–1.010 dari 12.345" in id-ID). The pages sit at the end of the row, and wrap under the summary when both don't fit on one line. Change its words with the `itemsOf` label.
-- With `pageSizeOptions` (and `pageSize`), an "Items per page" select after the summary offers the sizes, in the locale's digits. Picking one calls `onPageSizeChange(size, page)` with the page that keeps the first item shown in view: page 5 at 10 a page starts with item 41, which is on page 2 at 25 a page. Set both; an uncontrolled `page` moves by itself. Change its label with the `perPage` label.
+- With `pageSizeOptions` (and `pageSize`), an "Items per page" select after the summary offers the sizes, in the locale's digits. Picking one calls `onPageSizeChange(size, { page })` with the page that keeps the first item shown in view: page 5 at 10 a page starts with item 41, which is on page 2 at 25 a page. Set both; an uncontrolled `page` moves by itself. Change its label with the `perPage` label.
 
 `paginationRange(page, count, siblings, boundaries)` returns the same list of pages and ellipses, for building your own.
 

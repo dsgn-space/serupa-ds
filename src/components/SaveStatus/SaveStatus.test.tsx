@@ -172,3 +172,51 @@ describe('saving ring', () => {
     expect(ring()!.outerHTML).toBe(document.querySelector('#ring-loader > [data-component="loader"]')!.outerHTML);
   });
 });
+
+describe('SaveStatus: Gemini, 25 December', () => {
+  const En = ({ children }: { children: React.ReactNode }) => <SerupaProvider locale="en-US">{children}</SerupaProvider>;
+  test('BUG-006: Try again taken away while it has focus leaves focus in the status', async () => {
+    const screen = await render(<En><SaveStatus id="g2" status="error" onRetry={() => {}} /></En>);
+    el('g2').querySelector('button')!.focus();
+    await screen.rerender(<En><SaveStatus id="g2" status="error" /></En>);
+    expect(el('g2').contains(document.activeElement)).toBe(true);
+  });
+  test('BUG-007: a new reason while it is still failing is said, and the same one only once', async () => {
+    const screen = await render(<En><SaveStatus id="g3" status="error" errorText="Offline" /></En>);
+    await expect.poll(() => announcerIdle() && saidAtOnce()).toBe('Offline');
+    await screen.rerender(<En><SaveStatus id="g3" status="error" errorText="Disk full" /></En>);
+    await expect.poll(() => announcerIdle() && saidAtOnce()).toBe('Disk full');
+  });
+  test('BUG-017: an empty errorText shows "Couldn’t save", as it is said', async () => {
+    await render(<En><SaveStatus id="g4" status="error" errorText="" /></En>);
+    await expect.poll(() => announcerIdle() && saidAtOnce()).toBe('Couldn’t save');
+    expect(el('g4').textContent).toBe('Couldn’t save');
+  });
+  function Retrying({ id, tabIndex }: { id: string; tabIndex?: number }) {
+    const [status, setStatus] = React.useState<'error' | 'saving'>('error');
+    return <En>
+      <SaveStatus id={id} tabIndex={tabIndex} status={status} onRetry={() => setStatus('saving')} />
+      <button type="button" id={id + '-fail'} onClick={() => setStatus('error')}>Fail</button>
+      <button type="button" id={id + '-after'}>After</button>
+    </En>;
+  }
+  test('BUG-016: the tabindex it adds goes once focus leaves, through Try again too', async () => {
+    await render(<Retrying id="g1" />);
+    el('g1').querySelector('button')!.focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => document.activeElement).toBe(el('g1'));
+    el('g1-fail').click();
+    await expect.poll(() => el('g1').dataset.state).toBe('error');
+    el('g1').querySelector('button')!.focus();
+    el('g1-after').focus();
+    expect(el('g1').hasAttribute('tabindex')).toBe(false);
+  });
+  test('BUG-018: a tabIndex you give stays', async () => {
+    await render(<Retrying id="g5" tabIndex={0} />);
+    el('g5').querySelector('button')!.focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => document.activeElement).toBe(el('g5'));
+    el('g5-after').focus();
+    expect(el('g5').getAttribute('tabindex')).toBe('0');
+  });
+});
