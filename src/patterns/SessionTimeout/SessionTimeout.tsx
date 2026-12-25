@@ -12,7 +12,6 @@ import { Alert } from '../../components/Alert/Alert';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
-import { useLatest } from '../../internal/cn';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
@@ -200,7 +199,6 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
   const sentRef = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => { if (outcome === 'sent') sentRef.current?.focus(); }, [outcome]);
   const sendingNow = React.useRef(false);
-  const latest = useLatest(draft);
   const send = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (sendingNow.current) return;
@@ -218,8 +216,9 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
     sendingNow.current = false; setSending(false);
     if (!ok) { setOutcome('failed'); return; }
     // What was typed while it sent is kept, on the screen and in the saved draft; only the words it sent are cleared.
-    const typed = latest.current;
-    if (typed.subject === draft.subject && typed.message === draft.message) { forget(saveKey); setDraft({ subject: '', message: '' }); }
+    const same = (d: Draft | null) => !!d && d.subject === draft.subject && d.message === draft.message;
+    if (same(load(saveKey))) forget(saveKey);
+    setDraft((typed) => (same(typed) ? { subject: '', message: '' } : typed));
     setOutcome('sent');
   };
   const type = (k: keyof Draft) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
