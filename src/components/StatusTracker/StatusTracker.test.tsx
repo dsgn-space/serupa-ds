@@ -328,3 +328,12 @@ describe('StatusTracker: quick keys', () => {
     await expect.poll(() => document.activeElement).toBe(bar(82));
   });
 });
+
+describe('StatusTracker: the summary\'s counts', () => {
+  test('a long history writes its day count with the language\'s grouping, in English and Indonesian', async () => {
+    const { rerender } = await render(<SerupaProvider locale="en-US"><StatusTracker label="API" days={sampleDays(1200)} /></SerupaProvider>);
+    expect(document.querySelector('[data-component="status-tracker"] p')!.textContent).toContain('over 1,200 days');
+    await rerender(<SerupaProvider locale="id-ID" labels={idLabels}><StatusTracker label="API" days={sampleDays(1200)} /></SerupaProvider>);
+    expect(document.querySelector('[data-component="status-tracker"] p')!.textContent).toContain('selama 1.200 hari');
+  });
+});
