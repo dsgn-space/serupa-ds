@@ -148,7 +148,8 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
     later(next ? focusId(`edit-${next.id}`) : () => heading.current?.focus());
     toast.undo({
       title: `Removed ${a.label}`,
-      commit: () => onRemove?.(a.id),
+      // Gone for good: out of the list, and no longer hidden, so a reload that still has it (the remove failed) shows it.
+      commit: () => { onRemove?.(a.id); setList((l) => l.filter((x) => x.id !== a.id)); setGone((g) => { const n = new Set(g); n.delete(a.id); return n; }); },
       onUndo: () => { setGone((g) => { const n = new Set(g); n.delete(a.id); return n; }); later(focusId(`remove-${a.id}`)); },
     });
   };

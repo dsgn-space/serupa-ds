@@ -443,3 +443,11 @@ describe('Pagination: Gemini, 24 December (2)', () => {
     });
   });
 });
+
+describe('Pagination: Gemini, 25 December (the kind of Breadcrumb AUD-003)', () => {
+  test('its list keeps role="list", as its markers are off (Safari drops a list\'s role then)', async () => {
+    await render(<Pagination id="g-p" count={5} />);
+    const l = document.querySelector('#g-p ul')!;
+    expect([getComputedStyle(l).listStyleType, l.getAttribute('role')]).toEqual(['none', 'list']);
+  });
+});

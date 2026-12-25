@@ -5,7 +5,7 @@ A small panel next to its trigger for content people interact with: a short form
 **Also called:** floating panel, dropdown panel.
 
 ```jsx
-import { Popover, Button, Field, Input } from '@diki-stwn/serupa-ds';
+import { Popover, Button, Field, IconButton, Input } from '@diki-stwn/serupa-ds';
 
 <Popover title="Share" trigger={<Button variant="outline" startIcon="share">Share</Button>}>
   {(close) => (
@@ -43,7 +43,7 @@ Drawn from the `Playground` story, opened.
 
 ## Usage
 
-- The trigger is one element that passes its ref and props on to a DOM element: a Button, IconButton or link, or your own component written with `React.forwardRef` (or the `ref` prop in React 19) that spreads what it gets. A text, several elements or a Fragment throws an error that names the component, and a trigger that drops its ref warns once in the console ("Serupa: Menu's trigger doesn't forward its ref to an element.").
+- The trigger is one element that passes its ref and props on to a DOM element: a Button, IconButton or link, or your own component written with `React.forwardRef` (or the `ref` prop in React 19) that spreads what it gets. A text, several elements or a Fragment throws an error that names the component, and a trigger that drops its ref warns once in the console ("Serupa: Popover's trigger doesn't forward its ref to an element.").
 - Keep it small: a few fields or a short paragraph. If it needs scrolling, use a [Drawer](../Drawer/README.md) or a [Dialog](../Dialog/README.md).
 - Give it a `title`, or an `aria-label` when there's none, so it has a name.
 - Keep it outside any `<form>`. The panel renders where it's placed, so inside a form its own form nests in the page's (Enter reloads the page) and Enter in its field submits the page's form. Place it after the form; a field that belongs to the page's form can say so with the `form` attribute. In development it warns (`overlay-in-form`).
@@ -89,7 +89,7 @@ Drawn from the `Playground` story, opened.
 | `open`, `onOpenChange` | boolean, function | none | Open it yourself (controlled). onOpenChange(open, { reason }) says why: `'trigger'`, `'escape'`, `'outside'`, `'blur'` or `'close'` |
 | `defaultOpen` | boolean | `false` | Open at first (uncontrolled) |
 | `aria-label` | string | none | Its name when there's no title |
-| `sheet` | `true` \| `'mobile'` | none | Show it as a sheet along the foot of the screen, the screen's width: `true` always, `'mobile'` under 640px. On the server, a `'mobile'` one is next to its trigger until the screen is known |
+| `sheet` | boolean \| `'mobile'` | none | Show it as a sheet along the foot of the screen, the screen's width: `true` always, `'mobile'` under 640px. On the server, a `'mobile'` one is next to its trigger until the screen is known |
 | `initialFocus` | `'first'` \| `'panel'` \| ref | `'first'` | Focus the first control inside that can take it (not a hidden one, or one in a disabled fieldset), the panel itself (for text only), or the element a ref points at inside, as on Dialog |
 | `finalFocus` | ref | none | Where focus goes when Escape or `close()` closes it: that element while it's on the page, else the trigger, as on Dialog |
 | `className`, `style`, other HTML attributes and a ref | | | Go to the panel, which has `data-component="popover"` and `data-side`: `data-testid`, an `id`, other `aria-*` and a ref reach it, as on Radix's and React Aria's popover content. Its `onKeyDown` runs first and can call `preventDefault()` to keep Escape from closing it |

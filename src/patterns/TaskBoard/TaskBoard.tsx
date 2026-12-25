@@ -149,7 +149,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
       setColumns((now) => now.map((c) => (c.id === sent.column ? { ...c, items: [...c.items, task] } : c)));
       if (asked.current === mine) setAdding(false);
       toast({ title: `Added “${kept}” to ${columns.find((c) => c.id === sent.column)?.title ?? ''}`, tone: 'success' });
-    }, () => setAddFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
+    }, () => { if (asked.current === mine) setAddFailed(true); }).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   const card = (t: BoardTask) => (

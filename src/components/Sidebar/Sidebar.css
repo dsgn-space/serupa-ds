@@ -84,6 +84,7 @@
 .srp-sidebar__icon .srp-icon { font-size: var(--sidebar-icon-size, var(--spacing-5)); }
 .srp-sidebar__label { flex: auto; min-width: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .srp-sidebar__badge { display: inline-flex; flex-shrink: 0; }
+.srp-sidebar__menu-badge { display: inline-flex; flex-shrink: 0; margin-inline-start: auto; padding-inline-start: var(--spacing-3); }   /* a group's item in the rail's menu keeps its badge, at the end */
 .srp-sidebar__chevron.srp-icon { --srp-sidebar-turn: 180deg; flex-shrink: 0; font-size: var(--spacing-4); transition: rotate var(--motion-change-md) var(--ease-move); }
 .srp-sidebar__li[data-state="open"] > .srp-sidebar__item .srp-sidebar__chevron { rotate: var(--srp-sidebar-turn); }
 /* collapsed: icons only, centered; labels stay for screen readers */

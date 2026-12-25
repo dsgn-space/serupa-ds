@@ -149,6 +149,7 @@ function NavbarRender({ ref, ...props }: NavbarProps & React.RefAttributes<HTMLE
   const [fold, setFold] = React.useState(false);
   const need = React.useRef(0);
   const linkCount = links.length;
+  const counted = React.useRef(linkCount);
   useIsoLayoutEffect(() => {
     const h = bar.current, inner = h && h.firstElementChild as HTMLElement | null;
     if (!wide || !linkCount || !inner) { setFold(false); return; }
@@ -156,6 +157,10 @@ function NavbarRender({ ref, ...props }: NavbarProps & React.RefAttributes<HTMLE
     // The effect runs again after each fold and unfold, so a local copy is as new as the state.
     let now = fold;
     const set = (to: boolean) => { now = to; setFold(to); };
+    // Fewer links than when it folded: the width it remembered was for all of them, so it measures again unfolded.
+    const fewer = linkCount < counted.current;
+    counted.current = linkCount;
+    if (now && fewer) { set(false); return; }
     const check = () => {
       const row = nav && nav.firstElementChild as HTMLElement | null, over = nav && row ? row.scrollWidth - nav.clientWidth : 0;
       if (!now) { if (over > 0.5) { need.current = inner.clientWidth + over; set(true); } }
@@ -173,7 +178,7 @@ function NavbarRender({ ref, ...props }: NavbarProps & React.RefAttributes<HTMLE
   const folded = !wide || fold;
   // closes when the links unfold (the screen grows past the breakpoint, or they fit again), so it isn't open the next time
   // they fold; in this render, not an effect after
-  if (!folded && open) setOpen(false);
+  if ((!folded || !hasLinks) && open) setOpen(false);   // nor with no links left: no menu button to close it with
   // Back on a phone closes the open menu, as Escape in it does, with focus back on the menu button unless it had gone
   // somewhere else on the page.
   useCloseWatcher(open, () => {
@@ -213,7 +218,7 @@ function NavbarRender({ ref, ...props }: NavbarProps & React.RefAttributes<HTMLE
   const nav = hasLinks ? (
     <nav ref={panel} id={id} aria-label={props['aria-label'] || sds.labels.mainNavigation} className={cn('srp-navbar__nav', leaving && 'srp-navbar__nav--leaving')} inert={leaving || undefined}
       onTransitionEnd={(e) => { if (e.target === e.currentTarget && e.propertyName === 'opacity' && !open) setLeaving(false); }}>
-      <ul className="srp-navbar__links">{links.map((c, i) => <li key={React.isValidElement(c) && c.key != null ? c.key : i}>{c}</li>)}</ul>
+      <ul role="list" className="srp-navbar__links">{links.map((c, i) => <li key={React.isValidElement(c) && c.key != null ? c.key : i}>{c}</li>)}</ul>
     </nav>
   ) : null;
   const mergedRef = useMergedRef(ref, (n) => { bar.current = n; });
@@ -346,7 +351,9 @@ function NavbarMenuLinkBaseRender({ ref, ...props }: NavbarMenuLinkProps & React
   const has = props.description != null && props.description !== false && props.description !== '';
   const Tag = (props.as || config.link);   // JSX, as NavbarLink
   return <Tag {...rest} ref={ref} aria-current={props.current ? 'page' : undefined}
-    aria-labelledby={has ? id + '-name' : undefined} aria-describedby={has ? id + '-desc' : undefined}
+    // A name or description the app gives stays: its own name wins, and its description is read with this one.
+    aria-labelledby={rest['aria-labelledby'] ?? (has && rest['aria-label'] == null ? id + '-name' : undefined)}
+    aria-describedby={cn(rest['aria-describedby'], has && id + '-desc') || undefined}
     className={cn('srp-navbar__menu-link', props.current && 'srp-navbar__menu-link--active', props.className)} data-current={props.current ? '' : undefined}
     onClick={(e: React.MouseEvent<HTMLAnchorElement>) => { if (props.onClick) props.onClick(e); if (ctx) ctx.close(); }}>
     <span id={id + '-name'} className="srp-navbar__menu-name">{props.children}</span>

@@ -5,7 +5,7 @@ A short hint about one element, shown while it's hovered or focused: what an ico
 **Also called:** hint, info tooltip.
 
 ```jsx
-import { Tooltip, IconButton, Button } from '@diki-stwn/serupa-ds';
+import { Tooltip, Icon, IconButton, Button } from '@diki-stwn/serupa-ds';
 
 <Tooltip content="Download as PDF">
   <IconButton icon="download" label="Download" />
@@ -35,7 +35,7 @@ import { Tooltip, IconButton, Button } from '@diki-stwn/serupa-ds';
 
 ## Usage
 
-- The trigger is one element that passes its ref and props on to a DOM element: a Button, IconButton or link, or your own component written with `React.forwardRef` (or the `ref` prop in React 19) that spreads what it gets. A text, several elements or a Fragment throws an error that names the component, and a trigger that drops its ref warns once in the console ("Serupa: Menu's trigger doesn't forward its ref to an element.").
+- The trigger is one element that passes its ref and props on to a DOM element: a Button, IconButton or link, or your own component written with `React.forwardRef` (or the `ref` prop in React 19) that spreads what it gets. A text, several elements or a Fragment throws an error that names the component, and a trigger that drops its ref warns once in the console ("Serupa: Tooltip's trigger doesn't forward its ref to an element.").
 - Keep `content` to a short line of text, a few words where you can.
 - A label in the element cut with an ellipsis (a long Button label in a narrow column) shows in full on its own line over `content`, since the tooltip takes the place of the title the Button would give it. Screen readers don't hear it twice: that line is hidden from them, as it is already the element's name. With `role="label"` the content is the name, so it isn't added.
 - Use `role="label"` only when the tooltip is the element's only name; otherwise keep the default, which adds to the element's own name.
@@ -73,7 +73,7 @@ import { Tooltip, IconButton, Button } from '@diki-stwn/serupa-ds';
 | `children` | one element | required | Something that takes focus: a Button, IconButton or link. It gets the events and the `aria-` wiring, and keeps its own handlers and ref |
 | `placement` | `'top'` \| `'bottom'` \| `'left'` \| `'right'`, each with `-start` or `-end` | `'top'` | Where it goes. It flips to the other side when there's no room and slides to stay on screen |
 | `openDelay` | number | `400` | Milliseconds the pointer rests before it shows. Keyboard focus shows it at once, and so does the pointer while another tooltip is open or closed less than 300ms ago (the warm-up) |
-| `role` | `'description'` \| `'label'` | `'description'` | Adds to the element's name (`aria-describedby`), or is its name (`aria-labelledby`) |
+| `role` | `'description'` \| `'label'` | `'description'` | Adds to the element's name (`aria-describedby`), or is its name (`aria-labelledby`). An `aria-label` on the element that says something else stays its name |
 | `open`, `onOpenChange` | boolean, function | | Control it yourself. onOpenChange(open, { reason }) says why: `'hover'`, `'focus'`, `'blur'`, `'trigger'` (a press on the element), `'escape'` or `'outside'` |
 | `defaultOpen` | boolean | `false` | Shown at first, without controlling it |
 | `disabled` | boolean | `false` | Never shows |

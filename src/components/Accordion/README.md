@@ -26,7 +26,7 @@ import { Accordion, AccordionItem } from '@diki-stwn/serupa-ds';
 
 ## When not to use
 
-- Content everyone needs to read, or compare across sections: show it on the page under [Heading](../Heading/README.md)s instead.
+- Content everyone needs to read, or compare across sections: show it on the page under [Headings](../Heading/README.md) instead.
 - Views of the same thing that people switch between: use [Tabs](../Tabs/README.md) instead.
 - Steps people go through in order: use [Stepper](../Stepper/README.md) instead.
 - One piece of content that shows and hides on its own: the native `<details>` and `<summary>` do that.

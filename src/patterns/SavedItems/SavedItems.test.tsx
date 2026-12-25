@@ -2,6 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
+import { SerupaProvider } from '../../internal/provider';
 import { SavedItems, savedChange, sortSaved, type SavedItem } from './SavedItems';
 
 const active = () => document.activeElement as HTMLElement;
@@ -47,7 +48,7 @@ describe('Patterns/Saved items', () => {
 
   test('Remove takes it out at once, focus moves on, Undo brings it back; closing commits it', async () => {
     const onRemove = vi.fn();
-    const screen = await render(<SavedItems items={items} onRemove={onRemove} />);
+    const screen = await render(<SerupaProvider locale="en-US"><SavedItems items={items} onRemove={onRemove} /></SerupaProvider>);
     await screen.getByRole('button', { name: 'Remove: Linen shirt' }).click();
     await expect.poll(names).toEqual(['Tote bag', 'Pour-over set']);
     await expect.poll(() => active().id).toBe('remove-b');
@@ -120,5 +121,21 @@ describe('SavedItems: a second press before the first send settles sends nothing
     await expect.poll(() => onMoveToCart.mock.calls.length).toBe(1);
     await new Promise((r) => setTimeout(r, 50));
     expect(onMoveToCart).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('SavedItems: Gemini, 25 December (the kind of AddressBook AUD-002)', () => {
+  test('an item removed for good comes back if a reload still has it (its remove failed)', async () => {
+    const onRemove = vi.fn();
+    const first = items[0]!;
+    const shown = () => names().includes(first.name);
+    const screen = await render(<SerupaProvider locale="en-US"><SavedItems items={items} onRemove={onRemove} /></SerupaProvider>);
+    await screen.getByRole('button', { name: `Remove: ${first.name}` }).click();
+    await expect.poll(shown).toBe(false);
+    (toastOf(`Removed ${first.name}`).querySelector('button[aria-label="Dismiss"]') as HTMLButtonElement).click();
+    await expect.poll(() => onRemove.mock.calls).toEqual([[first.id]]);
+    await screen.rerender(<SerupaProvider locale="en-US"><SavedItems items={items} onRemove={onRemove} loading /></SerupaProvider>);
+    await screen.rerender(<SerupaProvider locale="en-US"><SavedItems items={items} onRemove={onRemove} loading={false} /></SerupaProvider>);
+    await expect.poll(shown).toBe(true);
   });
 });

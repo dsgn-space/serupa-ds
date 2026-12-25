@@ -191,7 +191,7 @@ function PaginationRender({ ref, ...props }: PaginationProps & React.RefAttribut
       {summary != null ? <p className="srp-pagination__summary">{summary}</p> : null}
       {sizes ? <span className="srp-pagination__page-size"><label htmlFor={sizeId}>{sds.labels.perPage}</label>
         <Select id={sizeId} size={size} value={String(per)} onChange={resize} options={(sizes.indexOf(per) < 0 ? sizes.concat(per).sort((a, b) => a - b) : sizes).map((n) => ({ value: String(n), label: displayNumber(n, locale) }))} /></span> : null}
-      <ul className="srp-pagination__list" ref={list} onClickCapture={onArrow}>
+      <ul role="list" className="srp-pagination__list" ref={list} onClickCapture={onArrow}>
         {arrow('prev')}
         {paginationRange(page, count, Math.max(siblings - cut, 0), Math.max(boundaries - Math.max(cut - siblings, 0), 0)).map((e) => typeof e === 'number'
           ? <li key={e}>{item(e, displayNumber(e, locale), { 'aria-label': said(e), 'aria-current': e === page ? 'page' : undefined }, false, e === page ? 'srp-pagination__item--current' : '')}</li>

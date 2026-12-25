@@ -699,9 +699,57 @@ describe('Navbar in print', () => {
     await render(<Main />);
     await commands.printMedia(true);
     try {
-      const inner = q('#nav .srp-navbar__inner'), links = q('#nav .srp-navbar__links');
+      const inner = q('#nav .srp-navbar__inner'), links = q('#nav ul');
       expect([getComputedStyle(inner).flexWrap, getComputedStyle(links).flexWrap, getComputedStyle(q('#nav .srp-navbar__nav')).flexBasis]).toEqual(['wrap', 'wrap', '0px']);
     } finally { await commands.printMedia(false); }
-    expect(getComputedStyle(q('#nav .srp-navbar__links')).flexWrap).toBe('nowrap');
+    expect(getComputedStyle(q('#nav ul')).flexWrap).toBe('nowrap');
+  });
+});
+
+describe('Navbar: Gemini, 25 December', () => {
+  test('BUG-001: links taken away while folded on a wide screen unfold it once the rest fit', async () => {
+    const Dynamic = ({ count }: { count: number }) => (
+      <Navbar id="nav" brand="Brand" actions={<Button>Sign in</Button>}>
+        {Array.from({ length: count }, (_, i) => <NavbarLink key={i} href={`#l${i}`}>{`Long navigation link ${i + 1}`}</NavbarLink>)}
+      </Navbar>
+    );
+    await resize(900);
+    const screen = await render(<Dynamic count={8} />);
+    await expect.poll(() => q('#nav').hasAttribute('data-fold')).toBe(true);
+    await screen.rerender(<Dynamic count={1} />);
+    await expect.poll(() => q('#nav').hasAttribute('data-fold')).toBe(false);
+  });
+  test('BUG-014: all links taken away while the small-screen menu is open closes it', async () => {
+    const Nav = ({ links }: { links: boolean }) => <Navbar id="nav" brand="Brand">{links ? <NavbarLink href="#home">Home</NavbarLink> : null}</Navbar>;
+    await resize(500);
+    const screen = await render(<Nav links />);
+    await userEvent.click(toggle());
+    await expect.poll(() => q('#nav').dataset.state).toBe('open');
+    await screen.rerender(<Nav links={false} />);
+    await expect.poll(() => q('#nav').dataset.state).toBe('closed');
+  });
+  test('BUG-002: a NavbarMenuLink keeps the aria-describedby and the name it is given', async () => {
+    await resize(1100);
+    await render(<>
+      <span id="extra-info">Beta feature</span>
+      <Navbar id="nav" brand="Brand">
+        <NavbarMenu label="Products">
+          <NavbarMenuLink id="g-d" href="#dash" description="Live metrics" aria-describedby="extra-info">Dashboards</NavbarMenuLink>
+          <NavbarMenuLink id="g-r" href="#rep" description="Weekly" aria-label="Reports, new">Reports</NavbarMenuLink>
+        </NavbarMenu>
+      </Navbar>
+    </>);
+    await userEvent.click(q('.srp-navbar__menu-button'));
+    const ids = (q('#g-d').getAttribute('aria-describedby') || '').split(/\s+/);
+    expect([ids.length, ids[0]]).toEqual([2, 'extra-info']);
+    expect([q('#g-r').getAttribute('aria-labelledby'), q('#g-r').getAttribute('aria-label')]).toEqual([null, 'Reports, new']);
+  });
+});
+
+describe('Navbar list: Gemini, 25 December (the kind of Breadcrumb AUD-003)', () => {
+  test('its list keeps role="list", as its markers are off (Safari drops a list\'s role then)', async () => {
+    await render(<Navbar id="nav" brand="Brand"><NavbarLink href="#a">A</NavbarLink></Navbar>);
+    const l = document.querySelector('#nav ul')!;
+    expect([getComputedStyle(l).listStyleType, l.getAttribute('role')]).toEqual(['none', 'list']);
   });
 });

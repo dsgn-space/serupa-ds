@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { useControllable } from '../../internal/controllable';
-import { cn, domId, useIsoLayoutEffect, useMergedRef } from '../../internal/cn';
+import { cn, domId, useIsoLayoutEffect, useMergedRef, hasContent } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { announce } from '../../internal/announce';
 import { FieldContext } from '../../internal/field';
@@ -312,7 +312,7 @@ function MentionInputRender({ ref, ...props }: MentionInputProps & React.RefAttr
               <Avatar size="xs" name={o.label} src={o.avatar} alt="" />
               <span className="srp-mention-input__text">
                 <span>{o.label}</span>
-                {o.description != null ? <span className="srp-mention-input__description">{o.description}</span> : null}
+                {hasContent(o.description) ? <span className="srp-mention-input__description">{o.description}</span> : null}
               </span>
             </div>
           )) : null}

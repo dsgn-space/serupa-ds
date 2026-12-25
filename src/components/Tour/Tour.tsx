@@ -185,7 +185,8 @@ function TourRender({ ref, ...props }: TourProps & React.RefAttributes<HTMLDivEl
   const H = ('h' + ([2, 3, 4, 5, 6].indexOf(props.headingLevel as number) >= 0 ? props.headingLevel : 2)) as 'h2';
   return (
     <div {...omit(props, OWN)} ref={mergedRef} id={id} role="dialog" tabIndex={-1} {...{ popover: 'manual' }}
-      hidden={!open || undefined} inert={!open || undefined} aria-labelledby={id + '-title'} aria-describedby={text ? id + '-text' : undefined}
+      hidden={!open || undefined} inert={!open || undefined} aria-labelledby={props['aria-labelledby'] ?? (props['aria-label'] == null ? id + '-title' : undefined)}
+      aria-describedby={cn(props['aria-describedby'], text && id + '-text') || undefined}
       className={cn('srp-tour', !target && 'srp-tour--center', props.className)} data-component="tour" data-state={open ? 'open' : 'closed'} data-instant={exit.instant ? '' : undefined}>
       {open || exit.leaving ? <>
         <div className="srp-tour__head">

@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { createPortal } from 'react-dom';
-import { cn, oneOf, useIsoLayoutEffect, useMergedRef } from '../../internal/cn';
+import { cn, oneOf, useIsoLayoutEffect, useMergedRef, hasContent } from '../../internal/cn';
 import { reducedMotion } from '../../internal/mediaList';
 import { toMs } from '../../internal/cssTime';
 import { announce, ensureAnnouncer } from '../../internal/announce';
@@ -51,16 +51,20 @@ interface Item extends ToastOptions { id: string; tone: ToastTone; count: number
 type Listener = (items: Item[]) => void;
 // The toast queue, kept once per page (pageShared): toast() from a second copy of the package on the page (two
 // versions, or two apps built apart) shows in the same Toaster, and the newest Toaster of either copy shows them all.
-// Beside it, what the mounted Toaster sets (hint: the F8 hint, said once; repeated: how a repeat count is said;
-// undoWord: the Undo button's word, "" before one mounts), the timers of repeats, NotificationCenter's
+// Beside it, what each mounted Toaster sets (words: the F8 hint, said once; how a repeat count is said; the Undo
+// button's word), the timers of repeats, NotificationCenter's
 // useToastHistory hooks (watchers, told of each toast as it's shown, replaced or repeated) and what an undo toast does
 // when it closes without Undo (onClose: toast.undo's commit, by id) or when Undo is chosen (undos: its onUndo, by id,
 // for Ctrl+Z or ⌘Z).
 // module state: the browser's toast queue. toast() is for event handlers, and a Toaster starts empty on a server (its
 // list fills from the queue after mounting), so a toast() called during a server render never reaches another request's HTML.
+// Each mounted Toaster's words, oldest first: the newest one shows the toasts, so its words are the ones used, and
+// when it goes the one before it takes over with its own (Gemini, 25 December, BUG-012).
+interface ToasterWords { hint: string; repeated: ((count: number) => string) | null; undoWord: string }
+const words = (): ToasterWords | undefined => page.words[page.words.length - 1];
 const page = /* @__PURE__ */ pageShared('toast@1', () => ({
   items: [] as Item[], listeners: new Set<Listener>(), next: 0,
-  hint: '', hinted: false, repeated: null as ((count: number) => string) | null, undoWord: '',
+  hinted: false, words: [] as ToasterWords[],
   repeatTimers: new Map<string, ReturnType<typeof setTimeout>>(),
   watchers: new Set<(t: ShownToast) => void>(),
   onClose: new Map<string, () => void>(),
@@ -104,7 +108,8 @@ function show(options: ToastOptions | string): string {
     page.repeatTimers.set(rid, setTimeout(() => {
       page.repeatTimers.delete(rid);
       const now = page.items.find((x) => x.id === rid), say = now ? said(now) : '';
-      if (now && say && page.repeated) announce(say + '. ' + page.repeated(now.count) + '.', { assertive: now.tone === 'danger' });
+      const again = words()?.repeated;
+      if (now && say && again) announce(say + '. ' + again(now.count) + '.', { assertive: now.tone === 'danger' });
     }, repeatQuiet));
     return rid;
   }
@@ -118,7 +123,8 @@ function show(options: ToastOptions | string): string {
   emit();
   tell(item);
   let say = said(o);
-  if (say && o.action && page.hint && !page.hinted) { say += '. ' + page.hint; page.hinted = true; }
+  const hint = words()?.hint;
+  if (say && o.action && hint && !page.hinted) { say += '. ' + hint; page.hinted = true; }
   if (say) announce(say, { assertive: item.tone === 'danger' });   // an error interrupts; the rest wait their turn
   return id;
 }
@@ -158,7 +164,7 @@ function promise<T>(work: Promise<T> | (() => Promise<T>), messages: ToastPromis
       if (tone === 'success') settle(messages.error, thrown, 'danger'); else dismiss(id);
       return;
     }
-    show(Object.assign({ tone: tone }, o, { id: id }));
+    show(Object.assign({}, o, { tone: o.tone ?? tone, id: id }));   // tone: undefined keeps the default, as leaving it out does
   };
   p.then((v) => settle(messages.success, v, 'success'), (e: unknown) => settle(messages.error, e, 'danger'));
   return p;
@@ -187,7 +193,8 @@ function undo(options: ToastUndoOptions): string {
   let settled = false;
   // Leaving commits, since the page may never come back. If it does come back from the back/forward cache, the
   // toast is still there but its Undo can no longer undo anything, so it goes (FEC5).
-  const returned = (e: PageTransitionEvent) => { window.removeEventListener('pageshow', returned); if (e.persisted) dismiss(id); };
+  // Only this toast: one that took its id meanwhile is another action, with its own Undo.
+  const returned = (e: PageTransitionEvent) => { window.removeEventListener('pageshow', returned); if (e.persisted && item && page.items.includes(item)) dismiss(id); };
   const once = (f?: () => void, leaving?: boolean) => () => {
     if (settled) return;
     settled = true;
@@ -197,7 +204,8 @@ function undo(options: ToastUndoOptions): string {
     if (f) f();
   };
   const keep = once(commit), back = once(onUndo), left = once(commit, true);
-  const id = show(Object.assign({}, rest, { action: { label: undoLabel || page.undoWord || ownWords.undo, onClick: back } }));
+  const id = show(Object.assign({}, rest, { action: { label: undoLabel || words()?.undoWord || ownWords.undo, onClick: back } }));
+  const item = page.items.find((x) => x.id === id);
   page.onClose.set(id, keep);
   page.undos.set(id, back);
   window.addEventListener('pagehide', left);
@@ -272,11 +280,20 @@ function ToasterRender({ ref, ...props }: ToasterProps & React.RefAttributes<HTM
   // The F8 hint is set once the Toaster is in the page, not while rendering, and goes with it: with no Toaster, F8
   // does nothing, so a toast doesn't mention it.
   const shortcut = sds.labels.toastShortcut(HOTKEY);
-  React.useEffect(() => { page.hint = shortcut; return () => { page.hint = ''; }; }, [shortcut]);
   const times = sds.labels.toastRepeated, locale = useLocale();
-  React.useEffect(() => { page.repeated = (n) => times(n, displayNumber(n, locale)); return () => { page.repeated = null; }; }, [times, locale]);
   const undoText = sds.labels.undo;
-  React.useEffect(() => { page.undoWord = undoText; return () => { page.undoWord = ''; }; }, [undoText]);
+  const mine = React.useRef<ToasterWords | null>(null);
+  React.useEffect(() => {
+    const w: ToasterWords = { hint: '', repeated: null, undoWord: '' };
+    mine.current = w;
+    page.words = page.words.concat(w);
+    return () => { page.words = page.words.filter((x) => x !== w); mine.current = null; };
+  }, []);
+  React.useEffect(() => {
+    const w = mine.current;
+    if (!w) return;
+    w.hint = shortcut; w.repeated = (n) => times(n, displayNumber(n, locale)); w.undoWord = undoText;
+  }, [shortcut, times, locale, undoText]);
   const back = React.useRef<HTMLElement | null>(null);
   React.useEffect(() => {
     const away = () => { const b = back.current; back.current = null; if (b && b.isConnected) b.focus(); };
@@ -294,8 +311,10 @@ function ToasterRender({ ref, ...props }: ToasterProps & React.RefAttributes<HTM
         const id = ids[pos.startsWith('top') ? 0 : ids.length - 1];
         if (id == null) return;
         e.preventDefault();
+        // As its Undo button: a toast that onUndo put in its place, under the same id, stays.
+        const was = page.items.find((x) => x.id === id);
         page.undos.get(id)!();
-        dismiss(id);
+        if (!was || page.items.includes(was)) dismiss(id);
         return;
       }
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -348,6 +367,9 @@ function ToasterRender({ ref, ...props }: ToasterProps & React.RefAttributes<HTM
   // push the stack past the screen's edge.
   // On a short screen (a phone in landscape) fewer fit: room is how many do, found below; a new size tries all again.
   const [room, setRoom] = React.useState(Infinity);
+  // A toast going makes room: all may fit again (a tall one closed), so all are tried again, as after a resize.
+  const [had, setHad] = React.useState(list.length);
+  if (had !== list.length) { setHad(list.length); if (list.length < had && room !== Infinity) setRoom(Infinity); }
   React.useEffect(() => {
     const all = () => setRoom(Infinity);
     window.addEventListener('resize', all);
@@ -607,14 +629,14 @@ function ToastView(props: { item: Item; leaving: false | 'closed' | 'queued'; in
   const actionBelow = !!t.action && t.action.label.length > 12;
   return (
     <li ref={self} tabIndex={-1} className={cn('srp-toast', 'srp-toast--' + t.tone)} data-tone={t.tone} data-toast={t.id} data-action={actionBelow ? 'below' : undefined}
-      data-leaving={leaving ? (leaving === 'queued' ? 'queued' : '') : undefined} data-instant={props.instant ? '' : undefined} inert={leaving ? true : undefined} aria-labelledby={titleId} aria-describedby={t.description != null ? descId : undefined}
+      data-leaving={leaving ? (leaving === 'queued' ? 'queued' : '') : undefined} data-instant={props.instant ? '' : undefined} inert={leaving ? true : undefined} aria-labelledby={titleId} aria-describedby={hasContent(t.description) ? descId : undefined}
       onPointerDown={onSwipeDown} onPointerMove={onSwipeMove} onPointerUp={onSwipeEnd} onPointerCancel={onSwipeEnd}
       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
       {icon ? <span className="srp-toast__icon" aria-hidden="true"><Icon icon={icon} /></span> : null}
       <div className="srp-toast__content">
         <p className="srp-toast__title" id={titleId}>{t.title}{t.count > 1 ? <span className="srp-toast__count"><span aria-hidden="true">{'×' + displayNumber(t.count, locale, { useGrouping: false })}</span><span className="srp-visually-hidden">{', ' + sds.labels.toastRepeated(t.count, displayNumber(t.count, locale))}</span></span> : null}</p>
-        {t.description != null ? <p className="srp-toast__description" id={descId}>{t.description}</p> : null}
+        {hasContent(t.description) ? <p className="srp-toast__description" id={descId}>{t.description}</p> : null}
       </div>
       {t.action ? <Button className="srp-toast__action" size="sm" variant="outline" onClick={() => { t.action!.onClick(); if (page.items.includes(t)) toast.dismiss(t.id); }}>{t.action.label}</Button> : null}
       <IconButton className="srp-toast__close" icon={icons.Close} label={props.dismissLabel} aria-describedby={titleId} size="sm" hideTitle onClick={() => toast.dismiss(t.id)} />

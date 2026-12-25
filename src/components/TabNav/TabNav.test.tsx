@@ -150,3 +150,11 @@ describe('TabNav with router links (bug hunt C32)', () => {
     await expect.poll(() => list.scrollLeft > 0).toBe(true);
   });
 });
+
+describe('TabNav: Gemini, 25 December (the kind of Breadcrumb AUD-003)', () => {
+  test('its list keeps role="list", as its markers are off (Safari drops a list\'s role then)', async () => {
+    await render(<Nav id="g-n" />);
+    const l = document.querySelector('#g-n ul')!;
+    expect([getComputedStyle(l).listStyleType, l.getAttribute('role')]).toEqual(['none', 'list']);
+  });
+});

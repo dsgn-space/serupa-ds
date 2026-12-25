@@ -311,3 +311,12 @@ describe('Tour: the 19 December bug hunt', () => {
     expect(document.getElementById('t-text')).toBeNull();
   });
 });
+
+describe('Tour: Gemini, 25 December (the kind of Navbar BUG-002)', () => {
+  test('the panel keeps the name and the description it is given, beside its own text', async () => {
+    await render(<><span id="g-more">Takes a minute</span><Page open aria-label="Getting started" aria-describedby="g-more" /></>);
+    await expect.poll(() => el('t').hidden).toBe(false);
+    const by = (el('t').getAttribute('aria-describedby') || '').split(/\s+/);
+    expect([el('t').getAttribute('aria-label'), el('t').getAttribute('aria-labelledby'), by.length, by[0]]).toEqual(['Getting started', null, 2, 'g-more']);
+  });
+});
