@@ -479,3 +479,12 @@ describe('CommandPalette', () => {
     } finally { await page.viewport(900, 700); }
   });
 });
+
+describe('hunt s2', () => {
+  test('hunt: a label with a word that starts with the query ranks above one that only has it inside a word', async () => {
+    const pages = ['Offset', 'Asset settings'].map((label) => ({ id: label, label }));
+    await render(<CommandPalette defaultOpen commands={pages} />);
+    await userEvent.type(field(), 'set');
+    expect(labels()).toEqual(['Asset settings', 'Offset']);
+  });
+});

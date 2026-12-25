@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { cn, oneOf, omit } from '../../internal/cn';
+import { cn, hasContent, oneOf, omit } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { SkipLink } from '../SkipLink/SkipLink';
 
@@ -36,10 +36,10 @@ function AppShellRender({ ref, ...props }: AppShellProps & React.RefAttributes<H
     <div {...rest} ref={ref} data-component="app-shell" className={cn('srp-app-shell', props.background === 'muted' && 'srp-app-shell--muted', props.className)}>
       {props.skipLink === false ? null : <SkipLink target={mainId} />}
       {props.header}
-      {props.sidebar == null ? null : <div className={'srp-app-shell__side srp-app-shell__side--from-' + from}>{props.sidebar}</div>}
+      {!hasContent(props.sidebar) ? null : <div className={'srp-app-shell__side srp-app-shell__side--from-' + from}>{props.sidebar}</div>}
       <main id={mainId} tabIndex={-1} className={cn('srp-app-shell__main', props.padded !== false && 'srp-app-shell__main--padded')}>{props.children}</main>
-      {props.footer == null ? null : <footer className="srp-app-shell__footer">{props.footer}</footer>}
-      {props.bottomNav == null ? null : <div className="srp-app-shell__bottom">{props.bottomNav}</div>}
+      {!hasContent(props.footer) ? null : <footer className="srp-app-shell__footer">{props.footer}</footer>}
+      {!hasContent(props.bottomNav) ? null : <div className="srp-app-shell__bottom">{props.bottomNav}</div>}
     </div>
   );
 }

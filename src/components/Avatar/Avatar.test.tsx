@@ -264,4 +264,9 @@ describe('Avatar: a picture that is slow to arrive (GR410)', () => {
     await new Promise((r) => setTimeout(r, 400));
     expect([under('quick'), el('quick').querySelector('img')!.className]).toEqual([null, 'srp-avatar__img']);
   });
+
+  test('initials follow the locale\'s capitals: in Turkish, "ilkay ışık" is "İI", not "II"', async () => {
+    await render(<SerupaProvider locale="tr-TR"><Avatar id="tr" name="ilkay ışık" /></SerupaProvider>);
+    expect(document.getElementById('tr')!.textContent).toBe('İI');
+  });
 });

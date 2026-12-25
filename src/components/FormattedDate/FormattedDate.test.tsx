@@ -155,3 +155,14 @@ describe('FormattedDate (audit, 24 December)', () => {
     });
   });
 });
+
+describe('FormattedDate (hunt s4)', () => {
+  test('a range from a moment to a "yyyy-mm-dd" day ends on that day, in any time zone', () => {
+    // From 10 AM in New York on the 20th to the 22nd: the end is the day written, not the evening before it.
+    expect(plain(formatDate('2026-11-20T15:00:00Z', 'en-US', { to: '2026-11-22', timeZone: 'America/New_York' }))).toBe('Nov 20 – 22, 2026');
+  });
+  test('a range of days that ends at a moment ends on that moment\'s day in the timeZone given', () => {
+    // 2026-11-22T20:00Z is 5 AM on the 23rd in Tokyo.
+    expect(plain(formatDate('2026-11-20', 'en-US', { to: new Date('2026-11-22T20:00:00Z'), timeZone: 'Asia/Tokyo' }))).toBe('Nov 20 – 23, 2026');
+  });
+});

@@ -178,4 +178,11 @@ describe('BottomNav (audit, 19 December)', () => {
     );
     expect(nav().querySelector('ul')!.getAttribute('role')).toBe('list');
   });
+
+  test('links inside a Fragment are items of their own: each in its own list item and column', async () => {
+    await page.viewport(414, 800);
+    const admin = true;
+    await render(<BottomNav aria-label="Main"><BottomNavLink href="#home" icon="home">Home</BottomNavLink>{admin && <><BottomNavLink href="#users" icon="group">Users</BottomNavLink><BottomNavLink href="#logs" icon="list">Logs</BottomNavLink></>}</BottomNav>);
+    expect([...nav().querySelectorAll('li')].map((li) => li.querySelectorAll('a').length)).toEqual([1, 1, 1]);
+  });
 });

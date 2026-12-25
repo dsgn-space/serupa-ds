@@ -3,7 +3,7 @@ import * as React from 'react';
 import { useControllable } from '../../internal/controllable';
 import { useControlSize } from '../../internal/controlSize';
 import { announce, ensureAnnouncer } from '../../internal/announce';
-import { cn, domId, omit, oneOf, SIZES } from '../../internal/cn';
+import { cn, domId, omit, oneOf, SIZES, useLatest } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { deepActive } from '../../internal/root';
 import { useAutoFocus } from '../../internal/focus';
@@ -86,6 +86,10 @@ function InlineEditRender({ ref, ...props }: InlineEditProps & React.RefAttribut
     if (!editingControlled) setOwnEditing(on);
     if (props.onEditingChange) props.onEditingChange(on);
   };
+  // Disabled or made read-only mid-edit, the edit ends, and says so: it doesn't come back (and take focus) when the
+  // lock lifts.
+  const stopEditing = useLatest(() => setEditing(false));
+  React.useEffect(() => { if (locked && editingIn) stopEditing.current(); }, [locked, editingIn, stopEditing]);
   const open = () => { if (locked) return; closing.current = false; setDraft(value); setError(null); setEditing(true); };
   // Opening (by a click, a key or the editing prop) focuses the field with its text selected.
   React.useEffect(() => { if (editing && field.current) { closing.current = false; field.current.focus(); field.current.select(); } }, [editing]);
@@ -151,7 +155,7 @@ function InlineEditRender({ ref, ...props }: InlineEditProps & React.RefAttribut
         <Input {...ip} ref={field} size={size} aria-label={props.label} value={draft} invalid={error != null || ip.invalid}
           aria-describedby={cn(ip['aria-describedby'], error != null && errorId) || undefined}
           aria-busy={checking || undefined}
-          onChange={(e) => { setDraft(e.target.value); if (checking) { check.current++; setChecking(false); } if (error != null) setError(null); if (ip.onChange) ip.onChange(e); }} onKeyDown={onKeyDown} onBlur={onBlur} />
+          onChange={(e) => { closing.current = false; setDraft(e.target.value); if (checking) { check.current++; setChecking(false); } if (error != null) setError(null); if (ip.onChange) ip.onChange(e); }} onKeyDown={onKeyDown} onBlur={onBlur} />
       ) : locked ? (
         <span className="srp-inline-edit__view srp-inline-edit__view--static">{text}</span>
       ) : (

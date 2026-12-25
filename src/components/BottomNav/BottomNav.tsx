@@ -1,6 +1,7 @@
 'use client';
 import * as React from 'react';
 import { cn, omit } from '../../internal/cn';
+import { flattenChildren } from '../../internal/children';
 import { named } from '../../internal/component';
 import { config } from '../../internal/config';
 import { asIcon } from '../Icon/asIcon';
@@ -26,7 +27,7 @@ function BottomNavRender({ ref, ...props }: BottomNavProps & React.RefAttributes
     <>
       <div className={cn('srp-bottom-nav__spacer', hide)} aria-hidden="true" />
       <nav {...rest} ref={ref} className={cn('srp-bottom-nav', hide, className)} data-component="bottom-nav">
-        <ul className="srp-bottom-nav__list" role="list">{React.Children.map(children, (c) => (c == null || c === false ? null : <li className="srp-bottom-nav__item">{c}</li>))}</ul>
+        <ul className="srp-bottom-nav__list" role="list">{flattenChildren(children).map((c, i) => <li key={React.isValidElement(c) && c.key != null ? c.key : i} className="srp-bottom-nav__item">{c}</li>)}</ul>
       </nav>
     </>
   );

@@ -845,3 +845,12 @@ describe('Chat (bug hunt, 19 December)', () => {
     await expect.poll(() => document.activeElement).toBe(document.body);
   });
 });
+
+describe('hunt s2', () => {
+  test('hunt: a divider given a date-only string ("2026-01-05") names that day, as a local date does', async () => {
+    // The reader's own day, never UTC midnight (the day before west of UTC). No time-zone override here: it reaches every test file running in the tab.
+    await render(<SerupaProvider locale="en-US"><ChatDivider id="iso" date="2026-01-05" /><ChatDivider id="local" date={new Date(2026, 0, 5)} /></SerupaProvider>);
+    expect(document.getElementById('iso')!.textContent).toBe(document.getElementById('local')!.textContent);
+    expect(document.getElementById('iso')!.textContent).toBe('Jan 5, 2026');
+  });
+});

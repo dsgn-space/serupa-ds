@@ -457,4 +457,11 @@ describe('Card with a link and onClick (bug hunt C22)', () => {
     await userEvent.click(el('c22-body'));
     expect(n).toEqual({ card: 1, outer: 1, link: 1 });
   });
+
+  test('href with the CardHeader inside a Fragment (shown on a condition): the title is still the link, not a second link over the card named by all its text', async () => {
+    const pinned = true;
+    await render(<Card href="#p" id="frag">{pinned && <><CardHeader title="Roadmap" /><CardBody>Q3 plans</CardBody></>}</Card>);
+    const as = [...document.getElementById('frag')!.querySelectorAll('a')];
+    expect(as.map((a) => [a.closest('h3') != null, a.textContent])).toEqual([[true, 'Roadmap']]);
+  });
 });

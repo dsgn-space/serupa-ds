@@ -188,3 +188,13 @@ describe('FormattedNumber: animate', () => {
     expect([el('ar').getAttribute('dir'), el('ar').matches(':dir(rtl)'), el('none').hasAttribute('dir'), el('bad').hasAttribute('dir')]).toEqual(['rtl', true, false, false]);
   });
 });
+
+describe('FormattedNumber (hunt s4)', () => {
+  test('a money amount that grows a digit marks only the new digits, not its currency symbol', async () => {
+    const changed = (id: string) => Array.from(el(id).querySelectorAll('[data-changed]'), (s) => s.textContent);
+    const { rerender } = await render(<FormattedNumber id="h1" value={9500} format="currency" currency="USD" options={{ maximumFractionDigits: 0 }} locale="en-US" animate />);
+    await rerender(<FormattedNumber id="h1" value={10500} format="currency" currency="USD" options={{ maximumFractionDigits: 0 }} locale="en-US" animate />);
+    // "$9,500" to "$10,500": the "$" stayed where it was.
+    expect([el('h1').textContent, changed('h1')]).toEqual(['$10,500', ['10']]);
+  });
+});

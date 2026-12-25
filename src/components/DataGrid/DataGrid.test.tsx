@@ -568,3 +568,26 @@ test('a column keeps its width and the row its height while a cell is edited, ho
   await userEvent.keyboard('{Enter}');
   await expect.poll(() => cell('Teh melati wangi dari kebun di lereng gunung').getBoundingClientRect().width).toBeGreaterThan(before[0]!);
 });
+
+test('HUNT: Page Up on a header cell stays in the header row, it does not move down into the body', async () => {
+  await render(<Live />);
+  await userEvent.click(page.getByRole('columnheader', { name: 'Qty' }));
+  await userEvent.keyboard('{PageUp}');
+  expect(focused()).toBe('Qty');
+});
+
+test('HUNT: a character typed with AltGr (Ctrl+Alt on Windows, "@" on a German keyboard) starts an edit with it', async () => {
+  const onChange = vi.fn();
+  await render(<Live onChange={onChange} />);
+  await userEvent.click(cell('Kopi'));
+  document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: '@', code: 'KeyQ', ctrlKey: true, altKey: true, modifierAltGraph: true, bubbles: true, cancelable: true }));
+  await expect.element(page.getByRole('textbox', { name: 'Edit Name' })).toHaveValue('@');
+});
+
+test('HUNT: keys in a field inside the no-rows message stay in that field: ArrowLeft moves its caret, not the grid', async () => {
+  await render(<DataGrid aria-label="Stock" columns={COLS} rows={[]} message={<label>Search again <input defaultValue="kopi" /></label>} />);
+  const input = page.getByRole('textbox', { name: 'Search again' });
+  await userEvent.click(input);
+  await userEvent.keyboard('{End}{ArrowLeft}x');
+  expect([document.activeElement?.tagName, (input.element() as HTMLInputElement).value]).toEqual(['INPUT', 'kopxi']);
+});

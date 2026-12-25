@@ -156,6 +156,8 @@ function DataGridRender({ ref, ...props }: DataGridProps & React.RefAttributes<H
   const onKeyDown = (e: React.KeyboardEvent<HTMLTableElement>) => {
     props.onKeyDown?.(e);
     if (e.defaultPrevented || edit || isComposing(e)) return;
+    // The no-rows message is the app's own content (a search field, a Retry button): its keys stay its own.
+    if ((e.target as Element).closest?.('.srp-data-grid__message')) return;
     const ctrl = e.ctrlKey || e.metaKey, shift = e.shiftKey;
     const back = () => (rtl() ? 1 : -1);   // read only for the side arrows: it asks for the computed style
     const go = (p: Pos) => { e.preventDefault(); move(p, shift); };
@@ -167,10 +169,11 @@ function DataGridRender({ ref, ...props }: DataGridProps & React.RefAttributes<H
       case 'Home': return go(ctrl ? { r: 1, c: 0 } : { r: cur.r, c: 0 });
       case 'End': return go(ctrl ? { r: lastRow, c: lastCol } : { r: cur.r, c: lastCol });
       case 'PageDown': return go({ r: cur.r + 10, c: cur.c });
-      case 'PageUp': return go({ r: Math.max(1, cur.r - 10), c: cur.c });
+      case 'PageUp': return go({ r: cur.r === 0 ? 0 : Math.max(1, cur.r - 10), c: cur.c });   // from the header it stays there
     }
     if (ctrl && e.key.toLowerCase() === 'a') { e.preventDefault(); setAnchor({ r: 1, c: 0 }); setAt({ r: lastRow, c: lastCol }); focusCell.current = true; return; }
-    if (ctrl || e.altKey) return;
+    // AltGr (Ctrl+Alt in Chrome) types "@", "€" or "{" on many layouts: a character, not a shortcut.
+    if ((ctrl || e.altKey) && !e.getModifierState?.('AltGraph')) return;
     if ((e.key === 'Enter' || e.key === 'F2') && editable(cur)) { e.preventDefault(); startEdit(cur, cellText(cur.r, cur.c)); return; }
     if ((e.key === 'Delete' || e.key === 'Backspace') && range) {
       e.preventDefault();

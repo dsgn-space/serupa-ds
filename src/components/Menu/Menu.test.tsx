@@ -549,6 +549,15 @@ describe('Menu', () => {
     expect(items('ksa')).toEqual([['⇧⌘K', 'Meta+Shift+K'], ['⌥↑', 'Alt+ArrowUp'], ['⌘+', 'Meta+Plus']]);
   });
 
+  test('shortcut as keys: named keys written in lower case and the space bar are given to aria-keyshortcuts by their KeyboardEvent.key names, as they show', async () => {
+    await render(<SerupaProvider platform="other"><Menu open trigger={<Button id="ksn">More</Button>}>
+      <MenuItem shortcut={['shift', 'backspace']}>Delete word</MenuItem>
+      <MenuItem shortcut={['mod', ' ']}>Play</MenuItem>
+    </Menu></SerupaProvider>);
+    const items = [...menuOf('ksn').querySelectorAll<HTMLElement>('[role=menuitem]')].map((i) => [i.querySelector('kbd')!.textContent, i.getAttribute('aria-keyshortcuts')]);
+    expect(items).toEqual([['Shift+Backspace', 'Shift+Backspace'], ['Ctrl+Space', 'Control+Space']]);
+  });
+
   test('keyShortcuts: Mac symbols written together, words with + or spaces, named keys, single letters upper case', () => {
     expect(['⌘K', '⌘⇧K', '⌥⌘I', 'Ctrl+Shift+P', 'ctrl + c', 'Alt F4', 'Cmd+Enter', '⇧Tab', 'Esc', '?', 'Delete'].map(keyShortcuts))
       .toEqual(['Meta+K', 'Meta+Shift+K', 'Alt+Meta+I', 'Control+Shift+P', 'Control+C', 'Alt+F4', 'Meta+Enter', 'Shift+Tab', 'Escape', '?', 'Delete']);

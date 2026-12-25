@@ -63,13 +63,16 @@ function HoverCardRender({ ref, ...props }: HoverCardProps & React.RefAttributes
   const timer = React.useRef<number | undefined>(undefined);
   const ask = useLatest(props.onOpenChange);
   const openRef = useLatest(open);
+  const shownRef = useLatest(!!shown);
   const off = useLatest(!!props.disabled);   // a disabled card doesn't open, or ask to
   const set = React.useCallback((v: boolean, reason: OpenChangeReason) => {
     window.clearTimeout(timer.current);
-    if (v === openRef.current || (v && off.current)) return;
+    // Against the state itself, not what shows: a card disabled while open still closes (and says so) when the
+    // pointer leaves, so it doesn't come back by itself when it's enabled again.
+    if (v === shownRef.current || (v && off.current)) return;
     if (!controlled) setInner(v);
     if (ask.current) ask.current(v, { reason });
-  }, [controlled, setInner, ask, openRef, off]);
+  }, [controlled, setInner, ask, shownRef, off]);
   // Escape during the open delay cancels the open, and the card stays shut until the pointer or focus leaves the
   // trigger and comes back (GR88): it was dismissed before it showed. Nothing is on screen yet, so that Escape
   // goes on to whatever else handles it.
