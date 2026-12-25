@@ -16,7 +16,7 @@ export interface FormErrorsValue {
   list: () => Array<{ name: string; field: string; message: React.ReactNode }>;
   /** Changes with each new errors object, so a summary takes focus for a new submit but not for a cleared message. */
   version: number;
-  /** FormErrors only: changes when a field with a message showing mounts or goes, so the summary's links follow it. */
+  /** Changes when a field mounts or goes (FormErrors: one with a message showing), so the summary's links follow it. */
   placed?: number | undefined;
   /** Form only: the words a field shows while its answer is being checked ("Checking…"), or null. */
   checking?: ((name: string) => React.ReactNode) | undefined;

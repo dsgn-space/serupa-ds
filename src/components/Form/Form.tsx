@@ -454,12 +454,12 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
   // state: each Field mounting copied the whole map, which grew with the square of the fields. The form draws again
   // once for all the Fields that mount together, so the summary links them.
   const ids = React.useRef(new Map<string, string>());
-  const [, setPlaced] = React.useState(0);
-  const place = React.useCallback((name: string, id: string) => {
+  const [placed, setPlaced] = React.useState(0);
+  const place = (name: string, id: string) => {
     const k = pathKey(name), m = ids.current;
     if (m.get(k) !== id) { m.set(k, id); setPlaced((n) => n + 1); }
     return () => { if (m.get(k) === id) { m.delete(k); setPlaced((n) => n + 1); } };
-  }, []);
+  };
   // The messages showing, in the order of their fields on the page.
   const list = () => {
     const el = form.current, all = { ...st.server, ...st.shown };
@@ -525,6 +525,7 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     clear: (name) => { const k = pathKey(name); patch((s) => (has(s.server, k) ? afterServer(s, without(s.server, k)) : null)); },
     place,
     list: () => (st.failed ? list() : []),
+    placed,
     version: st.version,
     checking: (name) => (st.checking.has(pathKey(name)) ? sds.labels.formChecking : null),
     // A field takes its default while the form first mounts, and later only if a field of that name was already there

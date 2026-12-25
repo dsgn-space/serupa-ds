@@ -52,7 +52,8 @@ function ToggleGroupRender({ ref, ...props }: ToggleGroupProps & React.RefAttrib
     const v = String(child.props.value), own = child.props;
     return React.cloneElement(child, {
       pressed: value.indexOf(v) >= 0,
-      onPressedChange: (on: boolean) => { if (blocked(on)) return; if (own.onPressedChange) own.onPressedChange(on); press(v, on); },
+      // The group's value changes in onClick below, from the value just set: a closure made here can't read it.
+      onPressedChange: (on: boolean) => { if (blocked(on)) return; if (own.onPressedChange) own.onPressedChange(on); },
       size: own.size ?? props.size,
       variant: own.variant ?? props.variant,
       disabled: own.disabled || props.disabled,
@@ -63,6 +64,14 @@ function ToggleGroupRender({ ref, ...props }: ToggleGroupProps & React.RefAttrib
   return (
     <ButtonGroup {...rest} ref={ref} {...{ 'data-component': 'toggle-group', 'data-type': single ? 'single' : 'multiple', 'data-disabled': props.disabled ? '' : undefined }}
       aria-disabled={props.disabled || undefined}
+      onClick={(e: React.MouseEvent<HTMLDivElement>) => {
+        if (rest.onClick) rest.onClick(e);
+        // After the button's own click: one it prevented changes nothing, as it doesn't change the button.
+        const b = e.defaultPrevented ? null : (e.target as Element).closest<HTMLButtonElement>('button[value]');
+        if (!b || b.closest('[data-component="toggle-group"]') !== e.currentTarget || b.disabled) return;
+        const v = b.value, on = !live.current.includes(v);
+        if (!blocked(on)) press(v, on);
+      }}
       orientation={vertical ? 'vertical' : 'horizontal'} attached={props.attached} className={cn('srp-toggle-group', props.className)}>
       {children}
     </ButtonGroup>
