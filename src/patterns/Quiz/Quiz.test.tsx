@@ -80,3 +80,26 @@ describe('Patterns/Quiz', () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Quiz: Gemini, 24 December', () => {
+  test('BUG-005: two quick presses of Check answers score once, and Try again lets it score again', async () => {
+    const onCheck = vi.fn();
+    const screen = await render(<Quiz questions={questions} pass={2} onCheck={onCheck} />);
+    await screen.getByRole('radio', { name: 'Ex' }).click();
+    await screen.getByRole('checkbox', { name: 'Pea' }).click();
+    const btn = screen.getByRole('button', { name: 'Check answers' }).element() as HTMLButtonElement;
+    btn.click();
+    btn.click();
+    expect(onCheck).toHaveBeenCalledTimes(1);
+    await screen.getByRole('button', { name: 'Try again' }).click();
+    await screen.getByRole('radio', { name: 'Ex' }).click();
+    await screen.getByRole('checkbox', { name: 'Pea' }).click();
+    await screen.getByRole('button', { name: 'Check answers' }).click();
+    expect(onCheck).toHaveBeenCalledTimes(2);
+  });
+  test('BUG-009: a quiz with no questions offers nothing to check and never says passed', async () => {
+    const screen = await render(<Quiz questions={[]} />);
+    expect(screen.getByRole('button', { name: 'Check answers' }).elements()).toHaveLength(0);
+    expect(document.body.textContent).not.toContain('You passed');
+  });
+});

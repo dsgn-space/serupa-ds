@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { useIsoLayoutEffect } from './cn';
 
 /* The errors of a whole form, by field name, as a server sends them after a submit (FormErrors). Each Field inside
    finds its own message by its control's name, and an ErrorSummary with no errors of its own lists them all. A field's
@@ -15,6 +16,8 @@ export interface FormErrorsValue {
   list: () => Array<{ name: string; field: string; message: React.ReactNode }>;
   /** Changes with each new errors object, so a summary takes focus for a new submit but not for a cleared message. */
   version: number;
+  /** FormErrors only: changes when a field with a message showing mounts or goes, so the summary's links follow it. */
+  placed?: number | undefined;
   /** Form only: the words a field shows while its answer is being checked ("Checking…"), or null. */
   checking?: ((name: string) => React.ReactNode) | undefined;
   /** Form only: the value a field starts with, from the form's defaultValues (or a restored draft). Undefined once
@@ -35,20 +38,27 @@ export function useFormErrors(errors: Readonly<Record<string, React.ReactNode>> 
   // A new errors object is a new submit: every message shows again, and the version moves on.
   const [state, setState] = React.useState({ errors, cleared: new Set<string>(), version: 0 });
   if (state.errors !== errors) setState({ errors, cleared: new Set<string>(), version: state.version + 1 });
-  const [ids, setIds] = React.useState<ReadonlyMap<string, string>>(new Map());
   const clear = React.useCallback((name: string) => {
     setState((s) => (s.errors && shown(own(s.errors, name)) && !s.cleared.has(name) ? { ...s, cleared: new Set(s.cleared).add(name) } : s));
   }, []);
+  // Which control holds each name, for the summary's links. Kept in place, not in state: a thousand Fields mounting
+  // each copied the whole map and drew every Field again, so mounting took time growing with the square of their
+  // number. Only a name with a message in the summary draws it again (placed), once for all the Fields that mount together.
+  const ids = React.useRef(new Map<string, string>());
+  const errorsNow = React.useRef(errors);
+  useIsoLayoutEffect(() => { errorsNow.current = errors; }, [errors]);
+  const [placed, setPlaced] = React.useState(0);
   const place = React.useCallback((name: string, id: string) => {
-    setIds((m) => (m.get(name) === id ? m : new Map(m).set(name, id)));
-    return () => setIds((m) => { if (m.get(name) !== id) return m; const n = new Map(m); n.delete(name); return n; });
+    const m = ids.current, listed = () => { const e = errorsNow.current; return !!e && shown(own(e, name)); };
+    if (m.get(name) !== id) { m.set(name, id); if (listed()) setPlaced((n) => n + 1); }
+    return () => { if (m.get(name) === id) { m.delete(name); if (listed()) setPlaced((n) => n + 1); } };
   }, []);
   // A setState during render (above) renders again at once with the new state, before anything is shown.
   const { errors: errs, cleared, version } = state;
   return React.useMemo(() => {
     const now = { errors: errs, cleared, version };
     const message = (name: string) => (now.errors && !now.cleared.has(name) && shown(own(now.errors, name)) ? own(now.errors, name) : null);
-    const list = () => Object.keys(now.errors || {}).filter((n) => shown(message(n))).map((n) => ({ name: n, field: ids.get(n) || n, message: message(n) }));
-    return { message, clear, place, list, version: now.version };
-  }, [errs, cleared, version, ids, clear, place]);
+    const list = () => Object.keys(now.errors || {}).filter((n) => shown(message(n))).map((n) => ({ name: n, field: ids.current.get(n) || n, message: message(n) }));
+    return { message, clear, place, list, version: now.version, placed };
+  }, [errs, cleared, version, placed, clear, place]);
 }

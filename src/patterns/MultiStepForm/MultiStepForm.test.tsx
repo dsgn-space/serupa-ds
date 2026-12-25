@@ -164,3 +164,24 @@ describe('Patterns/Multi-step form', () => {
     }
   });
 });
+
+describe('MultiStepForm: Gemini, 24 December, AUD-003', () => {
+  test('a later step that fails its check opens with focus on its error summary, not its heading', async () => {
+    await render(<MultiStepForm start={3} initial={ANSWERS} />);
+    await userEvent.click(page.getByRole('button', { name: 'Change the contact person' }));
+    await userEvent.fill(input('apply-email'), 'budi');
+    await userEvent.click(page.getByRole('button', { name: 'Back' }));
+    await expect.poll(() => active().textContent).toBe('Your business');
+    await userEvent.click(page.getByRole('button', { name: 'Save and go back to your answers' }));
+    await expect.poll(() => document.querySelectorAll('section:not([hidden]) h2')[0]?.textContent).toBe('Contact person');
+    await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+    expect(active().getAttribute('data-component')).toBe('error-summary');
+  });
+  test('moving between steps that pass still puts focus on the heading', async () => {
+    await render(<MultiStepForm start={3} initial={ANSWERS} />);
+    await userEvent.click(page.getByRole('button', { name: 'Change the contact person' }));
+    await expect.poll(() => active().textContent).toBe('Contact person');
+    await userEvent.click(page.getByRole('button', { name: 'Back' }));
+    await expect.poll(() => active().textContent).toBe('Your business');
+  });
+});

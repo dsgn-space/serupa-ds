@@ -12,6 +12,8 @@ Docs, story, test and pattern work that is worth doing but belongs to no other t
   Claim:
 - [ ] **The contrast matrix's lead, and the pages with a description too short.** From the docs site audit of 16 December 2026. [ContrastMatrix.mdx](../../docs/foundations/ContrastMatrix.mdx) says a pair below what it needs "fails the build before it reaches this page", right above 18 that are below 4.5:1: white text on the nine bright brands' fill is an accepted exception held to 1.9:1 (`BRIGHT_WHITE` in `tools/tokens/contrast-pairs.mjs`, Diki, 13 December 2026), so say so there. Then give a description of 50 to 160 characters (`{/* description: … */}` in the page's .mdx, or `<!-- description: … -->` in a component's README.md) to the pages `node tools/site/head.mjs` shows under 50 (EmptyStates, Pricing and StatsRow blocks; EventCalendar, Form, Heading, Radio and Switch), and one to `docs/Introduction.mdx`, which shares the front page's.
   Claim:
+- [ ] **Do and don't in the same place on every component page,** from the site review of 24 December 2026 (SITE-012). Dialog, Field, Menu, Tabs, Checkbox, Radio and Badge have `### Do and don't` under `## Usage`; Table, Textarea and Combobox under `## Behavior` or after `## States`. Move those three under `## Usage`.
+  Claim:
 
 ## 2. Stories
 
@@ -27,6 +29,9 @@ Docs, story, test and pattern work that is worth doing but belongs to no other t
   Claim:
 
 ## 3. Tests
+
+- [ ] **Dialog's Anatomy puts "Edit profile" in the page's headings,** from the site review of 24 December 2026 (SITE-011). The `Anatomy` diagram on `/components/dialog` draws the `FullScreen` story's title as a real `<h2>`, so a screen reader's heading list has "Edit profile" between Anatomy and Usage (the table of contents already leaves `.sb-anatomy` out). Keep the diagram's headings out of the page outline, and add a check in `node tools/test/site.mjs` that no Anatomy heading reaches it.
+  Claim:
 
 - [ ] **Behavior tests for the thinnest test files:** IconTile and VisuallyHidden (4 tests each), Container, FabMenu, Illustration, PageSection and SplitButton (6 each). Write one `test()` for each row of the guide's keyboard table and each behavior its Behavior and Accessibility sections promise, found with `getByRole`. A test that fails on `main` shows a bug: fix it in a pull request of its own, starting from that test.
   Claim:
@@ -60,3 +65,5 @@ Gaps found in component code, tokens or CI while doing a task above, for the rig
 - `Toast` now has an `## Anatomy` section drawn from its `Anatomy` story, so `Toast` can be removed from `EXEMPT` in `tools/test/anatomy.mjs` (#2479).
 - `FormattedNumber` (`.srp-formatted-number__changed`) and `TruncatedText` (`.srp-truncated-text__start`) remain in `EXEMPT` in `tools/test/anatomy.mjs`: each CSS file has only that one `__part` class, and both are created dynamically in the browser (during an `animate` value change / after middle-cut measurement) rather than existing in initial server markup (`tools/test/anatomy.mjs` requires at least two parts present in `baseline-server/<Name>.html`) (#2479).
 - `Kbd`: in right-to-left text, `keys={['mod', 'K']}` draws "K Ctrl", the keys reversed, as the site's search shortcut in the top bar shows with `dir="rtl"` (site review of 19 December 2026).
+- `Rating`: an interactive 10-star `lg` row in a 320px right-to-left box is 1px wider than the box: each star's radio reaches half the gap past its edge, the first and last too. Trimming the end stars' reach takes their targets under 24px (the GR104 target-size test), so it needs another way (bugs hunt of 24 December 2026, BUG-010).
+- Site search finds "tabz" and "textara" but not "chekbx" (two letters dropped from Checkbox): worth deciding whether two-edit typos should match (site review of 24 December 2026).

@@ -454,3 +454,15 @@ describe('Tooltip content is plain text (PT5)', () => {
   });
 });
 
+
+describe('Tooltip: Gemini, 24 December, BUG-010', () => {
+  test('with nothing to say it never opens, and the element points at nothing', async () => {
+    const onOpenChange = vi.fn();
+    await render(<Tooltip content="" defaultOpen openDelay={0} onOpenChange={onOpenChange}><button id="fv-tt1">Trigger</button></Tooltip>);
+    const b = el('fv-tt1');
+    expect(b.hasAttribute('aria-describedby')).toBe(false);
+    expect([...document.querySelectorAll('[role="tooltip"]')].some((t) => !(t as HTMLElement).hidden)).toBe(false);
+    await userEvent.hover(b);
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+});

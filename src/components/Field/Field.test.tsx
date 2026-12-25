@@ -12,6 +12,7 @@ import { Radio, RadioGroup } from '../Radio/Radio';
 import { Tooltip } from '../Tooltip/Tooltip';
 import { Textarea } from '../Textarea/Textarea';
 import { Field, FormErrors } from './Field';
+import { ErrorSummary } from '../ErrorSummary/ErrorSummary';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { idLabels } from '../../internal/labels';
 import { SerupaProvider } from '../../internal/provider';
@@ -501,4 +502,53 @@ test('the browser\'s own message, read again when an error you passed goes: a va
   await userEvent.click(document.getElementById('out')!);
   await r.rerender(<Demo />);
   await expect.poll(() => [el('nat').matches(':user-invalid'), slot(), el('nat').getAttribute('aria-invalid')]).toEqual([false, '', null]);
+});
+
+describe('Field: Gemini, 24 December', () => {
+  test('AUD-001: a group keeps the aria-describedby it is given, beside its hint', async () => {
+    await render(
+      <>
+        <p id="extra-desc">Applies to all seats.</p>
+        <Field id="fg" group label="Plan" hint="Choose one" aria-describedby="extra-desc">
+          <label><input type="radio" name="p" value="a" /> A</label>
+        </Field>
+        <Field group label="Plan 2" aria-describedby="extra-desc"><input type="radio" name="p2" value="a" aria-label="A" /></Field>
+      </>,
+    );
+    const [a, b] = [...document.querySelectorAll('fieldset')];
+    expect(a!.getAttribute('aria-describedby')!.split(' ')).toEqual(expect.arrayContaining(['extra-desc', expect.stringContaining('hint')]));
+    expect(b!.getAttribute('aria-describedby')).toBe('extra-desc');
+  });
+  test('AUD-002: a group with an error marks its inputs invalid, not the plain wrapper around them', async () => {
+    await render(
+      <Field group label="Items" error="Pick at least one item">
+        <div id="wrap"><label id="lab"><input type="checkbox" value="a" /> A</label></div>
+        <input id="direct" type="checkbox" value="b" aria-label="B" />
+      </Field>,
+    );
+    expect(document.getElementById('wrap')!.getAttribute('aria-invalid')).toBeNull();
+    expect(document.getElementById('direct')!.getAttribute('aria-invalid')).toBe('true');
+  });
+  test('AUD-004: Fields mounting under FormErrors don\'t draw each other again, and the summary still links each message', async () => {
+    const names = Array.from({ length: 40 }, (_, i) => `f-${i}`);
+    let renders = 0;
+    const Counted = (p: { name: string }) => { renders++; return <Input name={p.name} />; };
+    await render(
+      <FormErrors errors={{ elsewhere: 'Not on this page' }}>
+        <form>{names.map((name) => <Field key={name} label={name}><Counted name={name} /></Field>)}</form>
+      </FormErrors>,
+    );
+    expect(renders).toBe(names.length);
+  });
+  test('AUD-004: the summary under FormErrors still links each message to its Field', async () => {
+    const names = Array.from({ length: 40 }, (_, i) => `f-${i}`);
+    await render(
+      <FormErrors errors={{ 'f-0': 'Required', 'f-39': 'Required' }}>
+        <ErrorSummary />
+        <form>{names.map((name) => <Field key={name} label={name}><Input name={name} /></Field>)}</form>
+      </FormErrors>,
+    );
+    const ids = ['f-0', 'f-39'].map((n) => '#' + document.querySelector<HTMLInputElement>(`input[name="${n}"]`)!.id);
+    await expect.poll(() => [...document.querySelectorAll<HTMLAnchorElement>('[data-component="error-summary"] a')].map((x) => x.getAttribute('href'))).toEqual(ids);
+  });
 });

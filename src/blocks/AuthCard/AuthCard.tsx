@@ -157,15 +157,19 @@ export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, done
   const [resending, setResending] = React.useState(false);
   // Moves on each new code and each Back: a code check still running is for the code before, and its answer neither
   // signs in nor says the new code is wrong.
+  // A new code still on its way at Back is for the round before too: the button is free again, and its answer says nothing.
   const round = React.useRef(0);
-  const drop = () => { round.current++; setBusy(false); };
+  const resendingNow = React.useRef(false);
+  const drop = () => { round.current++; setBusy(false); resendingNow.current = false; setResending(false); setResendFailed(false); };
   const resend = () => {
-    if (resending) return;
+    if (resendingNow.current) return;   // a second press before the button shows it's busy asks for nothing more
     drop();
     setCode(''); setCodeError(null);
+    const mine = round.current;
     const out = onResend?.();
-    const done = (ok: boolean) => { setResending(false); setResendFailed(!ok); setSent((n) => n + 1); };
+    const done = (ok: boolean) => { if (mine !== round.current) return; resendingNow.current = false; setResending(false); setResendFailed(!ok); setSent((n) => n + 1); };
     if (!thenable(out)) { done(true); return; }
+    resendingNow.current = true;
     setResending(true);
     out.then(() => done(true), () => done(false));
   };

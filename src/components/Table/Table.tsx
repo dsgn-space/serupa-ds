@@ -737,7 +737,7 @@ export interface TableLoadingRowsProps extends React.HTMLAttributes<HTMLTableSec
   columns: number;
   /** How many placeholder rows: about as many as will load, up to a screenful. Default: 3. */
   rows?: number | undefined;
-  /** Said once as the rows appear ("Loading projects"), after the loader's delay. Default: "Loading" (labels.loading). */
+  /** Said once as the rows appear ("Loading projects"), after the loader's delay. Default: "Loading…" (labels.loading). */
   label?: string | undefined;
 }
 

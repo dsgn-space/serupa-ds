@@ -94,10 +94,14 @@ function ListRender({ ref, ...props }: ListProps & React.RefAttributes<HTMLUList
   };
   useIsoLayoutEffect(() => { if (mode) rove(); });   // every render: rows come and go as children change
 
-  const emit = (next: string[]) => { if (props.selected === undefined) setOwn(next); if (props.onSelectedChange) props.onSelectedChange(next); };
+  // The selection a second quick press (or a held Shift+arrow's repeats) starts from: the one just set, before React
+  // draws it, so none is dropped. A controlled selection stays the app's until it renders it.
+  const live = React.useRef(picked);
+  useIsoLayoutEffect(() => { live.current = picked; }, [picked]);
+  const emit = (next: string[]) => { if (props.selected === undefined) { live.current = next; setOwn(next); } if (props.onSelectedChange) props.onSelectedChange(next); };
   const pick = (row: HTMLElement, run: boolean) => {
     if (!usable(row)) return;
-    const v = val(row);
+    const v = val(row), picked = live.current;
     if (mode === 'single') { emit(picked.includes(v) ? [] : [v]); return; }
     const all = rows(), from = run && anchor.current != null ? all.findIndex((r) => val(r) === anchor.current) : -1;
     if (from >= 0) {

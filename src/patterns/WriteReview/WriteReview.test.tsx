@@ -75,3 +75,19 @@ describe('WriteReview: a second press before the first send settles sends nothin
     expect(onSend).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('WriteReview: Gemini, 24 December, BUG-008', () => {
+  test('the thank-you names the name that was sent, not one typed while it was sending', async () => {
+    let finish: () => void = () => {};
+    const onSend = vi.fn(() => new Promise<void>((r) => { finish = r; }));
+    const screen = await render(<WriteReview defaultName="Ana L." onSend={onSend} />);
+    await userEvent.click(star(4));
+    await screen.getByRole('textbox', { name: /^Your review/ }).fill('Soft linen, fits true to size, a little long.');
+    await screen.getByRole('button', { name: 'Send review' }).click();
+    await expect.poll(() => onSend.mock.calls.length).toBe(1);
+    await screen.getByRole('textbox', { name: /^Show it as/ }).fill('Different Name');
+    finish();
+    await expect.poll(() => active().textContent).toBe('Thank you for your review');
+    expect(document.body.textContent).toContain('It will show as Ana L.;');
+  });
+});

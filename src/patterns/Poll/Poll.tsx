@@ -95,21 +95,32 @@ export function Poll({ question = 'Where should the summer party be?', options =
   const closeDay = formatDate(closes, locale, { options: { day: 'numeric', month: 'long' } });
   const votesWords = (n: number) => (n === 1 ? '1 vote' : `${formatNumber(n, locale)} votes`);
 
-  // One vote at a time: a second press before the first answers sends nothing.
+  // One vote at a time: a second press before the first answers sends nothing. Keep my vote drops the one sent:
+  // when it answers, it changes nothing (round).
   const inFlight = React.useRef(false);
+  const round = React.useRef(0);
   const send = (e: React.FormEvent) => {
     e.preventDefault();
-    if (inFlight.current) return;
+    if (inFlight.current || closed) return;
     setFailed(false);
     setTries((t) => t + 1);
     setMissing(!choice);
     if (!choice) return;
     inFlight.current = true;
     setBusy(true);
+    const mine = ++round.current;
     void Promise.resolve().then(() => onVote?.(choice, vote) ?? recount(counts, choice, vote)).then((next) => {
+      if (mine !== round.current) return;
       setCounts(next); setVote(choice); setVoting(false); shown.current = true;
-    }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
+    }, () => { if (mine === round.current) setFailed(true); }).finally(() => { if (mine === round.current) { inFlight.current = false; setBusy(false); } });
   };
+  const keep = () => {
+    round.current++; inFlight.current = false; setBusy(false);
+    setChoice(vote ?? ''); setMissing(false); setFailed(false); shown.current = true; setVoting(false);
+  };
+  // A poll that closes while it's open to vote shows the results: there's nothing left to vote on.
+  const asking = voting && !closed;
+  const votedFor = vote ? options.find((o) => o.id === vote)?.label : undefined;
   React.useEffect(() => { if (!voting && shown.current) results.current?.focus(); }, [voting]);
 
   return (
@@ -125,7 +136,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
           <PageHeader breadcrumb={[{ label: 'Polls', href: '#polls' }, { label: question }]} title={question}
             description={closed ? 'This poll has closed.' : `Open until ${closeDay}. Others see the totals, not who voted for what.`} />
           <div className="flex flex-col gap-6 pt-6">
-            {voting ? (
+            {asking ? (
               <form onSubmit={send} noValidate aria-label="Your vote" className="flex flex-col gap-4">
                 <ErrorSummary key={tries} errors={missing ? [{ field: 'poll-choice', message: 'Choose an answer.' }] : []} />
                 <Field label="Your answer" group error={missing ? 'Choose an answer.' : undefined} required>
@@ -137,7 +148,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
                   {failed ? <Alert tone="danger">Couldn’t send your vote. Try again; your answer is still chosen.</Alert> : null}
                   <div className="flex flex-wrap gap-3">
                     <Button type="submit" loading={busy}>{vote ? 'Change vote' : 'Vote'}</Button>
-                    {vote ? <Button variant="secondary" onClick={() => { setChoice(vote); setMissing(false); setFailed(false); shown.current = true; setVoting(false); }}>Keep my vote</Button> : null}
+                    {vote ? <Button variant="secondary" onClick={keep}>Keep my vote</Button> : null}
                   </div>
                 </div>
               </form>
@@ -146,7 +157,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
                 <h2 id="poll-results" ref={results} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">
                   {closed ? 'Results' : 'Results so far'}
                 </h2>
-                <p className="m-0 text-fg-secondary">{votesWords(total)} in all.{vote ? ` You voted for “${options.find((o) => o.id === vote)?.label}”.` : ''}</p>
+                <p className="m-0 text-fg-secondary">{votesWords(total)} in all.{votedFor ? ` You voted for “${votedFor}”.` : ''}</p>
                 <ul role="list" className="m-0 flex w-full list-none flex-col gap-4 p-0">
                   {rows.map((r) => (
                     <li key={r.id}>

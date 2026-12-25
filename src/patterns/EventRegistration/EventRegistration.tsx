@@ -138,12 +138,14 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
   const register = (e: React.FormEvent) => {
     e.preventDefault();
     setFailed(false);
-    const found = registrationProblems(r, left);
+    // The waiting list is whether it's full now: the event can fill up, or a place come free, while the form is open.
+    const now: Registration = { ...r, waitlist: full };
+    const found = registrationProblems(now, left);
     setProblems(found);
     setTries((t) => t + 1);
     if (Object.keys(found).length) return;
-    const out: Registration = full ? { ...r, ticket: '', count: 0, name: r.name.trim(), email: r.email.trim(), needs: r.needs.trim() }
-      : { ...r, name: r.name.trim(), email: r.email.trim(), needs: r.needs.trim() };
+    const out: Registration = full ? { ...now, ticket: '', count: 0, name: r.name.trim(), email: r.email.trim(), needs: r.needs.trim() }
+      : { ...now, name: r.name.trim(), email: r.email.trim(), needs: r.needs.trim() };
     if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
     inFlight.current = true;
     setBusy(true);

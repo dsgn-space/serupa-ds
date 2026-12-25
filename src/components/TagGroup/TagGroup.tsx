@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { useControllable } from '../../internal/controllable';
-import { cn, omit } from '../../internal/cn';
+import { cn, omit, useIsoLayoutEffect } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { announce } from '../../internal/announce';
 import { useSettings } from '../../internal/provider';
@@ -93,12 +93,16 @@ function TagGroupRender({ ref, ...props }: TagGroupProps & React.RefAttributes<H
     (row || none || grid.current)?.focus();
   }, [props.items, L]);
 
+  // The selection a second quick press starts from: the one just set, before React draws it, so two tags picked at
+  // once are both picked. A controlled selection stays the app's until it renders it.
+  const now = React.useRef(picked);
+  useIsoLayoutEffect(() => { now.current = picked; }, [picked]);
   const select = (t: TagItem) => {
     if (mode === 'none' || t.disabled) return;
     // Only tags still in items count: a removed tag's id would otherwise ride along in every later change.
-    const live = picked.filter((x) => props.items.some((o) => o.id === x)), on = live.includes(t.id);
+    const live = now.current.filter((x) => props.items.some((o) => o.id === x)), on = live.includes(t.id);
     const next = mode === 'single' ? (on ? [] : [t.id]) : on ? live.filter((x) => x !== t.id) : [...live, t.id];
-    if (props.selected === undefined) setOwn(next);
+    if (props.selected === undefined) { now.current = next; setOwn(next); }
     if (props.onSelectedChange) props.onSelectedChange(next);
   };
   const remove = (t: TagItem) => {

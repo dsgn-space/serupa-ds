@@ -450,21 +450,25 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     window.setTimeout(() => { changed(); queueMicrotask(() => { L.wasReset = false; }); });
   };
 
-  const [ids, setIds] = React.useState<ReadonlyMap<string, string>>(new Map());
+  // Which control holds each name, read when the summary lists the messages after a submit. Kept in place, not in
+  // state: each Field mounting copied the whole map, which grew with the square of the fields. The form draws again
+  // once for all the Fields that mount together, so the summary links them.
+  const ids = React.useRef(new Map<string, string>());
+  const [, setPlaced] = React.useState(0);
   const place = React.useCallback((name: string, id: string) => {
-    const k = pathKey(name);
-    setIds((m) => (m.get(k) === id ? m : new Map(m).set(k, id)));
-    return () => setIds((m) => { if (m.get(k) !== id) return m; const n = new Map(m); n.delete(k); return n; });
+    const k = pathKey(name), m = ids.current;
+    if (m.get(k) !== id) { m.set(k, id); setPlaced((n) => n + 1); }
+    return () => { if (m.get(k) === id) { m.delete(k); setPlaced((n) => n + 1); } };
   }, []);
   // The messages showing, in the order of their fields on the page.
   const list = () => {
     const el = form.current, all = { ...st.server, ...st.shown };
     const where = (k: string) => {
-      const id = ids.get(k);
+      const id = ids.current.get(k);
       const byName = el ? (Array.from(el.elements) as HTMLInputElement[]).find((c) => c.name && pathKey(c.name) === k) : undefined;
       return (id && el ? byId(el, id) : null) || byName || null;
     };
-    const rows = Object.keys(all).filter((k) => k && shows(all[k])).map((k) => { const at = where(k); return { name: k, at, field: (at && at.id) || ids.get(k) || k, message: all[k] }; });
+    const rows = Object.keys(all).filter((k) => k && shows(all[k])).map((k) => { const at = where(k); return { name: k, at, field: (at && at.id) || ids.current.get(k) || k, message: all[k] }; });
     rows.sort((a, b) => (a.at && b.at ? (a.at.compareDocumentPosition(b.at) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1) : a.at ? -1 : b.at ? 1 : 0));
     return rows.map(({ name, field, message }) => ({ name, field, message }));
   };

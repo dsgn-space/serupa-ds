@@ -50,8 +50,12 @@ function ErrorSummaryRender({ ref, ...props }: ErrorSummaryProps & React.RefAttr
     const n = box.current, links = n && n.querySelector('ul');
     const now = !n ? '' : fromForm && form ? 'v' + form.version : list.map((e) => e.field).join('\n') + '\n' + (links ? links.textContent : '');
     if (now === said.current) return;
+    if (now && autoFocus !== false && n) {
+      // In a part of the page that's hidden (a step not open yet) it can't take focus: it takes it when that shows.
+      if (typeof n.checkVisibility === 'function' && !n.checkVisibility()) return;
+      n.focus(); summaryTookFocus(n);
+    }
     said.current = now;
-    if (now && autoFocus !== false && n) { n.focus(); summaryTookFocus(n); }
   });
   const mergedRef = useMergedRef(ref, (n) => { box.current = n; });
   if (!list.length) return null;

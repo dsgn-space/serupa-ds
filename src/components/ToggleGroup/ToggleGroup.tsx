@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn, oneOf, omit } from '../../internal/cn';
+import { cn, oneOf, omit, useIsoLayoutEffect } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { ButtonGroup, type ButtonGroupProps } from '../ButtonGroup/ButtonGroup';
 import type { ToggleButtonProps } from '../ToggleButton/ToggleButton';
@@ -32,20 +32,27 @@ function ToggleGroupRender({ ref, ...props }: ToggleGroupProps & React.RefAttrib
   const vertical = oneOf(['horizontal', 'vertical'] as const, props.orientation, 'horizontal') === 'vertical';
   const single = props.selectionMode !== 'multiple';
   const [value, setOwn] = useControllable<string[]>(props.value, props.defaultValue || [], 'ToggleGroup', 'value');
+  // The value a second quick press starts from: the one just set, before React draws it, so pressing two buttons
+  // at once keeps both. A controlled value stays the app's until it renders it.
+  const live = React.useRef(value);
+  useIsoLayoutEffect(() => { live.current = value; }, [value]);
   const change = (next: string[]) => {
-    if (props.value === undefined) setOwn(next);
+    if (props.value === undefined) { live.current = next; setOwn(next); }
     if (props.onValueChange) props.onValueChange(next);
   };
+  // Pressing the one that's on in a required single group does nothing: no value change, and no button change either.
+  const blocked = (on: boolean) => single && !on && !!props.required;
   const press = (v: string, on: boolean) => {
-    if (single) { if (on) change([v]); else if (!props.required) change([]); return; }
-    change(on ? value.concat(v) : value.filter((x) => x !== v));
+    if (single) { if (on) change([v]); else change([]); return; }
+    const now = live.current;
+    change(on ? (now.includes(v) ? now : now.concat(v)) : now.filter((x) => x !== v));
   };
   const children = React.Children.map(props.children, function (child) {
     if (!React.isValidElement<ToggleButtonProps>(child) || child.props.value == null) return child;
     const v = String(child.props.value), own = child.props;
     return React.cloneElement(child, {
       pressed: value.indexOf(v) >= 0,
-      onPressedChange: (on: boolean) => { if (own.onPressedChange) own.onPressedChange(on); press(v, on); },
+      onPressedChange: (on: boolean) => { if (blocked(on)) return; if (own.onPressedChange) own.onPressedChange(on); press(v, on); },
       size: own.size ?? props.size,
       variant: own.variant ?? props.variant,
       disabled: own.disabled || props.disabled,
@@ -54,7 +61,8 @@ function ToggleGroupRender({ ref, ...props }: ToggleGroupProps & React.RefAttrib
   // A ButtonGroup, so it looks, lays out and wraps the same (GP1). size goes to each button rather than through
   // ButtonGroup's, so a button's own size still wins.
   return (
-    <ButtonGroup {...rest} ref={ref} {...{ 'data-component': 'toggle-group', 'data-type': single ? 'single' : 'multiple' }}
+    <ButtonGroup {...rest} ref={ref} {...{ 'data-component': 'toggle-group', 'data-type': single ? 'single' : 'multiple', 'data-disabled': props.disabled ? '' : undefined }}
+      aria-disabled={props.disabled || undefined}
       orientation={vertical ? 'vertical' : 'horizontal'} attached={props.attached} className={cn('srp-toggle-group', props.className)}>
       {children}
     </ButtonGroup>

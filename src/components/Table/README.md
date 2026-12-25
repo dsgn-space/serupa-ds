@@ -39,7 +39,7 @@ import { Table, TableHead, TableBody, TableFoot, TableRow, TableHeaderCell, Tabl
 ## When not to use
 
 - Items with a line or two of text each, such as people or files: use [List](../List/README.md) instead.
-- Items with pictures or a lot of content each: use [Card](../Card/README.md)s in a [Grid](../Grid/README.md).
+- Items with pictures or a lot of content each: use [Cards](../Card/README.md) in a [Grid](../Grid/README.md).
 - Laying out a page or a form in columns: use [Grid](../Grid/README.md) or [Stack](../Stack/README.md); a table is for data.
 
 ## Anatomy
@@ -117,7 +117,7 @@ The table keeps its header and caption in every state, so the page doesn't move 
 - A row with `href` is one link, named by its link cell's text ("Ada"), so screen readers hear one link per row, not a clickable row they can't find. Focus on it rings the whole row.
 - A resize handle is a focusable `separator` named for its column ("Resize Name column", the `tableResizeColumn` label), with `aria-valuenow`, `aria-valuemin` and `aria-valuemax` in pixels, so screen readers say the width as it changes. Before a width is set, its value is the column's drawn width. It's described as "Press Enter for width buttons" (the `tableResizeHint` label), since a separator can't say it opens anything. It's 12px wide; the arrow keys do what dragging does, and its popover's three buttons do the same for a pointer (Narrower and Wider move 16px; the `tableNarrower`, `tableWider` and `tableFitColumn` labels).
 - A `TableExpandCell`'s button is named for its row ("Details, Order 1001", `tableRowDetails`), with `aria-expanded` and `aria-controls` pointing at the `TableDetailRow`, which stays in the page, hidden, while closed. The header's cell is named "Details" (`tableDetails`) for screen readers and shows nothing. In right-to-left pages the chevron points left.
-- `TableColumnsMenu` is a [Popover](../Popover/README.md) titled "Columns" (`tableColumns`) of [Checkbox](../Checkbox/README.md)es named by the columns; a required column's box is checked and disabled.
+- `TableColumnsMenu` is a [Popover](../Popover/README.md) titled "Columns" (`tableColumns`) of [Checkboxes](../Checkbox/README.md) named by the columns; a required column's box is checked and disabled.
 - In print, the frame shows the whole table instead of its scrolled window, the header row repeats on every page, and a row isn't split across pages. `TableVirtualBody` prints up to 5,000 rows and appends a localized summary row ("Showing 5,000 of 12,345") when more rows exist.
 - Text and muted text keep 4.5:1 on plain, hovered, striped and selected rows, and the header text on its background; the selected bar keeps 3:1 (every theme, `Table.test.tsx`). Selection isn't shown by color alone: the bar shows it, and a `TableSelectCell`'s checkbox ("Select Ada, checked") says it to screen readers. Browsers ignore `aria-selected` on a plain table's rows, so `selected` doesn't set it; give selectable rows a `TableSelectCell`. The checkbox outline keeps 3:1 on a shaded row.
 
@@ -167,7 +167,7 @@ With Ctrl, ⌘ or Alt held, a resize handle leaves the arrows, Home and End to t
 | `TableCell` | `<td>` | `align`; `'end'` also gives tabular digits, for numbers; `link`: in a row with `href`, this cell holds the row's link (default: the first `TableCell`) |
 | `TableExpandCell` | `<td>` with a button, or `<th scope="col">` with `inHeader` | `label`: the row's name, for the button's; `expanded`, `onExpandedChange(expanded)`; `controls`: its `TableDetailRow`'s id; the rest goes to the cell |
 | `TableDetailRow` | `<tr>` with one `<td>` across | `open` (required: hidden while false), `colSpan` (required: every column); `id`, `className`, `ref` and the rest go to the `<tr>` |
-| `TableLoadingRows` | `<tbody>` of placeholder rows | `columns` (required: every column), `rows` (default 3), `label`: said once as they appear (default "Loading"); the rest goes to the `<tbody>` |
+| `TableLoadingRows` | `<tbody>` of placeholder rows | `columns` (required: every column), `rows` (default 3), `label`: said once as they appear (default "Loading…"); the rest goes to the `<tbody>` |
 | `TableMessageRow` | `<tr>` with one `<td>` across | `colSpan` (required: every column); children are the message, such as an EmptyState or an Alert with Retry; the rest goes to the `<tr>` |
 | `TableColumnsMenu` | a Button and a Popover | `columns` (required: `{ id, label, visible, required? }` in the table's order), `onColumnsChange(columns, { id, visible })` (required), `label` (default "Columns"); `ref`, `className`, `style` and other props go to the Columns button |
 | `TableVirtualBody` (beta) | `<tbody>` drawing only the rows in view | `count` (required); `renderRow(index)` (required) returns a `TableRow`; `itemKey(index)`: a stable key per row (default the index); `estimatedRowHeight`: a guess for rows not drawn yet (default 41, 36 at `size="sm"`); `overscan`: rows drawn beyond each edge (default 6); the rest goes to the `<tbody>` |

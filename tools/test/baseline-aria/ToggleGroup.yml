@@ -1,5 +1,5 @@
 # Disabled
-- group "Text alignment":
+- group "Text alignment" [disabled]:
   - button "Align left" [disabled] [pressed]
   - button "Align center" [disabled]
   - button "Align right" [disabled]

@@ -62,11 +62,16 @@ export function useSteps(options: UseStepsOptions): UseSteps {
   const moved = React.useRef(false);
   const headings = React.useRef(new Map<number, HTMLElement>());
 
+  // Not when something in the step just opened already has focus: a step opened because its check failed shows its
+  // ErrorSummary, which took focus first (a child's effect runs before this one), and the heading would take it away.
   React.useEffect(() => {
     if (!moved.current) return;
     const h = headings.current.get(current);
-    if (h) h.focus();
-  }, [current]);
+    if (!h) return;
+    const panel = h.closest('[id="' + id + '-step-' + current + '"]'), at = (h.getRootNode() as Document | ShadowRoot).activeElement;
+    if (panel && at && at !== h && panel.contains(at)) return;
+    h.focus();
+  }, [current, id]);
 
   const move = (to: number) => {
     // now moves at once, so a second back() before the render goes back from here.

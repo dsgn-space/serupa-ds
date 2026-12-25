@@ -103,3 +103,26 @@ describe('EventRegistration: a second press before the first send settles sends 
     expect(onRegister).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('EventRegistration: Gemini, 24 December, AUD-003', () => {
+  test('an event that fills up while the form is open lets people join the waiting list', async () => {
+    const onRegister = vi.fn(() => Promise.resolve());
+    const screen = await render(<EventRegistration event={event} onRegister={onRegister} />);
+    await screen.rerender(<EventRegistration event={{ ...event, taken: event.capacity }} onRegister={onRegister} />);
+    await screen.getByRole('textbox', { name: /^Your name/ }).fill('Ana');
+    await screen.getByRole('textbox', { name: /^Email/ }).fill('ana@example.com');
+    await screen.getByRole('button', { name: 'Join the waiting list' }).click();
+    await expect.poll(() => active().textContent).toBe('You’re on the waiting list');
+    expect(onRegister).toHaveBeenCalledWith(expect.objectContaining({ waitlist: true, ticket: '', count: 0 }));
+  });
+  test('a place coming free asks for a ticket again', async () => {
+    const onRegister = vi.fn(() => Promise.resolve());
+    const screen = await render(<EventRegistration event={{ ...event, taken: event.capacity }} onRegister={onRegister} />);
+    await screen.rerender(<EventRegistration event={event} onRegister={onRegister} />);
+    await screen.getByRole('textbox', { name: /^Your name/ }).fill('Ana');
+    await screen.getByRole('textbox', { name: /^Email/ }).fill('ana@example.com');
+    await screen.getByRole('button', { name: 'Register' }).click();
+    await expect.poll(() => document.body.textContent).toContain('Choose a ticket.');
+    expect(onRegister).not.toHaveBeenCalled();
+  });
+});

@@ -1,11 +1,11 @@
 # Badge
 
-A short label for status, counts and categories, optionally clickable. One size (20px tall, `text-xs`, 12px icons) in three styles (**subtle**, **solid**, **outline**), six tones built on the status colors and 17 palette tones for categories and tags. Every tone and style keeps 4.5:1 text in every theme. Extras: a status dot, a leading icon, a count and a remove button. States: hover, focus and active on clickable badges, and loading on any badge.
+A short label for status, counts and categories, optionally clickable. One size (20px tall, `text-xs`, 12px icons) in three styles (**subtle**, **solid**, **outline**), six tones built on the status colors and 17 palette tones for categories and tags. Every tone and style keeps 4.5:1 text in every theme, apart from three bright solid tones noted under Accessibility. Extras: a status dot, a leading icon, a count and a remove button. States: hover, focus and active on clickable badges, and loading on any badge.
 
 **Also called:** tag, chip, pill, label.
 
 ```jsx
-import { Badge } from '@diki-stwn/serupa-ds';
+import { Badge, Icon } from '@diki-stwn/serupa-ds';
 
 <Badge>Draft</Badge>                                    // subtle, neutral
 <Badge tone="success" dot>Online</Badge>
@@ -77,7 +77,7 @@ Drawn from the `Extras` story.
 ### Tones
 
 - **`neutral`** (default): `fill-tertiary` fill and `fg` (subtle, outlined in the text color at 20% like every subtle badge), `bg-inverse` and `fg-inverse` (solid), `border` and `fg` (outline).
-- **`primary`**: the theme's brand color, through the alias colors (`accent-subtle`, `accent`, `fg-on-accent`), so it follows Blue, Violet and Emerald.
+- **`primary`**: the theme's brand color, through the alias colors (`accent-subtle`, `accent`, `fg-on-accent`), so it follows every brand theme.
 - **Statuses**: `success` (green), `warning` (amber), `danger` (red), `info` (sky), through the status roles (`success-subtle`, `fg-success`, `success` and the same for the others, with `white` text on the solid fill), so a theme or page that sets `--success` or `--danger` moves its badges too.
 - **Palette**: `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `rose`, for categories and tags.
 
@@ -154,7 +154,7 @@ The same as Button's, each with a component token to tune it or turn it off. Onl
 | `loading` | boolean | `false` | A ring at the icon size replaces the content and the badge keeps its width. Sets `aria-busy`; on a clickable badge also `aria-disabled`, and clicks, Enter and Space do nothing while focus stays. A remove button is disabled meanwhile. Once the ring shows, it stays at least 500ms, so loading that ends a moment later doesn't flash it |
 | `loadingLabel` | string | `'Loading…'` | Said to screen readers when loading starts, not shown ("" says nothing) |
 
-Any other attribute (`id`, `className`, `style`, `title`, `type`, `aria-*`, `data-*`, `ref`) goes to the outer element: a `<span>`, or the `<button>` or link when clickable. Every badge has `data-component="badge"`, `data-variant`, `data-tone` and `data-size` for tests, plus `data-interactive` when clickable and `data-loading` while loading.
+Any other attribute (`className`, `style`, `title`, `type`, `aria-*`, `data-*`, `ref`) goes to the outer element: a `<span>`, or the `<button>` or link when clickable. Every badge has `data-component="badge"`, `data-variant`, `data-tone` and `data-size` for tests, plus `data-interactive` when clickable and `data-loading` while loading.
 
 ## Component tokens
 

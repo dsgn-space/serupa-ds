@@ -43,7 +43,9 @@ function TypeToConfirmRender({ ref, ...props }: TypeToConfirmProps & React.RefAt
   // full-width mode types "ｍｙ－ｒｅｐｏ", which is "my-repo" to the reader, and runs of spaces (or a no-break
   // space from a copied name) are one space (L8E15).
   const norm = (s: string) => s.normalize('NFKC').trim().replace(/\s+/g, ' ');
-  const matched = !!phrase && same(norm(text), norm(phrase));
+  // A phrase of only spaces is no phrase: empty input would match it and unlock the action with no deliberate step.
+  const target = norm(phrase);
+  const matched = !!target && same(norm(text), target);
   const told = React.useRef(false);
   React.useEffect(() => {
     if (matched === told.current) return;
@@ -56,12 +58,12 @@ function TypeToConfirmRender({ ref, ...props }: TypeToConfirmProps & React.RefAt
   // What was typed goes once the Dialog or Drawer around it closes (it stays mounted), or its form resets: reopened,
   // the button would already work, without the deliberate step it's there for (L8E101).
   React.useEffect(() => {
-    const at = field.current, box = at && (at.closest('dialog') || at.form);
-    if (!box) return;
+    // Both when a form sits in a dialog: either one ends the attempt.
+    const at = field.current, dialog = at && at.closest('dialog'), form = at && at.form;
     const clear = () => setText('');
-    const type = box.tagName === 'DIALOG' ? 'close' : 'reset';
-    box.addEventListener(type, clear);
-    return () => box.removeEventListener(type, clear);
+    if (dialog) dialog.addEventListener('close', clear);
+    if (form) form.addEventListener('reset', clear);
+    return () => { if (dialog) dialog.removeEventListener('close', clear); if (form) form.removeEventListener('reset', clear); };
   }, []);
   return (
     <div {...rest} ref={ref} className={cn('srp-type-to-confirm', className)} data-component="type-to-confirm">

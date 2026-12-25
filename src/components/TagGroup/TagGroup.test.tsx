@@ -346,3 +346,13 @@ describe('TagGroup: the 18 December audit, run 3', () => {
     expect(document.activeElement?.id).toBe('away');
   });
 });
+
+describe('TagGroup: quick presses (Gemini, 24 December, the kind of ToggleGroup BUG-006)', () => {
+  test('two tags picked before the group redraws are both picked', async () => {
+    const calls: string[][] = [];
+    await render(<TagGroup aria-label="Labels" items={tags} selectionMode="multiple" onSelectedChange={(v) => calls.push([...v])} />);
+    row('design').click();
+    row('bug').click();
+    expect(calls.at(-1)).toEqual(['design', 'bug']);
+  });
+});

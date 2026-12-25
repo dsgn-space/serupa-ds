@@ -77,11 +77,15 @@ function SplitterRender({ ref, ...props }: SplitterProps & React.RefAttributes<H
   const panes = React.Children.toArray(children);
   if (process.env.NODE_ENV !== 'production' && panes.length !== 2) warnOnce('splitter-two', 'Splitter: give it exactly two children, the two panes (it got ' + panes.length + ').');
 
+  // The size a key or Enter starts from: the one just set, before React draws it, so two quick presses make two
+  // steps (or close and reopen) rather than one twice. A controlled size stays the app's until it renders it.
+  const live = React.useRef(size);
+  useIsoLayoutEffect(() => { live.current = size; }, [size]);
   const change = (n: number) => {
     setSlide(null);
     const next = Math.round(n * 100) / 100;
-    if (next === size) return;
-    if (!controlled) { setOwn(next); setMovedUnder(storageKey); save(storageKey, next); }
+    if (next === live.current) return;
+    if (!controlled) { live.current = next; setOwn(next); setMovedUnder(storageKey); save(storageKey, next); }
     if (onSizeChange) onSizeChange(next);
   };
   // Only a collapsible pane collapses: one with min={0} that reached 0 stays a pane the arrows move.
@@ -103,7 +107,7 @@ function SplitterRender({ ref, ...props }: SplitterProps & React.RefAttributes<H
   };
   const toggle = () => {
     if (!collapsible) return;
-    const closing = size > 0, at = slide ? offset() : 0;
+    const closing = live.current > 0, at = slide ? offset() : 0;
     change(closing ? 0 : restore);
     const moves = paneB && parseFloat(getComputedStyle(paneB).transitionDuration) > 0;
     setSlide(moves ? { to: closing ? 'closed' : 'open', px: closing && paneA ? extent(paneA) : 0, at, run: false,
@@ -117,8 +121,9 @@ function SplitterRender({ ref, ...props }: SplitterProps & React.RefAttributes<H
     const back = horizontal ? (rtl(e.currentTarget) ? 'ArrowRight' : 'ArrowLeft') : 'ArrowUp';
     const on = horizontal ? (rtl(e.currentTarget) ? 'ArrowLeft' : 'ArrowRight') : 'ArrowDown';
     let to: number | null = null;
-    if (e.key === back) to = collapsed ? 0 : fit(size - step);
-    else if (e.key === on) to = collapsed ? min : fit(size + step);
+    const now = live.current, shut = !!collapsible && now === 0;
+    if (e.key === back) to = shut ? 0 : fit(now - step);
+    else if (e.key === on) to = shut ? min : fit(now + step);
     else if (e.key === 'Home') to = min;
     else if (e.key === 'End') to = max;
     else if (e.key === 'Enter' && collapsible) { e.preventDefault(); toggle(); return; }
@@ -186,7 +191,8 @@ function SplitterRender({ ref, ...props }: SplitterProps & React.RefAttributes<H
   const scrollsB = useScrolls(paneB);
   // A parent that collapses the first pane (size 0) while focus is in it hides what has focus: focus goes to the
   // handle, as with Enter on the handle, instead of dropping to the page (GN3). focusedIn notes it was there, for a
-  // browser that has already moved focus to the body by the time this runs.
+  // browser that has already moved focus to the body by the time this runs. Focus that left for the page itself (to
+  // nothing, while the pane still shows) left it: collapsing then takes nothing.
   const focusedIn = React.useRef(false);
   useIsoLayoutEffect(() => {
     if (!collapsed || !paneA || !handle.current) return;
@@ -222,7 +228,7 @@ function SplitterRender({ ref, ...props }: SplitterProps & React.RefAttributes<H
       className={cn('srp-splitter', 'srp-splitter--' + direction, className)} data-component="splitter" data-direction={direction}
       data-placing={placing || undefined} data-slide={sliding ? (sliding.run ? 'run' : 'start') : undefined} data-slide-to={sliding ? sliding.to : undefined} onPointerDownCapture={onPlace}>
       <div ref={setPaneA} id={first} tabIndex={scrollsA ? 0 : undefined} className="srp-splitter__pane srp-splitter__pane--first" style={{ flexBasis: size + '%' }} hidden={(collapsed && !(sliding && sliding.to === 'closed')) || undefined} inert={(collapsed && !!sliding) || undefined}
-        onFocus={() => { focusedIn.current = true; }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget) && e.relatedTarget) focusedIn.current = false; }}>{panes[0]}</div>
+        onFocus={() => { focusedIn.current = true; }} onBlur={(e) => { const p = e.currentTarget; if (!p.contains(e.relatedTarget) && (e.relatedTarget || !(p.hidden || p.inert))) focusedIn.current = false; }}>{panes[0]}</div>
       <div ref={handle} role="separator" tabIndex={0} className="srp-splitter__handle" aria-orientation={direction === 'horizontal' ? 'vertical' : 'horizontal'}
         aria-valuenow={Math.round(size)} aria-valuemin={collapsible ? 0 : Math.round(min)} aria-valuemax={Math.round(max)} aria-controls={first}
         aria-label={separatorLabel || sds.labels.resizePanes} data-state={collapsed ? 'collapsed' : undefined}

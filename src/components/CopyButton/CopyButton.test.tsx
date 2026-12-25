@@ -269,3 +269,15 @@ describe('CopyButton surface', () => {
     expect(inks('om-light')).toContain('rgb(0, 0, 0)');
   });
 });
+
+describe('CopyButton: Gemini, 24 December, AUD-001', () => {
+  test('an icon-only button keeps the aria-label it is given, and still says when it copied', async () => {
+    await render(<SerupaProvider locale="en-US"><CopyButton id="al" value="sk_live_1" iconOnly aria-label="Copy API key" timeout={100} /></SerupaProvider>);
+    const name = () => { const b = el('al'); const by = b.getAttribute('aria-labelledby'); return by ? document.getElementById(by)?.textContent : b.getAttribute('aria-label'); };
+    expect(el('al').getAttribute('aria-label')).toBe('Copy API key');
+    expect(name()).toBe('Copy API key');
+    await userEvent.click(el('al'));
+    await expect.poll(name).toBe('Copied');
+    await expect.poll(name).toBe('Copy API key');
+  });
+});
