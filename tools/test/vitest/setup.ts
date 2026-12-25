@@ -82,7 +82,7 @@ beforeEach(async () => {
 });
 
 // In the merge queue a failed test runs once more (retry in vitest.config.ts), so one flake can't drop a group. A test
-// that passes only on its second try says so in the log; CI collects these lines into the "Flaky tests" issue, where
+// that passes only on its second try says so in the log; CI collects these lines on the queue run's summary page ("Flaky tests"), where
 // each is a test to fix.
 beforeEach((ctx) => {
   ctx.onTestFinished(() => {
