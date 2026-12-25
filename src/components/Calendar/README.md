@@ -26,7 +26,7 @@ const [day, setDay] = React.useState<Date | null>(null);
 
 ## Anatomy
 
-Drawn from the `Default` story.
+Drawn from the `Playground` story.
 
 1. **Header** (`.srp-calendar__header`): the month shown and the ways to change it.
 2. **Heading** (`.srp-calendar__heading`): the month and year. It opens a grid of months (`.srp-calendar__periods`), and that one a grid of years.
