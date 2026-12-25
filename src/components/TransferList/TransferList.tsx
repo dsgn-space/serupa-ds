@@ -61,7 +61,9 @@ export interface TransferListProps extends Omit<React.HTMLAttributes<HTMLDivElem
 // memoized wrapper component in their place wouldn't do.
 function boxFor(boxes: WeakMap<TransferListOption, React.ReactElement>, o: TransferListOption) {
   let box = boxes.get(o);
-  if (!box) { box = <Checkbox key={o.value} value={o.value} disabled={o.disabled} description={o.description}>{o.label}</Checkbox>; boxes.set(o, box); }
+  // The boxes only pick what to move, so they belong to no form (no element has the id ""): a form around the list
+  // gets the chosen values under its name, not each ticked box under the group's made-up one.
+  if (!box) { box = <Checkbox key={o.value} value={o.value} disabled={o.disabled} description={o.description} form="">{o.label}</Checkbox>; boxes.set(o, box); }
   return box;
 }
 

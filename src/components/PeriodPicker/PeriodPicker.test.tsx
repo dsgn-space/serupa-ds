@@ -406,3 +406,13 @@ describe('PeriodPicker: a controlled close where the app moves focus', () => {
     expect(document.activeElement).toBe(page.getByRole('textbox', { name: 'Next' }).element());
   });
 });
+
+describe("its Field's label", () => {
+  test('a click on it focuses the control and leaves the popup shut, as a click on a Select\'s label does', async () => {
+    const screen = await render(<Field label="Billing month"><PeriodPicker /></Field>);
+    await userEvent.click(screen.getByText('Billing month', { exact: true }));
+    const control = screen.getByRole('combobox', { name: 'Billing month' }).element();
+    expect([document.activeElement === control, control.getAttribute('aria-expanded')]).toEqual([true, 'false']);
+  });
+});
+

@@ -199,3 +199,13 @@ describe('TransferList (bug hunt, 23 December)', () => {
     });
   });
 });
+
+describe('in a form', () => {
+  test('the form gets the chosen values under its name, and nothing for the boxes ticked to move', async () => {
+    const screen = await render(en(<form id="tl-form"><TransferList aria-label="Columns" name="cols" options={options} defaultValue={['email']} /></form>));
+    for (const box of screen.getByRole('checkbox').elements()) (box as HTMLInputElement).click();
+    const sent = [...new FormData(document.getElementById('tl-form') as HTMLFormElement).keys()];
+    expect([...new Set(sent)]).toEqual(['cols']);
+  });
+});
+
