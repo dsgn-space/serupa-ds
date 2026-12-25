@@ -258,7 +258,7 @@ export const labels: SerupaLabels = {
   clearNotificationsConfirm: 'Ștergi toate notificările? Acțiunea nu poate fi anulată.',
   keepNotifications: 'Păstrează-le',
   notificationSettings: 'Setări pentru notificări',
-  notificationsUnread: (count) => (count ? 'Notificări, ' + n(count) + ' necitite' : 'Notificări'),
+  notificationsUnread: (count) => (count ? 'Notificări, ' + n(count) + (count === 1 ? ' necitită' : ' necitite') : 'Notificări'),
   decrease: 'Micșorează',
   increase: 'Mărește',
   pagination: 'Paginare',

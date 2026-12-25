@@ -451,3 +451,21 @@ describe('Pagination: Gemini, 25 December (the kind of Breadcrumb AUD-003)', () 
     expect([getComputedStyle(l).listStyleType, l.getAttribute('role')]).toEqual(['none', 'list']);
   });
 });
+
+describe('Pagination: Gemini, 25 December, evening', () => {
+  test('AUD-002: Ctrl or ⌘ on a getHref page link or arrow opens it elsewhere and leaves this page', async () => {
+    const onPageChange = vi.fn();
+    await render(<Pagination id="g-mod" count={5} defaultPage={1} getHref={(n) => '#page-' + n} onPageChange={onPageChange} />, { wrapper: EnUS });
+    const prevent = (e: MouseEvent) => e.preventDefault();
+    document.addEventListener('click', prevent);
+    try {
+      named('g-mod', 'Page 3').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true }));
+      named('g-mod', 'Next page').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, metaKey: true }));
+      named('g-mod', 'Page 4').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, shiftKey: true }));
+    } finally {
+      document.removeEventListener('click', prevent);
+    }
+    expect(onPageChange.mock.calls).toEqual([]);
+    expect(named('g-mod', 'Page 1').getAttribute('aria-current')).toBe('page');
+  });
+});

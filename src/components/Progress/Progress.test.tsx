@@ -285,3 +285,28 @@ describe('hunt s2', () => {
     expect([value('almost'), aria('almost')[3]]).toEqual(['99%', '99%']);
   });
 });
+
+describe('Progress: Gemini, 25 December', () => {
+  test('BUG-004: a bar\'s aria-describedby is on its progressbar, not the box around it', async () => {
+    await render(<Wrap><p id="g-hint">About a minute left</p><Progress id="g-d" label="Upload" value={40} aria-describedby="g-hint" /></Wrap>);
+    expect([pb('g-d').getAttribute('aria-describedby'), el('g-d').getAttribute('aria-describedby')]).toEqual(['g-hint', null]);
+  });
+
+  test('BUG-011: a ring at 0 paints no arc, and one past 0 does', async () => {
+    await render(<Wrap><Progress id="g-z" variant="circle" aria-label="Upload" value={0} /><Progress id="g-o" variant="circle" aria-label="Upload" value={5} /></Wrap>);
+    const shown = (id: string) => [...el(id).querySelectorAll('circle')].slice(1).map((a) => css(a).visibility);   // the track, then the arc's edge and the arc
+    expect([shown('g-z'), shown('g-o')]).toEqual([['hidden', 'hidden'], ['visible', 'visible']]);
+  });
+
+  test('BUG-012: a label of 0 is in what announceComplete says', async () => {
+    function App(props: { v: number }) { return <Wrap><Progress id="g-n" label={0} value={props.v} announceComplete /></Wrap>; }
+    const screen = await render(<App v={10} />);
+    const live = document.querySelector('[data-srp-announcer]')!, said: string[] = [];
+    const watch = new MutationObserver(() => { if (live.textContent) said.push(live.textContent); });
+    watch.observe(live, { childList: true, characterData: true, subtree: true });
+    await screen.rerender(<App v={100} />);
+    await expect.poll(() => said.length).toBeGreaterThan(0);
+    watch.disconnect();
+    expect(said.at(-1)).toBe('0: complete');
+  });
+});

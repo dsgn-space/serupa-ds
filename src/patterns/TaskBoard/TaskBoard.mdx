@@ -16,7 +16,7 @@ A team's tasks in columns, one per stage: cards move between them and are saved 
 ## When not to use it
 
 - Not for one list to reorder: that's Sortable list on its own.
-- Not for tasks with many fields to compare or sort: that's the List with search and filters pattern, with a status column.
+- Not for tasks with many fields to compare or sort: that's the [List with search and filters pattern](?path=/docs/patterns-list-with-search-and-filters--docs), with a status column.
 
 ## What each part is for
 
@@ -45,5 +45,5 @@ A move that can't be saved. Move any card to try it:
 - **Saving each move.** `onMove` gets the card and where it came from and went to: return its promise, and reject it when saving fails. Send moves in order, since a second move of the same card can start before the first is saved.
 - **Making the task.** `onAdd` gets the title and the column: return the new task's id, or a promise of it, and reject it when saving fails.
 - **Other people's changes.** When someone else moves a card, pass new `columns` on a new `key`, or keep the columns in your own state and say what changed in a toast.
-- **Opening a task.** Give the card's title a link to the task's page (the Detail page pattern) in your own `renderCard`.
+- **Opening a task.** Give the card's title a link to the task's page (the [Detail page pattern](?path=/docs/patterns-detail-page--docs)) in your own `renderCard`.
 - Rendering a `Toaster` once in the app.

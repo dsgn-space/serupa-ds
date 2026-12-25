@@ -1,6 +1,6 @@
 # Skeleton
 
-Gray placeholder shapes where content is loading, so the layout is already in place and nothing jumps when the content arrives. Lines stand in for text, a circle for an avatar, a rectangle for an image or a card. It replaces `<Loader variant="skeleton">`, which is deprecated and leaves in the next major.
+Gray placeholder shapes where content is loading, so the layout is already in place and nothing jumps when the content arrives. Lines stand in for text, a circle for an avatar, a rectangle for an image or a card.
 
 **Also called:** placeholder, shimmer, loading placeholder.
 
@@ -27,13 +27,13 @@ import { Skeleton } from "@diki-stwn/serupa-ds";
 
 - You can't tell what shape the content will take, or the wait is a task rather than content (a search, an AI reply): use [Loader](../Loader/README.md).
 - Waits you can measure (uploads, imports): use [Progress](../Progress/README.md).
-- A list, table or grid that loads its own rows: Table, List, DataGrid, Kanban and Chart draw their own skeleton rows while `loading` is set.
+- A list, table or grid that loads its own rows: [Table](../Table/README.md), [List](../List/README.md), [DataGrid](../DataGrid/README.md), [Kanban](../Kanban/README.md) and [Chart](../Chart/README.md) draw their own skeleton rows while `loading` is set.
 
 ## Anatomy
 
 Drawn from the `Profile` story.
 
-1. **Skeleton** (`.srp-skeleton`): the whole placeholder, named "Loading" (or your label) for screen readers.
+1. **Skeleton** (`.srp-skeleton`): the whole placeholder, named "Loading…" (or your label) for screen readers.
 2. **Line** (`.srp-skeleton__line`): one line of text, as tall as the size's text line.
 3. **Bone** (`.srp-skeleton__bone`): the gray shape with the sweeping shine.
 

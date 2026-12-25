@@ -196,7 +196,7 @@ export const labels: SerupaLabels = {
     ? `${name} ${new Intl.ListFormat('hi', { type: 'disjunction' }).format(types.map((t) => KINDS[t] || t))} नहीं है।`
     : `${name}: इस तरह की फ़ाइल स्वीकार नहीं होती।`),
   fileTooLarge: (name, limit) => `${name} ${limit} से बड़ी है।`,
-  fileTooMany: (name, max) => `${name} नहीं जोड़ी गई: ज़्यादा से ज़्यादा ${n(max)} फ़ाइलें।`,
+  fileTooMany: (name, max) => `${name} नहीं जोड़ी गई: ज़्यादा से ज़्यादा ${n(max)} ${max === 1 ? 'फ़ाइल' : 'फ़ाइलें'}।`,
   fileOnlyOne: (name) => `${name} नहीं जोड़ी गई: सिर्फ़ एक फ़ाइल।`,
   fileMissing: (multiple) => (multiple ? 'कम से कम एक फ़ाइल चुनें।' : 'एक फ़ाइल चुनें।'),
   fileFolder: (name) => `${name} एक फ़ोल्डर है: इसके अंदर की फ़ाइलें चुनें।`,

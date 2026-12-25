@@ -1,6 +1,6 @@
 # ToggleGroup
 
-A set of [ToggleButton](../ToggleButton/README.md)s that share one value: one on at a time, such as text alignment or a view mode, or any number, such as bold, italic and underline. It looks like a [ButtonGroup](../ButtonGroup/README.md) and reports the buttons that are on as one array.
+A set of [ToggleButtons](../ToggleButton/README.md) that share one value: one on at a time, such as text alignment or a view mode, or any number, such as bold, italic and underline. It looks like a [ButtonGroup](../ButtonGroup/README.md) and reports the buttons that are on as one array.
 
 **Also called:** toggle button group, icon toggle group.
 
@@ -35,7 +35,7 @@ import { ToggleGroup, ToggleButton } from "@diki-stwn/serupa-ds";
 
 - Give each ToggleButton a `value`. Children without one, such as a Divider, render as they are.
 - `selectionMode="single"` (the default) turns the others off when one turns on. Pressing the one that's on turns it off, unless `required`.
-- `size`, `variant` and `disabled` on the group reach the buttons that don't set their own.
+- `size` and `variant` on the group reach the buttons that don't set their own; `disabled` on the group turns every button off.
 - `attached` and `orientation` work as on ButtonGroup: an attached row wider than its container wraps as separate toggles (with `data-wrapped` on the group) and joins again once there's room.
 - Put it in a [Toolbar](../Toolbar/README.md) to give a row of groups one Tab stop with arrow keys.
 

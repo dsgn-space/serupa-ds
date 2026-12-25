@@ -287,13 +287,10 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
   const nudgeRef = useLatest(nudge);
   const hold = React.useRef<{ by: number; timer: number } | null>(null);
   const stop = React.useCallback(() => { const h = hold.current; if (h) { window.clearTimeout(h.timer); window.clearInterval(h.timer); h.timer = 0; } }, []);
-  React.useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') stop(); };
-    // The press's click comes right after pointerup, if at all (not when it ended off the button): forget the press after it.
-    const up = () => { stop(); window.setTimeout(() => { hold.current = null; }, 0); };
-    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', stop); window.addEventListener('blur', stop); window.addEventListener('keydown', onKey);
-    return () => { stop(); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', stop); window.removeEventListener('blur', stop); window.removeEventListener('keydown', onKey); };
-  }, [stop]);
+  // The page's listeners that end a hold are there only from a press to the pointerup after it, so a page of a
+  // thousand fields listens to nothing while no one holds a button.
+  const unlisten = React.useRef<(() => void) | null>(null);
+  React.useEffect(() => () => { stop(); unlisten.current?.(); }, [stop]);
   const atEnd = (by: number) => locked || (by < 0 ? min !== undefined && now != null && now <= min : max !== undefined && now != null && now >= max);
   // every render: the end of the range disables the button, and a disabled button gets no pointerup, so a hold stops there.
   React.useEffect(() => { const h = hold.current; if (h && h.timer && atEnd(h.by)) stop(); });
@@ -302,6 +299,14 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
     e.preventDefault();   // focus stays in the field, for any button
     if (e.button !== 0) return;
     stop(); press(by);
+    if (!unlisten.current) {
+      const onKey = (k: KeyboardEvent) => { if (k.key === 'Escape') stop(); };
+      // The press's click comes right after pointerup, if at all (not when it ended off the button): forget the press after it.
+      const up = () => { stop(); off(); window.setTimeout(() => { hold.current = null; }, 0); };
+      const off = () => { unlisten.current = null; window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', stop); window.removeEventListener('blur', stop); window.removeEventListener('keydown', onKey); };
+      window.addEventListener('pointerup', up); window.addEventListener('pointercancel', stop); window.addEventListener('blur', stop); window.addEventListener('keydown', onKey);
+      unlisten.current = off;
+    }
     const h = { by: by, timer: 0 };
     h.timer = window.setTimeout(() => { if (hold.current === h) h.timer = window.setInterval(() => nudgeRef.current(by), holdRepeat); }, holdDelay);
     hold.current = h;

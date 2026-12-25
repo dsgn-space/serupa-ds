@@ -257,7 +257,7 @@ export const labels: SerupaLabels = {
   clearNotificationsConfirm: 'לנקות את כל ההתראות? אי אפשר לבטל את הפעולה.',
   keepNotifications: 'השארה',
   notificationSettings: 'הגדרות התראות',
-  notificationsUnread: (count) => (count ? 'התראות, ' + n(count) + ' שלא נקראו' : 'התראות'),
+  notificationsUnread: (count) => (count ? 'התראות, ' + (count === 1 ? 'התראה אחת שלא נקראה' : n(count) + ' שלא נקראו') : 'התראות'),
   decrease: 'הפחתה',
   increase: 'הגדלה',
   pagination: 'עימוד',

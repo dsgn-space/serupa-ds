@@ -51,8 +51,8 @@ export interface Product {
 export interface ProductGridLabels {
   /** Before the old price of a product on sale. */
   was: string;
-  /** The sale Badge: the saving as a whole percentage. */
-  off: (percent: number) => string;
+  /** The sale Badge: the saving as a whole percentage, and formatted to show (in the locale's digits). */
+  off: (percent: number, formatted: string) => string;
   /** The rating image's name, before its value. */
   rating: string;
   /** The number of reviews: count to pick the word, formatted to show (in the locale's digits). */
@@ -71,7 +71,7 @@ export interface ProductGridLabels {
 
 const english: ProductGridLabels = {
   was: 'Was',
-  off: (percent) => `${percent}% off`,
+  off: (_percent, formatted) => `${formatted}% off`,
   rating: 'Rating',
   reviews: (count, formatted) => `${formatted} ${count === 1 ? 'review' : 'reviews'}`,
   addToCart: 'Add to cart',
@@ -108,6 +108,7 @@ export function ProductCard({ product: p, currency, onAddToCart, headingLevel = 
   const [busy, setBusy] = React.useState(false);
   const money = (value: number) => formatNumber(value, locale, { format: 'currency', currency, ...(Number.isInteger(value) && { minimumFractionDigits: 0, maximumFractionDigits: 0 }) });
   const sale = p.was !== undefined && p.was > p.price;
+  const pct = sale ? Math.floor(Number(((1 - p.price / p.was!) * 100).toFixed(6))) : 0;
   const add = async () => {
     setBusy(true);
     try {
@@ -125,7 +126,8 @@ export function ProductCard({ product: p, currency, onAddToCart, headingLevel = 
       <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <span className="text-lg font-semibold">{money(p.price)}</span>
         {sale && <span className="text-sm text-fg-secondary">{l.was} <del>{money(p.was!)}</del></span>}
-        {sale && <Badge tone="danger">{l.off(Math.floor(Number(((1 - p.price / p.was!) * 100).toFixed(6))))}</Badge>}
+        {/* A saving under 1% shows no badge: "0% off" would say there's none. */}
+        {pct > 0 && <Badge tone="danger">{l.off(pct, formatNumber(pct, locale))}</Badge>}
       </p>
       {p.rating !== undefined && (
         // A <div>, since Rating is one: inside a <p>, server HTML would end the <p> there and hydrating wouldn't match.

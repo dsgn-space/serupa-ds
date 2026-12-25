@@ -773,3 +773,20 @@ describe('NumberInput: Gemini, 24 December (5)', () => {
     });
   });
 });
+
+describe('NumberInput: Gemini, 25 December, AUD-005', () => {
+  test('a field no one holds a stepper of adds no listener to the page; a hold adds them, and its pointerup takes them away', async () => {
+    const add = vi.spyOn(window, 'addEventListener'), remove = vi.spyOn(window, 'removeEventListener');
+    try {
+      const watched = (m: typeof add) => m.mock.calls.filter(([t]) => ['pointerup', 'pointercancel', 'blur', 'keydown'].includes(String(t))).length;
+      await mount(<SerupaProvider locale="en-US"><NumberInput id="g-l1" aria-label="A" defaultValue={1} /><NumberInput id="g-l2" aria-label="B" defaultValue={1} /></SerupaProvider>);
+      expect(watched(add)).toBe(0);
+      const plus = document.querySelector('#g-l1')!.parentElement!.querySelectorAll('button')[1]!;
+      plus.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, pointerType: 'mouse' }));
+      expect(watched(add)).toBe(4);
+      window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, button: 0, pointerType: 'mouse' }));
+      expect(watched(remove)).toBe(4);
+      await expect.poll(() => (document.getElementById('g-l1') as HTMLInputElement).value).toBe('2');
+    } finally { add.mockRestore(); remove.mockRestore(); }
+  });
+});

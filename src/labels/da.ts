@@ -254,7 +254,7 @@ export const labels: SerupaLabels = {
   clearNotificationsConfirm: 'Vil du rydde alle notifikationer? Det kan ikke fortrydes.',
   keepNotifications: 'Behold dem',
   notificationSettings: 'Indstillinger for notifikationer',
-  notificationsUnread: (count) => (count ? 'Notifikationer, ' + n(count) + ' ulæste' : 'Notifikationer'),
+  notificationsUnread: (count) => (count ? 'Notifikationer, ' + n(count) + (count === 1 ? ' ulæst' : ' ulæste') : 'Notifikationer'),
   decrease: 'Formindsk',
   increase: 'Forøg',
   pagination: 'Sidenavigation',

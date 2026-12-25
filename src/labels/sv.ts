@@ -253,7 +253,7 @@ export const labels: SerupaLabels = {
   clearNotificationsConfirm: 'Rensa alla aviseringar? Det går inte att ångra.',
   keepNotifications: 'Behåll dem',
   notificationSettings: 'Aviseringsinställningar',
-  notificationsUnread: (count) => (count ? 'Aviseringar, ' + n(count) + ' olästa' : 'Aviseringar'),
+  notificationsUnread: (count) => (count ? 'Aviseringar, ' + n(count) + (count === 1 ? ' oläst' : ' olästa') : 'Aviseringar'),
   decrease: 'Minska',
   increase: 'Öka',
   pagination: 'Sidnavigering',

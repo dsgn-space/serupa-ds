@@ -19,7 +19,7 @@ import { SplitButton, MenuItem } from "@diki-stwn/serupa-ds";
 
 ## When not to use
 
-- Actions that aren't ways to do the same thing: use separate [Button](../Button/README.md)s or a [ButtonGroup](../ButtonGroup/README.md).
+- Actions that aren't ways to do the same thing: use separate [Buttons](../Button/README.md) or a [ButtonGroup](../ButtonGroup/README.md).
 - No main action, only a list of choices: use a [Menu](../Menu/README.md) on one Button.
 - Picking one option that stays chosen: use [Select](../Select/README.md) or [SegmentedControl](../SegmentedControl/README.md).
 
@@ -34,7 +34,7 @@ Drawn from the `Default` story.
 
 - Label the main button with the action itself ("Publish"), and the menu with what it holds ("More publish options").
 - Put the variations in the menu, not unrelated actions, and keep it short: three to five items.
-- Give both halves one variant (the `variant` prop does). Two primary halves get an edge between them in their text color.
+- Give both halves one variant (the `variant` prop does). Two primary halves stand a 1px cut apart (`--split-button-gap`); set `--split-button-divider` for a line in their text color instead.
 - Use `loading` while the main action runs: the main button shows a Loader and can't be pressed twice; the menu stays usable.
 
 ### Do and don't
@@ -46,7 +46,7 @@ Drawn from the `Default` story.
 
 - **Role and name:** a `role="group"` (name it with `aria-label` when the page has several) holding two buttons. The main one is named by its label; the arrow by `menuLabel`, with `aria-haspopup="menu"` and `aria-expanded`, and the same words as a tooltip.
 - **Keyboard:** Tab reaches each half. Enter or Space on the main button runs it; on the arrow, Enter, Space or Down opens the menu on its first item and Up on its last. Escape closes it and puts focus back on the arrow (from Menu).
-- **Contrast:** each half keeps Button's colors and contrast in every theme. The edge between two primary halves is decoration, so it has no minimum.
+- **Contrast:** each half keeps Button's colors and contrast in every theme. The cut or line between two primary halves is decoration, so it has no minimum.
 - **What's still yours:** a `menuLabel` that says what the menu holds, and an `aria-label` on the group when there are several on the page.
 
 ## Props

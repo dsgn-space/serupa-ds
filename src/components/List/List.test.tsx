@@ -482,3 +482,27 @@ describe('List: Gemini, 25 December (the kind of SaveStatus BUG-017)', () => {
     expect(el('g-i').querySelectorAll('*').length).toBe(el('g-j').querySelectorAll('*').length);
   });
 });
+
+describe('List: Gemini, 25 December, evening', () => {
+  const rows = (calls: string[][]) => (
+    <List aria-label="Files" selectionMode="multiple" values={['a', 'b', 'c']} onSelectedChange={(v) => calls.push(v)}>
+      <ListItem value="a" title="A" />
+      <ListItem value="b" title="B" disabled />
+      <ListItem value="c" title="C" />
+    </List>
+  );
+  test('BUG-006: Ctrl+A with values leaves out a disabled row it draws', async () => {
+    const calls: string[][] = [];
+    await render(rows(calls));
+    document.querySelector<HTMLElement>('[data-list-value="a"]')!.focus();
+    await userEvent.keyboard('{Control>}a{/Control}');
+    expect(calls.at(-1)).toEqual(['a', 'c']);
+  });
+  test('BUG-010: Ctrl+Shift+A and Ctrl+Alt+A are not Select all', async () => {
+    const calls: string[][] = [];
+    await render(rows(calls));
+    document.querySelector<HTMLElement>('[data-list-value="a"]')!.focus();
+    await userEvent.keyboard('{Control>}{Shift>}a{/Shift}{/Control}{Control>}{Alt>}a{/Alt}{/Control}');
+    expect(calls).toEqual([]);
+  });
+});

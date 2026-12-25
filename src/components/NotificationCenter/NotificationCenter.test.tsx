@@ -318,3 +318,18 @@ describe('NotificationCenter: Gemini, 25 December (the kind of SaveStatus BUG-01
     expect(rows[0]).toBe(rows[1]);
   });
 });
+
+describe('NotificationCenter: Gemini, 25 December, evening', () => {
+  test('AUD-001: confirming Clear all keeps focus in the drawer when the app empties the list later', async () => {
+    const onClear = vi.fn();
+    await render(<SerupaProvider locale="en-US"><NotificationCenter defaultOpen items={list} onClear={onClear} /></SerupaProvider>);
+    await expect.poll(() => drawer() !== null).toBe(true);
+    await userEvent.click(button('Clear all'));
+    await expect.poll(() => !!button('Keep them')).toBe(true);
+    button('Clear all').focus();
+    await userEvent.keyboard('{Enter}');
+    expect(onClear).toHaveBeenCalledOnce();
+    await expect.poll(() => !button('Keep them')).toBe(true);
+    expect(document.activeElement).toBe(button('Clear all'));
+  });
+});

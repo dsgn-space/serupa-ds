@@ -37,7 +37,7 @@ import { HoverCard, Link, Avatar } from "@diki-stwn/serupa-ds";
 
 ## Accessibility
 
-- **Role and name:** the card is a plain group in the top layer, placed right after the link in the page's order, so a screen reader's reading order reaches it after the link while it's open. The link's own name and target are unchanged.
+- **Role and name:** the card is a plain container in the top layer (no role of its own), placed right after the link in the page's order, so a screen reader's reading order reaches it after the link while it's open. The link's own name and target are unchanged.
 - **Keyboard:** focus resting on the link opens the card after `openDelay` (keyboard focus only, not a click). Tab then goes into the card, and Shift+Tab back to the link. Focus leaving both closes it. Escape closes it from anywhere and, from inside the card, puts focus back on the link (WCAG 1.4.13: dismissible, hoverable, persistent).
 - **Pointer:** the pointer can move from the link onto the card, and the card stays while it's there.
 - **Touch:** the link points at the card with `interestfor` (interest invokers), so where the browser has them (Chrome 142 and later, including on Android), a long press on the link opens the card at once. The browser's own showing is canceled and the card opens itself, so the delays and Escape stay the same with a mouse or the keyboard. A tap outside or Escape closes it. Elsewhere the attribute does nothing.
@@ -65,7 +65,7 @@ import { HoverCard, Link, Avatar } from "@diki-stwn/serupa-ds";
 | `disabled` | `boolean` | `false` | Never opens. |
 | `id` | `string` | generated | The card's id. |
 
-`className`, `style`, `ref` and other props go to the card's `<div>`.
+`className`, `style`, `ref` and other props go to the card: a `<span>` laid out as a block, typed as the `<div>` it acts as.
 
 ## Component tokens
 

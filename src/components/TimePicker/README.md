@@ -91,7 +91,7 @@ Drawn from the `Disabled` story.
 | `onValueChange` | `(value: string \| null) => void` | | Called with `"HH:mm"`, or `null` when the field is cleared. |
 | `onInvalidInput` | `(text, reason) => void` | | Called when typed text is put back: `"unreadable"` (not a time) or `"unavailable"` (outside `min`..`max`). Screen readers also hear that it wasn't accepted (`inputNotAccepted`). The same words show under the field (`.srp-input-rejected`, read with it) until the text changes. |
 | `min`, `max` | `string` | `"00:00"`, `"23:59"` | The earliest and latest times, typed or picked. |
-| `step` | `number` | `30` | **Minutes** between the times in the list, counted from `min` (or midnight). Under 1, it's 30. Typed times don't have to fall on a step. `<input type="time">` counts its `step` in seconds, so a native `step={900}` (15 minutes) becomes `step={15}` here; `step={900}` would list a time every 15 hours. |
+| `step` | `number` | `30` | **Minutes** between the times in the list, counted from `min` (or midnight). A step that rounds to less than 1 is 30. Typed times don't have to fall on a step. `<input type="time">` counts its `step` in seconds, so a native `step={900}` (15 minutes) becomes `step={15}` here; `step={900}` would list a time every 15 hours. |
 | `locale` | `string` | the nearest `SerupaProvider`'s, else the browser's (en-US until a server-rendered page hydrates) | How times are written. When it differs from the provider's, the field and the options carry `lang`, so screen readers read them in that language. |
 | `hour12` | `boolean` | the locale's | 12-hour (2:30 PM) or 24-hour (14:30). |
 | `size`, `invalid` | | `'md'`, `false` | Like Input. |
@@ -122,7 +122,7 @@ Each is an optional override: set it on the page, a container or one picker. The
 | `--time-picker-option-color` | `fg` | A time in the list. |
 | `--time-picker-option-bg-active` | `fill-secondary` | The highlighted time (pointer or keyboard). |
 | `--time-picker-option-bg-pressed` | `fill` | An option while it's held down, one step past option-bg-active, as a Combobox option is. |
-| `--time-picker-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `fg`-dark with more contrast. |
+| `--time-picker-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `fg` with more contrast. |
 | `--time-picker-check` | `fg-accent` | The check by the chosen time (3:1 on surface). |
 | `--time-picker-option-bg-selected` | `accent-subtle` | The chosen option's background, beside its check. Highlighted, it's laid on once more, and held down twice more. |
 | `--time-picker-list-shadow` | `elevation-overlay` | The list's shadow. |

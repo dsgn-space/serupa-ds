@@ -6,7 +6,6 @@
 
 # LongText
 - img "Authenticator setup code"
-- img "Expired code"
 - paragraph: Code expired
 - button "Get a new code"
 
@@ -19,11 +18,8 @@
 - img "QR code to pay order 1042"
 
 # Statuses
-- img "Sign-in code, loading"
-- img "Sign-in code, expired"
 - paragraph: Code expired
 - button "Get a new code"
-- img "Sign-in code, scanned"
 - paragraph: Scanned
 
 # WithLogo

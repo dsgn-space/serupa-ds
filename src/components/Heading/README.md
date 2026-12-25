@@ -47,7 +47,7 @@ import { Heading } from '@diki-stwn/serupa-ds';
 | --- | --- | --- | --- |
 | `id` | string | none | Goes to the root heading (`<h1>`–`<h6>`, by `level`). |
 | `level` | `1`–`6` | `2` | The element. Keep the levels in order down the page, without skipping |
-| `size` | `'sm'` \| `'base'` \| `'lg'` \| `'xl'` \| `'2xl'` \| `'3xl'` \| `'4xl'` \| `'5xl'` | the level's | A step of the type scale, with its line height. Each level's own: 1 `3xl`, 2 `2xl`, 3 `xl`, 4 `lg`, 5 `base`, 6 `sm` |
+| `size` | `'sm'` \| `'base'` \| `'lg'` \| `'xl'` \| `'2xl'` \| `'3xl'` \| `'4xl'` \| `'5xl'` | the level's | A step of the type scale, with its line height. Each level's own: 1 `3xl`, 2 `2xl`, 3 `lg`, 4 `base`, 5 `sm`, 6 `xs` |
 
 Every heading is `font-semibold` in `fg`, with no margins (space it with the layout). `2xl` and up are tracked tight (`tracking-tight`), and long headings wrap in balanced lines; one long word or URL breaks rather than widen a flex row or grid column. `className`, `style`, `ref` and everything else go to the heading, which has `data-component="heading"`.
 

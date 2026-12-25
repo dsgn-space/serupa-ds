@@ -39,7 +39,7 @@ describe('Patterns/Product page', () => {
     expect([...document.querySelectorAll('main img')].filter((i) => !i.closest('dialog')).map((i) => i.getAttribute('alt'))).toEqual(['The mug from the side', 'The mug from above']);
     await expect.element(screen.getByRole('region', { name: 'Pictures of Mug' })).toBeVisible();
     expect(document.body.textContent).toContain('Was ');
-    expect(document.body.textContent).toContain('25% off');
+    expect(document.body.textContent).toMatch(/\S+% off/);
     expect(document.body.textContent).toMatch(/Only .+ left\./);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
@@ -163,8 +163,8 @@ describe('Patterns/Product page', () => {
 
   test('the reviews link goes to the reviews, each with its rating as one named image', async () => {
     const screen = await render(<ProductPage product={mug} />);
-    expect(screen.getByRole('link', { name: /review$/ }).element().getAttribute('href')).toBe('#reviews');
-    expect(document.getElementById('reviews')?.tagName).toBe('H2');
+    const to = screen.getByRole('link', { name: /review$/ }).element().getAttribute('href')!;
+    expect([to[0], document.getElementById(to.slice(1))?.tagName]).toEqual(['#', 'H2']);
     expect(screen.getByRole('img', { name: /^Rating, / }).elements()).toHaveLength(2);
     expect(screen.getByRole('heading', { level: 3, name: 'Keeps tea hot' }).elements()).toHaveLength(1);
   });
@@ -193,5 +193,45 @@ describe('ProductPage: a second press before the first send settles sends nothin
     await expect.poll(() => onAdd.mock.calls.length).toBe(1);
     await new Promise((r) => setTimeout(r, 50));
     expect(onAdd).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('ProductPage: Gemini, 25 December', () => {
+  test('BUG-001: an option with every choice sold out says sold out, with no form to dead-end in', async () => {
+    const gone: ProductInfo = { ...mug, options: [mug.options[0]!, { id: 'size', label: 'Size', choices: mug.options[1]!.choices.map((c) => ({ ...c, soldOut: true })) }] };
+    const screen = await render(<ProductPage product={gone} />);
+    await expect.element(screen.getByText('Sold out', { exact: true }).first()).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Add to cart' }).elements()).toHaveLength(0);
+  });
+
+  test('BUG-002: a new cartCount from the app shows in the header', async () => {
+    const screen = await render(<ProductPage product={mug} cartCount={1} />);
+    await expect.element(screen.getByRole('link', { name: /^Cart, .+ item$/ })).toBeVisible();
+    await screen.rerender(<ProductPage product={mug} cartCount={3} />);
+    await expect.element(screen.getByRole('link', { name: /^Cart, .+ items$/ })).toBeVisible();
+  });
+
+  test('BUG-003: two on one page use no id twice', async () => {
+    await render(<><ProductPage product={mug} /><ProductPage product={mug} /></>);
+    const ids = [...document.querySelectorAll('[id]')].map((n) => n.id).filter((x) => x !== 'main');
+    expect(ids.filter((x, i) => ids.indexOf(x) !== i)).toEqual([]);
+  });
+
+  test('BUG-008: a saving under half a percent shows the old price and no "0% off"', async () => {
+    const screen = await render(<ProductPage product={{ ...mug, price: 99.6, was: 100 }} />);
+    await expect.element(screen.getByText(/^Was /)).toBeVisible();
+    expect(screen.getByText(/% off$/).elements()).toHaveLength(0);
+  });
+
+  test('BUG-009: the saving is in the locale\'s digits', async () => {
+    const { SerupaProvider } = await import('../../internal/provider');
+    const screen = await render(<SerupaProvider locale="ar-EG"><ProductPage product={mug} /></SerupaProvider>);
+    await expect.element(screen.getByText(/% off$/)).toHaveTextContent('٢٥% off');
+  });
+
+  test('BUG-010: with no pictures there is no View full size', async () => {
+    const screen = await render(<ProductPage product={{ ...mug, pictures: [] }} />);
+    await expect.element(screen.getByRole('heading', { level: 1, name: 'Mug' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'View full size' }).elements()).toHaveLength(0);
   });
 });

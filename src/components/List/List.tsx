@@ -63,7 +63,7 @@ export interface ListItemOwnProps extends Omit<React.LiHTMLAttributes<HTMLLIElem
   href?: string | undefined;
   /** Makes the item's main area a button (when there's no href). */
   onClick?: ((event: React.MouseEvent<HTMLElement>) => void) | undefined;
-  /** Shaded with a primary bar at its start, and aria-current="true" (or aria-pressed for a button). For the current page in a nav list, also pass linkProps={{ "aria-current": "page" }}, which wins. Default: false. */
+  /** Shaded (with a bar at its start with more contrast), and aria-current="true" (or aria-pressed for a button). For the current page in a nav list, also pass linkProps={{ "aria-current": "page" }}, which wins. Default: false. */
   selected?: boolean | undefined;
   /** Draws a link or button item in disabled-text and stops it. In a List with selectionMode, it can't be picked either. Default: false. */
   disabled?: boolean | undefined;
@@ -143,7 +143,11 @@ function ListRender({ ref, ...props }: ListProps & React.RefAttributes<HTMLUList
     else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') across((e.key === 'ArrowRight') !== rtl ? 1 : -1);
     else if (onRow && e.key === ' ') pick(row, e.shiftKey);
     else if (onRow && e.key === 'Enter') { const main = row.querySelector<HTMLElement>('a.srp-list__main, button.srp-list__main'); if (main) main.click(); else pick(row, false); }
-    else if (onRow && mode === 'multiple' && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') emit(props.values ? [...props.values] : all.filter(usable).map(val));
+    // Ctrl+A (⌘A), with no Shift or Alt: every row that can be picked, so values leaves out the disabled ones drawn.
+    else if (onRow && mode === 'multiple' && (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'a') {
+      const off = new Set(all.filter((r) => !usable(r)).map(val));
+      emit(props.values ? props.values.filter((x) => !off.has(x)) : all.filter(usable).map(val));
+    }
     else return;
     e.preventDefault();
   };
@@ -247,7 +251,7 @@ export interface ListLoadingItemsProps {
   showDescription?: boolean | undefined;
   /** What the rows will start with: an icon (20px), or an Avatar of that size ('md' is 40px). Default: nothing. */
   leading?: 'icon' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | undefined;
-  /** Said once as the rows appear ("Loading people"), after the loader's delay. Default: "Loading" (labels.loading). */
+  /** Said once as the rows appear ("Loading people"), after the loader's delay. Default: "Loading…" (labels.loading). */
   label?: string | undefined;
 }
 

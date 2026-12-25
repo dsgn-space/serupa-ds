@@ -34,7 +34,7 @@ export const labels: SerupaLabels = {
   chartShowChart: 'Näytä kaaviona',
   collapseAll: 'Tiivistä kaikki',
   avatarStatus: (status) => STATUS[status],
-  avatarMore: (count) => '+' + n(count) + ' muuta',
+  avatarMore: (count) => '+' + n(count) + (count === 1 ? ' muu' : ' muuta'),
   breadcrumb: 'Murupolku',
   showHiddenPages: 'Näytä kaikki sivut',
   morePages: 'Lisää sivuja',
@@ -70,7 +70,7 @@ export const labels: SerupaLabels = {
   showOptions: 'Näytä vaihtoehdot',
   clearValue: (label) => (label ? 'Tyhjennä: ' + label : 'Tyhjennä'),
   createOption: (text) => 'Lisää ”' + text + '”',
-  moreResults: (c) => '+' + n(c) + ' muuta, jatka kirjoittamista',
+  moreResults: (c) => '+' + n(c) + (c === 1 ? ' muu' : ' muuta') + ', jatka kirjoittamista',
   valueAdded: (label) => 'Lisätty: ' + label,
   valueRemoved: (label) => 'Poistettu: ' + label,
   copied: 'Kopioitu',
@@ -210,7 +210,7 @@ export const labels: SerupaLabels = {
   viewImage: 'Näytä kuva',
   removeImage: 'Poista kuva',
   edit: 'Muokkaa',
-  charactersLeft: (left) => (left === 0 ? 'Merkkiraja on täynnä.' : n(left) + ' merkkiä jäljellä.'),
+  charactersLeft: (left) => (left === 0 ? 'Merkkiraja on täynnä.' : n(left) + (left === 1 ? ' merkki' : ' merkkiä') + ' jäljellä.'),
   invalidValue: (p) => {
     switch (p.reason) {
       case 'valueMissing': return 'Täytä tämä kenttä.';
@@ -255,7 +255,7 @@ export const labels: SerupaLabels = {
   clearNotificationsConfirm: 'Tyhjennetäänkö kaikki ilmoitukset? Tätä ei voi kumota.',
   keepNotifications: 'Säilytä',
   notificationSettings: 'Ilmoitusasetukset',
-  notificationsUnread: (count) => (count ? 'Ilmoitukset, ' + n(count) + ' lukematonta' : 'Ilmoitukset'),
+  notificationsUnread: (count) => (count ? 'Ilmoitukset, ' + n(count) + (count === 1 ? ' lukematon' : ' lukematonta') : 'Ilmoitukset'),
   decrease: 'Vähennä',
   increase: 'Lisää',
   pagination: 'Sivutus',

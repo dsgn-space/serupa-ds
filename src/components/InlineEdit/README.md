@@ -64,7 +64,7 @@ Drawn from the `States` story.
 - At rest it's a `<button>` whose name is the label, the text and "Edit" (from `SerupaProvider` labels: "Ubah" in Indonesian). The visible text is part of the name, so voice control users can say what they see.
 - While editing it's an [Input](../Input/README.md) named by `label`; a validation message makes it `aria-invalid` and describes it. Focus stays in the field, where screen readers don't read the description again, so the message is also said politely on each failed try.
 - The pencil shows on hover and keyboard focus, and always on touch screens, which have no hover. It also always shows when the value is empty and there is no `placeholder`, since the button then has no text to find it by (a placeholder such as "Add notes" is better).
-- The text and the placeholder keep 4.5:1 on the page and on the hover background in every theme (`InlineEdit.test.tsx`).
+- The text keeps 4.5:1 and the placeholder 3:1 (as in an Input) on the page and on the hover background in every theme (`InlineEdit.test.tsx`).
 
 ### Keyboard
 
@@ -87,12 +87,12 @@ Drawn from the `States` story.
 | `onCancel` | `() => void` | | On Escape. |
 | `validate` | `(value: string) => ReactNode \| Promise<ReactNode>` | | Return a message to keep it open, or nothing to save; a Promise for a check on the server. |
 | `placeholder` | `string` | | Shown when the text is empty. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Input's sizes. |
+| `size` | `'sm' \| 'md' \| 'lg'` | a `SerupaProvider`'s, or `'md'` | Input's sizes. |
 | `editing`, `onEditingChange` | `boolean`, `(editing: boolean) => void` | | Open and close it yourself. |
 | `defaultEditing` | `boolean` | `false` | Open at first, with the field focused, without controlling it. |
 | `disabled`, `readOnly` | `boolean` | `false` | The text without a button. |
 | `editLabel` | `string` | `'Edit'` | The last word of the button's name. |
-| `inputProps` | `InputProps` | | For the field: `maxLength`, `spellCheck`, `autoComplete`, `inputMode`… |
+| `inputProps` | `Omit<InputProps, 'value' \| 'defaultValue' \| 'size' \| 'aria-label'>` | | For the field: `maxLength`, `spellCheck`, `autoComplete`, `inputMode`… |
 
 Every other prop, `className` and `ref` go to the outer `<div>`. `autoFocus` focuses the edit button (or the field, while editing). It has `data-component="inline-edit"`, `data-size` and `data-state` (`viewing` or `editing`).
 

@@ -91,7 +91,7 @@ The thumb slides in 100ms (`motion-press`, `ease-move`: feedback for a toggle ta
 | --- | --- | --- | --- |
 | `id` | string | none | Goes to the native `<input role="switch">` (not the wrapper), so a `<label htmlFor>` or a Field can point at it. |
 | `children` | node | | The label. Without one, give the switch an `aria-label` |
-| `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | A 28×16px track and 12px thumb with `text-xs`; 36×20 and 16 with `text-sm`; 44×24 and 20 with `text-base` |
+| `size` | `'sm'` \| `'md'` \| `'lg'` | a `SerupaProvider`'s, or `'md'` | A 28×16px track and 12px thumb with `text-xs`; 36×20 and 16 with `text-sm`; 44×24 and 20 with `text-base` |
 | `description` | node | | A muted second line under the label, linked with `aria-describedby` (and kept out of the name) |
 | `labelPlacement` | `'end'` \| `'start'` | `'end'` | The label after the track, or before it as in a settings list |
 | `invalid` | boolean | `false` | A 2px danger edge around the outside of the track (on or off), a danger focus ring, and `aria-invalid` |

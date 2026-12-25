@@ -168,7 +168,8 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
   const locale = useLocale(undefined);
   const money = (n: number) => <FormattedNumber value={n} format="currency" currency={currency} />;
   const off = saving(product.price, product.was);
-  const soldOut = product.left === 0;
+  // None left, or none of some option's choices (every size gone): there's nothing to buy, so no form to dead-end in.
+  const soldOut = product.left === 0 || product.options.some((o) => o.choices.length > 0 && o.choices.every((c) => c.soldOut));
   const max = product.left != null && product.left > 0 ? product.left : undefined;
 
   // A group with one choice in stock is already made; the others wait for the shopper.
@@ -184,7 +185,12 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
   const [viewing, setViewing] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const inFlight = React.useRef(false);
+  // What's added here counts on top of cartCount; a new cartCount from the app is the cart as it is now.
   const [inCart, setInCart] = React.useState(cartCount);
+  const [wasCount, setWasCount] = React.useState(cartCount);
+  if (wasCount !== cartCount) { setWasCount(cartCount); setInCart(cartCount); }
+  // Its own ids, so two on one page (a quick view over the page) don't share them.
+  const ids = 'product-' + React.useId().replace(/[^\w-]/g, '') + '-', quantityId = ids + 'quantity', aboutId = ids + 'about', reviewsId = ids + 'reviews';
 
   const pick = (id: string, value: string) => {
     setPicked({ ...picked, [id]: value });
@@ -225,8 +231,10 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
         <Carousel aria-label={`Pictures of ${product.name}`} index={picture} onIndexChange={setPicture} className="w-full">
           {product.pictures.map((p, i) => <Image key={p.src} src={p.src} alt={p.alt} ratio="square" priority={i === 0} />)}
         </Carousel>
-        <Button variant="outline" size="sm" startIcon="zoom_in" onClick={() => setViewing(true)}>View full size</Button>
-        <Lightbox items={product.pictures} open={viewing} onOpenChange={setViewing} index={picture} onIndexChange={setPicture} />
+        {product.pictures.length ? <>
+          <Button variant="outline" size="sm" startIcon="zoom_in" onClick={() => setViewing(true)}>View full size</Button>
+          <Lightbox items={product.pictures} open={viewing} onOpenChange={setViewing} index={picture} onIndexChange={setPicture} />
+        </> : null}
       </div>
 
       <div className="flex flex-col gap-4">
@@ -234,14 +242,15 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
         {product.rating != null ? (
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <Rating readOnly value={product.rating} size="sm" aria-label="Rating" />
-            {product.reviews.length ? <Link href="#reviews">{countReviews(product.reviews.length, formatNumber(product.reviews.length, locale))}</Link> : null}
+            {product.reviews.length ? <Link href={'#' + reviewsId}>{countReviews(product.reviews.length, formatNumber(product.reviews.length, locale))}</Link> : null}
           </div>
         ) : null}
         <p className="m-0 flex flex-wrap items-baseline gap-2">
           <span className="text-2xl font-semibold">{money(product.price)}</span>
           {off != null ? <>
             <span className="text-fg-secondary">Was {money(product.was!)}</span>
-            <Badge tone="success">{off}% off</Badge>
+            {/* Under half a percent rounds to 0: no badge, since "0% off" would say there's none. */}
+            {off > 0 ? <Badge tone="success">{formatNumber(off, locale)}% off</Badge> : null}
           </> : null}
         </p>
         <p className="m-0 text-fg-secondary">{product.summary}</p>
@@ -257,7 +266,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
                 </RadioGroup>
               </Field>
             ))}
-            <Field label="Quantity" id="quantity" hint={max != null && max <= 5 ? `Only ${formatNumber(max, locale)} left.` : undefined} className="max-w-40">
+            <Field label="Quantity" id={quantityId} hint={max != null && max <= 5 ? `Only ${formatNumber(max, locale)} left.` : undefined} className="max-w-40">
               <NumberInput name="quantity" value={quantity} onValueChange={setQuantity} min={1} max={max} steppers />
             </Field>
             {failed ? <Alert tone="danger">Couldn’t add it to your cart. Try again.</Alert> : null}
@@ -267,8 +276,8 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
       </div>
     </div>
 
-    <section aria-labelledby="about" className="flex flex-col gap-4">
-      <h2 id="about" className="m-0 text-lg font-semibold">About this product</h2>
+    <section aria-labelledby={aboutId} className="flex flex-col gap-4">
+      <h2 id={aboutId} className="m-0 text-lg font-semibold">About this product</h2>
       <Accordion selectionMode="multiple" defaultValue={['details']} headingLevel={3}>
         <AccordionItem value="details" title="Details">
           <DescriptionList layout="inline">
@@ -279,8 +288,8 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
       </Accordion>
     </section>
 
-    <section aria-labelledby="reviews" className="flex flex-col gap-4">
-      <h2 id="reviews" tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Reviews</h2>
+    <section aria-labelledby={reviewsId} className="flex flex-col gap-4">
+      <h2 id={reviewsId} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Reviews</h2>
       {product.reviews.length ? (
         <ul className="m-0 flex list-none flex-col gap-4 p-0" role="list">
           {product.reviews.map((r) => (

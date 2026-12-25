@@ -41,14 +41,14 @@ function subscribe(cb: () => void) {
   if (!timer) {
     timer = setInterval(tick, relativeTick);
     document.addEventListener('visibilitychange', onVisible);
-    if (Date.now() - now > 1000) tick();   // the clock stood still while nothing was mounted
+    if (Math.abs(Date.now() - now) > 1000) tick();   // the clock stood still while nothing was mounted (or was set back)
   }
   return () => {
     listeners.delete(cb);
     if (!listeners.size && timer) { clearInterval(timer); timer = null; document.removeEventListener('visibilitychange', onVisible); }
   };
 }
-const getNow = () => { if (!timer && Date.now() - now > relativeTick) now = Date.now(); return now; };
+const getNow = () => { if (!timer && Math.abs(Date.now() - now) > relativeTick) now = Date.now(); return now; };
 // The server's moment is used for hydration too, so the first client render matches the HTML; the browser's clock
 // takes over right after (useSyncExternalStore's server snapshot). It's the same moment for every render within a
 // second (one page's times agree, and React reads the snapshot twice), and a new one after that: a long-running
@@ -90,9 +90,10 @@ export function relativeTime(date: Date | number | string, now: number, locale?:
     for (; i >= 3; i--) {
       let n = i === 3 ? Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())) / 86400000)
         : i === 4 ? (a.getFullYear() - b.getFullYear()) * 12 + a.getMonth() - b.getMonth() : a.getFullYear() - b.getFullYear();
-      // Across a short month boundary (Jan 31 to Mar 1 is 29 days), calendar months can overshoot elapsed time ("2 months ago").
+      // Across a short month boundary (Jan 31 to Mar 1 is 29 days), calendar months can overshoot elapsed time ("2 months ago"),
+      // and across a new year so can years (Dec 31, 2025 to Jan 1, 2027 is a year and a day, not "2 years ago").
       if (i >= 4 && !day) {
-        const cap = Math.max(1, Math.ceil(abs / unit(i)[1]));
+        const cap = Math.max(1, Math.round(abs / unit(i)[1]));
         if (Math.abs(n) > cap) n = Math.sign(n) * cap;
       }
       if (n !== 0 || (day && i === 3)) return rtf.format(n === 0 && secs < 0 ? -0 : n, unit(i)[0]);

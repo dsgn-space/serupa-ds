@@ -75,7 +75,7 @@
       "value-color": {
         "$type": "color",
         "$value": "{color.fg-secondary}",
-        "$description": "The value (45%) next to the label or inside the ring (4.5:1 on surface).",
+        "$description": "The value (45%) next to the label (4.5:1 on surface).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--progress-value-color"
@@ -217,7 +217,7 @@
       "breathe-opacity": {
         "$type": "number",
         "$value": 0.5,
-        "$description": "How far an indeterminate bar fades at the middle of its breath with reduced motion (50% opacity).",
+        "$description": "How far an indeterminate ring fades at the middle of its breath with reduced motion (50% opacity).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--progress-breathe-opacity"

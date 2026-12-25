@@ -35,7 +35,7 @@ import { Loader } from '@diki-stwn/serupa-ds';
 
 Drawn from the `Playground` story.
 
-1. **Loader** (`.srp-loader`): the whole indicator, named "Loading" (or your label) for screen readers.
+1. **Loader** (`.srp-loader`): the whole indicator, named "Loading…" (or your label) for screen readers.
 2. **Track** (`.srp-loader__track`): the spinner's faint full circle.
 3. **Arc** (`.srp-loader__arc`): the part that turns; it stops under reduced motion and pulses instead.
 
@@ -73,7 +73,7 @@ Use one look per kind of wait across the product: the ring for loading content y
 <Loader variant="text" size="sm" label="Saving…" />
 ```
 
-The words rest at 65% of the text color, and a band of full color sweeps through them from left to right every 2 seconds, easing in and out (`ease-move`), a shine that shows it's still working. The resting words keep 4.5:1 contrast on `bg-raised` in every theme (the tests check it), so the text stays in the text color around it: `primary` and `muted` don't apply to it, only `inverse`. Its size is the type size: `text-xs` for `sm`, `text-sm` for `md`, `text-base` for `lg`, in `font-medium`. Screen readers hear the words once, as the loader's name; the visible copy is hidden from them so it isn't read twice. With `label=""` it still shows "Loading" but is decorative. Under reduced motion it's plain text, without the shine.
+The words rest at 65% of the text color, and a band of full color sweeps through them from left to right every 2 seconds, easing in and out (`ease-move`), a shine that shows it's still working. The resting words keep 4.5:1 contrast on `bg-raised` in every theme (the tests check it), so the text stays in the text color around it: `primary` and `muted` don't apply to it, only `inverse`. Its size is the type size: `text-xs` for `sm`, `text-sm` for `md`, `text-base` for `lg`, in `font-medium`. Screen readers hear the words once, as the loader's name; the visible copy is hidden from them so it isn't read twice. With `label=""` it still shows "Loading…" but is decorative. Under reduced motion it's plain text, without the shine.
 
 To put words next to a ring, place a Text loader beside a decorative ring, or a ring beside your own text with `label=""`.
 
@@ -117,7 +117,7 @@ Once it shows, a loader stays at least 500ms. Without that, work ending at 320ms
 - `label=""` makes it decorative (`aria-hidden`), for when visible text next to it already says what's loading, or when a parent announces it (as Button does).
 - It draws in the text color, so it keeps the contrast of the text it sits with. With `tone`, use it on `bg-raised` backgrounds, where `fg-accent` and `fg-secondary` meet the 3:1 non-text contrast.
 - The text variant's visible words are hidden from screen readers, which already hear the same text as its name.
-- Under reduced motion the text variant is plain text, the ring stands still and breathes between full and half strength (opacity, 2s), and the dots fade without growing. Nothing turns.
+- Under reduced motion the text variant is plain text, the ring stands still and breathes between full and half strength (opacity, 1.4s), and the dots fade without growing. Nothing turns.
 - **Keyboard:** none: it isn't focusable.
 
 ## Props
@@ -161,4 +161,4 @@ Each is an optional override: set it on the page, a container or one loader. Uns
 | `--loader-breathe-opacity` | `0.5` | How far the pulse variant fades at the middle of its breath (50% opacity). |
 <!-- token-table:end -->
 
-The ring is a quarter arc that turns once every `motion-loop-spinner` (700ms) with `ease-linear`, the one spinner speed of the library: Switch's loading ring and the indeterminate circular Progress turn with it. Only the drawing turns, so nothing is repainted on each frame. The text shine and the skeleton shimmer take 2s (`duration-1000` twice) with `ease-move`, and both move on `translate`, which the compositor runs without repainting: the skeleton slides a layer three bones wide through each bone, and the text slides a window holding a full-color copy of the words across them. Under reduced motion the ring stands still and breathes over twice that (2s, `ease-move`). It fades in over `duration-150` with `ease-out`.
+The ring is a quarter arc that turns once every `motion-loop-spinner` (700ms) with `ease-linear`, the one spinner speed of the library: Switch's loading ring and the indeterminate circular Progress turn with it. Only the drawing turns, so nothing is repainted on each frame. The text shine and the skeleton shimmer take 2s (`duration-1000` twice) with `ease-move`, and both move on `translate`, which the compositor runs without repainting: the skeleton slides a layer three bones wide through each bone, and the text slides a window holding a full-color copy of the words across them. Under reduced motion the ring stands still and breathes over twice its turn (1.4s, `ease-move`). It fades in over `motion-enter-sm` with `ease-enter`.

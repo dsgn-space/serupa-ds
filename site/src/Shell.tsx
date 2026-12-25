@@ -88,6 +88,8 @@ const empty = (el: HTMLElement | null) => { el?.replaceChildren(); };
 // sessionStorage instead, and the search reopens on it every time, selected, so typing starts a new one. null until
 // the first Shell has read it: the page drawn ahead of time has no search, so hydration starts from "" too.
 const SEARCH = 'serupa-site-search';
+// More rows than the open list shows at once.
+const FIRST = 20;
 let kept: string | null = null;
 function useKeptQuery(): [string, (q: string) => void] {
   const [query, set] = React.useState(kept ?? '');
@@ -113,7 +115,11 @@ export function Shell({ children, aside, english = false }: { children: React.Re
   const [query, setQuery] = useKeptQuery();
   const commands = React.useMemo(commandsNow, []);
   const foreign = english && translated();
-  const found = React.useMemo(() => searchPages(commands, query), [commands, query]);
+  // Drawing every page's row takes a slow phone half a second, so the search opens with the first ones and the rest
+  // follow once it shows.
+  const opened = React.useDeferredValue(search);
+  const matches = React.useMemo(() => searchPages(commands, query), [commands, query]);
+  const found = React.useMemo(() => (opened ? matches : matches.slice(0, FIRST)), [opened, matches]);
   const [browse, setBrowse] = React.useState(false);
   React.useEffect(() => { setBrowse(false); }, [path]);
   // The drawer's list is drawn when it first opens, not hidden in every page; it stays, so closing doesn't empty it.

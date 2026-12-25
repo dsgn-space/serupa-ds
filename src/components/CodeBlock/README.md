@@ -63,6 +63,7 @@ Drawn from the `LineNumbers` story.
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
+| `id` | string | none | Goes to the root `<div>`. |
 | `code` | `string` | | The code, as text. |
 | `title` | `ReactNode` | | In the header; names the scroll area. |
 | `language` | `string` | | In the header without a title; a `language-*` class. |
@@ -71,9 +72,8 @@ Drawn from the `LineNumbers` story.
 | `highlight` | `(number \| [number, number])[]` | | Lines and ranges to mark. |
 | `wrap` | `boolean` | `false` | Wraps long lines instead of scrolling. |
 | `copyable` | `boolean` | `true` | The copy button. |
-| `id` | string | none | Goes to the root `<div>`. |
 
-`className`, `ref` and other props go to the root `<div>`.
+`className`, `ref` and other props go to the root `<div>`, but `children` (the code is `code`) and `title`, its own above.
 
 ## Component tokens
 

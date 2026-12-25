@@ -2,9 +2,9 @@
 // of design-tokens/, as Swift, Kotlin and Android resources. npm run build writes them into dist/native/:
 //   ios/SerupaTokens.swift                  SwiftUI: SerupaTokens (sizes in points, durations in seconds),
 //                                           SerupaPalette (every palette color) and SerupaColors (the alias colors,
-//                                           one value per theme: SerupaColors.blueLight.bgBrand)
+//                                           one value per theme: SerupaColors.blueLight.accent)
 //   android/SerupaTokens.kt                 Jetpack Compose: the same three, in dp, sp and milliseconds
-//                                           (SerupaColors.BlueLight.bgBrand)
+//                                           (SerupaColors.BlueLight.accent)
 //   android/res/values/serupa_tokens.xml    the palette, the sizes (dp, font sizes sp), durations (integers, ms) and
 //                                           opacities (float dimens)
 //   android/res-<brand>/values/serupa_colors.xml, values-night/   the alias colors of a brand, light and dark: add
@@ -119,14 +119,14 @@ export function nativeFiles(dir, version) {
   for (const x of scalar) swift += line('    ', x, `public static let ${camel(x.name)}: ${swiftValue(x)}`);
   swift += '}\n\n/// Every color of the palette, the same in every theme.\npublic enum SerupaPalette {\n';
   for (const x of palette) swift += line('    ', x, `public static let ${camel(x.name)} = ${swiftColor(x.value)}`);
-  swift += `}\n\n/// The alias colors, one set per theme: SerupaColors.${camel(themes[0])}.bgBrand.\npublic struct SerupaColors {\n`;
+  swift += `}\n\n/// The alias colors, one set per theme: SerupaColors.${camel(themes[0])}.accent.\npublic struct SerupaColors {\n`;
   for (const x of aliases[themes[0]]) swift += line('    ', x, `public let ${camel(x.name)}: Color`);
   for (const th of themes) {
     swift += `\n    public static let ${camel(th)} = SerupaColors(\n`;
     swift += aliases[th].map((x) => `        ${camel(x.name)}: ${swiftColor(x.value)}`).join(',\n') + '\n    )\n';
   }
   swift += '}\n';
-  swift += `\n/// The alias colors from SerupaColors.xcassets (in the release's native archive), a brand's light and dark in one\n/// color, so the system picks by the appearance: SerupaAssetColors(brand: "${themes[0].split('-')[0]}").bgBrand.\npublic struct SerupaAssetColors {\n    public let brand: String\n    public let bundle: Bundle?\n    public init(brand: String, bundle: Bundle? = nil) { self.brand = brand; self.bundle = bundle }\n`;
+  swift += `\n/// The alias colors from SerupaColors.xcassets (in the release's native archive), a brand's light and dark in one\n/// color, so the system picks by the appearance: SerupaAssetColors(brand: "${themes[0].split('-')[0]}").accent.\npublic struct SerupaAssetColors {\n    public let brand: String\n    public let bundle: Bundle?\n    public init(brand: String, bundle: Bundle? = nil) { self.brand = brand; self.bundle = bundle }\n`;
   for (const x of aliases[themes[0]]) swift += line('    ', x, `public var ${camel(x.name)}: Color { Color("\\(brand)/${x.name}", bundle: bundle) }`);
   swift += '}\n';
   swift += '\n/// An easing curve, CSS\'s cubic-bezier(): .animation(SerupaEasing.easeEnter.animation(duration: SerupaTokens.duration150)).\npublic struct SerupaEasing {\n    public let x1: Double, y1: Double, x2: Double, y2: Double\n    public func animation(duration: TimeInterval) -> Animation { .timingCurve(x1, y1, x2, y2, duration: duration) }\n\n';
@@ -145,7 +145,7 @@ export function nativeFiles(dir, version) {
   for (const x of scalar) kt += line('    ', x, `${x.kind === 'time' || x.kind === 'ratio' ? 'const val' : 'val'} ${camel(x.name)} = ${ktValue(x)}`);
   kt += '}\n\n/** Every color of the palette, the same in every theme. */\nobject SerupaPalette {\n';
   for (const x of palette) kt += line('    ', x, `val ${camel(x.name)} = Color(0x${hex8(x.value)})`);
-  kt += `}\n\n/** The alias colors, one set per theme: SerupaColors.${pascal(themes[0])}.bgBrand. */\ndata class SerupaColors(\n`;
+  kt += `}\n\n/** The alias colors, one set per theme: SerupaColors.${pascal(themes[0])}.accent. */\ndata class SerupaColors(\n`;
   kt += aliases[themes[0]].map((x) => line('    ', x, `val ${camel(x.name)}: Color,`)).join('') + ') {\n    companion object {\n';
   for (const th of themes) {
     kt += `        val ${pascal(th)} = SerupaColors(\n`;

@@ -143,8 +143,8 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These numbers are from when the page loaded. They update when you’re back.</OfflineBanner>
           <PageHeader title={`Good morning, ${name}`} primary={firstRun ? undefined : { label: 'New project', onSelect: () => onCreateProject?.() }} />
-          {/* On a phone, Create sits under the thumb: a FabMenu with what people start from here. From md up, New project
-              is in the header and the rest are on their own pages, so it hides. */}
+          {/* On a phone, Create sits under the thumb: a FabMenu with what people start from here. From md up it
+              hides: New project is in the header, and the rest are on their own pages. */}
           {firstRun || loading || loadFailed ? null : (
             <FabMenu label="Create" icon="add" extended className="md:hidden" actions={[
               { label: 'New project', icon: 'create_new_folder', onSelect: () => onCreateProject?.() },

@@ -31,7 +31,7 @@ export interface RatingProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   readOnly?: boolean | undefined;
   /** Disables every choice. */
   disabled?: boolean | undefined;
-  /** Sends the rating with a form (a native radio per choice). */
+  /** Sends the rating with a form (a native radio per choice; read-only, one hidden value). */
   name?: string | undefined;
   /** The id of a form elsewhere on the page that the radios belong to. */
   form?: string | undefined;
@@ -111,7 +111,9 @@ function RatingRender({ ref, ...given }: RatingProps & React.RefAttributes<HTMLD
   if (readOnlyNow) {
     const said = value == null ? 0 : Math.round(value * 10) / 10;
     return <div {...rest} ref={ref2} role="img" aria-label={rest['aria-label'] ? rest['aria-label'] + ', ' + sds.labels.ratingValue(said, max, displayNumber(said, locale), displayNumber(max, locale)) : sds.labels.ratingValue(said, max, displayNumber(said, locale), displayNumber(max, locale))}
-      className={classes} data-readonly="" data-disabled={off ? '' : undefined} data-component="rating" data-size={size}>{stars.map((s) => box(null, s.i, s.fill))}</div>;
+      className={classes} data-readonly="" data-disabled={off ? '' : undefined} data-component="rating" data-size={size}>{stars.map((s) => box(null, s.i, s.fill))}
+      {/* Read-only, it still goes with its form, as a read-only input does: one value, nothing to pick. */}
+      {name && value != null ? <input type="hidden" name={name} form={form} value={value} /> : null}</div>;
   }
   // With allowHalf the whole star's radio takes the presses (the half's is for keys and screen readers, Rating.css):
   // a press in the star's start half picks the half. A click from a key (Space, an arrow) has no pointer (detail 0).

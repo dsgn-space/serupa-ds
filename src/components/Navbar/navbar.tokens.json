@@ -75,7 +75,7 @@
       "link-bg-hover": {
         "$type": "color",
         "$value": "{color.fill-secondary}",
-        "$description": "A link's background on hover: zinc-100 in light, like the current page's; only the current page draws the bar.",
+        "$description": "A link's background on hover, like the current page's; only the current page draws the bar.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--navbar-link-bg-hover"

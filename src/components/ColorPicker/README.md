@@ -40,7 +40,7 @@ Drawn from the `ContrastCheck` story.
 
 ## Usage
 
-- Name every swatch in words with `label` ("Ocean", "Sunset"). Screen readers say the name. A bare hex string (or an empty `label`) gets a rough name from its color, such as "Dark blue" or "Light gray" (the `colorName` label, English and Indonesian built in), and its code as the tooltip; your own names are still better, since two blues both read as "Blue".
+- Name every swatch in words with `label` ("Ocean", "Sunset"). Screen readers say the name. A bare hex string (or an empty `label`) gets a rough name from its color, such as "Dark blue" or "Light gray" (the `colorName` label, in every language pack), and its code as the tooltip; your own names are still better, since two blues both read as "Blue".
 - Pick swatches that pass contrast where they'll be used, and set `contrastWith` to the background (or the text color) when people can pick freely, so they see the ratio. `minContrast` is 4.5 by default (body text); use 3 for large text and icons.
 - Turn off `custom` when only the swatches are allowed.
 - Colors come out as lowercase `#rrggbb`, whatever case or short form people type.
@@ -100,7 +100,7 @@ Drawn from the `ContrastCheck` story.
 | `custom` | `boolean` | `true` | The browser's picker and a hex field. |
 | `contrastWith` | `string` | | A hex color to check against: the picked one in the contrast line, and every swatch in its description and strike-through. |
 | `minContrast` | `number` | `4.5` | Below this ratio it warns. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 24, 32 or 44px swatches. `lg` also has a large hex field and 16px text, to sit beside large fields and buttons and give touch-sized targets. |
+| `size` | `'sm' \| 'md' \| 'lg'` | a `SerupaProvider`'s, or `'md'` | 24, 32 or 44px swatches. `lg` also has a large hex field and 16px text, to sit beside large fields and buttons and give touch-sized targets. |
 | `disabled` | `boolean` | `false` | A `<fieldset disabled>` around it does the same |
 | `readOnly` | `boolean` | `false` | Shows the color but can't change it: the swatches stay focusable and the group says it (`aria-readonly`), the hex field is read-only, the browser's picker doesn't open, and a form still sends the color, unlike `disabled` |
 | `name` | `string` | | Submits the color with a form. |
@@ -108,7 +108,7 @@ Drawn from the `ContrastCheck` story.
 | `required` | `boolean` | `false` | A color must be picked: `aria-required` on the swatches, and the form won't submit without one (the swatches are marked invalid and take focus). Set for you in a required Field. |
 | `invalid` | `boolean` | `false` | Marks the swatches invalid: `aria-invalid` on the group, and each swatch's border turns the danger color (`--color-picker-invalid`). Set for you in a Field with an error. |
 
-Every other prop, `className` and `ref` go to the outer `<div>`, which has `data-component="color-picker"`; `focus()` on it and `autoFocus` focus the picked swatch. `aria-label` and `aria-labelledby` name the radio group.
+Every other prop, `className` and `ref` go to the outer `<div>`, but `onChange` (use `onValueChange` or `onValueCommit`), which has `data-component="color-picker"`; `focus()` on it and `autoFocus` focus the picked swatch. `aria-label` and `aria-labelledby` name the radio group.
 
 ## Component tokens
 

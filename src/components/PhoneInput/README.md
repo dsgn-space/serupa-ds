@@ -110,10 +110,10 @@ Every calling code in the world: 244 countries and territories, one row each in 
 | `countries` | `Array<string \| PhoneCountry>` | every country | The countries in the menu, as ISO codes or your own rows, sorted by name |
 | `countryLabel` | string | `"Country"` | The menu's name |
 | `name` | string | none | Submits the E.164 number in a hidden input. With `form`, the hidden input belongs to that form too |
-| `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | 24, 32 or 44px, like Input |
+| `size` | `'sm'` \| `'md'` \| `'lg'` | a `SerupaProvider`'s, or `'md'` | 24, 32 or 44px, like Input |
 | `invalid` | boolean | `false` | A danger border and `aria-invalid` |
 
-`ref`, `placeholder`, `disabled`, `readOnly`, `onBlur` and the other input attributes go to the tel `<input>`; `className` and `style` go to the box, which has `data-component="phone-input"`.
+Every Input prop works but `type`, `actions`, `showCount`, `prefix`, `suffix`, `startIcon` and `endIcon` (the country button takes the start); `value`, `defaultValue` and `onChange` are its own, in E.164. `ref`, `placeholder`, `disabled`, `readOnly`, `onBlur` and the other input attributes go to the tel `<input>`; `className` and `style` go to the box, which has `data-component="phone-input"`.
 
 ### Helpers
 

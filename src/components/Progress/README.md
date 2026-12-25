@@ -51,7 +51,7 @@ Drawn from the `AnnounceComplete` story.
 ## Behavior
 
 - The fill moves to a new value over 300ms.
-- Indeterminate: a segment slides across the bar (right to left in right-to-left text, following the nearest `dir`), or a quarter arc turns. Both stand still with `prefers-reduced-motion`.
+- Indeterminate: a segment slides across the bar (right to left in right-to-left text, following the nearest `dir`), or a quarter arc turns. With `prefers-reduced-motion` the bar's segment stands still, and the ring stops turning and fades in and out instead.
 
 ### Do and don't
 
@@ -75,7 +75,7 @@ Drawn from the `AnnounceComplete` story.
 | `variant` | `'bar' \| 'circle'` | `'bar'` | A full-width bar or a ring. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | The bar is 4, 8 or 12px thick; the ring is 24, 40 or 64px. |
 | `tone` | `'primary' \| 'success' \| 'warning' \| 'danger'` | `'primary'` | The fill color. Say what the color means in text too. |
-| `label` | `ReactNode` | | Bar only: a visible name above the bar. Otherwise pass `aria-label`. |
+| `label` | `ReactNode` | | A visible name above the bar. A ring doesn't show it: it names the ring (as its `aria-label`, or through a hidden copy for other content). Otherwise pass `aria-label`. |
 | `showValue` | `boolean` | `false` | The value at the end of the label row, or inside the ring (md and lg). |
 | `formatValue` | `(value, max) => string` | the percentage, as the locale writes it | The value's words, shown and read out. |
 | `announceComplete` | `boolean \| string` | `false` | Says it's done when the value reaches `max`: `true` for "Name: complete", or your own words. |
@@ -99,7 +99,7 @@ Each is an optional override: set it on the page, a container or one progress in
 | `--progress-fill-warning` | `warning` | The done part, tone="warning". |
 | `--progress-fill-danger` | `danger` | The done part, tone="danger". |
 | `--progress-label-color` | `fg` | The label above the bar. |
-| `--progress-value-color` | `fg-secondary` | The value (45%) next to the label or inside the ring (4.5:1 on surface). |
+| `--progress-value-color` | `fg-secondary` | The value (45%) next to the label (4.5:1 on surface). |
 | `--progress-fill-edge` | `accent` | The bar's and the ring's 1px edge: the fill's own color |
 
 **Sizing**
@@ -142,5 +142,5 @@ Each is an optional override: set it on the page, a container or one progress in
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--progress-breathe-opacity` | `0.5` | How far an indeterminate bar fades at the middle of its breath with reduced motion (50% opacity). |
+| `--progress-breathe-opacity` | `0.5` | How far an indeterminate ring fades at the middle of its breath with reduced motion (50% opacity). |
 <!-- token-table:end -->
