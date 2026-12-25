@@ -22,7 +22,9 @@ export function hasName(el: Element, group = false, labelsFor?: (el: Element) =>
 
 /* The checks of one commit, run together once it's done: a page of a thousand fields reads the page's label[for]s
    once, not once a field, so mounting them stays in step with their number (each .labels searches the whole page).
-   Development only, as the warning is. */
+   Development only, as the warning is.
+   module state: browser only: an effect fills it and the microtask after that commit empties it, so a server, which
+   runs no effects, never holds one request's fields in it. */
 const due: Array<[Element, boolean, () => void]> = [];
 function check(el: Element, group: boolean, warn: () => void) {
   if (due.push([el, group, warn]) > 1) return;
