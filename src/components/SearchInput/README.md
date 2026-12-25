@@ -39,6 +39,11 @@ Drawn from the `Invalid` story.
 - Name it with a visible label or `aria-label`, and use the placeholder for what can be searched ("Search projects").
 - Set `loading` while results are on their way, so people know the search is running.
 
+### Do and don't
+
+- **Do:** Say in the placeholder what can be searched: "Search invoices by number or customer". (`DoSayWhat`)
+- **Don't:** Write only "Search...": people have to guess what they can find. (`DontBareSearch`)
+
 ## States
 
 | State | Look |
@@ -58,11 +63,6 @@ Drawn from the `Invalid` story.
 - A form reset empties the field, or puts `defaultValue` back, and the × follows it.
 - The browser's own clear button is hidden, so there's only one ×.
 - A press anywhere else on the box, on the search icon or the side padding, focuses the field with the caret at the end, as Input's box does.
-
-### Do and don't
-
-- **Do:** Say in the placeholder what can be searched: "Search invoices by number or customer". (`DoSayWhat`)
-- **Don't:** Write only "Search...": people have to guess what they can find. (`DontBareSearch`)
 
 ## Accessibility
 

@@ -1,6 +1,6 @@
 // The design system's health (17), for the Health docs page (docs/Health.mdx) and the nightly run's summary: per
 // component its tests, stories, size, test coverage, accessibility results and whether the React Compiler skips any of
-// it, with the open issues and the latest releases. Writes docs/generated/health.json (not committed).
+// it, with the latest releases. Writes docs/generated/health.json (not committed).
 //
 // What the repository holds is always there: the component folders, their tests and stories, the size budgets
 // (tools/test/baseline-size/), the compiler's skip list (tools/test/baseline-compiler-skips.txt), the role and name
@@ -10,7 +10,6 @@
 //   --size size.json                           the measured sizes (node tools/test/size.mjs --json size.json)
 //   --a11y a11y.json                           the Storybook check's axe results, story by story
 //                                              (SERUPA_A11Y_JSON=a11y.json node tools/test/storybook.mjs)
-//   --issues                                   the open issues, from GitHub (GH_TOKEN, GITHUB_REPOSITORY)
 //   --summary                                  also appends the health to the run's summary page ($GITHUB_STEP_SUMMARY)
 //   --from-nightly                             fetches the last nightly's health.json instead (gh, signed in), so the
 //                                              page on your computer shows the full numbers
@@ -25,7 +24,6 @@ import { components as folders, status as statusOf } from './build/registry.mjs'
 const ROOT = path.resolve(import.meta.dirname, '..');
 export const HEALTH_FILE = path.join('docs', 'generated', 'health.json');
 const RELEASES = 6;
-const ISSUES = 10;
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const exists = (f) => !!f && fs.existsSync(f);
@@ -104,30 +102,12 @@ export function releases(changelog, n = RELEASES) {
   return out;
 }
 
-/** The open issues (not pull requests) from GitHub's API, by label, and the newest few. */
-async function openIssues(repo, token) {
-  const all = [];
-  for (let page = 1; page <= 10; page++) {
-    const r = await fetch(`https://api.github.com/repos/${repo}/issues?state=open&per_page=100&page=${page}`, { headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'serupa-health' } });
-    if (!r.ok) throw new Error(`GitHub answered ${r.status} for the issues`);
-    const list = await r.json();
-    all.push(...list.filter((i) => !i.pull_request));
-    if (list.length < 100) break;
-  }
-  const labels = {};
-  for (const i of all) for (const l of i.labels.length ? i.labels.map((x) => x.name) : ['no label']) labels[l] = (labels[l] || 0) + 1;
-  return {
-    open: all.length, url: `https://github.com/${repo}/issues`, labels,
-    newest: all.slice(0, ISSUES).map((i) => ({ number: i.number, title: i.title, url: i.html_url, labels: i.labels.map((x) => x.name), opened: i.created_at.slice(0, 10) })),
-  };
-}
-
 /**
  * The health, from the repository and whatever run results are given.
  * @param {string} [root]
- * @param {{ coverage?: string, size?: string, a11y?: string, issues?: { open: number, url: string, labels: Record<string, number>, newest: object[] } | null, run?: string | null }} [inputs]
+ * @param {{ coverage?: string, size?: string, a11y?: string, run?: string | null }} [inputs]
  */
-export function collectHealth(root = ROOT, { coverage, size, a11y, issues = null, run = null } = {}) {
+export function collectHealth(root = ROOT, { coverage, size, a11y, run = null } = {}) {
   const pkg = readJson(path.join(root, 'package.json'));
   const names = folders(root).filter((n) => fs.existsSync(path.join(root, 'src', 'components', n, 'index.ts')));
   const bud = budgets(root);
@@ -179,7 +159,6 @@ export function collectHealth(root = ROOT, { coverage, size, a11y, issues = null
     },
     conformance: { standard: acr.standard, reviewed: acr.reviewed, counts: conformance },
     components,
-    issues,
     releases: releases(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')),
   };
 }
@@ -196,7 +175,6 @@ export function healthMarkdown(h) {
   if (t.a11y) lines.push(`- **Accessibility (axe, WCAG 2.2 AA)**: ${t.a11y.passed} of ${t.a11y.stories} stories pass in every theme, ${t.a11y.docsPassed} of ${t.a11y.docs} docs page checks`);
   lines.push(`- **Conformance report** (${h.conformance.standard}, reviewed for ${h.conformance.reviewed.version}): ${Object.entries(h.conformance.counts).map(([k, v]) => `${v} ${k}`).join(', ')}`);
   lines.push(`- **React Compiler**: ${t.components - t.compilerSkipped.length} of ${t.components} compile whole${t.compilerSkipped.length ? `; skipped in part: ${t.compilerSkipped.join(', ')}` : ''}`);
-  if (h.issues) lines.push(`- **Open issues**: [${h.issues.open}](${h.issues.url})${Object.keys(h.issues.labels).length ? ` (${Object.entries(h.issues.labels).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${v} ${k}`).join(', ')})` : ''}`);
   lines.push(`- **Latest releases**: ${h.releases.map((r) => `${r.version}${r.date ? ` (${r.date})` : ''}`).join(', ')}`);
   lines.push('', '| Component | Status | Tests | Stories | Coverage (lines) | axe | Imported alone | CSS | Compiler |', '| --- | --- | ---: | ---: | ---: | --- | ---: | ---: | --- |');
   for (const c of h.components) {
@@ -239,17 +217,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const id = fromNightly(ROOT, out);
     console.log(`${path.relative(ROOT, out)}: the health from nightly run ${id}`);
   } else {
-    let issues = null;
-    if (process.argv.includes('--issues')) {
-      const repo = process.env.GITHUB_REPOSITORY, token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
-      if (!repo || !token) console.error('No GITHUB_REPOSITORY and GH_TOKEN: the open issues are left out.');
-      else try { issues = await openIssues(repo, token); } catch (e) { console.error(`The open issues are left out: ${e.message}`); }
-    }
     const run = process.env.GITHUB_RUN_ID && process.env.GITHUB_REPOSITORY ? `${process.env.GITHUB_SERVER_URL || 'https://github.com'}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : null;
-    const h = collectHealth(ROOT, { coverage: arg('--coverage'), size: arg('--size'), a11y: arg('--a11y'), issues, run });
+    const h = collectHealth(ROOT, { coverage: arg('--coverage'), size: arg('--size'), a11y: arg('--a11y'), run });
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, JSON.stringify(h, null, 1) + '\n');
     if (process.argv.includes('--summary') && process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, healthMarkdown(h));
-    console.log(`${path.relative(ROOT, out)}: ${h.totals.components} components, ${h.totals.tests} tests${h.totals.coverage ? `, ${h.totals.coverage.lines}% of lines covered` : ''}${h.totals.a11y ? `, axe ${h.totals.a11y.passed}/${h.totals.a11y.stories}` : ''}${h.issues ? `, ${h.issues.open} open issues` : ''}`);
+    console.log(`${path.relative(ROOT, out)}: ${h.totals.components} components, ${h.totals.tests} tests${h.totals.coverage ? `, ${h.totals.coverage.lines}% of lines covered` : ''}${h.totals.a11y ? `, axe ${h.totals.a11y.passed}/${h.totals.a11y.stories}` : ''}`);
   }
 }

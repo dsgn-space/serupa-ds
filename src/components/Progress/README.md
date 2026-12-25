@@ -48,15 +48,15 @@ Drawn from the `AnnounceComplete` story.
 - When stopping is safe, put a Cancel button by it. When stopping loses work, say so before it stops ("Stop the import? The 3 files done so far are kept.").
 - When the task finishes, replace the bar with the result or a confirmation, such as a [Toast](../Toast/README.md).
 
-## Behavior
-
-- The fill moves to a new value over 300ms.
-- Indeterminate: a segment slides across the bar (right to left in right-to-left text, following the nearest `dir`), or a quarter arc turns. With `prefers-reduced-motion` the bar's segment stands still, and the ring stops turning and fades in and out instead.
-
 ### Do and don't
 
 - **Do:** Say what's in progress, and how far in the units people count: "Importing contacts, 3 of 8 files". (`DoSayWhat`)
 - **Don't:** Label it only "Loading": it doesn't say what is loading or how long is left. (`DontJustLoading`)
+
+## Behavior
+
+- The fill moves to a new value over 300ms.
+- Indeterminate: a segment slides across the bar (right to left in right-to-left text, following the nearest `dir`), or a quarter arc turns. With `prefers-reduced-motion` the bar's segment stands still, and the ring stops turning and fades in and out instead.
 
 ## Accessibility
 

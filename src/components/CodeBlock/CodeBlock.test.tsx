@@ -4,11 +4,15 @@ import { render } from 'vitest-browser-react';
 import { commands } from 'vitest/browser';
 import { page, userEvent } from 'vitest/browser';
 import { THEMES, contrast, css } from '../../../tools/test/vitest/helpers';
+import { SerupaProvider } from '../../internal/provider';
 import { CodeBlock } from './CodeBlock';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
 const CODE = 'const a = 1;\nconst b = 2;\nconst c = a + b;\n';
 const pre = () => document.querySelector('pre') as HTMLPreElement;
+
+// Keyboard scrolling is smooth: wait for it to stop before reading where it ended.
+const settle = async (at: () => number) => { let was = NaN, now = at(); while (was !== now) { was = now; await new Promise((r) => setTimeout(r, 120)); now = at(); } return now; };
 
 describe('CodeBlock', () => {
   test('a startLine that is Infinity is none: the lines count from 1', async () => {
@@ -57,6 +61,29 @@ describe('CodeBlock', () => {
     wide.focus();
     await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}');
     await expect.poll(() => wide.scrollLeft).toBeGreaterThan(0);
+  });
+
+  test('keyboard table: Tab reaches the copy button, then the code when it scrolls; the arrows scroll it each way', async () => {
+    const code = Array.from({ length: 40 }, (_, i) => `const line${i} = '${'x'.repeat(120)}';`).join('\n');
+    await render(<SerupaProvider locale="en-US"><div style={{ width: 240 }}><button id="cb-before">Before</button><CodeBlock id="t" title="long.ts" code={code} /></div></SerupaProvider>);
+    const box = el('t').querySelector('pre')!;
+    box.style.maxBlockSize = '120px';
+    await expect.poll(() => box.getAttribute('tabindex')).toBe('0');
+    el('cb-before').focus();
+    await userEvent.tab();
+    expect(document.activeElement?.getAttribute('aria-label') || document.activeElement?.textContent).toMatch(/Copy/);
+    await userEvent.tab();
+    expect(document.activeElement).toBe(box);
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}');
+    const down = await settle(() => box.scrollTop);
+    expect(down).toBeGreaterThan(0);
+    await userEvent.keyboard('{ArrowUp}');
+    expect(await settle(() => box.scrollTop)).toBeLessThan(down);
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}');
+    const right = await settle(() => box.scrollLeft);
+    expect(right).toBeGreaterThan(0);
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(await settle(() => box.scrollLeft)).toBeLessThan(right);
   });
 
   test('a scrolling box with no title is named by its language, or "Code"', async () => {

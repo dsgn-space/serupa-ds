@@ -112,7 +112,7 @@ describe('PinInput', () => {
     expect(shown('p')).toBe('123_');
   });
 
-  test('the caret stays at the end, and the box it\'s in gets the focus ring (the last one once full)', async () => {
+  test('the caret stays at the end (Home, the arrows and End leave it there), and the box it\'s in gets the focus ring (the last one once full)', async () => {
     await render(<PinInput id="p" aria-label="Code" length={3} defaultValue="4" />);
     expect(boxes('p').some((b) => b.classList.contains('srp-pin-input__box--active'))).toBe(false);
     await userEvent.click(el('p'), { position: { x: 4, y: 4 } });
@@ -122,6 +122,9 @@ describe('PinInput', () => {
     await userEvent.keyboard('{Home}');
     await expect.poll(() => el('p').selectionStart).toBe(1);
     await userEvent.keyboard('{ArrowLeft}');
+    await expect.poll(() => el('p').selectionStart).toBe(1);
+    el('p').setSelectionRange(0, 0);
+    await userEvent.keyboard('{End}');
     await expect.poll(() => el('p').selectionStart).toBe(1);
     await userEvent.keyboard('56');
     expect(boxes('p').findIndex((x) => x.classList.contains('srp-pin-input__box--active'))).toBe(2);

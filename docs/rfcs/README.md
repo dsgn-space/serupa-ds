@@ -6,7 +6,7 @@ A major release breaks something that worked, so it starts as a short written pr
 
 1. **The first major changeset opens the RFC.** The pull request that adds the first `"@diki-stwn/serupa-ds": major` changeset since the last release also adds `docs/rfcs/<next major>.md`, from the shape below.
 2. **Each breaking change adds its section** in the same pull request as its changeset: what breaks, why it's worth it, what people do instead (the migration note), and whether `serupa-migrate` makes the change.
-3. **Comments go on the RFC's pull request or an issue** that links the section. A change that draws a good objection is reworked or dropped before the release, while that's still cheap.
+3. **Comments go on the RFC's pull request**, on the lines of the section they're about. A change that draws a good objection is reworked or dropped before the release, while that's still cheap.
 4. **At the release** the status becomes `Released in 21.0.0 (<date>).`, and `upgrades.mjs` fails once the major is in CHANGELOG.md while its RFC still says otherwise.
 5. **When the next major's RFC opens,** delete the released one. Its breaking changes and migration notes are in CHANGELOG.md and on the Upgrading page, and git keeps the text.
 
