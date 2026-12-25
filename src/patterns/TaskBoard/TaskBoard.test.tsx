@@ -65,6 +65,20 @@ describe('Patterns/Task board', () => {
     await expect.poll(shown).toEqual(['To do: Alpha, Bravo', 'Doing: Charlie', 'Done: ']);
   });
 
+  test('an add that fails after its dialog was closed says nothing in the next one', async () => {
+    let fail: (e: Error) => void = () => {};
+    const screen = await render(<TaskBoard onAdd={() => new Promise((_, reject) => { fail = reject; })} />);
+    await screen.getByRole('button', { name: 'New task' }).click();
+    const dialog = screen.getByRole('dialog', { name: 'New task' });
+    await dialog.getByRole('textbox', { name: /Title/ }).fill('Ship it');
+    await dialog.getByRole('button', { name: 'Add task' }).click();
+    await dialog.getByRole('button', { name: 'Cancel' }).click();
+    await screen.getByRole('button', { name: 'New task' }).click();
+    fail(new Error('offline'));
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.getByRole('dialog', { name: 'New task' }).element().textContent).not.toContain('Couldn’t add the task');
+  });
+
   test('New task asks for a title next to the field, keeps the dialog open on a failure, then adds the card and returns focus to New task', async () => {
     let fail = true;
     const onAdd = vi.fn((_d: { title: string; column: string }) => (fail ? Promise.reject(new Error('offline')) : Promise.resolve('d')));
