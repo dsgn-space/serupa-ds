@@ -104,13 +104,29 @@ function halves(parts: { type: string; value: string }[]): string[] {
   return out[0]!.length > 20 || out[2]!.length > 20 ? [] : out;
 }
 
+/** The "yyyy-mm-dd" a moment falls on in a time zone (the reader's when none is given). */
+function dayIn(d: Date, timeZone: string | undefined): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+}
+
 type Piece = { text: string; source: 'startRange' | 'endRange' | 'shared' };
 function pieces(value: unknown, locale: string | undefined, o: FormatDateOptions, zone?: string): { from: Read; to: Read | null; pieces: Piece[]; runs: string[] } | null {
   const from = read(value);
   if (!from) return null;
   const end = o.to === undefined ? null : read(o.to);
-  // A range of days takes its end as a day too, so "2026-11-20" to a Date is still a range of days.
-  const to = end && from.day && !end.day ? read(`${end.date.getFullYear()}-${String(end.date.getMonth() + 1).padStart(2, '0')}-${String(end.date.getDate()).padStart(2, '0')}`) : end;
+  const tz = o.timeZone ?? zone;
+  // A range of days takes its end as a day too, so "2026-11-20" to a Date is still a range of days: the day that
+  // moment falls on in the time zone the range is written in.
+  let to = end && from.day && !end.day ? read(dayIn(end.date, tz)) : end;
+  // A moment to a day ends on that day, wherever it's written: a moment on that day in that zone, not UTC midnight
+  // (the evening before, west of UTC).
+  if (to && !from.day && to.day) {
+    const want = to.iso;
+    let t = to.date.getTime() + 12 * 3600e3;
+    const got = dayIn(new Date(t), tz);
+    if (got !== want) t += got > want ? -864e5 : 864e5;
+    to = read(new Date(t));
+  }
   const f = formatter(locale ? canonicalLocale(locale) : undefined, intlOptions(from.day, o, zone), from.day);
   const parts = keepTimeTogether(to ? f.formatRangeToParts(from.date, to.date) : f.formatToParts(from.date).map((p) => ({ ...p, source: 'shared' as const })));
   const out: Piece[] = [];

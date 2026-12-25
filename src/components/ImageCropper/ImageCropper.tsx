@@ -150,6 +150,15 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
   };
   // Zooms to z keeping the picture's point under (fx, fy) of the frame where it is: the frame's middle for keys and
   // the slider, the pointer for a pinch.
+  // A zoom button turns off at its limit, and a focused button that turns off drops focus to the page: so the one
+  // pressed to its limit hands focus to the other.
+  const zoomOut = React.useRef<HTMLButtonElement | null>(null), zoomIn = React.useRef<HTMLButtonElement | null>(null);
+  const pressed = React.useRef<'in' | 'out' | null>(null);
+  React.useEffect(() => {
+    const p = pressed.current; pressed.current = null;
+    if (p === 'in' && zoom >= maxZoom) zoomOut.current?.focus();
+    else if (p === 'out' && zoom <= 1) zoomIn.current?.focus();
+  }, [zoom, maxZoom]);
   const zoomTo = (z: number, fx = 0.5, fy = 0.5) => {
     if (!nat || !area) return;
     const px = area.x + fx * area.width, py = area.y + fy * area.height;
@@ -282,10 +291,10 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
         {/* While the picture loads the zoom row is on but does nothing yet, so it doesn't flash from off to on; when
             the picture can't be loaded there's nothing to zoom, so the row goes rather than turning off. */}
         {failed ? null : <div className="srp-image-cropper__zoom">
-          <IconButton icon={icons.Remove} label={L.cropZoomOut} size="sm" disabled={off || zoom <= 1} onClick={() => zoomTo(zoom - STEP)} />
+          <IconButton icon={icons.Remove} label={L.cropZoomOut} size="sm" ref={zoomOut} disabled={off || zoom <= 1} onClick={() => { pressed.current = 'out'; zoomTo(zoom - STEP); }} />
           <Slider className="srp-image-cropper__slider" size="sm" aria-label={L.cropZoom} min={1} max={maxZoom} step={0.01} largeStep={10}
             value={zoom} disabled={off || maxZoom <= 1} formatValue={percent} onValueChange={(z) => zoomTo(z)} />
-          <IconButton icon={icons.Add} label={L.cropZoomIn} size="sm" disabled={off || zoom >= maxZoom} onClick={() => zoomTo(zoom + STEP)} />
+          <IconButton icon={icons.Add} label={L.cropZoomIn} size="sm" ref={zoomIn} disabled={off || zoom >= maxZoom} onClick={() => { pressed.current = 'in'; zoomTo(zoom + STEP); }} />
         </div>}
       </FieldContext.Provider>
     </div>

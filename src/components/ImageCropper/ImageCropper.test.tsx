@@ -367,3 +367,17 @@ describe('ImageCropper: the 19 December bug hunt', () => {
     expect(calls).toHaveLength(2);
   });
 });
+
+describe('bug hunt s5', () => {
+  test('pressing Zoom in from the keyboard until the zoom is at its most keeps focus in the cropper', async () => {
+    const calls: CropArea[] = [];
+    await render(<ImageCropper aria-label="Profile photo" src={WIDE} maxZoom={1.2} onCropChange={(a) => calls.push(a)} />);
+    await loaded(calls);
+    const zoomIn = page.getByRole('button', { name: 'Zoom in' }).element() as HTMLElement;
+    zoomIn.focus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard('{Enter}');
+    await expect.element(page.getByRole('button', { name: 'Zoom in' })).toBeDisabled();
+    expect(document.activeElement === document.body).toBe(false);
+  });
+});

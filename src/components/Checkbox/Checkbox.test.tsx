@@ -549,3 +549,14 @@ describe('read-only, inside a form', () => {
   });
 });
 
+
+describe('hunt s2', () => {
+  test('hunt: a controlled indeterminate box whose parent keeps its state after a click still shows the dash', async () => {
+    // The parent turns the change down (a confirm that was canceled, a rule): checked and indeterminate stay as they are.
+    await render(<Checkbox id="hold" checked={false} indeterminate onChange={() => {}}>Select all</Checkbox>);
+    expect(input('hold').indeterminate).toBe(true);
+    await page.getByText('Select all').click();
+    await new Promise((r) => setTimeout(r, 50));
+    expect([input('hold').checked, input('hold').indeterminate]).toEqual([false, true]);
+  });
+});

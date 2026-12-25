@@ -388,3 +388,32 @@ test('as a value in a DescriptionList, its text starts where a plain value does 
   const row = (el: Element) => el.closest('dd')!.getBoundingClientRect().height;
   expect([Math.round(text.left), Math.round(row(root('dl-ie')))]).toEqual([Math.round(plain.left), Math.round(row(document.getElementById('dl-plain')!))]);
 });
+
+describe('bug hunt s5', () => {
+  test('disabled mid-edit, then turned back on: the field doesn\'t reopen by itself and take focus', async () => {
+    const changes: boolean[] = [];
+    const ui = (disabled: boolean) => <><InlineEdit id="dm" label="Name" defaultValue="Atlas" disabled={disabled} onEditingChange={(on) => changes.push(on)} /><button id="dmn">Next</button></>;
+    const { rerender } = await render(ui(false));
+    await userEvent.click(view('dm'));
+    await expect.poll(() => input('dm')).not.toBeNull();
+    await rerender(ui(true));
+    await expect.poll(() => input('dm')).toBeNull();
+    document.getElementById('dmn')!.focus();
+    await rerender(ui(false));
+    await new Promise((r) => setTimeout(r, 100));
+    expect([input('dm') === null, document.activeElement && document.activeElement.id]).toEqual([true, 'dmn']);
+  });
+});
+
+describe('bug hunt s5 (controlled editing)', () => {
+  test('editing held open by its parent after a save: a second edit is saved when the field is left', async () => {
+    const saved: string[] = [];
+    await render(<><InlineEdit id="held" label="Name" defaultValue="Atlas" editing onEditingChange={() => {}} onValueChange={(v) => saved.push(v)} /><button id="heldn">Next</button></>);
+    await expect.poll(() => input('held')).not.toBeNull();
+    await userEvent.fill(input('held')!, 'Apollo');
+    await userEvent.keyboard('{Enter}');
+    await userEvent.fill(input('held')!, 'Gemini');
+    await userEvent.click(document.getElementById('heldn')!);
+    expect(saved).toEqual(['Apollo', 'Gemini']);
+  });
+});

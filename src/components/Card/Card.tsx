@@ -2,6 +2,7 @@
 import * as React from 'react';
 import { cn, domId, oneOf, omit } from '../../internal/cn';
 import { config } from '../../internal/config';
+import { flattenChildren } from '../../internal/children';
 import { named } from '../../internal/component';
 
 export type CardVariant = 'outline' | 'elevated' | 'filled';
@@ -59,7 +60,7 @@ function CardRender({ ref, ...props }: CardProps & React.RefAttributes<HTMLEleme
   const link: CardLinkProps = { href: props.href!, target: props.target, rel: props.target === '_blank' && props.rel == null ? 'noopener noreferrer' : props.rel, 'aria-label': rest['aria-label'] };
   delete rest['aria-label'];
   // A direct CardHeader with a title takes the link; otherwise the card gets an empty one, named by its own text.
-  const titled = React.Children.toArray(props.children).some((c) => React.isValidElement(c) && c.type === CardHeader && hasContent((c.props as CardHeaderProps).title));
+  const titled = flattenChildren(props.children).some((c) => React.isValidElement(c) && c.type === CardHeader && hasContent((c.props as CardHeaderProps).title));
   const id = rest.id || base;
   const own = rest.onClick;
   const ownAux = rest.onAuxClick;
