@@ -16,7 +16,7 @@ export const en: StatusTrackerLabels = {
   statusDegraded: 'Degraded',
   statusDown: 'Down',
   statusNone: 'No data',
-  statusSummary: (percent, days, incidents) => percent + ' up over ' + (days === 1 ? '1 day' : days + ' days') + ', ' + (incidents === 0 ? 'no incidents' : incidents === 1 ? '1 incident' : incidents + ' incidents'),
+  statusSummary: (percent, days, incidents) => percent + ' up over ' + (days === 1 ? '1 day' : days.toLocaleString('en') + ' days') + ', ' + (incidents === 0 ? 'no incidents' : incidents === 1 ? '1 incident' : incidents.toLocaleString('en') + ' incidents'),
   statusDay: (date, state) => date + ': ' + state,
 };
 export const id: StatusTrackerLabels = {
@@ -24,6 +24,6 @@ export const id: StatusTrackerLabels = {
   statusDegraded: 'Terganggu',
   statusDown: 'Mati',
   statusNone: 'Tidak ada data',
-  statusSummary: (percent, days, incidents) => percent + ' aktif selama ' + days + ' hari, ' + (incidents === 0 ? 'tanpa insiden' : incidents + ' insiden'),
+  statusSummary: (percent, days, incidents) => percent + ' aktif selama ' + days.toLocaleString('id') + ' hari, ' + (incidents === 0 ? 'tanpa insiden' : incidents.toLocaleString('id') + ' insiden'),
   statusDay: (date, state) => date + ': ' + state,
 };
