@@ -12,6 +12,7 @@ import { Alert } from '../../components/Alert/Alert';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
+import { useLatest } from '../../internal/cn';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
@@ -50,7 +51,7 @@ export interface SessionTimeoutProps {
   /** Keeps what's typed in sessionStorage under this key, so it survives a time-out or a reload in the same tab.
       Signing out or sending the message clears it; a closed tab that the browser reopens brings it back. */
   saveKey?: string | undefined;
-  /** Send the message. Once it resolves, the kept draft is cleared; a rejected promise keeps it. */
+  /** Send the message. Once it resolves, the kept draft is cleared (unless more was typed while it sent); a rejected promise keeps it. */
   onSend?: ((draft: { subject: string; message: string }) => void | Promise<unknown>) | undefined;
   /** Whether the app can reach its server. Left out, it follows the browser; false shows “You’re offline” at the top of
       the page, with what still works. */
@@ -199,6 +200,7 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
   const sentRef = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => { if (outcome === 'sent') sentRef.current?.focus(); }, [outcome]);
   const sendingNow = React.useRef(false);
+  const latest = useLatest(draft);
   const send = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (sendingNow.current) return;
@@ -215,8 +217,9 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
     if (now !== session.current) return;   // signed out meanwhile: its answer is the old session's
     sendingNow.current = false; setSending(false);
     if (!ok) { setOutcome('failed'); return; }
-    forget(saveKey);
-    setDraft({ subject: '', message: '' });
+    // What was typed while it sent is kept, on the screen and in the saved draft; only the words it sent are cleared.
+    const typed = latest.current;
+    if (typed.subject === draft.subject && typed.message === draft.message) { forget(saveKey); setDraft({ subject: '', message: '' }); }
     setOutcome('sent');
   };
   const type = (k: keyof Draft) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {

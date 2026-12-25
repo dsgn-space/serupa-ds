@@ -349,4 +349,19 @@ describe('SessionTimeout: Gemini, 24 December', () => {
     out.click();
     expect(onExpire).toHaveBeenCalledTimes(1);
   });
+  test('hunt r3: what is typed while the message sends is kept once it has sent (nothing typed lost)', async () => {
+    let done!: () => void;
+    const onSend = vi.fn(() => new Promise<void>((r) => { done = r; }));
+    const screen = await render(<SessionTimeout saveKey={KEY} onSend={onSend} />);
+    await userEvent.fill(screen.getByRole('textbox', { name: 'Subject', exact: true }), 'Refund');
+    await userEvent.fill(screen.getByRole('textbox', { name: 'Message', exact: true }), 'Charged twice');
+    const button = screen.getByRole('button', { name: 'Send message' });
+    await button.click();
+    await expect.element(button).toHaveAttribute('aria-busy', 'true');
+    await userEvent.click(screen.getByRole('textbox', { name: 'Message', exact: true }));
+    await userEvent.keyboard(' on 3 May');
+    done();
+    await expect.element(screen.getByText('Message sent. We’ll reply by email.')).toBeVisible();
+    expect((screen.getByRole('textbox', { name: 'Message', exact: true }).element() as HTMLTextAreaElement).value).not.toBe('');
+  });
 });

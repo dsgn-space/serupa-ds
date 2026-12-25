@@ -97,11 +97,25 @@ function DataGridRender({ ref, ...props }: DataGridProps & React.RefAttributes<H
   const [edit, setEdit] = React.useState<{ text: string; cell: string } | null>(null);
   const table = React.useRef<HTMLTableElement | null>(null);
   const focusCell = React.useRef(false);
-  const cur = { r: Math.min(at.r, lastRow), c: Math.min(at.c, Math.max(lastCol, 0)) };
+  // Rows added or taken away above the active cell (a live update, another user): it stays on its row, found by key,
+  // and so do the range's anchor and an edit in it. A row that has gone leaves the position as it was.
+  const [seen, setSeen] = React.useState(rows);
+  let here = at, start = anchor;
+  if (seen !== rows) {
+    const keep = (p: Pos) => {
+      const was = seen[p.r - 1], i = was ? rows.findIndex((row) => String(row[key]) === String(was[key])) : -1;
+      return i < 0 || i + 1 === p.r ? p : { r: i + 1, c: p.c };
+    };
+    here = keep(at); start = anchor && keep(anchor);
+    setSeen(rows);
+    if (here !== at) setAt(here);
+    if (start !== anchor) setAnchor(start);
+  }
+  const cur = { r: Math.min(here.r, lastRow), c: Math.min(here.c, Math.max(lastCol, 0)) };
 
   // The range: from the anchor to the active cell, in body rows only. Rows or columns taken away since (a filter,
   // another user) take the anchor back inside the grid, as they do the active cell.
-  const from = anchor && { r: Math.min(anchor.r, lastRow), c: Math.min(anchor.c, Math.max(lastCol, 0)) };
+  const from = start && { r: Math.min(start.r, lastRow), c: Math.min(start.c, Math.max(lastCol, 0)) };
   const range = from ? { r1: Math.max(1, Math.min(from.r, cur.r)), r2: Math.max(from.r, cur.r), c1: Math.min(from.c, cur.c), c2: Math.max(from.c, cur.c) }
     : cur.r > 0 ? { r1: cur.r, r2: cur.r, c1: cur.c, c2: cur.c } : null;
 

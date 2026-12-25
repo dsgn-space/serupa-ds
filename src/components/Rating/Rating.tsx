@@ -58,7 +58,8 @@ function RatingRender({ ref, ...given }: RatingProps & React.RefAttributes<HTMLD
   // At most 20: a count from data gone wrong (a total, an id) drew that many stars, and a page froze on millions.
   const max = typeof maxIn === 'number' && maxIn >= 1 && Number.isFinite(maxIn) ? Math.min(20, Math.floor(maxIn)) : 5;
   const step = allowHalf ? 0.5 : 1;
-  const fit = (n: number | null | undefined) => (typeof n === 'number' && isFinite(n) && n > 0 ? Math.min(max, n) : null);
+  // A number as text ("3", as a Form's draft gives an answer back) is that number.
+  const fit = (v: unknown) => { const n = typeof v === 'string' && v.trim() ? Number(v) : v; return typeof n === 'number' && isFinite(n) && n > 0 ? Math.min(max, n) : null; };
   const [chosen, setOwn, controlled] = useControllable<number | null>(valueIn, fit(defaultValue), 'Rating', 'value');
   // Kept within max both ways: a defaultValue above a max that later shrinks would read "5 out of 3".
   const value = fit(chosen);

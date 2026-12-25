@@ -605,7 +605,9 @@ function TableActionBarRender({ ref, ...props }: TableActionBarProps & React.Ref
   useIsoLayoutEffect(() => {
     const bar = self.current;
     if (count || !bar || !bar.contains(activeIn(bar))) return;   // its own root's focus, in a shadow root too (GR95)
-    const box = bar.nextElementSibling && bar.nextElementSibling.querySelector<HTMLInputElement>('input[type="checkbox"]:not(:disabled)');
+    // With no table left (the action emptied the results), the first control in what took its place: Clear filters.
+    const next = bar.nextElementSibling;
+    const box = next && (next.querySelector<HTMLElement>('input[type="checkbox"]:not(:disabled)') ?? next.querySelector<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled)'));
     if (box) box.focus();
   }, [count]);
   // From 0, not the mounted count: a bar rendered only while rows are selected ({n > 0 && <TableActionBar />}) says
