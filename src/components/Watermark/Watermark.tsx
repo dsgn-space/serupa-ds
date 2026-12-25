@@ -30,8 +30,8 @@ const width = (line: string) => [...line].reduce((sum, ch) => sum + (WIDE.test(c
 
 // XML can't hold control characters (but tab and line ends), half a surrogate pair or U+FFFE and U+FFFF: one in the
 // text would leave the SVG unreadable, so no mark at all. They are dropped.
-// eslint-disable-next-line no-control-regex -- the point: these are the characters taken out
-const escape = (s: string) => s.replace(/[\0-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]|[\ud800-\udfff]/gu, '').replace(/[<>&"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const xmlChar = (ch: string) => { const c = ch.codePointAt(0)!; return c === 9 || c === 10 || c === 13 || (c >= 32 && c < 0xd800) || (c > 0xdfff && c < 0xfffe) || c > 0xffff; };
+const escape = (s: string) => Array.from(s).filter(xmlChar).join('').replace(/[<>&"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const round = (n: number) => Math.round(n * 100) / 100;
 
 /** The mark as one tile: the lines centred in a box turned by `rotate`, with `gap` around it. @internal */

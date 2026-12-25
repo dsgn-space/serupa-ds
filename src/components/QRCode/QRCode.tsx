@@ -80,7 +80,7 @@ const QUIET = 4;   function QRCodeRender({ ref, ...props }: QRCodeProps & React.
   return (
     <div {...rest} ref={ref} className={cn('srp-qr-code', 'srp-qr-code--' + size, status !== 'active' && 'srp-qr-code--' + status, props.className)} data-component="qr-code" data-status={status}>
       {/* A code that can't be scanned now (loading, expired, scanned) isn't shown to a screen reader: the status says why. */}
-      <svg className="srp-qr-code__code" viewBox={'0 0 ' + box + ' ' + box} {...(status === 'active' ? { role: 'img', 'aria-label': props.label } : { 'aria-hidden': true })} shapeRendering="crispEdges" focusable="false">
+      <svg className="srp-qr-code__code" viewBox={'0 0 ' + box + ' ' + box} {...(status === 'active' ? { role: 'img', 'aria-label': props.label } : { role: 'none', 'aria-hidden': true })} shapeRendering="crispEdges" focusable="false">
         <rect className="srp-qr-code__light" width={box} height={box} />
         {path ? <path className="srp-qr-code__dark" d={path.d} /> : null}
         {logo ? <>

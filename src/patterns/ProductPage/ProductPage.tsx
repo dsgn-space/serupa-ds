@@ -21,7 +21,6 @@ import { Toaster, toast } from '../../components/Toast/Toast';
 import { FormattedNumber } from '../../components/FormattedNumber/FormattedNumber';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
-import { domId } from '../../internal/cn';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
@@ -191,7 +190,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
   const [wasCount, setWasCount] = React.useState(cartCount);
   if (wasCount !== cartCount) { setWasCount(cartCount); setInCart(cartCount); }
   // Its own ids, so two on one page (a quick view over the page) don't share them.
-  const ids = domId('product-', React.useId()) + '-', quantityId = ids + 'quantity', aboutId = ids + 'about', reviewsId = ids + 'reviews';
+  const ids = 'product-' + React.useId().replace(/[^\w-]/g, '') + '-', quantityId = ids + 'quantity', aboutId = ids + 'about', reviewsId = ids + 'reviews';
 
   const pick = (id: string, value: string) => {
     setPicked({ ...picked, [id]: value });

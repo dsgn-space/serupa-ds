@@ -170,7 +170,7 @@ describe('QRCode: Gemini, 25 December', () => {
   test('BUG-013: a code that can\'t be scanned now is hidden from a screen reader, and named again once it can', async () => {
     const screen = await render(<SerupaProvider locale="en-US"><QRCode id="g-h" value="x" label="Pair your phone" status="expired" /></SerupaProvider>);
     const svg = () => el('g-h').querySelector('svg')!;
-    expect([svg().getAttribute('aria-hidden'), svg().getAttribute('role')]).toEqual(['true', null]);
+    expect([svg().getAttribute('aria-hidden'), svg().getAttribute('role'), svg().getAttribute('aria-label')]).toEqual(['true', 'none', null]);
     await screen.rerender(<SerupaProvider locale="en-US"><QRCode id="g-h" value="x" label="Pair your phone" /></SerupaProvider>);
     expect([svg().getAttribute('aria-hidden'), svg().getAttribute('role'), svg().getAttribute('aria-label')]).toEqual([null, 'img', 'Pair your phone']);
   });
