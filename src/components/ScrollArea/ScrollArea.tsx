@@ -16,7 +16,7 @@ export interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {
   'aria-label'?: string | undefined;
 }
 
-const OWN = { orientation: 1, fade: 1, className: 1, children: 1, onScroll: 1, 'aria-label': 1, 'aria-labelledby': 1 } as const;
+const OWN = { orientation: 1, fade: 1, className: 1, children: 1, onScroll: 1, onFocus: 1, onBlur: 1, 'aria-label': 1, 'aria-labelledby': 1 } as const;
 type Edges = { start: boolean; end: boolean };
 
 function ScrollAreaRender({ ref, ...props }: ScrollAreaProps & React.RefAttributes<HTMLDivElement>) {
@@ -39,11 +39,15 @@ function ScrollAreaRender({ ref, ...props }: ScrollAreaProps & React.RefAttribut
   const scrolls = useScrolls(box, props.fade ? read : undefined, orientation);
   React.useLayoutEffect(() => { if (props.fade) read(); }, [props.fade, scrolls, read]);
 
+  // Focused itself: once it stops scrolling it keeps tabIndex -1 until focus leaves, so focus isn't dropped to the page.
+  const [held, setHeld] = React.useState(false);
   // While it scrolls: a Tab stop and a named region, unless the app gave its own role ("log") or tabIndex (-1).
   const name = props['aria-labelledby'] ? { 'aria-labelledby': props['aria-labelledby'] } : { 'aria-label': props['aria-label'] || L.scrollArea };
   return (
-    <div {...rest} {...(scrolls ? { tabIndex: rest.tabIndex ?? 0, role: rest.role ?? 'region', ...name } : {})}
+    <div {...rest} {...(scrolls || held ? { tabIndex: rest.tabIndex ?? (scrolls ? 0 : -1), role: rest.role ?? 'region', ...name } : {})}
       ref={(n) => { box.current = n; setRef(ref, n); }}
+      onFocus={(e) => { if (e.target === e.currentTarget) setHeld(true); props.onFocus?.(e); }}
+      onBlur={(e) => { if (e.target === e.currentTarget) setHeld(false); props.onBlur?.(e); }}
       onScroll={(e) => { if (props.fade) read(); props.onScroll?.(e); }}
       className={cn('srp-scroll-area', 'srp-scroll-area--' + orientation, props.fade && scrolls && !edges.start && 'srp-scroll-area--more-start',
         props.fade && scrolls && !edges.end && 'srp-scroll-area--more-end', props.className)}

@@ -416,3 +416,11 @@ describe("its Field's label", () => {
   });
 });
 
+
+describe('PeriodPicker (hunt s4)', () => {
+  test('in a locale whose own calendar isn\'t Gregorian, a month is still named as the Gregorian month it is', async () => {
+    await render(<PeriodPicker aria-label="Report month" locale="fa-IR" defaultValue="2026-01" />);
+    // 2026-01 is January 2026 (ژانویهٔ ۲۰۲۶), not Dey 1404 of the Persian calendar.
+    expect(button().textContent).toBe(new Intl.DateTimeFormat('fa-IR', { month: 'long', year: 'numeric', calendar: 'gregory' }).format(new Date(2026, 0, 1)));
+  });
+});

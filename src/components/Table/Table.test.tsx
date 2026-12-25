@@ -1301,3 +1301,10 @@ describe('Table (bug hunt, 19 December)', () => {
     await expect.element(page.getByRole('link', { name: 'Alpha' })).toHaveAttribute('href', '#item-1');
   });
 });
+
+describe('hunt s2', () => {
+  test('hunt: a number cell writes every digit it is given, not the value rounded to three decimals', async () => {
+    await render(<SerupaProvider locale="en-US"><Table caption="Rates"><TableBody><TableRow><TableCell id="rate">{0.00045}</TableCell><TableCell id="pi">{3.14159}</TableCell></TableRow></TableBody></Table></SerupaProvider>);
+    expect([el('rate').textContent, el('pi').textContent]).toEqual(['0.00045', '3.14159']);
+  });
+});

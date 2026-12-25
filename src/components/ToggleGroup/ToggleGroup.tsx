@@ -5,6 +5,7 @@ import { named } from '../../internal/component';
 import { ButtonGroup, type ButtonGroupProps } from '../ButtonGroup/ButtonGroup';
 import type { ToggleButtonProps } from '../ToggleButton/ToggleButton';
 import { useControllable } from '../../internal/controllable';
+import { flattenChildren } from '../../internal/children';
 
 export interface ToggleGroupProps extends Omit<ButtonGroupProps, 'defaultValue' | 'onChange'> {
   /** 'single' (default): turning one on turns the others off, and pressing the one that's on turns it off. 'multiple': each turns on and off by itself. */
@@ -47,7 +48,8 @@ function ToggleGroupRender({ ref, ...props }: ToggleGroupProps & React.RefAttrib
     const now = live.current;
     change(on ? (now.includes(v) ? now : now.concat(v)) : now.filter((x) => x !== v));
   };
-  const children = React.Children.map(props.children, function (child) {
+  // Opened Fragments too, so `{justify && <><ToggleButton /><ToggleButton /></>}` share the group's value.
+  const children = flattenChildren(props.children).map(function (child) {
     if (!React.isValidElement<ToggleButtonProps>(child) || child.props.value == null) return child;
     const v = String(child.props.value), own = child.props;
     return React.cloneElement(child, {

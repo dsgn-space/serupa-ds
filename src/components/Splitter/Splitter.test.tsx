@@ -335,3 +335,12 @@ describe('Splitter: Gemini, 24 December', () => {
     expect(calls).toEqual([0, 50]);
   });
 });
+
+test('collapsible with min={0}: a pane the left arrow collapsed comes back with the right arrow, as one at min 10 does', async () => {
+  await render(<Two collapsible min={0} defaultSize={5} />);
+  handle('s').focus();
+  await userEvent.keyboard('{ArrowLeft}');
+  expect(first('s').hidden).toBe(true);
+  await userEvent.keyboard('{ArrowRight}');
+  expect([first('s').hidden, now('s')]).toEqual([false, 5]);
+});

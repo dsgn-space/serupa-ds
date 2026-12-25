@@ -75,12 +75,15 @@ function OfflineBannerRender({ ref, ...props }: OfflineBannerProps & React.RefAt
   React.useEffect(() => { onChange.current = props.onOnlineChange; });
   React.useEffect(() => {
     const before = was.current;
-    was.current = online;
-    if (before === online || (before === null && online)) return;   // no change, or online from the start
-    announce(online ? labels.backOnline : labels.offline);
-    if (before !== null) { onChange.current?.(online); setInstant(false); }
-    setBack(online);
-  }, [online, labels]);
+    // The first reading is the browser's own: a hydrating render has the server's "online", which isn't one, and
+    // a page opened offline would count as a drop.
+    const now = before === null && props.online === undefined ? browserOnline() : online;
+    was.current = now;
+    if (before === now || (before === null && now)) return;   // no change, or online from the start
+    announce(now ? labels.backOnline : labels.offline);
+    if (before !== null) { onChange.current?.(now); setInstant(false); } else setInstant(true);
+    setBack(now);
+  }, [online, props.online, labels]);
   React.useEffect(() => {
     if (!back) return;
     const t = setTimeout(() => setBack(false), feedbackHold);

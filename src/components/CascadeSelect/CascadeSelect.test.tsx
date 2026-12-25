@@ -582,5 +582,13 @@ describe("its Field's label", () => {
     const control = screen.getByRole('combobox', { name: 'Region' }).element();
     expect([document.activeElement === control, control.getAttribute('aria-expanded')]).toEqual([true, 'false']);
   });
+
+  test('HUNT: narrow, the column\'s listbox is named by its level alone, not "Back" and the level', async () => {
+    await page.viewport(375, 700);
+    await render(<CascadeSelect aria-label="Wilayah" options={regions} levels={levels} defaultValue={['jabar', 'bandung']} />);
+    await userEvent.click(button());
+    await until(() => focused() === 'Kota Bandung');
+    await expect.element(page.getByRole('listbox', { name: 'Kabupaten/Kota', exact: true })).toBeInTheDocument();
+  });
 });
 

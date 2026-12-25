@@ -587,3 +587,27 @@ describe('Popover (bug hunt, 24 December)', () => {
     });
   });
 });
+
+test('controlled, closed by the app from a Save button inside (open={false}): focus goes back to the trigger, not to the page', async () => {
+  function Filters() {
+    const [open, setOpen] = React.useState(false);
+    return <Popover title="Filters" open={open} onOpenChange={setOpen} trigger={<Button id="tfilt">Filters</Button>}>
+      <Button id="fsave" onClick={() => setOpen(false)}>Save</Button>
+    </Popover>;
+  }
+  await render(<Filters />);
+  await userEvent.click(el('tfilt'));
+  await expect.poll(() => active()).toBe('fsave');
+  await userEvent.keyboard('{Enter}');
+  expect(isOpen('tfilt')).toBe(false);
+  expect(active()).toBe('tfilt');
+});
+
+test('opening on a group of radios focuses the checked one, as Tab does, not the first: Space there would change the choice', async () => {
+  await render(<Popover title="Sort by" trigger={<Button id="tsort">Sort</Button>}>
+    <label><input type="radio" name="sort" value="name" /> Name</label>
+    <label><input type="radio" name="sort" value="new" id="snew" defaultChecked /> Newest</label>
+  </Popover>);
+  await userEvent.click(el('tsort'));
+  await expect.poll(() => (document.activeElement as HTMLInputElement).value).toBe('new');
+});

@@ -141,7 +141,8 @@ function TableOfContentsRender({ ref, ...props }: TableOfContentsProps & React.R
     h.scrollIntoView({ behavior: reduced(h) ? 'auto' : 'smooth', block: 'start' });
     if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
     h.focus({ preventScroll: true });
-    if (window.location.hash !== '#' + id) window.history.pushState(null, '', '#' + id);
+    // The decoded fragment: location.hash is percent-encoded, so "#日本" never equals it.
+    if (pageHash() !== id) window.history.pushState(null, '', '#' + id);
     setCurrent(id);
   };
 

@@ -123,7 +123,8 @@ function SplitterRender({ ref, ...props }: SplitterProps & React.RefAttributes<H
     let to: number | null = null;
     const now = live.current, shut = !!collapsible && now === 0;
     if (e.key === back) to = shut ? 0 : fit(now - step);
-    else if (e.key === on) to = shut ? min : fit(now + step);
+    // A collapsed pane opens to min, or one step when min is 0 (min is then the collapsed size itself).
+    else if (e.key === on) to = shut ? Math.max(min, Math.min(step, max)) : fit(now + step);
     else if (e.key === 'Home') to = min;
     else if (e.key === 'End') to = max;
     else if (e.key === 'Enter' && collapsible) { e.preventDefault(); toggle(); return; }

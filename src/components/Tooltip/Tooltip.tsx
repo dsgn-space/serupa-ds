@@ -201,8 +201,9 @@ export const Tooltip = /* @__PURE__ */ named('Tooltip', function Tooltip(props: 
     ...({ interestfor: id } as Record<string, string>),   // not in React's types yet
     // Pointer events, not mouse events: a tap sends a mouseenter after its pointerdown and never a mouseleave, so the
     // tooltip opened 400ms after a tap and stayed. A touch pointer doesn't hover; focus still shows it from the keyboard.
+    // While it has keyboard focus, the pointer leaving doesn't hide it (WCAG 1.4.13).
     onPointerEnter: chain('onPointerEnter', (e) => { if (!touch(e)) { hovered.current = true; const w = !!warm.owner || Date.now() < warm.until; setInstant(w); if (w) set(true, 'hover'); else later(true, delay); } }),
-    onPointerLeave: chain('onPointerLeave', (e) => { if (!touch(e)) { hovered.current = false; later(false, hoverLeave); } }),
+    onPointerLeave: chain('onPointerLeave', (e) => { if (!touch(e)) { hovered.current = false; if (!focused.current) later(false, hoverLeave); } }),
     onFocus: chain('onFocus', (e) => { const t = e.target as HTMLElement; if (!t.matches || t.matches(':focus-visible')) { focused.current = true; setInstant(!!warm.owner || Date.now() < warm.until); set(true, 'focus'); } else given.current = true; }),
     onBlur: chain('onBlur', () => { focused.current = given.current = false; set(false, 'blur'); }),
     onPointerDown: chain('onPointerDown', () => { given.current = false; set(false, 'trigger'); }),
@@ -218,7 +219,7 @@ export const Tooltip = /* @__PURE__ */ named('Tooltip', function Tooltip(props: 
       {trigger}
       <Tip ref={tipRef} id={id} role={props.visual ? undefined : 'tooltip'} aria-hidden={props.visual || undefined} {...{ popover: 'manual' }} hidden={!open || undefined}
         className={cn('srp-tooltip', props.className)} style={props.style} data-component="tooltip" data-state={open ? 'open' : 'closed'} data-warm={(open && instant) || (!open && handed) ? '' : undefined}
-        onMouseEnter={() => window.clearTimeout(timer.current)} onMouseLeave={() => later(false, hoverLeave)}>
+        onMouseEnter={() => window.clearTimeout(timer.current)} onMouseLeave={() => { if (!focused.current) later(false, hoverLeave); }}>
         {full && props.role !== 'label' ? <span data-full="" aria-hidden="true">{full}</span> : null}
         {props.content}
       </Tip>

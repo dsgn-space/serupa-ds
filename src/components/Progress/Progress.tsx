@@ -38,6 +38,8 @@ export interface ProgressProps extends Omit<React.HTMLAttributes<HTMLDivElement>
 
 const TONES: readonly ProgressTone[] = ['primary', 'success', 'warning', 'danger'];
 const OWN = { value: 1, max: 1, variant: 1, size: 1, tone: 1, label: 1, showValue: 1, formatValue: 1, announceComplete: 1, onComplete: 1, className: 1 } as const;
+// Whole percents rounded down (toPrecision drops the float's noise first: 0.57 * 100 is 56.99…), so 99.6 says 99%
+// and only a bar at max says 100%.
 const PERCENT = { style: 'percent', maximumFractionDigits: 0 } as const;
 // The ring's gap between arc and track, in hundredths of the ring: the arc's round end reaches 1.5 of the 24-unit box
 // past its length (half the 3-unit stroke, 2.3 hundredths of the 66-unit ring), and as much again is left clear.
@@ -55,7 +57,7 @@ function ProgressRender({ ref, ...props }: ProgressProps & React.RefAttributes<H
   const max = Number(props.max) > 0 && Number.isFinite(Number(props.max)) ? Number(props.max) : 100;
   const known = props.value != null && isFinite(Number(props.value));
   const value = known ? Math.min(max, Math.max(0, Number(props.value))) : 0;
-  const text = known ? (props.formatValue ? props.formatValue(value, max) : displayNumber(value / max, locale, PERCENT)) : '';
+  const text = known ? (props.formatValue ? props.formatValue(value, max) : displayNumber(Math.floor(+(value / max * 100).toPrecision(12)) / 100, locale, PERCENT)) : '';
   const hasLabel = props.label != null && props.label !== false && props.label !== '';
   const showValue = !!props.showValue && known;
   const share = known ? value / max : 0;

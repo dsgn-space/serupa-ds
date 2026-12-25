@@ -38,7 +38,7 @@ import { ScrollArea } from "@diki-stwn/serupa-ds";
 
 ## Accessibility
 
-- **Role and name:** while its content overflows, `role="region"` named by `aria-label`, `aria-labelledby` or "Scrolling content"; when everything fits, a plain `<div>` with no role, no name and no Tab stop.
+- **Role and name:** while its content overflows, `role="region"` named by `aria-label`, `aria-labelledby` or "Scrolling content"; when everything fits, a plain `<div>` with no role, no name and no Tab stop. One that has focus as its content shrinks to fit keeps it (`tabindex="-1"`, still a region) until focus leaves.
 - **Keyboard:**
 
 | Key | Does |

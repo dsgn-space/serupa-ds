@@ -559,7 +559,8 @@ const STEP = 16;   function TableHeaderCellRender({ ref, ...props }: TableHeader
 /** A header cell (<th>, scope="col" unless you say otherwise). With sort, its text is a button and aria-sort says the order. With resizable, a handle at its end changes the column's width. */
 export const TableHeaderCell = /* @__PURE__ */ named('TableHeaderCell', TableHeaderCellRender);
 
-const PLAIN = { useGrouping: false } as const;
+// Every digit it's given: Intl rounds to three decimals by default.
+const PLAIN = { useGrouping: false, maximumFractionDigits: 20 } as const;
 function TableCellRender({ ref, ...props }: TableCellProps & React.RefAttributes<HTMLTableCellElement>) {
   const rest = omit(props, { align: 1, className: 1, children: 1, link: 1 });
   const align = oneOf(ALIGN, props.align, 'start');

@@ -2,6 +2,8 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
+import { renderToString } from 'react-dom/server';
+import { hydrateRoot } from 'react-dom/client';
 import { THEMES, contrast, css, withMotion } from '../../../tools/test/vitest/helpers';
 import { Navbar, NavbarLink } from '../Navbar/Navbar';
 import { OfflineBanner } from './OfflineBanner';
@@ -76,6 +78,20 @@ describe('OfflineBanner', () => {
       expect(bar()?.dataset.state).toBe('offline');
       await expect.poll(() => heard.said).toEqual(['You’re offline']);
     } finally { heard.stop(); }
+  });
+
+  test('a server-rendered page opened offline (an app shell from a service worker): once hydrated the bar is simply there, as offline from the start is, and onOnlineChange hears no drop', async () => {
+    const onOnlineChange = vi.fn();
+    const host = document.body.appendChild(document.createElement('div'));
+    const ui = <OfflineBanner placement="inline" onOnlineChange={onOnlineChange} />;
+    host.innerHTML = renderToString(ui);
+    Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => false });
+    let root: ReturnType<typeof hydrateRoot> | undefined;
+    try {
+      await React.act(async () => { root = hydrateRoot(host, ui); });
+      await expect.poll(() => host.querySelector<HTMLElement>('[data-component="offline-banner"]')?.dataset.state).toBe('offline');
+      expect([host.querySelector<HTMLElement>('[data-component="offline-banner"]')!.hasAttribute('data-instant'), onOnlineChange.mock.calls]).toEqual([true, []]);
+    } finally { await React.act(async () => root?.unmount()); host.remove(); real(); }
   });
 
   test('placement: fixed to the bottom by default, or the top, in the middle; inline stays in the page', async () => {

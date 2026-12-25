@@ -198,7 +198,9 @@ function PhoneInputRender({ ref, ...props }: PhoneInputProps & React.RefAttribut
       if (process.env.NODE_ENV !== 'production' && raw.replace(/\D/g, '').length > 3) warnOnce('phone-code', `PhoneInput: "${raw.trim()}" starts with a calling code PhoneInput doesn't know, so its digits are read as a number in ${country.code}. Pass the country's row in countries.`);
     }
     const all = raw.replace(/\D/g, '');
-    let digits = stripTrunk(all, country);
+    // A trunk that isn't 0 ("8" in RU) is a number's own first digit too (+7 812): dropped only when the number is too
+    // long with it, as parsePhone does.
+    let digits = country.trunk.startsWith('0') || all.length > country.max ? stripTrunk(all, country) : all;
     // Too long for a national number but starts with the calling code ("62 812…" typed with Indonesia picked): the
     // code was typed without "+", so it's dropped rather than written twice.
     if (digits.length > country.max && all.startsWith(country.dial)) digits = stripTrunk(all.slice(country.dial.length), country);
