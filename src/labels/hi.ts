@@ -40,8 +40,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'आपका समय क्षेत्र',
   timeZonePlaceholder: 'शहर या समय क्षेत्र खोजें',
   nextMonth: 'अगला महीना',
-  month: 'महीना',
-  year: 'वर्ष',
   previousSlide: 'पिछली स्लाइड',
   nextSlide: 'अगली स्लाइड',
   slideOf: (slide, total) => total + ' में से ' + slide,

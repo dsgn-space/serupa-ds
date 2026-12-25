@@ -2,7 +2,7 @@ import * as React from 'react';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, fillOf, tinted } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, fillOf, press, settled } from '../../../tools/test/vitest/helpers';
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup';
 import { ToggleButton } from './ToggleButton';
 
@@ -48,22 +48,20 @@ describe('ToggleButton', () => {
     expect(pressed('tbold')).toBe('false');
   });
 
-  test('held down, an on toggle lays its tint twice more, never gray, in every theme', async () => {
-    await render(<Formatting />);
-    const bad: string[] = [];
-    for (const th of THEMES) {
-      document.documentElement.setAttribute('data-theme', th);
-      for (const id of ['titalic', 'tghost']) {
-        const rest = getComputedStyle(el(id)).backgroundColor;
-        el(id).setAttribute('data-pressed', '');
-        const s = getComputedStyle(el(id)), bg = fillOf(el(id));
-        if (bg !== tinted(3) || bg === rest) bad.push(`${th} ${id} fill ${bg}`);
-        if (contrast(s.color, bg) < 3) bad.push(`${th} ${id} text ${contrast(s.color, bg).toFixed(2)}`);
-        el(id).removeAttribute('data-pressed');
-      }
+  test('held down, a toggle keeps its fill, on or off, at rest and under the pointer: no third color between the two looks', async () => {
+    await render(<><ToggleButton id="ho">Off</ToggleButton><ToggleButton id="hg" variant="ghost">Off</ToggleButton><ToggleButton id="hoo" defaultPressed>On</ToggleButton><ToggleButton id="hgo" variant="ghost" defaultPressed>On</ToggleButton></>);
+    for (const id of ['ho', 'hg', 'hoo', 'hgo']) {
+      await userEvent.unhover(document.body); await settled();
+      const rest = fillOf(el(id));
+      el(id).setAttribute('data-pressed', '');   // held with Space or Enter
+      await settled();
+      expect(fillOf(el(id)), `${id} held with a key`).toBe(rest);
+      el(id).removeAttribute('data-pressed');
+      await userEvent.hover(el(id)); await settled();
+      const hovered = fillOf(el(id));
+      expect(hovered, `${id} hovered`).not.toBe(rest);
+      expect(await press(el(id), async () => { await settled(); return fillOf(el(id)); }), `${id} held`).toBe(hovered);
     }
-    document.documentElement.removeAttribute('data-theme');
-    expect(bad).toEqual([]);
   });
 
   test('keyboard table: Tab reaches the button; Enter and Space each turn it on or off (FH1)', async () => {

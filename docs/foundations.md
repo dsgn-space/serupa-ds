@@ -137,8 +137,8 @@ Four fills, strongest first. Each is `zinc-500` at an opacity, laid over whateve
 
 | Alias | Light themes | Dark themes | Use |
 | --- | --- | --- | --- |
-| `fill` | `zinc-500` at 20% | `zinc-500` at 52% | Small or thin shapes that must stand out: the track of Switch (off), Meter, Progress, Slider, StatusTracker and FileUpload's drop zone. Also the pressed layer. |
-| `fill-secondary` | `zinc-500` at 10% | `zinc-500` at 28% | The hover layer, and quiet fills: IconTile, Avatar's fallback, the EmptyState icon, SegmentedControl's track, a disabled control's background. |
+| `fill` | `zinc-500` at 16% | `zinc-500` at 52% | Small or thin shapes that must stand out: the track of Switch (off), Meter, Progress, Slider, StatusTracker and FileUpload's drop zone. Also the pressed layer. |
+| `fill-secondary` | `zinc-500` at 8% | `zinc-500` at 28% | The hover layer, and quiet fills: IconTile, Avatar's fallback, the EmptyState icon, SegmentedControl's track, a disabled control's background. |
 | `fill-tertiary` | `zinc-500` at 4% | `zinc-500` at 16% | A large quiet area a step off what's behind it: Table and DataGrid headers, striped Table rows, and the gray Badge. |
 | `fill-quaternary` | `white` | `zinc-500` at 16% | What sits up off a surface: fields, the Checkbox and Radio box, the secondary Button, SegmentedControl's thumb. White in light so a field lifts off a gray area. |
 
@@ -1069,7 +1069,7 @@ Every interactive component moves through the same eight states, in this order o
 | --- | --- | --- | --- |
 | Rest | Nothing is happening | The component's own colors | — |
 | Hover | A pointer is over it (`:hover`, only on devices that hover) | The `fill-secondary` layer over the item, or darker text. On a tinted item, the tint once more | `fill-secondary`, `accent-subtle` |
-| Pressed | It's held down (`:active`, or Space and Enter on a Button) | One step past hover, as a color, never a shrink: the `fill` layer over rows, tabs, days, page buttons and buttons; a tinted item's own tint twice more; a solid fill at 76% opacity (`accent`, `danger`); an `fg-tertiary` edge for a held field, checkbox or radio; a wash of the text color over a linked card. A shrink is hard to see under a finger and reads as a glitch on a small control, so only Slider's thumb changes size, growing while it's dragged | `fill`, `accent at 76%`, `danger at 76%`, the `…-bg-pressed` component tokens |
+| Pressed | It's held down (`:active`, or Space and Enter on a Button) | One step past hover, as a color, never a shrink: the `fill` layer over rows, tabs, days, page buttons and buttons; a tinted item's own tint twice more; a solid fill at 76% opacity (`accent`, `danger`); an `fg-tertiary` edge for a held field, checkbox or radio; a wash of the text color over a linked card. A toggle (ToggleButton, ToggleGroup, Switch, SegmentedControl) has none: its on or off look follows at once, and a color in between reads as a flicker. A shrink is hard to see under a finger and reads as a glitch on a small control, so only Slider's thumb changes size, growing while it's dragged | `fill`, `accent at 76%`, `danger at 76%`, the `…-bg-pressed` component tokens |
 | Focus | Keyboard focus (`:focus-visible`) | A 2px `fg-accent` outline, 2px out (inset where the box clips it) | `fg-accent`, `focus-ring-width`, `focus-ring-offset` |
 | Selected | It's the current choice (`aria-selected`, `aria-current`, `aria-checked`, `aria-pressed`) | `accent` fill or indicator, or an `accent-subtle` tint for a chosen row or option and the current page. An option in a list has a check too | `accent`, `fg-on-accent`, `accent-subtle`, `fg-accent` |
 | Dragged | It's being moved, by pointer or by keyboard (SortableList, Kanban) | Lifted: a `fg-accent` border and the `elevation-raised` shadow, a `grabbing` cursor; a `Highlight` outline in forced colors | `fg-accent`, `elevation-raised` |

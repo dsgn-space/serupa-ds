@@ -59,10 +59,6 @@ export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   previousLabel?: string | undefined;
   /** The next month button's name. Default: "Next month". */
   nextLabel?: string | undefined;
-  /** Month and year menus in the header in place of the title, to jump far (a birth date, a contract 18 months
-      out) without a click per month. The years run from min's (else 100 years back) to max's (else 10 ahead).
-      Default: false. */
-  monthYearPicker?: boolean | undefined;
   /** Shortcuts in a list beside the days, after them in reading order: true for "Today", "Tomorrow" and "In a week",
       or your own. Picking one picks its day and shows its month. One whose day can't be picked is disabled. */
   presets?: boolean | DatePreset[] | undefined;
@@ -87,7 +83,7 @@ export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>
 
 // The formats a Calendar draws with, built once per locale and calendar rather than on every render (a grid of 42 days
 // re-renders on each arrow key).
-type Formats = { title: Intl.DateTimeFormat; short: Intl.DateTimeFormat; long: Intl.DateTimeFormat; full: Intl.DateTimeFormat; month: Intl.DateTimeFormat; monthShort: Intl.DateTimeFormat; year: Intl.DateTimeFormat };
+type Formats = { title: Intl.DateTimeFormat; short: Intl.DateTimeFormat; long: Intl.DateTimeFormat; full: Intl.DateTimeFormat; monthShort: Intl.DateTimeFormat; year: Intl.DateTimeFormat };
 // module state: a cache by locale and calendar.
 const FORMATS = new Map<string, Formats>();
 // The weekday headers' format: "short", or "narrow" where short is no shorter than the full name (Arabic, Persian:
@@ -117,7 +113,6 @@ function formats(locale: string, cal: Cal): Formats {
       short: header(locale),
       long: new Intl.DateTimeFormat(locale, { weekday: 'long' }),
       full: new Intl.DateTimeFormat(locale, { ...greg, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
-      month: new Intl.DateTimeFormat(locale, { ...greg, month: 'long' }),
       monthShort: new Intl.DateTimeFormat(locale, { ...greg, month: 'short' }),
       year: new Intl.DateTimeFormat(locale, { ...greg, year: 'numeric' }),
     };
@@ -167,7 +162,7 @@ const Weeks = /* @__PURE__ */ React.memo(function Weeks(p: WeeksProps) {
   ));
 });
 
-const OWN = { headingLevel: 1, weekNumbers: 1, value: 1, defaultValue: 1, onValueChange: 1, month: 1, defaultMonth: 1, onMonthChange: 1, min: 1, max: 1, isDateDisabled: 1, locale: 1, calendar: 1, weekStartsOn: 1, autoFocus: 1, previousLabel: 1, nextLabel: 1, monthYearPicker: 1, presets: 1, dayClassName: 1, isDateSelected: 1, onDayHover: 1, hideOutside: 1, dayLabel: 1, pairedNav: 1, onLeaveMonth: 1, className: 1 } as const;
+const OWN = { headingLevel: 1, weekNumbers: 1, value: 1, defaultValue: 1, onValueChange: 1, month: 1, defaultMonth: 1, onMonthChange: 1, min: 1, max: 1, isDateDisabled: 1, locale: 1, calendar: 1, weekStartsOn: 1, autoFocus: 1, previousLabel: 1, nextLabel: 1, presets: 1, dayClassName: 1, isDateSelected: 1, onDayHover: 1, hideOutside: 1, dayLabel: 1, pairedNav: 1, onLeaveMonth: 1, className: 1 } as const;
 // For useSyncExternalStore: false in the server render and in hydration, true after it and in a browser-only render.
 const never = () => () => {}, yes = () => true, no = () => false;
 
@@ -236,9 +231,9 @@ function CalendarRender({ ref, ...props }: CalendarProps & React.RefAttributes<H
   const grid = React.useRef<HTMLTableElement | null>(null);
   const wantFocus = React.useRef(!!props.autoFocus);
   // The heading opens a grid of the year's months, and that grid's heading a grid of twelve years, to jump far (a
-  // birth date) in a few clicks; a pick goes back down. Not with the menus (monthYearPicker), nor in RangeCalendar's
-  // or DateRangePicker's two months, where each turns with the other. In the months, focus is a month counted from year 0 (y * 12 + m); in the years, a year.
-  const drill = !props.monthYearPicker && !props.pairedNav && !props.hideOutside;
+  // birth date) in a few clicks; a pick goes back down. Not in RangeCalendar's or
+  // DateRangePicker's two months, where each turns with the other. In the months, focus is a month counted from year 0 (y * 12 + m); in the years, a year.
+  const drill = !props.pairedNav && !props.hideOutside;
   const [view, setView] = React.useState<'days' | PeriodView>('days');
   const [pFocus, setPFocus] = React.useState(0);
   const periods = React.useRef<HTMLTableElement | null>(null), heading = React.useRef<HTMLButtonElement | null>(null);
@@ -332,7 +327,7 @@ function CalendarRender({ ref, ...props }: CalendarProps & React.RefAttributes<H
 
   const stop = hydrated ? focus : value && cal.same(value, month) ? value : month;
   const first = startOfWeek(month, ws);
-  const fmts = formats(locale, cal), { short, long, month: monthName } = fmts, title = fmts.title.format(month);
+  const fmts = formats(locale, cal), { short, long } = fmts, title = fmts.title.format(month);
   // The months' or the years' page: the year's first month (y * 12), or the first of twelve years (2016 for 2016 to 2027).
   const pPage = Math.floor(pFocus / 12) * 12;
   const periodTitle = view === 'months' ? yearText(fmts, cal, pPage / 12) : view === 'years' ? yearText(fmts, cal, pPage) + '–' + yearText(fmts, cal, pPage + 11) : '';
@@ -360,8 +355,7 @@ function CalendarRender({ ref, ...props }: CalendarProps & React.RefAttributes<H
           disabled={!!min && compare(addDays(month, -1), min) < 0} onClick={(e) => { handover(e.currentTarget, otherNav(nextNav, 'next')); showMonth(cal.add(month, -1)); }} ref={prevNav} />
           : <IconButton icon={icons.ChevronLeft} className="srp-calendar__nav srp-calendar__nav--prev" label={sds.labels.periodPrevious(view === 'months' ? 'month' : 'year')} size="sm" variant="ghost" hideTitle
           disabled={minN(view) != null && pPage - 1 < minN(view)!} onClick={(e) => { handover(e.currentTarget, otherNav(nextNav, 'next')); setPFocus(clampN(view, pFocus - 12)); }} ref={prevNav} />}
-        <H className={cn('srp-calendar__title', (props.monthYearPicker || drill) && 'srp-visually-hidden')} id={titleId} data-month={isoDate(month)} lang={lang} aria-live="polite">{view === 'days' ? title : periodTitle}</H>
-        {props.monthYearPicker ? <MonthYear cal={cal} fmt={fmts} month={month} min={min} max={max} today={hydrated ? today : month} names={monthName} lang={lang} monthLabel={sds.labels.month} yearLabel={sds.labels.year} onPick={showMonth} /> : null}
+        <H className={cn('srp-calendar__title', drill && 'srp-visually-hidden')} id={titleId} data-month={isoDate(month)} lang={lang} aria-live="polite">{view === 'days' ? title : periodTitle}</H>
         {drill && view !== 'years' ? <button ref={heading} type="button" className="srp-calendar__heading" lang={lang} aria-describedby={titleId + '-hint'}
           onClick={() => (view === 'days' ? showPeriods('months', cal.index(month)) : (inYear.current = pFocus % 12, showPeriods('years', Math.floor(pFocus / 12))))}>
           {view === 'days' ? title : periodTitle}<Icon icon={icons.ExpandMore} className="srp-calendar__heading-icon" />
@@ -397,10 +391,6 @@ function CalendarRender({ ref, ...props }: CalendarProps & React.RefAttributes<H
 /** A month of days to pick one from, with keyboard navigation; used by DatePicker. */
 export const Calendar = /* @__PURE__ */ named('Calendar', CalendarRender);
 
-/* The month and year menus (monthYearPicker): native selects, so they work the same with keys, touch and screen
-   readers. Months and years outside min..max aren't offered; a year whose month is out of range clamps to the nearest one.
-   They choose what the grid shows, not a value to send, so form="" keeps them out of any form around the calendar:
-   a form reset would put them back on their first options (January, the first year) while the grid stayed put (GR87). */
 type PeriodView = 'months' | 'years';
 // A year of the calendar in the locale's words, from a day in its middle month.
 function yearText(f: Formats, cal: Cal, y: number): string { return f.year.format(cal.at(y * 12 + 6)); }
@@ -438,28 +428,4 @@ function Periods(p: { view: PeriodView; page: number; focus: number; value: Date
 function serverMonth(titleId: string): Date | null {
   const at = typeof document === 'undefined' ? null : document.getElementById(titleId);
   return at ? toDay(at.getAttribute('data-month')) : null;
-}
-
-function MonthYear(p: { cal: Cal; fmt: Formats; month: Date; min: Date | null; max: Date | null; today: Date; names: Intl.DateTimeFormat; lang: string | undefined; monthLabel: string; yearLabel: string; onPick: (m: Date) => void }) {
-  // Months counted as year * 12 + month in the calendar's own years, so the menus follow a Persian or Hijri year too.
-  const cal = p.cal, n = cal.index(p.month), y = Math.floor(n / 12), m = n - y * 12, now = Math.floor(cal.index(p.today) / 12);
-  const lo = p.min ? cal.index(p.min) : null, hi = p.max ? cal.index(p.max) : null;
-  const from = lo != null ? Math.floor(lo / 12) : Math.min(y, now - 100);
-  const to = hi != null ? Math.floor(hi / 12) : Math.max(y, now + 10);
-  const out = (k: number) => (lo != null && k < lo) || (hi != null && k > hi);
-  // A year whose month is out of range clamps to the nearest month in it.
-  const go = (k: number) => p.onPick(cal.at(lo != null && k < lo ? lo : hi != null && k > hi ? hi : k));
-  const years: number[] = [];
-  for (let i = from; i <= to; i++) years.push(i);
-  const chevron = <Icon icon={icons.ExpandMore} className="srp-calendar__menu-icon" />;
-  return (
-    <span className="srp-calendar__menus">
-      <span className="srp-calendar__menu-box"><select className="srp-calendar__menu" form="" aria-label={p.monthLabel} lang={p.lang} value={m} onChange={(e) => go(y * 12 + +e.currentTarget.value)}>
-        {Array.from({ length: 12 }, (_, i) => <option key={i} value={i} disabled={out(y * 12 + i)}>{p.names.format(cal.at(y * 12 + i))}</option>)}
-      </select>{chevron}</span>
-      <span className="srp-calendar__menu-box"><select className="srp-calendar__menu" form="" aria-label={p.yearLabel} lang={cal.id === 'gregory' ? undefined : p.lang} value={y} onChange={(e) => go(+e.currentTarget.value * 12 + m)}>
-        {years.map((yy) => <option key={yy} value={yy}>{cal.id === 'gregory' ? yy : yearText(p.fmt, cal, yy)}</option>)}
-      </select>{chevron}</span>
-    </span>
-  );
 }

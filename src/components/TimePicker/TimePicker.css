@@ -41,11 +41,15 @@
   @starting-style { .srp-time-picker__list:not([hidden]):not([data-instant]) { scale: var(--scale-95); } }
 }
 .srp-time-picker__option {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); box-sizing: border-box;
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); box-sizing: border-box;
   min-height: var(--time-picker-option-height, var(--control-height-md)); padding: var(--spacing-1\.5) var(--spacing-2);   /* Combobox's rows: 6px above and below, so a wrapped label keeps them */
   /* Its corners nest in the list's, as Combobox's do: the list's radius less the padding and border between them (8 - 4 - 1 = 3px). */
   border-radius: max(var(--spacing-0), calc(var(--time-picker-list-radius, var(--radius-surface)) - var(--time-picker-list-padding, var(--spacing-1)) - var(--border-width-1))); font-variant-numeric: tabular-nums; cursor: var(--cursor-interactive); touch-action: manipulation; -webkit-user-select: none; user-select: none;
 }
+.srp-time-picker__option + .srp-time-picker__option { margin-block-start: var(--spacing-1); }
+/* The 4px between two rows belongs to the lower one, so the pointer is always on a row: the highlight doesn't blink on
+   the way from one to the next, and a click between them isn't lost. */
+.srp-time-picker__option::before { content: ""; position: absolute; inset-inline: var(--spacing-0); inset-block: calc(var(--spacing-1) * -1) var(--sizing-full); }
 .srp-time-picker__option { --srp-bar: var(--highlight-indicator-width); }   /* the bar sits at the start: right in rtl */
 .srp-time-picker__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
 .srp-time-picker__option:where([data-active]) { background: var(--time-picker-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--time-picker-option-indicator, var(--fg)); }

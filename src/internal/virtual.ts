@@ -262,8 +262,9 @@ export function useVirtual(options: VirtualOptions): VirtualRange {
     let changed = false;
     const holder = (options.rows && options.rows()) || el;
     for (const r of holder.querySelectorAll<HTMLElement>(':scope > [data-index], :scope > [role=group] > [data-index]')) {
-      const i = Number(r.dataset.index), h = r.getBoundingClientRect().height;
-      if (!(i < count) || !h) continue;
+      const i = Number(r.dataset.index), box = r.getBoundingClientRect().height;
+      if (!(i < count) || !box) continue;
+      const h = box + (parseFloat(getComputedStyle(r).marginBlockEnd) || 0);   // the space a row keeps under it is part of its place
       if (sizes.has(i) && Math.abs((sizes.get(i) ?? 0) - h) < 0.5) continue;
       sizes.set(i, h);
       changed = true;

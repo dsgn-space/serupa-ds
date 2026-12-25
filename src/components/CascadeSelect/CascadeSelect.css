@@ -64,16 +64,19 @@
   @starting-style { .srp-cascade-select__panel:not([hidden]):not([data-instant]) { scale: var(--scale-95); } }
 }
 .srp-cascade-select__column { box-sizing: border-box; display: flex; flex-direction: column; flex: none; padding: var(--spacing-1); inline-size: var(--cascade-select-column-width, var(--spacing-56)); }
-.srp-cascade-select__column + .srp-cascade-select__column { border-inline-start: var(--border-width-1) solid var(--cascade-select-divider, var(--separator)); }
+.srp-cascade-select__column + .srp-cascade-select__column { border-inline-start: var(--border-width-1) solid var(--cascade-select-divider, var(--border-subtle)); }
 .srp-cascade-select__level { display: flex; align-items: center; gap: var(--spacing-1); padding: var(--spacing-1\.5) var(--spacing-2) var(--spacing-1); color: var(--cascade-select-muted, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); }
 .srp-cascade-select__back { display: none; align-items: center; justify-content: center; inline-size: var(--spacing-6); block-size: var(--spacing-6); padding: var(--spacing-0); border: var(--spacing-0); border-radius: var(--radius-inner); background: transparent; color: inherit; cursor: var(--cursor-interactive); touch-action: manipulation; }
 .srp-cascade-select__back .srp-icon { font-size: var(--spacing-4); }   /* on the icon, as big as the options' chevrons: an Icon sets its own 24px, so a size on the button never reached it */
-.srp-cascade-select__list { display: flex; flex-direction: column; max-block-size: var(--cascade-select-column-height, var(--spacing-72)); overflow-y: auto; overscroll-behavior-block: contain; outline: none; border-radius: var(--srp-cs-nest); }
+.srp-cascade-select__list { display: flex; flex-direction: column; gap: var(--spacing-1); max-block-size: var(--cascade-select-column-height, var(--spacing-72)); overflow-y: auto; overscroll-behavior-block: contain; outline: none; border-radius: var(--srp-cs-nest); }
 .srp-cascade-select__list:focus-visible { outline: var(--focus-ring-width) solid var(--cascade-select-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-cascade-select__option {
-  display: flex; flex: none; box-sizing: border-box; align-items: center; gap: var(--spacing-2); min-block-size: var(--control-height-md); padding: var(--spacing-1\.5) var(--spacing-2); border-radius: var(--srp-cs-nest);
+  position: relative; display: flex; flex: none; box-sizing: border-box; align-items: center; gap: var(--spacing-2); min-block-size: var(--control-height-md); padding: var(--spacing-1\.5) var(--spacing-2); border-radius: var(--srp-cs-nest);
   cursor: var(--cursor-interactive); overflow-wrap: anywhere; touch-action: manipulation;
 }
+/* The 4px between two rows belongs to the lower one, so the pointer is always on a row: the highlight doesn't blink on
+   the way from one to the next, and a click between them isn't lost. */
+.srp-cascade-select__option::before { content: ""; position: absolute; inset-inline: var(--spacing-0); inset-block: calc(var(--spacing-1) * -1) var(--sizing-full); }
 @media (pointer: coarse) { .srp-cascade-select__option { min-block-size: var(--spacing-11); } }   /* 44px to pick on a touch screen, as Menu's items */
 /* Gray is the option being looked at: under the pointer, with focus, or open with its children beside it. The row alone
    shows focus, as in Select's and Combobox's lists; forced colors, below, draw it as an outline. */

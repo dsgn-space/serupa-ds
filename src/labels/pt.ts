@@ -44,8 +44,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'Seu fuso horário',
   timeZonePlaceholder: 'Pesquise uma cidade ou fuso horário',
   nextMonth: 'Próximo mês',
-  month: 'Mês',
-  year: 'Ano',
   previousSlide: 'Slide anterior',
   nextSlide: 'Próximo slide',
   slideOf: (slide, total) => slide + ' de ' + total,

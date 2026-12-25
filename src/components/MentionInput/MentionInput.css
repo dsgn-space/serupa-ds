@@ -34,10 +34,14 @@
 .srp-mention-input__listbox { flex: auto; min-height: var(--spacing-0); overflow-y: auto; overscroll-behavior: contain; }
 .srp-mention-input__option {
   --srp-bar: var(--highlight-indicator-width);
-  display: flex; align-items: center; gap: var(--spacing-2); box-sizing: border-box; min-height: var(--mention-input-option-height, var(--control-height-md));
+  position: relative; display: flex; align-items: center; gap: var(--spacing-2); box-sizing: border-box; min-height: var(--mention-input-option-height, var(--control-height-md));
   padding: var(--spacing-1\.5) var(--mention-input-option-padding-x, var(--spacing-2));
   border-radius: var(--mention-input-option-radius, var(--srp-mention-input-nest, var(--radius-control))); cursor: var(--cursor-interactive); touch-action: manipulation; -webkit-user-select: none; user-select: none;
 }
+.srp-mention-input__option + .srp-mention-input__option { margin-block-start: var(--spacing-1); }
+/* The 4px between two rows belongs to the lower one, so the pointer is always on a row: the highlight doesn't blink on
+   the way from one to the next, and a click between them isn't lost. */
+.srp-mention-input__option::before { content: ""; position: absolute; inset-inline: var(--spacing-0); inset-block: calc(var(--spacing-1) * -1) var(--sizing-full); }
 @media (pointer: coarse) { .srp-mention-input__option { min-height: max(var(--mention-input-option-height, var(--control-height-md)), var(--spacing-11)); } }   /* 44px to pick on a touch screen, as Menu's items */
 .srp-mention-input__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
 .srp-mention-input__option:where([data-active]) { background: var(--mention-input-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--mention-input-option-indicator, var(--fg)); }

@@ -43,8 +43,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'Oma aikavyöhyke',
   timeZonePlaceholder: 'Hae kaupunkia tai aikavyöhykettä',
   nextMonth: 'Seuraava kuukausi',
-  month: 'Kuukausi',
-  year: 'Vuosi',
   previousSlide: 'Edellinen dia',
   nextSlide: 'Seuraava dia',
   slideOf: (slide, total) => slide + ' / ' + total,

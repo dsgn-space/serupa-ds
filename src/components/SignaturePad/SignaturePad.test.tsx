@@ -178,14 +178,14 @@ describe('SignaturePad', () => {
     expect(css(box).borderTopColor).toBe(color('var(--border)'));
   });
 
-  test('on the surface, the how-to text and the ink read 4.5:1, and the line 3:1, in every theme', async () => {
+  test('on the surface, the how-to text and the ink read 4.5:1 in every theme, and the line is a divider\'s', async () => {
     await render(<SignaturePad id="c" aria-label="Signature" />);
     const root = el('c'), box = area(root).parentElement!, line = box.querySelector('span[aria-hidden]')!, ink = area(root).querySelector('g')!;
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const bg = css(box).backgroundColor;
       expect(contrast(css(root.querySelector('p')).color, bg), th + ' hint').toBeGreaterThanOrEqual(4.5);
-      expect(contrast(css(line).borderBottomColor, bg), th + ' line').toBeGreaterThanOrEqual(3);
+      expect(css(line).borderBottomColor, th + ' line').toBe(color('var(--separator)'));
       expect(contrast(css(ink).stroke, bg), th + ' ink').toBeGreaterThanOrEqual(4.5);
     }
     document.documentElement.removeAttribute('data-theme');

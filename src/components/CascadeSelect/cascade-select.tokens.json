@@ -144,7 +144,7 @@
       },
       "divider": {
         "$type": "color",
-        "$value": "{color.separator}",
+        "$value": "{color.border-subtle}",
         "$description": "The line between columns.",
         "$extensions": {
           "com.serupa": {

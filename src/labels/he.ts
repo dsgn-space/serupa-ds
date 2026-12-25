@@ -45,8 +45,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'אזור הזמן שלך',
   timeZonePlaceholder: 'חיפוש עיר או אזור זמן',
   nextMonth: 'החודש הבא',
-  month: 'חודש',
-  year: 'שנה',
   previousSlide: 'השקופית הקודמת',
   nextSlide: 'השקופית הבאה',
   slideOf: (slide, total) => slide + ' מתוך ' + total,

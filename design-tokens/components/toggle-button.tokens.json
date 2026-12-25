@@ -32,26 +32,6 @@
           }
         }
       },
-      "bg-pressed-held": {
-        "$type": "color",
-        "$value": "{color.accent-subtle}",
-        "$description": "Laid twice over an on toggle's fill while it's held down, a step past its hover.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--toggle-button-bg-pressed-held"
-          }
-        }
-      },
-      "text-pressed-held": {
-        "$type": "color",
-        "$value": "{color.fg-accent}",
-        "$description": "An on toggle's text while held down: the brand text, as at rest.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--toggle-button-text-pressed-held"
-          }
-        }
-      },
       "bg-pressed-disabled": {
         "$type": "color",
         "$value": "{color.fill-secondary}",

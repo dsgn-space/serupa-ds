@@ -132,7 +132,8 @@ export type ComboboxProps<V extends string = string> = ComboboxSingleProps<V> | 
 type AnyProps = ComboboxBaseProps & { freeText?: boolean; inlineComplete?: boolean; multiple?: boolean; value?: string | string[] | null; defaultValue?: string | string[] | null; onValueChange?: unknown };
 const list = (v: string | string[] | null | undefined): string[] => (Array.isArray(v) ? v : []);
 
-const ROW = 32;   // a guess at an option row's height in px (control-height-md), until rows are measured
+const GAP = 4;   // px between two rows (spacing-1 in Combobox.css)
+const ROW = 32 + GAP;   // a guess at an option row's height in px (control-height-md) with the gap, until rows are measured
 
 // g: the option's group, by its place in the options (undefined outside a group), and gl the group's label.
 // add: the 'Add "text"' row of onCreate, after the options.
@@ -159,7 +160,7 @@ const Row = /* @__PURE__ */ React.memo(function Row(p: { o: Opt; id: string; ind
     <div id={p.id} role="option" data-index={p.slot} style={p.top == null ? undefined : { position: 'absolute', insetInline: 0, top: p.top }}
       aria-selected={p.selected} aria-posinset={p.index + 1} aria-setsize={p.size} aria-disabled={o.disabled || undefined}
       aria-description={typeof o.description === 'string' && o.description ? o.description : undefined}
-      className={cn('srp-combobox__option', p.active && 'srp-combobox__option--active', p.selected && 'srp-combobox__option--selected')} data-active={p.active ? '' : undefined}
+      className={cn('srp-combobox__option', p.active && 'srp-combobox__option--active', p.selected && 'srp-combobox__option--selected')} data-active={p.active ? '' : undefined} data-last={p.index + 1 === p.size ? '' : undefined}
       onMouseMove={() => { if (!o.disabled && !p.active) p.onMove(o.i); }} onClick={() => p.onPick(o.i)}>
       <span className="srp-combobox__text">
         <span className="srp-combobox__label">{p.query ? <Highlight query={p.query}>{o.label}</Highlight> : o.label}</span>
@@ -436,12 +437,12 @@ function ComboboxRender({ ref, ...given }: ComboboxProps & React.RefAttributes<H
     setActive(usable[n]?.i ?? -1);
   };
 
-  // PageDown and PageUp move by what the list shows at once (about seven options at 240px), stopping at the ends.
+  // PageDown and PageUp move by what the list shows at once (about six options at 240px), stopping at the ends.
   const page = (dir: 1 | -1) => {
     if (!usable.length) return;
     const lb = listbox.current, row = lb && lb.querySelector<HTMLElement>('[role=option]');
     const h = row ? row.offsetHeight : 0;
-    const by = h && lb ? Math.max(1, Math.floor(lb.clientHeight / h)) : 10;
+    const by = h && lb ? Math.max(1, Math.floor((lb.clientHeight + GAP) / (h + GAP))) : 10;
     const i = usable.findIndex((o) => o.i === active);
     const n = i < 0 ? (dir > 0 ? 0 : usable.length - 1) : Math.min(usable.length - 1, Math.max(0, i + dir * by));
     setActive(usable[n]?.i ?? -1);

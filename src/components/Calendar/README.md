@@ -26,10 +26,10 @@ const [day, setDay] = React.useState<Date | null>(null);
 
 ## Anatomy
 
-Drawn from the `MonthYearPicker` story.
+Drawn from the `Default` story.
 
 1. **Header** (`.srp-calendar__header`): the month shown and the ways to change it.
-2. **Month and year** (`.srp-calendar__menus`): menus to jump to another month or year. Without them, the heading (`.srp-calendar__heading`) opens a grid of months (`.srp-calendar__periods`).
+2. **Heading** (`.srp-calendar__heading`): the month and year. It opens a grid of months (`.srp-calendar__periods`), and that one a grid of years.
 3. **Previous and next** (`.srp-calendar__nav`): move one month back or forward.
 4. **Grid** (`.srp-calendar__grid`): the days of the month in weeks, with the weekday names above.
 5. **Selected day** (`.srp-calendar__day--selected`): the chosen date.
@@ -51,7 +51,6 @@ Drawn from the `MonthYearPicker` story.
 - In a range (RangeCalendar, DateRangePicker), the days between the ends are one square band per week, and each end is rounded only on its outer side, where it joins the band.
 - With `presets`, a group of shortcut buttons named "Shortcuts" follows the days: beside them, or under them below 640px, where they wrap to the days' width. They look like outline toggles, and the one the value matches is pressed (`aria-pressed`): brand text and edge on the brand tint. They stay shortcuts, so pressing it again keeps the date, and one whose day can't be picked is disabled.
 - The heading ("March 2025") is a button: it opens the year's months, three by four, and their heading ("2025") opens twelve years. Pick a year for its months, and a month for its days: a date of birth in 1990 is four clicks from today. The previous and next buttons turn a year, or twelve years, there. Focus keeps its day of the month (the 17th in August to the 17th in the month picked). The months and years keep the days' size, so the calendar doesn't jump. Not in DateRangePicker's two months side by side, which turn together, nor with `monthYearPicker`.
-- With `monthYearPicker`, the header shows a Month and a Year menu in place of the title, so people can jump years at once (a date of birth, an expiry). Years run from `min` to `max`, or from 100 years back to 10 ahead when unset; months outside `min` and `max` are disabled. Off by default.
 - Today follows the clock: a calendar left open past midnight moves today to the new day without needing a re-render.
 - Today is the visitor's day, not the server's. A server-rendered page marks it once it hydrates, since the server's date can differ (a UTC server and a visitor in Jakarta before 7am). Until then, the Tab stop is on the value or on the month's first day. With no value and no `defaultMonth`, the month shown at first is today's on each side. Around a month's turn that differs between the server and the visitor: the page hydrates on the month the server drew (the title carries it as `data-month`), and the visitor's month shows right after, with no mismatch; `onMonthChange` is called with it. A controlled `month` is left as it is.
 
@@ -97,7 +96,6 @@ A month arrow that reaches the month holding `min` or `max` turns disabled, so f
 | `onMonthChange` | `(month: Date) => void` | | Called with the first of the newly shown month. |
 | `min`, `max` | `Date \| string` | | Days outside can't be picked, and the month buttons stop there. A Date or `"yyyy-mm-dd"`. |
 | `presets` | `boolean \| DatePreset[]` | | Shortcuts in a list after the days: `true` for Today, Tomorrow and In a week, or your own `{ label, value }`. Picking one picks its day and shows its month. |
-| `monthYearPicker` | `boolean` | `false` | Shows native Month and Year menus in the header instead of the title. The title stays for screen readers and still names the grid. |
 | `isDateDisabled` | `(date: Date) => boolean` | | Days to refuse, such as weekends or holidays. |
 | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `2` | The month title's heading level, to fit the page's outline where the calendar sits inline (under an `h2`, say 3). |
 | `locale` | `string` | the nearest `SerupaProvider`'s, else the browser's (en-US until a server-rendered page hydrates) | Month and weekday names, and the first day of the week. When it differs from the provider's, the month title and the grid carry `lang`, so screen readers read the names in that language; the nav buttons keep the page's. |
@@ -119,8 +117,6 @@ Each is an optional override: set it on the page, a container or one calendar. T
 | Token | Default | Use |
 | --- | --- | --- |
 | `--calendar-title-color` | `fg` | The month and year. |
-| `--calendar-menu-border` | `border` | The Month and Year menus' border (`monthYearPicker`). |
-| `--calendar-menu-bg` | `fill-quaternary` | The Month and Year menus' fill (`monthYearPicker`). |
 | `--calendar-presets-border` | `separator` | The line between the days and the `presets` shortcuts. |
 | `--calendar-preset-bg` | `fill-quaternary` | A shortcut at rest. |
 | `--calendar-preset-border` | `border` | A shortcut's edge. |

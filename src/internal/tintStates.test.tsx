@@ -27,7 +27,7 @@ import { TreeView } from '../components/TreeView/TreeView';
 // A chosen item is tinted (accent-subtle). Under the pointer the tint is laid once more, and held twice more: it gets
 // stronger in its own color and never turns gray (docs/foundations.md, the interaction states).
 const q = (s: string) => document.querySelector<HTMLElement>(s)!;
-const CHOSEN: Record<string, { ui: React.ReactElement; at: string; on?: string }> = {
+const CHOSEN: Record<string, { ui: React.ReactElement; at: string; on?: string; held?: 2 }> = {
   Sidebar: { ui: <Sidebar aria-label="Main"><SidebarItem href="#a" label="Home" current /></Sidebar>, at: '[aria-current="page"]' },
   BottomNav: { ui: <BottomNav aria-label="Main"><BottomNavLink href="#a" icon="home" current>Home</BottomNavLink><BottomNavLink href="#b" icon="inbox">Inbox</BottomNavLink></BottomNav>, at: '.srp-bottom-nav__link[data-current] .srp-bottom-nav__icon', on: '.srp-bottom-nav__link[data-current]' },
   TreeView: { ui: <TreeView aria-label="Files" items={[{ id: 'a', label: 'One' }, { id: 'b', label: 'Two' }]} defaultValue={['a']} />, at: '.srp-tree-view__item[data-selected] > .srp-tree-view__row' },
@@ -37,7 +37,7 @@ const CHOSEN: Record<string, { ui: React.ReactElement; at: string; on?: string }
   'Calendar preset': { ui: <Calendar aria-label="Day" presets defaultValue={new Date()} />, at: '.srp-calendar__preset[aria-pressed="true"]' },
   'Checkbox card': { ui: <CheckboxGroup name="c" variant="card" aria-label="Extras" defaultValue={['a']}><Checkbox value="a">Wrap</Checkbox></CheckboxGroup>, at: '.srp-checkbox--card' },
   'Radio card': { ui: <RadioGroup name="r" variant="card" aria-label="Plan" defaultValue="a"><Radio value="a">Basic</Radio></RadioGroup>, at: '.srp-radio--card' },
-  ToggleButton: { ui: <ToggleButton defaultPressed>Bold</ToggleButton>, at: '.srp-toggle-button' },
+  ToggleButton: { ui: <ToggleButton defaultPressed>Bold</ToggleButton>, at: '.srp-toggle-button', held: 2 },   // no held fill: it turns off at once
 };
 const LISTS: Record<string, { ui: React.ReactElement; field: string }> = {
   Combobox: { ui: <Combobox aria-label="City" options={['Bandung', 'Bogor']} defaultValue="Bogor" />, field: '[role=combobox]' },
@@ -50,8 +50,8 @@ describe('a chosen item: its tint gets stronger on hover and again when held', (
   beforeEach(async () => { await page.viewport(414, 800); });
   afterEach(async () => { await userEvent.unhover(document.body); });
 
-  for (const [name, { ui, at, on }] of Object.entries(CHOSEN)) {
-    test(`${name}: once more under the pointer, twice more held`, async () => {
+  for (const [name, { ui, at, on, held = 3 }] of Object.entries(CHOSEN)) {
+    test(`${name}: once more under the pointer, ${held === 3 ? 'twice more held' : 'and no more held'}`, async () => {
       await render(<div style={{ padding: 40, maxWidth: 700 }}>{ui}</div>);
       const n = q(at), target = q(on ?? at);   // the icon carries BottomNav's tint, and its link takes the pointer
       await userEvent.unhover(document.body);
@@ -59,7 +59,7 @@ describe('a chosen item: its tint gets stronger on hover and again when held', (
       expect(fillOf(n), 'at rest').toBe(tinted(1));
       await userEvent.hover(target);
       await expect.poll(() => fillOf(n), { message: 'hovered' }).toBe(tinted(2));
-      await press(target, () => expect.poll(() => fillOf(n), { message: 'held' }).toBe(tinted(3)));
+      await press(target, () => expect.poll(() => fillOf(n), { message: 'held' }).toBe(tinted(held)));
     });
   }
   for (const [name, { ui, field }] of Object.entries(LISTS)) {

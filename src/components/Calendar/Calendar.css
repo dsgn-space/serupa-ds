@@ -21,24 +21,6 @@
 @media (pointer: coarse) { .srp-calendar { --srp-cal-day: min(max(var(--calendar-day-size, var(--control-height-md)), var(--spacing-11)), round(down, calc((100vw - var(--spacing-12) - var(--srp-cal-weeks, var(--spacing-0))) / 7), var(--border-width-1))); } }   /* stylelint-disable-line serupa/no-raw-value -- as above */
 .srp-calendar__header { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); }
 .srp-calendar__title { flex: auto; margin: var(--spacing-0); text-align: center; color: var(--calendar-title-color, var(--fg)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--calendar-title-weight, var(--font-semibold)); font-variant-numeric: tabular-nums; }
-/* monthYearPicker: the month and year menus where the title was, native selects with the field's look. */
-/* In a box narrower than the menus' natural width (Safari draws native selects wider) the calendar stops at the box's
-   edge and the menus shrink, rather than pushing it out. */
-.srp-calendar__menus { display: flex; flex: auto; justify-content: center; gap: var(--spacing-1); min-inline-size: var(--spacing-0); }
-.srp-calendar__menu-box { position: relative; display: inline-flex; align-items: center; min-inline-size: var(--spacing-0); }
-.srp-calendar__menu-icon { position: absolute; inset-inline-end: var(--spacing-1); color: var(--calendar-weekday-color, var(--fg-secondary)); font-size: var(--spacing-4); pointer-events: none; }
-/* appearance: none and the calendar's own chevron: Safari's native select keeps padding of its own, which cut the
-   text off at the foot of a box this low. */
-.srp-calendar__menu {
-  appearance: none; -webkit-appearance: none; min-inline-size: var(--spacing-0); text-overflow: ellipsis;
-  height: var(--control-height-sm); padding-block: var(--spacing-0); padding-inline: var(--spacing-2) calc(var(--spacing-4) + var(--spacing-1) + var(--spacing-1)); border: var(--border-width-1) solid var(--calendar-menu-border, var(--border));
-  border-radius: var(--radius-control); background: var(--calendar-menu-bg, var(--fill-quaternary)); color: var(--calendar-title-color, var(--fg));
-  font: inherit; font-weight: var(--calendar-title-weight, var(--font-semibold)); cursor: var(--cursor-interactive); touch-action: manipulation;
-}
-/* iOS Safari zooms the page into a menu whose text is under 16px, and stays zoomed: 16px there, as Select's. */
-@supports (-webkit-touch-callout: none) { .srp-calendar__menu { font-size: var(--text-base); } }
-.srp-calendar__menu:focus { outline: none; }
-.srp-calendar__menu:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 /* The calendar is a week wide, seven days and the week numbers, or as wide as its box when that's narrower (a card on a
    phone), where the columns share what there is and the days keep their height. An empty line sets that width, not the
    table: a fixed-layout table's own can't shrink, and WebKit sizes a box around one less its border spacing. The most it
@@ -51,7 +33,6 @@
   max-width: var(--sizing-full); margin-block-start: calc(var(--spacing-0) - var(--calendar-gap, var(--spacing-2)));
 }
 .srp-calendar__grid { width: var(--sizing-full); max-width: var(--srp-cal-week); table-layout: fixed; border-collapse: collapse; border-spacing: var(--spacing-0); }
-.srp-calendar__header:has(> .srp-calendar__menus) ~ .srp-calendar__grid { width: var(--spacing-0); min-width: var(--sizing-full); max-width: none; }   /* the month and year menus can be wider than a week: the days spread under them, and set no width of their own */
 .srp-calendar__grid th { height: var(--srp-cal-day); padding: var(--spacing-0); color: var(--calendar-weekday-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); text-align: center; white-space: nowrap; }
 .srp-calendar__grid td { padding: var(--spacing-0); text-align: center; }
 .srp-calendar__grid tbody tr + tr td { padding-block-start: var(--srp-cal-row-gap); }
