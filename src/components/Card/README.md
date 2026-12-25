@@ -59,6 +59,11 @@ Drawn from the `FooterLayouts` story.
 - Use `as="li"` for linked cards in a list.
 - For full-bleed media, set `padding="none"` and pad the parts yourself.
 
+### Do and don't
+
+- **Do:** Give a linked card a `CardHeader` with a `title`, so the title names the link ("Atlas"). (`DoTitleNamesLink`)
+- **Don't:** Leave a linked card without a title: screen readers read all of its text as the link's name. (`DontUntitledLink`)
+
 ## States
 
 | State | Look |
@@ -68,11 +73,6 @@ Drawn from the `FooterLayouts` story.
 | Focus (a linked card) | From the keyboard: a 2px `fg-accent` outline, 2px outside the card |
 
 The hover border fades in 150ms (`motion-hover`, `ease-move`), at once with `prefers-reduced-motion`.
-
-### Do and don't
-
-- **Do:** Give a linked card a `CardHeader` with a `title`, so the title names the link ("Atlas"). (`DoTitleNamesLink`)
-- **Don't:** Leave a linked card without a title: screen readers read all of its text as the link's name. (`DontUntitledLink`)
 
 ## Accessibility
 

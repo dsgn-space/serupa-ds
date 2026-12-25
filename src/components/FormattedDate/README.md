@@ -45,16 +45,16 @@ Drawn from the `WithTime` story.
 - The words follow the locale from `SerupaProvider` (or the `locale` prop, or the browser's), with its own digits and month names.
 - A value it can't read, or a day not on the calendar ("2026-02-31"), shows nothing; in development it warns once (`date-value`). Options Intl rejects, such as a `timeZone` of "WIB", write a medium date with a `date-options` warning, rather than throwing and unmounting the page.
 
+### Do and don't
+
+- **Do:** Use `'medium'` or `'long'` where numbers alone could be misread ("Nov 12, 2026" or "November 12, 2026"). (`DoUnambiguousMonth`)
+- **Don't:** Use `'short'` where readers in different regions could swap the day and month ("11/12/26" is 11 December in the US and 12 November in the UK). (`DontAmbiguousNumeric`)
+
 ## Behavior
 
 - Rendered on the server, a moment with no `timeZone` is written in UTC, since the server can't know the reader's zone, and the page hydrates with the same text. Right after, it's rewritten in the reader's zone. A `"yyyy-mm-dd"` day, and a moment with `timeZone`, are the same on the server and in the browser and never change. Pass `timeZone` when the server knows the reader's zone, so the first text is the final one.
 - It's inline text in the surrounding font and color, and wraps like the sentence around it.
 - With a `locale` of its own it carries that locale's direction (`dir`) with its `lang`, so an English date in a right-to-left page keeps its order; without one it takes the page's.
-
-### Do and don't
-
-- **Do:** Use `'medium'` or `'long'` where numbers alone could be misread ("Nov 12, 2026" or "November 12, 2026"). (`DoUnambiguousMonth`)
-- **Don't:** Use `'short'` where readers in different regions could swap the day and month ("11/12/26" is 11 December in the US and 12 November in the UK). (`DontAmbiguousNumeric`)
 
 ## Accessibility
 

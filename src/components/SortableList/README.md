@@ -45,6 +45,11 @@ Drawn from the `Horizontal` story.
 - Rows that are only read: set `dragFrom="item"`, so the mouse can take a row anywhere. Leave the default, `"handle"`, where people select or copy a row's text.
 - Keep buttons, links and fields inside rows either way: they never start a drag.
 
+### Do and don't
+
+- **Do:** Give each item a short name with `getLabel`: it goes on its handle ("Reorder Write the brief") and in every announcement. (`DoShortNames`)
+- **Don't:** Name items in sentences: every handle and announcement repeats them in full. (`DontLongNames`)
+
 ## Behavior
 
 - Pointer: press the handle and move more than 4px; the row follows the pointer and the others move out of its way. Letting go drops it. A press without moving picks the row up, as Space does; a press on another row's handle then drops it in that row's place, and a press on its own handle drops it where it is (WCAG 2.5.7: no drag needed). Picked up from the keyboard, it can still be dragged: dragging its handle carries it on with the pointer, and dragging another row's handle drops it where it stands and drags that row instead. Held near the top or bottom edge of the list's scrolling container (or of the window), it scrolls that way, faster nearer the edge, so a row can be moved past the screen.
@@ -53,11 +58,6 @@ Drawn from the `Horizontal` story.
 - Nothing is reported until the drop, so a canceled move leaves your data alone.
 - `disabled` shows the rows without handles.
 - `orientation="horizontal"` lays the items out in a row (a board's columns, a set of tabs) that scrolls sideways inside itself when it doesn't fit: a drag moves sideways and scrolls at the left and right edges, and Left and Right follow the reading direction, so in right-to-left ArrowLeft moves an item later. Up and Down still move it earlier and later.
-
-### Do and don't
-
-- **Do:** Give each item a short name with `getLabel`: it goes on its handle ("Reorder Write the brief") and in every announcement. (`DoShortNames`)
-- **Don't:** Name items in sentences: every handle and announcement repeats them in full. (`DontLongNames`)
 
 ## Accessibility
 

@@ -53,6 +53,11 @@ Drawn from the `Open` story.
 - Give `onMarkRead`, `onMarkAllRead` and `onClear` for the buttons you want; without a handler, its button isn't shown.
 - Give `settingsHref` when your app has notification settings, so people can turn off what they don't want from where they meet too many.
 
+### Do and don't
+
+- **Do:** Write titles that say what happened ("Payment failed", "Invoice sent"). (`Open`)
+- **Don't:** Write titles like "Update": people have to open each one to learn what it's about. (`DontVagueTitles`)
+
 ## Behavior
 
 - It's a [Drawer](../Drawer/README.md) from the end edge (the right in a left-to-right page): it opens and closes like one, and takes its `placement`, `size` and `modal` props.
@@ -62,25 +67,20 @@ Drawn from the `Open` story.
 - `useToastHistory` records a toast when it's shown, unread. A toast replaced by its id (`toast.promise`'s "Saving…" then "Saved") stays one entry with the newer words. A repeat ("×3" in the Toaster) moves it back to the top, unread again.
 - With no notifications, it says "No notifications yet" (`emptyText`).
 
-### Do and don't
-
-- **Do:** Write titles that say what happened ("Payment failed", "Invoice sent"). (`Open`)
-- **Don't:** Write titles like "Update": people have to open each one to learn what it's about. (`DontVagueTitles`)
-
 ## Accessibility
 
-- **Keyboard:**
+- The drawer is named by its title, "Notifications". The list is a `<ul>`, so screen readers hear how many there are.
+- An unread one's title starts with "Unread:", for screen readers; the dot is hidden from them. Tone icons are hidden too, so put the meaning in the title.
+- **Contrast:** descriptions and times read 4.5:1, and the unread dot 3:1, on the drawer in every theme (`NotificationCenter.test.tsx`). In forced colors (Windows high contrast) the dot is drawn in CanvasText, so it doesn't vanish into the Canvas background.
+- **What's still yours:** name the button that opens it with the unread count, and say what each notification is about in its title, not only its tone.
+
+### Keyboard
 
 | Key | Does |
 | --- | --- |
 | <kbd>Tab</kbd> | Moves through the drawer: each "Mark as read", the footer buttons and the ×. |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Chooses the focused button. |
 | <kbd>Escape</kbd> | Closes it, and focus goes back to where it was. |
-
-- The drawer is named by its title, "Notifications". The list is a `<ul>`, so screen readers hear how many there are.
-- An unread one's title starts with "Unread:", for screen readers; the dot is hidden from them. Tone icons are hidden too, so put the meaning in the title.
-- **Contrast:** descriptions and times read 4.5:1, and the unread dot 3:1, on the drawer in every theme (`NotificationCenter.test.tsx`). In forced colors (Windows high contrast) the dot is drawn in CanvasText, so it doesn't vanish into the Canvas background.
-- **What's still yours:** name the button that opens it with the unread count, and say what each notification is about in its title, not only its tone.
 
 ## useToastHistory(options)
 

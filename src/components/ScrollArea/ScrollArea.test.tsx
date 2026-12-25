@@ -10,6 +10,9 @@ import { ScrollArea } from './ScrollArea';
 const el = (id: string) => document.getElementById(id) as HTMLElement;
 const rows = (n: number) => Array.from({ length: n }, (_, i) => <p key={i} style={{ margin: 0, height: 40 }}>Row {i + 1}</p>);
 
+// Keyboard scrolling is smooth: wait for it to stop before reading where it ended.
+const settle = async (at: () => number) => { let was = NaN, now = at(); while (was !== now) { was = now; await new Promise((r) => setTimeout(r, 120)); now = at(); } return now; };
+
 describe('ScrollArea', () => {
   test('renders a <div>; ref, className and other props reach it', async () => {
     const ref = React.createRef<HTMLDivElement>();
@@ -32,11 +35,24 @@ describe('ScrollArea', () => {
     expect([el('s').hasAttribute('tabindex'), el('s').hasAttribute('aria-label')]).toEqual([false, false]);
   });
 
-  test('the arrow keys and Page Down scroll it once it has focus', async () => {
-    await render(<ScrollArea id="s" aria-label="List" style={{ maxHeight: 100 }}>{rows(20)}</ScrollArea>);
-    el('s').focus();
+  test('once it has focus, the arrow keys scroll it a step, Page Down and Page Up a page, End and Home to the end and the start', async () => {
+    await render(<ScrollArea id="s" aria-label="List" style={{ maxHeight: 100 }}>{rows(40)}</ScrollArea>);
+    const s = el('s'), top = () => s.scrollTop;
+    s.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const step = await settle(top);
+    expect(step).toBeGreaterThan(0);
+    await userEvent.keyboard('{ArrowUp}');
+    expect(await settle(top)).toBe(0);
     await userEvent.keyboard('{PageDown}');
-    await expect.poll(() => el('s').scrollTop).toBeGreaterThan(0);
+    const down = await settle(top);
+    expect(down).toBeGreaterThan(step);
+    await userEvent.keyboard('{PageUp}');
+    expect(await settle(top)).toBe(0);
+    await userEvent.keyboard('{End}');
+    expect(await settle(top)).toBeGreaterThanOrEqual(s.scrollHeight - s.clientHeight - 1);
+    await userEvent.keyboard('{Home}');
+    expect(await settle(top)).toBe(0);
   });
 
   test('with no name of its own it is named "Scrolling content", in the provider\'s language', async () => {
