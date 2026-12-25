@@ -2,7 +2,7 @@
 interface AvatarLabels {
     avatarStatus: (status: "away" | "busy" | "offline" | "online") => string;
 }
-declare function initials(name?: string): string;
+declare function initials(name?: string, locale?: string): string;
 type AvatarSize = "lg" | "md" | "sm" | "xl" | "xs";
 type AvatarStatus = "away" | "busy" | "offline" | "online";
 interface AvatarProps extends React.HTMLAttributes<HTMLSpanElement> {

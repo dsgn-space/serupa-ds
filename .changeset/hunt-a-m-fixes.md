@@ -7,7 +7,7 @@ Fix 18 bugs found by a bug hunt across components A to M:
 - AppShell: a `sidebar`, `footer` or `bottomNav` given as `false` or `''` (left out on a condition) draws no empty wrapper or footer landmark.
 - BottomNav: links inside a Fragment each get their own list item and column.
 - Card: with `href`, a CardHeader inside a Fragment still makes its title the link.
-- Avatar: initials follow the locale's capitals (Turkish "ilkay" is "İ").
+- Avatar: initials follow the locale's capitals (Turkish "ilkay" is "İ"); `initials(name, locale)` takes the locale as an optional second argument.
 - Checkbox: a controlled indeterminate box keeps its dash when the parent turns a click down.
 - CommandPalette: a label with a word that starts with the query ranks above one that only has it inside a word, even when it also appears inside a word earlier.
 - ChatDivider: a date-only string ("2026-01-05") names that day west of UTC too.
