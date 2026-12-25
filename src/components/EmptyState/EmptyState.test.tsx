@@ -197,3 +197,11 @@ describe('EmptyState', () => {
     expect(split).toEqual([]);
   });
 });
+
+describe('EmptyState: Gemini, 25 December (the kind of SaveStatus BUG-017)', () => {
+  test('an empty description draws no empty paragraph', async () => {
+    await render(<><EmptyState id="g-e" title="Nothing here" description="" /><EmptyState id="g-f" title="Nothing here" description={false} /><EmptyState id="g-g" title="Nothing here" /></>);
+    const count = (id: string) => el(id).querySelectorAll('*').length;
+    expect([count('g-e'), count('g-f')]).toEqual([count('g-g'), count('g-g')]);
+  });
+});

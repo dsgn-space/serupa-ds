@@ -192,3 +192,39 @@ describe('Patterns/Onboarding', () => {
     } finally { r.done(); localStorage.removeItem('onboarding-ssr'); }
   });
 });
+
+describe('Onboarding: Gemini, 25 December', () => {
+  const progress = () => latin(document.querySelector('[role="progressbar"]')?.getAttribute('aria-valuetext'));
+  const allSet = () => [...document.querySelectorAll('h3')].some((h) => h.textContent === 'You’re all set');
+  test('BUG-003: a step done twice in what it starts with counts once', async () => {
+    await render(<Onboarding steps={steps} initial={{ done: ['a', 'a'] }} />);
+    expect([progress(), allSet()]).toEqual(['1 of 2 steps done', false]);
+  });
+  test('BUG-004: a done step taken away no longer counts', async () => {
+    const three: SetupStep[] = [...steps, { id: 'c', title: 'Connect domain', description: 'Use your own URL.', action: { label: 'Connect', href: '/domain' } }];
+    const screen = await render(<Onboarding steps={three} />);
+    await screen.getByRole('checkbox', { name: 'Mark “Connect domain” as done' }).click();
+    await screen.getByRole('checkbox', { name: 'Mark “Add your photo” as done' }).click();
+    await screen.rerender(<Onboarding steps={steps} />);
+    expect([progress(), allSet()]).toEqual(['1 of 2 steps done', false]);
+  });
+  test('BUG-005: another saveKey shows that workspace\'s progress, and leaves it as it was', async () => {
+    window.localStorage.setItem('ob-ws-1', JSON.stringify({ done: ['a'], hidden: false }));
+    window.localStorage.setItem('ob-ws-2', JSON.stringify({ done: ['b'], hidden: false }));
+    try {
+      const screen = await render(<Onboarding steps={steps} saveKey="ob-ws-1" />);
+      await screen.getByRole('checkbox', { name: 'Mark “Add your photo” as done' }).click();
+      await screen.rerender(<Onboarding steps={steps} saveKey="ob-ws-2" />);
+      const ticked = (name: string) => (screen.getByRole('checkbox', { name }).element() as HTMLInputElement).checked;
+      expect([ticked('Mark “Add your photo” as done'), ticked('Mark “Invite your team” as done')]).toEqual([false, true]);
+      expect(JSON.parse(window.localStorage.getItem('ob-ws-2')!)).toEqual({ done: ['b'], hidden: false });
+    } finally {
+      window.localStorage.removeItem('ob-ws-1');
+      window.localStorage.removeItem('ob-ws-2');
+    }
+  });
+  test('BUG-015: no steps says nothing is done and shows no progress', async () => {
+    await render(<Onboarding steps={[]} />);
+    expect([allSet(), document.querySelector('[role="progressbar"]')]).toEqual([false, null]);
+  });
+});

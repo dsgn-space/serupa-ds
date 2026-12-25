@@ -40,7 +40,7 @@ function TabNavRender({ ref, ...props }: TabNavProps & React.RefAttributes<HTMLE
   const [list, fade] = useTabRow<HTMLUListElement>('.srp-tabs__tab', '.srp-tabs__tab[aria-current="page"]', false, currentHref(props.children));
   return (
     <nav {...rest} ref={ref} className={cn('srp-tabs', 'srp-tabs--' + variant, size !== 'md' && 'srp-tabs--' + size, 'srp-tab-nav', props.className)} data-component="tab-nav" data-variant={variant}>
-      <ul ref={list} className="srp-tabs__list srp-tab-nav__list" data-fade-before={fade.before ? '' : undefined} data-fade-after={fade.after ? '' : undefined}>
+      <ul role="list" ref={list} className="srp-tabs__list srp-tab-nav__list" data-fade-before={fade.before ? '' : undefined} data-fade-after={fade.after ? '' : undefined}>
         {props.children}
       </ul>
     </nav>

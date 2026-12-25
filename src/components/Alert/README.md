@@ -69,7 +69,7 @@ Drawn from the `LongText` story.
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `id` | string | none | Goes to the root `<div>`. |
-| `tone` | `'info'` \| `'success'` \| `'warning'` \| `'danger'` \| `'neutral'` | `'info'` | The background (each tone's `-subtle` color, `bg-sunken` for neutral), the border tint and the icon |
+| `tone` | `'info'` \| `'success'` \| `'warning'` \| `'danger'` \| `'neutral'` | `'info'` | The background (each tone's `-subtle` color, `fill-tertiary` for neutral), the border tint and the icon |
 | `title` | node | | A short first line in `font-semibold` |
 | `children` | node | | The message |
 | `icon` | icon name \| element \| `false` | the tone's | `info`, `check_circle`, `warning` or `error` by default; another name or element replaces it, `false` removes it |
@@ -88,8 +88,8 @@ Each is an optional override: set it on the page, a container or one alert. The 
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--alert-bg-info` | `info-subtle` | The background of a info alert. |
-| `--alert-icon-info` | `fg-info` | The icon and the border tint of a info alert (3:1 on its background). |
+| `--alert-bg-info` | `info-subtle` | The background of an info alert. |
+| `--alert-icon-info` | `fg-info` | The icon and the border tint of an info alert (3:1 on its background). |
 | `--alert-bg-success` | `success-subtle` | The background of a success alert. |
 | `--alert-icon-success` | `fg-success` | The icon and the border tint of a success alert (3:1 on its background). |
 | `--alert-bg-warning` | `warning-subtle` | The background of a warning alert. |

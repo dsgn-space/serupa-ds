@@ -1098,3 +1098,69 @@ describe('Toast: a toast replaced by its id (bug hunt C30)', () => {
     });
   });
 });
+
+describe('Toast: Gemini, 25 December', () => {
+  test('BUG-010: Ctrl+Z (⌘Z) on an undo toast whose onUndo shows another under its id keeps that one', async () => {
+    await render(<App />);
+    React.act(() => { toast.undo({ id: 'g-replace', title: 'Moved to trash', duration: 0, commit: () => {}, onUndo: () => { toast({ id: 'g-replace', title: 'Restored', duration: 0 }); } }); });
+    await expect.poll(titles).toEqual(['Moved to trash']);
+    document.body.focus();
+    await userEvent.keyboard(isApple() ? '{Meta>}z{/Meta}' : '{Control>}z{/Control}');
+    await expect.poll(titles).toEqual(['Restored']);
+    React.act(() => { toast.dismiss(); });
+  });
+  test('BUG-011: a tall toast closing makes room for the short ones again', async () => {
+    await page.viewport(568, 320);
+    try {
+      await render(<App />);
+      React.act(() => {
+        toast({ id: 'g-s1', title: 'Short one', duration: 0 });
+        toast({ id: 'g-s2', title: 'Short two', duration: 0 });
+        toast({ id: 'g-tall', title: 'Very tall toast', description: Array.from({ length: 12 }, (_, i) => `Line ${i + 1} with extra text to force overflow`).join(' '), duration: 0 });
+      });
+      await expect.poll(() => toasts().filter((t) => !t.hasAttribute('data-leaving')).length).toBe(1);
+      React.act(() => { toast.dismiss('g-tall'); });
+      await expect.poll(() => titles().filter((t) => t !== 'Very tall toast')).toEqual(['Short one', 'Short two']);
+      React.act(() => { toast.dismiss(); });
+    } finally { await page.viewport(1280, 720); }
+  });
+  test('BUG-012: the older Toaster takes over with its own words when the newer one goes', async () => {
+    const Two = ({ both }: { both: boolean }) => <>
+      <SerupaProvider locale="id" labels={idLabels}><Toaster id="g-old" /></SerupaProvider>
+      {both ? <SerupaProvider locale="en-US"><Toaster id="g-new" /></SerupaProvider> : null}
+    </>;
+    const r = await render(<Two both />);
+    await r.rerender(<Two both={false} />);
+    React.act(() => { toast.undo({ title: 'Dihapus', duration: 0, commit: () => {} }); });
+    await expect.poll(() => toasts().length).toBe(1);
+    expect(undoButton(toasts()[0]!).textContent).toBe(idLabels.undo);
+    React.act(() => { toast.dismiss(); });
+  });
+  test('BUG-013: coming back from the back/forward cache closes only the undo toast that was left, not a new one with its id', async () => {
+    await render(<App />);
+    let second = 0;
+    React.act(() => { toast.undo({ id: 'g-reuse', title: 'Deleted first', duration: 0, commit: () => {} }); });
+    React.act(() => { window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })); });
+    React.act(() => { toast.undo({ id: 'g-reuse', title: 'Deleted second', duration: 0, commit: () => { second++; } }); });
+    React.act(() => { window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+    expect(second).toBe(0);
+    await expect.poll(() => titles().filter((t) => t === 'Deleted second').length).toBe(1);
+    React.act(() => { toast.dismiss(); });
+  });
+  test('BUG-020: toast.promise keeps the success tone when the message passes tone: undefined', async () => {
+    await render(<App />);
+    await React.act(async () => { await toast.promise(Promise.resolve('ok'), { loading: 'Saving…', success: { title: 'Saved', tone: undefined, duration: 0 }, error: 'Failed' }); });
+    await expect.poll(() => toasts().find((t) => !t.hasAttribute('data-leaving'))?.dataset.tone).toBe('success');
+    React.act(() => { toast.dismiss(); });
+  });
+});
+
+describe('Toast: Gemini, 25 December (the kind of SaveStatus BUG-017)', () => {
+  test('an empty description draws no empty line and describes nothing', async () => {
+    await render(<App />);
+    React.act(() => { toast({ id: 'g-empty', title: 'Saved', description: '', duration: 0 }); });
+    await expect.poll(() => toasts().length).toBe(1);
+    expect([toasts()[0]!.querySelectorAll('p').length, toasts()[0]!.getAttribute('aria-describedby')]).toEqual([1, null]);
+    React.act(() => { toast.dismiss(); });
+  });
+});

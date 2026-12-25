@@ -189,10 +189,15 @@ export const Tooltip = /* @__PURE__ */ named('Tooltip', function Tooltip(props: 
   const anchorRefs = useMergedRef(childRef, (n) => { anchorRef.current = n; }, passedRef);
   const aria = props.role === 'label' ? 'aria-labelledby' : 'aria-describedby';
   const merged = [cp[aria], blank ? null : id].filter(Boolean).join(' ') || undefined;
+  // role="label" on an element whose aria-label says something else ("Inbox, 4 unread" under "Inbox"): that name
+  // stays, since aria-labelledby would win over it (Gemini, 25 December, BUG-009). The same words are still linked.
+  const own = (cp as { 'aria-label'?: unknown })['aria-label'];
+  const words = typeof props.content === 'string' || typeof props.content === 'number' ? String(props.content) : null;
+  const named = props.role === 'label' && typeof own === 'string' && own !== '' && !cp['aria-labelledby'] && words != null && own !== words;
   const trigger = React.cloneElement(child, {
     ...fwd,
     ref: anchorRefs,
-    ...(props.visual ? null : { [aria]: merged }),
+    ...(props.visual || named ? null : { [aria]: merged }),
     ...({ interestfor: id } as Record<string, string>),   // not in React's types yet
     // Pointer events, not mouse events: a tap sends a mouseenter after its pointerdown and never a mouseleave, so the
     // tooltip opened 400ms after a tap and stayed. A touch pointer doesn't hover; focus still shows it from the keyboard.

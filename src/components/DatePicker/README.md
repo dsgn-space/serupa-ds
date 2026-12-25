@@ -127,7 +127,7 @@ For "when" (a meeting, a scheduled post, a delivery slot), pair DatePicker with 
 | `defaultOpen` | `boolean` | `false` | Shows the popup at first, without moving focus into it. |
 | `onOpenChange` | `(open, { reason }) => void` | | Called when the popup asks to open or close, and why. |
 
-`disabled`, `readOnly`, `id`, `aria-*`, `onBlur`, `onKeyDown` and `ref` go to the text field; `className` and `style` to the box.
+`disabled`, `readOnly`, `aria-*`, `onBlur`, `onKeyDown` and `ref` go to the text field; `className` and `style` to the box.
 
 `autoComplete` is `off` unless you pass one. For a date of birth, pass `autoComplete="bday"` so browsers can fill it (WCAG 1.3.5); what they type, such as 1990-05-12 or 05/12/1990, is read as the date.
 

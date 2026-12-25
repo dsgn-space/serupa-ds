@@ -30,7 +30,7 @@ Docs, story, test and pattern work that is worth doing but belongs to no other t
 
 ## 3. Tests
 
-- [ ] **Dialog's Anatomy puts "Edit profile" in the page's headings,** from the site review of 24 December 2026 (SITE-011). The `Anatomy` diagram on `/components/dialog` draws the `FullScreen` story's title as a real `<h2>`, so a screen reader's heading list has "Edit profile" between Anatomy and Usage (the table of contents already leaves `.sb-anatomy` out). Keep the diagram's headings out of the page outline, and add a check in `node tools/test/site.mjs` that no Anatomy heading reaches it.
+- [ ] **Anatomy diagrams put their dialog's title in the page's headings** (Dialog's "Edit profile", and Drawer's and Popover's "Share"), from the site reviews of 24 December 2026 (SITE-011) and 25 December 2026 (SITE-006). The `Anatomy` diagram on `/components/dialog` draws the `FullScreen` story's title as a real `<h2>`, so a screen reader's heading list has "Edit profile" between Anatomy and Usage (the table of contents already leaves `.sb-anatomy` out). Keep the diagram's headings out of the page outline, and add a check in `node tools/test/site.mjs` that no Anatomy heading reaches it.
   Claim:
 
 - [ ] **Behavior tests for the thinnest test files:** IconTile and VisuallyHidden (4 tests each), Container, FabMenu, Illustration, PageSection and SplitButton (6 each). Write one `test()` for each row of the guide's keyboard table and each behavior its Behavior and Accessibility sections promise, found with `getByRole`. A test that fails on `main` shows a bug: fix it in a pull request of its own, starting from that test.

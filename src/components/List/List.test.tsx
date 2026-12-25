@@ -475,3 +475,10 @@ describe('List: quick presses (Gemini, 24 December, the kind of ToggleGroup BUG-
     expect(calls.at(-1)).toEqual(['a', 'b']);
   });
 });
+
+describe('List: Gemini, 25 December (the kind of SaveStatus BUG-017)', () => {
+  test('an empty description draws no empty line', async () => {
+    await render(<List aria-label="Files"><ListItem id="g-i" title="Report" description="" /><ListItem id="g-j" title="Notes" /></List>);
+    expect(el('g-i').querySelectorAll('*').length).toBe(el('g-j').querySelectorAll('*').length);
+  });
+});
