@@ -101,6 +101,7 @@ Put a `ListVirtualItems` inside the List in place of its rows, and the List draw
 - Pass `itemKey` when rows can be added, removed or reordered, so each row keeps its element.
 - Set `estimatedItemHeight` near a typical row's height (56px fits a row with a description). Rows are measured once drawn, so rows of different heights are fine; the guess only sets the scroll range until the first rows are seen.
 - Rows can be links or buttons. Tab moves through the rows that are drawn, and the row with focus stays drawn while it's scrolled away, so focus is never lost.
+- With `selectionMode="multiple"`, give the List `values`, every pickable row's value in order (the same list `ListSelectAll` takes): Ctrl or Cmd+A then picks all the rows, and a Shift run reaches rows out of view, not only the ones drawn.
 - Each drawn row has `aria-posinset` and `aria-setsize`, so screen readers say "5,001 of 10,000" though only a few rows are in the page.
 - Rows not drawn aren't in the page: the browser's find (Ctrl+F) and printing don't see them. Offer a search or filter, and keep a plain List for up to a couple of hundred rows.
 - While the first rows load, use `loading` and `ListLoadingItems` as above, in the same List: each placeholder is as tall as the row that replaces it.
@@ -132,7 +133,7 @@ It draws the rows in view and 4 more on each side (`overscan`); an empty `<li>` 
 | Down / Up | With `selectionMode`: the next or previous row (with Shift, picking as it moves) |
 | Home / End | With `selectionMode`: the first or last row |
 | Right / Left | With `selectionMode`: into the row, through its checkbox, link and actions, and back to the row |
-| Ctrl+A / Cmd+A | With `selectionMode="multiple"`: picks every row that isn't disabled |
+| Ctrl+A / Cmd+A | With `selectionMode="multiple"`: picks every row that isn't disabled (with `ListVirtualItems`, give the List `values` so it picks the rows out of view too) |
 
 ## Props
 
@@ -148,6 +149,7 @@ It draws the rows in view and 4 more on each side (`overscan`); an empty `<li>` 
 | `selectionMode` | `'none'` \| `'single'` \| `'multiple'` | `'none'` | Rows people pick: a grid with one Tab stop, and a checkbox per row when multiple |
 | `selected` / `defaultSelected` | string[] | | The picked rows' values |
 | `onSelectedChange` | `(values) => void` | | Called with the picked rows' values |
+| `values` | string[] | | Every pickable row's value, in order, as `ListSelectAll` takes: needed with `ListVirtualItems`, so Ctrl+A and Shift runs reach rows not drawn |
 
 `className`, `style`, `ref`, `aria-label` and everything else go to the list, which has `data-component="list"`.
 

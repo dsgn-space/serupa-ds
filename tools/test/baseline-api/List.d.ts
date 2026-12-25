@@ -12,6 +12,7 @@ interface ListProps extends React.HTMLAttributes<HTMLUListElement> {
     selected?: readonly string[] | undefined;
     defaultSelected?: readonly string[] | undefined;
     onSelectedChange?: ((values: string[]) => void) | undefined;
+    values?: readonly string[] | undefined;
 }
 interface ListItemOwnProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>, "onClick" | "title"> {
     title: React.ReactNode;

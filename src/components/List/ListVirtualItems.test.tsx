@@ -333,4 +333,27 @@ describe('ListVirtualItems', () => {
     await userEvent.keyboard('{Home}');
     await expect.poll(() => title(document.activeElement!)).toBe('Row 1');
   });
+
+  test('in a List that picks rows, given every row\'s values, Ctrl+A picks all of the rows, not only those drawn', async () => {
+    const seen: string[][] = [];
+    const values = Array.from({ length: 500 }, (_, i) => 'r' + i);
+    await render(<Long id="v" aria-label="Rows" selectionMode="multiple" values={values} onSelectedChange={(v) => seen.push(v)} count={500} renderItem={(i) => <ListItem value={'r' + i} title={'Row ' + (i + 1)} />} />);
+    await expect.poll(() => rows('v').length).toBeGreaterThan(3);
+    rows('v')[0]!.focus();
+    await userEvent.keyboard('{Control>}a{/Control}');
+    expect(seen.at(-1)).toEqual(values);
+  });
+
+  test('given every row\'s values, a Shift run from a row scrolled out of view picks the rows between too', async () => {
+    const seen: string[][] = [];
+    const values = Array.from({ length: 500 }, (_, i) => 'r' + i);
+    await render(<Long id="v" aria-label="Rows" selectionMode="multiple" values={values} onSelectedChange={(v) => seen.push(v)} count={500} renderItem={(i) => <ListItem value={'r' + i} title={'Row ' + (i + 1)} />} />);
+    await expect.poll(() => rows('v').length).toBeGreaterThan(3);
+    rows('v')[0]!.focus();
+    await userEvent.keyboard(' ');
+    await userEvent.keyboard('{End}');
+    await expect.poll(() => title(document.activeElement!)).toBe('Row 500');
+    await userEvent.keyboard('{Shift>}{ArrowUp}{/Shift}');
+    expect(seen.at(-1)).toEqual(values.slice(0, 499));
+  });
 });

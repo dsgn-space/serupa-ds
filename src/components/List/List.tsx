@@ -36,6 +36,10 @@ export interface ListProps extends React.HTMLAttributes<HTMLUListElement> {
   defaultSelected?: readonly string[] | undefined;
   /** Called with the picked rows' values, as they now are. */
   onSelectedChange?: ((values: string[]) => void) | undefined;
+  /** The values of every row that can be picked, in order: the same list ListSelectAll takes. Give it when not
+   *  every row is drawn (ListVirtualItems), so Ctrl or Cmd+A picks all of them and a Shift run reaches rows out of
+   *  view. Without it, those go by the rows drawn. */
+  values?: readonly string[] | undefined;
 }
 
 interface Pick { mode: 'single' | 'multiple'; has: (value: string) => boolean }
@@ -77,7 +81,7 @@ export type ListItemProps<C extends React.ElementType = 'a'> = ListItemOwnProps 
 };
 
 function ListRender({ ref, ...props }: ListProps & React.RefAttributes<HTMLUListElement>) {
-  const rest = omit(props, { variant: 1, divided: 1, as: 1, loading: 1, className: 1, selectionMode: 1, selected: 1, defaultSelected: 1, onSelectedChange: 1 });
+  const rest = omit(props, { variant: 1, divided: 1, as: 1, loading: 1, className: 1, selectionMode: 1, selected: 1, defaultSelected: 1, onSelectedChange: 1, values: 1 });
   const variant = oneOf(['plain', 'card'] as const, props.variant, 'plain');
   const mode = props.selectionMode === 'single' || props.selectionMode === 'multiple' ? props.selectionMode : null;
   const [picked, setOwn] = useControllable<readonly string[]>(props.selected, props.defaultSelected || [], 'List', 'selected');
@@ -104,6 +108,13 @@ function ListRender({ ref, ...props }: ListProps & React.RefAttributes<HTMLUList
     const v = val(row), picked = live.current;
     if (mode === 'single') { emit(picked.includes(v) ? [] : [v]); return; }
     const all = rows(), from = run && anchor.current != null ? all.findIndex((r) => val(r) === anchor.current) : -1;
+    // With every row's value, a run is taken from them: it reaches rows that aren't drawn.
+    const every = props.values, a = every && anchor.current != null ? every.indexOf(anchor.current) : -1, b = every ? every.indexOf(v) : -1;
+    if (run && a >= 0 && b >= 0) {
+      const off = new Set(all.filter((r) => !usable(r)).map(val)), span = every!.slice(Math.min(a, b), Math.max(a, b) + 1).filter((x) => !off.has(x));
+      emit(picked.concat(span.filter((x) => !picked.includes(x))));
+      return;
+    }
     if (from >= 0) {
       const to = all.indexOf(row), span = all.slice(Math.min(from, to), Math.max(from, to) + 1).filter(usable).map(val);
       emit(picked.concat(span.filter((x) => !picked.includes(x))));
@@ -132,7 +143,7 @@ function ListRender({ ref, ...props }: ListProps & React.RefAttributes<HTMLUList
     else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') across((e.key === 'ArrowRight') !== rtl ? 1 : -1);
     else if (onRow && e.key === ' ') pick(row, e.shiftKey);
     else if (onRow && e.key === 'Enter') { const main = row.querySelector<HTMLElement>('a.srp-list__main, button.srp-list__main'); if (main) main.click(); else pick(row, false); }
-    else if (onRow && mode === 'multiple' && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') emit(all.filter(usable).map(val));
+    else if (onRow && mode === 'multiple' && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') emit(props.values ? [...props.values] : all.filter(usable).map(val));
     else return;
     e.preventDefault();
   };
