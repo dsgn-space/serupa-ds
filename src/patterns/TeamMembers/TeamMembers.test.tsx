@@ -70,6 +70,21 @@ describe('Patterns/Team members', () => {
     await expect.poll(() => active().tagName).toBe('H2');
   });
 
+  test('an invite that answers after its dialog was closed leaves the next one open, with what is typed there', async () => {
+    let done: () => void = () => {};
+    const screen = await render(<TeamMembers onInvite={() => new Promise<void>((resolve) => { done = resolve; })} />);
+    await screen.getByRole('button', { name: 'Invite people' }).click();
+    await userEvent.type(screen.getByRole('dialog', { name: 'Invite people' }).getByRole('textbox', { name: /Email addresses/ }), 'rina@example.com');
+    await screen.getByRole('dialog', { name: 'Invite people' }).getByRole('button', { name: 'Send invites' }).click();
+    await userEvent.keyboard('{Escape}');
+    await screen.getByRole('button', { name: 'Invite people' }).click();
+    const box = screen.getByRole('dialog', { name: 'Invite people' }).getByRole('textbox', { name: /Email addresses/ });
+    await userEvent.fill(box, 'joko@example.com');
+    done();
+    await new Promise((r) => setTimeout(r, 50));
+    expect([screen.getByRole('dialog', { name: 'Invite people' }).elements().length, box.elements().map((e) => (e as HTMLTextAreaElement).value)]).toEqual([1, ['joko@example.com']]);
+  });
+
   test('an invite revoked and then sent again is listed once, with the new role, and isn\'t revoked when the toast closes', async () => {
     const onRevoke = vi.fn(), onInvite = vi.fn();
     const screen = await render(<TeamMembers onRevoke={onRevoke} onInvite={onInvite} />);

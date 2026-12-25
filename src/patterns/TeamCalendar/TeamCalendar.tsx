@@ -183,7 +183,7 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
       setEvents((now) => [...now, made1]);
       if (asked.current === mine) setDraft(null);
       toast({ title: `Added “${made1.title}”`, description: whenWords(made1, locale), tone: 'success' });
-    }, () => setAddFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
+    }, () => { if (asked.current === mine) setAddFailed(true); }).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   // An event's own dialog: when it is, and Delete.
