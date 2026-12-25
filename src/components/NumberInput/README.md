@@ -43,6 +43,11 @@ Drawn from the `Controlled` story.
 - For money, set `currency` to its ISO 4217 code. The symbol goes where the locale writes it, and the value keeps the currency's decimals however coarse `step` is, so `12.5` stays $12.50. A `value` or `defaultValue` with more decimals than that is taken as shown: `19.995` shows as $20.00, and the form gets 20. With `formatOptions`, it's the same for the decimals they show. A controlled parent that keeps 19.995 isn't told, because nothing was edited.
 - Store money as whole minor units with `minorUnits`: `value`, `defaultValue`, `onValueChange`, `min`, `max` and `step` are then cents (`1999` is $19.99, `step={5}` is five cents), which avoids floating-point sums such as `0.1 + 0.2`. The minor units come from ISO 4217: 2 for most currencies, including IDR, 0 for JPY and KRW, 3 for KWD.
 
+### Do and don't
+
+- **Do:** Put the unit in the label, "Weight (kg)", and set `min`, `max` and `step` to the real limits. (`DoUnitInLabel`)
+- **Don't:** Leave the unit out: people have to guess whether it's kilograms or pounds. (`DontNoUnit`)
+
 ## States
 
 | State | Look |
@@ -65,11 +70,6 @@ Drawn from the `Controlled` story.
 - A typed number outside the limits isn't reported until blur, so a half-typed number never jumps.
 - The buttons are out of the Tab order, since the arrow keys do the same, and are disabled at the limits.
 - Holding − or + repeats: one step on the press, then after 400ms one every 50ms, until the pointer goes up or leaves the button, Escape is pressed, or the limit is reached. A screen reader's click is one step.
-
-### Do and don't
-
-- **Do:** Put the unit in the label, "Weight (kg)", and set `min`, `max` and `step` to the real limits. (`DoUnitInLabel`)
-- **Don't:** Leave the unit out: people have to guess whether it's kilograms or pounds. (`DontNoUnit`)
 
 ## Accessibility
 

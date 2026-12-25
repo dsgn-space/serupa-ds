@@ -37,14 +37,14 @@ Drawn from the `Extended` story. It's a primary [Button](../Button/README.md), s
 - Leave room at the end of the content so the FAB never covers the last item.
 - On a phone, an extended FAB covers a lot of a long list. `extended="auto"` folds it to its icon while the page scrolls down and opens it again on the way back up or at the top, so the label is there when people look for the action and out of the way while they read. It's named by its label either way. The width changes at once and the label fades in, or appears at once with reduced motion.
 
-## Placement
-
-- The offset is measured from the safe area. On a phone with a home bar or a notch, and with `viewport-fit=cover` in the viewport meta tag, the button sits above the bar instead of under it.
-
 ### Do and don't
 
 - **Do:** Use one FAB, for the action people come to the screen for. (`DoOneFab`)
 - **Don't:** Put several FABs on one screen: they compete and cover the content. (`DontSeveral`)
+
+## Placement
+
+- The offset is measured from the safe area. On a phone with a home bar or a notch, and with `viewport-fit=cover` in the viewport meta tag, the button sits above the bar instead of under it.
 
 ## Accessibility
 

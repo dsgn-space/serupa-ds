@@ -51,6 +51,11 @@ const [status, setStatus] = useState(new Map<File, FileUploadStatus>());
 // upload(f) sets { state: "uploading", progress } as it goes, then { state: "done" } or { state: "error", message }.
 ```
 
+### Do and don't
+
+- **Do:** Say the allowed types and the largest size in `hint`, matching `accept` and `maxSize`. (`DoSayLimits`)
+- **Don't:** Leave the limits out: people learn them only when a file is refused. (`DontHideLimits`)
+
 ## Behavior
 
 - The button opens the file picker; files can also be dropped on the area, which highlights while they're dragged over it. Text or a link dragged across it doesn't highlight it. While it can take files, a file dropped just outside the area is ignored rather than opened by the browser in place of the page. A dropped folder is refused ("Invoices is a folder: choose the files in it instead."), and with `multiple`, a file that's already in the list is skipped with a message ("report.pdf is already added.").
@@ -63,11 +68,6 @@ const [status, setStatus] = useState(new Map<File, FileUploadStatus>());
 - With `thumbnails`, an image file shows a 40px picture of itself in place of its type icon. The picture is decoded in the browser (`createImageBitmap`) and drawn on a canvas, so no URL made from the file reaches the page. An image the browser can't decode, such as HEIC in most browsers, keeps the icon.
 - The native input always holds the listed files, including dropped ones, so a form sends exactly what's shown.
 - `readOnly` shows the files without remove buttons and ignores the button and drops; the files are still submitted. `disabled` also draws it in the neutral disabled colors and leaves the files out of the form.
-
-### Do and don't
-
-- **Do:** Say the allowed types and the largest size in `hint`, matching `accept` and `maxSize`. (`DoSayLimits`)
-- **Don't:** Leave the limits out: people learn them only when a file is refused. (`DontHideLimits`)
 
 ## Accessibility
 

@@ -62,7 +62,14 @@ Drawn from the `MoreMenu` story.
 ## Accessibility
 
 - **Role and name:** a `role="toolbar"` with `aria-orientation`. Name it with `aria-label` or `aria-labelledby`, which you need when a page has more than one toolbar.
-- **Keyboard:** the [WAI-ARIA toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/). It has one Tab stop, the control used last or else the first.
+Your `onKeyDown` runs before the toolbar's own keys, so `e.preventDefault()` in it keeps the toolbar from moving focus on that key. A Menu opened from the toolbar keeps its own keys, and closing it returns focus to its trigger.
+
+- **Contrast:** it adds no colors to its controls. Text placed straight inside reads 4.5:1 on its background in every theme (`Toolbar.test.tsx`).
+- **What's still yours:** a name for each icon-only control, and a name for the toolbar.
+
+### Keyboard
+
+The [WAI-ARIA toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/). It has one Tab stop, the control used last or else the first.
 
 | Key | Moves focus to |
 | --- | --- |
@@ -72,11 +79,6 @@ Drawn from the `MoreMenu` story.
 | Tab / Shift+Tab | Out of the toolbar |
 
 With `overflow`, hidden controls leave the arrow-key order and the More button joins it at the end; a control chosen from its menu is pressed as if clicked, and focus returns to More.
-
-Your `onKeyDown` runs before the toolbar's own keys, so `e.preventDefault()` in it keeps the toolbar from moving focus on that key. A Menu opened from the toolbar keeps its own keys, and closing it returns focus to its trigger.
-
-- **Contrast:** it adds no colors to its controls. Text placed straight inside reads 4.5:1 on its background in every theme (`Toolbar.test.tsx`).
-- **What's still yours:** a name for each icon-only control, and a name for the toolbar.
 
 ## Props
 

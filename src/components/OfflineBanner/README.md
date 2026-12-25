@@ -39,16 +39,16 @@ Drawn from the `WithMoreWords` story.
 - `onOnlineChange` runs when the connection drops (`false`) and comes back (`true`): a good moment to send what was waiting.
 - Rendered on the server it shows nothing (the server is online); in the browser it shows straight away if the page loaded offline.
 
+### Do and don't
+
+- **Do:** Add one sentence after "You're offline": what still works, or what happens to their changes. (`WithMoreWords`)
+- **Don't:** Explain at length: people don't read a paragraph in a banner. (`DontParagraph`)
+
 ## Behavior
 
 - Offline, the bar slides in from its edge and stays until the connection comes back.
 - Back online, it says "Back online" with a success icon for 2 seconds, then slides away.
 - With reduced motion, it fades without sliding.
-
-### Do and don't
-
-- **Do:** Add one sentence after "You're offline": what still works, or what happens to their changes. (`WithMoreWords`)
-- **Don't:** Explain at length: people don't read a paragraph in a banner. (`DontParagraph`)
 
 ## Accessibility
 

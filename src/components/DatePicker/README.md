@@ -42,6 +42,11 @@ Drawn from the `Disabled` story.
 - Keep a day from an API or database as the plain `"yyyy-mm-dd"` string and pass it as is: `value="2026-10-24"`, and store `iso` from `onValueChange`. `new Date("2026-10-24")` is UTC midnight, which is 23 October anywhere west of Greenwich; DatePicker warns once in the console when it's given such a Date there.
 - Match the `size` of the other fields in the same form.
 
+### Do and don't
+
+- **Do:** Wrap it in a [Field](../Field/README.md) with a label, and put the format in the `hint` for people who type. (`DoLabelAndFormat`)
+- **Don't:** Show it with no label or format: people can't tell what the date is for or how to type it. (`DontBareField`)
+
 ## Date and time
 
 For "when" (a meeting, a scheduled post, a delivery slot), pair DatePicker with [TimePicker](../TimePicker/README.md) in one `Field group`. It reads as one question with one legend, one hint and one error, and each part keeps its own label for screen readers.
@@ -80,29 +85,24 @@ For "when" (a meeting, a scheduled post, a delivery slot), pair DatePicker with 
 - A press anywhere on the box, on its side padding or past the calendar button, focuses the field with the caret at the end, as the text cursor over the box promises.
 - The calendar opens from the button or Alt+↓ in the field, showing the typed or chosen month with focus on that day. Picking a day or Escape closes it and returns focus to the field. A click outside or Tab past the calendar closes it too, leaving focus where it went. On a touch screen, a finger that starts a scroll outside leaves it open; a tap outside closes it.
 
-### Do and don't
-
-- **Do:** Wrap it in a [Field](../Field/README.md) with a label, and put the format in the `hint` for people who type. (`DoLabelAndFormat`)
-- **Don't:** Show it with no label or format: people can't tell what the date is for or how to type it. (`DontBareField`)
-
 ## Accessibility
 
 - The calendar fades and grows in out of the field over 150ms, and fades and shrinks back over 100ms when it closes; with `prefers-reduced-motion` it only fades. The motion is a transition, so closing it while it opens turns back from where it is. The calendar stays while it fades out, inert, and focus goes back to the field at once. Firefox and Safari can't keep a closing popup in the top layer yet, so there it closes at once. From the keyboard there is no motion: opened by Alt+ArrowDown or Enter on the calendar button it is there at once, and Escape takes it away at once.
 - **Role and name:** the field is a text input; label it with Field, `<label htmlFor>` or `aria-label`. The calendar button is named by `buttonLabel` ("Choose a date").
 - **Format:** the format to type ("Format: mm/dd/yyyy", in the locale's order) is part of the field's description, after a Field hint, so screen readers say it even once the placeholder is gone. The words come from the `formatHint` label.
-- **Keyboard:**
-
-  | Key | Does |
-  | --- | --- |
-  | Type, then Enter or Tab | Enters the date. |
-  | Alt+↓ | Opens the calendar, focused on the typed or chosen day. |
-  | Arrows, Home, End, PageUp, PageDown | Move around the calendar (see [Calendar](../Calendar/README.md)). |
-  | Enter, Space | Pick the focused day and close the calendar. |
-  | Escape | Closes the calendar and returns focus to the field. |
-
 - **ARIA states:** the button has `aria-haspopup="dialog"` and `aria-expanded`; the popup is a `role="dialog"` in the top layer holding a Calendar.
 - **Contrast:** the calendar icon keeps 3:1 on the field in every theme (`DatePicker.test.tsx`).
 - **What's still yours:** the label, and the format in the hint.
+
+### Keyboard
+
+| Key | Does |
+| --- | --- |
+| Type, then Enter or Tab | Enters the date. |
+| Alt+↓ | Opens the calendar, focused on the typed or chosen day. |
+| Arrows, Home, End, PageUp, PageDown | Move around the calendar (see [Calendar](../Calendar/README.md)). |
+| Enter, Space | Pick the focused day and close the calendar. |
+| Escape | Closes the calendar and returns focus to the field. |
 
 ## Props
 

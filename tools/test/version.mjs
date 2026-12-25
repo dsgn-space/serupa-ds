@@ -65,4 +65,23 @@ t('and leaves CHANGELOG.md and the changesets as they were', loose.log.includes(
 const lead = scratch(`${HEAD}### Fixed\n\nA paragraph before the first note.\n- A note.\n\n${TAIL}`, CS);
 t('text before a section\'s first "- " note stops it too', lead.status !== 0 && lead.stderr.includes('before its first'), lead.stderr.slice(-300));
 
+// The Release pull request's job runs version.mjs with no npm ci, so size.mjs --fold must run with no package
+// installed: from 22 Dec 2026 it imported esbuild first, and every Release pull request update failed for three days.
+{
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'serupa-fold-'));
+  const base = path.join(dir, 'tools', 'test', 'baseline-size');
+  fs.mkdirSync(base, { recursive: true });
+  fs.mkdirSync(path.join(dir, 'bin'));
+  for (const f of ['size.mjs', 'lib.mjs']) fs.copyFileSync(path.join(PROJECT, 'tools', 'test', f), path.join(dir, 'tools', 'test', f));
+  fs.copyFileSync(path.join(PROJECT, 'bin', 'serupa-purge.mjs'), path.join(dir, 'bin', 'serupa-purge.mjs'));
+  fs.writeFileSync(path.join(base, 'Foo.json'), '{"alone":1,"share":1,"css":1}');
+  fs.writeFileSync(path.join(base, 'Foo.claude-x.json'), '{"alone":2}');
+  const env = { ...process.env };
+  delete env.VITEST;
+  const run = spawnSync(process.execPath, [path.join(dir, 'tools', 'test', 'size.mjs'), '--fold'], { cwd: dir, encoding: 'utf8', env });
+  const left = fs.readdirSync(base), foo = JSON.parse(fs.readFileSync(path.join(base, 'Foo.json'), 'utf8'));
+  fs.rmSync(dir, { recursive: true, force: true });
+  t('size.mjs --fold runs with no package installed, as in the Release pull request\'s job', run.status === 0 && foo.alone === 2 && left.join() === 'Foo.json', run.stderr.split('\n').find((l) => l.startsWith('Error')) || left.join(', '));
+}
+
 done(report('Changelog step of the release (version.mjs)', R));

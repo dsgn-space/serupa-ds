@@ -61,6 +61,11 @@ Drawn from the `Multiple` story.
 - Long lists are fine: the options are in the page only while the list is open, each label is prepared for matching once per `options` array, and moving the highlight redraws two rows. Only the rows in view are drawn, plus a few either side, as in a [List](../List/README.md) with `ListVirtualItems`: scrolling and the arrow and Page keys reach every match, each row's `aria-posinset` and `aria-setsize` count every match, and the highlighted option is always drawn, so screen readers can follow it. Keep `options` the same array between renders (state, a constant or `useMemo`), so that work isn't redone. For tens of thousands of options, load the matches as people type with `loadOptions`.
 - With `loadOptions`, Combobox runs the requests: it waits for typing to pause (`debounce`, 250ms), passes an `AbortSignal` that aborts when newer text is typed (hand it to `fetch`), drops any answer that isn't for the latest text, and shows the loading row while it waits and "Couldn’t load options. Type to try again." (the `loadFailed` label) when the promise rejects. Opening the list loads what `""` finds. The picked option keeps its label when later answers leave it out. Enter or leaving the field before the answer for the typed text arrives doesn't lose it: the request goes at once, and the answer decides as a list that was already there would (an exact label is picked; after Enter, else the first match or the add row). Filter on the server: `filter` is ignored. To run the requests yourself instead, use `filter={false}`, `onInputValueChange` and `loading`.
 
+### Do and don't
+
+- **Do:** Give it a visible label with [Field](../Field/README.md), which stays in view after something is picked. (`DoVisibleLabel`)
+- **Don't:** Use the placeholder as the only label: it disappears as soon as people pick or type. (`DontPlaceholderLabel`)
+
 ## States
 
 | State | Look |
@@ -83,11 +88,6 @@ Drawn from the `Multiple` story.
 - Text that is exactly one option's label ("brazil" for Brazil: any case, with or without accents) picks that option when focus leaves the field (Tab or a click elsewhere), as Enter would.
 - The list opens under the field in the top layer, at least as wide as the field and up to 240px tall, and flips above when there's no room. With no room above or below either, it takes the roomier side and gets shorter, scrolling inside.
 - It fades and grows in from the edge facing the field, and fades and shrinks back out a little faster on close, inert while it goes, as Menu, Popover and DatePicker do. Closed mid-way, it turns back from where it is. Under reduced motion it only fades. From the keyboard there is no motion: opened by typing or an arrow the list is there at once, and Escape takes it away at once.
-
-### Do and don't
-
-- **Do:** Give it a visible label with [Field](../Field/README.md), which stays in view after something is picked. (`DoVisibleLabel`)
-- **Don't:** Use the placeholder as the only label: it disappears as soon as people pick or type. (`DontPlaceholderLabel`)
 
 ## Accessibility
 
