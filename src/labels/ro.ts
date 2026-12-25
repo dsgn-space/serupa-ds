@@ -46,8 +46,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'Fusul tău orar',
   timeZonePlaceholder: 'Caută un oraș sau un fus orar',
   nextMonth: 'Luna următoare',
-  month: 'Luna',
-  year: 'Anul',
   previousSlide: 'Diapozitivul anterior',
   nextSlide: 'Diapozitivul următor',
   slideOf: (slide, total) => slide + ' din ' + total,

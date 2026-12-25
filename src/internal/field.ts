@@ -14,6 +14,9 @@ export interface FieldControl {
   required?: boolean;
   invalid?: boolean;
   disabled?: boolean;
+  /** For a control made of several boxes, which knows best what's wrong and when to say it (DateField): the Field shows
+   *  the message as its error, in the hint's place, until it's "". An error the app gives wins. */
+  say?: (message: string) => void;
 }
 export const FieldContext = /* @__PURE__ */ React.createContext<FieldControl | null>(null);
 

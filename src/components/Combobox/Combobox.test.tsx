@@ -610,15 +610,15 @@ describe('Combobox', () => {
     expect(getComputedStyle(toggleOf('tok')).color).toBe('rgb(1, 2, 3)');
   });
 
-  test('PageDown and PageUp move by what the list shows at once (seven 32px rows in 240px), stopping at the ends (BH1)', async () => {
+  test('PageDown and PageUp move by what the list shows at once (six 32px rows, 4px apart, in 240px), stopping at the ends (BH1)', async () => {
     const many = Array.from({ length: 50 }, (_, n) => 'Option ' + (n + 1));
     await render(<Combobox id="cpg" aria-label="Many" options={many} />);
     el('cpg').focus();
     await userEvent.keyboard('{ArrowDown}');
     const seen: Array<string | null> = [st('cpg').active];
     for (const k of ['{PageDown}', '{PageDown}', '{PageUp}', '{PageUp}', '{PageUp}']) { await userEvent.keyboard(k); seen.push(st('cpg').active); }
-    expect(seen).toEqual(['Option 1', 'Option 8', 'Option 15', 'Option 8', 'Option 1', 'Option 1']);
-    for (let n = 0; n < 8; n++) await userEvent.keyboard('{PageDown}');
+    expect(seen).toEqual(['Option 1', 'Option 7', 'Option 13', 'Option 7', 'Option 1', 'Option 1']);
+    for (let n = 0; n < 9; n++) await userEvent.keyboard('{PageDown}');
     expect(st('cpg').active).toBe('Option 50');
   });
 
@@ -1340,6 +1340,7 @@ describe('Combobox: a list scrolled to its end', () => {
     const list = popOf('end').querySelector<HTMLElement>('[role=listbox]')!;
     await expect.poll(() => list.scrollHeight > list.clientHeight + 50).toBe(true);
     list.scrollTop = list.scrollHeight;
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));   // the rows at the end are measured
     const end = list.scrollTop;
     expect(end).toBeGreaterThan(0);
     window.dispatchEvent(new Event('resize'));   // what a phone's keyboard or a pan sends: the popup is placed again

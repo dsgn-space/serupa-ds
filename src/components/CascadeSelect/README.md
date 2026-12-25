@@ -137,7 +137,7 @@ Each is an optional override: set it on the page, a container or one CascadeSele
 | `--cascade-select-focus-ring` | `fg-accent` | The ring around the focused button, and around a column with nothing to pick. |
 | `--cascade-select-panel-bg` | `bg-raised` | The panel's background. |
 | `--cascade-select-panel-border` | `separator` | The panel's outline. |
-| `--cascade-select-divider` | `separator` | The line between columns. |
+| `--cascade-select-divider` | `border-subtle` | The line between columns. |
 | `--cascade-select-option-hover` | `fill-secondary` | The option being looked at: under the pointer, with focus, or open with its children beside it. |
 | `--cascade-select-option-bg-pressed` | `fill` | An option's background while it's held down, one step past hover; a chosen one deepens its tint instead. |
 | `--cascade-select-option-on` | `accent-subtle` | The chosen path, one option in each column until another is chosen. Laid once more under the pointer or with focus, twice more held down. |

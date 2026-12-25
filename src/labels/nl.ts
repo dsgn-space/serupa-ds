@@ -41,8 +41,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'Je tijdzone',
   timeZonePlaceholder: 'Zoek een stad of tijdzone',
   nextMonth: 'Volgende maand',
-  month: 'Maand',
-  year: 'Jaar',
   previousSlide: 'Vorige dia',
   nextSlide: 'Volgende dia',
   slideOf: (slide, total) => slide + ' van ' + total,

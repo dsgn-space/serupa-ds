@@ -40,8 +40,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'お使いのタイムゾーン',
   timeZonePlaceholder: '都市またはタイムゾーンを検索',
   nextMonth: '次の月',
-  month: '月',
-  year: '年',
   previousSlide: '前のスライド',
   nextSlide: '次のスライド',
   slideOf: (slide, total) => total + '枚中' + slide + '枚目',

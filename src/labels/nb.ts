@@ -42,8 +42,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'Din tidssone',
   timeZonePlaceholder: 'Søk etter en by eller tidssone',
   nextMonth: 'Neste måned',
-  month: 'Måned',
-  year: 'År',
   previousSlide: 'Forrige lysbilde',
   nextSlide: 'Neste lysbilde',
   slideOf: (slide, total) => slide + ' av ' + total,

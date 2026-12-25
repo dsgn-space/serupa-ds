@@ -43,8 +43,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'Az Ön időzónája',
   timeZonePlaceholder: 'Város vagy időzóna keresése',
   nextMonth: 'Következő hónap',
-  month: 'Hónap',
-  year: 'Év',
   previousSlide: 'Előző dia',
   nextSlide: 'Következő dia',
   slideOf: (slide, total) => slide + '/' + total,

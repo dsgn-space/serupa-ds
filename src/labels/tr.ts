@@ -41,8 +41,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'Saat diliminiz',
   timeZonePlaceholder: 'Şehir veya saat dilimi arayın',
   nextMonth: 'Sonraki ay',
-  month: 'Ay',
-  year: 'Yıl',
   previousSlide: 'Önceki slayt',
   nextSlide: 'Sonraki slayt',
   slideOf: (slide, total) => slide + ' / ' + total,

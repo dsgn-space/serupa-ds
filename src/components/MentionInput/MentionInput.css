@@ -23,7 +23,7 @@
   --srp-mention-input-offset: var(--mention-input-offset, var(--spacing-1));
   box-sizing: border-box; position: fixed; inset: auto; z-index: var(--mention-input-z-index, var(--z-popover));
   min-width: min(var(--spacing-60), calc(var(--sizing-full) - var(--spacing-4))); max-width: min(calc(var(--sizing-full) - var(--spacing-4)), var(--mention-input-listbox-max-width, var(--container-md)));
-  display: flex; flex-direction: column; max-height: var(--mention-input-listbox-max-height, var(--spacing-60)); overflow: hidden;
+  display: flex; flex-direction: column; max-height: var(--mention-input-listbox-max-height, var(--spacing-72)); overflow: hidden;
   margin: var(--spacing-0); padding: var(--mention-input-listbox-padding, var(--spacing-1));
   border: var(--border-width-1) solid var(--mention-input-listbox-border, var(--separator));
   border-radius: var(--mention-input-listbox-radius, var(--radius-surface)); background: var(--mention-input-listbox-bg, var(--bg-raised)); --surface-behind: var(--mention-input-listbox-bg, var(--bg-raised));
@@ -34,10 +34,14 @@
 .srp-mention-input__listbox { flex: auto; min-height: var(--spacing-0); overflow-y: auto; overscroll-behavior: contain; }
 .srp-mention-input__option {
   --srp-bar: var(--highlight-indicator-width);
-  display: flex; align-items: center; gap: var(--spacing-2); box-sizing: border-box; min-height: var(--mention-input-option-height, var(--control-height-md));
+  position: relative; display: flex; align-items: center; gap: var(--spacing-2); box-sizing: border-box; min-height: var(--mention-input-option-height, var(--control-height-md));
   padding: var(--spacing-1\.5) var(--mention-input-option-padding-x, var(--spacing-2));
   border-radius: var(--mention-input-option-radius, var(--srp-mention-input-nest, var(--radius-control))); cursor: var(--cursor-interactive); touch-action: manipulation; -webkit-user-select: none; user-select: none;
 }
+.srp-mention-input__option + .srp-mention-input__option { margin-block-start: var(--spacing-1); }
+/* The 4px between two rows belongs to the lower one, so the pointer is always on a row: the highlight doesn't blink on
+   the way from one to the next, and a click between them isn't lost. */
+.srp-mention-input__option::before { content: ""; position: absolute; inset-inline: var(--spacing-0); --srp-reach-up: calc(var(--spacing-1) * -1); inset-block: var(--srp-reach-up) var(--sizing-full); }
 @media (pointer: coarse) { .srp-mention-input__option { min-height: max(var(--mention-input-option-height, var(--control-height-md)), var(--spacing-11)); } }   /* 44px to pick on a touch screen, as Menu's items */
 .srp-mention-input__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
 .srp-mention-input__option:where([data-active]) { background: var(--mention-input-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--mention-input-option-indicator, var(--fg)); }

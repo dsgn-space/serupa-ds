@@ -40,8 +40,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: '您的时区',
   timeZonePlaceholder: '搜索城市或时区',
   nextMonth: '下个月',
-  month: '月',
-  year: '年',
   previousSlide: '上一张',
   nextSlide: '下一张',
   slideOf: (slide, total) => '第 ' + slide + ' 张，共 ' + total + ' 张',

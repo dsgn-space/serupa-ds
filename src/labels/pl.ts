@@ -44,8 +44,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'Twoja strefa czasowa',
   timeZonePlaceholder: 'Wyszukaj miasto lub strefę czasową',
   nextMonth: 'Następny miesiąc',
-  month: 'Miesiąc',
-  year: 'Rok',
   previousSlide: 'Poprzedni slajd',
   nextSlide: 'Następny slajd',
   slideOf: (slide, total) => slide + ' z ' + total,

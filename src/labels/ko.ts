@@ -43,8 +43,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: '내 시간대',
   timeZonePlaceholder: '도시 또는 시간대 검색',
   nextMonth: '다음 달',
-  month: '월',
-  year: '연도',
   previousSlide: '이전 슬라이드',
   nextSlide: '다음 슬라이드',
   slideOf: (slide, total) => total + '개 중 ' + slide + '번째',

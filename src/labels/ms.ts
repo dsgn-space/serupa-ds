@@ -41,8 +41,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'Zon waktu anda',
   timeZonePlaceholder: 'Cari bandar atau zon waktu',
   nextMonth: 'Bulan seterusnya',
-  month: 'Bulan',
-  year: 'Tahun',
   previousSlide: 'Slaid sebelumnya',
   nextSlide: 'Slaid seterusnya',
   slideOf: (slide, total) => slide + ' daripada ' + total,

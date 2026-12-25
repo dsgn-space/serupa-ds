@@ -47,8 +47,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'Ваш часовой пояс',
   timeZonePlaceholder: 'Найдите город или часовой пояс',
   nextMonth: 'Следующий месяц',
-  month: 'Месяц',
-  year: 'Год',
   previousSlide: 'Предыдущий слайд',
   nextSlide: 'Следующий слайд',
   slideOf: (slide, total) => slide + ' из ' + total,

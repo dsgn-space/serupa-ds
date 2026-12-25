@@ -342,11 +342,11 @@ describe('Switch', () => {
     };
     const got = [at('blue-light'), at('blue-dark')];
     document.documentElement.removeAttribute('data-theme');
-    expect([got[0]![0], got[1]![0]]).toEqual(['#71717a33', '#71717a85'].map(color));
+    expect([got[0]![0], got[1]![0]]).toEqual(['#71717a29', '#71717a85'].map(color));
     expect(got.map((g) => new Set(g).size)).toEqual([3, 3]);
   });
 
-  test('pressed: while the row is held the track takes its held color, a step past hover (off: track-pressed; on: primary-pressed), and the thumb grows 4px wider toward the middle as one pill (its far edge stays put); not when disabled (ED1)', async () => {
+  test('pressed: while the row is held the track keeps the color it has under the pointer, on and off, and the thumb grows 4px wider toward the middle as one pill (its far edge stays put); not when disabled (ED1)', async () => {
     await render(<><Switch id="ps">Press me</Switch><Switch id="pk" defaultChecked>On</Switch><Switch id="pd" disabled>Off</Switch></>);
     const thumb = (id: string) => el(id).nextElementSibling as HTMLElement;
     const edges = (id: string) => { const t = thumb(id).getBoundingClientRect(), k = el(id).getBoundingClientRect(); return [Math.round(t.left - k.left), Math.round(k.right - t.right)]; };
@@ -358,9 +358,9 @@ describe('Switch', () => {
     // takes focus from another switch's input (it does from the page, and from its own input); that one is in the work queue.
     const fresh = () => (document.activeElement as HTMLElement | null)?.blur();
     fresh();
-    expect(await press(el('ps').closest('label')!, () => look('ps'))).toEqual([layered(color('var(--fill)'), color('var(--fill)')), '1', '16px', '4px', 2, 18]);
+    expect(await press(el('ps').closest('label')!, () => look('ps'))).toEqual([layered(color('var(--fill-secondary)'), color('var(--fill)')), '1', '16px', '4px', 2, 18]);
     fresh();
-    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 76%, var(--black))'), '1', '16px', '-4px', 18, 2]);
+    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 88%, transparent)'), '1', '16px', '-4px', 18, 2]);
     fresh();
     expect(await press(el('pd').closest('label')!, () => look('pd'))).toEqual(rest);
   });

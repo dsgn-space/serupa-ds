@@ -88,10 +88,13 @@
   }
   .srp-select__field option {
     --srp-bar: var(--highlight-indicator-width);
-    display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: var(--spacing-2); box-sizing: border-box; min-block-size: var(--select-option-height, var(--control-height-md));
+    position: relative; display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: var(--spacing-2); box-sizing: border-box; min-block-size: var(--select-option-height, var(--control-height-md));
     padding: var(--spacing-1\.5) var(--select-option-padding-x, var(--spacing-2)); border-radius: var(--srp-select-nest, var(--radius-control));
     background: transparent; color: var(--select-text, var(--fg)); cursor: var(--cursor-interactive); touch-action: manipulation; outline: none;
   }
+  .srp-select__field option:not(.srp-select__placeholder) + option { margin-block-start: var(--spacing-1); }
+  /* The 4px between two rows belongs to the lower one, so the highlight doesn't blink on the way to it. */
+  .srp-select__field option::before { content: ""; position: absolute; inset-inline: var(--spacing-0); --srp-reach-up: calc(var(--spacing-1) * -1); inset-block: var(--srp-reach-up) var(--sizing-full); }
   .srp-select__field option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
   .srp-select__field option:focus-visible:not(:disabled) { background: var(--select-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--select-option-indicator, var(--fg)); }
   @media (hover: hover) {
