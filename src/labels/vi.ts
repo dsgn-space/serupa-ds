@@ -41,8 +41,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'Múi giờ của bạn',
   timeZonePlaceholder: 'Tìm thành phố hoặc múi giờ',
   nextMonth: 'Tháng sau',
-  month: 'Tháng',
-  year: 'Năm',
   previousSlide: 'Trang chiếu trước',
   nextSlide: 'Trang chiếu sau',
   slideOf: (slide, total) => slide + ' trên ' + total,

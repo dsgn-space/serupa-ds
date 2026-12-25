@@ -138,4 +138,16 @@ describe('SavedItems: Gemini, 25 December (the kind of AddressBook AUD-002)', ()
     await screen.rerender(<SerupaProvider locale="en-US"><SavedItems items={items} onRemove={onRemove} loading={false} /></SerupaProvider>);
     await expect.poll(shown).toBe(true);
   });
+
+  test('two items moving to the cart at once both show they are busy until each is done', async () => {
+    const done: Record<string, () => void> = {};
+    const screen = await render(<SavedItems onMoveToCart={(id: string) => new Promise<void>((ok) => { done[id] = ok; })} />);
+    const buttons = screen.getByRole('button', { name: /^Move to cart: / }).elements().slice(0, 2) as HTMLButtonElement[];
+    for (const b of buttons) b.click();
+    await new Promise((r) => setTimeout(r, 30));
+    const both = buttons.map((b) => b.getAttribute('aria-busy'));
+    done[Object.keys(done)[0]!]!();
+    await new Promise((r) => setTimeout(r, 30));
+    expect([both, buttons[1]!.getAttribute('aria-busy')]).toEqual([['true', 'true'], 'true']);
+  });
 });

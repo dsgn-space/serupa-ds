@@ -48,8 +48,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'منطقهٔ زمانی شما',
   timeZonePlaceholder: 'جست‌وجوی شهر یا منطقهٔ زمانی',
   nextMonth: 'ماه بعد',
-  month: 'ماه',
-  year: 'سال',
   previousSlide: 'اسلاید قبلی',
   nextSlide: 'اسلاید بعدی',
   slideOf: (slide, total) => n(slide) + ' از ' + n(total),

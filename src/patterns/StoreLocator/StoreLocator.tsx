@@ -126,7 +126,9 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
 
   const findMe = () => {
     setLocating(true); setNoLocation(false);
-    void locate().then((p) => { setHere(p); setQ(''); }, () => setNoLocation(true)).finally(() => setLocating(false));
+    // The search clears for the nearest shops, unless a town was typed while the location was found: that one stays.
+    const typed = q;
+    void locate().then((p) => { setHere(p); setQ((now) => (now === typed ? '' : now)); }, () => setNoLocation(true)).finally(() => setLocating(false));
   };
 
   return (

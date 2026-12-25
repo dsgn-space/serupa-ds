@@ -2,8 +2,6 @@
 interface CalendarLabels {
     previousMonth: string;
     nextMonth: string;
-    month: string;
-    year: string;
     presets: string;
     today: string;
     tomorrow: string;
@@ -34,7 +32,6 @@ interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "defa
     autoFocus?: boolean | undefined;
     previousLabel?: string | undefined;
     nextLabel?: string | undefined;
-    monthYearPicker?: boolean | undefined;
     presets?: boolean | DatePreset[] | undefined;
     headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined;
 }

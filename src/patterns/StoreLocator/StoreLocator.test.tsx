@@ -111,4 +111,15 @@ describe('Patterns/Store locator', () => {
       } finally { r.done(); }
     } finally { vi.useRealTimers(); }
   });
+
+  test('a town typed while the location is found stays in the search', async () => {
+    let found = (_p: { lat: number; lng: number }) => {};
+    const screen = await render(<StoreLocator locate={() => new Promise((ok) => { found = ok; })} />);
+    await screen.getByRole('button', { name: 'Use my location' }).click();
+    const box = screen.getByLabelText('Town or postcode').element();
+    await userEvent.fill(box, 'Leeds');
+    found({ lat: 53.8, lng: -1.55 });
+    await new Promise((r) => setTimeout(r, 30));
+    expect((box as HTMLInputElement).value).toBe('Leeds');
+  });
 });

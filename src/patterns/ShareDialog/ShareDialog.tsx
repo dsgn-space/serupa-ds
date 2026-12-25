@@ -164,13 +164,15 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
     if (sending.current) return;
     sending.current = true;
     setBusy(true);
+    const typed = text;
     void Promise.resolve().then(() => onInvite?.(emails, access)).then(() => {
       // Someone removed and invited again keeps their row, with the new access, rather than being removed on close.
       const back = list.filter((p) => removed.has(p.id) && emails.includes(p.email.toLowerCase()));
       const again = new Set(back.map((p) => p.email.toLowerCase())), ids = new Set(back.map((p) => p.id));
       setRemoved((r) => new Set([...r].filter((id) => !ids.has(id))));
       setList((l) => [...l.map((p) => (ids.has(p.id) ? { ...p, access } : p)), ...emails.filter((x) => !again.has(x)).map((email) => ({ id: email, name: email, email, access }))]);
-      setText('');
+      // What was typed while they were added isn't added yet, so it stays.
+      setText((now) => (now === typed ? '' : now));
       announce(emails.length === 1 ? `Added ${emails[0]}` : `Added ${formatNumber(emails.length, locale)} people`);
       later(focusId('share-emails'));
     }, () => setFailed(true)).finally(() => { sending.current = false; setBusy(false); });

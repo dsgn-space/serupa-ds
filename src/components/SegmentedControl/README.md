@@ -113,7 +113,6 @@ Each is an optional override: set it on the page, a container or one control. Th
 | `--segmented-control-text` | `fg-secondary` | The other segments' labels: fg-secondary, so they keep 4.5:1 on the sunken track on any surface (fg-muted fell to about 3:1 on it). |
 | `--segmented-control-text-selected` | `fg` | The selected segment's label. |
 | `--segmented-control-text-hover` | `fg` | A segment's label on hover. |
-| `--segmented-control-wash-pressed` | `fg` | The color washed over an unselected segment while it's held down, at layer-pressed strength. The selected one shows no pressed state. |
 | `--segmented-control-focus-ring` | `fg-accent` | A segment's keyboard focus ring. |
 | `--segmented-control-invalid` | `danger` | The outline when invalid (3:1 on the surface). |
 | `--segmented-control-border-disabled` | `border-subtle` | The selected segment's outline while the control is disabled: the same faint hairline as at rest. |
@@ -160,6 +159,5 @@ Each is an optional override: set it on the page, a container or one control. Th
 | Token | Default | Use |
 | --- | --- | --- |
 | `--segmented-control-duration` | `motion-change-md` | How long the selection takes to slide to a new segment. |
-| `--segmented-control-press-scale` | `scale-100` | Size of a segment while it's held down. 100%: off by default, since a press shows as the held wash (layer-pressed). Set it, e.g. to `var(--scale-95)`, to add a shrink. |
-| `--segmented-control-layer-pressed` | `0.1` | How strong the wash of the text color is on a segment while it's held down (10%). |
+| `--segmented-control-press-scale` | `scale-100` | Size of a segment while it's held down. 100%: off by default, since a press shows as the hover text. Set it, e.g. to `var(--scale-95)`, to add a shrink. |
 <!-- token-table:end -->

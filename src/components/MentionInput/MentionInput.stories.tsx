@@ -41,7 +41,7 @@ function OpenMention({ args, docs }: { args: React.ComponentProps<typeof Mention
   if (docs) {
     return (
       <span className="srp-mention-input" data-component="mention-input" data-state="open">
-        <Textarea aria-label="Comment" rows={3} readOnly value="Thanks @" />
+        <Textarea aria-label="Comment" rows={3} defaultValue="Thanks @" />
         <div className="srp-mention-input__popup static mt-1">
           <div role="listbox" className="srp-mention-input__listbox" aria-label="Comment">
             {people.slice(0, 3).map((o, i) => (

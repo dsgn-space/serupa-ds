@@ -116,7 +116,9 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
     if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
     inFlight.current = true;
     setBusy(true);
-    void Promise.resolve().then(() => onSubscribe?.(v)).then(() => { setDone(`Subscribed. Updates go to ${v}.`); setEmail(''); },
+    const typed = email;
+    // An address typed while this one subscribed isn't subscribed yet, so it stays.
+    void Promise.resolve().then(() => onSubscribe?.(v)).then(() => { setDone(`Subscribed. Updates go to ${v}.`); setEmail((now) => (now === typed ? '' : now)); },
       () => setProblem('Couldn’t subscribe you. Try again in a moment.')).finally(() => { inFlight.current = false; setBusy(false); });
   };
 

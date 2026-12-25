@@ -119,4 +119,4 @@ export const LongText: Story = {
 /** Do: the hint says where to find the date. */
 export const DoWhereHint: Story = { name: 'Do: say where to find the date', render: () => <Field label="Passport expiry date" hint="On the photo page, under your nationality"><DateField order="dmy" /></Field> };
 /** Don't: the order and an example in the hint, which the DateField already says. */
-export const DontRepeatExample: Story = { tags: ['!visual'], name: "Don't: repeat the example", render: () => <Field label="Date of birth" hint="Day, month, year. For example, 27 3 2007"><DateField order="dmy" /></Field> };
+export const DontRepeatExample: Story = { tags: ['!visual'], name: "Don't: repeat the example", render: () => <Field label="Date of birth" hint="Day, month, year. For example, 27 03 2007"><DateField order="dmy" /></Field> };

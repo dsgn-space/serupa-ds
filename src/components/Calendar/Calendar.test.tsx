@@ -271,8 +271,6 @@ describe('Calendar', () => {
 });
 
 describe('Calendar: long jumps and midnight (EM1)', () => {
-  const menus = () => [...document.querySelectorAll<HTMLSelectElement>('[data-testid=cal] select')];
-  const pickOption = async (s: HTMLSelectElement, value: string) => { await userEvent.selectOptions(s, value); };
 
   test('the heading opens the year\'s months, and theirs twelve years: a birth date in 1990 is four clicks away, and a pick goes back down to its month\'s days', async () => {
     const months: string[] = [];
@@ -390,62 +388,6 @@ describe('Calendar: long jumps and midnight (EM1)', () => {
     expect(new Set(heights())).toEqual(new Set([day]));
     await userEvent.click(cal('.srp-calendar__heading'));
     expect(new Set(heights())).toEqual(new Set([day]));
-  });
-
-  test('monthYearPicker: Month and Year menus jump 18 months in two picks; the title stays for screen readers; the header fits the grid', async () => {
-    const seen: string[] = [];
-    await render(<Calendar data-testid="cal" monthYearPicker defaultMonth={new Date(2026, 9, 1)} locale="en-US" onMonthChange={(m) => seen.push(m.toISOString().slice(0, 7))} />);
-    const [m, y] = menus();
-    expect([m!.getAttribute('aria-label'), y!.getAttribute('aria-label'), m!.selectedOptions[0]!.text, y!.value]).toEqual(['Month', 'Year', 'October', '2026']);
-    const now = new Date().getFullYear();
-    expect([+y!.options[0]!.value, +y!.options[y!.options.length - 1]!.value]).toEqual([now - 100, now + 10]);
-    await pickOption(y!, '2028');
-    await pickOption(m!, '3');
-    expect(title()).toBe('April 2028');
-    expect(seen.length).toBe(2);
-    expect(cal('.srp-calendar__title').getBoundingClientRect().width).toBeLessThanOrEqual(1);
-    expect(cal('.srp-calendar__header').getBoundingClientRect().width).toBeLessThanOrEqual(cal('.srp-calendar__grid').getBoundingClientRect().width + 1);
-    expect(cal('.srp-calendar__header').scrollWidth).toBeLessThanOrEqual(cal('.srp-calendar__header').clientWidth);
-  });
-
-  test('monthYearPicker where the menus are wider than the week (Safari draws its native selects wider: here, a wider arrow area): the menus shrink to fit rather than pushing the calendar out of its box', async () => {
-    await render(<div id="calbox" style={{ width: 264 }}><style>{'#calbox .srp-calendar__menu { padding-inline-end: 48px; }'}</style><Calendar data-testid="cal" monthYearPicker defaultMonth={new Date(2026, 8, 1)} locale="en-US" /></div>);
-    const box = document.getElementById('calbox')!;
-    expect([(page.getByTestId('cal').element() as HTMLElement).getBoundingClientRect().width <= 264, box.scrollWidth <= 264, menus().every((m) => m.getBoundingClientRect().right <= box.getBoundingClientRect().right + 1)]).toEqual([true, true, true]);
-  });
-
-  test("monthYearPicker: the menus are drawn by the calendar, chevron and all, so Safari's native padding can't cut their text off", async () => {
-    await render(<Calendar data-testid="cal" monthYearPicker defaultMonth={new Date(2026, 8, 1)} locale="en-US" />);
-    expect(menus().map((m) => [getComputedStyle(m).appearance, !!m.nextElementSibling?.querySelector('svg')])).toEqual([['none', true], ['none', true]]);
-    for (const m of menus()) { const b = m.getBoundingClientRect(), i = m.nextElementSibling!.getBoundingClientRect(); expect([i.right <= b.right, i.left >= b.right - parseFloat(getComputedStyle(m).paddingInlineEnd)]).toEqual([true, true]); }
-  });
-
-  test('monthYearPicker inside a form: a reset leaves the Month and Year menus on the month the grid shows (GR87)', async () => {
-    await render(<form id="f87"><Calendar data-testid="cal" monthYearPicker defaultMonth={new Date(2026, 5, 1)} locale="en-US" /></form>);
-    const f = document.getElementById('f87') as HTMLFormElement, shown = () => [menus()[0]!.selectedOptions[0]!.text, menus()[1]!.value, title()];
-    f.reset();
-    await new Promise((r) => setTimeout(r, 50));
-    expect(shown()).toEqual(['June', '2026', 'June 2026']);
-    await pickOption(menus()[1]!, '2027');
-    f.reset();
-    await new Promise((r) => setTimeout(r, 50));
-    expect(shown()).toEqual(['June', '2027', 'June 2027']);
-    // They're not form data either.
-    expect([[...f.elements].filter((e) => e.tagName === 'SELECT').length, [...new FormData(f).keys()]]).toEqual([0, []]);
-  });
-
-  test('monthYearPicker with min and max: only their years, months outside are disabled, and a year that lands outside clamps', async () => {
-    await render(<Calendar data-testid="cal" monthYearPicker min="2025-03-10" max="2027-08-20" defaultMonth={new Date(2026, 0, 1)} locale="en-US" />);
-    const [m, y] = menus();
-    expect([...y!.options].map((o) => o.value)).toEqual(['2025', '2026', '2027']);
-    await pickOption(y!, '2025');
-    expect(title()).toBe('March 2025');
-    expect([...menus()[0]!.options].filter((o) => o.disabled).map((o) => o.text)).toEqual(['January', 'February']);
-    await pickOption(menus()[1]!, '2027');
-    await pickOption(menus()[0]!, '7');
-    expect(title()).toBe('August 2027');
-    expect([...menus()[0]!.options].filter((o) => o.disabled).map((o) => o.text)).toEqual(['September', 'October', 'November', 'December']);
-    void m;
   });
 
   test('today moves at midnight while the calendar stays open', async () => {
@@ -577,13 +519,6 @@ describe('server-rendered on another day than the visitor\'s', () => {
       } finally { r.done(); }
     });
   }
-  test('the year turns with month and year menus: no mismatch (the years listed follow the shown month until hydration)', async () => {
-    const r = await hydrateFrom(new Date(2026, 11, 31, 22, 0), new Date(2027, 0, 1, 5, 0), <Calendar aria-label="Day" locale="en-US" monthYearPicker />);
-    try {
-      expect(r.errors).toEqual([]);
-      expect(r.host.querySelector('h2')!.textContent).toBe('January 2027');
-    } finally { r.done(); }
-  });
   test('a controlled month stays the app\'s: no mismatch, and no onMonthChange after hydration', async () => {
     const onMonthChange = vi.fn();
     const r = await hydrateFrom(new Date(2026, 9, 31, 22, 0), new Date(2026, 10, 1, 5, 0), <Calendar aria-label="Day" locale="en-US" month={new Date(2026, 9, 1)} onMonthChange={onMonthChange} />);
@@ -635,15 +570,14 @@ describe('Calendar presets (RU11)', () => {
     await userEvent.click(btns[0]!);
     expect([got.filter((s) => s !== '2025-06-15'), btns[0]!.getAttribute('aria-pressed')]).toEqual([[], 'true']);
   });
-  test('it keeps its own width and starts at the top of its box: in a wide page, in a column that stretches, with the menus and with shortcuts', async () => {
+  test('it keeps its own width and starts at the top of its box: in a wide page, in a column that stretches and with shortcuts', async () => {
     const presets = [{ label: 'Launch', value: '2025-06-15' }];
     await render(<div style={{ width: 800 }}>
       <div><Calendar id="plain" locale="en-US" /></div>
-      <div><Calendar id="menus" locale="en-US" monthYearPicker /></div>
       <div><Calendar id="short" locale="en-US" presets={presets} /></div>
       <div style={{ display: 'flex', flexDirection: 'column' }}><Calendar id="column" locale="en-US" /></div>
     </div>);
-    for (const id of ['plain', 'menus', 'short', 'column']) {
+    for (const id of ['plain', 'short', 'column']) {
       const box = document.getElementById(id)!, wide = (sel: string) => Math.round(box.querySelector(sel)!.getBoundingClientRect().width);
       expect([id, Math.round(box.getBoundingClientRect().top - box.parentElement!.getBoundingClientRect().top)]).toEqual([id, 0]);
       expect([id, wide('.srp-calendar__header')]).toEqual([id, wide('[role=grid]')]);
@@ -746,16 +680,6 @@ describe('Calendar: other calendar systems (RX9)', () => {
     expect([title(), cells()[0], cells()[9]]).toEqual([new Intl.DateTimeFormat('en-US', { calendar: 'persian', numberingSystem: 'latn', year: 'numeric' }).format(new Date(2026, 10, 15)), titleIn('persian', new Date(2026, 2, 21)), titleIn('persian', new Date(2026, 11, 22))]);
     await userEvent.click(grid().querySelectorAll('button')[9]!);
     expect([title(), inMonth()[0]!.dataset.date]).toEqual([titleIn('persian', new Date(2026, 11, 22)), '2026-12-22']);
-  });
-
-  test('monthYearPicker in a Hijri calendar: the year menu lists Hijri years, and a pick shows that year\'s month', async () => {
-    const seen: string[] = [];
-    await render(<Calendar data-testid="cal" calendar="islamic-umalqura" monthYearPicker locale="en-US" defaultMonth={new Date(2026, 10, 15)} onMonthChange={(m) => seen.push(m.toDateString())} />);
-    const [month, year] = [...document.querySelectorAll<HTMLSelectElement>('[data-testid=cal] select')];
-    expect([month!.value, year!.value, month!.options[5]!.textContent]).toEqual(['5', '1448', new Intl.DateTimeFormat('en-US', { calendar: 'islamic-umalqura', month: 'long' }).format(new Date(2026, 10, 15))]);
-    await userEvent.selectOptions(year!, '1447');
-    // Jumada II 1447 began on 22 Nov 2025.
-    expect([inMonth()[0]!.dataset.date, seen.at(-1)]).toEqual(['2025-11-22', new Date(2025, 10, 22).toDateString()]);
   });
 
   test('every calendar system: the month\'s days run 1 to its last (29 to 31) on days in a row, and the next month starts the day after', async () => {

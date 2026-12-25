@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, drag, disabledLook, seen, planFill } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, drag, seen, planFill } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { Input } from '../Input/Input';
 import { Slider } from './Slider';
@@ -13,10 +13,12 @@ const el = (id: string) => document.getElementById(id) as HTMLElement;
 const thumb = (id: string, i = 0) => el(id).querySelectorAll<HTMLInputElement>('input[type=range]')[i]!;
 const now = (id: string, i = 0) => Number(thumb(id, i).value);
 const rect = (e: Element) => e.getBoundingClientRect();
-// The root holds the track (a div), and the number fields with inputs. The track holds the fill (a div), the marks (hidden
-// spans, each an optional empty tick and a label) and the thumbs (spans), each with its native range input and value chip.
-const MARK = ':scope > div > span[aria-hidden]', LABEL = `${MARK} > span:not(:empty)`;
-const track = (id: string) => rect(el(id).querySelector(':scope > div')!);
+// The root holds the track (a div), and the number fields with inputs. The track holds the rail (a div), and that the fill (a div), the
+// marks (hidden spans, each an empty dot and an optional label) and the thumbs (spans), each with its native range input and value chip.
+const MARK = ':scope > div > div > span[aria-hidden]', LABEL = `${MARK} > span:not(:empty)`;
+// What the thumbs' centers run along (the rail): the track less half a thumb at each end.
+const track = (id: string) => rect(el(id).querySelector(':scope > div > div')!);
+const bar = (id: string) => rect(el(id).querySelector(':scope > div')!);
 const center = (e: Element) => { const r = rect(e); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; };
 // A point on the track at a share of its width, relative to the slider root (as Playwright's positions are).
 const at = (id: string, share: number) => { const t = track(id), r = rect(el(id)); return { x: t.left - r.left + t.width * share, y: r.height / 2 }; };
@@ -49,6 +51,19 @@ const setup = async (sref?: React.Ref<HTMLDivElement>) => { calls = []; commits 
 
 const modified = (t: Element, key = 'ArrowRight') => ['altKey', 'ctrlKey', 'metaKey'].map((m) => { const ev = new KeyboardEvent('keydown', { key, [m]: true, bubbles: true, cancelable: true }); t.dispatchEvent(ev); return ev.defaultPrevented; });
 
+test('in a Field, the label, the track and the hint start on one line, in either direction, with every size', async () => {
+  for (const dir of ['ltr', 'rtl'] as const) for (const size of ['sm', 'md', 'lg'] as const) {
+    const r = await render(<div dir={dir} style={{ width: '420px' }}><Field id="al" label="Volume" hint="How loud it is"><Slider data-testid="als" size={size} defaultValue={0} /></Field></div>);
+    const start = (e: Element) => Math.round(dir === 'ltr' ? rect(e).left : rect(e).right), root = page.getByTestId('als').element();
+    const text = document.createRange(); text.selectNodeContents(page.getByText('How loud it is').element());
+    const label = document.createRange(); label.selectNodeContents(page.getByText('Volume').element());
+    const edge = (x: Range) => Math.round(dir === 'ltr' ? x.getBoundingClientRect().left : x.getBoundingClientRect().right);
+    const at = start(root.querySelector(':scope > div')!);
+    expect([edge(label), edge(text), start(root.querySelector('input[type=range]')!.parentElement!)], `${dir} ${size}`).toEqual([at, at, at]);
+    await r.unmount();
+  }
+});
+
 describe('Slider', () => {
   test('a step that is Infinity is none: it moves by 1, where the value read NaN', async () => {
     await render(<Slider aria-label="Volume" defaultValue={40} step={Infinity} />);
@@ -80,12 +95,13 @@ describe('Slider', () => {
       <Slider id="org" aria-label="Balance" min={-10} max={10} origin={0} defaultValue={5} />
       <Slider id="orr" aria-label="Price" min={0} max={100} origin={50} defaultValue={[20, 80]} />
     </div>);
-    const fill = (id: string) => { const t = track(id), f = rect(el(id).querySelector(':scope > div > div')!), rtl = getComputedStyle(el(id)).direction === 'rtl';
+    const fill = (id: string) => { const t = track(id), f = rect(el(id).querySelector(':scope > div > div > div')!), rtl = getComputedStyle(el(id)).direction === 'rtl';
       const a = (rtl ? t.right - f.right : f.left - t.left) / t.width, b = (rtl ? t.right - f.left : f.right - t.left) / t.width; return [Math.round(a * 100), Math.round(b * 100)]; };
-    expect(fill('org')).toEqual([50, 75]);
+    expect(fill('org')).toEqual([49, 75]);   // its round end goes 3px past the origin, so a dot there sits in the fill
     thumb('org').focus();
     await userEvent.keyboard('{Home}');
-    expect([now('org'), fill('org')]).toEqual([-10, [0, 50]]);
+    expect([now('org'), fill('org')[1]]).toEqual([-10, 51]);
+    expect(Math.abs(center(thumb('org')).x - track('org').left)).toBeLessThan(1);
     expect(fill('orr')).toEqual([20, 80]);
   });
 
@@ -98,9 +114,9 @@ describe('Slider', () => {
     expect([Math.round(t.height), t.height > t.width * 10]).toEqual([192 - 20, true]);
     expect(thumb('ver').getAttribute('aria-orientation')).toBe('vertical');
     // The thumb sits a fifth of the way up, and the fill runs from the bottom up to it.
-    const c = center(thumb('ver')), f = rect(el('ver').querySelector(':scope > div > div')!);
+    const c = center(thumb('ver')), f = rect(el('ver').querySelector(':scope > div > div > div')!);
     expect(Math.round((t.bottom - c.y) / t.height * 100)).toBe(20);
-    expect([Math.abs(Math.round(f.bottom - t.bottom)), Math.abs(Math.round(f.top - c.y))]).toEqual([0, 0]);
+    expect([Math.abs(Math.round(f.bottom - bar('ver').bottom)), Math.abs(Math.round(f.top - c.y))]).toEqual([0, 0]);
     // A press a quarter of the way down the track: 75.
     const r = rect(el('ver'));
     await userEvent.click(el('ver'), { position: { x: r.width / 2, y: t.top - r.top + t.height * 0.25 } });
@@ -115,7 +131,7 @@ describe('Slider', () => {
     }
   });
 
-  test('size="lg" sits beside lg fields: an 8px track, a 24px thumb, and number fields as tall as an lg Input (GR393)', async () => {
+  test('size="lg" sits beside lg fields: a thick 24px track, a 28px thumb, and number fields as tall as an lg Input (GR393)', async () => {
     await render(<div style={{ width: '420px' }}>
       <Slider id="lg" aria-label="Large" size="lg" defaultValue={40} />
       <Slider id="lgi" aria-label="Large with fields" size="lg" defaultValue={40} inputs />
@@ -123,9 +139,9 @@ describe('Slider', () => {
     </div>);
     const lg = document.getElementById('lg')!;
     const h = (e: Element | null) => e!.getBoundingClientRect().height;
-    // The thumb sits in the track.
+    // The thumb stands just proud of the track.
     const thumb = lg.querySelector('input[type=range]')!.parentElement!;
-    expect([lg.dataset.size, h(thumb.parentElement), h(thumb)]).toEqual(['lg', 8, 24]);
+    expect([lg.dataset.size, h(thumb.parentElement), h(thumb)]).toEqual(['lg', 24, 28]);
     expect(h(document.querySelector('#lgi input:not([type=range])'))).toBe(h(document.querySelector('#lgf')));
   });
 
@@ -184,12 +200,12 @@ describe('Slider', () => {
     expect(root.className).toMatch(/extra/);
   });
 
-  test('the thumb is centered on 50% of the track, vertically on the track; the fill covers half', async () => {
+  test('the thumb is centered on 50% of the track, vertically on the track; the fill runs from the track\'s start to it', async () => {
     await setup();
-    const t = track('one'), c = center(thumb('one')), f = rect(el('one').querySelector(':scope > div > div')!);
+    const t = track('one'), c = center(thumb('one')), f = rect(el('one').querySelector(':scope > div > div > div')!);
     expect(Math.abs(c.x - (t.left + t.width / 2))).toBeLessThanOrEqual(1);
     expect(Math.abs(c.y - (t.top + t.height / 2))).toBeLessThanOrEqual(1);
-    expect(Math.round(f.width / t.width * 100)).toBe(50);
+    expect([Math.round(f.left - bar('one').left), Math.round(Math.abs(f.right - c.x))]).toEqual([0, 0]);
   });
 
   test('controlled, a parent that clamps the value: the next key moves from the value it kept, not from the one it refused', async () => {
@@ -277,10 +293,13 @@ describe('Slider', () => {
     expect(now('stp')).toBe(0.2);
   });
 
-  test('disabled: a disabled range input, out of the Tab order, in the neutral disabled colors, and presses do nothing', async () => {
+  test('disabled: a disabled range input, out of the Tab order, the track, the selected part and the thumb in the same light gray, and presses do nothing', async () => {
     await setup();
     const th = thumb('dis');
-    expect([th.disabled, css(el('dis')).opacity, disabledLook(el('dis').querySelector(':scope > div > div'), 'backgroundColor')]).toEqual([true, '1', 'neutral']);
+    const off = color('var(--fill-secondary)'), look = css(th.parentElement);
+    expect([th.disabled, css(el('dis')).opacity, css(el('dis').querySelector(':scope > div')).backgroundColor, css(el('dis').querySelector(':scope > div > div > div')).backgroundColor]).toEqual([true, '1', off, off]);
+    // The thumb is those two layers over the surface behind, so it's solid; it has no edge or shadow.
+    expect([look.backgroundImage, look.boxShadow, contrast(look.backgroundColor, css(document.body).backgroundColor)]).toEqual([`linear-gradient(${off}, ${off}), linear-gradient(${off}, ${off}), none`, 'none', 1]);
     await press('dis', 0.9);
     expect(now('dis')).toBe(30);
   });
@@ -341,12 +360,15 @@ describe('Slider', () => {
     expect(one.current).toBe(el('sfr'));
   });
 
-  test('sm: 16px thumb on a 4px track; at 0 the thumb is centered on the track\'s start and stays inside the slider', async () => {
+  test('sm: 16px thumb on a 4px track; at 0 its edge is the track\'s start, and at 100 the track\'s end, in line with the slider\'s own edges', async () => {
     await setup();
     const t = track('sm'), c = center(thumb('sm'));
     expect([rect(el('sm')).height, t.height, c.w]).toEqual([16, 4, 16]);
-    expect(Math.abs(c.x - t.left)).toBeLessThanOrEqual(1);
-    expect(c.x - 8).toBeGreaterThanOrEqual(rect(el('sm')).left - 1);
+    const box = rect(el('sm')), whole = bar('sm');
+    expect([whole.left, whole.right, c.x - 8]).toEqual([box.left, box.right, box.left]);
+    thumb('sm').focus();
+    await userEvent.keyboard('{End}');
+    expect(center(thumb('sm')).x + 8).toBe(box.right);
   });
 
   test('right-to-left: 25 sits a quarter in from the right, ArrowLeft raises it, and a press near the left edge is near max', async () => {
@@ -366,27 +388,30 @@ describe('Slider', () => {
     expect([t.backgroundColor, t.boxShadow]).toEqual([color('var(--fill)'), 'none']);
   });
 
-  test('marks on the light track: a tick on the fill is a cut in the field\'s color, one past it a line in border-strong', async () => {
+  test('marks on the light track: a white dot on the fill, a gray one past it, at each step and both ends, half the track high', async () => {
     await render(<Slider id="mk" aria-label="Marks" defaultValue={50} step={25} marks />);
-    const ticks = [...el('mk').querySelectorAll<HTMLElement>('[aria-hidden="true"][style] > span')].map((t) => css(t).backgroundColor);
-    expect(ticks).toEqual([color('var(--fill-quaternary)'), color('var(--fill-quaternary)'), color('var(--border)')]);
+    const dots = [...el('mk').querySelectorAll<HTMLElement>('[aria-hidden="true"][style] > span')], white = color('var(--white)'), gray = color('var(--border)');
+    expect(dots.map((t) => css(t).backgroundColor)).toEqual([white, white, white, gray, gray]);
+    expect(dots.map((t) => [rect(t).width, rect(t).height])).toEqual(dots.map(() => [3, 3]));
+    // The first dot sits where the thumb's center does at min, not on the track's very end.
+    expect(center(dots[0]!).x).toBeCloseTo(track('mk').left, 0);
   });
 
-  test('contrast: the fill and the thumb ring keep 3:1 on the page in every theme', async () => {
+  test('contrast: the fill keeps 3:1 on the page in every theme', async () => {
     await setup();
     const low: string[] = []; let n = 0;
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const page = css(document.body).backgroundColor, q = (s: string) => css(el('one').querySelector(s));
-      const parts = { fill: seen(el('one').querySelector(':scope > div > div')!), thumb: q('input[type=range]').borderTopColor };
+      const page = css(document.body).backgroundColor;
+      const parts = { fill: seen(el('one').querySelector(':scope > div > div > div')!) };
       for (const [k, c] of Object.entries(parts)) { const r = contrast(c, page); n++; if (r < 3) low.push(`${th} ${k}: ${r.toFixed(2)}`); }
     }
-    expect([planFill(low), n]).toEqual([[], 12]);
+    expect([planFill(low), n]).toEqual([[], 6]);
   });
 
   test('--slider-fill overrides one slider', async () => {
     await setup();
-    expect(css(el('tok').querySelector(':scope > div > div')).backgroundColor).toBe('rgb(1, 2, 3)');
+    expect(css(el('tok').querySelector(':scope > div > div > div')).backgroundColor).toBe('rgb(1, 2, 3)');
   });
 
   test('min with decimals the step doesn\'t have (min 0.5, max 5.5, step 1): the value stays on 0.5, 1.5, 2.5…', async () => {
@@ -441,14 +466,14 @@ describe('Slider', () => {
     expect(new FormData(el('ro-form') as HTMLFormElement).get('v')).toBe('30');
   });
 
-  test('invalid: aria-invalid on each thumb, and a danger fill and ring that keep 3:1 on the page in every theme', async () => {
+  test('invalid: aria-invalid on each thumb, and a danger fill and thumb edge that keep 3:1 on the page in every theme', async () => {
     await render(<div style={{ width: '420px' }}><Slider id="bad" aria-label="Bad" invalid defaultValue={[20, 60]} /></div>);
     expect([...el('bad').querySelectorAll('input[type=range]')].map((t) => t.getAttribute('aria-invalid'))).toEqual(['true', 'true']);
     expect(el('bad').hasAttribute('aria-invalid')).toBe(false);
     const low: string[] = [];
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const page = css(document.body).backgroundColor, danger = css(el('bad').querySelector(':scope > div > div')).backgroundColor;
+      const page = css(document.body).backgroundColor, danger = css(el('bad').querySelector(':scope > div > div > div')).backgroundColor;
       expect(css(el('bad').querySelector('input[type=range]')!.parentElement).borderTopColor).toBe(danger);
       const r = contrast(danger, page); if (r < 3) low.push(`${th}: ${r.toFixed(2)}`);
     }
@@ -465,13 +490,13 @@ describe('Slider', () => {
     expect([thumb('fv').getAttribute('aria-invalid'), el('fv').hasAttribute('invalid'), el('fv').hasAttribute('aria-required'), el('fv').hasAttribute('aria-invalid')]).toEqual(['true', false, false, false]);
     expect(warned.filter((w) => /invalid|required/i.test(String(w)))).toEqual([]);
   });
-  test('marks: true draws a mark per step (ticks only between the ends), and over 100 steps one per largeStep', async () => {
+  test('marks: true draws a mark per step, a dot on each, both ends too, and over 100 steps one per largeStep', async () => {
     await render(<div style={{ width: '420px' }}>
       <Slider id="mk" aria-label="Rating" min={0} max={10} marks defaultValue={3} />
       <Slider id="mk2" aria-label="Fine" min={0} max={100} step={0.5} largeStep={10} marks />
     </div>);
     const count = (id: string, s: string) => el(id).querySelectorAll(s).length;
-    expect([count('mk', MARK), count('mk', `${MARK} > span:empty`), count('mk', LABEL), count('mk2', MARK)]).toEqual([11, 9, 0, 21]);
+    expect([count('mk', MARK), count('mk', `${MARK} > span:empty`), count('mk', LABEL), count('mk2', MARK)]).toEqual([11, 11, 0, 21]);
     expect([...el('mk').querySelectorAll(MARK)].every((m) => m.getAttribute('aria-hidden') === 'true')).toBe(true);
     // No labels, so no room is added under the track.
     expect(rect(el('mk')).height).toBe(rect(thumb('mk')).height);

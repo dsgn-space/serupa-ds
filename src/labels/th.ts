@@ -43,8 +43,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'เขตเวลาของคุณ',
   timeZonePlaceholder: 'ค้นหาเมืองหรือเขตเวลา',
   nextMonth: 'เดือนถัดไป',
-  month: 'เดือน',
-  year: 'ปี',
   previousSlide: 'สไลด์ก่อนหน้า',
   nextSlide: 'สไลด์ถัดไป',
   slideOf: (slide, total) => slide + ' จาก ' + total,

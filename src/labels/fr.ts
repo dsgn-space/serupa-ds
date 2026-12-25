@@ -46,8 +46,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'Votre fuseau horaire',
   timeZonePlaceholder: 'Rechercher une ville ou un fuseau horaire',
   nextMonth: 'Mois suivant',
-  month: 'Mois',
-  year: 'Année',
   previousSlide: 'Diapositive précédente',
   nextSlide: 'Diapositive suivante',
   slideOf: (slide, total) => slide + ' sur ' + total,

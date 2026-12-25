@@ -72,7 +72,8 @@ export interface DateFieldProps extends Omit<React.HTMLAttributes<HTMLDivElement
   disabled?: boolean | undefined;
   /** Shows the date without letting it change: the boxes stay focusable and read out as read-only, and a form still sends the date, unlike disabled. A pasted date changes nothing either. */
   readOnly?: boolean | undefined;
-  /** Marks the date invalid: aria-invalid and the danger border on the boxes the problem is in, or on all three.
+  /** Marks the date invalid: aria-invalid and the danger border on the first box that's wrong, or on all three
+   *  when it's about the whole date.
    *  Field sets it from its error. */
   invalid?: boolean | undefined;
   /** The boxes' size, as Input's. Default: "md". */
@@ -91,25 +92,21 @@ const SEPARATOR = /^[/.\-\s]$/;
 
 const partsOf = (iso: string | undefined): Parts => {
   const m = ISO.exec(iso || '');
-  return m ? { day: String(Number(m[3])), month: String(Number(m[2])), year: m[1] ?? '' } : NONE;
+  return m ? { day: m[3] ?? '', month: m[2] ?? '', year: m[1] ?? '' } : NONE;
 };
 // The date the boxes make, as YYYY-MM-DD, with what's wrong and where.
 function read(p: Parts, min?: string, max?: string): { value: string; problem: DateFieldProblem | null; parts: DatePart[]; why?: DateFieldMessage; at?: DatePart[] } {
   const t = { day: latinDigits(p.day).trim(), month: latinDigits(p.month).trim(), year: latinDigits(p.year).trim() };
   if (!t.day && !t.month && !t.year) return { value: '', problem: 'empty', parts: ['day', 'month', 'year'] };
-  const missing = (['day', 'month', 'year'] as const).filter((k) => !t[k] || (k === 'year' && /^\d{1,3}$/.test(t.year)));
-  // The message is about the first box, in day, month, year order, that's wrong: an empty one, a day or month out of
-  // range or not a number, a year short of 4 digits.
-  let why: DateFieldMessage | undefined, at: DatePart = 'day';
-  for (const k of ['day', 'month', 'year'] as const) {
+  // What's wrong with each box: empty, a day or month out of range or not a number, a year short of 4 digits.
+  const wrong = (k: DatePart): DateFieldMessage | undefined => {
     const v = t[k], n = +v;
-    why = !v ? `missing-${k}` : !/^\d+$/.test(v) || (k === 'day' && (n < 1 || n > 31)) || (k === 'month' && (n < 1 || n > 12)) || (k === 'year' && v.length < 4) ? k : undefined;
-    if (why) { at = k; break; }
-  }
+    return !v ? `missing-${k}` : !/^\d+$/.test(v) || (k === 'day' && (n < 1 || n > 31)) || (k === 'month' && (n < 1 || n > 12)) || (k === 'year' && v.length < 4) ? k : undefined;
+  };
+  const bad = (['day', 'month', 'year'] as const).filter(wrong), first = bad[0];
+  // The problem and the message are about the same box: the first one that's wrong, in day, month, year order.
   // All three empty is 'empty' above: a year begun (20) with the rest empty is a missing day.
-  if (missing.length) return { value: '', problem: `missing-${missing[0] ?? 'day'}`, parts: missing, why, at: [at] };
-  const bad = (['day', 'month', 'year'] as const).filter((k) => !/^\d+$/.test(t[k]) || (k === 'month' && (+t.month < 1 || +t.month > 12)) || (k === 'day' && (+t.day < 1 || +t.day > 31)));
-  if (bad.length) return { value: '', problem: 'not-a-date', parts: bad, why, at: [at] };
+  if (first) return { value: '', problem: !t[first] || (first === 'year' && /^\d+$/.test(t.year)) ? `missing-${first}` : 'not-a-date', parts: bad, why: wrong(first), at: [first] };
   const d = new Date(2000, 0, 1);
   d.setFullYear(+t.year, +t.month - 1, +t.day);
   if (d.getMonth() !== +t.month - 1) return { value: '', problem: 'not-a-date', parts: ['day'], why: 'not-real', at: ['day'] };   // 31 April, 29 February 2025
@@ -146,6 +143,7 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
   // Not while the first entry is typed, and not when the app marks it invalid (a Field's error says it instead).
   const [checked, setChecked] = React.useState(false);
   const outer = invalid;
+  const say = React.useContext(FieldContext)?.say;
   const message = React.useMemo(() => {
     const why = now.why;
     if (!why) return '';
@@ -160,7 +158,9 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
     }
     return L.dateFieldError(why);
   }, [now.why, parts.year, parts.month, props.min, props.max, locale, L]);
-  const said = checked && !outer && message ? message : '';
+  // In a Field, the Field shows it, where its hint and any other error go; on its own, the DateField does.
+  const due = checked ? message : '', said = !outer && !say ? due : '';
+  React.useEffect(() => { if (!say) return undefined; say(due); return () => say(''); }, [say, due]);
 
   // Controlled: the boxes follow value when it's a date other than theirs, or "" while they make one.
   const want = props.value;
@@ -206,16 +206,20 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
     box(order[order.length - 1] ?? 'year')?.focus();
   };
 
-  const marked = invalid || missing ? (now.parts.length ? now.parts : order) : said ? now.at ?? [] : [];
+  // Only the box the message is about, or all three when it's about the whole date.
+  const marked = invalid || missing || due ? now.at ?? (now.parts.length ? now.parts : order) : [];
   // Each box takes digits only (any script's, read as 0–9), up to 2, 2 and 4: a letter typed or pasted is dropped.
   const digits = (k: DatePart, v: string) => latinDigits(v).replace(/\D/g, '').slice(0, k === 'year' ? 4 : 2);
-  // A form isn't sent while the boxes make a wrong date: the first box carries the message as its validity, and the
-  // browser's own bubble gives way to the message under the boxes, with focus on the box to fix.
+  // Leaving a day or month of one digit writes it in two, as the box's DD and MM ask: 1 becomes 01.
+  const pad = (k: DatePart) => { if (k !== 'year' && !props.readOnly && /^[1-9]$/.test(parts[k])) setParts({ ...parts, [k]: '0' + parts[k] }); };
+  // A form isn't sent while the boxes make a wrong date: a field out of view carries the message as its validity, and
+  // the browser's own bubble gives way to the message under the boxes, with focus on the box to fix. Not a box: the
+  // browser then draws that one as wrong (:user-invalid) as soon as it's left, whichever box the message is about.
   const firstWrong = (now.at && now.at[0]) || null;
+  const validity = React.useRef<HTMLInputElement | null>(null);
   // every render: the message follows what's typed.
   React.useEffect(() => {
-    const b = firstBox();
-    if (b && 'setCustomValidity' in b) b.setCustomValidity(message);
+    validity.current?.setCustomValidity(message);
   });
   // Focus leaving shows the message, but a press that took focus away (on Next, on Send) is let go first: the message
   // line would move what's under the pointer, and the click would miss it.
@@ -259,11 +263,13 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
   // The line under the boxes: their order in words, then a date written in it. Its day is over 12, so it shows which
   // box is which.
   const hintId = base + '-hint', select = props.monthInput === 'select';
-  const sample = { day: '27', month: select ? months[2]?.label : '3', year: '2007' };
+  const sample = { day: '27', month: select ? months[2]?.label : '03', year: '2007' };
   const hint = L.dateFieldHint(order.map((k, i) => (i ? label[k].toLocaleLowerCase(locale) : label[k])).join(', '), order.map((k) => sample[k]).join('\u00a0'));   // the example stays on one line
+  // An error takes the line's place, as it takes a Field's hint's: its own, or the Field's (which gives its id).
+  const replaced = !!said || (outer && !!props['aria-errormessage']);
   return (
     <div {...rest} ref={(n) => { root.current = n; delegateFocus(n, firstBox); setRef(ref, n); nameRef(n); }} role="group"
-      aria-labelledby={labelledBy} aria-describedby={cn(hintId, props['aria-describedby'], said && errorId)}
+      aria-labelledby={labelledBy} aria-describedby={cn(!replaced && hintId, props['aria-describedby'], said && errorId)}
       onBlur={(e) => { props.onBlur?.(e); if (!(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) && (parts.day || parts.month || parts.year)) check(); }}
       className={cn('srp-date-field', disabled && 'srp-date-field--disabled', props.className)} data-disabled={disabled ? '' : undefined} data-component="date-field">
       <FieldContext.Provider value={null}>
@@ -271,7 +277,7 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
           <div key={k} className={cn('srp-date-field__part', 'srp-date-field__part--' + k)}>
             {k === 'month' && select
               ? <Select id={`${base}-${k}`} aria-label={label[k]} className="srp-date-field__input srp-date-field__input--select" size={props.size} options={months} placeholder={L.dateFieldMonth}
-                autoComplete={props.autoComplete === 'bday' ? 'bday-month' : 'off'} value={parts.month} disabled={disabled} readOnly={props.readOnly} required={k === order[0] && required} onInvalid={k === order[0] ? onInvalid : undefined}
+                autoComplete={props.autoComplete === 'bday' ? 'bday-month' : 'off'} value={parts.month.replace(/^0/, '')} disabled={disabled} readOnly={props.readOnly} required={k === order[0] && required} onInvalid={k === order[0] ? onInvalid : undefined}
                 invalid={marked.includes(k) || undefined} aria-required={ariaRequired} aria-describedby={marked.includes(k) ? pointAt : undefined} aria-errormessage={marked.includes(k) ? pointAt : undefined}
                 onChange={(e) => change({ ...parts, month: e.target.value }, 'type')} />
               : <Input id={`${base}-${k}`} aria-label={label[k]} placeholder={placeholder[k]} className="srp-date-field__input" size={props.size} inputMode="numeric" spellCheck={false}
@@ -283,12 +289,13 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
                   // A letter dropped, or a digit past the box's length, leaves the box as it was: nothing to say.
                   const next = digits(k, e.target.value);
                   if (next !== parts[k]) change({ ...parts, [k]: next }, 'type');
-                }} onKeyDown={onKeyDown(k)} onPaste={onPaste} />}
+                }} onKeyDown={onKeyDown(k)} onPaste={onPaste} onBlur={() => pad(k)} />}
           </div>
         ))}
       </FieldContext.Provider>
-      <div className="srp-date-field__hint" id={hintId}>{hint}</div>
+      {replaced ? null : <div className="srp-date-field__hint" id={hintId}>{hint}</div>}
       {said ? <div className="srp-date-field__error"><Icon icon={icons.Error} className="srp-date-field__error-icon" /><span id={errorId}>{said}</span></div> : null}
+      <input ref={validity} className="srp-date-field__validity" tabIndex={-1} aria-hidden defaultValue="" disabled={disabled} readOnly={props.readOnly} form={props.form} onInvalid={onInvalid} />
       {props.name ? <input type="hidden" name={props.name} form={props.form} value={now.value} disabled={disabled} /> : null}
     </div>
   );

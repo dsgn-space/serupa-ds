@@ -191,7 +191,7 @@ function FieldRender({ ref, ...props }: FieldProps & React.RefAttributes<HTMLEle
     );
   }
   // The control can be any depth down (in a Tooltip, a wrapper component): it reads this.
-  const control: FieldControl = { id: controlId, labelId: props.label == null ? undefined : base + '-label', describedBy: described || undefined, errorMessage: errorId || undefined, required: props.required || undefined, invalid: hasError || undefined, disabled: props.disabled || undefined };
+  const control: FieldControl = { id: controlId, labelId: props.label == null ? undefined : base + '-label', describedBy: described || undefined, errorMessage: errorId || undefined, required: props.required || undefined, invalid: hasError || undefined, disabled: props.disabled || undefined, say: native.say };
   const body = <FieldContext.Provider value={control} key="body">
     <div className="srp-field__control" key="control">
       <FieldLabel value={label ? { control: controlId, label: base + '-label' } : null}>{child ? pass(child, true) : props.children}</FieldLabel>
@@ -221,6 +221,7 @@ export const Field = /* @__PURE__ */ named('Field', FieldRender);
 function useNativeError(on: boolean) {
   const say = useSettings(inputWords).labels.invalidValue, locale = useLocale();
   const [text, setText] = React.useState('');
+  const [told, tell] = React.useState('');   // what the control says itself (FieldControl.say)
   const root = React.useRef<HTMLElement | null>(null);
   const words = React.useRef({ say, locale });
   React.useInsertionEffect(function () { words.current = { say, locale }; });   // every render: the latest words, for the listeners
@@ -250,7 +251,7 @@ function useNativeError(on: boolean) {
       if (form) form.removeEventListener('reset', read);
     };
   }, [on]);
-  return { text: on ? text : '', root };
+  return { text: on ? told || text : '', say: tell, root };
 }
 function useRoot(ref: React.Ref<HTMLElement> | undefined, ownRef: React.RefObject<HTMLElement | null>) {
   return useMergedRef(ref, function (node: HTMLElement | null) { ownRef.current = node; });

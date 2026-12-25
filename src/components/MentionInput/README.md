@@ -108,7 +108,7 @@ Each is an optional override: set it on the page, a container or one MentionInpu
 | `--mention-input-listbox-radius` | `radius-surface` | The list's corners (8px). |
 | `--mention-input-option-radius` | `radius-control` | An option's corners. Unset, they nest in the list's: its radius less its padding and border (3px), following the brand and data-radius. |
 | `--mention-input-mention-radius` | `radius-inner` | The corners of the tint behind a mention. |
-| `--mention-input-listbox-max-height` | `spacing-60` | The list's height before it scrolls (240px). |
+| `--mention-input-listbox-max-height` | `spacing-72` | The list's height before it scrolls (288px: five people with a second line). |
 | `--mention-input-listbox-max-width` | `container-md` | The list's widest (448px). Longer labels wrap. |
 | `--mention-input-option-height` | `control-height-md` | An option's least height (32px). |
 | `--mention-input-listbox-padding` | `spacing-1` | Space inside the list (4px). |

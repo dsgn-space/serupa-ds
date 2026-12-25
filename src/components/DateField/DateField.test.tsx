@@ -12,7 +12,7 @@ import { DateField, type DateFieldChangeDetails } from './DateField';
 const el = (id: string) => document.getElementById(id) as HTMLElement;
 // The line under the boxes: their order and an example.
 const line = (root: Element) => root.querySelector('[id$="-hint"]')!;
-const boxes = (root: Element) => [...root.querySelectorAll<HTMLInputElement>('input:not([type=hidden])')];
+const boxes = (root: Element) => [...root.querySelectorAll<HTMLInputElement>('input:not([type=hidden], [aria-hidden])')];
 const box = (name: string) => page.getByRole('textbox', { name }).element() as HTMLInputElement;
 
 
@@ -22,12 +22,12 @@ describe('DateField', () => {
     await userEvent.type(box('Day'), 'fs');
     await userEvent.type(box('Month'), '2d');
     await userEvent.type(box('Year'), 'sd19a90x5');
-    expect([box('Day').value, box('Month').value, box('Year').value]).toEqual(['', '2', '1990']);
+    expect([box('Day').value, box('Month').value, box('Year').value]).toEqual(['', '02', '1990']);
     await userEvent.clear(box('Day'));
     pasteText(box('Day'), 'a1b');
     await userEvent.clear(box('Month'));
     await userEvent.type(box('Month'), '١٢');
-    expect([box('Day').value, box('Month').value]).toEqual(['1', '12']);
+    expect([box('Day').value, box('Month').value]).toEqual(['01', '12']);
   });
 
   test('a day, month or year that can\'t be right says so once focus leaves the date, in words, and marks only that box; not while typing', async () => {
@@ -75,6 +75,51 @@ describe('DateField', () => {
     await userEvent.type(box('Year'), '1990');
     await userEvent.click(page.getByRole('button', { name: 'Send' }));
     expect(sent).toHaveBeenCalledTimes(1);
+  });
+
+  test('in a Field: 12, 31 and no year marks the month alone, and the message takes the place of both the order line and the hint; put right, they come back', async () => {
+    await render(<SerupaProvider locale="en-GB"><form><Field label="Date of birth" hint="As on your passport"><DateField /></Field><button>Next</button></form></SerupaProvider>);
+    const group = page.getByRole('group', { name: 'Date of birth' }).element(), field = group.closest('[data-component="field"]')!;
+    const danger = color('var(--danger)');
+    const red = () => boxes(group).filter((b) => getComputedStyle(b.closest('[data-component="input"]')!).borderTopColor === danger).map((b) => b.getAttribute('aria-label'));
+    const text = () => (field as HTMLElement).innerText.split('\n').map((x) => x.trim()).filter(Boolean).slice(1).map((x) => x.replaceAll('\u00a0', ' '));
+    await userEvent.type(box('Day'), '12');
+    await userEvent.type(box('Month'), '31');
+    await userEvent.click(box('Year'));
+    // Still in the date: nothing is said or marked yet.
+    expect([red(), text()]).toEqual([[], ['Day, month, year. For example, 27 03 2007', 'As on your passport']]);
+    await userEvent.click(document.body);
+    await expect.poll(() => [red(), text()]).toEqual([['Month'], ['Month must be between 1 and 12']]);
+    // Sent, it's the same message and the same box.
+    await userEvent.click(page.getByRole('button', { name: 'Next' }));
+    await expect.poll(() => document.activeElement === box('Month')).toBe(true);
+    expect(text()).toEqual(['Month must be between 1 and 12']);
+    await userEvent.clear(box('Month'));
+    await userEvent.type(box('Month'), '3');
+    await expect.poll(() => text()).toEqual(['Enter the year']);
+    await userEvent.type(box('Year'), '2007');
+    await userEvent.click(document.body);
+    await expect.poll(() => [red(), text()]).toEqual([[], ['Day, month, year. For example, 27 03 2007', 'As on your passport']]);
+  });
+
+  test('leaving a one-digit day or month writes it in two, 1 as 01; the year, a 0 and a read-only date stay, and the app hears nothing new', async () => {
+    const seen: string[] = [];
+    await render(<><SerupaProvider locale="en-GB"><DateField id="pd" aria-label="Date" onValueChange={(v) => seen.push(v)} /><DateField id="pv" aria-label="Given" value="2007-03-05" /></SerupaProvider></>);
+    const [day, month, year] = boxes(el('pd')) as [HTMLInputElement, HTMLInputElement, HTMLInputElement];
+    await userEvent.type(day, '1');
+    expect(day.value).toBe('1');
+    await userEvent.click(month);
+    await expect.poll(() => day.value).toBe('01');
+    await userEvent.type(month, '2');
+    await userEvent.type(year, '2025');
+    const told = seen.length;
+    expect([month.value, seen.at(-1)]).toEqual(['02', '2025-02-01']);
+    await userEvent.clear(day);
+    await userEvent.type(day, '0');
+    await userEvent.click(month);
+    expect(day.value).toBe('0');
+    expect(seen.length).toBe(told + 2);
+    expect(boxes(el('pv')).map((b) => b.value)).toEqual(['05', '03', '2007']);
   });
 
   test('in a Field with its own error, the Field\'s words show and the date\'s own message doesn\'t, so nothing is said twice', async () => {
@@ -158,7 +203,7 @@ describe('DateField', () => {
     await userEvent.keyboard('/');
     expect([document.activeElement === box('Day'), box('Day').value]).toEqual([true, '']);   // nothing typed yet: stays
     await userEvent.keyboard('7/3.2007');
-    expect([box('Day').value, box('Month').value, box('Year').value, document.activeElement === box('Year')]).toEqual(['7', '3', '2007', true]);
+    expect([box('Day').value, box('Month').value, box('Year').value, document.activeElement === box('Year')]).toEqual(['07', '03', '2007', true]);
   });
 
   test('a whole date pasted into any box fills all three, in the locale\'s order or as ISO', async () => {
@@ -169,7 +214,7 @@ describe('DateField', () => {
     };
     await render(<SerupaProvider locale="en-GB"><DateField aria-label="Date" onValueChange={onValueChange} /></SerupaProvider>);
     await paste('Month', '17/08/1945');
-    expect([box('Day').value, box('Month').value, box('Year').value]).toEqual(['17', '8', '1945']);
+    expect([box('Day').value, box('Month').value, box('Year').value]).toEqual(['17', '08', '1945']);
     expect(onValueChange).toHaveBeenLastCalledWith('1945-08-17', expect.objectContaining({ reason: 'paste' }));
     await paste('Day', '2007-03-27');
     expect(onValueChange).toHaveBeenLastCalledWith('2007-03-27', expect.objectContaining({ reason: 'paste' }));
@@ -203,7 +248,7 @@ describe('DateField', () => {
       </SerupaProvider>,
     );
     const group = page.getByRole('group', { name: 'Passport expiry' });
-    await expect.element(group).toHaveAccessibleDescription(/^Day, month, year\. For example, 27.3.2007 The expiry date must include a year, for example 12 11 2031$/);
+    await expect.element(group).toHaveAccessibleDescription(/^The expiry date must include a year, for example 12 11 2031$/);
     expect(group.element().hasAttribute('aria-invalid')).toBe(false);
     expect(boxes(group.element()).map((i) => i.getAttribute('aria-invalid'))).toEqual(['true', 'true', 'true']);   // empty: all three
     await userEvent.type(box('Day'), '12');
@@ -219,7 +264,7 @@ describe('DateField', () => {
       return <><DateField aria-label="Date" value={v} onValueChange={(next) => { if (!refuse) setV(next); }} /><button onClick={() => setV('1999-12-31')}>Set</button></>;
     }
     const { rerender } = await render(<SerupaProvider locale="en-GB"><Demo /></SerupaProvider>);
-    expect([box('Day').value, box('Month').value, box('Year').value]).toEqual(['2', '1', '2000']);
+    expect([box('Day').value, box('Month').value, box('Year').value]).toEqual(['02', '01', '2000']);
     await userEvent.clear(box('Year'));
     await userEvent.type(box('Year'), '19');
     expect(box('Year').value).toBe('19');   // value is "" now, and the boxes keep what's typed
@@ -238,7 +283,7 @@ describe('DateField', () => {
     await userEvent.clear(box('Day'));
     expect(new FormData(form).get('dob')).toBe('');
     form.reset();
-    await expect.poll(() => box('Day').value).toBe('1');
+    await expect.poll(() => box('Day').value).toBe('01');
     expect(new FormData(form).get('dob')).toBe('1990-05-01');
   });
 
@@ -256,7 +301,7 @@ describe('DateField', () => {
     await userEvent.keyboard('{Backspace}7');
     const all = boxes(document.getElementById('f')!);
     expect([all.map((i) => [i.readOnly, i.disabled]), all.map((i) => i.value), document.activeElement === box('Month'), onValueChange.mock.calls.length,
-      new FormData(document.getElementById('f') as HTMLFormElement).get('dob')]).toEqual([[[true, false], [true, false], [true, false]], ['1', '5', '1990'], true, 0, '1990-05-01']);
+      new FormData(document.getElementById('f') as HTMLFormElement).get('dob')]).toEqual([[[true, false], [true, false], [true, false]], ['01', '05', '1990'], true, 0, '1990-05-01']);
   });
 
   test('in Indonesian: Tanggal, Bulan, Tahun', async () => {
@@ -283,17 +328,17 @@ describe('DateField', () => {
   test('each box says what it takes while it is empty, and a line under them says their order and an example, in the language and order it has', async () => {
     const shown = () => [...boxes(el('d')).map((b) => b.placeholder), line(el('d')).textContent.replaceAll('\u00a0', ' ')];
     const { rerender } = await render(<SerupaProvider locale="en-GB"><DateField id="d" aria-label="Date" /></SerupaProvider>);
-    expect(shown()).toEqual(['DD', 'MM', 'YYYY', 'Day, month, year. For example, 27 3 2007']);
+    expect(shown()).toEqual(['DD', 'MM', 'YYYY', 'Day, month, year. For example, 27 03 2007']);
     expect(el('d').querySelector('label')).toBe(null);   // nothing written over the boxes
     expect(getComputedStyle(boxes(el('d'))[0]!, '::placeholder').color).toBe(color('var(--fg-tertiary)'));
     const at = boxes(el('d')).map((b) => b.closest('[data-component="input"]')!.getBoundingClientRect());
     expect(at[1]!.left - at[0]!.right).toBe(8);
     await rerender(<SerupaProvider locale="en-US"><DateField id="d" aria-label="Date" /></SerupaProvider>);
-    expect(shown()).toEqual(['MM', 'DD', 'YYYY', 'Month, day, year. For example, 3 27 2007']);
+    expect(shown()).toEqual(['MM', 'DD', 'YYYY', 'Month, day, year. For example, 03 27 2007']);
     await rerender(<SerupaProvider locale="en-GB"><DateField id="d" aria-label="Date" order="mdy" /></SerupaProvider>);
-    expect(shown()).toEqual(['MM', 'DD', 'YYYY', 'Month, day, year. For example, 3 27 2007']);
+    expect(shown()).toEqual(['MM', 'DD', 'YYYY', 'Month, day, year. For example, 03 27 2007']);
     await rerender(<SerupaProvider locale="de" labels={deLabels}><DateField id="d" aria-label="Datum" /></SerupaProvider>);
-    expect(shown()).toEqual(['TT', 'MM', 'JJJJ', 'Tag, Monat, Jahr. Zum Beispiel 27 3 2007']);
+    expect(shown()).toEqual(['TT', 'MM', 'JJJJ', 'Tag, Monat, Jahr. Zum Beispiel 27 03 2007']);
     await rerender(<SerupaProvider locale="id-ID" labels={idLabels}><DateField id="d" aria-label="Tanggal" monthInput="select" /></SerupaProvider>);
     expect(line(el('d')).textContent.replaceAll('\u00a0', ' ')).toBe('Tanggal, bulan, tahun. Contoh: 27 Maret 2007');
     await expect.element(page.getByRole('group', { name: 'Tanggal' })).toHaveAccessibleDescription(/27.Maret.2007/);

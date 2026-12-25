@@ -41,7 +41,7 @@ export interface SliderProps<V extends SliderValue = SliderValue> extends Omit<R
   step?: number | undefined;
   /** How many steps PageUp, PageDown and Shift with an arrow move. Default: 10. */
   largeStep?: number | undefined;
-  /** 'sm' (4px track, 16px thumb), 'md' (6px, 20px, default) or 'lg' (8px, 24px), to sit in a form of lg fields. */
+  /** 'sm' (4px track, 16px thumb), 'md' (6px, 20px, default) or 'lg' (a thick 24px track, 28px), for a slider that is the main thing on the screen. */
   size?: 'sm' | 'md' | 'lg' | undefined;
   /** Turns the thumbs off, as a disabled native control. */
   disabled?: boolean | undefined;
@@ -59,7 +59,7 @@ export interface SliderProps<V extends SliderValue = SliderValue> extends Omit<R
   readOnly?: boolean | undefined;
   /** Accepted so Field's required doesn't reach the DOM. A slider always has a value, so it has no effect. */
   required?: boolean | undefined;
-  /** Ticks on the track: true for every step (every largeStep steps past 100 ticks), or a list of values with optional text under each. Visual only; the thumb's value is what's read out. */
+  /** Dots on the track: true for every step (every largeStep steps past 100 dots), or a list of values with optional text under each. Visual only; the thumb's value is what's read out. */
   marks?: boolean | SliderMark[] | undefined;
   /** Shows the value (formatValue's text) over a thumb while it's focused, dragged or hovered. Visual only, as aria-valuetext already says it. */
   showValue?: boolean | undefined;
@@ -173,6 +173,9 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   // the top, and min sits at the bottom.
   const vertical = props.orientation === 'vertical';
   const place = (p: number) => (vertical ? 100 - p : p);
+  // Where the fill starts or stops: at a thumb's center, or, when that is an end of the scale, on to the track's own end.
+  // At the origin its round end goes a dot's width past it, so a mark's dot there sits inside the fill.
+  const reach = (p: number, origin: boolean) => (p <= 0 ? 'calc(0px - var(--srp-slider-half))' : origin ? `calc(${p}% - var(--srp-slider-dot))` : p + '%');
   // A thumb's value: vs holds one value, or a range's two, so the fallback is never reached.
   const at = (vs: number[], i: number) => vs[i] ?? min;
   const out = (vs: number[]): SliderValue => (isRange ? [at(vs, 0), at(vs, 1)] : at(vs, 0));
@@ -209,7 +212,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   // nothing and calls no onValueCommit, as a key at the end doesn't (L8E109).
   const from = React.useRef<number[]>([]);
   const fromPoint = (x: number, y: number) => {
-    const r = root.current!.querySelector('.srp-slider__track')!.getBoundingClientRect();
+    const r = root.current!.querySelector('.srp-slider__rail')!.getBoundingClientRect();   // the thumbs' centers run along it, not to the track's ends
     let share = r.width ? (x - r.left) / r.width : 0;
     if (vertical) share = r.height ? (r.bottom - y) / r.height : 0;
     else if (isRtl(root.current!)) share = 1 - share;
@@ -278,6 +281,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   const originAt = !isRange && props.origin != null && isFinite(props.origin) ? pct(Math.min(max, Math.max(min, props.origin))) : null;
   const thumbAt = pct(at(vals, vals.length - 1));
   const lo = isRange ? pct(at(vals, 0)) : originAt != null ? Math.min(originAt, thumbAt) : 0, hi = originAt != null ? Math.max(originAt, thumbAt) : thumbAt;
+  const fromOrigin = originAt != null && lo !== hi ? originAt : null;
   const marks = markList(props.marks, min, max, step, large);
   const labelled = marks.some((m) => m.label != null && m.label !== false && m.label !== '');
   // The value chip and the mark labels center on their points, but one near an end would hang past the slider and
@@ -340,10 +344,11 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
       onKeyDown={undefined} onKeyDownCapture={onKeyDownCapture} onFocus={onFocus} onBlur={onBlur}>
       {props.inputs && isRange ? field(0) : null}
       <div className="srp-slider__track">
-        <div className="srp-slider__fill" style={{ insetInlineStart: (vertical ? 100 - hi : lo) + '%', inlineSize: hi - lo + '%' }} />
+        <div className="srp-slider__rail">
+        <div className="srp-slider__fill" style={{ insetInlineStart: reach(vertical ? 100 - hi : lo, (vertical ? hi : lo) === fromOrigin), insetInlineEnd: reach(vertical ? lo : 100 - hi, (vertical ? lo : hi) === fromOrigin) }} />
         {marks.map((m, i) => (
           <span key={i} className="srp-slider__mark" style={{ insetInlineStart: place(pct(m.value)) + '%' }} aria-hidden="true">
-            {m.value > min && m.value < max ? <span className={cn('srp-slider__tick', (pct(m.value) < lo || pct(m.value) > hi) && 'srp-slider__tick--off')} /> : null}
+            <span className={cn('srp-slider__tick', (pct(m.value) < lo || pct(m.value) > hi) && 'srp-slider__tick--off')} />
             {m.label != null && m.label !== false ? <span className="srp-slider__mark-label"><span>{m.label}</span></span> : null}
           </span>
         ))}
@@ -364,6 +369,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
             {props.showValue ? <span className="srp-slider__value" aria-hidden="true"><span>{text(v)}</span></span> : null}
           </span>
         ))}
+        </div>
       </div>
       {props.inputs ? field(vals.length - 1) : null}
     </div>

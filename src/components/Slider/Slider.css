@@ -1,49 +1,52 @@
 /* ---------------------------------------------------------------
    Slider: a rounded track (the shared light gray track, as Meter's) with the selected part in primary, and one or two
-   round thumbs (field inside, a 2px primary ring, shadow-sm) centered on their values. sm: 4px track, 16px
-   thumb; md: 6px, 20px; lg: 8px, 24px. The whole thumb-high strip takes presses. marks: 2px ticks cut into the track (none at its ends), and
-   muted text-xs labels under it, centered on their values, with room made below. showValue: the value in a small inverse
-   chip over the thumb while it's focused, hovered or dragged. Invalid: the fill and ring turn danger. Read-only: no grab cursor, and presses and keys do nothing. Disabled: faded.
+   round white thumbs (a hairline edge and a small shadow, as Switch's). The track runs the slider's whole width, and at
+   an end the thumb's edge meets the track's, so the label, the track and the hint line up. sm: 4px track, 16px thumb;
+   md: 6px, 20px; lg: 24px, 28px, a thick track the thumb stands just proud of. The whole thumb-high strip takes presses.
+   marks: a dot in the track per mark, and muted text-xs labels under it, centered on their values, with room made below.
+   showValue: the value in a small inverse chip over the thumb while it's focused, hovered or dragged. Invalid: the fill
+   and the thumb's edge turn danger. Read-only: no grab cursor, and presses and keys do nothing. Disabled: neutral grays.
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-slider {
   --srp-slider-track: var(--slider-track-height-md, var(--spacing-1\.5));
   --srp-slider-thumb: var(--slider-thumb-size-md, var(--spacing-5));
+  /* A mark's dot: 4px, or half the track where that's less (2px in sm, 3px in md). */
+  --srp-slider-dot: min(var(--slider-mark-size, var(--spacing-1)), var(--srp-slider-track) / 2);
   --srp-slider-half: calc(var(--srp-slider-thumb) / 2);
   --srp-slider-thumb-top: calc((var(--srp-slider-track) - var(--srp-slider-thumb)) / 2);
   position: relative; display: flex; align-items: center; box-sizing: border-box;
-  inline-size: var(--sizing-full); block-size: var(--srp-slider-thumb);
-  padding-block: var(--spacing-0); padding-inline: var(--srp-slider-half);
+  inline-size: var(--sizing-full); block-size: var(--srp-slider-thumb); padding: var(--spacing-0);
   /* A swipe across the page that starts on the slider scrolls the page (the browser then cancels the press, and the
      thumb goes back): only a press along the track moves it (modern web guidance, accessibility: target sizes). */
   touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: var(--cursor-interactive);
 }
 /* inputs: a number field at each end of the strip (or after it, for one thumb), as tall as a control, so the strip
    grows to fit them; the fields keep the text cursor and let text be selected. */
-.srp-slider--inputs { block-size: auto; gap: var(--slider-input-gap, var(--spacing-3)); padding-inline: var(--spacing-0); }
-.srp-slider--inputs .srp-slider__track { margin-inline: var(--srp-slider-half); }
+.srp-slider--inputs { block-size: auto; gap: var(--slider-input-gap, var(--spacing-3)); }
 .srp-slider__input { flex: none; inline-size: var(--slider-input-width, var(--spacing-20)); cursor: auto; touch-action: auto; -webkit-user-select: auto; user-select: auto; }
 .srp-slider--size-sm { --srp-slider-track: var(--slider-track-height-sm, var(--spacing-1)); --srp-slider-thumb: var(--slider-thumb-size-sm, var(--spacing-4)); }
-.srp-slider--size-lg { --srp-slider-track: var(--slider-track-height-lg, var(--spacing-2)); --srp-slider-thumb: var(--slider-thumb-size-lg, var(--spacing-6)); }
-.srp-slider__track { position: relative; flex: auto; block-size: var(--srp-slider-track); border-radius: var(--slider-radius, var(--radius-pill)); background: var(--slider-track, var(--fill)); }   /* Meter's and Progress's track: the fill and the thumb carry the 3:1 */
-.srp-slider__fill { position: absolute; inset-block: var(--spacing-0); border-radius: inherit; background: var(--slider-fill, var(--accent)); }
+.srp-slider--size-lg { --srp-slider-track: var(--slider-track-height-lg, var(--spacing-6)); --srp-slider-thumb: var(--slider-thumb-size-lg, var(--spacing-7)); }
+.srp-slider__track { position: relative; flex: auto; block-size: var(--srp-slider-track); border-radius: var(--slider-radius, var(--radius-pill)); background: var(--slider-track, var(--fill)); }   /* Meter's and Progress's track: the fill carries the 3:1 */
+/* Where the thumbs' centers go: the track less half a thumb at each end. The thumbs and marks take their places in it by
+   percent, and the fill reaches past it to the track's own end. */
+.srp-slider__rail { position: absolute; inset-block: var(--spacing-0); inset-inline: var(--srp-slider-half); }
+.srp-slider__fill { position: absolute; inset-block: var(--spacing-0); border-radius: var(--slider-radius, var(--radius-pill)); background: var(--slider-fill, var(--accent)); }
 .srp-slider__thumb {
   position: absolute; inset-block-start: var(--srp-slider-thumb-top); box-sizing: border-box; inline-size: var(--srp-slider-thumb); block-size: var(--srp-slider-thumb);
   margin-inline-start: calc(var(--spacing-0) - var(--srp-slider-half));
-  border: var(--slider-thumb-border-width, var(--border-width-2)) solid var(--slider-thumb-border, var(--accent));
+  border: var(--slider-thumb-border-width, var(--border-width-1)) solid var(--slider-thumb-border, var(--border-subtle));
   border-radius: var(--slider-radius, var(--radius-pill));
-  /* The field fill is translucent: drawn over the surface behind, so the thumb hides the track under it. */
-  background: linear-gradient(var(--slider-thumb-bg, var(--fill-quaternary)), var(--slider-thumb-bg, var(--fill-quaternary))), var(--slider-thumb-under, var(--surface-behind, var(--bg)));
+  background: var(--slider-thumb-bg, var(--white));
   box-shadow: var(--slider-thumb-shadow, var(--elevation-part));
   cursor: var(--cursor-grab); transition: scale var(--motion-change-sm) var(--ease-settle);
 }
-/* The fill's and the thumb ring's edge: the fill's own color. */
+/* The fill's edge: its own color. */
 .srp-slider:not([data-invalid], [data-disabled]) .srp-slider__fill { box-shadow: inset var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--slider-fill-edge, var(--accent)); }
-.srp-slider:not([data-invalid], [data-disabled]) .srp-slider__thumb { box-shadow: var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--border-width-1) var(--slider-fill-edge, var(--accent)), var(--slider-thumb-shadow, var(--elevation-part)); }
 .srp-slider__range {
   /* The native range over the drawn thumb: unseen and not in the way of presses, but the same box, so a screen
      reader's touch exploration finds it where the thumb is. */
-  --srp-slider-ring: var(--slider-thumb-border-width, var(--border-width-2));
+  --srp-slider-ring: var(--slider-thumb-border-width, var(--border-width-1));
   position: absolute; inset-block-start: calc(var(--spacing-0) - var(--srp-slider-ring)); inset-inline-start: calc(var(--spacing-0) - var(--srp-slider-ring));
   inline-size: var(--srp-slider-thumb); block-size: var(--srp-slider-thumb); box-sizing: border-box;
   margin: var(--spacing-0); border: none; padding: var(--spacing-0); opacity: 0; appearance: none; pointer-events: none;
@@ -54,10 +57,10 @@
   --srp-slider-labels: calc(var(--spacing-1) + var(--srp-slider-labels-h, var(--text-xs--line-height)));
   block-size: calc(var(--srp-slider-thumb) + var(--srp-slider-labels)); padding-block-end: var(--srp-slider-labels);
 }
-/* Each mark is a zero-wide point on the track; its tick and label center on it in either direction. */
-.srp-slider__mark { position: absolute; inset-block: var(--spacing-0); inline-size: var(--spacing-0); display: flex; justify-content: center; }
-.srp-slider__tick { flex: none; inline-size: var(--border-width-2); background: var(--slider-mark, var(--surface-behind, var(--bg))); }
-/* Past the fill, on the light track, a cut in the surface's color would barely show: the tick is a line in border-strong there. */
+/* Each mark is a zero-wide point on the track; its dot and label center on it in either direction. */
+.srp-slider__mark { position: absolute; inset-block: var(--spacing-0); inline-size: var(--spacing-0); display: flex; align-items: center; justify-content: center; }
+.srp-slider__tick { flex: none; inline-size: var(--srp-slider-dot); block-size: var(--srp-slider-dot); border-radius: var(--radius-pill); background: var(--slider-mark, var(--white)); }
+/* Past the fill, on the light track, a white dot would barely show: it's gray there. */
 .srp-slider__tick--off { background: var(--slider-mark-off, var(--border)); }
 .srp-slider__mark-label {
   --srp-slider-under: calc(var(--sizing-full) + var(--srp-slider-half) - var(--srp-slider-track) / 2 + var(--spacing-1));
@@ -93,8 +96,14 @@
 .srp-slider:where([data-invalid]) .srp-slider__fill { background: var(--slider-invalid, var(--danger)); }
 .srp-slider:where([data-invalid]) .srp-slider__thumb { border-color: var(--slider-invalid, var(--danger)); }
 .srp-slider:where([data-readonly]), .srp-slider:where([data-readonly]) .srp-slider__thumb { cursor: default; }
-.srp-slider:where([data-disabled]) { --slider-fill: var(--slider-text-disabled, var(--fg-tertiary)); --slider-thumb-border: var(--slider-text-disabled, var(--fg-tertiary)); --slider-track: var(--slider-fill-disabled, var(--fill-secondary)); --slider-thumb-shadow: var(--shadow-none); cursor: var(--cursor-disabled); }
-.srp-slider:where([data-disabled]) .srp-slider__thumb { cursor: var(--cursor-disabled); }
+/* Disabled: the track in the disabled fill, and the selected part the same fill once more on top. The thumb is that
+   gray made solid (the two layers over the surface behind), with no edge or shadow, so the bar doesn't show through. */
+.srp-slider:where([data-disabled]) { --srp-slider-off: var(--slider-fill-disabled, var(--fill-secondary)); --slider-track: var(--srp-slider-off); --slider-fill: var(--srp-slider-off); cursor: var(--cursor-disabled); }
+.srp-slider:where([data-disabled]) .srp-slider__fill { background: var(--srp-slider-off); }
+.srp-slider:where([data-disabled]) .srp-slider__thumb {
+  border-color: transparent; box-shadow: none; cursor: var(--cursor-disabled);
+  background: linear-gradient(var(--srp-slider-off), var(--srp-slider-off)) border-box, linear-gradient(var(--srp-slider-off), var(--srp-slider-off)) border-box, var(--slider-thumb-behind-disabled, var(--surface-behind, var(--bg)));
+}
 @media (prefers-reduced-motion: reduce) { .srp-slider__thumb, .srp-slider__value { transition: none; } }
 @media (forced-colors: active) {
   .srp-slider__track { background: CanvasText; }

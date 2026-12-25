@@ -42,8 +42,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'Η ζώνη ώρας σας',
   timeZonePlaceholder: 'Αναζήτηση πόλης ή ζώνης ώρας',
   nextMonth: 'Επόμενος μήνας',
-  month: 'Μήνας',
-  year: 'Έτος',
   previousSlide: 'Προηγούμενη διαφάνεια',
   nextSlide: 'Επόμενη διαφάνεια',
   slideOf: (slide, total) => slide + ' από ' + total,

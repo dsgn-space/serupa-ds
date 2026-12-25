@@ -71,6 +71,20 @@ describe('Patterns/Password reset', () => {
     await expect.element(page.getByLabelText('Email')).toHaveValue('ana@example.com');
   });
 
+  test('a link sent again that answers after "Use a different email" leaves the email step alone', async () => {
+    let settle = () => {};
+    const onRequest = vi.fn(() => new Promise<void>((ok) => { settle = ok; }));
+    const screen = await render(<PasswordReset start="sent" email="ana@example.com" onRequest={onRequest} />);
+    await screen.getByRole('button', { name: 'Send it again' }).click();
+    await screen.getByRole('button', { name: 'Use a different email' }).click();
+    await expect.poll(() => h1()?.textContent).toBe('Reset your password');
+    const button = screen.getByRole('button', { name: 'Send the link' }).element();
+    const busyBefore = button.getAttribute('aria-busy');
+    settle();
+    await new Promise((r) => setTimeout(r, 30));
+    expect([busyBefore, screen.container.textContent?.includes('We sent a new link')]).toEqual([null, false]);
+  });
+
   test('the new password: the account for the password manager, the rules said, a broken rule focused, then done', async () => {
     let fail = true;
     const onReset = vi.fn(() => (fail ? Promise.reject(new Error('down')) : Promise.resolve()));

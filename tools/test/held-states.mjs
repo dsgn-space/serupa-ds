@@ -15,7 +15,7 @@ const EXEMPT = {
   'Calendar .srp-calendar__day:where([data-today])': 'keeps its own text color under the pointer; the plain day has the held fill',
   'Calendar .srp-calendar__period:where([data-today])': 'keeps its own text color under the pointer; the plain month or year has the held fill',
   'Link .srp-link--neutral': 'keeps the color of the text around it under the pointer; every Link has the held underline',
-  'SegmentedControl .srp-segmented__item:where([data-selected])': 'the selected segment keeps its own text color; the plain one has the held fill',
+  'SegmentedControl .srp-segmented__item:where([data-selected])': 'the selected segment keeps its own text color; the plain one has the held text color',
   'TableOfContents .srp-toc--rail': 'the rail opens its panel under the pointer and is not pressed itself; its links have a held color',
   'Calendar .srp-calendar__day:where([data-selected])': 'the chosen day keeps its primary fill; the plain day has the held fill',
   'Calendar .srp-calendar__period:where([data-selected])': 'the chosen month or year keeps its primary fill, as the chosen day does; the plain one has the held fill',

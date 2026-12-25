@@ -46,8 +46,6 @@ export const labels: SerupaLabels = {
   timeZoneYours: 'Vaše časové pásmo',
   timeZonePlaceholder: 'Hledat město nebo časové pásmo',
   nextMonth: 'Další měsíc',
-  month: 'Měsíc',
-  year: 'Rok',
   previousSlide: 'Předchozí snímek',
   nextSlide: 'Další snímek',
   slideOf: (slide, total) => slide + ' z ' + total,

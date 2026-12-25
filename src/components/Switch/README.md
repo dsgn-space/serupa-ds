@@ -59,7 +59,7 @@ Drawn from the `LongLabel` story.
 | Off | A `fill` track (the light gray Apple uses), a white thumb at the start, with the `elevation-part` shadow and no edge, as Apple's, in every theme |
 | On | An `accent` track with no edge, the white thumb at the end |
 | Hover | `fill-secondary` laid over the track off, `accent` at 88% on |
-| Pressed | One step past hover: `fill` laid over the track off, `accent` at 76% on. The thumb stretches 4px toward the middle as one pill, and its icon hides until it's let go |
+| Pressed | The track keeps its color. The thumb stretches 4px toward the middle as one pill, and its icon hides until it's let go |
 | Focus | From the keyboard: a 2px `fg-accent` outline 2px out (`focus-ring-width`, `focus-ring-offset`), like Button. The gap is transparent, so it reads on any background, and forced-colors mode draws it too |
 | Invalid | A 2px `danger` edge around the outside of the track, on or off, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover change |
@@ -114,7 +114,6 @@ Each is an optional override: set it on the page, a container or one switch. The
 | --- | --- | --- |
 | `--switch-track` | `fill` | The track while off: Apple's light gray. |
 | `--switch-track-hover` | `fill-secondary` | The layer laid over the off track on hover: fill-secondary over its fill. |
-| `--switch-track-pressed` | `fill` | The layer laid over the off track while held down: fill over its fill, a step past hover. |
 | `--switch-track-checked` | `accent` | The track while on |
 | `--switch-thumb` | `white` | The thumb while off: white in every theme, as Apple's. |
 | `--switch-thumb-checked` | `white` | The thumb while on: white in every theme, as Apple's. |
@@ -135,8 +134,6 @@ Each is an optional override: set it on the page, a container or one switch. The
 | Token | Default | Use |
 | --- | --- | --- |
 | `--switch-fill-hover` | `0.88` | How much of the solid fill shows on hover (88% opacity), as the plan sets it: the surface shows through, so the fill lightens a little. |
-| `--switch-fill-pressed` | `0.76` | How much of the solid fill stays while held down (76%, the rest black): the fill darkens, as a pressed primary Button's does. |
-| `--switch-fill-layer-pressed` | `black` | What the solid fill is mixed with while held down (the rest past fill-pressed), so it darkens. |
 
 **Shadow**
 
@@ -170,7 +167,7 @@ Each is an optional override: set it on the page, a container or one switch. The
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--switch-press-scale` | `scale-100` | Size of the thumb while it's held down. 100%: off by default, since a press shows as the held track (track-pressed, track-checked-pressed). Set it, e.g. to `var(--scale-90)`, to add a shrink. |
+| `--switch-press-scale` | `scale-100` | Size of the thumb while it's held down. 100%: off by default, since a press shows as the stretched thumb (press-stretch). Set it, e.g. to `var(--scale-90)`, to add a shrink. |
 
 **Opacity**
 
