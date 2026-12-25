@@ -60,7 +60,7 @@ For a bank transfer, an e-wallet or a QR code, the order is placed first and pai
 
 ## What stays your app's job
 
-- **Taking the payment, and the codes.** Promo codes are checked on your server (`onApplyPromo`: resolve with the discount, reject with an Error that says why). The virtual account, the e-wallet request and the QR code come from your payment provider.
+- **The codes.** Promo codes are checked on your server (`onApplyPromo`: resolve with the discount, reject with an Error that says why). The virtual account, the e-wallet request and the QR code come from your payment provider.
 - **Taking the payment.** Use your payment provider's own card fields where it requires them (they keep card numbers off your server), its 3-D Secure step, and its own error messages, put into words a person can act on. `onPlaceOrder` gets the order; reject its promise when the payment fails.
 - **Checking the address** with a postcode lookup, and the countries you deliver to, with each country's own address fields.
 - **Prices, taxes and the order number**, from your server. The summary here adds up what it's given.

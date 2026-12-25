@@ -29,13 +29,13 @@
   - list:
     - listitem:
       - link "Home":
-        - /url: /
+        - /url: "#"
     - listitem:
       - link "Projects":
-        - /url: /projects
+        - /url: "#"
     - listitem:
       - link "Website redesign":
-        - /url: /projects/website
+        - /url: "#"
     - listitem: Settings
 
 # DontMadeUpNames
@@ -43,10 +43,10 @@
   - list:
     - listitem:
       - link "Start":
-        - /url: /
+        - /url: "#"
     - listitem:
       - link "List":
-        - /url: /projects
+        - /url: "#"
     - listitem: Back
 
 # LongLabels

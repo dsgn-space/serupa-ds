@@ -126,9 +126,17 @@ for (const group of ['patterns', 'blocks']) {
   for (const name of fs.readdirSync(root).sort()) {
     const file = path.join(root, name, `${name}.mdx`);
     if (!fs.existsSync(file)) continue;
-    const headings = [...fs.readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '').matchAll(/^## (.+?)\s*$/gm)].map((m) => m[1]);
+    const text = fs.readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '');
+    const headings = [...text.matchAll(/^## (.+?)\s*$/gm)].map((m) => m[1]);
     const when = headings.findIndex((h) => /^(When to use|Which one to use)/.test(h)), parts = headings.indexOf('What each part is for');
     t(`${group}/${name}: the page says when to use it, before what each part is for`, when >= 0 && (parts < 0 || when < parts), `headings: ${headings.join(' · ')}`);
+    const wrongPackage = /change the imports to (?!`@diki-stwn\/serupa-ds`)\S+/i.exec(text);
+    t(`${group}/${name}: "change the imports to" names the package`, !wrongPackage, `${wrongPackage?.[0]}: write \`@diki-stwn/serupa-ds\``);
+    // "that's the Billing pattern" is a link the first time, so it can't name a page there isn't: the link check above
+    // reads it. A name the page has already linked, and its own, may stand alone.
+    const unlinked = [...text.matchAll(/\b([A-Z][\w’'-]*(?: [\w’'-]+){0,5}? (?:pattern|block))\b(?!\])/g)].map((m) => m[1])
+      .filter((n) => !/^(The|This|That|One|Copy|It)\b/.test(n) && !text.includes(`[${n}](`));
+    t(`${group}/${name}: it links each pattern and block it names`, !unlinked.length, `not linked: ${unlinked.join(', ')}`);
   }
 }
 done(report('Usage guides', R));

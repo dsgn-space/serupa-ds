@@ -15,8 +15,8 @@ The page a workspace invite links to: who invited you, to what and as what, and 
 
 ## When not to use it
 
-- Not for inviting people: that's the Team members pattern.
-- Not for a friend's offer with a reward: that's the Referral pattern.
+- Not for inviting people: that's the [Team members pattern](?path=/docs/patterns-team-members--docs).
+- Not for a friend's offer with a reward: that's the [Referral pattern](?path=/docs/patterns-referral--docs).
 
 ## What each part is for
 
@@ -33,5 +33,5 @@ The page a workspace invite links to: who invited you, to what and as what, and 
 ## What stays your app's job
 
 - **Joining.** `onJoin` adds the signed-in account: reject when it can't. Check the invite again on the server, as it may have ended since the page loaded.
-- **Signing in.** Someone without an account goes to the Sign up pattern first, with the invite's address filled in, and comes back here.
+- **Signing in.** Someone without an account goes to the [Sign-up pattern](?path=/docs/patterns-sign-up--docs) first, with the invite's address filled in, and comes back here.
 - **Ending invites.** Pass `used` once someone has joined with it, and an `expires` time; seven days is common.

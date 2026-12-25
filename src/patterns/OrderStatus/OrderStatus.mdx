@@ -15,8 +15,8 @@ Where an order is after it's placed: its stage as a sentence, the steps it goes 
 
 ## When not to use it
 
-- Not for placing the order: that's the Checkout pattern, whose confirmation links here.
-- Not for a subscription's plan and invoices: that's the Billing pattern.
+- Not for placing the order: that's the [Checkout pattern](?path=/docs/patterns-checkout--docs), whose confirmation links here.
+- Not for a subscription's plan and invoices: that's the [Billing pattern](?path=/docs/patterns-billing--docs).
 
 ## What each part is for
 
@@ -47,6 +47,6 @@ An order that can still be canceled:
 - **Canceling.** `onCancel` is called once the shopper confirms: return its promise, and reject it when the order can't be canceled. Without `onCancel` there's no button.
 - **News while the page is open.** When the stage changes, pass the new `order` on a new `key`, and say the change in a toast.
 - **The day it's due, in words.** `arriving` is shown as given: write it in the reader's language and time zone ("Tuesday, March 4").
-- **Returns and help.** Link to your returns page once the order is delivered, and to the Help center pattern.
+- **Returns and help.** Link to your returns page once the order is delivered, and to the [Help center pattern](?path=/docs/patterns-help-center--docs).
 - **Who may see the order.** A link from an email opens it without signing in only if the link carries its own secret.
 - Rendering a `Toaster` once in the app.
