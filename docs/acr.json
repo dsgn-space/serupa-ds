@@ -6,8 +6,8 @@
   ],
   "product": "Serupa (serupa-ds) React components, CSS and tokens",
   "reviewed": {
-    "version": "20.0.0",
-    "date": "2026-11-28"
+    "version": "21.0.0",
+    "date": "2026-12-25"
   },
   "criteria": [
     {
@@ -105,8 +105,8 @@
       "id": "1.4.3",
       "name": "Contrast (Minimum)",
       "level": "AA",
-      "conformance": "Supports",
-      "remarks": "Text and placeholder colors meet 4.5:1 in every theme: the foundation check measures every pair in all 34 themes, brand text on its tint and on the status tints included, and axe runs on every story in the six themes with pictures and with more contrast on each change. For 17.0.0 axe also ran on every story added since 12.0.0 in all 34 themes; it found brand text on a tint at 4.3:1 to 4.4:1 in the Red, Fuchsia and Rose light themes, fixed by moving their `primary` (now `bg-brand`) to the 700 shade."
+      "conformance": "Partially Supports",
+      "remarks": "Text and placeholder colors meet 4.5:1 in every theme, with one exception: white text on the accent fill (a primary Button, a selected day, a brand Badge) in the Orange, Amber, Lime, Green, Emerald, Teal, Cyan, Sky and Pink themes is about 2:1 to 3.6:1, an accepted exception for those bright brands (Diki, 13 December 2026); more contrast (data-contrast=\"more\" or the system setting) darkens the fill and white passes 4.5:1 there. The foundation check measures every pair in all 34 themes, accent text on every surface and the status text on its tint included, and axe runs on every story in the six themes with pictures and with more contrast on each change. For 17.0.0 axe also ran on every story added since 12.0.0 in all 34 themes; it found brand text on a tint at 4.3:1 to 4.4:1 in the Red, Fuchsia and Rose light themes, fixed by moving their `primary` (now `accent`) to the 700 shade."
     },
     {
       "id": "1.4.4",
@@ -134,7 +134,7 @@
       "name": "Non-text Contrast",
       "level": "AA",
       "conformance": "Partially Supports",
-      "remarks": "Focus rings, icons that carry meaning, and the thumbs and fills of Slider, Switch, Meter and Progress meet 3:1 in every theme, checked with the text pairs. The thin edges of other controls (border: Meter and Progress track edges, Carousel dots, Stepper rings, ColorPicker swatches) are soft by design, like field borders, and more contrast brings back 3:1. Resting borders on text fields, Checkbox and Radio are soft by design (1.50:1 or more in light and 1.88:1 or more in dark), and list/menu highlight fills are subtle (about 1.10:1 in light and 1.43:1 in dark): the label, the hover fill and focus ring mark the control, and more contrast (data-contrast=\"more\" or the system setting) brings back 3:1 borders. An app that must conform without that setting sets --border to var(--zinc-500)."
+      "remarks": "Focus rings and icons that carry meaning meet 3:1 in every theme, checked with the text pairs. The accent fill (a checked Checkbox, a Switch that is on, the fills of Slider, Meter and Progress) is 3:1 on the page, a card and a recess in every theme but the light themes of Yellow, Amber, Lime, Emerald, Teal, Cyan and Sky, whose bright fills are kept with no separate edge (Diki, 12 and 13 December 2026); a Checkbox still shows its check mark and a Switch its knob's side, and more contrast brings back 3:1. The thin edges of other controls (border: Carousel dots, Stepper rings, ColorPicker swatches) are soft by design, like field borders, and more contrast brings back 3:1. Resting borders on text fields, Checkbox and Radio are soft by design (1.50:1 or more in light and 1.88:1 or more in dark), and list/menu highlight fills are subtle (about 1.10:1 in light and 1.43:1 in dark): the label, the hover fill and focus ring mark the control, and more contrast (data-contrast=\"more\" or the system setting) brings back 3:1 borders. An app that must conform without that setting sets --border to var(--zinc-500)."
     },
     {
       "id": "1.4.12",
@@ -239,7 +239,7 @@
       "name": "Focus Visible",
       "level": "AA",
       "conformance": "Supports",
-      "remarks": "Focusable controls show a 2px focus ring at 3:1 against page and field surfaces, with an outline that stays in forced colors. Menu and listbox items highlight the active option with `--bg-overlay-hover` (subtle in default themes, outlined in forced colors and strengthened with `data-contrast=\"more\"`)."
+      "remarks": "Focusable controls show a 2px focus ring at 3:1 against page and field surfaces, with an outline that stays in forced colors. Menu and listbox items highlight the active option with `--fill-secondary` (subtle in default themes, outlined in forced colors and strengthened with `data-contrast=\"more\"`)."
     },
     {
       "id": "2.4.11",
