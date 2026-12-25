@@ -3,7 +3,7 @@ import * as React from 'react';
 import { useControllable } from '../../internal/controllable';
 import { useControlSize } from '../../internal/controlSize';
 import { announce, ensureAnnouncer } from '../../internal/announce';
-import { cn, domId, omit, oneOf, SIZES } from '../../internal/cn';
+import { cn, domId, omit, oneOf, SIZES, useLatest } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { deepActive } from '../../internal/root';
 import { useAutoFocus } from '../../internal/focus';
@@ -88,7 +88,8 @@ function InlineEditRender({ ref, ...props }: InlineEditProps & React.RefAttribut
   };
   // Disabled or made read-only mid-edit, the edit ends, and says so: it doesn't come back (and take focus) when the
   // lock lifts.
-  React.useEffect(() => { if (locked && editingIn) setEditing(false); }, [locked]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const stopEditing = useLatest(() => setEditing(false));
+  React.useEffect(() => { if (locked && editingIn) stopEditing.current(); }, [locked, editingIn, stopEditing]);
   const open = () => { if (locked) return; closing.current = false; setDraft(value); setError(null); setEditing(true); };
   // Opening (by a click, a key or the editing prop) focuses the field with its text selected.
   React.useEffect(() => { if (editing && field.current) { closing.current = false; field.current.focus(); field.current.select(); } }, [editing]);
