@@ -91,7 +91,14 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
   const heading = React.useRef<HTMLHeadingElement>(null);
   const moved = React.useRef(false);
   React.useEffect(() => { if (moved.current) heading.current?.focus(); }, [step]);
-  const go = (s: PasswordResetStep) => { moved.current = true; setFailed(false); setResent({ n: 0, ok: true }); setStep(s); };
+  // Counts steps: a link sent again that answers after the step changed says nothing, and doesn't leave the next
+  // step's button busy.
+  const visit = React.useRef(0), resending = React.useRef(false);
+  const go = (s: PasswordResetStep) => {
+    moved.current = true; visit.current++;
+    if (resending.current) { resending.current = false; setBusy(false); }
+    setFailed(false); setResent({ n: 0, ok: true }); setStep(s);
+  };
   const rules = resetPasswordRules(password, email);
   // One request at a time: a second press before the first answers (before busy has drawn) sends nothing.
   const inFlight = React.useRef(false);
@@ -111,9 +118,11 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
     run(() => onRequest?.(email.trim()), () => go('sent'));
   };
   const resend = () => {
-    if (busy) return;
+    if (busy || resending.current) return;
+    resending.current = true;
     setBusy(true);
-    const done = (ok: boolean) => { setBusy(false); setResent((s) => ({ n: s.n + 1, ok })); };
+    const mine = visit.current;
+    const done = (ok: boolean) => { if (mine !== visit.current) return; resending.current = false; setBusy(false); setResent((s) => ({ n: s.n + 1, ok })); };
     void Promise.resolve().then(() => onRequest?.(email.trim())).then(() => done(true), () => done(false));
   };
   const choose = (e: React.FormEvent) => {

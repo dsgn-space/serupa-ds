@@ -107,7 +107,8 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
   if (wasLoading !== loading) { setWasLoading(loading); if (!loading) { setList(items); } }
   const [gone, setGone] = React.useState<ReadonlySet<string>>(new Set());
   const [sort, setSort] = React.useState<SavedSort>('newest');
-  const [busy, setBusy] = React.useState<string | null>(null);
+  // The items on their way to the cart: each shows it's busy until its own answer, however many are moving.
+  const [busy, setBusy] = React.useState<ReadonlySet<string>>(() => new Set());
   // What's being sent, per item: a second press before its button shows it's busy sends nothing.
   const inFlight = React.useRef(new Set<string>());
   const heading = React.useRef<HTMLHeadingElement>(null);
@@ -132,12 +133,12 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
   const move = (item: SavedItem) => {
     if (inFlight.current.has(item.id)) return;
     inFlight.current.add(item.id);
-    setBusy(item.id);
+    setBusy((b) => new Set(b).add(item.id));
     void Promise.resolve().then(() => onMoveToCart?.(item.id)).then(() => {
       focusAfter(item);
       setList((l) => l.filter((i) => i.id !== item.id));
       toast({ title: `Moved ${item.name} to your cart`, tone: 'success' });
-    }, () => toast({ title: `Couldn’t move ${item.name} to your cart. Try again.`, tone: 'danger' })).finally(() => { inFlight.current.delete(item.id); setBusy(null); });
+    }, () => toast({ title: `Couldn’t move ${item.name} to your cart. Try again.`, tone: 'danger' })).finally(() => { inFlight.current.delete(item.id); setBusy((b) => { const n = new Set(b); n.delete(item.id); return n; }); });
   };
 
   return (
@@ -184,7 +185,7 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
                           1px) out past the edge, so its hover fill still shows the whole button. */}
                       <div className={out ? 'mt-auto -ms-2 flex' : 'mt-auto flex flex-wrap gap-2'}>
                         {out ? null : (
-                          <Button variant="secondary" size="sm" loading={busy === item.id} onClick={() => move(item)} aria-label={`Move to cart: ${item.name}`}>Move to cart</Button>
+                          <Button variant="secondary" size="sm" loading={busy.has(item.id)} onClick={() => move(item)} aria-label={`Move to cart: ${item.name}`}>Move to cart</Button>
                         )}
                         <Button id={`remove-${item.id}`} variant="ghost" size="sm" className={out ? '-ms-px' : undefined} onClick={() => remove(item)} aria-label={`Remove: ${item.name}`}>Remove</Button>
                       </div>

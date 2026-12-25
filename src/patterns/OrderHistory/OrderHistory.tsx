@@ -105,7 +105,8 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
   const [q, setQ] = React.useState('');
   const [state, setState] = React.useState<OrderState | ''>('');
   const [shown, setShown] = React.useState(pageSize);
-  const [buying, setBuying] = React.useState<string | null>(null);
+  // The orders on their way to the cart: each shows it's busy until its own answer, however many are going.
+  const [buying, setBuying] = React.useState<ReadonlySet<string>>(() => new Set());
   // What's being sent, per item: a second press before its button shows it's busy sends nothing.
   const inFlight = React.useRef(new Set<string>());
   const found = matchOrders(orders, q, state);
@@ -125,11 +126,11 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
   const buyAgain = (o: PastOrder) => {
     if (inFlight.current.has(o.number)) return;
     inFlight.current.add(o.number);
-    setBuying(o.number);
+    setBuying((b) => new Set(b).add(o.number));
     void Promise.resolve().then(() => onBuyAgain?.(o.number)).then(
       () => toast({ title: `Added to your cart: ${itemWords(o.items, (k) => `${n(k)} more`)}`, tone: 'success' }),
       () => toast({ title: `Couldn’t add order ${o.number} to your cart. Try again.`, tone: 'danger' }),
-    ).finally(() => { inFlight.current.delete(o.number); setBuying(null); });
+    ).finally(() => { inFlight.current.delete(o.number); setBuying((b) => { const n = new Set(b); n.delete(o.number); return n; }); });
   };
 
   return (
@@ -179,7 +180,7 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                           <div className="flex flex-wrap items-center gap-3">
                             <Button href={o.href ?? '#'} size="sm" variant="outline" aria-label={`View order ${o.number}`}>View order</Button>
                             {o.state === 'cancelled' ? null : (
-                              <Button size="sm" variant="outline" loading={buying === o.number} aria-label={`Buy again: order ${o.number}`} onClick={() => buyAgain(o)}>Buy again</Button>
+                              <Button size="sm" variant="outline" loading={buying.has(o.number)} aria-label={`Buy again: order ${o.number}`} onClick={() => buyAgain(o)}>Buy again</Button>
                             )}
                           </div>
                         </Card>

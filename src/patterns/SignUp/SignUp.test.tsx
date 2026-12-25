@@ -204,6 +204,20 @@ describe('SignUp: one request at a time', () => {
     expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 
+  test('a new code that answers after Change email says nothing about the next address', async () => {
+    let settle = () => {};
+    const onResend = vi.fn(() => new Promise<void>((ok) => { settle = ok; }));
+    const screen = await render(<SignUp start="code" onResend={onResend} onSubmit={() => Promise.resolve()} initial={{ name: 'Ana Lima', email: 'ana@example.com', password: 'blue whales sing', terms: true }} />);
+    await screen.getByRole('button', { name: 'Send a new code' }).click();
+    await screen.getByRole('button', { name: 'Change email' }).click();
+    await userEvent.fill(screen.getByRole('textbox', { name: /Email/ }), 'budi@example.com');
+    settle();
+    await new Promise((r) => setTimeout(r, 30));
+    await screen.getByRole('button', { name: 'Create account' }).click();
+    await expect.poll(() => active().textContent).toBe('Check your email');
+    expect(screen.container.textContent).not.toContain('We sent a new code');
+  });
+
   test('two presses of Send a new code before it renders send one code', async () => {
     const onResend = vi.fn(() => new Promise<void>(() => {}));
     const screen = await render(<SignUp start="code" onResend={onResend} initial={{ email: 'ana@example.com' }} />);

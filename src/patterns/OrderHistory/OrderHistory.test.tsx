@@ -109,4 +109,17 @@ describe('OrderHistory: a second press before the first send settles sends nothi
     await new Promise((r) => setTimeout(r, 50));
     expect(onBuyAgain).toHaveBeenCalledTimes(1);
   });
+
+  test('two orders bought again at once both show they are busy until each is done', async () => {
+    const done: Record<string, () => void> = {};
+    const screen = await render(<OrderHistory orders={few} onBuyAgain={(n: string) => new Promise<void>((ok) => { done[n] = ok; })} />);
+    const one = screen.getByRole('button', { name: 'Buy again: order A-1' }).element() as HTMLButtonElement;
+    const two = screen.getByRole('button', { name: 'Buy again: order A-2' }).element() as HTMLButtonElement;
+    one.click(); two.click();
+    await new Promise((r) => setTimeout(r, 30));
+    const both = [one.getAttribute('aria-busy'), two.getAttribute('aria-busy')];
+    done['A-1']!();
+    await new Promise((r) => setTimeout(r, 30));
+    expect([both, two.getAttribute('aria-busy')]).toEqual([['true', 'true'], 'true']);
+  });
 });

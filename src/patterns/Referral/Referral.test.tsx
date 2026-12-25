@@ -108,4 +108,16 @@ describe('Referral: a second press before the first send settles sends nothing',
     await new Promise((r) => setTimeout(r, 50));
     expect(onInvite).toHaveBeenCalledTimes(1);
   });
+
+  test('addresses typed while invites send stay in the field once they go', async () => {
+    let done = () => {};
+    const screen = await render(<Referral onInvite={() => new Promise<void>((ok) => { done = ok; })} />);
+    const box = screen.getByRole('textbox', { name: /Or invite by email/ });
+    await userEvent.fill(box, 'rina@example.com');
+    await screen.getByRole('button', { name: 'Send invites' }).click();
+    await userEvent.fill(box, 'joko@example.com');
+    done();
+    await new Promise((r) => setTimeout(r, 30));
+    expect((box.element() as HTMLTextAreaElement).value).toBe('joko@example.com');
+  });
 });

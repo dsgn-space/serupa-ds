@@ -107,11 +107,13 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
     if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
     inFlight.current = true;
     setBusy(true);
+    const typed = text;
     void Promise.resolve().then(() => onInvite?.(emails)).then(() => {
       const today = new Date();
       const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
       setList((l) => [...emails.map((email) => ({ email, state: 'invited' as const, invited: iso })), ...l]);
-      setText('');
+      // What was typed while they sent isn't sent yet, so it stays.
+      setText((now) => (now === typed ? '' : now));
       toast({ title: emails.length === 1 ? `Invite sent to ${emails[0]!}` : `${formatNumber(emails.length, locale)} invites sent`, tone: 'success' });
     }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
