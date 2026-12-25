@@ -155,7 +155,6 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
   const [mapping, setMapping] = React.useState<ImportMapping>(() => guessMapping(headers));
   const [skip, setSkip] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
-  const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const [result, setResult] = React.useState<{ added: number; updated: number; skipped: number } | null>(null);
   const heading = React.useRef<HTMLHeadingElement>(null);
@@ -186,16 +185,17 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
     e.preventDefault();
     if (!fail(mappingProblems(mapping, headers))) go('check');
   };
+  const importing = React.useRef(false);   // a second press before the button shows it's busy imports nothing
   const save = (e: React.FormEvent) => {
     e.preventDefault();
+    if (importing.current) return;
     if (bad.length && !skip && fail([{ field: 'import-skip', message: `Fix the ${plural(bad.length, 'row', 'rows')} with problems in the file and choose it again, or skip them` }])) return;
-    if (inFlight.current) return;   // a second press before the button shows it's busy imports nothing more
-    inFlight.current = true;
+    importing.current = true;
     setBusy(true);
     setFailed(false);
     Promise.resolve().then(() => onImport?.(good.map((r) => r.row)))
       .then(() => { setResult({ added: good.length - updates, updated: updates, skipped: bad.length }); go('done'); }, () => setFailed(true))
-      .finally(() => { inFlight.current = false; setBusy(false); });
+      .finally(() => { importing.current = false; setBusy(false); });
   };
   const again = () => { setFile(undefined); setFiles([]); setSkip(false); setResult(null); go('upload', 'forward'); };
   const columns = [{ value: '-1', label: 'Not in the file' }, ...headers.map((h, i) => ({ value: String(i), label: h || `Column ${i + 1}` }))];

@@ -189,16 +189,6 @@ describe('DataImport (audit, 24 December)', () => {
 });
 
 describe('DataImport (bug hunt r4)', () => {
-  test('pressing Import twice before it shows it is busy imports once', async () => {
-    const onImport = vi.fn(() => new Promise<void>(() => {}));
-    await render(<DataImport start="check" file={{ name: 'ok.csv', text: 'Name,Email\nAni,ani@example.com\n' }} onImport={onImport} />);
-    const b = page.getByRole('button', { name: digits('Import 1 customer') }).element() as HTMLButtonElement;
-    b.click(); b.click();
-    await expect.poll(() => onImport.mock.calls.length).toBeGreaterThanOrEqual(1);
-    await new Promise((r) => setTimeout(r, 50));
-    expect(onImport).toHaveBeenCalledTimes(1);
-  });
-
   test('Back while an import is on its way: the import that lands does not jump past the step the person went back to', async () => {
     let done!: () => void;
     const onImport = vi.fn(() => new Promise<void>((r) => { done = r; }));

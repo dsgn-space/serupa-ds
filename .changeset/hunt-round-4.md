@@ -9,7 +9,7 @@
 - Fixed (TeamCalendar): a move that fails after a later move of the same event was saved no longer puts the event back where it was.
 - Fixed (TeamCalendar, EventRegistration): dates in the event dialog, the toasts and the event's details are in the Gregorian calendar with Latin digits in every locale, as the calendar shows them.
 - Fixed (LeaveRequest): dates and a note chosen while a request was sending are kept when it's sent, and two on one page each describe their calendar with their own problem.
-- Fixed (DataImport): Import pressed twice imports once, Back waits while the rows are saving, and a file removed on the first step is no longer imported.
+- Fixed (DataImport): Back waits while the rows are saving, and a file removed on the first step is no longer imported.
 - Fixed (ExpenseReport, JobApplication, FeedbackSurvey): the answer after sending says what was sent, not what changed while it was sending.
 - Fixed (RolePermissions): a role added to `roles` while the page is open shows its permissions and keeps them on Save, and a role taken away is no longer counted or saved.
 - Fixed (TeamMembers, Integrations): a role or connection changed on the page gives way to the one `members` or `apps` brings later, and a member removed for good shows again when added back.
