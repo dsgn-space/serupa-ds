@@ -166,6 +166,20 @@ describe('TransferList with many options', () => {
     await new Promise((r) => requestAnimationFrame(() => r(null)));
     expect([...drawn].sort()).toEqual(['All', 'Option 5']);
   });
+
+  // Each value was looked for among all the options, and each option among the values: with thousands chosen, a check
+  // took that many times longer to draw than the list's size asks for.
+  test('a check reads each option a few times, not once for every value chosen', async () => {
+    let reads = 0;
+    const counted = Array.from({ length: 2000 }, (_, i) => ({ get value() { reads++; return 'c' + i; }, label: 'Option ' + i }));
+    const chosen = Array.from({ length: 1000 }, (_, i) => 'c' + (i * 2 + 1));
+    await render(en(<TransferList aria-label="Columns" options={counted} defaultValue={chosen} />));
+    const box = document.querySelector<HTMLInputElement>('input[value="c0"]')!;
+    reads = 0;
+    box.click();
+    await expect.poll(() => box.checked).toBe(true);
+    expect(reads).toBeLessThan(counted.length * 20);
+  });
 });
 
 

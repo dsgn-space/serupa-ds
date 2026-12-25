@@ -102,4 +102,10 @@ describe('Quiz: Gemini, 24 December', () => {
     expect(screen.getByRole('button', { name: 'Check answers' }).elements()).toHaveLength(0);
     expect(document.body.textContent).not.toContain('You passed');
   });
+
+  test('a quiz of one question says one question', async () => {
+    const screen = await render(<Quiz questions={questions.slice(0, 1)} />);
+    expect(document.querySelector('main')!.textContent).toContain('1 question, no time limit.');
+    await screen.unmount();
+  });
 });

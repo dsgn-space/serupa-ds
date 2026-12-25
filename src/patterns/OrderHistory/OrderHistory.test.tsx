@@ -122,4 +122,10 @@ describe('OrderHistory: a second press before the first send settles sends nothi
     await new Promise((r) => setTimeout(r, 30));
     expect([both, two.getAttribute('aria-busy')]).toEqual([['true', 'true'], 'true']);
   });
+
+  test('one order is counted as one order', async () => {
+    const screen = await render(<OrderHistory orders={[o('A-1', 'delivered', ['Mug'])]} />);
+    expect(count()).toBe('1 order');
+    await screen.unmount();
+  });
 });

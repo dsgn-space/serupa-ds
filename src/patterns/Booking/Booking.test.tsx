@@ -24,6 +24,9 @@ describe('Patterns/Booking', () => {
     expect(stayProblem({ start: '2026-11-10', end: '2026-11-13' }, place, 'en-US')).toBe('The night of Nov 12, 2026 is already booked. Choose other dates.');
     expect(stayProblem({ start: '2026-11-10', end: '2026-11-16' }, place, 'en-US')).toBe('The nights of Nov 12 – 14, 2026 are already booked. Choose other dates.');
     expect(stayProblem({ start: '2026-11-05', end: '2026-11-06' }, place, 'en-US')).toBe('Stay at least 2 nights.');
+    // A place that takes one night says so in the singular, and counts in the page's digits.
+    expect(stayProblem({ start: '2026-11-05', end: '2026-11-05' }, { ...place, minNights: 1 }, 'en-US')).toBe('Stay at least 1 night.');
+    expect(stayProblem({ start: '2026-11-05', end: '2026-11-06' }, { ...place, minNights: 3 }, 'ar-EG')).toBe('Stay at least ٣ nights.');
     expect(stayProblem({ start: '2026-11-05', end: '2026-11-07' }, place, 'en-US')).toBeNull();
   });
 

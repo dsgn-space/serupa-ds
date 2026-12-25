@@ -71,4 +71,11 @@ describe('Patterns/Course overview', () => {
     await screen.getByRole('button', { name: 'Try again' }).click();
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
+
+  test('a module of one lesson counts it as one lesson', async () => {
+    const screen = await render(<CourseOverview modules={mods} />);
+    expect(document.querySelector('main')!.textContent).toContain('0 of 1 lesson');
+    expect(document.querySelector('main')!.textContent).not.toContain('of 1 lessons');
+    await screen.unmount();
+  });
 });

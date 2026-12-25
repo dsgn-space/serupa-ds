@@ -208,4 +208,12 @@ describe('Billing: Gemini, 25 December, AUD-001', () => {
     await expect.element(screen.getByRole('alertdialog', { name: 'Cancel Team?' })).toBeVisible();
     expect(screen.getByText('Couldn’t cancel Team. Try again.').elements()).toHaveLength(0);
   });
+
+  test('the usage counts in the page\'s digits, and a plan of one seat says seat', async () => {
+    const screen = await render(<SerupaProvider locale="ar-EG"><Billing usage={{ seats: { used: 1, limit: 1 }, storageGb: { used: 8.5, limit: 10 } }} /></SerupaProvider>);
+    const text = main().textContent ?? '';
+    expect(text).toContain('١ of ١ seat');
+    expect(text).toContain('٨٫٥ GB of ١٠ GB');
+    await screen.unmount();
+  });
 });

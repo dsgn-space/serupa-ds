@@ -119,7 +119,7 @@ export function stayProblem(stay: { start: string; end: string } | null, place: 
   // Each run of booked nights on its own ("Nov 12 and Nov 26"), so the open nights between two runs aren't named.
   const runs = bookedStays(hit).map((r) => words(locale, r.start, iso(shift(day(r.end), -1))));
   if (hit.length) return `${hit.length === 1 ? 'The night of' : 'The nights of'} ${new Intl.ListFormat(locale, { type: 'conjunction' }).format(runs)} ${hit.length === 1 ? 'is' : 'are'} already booked. Choose other dates.`;
-  if (nightsBetween(stay.start, stay.end) < place.minNights) return `Stay at least ${place.minNights} nights.`;
+  if (nightsBetween(stay.start, stay.end) < place.minNights) return `Stay at least ${formatNumber(place.minNights, locale)} ${place.minNights === 1 ? 'night' : 'nights'}.`;
   return null;
 }
 

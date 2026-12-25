@@ -144,7 +144,7 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
             {filtered ? <Button variant="outline" onClick={() => { setQuery(''); setCategory(''); }}>Clear filters</Button> : null}
           </div>
           <p role="status" id="tx-shown" className="m-0 pt-4 text-sm text-fg-secondary">
-            {filtered ? `Showing ${formatNumber(shown.length, locale)} of ${formatNumber(ofMonth.length, locale)} transactions` : `${formatNumber(ofMonth.length, locale)} transactions`} in {name}
+            {filtered ? `Showing ${formatNumber(shown.length, locale)} of ${formatNumber(ofMonth.length, locale)} ${ofMonth.length === 1 ? 'transaction' : 'transactions'}` : `${formatNumber(ofMonth.length, locale)} ${ofMonth.length === 1 ? 'transaction' : 'transactions'}`} in {name}
           </p>
           <div className="pt-3">
             {shown.length ? (

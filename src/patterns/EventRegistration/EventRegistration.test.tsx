@@ -125,4 +125,9 @@ describe('EventRegistration: Gemini, 24 December, AUD-003', () => {
     await expect.poll(() => document.body.textContent).toContain('Choose a ticket.');
     expect(onRegister).not.toHaveBeenCalled();
   });
+
+  test('with one place left, the count asks for one ticket', () => {
+    expect(registrationProblems({ ...good, count: 2 }, 1).count).toBe('Choose 1 ticket.');
+    expect(registrationProblems({ ...good, count: 9 }, 4).count).toBe('Choose from 1 to 4 tickets.');
+  });
 });

@@ -124,4 +124,10 @@ describe('Transactions printed', () => {
       expect(frame.scrollWidth - frame.clientWidth).toBeLessThanOrEqual(1);
     } finally { document.body.style.padding = ''; await page.viewport(900, 700); }
   });
+
+  test('a month of one transaction counts it as one', async () => {
+    const screen = await render(<Transactions transactions={[t('1', '2026-11-03', 'Coffee', 'Food', -4)]} />);
+    expect(norm(document.getElementById('tx-shown')!.textContent)).toMatch(/^1 transaction in /);
+    await screen.unmount();
+  });
 });
