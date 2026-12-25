@@ -69,7 +69,7 @@ It takes its parent's height and scrolls its items when they don't fit, so give 
 ## Accessibility
 
 - It's a `<nav>` landmark with lists of links; section titles name their lists.
-- The current page has `aria-current="page"`, a shaded background and, when more contrast is asked for, a 2px bar at its start. Hover shades an item (`fill-secondary`, zinc-100 in light, like the current page) but never draws the bar; the current page itself darkens one step under the pointer. A group holding it is text-colored, so the trail stays visible when it's closed.
+- The current page has `aria-current="page"`, a shaded background and, when more contrast is asked for, a 2px bar at its start. Hover shades an item (`fill-secondary`, like the current page) but never draws the bar; the current page itself darkens one step under the pointer. A group holding it is text-colored, so the trail stays visible when it's closed.
 - A group is a button with `aria-expanded` and `aria-controls`. A closed group's items are `hidden="until-found"`: find-in-page still finds them, and a match opens the group.
 - A label too long for the sidebar ends in an ellipsis and shows in full in a tooltip on hover and on the item's keyboard focus, while screen readers read it whole from the item.
 - Collapsed, each label stays in the page for screen readers and shows as a tooltip on hover and focus, on a group's button too. Use a string `label` so the tooltip can show it.
@@ -105,7 +105,7 @@ It takes its parent's height and scrolls its items when they don't fit, so give 
 | --- | --- | --- | --- |
 | `label` | node | required | The item's text |
 | `icon` | an icon name or element | none | A 20px icon; top-level items need one to show when collapsed |
-| `current` | boolean | `false` | The current page: shaded, with a bar in the primary color and `aria-current="page"` |
+| `current` | boolean | `false` | The current page: shaded, with `aria-current="page"` (and a 2px `fg` bar with more contrast) |
 | `badge` | node | none | At the end, such as a count Badge. Collapsed, a dot on the icon shows there is one, and screen readers still read the badge |
 | `children` | SidebarItems | none | Makes it a group: a button that shows and hides them. They unfold and fold with the chevron, as an Accordion panel does (only a fade under reduced motion); opened or closed from the keyboard, they show and hide at once |
 | `defaultOpen` | boolean | open when a child is active | Whether a group starts open |
@@ -130,7 +130,7 @@ Each is an optional override: set it on the page, a container or one sidebar. Th
 | `--sidebar-item-text-hover` | `fg` | An item on hover. |
 | `--sidebar-item-text-active` | `fg-accent` | The current page's item: fg-accent, as BottomNav's current item. |
 | `--sidebar-dot` | `fg-accent` | Collapsed: the dot on an item's icon when it has a badge (3:1 on bg and on the current page's highlight). |
-| `--sidebar-item-bg-hover` | `fill-secondary` | An item's background on hover: zinc-100 in light themes, as the current page's, so the shade shows on a white sidebar. Only the current page draws the bar, with more contrast. |
+| `--sidebar-item-bg-hover` | `fill-secondary` | An item's background on hover, as the current page's, so the shade shows on a white sidebar. Only the current page draws the bar, with more contrast. |
 | `--sidebar-item-bg-pressed` | `fill` | An item's background while it's pressed, one step past hover. |
 | `--sidebar-item-bg-active` | `accent-subtle` | The current page's item background: the accent tint, as every other selection. |
 | `--sidebar-item-indicator` | `fg` | The 2px bar at the start of the current page's item, which hover never draws. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |

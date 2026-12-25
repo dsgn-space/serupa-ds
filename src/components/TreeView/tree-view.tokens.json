@@ -25,7 +25,7 @@
       "item-bg-hover": {
         "$type": "color",
         "$value": "{color.fill-secondary}",
-        "$description": "A row's background on hover: zinc-100 in light, like the selected row's.",
+        "$description": "A row's background on hover, like the selected row's.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--tree-view-item-bg-hover"

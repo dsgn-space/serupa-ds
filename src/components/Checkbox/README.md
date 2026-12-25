@@ -120,7 +120,7 @@ Drawn from the `LongLabel` story.
 | --- | --- | --- | --- |
 | `id` | string | none | Goes to the native `<input type="checkbox">` (not the wrapper), so a `<label htmlFor>` or a Field can point at it. |
 | `children` | node | | The label. Without one, give the checkbox an `aria-label` |
-| `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | A 14px box with `text-xs`, 16px with `text-sm`, 20px with `text-base` |
+| `size` | `'sm'` \| `'md'` \| `'lg'` | a `SerupaProvider`'s, or `'md'` | A 14px box with `text-xs`, 16px with `text-sm`, 20px with `text-base` |
 | `description` | node | | A muted second line under the label, linked with `aria-describedby` (and kept out of the name) |
 | `indeterminate` | boolean | `false` | A dash, announced as "mixed". Set it from your state: a click clears it natively, and the next render puts it back if the prop is still true |
 | `invalid` | boolean | `false` | A danger border (while unchecked) and focus ring, and `aria-invalid` |

@@ -65,7 +65,7 @@ function ProgressRender({ ref, ...props }: ProgressProps & React.RefAttributes<H
   const sds = useSettings(ownWords);
   const done = known && value >= max;
   const was = React.useRef(done);
-  const name = typeof props.label === 'string' ? props.label : typeof rest['aria-label'] === 'string' ? rest['aria-label'] : '';
+  const name = typeof props.label === 'string' || typeof props.label === 'number' ? String(props.label) : typeof rest['aria-label'] === 'string' ? rest['aria-label'] : '';
   const words = props.announceComplete ? (typeof props.announceComplete === 'string' ? props.announceComplete : sds.labels.progressComplete(name)) : '';
   const finish = useLatest({ words, onComplete: props.onComplete });
   const speaks = !!props.announceComplete;
@@ -97,15 +97,17 @@ function ProgressRender({ ref, ...props }: ProgressProps & React.RefAttributes<H
       <div {...rest} {...aria} {...data} ref={(n) => { restyle(n); nameRef(n); }} className={cls}>
         <svg className="srp-progress__ring" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden focusable="false">
           <circle className="srp-progress__track" cx={12} cy={12} r={10.5} pathLength={100} strokeDasharray={Math.max(0, 100 - done - 2 * RING_GAP) + ' 100'} strokeDashoffset={-(done + RING_GAP)} />
-          <circle className="srp-progress__arc srp-progress__arc--edge" cx={12} cy={12} r={10.5} pathLength={100} strokeDasharray={done + ' 100'} />
-          <circle className="srp-progress__arc" cx={12} cy={12} r={10.5} pathLength={100} strokeDasharray={done + ' 100'} />
+          {/* At 0 the arc is hidden: its round caps would still paint a dot at the top. */}
+          <circle className="srp-progress__arc srp-progress__arc--edge" cx={12} cy={12} r={10.5} pathLength={100} strokeDasharray={done + ' 100'} visibility={done > 0 ? undefined : 'hidden'} />
+          <circle className="srp-progress__arc" cx={12} cy={12} r={10.5} pathLength={100} strokeDasharray={done + ' 100'} visibility={done > 0 ? undefined : 'hidden'} />
         </svg>
         {showValue && size !== 'sm' ? <span className="srp-progress__value" aria-hidden>{text}</span> : null}
         {nameless && !ringText ? <span id={base + '-label'} hidden>{props.label}</span> : null}
       </div>
     );
   }
-  const outer = omit(rest, { 'aria-label': 1, 'aria-labelledby': 1 } as const);
+  // What names and describes it goes on the progressbar, not the box around it and its label.
+  const outer = omit(rest, { 'aria-label': 1, 'aria-labelledby': 1, 'aria-describedby': 1 } as const);
   return (
     <div {...outer} {...data} ref={restyle} className={cls}>
       {hasLabel || showValue ? (
@@ -114,7 +116,7 @@ function ProgressRender({ ref, ...props }: ProgressProps & React.RefAttributes<H
           {showValue ? <span className="srp-progress__value" aria-hidden>{text}</span> : null}
         </div>
       ) : null}
-      <div {...aria} ref={nameRef} className="srp-progress__track" aria-label={rest['aria-label']} aria-labelledby={rest['aria-labelledby'] || aria['aria-labelledby']}>
+      <div {...aria} ref={nameRef} className="srp-progress__track" aria-label={rest['aria-label']} aria-labelledby={rest['aria-labelledby'] || aria['aria-labelledby']} aria-describedby={rest['aria-describedby']}>
         <div className="srp-progress__fill" style={known ? { '--srp-progress-rest': +((1 - share) * 100).toFixed(4) + '%' } as React.CSSProperties : undefined} />
       </div>
     </div>

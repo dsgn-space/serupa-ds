@@ -134,16 +134,20 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
   // A card that runs out before the next payment ("2026-11" before a renewal on "2026-12-01") fails on that day.
   const runsOut = !cancelled && method?.kind === 'card' && method.expires < plan.renews.slice(0, 7);
 
-  const ask = (open: boolean) => { setAsking(open); if (!open) setFailed(false); };
+  // Each opening is a round: a cancel that fails after its dialog closed says nothing in the next one. One that
+  // goes through still cancels, as the server did.
+  const round = React.useRef(0);
+  const ask = (open: boolean) => { round.current++; setAsking(open); setFailed(false); };
   // A cancel that fails, by rejecting or by throwing, keeps the dialog open and says so. The promise goes back to
   // the button, which shows it's busy while it runs.
   const cancel = () => {
     setFailed(false);
+    const mine = round.current;
     return Promise.resolve().then(() => onCancel?.()).then(() => {
       setCancelled(true);
       setAsking(false);
       toast({ title: `Canceled. ${plan.name} stays active until ${date(plan.renews)}.` });
-    }, () => setFailed(true));
+    }, () => { if (mine === round.current) setFailed(true); });
   };
   const [busy, setBusy] = React.useState(false);
   const inFlight = React.useRef(false);

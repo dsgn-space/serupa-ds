@@ -248,3 +248,34 @@ describe('Lightbox: quick presses', () => {
     expect(seen).toEqual([1, 2]);
   });
 });
+
+describe('Lightbox: Gemini, 25 December', () => {
+  test('BUG-004: an aria-describedby you give is added to the count, not in place of it', async () => {
+    await render(<><p id="g-lb-extra">Press Escape to close.</p><Lightbox items={PHOTOS} defaultOpen aria-describedby="g-lb-extra" /></>, { wrapper: EnUS });
+    const ids = (dialog().getAttribute('aria-describedby') || '').split(/\s+/);
+    expect([ids.length, ids[0], document.getElementById(ids[1]!)?.textContent]).toEqual([2, 'g-lb-extra', '1 of 3']);
+  });
+
+  test('BUG-005: the pictures coming down to one while Next image has focus moves it to the close button', async () => {
+    const { rerender } = await render(<Lightbox items={PHOTOS} defaultOpen />, { wrapper: EnUS });
+    (next().element() as HTMLElement).focus();
+    await rerender(<Lightbox items={[PHOTOS[0]!]} defaultOpen />);
+    await expect.poll(() => next().elements().length).toBe(0);
+    await expect.poll(() => document.activeElement).toBe(page.getByRole('button', { name: 'Close' }).element());
+  });
+
+  test('BUG-008: an empty caption draws no empty caption', async () => {
+    await render(<Lightbox items={[{ ...PHOTOS[0]!, caption: '' }]} defaultOpen />, { wrapper: EnUS });
+    await expect.poll(() => !!dialog()?.open).toBe(true);
+    expect(dialog().querySelector('figcaption')).toBeNull();
+  });
+
+  test('BUG-009: Shift+→ is left to the page (it selects text), not a turn of the page', async () => {
+    await render(<Lightbox items={PHOTOS} defaultOpen />, { wrapper: EnUS });
+    await expect.poll(() => title()).toBe(PHOTOS[0]!.alt);
+    await userEvent.keyboard('{Shift>}{ArrowRight}{/Shift}');
+    expect(title()).toBe(PHOTOS[0]!.alt);
+    await userEvent.keyboard('{ArrowRight}');
+    await expect.poll(() => title()).toBe(PHOTOS[1]!.alt);
+  });
+});

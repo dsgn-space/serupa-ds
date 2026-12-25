@@ -94,7 +94,14 @@ function InlineEditRender({ ref, ...props }: InlineEditProps & React.RefAttribut
   // Opening (by a click, a key or the editing prop) focuses the field with its text selected.
   React.useEffect(() => { if (editing && field.current) { closing.current = false; field.current.focus(); field.current.select(); } }, [editing]);
   useAutoFocus(props.autoFocus, () => field.current || view.current);
-  React.useEffect(() => { if (!editing && refocus.current) { refocus.current = false; if (view.current) view.current.focus(); } }, [editing]);
+  // Closed by a key, focus goes back to the button, unless it went somewhere else meanwhile (the editing prop closed it
+  // later, after someone moved on).
+  React.useEffect(() => {
+    if (editing || !refocus.current) return;
+    refocus.current = false;
+    const a = deepActive();
+    if (view.current && (!a || a === document.body)) view.current.focus();
+  }, [editing]);
 
   // An async validate: each save, edit or cancel bumps check, so only the latest check's answer counts.
   const check = React.useRef(0);
@@ -112,11 +119,15 @@ function InlineEditRender({ ref, ...props }: InlineEditProps & React.RefAttribut
     }
     setError(null); setEditing(false);
   };
+  // The text a check is running on: Enter again on the same text waits for that answer rather than asking again.
+  const checkingText = React.useRef<string | null>(null);
   const save = (keyboard: boolean) => {
+    if (checking && checkingText.current === draft) return;
     const mine = ++check.current, text = draft;
     const problem = props.validate ? props.validate(text) : null;
     if (!isThenable(problem)) { setChecking(false); finish(problem, text, keyboard); return; }
     setChecking(true);
+    checkingText.current = text;
     // A rejected check keeps the field open without a message: return one to say what went wrong.
     // Focus goes back to the button only if it's still in the field (or nowhere) when the check settles: someone who
     // tabbed away while it ran stays where they went.

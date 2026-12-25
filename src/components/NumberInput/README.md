@@ -89,7 +89,7 @@ Drawn from the `Controlled` story.
 
 ## Props
 
-Every Input prop works (`size`, `invalid`, `startIcon`, `prefix`, `suffix`, `placeholder`, `disabled`, `readOnly`…), except `type` and `endIcon`. A `suffix` such as "kg" or "%" sits before the steppers.
+Every Input prop works (`size`, `invalid`, `startIcon`, `prefix`, `suffix`, `placeholder`, `disabled`, `readOnly`…), except `type`, `actions`, `showCount` and `endIcon`; `value`, `defaultValue`, `min`, `max` and `step` are its own, below. A `suffix` such as "kg" or "%" sits before the steppers.
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ Every Input prop works (`size`, `invalid`, `startIcon`, `prefix`, `suffix`, `pla
 | `defaultValue` | `number \| null` | | Uncontrolled. |
 | `onValueChange` | `(value: number \| null) => void` | | As people type (numbers within range), on blur (clamped), and from the keys and buttons. |
 | `min`, `max` | `number` | | Limits. The field snaps into them when it loses focus. |
-| `onInvalidInput` | `(text: string, reason: 'range' \| 'unreadable') => void` | | When typed text isn't kept as it is: a number brought back within `min`..`max`, or text that isn't a number. The same words show under the field (`.srp-input-rejected`, read with it) until the text changes. |
+| `onInvalidInput` | `(text: string, reason: 'range' \| 'unreadable') => void` | | When typed text isn't kept as it is: a number brought back within `min`..`max`, or text that isn't a number. For text that isn't a number, the same words show under the field (`.srp-input-rejected`, read with it) until the text changes; a number out of range is only brought back, so say why in your own words if it needs saying. |
 | `step` | `number` | `1` | How much the arrows and buttons change it. Its decimals set how many the value keeps. |
 | `largeStep` | `number` | `10` | Steps moved by PageUp, PageDown and Shift with an arrow. |
 | `steppers` | `boolean` | `true` | The − and + buttons. |
@@ -106,7 +106,7 @@ Every Input prop works (`size`, `invalid`, `startIcon`, `prefix`, `suffix`, `pla
 | `locale` | `string` | the nearest `SerupaProvider`'s, else the browser's | Whose decimal and group marks are read and written: `1.500,25` in `id-ID`, `1,500.25` in `en-US`. When it differs from the provider's, the field carries `lang`. |
 | `currency` | `string` | | An ISO 4217 code: shows the amount as money and keeps its decimals. Short for `formatOptions={{ style: 'currency', currency }}`; `formatOptions` still wins. |
 | `minorUnits` | `boolean` | `false` | With `currency`: the value props and `onValueChange` are whole minor units (cents). `aria-valuenow` stays in the currency's units. |
-| `formatOptions` | `Intl.NumberFormatOptions` | no grouping | How the number is shown: `{ style: 'currency', currency: 'IDR' }`, `{ useGrouping: true }`, `{ style: 'percent' }` (the value is the fraction, so 0.15 shows 15%; it keeps the decimals the format shows and steps one percent unless `step` says otherwise), `{ style: 'unit', unit: 'kilometer' }` (set `step` for decimals: with the default step of 1, 2.5 km is 3 km), or `currencySign: 'accounting'` (a negative in parentheses, read back as negative). `notation: 'compact'` is for showing only: a typed "1.5K" reads as 1.5. Sets `aria-valuetext` too. |
+| `formatOptions` | `Intl.NumberFormatOptions` | no grouping | How the number is shown: `{ style: 'currency', currency: 'IDR' }`, `{ useGrouping: true }`, `{ style: 'percent' }` (the value is the fraction, so 0.15 shows 15%; it keeps the decimals the format shows and steps one percent unless `step` says otherwise), `{ style: 'unit', unit: 'kilometer' }` (set `step` for decimals: with the default step of 1, 2.5 km is 3 km), or `currencySign: 'accounting'` (a negative in parentheses, read back as negative). `notation: 'compact'` reads its own text back: 1500 shows "1.5K", and a typed "1.5K" is 1500. Sets `aria-valuetext` too. |
 | `numberingSystem` | string | the locale's | The digits the value is written in: `"latn"` for Latin, `"arab"` for Arabic-Indic. Typed digits are read in any script either way |
 
 `className` and `style` go to the box; `ref` and every other prop go to the `<input>`.

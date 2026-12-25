@@ -417,3 +417,37 @@ describe('bug hunt s5 (controlled editing)', () => {
     expect(saved).toEqual(['Apollo', 'Gemini']);
   });
 });
+
+describe('InlineEdit: Gemini, 25 December', () => {
+  const box = (id: string) => document.getElementById(id) as HTMLDivElement;
+  const view = (id: string) => box(id).querySelector(':scope > :is(button, span):first-child') as HTMLElement;
+  const input = (id: string) => box(id).querySelector<HTMLInputElement>('input');
+
+  test('BUG-002: Enter again while a check of the same text runs asks validate once', async () => {
+    const calls: string[] = [];
+    let answer!: (v: React.ReactNode) => void;
+    const validate = (v: string) => { calls.push(v); return new Promise<React.ReactNode>((r) => { answer = r; }); };
+    await render(<SerupaProvider locale="en-US"><InlineEdit id="g-ie1" label="Name" defaultValue="Atlas" validate={validate} /></SerupaProvider>);
+    await userEvent.click(view('g-ie1'));
+    await expect.poll(() => input('g-ie1')).not.toBeNull();
+    await userEvent.fill(input('g-ie1')!, 'Apollo');
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => input('g-ie1')?.getAttribute('aria-busy')).toBe('true');
+    await userEvent.keyboard('{Enter}');
+    answer(null);
+    await expect.poll(() => input('g-ie1')).toBeNull();
+    expect(calls).toEqual(['Apollo']);
+  });
+
+  test('BUG-003: closed later by the editing prop, it leaves focus where someone went', async () => {
+    const ui = (editing: boolean) => <SerupaProvider locale="en-US"><InlineEdit id="g-ie2" label="Name" defaultValue="Atlas" editing={editing} onEditingChange={() => {}} /><button id="g-ie2-other">Other</button></SerupaProvider>;
+    const { rerender } = await render(ui(true));
+    await expect.poll(() => input('g-ie2')).not.toBeNull();
+    await userEvent.keyboard('{Enter}');
+    const other = document.getElementById('g-ie2-other')!;
+    other.focus();
+    await rerender(ui(false));
+    await expect.poll(() => input('g-ie2')).toBeNull();
+    expect(document.activeElement).toBe(other);
+  });
+});

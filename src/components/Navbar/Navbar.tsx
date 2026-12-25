@@ -41,7 +41,7 @@ export interface NavbarProps extends React.HTMLAttributes<HTMLElement> {
 
 /** NavbarLink's own props, beside those of the element it renders. */
 export interface NavbarLinkOwnProps {
-  /** The current page: shaded, with a bar in the primary color and aria-current="page". Default: false. */
+  /** The current page: shaded, with aria-current="page" (and a 2px fg bar with more contrast). Default: false. */
   current?: boolean | undefined;
 }
 
@@ -70,7 +70,7 @@ export interface NavbarMenuGroupProps extends Omit<React.HTMLAttributes<HTMLDivE
 }
 /** NavbarMenuLink's own props, beside those of the element it renders. */
 export interface NavbarMenuLinkOwnProps {
-  /** The current page: shaded, with a bar in the primary color and aria-current="page". Default: false. */
+  /** The current page: shaded, with aria-current="page" (and a 2px fg bar with more contrast). Default: false. */
   current?: boolean | undefined;
   /** A line under the link's text saying what's there; read after its name, as its description. */
   description?: React.ReactNode | undefined;

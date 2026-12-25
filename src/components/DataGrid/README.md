@@ -26,7 +26,7 @@ import { DataGrid } from "@diki-stwn/serupa-ds";
 ## When not to use
 
 - Rows to read, sort, select and act on: use a [Table](../Table/README.md). Its rows and buttons work like the rest of the page; a grid's arrow keys are one more thing to learn.
-- A form for one record: use [Field](../Field/README.md)s.
+- A form for one record: use [Fields](../Field/README.md).
 - Thousands of rows: use a [Table](../Table/README.md) with `TableVirtualBody`; DataGrid draws every row. Moving the active cell or the selection redraws only the rows that change, so the keys keep up in a few hundred rows.
 
 ## Anatomy
@@ -99,13 +99,13 @@ The grid keeps its header row in every state, so the page doesn't move and peopl
 | `columns` | `DataGridColumn<R>[]` | | `{ key, header, editable?, align?, width?, format? }`; `key` is one of the rows' fields. |
 | `rows` | `R[]` | | The data, each with an id. Its type types the columns. |
 | `rowKey` | `string` | `"id"` | The field that holds a row's id. |
-| `onRowsChange` | `(rows: DataGridRow[], details: { changes: DataGridCellChange[] }) => void` | | The new rows, and `{ rowId, column, value }` for each cell changed. Without it, nothing edits. |
+| `onRowsChange` | `(rows: R[], details: DataGridRowsChangeDetails) => void` | | The new rows, and `{ rowId, column, value }` for each cell changed. Without it, nothing edits. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The cells' padding; `lg` also sets 16px text, for rows at least 44px tall. |
 | `stickyHeader` | `boolean` | `false` | Keeps the header row in view while the grid scrolls in a frame with a height. |
 | `containerProps` | `HTMLAttributes<HTMLDivElement>` | | Props for the scrolling frame, such as a `maxHeight` for `stickyHeader`. |
 | `loading` | `boolean` | `false` | Rows are loading: sets `aria-busy`, and with no rows shows placeholders. |
 | `loadingRows` | `number` | `3` | How many placeholder rows. |
-| `loadingLabel` | `string` | `"Loading"` | Said once as the placeholders appear. |
+| `loadingLabel` | `string` | `"Loading…"` | Said once as the placeholders appear. |
 | `message` | `ReactNode` | | Shown across every column when there are no rows and it isn't loading: an EmptyState or an Alert. |
 
 `className` and `containerProps` go to the frame; `ref`, `aria-*` and other props go to the `<table>`.

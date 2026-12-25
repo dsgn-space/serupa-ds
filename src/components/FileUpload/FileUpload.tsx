@@ -54,7 +54,7 @@ export interface FileUploadProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   disabled?: boolean | undefined;
   /** A danger outline on the drop area, and aria-invalid on the native input; the choose button is described by the error (a button supports neither aria-invalid nor aria-errormessage). In a Field with an error, it's set for you. */
   invalid?: boolean | undefined;
-  /** Required for the form's check (on the native input) and aria-required on the choose button. In a required Field, aria-required is set for you. */
+  /** Required for the form's check (on the native input), and a hidden "Required" describing the choose button (a button can't carry aria-required). In a required Field, it's set for you. */
   required?: boolean | undefined;
   /** The chosen files are shown and submitted, but can't be changed: the choose button stays focusable (aria-disabled) and doesn't open the picker, dropped files are ignored and there are no remove buttons. */
   readOnly?: boolean | undefined;

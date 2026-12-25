@@ -152,7 +152,7 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
       setSecret(s);
       // The form's button is gone: Copy, the one thing to do now, takes focus.
       requestAnimationFrame(() => document.getElementById('key-copy')?.focus());
-    }, () => setCreateFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
+    }, () => { if (mine === opened.current) setCreateFailed(true); }).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
   // Revoking: asks first, since whatever uses the key stops working at once.
@@ -161,7 +161,10 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
   const [revokeBusy, setRevokeBusy] = React.useState(false);
   const revokeInFlight = React.useRef(false);
   // Opening the dialog forgets where the last revoke sent focus, so Keep it goes back to this key's Revoke.
-  const askRevoke = (k: ApiKey | null) => { if (k) afterRevoke.current = null; setRevoking(k); setRevokeFailed(false); };
+  // Each opening is a round: a revoke that answers after its dialog closed still takes the key away, but leaves the
+  // dialog open now (another key's) as it is.
+  const revokeRound = React.useRef(0);
+  const askRevoke = (k: ApiKey | null) => { revokeRound.current++; if (k) afterRevoke.current = null; setRevoking(k); setRevokeFailed(false); };
   const revoke = () => {
     const k = revoking;
     if (!k) return;
@@ -169,13 +172,15 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
     revokeInFlight.current = true;
     setRevokeBusy(true);
     setRevokeFailed(false);
+    const mine = revokeRound.current;
     void Promise.resolve().then(() => onRevoke?.(k.id)).then(() => {
+      setGone((g) => new Set(g).add(k.id));
+      toast({ title: `Revoked ${k.name}`, tone: 'success' });
+      if (mine !== revokeRound.current) return;
       const at = shown.indexOf(k), next = shown[at + 1] ?? shown[at - 1];
       afterRevoke.current = next ? document.getElementById(`revoke-${next.id}`) : listHeading.current;
-      setGone((g) => new Set(g).add(k.id));
       setRevoking(null);
-      toast({ title: `Revoked ${k.name}`, tone: 'success' });
-    }, () => setRevokeFailed(true)).finally(() => { revokeInFlight.current = false; setRevokeBusy(false); });
+    }, () => { if (mine === revokeRound.current) setRevokeFailed(true); }).finally(() => { revokeInFlight.current = false; setRevokeBusy(false); });
   };
 
   const date = (t: number | string) => <FormattedDate value={t} />;

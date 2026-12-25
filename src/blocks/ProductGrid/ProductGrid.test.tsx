@@ -134,3 +134,16 @@ describe('Blocks/Product grid', () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('ProductGrid: Gemini, 25 December', () => {
+  test('BUG-006: a saving under 1% shows the old price and no "0% off"', async () => {
+    await render(grid({ products: [{ id: 'tiny', name: 'Tiny sale', href: '/p/t', image: PIC, price: 99.5, was: 100 }] }));
+    expect(text('Tiny sale')).toContain('Was');
+    expect(text('Tiny sale')).not.toContain('off');
+  });
+
+  test('BUG-007: the saving is in the locale\'s digits, and a label of its own gets them too', async () => {
+    await render(<SerupaProvider locale="ar-EG"><ProductGrid products={products} currency="USD" onAddToCart={() => {}} labels={{ off: (_n, f) => `-${f}%` }} /></SerupaProvider>);
+    expect(text('Oxford shirt')).toContain('-٢٠%');
+  });
+});

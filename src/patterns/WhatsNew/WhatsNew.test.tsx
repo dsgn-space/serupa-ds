@@ -68,3 +68,33 @@ describe('Patterns/What’s new', () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('WhatsNew: Gemini, 25 December', () => {
+  const months = () => document.querySelectorAll('main h2').length;
+
+  test('BUG-007: months of 0 or less shows one month, and Show older months adds one each press', async () => {
+    const screen = await render(<WhatsNew months={0} />);
+    expect(months()).toBe(1);
+    await screen.getByRole('button', { name: 'Show older months' }).click();
+    await expect.poll(months).toBe(2);
+  });
+
+  test('BUG-012: no changes at all says so, with no filter and no "seen every change"', async () => {
+    const screen = await render(<WhatsNew changes={[]} />);
+    await expect.element(screen.getByText('Nothing has changed yet. New changes show here first.')).toBeVisible();
+    expect([screen.getByText(/seen every change/).elements().length, screen.getByRole('radiogroup').elements().length, screen.getByText(/^Showing /).elements().length]).toEqual([0, 0, 0]);
+  });
+
+  test('BUG-013: a new months prop shows that many months at once', async () => {
+    const screen = await render(<WhatsNew months={1} />);
+    expect(months()).toBe(1);
+    await screen.rerender(<WhatsNew months={2} />);
+    expect(months()).toBe(2);
+  });
+
+  test('BUG-014: a change from later on the day of the last visit is not new', async () => {
+    const screen = await render(<WhatsNew lastSeen="2026-03-12" changes={[{ id: 'x', date: '2026-03-12T15:30:00Z', kind: 'new', title: 'Same day', body: 'A change.' }]} />);
+    await expect.element(screen.getByText(/seen every change/)).toBeVisible();
+    expect(screen.getByText('Since your last visit').elements()).toHaveLength(0);
+  });
+});

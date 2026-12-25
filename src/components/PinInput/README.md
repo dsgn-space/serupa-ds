@@ -90,10 +90,10 @@ Drawn from the `Alphanumeric` story.
 | `onComplete` | `(value: string) => void` | | Called with the code once every box is filled. |
 | `type` | `'numeric'` \| `'alphanumeric'` | `'numeric'` | Digits only, with a number keypad, or letters and digits. |
 | `mask` | boolean | `false` | A dot in each filled box, and a password field. |
-| `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | Square boxes, 24, 32 or 44px. |
+| `size` | `'sm'` \| `'md'` \| `'lg'` | a `SerupaProvider`'s, or `'md'` | Square boxes, 24, 32 or 44px. |
 | `invalid` | boolean | `false` | Danger borders and `aria-invalid`. Field's `error` sets it. |
 
-`ref`, `name`, `required`, `disabled`, `readOnly`, `autoFocus`, `aria-*` and every other input attribute go to the `<input>`. `className` and `style` go to the wrapping `<span>`, which has `data-component="pin-input"` and `data-size`.
+`ref`, `name`, `required`, `disabled`, `readOnly`, `autoFocus`, `aria-*` and every other input attribute go to the `<input>`, but `type`, `maxLength`, `onChange` and `children` (`size`, `value` and `defaultValue` are its own, above). `className` and `style` go to the wrapping `<span>`, which has `data-component="pin-input"` and `data-size`.
 
 ## Component tokens
 

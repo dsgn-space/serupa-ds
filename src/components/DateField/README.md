@@ -52,7 +52,7 @@ Drawn from the `Playground` story.
 
 ## Accessibility
 
-- **Role and name:** a `group` named by its Field label or `aria-label`, and described by its line with the order and an example, then by the Field's hint and error. Each box is a text field named Day, Month or Year (`aria-label`), which stays once its placeholder goes; `inputmode="numeric"` brings up a number keypad without `type="number"`'s spin buttons, its dropped leading zeros or its "e". The boxes the problem is in carry `aria-invalid` (the group can't); the error is read with the group, as its description, when focus enters it.
+- **Role and name:** a `group` named by its Field label or `aria-label`, and described by its line with the order and an example, then by the Field's hint and error. Each box is a text field named Day, Month or Year (`aria-label`), which stays once its placeholder goes; `inputmode="numeric"` brings up a number keypad without `type="number"`'s spin buttons, its dropped leading zeros or its "e". The first box that's wrong carries `aria-invalid` (or all three, when the problem is the whole date; the group can't); the error is read with the group, as its description, when focus enters it.
 - **Keyboard:** Tab moves through the three boxes. Focus never jumps by itself when a box is full, which would surprise people who look at the keyboard while typing and those who use a screen reader; a typed separator moves on instead. Clicking the Field's label focuses the first box.
 
 | Key | Does |
@@ -62,7 +62,7 @@ Drawn from the `Playground` story.
 | Ctrl+V, ⌘V | A whole date fills all three boxes; a number alone goes in the box. |
 
 - **Contrast:** the line under the boxes reads 4.5:1 on the surface in every theme (`DateField.test.tsx`); the boxes are Inputs.
-- **The message:** its line is the group's description and each marked box's, so it's read on entering the date and on the box to fix. It comes in all 20 languages, from the `dateFieldError` label.
+- **The message:** its line is the group's description and each marked box's, so it's read on entering the date and on the box to fix. It comes in every language pack, from the `dateFieldError` label.
 - **What's still yours:** the label, and the error's words when you want your own (`details.problem` says which, and `invalid` on the DateField or an error on its Field takes the message's place).
 
 ## Props

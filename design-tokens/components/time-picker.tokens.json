@@ -95,7 +95,7 @@
       "option-indicator": {
         "$type": "color",
         "$value": "{color.fg}",
-        "$description": "The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `fg`-dark with more contrast.",
+        "$description": "The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `fg` with more contrast.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--time-picker-option-indicator"

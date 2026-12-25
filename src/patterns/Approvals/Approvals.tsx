@@ -173,7 +173,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
             )}
           </section>
           <Dialog open={!!declining} onOpenChange={(open) => { if (!open) setDeclining(null); }} finalFocus={after}
-            title={declining ? `Decline ${declining.who}’s ${KIND[declining.kind].toLowerCase()}?` : ''}
+            title={declining ? `Decline ${declining.who}’s ${KIND[declining.kind].toLowerCase()}?` : 'Decline this request?'}
             description={declining ? `${declining.what}. ${declining.who} will read your reason.` : ''}>
             <div className="flex flex-col gap-4">
               <Field label="Why are you declining it?" id="approval-reason" error={reasonError || undefined} required>

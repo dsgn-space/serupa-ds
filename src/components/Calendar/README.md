@@ -47,10 +47,10 @@ Drawn from the `Playground` story.
 ## Behavior
 
 - Always six weeks tall, so the layout doesn't jump between months. Days of the months before and after are muted and can be picked.
-- Today is in primary (its month and year in the pickers too), with `aria-current="date"`, in the same weight as the other days. The selected day is filled in primary. The weeks are 4px apart (`--calendar-row-gap`).
+- Today is in `fg-accent` (its month and year in the pickers too), with `aria-current="date"`, in the same weight as the other days. The selected day is filled in `accent`. The weeks are 4px apart (`--calendar-row-gap`).
 - In a range (RangeCalendar, DateRangePicker), the days between the ends are one square band per week, and each end is rounded only on its outer side, where it joins the band.
 - With `presets`, a group of shortcut buttons named "Shortcuts" follows the days: beside them, or under them below 640px, where they wrap to the days' width. They look like outline toggles, and the one the value matches is pressed (`aria-pressed`): brand text and edge on the brand tint. They stay shortcuts, so pressing it again keeps the date, and one whose day can't be picked is disabled.
-- The heading ("March 2025") is a button: it opens the year's months, three by four, and their heading ("2025") opens twelve years. Pick a year for its months, and a month for its days: a date of birth in 1990 is four clicks from today. The previous and next buttons turn a year, or twelve years, there. Focus keeps its day of the month (the 17th in August to the 17th in the month picked). The months and years keep the days' size, so the calendar doesn't jump. Not in DateRangePicker's two months side by side, which turn together, nor with `monthYearPicker`.
+- The heading ("March 2025") is a button: it opens the year's months, three by four, and their heading ("2025") opens twelve years. Pick a year for its months, and a month for its days: a date of birth in 1990 is four clicks from today. The previous and next buttons turn a year, or twelve years, there. Focus keeps its day of the month (the 17th in August to the 17th in the month picked). The months and years keep the days' size, so the calendar doesn't jump. Not in DateRangePicker's two months side by side, which turn together.
 - Today follows the clock: a calendar left open past midnight moves today to the new day without needing a re-render.
 - Today is the visitor's day, not the server's. A server-rendered page marks it once it hydrates, since the server's date can differ (a UTC server and a visitor in Jakarta before 7am). Until then, the Tab stop is on the value or on the month's first day. With no value and no `defaultMonth`, the month shown at first is today's on each side. Around a month's turn that differs between the server and the visitor: the page hydrates on the month the server drew (the title carries it as `data-month`), and the visitor's month shows right after, with no mismatch; `onMonthChange` is called with it. A controlled `month` is left as it is.
 
@@ -132,7 +132,7 @@ Each is an optional override: set it on the page, a container or one calendar. T
 | `--calendar-day-bg-hover` | `fill-secondary` | A day or preset under the pointer, as Pagination's pages. |
 | `--calendar-day-bg-pressed` | `fill` | A day while it's pressed, one step past hover. |
 | `--calendar-today-color` | `fg-accent` | Today's number (4.5:1 on surface). |
-| `--calendar-today-color-hover` | `fg` | Today's number under the pointer: full text, as primary drops under 4.5:1 on the hover fill in dark. |
+| `--calendar-today-color-hover` | `fg` | Today's number under the pointer: full text, as fg-accent drops under 4.5:1 on the hover fill in dark. |
 | `--calendar-bg-selected` | `accent` | The selected day. |
 | `--calendar-color-selected` | `fg-on-accent` | Its number. |
 | `--calendar-range-bg` | `accent-subtle` | Days between the start and end of a range (DateRangePicker). |

@@ -104,7 +104,7 @@ Drawn from the `Default` story.
 | `loadingText` | `string` | `"Loading…"` | Shown while loading (`labels.loading`). |
 | `open` | `boolean` | | Controlled: close it yourself in `onOpenChange`. |
 | `defaultOpen` | `boolean` | `false` | Open at first (uncontrolled). |
-| `onOpenChange` | `(open, { reason }) => void` | | Called with `true` on the hotkey (`reason: 'trigger'`) and `false` on Escape, the backdrop or a choice (`reason: 'select'`). |
+| `onOpenChange` | `(open, { reason }) => void` | | Called with `true` on the hotkey (`reason: 'trigger'`) and `false` on Escape (`'escape'`), the backdrop (`'outside'`), a choice (`'select'`) or the browser closing it (`'api'`). |
 | `closeOnBackdrop` | `boolean` | `true` | Whether a click on the backdrop closes it. |
 | `finalFocus` | `RefObject<HTMLElement>` | | Where focus goes when it closes, instead of back to where it was. |
 

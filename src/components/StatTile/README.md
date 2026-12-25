@@ -68,6 +68,7 @@ Drawn from the `Default` story.
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
+| `id` | string | none | Goes to the card. |
 | `label` | `string` | | What the number is. |
 | `value` | `ReactNode` | | The number, formatted. |
 | `change` | `{ amount: string; direction: 'up' \| 'down' \| 'flat'; good?: boolean }` | | How it changed. `good` defaults to true for up. |
@@ -78,9 +79,8 @@ Drawn from the `Default` story.
 | `loading` | `boolean` | `false` | A placeholder in place of the number, and `aria-busy`. |
 | `loadingLabel` | `string` | `"Loading…"` | The placeholder's name; `""` to leave it unnamed. |
 | `as` | `'div' \| 'li' \| 'article'` | `'div'` | The element. |
-| `id` | string | none | Goes to the card. |
 
-`className`, `ref` and other props go to the tile's element.
+`className`, `ref` and other props go to the tile's element, but `children`.
 
 ## Component tokens
 

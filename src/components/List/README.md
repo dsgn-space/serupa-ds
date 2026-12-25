@@ -32,7 +32,7 @@ import { List, ListItem, Avatar, Badge, IconButton } from '@diki-stwn/serupa-ds'
 ## When not to use
 
 - Data with several columns to compare or sort: use [Table](../Table/README.md) instead.
-- Items with pictures or a lot of content each: use [Card](../Card/README.md)s in a [Grid](../Grid/README.md).
+- Items with pictures or a lot of content each: use [Cards](../Card/README.md) in a [Grid](../Grid/README.md).
 - Actions behind a button: use [Menu](../Menu/README.md) instead.
 - An app's main navigation: use [Sidebar](../Sidebar/README.md) instead.
 
@@ -72,7 +72,7 @@ const [picked, setPicked] = React.useState<string[]>([]);
 
 ### Loading, empty and failed
 
-- **Loading:** set `loading` on the List and put a `ListLoadingItems` inside it, with `rows` set to about as many as will come and with the shape the rows will have: `description` when they have a second line, and `leading` set to `'icon'` or to the Avatar's size (`'sm'`, `'md'` and so on). Each placeholder is as tall as the real row, so nothing jumps when the data arrives. Name the wait in `label` ("Loading members"): a screen reader hears it once, after the loader's delay, so a quick load says nothing.
+- **Loading:** set `loading` on the List and put a `ListLoadingItems` inside it, with `rows` set to about as many as will come and with the shape the rows will have: `showDescription` when they have a second line, and `leading` set to `'icon'` or to the Avatar's size (`'sm'`, `'md'` and so on). Each placeholder is as tall as the real row, so nothing jumps when the data arrives. Name the wait in `label` ("Loading members"): a screen reader hears it once, after the loader's delay, so a quick load says nothing.
 - **Empty:** in place of the List, an `EmptyState` that says what's missing and offers the action that adds the first one.
 - **Failed:** in place of the List, a danger `Alert` that says what didn't load and offers Retry in `actions`. It's `role="alert"`, so the failure is heard as it appears. On Retry, go back to loading.
 
@@ -118,10 +118,10 @@ It draws the rows in view and 4 more on each side (`overscan`); an empty `<li>` 
 - It's a real list, so screen readers say how many rows there are, Safari's VoiceOver included (`role="list"` keeps the role it would drop from a list without bullets). Name it with `aria-label` when there's no heading over it.
 - A whole row is one link or button, named by its title and description; trailing actions are separate controls, so give them names that say which row they're for ("More for Ada Lovelace").
 - An Avatar beside a written name repeats it, so give it `alt=""`, as in the example above. Otherwise every row reads the name twice ("Ada Lovelace Ada Lovelace ada@example.com"). An icon beside a title that says the same is decorative too.
-- Selected rows have a bar and `aria-current` or `aria-pressed`, not only a background.
+- Selected rows have `aria-current` or `aria-pressed`, not only a background, and a 2px `fg` bar at their start with more contrast.
 - Titles and descriptions keep 4.5:1 on plain and shaded rows, and the selected bar 3:1, in every theme (`List.test.tsx`).
 - **Keyboard:** an item with `href` or `onClick` has one Tab stop, its main area, where Enter (Space too for a button) acts. A disabled one is skipped. Controls in `trailing` are Tab stops of their own. Plain items add none.
-- **With `selectionMode`:** the list is a grid (`role="grid"`, `aria-multiselectable` when multiple) of rows named by their titles, with `aria-selected`. It's one Tab stop: Up and Down move between rows, Home and End go to the ends, Right and Left reach the row's checkbox, link and actions. Space picks the focused row, Shift with Up or Down picks as it moves, Ctrl or Cmd+A picks every row, and Enter follows the row's link or presses its button. A picked row has a checked box and the primary bar, not only a background.
+- **With `selectionMode`:** the list is a grid (`role="grid"`, `aria-multiselectable` when multiple) of rows named by their titles, with `aria-selected`. It's one Tab stop: Up and Down move between rows, Home and End go to the ends, Right and Left reach the row's checkbox, link and actions. Space picks the focused row, Shift with Up or Down picks as it moves, Ctrl or Cmd+A picks every row, and Enter follows the row's link or presses its button. A picked row has a checked box, not only a background, and the bar with more contrast.
 
 ### Keyboard
 
@@ -193,7 +193,7 @@ Placeholder rows, inside a List, while its rows load.
 | `rows` | number | `3` | How many placeholder rows (1 to 50) |
 | `showDescription` | boolean | `false` | Each row gets a second, shorter line, for rows with a description |
 | `leading` | `'icon'` \| `'xs'` \| `'sm'` \| `'md'` \| `'lg'` \| `'xl'` | none | A circle before the text: a 20px icon's, or an Avatar's of that size |
-| `label` | string | `"Loading"` | Said once as the rows appear, after the loader's delay |
+| `label` | string | `"Loading…"` | Said once as the rows appear, after the loader's delay |
 
 ### ListVirtualItems
 

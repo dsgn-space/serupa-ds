@@ -202,3 +202,50 @@ describe('ApiKeys: a second press before the first send settles sends nothing', 
     expect(onRevoke).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('ApiKeys: Gemini, 25 December, AUD-003', () => {
+  const pending = <T,>() => { const p: { done: (v: T) => void; fail: () => void } = { done: () => {}, fail: () => {} }; const fn = vi.fn(() => new Promise<T>((res, rej) => { p.done = res; p.fail = () => rej(new Error('down')); })); return { p, fn }; };
+  const revokeThenSwitch = async (screen: Awaited<ReturnType<typeof render>>, calls: () => number) => {
+    await screen.getByRole('button', { name: 'Revoke Deploy bot' }).click();
+    await screen.getByRole('alertdialog').getByRole('button', { name: 'Revoke key' }).click();
+    await expect.poll(calls).toBe(1);
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => document.querySelector('dialog[open]')).toBeNull();
+    await screen.getByRole('button', { name: 'Revoke Analytics export' }).click();
+    await expect.element(screen.getByRole('alertdialog', { name: 'Revoke Analytics export?' })).toBeVisible();
+  };
+
+  test('a revoke that answers after its dialog closed leaves the next key\'s dialog open, and still takes its key away', async () => {
+    const { p, fn } = pending<void>();
+    const screen = await render(<ApiKeys onRevoke={fn} />);
+    await revokeThenSwitch(screen, () => fn.mock.calls.length);
+    React.act(() => { p.done(); });
+    await expect.poll(() => screen.getByRole('button', { name: 'Revoke Deploy bot' }).elements().length).toBe(0);
+    expect(screen.getByRole('alertdialog', { name: 'Revoke Analytics export?' }).elements()).toHaveLength(1);
+  });
+
+  test('nor does one that fails show its error there', async () => {
+    const { p, fn } = pending<void>();
+    const screen = await render(<ApiKeys onRevoke={fn} />);
+    await revokeThenSwitch(screen, () => fn.mock.calls.length);
+    React.act(() => { p.fail(); });
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.getByText('Couldn’t revoke the key. It still works. Try again.').elements()).toHaveLength(0);
+  });
+
+  test('a create that fails after its dialog closed shows no error when Create key opens again', async () => {
+    const { p, fn } = pending<string>();
+    const screen = await render(<ApiKeys onCreate={fn} />);
+    await screen.getByRole('button', { name: 'Create key' }).click();
+    await nameField().fill('Async key');
+    await screen.getByRole('button', { name: 'Create key' }).last().click();
+    await expect.poll(() => fn.mock.calls.length).toBe(1);
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => document.querySelector('dialog[open]')).toBeNull();
+    React.act(() => { p.fail(); });
+    await new Promise((r) => setTimeout(r, 50));
+    await screen.getByRole('button', { name: 'Create key' }).click();
+    await expect.element(screen.getByRole('dialog', { name: 'Create an API key' })).toBeVisible();
+    expect(screen.getByText('Couldn’t create the key. Try again.').elements()).toHaveLength(0);
+  });
+});

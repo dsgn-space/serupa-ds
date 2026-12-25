@@ -41,7 +41,7 @@ function ToggleButtonRender({ ref, ...props }: ToggleButtonProps & React.RefAttr
 }
 
 /* ToggleButton: a Button that stays on or off (aria-pressed), for a setting that applies right away: bold,
-   mute, show grid. On, it's primary-subtle with primary text. Every Button prop but variant, destructive and
+   mute, show grid. On, it's accent-subtle with fg-accent text. Every Button prop but variant, destructive and
    loading goes through. */
 /** A Button that turns something on and off, with aria-pressed: bold, mute, show grid. */
 export const ToggleButton = /* @__PURE__ */ named('ToggleButton', ToggleButtonRender);

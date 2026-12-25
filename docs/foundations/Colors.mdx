@@ -10,7 +10,7 @@ import { ReadmeSections, TokenTable, Palette, Aliases, TypeScale, ChartColors } 
 
 # Colors
 
-The color palette, how its tokens are named, which shade to use for what, the chart colors, and the contrast every pair keeps.
+The color palette, how its tokens are named, which shade to use for what, the chart colors, and the contrast every pair keeps. How brand, mode and more contrast pick the colors is in [Themes](?path=/docs/foundations-themes--docs), and every pair's ratio in each theme in the [Contrast matrix](?path=/docs/foundations-contrast-matrix--docs).
 
 <ReadmeSections headings={["Color families", "Naming", "Using the shades", "Contrast"]} />
 
@@ -27,9 +27,11 @@ Charts draw their series in eight system colors, as Apple's charts do: `blue`, `
 - **In light themes neighbors also alternate darker and lighter,** at least 1.7:1 apart. Dark themes use mid-tones instead (OKLCH lightness 0.48 to 0.72), because the pale steps of blue and violet look the same to many color-blind readers.
 - **Touching marks are kept apart.** Eight different hues can't all be 3:1 from each other on one page, so bars, slices and areas that touch are kept apart by a 2px line in the color behind the chart (the page, or the card it sits on), which each of them is 3:1 against.
 - **Color is never the only clue.** Name each series next to its line or in a legend, and give lines markers or dashes, so two series can be told apart without telling the colors apart.
-- **Forced colors** map the series to the user's own colors (five of them differ), the ramps and labels to `CanvasText`, the grid to `GrayText` and the gap to `Canvas`. **Print** keeps the theme on the page, as the rest of the page does: a light theme prints its light colors, and a dark theme (`data-theme="*-dark"`, which `data-mode="dark"` sets) prints as it shows, with its dark background kept, so every series is still 3:1 on it.
+- **Forced colors** map the series to the user's own colors (five of them differ), the ramps and labels to `CanvasText`, the grid to `GrayText` and the gap to `Canvas`. **Print** follows the rest of the page: a `data-mode` page or section prints its light colors, since printers drop backgrounds, and a flat dark theme (`data-theme="*-dark"`) prints as it shows, with its dark background kept, so every series is still 3:1 on it.
 
 <ChartColors />
+
+The [Chart](?path=/docs/components-data-display-chart--docs) component draws its series in these colors.
 
 ## Do and don't
 

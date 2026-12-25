@@ -105,7 +105,7 @@ function HoverCardRender({ ref, ...props }: HoverCardProps & React.RefAttributes
     const esc = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || isComposing(e)) return;
       e.preventDefault(); e.stopPropagation();
-      const card = cardRef.current, back = !!card && card.contains(e.target as Node);
+      const card = cardRef.current, back = !!card && e.composedPath().includes(card);   // from inside, a shadow root's too
       set(false, 'escape');
       if (back && triggerRef.current) triggerRef.current.focus();
     };

@@ -661,3 +661,20 @@ describe('bug hunt s5', () => {
     expect([field('p').value, got.at(-1)]).toEqual(['812 123-45-6', '+7812123456']);
   });
 });
+
+describe('PhoneInput: Gemini, 25 December, AUD-001', () => {
+  test('Tab in the open country list closes it and goes on to the number; Shift+Tab goes back to the country', async () => {
+    await render(<Wrap><PhoneInput id="ptab" aria-label="Phone" defaultCountry="ID" /><button id="after">After</button></Wrap>);
+    await userEvent.click(menu('ptab'));
+    await expect.poll(() => !!search()).toBe(true);
+    expect(document.activeElement).toBe(search());
+    await userEvent.keyboard('{Tab}');
+    await expect.poll(() => list()).toBe(null);
+    expect(document.activeElement).toBe(field('ptab'));
+    await userEvent.click(menu('ptab'));
+    await expect.poll(() => document.activeElement === search()).toBe(true);
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+    await expect.poll(() => list()).toBe(null);
+    expect(document.activeElement).toBe(menu('ptab'));
+  });
+});

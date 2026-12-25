@@ -96,7 +96,7 @@ Your `onKeyDown` runs before the slider's own keys, so `e.preventDefault()` in i
 | `min`, `max` | `number` | `0`, `100` | |
 | `step` | `number` | `1` | Values snap to it. |
 | `largeStep` | `number` | `10` | Steps moved by PageUp, PageDown and Shift with an arrow. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 4px track and 16px thumb, 6px and 20px, or a thick 24px track and 28px thumb (`lg`), for a slider that is the main thing on the screen, such as brightness or volume. |
+| `size` | `'sm' \| 'md' \| 'lg'` | a `SerupaProvider`'s, or `'md'` | 4px track and 16px thumb, 6px and 20px, or a thick 24px track and 28px thumb (`lg`), for a slider that is the main thing on the screen, such as brightness or volume. |
 | `disabled` | `boolean` | `false` | |
 | `invalid` | `boolean` | `false` | A danger fill and thumb edge, and `aria-invalid` on the thumbs. Field's `error` sets it. |
 | `readOnly` | `boolean` | `false` | Focusable and read out, but it doesn't move; the value is still submitted. |
