@@ -140,8 +140,8 @@
     "sizing": {
       "listbox-max-height": {
         "$type": "dimension",
-        "$value": "{spacing.spacing-60}",
-        "$description": "The list's height before it scrolls (240px).",
+        "$value": "{spacing.spacing-72}",
+        "$description": "The list's height before it scrolls (288px: five people with a second line).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--mention-input-listbox-max-height"
