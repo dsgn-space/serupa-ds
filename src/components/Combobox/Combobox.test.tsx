@@ -1453,3 +1453,13 @@ describe('Combobox (audit, 24 December)', () => {
     });
   });
 });
+
+describe("its Field's label", () => {
+  test('a click on it focuses the control and leaves the popup shut, as a click on a Select\'s label does', async () => {
+    const screen = await render(<Field label="Country"><Combobox options={COUNTRIES} /></Field>);
+    await userEvent.click(screen.getByText('Country', { exact: true }));
+    const control = screen.getByRole('combobox', { name: 'Country' }).element();
+    expect([document.activeElement === control, control.getAttribute('aria-expanded')]).toEqual([true, 'false']);
+  });
+});
+

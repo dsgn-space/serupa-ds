@@ -119,7 +119,11 @@ function FieldRender({ ref, ...props }: FieldProps & React.RefAttributes<HTMLEle
      have a <div> root, which hands focus to its thumb or checked option: clicking the label focuses that, as
      clicking an input's label does. */
   const focusControl = function (e: React.MouseEvent<HTMLLabelElement>) {
-    if (e.currentTarget.control) return;
+    const own = e.currentTarget.control;
+    // A combobox (CascadeSelect's and PeriodPicker's button, Combobox's input) opens on a click, and a label's click
+    // clicks its control: the label focuses it instead, as a native <select>'s label does, and leaves the popup shut.
+    if (own && own.getAttribute('role') === 'combobox') { e.preventDefault(); own.focus(); return; }
+    if (own) return;
     const el = byId(e.currentTarget, controlId);
     if (el) el.focus();
   };
