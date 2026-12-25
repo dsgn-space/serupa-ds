@@ -131,6 +131,15 @@ function parseDraft(raw: string | null): Record<string, unknown> | null {
   return values && typeof values === 'object' ? (values as Record<string, unknown>) : null;
 }
 const DRAFT_WAIT = 600, CHECK_WAIT = 500;
+/** The name a component's hidden input sends its answer by, for a field without one: the nearest component around
+    it that has one (a DateField's box is an Input of its own), inside the form: not the form's own hidden inputs. */
+function ownName(c: Element, form: HTMLFormElement) {
+  for (let n = c.closest('[data-component]'); n && n !== form && form.contains(n); n = n.parentElement && n.parentElement.closest('[data-component]')) {
+    const own = n.querySelector<HTMLInputElement>(':scope > input[type="hidden"][name]');
+    if (own) return own.name;
+  }
+  return '';
+}
 /** The forms on the page whose failed submit shows, and the title before the first of them said "Error:". */
 const failedForms = { count: 0, before: '' };
 
@@ -145,6 +154,8 @@ interface Live {
   listeners: Set<() => void>;
   nested: Record<string, unknown>;
   read: boolean;
+  /** Names that were read and have since gone (a FieldList row removed): one that comes back starts empty. */
+  gone: Set<string>;
   queued: boolean;
   draftTimer: number;
   /** The form was just reset: the read after it isn't an answer to keep. */
@@ -210,6 +221,7 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     listeners: new Set<() => void>(),
     nested: {},
     read: false,
+    gone: new Set<string>(),
     queued: false,
     draftTimer: 0,
     wasReset: false,
@@ -230,8 +242,12 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     // The schema's words win; a constraint it doesn't cover (maxLength, type="email") still counts.
     const el = form.current;
     if (el) for (const c of Array.from(el.elements) as HTMLInputElement[]) {
-      if (!c.name || !c.willValidate || c.validity.valid || c.validity.customError) continue;
-      const k = pathKey(c.name);
+      if (!c.willValidate || c.validity.valid || c.validity.customError) continue;
+      // A picker (TimePicker, DatePicker, PhoneInput, NumberInput) is required on the field people type in, and sends
+      // its answer by a hidden input that holds the name: its message goes under that name.
+      const name = c.name || ownName(c, el);
+      if (!name) continue;
+      const k = pathKey(name);
       if (!has(issues, k)) issues[k] = problemText(c, L.say, L.locale) || c.validationMessage;
     }
     live.current.issues = issues;
@@ -325,7 +341,7 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
       L.flat = flat;
       const moved = new Set<string>();
       flat.forEach((v, k) => { if (!prev.has(k) || !same(prev.get(k), v)) moved.add(k); });
-      prev.forEach((_, k) => { if (!flat.has(k)) moved.add(k); });
+      prev.forEach((_, k) => { if (!flat.has(k)) { moved.add(k); L.gone.add(k); } });
       const first = !L.read;
       if (first) { L.read = true; L.baseline = stamp(flat); }
       if (!moved.size) return;
@@ -445,6 +461,12 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     L.waits.forEach((t) => { window.clearTimeout(t); }); L.waits.clear();
     L.running.forEach((r) => { r.abort.abort(); }); L.running.clear();
     window.clearTimeout(L.draftTimer); L.wasReset = true;   // the answers it would save are gone
+    // And the ones it saved: the form comes back later as it is now, with the draft it came with or none.
+    // Worked out before the try: the compiler can't follow && or ?: inside one yet, and gives up on the whole form.
+    const key = latestRef.current.draft, came = taken !== SERVER ? taken : null;
+    if (key) {
+      try { if (came) window.localStorage.setItem(draftKey(key), came); else window.localStorage.removeItem(draftKey(key)); } catch { /* storage blocked: nothing saved */ }
+    }
     patch(() => ({ shown: {}, server: {}, failed: false, message: null, checking: new Set() }));
     // After the controls have their defaults back; then edits are answers again.
     window.setTimeout(() => { changed(); queueMicrotask(() => { L.wasReset = false; }); });
@@ -528,9 +550,10 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
     placed,
     version: st.version,
     checking: (name) => (st.checking.has(pathKey(name)) ? sds.labels.formChecking : null),
-    // A field takes its default while the form first mounts, and later only if a field of that name was already there
-    // (the form mounting again with a draft): a FieldList row added later starts empty, not with a removed row's value.
-    defaultValue: (name) => { const k = pathKey(name), L = live.current; return !L.read || L.flat.has(k) ? getPath(defaults, k) : undefined; },
+    // A field takes its default when it first mounts, with the form or later (a tab or an item drawn only while open),
+    // and again while a field of that name is there (the form mounting again with a draft). A name that has gone does
+    // not: a FieldList row added later starts empty, not with a removed row's value.
+    defaultValue: (name) => { const k = pathKey(name), L = live.current; return !L.read || L.flat.has(k) || !L.gone.has(k) ? getPath(defaults, k) : undefined; },
   };
 
   const handle: FormHandle = {
@@ -558,7 +581,7 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
       const key = latestRef.current.draft;
       if (key) { window.clearTimeout(live.current.draftTimer); try { window.localStorage.removeItem(draftKey(key)); } catch { /* storage blocked */ } }
       const L = live.current;
-      L.read = false; L.flat = new Map(); L.eager.clear(); L.found.clear(); L.issues = {};
+      L.read = false; L.flat = new Map(); L.gone.clear(); L.eager.clear(); L.found.clear(); L.issues = {};
       setTaken(null);
       setDiscards((d) => d + 1);
       patch(() => ({ shown: {}, server: {}, failed: false, dirty: false, draftSavedAt: null, message: null }));

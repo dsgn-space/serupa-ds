@@ -225,3 +225,15 @@ describe('ListSearch on a phone', () => {
     } finally { await page.viewport(900, 700); }
   });
 });
+
+test('HUNT3: archiving every row a search found, from the keyboard, leaves focus on the page’s controls, not on <body>', async () => {
+  const screen = await render(<SerupaProvider locale="en"><ListSearch /></SerupaProvider>);
+  const first = names()[0]!;
+  await screen.getByRole('searchbox', { name: 'Search' }).fill(first);
+  await expect.poll(() => names()).toEqual([first]);
+  await screen.getByRole('checkbox', { name: `Select ${first}` }).click();
+  (screen.getByRole('button', { name: 'Archive' }).element() as HTMLElement).focus();
+  await userEvent.keyboard('{Enter}');
+  await expect.element(screen.getByRole('heading', { level: 2, name: `No projects match “${first}”` })).toBeVisible();
+  expect(active()).not.toBe(document.body);
+});

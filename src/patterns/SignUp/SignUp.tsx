@@ -66,7 +66,7 @@ const MIN = 12;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** The password's rules, each met or not for this password and email. */
 export function passwordRules(password: string, email: string) {
-  const local = email.split('@')[0]?.toLowerCase() || '', pw = password.toLowerCase(), whole = email.trim().toLowerCase();
+  const whole = email.trim().toLowerCase(), local = whole.split('@')[0] || '', pw = password.toLowerCase();
   return [
     { text: `At least ${MIN} characters`, met: password.length >= MIN },
     // A name part of one or two letters can be in a good password by chance; the whole address can't.
