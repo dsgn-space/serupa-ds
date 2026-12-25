@@ -299,6 +299,7 @@ describe('Kanban', () => {
       const height = handle('Alpha').element().closest('li')!.getBoundingClientRect().height;
       const { x, y } = lift(b.x + 40 - h0.x - 4, b.y + 10 - h0.y - 4);
       await frames();
+      await expect.poll(() => [...list.children].find((c) => !(c as HTMLElement).dataset.key)?.getAttribute('aria-hidden')).toBe('true');   // React may draw the move a little later (WebKit)
       const slot = [...list.children].find((c) => !(c as HTMLElement).dataset.key) as HTMLElement | undefined;
       const got = [slot ? css(slot).borderTopStyle : 'none', slot ? Math.round(slot.getBoundingClientRect().height) : 0, css(target).borderTopColor];
       window.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: 7, clientX: x, clientY: y }));

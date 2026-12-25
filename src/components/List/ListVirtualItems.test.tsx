@@ -118,7 +118,7 @@ describe('ListVirtualItems', () => {
     await render(<><Long id="v" aria-label="Rows" count={5000} renderItem={link} /><button id="after">After</button></>);
     await expect.poll(() => rows('v').length).toBeGreaterThan(3);
     const a = el('v').querySelector<HTMLAnchorElement>('a[href="#r1"]')!;
-    a.focus();
+    a.focus({ preventScroll: true });   // WebKit can reveal the focused row after the scroll below, and pull it back
     await scrollTo('v', 60000);
     await expect.poll(() => titles('v')).not.toContain('Row 1');   // the window moved on...
     expect([document.activeElement === a, a.isConnected, a.closest('li')!.getAttribute('aria-posinset')]).toEqual([true, true, '2']);   // ...but row 2 is still drawn and focused

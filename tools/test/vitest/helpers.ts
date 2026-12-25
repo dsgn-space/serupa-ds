@@ -89,6 +89,33 @@ const opaque = (c: string) => !/^(transparent|rgba\(.*,\s*0\))$/.test(c);
 
 
 /**
+ * The color a field's placeholder is drawn in. Chrome 129 doesn't read ::placeholder in getComputedStyle and gives
+ * back the field's own color, though it draws the rule. Then the last ::placeholder rule the field matches is read,
+ * its color resolved on a probe beside the field, so the custom properties it reads are the field's.
+ */
+export function placeholderColor(el: Element): string {
+  const read = getComputedStyle(el, '::placeholder').color;
+  if (read !== getComputedStyle(el).color) return read;
+  let value = '';
+  const walk = (rules: CSSRuleList) => {
+    for (const r of Array.from(rules)) {
+      if (r instanceof CSSMediaRule && !matchMedia(r.conditionText).matches) continue;
+      if (r instanceof CSSSupportsRule && !CSS.supports(r.conditionText)) continue;
+      if (r instanceof CSSStyleRule && r.style.color && r.selectorText.split(',').some((p) => p.trim().endsWith('::placeholder') && el.matches(p.trim().slice(0, -'::placeholder'.length) || '*'))) value = r.style.color;
+      if ('cssRules' in r) walk((r as CSSGroupingRule).cssRules);
+    }
+  };
+  for (const sheet of Array.from(document.styleSheets)) walk(sheet.cssRules);
+  if (!value) return read;
+  const probe = document.createElement('span');
+  probe.style.color = value;
+  el.parentElement!.append(probe);
+  const c = getComputedStyle(probe).color;
+  probe.remove();
+  return c;
+}
+
+/**
  * What marks an element's fill off from the page: the edge it draws round the fill (the first box-shadow or the
  * border, when one has a color), else its background. For a mark that takes primary-edge.
  */

@@ -13,6 +13,21 @@ import { activeIn } from './root';
 let keyed = false, pointed = false, listening = false, pressed: EventTarget | null = null, downOn: EventTarget | null = null;
 let was: Element | null = null, down: Event | null = null, quiet: Element | null = null;
 
+// Older Chrome (129, the oldest supported) has no focusVisible in focus()'s options: it reads nothing there and draws the ring anyway. There,
+// what moveFocus gives focus without a ring carries data-srp-quiet until the next key or until it loses focus, and the
+// ring styles and Tooltip's focus leave it out. noOption: whether the browser lacks the option, asked once.
+const QUIET = 'data-srp-quiet';
+let noOption: boolean | undefined, marked: Element | null = null;
+function lacksOption(): boolean {
+  if (noOption === undefined) {
+    let read = false;
+    document.createElement('div').focus({ get focusVisible() { read = true; return false; } });
+    noOption = !read;
+  }
+  return noOption;
+}
+function unmark(): void { marked?.removeAttribute(QUIET); marked = null; }
+
 // Safari leaves focus where it was when a button is clicked or tapped; every other browser moves it to the button. A
 // dialog opened there had no button to give focus back to, and focus moved by script next drew the keyboard's ring, as
 // nothing had been focused before it. So the button takes focus here too, unless its press said no or moved focus itself.
@@ -40,7 +55,7 @@ export function listenForInput(): void {
     keyed = true; pointed = false;
     const on = e.composedPath()[0] as HTMLElement;
     if (on === quiet && !on.matches(':focus-visible')) showRing(on);
-    quiet = null;
+    quiet = null; unmark();
     if (!e.repeat) downOn = e.target;
     else if (e.key === 'Enter' && e.target !== downOn) e.preventDefault();
   }, true);
@@ -69,5 +84,10 @@ export function moveFocus(el: HTMLElement, how?: FocusOptions): void {
   // focus() on what already has it changes nothing, so the ring goes only with a new one.
   if (calm && activeIn(el) === el && el.matches(':focus-visible')) el.blur();
   if (calm) quiet = el;
+  // Marked before focus arrives, as a tooltip decides on the focus event whether to show.
+  const mark = calm && lacksOption() && activeIn(el) !== el;
+  if (mark) { unmark(); el.setAttribute(QUIET, ''); marked = el; }
   el.focus(calm ? { ...how, focusVisible: false } : how);
+  if (mark && activeIn(el) !== el) unmark();
+  else if (mark) el.addEventListener('blur', () => { if (marked === el) unmark(); }, { once: true });
 }

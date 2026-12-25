@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, contrast, css, pasteText, color } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, css, pasteText, color, placeholderColor } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { labels as deLabels } from '../../labels/de';
@@ -330,7 +330,7 @@ describe('DateField', () => {
     const { rerender } = await render(<SerupaProvider locale="en-GB"><DateField id="d" aria-label="Date" /></SerupaProvider>);
     expect(shown()).toEqual(['DD', 'MM', 'YYYY', 'Day, month, year. For example, 27 03 2007']);
     expect(el('d').querySelector('label')).toBe(null);   // nothing written over the boxes
-    expect(getComputedStyle(boxes(el('d'))[0]!, '::placeholder').color).toBe(color('var(--fg-tertiary)'));
+    expect(placeholderColor(boxes(el('d'))[0]!)).toBe(color('var(--fg-tertiary)'));
     const at = boxes(el('d')).map((b) => b.closest('[data-component="input"]')!.getBoundingClientRect());
     expect(at[1]!.left - at[0]!.right).toBe(8);
     await rerender(<SerupaProvider locale="en-US"><DateField id="d" aria-label="Date" /></SerupaProvider>);
