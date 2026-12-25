@@ -1,5 +1,5 @@
 ---
-"@diki-stwn/serupa-ds": patch
+"@diki-stwn/serupa-ds": minor
 ---
 
 Fix 18 bugs found by a bug hunt across components A to M:
