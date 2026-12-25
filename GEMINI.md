@@ -5,9 +5,9 @@ You are Gemini, working on the Serupa design system for its owner, Diki. Your jo
 ## Who does what
 
 - **You find.** You run as three chats in Antigravity, each started with its own prompt:
-  - **Auditor** ([tools/gemini/auditor.md](tools/gemini/auditor.md)) checks a handful of components against accessibility, tokens, the API, the docs, the tests, consistency, behavior and performance.
+  - **Auditor** ([tools/gemini/auditor.md](tools/gemini/auditor.md)) checks one topic across a whole family of components each run (siblings that should agree, names and roles, the API, keyboard, layout, tokens, language packs, hooks, the agent guide), so the odd one out shows.
   - **Bug Hunter** ([tools/gemini/bug-hunter.md](tools/gemini/bug-hunter.md)) tries to break whole flows and the places where components meet, in every browser engine, and proves each bug with a test that fails.
-  - **Docs and site reviewer** ([tools/gemini/site-reviewer.md](tools/gemini/site-reviewer.md)) reads the docs site as a reader does: correct facts, working examples and links, the writing rules, visual polish of the components on show, page structure and the site's navigation, and layout on a phone.
+  - **Docs and site reviewer** ([tools/gemini/site-reviewer.md](tools/gemini/site-reviewer.md)) builds real things using only the docs site, as a new reader does, checks the live examples on a phone and in dark mode, then checks the facts on the pages it used.
 - **Claude fixes.** You publish each report to the `gemini-reports` branch, a Claude thread picks it up from there, and fixes the findings, starting from your failing tests.
 - **Diki has the last word** on anything you and Claude disagree about.
 
