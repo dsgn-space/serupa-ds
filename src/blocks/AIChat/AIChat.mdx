@@ -33,3 +33,7 @@ A conversation with an assistant whose replies stream in: suggested prompts to s
 
 - Add the question and an empty reply with `streaming: true` in `onSend`, then fill the reply's `text` as it arrives and set `streaming: false` when it's done.
 - Write the reply as plain text, or render it from Markdown yourself: the block shows `text` as it is, keeping its line breaks.
+
+## Copying it
+
+Copy `AIChat.tsx` and `AIChat.test.tsx`, change the imports to `@diki-stwn/serupa-ds` (`announce` is exported there too), and have `onSend` ask your own assistant.

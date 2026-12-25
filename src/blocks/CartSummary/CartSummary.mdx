@@ -16,7 +16,7 @@ What's in the cart, with a quantity and Remove for each item, a coupon, and the 
 ## When not to use it
 
 - Not for the order summary beside a checkout form: that one is read, not changed. The [Checkout pattern](?path=/docs/patterns-checkout--docs) has it.
-- Not for an order that's placed: show a receipt.
+- Not for an order that's placed: that's the [Order status pattern](?path=/docs/patterns-order-status--docs).
 
 ## What each part is for
 
@@ -47,4 +47,4 @@ What's in the cart, with a quantity and Remove for each item, a coupon, and the 
 
 ## Copying it
 
-Copy `CartSummary.tsx` and `CartSummary.test.tsx`, and change the imports to `serupa` (`announce` is exported there too). Keep a `<Toaster />` on the page for Remove's Undo.
+Copy `CartSummary.tsx` and `CartSummary.test.tsx`, and change the imports to `@diki-stwn/serupa-ds` (`announce` is exported there too). Keep a `<Toaster />` on the page for Remove's Undo.

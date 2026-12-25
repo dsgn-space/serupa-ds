@@ -15,8 +15,8 @@ A stay at one place: the day the guests arrive and the day they leave, picked on
 
 ## When not to use it
 
-- Not for times within a day, such as a meeting room by the hour: that's the Team calendar pattern's form, or a TimePicker.
-- Not for paying: Reserve hands the stay to your app, which goes on to the Checkout pattern if it takes money now.
+- Not for times within a day, such as a meeting room by the hour: that's the [Team calendar pattern](?path=/docs/patterns-team-calendar--docs)'s form, or a TimePicker.
+- Not for paying: Reserve hands the stay to your app, which goes on to the [Checkout pattern](?path=/docs/patterns-checkout--docs) if it takes money now.
 
 ## What each part is for
 
@@ -40,4 +40,4 @@ A stay at one place: the day the guests arrive and the day they leave, picked on
 - **Today.** Pass `today` as the visitor's date, so days before it are closed.
 - **The booked nights.** `taken` holds each night by the day it starts, the way a hotel counts them.
 - **Prices that change by the night**, taxes and discounts: work them out on the server and show them in the same description list.
-- **Paying**, and who's booking: send them on to the Checkout pattern and the Sign in pattern.
+- **Paying**, and who's booking: send them on to the Checkout pattern and the [Sign in pattern](?path=/docs/patterns-sign-in--docs).

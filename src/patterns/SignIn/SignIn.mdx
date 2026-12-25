@@ -17,7 +17,7 @@ An email and a password, then a one-time code, as one page. It meets WCAG 2.2's 
 
 ## When not to use it
 
-- Not for creating an account: that page asks for `autocomplete="new-password"` and says the password's rules before the first try.
+- Not for creating an account: that's the [Sign-up pattern](?path=/docs/patterns-sign-up--docs), which asks for `autocomplete="new-password"` and says the password's rules before the first try.
 - Not for a passkey or "sign in with" button alone: those need no form. Add them above this one when you offer both.
 
 ## What each part is for
@@ -43,4 +43,4 @@ An email and a password, then a one-time code, as one page. It meets WCAG 2.2's 
 
 ## Copying it
 
-Copy `SignIn.tsx` and `SignIn.test.tsx`. Change the imports to `serupa`, pass your own `check` and `verify`, and keep the ids: the ErrorSummary links point at them.
+Copy `SignIn.tsx` and `SignIn.test.tsx`. Change the imports to `@diki-stwn/serupa-ds`, pass your own `check` and `verify`, and keep the ids: the ErrorSummary links point at them.

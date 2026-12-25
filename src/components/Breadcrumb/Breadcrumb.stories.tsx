@@ -60,9 +60,9 @@ export const TwoLevels: Story = {
 export const DoPageTitles: Story = {
   name: 'Do: use the pages’ titles',
   args: { children: [
-    <BreadcrumbItem key="h" href="/">Home</BreadcrumbItem>,
-    <BreadcrumbItem key="p" href="/projects">Projects</BreadcrumbItem>,
-    <BreadcrumbItem key="w" href="/projects/website">Website redesign</BreadcrumbItem>,
+    <BreadcrumbItem key="h" href="#">Home</BreadcrumbItem>,
+    <BreadcrumbItem key="p" href="#">Projects</BreadcrumbItem>,
+    <BreadcrumbItem key="w" href="#">Website redesign</BreadcrumbItem>,
     <BreadcrumbItem key="s">Settings</BreadcrumbItem>,
   ] },
 };
@@ -70,8 +70,8 @@ export const DoPageTitles: Story = {
 export const DontMadeUpNames: Story = { tags: ['!visual'],
   name: "Don't: make up names",
   args: { children: [
-    <BreadcrumbItem key="h" href="/">Start</BreadcrumbItem>,
-    <BreadcrumbItem key="p" href="/projects">List</BreadcrumbItem>,
+    <BreadcrumbItem key="h" href="#">Start</BreadcrumbItem>,
+    <BreadcrumbItem key="p" href="#">List</BreadcrumbItem>,
     <BreadcrumbItem key="w">Back</BreadcrumbItem>,
   ] },
 };

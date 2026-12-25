@@ -15,8 +15,8 @@ Every order you've placed, newest first, found by what was in it or by where it'
 
 ## When not to use it
 
-- Not for one order's details and where it's got to: that's the Order status pattern, which each order links to.
-- Not for the invoices of a plan: that's the Billing pattern.
+- Not for one order's details and where it's got to: that's the [Order status pattern](?path=/docs/patterns-order-status--docs), which each order links to.
+- Not for the invoices of a plan: that's the [Billing pattern](?path=/docs/patterns-billing--docs).
 
 ## What each part is for
 
@@ -34,6 +34,6 @@ Every order you've placed, newest first, found by what was in it or by where it'
 
 ## What stays your app's job
 
-- **The orders.** Pass them newest first. For many, fetch the next page on the server and keep the search in the address, as the List search pattern does.
+- **The orders.** Pass them newest first. For many, fetch the next page on the server and keep the search in the address, as the [List with search and filters pattern](?path=/docs/patterns-list-with-search-and-filters--docs) does.
 - **Buying again.** `onBuyAgain` gets the order's number: put what can still be bought in the cart, and reject when nothing can.
 - **The words for each state.** `STATES` holds them: say where the order is in the words your customers use.
