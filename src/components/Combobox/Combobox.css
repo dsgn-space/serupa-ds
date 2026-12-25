@@ -70,7 +70,7 @@
 .srp-combobox__option:not([data-last]) { margin-block-end: var(--spacing-1); }
 /* The 4px between two rows belongs to the lower one, so the pointer is always on a row: the highlight doesn't blink on
    the way from one to the next, and a click between them isn't lost. */
-.srp-combobox__option::before { content: ""; position: absolute; inset-inline: var(--spacing-0); inset-block: calc(var(--spacing-1) * -1) var(--sizing-full); }
+.srp-combobox__option::before { content: ""; position: absolute; inset-inline: var(--spacing-0); --srp-reach-up: calc(var(--spacing-1) * -1); inset-block: var(--srp-reach-up) var(--sizing-full); }
 .srp-combobox__option { --srp-bar: var(--highlight-indicator-width); }   /* the bar sits at the start: right in rtl */
 .srp-combobox__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
 .srp-combobox__option:where([data-active]) { background: var(--combobox-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--combobox-option-indicator, var(--fg)); }

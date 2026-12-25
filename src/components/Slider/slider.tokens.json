@@ -131,6 +131,16 @@
             "cssVar": "--slider-fill-edge"
           }
         }
+      },
+      "thumb-behind-disabled": {
+        "$type": "color",
+        "$value": "{color.bg}",
+        "$description": "Disabled: the solid color under the thumb's gray, so the track doesn't show through. Unset, it takes the fill behind the slider (--surface-behind, which the page and every surface set), else bg.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--slider-thumb-behind-disabled"
+          }
+        }
       }
     },
     "sizing": {

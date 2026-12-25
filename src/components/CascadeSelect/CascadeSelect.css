@@ -76,7 +76,7 @@
 }
 /* The 4px between two rows belongs to the lower one, so the pointer is always on a row: the highlight doesn't blink on
    the way from one to the next, and a click between them isn't lost. */
-.srp-cascade-select__option::before { content: ""; position: absolute; inset-inline: var(--spacing-0); inset-block: calc(var(--spacing-1) * -1) var(--sizing-full); }
+.srp-cascade-select__option::before { content: ""; position: absolute; inset-inline: var(--spacing-0); --srp-reach-up: calc(var(--spacing-1) * -1); inset-block: var(--srp-reach-up) var(--sizing-full); }
 @media (pointer: coarse) { .srp-cascade-select__option { min-block-size: var(--spacing-11); } }   /* 44px to pick on a touch screen, as Menu's items */
 /* Gray is the option being looked at: under the pointer, with focus, or open with its children beside it. The row alone
    shows focus, as in Select's and Combobox's lists; forced colors, below, draw it as an outline. */

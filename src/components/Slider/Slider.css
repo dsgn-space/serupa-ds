@@ -102,7 +102,7 @@
 .srp-slider:where([data-disabled]) .srp-slider__fill { background: var(--srp-slider-off); }
 .srp-slider:where([data-disabled]) .srp-slider__thumb {
   border-color: transparent; box-shadow: none; cursor: var(--cursor-disabled);
-  background: linear-gradient(var(--srp-slider-off), var(--srp-slider-off)) border-box, linear-gradient(var(--srp-slider-off), var(--srp-slider-off)) border-box, var(--surface-behind, var(--bg));
+  background: linear-gradient(var(--srp-slider-off), var(--srp-slider-off)) border-box, linear-gradient(var(--srp-slider-off), var(--srp-slider-off)) border-box, var(--slider-thumb-behind-disabled, var(--surface-behind, var(--bg)));
 }
 @media (prefers-reduced-motion: reduce) { .srp-slider__thumb, .srp-slider__value { transition: none; } }
 @media (forced-colors: active) {

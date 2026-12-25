@@ -135,6 +135,7 @@ Each is an optional override: set it on the page, a container or one slider. The
 | `--slider-value-text` | `fg-inverse` | showValue's text (4.5:1 on value-bg). |
 | `--slider-fill-disabled` | `fill-secondary` | Disabled: the track; laid once more for the selected part, and over the surface behind for the thumb. |
 | `--slider-fill-edge` | `accent` | The selected part's 1px edge: the fill's own color. |
+| `--slider-thumb-behind-disabled` | `bg` | Disabled: the solid color under the thumb's gray, so the track doesn't show through. Unset, it takes the fill behind the slider (--surface-behind, which the page and every surface set), else bg. |
 
 **Sizing**
 

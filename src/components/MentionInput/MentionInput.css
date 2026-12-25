@@ -41,7 +41,7 @@
 .srp-mention-input__option + .srp-mention-input__option { margin-block-start: var(--spacing-1); }
 /* The 4px between two rows belongs to the lower one, so the pointer is always on a row: the highlight doesn't blink on
    the way from one to the next, and a click between them isn't lost. */
-.srp-mention-input__option::before { content: ""; position: absolute; inset-inline: var(--spacing-0); inset-block: calc(var(--spacing-1) * -1) var(--sizing-full); }
+.srp-mention-input__option::before { content: ""; position: absolute; inset-inline: var(--spacing-0); --srp-reach-up: calc(var(--spacing-1) * -1); inset-block: var(--srp-reach-up) var(--sizing-full); }
 @media (pointer: coarse) { .srp-mention-input__option { min-height: max(var(--mention-input-option-height, var(--control-height-md)), var(--spacing-11)); } }   /* 44px to pick on a touch screen, as Menu's items */
 .srp-mention-input__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
 .srp-mention-input__option:where([data-active]) { background: var(--mention-input-option-bg-active, var(--fill-secondary)); box-shadow: inset var(--srp-bar) 0 0 var(--mention-input-option-indicator, var(--fg)); }
