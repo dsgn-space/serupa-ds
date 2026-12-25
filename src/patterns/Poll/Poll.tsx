@@ -25,7 +25,8 @@ import { Stack } from '../../components/Stack/Stack';
    - 3.3.2: it says when it closes and whether votes are anonymous, before you vote.
    - 3.3.1, 2.4.3: voting without an answer shows a summary that takes focus, its link landing on the first answer.
    - 3.3.4, 4.1.3: Vote shows it's busy; a vote that can't be sent says so and keeps your answer.
-   - 2.4.3: once voted, the results' heading takes focus; Change your vote brings back the answers, yours chosen.
+   - 2.4.3: once voted, the results' heading takes focus; Change your vote brings back the answers, yours chosen and
+     focused, as the button it was pressed on goes.
    Counting is the app's job: onVote gets the answer and resolves with the new counts. */
 
 export interface PollOption { id: string; label: string }
@@ -122,6 +123,14 @@ export function Poll({ question = 'Where should the summer party be?', options =
   const asking = voting && !closed;
   const votedFor = vote ? options.find((o) => o.id === vote)?.label : undefined;
   React.useEffect(() => { if (!voting && shown.current) results.current?.focus(); }, [voting]);
+  // Change your vote goes with the results, so focus moves to your answer, or else the first, rather than the page.
+  const changing = React.useRef(false), answers = React.useRef<HTMLFormElement>(null);
+  React.useEffect(() => {
+    if (!voting || !changing.current) return;
+    changing.current = false;
+    const radios = answers.current?.querySelectorAll<HTMLInputElement>('input[type=radio]');
+    ([...(radios ?? [])].find((r) => r.checked) ?? radios?.[0])?.focus();
+  }, [voting]);
 
   return (
     <div className="min-h-screen bg-bg text-fg">
@@ -137,7 +146,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
             description={closed ? 'This poll has closed.' : `Open until ${closeDay}. Others see the totals, not who voted for what.`} />
           <div className="flex flex-col gap-6 pt-6">
             {asking ? (
-              <form onSubmit={send} noValidate aria-label="Your vote" className="flex flex-col gap-4">
+              <form ref={answers} onSubmit={send} noValidate aria-label="Your vote" className="flex flex-col gap-4">
                 <ErrorSummary key={tries} errors={missing ? [{ field: 'poll-choice', message: 'Choose an answer.' }] : []} />
                 <Field label="Your answer" group error={missing ? 'Choose an answer.' : undefined} required>
                   <RadioGroup id="poll-choice" name="poll-choice" value={choice} onValueChange={(v: string) => { setChoice(v); setMissing(false); setFailed(false); }}>
@@ -169,7 +178,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
                     </li>
                   ))}
                 </ul>
-                {!closed ? <Button variant="secondary" onClick={() => { setChoice(vote ?? ''); setVoting(true); }}>Change your vote</Button> : null}
+                {!closed ? <Button variant="secondary" onClick={() => { changing.current = true; setChoice(vote ?? ''); setVoting(true); }}>Change your vote</Button> : null}
               </section>
             )}
           </div>

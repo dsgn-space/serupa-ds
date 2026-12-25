@@ -153,7 +153,10 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
     announce(`${m.name} is now ${r === 'admin' ? 'an' : 'a'} ${roleName(r)}`);
   };
 
-  const ask = (o: boolean) => { setInviting(o); if (!o) { setProblem(null); setFailed(false); } };
+  // Each opening of the dialog: an invite that answers after it was closed and opened again leaves the new one, and
+  // what's typed there, alone.
+  const asked = React.useRef(0);
+  const ask = (o: boolean) => { if (o) asked.current++; setInviting(o); if (!o) { setProblem(null); setFailed(false); } };
   const [busy, setBusy] = React.useState(false);
   const sending = React.useRef(false);   // a second press, or Enter again, before the button shows it's busy sends nothing
   const send = (e: React.FormEvent) => {
@@ -167,14 +170,14 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
     // A failed invite, by rejecting or by throwing, keeps the dialog open and says so; the addresses stay typed.
     sending.current = true;
     setBusy(true);
+    const mine = asked.current;
     void Promise.resolve().then(() => onInvite?.(emails, role)).then(() => {
       emails.forEach((x) => { if (pending.current.has(x)) again.current.add(x); out.current.delete(x); });
       setGone((g) => new Set([...g].filter((x) => !emails.includes(x))));
       setSent((s) => [...s, ...emails.map((email) => ({ email, role }))]);
-      setInviting(false);
-      setText('');
+      if (asked.current === mine) { setInviting(false); setText(''); }
       toast({ title: emails.length === 1 ? `Invited ${emails[0]}` : `Invited ${formatNumber(emails.length, locale)} people`, tone: 'success' });
-    }, () => setFailed(true)).finally(() => { sending.current = false; setBusy(false); });
+    }, () => { if (asked.current === mine) setFailed(true); }).finally(() => { sending.current = false; setBusy(false); });
   };
 
   return (

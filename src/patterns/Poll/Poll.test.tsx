@@ -63,6 +63,12 @@ describe('Patterns/Poll', () => {
     expect(onVote).toHaveBeenLastCalledWith('beach', 'boat');
   });
 
+  test('Change your vote moves focus to your answer, as the button goes with the results', async () => {
+    const screen = await render(<Poll defaultVote="boat" />);
+    await screen.getByRole('button', { name: 'Change your vote' }).click();
+    await expect.poll(() => active()).toBe(screen.getByRole('radio', { name: 'A boat trip on the river' }).element());
+  });
+
   test('Keep my vote goes back without sending; counted here when there is no onVote', async () => {
     const screen = await render(<Poll defaultVote="garden" />);
     expect(screen.getByRole('heading', { name: 'Results so far' }).elements()).toHaveLength(1);

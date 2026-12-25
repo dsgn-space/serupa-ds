@@ -44,6 +44,19 @@ describe('Patterns/Team calendar', () => {
     expect(active().getAttribute('href')).toBe('#main');
   });
 
+  test('an add that fails after its form was closed says nothing in the next one', async () => {
+    let fail: (e: Error) => void = () => {};
+    const screen = await render(<TeamCalendar events={events()} defaultMonth={MARCH} onAdd={() => new Promise((_, reject) => { fail = reject; })} />);
+    await screen.getByRole('button', { name: 'New event' }).click();
+    await userEvent.type(screen.getByRole('dialog', { name: 'New event' }).getByRole('textbox', { name: /Title/ }), 'Retro');
+    await screen.getByRole('dialog', { name: 'New event' }).getByRole('button', { name: 'Add event' }).click();
+    await userEvent.keyboard('{Escape}');
+    await screen.getByRole('button', { name: 'New event' }).click();
+    fail(new Error('offline'));
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.getByRole('dialog', { name: 'New event' }).element().textContent).not.toContain('Couldn’t add the event');
+  });
+
   test('New event with nothing typed says what\'s missing next to the field and focuses it; an end before the start is said too', async () => {
     const onAdd = vi.fn();
     const screen = await render(<TeamCalendar events={events()} defaultMonth={MARCH} onAdd={onAdd} />);
