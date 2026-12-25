@@ -102,11 +102,15 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
   const [resending, setResending] = React.useState(false);
   // One request at a time, for each: a second press before the first answers sends nothing.
   const resendInFlight = React.useRef(false), submitInFlight = React.useRef(false);
+  // Counts visits to the code step: a new code that answers after Change email was for the old address, so it says
+  // nothing on the next visit, and doesn't hold up a new one.
+  const visit = React.useRef(0);
   const resend = () => {
     if (resendInFlight.current) return;
     resendInFlight.current = true;
     setCode(''); setCodeError('');
-    const done = (ok: boolean) => { resendInFlight.current = false; setResending(false); setSent((s) => ({ n: s.n + 1, ok })); };
+    const mine = visit.current;
+    const done = (ok: boolean) => { if (mine !== visit.current) return; resendInFlight.current = false; setResending(false); setSent((s) => ({ n: s.n + 1, ok })); };
     setResending(true);
     Promise.resolve().then(() => onResend?.(v.email)).then(() => done(true), () => done(false));
   };
@@ -201,7 +205,7 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
               </form>
               <div className="flex flex-wrap gap-3">
                 <Button variant="outline" loading={resending} onClick={resend}>Send a new code</Button>
-                <Button variant="ghost" onClick={() => { setCode(''); setCodeError(''); setSent({ n: 0, ok: true }); go('form'); }}>Change email</Button>
+                <Button variant="ghost" onClick={() => { visit.current++; resendInFlight.current = false; setResending(false); setCode(''); setCodeError(''); setSent({ n: 0, ok: true }); go('form'); }}>Change email</Button>
               </div>
               {/* Always there, so a reader is listening before the first ask; empty, it takes no room. */}
               <div role="status" className="text-sm text-fg-secondary">

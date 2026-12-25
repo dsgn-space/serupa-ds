@@ -94,4 +94,16 @@ describe('StatusPage: a second press before the first send settles sends nothing
     await new Promise((r) => setTimeout(r, 50));
     expect(onSubscribe).toHaveBeenCalledTimes(1);
   });
+
+  test('an address typed while the last one subscribes stays in the field', async () => {
+    let done = () => {};
+    const screen = await render(<StatusPage onSubscribe={() => new Promise<void>((ok) => { done = ok; })} />);
+    const box = screen.getByRole('textbox', { name: /Email/ });
+    await userEvent.fill(box, 'rina@example.com');
+    await screen.getByRole('button', { name: 'Subscribe' }).click();
+    await userEvent.fill(box, 'joko@example.com');
+    done();
+    await new Promise((r) => setTimeout(r, 30));
+    expect((box.element() as HTMLInputElement).value).toBe('joko@example.com');
+  });
 });

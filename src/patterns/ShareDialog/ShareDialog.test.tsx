@@ -23,6 +23,19 @@ describe('Patterns/Share dialog', () => {
     expect([sharedWith(0), sharedWith(1), sharedWith(2)]).toEqual(['Not shared', 'Shared with 1 person', 'Shared with 2 people']);
   });
 
+  test('addresses typed while people are added stay in the field once they are', async () => {
+    let done = () => {};
+    const screen = await render(<ShareDialog nativeShare={null} onInvite={() => new Promise<void>((ok) => { done = ok; })} />);
+    await screen.getByRole('button', { name: 'Share' }).click();
+    const box = screen.getByRole('textbox', { name: /Add people/ });
+    await userEvent.fill(box, 'rina@example.com');
+    await screen.getByRole('button', { name: 'Add', exact: true }).click();
+    await userEvent.fill(box, 'joko@example.com');
+    done();
+    await new Promise((r) => setTimeout(r, 30));
+    expect((box.element() as HTMLInputElement).value).toBe('joko@example.com');
+  });
+
   test('the page says who it is shared with beside Share, and Share opens the dialog on Add people', async () => {
     const screen = await render(<ShareDialog nativeShare={null} />);
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Q3 plan']);
