@@ -107,6 +107,12 @@
 /* A disabled item the pointer rests on takes focus, so the keys go on from there, but no highlight: it can't be chosen,
    so nothing lights up under the pointer, as in the system's menus. Reached with the keys, it shows the highlight. */
 @media (hover: hover) { .srp-menu__item[aria-disabled="true"]:focus:hover { background: transparent; } }
+/* On a touch screen the item with focus is one nobody pointed at: opened by a tap, the menu showed its first item gray, as
+   if chosen already. It shows its fill while it's held, and from the keyboard (:focus-visible). */
+@media (hover: none) {
+  .srp-menu__item:focus:not(:active, :focus-visible:not([data-srp-quiet]), [aria-expanded="true"]) { background: transparent; }
+  .srp-menu__item:focus:not(:active, :focus-visible:not([data-srp-quiet])) .srp-menu__shortcut { color: var(--menu-muted, var(--fg-secondary)); }
+}
 .srp-menu__item[aria-disabled="true"], .srp-menu__item[aria-disabled="true"] * { color: var(--menu-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-menu__item[aria-disabled="true"], .srp-menu__item[aria-disabled="true"] * { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 /* MenuSub: a chevron at the end, pointing where the submenu opens; the submenu overlaps the menu's padding so
@@ -121,4 +127,7 @@
 /* A border, not a background: forced colors drops backgrounds, and the separator with them. */
 .srp-menu__separator { height: var(--spacing-0); margin: var(--spacing-1) var(--spacing-0); border-block-start: var(--border-width-1) solid var(--menu-separator, var(--separator)); }
 @media (forced-colors: active) { .srp-menu__item:focus { outline-color: Highlight; } }
+/* ContextMenu's target on an iPhone or iPad: the long press is the menu's, not Safari's link preview or text selection.
+   Fields in it still take a selection. */
+@supports (-webkit-touch-callout: none) { .srp-menu-target { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } }
 }

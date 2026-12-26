@@ -34,7 +34,7 @@ import { Menu, ContextMenu, MenuItem, MenuGroup, MenuSeparator, MenuSub, Button,
 </ContextMenu>
 ```
 
-`ContextMenu` is the same menu opened from an area instead of a button: at the pointer on a right-click (or a long press on touch), or at the focused element on Shift+F10 or the Menu key.
+`ContextMenu` is the same menu opened from an area instead of a button: at the pointer on a right-click (or a long press on touch, on iPhone too), or at the focused element on Shift+F10 or the Menu key.
 
 ## When to use
 

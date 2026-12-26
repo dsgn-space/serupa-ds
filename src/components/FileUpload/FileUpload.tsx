@@ -338,7 +338,7 @@ function FileUploadRender({ ref, ...props }: FileUploadProps & React.RefAttribut
       <div className={cn('srp-file-upload__zone', over && 'srp-file-upload__zone--over')} data-over={over ? '' : undefined} data-dragging={over ? '' : undefined} role="presentation" {...drag}
         onClick={(e) => { if (!still && input.current && !(e.target instanceof Element && e.target.closest('button, input'))) input.current.click(); }}>
         <Icon icon={icons.UploadFile} className="srp-file-upload__icon" />
-        <p className="srp-file-upload__title">{props.title ?? (multiple ? sds.labels.dragFiles : sds.labels.dragFile)}</p>
+        <p className="srp-file-upload__title" data-drag={props.title == null ? '' : undefined}>{props.title ?? (multiple ? sds.labels.dragFiles : sds.labels.dragFile)}</p>
         <Button ref={chooser} variant="outline" size="sm" disabled={disabled} onClick={() => { if (!readOnly && input.current) input.current.click(); }}
           aria-disabled={readOnly || undefined}
           aria-labelledby={fieldLabel ? fieldLabel + ' ' + base + '-choose' : undefined} aria-describedby={described}>

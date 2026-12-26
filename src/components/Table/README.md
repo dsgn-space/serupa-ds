@@ -65,7 +65,7 @@ Table only lays out what you give it: sorting, filtering and selection state sta
 - A button that removes its own row takes focus away with it. Move focus to the same button in the next row, else the one before, else the table's heading.
 - With `stickyHeader`, give the frame a height through `containerProps`.
 - Use `resizable` on a header cell when its content gets cut, with `layout="fixed"` and a `width` in pixels. Pass `width` and `onWidthChange` together to remember it.
-- When a table scrolls sideways, keep the column that names each row in view with `pinStart`, and a column of row actions with `pinEnd`. They pin the first and the last cell of a row.
+- When a table scrolls sideways, keep the column that names each row in view with `pinStart`, and a column of row actions with `pinEnd`. They pin the first and the last cell of a row. With both on a 320px screen, only the first stays.
 - When there are more columns than people need at once, put a `TableColumnsMenu` above the table, and mark the column that names each row `required`.
 - For a row with more to say than fits, start it with a `TableExpandCell` and follow it with a `TableDetailRow`.
 - For thousands of rows, use `TableVirtualBody` in place of `TableBody`, with a height on the frame and set column widths. Print draws at most the first 5,000 rows, so offer an export for more.

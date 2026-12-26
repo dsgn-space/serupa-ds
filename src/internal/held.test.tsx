@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { coarsePointer, css, press } from '../../tools/test/vitest/helpers';
 import { Attachment } from '../components/Attachment/Attachment';
 import { Badge } from '../components/Badge/Badge';
@@ -10,6 +10,9 @@ import { ChatCitation } from '../components/Chat/Chat';
 import { ColorPicker } from '../components/ColorPicker/ColorPicker';
 import { ErrorSummary } from '../components/ErrorSummary/ErrorSummary';
 import { Link } from '../components/Link/Link';
+import { FileUpload } from '../components/FileUpload/FileUpload';
+import { Button } from '../components/Button/Button';
+import { Menu, MenuItem } from '../components/Menu/Menu';
 import { SerupaProvider } from './provider';
 import { TagGroup } from '../components/TagGroup/TagGroup';
 
@@ -36,6 +39,42 @@ describe('pressed on a touch screen', () => {
       expect(matchMedia('(hover: hover)').matches).toBe(false);
       const el = find(), before = look(el);
       await press(el, () => expect.poll(() => look(el)).not.toBe(before));
+    });
+  });
+});
+
+describe('on a touch screen', () => {
+  test('a menu opened by a tap shows no item as chosen; an item fills while it is held', async () => {
+    await render(<SerupaProvider locale="en-US"><Menu trigger={<Button>Actions</Button>}><MenuItem>Edit</MenuItem><MenuItem>Duplicate</MenuItem><MenuItem destructive>Delete</MenuItem></Menu></SerupaProvider>);
+    await coarsePointer(async (on) => {
+      if (!on) return;   // Chromium only
+      await userEvent.click(page.getByRole('button', { name: 'Actions' }));
+      const item = (name: string) => page.getByRole('menuitem', { name }).element();
+      await expect.poll(() => document.activeElement).toBe(item('Edit'));
+      const none = 'rgba(0, 0, 0, 0)', fill = (name: string) => css(item(name)).backgroundColor;
+      await expect.poll(() => [fill('Edit'), fill('Duplicate'), fill('Delete')]).toEqual([none, none, none]);
+      await press(item('Duplicate'), () => expect.poll(() => fill('Duplicate')).not.toBe(none));
+    });
+  });
+
+  test('from the keyboard its first item is highlighted', async () => {
+    await render(<SerupaProvider locale="en-US"><Menu trigger={<Button>Actions</Button>}><MenuItem>Edit</MenuItem><MenuItem>Duplicate</MenuItem></Menu></SerupaProvider>);
+    await coarsePointer(async (on) => {
+      if (!on) return;
+      (page.getByRole('button', { name: 'Actions' }).element() as HTMLElement).focus();
+      await userEvent.keyboard('{ArrowDown}');
+      await expect.poll(() => css(page.getByRole('menuitem', { name: 'Edit' }).element()).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+    });
+  });
+
+  test('FileUpload doesn\'t ask a phone to drag; a title of the app\'s own stays', async () => {
+    await render(<SerupaProvider locale="en-US"><FileUpload aria-label="CV" /><FileUpload aria-label="Photo" title="Your passport photo" /></SerupaProvider>);
+    await expect.element(page.getByText('Drag a file here')).toBeVisible();
+    await coarsePointer(async (on) => {
+      if (!on) return;
+      await expect.element(page.getByText('Drag a file here')).not.toBeVisible();
+      await expect.element(page.getByText('Your passport photo')).toBeVisible();
+      await expect.element(page.getByRole('button').first()).toBeVisible();
     });
   });
 });

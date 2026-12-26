@@ -8,7 +8,7 @@
 /* On a phone it stands on the bottom margin instead of the middle of the screen: the arrows are its last row, so they
    stay under the finger from one picture to the next, whatever its shape, title or caption. */
 @media (max-width: 639.98px) { .srp-dialog.srp-lightbox { align-items: end; } }
-.srp-lightbox__body { display: grid; justify-items: center; gap: var(--lightbox-gap, var(--spacing-3)); touch-action: pan-y pinch-zoom; }
+.srp-lightbox__body { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--lightbox-gap, var(--spacing-3)); touch-action: pan-y pinch-zoom; }
 .srp-lightbox__figure { display: grid; justify-items: center; gap: var(--lightbox-gap, var(--spacing-3)); margin: var(--spacing-0); min-inline-size: var(--spacing-0); inline-size: var(--sizing-full); }
 /* The stage has the picture's shape (--srp-lightbox-ratio) at its own width (--srp-lightbox-w) at most, within the
    dialog and the screen's height less the title, the arrows and a phone's notch and home bar. */
@@ -30,10 +30,11 @@
 .srp-lightbox__fallback .srp-icon { inline-size: var(--lightbox-fallback-icon, var(--spacing-6)); block-size: var(--lightbox-fallback-icon, var(--spacing-6)); }
 .srp-lightbox__caption { max-inline-size: var(--sizing-full); color: var(--lightbox-caption-color, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: center; overflow-wrap: anywhere; }
 /* Room under the arrows for their focus ring: the dialog's body scrolls, so it clips whatever reaches past its end. */
-.srp-lightbox__nav { display: flex; align-items: center; gap: var(--lightbox-gap, var(--spacing-3)); padding-block-end: calc(var(--focus-ring-width) + var(--focus-ring-offset)); }
+.srp-lightbox__nav { display: flex; max-inline-size: var(--sizing-full); align-items: center; gap: var(--lightbox-gap, var(--spacing-3)); padding-block-end: calc(var(--focus-ring-width) + var(--focus-ring-offset)); }
 /* As Carousel's arrows: with no picture that way the button goes, and its place stays, so the count doesn't move. */
 .srp-lightbox__nav > :disabled { visibility: hidden; }
-.srp-lightbox__count { min-inline-size: var(--spacing-16); color: var(--lightbox-caption-color, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: center; font-variant-numeric: tabular-nums; }
+/* Narrower than its 64px only where the arrows beside it need the room: a small phone with large text. */
+.srp-lightbox__count { inline-size: var(--spacing-16); min-inline-size: min-content; white-space: nowrap; color: var(--lightbox-caption-color, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: center; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .srp-lightbox__stage[data-fades][data-state="loaded"] .srp-lightbox__img { transition: none; } }   /* the picture appears at once */
 @media (forced-colors: active) { .srp-lightbox__stage { border: var(--border-width-1) solid CanvasText; } .srp-lightbox__stage[data-state="loaded"]::after { display: none; } }
 }
