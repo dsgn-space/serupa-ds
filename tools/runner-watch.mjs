@@ -161,9 +161,16 @@ export async function stalled(limit = STALL_MINUTES, now = Date.now()) {
   const out = [];
   const since = (t) => Math.floor((now - Date.parse(t)) / 60_000);
   const { workflow_runs: [push] } = await api(`repos/${repo}/actions/runs?event=push&branch=main&per_page=1`);
-  const quiet = push ? since(push.created_at) : Infinity;
   const groups = (await api(`repos/${repo}/git/matching-refs/heads/gh-readonly-queue/main`)).length;
   const armed = (await api(`repos/${repo}/pulls?state=open&base=main&per_page=100`)).filter((p) => p.auto_merge && !p.draft);
+  // With nothing armed, the wait starts when the oldest group still building began, not at the last merge: a group
+  // that starts after a quiet evening has kept nobody waiting for those hours (a false "stalled" on 26 Dec 2026).
+  let start = push?.created_at;
+  if (groups && !armed.length) {
+    const building = (await api(`repos/${repo}/actions/runs?event=merge_group&status=in_progress&per_page=100`)).workflow_runs.map((r) => r.created_at).sort()[0];
+    if (building && (!start || building > start)) start = building;
+  }
+  const quiet = start ? since(start) : Infinity;
   if (quiet > limit && (groups || armed.length)) out.push(`Nothing has merged into main for ${quiet} minutes, while ${groups} merge-queue group${groups === 1 ? ' builds' : 's build'} and ${armed.length} pull request${armed.length === 1 ? ' waits' : 's wait'} with auto-merge on. Look at the newest merge-queue run of CI: a job that fails every group (a picture main drew differently, a test main broke) needs a fix on main first.`);
   for (const p of armed) {
     const pull = await api(`repos/${repo}/pulls/${p.number}`);
