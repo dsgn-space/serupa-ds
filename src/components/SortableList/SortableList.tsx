@@ -30,8 +30,8 @@ export interface SortableListProps<T> extends Omit<React.HTMLAttributes<HTMLULis
   disabled?: boolean | undefined;
   /** The word before an item's name on its handle. Default: "Reorder" (from SerupaProvider labels). */
   reorderLabel?: string | undefined;
-  /** What the mouse can drag a row by: "handle" (default), or "item", anywhere on the row as well as its handle, except its
-   *  links, buttons and fields. Touch keeps to the handle either way, so a finger on the row still scrolls the page. */
+  /** What a row can be dragged by: "handle" (default), or "item", anywhere on the row as well as its handle, except its
+   *  links, buttons and fields. A finger holds the row for a moment first, so a swipe on it still scrolls the page. */
   dragFrom?: 'handle' | 'item' | undefined;
   /** Which way the items run: "vertical" (default), a column, or "horizontal", a row (tabs, chips, a board's columns)
    *  that drags and auto-scrolls sideways. In a row, Left and Right follow the reading direction, so in right-to-left
@@ -61,7 +61,7 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
   const hintId = domId('srp-sl', React.useId()) + '-hint';
   const list = React.useRef<HTMLUListElement | null>(null);
   const handles = React.useRef(new Map<string | number, HTMLButtonElement>());
-  const { pointerRef, draggedRef, begin } = useHandleDrag();
+  const { pointerRef, draggedRef, begin, hold, keepStill } = useHandleDrag();
   const row = props.orientation === 'horizontal';
   // Where a box starts and how long it is along the axis.
   const lead = (b: DOMRect) => row ? b.left : b.top, span = (b: DOMRect) => row ? b.width : b.height;
@@ -142,7 +142,7 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
   // Pointer: press a handle (or, with dragFrom="item", the row) and move more than a few pixels to drag; the row follows
   // the pointer.
   const latest = useLatest({ items, getKey, finish });
-  const onPointerDown = (key: string | number) => (e: { pointerId: number; button: number; clientX: number; clientY: number }, item: HTMLElement, byHandle: boolean) => {
+  const onPointerDown = (key: string | number) => (e: { pointerId: number; pointerType?: string; button: number; clientX: number; clientY: number }, item: HTMLElement, byHandle: boolean, held?: boolean) => {
     draggedRef.current = false;
     if (byHandle && drag && !drag.pointer && e.button === 0 && !props.disabled) {
       dropping.current = true;
@@ -195,22 +195,26 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
         return edgeScroll(box, row, along(p), page ? 0 : lead(b), page ? (row ? window.innerWidth : window.innerHeight) : lead(b) + span(b));
       },
       end: (p, cancel) => { const d = placeAt(p) || current.current; if (d && d.pointer) latest.current.finish(d, !cancel); },
-    });
+    }, held);
   };
-  // dragFrom="item": a mouse press anywhere on a row, except on what it holds that's pressed itself. Heard on the list,
+  // dragFrom="item": a mouse press anywhere on a row, or a finger held on it (one that moves first scrolls the page),
+  // except on what it holds that's pressed itself. Heard on the list,
   // not through React, so a press in a menu or dialog a row opens elsewhere on the page isn't one.
   const press = useLatest((e: PointerEvent) => {
-    if (props.dragFrom !== 'item' || e.pointerType !== 'mouse' || e.defaultPrevented || onControl(e.target)) return;
+    if (props.dragFrom !== 'item' || props.disabled || e.defaultPrevented || onControl(e.target)) return;
     const li = e.target instanceof Element ? e.target.closest<HTMLElement>('li[data-key]') : null, it = items.find((x) => String(getKey(x)) === li?.dataset.key);
-    if (li && it !== undefined && li.parentElement === list.current) onPointerDown(getKey(it))(e, li, false);
+    if (!li || it === undefined || li.parentElement !== list.current) return;
+    const take = onPointerDown(getKey(it));
+    if (e.pointerType === 'mouse') take(e, li, false); else hold(e, (at) => take(at, li, false, true));
   });
   React.useEffect(() => {
     const n = list.current;
     if (!n) return;
     const on = (e: PointerEvent) => press.current(e);
     n.addEventListener('pointerdown', on);
-    return () => n.removeEventListener('pointerdown', on);
-  }, [press]);
+    if (props.dragFrom === 'item') n.addEventListener('touchmove', keepStill, { passive: false });
+    return () => { n.removeEventListener('pointerdown', on); n.removeEventListener('touchmove', keepStill); };
+  }, [press, keepStill, props.dragFrom]);
   const tops = React.useRef(new Map<string, number>());
   // The rows that change place glide there (FLIP): each starts where it showed (mid-way through an earlier move, or
   // where the pointer left it), offset by translate, and the transition in the CSS takes it to its new slot. The row

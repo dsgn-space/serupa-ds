@@ -14,6 +14,7 @@ import type { DateRange, DateRangeInput } from '../DateRangePicker/DateRangePick
 import { en as rangeWords } from './labels';
 import { en as pickerWords } from '../DateRangePicker/labels';
 import { useControllable } from '../../internal/controllable';
+import { useBreakpoint } from '../../internal/media';
 
 const words = /* @__PURE__ */ Object.assign({}, rangeWords, pickerWords);
 
@@ -24,7 +25,7 @@ export interface RangeCalendarProps extends Omit<React.HTMLAttributes<HTMLDivEle
   defaultValue?: DateRangeInput | null | undefined;
   /** Called once both ends are picked, with the range (local midnights, start first), and details: iso is the same range as "yyyy-mm-dd". */
   onValueChange?: ((value: { start: Date; end: Date }, details: { iso: { start: string; end: string } }) => void) | undefined;
-  /** Months side by side: 1 (default) or 2. Two stack on a narrow screen. */
+  /** Months side by side: 1 (default) or 2. A screen under 640px shows one either way, and its arrows turn it. */
   months?: 1 | 2 | undefined;
   /** The month shown first (controlled): any day in it. Use with onMonthChange. */
   month?: Date | undefined;
@@ -99,7 +100,10 @@ function RangeCalendarRender({ ref, ...props }: RangeCalendarProps & React.RefAt
     const h = home();
     if (!props.month && !system.same(ownMonth, h)) showMonth(h);
   });
-  const two = props.months === 2;
+  // Two months only where they fit side by side. The server can't know, so it draws both and the CSS hides the second
+  // on a narrow screen until this has the answer.
+  const wide = useBreakpoint('sm', { serverValue: true });
+  const two = props.months === 2 && wide;
   // In a Field, its label names the group: a <label for> can't name a group, so it's aria-labelledby, as RadioGroup's.
   const fieldLabel = React.useContext(FieldContext)?.labelId;
   const labelledBy = rest['aria-labelledby'] ?? (rest['aria-label'] ? undefined : fieldLabel);
@@ -176,7 +180,7 @@ function RangeCalendarRender({ ref, ...props }: RangeCalendarProps & React.RefAt
 }
 
 /* RangeCalendar: a calendar that stays on the page and picks a start and an end (a booking's dates, a report's period,
-   a leave request), one or two months side by side. The first pick (a press, or Enter on a day) is the start, and the
+   a leave request), one or two months side by side (one on a screen under 640px). The first pick (a press, or Enter on a day) is the start, and the
    next on or after it the end; a day before the start moves the start. While the end is to come, the days up to the
    one under the pointer or focus are shaded as a preview. The value changes only once both are picked, and the range is then said ("Selected range: Nov 3 – 8,
    2026"). Escape drops a half-picked range. The ends are named "start date" and "end date" and the days between

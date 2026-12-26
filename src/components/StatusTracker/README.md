@@ -31,7 +31,7 @@ import { StatusTracker } from '@diki-stwn/serupa-ds';
 
 Drawn from the `Playground` story.
 
-1. **Day** (`.srp-status-tracker__day`): one bar. Up is solid, degraded striped, down half as tall, no data a light fill.
+1. **Day** (`.srp-status-tracker__day`): one bar, as tall as the strip, in its state's color. No data is a light fill.
 2. **Caption** (`.srp-status-tracker__caption`): the focused or pointed day in words. While it's shown, the other bars fade; a day without data darkens instead (lightens in dark mode) and the others stay as they are.
 3. **Summary** (`.srp-status-tracker__summary`): the share of days up and the number of incidents, or your own line.
 4. **Legend** (`.srp-status-tracker__legend`): the four states with their shapes.
@@ -52,7 +52,7 @@ Drawn from the `Playground` story.
 
 - **Role and name:** the strip is a list named by `label`; each day is an item named with its date, its state in words and its note. State is shown by shape too, not by color alone (WCAG 1.4.1).
 - **Keyboard:** the strip is one tab stop, on the latest day; see the table.
-- **Contrast:** the up, degraded and down bars keep 3:1 against the page (a day without data is the light `fill` fill, as Switch's track is), the caption 4.5:1, the summary and legend 4.5:1, in every theme (`StatusTracker.test.tsx`). In forced-colors mode the bars are drawn in the system's text color, the stripes kept.
+- **Contrast:** the up, degraded and down bars keep 3:1 against the page (a day without data is the light `fill` fill, as Switch's track is), the caption 4.5:1, the summary and legend 4.5:1, in every theme (`StatusTracker.test.tsx`). The day's state is always in words too: in the caption, in the day's name and in the legend. When a person asks for more contrast, or in forced-colors mode (where the bars take the system's text color), degraded is also striped and down half as tall.
 - **What's still yours:** a `label` that says what is tracked, and notes that say what happened.
 
 ### Keyboard
@@ -86,7 +86,7 @@ Each is an optional override: set it on the page, a container or one StatusTrack
 | Token | Default | Use |
 | --- | --- | --- |
 | `--status-tracker-up` | `success` | An up day's bar (3:1 on the page). |
-| `--status-tracker-degraded` | `warning` | A degraded day's stripes and outline (3:1). |
+| `--status-tracker-degraded` | `warning` | A degraded day (3:1). |
 | `--status-tracker-down` | `danger` | A down day's bar (3:1). |
 | `--status-tracker-none` | `fill` | A day without data: the sunken control fill Switch's track has, a fill so a thin bar still shows (the legend and the day's name say it, so it needn't be 3:1). |
 | `--status-tracker-none-shown` | `fg-tertiary` | A day without data while it's shown: a step darker, or lighter in dark mode. |

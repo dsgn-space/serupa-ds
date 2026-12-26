@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, forcedColors, iconPoints, press, disabledLook, tabTo } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, forcedColors, iconPoints, press, disabledLook, settled, tabTo } from '../../../tools/test/vitest/helpers';
 import { Calendar, type CalendarProps } from './Calendar';
 
 const q = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector(sel) as T;
@@ -250,10 +250,19 @@ describe('Calendar', () => {
     await expect.poll(() => look('tok-old')).not.toContain('rgb(1, 2, 3)');
   });
 
-  test('pressed: a day held down fills with pressed, one step past hover', async () => {
-    await render(<Cal />);
-    const d = cal('[data-date="2025-03-12"]');
-    await press(d, () => expect.poll(() => css(d).backgroundColor).toBe(color('var(--fill)')));
+  test('held down, a day, the heading, a month and a shortcut keep the fill they have under the pointer', async () => {
+    await render(<Calendar data-testid="cal" locale="en-US" defaultValue={new Date(2025, 2, 10)} weekStartsOn={0} presets={[{ label: 'First', value: new Date(2025, 2, 1) }, { label: 'Tenth', value: new Date(2025, 2, 10) }]} />);
+    const same = async (b: HTMLElement) => {
+      await userEvent.hover(b);
+      await settled(b);
+      const look = () => css(b).backgroundColor + css(b).backgroundImage, before = look();
+      await press(b, async () => { await settled(b); expect(look(), b.textContent).toBe(before); });
+    };
+    for (const b of document.querySelectorAll<HTMLElement>('[data-testid=cal] .srp-calendar__preset')) await same(b);
+    await same(cal('[data-date="2025-03-12"]'));
+    await same(cal('.srp-calendar__heading'));
+    await expect.poll(() => document.querySelector('[data-testid=cal] .srp-calendar__period')).not.toBeNull();
+    await same(cal('.srp-calendar__period:not([data-selected])'));
   });
 
   test('a month arrow that reaches min or max hands focus to the other arrow, rather than drop it to the page (FJ1)', async () => {

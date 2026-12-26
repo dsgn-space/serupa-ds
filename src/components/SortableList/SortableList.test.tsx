@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { userEvent, page } from 'vitest/browser';
-import { contrast, css, drag, settled, THEMES, withMotion, color, press } from '../../../tools/test/vitest/helpers';
+import { userEvent, page, server } from 'vitest/browser';
+import { contrast, css, drag, finger, settled, THEMES, withMotion, color, press } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { SortableList } from './SortableList';
@@ -155,7 +155,7 @@ describe('SortableList', () => {
     (document.elementFromPoint(x, y + dy) || el).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
   };
 
-  test('dragFrom="item": the mouse drags a row by its text as well as its handle; touch, and the default, only by the handle; a plain click changes nothing', async () => {
+  test('dragFrom="item": the mouse drags a row by its text as well as its handle; a finger that moves at once, and the default, only by the handle; a plain click changes nothing', async () => {
     const moves: Array<{ from: number; to: number }> = [];
     const { rerender } = await render(<List moves={moves} dragFrom="item" />);
     const text = (name: string) => handle(name).closest('li')!.querySelector('span[data-index]')!;
@@ -170,6 +170,42 @@ describe('SortableList', () => {
     await rerender(<List moves={moves} />);
     await pull(text('Gemini'), step + 4);
     expect(moves.length).toBe(2);
+  });
+
+  test.runIf(server.browser === 'chromium')('dragFrom="item" on a phone: a finger held on a row drags it and the page stays still; a swipe across it scrolls the page', async () => {
+    const moves: Array<{ from: number; to: number }> = [];
+    await render(<div style={{ height: '3000px' }}><List moves={moves} dragFrom="item" /></div>);
+    const text = (name: string) => handle(name).closest('li')!.querySelector('span[data-index]')!.getBoundingClientRect();
+    const step = text('Gemini').top - text('Apollo').top, a = text('Apollo');
+    await finger({ x: a.x + 5, y: a.y + 5 }, { x: a.x + 5, y: a.y + 9 + step }, 450);
+    await expect.poll(() => names()).toEqual(['Gemini', 'Apollo', 'Mercury', 'Artemis']);
+    expect([moves, window.scrollY]).toEqual([[{ from: 0, to: 1 }], 0]);
+    const last = text('Artemis');
+    try {
+      await finger({ x: last.x + 5, y: last.y + 5 }, { x: last.x + 5, y: last.y - 95 });
+      await expect.poll(() => window.scrollY).toBeGreaterThan(20);
+      expect(moves.length).toBe(1);
+    } finally { window.scrollTo(0, 0); }
+  });
+
+  test('dragFrom="item": a finger held on a row lifts it before it moves; let go it stays, moved first or taken away by the browser it was never picked up', async () => {
+    const moves: Array<{ from: number; to: number }> = [];
+    await render(<List moves={moves} dragFrom="item" />);
+    const row = handle('Apollo').closest('li')!, text = row.querySelector('span[data-index]')!, b = text.getBoundingClientRect();
+    const at = (type: string, dy = 0, id = 41) => (type === 'pointerdown' ? text : window).dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, isPrimary: true, button: 0, pointerId: id, pointerType: 'touch', clientX: b.x + 4, clientY: b.y + 4 + dy }));
+    const rest = () => new Promise((r) => setTimeout(r, 400));
+    at('pointerdown'); at('pointermove', 3);
+    expect(window.dispatchEvent(new MouseEvent('contextmenu', { cancelable: true }))).toBe(false);   // no menu for a long press
+    await rest();
+    expect(row.hasAttribute('data-dragging')).toBe(true);
+    at('pointerup', 3);
+    await expect.poll(() => row.hasAttribute('data-dragging')).toBe(false);
+    for (const end of [() => at('pointermove', 30), () => at('pointercancel')]) {
+      at('pointerdown'); at('pointermove', 60, 42); at('pointerup', 0, 42); end(); await rest();
+      expect(row.hasAttribute('data-dragging')).toBe(false);
+      at('pointerup');
+    }
+    expect([moves, window.dispatchEvent(new MouseEvent('contextmenu', { cancelable: true }))]).toEqual([[], true]);
   });
 
   test('dragFrom="item": a button, a link or a field in a row keeps its press; the click a drag ends in presses nothing', async () => {

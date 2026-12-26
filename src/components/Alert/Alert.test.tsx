@@ -160,6 +160,15 @@ describe('Alert', () => {
     expect(low).toEqual([]);
   });
 
+  test('an outline action is solid: no status tint shows through it, in any theme', async () => {
+    await render(<Box>{TONES.map((t) => <Alert key={t} data-t={t} tone={t} actions={<><Button size="sm" variant="outline">Act</Button><Button size="sm" variant="outline" destructive>Delete</Button></>}>{'Message ' + t}</Alert>)}</Box>);
+    for (const th of THEMES) {
+      document.documentElement.setAttribute('data-theme', th);
+      const solid = color('var(--bg-raised)');
+      for (const t of TONES) for (const b of tone(t).querySelectorAll('button')) expect(css(b).backgroundColor, `${th} ${t}`).toBe(solid);
+    }
+  });
+
   test('an outline action, the one the guide asks for, reads 4.5:1 on every tone in every theme, resting and hovered', async () => {
     await render(<Box>{TONES.map((t) => <Alert key={t} data-t={t} tone={t} actions={<Button size="sm" variant="outline">Act</Button>}>{'Message ' + t}</Alert>)}</Box>);
     const low: string[] = [];

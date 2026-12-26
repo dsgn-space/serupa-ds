@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect } from 'vitest';
 import type { ReactElement } from 'react';
-import { commands, userEvent } from 'vitest/browser';
+import { cdp, commands, userEvent } from 'vitest/browser';
 import { TOUCH } from './touch';
 
 declare module 'vitest/browser' {
@@ -391,3 +391,17 @@ export const planFill = (low: string[]): string[] => low.filter((x) => !/^yellow
  * any other entry still fails.
  */
 export const planBright = (low: string[]): string[] => low.filter((x) => !/ 2\.(15|77)$/.test(x));
+
+/** A real finger on the page (Chromium only, through its devtools protocol): down at `from`, held for `hold` ms, moved to
+ *  `to` in steps, then let go. The browser scrolls, cancels the pointer and sends touch events as on a phone, which a
+ *  dispatched PointerEvent doesn't. */
+export async function finger(from: { x: number; y: number }, to: { x: number; y: number }, hold = 0): Promise<void> {
+  const session = cdp() as unknown as { send: (method: string, params: object) => Promise<unknown> };
+  const frame = window.frameElement?.getBoundingClientRect(), wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const at = (type: string, i: number) => session.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: (frame?.x ?? 0) + from.x + (to.x - from.x) * i / 8, y: (frame?.y ?? 0) + from.y + (to.y - from.y) * i / 8 }] });
+  await at('touchStart', 0);
+  await wait(hold);
+  for (let i = 1; i <= 8; i++) { await at('touchMove', i); await wait(20); }
+  await at('touchEnd', 8);
+  await wait(50);
+}

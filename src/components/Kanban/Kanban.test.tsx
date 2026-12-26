@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, press } from '../../../tools/test/vitest/helpers';
+import { page, server, userEvent } from 'vitest/browser';
+import { THEMES, color, contrast, css, finger, press } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { SortableList } from '../SortableList/SortableList';
@@ -366,7 +366,7 @@ describe('Kanban', () => {
     expect([names(), moves.map((m) => m.to)]).toEqual([['To do: bac', 'Doing: d', 'Done: '], [{ column: 'todo', index: 1 }]]);
   });
 
-  test('dragFrom="item": the mouse drags a card by its text; touch, a control on it, and the default only by the handle; the hands follow', async () => {
+  test('dragFrom="item": the mouse drags a card by its text; a finger that moves at once, a control on it, and the default only by the handle; the hands follow', async () => {
     const moves: KanbanMove<T>[] = [];
     const { rerender } = await render(<Board moves={moves} dragFrom="item" />);
     const board = document.querySelector<HTMLElement>('[data-component="kanban"]')!;
@@ -389,6 +389,18 @@ describe('Kanban', () => {
     await rerender(<Board moves={moves} />);
     await pull(body('Bravo'), 'mouse');
     expect([names(), moves.length]).toEqual([['To do: bc', 'Doing: d', 'Done: a'], 1]);
+  });
+
+  test.runIf(server.browser === 'chromium')('dragFrom="item" on a phone: a finger held on a card, or on its handle at once, drags it to another column', async () => {
+    const moves: KanbanMove<T>[] = [];
+    await render(<Board moves={moves} dragFrom="item" />);
+    const a = handle('Alpha').element().nextElementSibling!.getBoundingClientRect(), b = document.querySelectorAll('ul[role=list]')[1]!.getBoundingClientRect();
+    await finger({ x: a.x + 5, y: a.y + 5 }, { x: b.x + 40, y: b.y + 8 }, 450);
+    await expect.poll(() => moves.map((m) => m.to.column)).toEqual(['doing']);
+    // By the handle at once, with no hold, and out of the column it's drawn in.
+    const h = handle('Bravo').element().getBoundingClientRect();
+    await finger({ x: h.x + 5, y: h.y + 5 }, { x: b.x + 40, y: b.y + 8 });
+    await expect.poll(() => [names()[0], moves.map((m) => m.to.column)]).toEqual(['To do: c', ['doing', 'doing']]);
   });
 
   test('a pointer drag that is cancelled changes nothing', async () => {

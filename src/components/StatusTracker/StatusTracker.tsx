@@ -138,7 +138,7 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
 }
 
 /* StatusTracker: a strip of bars, one a day, for uptime or job history. Each state differs by shape as well as color:
-   up a solid bar, degraded a striped one, down a short one, no data a light one. The strip is one tab stop: the arrow
+   a plain bar in the state's color, light for no data. The strip is one tab stop: the arrow
    keys, Home and End move between days, and the caption under it says the focused or pointed day in words ("Nov 3,
    2026: Degraded. API slow"), as each bar's name does for screen readers, while the other bars fade. A summary line and a legend follow. */
 /** A strip of day bars for uptime or job history, with each day in words and a summary.

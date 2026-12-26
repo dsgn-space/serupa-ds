@@ -17,8 +17,9 @@ const EnUS = ({ children }: { children: React.ReactNode }) => <SerupaProvider lo
 const dialog = () => document.querySelector('dialog') as HTMLDialogElement;
 const title = () => document.getElementById(dialog().getAttribute('aria-labelledby') || '')?.textContent;
 const described = () => document.getElementById(dialog().getAttribute('aria-describedby') || '')?.textContent;
-const prev = () => page.getByRole('button', { name: 'Previous image' });
-const next = () => page.getByRole('button', { name: 'Next image' });
+// The arrow that leads nowhere is hidden, so it's found by asking for hidden ones too.
+const prev = () => page.getByRole('button', { name: 'Previous image', includeHidden: true });
+const next = () => page.getByRole('button', { name: 'Next image', includeHidden: true });
 const said = (text: string) => expect.poll(() => document.querySelector('[data-srp-announcer]')?.textContent || '', { timeout: 3000 }).toContain(text);
 
 function Gallery(p: Partial<React.ComponentProps<typeof Lightbox>>) {
@@ -87,6 +88,18 @@ describe('Lightbox', () => {
     await userEvent.keyboard('{Enter}{Enter}');
     expect(title()).toBe('A red square');
     await expect.element(next()).toHaveFocus();
+  });
+
+  test('at either end the arrow that leads nowhere is gone, and the count stays where it was', async () => {
+    await render(<Gallery />, { wrapper: EnUS });
+    await userEvent.click(page.getByRole('button', { name: 'Open A red square' }));
+    const dir = (name: string) => css(page.getByRole('button', { name, includeHidden: true }).element()).visibility, x = () => Math.round(document.querySelector('.srp-lightbox__count')!.getBoundingClientRect().x);
+    const at = x();
+    expect([dir('Previous image'), dir('Next image')]).toEqual(['hidden', 'visible']);
+    await userEvent.keyboard('{ArrowRight}');
+    await expect.poll(() => [dir('Previous image'), dir('Next image'), x()]).toEqual(['visible', 'visible', at]);
+    await userEvent.keyboard('{End}');
+    await expect.poll(() => [dir('Previous image'), dir('Next image'), x()]).toEqual(['visible', 'hidden', at]);
   });
 
   test('loop goes from the last picture to the first, and back', async () => {
