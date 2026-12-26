@@ -101,6 +101,13 @@ function CarouselRender({ ref, ...props }: CarouselProps & React.RefAttributes<H
   // null counts as not passed, as before.
   const [held, setOwn, controlled] = useControllable<number>(props.index == null ? undefined : props.index, props.defaultIndex || 0, 'Carousel', 'index');
   const index = clamp(held);
+  // Slides taken away past the current one: it stays where it was moved back to, rather than jumping on again when
+  // a slide comes back.
+  const hadSlides = React.useRef(count);
+  React.useEffect(() => {
+    if (count < hadSlides.current && !controlled && held !== index) setOwn(index);
+    hadSlides.current = count;
+  }, [count, controlled, held, index, setOwn]);
   const loop = !!props.loop && last > 0;
   // Pages for the dots: with 3 per view and 7 slides, 1–3, 4–6 and 5–7; a dot goes to its page's first slide.
   // While people scroll (a swipe, a drag), the slide the view is passing: the dots follow it as they follow the

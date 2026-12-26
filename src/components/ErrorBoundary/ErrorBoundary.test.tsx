@@ -196,3 +196,19 @@ describe('ErrorBoundary', () => {
     expect(document.activeElement?.id).toBe('before');
   });
 });
+
+describe('ErrorBoundary: Try again, and it breaks again', () => {
+  test('focus stays on the fallback rather than falling to the page', async () => {
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      function AlwaysBroken(): React.ReactElement { throw new Error('still broken'); }
+      await render(<SerupaProvider locale="en-US"><ErrorBoundary><AlwaysBroken /></ErrorBoundary></SerupaProvider>);
+      await userEvent.click(page.getByRole('button', { name: 'Try again' }));
+      await expect.element(page.getByRole('alert')).toBeVisible();
+      expect(document.activeElement).not.toBe(document.body);
+      expect(document.activeElement!.closest('[data-component="error-boundary"]')).not.toBeNull();
+    } finally {
+      quiet.mockRestore();
+    }
+  });
+});

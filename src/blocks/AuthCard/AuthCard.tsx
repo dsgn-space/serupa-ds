@@ -116,11 +116,12 @@ export interface AuthCardProps {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const thenable = (v: unknown): v is PromiseLike<unknown> => v != null && typeof (v as PromiseLike<unknown>).then === 'function';
-/** Runs `then` with the answer: now when it's a boolean, so nothing waits a tick; when it settles when it's a promise. */
-function answer(out: boolean | PromiseLike<boolean>, then: (ok: boolean) => void, busy: (on: boolean) => void, failed: () => void) {
+/** Runs `then` with the answer: now when it's a boolean, so nothing waits a tick; when it settles when it's a promise.
+ *  An answer that comes once the card has gone (the page moved on) does nothing: no onSignedIn, nothing said. */
+function answer(out: boolean | PromiseLike<boolean>, then: (ok: boolean) => void, busy: (on: boolean) => void, failed: () => void, alive: React.RefObject<boolean>) {
   if (!thenable(out)) { then(out); return; }
   busy(true);
-  out.then((ok) => { busy(false); then(ok); }, () => { busy(false); failed(); });
+  out.then((ok) => { if (alive.current) { busy(false); then(ok); } }, () => { if (alive.current) { busy(false); failed(); } });
 }
 
 /** The sign-in card: email and password, then a one-time code, then signed in. */
@@ -143,7 +144,12 @@ export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, done
   const [errors, setErrors] = React.useState<ErrorSummaryItem[]>(() => (failed === 'empty' ? problems('', '') : failed === 'wrong' ? wrong : []));
   const [code, setCode] = React.useState('');
   const [codeError, setCodeError] = React.useState<string | null>(null);
-  const [busy, setBusy] = React.useState(false);
+  const [busy, setBusyShown] = React.useState(false);
+  // busy as it is now, not as last drawn: a second press before the button shows it's busy checks nothing more.
+  const checking = React.useRef(false);
+  const setBusy = (on: boolean) => { checking.current = on; setBusyShown(on); };
+  const alive = React.useRef(true);
+  React.useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   // A check that couldn't run: its words under the button, until the next try.
   const [failure, setFailure] = React.useState(false);
   // Each failed try remounts the error summary, so it takes focus and is read again even when its errors are the
@@ -182,7 +188,7 @@ export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, done
   const fieldError = (id: string) => errors.find((e) => e.field === id)?.message;
   const signIn = (e: React.FormEvent) => {
     e.preventDefault();
-    if (busy) return;
+    if (checking.current) return;
     setFailure(false);
     const found = problems(email, password);
     if (found.length) { setErrors(found); setTries((n) => n + 1); return; }
@@ -190,11 +196,11 @@ export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, done
     answer(check(email.trim(), password), (ok) => {
       if (!ok) { setErrors(wrong); setTries((n) => n + 1); return; }
       go(verify ? 'code' : 'done');
-    }, setBusy, fail);
+    }, setBusy, fail, alive);
   };
   const confirm = (e: React.FormEvent) => {
     e.preventDefault();
-    if (busy || !verify) return;
+    if (checking.current || !verify) return;
     setFailure(false);
     // The same error again (a second wrong code) doesn't change the field's words, so the field doesn't say it again:
     // it's said here. A check that waits clears the error first, and the field says it when it comes back.
@@ -208,7 +214,7 @@ export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, done
       if (mine !== round.current) return;
       if (!ok) { show(l.codeWrong); return; }
       go('done');
-    }, (on) => { if (mine !== round.current) return; if (on) waited = true; setBusy(on); }, () => { if (mine === round.current) fail(); });
+    }, (on) => { if (mine !== round.current) return; if (on) waited = true; setBusy(on); }, () => { if (mine === round.current) fail(); }, alive);
   };
   const title = (text: string) => <Heading level={headingLevel} size="xl" id={ids.title} ref={heading} tabIndex={-1} className="outline-none">{text}</Heading>;
 

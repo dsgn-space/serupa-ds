@@ -156,7 +156,7 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
   // By group, in the order each first appears among the rows; the rows keep their order inside a group.
   const groups = React.useMemo(() => {
     const m = new Map<string, Row[]>();
-    for (const r of rows) { const g = r.c.group || labels.otherCommands; m.set(g, (m.get(g) || []).concat(r)); }
+    for (const r of rows) { const g = r.c.group || labels.otherCommands, list = m.get(g); if (list) list.push(r); else m.set(g, [r]); }   // push, not concat: a copy of the group for each row took time with its size squared
     return [...m];
   }, [rows, labels.otherCommands]);
   const usable = groups.flatMap(([, rs]) => rs).filter((r) => !r.c.disabled);   // in the order listed, which is the arrows' order

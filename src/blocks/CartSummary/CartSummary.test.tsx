@@ -236,3 +236,28 @@ describe('hunt r4', () => {
     expect((box.element() as HTMLInputElement).value).toBe('FREESHIP');
   });
 });
+
+describe('CartSummary: a double press of Remove, and a cart gone during Check out', () => {
+  test('two quick presses of Remove open one Undo and remove once, and Check out leaves no Undo behind', async () => {
+    const remove = vi.fn(), onCheckout = vi.fn();
+    await render(<Cart spy={{ remove }} onCheckout={onCheckout} />);
+    const b = page.getByRole('button', { name: 'Remove Linen shirt' }).element() as HTMLButtonElement;
+    b.click();
+    b.click();
+    await expect.poll(() => page.getByRole('button', { name: 'Undo' }).elements().length).toBe(1);
+    await userEvent.click(page.getByRole('button', { name: 'Check out' }));
+    await expect.poll(() => onCheckout.mock.calls.length).toBe(1);
+    expect(remove).toHaveBeenCalledTimes(1);
+    expect(page.getByRole('button', { name: 'Undo' }).elements()).toHaveLength(0);
+  });
+
+  test('a cart gone while Check out makes its removals final checks nothing out', async () => {
+    const onCheckout = vi.fn();
+    const screen = await render(<Cart onCheckout={onCheckout} />);
+    await userEvent.click(page.getByRole('button', { name: 'Remove Linen shirt' }));
+    (page.getByRole('button', { name: 'Check out' }).element() as HTMLButtonElement).click();
+    await screen.unmount();
+    await new Promise((done) => setTimeout(done, 50));
+    expect(onCheckout).not.toHaveBeenCalled();
+  });
+});

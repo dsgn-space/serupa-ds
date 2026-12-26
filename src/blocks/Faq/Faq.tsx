@@ -62,7 +62,8 @@ export interface FaqProps {
   groups: readonly FaqGroup[];
   /** The FAQ's heading level, to fit the page. Groups and questions take the next levels. Default: 2. */
   headingLevel?: 2 | 3 | undefined;
-  /** Shows the search field. Default: true when there are more than 6 questions. */
+  /** Shows the search field. Default: true when there are more than 6 questions, or a defaultQuery. Without the field,
+      the questions aren't filtered. */
   searchable?: boolean | undefined;
   /** How to reach a person, under "Still stuck?": a sentence and a Button or Link. Leave it out only when the
       page already says how, next to the FAQ. */
@@ -77,8 +78,6 @@ export interface FaqProps {
 
 const text = (q: FaqQuestion) => [q.question, typeof q.answer === 'string' ? q.answer : '', q.keywords || ''].join(' ');
 const terms = (query: string) => query.split(/\s+/).filter(Boolean);
-// Every word of the search is somewhere in the question, its answer or its keywords; case and accents don't count.
-const matches = (q: FaqQuestion, query: string) => terms(query).every((t) => highlightRanges(text(q), t).length > 0);
 
 /** Questions and answers in groups: find-in-page reaches closed answers, a search filters them, a link opens one,
     and "Still stuck?" is always there. */
@@ -89,8 +88,14 @@ export function Faq({ groups, headingLevel = 2, searchable, contact, defaultOpen
   const all = groups.flatMap((g) => g.questions);
   const [open, setOpen] = React.useState<string[]>(() => (defaultOpen ? defaultOpen.slice() : []));
   const [query, setQuery] = React.useState(defaultQuery);
-  const q = query.trim();
-  const shown = groups.map((g) => ({ ...g, questions: g.questions.filter((x) => matches(x, q)) })).filter((g) => g.questions.length);
+  // The search shows past 6 questions, and when the page opens on one (defaultQuery): a search people can't see, and
+  // so can't clear, filters nothing.
+  const searching = searchable ?? (all.length > 6 || !!defaultQuery.trim());
+  const q = searching ? query.trim() : '';
+  // Every word of the search is somewhere in the question, its answer or its keywords; case and accents don't count.
+  // highlightRanges reads a question it can't match in one pass, so a search that finds few is quick on many.
+  const words = terms(q);
+  const shown = groups.map((g) => ({ ...g, questions: g.questions.filter((x) => words.every((t) => highlightRanges(text(x), t).length > 0)) })).filter((g) => g.questions.length);
   const count = shown.reduce((n, g) => n + g.questions.length, 0);
   // A link to #question-id opens that question and moves focus to its button, on load and on a later hash change.
   const root = React.useRef<HTMLElement>(null);
@@ -123,7 +128,7 @@ export function Faq({ groups, headingLevel = 2, searchable, contact, defaultOpen
   return (
     <section ref={root} aria-labelledby={id} className="flex flex-col gap-6">
       <Heading level={headingLevel} id={id}>{w.title}</Heading>
-      {(searchable ?? all.length > 6) ? (
+      {searching ? (
         <div className="flex flex-col gap-2">
           <Field label={w.search}>
             <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -131,7 +136,7 @@ export function Faq({ groups, headingLevel = 2, searchable, contact, defaultOpen
           <p role="status" className="m-0 text-sm text-fg-secondary">{q ? w.results(count, all.length, locale) : ''}</p>
         </div>
       ) : null}
-      {count === 0 ? <p className="m-0">{w.noMatch(q, !!contact)}</p> : shown.map((g) => (
+      {count === 0 ? (q ? <p className="m-0">{w.noMatch(q, !!contact)}</p> : null) : shown.map((g) => (
         <div key={g.id} className="flex flex-col gap-2">
           {g.title ? <Heading level={level} size="lg" id={`${id}-${g.id}`}>{g.title}</Heading> : null}
           <Accordion selectionMode="multiple" value={open} onValueChange={setOpen} headingLevel={titled ? (level + 1) as 4 | 5 : level}>

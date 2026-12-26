@@ -273,7 +273,11 @@ function ChartRender({ ref, series: givenSeries, ...props }: ChartProps & React.
   const ticks = niceTicks(lo, hi, Math.max(2, Math.floor((height - PAD_TOP - AXIS) / 48)));
   const t0 = ticks[0] ?? lo, tN = ticks[ticks.length - 1] ?? hi;
   const tickText = ticks.map(fmt);
-  const start = Math.ceil(Math.max(0, ...(heat ? series.map((sr) => sr.name) : tickText).map((t) => t.length)) * CHAR) + 10;
+  // The labels' column takes at most two fifths of the width, so the plot keeps the rest on a narrow screen; a label
+  // longer than that is cut short with an ellipsis (its cells, and the table, still say it whole).
+  const start = Math.min(Math.ceil(Math.max(0, ...(heat ? series.map((sr) => sr.name) : tickText).map((t) => t.length)) * CHAR) + 10, Math.max(10 + CHAR, Math.floor(width * 0.4)));
+  const fits = Math.max(1, Math.floor((start - 10) / CHAR));
+  const fit = (t: string) => { const ch = Array.from(t); return ch.length > fits ? ch.slice(0, Math.max(1, fits - 1)).join('') + '…' : t; };
   const pw = Math.max(1, width - start - PAD_END), ph = Math.max(1, height - PAD_TOP - AXIS);
   const { band, flip, x: xAt, y: yAt, py, bar } = layout(series, n, type, stacked, start, pw, ph, t0, tN, width, rtl);
   const step = type === 'bar' || heat ? band : n > 1 ? (pw - 2 * INSET) / (n - 1) : pw;
@@ -529,7 +533,7 @@ function ChartRender({ ref, series: givenSeries, ...props }: ChartProps & React.
               ) : heat ? (
                 <>
                   <g className="srp-chart__axis" aria-hidden>
-                    {series.map((sr, s) => <text key={s} className="srp-chart__label" x={flip(start - 6)} y={at(PAD_TOP + rh * (s + 0.5))} dy="0.32em" textAnchor={rtl ? 'start' : 'end'}>{sr.name}</text>)}
+                    {series.map((sr, s) => <text key={s} className="srp-chart__label" x={flip(start - 6)} y={at(PAD_TOP + rh * (s + 0.5))} dy="0.32em" textAnchor={rtl ? 'start' : 'end'}>{fit(sr.name)}</text>)}
                     {categories.map((c, i) => (i % every ? null : <text key={i} className="srp-chart__label" x={at(cell(0, i).x + band / 2)} y={PAD_TOP + ph + AXIS - 6} textAnchor="middle">{c}</text>))}
                   </g>
                   {series.map((sr, s) => (
@@ -554,7 +558,7 @@ function ChartRender({ ref, series: givenSeries, ...props }: ChartProps & React.
                 {ticks.map((t, k) => (
                   <g key={k}>
                     <line className={t === 0 && t0 < 0 ? 'srp-chart__zero' : 'srp-chart__gridline'} x1={lineX[0]} x2={lineX[1]} y1={at(yAt(t))} y2={at(yAt(t))} />
-                    <text className="srp-chart__label" x={flip(start - 6)} y={at(yAt(t))} dy="0.32em" textAnchor={rtl ? 'start' : 'end'}>{tickText[k]}</text>
+                    <text className="srp-chart__label" x={flip(start - 6)} y={at(yAt(t))} dy="0.32em" textAnchor={rtl ? 'start' : 'end'}>{fit(tickText[k] ?? '')}</text>
                   </g>
                 ))}
               </g>

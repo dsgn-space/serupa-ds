@@ -2,7 +2,8 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { Toaster } from '../../components/Toast/Toast';
+import { Toaster, toast } from '../../components/Toast/Toast';
+import { announcerIdle } from '../../internal/announce';
 import { CommentThread, type ThreadComment } from './CommentThread';
 
 // Text read out by the shared polite announcer, wherever it lives on the page.
@@ -360,5 +361,52 @@ describe('Blocks/Comment thread', () => {
     fail();
     // An error toast says it, assertively.
     await expect.poll(() => [...document.querySelectorAll('[aria-live]')].map((e) => e.textContent).join(' ')).toContain('Couldn’t save the comment');
+  });
+});
+
+describe('CommentThread: a double press sends once, and an answer after it has gone says nothing', () => {
+  const one: ThreadComment[] = [{ id: 'b', author: { name: 'You' }, body: 'Initial note.', date: ago(10), mine: true }];
+  const never = () => new Promise<void>(() => {});
+
+  test('Post reply and Save each send once for two quick submits', async () => {
+    const onReply = vi.fn(never), onEdit = vi.fn(never);
+    await render(<><CommentThread comments={one} onReply={onReply} onEdit={onEdit} /><Toaster /></>);
+    const twice = (form: HTMLFormElement) => { form.requestSubmit(); form.requestSubmit(); };
+    await userEvent.fill(page.getByRole('textbox', { name: 'Reply' }), 'Hello world');
+    twice((page.getByRole('textbox', { name: 'Reply' }).element() as HTMLTextAreaElement).form!);
+    expect(onReply).toHaveBeenCalledTimes(1);
+    await userEvent.click(page.getByRole('button', { name: 'Edit' }));
+    await userEvent.fill(page.getByRole('textbox', { name: 'Edit comment' }), 'Updated note.');
+    twice((page.getByRole('textbox', { name: 'Edit comment' }).element() as HTMLTextAreaElement).form!);
+    expect(onEdit).toHaveBeenCalledTimes(1);
+  });
+
+  test('Delete pressed twice opens one Undo and deletes once', async () => {
+    const onDelete = vi.fn();
+    function App() {
+      const [list, setList] = React.useState(one);
+      return <><CommentThread comments={list} onReply={() => {}} onDelete={(cid) => { onDelete(cid); setList((a) => a.filter((c) => c.id !== cid)); }} /><Toaster /></>;
+    }
+    await render(<App />);
+    const del = page.getByRole('button', { name: 'Delete' }).element() as HTMLButtonElement;
+    del.click();
+    del.click();
+    await expect.poll(() => page.getByRole('button', { name: 'Undo' }).elements().length).toBe(1);
+    toast.dismiss();
+    await expect.poll(() => onDelete.mock.calls.length).toBe(1);
+    await new Promise((done) => setTimeout(done, 50));
+    expect(onDelete).toHaveBeenCalledTimes(1);
+  });
+
+  test('a thread gone before its reply posts says nothing', async () => {
+    let posted!: () => void;
+    const screen = await render(<><CommentThread comments={one} onReply={() => new Promise<void>((done) => { posted = done; })} /><Toaster /></>);
+    await userEvent.fill(page.getByRole('textbox', { name: 'Reply' }), 'Late reply');
+    await userEvent.click(page.getByRole('button', { name: 'Post reply' }));
+    await screen.unmount();
+    posted();
+    await new Promise((done) => setTimeout(done, 50));
+    await expect.poll(announcerIdle).toBe(true);
+    expect(said()).not.toContain('Reply posted');
   });
 });

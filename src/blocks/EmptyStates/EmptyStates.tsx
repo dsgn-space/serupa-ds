@@ -95,17 +95,21 @@ export function EmptyNoAccess({ title = 'You don’t have access', description, 
   // Request access, so it can be pressed again (GR136). Nothing is said as sent unless onRequest resolved.
   const [sent, setSent] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
-  const request = onRequest ? async () => {
-    if (sent) return;
+  // An answer that comes once the page has gone says nothing.
+  const alive = React.useRef(true);
+  React.useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  const request = async () => {
+    if (sent || !onRequest) return;
     setFailed(false);
-    try { await onRequest(); } catch { setFailed(true); announce(requestFailedLabel); return; }
+    try { await onRequest(); } catch { if (alive.current) { setFailed(true); announce(requestFailedLabel); } return; }
+    if (!alive.current) return;
     setSent(true);
     announce(requestedLabel);
-  } : undefined;
+  };
   return (
     <EmptyState icon="lock" title={title} headingLevel={headingLevel} size={size}
       description={failed ? <>{description}<br /><span className="text-fg-danger">{requestFailedLabel}</span></> : description}
-      actions={<>{request ? <Button onClick={request} aria-disabled={sent || undefined}>{sent ? requestedLabel : requestLabel}</Button> : null}{backHref ? <Link href={backHref}>{backLabel}</Link> : null}</>} />
+      actions={<>{onRequest ? <Button onClick={request} aria-disabled={sent || undefined}>{sent ? requestedLabel : requestLabel}</Button> : null}{backHref ? <Link href={backHref}>{backLabel}</Link> : null}</>} />
   );
 }
 

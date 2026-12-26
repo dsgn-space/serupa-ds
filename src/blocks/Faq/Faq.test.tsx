@@ -153,3 +153,38 @@ describe('Faq: Gemini, 26 December', () => {
     expect(page.getByRole('region', { name: 'Still stuck?' }).elements()).toHaveLength(0);
   });
 });
+
+describe('Faq: no questions, a search it opens on, and searching many', () => {
+  test('with no questions there is no "No questions match “”"', async () => {
+    const screen = await render(<SerupaProvider locale="en-US"><Faq groups={[]} /></SerupaProvider>);
+    expect(screen.container.textContent).not.toMatch(/No questions match/);
+  });
+
+  test('a page that opens on a search shows the search, even with six questions or fewer, so it can be cleared', async () => {
+    const few: FaqGroup[] = [{ id: 'g', questions: [
+      { id: 'ship', question: 'How long does shipping take?', answer: 'Three to five days.' },
+      { id: 'pay', question: 'Which cards do you take?', answer: 'Visa and Mastercard.' },
+      { id: 'return', question: 'Can I return an order?', answer: 'Within 30 days.' },
+    ] }];
+    await render(<SerupaProvider locale="en-US"><Faq groups={few} defaultQuery="cards" /></SerupaProvider>);
+    const box = page.getByRole('searchbox');
+    await expect.element(box).toHaveValue('cards');
+    expect(page.getByRole('button', { name: /shipping/ }).elements()).toHaveLength(0);
+    await userEvent.clear(box);
+    await expect.element(page.getByRole('button', { name: /shipping/ })).toBeVisible();
+  });
+
+  test('searching 50 questions folds each one once, not a letter at a time', async () => {
+    const many: FaqGroup[] = [{ id: 'g1', title: 'General', questions: Array.from({ length: 50 }, (_, i) => ({ id: `q-${i}`, question: `How do I configure workspace setting number ${i}?`, answer: `Open Settings and update workspace toggle number ${i}.` })) }];
+    await render(<SerupaProvider locale="en-US"><Faq groups={many} searchable /></SerupaProvider>);
+    const was = String.prototype.normalize;
+    let calls = 0;
+    String.prototype.normalize = function (this: string, form?: string) { if (form === 'NFKD') calls++; return was.call(this, form); };
+    try {
+      await userEvent.fill(page.getByRole('searchbox'), 'zzqxj');
+      expect(calls).toBeLessThanOrEqual(200);
+    } finally {
+      String.prototype.normalize = was;
+    }
+  });
+});

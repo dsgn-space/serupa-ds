@@ -318,3 +318,18 @@ describe('Alert inside a shadow root (GR60)', () => {
     expect(Math.round(el('w').getBoundingClientRect().width)).toBe(1600);
   });
 });
+
+describe('Alert: × pressed twice', () => {
+  test('two quick presses before the app removes the alert call onDismiss once', async () => {
+    const onDismiss = vi.fn();
+    function App() {
+      const [open, setOpen] = React.useState(true);
+      return open ? <Alert tone="warning" title="Heads up" dismissLabel="Dismiss" onDismiss={() => { onDismiss(); setOpen(false); }}>Check your email.</Alert> : null;
+    }
+    await render(<App />);
+    const b = page.getByRole('button', { name: 'Dismiss' }).element() as HTMLButtonElement;
+    b.click();
+    b.click();
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+});

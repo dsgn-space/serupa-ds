@@ -186,3 +186,12 @@ describe('BottomNav (audit, 19 December)', () => {
     expect([...nav().querySelectorAll('li')].map((li) => li.querySelectorAll('a').length)).toEqual([1, 1, 1]);
   });
 });
+
+describe('BottomNavLink: an empty badge', () => {
+  test('badge="" draws no badge and describes the link by nothing', async () => {
+    const screen = await render(<BottomNav aria-label="Main"><BottomNavLink href="#inbox" icon="inbox" badge="">Inbox</BottomNavLink></BottomNav>);
+    const link = screen.container.querySelector('a')!;   // hidden from 768px up, as on this page
+    expect(link.hasAttribute('aria-describedby')).toBe(false);
+    expect(link.querySelector('[aria-hidden="true"]')!.children).toHaveLength(1);   // the icon alone
+  });
+});

@@ -114,3 +114,25 @@ describe('Blocks/AI chat', () => {
     expect(b.getBoundingClientRect().height).toBeGreaterThan(30);   // two lines: one is 24px
   });
 });
+
+// A press the app answers later (its new messages come after a fetch) is still one press: two before the answer ask once.
+describe('Blocks/AI chat: a double press asks once', () => {
+  test('a suggestion, Stop and Regenerate each call the app once for two quick presses, and again once it has answered', async () => {
+    const onSend = vi.fn(), onStop = vi.fn(), onRegenerate = vi.fn();
+    const screen = await render(<AIChat messages={[]} suggestions={['Summarize Q4 report']} onSend={onSend} />);
+    const twice = (name: string) => { const b = page.getByRole('button', { name }).element() as HTMLButtonElement; b.click(); b.click(); };
+    twice('Summarize Q4 report');
+    expect(onSend).toHaveBeenCalledTimes(1);
+    await screen.rerender(<AIChat messages={[{ id: 'a1', role: 'assistant', text: 'Working', streaming: true }]} onSend={onSend} onStop={onStop} />);
+    twice('Stop');
+    expect(onStop).toHaveBeenCalledTimes(1);
+    const done: AIChatMessage[] = [{ id: 'u1', role: 'user', text: 'Hi' }, { id: 'a1', role: 'assistant', text: 'Hello.' }];
+    await screen.rerender(<AIChat messages={done} onSend={onSend} onRegenerate={onRegenerate} />);
+    twice('Regenerate');
+    expect(onRegenerate).toHaveBeenCalledTimes(1);
+    // The app answered: a new reply. Regenerate asks again.
+    await screen.rerender(<AIChat messages={[done[0]!, { id: 'a2', role: 'assistant', text: 'Hi there.' }]} onSend={onSend} onRegenerate={onRegenerate} />);
+    twice('Regenerate');
+    expect(onRegenerate).toHaveBeenCalledTimes(2);
+  });
+});
