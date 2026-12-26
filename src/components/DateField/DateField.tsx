@@ -143,7 +143,7 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
   // Not while the first entry is typed, and not when the app marks it invalid (a Field's error says it instead).
   const [checked, setChecked] = React.useState(false);
   const outer = invalid;
-  const say = React.useContext(FieldContext)?.say;
+  const field = React.useContext(FieldContext), say = field?.say;
   const message = React.useMemo(() => {
     const why = now.why;
     if (!why) return '';
@@ -260,13 +260,14 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
   const label = { day: L.dateFieldDay, month: L.dateFieldMonth, year: L.dateFieldYear };
   const [day = '', month = '', year = ''] = L.dateFieldPlaceholders.split(' ');
   const placeholder = { day, month, year };
-  // The line under the boxes: their order in words, then a date written in it. Its day is over 12, so it shows which
+  // The hint when a Field has none: the boxes' order in words, then a date written in it. Its day is over 12, so it shows which
   // box is which.
   const hintId = base + '-hint', select = props.monthInput === 'select';
   const sample = { day: '27', month: select ? months[2]?.label : '03', year: '2007' };
   const hint = L.dateFieldHint(order.map((k, i) => (i ? label[k].toLocaleLowerCase(locale) : label[k])).join(', '), order.map((k) => sample[k]).join('\u00a0'));   // the example stays on one line
-  // An error takes the line's place, as it takes a Field's hint's: its own, or the Field's (which gives its id).
-  const replaced = !!said || (outer && !!props['aria-errormessage']);
+  // It's the default hint: the Field's own hint takes its place, as an error does, its own or the Field's (which gives
+  // its id).
+  const replaced = !!field?.hinted || !!said || (outer && !!props['aria-errormessage']);
   return (
     <div {...rest} ref={(n) => { root.current = n; delegateFocus(n, firstBox); setRef(ref, n); nameRef(n); }} role="group"
       aria-labelledby={labelledBy} aria-describedby={cn(!replaced && hintId, props['aria-describedby'], said && errorId)}
@@ -303,7 +304,8 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
 
 /* DateField: a date people know by heart or copy from a document (a date of birth, a passport's expiry), as three
    boxes, Day, Month and Year, in the locale's order, under one name, as GOV.UK's date input is. Each box shows what it
-   takes (DD, MM, YYYY), and a line under them says the order and gives an example. Typing is free:
+   takes (DD, MM, YYYY), and its hint says the order and gives an example, unless a Field
+   around it has a hint of its own. Typing is free:
    nothing is blocked or moved on its own, so a mistake can be read and fixed. A separator (/ . - or a space) typed
    after a number moves to the next box, and a whole date pasted into any box fills all three. The root is a group
    named by the Field's label and described by its hint and error; the boxes are numeric text fields (not

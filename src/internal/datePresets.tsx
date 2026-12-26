@@ -30,7 +30,7 @@ export const rangePresets = (w: { today: string; yesterday: string; last7Days: s
   ];
 };
 
-/** The list: a group of buttons named by label, one per preset, after the days in reading order. */
+/** The list: a group of buttons named by label, one per preset, before the days in reading order, as it is on screen. */
 // For useSyncExternalStore: false in the server render and in hydration, true after it and in a browser-only render.
 const never = () => () => {}, yes = () => true, no = () => false;
 

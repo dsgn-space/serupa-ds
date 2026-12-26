@@ -86,10 +86,8 @@ function TimePickerRender({ ref, ...props }: TimePickerProps & React.RefAttribut
   const fmt = (n: number | null) => (n == null ? '' : formatTime(n, locale, h12));
   const [text, setText] = React.useState(fmt(value));
   const [shown, setShown] = React.useState({ value, as: locale + '|' + h12 });
-  const [rejected, setRejected] = React.useState('');   // what was said about typed text put back, shown under the field
   if (value !== shown.value || shown.as !== locale + '|' + h12) {   // a new value, or a new locale or hour12
     // A new value replaces the text that was put back, so what was said about it goes too.
-    if (value !== shown.value && rejected) setRejected('');
     setShown({ value, as: locale + '|' + h12 });
     if (fmt(value) !== text) setText(fmt(value));
   }
@@ -104,7 +102,7 @@ function TimePickerRender({ ref, ...props }: TimePickerProps & React.RefAttribut
   useFormReset(field, () => {
     if (controlled) return;
     const n = toMinutes(props.defaultValue);
-    showAs(n); setOwn(n); setText(fmt(n)); setRejected(''); setOpen(false, 'api');
+    showAs(n); setOwn(n); setText(fmt(n)); setOpen(false, 'api');
   });
   const list = React.useRef<HTMLUListElement | null>(null);
   const typed = React.useRef(false);   // text typed since the list opened or the active time last moved
@@ -130,7 +128,7 @@ function TimePickerRender({ ref, ...props }: TimePickerProps & React.RefAttribut
     if (text.trim() === '') { commit(null); return true; }
     const n = parseTime(text, locale);
     if (n != null && n >= lo && n <= hi) { commit(n); return true; }
-    reject(text, n != null ? 'unavailable' : 'unreadable', onInvalidInput, sds.labels.inputNotAccepted, setRejected);
+    reject(text, n != null ? 'unavailable' : 'unreadable', onInvalidInput, sds.labels.inputNotAccepted);
     commit(value);
     return false;
   };
@@ -197,10 +195,10 @@ function TimePickerRender({ ref, ...props }: TimePickerProps & React.RefAttribut
     <span ref={box} className={cn('srp-input', 'srp-input--size-' + size, 'srp-time-picker', invalid && 'srp-input--invalid', disabled && 'srp-input--disabled', readOnly && !disabled && 'srp-input--readonly', className)} data-invalid={invalid ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly && !disabled ? '' : undefined} style={style} data-component="time-picker" data-state={open ? 'open' : 'closed'} data-size={size} onMouseDown={(e) => pressFocuses(field)(e)}>
       <input {...rest} ref={mergedRef}
         lang={rest.lang ?? lang} dir={rest.dir ?? dir} type="text" role="combobox" autoComplete={rest.autoComplete || 'off'} spellCheck={rest.spellCheck ?? false} autoCorrect={rest.autoCorrect ?? 'off'} autoCapitalize={rest.autoCapitalize ?? 'off'} className="srp-input__field" value={text} disabled={disabled} readOnly={readOnly}
-        placeholder={placeholder != null ? placeholder : timePattern(locale, h12)} aria-invalid={invalid || undefined} aria-describedby={cn(rest['aria-describedby'], id + '-format', rejected && id + '-rejected')}
+        placeholder={placeholder != null ? placeholder : timePattern(locale, h12)} aria-invalid={invalid || undefined} aria-describedby={cn(rest['aria-describedby'], id + '-format')}
         aria-expanded={open} aria-controls={id} aria-autocomplete="none" aria-haspopup="listbox" aria-activedescendant={open ? `${id}-${active}` : undefined}
         onChange={(e) => {
-          setText(e.target.value); setRejected('');
+          setText(e.target.value);
           if (open) { typed.current = true; const n = parseTime(e.target.value, locale); if (n != null) setActive(nearest(n)); }   // the highlight follows what's typed
         }} onBlur={(e) => { if (!windowBlur(e)) read(); if (onBlur) onBlur(e); }} onKeyDown={keys} />
       <span className="srp-input__actions">
@@ -221,8 +219,6 @@ function TimePickerRender({ ref, ...props }: TimePickerProps & React.RefAttribut
         )) : null}
       </ul>
     </span>
-      {/* Why typed text was put back (GR232): until the text changes; said out loud already, and read with the field. */}
-      {rejected && <span id={id + '-rejected'} className="srp-input-rejected">{rejected}</span>}
     </>
   );
 }

@@ -108,16 +108,16 @@
 /* Under the pointer the band's tint is laid once more. */
 @media (hover: hover) { .srp-calendar__day--in-range:hover:not([aria-disabled="true"]) { background: linear-gradient(var(--calendar-range-bg, var(--accent-subtle)), var(--calendar-range-bg, var(--accent-subtle))), var(--calendar-range-bg, var(--accent-subtle)); color: var(--calendar-range-color, var(--fg)); } }
 @media (forced-colors: active) { .srp-calendar__day:where([data-selected]), .srp-calendar__period:where([data-selected]) { background: Highlight; color: HighlightText; forced-color-adjust: none; } .srp-calendar__day:where([data-today]), .srp-calendar__period:where([data-today]) { text-decoration: underline; } .srp-calendar__day--in-range { border: var(--border-width-1) dashed Highlight; } }
-/* Presets (RU11): shortcuts in a column after the days, past a divider as tall as the calendar, each with an outline toggle's look. The one the
+/* Presets (RU11): shortcuts in a column before the days, past a divider as tall as the calendar, each with an outline toggle's look. The one the
    value matches is pressed: brand text and edge on the brand tint. One that can't be picked is faded. On a narrow screen
    they wrap in rows under the days. */
-.srp-calendar--presets { display: inline-grid; grid-template-columns: minmax(0, auto) auto; grid-template-areas: "header presets" "grid presets"; column-gap: var(--spacing-4); align-items: start; }
+.srp-calendar--presets { display: inline-grid; grid-template-columns: auto minmax(0, auto); grid-template-areas: "presets header" "presets grid"; column-gap: var(--spacing-4); align-items: start; }
 .srp-calendar--presets::after { grid-area: header; margin: var(--spacing-0); }
 .srp-calendar--presets > .srp-calendar__header { grid-area: header; }
 .srp-calendar--presets > .srp-calendar__grid { grid-area: grid; }
 .srp-calendar--presets > .srp-calendar__presets { grid-area: presets; }
 /* --srp-calendar-inset: the padding of the popup it's in, if any, which the divider crosses to reach the edges. */
-.srp-calendar__presets { display: flex; align-self: stretch; margin-block: calc(var(--spacing-0) - var(--srp-calendar-inset, var(--spacing-0))); padding-block: var(--srp-calendar-inset, var(--spacing-0)); flex-direction: column; gap: var(--spacing-2); padding-inline-start: var(--spacing-4); border-inline-start: var(--border-width-1) solid var(--calendar-presets-border, var(--separator)); }
+.srp-calendar__presets { display: flex; align-self: stretch; margin-block: calc(var(--spacing-0) - var(--srp-calendar-inset, var(--spacing-0))); padding-block: var(--srp-calendar-inset, var(--spacing-0)); flex-direction: column; gap: var(--spacing-2); padding-inline-end: var(--spacing-4); border-inline-end: var(--border-width-1) solid var(--calendar-presets-border, var(--separator)); }
 .srp-calendar__preset {
   display: inline-flex; align-items: center; box-sizing: border-box; min-height: var(--control-height-md); max-width: var(--sizing-full);
   margin: var(--spacing-0); padding: var(--spacing-0) var(--spacing-3); border: var(--border-width-1) solid var(--calendar-preset-border, var(--border)); border-radius: var(--calendar-day-radius, var(--radius-control));
@@ -134,11 +134,10 @@
 .srp-calendar__preset[aria-disabled="true"] { color: var(--calendar-text-disabled, var(--fg-tertiary)); border-color: var(--calendar-preset-border-disabled, var(--border-subtle)); cursor: var(--cursor-disabled); }
 @media (forced-colors: active) { .srp-calendar__preset[aria-disabled="true"] { color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */
 @media (max-width: 639.98px) {
-  .srp-calendar--presets { display: inline-flex; align-items: stretch; }
-  .srp-calendar--presets::after { margin-block-start: calc(var(--spacing-0) - var(--calendar-gap, var(--spacing-2))); }
+  .srp-calendar--presets { grid-template-columns: auto; grid-template-areas: "header" "grid" "presets"; align-items: stretch; }
   /* The days set the calendar's width and the shortcuts wrap to it, rather than a long row of them widening it. */
   .srp-calendar--presets > .srp-calendar__presets { width: var(--spacing-0); min-width: calc(var(--sizing-full) + var(--srp-calendar-inset, var(--spacing-0)) + var(--srp-calendar-inset, var(--spacing-0))); box-sizing: border-box; }
-  .srp-calendar__presets { flex-direction: row; flex-wrap: wrap; margin: var(--spacing-0) calc(var(--spacing-0) - var(--srp-calendar-inset, var(--spacing-0))); padding: var(--spacing-3) var(--srp-calendar-inset, var(--spacing-0)) var(--spacing-0); border-inline-start: var(--spacing-0); border-block-start: var(--border-width-1) solid var(--calendar-presets-border, var(--separator)); }
+  .srp-calendar__presets { flex-direction: row; flex-wrap: wrap; margin: var(--spacing-0) calc(var(--spacing-0) - var(--srp-calendar-inset, var(--spacing-0))); padding: var(--spacing-3) var(--srp-calendar-inset, var(--spacing-0)) var(--spacing-0); border-inline-end: var(--spacing-0); border-block-start: var(--border-width-1) solid var(--calendar-presets-border, var(--separator)); }
 }
 @media (forced-colors: active) { .srp-calendar__preset[aria-pressed="true"] { border: var(--border-width-1) solid Highlight; } }
 }

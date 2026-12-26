@@ -33,10 +33,9 @@
     - /placeholder: MM
   - textbox "Year":
     - /placeholder: YYYY
-  - text: Day, month, year. For example, 27 03 2007
 - text: On the photo page, under your nationality
 
-# DontRepeatExample
+# DontRepeatLabel
 - text: Date of birth
 - group "Date of birth":
   - textbox "Day":
@@ -45,8 +44,7 @@
     - /placeholder: MM
   - textbox "Year":
     - /placeholder: YYYY
-  - text: Day, month, year. For example, 27 03 2007
-- text: Day, month, year. For example, 27 03 2007
+- text: Enter your date of birth
 
 # InField
 - text: Date of birth
@@ -57,7 +55,6 @@
     - /placeholder: MM
   - textbox "Year":
     - /placeholder: YYYY
-  - text: Day, month, year. For example, 27 03 2007
 - text: As it's written on your birth certificate
 
 # Indonesian
@@ -97,7 +94,6 @@
   - textbox "Year":
     - /placeholder: YYYY
     - text: "2024"
-  - text: Month, day, year. For example, 03 27 2007
 - text: The date on the letter from the insurance office, which is usually at the top right
 
 # MonthNames

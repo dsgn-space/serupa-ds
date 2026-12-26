@@ -10,8 +10,8 @@
 /* Server HTML with two months, on a narrow screen: one, as the page has once it's hydrated (RangeCalendar.tsx). */
 @media (max-width: 639.98px) { .srp-range-calendar__months > .srp-calendar + .srp-calendar { display: none; } }
 .srp-range-calendar__status {
-  box-sizing: border-box; align-self: stretch; margin: var(--spacing-3) var(--spacing-0) var(--spacing-0); margin-inline: var(--srp-rc-reach-start, var(--spacing-0)) var(--srp-rc-reach-end, var(--spacing-0));
-  padding: var(--spacing-3) calc(var(--spacing-0) - var(--srp-rc-reach-start, var(--spacing-0))) var(--spacing-0); border-block-start: var(--border-width-1) solid var(--range-calendar-status-border, var(--border-subtle));
+  box-sizing: border-box; align-self: stretch; margin-block: var(--spacing-2) var(--srp-rc-reach-below, var(--spacing-0)); margin-inline: var(--srp-rc-reach-start, var(--spacing-0)) var(--srp-rc-reach-end, var(--spacing-0));
+  padding: var(--spacing-2) calc(var(--spacing-0) - var(--srp-rc-reach-start, var(--spacing-0))) var(--spacing-0); border-block-start: var(--border-width-1) solid var(--range-calendar-status-border, var(--border-subtle));
   color: var(--range-calendar-status-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height);
 }
 }

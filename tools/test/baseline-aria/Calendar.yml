@@ -1222,6 +1222,10 @@
         - button "Saturday, April 5, 2025": "5"
 
 # WithPresets
+- group "Shortcuts":
+  - button "Start of term" [pressed]
+  - button "Mid-term break"
+  - button "End of term"
 - button "Previous month"
 - heading "September 2025" [level=2]
 - button "September 2025"
@@ -1327,8 +1331,4 @@
         - button "Friday, October 10, 2025": "10"
       - gridcell "Saturday, October 11, 2025":
         - button "Saturday, October 11, 2025": "11"
-- group "Shortcuts":
-  - button "Start of term" [pressed]
-  - button "Mid-term break"
-  - button "End of term"
 
