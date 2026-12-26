@@ -16,6 +16,8 @@ let was: Element | null = null, down: Event | null = null, quiet: Element | null
 // Older Chrome (129, the oldest supported) has no focusVisible in focus()'s options: it reads nothing there and draws the ring anyway. There,
 // what moveFocus gives focus without a ring carries data-srp-quiet until the next key or until it loses focus, and the
 // ring styles and Tooltip's focus leave it out. noOption: whether the browser lacks the option, asked once.
+// module state: both are set only in a browser, by moveFocus and the key and blur listeners, so a server render never
+// reads or writes them and no request sees another's.
 const QUIET = 'data-srp-quiet';
 let noOption: boolean | undefined, marked: Element | null = null;
 function lacksOption(): boolean {
