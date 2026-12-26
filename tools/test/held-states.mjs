@@ -11,14 +11,19 @@ import path from 'node:path';
 import { PROJECT, done, report } from './lib.mjs';
 
 const EXEMPT = {
-  'Calendar .srp-calendar__day:where([data-outside])': 'keeps its own text color under the pointer; the plain day has the held fill',
-  'Calendar .srp-calendar__day:where([data-today])': 'keeps its own text color under the pointer; the plain day has the held fill',
-  'Calendar .srp-calendar__period:where([data-today])': 'keeps its own text color under the pointer; the plain month or year has the held fill',
+  'Calendar .srp-calendar__day:where([data-outside])': 'keeps its own text color under the pointer; a held day keeps its fill',
+  'Calendar .srp-calendar__day:where([data-today])': 'keeps its own text color under the pointer; a held day keeps its fill',
+  'Calendar .srp-calendar__period:where([data-today])': 'keeps its own text color under the pointer; a held one keeps its fill',
   'Link .srp-link--neutral': 'keeps the color of the text around it under the pointer; every Link has the held underline',
   'SegmentedControl .srp-segmented__item:where([data-selected])': 'the selected segment keeps its own text color; the plain one has the held text color',
   'TableOfContents .srp-toc--rail': 'the rail opens its panel under the pointer and is not pressed itself; its links have a held color',
-  'Calendar .srp-calendar__day:where([data-selected])': 'the chosen day keeps its primary fill; the plain day has the held fill',
-  'Calendar .srp-calendar__period:where([data-selected])': 'the chosen month or year keeps its primary fill, as the chosen day does; the plain one has the held fill',
+  'Calendar .srp-calendar__day:where([data-selected])': 'the chosen day keeps its primary fill; a held day keeps its fill',
+  'Calendar .srp-calendar__period:where([data-selected])': 'the chosen month or year keeps its primary fill, as the chosen day does; a held one keeps its fill',
+  // Diki, 2026-12-26: a fill that is already there under the pointer doesn't change again when it's held.
+  'Calendar button.srp-calendar__heading': 'keeps the fill it has under the pointer, as a held day does',
+  'Calendar .srp-calendar__period': 'keeps the fill it has under the pointer, as a held day does',
+  'Calendar .srp-calendar__day--in-range': 'keeps the fill it has under the pointer, as a held day does',
+  'Calendar .srp-calendar__preset': 'keeps the fill it has under the pointer, as a held day does',
 };
 const GAPS = {};
 

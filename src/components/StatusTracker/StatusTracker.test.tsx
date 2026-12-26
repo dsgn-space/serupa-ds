@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { color, css, lowContrast, planBright, ringCut } from '../../../tools/test/vitest/helpers';
+import { color, css, forcedColors, lowContrast, planBright, ringCut, withMotion } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { StatusTracker, type StatusDay, type StatusState } from './StatusTracker';
@@ -131,11 +131,14 @@ describe('StatusTracker', () => {
     expect([s.outlineStyle, s.outlineWidth, s.outlineOffset, s.outlineColor, Number(s.zIndex) > 0]).toEqual(['solid', '1px', '0px', color('var(--fg-accent)'), true]);
   });
 
-  test('states differ by shape, not color alone: down is half as tall, degraded striped, no data a light fill', async () => {
+  test('every bar is a plain fill as tall as the strip, and changes at once under the pointer; in forced colors down is half as tall and degraded striped', async () => {
     await render(<Days />);
-    const h = (i: number) => bar(i).getBoundingClientRect().height;
-    expect(h(47)).toBeCloseTo(h(89) / 2, 0);
-    expect(css(bar(20)).backgroundImage).toContain('repeating-linear-gradient');
+    const h = (i: number) => Math.round(bar(i).getBoundingClientRect().height), stripes = (el: Element) => css(el).backgroundImage.includes('repeating-linear-gradient');
+    const key = (s: string) => root().querySelector(`ul [data-state="${s}"] [aria-hidden]`)!;
+    expect([h(47) === h(89), stripes(bar(20)), css(bar(20)).backgroundColor, css(bar(47)).backgroundColor]).toEqual([true, false, color('var(--warning)'), color('var(--danger)')]);
+    expect([key('down').getBoundingClientRect().height === key('up').getBoundingClientRect().height, stripes(key('degraded'))]).toEqual([true, false]);
+    expect(withMotion(() => css(bar(20)).transitionDuration)).toBe('0s');
+    await forcedColors((active) => { if (active) expect([h(47) * 2, stripes(bar(20)), stripes(key('degraded'))]).toEqual([h(89), true, true]); });
     // A day without data is filled, not outlined (an outline vanished on a thin bar), in the sunken control fill Switch's
     // track has: the legend and its name say what it is.
     expect([css(bar(0)).borderTopStyle, css(bar(0)).backgroundColor]).toEqual(['none', color('var(--fill)')]);

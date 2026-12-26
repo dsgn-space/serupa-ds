@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------
    DateRangePicker: an Input box (srp-input) with two date fields split by a muted dash and DatePicker's calendar
-   button; the popup (DatePicker's) holds two Calendars 24px apart (stacked when the screen is narrow) and a
+   button; the popup (DatePicker's) holds two Calendars 24px apart (one when the screen is narrow) and a
    muted line saying which end to pick. Days between the ends take the --calendar-range-* fill.
    --------------------------------------------------------------- */
 @layer srp.components {
@@ -31,7 +31,7 @@
 .srp-date-range-picker__popup { --srp-rc-reach-start: calc(var(--spacing-0) - var(--date-picker-popup-padding, var(--spacing-3))); --srp-rc-reach-end: var(--srp-rc-reach-start); }
 .srp-date-range-picker__body .srp-date-range-picker__calendar { --srp-rc-reach-end: calc(var(--spacing-0) - var(--spacing-4)); }
 @media (max-width: 639.98px) { .srp-date-range-picker__body { gap: var(--date-picker-popup-padding, var(--spacing-3)); } .srp-date-range-picker__body .srp-date-range-picker__calendar { --srp-rc-reach-end: var(--srp-rc-reach-start); } }
-/* Stacked, the popup is as wide as one month (or the status line, wrapped to it), not as wide as two across, so it
+/* On a phone the popup is as wide as its one month, with the status line and the shortcuts wrapped to it, so it
    keeps 8px from both sides of a phone screen as DatePicker's does (GR9). */
 @media (max-width: 639.98px) { .srp-date-range-picker__popup { width: min-content; } }
 }

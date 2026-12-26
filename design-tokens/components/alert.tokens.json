@@ -135,7 +135,7 @@
       "action-bg": {
         "$type": "color",
         "$value": "{color.bg-raised}",
-        "$description": "The background of a secondary action button: the surface behind the alert, so the brand-colored label keeps 4.5:1 on every status tint.",
+        "$description": "The background of a secondary or outline action button: the surface behind the alert, so the status tint doesn't show through it and the brand-colored label keeps 4.5:1 on every tint.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--alert-action-bg"

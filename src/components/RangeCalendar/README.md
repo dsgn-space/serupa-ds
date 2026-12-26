@@ -31,7 +31,7 @@ Drawn from the `Playground` story.
 
 ## Usage
 
-- Use `months={2}` where there's room: a range often runs into the next month. Two months stack on a narrow screen.
+- Use `months={2}` where there's room: a range often runs into the next month. A screen under 640px shows one month, with arrows to turn it.
 - The first pick is the start; a day before it moves the start, and the next day on or after it is the end. The value changes only when both ends are picked. Show what the range means beside it ("5 nights").
 - Use `min`, `max` and `isDateDisabled` for days that can't be an end. A disabled day can sit inside a range; check the whole range yourself when it can't.
 - Escape, or a press outside the days, leaves the value as it was; Escape drops a half-picked range.
@@ -92,5 +92,5 @@ Each is an optional override: set it on the page, a container or one RangeCalend
 | --- | --- | --- |
 | `--range-calendar-status-color` | `fg-secondary` | The line under the months that says what to pick next, and the range once it's picked (4.5:1 on the page). |
 | `--range-calendar-status-border` | `border-subtle` | The line between the months and the status line. |
-| `--range-calendar-months-gap` | `spacing-6` | The space between two months side by side, or stacked. |
+| `--range-calendar-months-gap` | `spacing-6` | The space between two months side by side. |
 <!-- token-table:end -->

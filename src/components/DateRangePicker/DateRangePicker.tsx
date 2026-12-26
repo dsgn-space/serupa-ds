@@ -92,7 +92,7 @@ export interface DateRangePickerProps extends Omit<React.HTMLAttributes<HTMLSpan
   form?: string | undefined;
   /** The calendar button's name. Default: "Choose dates". */
   buttonLabel?: string | undefined;
-  /** Months shown side by side in the popup: 1 or 2 (default). */
+  /** Months shown side by side in the popup: 1 or 2 (default). A screen under 640px shows one either way. */
   months?: 1 | 2 | undefined;
   /** Shortcuts beside the months in the popup: true for "Today", "Yesterday", "Last 7 days", "Last 30 days", "This
       month" and "Last month", or your own. Picking one sets the range and shows it in the months; the popup stays open

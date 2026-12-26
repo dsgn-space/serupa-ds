@@ -71,7 +71,9 @@
   background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: var(--cursor-interactive); touch-action: manipulation; overflow-wrap: anywhere;
 }
 @media (hover: hover) { .srp-period-picker__period:hover:not([aria-disabled="true"], [data-selected]) { background: var(--period-picker-period-bg-hover, var(--fill-secondary)); --surface-behind: var(--period-picker-period-bg-hover, var(--fill-secondary)); } }
-.srp-period-picker__period:active:not([aria-disabled="true"], [data-selected]) { background: var(--period-picker-period-bg-pressed, var(--fill)); }
+/* Held down, a period keeps the fill it has. --period-picker-period-bg-pressed, going in 22.0.0, still colors a held one where it's set. */
+.srp-period-picker__period:active:not([aria-disabled="true"], [data-selected]) { background: var(--period-picker-period-bg-pressed, transparent); }
+@media (hover: hover) { .srp-period-picker__period:active:not([aria-disabled="true"], [data-selected]) { background: var(--period-picker-period-bg-pressed, var(--period-picker-period-bg-hover, var(--fill-secondary))); } }
 .srp-period-picker__period:focus { outline: none; }
 .srp-period-picker__period:focus-visible { outline: var(--focus-ring-width) solid var(--period-picker-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
 .srp-period-picker__period:where([data-current]) { color: var(--period-picker-current, var(--fg-accent)); font-weight: var(--font-semibold); }

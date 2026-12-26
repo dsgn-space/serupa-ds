@@ -34,7 +34,7 @@ const CHOSEN: Record<string, { ui: React.ReactElement; at: string; on?: string; 
   List: { ui: <List aria-label="People"><ListItem href="#a" title="Ada" selected /></List>, at: '.srp-list__item' },
   Table: { ui: <Table aria-label="People"><TableBody><TableRow href="#a" selected><TableCell>Ada</TableCell></TableRow></TableBody></Table>, at: 'tbody tr' },
   TagGroup: { ui: <TagGroup aria-label="Topics" items={[{ id: 'a', label: 'Design' }]} selectionMode="multiple" defaultSelected={['a']} />, at: '.srp-tag-group__tag' },
-  'Calendar preset': { ui: <Calendar aria-label="Day" presets defaultValue={new Date()} />, at: '.srp-calendar__preset[aria-pressed="true"]' },
+  'Calendar preset': { ui: <Calendar aria-label="Day" presets defaultValue={new Date()} />, at: '.srp-calendar__preset[aria-pressed="true"]', held: 2 },   // a held shortcut keeps the fill it has
   'Checkbox card': { ui: <CheckboxGroup name="c" variant="card" aria-label="Extras" defaultValue={['a']}><Checkbox value="a">Wrap</Checkbox></CheckboxGroup>, at: '.srp-checkbox--card' },
   'Radio card': { ui: <RadioGroup name="r" variant="card" aria-label="Plan" defaultValue="a"><Radio value="a">Basic</Radio></RadioGroup>, at: '.srp-radio--card' },
   ToggleButton: { ui: <ToggleButton defaultPressed>Bold</ToggleButton>, at: '.srp-toggle-button', held: 2 },   // no held fill: it turns off at once

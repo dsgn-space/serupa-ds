@@ -132,8 +132,8 @@ Each is an optional override: set it on the page, a container or one PeriodPicke
 | `--period-picker-focus-ring` | `fg-accent` | The focus ring, on the button and on a period. |
 | `--period-picker-panel-bg` | `bg-raised` | The popup's background. |
 | `--period-picker-panel-border` | `separator` | The popup's outline. |
-| `--period-picker-period-bg-hover` | `fill-secondary` | A period under the pointer, as in Calendar: a step lighter than the panel in dark, before pressed. |
-| `--period-picker-period-bg-pressed` | `fill` | A period while pressed. |
+| `--period-picker-period-bg-hover` | `fill-secondary` | A period under the pointer, as in Calendar: a step lighter than the panel in dark. |
+| `--period-picker-period-bg-pressed` | `fill-secondary` | Removed in 22.0.0: a held period keeps its fill. While it lasts, a color set here still shows under a press. |
 | `--period-picker-current` | `fg-accent` | This month, quarter or year (4.5:1 on panel-bg). |
 | `--period-picker-bg-selected` | `accent` | The chosen period's fill. |
 | `--period-picker-text-selected` | `fg-on-accent` | The chosen period's text (4.5:1 on selected-bg). |

@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------
-   RangeCalendar: one or two Calendar months side by side (stacked on a narrow screen), and a muted status line under
+   RangeCalendar: one or two Calendar months side by side (one on a narrow screen), and a muted status line under
    them, past a thin divider. The days' looks are Calendar's: the ends filled as selected days, the days between with the range fill.
    With two months, Calendar hides the first's Next button and the second's Previous on a wide screen.
    --------------------------------------------------------------- */
@@ -7,6 +7,8 @@
 .srp-range-calendar { display: inline-flex; flex-direction: column; align-items: flex-start; max-inline-size: var(--sizing-full); }
 /* max-width: a month narrower than a week of full days (a card on a phone) shrinks rather than running past the box. */
 .srp-range-calendar__months { display: flex; max-width: var(--sizing-full); flex-wrap: wrap; align-items: flex-start; gap: var(--range-calendar-months-gap, var(--spacing-6)); }
+/* Server HTML with two months, on a narrow screen: one, as the page has once it's hydrated (RangeCalendar.tsx). */
+@media (max-width: 639.98px) { .srp-range-calendar__months > .srp-calendar + .srp-calendar { display: none; } }
 .srp-range-calendar__status {
   box-sizing: border-box; align-self: stretch; margin: var(--spacing-3) var(--spacing-0) var(--spacing-0); margin-inline: var(--srp-rc-reach-start, var(--spacing-0)) var(--srp-rc-reach-end, var(--spacing-0));
   padding: var(--spacing-3) calc(var(--spacing-0) - var(--srp-rc-reach-start, var(--spacing-0))) var(--spacing-0); border-block-start: var(--border-width-1) solid var(--range-calendar-status-border, var(--border-subtle));
