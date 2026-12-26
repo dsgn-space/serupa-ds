@@ -78,6 +78,29 @@ describe('NotificationCenter', () => {
     expect(log).toEqual(['read a', 'clear']);
   });
 
+  test('keyboard table: Tab moves through the drawer\'s buttons, Space chooses one, Escape closes it and focus goes back to the button that opened it', async () => {
+    const log: string[] = [];
+    function Opener() {
+      const [open, setOpen] = React.useState(false);
+      return <><button id="nc-open" onClick={() => setOpen(true)}>Inbox</button>
+        <NotificationCenter open={open} onOpenChange={setOpen} items={list} onMarkRead={(id) => log.push('read ' + id)} onMarkAllRead={() => log.push('all')} onClear={() => log.push('clear')} /></>;
+    }
+    await render(<SerupaProvider locale="en-US"><Opener /></SerupaProvider>);
+    document.getElementById('nc-open')!.focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => drawer() !== null).toBe(true);
+    // The drawer opens with focus on its first stop, the ×; Tab goes on through the rest.
+    const names = [document.activeElement!.getAttribute('aria-label')];
+    for (let i = 0; i < 3; i++) { await userEvent.tab(); expect(drawer()!.contains(document.activeElement)).toBe(true); names.push(document.activeElement!.getAttribute('aria-label') || document.activeElement!.textContent); }
+    expect(names).toEqual(['Close', 'Mark as read', 'Mark all as read', 'Clear all']);
+    button('Mark all as read').focus();
+    await userEvent.keyboard(' ');
+    expect(log).toEqual(['all']);
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => drawer()).toBe(null);
+    expect(document.activeElement?.id).toBe('nc-open');
+  });
+
   test('"Clear all" asks first, since it can\'t be undone: "Keep them" has focus and goes back to "Clear all" with nothing cleared', async () => {
     const log: string[] = [];
     await render(<Controlled log={log} />);

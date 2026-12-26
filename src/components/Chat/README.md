@@ -90,6 +90,11 @@ While the reader is further up and new messages arrive, a "3 new messages" butto
 </ChatMessage>
 ```
 
+### Do and don't
+
+- **Do:** Put a `ChatDivider` with a `date` where the day changes, so people see when each message was sent. (`DoDateDividers`)
+- **Don't:** Run messages from different days together: a reply a day later reads as if it came at once. (`DontNoDividers`)
+
 ## Behavior
 
 - Opens at the newest message. A message that grows (a streamed reply, a picture that loads) keeps the conversation at the bottom when the reader was there.
@@ -99,11 +104,6 @@ While the reader is further up and new messages arrive, a "3 new messages" butto
 - Enter sends, Shift+Enter starts a new line, and Enter that confirms an input method's text (Japanese, Chinese, Korean) doesn't send. A field that's empty or only spaces sends nothing. Uncontrolled, the field empties after sending and keeps focus.
 - While `streaming`, Send becomes Stop; the person can keep typing their next message, and Enter waits until it's done.
 - The field grows from one line to `maxRows` (6), then scrolls.
-
-### Do and don't
-
-- **Do:** Put a `ChatDivider` with a `date` where the day changes, so people see when each message was sent. (`DoDateDividers`)
-- **Don't:** Run messages from different days together: a reply a day later reads as if it came at once. (`DontNoDividers`)
 
 ## Accessibility
 

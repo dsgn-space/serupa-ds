@@ -91,6 +91,11 @@ On a dark scrim, overlay, photo or video, which stay dark in every theme, use `t
 
 Don't use it on `bg-inverse`, which turns light in dark themes; there, leave the tone as `neutral` and it takes `fg-inverse` from its parent.
 
+### Do and don't
+
+- **Do:** Show one ring for the area that's loading, with a specific label. (`DoOnePerArea`)
+- **Don't:** Put a ring on every row: the page spins in many places at once. (`DontOnePerRow`)
+
 ## Behavior
 
 ### Show-after delay
@@ -104,11 +109,6 @@ Once it shows, a loader stays at least 500ms. Without that, work ending at 320ms
 ```tsx
 <Loader loading={isFetching} />
 ```
-
-### Do and don't
-
-- **Do:** Show one ring for the area that's loading, with a specific label. (`DoOnePerArea`)
-- **Don't:** Put a ring on every row: the page spins in many places at once. (`DontOnePerRow`)
 
 ## Accessibility
 

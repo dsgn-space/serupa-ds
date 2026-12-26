@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { THEMES, contrast, css, drag } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
+import { SerupaProvider } from '../../internal/provider';
 import { ImageCropper, cropImage, type CropArea } from './ImageCropper';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
@@ -83,8 +84,20 @@ describe('ImageCropper', () => {
     await userEvent.keyboard('+');
     expect(last(calls)).toEqual({ x: 27, y: 27, width: 545, height: 545 });
     await expect.element(page.getByRole('slider', { name: 'Zoom' })).toHaveAttribute('aria-valuetext', '110%');
+    await userEvent.keyboard('{ArrowDown}');
+    expect([last(calls)?.x, (last(calls)?.y ?? 27) < 27]).toEqual([27, true]);
     await userEvent.keyboard('-');
     expect(last(calls)).toEqual({ x: 0, y: 0, width: 600, height: 600 });
+  });
+
+  test('keyboard table: Tab goes to the frame, then Zoom out, the slider and Zoom in', async () => {
+    const calls: CropArea[] = [];
+    await render(<SerupaProvider locale="en-US"><button id="ic-before">Before</button><ImageCropper aria-label="Photo" src={WIDE} defaultZoom={1.5} onCropChange={(a) => calls.push(a)} /></SerupaProvider>);
+    await loaded(calls);
+    document.getElementById('ic-before')!.focus();
+    const seen: (Element | null)[] = [];
+    for (let i = 0; i < 4; i++) { await userEvent.tab(); seen.push(document.activeElement); }
+    expect(seen).toEqual([frame(), page.getByRole('button', { name: 'Zoom out' }).element(), page.getByRole('slider', { name: 'Zoom' }).element(), page.getByRole('button', { name: 'Zoom in' }).element()]);
   });
 
   test('Zoom in and Zoom out step a tenth; each turns off at its end; the slider zooms too', async () => {

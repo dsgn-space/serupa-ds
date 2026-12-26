@@ -3,7 +3,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { Heading } from '../../components/Heading/Heading';
 import { page, userEvent } from 'vitest/browser';
-import { Checkout, type CheckoutDetails } from './Checkout';
+import { Checkout, type CheckoutDetails, type CheckoutOrder } from './Checkout';
 import { SerupaProvider } from '../../internal/provider';
 
 const active = () => document.activeElement as HTMLElement;
@@ -532,5 +532,60 @@ describe('Patterns/Checkout (audit, 19 December)', () => {
     await screen.getByRole('button', { name: 'Apply' }).click();
     await expect.element(screen.getByRole('button', { name: 'Remove promo code WELCOME10' })).toBeVisible();
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Remove promo code WELCOME10' }).element());
+  });
+});
+
+describe('Patterns/Checkout (hunt r3)', () => {
+  test('a promo check that comes back while the order is being placed, then the order fails: it is not said to apply, and the code typed is kept', async () => {
+    let finishPromo!: (p: { code: string; discount: number; label: string }) => void;
+    let failOrder!: (e: Error) => void;
+    const screen = await render(
+      <Checkout initial={filled} startAtReview
+        onPlaceOrder={() => new Promise((_, rej) => { failOrder = rej; })}
+        onApplyPromo={() => new Promise((r) => { finishPromo = r; })} />
+    );
+    await screen.getByRole('button', { name: 'Add promo code' }).click();
+    await screen.getByLabelText('Promo code').fill('WELCOME10');
+    await userEvent.keyboard('{Enter}');
+    await screen.getByRole('button', { name: /Place order/ }).click();
+    finishPromo({ code: 'WELCOME10', discount: 605, label: '10% off' });
+    const heard: string[] = [];
+    const watch = new MutationObserver(() => heard.push(said()));
+    watch.observe(document.body, { subtree: true, childList: true, characterData: true });
+    await new Promise((r) => setTimeout(r, 100));
+    failOrder(new Error('declined'));
+    await vi.waitFor(() => expect(heard.join(' ')).toContain('Your order wasn’t placed'));
+    watch.disconnect();
+    expect([document.body.textContent.includes('Discount (WELCOME10)'), heard.join(' ').includes('Promo code WELCOME10 applied'), (() => { const box = screen.getByLabelText('Promo code').query(); return box instanceof HTMLInputElement ? box.value : undefined; })()]).toEqual([false, false, 'WELCOME10']);
+  });
+  test('keyboard only: type a tip and press Enter in it; the review and the order carry the tip', async () => {
+    const onPlaceOrder = vi.fn(async () => undefined);
+    const screen = await render(<Checkout lines={[{ id: 'x', name: 'Mug', quantity: 1, price: 1000 }]} initial={filled} onPlaceOrder={onPlaceOrder} />);
+    (screen.getByLabelText('Tip for the courier', { exact: false }).element() as HTMLInputElement).focus();
+    await userEvent.keyboard('3{Enter}');
+    await vi.waitFor(() => expect(active().textContent).toBe('Check your order'));
+    expect(document.querySelector('main')!.textContent).toContain('Tip for the courier: ');
+    await userEvent.keyboard('{Tab}');
+    await screen.getByRole('button', { name: /Place order/ }).click();
+    await vi.waitFor(() => expect(onPlaceOrder).toHaveBeenCalledWith(expect.objectContaining({ total: 1300 })));
+  });
+  test('after the time to pay runs out and "Choose another way to pay" goes back, a promo code still applies to the new order', async () => {
+    const onPlaceOrder = vi.fn((_order: CheckoutOrder) => Promise.resolve({ payBy: Date.now() - 1000 }));
+    const screen = await render(<Checkout lines={[{ id: 'x', name: 'Mug', quantity: 1, price: 10000 }]}
+      initial={{ ...filled, cardNumber: '', cardName: '', cardExpiry: '', cardCode: '', method: 'qris' }} onPlaceOrder={onPlaceOrder}
+      onApplyPromo={async () => ({ code: 'WELCOME10', discount: 1000, label: '10% off' })} />);
+    await screen.getByRole('button', { name: 'Review your order' }).click();
+    await screen.getByRole('button', { name: /^Place order/ }).click();
+    await screen.getByRole('button', { name: 'Choose another way to pay' }).click();
+    await vi.waitFor(() => expect(active().getAttribute('name')).toBe('method'));
+    await screen.getByRole('button', { name: 'Add promo code' }).click();
+    await screen.getByLabelText('Promo code').fill('WELCOME10');
+    await userEvent.keyboard('{Enter}');
+    await vi.waitFor(() => expect(said()).toContain('Promo code WELCOME10 applied'));
+    await screen.getByRole('button', { name: 'Review your order' }).click();
+    await screen.getByRole('button', { name: /^Place order/ }).click();
+    await vi.waitFor(() => expect(onPlaceOrder).toHaveBeenCalledTimes(2));
+    const order = onPlaceOrder.mock.calls[1]![0];
+    expect([order.total, order.promo?.code]).toEqual([9000, 'WELCOME10']);
   });
 });

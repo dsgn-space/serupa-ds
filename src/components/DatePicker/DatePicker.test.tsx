@@ -52,6 +52,25 @@ describe('DatePicker', () => {
     expect([popup('dob').hidden, focused()]).toEqual([true, 'dob']);
   });
 
+  test('keyboard table: in the calendar Home and End go to the week\'s start and end, PageDown and PageUp a month, and Space picks the day and closes it', async () => {
+    const got: string[] = [];
+    await render(<DatePicker id="kt" aria-label="Due" locale="en-US" defaultValue={new Date(2025, 0, 15)} onValueChange={(d) => got.push(d ? d.toDateString() : '-')} />);
+    el('kt').focus();
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    await expect.poll(focused).toBe('2025-01-15');
+    await userEvent.keyboard('{Home}');
+    expect(focused()).toBe('2025-01-12');
+    await userEvent.keyboard('{End}');
+    expect(focused()).toBe('2025-01-18');
+    await userEvent.keyboard('{PageDown}');
+    expect(focused()).toBe('2025-02-18');
+    await userEvent.keyboard('{PageUp}');
+    expect(focused()).toBe('2025-01-18');
+    await userEvent.keyboard(' ');
+    await expect.poll(() => popup('kt').hidden).toBe(true);
+    expect([got, focused()]).toEqual([[new Date(2025, 0, 18).toDateString()], 'kt']);
+  });
+
   test('switching to another window or tab mid-typing keeps the typed text and says nothing; leaving the field then reads it (L8E26)', async () => {
     const calls: string[] = [];
     await render(<><DatePicker id="dwb" aria-label="Start" locale="en-US" onInvalidInput={(t, r) => calls.push(t + ':' + r)} /><button id="dwbn">Next</button></>);

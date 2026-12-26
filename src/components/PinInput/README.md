@@ -65,7 +65,13 @@ Drawn from the `Alphanumeric` story.
 ## Accessibility
 
 - **Role and name:** one `<input>` with a text role (a password field with `mask`). Name it with Field's label, `<label htmlFor>`, `aria-label` or `aria-labelledby`. Screen readers read the code, not the boxes, which are `aria-hidden`.
-- **Keyboard:** it's one Tab stop. The caret stays at the end, and the box it's in gets the focus color, border and ring, which stay visible in forced colors. Forced colors don't paint the selected code over the boxes either: each box shows only its own digit.
+- **Contrast:** the characters read 4.5:1 on the boxes, and the focus ring and danger border 3:1 on the surface, in every theme (`PinInput.test.tsx`). The resting border is soft on purpose (`border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
+- **Target size:** the boxes are at least 24px, and the field under them takes a press anywhere on the row (WCAG 2.5.8).
+- **What's still yours:** say how many characters the code has, and where it was sent, in the label or hint. Don't put a time limit on it that people can't extend (WCAG 2.2.1).
+
+### Keyboard
+
+It's one Tab stop. The caret stays at the end, and the box it's in gets the focus color, border and ring, which stay visible in forced colors. Forced colors don't paint the selected code over the boxes either: each box shows only its own digit.
 
 | Key | Does |
 | --- | --- |
@@ -73,10 +79,6 @@ Drawn from the `Alphanumeric` story.
 | Backspace | Empties the last filled box |
 | Arrows, Home, End | Nothing: the caret stays after the last character |
 | Ctrl+V / Cmd+V | Pastes a code into every box at once |
-
-- **Contrast:** the characters read 4.5:1 on the boxes, and the focus ring and danger border 3:1 on the surface, in every theme (`PinInput.test.tsx`). The resting border is soft on purpose (`border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
-- **Target size:** the boxes are at least 24px, and the field under them takes a press anywhere on the row (WCAG 2.5.8).
-- **What's still yours:** say how many characters the code has, and where it was sent, in the label or hint. Don't put a time limit on it that people can't extend (WCAG 2.2.1).
 
 ## Props
 

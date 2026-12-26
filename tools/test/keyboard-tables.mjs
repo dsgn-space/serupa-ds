@@ -11,11 +11,13 @@ import { PROJECT, done, report } from './lib.mjs';
 const KNOWN = {};
 
 const ARROWS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
-const NAMES = { '↑': 'ArrowUp', '↓': 'ArrowDown', '←': 'ArrowLeft', '→': 'ArrowRight', Up: 'ArrowUp', Down: 'ArrowDown', Left: 'ArrowLeft', Right: 'ArrowRight', Esc: 'Escape', 'Caps Lock': 'CapsLock', Spacebar: 'Space' };
+const NAMES = { '↑': 'ArrowUp', '↓': 'ArrowDown', '←': 'ArrowLeft', '→': 'ArrowRight', Up: 'ArrowUp', Down: 'ArrowDown', Left: 'ArrowLeft', Right: 'ArrowRight', Esc: 'Escape', 'Caps Lock': 'CapsLock', Spacebar: 'Space', arrow: 'arrow', '−': '-' };
+// The words around the keys in a cell ("Type, then Enter", "Shift + any of these", "Enter, F2, double click").
+const WORDS = new Set(['Type', 'then', 'with', 'an', 'any', 'of', 'these', 'click', 'double', 'hotkey', 'Shift+click', 'Ctrl', 'Cmd', 'Shift']);
 // The keys a table cell names: "Home / End", "↑ ↓", "Alt+ArrowDown", "→ (← in rtl)", "Arrow keys", "A letter".
 function keys(cell) {
-  const text = cell.replace(/`/g, '').replace(/\([^)]*\)/g, ' ').replace(/\bin a form field\b/g, ' ');
-  if (/^\s*(letters|a letter|printable characters|any character|type a character)\s*$/i.test(text)) return ['letter'];
+  const text = cell.replace(/<\/?kbd>|`|⌘/g, '').replace(/\([^)]*\)/g, ' ').replace(/\bin a form field\b/g, ' ').replace(/\bPage (Up|Down)\b/g, 'Page$1');
+  if (/^\s*(letters|a letter|a digit|printable characters|any character|type a character)\s*$/i.test(text)) return ['letter'];
   if (/arrow keys/i.test(text)) return ['arrow'];
   return text.split(/[,/]|\s+or\s+/).flatMap((part) => {
     const p = part.trim();
@@ -23,7 +25,7 @@ function keys(cell) {
     if (p === 'Caps Lock') return ['CapsLock'];
     const base = p.split('+').pop().trim();
     if (base === 'Arrow' || base === 'Arrows') return ['arrow'];
-    return base.split(/\s+/).map((k) => NAMES[k] || k);
+    return base.split(/\s+/).filter((k) => k && !WORDS.has(k)).map((k) => NAMES[k] || k);
   });
 }
 // The keys a test file presses: user-event's {Key} and {Key>}, a KeyboardEvent's key, userEvent.tab(), a space typed.
@@ -35,9 +37,15 @@ function pressed(src) {
   for (const m of src.matchAll(/\[(\w+)\]/g)) out.add(m[1]);
   for (const m of src.matchAll(/(['"`])(Arrow(?:Up|Down|Left|Right)|Home|End|Page(?:Up|Down)|Enter|Escape|Tab|Space|Backspace|Delete|CapsLock|F\d+)\1/g)) out.add(m[2]);
   if (/userEvent\.tab\(/.test(src)) out.add('Tab');
+  // Ctrl+C and Ctrl+V are the browser's: it turns them into copy and paste events, which a test dispatches itself, with
+  // a clipboard of its own, since the system one is shared by the test files running side by side.
+  if (/new ClipboardEvent\(/.test(src) && /['"`]copy['"`]/.test(src)) out.add('C');
+  if (/new ClipboardEvent\(/.test(src) && /['"`]paste['"`]/.test(src)) out.add('V');
   if (/keyboard\((['"`]) \1\)/.test(src) || /\{Space\}/.test(src)) out.add('Space');
   for (const m of src.matchAll(/keyboard\((['"`])([^{'"`]*?)\1\)/g)) if (/[a-z]/i.test(m[2])) out.add('letter');
-  for (const k of out) if (/^[a-z]$/i.test(k)) out.add('letter');
+  // The characters typed between the {Control>} and {/Control} of a chord: keyboard('{Control>}a{/Control}') presses A.
+  for (const m of src.matchAll(/keyboard\((['"`])(.*?)\1\)/g)) for (const c of m[2].replace(/\{[^}]*\}|\[[^\]]*\]/g, '')) out.add(c === ' ' ? 'Space' : c);
+  for (const k of [...out]) if (/^[a-z0-9]$/i.test(k)) out.add('letter').add(k.toUpperCase());
   if (ARROWS.some((a) => out.has(a))) out.add('arrow');
   return out;
 }

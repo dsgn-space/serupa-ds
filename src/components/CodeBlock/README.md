@@ -47,17 +47,19 @@ Drawn from the `LineNumbers` story.
 ## Accessibility
 
 - **Role and name:** a `<pre>` with the code as text, read as it is. When it's wider (or taller) than its box it becomes a region named by its title (or its language, or "Code") and a tab stop, so a keyboard can scroll it (WCAG 2.1.1); a box that fits is neither.
-- **Keyboard:** Tab reaches the copy button, then the code when it scrolls. In the code, the arrow keys scroll it.
-
-  | Key | Does |
-  | --- | --- |
-  | Tab | To the copy button, then to the code when it scrolls |
-  | ArrowLeft, ArrowRight, ArrowUp, ArrowDown | Scroll the code, when it has focus |
-
 - **Marked lines:** each is a `<mark>`, and has a bar at its start as well as the tint, so the mark isn't only a color. Line numbers are drawn by CSS, so they're neither selected, copied nor read.
 - **Direction:** code reads left to right on every page, so `run();` never becomes `;()run` on a right-to-left page.
 - **Contrast:** the code, the language and the line numbers read 4.5:1 on the box and on a marked line in every theme (`CodeBlock.test.tsx`).
 - **What's still yours:** say before the block what the code does. Colors from a highlighter you add need 4.5:1 on `--code-block-bg` in each theme.
+
+### Keyboard
+
+Tab reaches the copy button, then the code when it scrolls. In the code, the arrow keys scroll it.
+
+| Key | Does |
+| --- | --- |
+| Tab | To the copy button, then to the code when it scrolls |
+| ArrowLeft, ArrowRight, ArrowUp, ArrowDown | Scroll the code, when it has focus |
 
 ## Props
 

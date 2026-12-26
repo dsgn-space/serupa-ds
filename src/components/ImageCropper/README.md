@@ -54,7 +54,13 @@ Drawn from the `Playground` story.
 ## Accessibility
 
 - **Role and name:** a `group` named by its Field label or `aria-label`. In it, the frame is a focusable `application` named "Crop area" (its arrow keys move the picture, so a screen reader passes them through) and described by how to use it ("Drag the picture or use the arrow keys to move it, and plus or minus to zoom."). The zoom is a slider named "Zoom", read as a percentage, between the "Zoom out" and "Zoom in" buttons.
-- **Keyboard:** Tab reaches the frame, then the zoom row; the slider takes its usual keys.
+- **Pointer and touch:** drag the picture, or tap a spot to bring it to the middle (2.5.7: moving needs no drag, and zooming has buttons). Two fingers pinch to zoom, around their middle; a trackpad pinch (Ctrl with the wheel) zooms too. The page doesn't scroll under a finger on the frame (`touch-action: none`); a plain mouse wheel scrolls the page.
+- **Contrast:** the failure text reads 4.5:1 on the frame in every theme (`ImageCropper.test.tsx`). In forced colors, the frame's edge and the ring use the system text color.
+- **What's still yours:** the label, where the picture will be shown, and a text alternative wherever the cropped picture appears.
+
+### Keyboard
+
+Tab reaches the frame, then the zoom row; the slider takes its usual keys.
 
 | Key | Does |
 | --- | --- |
@@ -62,10 +68,6 @@ Drawn from the `Playground` story.
 | ArrowLeft, ArrowRight, ArrowUp, ArrowDown | On the frame: move the picture the way the arrow points, a tenth of the frame |
 | Shift with an arrow | Move it half the frame |
 | + (or =), − | On the frame: zoom in or out a tenth, around the middle |
-
-- **Pointer and touch:** drag the picture, or tap a spot to bring it to the middle (2.5.7: moving needs no drag, and zooming has buttons). Two fingers pinch to zoom, around their middle; a trackpad pinch (Ctrl with the wheel) zooms too. The page doesn't scroll under a finger on the frame (`touch-action: none`); a plain mouse wheel scrolls the page.
-- **Contrast:** the failure text reads 4.5:1 on the frame in every theme (`ImageCropper.test.tsx`). In forced colors, the frame's edge and the ring use the system text color.
-- **What's still yours:** the label, where the picture will be shown, and a text alternative wherever the cropped picture appears.
 
 ## Props
 

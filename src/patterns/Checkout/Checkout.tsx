@@ -257,7 +257,8 @@ export function Checkout({
   };
   // One order at a time: a second press before the first answers (before busy has drawn) places nothing.
   const ordering = React.useRef(false);
-  // A promo code checked while the order was placed comes back too late to change it.
+  // A promo code checked while the order was placed comes back too late to change it. A new order (another way to
+  // pay, once the time to pay ran out) takes codes again.
   const done = React.useRef(false);
   const place = async () => {
     if (ordering.current) return;
@@ -393,7 +394,7 @@ export function Checkout({
                   {method && later(method) ? (
                     <Card>
                       <PayNext method={method} a={answers} total={money(total)} totalText={moneyText(total)} instructions={pay}
-                        expiredNow={timeUp} onExpired={() => setTimeUp(true)} onChooseAnother={() => { setTimeUp(false); go('details', FIRST.payment); }} />
+                        expiredNow={timeUp} onExpired={() => setTimeUp(true)} onChooseAnother={() => { setTimeUp(false); done.current = false; go('details', FIRST.payment); }} />
                     </Card>
                   ) : null}
                   <p className="m-0 wrap-anywhere">{later(method)
@@ -422,7 +423,11 @@ export function Checkout({
                   <DescriptionItem term="Total" emphasis>{money(total)}</DescriptionItem>
                 </DescriptionList>
                 {step === 'placed' ? null : <PromoCode applied={promo} locked={busy}
-                  onApply={(code) => onApplyPromo(code, subtotal).then((p) => { if (!ordering.current && !done.current) setPromo(p); return p; })} onRemove={() => setPromo(null)} />}
+                  onApply={(code) => onApplyPromo(code, subtotal).then((p) => {
+                    // Too late for the order being placed: not applied, so not said to be, and the code typed stays.
+                    if (ordering.current || done.current) throw new Error('Your order was being placed, so the code wasn’t applied. Apply it again.');
+                    setPromo(p); return p;
+                  })} onRemove={() => setPromo(null)} />}
               </Card>
             </aside>
             {/* After the summary, so on a phone every line of the total is read before the button that pays; from lg

@@ -185,3 +185,18 @@ describe('MultiStepForm: Gemini, 24 December, AUD-003', () => {
     await expect.poll(() => active().textContent).toBe('Your business');
   });
 });
+
+describe('MultiStepForm: going back to change an answer (bug hunt r3)', () => {
+  test('a limited company changed to a sole trader is sent without the registration number the review no longer shows', async () => {
+    const onSubmit = vi.fn<(answers: Application) => void>();
+    await render(<MultiStepForm start={3} initial={{ ...ANSWERS, type: 'company', registration: 'AB123456' }} onSubmit={onSubmit} />);
+    await userEvent.click(page.getByRole('button', { name: 'Change your business’s details' }));
+    await userEvent.click(page.getByRole('radio', { name: /Sole trader/ }));
+    await userEvent.click(page.getByRole('button', { name: 'Save and go back to your answers' }));
+    await expect.poll(() => active().textContent).toBe('Check your answers');
+    expect(page.getByRole('region', { name: 'Check your answers' }).element().textContent).not.toMatch(/AB123456/);
+    await userEvent.click(page.getByRole('button', { name: 'Send application' }));
+    await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
+    expect(onSubmit.mock.calls[0]![0].registration).toBe('');
+  });
+});

@@ -206,6 +206,19 @@ describe('DateField', () => {
     expect([box('Day').value, box('Month').value, box('Year').value, document.activeElement === box('Year')]).toEqual(['07', '03', '2007', true]);
   });
 
+  test('keyboard table: - and Space move on after a number too, and Tab and Shift+Tab go between the boxes and out', async () => {
+    await render(<SerupaProvider locale="en-GB"><button id="df-before">Before</button><DateField aria-label="Date" /><button id="df-after">After</button></SerupaProvider>);
+    await userEvent.click(box('Day'));
+    await userEvent.keyboard('7-3 2007');
+    expect([box('Day').value, box('Month').value, box('Year').value]).toEqual(['07', '03', '2007']);
+    document.getElementById('df-before')!.focus();
+    const seen: string[] = [];
+    for (let i = 0; i < 4; i++) { await userEvent.tab(); seen.push(document.activeElement!.id === 'df-after' ? 'After' : document.activeElement!.getAttribute('aria-label') || ''); }
+    await userEvent.tab({ shift: true });
+    seen.push(document.activeElement === box('Year') ? 'back to the year' : document.activeElement!.id);
+    expect(seen.map((x) => x.replace(/^Date,? ?/, ''))).toEqual(['Day', 'Month', 'Year', 'After', 'back to the year']);
+  });
+
   test('a whole date pasted into any box fills all three, in the locale\'s order or as ISO', async () => {
     const onValueChange = vi.fn();
     const paste = async (into: string, text: string) => {

@@ -57,17 +57,17 @@ These names (in any case, and with any spaces, `_` or `-`: `page_up` and `Page U
 
 Use `mod` for shortcuts that follow the platform. Any other text shows as it is, and single letters show in capitals.
 
+### Do and don't
+
+- **Do:** Use `mod` for a shortcut that follows the platform: Mac users see ⌘K and others see Ctrl+K. (`DoMod`)
+- **Don't:** Write `ctrl` for a shortcut that is ⌘ on a Mac: Mac users press keys that don't work. (`DontHardcodeCtrl`)
+
 ## Behavior
 
 - Inside a `SerupaProvider` with `platform` set (`"apple"` or `"other"`, worked out on the server from the User-Agent or `Sec-CH-UA-Platform`), the right keys show from the first render, the server's too. Without it, the platform is read in the browser after the page loads, so server-rendered pages show the words first.
 - It sits with the text, so it can go inline in a sentence. Every Kbd is 20px tall, so it fits inside any line of 14px text or larger without stretching it, and looks the same in a sentence, a tooltip, Prose, a list of shortcuts and a command's row.
 - A one-character key (K, ⌘, ↑) is square, so the keys of a combination line up; a word (Esc, Ctrl) gets 6px each side.
 - Inside a control, such as a search button, use `size="sm"`: 16px keys with a thin, light outline and no + between them, so they don't crowd the control's edges.
-
-### Do and don't
-
-- **Do:** Use `mod` for a shortcut that follows the platform: Mac users see ⌘K and others see Ctrl+K. (`DoMod`)
-- **Don't:** Write `ctrl` for a shortcut that is ⌘ on a Mac: Mac users press keys that don't work. (`DontHardcodeCtrl`)
 
 ## Accessibility
 

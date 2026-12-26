@@ -14,6 +14,11 @@ import { Input } from '../Input/Input';
 import { NumberInput } from '../NumberInput/NumberInput';
 import { PasswordInput } from '../PasswordInput/PasswordInput';
 import { Select } from '../Select/Select';
+import { TimePicker } from '../TimePicker/TimePicker';
+import { DateField } from '../DateField/DateField';
+import { PhoneInput } from '../PhoneInput/PhoneInput';
+import { Rating } from '../Rating/Rating';
+import { Tab, TabList, TabPanel, Tabs } from '../Tabs/Tabs';
 import { Form, useForm, useFormValue, type FormHandle } from './Form';
 import { FormStep, FormSteps } from './FormSteps';
 
@@ -838,5 +843,81 @@ describe('Form (audit, 19 December)', () => {
     await tick();
     await tick();
     expect(errorOf('async-name')).toBeNull();
+  });
+});
+
+describe('Form (bug hunt r3 s2)', () => {
+  test('without a schema, a required picker left empty stops the submit and says so, as a required Input does', async () => {
+    const onSubmit = vi.fn();
+    await render(<SerupaProvider locale="en-US"><Form onSubmit={onSubmit}>
+      <Field label="Time" required><TimePicker id="h-time" name="time" required /></Field>
+      <Field label="Date" required><DateField id="h-date" name="date" required /></Field>
+      <Field label="Phone" required><PhoneInput id="h-phone" name="phone" defaultCountry="ID" required /></Field>
+      <Field label="Quantity" required><NumberInput id="h-qty" name="qty" required /></Field>
+      <Button type="submit">Save</Button>
+    </Form></SerupaProvider>);
+    await page.getByRole('button', { name: 'Save' }).click();
+    await expect.poll(() => summary()).not.toBeNull();
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(links().map(([href]) => href)).toEqual(['#h-time', '#h-date', '#h-phone', '#h-qty']);
+  });
+
+  test('a draft brings a NumberInput\'s answer back, as it does an Input\'s', async () => {
+    const Page = () => <SerupaProvider locale="en-US"><Form draft="hunt-r3-num">
+      <Field label="Name"><Input id="h-n" name="name" /></Field>
+      <Field label="Quantity"><NumberInput id="h-q" name="qty" /></Field>
+    </Form></SerupaProvider>;
+    const first = await render(<Page />);
+    await userEvent.type(el('h-n'), 'Ani');
+    await userEvent.type(el('h-q'), '9'); await userEvent.tab();
+    await expect.poll(() => window.localStorage.getItem('serupa-form-draft:hunt-r3-num')).toContain('"9"');
+    await first.unmount();
+    try {
+      await render(<Page />);
+      await expect.poll(() => el('h-n').value).toBe('Ani');
+      expect(el('h-q').value).toBe('9');
+    } finally { window.localStorage.removeItem('serupa-form-draft:hunt-r3-num'); }
+  });
+
+  test('a draft brings a Rating\'s answer back too', async () => {
+    window.localStorage.setItem('serupa-form-draft:hunt-r3-rate', JSON.stringify({ at: Date.now(), values: { rate: '3' } }));
+    try {
+      await render(<SerupaProvider locale="en-US"><Form draft="hunt-r3-rate"><Field label="Rate us"><Rating name="rate" /></Field></Form></SerupaProvider>);
+      await expect.poll(() => document.querySelector<HTMLInputElement>('input[name="rate"]:checked')?.value).toBe('3');
+    } finally { window.localStorage.removeItem('serupa-form-draft:hunt-r3-rate'); }
+  });
+
+  test('Reset throws the typed answers away: the form that comes back later starts from its defaults, not from them', async () => {
+    const Page = () => <SerupaProvider locale="en-US"><Form draft="hunt-r3-reset" defaultValues={{ name: 'Init' }}>
+      <Field label="Name"><Input id="h-n" name="name" /></Field>
+      <Button type="reset">Reset</Button>
+    </Form></SerupaProvider>;
+    const first = await render(<Page />);
+    await userEvent.type(el('h-n'), ' Edited');
+    await expect.poll(() => window.localStorage.getItem('serupa-form-draft:hunt-r3-reset')).toContain('Init Edited');
+    await page.getByRole('button', { name: 'Reset' }).click();
+    await expect.poll(() => el('h-n').value).toBe('Init');
+    await first.unmount();
+    try {
+      await render(<Page />);
+      await tick();
+      expect(el('h-n').value).toBe('Init');
+    } finally { window.localStorage.removeItem('serupa-form-draft:hunt-r3-reset'); }
+  });
+});
+
+describe('Form inside Tabs (bug hunt r3)', () => {
+  test('a field on a tab that renders only while selected starts from defaultValues when its tab is opened, and is sent with it', async () => {
+    const sent = vi.fn<(values: unknown) => void>();
+    await render(<Form defaultValues={{ name: 'Ani', city: 'Bandung' }} onSubmit={sent}>
+      <Tabs><TabList aria-label="Parts"><Tab value="profile">Profile</Tab><Tab value="address">Address</Tab></TabList>
+        <TabPanel value="profile"><Field label="Name"><Input name="name" /></Field></TabPanel>
+        <TabPanel value="address" keepMounted={false}><Field label="City"><Input name="city" /></Field></TabPanel></Tabs>
+      <Button type="submit">Send</Button>
+    </Form>);
+    await userEvent.click(page.getByRole('tab', { name: 'Address' }));
+    await expect.element(page.getByRole('textbox', { name: 'City' })).toHaveValue('Bandung');
+    await userEvent.click(page.getByRole('button', { name: 'Send' }));
+    await expect.poll(() => sent.mock.calls[0]?.[0]).toEqual({ name: 'Ani', city: 'Bandung' });
   });
 });

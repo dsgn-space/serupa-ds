@@ -182,6 +182,7 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
       setCouponError(e instanceof Error ? e.message : String(e));
     } finally { checking.current = false; setApplying(false); }
   };
+  // Returned to the Button, which takes no second press until it settles: one checkout, however fast the presses.
   const checkout = async () => {
     setBusy(true);
     try {
@@ -240,7 +241,7 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
           {taxRate ? <DescriptionItem term={l.tax(formatNumber(taxRate, locale, { format: 'percent', maximumFractionDigits: 2 }))}>{money(tax)}</DescriptionItem> : null}
           <DescriptionItem term={l.total} emphasis>{money(total)}</DescriptionItem>
         </DescriptionList>
-        <Button className="w-full" loading={busy} onClick={() => void checkout()}>{l.checkout}</Button>
+        <Button className="w-full" loading={busy} onClick={checkout}>{l.checkout}</Button>
       </> : (
         <div className="flex flex-col items-start gap-2"><p className="m-0">{l.empty}</p><Link href={continueHref}>{l.continueShopping}</Link></div>
       )}

@@ -204,6 +204,19 @@ describe('Carousel', () => {
     expect(document.activeElement!.className).not.toMatch(/srp-carousel__dot/);
   });
 
+  test('keyboard table: Space presses the next button and a dot, as Enter does', async () => {
+    await render(<App />);
+    arrow('car', 'next').focus();
+    await userEvent.keyboard(' ');
+    expect(state('car').index).toBe(1);
+    dot('car', 3).focus();
+    await userEvent.keyboard(' ');
+    expect(state('car').index).toBe(3);
+    dot('car', 0).focus();
+    await userEvent.keyboard('{Enter}');
+    expect(state('car').index).toBe(0);
+  });
+
   test('loop: previous from the first goes to the last and next from the last to the first (buttons and keys); labels can be changed', async () => {
     await render(<App />);
     const c = el('loop');

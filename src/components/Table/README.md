@@ -74,6 +74,11 @@ Table only lays out what you give it: sorting, filtering and selection state sta
 - With `stickyHeader`, give the frame a height through `containerProps`. The frame measures the header and keeps that much scroll padding at the top, so a focused link or button in a row scrolls into view below the header, not under it (WCAG 2.4.11).
 - For thousands of rows, use `TableVirtualBody` in place of `TableBody`: it draws only the rows in view of the frame, plus a few either side, so 10,000 rows scroll as quickly as 20. Give the frame a height (`containerProps={{ style: { maxHeight: 480 } }}`, usually with `stickyHeader`), since without one every row is in view. Columns size to the rows drawn, so set widths (`table-layout: fixed` or a width per header cell) where a column mustn't shift while scrolling. Each drawn row gets `aria-rowindex` and the table `aria-rowcount`, a row with focus stays drawn when it scrolls away, and `striped` shades the same rows as a `TableBody` would. In print it draws every row, up to the first 5,000 (about 100 pages); for more, offer an export (CSV) instead of print. Sorting and filtering stay yours: sort the data, then draw row `index` from it.
 
+### Do and don't
+
+- **Do:** End-align number columns, in the header and the cells, so the digits line up by place. (`DoAlignNumbers`)
+- **Don't:** Leave amounts start-aligned like text: 85.50 and 14,520.00 then look alike at a glance. (`DontStartNumbers`)
+
 ## Behavior
 
 - The frame scrolls when the table is wider than it, and then becomes a focusable region named by the caption. A table that fits adds no tab stop.
@@ -82,11 +87,6 @@ Table only lays out what you give it: sorting, filtering and selection state sta
 - A resize handle's width buttons open under the handle, or above it when there's no room, with focus on the first that can be pressed. They appear and go at once. Escape or a press outside closes them.
 - A row's details chevron turns down while its details show, and turns back as they hide. Under reduced motion it turns at once.
 - Nothing in the table reorders, filters or selects rows by itself: it draws the order and state you pass.
-
-### Do and don't
-
-- **Do:** End-align number columns, in the header and the cells, so the digits line up by place. (`DoAlignNumbers`)
-- **Don't:** Leave amounts start-aligned like text: 85.50 and 14,520.00 then look alike at a glance. (`DontStartNumbers`)
 
 ### Loading, empty and failed
 
@@ -113,7 +113,7 @@ The table keeps its header and caption in every state, so the page doesn't move 
 - It's a real `<table>`, so screen readers announce rows, columns and headers. Give it a `caption` (or `aria-label`) so people know what it holds.
 - When it's too wide and scrolls, the frame becomes a focusable region named by the caption, so keyboard users can scroll it with the arrow keys. When it fits, it adds no tab stop.
 - A sortable header is a button, and its `<th>` has `aria-sort` once sorted. After sorting, the button keeps focus, and the new order is read out politely ("Sorted by Amount, ascending.", the `tableSorted` label), because `aria-sort` alone is only heard when focus comes back to the header. Nothing is read on the first render.
-- `TableActionBar` is a group named by its count ("2 selected"), and a new count is read out politely, since the bar appears away from the checkbox that was pressed. When it hides with focus in it (after "Clear selection", or an action that empties the selection), focus moves to the first checkbox of the table after it (the header's "Select all"), so it isn't dropped on the page. "Select all 1,240" goes away once it has done its job, and focus moves on to the bar's next button. Its count reads 4.5:1 on the bar in every theme.
+- `TableActionBar` is a group named by its count ("2 selected"), and a new count is read out politely, since the bar appears away from the checkbox that was pressed. When it hides with focus in it (after "Clear selection", or an action that empties the selection), focus moves to the first checkbox of the table after it (the header's "Select all"), or, when the action left no table (an empty state in its place), to the first control there, so it isn't dropped on the page. "Select all 1,240" goes away once it has done its job, and focus moves on to the bar's next button. Its count reads 4.5:1 on the bar in every theme.
 - A row with `href` is one link, named by its link cell's text ("Ada"), so screen readers hear one link per row, not a clickable row they can't find. Focus on it rings the whole row.
 - A resize handle is a focusable `separator` named for its column ("Resize Name column", the `tableResizeColumn` label), with `aria-valuenow`, `aria-valuemin` and `aria-valuemax` in pixels, so screen readers say the width as it changes. Before a width is set, its value is the column's drawn width. It's described as "Press Enter for width buttons" (the `tableResizeHint` label), since a separator can't say it opens anything. It's 12px wide; the arrow keys do what dragging does, and its popover's three buttons do the same for a pointer (Narrower and Wider move 16px; the `tableNarrower`, `tableWider` and `tableFitColumn` labels).
 - A `TableExpandCell`'s button is named for its row ("Details, Order 1001", `tableRowDetails`), with `aria-expanded` and `aria-controls` pointing at the `TableDetailRow`, which stays in the page, hidden, while closed. The header's cell is named "Details" (`tableDetails`) for screen readers and shows nothing. In right-to-left pages the chevron points left.
