@@ -4,6 +4,7 @@
 // (tools/test/site.mjs fails until it's here).
 import * as React from 'react';
 import { Badge } from '../../src/components/Badge/Badge';
+import { Breadcrumb, BreadcrumbItem } from '../../src/components/Breadcrumb/Breadcrumb';
 import { Button } from '../../src/components/Button/Button';
 import { CodeBlock } from '../../src/components/CodeBlock/CodeBlock';
 import { ContextualHelp } from '../../src/components/ContextualHelp/ContextualHelp';
@@ -15,7 +16,7 @@ import { Select } from '../../src/components/Select/Select';
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '../../src/components/Table/Table';
 import { Tab, TabList, TabPanel, Tabs } from '../../src/components/Tabs/Tabs';
 import { Markdown, elements } from './markdown';
-import { pages, type ComponentDoc, type Page } from './pages';
+import { groupId, pages, sectionOf, type ComponentDoc, type Page } from './pages';
 import { href } from './router';
 import { Drawn } from './drawn';
 import { ENGLISH, inLanguage, langProps, languageName, languages, ownName, pageLanguage, pickLanguage, useExampleLanguage, type ExampleLanguage } from './language';
@@ -23,7 +24,7 @@ import { CopyPage } from './CopyPage';
 import { ExampleCodeBlock, codeOf, type Snippet } from './code';
 import translatedByAi from './translated-by-ai.json';
 import { PageWords } from './Shell';
-import { say } from './words';
+import { englishProps, say } from './words';
 import { StoryView, entryOf, parameter, type StoryEntry } from './stories';
 
 export { Markdown };
@@ -62,12 +63,24 @@ const STATUS = {
   deprecated: { tone: 'danger', label: 'Deprecated', title: 'Going in the next major release' },
 } as const;
 
+/** Where the page sits: its section and its group, each a link to that place on the section's index, and its name. A page
+ *  that opens its own section (Getting started) has nothing above it. */
+function Trail({ page }: { page: Page }) {
+  const section = sectionOf(page.path);
+  if (!section || section.path === page.path) return null;
+  return <PageWords><Breadcrumb className="site-trail" data-print="hide">
+    <BreadcrumbItem href={section.path}>{say(section.label)}</BreadcrumbItem>
+    {page.group && section.lead && <BreadcrumbItem href={`${section.path}#${groupId(page.group)}`}>{say(page.group)}</BreadcrumbItem>}
+    <BreadcrumbItem><span {...englishProps()}>{page.name}</span></BreadcrumbItem>
+  </Breadcrumb></PageWords>;
+}
+
 /** The page's title, with where it sits, the other names it goes by and, for a component that isn't stable, its status. */
 export function Title({ children }: { children?: React.ReactNode }) {
   const { page } = useDocs();
   const status = page && page.status !== 'stable' ? STATUS[page.status] : null;
   return <header className="site-title">
-    {page && <p className="site-eyebrow">{[page.section, page.group].filter(Boolean).join(' · ')}</p>}
+    {page && <Trail page={page} />}
     <div className="site-title__row">
       <div className="flex flex-wrap items-center gap-3">
         <Heading level={1} className="site-h1">{children ?? page?.name}</Heading>
@@ -94,7 +107,7 @@ function getIt(page: Page): { line: string; prompt: string } | null {
 const H1 = elements.h1;
 export function PageHeading(props: React.ComponentProps<typeof H1>) {
   const { page } = useDocs();
-  return <><H1 {...props} />{page && !page.component && <GetIt page={page} />}</>;
+  return <>{page && !page.component && <Trail page={page} />}<H1 {...props} />{page && !page.component && <GetIt page={page} />}</>;
 }
 
 function GetIt({ page }: { page: Page }) {
@@ -113,7 +126,7 @@ export function Description() {
   const meta = componentStories()[0]?.meta;
   const own = (meta?.parameters?.docs as { description?: { component?: string } } | undefined)?.description?.component;
   const text = own ?? docs.find((d) => d.name === page?.component)?.description;
-  return text ? <div className="site-lead"><Markdown plain>{text}</Markdown></div> : null;
+  return text ? <Markdown plain>{text}</Markdown> : null;
 }
 
 // Nothing opens over the page until someone asks. A story that opens a dialog, a menu or a tooltip as it arrives (an
@@ -317,8 +330,9 @@ const lead = (entry: { name: string; description: string }) => {
 /** Every story of the page, each under its name. On a component's page, only where the guide places them. */
 export function Stories({ title, includePrimary = true, placed = false }: { title?: string; includePrimary?: boolean; placed?: boolean }) {
   const { page, componentStories } = useDocs();
-  // A Do or a Don't is drawn in the guide's "Do and don't" section, beside its rule: not again among the examples.
-  const all = componentStories().filter((entry) => !VERDICT.test(entry.name));
+  // A Do or a Don't is drawn in the guide's "Do and don't" section, beside its rule, and a story made for the
+  // Anatomy section is drawn there: not again among the examples.
+  const all = componentStories().filter((entry) => !VERDICT.test(entry.name) && entry.exportName !== 'Anatomy');
   const list = includePrimary ? all : all.slice(1);
   if (page?.component && !placed || !list.length) return null;
   return <>

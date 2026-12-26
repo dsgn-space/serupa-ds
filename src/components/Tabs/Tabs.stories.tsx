@@ -61,7 +61,7 @@ export const Overflow: Story = {
 /** Tabs down the side, for many or long names. */
 export const Vertical: Story = { args: { orientation: 'vertical' } };
 
-/** Closable: tabs people open and close, like queries. Each has a × (Delete from the keyboard) but the pinned Overview, and + opens a new one. */
+/** Closable: tabs people open and close, like queries. Each has a × (Delete from the keyboard) but the pinned Overview, and + opens a new one. When you remove the selected tab, set `value` to another one yourself. */
 export const Closable: Story = {
   render: function Render(args) {
     const [tabs, setTabs] = React.useState(['Q3 revenue', 'Churn by plan', 'Signups this week']);

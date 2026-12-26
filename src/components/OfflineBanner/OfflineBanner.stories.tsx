@@ -17,7 +17,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = { args: { online: false, placement: 'inline', children: "Changes are kept and sent when you're back." } };
 
 // The stories set online={false} so the bar shows; an app leaves it out.
-/** Shows at the edge of the screen while there's no connection. */
+/** Shows at the edge of the screen while there's no connection. Put it once, near the root of the app, and keep what people type while offline. */
 export const Default: Story = {};
 
 /** Say what happens to people's work. */

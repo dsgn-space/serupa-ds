@@ -34,7 +34,7 @@ export const Controlled: Story = {
     </div>;
   },
 };
-/** Slides can hold anything. Here the dots move between them, without arrows. */
+/** Slides can hold anything. Here the dots move between them, without arrows. Name the carousel with `aria-label`, and give every picture in it alt text. */
 export const Cards: Story = {
   args: { 'aria-label': 'Plans', arrows: false },
   render: (args) => <div style={{ maxWidth: 360 }}><Carousel {...args}>

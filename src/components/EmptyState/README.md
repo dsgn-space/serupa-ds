@@ -40,7 +40,7 @@ import { EmptyState, Button } from '@diki-stwn/serupa-ds';
 
 ## Anatomy
 
-Drawn from the `LongText` story.
+Drawn from the `NoResultsWithSuggestions` story.
 
 1. **Icon** (`.srp-empty-state__icon`): a picture of what would be here.
 2. **Title** (`.srp-empty-state__title`): says what's empty, or why.

@@ -25,7 +25,7 @@ export const Range: Story = {
   },
 };
 // A price filter: drag for a rough range, or type the exact numbers.
-/** Fields beside the track, for people who know the number. */
+/** Fields beside the track, for people who know the number. Update what's on screen in `onValueChange`, and save in `onValueCommit`. */
 export const WithInputs: Story = {
   render: function Render() {
     const [price, setPrice] = React.useState<[number, number]>([40, 120]);

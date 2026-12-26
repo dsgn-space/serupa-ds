@@ -24,7 +24,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 /** Columns for a table: three shown, the rest available. ID can't be moved. */
 export const Default: Story = {};
-/** In a Field: its label names the whole, and its hint and error describe it. */
+/** In a Field: its label names the whole, and its hint and error describe it. With `required`, say so in the label. */
 export const InAField: Story = {
   render: (args) => (
     <Field label="Columns" hint="The table shows them in this order." error="Choose at least two columns.">

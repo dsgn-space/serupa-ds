@@ -26,7 +26,7 @@ export const Playground: Story = {};
 export const Default: Story = {};
 /** Without a title, the language names the block. */
 export const LanguageOnly: Story = { name: 'Language, no title', args: { title: undefined, language: 'sh', code: 'npm install serupa-ds\nnpx serupa-brand acme "#0f766e" -o src/acme-theme.css' } };
-/** Numbers beside the lines, with some of them highlighted. Copying leaves the numbers out. */
+/** Numbers beside the lines, with some of them highlighted. Copying leaves the numbers out. Colors from a highlighter you add need 4.5:1 on the block's background. */
 export const LineNumbers: Story = { args: { lineNumbers: true, highlight: [1, [6, 7]] } };
 /** `startLine` keeps the numbers of the file the code comes from. */
 export const StartLine: Story = { name: 'Numbered from line 41', args: { lineNumbers: true, startLine: 41, highlight: [44], code: APP.split('\n').slice(2, 9).join('\n'), title: 'SignIn.tsx, lines 41 to 47' } };

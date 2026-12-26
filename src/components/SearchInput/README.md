@@ -27,7 +27,7 @@ const [q, setQ] = React.useState("");
 
 ## Anatomy
 
-Drawn from the `Invalid` story.
+Drawn from the `WithText` story.
 
 1. **Search icon** (`.srp-search-input__icon`): says the field searches.
 2. **Field** (`.srp-input__field`): where the search is typed.

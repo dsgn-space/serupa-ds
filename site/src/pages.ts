@@ -104,6 +104,8 @@ const GROUPS: Record<string, NavGroup[]> = {
   guides: [{ title: '', pages: ordered(inSection('Guides'), GUIDES) }],
 };
 export const sections: NavSection[] = SECTIONS.map((s) => ({ id: s.id, label: s.label, path: s.path, lead: s.lead, groups: GROUPS[s.id] ?? [] }));
+/** A group's place on its section's index page (/components#forms). */
+export const groupId = (title: string): string => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 /** The section a path belongs to: a page's, or a section's own index. */
 export const sectionOf = (path: string): NavSection | undefined => sections.find((s) => s.path === path || s.groups.some((g) => g.pages.some((p) => p.path === path)));
 /** A section's pages in reading order, for "previous" and "next". */

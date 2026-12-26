@@ -34,7 +34,7 @@ export const CategoryTones: Story = {
   render: () => <Row>{(['red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'] as const).map((t) => <Badge key={t} tone={t}>{t}</Badge>)}</Row>,
 };
 
-/** A dot, a live dot, an icon, a count, and a button that removes the badge. */
+/** A dot, a live dot, an icon, a count, and a button that removes the badge. Turn a live dot off when what it marks ends. */
 export const Extras: Story = {
   render: () => <Row>
     <Badge tone="success" dot>Online</Badge>

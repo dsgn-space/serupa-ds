@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Any number can be on at once. */
+/** Any number can be on at once. Name the group and each button that is only an icon. */
 export const Multiple: Story = {
   args: {
     'aria-label': 'Text style', selectionMode: 'multiple', defaultValue: ['bold', 'underline'],

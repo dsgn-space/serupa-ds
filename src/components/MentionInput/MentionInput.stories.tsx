@@ -90,7 +90,7 @@ function Comment(args: React.ComponentProps<typeof MentionInput>) {
     </div>
   );
 }
-/** In a Field, with the people it will notify said under it. */
+/** In a Field, with the people it will notify said under it. You notify the people `mentionsIn` returns. */
 export const InAField: Story = { name: 'In a Field', render: (args) => <Comment {...args} /> };
 /** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {

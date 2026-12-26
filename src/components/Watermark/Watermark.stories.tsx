@@ -35,7 +35,7 @@ type Story = StoryObj<typeof meta>;
 /** The viewer's name and email over a payslip preview. Select the text: the mark is never picked up. */
 export const Playground: Story = {};
 
-/** The Content menu's people: a long name, a single name, a missing email. */
+/** The Content menu's people: a long name, a single name, a missing email. If people need to know the page is marked, say so in words too. */
 export const Viewer: Story = {
   render: function Render(args) {
     const [person] = usePeople();

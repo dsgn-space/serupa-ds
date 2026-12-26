@@ -34,7 +34,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 // Open, before anything is typed: every command, by group, the first one active.
-/** Commands in groups, with their shortcuts. Type to narrow them. */
+/** Commands in groups, with their shortcuts. Type to narrow them. Give people a visible way to open it too, such as a Button showing the keys. */
 export const Default: Story = { args: { defaultOpen: true } };
 // No groups: one list under "Commands".
 /** Without groups, every command is in one list. */

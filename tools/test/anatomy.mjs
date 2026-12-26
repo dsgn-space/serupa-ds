@@ -19,6 +19,11 @@ const EXEMPT = { FormattedNumber: "its one part marks the characters a change re
 // Components a server can't draw, so there's no markup to check their parts against: site.mjs counts the diagram's numbers.
 const NO_SERVER = new Set(['ErrorBoundary']);   // its fallback shows only once a browser catches an error
 
+// A part's picture shows the component as it usually is: faded, read-only or marked wrong, its parts are harder to tell
+// apart, and people take the state for its look. The stories below are the only ones that have every part.
+const ODD = /^(Disabled|ReadOnly|Invalid|Errors?|Loading|Long|Overflow|Narrow|States$)/;
+const ODD_FOR = { Alert: 'the one with a title, a message and a dismiss button' };
+
 const section = (md) => {
   const at = md.search(/^## Anatomy\s*$/m);
   if (at < 0) return null;
@@ -77,6 +82,7 @@ for (const name of fs.readdirSync(DIR).sort()) {
   const story = /^Drawn from the `(\w+)` story(?:, opened)?\./m.exec(s)?.[1];
   if (!story) { t(`${name}: the Anatomy section names its story ("Drawn from the \`Default\` story.")`, false); continue; }
   if (!(story in all)) { t(`${name}: the Anatomy story ${story} exists`, false, `stories: ${Object.keys(all).join(', ')}`); continue; }
+  t(`${name}: the Anatomy story shows the component as it usually is`, !ODD.test(story) || ODD_FOR[name], `${story}: name a story with a value and no odd state`);
   const lists = classLists(all[story]);
   const missing = parts.filter((p) => p.selector && !lists.some((l) => p.selector.slice(1).split('.').every((c) => l.has(c))));
   t(`${name}: every part is in the ${story} story the diagram is drawn on`, !missing.length, missing.map((p) => `${p.n}. ${p.name} (${p.selector})`).join(', '));

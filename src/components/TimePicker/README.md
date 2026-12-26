@@ -27,7 +27,7 @@ const [start, setStart] = React.useState<string | null>("09:00");
 
 ## Anatomy
 
-Drawn from the `Disabled` story.
+Drawn from the `TwentyFourHour` story.
 
 1. **Field** (`.srp-input__field`): where the time is typed.
 2. **Clock button** (`.srp-time-picker__button`): opens a list of times to choose from instead.

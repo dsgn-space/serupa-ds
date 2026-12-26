@@ -28,7 +28,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** The term in a column beside its details; under 480px of list width it stacks. */
+/** The term in a column beside its details; under 480px of list width it stacks. Show an empty value as "Not set", never as nothing. */
 export const Default: Story = {};
 /** Each value under its name, for a narrow place or long values. */
 export const Stacked: Story = { args: { layout: 'stacked' } };

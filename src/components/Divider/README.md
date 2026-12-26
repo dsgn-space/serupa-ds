@@ -29,7 +29,7 @@ import { Divider, Stack } from '@diki-stwn/serupa-ds';
 
 ## Anatomy
 
-Drawn from the `LongLabel` story.
+Drawn from the `WithLabel` story.
 
 1. **Line** (`.srp-divider`): separates two groups of content.
 2. **Label** (`.srp-divider__label`): optional words in the line that name the group after it.

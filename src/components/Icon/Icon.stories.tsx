@@ -34,7 +34,7 @@ export const Color: Story = {
   </div>,
 };
 
-/** The ones most apps need. */
+/** The ones most apps need. An icon you name loads after the page. To draw it on the server, pass the imported icon. */
 export const CommonIcons: Story = {
   name: 'Common icons',
   render: () => <div className="grid grid-cols-3 sm:grid-cols-6 gap-4">

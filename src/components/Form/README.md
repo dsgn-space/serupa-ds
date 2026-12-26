@@ -23,7 +23,7 @@ const SignUp = z.object({
 ## When to use
 
 - Any form people submit: sign-up, checkout, settings, an application. One schema gives the rules, the messages and the types.
-- A form in steps ([FormSteps](#steps)), one that keeps a draft, or one whose server can turn the answers down.
+- A form in steps (`FormSteps`), one that keeps a draft, or one whose server can turn the answers down.
 
 ## When not to use
 

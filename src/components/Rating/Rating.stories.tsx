@@ -26,7 +26,7 @@ export const InAField: Story = {
     </Field>;
   },
 };
-/** The value can be read and copied, but not changed. */
+/** The value can be read and copied, but not changed. Beside an average, show the number of reviews in text. */
 export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defaultValue: undefined, value: 4.3, 'aria-label': 'Average' } };
 /** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {

@@ -105,7 +105,7 @@ export const WithoutIcons: Story = {
     </>,
   },
 };
-/** `shortcut` shows the keys. You handle them. */
+/** `shortcut` shows the keys. You handle them. Leave ⌘N, ⌘T and ⌘W to the browser. */
 export const Shortcuts: Story = {
   name: 'With shortcuts',
   args: {

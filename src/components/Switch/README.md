@@ -30,7 +30,7 @@ import { Switch } from '@diki-stwn/serupa-ds';
 
 ## Anatomy
 
-Drawn from the `LongLabel` story.
+Drawn from the `WithDescription` story.
 
 1. **Track** (`.srp-switch__control`): the pill that shows on or off, over the native checkbox.
 2. **Thumb** (`.srp-switch__thumb`): slides to the on side when it's on.

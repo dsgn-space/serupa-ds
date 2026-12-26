@@ -29,7 +29,7 @@ const [slug, setSlug] = React.useState("apollo-plan");
 
 ## Anatomy
 
-Drawn from the `States` story.
+Drawn from the `Playground` story.
 
 1. **Value** (`.srp-inline-edit__view`): the text as it reads; activating it starts editing.
 2. **Text** (`.srp-inline-edit__text`): the value, or the placeholder when it's empty.

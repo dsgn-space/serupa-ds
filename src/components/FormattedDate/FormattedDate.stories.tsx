@@ -28,7 +28,7 @@ export const DateStyles: Story = {
 };
 
 // A moment with its time, in a time zone given so the picture is the same everywhere.
-/** A date and time in the time zone you name. */
+/** A date and time in the time zone you name. Without one, it's the reader's own time zone, and UTC in server HTML. */
 export const WithTime: Story = { args: { value: '2026-11-20T02:30:00Z', dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Jakarta' } };
 
 // An event's dates: the month and year are said once.

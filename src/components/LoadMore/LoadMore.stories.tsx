@@ -15,7 +15,7 @@ export const Playground: Story = {};
 export const Default: Story = {};
 /** Only the button, when you don't know how many there are. */
 export const WithoutTotal: Story = { name: 'Without a total', args: { count: undefined, total: undefined } };
-/** The button waits while more come. */
+/** The button waits while more come. When a load fails, say so yourself, with an Alert above the button. Keep the loaded items when people come back to the list. */
 export const Loading: Story = { args: { loading: true } };
 /** At the end, words take the button's place. */
 export const End: Story = { name: 'Nothing more', args: { hasMore: false, count: 134 } };

@@ -20,7 +20,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** The three variants, each half in the same one. */
+/** The three variants, each half in the same one. Say what the menu holds in `menuLabel`. */
 export const Default: Story = {
   render: (args) => <div className="flex flex-wrap gap-4">
     <SplitButton {...args} />

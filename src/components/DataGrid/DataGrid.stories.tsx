@@ -44,7 +44,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Editable: Enter, F2 or typing edits Product, In stock and Price; paste a block copied from a spreadsheet. */
+/** Editable: Enter, F2 or typing edits Product, In stock and Price; paste a block copied from a spreadsheet. Check the values yourself, and offer an undo where a paste can do damage. */
 export const Edit: Story = { render: () => <Editable /> };
 
 const MANY: DataGridRow[] = Array.from({ length: 60 }, (_, i) => ({ id: 'm' + i, sku: 'SKU-' + String(i + 1).padStart(3, '0'), name: ROWS[i % ROWS.length]!.name, stock: (i * 7) % 50, price: ROWS[i % ROWS.length]!.price }));

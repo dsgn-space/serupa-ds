@@ -35,7 +35,7 @@ import { Radio, RadioGroup, Field } from '@diki-stwn/serupa-ds';
 
 ## Anatomy
 
-Drawn from the `Disabled` story.
+Drawn from the `Playground` story.
 
 1. **Circle** (`.srp-radio__control`): the ring that shows chosen or not, over the native radio button.
 2. **Dot** (`.srp-radio__dot`): fills the ring when it's chosen.

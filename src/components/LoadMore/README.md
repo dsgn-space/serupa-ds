@@ -22,7 +22,7 @@ import { LoadMore } from "@diki-stwn/serupa-ds";
 
 ## Anatomy
 
-Drawn from the `LongText` story.
+Drawn from the `Playground` story.
 
 1. **Summary** (`.srp-load-more__summary`): how many are shown of how many there are.
 2. **Load more** (`.srp-load-more__button`): adds the next page of items below the ones shown.

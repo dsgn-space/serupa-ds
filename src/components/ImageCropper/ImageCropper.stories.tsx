@@ -47,7 +47,7 @@ function ProfilePhotoDemo(args: React.ComponentProps<typeof ImageCropper>) {
     </div>
   );
 }
-/** Save makes the cropped picture and shows it. */
+/** Save makes the cropped picture and shows it. A picture from another site needs `crossOrigin="anonymous"`, here and in `cropImage`'s options. */
 export const ProfilePhoto: Story = { render: (args) => <ProfilePhotoDemo {...args} /> };
 
 // The stress story (G14): a strip twelve times wider than tall, in a narrow column; the frame stays square and the

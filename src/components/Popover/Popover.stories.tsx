@@ -37,7 +37,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = { args: { open: true } };
 
-/** A short explanation from an icon button. */
+/** A short explanation from an icon button. The trigger must be one element that takes a ref. Don't open a popover from inside another. */
 export const Info: Story = {
   render: () => (
     <div className="p-6 min-h-40">

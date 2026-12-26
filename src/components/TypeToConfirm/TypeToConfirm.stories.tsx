@@ -10,7 +10,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** The button works once the name is typed. */
+/** The button works once the name is typed. Put it in a Dialog or a danger zone set apart from the rest. */
 export const Default: Story = {};
 /** Say what will be lost. */
 export const WithHint: Story = { args: { hint: 'This deletes its issues, pull requests and releases. It can’t be undone.' } };

@@ -36,7 +36,7 @@ export const Playground: Story = {};
 /** On a phone, the links fold into a menu. */
 export const SmallScreen: Story = { parameters: { docs: { story: { height: '20rem' } }, viewport: { defaultViewport: 'mobile1' } }, render: (args) => <div style={{ maxWidth: 375, minHeight: 280 }}><Navbar {...args} /></div> };
 
-/** Sign in and Sign up in place of the account. */
+/** Sign in and Sign up in place of the account. Register your router's link once with `configure({ link })`, so links don't reload the page. */
 export const SignedOut: Story = { args: { actions: <><Button variant="ghost" size="sm">Sign in</Button><Button size="sm">Sign up</Button></> } };
 
 /** Long words and many items, in a narrow space. */

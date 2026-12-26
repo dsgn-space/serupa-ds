@@ -25,7 +25,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** A month at a time. A day with more events than fit says how many more. */
+/** A month at a time. A day with more events than fit says how many more. Show an event's details yourself, and return focus to the event when they close. */
 export const Month: Story = {};
 /** A list of what's coming, the easiest view to read on a phone. */
 export const Agenda: Story = { args: { defaultView: 'agenda' } };

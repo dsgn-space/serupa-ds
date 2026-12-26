@@ -35,7 +35,7 @@ export const Playground: Story = { render: (args: DialogProps) => <InviteDialog 
 export const Confirmation: Story = { args: { alert: true, size: 'sm', title: 'Delete Atlas?', description: 'This removes the project and its files. It can’t be undone.' } };
 /** For one or two fields. */
 export const Small: Story = { args: { size: 'sm', title: 'Rename project', description: undefined } };
-/** For a longer form or a list. */
+/** For a longer form or a list. With a form in the body, tie the footer's submit button to it with `form`, or Enter does nothing. */
 export const Large: Story = { args: { size: 'lg', title: 'Share Atlas', description: 'Anyone you invite can view and comment.' } };
 /** Fills the screen, for a task that needs all of it. */
 export const FullScreen: Story = { args: { fullScreen: true, title: 'Edit profile', description: 'Changes show on your public page.' } };

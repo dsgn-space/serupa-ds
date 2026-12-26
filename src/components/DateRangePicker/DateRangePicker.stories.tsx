@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 /** Both dates are set, and the calendar shows the days between them. */
 export const WithValue: Story = { args: { defaultValue: { start: new Date(2025, 2, 10), end: new Date(2025, 2, 14) } } };
-/** With a label and a hint. Days before today can't be picked. */
+/** With a label and a hint. Days before today can't be picked. A day that can't be picked can still sit inside a range, so check for it yourself when it mustn't. */
 export const InField: Story = {
   render: function Render() {
     const [stay, setStay] = React.useState<DateRange>({ start: null, end: null });

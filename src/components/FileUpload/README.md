@@ -26,7 +26,7 @@ import { FileUpload } from "@diki-stwn/serupa-ds";
 
 ## Anatomy
 
-Drawn from the `ReadOnly` story.
+Drawn from the `WithFiles` story.
 
 1. **Drop zone** (`.srp-file-upload__zone`): where files are dropped, with a button to choose them.
 2. **Title** (`.srp-file-upload__title`): what to add.

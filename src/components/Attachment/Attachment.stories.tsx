@@ -47,7 +47,7 @@ export const Linked: Story = {
 };
 
 // While uploading, with a known and an unknown progress; then failed, with and without a retry.
-/** Give `progress` while a file uploads, or `null` when you don't know how far it is. */
+/** Give `progress` while a file uploads, or `null` when you don't know how far it is. Announce it when an upload finishes or fails. */
 export const Upload: Story = {
   render: () => <Col>
     <Attachment name="Site photo.jpg" bytes={3_400_000} progress={45} onRemove={() => {}} />

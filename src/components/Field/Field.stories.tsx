@@ -25,7 +25,7 @@ export const WithError: Story = { name: 'With an error', args: { hint: 'Like nam
 export const WithWarning: Story = { name: 'With a warning', args: { label: 'Project name', hint: undefined, required: false, warning: 'A project with this name was archived last year' }, render: (args) => <Field {...args}><Input defaultValue="Atlas" /></Field> };
 /** Shows while your server checks the value. */
 export const Checking: Story = { args: { label: 'Username', hint: 'Letters, numbers and dashes', required: false, checking: 'Checking the name…' }, render: (args) => <Field {...args}><Input defaultValue="ada-l" /></Field> };
-/** Mark the few optional fields when most are required. */
+/** Mark the few optional fields when most are required. Say once before the form what the * means. */
 export const Optional: Story = { args: { label: 'Company', hint: undefined, required: false, optional: true }, render: (args) => <Field {...args}><Input autoComplete="organization" /></Field> };
 /** It can't be used now. */
 export const Disabled: Story = { args: { disabled: true } };

@@ -28,7 +28,7 @@ export const OneError: Story = { args: { errors: [ERRORS[1]!] } };
 export const WithDescription: Story = { args: { title: 'Check your booking', description: 'Fix these before you send the form again.' } };
 // In a form: each link moves focus to its field and shows the field's label.
 // The fields' ids are the form's own (useId), so the links lead to this form's fields wherever else the summary is shown.
-/** A press on an error moves the focus to its field. */
+/** A press on an error moves the focus to its field. Keep each field's own error too, so the problem shows next to it. */
 export const InAForm: Story = {
   render: function Render(args) {
     const form = React.useId();

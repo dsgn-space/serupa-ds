@@ -31,7 +31,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = { render: () => <Board /> };
 // "In progress" is over its limit of 2: the count says so in words, not only in red.
 // The columns' headings are h2 here: the story sits right under the docs page's h1, and an h3 would skip a level.
-/** Drag a card by its handle, or move it with the keyboard. */
+/** Drag a card by its handle, or move it with the keyboard. If a move can't be saved, put the card back and say so. */
 export const Default: Story = { render: () => <Board headingLevel={2} /> };
 // Narrower than the board: it scrolls sideways in its own box.
 /** Narrower than its columns, the board scrolls sideways. */

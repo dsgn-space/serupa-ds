@@ -16,7 +16,7 @@ export const Saving: Story = { args: { status: 'saving' } };
 export const Saved: Story = {};
 /** Done, without the time. */
 export const SavedNoTime: Story = { args: { savedAt: undefined } };
-/** What went wrong, with a button that tries again. */
+/** What went wrong, with a button that tries again. Keep the person's changes when a save fails. */
 export const Failed: Story = { args: { status: 'error', onRetry: () => {} } };
 /** Nothing shows before the first change. */
 export const Idle: Story = { args: { status: 'idle' } };

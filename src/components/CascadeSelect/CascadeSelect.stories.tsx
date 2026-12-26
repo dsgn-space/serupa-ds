@@ -56,7 +56,7 @@ function fakeLoad(path: CascadeOption[]): Promise<CascadeOption[]> {
     ? [1, 2, 3].map((n) => ({ value: last.value + '-' + n, label: last.label + ' ' + n, isLeaf: path.length === 2 }))
     : []), 600));
 }
-/** Children load when a choice is opened (loadOptions), with "Loading…" meanwhile. */
+/** Children load when a choice is opened (loadOptions), with "Loading…" meanwhile. Set `isLeaf` on options with nothing under them, so they don't ask for more. */
 export const Loading: Story = {
   name: 'Loading children',
   args: { options: [{ value: 'a', label: 'Wilayah A' }, { value: 'b', label: 'Wilayah B' }], loadOptions: fakeLoad },

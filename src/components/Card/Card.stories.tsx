@@ -40,7 +40,7 @@ export const Variants: Story = {
   </Grid>,
 };
 
-/** Three amounts of space inside the card. */
+/** Three amounts of space inside the card. For a picture that reaches the edges, set `padding="none"` and pad the parts yourself. */
 export const Padding: Story = {
   render: () => <Grid>
     <Card padding="sm"><CardHeader title="Small" description="12px" /></Card>

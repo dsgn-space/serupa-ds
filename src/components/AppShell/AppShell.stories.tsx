@@ -71,7 +71,7 @@ export const WithBottomNav: Story = {
   },
 };
 
-/** No sidebar and padded={false}: a header, a full-width main for content that brings its own padding, and the footer. */
+/** No sidebar and padded={false}: a header, a full-width main for content that brings its own padding, and the footer. Whatever the layout, give the page one h1 in main, and move focus after a route change with `announcePage()`. */
 export const NoSidebar: Story = { name: 'No sidebar', args: { sidebar: undefined, padded: false, mainId: 'shell-nosidebar', children: <div className="bg-bg-sunken p-6">{content}</div> } };
 
 /** The stress story: a long page title and a long footer wrap inside main and the footer, and the Sidebar stays put beside them. */

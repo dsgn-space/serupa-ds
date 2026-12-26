@@ -13,9 +13,8 @@ export function About() {
   return <Shell english>
     <article className="site-doc site-about">
       <header className="site-title">
-        <p className="site-eyebrow">About</p>
         <Heading level={1} className="site-h1">The story behind Serupa</Heading>
-        <p className="site-lead">A design system by Diki: one set of tokens, themes and accessible components that every project starts from.</p>
+        <p className="site-p">A design system by Diki: one set of tokens, themes and accessible components that every project starts from.</p>
       </header>
       <Markdown>{story}</Markdown>
 

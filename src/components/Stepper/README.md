@@ -35,7 +35,7 @@ import { Stepper } from "@diki-stwn/serupa-ds";
 
 ## Anatomy
 
-Drawn from the `LongLabels` story.
+Drawn from the `Playground` story.
 
 1. **Step** (`.srp-stepper__step`): one stage of the task.
 2. **Indicator** (`.srp-stepper__indicator`): its number, or a mark when it's done or has a problem.

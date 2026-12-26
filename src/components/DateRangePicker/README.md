@@ -27,7 +27,7 @@ const [stay, setStay] = React.useState<DateRange>({ start: null, end: null });
 
 ## Anatomy
 
-Drawn from the `Disabled` story.
+Drawn from the `WithValue` story.
 
 1. **Start date** (`.srp-date-range-picker__field`): the first day, typed or chosen.
 2. **Dash** (`.srp-date-range-picker__dash`): between the two dates.

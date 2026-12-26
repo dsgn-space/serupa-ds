@@ -47,7 +47,7 @@ const [tags, setTags] = React.useState(["news"]);
 
 ## Anatomy
 
-Drawn from the `LongLabel` story.
+Drawn from the `WithDescription` story.
 
 1. **Box** (`.srp-checkbox__control`): the square that shows checked, unchecked or mixed, over the native checkbox.
 2. **Check mark** (`.srp-checkbox__icon`): the mark inside the box when it's checked.

@@ -24,7 +24,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** Every size, side by side. */
+/** Every size, side by side. Name the group with `aria-label`, and give every Avatar a `name`. */
 export const Sizes: Story = {
   render: function Render(args) {
     const names = useNames(DEMO);

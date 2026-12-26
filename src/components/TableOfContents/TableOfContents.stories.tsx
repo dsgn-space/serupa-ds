@@ -25,7 +25,7 @@ const narrow = [(Story: React.ComponentType) => <div className="max-w-60"><Story
 
 export const Playground: Story = { decorators: narrow };
 
-/** Read from the headings of an article beside it, as a page's side column would. */
+/** Read from the headings of an article beside it, as a page's side column would. On a phone, put it at the top of the page or in an Accordion. */
 export const FromHeadings: Story = {
   name: 'From the page\'s headings',
   args: { items: undefined },

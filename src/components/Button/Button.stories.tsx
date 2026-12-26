@@ -100,7 +100,7 @@ export const States: Story = {
   </Row>,
 };
 
-/** With `href`, the button is a real link, so it opens in a new tab and shows its address. */
+/** With `href`, the button is a real link, so it opens in a new tab and shows its address. For your router's links, call `configure({ link: Link })` once at startup. */
 export const AsLink: Story = {
   name: 'As a link',
   render: () => <Row>
