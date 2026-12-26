@@ -93,7 +93,7 @@ describe('Lightbox', () => {
   test('at either end the arrow that leads nowhere is gone, and the count stays where it was', async () => {
     await render(<Gallery />, { wrapper: EnUS });
     await userEvent.click(page.getByRole('button', { name: 'Open A red square' }));
-    const dir = (name: string) => css(page.getByRole('button', { name, includeHidden: true }).element()).visibility, x = () => Math.round(document.querySelector('.srp-lightbox__count')!.getBoundingClientRect().x);
+    const dir = (name: string) => css(page.getByRole('button', { name, includeHidden: true }).element()).visibility, x = () => Math.round(page.getByText(/^\d of \d$/).last().element().getBoundingClientRect().x);
     const at = x();
     expect([dir('Previous image'), dir('Next image')]).toEqual(['hidden', 'visible']);
     await userEvent.keyboard('{ArrowRight}');

@@ -258,11 +258,12 @@ describe('Calendar', () => {
       const look = () => css(b).backgroundColor + css(b).backgroundImage, before = look();
       await press(b, async () => { await settled(b); expect(look(), b.textContent).toBe(before); });
     };
-    for (const b of document.querySelectorAll<HTMLElement>('[data-testid=cal] .srp-calendar__preset')) await same(b);
+    for (const name of ['First', 'Tenth']) await same(page.getByRole('button', { name, exact: true }).element() as HTMLElement);
     await same(cal('[data-date="2025-03-12"]'));
     await same(cal('.srp-calendar__heading'));
-    await expect.poll(() => document.querySelector('[data-testid=cal] .srp-calendar__period')).not.toBeNull();
-    await same(cal('.srp-calendar__period:not([data-selected])'));
+    const may = page.getByRole('button', { name: /^May/ });
+    await expect.element(may).toBeVisible();
+    await same(may.element() as HTMLElement);
   });
 
   test('a month arrow that reaches min or max hands focus to the other arrow, rather than drop it to the page (FJ1)', async () => {

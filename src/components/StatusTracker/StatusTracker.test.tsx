@@ -134,7 +134,7 @@ describe('StatusTracker', () => {
   test('every bar is a plain fill as tall as the strip, and changes at once under the pointer; in forced colors down is half as tall and degraded striped', async () => {
     await render(<Days />);
     const h = (i: number) => Math.round(bar(i).getBoundingClientRect().height), stripes = (el: Element) => css(el).backgroundImage.includes('repeating-linear-gradient');
-    const key = (s: string) => root().querySelector(`.srp-status-tracker__key[data-state="${s}"] .srp-status-tracker__swatch`)!;
+    const key = (s: string) => root().querySelector(`ul [data-state="${s}"] [aria-hidden]`)!;
     expect([h(47) === h(89), stripes(bar(20)), css(bar(20)).backgroundColor, css(bar(47)).backgroundColor]).toEqual([true, false, color('var(--warning)'), color('var(--danger)')]);
     expect([key('down').getBoundingClientRect().height === key('up').getBoundingClientRect().height, stripes(key('degraded'))]).toEqual([true, false]);
     expect(withMotion(() => css(bar(20)).transitionDuration)).toBe('0s');
