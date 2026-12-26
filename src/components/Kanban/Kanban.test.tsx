@@ -394,8 +394,10 @@ describe('Kanban', () => {
   test.runIf(server.browser === 'chromium')('dragFrom="item" on a phone: a finger held on a card, or on its handle at once, drags it to another column', async () => {
     const moves: KanbanMove<T>[] = [];
     await render(<Board moves={moves} dragFrom="item" />);
-    const a = handle('Alpha').element().nextElementSibling!.getBoundingClientRect(), b = document.querySelectorAll('ul[role=list]')[1]!.getBoundingClientRect();
-    await finger({ x: a.x + 5, y: a.y + 5 }, { x: b.x + 40, y: b.y + 8 }, 450);
+    // Well into the words: beside the handle, its touch area would take the finger.
+    const a = handle('Alpha').element().nextElementSibling!.getBoundingClientRect(), from = { x: a.x + 30, y: a.y + a.height / 2 }, b = document.querySelectorAll('ul[role=list]')[1]!.getBoundingClientRect();
+    expect(document.elementFromPoint(from.x, from.y)!.closest('button')).toBe(null);
+    await finger(from, { x: b.x + 40, y: b.y + 8 }, 450);
     await expect.poll(() => moves.map((m) => m.to.column)).toEqual(['doing']);
     // By the handle at once, with no hold, and out of the column it's drawn in.
     const h = handle('Bravo').element().getBoundingClientRect();
