@@ -7,4 +7,4 @@
 - Fixed: DataGrid's cells take a double tap to edit, rather than zoom the page in Safari.
 - Fixed: FileUpload leaves out "Drag a file here" on a phone, where there's nothing to drag. A `title` of your own stays.
 - Fixed: Lightbox keeps its picture and arrows inside the dialog on a phone with large text.
-- Fixed: a Table with `pinStart` and `pinEnd` keeps only its first column in view on screens under 360px, where the two left almost no room for the columns between them.
+- Fixed: a Table with `pinStart` and `pinEnd` keeps only its first column in view on a 320px screen, or a wider phone with large text, where the two left almost no room for the columns between them.
