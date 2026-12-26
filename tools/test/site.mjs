@@ -296,6 +296,12 @@ await inParallel(opened, workers, async (p, w) => {
   // woken: before that an anatomy diagram may still be opening its story's popover to copy it, for a moment.
   await w.page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
   await w.page.waitForTimeout(500);
+  // An anatomy picture opens its story's menu or popover, copies it and closes it again on timers (docs/anatomy.tsx),
+  // which a busy runner runs late: the 21.0.0 Release pull request's queue run found Popover's still open after the
+  // 500ms, and the site review's Menu, Popover and Tour (25 Dec). Up to 5s more for every picture to finish; one
+  // that never closes its overlay still fails below.
+  await w.page.waitForFunction(() => [...document.querySelectorAll('.sb-anatomy__stage')].every((s) => s instanceof HTMLElement && s.inert
+    && ![...s.querySelectorAll('dialog, [popover]')].some((e) => e.matches(':modal, :popover-open') && e.getAttribute('role') !== 'tooltip')), null, { timeout: 5000 }).catch(() => {});
   const seen = await w.page.evaluate(() => ({
     h1: [...document.querySelectorAll('#article h1')].filter((h) => !h.closest('[data-site-demo]')).map((h) => h.textContent.trim()),
     broken: document.querySelectorAll('.site-broken').length,
