@@ -401,7 +401,7 @@ The built site is ready for Cloudflare Pages, which reads the files the build wr
 - Build command `npm run build-site`, output directory `site-static`, no root directory.
 - Environment variables `NODE_VERSION=26`, and `SERUPA_SITE_URL` set to the site's own address (`https://serupa.example.com`, no slash at the end).
 
-Every merge to `main` then rebuilds the live site, and every pull request gets a preview address. What the build writes for the host:
+Every merge to `main` then rebuilds the live site. Pull requests get no preview (Preview branch: None, 26 Dec 2026): each push used a Cloudflare build, 612 of them in December, and CI's `site.mjs` already opens every page a pull request changes. What the build writes for the host:
 
 - **A page for every address.** `components/button.html` and the rest are copies of `index.html`, each with its page's title and description, its canonical address and the link-preview tags (Open Graph and Twitter), so a search engine or a chat app that doesn't run the page still gets that page. `tools/site/head.mjs` lists the addresses (`node tools/site/head.mjs` prints them): a page's description is its guide's first sentence, or the first sentence of the section it shows, or a `{/* description: … */}` comment in its `.mdx` when neither says what the page is.
 - **`404.html`.** An address with no page answers 404 with the site's own "Page not found".

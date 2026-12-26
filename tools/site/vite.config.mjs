@@ -179,12 +179,17 @@ export default defineConfig({
       { find: /^.*\/\.storybook\/icon-arg$/, replacement: path.join(SITE, 'src', 'icon-arg.ts') },
     ],
   },
+  // On Cloudflare Pages (CF_PAGES), warnings and errors only: the list of every file written is 850 lines.
+  logLevel: process.env.CF_PAGES ? 'warn' : 'info',
   // __SITE__ tells a docs block it draws on the site, not in Storybook (docs/blocks.tsx).
   define: { __VERSION__: js(version), __SITE__: 'true' },
   // Keep :dir(rtl) as the package ships it (see .storybook/main.ts).
   css: { lightningcss: { exclude: Features.DirSelector } },
   build: {
     outDir: path.join(ROOT, 'site-static'), emptyOutDir: true, chunkSizeWarningLimit: 4000,
+    // No gzip size for each of the 850 files: Cloudflare Pages' builder failed with "an internal error" while Vite
+    // was printing that list (26 Dec 2026), and nothing reads the sizes (the package's own budgets are tools/test/size.mjs).
+    reportCompressedSize: false,
     // The components say "use client" for React Server Components; in one browser bundle the line means nothing.
     rolldownOptions: { onLog: (level, log, handler) => { if (log.code !== 'MODULE_LEVEL_DIRECTIVE') handler(level, log); } },
   },
