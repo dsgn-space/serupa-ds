@@ -182,7 +182,9 @@ if (D) {
   // stays a backstop.
   // 24 Dec 2026: 345 KB. Diki's second design round (DateField's line of order in words, FieldList's errors under their
   // field, dragging a whole row or card, ShowMore at the end of the last line) took it to 341.
-  t('index.js leaves the full icon set out (loaded on demand) and stays under 345 KB gzipped, minified', !indexJs.includes('"sports_cricket"') && zlib.gzipSync(indexJs).length < 345 * 1024, `${Math.round(zlib.gzipSync(indexJs).length / 1024)} KB`);
+  // 25 Dec 2026: 348 KB. The third bug hunt's 18 fixes (DataGrid and Kanban following rows and columns by key, Form finding
+  // a picker's name, Drawer leaving drags alone) took it to 346; each line in size.mjs raised with them.
+  t('index.js leaves the full icon set out (loaded on demand) and stays under 348 KB gzipped, minified', !indexJs.includes('"sports_cricket"') && zlib.gzipSync(indexJs).length < 348 * 1024, `${Math.round(zlib.gzipSync(indexJs).length / 1024)} KB`);
   // Tree-shaking: a bundler keeps only what a project imports. Every component is made by named()
   // with a /* @__PURE__ */ mark and nothing else runs at the top of a module, so Divider alone is a few hundred bytes.
   const alone = (name) => zlib.gzipSync(esbuild.buildSync({ stdin: { contents: `import { ${name} } from './dist/index.js'; console.log(${name});`, resolveDir: PROJECT }, bundle: true, minify: true, write: false, format: 'esm', external: ['react', 'react-dom', './material/icons.js', './material/named.js', './material/parts.js'], logLevel: 'silent' }).outputFiles[0].contents).length;

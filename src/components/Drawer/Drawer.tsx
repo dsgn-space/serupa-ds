@@ -74,6 +74,18 @@ const FLICK = 0.2;   // px per ms over the last 100ms toward the edge: a let-go 
 const INWARD = 24;   // px at most a drag away from the edge moves the panel, against growing resistance
 const OWN = { open: 1, defaultOpen: 1, onOpenChange: 1, placement: 1, size: 1, title: 1, description: 1, footer: 1, closeButton: 1, closeLabel: 1, closeOnBackdrop: 1, modal: 1, swipeToClose: 1, initialFocus: 1, finalFocus: 1, unsaved: 1, snapPoints: 1, snap: 1, defaultSnap: 1, onSnapChange: 1, className: 1, children: 1 } as const;
 
+
+/* A press on a control that runs its own drag along the swipe's axis (a Kanban or SortableList handle, a Slider's
+   track, a signature pad) is that control's: its touch-action says so, none or a pan across only. The drawer's own
+   header, footer and handle, which a top or bottom drawer is dragged by, don't count. */
+function dragsItself(from: Element, panel: Element, horiz: boolean) {
+  for (let n: Element | null = from; n && n !== panel; n = n.parentElement) {
+    if (n.matches('.srp-drawer__header, .srp-drawer__footer, .srp-drawer__handle')) continue;
+    const a = getComputedStyle(n).touchAction;
+    if (a === 'none' || a === (horiz ? 'pan-y' : 'pan-x')) return true;
+  }
+  return false;
+}
 function DrawerRender({ ref, ...props }: DrawerProps & React.RefAttributes<HTMLDialogElement>) {
   const nameRef = useNameCheck('Drawer', NAME_HOW.title);   // warns when it has no accessible name
   const sds = useSettings(words);
@@ -118,7 +130,8 @@ function DrawerRender({ ref, ...props }: DrawerProps & React.RefAttributes<HTMLD
   const onPointerDown = (e: React.PointerEvent<HTMLDialogElement>) => { if (rest.onPointerDown) rest.onPointerDown(e); downOnBackdrop.current = e.target === e.currentTarget && !wasDismissal(e.nativeEvent); };
   // Swipe to close: a touch drag toward the drawer's edge moves the panel with the finger. Let go past a third of
   // its size, or flick it, and it asks to close; otherwise it goes back. A drag across instead (a scroll, a
-  // carousel), or one that starts in a field, is left alone; top and bottom drawers start it outside the body.
+  // carousel), or one that starts in a field or on a control that drags along it itself, is left alone; top and
+  // bottom drawers start it outside the body.
   // The speed is the finger's over the last 100ms, so a slow drag that ends in a flick counts, and a flick back
   // keeps it open. Let go, the panel carries on from under the finger at the finger's speed (fling.ts): out past its
   // edge and then closed, or back (no motion when reduced).
@@ -133,6 +146,7 @@ function DrawerRender({ ref, ...props }: DrawerProps & React.RefAttributes<HTMLD
     // swipeToClose={false} turns off closing by a drag, not a sheet's drag between its stops.
     if ((!swipe && !snaps.length) || e.pointerType !== 'touch' || !e.isPrimary || t.closest('input, textarea, select, [contenteditable]')) return;
     if (!horiz && t.closest('.srp-drawer__body')) return;
+    if (dragsItself(t, e.currentTarget, horiz)) return;
     const away = side === 'start' || side === 'end' ? ((side === 'end') !== isRtl(e.currentTarget) ? 1 : -1) : side === 'bottom' ? 1 : -1;
     drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, d: 0, at: 0, on: false, s: [{ t: e.timeStamp, p: 0 }], away };
   };

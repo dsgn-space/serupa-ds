@@ -186,6 +186,25 @@ describe('hasName', () => {
   });
 });
 
+// Many fields on one page: the development check reads the page's labels once a commit, not once a field, where
+// each .labels searches the whole page and a page of thousands took seconds longer to mount the more it held.
+test('mounting many named fields reads no field\'s labels one by one', async () => {
+  const get = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'labels')!.get!;
+  let reads = 0;
+  Object.defineProperty(HTMLInputElement.prototype, 'labels', { configurable: true, get(this: HTMLInputElement): NodeListOf<HTMLLabelElement> | null { reads++; return get.call(this) as NodeListOf<HTMLLabelElement> | null; } });
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  try {
+    await render(<div>{Array.from({ length: 150 }, (_, i) => <Checkbox key={i}>Option {i}</Checkbox>)}
+      {Array.from({ length: 150 }, (_, i) => <span key={i}><label htmlFor={'nc-many-' + i}>Name {i}</label><Combobox id={'nc-many-' + i} options={[]} /></span>)}</div>);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(reads).toBe(0);
+    expect(warn.mock.calls.map((c) => String(c[0]).slice(0, 120)).filter((m) => /no accessible name/.test(m))).toEqual([]);
+  } finally {
+    Object.defineProperty(HTMLInputElement.prototype, 'labels', { configurable: true, get });
+    warn.mockRestore();
+  }
+});
+
 function Unnamed({ how }: { how: (typeof NAME_HOW)[keyof typeof NAME_HOW] }) {
   const ref = useNameCheck<HTMLDivElement>('Probe', how);
   return <div ref={ref} role="slider" aria-valuenow={1} />;

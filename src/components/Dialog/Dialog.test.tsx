@@ -10,6 +10,9 @@ import { topModal } from '../../internal/layers';
 import { Popover } from '../Popover/Popover';
 import { Dialog, useUnsavedChanges } from './Dialog';
 import { Drawer } from '../Drawer/Drawer';
+import { Combobox } from '../Combobox/Combobox';
+import { DatePicker } from '../DatePicker/DatePicker';
+const active = () => document.activeElement as HTMLElement;
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
 const dlg = (id: string) => el(id) as HTMLDialogElement;
@@ -854,5 +857,111 @@ describe('Dialog: a held Enter (GR406)', () => {
       expect(Math.abs(b.left - title.getBoundingClientRect().left)).toBeLessThanOrEqual(0.5);
       await r.unmount();
     }
+  });
+});
+
+describe('Dialog with pickers inside (hunt r3)', () => {
+  const COUNTRIES = ['Brazil', 'Canada', 'Denmark'];
+  function Host({ onClosed }: { onClosed?: (why: string) => void }) {
+    const [open, setOpen] = React.useState(false);
+    return (<>
+      <Button onClick={() => setOpen(true)}>Open form</Button>
+      <Dialog open={open} onOpenChange={(o, d) => { setOpen(o); if (!o) onClosed?.(d?.reason ?? ''); }} title="Form">
+        <Combobox aria-label="Country" options={COUNTRIES} />
+        <DatePicker aria-label="Due" locale="en-US" />
+        <Button onClick={() => setOpen(false)}>Done</Button>
+      </Dialog>
+    </>);
+  }
+  const visiblePopups = () => [...document.querySelectorAll<HTMLElement>('[popover]')].filter((p) => p.matches(':popover-open') && !p.hidden);
+
+  test('Combobox: Escape closes the list first and the dialog stays; a second Escape closes the dialog; focus back on the opener', async () => {
+    const closed: string[] = [];
+    const screen = await render(<Host onClosed={(w) => closed.push(w)} />);
+    await screen.getByRole('button', { name: 'Open form' }).click();
+    await screen.getByRole('combobox', { name: 'Country' }).click();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.element(screen.getByRole('listbox')).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(screen.getByRole('listbox')).not.toBeInTheDocument().catch(() => expect.element(screen.getByRole('listbox')).not.toBeVisible());
+    expect([closed, document.querySelector('dialog')!.open, active().getAttribute('aria-label')]).toEqual([[], true, 'Country']);
+    await userEvent.keyboard('{Escape}');
+    await vi.waitFor(() => expect(document.querySelector('dialog')!.open).toBe(false));
+    expect([closed, active().textContent]).toEqual([['escape'], 'Open form']);
+  });
+
+  test('Combobox: choose with the keyboard, then Escape once closes the dialog', async () => {
+    const closed: string[] = [];
+    const screen = await render(<Host onClosed={(w) => closed.push(w)} />);
+    await screen.getByRole('button', { name: 'Open form' }).click();
+    await screen.getByRole('combobox', { name: 'Country' }).click();
+    await userEvent.keyboard('Can{ArrowDown}{Enter}');
+    await expect.element(screen.getByRole('combobox', { name: 'Country' })).toHaveValue('Canada');
+    await userEvent.keyboard('{Escape}');
+    await vi.waitFor(() => expect(document.querySelector('dialog')!.open).toBe(false));
+    expect(closed).toEqual(['escape']);
+  });
+
+  test('DatePicker: Escape closes the calendar, focus to the field, dialog stays; choosing a day closes it and keeps the dialog', async () => {
+    const closed: string[] = [];
+    const screen = await render(<Host onClosed={(w) => closed.push(w)} />);
+    await screen.getByRole('button', { name: 'Open form' }).click();
+    await screen.getByRole('button', { name: 'Choose a date' }).click();
+    await vi.waitFor(() => expect(visiblePopups().length).toBe(1));
+    await userEvent.keyboard('{Escape}');
+    await vi.waitFor(() => expect(visiblePopups().length).toBe(0));
+    expect([closed, document.querySelector('dialog')!.open, active().getAttribute('aria-label')]).toEqual([[], true, 'Due']);
+    await screen.getByRole('button', { name: 'Choose a date' }).click();
+    await vi.waitFor(() => expect(visiblePopups().length).toBe(1));
+    await userEvent.keyboard('{ArrowRight}{Enter}');
+    await vi.waitFor(() => expect(visiblePopups().length).toBe(0));
+    expect([closed, document.querySelector('dialog')!.open]).toEqual([[], true]);
+    expect((screen.getByRole('textbox', { name: 'Due' }).element() as HTMLInputElement).value).not.toBe('');
+    await userEvent.keyboard('{Escape}');
+    await vi.waitFor(() => expect(document.querySelector('dialog')!.open).toBe(false));
+    expect([closed, active().textContent]).toEqual([['escape'], 'Open form']);
+  });
+
+  test('the dialog closed by the app while a picker is open leaves no picker on screen; opening again shows none', async () => {
+    const screen = await render(<Host />);
+    await screen.getByRole('button', { name: 'Open form' }).click();
+    await screen.getByRole('button', { name: 'Choose a date' }).click();
+    await vi.waitFor(() => expect(visiblePopups().length).toBe(1));
+    // The app closes it (a timeout, a save elsewhere): click Done by script so the calendar's focus doesn't move first.
+    (screen.getByRole('button', { name: 'Done' }).element() as HTMLButtonElement).click();
+    await vi.waitFor(() => expect(document.querySelector('dialog')!.open).toBe(false));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    expect([visiblePopups().length, active().textContent]).toEqual([0, 'Open form']);
+    await screen.getByRole('button', { name: 'Open form' }).click();
+    await vi.waitFor(() => expect(document.querySelector('dialog')!.open).toBe(true));
+    expect(visiblePopups().length).toBe(0);
+  });
+
+  test('the dialog closed by the app while the Combobox list is open leaves no list on screen', async () => {
+    const screen = await render(<Host />);
+    await screen.getByRole('button', { name: 'Open form' }).click();
+    await screen.getByRole('combobox', { name: 'Country' }).click();
+    await userEvent.keyboard('{ArrowDown}');
+    await vi.waitFor(() => expect(visiblePopups().length).toBe(1));
+    (screen.getByRole('button', { name: 'Done' }).element() as HTMLButtonElement).click();
+    await vi.waitFor(() => expect(document.querySelector('dialog')!.open).toBe(false));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    expect([visiblePopups().length, active().textContent]).toEqual([0, 'Open form']);
+    await screen.getByRole('button', { name: 'Open form' }).click();
+    await vi.waitFor(() => expect(document.querySelector('dialog')!.open).toBe(true));
+    expect([visiblePopups().length, screen.getByRole('combobox', { name: 'Country' }).element().getAttribute('aria-expanded')]).toEqual([0, 'false']);
+  });
+  test('unsaved: Escape in the open calendar or list closes only that, without asking "Discard changes?"', async () => {
+    const screen = await render(<Dialog defaultOpen unsaved title="Edit"><Combobox aria-label="Country" options={COUNTRIES} /><DatePicker aria-label="Due" locale="en-US" /></Dialog>);
+    await screen.getByRole('button', { name: 'Choose a date' }).click();
+    await vi.waitFor(() => expect(visiblePopups().length).toBe(1));
+    await userEvent.keyboard('{Escape}');
+    await vi.waitFor(() => expect(visiblePopups().length).toBe(0));
+    await screen.getByRole('combobox', { name: 'Country' }).click();
+    await userEvent.keyboard('{ArrowDown}');
+    await vi.waitFor(() => expect(visiblePopups().length).toBe(1));
+    await userEvent.keyboard('{Escape}');
+    await vi.waitFor(() => expect(visiblePopups().length).toBe(0));
+    expect(document.querySelector('[role="alertdialog"]')?.closest('dialog')?.open ?? false).toBe(false);
   });
 });

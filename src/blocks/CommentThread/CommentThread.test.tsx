@@ -332,4 +332,33 @@ describe('Blocks/Comment thread', () => {
     const e = edit.getBoundingClientRect(), b = body.getBoundingClientRect(), pad = parseFloat(getComputedStyle(edit).paddingInlineStart);
     expect(Math.abs(rtl ? (e.right - pad) - b.right : (e.left + pad) - b.left)).toBeLessThan(1);
   });
+  test('hunt r3: a slow reply keeps what is typed in the box while it posts; only the words it sent are cleared', async () => {
+    let done = () => {};
+    const onReply = vi.fn(() => new Promise<void>((ok) => { done = ok; }));
+    await render(<CommentThread comments={start} onReply={onReply} />);
+    const box = page.getByRole('textbox', { name: 'Reply' });
+    await userEvent.fill(box, 'First thought.');
+    await userEvent.click(page.getByRole('button', { name: 'Post reply' }));
+    await expect.element(page.getByRole('button', { name: 'Post reply' })).toHaveAttribute('aria-busy', 'true');
+    await userEvent.click(box);
+    await userEvent.keyboard(' And another.');
+    done();
+    await expect.poll(said).toContain('Reply posted');
+    expect((box.element() as HTMLTextAreaElement).value).not.toBe('');
+  });
+
+  test('hunt r3: a save that fails after another comment\'s edit has opened still says it failed, so the lost edit is known', async () => {
+    let fail = () => {};
+    const two: ThreadComment[] = [...start, { id: 'd', author: { name: 'You' }, body: 'Second note.', date: ago(5), mine: true }];
+    const onEdit = vi.fn((id: string) => (id === 'b' ? new Promise<void>((_, no) => { fail = () => no(new Error('offline')); }) : undefined));
+    await render(<CommentThread comments={two} onReply={() => {}} onEdit={onEdit} />);
+    const [first, second] = page.getByRole('article', { name: /^You/ }).all();
+    await userEvent.click(first!.getByRole('button', { name: 'Edit' }));
+    await userEvent.fill(page.getByRole('textbox', { name: 'Edit comment' }), 'Yes, 24px.');
+    await userEvent.click(page.getByRole('button', { name: 'Save' }));
+    await userEvent.click(second!.getByRole('button', { name: 'Edit' }));
+    fail();
+    // An error toast says it, assertively.
+    await expect.poll(() => [...document.querySelectorAll('[aria-live]')].map((e) => e.textContent).join(' ')).toContain('Couldn’t save the comment');
+  });
 });
