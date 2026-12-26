@@ -4,6 +4,52 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 
 ## [Unreleased]
 
+## [21.2.0] - 2026-12-26
+
+### Added
+
+- SortableList, Kanban: with `dragFrom="item"`, a finger can drag a row or a card from anywhere on it. Held for a moment, it lifts and follows the finger. A swipe scrolls as before, and the handle still drags at once.
+- Fixes from Gemini's audits, bug hunt and site reviews of 25 and 26 December.
+  - TransferList takes `aria-invalid` as `invalid`. CascadeSelect and PeriodPicker are read-only with `aria-readonly`, and CascadeSelect closes with the reason `'blur'` when focus leaves it and doesn't call `onValueChange` for the value it already has. Select's read-only trigger lets Alt+key shortcuts through.
+  - IconTile, Illustration, Loader and Avatar take a name from `aria-label` or `aria-labelledby`, and an empty or blank one hides them as decoration. Meter passes `aria-describedby` to its meter.
+  - TreeView leaves Ctrl and ⌘ shortcuts to the browser (only Ctrl+A selects all, in a multi-select tree). Splitter and SortableList leave a key another handler already took.
+  - VisuallyHidden no longer widens a right-to-left page at 320px.
+  - Card's action, PageSection's content and DescriptionList stay inside a 320px screen at 200% zoom.
+  - `theme.js`: after a crossfade that was slow to start (a slow phone, a long page), the next theme switch is made at once.
+  - Guides say which props each component leaves out of the element or component it builds on.
+
+### Changed
+
+- Docs: every component's guide has the same sections in the same order, and "Usage" is now "How to use". Button, Badge, Table, Combobox, List, Chat and Menu are shorter, and ten more guides have an Anatomy.
+- DateRangePicker, RangeCalendar: two months show as one on a screen under 640px, with its own arrows, where they were stacked with a pair of arrows each. The start's month shows first, and the heading opens the months and years.
+- StatusTracker: every bar is a plain color as tall as the strip. Degraded is striped and down half as tall only in forced colors or when more contrast is asked for. The bars fade at once as the pointer moves along them.
+- Carousel: the previous and next buttons are the medium size.
+- Lightbox: on the first picture the previous arrow is gone, and on the last the next one, as in Carousel. They were shown disabled.
+- Calendar, DatePicker, DateRangePicker, RangeCalendar, PeriodPicker: a day, month, shortcut or period keeps its fill while held down.
+
+### Deprecated
+
+- `--calendar-day-bg-pressed` and `--period-picker-period-bg-pressed` go in 22.0.0. Set, they still color what's held until then. Delete them where you set them.
+
+### Fixed
+
+- Alert, ErrorBoundary: an outline button is solid, so the status color no longer shows through it in dark themes. `--alert-action-bg` sets it.
+- Kanban: dragging a card into another column with a finger drops it there. The card was drawn again in the new column, and the browser stopped following the finger.
+- Fixes from the second round of Gemini's reports of 26 December.
+  - **One press, one send.** Two quick presses before the screen has answered the first now act once: AIChat's suggestions, Stop, Regenerate and Try again, Chat's Load earlier messages, Alert's ×, AuthCard's Sign in and Verify, CartSummary's Remove, CommentThread's Post reply, Save and Delete, and FileUpload's Remove.
+  - **Nothing said for a screen that has gone.** An answer that comes after its component has left the page no longer speaks or calls back: CopyButton's Copied, AuthCard's onSignedIn, CartSummary's Check out, CommentThread's reply and save, EmptyNoAccess's request, and Checkout's order and promo code. A toast that confirms what was done still shows.
+  - **A popover on a part of the page that goes inert closes.** A ContextualHelp, Menu or picker open on a Carousel slide closes when the carousel moves on without a click.
+  - Carousel stays on the slide it moved back to when slides are taken away and put back. KeyboardShortcuts held shut with `open={false}` no longer opens once `open` is let go. ErrorBoundary keeps focus on its fallback when Try again breaks again.
+  - At 320px: a Fab over a BottomNav keeps room for both, so a focused link isn't left under it; a heatmap's long row name is cut short rather than squeezing the cells to a pixel; EmptyState's words stay inside the screen in Safari.
+  - Faq shows its search when it opens on one (`defaultQuery`), so that search can be cleared, and says nothing about matches when it has no questions. BottomNavLink draws no badge for `badge=""`. EmptyState offers a suggestion given twice once.
+  - Quicker searches: CommandPalette builds a large group in one pass, MentionInput folds each name once rather than once a keystroke and doesn't lay out its caret copy again while typing after the @, and `highlightRanges` reads a text it can't match in one pass.
+- ContextMenu opens on a long press on an iPhone and iPad too. Safari sends no `contextmenu` event for one, so it never opened there.
+- A Menu opened by touch no longer shows its first item gray, as if it were chosen already. An item fills while it's held, and from the keyboard.
+- DataGrid's cells take a double tap to edit, rather than zoom the page in Safari.
+- FileUpload leaves out "Drag a file here" on a phone, where there's nothing to drag. A `title` of your own stays.
+- Lightbox keeps its picture and arrows inside the dialog on a phone with large text.
+- A Table with `pinStart` and `pinEnd` keeps only its first column in view on a 320px screen, or a wider phone with large text, where the two left almost no room for the columns between them.
+
 ## [21.1.0] - 2026-12-26
 
 ### Added
@@ -4224,7 +4270,8 @@ These still work and will be removed in 2.0.0:
 - `<Button variant="destructive">`: use `<Button destructive>`.
 - `<Button size="icon">`: use `<Button icon="…" aria-label="…">`.
 
-[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.1.0...HEAD
+[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.0...HEAD
+[21.2.0]: https://github.com/dsgn-space/serupa-ds/compare/v21.1.0...v21.2.0
 [21.1.0]: https://github.com/dsgn-space/serupa-ds/compare/v21.0.0...v21.1.0
 [21.0.0]: https://github.com/dsgn-space/serupa-ds/compare/v20.1.0...v21.0.0
 [20.1.0]: https://github.com/dsgn-space/serupa-ds/compare/v20.0.0...v20.1.0
