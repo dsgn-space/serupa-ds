@@ -26,8 +26,14 @@ export interface ModalDialogOptions {
 const show = (d: HTMLDialogElement, modal: boolean) => {
   if (!modal) { if (typeof d.show === 'function') d.show(); else d.setAttribute('open', ''); return; }
   modalOpening();
-  if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+  // On the modal stack before showModal(), not after: the live regions move in now (announce.ts), and their leaving
+  // <body> changes which of its children is last (`:last-child` rules), which makes the whole page's styles be worked
+  // out again. Moved first, that's done once, in the style update showModal() makes anyway, not a second time when
+  // focus goes in. Nothing is announced in between, so nothing is said inside a dialog that isn't open yet.
   modalOpened(d);
+  try {
+    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+  } catch (e) { modalClosed(d); throw e; }   // it didn't open (not on the page, already open non-modal)
 };
 
 /* The native <dialog> machine Dialog and Drawer share: open is the truth, shown with showModal (or show for a

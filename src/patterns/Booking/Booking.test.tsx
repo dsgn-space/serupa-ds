@@ -169,3 +169,16 @@ describe('Booking: the 19 December bug hunt', () => {
     expect(stayProblem({ start: '2026-11-10', end: '2026-11-20' }, place, 'en-US')).toBe('The nights of Nov 12 – 14, 2026 are already booked. Choose other dates.');
   });
 });
+
+describe('HUNT4: Booking flows', () => {
+  test('HUNT4: Book other dates leaves focus on the page, not on <body>', async () => {
+    const screen = await render(<Booking place={place} onReserve={() => Promise.resolve()} />);
+    await pick('2026-11-05', '2026-11-09');
+    await screen.getByRole('button', { name: 'Reserve' }).click();
+    await expect.poll(() => active().textContent).toBe('You’re booked');
+    (screen.getByRole('button', { name: 'Book other dates' }).element() as HTMLElement).focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(screen.getByRole('button', { name: 'Reserve' })).toBeVisible();
+    expect(active()).not.toBe(document.body);
+  });
+});

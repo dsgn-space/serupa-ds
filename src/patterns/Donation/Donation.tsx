@@ -18,6 +18,9 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 
+// The decimals a currency is shown in (none for yen or rupiah), as formatNumber writes it in every engine.
+const shownDigits = (currency: string) => (formatNumber(0, 'en-US', { format: 'currency', currency, currencyDisplay: 'code' }).split('.')[1] ?? '').length;
+
 /* Donation: give once or every month, choose an amount that says what it pays for, cover the card fee if you like, and
    see the total before you give. For an app to copy. What it carries (WCAG 2.2):
    - 1.3.1: how often and how much are groups of radios named by their question; each amount says what it pays for, as
@@ -56,11 +59,12 @@ const demoAmounts = [
 const FIELDS = ['amount', 'other', 'name', 'email'] as const;
 type Problems = Partial<Record<(typeof FIELDS)[number], string>>;
 
-/** The fee that covers the card's cut of a gift, so the charity gets all of it, rounded up to the cent. */
-export function coverFee(amount: number, fee: { rate: number; fixed: number }) {
+/** The fee that covers the card's cut of a gift, so the charity gets all of it, rounded up to the cent, or to the
+    currency's smallest amount with `digits` (0 for yen, which has no cents). */
+export function coverFee(amount: number, fee: { rate: number; fixed: number }, digits = 2) {
   if (amount <= 0) return 0;
   // Rounded to a millionth of a cent before rounding up, so the arithmetic's last bit isn't a cent more (0.3 is 0.30).
-  return Math.ceil(Math.round(((amount + fee.fixed) / (1 - fee.rate) - amount) * 1e8) / 1e6) / 100;
+  return Math.ceil(Math.round(((amount + fee.fixed) / (1 - fee.rate) - amount) * 10 ** (digits + 6)) / 1e6) / 10 ** digits;
 }
 
 /** What's wrong with a gift, by field, in the order of the form, or {} when it can be given. */
@@ -77,7 +81,9 @@ export function giftProblems(d: { amount: string; other: number | null; name: st
 /** The donation page: a skip link, a header, then main with the h1, and the form or the thank-you. */
 export function Donation({ currency = 'USD', amounts = demoAmounts, min = 2, fee = { rate: 0.029, fixed: 0.3 }, onGive, online }: DonationProps) {
   const locale = useLocale();
-  const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency, minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
+  // In the decimals the currency is shown in (none for yen), whole amounts without them.
+  const digits = shownDigits(currency);
+  const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency, minimumFractionDigits: Number.isInteger(n) ? 0 : digits, maximumFractionDigits: digits });
   const [d, setD] = React.useState({ monthly: 'once', amount: '', other: null as number | null, cover: false, name: '', email: '' });
   const [problems, setProblems] = React.useState<Problems>({});
   const [tries, setTries] = React.useState(0);
@@ -88,7 +94,7 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, min = 2, fee
   const answer = React.useRef<HTMLHeadingElement>(null);
   const edit = (patch: Partial<typeof d>) => { setD((now) => ({ ...now, ...patch })); setFailed(false); };
   const amount = d.amount === 'other' ? d.other ?? 0 : Number(d.amount || 0);
-  const added = d.cover ? coverFee(amount, fee) : 0;
+  const added = d.cover ? coverFee(amount, fee, digits) : 0;
   const monthly = d.monthly === 'monthly';
   const every = monthly ? ' a month' : '';
   const errors: ErrorSummaryItem[] = FIELDS.filter((f) => problems[f]).map((f) => ({ field: `donate-${f}`, message: problems[f] }));
@@ -150,7 +156,7 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, min = 2, fee
                 </Field>
               ) : null}
               <Checkbox checked={d.cover} onCheckedChange={(on) => edit({ cover: on })}
-                description={amount ? `Adds ${money(coverFee(amount, fee))}${every}, so we get all of your gift.` : 'Adds a little, so we get all of your gift.'}>
+                description={amount ? `Adds ${money(coverFee(amount, fee, digits))}${every}, so we get all of your gift.` : 'Adds a little, so we get all of your gift.'}>
                 Cover the card fee
               </Checkbox>
               <Field label="Your name" id="donate-name" error={problems.name} required>

@@ -128,12 +128,14 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
     // A segment just let go is still springing back from its pressed size (scale, about its center), and its box is
     // that much smaller: the indicator took the pressed size and kept it. Its own scale is taken back out.
     const own = parseFloat(getComputedStyle(b).scale) || 1;
-    const w = bb.width * k / own, x = (bb.left + bb.width / 2 - rb.left) * k - w / 2 - r.clientLeft;
+    // x is from the control's inline start (inset-inline-start), so the page's direction flipping after this (nothing
+    // resizes then, so nothing measures again) leaves the indicator on its segment, as the segments mirror with it.
+    const mid = bb.left + bb.width / 2, w = bb.width * k / own, x = (isRtl(r) ? rb.right - mid : mid - rb.left) * k - w / 2 - r.clientLeft;
     setBox((p) => (p && p.x === x && p.w === w ? p : { x, w }));   // the same box when nothing moved, so a slide under way runs on
   }, [value, fullWidth]);
   useIsoLayoutEffect(measure, [measure, options.length, size, tight]);
   // A new choice slides the indicator from the last one (CSS above it, EG1, GL1): React has already put it on the new
-  // segment by left and width, so it is moved back to where the last one was by translate and width at once (data-flip,
+  // segment by its inline start and width, so it is moved back to where the last one was by translate and width at once (data-flip,
   // no transition), and both then ease to nothing and the new width. When they have arrived (or straight away, when
   // nothing animates) the slide's styles come off. A new choice mid-slide starts from where the indicator is drawn
   // then. Chosen from the keyboard (an arrow), it is there at once (KW1).
@@ -143,11 +145,12 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
   // Where a sliding indicator is drawn this moment: the left it slides to, moved by its translate so far. That left is
   // kept, since React has already put the new choice's left on it by now.
   const to = React.useRef(0);
+  // translate is physical: right to left, a move toward the inline end is a negative one.
   const drawnAt = (el: HTMLElement) => {
     const cs = getComputedStyle(el);
-    return { x: to.current + (parseFloat(cs.translate) || 0), w: parseFloat(cs.width) };
+    return { x: to.current + (parseFloat(cs.translate) || 0) * (isRtl(el) ? -1 : 1), w: parseFloat(cs.width) };
   };
-  const settle = (el: HTMLElement, at: { x: number; w: number }) => { el.removeAttribute('data-slide'); el.style.translate = ''; el.style.left = at.x + 'px'; el.style.width = at.w + 'px'; };
+  const settle = (el: HTMLElement, at: { x: number; w: number }) => { el.removeAttribute('data-slide'); el.style.translate = ''; el.style.insetInlineStart = at.x + 'px'; el.style.width = at.w + 'px'; };
   useIsoLayoutEffect(() => {
     const el = indicator.current;
     let was = last.current;
@@ -163,8 +166,8 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
     el.setAttribute('data-flip', '');
     el.setAttribute('data-slide', '');
     to.current = box.x;
-    el.style.left = box.x + 'px';
-    el.style.translate = was.x - box.x + 'px';
+    el.style.insetInlineStart = box.x + 'px';
+    el.style.translate = (was.x - box.x) * (isRtl(el) ? -1 : 1) + 'px';
     el.style.width = was.w + 'px';
     reflow(el);
     el.removeAttribute('data-flip');
@@ -223,7 +226,7 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
       aria-labelledby={props['aria-labelledby'] ?? (props['aria-label'] ? undefined : fieldLabel)}
       className={cn('srp-segmented', 'srp-segmented--size-' + size, props.fullWidth && 'srp-segmented--full', props.fullWidth && tight && 'srp-segmented--fit', disabled && 'srp-segmented--disabled', invalid && 'srp-segmented--invalid', readOnly && 'srp-segmented--readonly', props.className)} data-disabled={disabled ? '' : undefined} data-invalid={invalid ? '' : undefined} data-readonly={readOnly ? '' : undefined}
       data-component="segmented-control" data-size={size} onKeyDown={undefined} onKeyDownCapture={onKeyDownCapture} onFocus={onFocus} onBlur={onBlur}>
-      {box ? <span ref={indicator} className="srp-segmented__indicator" aria-hidden style={{ left: box.x, width: box.w }} /> : null}
+      {box ? <span ref={indicator} className="srp-segmented__indicator" aria-hidden style={{ insetInlineStart: box.x, width: box.w }} /> : null}
       {options.map((o) => {
         const on = o.value === value, off = disabled || !!o.disabled;
         const icon = asIcon(o.icon);

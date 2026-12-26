@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { Donation, coverFee, giftProblems } from './Donation';
+import { SerupaProvider } from '../../internal/provider';
 
 const active = () => document.activeElement as HTMLElement;
 const alertText = () => [...document.querySelectorAll('[role="alert"]')].map((e) => e.textContent).join(' ');
@@ -20,6 +21,7 @@ describe('Patterns/Donation', () => {
     expect(coverFee(0, { rate: 0.029, fixed: 0.3 })).toBe(0);
     // A fee that comes out whole cents isn't a cent more for the rounding of the arithmetic.
     expect(coverFee(10, { rate: 0, fixed: 0.3 })).toBe(0.3);
+    expect([coverFee(1000, { rate: 0.036, fixed: 0 }, 0), coverFee(10, { rate: 0.029, fixed: 0.3 }, 3)]).toEqual([38, 0.608]);
     expect(giftProblems(good, 2)).toEqual({});
     expect(Object.keys(giftProblems({ amount: '', other: null, name: '', email: '' }, 2))).toEqual(['amount', 'name', 'email']);
     expect(giftProblems({ ...good, amount: 'other', other: 1 }, 2).other).toBe('Enter an amount of 2 or more.');
@@ -88,5 +90,21 @@ describe('Donation: a second press before the first send settles sends nothing',
     await expect.poll(() => onGive.mock.calls.length).toBe(1);
     await new Promise((r) => setTimeout(r, 50));
     expect(onGive).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('hunt r4', () => {
+  test('hunt r4: in yen, covering the card fee gives a whole number of yen (yen has no cents)', async () => {
+    const onGive = vi.fn((_g: { fee: number }) => {});
+    const screen = await render(<SerupaProvider locale="ja-JP"><Donation currency="JPY" amounts={[{ amount: 1000, buys: 'School meals' }]} fee={{ rate: 0.036, fixed: 0 }} onGive={onGive} /></SerupaProvider>);
+    await userEvent.click(radioFor('School meals'));
+    await screen.getByRole('checkbox', { name: 'Cover the card fee' }).click();
+    await screen.getByRole('textbox', { name: /^Your name/ }).fill('Ana');
+    await screen.getByRole('textbox', { name: /^Your email/ }).fill('ana@example.com');
+    const give = screen.getByRole('button', { name: /^Give / });
+    const shown = give.element().textContent;
+    await give.click();
+    await expect.poll(() => onGive.mock.calls.length).toBe(1);
+    expect([shown, Number.isInteger(onGive.mock.calls[0]![0].fee)]).toEqual([expect.not.stringMatching(/\.\d/), true]);
   });
 });

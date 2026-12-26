@@ -823,6 +823,19 @@ describe('Table layout="fixed" (PT4)', () => {
     const box = s.getByRole('checkbox').element().closest('th')!.getBoundingClientRect().width;
     expect(box).toBeLessThan(48);
   });
+
+  test('select all next to a sortable header, fixed: the checkbox sits whole in its cell, clear of the sort button (2.5.8); the expand column holds its button', async () => {
+    const screen = await render(<div style={{ width: 480 }}><Table caption="People" layout="fixed"><TableHead><TableRow>
+      <TableSelectCell inHeader label="Select all rows" /><TableExpandCell inHeader /><TableHeaderCell sort="none" onSort={() => {}}>Name</TableHeaderCell>
+    </TableRow></TableHead><TableBody><TableRow><TableSelectCell label="Select Ada" /><TableExpandCell label="Ada" expanded={false} controls="dada" onExpandedChange={() => {}} /><TableCell>Ada</TableCell></TableRow></TableBody></Table></div>);
+    const check = screen.getByRole('checkbox', { name: 'Select all rows' }).element();
+    const box = check.getBoundingClientRect(), cell = check.closest('th')!.getBoundingClientRect();
+    const sort = screen.getByRole('button', { name: /Name/ }).element().getBoundingClientRect();
+    const rtl = getComputedStyle(document.querySelector('table') as Element).direction === 'rtl';
+    const reach = rtl ? box.left + box.width / 2 - sort.right : sort.left - (box.left + box.width / 2);
+    const expand = screen.getByRole('button', { name: /Ada/ }).element(), ecell = expand.closest('td')!.getBoundingClientRect(), eb = expand.getBoundingClientRect();
+    expect([box.left >= cell.left - 0.5 && box.right <= cell.right + 0.5, reach >= 12, eb.left >= ecell.left - 0.5 && eb.right <= ecell.right + 0.5]).toEqual([true, true, true]);
+  });
 });
 
 describe('Table column tools (RU10)', () => {

@@ -127,7 +127,8 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
   const [busy, setBusy] = React.useState(false);
   const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
-  const [sent, setSent] = React.useState(false);
+  // The expenses as they were sent: one added or removed while sending isn't in it, so the answer says what was sent.
+  const [sent, setSent] = React.useState<readonly Expense[] | null>(null);
   const answer = React.useRef<HTMLHeadingElement>(null);
   const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency });
   const total = list.reduce((s, e) => s + e.amount, 0);
@@ -169,7 +170,7 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
     if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
     inFlight.current = true;
     setBusy(true);
-    void Promise.resolve().then(() => onSubmit?.(list)).then(() => setSent(true), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
+    void Promise.resolve().then(() => onSubmit?.(list)).then(() => setSent(list), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
 
@@ -191,7 +192,7 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
             {sent ? (
               <section aria-labelledby="report-sent" className="flex flex-col items-start gap-3">
                 <h2 id="report-sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Sent for approval</h2>
-                <p className="m-0">{list.length === 1 ? '1 expense' : `${formatNumber(list.length, locale)} expenses`}, {money(total)} in all. Once your manager approves it, it’s paid with your next salary; we’ll email you either way.</p>
+                <p className="m-0">{sent.length === 1 ? '1 expense' : `${formatNumber(sent.length, locale)} expenses`}, {money(sent.reduce((s, e) => s + e.amount, 0))} in all. Once your manager approves it, it’s paid with your next salary; we’ll email you either way.</p>
                 <Link href="#reports">Back to your reports</Link>
               </section>
             ) : (

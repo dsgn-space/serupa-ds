@@ -131,7 +131,8 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
   const edit = (patch: Partial<Registration>) => { setR((now) => ({ ...now, ...patch })); setFailed(false); };
   const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency });
   const ticket = event.tickets.find((t) => t.value === r.ticket);
-  const time = (iso: string, opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...opts, timeZone: event.timeZone }).format(new Date(iso));
+  // The Gregorian day in Latin digits in every locale, as the calendar file and the rest of the page give it.
+  const time = (iso: string, opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...opts, timeZone: event.timeZone, calendar: 'gregory', numberingSystem: 'latn' }).format(new Date(iso));
   const when = `${time(event.start, { dateStyle: 'full' })}, ${time(event.start, { timeStyle: 'short' })} to ${time(event.end, { timeStyle: 'short' })}`;
   const errors: ErrorSummaryItem[] = (['ticket', 'count', 'name', 'email'] as const).filter((f) => problems[f]).map((f) => ({ field: `event-${f}`, message: problems[f] }));
 
