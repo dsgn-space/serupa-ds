@@ -97,6 +97,8 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
   const month = months.includes(picked) ? picked : months[0] ?? '';
   const [query, setQuery] = React.useState('');
   const [category, setCategory] = React.useState('');
+  // Clear filters goes away once pressed, so it hands focus to the search rather than to the page (2.4.3).
+  const search = React.useRef<HTMLInputElement>(null);
   const ofMonth = findTx(transactions, month, '', '');
   const shown = findTx(transactions, month, query, category);
   const sum = totals(ofMonth);
@@ -135,13 +137,13 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
           <div role="search" aria-label="Transactions" data-print="hide" className="flex flex-wrap items-end gap-4 pt-6">
             <div className="min-w-0 grow basis-64">
               <Field label="Search transactions" id="tx-search">
-                <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} />
+                <SearchInput ref={search} value={query} onChange={(e) => setQuery(e.target.value)} />
               </Field>
             </div>
             <Field label="Category" id="tx-category">
               <Select value={category} onChange={(e) => setCategory(e.target.value)} options={[{ value: '', label: 'All categories' }, ...categories]} />
             </Field>
-            {filtered ? <Button variant="outline" onClick={() => { setQuery(''); setCategory(''); }}>Clear filters</Button> : null}
+            {filtered ? <Button variant="outline" onClick={() => { setQuery(''); setCategory(''); search.current?.focus(); }}>Clear filters</Button> : null}
           </div>
           <p role="status" id="tx-shown" className="m-0 pt-4 text-sm text-fg-secondary">
             {filtered ? `Showing ${formatNumber(shown.length, locale)} of ${formatNumber(ofMonth.length, locale)} transactions` : `${formatNumber(ofMonth.length, locale)} transactions`} in {name}

@@ -135,6 +135,18 @@ describe('Integrations: a second press before the first send settles sends nothi
     await new Promise((r) => setTimeout(r, 50));
     expect(onDisconnect).toHaveBeenCalledTimes(1);
   });
+  test('two apps connecting at once both show they are busy until each is done', async () => {
+    const done: Record<string, () => void> = {};
+    const screen = await render(<Integrations onConnect={(id: string) => new Promise<void>((ok) => { done[id] = ok; })} />);
+    const a = screen.getByRole('button', { name: 'Connect Zapier' }).element() as HTMLButtonElement;
+    const b = screen.getByRole('button', { name: 'Connect Stripe' }).element() as HTMLButtonElement;
+    a.click(); b.click();
+    await new Promise((r) => setTimeout(r, 30));
+    const both = [a.getAttribute('aria-busy'), b.getAttribute('aria-busy')];
+    done[Object.keys(done)[0]!]!();
+    await new Promise((r) => setTimeout(r, 30));
+    expect([both, b.getAttribute('aria-busy')]).toEqual([['true', 'true'], 'true']);
+  });
 });
 
 test('an app connected here and then disconnected elsewhere shows as available once apps says so', async () => {

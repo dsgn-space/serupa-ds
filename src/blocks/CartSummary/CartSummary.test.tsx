@@ -191,6 +191,14 @@ describe('Blocks/Cart summary', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
+  test('pressing Check out twice, before it shows it is busy, checks out once', async () => {
+    const onCheckout = vi.fn(() => new Promise<void>(() => {}));
+    await render(<Cart onCheckout={onCheckout} />);
+    const button = page.getByRole('button', { name: 'Check out' }).element() as HTMLButtonElement;
+    button.click(); button.click();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onCheckout).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('hunt r4', () => {

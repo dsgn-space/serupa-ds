@@ -591,3 +591,25 @@ test('HUNT: keys in a field inside the no-rows message stay in that field: Arrow
   await userEvent.keyboard('{End}{ArrowLeft}x');
   expect([document.activeElement?.tagName, (input.element() as HTMLInputElement).value]).toEqual(['INPUT', 'kopxi']);
 });
+
+test('HUNT3: a row above taken away while a cell is edited (another user deleted it): the edit and its text stay, in the same row', async () => {
+  const grid = (rows: DataGridRow[]) => <DataGrid aria-label="Stock" columns={COLS} rows={rows} onRowsChange={() => {}} />;
+  const SUSU = { id: 'd', name: 'Susu', qty: 2, sku: 'S1' };
+  const { rerender } = await render(grid([...ROWS, SUSU]));
+  await userEvent.click(cell('Gula'));
+  await userEvent.keyboard('{Enter} Aren');
+  await expect.element(page.getByRole('textbox', { name: 'Edit Name' })).toHaveValue('Gula Aren');
+  await rerender(grid([...ROWS.slice(1), SUSU]));
+  await expect.element(page.getByRole('textbox', { name: 'Edit Name' })).toHaveValue('Gula Aren');
+});
+
+test('HUNT3: a row above taken away while a cell has focus: the arrow keys go on from that cell, not from one row further', async () => {
+  const grid = (rows: DataGridRow[]) => <DataGrid aria-label="Stock" columns={COLS} rows={rows} onRowsChange={() => {}} />;
+  const { rerender } = await render(grid([...ROWS, { id: 'd', name: 'Susu', qty: 2, sku: 'S1' }]));
+  await userEvent.click(cell('Teh'));
+  await rerender(grid([ROWS[1]!, ROWS[2]!, { id: 'd', name: 'Susu', qty: 2, sku: 'S1' }]));
+  expect(focused()).toBe('Teh');
+  await userEvent.keyboard('{ArrowDown}');
+  expect(focused()).toBe('Gula');
+});
+

@@ -532,3 +532,30 @@ describe('Kanban: the docs site review', () => {
     expect(board.getAttribute('tabindex')).toBeNull();   // with cards, their handles are the stops
   });
 });
+
+describe('Kanban: the columns change while a card is held (bug hunt r3)', () => {
+  test('a column taken away before the one a card is held over (another user): the card stays over that column and drops there', async () => {
+    const moves: KanbanMove<T>[] = [];
+    const board = (cols: KanbanColumn<T>[]) => <Kanban aria-label="Sprint" columns={cols} getKey={(x) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={(_, m) => moves.push(m)} />;
+    const { rerender } = await render(board([...START(), { id: 'archive', title: 'Archive', items: [] }]));
+    await userEvent.click(handle('Delta'));
+    await userEvent.keyboard('{ArrowRight}');
+    await said('Delta, Done, position 1 of 1.');
+    await rerender(board([START()[1]!, START()[2]!, { id: 'archive', title: 'Archive', items: [] }]));
+    expect(names()).toEqual(['Doing: ', 'Done: d', 'Archive: ']);
+    await userEvent.keyboard(' ');
+    expect(moves.map((m) => m.to.column)).toEqual(['done']);
+  });
+  test('the column a card is held over taken away: the card goes back to its own place, and dropping it moves nothing', async () => {
+    const moves: KanbanMove<T>[] = [];
+    const board = (cols: KanbanColumn<T>[]) => <Kanban aria-label="Sprint" columns={cols} getKey={(x) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={(_, m) => moves.push(m)} />;
+    const { rerender } = await render(board(START()));
+    await userEvent.click(handle('Delta'));
+    await userEvent.keyboard('{ArrowRight}');
+    await said('Delta, Done, position 1 of 1.');
+    await rerender(board([START()[0]!, START()[1]!, { id: 'archive', title: 'Archive', items: [] }]));
+    expect(names()).toEqual(['To do: abc', 'Doing: d', 'Archive: ']);
+    await userEvent.keyboard(' ');
+    expect(moves).toEqual([]);
+  });
+});

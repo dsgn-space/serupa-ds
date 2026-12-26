@@ -86,7 +86,9 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
   // the change made here is forgotten.
   const [on, setOn] = React.useState<Record<string, { to: boolean; from: boolean }>>({});
   const [query, setQuery] = React.useState('');
-  const [busy, setBusy] = React.useState<string | null>(null);
+  // The apps on their way in or out: each shows it's busy until its own answer, however many are going.
+  const [busy, setBusy] = React.useState<ReadonlySet<string>>(() => new Set());
+  const done = (id: string) => setBusy((b) => { const n = new Set(b); n.delete(id); return n; });
   // What's being sent, per item: a second press before its button shows it's busy sends nothing.
   const inFlight = React.useRef(new Set<string>());
   const [failed, setFailed] = React.useState<string | null>(null);
@@ -106,20 +108,20 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
   const connect = (a: Integration) => {
     if (inFlight.current.has(a.id)) return;
     inFlight.current.add(a.id);
-    setBusy(a.id);
+    setBusy((b) => new Set(b).add(a.id));
     setFailed(null);
     void Promise.resolve().then(() => onConnect?.(a.id)).then(() => {
       setOn((o) => ({ ...o, [a.id]: { to: true, from: !!a.connected } }));
       toast({ title: `Connected ${a.name}`, tone: 'success' });
       later(`disconnect-${a.id}`);
-    }, () => setFailed(a.id)).finally(() => { inFlight.current.delete(a.id); setBusy(null); });
+    }, () => setFailed(a.id)).finally(() => { inFlight.current.delete(a.id); done(a.id); });
   };
   const ask = (a: Integration | null) => { setAsking(a); setDisconnectFailed(false); };
   const disconnect = () => {
     const a = asking;
     if (!a || inFlight.current.has(a.id)) return;
     inFlight.current.add(a.id);
-    setBusy(a.id);
+    setBusy((b) => new Set(b).add(a.id));
     setDisconnectFailed(false);
     void Promise.resolve().then(() => onDisconnect?.(a.id)).then(() => {
       setOn((o) => ({ ...o, [a.id]: { to: false, from: !!a.connected } }));
@@ -127,7 +129,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
       toast({ title: `Disconnected ${a.name}`, tone: 'success' });
       // The dialog gives focus back to its opener, which moved lists: Connect, in the available list, takes it.
       later(`connect-${a.id}`);
-    }, () => setDisconnectFailed(true)).finally(() => { inFlight.current.delete(a.id); setBusy(null); });
+    }, () => setDisconnectFailed(true)).finally(() => { inFlight.current.delete(a.id); done(a.id); });
   };
 
   const card = (a: Integration) => {
@@ -148,7 +150,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
             {connectedNow ? (
               <Button id={`disconnect-${a.id}`} size="sm" variant="outline" aria-label={`Disconnect ${a.name}`} onClick={() => ask(a)}>Disconnect</Button>
             ) : (
-              <Button id={`connect-${a.id}`} size="sm" variant="outline" aria-label={`Connect ${a.name}`} loading={busy === a.id} onClick={() => connect(a)}>Connect</Button>
+              <Button id={`connect-${a.id}`} size="sm" variant="outline" aria-label={`Connect ${a.name}`} loading={busy.has(a.id)} onClick={() => connect(a)}>Connect</Button>
             )}
           </div>
         </Card>
@@ -200,7 +202,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
               {disconnectFailed ? <Alert tone="danger">Couldn’t disconnect {asking?.name}. It’s still connected. Try again.</Alert> : null}
               <div className="flex flex-wrap gap-2">
                 <Button variant="outline" onClick={() => ask(null)}>Keep it</Button>
-                <Button variant="outline" destructive loading={!!asking && busy === asking.id} onClick={disconnect}>Disconnect</Button>
+                <Button variant="outline" destructive loading={!!asking && busy.has(asking.id)} onClick={disconnect}>Disconnect</Button>
               </div>
             </div>
           </Dialog>

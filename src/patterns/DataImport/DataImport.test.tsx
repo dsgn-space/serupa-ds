@@ -186,6 +186,15 @@ describe('DataImport (audit, 24 December)', () => {
       expect([select('import-email').value, select('import-city').value]).toEqual(['-1', '0']);
     });
   });
+  test('pressing Import twice, before it shows it is importing, imports the rows once', async () => {
+    const onImport = vi.fn(() => new Promise<void>(() => {}));
+    await render(<DataImport start="check" file={FILE} onImport={onImport} />);
+    await userEvent.click(page.getByRole('checkbox', { name: /^Skip the/ }));
+    const button = page.getByRole('button', { name: /^Import / }).element() as HTMLButtonElement;
+    button.click(); button.click();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onImport).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('DataImport (bug hunt r4)', () => {

@@ -147,6 +147,14 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     return null;
   };
   const from = drag ? find(drag.key) : null;
+  // Columns added or taken away while a card is held (a sync, another person): it stays over the same column, by id,
+  // and goes back to its own place when that column is gone. Drag keeps the column's index, so it's moved with it.
+  const [seen, setSeen] = React.useState(props.columns);
+  if (seen !== props.columns) {
+    setSeen(props.columns);
+    const over = drag && seen?.[drag.to.column]?.id, now = columns.findIndex((c) => c.id === over);
+    if (drag && from && now !== drag.to.column) setDrag({ ...drag, to: now < 0 ? from : { ...drag.to, column: now } });
+  }
   // The card being moved taken off the board by the app (a sync, another person): the move ends with it. Its handle
   // went with it, so no blur would end it, and a move left on would hold every other card still. A board disabled
   // mid-move ends it the same way: its handles go, and the card goes back where it was.

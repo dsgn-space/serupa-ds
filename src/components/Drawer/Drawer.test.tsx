@@ -9,6 +9,8 @@ import { Input } from '../Input/Input';
 import { Dialog } from '../Dialog/Dialog';
 import { topModal } from '../../internal/layers';
 import { Popover } from '../Popover/Popover';
+import { Kanban, type KanbanColumn } from '../Kanban/Kanban';
+import { SortableList } from '../SortableList/SortableList';
 import { Drawer, type DrawerProps } from './Drawer';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
@@ -1032,5 +1034,50 @@ describe('Drawer: unsaved (13)', () => {
     const title = [...d.querySelectorAll('h2')].find((h) => h.textContent === 'Filters')!;
     const range = document.createRange(); range.selectNodeContents(title); const line = range.getClientRects()[0]!;
     expect(Math.abs((x.top + x.height / 2) - (line.top + line.height / 2))).toBeLessThanOrEqual(0.5);
+  });
+});
+
+describe('touch drags inside a side drawer (bug hunt r3)', () => {
+  type K = { id: string; t: string };
+  const touchDrag = async (from: Element, dx: number, dy: number) => {
+    const r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const ev = (name: string, cx: number, cy: number) => from.dispatchEvent(new PointerEvent(name, { bubbles: true, cancelable: true, pointerId: 9, isPrimary: true, pointerType: 'touch', button: 0, clientX: cx, clientY: cy }));
+    ev('pointerdown', x, y);
+    for (let i = 1; i <= 4; i++) { await new Promise((f) => setTimeout(f, 50)); ev('pointermove', x + dx * i / 4, y + dy * i / 4); }
+    ev('pointerup', x + dx, y + dy);
+  };
+  test('a Kanban card dragged by touch toward the drawer\'s edge moves the card, not the drawer', async () => {
+    await page.viewport(1000, 700);
+    const why: string[] = [];
+    function P() {
+      const [cols, setCols] = React.useState<KanbanColumn<K>[]>([{ id: 'todo', title: 'To do', items: [{ id: 'a', t: 'Alpha' }] }, { id: 'doing', title: 'Doing', items: [] }]);
+      return <Drawer open size="lg" title="Board" onOpenChange={(_, d) => why.push(d.reason)}>
+        <Kanban aria-label="Sprint" columns={cols} getKey={(x) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={(next) => setCols(next)} />
+      </Drawer>;
+    }
+    await render(<P />);
+    await expect.element(page.getByRole('dialog', { name: 'Board' })).toBeVisible();
+    await settled();
+    const h = page.getByRole('button', { name: 'Move Alpha', exact: true }).element();
+    const doing = document.querySelectorAll('ul[role=list]')[1]!.getBoundingClientRect();
+    await touchDrag(h, doing.left + 40 - h.getBoundingClientRect().left, 0);
+    await settled();
+    expect(why).toEqual([]);
+    expect([...document.querySelectorAll('ul[role=list]')[1]!.querySelectorAll('li[data-key]')].map((l) => (l as HTMLElement).dataset.key)).toEqual(['a']);
+  });
+  test('a horizontal SortableList item dragged by touch toward the drawer\'s edge doesn\'t swipe the drawer away', async () => {
+    await page.viewport(1000, 700);
+    const why: string[] = [];
+    function P() {
+      const [items, setItems] = React.useState(['One', 'Two', 'Three']);
+      return <Drawer open size="lg" title="Tabs" onOpenChange={(_, d) => why.push(d.reason)}>
+        <SortableList orientation="horizontal" items={items} getKey={(x) => x} getLabel={(x) => x} renderItem={(x) => x} onReorder={setItems} />
+      </Drawer>;
+    }
+    await render(<P />);
+    await settled();
+    await touchDrag(page.getByRole('button', { name: 'Reorder One' }).element(), 250, 0);
+    await settled();
+    expect(why).toEqual([]);
   });
 });
