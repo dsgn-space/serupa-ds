@@ -126,4 +126,15 @@ describe('Blocks/Empty states', () => {
     await screen.rerender(<Page failed={false} />);
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Search');
   });
+
+  // Outside a <main> with an h1, and in a box no heading names: the box's own first heading, not the message's.
+  test('in a panel named by no heading, focus moves to the panel\'s first heading when the message goes', async () => {
+    const Panel = ({ failed }: { failed: boolean }) => (
+      <div role="dialog" aria-label="Orders"><h2>Orders</h2>{failed ? <EmptyLoadFailed onRetry={() => {}} /> : <p>Loaded</p>}</div>
+    );
+    const screen = await render(<Panel failed />);
+    await screen.getByRole('button', { name: 'Try again' }).click();
+    await screen.rerender(<Panel failed={false} />);
+    expect([document.activeElement?.tagName, document.activeElement?.textContent]).toEqual(['H2', 'Orders']);
+  });
 });
