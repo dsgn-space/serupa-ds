@@ -164,8 +164,8 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
   const id = React.useId();
   const [hidden, setHidden] = React.useState<ReadonlySet<string>>(new Set());
   const [editing, setEditing] = React.useState<string | null>(null);
-  // The newest value for the handlers below, which don't re-render for it.
   const editingRef = React.useRef(editing);
+  // every render: the newest value, for the handlers below to read later.
   React.useEffect(() => { editingRef.current = editing; });
   const [draft, setDraft] = React.useState('');
   const [reply, setReply] = React.useState('');
