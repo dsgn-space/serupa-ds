@@ -38,7 +38,7 @@ Drawn from the `Controlled` story.
 3. **Previous and next** (`.srp-carousel__arrow`): move one slide (or one page of slides) at a time.
 4. **Dots** (`.srp-carousel__dots`): one per slide: where you are, and a way to jump to any slide.
 
-## Usage
+## How to use
 
 - Keep it to a handful of slides (about 3 to 7). With more, people lose track and the dots get small to hit.
 - Give every slide the same size and ratio (Image's `ratio` helps), so the controls don't jump.
@@ -50,12 +50,7 @@ Drawn from the `Controlled` story.
 - Turn off `dots` for 2 slides or when the arrows are enough, and `arrows` only when swiping or your own controls (`index` and `onIndexChange`) replace them.
 - The previous and next buttons sit over the slide's sides, 8px in and 32px wide. A picture can run under them, but give a slide with text at least 40px of inline padding while the arrows are on (`padding-inline: var(--spacing-10)`), or the buttons cover the ends of its lines on a phone. With `--carousel-arrow-offset` changed, that's the offset plus 32px.
 
-### Do and don't
-
-- **Do:** Give every slide the same size and ratio (Image's `ratio` helps), so the controls don't jump. (`DoSameRatio`)
-- **Don't:** Mix ratios: the height changes and the arrows and dots jump as people move through. (`DontMixedRatios`)
-
-## Behavior
+### Behavior
 
 - The previous and next buttons move one slide. A click on a dot goes to that slide. On the dots, the arrow keys move to the previous or next slide, and Home and End go to the first and last.
 - The slides sit in the browser's own scroll container, which snaps to each slide. A touch swipe, a sideways two-finger swipe on a trackpad and Shift with the mouse wheel scroll it with the platform's momentum, and move one slide per gesture however hard the flick (`scroll-snap-stop`); the index and the dots follow where it settles. At an end it doesn't scroll the page sideways or go back a page. Up and down swipes still scroll the page. A mouse drag of 40px or more (or a flick) moves one slide too, and a shorter one, or one let go of while pulling back, springs back. Swiping works over pictures, and a drag that starts on a link doesn't follow it.
@@ -63,6 +58,11 @@ Drawn from the `Controlled` story.
 - The buttons and dots scroll smoothly to the slide, and change it at once with reduced motion. With one slide there are no buttons or dots.
 - With `perView`, the slides share the width, 16px apart (`--carousel-slide-gap`). `index` is the first slide shown, the buttons and a swipe still move one slide, and they stop once the last slide is in view. The dots count pages: with 3 per view and 7 slides, three dots for slides 1–3, 4–6 and 5–7, named "1–3 of 7" (the `slidesOf` label). `{ base, sm, md, lg }` follows the screen width (from 640, 768 and 1024px up) as it changes. With as many slides as fit, or fewer, there are no buttons or dots.
 - In RTL (a `dir` attribute or CSS `direction`) the row runs right to left, and the buttons and arrow keys follow it.
+
+### Do and don't
+
+- **Do:** Give every slide the same size and ratio (Image's `ratio` helps), so the controls don't jump. (`DoSameRatio`)
+- **Don't:** Mix ratios: the height changes and the arrows and dots jump as people move through. (`DontMixedRatios`)
 
 ## Accessibility
 

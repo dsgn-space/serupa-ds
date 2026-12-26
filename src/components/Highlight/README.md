@@ -31,7 +31,7 @@ Drawn from the `InOptions` story.
 1. **Text** (`.srp-highlight`): the whole text, read as one string.
 2. **Match** (`.srp-highlight__mark`): the part that matches what was typed.
 
-## Usage
+## How to use
 
 - Pass the same query the list was filtered with, so what's marked is what matched.
 - Matching ignores case, accents, width and hiragana versus katakana, as Combobox does: "lodz" marks "Łódź", "sao" marks "São", and "strasse" marks "Straße". The marks cover the text as written.

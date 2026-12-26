@@ -41,7 +41,7 @@ Drawn from the `Alternate` story.
 5. **Title** (`.srp-timeline__title`): what happened.
 6. **Body** (`.srp-timeline__body`): more about it.
 
-## Usage
+## How to use
 
 - Keep one order, oldest first or newest first, and say which if it isn't obvious.
 - Put the status in the title ("Delivery delayed"), not only in the marker's color.

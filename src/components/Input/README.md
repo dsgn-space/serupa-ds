@@ -51,7 +51,7 @@ Drawn from the `Icons` story.
 3. **Trailing icon** (`.srp-input__icon--end`): an optional picture or status at the end.
 4. **Actions** (`.srp-input__actions`): InputAction buttons at the very end of the box: a text action is the field's height less 6px (26px at md), an icon action its icon with 4px round it (24px at md).
 
-## Usage
+## How to use
 
 - Match the input's size to the buttons beside it: an `md` input with an `md` Button lines up exactly.
 - Keep labels above the field, short and specific; use the placeholder only for an example of the format.
@@ -61,14 +61,7 @@ Drawn from the `Icons` story.
 - Use `actions` for a button that works on what's in the field: Apply for a coupon, Copy for a link, Clear, or Show. Keep it to one or two. Give an icon action a `label` that names what it does to what ("Copy invite link", not "Copy"); a text action shows its label as its words. A button that sends the whole form belongs outside the field, as a Button.
 - Use `prefix` and `suffix` for fixed text people shouldn't type, such as "https://", "@" or "kg". Keep it short, and keep the unit in the label too ("Weight (kg)") when the field makes no sense without it.
 
-### Do and don't
-
-- **Do:** Give a field a width that fits what goes in it: a short field for a postcode says how much to type. (`DoFitWidth`)
-- **Don't:** Make every field full width: a five-digit postcode as wide as a street address looks like it wants more. (`DontFullWidthShort`)
-- **Do:** Say in the error how to put it right, through [Field](../Field/README.md)'s `error`. (`DoHelpfulError`)
-- **Don't:** Only say that something is wrong: "Invalid input" leaves people guessing what to change. (`DontVagueError`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -78,6 +71,13 @@ Drawn from the `Icons` story.
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable |
 | Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` text at full opacity, `not-allowed` cursor |
+
+### Do and don't
+
+- **Do:** Give a field a width that fits what goes in it: a short field for a postcode says how much to type. (`DoFitWidth`)
+- **Don't:** Make every field full width: a five-digit postcode as wide as a street address looks like it wants more. (`DontFullWidthShort`)
+- **Do:** Say in the error how to put it right, through [Field](../Field/README.md)'s `error`. (`DoHelpfulError`)
+- **Don't:** Only say that something is wrong: "Invalid input" leaves people guessing what to change. (`DontVagueError`)
 
 ## Accessibility
 

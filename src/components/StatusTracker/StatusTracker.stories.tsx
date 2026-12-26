@@ -23,15 +23,20 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** A shorter history. */
 export const ThirtyDays: Story = { name: '30 days', args: { days: sampleDays(30) } };
 
+/** Every day without a problem. */
 export const AllUp: Story = { name: 'No incidents', args: { days: sampleDays(90).map((d) => ({ ...d, state: 'up' as const, note: undefined })) } };
 
+/** Only the bars, for a dense list of services. */
 export const Bare: Story = { name: 'Without summary or legend', args: { summary: null, legend: false } };
 
+/** Your own words in place of the uptime. */
 export const OwnSummary: Story = { name: 'Its own summary', args: { summary: 'Last incident 16 days ago' } };
 
 // The stress story (G14): many bars in a narrow box, a long note; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { label: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung', days: sampleDays(365), summary: 'A summary long enough to wrap twice in a narrow column, with Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung' },
   decorators: [(Story) => <div className="w-60"><Story /></div>],

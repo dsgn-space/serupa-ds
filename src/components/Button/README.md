@@ -45,19 +45,23 @@ Drawn from the `States` story.
 
 When an action succeeds (`success`), a check takes the loader's place for a moment.
 
-## Usage
+## How to use
 
-- A button is never wider than its container. A text label that doesn't fit ends in an ellipsis and shows in full as the button's `title` on hover (the same words as its name, so screen readers don't hear it twice). Keyboard focus and touch don't show a title, so where a label may not fit (a narrow column, a long translation, 400% zoom) pass `wrap`: the label takes as many lines as it needs and the button grows from its size's height. Short labels are still best. In a flex row the long-labeled button is the one that gives way: it shrinks to its ellipsis rather than pushing the buttons next to it out of the row, and icon-only buttons keep their square. In a grid, give the column `minmax(0, 1fr)` rather than `auto`, or the row widens the column instead.
 - One `primary` button per view or dialog; everything else is `secondary`, `outline` or `ghost`.
-- Label with a verb: "Save changes", not "OK".
-- Over a photo, a video or a brand-colored panel, set `surface="dark"` (white controls for dark media) or `surface="light"` (black for light media). They stay the same in every theme. Put a scrim on the media under the buttons, a dark or light wash, so they keep 4.5:1 at its lightest or darkest point. IconButton, Link and Divider take the same prop, and Loader's `tone="inverse"` is its white.
 - Use `destructive` only for actions that delete or can't be undone, and only one solid (`primary`) destructive button per view, usually in the confirmation step.
-- An icon on its own is an IconButton, whose `label` is required. Prefer a label with an icon unless the icon is universally understood (close, search, settings).
-- Use a start icon to reinforce the action (`add` for create) and an end icon for direction (`arrow_forward` for next, `expand_more` for menus). Don't use both.
-- Prefer `disabledReason` to a bare `disabled`: people can find out what to do instead of guessing.
-- Use `loading` (or return a promise from `onClick`) for actions that take longer than about a second, and keep the label as it was ("Save changes", not "Saving…") so the width doesn't jump.
-- Navigation is a link: give the Button an `href`, not an `onClick` that changes the URL.
-- Icons come from Material Symbols Rounded (filled), drawn as SVG. The consumer provides the click handler.
+- Label with a verb: "Save changes", not "OK".
+- Use a start icon to reinforce the action (`add` for create) and an end icon for direction (`arrow_forward` for next). Don't use both.
+- Navigation is a link: give the Button an `href`, not an `onClick` that changes the URL. Check any address that comes from people, such as a profile's website: allow only `https:`, `http:`, `mailto:` or your own paths, because React still renders a `javascript:` link, which runs code when clicked.
+- In a form, pass `type="submit"` to the button that sends it. `type` defaults to `"button"`, so a button inside a `<form>` never submits by accident.
+- Use `loading`, or return a promise from `onClick`, for actions that take longer than about a second. Clicks and Enter do nothing until it ends, so a request can't be sent twice. Keep the label as it was ("Save changes", not "Saving…"), so the width doesn't jump. A submit button in a `<form action={save}>` loads by itself.
+- Prefer `disabledReason` to a bare `disabled`: people can reach the button and find out what to do instead of guessing.
+- Use `lg` where touch matters, and `sm` only in dense desktop UI such as tables and toolbars.
+- A label that doesn't fit ends in an ellipsis, with the whole of it in the button's `title`. Keyboard focus and touch don't show a title, so pass `wrap` where a label may not fit, such as a narrow column or a long translation.
+- Over a photo, a video or a brand-colored panel, set `surface="dark"` or `surface="light"`, and put a scrim on the media so the button keeps 4.5:1.
+- For your router's links, call `configure({ link: Link })` once at startup, and every Button with an `href` uses it. React Router's link takes `to`, so map `href` to it.
+- For anything else that should look like a button, such as a file input's `<label>`, use Every button carries `data-component="button"`, `data-variant` and `data-size`, plus `data-destructive`, `data-icon-only`, `data-loading`, `data-success` and `data-disabled` when they apply. Use these in tests, analytics and styling, not the `srp-btn` class names.
+
+`buttonClass({ variant, size, destructive })`.
 
 ### Do and don't
 
@@ -65,156 +69,6 @@ When an action succeeds (`success`), a check takes the loader's place for a mome
 - **Don't:** Several `primary` buttons side by side: none of them reads as the main action, and people stop to compare. (`DontManyPrimaries`)
 - **Do:** Label with what happens: "Delete project", "Keep project". (`DoVerbLabels`)
 - **Don't:** "Yes" and "No", which make people go back and read the question to know what each does. (`DontVagueLabels`)
-
-### Variants
-
-| `variant` | Looks | Use for |
-| --- | --- | --- |
-| `primary` *(default)* | Solid `accent`, `fg-on-accent` text | The one main action in a view. |
-| `secondary` | `fg-accent` outline and text on a `fill-quaternary` fill; `accent-subtle` tint on hover | Alternative actions beside a primary: on-brand, a step quieter. |
-| `outline` | `fill-quaternary` with a `border` | Neutral actions, toolbars, "Cancel". |
-| `ghost` | No fill until hover | Low-emphasis actions, icon buttons in dense UI. |
-| `link` | `fg-accent` text, underline on hover | Inline actions that read like a link. |
-
-### Destructive
-
-Add `destructive` to any variant to give it danger colors. Pick the variant by emphasis, exactly as for a normal action:
-
-| `variant` + `destructive` | Looks | Use for |
-| --- | --- | --- |
-| `primary` | Solid `danger`, `white` text | The confirming button in a delete dialog. |
-| `secondary` | Solid `danger` outline, `fg-danger`; `danger-subtle` tint on hover | A destructive action beside a primary one. |
-| `outline` | `danger` border, `fg-danger`; `danger-subtle` tint on hover | "Delete" in a toolbar or settings row. |
-| `ghost` | `fg-danger`, tint on hover | "Remove" on list rows and in dense UI. |
-| `link` | `fg-danger`, underline on hover | Inline "Remove" or "Revoke" links. |
-
-On hover the solid `danger` fill lightens a little, as every solid fill does, and the others take a `danger-subtle` tint; keyboard focus shows a `danger` ring.
-
-### Sizes
-
-| `size` | Height | Side padding | Text | Icon | Gap |
-| --- | --- | --- | --- | --- | --- |
-| `sm` | 24px (`control-height-sm`) | 8px | `text-xs` (12px) | 14px | 4px |
-| `md` *(default)* | 32px (`control-height-md`) | 12px | `text-sm` (14px) | 16px | 6px |
-| `lg` | 44px (`control-height-lg`) | 20px | `text-base` (16px) | 20px | 8px |
-
-All sizes use `font-medium` and `radius-control` (6px; a brand can change it). `primary`, `secondary` and `outline` buttons (and their destructive versions) carry `elevation-rest` (`shadow-xs`, a 1px, 5% black shadow); `ghost` and `link` stay flat, and disabled buttons drop the shadow. A disabled button is drawn in muted colors (`fill-secondary` with a `fg-tertiary` label and a `border-subtle` edge; ghost and link keep no box), not faded: its label stays at least 3:1 in every theme, like a disabled field's, and 4.5:1 with more contrast, so a disabled button with a `disabledReason` can still be read. Use `lg` where touch matters: 44px is the minimum comfortable tap target. `sm` belongs in dense desktop UI like tables and toolbars. On a touch screen every size takes a press 44px across anyway, with nothing moving: an invisible box reaches past the button's edges. With other buttons in the same row it stops halfway into the gap (ButtonGroup and Toolbar tell it their gap; elsewhere it assumes 4px), so a press goes to the nearer button and never to a neighbor's face.
-
-### Content
-
-A button holds a label, an icon beside a label, or an icon alone:
-
-| Content | Props | Looks |
-| --- | --- | --- |
-| Label only | `children` | Text |
-| Start icon | `startIcon` + `children` | Icon, then text |
-| End icon | `endIcon` + `children` | Text, then icon |
-| Icon only | IconButton (`icon` + `label`) | A square: 24, 32 or 44px. Button has no `icon` of its own |
-
-**Optical balance.** An icon reads lighter than text, so a button with one icon adds 4px of padding on the text side:
-
-| `size` | Label only | Start icon (start / end) | End icon (start / end) |
-| --- | --- | --- | --- |
-| `sm` | 8 / 8px | 8 / 12px | 12 / 8px |
-| `md` | 12 / 12px | 12 / 16px | 16 / 12px |
-| `lg` | 20 / 20px | 20 / 24px | 24 / 20px |
-
-Button applies this automatically. With `buttonClass`, pass `iconPosition: 'start'` or `'end'`.
-
-Pass any Material Symbols name (see the Icon guidelines) as a string (`startIcon="add"`), or an icon imported from `@diki-stwn/serupa-ds/icons` (`startIcon={Add}`), and Button renders it as an `Icon` in the Rounded, filled style at the right size. You can also pass an element. For an icon on its own, use IconButton: its `label` is required by the types.
-
-### Links
-
-A Button with `href` renders a link (`<a>`) with the button's look, because navigation belongs in a link: it opens in a new tab, shows its address and is listed among the page's links by screen readers.
-
-- **Router links.** Register your router's link component once, at startup, and every Button with `href` uses it:
-
-  ```jsx
-  import { configure } from '@diki-stwn/serupa-ds';
-
-  // Next.js: in app/layout.tsx, and again in a file that starts with 'use client'
-  import Link from 'next/link';
-  configure({ link: Link });
-
-  // React Router: its Link takes `to`, so map href to it
-  import { Link } from 'react-router-dom';
-  configure({ link: React.forwardRef(({ href, ...p }, ref) => <Link ref={ref} to={href} {...p} />) });
-  ```
-
-- **New tabs.** `target="_blank"` gets `rel="noopener noreferrer"` unless you pass `rel`.
-- **Addresses from people.** Check any `href` that comes from people, such as a profile's website: allow only `https:`, `http:`, `mailto:` or your own paths. React still renders a `javascript:` link, which runs code when clicked.
-- **Disabled.** Links have no disabled state in HTML, so a disabled link Button renders without `href`, with `role="link"` and `aria-disabled`: it can't be followed or focused and isn't listed as a link.
-- **Loading** works as on a button: clicks do nothing until it ends.
-- **Anything else** (a `<label>` for a file input, a `<summary>`): style it with `buttonClass({ variant, size, destructive })`.
-
-### Forms and backend calls
-
-The button is a plain `<button>`, so it works with any form library, router or data layer.
-
-- **`type` defaults to `"button"`**, so a button inside a `<form>` never submits by accident. Pass `type="submit"` for the form's submit button; `name`, `value`, `form`, `formAction` and every other `<button>` attribute pass through.
-- **Every native `<button>` attribute works**, checked in a browser: `autoFocus`, `disabled`, `form`, `formAction`, `formEncType`, `formMethod`, `formNoValidate`, `formTarget`, `name`, `value`, `type`, `popoverTarget` / `popoverTargetAction` (opens a `popover` element with no JavaScript) and `commandfor` / `command` (opens a `<dialog>` with `command="show-modal"`), plus global and event attributes. `name` and `value` are sent with the form when this button submits it, so one form can have Save and Publish buttons (`name="intent"`).
-- **`loading` blocks repeat requests.** While it's true, clicks, Space and Enter on the button, and Enter in a form field (implicit submission) do nothing, so a slow request can't be sent twice. The click still bubbles, so a parent's handler hears it. The button keeps keyboard focus (unlike `disabled`, which would drop it mid-request) and sets `aria-busy` and `aria-disabled`.
-- **`disabled`** is the native attribute: the button leaves the tab order and ignores clicks.
-- **`disabledReason` says why.** With `disabled`, the button uses `aria-disabled` instead, so it stays in the tab order: keyboard and screen reader users can reach it and hear the reason as its description (`aria-describedby`), and it still looks disabled and ignores clicks, Enter and form submission. To show the reason on hover and focus as well, wrap it in a [Tooltip](../Tooltip/README.md) with the same words; the button then lets the tooltip describe it, so the reason is read once. A disabled link Button with a reason gets `tabIndex={0}`. Without `disabled`, `disabledReason` does nothing.
-- **An `onClick` that returns a promise loads by itself.** The button shows `loading` until the promise settles, so a second click can't send the request twice, and you don't need your own loading state. A promise that settles within 300ms shows no spinner at all. Once the spinner shows, it stays at least 500ms, so one that ends just after 300ms doesn't flash it for a frame. With `successText` ("Saved"), a resolved promise shows a check (after the spinner, if one showed) in place of the label for 2 seconds (the button keeps its width and name) and announces the text politely. A rejected promise just ends the loading; show the error yourself. The rejection isn't swallowed: it still reaches `window`'s `unhandledrejection` (and Sentry or any other error reporting) once, as it would without Button.
-- **A submit button in a form with an `action` loads by itself.** With `<form action={save}>` (React 19 form actions), a `type="submit"` Button shows `loading` while the form is being sent, from React's `useFormStatus`, so you don't need your own state. Set `loading` yourself to override it.
-- **`ref`** reaches the DOM element (the `<button>`, or the `<a>` with `href`), for focusing after an error.
-
-```jsx
-function SaveForm() {
-  const [saving, setSaving] = React.useState(false);
-  async function onSubmit(e) {
-    e.preventDefault();
-    setSaving(true);
-    try { await fetch('/api/projects', { method: 'POST', body: new FormData(e.currentTarget) }); }
-    finally { setSaving(false); }
-  }
-  return (
-    <form onSubmit={onSubmit}>
-      <Field label="Project name"><Input name="title" /></Field>
-      <Button type="submit" loading={saving} startIcon="save">Save changes</Button>
-    </form>
-  );
-}
-```
-
-**Data attributes** for tests, analytics and styling: every button has `data-component="button"`, `data-variant` and `data-size`, plus `data-destructive`, `data-icon-only`, `data-loading`, `data-success` and `data-disabled` when they apply. Select with `[data-component="button"][data-loading]`, for example; don't select by the `srp-btn` class names.
-
-### Micro-interactions
-
-Small motion that confirms what happened, all built in:
-
-| Interaction | What it does | Turn off or tune |
-| --- | --- | --- |
-| Press | While held (pointer, Space or Enter) the button takes its held fill, one step past hover: a solid fill darkens (`--button-fill-pressed`), a tint deepens (the same tint laid over it again), and outline and ghost take `fill`. It never shrinks unless you ask: a shrink is hard to see under a finger and reads as a glitch on a small button | Fills: the `--button-…-bg-pressed` tokens. A shrink: `--button-press-scale: var(--scale-97)` |
-| Icon nudge (off by default) | When turned on, an end icon slides in its direction on hover (on devices that hover), mirrored in right-to-left text. Start icons stay still. It suits forward arrows ("Continue →"), not chevrons or other icons, so it's off unless you turn it on | On: `--button-icon-nudge: var(--spacing-0\.5)` (2px) |
-| Loading | The label and icons fade out while the spinner fades and grows in, in 150ms; both blur a little (`blur-xs`) as they cross, so it reads as one change; they fade back when done | `--button-loading-duration: 0ms` |
-
-- They animate only `scale`, `translate`, `opacity` and the loading blur (`filter`), so nothing around the button reflows, and they never change its size, name or behavior: clicks, keys, forms and your own `onPointerDown`, `onKeyDown` and `onKeyUp` work as before.
-- No press on disabled, loading or `link`-variant buttons (the link variant reads as text).
-- Hover colors apply only on devices that hover (a mouse or trackpad). A phone keeps hover on the last button tapped, so on touch screens a tapped button goes straight back to its resting color, and the press is the feedback. This holds for every component's hover styles (`tools/test/touch-hover.mjs`).
-- With reduced motion turned on (an operating-system setting), there's no shrink (if you turned one on) or nudge, and loading only fades (no blur). The held fill stays: it's a color, not motion.
-- `buttonClass()` on another element gets the press, nudge and loading fade (they're all CSS).
-- To turn the icon nudge on for a flow of "next" buttons:
-
-  ```css
-  .wizard-footer { --button-icon-nudge: var(--spacing-0\.5); }
-  ```
-
-- Set the tokens on the page, a container or one button, like any component token (see the Motion table below).
-
-## States
-
-| State | Looks | Cursor |
-| --- | --- | --- |
-| Default | Variant colors, `shadow-xs` on filled and outline buttons | `pointer` |
-| Hover | A solid fill (primary, destructive primary) shows at 88% (`--button-fill-hover`), so it lightens a little; secondary gains an `accent-subtle` tint; outline and ghost gain a `fill-secondary` fill; link underlines; an end icon slides forward when `--button-icon-nudge` is on | `pointer` |
-| Pressed | One step past hover: a solid fill keeps 76% and darkens toward black (`--button-fill-pressed`); secondary (and destructive outline and ghost) lay their tint over the hover tint again, so it deepens and stays in its color; outline and ghost take `fill`. Full size | `pointer` |
-| Focus (keyboard) | A 2px `fg-accent` outline 2px out (`danger` when destructive). The gap is transparent, so it reads on tinted backgrounds; forced-colors (high-contrast) mode draws it in the system color | `pointer` |
-| Disabled | Muted, not faded: a `fill-secondary` fill, `fg-tertiary` label, `separator` border on outline and secondary; no shadow, no hover change, ignores clicks | `not-allowed` |
-| Loading | Full color, the content fades into a spinner, no hover change, no press, ignores clicks, keeps focus | `progress` |
-
-**Loading details.** `loading` shows the [Loader](../Loader/README.md) (ring, decorative, at the button's icon size) while an action runs. The spinner sits in the center of every loading button (label only, with a start or end icon, or icon only), over the hidden content, so the button keeps its width and nothing around it shifts. The button sets `aria-busy` and `aria-disabled` so screen readers announce it as busy. Under reduced motion the ring's arc holds still and it turns slower.
 
 ## Accessibility
 

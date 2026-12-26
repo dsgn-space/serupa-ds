@@ -24,26 +24,31 @@ export const Playground: Story = {};
 
 // The names follow Storybook's Content menu (.storybook/content.ts): the worst case's initials and words.
 const Kind = () => { const ada = useName('Ada Lovelace'), grace = useName('Grace Hopper'); return <Row><Avatar src={ADA} name={ada} /><Avatar name={grace} /><Avatar /><Avatar src={ATLAS} name="Atlas" shape="square" /></Row>; };
+/** A picture, or the person's initials without one, or an icon without a name. */
 export const Kinds: Story = {
   name: 'Picture, initials and icon',
   render: () => <Kind />,
 };
 
 const Sized = () => { const grace = useName('Grace Hopper'); return <Row>{(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((s) => <Avatar key={s} size={s} name={grace} />)}</Row>; };
+/** Five sizes, from beside text to a profile page. */
 export const Sizes: Story = {
   render: () => <Sized />,
 };
 
+/** The dot says whether the person is online, busy, away or offline, and so does the avatar's name. */
 export const Status: Story = {
   render: () => <Row>{(['online', 'busy', 'away', 'offline'] as const).map((s) => <Avatar key={s} status={s} src={ADA} name="Ada Lovelace" />)}</Row>,
 };
 
 const Named = () => { const ada = useName('Ada Lovelace'); return <div className="flex items-center gap-2 text-sm"><Avatar src={ADA} name={ada} alt="" size="sm" />{ada}</div>; };
+/** Beside the person's name, the avatar repeats it, so screen readers hear the name once. */
 export const WithName: Story = {
   name: 'Next to a name',
   render: () => <Named />,
 };
 
+/** Text that's longer than there's room for. */
 export const LongName: Story = {
   render: (args) => (
     <div className="flex gap-2">

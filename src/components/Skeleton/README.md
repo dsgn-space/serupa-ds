@@ -37,7 +37,7 @@ Drawn from the `Profile` story.
 2. **Line** (`.srp-skeleton__line`): one line of text, as tall as the size's text line.
 3. **Bone** (`.srp-skeleton__bone`): the gray shape with the sweeping shine.
 
-## Usage
+## How to use
 
 - **text** (default): `lines` lines, each as tall as the size's text line (16, 20 or 24px) with a bar as tall as the type (12, 14 or 16px) and `radius-inner` corners. Full width; with several lines the last is 60% wide, so it reads as a paragraph. Give it a width class (`w-1/2`, `w-48`) for a short line such as a name.
 - **circle**: 16, 24 or 40px at `sm`, `md` and `lg`, fully round. `className="size-12"` sets another size.

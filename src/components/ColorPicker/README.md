@@ -38,19 +38,14 @@ Drawn from the `ContrastCheck` story.
 5. **Contrast** (`.srp-color-picker__contrast`): the contrast against the background it will sit on.
 6. **Warning** (`.srp-color-picker__warning`): says when that contrast is too low to read.
 
-## Usage
+## How to use
 
 - Name every swatch in words with `label` ("Ocean", "Sunset"). Screen readers say the name. A bare hex string (or an empty `label`) gets a rough name from its color, such as "Dark blue" or "Light gray" (the `colorName` label, in every language pack), and its code as the tooltip; your own names are still better, since two blues both read as "Blue".
 - Pick swatches that pass contrast where they'll be used, and set `contrastWith` to the background (or the text color) when people can pick freely, so they see the ratio. `minContrast` is 4.5 by default (body text); use 3 for large text and icons.
 - Turn off `custom` when only the swatches are allowed.
 - Colors come out as lowercase `#rrggbb`, whatever case or short form people type.
 
-### Do and don't
-
-- **Do:** Set `contrastWith` to the background (or the text color) when people can pick freely, so they see the ratio. (`DoShowContrast`)
-- **Don't:** Let people pick any color with no contrast shown: they choose colors that can't be read where they're used. (`DontPickBlind`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -61,13 +56,18 @@ Drawn from the `ContrastCheck` story.
 | Read-only | As at rest, with a plain cursor; nothing can be picked |
 | Disabled | The whole picker faded to 50% (`--color-picker-disabled-opacity`), with a `not-allowed` cursor |
 
-## Behavior
+### Behavior
 
 - The swatches are one radio group: Tab reaches the picked swatch (or the first), the arrow keys move and pick (wrapping), and Home and End go to the ends.
 - A form reset puts the first color (`defaultValue`) back, in the swatches, the hex field and the submitted value, also for a picker outside the form that `form` names, with or without `name`.
 - The hex field picks the color as soon as six digits are typed, and a three-digit code (`f0a`) on Enter or blur. A code on its way to six digits isn't marked invalid; one that can't be a color (`1g`, seven digits) is marked at once, and a short one (`1d4e`) when Enter is pressed. A bad code goes back to the picked color on blur. The `#` is optional, and a pasted code is trimmed first, so ` #1d4ed8 ` copied with spaces works. Switching to another window or browser tab isn't leaving the field: the text waits until people come back.
 - The browser's color picker (the square before the field) picks any color too; when the picked color isn't a swatch, no swatch is checked. With nothing picked, its square shows empty rather than black, and black chosen there is picked when it closes.
 - The contrast ratio is rounded down to one decimal, so 4.49 shows as 4.4 and never looks like a pass. It's written in the locale's numbers ("4,5:1" in Indonesian).
+
+### Do and don't
+
+- **Do:** Set `contrastWith` to the background (or the text color) when people can pick freely, so they see the ratio. (`DoShowContrast`)
+- **Don't:** Let people pick any color with no contrast shown: they choose colors that can't be read where they're used. (`DontPickBlind`)
 
 ## Accessibility
 

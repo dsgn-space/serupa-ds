@@ -57,7 +57,7 @@ Drawn from the `Anatomy` story.
 5. **Action** (`.srp-toast__action`): one quick button, such as Undo or Download.
 6. **Close** (`.srp-toast__close`): closes the toast.
 
-## Usage
+## How to use
 
 - Keep the title short and say what happened, in a few words: "Changes saved", not "Your changes have been saved successfully."
 - Use one `action` at most, for something quick such as Undo; the toast may go before people reach it.

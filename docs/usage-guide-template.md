@@ -49,11 +49,15 @@ Drawn from the `<Story>` story.
 1. **<Part>** (`.srp-<name>__<part>`): <what it is and what it does.>
 2. **<Part>** (`.srp-<name>__<part>`): <…>
 
-## Usage
+## How to use
 
-<!-- Required. How to use it well: content and writing guidance, layout, combining it with other components, common mistakes. Replaces the old "Guidelines", "Usage guidelines", "Writing it" and "Standards" sections. -->
+<!-- Required. How to use it well, in 5 to 12 short bullets: content and writing guidance, layout, combining it with other components, common mistakes, and what breaks without it. Every component page has the same sections, so nothing else gets a "## " heading. What a picture or an example shows (variants, sizes, hover, motion) goes in the comment above that story, which the page draws beside it, not here. -->
 
 - <Guidance.>
+
+### <Feature name>
+
+<!-- Optional, for a part that needs its own steps, such as loading, empty and failed. -->
 
 ### Do and don't
 
@@ -63,18 +67,6 @@ Drawn from the `<Story>` story.
 
 - **Do:** <The rule, shown done right.> (`Do<Something>`)
 - **Don't:** <The mistake it prevents, and why it hurts.> (`Dont<Something>`)
-
-### <Variant, size or feature name>
-
-<!-- Optional subsections for variants, sizes, tones or notable features, each with a short example. -->
-
-## States
-
-<!-- Optional. Rest, hover, focus, active, disabled, invalid, loading, read-only, empty: whichever apply, and what each looks like. Every state listed here has a story. -->
-
-## Behavior
-
-<!-- Optional. What happens on interaction: opening and closing, parsing typed input, focus movement, timing, reduced motion. For anything that moves, say which of the Motion foundation's purposes it serves, how often people see it, its role (motion-enter-sm, motion-change-md…), what it does from the keyboard (at once, or as on a click) and under reduced motion. -->
 
 ## Accessibility
 
@@ -111,9 +103,3 @@ Each is an optional override: set it on the page, a container or one instance. T
 | Token | Default | Use |
 | --- | --- | --- |
 | `--<name>-<part>-<property>` | `<semantic token>` | <What it styles.> |
-
-## Related
-
-<!-- Optional. Components often used with this one, and patterns that show it in context. -->
-
-- [<Name>](../<Name>/README.md): <why.>

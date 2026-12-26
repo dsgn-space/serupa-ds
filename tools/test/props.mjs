@@ -201,7 +201,9 @@ for (const name of fs.readdirSync(DIR).sort()) {
   const unsaid = [...dropped.keys()].filter((n) => !named.has(n)).sort();
   if (dropped.size) R.push({ name: `${name}: the guide's Props section names the props it leaves out`, ok: !unsaid.length,
     detail: `left out by its Props type (Omit<…>) but not named in the guide: ${unsaid.map((n) => `${n} (of ${dropped.get(n)})`).join(', ')}; say so in a line under the table` });
-  const rows = [...section.matchAll(/^\|\s*([^|]+?)\s*\|/gm)].map((m) => m[1]).filter((c) => !/^(Prop|-+)$/.test(c));
+  // A hook that comes with the component (### useShortcut(keys, handler, options)) has a table of its own arguments there.
+  const ofProps = section.replace(/^### use[A-Z]\w*\([\s\S]*?(?=^### |(?![\s\S]))/gm, '');
+  const rows = [...ofProps.matchAll(/^\|\s*([^|]+?)\s*\|/gm)].map((m) => m[1]).filter((c) => !/^(Prop|-+)$/.test(c));
   const unknown = rows.flatMap((c) => [...c.matchAll(NAME)].map((m) => m[1])).filter((n) => !known.has(n));
   const missing = [...own].filter((n) => !named.has(n));
   R.push({ name: `${name}: the guide's Props section names every prop, and its table names only real ones`, ok: !missing.length && !unknown.length,

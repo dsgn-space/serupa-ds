@@ -48,7 +48,7 @@ Drawn from the `LongText` story.
 4. **Suggestions** (`.srp-empty-state__suggestions`): optional other things to try, such as a search that would find something.
 5. **Actions** (`.srp-empty-state__actions`): the next step, such as creating the first item.
 
-## Usage
+## How to use
 
 - Say what's empty and why, then what to do: "No invoices yet. Invoices you send show up here." with a "New invoice" button.
 - After a search or a filter, say nothing matches and offer to clear it, rather than suggesting to create something. `onClearFilters` adds a "Clear filters" button, and `suggestions` offers other searches, such as the word spelled right.

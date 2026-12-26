@@ -38,6 +38,7 @@ export const InAField: Story = {
   ),
 };
 // The stress story (G14): a long title and text in the narrow panel; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     defaultOpen: true,

@@ -22,21 +22,27 @@ export const Sizes: Story = {
   </div>,
 };
 
+/** With a label and what the password needs. */
 export const InAField: Story = {
   render: () => <div className="max-w-xs"><Field label="New password" hint="At least 12 characters"><PasswordInput autoComplete="new-password" /></Field></div>,
 };
 
+/** The button shows and hides the password. */
 export const Shown: Story = { args: { defaultValue: 'correct horse battery staple', defaultRevealed: true } };
 
 // Disabled: the field and its show/hide button are both off. Read-only: the value can't change, but it can still be shown.
+/** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { defaultValue: 'correct horse', disabled: true } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { name: 'Read-only', args: { defaultValue: 'correct horse', readOnly: true } };
 
+/** The red edge goes with an error message from Field. */
 export const Invalid: Story = {
   render: () => <div className="max-w-xs"><Field label="Password" error="That password is wrong."><PasswordInput defaultValue="hunter2" /></Field></div>,
 };
 
 // Caps Lock on: a key event with Caps Lock held shows the hint, as typing with it on does.
+/** Warns when Caps Lock is on. */
 export const CapsLockOn: Story = {
   args: { defaultValue: 'PASSWORD', 'aria-label': 'Password' },
   play: ({ canvasElement }) => {
@@ -46,6 +52,7 @@ export const CapsLockOn: Story = {
   },
 };
 
+/** Text that's longer than there's room for. */
 export const LongValue: Story = {
   args: { defaultValue: 'correct horse battery staple and a much longer passphrase', defaultRevealed: true },
   render: (args) => <div style={{ width: 200 }}><PasswordInput {...args} /></div>,

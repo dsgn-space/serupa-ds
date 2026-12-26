@@ -29,7 +29,7 @@ formatNumber(1234, "id-ID", { format: "compact" })                  // "1,2 rb",
 - Codes that only look like numbers (an order number, a phone number, a postcode): write them as they are, since grouping would change them.
 - A share of a task that's in progress: use [Progress](../Progress/README.md); a level within a range: [Meter](../Meter/README.md).
 
-## Usage
+## How to use
 
 - The words follow the locale from `SerupaProvider` (or the `locale` prop, or the browser's), including its digits.
 - `percent` takes a fraction, as `Intl.NumberFormat` does: `0.45` is 45%. Divide by 100 first if your value is already a percentage.

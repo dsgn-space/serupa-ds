@@ -32,6 +32,7 @@ function Owner({ people }: { people: Option[] }) {
 }
 
 export const Playground: Story = {};
+/** Each picked option becomes a tag before the text. */
 export const Multiple: Story = {
   render: function Render() {
     const people = usePeopleOptions();
@@ -46,6 +47,7 @@ const search = (text: string, { signal }: { signal: AbortSignal }) => new Promis
 });
 // Free text with suggestions: what's typed is the value, and the first city that starts with it is filled in.
 const CITIES = ['Bandung', 'Bekasi', 'Bogor', 'Denpasar', 'Jakarta', 'Jayapura', 'Makassar', 'Medan', 'Semarang', 'Surabaya', 'Yogyakarta'];
+/** People can type something that isn't in the list. The options only suggest. */
 export const FreeText: Story = {
   name: 'Free text with suggestions',
   render: function Render() {
@@ -58,6 +60,7 @@ export const FreeText: Story = {
 // A search box that remembers: recent searches when it opens empty (a click or Down), suggestions as people type, and
 // a way to clear the history, since others may see it. Enter searches and adds the text to the recent ones.
 const TOPICS = ['Refunds', 'Refund a card payment', 'Reset your password', 'Receipts and invoices', 'Remove a team member'];
+/** A search box that shows recent searches while it's empty. */
 export const SearchWithRecent: Story = {
   name: 'Search with recent searches',
   render: function Render() {
@@ -78,16 +81,19 @@ export const SearchWithRecent: Story = {
     </div>;
   },
 };
+/** Combobox asks your server as people type, and shows when it's waiting or a request failed. */
 export const LoadOptions: Story = {
   name: 'With loadOptions',
   render: () => <Field label="Country"><Combobox placeholder="Search countries" loadOptions={search} clearable /></Field>,
 };
+/** A second line tells options with similar names apart. */
 export const WithDescriptions: Story = {
   render: function Render() {
     const people = usePeopleOptions();
     return <Owner key={useContent()} people={people} />;
   },
 };
+/** Options under headings. Typing hides a heading with no match. */
 export const Groups: Story = {
   args: { 'aria-label': 'Country', placeholder: 'Choose a country', options: [
     { label: 'Africa', options: ['Côte d’Ivoire', 'Egypt', 'Kenya'] },
@@ -96,6 +102,7 @@ export const Groups: Story = {
     { label: 'Europe', options: ['Denmark', 'France', 'Germany', 'Norway'] },
   ] },
 };
+/** You run the search yourself, and pass the results and `loading`. */
 export const FromAServer: Story = {
   render: function Render() {
     const [q, setQ] = React.useState('');
@@ -113,6 +120,7 @@ export const FromAServer: Story = {
 
 const Col = ({ children }: { children: React.ReactNode }) => <div className="flex flex-col gap-3">{children}</div>;
 
+/** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {
   render: () => <Col>
     <Combobox aria-label="Small" size="sm" options={COUNTRIES} defaultValue="Kenya" />
@@ -121,6 +129,7 @@ export const Sizes: Story = {
   </Col>,
 };
 
+/** Empty, chosen, invalid, loading, read-only and disabled. */
 export const States: Story = {
   render: () => <Col>
     <Combobox aria-label="Empty" options={COUNTRIES} placeholder="Choose a country" />
@@ -132,11 +141,13 @@ export const States: Story = {
   </Col>,
 };
 
+/** Field gives the label and the error, and links both to the box. */
 export const InAFieldWithAnError: Story = {
   name: 'In a field, with an error',
   render: () => <Field label="Country" error="Choose the country on your passport." required><Combobox options={COUNTRIES} placeholder="Choose a country" /></Field>,
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongOptions: Story = {
   args: { options: ['The Democratic Republic of São Tomé and Príncipe', 'Saint Vincent and the Grenadines', 'Donaudampfschifffahrtsgesellschaftskapitänskajüte', ...COUNTRIES], defaultValue: 'The Democratic Republic of São Tomé and Príncipe' },
   decorators: [(Story) => <div style={{ width: 200 }}><Story /></div>],

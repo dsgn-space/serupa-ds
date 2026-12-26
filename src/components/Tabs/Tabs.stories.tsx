@@ -32,9 +32,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** A filled shape marks the tab instead of a line. */
 export const Pill: Story = { args: { variant: 'pill', size: 'sm' } };
 /** 44px tabs with 16px text, beside large fields and buttons or on a touch screen. */
 export const Large: Story = { args: { size: 'lg' } };
+/** You choose what shows, from your own state. */
 export const Controlled: Story = {
   render: function Render() {
     const [v, setV] = React.useState('week');
@@ -56,6 +58,7 @@ export const Overflow: Story = {
     </Tabs>
   ),
 };
+/** Tabs down the side, for many or long names. */
 export const Vertical: Story = { args: { orientation: 'vertical' } };
 
 /** Closable: tabs people open and close, like queries. Each has a × (Delete from the keyboard) but the pinned Overview, and + opens a new one. */

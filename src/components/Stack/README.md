@@ -31,7 +31,7 @@ import { Stack, Button } from '@diki-stwn/serupa-ds';
 - Setting the page's width and side padding: use [Container](../Container/README.md) instead.
 - Buttons joined into one control: use [ButtonGroup](../ButtonGroup/README.md) instead.
 
-## Usage
+## How to use
 
 - Use a larger gap between groups and a smaller one inside them, such as `gap={6}` between fields and `gap={2}` between buttons.
 - Set `wrap` on a row that may not fit on narrow screens. `direction="row" wrap` is the cluster (or inline) layout: tags, filters or buttons side by side, wrapping onto more lines as the space runs out, the same gap across and down.

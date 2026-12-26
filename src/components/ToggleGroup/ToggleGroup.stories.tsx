@@ -21,6 +21,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** Any number can be on at once. */
 export const Multiple: Story = {
   args: {
     'aria-label': 'Text style', selectionMode: 'multiple', defaultValue: ['bold', 'underline'],
@@ -32,6 +33,7 @@ export const Multiple: Story = {
   },
 };
 
+/** Words instead of icons, with a gap between them. One is always on. */
 export const WithLabels: Story = {
   args: {
     'aria-label': 'View', required: true, defaultValue: ['week'], attached: false, variant: 'ghost', size: 'sm',
@@ -43,8 +45,10 @@ export const WithLabels: Story = {
   },
 };
 
+/** It can't be used now. */
 export const Disabled: Story = { args: { disabled: true } };
 
+/** Text that's longer than there's room for. */
 export const LongLabels: Story = {
   args: {
     children: [
@@ -68,6 +72,7 @@ export const Variants: Story = {
 /** Vertical: stacked, for a side panel; the arrow keys move up and down. */
 export const Vertical: Story = { args: { orientation: 'vertical' } };
 
+/** Every size, side by side. */
 export const Sizes: Story = {
   render: (args) => <div className="flex flex-col gap-3 items-start">
     {(['sm', 'md', 'lg'] as const).map((size) => <ToggleGroup key={size} {...args} size={size} aria-label={`Text alignment, ${size}`} />)}

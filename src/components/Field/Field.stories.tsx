@@ -19,12 +19,18 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 // The error takes the hint's place, and says again what the hint asked for.
+/** The error takes the hint's place and is read out with the field. */
 export const WithError: Story = { name: 'With an error', args: { hint: 'Like name@example.com', error: 'Enter an email address like name@example.com' } };
+/** A warning doesn't stop people from going on. */
 export const WithWarning: Story = { name: 'With a warning', args: { label: 'Project name', hint: undefined, required: false, warning: 'A project with this name was archived last year' }, render: (args) => <Field {...args}><Input defaultValue="Atlas" /></Field> };
+/** Shows while your server checks the value. */
 export const Checking: Story = { args: { label: 'Username', hint: 'Letters, numbers and dashes', required: false, checking: 'Checking the name…' }, render: (args) => <Field {...args}><Input defaultValue="ada-l" /></Field> };
+/** Mark the few optional fields when most are required. */
 export const Optional: Story = { args: { label: 'Company', hint: undefined, required: false, optional: true }, render: (args) => <Field {...args}><Input autoComplete="organization" /></Field> };
+/** It can't be used now. */
 export const Disabled: Story = { args: { disabled: true } };
 
+/** Field works with every form control, not only Input. */
 export const OtherControls: Story = {
   name: 'Other controls',
   render: () => <div className="flex flex-col gap-4">
@@ -33,6 +39,7 @@ export const OtherControls: Story = {
   </div>,
 };
 
+/** `group` gives a set of checkboxes or radios one label. */
 export const Group: Story = {
   name: 'Group of checkboxes or radios',
   render: () => <div className="flex flex-col gap-4">
@@ -45,6 +52,7 @@ export const Group: Story = {
   </div>,
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     label: 'The email address we should send every receipt and invoice to',
@@ -54,6 +62,7 @@ export const LongText: Story = {
   decorators: [(Story) => <div className="max-w-60"><Story /></div>],
 };
 
+/** The label beside the control, for a page of settings. */
 export const Horizontal: Story = {
   name: 'Horizontal (a settings form)',
   render: () => <div className="flex flex-col gap-4">

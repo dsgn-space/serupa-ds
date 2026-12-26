@@ -20,13 +20,19 @@ export const Sizes: Story = {
     {(['sm', 'md', 'lg'] as const).map((s) => <SearchInput key={s} {...args} aria-label={'Search projects, ' + s} size={s} />)}
   </div>,
 };
+/** With text, a button clears it. */
 export const WithText: Story = { args: { defaultValue: 'Atlas' } };
+/** A spinner shows while the results come. */
 export const Loading: Story = { args: { defaultValue: 'Atl', loading: true } };
+/** The red edge goes with an error message from Field. */
 export const Invalid: Story = { args: { defaultValue: 'Atlas!!', invalid: true } };
 // Disabled and read-only: the clear button hides, since the text can't change.
+/** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { defaultValue: 'Atlas', disabled: true } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { name: 'Read-only', args: { defaultValue: 'Atlas', readOnly: true } };
 const PROJECTS = ['Atlas', 'Borealis', 'Cascade', 'Delta', 'Ember'];
+/** Narrows a list as people type. */
 export const Filtering: Story = {
   render: function Render() {
     const [q, setQ] = React.useState('');
@@ -38,6 +44,7 @@ export const Filtering: Story = {
   },
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => (
     <div style={{ width: 200 }}>

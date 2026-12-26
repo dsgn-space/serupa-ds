@@ -14,11 +14,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** Names a link that shows only an icon. */
 export const IconLabel: Story = {
   render: () => <a href="#" className="inline-flex text-fg"><Icon name="settings" /><VisuallyHidden>Settings</VisuallyHidden></a>,
 };
 
 // The content it skips to is the example's own (useId), so the link stays inside it wherever it's shown.
+/** Hidden until it has the focus. */
 export const SkipLink: Story = {
   render: function Render() {
     const content = React.useId();

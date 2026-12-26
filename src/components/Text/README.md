@@ -29,7 +29,7 @@ import { Text } from '@diki-stwn/serupa-ds';
 - A form control's help or error message: use `hint` and `error` on [Field](../Field/README.md), which wire it to the control for screen readers.
 - A keyboard key or shortcut: use [Kbd](../Kbd/README.md) instead.
 
-## Usage
+## How to use
 
 - Leave `size`, `tone` and `weight` out unless you need them, so the text follows its parent.
 - Use `as="span"` inside other text, and a `p` (the default) for paragraphs.

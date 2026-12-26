@@ -31,7 +31,7 @@ Drawn from the `Default` story.
 1. **Button** (`.srp-contextual-help__button`): a small round "?" (or "i" with variant info) beside the term it explains.
 2. **Panel** (`.srp-contextual-help`): the non-modal dialog the button opens, with an optional title, text and links.
 
-## Usage
+## How to use
 
 - **Variants:** `help` (default) shows a "?" for how something works; `info` shows an "i" in the info color for facts about a value.
 - **Name:** the button is "Help" or "Information" by default (`labels.contextualHelp`, `labels.contextualInfo`). When a page has more than one, give each a `label` that names its topic ("Help: tax ID").

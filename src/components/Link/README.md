@@ -35,7 +35,7 @@ Drawn from the `External` story.
 1. **Link** (`.srp-link`): the words that go somewhere.
 2. **External icon** (`.srp-link__icon`): says it opens another site or a new tab, also in words for screen readers.
 
-## Usage
+## How to use
 
 - Keep the default underline in body text; use `underline="hover"` only where the place already says it's a link. Don't combine it with `tone="neutral"`: that link looks like plain text until it's hovered, so Link warns in the console.
 - Use `tone="neutral"` in muted small print, such as terms under a form, so the link takes the text's color.

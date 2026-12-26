@@ -21,12 +21,19 @@ export const Sizes: Story = {
     {(['sm', 'md', 'lg'] as const).map((s) => <SegmentedControl key={s} {...args} aria-label={'Period, ' + s} size={s} />)}
   </div>,
 };
+/** An icon beside each label. */
 export const WithIcons: Story = { args: { 'aria-label': 'View', defaultValue: 'list', options: [{ value: 'list', icon: 'list', label: 'List' }, { value: 'board', icon: 'view_kanban', label: 'Board' }, { value: 'calendar', icon: 'calendar_month', label: 'Calendar' }] } };
+/** Only icons, each with a name for screen readers. */
 export const IconOnly: Story = { args: { 'aria-label': 'Text alignment', size: 'sm', defaultValue: 'left', options: [{ value: 'left', icon: 'format_align_left', 'aria-label': 'Left' }, { value: 'center', icon: 'format_align_center', 'aria-label': 'Center' }, { value: 'right', icon: 'format_align_right', 'aria-label': 'Right' }] } };
+/** The segments share the whole width. */
 export const FullWidth: Story = { args: { fullWidth: true }, decorators: [(Story) => <div className="max-w-sm"><Story /></div>] };
+/** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { args: { readOnly: true } };
+/** The red edge goes with an error message from Field. */
 export const Invalid: Story = { render: (args) => <Field label="Period" required error="Choose the period to report on"><SegmentedControl {...args} /></Field> };
+/** Text that's longer than there's room for. */
 export const LongLabels: Story = {
   args: { 'aria-label': 'Report', defaultValue: 'long', options: [{ value: 'long', label: 'Donaudampfschifffahrtsgesellschaftskapitänskajüte' }, { value: 'wrap', label: 'Quarterly revenue by region and product line' }, { value: 'short', label: 'Day' }] },
   decorators: [(Story) => <div className="max-w-3xs"><Story /></div>],

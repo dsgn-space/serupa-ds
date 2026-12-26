@@ -17,6 +17,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** With a label and a hint from Field. */
 export const Default: Story = {
   render: (args) => (
     <Field label="Time zone" hint="Meetings and reminders use it.">
@@ -26,10 +27,12 @@ export const Default: Story = {
 };
 
 // A few zones only, such as where a team works, in Indonesian.
+/** Only the zones you list, such as where a team works. */
 export const SomeZones: Story = {
   args: { zones: ['Asia/Jakarta', 'Asia/Makassar', 'Asia/Jayapura', 'Asia/Singapore', 'Europe/Amsterdam'], locale: 'id-ID', defaultValue: 'Asia/Makassar' },
 };
 
+/** You keep the value in state, and can change it from outside. */
 export const Controlled: Story = {
   render: function Render(args) {
     const [zone, setZone] = React.useState<string | null>('America/New_York');
@@ -45,6 +48,7 @@ export const Controlled: Story = {
 const ZONES = ['Asia/Jakarta', 'Asia/Tokyo', 'Europe/Berlin', 'America/New_York'];
 const Col = ({ children }: { children: React.ReactNode }) => <div className="flex flex-col gap-3">{children}</div>;
 
+/** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {
   render: (args) => <Col>
     <TimeZonePicker {...args} aria-label="Small" size="sm" zones={ZONES} defaultValue="Asia/Tokyo" />
@@ -54,6 +58,7 @@ export const Sizes: Story = {
 };
 
 // Invalid, disabled, read-only and loading, as Combobox shows them.
+/** Invalid, disabled and read-only. */
 export const States: Story = {
   render: (args) => <Col>
     <TimeZonePicker {...args} aria-label="Invalid" zones={ZONES} defaultValue="Europe/Berlin" invalid />
@@ -64,6 +69,7 @@ export const States: Story = {
 };
 
 // The stress story (G14): a narrow field, a long city and a long zone name.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { zones: ['America/Argentina/ComodRivadavia', 'America/North_Dakota/New_Salem', 'Pacific/Port_Moresby'], defaultValue: 'America/North_Dakota/New_Salem' },
   decorators: [(Story) => <div style={{ width: 200 }}><Story /></div>],

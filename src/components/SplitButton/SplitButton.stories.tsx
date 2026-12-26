@@ -28,6 +28,7 @@ export const Default: Story = {
     <SplitButton {...args} variant="outline" menuLabel="More share options">Share</SplitButton>
   </div>,
 };
+/** Every size, side by side. */
 export const Sizes: Story = {
   render: (args) => <div className="flex flex-wrap items-center gap-4">
     <SplitButton {...args} size="sm" menuLabel="More save options">Save</SplitButton>
@@ -37,6 +38,7 @@ export const Sizes: Story = {
 };
 /** The menu open, under the arrow. */
 export const Open: Story = { args: { defaultOpen: true }, decorators: [(Story) => <div data-room-for-overlay="" style={{ minHeight: 200 }}><Story /></div>] };
+/** Loading, disabled and destructive. */
 export const States: Story = {
   render: (args) => <div className="flex flex-wrap gap-4">
     <SplitButton {...args} loading>Publishing</SplitButton>
@@ -45,6 +47,7 @@ export const States: Story = {
   </div>,
 };
 // The stress story (G14): long words, long labels, more items than fit; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = { args: { children: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung and a label long enough to wrap twice in a narrow column' }, decorators: [(Story) => <div className="max-w-2xs"><Story /></div>] };
 /** Do: ways of doing the main action in the menu. */
 export const DoVariations: Story = {

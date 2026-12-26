@@ -37,7 +37,7 @@ Drawn from the `Month` story.
 5. **Event** (`.srp-event-calendar__event`): a button with the event's time and title, and a bar of its tone at its start.
 6. **More** (`.srp-event-calendar__more`): "+N more", which opens the rest of the day's events.
 
-## Usage
+## How to use
 
 - Pass the events of the shown month (more is fine: the rest aren't drawn, and the days of the months before and after show only their dates). Use `onMonthChange` to load each month as people move.
 - `start` and `end` take a Date or an ISO string. A plain `"2025-03-12"` is that whole day, wherever the browser is. An event that runs over several days shows on each of them.

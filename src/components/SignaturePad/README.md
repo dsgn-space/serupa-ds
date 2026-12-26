@@ -35,7 +35,7 @@ Drawn from the `Playground` story.
 3. **Box** (`.srp-signature-pad__box`): an outlined surface with a line near its foot; the strokes, or the typed name, sit on the line.
 4. **Actions** (`.srp-signature-pad__actions`): Undo (the last stroke) and Clear (every stroke), while drawing.
 
-## Usage
+## How to use
 
 - Name it: a [Field](../Field/README.md) label ("Sign to accept the terms") or `aria-label`. In a Field, its hint and error describe it.
 - Keep Type: it's how people who can't draw with a pointer sign (WCAG 2.5.7 Dragging movements, 2.1.1 Keyboard), and some people prefer it. Treat a typed name as a signature as much as a drawing.

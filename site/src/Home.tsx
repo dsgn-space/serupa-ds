@@ -87,8 +87,8 @@ export function Home() {
       </div>
     </Box>
 
-    <Box name="language" title={say('Localization')} text={say('Words, dates and reading direction change together. {count} languages are included.', { count: languages().length })} field={{ brand: 'rose', seed: 4 }}
-      control={<Choices label={say('Localization')} value={language} onChange={(id) => speak(id, settings)} options={siteLanguages.map(({ id, name }) => ({ value: id, lang: id, label: name }))} />}>
+    <Box name="language" title={say('Language')} text={say('Words, dates and reading direction change together. {count} languages are included.', { count: languages().length })} field={{ brand: 'rose', seed: 4 }}
+      control={<Choices label={say('Language')} value={language} onChange={(id) => speak(id, settings)} options={siteLanguages.map(({ id, name }) => ({ value: id, lang: id, label: name }))} />}>
       <div className="site-world">
         <Hello language={language} brand={brand} />
         <div className="site-world__calendar" data-brand={brand}><Calendar key={pageLanguage().id} defaultValue={new Date(2026, 11, 22)} defaultMonth={new Date(2026, 11, 22)} /></div>

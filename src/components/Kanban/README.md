@@ -41,7 +41,7 @@ Drawn from the `Default` story.
 5. **Handle** (`.srp-kanban__handle`): picks the card up, by pointer or keyboard.
 6. **Move to…** (`.srp-kanban__menu`): moves the card to another column without dragging.
 
-## Usage
+## How to use
 
 - `columns` is controlled: apply the new columns from `onMove`, which also gives the move (`item`, `from` and `to`, each a column id and index) for saving.
 - `getLabel` names each card in words; it's read on its buttons and in every announcement, so keep it short and unique on the board ("Fix login", not "Task").
@@ -50,19 +50,14 @@ Drawn from the `Default` story.
 - `limit` warns, it doesn't block: a column past its limit says "Over limit", and cards can still move in. Refuse a move in `onMove` if your process needs that.
 - Name the board with `aria-label` ("Sprint 42"). Set `headingLevel` to fit the page's outline (3 by default).
 
-### Do and don't
-
-- **Do:** Give each card a short, unique name with `getLabel` ("Fix login"): it's read on its buttons and in every announcement. (`Default`)
-- **Don't:** Give cards the same name ("Task"): screen reader users can't tell which one moved. (`DontVagueCards`)
-
-## Behavior
+### Behavior
 
 - **Pointer:** press the handle and move; the card lifts above the board and follows the pointer, a dashed slot shows where it will land, and the other cards make room. The card being moved carries the focus ring around the whole card. Near the board's edge the board scrolls sideways, and near a column's top or bottom the column scrolls. With `dragFrom="item"`, a press anywhere on the card takes it, except on its buttons, links and fields; a click still moves nothing. A finger holds the card for a moment until it lifts, then drags; a swipe scrolls as usual. Let go to drop, or let the drag be canceled (a pointer cancel) to put it back.
 - **Keyboard:** Tab to a handle, Space or Enter picks the card up. Up and Down move it within its column, Left and Right to the column before or after in reading order (mirrored right to left), Home and End to the top and bottom. Space or Enter drops it, and so does leaving it, with Tab or a click elsewhere: it stays where it stands. Escape puts it back. Focus stays on the card's handle as it moves.
 - **Move to…:** each card's menu lists the other columns; picking one puts the card at the end of that column and keeps focus on it. It's the way to move a card with one tap or click (WCAG 2.5.7).
 - A narrow board scrolls sideways in its own box, so the page doesn't. While nothing in it takes focus (disabled, loading, or no cards yet), the board itself is a Tab stop, so the keyboard can scroll it too.
 
-### Loading and failed
+#### Loading and failed
 
 - **Loading:** set `loading` and pass the columns you know with no cards yet. Each column keeps its title and shows two placeholder cards with no count, and the board is `aria-busy`, so nothing below it moves when the cards arrive. Name the wait in `loadingLabel` ("Loading tasks"): a screen reader hears it once, after the loader's delay, so a quick load says nothing. When you refresh cards already shown, keep them in and set `busy`: they stay until the new ones arrive.
 - **Failed:** in place of the board, a danger [Alert](../Alert/README.md) that says what didn't load and offers Retry in `actions`. It's `role="alert"`, so the failure is heard as it appears. On Retry, go back to loading.
@@ -73,6 +68,11 @@ type Task = { id: string; title: string };
   : <Kanban aria-label="Sprint 42" dragFrom="item" columns={state === 'loading' ? STAGES : columns} loading={state === 'loading'} loadingLabel="Loading tasks"
       getKey={(t: Task) => t.id} getLabel={(t: Task) => t.title} renderCard={(t: Task) => t.title} onMove={setColumns} />}
 ```
+
+### Do and don't
+
+- **Do:** Give each card a short, unique name with `getLabel` ("Fix login"): it's read on its buttons and in every announcement. (`Default`)
+- **Don't:** Give cards the same name ("Task"): screen reader users can't tell which one moved. (`DontVagueCards`)
 
 ## Accessibility
 

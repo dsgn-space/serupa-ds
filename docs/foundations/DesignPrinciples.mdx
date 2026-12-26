@@ -1,12 +1,5 @@
-import { Meta, Source } from '@storybook/addon-docs/blocks';
-import { DoDontExample } from '../doDont';
+import { Meta } from '@storybook/addon-docs/blocks';
 import { PrinciplePicture } from '../illustrations';
-import { Badge } from '../../src/components/Badge/Badge';
-import { Button } from '../../src/components/Button/Button';
-import { EmptyState } from '../../src/components/EmptyState/EmptyState';
-import { Field } from '../../src/components/Field/Field';
-import { Input } from '../../src/components/Input/Input';
-import { Select } from '../../src/components/Select/Select';
 
 <Meta title="Foundations/Design principles" />
 
@@ -14,109 +7,43 @@ import { Select } from '../../src/components/Select/Select';
 
 Four principles guide how Serupa's components, tokens and docs are made, and how the screens built with them should behave. Use them to decide cases a guide doesn't cover, and to settle design reviews.
 
-They are for weighing choices, not a checklist to tick. Each one gives the idea, then what it means in practice. When they conflict, accessibility comes first.
+They are for weighing choices, not a checklist to tick. When they conflict, accessibility comes first.
+
+<div className="sb-principles">
+<section>
 
 ## Purpose
 
-Give everything a reason to exist.
+Give everything a reason to exist. Know what people came to do, and let everything on the screen serve that.
 
 <PrinciplePicture name="Purpose" />
 
-Know what people came to do, and let everything on the screen serve that.
-
-**In practice**
-
-- Start from who the screen is for and what they came to do. One primary action per view.
-- Open on the task or the content, not on a welcome screen, a tour or a banner.
-- Use plain words, and name each action for what it does: "Delete project", not "OK". See [Content and voice](?path=/docs/foundations-content-and-voice--docs).
-
-<DoDontExample
-  doText="Make one action primary."
-  doExample={<div style={{ display: 'flex', gap: 8 }}><Button variant="outline">Cancel</Button><Button variant="secondary">Preview</Button><Button>Publish</Button></div>}
-  dontText="Make every action primary."
-  dontExample={<div style={{ display: 'flex', gap: 8 }}><Button>Cancel</Button><Button>Preview</Button><Button>Publish</Button></div>}
-/>
-
-<DoDontExample
-  doText="Name buttons after their action."
-  doExample={<div style={{ display: 'flex', gap: 8 }}><Button variant="outline">Keep project</Button><Button destructive>Delete project</Button></div>}
-  dontText="Use Yes and No."
-  dontExample={<div style={{ display: 'flex', gap: 8 }}><Button variant="outline">No</Button><Button destructive>Yes</Button></div>}
-/>
+</section>
+<section>
 
 ## Familiarity
 
-Build on what people already know.
+Build on what people already know. Use familiar patterns, and solve the same problem the same way everywhere.
 
 <PrinciplePicture name="Familiarity" />
 
-Use familiar patterns, and solve the same problem the same way everywhere.
-
-**In practice**
-
-- Native elements first: `<select>`, `<dialog>`, `<input>` bring the phone's picker, autofill and screen-reader support.
-- × closes, Escape cancels, Mod+Z undoes, the main action comes last.
-- Components use tokens, never raw values; similar components share sizes, states, keys and words.
-- A disabled control says why, and a change on screen is announced to screen readers.
-
-<DoDontExample
-  doText="Style the native control."
-  doExample={<div style={{ inlineSize: 260 }}><Field label="Country"><Select options={['Indonesia', 'Malaysia', 'Singapore']} /></Field></div>}
-  dontText="Rebuild a native control with `div` elements."
-  dontExample={<Source language="tsx" dark={false} code={'<div className="dropdown" onClick={toggle}>\n  {open && options.map((o) => (\n    <div onClick={() => pick(o)}>{o}</div>\n  ))}\n</div>'} />}
-/>
+</section>
+<section>
 
 ## Inclusion
 
-Design for everyone from the start.
+Design for everyone from the start. People use different devices, inputs and abilities. Treat accessibility as a requirement, not an afterthought.
 
 <PrinciplePicture name="Inclusion" />
 
-People use different devices, inputs and abilities. Treat accessibility as a requirement, not an afterthought.
-
-**In practice**
-
-- WCAG 2.2 AA in every theme, checked by tests. When principles conflict, accessibility comes first.
-- Color is never the only signal: a status has a word, a chart series has a shape.
-- Targets are at least 24px, and 44px on touch screens. Nothing appears only on hover.
-- State people expect to keep survives a reload. See [Keeping state](?path=/docs/patterns-page-shell--docs#keeping-state).
-- Ship only what the page needs: no runtime dependencies beyond React, and a size budget for every component.
-
-<DoDontExample
-  doText="Pair the color with a word."
-  doExample={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>Invoice 1042 <Badge tone="danger" dot>Overdue</Badge></span>}
-  dontText="Rely on color alone."
-  dontExample={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>Invoice 1042 <span aria-hidden="true" style={{ display: 'inline-block', inlineSize: 8, blockSize: 8, borderRadius: 4, background: 'var(--danger)' }} /></span>}
-/>
+</section>
+<section>
 
 ## Craft
 
-Care about every detail.
+Care about every detail. People may never name the details, but they feel them.
 
 <PrinciplePicture name="Craft" />
 
-People may never name the details, but they feel them. Let every detail add delight, never distraction.
-
-**In practice**
-
-- Each component covers rest, hover, focus, pressed, invalid, read-only, disabled, loading and empty, at every size and in every theme.
-- Sizes line up across components, corners nest, numbers don't jump, and motion is short and stops for `prefers-reduced-motion`.
-- Changes follow semantic versioning, with migration notes for anything that breaks.
-
-<DoDontExample
-  doText="Say how to fix the error."
-  doExample={<div style={{ inlineSize: 260 }}><Field label="Email" error="Enter an email with an @, like ana@example.com."><Input type="email" defaultValue="ana.example.com" /></Field></div>}
-  dontText="Only say that something is wrong."
-  dontExample={<div style={{ inlineSize: 260 }}><Field label="Email" error="Invalid input."><Input type="email" defaultValue="ana.example.com" /></Field></div>}
-/>
-
-<DoDontExample
-  doText="Give an empty screen a way forward."
-  doExample={<EmptyState size="sm" icon="folder_open" title="No projects yet" description="Projects keep a team's files and tasks together." actions={<Button size="sm">Create a project</Button>} />}
-  dontText="Celebrate routine actions."
-  dontExample={<Source language="tsx" dark={false} code={"onSave={() => {\n  launchConfetti(); // on every save\n  toast('Woohoo! You did it!');\n}}"} />}
-/>
-
-## Influences
-
-These principles draw on Apple's Human Interface Guidelines, Dieter Rams' ten principles for good design, Jakob Nielsen's usability heuristics, the Gestalt principles, the Laws of UX, Microsoft's inclusive design, and the design principles of Shopify Polaris, IBM Carbon, Atlassian, Google Material and Vercel Geist.
+</section>
+</div>

@@ -23,7 +23,7 @@ import { RelativeTime } from "@diki-stwn/serupa-ds";
 - Dates people compare or act on, such as a due date in a table or a receipt: show the date itself.
 - Times more than a few months away, where "last year" is too vague: show the date. RelativeTime does this itself after a week (`absoluteAfter`).
 
-## Usage
+## How to use
 
 - Pass `date` as a `Date`, a timestamp in ms or an ISO string. Strings without a time zone (`"2026-10-24 09:30"`) are read in the browser's time zone, so prefer ISO strings with `Z` or an offset.
 - A day on its own, `"2026-10-24"` (a date column, `<input type="date">`), is that day on the reader's calendar and is counted in days or more: "today", "yesterday", "in 3 days". Its tooltip is the date alone, and its `datetime` the day itself.
@@ -32,16 +32,16 @@ import { RelativeTime } from "@diki-stwn/serupa-ds";
 - More than 7 days away, ago or ahead, it shows the date instead of words: "Oct 24, 2026" rather than "340 days ago". Set `absoluteAfter` to another number of days, or `false` to keep the words however far, and `absoluteFormat` to write the date another way.
 - An invalid `date` shows nothing; in development it warns once in the console.
 
-### Do and don't
-
-- **Do:** Use `numeric="always"` where elapsed time matters more than the calendar, such as in logs ("1 day ago"). (`DoNumericInLogs`)
-- **Don't:** Use calendar words in a log: "yesterday" says less about how long ago it was. (`DontCalendarWordsInLogs`)
-
-## Behavior
+### Behavior
 
 - Under 45 seconds it says "now", then minutes (under 45), hours (under 22), days (under 26), months (under 11) and years, rounded.
 - Every RelativeTime on the page updates on one shared clock every 15 seconds, and at once when the tab comes back into view. The clock stops when none is mounted.
 - Rendered on the server, it shows the server's words at the time of the request (one moment for every RelativeTime rendered in the same second), hydrates without a mismatch, and switches to the browser's clock straight after.
+
+### Do and don't
+
+- **Do:** Use `numeric="always"` where elapsed time matters more than the calendar, such as in logs ("1 day ago"). (`DoNumericInLogs`)
+- **Don't:** Use calendar words in a log: "yesterday" says less about how long ago it was. (`DontCalendarWordsInLogs`)
 
 ## Accessibility
 

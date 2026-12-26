@@ -13,12 +13,19 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** Nothing here yet. */
 export const Empty: Story = {};
+/** A search that found nothing. */
 export const Search: Story = { args: { name: 'search' } };
+/** Something went wrong. */
 export const ErrorPicture: Story = { name: 'Error', args: { name: 'error' } };
+/** There's no connection. */
 export const Offline: Story = { args: { name: 'offline' } };
+/** People aren't allowed to see this. */
 export const NoAccess: Story = { args: { name: 'no-access' } };
+/** Something is done. */
 export const Success: Story = { args: { name: 'success' } };
+/** Every size, side by side. */
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-end gap-6">
@@ -28,6 +35,7 @@ export const Sizes: Story = {
     </div>
   ),
 };
+/** In place of an EmptyState's icon. */
 export const InEmptyState: Story = {
   render: () => (
     <EmptyState
@@ -39,6 +47,7 @@ export const InEmptyState: Story = {
   ),
 };
 // The stress story (G14): a long label on a small picture. The label isn't drawn, so the picture must not change.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = { args: { size: 'sm', label: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung: nothing here yet, and a label long enough to wrap twice' } };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

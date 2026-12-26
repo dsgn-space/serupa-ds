@@ -24,6 +24,7 @@ export const Weights: Story = {
   render: () => <div className="flex items-center gap-4">{(['regular', 'semibold', 'bold'] as const).map((w) => <Icon key={w} name="settings" size="lg" weight={w} />)}</div>,
 };
 
+/** An icon takes the color of the text around it. */
 export const Color: Story = {
   render: () => <div className="flex gap-4 text-2xl">
     <span className="text-fg"><Icon name="info" /></span>
@@ -33,6 +34,7 @@ export const Color: Story = {
   </div>,
 };
 
+/** The ones most apps need. */
 export const CommonIcons: Story = {
   name: 'Common icons',
   render: () => <div className="grid grid-cols-3 sm:grid-cols-6 gap-4">

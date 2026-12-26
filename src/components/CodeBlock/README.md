@@ -31,7 +31,7 @@ Drawn from the `LineNumbers` story.
 4. **Code** (`.srp-code-block__pre`): the code, which scrolls sideways when it's wider than the box.
 5. **Line** (`.srp-code-block__line`): one line, with its number before it; a marked line (`.srp-code-block__line--marked`) has a tint and a bar at its start.
 
-## Usage
+## How to use
 
 - Give it a `title` when the code is a file ("SignIn.tsx") or a step ("Install"). Without one, the `language` shows in the header.
 - Mark the lines a step is about with `highlight`, rather than leaving people to find what changed.

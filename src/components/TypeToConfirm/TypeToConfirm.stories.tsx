@@ -10,12 +10,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** The button works once the name is typed. */
 export const Default: Story = {};
+/** Say what will be lost. */
 export const WithHint: Story = { args: { hint: 'This deletes its issues, pull requests and releases. It can’t be undone.' } };
 // An action that takes a while: the button shows loading until the promise settles.
+/** The button waits until the action is done. */
 export const Slow: Story = { args: { onConfirm: () => new Promise((r) => setTimeout(r, 1500)) } };
+/** It can't be used now. */
 export const Disabled: Story = { args: { disabled: true } };
 // The stress story (G14): a long phrase with no spaces and a long button label; the phrase breaks anywhere.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     phrase: 'donaudampfschifffahrtsgesellschaftskapitaenswitwenrentenversicherung/production-eu-west',

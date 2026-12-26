@@ -33,6 +33,7 @@ import { Popover, Button, Field, IconButton, Input } from '@diki-stwn/serupa-ds'
 - A short hint: use [Tooltip](../Tooltip/README.md) instead.
 - A list of actions: use [Menu](../Menu/README.md) instead.
 - Something people must finish or dismiss before going on: use [Dialog](../Dialog/README.md) instead.
+- A warning: a click elsewhere closes a popover, so people can miss it. Use an [Alert](../Alert/README.md) in the page, or a Dialog with `alert` when people must answer.
 
 ## Anatomy
 
@@ -41,7 +42,7 @@ Drawn from the `Playground` story, opened.
 1. **Title** (`.srp-popover__title`): an optional heading that names the popover.
 2. **Body** (`.srp-popover__body`): its content.
 
-## Usage
+## How to use
 
 - The trigger is one element that passes its ref and props on to a DOM element: a Button, IconButton or link, or your own component written with `React.forwardRef` (or the `ref` prop in React 19) that spreads what it gets. A text, several elements or a Fragment throws an error that names the component, and a trigger that drops its ref warns once in the console ("Serupa: Popover's trigger doesn't forward its ref to an element.").
 - Keep it small: a few fields or a short paragraph. If it needs scrolling, use a [Drawer](../Drawer/README.md) or a [Dialog](../Dialog/README.md).
@@ -50,7 +51,6 @@ Drawn from the `Playground` story, opened.
 - Use the function form of `children` to close it from a Done, Cancel or submit button.
 - When it holds only text, set `initialFocus="panel"`: there's no control inside to focus.
 - Show one at a time, and never open a popover from inside another: a chain of them is hard to follow and to close. For a second level of choices, use a [Menu](../Menu/README.md)'s `MenuSub`, or move the task into a [Dialog](../Dialog/README.md).
-- Don't use a popover for a warning: a click elsewhere closes it, so people can miss it. Use an [Alert](../Alert/README.md) in the page, or a Dialog with `alert` when people must answer.
 - A click outside closes it, often by accident, so keep what people typed: hold the fields' values in your state, and save or reuse them when it opens again. A Cancel button is the way to throw them away.
 - On a phone, a panel by its button is small to tap and covers what's around it. Set `sheet="mobile"` and under 640px it becomes a sheet along the foot of the screen, the screen's width, as Dialog's `fullScreen="mobile"` fills it; `sheet` makes it one everywhere. For a sheet people pull taller, or one with a backdrop, use a bottom [Drawer](../Drawer/README.md) with `snapPoints`.
 

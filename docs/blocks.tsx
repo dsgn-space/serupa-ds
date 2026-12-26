@@ -1,14 +1,15 @@
 // Building blocks for the Storybook pages. Everything here reads tokens.json, README.md and the component
 // guidelines at build time, so the documentation can't drift from the system.
 import * as React from 'react';
-import { AnchorMdx, CodeOrSourceMdx, DocsContext, HeadersMdx, Markdown, Primary } from '@storybook/addon-docs/blocks';
+import { AnchorMdx, CodeOrSourceMdx, DocsContext, HeadersMdx, Markdown } from '@storybook/addon-docs/blocks';
+import pkg from '../package.json';
 import tokens from '../tokens.json';
 import readme from '../README.md?raw';
 import foundations from './foundations.md?raw';
 import { Icon } from '../src/components/Icon/Icon';
 import { Button } from '../src/components/Button/Button';
-import { SearchInput } from '../src/components/SearchInput/SearchInput';
 import { CopyButton } from '../src/components/CopyButton/CopyButton';
+import { SearchInput } from '../src/components/SearchInput/SearchInput';
 import { Field } from '../src/components/Field/Field';
 import { Select } from '../src/components/Select/Select';
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '../src/components/Table/Table';
@@ -16,19 +17,13 @@ import { customIcons, isIconData } from '../src/icons';
 import type { IconData } from '../src/material/types';
 import { DEFAULT_LABELS, idLabels, type SerupaLabels } from '../src/internal/labels';
 import labelsSource from '../src/internal/labels.ts?raw';
-import { componentStatus } from './generated/status';
-import pkg from '../package.json';
 import chartTokens from '../src/components/Chart/chart.tokens.json';
 import { majorsIn, upcomingMajor, type Major } from './upgrades';
 import { transformsAfter } from '../bin/migrate/transforms.mjs';
 import acr from './acr.json';
-import type { Change } from './changes';
 import { labelWord } from './labelWord';
-import since from './since.json';
-import { sinceText, type Since } from './since';
 import { AnatomyDiagram, parseAnatomy, type Anatomy } from './anatomy';
 import { DoDont, doDontAt } from './doDont';
-import { ComponentBudgets } from './health';
 // What the blocks need from every component folder at once (each one's docs page id, other names, label uses, tokens)
 // is read once by tools/build/registry.mjs, not here: a glob of every README, story file and stylesheet made each
 // page ask a development server for some 650 files.
@@ -97,47 +92,24 @@ function anatomyAt(md: string): (string | Anatomy)[] {
   return [md.slice(0, at + list), anatomy, md.slice(at + list)];
 }
 
-/** A component's guidelines (its README.md), without the title the page already has. */
-/** A component's guide as an agent reads it: a line saying what it is and where it comes from, then the README as it
- *  is, so an agent pasted it knows the import, the props and the accessibility rules without a link it can't open. */
-export function forAgent(name: string, source: string): string {
-  return `<!-- ${pkg.name} ${pkg.version}: the ${name} component's usage guide. Import it with: import { ${name} } from "${pkg.name}"; -->\n\n${source.trim()}\n`;
+/** Part of a guide: its text, with the anatomy diagram and the Do and don't pairs drawn where it writes them. */
+function GuideText({ children, slugify }: { children: string; slugify: Slugify }) {
+  return anatomyAt(children).flatMap((part) => (typeof part === 'string' ? doDontAt(part) : [part])).map((part, i) => (typeof part === 'string'
+    ? <DocMarkdown key={i} slugify={slugify}>{relink(part)}</DocMarkdown>
+    : Array.isArray(part) ? <DoDont key={i} pairs={part.map((p) => ({ do: { ...p.do, text: relink(p.do.text) }, dont: { ...p.dont, text: relink(p.dont.text) } }))} />
+    : <AnatomyDiagram key={i} {...part} />));
 }
 
+/** A component's guidelines (its README.md), without the title the page already has. The site draws them its own way
+ *  (site/src/Guide.tsx), which its docs context brings. */
 export function Guide({ source }: { source: string }) {
-  const name = /^# (\w+)/.exec(source)?.[1];
   const slugify = useSlugify();
-  // The site's Title already prints the since line under the page name (its docs context carries the props, which
-  // Storybook's doesn't), so the guide leaves it out there rather than say it twice.
-  const sinceInTitle = Array.isArray((React.useContext(DocsContext) as { docs?: unknown }).docs);
-  // On the site, what the component is comes first, right under the title, then the example: the guide's lead (its
-  // text up to the first code block) is drawn above the first story, which the page's own Primary leaves out there.
-  // Storybook keeps its own order (the .mdx page's), the example first.
-  const body = source.replace(/^# .*\n+/, '');
-  const fence = sinceInTitle ? body.search(/^```/m) : -1, head = body.search(/^## /m);
-  const cut = fence > 0 && (head < 0 || fence < head) ? fence : 0;
-  return <>
-    {cut ? <DocMarkdown slugify={slugify}>{relink(body.slice(0, cut))}</DocMarkdown> : null}
-    {cut ? <Primary placed /> : null}
-    {name && <div className="sb-copy-guide" data-print="hide">
-      <CopyButton value={() => forAgent(name, source)} size="sm">Copy for AI</CopyButton>
-      <span>The whole guide as Markdown, to paste into a coding agent.</span>
-    </div>}
-    {name && componentStatus[name] && <ComponentStatus status={componentStatus[name]} />}
-    {name && !sinceInTitle && <ComponentSince name={name} />}
-    {anatomyAt(body.slice(cut)).flatMap((part) => (typeof part === 'string' ? doDontAt(part) : [part])).map((part, i) => (typeof part === 'string'
-      ? <DocMarkdown key={i} slugify={slugify}>{relink(part)}</DocMarkdown>
-      : Array.isArray(part) ? <DoDont key={i} pairs={part.map((p) => ({ do: { ...p.do, text: relink(p.do.text) }, dont: { ...p.dont, text: relink(p.dont.text) } }))} />
-      : <AnatomyDiagram key={i} {...part} />))}
-    {name && <TestedBehavior name={name} />}
-    {name && <ComponentBudgets name={name} />}
-    {name && <ComponentChanges name={name} />}
-  </>;
+  const OnSite = (React.useContext(DocsContext) as { guide?: React.ComponentType<{ source: string; Text: typeof GuideText; slugify: Slugify }> }).guide;
+  return OnSite ? <OnSite source={source} Text={GuideText} slugify={slugify} /> : <GuideText slugify={slugify}>{source.replace(/^# .*\n+/, '')}</GuideText>;
 }
 
-/** Data a block loads when it's drawn, not with every page: the changelog and the tests' names weigh as much as the
- * rest of the docs together, and only the sections at a page's foot and the upgrade guide read them. Null until it
- * arrives. */
+/** Data a block loads when it's drawn, not with every page: the changelog weighs as much as the rest of the docs
+ * together, and only the upgrade guide reads it. Null until it arrives. */
 function useLoaded<T>(load: () => Promise<T>): T | null {
   const [data, setData] = React.useState<T | null>(null);
   React.useEffect(() => {
@@ -147,88 +119,9 @@ function useLoaded<T>(load: () => Promise<T>): T | null {
   }, [load]);
   return data;
 }
-/** A long list folded under a line, drawn when it is first opened: folded, its hundreds of lines still cost a phone
- * the time to draw them. */
-function Folded({ summary, children }: { summary: string; children: () => React.ReactNode }) {
-  const [opened, setOpened] = React.useState(false);
-  return <details onToggle={(e) => { if (e.currentTarget.open) setOpened(true); }}>
-    <summary>{summary}</summary>
-    {opened && children()}
-  </details>;
-}
 const loadChangelog = () => import('../CHANGELOG.md?raw').then((m) => m.default);
-// A component's test names and its changelog entries, one small file a component (tools/build/registry.mjs): its page
-// loads that, not every component's tests and the whole changelog.
-type ComponentExtras = { tests: { group: string; tests: string[] }[]; changes: Change[] };
-const extras = new Map<string, () => Promise<ComponentExtras | null>>();
-const loadExtras = (name: string) => {
-  let load = extras.get(name);
-  if (!load) {
-    load = () => (import(`./generated/component/${name}.json`) as Promise<{ default: ComponentExtras }>).then((m) => m.default, () => null);
-    extras.set(name, load);
-  }
-  return load;
-};
 // Other names, label uses, component tokens and waiting changesets: some 480 KB only a few sections show.
 const loadFacts = () => import('./generated/facts');
-
-/** What changed in a component, release by release (134): the CHANGELOG.md entries that name it, newest first, the
- * latest few open and the rest folded away. */
-export function ComponentChanges({ name }: { name: string }) {
-  const all = useLoaded(loadExtras(name))?.changes ?? [];
-  if (!all.length) return null;
-  const SHOWN = 5;
-  const md = (list: typeof all) => list.map((c) => `- **${c.version}**${c.kind ? ` (${c.kind.toLowerCase()})` : ''}: ${c.text}`).join('\n');
-  return <section className="sb-changes" aria-labelledby={`changes-${name}`}>
-    <h2 id={`changes-${name}`}>Changes</h2>
-    <p>The entries of the <a href="?path=/docs/changelog--docs">changelog</a> that name {name}, newest first.</p>
-    <Markdown>{relink(md(all.slice(0, SHOWN)))}</Markdown>
-    {all.length > SHOWN && <Folded summary={`Earlier changes (${all.length - SHOWN})`}>{() => <Markdown>{relink(md(all.slice(SHOWN)))}</Markdown>}</Folded>}
-  </section>;
-}
-
-// A test name without the backlog ids it carries for the people working on the repository: "(GR44)", "(62)", "(FH1, 180)",
-// "GR55: ".
-const plainName = (t: string) => t.replace(/\s*\((?:[A-Z]{0,3}\d+[a-z]?(?:,\s*)?)+\)/g, '').replace(/^[A-Z]{1,3}\d+: /, '').trim();
-
-/** What a component's tests check (131), by their names, read from its <Name>.test.tsx when the docs are built, so
- * the list is the suite and can't promise more than it runs. Closed by default: it's long, and for the curious. */
-export function TestedBehavior({ name }: { name: string }) {
-  const groups = useLoaded(loadExtras(name))?.tests ?? [];
-  const count = groups.reduce((n, g) => n + g.tests.length, 0);
-  if (!count) return null;
-  return <section className="sb-tested" aria-labelledby={`tested-${name}`}>
-    <h2 id={`tested-${name}`}>What the tests check</h2>
-    <p>{count} {count === 1 ? 'test' : 'tests'} in <code>{name}.test.tsx</code> run in Chromium on every pull request that changes it, and in Firefox and WebKit every night. Besides these, every story is checked with axe in every theme, at 200% text, with wider text spacing and at 320px wide, and compared with its screenshots.</p>
-    <Folded summary="Every test, by name">
-      {() => groups.map((g, i) => <React.Fragment key={i}>
-        {groups.length > 1 && <h3>{plainName(g.group)}</h3>}
-        <ul>{g.tests.map((t, j) => <li key={j}>{plainName(t)}</li>)}</ul>
-      </React.Fragment>)}
-    </Folded>
-  </section>;
-}
-
-// What each status means to someone choosing a component, as README.md's Versioning section says it.
-const STATUS_TEXT = {
-  alpha: 'Still taking shape. Its props and behaviour may change in any release; try it, but pin the version you ship.',
-  beta: 'Ready to use, but its API may still change in a minor release, and the changeset will say how.',
-  deprecated: 'It keeps working until the next major release removes it. Its guide says what to use instead.',
-} as const;
-/** A component's status above its guide, when it isn't stable. */
-export function ComponentStatus({ status }: { status: keyof typeof STATUS_TEXT }) {
-  return <p role="note" className="sb-unstyled" style={{ display: 'flex', gap: 8, alignItems: 'baseline', margin: '16px 0 0', padding: '8px 12px', border: '1px solid var(--border)', borderRadius: 6, font: '14px/20px var(--font-sans)' }}>
-    <strong style={{ textTransform: 'uppercase', fontSize: 12, letterSpacing: '0.04em' }}>{status}</strong>
-    <span>{STATUS_TEXT[status]}</span>
-  </p>;
-}
-
-/** Which release a component arrived in and last changed its API, and the props new in the latest releases (AX6). */
-export function ComponentSince({ name }: { name: string }) {
-  const text = sinceText((since as Record<string, Since>)[name]);
-  if (!text) return null;
-  return <div className="sb-since" style={{ font: '14px/20px var(--font-sans)', color: 'var(--fg-secondary)' }}><Markdown>{text}</Markdown></div>;
-}
 
 const ROOT = readme;
 // True on the docs site, whose build defines it (tools/site/vite.config.mjs); Storybook leaves it undefined.

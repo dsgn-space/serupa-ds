@@ -51,10 +51,6 @@ html, body { background-color: var(--bg); }
    keep the page's width. */
 .sbdocs-content :is(p, ul, ol, blockquote):not(.docs-story *, .sb-unstyled *, td *, th *, li *) { max-inline-size: var(--container-prose); }
 
-/* What the tests check (docs/blocks.tsx TestedBehavior): the list of test names, closed until asked for. */
-.sbdocs-content :is(.sb-tested, .sb-changes) summary { cursor: pointer; font-weight: 600; }
-.sbdocs-content .sb-tested li { margin-block: 4px; }
-
 /* Anatomy diagrams (docs/anatomy.tsx): the story with its parts outlined and numbered. An overlay is drawn from a
    still copy, open and in the page's flow (not fixed, not in the top layer, no motion). */
 .sb-anatomy { margin: 16px 0; padding: 32px 24px; border: 1px solid var(--separator); border-radius: 8px; background: var(--bg-raised); overflow-x: clip; }   /* a box measured a moment before a resize never widens the page */
@@ -122,7 +118,6 @@ html, body { background-color: var(--bg); }
 .sb-wide { overflow-x: auto; }
 :is(.sbdocs-content .sb-wide, .sb-wide--scrolls):has(> table) { margin-block: 16px; }
 .sb-wide > table { margin-block: 0; }
-.sbdocs-content .sb-copy-guide { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); color: var(--fg-secondary); }
 
 /* Reflow (WCAG 1.4.10 on the docs themselves): at 320px, which is a 1280px screen at 400% zoom, a page scrolls
    only up and down. On a narrow screen inline code wraps and breaks anywhere it must (token names, signatures and

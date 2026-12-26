@@ -20,11 +20,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** A list of what to fix. Each line is a link to its field. */
 export const Default: Story = {};
+/** One error still shows as a list of one. */
 export const OneError: Story = { args: { errors: [ERRORS[1]!] } };
+/** Your own title, and a line on what to do. */
 export const WithDescription: Story = { args: { title: 'Check your booking', description: 'Fix these before you send the form again.' } };
 // In a form: each link moves focus to its field and shows the field's label.
 // The fields' ids are the form's own (useId), so the links lead to this form's fields wherever else the summary is shown.
+/** A press on an error moves the focus to its field. */
 export const InAForm: Story = {
   render: function Render(args) {
     const form = React.useId();
@@ -41,6 +45,7 @@ export const InAForm: Story = {
 };
 // Errors from the server by field name: the summary and each Field read them from FormErrors. Typing in a field takes its
 // message away; sending again brings back the ones still wrong.
+/** The errors your server found, by the field's name. */
 export const FromTheServer: Story = {
   args: { errors: undefined },
   render: function Render(args) {
@@ -58,6 +63,7 @@ export const FromTheServer: Story = {
   },
 };
 // The stress story (G14): long words, long messages and many errors; the visual baselines show how it wraps.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     title: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung needs a few more answers',

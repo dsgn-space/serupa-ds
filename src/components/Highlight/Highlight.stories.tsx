@@ -52,6 +52,7 @@ export const InOptions: Story = {
   },
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { query: 'kapitän' },
   render: (args) => (

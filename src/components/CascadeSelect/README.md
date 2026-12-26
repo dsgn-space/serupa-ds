@@ -44,7 +44,7 @@ Drawn from the `Open` story.
 3. **Column** (`.srp-cascade-select__column`): its level's name (`levels`, or "Level 2") over a listbox of options, scrolling on its own past 288px.
 4. **Option** (`.srp-cascade-select__option`): the highlighted one in each column is `accent-subtle`; one with children ends in a chevron, the chosen last step in a check.
 
-## Usage
+## How to use
 
 - Name each level with `levels`: it labels the columns, and people learn the order.
 - Keep each column short enough to scan; sort options the way people look for them (alphabetically for places).
@@ -53,12 +53,7 @@ Drawn from the `Open` story.
 - With `loadOptions`, an option without `children` loads them when opened ("Loading…" meanwhile); a failure says so and how to try again: open that option again. Set `isLeaf` on options that have nothing under them, so they don't show a chevron or ask.
 - A `value` or `defaultValue` with loaded levels (a saved one in an edit form) has its levels loaded right away, one at a time, so the button reads it in words without being opened. Until they arrive, or if a load fails, it shows the values themselves.
 
-### Do and don't
-
-- **Do:** Name each column with `levels`: it labels the columns, and people learn the order. (`Open`)
-- **Don't:** Give every column the same name ("Pilih"): people have to guess what each one holds. (`DontGenericLevels`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -70,6 +65,11 @@ Drawn from the `Open` story.
 | Invalid | `danger` border, and `aria-invalid` |
 | Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; it doesn't open |
 | Loading | "Loading…" in the next column |
+
+### Do and don't
+
+- **Do:** Name each column with `levels`: it labels the columns, and people learn the order. (`Open`)
+- **Don't:** Give every column the same name ("Pilih"): people have to guess what each one holds. (`DontGenericLevels`)
 
 ## Accessibility
 

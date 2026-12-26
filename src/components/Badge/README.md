@@ -53,11 +53,16 @@ Drawn from the `Extras` story.
 2. **Label** (`.srp-badge__label`): the word or number the badge says.
 3. **Remove** (`.srp-badge__remove`): takes the badge away, when it can be removed (a filter, a tag).
 
-## Usage
+## How to use
 
-- Keep labels to one or two words; a badge is not a sentence. A badge is at most as wide as its container, and a longer label ends in an ellipsis; then the full label shows as the badge's `title` on hover (as on Button), unless you pass your own `title` or `aria-label`. Keyboard and touch users can't see a title, so keep labels short enough to fit.
-- Use status tones for status and palette tones for categories. Don't make a category red or green: it reads as a status.
-- Use `subtle` by default and `solid` sparingly: one strong badge per row or card.
+- Keep the label to one or two words. A longer one ends in an ellipsis, and only a mouse can show the rest.
+- Use status tones (`success`, `warning`, `danger`, `info`) for status and palette tones (`teal`, `violet` and the rest) for categories. A red or green category reads as a status.
+- Use `subtle` by default, `solid` for one strong badge per row or card, and `outline` on busy or tinted surfaces.
+- Use `dot` for live states such as "Online". A `dot` with nothing else is an indicator for the corner of an icon or avatar: place it yourself, and switch to `count` once you know how many. It can't be clicked or removed.
+- Add `ping` only to a dot for something happening now, such as "Recording", and turn it off when that ends: motion that lasts more than 5 seconds must be stoppable (WCAG 2.2.2).
+- `count` shows "99+" past `max`, while screen readers hear the real number, and nothing at 0 unless you set `showZero`.
+- `onRemove` adds a × button named "Remove" and the label, for filter chips and tags.
+- Only a badge with `onClick` or `href` reacts to hover and press, so a plain status never looks clickable.
 
 ### Do and don't
 
@@ -65,55 +70,6 @@ Drawn from the `Extras` story.
 - **Don't:** Put a sentence in a badge: it gets cut off, and the full text shows only on hover. (`DontSentence`)
 - **Do:** Use palette tones for categories, such as teams or topics. (`DoPaletteForCategories`)
 - **Don't:** Use status tones for categories: a red or green team reads as a problem or a success. (`DontStatusForCategories`)
-
-### Styles
-
-| Style | Light themes | Dark themes | Use for |
-| --- | --- | --- | --- |
-| `subtle` (default) | 100 fill, 700 text, 1px outline in the text color at 20% | 950 fill, 300 text, outline at 20% | Most badges: statuses in tables, tags, categories |
-| `solid` | 600 or 700 fill, white text | 400 fill, 950 text | Strong emphasis: "New", counts, one urgent status |
-| `outline` | 700 text and 1px border | 300 text, 400 border | Quiet labels on busy or tinted surfaces (transparent fill) |
-
-### Tones
-
-- **`neutral`** (default): `fill-tertiary` fill and `fg` (subtle, outlined in the text color at 20% like every subtle badge), `bg-inverse` and `fg-inverse` (solid), `border` and `fg` (outline).
-- **`primary`**: the theme's brand color, through the alias colors (`accent-subtle`, `accent`, `fg-on-accent`), so it follows every brand theme.
-- **Statuses**: `success` (green), `warning` (amber), `danger` (red), `info` (sky), through the status roles (`success-subtle`, `fg-success`, `success` and the same for the others, with `white` text on the solid fill), so a theme or page that sets `--success` or `--danger` moves its badges too.
-- **Palette**: `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `rose`, for categories and tags.
-
-Palette tones use the fixed palette steps in the Styles table. Status tones use their roles: subtle is the status tint with its text color, solid the status fill with its `on-` color, outline the status text color on a border in the status fill. Solid uses 600 where white text keeps 4.5:1 on it (red, blue, indigo, violet, purple, fuchsia, pink, rose) and 700 for the lighter families. The steps follow the nearest theme: a badge in a dark area nested in a light page takes the dark steps.
-
-### Extras
-
-- **Dot**: `dot` adds a 6px dot before the label, centered in a box as tall as an icon and 2px narrower (10×12px), so a dot badge spaces like an icon badge with a little less room for the lighter dot. Use it for live states ("Online", "Away").
-- **Indicator**: `dot` with no label, icon or count renders a lone dot that says "something new" without a number, for the corner of an icon or avatar. It's a solid circle in the tone's fill (any `variant` is ignored), 8px, with a 2px ring in the surface color so it stays apart from what it overlaps. You place it (for example `className="absolute top-0 right-0"` inside a `relative` parent). It can't be clicked or removed (too small to target): `onClick`, `href` and `onRemove` are dropped with a warning. Switch to `count` once you know how many.
-- **Ping**: `ping` with `dot` adds the system's ping animation (the same `ping` keyframes and `--animate-ping` token as the `animate-ping` utility): a copy of the dot grows to twice its size and fades, every second, while the dot stays put. It works on a dot in a label and on the indicator. Use it for live states ("Live", "Recording", "In a call"), not for unread or ordinary statuses: several pinging dots on one screen compete for attention. Off under reduced motion and in forced-colors mode. Constant motion lasting more than 5 seconds should be stoppable (WCAG 2.2.2), so turn `ping` off when the state ends or after a while.
-- **Icon**: `startIcon` adds a 12px icon before the label. It replaces the dot.
-- **Count**: `count` makes a round pill, as wide as it is tall for one digit, with tabular digits. Past `max` (99) it shows "99+", while screen readers hear the real count and a tooltip (`title`) shows it, unless you pass your own `title`; at 0 it renders nothing unless `showZero`. The number is written in the digits of the locale from `SerupaProvider` (or the browser), as Calendar writes its days: ٩٩+ in Egyptian Arabic. A count badge has no label, dot, icon or remove button.
-- **Optical balance**: like Button, an icon reads lighter than text, so a badge with an icon on one side only gets 2px more padding on the text side (`--badge-icon-offset`): a leading icon or dot pads the end (6 + 2px), a × pads the start. With an icon on both sides, or none, the padding is even. Logical sides, so right-to-left mirrors it.
-- **Remove**: `onRemove` adds a × button at the end, for filter chips and tags. It's a real `<button type="button">` named "Remove" + the label, with a 2px focus ring. The × mirrors a leading icon: an icon-sized box (12px), `--badge-gap` from the label, and the same end padding as the start, so a badge with an icon, a label and a × is balanced. Because the × glyph sits further inside its box than most icons, the box is pulled in 2px on each side to even out what you see. The button still has a full 24×24 target (the WCAG 2.2 minimum, as on a small Button), reaching 2px past the badge's top and bottom, and its focus ring goes around all of it.
-
-## States
-
-Only a clickable badge (`onClick` or `href`) has hover, focus and active states, so a plain status badge never looks clickable.
-
-| State | Look |
-| --- | --- |
-| Hover | A layer over the fill at 10%: the text color on subtle and outline (and the text moves 30% toward black in light themes, white in dark), black (light) or white (dark) on solid, and black on the bright success and warning solids in dark too. The layer always moves away from the text, so no tone or style loses contrast on hover |
-| Active (pressed) | The same layer at 15% |
-| Focus | Keyboard focus only: a 2px `fg-accent` outline 2px out, like Button. The gap is transparent, and forced-colors mode draws it too |
-| Loading | Any badge: a 12px ring in the text color, centered over the hidden content; the badge keeps its width and colors |
-| Disabled | A disabled clickable badge: `fill-secondary` fill, `border` edge and `fg-tertiary` label at full opacity, `not-allowed` cursor, no layer |
-
-## Behavior
-
-### Micro-interactions
-
-The same as Button's, each with a component token to tune it or turn it off. Only scale, opacity and the loading blur move, so nothing around the badge reflows.
-
-- **Press** (clickable badges): the state layer goes from 10% to 15% while held by pointer, Space or Enter, so the badge darkens a step past hover. It doesn't shrink unless you ask (`--badge-press-scale: var(--scale-97)`): a shrink is hard to see under a finger on something this small.
-- **Loading** (any badge): the content fades out while the ring fades and grows in, in 150ms; both blur a little (`blur-xs`) as they cross, so it reads as one change.
-- Under reduced motion, a shrink you turned on is off and loading only fades (no blur); the held layer stays. Your `onPointerDown`, `onKeyDown`, `onKeyUp` and `onBlur` still run first.
 
 ## Accessibility
 

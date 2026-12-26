@@ -41,7 +41,7 @@ Drawn from the `Default` story.
 2. **Caption** (`.srp-lightbox__caption`): the picture's `caption`, under it.
 3. **Arrows** (`.srp-lightbox__nav`): the previous and next buttons, with "2 of 4" between them.
 
-## Usage
+## How to use
 
 - Open it from the thumbnail people pressed, at that picture's `index`. Closing it puts focus back on the thumbnail.
 - Write each picture's `alt` as you would for an [Image](../Image/README.md): it's the dialog's title while that picture shows, and what a screen reader says on each move. A file name ("IMG_2041.jpg") tells nobody anything.
@@ -49,18 +49,18 @@ Drawn from the `Default` story.
 - Pass the large version as `src`, and a small one to the thumbnails. The pictures on either side load ahead, so moving on is quick.
 - `loop` suits a slideshow people go round; without it, the arrows stop at the ends, which says when the set is done. The arrow that reaches an end turns off, and focus moves to the other one.
 
-### Do and don't
-
-- **Do:** Name each picture by what it shows: "A hillside at dusk". It's the dialog's title, and what a screen reader says on each move. (`DoName`)
-- **Don't:** Name pictures by their file ("IMG_final.jpg"), which tells nobody which one they're on. (`DontFileNames`)
-
-## Behavior
+### Behavior
 
 - It's a [Dialog](../Dialog/README.md) (size lg): Escape, the × or a click on the backdrop close it, and focus comes back to where it was.
 - A picture that fails to load shows a broken-image icon on its stage; the arrows still move on.
 - A sideways swipe with a finger or a pen moves to the next or previous picture. A mouse drag doesn't, so the page can still be selected as usual.
 - With one picture there are no arrows and no count.
 - On a phone it stands at the bottom of the screen, so the arrows stay under the finger from one picture to the next, whatever its shape.
+
+### Do and don't
+
+- **Do:** Name each picture by what it shows: "A hillside at dusk". It's the dialog's title, and what a screen reader says on each move. (`DoName`)
+- **Don't:** Name pictures by their file ("IMG_final.jpg"), which tells nobody which one they're on. (`DontFileNames`)
 
 ## Accessibility
 

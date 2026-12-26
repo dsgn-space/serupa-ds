@@ -37,7 +37,7 @@ Drawn from the `Overflow` story.
 1. **Avatar** (`.srp-avatar-group__item`): one person, overlapping the next.
 2. **More** (`.srp-avatar-group__more`): how many more there are, after the ones that fit.
 
-## Usage
+## How to use
 
 - Give the group an `aria-label` that says what the people are to the thing ("Assigned to", "Members"), so a screen reader hears more than a run of names.
 - Keep `max` small (3 to 5). Past that, the row reads as texture rather than people.
@@ -48,12 +48,7 @@ Drawn from the `Overflow` story.
 - To let people see who's behind "+N", pass `showMore`: "+N" becomes a button that opens a [Popover](../Popover/README.md) listing them by name. To show them your own way (a Dialog, a members page), pass `onMore` instead.
 - The gap between avatars is cut out, not painted, so the group works on any background with nothing to set.
 
-### Do and don't
-
-- **Do:** Keep `max` small (3 to 5), with "+N" for everyone else. (`DoSmallMax`)
-- **Don't:** Show everyone in one row: past five or so, it reads as texture rather than people. (`DontShowEveryone`)
-
-## Behavior
+### Behavior
 
 - Each avatar overlaps the one before by 2px (sm), 4px (md), 8px (lg) or 12px (xl), and at xs they sit edge to edge, so the initials under the overlap stay whole; earlier ones sit on top, so every status dot shows. The overlap uses logical margins, so the row runs right to left in RTL.
 - Each avatar after the first is cut out 2px clear of the one before, so the gap shows whatever is behind the group: the page, a Card, a colored box. Set `--avatar-group-ring` to fill the gap with a color instead.
@@ -61,6 +56,11 @@ Drawn from the `Overflow` story.
 - "+N" is written in the locale's digits, as Badge's count is: "+٣" in `ar-EG`.
 - Wrap an avatar in a Tooltip to show the name on hover; it still lines up with the others.
 - With `showMore`, "+N" opens a popover listing each hidden avatar with its name, then "N more" for the ones you didn't pass (`total`). With `onMore`, it calls your handler. Without either, "+N" is a picture, not a control.
+
+### Do and don't
+
+- **Do:** Keep `max` small (3 to 5), with "+N" for everyone else. (`DoSmallMax`)
+- **Don't:** Show everyone in one row: past five or so, it reads as texture rather than people. (`DontShowEveryone`)
 
 ## Accessibility
 

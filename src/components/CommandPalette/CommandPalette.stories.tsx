@@ -34,8 +34,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 // Open, before anything is typed: every command, by group, the first one active.
+/** Commands in groups, with their shortcuts. Type to narrow them. */
 export const Default: Story = { args: { defaultOpen: true } };
 // No groups: one list under "Commands".
+/** Without groups, every command is in one list. */
 export const Ungrouped: Story = { args: { defaultOpen: true, commands: COMMANDS.map(({ group: _g, ...c }) => c) } };
 // Searching a server: filter={false} lists what the search found, and loading shows a row until it comes back.
 // Type "inv" or "1042": the answer takes half a second.
@@ -44,6 +46,7 @@ const RECORDS: Command[] = [
   { id: 'i1043', label: 'Invoice 1043, Globex', group: 'Invoices', icon: 'receipt' },
   { id: 'r1042', label: 'Refund for invoice 1042', group: 'Refunds', icon: 'undo' },
 ];
+/** Your server does the search. Type "inv" to try it. */
 export const ServerSearch: Story = {
   render: function Render(args: CommandPaletteProps) {
     const [open, setOpen] = React.useState(true);
@@ -65,8 +68,10 @@ export const ServerSearch: Story = {
   },
 };
 // Loading before anything is listed, as the first answer comes back.
+/** A row says the results are on their way. */
 export const Loading: Story = { args: { defaultOpen: true, commands: [], filter: false, loading: true } };
 // The stress story (G14): long words, long labels, more items than fit; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     defaultOpen: true,

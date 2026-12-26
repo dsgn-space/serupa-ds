@@ -46,67 +46,22 @@ Drawn from the `Settings` story.
 4. **Description** (`.srp-list__description`): a second line with more detail.
 5. **Trailing** (`.srp-list__trailing`): an optional value, badge, switch or action at the end.
 
-## Usage
+## How to use
 
 - Put actions in `trailing`, never inside the row's link or button, and name them for their row ("More for Ada Lovelace").
 - Use `as="ol"` when the order matters.
 - Use `divided="inset"` when every row leads with an avatar or icon: the lines start at the text, so the pictures read as one column.
 - Use `variant="card"` for a list that stands on its own; inside a Card or a panel that already has a frame, keep it `plain`.
 - With a router, pass its link component as `as` and its props (such as `to`) in `linkProps`.
-
-### Picking rows
-
-Set `selectionMode="multiple"` when people pick rows to act on several at once: files to move, messages to archive, members to remove. Give each `ListItem` a `value`, keep the picked values in state, and put a `ListSelectAll` and the actions (TableActionBar's pattern) above the list.
-
-```tsx
-const [picked, setPicked] = React.useState<string[]>([]);
-<ListSelectAll values={files.map((f) => f.id)} selected={picked} onSelectedChange={setPicked} />
-<List aria-label="Files" selectionMode="multiple" selected={picked} onSelectedChange={setPicked}>
-  {files.map((f) => <ListItem key={f.id} value={f.id} title={f.name} description={f.size} trailing={<IconButton icon="more_vert" label={`More for ${f.name}`} />} />)}
-</List>
-```
-
-- Each row gets a checkbox named by its title. A press on the row picks it, and Shift with a press picks the run from the last one picked. A row with `href` or `onClick` keeps its link or button: only its checkbox picks it.
-- `selectionMode="single"` picks one row at a time, with no checkboxes: a picked row is shaded (with a bar at its start when more contrast is asked for).
-- A `disabled` row can't be picked. Leave it out of `ListSelectAll`'s `values`.
+- Set `selectionMode="multiple"` when people pick rows to act on several at once. Give each `ListItem` a `value`, and put a `ListSelectAll` and the actions above the list. A row with `href` or `onClick` is picked by its checkbox only.
+- For thousands of rows, put a `ListVirtualItems` inside the List in place of its rows. Give the List an `aria-label`, and pass `itemKey` when rows can be added, removed or reordered. The browser's find and printing don't see rows out of view, so offer a search, and keep a plain List for up to a couple of hundred rows.
+- With both, give the List `values`, every pickable row's value in order, so Ctrl or Cmd+A and a Shift run reach rows out of view.
 
 ### Loading, empty and failed
 
-- **Loading:** set `loading` on the List and put a `ListLoadingItems` inside it, with `rows` set to about as many as will come and with the shape the rows will have: `showDescription` when they have a second line, and `leading` set to `'icon'` or to the Avatar's size (`'sm'`, `'md'` and so on). Each placeholder is as tall as the real row, so nothing jumps when the data arrives. Name the wait in `label` ("Loading members"): a screen reader hears it once, after the loader's delay, so a quick load says nothing.
+- **Loading:** set `loading` on the List and put a `ListLoadingItems` inside it, with `rows`, `showDescription` and `leading` set to the shape the rows will have, so nothing jumps when they arrive, and a `label` such as "Loading members".
 - **Empty:** in place of the List, an `EmptyState` that says what's missing and offers the action that adds the first one.
-- **Failed:** in place of the List, a danger `Alert` that says what didn't load and offers Retry in `actions`. It's `role="alert"`, so the failure is heard as it appears. On Retry, go back to loading.
-
-```tsx
-{state === 'failed' ? <Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={load}>Retry</Button>}>Members didn't load.</Alert>
-  : state === 'loaded' && !members.length ? <EmptyState size="sm" title="No members yet" />
-  : <List aria-label="Members" loading={state === 'loading'}>
-      {state === 'loading' ? <ListLoadingItems rows={4} showDescription leading="sm" label="Loading members" />
-        : members.map((m) => <ListItem key={m.id} title={m.name} description={m.email} leading={<Avatar name={m.name} size="sm" />} />)}
-    </List>}
-```
-
-### Thousands of rows
-
-Put a `ListVirtualItems` inside the List in place of its rows, and the List draws only the rows in view, so ten thousand people, files or log lines scroll as smoothly as ten. The rows are ListItems and look the same.
-
-```tsx
-<List variant="card" aria-label="Members">
-  <ListVirtualItems count={people.length} itemKey={(i) => people[i].id}
-    renderItem={(i) => <ListItem title={people[i].name} description={people[i].email} />} />
-</List>
-```
-
-- The List then scrolls inside itself, 384px tall at most (`--list-virtual-height`). Set the token, or a `style` height, to fill a panel.
-- Give the List an `aria-label` (or `aria-labelledby` pointing at a heading): it's a scrolling region people can Tab to. It takes focus while it has rows and scrolls with the arrows, Page Up, Page Down, Home and End.
-- Pass `itemKey` when rows can be added, removed or reordered, so each row keeps its element.
-- Set `estimatedItemHeight` near a typical row's height (56px fits a row with a description). Rows are measured once drawn, so rows of different heights are fine; the guess only sets the scroll range until the first rows are seen.
-- Rows can be links or buttons. Tab moves through the rows that are drawn, and the row with focus stays drawn while it's scrolled away, so focus is never lost.
-- With `selectionMode="multiple"`, give the List `values`, every pickable row's value in order (the same list `ListSelectAll` takes): Ctrl or Cmd+A then picks all the rows, and a Shift run reaches rows out of view, not only the ones drawn.
-- Each drawn row has `aria-posinset` and `aria-setsize`, so screen readers say "5,001 of 10,000" though only a few rows are in the page.
-- Rows not drawn aren't in the page: the browser's find (Ctrl+F) and printing don't see them. Offer a search or filter, and keep a plain List for up to a couple of hundred rows.
-- While the first rows load, use `loading` and `ListLoadingItems` as above, in the same List: each placeholder is as tall as the row that replaces it.
-
-It draws the rows in view and 4 more on each side (`overscan`); an empty `<li>` above and below them stands in for the rest, so the scrollbar is the right size. Rows not measured yet count as the average height of those seen, and when a row above the view turns out taller or shorter, the row at the top of the view stays where it is. Past 15 million px of rows (about 270,000 rows of 56px), the scroll range stays at 15 million and is scaled, under every browser's height limit, so every row, the last included, can be reached: the scrollbar moves through the rows faster than one pixel per pixel, while the keys and the wheel still move row by row. On the server it draws the first 20 rows.
+- **Failed:** in place of the List, a danger `Alert` that says what didn't load and offers Retry.
 
 ### Do and don't
 

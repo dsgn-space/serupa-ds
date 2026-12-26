@@ -41,7 +41,7 @@ Drawn from the `Playground` story.
 5. **Clear all** (`.srp-filter-bar__clear`): takes every filter away.
 6. **Count** (`.srp-filter-bar__count`): how many results are left, at the end.
 
-## Usage
+## How to use
 
 - Order `fields` as people think of them, most used first: the menu lists them in that order.
 - Keep labels short ("Status", "Due"): they start each chip.

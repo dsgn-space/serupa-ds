@@ -31,7 +31,7 @@ Drawn from the `WithDescription` story.
 3. **List** (`.srp-error-summary__list`): one line per problem, with a bullet each when there are several.
 4. **Link** (`.srp-error-summary__link`): takes you to the field to fix.
 
-## Usage
+## How to use
 
 - Render it only after a submit fails, at the top of the form (or the page's main content), with the errors in the order of the fields.
 - Use the same words as each field's own error, so the link and the field say the same thing. Say what's wrong and how to fix it ("Enter your full name"), not just "Invalid".
@@ -41,16 +41,16 @@ Drawn from the `WithDescription` story.
 - Prefix the page's `<title>` with "Error: " while it shows, so the problem is also said when the page reloads.
 - When it takes focus, the Fields in the same form don't also announce their new errors, so the list is read once.
 
-### Do and don't
-
-- **Do:** Say what's wrong and how to fix it, in the field's own words: "Enter your full name". (`Default`)
-- **Don't:** Write "Invalid" or "Error": people know something is wrong but not what to do. (`DontJustInvalid`)
-
-## Behavior
+### Behavior
 
 - With no errors it renders nothing.
 - It takes focus when it appears, and again when its errors change (another failed submit: a field added or gone, or a message that says something new), so the page scrolls to it and a screen reader reads its heading. `autoFocus={false}` turns this off.
 - Clicking an error moves focus to its field and scrolls the field's label to the top, so the question shows above the answer. For a radio or checkbox in a fieldset, the group's legend shows, also when the error names a RadioGroup by its id. A modified click (new tab) or a field that isn't on the page follows the link as usual.
+
+### Do and don't
+
+- **Do:** Say what's wrong and how to fix it, in the field's own words: "Enter your full name". (`Default`)
+- **Don't:** Write "Invalid" or "Error": people know something is wrong but not what to do. (`DontJustInvalid`)
 
 ## Accessibility
 
