@@ -118,9 +118,9 @@ export function workingDays(start: string, end: string, rest: { holidays?: reado
 }
 
 /** What's wrong with the request, as a sentence, or null when it can be sent. */
-export function leaveProblem(range: { start: string; end: string } | null, kind: LeaveKind, days: number, left: number): string | null {
+export function leaveProblem(range: { start: string; end: string } | null, kind: LeaveKind, days: number, left: number, locale?: string): string | null {
   if (!range) return 'Choose the first and the last day you’ll be away.';
-  if (kind === 'annual' && days > left) return `That’s ${days} working days, and you have ${left} left. Choose fewer days, or ask for unpaid leave.`;
+  if (kind === 'annual' && days > left) return `That’s ${formatNumber(days, locale)} working ${days === 1 ? 'day' : 'days'}, and you have ${formatNumber(left, locale)} left. Choose fewer days, or ask for unpaid leave.`;
   return null;
 }
 
@@ -159,7 +159,7 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
   const waiting = requests.filter((r) => r.status === 'waiting' && r.kind === 'annual').reduce((n, r) => n + r.days, 0);
   const left = balance - waiting;
   const days = range ? workingDays(range.start, range.end, { holidays, weekend }).length : 0;
-  const problem = leaveProblem(range, kind, days, left);
+  const problem = leaveProblem(range, kind, days, left, locale);
   const shownProblem = range || asked ? problem : null;
   const inside = range ? holidays.filter((h) => h.date >= range.start && h.date <= range.end) : [];
   // The holidays in the two months shown.

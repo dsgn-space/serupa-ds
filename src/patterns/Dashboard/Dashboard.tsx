@@ -14,6 +14,7 @@ import { StatsRow, type Stat } from '../../blocks/StatsRow/StatsRow';
 import { ActivityFeed, type ActivityEvent } from '../../blocks/ActivityFeed/ActivityFeed';
 import { EmptyFirstRun, EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { useLocale } from '../../internal/provider';
+import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { FabMenu } from '../../components/FabMenu/FabMenu';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
@@ -212,7 +213,7 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
                         <Meter label="Storage" showValue value={used} max={limit} high={limit * 0.8} optimum={0}
                           formatValue={(v, _, max) => `${gb(v, locale)} of ${gb(max, locale)}${v >= max * 0.8 ? ', almost full' : ''}`} />
                         <Progress label={data.goal.label} showValue value={data.goal.done} max={data.goal.total}
-                          formatValue={(v, max) => `${v} of ${max} done`} />
+                          formatValue={(v, max) => `${formatNumber(v, locale)} of ${formatNumber(max, locale)} done`} />
                         <Link href="#billing">Change plan</Link>
                       </>
                     )}
