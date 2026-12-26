@@ -77,7 +77,20 @@ describe('DateField', () => {
     expect(sent).toHaveBeenCalledTimes(1);
   });
 
-  test('in a Field: 12, 31 and no year marks the month alone, and the message takes the place of both the order line and the hint; put right, they come back', async () => {
+  test('one hint in a Field: the order and an example, or the Field\'s own hint in their place, and neither while it is checking', async () => {
+    const ui = (p: Partial<React.ComponentProps<typeof Field>>) => <SerupaProvider locale="en-GB"><Field label="Passport expiry" {...p}><DateField /></Field></SerupaProvider>;
+    const { rerender } = await render(ui({}));
+    const group = page.getByRole('group', { name: 'Passport expiry' });
+    await expect.element(group).toHaveAccessibleDescription(/^Day, month, year\. For example, 27.03.2007$/);
+    await rerender(ui({ hint: 'On the photo page' }));
+    await expect.element(group).toHaveAccessibleDescription(/^On the photo page$/);
+    expect(document.querySelectorAll('[id$="-hint"]')).toHaveLength(1);
+    await rerender(ui({ checking: 'Checking the date…' }));
+    await expect.element(group).toHaveAccessibleDescription(/^Checking the date…$/);
+    expect(document.querySelectorAll('[id$="-hint"]')).toHaveLength(0);
+  });
+
+  test('in a Field: 12, 31 and no year marks the month alone, and the message takes the place of the hint; put right, it comes back', async () => {
     await render(<SerupaProvider locale="en-GB"><form><Field label="Date of birth" hint="As on your passport"><DateField /></Field><button>Next</button></form></SerupaProvider>);
     const group = page.getByRole('group', { name: 'Date of birth' }).element(), field = group.closest('[data-component="field"]')!;
     const danger = color('var(--danger)');
@@ -87,7 +100,7 @@ describe('DateField', () => {
     await userEvent.type(box('Month'), '31');
     await userEvent.click(box('Year'));
     // Still in the date: nothing is said or marked yet.
-    expect([red(), text()]).toEqual([[], ['Day, month, year. For example, 27 03 2007', 'As on your passport']]);
+    expect([red(), text()]).toEqual([[], ['As on your passport']]);
     await userEvent.click(document.body);
     await expect.poll(() => [red(), text()]).toEqual([['Month'], ['Month must be between 1 and 12']]);
     // Sent, it's the same message and the same box.
@@ -99,7 +112,7 @@ describe('DateField', () => {
     await expect.poll(() => text()).toEqual(['Enter the year']);
     await userEvent.type(box('Year'), '2007');
     await userEvent.click(document.body);
-    await expect.poll(() => [red(), text()]).toEqual([[], ['Day, month, year. For example, 27 03 2007', 'As on your passport']]);
+    await expect.poll(() => [red(), text()]).toEqual([[], ['As on your passport']]);
   });
 
   test('leaving a one-digit day or month writes it in two, 1 as 01; the year, a 0 and a read-only date stay, and the app hears nothing new', async () => {

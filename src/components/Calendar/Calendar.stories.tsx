@@ -55,7 +55,7 @@ export const LongText: Story = {
   render: (args) => <div className="w-60"><Calendar {...args} /></div>,
 };
 
-/** Shortcuts to dates people pick often, beside the days. */
+/** Shortcuts to dates people pick often, at the start of the days. */
 export const WithPresets: Story = {
   args: { defaultMonth: new Date(2025, 8, 1), defaultValue: new Date(2025, 8, 1), presets: [{ label: 'Start of term', value: '2025-09-01' }, { label: 'Mid-term break', value: '2025-10-20' }, { label: 'End of term', value: '2025-12-12' }] },
 };

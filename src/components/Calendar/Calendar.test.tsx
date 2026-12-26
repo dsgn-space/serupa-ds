@@ -555,13 +555,16 @@ describe('server-rendered on another day than the visitor\'s', () => {
 
 describe('Calendar presets (RU11)', () => {
   const iso = (d: Date) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  test('presets={true}: Today, Tomorrow and In a week after the days; one picks its day and shows its month; one past max is disabled', async () => {
+  test('presets={true}: Today, Tomorrow and In a week at the start of the days; one picks its day and shows its month; one past max is disabled', async () => {
     const got: string[] = [];
     const t = new Date(); t.setHours(0, 0, 0, 0);
     const max = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 3);
     await render(<Calendar id="cp" locale="en-US" presets max={max} onValueChange={(_d, { iso: s }) => got.push(s)} />);
     const group = page.getByRole('group', { name: 'Shortcuts' });
     await expect.element(group).toBeInTheDocument();
+    const days = document.querySelector('#cp [role=grid]')!;
+    expect(group.element().getBoundingClientRect().right).toBeLessThanOrEqual(days.getBoundingClientRect().left);
+    expect(days.compareDocumentPosition(group.element()) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
     const btns = [...group.element().querySelectorAll('button')];
     expect(btns.map((b) => [b.textContent, b.getAttribute('aria-disabled')])).toEqual([['Today', null], ['Tomorrow', null], ['In a week', 'true']]);
     await userEvent.click(btns[1]!);
@@ -607,6 +610,7 @@ describe('Calendar presets (RU11)', () => {
       const wide = (sel: string) => Math.round(document.querySelector('#ph ' + sel)!.getBoundingClientRect().width);
       expect([wide('.srp-calendar__header'), wide('[role=group]')]).toEqual([wide('[role=grid]'), wide('[role=grid]')]);
       expect(wide('[role=grid]')).toBeLessThanOrEqual(document.getElementById('pad')!.clientWidth - 48);
+      expect(document.querySelector('#ph [role=group]')!.getBoundingClientRect().top).toBeGreaterThanOrEqual(document.querySelector('#ph [role=grid]')!.getBoundingClientRect().bottom);
       const last = document.querySelectorAll('#ph [data-date]')[6]!.getBoundingClientRect().right;
       expect(last).toBeLessThanOrEqual(document.querySelector('#ph [role=grid]')!.getBoundingClientRect().right + 0.5);
     } finally { await page.viewport(900, 700); }

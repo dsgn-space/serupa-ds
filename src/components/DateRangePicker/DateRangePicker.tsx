@@ -152,7 +152,6 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   const home = () => { const t = new Date(); return min && compare(t, min) < 0 ? min : max && compare(t, max) > 0 ? max : t; };
   const [base, setBase] = React.useState(() => system.start(value.start || home()));
   const popId = domId('srp-drp', React.useId());
-  const [rejected, setRejected] = React.useState('');   // what was said about typed text put back, shown under the fields
   const box = React.useRef<HTMLSpanElement | null>(null);
   const startField = React.useRef<HTMLInputElement | null>(null);
   // ref.current.focus() and autoFocus land on the start field, as they would on a date input.
@@ -161,7 +160,7 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   useFormReset(startField, () => {
     if (controlled) return;
     const r = norm(props.defaultValue);
-    setSeenStart(key(r.start)); setSeenEnd(key(r.end)); setOwn(r); setText({ start: fmt(r.start), end: fmt(r.end) }); setRejected(''); setOpen(false, 'api');
+    setSeenStart(key(r.start)); setSeenEnd(key(r.end)); setOwn(r); setText({ start: fmt(r.start), end: fmt(r.end) }); setOpen(false, 'api');
   });
   const button = React.useRef<HTMLButtonElement | null>(null);
   const panel = React.useRef<HTMLDivElement | null>(null);
@@ -180,13 +179,13 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
     if (readOnly) return;
     const raw = text[which].trim();
     let d: Date | null = raw === '' ? null : parseDate(raw, locale);
-    if (raw !== '' && !(d && allowed(d))) { reject(raw, d ? 'unavailable' : 'unreadable', onInvalidInput, sds.labels.inputNotAccepted, setRejected); d = value[which]; }
+    if (raw !== '' && !(d && allowed(d))) { reject(raw, d ? 'unavailable' : 'unreadable', onInvalidInput, sds.labels.inputNotAccepted); d = value[which]; }
     const r = { ...value, [which]: d };
     // A start past the end clears the end; an end before the start is turned down out loud, as a date outside min and
     // max is, so the text doesn't just vanish.
     if (r.start && r.end && compare(r.start, r.end) > 0) {
       if (which === 'start') r.end = null;
-      else { reject(raw, 'unavailable', onInvalidInput, sds.labels.inputNotAccepted, setRejected); r.end = value.end; }
+      else { reject(raw, 'unavailable', onInvalidInput, sds.labels.inputNotAccepted); r.end = value.end; }
     }
     commit(r);
   };
@@ -208,9 +207,9 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   const field = (which: 'start' | 'end') => (
     <input type="text" inputMode="numeric" autoComplete="off" lang={lang} className="srp-input__field srp-date-range-picker__field"
       ref={which === 'start' ? startField : undefined} id={which === 'start' ? id : undefined}
-      aria-label={which === 'start' ? startLabel || sds.labels.startDate : endLabel || sds.labels.endDate} aria-describedby={cn(describedBy, popId + '-format', rejected && popId + '-rejected')} aria-errormessage={invalid ? errorMessage : undefined} aria-required={required} aria-invalid={invalid || undefined}
+      aria-label={which === 'start' ? startLabel || sds.labels.startDate : endLabel || sds.labels.endDate} aria-describedby={cn(describedBy, popId + '-format')} aria-errormessage={invalid ? errorMessage : undefined} aria-required={required} aria-invalid={invalid || undefined}
       value={text[which]} placeholder={datePattern(locale)} disabled={disabled} readOnly={readOnly} required={requiredProp} form={form}
-      onChange={(e) => { setText({ ...text, [which]: e.target.value }); setRejected(''); }} onBlur={(e) => { if (!windowBlur(e)) read(which); }}
+      onChange={(e) => setText({ ...text, [which]: e.target.value })} onBlur={(e) => { if (!windowBlur(e)) read(which); }}
       onKeyDown={(e) => {
         if (isComposing(e)) return;
         if (e.key === 'Enter') read(which);
@@ -248,14 +247,12 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
         onKeyDown={(e) => { if (e.key === 'Escape' && !isComposing(e)) { e.preventDefault(); e.stopPropagation(); close(true, 'escape'); } }}>
         {open || exit.leaving ? <>
           {presets ? <div className="srp-date-range-picker__body">
-            {months}
             <PresetList label={sds.labels.presets} items={presets} allowed={allowed} current={value} onPick={choose} />
+            {months}
           </div> : months}
         </> : null}
       </div>
     </span>
-      {/* Why typed text was put back (GR232): until the text changes; said out loud already, and read with the field. */}
-      {rejected && <span id={popId + '-rejected'} className="srp-input-rejected">{rejected}</span>}
     </>
   );
 }

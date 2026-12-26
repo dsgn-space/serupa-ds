@@ -21,16 +21,16 @@
 .srp-date-range-picker__field { font-variant-numeric: tabular-nums; }
 @supports (field-sizing: content) { .srp-date-range-picker__field { field-sizing: content; width: auto; min-width: var(--spacing-4); } }
 .srp-date-range-picker__actions { margin-inline-start: auto; }
-/* With presets, the shortcuts sit after the months, and under them on a narrow screen (RU11). */
+/* With presets, the shortcuts sit before the months, and under them on a narrow screen (RU11). */
 .srp-date-range-picker__body { display: flex; align-items: flex-start; gap: var(--spacing-4); }
-@media (max-width: 639.98px) { .srp-date-range-picker__body { flex-direction: column; } }
+@media (max-width: 639.98px) { .srp-date-range-picker__body { flex-direction: column-reverse; } }
 /* The months and the status line are RangeCalendar's; this picker's own tokens still set their gap and color. */
 .srp-date-range-picker__calendar { --range-calendar-months-gap: var(--date-range-picker-months-gap, var(--spacing-6)); --range-calendar-status-color: var(--date-range-picker-status-color, var(--fg-secondary)); }
-/* The line over the status reaches the popup's edges, or the shortcuts' divider, and the text has the popup's padding
-   above it as below. */
-.srp-date-range-picker__popup { --srp-rc-reach-start: calc(var(--spacing-0) - var(--date-picker-popup-padding, var(--spacing-3))); --srp-rc-reach-end: var(--srp-rc-reach-start); }
-.srp-date-range-picker__body .srp-date-range-picker__calendar { --srp-rc-reach-end: calc(var(--spacing-0) - var(--spacing-4)); }
-@media (max-width: 639.98px) { .srp-date-range-picker__body { gap: var(--date-picker-popup-padding, var(--spacing-3)); } .srp-date-range-picker__body .srp-date-range-picker__calendar { --srp-rc-reach-end: var(--srp-rc-reach-start); } }
+/* The line over the status reaches the popup's edges, or the shortcuts' divider, and the text has 8px above and
+   below it, so the footer stays short: it takes back what the popup's padding has over that. */
+.srp-date-range-picker__popup { --srp-rc-reach-start: calc(var(--spacing-0) - var(--date-picker-popup-padding, var(--spacing-3))); --srp-rc-reach-end: var(--srp-rc-reach-start); --srp-rc-reach-below: min(var(--spacing-0), calc(var(--spacing-2) - var(--date-picker-popup-padding, var(--spacing-3)))); }
+.srp-date-range-picker__body .srp-date-range-picker__calendar { --srp-rc-reach-start: calc(var(--spacing-0) - var(--spacing-4)); }
+@media (max-width: 639.98px) { .srp-date-range-picker__body { gap: var(--date-picker-popup-padding, var(--spacing-3)); } .srp-date-range-picker__body .srp-date-range-picker__calendar { --srp-rc-reach-start: var(--srp-rc-reach-end); } }
 /* On a phone the popup is as wide as its one month, with the status line and the shortcuts wrapped to it, so it
    keeps 8px from both sides of a phone screen as DatePicker's does (GR9). */
 @media (max-width: 639.98px) { .srp-date-range-picker__popup { width: min-content; } }
