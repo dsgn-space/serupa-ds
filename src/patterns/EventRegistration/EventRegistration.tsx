@@ -98,7 +98,7 @@ export function registrationProblems(r: Registration, left: number): Problems {
   if (!r.waitlist) {
     if (!r.ticket) out.ticket = 'Choose a ticket.';
     const most = Math.min(MOST, left);
-    if (!Number.isInteger(r.count) || r.count < 1 || r.count > most) out.count = `Choose from 1 to ${most} tickets.`;
+    if (!Number.isInteger(r.count) || r.count < 1 || r.count > most) out.count = most === 1 ? 'Choose 1 ticket.' : `Choose from 1 to ${most} tickets.`;
   }
   if (!r.name.trim()) out.name = 'Enter your name, as it should be on the guest list.';
   if (!r.email.trim()) out.email = 'Enter your email address, for the tickets.';

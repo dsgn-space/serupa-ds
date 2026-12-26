@@ -3,6 +3,8 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { OrderHistory, itemWords, matchOrders, type PastOrder } from './OrderHistory';
+// The page's digits as Latin ones, so the words read the same in every language the tests run in.
+const latin = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966));
 
 const active = () => document.activeElement as HTMLElement;
 const toasted = (text: string) => [...document.querySelectorAll('li')].some((e) => e.textContent?.includes(text) && e.querySelector('button[aria-label="Dismiss"]'));
@@ -121,5 +123,11 @@ describe('OrderHistory: a second press before the first send settles sends nothi
     done['A-1']!();
     await new Promise((r) => setTimeout(r, 30));
     expect([both, two.getAttribute('aria-busy')]).toEqual([['true', 'true'], 'true']);
+  });
+
+  test('one order is counted as one order', async () => {
+    const screen = await render(<OrderHistory orders={[o('A-1', 'delivered', ['Mug'])]} />);
+    expect(latin(count())).toBe('1 order');
+    await screen.unmount();
   });
 });

@@ -3,6 +3,8 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { Quiz, scoreQuiz, type QuizQuestion } from './Quiz';
+// The page's digits as Latin ones, so the words read the same in every language the tests run in.
+const latin = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966));
 
 const active = () => document.activeElement as HTMLElement;
 const questions: QuizQuestion[] = [
@@ -101,5 +103,11 @@ describe('Quiz: Gemini, 24 December', () => {
     const screen = await render(<Quiz questions={[]} />);
     expect(screen.getByRole('button', { name: 'Check answers' }).elements()).toHaveLength(0);
     expect(document.body.textContent).not.toContain('You passed');
+  });
+
+  test('a quiz of one question says one question', async () => {
+    const screen = await render(<Quiz questions={questions.slice(0, 1)} />);
+    expect(latin(document.querySelector('main')!.textContent)).toContain('1 question, no time limit.');
+    await screen.unmount();
   });
 });
