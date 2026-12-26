@@ -3,6 +3,8 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { Booking, bookedStays, nightsBetween, stayProblem, takenIn, type BookingPlace } from './Booking';
+// The page's digits as Latin ones, so the words read the same in every language the tests run in.
+const latin = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966));
 
 const active = () => document.activeElement as HTMLElement;
 const day = (d: string) => document.querySelector<HTMLElement>(`button[data-date="${d}"]`)!;
@@ -67,7 +69,7 @@ describe('Patterns/Booking', () => {
     expect(screen.getByRole('group', { name: 'Your dates' }).element().getAttribute('aria-describedby')).toBe('stay-problem');
     expect(document.querySelectorAll('dt')).toHaveLength(0);
     await pick('2026-11-06', '2026-11-07');
-    await expect.poll(alertText).toBe('Stay at least 2 nights.');
+    await expect.poll(() => latin(alertText())).toBe('Stay at least 2 nights.');
   });
 
   test('Reserve with no dates says what to choose and puts focus on the calendar', async () => {

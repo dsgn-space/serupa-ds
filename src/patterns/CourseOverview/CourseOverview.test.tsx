@@ -5,6 +5,8 @@ import { userEvent } from 'vitest/browser';
 import { CourseOverview, courseProgress } from './CourseOverview';
 import { SerupaProvider } from '../../internal/provider';
 import { formatDuration } from '../../components/Duration/Duration';
+// The page's digits as Latin ones, so the words read the same in every language the tests run in.
+const latin = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966));
 
 const active = () => document.activeElement as HTMLElement;
 const bar = () => document.querySelector('[role="progressbar"]')!;
@@ -74,8 +76,8 @@ describe('Patterns/Course overview', () => {
 
   test('a module of one lesson counts it as one lesson', async () => {
     const screen = await render(<CourseOverview modules={mods} />);
-    expect(document.querySelector('main')!.textContent).toContain('0 of 1 lesson');
-    expect(document.querySelector('main')!.textContent).not.toContain('of 1 lessons');
+    expect(latin(document.querySelector('main')!.textContent)).toContain('0 of 1 lesson');
+    expect(latin(document.querySelector('main')!.textContent)).not.toContain('of 1 lessons');
     await screen.unmount();
   });
 });
