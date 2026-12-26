@@ -41,7 +41,7 @@ export function contentSecurityPolicy(inlineScripts) {
 
 /** A script that adds the module at src once the page has drawn its first frame: requestAnimationFrame runs just
  *  before that frame, and the timeout after it. */
-export const afterDraw = (src) => `requestAnimationFrame(function(){setTimeout(function(){var s=document.createElement('script');s.type='module';s.crossOrigin='';s.src=${JSON.stringify(src)};document.head.appendChild(s)})})`;
+export const afterDraw = (src) => `requestAnimationFrame(function(){setTimeout(function(){var s=document.createElement('script');s.type='module';s.crossOrigin='';s.src=${JSON.stringify(src).replace(/[<>&\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'))};document.head.appendChild(s)})})`;
 
 /** The inline scripts of a page: what a CSP hash has to cover. */
 export const inlineScripts = (html) => [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
