@@ -81,9 +81,10 @@ function SelectRender({ ref, ...props }: SelectProps & React.RefAttributes<HTMLS
   // Disabled wins: a disabled Select isn't also read-only, which a screen reader would say as well.
   const readOnly = !!props.readOnly && !props.disabled;
   if (readOnly) rest['aria-readonly'] = true;
-  // The handlers go on the <select> beside rest, not into it, so rest stays plain props.
+  // The handlers go on the <select> beside rest, not into it, so rest stays plain props. Alt with ArrowDown or ArrowUp
+  // opens a <select>, so those are kept from it; the other Alt keys (Alt+ArrowLeft goes back) are the browser's.
   const handlers = readOnly ? {
-    onKeyDown: (e: React.KeyboardEvent<HTMLSelectElement>) => { if (onKeyDown) onKeyDown(e); if (e.key !== 'Tab' && e.key !== 'Escape' && !e.ctrlKey && !e.metaKey) e.preventDefault(); },
+    onKeyDown: (e: React.KeyboardEvent<HTMLSelectElement>) => { if (onKeyDown) onKeyDown(e); if (e.key !== 'Tab' && e.key !== 'Escape' && !e.ctrlKey && !e.metaKey && !(e.altKey && e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) e.preventDefault(); },
     onMouseDown: (e: React.MouseEvent<HTMLSelectElement>) => { if (onMouseDown) onMouseDown(e); e.preventDefault(); e.currentTarget.focus(); },
     onChange: (e: React.ChangeEvent<HTMLSelectElement>) => { e.target.value = shownRef.current; },
   } : { onChange: (e: React.ChangeEvent<HTMLSelectElement>) => { if (!controlled) setPicked(e.target.value); if (onChange) onChange(e); } };

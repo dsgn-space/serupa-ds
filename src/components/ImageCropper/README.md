@@ -87,6 +87,8 @@ Tab reaches the frame, then the zoom row; the slider takes its usual keys.
 | `disabled` | `boolean` | | Turns moving and zooming off. |
 | `id` | `string` | | Goes to the root `<div role="group">`; inside a Field, the Field's label names it through this id. |
 
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onCropChange` instead.
+
 `className`, `ref` and other props go to the root `<div>`.
 
 ## Component tokens

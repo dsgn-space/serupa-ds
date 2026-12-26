@@ -60,3 +60,11 @@ describe('IconTile (RU16)', () => {
     expect(el('r').dataset.component).toBe('icon-tile');
   });
 });
+
+describe('IconTile: Gemini, 26 December', () => {
+  test('AUD-001: named by its own aria-label or aria-labelledby, it is an image, not hidden; a blank label stays decorative', async () => {
+    await render(<><IconTile id="t-al" icon={icons.Info} aria-label="Locked" /><span id="t-name">Locked</span><IconTile id="t-by" icon={icons.Info} aria-labelledby="t-name" /><IconTile id="t-blank" icon={icons.Info} label="  " /></>);
+    const look = (id: string) => [el(id).getAttribute('role'), el(id).hasAttribute('aria-hidden')];
+    expect([look('t-al'), look('t-by'), look('t-blank')]).toEqual([['img', false], ['img', false], [null, true]]);
+  });
+});

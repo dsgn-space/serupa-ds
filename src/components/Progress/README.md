@@ -81,6 +81,8 @@ Drawn from the `AnnounceComplete` story.
 | `announceComplete` | `boolean \| string` | `false` | Says it's done when the value reaches `max`: `true` for "Name: complete", or your own words. |
 | `onComplete` | `() => void` | | Called each time the value reaches `max` (not when it starts there). |
 
+It takes no `children`.
+
 Every other prop, `className` and `ref` go to the outer `<div>`. It has `data-component="progress"`, `data-variant`, `data-size`, `data-tone` and `data-state` (`loading`, `complete` or `indeterminate`).
 
 ## Component tokens

@@ -88,6 +88,8 @@ Tab moves through the three boxes. Focus never jumps by itself when a box is ful
 | `invalid` | `boolean` | `false` | Marks the first box that's wrong, or all three when it's about the whole date. Field sets it from its error. |
 | `required` | `boolean` | `false` | A date must be given: `aria-required` on the boxes, and the form isn't sent while they're empty (they're marked and the first takes focus; the Field's error says why). A required Field sets only `aria-required`, as it does on an Input. |
 
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onValueChange` instead.
+
 `className`, `ref` and other props go to the group's `<div>`; `ref.current.focus()` and `autoFocus` focus the first box.
 
 ## Component tokens

@@ -68,6 +68,8 @@ Drawn from the `WithMoreWords` story.
 | `children` | `ReactNode` | | More words after "You’re offline". |
 | `onOnlineChange` | `(online: boolean) => void` | | Runs when it drops and when it comes back. |
 
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onOnlineChange` instead.
+
 `className`, `ref` and other props go to the `<div>`, which has `data-component="offline-banner"` and `data-state="offline"` or `"back"`.
 
 ## Component tokens

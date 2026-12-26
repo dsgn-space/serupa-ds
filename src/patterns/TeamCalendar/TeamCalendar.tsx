@@ -226,7 +226,7 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
           <PageHeader title={title}
             primary={{ label: 'New event', icon: 'add', onSelect: () => { newButton.current = document.activeElement as HTMLElement | null; ask(); }, disabled: loading || loadFailed }} />
           <div className="pt-6">
-            {loadFailed ? <EmptyLoadFailed title="Couldn’t load the events" onRetry={() => onRetry?.()} headingLevel={2} />
+            {loadFailed ? <EmptyLoadFailed title="Couldn’t load the events" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading events" /></Card>
               : <EventCalendar ref={calendar} events={events} defaultMonth={defaultMonth} headingLevel={2}
                   onSlotSelect={(slot) => { newButton.current = document.activeElement as HTMLElement | null; ask(slot); }}

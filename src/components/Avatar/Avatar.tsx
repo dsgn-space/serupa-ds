@@ -54,8 +54,9 @@ function AvatarRender({ ref, ...props }: AvatarProps & React.RefAttributes<HTMLS
   // before that effect runs, and the reset would then bring back the broken picture.
   const [failedSrc, setFailedSrc] = React.useState<string | null>(null);
   const failed = failedSrc != null && failedSrc === props.src;
-  // A name of only spaces counts as no name: no "   " for a screen reader to say.
-  const label = (props.alt != null ? props.alt : props.name || '').trim();
+  // A name of only spaces counts as no name: no "   " for a screen reader to say. alt wins, then an aria-label of
+  // its own (a fuller name than the one the initials come from), then name.
+  const label = (props.alt != null ? props.alt : rest['aria-label']?.trim() || props.name || '').trim();
   const said = status ? props.statusLabel || sds.labels.avatarStatus(status) : '';
   const full = label && said ? label + ', ' + said : label;
   const showImg = !!props.src && !failed;
@@ -84,7 +85,7 @@ function AvatarRender({ ref, ...props }: AvatarProps & React.RefAttributes<HTMLS
         onError={(e) => { if (img && img.onError) img.onError(e); setFailedSrc(props.src as string); }} />{under ? fallback : null}</>
     : fallback;
   // With alt="" the name is written next to it, but the status isn't: then only the dot is read ("online").
-  if (full) { rest.role = 'img'; rest['aria-label'] = full; } else if (!status) rest['aria-hidden'] = true;
+  if (full) { rest.role = 'img'; rest['aria-label'] = full; } else { delete rest['aria-label']; if (!status) rest['aria-hidden'] = true; }
   return (
     <span {...rest} ref={ref} className={cn('srp-avatar', 'srp-avatar--' + size, square && 'srp-avatar--square', props.className)}
       data-component="avatar" data-size={size} data-shape={square ? 'square' : 'circle'}>

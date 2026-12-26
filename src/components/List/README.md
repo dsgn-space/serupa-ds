@@ -151,6 +151,8 @@ It draws the rows in view and 4 more on each side (`overscan`); an empty `<li>` 
 | `onSelectedChange` | `(values) => void` | | Called with the picked rows' values |
 | `values` | string[] | | Every pickable row's value, in order, as `ListSelectAll` takes: needed with `ListVirtualItems`, so Ctrl+A and Shift runs reach rows not drawn |
 
+It leaves out `checked`, `defaultChecked`, `indeterminate`, `invalid`, `name`, `onChange`, `onCheckedChange` and `selectAll` of Checkbox's props. A change comes through `onSelectedChange` instead.
+
 `className`, `style`, `ref`, `aria-label` and everything else go to the list, which has `data-component="list"`.
 
 ### ListItem

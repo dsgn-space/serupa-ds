@@ -112,7 +112,7 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the changes loaded before you went offline.</OfflineBanner>
           <PageHeader title="What’s new" description={loading || loadFailed ? undefined : !changes.length ? 'Nothing has changed yet. New changes show here first.' : unseen ? `${unseen === 1 ? '1 change' : `${formatNumber(unseen, locale)} changes`} since your last visit, marked below.` : 'You’ve seen every change. New ones show here first.'} />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load what’s new" onRetry={() => onRetry?.()} headingLevel={2} /></div>
+          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load what’s new" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading what’s new" /></Card> : !changes.length ? null : (<>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-6">
             <SegmentedControl aria-label="Show" value={kind} onValueChange={(v) => { setKind(v); setExtra(0); }}

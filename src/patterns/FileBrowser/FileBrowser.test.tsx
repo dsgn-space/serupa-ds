@@ -255,3 +255,15 @@ describe('FileBrowser (audit, 24 December)', () => {
     });
   });
 });
+
+describe('FileBrowser: Gemini, 26 December', () => {
+  test('AUD-002: Move with no folder chosen says so and takes focus into the Folders tree, as Rename takes it to its field', async () => {
+    const screen = await render(<SerupaProvider locale="en-US"><FileBrowser files={files} folders={folders} onMove={() => Promise.resolve()} defaultSelected={['a']} /></SerupaProvider>);
+    await screen.getByRole('group', { name: /selected$/ }).getByRole('button', { name: 'Move' }).click();
+    const dialog = screen.getByRole('dialog');
+    await dialog.getByRole('button', { name: 'Move' }).click();
+    await expect.element(dialog.getByText('Choose a folder.')).toBeVisible();
+    const tree = dialog.getByRole('tree', { name: 'Folders' }).element();
+    expect([tree.contains(document.activeElement), document.activeElement?.getAttribute('role')]).toEqual([true, 'treeitem']);
+  });
+});

@@ -94,6 +94,8 @@ Drawn from the `States` story.
 | `editLabel` | `string` | `'Edit'` | The last word of the button's name. |
 | `inputProps` | `Omit<InputProps, 'value' \| 'defaultValue' \| 'size' \| 'aria-label'>` | | For the field: `maxLength`, `spellCheck`, `autoComplete`, `inputMode`… |
 
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onValueChange` instead. It takes no `children`.
+
 Every other prop, `className` and `ref` go to the outer `<div>`. `autoFocus` focuses the edit button (or the field, while editing). It has `data-component="inline-edit"`, `data-size` and `data-state` (`viewing` or `editing`).
 
 ## Component tokens

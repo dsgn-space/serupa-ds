@@ -107,6 +107,8 @@ Drawn from the `Disabled` story.
 | `defaultOpen` | `boolean` | `false` | Shows the popup at first, without moving focus into it. |
 | `onOpenChange` | `(open, { reason }) => void` | | Called when the popup asks to open or close, and why. |
 
+It leaves out `onChange` of the `<span>` it renders. A change comes through `onValueChange` instead.
+
 `className`, `ref`, `aria-label` and other props go to the box (`role="group"`); `aria-describedby` and `aria-required` (which Field passes) go to both fields. Its `focus()` and `autoFocus` move focus to the start field, so a form library that focuses the first invalid field after a failed submit lands on it.
 
 ## Component tokens

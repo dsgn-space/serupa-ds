@@ -79,6 +79,8 @@ Drawn from the `Playground` story.
 | `headingLevel` | 2 \| 3 \| 4 \| 5 \| 6 | `2` | Each month title's heading level, to fit the page's outline |
 | `autoFocus` | `boolean` | `false` | Focus the start day (or today) when it appears |
 
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onValueChange` instead.
+
 `className`, `ref` and other props go to the outer `<div>`.
 
 ## Component tokens

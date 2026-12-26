@@ -63,7 +63,7 @@ Drawn from the `Playground` story.
 - **Role and name:** the WAI-ARIA window splitter pattern. The handle is a focusable `role="separator"` with `aria-orientation`, `aria-valuenow` (the first pane's size in percent), `aria-valuemin`, `aria-valuemax` and `aria-controls` pointing at the first pane. It's named by `separatorLabel`, or "Resize panes" (the `resizePanes` label, "Ubah ukuran panel" in `idLabels`).
 - **Keyboard:** Tab reaches the handle; the table below says what each key does there.
 - **Grab zone:** the 8px handle takes a press over 16px with a mouse or pen, reaching 4px into each pane without moving anything, and over 24px on a touch screen, reaching 8px, so a finger can grab it.
-- **Contrast:** the handle's line is 3:1 on the page in every theme, and the focus ring shows around the handle (`Splitter.test.tsx`). In forced colors the line uses the system's text and highlight colors.
+- **Contrast:** the handle's line is 1.3:1 or more on the page in every theme (`border`, soft by design), and the focus ring shows around the handle (`Splitter.test.tsx`). In forced colors the line uses the system's text and highlight colors.
 - **What's still yours:** a name for each pane's content (a heading, or `nav` and `main` landmarks inside), and a layout that still works when a pane is at `min`.
 
 ### Keyboard
@@ -91,6 +91,8 @@ Drawn from the `Playground` story.
 | `collapsible` | `boolean` | `false` | Enter and a double-click collapse the first pane and bring it back. |
 | `storageKey` | `string` | | Keeps an uncontrolled size in `localStorage` under this key. |
 | `separatorLabel` | `string` | `'Resize panes'` | The handle's accessible name: say what it resizes. |
+
+It leaves out `defaultValue` of the `<div>` it renders.
 
 `className`, `style`, `ref` and other props go to the root `<div>`, which has `data-component="splitter"` and `data-direction`.
 

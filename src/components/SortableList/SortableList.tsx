@@ -100,7 +100,8 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
     else { setDrag({ key, from: index, to: index, pointer: false }); announce(sds.labels.reorderGrabbed(label(items[index]), index + 1, total)); }
   };
   const onKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (!drag || drag.pointer || isComposing(e) || modified(e)) return;
+    // A key something before it already handled (preventDefault) is left alone, as Tabs and Toolbar leave it.
+    if (e.defaultPrevented || !drag || drag.pointer || isComposing(e) || modified(e)) return;
     const k = e.key;
     let to = drag.to;
     const back = rtl() ? 'ArrowRight' : 'ArrowLeft', on = rtl() ? 'ArrowLeft' : 'ArrowRight';

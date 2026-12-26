@@ -270,3 +270,10 @@ describe('Avatar: a picture that is slow to arrive (GR410)', () => {
     expect(document.getElementById('tr')!.textContent).toBe('İI');
   });
 });
+
+describe('Avatar: Gemini, 26 December', () => {
+  test('AUD-004: an aria-label of its own is kept over name; with alt="" it is hidden and carries no aria-label', async () => {
+    await render(<><Avatar id="av-al" name="Ada Lovelace" aria-label="Author photo of Ada" /><Avatar id="av-alt" name="Ada Lovelace" alt="" aria-label="Ada" /></>);
+    expect([el('av-al').getAttribute('aria-label'), el('av-al').getAttribute('role'), el('av-alt').getAttribute('aria-hidden'), el('av-alt').hasAttribute('aria-label')]).toEqual(['Author photo of Ada', 'img', 'true', false]);
+  });
+});

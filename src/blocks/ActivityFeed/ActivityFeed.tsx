@@ -85,7 +85,7 @@ export function ActivityFeed({ events, onLoadMore, hasMore, total, title = 'Acti
   return (
     <section aria-labelledby={id} className="flex flex-col gap-4">
       <Heading level={headingLevel} size={headingSize} id={id}>{title}</Heading>
-      {loadFailed ? <EmptyLoadFailed title={loadFailedText} onRetry={() => onRetry?.()} headingLevel={headingLevel === 2 ? 3 : 4} size="sm" /> : loading ? (
+      {loadFailed ? <EmptyLoadFailed title={loadFailedText} onRetry={onRetry} headingLevel={(headingLevel + 1) as 3 | 4 | 5} size="sm" /> : loading ? (
         <ul role="list" aria-busy="true" className="m-0 flex list-none flex-col gap-4 p-0">
           {Array.from({ length: loadingCount }, (_, i) => (
             <li key={i} className="flex items-start gap-2">
@@ -99,13 +99,14 @@ export function ActivityFeed({ events, onLoadMore, hasMore, total, title = 'Acti
         <Timeline>
           {events.map((e) => (
             // The time and the detail sit in the avatar's text column, so a sentence that wraps, its time and its
-            // detail all start at one edge rather than the time and detail falling back under the avatar.
+            // detail all start at one edge rather than the time and detail falling back under the avatar. Where that
+            // column would be under 10rem (320px at 200% zoom), it goes under the avatar instead, and the time wraps.
             <TimelineItem key={e.id} tone={e.status}
-              title={<span className="flex items-start gap-2 font-normal">
+              title={<span className="flex flex-wrap items-start gap-2 font-normal">
                 <Avatar size="xs" name={e.actor.name} src={e.actor.avatar} alt="" />
-                <span className="flex min-w-0 flex-col">
+                <span className="flex min-w-0 grow basis-40 flex-col">
                   <span><strong className="font-semibold">{e.actor.name}</strong> {line(e)}</span>
-                  <RelativeTime date={e.date} className="text-sm text-fg-secondary" />
+                  <RelativeTime date={e.date} className="text-sm whitespace-normal text-fg-secondary" />
                   {e.detail != null && e.detail !== '' ? <span className="mt-1 text-sm">{e.detail}</span> : null}
                 </span>
               </span>} />

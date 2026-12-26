@@ -92,6 +92,8 @@ Drawn from the `Horizontal` story.
 | `dragFrom` | `'handle' \| 'item'` | `'handle'` | What the mouse drags by: the handle, or anywhere on the row too. Touch keeps to the handle. |
 | `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | A column or a row. |
 
+It leaves out `onChange` of the `<ul>` it renders. It takes no `children`.
+
 Every other prop, `className` and `ref` go to the `<ul>`, which has `data-component="sortable-list"`. `autoFocus` focuses the first handle. A row has `data-state="dragging"` while it moves.
 
 ## Component tokens

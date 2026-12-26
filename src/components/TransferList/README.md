@@ -80,6 +80,8 @@ Drawn from the `NothingChosen` story.
 | `availableLabel` | `string` | "Available" | The first list's name. |
 | `chosenLabel` | `string` | "Chosen" | The second list's name. |
 
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onValueChange` instead.
+
 `className`, `ref` and other props go to the root `<div>`, which has `data-component="transfer-list"`.
 
 ## Component tokens

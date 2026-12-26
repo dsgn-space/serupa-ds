@@ -67,6 +67,8 @@ import { HoverCard, Link, Avatar } from "@diki-stwn/serupa-ds";
 | `disabled` | `boolean` | `false` | Never opens. |
 | `id` | `string` | generated | The card's id. |
 
+It leaves out `content` of the `<div>` it renders.
+
 `className`, `style`, `ref` and other props go to the card: a `<span>` laid out as a block, typed as the `<div>` it acts as.
 
 ## Component tokens

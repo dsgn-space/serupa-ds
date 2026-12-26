@@ -111,6 +111,8 @@ type Task = { id: string; title: string };
 | `loading` | `boolean` | `false` | Its cards are loading: sets `aria-busy`, and while no column has cards yet, each shows two placeholder cards and no count. |
 | `loadingLabel` | `string` | `"Loading…"` | Said once as the placeholder cards appear. |
 
+It leaves out `onChange` of the `<div>` it renders. It takes no `children`.
+
 `id`, `className`, `ref` and other props go to the board's `<div>`.
 
 ## Component tokens

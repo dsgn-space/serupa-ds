@@ -110,6 +110,8 @@ Drawn from the `Default` story.
 | `closeOnBackdrop` | `boolean` | `true` | Whether a click on the backdrop closes it. |
 | `finalFocus` | `RefObject<HTMLElement>` | | Where focus goes when it closes, instead of back to where it was. |
 
+It leaves out `alert`, `closeButton`, `closeLabel`, `description`, `footer`, `fullScreen`, `initialFocus`, `size`, `title` and `unsaved` of Dialog's props. It takes no `children`.
+
 Every other prop, `className` and `ref` go to the [Dialog](../Dialog/README.md)'s `<dialog>`.
 
 ## Component tokens

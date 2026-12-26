@@ -197,3 +197,20 @@ describe('Dashboard on a phone', () => {
     } finally { await page.viewport(900, 700); }
   });
 });
+
+describe('Dashboard: Gemini, 26 December', () => {
+  test('AUD-004: the default dashboard fits 320px at 200% zoom, and the activity\'s words go under the avatar rather than into a sliver beside it', async () => {
+    await page.viewport(320, 700);
+    const root = document.documentElement, was = [document.body.style.margin, root.style.fontSize] as const;
+    document.body.style.margin = '0';
+    root.style.fontSize = '200%';
+    try {
+      await render(<SerupaProvider locale="en-US"><Dashboard name="Ana" /></SerupaProvider>);
+      await new Promise((r) => requestAnimationFrame(r));
+      const feed = page.getByRole('region', { name: 'Activity' }).element();
+      // Each event's words take the whole width under the avatar rather than a sliver beside it.
+      const texts = [...feed.querySelectorAll<HTMLElement>('li span.flex.min-w-0.flex-col')].map((s) => s.getBoundingClientRect().width >= s.parentElement!.getBoundingClientRect().width - 1);
+      expect([root.scrollWidth, texts.length > 0 && texts.every(Boolean)]).toEqual([320, true]);
+    } finally { document.body.style.margin = was[0]; root.style.fontSize = was[1]; await page.viewport(900, 700); }
+  });
+});

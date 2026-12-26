@@ -77,11 +77,11 @@ export function PageHeader({ breadcrumb, title, description, primary, secondary 
           {description != null ? <p className="m-0 max-w-prose text-fg-secondary">{description}</p> : null}
         </div>
         {primary || secondary.length ? (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
             {primary ? button(primary, 'primary') : null}
             {secondary.length ? (
               <>
-                <div className="hidden flex-wrap gap-2 sm:flex">{secondary.map((a) => button(a, 'secondary'))}</div>
+                <div className="hidden min-w-0 max-w-full flex-wrap gap-2 sm:flex">{secondary.map((a) => button(a, 'secondary'))}</div>
                 <div className="sm:hidden">
                   <Menu placement="bottom-end" trigger={<IconButton variant="secondary" icon="more_horiz" label={moreLabel} hideTitle />}>
                     {secondary.map((a) => <MenuItem key={a.label} href={a.disabled ? undefined : a.href} icon={a.icon} disabled={a.disabled} onSelect={a.onSelect}>{a.label}</MenuItem>)}

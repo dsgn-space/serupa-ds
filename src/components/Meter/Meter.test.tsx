@@ -192,3 +192,11 @@ describe('Meter', () => {
     expect(splitWords(screen.getByText('Storage').element().parentElement!, 150)).toEqual([]);
   });
 });
+
+describe('Meter: Gemini, 26 December', () => {
+  test('AUD-003: aria-describedby goes to the meter itself, not the wrapper around it', async () => {
+    await render(<><Meter id="m-d" label="Storage" value={50} aria-describedby="m-note" /><p id="m-note">10 GB plan</p></>);
+    const meter = el('m-d').querySelector('[role="meter"]')!;
+    expect([meter.getAttribute('aria-describedby'), el('m-d').hasAttribute('aria-describedby')]).toEqual(['m-note', false]);
+  });
+});

@@ -111,7 +111,7 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
           <OfflineBanner online={online} placement="inline">These are the events loaded before you went offline. New ones show when you’re back.</OfflineBanner>
           <PageHeader title="Activity log" description="What people did in this workspace, newest first. Kept for a year."
             primary={onExport && !loadFailed ? { label: 'Export', onSelect: () => onExport(found) } : undefined} />
-          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the activity log" onRetry={() => onRetry?.()} headingLevel={2} /> : <>
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the activity log" onRetry={onRetry} headingLevel={2} /> : <>
             <div className="flex flex-wrap items-end gap-3">
               <Field label="Search the log" className="min-w-0 grow basis-60">
                 <SearchInput value={query} onChange={(e) => refine(() => setQuery(e.target.value))} onClear={() => refine(() => setQuery(''))} clearLabel="Clear the search" />

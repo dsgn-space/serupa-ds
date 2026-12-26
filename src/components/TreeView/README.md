@@ -118,6 +118,8 @@ The [WAI-ARIA tree pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/).
 | `invalid` | boolean | `false` | Sets `aria-invalid` on the tree. A Field with an `error` sets it for you. |
 | `aria-label` | string | | What the tree holds ("Files"). |
 
+It leaves out `onChange` of the `<ul>` it renders. A change comes through `onValueChange` instead.
+
 `className`, `style`, `ref` and other props go to the `<ul role="tree">`, which has `data-component="tree-view"`.
 
 ## Component tokens

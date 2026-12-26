@@ -167,7 +167,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">This is your plan as it was when the page loaded. Changes and payments need a connection.</OfflineBanner>
           <PageHeader title="Billing" description="Your plan, what it costs, and what you’ve paid." />
-          {loadFailed ? <EmptyLoadFailed title="Couldn’t load billing" onRetry={() => onRetry?.()} headingLevel={2} /> : loading ? (
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load billing" onRetry={onRetry} headingLevel={2} /> : loading ? (
             ['Plan', 'Usage', 'Invoices'].map((t, i) => (
               <section key={t} aria-labelledby={`billing-loading-${i}`} className="flex flex-col gap-4">
                 <Heading level={2} size="lg" id={`billing-loading-${i}`}>{t}</Heading>
@@ -228,7 +228,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
 
             <section aria-labelledby="billing-invoices" className="flex flex-col gap-4">
               <Heading level={2} size="lg" id="billing-invoices">Invoices</Heading>
-              {invoicesFailed ? <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load your invoices" description="Your plan and payment method above are up to date." onRetry={() => onRetry?.()} />
+              {invoicesFailed ? <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load your invoices" description="Your plan and payment method above are up to date." onRetry={onRetry} />
               : invoices.length ? (
                 <Table caption="Invoices" hideCaption pinEnd>
                   <TableHead><TableRow>

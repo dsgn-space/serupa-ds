@@ -105,6 +105,8 @@ A month arrow that reaches the month holding `min` or `max` turns disabled, so f
 | `autoFocus` | `boolean` | `false` | Focus the selected day (or today) when it appears. |
 | `previousLabel`, `nextLabel` | `string` | `"Previous month"`, `"Next month"` | The month buttons' names. |
 
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onValueChange` instead.
+
 `className`, `ref` and other props go to the outer `<div>`.
 
 ## Component tokens

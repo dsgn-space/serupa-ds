@@ -569,3 +569,15 @@ describe('SortableList (bug hunt, 23 December)', () => {
     });
   });
 });
+
+describe('SortableList: Gemini, 26 December', () => {
+  test('AUD-004: a key something before it already handled (preventDefault) leaves the picked-up row as it is', async () => {
+    await render(<SerupaProvider locale="en-US"><div onKeyDownCapture={(e) => { if (e.key === 'Escape') e.preventDefault(); }}><List /></div></SerupaProvider>);
+    const h = handle('Apollo');
+    h.focus();
+    await userEvent.keyboard(' ');
+    expect(h.getAttribute('aria-pressed')).toBe('true');
+    await userEvent.keyboard('{Escape}');
+    expect(h.getAttribute('aria-pressed')).toBe('true');
+  });
+});

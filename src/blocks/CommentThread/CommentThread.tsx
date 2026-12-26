@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { isComposing } from '../../internal/ime';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Button } from '../../components/Button/Button';
 import { Field } from '../../components/Field/Field';
@@ -12,7 +11,10 @@ import { MentionInput, mentionsIn, type MentionOption } from '../../components/M
 import { toast } from '../../components/Toast/Toast';
 import { EmptyLoadFailed } from '../EmptyStates/EmptyStates';
 import { announce } from '../../internal/announce';
-import { useLatest } from '../../internal/cn';
+
+// Kept in this file, not imported from the package's own code, so an app that copies the block needs nothing else.
+// A key pressed while an input method is still composing a word (Japanese, Chinese, Korean) belongs to the word.
+const isComposing = (e: React.KeyboardEvent) => e.nativeEvent.isComposing || e.keyCode === 229;
 
 /* Comment thread (BL8): comments with who and when, a reply box with a character count, and edit and delete for
    your own, for an app to copy. What it carries (WCAG 2.2):
@@ -162,7 +164,9 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
   const id = React.useId();
   const [hidden, setHidden] = React.useState<ReadonlySet<string>>(new Set());
   const [editing, setEditing] = React.useState<string | null>(null);
-  const editingRef = useLatest(editing);
+  const editingRef = React.useRef(editing);
+  // every render: the newest value, for the handlers below to read later.
+  React.useEffect(() => { editingRef.current = editing; });
   const [draft, setDraft] = React.useState('');
   const [reply, setReply] = React.useState('');
   const [error, setError] = React.useState(false);
@@ -228,7 +232,7 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
       <Heading level={headingLevel} id={id} ref={heading} tabIndex={-1} className="outline-none">{l.title}</Heading>
       {loadFailed ? (
         // A reply to comments no one can see would be a guess, so the reply box waits for them too.
-        <EmptyLoadFailed title={l.loadFailed} onRetry={() => onRetry?.()} headingLevel={Math.min(headingLevel + 1, 4) as 3 | 4} />
+        <EmptyLoadFailed title={l.loadFailed} onRetry={onRetry} headingLevel={(headingLevel + 1) as 3 | 4 | 5} />
       ) : loading ? (
         <ul role="list" aria-busy="true" className="m-0 flex list-none flex-col gap-4 p-0">
           {Array.from({ length: loadingCount }, (_, i) => (

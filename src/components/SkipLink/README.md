@@ -49,6 +49,8 @@ import { SkipLink } from "@diki-stwn/serupa-ds";
 | `id` | `string` | | Goes to the `<a>`. |
 | `onClick` | `(e) => void` | | Called first; call `e.preventDefault()` to stop it moving focus. |
 
+It leaves out `href` of the `<a>` it renders.
+
 `className`, `ref` and other props go to the `<a>`.
 
 ## Component tokens

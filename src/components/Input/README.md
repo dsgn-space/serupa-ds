@@ -121,6 +121,8 @@ Drawn from the `Icons` story.
 | `maxLength` | number | | The most characters, counted as people see them (an emoji is one), applied by Input |
 | `actions` | node | | InputAction buttons at the end of the box, after the field in the Tab order, disabled with it |
 
+It takes no `children`.
+
 ### InputAction
 
 | Prop | Type | Default | What it does |

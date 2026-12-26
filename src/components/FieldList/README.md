@@ -104,6 +104,8 @@ Drawn from the `Errors` story.
 | `reorderable` | boolean | `false` | A handle on each row puts the rows in order ([SortableList](../SortableList/README.md)) |
 | `disabled` | boolean | `false` | Disables every field, Remove and Add |
 
+It leaves out `onChange` of the `<fieldset>` it renders. A change comes through `onValueChange` instead.
+
 `className`, `ref` and other props go to the `<fieldset>`, which has `data-component="field-list"`.
 
 ## Component tokens

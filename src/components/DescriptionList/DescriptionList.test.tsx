@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
+import { page } from 'vitest/browser';
 import { THEMES, contrast, css } from '../../../tools/test/vitest/helpers';
 import { Skeleton } from '../Skeleton/Skeleton';
 import { DescriptionItem, DescriptionList } from './DescriptionList';
@@ -117,5 +118,30 @@ describe('DescriptionList', () => {
     const busy = heights();
     await rerender(<Lists busy={false} />);
     expect(heights()).toEqual(busy);
+  });
+});
+
+describe('DescriptionList: Gemini, 26 December', () => {
+  // At 320px (WCAG 1.4.10), with the page's own margin off, and the root font doubled for 200% zoom: how wide the
+  // page is, and how far left anything starts.
+  const narrow = async (ui: React.ReactNode, zoom = false) => {
+    await page.viewport(320, 700);
+    const root = document.documentElement, was = [document.body.style.margin, root.style.fontSize] as const;
+    document.body.style.margin = '0';
+    if (zoom) root.style.fontSize = '200%';
+    try {
+      const screen = await render(ui);
+      await new Promise((r) => requestAnimationFrame(r));
+      const left = Math.min(0, ...[...screen.container.querySelectorAll('*')].map((e) => Math.round(e.getBoundingClientRect().left)));
+      const width = root.scrollWidth;
+      await screen.unmount();
+      return { width, left };
+    } finally { document.body.style.margin = was[0]; root.style.fontSize = was[1]; await page.viewport(900, 700); }
+  };
+
+  test('AUD-005: inline, centered in a fit-content box, it fits 320px at 200% zoom', async () => {
+    const ui = <div style={{ display: 'flex', justifyContent: 'center' }}><div style={{ width: 'fit-content' }}><DescriptionList layout="inline"><DescriptionItem term="Owner">Ana Lima</DescriptionItem></DescriptionList></div></div>;
+    const got = await narrow(ui, true);
+    expect([got.width, got.left]).toEqual([320, 0]);
   });
 });

@@ -83,6 +83,8 @@ The element the step points at gets a 2px primary ring (`[data-tour-target]`), s
 | `onFinish` | `() => void` | | Called when Done is pressed on the last step, before it closes. |
 | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `2` | The heading level of each title. |
 
+It leaves out `content`, `role` and `title` of the `<div>` it renders. It takes no `children`.
+
 `className`, `id`, `ref` and other props go to the panel's `<div>` (its title and text take ids made from `id`). The words (Back, Next, Done, Step 2 of 4, Close) come from `<SerupaProvider labels>`.
 
 ## Component tokens

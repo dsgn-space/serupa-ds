@@ -63,6 +63,9 @@ import { RelativeTime } from "@diki-stwn/serupa-ds";
 | `absoluteAfter` | `number \| false` | `7` | After this many days, ago or ahead, it shows the date instead of words. `false`: words however far. |
 | `absoluteFormat` | `Intl.DateTimeFormatOptions` | `{ dateStyle: 'medium' }` | How that date is written. |
 | `locale` | `string` | the provider's, else the browser's | When it differs from the provider's, the element carries `lang`, so screen readers read the words in that language. |
+
+It leaves out `dateTime` of the `<time>` it renders. It takes no `children`.
+
 Every other prop, `className` and `ref` go to the `<time>`, which has `data-component="relative-time"`.
 
 ## Component tokens

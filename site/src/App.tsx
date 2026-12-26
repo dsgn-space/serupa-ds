@@ -44,7 +44,9 @@ export function App({ initial = null }: { initial?: Initial }) {
   const page = pageAt(path);
   const section = sections.find((s) => s.lead && s.path === path);
   // The page drawn ahead of time is taken over once the first render is in: what draws after it is the browser's own.
-  React.useEffect(() => takeOver(false), []);
+  // data-site-live: the page answers now. Its script comes after the page has drawn (tools/site/host.mjs), so a check
+  // waits for this before it presses anything, rather than for the drawn page's heading.
+  React.useEffect(() => { takeOver(false); document.documentElement.setAttribute('data-site-live', ''); }, []);
   return <ErrorBoundary resetKeys={[path]}>
     {path in VIEWS ? <View key={path} path={path} /> : page ? <Doc page={page} initial={initial && 'Content' in initial ? initial : null} /> : section ? <Index key={section.path} section={section} />
       : path.startsWith('/frame/') ? <Frame id={path.slice(7)} initial={initial && 'slug' in initial ? initial : null} /> : <NotFound />}

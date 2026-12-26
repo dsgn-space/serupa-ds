@@ -445,3 +445,13 @@ describe('Select (bug hunt, 24 December)', () => {
     });
   });
 });
+
+describe('Select: Gemini, 26 December', () => {
+  test('AUD-005: read-only, it leaves Alt+ArrowLeft and Alt+ArrowRight to the browser, and still keeps Alt+ArrowDown from opening it', async () => {
+    const screen = await render(<Select aria-label="Plan" readOnly options={['a', 'b']} defaultValue="a" />);
+    const select = screen.getByRole('combobox', { name: 'Plan' }).element() as HTMLSelectElement;
+    select.focus();
+    const press = (key: string) => { const ev = new KeyboardEvent('keydown', { key, altKey: true, bubbles: true, cancelable: true }); select.dispatchEvent(ev); return ev.defaultPrevented; };
+    expect(['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp'].map(press)).toEqual([false, false, true, true]);
+  });
+});

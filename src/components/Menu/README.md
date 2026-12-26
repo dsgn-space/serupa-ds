@@ -125,6 +125,8 @@ A mouse opens the menu as the button is pressed, so it can be dragged onto an it
 | `aria-label` | string | | The menu's name. Without it, the button's text names it |
 | `className`, `style`, other HTML attributes and a ref | | | Go on the menu panel: `data-testid`, an `id`, other `aria-*` and a ref reach it, as on Radix's and React Aria's menu content. Its `onKeyDown` runs before the menu's keys and can call `preventDefault()` to stop them |
 
+It leaves out `defaultValue` and `onChange` of MenuGroup's props; `role` of the `<div>` it renders. A change comes through `onValueChange` instead.
+
 The menu panel's id is made for you unless you pass one, and the trigger's `aria-controls` points at it while it's open. An id on the trigger stays on the trigger.
 
 ### ContextMenu

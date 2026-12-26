@@ -102,6 +102,8 @@ Drawn from the `Disabled` story.
 | `defaultOpen` | `boolean` | `false` | Shows the list at first. Focus stays in the field either way. |
 | `onOpenChange` | `(open, { reason }) => void` | | Called when the list asks to open or close, and why. |
 
+It leaves out `onChange` of the `<input>` it renders. A change comes through `onValueChange` instead. It takes no `children`.
+
 `disabled`, `readOnly`, `id`, `aria-*`, `onBlur`, `onKeyDown` and `ref` go to the text field; `className` and `style` to the box.
 
 `autoComplete` is `off` unless you pass one.

@@ -122,7 +122,7 @@ export function Pricing({ plans, currency, period, defaultPeriod = 'monthly', on
           const perMonth = shown === 'yearly' ? plan.yearly / 12 : plan.monthly;
           return (
             <Card as="li" key={plan.id} padding="lg" variant={plan.recommended ? 'elevated' : 'outline'} aria-labelledby={`${uid}-${plan.id}-name`}
-              className={plan.recommended ? 'grid row-span-5 grid-rows-subgrid min-w-0 gap-4 wrap-anywhere border-accent' : 'grid row-span-5 grid-rows-subgrid min-w-0 gap-4 wrap-anywhere'}>
+              className={plan.recommended ? 'grid grid-cols-1 row-span-5 grid-rows-subgrid min-w-0 gap-4 wrap-anywhere border-accent' : 'grid grid-cols-1 row-span-5 grid-rows-subgrid min-w-0 gap-4 wrap-anywhere'}>
               <div className="flex flex-wrap items-center gap-2">
                 <Heading level={headingLevel} id={`${uid}-${plan.id}-name`}>{plan.name}</Heading>
                 {plan.recommended && <Badge tone="primary">{l.recommended}</Badge>}
@@ -136,9 +136,9 @@ export function Pricing({ plans, currency, period, defaultPeriod = 'monthly', on
                 {shown === 'yearly' && plan.yearly > 0 && <span className="w-full text-sm text-fg-secondary">{l.billedYearly(money(plan.yearly))}</span>}
               </p>
               <ul role="list" aria-label={l.included(plan.name)} className="m-0 flex list-none flex-col gap-2 p-0 text-sm">
-                {plan.features.map((f) => <li key={f} className="flex items-center gap-2"><Icon name="check" size="sm" className="shrink-0 text-fg-success" />{f}</li>)}
+                {plan.features.map((f) => <li key={f} className="flex min-w-0 items-center gap-2"><Icon name="check" size="sm" className="shrink-0 text-fg-success" />{f}</li>)}
               </ul>
-              <div className="self-center">
+              <div className="min-w-0 self-center">
                 {plan.current
                   ? <p className="text-sm font-semibold">{l.current}</p>
                   : <Button className="w-full" variant={plan.recommended ? 'primary' : 'secondary'} onClick={() => onChoose(plan.id, shown)}>{l.choose(plan.name)}</Button>}

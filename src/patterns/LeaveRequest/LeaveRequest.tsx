@@ -204,7 +204,7 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
           <PageHeader breadcrumb={[{ label: 'Time off', href: '#time-off' }, { label: 'Request leave' }]} title="Request leave" />
 
           <div className="pt-6">
-            {loadFailed ? <EmptyLoadFailed title="Couldn’t load your leave" onRetry={() => onRetry?.()} headingLevel={2} />
+            {loadFailed ? <EmptyLoadFailed title="Couldn’t load your leave" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading leave" /></Card> : (
                 <div className="grid items-start gap-6 md:grid-cols-3">
                   <div className="flex flex-col gap-8 md:col-span-2">

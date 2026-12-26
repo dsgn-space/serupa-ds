@@ -35,4 +35,26 @@ describe('theme.js', () => {
       await expect.poll(() => seen.at(-1)).toBe(`blue-${scheme}:auto`);
     } finally { p.done(); }
   });
+
+  // Gemini's site review, 25 December: on a slowed phone a long docs page took a second to switch, the browser drawing
+  // it twice for the crossfade. A crossfade that was slow to start is the last one: the next switch is at once.
+  test('after a crossfade that was slow to start, the next switch is made at once, without one', async () => {
+    const p = await page('data-brand="blue" data-mode="light"');
+    try {
+      if (p.win.document.readyState !== 'complete') await new Promise((ok) => p.win.addEventListener('load', ok, { once: true }));
+      const doc: { startViewTransition?: (o: { update: () => void }) => object } = p.win.document;
+      let fades = 0;
+      // A crossfade that takes 200 ms to draw the page as it was before calling the change.
+      doc.startViewTransition = (o: { update: () => void }) => {
+        fades++;
+        const done = new Promise<void>((ok) => p.win.setTimeout(() => { o.update(); ok(); }, 200));
+        return { ready: done, updateCallbackDone: done, finished: done, skipTransition() {} };
+      };
+      p.win.Serupa.theme.set({ mode: 'dark' });
+      expect(p.html.getAttribute('data-theme')).toBe('blue-light');
+      await expect.poll(() => p.html.getAttribute('data-theme')).toBe('blue-dark');
+      p.win.Serupa.theme.set({ mode: 'light' });
+      expect([p.html.getAttribute('data-theme'), fades]).toEqual(['blue-light', 1]);
+    } finally { p.done(); }
+  });
 });

@@ -68,6 +68,9 @@ formatNumber(1234, "id-ID", { format: "compact" })                  // "1,2 rb",
 | `options` | `Intl.NumberFormatOptions` | | Any other options; they win. |
 | `animate` | `boolean` | `false` | When the value changes, the characters that changed fade in over `motion-change-sm`. |
 | `locale` | `string` | the provider's, else the browser's | When it differs from the provider's, the element carries `lang`, so screen readers read the number in that language. |
+
+It takes no `children`.
+
 Every other prop, `className` and `ref` go to the `<data>`, which has `data-component="formatted-number"` and `data-format`. Your own `title` wins over the compact tooltip.
 
 `formatNumber(value, locale?, options?)` gives the same words outside React, and in a Server Component; `options` takes `format` and every `Intl.NumberFormat` option.

@@ -57,6 +57,8 @@ import { FabMenu } from "@diki-stwn/serupa-ds";
 | `open` | `boolean` | | Open it yourself (controlled), with `onOpenChange`. |
 | `onOpenChange` | `(open: boolean) => void` | | Called when it opens or closes. |
 
+It leaves out `onClick` of Fab's props.
+
 `extended`, `size`, `disabled`, `className`, `ref` and the other [Fab](../Fab/README.md) props go to the Fab's `<button>`.
 
 ## Component tokens

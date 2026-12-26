@@ -16,7 +16,7 @@ import { IconTile } from "@diki-stwn/serupa-ds";
 ## When to use
 
 - At the start of a Card's header, a settings row or a feature list, beside the title that says what it is.
-- At the top of an EmptyState, as a quieter mark than an Illustration.
+- At the top of an [EmptyState](../EmptyState/README.md), as a quieter mark than an Illustration.
 
 ## When not to use
 
@@ -86,9 +86,3 @@ Each is an optional override: set it on the page, a container or one tile. The l
 | `--icon-tile-radius-sm` | `radius-control` | The corners at size sm (6px). |
 | `--icon-tile-radius-xl` | `radius-container` | The corners at size xl (12px). |
 <!-- token-table:end -->
-
-## Related
-
-- [Avatar](../Avatar/README.md): a person's picture or initials.
-- [Icon](../Icon/README.md): the icon on its own.
-- [EmptyState](../EmptyState/README.md): often starts with an IconTile.

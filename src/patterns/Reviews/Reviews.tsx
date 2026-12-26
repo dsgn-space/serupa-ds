@@ -112,7 +112,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the reviews loaded before you went offline. Marking one helpful needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: product, href: '#product' }, { label: 'Reviews' }]} title={`Reviews of the ${product}`} />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the reviews" onRetry={() => onRetry?.()} headingLevel={2} /></div>
+          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the reviews" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading reviews" /></Card> : (<>
           <div className="grid grid-cols-1 gap-6 pt-6 md:grid-cols-3">
             <section aria-labelledby="reviews-summary" className="flex flex-col gap-4">

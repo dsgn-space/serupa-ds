@@ -115,6 +115,8 @@ Drawn from the `Disabled` story.
 | `required` | boolean | `false` | `aria-required` on the group, `required` on each radio |
 | `readOnly` | boolean | `false` | Focusable and read out (`aria-readonly` on the group), and the form still sends the choice, unlike `disabled`; arrows, Space and clicks don't change it, and `onValueChange` doesn't run |
 
+It leaves out `type` of the `<input>` it renders.
+
 Other props (`aria-label`, `aria-labelledby`, `className`…) and `ref` go to the `<div role="radiogroup">`, which has `data-component="radio-group"` and `data-orientation`.
 
 ### Radio props

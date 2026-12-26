@@ -99,6 +99,8 @@ Drawn from the `Upload` story.
 | `disabled` | `boolean` | `false` | Turns the link and buttons off. |
 | `id` | `string` | | Goes to the root `<div>`. |
 
+It takes no `children`.
+
 `className`, `ref` and other props go to the `<div>`.
 
 ## Component tokens

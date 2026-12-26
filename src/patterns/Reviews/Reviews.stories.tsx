@@ -21,7 +21,8 @@ export const NoReviews: Story = { args: { reviews: [] } };
 export const Loading: Story = { args: { loading: true } };
 
 /** Couldn't load: it says so, with Try again. */
-export const LoadFailed: Story = { args: { loadFailed: true } };
+// With onRetry, as an app passes it: Try again shows only when there is something to try again.
+export const LoadFailed: Story = { args: { loadFailed: true, onRetry: () => {} } };
 
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */
 export const Offline: Story = { args: { online: false } };

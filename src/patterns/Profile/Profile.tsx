@@ -160,7 +160,7 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
             description="What other people see of you." />
 
           <div className="pt-6">
-            {loadFailed ? <EmptyLoadFailed title="Couldn’t load your profile" onRetry={() => onRetry?.()} headingLevel={2} />
+            {loadFailed ? <EmptyLoadFailed title="Couldn’t load your profile" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading profile" /></Card> : (
                 <div className="grid items-start gap-6 md:grid-cols-3">
                   <form onSubmit={save} noValidate aria-labelledby="edit" className="flex flex-col gap-4 md:col-span-2">

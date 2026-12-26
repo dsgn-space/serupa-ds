@@ -74,6 +74,8 @@ Drawn from the `Playground` story.
 | `legend` | `boolean` | `true` | The key to the four states |
 | `id` | `string` | | Goes to the root `<div>`. |
 
+It takes no `children`.
+
 `className`, `ref` and other props go to the root `<div>`.
 
 ## Component tokens

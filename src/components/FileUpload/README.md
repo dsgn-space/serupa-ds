@@ -106,6 +106,8 @@ const [status, setStatus] = useState(new Map<File, FileUploadStatus>());
 | `onRetry` | `(file) => void` | | A failed file's retry button calls it. Without it there's no retry button. |
 | `thumbnails` | `boolean` | `false` | A picture of each image file in place of its type icon. |
 
+It leaves out `defaultValue` and `onChange` of the `<div>` it renders. A change comes through `onFilesChange` instead.
+
 `formatFileSize(bytes, locale?)` is exported too: `1.5 MB` or `820 kB`, in steps of 1000, as macOS, iOS and Android count (so a `maxSize` of `5_000_000` reads "5 MB", and one of `5 * 1024 * 1024` reads "5.2 MB"), or with a locale the same as FormattedNumber's `format="bytes"` (`formatFileSize(1_500_000, "id-ID")` is `1,5 MB`). FileUpload writes each size, and the size in a refusal, in the provider's locale. `className`, `ref` and other props go to the root `<div>`. Its `focus()` and `autoFocus` move focus to the choose button, so a form library that focuses the first invalid field after a failed submit lands on it.
 
 ## Component tokens

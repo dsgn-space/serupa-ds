@@ -88,3 +88,11 @@ describe('Article printed', () => {
     } finally { await commands.printMedia(false); }
   });
 });
+
+describe('Article: Gemini, 26 December', () => {
+  test('AUD-005: the byline\'s avatar beside the written name is decorative, so the name is read once', async () => {
+    const screen = await render(<SerupaProvider locale="en-US"><Article /></SerupaProvider>);
+    const avatar = screen.container.querySelector('article header [data-component="avatar"]')!;
+    expect([avatar.hasAttribute('role'), avatar.getAttribute('aria-hidden')]).toEqual([false, 'true']);
+  });
+});

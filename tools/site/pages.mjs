@@ -22,10 +22,13 @@ const walk = (dir, out = []) => {
   return out;
 };
 
+/** Text without the HTML tags in it (<kbd>?</kbd> is "?"), taken out again until none is left. */
+const untag = (s) => { let was; do { was = s; s = s.replace(/<\/?[a-z][^<>]*>/g, ''); } while (s !== was); return s; };
+
 /** The first sentence of a guide (README.md), without its Markdown links, code ticks or emphasis: what the component is for. */
 export function summaryOf(guide) {
   const intro = (/^# .*\n+([^\n#`|<{-][^\n]*)/m.exec(guide) || [])[1] ?? '';
-  return (/^.*?[.!?](?=\s|$)/.exec(intro) || [intro])[0].replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/`/g, '').replace(/\*\*([^*]+)\*\*|\*([^*\s][^*]*)\*/g, '$1$2');
+  return untag((/^.*?[.!?](?=\s|$)/.exec(intro) || [intro])[0].replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/`/g, '').replace(/\*\*([^*]+)\*\*|\*([^*\s][^*]*)\*/g, '$1$2'));
 }
 
 /** The other names a guide gives under its first paragraph ("**Also called:** modal, popup."), so the docs' search

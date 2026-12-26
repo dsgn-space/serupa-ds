@@ -71,7 +71,7 @@ Drawn from the `Open` story.
 
 - The drawer is named by its title, "Notifications". The list is a `<ul>`, so screen readers hear how many there are.
 - An unread one's title starts with "Unread:", for screen readers; the dot is hidden from them. Tone icons are hidden too, so put the meaning in the title.
-- **Contrast:** descriptions and times read 4.5:1, and the unread dot 3:1, on the drawer in every theme (`NotificationCenter.test.tsx`). In forced colors (Windows high contrast) the dot is drawn in CanvasText, so it doesn't vanish into the Canvas background.
+- **Contrast:** descriptions and times read 4.5:1, and the unread dot 3:1, on the drawer in every theme but Yellow Light, whose dot is 1.9:1 by its token plan (`NotificationCenter.test.tsx`). An unread one also has a bolder title and says so in words for screen readers, so nothing rests on the dot alone. In forced colors (Windows high contrast) the dot is drawn in CanvasText, so it doesn't vanish into the Canvas background.
 - **What's still yours:** name the button that opens it with the unread count, and say what each notification is about in its title, not only its tone.
 
 ### Keyboard
@@ -104,7 +104,7 @@ Drawn from the `Open` story.
 | `onClear` | `() => void` | | Shows "Clear all" in the footer while the list has any. It can't be undone, so it asks first in the footer ("Clear every notification? This can’t be undone."), with focus on "Keep them"; the destructive "Clear all" beside it calls `onClear`. When the button chosen goes away, focus moves to the other one or to the empty line. |
 | `emptyText` | ReactNode | `"No notifications yet"` | What shows with none. |
 | `settingsHref` | string | | Where people choose which notifications they get. The footer then starts with a "Notification settings" link to it, so someone who gets too many can turn some off from the drawer. |
-| `description`, `footer`, `unsaved` | never | | Not taken: the list is the content, the footer holds its buttons, and there is nothing to edit. |
+| `children`, `description`, `footer`, `unsaved` | never | | Not taken: the list is the content, the footer holds its buttons, and there is nothing to edit. |
 | `open` | boolean | | Controlled: whether it's open. |
 | `defaultOpen` | boolean | `false` | Uncontrolled: open at first. |
 | `onOpenChange` | `(open, details) => void` | | Called when people ask to close it. |

@@ -49,6 +49,14 @@ for (const name of fs.readdirSync(DIR).sort()) {
   t(`${name}: the guide says what the keyboard does`, ok, why);
   // A keys table sits under its own "### Keyboard" heading, where readers and the page's contents find it, not inside a bullet.
   if (table) t(`${name}: the keys table sits under "### Keyboard"`, /^### Keyboard\b[\s\S]*^\| Key \|/m.test(a11y), 'put "### Keyboard" over the | Key | Does | table, after the Accessibility bullets, and take the table out of the list');
+  // ...and nowhere else: a "### Keyboard" or a keys table under Props (Timeline's was) is missed by a reader looking
+  // under Accessibility, where every other guide has it (Gemini's site review, 25 December).
+  const outside = md.replace(/^## Accessibility\s*$[\s\S]*?(?=^## )/m, '').replace(/^```[\s\S]*?^```/gm, '');
+  t(`${name}: "### Keyboard" and the keys table are only under Accessibility`, !/^### Keyboard\b|^\s*\| Key \|/m.test(outside), 'move them under ## Accessibility, after its bullets');
+  // A table ends at a blank line: a sentence right under its last row is read as one more row of one cell
+  // (FormattedNumber's note under Props was, Gemini's site review, 25 December).
+  const glued = md.replace(/^```[\s\S]*?^```/gm, '').split('\n').map((l, i, a) => (/^\|/.test(l) && a[i + 1] && /^[^|\s<]/.test(a[i + 1]) ? a[i + 1] : null)).filter(Boolean);
+  t(`${name}: every table ends with a blank line`, !glued.length, `put a blank line before: ${glued.map((l) => l.slice(0, 60)).join(' | ')}`);
   // Do and don't (docs/doDont.tsx): each Do followed by its Don't, and every story they name exported from the stories file.
   const dd = (md.split(/^### Do and don't\s*$/m)[1] || '').split(/^##+ /m)[0];
   if (dd) {

@@ -15,4 +15,7 @@
 .srp-page-section--divider { border-block-start: var(--border-width-1) solid var(--page-section-border, var(--separator)); }
 .srp-page-section__inner { --srp-page-section-gap: initial; display: flex; flex-direction: column; gap: var(--srp-page-section-gap, var(--page-section-gap, var(--spacing-8))); }
 .srp-page-section--center .srp-page-section__inner { align-items: center; text-align: center; }
+/* Each part is at most the section's width and breaks a long word: centered, one wider than the section ran off
+   both edges, and its start was out of reach even by scrolling (320px, WCAG 1.4.10). */
+.srp-page-section__inner > * { min-width: var(--spacing-0); max-width: var(--sizing-full); overflow-wrap: anywhere; }
 }

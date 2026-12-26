@@ -2,7 +2,7 @@
 
 A data table built on native table markup: a header row, body rows and an optional footer, in a bordered frame that scrolls sideways when the table is too wide. Rows shade on hover (or every other one with `striped`), can be selected with a checkbox column (`TableSelectCell`) or opened to show their details (`TableExpandCell`), and columns can be sorted, resized, pinned while the rest scroll, and shown or hidden (`TableColumnsMenu`).
 
-**Also called:** data table.
+**Also called:** data table, sortable table, sorting.
 
 ```jsx
 import { Table, TableHead, TableBody, TableFoot, TableRow, TableHeaderCell, TableCell, TableSelectCell } from '@diki-stwn/serupa-ds';
@@ -152,6 +152,8 @@ With Ctrl, ⌘ or Alt held, a resize handle leaves the arrows, Home and End to t
 | `pinEnd` | boolean | `false` | Keeps the last column in view while the table scrolls sideways |
 | `loading` | boolean | `false` | Its rows are loading: sets `aria-busy` on the table. Pair it with `TableLoadingRows` |
 | `containerProps` | div props | none | Go to the scrolling frame, which has `data-component="table"`. An `aria-label` or `aria-labelledby` here names the frame only while it scrolls (when it's a region); a caption takes precedence |
+
+It leaves out `description` and `variant` of Checkbox's props. It takes no `children`.
 
 `className`, `ref` and everything else go to the `<table>`.
 
