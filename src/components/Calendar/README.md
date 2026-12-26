@@ -132,7 +132,7 @@ Each is an optional override: set it on the page, a container or one calendar. T
 | `--calendar-outside-color` | `fg-tertiary` | Days of the months before and after: 3:1 or more on surface, below 4.5:1 on purpose, so the month shown stands out. |
 | `--calendar-outside-color-hover` | `fg` | A day of the months before and after, under the pointer: full text, so it keeps 4.5:1 on the hover fill. |
 | `--calendar-day-bg-hover` | `fill-secondary` | A day or preset under the pointer, as Pagination's pages. |
-| `--calendar-day-bg-pressed` | `fill` | A day while it's pressed, one step past hover. |
+| `--calendar-day-bg-pressed` | `fill-secondary` | Removed in 22.0.0: a held day, month, heading or shortcut keeps its fill. While it lasts, a color set here still shows under a press. |
 | `--calendar-today-color` | `fg-accent` | Today's number (4.5:1 on surface). |
 | `--calendar-today-color-hover` | `fg` | Today's number under the pointer: full text, as fg-accent drops under 4.5:1 on the hover fill in dark. |
 | `--calendar-bg-selected` | `accent` | The selected day. |

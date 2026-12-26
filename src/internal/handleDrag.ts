@@ -18,6 +18,8 @@ interface DragHandlers {
 const EDGE = 48;   // px from a scrolling edge where a drag starts scrolling
 const STEP = 16;   // px per frame at the very edge
 const SLOP = 4;    // px a press moves before it counts as a drag
+const HOLD = 300;  // ms a finger rests on an item before it picks it up
+const REST = 8;    // px a resting finger may drift; past that it's scrolling the page
 
 /** A press on something of its own (the handle, a button, a link or a field in the app's content), not on the item. */
 export const onControl = (t: EventTarget | null) => t instanceof Element && !!t.closest('button, a, input, select, textarea, label, summary, audio, video, [contenteditable="true"], [draggable="true"], [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="slider"], [role="menuitem"]');
@@ -42,8 +44,35 @@ export function useHandleDrag() {
   const pointerRef = React.useRef<HandlePointer | null>(null);
   const draggedRef = React.useRef(false);
   const stop = React.useRef<(() => void) | null>(null);
-  React.useEffect(() => () => { if (stop.current) stop.current(); }, []);
-  const begin = (key: string | number, e: { pointerId: number; clientX: number; clientY: number }, row: Element, h: DragHandlers) => {
+  const letGo = React.useRef<(() => void) | null>(null);
+  React.useEffect(() => () => { if (stop.current) stop.current(); if (letGo.current) letGo.current(); }, []);
+  /** Stops the browser scrolling under a finger that carries an item. Heard on the list before any touch starts (iOS
+      ignores one added during a touch), and on what was touched, which a move may take out of the list. */
+  const keepStill = React.useCallback((e: TouchEvent) => { if (pointerRef.current && pointerRef.current.moved && e.cancelable) e.preventDefault(); }, []);
+  /** A finger (or pen) resting on an item: held for a moment it picks the item up; moved first, it scrolls the page. */
+  const hold = (e: PointerEvent, start: (at: { pointerId: number; pointerType: string; button: number; clientX: number; clientY: number }) => void) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    if (letGo.current) letGo.current();
+    const target = e.target as Element, at = { pointerId: e.pointerId, pointerType: e.pointerType, button: 0, clientX: e.clientX, clientY: e.clientY };
+    const done = (ev?: Event) => {
+      if (ev && (ev as PointerEvent).pointerId !== at.pointerId) return;
+      clearTimeout(timer); letGo.current = null;
+      window.removeEventListener('pointermove', drift); window.removeEventListener('pointerup', done); window.removeEventListener('pointercancel', done);
+      window.removeEventListener('contextmenu', menu, true); target.removeEventListener('touchmove', keepStill as EventListener);
+    };
+    const drift = (ev: PointerEvent) => {
+      if (ev.pointerId !== at.pointerId || (pointerRef.current && pointerRef.current.moved)) return;
+      if (Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) > REST) done();
+      else { at.clientX = ev.clientX; at.clientY = ev.clientY; }
+    };
+    const menu = (ev: Event) => ev.preventDefault();   // a long press opens no menu here: it picks the item up
+    const timer = setTimeout(() => start(at), HOLD);
+    letGo.current = done;
+    window.addEventListener('pointermove', drift); window.addEventListener('pointerup', done); window.addEventListener('pointercancel', done);
+    window.addEventListener('contextmenu', menu, true); target.addEventListener('touchmove', keepStill as EventListener, { passive: false });
+  };
+  // held: picked up already (hold), so it lifts before it moves.
+  const begin = (key: string | number, e: { pointerId: number; pointerType?: string; clientX: number; clientY: number }, row: Element, h: DragHandlers, held = false) => {
     if (stop.current) stop.current();   // a press still held ends first: its off() clears pointerRef
     const b = row.getBoundingClientRect();
     pointerRef.current = { id: e.pointerId, key, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY, gx: e.clientX - b.left, gy: e.clientY - b.top, moved: false };
@@ -93,6 +122,14 @@ export function useHandleDrag() {
     stop.current = off;
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
     window.addEventListener('selectstart', own); window.addEventListener('dragstart', own);
+    // A finger's events go to what it first touched, and stop when the move takes that out of the page (a card drawn
+    // again in another column). The list or board stays, so it takes them. A pointer that's already gone can't be taken.
+    if (e.pointerType && e.pointerType !== 'mouse') try { row.closest('[data-component]')?.setPointerCapture(e.pointerId); } catch { /* let go already */ }
+    if (held) {
+      pointerRef.current.moved = true; draggedRef.current = true;
+      h.place(pointerRef.current);
+      frame = requestAnimationFrame(tick);
+    }
   };
-  return { pointerRef, draggedRef, begin };
+  return { pointerRef, draggedRef, begin, hold, keepStill };
 }

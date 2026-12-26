@@ -349,7 +349,7 @@ describe('DateRangePicker', () => {
 });
 
 describe('DateRangePicker popup on a phone (GR9)', () => {
-  test('with the months stacked, the popup is one month wide and keeps 8px from both sides of the screen, in LTR and RTL', async () => {
+  test('one month shows, the start\'s, with both arrows, and the popup is as wide as it and keeps 8px from both sides of the screen, in LTR and RTL', async () => {
     try {
       for (const w of [320, 390]) {
         await page.viewport(w, 900);
@@ -358,7 +358,9 @@ describe('DateRangePicker popup on a phone (GR9)', () => {
           await userEvent.click(btn('gr9'));
           await expect.poll(() => isOpen('gr9')).toBe(true);
           const p = pop('gr9').getBoundingClientRect(), cals = [...pop('gr9').querySelectorAll('[role=grid]')].map((g) => g.getBoundingClientRect());
-          expect(cals[1]!.top).toBeGreaterThan(cals[0]!.bottom);   // stacked
+          expect(cals.length).toBe(1);
+          expect(day('gr9', '2025-03-10')?.closest('td')?.getAttribute('aria-selected')).toBe('true');
+          expect(['Previous month', 'Next month'].map((n) => getComputedStyle(pop('gr9').querySelector(`button[aria-label="${n}"]`)!).visibility)).toEqual(['visible', 'visible']);
           expect(p.left).toBeGreaterThanOrEqual(7.5);
           expect(w - p.right).toBeGreaterThanOrEqual(7.5);
           expect(p.width).toBeLessThan(cals[0]!.width + 48);   // one month plus its padding, not two across

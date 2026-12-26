@@ -101,7 +101,7 @@ Each is an optional override: set it on the page, a container or one alert. The 
 | `--alert-title-color` | `fg` | The title. |
 | `--alert-text` | `fg` | The message (4.5:1 on every tone's background). |
 | `--alert-link` | `fg` | A link in an alert, underlined (4.5:1 on every tint; the brand color falls under it). |
-| `--alert-action-bg` | `bg-raised` | The background of a secondary action button: the surface behind the alert, so the brand-colored label keeps 4.5:1 on every status tint. |
+| `--alert-action-bg` | `bg-raised` | The background of a secondary or outline action button: the surface behind the alert, so the status tint doesn't show through it and the brand-colored label keeps 4.5:1 on every tint. |
 | `--alert-action-bg-hover` | `accent-subtle` | The brand tint laid over a hovered secondary action's background. |
 
 **Opacity**

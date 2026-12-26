@@ -38,7 +38,7 @@ Drawn from the `Disabled` story.
 - Wrap it in [Field](../Field/README.md) with one label for the range, and put the expected format in the `hint`. Field's `id` goes to the start field.
 - Set `startLabel` and `endLabel` to fit the task ("Check-in", "Check-out") so each field has a clear name.
 - Use `min`, `max` and `isDateDisabled` to block days rather than rejecting a range afterwards. Blocked days can't be an end but can sit inside a range, so check for them yourself if a range must not cross them.
-- In narrow places, such as a side panel, set `months={1}`. Two months stack below 640px anyway, and the popup is then one month wide, 8px clear of both sides of the screen.
+- In narrow places, such as a side panel, set `months={1}`. A screen under 640px shows one month anyway, the start's first, with arrows to turn it.
 - In a plain form, use `startName` and `endName`: each end is sent as `yyyy-mm-dd`.
 
 ### Do and don't
@@ -92,7 +92,7 @@ Drawn from the `Disabled` story.
 | `onInvalidInput` | `(text, reason) => void` | | Called when text typed in either field is put back: `"unreadable"` (not a date) or `"unavailable"` (outside `min`..`max`, disabled, or an end before the start). Screen readers also hear that it wasn't accepted (`inputNotAccepted`). The same words show under the field (`.srp-input-rejected`, read with it) until the text changes. |
 | `min`, `max` | `Date \| string` | | Days outside can't be either end. A Date or `"yyyy-mm-dd"`. |
 | `isDateDisabled` | `(date: Date) => boolean` | | Days that can't be an end. They can sit inside a range. |
-| `months` | `1 \| 2` | `2` | Months side by side in the popup (stacked below 640px). |
+| `months` | `1 \| 2` | `2` | Months side by side in the popup (one below 640px). |
 | `locale`, `weekStartsOn`, `weekNumbers` | | the browser's | As in DatePicker. The calendars and both fields carry `lang` when it differs from the provider's. |
 | `calendar` | as Calendar's | `'gregory'` | The calendar system the popup's months follow, as in DatePicker. The typed dates stay Gregorian. |
 | `size`, `invalid`, `disabled`, `readOnly` | | | Like Input. |

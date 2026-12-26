@@ -52,6 +52,8 @@
 /* A secondary action sits on the surface behind the alert, not on its status tint: the brand color is under 4.5:1
    on some tints in dark (violet on success or warning). Hovered, the brand tint is laid over that surface. */
 .srp-alert__actions > .srp-btn--secondary:not(.srp-btn--destructive) { --button-secondary-bg: var(--alert-action-bg, var(--bg-raised)); --button-secondary-bg-hover: var(--alert-action-bg-hover, var(--accent-subtle)); }
+/* An outline action too: Button's own fill is see-through in dark, and the status tint showing through it looks muddy. */
+.srp-alert__actions > .srp-btn--outline { --button-outline-bg: var(--alert-action-bg, var(--bg-raised)); --button-destructive-outline-bg: var(--alert-action-bg, var(--bg-raised)); }
 /* The × balances the icon: as far in from the end edge as the icon is from the start, and level with the first line.
    The button is bigger than its ×, so it reaches out into the padding by the difference, keeping its whole target. */
 .srp-alert__dismiss {

@@ -55,9 +55,11 @@
 .srp-sortable-list__handle:active { background: var(--sortable-list-handle-bg-pressed, var(--fill)); color: var(--sortable-list-handle-active, var(--fg)); }
 .srp-sortable-list__handle:focus-visible { outline: var(--focus-ring-width) solid var(--sortable-list-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-sortable-list--sorting { -webkit-user-select: none; user-select: none; }
-/* dragFrom="item": the whole row can be taken by the mouse. The closed hand is only for a row the pointer carries: one
+/* dragFrom="item": the whole row can be taken. The closed hand is only for a row the pointer carries: one
    picked up with a click or the keyboard isn't in anyone's hand. */
 .srp-sortable-list[data-drag-from="item"] .srp-sortable-list__item { cursor: var(--cursor-grab); }
+/* A finger held on it picks it up, rather than selecting its words or opening the phone's menu for a link or picture. */
+@media (pointer: coarse) { .srp-sortable-list[data-drag-from="item"] .srp-sortable-list__item { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } }
 .srp-sortable-list[data-carrying], .srp-sortable-list[data-carrying] :is(.srp-sortable-list__item, .srp-sortable-list__handle) { cursor: var(--cursor-grabbing); }
 .srp-sortable-list__content { flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }   /* a long word wraps inside its row (RF1) */
 @media (prefers-reduced-motion: reduce) { .srp-sortable-list__item { transition: none; } }

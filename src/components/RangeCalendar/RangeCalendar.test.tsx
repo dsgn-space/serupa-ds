@@ -137,6 +137,23 @@ describe('RangeCalendar', () => {
     await expect.element(page.getByRole('grid', { name: 'January 2027' })).toBeVisible();
   });
 
+  test('two months on a screen under 640px: one shows, its arrows turn it, a range can run into the next month, and wider brings the second back', async () => {
+    const log: [Got, { start: string; end: string }][] = [];
+    const shown = () => page.getByRole('grid').elements().map((g) => document.getElementById(g.getAttribute('aria-labelledby')!)!.textContent);
+    try {
+      await page.viewport(390, 800);
+      await render(<Stay months={2} defaultValue={{ start: '2026-11-28', end: '2026-12-02' }} log={log} />);
+      expect(shown()).toEqual(['November 2026']);
+      await userEvent.click(day('2026-11-20'));
+      await userEvent.click(page.getByRole('button', { name: 'Next month' }));
+      expect(shown()).toEqual(['December 2026']);
+      await userEvent.click(day('2026-12-03'));
+      expect(log.map((l) => l[1])).toEqual([{ start: '2026-11-20', end: '2026-12-03' }]);
+      await page.viewport(900, 700);
+      await expect.poll(shown).toEqual(['December 2026', 'January 2027']);
+    } finally { await page.viewport(900, 700); }
+  });
+
   test('two months: an arrow across the edge between them moves focus to the other grid, and the months stay put; past the last, they turn', async () => {
     const months: Date[] = [];
     await render(<Stay months={2} onMonthChange={(m) => months.push(m)} />);

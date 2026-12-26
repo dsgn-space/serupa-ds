@@ -125,7 +125,7 @@
       "period-bg-hover": {
         "$type": "color",
         "$value": "{color.fill-secondary}",
-        "$description": "A period under the pointer, as in Calendar: a step lighter than the panel in dark, before pressed.",
+        "$description": "A period under the pointer, as in Calendar: a step lighter than the panel in dark.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--period-picker-period-bg-hover"
@@ -134,8 +134,9 @@
       },
       "period-bg-pressed": {
         "$type": "color",
-        "$value": "{color.fill}",
-        "$description": "A period while pressed.",
+        "$value": "{color.fill-secondary}",
+        "$description": "Removed in 22.0.0: a held period keeps its fill. While it lasts, a color set here still shows under a press.",
+        "$deprecated": "Removed in 22.0.0: a held period keeps its fill. While it lasts, a color set here still shows under a press.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--period-picker-period-bg-pressed"
