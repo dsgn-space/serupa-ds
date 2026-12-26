@@ -11,8 +11,6 @@ import { say } from './words';
 
 type Kind = 'keyword' | 'tag' | 'attribute' | 'string' | 'comment';
 export interface Snippet { code: string; colors: Array<[from: number, to: number, kind: Kind]> }
-/** A stories file's snippets, by the name each story is exported under. */
-export type ExampleCode = Record<string, Snippet>;
 
 /** A story's code, fetched when someone asks to see it; null for one there is no code to show for. */
 export async function codeOf(entry: StoryEntry): Promise<Snippet | null> {

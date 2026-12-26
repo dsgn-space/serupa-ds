@@ -23,6 +23,6 @@ declare module 'virtual:site-facts' {
 }
 
 declare module 'virtual:site-code' {
-  const code: Record<string, () => Promise<{ default: import('./code').ExampleCode }>>;
+  const code: Record<string, () => Promise<{ default: Record<string, import('./code').Snippet> }>>;
   export default code;
 }
