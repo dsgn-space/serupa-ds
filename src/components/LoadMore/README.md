@@ -27,7 +27,7 @@ Drawn from the `LongText` story.
 1. **Summary** (`.srp-load-more__summary`): how many are shown of how many there are.
 2. **Load more** (`.srp-load-more__button`): adds the next page of items below the ones shown.
 
-## Usage
+## How to use
 
 - Pass `count` (how many are shown) and `total` when you know it, so people see "Showing 20 of 134" and hear "20 more loaded. Showing 40 of 134."
 - Return the fetch's promise from `onLoadMore`: the button shows loading and takes no second press until it settles. Or set `loading` from your own fetch state. A rejected promise just ends the loading state: show the error yourself (an [Alert](../Alert/README.md) above the button, say), since LoadMore says nothing about it.

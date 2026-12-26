@@ -13,7 +13,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** `allowHalf` takes half stars. */
 export const HalfStars: Story = { name: 'Half stars', args: { allowHalf: true, defaultValue: 3.5, clearable: true } };
+/** With a label and a hint from Field. */
 export const InAField: Story = {
   name: 'In a field',
   args: { 'aria-label': undefined },
@@ -24,7 +26,9 @@ export const InAField: Story = {
     </Field>;
   },
 };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defaultValue: undefined, value: 4.3, 'aria-label': 'Average' } };
+/** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {
   render: () => <div className="flex flex-col gap-3">
     <Rating aria-label="Small" size="sm" defaultValue={2} />
@@ -32,14 +36,17 @@ export const Sizes: Story = {
     <Rating aria-label="Large" size="lg" defaultValue={4} />
   </div>,
 };
+/** The red edge goes with an error message from Field. */
 export const Invalid: Story = {
   args: { 'aria-label': undefined, defaultValue: undefined },
   render: (args) => <Field label="How was your stay?" error="Choose a rating to send your review." required>
     <Rating {...args} name="stay-required" />
   </Field>,
 };
+/** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true, defaultValue: 2 } };
 
+/** Long words and many items, in a narrow space. */
 export const Overflow: Story = {
   args: { max: 10, defaultValue: 7 },
   render: (args) => <div className="w-40"><Rating {...args} /></div>,

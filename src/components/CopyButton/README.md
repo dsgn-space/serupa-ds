@@ -33,23 +33,23 @@ Drawn from the `VariantsAndSizes` story.
 4. **Failed icon** (`.srp-copy-btn__icon--failed`): shown instead when the browser refused.
 5. **Labels** (`.srp-copy-btn__labels`): "Copy" and "Copied" in the same place, cross-fading. The button hugs the one it shows, so "Copied" doesn't sit in a button sized for a long "Copy the API key". "Couldn’t copy" joins them only while it shows.
 
-## Usage
+## How to use
 
 - Show the text next to the button too, so people can see what they copy and select it themselves if copying fails.
 - Name what's copied when there are several on a page: "Copy link", "Copy the API key". With `iconOnly`, `children` is the button's name.
 - `value` can be a function, called when the button is pressed, for text that's costly to build or changes. It can return a promise, such as a fetch: the copy is handed to the clipboard within the press and filled in when the text arrives, so Safari, which refuses a copy once the press is over, still takes it. While it's fetched the button takes no second press, and shows loading if it takes a while.
 
-### Do and don't
-
-- **Do:** Show the text beside the button, so people see what they copy and can select it if copying fails. (`DoShowTheText`)
-- **Don't:** Put the button on its own: people copy something they can't check. (`DontButtonAlone`)
-
-## Behavior
+### Behavior
 
 - Copies with the Clipboard API, and falls back to the older `execCommand("copy")` on pages where that API isn't available (plain `http:` or an iframe without permission).
 - Then shows a check (success color; on a primary button, its text color) and "Copied" for `timeout` ms (2000). The button hugs the label it shows, so its width follows "Copied". The copy icon cross-fades into the check (a short scale and blur when motion is allowed).
 - If the browser refuses, it says "Couldn’t copy. Select the text and copy it yourself." (`labels.copyFailed`), shows an error icon (danger color) and "Couldn’t copy" (`labels.copyFailedShort`) for the same `timeout`, and calls `onCopyError`. So people who see the button aren't left thinking it worked. The button can grow to fit those words while they show: a failure is rare, and worth noticing.
 - Your `onClick` runs first; call `event.preventDefault()` in it to stop the copy.
+
+### Do and don't
+
+- **Do:** Show the text beside the button, so people see what they copy and can select it if copying fails. (`DoShowTheText`)
+- **Don't:** Put the button on its own: people copy something they can't check. (`DontButtonAlone`)
 
 ## Accessibility
 

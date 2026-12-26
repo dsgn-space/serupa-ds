@@ -31,14 +31,19 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = { render: () => <Board /> };
 // "In progress" is over its limit of 2: the count says so in words, not only in red.
 // The columns' headings are h2 here: the story sits right under the docs page's h1, and an h3 would skip a level.
+/** Drag a card by its handle, or move it with the keyboard. */
 export const Default: Story = { render: () => <Board headingLevel={2} /> };
 // Narrower than the board: it scrolls sideways in its own box.
+/** Narrower than its columns, the board scrolls sideways. */
 export const Narrow: Story = { render: () => <Board width={420} /> };
 /** dragFrom="handle", the default: only the handle drags, so the words on a card can be selected. */
 export const DragFromHandle: Story = { name: 'Drag from the handle', render: () => <Board dragFrom="handle" /> };
+/** The cards can't be moved. */
 export const Disabled: Story = { render: () => <Board disabled /> };
+/** `headingLevel` fits the columns' headings into the page's outline. */
 export const HeadingLevel: Story = { name: 'Heading level', render: () => <Kanban aria-label="Board" headingLevel={2} columns={BOARD.slice(0, 2)} getKey={(t) => t.id} getLabel={(t) => t.title} renderCard={Card} onMove={() => {}} /> };
 // The stress story (G14): long titles and words, many cards in a column.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: () => <Board columns={[
     { id: 'a', title: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung', items: [{ id: 'l1', title: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung 🎉 and a title long enough to wrap twice' }] },

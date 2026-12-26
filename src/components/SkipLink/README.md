@@ -21,7 +21,7 @@ import { SkipLink } from "@diki-stwn/serupa-ds";
 - For links within a page's content (a table of contents, "Back to top"): use a [Link](../Link/README.md) to the section's `#id`.
 - For something only screen readers should read: use [VisuallyHidden](../VisuallyHidden/README.md).
 
-## Usage
+## How to use
 
 - Give the main content `id="main"`, or pass its id as `target`. With no element of that id on the page, following it warns in development and does nothing more than a plain `#` link.
 - Its text is "Skip to content" (`labels.skipToContent`, "Langsung ke konten" in Indonesian). Pass children for other words, such as "Skip to results" with `target="results"`.

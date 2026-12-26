@@ -36,7 +36,7 @@ Drawn from the `Playground` story.
 3. **Summary** (`.srp-status-tracker__summary`): the share of days up and the number of incidents, or your own line.
 4. **Legend** (`.srp-status-tracker__legend`): the four states with their shapes.
 
-## Usage
+## How to use
 
 - Give days oldest first, one entry for each day in the range, with `state: "none"` for days without data so the strip's length stays true.
 - Add a `note` to each bad day: what happened and for how long. It's said with the day.

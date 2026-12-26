@@ -40,6 +40,7 @@ export const Disabled: Story = { args: { disabled: true } };
 /** Read-only: the lists show what was chosen, with no Add or Remove. */
 export const ReadOnly: Story = { args: { readOnly: true } };
 // The stress story (G14): long names, a description, and more than fit, so each list scrolls.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     'aria-label': 'Permissions',

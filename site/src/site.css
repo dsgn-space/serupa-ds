@@ -13,6 +13,8 @@
 
 .site-body { flex: auto; display: grid; grid-template-columns: minmax(0, 1fr); inline-size: 100%; max-inline-size: var(--screen-2xl); margin-inline: auto; }
 .site-side, .site-aside { display: none; }
+/* The page fills the window's height with the footer at its end, however little the page says. */
+.site-body { grid-template-rows: 1fr auto; }
 .site-main { min-inline-size: 0; padding: var(--spacing-8) var(--spacing-4) var(--spacing-16); outline: none; }
 /* The heading takes the focus when the page changes (router.tsx): that is for a screen reader, so no ring. */
 .site-main h1[tabindex="-1"] { outline: none; }
@@ -20,7 +22,7 @@
 @media (min-width: 40rem) { .site-main { padding-inline: var(--spacing-8); } }
 @media (min-width: 64rem) {
   .site-body[data-side] { grid-template-columns: 17rem minmax(0, 1fr); }
-  .site-side { display: block; position: sticky; inset-block-start: var(--srp-navbar-offset, 0px); block-size: calc(100dvh - var(--srp-navbar-offset, 0px)); overflow-y: auto; border-inline-end: var(--border-width-1) solid var(--separator); }
+  .site-side { display: block; position: sticky; grid-row: 1 / span 2; inset-block-start: var(--srp-navbar-offset, 0px); block-size: calc(100dvh - var(--srp-navbar-offset, 0px)); overflow-y: auto; border-inline-end: var(--border-width-1) solid var(--separator); }
   .site-browse { display: none; }
   .site-main { padding: var(--spacing-12) var(--spacing-12) var(--spacing-24); }
 }
@@ -37,8 +39,10 @@
   .site-aside { --table-of-contents-panel-gap: calc(var(--srp-navbar-offset, 0px) + var(--spacing-16)); }
 }
 .site-sidebar { inline-size: 100%; border: 0; background: transparent; }
+/* Under the content, beside the list of pages: the list stays put to the page's end. */
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-3) var(--spacing-6); padding: var(--spacing-6) var(--spacing-4); border-block-start: var(--border-width-1) solid var(--separator); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 @media (min-width: 40rem) { .site-footer { padding-inline: var(--spacing-8); } }
+@media (min-width: 64rem) { .site-body[data-side] > .site-footer, .site-body[data-side] > .contents > .site-footer { grid-column: 2 / -1; padding-inline: var(--spacing-12); } }
 /* A page that is still loading fills the screen, so the footer waits below it rather than showing and then jumping
    away as the page arrives (a layout shift, CLS 0.11 on a phone before). */
 .site-loading { display: grid; place-items: center; min-block-size: 100dvh; }
@@ -67,22 +71,21 @@
 .site-doc[aria-busy] { opacity: 0.6; }
 .site-title { margin-block-end: var(--spacing-8); }
 .site-eyebrow { margin-block-end: var(--spacing-2); color: var(--fg-accent); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-semibold); }
-.site-since { margin-block-start: var(--spacing-2); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.site-title__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-3) var(--spacing-4); }
+.site-also { max-inline-size: var(--container-prose); margin-block-start: var(--spacing-2); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 /* On a laptop the search leaves its keys out, so the bar's links stay in sight rather than folding into the menu button. */
-@media (max-width: 83.99rem) { .site-search .srp-kbd { display: none; } }
+@media (max-width: 83.99rem) { .site-search .srp-kbd { display: none; } .site-search { --button-padding-x-md: var(--spacing-2); } .site .srp-navbar { --navbar-gap: var(--spacing-4); } }
 /* The narrowest phones have room for the mark and the bar's buttons, not the name too: it stays in the link's label. */
 @media (max-width: 22.49rem) { .site-brand { font-size: 0; gap: 0; } }
 /* Before the page's script has measured the top bar (Navbar folds its links behind the menu button when they don't
    fit), its nine links ran past the screen's edge between 768px and about 970px wide, and the page scrolled sideways
    until then. They're cut off at the bar's edge instead, for that moment; the clip margin keeps a focus ring whole. */
 .site .srp-navbar:not([data-fold]) .srp-navbar__nav { overflow-x: clip; overflow-clip-margin: var(--spacing-1); }
-/* The import line wraps inside its own box on a phone, and its Copy button stays beside it rather than on a line alone. */
+/* The command wraps inside its own box on a phone, and its Copy button stays beside it rather than on a line alone. */
 .site-get { display: flex; align-items: center; gap: var(--spacing-2); margin-block-start: var(--spacing-4); }
 .site-get > :not(.site-get__line) { flex: none; }
 .site-get__line { min-inline-size: 0; overflow-wrap: anywhere; padding: var(--spacing-1) var(--spacing-2); border: var(--border-width-1) solid var(--separator); border-radius: var(--radius-inner); background: var(--bg-sunken); color: var(--fg); font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .site-h1 + .site-get { margin-block: calc(-1 * var(--spacing-2)) var(--spacing-6); }
-/* The guide (docs/blocks.tsx Guide) opens with the same line for Storybook, whose title block has none; here the title says it. */
-.sb-since { display: none; }
 .site-h1 { font-size: var(--text-4xl); line-height: var(--text-4xl--line-height); letter-spacing: var(--tracking-tight); }
 .site-lead { max-inline-size: var(--container-prose); margin-block-start: var(--spacing-3); color: var(--fg-secondary); font-size: var(--text-lg); line-height: var(--leading-relaxed); }
 .site-lead > .site-p { max-inline-size: none; margin: 0; }
@@ -117,15 +120,7 @@ ol.site-list { list-style: decimal; }
 .site-table--props .site-code { overflow-wrap: break-word; }
 .site-more { margin-block-start: var(--spacing-3); }
 /* The docs' own blocks (a token table, the theme playground, a diagram) keep a step of space from the text above. */
-.site-doc > :where(div, figure, table, details):not([class*="site-"], .sb-copy-guide) { margin-block-start: var(--spacing-6); }
-/* The docs' own blocks: the note under a guide's title, the tests list and the changes list. */
-.sb-copy-guide { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); margin-block-start: var(--spacing-4); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
-:is(.sb-tested, .sb-changes) { margin-block-start: var(--spacing-12); padding-block-start: var(--spacing-8); border-block-start: var(--border-width-1) solid var(--separator); }
-:is(.sb-tested, .sb-changes) > h2 { font-size: var(--text-2xl); line-height: var(--text-2xl--line-height); font-weight: var(--font-semibold); letter-spacing: var(--tracking-tight); }
-:is(.sb-tested, .sb-changes) > p { max-inline-size: var(--container-prose); margin-block-start: var(--spacing-4); line-height: var(--leading-relaxed); }
-:is(.sb-tested, .sb-changes) details { margin-block-start: var(--spacing-4); }
-:is(.sb-tested, .sb-changes) summary { cursor: var(--cursor-interactive); font-weight: var(--font-semibold); }
-.sb-tested li { margin-block: var(--spacing-1); }
+.site-doc > :where(div, figure, table, details):not([class*="site-"]) { margin-block-start: var(--spacing-6); }
 .site-doc [role="region"][tabindex="0"]:not([class*="srp-"]):focus-visible { outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: var(--focus-ring-offset); }
 /* On a phone a written table's cells (and the labels' and conformance tables') may break anywhere, so it fits the column. Not the docs'
    own wide tables (the contrast matrix, the token explorer): they scroll in their frame, and broken there a pair's name
@@ -172,9 +167,23 @@ ol.site-list { list-style: decimal; }
 .site-demo__frame { display: block; inline-size: 100%; block-size: min(44rem, 90dvh); border: 0; background: var(--bg); }
 .site-demo__stage:focus-visible { outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: calc(-1 * var(--focus-ring-width)); }
 .site-demo__bar { display: flex; flex-wrap: wrap; gap: var(--spacing-1); justify-content: flex-end; padding: var(--spacing-1) var(--spacing-2); border-block-start: var(--border-width-1) solid var(--separator); background: var(--bg-sunken); }
-.site-demo__bar > .site-languages { max-block-size: min(var(--spacing-96), calc(100dvh - var(--spacing-4))); }
-.site-languages__own { color: var(--fg-secondary); }
-.site-demo__code:not([hidden]) { padding: var(--spacing-3); border-block-start: var(--border-width-1) solid var(--separator); background: var(--bg-sunken); }
+.site-demo__code:not([hidden]) { border-block-start: var(--border-width-1) solid var(--separator); background: var(--bg-sunken); }
+.site-demo__code > :not(.site-snippet) { margin: 0; padding: var(--spacing-4); }
+/* An example's code goes on from its bar, with no frame of its own, and its copy button in the corner over it. */
+.site-snippet { position: relative; }
+.site-snippet > .srp-code-block { border: 0; border-radius: 0; background: transparent; }
+.site-snippet .srp-code-block__pre { padding-inline-end: var(--spacing-12); max-block-size: 32rem; }
+.site-snippet__copy { position: absolute; inset-block-start: var(--spacing-2); inset-inline-end: var(--spacing-2); }
+/* Its colors (code.tsx), each 4.5:1 on the code's background, light and dark. */
+::highlight(site-code-keyword) { color: light-dark(var(--red-700), var(--red-300)); }
+::highlight(site-code-tag) { color: light-dark(var(--blue-700), var(--blue-300)); }
+::highlight(site-code-attribute) { color: light-dark(var(--purple-700), var(--purple-300)); }
+::highlight(site-code-string) { color: light-dark(var(--green-700), var(--green-300)); }
+::highlight(site-code-comment) { color: var(--fg-secondary); }
+@media (forced-colors: active) { ::highlight(site-code-keyword), ::highlight(site-code-tag), ::highlight(site-code-attribute), ::highlight(site-code-string), ::highlight(site-code-comment) { color: CanvasText; } }
+.site-language { display: flex; align-items: end; gap: var(--spacing-2); margin-block-start: var(--spacing-4); }
+.site-language > :first-child { inline-size: min(100%, 18rem); }
+.site-language > :nth-child(2) { display: inline-flex; align-items: center; block-size: var(--spacing-8); }
 /* The room a story keeps for a panel that is open in Storybook's canvas: here it opens on a press, over the page. */
 [data-site-demo] [data-room-for-overlay] { min-block-size: 0 !important; }
 [data-site-away] [role="tooltip"] { visibility: hidden; }
@@ -182,13 +191,8 @@ ol.site-list { list-style: decimal; }
 .site-held { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--spacing-3) var(--spacing-4); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .site-story > .site-p { margin-block-start: var(--spacing-2); color: var(--fg-secondary); }
 
-.site-prevnext { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-4); margin-block-start: var(--spacing-16); }
-.site-prevnext__link { display: flex; flex-direction: column; gap: var(--spacing-1); padding: var(--spacing-4); border: var(--border-width-1) solid var(--separator); border-radius: var(--radius-surface); color: var(--fg); text-decoration: none; transition: var(--transition-colors); }
-.site-prevnext__link:hover { border-color: var(--border); background: var(--fill-secondary); }
-.site-prevnext__link:focus-visible { outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: var(--focus-ring-offset); }
-.site-prevnext__link--next { text-align: end; }
-.site-prevnext__dir { color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
-.site-prevnext__name { font-weight: var(--font-semibold); overflow-wrap: anywhere; }
+.site-prevnext { display: flex; flex-wrap: wrap; gap: var(--spacing-3); margin-block-start: var(--spacing-16); }
+.site-prevnext__next { margin-inline-start: auto; }
 
 /* ── Index pages ───────────────────────────────────────────────────────────────────────────────────────────── */
 .site-index { max-inline-size: var(--container-7xl); margin-inline: auto; }
@@ -227,6 +231,12 @@ ol.site-list { list-style: decimal; }
 /* ── The principles ─────────────────────────────────────────────────────────────────────────────────────────── */
 .site-principles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--spacing-8) var(--spacing-6); padding: 0; list-style: none; }
 .site-principles--two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); margin-block-start: var(--spacing-8); }
+/* Side by side, two principles' names, lines and pictures start level, however many lines each text takes. */
+.site-principles--two > .site-principle { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+.sb-principles { display: grid; gap: 0 var(--spacing-8); }
+.sb-principles > section { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 48rem) { .sb-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.site-doc .sb-principles { margin-block-start: 0; }
 .site-principle { padding-block-start: var(--spacing-4); border-block-start: var(--border-width-2) solid var(--fg-accent); }
 .site-principle__n { display: block; color: var(--fg-secondary); font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-variant-numeric: tabular-nums; }
 .site-principle__name { margin-block-start: var(--spacing-1); font-size: var(--text-xl); line-height: var(--text-xl--line-height); }
@@ -262,10 +272,3 @@ ol.site-list { list-style: decimal; }
 .site-sample { display: flex; flex-direction: column; gap: var(--spacing-4); }
 
 /* ── The story ───────────────────────────────────────────────────────────────────────────────────────────────── */
-.site-decisions { margin-block-start: var(--spacing-6); padding: 0; list-style: none; border-block-start: var(--border-width-1) solid var(--separator); }
-.site-decision { display: flex; gap: var(--spacing-4); padding-block: var(--spacing-3); border-block-end: var(--border-width-1) solid var(--separator); }
-.site-decision__n { flex: none; color: var(--fg-secondary); font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--leading-relaxed); font-variant-numeric: tabular-nums; }
-.site-decision > .site-p { max-inline-size: none; margin: 0; }
-/* A decision a later one replaced: its title quieter, and which one replaced it at the end of the row. */
-.site-decision:has(.site-decision__note) > .site-p { color: var(--fg-secondary); }
-.site-decision__note { flex: none; margin-inline-start: auto; color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--leading-relaxed); }

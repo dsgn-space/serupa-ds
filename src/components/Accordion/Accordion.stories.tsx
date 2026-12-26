@@ -26,10 +26,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** Several sections can stay open at once, for people who compare answers. */
 export const Multiple: Story = { args: { selectionMode: 'multiple', defaultValue: ['shipping', 'returns'] } };
 
+/** A frame around the sections, for an accordion that stands on its own. */
 export const Card: Story = { args: { variant: 'card' } };
 
+/** A section that can't open yet stays in place, so people know it's there. */
 export const WithDisabled: Story = {
   args: { children: [...items, <AccordionItem key="gift" value="gift" title="Gift wrapping (coming soon)" disabled>Not yet available.</AccordionItem>] },
 };
@@ -37,6 +40,7 @@ export const WithDisabled: Story = {
 /** selectionMode="multiple" with showExpandAll: one button opens every item, then closes them all. */
 export const ExpandAll: Story = { args: { selectionMode: 'multiple', showExpandAll: true, defaultValue: [] } };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     children: [

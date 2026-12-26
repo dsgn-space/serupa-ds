@@ -34,7 +34,7 @@ Drawn from the `Playground` story.
 1. **Sidebar** (`.srp-sidebar-layout__side`): the narrow column, `sidebarWidth` wide while the two share a line.
 2. **Content** (`.srp-sidebar-layout__content`): the wide column, which takes the rest.
 
-## Usage
+## How to use
 
 - Put what supports the content in the narrow column, and the content itself in `children`. On a phone the narrow column comes first (or last, with `sidebarPlacement="end"`), so keep it short.
 - `sidebarWidth` takes a sizing token name: `container-3xs` (256px, the default) for filters, `container-xs` (320px) for a summary with prices.

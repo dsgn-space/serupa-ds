@@ -26,14 +26,18 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** How values change over time. Each line has its own marker as well as its color. */
 export const Line: Story = {};
+/** Compares categories side by side, with a pattern on each series as well as a color. */
 export const Bar: Story = {
   args: {
     type: 'bar', title: 'Orders by region', categories: ['North', 'South', 'East', 'West'],
     series: [{ name: '2025', values: [420, 380, 510, 290] }, { name: '2026', values: [460, 350, 580, 340] }, { name: '2027 target', values: [500, 400, 600, 380] }],
   },
 };
+/** A line with its area filled, to show volume. */
 export const Area: Story = { args: { type: 'area' } };
+/** Each series sits on the one below, so the top edge is the total. */
 export const AreaStacked: Story = {
   name: 'Area, stacked',
   args: {
@@ -45,9 +49,11 @@ export const AreaStacked: Story = {
     ],
   },
 };
+/** The parts of one whole. Keep it to a few. */
 export const Donut: Story = {
   args: { type: 'donut', title: 'Traffic by source', categories: ['Search', 'Direct', 'Social', 'Email', 'Referral'], series: [{ name: 'Visits', values: [4200, 2600, 1800, 900, 500] }] },
 };
+/** Past seven categories, the rest join into one "Other" slice. */
 export const DonutOther: Story = {
   name: 'Donut, more than eight categories',
   args: {
@@ -56,18 +62,22 @@ export const DonutOther: Story = {
     series: [{ name: 'Orders', values: [920, 780, 640, 610, 330, 280, 210, 180, 120, 90] }],
   },
 };
+/** With one series the title says it all, so the legend is hidden. */
 export const OneSeries: Story = {
   name: 'One series, no legend',
   args: { title: 'Daily active users', hideLegend: true, series: [{ name: 'Users', values: [12, 18, 15, 22, 30, 28, 35, 41, 39, 44, 52, 60] }] },
 };
+/** `null` leaves a gap in the line instead of a drop to zero. */
 export const Gaps: Story = {
   name: 'Missing values',
   args: { title: 'Readings', series: [{ name: 'Sensor A', values: [3, 4, null, null, 6, 7, 5, null, 8, 9, 9, 10] }, { name: 'Sensor B', values: [2, 3, 3, 4, null, 5, 6, 6, 7, null, 8, 8] }] },
 };
+/** Bars below zero hang from the zero line. */
 export const Negative: Story = {
   name: 'Negative values',
   args: { type: 'bar', title: 'Profit and loss', categories: ['Q1', 'Q2', 'Q3', 'Q4'], series: [{ name: 'Profit', values: [12, -8, 4, 18] }], hideLegend: true, formatValue: (v: number) => `${v < 0 ? '−' : ''}$${Math.abs(v)}k` },
 };
+/** Eight series is the most a chart can show and still tell apart. */
 export const EightSeries: Story = {
   name: 'Eight series',
   args: {
@@ -76,16 +86,19 @@ export const EightSeries: Story = {
     series: Array.from({ length: 8 }, (_, s) => ({ name: `Series ${s + 1}`, values: [10, 20, 15, 25, 20].map((v, i) => v + s * 6 + ((i * s) % 5)) })),
   },
 };
+/** Each series has a pattern as well as a color. */
 export const EightBars: Story = {
   name: 'Eight series of bars',
   args: { ...EightSeries.args, type: 'bar', title: 'Every chart color, with its pattern', categories: ['Mon', 'Tue', 'Wed'] },
 };
+/** A color for each value, to find the busy spots in a grid. */
 export const Heatmap: Story = {
   args: {
     type: 'heatmap', title: 'Orders by weekday and hour', categories: ['8', '10', '12', '14', '16', '18', '20'],
     series: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((name, d) => ({ name, values: [12, 30, 44, 38, 33, 52, 41].map((v, h) => Math.round(v * (d > 4 ? 0.6 + h * 0.12 : 1.1 - h * 0.05) + ((d * 7 + h * 3) % 9))) })),
   },
 };
+/** Two colors that meet at zero, for values above and below a target. */
 export const HeatmapDiverging: Story = {
   name: 'Heatmap, diverging',
   args: {
@@ -94,12 +107,15 @@ export const HeatmapDiverging: Story = {
     formatValue: (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}%`,
   },
 };
+/** The same numbers as a table, one press away in every chart. */
 export const AsTable: Story = { name: 'As a table', args: { defaultView: 'table' } };
+/** `formatValue` writes the numbers as money, percent or anything else. */
 export const Formatted: Story = {
   name: 'Formatted values',
   args: { type: 'bar', title: 'Revenue', categories: ['Jan', 'Feb', 'Mar'], hideLegend: true, series: [{ name: 'Revenue', values: [1250000, 1830000, 1610000] }], formatValue: (v: number) => new Intl.NumberFormat('en', { style: 'currency', currency: 'USD', notation: 'compact' }).format(v) },
 };
 // The stress story (G14): long words, long labels, more categories than fit; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     title: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung and a title long enough to wrap twice in a narrow column',
@@ -124,6 +140,7 @@ function States(args: ChartProps) {
     </div>
   );
 }
+/** The chart keeps its height while it loads, when it's empty, and when it fails. */
 export const LoadingAndErrors: Story = { name: 'Loading, empty and failed', render: (args) => <States {...args} /> };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

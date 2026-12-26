@@ -29,6 +29,8 @@ export interface Page {
   example: string | null;
   /** The component folder it documents, for a page under src/components/. */
   component: string | null;
+  /** The story its "Languages and RTL" section shows, by its export name, for a component a language changes. */
+  languages: string | null;
 }
 export interface PropDoc { name: string; type: string; required: boolean; default: string | null; description: string; deprecated: string | null }
 export interface ComponentDoc { name: string; description: string; props: PropDoc[] }

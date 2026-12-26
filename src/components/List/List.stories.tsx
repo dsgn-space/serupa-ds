@@ -42,17 +42,20 @@ export const Playground: Story = {
   render: (args) => <div style={{ maxWidth: 480 }}><Members {...args} /></div>,
 };
 
+/** Each row opens a page. */
 export const Links: Story = {
   args: { variant: 'card' },
   render: (args) => <div style={{ maxWidth: 480 }}><Members {...args} links /></div>,
 };
 
+/** The lines start at the text, so the pictures read as one column. */
 export const InsetDividers: Story = {
   name: 'Inset dividers',
   args: { divided: 'inset' },
   render: (args) => <div style={{ maxWidth: 480 }}><Members {...args} /></div>,
 };
 
+/** An icon for each file, with its size and date. */
 export const Files: Story = {
   args: {
     'aria-label': 'Files',
@@ -64,6 +67,7 @@ export const Files: Story = {
   },
 };
 
+/** Each row opens a setting. */
 export const Settings: Story = {
   args: {
     variant: 'card', 'aria-label': 'Settings',
@@ -75,6 +79,7 @@ export const Settings: Story = {
   },
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     children: [
@@ -100,6 +105,7 @@ function States(args: ListProps) {
     </div>
   );
 }
+/** Placeholders as tall as the rows, an empty list, and a failure with a retry. */
 export const LoadingAndErrors: Story = { name: 'Loading, empty and failed', render: (args) => <States {...args} /> };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
@@ -157,6 +163,7 @@ const person = (i: number) => {
   const name = `${FIRST[i % 10]} ${LAST[Math.floor(i / 10) % 10]} ${i + 1}`;
   return { name, email: name.toLowerCase().replace(/ /g, '.') + '@example.com', role: ROLES[i % 3]! };
 };
+/** Ten thousand rows, with only the ones in view drawn. */
 export const Virtual: Story = {
   name: 'Thousands of rows',
   render: (args) => <div style={{ maxWidth: 480 }}>
@@ -166,6 +173,7 @@ export const Virtual: Story = {
   </div>,
 };
 // Rows that are links: Tab moves through the drawn rows, and the one with focus stays drawn when scrolled away.
+/** The same with links. Tab moves through the rows in view. */
 export const VirtualLinks: Story = {
   name: 'Thousands of links',
   render: (args) => <div style={{ maxWidth: 480 }}>
@@ -175,6 +183,7 @@ export const VirtualLinks: Story = {
   </div>,
 };
 // Rows of different heights: each is measured once drawn.
+/** Rows can be of different heights. */
 export const VirtualMixedHeights: Story = {
   name: 'Thousands of rows, different heights',
   render: (args) => <div style={{ maxWidth: 480 }}>

@@ -37,52 +37,62 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** From an icon button at the end of a row. */
 export const IconTrigger: Story = {
   name: 'From an icon button',
   args: { open: undefined, placement: 'bottom-end', trigger: <IconButton icon="more_vert" label="Row actions" /> },
   decorators: [(Story) => <div className="flex justify-end" style={{ maxWidth: 400 }}><Story /></div>],
 };
 
+/** Below the button, lined up with its end edge. */
 export const BottomEnd: Story = {
   name: 'Placement: bottom-end',
   args: { placement: 'bottom-end', trigger: <IconButton icon="more_vert" label="Row actions" variant="secondary" /> },
   decorators: [frame({ display: 'flex', justifyContent: 'center' })],
 };
+/** Above the button, lined up with its start edge. */
 export const TopStart: Story = {
   name: 'Placement: top-start',
   args: { placement: 'top-start' },
   decorators: [frame({ display: 'flex', alignItems: 'flex-end' })],
 };
+/** Above the button, lined up with its end edge. */
 export const TopEnd: Story = {
   name: 'Placement: top-end',
   args: { placement: 'top-end' },
   decorators: [frame({ display: 'flex', alignItems: 'flex-end', justifyContent: 'center' })],
 };
+/** To the right of the button, lined up with its top. */
 export const RightStart: Story = {
   name: 'Placement: right-start',
   args: { placement: 'right-start' },
 };
+/** To the right of the button, lined up with its bottom. */
 export const RightEnd: Story = {
   name: 'Placement: right-end',
   args: { placement: 'right-end' },
   decorators: [frame({ display: 'flex', alignItems: 'flex-end' })],
 };
+/** The menu opens to the left of the button, and moves to the other side when there's no room. */
 export const Left: Story = {
   name: 'Placement: left',
   args: { placement: 'left' },
   decorators: [frame({ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' })],
 };
+/** To the left of the button, lined up with its top. */
 export const LeftStart: Story = {
   name: 'Placement: left-start',
   args: { placement: 'left-start' },
   decorators: [frame({ display: 'flex', justifyContent: 'flex-end' })],
 };
+/** To the left of the button, lined up with its bottom. */
 export const LeftEnd: Story = {
   name: 'Placement: left-end',
   args: { placement: 'left-end' },
   decorators: [frame({ display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-end' })],
 };
 
+/** Labels only. */
 export const WithoutIcons: Story = {
   name: 'Without icons',
   args: {
@@ -95,6 +105,7 @@ export const WithoutIcons: Story = {
     </>,
   },
 };
+/** `shortcut` shows the keys. You handle them. */
 export const Shortcuts: Story = {
   name: 'With shortcuts',
   args: {
@@ -112,6 +123,7 @@ export const Shortcuts: Story = {
   },
   decorators: [frame({ minHeight: 380 })],
 };
+/** An item that can't be used now stays, so people know it exists. */
 export const DisabledItems: Story = {
   name: 'Disabled items',
   args: {
@@ -124,6 +136,7 @@ export const DisabledItems: Story = {
     </>,
   },
 };
+/** Headings and lines keep different kinds of actions apart. */
 export const Groups: Story = {
   name: 'Groups and separators',
   args: {
@@ -164,6 +177,7 @@ export const Checkable: Story = {
   },
   decorators: [frame({ minHeight: 400 })],
 };
+/** An item with `href` is a real link. */
 export const Links: Story = {
   args: {
     trigger: <Button variant="secondary" startIcon="help" endIcon="expand_more">Help</Button>,
@@ -175,6 +189,7 @@ export const Links: Story = {
     </>,
   },
 };
+/** Text that's longer than there's room for. */
 export const LongLabels: Story = {
   name: 'Long labels',
   args: {
@@ -186,6 +201,7 @@ export const LongLabels: Story = {
     </>,
   },
 };
+/** Related choices open beside the menu. */
 export const Submenus: Story = {
   args: {
     trigger: <Button variant="secondary" endIcon="expand_more">File</Button>,
@@ -211,6 +227,7 @@ export const Submenus: Story = {
 };
 
 // Opened (controlled) it shows at the target's corner; in the page a right-click opens it at the pointer.
+/** Opens on a right-click, a long press or Shift+F10. */
 export const Context: Story = {
   render: function Render(_args, ctx) {
     const open = ctx.viewMode === 'docs' ? undefined : true;

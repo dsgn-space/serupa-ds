@@ -49,7 +49,7 @@ Drawn from the `Errors` story.
 6. **List error** (`.srp-field-list__error`): what's wrong with the list as a whole, under the legend.
 7. **Add** (`.srp-field-list__add`): adds a row at the end; at `max`, the limit shows beside it.
 
-## Usage
+## How to use
 
 - Name the rows by what they are, with their place: `itemLabel={(i) => "Phone " + (i + 1)}`. Screen readers hear it as the row's name, and it's in each Remove button ("Remove Phone 2") and in what's announced ("Phone 3 added").
 - Say what Add adds: "Add phone", not "Add" or "Add more".

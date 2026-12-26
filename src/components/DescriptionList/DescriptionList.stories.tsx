@@ -30,7 +30,9 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 /** The term in a column beside its details; under 480px of list width it stacks. */
 export const Default: Story = {};
+/** Each value under its name, for a narrow place or long values. */
 export const Stacked: Story = { args: { layout: 'stacked' } };
+/** A line between the rows, for a long list. */
 export const Dividers: Story = { args: { dividers: true } };
 /** Totals: the amount at the end of each row, the total stronger. */
 export const Split: Story = {
@@ -47,6 +49,7 @@ export const Split: Story = {
 /** In a narrow container the inline layout stacks. */
 export const Narrow: Story = { render: (args) => <div style={{ maxWidth: 300 }}><Record {...args} /></div> };
 // The stress story (G14): long words, long labels, more items than fit; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => (
     <DescriptionList {...args} style={{ maxWidth: 480 }}>
@@ -58,6 +61,7 @@ export const LongText: Story = {
 };
 // Right to left with Latin text: the layout mirrors the same way, and the picture doesn't depend on which Arabic
 // font a machine has (CI's draws Arabic differently from a laptop's).
+/** In a right-to-left language the names move to the right. */
 export const RightToLeft: Story = {
   render: (args) => (
     <div dir="rtl" style={{ maxWidth: 560 }}>
@@ -89,6 +93,7 @@ function States(args: React.ComponentProps<typeof DescriptionList>) {
     </div>
   );
 }
+/** Placeholders keep the rows' height while the values load, and a failure offers a retry. */
 export const LoadingAndErrors: Story = { name: 'Loading and failed', render: (args) => <States {...args} /> };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

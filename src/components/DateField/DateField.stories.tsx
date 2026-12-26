@@ -91,6 +91,7 @@ export const Indonesian: Story = {
   ),
 };
 
+/** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {
   render: () => (
     <div className="grid gap-4">
@@ -101,10 +102,13 @@ export const Sizes: Story = {
   ),
 };
 
+/** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true, defaultValue: '1990-05-01' } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: '1990-05-01' } };
 
 // The stress story (G14): a long label and hint, and a column too narrow for the three boxes in a row.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: () => (
     <div style={{ maxWidth: 200 }}>

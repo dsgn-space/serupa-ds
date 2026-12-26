@@ -24,7 +24,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** Each tab is a link to a page of its own. */
 export const Default: Story = {};
+/** A filled shape marks the page instead of a line. */
 export const Pill: Story = { args: { variant: 'pill', size: 'sm' } };
 /** 44px links with 16px text, beside large fields and buttons or on a touch screen. */
 export const Large: Story = { args: { size: 'lg' } };

@@ -10,12 +10,18 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** While the change is sent. */
 export const Saving: Story = { args: { status: 'saving' } };
+/** Done, and when. */
 export const Saved: Story = {};
+/** Done, without the time. */
 export const SavedNoTime: Story = { args: { savedAt: undefined } };
+/** What went wrong, with a button that tries again. */
 export const Failed: Story = { args: { status: 'error', onRetry: () => {} } };
+/** Nothing shows before the first change. */
 export const Idle: Story = { args: { status: 'idle' } };
 // The stress story (G14): a long error in a narrow column; the text wraps and Try again moves to the next line.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { status: 'error', onRetry: () => {}, errorText: 'Couldn’t save: Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung rejected the change because the connection dropped', style: { maxWidth: 240 } },
 };

@@ -8,7 +8,7 @@ import { Heading } from '../../src/components/Heading/Heading';
 import { SegmentedControl } from '../../src/components/SegmentedControl/SegmentedControl';
 import { Select } from '../../src/components/Select/Select';
 import { languages, pickLanguage, useExampleLanguage } from './language';
-import { besideName, pickerName } from './LanguageMenu';
+import { besideName, pickerName } from './languageNames';
 import { pages } from './pages';
 import { englishProps, say } from './words';
 import { DEVICES, Screen } from './Screen';

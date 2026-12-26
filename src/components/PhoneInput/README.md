@@ -37,7 +37,7 @@ Drawn from the `ByArea` story.
 2. **Dialing code** (`.srp-phone-input__dial`): the country's code, before the number.
 3. **Number** (`.srp-input__field`): where the rest of the number is typed.
 
-## Usage
+## How to use
 
 - Label it with [Field](../Field/README.md). Say in the hint what the number is for ("We'll text you a code").
 - Store the E.164 value, not the text in the field. `onValueChange` gives it, and `name` submits it.
@@ -51,12 +51,7 @@ Drawn from the `ByArea` story.
 - A `+` code PhoneInput doesn't know warns once in the console; its digits are read as a number in the picked country.
 - A press on the box past the number field focuses the field with the caret at the end, as the text cursor over the box promises; a press on the country menu opens its list.
 
-### Do and don't
-
-- **Do:** Label it with [Field](../Field/README.md) and say in the hint what the number is for ("We'll text you a code"). (`DoSayWhy`)
-- **Don't:** Ask without saying why: people wonder whether to give a real number. (`DontNoReason`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -66,6 +61,20 @@ Drawn from the `ByArea` story.
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the country can't be changed, and its picker keeps a plain cursor |
 | Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; the calling code is in `fg-tertiary` too, and the country can't be changed |
+
+### Countries
+
+Every calling code in the world: 244 countries and territories, one row each in `PHONE_COUNTRIES` (`phone.ts`).
+
+- About 120 have their usual grouping and the national number's shortest and longest lengths. The rest keep their digits ungrouped and accept 4 digits up to E.164's 15 in all.
+- Germany groups by its area code, which is 2 to 5 digits: Berlin is "30 123456", a mobile "151 23456789", Cologne "221 1234567", and the rest "4621 1234567". Tokyo and Osaka (one digit) and London (two) group the same way.
+- The North American Numbering Plan (+1) tells Canada and the Caribbean and Pacific territories from the US by the area code.
+- A row you pass in `countries` replaces the built-in one with the same code, or adds a country: `{ code: "SG", dial: "65", trunk: "", pattern: "## ## ## ##", min: 8, max: 8 }`. The row can also have `patterns` (groupings by the number's start) and `areas` (for a shared calling code).
+
+### Do and don't
+
+- **Do:** Label it with [Field](../Field/README.md) and say in the hint what the number is for ("We'll text you a code"). (`DoSayWhy`)
+- **Don't:** Ask without saying why: people wonder whether to give a real number. (`DontNoReason`)
 
 ## Accessibility
 
@@ -88,15 +97,6 @@ Drawn from the `ByArea` story.
 | Enter | In the list, picks the highlighted country and puts focus in the number |
 | Escape | Closes the list, nothing picked, focus back on the menu |
 | Backspace / Delete | Next to a space, dash or bracket in the number, removes the digit beyond it rather than the punctuation |
-
-## Countries
-
-Every calling code in the world: 244 countries and territories, one row each in `PHONE_COUNTRIES` (`phone.ts`).
-
-- About 120 have their usual grouping and the national number's shortest and longest lengths. The rest keep their digits ungrouped and accept 4 digits up to E.164's 15 in all.
-- Germany groups by its area code, which is 2 to 5 digits: Berlin is "30 123456", a mobile "151 23456789", Cologne "221 1234567", and the rest "4621 1234567". Tokyo and Osaka (one digit) and London (two) group the same way.
-- The North American Numbering Plan (+1) tells Canada and the Caribbean and Pacific territories from the US by the area code.
-- A row you pass in `countries` replaces the built-in one with the same code, or adds a country: `{ code: "SG", dial: "65", trunk: "", pattern: "## ## ## ##", min: 8, max: 8 }`. The row can also have `patterns` (groupings by the number's start) and `areas` (for a shared calling code).
 
 ## Props
 

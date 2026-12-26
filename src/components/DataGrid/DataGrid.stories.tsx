@@ -55,6 +55,7 @@ function Long() {
 /** A long grid in a frame 320px tall, with stickyHeader: the column names stay in view while you edit far down it. */
 export const StickyHeader: Story = { render: () => <Long /> };
 
+/** Shorter rows and smaller text, for dense data. */
 export const Small: Story = { render: () => <Editable size="sm" /> };
 
 /** Large: 16px text and rows at least 44px tall, for touch screens and a grid that is the page's main task. */
@@ -81,6 +82,7 @@ function States() {
 export const LoadingAndErrors: Story = { name: 'Loading, empty and failed', render: () => <States /> };
 
 // The stress story (G14): long words and more columns than fit, so the frame scrolls sideways.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     columns: [...COLUMNS, { key: 'note', header: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung note' }],

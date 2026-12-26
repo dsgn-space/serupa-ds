@@ -13,27 +13,36 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** Both dates are set, and the calendar shows the days between them. */
 export const WithValue: Story = { args: { defaultValue: { start: new Date(2025, 2, 10), end: new Date(2025, 2, 14) } } };
+/** With a label and a hint. Days before today can't be picked. */
 export const InField: Story = {
   render: function Render() {
     const [stay, setStay] = React.useState<DateRange>({ start: null, end: null });
     return <Field label="Stay" hint="mm/dd/yyyy, from today on"><DateRangePicker value={stay} onValueChange={setStay} min={new Date()} /></Field>;
   },
 };
+/** One month instead of two, for a narrow place. */
 export const OneMonth: Story = { args: { months: 1 } };
+/** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {
   render: () => <div className="flex flex-col items-start gap-3">
     {(['sm', 'md', 'lg'] as const).map((s) => <DateRangePicker key={s} size={s} aria-label={s} defaultValue={{ start: new Date(2025, 2, 10), end: new Date(2025, 2, 14) }} />)}
   </div>,
 };
+/** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true, defaultValue: { start: new Date(2025, 2, 10), end: new Date(2025, 2, 14) } } };
+/** The red edge goes with an error message from Field. */
 export const Invalid: Story = { args: { invalid: true, defaultValue: { start: new Date(2025, 2, 14), end: new Date(2025, 2, 10) } } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defaultValue: { start: new Date(2025, 2, 10), end: new Date(2025, 2, 14) } } };
 
+/** Text that's longer than there's room for. */
 export const OverflowNarrow: Story = {
   args: { defaultValue: { start: new Date(2025, 11, 24), end: new Date(2026, 0, 6) } },
   render: (args) => <div style={{ width: 200 }}><DateRangePicker {...args} /></div>,
 };
+/** Common ranges, such as the last 7 days, beside the calendar. */
 export const WithPresets: Story = { args: { presets: true, defaultValue: { start: new Date(2025, 2, 10), end: new Date(2025, 2, 14) } } };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

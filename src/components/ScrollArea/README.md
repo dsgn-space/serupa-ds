@@ -24,7 +24,14 @@ import { ScrollArea } from "@diki-stwn/serupa-ds";
 - A long list of thousands of rows: use a [List](../List/README.md) with `ListVirtualItems`, which draws only the rows in view.
 - The page itself: let the page scroll. A box that scrolls inside a page that scrolls is harder to use, above all on a phone.
 
-## Usage
+## Anatomy
+
+Drawn from the `Horizontal` story.
+
+1. **Area** (`.srp-scroll-area`): the box with a set size. It takes keyboard focus while there is more to scroll to.
+2. **Content** (`.w-max`): what you put inside, as wide or as tall as it needs.
+
+## How to use
 
 - Give it a size: a `maxHeight` (or `height`) for `orientation="vertical"`, the default; a width narrower than its content for `"horizontal"`; both for `"both"`.
 - Name it with `aria-label` or `aria-labelledby` for what it holds ("Recent activity"). The name is used only while it scrolls; with none it's "Scrolling content".

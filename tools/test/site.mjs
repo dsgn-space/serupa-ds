@@ -13,7 +13,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { PROJECT, PAGES, FOLDERS, browser, done, fail, inParallel, onlyComponents, openUrl, sitePageKey, read, report, tokens } from './lib.mjs';
-import { sitePages } from '../site/pages.mjs';
+import { sitePages, storyIdPart } from '../site/pages.mjs';
 import { LANGUAGES, siteRoutes, siteSections } from '../site/head.mjs';
 import { componentProps } from '../site/props.mjs';
 import { usedUtilities } from '../site/vite.config.mjs';
@@ -228,7 +228,7 @@ const server = http.createServer(async (req, res) => {
   const asked = rewrite ? rewrite.to : at;
   const f = [path.join(out, asked), path.join(out, asked + '.html'), path.join(out, asked, 'index.html')].find(isFile);
   const headers = { 'content-type': f ? TYPES[path.extname(f)] || 'application/octet-stream' : 'text/html' };
-  for (const rule of headerRules) if (rule.match.test(at)) for (const [k, v] of rule.headers) headers[k] = v;
+  for (const rule of headerRules) if (rule.match.test(at)) for (const [k, v] of rule.headers) headers[k.toLowerCase()] = v;
   res.writeHead(f ? 200 : 404, headers);
   fs.createReadStream(f ?? path.join(out, '404.html')).pipe(res);
 }).listen(0);
@@ -322,7 +322,7 @@ await inParallel(opened, workers, async (p, w) => {
     noTarget: [...new Set([...document.querySelectorAll('#article a[href^="#"]')].filter((a) => !a.closest('[data-site-demo]') && a.getAttribute('href').length > 1
       && !document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))).map((a) => a.getAttribute('href')))],
     demos: document.querySelectorAll('.site-demo').length,
-    api: !!document.getElementById('api'),
+    api: [...document.querySelectorAll('#article table')].some((x) => x.querySelector('th')?.textContent === 'Prop' && !!((document.getElementById('props')?.compareDocumentPosition(x) ?? 0) & Node.DOCUMENT_POSITION_FOLLOWING)),
     // What sits on top of the page: an open modal dialog, or an open menu or panel. A tooltip shown beside its button
     // is left: it is a line of text that takes no focus.
     over: [...document.querySelectorAll('dialog, [popover]')].filter((e) => e.matches(':modal, :popover-open') && e.getAttribute('role') !== 'tooltip').map((e) => String(e.className || e.localName).split(' ')[0] + (e.closest('.sb-anatomy__stage') ? ' (in an anatomy picture)' : e.closest('[data-site-armed]') ? ' (in an example pointed at)' : '')),
@@ -564,15 +564,15 @@ t('/health: the numbers are drawn with the page', !/Loading the health numbers/.
 }
 
 // A component's page says what it is before it shows it: the guide's lead comes under the title, then the first
-// example, once (site/src/blocks.tsx Primary, docs/blocks.tsx Guide).
+// example, once (site/src/Guide.tsx).
 {
   const w = workers[0];
   await openUrl(w.page, base + '/components/button'); await ready(w.page, true);
   const order = await w.page.evaluate(() => {
     const lead = [...document.querySelectorAll('#article p')].find((p) => p.textContent.startsWith('Triggers an action'));
     const demos = [...document.querySelectorAll('#article [data-site-demo]')];
-    const copy = [...document.querySelectorAll('#article button')].find((b) => b.textContent.includes('Copy for AI'));
-    const before = demos.filter((d) => copy && copy.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_PRECEDING);
+    const when = document.querySelector('#when-to-use');
+    const before = demos.filter((d) => when && when.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_PRECEDING);
     return { lead: !!lead, leadFirst: !!lead && !!demos[0] && !!(lead.compareDocumentPosition(demos[0]) & Node.DOCUMENT_POSITION_FOLLOWING), above: before.length };
   });
   t('/components/button: the lead comes before the first example, which shows once above the guide', order.lead && order.leadFirst && order.above === 1,
@@ -680,15 +680,80 @@ t('/health: the numbers are drawn with the page', !/Loading the health numbers/.
   await context.close();
 }
 
+// "Show code" gives the example's own code, colored, to copy as it stands (tools/site/example-code.mjs; example-code.mjs
+// type-checks every one). "Copy page" copies the guide as Markdown, which has an address of its own for an assistant to read.
+{
+  const context = await b.newContext({ viewport: { width: 1280, height: 800 }, permissions: ['clipboard-read', 'clipboard-write'] });
+  const page = await context.newPage();
+  await openUrl(page, base + '/components/togglebutton'); await ready(page, true);
+  const demo = page.locator('#pressed ~ .site-demo, :has(> #pressed) .site-demo').first();
+  await demo.getByRole('button', { name: /^Show code/ }).click();
+  await demo.locator('.site-snippet').waitFor({ timeout: 10000 }).catch(() => {});
+  const code = await demo.evaluate((d) => ({ text: d.querySelector('.site-snippet code')?.textContent ?? '', kinds: [...CSS.highlights.keys()].filter((k) => CSS.highlights.get(k).size > 0).length }));
+  t('Show code: the example\'s import and its own props, colored', code.text.includes("import { ToggleButton } from '@diki-stwn/serupa-ds';") && code.text.includes('defaultPressed') && !/Story|args|render/.test(code.text) && code.kinds >= 3, JSON.stringify(code).slice(0, 300));
+  await demo.locator('.site-snippet').getByRole('button').click();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  t('its copy button copies that code, without the line numbers', copied.trim() === code.text.trim(), copied.slice(0, 200));
+  await page.getByRole('button', { name: /^Copy page/ }).click();
+  await page.locator('.site-copy').getByRole('button', { name: /^Copied/ }).waitFor({ timeout: 5000 }).catch(() => {});
+  const guide = await page.evaluate(() => navigator.clipboard.readText());
+  const file = await page.request.get(base + '/components/togglebutton.md');
+  const text = await file.text(), bare = (/** @type {string} */ x) => x.replace(/https?:\/\/[^/\s)]+(?=\/)/g, '').trim();   // each names the host it's on
+  t('Copy page copies the guide as Markdown, the same as its .md address gives', file.ok() && /^text\/plain/.test(file.headers()['content-type'] ?? '') && /^# ToggleButton$/m.test(guide) && bare(guide) === bare(text), `${file.status()} ${file.headers()['content-type']}; copied ${guide.length} characters, the file has ${text.length}`);
+  await page.getByRole('button', { name: 'More ways to use this page' }).click();
+  const ways = await page.getByRole('menuitem').evaluateAll((all) => all.map((a) => [a.textContent, a.getAttribute('href')]));
+  t('its menu opens the Markdown, Claude and ChatGPT', ways.length === 3 && String(ways[0]?.[1]).endsWith('/components/togglebutton.md') && /^https:\/\/claude\.ai\//.test(String(ways[1]?.[1])) && /^https:\/\/chatgpt\.com\//.test(String(ways[2]?.[1])) && ways.slice(1).every(([, to]) => decodeURIComponent(String(to)).includes('/components/togglebutton.md')), JSON.stringify(ways));
+  await page.keyboard.press('Escape');
+  // One structure for every component's page, and nothing on it that is about the project rather than the component.
+  const order = ['When to use', 'When not to use', 'Anatomy', 'How to use', 'Examples', 'Accessibility', 'Languages and RTL', 'Props', 'Component tokens'];
+  const heads = await page.locator('#article h2').allTextContents();
+  t('the page has the sections every component has, in the same order', JSON.stringify(heads) === JSON.stringify(order.filter((h) => heads.includes(h))) && heads.length >= 7, heads.join(', '));
+  // Keys are drawn as keys in the keyboard table, and the words between them stay words.
+  const keys = await page.locator('#keyboard ~ * td:first-child, :has(> #keyboard) td:first-child').first().evaluate((td) => ({ keys: [...td.querySelectorAll('kbd')].length, text: td.textContent }));
+  t('the keyboard table draws its keys with Kbd', keys.keys > 0, JSON.stringify(keys));
+  // The side menu keeps its place under the header at the very end of the page: the footer is beside it, not under it.
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(300);
+  const end = await page.evaluate(() => ({ side: document.querySelector('.site-side')?.getBoundingClientRect().top, bar: document.querySelector('.site-bar, header')?.getBoundingClientRect().bottom, search: document.querySelector('.site-search')?.getBoundingClientRect().height,
+    links: [...document.querySelectorAll('.site-prevnext a')].map((a) => [a.textContent, Math.round(a.getBoundingClientRect().height)]) }));
+  t('at the end of the page the side menu still starts at the header, not under it', end.side !== undefined && end.side >= (end.bar ?? 0) - 1, JSON.stringify(end));
+  t('the header\'s Search is 32px tall, and the previous and next links are small and say which is which', end.search === 32 && end.links.length === 2 && /^Previous: /.test(String(end.links[0]?.[0])) && /^Next: /.test(String(end.links[1]?.[0])) && end.links.every(([, h]) => h === 24), JSON.stringify(end));
+  await context.close();
+}
+
+// Each component's "Languages and RTL" section (tools/site/languages.json) shows an example a language changes, as a reader
+// sees it: a picker that does nothing is worse than none.
+{
+  const picked = sitePages(PROJECT).filter((p) => p.languages);
+  const named = Object.keys(JSON.parse(read('tools/site/languages.json')));
+  t(`tools/site/languages.json names components there are (${named.length})`, picked.length === named.length, named.filter((n) => !picked.some((p) => p.component === n)).join(', '));
+  const still = [];
+  await inParallel(picked, workers, async (p, w) => {
+    /** @param {string} id */
+    const seen = async (id) => {
+      await openUrl(w.page, `${base}/frame/${p.id}--${storyIdPart(p.languages)}?lang=${id}`);
+      await w.page.waitForFunction((l) => document.documentElement.lang.startsWith(l) && !!document.querySelector('[data-site-frame] > *'), id, { timeout: 15000 });
+      return w.page.evaluate(async () => {
+        await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 100)));
+        const e = /** @type {HTMLElement} */ (document.querySelector('[data-site-frame]'));
+        return e.innerText + /** @type {HTMLInputElement[]} */ ([...e.querySelectorAll('input, textarea')]).filter((x) => x.checkVisibility()).map((x) => `${x.placeholder} ${x.value}`).join(' ');
+      });
+    };
+    const same = await seen('en').then(async (en) => en === await seen('ar')).catch((e) => String(e.message).split('\n')[0]);
+    if (same) still.push(`${p.component} (${p.languages})${same === true ? '' : `: ${same}`}`);
+  });
+  t('each "Languages and RTL" example changes in Arabic', !still.length, `the same in both: ${still.join('; ')}. Name another story in tools/site/languages.json, or none`);
+}
+
 // Printed, a component's page is its guide: the screen's controls (search, the theme switches, the section list,
-// "On this page", each example's Show code and the guide's Copy for AI) are left out, and the bar's links wrap
+// "On this page", each example's Show code and Copy page) are left out, and the bar's links wrap
 // instead of running under each other on the narrower page.
 {
   const w = workers[0];
   await w.page.setViewportSize({ width: 1280, height: 900 });
   await openUrl(w.page, base + '/components/button'); await ready(w.page, true);
   await w.page.emulateMedia({ media: 'print' });
-  const shown = await w.page.evaluate(() => ['.site-search', '.site-side', '.site-aside', '.site-browse', '.site-demo__bar', '.sb-copy-guide']
+  const shown = await w.page.evaluate(() => ['.site-search', '.site-side', '.site-aside', '.site-browse', '.site-demo__bar', '.site-copy', '.site-prevnext']
     .filter((s) => [...document.querySelectorAll(s)].some((e) => e.getClientRects().length > 0)));
   await w.page.emulateMedia({ media: 'screen' });
   t('/components/button printed leaves out the screen\'s controls', !shown.length, `still printed: ${shown.join(', ')}`);
@@ -829,8 +894,8 @@ if (!only || only.has('Accordion')) {
   t('/components/accordion: the Do and the Don\'t are as wide as each other', widths.length === 2 && widths[0] === widths[1] && widths[0] >= 280, `widths ${widths.join(', ')}`);
 }
 
-// Every example has a language picker (site/src/language.ts): English until someone picks another, whatever the browser
-// speaks, then every example on the site, kept for the next page, with the page around them still English. The words of
+// A component a language changes has one example in the language someone picks ("Languages and RTL", site/src/blocks.tsx):
+// English until then, whatever the browser speaks, and kept for the next page, with the page around it still English. The words of
 // a language are fetched only once it is picked, so a page costs a phone nothing more.
 {
   const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', locale: 'ar-EG' });
@@ -840,29 +905,36 @@ if (!only || only.has('Accordion')) {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(said(m.text())); });
   page.on('request', (r) => { const m = /\/assets\/((?:id|ja|ar|de|zh)-[^/]*\.js)$/.exec(r.url()); if (m) packs.push(m[1]); });
   const awake = () => page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
-  const stage = page.locator('#article .site-demo__stage').first();
-  const now = () => page.evaluate(() => {
-    const e = document.querySelector('#article .site-demo__stage');
-    return { page: `${document.documentElement.lang} ${getComputedStyle(document.documentElement).direction}`, lang: e?.getAttribute('lang') ?? '', dir: e ? getComputedStyle(e).direction : '', text: e?.textContent ?? '' };
-  });
-  /** @param {string} name */
-  const pick = async (name) => {
-    await page.locator('.site-demo__bar').first().getByRole('button', { name: /^Example language/ }).click();
-    await page.getByRole('menuitemradio', { name }).click();
-  };
+  const SECTION = 'section[aria-labelledby="languages-and-rtl"]';
+  const stage = page.locator(`${SECTION} .site-demo__stage`);
+  const now = () => page.evaluate((section) => {
+    const e = document.querySelector(`${section} .site-demo__stage`);
+    return { page: `${document.documentElement.lang} ${getComputedStyle(document.documentElement).direction}`, lang: e?.getAttribute('lang') ?? '', dir: e ? getComputedStyle(e).direction : '', text: e?.textContent ?? '',
+      others: document.querySelectorAll('#article .site-demo__stage[lang]').length };
+  }, SECTION);
+  const choice = page.locator(SECTION).getByLabel('Language', { exact: true });
+  /** @param {string} id */
+  const pick = (id) => choice.selectOption(id, { timeout: 10000 });
+  const note = page.locator(SECTION).getByRole('button', { name: 'About this translation' });
   const said = (e) => String(e.message).split('\n')[0];
   await openUrl(page, base + '/components/calendar'); await ready(page, true); await awake();
   const first = await now();
+  t('English has no note about its translation', !(await note.count()));
   t('the examples are in English until another language is picked, in an Arabic browser too', !first.lang && first.dir === 'ltr' && /January|February|March|April|May|June|July|August|September|October|November|December/.test(first.text) && !packs.length,
     JSON.stringify({ ...first, text: first.text.slice(0, 80), packs }));
-  const turned = await pick('Arabic').then(() => stage.and(page.locator('[lang="ar"]')).waitFor({ timeout: 10000 })).then(() => '', said);
+  const turned = await pick('ar').then(() => stage.and(page.locator('[lang="ar"]')).waitFor({ timeout: 10000 })).then(() => '', said);
   const arabic = await now();
-  t('Arabic picked: the examples speak it and read right to left, and the page around them stays English', !turned && arabic.dir === 'rtl' && /[\u0600-\u06ff]/.test(arabic.text) && arabic.page === 'en ltr' && packs.length === 1,
+  t('Arabic picked: that one example speaks it and reads right to left, and the rest of the page stays English', !turned && arabic.others === 1 && arabic.dir === 'rtl' && /[\u0600-\u06ff]/.test(arabic.text) && arabic.page === 'en ltr' && packs.length === 1,
     turned || JSON.stringify({ ...arabic, text: arabic.text.slice(0, 80), packs }));
+  // The words were translated by a machine, which the note says in English and then in the language, each marked as its own.
+  await note.click();
+  const told = await page.getByRole('dialog', { name: 'About this translation' }).evaluate((e) => [...e.querySelectorAll('p')].map((p) => [p.closest('[lang]')?.getAttribute('lang'), getComputedStyle(p).direction, p.textContent])).catch((e) => [[said(e)]]);
+  t('the note says a machine translated it, in English and in Arabic', told.length === 2 && /^AI translated/.test(String(told[0][2])) && String(told[1][0]).startsWith('ar') && told[1][1] === 'rtl' && /[\u0600-\u06ff]/.test(String(told[1][2])), JSON.stringify(told));
+  await page.keyboard.press('Escape');
   await openUrl(page, base + '/components/pagination'); await ready(page, true); await awake();
   const kept = await stage.and(page.locator('[lang="ar"]')).waitFor({ timeout: 10000 }).then(() => '', said);
   t('the picked language is kept on the next page', !kept, kept);
-  const japanese = await pick('Japanese').then(() => stage.and(page.locator('[lang="ja"]')).waitFor({ timeout: 10000 })).then(() => '', said);
+  const japanese = await pick('ja').then(() => stage.and(page.locator('[lang="ja"]')).waitFor({ timeout: 10000 })).then(() => '', said);
   t('Japanese picked after Arabic reads left to right again', !japanese && (await now()).dir === 'ltr', japanese);
   // A whole screen is a page of its own in a frame: its document takes the language.
   await openUrl(page, base + '/showcase'); await ready(page, false);
@@ -949,8 +1021,8 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
   await page.keyboard.press('Escape');
   const arabic = await pick('العربية', '/ar/components');
   t('Arabic picked in the top bar opens the same page in Arabic, right to left', !arabic && await page.evaluate(() => getComputedStyle(document.documentElement).direction) === 'rtl', arabic || at());
-  await openUrl(page, base + '/components/button?x=1#usage'); await ready(page, true);
-  t('an address without a language then opens in Arabic, at the same place', at() === '/ar/components/button#usage' && page.url().includes('?x=1'), page.url());
+  await openUrl(page, base + '/components/button?x=1#how-to-use'); await ready(page, true);
+  t('an address without a language then opens in Arabic, at the same place', at() === '/ar/components/button#how-to-use' && page.url().includes('?x=1'), page.url());
   await openUrl(page, base + '/ja/components'); await ready(page, false);
   t('an address with a language stays in it', at() === '/ja/components', at());
   const english = await pick('English (US)', '/components');
@@ -1167,7 +1239,7 @@ for (const [from, to] of [['/', '/getting-started'], ['/components/button', '/co
     await machine.getByRole('button', { name: 'Finish' }).click();
     const closed = await machine.waitFor({ state: 'hidden', timeout: 5000 }).then(() => spin.evaluate((e) => e === document.activeElement), () => false);
     t('/: Finish closes the slot machine and gives the focus back', closed);
-    await press('Localization', '日本語');
+    await press('Language', '日本語');
     const there = await page.waitForURL(`${base}/ja`, { timeout: 10000 }).then(() => ready(page, false)).then((x) => x || '', (e) => String(e.message).split('\n')[0]);
     const kept = there ? '' : await on();
     t('/: another language opens with the same settings', kept === WANT, there || kept);

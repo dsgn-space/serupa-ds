@@ -34,7 +34,7 @@ Drawn from the `Statuses` story.
 5. **Message** (`.srp-qr-code__message`): "Code expired" or "Scanned".
 6. **Check** (`.srp-qr-code__icon`): beside "Scanned".
 
-## Usage
+## How to use
 
 - Keep the value short. A short URL makes a code with big modules that scans fast, even at `sm`.
 - `label` says what it is for, with the thing it opens: "QR code to pay order 1042". It is the image's accessible name.

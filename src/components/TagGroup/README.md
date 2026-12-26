@@ -35,7 +35,7 @@ Drawn from the `Default` story.
 
 Past `max`, a Show more button follows the tags; with none, the `emptyText` words take their place.
 
-## Usage
+## How to use
 
 - Give it a `label`, shown above the tags, so the group has a name; or `aria-label` when the screen already says what they are.
 - With `onRemove`, take the tag out of `items` in it. Once it's gone, focus moves to the next tag (or the one before, or the group), and "Design removed" is said. An app that asks first, or waits on a server, keeps the tag, and focus stays on it until then.

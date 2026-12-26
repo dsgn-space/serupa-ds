@@ -40,12 +40,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** The card, open, so you can see it here. */
 export const Open: Story = { args: { open: true }, decorators: [centered], parameters: { centered: true } };
+/** The card opens above the link, and moves to the other side when there's no room. */
 export const Top: Story = { name: 'Placement: top', args: { open: true, placement: 'top' }, decorators: [centered], parameters: { centered: true } };
+/** Below the link, lined up with its start edge. */
 export const BottomStart: Story = { name: 'Placement: bottom-start', args: { open: true, placement: 'bottom-start' }, decorators: [centered], parameters: { centered: true } };
 // Disabled: it never opens, for example while the link is disabled; hovering or focusing the link shows nothing.
+/** `disabled` turns the card off and leaves the link as it was. */
 export const Disabled: Story = { args: { disabled: true } };
 // The stress story (G14): a long unbroken name and a long summary; the card wraps them inside its 320px.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     open: true,

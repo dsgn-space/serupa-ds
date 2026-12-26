@@ -16,6 +16,9 @@ const TODO = new Set([]);
 // Components that have parts but no story to draw them on, and why.
 const EXEMPT = { FormattedNumber: "its one part marks the characters a change replaced, so it exists only after the value changes, never in a story's first markup", TruncatedText: "its one part, the start of text cut in the middle, exists only once it has measured itself cut, never in a story's first markup" };
 
+// Components a server can't draw, so there's no markup to check their parts against: site.mjs counts the diagram's numbers.
+const NO_SERVER = new Set(['ErrorBoundary']);   // its fallback shows only once a browser catches an error
+
 const section = (md) => {
   const at = md.search(/^## Anatomy\s*$/m);
   if (at < 0) return null;
@@ -55,7 +58,7 @@ for (const name of fs.readdirSync(DIR).sort()) {
   }
   if (TODO.has(name)) t(`${name}: has its Anatomy section now`, false, 'remove it from TODO in tools/test/anatomy.mjs');
   const headings = [...md.matchAll(/^## (.+?)\s*$/gm)].map((m) => m[1]);
-  t(`${name}: Anatomy comes after "When not to use" and before "Usage"`, headings.indexOf('Anatomy') > headings.indexOf('When not to use') && headings.indexOf('Anatomy') < headings.indexOf('Usage'), headings.join(' · '));
+  t(`${name}: Anatomy comes after "When not to use" and before "How to use"`, headings.indexOf('Anatomy') > headings.indexOf('When not to use') && headings.indexOf('Anatomy') < headings.indexOf('How to use'), headings.join(' · '));
   const items = [...s.matchAll(/^(\d+)\. (.*)$/gm)];
   const parts = items.map((m) => {
     const f = /^\*\*(.+?)\*\* \(`([^`]+)`\): \S/.exec(m[2]);
@@ -67,6 +70,7 @@ for (const name of fs.readdirSync(DIR).sort()) {
   t(`${name}: ${parts.length} parts, numbered from 1, each "**Name** (\`.class\`): what it is"`, parts.length >= 2 && !bad.length && numbered && !twice.length,
     [bad.length && `not in the form: ${bad.map((p) => p.n + '. ' + p.line.slice(0, 50)).join(' | ')}`, !numbered && 'numbers skip or repeat', twice.length && `named twice: ${twice.join(', ')}`, parts.length < 2 && 'fewer than two parts'].filter(Boolean).join('; '));
   const server = path.join(HERE, 'baseline-server', `${name}.html`);
+  if (NO_SERVER.has(name) && !fs.existsSync(server)) { drawn++; continue; }
   if (!fs.existsSync(server)) { t(`${name}: has server markup to check the parts against`, false, server); continue; }
   const all = stories(fs.readFileSync(server, 'utf8'));
   // The story is named: Storybook lists them in the file's order, the server markup alphabetically.

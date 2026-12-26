@@ -38,7 +38,7 @@ Drawn from the `Months` story.
 3. **Header** (`.srp-period-picker__header`): the year, or the twelve years shown, between the arrows to the page before and after.
 4. **Period** (`.srp-period-picker__period`): one month, quarter or year in the grid. The chosen one is filled with `accent`, the current one is `fg-accent` text in semibold, and ones outside `min` and `max` are faded and struck through.
 
-## Usage
+## How to use
 
 - Pick the `unit` the data is kept in. People can't choose half a quarter, so don't offer months when the report only exists by quarter.
 - Set `min` and `max` to the periods that have data: no period before the account was opened, none in the future for a statement.
@@ -46,12 +46,7 @@ Drawn from the `Months` story.
 - Months are named in the locale ("November 2026", "Dezember 2025", "Agustus 2025") and years in its digits. A quarter's short name comes from the labels: "Q4" in English, "K4" in Indonesian.
 - Years page twelve at a time, from a year that divides by 12 (2016 to 2027, 2028 to 2039), so the same year is always in the same place.
 
-### Do and don't
-
-- **Do:** Keep it to the periods that have data: a statement from the month the account opened to this one. (`DoBoundToData`)
-- **Don't:** Offer every month: people pick a month with no statement, or one still to come, and get an empty page. (`DontOpenEnded`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -63,6 +58,11 @@ Drawn from the `Months` story.
 | Invalid | `danger` border, and `aria-invalid` |
 | Read-only | `fill-secondary` background; it doesn't open |
 | Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; it doesn't open |
+
+### Do and don't
+
+- **Do:** Keep it to the periods that have data: a statement from the month the account opened to this one. (`DoBoundToData`)
+- **Don't:** Offer every month: people pick a month with no statement, or one still to come, and get an empty page. (`DontOpenEnded`)
 
 ## Accessibility
 

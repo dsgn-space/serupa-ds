@@ -35,7 +35,7 @@ Drawn from the `WithTime` story.
 1. **Date** (`.srp-formatted-date`): the `<time>` holding the words, with the moment in its `datetime`.
 2. **Half** (`.srp-formatted-date__half`): the date, or the time, of a date with a time. The line wraps between the two halves, never inside one. Only short halves (the short and medium styles) are kept whole: a long one ("Wednesday, September 30, 2026") wraps like a sentence, as it could be wider than the line.
 
-## Usage
+## How to use
 
 - `value` is a `Date`, a timestamp in milliseconds, an ISO date and time (`"2026-11-20T09:30:00Z"`), or a plain `"yyyy-mm-dd"` day. Pass a day as that string: `new Date("2026-11-20")` is UTC midnight, which is the 19th west of Greenwich, while `"2026-11-20"` is the 20th everywhere.
 - `dateStyle` is `'medium'` by default; `'full'`, `'long'` and `'short'` say more or less, and `false` leaves the date out for a time on its own. `timeStyle` adds the time of day; a `"yyyy-mm-dd"` day has none, so it's left out there.
@@ -45,16 +45,16 @@ Drawn from the `WithTime` story.
 - The words follow the locale from `SerupaProvider` (or the `locale` prop, or the browser's), with its own digits and month names.
 - A value it can't read, or a day not on the calendar ("2026-02-31"), shows nothing; in development it warns once (`date-value`). Options Intl rejects, such as a `timeZone` of "WIB", write a medium date with a `date-options` warning, rather than throwing and unmounting the page.
 
-### Do and don't
-
-- **Do:** Use `'medium'` or `'long'` where numbers alone could be misread ("Nov 12, 2026" or "November 12, 2026"). (`DoUnambiguousMonth`)
-- **Don't:** Use `'short'` where readers in different regions could swap the day and month ("11/12/26" is 11 December in the US and 12 November in the UK). (`DontAmbiguousNumeric`)
-
-## Behavior
+### Behavior
 
 - Rendered on the server, a moment with no `timeZone` is written in UTC, since the server can't know the reader's zone, and the page hydrates with the same text. Right after, it's rewritten in the reader's zone. A `"yyyy-mm-dd"` day, and a moment with `timeZone`, are the same on the server and in the browser and never change. Pass `timeZone` when the server knows the reader's zone, so the first text is the final one.
 - It's inline text in the surrounding font and color, and wraps like the sentence around it.
 - With a `locale` of its own it carries that locale's direction (`dir`) with its `lang`, so an English date in a right-to-left page keeps its order; without one it takes the page's.
+
+### Do and don't
+
+- **Do:** Use `'medium'` or `'long'` where numbers alone could be misread ("Nov 12, 2026" or "November 12, 2026"). (`DoUnambiguousMonth`)
+- **Don't:** Use `'short'` where readers in different regions could swap the day and month ("11/12/26" is 11 December in the US and 12 November in the UK). (`DontAmbiguousNumeric`)
 
 ## Accessibility
 

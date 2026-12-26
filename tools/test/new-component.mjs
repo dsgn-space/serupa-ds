@@ -54,7 +54,7 @@ if (made.status === 0) {
   t('each token is read in the CSS with its default, and listed in the guide', tokens.length && !off.length, off.map((x) => x.$extensions['com.serupa'].cssVar).join(', '));
   t('the CSS is in the components layer', /^@layer srp\.components \{/m.test(css));
 
-  const REQUIRED = ['When to use', 'When not to use', 'Usage', 'Accessibility', 'Props', 'Component tokens'];
+  const REQUIRED = ['When to use', 'When not to use', 'How to use', 'Accessibility', 'Props', 'Component tokens'];
   const headings = [...guide.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
   t('the guide has the headings guides.mjs requires, in order', JSON.stringify(headings) === JSON.stringify(REQUIRED), headings.join(', '));
   const marked = fs.readdirSync(dir).filter((f) => f !== 'index.ts' && f !== 'date-badge.tokens.json' && f !== 'preview.html' && !read(f).includes('TODO(new-component)'));

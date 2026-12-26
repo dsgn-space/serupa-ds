@@ -39,7 +39,7 @@ Drawn from the `Playground` story.
 3. **Current link** (`.srp-navbar__link--active`): the section you're in.
 4. **Actions** (`.srp-navbar__actions`): search, account or other actions at the end.
 
-## Usage
+## How to use
 
 - A NavbarMenu's parts (the `Menus` story): its button (`.srp-navbar__menu-button`), with the section's name and a chevron that turns while it's open; the panel (`.srp-navbar__menu-panel`) across the bar under it; its groups (`.srp-navbar__menu-group`), each a title over a list of links; and each link (`.srp-navbar__menu-link`), its name and a muted line about it.
 - Keep the links to the main pages, a few short words each; below 768px, or when they don't fit beside the brand and the actions (seven links, long translated labels), they fold into the menu button. More links than fit below the bar scroll inside the panel, and in the panel a long label wraps onto more lines.

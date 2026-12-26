@@ -37,20 +37,24 @@ export const Playground: Story = {
 };
 
 // Own messages on their way and one that didn't go, with "Try again".
+/** A message says when it's being sent, and offers a retry when it wasn't. */
 export const Statuses: Story = {
   render: (args) => <Frame><Chat {...args} className="flex-auto"><Conversation sending failed /></Chat><ChatComposer defaultValue="Draft reply" /></Frame>,
 };
 
 // "Load earlier messages" at the top, and the button while they load.
+/** `hasOlder` puts a button at the top that loads earlier messages. */
 export const Older: Story = {
   render: (args) => <Frame><Chat {...args} className="flex-auto" hasOlder onLoadOlder={() => {}}><Conversation /></Chat></Frame>,
 };
+/** The button shows that earlier messages are on their way. */
 export const LoadingOlder: Story = {
   name: 'Loading older',
   render: (args) => <Frame><Chat {...args} className="flex-auto" hasOlder loadingOlder><Conversation /></Chat></Frame>,
 };
 
 // An assistant's reply streaming in: the composer's send button is a stop button.
+/** While a reply comes in, Send becomes Stop. */
 export const Streaming: Story = {
   render: (args) => <Frame>
     <Chat {...args} className="flex-auto">
@@ -62,6 +66,7 @@ export const Streaming: Story = {
 };
 
 // Files about to be sent above the field, and an attach button beside it.
+/** Files wait above the text until the message is sent. */
 export const ComposerWithFiles: Story = {
   name: 'Composer with files',
   render: () => <div style={{ maxWidth: 520 }}><ChatComposer defaultValue="Both photos attached."
@@ -69,6 +74,7 @@ export const ComposerWithFiles: Story = {
 };
 
 // An assistant at work: "Thinking…" until its words come, then how it got there (closed by default), the steps it took, and the reply.
+/** The reply shows its reasoning, the steps it took, its sources, and a model picker in the composer. */
 export const AgentReply: Story = {
   name: 'Agent reply',
   render: (args) => <Frame>
@@ -97,6 +103,7 @@ function AgentTools() {
 }
 
 // An assistant asks before it acts. Approve or Deny leaves a one-line record in its place, and focus moves to it.
+/** The assistant asks before it acts, and the answer stays in the conversation. */
 export const Approval: Story = {
   render: function Render(args) {
     const [status, setStatus] = React.useState<ChatApprovalStatus>('pending');
@@ -114,6 +121,7 @@ export const Approval: Story = {
 };
 
 // The row under a reply: Copy, Regenerate, and Helpful / Not helpful as toggles; a rating is said back ("Thanks, noted").
+/** Copy, regenerate and rate a finished reply. */
 export const ReplyActions: Story = {
   render: function Render(args) {
     const [feedback, setFeedback] = React.useState<ChatFeedback | null>('good');
@@ -129,6 +137,7 @@ export const ReplyActions: Story = {
 };
 
 // Sources in a reply, as numbered links; the second opens a preview when the pointer or focus rests on it.
+/** A source is a real link with its number and its site. */
 export const Citations: Story = {
   render: (args) => <Frame>
     <Chat {...args} className="flex-auto">
@@ -145,6 +154,7 @@ export const Citations: Story = {
 };
 
 // Steps on their own, outside a message: each in progress, done or failed, in words as well as by its icon.
+/** The tools an assistant used, on their own, outside a message. */
 export const Steps: Story = {
   render: () => <div style={{ maxWidth: 420 }}><ChatSteps steps={[
     { id: 'a', label: 'Searched the help center', status: 'done', detail: '3 articles' },
@@ -153,12 +163,15 @@ export const Steps: Story = {
   ]} /></div>,
 };
 
+/** The composer can't be used, for a conversation that's closed. */
 export const Disabled: Story = { render: () => <div style={{ maxWidth: 520 }}><ChatComposer disabled placeholder="This conversation is closed" /></div> };
 
 // An empty conversation: just the composer under it.
+/** Before the first message, only the composer shows what to do. */
 export const Empty: Story = { render: (args) => <Frame><Chat {...args} className="flex-auto" /><ChatComposer placeholder="Ask anything" /></Frame> };
 
 // The stress story (G14): long words, long names, emoji, right-to-left text.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => <Frame><Chat {...args} className="flex-auto">
     <ChatDivider>Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung</ChatDivider>

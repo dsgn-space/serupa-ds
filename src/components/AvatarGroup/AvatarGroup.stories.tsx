@@ -24,6 +24,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** Every size, side by side. */
 export const Sizes: Story = {
   render: function Render(args) {
     const names = useNames(DEMO);
@@ -32,17 +33,21 @@ export const Sizes: Story = {
     </div>;
   },
 };
+/** Without `max`, every avatar shows. */
 export const AllShown: Story = { args: { max: undefined } };
+/** Set `total` when you load only the first few people: "+N" counts everyone else. */
 export const Total: Story = {
   args: { 'aria-label': 'Members', max: undefined, total: 120, size: 'sm' },
   render: function Render(args) { return <AvatarGroup {...args}>{avatars(useNames(DEMO).slice(0, 5))}</AvatarGroup>; },
 };
+/** Each avatar keeps its own status dot. */
 export const WithStatus: Story = {
   render: function Render(args) { return <AvatarGroup {...args}>{avatars(useNames(DEMO).slice(0, 3), { status: true })}</AvatarGroup>; },
 };
 /** showMore: "+N" is a button that lists the people not shown, for keyboard and touch users too. */
 export const ShowMore: Story = { args: { max: 3, showMore: true } };
 
+/** Long words and many items, in a narrow space. */
 export const Overflow: Story = {
   args: { max: 3 },
   render: (args) => (

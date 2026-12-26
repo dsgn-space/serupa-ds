@@ -11,9 +11,13 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** How many are shown, and a button for more. */
 export const Default: Story = {};
+/** Only the button, when you don't know how many there are. */
 export const WithoutTotal: Story = { name: 'Without a total', args: { count: undefined, total: undefined } };
+/** The button waits while more come. */
 export const Loading: Story = { args: { loading: true } };
+/** At the end, words take the button's place. */
 export const End: Story = { name: 'Nothing more', args: { hasMore: false, count: 134 } };
 
 // A list that loads 10 more each time, 3 pages in all, slowly enough to see the button loading.
@@ -27,9 +31,11 @@ function Paged() {
     </div>
   );
 }
+/** Under a list. The focus stays on the button, so the next Tab goes on from there. */
 export const InAList: Story = { name: 'In a list', render: () => <Paged /> };
 
 // The stress story (G14): a long label and end text in a narrow column, and big numbers.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: () => (
     <div className="w-60">

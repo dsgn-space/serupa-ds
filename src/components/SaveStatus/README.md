@@ -27,23 +27,23 @@ Drawn from the `Failed` story.
 2. **Status** (`.srp-save-status__text`): the state in words, announced as it changes.
 3. **Try again** (`.srp-save-status__retry`): after a failure, saves again.
 
-## Usage
+## How to use
 
 - Set `status` from your save: `'saving'` when a save starts, `'saved'` with `savedAt` when it finishes, `'error'` when it fails. Use `'idle'` before anything has changed.
 - Pass `onRetry` so people can try a failed save again, and keep their changes until it works.
 - Say why in `errorText` when you know ("Couldn't save: you're offline").
 - Debounce saves while people type, so it doesn't flicker between Saving and Saved on every key.
 
-### Do and don't
-
-- **Do:** Say why a save failed in `errorText` when you know, and pass `onRetry`. (`DoReasonAndRetry`)
-- **Don't:** Show a failure with no reason and no retry: people can't tell what went wrong or what to do. (`DontDeadEnd`)
-
-## Behavior
+### Behavior
 
 - Saving shows a small ring and "Saving…". Saved shows a check and "Saved", and with `savedAt`, how long ago ("Saved 2 minutes ago"), kept current by [RelativeTime](../RelativeTime/README.md). An error shows an error icon and the text in the danger color, then Try again.
 - Idle renders an empty line of the same height, so the page doesn't move when it starts.
 - A new status cross-fades with the one before it, in the same place: the old one fades out (inert, hidden from screen readers) while the new one fades in, with a short scale and blur when motion is allowed. The first status just shows.
+
+### Do and don't
+
+- **Do:** Say why a save failed in `errorText` when you know, and pass `onRetry`. (`DoReasonAndRetry`)
+- **Don't:** Show a failure with no reason and no retry: people can't tell what went wrong or what to do. (`DontDeadEnd`)
 
 ## Accessibility
 

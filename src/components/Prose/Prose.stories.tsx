@@ -38,6 +38,7 @@ export const Playground: Story = {};
 
 // The stress story (G14): an unbroken URL, a long word, a wide table and a long code line in a narrow column. The
 // text wraps; the table and the code scroll in their own boxes, not the page.
+/** Long words and many items, in a narrow space. */
 export const LongContent: Story = {
   render: (args) => <div style={{ maxWidth: 280 }}><Prose {...args}>
     <h2>Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung</h2>

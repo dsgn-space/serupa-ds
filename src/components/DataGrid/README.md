@@ -37,7 +37,7 @@ Drawn from the `Playground` story.
 2. **Header** (`.srp-data-grid__header`): a column's name, in the header row.
 3. **Cell** (`.srp-data-grid__cell`): one value; the active cell has a focus ring inside it, and a wash while focus is in the grid (a range of more cells keeps its wash after focus leaves).
 
-## Usage
+## How to use
 
 - Name it with `aria-label` or `aria-labelledby`.
 - `columns`: `key` (the row field), `header`, and optionally `editable`, `align` (`"end"` for numbers), `width`, and `format(row)` for the text shown, edited and copied (a price with separators). The grid writes a cell's text as it gets it: without `format`, a number shows in Latin digits whatever the locale, so a spreadsheet takes it back as a number.

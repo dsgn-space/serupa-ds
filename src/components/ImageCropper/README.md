@@ -38,7 +38,7 @@ Drawn from the `Playground` story.
 2. **Thirds** (`.srp-image-cropper__grid`): thin lines in thirds while the picture is dragged.
 3. **Zoom row** (`.srp-image-cropper__zoom`): Zoom out, a small [Slider](../Slider/README.md) named "Zoom", Zoom in.
 
-## Usage
+## How to use
 
 - Name it: a [Field](../Field/README.md) label ("Profile photo") or `aria-label`.
 - Match `aspect` and `shape` to where the picture goes: `shape="circle"` for an avatar, `aspect={16 / 9}` for a cover. A round crop is still a square picture; the avatar draws the circle.

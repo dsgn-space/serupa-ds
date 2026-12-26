@@ -18,6 +18,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 // The same day in each dateStyle.
+/** Four lengths, each written the way the locale writes it. */
 export const DateStyles: Story = {
   render: () => (
     <dl className="grid gap-x-4 gap-y-1 m-0" style={{ gridTemplateColumns: 'auto 1fr' }}>
@@ -27,9 +28,11 @@ export const DateStyles: Story = {
 };
 
 // A moment with its time, in a time zone given so the picture is the same everywhere.
+/** A date and time in the time zone you name. */
 export const WithTime: Story = { args: { value: '2026-11-20T02:30:00Z', dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Jakarta' } };
 
 // An event's dates: the month and year are said once.
+/** What two dates share is said once. */
 export const Range: Story = {
   render: () => (
     <ul role="list" className="list-none p-0 m-0 grid gap-1">
@@ -41,6 +44,7 @@ export const Range: Story = {
 };
 
 // Only the parts asked for: a month and year, a weekday and day.
+/** Only the parts you ask for, in the locale's own order. */
 export const Parts: Story = {
   render: () => (
     <p className="m-0">
@@ -50,6 +54,7 @@ export const Parts: Story = {
 };
 
 // Indonesian and Egyptian Arabic (its own digits and calendar names).
+/** The same dates in Indonesian and Arabic. */
 export const Locales: Story = {
   render: () => (
     <div className="grid gap-2">
@@ -60,6 +65,7 @@ export const Locales: Story = {
 };
 
 // The stress story (G14): the longest style, a date and time, in a narrow column; it wraps like the sentence around it.
+/** A long date wraps in a narrow column. */
 export const LongTextNarrow: Story = {
   args: { value: '2026-09-30T14:45:00Z', dateStyle: 'full', timeStyle: 'full', timeZone: 'America/Argentina/Buenos_Aires' },
   render: (args) => <p className="w-40 m-0">Starts <FormattedDate {...args} /></p>,

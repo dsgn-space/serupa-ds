@@ -25,7 +25,14 @@ import { IconButton } from '@diki-stwn/serupa-ds';
 - A setting that stays on or off, such as bold or mute: use [ToggleButton](../ToggleButton/README.md) with `icon` and `aria-label`.
 - The one main action of a screen that must stay in reach while people scroll: use [Fab](../Fab/README.md).
 
-## Usage
+## Anatomy
+
+Drawn from the `Playground` story.
+
+1. **Button** (`.srp-icon-btn`): the square people press. Its label is its name and its tooltip.
+2. **Icon** (`.srp-btn__icon`): the picture, hidden from screen readers.
+
+## How to use
 
 - Write the `label` as the action ("Delete file"). It also shows in a [Tooltip](../Tooltip/README.md) when people point at the button or reach it with Tab, so sighted keyboard and touch users can tell what an icon does, not only screen reader users. A native `title` showed only after the mouse rested on it.
 - For a tooltip that says more than the label ("Delete file (can't be undone)"), wrap the button in your own Tooltip: it replaces the built-in one (the button then has `aria-describedby`), so only one shows.

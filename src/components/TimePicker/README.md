@@ -32,19 +32,14 @@ Drawn from the `Disabled` story.
 1. **Field** (`.srp-input__field`): where the time is typed.
 2. **Clock button** (`.srp-time-picker__button`): opens a list of times to choose from instead.
 
-## Usage
+## How to use
 
 - Wrap it in [Field](../Field/README.md) with a label that says which time it is ("Start time", "Remind me at").
 - Set `step` to the slots people usually pick, and `min` and `max` to the hours that are allowed.
 - Leave `hour12` and `locale` unset in most products so times follow the visitor's settings.
 - Use `name` in a plain form: it sends `"HH:mm"`, whatever the display format.
 
-### Do and don't
-
-- **Do:** Wrap it in a [Field](../Field/README.md) with a label that says which time it is ("Start time"). (`DoSayWhichTime`)
-- **Don't:** Label it just "Time": people can't tell whether it's the start, the end or a reminder. (`DontJustTime`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -55,13 +50,18 @@ Drawn from the `Disabled` story.
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the clock button is off with a plain cursor, so the list of times doesn't open |
 | Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; the clock button is off and the list of times doesn't open |
 
-## Behavior
+### Behavior
 
 - People type `2:30 pm`, `2:30p`, `2pm`, `14:30`, `1430` or `9`. Without AM or PM, 13–23 are afternoon and 0–11 morning. The locale's own form is read too, as the field writes it: `오후 2:05` in Korean, `٢:٠٥ م` in Egyptian Arabic, `۱۴:۰۵` in Persian, with digits in any script. The text is read on blur and Enter; text that isn't a time, or a time outside `min`–`max`, puts back the last good value. Switching to another window or browser tab isn't leaving the field: the text waits until people come back.
 - The list opens on ↓ or ↑ in the field, or the clock button, with the chosen time (or the one nearest the typed text) highlighted and near the top.
 - A press anywhere on the box, on its start padding or past the clock button, focuses the field with the caret at the end, as the text cursor over the box promises.
 - In the list: ↑ ↓ move one time, PageUp and PageDown four, Ctrl+Home and Ctrl+End to the ends, Enter picks, Escape closes, Tab closes and moves on. Typing while the list is open moves the highlight to the nearest time, and Enter then keeps what was typed. Focus stays in the field throughout, the clock button included.
 - The list fades and grows in from the edge facing the field, and fades and shrinks back out a little faster on close, inert while it goes, as Menu, Popover and DatePicker do. Closed mid-way, it turns back from where it is. Under reduced motion it only fades. From the keyboard there is no motion: opened by an arrow the list is there at once, and Escape takes it away at once.
+
+### Do and don't
+
+- **Do:** Wrap it in a [Field](../Field/README.md) with a label that says which time it is ("Start time"). (`DoSayWhichTime`)
+- **Don't:** Label it just "Time": people can't tell whether it's the start, the end or a reminder. (`DontJustTime`)
 
 ## Accessibility
 

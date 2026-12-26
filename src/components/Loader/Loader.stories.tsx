@@ -19,6 +19,7 @@ const Row = ({ children }: { children: React.ReactNode }) => <div className="fle
 
 export const Playground: Story = {};
 
+/** A ring or dots, in three sizes. */
 export const VariantsAndSizes: Story = {
   name: 'Variants and sizes',
   render: () => <div className="flex flex-col gap-4">
@@ -26,6 +27,7 @@ export const VariantsAndSizes: Story = {
   </div>,
 };
 
+/** `inverse` is for a dark surface. */
 export const Tones: Story = {
   render: () => <Row>
     <Loader delay={0} />
@@ -39,6 +41,7 @@ export const Tones: Story = {
 // 700ms, set on a wrapper so only these three change. A faster turn can make a wait feel shorter; too fast reads as
 // alarm. 700ms was picked (the token now, KW22): the quickest of the three that still reads as steady. Reduced motion
 // keeps its breathe at any speed.
+/** One token sets how fast the ring turns. */
 export const SpinnerSpeeds: Story = {
   name: 'Spinner speeds',
   render: () => <Row>
@@ -49,8 +52,10 @@ export const SpinnerSpeeds: Story = {
   </Row>,
 };
 
+/** Words with a moving shine, for longer work such as a reply being written. */
 export const Text: Story = { args: { variant: 'text', label: 'Generating summary' } };
 
+/** Text that's longer than there's room for. */
 export const LongLabel: Story = {
   args: { variant: 'text', label: 'Loading every report for the last twelve months' },
   render: (args) => <div className="w-40"><Loader {...args} /></div>,

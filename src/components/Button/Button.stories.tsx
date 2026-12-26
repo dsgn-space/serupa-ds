@@ -24,6 +24,7 @@ const Row = ({ children }: { children: React.ReactNode }) => <div className="fle
 
 export const Playground: Story = {};
 
+/** From most to least emphasis. Use one `primary` button per view. */
 export const Variants: Story = {
   render: () => <Row>
     <Button>Primary</Button>
@@ -39,6 +40,7 @@ export const Variants: Story = {
 const Photo = ({ src, scrim, children }: { src: string; scrim: string; children: React.ReactNode }) => (
   <div className="p-6 rounded-xl" style={{ backgroundImage: `linear-gradient(${scrim}, ${scrim}), url("${src}")`, backgroundSize: 'cover', backgroundPosition: 'center' }}>{children}</div>
 );
+/** `surface` keeps the button black or white over a picture, whatever the theme. */
 export const OnMedia: Story = {
   render: () => <div className="grid gap-4">
     <Photo src={DUSK} scrim="rgb(0 0 0 / 0.6)"><Row>
@@ -56,6 +58,7 @@ export const OnMedia: Story = {
   </div>,
 };
 
+/** For actions that delete or can't be undone. Choose the variant by emphasis, as for any other button. */
 export const Destructive: Story = {
   render: () => <Row>
     <Button destructive>Delete</Button>
@@ -66,6 +69,7 @@ export const Destructive: Story = {
   </Row>,
 };
 
+/** Every size, side by side. */
 export const Sizes: Story = {
   render: () => <Row>
     <Button size="sm">Small</Button>
@@ -74,6 +78,7 @@ export const Sizes: Story = {
   </Row>,
 };
 
+/** A label, an icon before or after it, or an icon alone, which is an IconButton. */
 export const Content: Story = {
   render: () => <Row>
     <Button>Label only</Button>
@@ -84,6 +89,7 @@ export const Content: Story = {
   </Row>,
 };
 
+/** A disabled button takes no clicks. A loading one keeps its width and its focus. */
 export const States: Story = {
   render: () => <Row>
     <Button>Default</Button>
@@ -94,6 +100,7 @@ export const States: Story = {
   </Row>,
 };
 
+/** With `href`, the button is a real link, so it opens in a new tab and shows its address. */
 export const AsLink: Story = {
   name: 'As a link',
   render: () => <Row>
@@ -103,6 +110,7 @@ export const AsLink: Story = {
   </Row>,
 };
 
+/** Clicks do nothing while `loading` is true, so a slow request can't be sent twice. */
 export const Loading: Story = {
   name: 'Loading on click',
   render: function LoadingDemo() {

@@ -23,7 +23,7 @@ import { Countdown } from "@diki-stwn/serupa-ds";
 - A pressure tactic: a timer that restarts on reload, or a deadline that isn't real. Show a countdown only for a limit that exists.
 - A session about to time out: that's a warning [Dialog](../Dialog/README.md) with a way to stay (the Session time-out pattern), which can hold a Countdown.
 
-## Usage
+## How to use
 
 - Pass `to`, the moment it ends (a `Date`, a timestamp in ms or an ISO string), and it keeps its own clock. Or pass `seconds`, the time left, when your app keeps the clock (a timer the server owns, or one that's paused): it shows that and doesn't tick.
 - `label` names it, in the page's language: what it counts down to, "Offer ends in", "Time left". Say the same words in the text beside it, as in the first example.
@@ -31,18 +31,18 @@ import { Countdown } from "@diki-stwn/serupa-ds";
 - `endText` takes the time's place when it ends ("The offer has ended"), and is said aloud. `onEnd` is called once when it reaches zero, or as it mounts when `to` has already passed.
 - `countdownClock(seconds, locale)` and `countdownWords(seconds, locale)` give the same text outside React.
 
-### Do and don't
-
-- **Do:** Say what it counts down to, in the words beside it: "Offer ends in 4:59". (`Default`)
-- **Don't:** The clock alone: "4:59" reads as a time of day, and nobody knows what ends. (`DontBareClock`)
-
-## Behavior
+### Behavior
 
 - Every Countdown on the page runs on one shared clock, twice a second, which stops when none is mounted.
 - It says the time aloud, politely, as it crosses each of `announceAt`'s steps (in seconds; default 3600, 1800, 600, 300, 120, 60, 30 and 10), once each. A tab that slept through several steps says only where it is now. `[]` says nothing until it ends.
 - A page that opens on a countdown already over says nothing: the time is there to read.
 - Rendered on the server, it shows the time left at the request, hydrates without a mismatch, and ticks from there.
 - An invalid `to` or `seconds` shows nothing; in development it warns once in the console.
+
+### Do and don't
+
+- **Do:** Say what it counts down to, in the words beside it: "Offer ends in 4:59". (`Default`)
+- **Don't:** The clock alone: "4:59" reads as a time of day, and nobody knows what ends. (`DontBareClock`)
 
 ## Accessibility
 

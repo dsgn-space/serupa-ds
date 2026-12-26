@@ -25,15 +25,22 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** A month at a time. A day with more events than fit says how many more. */
 export const Month: Story = {};
+/** A list of what's coming, the easiest view to read on a phone. */
 export const Agenda: Story = { args: { defaultView: 'agenda' } };
 // The week of the offsite: all-day events on top, and two that overlap side by side.
 const WEEK: CalendarEvent[] = [...EVENTS, { id: 'call', title: 'Partner call', start: '2025-03-18T15:30', end: '2025-03-18T16:30', tone: 'success' }];
+/** Hours down the side, with all-day events on top. */
 export const Week: Story = { args: { events: WEEK, defaultMonth: new Date(2025, 2, 18), defaultView: 'week' } };
+/** One day, hour by hour. */
 export const Day: Story = { args: { events: WEEK, defaultMonth: new Date(2025, 2, 18), defaultView: 'day' } };
+/** With no events, it says so. */
 export const Empty: Story = { args: { events: [] , defaultView: 'agenda' } };
+/** Names, times and the first day of the week follow the locale. */
 export const Indonesian: Story = { args: { locale: 'id-ID', weekStartsOn: 1 } };
 // The stress story (G14): a long title, a long word, and more events than a day holds.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     events: [
@@ -53,6 +60,7 @@ function Planner(args: React.ComponentProps<typeof EventCalendar>) {
       onEventMove={(e, change) => setEvents((l) => l.map((x) => (x.id === e.id ? { ...x, start: change.start, end: change.end } : x)))} />
   );
 }
+/** Press or drag on empty time to add an event, and drag one to move it. */
 export const AddAndMove: Story = { name: 'Adding and moving', args: { events: WEEK, defaultMonth: new Date(2025, 2, 18), defaultView: 'week' }, render: (args) => <Planner {...args} /> };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

@@ -19,7 +19,7 @@ import { Prose } from "@diki-stwn/serupa-ds";
 - Around your app's own screens and components: they space themselves with Stack and the spacing utilities, and Prose would add space between them.
 - For one line or paragraph of text: use [Text](../Text/README.md), and [Heading](../Heading/README.md) for a heading.
 
-## Usage
+## How to use
 
 - Sanitize HTML from users or a CMS before you pass it to `dangerouslySetInnerHTML` (through your Trusted Types policy, if the page has one), or render the Markdown to elements: Prose only styles what's inside it.
 - Each block is spaced from the one before it, with more space before a heading and none before the first block, so nothing needs a margin of its own. Lists, quotes, details, cells and definitions are spaced the same way inside.

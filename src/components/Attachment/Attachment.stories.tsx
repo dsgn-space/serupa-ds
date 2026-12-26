@@ -19,6 +19,7 @@ const Col = ({ children, width }: { children: React.ReactNode; width?: number })
 export const Playground: Story = { args: { onRemove: () => {} } };
 
 // Each kind's icon and word, picked from the type or the extension.
+/** The icon follows the file's type, read from its name. */
 export const Kinds: Story = {
   render: () => <Col>
     <Attachment name="Contract signed.pdf" bytes={482_000} />
@@ -37,6 +38,7 @@ export const Kinds: Story = {
 };
 
 // A linked name opens or downloads the file.
+/** With `href`, the file's name is a link that opens or downloads it. */
 export const Linked: Story = {
   render: () => <Col>
     <Attachment name="Invoice March 2026.pdf" bytes={1_482_000} href="#invoice" />
@@ -45,6 +47,7 @@ export const Linked: Story = {
 };
 
 // While uploading, with a known and an unknown progress; then failed, with and without a retry.
+/** Give `progress` while a file uploads, or `null` when you don't know how far it is. */
 export const Upload: Story = {
   render: () => <Col>
     <Attachment name="Site photo.jpg" bytes={3_400_000} progress={45} onRemove={() => {}} />
@@ -54,6 +57,7 @@ export const Upload: Story = {
   </Col>,
 };
 
+/** The file shows, but can't be opened or removed. */
 export const Disabled: Story = {
   render: () => <Col>
     <Attachment name="Invoice March 2026.pdf" bytes={1_482_000} href="#invoice" disabled onRemove={() => {}} />
@@ -62,6 +66,7 @@ export const Disabled: Story = {
 };
 
 // Several in a row wrap onto the next line, as in a message or a form.
+/** Attachments in a list, which wrap onto a new line when there's no room. */
 export const InARow: Story = {
   name: 'In a row',
   render: () => <ul role="list" className="flex flex-wrap gap-2 list-none m-0 p-0">
@@ -70,6 +75,7 @@ export const InARow: Story = {
 };
 
 // The stress story (G14): long names keep their extension and last characters; the message wraps.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: () => <Col width={260}>
     <Attachment name="Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung-2026.pdf" bytes={1_482_000} onRemove={() => {}} />

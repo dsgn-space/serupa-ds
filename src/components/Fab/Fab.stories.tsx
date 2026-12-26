@@ -18,6 +18,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** An icon, a small one, and one with its label. */
 export const Kinds: Story = {
   render: () => <div className="flex gap-4 items-center">
     <Fab icon="add" label="New project" placement="static" />
@@ -26,7 +27,9 @@ export const Kinds: Story = {
   </div>,
 };
 
+/** For a page with less room. */
 export const Small: Story = { args: { size: 'sm' } };
+/** The label shows beside the icon, when the icon alone isn't clear. */
 export const Extended: Story = { args: { icon: 'edit', label: 'Compose', extended: true } };
 /** extended="auto": scroll the page down and it folds to its icon; scroll back up and the label returns. */
 export const ExtendedAuto: Story = {
@@ -34,7 +37,9 @@ export const ExtendedAuto: Story = {
   args: { icon: 'edit', label: 'Compose', extended: 'auto' },
   render: (args) => <div className="p-4" style={{ minHeight: '200vh' }}><p>Scroll down: the button folds to its icon. Scroll up: the label comes back.</p><Fab {...args} /></div>,
 };
+/** The label, at the small size. */
 export const ExtendedSmall: Story = { name: 'Extended, small', args: { icon: 'edit', label: 'Compose', extended: true, size: 'sm' } };
+/** It can't be used now. */
 export const Disabled: Story = {
   render: (args) => <div className="flex gap-4 items-center">
     <Fab {...args} disabled />
@@ -42,12 +47,14 @@ export const Disabled: Story = {
     <Fab {...args} icon="edit" label="Compose" extended disabled />
   </div>,
 };
+/** The button keeps its size while the action runs. */
 export const Loading: Story = {
   render: (args) => <div className="flex gap-4 items-center">
     <Fab {...args} icon="upload" label="Upload" loading />
     <Fab {...args} icon="upload" label="Upload" extended loading />
   </div>,
 };
+/** For an action that deletes. */
 export const Destructive: Story = {
   render: (args) => <div className="flex gap-4 items-center">
     <Fab {...args} icon="delete" label="Delete selected" destructive />
@@ -57,6 +64,7 @@ export const Destructive: Story = {
 
 // A transformed box is the containing block for position: fixed, so here each FAB sits in a corner of the frame
 // (24px in) rather than of the screen.
+/** `placement` chooses the corner of the screen. The frame stands in for the screen here. */
 export const Positions: Story = {
   name: 'Positions (in a frame)',
   render: () => (
@@ -70,6 +78,7 @@ export const Positions: Story = {
 };
 
 // With an OfflineBanner at the same edge, the Fab sits above the bar instead of under it (GR157).
+/** The button moves up, so the banner doesn't cover it. */
 export const WithOfflineBanner: Story = {
   parameters: { layout: 'fullscreen' },
   render: (args) => (
@@ -80,6 +89,7 @@ export const WithOfflineBanner: Story = {
   ),
 };
 
+/** Text that's longer than there's room for. */
 export const LongLabel: Story = {
   args: { label: 'Create a new project from a template' },
   render: (args) => (

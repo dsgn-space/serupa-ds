@@ -31,10 +31,12 @@ function Booking() {
     </div>
   );
 }
+/** Nights that are taken can't be the start or the end of a stay. */
 export const BookingStay: Story = { name: 'Booking with unavailable days', render: () => <Booking /> };
 /** Indonesian names, a Monday week and the words under the month. */
 export const Indonesian: Story = { args: { locale: 'id-ID' } };
 // The stress story (G14): long words, long labels, more items than fit; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   name: 'Long month names (Portuguese), narrow',
   args: { locale: 'pt-BR', months: 2, defaultValue: { start: '2026-09-10', end: '2026-10-02' }, defaultMonth: new Date(2026, 8, 1) },

@@ -29,6 +29,7 @@ export const Playground: Story = {};
 /** Its own words and target: to a search results region, say. */
 export const CustomTarget: Story = { args: { target: 'results', children: 'Skip to results' } };
 // The stress story (G14): long words in a narrow viewport; the shown link wraps inside the screen, not past it.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = { args: { children: 'Langsung ke konten utama: Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung' } };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

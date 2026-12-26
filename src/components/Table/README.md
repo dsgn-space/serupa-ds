@@ -53,60 +53,36 @@ Drawn from the `Sortable` story.
 5. **Cell** (`.srp-table__cell`): one value; numbers line up at the end.
 6. **Footer** (`.srp-table__foot`): totals or a summary.
 
-## Usage
+## How to use
 
-Table only lays out what you give it: sorting, filtering and selection state stay in your code. Sort text columns with `useCollator().compare`, so names sort the way people in the page's locale expect ("Item 2" before "Item 10", "Äpfel" beside "Apfel" in German).
+Table only lays out what you give it: sorting, filtering and selection state stay in your code. Sort text with `useCollator().compare`, so names sort the way people in the page's locale expect.
 
 - Give every table a `caption`. When a heading on the page already says what it holds, add `hideCaption` so screen readers still hear it.
-- Set `align="end"` on number columns, in the header and the cells, so the digits line up.
-- A number given to `TableCell` as its child (`{p.calls}`) is written in the locale's digits, ungrouped as given: 1204 in en-US, ١٢٠٤ in ar-EG. For grouping, currency or units, put a `FormattedNumber` in the cell.
-- When rows change under the user (sorting, filtering, paging), use `layout="fixed"` so the columns don't jump: set `width` on the header cells that need it (`"40%"`, `"8rem"`, or a number of pixels) and the others share what's left. Long text wraps in its cell. The columns share the width there is, so on a phone they squeeze: give the table a `minWidth` (`style={{ minWidth: 720 }}`) and the frame scrolls sideways instead. With the default `layout="auto"`, each column is as wide as its content on that page.
-- Use `size="sm"` for dense data, and `striped` when long rows are hard to follow across.
-- With selectable rows, put a `TableActionBar` just before the table: while rows are selected it shows "3 selected", your actions for them (Delete, Export) and "Clear selection" (`onClear`). Pass it the count; it's hidden at 0. It reads out each new count, including the first when you render it only while rows are selected, but keeping it mounted also moves focus to "Select all" when Clear empties the selection.
-- When the table shows one page of many, give the bar `total` (how many rows match, on every page) and `onSelectAll`: once some rows are selected it offers "Select all 1,240", and says "All 1,240 selected" when `count` reaches the total, so a bulk action can reach every row without paging through. Keep the selection as "every matching row" rather than a list of ids when the rows aren't all loaded, and let it go when the search or filters change. Add `sticky` to keep the bar at the top while a long table scrolls past; set `--table-action-bar-top` to the height of your page's own sticky header.
-- To make each row open a page, give the `TableRow` an `href` (with `target` and `rel` as on a link). The row gets one real link, in its first `TableCell` (or the one you mark `link`), stretched over the whole row: a click anywhere on it follows the link, Ctrl/Cmd-click and middle-click open a new tab, and the keyboard tabs to it. Buttons, checkboxes and links in other cells sit above it and work on their own. Don't use `onClick` on a row for this: it reaches the mouse only, and warns in development.
-- A button that removes its own row (Delete, Archive) takes focus away with the row, and focus then falls to the top of the page. Move it yourself once the row is gone: to the same button in the next row, else the one before, else the table's heading. With a confirmation Dialog, pass that element as its `finalFocus`.
-- Let people widen a column whose content gets cut or wraps a lot: `resizable` on its `TableHeaderCell`, in a table with `layout="fixed"`, starting from a `width` in pixels. A handle at the header's end edge drags; with focus, the arrow keys move it 16px at a time and Home and End go to `minWidth` (48) and `maxWidth` (800); a double-click fits the column to its widest cell on one line. A click on the handle (or Enter or Space on it) opens Narrower, Wider and Fit to content, so a width never needs a drag (WCAG 2.5.7). Uncontrolled, the column keeps its own width; to remember widths, pass `width` and `onWidthChange` together and keep the number.
-- When a table scrolls sideways, keep the column that names each row in view with `pinStart`, and a column of row actions with `pinEnd`. Pinned cells take their row's shading, and lift with a shadow while there's more to scroll to under them (where the browser has scroll-state queries or scroll timelines). It's the first and the last cell of each row, so put a select or expand column after the name, or leave it unpinned.
-- The column tools' parts: a resize handle (`.srp-table__resize`) at a resizable header's end edge; a pinned first or last column (`pinStart`, `pinEnd`) that stays in view; an expand button (`.srp-table__expand-button`) whose chevron turns down while the row's details (`.srp-table__detail`) show under it; and the Columns button (`TableColumnsMenu`).
-- For tables with more columns than people need at once, put a `TableColumnsMenu` above the table with the same list you draw the columns from (`columns`, each `{ id, label, visible, required? }`), and draw the table from the list `onColumnsChange(columns, { id, visible })` gives back. Mark the column that names each row `required`; the last one shown can't be cleared either, so the table is never empty.
-- For rows with more than fits in their cells (an order's note, a log entry's message), start each row with a `TableExpandCell` (`label`: the row's name, `expanded`, `onExpandedChange`, `controls`: the detail row's id) and follow it with a `TableDetailRow` (`id`, `open`, `colSpan` of every column). The header row gets a `TableExpandCell inHeader`. `striped` counts only the rows of data, so open details don't swap the shading.
-- With `stickyHeader`, give the frame a height through `containerProps`. The frame measures the header and keeps that much scroll padding at the top, so a focused link or button in a row scrolls into view below the header, not under it (WCAG 2.4.11).
-- For thousands of rows, use `TableVirtualBody` in place of `TableBody`: it draws only the rows in view of the frame, plus a few either side, so 10,000 rows scroll as quickly as 20. Give the frame a height (`containerProps={{ style: { maxHeight: 480 } }}`, usually with `stickyHeader`), since without one every row is in view. Columns size to the rows drawn, so set widths (`table-layout: fixed` or a width per header cell) where a column mustn't shift while scrolling. Each drawn row gets `aria-rowindex` and the table `aria-rowcount`, a row with focus stays drawn when it scrolls away, and `striped` shades the same rows as a `TableBody` would. In print it draws every row, up to the first 5,000 (about 100 pages); for more, offer an export (CSV) instead of print. Sorting and filtering stay yours: sort the data, then draw row `index` from it.
+- Set `align="end"` on number columns, in the header and the cells. For grouping, currency or units, put a `FormattedNumber` in the cell.
+- When rows change under people (sorting, filtering, paging), use `layout="fixed"` with a `width` on the header cells that need one, so the columns don't jump. Give the table a `minWidth` (`style={{ minWidth: 720 }}`) and it scrolls sideways on a phone instead of squeezing.
+- To make a row open a page, give its `TableRow` an `href`, not an `onClick`, which reaches the mouse only. Buttons and links in other cells still work on their own.
+- With selectable rows, put a `TableActionBar` just before the table and keep it mounted, so clearing the selection has somewhere to put focus. When the table shows one page of many, give it `total` and `onSelectAll`, and keep the selection as "every matching row" rather than a list of ids.
+- A button that removes its own row takes focus away with it. Move focus to the same button in the next row, else the one before, else the table's heading.
+- With `stickyHeader`, give the frame a height through `containerProps`.
+- Use `resizable` on a header cell when its content gets cut, with `layout="fixed"` and a `width` in pixels. Pass `width` and `onWidthChange` together to remember it.
+- When a table scrolls sideways, keep the column that names each row in view with `pinStart`, and a column of row actions with `pinEnd`. They pin the first and the last cell of a row.
+- When there are more columns than people need at once, put a `TableColumnsMenu` above the table, and mark the column that names each row `required`.
+- For a row with more to say than fits, start it with a `TableExpandCell` and follow it with a `TableDetailRow`.
+- For thousands of rows, use `TableVirtualBody` in place of `TableBody`, with a height on the frame and set column widths. Print draws at most the first 5,000 rows, so offer an export for more.
+- To page through a long table, use [Pagination](../Pagination/README.md).
+
+### Loading, empty and failed
+
+The table keeps its header and caption in every state, so the page doesn't move.
+
+- **Loading:** set `loading` on the Table and draw a `TableLoadingRows` in place of the `TableBody`, with `columns` set to every column, `rows` to about as many as will come, and a `label` such as "Loading projects".
+- **Empty:** a `TableBody` with one `TableMessageRow` (`colSpan` of every column) holding a small `EmptyState`: what's missing, and the action that adds the first one.
+- **Failed:** the same row with a danger `Alert`, which says what didn't load and offers Retry.
 
 ### Do and don't
 
 - **Do:** End-align number columns, in the header and the cells, so the digits line up by place. (`DoAlignNumbers`)
 - **Don't:** Leave amounts start-aligned like text: 85.50 and 14,520.00 then look alike at a glance. (`DontStartNumbers`)
-
-## Behavior
-
-- The frame scrolls when the table is wider than it, and then becomes a focusable region named by the caption. A table that fits adds no tab stop.
-- A row's hover shading eases in only while the pointer is over the body, so "Select all" repaints every row at once.
-- With `stickyHeader`, the header stays at the top of the frame and lifts with a shadow once rows scroll under it. At the top it is flat.
-- A resize handle's width buttons open under the handle, or above it when there's no room, with focus on the first that can be pressed. They appear and go at once. Escape or a press outside closes them.
-- A row's details chevron turns down while its details show, and turns back as they hide. Under reduced motion it turns at once.
-- Nothing in the table reorders, filters or selects rows by itself: it draws the order and state you pass.
-
-### Loading, empty and failed
-
-The table keeps its header and caption in every state, so the page doesn't move and people know what's coming.
-
-- **Loading:** set `loading` on the Table and draw a `TableLoadingRows` in place of the `TableBody`, with `columns` set to every column and `rows` to about as many rows as will come (up to a screenful). Each placeholder row is as tall as a real one, at either `size`, so nothing jumps when the data arrives. Name the wait in `label` ("Loading projects"): a screen reader hears it once, after the loader's delay, so a quick load says nothing. `loading` sets `aria-busy` on the table while it lasts. To reload rows already shown, keep them and set `loading`, or swap them for placeholders if the old ones would mislead.
-- **Empty:** a `TableBody` with one `TableMessageRow` (`colSpan` of every column) holding an `EmptyState size="sm"`: what's missing, and the action that adds the first one.
-- **Failed:** the same row with a danger `Alert`, which says what didn't load and offers Retry in `actions`. A danger Alert is `role="alert"`, so the failure is heard as it appears. On Retry, go back to loading.
-
-```tsx
-<Table caption="Projects" loading={state === 'loading'}>
-  <TableHead>…</TableHead>
-  {state === 'loading' ? <TableLoadingRows columns={4} rows={5} label="Loading projects" />
-    : <TableBody>
-        {state === 'failed' ? <TableMessageRow colSpan={4}><Alert tone="danger" actions={<Button size="sm" variant="outline" onClick={load}>Retry</Button>}>Projects didn't load.</Alert></TableMessageRow>
-          : projects.length ? projects.map((p) => <TableRow key={p.id}>…</TableRow>)
-          : <TableMessageRow colSpan={4}><EmptyState size="sm" title="No projects yet" /></TableMessageRow>}
-      </TableBody>}
-</Table>
-```
 
 ## Accessibility
 
@@ -248,7 +224,3 @@ Each is an optional override: set it on the page, a container or one table's fra
 | --- | --- | --- |
 | `--table-radius` | `radius-surface` | The frame's corners (8px). |
 <!-- token-table:end -->
-
-## Related
-
-- [Pagination](../Pagination/README.md): pages through a long table.

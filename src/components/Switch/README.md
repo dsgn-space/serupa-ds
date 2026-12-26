@@ -37,7 +37,7 @@ Drawn from the `LongLabel` story.
 3. **Label** (`.srp-switch__text`): what it turns on; clicking it switches too.
 4. **Description** (`.srp-switch__description`): optional detail under the label.
 
-## Usage
+## How to use
 
 - Label the setting, not the state: "Wi-Fi", not "Turn Wi-Fi on". The switch shows on or off.
 - Don't change the label with the state, and don't add "On" and "Off" text beside it.
@@ -45,14 +45,7 @@ Drawn from the `LongLabel` story.
 - Add `icon` where color alone may not tell on from off, such as a switch on a busy or tinted surface: a check appears on the thumb while it's on.
 - When a flip saves to a server, set `loading` while the request runs. Flip `checked` in `onChange` (optimistic) or once the save succeeds, and if it fails, put it back and say so in text nearby.
 
-### Do and don't
-
-- **Do:** Name the setting, and let the switch show whether it's on. (`DoNameTheSetting`)
-- **Don't:** Describe the state in the label, such as "Notifications are on": it has to change with every flip. (`DontLabelTheState`)
-- **Do:** Use [checkboxes](../Checkbox/README.md) in a form that waits for Save. (`DoCheckboxInForm`)
-- **Don't:** Use switches there: people expect a switch to apply at once, so a flip seems to do nothing. (`DontSwitchInForm`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -67,6 +60,13 @@ Drawn from the `LongLabel` story.
 | Disabled | Neutral colors at full opacity: a `fill-secondary` track in a `border` edge, a `fg-tertiary` thumb and label, and a `not-allowed` cursor; also inside a disabled fieldset |
 
 The thumb slides in 100ms (`motion-press`, `ease-move`: feedback for a toggle takes 100ms or less) and jumps with `prefers-reduced-motion`. It follows the text direction: in right-to-left pages it starts on the right.
+
+### Do and don't
+
+- **Do:** Name the setting, and let the switch show whether it's on. (`DoNameTheSetting`)
+- **Don't:** Describe the state in the label, such as "Notifications are on": it has to change with every flip. (`DontLabelTheState`)
+- **Do:** Use [checkboxes](../Checkbox/README.md) in a form that waits for Save. (`DoCheckboxInForm`)
+- **Don't:** Use switches there: people expect a switch to apply at once, so a flip seems to do nothing. (`DontSwitchInForm`)
 
 ## Accessibility
 

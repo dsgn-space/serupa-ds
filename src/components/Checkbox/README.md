@@ -54,7 +54,7 @@ Drawn from the `LongLabel` story.
 3. **Label** (`.srp-checkbox__text`): what checking it means; clicking it checks the box too.
 4. **Description** (`.srp-checkbox__description`): optional detail under the label.
 
-## Usage
+## How to use
 
 - Write the label as a statement that's true when checked ("Email me about replies"), not a question.
 - Stack sets vertically: they're quicker to scan than a row.
@@ -71,14 +71,7 @@ Drawn from the `LongLabel` story.
 </Field>
 ```
 
-### Do and don't
-
-- **Do:** Say what a tick turns on: "Email me about orders". (`DoPositiveLabel`)
-- **Don't:** A label in the negative, such as "Don't email me", where a tick means no and people have to read it twice. (`DontNegativeLabel`)
-- **Do:** Cards for add-ons that each need a line to choose by, such as a price. (`DoCardsWithDetails`)
-- **Don't:** Cards for options that explain themselves, such as colors to filter by: plain checkboxes read faster. (`DontCardsForShortOptions`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -92,6 +85,13 @@ Drawn from the `LongLabel` story.
 | Read-only | Looks as it is, with a default cursor and no hover change |
 | Disabled | Neutral colors at full opacity: a `border` box, filled `fill-secondary` with a `fg-tertiary` tick when checked, and a `fg-tertiary` label; `not-allowed` cursor; also when a parent fieldset (`Field group disabled`) is disabled |
 | Card | A `bg-raised` card with a 1px `border` edge and 16px padding, the label in `font-medium`; `border-strong` under the pointer; checked, an `accent-subtle` fill and a `fg-accent` border (the tick shows it too); disabled, a `border-subtle` border, or a `fill-secondary` fill with a `border` edge when checked; the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
+
+### Do and don't
+
+- **Do:** Say what a tick turns on: "Email me about orders". (`DoPositiveLabel`)
+- **Don't:** A label in the negative, such as "Don't email me", where a tick means no and people have to read it twice. (`DontNegativeLabel`)
+- **Do:** Cards for add-ons that each need a line to choose by, such as a price. (`DoCardsWithDetails`)
+- **Don't:** Cards for options that explain themselves, such as colors to filter by: plain checkboxes read faster. (`DontCardsForShortOptions`)
 
 ## Accessibility
 

@@ -168,7 +168,7 @@ import { ${name} } from "@diki-stwn/serupa-ds";
 
 - ${TODO}: a situation, and what to use instead ([Other](../Other/README.md)).
 
-## Usage
+## How to use
 
 - ${TODO}: how to use it well.
 

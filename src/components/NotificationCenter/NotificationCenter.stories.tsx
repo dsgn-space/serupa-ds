@@ -22,7 +22,7 @@ const meta = {
   // Your own list, with read states kept in state.
   render: function Render(args: NotificationCenterProps) {
     const [open, setOpen] = React.useState(!!args.defaultOpen);
-    const [items, setItems] = React.useState(args.items);
+    const [items, setItems] = React.useState<NotificationItem[]>(args.items);
     const unread = items.filter((n) => !n.read).length;
     return <>
       <OpenButton variant="outline" count={unread} onClick={() => setOpen(true)} />
@@ -43,8 +43,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** The list, open. The dot marks the ones not read yet. */
 export const Open: Story = { args: { defaultOpen: true } };
 // The toasts already shown, kept by useToastHistory: show a few, then open the list.
+/** Keeps the toasts people missed. */
 export const ToastHistory: Story = {
   render: function Render(args: NotificationCenterProps) {
     const [open, setOpen] = React.useState(false);
@@ -59,11 +61,13 @@ export const ToastHistory: Story = {
     </>;
   },
 };
+/** Says so when there's nothing new. */
 export const Empty: Story = { args: { defaultOpen: true, items: [] } };
 
 /** With `settingsHref`: the footer starts with a link to the notification settings. */
 export const WithSettings: Story = { args: { defaultOpen: true, settingsHref: '#settings/notifications', onMarkAllRead: () => {}, onClear: () => {} } };
 // The stress story (G14): long titles and descriptions wrap, and the dot and button stay at the end.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     defaultOpen: true,

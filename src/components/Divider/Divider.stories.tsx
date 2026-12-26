@@ -14,12 +14,15 @@ export const Playground: Story = {
   render: (args) => <div className="flex flex-col gap-4 text-sm text-fg"><span>Above</span><Divider {...args} /><span>Below</span></div>,
 };
 
+/** A word in the middle of the line, such as "or" between two ways to sign in. */
 export const WithLabel: Story = { ...Playground, args: { label: 'or' } };
 
+/** Between items in a row. */
 export const Vertical: Story = {
   render: () => <div className="flex items-stretch gap-3 text-sm text-fg h-6"><span>Edit</span><Divider orientation="vertical" /><span>Share</span><Divider orientation="vertical" /><span>Delete</span></div>,
 };
 
+/** Text that's longer than there's room for. */
 export const LongLabel: Story = {
   render: (args) => (
     <div className="flex flex-col gap-4 text-sm text-fg w-60">

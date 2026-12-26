@@ -16,6 +16,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** Each level has a size of its own. */
 export const Levels: Story = {
   render: () => <div className="flex flex-col gap-3">
     <Heading level={1}>Level 1, text-3xl</Heading>
@@ -27,6 +28,7 @@ export const Levels: Story = {
   </div>,
 };
 
+/** Choose the level for the page's outline, and the size for its look. */
 export const LevelAndSize: Story = {
   name: 'Level and size apart',
   render: () => <div className="flex flex-col gap-3">
@@ -35,6 +37,7 @@ export const LevelAndSize: Story = {
   </div>,
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => (
     <div className="w-60">
@@ -44,6 +47,7 @@ export const LongText: Story = {
   ),
 };
 
+/** Every size, whatever the level. */
 export const Sizes: Story = {
   render: () => <div className="flex flex-col gap-3">
     {(['sm', 'base', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'] as const).map((size) => <Heading key={size} level={2} size={size}>An h2 that looks {size}</Heading>)}

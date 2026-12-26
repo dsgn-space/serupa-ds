@@ -40,7 +40,7 @@ Drawn from the `MultiStep` story. The parts are FormSteps'.
 3. **Step heading** (`.srp-form-steps__title`): the step's title; focus moves here when people move to the step.
 4. **Buttons** (`.srp-form-steps__actions`): Next (or the last step's submit button), then Back.
 
-## Usage
+## How to use
 
 - **Any schema library.** Pass a Zod 4 (or 3.24 and later), Valibot 1, ArkType or other [Standard Schema](https://standardschema.dev). Serupa depends on none of them: use the one the project has. Without a schema, the controls' own constraints (`required`, `type="email"`, `maxLength`) are checked, in the provider's words.
 - **Names are paths.** `name="address.city"` is `{ address: { city } }`, and a [FieldList](../FieldList/README.md)'s `people[1].email` is `{ people: [, { email }] }`. A schema issue at that path is that field's message.

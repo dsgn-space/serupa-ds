@@ -106,7 +106,7 @@ function routesIn(language, root) {
   const say = wordsOf(language, root);
   const own = [
     { path: '/', title: HOME_TITLE, description: DEFAULT_DESCRIPTION },
-    { path: '/about', title: `The story · ${SITE_NAME}`, description: 'Why Serupa exists and how it is made: the story, the principles it holds to and the decisions on record.' },
+    { path: '/about', title: `The story · ${SITE_NAME}`, description: 'Why Serupa exists and how it is made: the story, and the principles it holds to.' },
     { path: '/themes', title: `Theme gallery · ${SITE_NAME}`, description: 'One piece of product under every Serupa theme at once, each brand color in light and dark, with more contrast, density and roundness.' },
     { path: '/showcase', title: `Showcase · ${SITE_NAME}`, description: 'Every Serupa pattern as a whole screen, at a phone’s, a tablet’s or a laptop’s width, in its loading, empty and error states.' },
   ];

@@ -52,58 +52,29 @@ An assistant also asks before it acts with a `ChatApproval` card (`.srp-chat-app
 
 While the reader is further up and new messages arrive, a "3 new messages" button (`.srp-chat__jump`) sits at the bottom of the log; it scrolls down and focuses the log.
 
-## Usage
+## How to use
 
 - Give `Chat` a height (a flex child, or `style={{ height }}`): it scrolls inside it. Name it with `aria-label` ("Conversation with Support").
-- Give every message and divider a stable `key`, oldest first. Chat tells a message added at the end from earlier ones added at the start by their keys.
-- Add new messages at the end. When the reader is at the bottom, the conversation follows them; when they've scrolled up, it stays put and offers "N new messages".
-- Earlier messages: set `hasOlder` and load them in `onLoadOlder`, with `loadingOlder` while they come. Put them at the start: the message the reader was on stays where it was.
-- A `ChatDivider` with a `date` says "Today" and "Yesterday" by the visitor's clock and moves on at their midnight. A server-rendered page shows the date until it hydrates, because the server's day can differ from the visitor's.
+- Give every message and divider a stable `key`, oldest first. Chat uses the keys to tell a new message at the end from earlier ones added at the start.
+- When the reader is at the bottom, the conversation follows new messages. When they've scrolled up, it stays put and offers "N new messages".
+- For earlier messages, set `hasOlder` and load them in `onLoadOlder`, with `loadingOlder` while they come. Past a few thousand messages, load on request rather than rendering the whole history.
 - In a row of messages from the same person, set `hideAuthor` on the second and later ones. The name is still read out.
-- Own messages: `own`, with `status="sending"` until the server confirms and `status="failed"` plus `onRetry` when it doesn't.
-- Files: pass [Attachment](../Attachment/README.md) elements to `attachments`, on a message or on the composer.
-- A streaming reply: grow the last message's text, with `streaming` on it, and `streaming` plus `onStop` on the composer. Take both off when it's done.
+- Mark the reader's own messages `own`, with `status="sending"` until the server confirms, and `status="failed"` plus `onRetry` when it doesn't.
+- Pass files as [Attachment](../Attachment/README.md) elements to `attachments`, on a message or on the composer.
 
 ### An assistant's reply
 
-- Before any words arrive, set `thinking` on the reply: it says "Thinking…" until its text comes, then the text takes its place.
-- The model's reasoning goes in `reasoning`, with `reasoningTime` in seconds: the reader sees "Thought for 12 seconds" and opens it when they want the why. Leave the time out and it says "Reasoning".
-- Tools it calls go in `steps`, in order, each `{ id, label, status, detail? }` with `status` `"running"`, `"done"` or `"failed"`. Give each a stable `id` and update its status as it ends. `ChatSteps` draws the same list on its own, outside a message.
-- Before it acts (a refund, an email, a command), put a `ChatApproval` in the reply's `attachments`: what it will do in words as its children, more in `detail`, and `onApprove` and `onDeny`. Set `status` to `"approved"` or `"denied"` once the person answers: the card becomes a one-line record ("Approved: Reverse refund 2"), said to screen readers, with focus on it.
-- Sources go in the text as `<ChatCitation href index={1} />`: a real link that shows its number and host ("1 docs.example.com"), or your own words as children. Wrap one in a [HoverCard](../HoverCard/README.md) for a preview of the page.
-- Under a finished reply, a `ChatReplyActions` row in its `attachments`: `copyText` for Copy, `onRegenerate` for Regenerate, and `feedback` with `onFeedback` for Helpful and Not helpful. Each button shows only when given. A rating is optional, said back ("Thanks, noted") and taken back by pressing it again; act on it at once (a "Not helpful" can offer to regenerate) rather than asking why first. Leave the row off while the reply streams.
-- A reply the person regenerated keeps its versions: pass `branch` (from 1), `branches` and `onBranchChange`, and show that version's text. "2 / 3" sits under it between previous and next.
-- A model picker and how much context is used sit in the composer's `actions`: a small [Select](../Select/README.md) named "Model" and a small [Meter](../Meter/README.md) whose `formatValue` says it in words ("12,400 of 200,000 tokens used"). The `AgentReply` story shows both.
-
-```tsx
-<ChatMessage
-  author="Assistant"
-  reasoning={reasoningText}
-  reasoningTime={12}
-  steps={[
-    { id: "search", label: "Searched the help center", status: "done", detail: "3 articles" },
-    { id: "order", label: "Looking up order 4417", status: "running" },
-  ]}
-  thinking={!replyText}
->
-  {replyText}
-</ChatMessage>
-```
+- Set `thinking` on the reply until its text comes. Then grow the text, with `streaming` on the message, and `streaming` plus `onStop` on the composer, until it's done.
+- Put the model's reasoning in `reasoning`, with `reasoningTime` in seconds, and the tools it calls in `steps`, each with a stable `id` and a `status`.
+- Before it acts (a refund, an email, a command), put a `ChatApproval` in the reply's `attachments`, and set its `status` once the person answers.
+- Put sources in the text as `<ChatCitation href index={1} />`, a real link that shows its number and host.
+- Under a finished reply, a `ChatReplyActions` row offers Copy, Regenerate and a rating. Leave it off while the reply streams.
+- A regenerated reply keeps its versions: pass `branch`, `branches` and `onBranchChange`.
 
 ### Do and don't
 
 - **Do:** Put a `ChatDivider` with a `date` where the day changes, so people see when each message was sent. (`DoDateDividers`)
 - **Don't:** Run messages from different days together: a reply a day later reads as if it came at once. (`DontNoDividers`)
-
-## Behavior
-
-- Opens at the newest message. A message that grows (a streamed reply, a picture that loads) keeps the conversation at the bottom when the reader was there.
-- A long conversation stays quick: messages out of view aren't drawn until they scroll near, so adding one to a thousand doesn't redraw the rest. They stay in the page, so find in page and screen readers reach all of them. Past a few thousand messages, load earlier ones on request with `hasOlder` and `onLoadOlder` rather than rendering the whole history.
-- The jump button scrolls to the newest message and moves focus to the conversation, so the next arrow key reads on from there.
-- When "Load earlier messages" had focus and the load is done, focus moves to the conversation, which stays where the reader was. The button may be gone (nothing more to load) or above the messages that came in.
-- Enter sends, Shift+Enter starts a new line, and Enter that confirms an input method's text (Japanese, Chinese, Korean) doesn't send. A field that's empty or only spaces sends nothing. Uncontrolled, the field empties after sending and keeps focus.
-- While `streaming`, Send becomes Stop; the person can keep typing their next message, but Enter doesn't send it until the reply is done.
-- The field grows from one line to `maxRows` (6), then scrolls.
 
 ## Accessibility
 

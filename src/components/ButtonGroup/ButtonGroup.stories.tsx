@@ -26,8 +26,10 @@ export const Sizes: Story = {
   </div>,
 };
 
+/** `attached={false}` leaves a gap between the buttons, for actions that don't belong to one control. */
 export const Spaced: Story = { args: { attached: false, 'aria-label': undefined, children: [<Button key="c" variant="outline">Cancel</Button>, <Button key="s">Save</Button>] } };
 
+/** The same group stacked, for a narrow place such as a map's zoom buttons. */
 export const Vertical: Story = {
   args: { orientation: 'vertical', 'aria-label': 'Zoom', children: [<IconButton key="i" variant="outline" icon="add" label="Zoom in" />, <IconButton key="o" variant="outline" icon="remove" label="Zoom out" />] },
 };
@@ -47,6 +49,7 @@ export const SmallIcons: Story = {
   ),
 };
 
+/** A main action with a menu of others beside it. [SplitButton](../SplitButton/README.md) does this for you. */
 export const SplitButton: Story = {
   args: { 'aria-label': 'Publish', children: [<Button key="p">Publish</Button>, <Menu key="m" placement="bottom-end" trigger={<IconButton variant="primary" icon="expand_more" label="More publish options" />}><MenuItem>Schedule</MenuItem><MenuItem>Save as draft</MenuItem></Menu>] },
 };
@@ -57,6 +60,7 @@ export const Narrow: Story = {
   decorators: [(Story) => <div className="max-w-2xs"><Story /></div>],
 };
 
+/** Text that's longer than there's room for. */
 export const LongLabels: Story = {
   render: (args) => (
     <div className="max-w-60">

@@ -37,7 +37,7 @@ Drawn from the `Alphanumeric` story.
 2. **Box** (`.srp-pin-input__box`): one character.
 3. **Filled box** (`.srp-pin-input__box--filled`): a character already typed.
 
-## Usage
+## How to use
 
 - `length` (default 6) sets the boxes. Characters that don't fit `type` are dropped as people type or paste, so "123-456" and "123 456" both fill six boxes.
 - Use `onComplete` to check the code as soon as the last box fills, and show any error with Field's `error`. Don't clear the code on an error, so people can fix one character.
@@ -46,12 +46,7 @@ Drawn from the `Alphanumeric` story.
 - The code reads left to right, also on a right-to-left page. Digits typed on an Arabic, Persian or Bengali keyboard, or full-width from a Japanese or Chinese IME (٤٥٦, ４５６), are kept as the ASCII digits they stand for, so the value is always 0–9 (and A–Z with `alphanumeric`).
 - In a narrow container the boxes shrink together and stay square, down to 24px each, so six `lg` or eight `md` boxes still fit a 320px screen. A longer code that doesn't fit even at 24px wraps onto a second row instead of making the page scroll sideways (WCAG 1.4.10).
 
-### Do and don't
-
-- **Do:** Keep the code when it's wrong, and show the error with Field's `error`, so people can fix one character. (`DoKeepCode`)
-- **Don't:** Clear the boxes on an error: people have to type the whole code again. (`DontClearCode`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -61,6 +56,11 @@ Drawn from the `Alphanumeric` story.
 | Invalid | `danger` borders, and a `danger` ring on the box with the caret |
 | Read-only | `fill-secondary` boxes, no hover change; still focusable |
 | Disabled | `fill-secondary` boxes, `border` edges and `fg-tertiary`, `not-allowed` cursor |
+
+### Do and don't
+
+- **Do:** Keep the code when it's wrong, and show the error with Field's `error`, so people can fix one character. (`DoKeepCode`)
+- **Don't:** Clear the boxes on an error: people have to type the whole code again. (`DontClearCode`)
 
 ## Accessibility
 

@@ -42,6 +42,7 @@ export const States: Story = {
   args: { open: true, actions: [...ACTIONS.slice(0, 2), { label: 'Paste', icon: 'content_paste', onSelect: () => {}, disabled: true }, { label: 'Empty the trash', icon: 'delete', onSelect: () => {}, destructive: true }] },
 };
 // The stress story (G14): long words and long labels; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { open: true, actions: [{ label: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung', icon: 'description', onSelect: () => {} }, { label: 'A label long enough to wrap twice in a narrow column of a phone screen', icon: 'upload', onSelect: () => {} }, ...ACTIONS.slice(1)] },
 };

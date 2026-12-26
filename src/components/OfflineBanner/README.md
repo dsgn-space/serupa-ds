@@ -30,7 +30,7 @@ Drawn from the `WithMoreWords` story.
 2. **Icon** (`.srp-offline-banner__icon`): a cloud crossed out while offline, a cloud with a check once it's back.
 3. **Words** (`.srp-offline-banner__text`): the title, "You’re offline" or "Back online" (`.srp-offline-banner__title`), and your own words after it.
 
-## Usage
+## How to use
 
 - Put it once, near the root of the app. It follows `navigator.onLine` and the browser's `online` and `offline` events.
 - The browser only knows whether there's a network, not whether your server answers: on a café's sign-in page or a dead mobile connection it can say online. When your requests keep failing, set `online={false}` yourself, and leave the prop out again (or set `true`) when they work.
@@ -39,16 +39,16 @@ Drawn from the `WithMoreWords` story.
 - `onOnlineChange` runs when the connection drops (`false`) and comes back (`true`): a good moment to send what was waiting.
 - Rendered on the server it shows nothing (the server is online); in the browser it shows straight away if the page loaded offline.
 
-### Do and don't
-
-- **Do:** Add one sentence after "You're offline": what still works, or what happens to their changes. (`WithMoreWords`)
-- **Don't:** Explain at length: people don't read a paragraph in a banner. (`DontParagraph`)
-
-## Behavior
+### Behavior
 
 - Offline, the bar slides in from its edge and stays until the connection comes back.
 - Back online, it says "Back online" with a success icon for 2 seconds, then slides away.
 - With reduced motion, it fades without sliding.
+
+### Do and don't
+
+- **Do:** Add one sentence after "You're offline": what still works, or what happens to their changes. (`WithMoreWords`)
+- **Don't:** Explain at length: people don't read a paragraph in a banner. (`DontParagraph`)
 
 ## Accessibility
 

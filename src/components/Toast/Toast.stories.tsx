@@ -42,6 +42,7 @@ function Showing(props: { placement?: React.ComponentProps<typeof Toaster>['plac
 // they show inside their example, when it scrolls into view, not all at once in the corner of the page.
 const own = { layout: 'fullscreen' } as const;
 
+/** A tone for each kind of message, with its own icon. */
 export const Tones: Story = {
   parameters: own,
   render: (args) => <Showing placement={args.placement} limit={5} toasts={[
@@ -52,20 +53,24 @@ export const Tones: Story = {
     { title: 'Upload failed', description: 'The file is over 10 MB.', tone: 'danger' },
   ]} />,
 };
+/** One button, such as Undo. */
 export const WithAction: Story = {
   parameters: own,
   render: (args) => <Showing placement={args.placement} toasts={[{ title: 'Moved to trash', description: 'Atlas and 3 files.', action: { label: 'Undo', onClick: () => {} } }]} />,
 };
+/** In the top corner, at the start. */
 export const TopStart: Story = {
   parameters: own,
   args: { placement: 'top-start' },
   render: (args) => <Showing placement={args.placement} toasts={['Copied to clipboard']} />,
 };
+/** At the bottom, in the middle. */
 export const BottomCenter: Story = {
   parameters: own,
   args: { placement: 'bottom' },
   render: (args) => <Showing placement={args.placement} toasts={['Copied to clipboard']} />,
 };
+/** At the top, in the middle. */
 export const TopCenter: Story = {
   parameters: own,
   args: { placement: 'top' },
@@ -80,6 +85,7 @@ export const Burst: Story = {
   ]} />,
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   parameters: own,
   render: (args) => <Showing placement={args.placement} toasts={[

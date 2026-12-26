@@ -34,6 +34,7 @@ export const InAFieldWithAnError: Story = {
   render: (args) => <Field group label="Folder" error="Choose a folder." required><TreeView {...args} defaultValue={[]} /></Field>,
 };
 
+/** Several items can be picked. */
 export const Multiple: Story = {
   args: { selectionMode: 'multiple', defaultExpanded: ['src', 'components', 'docs'], defaultValue: ['button', 'index', 'intro'] },
 };
@@ -43,14 +44,17 @@ export const Cascade: Story = {
   args: { selectionMode: 'multiple', cascade: true, defaultExpanded: ['src', 'components', 'docs'], defaultValue: ['components', 'intro'] },
 };
 
+/** Items open and close, and none can be picked. */
 export const NoSelection: Story = {
   args: { selectionMode: 'none', 'aria-label': 'Contents', defaultValue: [], defaultExpanded: ['docs'] },
 };
 
+/** The arrows and the indents mirror. */
 export const RightToLeft: Story = {
   args: { dir: 'rtl' },
 };
 
+/** Text that's longer than there's room for. */
 export const LongLabels: Story = {
   args: {
     items: [

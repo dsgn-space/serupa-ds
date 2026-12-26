@@ -29,7 +29,7 @@ Drawn from the `Playground` story.
 3. **Range** (`.srp-calendar__day--in-range`): the days between, shaded.
 4. **Status** (`.srp-range-calendar__status`): what to pick next, or the range once it's picked.
 
-## Usage
+## How to use
 
 - Use `months={2}` where there's room: a range often runs into the next month. A screen under 640px shows one month, with arrows to turn it.
 - The first pick is the start; a day before it moves the start, and the next day on or after it is the end. The value changes only when both ends are picked. Show what the range means beside it ("5 nights").

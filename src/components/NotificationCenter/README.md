@@ -45,7 +45,7 @@ Drawn from the `Open` story.
 6. **Time** (`.srp-notification-center__time`): when it happened.
 7. **Unread** (`.srp-notification-center__dot`): marks one not read yet, also in words for screen readers.
 
-## Usage
+## How to use
 
 - Call `useToastHistory()` once, in the layout that renders the `<Toaster>`, and pass its `items` to the NotificationCenter. It keeps up to `limit` (50) toasts shown while it's mounted.
 - Or pass your own `items` (from a server, say): `{ id, title, description?, tone?, time?, read? }`, newest first. Keep `read` in your state and set it in `onMarkRead` and `onMarkAllRead`.
@@ -53,12 +53,7 @@ Drawn from the `Open` story.
 - Give `onMarkRead`, `onMarkAllRead` and `onClear` for the buttons you want; without a handler, its button isn't shown.
 - Give `settingsHref` when your app has notification settings, so people can turn off what they don't want from where they meet too many.
 
-### Do and don't
-
-- **Do:** Write titles that say what happened ("Payment failed", "Invoice sent"). (`Open`)
-- **Don't:** Write titles like "Update": people have to open each one to learn what it's about. (`DontVagueTitles`)
-
-## Behavior
+### Behavior
 
 - It's a [Drawer](../Drawer/README.md) from the end edge (the right in a left-to-right page): it opens and closes like one, and takes its `placement`, `size` and `modal` props.
 - Each notification shows its tone icon, title, description and time ("5 min. ago", in [RelativeTime](../RelativeTime/README.md)). Unread ones have a dot at the end and a semibold title.
@@ -66,6 +61,11 @@ Drawn from the `Open` story.
 - When you take the focused notification out of `items` (an inbox that hides read ones), focus goes to the one now in its place, else the last, else the "No notifications yet" line, not to the page.
 - `useToastHistory` records a toast when it's shown, unread. A toast replaced by its id (`toast.promise`'s "Saving…" then "Saved") stays one entry with the newer words. A repeat ("×3" in the Toaster) moves it back to the top, unread again.
 - With no notifications, it says "No notifications yet" (`emptyText`).
+
+### Do and don't
+
+- **Do:** Write titles that say what happened ("Payment failed", "Invoice sent"). (`Open`)
+- **Don't:** Write titles like "Update": people have to open each one to learn what it's about. (`DontVagueTitles`)
 
 ## Accessibility
 
@@ -81,16 +81,6 @@ Drawn from the `Open` story.
 | <kbd>Tab</kbd> | Moves through the drawer: the ×, each "Mark as read", then the footer's settings link and buttons. |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Chooses the focused button. |
 | <kbd>Escape</kbd> | Closes it, and focus goes back to where it was. |
-
-## useToastHistory(options)
-
-| Option or field | Type | Default | Notes |
-| --- | --- | --- | --- |
-| `limit` | number | `50` | The most kept; older ones drop off. |
-| `items` | `NotificationItem[]` | | Returned: the toasts shown since it mounted, newest first. |
-| `unread` | number | | Returned: how many are unread. |
-| `markRead` | `(id?) => void` | | Returned: marks one read, or every one with no id. |
-| `clear` | `() => void` | | Returned: empties the list. |
 
 ## Props
 
@@ -110,6 +100,16 @@ Drawn from the `Open` story.
 | `onOpenChange` | `(open, details) => void` | | Called when people ask to close it. |
 
 `placement`, `size`, `modal`, `className`, `ref` and other `<dialog>` attributes go to the [Drawer](../Drawer/README.md).
+
+### useToastHistory(options)
+
+| Option or field | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `limit` | number | `50` | The most kept; older ones drop off. |
+| `items` | `NotificationItem[]` | | Returned: the toasts shown since it mounted, newest first. |
+| `unread` | number | | Returned: how many are unread. |
+| `markRead` | `(id?) => void` | | Returned: marks one read, or every one with no id. |
+| `clear` | `() => void` | | Returned: empties the list. |
 
 ## Component tokens
 

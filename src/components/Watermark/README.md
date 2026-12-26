@@ -31,7 +31,7 @@ Drawn from the `Viewer` story.
 1. **Root** (`.srp-watermark`): the box around your content, which the mark covers. With `fullPage`, the whole window.
 2. **Mark** (`.srp-watermark__mark`): the repeated text, a faint tile over the content that clicks, selection and screen readers pass through.
 
-## Usage
+## How to use
 
 - Name the viewer, not the product. A name and an email, or an employee ID, makes a leak traceable; a product name doesn't.
 - Keep it to one or two short lines. A long line spreads the marks out until a screenshot of one part can miss them.
@@ -67,7 +67,6 @@ Drawn from the `Viewer` story.
 `className`, `ref` and other props go to the `<div>` round the content.
 
 ## Component tokens
-
 
 Each is an optional override: set it on the page, a container or one Watermark. The list lives in `src/components/Watermark/watermark.tokens.json` (also in `design-tokens/components/`).
 

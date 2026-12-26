@@ -15,12 +15,15 @@ type Story = StoryObj<typeof meta>;
 const Col = ({ children }: { children: React.ReactNode }) => <div className="flex flex-col gap-3">{children}</div>;
 
 export const Playground: Story = {};
+/** A second line under the label, read out with it. */
 export const WithDescription: Story = { name: 'With a description', args: { description: 'About once a month. Unsubscribe any time.' } };
 
+/** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {
   render: () => <Col><Checkbox size="sm">Small</Checkbox><Checkbox>Medium</Checkbox><Checkbox size="lg">Large</Checkbox></Col>,
 };
 
+/** Checked, partly checked, invalid, read-only and disabled. */
 export const States: Story = {
   render: () => <Col>
     <Checkbox defaultChecked>Checked</Checkbox>
@@ -32,6 +35,7 @@ export const States: Story = {
   </Col>,
 };
 
+/** The first box is partly checked while only some of the others are. */
 export const SelectAll: Story = {
   name: 'Select all',
   render: function SelectAllDemo() {
@@ -46,6 +50,7 @@ export const SelectAll: Story = {
   },
 };
 
+/** `CheckboxGroup` keeps the picked values in one list. */
 export const Group: Story = {
   name: 'CheckboxGroup',
   render: function GroupDemo() {
@@ -61,6 +66,7 @@ export const Group: Story = {
   },
 };
 
+/** Text that's longer than there's room for. */
 export const LongLabel: Story = {
   render: (args) => (
     <div className="w-60">
@@ -71,6 +77,7 @@ export const LongLabel: Story = {
   ),
 };
 
+/** Short choices in a row. They wrap when there's no room. */
 export const GroupHorizontal: Story = {
   name: 'CheckboxGroup in a row',
   render: () => <Field group label="Days">
@@ -92,6 +99,7 @@ export const Cards: Story = {
     </CheckboxGroup>
   </Field>,
 };
+/** The error turns every card's edge red, since any of them would fix it. */
 export const CardsInvalid: Story = {
   render: () => <Field group label="Interests" error="Choose at least one.">
     <CheckboxGroup name="interests" variant="card">

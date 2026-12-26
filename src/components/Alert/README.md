@@ -39,7 +39,7 @@ Drawn from the `LongText` story.
 3. **Message** (`.srp-alert__message`): what happened and what to do next.
 4. **Dismiss** (`.srp-alert__dismiss`): closes the alert, when it can be closed.
 
-## Usage
+## How to use
 
 - Pick the `tone` from what happened: `danger` for something that failed, `warning` for a risk, `success` for a done task, `info` or `neutral` for something to know.
 - Put the alert near what it's about: at the top of the form or section, not far from it.

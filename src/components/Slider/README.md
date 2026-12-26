@@ -33,7 +33,7 @@ Drawn from the `Marks` story.
 4. **Mark** (`.srp-slider__mark-label`): a named value along the track.
 5. **Value** (`.srp-slider__value`): the value, in words or numbers.
 
-## Usage
+## How to use
 
 - Show a visible label next to it and point `aria-labelledby` at it, or use `aria-label`.
 - Use `formatValue` whenever the number has a unit or a currency, so screen readers hear "$40", not "40".
@@ -45,12 +45,7 @@ Drawn from the `Marks` story.
 - Use `showValue` when people need to see the number while they drag, and there is no label nearby that shows it.
 - Use `inputs` when an exact number matters as much as the rough one, such as a price filter: a number field (`.srp-slider__input`, a [NumberInput](../NumberInput/README.md)) sits beside each thumb, after the track for one and at either end for a range. It brings NumberInput's code with it, so a page that imports Slider and not NumberInput grows by about 6.5 KiB.
 
-### Do and don't
-
-- **Do:** Use `formatValue` for a value with a unit or currency, and write the mark labels the same way. (`DoFormatValue`)
-- **Don't:** Leave a price or a measurement as a bare number: people and screen readers can't tell its unit. (`DontBareNumber`)
-
-## Behavior
+### Behavior
 
 - A press anywhere on the track moves the nearest thumb there, and dragging follows the pointer even off the slider. On a touch screen, a swipe across the page that starts on the slider scrolls the page instead (`touch-action: pan-y`, `pan-x` when vertical): the thumb goes back and nothing commits.
 - Range thumbs can't cross.
@@ -59,6 +54,11 @@ Drawn from the `Marks` story.
 - `marks` draws a dot in the track for each mark, where the thumb's center lands on it, and its label centered under it. The dots are white on the fill and gray past it. With labels, the slider is taller by one line of small text, so nothing overlaps what follows. A label longer than its room (the track up to halfway to the next mark, less 8px, `--slider-mark-label-gap`) wraps within it, and the slider grows to hold the extra lines. `true` draws a mark per step, or one per `largeStep` steps past 100 marks. Marks off the track are left out. A press on a label moves the nearest thumb there.
 - With `inputs`, a number typed in a field moves its thumb at once, and a thumb that moves rewrites its field. A field takes numbers between `min` and `max` (for a range, up to the other thumb); one past them waits for Enter or for the field to be left, then comes back inside. `onValueCommit` runs when the field is left or Enter pressed after a change, as at the end of a drag. The fields show the number itself in the locale's digits, not `formatValue`'s words.
 - `showValue` shows the value, as `formatValue` writes it (without one, the number in the locale's digits: "٤٠" in `ar-EG`), in a small chip over a thumb while it's focused, hovered or dragged. The chip floats and takes no room, so leave space above the slider. Near an end, the chip and the end mark labels move inward, so they stay inside the slider's box.
+
+### Do and don't
+
+- **Do:** Use `formatValue` for a value with a unit or currency, and write the mark labels the same way. (`DoFormatValue`)
+- **Don't:** Leave a price or a measurement as a bare number: people and screen readers can't tell its unit. (`DontBareNumber`)
 
 ## Accessibility
 

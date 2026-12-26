@@ -22,7 +22,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** After the last slide comes the first, so both arrows stay. */
 export const Loop: Story = { args: { loop: true } };
+/** You choose what shows, from your own state. */
 export const Controlled: Story = {
   render: function Render(args) {
     const [i, setI] = React.useState(2);
@@ -32,6 +34,7 @@ export const Controlled: Story = {
     </div>;
   },
 };
+/** Slides can hold anything. Here the dots move between them, without arrows. */
 export const Cards: Story = {
   args: { 'aria-label': 'Plans', arrows: false },
   render: (args) => <div style={{ maxWidth: 360 }}><Carousel {...args}>
@@ -54,6 +57,7 @@ export const Peek: Story = {
   </Carousel></div>,
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => (
     <div className="w-60">

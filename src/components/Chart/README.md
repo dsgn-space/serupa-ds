@@ -45,7 +45,7 @@ Drawn from the `Line` story.
 
 While the pointer is over a category or a point has focus, a tooltip beside it lists that category's values.
 
-## Usage
+## How to use
 
 - Give it a `title`, which shows above it and names it. Without one, give it an `aria-label`.
 - Keep series to a few, and give each a short name: it's in the legend, the tooltip, the table and each point's name.

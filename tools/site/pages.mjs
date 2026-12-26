@@ -52,9 +52,15 @@ function statusOf(file, name) {
   return (/@(alpha|beta|deprecated)\b/.exec(before.slice(before.lastIndexOf('/**'))) || [])[1] ?? 'stable';
 }
 
+/** The story each component's "Languages and RTL" section shows, by its export name: one whose words, dates or numbers
+ *  change with the language, as a reader sees it. A component without one has no section, since picking a language there
+ *  would do nothing. tools/test/site.mjs checks that each of these does change. A new component whose words
+ *  or dates people see gets a line here. */
+const SPEAKS = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'languages.json'), 'utf8'));
+
 /**
  * Every page, in no particular order.
- * @returns {{ file: string, title: string, id: string, path: string, section: string, group: string, name: string, summary: string, also: string[], status: string, stories: string | null, example: string | null, component: string | null }[]}
+ * @returns {{ file: string, title: string, id: string, path: string, section: string, group: string, name: string, summary: string, also: string[], status: string, stories: string | null, example: string | null, component: string | null, languages: string | null }[]}
  */
 export function sitePages(root = ROOT) {
   const files = [...walk(path.join(root, 'docs')), ...walk(path.join(root, 'src'))];
@@ -65,7 +71,7 @@ export function sitePages(root = ROOT) {
     const meta = /<Meta\s+([^>]*?)\s*\/>/.exec(mdx)?.[1];
     if (meta == null) throw new Error(`${file}: no <Meta … />, so it has no title`);
     let title = /title="([^"]+)"/.exec(meta)?.[1];
-    let stories = null, example = null;
+    let stories = null, example = null, languages = null;
     const of = /of=\{(\w+)\}/.exec(meta)?.[1];
     if (!title && of) {
       const from = new RegExp(`import \\* as ${of} from '([^']+)'`).exec(mdx)?.[1];
@@ -77,6 +83,8 @@ export function sitePages(root = ROOT) {
       // The first story, which is the one that shows it as it is.
       const first = /^export const (\w+): Story\b/m.exec(source)?.[1];
       if (first) example = storyIdPart(first);
+      const own = /^src\/components\/(\w+)\/\1\.mdx$/.exec(file)?.[1];
+      if (own) languages = SPEAKS[own] ?? null;
     }
     if (!title) throw new Error(`${file}: its <Meta /> gives no title`);
     const parts = title.split('/');
@@ -88,7 +96,7 @@ export function sitePages(root = ROOT) {
     const summary = guide ? summaryOf(guide) : '', also = guide ? alsoOf(guide) : alsoComment(mdx);
     const component = folder?.[1] === 'components' ? folder[2] : null;
     pages.push({
-      file, title, id: storybookId(title), section, group, name, summary, also, stories, example, component,
+      file, title, id: storybookId(title), section, group, name, summary, also, stories, example, component, languages,
       path: '/' + (parts.length > 1 ? [section, name] : [name]).map(storybookId).join('/'),
       status: component ? statusOf(path.join(path.dirname(abs), `${component}.tsx`), component) : 'stable',
     });
