@@ -586,7 +586,7 @@ describe('Carousel: slides that go and come back, and a help popover on a slide 
     await render(<Harness />);
     await userEvent.click(page.getByRole('button', { name: 'Help: API key' }));
     await expect.element(page.getByText('Keep this key secret on your server.')).toBeVisible();
-    React.act(() => { go(1); });
+    go(1);   // the app moves it on: no press outside the popover
     await expect.poll(() => document.querySelector('[data-component="carousel"]')?.getAttribute('data-index')).toBe('1');
     await expect.poll(() => page.getByText('Keep this key secret on your server.').query()).toBeNull();
   });
