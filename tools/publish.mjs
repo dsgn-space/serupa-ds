@@ -18,7 +18,7 @@ import { createHash } from 'node:crypto';
 import { isLatest, previousTag } from './release-screenshots.mjs';
 import { diffRefs, releaseNotes } from './api-diff.mjs';
 import { releaseKits } from './release-kits.mjs';
-import { forRelease, repoUrl } from './changelog.mjs';
+import { forRelease, releaseNotes as notesFor, repoUrl } from './changelog.mjs';
 
 const P = path.resolve(import.meta.dirname, '..');
 const run = (cmd, args, opts = {}) => (execFileSync(cmd, args, { cwd: P, encoding: 'utf8', ...opts }) ?? '').trim();   // null when stdio is inherited
@@ -96,7 +96,8 @@ try {
   const prev = previousTag(run('git', ['tag', '--list', 'v*']).split('\n'), pkg.version);
   if (prev) api = releaseNotes(diffRefs(prev, own || back, P), prev);
 } catch (e) { console.log(`No API report in the notes: ${e.message.split('\n')[0]}`); }
-fs.writeFileSync(notes, `${m[1].trim()}\n\n${api ? api + '\n' : ''}**${path.basename(tarball)}** SHA-256: \`${sha}\`\n`);
+// Cut to fit a GitHub release, with a link to the rest at the tag: 21.0.0's section alone was over GitHub's 125,000.
+fs.writeFileSync(notes, notesFor(m[1].trim(), `${api ? api + '\n' : ''}**${path.basename(tarball)}** SHA-256: \`${sha}\``, { repo: repoUrl(P), tag }));
 // Tell the workflow which file was released, for its attest job (nothing to attest when this run released nothing).
 // And, for the screenshots job, this tag and the previous release's: it draws each from its prebuilt commit's parent,
 // which still has the scripts that build Storybook.
