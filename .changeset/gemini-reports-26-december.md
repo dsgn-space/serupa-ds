@@ -1,5 +1,5 @@
 ---
-"@diki-stwn/serupa-ds": patch
+"@diki-stwn/serupa-ds": minor
 ---
 
 Fixes from Gemini's audits, bug hunt and site reviews of 25 and 26 December.
