@@ -26,13 +26,16 @@ export function Screen({ story, device = DEVICES[2]!, title, address, language =
   const scale = room ? Math.min(1, room / device.width) : 1;
   // A story id is letters, digits and hyphens: nothing else reaches the frame's address, whatever a caller passes.
   const id = story.toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const src = href(inLanguage(`/frame/${id}`, language));
   return <div className="site-screen" style={{ maxInlineSize: device.width }}>
     <div className="site-screen__bar" aria-hidden="true">
       <span className="site-screen__dots"><span /><span /><span /></span>
       <span className="site-screen__address">{address ?? 'acme.example'}</span>
     </div>
     <div ref={view} className="site-screen__view" style={{ blockSize: Math.round(device.height * scale) }}>
-      <iframe className="site-screen__page" title={title} src={href(inLanguage(`/frame/${id}`, language))} loading="lazy"
+      {/* A new address gets a frame of its own: Chrome can drop a new src given to a lazy frame that is still loading,
+          and the screen then stays in the language before. */}
+      <iframe key={src} className="site-screen__page" title={title} src={src} loading="lazy"
         style={{ inlineSize: device.width, blockSize: device.height, transform: scale < 1 ? `scale(${scale})` : undefined }} />
     </div>
   </div>;
