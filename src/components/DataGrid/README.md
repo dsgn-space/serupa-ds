@@ -87,7 +87,7 @@ One cell is the Tab stop, and the grid keeps it when focus comes back.
 | Page Up, Page Down | Ten rows up or down. |
 | Shift + any of these, Shift+click | Select a range from where it started. |
 | Ctrl+A | Select every cell. |
-| Enter, F2, double click | Edit the cell, keeping its text. Typing a character starts an edit with it. |
+| Enter, F2, double click or double tap | Edit the cell, keeping its text. Typing a character starts an edit with it. |
 | Enter, Tab (editing) | Save, and move down, or to the next cell, from a row's last cell to the next row's first (Shift+Tab: the one before, from a row's first cell to the row above's last). |
 | Escape (editing) | Cancel the edit. |
 | Delete, Backspace | Clear the range's editable cells. |

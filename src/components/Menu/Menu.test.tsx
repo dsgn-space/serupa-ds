@@ -8,6 +8,7 @@ import { IconButton } from '../IconButton/IconButton';
 import { Tooltip } from '../Tooltip/Tooltip';
 import { ContextMenu, keyShortcuts, Menu, MenuCheckboxItem, MenuGroup, MenuItem, MenuRadioGroup, MenuRadioItem, MenuSeparator, MenuSub } from './Menu';
 import { page } from 'vitest/browser';
+import { holdTime } from '../../internal/timing';
 import { useShortcut } from '../KeyboardShortcuts/KeyboardShortcuts';
 import { SerupaProvider } from '../../internal/provider';
 
@@ -794,6 +795,41 @@ describe('ContextMenu', () => {
     expect([ev.defaultPrevented, m.getAttribute('aria-label'), focus()]).toEqual([true, 'File actions', 'Open']);
     const mr = rect(m);
     expect(near(mr.left, r.left + 50) && mr.top >= r.top + 60 && mr.top <= r.top + 60 + 8).toBe(true);
+  });
+
+  // Safari on an iPhone sends no contextmenu for a long press; Chrome on Android does.
+  test('a finger held on the area opens it there, and lifting it isn\'t a tap on the area; a short press, one that moves and one on a field don\'t', async () => {
+    await render(<ContextMenu aria-label="File actions" target={<div id="area" style={{ width: '300px', height: '200px' }}>Report.pdf <input id="field" aria-label="Name" /></div>}><MenuItem>Open</MenuItem></ContextMenu>);
+    const r = rect(el('area')), x = r.left + 50, y = r.top + 60;
+    const point = (type: string, dx = 0, on = el('area')) => on.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, pointerType: 'touch', isPrimary: true, pointerId: 5, clientX: x + dx, clientY: y }));
+    const lift = () => { const e = new Event('touchend', { bubbles: true, cancelable: true }); el('area').dispatchEvent(e); return e.defaultPrevented; };
+    const wait = () => new Promise((done) => setTimeout(done, holdTime + 100));
+    point('pointerdown'); point('pointerup');
+    expect(lift()).toBe(false);
+    await wait();
+    point('pointerdown'); point('pointermove', 20);
+    await wait();
+    point('pointerup');
+    point('pointerdown', 0, el('field'));
+    await wait();
+    point('pointerup', 0, el('field'));
+    expect(openMenu()).toBe(undefined);
+    point('pointerdown'); point('pointermove', 4);
+    await expect.poll(() => focus()).toBe('Open');
+    const m = rect(openMenu()!);
+    expect(near(m.left, x) && m.top >= y && m.top <= y + 8).toBe(true);
+    point('pointerup');
+    expect([lift(), openMenu() !== undefined]).toEqual([true, true]);
+  });
+
+  test('held on a target inside another\'s, only the inner menu opens, and its app hears of one contextmenu', async () => {
+    const seen: string[] = [];
+    await render(<ContextMenu aria-label="Outer" target={<div style={{ padding: '40px' }}><ContextMenu aria-label="Inner" target={<div id="inner" onContextMenu={() => seen.push('inner')}>Row</div>}><MenuItem>Row action</MenuItem></ContextMenu></div>}><MenuItem>Table action</MenuItem></ContextMenu>);
+    const r = rect(el('inner'));
+    el('inner').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, composed: true, pointerType: 'touch', isPrimary: true, pointerId: 5, clientX: r.left + 5, clientY: r.top + 5 }));
+    await expect.poll(() => focus()).toBe('Row action');
+    await new Promise((done) => setTimeout(done, 200));
+    expect([seen, openMenu()!.getAttribute('aria-label')]).toEqual([['inner'], 'Inner']);
   });
 
   test('Shift+F10 or the Menu key on the focused area opens it at the area\'s lower corner; Escape closes it and focus goes back', async () => {

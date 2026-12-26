@@ -143,6 +143,12 @@
 .srp-table--pin-end :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:last-child:where(:not(:first-child))::after { --srp-table-away: to left; inset-inline-end: var(--sizing-full); }
 .srp-table--pin-start :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:first-child:where(:not(:last-child):dir(rtl))::after { --srp-table-away: to left; }
 .srp-table--pin-end :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:last-child:where(:not(:first-child):dir(rtl))::after { --srp-table-away: to right; }
+/* Both pinned on a phone 320px wide, as one with the display zoomed in is, they left a slit for every column between them.
+   There the last column scrolls with the rest, and the first still names each row. */
+@media (max-width: 359.98px) {
+  .srp-table--pin-start.srp-table--pin-end :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:last-child { position: static; }
+  .srp-table--pin-start.srp-table--pin-end :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:last-child::after { display: none; }
+}
 @supports (container-type: scroll-state) {
   .srp-table--pin-start, .srp-table--pin-end { container-type: scroll-state; }
   @container scroll-state(scrollable: inline-start) { .srp-table--pin-start :is(.srp-table__row, .srp-table__head > tr) > .srp-table__cell:first-child:where(:not(:last-child))::after { opacity: 1; } }

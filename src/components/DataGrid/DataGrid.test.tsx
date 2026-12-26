@@ -169,6 +169,7 @@ describe('DataGrid', () => {
     await userEvent.click(cell('Kopi'));
     await userEvent.click(cell('9'), { modifiers: ['Shift'] });
     expect(page.getByRole('gridcell', { selected: true }).elements()).toHaveLength(4);
+    expect(css(cell('Gula')).touchAction).toBe('manipulation');   // a double tap edits: Safari doesn't zoom the page
     await userEvent.dblClick(cell('Gula'));
     await expect.element(page.getByRole('textbox', { name: 'Edit Name' })).toHaveValue('Gula');
   });

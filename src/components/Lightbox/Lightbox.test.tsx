@@ -183,6 +183,17 @@ describe('Lightbox', () => {
     await screen.unmount();
   });
 
+  test('at 200% text on a phone the picture and both arrows still fit the dialog', async () => {
+    await page.viewport(390, 844);
+    document.documentElement.style.fontSize = '200%';
+    try {
+      await render(<Lightbox items={PHOTOS} defaultOpen defaultIndex={1} />, { wrapper: EnUS });
+      const end = (role: 'button' | 'figure', name?: string) => page.getByRole(role, name ? { name } : {}).element().getBoundingClientRect().right;
+      // The close button stands at the dialog's inner edge.
+      await expect.poll(() => [end('button', 'Next image') <= end('button', 'Close') + 1, end('figure') <= end('button', 'Close') + 1]).toEqual([true, true]);
+    } finally { document.documentElement.style.fontSize = ''; await page.viewport(1000, 700); }
+  });
+
   test('on a phone the arrows stay under the finger from one picture to the next, whatever their shapes', async () => {
     await page.viewport(390, 844);
     const shapes = [pic('red', 800, 500), pic('blue', 500, 800), pic('green', 900, 300)].map((src, i) => ({ src, alt: 'Shape ' + (i + 1), caption: i === 1 ? 'Only this one has a caption' : undefined }));

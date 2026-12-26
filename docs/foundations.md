@@ -976,6 +976,7 @@ Transition and animation tokens are in one `transitions` group (`var(--duration-
 | `announcePause` | 700ms | Combobox waits this long after the options change before saying how many there are. |
 | `quickArrival` | 250ms | A picture that arrives this soon after mount appears without Image's fade. |
 | `holdDelay`, `holdRepeat` | 400ms, 50ms | A held NumberInput step button waits, then repeats. |
+| `holdTime` | 500ms | A finger held still on a ContextMenu's target opens the menu. |
 | `clickAfterDrag` | 500ms | After a Splitter drag, the click the browser sends is ignored for this long. |
 | `repeatQuiet` | 1000ms | The same toast again within this long is a repeat, not a new toast. |
 | `relativeTick` | 15s | How often RelativeTime refreshes. |

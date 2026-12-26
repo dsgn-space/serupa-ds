@@ -991,6 +991,18 @@ describe('Table column tools (RU10)', () => {
       <TableBody><TableRow><TableCell id="first">Ada</TableCell><TableCell>a</TableCell><TableCell>b</TableCell><TableCell id="last">Edit</TableCell></TableRow></TableBody>
     </Table></div>;
   }
+  test('both pinned on a phone 320px wide, the last column scrolls with the rest, so the ones between can be read', async () => {
+    const was = [innerWidth, innerHeight] as const;
+    await page.viewport(320, 640);
+    try {
+      await render(<Table caption="Keys" pinStart pinEnd><TableHead><TableRow><TableCell>Name</TableCell><TableCell>Key</TableCell><TableCell>Action</TableCell></TableRow></TableHead><TableBody><TableRow><TableCell>Bot</TableCell><TableCell>1</TableCell><TableCell>Revoke</TableCell></TableRow></TableBody></Table>);
+      const pos = () => ['Bot', 'Revoke'].map((name) => css(page.getByRole('cell', { name }).element()).position);
+      expect(pos()).toEqual(['sticky', 'static']);
+      await page.viewport(390, 640);
+      expect(pos()).toEqual(['sticky', 'sticky']);
+    } finally { await page.viewport(...was); }
+  });
+
   test('pinStart and pinEnd keep the first and last columns in view while the rest scroll sideways', async () => {
     const s = await render(<Wide />);
     const frame = el('tw').parentElement as HTMLElement;   // the scrolling frame around the <table>
