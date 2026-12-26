@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Serupa 21.0.0: design tokens for native apps, generated from design-tokens/ (tools/build/native-tokens.mjs). Don't edit. -->
+<resources>
+    <color name="serupa_bg_sunken">#FFFAFAFA</color> <!-- Alias. Recessed areas inside the page or a surface: wells, filled Cards, sidebars (zinc-50 light, black dark). One step below `bg`. -->
+    <color name="serupa_bg">#FFFFFFFF</color> <!-- Alias. The page (white light, zinc-950 dark). Cards and panels on it are `bg-raised`, recessed areas `bg-sunken`. -->
+    <color name="serupa_bg_raised">#FFFFFFFF</color> <!-- Alias. Cards, panels and bars on the page, and everything that floats: menus, popovers, listboxes, dialogs, drawers and toasts (white light, zinc-900 dark, zinc-800 with more contrast). One step above `bg` in dark, with a border or shadow in light; what floats adds a separator hairline and its shadow. -->
+    <color name="serupa_fill">#2971717A</color> <!-- Alias. The strongest fill: tracks (Switch, Slider, Progress, Meter), small shapes that must stand out, and the pressed layer. zinc-500 at 16% in light and 52% in dark, over whatever is behind it. -->
+    <color name="serupa_fill_secondary">#1571717A</color> <!-- Alias. The hover layer, and quiet fills: IconTile, Avatar's fallback, a disabled control's background. zinc-500 at 8% in light (about zinc-100 on white) and 28% in dark (about zinc-800 on the page). -->
+    <color name="serupa_fill_tertiary">#0A71717A</color> <!-- Alias. A large quiet area one step off what's behind it: Table and DataGrid headers, striped Table rows, the subtle gray Badge. zinc-500 at 4% in light (about zinc-50 on white) and 16% in dark (about zinc-900 on the page). -->
+    <color name="serupa_fill_quaternary">#FFFFFFFF</color> <!-- Alias. What sits up off a surface, solid in light: fields, Checkbox and Radio boxes, the secondary Button, SegmentedControl's thumb. White in light; zinc-500 at 16% in dark. -->
+    <color name="serupa_bg_inverse">#FF18181B</color> <!-- Alias. A dark surface in light, light in dark: Tooltip, the inverse Toast. -->
+    <color name="serupa_backdrop">#8018181B</color> <!-- Alias. The dimmed backdrop behind dialogs and drawers (zinc-900 at 50% in light themes, zinc-950 at 70% in dark). -->
+    <color name="serupa_fg">#FF18181B</color> <!-- Alias. Body text and headings. -->
+    <color name="serupa_fg_secondary">#C218181B</color> <!-- Alias. Secondary text: descriptions, labels of less importance. -->
+    <color name="serupa_fg_muted">#FF71717A</color> <!-- Alias. On its way out: Serupa's components no longer use it. Use `fg-secondary` for text a person reads and `fg-tertiary` for placeholders, icons and disabled text. -->
+    <color name="serupa_fg_tertiary">#8518181B</color> <!-- Alias. The quietest text: placeholders, empty-state hints, icons, disabled text. zinc-900 at 52% in light and zinc-50 at 44% in dark: 3:1 or more on every surface, below 4.5:1 on purpose. -->
+    <color name="serupa_fg_inverse">#FFFAFAFA</color> <!-- Alias. Text on `bg-inverse`. -->
+    <color name="serupa_fg_success">#FF15803D</color> <!-- Alias. Success text: messages, the outline Badge's label, icons. -->
+    <color name="serupa_fg_warning">#FFB45309</color> <!-- Alias. Warning text: messages, the outline Badge's label, icons. -->
+    <color name="serupa_fg_danger">#FFB91C1C</color> <!-- Alias. Danger text: messages, the outline Badge's label, icons. -->
+    <color name="serupa_fg_info">#FF0369A1</color> <!-- Alias. Info text: messages, the outline Badge's label, icons. -->
+    <color name="serupa_accent">#FF9333EA</color> <!-- Alias. The brand color as a fill: the primary Button, checked boxes, Slider's range. Each brand's own system color. Hover is it at 88%, pressed at 76%; a subtle tint is it at 8% in light and 20% in dark. -->
+    <color name="serupa_fg_accent">#FF9333EA</color> <!-- Alias. The brand color as text and edges: links, the secondary Button's label, selected tabs, the focus ring, outline edges. -->
+    <color name="serupa_fg_on_accent">#FFFFFFFF</color> <!-- Alias. Text on `accent`: white, and yellow-950 on yellow. On the bright brands (orange, amber, lime, green, emerald, teal, cyan, sky, pink) white is under 4.5:1, an accepted exception, as Apple's filled buttons do; with more contrast it passes. -->
+    <color name="serupa_accent_subtle">#149333EA</color> <!-- Alias. The accent laid over whatever is behind it: selection (a selected row, day, tag or cell, an on toggle) and the brand tint (a marked line, a mention, an icon tile). The accent at 8% in light and 20% in dark; text on it is fg-accent or fg. -->
+    <color name="serupa_danger">#FFDC2626</color> <!-- Alias. The danger fill: the same values as the red system color, so a status fill and a red Badge or chart series match. -->
+    <color name="serupa_success">#FF16A34A</color> <!-- Alias. The success fill: the same values as the green system color, so a status fill and a green Badge or chart series match. -->
+    <color name="serupa_warning">#FFF59E0B</color> <!-- Alias. The warning fill: the same values as the amber system color, so a status fill and an amber Badge or chart series match. White text on it is under 4.5:1, an accepted exception. -->
+    <color name="serupa_info">#FF0EA5E9</color> <!-- Alias. The info fill: the same values as the sky system color, so a status fill and a sky Badge or chart series match. White text on it is under 4.5:1 (2.77:1), an accepted exception. -->
+    <color name="serupa_danger_subtle">#14DC2626</color> <!-- Alias. The danger tint: a danger Alert, ErrorSummary, IconTile or event. danger at 8% in light and 20% in dark; text on it is fg-danger or fg. -->
+    <color name="serupa_success_subtle">#1416A34A</color> <!-- Alias. The success tint: a success Alert, IconTile or event. success at 8% in light and 20% in dark; text on it is fg-success or fg. -->
+    <color name="serupa_warning_subtle">#14F59E0B</color> <!-- Alias. The warning tint: a warning Alert, IconTile, event, Stepper step, and Highlight's mark. warning at 8% in light and 20% in dark; text on it is fg-warning or fg. -->
+    <color name="serupa_info_subtle">#140EA5E9</color> <!-- Alias. The info tint: an info Alert, IconTile or event. info at 8% in light and 20% in dark; text on it is fg-info or fg. -->
+    <color name="serupa_separator">#3371717A</color> <!-- Alias. Dividers, card and menu hairlines, the picture edge. zinc-500 at 20% in light and 28% in dark. -->
+    <color name="serupa_border_subtle">#3371717A</color> <!-- Alias. Quiet edges at rest: SegmentedControl's selection, a disabled outline Button. zinc-500 at 20% in light and 28% in dark, the same step as separator, named for an edge. -->
+    <color name="serupa_border">#5271717A</color> <!-- Alias. Control and field edges at rest (the outline Button and ToggleGroup, card-style Checkbox and Radio), swatches, outline Badges, Kbd, blockquote bars, connector lines, the chart axis. zinc-500 at 32% in light and 52% in dark. With more contrast, 76% and 88%, 3:1 on the page. -->
+    <color name="serupa_border_strong">#7A71717A</color> <!-- Alias. An edge under the pointer: a field's, a card-style Checkbox's or Radio's, a swatch's ring. zinc-500 at 48% in light and 72% in dark; with more contrast a step past border. -->
+    <color name="serupa_red">#FFDC2626</color> <!-- System color. Red as a fill, light and dark, with white text on it at 4.5:1 or more. The red brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_orange">#FFEA580C</color> <!-- System color. Orange as a fill, light and dark, with white text on it at 4.5:1 or more. The orange brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_amber">#FFF59E0B</color> <!-- System color. Amber as a fill, light and dark, with white text on it at 4.5:1 or more. The amber brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_yellow">#FFFACC15</color> <!-- System color. Yellow as a fill, light and dark, with dark text (#422006) on it at 4.5:1 or more. The yellow brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_lime">#FF84CC16</color> <!-- System color. Lime as a fill, light and dark, with white text on it at 4.5:1 or more. The lime brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_green">#FF16A34A</color> <!-- System color. Green as a fill, light and dark, with white text on it at 4.5:1 or more. The green brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_emerald">#FF10B981</color> <!-- System color. Emerald as a fill, light and dark, with white text on it at 4.5:1 or more. The emerald brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_teal">#FF14B8A6</color> <!-- System color. Teal as a fill, light and dark, with white text on it at 4.5:1 or more. The teal brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_cyan">#FF06B6D4</color> <!-- System color. Cyan as a fill, light and dark, with white text on it at 4.5:1 or more. The cyan brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_sky">#FF0EA5E9</color> <!-- System color. Sky as a fill, light and dark, with white text on it at 4.5:1 or more. The sky brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_blue">#FF2563EB</color> <!-- System color. Blue as a fill, light and dark, with white text on it at 4.5:1 or more. The blue brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_indigo">#FF4F46E5</color> <!-- System color. Indigo as a fill, light and dark, with white text on it at 4.5:1 or more. The indigo brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_violet">#FF7C3AED</color> <!-- System color. Violet as a fill, light and dark, with white text on it at 4.5:1 or more. The violet brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_purple">#FF9333EA</color> <!-- System color. Purple as a fill, light and dark, with white text on it at 4.5:1 or more. The purple brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_fuchsia">#FFC026D3</color> <!-- System color. Fuchsia as a fill, light and dark, with white text on it at 4.5:1 or more. The fuchsia brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_pink">#FFEC4899</color> <!-- System color. Pink as a fill, light and dark, with white text on it at 4.5:1 or more. The pink brand's accent, and a color Chart and the colored Badges pick. -->
+    <color name="serupa_rose">#FFE11D48</color> <!-- System color. Rose as a fill, light and dark, with white text on it at 4.5:1 or more. The rose brand's accent, and a color Chart and the colored Badges pick. -->
+</resources>
