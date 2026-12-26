@@ -54,3 +54,26 @@ export function forRelease(log, version, repo) {
   const defs = log.split('\n').filter((l) => DEF.test(l) && names.has(/^\[([^\]]+)\]/.exec(l)[1]));
   return `${head.replace(/\s+$/, '')}\n\nThis file has the ${major}.x releases. Every earlier one is in the [whole changelog](${repo}/blob/main/CHANGELOG.md).\n\n${keep.join('\n\n')}\n\n${defs.join('\n')}\n`;
 }
+
+/** The longest notes tools/publish.mjs gives a GitHub release. GitHub refuses a body over 125,000 characters, and
+ * the Release workflow's screenshots job adds up to 12 pairs of pictures later (tools/release-screenshots.mjs), so
+ * this leaves them room. */
+export const NOTES_LIMIT = 110000;
+
+/** A GitHub release's notes: the version's changelog section, then what follows it (the API report, the package's
+ * SHA-256 line). A section that would take them over NOTES_LIMIT is cut after its last whole change that fits, and
+ * says where the rest is: the changelog at the release's tag.
+ * @param {string} section @param {string} rest @param {{ repo: string, tag: string }} at */
+export function releaseNotes(section, rest, { repo, tag }) {
+  const tail = `\n\n${rest.trim()}\n`;
+  if (section.length + tail.length <= NOTES_LIMIT) return `${section}${tail}`;
+  const more = `\n\nThat's the first part. Every change in ${tag.replace(/^v/, '')} is in the [changelog](${repo}/blob/${tag}/CHANGELOG.md).`;
+  const room = NOTES_LIMIT - tail.length - more.length;
+  // The last line that starts a change (a top-level "- ") or a heading at or before the room left: what comes before it stays.
+  let end = room;
+  const re = /\n(?=- |### )/g;
+  let found = 0;
+  for (let m; (m = re.exec(section)) && m.index <= room;) found = m.index;
+  if (found) end = found;
+  return `${section.slice(0, end).trimEnd()}${more}${tail}`;
+}
