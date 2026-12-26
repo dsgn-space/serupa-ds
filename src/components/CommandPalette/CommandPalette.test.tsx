@@ -491,3 +491,23 @@ describe('hunt s2', () => {
     expect(labels()).toEqual(['Asset settings', 'Offset']);
   });
 });
+
+describe('CommandPalette: many commands in one group', () => {
+  test('the group is built without copying it for each command', async () => {
+    const commands: Command[] = Array.from({ length: 100 }, (_, i) => ({ id: `c-${i}`, label: `Command ${i}`, group: 'All' }));
+    const was = Array.prototype.concat;
+    let copies = 0;
+    Array.prototype.concat = function (this: unknown[], ...args: unknown[]) {
+      const one = args[0];
+      if (args.length === 1 && one && typeof one === 'object' && 'c' in one && 's' in one) copies++;
+      return was.apply(this, args as never) as unknown[];
+    };
+    try {
+      await render(<SerupaProvider locale="en-US"><CommandPalette defaultOpen commands={commands} /></SerupaProvider>);
+      expect(copies).toBe(0);
+    } finally {
+      Array.prototype.concat = was;
+    }
+    await expect.element(page.getByRole('option', { name: 'Command 99' })).toBeInTheDocument();
+  });
+});

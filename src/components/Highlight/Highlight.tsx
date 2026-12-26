@@ -22,6 +22,9 @@ const UNIT = /.\p{M}*/suy;
 export function highlightRanges(text: string, query: string | ReadonlyArray<string>, words?: boolean): Array<[number, number]> {
   const terms = (typeof query === 'string' ? [query] : query).flatMap((q) => (words ? q.split(/\s+/) : [q.trim()])).map(fold).filter(Boolean);
   if (!terms.length || !text) return [];
+  // Nothing to mark: the text folded whole has none of the terms, and the walk below, a letter at a time, is skipped.
+  const whole = fold(text);
+  if (!terms.some((t) => whole.includes(t))) return [];
   // The folded text, and for each folded character the offset of the original character it came from, so a match
   // in the folded text ("ss") maps back to the text people see ("ß").
   let folded = '';

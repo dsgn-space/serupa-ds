@@ -163,6 +163,7 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
   React.useEffect(() => { latestCheckout.current = onCheckout; latestItems.current = items; });
   const unhide = (id: string) => setHidden((h) => { const n = new Map(h); n.delete(id); return n; });
   const remove = (item: CartItem) => {
+    if (pending.current.has(item.id)) return;   // a second press before the row has gone: one removal, one Undo
     const at = shown.indexOf(item), next = shown[at + 1] || shown[at - 1];
     setHidden((h) => new Map(h).set(item.id, item));
     // After the list renders without it: the next item's name, or the heading when the cart is empty.
@@ -195,6 +196,9 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
     } finally { checking.current = false; setApplying(false); }
   };
   // Returned to the Button, which takes no second press until it settles: one checkout, however fast the presses.
+  // A cart gone while its removals were being made final (the page moved on) checks nothing out.
+  const alive = React.useRef(true);
+  React.useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const checkout = async () => {
     setBusy(true);
     try {
@@ -202,6 +206,7 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
         for (const id of [...pending.current.values()]) toast.dismiss(id);
         // Once the app has rendered without them, its onCheckout sees the cart as it now is.
         await new Promise((done) => setTimeout(done, 0));
+        if (!alive.current) return;
       }
       await latestCheckout.current();
     } finally { setBusy(false); }

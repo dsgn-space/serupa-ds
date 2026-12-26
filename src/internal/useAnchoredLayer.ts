@@ -195,6 +195,11 @@ export function useAnchoredLayer(open: boolean, layer: Ref, anchor: Ref, opts: A
     const box = layer.current && layer.current.parentElement && layer.current.parentElement.closest('dialog');
     const shut = () => { if (outside.current) outside.current(); };
     if (box) box.addEventListener('close', shut);
+    // Its anchor's part of the page going inert (a Carousel's slide moved on, a panel set aside) closes it too: its
+    // button can't be reached any more, so nothing would close it.
+    const a = anchor.current;
+    const stale = typeof MutationObserver === 'function' && a ? new MutationObserver(() => { if (a.closest('[inert]')) shut(); }) : null;
+    if (stale) stale.observe(a!.ownerDocument, { attributes: true, attributeFilter: ['inert'], subtree: true });
     // The phone's Back gesture: a modal <dialog> gets it from the browser, but a popover the layer opens doesn't, so
     // Back left the page with a Menu open. A CloseWatcher (where the browser has one) takes the system's close
     // request, innermost layer first, and closes the layer as Escape inside it does (focus back to where it was):
@@ -216,6 +221,7 @@ export function useAnchoredLayer(open: boolean, layer: Ref, anchor: Ref, opts: A
     return () => {
       if (watcher) { watcher.onclose = null; watcher.destroy(); }
       if (box) box.removeEventListener('close', shut);
+      if (stale) stale.disconnect();
       document.removeEventListener('pointerdown', down, true); document.removeEventListener('pointercancel', cancel, true);
       document.removeEventListener('click', click, true); document.removeEventListener('focusin', focus, true);
     };

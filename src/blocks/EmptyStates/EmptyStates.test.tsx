@@ -3,6 +3,8 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { THEMES, contrast } from '../../../tools/test/vitest/helpers';
+import { announcerIdle } from '../../internal/announce';
+import { SerupaProvider } from '../../internal/provider';
 import { EmptyFirstRun, EmptyLoadFailed, EmptyNoAccess, EmptyNoResults } from './EmptyStates';
 
 // Text read out by the shared polite announcer, wherever it lives on the page.
@@ -136,5 +138,37 @@ describe('Blocks/Empty states', () => {
     await screen.getByRole('button', { name: 'Try again' }).click();
     await screen.rerender(<Panel failed={false} />);
     expect([document.activeElement?.tagName, document.activeElement?.textContent]).toEqual(['H2', 'Orders']);
+  });
+});
+
+describe('EmptyNoAccess: gone before the request answers', () => {
+  test('a request that is sent, or fails, once the page has gone says nothing', async () => {
+    for (const ends of ['sent', 'failed'] as const) {
+      let answer!: { resolve: () => void; reject: (why: Error) => void };
+      const sendIt = () => new Promise<void>((resolve, reject) => { answer = { resolve, reject }; });
+      const screen = await render(<EmptyNoAccess description="Ana Putri owns this project." onRequest={sendIt} requestedLabel="Asked Ana" requestFailedLabel="Ana wasn't asked" />);
+      await userEvent.click(page.getByRole('button', { name: 'Request access' }));
+      await screen.unmount();
+      if (ends === 'sent') answer.resolve(); else answer.reject(new Error('offline'));
+      await new Promise((done) => setTimeout(done, 80));
+      await expect.poll(announcerIdle).toBe(true);
+      expect(said()).not.toMatch(/Asked Ana|Ana wasn't asked/);
+    }
+  });
+});
+
+describe('EmptyNoResults: at 320px, right to left, with a long unbroken query', () => {
+  test('the words stay inside the screen (WebKit let them run 32px past both edges)', async () => {
+    await page.viewport(320, 700);
+    try {
+      await render(<div dir="rtl"><SerupaProvider locale="ar-EG">
+        <EmptyNoResults query="تقرير_revenue_2026_final_very_long_filename_without_breaks" suggestions={['revenue report']} onSuggestion={() => {}} onClearFilters={() => {}} />
+      </SerupaProvider></div>);
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+      const text = page.getByRole('heading').element().parentElement!.getBoundingClientRect();   // the title's box, which holds the words
+      expect([text.left >= 0, text.right <= 320]).toEqual([true, true]);
+    } finally {
+      await page.viewport(800, 600);
+    }
   });
 });

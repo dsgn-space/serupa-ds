@@ -529,3 +529,20 @@ describe('Chart: the 18 December audit, run 3', () => {
     expect(esc.defaultPrevented).toBe(false);
   });
 });
+
+describe('Chart: a long row name on a narrow screen', () => {
+  test('at 320px, a heatmap row named in 40 letters keeps most of the width for its cells and cuts the name short', async () => {
+    await page.viewport(320, 700);
+    try {
+      await render(<Chart type="heatmap" title="Activity" categories={['Mon', 'Tue', 'Wed']} series={[{ name: 'VeryLongDepartmentNameWithoutSpacesAtAll', values: [1, 5, 10] }]} />);
+      await expect.poll(() => page.getByRole('img', { name: /Mon/ }).element().getBoundingClientRect().width).toBeGreaterThan(50);
+      const plot = document.querySelector('figure svg')!, svg = plot.getBoundingClientRect();
+      const label = [...plot.querySelectorAll('text')].find((t) => t.textContent.startsWith('VeryLong'))!;
+      expect(label.getBoundingClientRect().left).toBeGreaterThanOrEqual(svg.left - 1);
+      expect(label.textContent).toMatch(/…$/);
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+    } finally {
+      await page.viewport(800, 600);
+    }
+  });
+});

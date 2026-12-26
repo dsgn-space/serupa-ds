@@ -8,6 +8,7 @@ import { idLabels } from '../../internal/labels';
 import { resetWarnings } from '../../internal/warn';
 import { SerupaProvider } from '../../internal/provider';
 import { Carousel } from './Carousel';
+import { ContextualHelp } from '../ContextualHelp/ContextualHelp';
 
 // About motion: transitions and animations stay on for this file (setup.ts turns them off elsewhere).
 keepMotion();
@@ -542,4 +543,51 @@ test('an arrow stays solid under the pointer and when held, so the slide never s
   await expect.poll(() => getComputedStyle(next).backgroundImage).toContain('linear-gradient');
   expect(alpha()).toBe('1');
   expect(await press(next, alpha)).toBe('1');
+});
+
+describe('Carousel: slides that go and come back, and a help popover on a slide that moves on', () => {
+  test('on the last slide, the last slide taken away and put back: it stays on the slide it moved back to', async () => {
+    function Harness() {
+      const [count, setCount] = React.useState(3);
+      return (
+        <SerupaProvider locale="en-US">
+          <button type="button" onClick={() => setCount(2)}>Remove last</button>
+          <button type="button" onClick={() => setCount(3)}>Add back</button>
+          <Carousel aria-label="Gallery" defaultIndex={2}>
+            {Array.from({ length: count }, (_, i) => <div key={i}>Slide {i + 1}</div>)}
+          </Carousel>
+        </SerupaProvider>
+      );
+    }
+    await render(<Harness />);
+    const at = () => document.querySelector('[data-component="carousel"]')?.getAttribute('data-index');
+    expect(at()).toBe('2');
+    await userEvent.click(page.getByRole('button', { name: 'Remove last' }));
+    await expect.poll(at).toBe('1');
+    await userEvent.click(page.getByRole('button', { name: 'Add back' }));
+    await expect.element(page.getByText('Slide 3')).toBeInTheDocument();
+    expect(at()).toBe('1');
+  });
+
+  test('a ContextualHelp open on a slide closes when the app moves the carousel on', async () => {
+    let go!: (n: number) => void;
+    function Harness() {
+      const [index, setIndex] = React.useState(0);
+      go = setIndex;
+      return (
+        <SerupaProvider locale="en-US">
+          <Carousel aria-label="Examples" index={index} onIndexChange={setIndex}>
+            <div><ContextualHelp title="API key" label="Help: API key">Keep this key secret on your server.</ContextualHelp></div>
+            <div>Second slide</div>
+          </Carousel>
+        </SerupaProvider>
+      );
+    }
+    await render(<Harness />);
+    await userEvent.click(page.getByRole('button', { name: 'Help: API key' }));
+    await expect.element(page.getByText('Keep this key secret on your server.')).toBeVisible();
+    React.act(() => { go(1); });
+    await expect.poll(() => document.querySelector('[data-component="carousel"]')?.getAttribute('data-index')).toBe('1');
+    await expect.poll(() => page.getByText('Keep this key secret on your server.').query()).toBeNull();
+  });
 });

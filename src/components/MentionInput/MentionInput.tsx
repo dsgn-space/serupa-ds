@@ -12,7 +12,7 @@ import { announcePause } from '../../internal/timing';
 import { useAnchoredLayer } from '../../internal/useAnchoredLayer';
 import { useFormReset } from '../../internal/useFormReset';
 import { Avatar } from '../Avatar/Avatar';
-import { highlightRanges } from '../Highlight/Highlight';
+import { fold } from '../../internal/fold';
 import { Textarea, type TextareaProps } from '../Textarea/Textarea';
 import { en as words } from '../Combobox/labels';
 
@@ -111,37 +111,49 @@ function useSpans(text: string, options: readonly MentionOption[], trigger: stri
 const COPIED = ['boxSizing', 'width', 'borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth', 'paddingTop', 'paddingRight',
   'paddingBottom', 'paddingLeft', 'fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'letterSpacing', 'lineHeight', 'textTransform', 'wordSpacing',
   'textIndent', 'tabSize', 'direction'] as const;
+// module state: browser only (caretAt runs in a layout effect): the last copy's answer, keyed on all it depends on (the
+// text before the caret, the field's width and font). Typing after the @ leaves the place where the list hangs as it
+// was, so the copy isn't laid out again.
+let lastCaret: { key: string; left: number; top: number; height: number } | null = null;
 function caretAt(el: HTMLTextAreaElement, index: number): { left: number; top: number; height: number } {
-  const cs = getComputedStyle(el), copy = document.createElement('div'), mark = document.createElement('span');
+  const cs = getComputedStyle(el), before = el.value.slice(0, index);
+  const key = [before, el.clientWidth, cs.font, cs.letterSpacing, cs.wordSpacing, cs.direction, cs.paddingLeft, cs.paddingRight, cs.paddingTop].join('\u0000');
+  if (lastCaret && lastCaret.key === key) return { left: lastCaret.left - el.scrollLeft, top: lastCaret.top - el.scrollTop, height: lastCaret.height };
+  const copy = document.createElement('div'), mark = document.createElement('span');
   for (const k of COPIED) copy.style[k] = cs[k];
   Object.assign(copy.style, { position: 'absolute', visibility: 'hidden', top: '0', left: '-9999px', whiteSpace: 'pre-wrap', overflowWrap: 'break-word', overflow: 'hidden' });
-  copy.textContent = el.value.slice(0, index);
+  copy.textContent = before;
   mark.textContent = '​';
   copy.appendChild(mark);
   document.body.appendChild(copy);
   const line = parseFloat(cs.lineHeight) || mark.offsetHeight;
-  const out = { left: mark.offsetLeft - el.scrollLeft, top: mark.offsetTop - el.scrollTop, height: line };
+  lastCaret = { key, left: mark.offsetLeft, top: mark.offsetTop, height: line };
   copy.remove();
-  return out;
+  return { left: lastCaret.left - el.scrollLeft, top: lastCaret.top - el.scrollTop, height: line };
 }
 
 // The options a mention's text finds: each name is matched once, and the ones starting with the text come first, in
 // their order. Up to max of them; all of them, up to max, when filter is off or nothing is typed after the trigger yet.
-function matching(options: readonly MentionOption[], qText: string | null, filter: boolean, max: number): MentionOption[] {
+// Matched as Highlight matches (case, accents and width ignored), with each name folded once, when the options change,
+// and the text once a keystroke.
+function matching(options: readonly MentionOption[], folded: readonly string[], qText: string | null, filter: boolean, max: number): MentionOption[] {
   if (qText == null) return [];
   if (!filter || !qText) return options.slice(0, max);
+  const t = fold(qText.trim());
+  if (!t) return [];
   const starts: MentionOption[] = [], inside: MentionOption[] = [];
-  for (const o of options) {
-    const at = highlightRanges(o.label, qText)[0];
-    if (at) (at[0] === 0 ? starts : inside).push(o);
-  }
+  options.forEach((o, i) => {
+    const at = (folded[i] ?? '').indexOf(t);
+    if (at >= 0) (at === 0 ? starts : inside).push(o);
+  });
   return starts.concat(inside).slice(0, max);
 }
 
 // matching, kept until one of its inputs changes. A hook of its own: in the component, the compiler counts an option
 // handed to onMention as maybe changed, and won't keep a memo that depends on the options.
 function useMatching(options: readonly MentionOption[], qText: string | null, filter: boolean, max: number) {
-  return React.useMemo(() => matching(options, qText, filter, max), [options, qText, filter, max]);
+  const folded = React.useMemo(() => options.map((o) => fold(o.label)), [options]);
+  return React.useMemo(() => matching(options, folded, qText, filter, max), [options, folded, qText, filter, max]);
 }
 
 function MentionInputRender({ ref, ...props }: MentionInputProps & React.RefAttributes<HTMLTextAreaElement>) {

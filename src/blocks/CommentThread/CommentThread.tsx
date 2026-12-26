@@ -183,16 +183,24 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
   const byId = (elementId: string) => () => document.getElementById(elementId);
   const article = (cid: string) => byId(`${id}${cid}-comment`);
 
+  // What is running now, not as last drawn: a second press before a button shows it's busy sends nothing more. And
+  // an answer that comes once the thread has gone (the page moved on) says and sets nothing.
+  const posting = React.useRef(false), savingNow = React.useRef(new Set<string>()), deleting = React.useRef(new Set<string>());
+  const alive = React.useRef(true);
+  React.useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  const settleHere = (out: void | PromiseLike<unknown>, done: () => void, failed: () => void) => settle(out, () => { if (alive.current) done(); }, () => { if (alive.current) failed(); });
   const post = (e: React.FormEvent) => {
     e.preventDefault();
-    if (busy) return;
+    if (posting.current) return;
     if (!reply.trim()) { setError(true); focus(byId(`${id}-reply`)); return; }
     setError(false); setFailed(null);
     const body = reply.trim(), out = onReply(body, { mentions: people ? mentionsIn(body, people) : [] });
     setBusy(thenable(out));
+    posting.current = thenable(out);
     // Only the words it sent: what was typed in the box while it posted stays there.
-    settle(out, () => { setReply((now) => { const t = now.trimStart(); return t.startsWith(body) ? t.slice(body.length).trimStart() : now; }); announce(l.posted); }, () => { setFailed('post'); announce(l.postFailed); });
-    if (thenable(out)) out.then(() => setBusy(false), () => setBusy(false));
+    settleHere(out, () => { setReply((now) => { const t = now.trimStart(); return t.startsWith(body) ? t.slice(body.length).trimStart() : now; }); announce(l.posted); }, () => { setFailed('post'); announce(l.postFailed); });
+    const free = () => { posting.current = false; setBusy(false); };
+    if (thenable(out)) out.then(free, free);
   };
   const startEdit = (c: ThreadComment) => { setEditing(c.id); setDraft(c.body); setEditError(false); setFailed(null); focus(byId(`${id}${c.id}-edit`)); };
   // Only this comment's edit box: a save that settles after another comment's edit has opened leaves that one open.
@@ -202,28 +210,30 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
   };
   const save = (c: ThreadComment) => (e: React.FormEvent) => {
     e.preventDefault();
-    if (!onEdit || saving === c.id) return;
+    if (!onEdit || savingNow.current.has(c.id)) return;
     if (!draft.trim()) { setEditError(true); focus(byId(`${id}${c.id}-edit`)); return; }
     setFailed(null);
     // Busy until the save settles, as posting is: a second click doesn't send it twice.
     const body = draft.trim(), out = onEdit(c.id, body, { mentions: people ? mentionsIn(body, people) : [] });
-    if (thenable(out)) setSaving(c.id);
+    if (thenable(out)) { setSaving(c.id); savingNow.current.add(c.id); }
     // A save that fails after another comment's edit has opened has no form to show under: a toast says so instead.
-    settle(out, () => { stopEdit(c.id); announce(l.saved); }, () => {
+    settleHere(out, () => { stopEdit(c.id); announce(l.saved); }, () => {
       if (editingRef.current === c.id) { setFailed('save'); announce(l.saveFailed); } else toast({ title: l.saveFailed, tone: 'danger' });
     });
-    const done = () => setSaving((s) => (s === c.id ? null : s));
+    const done = () => { savingNow.current.delete(c.id); setSaving((s) => (s === c.id ? null : s)); };
     if (thenable(out)) out.then(done, done);
   };
   const remove = (c: ThreadComment) => {
+    if (deleting.current.has(c.id)) return;   // a second press before the comment has gone: one delete, one Undo
+    deleting.current.add(c.id);
     const at = shown.indexOf(c), next = shown[at + 1] || shown[at - 1];
     setHidden((h) => new Set(h).add(c.id));
     if (next) focus(article(next.id)); else focus(() => heading.current);
     toast.undo({
       title: l.deleted,
       // Gone for good: the app drops it, so it's no longer hidden here, and one the app keeps (or adds again) shows.
-      commit: () => { onDelete?.(c.id); setHidden((h) => { const n = new Set(h); n.delete(c.id); return n; }); },
-      onUndo: () => { setHidden((h) => { const n = new Set(h); n.delete(c.id); return n; }); focus(article(c.id)); },
+      commit: () => { deleting.current.delete(c.id); onDelete?.(c.id); setHidden((h) => { const n = new Set(h); n.delete(c.id); return n; }); },
+      onUndo: () => { deleting.current.delete(c.id); setHidden((h) => { const n = new Set(h); n.delete(c.id); return n; }); focus(article(c.id)); },
     });
   };
 

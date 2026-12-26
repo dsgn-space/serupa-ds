@@ -12,6 +12,7 @@ import * as icons from '../../material/builtin';
 import { en as words } from './labels';
 import { feedbackHold } from '../../internal/timing';
 import { useCut } from '../../internal/useCut';
+import { useAlive } from '../../internal/once';
 
 export interface CopyButtonProps extends Omit<ButtonAsButtonProps, 'value' | 'onCopy' | 'icon' | 'startIcon' | 'endIcon' | 'loading' | 'loadingLabel' | 'loadingText'> {
   /** What to copy: the text, or a function that returns it (or a promise of it) when the button is pressed. */
@@ -38,27 +39,30 @@ function CopyButtonRender({ ref, ...props }: CopyButtonProps & React.RefAttribut
   const copied = shown === 'copied', failed = shown === 'failed';
   const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   React.useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  // A text that comes once the button has gone (its message or dialog closed) is still copied, and onCopy hears it,
+  // but nothing is shown or said for a button no longer there.
+  const alive = useAlive();
   const label = children == null || (children as unknown) === false ? sds.labels.copy : children;
   const done = copiedLabel || sds.labels.copied;
   const name = typeof label === 'string' ? label : sds.labels.copy;
   const show = (what: 'copied' | 'failed') => {
+    if (!alive.current) return false;
     setShown(what);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setShown(null), timeout ?? feedbackHold);
+    return true;
   };
   const onClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
     if (props.onClick) props.onClick(e);
     if (e.defaultPrevented) return;
     try {
       const text = await copy(value, e.currentTarget);
-      show('copied');
-      announce(done);
+      if (show('copied')) announce(done);
       if (onCopy) onCopy(text);
     } catch (err) {
       // The last copy's "Copied" may still show: it's replaced, so the button doesn't say this one worked (L8E60). The
       // failure shows on the button as well as being said, so people who can see it aren't left guessing (copy-button guide).
-      show('failed');
-      announce(sds.labels.copyFailed, { assertive: true });
+      if (show('failed')) announce(sds.labels.copyFailed, { assertive: true });
       if (onCopyError) onCopyError(err);
     }
   };
