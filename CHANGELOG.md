@@ -4,6 +4,54 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 
 ## [Unreleased]
 
+## [21.1.0] - 2026-12-26
+
+### Added
+
+- ApiKeys: `onCreate` can return `{ secret, id }`, so a key revoked before `keys` lists it is revoked by your server's id; returning the secret alone works as before.
+- Utilities: `placeholder-<color>` for every color role, such as `placeholder-fg-tertiary`. The names from before 21.0.0, such as `placeholder-text-muted`, still work, and `serupa-migrate` renames them.
+
+### Fixed
+
+- Three fixes for browsers other than the newest Chrome:
+  - In Chrome 129 (the oldest Chrome supported), a menu, popover, dialog, slider, splitter or image cropper you click no longer shows the keyboard focus ring on what it moves focus to, and an icon button a menu gives focus back to no longer shows its tooltip. That Chrome ignores `focus({ focusVisible: false })`, so the element is marked `data-srp-quiet` until the next key or until it loses focus, and the ring styles leave it out. The next key brings the ring back, as in other browsers.
+  - ButtonGroup: a disabled second button in a pair of primary buttons no longer draws the divider line beside the first one's edge where the browser lacks `background-clip: border-area`, as Chrome 129 does.
+  - Field with `group`: the label sits 12px above the first control in Safari too, not 6px. The legend's whole space is now its own margin, so it no longer depends on whether the browser lays the legend out with the rest of the group.
+- ApiKeys: a key made on the page is listed once when `keys` brings it, and Revoke sends the app's id.
+- Appointment: a chosen time that the reloaded times mark as taken is no longer chosen, so Book asks for another time instead of sending the taken one again.
+- Appointment, Booking: "Book another time" and "Book other dates" put focus on the form's first heading instead of dropping it on the page.
+- TeamCalendar: a move that fails after a later move of the same event was saved no longer puts the event back where it was.
+- TeamCalendar, EventRegistration: dates in the event dialog, the toasts and the event's details are in the Gregorian calendar with Latin digits in every locale, as the calendar shows them.
+- LeaveRequest: dates and a note chosen while a request was sending are kept when it's sent, and two on one page each describe their calendar with their own problem.
+- DataImport: Back waits while the rows are saving, and a file removed on the first step is no longer imported.
+- ExpenseReport, JobApplication, FeedbackSurvey: the answer after sending says what was sent, not what changed while it was sending.
+- RolePermissions: a role added to `roles` while the page is open shows its permissions and keeps them on Save, and a role taken away is no longer counted or saved.
+- TeamMembers, Integrations: a role or connection changed on the page gives way to the one `members` or `apps` brings later, and a member removed for good shows again when added back.
+- Messages: new `conversations` passed while the page is open show at once, keeping the open conversation, what's typed and the messages on their way.
+- CartSummary: an item added to the cart again while its Undo is showing stays in the cart and in the order, and a coupon code typed while the last one was checked is kept.
+- Donation, PriceEstimate, SendMoney, Invoice: amounts are rounded to the currency's own decimals, so yen and rupiah amounts have no cents, and what's sent is what's shown.
+- CartSummary: the tax is rounded to the currency's own decimals, so dinar amounts keep their third decimal.
+- SegmentedControl: the indicator stays under the selected segment when the page's direction changes after it shows.
+- List: a list with `selectionMode` is a `<div>` grid of `<div>` rows, since a `<ul>` and its `<li>`s can't take those roles; the keyboard works as before.
+- Kanban: a board with no cards is a Tab stop, so the keyboard can scroll a wide one.
+- Table: with `layout="fixed"`, the select column holds its whole checkbox, clear of a sort button beside it.
+- Dialog, Drawer: opening one works out the page's styles once rather than twice, so a big page opens it faster.
+- Purge: CSS trimming works in Next.js. Name the plugin in `postcss.config.mjs`, `plugins: ['@diki-stwn/serupa-ds/purge']`, or with options, `[['@diki-stwn/serupa-ds/purge', { components: true }]]`. With Turbopack the plugin left the stylesheet whole, and with webpack Next.js refused it. A page's CSS goes from 1.1 MB to about 160 KB with `components: true`.
+- Serupa-brand: the report names the shades the theme uses for the accent and the focus ring. It named a hover shade and a focus ring that no theme draws.
+- Serupa-create: the new project's README names the package `@diki-stwn/serupa-ds`.
+- Counts of one say the singular in nine patterns:
+  - Booking: "Stay at least 1 night"
+  - EventRegistration: "Choose 1 ticket"
+  - OrderHistory: "1 order"
+  - Leaderboard: "1 person", "1 point"
+  - Quiz: "1 question"
+  - Billing: "1 seat"
+  - CourseOverview: "0 of 1 lesson"
+  - StockCount: "The 1 count"
+  - Transactions: "1 transaction"
+  
+  Billing's usage and Booking's minimum nights now use the page's digits. Checking a box in a TransferList with thousands of options no longer searches every option for each chosen value, so a check reads each option a few times instead of millions of times in all.
+
 ## [21.0.0] - 2026-12-26
 
 ### Added
@@ -4176,7 +4224,8 @@ These still work and will be removed in 2.0.0:
 - `<Button variant="destructive">`: use `<Button destructive>`.
 - `<Button size="icon">`: use `<Button icon="…" aria-label="…">`.
 
-[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.0.0...HEAD
+[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.1.0...HEAD
+[21.1.0]: https://github.com/dsgn-space/serupa-ds/compare/v21.0.0...v21.1.0
 [21.0.0]: https://github.com/dsgn-space/serupa-ds/compare/v20.1.0...v21.0.0
 [20.1.0]: https://github.com/dsgn-space/serupa-ds/compare/v20.0.0...v20.1.0
 [20.0.0]: https://github.com/dsgn-space/serupa-ds/compare/v19.2.0...v20.0.0

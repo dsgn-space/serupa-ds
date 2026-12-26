@@ -10,7 +10,7 @@ Serupa is a React 19 component library with design tokens, a light and a dark th
 ## Install and load
 
 ```sh
-npm install github:dsgn-space/serupa-ds#v21.0.0
+npm install github:dsgn-space/serupa-ds#v21.1.0
 ```
 
 Pin a release tag, never `#main`. Then load the CSS once, in this order, before any of your own CSS:
@@ -100,7 +100,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 
 ### Content
 
-- **Accordion**: A stack of items whose content shows and hides under a title button: FAQs, settings groups, long forms split into sections. Also called: collapsible, disclosure, expander, expandable section.
+- **Accordion**: A stack of items whose content shows and hides under a title button: FAQs, settings groups, long forms split into sections. Also called: collapse, collapsible, disclosure, expander, expandable section.
 - **Attachment** (beta): A file shown as one compact row: an icon for its kind, the name, the kind and size, and, while it uploads, a bar. Also called: file, download link.
 - **Avatar**: A small picture of a person (a circle) or of a team, project or organization (a square). Also called: profile picture, user image.
 - **AvatarGroup**: Avatars in an overlapping row, such as the people on a project or the assignees of a task. Also called: avatar stack, facepile.
@@ -108,7 +108,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **Carousel**: One slide at a time, with previous and next buttons, a dot per slide and swipe. Also called: content slider, slideshow.
 - **Chat** (beta): A conversation: messages in a log that stays at the newest one while the reader is there, day dividers, and a composer where Enter sends. Also called: chat window, assistant panel, message thread.
 - **CodeBlock** (beta): Code for people to read and copy: an install command, a config file, an example. Also called: code snippet, syntax highlighter.
-- **DataGrid** (beta): A grid of cells people work on in place, like a spreadsheet: move with the arrow keys, edit a cell where it is, select a range, and copy or paste a block to and from a spreadsheet. Also called: spreadsheet, editable data table.
+- **DataGrid** (beta): A grid of cells people work on in place, like a spreadsheet: move with the arrow keys, edit a cell where it is, select a range, and copy or paste a block to and from a spreadsheet. Also called: spreadsheet, Excel-like grid, editable data table.
 - **DescriptionList** (beta): A list of terms and their details: a record's fields on a detail page, an order's subtotal and total, a dialog of keyboard shortcuts. Also called: key-value list, definition list, property list.
 - **Duration**: How long something takes or took, written the way the reader's locale writes it: "1 hr, 30 min", "1 jam, 30 menit", "1 hour, 30 minutes", "1h 30m" or "1:30:00". Also called: formatted duration, time span, elapsed time.
 - **FormattedDate**: Writes a date, a time or a range of dates the way the reader's language does: "November 20, 2026" in English, "20 November 2026" in Indonesian, "٢٠ نوفمبر ٢٠٢٦" in Egyptian Arabic. Also called: date format, date display, formatted time.
@@ -126,7 +126,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **QRCode** (beta): Draws a QR code from a value, such as a payment link, a sign-in link or an authenticator setup string, so a phone can pick it up from the screen. Also called: QR, barcode, 2D code, scan code.
 - **Quote** (beta): Quoted words with who said them, for a testimonial, a pull quote, or a quote in a page that isn't Prose. Also called: blockquote, testimonial, pull quote.
 - **RelativeTime**: Says how long ago, or how far ahead, a moment is, in the reader's language: "3 minutes ago", "yesterday", "in 2 hours". Also called: time ago, relative date.
-- **ShowMore** (beta): Long text cut after a few lines, with a "Show more" button at the end of the last line that shows the rest. Also called: read more, expandable text.
+- **ShowMore** (beta): Long text cut after a few lines, with a "Show more" button at the end of the last line that shows the rest. Also called: read more, expandable text, collapse.
 - **SortableList**: A list people put in their own order: tasks by priority, steps in a flow, columns in a table. Also called: reorderable list, drag and drop list.
 - **Table**: A data table built on native table markup: a header row, body rows and an optional footer, in a bordered frame that scrolls sideways when the table is too wide. Also called: data table.
 - **TagGroup** (beta): Short labels people remove or pick: the labels on a ticket, the recipients of a message, the skills on a profile. Also called: chip group, tag list.
@@ -163,7 +163,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **CascadeSelect** (beta): One choice made through a hierarchy, such as Provinsi › Kabupaten/Kota › Kecamatan or Category › Subcategory › Item. Also called: cascader, cascading dropdown, nested select.
 - **Checkbox**: A native checkbox with its label, for turning one option on or off, or picking any number from a list. Also called: check box, tick box.
 - **ColorPicker**: Picks a color from a set of swatches, or any color by its hex code or with the browser's own picker. Also called: color input, swatch picker.
-- **Combobox**: A text field with a list of options that narrows as you type: pick a country, an assignee, a project. Also called: autocomplete, autosuggest, typeahead.
+- **Combobox**: A text field with a list of options that narrows as you type: pick a country, an assignee, a project. Also called: autocomplete, autosuggest, typeahead, multi select, tag picker.
 - **DateField** (beta): A date people know or copy from a document, such as a date of birth or a passport's expiry, typed as day, month and year in three boxes, in the locale's order, with a line under them that says the order and gives an example. Also called: date input, segmented date input.
 - **DatePicker**: A date field: people type a date, or pick one from a calendar that opens under the field. Also called: date chooser, calendar input.
 - **DateRangePicker**: Two date fields for the start and end of a range (a stay, a report period, a filter), with a popup of two months to pick both. Also called: range picker, date range input.
@@ -220,7 +220,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **BottomNav** (beta): A bar of three to five main destinations fixed along the bottom of a phone screen, where a thumb reaches: each an icon over a short label, the current page marked. Also called: tab bar, bottom navigation bar.
 - **Breadcrumb**: Shows where the current page sits: links to the pages above it, from the top level down, with chevrons between them. Also called: breadcrumbs, breadcrumb trail.
 - **LoadMore**: The end of a list that loads in pages: "Showing 20 of 134" over a Load more button, or infinite scroll, and an announcement of what each load added. Also called: load more button, more results button.
-- **Navbar**: The bar across the top of an app: the brand on the left, the main page links, and actions on the right (search, a user menu, sign in). Also called: header, top bar, app bar.
+- **Navbar**: The bar across the top of an app: the brand on the left, the main page links, and actions on the right (search, a user menu, sign in). Also called: header, top bar, app bar, hamburger menu.
 - **Pagination**: Moves through pages of results: previous and next arrows around the page numbers, with … where pages are skipped. Also called: pager.
 - **Sidebar**: A vertical nav for an app's pages: an optional header (a logo, a workspace switcher), sections of items with icons, badges and nested groups, and a footer pinned to the bottom (settings, the signed-in user). Also called: side navigation, side nav, navigation rail.
 - **SkipLink**: The "Skip to content" link that keyboard and screen reader users need first on every page (WCAG 2.4.1 Bypass Blocks). Also called: skip to content link.
