@@ -149,9 +149,14 @@ export function AnatomyDiagram({ parts, story, opened }: Anatomy) {
     mo.observe(el, { subtree: true, childList: true, attributes: true });
     // Showing a popover changes no markup the observer sees: its toggle says so.
     el.addEventListener('toggle', later, true);
+    // One copied already stays closed: a Tour whose step's element scrolls back into view shows its panel again, and
+    // closing it each time it came back left it open over the docs page whenever a check looked in between (CI,
+    // 26 Dec). beforetoggle can be called off before it opens.
+    const keepShut = (e: Event) => { if ((e as ToggleEvent).newState === 'open' && copied.has(e.target as Element)) e.preventDefault(); };
+    el.addEventListener('beforetoggle', keepShut, true);
     const t = setTimeout(measure, 300);   // after the story's fonts and its own first layout
     later();
-    return () => { el.removeEventListener('toggle', later, true); ro.disconnect(); mo.disconnect(); cancelAnimationFrame(frame); clearTimeout(t); clearTimeout(open); clearTimeout(release); unstay(); };
+    return () => { el.removeEventListener('toggle', later, true); el.removeEventListener('beforetoggle', keepShut, true); ro.disconnect(); mo.disconnect(); cancelAnimationFrame(frame); clearTimeout(t); clearTimeout(open); clearTimeout(release); unstay(); };
   }, [parts, chosen?.id, opened]);
   // Each number outside its outline's top-left corner; one that would sit on an earlier number (parts nested or side
   // by side: an alert's icon and title, an accordion's header and title) moves along the top edge until it's clear.
