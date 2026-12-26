@@ -301,6 +301,9 @@ await inParallel(opened, workers, async (p, w) => {
   // woken: before that an anatomy diagram may still be opening its story's popover to copy it, for a moment.
   await w.page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
   await w.page.waitForTimeout(500);
+  // A busy machine takes longer to copy it and close it again (over 2 s at a twelfth of the speed), so what is open is
+  // given time to close. One that stays open is still found below.
+  await w.page.waitForFunction(() => ![...document.querySelectorAll('.sb-anatomy__stage :is(dialog, [popover])')].some((e) => e.matches(':modal, :popover-open')), null, { timeout: 10000 }).catch(() => {});
   const seen = await w.page.evaluate(() => ({
     h1: [...document.querySelectorAll('#article h1')].filter((h) => !h.closest('[data-site-demo]')).map((h) => h.textContent.trim()),
     broken: document.querySelectorAll('.site-broken').length,
