@@ -49,7 +49,9 @@
 .srp-card__heading { display: flex; flex-direction: column; gap: var(--card-header-gap, var(--spacing-1)); flex: auto; flex-basis: var(--spacing-32); min-width: var(--spacing-0); }
 .srp-card__title { text-wrap: balance; margin: var(--spacing-0); color: var(--card-title-color, var(--fg)); font-size: var(--text-base); line-height: var(--text-base--line-height); font-weight: var(--card-title-weight, var(--font-semibold)); }
 .srp-card__description { margin: var(--spacing-0); color: var(--card-description-color, var(--fg-secondary)); }
-.srp-card__action { flex-shrink: 0; }
+/* It keeps its width beside the title, but no more than the card's: a long action shortens with its ellipsis instead
+   of running out of the card at 320px or 200% zoom. */
+.srp-card__action { flex-shrink: 0; min-width: var(--spacing-0); max-width: var(--sizing-full); }
 .srp-card__body { min-width: var(--spacing-0); }
 .srp-card__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--spacing-2); }
 .srp-card__footer--start { justify-content: flex-start; }

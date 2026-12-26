@@ -140,7 +140,7 @@ function Loading({ failed, onRetry, online }: { failed: boolean; onRetry: Settin
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Saving needs a connection.</OfflineBanner>
         <PageHeader title="Settings" description="Fields marked * are required." />
-        {failed ? <EmptyLoadFailed title="Couldn’t load your settings" onRetry={() => onRetry?.()} headingLevel={2} /> : ['Profile', 'Notifications'].map((t, i) => (
+        {failed ? <EmptyLoadFailed title="Couldn’t load your settings" onRetry={onRetry} headingLevel={2} /> : ['Profile', 'Notifications'].map((t, i) => (
           <Stack as="section" key={t} aria-labelledby={'settings-loading-' + i} gap={4}>
             <Heading level={2} size="lg" id={'settings-loading-' + i}>{t}</Heading>
             <Skeleton shape="text" lines={i === 0 ? 6 : 3} label={i === 0 ? 'Loading settings' : ''} />

@@ -74,6 +74,8 @@ Drawn from the `Playground` story.
 | `invalid` | `boolean` | `false` | A danger outline, and `aria-invalid` on the method switch and the typed name (a group can't carry it). Field sets it from its error. |
 | `required` | `boolean` | `false` | A signature must be given: the form isn't sent without one (the pad is marked invalid and its method switch takes focus), and the typed name is `aria-required`. |
 
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onValueChange` instead.
+
 `SignatureValue` is `{ method: "draw" | "type"; svg: string; name: string }`. `signatureToPng(svg, scale = 2)` resolves to a PNG `Blob` drawn in the browser (null on the server). `className`, `ref` and other props go to the group's `<div>`; `ref.current.focus()` and `autoFocus` focus the method switch.
 
 ## Component tokens

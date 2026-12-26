@@ -68,6 +68,8 @@ import { ToggleGroup, ToggleButton } from "@diki-stwn/serupa-ds";
 | `orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | A row or a column. |
 | `aria-label` | string | none | What the buttons are for. |
 
+It leaves out `onChange` of ButtonGroup's props. A change comes through `onValueChange` instead.
+
 `className`, `style`, `ref` and other props go to the `<div>`, which has `data-component="toggle-group"`, `data-type` and `data-orientation`.
 
 ## Component tokens

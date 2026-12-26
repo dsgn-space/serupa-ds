@@ -21,8 +21,8 @@ import { EmptyLoadFailed } from '../EmptyStates/EmptyStates';
 export interface Stat {
   /** What the number is: "Revenue". */
   label: string;
-  /** The number, formatted: "€48,200". */
-  value: string;
+  /** The number, formatted: "€48,200", or a Link around it to its full report. */
+  value: React.ReactNode;
   /** How it changed since the last period. */
   change?: {
     /** The size of the change, formatted: "12%". */
@@ -95,7 +95,7 @@ export function StatsRow({ title, headingLevel = 2, stats, period, loading = fal
   return (
     <section aria-labelledby={id} className="flex flex-col gap-4">
       <Heading level={headingLevel} size="lg" id={id}>{title}</Heading>
-      {loadFailed ? <EmptyLoadFailed title={w.loadFailed(title)} onRetry={() => onRetry?.()} headingLevel={headingLevel === 2 ? 3 : 4} /> : <SerupaProvider labels={tileWords}><ul role="list" aria-busy={loading || undefined} className={`m-0 grid list-none grid-cols-1 gap-6 p-0 ${COLUMNS[loading ? loadingCount : stats.length] ?? COLUMNS[4]}`}>
+      {loadFailed ? <EmptyLoadFailed title={w.loadFailed(title)} onRetry={onRetry} headingLevel={(headingLevel + 1) as 3 | 4 | 5} /> : <SerupaProvider labels={tileWords}><ul role="list" aria-busy={loading || undefined} className={`m-0 grid list-none grid-cols-1 gap-6 p-0 ${COLUMNS[loading ? loadingCount : stats.length] ?? COLUMNS[4]}`}>
         {loading
           // One name for all of them: the first skeleton is named, the others are only pictures.
           ? Array.from({ length: loadingCount }, (_, i) => <StatTile as="li" key={i} label="" value="" loading loadingLabel={i === 0 ? w.loading(title) : ''} />)

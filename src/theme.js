@@ -69,7 +69,9 @@
     tint.content = /\d/.test(b) && !/, 0\)$/.test(b) ? b : resolved() === 'dark' ? '#09090b' : '#fff';
   }
   // After the first paint a switch crossfades the page at once (a View Transition, type "serupa-theme").
-  var shown = false, mine = null, heard = null;
+  // slow: a crossfade took the page too long to start (a slow phone, a long page), so the next switch is made at once:
+  // the browser draws the page twice for one, and a 4x slowed phone waited a second on a long docs page.
+  var shown = false, mine = null, heard = null, slow = false;
   function apply(always) {
     var i = info();
     if (root.getAttribute('data-theme') === i.theme && !always) return chrome();
@@ -86,8 +88,8 @@
     }
     // At once, too, during the app's own View Transition, which a new one would skip.
     var other = document.activeViewTransition && document.activeViewTransition !== mine;
-    if (!shown || !document.startViewTransition || document.hidden || other || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || root.matches('[data-motion="reduce"]')) return go();
-    var vt, update = function () { go(); };
+    if (!shown || slow || !document.startViewTransition || document.hidden || other || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || root.matches('[data-motion="reduce"]')) return go();
+    var asked = Date.now(), vt, update = function () { if (Date.now() - asked > 150) slow = true; go(); };
     try { vt = document.startViewTransition({ update: update, types: ['serupa-theme'] }); } catch (e) { vt = document.startViewTransition(update); }
     mine = vt;
     // A skipped crossfade rejects its promises: expected, not an error.

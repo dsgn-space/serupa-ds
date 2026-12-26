@@ -92,6 +92,8 @@ Drawn from the `Default` story.
 | `loop` | `boolean` | `false` | After the last picture comes the first again. |
 | `id` | string | none | Goes to the `<dialog>`. |
 
+It leaves out `title` of the `<dialog>` it renders. It takes no `children`.
+
 `className`, `ref` and other props go to the `<dialog>`.
 
 ## Component tokens

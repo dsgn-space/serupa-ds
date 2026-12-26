@@ -168,7 +168,7 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
             primary={loading || loadFailed ? undefined : { label: 'Add address', onSelect: () => open(blank) }} />
           <section aria-labelledby="saved" className="flex flex-col gap-4 pt-6">
             <h2 id="saved" ref={heading} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Saved addresses ({formatNumber(shown.length, locale)})</h2>
-            {loadFailed ? <EmptyLoadFailed title="Couldn’t load your addresses" onRetry={() => onRetry?.()} headingLevel={3} />
+            {loadFailed ? <EmptyLoadFailed title="Couldn’t load your addresses" onRetry={onRetry} headingLevel={3} />
               : loading ? <Card><Skeleton shape="text" lines={5} label="Loading addresses" /></Card>
               : !shown.length ? <EmptyState icon="location_on" title="No addresses yet" description="Add one, and it’s ready at checkout." headingLevel={3} />
               : (

@@ -185,7 +185,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
             primary={{ label: 'New task', icon: 'add', onSelect: () => ask(true), disabled: loading || loadFailed || !columns.length }} />
 
           <div className="flex flex-col gap-4 pt-6">
-            {loadFailed ? <EmptyLoadFailed title="Couldn’t load the board" onRetry={() => onRetry?.()} headingLevel={2} /> : <>
+            {loadFailed ? <EmptyLoadFailed title="Couldn’t load the board" onRetry={onRetry} headingLevel={2} /> : <>
               {!loading && over.length ? (
                 <Alert tone="warning" role="status" title={over.join(' ')}>Finish or move a task before starting another.</Alert>
               ) : null}

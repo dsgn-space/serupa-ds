@@ -81,6 +81,13 @@ Drawn from the `Alternate` story.
 - **Markers:** the marker and line are `aria-hidden`. Color is decoration, so the title has to carry the status. In forced colors, the dots and line draw in the system text color.
 - **What's still yours:** a meaningful order, a title for every event, and a `dateTime` when the shown time is relative.
 
+### Keyboard
+
+| Key | Does |
+| --- | --- |
+| Tab | To a horizontal timeline's box while it scrolls, then to any links or buttons in its events |
+| ← → | Scroll a focused horizontal timeline sideways |
+
 ## Props
 
 ### Timeline
@@ -94,13 +101,6 @@ Drawn from the `Alternate` story.
 | `id` | `string` | | Goes to the `<ol>` |
 
 `className`, `ref` and other props go to the `<ol>`. With `orientation="horizontal"`, `className`, `style`, `aria-label` and `aria-labelledby` go to the scrolling box around it (`data-component="timeline"`, `data-orientation="horizontal"`), and the rest still to the `<ol>`.
-
-### Keyboard
-
-| Key | Does |
-| --- | --- |
-| Tab | To a horizontal timeline's box while it scrolls, then to any links or buttons in its events |
-| ← → | Scroll a focused horizontal timeline sideways |
 
 ### TimelineItem
 

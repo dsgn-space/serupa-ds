@@ -65,6 +65,8 @@ Drawn from the `Default` story.
 | `placement` | Popover placement | `'bottom-start'` | Where the panel goes; it flips when there's no room |
 | `open`, `defaultOpen`, `onOpenChange` | | | Controlled or uncontrolled, as in [Popover](../Popover/README.md) |
 
+It leaves out `role` of the `<div>` it renders.
+
 `className`, `style`, `ref` and other props go to the panel.
 
 ## Component tokens

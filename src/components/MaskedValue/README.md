@@ -66,6 +66,8 @@ Drawn from the `Revealable` story.
 | `onRevealedChange` | (revealed) => void | | Called when Show is pressed, or the value hides because the page was left |
 | `id` | string | none | Goes to the root `<span>`. |
 
+It takes no `children`.
+
 `className`, `ref` and other props go to the `<span>`. `maskValue(value, start?, end?)` gives the masked text outside React, counting characters as people see them.
 
 ## Component tokens

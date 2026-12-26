@@ -223,3 +223,11 @@ describe('in a form', () => {
   });
 });
 
+describe('TransferList: Gemini, 26 December', () => {
+  test('AUD-001: aria-invalid marks the checkboxes invalid, and stays off the group', async () => {
+    const screen = await render(en(<TransferList aria-label="Columns" options={options} aria-invalid="true" />));
+    const group = screen.getByRole('group', { name: 'Columns' }).element();
+    const boxes = [...group.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+    expect([group.hasAttribute('aria-invalid'), boxes.length > 0, boxes.every((b) => b.getAttribute('aria-invalid') === 'true')]).toEqual([false, true, true]);
+  });
+});

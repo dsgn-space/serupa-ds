@@ -94,6 +94,8 @@ Drawn from the `Playground` story, opened.
 | `finalFocus` | ref | none | Where focus goes when Escape, `close()` or the app closes it with focus inside: that element while it's on the page, else the trigger, as on Dialog |
 | `className`, `style`, other HTML attributes and a ref | | | Go to the panel, which has `data-component="popover"` and `data-side`: `data-testid`, an `id`, other `aria-*` and a ref reach it, as on Radix's and React Aria's popover content. Its `onKeyDown` runs first and can call `preventDefault()` to keep Escape from closing it |
 
+It leaves out `role` of the `<div>` it renders.
+
 The panel's id is made for you unless you pass one, and the trigger's `aria-controls` points at it while it's open. An id on the trigger stays on the trigger.
 
 ## Component tokens

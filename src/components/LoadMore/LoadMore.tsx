@@ -45,14 +45,17 @@ function LoadMoreRender({ ref, onLoadMore, hasMore: more, loading, count: countI
   const follow = React.useRef<{ from: number | undefined } | null>(null);
   const num = (n: number) => n.toLocaleString(locale);
 
+  // A second press before React shows the first as busy (two clicks in one frame) loads nothing more.
+  const inFlight = React.useRef(false);
   const run = React.useCallback(() => {
-    if (busy) return;
+    if (busy || inFlight.current) return;
     hadFocus.current = !!box.current && box.current.contains(activeIn(box.current));   // its own root's focus, in a shadow root too (GR90)
     follow.current = hadFocus.current ? { from: count } : null;
     const out = onLoadMore();
     if (!isThenable(out)) return;
+    inFlight.current = true;
     setPending(true);
-    const done = () => setPending(false);
+    const done = () => { inFlight.current = false; setPending(false); };
     out.then(() => { done(); if (count == null) announce(labels.moreLoaded); }, done);
   }, [busy, onLoadMore, count, labels]);
 

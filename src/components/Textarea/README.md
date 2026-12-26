@@ -104,6 +104,8 @@ Drawn from the `Actions` story.
 | `actions` | ReactNode | | A row under the text, inside the box: buttons such as Attach or Send, at the end. With `showCount`, the count starts the row. A disabled Textarea disables them too |
 | `showCount` | boolean | `false` | A character count under the box, at its end (in a Field, on the row of the hint or error), in characters as people see them (an emoji is one): "32 / 280" with `maxLength`, "32" without. It turns from `fg-secondary` to `fg` once `maxLength` is reached. The numbers are in the locale's digits, as Calendar's days are: "٣٢ / ٢٨٠" in Egyptian Arabic |
 
+It takes no `children`.
+
 Everything else (`value`, `defaultValue`, `onChange`, `placeholder`, `disabled`, `readOnly`, `required`, `name`, `id`, `aria-*`) and `ref` go to the `<textarea>`. `className` and `style` go to the box, so `className="w-96"` sets its width (full width by default). The box has `data-component="textarea"` and `data-size`. Inside a `<fieldset disabled>` the box takes the disabled look too, as the native field is disabled with it.
 
 ## Component tokens

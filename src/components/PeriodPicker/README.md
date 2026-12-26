@@ -69,7 +69,7 @@ Drawn from the `Months` story.
 - **Role and name:** the button is a `combobox` with `aria-haspopup="dialog"` and `aria-expanded`, named by a Field, a `<label>` or `aria-label`, and it reads the chosen period in words. The popup is a `dialog`; its grid is named by the year over it, which is announced when it changes. Each period is a button named in full ("February 2025", "Q1 2025"), the chosen one's cell is `aria-selected`, the current one is `aria-current="date"`, and ones outside `min` and `max` are `aria-disabled`.
 - **Long values:** a period or placeholder that doesn't fit (a long month name in a narrow field) ends in an ellipsis and shows whole on hover and on the button's keyboard focus ([TruncatedText](../TruncatedText/README.md)); the button reads all of it.
 - **Keyboard:** see the table. Focus moves into the grid when it opens, onto the chosen period (else the current one), and back to the button when it closes. In right-to-left text the left and right arrows swap.
-- **Contrast:** text and placeholder keep 4.5:1 on `fill-quaternary`, the icon 3:1; periods and the year 4.5:1 on the popup, the chosen one on `accent` and the current one in `fg-accent`, in every theme (`PeriodPicker.test.tsx`). The resting border is soft on purpose (`border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
+- **Contrast:** text keeps 4.5:1 on `fill-quaternary`, and the placeholder (`fg-tertiary`, a step back from a value as in Input) and the icon 3:1; periods and the year 4.5:1 on the popup, the chosen one on `accent` and the current one in `fg-accent`, in every theme (`PeriodPicker.test.tsx`). The resting border is soft on purpose (`border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
 - **What's still yours:** a name for it (Field, `<label>` or `aria-label`), and the error text when a required period is missing.
 
 ### Keyboard
@@ -106,6 +106,8 @@ Keys stop at `min` and `max`.
 | `onOpenChange` | (open, { reason }) => void | | Called when the popup asks to open or close, and why |
 | `disabled` | boolean | `false` | It can't open, and the form doesn't get its value |
 | `readOnly` | boolean | `false` | Shows the period but can't open: focusable and read out (`aria-readonly`), and the form still gets its value, unlike `disabled` |
+
+It leaves out `onChange` and `type` of the `<button>` it renders. A change comes through `onValueChange` instead. It takes no `children`.
 
 `ref`, `id`, `aria-*` and other props go to the `<button>`; `className` and `style` go to the wrapper (`data-component="period-picker"`, `data-state`, `data-unit`), full width by default.
 

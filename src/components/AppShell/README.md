@@ -5,7 +5,7 @@ The frame around an app's pages: a skip link, the header, the sidebar, main, the
 **Also called:** app layout, page shell, application frame.
 
 ```tsx
-import { AppShell, Navbar, Sidebar, SidebarItem } from "@diki-stwn/serupa-ds";
+import { AppShell, Heading, Navbar, Sidebar } from "@diki-stwn/serupa-ds";
 
 <AppShell
   header={<Navbar sticky brand="Acme">…</Navbar>}
@@ -26,7 +26,7 @@ import { AppShell, Navbar, Sidebar, SidebarItem } from "@diki-stwn/serupa-ds";
 ## When not to use
 
 - A sign-in, sign-up or error page with no navigation: use [Center](../Center/README.md) as main instead.
-- A marketing page of full-width bands: use a [Navbar](../Navbar/README.md), [PageSections](../PageSection/README.md) and a Footer instead.
+- A marketing page of full-width bands: use a [Navbar](../Navbar/README.md), [PageSection](../PageSection/README.md) bands and a Footer instead.
 - Two columns inside a page, such as filters beside results: use [SidebarLayout](../SidebarLayout/README.md) inside main.
 
 ## Anatomy

@@ -87,6 +87,8 @@ Drawn from the `Default` story.
 | `children` | `ReactNode` | | DescriptionItem elements |
 | `id` | string | none | Goes to the `<dl>`. |
 
+It leaves out `title` of the `<div>` it renders.
+
 `className`, `ref` and other props go to the `<dl>`.
 
 ### DescriptionItem

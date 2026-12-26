@@ -39,6 +39,10 @@ export function contentSecurityPolicy(inlineScripts) {
   ].join('; ');
 }
 
+/** A script that adds the module at src once the page has drawn its first frame: requestAnimationFrame runs just
+ *  before that frame, and the timeout after it. */
+export const afterDraw = (src) => `requestAnimationFrame(function(){setTimeout(function(){var s=document.createElement('script');s.type='module';s.crossOrigin='';s.src=${JSON.stringify(src)};document.head.appendChild(s)})})`;
+
 /** The inline scripts of a page: what a CSP hash has to cover. */
 export const inlineScripts = (html) => [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 
@@ -52,7 +56,13 @@ export async function writeHostFiles(outDir, { base = '/', siteUrl = '', root, d
   const url = siteUrl.replace(/\/+$/, '');
   const at = (p) => base.replace(/\/$/, '') + p;
   const absolute = (p) => url + at(p);
-  const index = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  // The page's script waits for the page to draw. Asked for at once, its 300 KB took the phone's slow line from the
+  // stylesheet and the font, and nothing showed until all three were in: 2.5 to 3.5 s on a slowed phone (Gemini's site
+  // review, 25 December). The page is drawn already (prerender.mjs), so it shows first, and the script comes next.
+  const built = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  const entry = /<script type="module" crossorigin src="([^"]+)"><\/script>/.exec(built);
+  if (!entry) throw new Error('index.html has no <script type="module" crossorigin src="…"> for host.mjs to start after the page has drawn');
+  const index = built.replace(entry[0], () => `<script>${afterDraw(entry[1])}</script>`);
 
   // The text's font, asked for before the stylesheet that names it: without it, text drawn first in the fallback font
   // took other lines and the page jumped as the font came.

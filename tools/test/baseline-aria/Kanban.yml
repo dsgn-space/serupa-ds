@@ -1,7 +1,7 @@
 # Default
 - group "Sprint 42":
   - region "To do":
-    - heading "To do" [level=3]
+    - heading "To do" [level=2]
     - text: "3"
     - list "To do":
       - listitem:
@@ -17,7 +17,7 @@
         - text: Translate checkout into Indonesian
         - button "Move Translate checkout into Indonesian to…"
   - region "In progress":
-    - heading "In progress" [level=3]
+    - heading "In progress" [level=2]
     - text: 3 of 2 Over limit
     - list "In progress":
       - listitem:
@@ -33,7 +33,7 @@
         - text: Audit form labels
         - button "Move Audit form labels to…"
   - region "In review":
-    - heading "In review" [level=3]
+    - heading "In review" [level=2]
     - text: 1 of 3
     - list "In review":
       - listitem:
@@ -41,7 +41,7 @@
         - text: Cart summary block
         - button "Move Cart summary block to…"
   - region "Done":
-    - heading "Done" [level=3]
+    - heading "Done" [level=2]
     - text: "0"
     - list "Done":
       - listitem: No cards

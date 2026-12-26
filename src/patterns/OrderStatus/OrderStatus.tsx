@@ -179,7 +179,7 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
           <PageHeader breadcrumb={[{ label: 'Orders', href: '#orders' }, { label: name }]} title={name} headingRef={heading} />
 
           <div className="flex flex-col gap-8 pt-6">
-            {loadFailed ? <EmptyLoadFailed title="Couldn’t load the order" onRetry={() => onRetry?.()} headingLevel={2} />
+            {loadFailed ? <EmptyLoadFailed title="Couldn’t load the order" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={5} label="Loading order" /></Card> : <>
                 <section aria-labelledby="stage" className={section}>
                   <h2 id="stage" className="m-0 text-2xl font-semibold">{words.title}</h2>

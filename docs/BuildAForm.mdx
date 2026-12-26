@@ -46,7 +46,6 @@ The control's `name` is the schema's path: `email`, `address.city`, or a [FieldL
 `onSubmit` gets the schema's output, typed. While its promise runs, the submit button shows loading and a second submit does nothing. When the server turns the answers down, answer with its messages by field name, and one for the whole form if it has one: they show on their fields, in the summary, and in an alert at the top.
 
 ```tsx
-import * as z from "zod";
 async function signUp(values: ReturnType<typeof SignUp.parse>) {
   const res = await fetch("/api/sign-up", { method: "POST", body: JSON.stringify(values) });
   if (res.status === 422) return { errors: await res.json() };   // { email: "That email already has an account" }

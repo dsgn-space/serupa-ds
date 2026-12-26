@@ -87,6 +87,8 @@ Without `low` and `high` the bar is primary and `data-state` is `none`. `meterSt
 | `showValue` | `boolean` | `false` | The value at the end of the label row, in the read-out's words. |
 | `formatValue` | `(value, min, max) => string` | the share, as the locale writes a percentage | The value's words, shown and read out. Without it, the value adds the zone outside the best one. |
 
+It takes no `children`.
+
 Every other prop, `className` and `ref` go to the outer `<div>`. It has `data-component="meter"`, `data-size` and `data-state` (`optimum`, `suboptimal`, `poor` or `none`).
 
 ## Component tokens

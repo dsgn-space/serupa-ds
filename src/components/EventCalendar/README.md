@@ -102,6 +102,8 @@ Drawn from the `Month` story.
 | `onSlotSelect` | `(slot: { start, end, allDay }) => void` | | An empty time chosen for a new event: a press on a day's empty space, a drag down its hours, or Enter or Space on a day. A whole day has its midnight at both ends, as an all-day event does. |
 | `onEventMove` | `(event, change: { start, end, allDay }) => void` | | An event dragged, its end dragged, or moved with Shift and an arrow key. Given, events can move. Update `events` with the new times. |
 
+It leaves out `defaultValue` and `onChange` of the `<div>` it renders. A change comes through `onMonthChange` instead. It takes no `children`.
+
 `id`, `className`, `ref` and other props go to the outer `<div>`.
 
 ## Component tokens

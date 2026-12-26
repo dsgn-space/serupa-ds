@@ -2,6 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
+import { SerupaProvider } from '../../internal/provider';
 import { ActivityFeed, type ActivityEvent } from './ActivityFeed';
 
 // Text read out by the shared polite announcer, wherever it lives on the page.
@@ -104,5 +105,48 @@ describe('Blocks/Activity feed', () => {
     await expect.element(screen.getByRole('region', { name: 'Activity' })).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('ActivityFeed: Gemini, 26 December', () => {
+  const en = (ui: React.ReactNode) => <SerupaProvider locale="en-US">{ui}</SerupaProvider>;
+
+  test('BUG-001: a failed load with no onRetry shows no Try again button that would do nothing', async () => {
+    await render(en(<ActivityFeed events={[]} hasMore={false} onLoadMore={() => {}} loadFailed />));
+    await expect.element(page.getByRole('heading', { name: 'Couldn’t load the activity' })).toBeInTheDocument();
+    expect(page.getByRole('button', { name: 'Try again' }).elements()).toHaveLength(0);
+  });
+
+  test('BUG-002: Try again that works outside a <main> leaves focus in the feed, on its heading, not on the page', async () => {
+    function App() {
+      const [failed, setFailed] = React.useState(true);
+      const [events, setEvents] = React.useState<ActivityEvent[]>([]);
+      return <ActivityFeed events={events} hasMore={false} loadFailed={failed} onLoadMore={() => {}} onRetry={() => { setFailed(false); setEvents(all.slice(0, 2)); }} />;
+    }
+    await render(en(<App />));
+    await userEvent.click(page.getByRole('button', { name: 'Try again' }));
+    await expect.poll(() => page.getByRole('listitem').elements().length).toBe(2);
+    const region = page.getByRole('region', { name: 'Activity' }).element();
+    expect([region.contains(document.activeElement), document.activeElement?.textContent]).toEqual([true, 'Activity']);
+  });
+
+  test('BUG-003: two clicks in one go on Load more load once while the first is on its way', async () => {
+    let calls = 0, finish!: () => void;
+    await render(en(<ActivityFeed events={all.slice(0, 2)} hasMore total={5} onLoadMore={() => { calls++; return new Promise<void>((r) => { finish = r; }); }} />));
+    const btn = page.getByRole('button', { name: 'Load more' }).element() as HTMLButtonElement;
+    btn.click();
+    btn.click();
+    expect(calls).toBe(1);
+    finish();
+  });
+
+  test('BUG-004: the failed load\'s heading sits one level under the feed\'s, at every level: h3, h4 and h5', async () => {
+    const levels: string[] = [];
+    for (const level of [2, 3, 4] as const) {
+      const screen = await render(en(<ActivityFeed events={[]} hasMore={false} onLoadMore={() => {}} headingLevel={level} loadFailed onRetry={() => {}} />));
+      levels.push(page.getByRole('heading', { name: 'Activity' }).element().tagName + '>' + page.getByRole('heading', { name: 'Couldn’t load the activity' }).element().tagName);
+      await screen.unmount();
+    }
+    expect(levels).toEqual(['H2>H3', 'H3>H4', 'H4>H5']);
   });
 });

@@ -592,3 +592,36 @@ describe("its Field's label", () => {
   });
 });
 
+describe('CascadeSelect: Gemini, 26 December', () => {
+  test('AUD-002: aria-readonly="true" keeps aria-readonly on the button and it doesn\'t open', async () => {
+    await render(<CascadeSelect aria-label="Wilayah" options={regions} aria-readonly="true" />);
+    expect(button().getAttribute('aria-readonly')).toBe('true');
+    await userEvent.click(button());
+    await userEvent.keyboard('{ArrowDown}');
+    expect(button().getAttribute('aria-expanded')).toBe('false');
+  });
+
+  test('AUD-003: choosing the path already chosen closes it without calling onValueChange', async () => {
+    const onValueChange = vi.fn();
+    await render(<CascadeSelect aria-label="Wilayah" options={regions} defaultValue={['jabar', 'bandung', 'coblong']} onValueChange={onValueChange} />);
+    await userEvent.click(button());
+    await until(() => focused() === 'Coblong');
+    await userEvent.keyboard('{Enter}');
+    await until(() => button().getAttribute('aria-expanded') === 'false');
+    expect([onValueChange.mock.calls.length, document.activeElement === button()]).toEqual([0, true]);
+  });
+
+  test('AUD-004: focus moving outside closes it with the reason "blur"; a click outside is still "outside"', async () => {
+    const reasons: string[] = [];
+    await render(<><CascadeSelect aria-label="Wilayah" options={regions} onOpenChange={(o, d) => { if (!o) reasons.push(d.reason); }} /><button id="cs-after">After</button></>);
+    await userEvent.click(button());
+    await until(() => button().getAttribute('aria-expanded') === 'true');
+    (document.getElementById('cs-after') as HTMLButtonElement).focus();
+    await until(() => button().getAttribute('aria-expanded') === 'false');
+    await userEvent.click(button());
+    await until(() => button().getAttribute('aria-expanded') === 'true');
+    await userEvent.click(document.body, { position: { x: 600, y: 5 } });
+    await until(() => button().getAttribute('aria-expanded') === 'false');
+    expect(reasons).toEqual(['blur', 'outside']);
+  });
+});

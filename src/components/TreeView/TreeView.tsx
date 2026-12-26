@@ -262,6 +262,10 @@ function TreeViewRender({ ref, ...props }: TreeViewProps & React.RefAttributes<H
     const item = r.item;
     const rtl = (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && isRtl(root.current);
     const isOpen = openSet.has(item.id);
+    // Ctrl+A on a Russian, Greek or Arabic layout sends "ф", "α" or "ش", so a key that isn't Latin goes by its position.
+    const ctrlA = (e.ctrlKey || e.metaKey) && (/^[\x20-\x7e]$/.test(e.key) ? e.key.toLowerCase() === 'a' : e.code === 'KeyA');
+    // Every other Ctrl or Meta key is the browser's or the system's (Meta+ArrowLeft goes back, Ctrl+Home to the page's top).
+    if ((e.ctrlKey || e.metaKey) && !(multi && ctrlA)) return;
     let to = -1;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       to = Math.min(rows.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)));
@@ -286,9 +290,8 @@ function TreeViewRender({ ref, ...props }: TreeViewProps & React.RefAttributes<H
       const shut = rows.filter((x) => x.parent === r.parent && opens(x.item) && !x.item.disabled && !openSet.has(x.item.id));
       if (shut.length) setOpen(open.concat(shut.map((x) => x.item.id)));
     }
-    // Ctrl+A on a Russian, Greek or Arabic layout sends "ф", "α" or "ش", so a key that isn't Latin goes by its position.
-    else if (multi && (e.ctrlKey || e.metaKey) && (/^[\x20-\x7e]$/.test(e.key) ? e.key.toLowerCase() === 'a' : e.code === 'KeyA')) { if (cascade) flip(props.items, true); else pick(rows.filter((x) => !x.item.disabled).map((x) => x.item.id)); }
-    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) to = typeahead(typed.current, e.key, rows.map((x) => textOf(x.item)), i);
+    else if (multi && ctrlA) { if (cascade) flip(props.items, true); else pick(rows.filter((x) => !x.item.disabled).map((x) => x.item.id)); }
+    else if (e.key.length === 1) to = typeahead(typed.current, e.key, rows.map((x) => textOf(x.item)), i);
     else return;
     e.preventDefault();
     const dest = rows[to];

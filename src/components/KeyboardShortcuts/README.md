@@ -100,6 +100,8 @@ Drawn from the `WithListedShortcuts` story.
 | `defaultOpen` | boolean | `false` | Uncontrolled: open at first. |
 | `onOpenChange` | `(open, details) => void` | | Called when it opens or closes. |
 
+It leaves out `alert`, `closeButton`, `closeLabel`, `closeOnBackdrop`, `description`, `finalFocus`, `footer`, `fullScreen`, `initialFocus`, `size` and `unsaved` of Dialog's props. It takes no `children`.
+
 `className`, `ref` and other `<dialog>` attributes go to the [Dialog](../Dialog/README.md).
 
 ## Component tokens

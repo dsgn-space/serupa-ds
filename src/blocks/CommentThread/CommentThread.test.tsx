@@ -250,7 +250,7 @@ describe('Blocks/Comment thread', () => {
     await thread.getByRole('button', { name: 'Try again' }).click();
     expect(onRetry).toHaveBeenCalledOnce();
     await screen.rerender(<CommentThread comments={[]} onReply={() => {}} headingLevel={4} loadFailed labels={{ loadFailed: 'Komentar gagal dimuat' }} />);
-    await expect.element(page.getByRole('heading', { level: 4, name: 'Komentar gagal dimuat' })).toBeVisible();
+    await expect.element(page.getByRole('heading', { level: 5, name: 'Komentar gagal dimuat' })).toBeVisible();
     await screen.rerender(<CommentThread comments={start} onReply={() => {}} />);
     expect(thread.getByRole('article').elements()).toHaveLength(start.length);
     await expect.element(page.getByRole('textbox')).toBeVisible();

@@ -74,6 +74,8 @@ Drawn from the `Default` story.
 | `onMatch` | `(matched: boolean) => void` | | Called when what's typed starts or stops matching. |
 | `disabled` | `boolean` | `false` | Disables the field and the button. |
 
+It leaves out `onChange` of the `<div>` it renders.
+
 `className`, `ref` and other props go to the wrapper `<div>`.
 
 ## Component tokens

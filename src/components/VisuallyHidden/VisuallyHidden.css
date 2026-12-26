@@ -5,7 +5,9 @@
 @layer srp.components {
 .srp-visually-hidden:not(.srp-visually-hidden--focusable:focus-within) {
   position: absolute; width: var(--spacing-px); height: var(--spacing-px);
-  margin: calc(var(--spacing-0) - var(--spacing-px)); padding: var(--spacing-0); border: var(--spacing-0);
+  /* -1px above and below only: -1px at the inline start pushed it past the right edge in right-to-left text, where
+     the start is the right, and a 320px page scrolled sideways by 1px. */
+  margin-block: calc(var(--spacing-0) - var(--spacing-px)); margin-inline: var(--spacing-0); padding: var(--spacing-0); border: var(--spacing-0);
   overflow: hidden; clip-path: inset(var(--sizing-1-2)); white-space: nowrap;
 }
 }

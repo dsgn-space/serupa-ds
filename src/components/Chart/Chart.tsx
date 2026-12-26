@@ -49,7 +49,7 @@ export interface ChartProps extends Omit<React.HTMLAttributes<HTMLElement>, 'chi
   formatValue?: ((value: number) => string) | undefined;
   /** The heading of the categories' column in the table. Default: "Category" (labels.chartCategory). */
   categoryLabel?: string | undefined;
-  /** The plot's height in pixels; the width is the box's. Default: 240, or for a heatmap 32 a row. */
+  /** The plot's height in pixels; the width is the box's. Default: 240, or for a heatmap 32 a row plus 32 for the top edge and the axis, at least 80. */
   height?: number | undefined;
   /** Hides the legend under the chart: with a single series, or when the title already names each one. Default: false. */
   hideLegend?: boolean | undefined;

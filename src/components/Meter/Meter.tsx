@@ -78,7 +78,7 @@ function MeterRender({ ref, ...props }: MeterProps & React.RefAttributes<HTMLDiv
   const spoken = props.formatValue || state === 'none' || state === 'optimum' ? text : labels.meterZone(text, zone(value, min, max, num(props.low), num(props.high)));
   const hasLabel = props.label != null && props.label !== false && props.label !== '';
   const showValue = !!props.showValue;
-  const outer = omit(rest, { 'aria-label': 1, 'aria-labelledby': 1 } as const);
+  const outer = omit(rest, { 'aria-label': 1, 'aria-labelledby': 1, 'aria-describedby': 1 } as const);   // these go to the meter itself
   return (
     <div {...outer} ref={restyle} className={cn('srp-meter', 'srp-meter--size-' + size, tone && 'srp-meter--' + tone, props.className)}
       data-component="meter" data-size={size} data-state={state}>
@@ -89,7 +89,7 @@ function MeterRender({ ref, ...props }: MeterProps & React.RefAttributes<HTMLDiv
         </div>
       ) : null}
       <div ref={nameRef} className="srp-meter__track" role="meter" aria-valuemin={min} aria-valuemax={max} aria-valuenow={value} aria-valuetext={spoken}
-        aria-label={rest['aria-label']} aria-labelledby={rest['aria-labelledby'] || (hasLabel && !rest['aria-label'] ? base + '-label' : undefined)}>
+        aria-label={rest['aria-label']} aria-describedby={rest['aria-describedby']} aria-labelledby={rest['aria-labelledby'] || (hasLabel && !rest['aria-label'] ? base + '-label' : undefined)}>
         <div className="srp-meter__fill" style={{ '--srp-meter-rest': +((1 - share) * 100).toFixed(4) + '%' } as React.CSSProperties} />
       </div>
     </div>

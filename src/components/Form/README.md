@@ -100,6 +100,8 @@ Drawn from the `MultiStep` story. The parts are FormSteps'.
 | `onUnsavedChanges` | `(unsaved) => void` | | When the form gets changes that weren't sent, and when it has none again |
 | `onEdit` | `(values) => void` | | The unchecked values whenever a field changes |
 
+It leaves out `action` and `defaultValue` of the `<form>` it renders.
+
 `id`, `className`, `ref` and other props go to the `<form>`, which has `data-component="form"` and `noValidate`.
 
 `useForm()` inside the form gives `values()`, `defaults`, `validate(names?)`, `setErrors(errors, message?)`, `submit()`, `reset()`, `discardDraft()`, `dirty`, `submitting`, `submitCount`, `draftSavedAt` and `draftRestored`. `useFormValue(name)` gives one field's value as it changes.

@@ -97,6 +97,8 @@ Drawn from the `Pill` story.
 | `activation` | `'auto'` \| `'manual'` | `'auto'` | Whether arrow keys also select, or only move (then Enter or Space selects). Use manual when a panel is slow to show |
 | `orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | A row over the panels, or a column beside them (`aria-orientation`, ↑ ↓). The line variant's line moves to the column's end side |
 
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onValueChange` instead.
+
 ### TabList, Tab and TabPanel
 
 - `TabList`: the row. Give it an `aria-label` when nothing on the page says what the tabs are for. `onAdd` with `addLabel` ("New query") shows a + after the tabs; select the new tab in it, and focus goes with the selection. It scrolls sideways when the tabs don't fit (down, when vertical and its height is limited), fading out the edge with more tabs past it, and keeps the selected tab in view.

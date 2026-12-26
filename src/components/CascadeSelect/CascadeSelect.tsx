@@ -70,8 +70,8 @@ export interface CascadeSelectProps extends Omit<React.ButtonHTMLAttributes<HTML
   /** Whether the panel is open at first (uncontrolled). Default: false. */
   defaultOpen?: boolean | undefined;
   /** Called when the panel asks to open or close, with why: 'trigger' (the button or ArrowDown/ArrowUp on it),
-   *  'select' (a choice was made), 'escape', 'outside' (a click or focus outside) or 'reset' (the form was reset). */
-  onOpenChange?: ((open: boolean, details: { reason: 'trigger' | 'select' | 'escape' | 'outside' | 'reset' }) => void) | undefined;
+   *  'select' (a choice was made), 'escape', 'outside' (a click outside), 'blur' (focus moved outside) or 'reset' (the form was reset). */
+  onOpenChange?: ((open: boolean, details: { reason: 'trigger' | 'select' | 'escape' | 'outside' | 'blur' | 'reset' }) => void) | undefined;
 }
 
 type Loaded = Map<string, CascadeOption[] | 'loading' | 'failed'>;
@@ -85,7 +85,7 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
   const sized = useControlSize(props.size);
   const size = (sized === 'sm' || sized === 'lg' ? sized : 'md');
   const invalid = isInvalid(props.invalid, props['aria-invalid']);
-  const disabled = !!props.disabled, readOnly = !!props.readOnly && !disabled;
+  const disabled = !!props.disabled, readOnly = !disabled && (!!props.readOnly || props['aria-readonly'] === true || props['aria-readonly'] === 'true');
   const [value, setOwn, controlled] = useControllable<string[]>(props.value, props.defaultValue || [], 'CascadeSelect', 'value');
   const [loaded, setLoaded] = React.useState<Loaded>(() => new Map());
   // Options chosen before, kept so a path whose children were loaded still reads in words.
@@ -94,7 +94,7 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
   const open = !disabled && !readOnly && heldOpen;
   // Disabled or read-only while open closes it for good, so turning that off again doesn't open it by itself.
   if ((disabled || readOnly) && heldOpen && !openControlled) setOwnOpen(false);
-  type Reason = 'trigger' | 'select' | 'escape' | 'outside' | 'reset';
+  type Reason = 'trigger' | 'select' | 'escape' | 'outside' | 'blur' | 'reset';
   const setOpen = (next: boolean, reason: Reason) => {
     if (next === open) return;
     if (!openControlled) setOwnOpen(next);
@@ -167,8 +167,10 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
   const choose = (p: string[]) => {
     const opts = optionsOf(p);
     setKnown(opts);
-    if (!controlled) setOwn(p);
-    if (props.onValueChange) props.onValueChange(p, { options: opts });
+    // The path already chosen, confirmed again, closes the popup without a change to report (as PeriodPicker and TimePicker).
+    const same = p.length === value.length && p.every((v, i) => v === value[i]);
+    if (!same && !controlled) setOwn(p);
+    if (!same && props.onValueChange) props.onValueChange(p, { options: opts });
     close(true, 'select');
   };
   const focusBack = useFocusBack(open, openControlled, () => button.current, () => panel.current);
@@ -194,7 +196,7 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
   }, [open]);
   useFormReset(hidden, () => { if (!controlled) setOwn(props.defaultValue || []); unmark(); setOpen(false, 'reset'); }, props.form);
   const exit = useExit(open, panel);
-  useAnchoredLayer(open, panel, button, { placement: 'bottom-start', offsetVar: '--srp-cs-offset', onOutside: () => close(false, 'outside'), onFocusOutside: () => close(false, 'outside'), inside: button });
+  useAnchoredLayer(open, panel, button, { placement: 'bottom-start', offsetVar: '--srp-cs-offset', onOutside: () => close(false, 'outside'), onFocusOutside: () => close(false, 'blur'), inside: button });
 
   // Focus follows the focused column's open option (or its first). A column still loading, or that failed, has
   // no list: focus waits on its Back button, which is the one control a narrow screen shows then (else it would fall

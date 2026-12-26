@@ -60,6 +60,8 @@ Drawn from the `Area` story.
 | `max` | `number` | the highest value | The top of the scale. |
 | `id` | string | none | Goes to the `<svg>`. |
 
+It leaves out `name` of the `<svg>` it renders.
+
 `className`, `ref` and other props go to the `<svg>`.
 
 ## Component tokens

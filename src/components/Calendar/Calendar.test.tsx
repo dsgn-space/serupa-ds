@@ -732,3 +732,20 @@ test('the presets\' divider is as tall as the calendar, and a focus ring stands 
   expect([css(day).outlineStyle, css(day).outlineOffset]).toEqual(['solid', css(gap).width]);
   gap.remove();
 });
+
+describe('Calendar: Gemini, 26 December', () => {
+  test('BUG-005: right to left at 320px, its hidden title doesn\'t scroll the page sideways', async () => {
+    await page.viewport(320, 700);
+    const was = [document.body.style.padding, document.body.style.margin];
+    document.body.style.padding = '0';
+    document.body.style.margin = '0';
+    try {
+      const { SerupaProvider } = await import('../../internal/provider');
+      await render(<div dir="rtl"><SerupaProvider locale="ar-EG"><Calendar defaultValue={new Date(2026, 11, 15)} /></SerupaProvider></div>);
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+    } finally {
+      [document.body.style.padding, document.body.style.margin] = was as [string, string];
+      await page.viewport(900, 700);
+    }
+  });
+});

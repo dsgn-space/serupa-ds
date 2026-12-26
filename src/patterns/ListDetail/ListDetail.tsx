@@ -156,7 +156,7 @@ export function ListDetail({ messages = demo, defaultSelected, onSelect, loading
           <OfflineBanner online={online} placement="inline">These are the messages loaded before you went offline. New ones show when you’re back.</OfflineBanner>
         <PageHeader title="Inbox" />
         {loadFailed ? (
-          <EmptyLoadFailed title="Couldn’t load your messages" onRetry={() => onRetry?.()} headingLevel={2} />
+          <EmptyLoadFailed title="Couldn’t load your messages" onRetry={onRetry} headingLevel={2} />
         ) : loading ? (
           <section aria-labelledby="messages-title" className="flex min-w-0 flex-col gap-4 rounded-lg border border-separator bg-bg-raised p-4">
             <Heading level={2} size="lg" id="messages-title">Messages</Heading>

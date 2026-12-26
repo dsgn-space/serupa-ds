@@ -62,6 +62,8 @@ Drawn from the `Default` story.
 | `collapseBelow` | `'sm' \| 'md' \| 'lg'` | `'md'` | With `auto`: below 640, 768 or 1024px the mark shows. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | The height: 24, 32 or 40px. |
 
+It takes no `children`.
+
 `className`, `id`, `ref` and other props (`width`, `height`, `loading`, `fetchPriority`) go to the `<img>`.
 
 ## Component tokens

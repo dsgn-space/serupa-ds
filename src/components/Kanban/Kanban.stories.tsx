@@ -15,9 +15,9 @@ const BOARD: KanbanColumn<Task>[] = [
 ];
 
 const Card = (t: Task) => <div className="flex flex-col items-start gap-1"><span>{t.title}</span>{t.tag ? <Badge tone={t.tag === 'Bug' ? 'danger' : 'info'}>{t.tag}</Badge> : null}</div>;
-function Board(props: { columns?: KanbanColumn<Task>[]; disabled?: boolean; width?: number; dragFrom?: 'handle' | 'item' }) {
+function Board(props: { columns?: KanbanColumn<Task>[]; disabled?: boolean; width?: number; dragFrom?: 'handle' | 'item'; headingLevel?: 2 }) {
   const [cols, setCols] = React.useState(props.columns || BOARD);
-  return <div style={{ maxWidth: props.width }}><Kanban aria-label="Sprint 42" columns={cols} getKey={(t) => t.id} getLabel={(t) => t.title} renderCard={Card} onMove={setCols} disabled={props.disabled} dragFrom={props.dragFrom || 'item'} /></div>;
+  return <div style={{ maxWidth: props.width }}><Kanban aria-label="Sprint 42" columns={cols} getKey={(t) => t.id} getLabel={(t) => t.title} renderCard={Card} onMove={setCols} disabled={props.disabled} dragFrom={props.dragFrom || 'item'} headingLevel={props.headingLevel} /></div>;
 }
 
 const meta = {
@@ -30,7 +30,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = { render: () => <Board /> };
 // "In progress" is over its limit of 2: the count says so in words, not only in red.
-export const Default: Story = { render: () => <Board /> };
+// The columns' headings are h2 here: the story sits right under the docs page's h1, and an h3 would skip a level.
+export const Default: Story = { render: () => <Board headingLevel={2} /> };
 // Narrower than the board: it scrolls sideways in its own box.
 export const Narrow: Story = { render: () => <Board width={420} /> };
 /** dragFrom="handle", the default: only the handle drags, so the words on a card can be selected. */

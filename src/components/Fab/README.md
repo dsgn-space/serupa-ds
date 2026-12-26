@@ -71,6 +71,8 @@ Drawn from the `Extended` story. It's a primary [Button](../Button/README.md), s
 | `size` | `'md'` \| `'sm'` | `'md'` | 56px or 40px |
 | `placement` | `'bottom-end'` \| `'bottom-start'` \| `'top-end'` \| `'top-start'` \| `'static'` | `'bottom-end'` | The corner of the screen it's fixed to, 24px in; start and end follow the text direction. `static` leaves it in the page for you to place |
 
+It leaves out `endIcon`, `startIcon` and `variant` of Button's props. It takes no `children`.
+
 Every other Button prop works the same: `onClick`, `loading`, `disabled`, `destructive`, `ref`. It sits at `z-30`: above the page, under dialogs and toasts.
 
 ## Component tokens

@@ -69,7 +69,7 @@ Drawn from the `Controlled` story.
 - **Role and name:** the `<section>` is a region named by `aria-label` (or `aria-labelledby`), with `aria-roledescription` "carousel" (the `carouselRole` label, "korsel" in Indonesian). Each slide is a group named "2 of 5" (`aria-roledescription` from `slideRole`). The slides not shown are `inert` and hidden, so Tab and screen readers only reach the current one (the ones in view, with `perView`). In server HTML, before JavaScript runs, none is: every slide can be scrolled to, read and used. The slides' scroll area is a keyboard stop of its own, a group named by the slides in view ("2 of 5"): focused, the arrow keys scroll it a slide at a time, and the index follows.
 - **ARIA states:** the current dot has `aria-current="true"` and is the only one in the Tab order. The slides are in a polite live region, so a screen reader reads the new slide after a button press.
 - **Motion:** it never moves on its own, so nothing needs pausing (WCAG 2.2.2), and slides change at once with reduced motion.
-- **Contrast:** the dots and the buttons keep 3:1 in every theme (`Carousel.test.tsx`).
+- **Contrast:** the current dot and the button icons keep 3:1, and the other dots 1.3:1 (`border`, soft by design), in every theme (`Carousel.test.tsx`).
 - **What's still yours:** an `aria-label` (or `aria-labelledby`), and alt text on every picture in the slides.
 
 ### Keyboard
@@ -99,6 +99,8 @@ Drawn from the `Controlled` story.
 | `slideLabel` | `(index, count) => string` | the `slideOf` label, `"2 of 5"` | Each slide's name, and its dot's. |
 | `perView` | `number \| { base?, sm?, md?, lg? }` | `1` | How many slides show side by side, or one count per screen width (640, 768, 1024px up). |
 | `peek` | `boolean` | `false` | Shows 48px of the next slide at the end (`--carousel-peek`), so people see there's more; on the last slide the previous one shows at the start. The slide that peeks stays out of the tab order. |
+
+It leaves out `onChange` of the element it renders. A change comes through `onIndexChange` instead.
 
 `ref`, `className`, `style` and other props go to the outer `<section>`.
 

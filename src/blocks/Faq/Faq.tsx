@@ -45,8 +45,8 @@ export interface FaqLabels {
   search: string;
   /** How many questions match, said and shown while searching: "3 of 12 questions", in the locale's digits. */
   results: (shown: number, total: number, locale: string) => string;
-  /** Shown when nothing matches. */
-  noMatch: (query: string) => string;
+  /** Shown when nothing matches. ask: there's a "Still stuck?" part (contact) to point to. */
+  noMatch: (query: string, ask: boolean) => string;
   /** The heading over the contact part. */
   stuck: string;
 }
@@ -54,7 +54,7 @@ const EN: FaqLabels = {
   title: 'Frequently asked questions',
   search: 'Search the questions',
   results: (shown, total, locale) => `${formatNumber(shown, locale)} of ${formatNumber(total, locale)} ${total === 1 ? 'question' : 'questions'}`,
-  noMatch: (query) => `No questions match “${query}”. Try other words, or ask us.`,
+  noMatch: (query, ask) => `No questions match “${query}”. Try other words${ask ? ', or ask us' : ''}.`,
   stuck: 'Still stuck?',
 };
 
@@ -117,7 +117,7 @@ export function Faq({ groups, headingLevel = 2, searchable, contact, defaultOpen
   const stuck = contact ? (
     <section aria-labelledby={id + '-stuck'} className="flex flex-col gap-2 border-t border-separator pt-6">
       <Heading level={level} size="base" id={id + '-stuck'}>{w.stuck}</Heading>
-      <div className="flex flex-col items-start gap-3 text-sm text-fg-secondary">{contact}</div>
+      <div className="flex min-w-0 max-w-full flex-col items-start gap-3 text-sm text-fg-secondary wrap-anywhere">{contact}</div>
     </section>
   ) : null;
   return (
@@ -131,7 +131,7 @@ export function Faq({ groups, headingLevel = 2, searchable, contact, defaultOpen
           <p role="status" className="m-0 text-sm text-fg-secondary">{q ? w.results(count, all.length, locale) : ''}</p>
         </div>
       ) : null}
-      {count === 0 ? <p className="m-0">{w.noMatch(q)}</p> : shown.map((g) => (
+      {count === 0 ? <p className="m-0">{w.noMatch(q, !!contact)}</p> : shown.map((g) => (
         <div key={g.id} className="flex flex-col gap-2">
           {g.title ? <Heading level={level} size="lg" id={`${id}-${g.id}`}>{g.title}</Heading> : null}
           <Accordion selectionMode="multiple" value={open} onValueChange={setOpen} headingLevel={titled ? (level + 1) as 4 | 5 : level}>

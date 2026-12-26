@@ -122,3 +122,34 @@ describe('Blocks/FAQ', () => {
     expect(document.querySelector('section p[role="status"]')?.textContent).toMatch(/^[٠-٩]+ of [٠-٩]+ questions?$/);
   });
 });
+
+describe('Faq: Gemini, 26 December', () => {
+  // At 320px (WCAG 1.4.10), with the page's own margin off, and the root font doubled for 200% zoom: how wide the
+  // page is, and how far left anything starts.
+  const narrow = async (ui: React.ReactNode, zoom = false) => {
+    await page.viewport(320, 700);
+    const root = document.documentElement, was = [document.body.style.margin, root.style.fontSize] as const;
+    document.body.style.margin = '0';
+    if (zoom) root.style.fontSize = '200%';
+    try {
+      const screen = await render(ui);
+      await new Promise((r) => requestAnimationFrame(r));
+      const left = Math.min(0, ...[...screen.container.querySelectorAll('*')].map((e) => Math.round(e.getBoundingClientRect().left)));
+      const width = root.scrollWidth;
+      await screen.unmount();
+      return { width, left };
+    } finally { document.body.style.margin = was[0]; root.style.fontSize = was[1]; await page.viewport(900, 700); }
+  };
+
+  test('AUD-007: a long unbroken word in the contact slot wraps inside 320px', async () => {
+    const groups: FaqGroup[] = [{ id: 'billing', title: 'Billing', questions: [{ id: 'yearly', question: 'Can I pay yearly?', answer: 'Yes.' }] }];
+    expect((await narrow(<SerupaProvider locale="en-US"><Faq groups={groups} contact={<p>{'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'}</p>} /></SerupaProvider>)).width).toBe(320);
+  });
+
+  // Site review 1752 SITE-004: without contact there is no "Still stuck?" to ask, so the no-match text doesn't send people there.
+  test('nothing matches and there is no contact: the text says to try other words, not to ask', async () => {
+    await render(<SerupaProvider locale="en-US"><Faq groups={groups} defaultQuery="shipping" /></SerupaProvider>);
+    await expect.element(page.getByText('No questions match “shipping”. Try other words.')).toBeVisible();
+    expect(page.getByRole('region', { name: 'Still stuck?' }).elements()).toHaveLength(0);
+  });
+});

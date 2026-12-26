@@ -142,7 +142,7 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These stores and hours are from when the page loaded. Finding stores near you needs a connection.</OfflineBanner>
           <PageHeader title="Find a shop" description="Collect an order, return something, or try it on first." />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the stores" onRetry={() => onRetry?.()} headingLevel={2} /></div>
+          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the stores" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading stores" /></Card> : (<>
           <div className="flex flex-col gap-6 pt-6">
             <div role="search" aria-label="Shops" className="flex flex-col gap-3">

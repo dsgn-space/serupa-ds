@@ -83,6 +83,8 @@ Past `max`, a Show more button follows the tags; with none, the `emptyText` word
 | `max` | `number` | all | Show this many, and "Show more" for the rest |
 | `emptyText` | `ReactNode` | | Shown when there are no tags |
 
+It leaves out `onSelect` of the `<div>` it renders. It takes no `children`.
+
 `className`, `ref` and other props go to the outer `<div>`.
 
 ## Component tokens

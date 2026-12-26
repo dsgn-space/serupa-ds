@@ -130,7 +130,7 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
             <p role="status" className="m-0 text-sm text-fg-secondary">{loadFailed ? '' : loading ? 'Loading notifications' : unread ? `${formatNumber(unread, locale)} unread` : 'All caught up'}</p>
           </div>
           {loadFailed ? (
-            <EmptyLoadFailed title="Couldn’t load your notifications" onRetry={() => onRetry?.()} headingLevel={2} />
+            <EmptyLoadFailed title="Couldn’t load your notifications" onRetry={onRetry} headingLevel={2} />
           ) : loading ? (
             // Placeholder rows the shape of a notification; the status above says it's loading, so they're pictures only.
             <ul role="list" aria-busy="true" aria-label="All notifications" className="m-0 flex list-none flex-col gap-4 rounded-lg border border-separator bg-bg-raised p-4">

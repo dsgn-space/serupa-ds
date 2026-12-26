@@ -58,6 +58,13 @@ Make what's already here better; build nothing new. Each pull request takes 4 to
 - **Guide upkeep, 8 to 10 guides a pull request** in alphabetical order, starting where the last one stopped (write where in this line). Every link points at a component or page that exists, every example uses props the component still has, each "When not to use" bullet names its alternative, and one thing is called by one name across guides.
   Last stopped at:
 
+## Known and by design
+
+Things a review keeps finding that are meant to be as they are. Leave them out of a report.
+
+- **Headings inside an Anatomy diagram are in the page's outline.** The diagram draws the real component, its headings too (NotificationCenter, Tour, PageSection and others), so a reader sees what it renders. Check heading order on a docs page without what's inside `.sb-anatomy` (site reviews of 25 December 2026).
+- **Where `id` sits in a Props table.** A first row, a last row or a sentence under the table all do: the guide check (`tools/test/guides.mjs`) asks only that the Props section says where `id` goes (site reviews of 25 December 2026).
+
 ## Found elsewhere
 
 Gaps found in component code, tokens or CI while doing a task above, for the right thread to pick up. One line each: what, where, and the pull request it came up in.

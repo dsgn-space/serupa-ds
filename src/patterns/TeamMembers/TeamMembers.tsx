@@ -210,7 +210,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
           <PageHeader title="Team" description="Who can see and change this workspace."
             primary={{ label: 'Invite people', onSelect: () => ask(true) }} />
 
-          {loadFailed ? <EmptyLoadFailed title="Couldn’t load your team" onRetry={() => onRetry?.()} headingLevel={2} /> : loading ? (
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load your team" onRetry={onRetry} headingLevel={2} /> : loading ? (
             <Card className="flex flex-col gap-4">
               <Heading level={2} size="lg">Members</Heading>
               <ul role="list" aria-busy="true" className="m-0 flex list-none flex-col gap-4 p-0">
@@ -249,7 +249,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
 
           <Card className="flex flex-col gap-4">
             <Heading level={2} size="lg" ref={invitesHeading} tabIndex={-1} className="outline-none">{invitesFailed ? 'Invites' : `Invites (${formatNumber(open.length, locale)})`}</Heading>
-            {invitesFailed ? <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load the invites" description="The members above are up to date." onRetry={() => onRetry?.()} />
+            {invitesFailed ? <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load the invites" description="The members above are up to date." onRetry={onRetry} />
             : open.length ? (
               <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                 {open.map((i) => (

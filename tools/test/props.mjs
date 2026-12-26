@@ -173,6 +173,34 @@ for (const name of fs.readdirSync(DIR).sort()) {
   }
   const section = (/^## Props\s*$([\s\S]*?)(?=^## )/m.exec(fs.readFileSync(readme, 'utf8')) || [])[1] ?? '';
   const named = new Set([...section.matchAll(NAME)].map((m) => m[1]));
+  // What a Props type takes from another and leaves out (Omit<ButtonProps, 'variant' | 'children'>), and doesn't
+  // declare again itself: a reader who knows the other component reaches for those, so the guide says they're gone.
+  // The site reviews found one missing on nearly every page before this read the types for them.
+  const dropped = new Map();   // name -> the type it's left out of
+  for (const e of exports) {
+    const s = real(e);
+    if (!/Props$/.test(e.name)) continue;
+    for (const d of s.declarations || []) {
+      if (!d.getSourceFile().fileName.startsWith(folder)) continue;
+      const mine = new Set((ts.isInterfaceDeclaration(d) ? d.members : []).map((m) => m.name?.getText()).filter(Boolean));
+      const roots = ts.isInterfaceDeclaration(d) ? (d.heritageClauses || []).flatMap((h) => h.types) : ts.isTypeAliasDeclaration(d) ? [d.type] : [];
+      const look = (n) => {
+        if (ts.isIntersectionTypeNode(n) || ts.isUnionTypeNode(n)) return n.types.forEach(look);
+        if (ts.isParenthesizedTypeNode(n)) return look(n.type);
+        const ref = ts.isExpressionWithTypeArguments(n) ? n.expression.getText() : ts.isTypeReferenceNode(n) ? n.typeName.getText() : '';
+        const args = n.typeArguments || [];
+        if (ref !== 'Omit' || args.length !== 2) return;
+        const keys = ts.isUnionTypeNode(args[1]) ? args[1].types : [args[1]];
+        for (const k of keys) if (ts.isLiteralTypeNode(k) && ts.isStringLiteral(k.literal) && !mine.has(k.literal.text)) dropped.set(k.literal.text, args[0].getText());
+        look(args[0]);
+      };
+      roots.forEach(look);
+    }
+  }
+  for (const n of own) dropped.delete(n);
+  const unsaid = [...dropped.keys()].filter((n) => !named.has(n)).sort();
+  if (dropped.size) R.push({ name: `${name}: the guide's Props section names the props it leaves out`, ok: !unsaid.length,
+    detail: `left out by its Props type (Omit<…>) but not named in the guide: ${unsaid.map((n) => `${n} (of ${dropped.get(n)})`).join(', ')}; say so in a line under the table` });
   const rows = [...section.matchAll(/^\|\s*([^|]+?)\s*\|/gm)].map((m) => m[1]).filter((c) => !/^(Prop|-+)$/.test(c));
   const unknown = rows.flatMap((c) => [...c.matchAll(NAME)].map((m) => m[1])).filter((n) => !known.has(n));
   const missing = [...own].filter((n) => !named.has(n));

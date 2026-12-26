@@ -88,6 +88,8 @@ Drawn from the `Playground` story.
 | `headingLevel` | `2`–`6` | `3` | The titles' heading level, to fit the page outline |
 | `showExpandAll` | boolean | `false` | With `multiple`: an Expand all / Collapse all button above the items |
 
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onValueChange` instead.
+
 `className`, `style`, `ref` and everything else go to the wrapper, which has `data-component="accordion"`.
 
 ### AccordionItem

@@ -69,6 +69,8 @@ Drawn from the `Statuses` story.
 | `onRefresh` | () => void | | With `status="expired"`: the "Get a new code" button calls it |
 | `id` | string | none | Goes to the root `<div>`. |
 
+It takes no `children`.
+
 `className`, `ref` and other props go to the `<div>`. A value too long for any code draws an empty square and warns in development. `encodeQR(value, level?)` gives the modules as rows of booleans, for drawing the code yourself (on a canvas, in a PDF).
 
 ## Component tokens

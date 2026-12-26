@@ -53,7 +53,7 @@ While the pointer is over a category or a point has focus, a tooltip beside it l
 - Pass `formatValue` for money, percentages or units, so the axis, the tooltip, the table and what's read out all say "$1.2M" the same way.
 - `stacked` stands each area on the one before it, so the top line is the total. A point still says its own value.
 - A donut draws the first series only, and only its values above zero. Each slice is named with its value and its share ("Search: 4,200 (42%)").
-- A heatmap shades each value in one of five steps of the sequential ramp (blue at 20%, 40%, 60%, 80% and 100%), equal parts of the way from its lowest value to its highest. With `scale="diverging"` it uses seven steps of the diverging ramp (orange at 100%, 60% and 40%, then `fill-secondary`, then blue at 40%, 60% and 100%): the middle one is neutral around `midpoint` (0 by default), orange below it and blue above, as far each way as the value furthest from it. Each row is a series, so it takes up to 64, and its height is 32px a row unless you set `height`. A missing value is an empty cell with a dashed edge.
+- A heatmap shades each value in one of five steps of the sequential ramp (blue at 20%, 40%, 60%, 80% and 100%), equal parts of the way from its lowest value to its highest. With `scale="diverging"` it uses seven steps of the diverging ramp (orange at 100%, 60% and 40%, then `fill-secondary`, then blue at 40%, 60% and 100%): the middle one is neutral around `midpoint` (0 by default), orange below it and blue above, as far each way as the value furthest from it. Each row is a series, so it takes up to 64, and its height is 32px a row, plus 32px for the top edge and the axis (80px at least), unless you set `height`. A missing value is an empty cell with a dashed edge.
 - Bars and areas always start at zero. A line starts at zero too, unless its values sit so far from it that zero would flatten them.
 - Put it in a [Card](../Card/README.md) for a dashboard tile. It takes its box's width and the `height` you give it (240px by default).
 
@@ -113,13 +113,15 @@ In a donut, ArrowRight and ArrowDown go to the next slice, clockwise, and ArrowL
 | `midpoint` | `number` | `0` | With `scale="diverging"`: the neutral middle. |
 | `title` | `ReactNode` | | Shown above, and names the chart. |
 | `formatValue` | `(value: number) => string` | the locale's number | On the axis, the tooltip, the table and what's read out. |
-| `height` | `number` | `240` | The plot's height in pixels; a heatmap's is 32 a row unless set. |
+| `height` | `number` | `240` | The plot's height in pixels; a heatmap's is 32 a row plus 32, at least 80, unless set. |
 | `hideLegend` | `boolean` | `false` | With one series, or when the title names them. |
 | `categoryLabel` | `string` | `"Category"` | The first column's heading in the table. |
 | `view`, `defaultView`, `onViewChange` | `'chart' \| 'table'` | `'chart'` | Controlled or not. |
 | `loading` | `boolean` | `false` | Sets `aria-busy`. With no categories yet, the plot is a placeholder at its height. |
 | `loadingLabel` | `string` | `"Loading…"` | Said once as the placeholder appears. |
 | `id` | string | none | Goes to the root `<figure>`. |
+
+It takes no `children`.
 
 `className`, `ref` and other props go to the `<figure>`.
 
