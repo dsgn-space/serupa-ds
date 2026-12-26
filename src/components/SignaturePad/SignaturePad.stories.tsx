@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** In a Field: its label names the group, and its hint and error describe it. */
+/** In a Field: its label names the group, and its hint and error describe it. With `required`, the form isn't sent without a signature. */
 export const InField: Story = {
   render: () => (
     <Field label="Sign to accept the terms" hint="Draw or type your name." error="Draw or type your name to sign before you continue." required>

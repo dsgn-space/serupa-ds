@@ -23,7 +23,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** A shorter history. */
+/** A shorter history. Say in `label` what is tracked. */
 export const ThirtyDays: Story = { name: '30 days', args: { days: sampleDays(30) } };
 
 /** Every day without a problem. */

@@ -37,7 +37,7 @@ export const Playground: Story = {
 };
 
 // Own messages on their way and one that didn't go, with "Try again".
-/** A message says when it's being sent, and offers a retry when it wasn't. */
+/** A message says when it's being sent, and offers a retry when it wasn't. When a send fails, move focus to it or announce it: the log reads only new messages. */
 export const Statuses: Story = {
   render: (args) => <Frame><Chat {...args} className="flex-auto"><Conversation sending failed /></Chat><ChatComposer defaultValue="Draft reply" /></Frame>,
 };

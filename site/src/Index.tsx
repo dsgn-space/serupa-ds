@@ -7,7 +7,7 @@ import { EmptyState } from '../../src/components/EmptyState/EmptyState';
 import { Heading } from '../../src/components/Heading/Heading';
 import { SearchInput } from '../../src/components/SearchInput/SearchInput';
 import { pageLanguage } from './language';
-import { COUNT, pagesOf, type NavSection, type Page } from './pages';
+import { COUNT, groupId, pagesOf, type NavSection, type Page } from './pages';
 import { Shell } from './Shell';
 import { englishProps, say } from './words';
 import { loadStories, StoryView, type StoryEntry } from './stories';
@@ -97,7 +97,12 @@ const inText = (label: string) => say(label).toLowerCase();
 
 export function Index({ section }: { section: NavSection }) {
   const [query, setQuery] = React.useState('');
-  React.useEffect(() => { document.title = `${say(section.label)} · Serupa`; window.scrollTo(0, 0); }, [section]);
+  React.useEffect(() => {
+    document.title = `${say(section.label)} · Serupa`;
+    // Opened at a group (a page's breadcrumb goes to its own), it starts there.
+    const group = document.getElementById(window.location.hash.slice(1));
+    if (group) group.scrollIntoView(); else window.scrollTo(0, 0);
+  }, [section]);
   const total = pagesOf(section).length;
   const q = query.trim().toLowerCase();
   const groups = section.groups.map((g) => ({ ...g, pages: g.pages.filter((p) => !q || `${p.name} ${p.summary} ${p.group} ${p.also.join(' ')}`.toLowerCase().includes(q)) })).filter((g) => g.pages.length);
@@ -105,15 +110,14 @@ export function Index({ section }: { section: NavSection }) {
   return <Shell>
     <div className="site-index">
       <header className="site-title">
-        <p className="site-eyebrow">Serupa</p>
         <Heading level={1} className="site-h1">{say(section.label)}</Heading>
-        <p className="site-lead">{say(section.lead ?? '', { count: COUNT })}</p>
+        <p className="site-p">{say(section.lead ?? '', { count: COUNT })}</p>
       </header>
       {total > 12 && <div className="site-index__filter">
         <SearchInput aria-label={say('Filter {section}', { section: inText(section.label) })} placeholder={say('Filter {count} {section}', { count: total, section: inText(section.label) })} value={query} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)} />
         <p className="sr-only" role="status">{q ? say('{found} of {count} shown', { found, count: total }) : ''}</p>
       </div>}
-      {groups.map((g) => <section key={g.title} aria-label={say(g.title || section.label)} className="site-index__group">
+      {groups.map((g) => <section key={g.title} id={g.title ? groupId(g.title) : undefined} aria-label={say(g.title || section.label)} className="site-index__group">
         {g.title && <Heading level={2} className="site-h site-h2">{say(g.title)}</Heading>}
         <ul className="site-grid" role="list" lang={englishProps().lang}>{g.pages.map((p) => <PageCard key={p.path} page={p} headingLevel={g.title ? 3 : 2} />)}</ul>
       </section>)}

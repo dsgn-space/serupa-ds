@@ -27,7 +27,7 @@ export const Neutral: Story = {
   render: () => <Text size="sm" tone="muted">By signing up you agree to the <Link href="#" tone="neutral">terms</Link> and the <Link href="#" tone="neutral">privacy policy</Link>.</Text>,
 };
 
-/** Without an underline at rest, only for lists of links such as a footer. */
+/** Without an underline at rest, only for lists of links such as a footer. Don't combine it with `tone="neutral"`: that link looks like plain text. */
 export const UnderlineOnHover: Story = {
   render: () => <nav aria-label="Footer"><ul className="m-0 flex list-none gap-4 p-0 text-sm">{['Pricing', 'Docs', 'Blog'].map((l) => <li key={l}><Link href="#" underline="hover">{l}</Link></li>)}</ul></nav>,
 };

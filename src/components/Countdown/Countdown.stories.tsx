@@ -30,7 +30,7 @@ export const Live: Story = {
 export const Hours: Story = { args: { seconds: 3600 + 4 * 60 + 59 } };
 /** In words, "4 minutes, 59 seconds", where a clock could be misread or there's room. */
 export const Words: Story = { args: { format: 'words' } };
-/** Ended: endText in place of the time, and said aloud as it ends. */
+/** Ended: endText in place of the time, and said aloud as it ends. Change the page too when time runs out. Let people turn off, adjust or extend a time limit, and keep what they typed. */
 export const Ended: Story = { args: { seconds: 0, endText: 'The offer has ended' }, render: (args) => <p className="m-0"><Countdown {...args} /></p> };
 // The stress story (G14): days in words in a narrow column; they wrap between units, never inside one.
 /** Long words and many items, in a narrow space. */

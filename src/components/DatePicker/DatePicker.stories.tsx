@@ -18,7 +18,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** A date that's already set, written the way the person's locale writes it. */
+/** A date that's already set, written the way the person's locale writes it. For a day, pass `new Date(2026, 9, 24)`: `new Date("2026-10-24")` is the day before, west of Greenwich. */
 export const WithValue: Story = { args: { defaultValue: new Date(2025, 10, 22) } };
 /** With a label and a hint. Days before today can't be picked. */
 export const InField: Story = {

@@ -42,7 +42,7 @@ export const Status: Story = {
 };
 
 const Named = () => { const ada = useName('Ada Lovelace'); return <div className="flex items-center gap-2 text-sm"><Avatar src={ADA} name={ada} alt="" size="sm" />{ada}</div>; };
-/** Beside the person's name, the avatar repeats it, so screen readers hear the name once. */
+/** Beside the person's name, the avatar repeats it, so screen readers hear the name once. Pass `alt=""` there. */
 export const WithName: Story = {
   name: 'Next to a name',
   render: () => <Named />,

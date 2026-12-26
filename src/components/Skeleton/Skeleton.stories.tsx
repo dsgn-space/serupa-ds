@@ -18,7 +18,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** A profile loading: an avatar beside its name, then a paragraph and a picture. */
+/** A profile loading: an avatar beside its name, then a paragraph and a picture. Set `aria-busy` on the area that's loading. */
 export const Profile: Story = {
   render: () => <div className="flex items-start gap-4" style={{ maxWidth: 420 }}>
     <Skeleton shape="circle" size="lg" delay={0} label="" />

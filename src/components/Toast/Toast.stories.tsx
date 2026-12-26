@@ -53,7 +53,7 @@ export const Tones: Story = {
     { title: 'Upload failed', description: 'The file is over 10 MB.', tone: 'danger' },
   ]} />,
 };
-/** One button, such as Undo. */
+/** One button, such as Undo. For a message people must act on, set `autoDismiss: false`, so it stays until it's closed. */
 export const WithAction: Story = {
   parameters: own,
   render: (args) => <Showing placement={args.placement} toasts={[{ title: 'Moved to trash', description: 'Atlas and 3 files.', action: { label: 'Undo', onClick: () => {} } }]} />,

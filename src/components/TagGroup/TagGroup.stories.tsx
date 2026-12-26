@@ -25,7 +25,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** Labels on a ticket, each with a ×. Tab to them, move with the arrow keys, and press Delete to remove one. */
+/** Labels on a ticket, each with a ×. Tab to them, move with the arrow keys, and press Delete to remove one. You save the change, and offer an undo. */
 export const Default: Story = { render: () => <Removable initial={labels} /> };
 /** Skills to pick, several at once: a press or Space picks one, shown with a tick as well as its color. */
 export const Selectable: Story = { args: { label: 'Skills', items: skills, selectionMode: 'multiple', defaultSelected: ['writing', 'motion'] } };

@@ -40,7 +40,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** The card, open, so you can see it here. */
+/** The card, open, so you can see it here. Keep the same details on the page the link opens, for people who don't hover. */
 export const Open: Story = { args: { open: true }, decorators: [centered], parameters: { centered: true } };
 /** The card opens above the link, and moves to the other side when there's no room. */
 export const Top: Story = { name: 'Placement: top', args: { open: true, placement: 'top' }, decorators: [centered], parameters: { centered: true } };

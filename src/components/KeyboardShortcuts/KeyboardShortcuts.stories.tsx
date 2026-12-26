@@ -33,7 +33,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 // Shortcuts the app doesn't set up itself (the browser's, an editor's) can be listed too.
-/** Shortcuts something else handles, such as a text editor, can be listed too. */
+/** Shortcuts something else handles, such as a text editor, can be listed too. Everything a shortcut does needs a button or a menu item too, and people must be able to turn off shortcuts of a single key. */
 export const WithListedShortcuts: Story = {
   args: { defaultOpen: true, shortcuts: [{ keys: ['mod', 'B'], description: 'Bold', group: 'Editor' }, { keys: ['mod', 'I'], description: 'Italic', group: 'Editor' }] },
 };

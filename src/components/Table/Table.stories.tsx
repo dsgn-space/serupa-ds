@@ -191,7 +191,7 @@ export const Sortable: Story = {
   },
 };
 
-/** The header stays in view while the rows scroll. */
+/** The header stays in view while the rows scroll. Give the frame a height with `containerProps`. */
 export const StickyHeader: Story = {
   args: { stickyHeader: true, containerProps: { style: { maxHeight: 200 } } },
   render: (args) => (

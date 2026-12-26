@@ -29,7 +29,7 @@ export const OnHover: Story = {
   </div>,
 };
 
-/** The tooltip opens below the button, and moves to the other side when there's no room. */
+/** The tooltip opens below the button, and moves to the other side when there's no room. The trigger must be one element that takes a ref. */
 export const Bottom: Story = { name: 'Placement: bottom', args: { placement: 'bottom' } };
 /** The tooltip opens to the left of the button, and moves to the other side when there's no room. */
 export const Left: Story = { name: 'Placement: left', args: { placement: 'left' } };

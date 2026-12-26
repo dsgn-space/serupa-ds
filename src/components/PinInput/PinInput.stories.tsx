@@ -17,7 +17,7 @@ export const Playground: Story = {};
 /** Partly filled, at the large size. */
 export const Filled: Story = { args: { defaultValue: '492', size: 'lg' } };
 
-/** With a label, a hint and an error from Field. */
+/** With a label, a hint and an error from Field. Say how many characters the code has and where it was sent. Let people extend any time limit on it. */
 export const InAField: Story = {
   args: { 'aria-label': undefined },
   render: (args) => (

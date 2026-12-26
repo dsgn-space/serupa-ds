@@ -17,7 +17,7 @@ export const Playground: Story = {
 /** A word in the middle of the line, such as "or" between two ways to sign in. */
 export const WithLabel: Story = { ...Playground, args: { label: 'or' } };
 
-/** Between items in a row. */
+/** Between items in a row. It takes the row's height, so put it in a row, such as `<Stack direction="row">`. */
 export const Vertical: Story = {
   render: () => <div className="flex items-stretch gap-3 text-sm text-fg h-6"><span>Edit</span><Divider orientation="vertical" /><span>Share</span><Divider orientation="vertical" /><span>Delete</span></div>,
 };

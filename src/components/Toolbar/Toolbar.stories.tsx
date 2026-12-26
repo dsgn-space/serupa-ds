@@ -32,7 +32,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Sizes: the toolbar sets its controls' size, so sm, md and lg line up with the fields around it. */
+/** Sizes: the toolbar sets its controls' size, so sm, md and lg line up with the fields around it. Name the toolbar and each control that is only an icon. */
 export const Sizes: Story = {
   render: (args) => <div className="grid gap-4 justify-items-start">
     {(['sm', 'md', 'lg'] as const).map((s) => <Toolbar key={s} {...args} aria-label={'Text formatting, ' + s} size={s}>{Formatting()}</Toolbar>)}
@@ -65,7 +65,7 @@ export const Overflow: Story = {
 };
 
 // overflow: the row doesn't wrap; what has no room (lowest data-priority, then last) moves into More at the end.
-/** What doesn't fit moves into a menu at the end. */
+/** What doesn't fit moves into a menu at the end. Give the controls that must stay the highest `data-priority`. */
 export const MoreMenu: Story = {
   args: { overflow: true, 'aria-label': 'Text formatting', children: [
     <ButtonGroup key="f" aria-label="Style" data-priority={2}>

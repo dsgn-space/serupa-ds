@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 const MARK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" rx="2" fill="#2f5bd3"/><path d="M3 5h4M5 3v4" stroke="#fff" stroke-width="1.4"/></svg>');
 
 export const Playground: Story = {};
-/** A payment link, at the default size. */
+/** A payment link, at the default size. Give people another way to get what it holds, such as the link beside it. */
 export const Default: Story = {};
 /** The three sizes, quiet zone included. */
 export const Sizes: Story = {

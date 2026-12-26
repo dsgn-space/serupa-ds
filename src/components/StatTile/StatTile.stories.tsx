@@ -13,7 +13,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** A number, how it changed, and its trend. */
+/** A number, how it changed, and its trend. You format the numbers, as the rest of the page shows them. */
 export const Default: Story = {};
 /** A fall that is bad news: red, and "Down" in words. */
 export const Down: Story = { args: { label: 'Active users', value: '1,204', change: { amount: '4%', direction: 'down' }, trend: [1320, 1290, 1270, 1250, 1230, 1204], trendFormat: undefined } };

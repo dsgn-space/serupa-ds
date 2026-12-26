@@ -42,7 +42,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** Four destinations, Inbox current. */
+/** Four destinations, Inbox current. Set `current` on the link for the page that's showing. */
 export const Default: Story = {};
 /** A bottom Toaster sits above the bar, not under it. */
 export const WithToast: Story = {

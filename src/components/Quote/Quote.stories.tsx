@@ -27,7 +27,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 /** The words, who said them and where. */
 export const Default: Story = {};
-/** With a picture of who said it, as a testimonial. */
+/** With a picture of who said it, as a testimonial. Add no quotation marks: the rule already says it's a quote. */
 export const WithAvatar: Story = { args: { avatar: <Avatar name="Ada Rahman" size="sm" alt="" /> } };
 /** 'lg': a pull quote or a testimonial that leads a section. */
 export const Large: Story = { args: { size: 'lg', avatar: <Avatar name="Ada Rahman" size="md" alt="" /> } };

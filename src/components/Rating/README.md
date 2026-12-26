@@ -31,7 +31,7 @@ const [stars, setStars] = React.useState<number | null>(null);
 
 ## Anatomy
 
-Drawn from the `Disabled` story.
+Drawn from the `Playground` story.
 
 1. **Star** (`.srp-rating__star`): one point of the score.
 2. **Filled** (`.srp-rating__fill`): the part of each star the score covers, half stars too.

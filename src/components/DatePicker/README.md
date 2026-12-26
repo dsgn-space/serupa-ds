@@ -28,7 +28,7 @@ const [due, setDue] = React.useState<Date | null>(null);
 
 ## Anatomy
 
-Drawn from the `Disabled` story.
+Drawn from the `WithValue` story.
 
 1. **Field** (`.srp-input__field`): where the date is typed, in the format shown in the hint.
 2. **Calendar button** (`.srp-date-picker__button`): opens a calendar to choose the date instead.

@@ -32,7 +32,7 @@ import { Avatar, AvatarGroup } from "@diki-stwn/serupa-ds";
 
 ## Anatomy
 
-Drawn from the `Overflow` story.
+Drawn from the `Playground` story.
 
 1. **Avatar** (`.srp-avatar-group__item`): one person, overlapping the next.
 2. **More** (`.srp-avatar-group__more`): how many more there are, after the ones that fit.

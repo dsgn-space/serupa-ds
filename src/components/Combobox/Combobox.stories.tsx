@@ -81,7 +81,7 @@ export const SearchWithRecent: Story = {
     </div>;
   },
 };
-/** Combobox asks your server as people type, and shows when it's waiting or a request failed. */
+/** Combobox asks your server as people type, and shows when it's waiting or a request failed. Pass its `AbortSignal` to `fetch`. */
 export const LoadOptions: Story = {
   name: 'With loadOptions',
   render: () => <Field label="Country"><Combobox placeholder="Search countries" loadOptions={search} clearable /></Field>,
@@ -102,7 +102,7 @@ export const Groups: Story = {
     { label: 'Europe', options: ['Denmark', 'France', 'Germany', 'Norway'] },
   ] },
 };
-/** You run the search yourself, and pass the results and `loading`. */
+/** You run the search yourself, and pass the results and `loading`. Keep `options` the same array between renders. */
 export const FromAServer: Story = {
   render: function Render() {
     const [q, setQ] = React.useState('');

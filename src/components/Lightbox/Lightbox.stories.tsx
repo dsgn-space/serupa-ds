@@ -44,7 +44,7 @@ function Gallery(args: React.ComponentProps<typeof Lightbox>) {
     </>
   );
 }
-/** A gallery: each thumbnail opens the Lightbox at its picture, and closing it puts focus back on that thumbnail. */
+/** A gallery: each thumbnail opens the Lightbox at its picture, and closing it puts focus back on that thumbnail. Give each picture alt text that says what it shows. */
 export const FromAGallery: Story = { name: 'From a gallery', args: { defaultOpen: false }, render: (args) => <Gallery {...args} /> };
 /** loop: after the last picture comes the first, so neither arrow is ever off. */
 export const Loop: Story = { args: { loop: true, defaultIndex: 3 } };

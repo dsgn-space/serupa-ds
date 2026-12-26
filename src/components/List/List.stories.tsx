@@ -55,7 +55,7 @@ export const InsetDividers: Story = {
   render: (args) => <div style={{ maxWidth: 480 }}><Members {...args} /></div>,
 };
 
-/** An icon for each file, with its size and date. */
+/** An icon for each file, with its size and date. Put a row's own actions in `trailing`, and name them for the row ("More for Ada Lovelace"). */
 export const Files: Story = {
   args: {
     'aria-label': 'Files',
@@ -163,7 +163,7 @@ const person = (i: number) => {
   const name = `${FIRST[i % 10]} ${LAST[Math.floor(i / 10) % 10]} ${i + 1}`;
   return { name, email: name.toLowerCase().replace(/ /g, '.') + '@example.com', role: ROLES[i % 3]! };
 };
-/** Ten thousand rows, with only the ones in view drawn. */
+/** Ten thousand rows, with only the ones in view drawn. The browser's find and printing miss rows out of view, so offer a search. */
 export const Virtual: Story = {
   name: 'Thousands of rows',
   render: (args) => <div style={{ maxWidth: 480 }}>

@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 /** One file. A new one takes the place of the last. */
 export const SingleFile: Story = { args: { multiple: false, maxFiles: undefined, accept: 'image/png,image/jpeg', hint: 'PNG or JPG, up to 5 MB' } };
-/** Each file has its size and a button that removes it. */
+/** Each file has its size and a button that removes it. Check the types and sizes on your server too. */
 export const WithFiles: Story = {
   render: function Render(args) {
     const [files, setFiles] = React.useState<File[]>(() => [new File([new Uint8Array(240_000)], 'site-plan.pdf', { type: 'application/pdf' }), new File([new Uint8Array(1_600_000)], 'cover.jpg', { type: 'image/jpeg' })]);

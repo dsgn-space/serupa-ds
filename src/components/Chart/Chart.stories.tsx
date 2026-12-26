@@ -26,7 +26,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** How values change over time. Each line has its own marker as well as its color. */
+/** How values change over time. Each line has its own marker as well as its color. Say in the text around it what it shows that matters. Give it a `title`, or an `aria-label` without one. */
 export const Line: Story = {};
 /** Compares categories side by side, with a pattern on each series as well as a color. */
 export const Bar: Story = {

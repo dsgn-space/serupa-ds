@@ -1,18 +1,14 @@
-import { Meta, Source } from '@storybook/addon-docs/blocks';
-import { DoDontExample } from '../doDont';
-import { Button } from '../../src/components/Button/Button';
+import { Meta } from '@storybook/addon-docs/blocks';
 
-import { ChartColors, Palette, ReadmeSections } from '../blocks';
+import { ChartColors, Palette } from '../blocks';
 
 <Meta title="Foundations/Colors" />
 
-{/* description: The color palette, how its tokens are named, which shade to use for what, the chart colors, and the contrast every pair keeps. */}
+{/* description: The color palette and the chart colors. */}
 
 # Colors
 
-The color palette, how its tokens are named, which shade to use for what, the chart colors, and the contrast every pair keeps. How brand, mode and more contrast pick the colors is in [Themes](?path=/docs/foundations-themes--docs), and every pair's ratio in each theme in the [Contrast matrix](?path=/docs/foundations-contrast-matrix--docs).
-
-<ReadmeSections headings={["Color families", "Naming", "Using the shades", "Contrast"]} />
+The color palette and the chart colors. See [Themes](?path=/docs/foundations-themes--docs) for how they change with brand and mode, and the [Contrast matrix](?path=/docs/foundations-contrast-matrix--docs) for how readable each pair is.
 
 ## Palette
 
@@ -20,30 +16,6 @@ The color palette, how its tokens are named, which shade to use for what, the ch
 
 ## Chart colors
 
-Charts draw their series in eight system colors, as Apple's charts do: `blue`, `red`, `fuchsia`, `green`, `indigo`, `orange`, `violet` and `pink`, in that order, which keeps neighbors furthest apart for color-blind readers (Chart's own tokens, `--chart-series-1` to `-8`, set the order). Color is never the only cue: each series also has its own marker and pattern. The rest of a chart is the shared tokens: grid lines are `separator`, the zero line and baseline `border`, labels and the legend `fg-secondary`, and the gap between marks the page, `bg`. A heat map shades a system color by opacity: an amount from low to high is `blue` at 20%, 40%, 60%, 80% and 100%, and change either side of a middle is `orange` below and `blue` above at 40%, 60% and 100%, with `fill-secondary` in the middle (Chart's own tokens set the colors and the shades).
-
-- **Each series is 3:1 on the page and on a raised card** in every theme (WCAG 1.4.11), and so are the ramps' strong ends. Labels are 4.5:1. Grid lines and the baseline are soft on purpose: the labels and the marks carry the values.
-- **Neighbors differ by hue for every reader.** Two series next to each other are at least 15 apart in OKLab (×100) as seen, and 8 apart for people with protanopia or deuteranopia. The first four are further apart as every pair (15 as seen, 10 with protanopia or deuteranopia, 8 with tritanopia), so a scatter chart, or lines that cross, of up to four series works by color too; past four, name the series on the chart or split it into small charts.
-- **In light themes neighbors also alternate darker and lighter,** at least 1.7:1 apart. Dark themes use mid-tones instead (OKLCH lightness 0.48 to 0.72), because the pale steps of blue and violet look the same to many color-blind readers.
-- **Touching marks are kept apart.** Eight different hues can't all be 3:1 from each other on one page, so bars, slices and areas that touch are kept apart by a 2px line in the color behind the chart (the page, or the card it sits on), which each of them is 3:1 against.
-- **Color is never the only clue.** Name each series next to its line or in a legend, and give lines markers or dashes, so two series can be told apart without telling the colors apart.
-- **Forced colors** map the series to the user's own colors (five of them differ), the ramps and labels to `CanvasText`, the grid to `GrayText` and the gap to `Canvas`. **Print** follows the rest of the page: a `data-mode` page or section prints its light colors, since printers drop backgrounds, and a flat dark theme (`data-theme="*-dark"`) prints as it shows, with its dark background kept, so every series is still 3:1 on it.
-
 <ChartColors />
 
 The [Chart](?path=/docs/components-data-display-chart--docs) component draws its series in these colors.
-
-## Do and don't
-
-| Do | Don't |
-| --- | --- |
-| Color with the alias for the job: `accent`, `danger`, `bg-raised`, `fg-secondary`. | Take a shade from the palette (`blue-600`, `zinc-500`) for a component. It stays the same in every theme. |
-| Put text on a fill in its partner: `fg-on-accent` on `accent`. | Put white text on any brand fill. Yellow is light, so white text on it fails 4.5:1. |
-| Name a status in words as well as color. | Let color alone carry the meaning. |
-
-<DoDontExample
-  doText="Use the alias, so the button follows the brand and the mode."
-  doExample={<Button>Save changes</Button>}
-  dontText="Use a palette shade, which stays blue in every brand and in dark mode."
-  dontExample={<Source language="css" dark={false} code={'.save {\n  background: var(--blue-600);\n  color: var(--white);\n}'} />}
-/>

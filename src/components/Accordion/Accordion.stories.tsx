@@ -32,7 +32,7 @@ export const Multiple: Story = { args: { selectionMode: 'multiple', defaultValue
 /** A frame around the sections, for an accordion that stands on its own. */
 export const Card: Story = { args: { variant: 'card' } };
 
-/** A section that can't open yet stays in place, so people know it's there. */
+/** A section that can't open yet stays in place, so people know it's there. Keep what people must not miss out of a closed section. */
 export const WithDisabled: Story = {
   args: { children: [...items, <AccordionItem key="gift" value="gift" title="Gift wrapping (coming soon)" disabled>Not yet available.</AccordionItem>] },
 };

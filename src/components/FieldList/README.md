@@ -39,15 +39,13 @@ import { FieldList, Field, Input } from "@diki-stwn/serupa-ds";
 
 ## Anatomy
 
-Drawn from the `Errors` story.
+Drawn from the `Playground` story.
 
 1. **Legend** (`.srp-field-list__label`): the list's name.
 2. **Row** (`.srp-field-list__row`): one item, a group named by `itemLabel`.
 3. **Fields** (`.srp-field-list__fields`): the row's fields, side by side, wrapping in a narrow column.
 4. **Remove** (`.srp-field-list__remove`): takes the row away; hidden at `min`.
-5. **Field error** (`.srp-field__error`): what's wrong with one field, under it.
-6. **List error** (`.srp-field-list__error`): what's wrong with the list as a whole, under the legend.
-7. **Add** (`.srp-field-list__add`): adds a row at the end; at `max`, the limit shows beside it.
+5. **Add** (`.srp-field-list__add`): adds a row at the end; at `max`, the limit shows beside it.
 
 ## How to use
 

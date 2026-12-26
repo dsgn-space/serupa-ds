@@ -43,7 +43,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** The list, open. The dot marks the ones not read yet. */
+/** The list, open. The dot marks the ones not read yet. Name the button that opens it with the unread count. */
 export const Open: Story = { args: { defaultOpen: true } };
 // The toasts already shown, kept by useToastHistory: show a few, then open the list.
 /** Keeps the toasts people missed. */

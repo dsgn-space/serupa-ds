@@ -89,7 +89,8 @@ function anatomyAt(md: string): (string | Anatomy)[] {
   const end = md.slice(at + 1).search(/^## /m), section = end < 0 ? md.slice(at) : md.slice(at, at + 1 + end);
   const list = section.search(/^1\. /m), anatomy = parseAnatomy(section);
   if (list < 0 || !anatomy.parts.length) return [md];
-  return [md.slice(0, at + list), anatomy, md.slice(at + list)];
+  // The line that names the story is for whoever writes the guide: the picture shows it.
+  return [md.slice(0, at + list).replace(/^Drawn from the .*$/m, ''), anatomy, md.slice(at + list)];
 }
 
 /** Part of a guide: its text, with the anatomy diagram and the Do and don't pairs drawn where it writes them. */
@@ -143,7 +144,8 @@ const slug = (heading: string) => heading.toLowerCase().replace(/[^\w\s-]/g, '')
  * `#id`; on a page that doesn't have that section, the link goes to the page that does. A `###` subsection a link
  * names (listed after a "#") keeps its #id, so the link lands on it. */
 const SECTION_PAGE: Record<string, string> = Object.fromEntries(Object.entries({
-  'foundations-colors': ['Color families', 'Naming', 'Using the shades', 'Contrast'],
+  'foundations-colors': ['Color families', 'Naming', 'Using the shades'],
+  'foundations-contrast-matrix': ['Contrast'],
   'foundations-themes': ['Themes', 'Alias tokens'],
   'foundations-typography': ['Typography'],
   'foundations-icons': ['Iconography'],

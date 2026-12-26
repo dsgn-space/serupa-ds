@@ -15,7 +15,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = { render: (args) => <Splitter {...args} style={{ height: 'var(--sizing-full)' }} /> };
-/** One panel above the other. */
+/** One panel above the other. Give it a height. */
 export const Vertical: Story = {
   render: () => <Splitter orientation="vertical" defaultSize={60} separatorLabel="Editor" style={{ height: 'var(--sizing-full)' }}>
     <Pane>Editor</Pane><Pane>Terminal</Pane>

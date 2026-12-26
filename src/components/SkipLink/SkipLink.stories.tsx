@@ -26,7 +26,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** Its own words and target: to a search results region, say. */
+/** Its own words and target: to a search results region, say. Put it first on the page. */
 export const CustomTarget: Story = { args: { target: 'results', children: 'Skip to results' } };
 // The stress story (G14): long words in a narrow viewport; the shown link wraps inside the screen, not past it.
 /** Long words and many items, in a narrow space. */

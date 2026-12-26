@@ -64,7 +64,7 @@ export const Destructive: Story = {
 
 // A transformed box is the containing block for position: fixed, so here each FAB sits in a corner of the frame
 // (24px in) rather than of the screen.
-/** `placement` chooses the corner of the screen. The frame stands in for the screen here. */
+/** `placement` chooses the corner of the screen. The frame stands in for the screen here. Leave room at the end of the page, so the button never covers the last item. */
 export const Positions: Story = {
   name: 'Positions (in a frame)',
   render: () => (

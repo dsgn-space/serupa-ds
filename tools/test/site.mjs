@@ -705,9 +705,14 @@ t('/health: the numbers are drawn with the page', !/Loading the health numbers/.
   t('its menu opens the Markdown, Claude and ChatGPT', ways.length === 3 && String(ways[0]?.[1]).endsWith('/components/togglebutton.md') && /^https:\/\/claude\.ai\//.test(String(ways[1]?.[1])) && /^https:\/\/chatgpt\.com\//.test(String(ways[2]?.[1])) && ways.slice(1).every(([, to]) => decodeURIComponent(String(to)).includes('/components/togglebutton.md')), JSON.stringify(ways));
   await page.keyboard.press('Escape');
   // One structure for every component's page, and nothing on it that is about the project rather than the component.
-  const order = ['When to use', 'When not to use', 'Anatomy', 'How to use', 'Examples', 'Accessibility', 'Languages and RTL', 'Props', 'Component tokens'];
+  const order = ['When to use', 'When not to use', 'Examples', 'Anatomy', "Do and don't", 'Keyboard', 'Languages and RTL', 'Props'];
   const heads = await page.locator('#article h2').allTextContents();
   t('the page has the sections every component has, in the same order', JSON.stringify(heads) === JSON.stringify(order.filter((h) => heads.includes(h))) && heads.length >= 7, heads.join(', '));
+  // What the package's guide says beside that stays there, and the copied text is the page's.
+  const words = await page.locator('#article').innerText();
+  t('the page and its Markdown leave out what only the guide in the package says', [words, guide].every((x) => !/How to use|Component tokens|Drawn from the/.test(x)) && /^## Keyboard$/m.test(guide), guide.split('\n').filter((l) => /^#/.test(l)).join(', '));
+  const trail = await page.locator('.site-trail a').evaluateAll((all) => all.map((a) => [a.textContent, a.getAttribute('href')]));
+  t('its breadcrumb goes to Components and to its group there', JSON.stringify(trail) === JSON.stringify([['Components', '/components'], ['Actions', '/components#actions']]), JSON.stringify(trail));
   // Keys are drawn as keys in the keyboard table, and the words between them stay words.
   const keys = await page.locator('#keyboard ~ * td:first-child, :has(> #keyboard) td:first-child').first().evaluate((td) => ({ keys: [...td.querySelectorAll('kbd')].length, text: td.textContent }));
   t('the keyboard table draws its keys with Kbd', keys.keys > 0, JSON.stringify(keys));
@@ -1021,8 +1026,8 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
   await page.keyboard.press('Escape');
   const arabic = await pick('العربية', '/ar/components');
   t('Arabic picked in the top bar opens the same page in Arabic, right to left', !arabic && await page.evaluate(() => getComputedStyle(document.documentElement).direction) === 'rtl', arabic || at());
-  await openUrl(page, base + '/components/button?x=1#how-to-use'); await ready(page, true);
-  t('an address without a language then opens in Arabic, at the same place', at() === '/ar/components/button#how-to-use' && page.url().includes('?x=1'), page.url());
+  await openUrl(page, base + '/components/button?x=1#when-to-use'); await ready(page, true);
+  t('an address without a language then opens in Arabic, at the same place', at() === '/ar/components/button#when-to-use' && page.url().includes('?x=1'), page.url());
   await openUrl(page, base + '/ja/components'); await ready(page, false);
   t('an address with a language stays in it', at() === '/ja/components', at());
   const english = await pick('English (US)', '/components');

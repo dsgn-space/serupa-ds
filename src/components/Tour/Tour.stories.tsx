@@ -50,7 +50,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = { args: { open: true } };
-/** The first step has no Back button. */
+/** The first step has no Back button. Give people a way to start the tour again. */
 export const Default: Story = { name: 'First step', args: { open: true } };
 /** Back and Next. */
 export const Middle: Story = { name: 'A middle step (Back and Next)', args: { open: true, defaultStep: 1 } };

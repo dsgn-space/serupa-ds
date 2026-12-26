@@ -26,7 +26,7 @@ export function parseDoDont(section: string): DoDontPair[] {
 
 /** The guide with its "### Do and don't" bullets swapped for the pairs, drawn. */
 export function doDontAt(md: string): (string | DoDontPair[])[] {
-  const at = md.search(/^### Do and don't\s*$/m);
+  const at = md.search(/^##+ Do and don't\s*$/m);
   if (at < 0) return [md];
   const rest = md.slice(at), body = rest.indexOf('\n') + 1;   // the section runs to the next heading after its own
   const end = rest.slice(body).search(/^##+ /m);

@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 /** One key. */
 export const Single: Story = { args: { keys: undefined, children: 'Esc' } };
-/** In a sentence, the keys follow the person's platform. */
+/** In a sentence, the keys follow the person's platform. Kbd only shows the keys: you handle the shortcut. */
 export const InText: Story = { render: () => <p className="m-0">Press <Kbd>/</Kbd> to search, or <Kbd keys={['mod', 'shift', 'P']} /> for commands.</p> };
 /** size="sm" inside a control: 16px quiet keys with no +, so they don't crowd the button's edges. */
 export const InControl: Story = {

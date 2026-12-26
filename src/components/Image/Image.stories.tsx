@@ -24,7 +24,7 @@ export const Ratios: Story = {
 export const Contain: Story = { args: { ratio: 'square', fit: 'contain' } };
 /** A press opens the picture at full size. */
 export const Viewable: Story = { args: { viewable: true } };
-/** `onRemove` adds a button that takes the picture away. */
+/** `onRemove` adds a button that takes the picture away. Ask for confirmation yourself when that can't be undone. */
 export const Removable: Story = {
   render: function Render(args) {
     const [shown, setShown] = React.useState(true);
