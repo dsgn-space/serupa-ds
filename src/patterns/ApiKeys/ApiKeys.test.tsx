@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { ApiKeys, keyNameProblem } from './ApiKeys';
+import { ApiKeys, keyNameProblem, type ApiKey } from './ApiKeys';
 import { SerupaProvider } from '../../internal/provider';
 const latin = (t: string | null | undefined) => (t ?? '').replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660));
 
@@ -247,5 +247,45 @@ describe('ApiKeys: Gemini, 25 December, AUD-003', () => {
     await screen.getByRole('button', { name: 'Create key' }).click();
     await expect.element(screen.getByRole('dialog', { name: 'Create an API key' })).toBeVisible();
     expect(screen.getByText('Couldn’t create the key. Try again.').elements()).toHaveLength(0);
+  });
+});
+
+describe('hunt r4 s5', () => {
+  test('HUNT a key the app lists after creating it is listed once, and revoking it sends the app\'s id', async () => {
+    const onRevoke = vi.fn(() => Promise.resolve());
+    function App() {
+      const [keys, setKeys] = React.useState<ApiKey[]>([{ id: 'k1', name: 'Deploy bot', ends: '7Qx2', access: 'write', created: Date.UTC(2026, 9, 1) }]);
+      return <ApiKeys keys={keys} onRevoke={onRevoke} onCreate={(d) => {
+        // The server makes the key and the app shows its list again, as it does after any change.
+        setKeys((k) => [{ id: 'k9', name: d.name, ends: 'WXYZ', access: d.access, created: Date.UTC(2026, 10, 1) }, ...k]);
+        return Promise.resolve('acme_test_abcdefghWXYZ');
+      }} />;
+    }
+    const screen = await render(<App />);
+    await screen.getByRole('button', { name: 'Create key' }).click();
+    await nameField().fill('CI runner');
+    await screen.getByRole('button', { name: 'Create key' }).last().click();
+    await expect.poll(() => active().id).toBe('key-copy');
+    await screen.getByRole('button', { name: 'Done' }).click();
+    await expect.element(screen.getByRole('button', { name: 'Revoke Deploy bot' })).toBeVisible();
+    const rows = screen.getByRole('button', { name: 'Revoke CI runner' }).elements().length;
+    await screen.getByRole('button', { name: 'Revoke CI runner' }).first().click();
+    await screen.getByRole('button', { name: 'Revoke key' }).click();
+    await expect.poll(() => onRevoke.mock.calls.length).toBe(1);
+    expect([rows, onRevoke.mock.calls[0]]).toEqual([1, ['k9']]);
+  });
+
+  test('a key whose id onCreate returns is revoked by that id before the app lists it', async () => {
+    const onRevoke = vi.fn(() => Promise.resolve());
+    const screen = await render(<ApiKeys keys={[]} onRevoke={onRevoke} onCreate={() => Promise.resolve({ secret: 'acme_test_abcdefghWXYZ', id: 'k9' })} />);
+    await screen.getByRole('button', { name: 'Create key' }).click();
+    await nameField().fill('CI runner');
+    await screen.getByRole('button', { name: 'Create key' }).last().click();
+    await expect.poll(() => active().id).toBe('key-copy');
+    expect(document.body.textContent).toContain('acme_test_abcdefghWXYZ');
+    await screen.getByRole('button', { name: 'Done' }).click();
+    await screen.getByRole('button', { name: 'Revoke CI runner' }).click();
+    await screen.getByRole('button', { name: 'Revoke key' }).click();
+    await expect.poll(() => onRevoke.mock.calls).toEqual([['k9']]);
   });
 });

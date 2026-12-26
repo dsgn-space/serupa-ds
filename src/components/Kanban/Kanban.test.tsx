@@ -519,6 +519,20 @@ describe('Kanban: the 19 December audit', () => {
   });
 });
 
+describe('Kanban: the docs site review', () => {
+  test('no cards on a board wider than its frame: the board is the Tab stop, so a keyboard can scroll it (axe scrollable-region-focusable)', async () => {
+    const { default: axe } = await import('axe-core');
+    const empty = START().map((c) => ({ ...c, items: [] }));
+    const screen = await render(<div style={{ width: '320px' }}><Kanban id="ek" aria-label="Sprint" columns={empty} getKey={(x: T) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={() => {}} /></div>);
+    const board = document.getElementById('ek')!;
+    expect(board.scrollWidth).toBeGreaterThan(board.clientWidth);
+    const r = await axe.run(screen.container, { runOnly: ['scrollable-region-focusable'] });
+    expect([r.violations.map((v) => v.id), board.tabIndex]).toEqual([[], 0]);
+    await screen.rerender(<div style={{ width: '320px' }}><Kanban id="ek" aria-label="Sprint" columns={START()} getKey={(x: T) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={() => {}} /></div>);
+    expect(board.getAttribute('tabindex')).toBeNull();   // with cards, their handles are the stops
+  });
+});
+
 describe('Kanban: the columns change while a card is held (bug hunt r3)', () => {
   test('a column taken away before the one a card is held over (another user): the card stays over that column and drops there', async () => {
     const moves: KanbanMove<T>[] = [];

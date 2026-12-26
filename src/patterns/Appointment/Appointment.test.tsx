@@ -150,3 +150,35 @@ describe('Appointment: a second press before the first send settles sends nothin
     expect(onBook).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('HUNT4: Appointment flows', () => {
+  test('HUNT4: the chosen time taken meanwhile (booking fails, the app loads the times again): Book doesn\'t send the taken time again', async () => {
+    const onBook = vi.fn((..._a: unknown[]) => Promise.reject(new Error('taken')));
+    const screen = await render(page({ onBook }));
+    await userEvent.click(day('2025-03-04'));
+    await userEvent.click(radio('10:00'));
+    await fill(screen, 'Ana Lima', 'ana@example.com');
+    await screen.getByRole('button', { name: 'Book' }).click();
+    await expect.poll(alertText).toBe('Couldn’t book this time. Try again, or choose another.');
+    // As the guide says: reject when the time was taken, then load the times again, so it shows as taken.
+    const after = { ...slots, '2025-03-04': [{ time: '09:00', free: true }, { time: '09:30', free: false }, { time: '10:00', free: false }] };
+    await screen.rerender(page({ onBook, slots: after }));
+    await expect.poll(() => radio('10:00').disabled).toBe(true);
+    await screen.getByRole('button', { name: 'Book' }).click();
+    await expect.poll(() => onBook.mock.calls.length > 1 || alertText().includes('Choose a time.')).toBe(true);
+    expect(onBook.mock.calls.map((c) => (c[0] as { time: string }).time)).toEqual(['10:00']);
+  });
+
+  test('HUNT4: Book another time leaves focus on the page, not on <body>', async () => {
+    const screen = await render(page({ onBook: () => Promise.resolve() }));
+    await userEvent.click(day('2025-03-04'));
+    await userEvent.click(radio('10:00'));
+    await fill(screen, 'Ana Lima', 'ana@example.com');
+    await screen.getByRole('button', { name: 'Book' }).click();
+    await expect.poll(() => active().tagName).toBe('H2');
+    (screen.getByRole('button', { name: 'Book another time' }).element() as HTMLElement).focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(screen.getByRole('button', { name: 'Book' })).toBeVisible();
+    expect(active()).not.toBe(document.body);
+  });
+});

@@ -78,3 +78,10 @@ describe('PriceEstimate: two on one page', () => {
     await expect.poll(checked).toEqual(['team', 'team']);
   });
 });
+
+test('in yen, what a yearly bill takes off and its total are whole yen (yen has no cents)', async () => {
+  const plan = { id: 'solo', name: 'Solo', perSeat: 1234, about: 'One person', minSeats: 1, maxSeats: 1 };
+  expect(estimate(plan, 1, [], true, 0.2, 'ja-JP', 0)).toMatchObject({ off: 247, monthly: 987, yearlyTotal: 11844 });
+  await render(<SerupaProvider locale="ja-JP"><PriceEstimate currency="JPY" plans={[plan]} extras={[]} /></SerupaProvider>);
+  expect(document.querySelector('main')!.textContent).not.toMatch(/\d\.\d/);
+});

@@ -108,3 +108,16 @@ describe('FeedbackSurvey: a second press before the first send settles sends not
     expect(onSend).toHaveBeenCalledTimes(1);
   });
 });
+
+test('a reply ticked while the answers are being sent: the thanks say what was sent, that you won\'t hear from us', async () => {
+  let done!: () => void;
+  const onSend = vi.fn((_a: SurveyAnswers) => new Promise<void>((r) => { done = r; }));
+  const screen = await render(<FeedbackSurvey onSend={onSend} />);
+  await userEvent.click(star(4));
+  await screen.getByRole('button', { name: 'Send' }).click();
+  await expect.poll(() => onSend.mock.calls.length).toBe(1);
+  await screen.getByRole('checkbox', { name: /You may write back to me/ }).click();
+  done();
+  await expect.poll(() => active().textContent).toBe('Thank you');
+  expect([onSend.mock.calls[0]![0].contact, document.body.textContent?.includes('You won’t hear from us about this.')]).toEqual([false, true]);
+});

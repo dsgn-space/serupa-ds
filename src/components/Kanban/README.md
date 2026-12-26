@@ -60,7 +60,7 @@ Drawn from the `Default` story.
 - **Pointer:** press the handle and move; the card lifts above the board and follows the pointer, a dashed slot shows where it will land, and the other cards make room. The card being moved carries the focus ring around the whole card. Near the board's edge the board scrolls sideways, and near a column's top or bottom the column scrolls. With `dragFrom="item"`, the mouse can press anywhere on the card except its buttons, links and fields; a click still moves nothing, and touch keeps to the handle, so a finger on a card scrolls. Let go to drop, or let the drag be canceled (a pointer cancel) to put it back.
 - **Keyboard:** Tab to a handle, Space or Enter picks the card up. Up and Down move it within its column, Left and Right to the column before or after in reading order (mirrored right to left), Home and End to the top and bottom. Space or Enter drops it, and so does leaving it, with Tab or a click elsewhere: it stays where it stands. Escape puts it back. Focus stays on the card's handle as it moves.
 - **Move to…:** each card's menu lists the other columns; picking one puts the card at the end of that column and keeps focus on it. It's the way to move a card with one tap or click (WCAG 2.5.7).
-- A narrow board scrolls sideways in its own box, so the page doesn't.
+- A narrow board scrolls sideways in its own box, so the page doesn't. While nothing in it takes focus (disabled, loading, or no cards yet), the board itself is a Tab stop, so the keyboard can scroll it too.
 
 ### Loading and failed
 

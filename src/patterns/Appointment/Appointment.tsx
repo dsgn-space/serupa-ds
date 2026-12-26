@@ -31,8 +31,9 @@ import { Stack } from '../../components/Stack/Stack';
    - 1.3.5: the name and email fields say what they are for autofill.
    - 1.3.1: the appointment is summed up as a description list: what, with whom, when and where.
    - 3.3.4, 4.1.3: Book shows it's busy and books only once the server says so; one that fails says so next to the
-     button and keeps everything; a time taken meanwhile can be marked taken by the app.
-   - 2.4.3, 4.1.3: once booked, the form gives way to a confirmation whose heading takes focus and says when.
+     button and keeps everything; a time taken meanwhile can be marked taken by the app, and is then no longer chosen.
+   - 2.4.3, 4.1.3: once booked, the form gives way to a confirmation whose heading takes focus and says when;
+     "Book another time" brings the form back with focus on its first heading.
    - 4.1.3, 3.3.1: while the times load, a placeholder named once; a failed load says so, with Try again.
    Booking is the app's job: onBook gets the day, the time and the details; reject its promise when it fails. */
 
@@ -127,7 +128,7 @@ export function detailProblems(d: Pick<AppointmentRequest, 'name' | 'email'>): P
 export function Appointment({ service = demoService, slots = demoSlots, today = '2025-03-03', onBook, loading = false, loadFailed = false, onRetry, online }: AppointmentProps) {
   const locale = useLocale(undefined);
   const [picked, setPicked] = React.useState<string | null>(null);
-  const [time, setTime] = React.useState<string | null>(null);
+  const [chosenTime, setTime] = React.useState<string | null>(null);
   const [details, setDetails] = React.useState({ name: '', email: '', note: '' });
   const [problems, setProblems] = React.useState<ReturnType<typeof detailProblems>>({});
   const [pickProblem, setPickProblem] = React.useState<string | null>(null);
@@ -138,12 +139,16 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
   const calendar = React.useRef<HTMLDivElement>(null);
   const times = React.useRef<HTMLDivElement>(null);
   const done = React.useRef<HTMLHeadingElement>(null);
+  const dayHeading = React.useRef<HTMLHeadingElement>(null);
+  const again = React.useRef(false);
   // Free times before today can't be booked: with none from today on, there's nothing to choose.
   const open = React.useMemo(() => new Set(freeDays(slots).filter((d) => d >= today)), [slots, today]);
   const closed = React.useCallback((d: Date) => !open.has(iso(d)), [open]);
   const first = [...open][0];
   const daySlots = picked ? slots[picked] ?? [] : [];
   const freeCount = daySlots.filter((s) => s.free).length;
+  // The time chosen, while it's still free: one taken meanwhile (the app loaded the times again) is no longer chosen.
+  const time = daySlots.some((s) => s.free && s.time === chosenTime) ? chosenTime : null;
   const dayName = (d: string) => new Intl.DateTimeFormat(locale, { weekday: 'long', month: 'long', day: 'numeric', calendar: 'gregory', numberingSystem: 'latn' }).format(day(d));
 
   const pickDay = (_: Date, { iso: d }: { iso: string }) => { setPicked(d); setTime(null); setPickProblem(null); setFailed(false); };
@@ -157,8 +162,9 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
     const found = detailProblems(details);
     setProblems(found);
     if (!picked || !time) {
-      setPickProblem(picked ? 'Choose a time.' : 'Choose a day, then a time.');
-      const target = picked ? times.current?.querySelector<HTMLElement>('input:not(:disabled)') : calendar.current?.querySelector<HTMLElement>('.srp-calendar__day[tabindex="0"]');
+      // A day whose last free time went meanwhile asks for another day, as no day picked does.
+      setPickProblem(picked && freeCount ? 'Choose a time.' : 'Choose a day, then a time.');
+      const target = picked && freeCount ? times.current?.querySelector<HTMLElement>('input:not(:disabled)') : calendar.current?.querySelector<HTMLElement>('.srp-calendar__day[tabindex="0"]');
       target?.focus();
       return;
     }
@@ -170,7 +176,8 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
     setBusy(true);
     void Promise.resolve().then(() => onBook?.(request)).then(() => setBooked(request), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
-  React.useEffect(() => { if (booked) done.current?.focus(); }, [booked]);
+  // Booked, focus goes to the confirmation; "Book another time" takes it to the form's first heading, not <body>.
+  React.useEffect(() => { if (booked) done.current?.focus(); else if (again.current) { again.current = false; dayHeading.current?.focus(); } }, [booked]);
 
   const h2 = 'm-0 text-lg font-semibold';
   return (
@@ -194,14 +201,14 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
                 <section aria-labelledby="booked" className="flex flex-col items-start gap-3">
                   <h2 id="booked" ref={done} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">You’re booked for {slotWords(booked.day, booked.time, locale)}</h2>
                   <p className="m-0">We’ve sent the details to {booked.email}. To change the time, use the link in that email.</p>
-                  <Button variant="outline" onClick={() => { setBooked(null); setPicked(null); setTime(null); }}>Book another time</Button>
+                  <Button variant="outline" onClick={() => { again.current = true; setBooked(null); setPicked(null); setTime(null); }}>Book another time</Button>
                 </section>
               ) : (
                 <form onSubmit={book} noValidate className="grid items-start gap-6 md:grid-cols-3">
                   <div className="flex flex-col gap-8 md:col-span-2">
                     <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
                     <section aria-labelledby="day" className="flex flex-col gap-4">
-                      <h2 id="day" className={h2}>Day</h2>
+                      <h2 id="day" ref={dayHeading} tabIndex={-1} className={`${h2} outline-none`}>Day</h2>
                       <p className="m-0 text-sm text-fg-secondary">Days with no free times are struck through.</p>
                       <Calendar ref={calendar} className="self-start" aria-labelledby="day" value={picked} onValueChange={pickDay} min={today}
                         defaultMonth={day(first ?? today)} isDateDisabled={closed} />

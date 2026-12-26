@@ -104,8 +104,24 @@ export function inviteProblem(emails: readonly string[], taken: readonly string[
 /** The team page: a skip link, a header, then main with the h1 and Invite people, the members, and the open invites. */
 export function TeamMembers({ members = demoMembers, invites = demoInvites, onInvite, onRoleChange, onRemove, onResend, onRevoke, loading = false, loadFailed = false, onRetry, invitesFailed = false, online }: TeamMembersProps) {
   const locale = useLocale();
-  const [roles, setRoles] = React.useState<Record<string, TeamRole>>({});
+  // A role changed here, with the role `members` had then: once `members` brings another role, that one is shown,
+  // and the change made here is forgotten.
+  const [roles, setRoles] = React.useState<Record<string, { to: TeamRole; from: TeamMember['role'] }>>({});
   const [gone, setGone] = React.useState<ReadonlySet<string>>(new Set());
+  // Rows taken out for good (their toast closed). Once `members` or `invites` no longer has one, the app has the
+  // removal, so it's no longer hidden: someone added back later, or an address invited again, shows.
+  const [done, setDone] = React.useState<ReadonlySet<string>>(new Set());
+  const [seen, setSeen] = React.useState([members, invites] as const);
+  if (seen[0] !== members || seen[1] !== invites) {
+    setSeen([members, invites]);
+    const moved = Object.keys(roles).filter((id) => members.find((m) => m.id === id)?.role !== roles[id]!.from);
+    if (moved.length) setRoles((x) => Object.fromEntries(Object.entries(x).filter(([id]) => !moved.includes(id))));
+    const left = [...done].filter((k) => !members.some((m) => m.id === k) && !invites.some((i) => i.email === k));
+    if (left.length) {
+      setDone((d) => new Set([...d].filter((k) => !left.includes(k))));
+      setGone((g) => new Set([...g].filter((k) => !left.includes(k))));
+    }
+  }
   const [sent, setSent] = React.useState<TeamInvite[]>([]);
   const [inviting, setInviting] = React.useState(false);
   const [text, setText] = React.useState('');
@@ -134,7 +150,9 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
     setGone((g) => new Set(g).add(key));
     later(next !== undefined ? focusId(button(next)) : () => heading.current?.focus());
     toast.undo({
-      title, commit,
+      title,
+      // Gone for good: the row is hidden until the app's list no longer has it, so pressing it again can't happen.
+      commit: () => { out.current.delete(key); setDone((d) => new Set(d).add(key)); commit(); },
       onUndo: () => { out.current.delete(key); undone?.(); setGone((g) => { const n = new Set(g); n.delete(key); return n; }); later(focusId(button(row))); },
     });
   };
@@ -148,7 +166,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
   };
   const resend = (i: TeamInvite) => { onResend?.(i.email); toast({ title: `Sent the invite to ${i.email} again`, tone: 'success' }); };
   const change = (m: TeamMember, r: TeamRole) => {
-    setRoles((x) => ({ ...x, [m.id]: r }));
+    setRoles((x) => ({ ...x, [m.id]: { to: r, from: m.role } }));
     onRoleChange?.(m.id, r);
     announce(`${m.name} is now ${r === 'admin' ? 'an' : 'a'} ${roleName(r)}`);
   };
@@ -205,7 +223,8 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
             <Heading level={2} size="lg" ref={membersHeading} tabIndex={-1} className="outline-none">Members ({formatNumber(shown.length, locale)})</Heading>
             <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
               {shown.map((m) => {
-                const r = m.role === 'owner' ? 'owner' : roles[m.id] ?? m.role;
+                const mine = roles[m.id];
+                const r = m.role === 'owner' ? 'owner' : mine && mine.from === m.role ? mine.to : m.role;
                 return (
                   <li key={m.id} className="flex flex-wrap items-center gap-3 py-3">
                     <Avatar size="sm" name={m.name} src={m.avatar} alt="" />

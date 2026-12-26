@@ -163,6 +163,12 @@ describe('Blocks/Cart summary', () => {
     expect(sums().join(' | ')).toMatch(/PPN \(11%\).*Rp 114\.400.*Total.*Rp 1\.154\.400/);
   });
 
+  test('in dinars (three decimals), the tax is to the fils, not rounded to two decimals', async () => {
+    await render(<SerupaProvider locale="en-US"><CartSummary items={[{ id: 'k', name: 'Dates', price: 1.234, quantity: 1 }]} currency="KWD" taxRate={0.1}
+      onQuantityChange={() => {}} onRemove={() => {}} onCheckout={() => {}} /></SerupaProvider>);
+    expect(sums().join(' | ')).toMatch(/Tax.*KWD\s?0\.123\b/);
+  });
+
   test('loading: the cart is busy under its heading with one name, and the total it arrives with isn\'t said as a change', async () => {
     const props = { currency: 'USD', onCheckout: () => {}, onQuantityChange: () => {}, onRemove: () => {} };
     const screen = await render(<SerupaProvider locale="en-US"><CartSummary {...props} items={[]} loading /></SerupaProvider>);
@@ -192,5 +198,41 @@ describe('Blocks/Cart summary', () => {
     button.click(); button.click();
     await new Promise((r) => setTimeout(r, 50));
     expect(onCheckout).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('hunt r4', () => {
+  test('hunt r4: Add to cart on a product whose removal Undo is still up shows it in the cart, and checking out orders it', async () => {
+    const ordered: string[][] = [];
+    function Shop() {
+      const [list, setList] = React.useState<readonly CartItem[]>(items);
+      const add = () => setList((all) => all.some((i) => i.id === 'linen') ? all.map((i) => (i.id === 'linen' ? { ...i, quantity: i.quantity + 1 } : i)) : [...all, { ...items[0]!, quantity: 1 }]);
+      return <SerupaProvider locale="en-US">
+        <button type="button" onClick={add}>Add Linen shirt to cart</button>
+        <CartSummary items={list} currency="USD" onQuantityChange={() => {}} onRemove={(id) => setList((all) => all.filter((i) => i.id !== id))}
+          onCheckout={() => { ordered.push(list.map((i) => i.id)); }} />
+        <Toaster /></SerupaProvider>;
+    }
+    await render(<Shop />);
+    await userEvent.click(page.getByRole('button', { name: 'Remove Linen shirt' }));
+    await expect.element(page.getByText('Removed Linen shirt')).toBeVisible();
+    await userEvent.click(page.getByRole('button', { name: 'Add Linen shirt to cart' }));
+    await userEvent.click(page.getByRole('button', { name: 'Check out' }));
+    await expect.poll(() => ordered.length).toBe(1);
+    expect(ordered[0]).toContain('linen');
+  });
+
+  test('hunt r4: a code typed while the last coupon is being checked is still in the field once that check answers', async () => {
+    let answer = (_n: number) => {};
+    const onApplyCoupon = vi.fn(() => new Promise<number>((ok) => { answer = ok; }));
+    await render(<Cart onApplyCoupon={onApplyCoupon} />);
+    const box = page.getByRole('textbox', { name: 'Coupon code' });
+    await userEvent.fill(box, 'SAVE10');
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => onApplyCoupon.mock.calls.length).toBe(1);
+    await userEvent.fill(box, 'FREESHIP');
+    answer(10);
+    await expect.poll(sums).toContain('Discount (SAVE10)−$10.00Remove coupon');
+    expect((box.element() as HTMLInputElement).value).toBe('FREESHIP');
   });
 });

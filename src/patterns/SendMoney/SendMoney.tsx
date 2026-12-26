@@ -18,6 +18,9 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 
+// The decimals a currency is shown in (none for yen or rupiah), as formatNumber writes it in every engine.
+const shownDigits = (currency: string) => (formatNumber(0, 'en-US', { format: 'currency', currency, currencyDisplay: 'code' }).split('.')[1] ?? '').length;
+
 /* Send money: choose who, say how much, see what they'll get, check it all on a review step, then send. For an app to
    copy. What it carries (WCAG 2.2):
    - 1.3.1: who it's to is a group of radios named by the question, each with their bank as its description.
@@ -54,10 +57,12 @@ const demoRecipients: Recipient[] = [
 const FIELDS = ['to', 'amount'] as const;
 type Problems = Partial<Record<(typeof FIELDS)[number], string>>;
 
-/** The fee, what leaves your account and what arrives, for an amount at a rate. */
-export function transferQuote(amount: number, rate: number, fee: { rate: number; min: number }) {
-  const f = amount > 0 ? Math.max(fee.min, Math.round(amount * fee.rate * 100) / 100) : 0;
-  return { fee: f, total: Math.round((amount + f) * 100) / 100, receives: Math.round(amount * rate * 100) / 100 };
+/** The fee, what leaves your account and what arrives, for an amount at a rate: each rounded to the cent, or to the
+    decimals each currency has (`digits`: 0 for yen or rupiah, which aren't paid in cents). */
+export function transferQuote(amount: number, rate: number, fee: { rate: number; min: number }, digits = { from: 2, to: 2 }) {
+  const from = 10 ** digits.from, to = 10 ** digits.to;
+  const f = amount > 0 ? Math.max(fee.min, Math.round(amount * fee.rate * from) / from) : 0;
+  return { fee: f, total: Math.round((amount + f) * from) / from, receives: Math.round(amount * rate * to) / to };
 }
 
 /** What's wrong with a transfer, by field, or {} when it can go to review. */
@@ -72,7 +77,8 @@ export function transferProblems(to: string, amount: number | null, total: numbe
 /** The send money page: a skip link, a header, then main with the h1, and the form, the review or the answer. */
 export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, recipients = demoRecipients, fee = { rate: 0.005, min: 1 }, onSend, online }: SendMoneyProps) {
   const locale = useLocale();
-  const money = (n: number, currency = account.currency) => formatNumber(n, locale, { style: 'currency', currency });
+  // Pinned to the decimals each currency is shown in, the same in every engine (rupiah has none).
+  const money = (n: number, currency = account.currency) => formatNumber(n, locale, { format: 'currency', currency });
   const [to, setTo] = React.useState('');
   const [amount, setAmount] = React.useState<number | null>(null);
   const [reference, setReference] = React.useState('');
@@ -90,7 +96,7 @@ export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, reci
   // A recipient who leaves the list while their transfer is on review takes it back to the form, where the
   // choice is asked again, rather than to a receipt for money that never moved.
   const view = step === 'review' && !who ? 'form' : step;
-  const q = transferQuote(amount ?? 0, who?.rate ?? 1, fee);
+  const q = transferQuote(amount ?? 0, who?.rate ?? 1, fee, { from: shownDigits(account.currency), to: shownDigits(who?.currency ?? account.currency) });
   const errors: ErrorSummaryItem[] = FIELDS.filter((f) => problems[f]).map((f) => ({ field: `send-${f}`, message: problems[f] }));
   const go = (next: typeof step) => { moved.current = true; setStep(next); };
 

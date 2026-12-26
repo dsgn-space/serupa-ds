@@ -84,7 +84,8 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
   const [busy, setBusy] = React.useState(false);
   const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
-  const [sent, setSent] = React.useState(false);
+  // The answers as they were sent: the thanks say what was sent, not what changed while it was sending.
+  const [sent, setSent] = React.useState<SurveyAnswers | null>(null);
   const rating = React.useRef<HTMLDivElement>(null);
   const thanks = React.useRef<HTMLHeadingElement>(null);
   const edit = (patch: Partial<SurveyAnswers>) => { setAnswers((now) => ({ ...now, ...patch })); setFailed(false); };
@@ -100,7 +101,7 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
     if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
     inFlight.current = true;
     setBusy(true);
-    void Promise.resolve().then(() => onSend?.(out)).then(() => setSent(true), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
+    void Promise.resolve().then(() => onSend?.(out)).then(() => setSent(out), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (sent) thanks.current?.focus(); }, [sent]);
 
@@ -118,7 +119,7 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
             {sent ? (
               <section aria-labelledby="thanks" className="flex flex-col items-start gap-3">
                 <h2 id="thanks" ref={thanks} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Thank you</h2>
-                <p className="m-0">We read every answer. {answers.contact ? 'If we write back, it’ll be to the address you gave.' : 'You won’t hear from us about this.'}</p>
+                <p className="m-0">We read every answer. {sent.contact ? 'If we write back, it’ll be to the address you gave.' : 'You won’t hear from us about this.'}</p>
               </section>
             ) : (
               <form onSubmit={send} noValidate aria-label="Survey" className="flex flex-col gap-6">

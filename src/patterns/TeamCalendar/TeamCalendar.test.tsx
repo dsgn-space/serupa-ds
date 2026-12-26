@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import type { CalendarEvent } from '../../components/EventCalendar/EventCalendar';
+import { SerupaProvider } from '../../internal/provider';
 import { TeamCalendar, dayOf, draftProblems, eventFrom, timeOf, whenWords } from './TeamCalendar';
 
 const active = () => document.activeElement as HTMLElement;
@@ -291,4 +292,34 @@ test('retrying from loadFailed with fresh events displays the loaded events', as
   expect(document.querySelectorAll('[data-event-id]').length).toBeGreaterThan(0);
 });
 
+});
+
+describe('HUNT4: TeamCalendar flows', () => {
+  test('HUNT4: a slow first move that fails after a second move of the same event saved does not throw the saved move away', async () => {
+    const answers: Array<{ ok: () => void; no: () => void }> = [];
+    const onMove = vi.fn(() => new Promise<void>((ok, no) => { answers.push({ ok: () => ok(), no: () => no(new Error('timeout')) }); }));
+    await render(<TeamCalendar events={events()} defaultMonth={MARCH} onMove={onMove} />);
+    eventIn('2025-03-04', 'review')!.focus();
+    await userEvent.keyboard('{Shift>}{ArrowRight}{/Shift}');
+    await expect.poll(() => eventIn('2025-03-05', 'review')).not.toBeNull();
+    eventIn('2025-03-05', 'review')!.focus();
+    await userEvent.keyboard('{Shift>}{ArrowRight}{/Shift}');
+    await expect.poll(() => onMove.mock.calls.length).toBe(2);
+    answers[1]!.ok();                       // the second move (to the 6th) is saved
+    await new Promise((r) => requestAnimationFrame(r));
+    answers[0]!.no();                       // the first move's slow answer: it failed
+    await expect.poll(() => toasted('Couldn’t move “Design review”')).toBe(true);
+    // The server has the event on the 6th: the calendar must still show it there.
+    expect(eventIn('2025-03-06', 'review')).not.toBeNull();
+  });
+
+  test('HUNT4: in fa-IR the event dialog says the same Gregorian day the calendar shows', async () => {
+    const screen = await render(<SerupaProvider locale="fa-IR"><TeamCalendar events={events()} defaultMonth={MARCH} /></SerupaProvider>);
+    await userEvent.click(eventIn('2025-03-04', 'review')!);
+    const dialog = screen.getByRole('dialog', { name: 'Design review' });
+    await expect.element(dialog).toBeVisible();
+    const grid = document.querySelector('h2')!.textContent;   // the month heading the grid shows
+    expect(grid).toContain('2025');
+    expect(dialog.element().textContent).toContain('2025');
+  });
 });

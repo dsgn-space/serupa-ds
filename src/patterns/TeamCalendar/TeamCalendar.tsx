@@ -111,8 +111,10 @@ export function whenWords(e: Pick<CalendarEvent, 'start' | 'end' | 'allDay'>, lo
   const from = asDate(e.start), to = e.end != null ? asDate(e.end) : from;
   const allDay = !!e.allDay || (typeof e.start === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.start));
   let day: Intl.DateTimeFormat, time: Intl.DateTimeFormat;
-  try { day = new Intl.DateTimeFormat(locale, { dateStyle: 'full' }); time = new Intl.DateTimeFormat(locale, { timeStyle: 'short' }); }
-  catch { day = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' }); time = new Intl.DateTimeFormat('en-US', { timeStyle: 'short' }); }
+  // The calendar's own days and digits (EventCalendar draws the Gregorian calendar in Latin digits), in every locale.
+  const dayStyle = { dateStyle: 'full', calendar: 'gregory', numberingSystem: 'latn' } as const, timeStyle = { timeStyle: 'short', numberingSystem: 'latn' } as const;
+  try { day = new Intl.DateTimeFormat(locale, dayStyle); time = new Intl.DateTimeFormat(locale, timeStyle); }
+  catch { day = new Intl.DateTimeFormat('en-US', dayStyle); time = new Intl.DateTimeFormat('en-US', timeStyle); }
   if (allDay) return dayOf(from) === dayOf(to) ? `${day.format(from)}, all day` : `${day.format(from)} to ${day.format(to)}, all day`;
   if (dayOf(from) === dayOf(to)) return `${day.format(from)}, ${time.format(from)} to ${time.format(to)}`;
   return `${day.format(from)}, ${time.format(from)} to ${day.format(to)}, ${time.format(to)}`;
@@ -136,11 +138,16 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
     (box?.querySelector<HTMLElement>('[tabindex="0"]') ?? box)?.focus();
   });
 
-  // Moving: shown at once, saved after; one that can't be saved goes back, and says so.
+  // Moving: shown at once, saved after; one that can't be saved goes back, and says so. It goes back only while it's
+  // that event's latest move: a later move of the same event stands, and one that failed earlier doesn't undo it.
+  const moves = React.useRef(new Map<string, number>());
   const move = (e: CalendarEvent, to: CalendarSlot) => {
     const moved: CalendarEvent = to.allDay ? { ...e, start: dayOf(to.start), end: dayOf(to.end), allDay: true } : { ...e, start: to.start, end: to.end, allDay: false };
+    const mine = (moves.current.get(e.id) ?? 0) + 1;
+    moves.current.set(e.id, mine);
     setEvents((now) => now.map((x) => (x.id === e.id ? moved : x)));
     void Promise.resolve().then(() => onMove?.(e, to)).catch(() => {
+      if (moves.current.get(e.id) !== mine) { toast({ title: `Couldn’t move “${e.title}”`, description: 'A later move of it was kept. Check it’s where you want it.', tone: 'danger' }); return; }
       setEvents((now) => now.map((x) => (x.id === e.id ? e : x)));
       toast({ title: `Couldn’t move “${e.title}”`, description: `It’s back on ${whenWords(e, locale)}. Try again.`, tone: 'danger' });
     });

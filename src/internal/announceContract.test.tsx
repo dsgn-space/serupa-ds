@@ -28,6 +28,7 @@ import { Lightbox } from '../components/Lightbox/Lightbox';
 import { Loader } from '../components/Loader/Loader';
 import { LoadMore } from '../components/LoadMore/LoadMore';
 import { SerupaProvider } from './provider';
+import { topModal } from './layers';
 import { MentionInput } from '../components/MentionInput/MentionInput';
 import { NumberInput } from '../components/NumberInput/NumberInput';
 import { OfflineBanner } from '../components/OfflineBanner/OfflineBanner';
@@ -236,5 +237,39 @@ describe('every announcement is heard inside an open Dialog', () => {
     }
     expect(callers.length).toBeGreaterThan(5);
     expect(callers.filter((c) => !covered.has(c))).toEqual([]);
+  });
+});
+
+// The regions move in before showModal(), not after. Leaving <body> changes which of its children is last, so every
+// `:last-child` rule asks for the whole page's styles again: moved after, that came on top of the style update
+// showModal() makes, and opening a dialog on a page of a few thousand elements took twice as long (about 270 ms more
+// at a 4x CPU slowdown). Moved first, the two are one.
+describe('the live regions move into a Dialog before it opens', () => {
+  test('they are inside the dialog when showModal() runs, and a dialog that fails to open leaves them on the page', async () => {
+    await render(<Button>Save</Button>);   // makes the polite region, on <body>
+    await expect.poll(() => document.querySelector('[data-srp-announcer]')?.parentElement).toBe(document.body);
+    const real = HTMLDialogElement.prototype.showModal;
+    const at: boolean[] = [];
+    vi.spyOn(HTMLDialogElement.prototype, 'showModal').mockImplementation(function (this: HTMLDialogElement) {
+      at.push(this.contains(document.querySelector('[data-srp-announcer]')));
+      real.call(this);
+    });
+    const r = await render(<Dialog open onOpenChange={() => {}} title="Settings">Body</Dialog>);
+    await expect.poll(() => !!document.querySelector('dialog[open]')).toBe(true);
+    expect(at).toEqual([true]);
+    await r.rerender(<></>);
+    await expect.poll(() => document.querySelector('[data-srp-announcer]')?.parentElement).toBe(document.body);
+    // showModal() throws (here as if the dialog were already open without being modal): it isn't left on the modal
+    // stack, so the regions stay on the page, where they're still heard.
+    vi.mocked(HTMLDialogElement.prototype.showModal).mockImplementation(() => { throw new DOMException('already open', 'InvalidStateError'); });
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    class Catch extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
+      override state = { failed: false };
+      static getDerivedStateFromError() { return { failed: true }; }
+      override render() { return this.state.failed ? <p>Failed</p> : this.props.children; }
+    }
+    await r.rerender(<Catch><Dialog open onOpenChange={() => {}} title="Settings">Body</Dialog></Catch>);
+    await expect.element(page.getByText('Failed')).toBeInTheDocument();
+    expect([topModal(), document.querySelector('[data-srp-announcer]')?.parentElement]).toEqual([null, document.body]);
   });
 });

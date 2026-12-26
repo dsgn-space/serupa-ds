@@ -121,7 +121,7 @@ It draws the rows in view and 4 more on each side (`overscan`); an empty `<li>` 
 - Selected rows have `aria-current` or `aria-pressed`, not only a background, and a 2px `fg` bar at their start with more contrast.
 - Titles and descriptions keep 4.5:1 on plain and shaded rows, and the selected bar 3:1, in every theme (`List.test.tsx`).
 - **Keyboard:** an item with `href` or `onClick` has one Tab stop, its main area, where Enter (Space too for a button) acts. A disabled one is skipped. Controls in `trailing` are Tab stops of their own. Plain items add none.
-- **With `selectionMode`:** the list is a grid (`role="grid"`, `aria-multiselectable` when multiple) of rows named by their titles, with `aria-selected`. It's one Tab stop: Up and Down move between rows, Home and End go to the ends, Right and Left reach the row's checkbox, link and actions. Space picks the focused row, Shift with Up or Down picks as it moves, Ctrl or Cmd+A picks every row, and Enter follows the row's link or presses its button. A picked row has a checked box, not only a background, and the bar with more contrast.
+- **With `selectionMode`:** the list is a grid (`role="grid"` on a `<div>`, since a `<ul>` can't be one, `aria-multiselectable` when multiple) of rows named by their titles, with `aria-selected`. It's one Tab stop: Up and Down move between rows, Home and End go to the ends, Right and Left reach the row's checkbox, link and actions. Space picks the focused row, Shift with Up or Down picks as it moves, Ctrl or Cmd+A picks every row, and Enter follows the row's link or presses its button. A picked row has a checked box, not only a background, and the bar with more contrast.
 
 ### Keyboard
 
@@ -141,7 +141,7 @@ It draws the rows in view and 4 more on each side (`overscan`); an empty `<li>` 
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `id` | string | none | Goes to the root `<ul>` or `<ol>`. |
+| `id` | string | none | Goes to the root `<ul>` or `<ol>` (a `<div>` with `selectionMode`). |
 | `variant` | `'plain'` \| `'card'` | `'plain'` | Bare rows, or rows in a bordered, rounded frame |
 | `divided` | boolean \| `'inset'` | `true` | Lines between rows; `'inset'` starts each line where the text starts, after the avatar or icon, so a list of people reads as one group per row |
 | `as` | `'ul'` \| `'ol'` | `'ul'` | `ol` when the order matters |

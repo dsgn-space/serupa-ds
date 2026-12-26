@@ -64,7 +64,8 @@ describe('Patterns/Leave request', () => {
     const screen = await render(page());
     await pick('2025-03-11', '2025-03-26');
     await expect.poll(alertText).toContain('Choose fewer days, or ask for unpaid leave.');
-    expect(screen.getByRole('group', { name: 'Dates' }).element().getAttribute('aria-describedby')).toBe('leave-problem');
+    const described = screen.getByRole('group', { name: 'Dates' }).element().getAttribute('aria-describedby')!;
+    expect(document.getElementById(described)?.getAttribute('role')).toBe('alert');
     await screen.getByRole('radio', { name: /Unpaid leave/ }).click();
     await expect.poll(alertText).toBe('');
   });
@@ -74,7 +75,7 @@ describe('Patterns/Leave request', () => {
     const screen = await render(page({ onSubmit }));
     await screen.getByRole('button', { name: 'Send request' }).click();
     await expect.poll(alertText).toBe('Choose the first and the last day you’ll be away.');
-    expect(active().closest('[role="group"]')?.getAttribute('aria-labelledby')).toBe('dates');
+    expect(document.getElementById(active().closest('[role="group"]')!.getAttribute('aria-labelledby')!)?.textContent).toBe('Dates');
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
@@ -123,7 +124,8 @@ describe('Patterns/Leave request', () => {
 
   test('right to left, the holidays list keeps its bullets inside, on the right', async () => {
     await render(<div dir="rtl">{page()}</div>);
-    const list = document.querySelector<HTMLElement>('ul[aria-labelledby="holidays"]')!;
+    const heading = [...document.querySelectorAll('h3')].find((h) => h.textContent === 'Holidays')!;
+    const list = document.querySelector<HTMLElement>(`ul[aria-labelledby="${CSS.escape(heading.id)}"]`)!;
     expect(getComputedStyle(list).paddingRight).not.toBe('0px');
     expect(getComputedStyle(list).paddingLeft).toBe('0px');
   });
@@ -131,7 +133,7 @@ describe('Patterns/Leave request', () => {
   test('the requests that arrive once loading ends are the ones shown', async () => {
     const screen = await render(page({ loading: true, requests: [] }));
     await screen.rerender(page());
-    await expect.poll(() => document.querySelectorAll('ul[aria-labelledby="mine"] > li').length).toBe(2);
+    await expect.poll(() => screen.getByRole('list', { name: 'Your requests' }).getByRole('listitem').elements().length).toBe(2);
   });
 });
 
@@ -152,5 +154,36 @@ describe('LeaveRequest: a second press before the first send settles sends nothi
     await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
     await new Promise((r) => setTimeout(r, 50));
     expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('HUNT4: LeaveRequest flows', () => {
+  test('HUNT4: two on a page: each calendar is described by its own problem, not the other form\'s', async () => {
+    await render(<>{page({ balance: 20 })}{page({ balance: 4, requests: [] })}</>);
+    const mains = () => [...document.querySelectorAll('main')];
+    const dayIn = (i: number, d: string) => mains()[i]!.querySelector<HTMLElement>(`button[data-date="${d}"]`)!;
+    await userEvent.click(dayIn(0, '2025-03-11')); await userEvent.click(dayIn(0, '2025-04-30'));
+    await userEvent.click(dayIn(1, '2025-03-17')); await userEvent.click(dayIn(1, '2025-03-21'));
+    const own = (i: number) => mains()[i]!.querySelector('[role="alert"]')?.textContent;
+    await expect.poll(() => [own(0), own(1)].every((t) => t?.includes('Choose fewer days'))).toBe(true);
+    const described = (i: number) => {
+      const ids = mains()[i]!.querySelector('[role="group"][aria-labelledby]')!.getAttribute('aria-describedby') ?? '';
+      return ids.split(' ').map((id) => document.getElementById(id)?.textContent).join(' ');
+    };
+    expect(described(1)).toBe(own(1));
+  });
+
+  test('HUNT4: dates chosen while a request is sending are kept, not wiped when the first one is sent', async () => {
+    let finish!: () => void;
+    const onSubmit = vi.fn(() => new Promise<void>((r) => { finish = r; }));
+    const screen = await render(page({ onSubmit }));
+    await pick('2025-03-24', '2025-03-25');
+    await screen.getByRole('button', { name: 'Send request' }).click();
+    await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
+    await pick('2025-04-07', '2025-04-08');      // the next leave, chosen while the first is still sending
+    await expect.poll(() => day('2025-04-07').closest('td')!.getAttribute('aria-selected')).toBe('true');
+    finish();
+    await expect.poll(() => toasted('Leave requested')).toBe(true);
+    expect(day('2025-04-07').closest('td')!.getAttribute('aria-selected')).toBe('true');
   });
 });

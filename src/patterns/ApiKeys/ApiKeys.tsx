@@ -40,8 +40,8 @@ import { ContextualHelp } from '../../components/ContextualHelp/ContextualHelp';
      again; the list shows only its last four characters.
    - 2.4.3: after a revoke, focus goes to the next key's Revoke (or the list's heading), never to the top of the page.
    - 4.1.3, 3.3.1: while the keys load, the table is busy with placeholder rows; a failed load says so, with Try again.
-   Making and revoking keys is the app's job: onCreate gets the new key's details and returns its secret, and
-   onRevoke gets the key to revoke. */
+   Making and revoking keys is the app's job: onCreate gets the new key's details and returns its secret (and its id),
+   and onRevoke gets the key to revoke. */
 
 export type ApiKeyAccess = 'read' | 'write';
 export interface ApiKey {
@@ -68,8 +68,10 @@ export interface ApiKeyDraft {
 export interface ApiKeysProps {
   /** The workspace's keys, newest first. Default: three demo keys. */
   keys?: readonly ApiKey[] | undefined;
-  /** Create key was pressed with a good name. Return the new key's secret (or its promise): a rejection keeps the dialog open and says so. */
-  onCreate?: ((draft: ApiKeyDraft) => string | Promise<string>) | undefined;
+  /** Create key was pressed with a good name. Return the new key's secret, or `{ secret, id }` with the id your server
+      gave it, so revoking it before `keys` lists it sends that id (or a promise of either): a rejection keeps the
+      dialog open and says so. */
+  onCreate?: ((draft: ApiKeyDraft) => string | { secret: string; id: string } | Promise<string | { secret: string; id: string }>) | undefined;
   /** Revoke key was pressed and confirmed. Return its promise: a rejection keeps the key and says so. */
   onRevoke?: ((id: string) => unknown) | undefined;
   /** The keys are on their way: a busy table with placeholder rows. Default: false. */
@@ -113,7 +115,9 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
   const locale = useLocale();
   const [made, setMade] = React.useState<ApiKey[]>([]);
   const [gone, setGone] = React.useState<ReadonlySet<string>>(new Set());
-  const shown = [...made, ...keys].filter((k) => !gone.has(k.id));
+  // A key made here shows until `keys` lists it: by its id, or by its name (names are one to a key) and last four.
+  const listed = (m: ApiKey) => keys.some((k) => k.id === m.id || (k.ends === m.ends && k.name.toLocaleLowerCase() === m.name.toLocaleLowerCase()));
+  const shown = [...made.filter((m) => !listed(m)), ...keys].filter((k) => !gone.has(k.id));
   const listHeading = React.useRef<HTMLHeadingElement>(null);
   const afterRevoke = React.useRef<HTMLElement | null>(null);
 
@@ -144,9 +148,10 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
     inFlight.current = true;
     setBusy(true);
     const mine = opened.current;
-    void Promise.resolve().then(() => (onCreate ? onCreate(d) : demoSecret)).then((s) => {
+    void Promise.resolve().then(() => (onCreate ? onCreate(d) : demoSecret)).then((got) => {
       const now = Date.now();
-      setMade((m) => [{ id: `new-${now}`, name: d.name, ends: s.slice(-4), access: d.access, created: now, lastUsed: null,
+      const s = typeof got === 'string' ? got : got.secret;
+      setMade((m) => [{ id: typeof got === 'string' || !got.id ? `new-${now}` : got.id, name: d.name, ends: s.slice(-4), access: d.access, created: now, lastUsed: null,
         expires: d.expiresInDays === null ? null : now + d.expiresInDays * 86400_000 }, ...m]);
       if (mine !== opened.current) return;
       setSecret(s);

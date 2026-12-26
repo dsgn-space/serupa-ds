@@ -356,9 +356,11 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   // Placeholders only for the first load: cards already shown stay while new ones load.
   const loading = props.loading && columns.every((c) => !c.items.length) ? (props.loadingLabel || L.loading) : null;
   const off = props.disabled || loading != null;
+  // Disabled, loading or with no cards at all, nothing inside takes focus, so the board does: keyboard people can still
+  // scroll a wide one.
+  const stop = off || columns.every((c) => !c.items.length);
   return (<>
-    {/* Disabled or loading, nothing inside takes focus, so the board does: keyboard people can still scroll a wide one. */}
-    <div tabIndex={off ? 0 : undefined} aria-busy={props.loading || undefined} {...rest} ref={mergedRef} role={rest.role ?? 'group'}
+    <div tabIndex={stop ? 0 : undefined} aria-busy={props.loading || undefined} {...rest} ref={mergedRef} role={rest.role ?? 'group'}
       className={cn('srp-kanban', drag && 'srp-kanban--moving', props.disabled && 'srp-kanban--disabled', props.className)} data-component="kanban"
       data-drag-from={props.dragFrom === 'item' && !off ? 'item' : undefined} data-carrying={drag && drag.pointer ? '' : undefined}>
       {shown.map((col, c) => {

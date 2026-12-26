@@ -221,7 +221,8 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
                 {summary}
                 <form noValidate onSubmit={(e) => { void read(e); }} className="flex flex-col gap-4">
                   <Field label="Customer file" error={error('import-file')}>
-                    <FileUpload id="import-file" accept=".csv,text/csv" maxSize={5 * 1024 * 1024} hint="CSV, up to 5 MB" files={files} onFilesChange={setFiles} />
+                    <FileUpload id="import-file" accept=".csv,text/csv" maxSize={5 * 1024 * 1024} hint="CSV, up to 5 MB" files={files}
+                      onFilesChange={(f) => { setFiles(f); if (!f.length) setFile(undefined); }} />
                   </Field>
                   <Button type="submit" className="self-start">Continue</Button>
                 </form>
@@ -283,7 +284,8 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
                   {failed ? <Alert tone="danger" title="Couldn’t import">Nothing was saved. Check your connection and try again.</Alert> : null}
                   <div className="flex flex-wrap gap-3">
                     <Button type="submit" loading={busy} disabled={!good.length}>{failed ? 'Try again' : `Import ${plural(good.length, 'customer', 'customers')}`}</Button>
-                    <Button variant="secondary" onClick={() => go('match')}>Back</Button>
+                    {/* Not while the rows are saving: they're saved with these matches, so there's no going back to change them. */}
+                    <Button variant="secondary" disabled={busy} onClick={() => go('match')}>Back</Button>
                   </div>
                 </form>
               </>
