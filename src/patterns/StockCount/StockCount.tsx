@@ -200,7 +200,7 @@ export function StockCount({ items: initial = demo, place = 'Main Street shop', 
           </>)}
         </Stack>
       </Container>
-      <Dialog alert initialFocus={keep} open={clearing} onOpenChange={setClearing} title="Clear all counts?" description={`The ${num(progress.counted)} counts typed so far go, and every product is to count again.`}
+      <Dialog alert initialFocus={keep} open={clearing} onOpenChange={setClearing} title="Clear all counts?" description={`${progress.counted === 1 ? 'The 1 count typed so far goes' : `The ${num(progress.counted)} counts typed so far go`}, and every product is to count again.`}
         footer={<>
           <Button ref={keep} variant="outline" onClick={() => setClearing(false)}>Keep them</Button>
           <Button destructive onClick={() => { setItems((now) => now.map((it) => ({ ...it, counted: null }))); setResult(null); setClearing(false); }}>Clear counts</Button>

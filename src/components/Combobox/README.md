@@ -2,7 +2,7 @@
 
 A text field with a list of options that narrows as you type: pick a country, an assignee, a project. Only listed options can be picked, unless `onCreate` lets people add one, or `freeText` makes the typed text the value and the options suggestions. For a short list (under about 10), a Select is simpler.
 
-**Also called:** autocomplete, autosuggest, typeahead.
+**Also called:** autocomplete, autosuggest, typeahead, multi select, tag picker.
 
 ```tsx
 import { Combobox } from "@diki-stwn/serupa-ds";

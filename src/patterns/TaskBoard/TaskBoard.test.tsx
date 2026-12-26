@@ -215,3 +215,21 @@ describe('TaskBoard: Gemini, 24 December (2)', () => {
     });
   });
 });
+
+describe('Patterns/Task board: saves that answer out of order (bug hunt r3)', () => {
+  test('a first move whose save fails after a second move of the same card was saved leaves the card where the saved move put it', async () => {
+    let fail!: (e: Error) => void;
+    const saves = [new Promise((_, no) => { fail = no; }), Promise.resolve()];
+    const screen = await render(<TaskBoard columns={board()} onMove={() => saves.shift()} />);
+    await screen.getByRole('button', { name: 'Move Bravo to…' }).click();
+    await screen.getByRole('menuitem', { name: 'Done' }).click();
+    await expect.poll(shown).toEqual(['To do: Alpha', 'Doing: Charlie', 'Done: Bravo']);
+    await screen.getByRole('button', { name: 'Move Bravo to…' }).click();
+    await screen.getByRole('menuitem', { name: 'Doing' }).click();
+    await expect.poll(shown).toEqual(['To do: Alpha', 'Doing: Charlie, Bravo', 'Done: ']);
+    await expect.poll(() => saves.length).toBe(0);
+    fail(new Error('timeout'));
+    await expect.poll(() => toasted('Couldn’t move “Bravo”')).toBe(true);
+    expect(shown()).toEqual(['To do: Alpha', 'Doing: Charlie, Bravo', 'Done: ']);
+  });
+});

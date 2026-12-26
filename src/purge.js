@@ -3,7 +3,9 @@
 //   // vite.config.js
 //   import { serupaPurge } from "@diki-stwn/serupa-ds/purge";
 //   export default { plugins: [react(), serupaPurge()] };
-//   // postcss.config.js (Next.js, webpack, or CSS that @imports bundle.css)
+//   // postcss.config.mjs with Next.js, which takes a plugin by its name only
+//   export default { plugins: ["@diki-stwn/serupa-ds/purge"] };   // or ["@diki-stwn/serupa-ds/purge", { components: true }]
+//   // postcss.config.mjs (webpack, or CSS that @imports bundle.css)
 //   import { serupaPurgePostcss } from "@diki-stwn/serupa-ds/purge";
 //   export default { plugins: [serupaPurgePostcss()] };
 // It trims Serupa's own stylesheets only (bundle.css, utilities.css and components.css), the
@@ -13,19 +15,28 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { fileURLToPath } from 'node:url';
 import { purge, usedClasses, unusedComponentClasses } from '../bin/serupa-purge.mjs';
 
-const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-const OURS = ['bundle.css', 'utilities.css', 'components.css'].map((f) => path.join(DIST, f));
-const real = (f) => { try { return fs.realpathSync(f); } catch { return path.resolve(f); } };
-const ours = new Set(OURS.map(real));
+const OURS = ['bundle.css', 'utilities.css', 'components.css'];
 
-/** Whether a file (an id, with any ?query) is one of this package's stylesheets. */
-const isSerupa = (file) => !!file && ours.has(real(file.split('?')[0]));
+/** The dist folder a stylesheet (an id, with any ?query) comes from when it is one of this package's, or null. Found
+ *  from the stylesheet, not from this file: Next.js runs its PostCSS config from a copy in .next/, so this file's own
+ *  address says nothing about where the package is. */
+const dists = new Map();
+function serupaDist(file) {
+  const at = file && file.split('?')[0];
+  if (!at || !OURS.includes(path.basename(at))) return null;
+  const dir = path.dirname(path.resolve(at));
+  if (!dists.has(dir)) {
+    let name = '';
+    try { name = JSON.parse(fs.readFileSync(path.join(dir, '..', 'package.json'), 'utf8')).name; } catch { /* no package around it */ }
+    dists.set(dir, name === '@diki-stwn/serupa-ds' && fs.existsSync(path.join(dir, 'components.json')) ? dir : null);
+  }
+  return dists.get(dir);
+}
 
 // The classes the sources use and the component classes to drop, read once per build.
-function scan(options, root) {
+function scan(options, root, dist) {
   const content = (options.content || ['src', 'index.html', 'app', 'pages', 'components']).map((c) => path.resolve(root, c));
   // Each looked at once: whether it is there, and whether it is a folder (for PostCSS's dependency messages).
   const kind = new Map(content.map((c) => [c, fs.statSync(c, { throwIfNoEntry: false })]));
@@ -33,7 +44,7 @@ function scan(options, root) {
   const missing = sources.filter((c) => !kind.get(c));
   if (missing.length) throw new Error(`@diki-stwn/serupa-ds/purge: no such file or folder: ${missing.join(', ')}`);
   if (!sources.length) throw new Error(`@diki-stwn/serupa-ds/purge: found none of src/, index.html, app/, pages/ or components/ in ${root}. Name your sources with the content option.`);
-  const manifest = JSON.parse(fs.readFileSync(path.join(DIST, 'components.json'), 'utf8'));
+  const manifest = JSON.parse(fs.readFileSync(path.join(dist, 'components.json'), 'utf8'));
   const keep = (options.keep || []).map((k) => (k.startsWith('@') ? `@${path.resolve(root, k.slice(1))}` : k));
   const used = usedClasses(sources, [...keep, ...manifest.runtimeUtilities]);
   return { sources, folders: new Set(sources.filter((c) => kind.get(c).isDirectory())), used, drop: options.components ? unusedComponentClasses(manifest, used) : new Set() };
@@ -49,8 +60,9 @@ export function serupaPurge(options = {}) {
     configResolved(config) { root = config.root; },
     buildStart() { found = null; },
     transform(code, id) {
-      if (!isSerupa(id)) return null;
-      found ||= scan(options, root);
+      const dist = serupaDist(id);
+      if (!dist) return null;
+      found ||= scan(options, root, dist);
       return { code: purge(code, found.used, found.drop) + '\n', map: null };
     },
   };
@@ -63,9 +75,9 @@ export function serupaPurgePostcss(options = {}) {
   return {
     postcssPlugin: 'serupa-purge',
     Once(css, { result, postcss }) {
-      const nodes = css.nodes.filter((n) => isSerupa(n.source && n.source.input && n.source.input.file));
+      const nodes = css.nodes.filter((n) => serupaDist(n.source?.input?.file));
       if (!nodes.length) return;
-      const found = scan(options, root);
+      const found = scan(options, root, serupaDist(nodes[0].source.input.file));
       // Rebuilt when a source changes, under a watcher that reads PostCSS's dependency messages.
       for (const s of found.sources) {
         result.messages.push(found.folders.has(s)
@@ -81,3 +93,9 @@ export function serupaPurgePostcss(options = {}) {
   };
 }
 serupaPurgePostcss.postcss = true;
+
+// A tool that takes a PostCSS plugin by name (Next.js) imports or requires this file and calls what it gets: the
+// default export, and for require() the export named "module.exports", which still carries the two by name.
+serupaPurgePostcss.serupaPurge = serupaPurge;
+serupaPurgePostcss.serupaPurgePostcss = serupaPurgePostcss;
+export { serupaPurgePostcss as default, serupaPurgePostcss as 'module.exports' };

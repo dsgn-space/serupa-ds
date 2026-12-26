@@ -159,7 +159,7 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                   </Field>
                 </div>
                 <p id="order-count" role="status" className="m-0 text-sm text-fg-secondary">
-                  {found.length === orders.length ? `${n(orders.length)} orders` : `${n(found.length)} of ${n(orders.length)} orders`}
+                  {found.length === orders.length ? `${n(orders.length)} ${orders.length === 1 ? 'order' : 'orders'}` : `${n(found.length)} of ${n(orders.length)} ${orders.length === 1 ? 'order' : 'orders'}`}
                 </p>
                 {!found.length ? (
                   <EmptyNoResults query={q.trim()} title={(text) => (text ? `No orders match “${text}”` : 'No orders match this filter')}

@@ -54,7 +54,8 @@ export interface MultiStepFormProps {
   failed?: boolean | undefined;
   /** Opens on the confirmation, as after sending. Needs every answer in `initial`. */
   sent?: boolean | undefined;
-  /** Sends the application. A rejected promise keeps the review and says it wasn't sent. */
+  /** Sends the application, as the review showed it: an answer a later one made moot is sent empty. A rejected promise
+      keeps the review and says it wasn't sent. */
   onSubmit?: ((answers: Application) => unknown) | undefined;
   /** Whether the app can reach its server. Left out, it follows the browser; false shows “You’re offline” at the top of
       the page, with what still works. */
@@ -129,7 +130,11 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
   const send = () => {
     setBusy(true);
     setFailed(false);
-    Promise.resolve().then(() => onSubmit?.(a))
+    // What the review showed: an answer a later one made moot (a registration number for a sole trader, a card
+    // address once the cards go to the business) is sent empty, as it was never asked.
+    const shown: Application = { ...a, registration: a.type === 'company' ? a.registration : '',
+      ...(a.sameAddress ? { cardLine1: '', cardLine2: '', cardCity: '', cardPostcode: '', cardCountry: '' } : {}) };
+    Promise.resolve().then(() => onSubmit?.(shown))
       .then(() => setSent(true), () => setFailed(true))
       .finally(() => setBusy(false));
   };

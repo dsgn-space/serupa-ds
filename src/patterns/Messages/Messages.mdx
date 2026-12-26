@@ -37,8 +37,8 @@ A message that can't be sent:
 
 ## What stays your app's job
 
-- **Sending.** `onSend` gets the conversation and the text: return its promise, and reject it when the message can't be sent.
-- **New messages while the page is open.** Pass new `conversations` as they arrive, and say the new one with `announce`, with the sender's name: "Ana Lima: Could you look at the forms?". Don't move focus for it.
+- **Sending.** `onSend` gets the conversation and the text: return its promise, and reject it when the message can't be sent. The message shows from the moment it's sent; once `conversations` holds your copy of it (`own`, the same text), that's the one shown.
+- **New messages while the page is open.** Pass new `conversations` as they arrive: they show at once, keeping the open conversation, what's being typed and the messages on their way, and say the new one with `announce`, with the sender's name: "Ana Lima: Could you look at the forms?". Don't move focus for it.
 - **Marking read on the server.** `onOpen` is called with the conversation's id as it opens.
 - **Older messages.** Pass Chat's `hasOlder` and `onLoadOlder` when a conversation is longer than you load at once.
 - **Who someone is.** Link the name in the heading to the person's profile.

@@ -117,10 +117,28 @@ describe('JobApplication (bug hunt, 19 December)', () => {
     const screen = await render(<JobApplication onApply={vi.fn()} />);
     await fill(screen);
     await screen.getByRole('button', { name: 'Add a link' }).click();
+    await expect.element(screen.getByRole('textbox', { name: 'Web address' })).toHaveFocus();   // the new row takes focus before anything is typed
     await userEvent.keyboard('not-a-url');
     await screen.getByRole('button', { name: 'Send application' }).click();
-    await expect.poll(() => document.querySelector('[data-component="error-summary"] a')?.getAttribute('href')).toBe('#job-link-0');
+    await expect.poll(() => active().textContent).toMatch(/^There is \S+ problem/);   // the summary is up, as in the links test above
+    await expect.element(screen.getByRole('link', { name: /^Enter link 1 as a full address/ })).toHaveAttribute('href', '#job-link-0');
     await screen.getByRole('button', { name: 'Remove Link 1' }).click();
     await expect.poll(() => document.querySelector('[data-component="error-summary"] a')?.getAttribute('href') ?? null).not.toBe('#job-link--1');
+  });
+});
+
+describe('JobApplication (bug hunt r4)', () => {
+  test('an email changed while the application is being sent: the answer names the address it was sent with', async () => {
+    let done!: () => void;
+    const onApply = vi.fn((_a: JobApplicationAnswers) => new Promise<void>((r) => { done = r; }));
+    const screen = await render(<JobApplication onApply={onApply} />);
+    await fill(screen);
+    await screen.getByRole('button', { name: 'Send application' }).click();
+    await expect.poll(() => onApply.mock.calls.length).toBe(1);
+    await screen.getByRole('textbox', { name: /^Email/ }).fill('typo@example.com');
+    done();
+    await expect.poll(() => active().textContent).toBe('Application sent');
+    expect(onApply.mock.calls[0]![0].email).toBe('ana@example.com');
+    expect(document.body.textContent).toContain('We’ve sent a copy to ana@example.com.');
   });
 });

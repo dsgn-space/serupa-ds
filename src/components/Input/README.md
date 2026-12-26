@@ -5,26 +5,29 @@ A single-line text field: a native `<input>` in a box that can hold icons. Three
 **Also called:** text input, text field.
 
 ```jsx
-import { Input, InputAction } from '@diki-stwn/serupa-ds';
+import { Input, InputAction, useCopyToClipboard } from '@diki-stwn/serupa-ds';
 
 <label htmlFor="name">Name</label>
 <Input id="name" placeholder="Dana Kim" />
 
 <Input aria-label="Search projects" startIcon="search" type="search" />
-<Input size="lg" type="email" endIcon="mail" value={email} onChange={(e) => setEmail(e.target.value)} />
+<Input aria-label="Email" size="lg" type="email" endIcon="mail" value={email} onChange={(e) => setEmail(e.target.value)} />
 
 // invalid: say what's wrong in text, linked to the field
+<label htmlFor="email">Email</label>
 <Input id="email" invalid aria-describedby="email-error" />
 <p id="email-error">Enter an email address like name@example.com.</p>
 
 // a count at the end of the field: "12 / 30"
+<label htmlFor="title">Title</label>
 <Input id="title" maxLength={30} showCount />
 
 // buttons inside the box, at the end: a text action, or an icon action named by its label
 <Input aria-label="Coupon code" value={code} onChange={(e) => setCode(e.target.value)}
   actions={<InputAction label="Apply" onClick={() => apply(code)} />} />
+// const { copy } = useCopyToClipboard();   // copies, and tells screen readers it did
 <Input aria-label="Invite link" readOnly value={link}
-  actions={<InputAction icon="content_copy" label="Copy invite link" onClick={() => navigator.clipboard.writeText(link)} />} />
+  actions={<InputAction icon="content_copy" label="Copy invite link" onClick={() => copy(link)} />} />
 ```
 
 ## When to use

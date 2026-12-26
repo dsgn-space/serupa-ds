@@ -17,7 +17,7 @@ import { Select, Field } from '@diki-stwn/serupa-ds';
 
 // labels, disabled options and groups
 <Select aria-label="Time zone" startIcon="schedule" options={[
-  { label: "Europe", options: [{ value: "Europe/London", label: "London (GMT+1)" }, { value: "Europe/Paris", label: "Paris (GMT+2)" }] },
+  { label: "Europe", options: [{ value: "Europe/London", label: "London" }, { value: "Europe/Paris", label: "Paris" }] },
   { value: "UTC", label: "UTC", disabled: true },
 ]} />
 

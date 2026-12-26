@@ -140,10 +140,11 @@ export const MultiStep: Story = {
 
 function DraftStatus() {
   const form = useForm();
+  const send = React.useRef<HTMLButtonElement>(null);
   return <div className="flex items-center gap-3">
-    <Button type="submit">Send application</Button>
+    <Button ref={send} type="submit">Send application</Button>
     <SaveStatus status={form.draftSavedAt ? 'saved' : 'idle'} savedAt={form.draftSavedAt ?? undefined} />
-    {form.draftRestored ? <Button type="button" variant="ghost" onClick={form.discardDraft}>Start again</Button> : null}
+    {form.draftRestored ? <Button type="button" variant="ghost" onClick={() => { form.discardDraft(); send.current?.focus(); }}>Start again</Button> : null}
   </div>;
 }
 /** Saved as a draft in the browser as people type, and filled back in when they come back. "Start again" forgets it. */

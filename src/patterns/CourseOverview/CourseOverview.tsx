@@ -88,7 +88,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
   const p = courseProgress(modules, done);
   const [open, setOpen] = React.useState<string[]>(p.nextModule ? [p.nextModule] : []);
   const total = <Duration value={modules.flatMap((m) => m.lessons).reduce((a, l) => a + l.minutes, 0)} unit="minute" />;
-  const lessonsWords = (d: number, t: number) => `${num(d)} of ${num(t)} lessons`;
+  const lessonsWords = (d: number, t: number) => `${num(d)} of ${num(t)} ${t === 1 ? 'lesson' : 'lessons'}`;
 
   const mark = (id: string, on: boolean) => {
     const next = on ? [...done, id] : done.filter((d) => d !== id);

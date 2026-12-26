@@ -89,8 +89,9 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
   const factor = minor ? 10 ** minorDigits(formatOptions.currency!) : 1;
   // Out as whole minor units for every currency, yen (no minor digits) too: a typed 2.5 is 3, as the field shows (GR154).
   const out = (n: number) => (minor ? Math.round(n * factor) : n);
-  // NaN (Number() of an empty answer) and Infinity (a division by zero) are no number, as null is.
-  const major = (n: number | null | undefined) => (n == null || !Number.isFinite(n) ? null : factor === 1 ? n : n / factor);
+  // NaN (Number() of an empty answer) and Infinity (a division by zero) are no number, as null is. A number as text
+  // ("9", as a Form's draft gives an answer back) is that number.
+  const major = (v: unknown) => { const n = typeof v === 'string' && v.trim() ? Number(v) : v; return typeof n !== 'number' || !Number.isFinite(n) ? null : factor === 1 ? n : n / factor; };
   // A percent's value is the fraction (0.15 shows 15%), so without a step it moves one percent, not 100% (GR175).
   const rawStep = Number(props.step), rawLarge = Number(props.largeStep);
   const step = Number.isFinite(rawStep) && rawStep > 0 ? rawStep / factor : formatOptions?.style === 'percent' ? 0.01 : 1;

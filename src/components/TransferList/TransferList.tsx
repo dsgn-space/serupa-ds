@@ -75,7 +75,9 @@ function TransferListRender({ ref, ...given }: TransferListProps & React.RefAttr
   const { options, value: valueIn, defaultValue, onValueChange, name, form, disabled, invalid, availableLabel, chosenLabel, className, autoFocus } = props;
   const nameRef = useNameCheck('TransferList', NAME_HOW.group);
   const sds = useSettings(words), locale = useLocale();
-  const known = (vs: readonly string[] | undefined) => (vs || []).filter((v, i, a) => a.indexOf(v) === i && options.some((o) => o.value === v));
+  // By value, once per render: with thousands of options, a search of the options for each value took seconds.
+  const byValue = new Map(options.map((o) => [o.value, o] as const));
+  const known = (vs: readonly string[] | undefined) => [...new Set(vs)].filter((v) => byValue.has(v));
   const [held, setOwn, controlled] = useControllable<readonly string[]>(valueIn, known(defaultValue), 'TransferList', 'value');
   // Only the values the options still hold: options can change under an uncontrolled list too.
   const chosen = known(held);
@@ -90,15 +92,16 @@ function TransferListRender({ ref, ...given }: TransferListProps & React.RefAttr
   const readOnly = !!props.readOnly && !off, required = !!props.required;
   const marked = !!invalid || missing;
 
-  const left = options.filter((o) => !chosen.includes(o.value));
-  const right = chosen.map((v) => options.find((o) => o.value === v) as TransferListOption);
+  const isChosen = new Set(chosen);
+  const left = options.filter((o) => !isChosen.has(o.value));
+  const right = chosen.map((v) => byValue.get(v) as TransferListOption);
   const names = { left: availableLabel || sds.labels.transferAvailable, right: chosenLabel || sds.labels.transferChosen };
   // A checked box whose option the app moved to the other list (a controlled value) is forgotten, so it isn't still
   // checked when it comes back.
-  const keep = (list: TransferListOption[], checked: string[]) => checked.filter((v) => list.some((o) => o.value === v));
+  const keep = (list: TransferListOption[], checked: string[]) => { const there = new Set(list.map((o) => o.value)); return checked.filter((v) => there.has(v)); };
   if (keep(left, checkedLeft).length !== checkedLeft.length) setCheckedLeft(keep(left, checkedLeft));
   if (keep(right, checkedRight).length !== checkedRight.length) setCheckedRight(keep(right, checkedRight));
-  const moveable = (list: TransferListOption[], checked: string[]) => list.filter((o) => !o.disabled && checked.includes(o.value));
+  const moveable = (list: TransferListOption[], checked: string[]) => { const on = new Set(checked); return list.filter((o) => !o.disabled && on.has(o.value)); };
 
   // The checked set a press last moved: a second press before React draws the move finds the same set and moves
   // nothing more (each check makes a new one, and a move empties it).
@@ -109,7 +112,8 @@ function TransferListRender({ ref, ...given }: TransferListProps & React.RefAttr
     if (!moving.length || off || readOnly || spent.current === from) return;
     spent.current = from;
     const vs = moving.map((o) => o.value);
-    const next = to === 'right' ? [...chosen, ...vs] : chosen.filter((v) => !vs.includes(v));
+    const gone = new Set(vs);
+    const next = to === 'right' ? [...chosen, ...vs] : chosen.filter((v) => !gone.has(v));
     if (!controlled) setOwn(next);
     if (onValueChange) onValueChange(next);
     (to === 'right' ? setCheckedLeft : setCheckedRight)([]);
@@ -130,7 +134,7 @@ function TransferListRender({ ref, ...given }: TransferListProps & React.RefAttr
       <div className="srp-transfer-list__side">
         <p id={titleId} className="srp-transfer-list__title">{names[which]} <span className="srp-transfer-list__count">({displayNumber(list.length, locale)})</span></p>
         {list.length ? (
-          <CheckboxGroup className="srp-transfer-list__options" aria-labelledby={titleId} size="sm" value={checked.filter((v) => list.some((o) => o.value === v))}
+          <CheckboxGroup className="srp-transfer-list__options" aria-labelledby={titleId} size="sm" value={keep(list, checked)}
             onValueChange={(v) => setChecked(v.map(String))} invalid={marked} aria-errormessage={marked ? props['aria-errormessage'] : undefined} disabled={off} readOnly={readOnly}>
             {list.length > 1 ? <Checkbox selectAll>{sds.labels.transferAll}</Checkbox> : null}
             {list.map(boxOf)}

@@ -54,7 +54,7 @@ describe('LoadMore', () => {
     held.shift()!();
     await expect.poll(() => region().textContent, { timeout: 3000 }).toBe('10 more loaded. Showing 20 of 30.');
     expect(document.activeElement).toBe(button('lm'));
-    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard(' ');   // Space presses it as Enter does
     await expect.poll(() => held.length).toBe(1);
     held.shift()!();
     await expect.poll(() => para('lm', 'You’ve reached the end') !== null, { timeout: 3000 }).toBe(true);

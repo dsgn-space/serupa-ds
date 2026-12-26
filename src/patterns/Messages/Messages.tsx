@@ -101,12 +101,31 @@ function useWide() { return React.useSyncExternalStore(subscribe, () => matchMed
 export function Messages({ conversations: start = demo, defaultOpen, onOpen, onSend, loading = false, loadFailed = false, onRetry, online }: MessagesProps) {
   const locale = useLocale(undefined);
   const wide = useWide();
-  const [list, setList] = React.useState<readonly Conversation[]>(() => (defaultOpen ? start.map((c) => (c.id === defaultOpen ? { ...c, unread: 0 } : c)) : start));
-  // The conversations the app passes once loading ends replace the empty list it passed while loading.
-  const [wasLoading, setWasLoading] = React.useState(loading);
-  if (wasLoading !== loading) { setWasLoading(loading); if (!loading) setList(start); }
   const [picked, setPicked] = React.useState<string | undefined>(defaultOpen);
   const [showing, setShowing] = React.useState(!!defaultOpen);
+  // What's shown is the app's conversations, as they come, with what happened here on top: the messages sent from
+  // here, and the conversations read here. A message sent here shows until the app's copy of it (yours, the same
+  // text, after the messages the conversation had when it was sent) arrives; one on its way or not sent stays here.
+  const [mine, setMine] = React.useState<Readonly<Record<string, readonly { m: DirectMessage; after: number }[]>>>({});
+  // Read here, with the unread count the app had then: the open one is read, and one read earlier stays read until
+  // the app counts it again.
+  const [read, setRead] = React.useState<Readonly<Record<string, number | undefined>>>({});
+  const list = start.map((c): Conversation => {
+    const unread = c.id === picked || (c.id in read && read[c.id] === c.unread) ? 0 : c.unread;
+    const own = mine[c.id];
+    if (!own?.length) return unread === c.unread ? c : { ...c, unread };
+    const used = new Set<number>();
+    const extra = own.filter(({ m, after }) => {
+      if (m.status) return true;
+      const i = c.messages.findIndex((x, n) => n >= after && !used.has(n) && x.own && x.text === m.text);
+      if (i < 0) return true;
+      used.add(i);
+      return false;
+    }).map((o) => o.m);
+    // Oldest first, as the app's are: a reply that came after a message sent here shows after it.
+    const messages = extra.length ? [...c.messages, ...extra].sort((a, b) => Date.parse(a.at) - Date.parse(b.at)) : c.messages;
+    return { ...c, unread, messages };
+  });
   const open = list.find((c) => c.id === picked);
   const heading = React.useRef<HTMLHeadingElement>(null);
   const focus = React.useRef<string | null>(null);
@@ -124,7 +143,7 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
   const choose = (c: Conversation) => (e: React.MouseEvent) => {
     e.preventDefault();
     setPicked(c.id);
-    if (c.unread) setList((now) => now.map((x) => (x.id === c.id ? { ...x, unread: 0 } : x)));
+    if (picked) { const was = picked; setRead((now) => ({ ...now, [was]: start.find((x) => x.id === was)?.unread })); }
     onOpen?.(c.id);
     setShowing(true);
     focus.current = 'thread';
@@ -132,7 +151,7 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
   const back = () => { setShowing(false); focus.current = open?.id ?? null; };
 
   const patch = (cid: string, mid: string, change: Partial<DirectMessage>) =>
-    setList((now) => now.map((c) => (c.id === cid ? { ...c, messages: c.messages.map((m) => (m.id === mid ? { ...m, ...change } : m)) } : c)));
+    setMine((now) => ({ ...now, [cid]: (now[cid] ?? []).map((o) => (o.m.id === mid ? { ...o, m: { ...o.m, ...change } } : o)) }));
   const deliver = (cid: string, mid: string, text: string) => {
     if (sending.current.has(mid)) return;   // a second click on Try again while it's on its way
     sending.current.add(mid);
@@ -146,7 +165,8 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
     if (!open || !text.trim()) return;
     const mid = `sent-${++made.current}`;
     const m: DirectMessage = { id: mid, own: true, text, at: new Date().toISOString(), status: 'sending' };
-    setList((now) => now.map((c) => (c.id === open.id ? { ...c, messages: [...c.messages, m] } : c)));
+    const after = start.find((c) => c.id === open.id)?.messages.length ?? 0;
+    setMine((now) => ({ ...now, [open.id]: [...(now[open.id] ?? []), { m, after }] }));
     deliver(open.id, mid, text);
   };
 

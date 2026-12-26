@@ -72,4 +72,13 @@ describe('Patterns/Leaderboard', () => {
     expect(document.querySelector('main table')).toBeNull();
     expect(document.querySelector('main')!.textContent).not.toMatch(/\b0 people/);
   });
+
+  test('one player, with one point, is one person with one point', async () => {
+    const screen = await render(<Leaderboard players={[p('ana', 1)]} me="nobody" />);
+    expect(norm(document.querySelector('main')!.textContent)).toContain('1 person taking part.');
+    await screen.unmount();
+    const mine = await render(<Leaderboard players={[p('ana', 1)]} me="ana" />);
+    expect(norm(document.querySelector('main')!.textContent)).toContain('with 1 point.');
+    await mine.unmount();
+  });
 });

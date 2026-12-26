@@ -28,7 +28,7 @@ A time with someone, picked by day and then by time, with your details and a con
 - **What's missing is said next to its field** when you press Book, and focus goes to the first. Book with no day or time says what to choose and puts focus on the calendar or the times (3.3.1).
 - **The appointment is summed up as a description list** beside the form: what, with whom, when and where, filled in as you choose (1.3.1).
 - **Book books only once the server says so.** A time taken meanwhile says so next to the button and keeps everything (3.3.1, 4.1.3).
-- **Once booked, the form gives way to a confirmation** whose heading takes focus and says when (2.4.3, 4.1.3).
+- **Once booked, the form gives way to a confirmation** whose heading takes focus and says when. "Book another time" brings the form back, with focus on its first heading (2.4.3, 4.1.3).
 - **While the times load**, set `loading`: one placeholder, named "Loading times". **A load that fails says so**: set `loadFailed` and pass `onRetry`.
 - **A skip link** first, into main, as on every page.
 
@@ -36,7 +36,7 @@ A time with someone, picked by day and then by time, with your details and a con
 
 ## What stays your app's job
 
-- **Booking.** `onBook` gets the day as "yyyy-mm-dd", the time as "HH:mm", and the details: return its promise, and reject it when the time was taken. Then load the times again, so it shows as taken.
+- **Booking.** `onBook` gets the day as "yyyy-mm-dd", the time as "HH:mm", and the details: return its promise, and reject it when the time was taken. Then load the times again, so it shows as taken and is no longer chosen: Book asks for another time.
 - **Time zones.** Times are shown as given: send them in the place's own zone, and say which when the reader may be elsewhere.
 - **Today.** Pass `today` as the visitor's date, so days before it are closed.
 - **Changing or canceling**, from the link in the email that `onBook` sends.

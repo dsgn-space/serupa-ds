@@ -185,14 +185,17 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
     e.preventDefault();
     if (!fail(mappingProblems(mapping, headers))) go('check');
   };
+  const importing = React.useRef(false);   // a second press before the button shows it's busy imports nothing
   const save = (e: React.FormEvent) => {
     e.preventDefault();
+    if (importing.current) return;
     if (bad.length && !skip && fail([{ field: 'import-skip', message: `Fix the ${plural(bad.length, 'row', 'rows')} with problems in the file and choose it again, or skip them` }])) return;
+    importing.current = true;
     setBusy(true);
     setFailed(false);
     Promise.resolve().then(() => onImport?.(good.map((r) => r.row)))
       .then(() => { setResult({ added: good.length - updates, updated: updates, skipped: bad.length }); go('done'); }, () => setFailed(true))
-      .finally(() => setBusy(false));
+      .finally(() => { importing.current = false; setBusy(false); });
   };
   const again = () => { setFile(undefined); setFiles([]); setSkip(false); setResult(null); go('upload', 'forward'); };
   const columns = [{ value: '-1', label: 'Not in the file' }, ...headers.map((h, i) => ({ value: String(i), label: h || `Column ${i + 1}` }))];
@@ -218,7 +221,8 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
                 {summary}
                 <form noValidate onSubmit={(e) => { void read(e); }} className="flex flex-col gap-4">
                   <Field label="Customer file" error={error('import-file')}>
-                    <FileUpload id="import-file" accept=".csv,text/csv" maxSize={5 * 1024 * 1024} hint="CSV, up to 5 MB" files={files} onFilesChange={setFiles} />
+                    <FileUpload id="import-file" accept=".csv,text/csv" maxSize={5 * 1024 * 1024} hint="CSV, up to 5 MB" files={files}
+                      onFilesChange={(f) => { setFiles(f); if (!f.length) setFile(undefined); }} />
                   </Field>
                   <Button type="submit" className="self-start">Continue</Button>
                 </form>
@@ -280,7 +284,8 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
                   {failed ? <Alert tone="danger" title="Couldn’t import">Nothing was saved. Check your connection and try again.</Alert> : null}
                   <div className="flex flex-wrap gap-3">
                     <Button type="submit" loading={busy} disabled={!good.length}>{failed ? 'Try again' : `Import ${plural(good.length, 'customer', 'customers')}`}</Button>
-                    <Button variant="secondary" onClick={() => go('match')}>Back</Button>
+                    {/* Not while the rows are saving: they're saved with these matches, so there's no going back to change them. */}
+                    <Button variant="secondary" disabled={busy} onClick={() => go('match')}>Back</Button>
                   </div>
                 </form>
               </>

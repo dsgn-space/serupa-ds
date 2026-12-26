@@ -125,17 +125,22 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
   const locale = useLocale();
   const base = React.useId();
   const heading = React.useRef<HTMLHeadingElement>(null);
-  const [hidden, setHidden] = React.useState<ReadonlySet<string>>(() => new Set());
+  // The items taken out while their Undo is up, as they were then.
+  const [hidden, setHidden] = React.useState<ReadonlyMap<string, CartItem>>(() => new Map());
   const [code, setCode] = React.useState('');
   const [coupon, setCoupon] = React.useState<{ code: string; amount: number } | null>(null);
   const [couponError, setCouponError] = React.useState<string | null>(null);
   const [applying, setApplying] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const money = (value: number) => formatNumber(value, locale, { format: 'currency', currency });
-  const shown = items.filter((i) => !hidden.has(i.id));
+  // An item the app changed since (added to the cart again, so its quantity is new) is back.
+  const changed = (was: CartItem, now: CartItem | undefined) => !!now && (now.quantity !== was.quantity || now.price !== was.price);
+  const shown = items.filter((i) => { const was = hidden.get(i.id); return !was || changed(was, i); });
   const subtotal = shown.reduce((sum, i) => sum + i.price * i.quantity, 0);
   const discount = coupon ? Math.min(coupon.amount, subtotal) : 0;
-  const tax = taxRate ? Math.round((subtotal - discount) * taxRate * 100) / 100 : 0;
+  // To the currency's smallest amount it's shown in (fils for dinars, none for yen), not always to cents.
+  const unit = 10 ** ((formatNumber(0, 'en-US', { format: 'currency', currency, currencyDisplay: 'code' }).split('.')[1] ?? '').length);
+  const tax = taxRate ? Math.round((subtotal - discount) * taxRate * unit) / unit : 0;
   const total = subtotal - discount + tax;
 
   // A new total is said once it settles, not at first and not for each step of a quantity held down. The total a
@@ -153,19 +158,25 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
   const nameOf = (id: string) => document.getElementById(`${base}-${id}`);
   // The removals whose Undo is still up, by item: Check out removes them for good first, so the order leaves them out.
   const pending = React.useRef(new Map<string, string>());
-  const latestCheckout = React.useRef(onCheckout);
-  // every render: keeps the app's latest onCheckout, which Check out calls after the removals have rendered.
-  React.useEffect(() => { latestCheckout.current = onCheckout; });
+  const latestCheckout = React.useRef(onCheckout), latestItems = React.useRef(items);
+  // every render: keeps the app's latest onCheckout and items, for Check out (after the removals render) and a commit.
+  React.useEffect(() => { latestCheckout.current = onCheckout; latestItems.current = items; });
+  const unhide = (id: string) => setHidden((h) => { const n = new Map(h); n.delete(id); return n; });
   const remove = (item: CartItem) => {
     const at = shown.indexOf(item), next = shown[at + 1] || shown[at - 1];
-    setHidden((h) => new Set(h).add(item.id));
+    setHidden((h) => new Map(h).set(item.id, item));
     // After the list renders without it: the next item's name, or the heading when the cart is empty.
     requestAnimationFrame(() => { (next ? nameOf(next.id) : heading.current)?.focus(); });
     pending.current.set(item.id, toast.undo({
       title: l.removed(item.name),
-      // Gone for good: the app drops it, so it's no longer hidden here, and the same product added again shows.
-      commit: () => { pending.current.delete(item.id); onRemove(item.id); setHidden((h) => { const n = new Set(h); n.delete(item.id); return n; }); },
-      onUndo: () => { pending.current.delete(item.id); setHidden((h) => { const n = new Set(h); n.delete(item.id); return n; }); requestAnimationFrame(() => nameOf(item.id)?.focus()); },
+      // Gone for good: the app drops it, so it's no longer hidden here, and the same product added again shows. One
+      // added again while its Undo was up isn't removed: it's in the cart as the app has it now.
+      commit: () => {
+        pending.current.delete(item.id);
+        if (!changed(item, latestItems.current.find((i) => i.id === item.id))) onRemove(item.id);
+        unhide(item.id);
+      },
+      onUndo: () => { pending.current.delete(item.id); unhide(item.id); requestAnimationFrame(() => nameOf(item.id)?.focus()); },
     }));
   };
   // One coupon check at a time: a second Enter before the first answers (before applying has drawn) sends nothing.
@@ -177,11 +188,13 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
     setApplying(true); setCouponError(null);
     try {
       setCoupon({ code: typed, amount: await onApplyCoupon(typed) });
-      setCode('');
+      // Emptied only if it still holds the code that was checked: one typed meanwhile is the next to apply.
+      setCode((now) => (now.trim() === typed ? '' : now));
     } catch (e) {
       setCouponError(e instanceof Error ? e.message : String(e));
     } finally { checking.current = false; setApplying(false); }
   };
+  // Returned to the Button, which takes no second press until it settles: one checkout, however fast the presses.
   const checkout = async () => {
     setBusy(true);
     try {
@@ -240,7 +253,7 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
           {taxRate ? <DescriptionItem term={l.tax(formatNumber(taxRate, locale, { format: 'percent', maximumFractionDigits: 2 }))}>{money(tax)}</DescriptionItem> : null}
           <DescriptionItem term={l.total} emphasis>{money(total)}</DescriptionItem>
         </DescriptionList>
-        <Button className="w-full" loading={busy} onClick={() => void checkout()}>{l.checkout}</Button>
+        <Button className="w-full" loading={busy} onClick={checkout}>{l.checkout}</Button>
       </> : (
         <div className="flex flex-col items-start gap-2"><p className="m-0">{l.empty}</p><Link href={continueHref}>{l.continueShopping}</Link></div>
       )}

@@ -40,8 +40,8 @@ export function edits(a: string, b: string, most: number): number {
   return d[a.length]![b.length]!;
 }
 
-// How well one typed word matches a word: 3 the same, 2 the start of it, 1 a slip away (one for a word of 4 to 7
-// letters, two from 8), 0 not at all. Short words must match as typed.
+// How well one typed word matches a word: 3 the same, 2 the start of it, 1 a slip away from it or from its start (one
+// for a word of 4 to 7 letters, two from 8), 0 not at all. Short words must match as typed.
 function wordScore(typed: string, word: string): number {
   if (word === typed) return 3;
   if (word.startsWith(typed)) return 2;
@@ -49,7 +49,7 @@ function wordScore(typed: string, word: string): number {
   if (CJK.test(typed)) return word.includes(typed) ? 1 : 0;
   if (typed.length < 4) return 0;
   const most = typed.length >= 8 ? 2 : 1;
-  return edits(typed, word.slice(0, typed.length + most), most) <= most || edits(typed, word, most) <= most ? 1 : 0;
+  return [0, most].some((more) => edits(typed, word.slice(0, typed.length + more), most) <= most) || edits(typed, word, most) <= most ? 1 : 0;
 }
 
 // As CommandPalette scores the whole query: 5 the label, 4 its start, 3 a word in it, 2 inside it, 1.5 a keyword (a

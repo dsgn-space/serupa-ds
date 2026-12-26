@@ -14,6 +14,7 @@ import { Textarea, IconButton, Button } from '@diki-stwn/serupa-ds';
 <Textarea aria-label="Reply" autoResize rows={2} maxRows={8} value={reply} onChange={(e) => setReply(e.target.value)} />
 
 // a count under the box, at its end: "32 / 280" (in a Field, on the hint's row)
+<label htmlFor="bio">Bio</label>
 <Textarea id="bio" maxLength={280} showCount />
 
 // a comment box: Attach and Send in a row under the text, inside the box
@@ -21,6 +22,7 @@ import { Textarea, IconButton, Button } from '@diki-stwn/serupa-ds';
   actions={<><IconButton icon="attach_file" label="Attach a file" size="sm" variant="ghost" /><Button size="sm" type="submit">Comment</Button></>} />
 
 // invalid: say what's wrong in text, linked to the field
+<label htmlFor="desc">Description</label>
 <Textarea id="desc" invalid aria-describedby="desc-error" />
 <p id="desc-error">Write at least 20 characters.</p>
 ```

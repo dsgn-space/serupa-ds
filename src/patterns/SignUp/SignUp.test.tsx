@@ -229,3 +229,14 @@ describe('SignUp: one request at a time', () => {
     expect(onResend).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('SignUp (bug hunt r3 s2)', () => {
+  test('a password holding the email\'s name part is turned down when the email has a space before it (autofill, a paste)', async () => {
+    const onSubmit = vi.fn(() => Promise.resolve());
+    const screen = await render(<SignUp onSubmit={onSubmit} initial={{ name: 'Ana Lima', email: ' ana@example.com', password: 'ana-and-the-sea', terms: true }} />);
+    expect(rules()).toContain('Not your email address or its name part, not yet');
+    await screen.getByRole('button', { name: 'Create account' }).click();
+    await expect.poll(() => active().textContent || '').toMatch(/^There is a problem.*Choose a password/);
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+});

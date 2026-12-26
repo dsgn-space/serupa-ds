@@ -286,3 +286,47 @@ describe('TeamMembers (bug hunt, 24 December)', () => {
     });
   });
 });
+
+describe('hunt r4 s5', () => {
+  test('HUNT a role changed elsewhere after one changed here shows the new role from members', async () => {
+    const base = [
+      { id: 'u1', name: 'Ana Lima', email: 'ana@example.com', role: 'owner' as const, you: true },
+      { id: 'u3', name: 'Chen Wei', email: 'chen@example.com', role: 'member' as const },
+    ];
+    const screen = await render(<TeamMembers members={base} />);
+    await screen.getByRole('combobox', { name: 'Role for Chen Wei' }).selectOptions('admin');
+    // The app stores it, then another admin makes Chen a viewer, and the list loads again.
+    await screen.rerender(<TeamMembers members={[base[0]!, { ...base[1]!, role: 'admin' }]} />);
+    await screen.rerender(<TeamMembers members={[base[0]!, { ...base[1]!, role: 'viewer' }]} />);
+    await expect.element(screen.getByRole('combobox', { name: 'Role for Chen Wei' })).toHaveValue('viewer');
+  });
+
+  test('HUNT a member removed for good and added back later shows in the list again', async () => {
+    const onRemove = vi.fn();
+    const base = [
+      { id: 'u1', name: 'Ana Lima', email: 'ana@example.com', role: 'owner' as const, you: true },
+      { id: 'u3', name: 'Chen Wei', email: 'chen@example.com', role: 'member' as const },
+    ];
+    const screen = await render(<TeamMembers members={base} onRemove={onRemove} />);
+    await screen.getByRole('button', { name: 'Remove Chen Wei' }).click();
+    await page.elementLocator(toastOf('Removed Chen Wei')).getByRole('button', { name: 'Dismiss' }).click();
+    await expect.poll(() => onRemove.mock.calls).toEqual([['u3']]);
+    await screen.rerender(<TeamMembers members={[base[0]!]} onRemove={onRemove} />);
+    // Chen joins again (the same account, so the same id).
+    await screen.rerender(<TeamMembers members={base} onRemove={onRemove} />);
+    await expect.element(screen.getByRole('heading', { level: 2, name: digits('Members (2)') })).toBeInTheDocument();
+    await expect.element(screen.getByRole('button', { name: 'Remove Chen Wei' })).toBeInTheDocument();
+  });
+});
+
+test('a role changed here, stored, then changed back elsewhere shows the role members has now', async () => {
+  const base = [
+    { id: 'u1', name: 'Ana Lima', email: 'ana@example.com', role: 'owner' as const, you: true },
+    { id: 'u3', name: 'Chen Wei', email: 'chen@example.com', role: 'member' as const },
+  ];
+  const screen = await render(<TeamMembers members={base} />);
+  await screen.getByRole('combobox', { name: 'Role for Chen Wei' }).selectOptions('admin');
+  await screen.rerender(<TeamMembers members={[base[0]!, { ...base[1]!, role: 'admin' }]} />);
+  await screen.rerender(<TeamMembers members={[base[0]!, { ...base[1]!, role: 'member' }]} />);
+  await expect.element(screen.getByRole('combobox', { name: 'Role for Chen Wei' })).toHaveValue('member');
+});

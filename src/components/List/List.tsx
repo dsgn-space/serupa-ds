@@ -26,7 +26,7 @@ export interface ListProps extends React.HTMLAttributes<HTMLUListElement> {
   as?: 'ul' | 'ol' | undefined;
   /** Its rows are loading (or reloading): sets aria-busy on the list. Pair it with ListLoadingItems. Default: false. */
   loading?: boolean | undefined;
-  /** 'multiple': each row gets a checkbox, and the list becomes a grid with one Tab stop: Space picks the focused row,
+  /** 'multiple': each row gets a checkbox, and the list becomes a grid (a <div> of rows, as a <ul> can't be one) with one Tab stop: Space picks the focused row,
    *  Shift with an arrow or a click picks a run of rows, Ctrl or Cmd+A picks them all. 'single': a press or Space picks
    *  one row. Give each ListItem a value, and the list an aria-label. Default: 'none'. */
   selectionMode?: 'none' | 'single' | 'multiple' | undefined;
@@ -167,7 +167,8 @@ function ListRender({ ref, ...props }: ListProps & React.RefAttributes<HTMLUList
   const theirs = { key: rest.onKeyDown, click: rest.onClick, focus: rest.onFocus };
   const ctx: Pick | null = mode ? { mode, has: (v) => picked.includes(v) } : null;
   // role="list": Safari drops list semantics from a <ul>/<ol> styled list-style: none, so VoiceOver stops saying "list, 6 items" (FU1).
-  const Tag = props.as === 'ol' ? 'ol' : 'ul';
+  // With selectionMode it's a grid of rows, which a <ul> and its <li>s may not be: <div>s then.
+  const Tag = (mode ? 'div' : props.as === 'ol' ? 'ol' : 'ul') as 'ul';   // typed as the <ul> its props are for
   const attrs = {
     ...rest,
     'data-component': 'list', role: rest.role ?? (mode ? 'grid' : 'list'), 'aria-busy': rest['aria-busy'] ?? (props.loading || undefined),
@@ -221,9 +222,10 @@ function ListItemBaseRender({ ref, ...props }: ListItemProps<React.ElementType> 
   }
   const interactive = props.href != null || !!props.as || !!props.onClick;
   // In a List with selectionMode: a grid row named by its title, with a cell for the checkbox, the main area and the actions.
+  const Li = (pick ? 'div' : 'li') as 'li';   // a row in a grid, which an <li> may not be
   const row = pick ? { role: 'row', 'data-list-value': value, 'aria-selected': on, 'aria-disabled': props.disabled || undefined, 'aria-labelledby': titleId } : null;
   return (
-    <li {...rest} {...row} ref={ref} className={cn('srp-list__item', interactive && 'srp-list__item--interactive', pick && !interactive && 'srp-list__item--pickable', (props.selected || on) && 'srp-list__item--selected', props.disabled && 'srp-list__item--disabled', props.className)} data-selected={(props.selected || on) ? '' : undefined} data-disabled={props.disabled ? '' : undefined}>
+    <Li {...rest} {...row} ref={ref} className={cn('srp-list__item', interactive && 'srp-list__item--interactive', pick && !interactive && 'srp-list__item--pickable', (props.selected || on) && 'srp-list__item--selected', props.disabled && 'srp-list__item--disabled', props.className)} data-selected={(props.selected || on) ? '' : undefined} data-disabled={props.disabled ? '' : undefined}>
       {pick && pick.mode === 'multiple' ? (
         <span role="gridcell" className="srp-list__select">
           <Checkbox tabIndex={-1} aria-labelledby={titleId} checked={on} disabled={props.disabled} onChange={noop} />
@@ -231,7 +233,7 @@ function ListItemBaseRender({ ref, ...props }: ListItemProps<React.ElementType> 
       ) : null}
       {pick && interactive ? <span role="gridcell" className="srp-list__cell">{main}</span> : main}
       {props.trailing != null ? <span className="srp-list__trailing" role={pick ? 'gridcell' : undefined}>{props.trailing}</span> : null}
-    </li>
+    </Li>
   );
 }
 
@@ -300,14 +302,15 @@ export function ListLoadingItems(props: ListLoadingItemsProps): React.ReactEleme
   const sds = useSettings();
   const label = props.label == null ? sds.labels.loading : props.label;
   const waiting = !useSkeletonShown(label);
+  const Li = (React.useContext(PickContext) ? 'div' : 'li') as 'li';   // in a selectable List's grid, no <li>
   const out: React.ReactNode[] = [];
   for (let r = 0; r < rows; r++) out.push(
-    <li key={r} className="srp-list__item srp-list__loading">
+    <Li key={r} className="srp-list__item srp-list__loading">
       <div className="srp-list__main srp-list__main--static">
         {lead ? <span className={'srp-list__leading srp-list__leading--' + lead}><SkeletonArt shape="circle" waiting={waiting} /></span> : null}
         <span className="srp-list__text"><SkeletonArt lines={props.showDescription ? 2 : 1} waiting={waiting} /></span>
       </div>
-    </li>,
+    </Li>,
   );
   return <>{out}</>;
 }

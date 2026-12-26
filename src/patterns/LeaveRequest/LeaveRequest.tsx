@@ -135,6 +135,9 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
   const [requests, setRequests] = React.useState(first);
   // The kind radios' name is this form's own, so two leave requests on a page don't share one group.
   const kindName = React.useId();
+  // So are the ids the calendar, the lists and the sections point to.
+  const uid = React.useId();
+  const ids = { problem: `${uid}-problem`, dates: `${uid}-dates`, holidays: `${uid}-holidays`, balance: `${uid}-balance`, mine: `${uid}-mine` };
   // What the app passes once loading ends replaces what was there, which was empty or the demo.
   const [wasLoading, setWasLoading] = React.useState(loading);
   if (wasLoading !== loading) { setWasLoading(loading); if (!loading) { setRequests(first); } }
@@ -144,6 +147,8 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
   const [asked, setAsked] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const inFlight = React.useRef(false);
+  // Whether the dates or the note changed while a request was sending: those are the next request, and stay.
+  const edited = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
   const calendar = React.useRef<HTMLDivElement>(null);
   const list = React.useRef<HTMLUListElement>(null);
@@ -172,15 +177,17 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
     const draft: LeaveDraft = { kind, ...range, days, note: note.trim() };
     if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
     inFlight.current = true;
+    edited.current = false;
     setBusy(true);
     void Promise.resolve().then(() => onSubmit?.(draft)).then(() => {
       setRequests((rs) => [{ id: `new-${draft.start}-${rs.length}`, kind, start: draft.start, end: draft.end, days, status: 'waiting' }, ...rs]);
-      setRange(null);
-      setNote('');
+      // Cleared only where it still holds what was sent: dates or a note for the next request are kept.
+      setRange((now) => (now && now.start === draft.start && now.end === draft.end ? null : now));
+      setNote((now) => (now.trim() === draft.note ? '' : now));
       setAsked(false);
       toast({ title: `Leave requested: ${dayWords(locale, draft.start, draft.end)}`, description: 'Your manager will approve or decline it.', tone: 'success' });
-      // The form is cleared, so focus goes to the new request.
-      requestAnimationFrame(() => list.current?.querySelector<HTMLElement>('li')?.focus());
+      // The form is cleared, so focus goes to the new request; one changed meanwhile keeps focus where it is.
+      if (!edited.current) requestAnimationFrame(() => list.current?.querySelector<HTMLElement>('li')?.focus());
     }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
@@ -206,29 +213,29 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
                         {KINDS.map((k) => <Radio key={k.value} value={k.value} description={k.hint}>{k.label}</Radio>)}
                       </RadioGroup>
                     </Field>
-                    <section aria-labelledby="dates" className="flex flex-col gap-4">
-                      <h2 id="dates" className={h2}>Dates</h2>
+                    <section aria-labelledby={ids.dates} className="flex flex-col gap-4">
+                      <h2 id={ids.dates} className={h2}>Dates</h2>
                       <p className="m-0 text-sm text-fg-secondary">Choose your first day away, then your last. Weekends and holidays are struck through and aren’t counted.</p>
-                      <RangeCalendar ref={calendar} aria-labelledby="dates" aria-describedby={shownProblem ? 'leave-problem' : undefined} months={2}
+                      <RangeCalendar ref={calendar} aria-labelledby={ids.dates} aria-describedby={shownProblem ? ids.problem : undefined} months={2}
                         month={month} onMonthChange={setMonth} min={today} isDateDisabled={closed} value={range}
-                        onValueChange={(_, { iso }) => { setFailed(false); setRange(iso); }} />
+                        onValueChange={(_, { iso }) => { edited.current = true; setFailed(false); setRange(iso); }} />
                       {range ? (
                         <p className="m-0 font-semibold">
                           {formatNumber(days, locale)} working {days === 1 ? 'day' : 'days'}{inside.length ? <span className="font-normal">, without {inside.map((h) => `${h.name} (${dayWords(locale, h.date)})`).join(', ')}</span> : null}
                         </p>
                       ) : null}
-                      {shownProblem ? <Alert id="leave-problem" tone="danger">{shownProblem}</Alert> : null}
+                      {shownProblem ? <Alert id={ids.problem} tone="danger">{shownProblem}</Alert> : null}
                       {inView.length ? (
                         <div className="flex flex-col gap-1">
-                          <h3 id="holidays" className="m-0 text-base font-semibold">Holidays</h3>
-                          <ul aria-labelledby="holidays" className="m-0 flex flex-col gap-1 ps-5">
+                          <h3 id={ids.holidays} className="m-0 text-base font-semibold">Holidays</h3>
+                          <ul aria-labelledby={ids.holidays} className="m-0 flex flex-col gap-1 ps-5">
                             {inView.map((h) => <li key={h.date}><time dateTime={h.date}>{dayWords(locale, h.date, undefined, true)}</time>: {h.name}</li>)}
                           </ul>
                         </div>
                       ) : null}
                     </section>
                     <Field label="Note for your manager" optional>
-                      <Textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} />
+                      <Textarea rows={3} value={note} onChange={(e) => { edited.current = true; setNote(e.target.value); }} />
                     </Field>
                     <div className="flex flex-col items-start gap-3">
                       {failed ? <Alert tone="danger">Couldn’t send the request. Try again.</Alert> : null}
@@ -237,8 +244,8 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
                   </div>
                   <div className="flex flex-col gap-6">
                     <Card>
-                      <section aria-labelledby="balance" className="flex flex-col gap-4">
-                        <h2 id="balance" className={h2}>Annual leave</h2>
+                      <section aria-labelledby={ids.balance} className="flex flex-col gap-4">
+                        <h2 id={ids.balance} className={h2}>Annual leave</h2>
                         <DescriptionList layout="split">
                           <DescriptionItem term="You have">{count(balance)}</DescriptionItem>
                           <DescriptionItem term="Waiting for approval">{count(waiting)}</DescriptionItem>
@@ -246,10 +253,10 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
                         </DescriptionList>
                       </section>
                     </Card>
-                    <section aria-labelledby="mine" className="flex flex-col gap-4">
-                      <h2 id="mine" className={h2}>Your requests</h2>
+                    <section aria-labelledby={ids.mine} className="flex flex-col gap-4">
+                      <h2 id={ids.mine} className={h2}>Your requests</h2>
                       {requests.length ? (
-                        <ul role="list" ref={list} aria-labelledby="mine" className="m-0 flex list-none flex-col gap-2 p-0">
+                        <ul role="list" ref={list} aria-labelledby={ids.mine} className="m-0 flex list-none flex-col gap-2 p-0">
                           {requests.map((r) => (
                             <li key={r.id} tabIndex={-1} className="flex flex-col gap-1 rounded-md border border-separator p-3">
                               <span className="flex flex-wrap items-center justify-between gap-2">

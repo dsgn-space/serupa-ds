@@ -19,7 +19,7 @@ import { TimeZonePicker } from "@diki-stwn/serupa-ds";
 
 ## When not to use
 
-- To show a time in the reader's own zone: the browser already knows it. Format the time with their zone, and only ask when they want another.
+- To show a time in the reader's own zone: the browser already knows it. Write it with [FormattedDate](../FormattedDate/README.md), and only ask when they want another.
 - A short, fixed list of offices: a [Select](../Select/README.md) with their names says more than a list of cities.
 
 ## Usage
@@ -27,7 +27,7 @@ import { TimeZonePicker } from "@diki-stwn/serupa-ds";
 - Put it in a [Field](../Field/README.md) with a label, or give it `aria-label`. It's a [Combobox](../Combobox/README.md), so its other props (`size`, `clearable`, `disabled`, `readOnly`, `name`, `invalid`…) work the same. `readOnly` keeps it focusable and read out with `aria-readonly`, and a form still sends the zone, while typing and presses neither open the list nor change it.
 - The value is an IANA name ("America/New_York"), which `Intl.DateTimeFormat`'s `timeZone`, `Temporal` and most servers take. Store that, not the offset: the offset changes with daylight saving time.
 - The reader's own zone comes first, marked "Your time zone", so most people pick it without typing. The rest run from the furthest behind UTC to the furthest ahead, then by city.
-- Each option shows its offset at the moment: in March, New York is UTC−05:00 before the 9th and UTC−04:00 after. Set `at` to show the offsets on another date, such as the meeting's.
+- Each option shows its offset at the moment: New York is UTC−05:00 in winter and UTC−04:00 in summer. Set `at` to show the offsets on another date, such as the meeting's.
 - `zones` limits the list to the zones you pass. They're listed as every list is: the reader's own zone first, if it's one of them, then by UTC offset and city.
 - The whole list (about 420 zones, each with its name in the locale) is made when the field is first focused, pointed at or opened, not when the page renders, so a page with several pickers loads as fast as one with none. Until then it knows only its value's zone and the reader's own.
 - Typing finds a city ("jakarta"), a zone's name in the reader's language ("Waktu Indonesia"), the IANA name ("argentina") or an offset ("+7", "07:00", "utc-5", "−3:30").

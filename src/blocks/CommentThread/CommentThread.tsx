@@ -186,7 +186,8 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
     setError(false); setFailed(null);
     const body = reply.trim(), out = onReply(body, { mentions: people ? mentionsIn(body, people) : [] });
     setBusy(thenable(out));
-    settle(out, () => { setReply(''); announce(l.posted); }, () => { setFailed('post'); announce(l.postFailed); });
+    // Only the words it sent: what was typed in the box while it posted stays there.
+    settle(out, () => { setReply((now) => { const t = now.trimStart(); return t.startsWith(body) ? t.slice(body.length).trimStart() : now; }); announce(l.posted); }, () => { setFailed('post'); announce(l.postFailed); });
     if (thenable(out)) out.then(() => setBusy(false), () => setBusy(false));
   };
   const startEdit = (c: ThreadComment) => { setEditing(c.id); setDraft(c.body); setEditError(false); setFailed(null); focus(byId(`${id}${c.id}-edit`)); };
@@ -203,7 +204,10 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
     // Busy until the save settles, as posting is: a second click doesn't send it twice.
     const body = draft.trim(), out = onEdit(c.id, body, { mentions: people ? mentionsIn(body, people) : [] });
     if (thenable(out)) setSaving(c.id);
-    settle(out, () => { stopEdit(c.id); announce(l.saved); }, () => { if (editingRef.current === c.id) { setFailed('save'); announce(l.saveFailed); } });
+    // A save that fails after another comment's edit has opened has no form to show under: a toast says so instead.
+    settle(out, () => { stopEdit(c.id); announce(l.saved); }, () => {
+      if (editingRef.current === c.id) { setFailed('save'); announce(l.saveFailed); } else toast({ title: l.saveFailed, tone: 'danger' });
+    });
     const done = () => setSaving((s) => (s === c.id ? null : s));
     if (thenable(out)) out.then(done, done);
   };

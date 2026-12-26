@@ -299,6 +299,7 @@ describe('Kanban', () => {
       const height = handle('Alpha').element().closest('li')!.getBoundingClientRect().height;
       const { x, y } = lift(b.x + 40 - h0.x - 4, b.y + 10 - h0.y - 4);
       await frames();
+      await expect.poll(() => [...list.children].find((c) => !(c as HTMLElement).dataset.key)?.getAttribute('aria-hidden')).toBe('true');   // React may draw the move a little later (WebKit)
       const slot = [...list.children].find((c) => !(c as HTMLElement).dataset.key) as HTMLElement | undefined;
       const got = [slot ? css(slot).borderTopStyle : 'none', slot ? Math.round(slot.getBoundingClientRect().height) : 0, css(target).borderTopColor];
       window.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: 7, clientX: x, clientY: y }));
@@ -516,5 +517,46 @@ describe('Kanban: the 19 December audit', () => {
     await expect.poll(names).toEqual(['To do: bc', 'Doing: ad', 'Done: ']);
     expect(moves.map((m) => m.to)).toEqual([{ column: 'doing', index: 0 }]);
     await userEvent.keyboard('{Escape}');
+  });
+});
+
+describe('Kanban: the docs site review', () => {
+  test('no cards on a board wider than its frame: the board is the Tab stop, so a keyboard can scroll it (axe scrollable-region-focusable)', async () => {
+    const { default: axe } = await import('axe-core');
+    const empty = START().map((c) => ({ ...c, items: [] }));
+    const screen = await render(<div style={{ width: '320px' }}><Kanban id="ek" aria-label="Sprint" columns={empty} getKey={(x: T) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={() => {}} /></div>);
+    const board = document.getElementById('ek')!;
+    expect(board.scrollWidth).toBeGreaterThan(board.clientWidth);
+    const r = await axe.run(screen.container, { runOnly: ['scrollable-region-focusable'] });
+    expect([r.violations.map((v) => v.id), board.tabIndex]).toEqual([[], 0]);
+    await screen.rerender(<div style={{ width: '320px' }}><Kanban id="ek" aria-label="Sprint" columns={START()} getKey={(x: T) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={() => {}} /></div>);
+    expect(board.getAttribute('tabindex')).toBeNull();   // with cards, their handles are the stops
+  });
+});
+
+describe('Kanban: the columns change while a card is held (bug hunt r3)', () => {
+  test('a column taken away before the one a card is held over (another user): the card stays over that column and drops there', async () => {
+    const moves: KanbanMove<T>[] = [];
+    const board = (cols: KanbanColumn<T>[]) => <Kanban aria-label="Sprint" columns={cols} getKey={(x) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={(_, m) => moves.push(m)} />;
+    const { rerender } = await render(board([...START(), { id: 'archive', title: 'Archive', items: [] }]));
+    await userEvent.click(handle('Delta'));
+    await userEvent.keyboard('{ArrowRight}');
+    await said('Delta, Done, position 1 of 1.');
+    await rerender(board([START()[1]!, START()[2]!, { id: 'archive', title: 'Archive', items: [] }]));
+    expect(names()).toEqual(['Doing: ', 'Done: d', 'Archive: ']);
+    await userEvent.keyboard(' ');
+    expect(moves.map((m) => m.to.column)).toEqual(['done']);
+  });
+  test('the column a card is held over taken away: the card goes back to its own place, and dropping it moves nothing', async () => {
+    const moves: KanbanMove<T>[] = [];
+    const board = (cols: KanbanColumn<T>[]) => <Kanban aria-label="Sprint" columns={cols} getKey={(x) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={(_, m) => moves.push(m)} />;
+    const { rerender } = await render(board(START()));
+    await userEvent.click(handle('Delta'));
+    await userEvent.keyboard('{ArrowRight}');
+    await said('Delta, Done, position 1 of 1.');
+    await rerender(board([START()[0]!, START()[1]!, { id: 'archive', title: 'Archive', items: [] }]));
+    expect(names()).toEqual(['To do: abc', 'Doing: d', 'Archive: ']);
+    await userEvent.keyboard(' ');
+    expect(moves).toEqual([]);
   });
 });

@@ -54,9 +54,15 @@ export async function writeHostFiles(outDir, { base = '/', siteUrl = '', root, d
   const absolute = (p) => url + at(p);
   const index = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
 
+  // The text's font, asked for before the stylesheet that names it: without it, text drawn first in the fallback font
+  // took other lines and the page jumped as the font came.
+  const assets = path.join(outDir, 'assets');
+  const font = fs.existsSync(assets) ? fs.readdirSync(assets).find((f) => /^InterVariable-latin-(?!ext)[\w-]+\.woff2$/.test(f)) : undefined;
+
   /** index.html with this title and description, and the tags that go with them. */
   const page = (title, description, p, { noindex = false, body = '', language = 'en', also = /** @type {[string, string][]} */ ([]) } = {}) => {
     const tags = [
+      ...(font ? [`<link rel="preload" href="${at(`/assets/${font}`)}" as="font" type="font/woff2" crossorigin />`] : []),
       `<meta property="og:type" content="website" />`,
       `<meta property="og:site_name" content="Serupa" />`,
       `<meta property="og:title" content="${escape(title)}" />`,

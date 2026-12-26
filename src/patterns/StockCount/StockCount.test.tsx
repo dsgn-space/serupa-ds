@@ -127,4 +127,12 @@ describe('StockCount: a second press before the first send settles sends nothing
     await new Promise((r) => setTimeout(r, 50));
     expect(onSave).toHaveBeenCalledTimes(1);
   });
+
+  test('clearing a single count asks about one count', async () => {
+    const screen = await render(<StockCount items={[item('a', 3, 2), item('b', 1, null)]} />);
+    await screen.getByRole('menuitem', { name: 'Edit' }).click();
+    await screen.getByRole('menuitem', { name: 'Clear all counts…' }).click();
+    await expect.poll(() => screen.getByRole('alertdialog').element().textContent).toContain('The 1 count typed so far goes, and every product');
+    await screen.unmount();
+  });
 });

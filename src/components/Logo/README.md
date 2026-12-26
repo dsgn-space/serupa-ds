@@ -46,7 +46,7 @@ Drawn from the `Default` story.
 
 - **Role and name:** an `img` named by `alt`, the brand's name. With `alt=""` inside a named link, it's left out and the link carries the name.
 - **Keyboard:** none of its own: it isn't focusable. The link it sits in takes focus and shows its ring.
-- **Contrast:** the logo's own colors are the picture's. A dark version for dark themes keeps it readable there (WCAG 1.4.11 asks 3:1 for the parts needed to recognise it, though logotypes are exempt from 1.4.3).
+- **Contrast:** the logo's own colors are the picture's. A dark version for dark themes keeps it readable there (WCAG 1.4.11 asks 3:1 for the parts needed to recognize it, though logotypes are exempt from 1.4.3).
 - **What's still yours:** `alt`, the link's name, and versions that read on light and dark backgrounds.
 
 ## Props

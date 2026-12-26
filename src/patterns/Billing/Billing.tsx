@@ -15,6 +15,7 @@ import { Toaster, toast } from '../../components/Toast/Toast';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { useLocale } from '../../internal/provider';
+import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
@@ -204,9 +205,9 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
               <Heading level={2} size="lg" id="billing-usage">Usage</Heading>
               <Card className="flex flex-col gap-4">
                 <Meter label="Seats" showValue value={usage.seats.used} max={usage.seats.limit} high={usage.seats.limit * 0.8} optimum={0}
-                  formatValue={(v, _, max) => `${v} of ${max} seats${full(v, max)}`} />
+                  formatValue={(v, _, max) => `${formatNumber(v, locale)} of ${formatNumber(max, locale)} ${max === 1 ? 'seat' : 'seats'}${full(v, max)}`} />
                 <Meter label="Storage" showValue value={usage.storageGb.used} max={usage.storageGb.limit} high={usage.storageGb.limit * 0.8} optimum={0}
-                  formatValue={(v, _, max) => `${v} GB of ${max} GB${full(v, max)}`} />
+                  formatValue={(v, _, max) => `${formatNumber(v, locale)} GB of ${formatNumber(max, locale)} GB${full(v, max)}`} />
               </Card>
             </section>
 

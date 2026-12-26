@@ -43,7 +43,7 @@ Drawn from the `Search` story.
 ## Accessibility
 
 - **Role and name:** hidden from screen readers by default (`aria-hidden`), because the text beside it says the same thing. With `label`, it's `role="img"` with that name: use it only when the picture adds something the text doesn't.
-- **Keyboard:** not focusable (`focusable="false"`, also in old Edge).
+- **Keyboard:** not focusable.
 - **Contrast:** its outline or its light parts read 3:1 on the surface in every theme (`Illustration.test.tsx`), as WCAG 1.4.11 asks of a graphic. In forced colors it takes the system colors.
 - **What's still yours:** the title and description that say what happened, and the action that gets the person out.
 

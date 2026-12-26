@@ -2,6 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
+import { SerupaProvider } from '../../internal/provider';
 import { EventRegistration, icsFor, placesWords, registrationProblems, type EventDetails, type Registration } from './EventRegistration';
 
 const active = () => document.activeElement as HTMLElement;
@@ -125,4 +126,15 @@ describe('EventRegistration: Gemini, 24 December, AUD-003', () => {
     await expect.poll(() => document.body.textContent).toContain('Choose a ticket.');
     expect(onRegister).not.toHaveBeenCalled();
   });
+
+  test('with one place left, the count asks for one ticket', () => {
+    expect(registrationProblems({ ...good, count: 2 }, 1).count).toBe('Choose 1 ticket.');
+    expect(registrationProblems({ ...good, count: 9 }, 4).count).toBe('Choose from 1 to 4 tickets.');
+  });
+});
+
+test('in fa-IR, when the event is says the Gregorian day in Latin digits, as the calendar file does', async () => {
+  await render(<SerupaProvider locale="fa-IR"><EventRegistration event={event} /></SerupaProvider>);
+  const when = document.querySelector('time')!.textContent;
+  expect([when.includes('2026'), /[\u06f0-\u06f9\u0660-\u0669]/.test(when)]).toEqual([true, false]);
 });

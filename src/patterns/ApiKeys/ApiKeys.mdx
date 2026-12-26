@@ -40,6 +40,6 @@ The keys a workspace's scripts and tools use: what each may do, when it was last
 
 ## What stays your app's job
 
-- **Making the key.** `onCreate` gets the name, the access and the days until it stops working (or null). Make the key on your server, store only its hash, and return the secret: the page shows it once and keeps only its last four characters.
+- **Making the key.** `onCreate` gets the name, the access and the days until it stops working (or null). Make the key on your server, store only its hash, and return the secret: the page shows it once and keeps only its last four characters. Return `{ secret, id }` with your server's id for the key, so revoking it before `keys` lists it sends that id. Once `keys` lists the new key (by that id, or by its name and last four characters), it shows once.
 - **Revoking it.** `onRevoke` gets the key's id. Return its promise, so a failure keeps the key on the list and says so.
 - **What the access levels mean.** Change the two levels and their words to your API's own scopes, keeping each one's words about what it allows.

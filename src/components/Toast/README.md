@@ -24,7 +24,7 @@ toast({ id, title: "Saved", tone: "success" });
 toast.promise(save(), {
   loading: "Saving…",
   success: "Saved",
-  error: (e) => ({ title: "Couldn't save", description: String(e) }),
+  error: { title: "Couldn't save", description: "Check your connection and try again." },
 });
 
 toast.dismiss(id);   // or toast.dismiss() for all

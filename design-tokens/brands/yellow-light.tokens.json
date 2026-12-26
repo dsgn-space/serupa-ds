@@ -23,7 +23,7 @@
     "fg-on-accent": {
       "$type": "color",
       "$value": "{color.yellow-950}",
-      "$description": "Alias. Text on `accent`: white, and yellow-950 on yellow. On the bright brands (orange, amber, lime, green, emerald, teal, cyan, sky, pink) white is under 4.5:1, an accepted exception (Diki, 13 December 2026), as Apple's filled buttons do; with more contrast it passes.",
+      "$description": "Alias. Text on `accent`: white, and yellow-950 on yellow. On the bright brands (orange, amber, lime, green, emerald, teal, cyan, sky, pink) white is under 4.5:1, an accepted exception, as Apple's filled buttons do; with more contrast it passes.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--fg-on-accent"

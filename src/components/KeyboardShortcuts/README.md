@@ -74,7 +74,7 @@ Drawn from the `WithListedShortcuts` story.
 | Key | Does |
 | --- | --- |
 | <kbd>?</kbd> | Opens the list (`helpKeys`), unless **Single-key shortcuts** is off. |
-| <kbd>Tab</kbd> | Moves through the dialog: its close button. |
+| <kbd>Tab</kbd> | Moves through the dialog: its close button, then the **Single-key shortcuts** switch when one is set up. |
 | <kbd>Escape</kbd> | Closes it, and focus goes back to where it was. |
 
 ## useShortcut(keys, handler, options)

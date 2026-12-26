@@ -131,3 +131,12 @@ describe('Invoice: a second press before the first send settles sends nothing', 
     expect(onPay).toHaveBeenCalledTimes(1);
   });
 });
+
+test('in yen, Pay pays the whole-yen total the page shows (yen has no cents)', async () => {
+  expect(invoiceTotals([{ id: 'a', description: 'Workshop', quantity: 1, price: 1234 }], 0.11, 0)).toEqual({ subtotal: 1234, tax: 136, total: 1370 });
+  const onPay = vi.fn((_n: number) => Promise.resolve());
+  const screen = await render(<Invoice invoice={inv({ lines: [{ id: 'a', description: 'Workshop', quantity: 1, price: 1234 }], taxRate: 0.11 })} currency="JPY" today="2025-03-20" onPay={onPay} />);
+  await screen.getByRole('button', { name: /^Pay/ }).click();
+  await expect.poll(() => onPay.mock.calls.length).toBe(1);
+  expect(onPay).toHaveBeenCalledWith(1370);
+});

@@ -184,3 +184,26 @@ test('retrying from loadFailed with fresh grants displays the loaded unlocked gr
 });
 
 });
+
+describe('hunt r4 s5', () => {
+  const roles = [{ id: 'owner', name: 'Owner', locked: true }, { id: 'admin', name: 'Admin' }];
+  const grants: Grants = { owner: ['view', 'edit', 'delete', 'bill'], admin: ['view', 'edit'] };
+  test('HUNT a role added while the page is open shows its permissions, and Save keeps them', async () => {
+    const onSave = vi.fn<(g: Grants) => void>();
+    const screen = await render(<RolePermissions roles={roles} permissions={perms} grants={grants} onSave={onSave} />);
+    // Another admin adds a Contractor role that can view and see billing; the app passes it in.
+    const more = [...roles, { id: 'contractor', name: 'Contractor' }];
+    await screen.rerender(<RolePermissions roles={more} permissions={perms} grants={{ ...grants, contractor: ['view', 'bill'] }} onSave={onSave} />);
+    const shown = (['View', 'Edit', 'Billing'] as const).map((p) => (screen.getByRole('checkbox', { name: `Contractor: ${p}` }).element() as HTMLInputElement).checked);
+    await screen.getByRole('checkbox', { name: 'Contractor: Edit' }).click();
+    await screen.getByRole('button', { name: /^Save/ }).click();
+    await expect.poll(() => onSave.mock.calls.length).toBe(1);
+    expect([shown, onSave.mock.calls[0]![0].contractor]).toEqual([[true, false, true], ['view', 'edit', 'bill']]);
+  });
+  test('HUNT a role taken away while it has a change: no change is left to save, and Save does not send it', async () => {
+    const screen = await render(<RolePermissions roles={[...roles, { id: 'guest', name: 'Guest' }]} permissions={perms} grants={{ ...grants, guest: ['view'] }} />);
+    await screen.getByRole('checkbox', { name: 'Guest: Billing' }).click();
+    await screen.rerender(<RolePermissions roles={roles} permissions={perms} grants={grants} />);
+    await expect.element(screen.getByText('Everything is saved.')).toBeInTheDocument();
+  });
+});

@@ -77,8 +77,8 @@
  },
  "Avatar": {
   "added": null,
-  "changed": "17.0.0",
-  "api": "6552255453ed",
+  "changed": "21.0.0",
+  "api": "241ca7add3d1",
   "props": {},
   "known": [
    "alt",
@@ -217,8 +217,8 @@
  },
  "Calendar": {
   "added": null,
-  "changed": "17.0.0",
-  "api": "20a8de54e614",
+  "changed": "21.0.0",
+  "api": "44d93d7af14a",
   "props": {
    "inAWeek": "14.3.0",
    "label": "14.3.0",
@@ -248,8 +248,7 @@
    "previousLabel",
    "previousMonth",
    "value",
-   "weekStartsOn",
-   "year"
+   "weekStartsOn"
   ]
  },
  "Card": {
@@ -721,12 +720,14 @@
  },
  "DateField": {
   "added": "14.3.0",
-  "changed": "17.0.0",
-  "api": "46de3dd7d017",
+  "changed": "21.0.0",
+  "api": "e8cbd2a085db",
   "props": {
    "dateFieldError": "16.0.0",
    "monthInput": "16.0.0",
-   "required": "16.1.0"
+   "required": "16.1.0",
+   "dateFieldHint": "21.0.0",
+   "dateFieldPlaceholders": "21.0.0"
   },
   "known": [
    "autoComplete",
@@ -1079,9 +1080,31 @@
  },
  "FieldList": {
   "added": "17.0.0",
-  "changed": null,
-  "api": "a28b82ec37f1",
-  "props": {}
+  "changed": "21.0.0",
+  "api": "c4cc3f112efd",
+  "props": {
+   "addLabel": "21.0.0",
+   "children": "21.0.0",
+   "defaultValue": "21.0.0",
+   "disabled": "21.0.0",
+   "error": "21.0.0",
+   "errorFor": "21.0.0",
+   "errors": "21.0.0",
+   "fieldListLimit": "21.0.0",
+   "hint": "21.0.0",
+   "index": "21.0.0",
+   "itemLabel": "21.0.0",
+   "label": "21.0.0",
+   "max": "21.0.0",
+   "min": "21.0.0",
+   "name": "21.0.0",
+   "newItem": "21.0.0",
+   "onValueChange": "21.0.0",
+   "reorderable": "21.0.0",
+   "update": "21.0.0",
+   "value": "21.0.0"
+  },
+  "known": []
  },
  "FileUpload": {
   "added": null,
@@ -1422,12 +1445,13 @@
  },
  "Kanban": {
   "added": "14.3.0",
-  "changed": "14.7.0",
-  "api": "71a629a55145",
+  "changed": "21.0.0",
+  "api": "bac911d564ba",
   "props": {
    "busy": "14.6.0",
    "loadingLabel": "14.6.0",
-   "loading": "14.7.0"
+   "loading": "14.7.0",
+   "dragFrom": "21.0.0"
   },
   "known": [
    "column",
@@ -1532,8 +1556,8 @@
  },
  "List": {
   "added": null,
-  "changed": "19.0.0",
-  "api": "b3fdde5dbb3c",
+  "changed": "21.0.0",
+  "api": "8a44ee9f7ed2",
   "props": {
    "busy": "14.3.0",
    "label": "14.3.0",
@@ -2340,11 +2364,12 @@
  },
  "SortableList": {
   "added": "9.0.0",
-  "changed": "20.1.0",
-  "api": "34b2a83466f9",
+  "changed": "21.0.0",
+  "api": "bf77dd5a1b13",
   "props": {
    "orientation": "12.0.0",
-   "item": "20.1.0"
+   "item": "20.1.0",
+   "dragFrom": "21.0.0"
   },
   "known": [
    "disabled",
@@ -2933,11 +2958,12 @@
  },
  "TreeView": {
   "added": "9.3.0",
-  "changed": "17.0.0",
-  "api": "5ec9b05bcdcd",
+  "changed": "21.0.0",
+  "api": "f369a623481b",
   "props": {
    "cascade": "17.0.0",
-   "cascadeValue": "17.0.0"
+   "cascadeValue": "17.0.0",
+   "invalid": "21.0.0"
   },
   "known": [
    "children",

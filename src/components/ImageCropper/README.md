@@ -8,9 +8,11 @@ A picture in a frame of a fixed shape, which people move and zoom to choose the 
 import { Field, ImageCropper, cropImage, type CropArea } from "@diki-stwn/serupa-ds";
 
 const [area, setArea] = React.useState<CropArea | null>(null);
+// once per file: a new URL on every render would start the crop over each time
+const src = React.useMemo(() => URL.createObjectURL(file), [file]);
 
 <Field label="Profile photo" hint="Shown round, beside your name.">
-  <ImageCropper src={URL.createObjectURL(file)} shape="circle" onCropChange={setArea} />
+  <ImageCropper src={src} shape="circle" onCropChange={setArea} />
 </Field>
 
 // on Save: a 256px square PNG of the crop
@@ -44,7 +46,7 @@ Drawn from the `Playground` story.
 - `cropImage(src, area, { width, type, quality })` resolves to a Blob of the crop, `width` pixels wide (default: the crop's own width). A picture from another site needs CORS: give it `crossOrigin="anonymous"` here and in `cropImage`'s options, or crop on the server.
 - The picture always covers the frame, so a crop never has an empty edge, and zoom 1 is as far out as it goes.
 - To start from a crop saved before, give it as `defaultCrop` (or `crop` with `onCropChange`, controlled): the picture is moved and zoomed to show it.
-- A new `src` starts over: centered at `defaultZoom`. While it loads the zoom row waits; if it can't be loaded, the frame says so in a status, which a screen reader reads out, and the zoom row goes.
+- A new `src` starts over: centered at `defaultZoom`. Make a picked file's object URL once, not while rendering, and free it with `URL.revokeObjectURL` when you're done. While it loads the zoom row waits; if it can't be loaded, the frame says so in a status, which a screen reader reads out, and the zoom row goes.
 
 ### Do and don't
 

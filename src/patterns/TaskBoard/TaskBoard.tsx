@@ -110,10 +110,18 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
   const total = columns.reduce((n, c) => n + c.items.length, 0);
   const over = overLimit(columns, locale);
 
-  // A move shows at once and is saved after. One that can't be saved goes back, and says so.
+  // A move shows at once and is saved after. One that can't be saved goes back, and says so; unless the card has
+  // moved again since, when the later move is what the board shows (its save answers for it).
+  const moves = React.useRef(new Map<string, number>());
   const move = (next: KanbanColumn<BoardTask>[], m: KanbanMove<BoardTask>) => {
     setColumns(next);
+    const nth = (moves.current.get(m.item.id) ?? 0) + 1;
+    moves.current.set(m.item.id, nth);
     void Promise.resolve().then(() => onMove?.(m)).catch(() => {
+      if (moves.current.get(m.item.id) !== nth) {
+        toast({ title: `Couldn’t move “${m.item.title}”`, description: 'Its later move is kept.', tone: 'danger' });
+        return;
+      }
       setColumns((now) => putBack(now, m));
       const from = columns.find((c) => c.id === m.from.column)?.title ?? '';
       toast({ title: `Couldn’t move “${m.item.title}”`, description: `It’s back in ${from}. Try again.`, tone: 'danger' });

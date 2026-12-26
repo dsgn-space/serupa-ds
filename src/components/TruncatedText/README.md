@@ -32,7 +32,7 @@ import { TruncatedText } from "@diki-stwn/serupa-ds";
 - `lines` allows 2 to 6 lines before the cut, for a title that may take two lines but not three.
 - Keep it out of a `<p>`: the full text is drawn in an element of its own beside it, which a paragraph can't hold. Use `as="p"` to make it the paragraph.
 - Put what people need in order to tell rows apart at the start of the text, where the cut never reaches.
-- Names told apart by their ends, such as files ("report-2025.pdf", "report-2026.pdf"), ids and addresses, take `mode="middle"`: the start is cut and the last few characters stay, with the extension (up to 10 characters) and the 6 before it. (`Middle`)
+- Names told apart by their ends, such as files ("report-2025.pdf", "report-2026.pdf"), ids and addresses, take `mode="middle"`: the cut comes before the last few characters, which stay: the extension (up to 10 characters) and the 6 before it.
 
 ### Do and don't
 

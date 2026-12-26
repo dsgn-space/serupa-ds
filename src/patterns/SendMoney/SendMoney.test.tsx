@@ -99,3 +99,16 @@ describe('from the bug hunt of 19 December', () => {
     expect(document.body.textContent).not.toContain('We’ve emailed you a receipt');
   });
 });
+
+test('to rupiah, what arrives is whole rupiah, as it is shown (rupiah isn\'t paid in cents)', async () => {
+  expect(transferQuote(12.34, 15890, { rate: 0.005, min: 1 }, { from: 2, to: 0 }).receives).toBe(196083);
+  const onSend = vi.fn((_t: { receives: number }) => Promise.resolve());
+  const screen = await render(<SendMoney onSend={onSend} />);
+  await screen.getByRole('radio', { name: 'Dewi Lestari' }).click();
+  await screen.getByRole('spinbutton', { name: /^Amount in USD/ }).fill('12.34');
+  await screen.getByRole('button', { name: 'Review' }).click();
+  await expect.poll(() => active().textContent).toBe('Check and send');
+  await screen.getByRole('button', { name: /^Send / }).click();
+  await expect.poll(() => onSend.mock.calls.length).toBe(1);
+  expect(onSend.mock.calls[0]![0].receives).toBe(196083);
+});
