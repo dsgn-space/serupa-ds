@@ -267,6 +267,12 @@ const undrawn = routes.filter((r) => {
 }).map((r) => r.path);
 t(`each of the ${routes.length} addresses has its page drawn in its HTML, with its title`, !undrawn.length, `empty or without an h1: ${undrawn.slice(0, 8).join(', ')}`);
 
+// What a page logged as an error: its first line, and for a hydration mismatch the lines of React's diff after it
+// (+ the client's, - the server's), so a failure names the text that differed rather than React's generic message.
+const said = (text) => {
+  const [first, ...rest] = text.split('\n');
+  return /hydrat|didn't match/i.test(first) ? [first, ...rest.filter((l) => /^\s*[+-] /.test(l)).slice(0, 8).map((l) => l.trim())].join(' ') : first;
+};
 const b = await browser();
 // The site's own pages, which no .mdx gives it: the story, the themes side by side and the patterns as screens.
 const OWN = ['/about', '/themes', '/showcase'];
@@ -275,8 +281,8 @@ const workers = await Promise.all(Array.from({ length: PAGES }, async () => {
   const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   const errors = [];
-  page.on('pageerror', (e) => errors.push(String(e).split('\n')[0]));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().split('\n')[0]); });
+  page.on('pageerror', (e) => errors.push(said(String(e))));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(said(m.text())); });
   return { context, page, errors };
 }));
 
@@ -628,7 +634,7 @@ t('/health: the numbers are drawn with the page', !/Loading the health numbers/.
   const context = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   const errors = [];
-  page.on('pageerror', (e) => errors.push(String(e).split('\n')[0]));
+  page.on('pageerror', (e) => errors.push(said(String(e))));
   await openUrl(page, base + '/components/datagrid'); await ready(page, true);
   await page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
   const hidden = await page.evaluate(() => ({ side: document.querySelectorAll('.site-side *').length, drawer: document.querySelectorAll('.site-browse dialog a').length, search: document.querySelectorAll('.srp-command-palette [role=option]').length }));
@@ -820,8 +826,8 @@ if (!only || only.has('Accordion')) {
   const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', locale: 'ar-EG' });
   const page = await context.newPage();
   const errors = [], packs = [];
-  page.on('pageerror', (e) => errors.push(String(e).split('\n')[0]));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().split('\n')[0]); });
+  page.on('pageerror', (e) => errors.push(said(String(e))));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(said(m.text())); });
   page.on('request', (r) => { const m = /\/assets\/((?:id|ja|ar|de|zh)-[^/]*\.js)$/.exec(r.url()); if (m) packs.push(m[1]); });
   const awake = () => page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
   const stage = page.locator('#article .site-demo__stage').first();
@@ -870,8 +876,8 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
   const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   const errors = [];
-  page.on('pageerror', (e) => errors.push(String(e).split('\n')[0]));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().split('\n')[0]); });
+  page.on('pageerror', (e) => errors.push(said(String(e))));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(said(m.text())); });
   await openUrl(page, `${base}/${id}/components`); await ready(page, false);
   const index = await page.evaluate(() => ({ lang: document.documentElement.lang, dir: getComputedStyle(document.documentElement).direction, card: getComputedStyle(document.querySelector('.site-card .srp-card__description')).direction, h1: document.querySelector('main h1')?.textContent, title: document.title }));
   t(`/${id}/components is in its language and reads its way, its cards' English left to right`, index.lang === id && index.dir === direction && index.card === 'ltr' && index.h1 === section && index.title === titles.get(`/${id}/components`), JSON.stringify(index));
@@ -916,8 +922,8 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
   const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', locale: 'ja-JP' });
   const page = await context.newPage();
   const errors = [];
-  page.on('pageerror', (e) => errors.push(String(e).split('\n')[0]));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().split('\n')[0]); });
+  page.on('pageerror', (e) => errors.push(said(String(e))));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(said(m.text())); });
   const at = () => new URL(page.url()).pathname + new URL(page.url()).hash;
   /** Picks a language in the top bar and waits for its address. */
   const pick = async (name, to) => {

@@ -90,14 +90,17 @@ function judge(list: Animation[], when: 'mount' | 'interaction', reduced: boolea
   const breach = (rule: Rule, a: Animation, why: string) => { if (note(rule, key(a))) out.push(`${label(a)}: ${why}`); };
   for (const a of list) {
     const props = animated(a);
+    // Driven by a scroll timeline (a table's pinned edge where scroll-state queries are missing): it follows the scroll
+    // position, so it never restarts from the top and nothing moves while the page is still, reduced motion or not.
+    const scrolled = a.timeline != null && !(a.timeline instanceof DocumentTimeline);
     const layout = props.filter((p) => LAYOUT.test(p));
     if (layout.length && !LAYOUT_OK[a.id]) breach('layout', a, `animates ${layout.join(', ')}, which lays the page out on every frame`);
     const paint = props.filter((p) => !COMPOSITOR.test(p) && !DISCRETE.test(p) && !LAYOUT.test(p));
     if (paint.length && loops(a)) breach('paint loop', a, `loops ${paint.join(', ')}, which repaints on every frame`);
-    if (a instanceof CSSAnimation && !loops(a) && !ONCE.has(a.animationName)) breach('keyframes', a, 'enters with keyframes, which restart from the top when reversed mid-way; use a transition');
+    if (a instanceof CSSAnimation && !scrolled && !loops(a) && !ONCE.has(a.animationName)) breach('keyframes', a, 'enters with keyframes, which restart from the top when reversed mid-way; use a transition');
     if (when === 'mount' && a instanceof CSSTransition && !DISCRETE.test(a.transitionProperty)) breach('on mount', a, 'transitions on the first frame after mount');
     const moves = props.filter((p) => p !== 'opacity' && !DISCRETE.test(p));
-    if (reduced && moves.length) breach('reduced motion', a, `animates ${moves.join(', ')} when the viewer prefers reduced motion; fade instead`);
+    if (reduced && !scrolled && moves.length) breach('reduced motion', a, `animates ${moves.join(', ')} when the viewer prefers reduced motion; fade instead`);
     const el = target(a);
     if (el instanceof HTMLElement && el.dataset.side && props.some((p) => p === 'scale' || p === 'transform')) {
       const [x, y] = getComputedStyle(el).transformOrigin.split(' ').map(parseFloat);
