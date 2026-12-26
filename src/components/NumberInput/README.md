@@ -98,7 +98,7 @@ Every Input prop works (`size`, `invalid`, `startIcon`, `prefix`, `suffix`, `pla
 | `defaultValue` | `number \| null` | | Uncontrolled. |
 | `onValueChange` | `(value: number \| null) => void` | | As people type (numbers within range), on blur (clamped), and from the keys and buttons. |
 | `min`, `max` | `number` | | Limits. The field snaps into them when it loses focus. |
-| `onInvalidInput` | `(text: string, reason: 'range' \| 'unreadable') => void` | | When typed text isn't kept as it is: a number brought back within `min`..`max`, or text that isn't a number. For text that isn't a number, the same words show under the field (`.srp-input-rejected`, read with it) until the text changes; a number out of range is only brought back, so say why in your own words if it needs saying. |
+| `onInvalidInput` | `(text: string, reason: 'range' \| 'unreadable') => void` | | When typed text isn't kept as it is: a number brought back within `min`..`max`, or text that isn't a number. Neither shows a message on screen, so say why in your own words if it needs saying. |
 | `step` | `number` | `1` | How much the arrows and buttons change it. Its decimals set how many the value keeps. |
 | `largeStep` | `number` | `10` | Steps moved by PageUp, PageDown and Shift with an arrow. |
 | `steppers` | `boolean` | `true` | The − and + buttons. |

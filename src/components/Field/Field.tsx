@@ -191,7 +191,7 @@ function FieldRender({ ref, ...props }: FieldProps & React.RefAttributes<HTMLEle
     );
   }
   // The control can be any depth down (in a Tooltip, a wrapper component): it reads this.
-  const control: FieldControl = { id: controlId, labelId: props.label == null ? undefined : base + '-label', describedBy: described || undefined, errorMessage: errorId || undefined, required: props.required || undefined, invalid: hasError || undefined, disabled: props.disabled || undefined, say: native.say };
+  const control: FieldControl = { id: controlId, labelId: props.label == null ? undefined : base + '-label', describedBy: described || undefined, errorMessage: errorId || undefined, required: props.required || undefined, invalid: hasError || undefined, disabled: props.disabled || undefined, hinted: !!props.hint || kind === 'checking', say: native.say };
   const body = <FieldContext.Provider value={control} key="body">
     <div className="srp-field__control" key="control">
       <FieldLabel value={label ? { control: controlId, label: base + '-label' } : null}>{child ? pass(child, true) : props.children}</FieldLabel>

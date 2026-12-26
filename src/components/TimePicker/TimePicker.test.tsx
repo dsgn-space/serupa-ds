@@ -441,32 +441,6 @@ describe('TimePicker (bug hunt, 24 December)', () => {
     });
   });
 
-  describe('TimePicker — Rejected-input error message is not cleared on form.reset() or external controlled value change', () => {
-    test('rejected error message clears on form reset', async () => {
-      const screen = await render(
-        <form id="tp-reset-form">
-          <TimePicker aria-label="Uncontrolled time" defaultValue="09:00" />
-        </form>,
-      );
-      const input = screen.getByRole('combobox', { name: 'Uncontrolled time' });
-      await input.fill('nonsense');
-      await userEvent.keyboard('{Tab}');
-      await expect.poll(() => input.element().getAttribute('aria-describedby') || '').toMatch(/-rejected/);
-      (document.getElementById('tp-reset-form') as HTMLFormElement).reset();
-      await expect.poll(() => input.element().getAttribute('aria-describedby') || '').not.toMatch(/-rejected/);
-    });
-
-    test('rejected error message clears on external controlled value change', async () => {
-      const controlled = await render(<TimePicker aria-label="Controlled time" value="09:00" onValueChange={() => {}} />);
-      const cInput = controlled.getByRole('combobox', { name: 'Controlled time' });
-      await cInput.fill('25:00');
-      await userEvent.keyboard('{Tab}');
-      await expect.poll(() => cInput.element().getAttribute('aria-describedby') || '').toMatch(/-rejected/);
-      await controlled.rerender(<TimePicker aria-label="Controlled time" value="10:30" onValueChange={() => {}} />);
-      expect(cInput.element().getAttribute('aria-describedby') || '').not.toMatch(/-rejected/);
-    });
-  });
-
   describe('TimePicker — Pressing Enter on invalid typed text with list open reports reason: ’select’', () => {
     test('pressing Enter on unreadable typed text with the list open keeps the list open, so nothing reports "select"', async () => {
       const reasons: string[] = [];
@@ -476,7 +450,7 @@ describe('TimePicker (bug hunt, 24 December)', () => {
       await userEvent.keyboard('{ArrowDown}');
       await input.fill('99:99');
       await userEvent.keyboard('{Enter}');
-      await expect.poll(() => input.element().getAttribute('aria-describedby') || '').toMatch(/-rejected/);
+      await expect.poll(() => (input.element() as HTMLInputElement).value).toBe('');
       expect(reasons).not.toContain('select');
       expect(input.element().getAttribute('aria-expanded')).toBe('true');
     });
