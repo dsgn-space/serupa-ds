@@ -287,7 +287,7 @@ const workers = await Promise.all(Array.from({ length: PAGES }, async () => {
 }));
 
 // A page is ready once its article is there and no longer loading (or, for the front page and the indexes, its h1).
-const ready = (page, doc) => page.waitForFunction((d) => (d ? !!document.querySelector('#article:not([aria-busy]) h1') : !!document.querySelector('main h1')), doc, { timeout: 30000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
+const ready = (page, doc) => page.waitForFunction((d) => document.documentElement.hasAttribute('data-site-live') && (d ? !!document.querySelector('#article:not([aria-busy]) h1') : !!document.querySelector('main h1')), doc, { timeout: 30000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
 
 /** The pages with a story that waits behind "Open the example", and how many each has. */
 const heldPages = new Map();
