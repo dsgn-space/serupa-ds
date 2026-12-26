@@ -23,7 +23,8 @@ export const ReserveFails: Story = { tags: ['!visual'], args: { onReserve: () =>
 export const Loading: Story = { args: { loading: true } };
 
 /** The place didn't load: the page says so, and Try again loads it again. */
-export const LoadFailed: Story = { args: { loadFailed: true } };
+// With onRetry, as an app passes it: Try again shows only when there is something to try again.
+export const LoadFailed: Story = { args: { loadFailed: true, onRetry: () => {} } };
 
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */
 export const Offline: Story = { args: { online: false } };
