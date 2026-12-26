@@ -64,6 +64,7 @@ Things a review keeps finding that are meant to be as they are. Leave them out o
 
 - **Headings inside an Anatomy diagram are in the page's outline.** The diagram draws the real component, its headings too (NotificationCenter, Tour, PageSection and others), so a reader sees what it renders. Check heading order on a docs page without what's inside `.sb-anatomy` (site reviews of 25 December 2026).
 - **Where `id` sits in a Props table.** A first row, a last row or a sentence under the table all do: the guide check (`tools/test/guides.mjs`) asks only that the Props section says where `id` goes (site reviews of 25 December 2026).
+- **Placeholder text is `fg-tertiary`, at 3:1 or more, in every field.** A step back from a typed value, as Diki decided on 26 December 2026: don't report a placeholder under 4.5:1, or a guide that says 3:1 for it.
 
 ## Found elsewhere
 
