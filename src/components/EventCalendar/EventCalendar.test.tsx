@@ -597,7 +597,7 @@ describe('EventCalendar creating and moving', () => {
     await expect.poll(() => document.activeElement === eventIn('2025-03-12', 'b')).toBe(true);
     expect(log).toEqual(['b 2025-03-05T14:00 2025-03-05T15:00', 'b 2025-03-12T14:00 2025-03-12T15:00']);
     await drag(eventIn('2025-03-12', 'b')!, [middle(cell('2025-03-13')), middle(cell('2025-03-14'))], undefined, 'mouse', false);
-    expect(eventIn('2025-03-14', 'b')).not.toBeNull();
+    await expect.poll(() => eventIn('2025-03-14', 'b')).not.toBeNull();   // React may draw the last move after the drag's own wait
     await userEvent.keyboard('{Escape}');
     fire('pointerup', document, ...middle(cell('2025-03-14'))); await tick();
     expect([eventIn('2025-03-12', 'b') !== null, log.length]).toEqual([true, 2]);
