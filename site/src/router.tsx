@@ -18,11 +18,26 @@ export const languageAsked = () => splitLanguage(whole()).language;
 const listeners = new Set<() => void>();
 const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
 
+// The heading of the page being left, from the moment the address changes until the new page's heading takes the focus.
+let leaving: { heading: Element | null; text: string | null } | null = null;
+const leave = () => { const heading = document.querySelector('#main h1'); leaving = { heading, text: heading?.textContent ?? null }; };
+/** Hands the focus to the new page's heading, once it is drawn (the old page stays while the new one loads). On a
+ *  reload the browser starts a screen reader on the new page; without one, nothing said the page had changed. */
+export function takeFocus(main: HTMLElement | null) {
+  const heading = leaving ? main?.querySelector<HTMLElement>('h1') : null;
+  if (!heading || (heading === leaving!.heading && heading.textContent === leaving!.text)) return;
+  leaving = null;
+  heading.tabIndex = -1;
+  heading.addEventListener('blur', () => heading.removeAttribute('tabindex'), { once: true });
+  heading.focus({ preventScroll: true });
+}
+
 /** Go to a site path, with an optional #section. */
 export function navigate(to: string, { replace = false } = {}) {
   const [path = '/', hash] = to.split('#');
   const same = path === current();
   window.history[replace ? 'replaceState' : 'pushState'](null, '', href(path) + (hash ? '#' + hash : ''));
+  if (!same && !replace) leave();
   for (const fn of listeners) fn();
   if (hash) requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView());
   else if (!same) window.scrollTo(0, 0);
@@ -63,7 +78,10 @@ export function resolve(to: string): string {
 }
 
 if (typeof window !== 'undefined') {
-  window.addEventListener('popstate', () => { for (const fn of listeners) fn(); });
+  // Back and Forward, not a #section of the same page.
+  let shown = current();
+  listeners.add(() => { shown = current(); });
+  window.addEventListener('popstate', () => { if (current() !== shown) leave(); for (const fn of listeners) fn(); });
   // One listener for every link on the page: the components' own links, the Markdown's and the docs' plain <a>s.
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -82,8 +100,8 @@ if (typeof window !== 'undefined') {
   });
   // Opened at a Storybook address (a link copied from the docs): go to the site's page for it.
   const asked = new URLSearchParams(window.location.search).get('path');
-  // The address's own #section goes along, unless the Storybook link named one.
-  if (asked) { const to = resolve('?path=' + asked); if (!to.startsWith('?')) navigate(to.includes('#') || !window.location.hash ? to : to + window.location.hash, { replace: true }); }
+  // A page the site doesn't have says so, rather than showing the front page. The address's own #section goes along, unless the Storybook link named one.
+  if (asked) { const to = resolve('?path=' + asked); navigate(to.startsWith('?') ? '/not-found' : to.includes('#') || !window.location.hash ? to : to + window.location.hash, { replace: true }); }
 }
 
 /** A link to a site path. Serupa's components get it through configure({ link }), so their href is a site path too. */

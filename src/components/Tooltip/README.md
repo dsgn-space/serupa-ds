@@ -29,7 +29,7 @@ import { Tooltip, Icon, IconButton, Button } from '@diki-stwn/serupa-ds';
 
 ## When not to use
 
-- Content with links, buttons or fields: use a [Popover](../Popover/README.md) instead. People can't reach anything inside a tooltip: focus leaving the element hides it, and touch screens never show it. A link on its inverse fill also reads under 4.5:1 in every theme (1.84:1 to 3.43:1). A focusable element in `content` warns once in development (`tooltip-interactive`).
+- Content with links, buttons or fields: use a [Popover](../Popover/README.md) instead. People can't reach anything inside a tooltip: focus leaving the element hides it, and a tap on a touch screen doesn't show it. A link on its inverse fill also reads under 4.5:1 in every theme (1.84:1 to 3.43:1). A focusable element in `content` warns once in development (`tooltip-interactive`).
 - Anything people need to do the task: put it in the page instead, such as the `hint` of a [Field](../Field/README.md). Touch screens have no hover.
 - Error or status messages: use the error in [Field](../Field/README.md) or an [Alert](../Alert/README.md) instead.
 
@@ -46,7 +46,7 @@ import { Tooltip, Icon, IconButton, Button } from '@diki-stwn/serupa-ds';
 ### Do and don't
 
 - **Do:** Name an icon-only button in a word or two. (`DoNameIcon`)
-- **Don't:** Hide what people need to finish the task, such as a password rule, in a tooltip: touch screens never show it. Put it in the [Field](../Field/README.md)'s `hint`. (`DontNeededInfo`)
+- **Don't:** Hide what people need to finish the task, such as a password rule, in a tooltip: a tap on a touch screen doesn't show it. Put it in the [Field](../Field/README.md)'s `hint`. (`DontNeededInfo`)
 
 ## Accessibility
 

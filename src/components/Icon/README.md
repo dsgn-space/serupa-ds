@@ -53,7 +53,17 @@ A name that isn't a Material Symbol or one of your icons draws an empty 1em box 
 
 ### Custom icons
 
-For what Material Symbols doesn't have, add your own SVG icons. They work everywhere a Material Symbols name does, with the same sizes, colors and accessibility:
+In an app, add an icon Material Symbols doesn't have with `registerIcons`, once at startup. It then works everywhere a name does:
+
+```jsx
+import { registerIcons } from "@diki-stwn/serupa-ds";
+
+registerIcons({ name: "acme-logo", d: "M480-80 80-480l400-400 400 400Z" });   // Material's grid: viewBox="0 -960 960 960"
+
+<Icon name="acme-logo" />
+```
+
+In a copy of this repository, build SVG files into the package instead, with the same sizes, colors and accessibility:
 
 ```jsx
 <Icon name="serupa-sparkle" />

@@ -35,7 +35,7 @@ Drawn from the `WithMoreWords` story.
 - Put it once, near the root of the app. It follows `navigator.onLine` and the browser's `online` and `offline` events.
 - The browser only knows whether there's a network, not whether your server answers: on a café's sign-in page or a dead mobile connection it can say online. When your requests keep failing, set `online={false}` yourself, and leave the prop out again (or set `true`) when they work.
 - Add words after "You’re offline" as children: what still works, or what happens to their changes. Keep it to a sentence.
-- It's fixed to the bottom of the screen, in the middle, by default; `placement="top"` puts it at the top, where a bottom navigation bar or a chat box sits. `placement="inline"` keeps it where you put it, under a header, say.
+- It's fixed to the bottom of the screen, in the middle, by default; `placement="top"` puts it at the top, for a page with a navigation bar or a chat box at the bottom. `placement="inline"` keeps it where you put it, under a header, say.
 - `onOnlineChange` runs when the connection drops (`false`) and comes back (`true`): a good moment to send what was waiting.
 - Rendered on the server it shows nothing (the server is online); in the browser it shows straight away if the page loaded offline.
 
@@ -56,7 +56,7 @@ Drawn from the `WithMoreWords` story.
 - **Role and name:** a plain `<div>`, with an icon screen readers skip and the words.
 - **Keyboard:** none: nothing in it takes focus. It never covers a focused control's place in the tab order, nor the control itself: while a fixed bar shows, a field Tab moves to (or a #link jumps to) scrolls into view clear of it (WCAG 2.4.11), and the bar adds its room to that end of the page (the start for a top bar, the end for a bottom one) so the first or last field can scroll clear too. With a sticky Navbar, a top bar sits just below it, so the Navbar's links and Menu button stay in reach, and the room counts both.
 - **Contrast:** its words read 4.5:1 and its icons 3:1 on its background in every theme (`OfflineBanner.test.tsx`).
-- **What's still yours:** keep what people typed while offline, and don't let buttons that need the server look like they worked. A fixed bar covers the bottom of the page: leave room for it, or use `placement="top"` or `"inline"`, where it would cover something people need.
+- **What's still yours:** keep what people typed while offline, and don't let buttons that need the server look like they worked. If your page has something else fixed to the bottom, use `placement="top"` or `"inline"`, so the bar doesn't cover it.
 
 ## Props
 

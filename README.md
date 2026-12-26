@@ -122,7 +122,14 @@ import { serupaPurge } from '@diki-stwn/serupa-ds/purge';
 export default { plugins: [react(), serupaPurge()] };
 ```
 
-`vite build` then ships the component styles (about 530 KB) and only the utility classes your code uses; the dev server keeps every class, so a class you add shows at once. It reads whichever of `src/`, `index.html`, `app/`, `pages/` and `components/` your project has (or `content: ['src', 'docs']`), and trims only Serupa's stylesheets, never your own CSS. With Next.js, webpack, or a stylesheet that `@import`s `bundle.css`, use the PostCSS plugin instead:
+`vite build` then ships the component styles (about 590 KB) and only the utility classes your code uses; the dev server keeps every class, so a class you add shows at once. It reads whichever of `src/`, `index.html`, `app/`, `pages/` and `components/` your project has (or `content: ['src', 'docs']`), and trims only Serupa's stylesheets, never your own CSS. With Next.js, name it as a PostCSS plugin (with options: `['@diki-stwn/serupa-ds/purge', { components: true }]`):
+
+```js
+// postcss.config.mjs
+export default { plugins: ['@diki-stwn/serupa-ds/purge'] };
+```
+
+With webpack, or a stylesheet that `@import`s `bundle.css`, call the plugin:
 
 ```js
 // postcss.config.mjs
@@ -139,7 +146,7 @@ npx serupa-purge src -o public/bundle.min.css
 
 Class names must appear whole in your code: name the ones it builds at runtime (`"grid-cols-" + n`) with `keep: ['grid-cols-2', '@safelist.txt']` in either plugin, or `--keep` on the command line.
 
-To also drop the styles of components your code never names, pass `components: true` (or `--components`): an app that only uses Button gets about 51 KB instead of 375 KB. An app made with `serupa-create` has it on. A component counts as used when its name appears in your sources (`<Button`, `import { Button }`, `Serupa.Button`), and the components it needs come along (IconButton brings Button and Icon).
+To also drop the styles of components your code never names, pass `components: true` (or `--components`): an app that only uses Button gets about 47 KB instead of 590 KB. An app made with `serupa-create` has it on. A component counts as used when its name appears in your sources (`<Button`, `import { Button }`, `Serupa.Button`), and the components it needs come along (IconButton brings Button and Icon).
 
 ```sh
 npx serupa-purge src -o public/bundle.min.css --components
@@ -166,7 +173,7 @@ npx serupa-usage src
 | `tokens.css` | Every token as a CSS variable, the blue themes, and the fonts. Load it first. |
 | `brands/<brand>.css` | One brand other than blue (`brands/violet.css`): its light and dark themes, about 0.6 KB gzipped. Load it after `tokens.css` for each brand the app uses. `brands/all.css` holds every one, for an app where people switch brands. |
 | `dist/base.css` | Page defaults (font, colors, focus style, reduced motion, print), all inside `:where()` so any class wins. When printing, filled controls (Button, Badge, Progress, checked boxes) keep their colors, toasts, tooltips and open menus and pickers are left out, `data-print="hide"` leaves out anything marked only for the screen, and `data-print-urls` on a container prints each outside link's address after it. |
-| `dist/components.css` | The component styles (`srp-*`), about 530 KB (70 KB gzipped, 53 KB with Brotli). |
+| `dist/components.css` | The component styles (`srp-*`), about 590 KB (76 KB gzipped, 58 KB with Brotli). |
 | `dist/utilities.css` | The utility classes: layout, spacing, sizing, type, the role colors (`bg-bg-brand`, `text-fg-muted`), borders, shadows, motion and interaction. No palette steps, masks, gradients, filters or rotate and scale: write those in your own CSS from the tokens (`var(--red-500)`). |
 | `dist/bundle.css` | `components.css` + `utilities.css`. |
 | `dist/index.js`, `dist/index.d.ts` | The components as ES modules, with types. |
@@ -452,7 +459,7 @@ Shared conventions, so learning one component teaches the rest:
 - `size` is `'sm' | 'md' | 'lg'` at the control heights 24, 32 and 44px (some components have only `sm` and `md`).
 - Form controls take `invalid` and `disabled`, and get their label, hint and error from `Field`.
 - Components read their own component tokens (`--button-*`, `--input-*`), which default to the shared aliases. Override one on a page, a container or a single instance.
-- For router links, set the link component once at startup: `configure({ link: Link })`.
+- For router links, set the link component once at startup: `configure({ link: Link })`. In the Next.js App Router, call it in `app/layout.tsx` and again in a `'use client'` file.
 
 Not every component is in a release yet: check the changelog for the version that added it.
 

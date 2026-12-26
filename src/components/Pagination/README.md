@@ -30,7 +30,7 @@ const [page, setPage] = React.useState(1);
 
 ## When not to use
 
-- A feed people scroll through without caring which page they're on: use a "Load more" [Button](../Button/README.md) under the list instead.
+- A feed people scroll through without caring which page they're on: use [LoadMore](../LoadMore/README.md) under the list instead.
 - Steps of a task done in order: use [Stepper](../Stepper/README.md) instead.
 - A few views of the same thing: use [Tabs](../Tabs/README.md) instead.
 

@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import postcss from 'postcss';
 import { transform } from 'lightningcss';
@@ -14,7 +15,7 @@ import { purge, usedClasses } from '../../bin/serupa-purge.mjs';
 
 const file = path.join(PROJECT, 'dist', 'purge.js');
 if (!fs.existsSync(file)) fail('no dist/purge.js: run npm run build first');
-const { serupaPurge, serupaPurgePostcss } = await import(pathToFileURL(file).href);
+const { serupaPurge, serupaPurgePostcss, default: byName } = await import(pathToFileURL(file).href);
 const BUNDLE = path.join(PROJECT, 'dist', 'bundle.css');
 const bundle = fs.readFileSync(BUNDLE, 'utf8');
 const runtime = JSON.parse(fs.readFileSync(path.join(PROJECT, 'dist', 'components.json'), 'utf8')).runtimeUtilities;
@@ -73,6 +74,17 @@ try {
     const err = parses(css);
     t(`PostCSS (${mode}): the trimmed bundle.css parses with lightningcss, as Vite's minifier reads it`, !err, err);
   }
+  // Next.js takes a plugin by name (webpack requires it, Turbopack imports it), and Turbopack runs a copy of purge.js
+  // from inside .next/, away from the package: the stylesheet, not the plugin's own place, says it is Serupa's.
+  const required = createRequire(import.meta.url)(file);
+  t('PostCSS by name: the file itself is the plugin, imported or required', [required, byName].every((p) => p === p.serupaPurgePostcss && p.postcss === true && p().postcssPlugin === 'serupa-purge' && p.serupaPurge().name === serupaPurge().name));
+  const moved = path.join(dir, '.next', 'copy', 'dist');
+  fs.mkdirSync(moved, { recursive: true });
+  fs.cpSync(file, path.join(moved, 'purge.js'));
+  fs.cpSync(path.join(PROJECT, 'bin'), path.join(moved, '..', 'bin'), { recursive: true });
+  fs.writeFileSync(path.join(moved, '..', 'package.json'), '{ "type": "module" }');
+  const copy = (await import(pathToFileURL(path.join(moved, 'purge.js')).href)).default;
+  t('PostCSS: a copy of the plugin elsewhere trims bundle.css too', (await postcss([copy({ root: dir })]).process(bundle, { from: BUNDLE })).css === own);
   let error = '';
   try { await run(bundle, BUNDLE, { content: ['nowhere'] }); } catch (e) { error = String(e.message); }
   t('a content path that isn\'t there stops the build, saying which', error.includes('no such file or folder') && error.includes('nowhere'), error);

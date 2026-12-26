@@ -23,7 +23,7 @@ formatDuration(5400, "id", { display: "long" })   // "1 jam, 30 menit", for a ti
 
 - Time left until a moment, ticking: use [Countdown](../Countdown/README.md).
 - How long ago or until a date ("3 days ago", "in 2 hours"): use [RelativeTime](../RelativeTime/README.md).
-- A time of day or a date: use `Intl.DateTimeFormat`, or the date components.
+- A time of day or a date: use [FormattedDate](../FormattedDate/README.md).
 
 ## Usage
 

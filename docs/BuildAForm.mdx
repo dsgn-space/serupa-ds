@@ -2,6 +2,8 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Guides/Build a form" />
 
+{/* also: zod, schema, validation, server errors */}
+
 {/* description: One schema, one Form, a Field per answer: sign-up, checkout and settings, start to finish. Also: validation, server errors, multi-step forms, drafts. */}
 
 # Build a form
@@ -80,6 +82,7 @@ export function SignUpPage() {
   return (
     <Form aria-labelledby="sign-up-title" schema={SignUp} checks={checks} onSubmit={signUp}>
       <h1 id="sign-up-title">Create an account</h1>
+      <p>Fields marked * are required.</p>
       <Field label="Full name" required><Input name="name" autoComplete="name" /></Field>
       <Field label="Username" required hint="Lowercase letters, numbers and _"><Input name="username" autoComplete="username" spellCheck={false} /></Field>
       <Field label="Email" required><Input name="email" type="email" autoComplete="email" /></Field>
@@ -202,11 +205,14 @@ const [unsaved, setUnsaved] = React.useState(false);
 ```tsx
 function DraftBar() {
   const form = useForm();
+  const send = React.useRef<HTMLButtonElement>(null);
+  // "Start again" leaves with the draft, so the focus moves to the button beside it instead of getting lost.
+  const startAgain = () => { form.discardDraft(); send.current?.focus(); };
   return (
     <Stack direction="row" gap={3} align="center">
-      <Button type="submit">Send application</Button>
+      <Button ref={send} type="submit">Send application</Button>
       <SaveStatus status={form.draftSavedAt ? "saved" : "idle"} savedAt={form.draftSavedAt ?? undefined} />
-      {form.draftRestored ? <Button variant="ghost" onClick={form.discardDraft}>Start again</Button> : null}
+      {form.draftRestored ? <Button variant="ghost" onClick={startAgain}>Start again</Button> : null}
     </Stack>
   );
 }

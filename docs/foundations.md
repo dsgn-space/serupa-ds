@@ -51,7 +51,7 @@ Every theme shares **one set of foundations**: the same palette, type, spacing s
 | `teal` | `teal-500`, under `white` text | `teal-500`, under `white` text | `teal-400` |
 | `cyan` | `cyan-500`, under `white` text | `cyan-500`, under `white` text | `cyan-400` |
 | `sky` | `sky-500`, under `white` text | `sky-500`, under `white` text | `sky-400` |
-| `indigo` | `indigo-600` | `#5d5afa` | `indigo-400` |
+| `indigo` | `indigo-600` | `#5d5afa` | `indigo-300` |
 | `violet` | `violet-600` | `#8648fa` | `violet-400` |
 | `purple` | `purple-600` | `#9a3cf2` | `purple-400` |
 | `fuchsia` | `fuchsia-600` | `fuchsia-600` | `fuchsia-400` |
@@ -62,11 +62,11 @@ A theme's id is `<brand>-light` or `<brand>-dark`. Switch themes with the `data-
 
 ### The brand shade
 
-`accent` is a fill: a primary button, a checked box, the selected day. `fg-accent` is the brand as text, a line or an icon: links, ghost and outline buttons, the line under the selected tab. Each brand's `accent` is its own system color (Diki, 13 December 2026), the same palette step in light and dark: step 600 for `blue`, `indigo`, `violet`, `purple`, `red`, `orange`, `green`, `fuchsia` and `rose`, step 500 for `amber`, `lime`, `emerald`, `teal`, `cyan`, `sky` and `pink`, and step 400 for `yellow`. The text on it, `fg-on-accent`, is white, and `yellow-950` on yellow (Diki, 13 December 2026). On `orange`, `amber`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky` and `pink` white is under 4.5:1 (2:1 on lime to 3.6:1 on orange), an accepted exception, as on Apple's filled buttons; with more contrast the fill is darker and white passes. In light themes `fg-accent` is the first step of the brand ramp that reaches 4.5:1 on a white page and on the tints it sits on as text (its own `accent-subtle` under a selected tag or a primary Badge, and the status tints under a link in an Alert).
+`accent` is a fill: a primary button, a checked box, the selected day. `fg-accent` is the brand as text, a line or an icon: links, ghost and outline buttons, the line under the selected tab. Each brand's `accent` is its own system color, the same palette step in light and dark: step 600 for `blue`, `indigo`, `violet`, `purple`, `red`, `orange`, `green`, `fuchsia` and `rose`, step 500 for `amber`, `lime`, `emerald`, `teal`, `cyan`, `sky` and `pink`, and step 400 for `yellow`. The text on it, `fg-on-accent`, is white, and `yellow-950` on yellow. On `orange`, `amber`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky` and `pink` white is under 4.5:1 (2:1 on lime to 3.6:1 on orange), an accepted exception, as on Apple's filled buttons; with more contrast the fill is darker and white passes. In light themes `fg-accent` is the first step of the brand ramp that reaches 4.5:1 on a white page and on the tints it sits on as text (its own `accent-subtle` under a selected tag or a primary Badge, and the status tints under a link in an Alert).
 
-**Bright fills under 3:1 on white.** In light themes the `amber`, `lime`, `emerald`, `teal`, `cyan`, `sky` and `yellow` fills are 1.5:1 to 2.8:1 on a white page, under the 3:1 a fill with no text on it needs (WCAG 1.4.11). The token plan keeps them, with no separate edge (Diki, 12 and 13 December 2026): a checked box or a Switch that's on still shows its state by its mark or its thumb's place.
+**Bright fills under 3:1 on white.** In light themes the `amber`, `lime`, `emerald`, `teal`, `cyan`, `sky` and `yellow` fills are 1.5:1 to 2.8:1 on a white page, under the 3:1 a fill with no text on it needs (WCAG 1.4.11). They stay as they are, with no separate edge, as an accepted exception: a checked box or a Switch that's on still shows its state by its mark or its thumb's place.
 
-**Dark themes keep the light theme's fill.** The bright brands use the same step in both modes. The `blue`, `indigo`, `violet` and `purple` fills are lifted a touch in dark: the light theme's shade under the same white text, lightened as far as 3:1 on a raised dark card asks, and always a touch (0.02 of OKLCH lightness), as Apple's system colors are a touch brighter in dark: `blue-600` (#2563eb) becomes #2b6af2. So a primary button, a Switch that's on and a Progress bar are the same color in both modes, the way a danger button is `red-600` in both. Hover and held down are the fill at 88% and 76% opacity. Text can't do the same: `blue-600` on a dark card is 3.4:1, so `fg-accent` is step 400 in every dark theme. `data-contrast="more"` steps each brand up within its own ramp, to 7:1; a dark theme's fill is then step 300 with its own 950 as the text on it.
+**Dark themes keep the light theme's fill.** The bright brands use the same step in both modes. The `blue`, `indigo`, `violet` and `purple` fills are lifted a touch in dark: the light theme's shade under the same white text, lightened as far as 3:1 on a raised dark card asks, and always a touch (0.02 of OKLCH lightness), as Apple's system colors are a touch brighter in dark: `blue-600` (#2563eb) becomes #2b6af2. So a primary button, a Switch that's on and a Progress bar are the same color in both modes, the way a danger button is `red-600` in both. Hover and held down are the fill at 88% and 76% opacity. Text can't do the same: `blue-600` on a dark card is 3.4:1, so `fg-accent` is step 400 in the dark themes (300 on `indigo`). `data-contrast="more"` steps each brand up within its own ramp, to 7:1; a dark theme's fill is then step 300 with its own 950 as the text on it.
 
 The neutral colors, the status colors and the chart colors don't follow the brand. A red theme's primary button and a danger button are both red; where the two meet, the danger one keeps its icon and its wording.
 
@@ -81,9 +81,9 @@ Blue is in `tokens.css`. Each other brand is its own file, `brands/<brand>.css`,
 <div data-brand="emerald">…</div>                     <!-- another brand for one part of the page -->
 ```
 
-Each color that changes between themes is a `light-dark()` pair, and `data-mode` sets `color-scheme` (`auto` is `light dark`), so the light or dark value is chosen where the color is used. Server-rendered and React apps get dark mode with nothing to inject and no flash. With `base.css`, a section with its own `data-mode`, `data-brand` or `data-theme` also takes that theme's text color and `background` background, so its plain text switches with it (a class on the section still sets its background). When printing, a `data-mode` page or section prints its light colors, since printers drop backgrounds; a flat `*-dark` theme has no light values, so it prints with its backgrounds. A page with neither attribute stays light. An element with `data-theme` keeps that flat theme, so it still wins; inside such a page, give a section both `data-brand` and `data-mode` to switch it. Needs `light-dark()`: Chrome and Edge 123, Safari 17.5, Firefox 120. Older browsers lose the colors of a page or section themed only by `data-brand` and `data-mode`; one with `data-theme` (which `theme.js` sets on the page) keeps them, since the flat themes don't use `light-dark()`.
+Each color that changes between themes is a `light-dark()` pair, and `data-mode` sets `color-scheme` (`auto` is `light dark`), so the light or dark value is chosen where the color is used. Server-rendered and React apps get dark mode with nothing to inject and no flash. With `base.css`, a section with its own `data-mode`, `data-brand` or `data-theme` also takes that theme's text color and its `bg` background, so its plain text switches with it (a class on the section still sets its background). When printing, a `data-mode` page or section prints its light colors, since printers drop backgrounds; a flat `*-dark` theme has no light values, so it prints with its backgrounds. A page with neither attribute stays light. An element with `data-theme` keeps that flat theme, so it still wins; inside such a page, give a section both `data-brand` and `data-mode` to switch it. Needs `light-dark()`: Chrome and Edge 123, Safari 17.5, Firefox 120. Older browsers lose the colors of a page or section themed only by `data-brand` and `data-mode`; one with `data-theme` (which `theme.js` sets on the page) keeps them, since the flat themes don't use `light-dark()`.
 
-**More contrast**: `data-contrast="more"` gives 7:1 body text (muted text and placeholders included), stronger borders and field outlines, and a 3px focus ring instead of 2px, in every theme. Status text (`fg-success`, `fg-warning`, `fg-danger`, `fg-info`) reaches 7:1 too, on the page, on cards and on its own subtle fill, and the status icon colors step up with it. The brand color steps up within its own hue (brand 800 in light themes, brand 300 in dark, so violet stays violet): links and secondary button labels reach 7:1 on the page and on the brand tint, so does the text on a primary fill, and the focus ring takes brand 700 / 300. Subtle badge labels keep their normal 4.5:1 colors for now. It also applies on its own when the visitor's system asks for more contrast (`prefers-contrast: more`); a page can opt out with `data-contrast="normal"` on `<html>`.
+**More contrast**: `data-contrast="more"` gives 7:1 body text (muted text and placeholders included), stronger borders and field outlines, and a 3px focus ring instead of 2px, in every theme. Status text (`fg-success`, `fg-warning`, `fg-danger`, `fg-info`) reaches 7:1 too, on the page, on cards and on its own subtle fill, and the status icon colors step up with it. The brand color steps up within its own hue (step 700 to 900 in light themes, whichever reaches 7:1, and 300 in dark, so violet stays violet): links and secondary button labels reach 7:1 on the page and on the brand tint, so does the text on a primary fill, and the focus ring takes the same step as links. Subtle badge labels keep their normal 4.5:1 colors for now. It also applies on its own when the visitor's system asks for more contrast (`prefers-contrast: more`); a page can opt out with `data-contrast="normal"` on `<html>`.
 
 **Density**: `data-density="compact"` is for dashboards and data-heavy screens. It makes `md` controls 28px and `lg` 36px (from 32 and 44); `sm` stays 24px, the WCAG 2.2 minimum target. It also halves the padding of rows and tightens surfaces: table and list rows (`space-row`, 12px to 6px), small tables, data grid cells and sidebar items (`space-item`, 8px to 4px), cards (`space-card`, 20px to 12px), accordions and popovers (`space-content`, 16px to 12px), and dialogs, drawers and large cards (`space-surface`, 24px to 16px). Components read these tokens, so they need nothing else. `data-density="comfortable"` puts the defaults back for one section, such as a settings form inside a compact dashboard. Put it on `<html>` for a whole app, or on one region.
 
@@ -116,7 +116,7 @@ Alias tokens give a color a **job** instead of a hue. Each one points to a palet
 
 **Use aliases in your UI, the palette for the aliases.** Build screens with `accent`, `fg`, `separator`… and only reach for a palette color like `blue-600` directly when no alias fits; a palette color looks the same in every theme.
 
-Every name says its job: `bg-` for a surface, `fill` for a see-through fill laid over one, `fg-` for text and icons, `separator` for a divider, `border` for an edge. Then comes the variant (`raised`, `secondary`, `danger`). There are no state tokens: hover and held down are fill layers, a solid fill changes its opacity, and an edge steps up the ramp (`border-subtle`, `border`, `border-strong`). Use a token only for its job: an edge reads a `border` or `separator` (or a status color), never a text or fill one. The `surface-` and `field-` names before 21.0.0 are gone; the others (`text-muted`, `control`) still work, deprecated until 22.0.0. `npx serupa-migrate` renames them all.
+Every name says its job: `bg-` for a surface, `fill` for a see-through fill laid over one, `fg-` for text and icons, `separator` for a divider, `border` for an edge. Then comes the variant (`raised`, `secondary`, `danger`). There are no state tokens: hover and held down are fill layers, a solid fill changes its opacity, and an edge steps up the ramp (`border-subtle`, `border`, `border-strong`). Use a token only for its job: an edge reads a `border` or `separator` (or a status color), never a text or fill one. The names from before 21.0.0 (`surface-raised`, `text-muted`, `control`) are gone; `npx serupa-migrate` renames them.
 
 `‹brand›` below is the theme's brand. Which step of its ramp `accent` is depends on the brand: see [The brand shade](#the-brand-shade).
 
@@ -148,7 +148,7 @@ Four fills, strongest first. Each is `zinc-500` at an opacity, laid over whateve
 | --- | --- | --- | --- |
 | `accent` | `‹brand›-600` | `‹brand›-600`, a little lighter | The brand fill: primary buttons, checked boxes, a Switch that's on, selected days, with `fg-on-accent` on it. On hover a solid fill is at 88% opacity and held down at 76%, in each component's own tokens. It is also the 1px edge of a checked box, the selected day and the other accent fills. |
 | `accent-subtle` | `accent` at 8% | `accent` at 20% | The brand tint and a selected item: the primary subtle Badge and IconTile, own Chat bubbles, mentions, CodeBlock marks, DataGrid and TagGroup selections, the secondary Button's hover. |
-| `fg-accent` | `‹brand›-600` | `‹brand›-400` | Brand text, icons, lines and rings: links (a visited link too), the secondary button's label and edge, selected tabs, and the focus ring. A link shows hover with a thicker underline, not another color. |
+| `fg-accent` | `‹brand›-600` or `-700` | `‹brand›-400` | Brand text, icons, lines and rings: links (a visited link too), the secondary button's label and edge, selected tabs, and the focus ring. A link shows hover with a thicker underline, not another color. |
 | `fg-on-accent` | `white` (`yellow-950` in Yellow Light) | `white` (`yellow-950` in Yellow Dark) | Text and icons on `accent`. |
 
 ### Text
@@ -159,7 +159,7 @@ Four fills, strongest first. Each is `zinc-500` at an opacity, laid over whateve
 | `fg-secondary` | `zinc-900` at 76% | `zinc-50` at 72% | Secondary text: descriptions, help text, captions, times and counts. See-through, so it keeps 4.5:1 or more on every surface, a hovered, selected or striped row included. |
 | `fg-tertiary` | `zinc-900` at 52% | `zinc-50` at 44% | Placeholders, icons, separators, the labels and marks of a disabled control, and a Calendar's days of another month. 3:1 or more on every surface, below 4.5:1 on purpose: never for other text a person needs to read. |
 | `fg-muted` | `zinc-500` | `zinc-400` | On its way out: Serupa's components no longer use it. Use `fg-secondary` for text and `fg-tertiary` for placeholders and icons. |
-| `fg-inverse` | `white` | `zinc-900` | Text on `bg-inverse`. |
+| `fg-inverse` | `zinc-50` | `zinc-900` | Text on `bg-inverse`. |
 
 ### Lines
 
@@ -172,20 +172,20 @@ Four fills, strongest first. Each is `zinc-500` at an opacity, laid over whateve
 
 ### Status
 
-Each status (`success`, `warning`, `danger`, `info`) has the same set. `danger` shown; the others follow the same steps (`green`, `amber`, `sky`).
+Each status (`success`, `warning`, `danger`, `info`) has the same set. `danger` is shown. The other fills are `green-600` (`success`), `amber-500` (`warning`) and `sky-500` (`info`), in light and dark alike, and their text takes the same steps as `fg-danger` in `green`, `amber` and `sky`.
 
 | Alias | Light themes | Dark themes | Use |
 | --- | --- | --- | --- |
-| `danger` | `red-700` | `#d13832` | The status color as a fill, an edge or an icon: errors, destructive buttons, an invalid field's edge, the outline Badge. White text on it. On hover a solid fill is at 88% opacity and held down at 76%. |
+| `danger` | `red-600` | `red-600` | The status color as a fill, an edge or an icon: errors, destructive buttons, an invalid field's edge, the outline Badge. White text on it. On hover a solid fill is at 88% opacity and held down at 76%. |
 | `danger-subtle` | `danger` at 8% | `danger` at 20% | The tint: Alert and badge backgrounds, the destructive secondary, outline and ghost buttons' hover. |
 | `fg-danger` | `red-700` | `red-300` | Status text and icons on `bg-raised`, `bg-sunken` and the tint (4.5:1+). Class `text-fg-danger`. |
 
 ### Contrast, checked in every theme
 
-- `fg-on-accent` on `accent`: 4.8–6.5:1, 7.6:1 in Yellow Light and 9.5:1 in Yellow Dark. `fg-secondary` keeps 4.5:1 on every surface, `fg-tertiary` 3:1.
+- `fg-on-accent` on `accent`: 4.7:1 to 6.3:1 on `blue`, `red`, `indigo`, `violet`, `purple`, `fuchsia` and `rose`, and 9.5:1 on `yellow`. White on the other nine brands is the exception described in [The brand shade](#the-brand-shade): 2:1 on `lime` to 3.6:1 on `orange`. `fg-secondary` keeps 4.5:1 on every surface, `fg-tertiary` 3:1.
 - `fg-accent`, the focus ring, on `bg-raised`: 3:1 or more.
-- White on every solid status fill: 4.5:1 or more.
-- **A deliberate exception: the form field border.** A field's resting edge (`border`) is translucent, `zinc-500` at 32% in light and 52% in dark, so it adapts to the surface it's on: 1.50:1 or more in light and 1.88:1 or more in dark, under the 3:1 WCAG 1.4.11 asks of a control's edge. It's a design choice for calmer forms. What still marks a field: its fill (`fill-quaternary`, white in light and a step above the surface in dark), its label, the darker edge on hover (`border-strong`), the focus ring at 3:1, and the danger edge when invalid at 3:1. More contrast (`data-contrast="more"`, or the system's own setting) brings back 3:1 with a stronger edge (`zinc-500` at 76% in light, 88% in dark). If your product must conform to 1.4.11 without that setting, set `--border` to `var(--zinc-500)` in both modes (4.83:1 on white, 3:1 or more on every dark surface). The checks hold the border to 1.3:1 on every surface so it never fades out entirely. `border` is soft the same way and held to the same floor.
+- White on a solid `danger` fill: 4.8:1. On the brighter status fills it is under 4.5:1, an accepted exception: 3.3:1 on `success`, 2.8:1 on `info` and 2.2:1 on `warning`.
+- **A deliberate exception: the form field border.** A field's resting edge (`border`) is translucent, `zinc-500` at 32% in light and 52% in dark, so it adapts to the surface it's on: 1.50:1 or more in light and 1.88:1 or more in dark, under the 3:1 WCAG 1.4.11 asks of a control's edge. It's a design choice for calmer forms. What still marks a field: its fill (`fill-quaternary`, white in light and a step above the surface in dark), its label, the darker edge on hover (`border-strong`), the focus ring at 3:1, and the danger edge when invalid at 3:1. More contrast (`data-contrast="more"`, or the system's own setting) brings back 3:1 with a stronger edge (`zinc-500` at 76% in light, 88% in dark). If your product must conform to 1.4.11 without that setting, set `--border` to `var(--zinc-500)` in both modes (4.83:1 on white, 3:1 or more on every dark surface). The checks hold the border to 1.3:1 on every surface so it never fades out entirely.
 - Dark themes fill with the light theme's `accent` under white text, a little lighter where 3:1 on a raised card asks it; brand text there is `fg-accent` (brand 400), since the fill's shade is 3.4:1 as text on a dark card.
 
 ### Naming
@@ -546,7 +546,7 @@ Effect utilities, as classes in `bundle.css`. Box shadows are tokens in the `sha
 Rules of thumb:
 
 - Elevation: inputs and buttons `shadow-xs`, cards `shadow-sm` (or `shadow-md` on hover), menus and popovers `shadow-lg`, dialogs `shadow-xl`/`shadow-2xl`. Higher elements get bigger shadows.
-- Shadows barely show in dark themes, so elevation there comes from the surface: put raised content on `bg-raised` with a `border border-separator` edge, and anything in the top layer on `bg-raised` with a `border border-separator` edge and its shadow. Both are white in light themes, so the same classes work in every theme.
+- Shadows barely show in dark themes, so elevation there comes from the surface: put raised content on `bg-raised` with a `border border-separator` edge, and give what floats its shadow as well. `bg-raised` is white in light themes, so the same classes work in every theme.
 - Focus: use the outline recipe from Borders, not a ring. A `ring-offset` paints its gap in one color, which shows as a band on any tinted background, and box-shadow rings disappear in forced-colors mode.
 - Fade a disabled thing of your own whose colors you don't choose, such as a picture or a user's color swatch, to 50% (`opacity-50`); there are no opacity tokens, so a component keeps the number in its own tokens (ColorPicker's `--color-picker-disabled-opacity`). Serupa's controls draw disabled in neutral colors instead (`fg-tertiary`, `fill-secondary`, `border`; see [States](#states)), which stay readable where a fade may not. Don't lower the opacity of text to make it secondary: use `fg-secondary`.
 
@@ -568,7 +568,7 @@ The levels are numbered from the page (0) and named for their surface token: sun
 | 4 · Overlay, modal | Dialog and Drawer, over the `backdrop` | `bg-raised` | `separator` | `shadow-xl` |
 | Inverse | Tooltip | `bg-inverse` | none | `shadow-md` |
 
-- An elevated Card takes the overlay surface: on a near-black page a shadow barely shows, so only a lighter fill can show it's above its neighbors. The overlay steps differ by shadow alone. A card while it's dragged keeps its surface and takes the lifted shadow and a brand edge.
+- An elevated Card has the same surface as an outline Card, a step above the page: its bigger shadow is what lifts it over its neighbors. The overlay levels differ by shadow alone. A card while it's dragged keeps its surface and takes the lifted shadow and a brand edge.
 - Higher means bigger shadow and, in dark themes, a lighter surface; sunken is darker than the page in both modes. Don't skip the surface and edge and rely on the shadow alone.
 - Keep to one lifted card per region. A card inside a card stays at level 1; give the inner one `filled` or no border instead of a second shadow.
 - Elevation means "this is above the page", not "this is important". Use color and type for emphasis.
@@ -765,7 +765,7 @@ Responsive versions exist for the classes that shape a layout: display; flex dir
 | --- | --- | --- |
 | `z-sticky` | 20 | Sticky headers, toolbars and side navigation |
 | `z-dropdown` | 30 | Dropdown menus and select lists, above sticky bars |
-| `z-overlay` | 40 | The `overlay` backdrop behind a dialog |
+| `z-overlay` | 40 | The `backdrop` behind a dialog |
 | `z-modal` | 50 | Dialogs and drawers |
 | `z-popover` | 60 | Popovers opened from inside a dialog |
 | `z-toast` | 70 | Toasts, above dialogs |
@@ -794,7 +794,7 @@ The numbered steps `z-0` … `z-50` and `z-auto` are for local stacking inside o
 | z-index | `z-0` … `z-50`, `z-auto`, named layers `z-sticky` … `z-tooltip` (tokens), negatives `-z-10` |
 | containment | `contain-none` `-content` `-strict` `-size` `-inline-size` `-layout` `-paint` `-style` (the last five combine); `@container` and `@container-normal` mark a container for container queries |
 
-For responsive changes, write your own media queries with the breakpoint values.
+For responsive changes, use the prefixes in **Responsive classes** above.
 
 ## Flexbox and grid
 
@@ -825,7 +825,7 @@ Rules of thumb:
 
 - One dimension (a row of buttons, a toolbar, a stack) → flex. Two dimensions (cards, dashboards, forms) → grid.
 - Space children with `gap-*` from the spacing scale, not margins: `gap-2` inside controls, `gap-4` between related items, `gap-6`–`gap-8` between groups.
-- Card grids: `grid grid-cols-1 gap-4`, widening with media queries to 2, 3 or 4 columns. Equal columns use `minmax(0, 1fr)`, so long content can't stretch them.
+- Card grids: `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4`, or Grid with `columns="auto"`. Equal columns use `minmax(0, 1fr)`, so long content can't stretch them.
 - Push one item to the end of a row with `ms-auto` or `justify-between`; center anything with `place-items-center`.
 - Avoid `order-*` for content that's read in sequence: screen readers and keyboard focus follow the source order, not the visual one.
 
@@ -1111,7 +1111,7 @@ Rules of thumb:
 - Cursors: the components read four tokens, `--cursor-interactive` (`pointer`), `--cursor-disabled` (`not-allowed`), `--cursor-grab` and `--cursor-grabbing`, so one line on `:root` changes them everywhere (`--cursor-interactive: default` for a desktop-app feel). Write `var(--cursor-interactive)` in your own CSS too: the `serupa/no-raw-cursor` stylelint rule warns about the written-out keywords. The classes write the keywords themselves: `cursor-pointer` (the keyword `pointer`, not the token) on anything clickable that isn't a link, `cursor-not-allowed` when disabled, `cursor-progress` while loading, `cursor-grab`/`cursor-grabbing` on draggable items, `cursor-text` on editable areas.
 - Form controls: `accent-accent` makes checkboxes, radios, range sliders and progress bars match the theme; `caret-accent` colors the text cursor. Use `appearance-none` only when you redraw the control yourself, and keep its focus style.
 - `state-layer` gives the system's hover, pressed and dragged states to a surface whose color Serupa doesn't know: a tile in a category color, a brand panel, a row tinted by data. Put it on the clickable element itself; its text color sets the tint, so check that text against the background as usual. Components keep their own tuned hover colors.
-- Dark themes: put `scheme-dark` on the root (or `scheme-light-dark`) so native scrollbars, inputs and date pickers turn dark too.
+- Dark themes: `data-theme` and `data-mode` already turn native scrollbars, inputs and date pickers dark. `scheme-dark` does it for a dark box of your own.
 - `field-sizing-content` for comment boxes and tag inputs that should grow as people type; give them a `max-h-*`.
 - Anchors under a sticky header: `scroll-mt-16` on the targets (or `scroll-pt-16` on the scrolling container) so the header doesn't cover them. Pair `scroll-smooth` with reduced-motion handling.
 - Carousels: `snap-x snap-mandatory` on the track and `snap-start` (or `snap-center`) on each slide; `scrollbar-none` only if there are other controls.
@@ -1379,7 +1379,7 @@ The target is **WCAG 2.2 level AA**, in every theme, at any zoom up to 400%, wit
 
 ### What the system guarantees
 
-- **Contrast.** Text, placeholder, icon, control-border and focus-ring colors meet 4.5:1 or 3:1 in every theme; the foundation check measures every pair on every change. `data-contrast="more"` (or the system's "increase contrast" setting) raises body, muted, placeholder, status and brand-colored text to 7:1.
+- **Contrast.** Text and focus-ring colors meet 4.5:1 and 3:1 in every theme, and the foundation check measures every pair on every change. The accepted exceptions are placeholders and disabled labels (3:1), white on the brighter brand and status fills, and a field's soft edge: [Colors](?path=/docs/foundations-colors--docs) and the [Contrast matrix](?path=/docs/foundations-contrast-matrix--docs) give their numbers. `data-contrast="more"` (or the system's "increase contrast" setting) raises body, muted, placeholder, status and brand-colored text to 7:1.
 - **Keyboard.** Every component works with the keys its pattern in the ARIA Authoring Practices expects: Tab into it, arrows inside composite widgets (menus, tabs, lists, calendars), Enter and Space to act, Escape to close. On a phone, the Back gesture or button closes what's open the way Escape does, innermost first: a Menu, Popover, picker list, HoverCard or Tour step, the Navbar's small-screen menu and its NavbarMenu panels, as well as a Dialog or Drawer (modal or not), before it leaves the page. Each README has a Keyboard table.
 - **Focus.** Focus is always visible: a 2px ring in the brand color, plus an outline that survives forced colors. Inside a strong fill (`bg-accent`, `bg-danger`, `bg-bg-inverse`) the ring takes the fill's text color, so it still stands out at 3:1; a light surface nested inside such a fill gets the page's ring back. Dialogs and drawers move focus in, keep it there, and return it to the button that opened them. Menus and lists return focus to their button when they close.
 - **Names, roles and states.** Each component renders the right element or ARIA role and keeps `aria-expanded`, `aria-selected`, `aria-invalid`, `aria-current` and the rest in step. Built-in buttons have names (the words in Content and voice), and Field ties a control to its label, hint and error.

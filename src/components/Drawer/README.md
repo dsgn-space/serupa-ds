@@ -43,7 +43,7 @@ Drawn from the `Bottom` story.
 - Use `placement="end"` (the default) for details and filters, and `placement="start"` for navigation; both follow the reading direction, so a right-to-left page gets them mirrored. Use `bottom` for short sheets on small screens.
 - Give it a `title` that names what's inside ("Filters", "Order #1042").
 - Put the actions in `footer` so they stay in view, with the main action last.
-- Set `closeOnBackdrop={false}` when closing would lose work, such as unsaved edits.
+- When closing would lose unsaved edits, set `unsaved`: Escape, the ×, the backdrop and a swipe then ask first. `closeOnBackdrop={false}` turns off only the backdrop press.
 - For a sheet people pull up for more, as on a map or a music player, give a bottom drawer `snapPoints`: the heights it stops at, as shares of the screen from the shortest (`[0.4, 0.9]`). It opens at the shortest (or `defaultSnap`); `snap` and `onSnapChange` control it.
 - Set `modal={false}` for a panel people use alongside the page, such as an item's details next to a list they keep clicking through.
 - Keep it outside any `<form>`. The panel renders where it's placed, so inside a form its own form nests in the page's (Enter reloads the page) and Enter in its field submits the page's form. Place it after the form; a field that belongs to the page's form can say so with the `form` attribute. In development it warns (`overlay-in-form`).

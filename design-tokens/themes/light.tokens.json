@@ -257,7 +257,7 @@
     "fg-on-accent": {
       "$type": "color",
       "$value": "{color.white}",
-      "$description": "Alias. Text on `accent`: white, and yellow-950 on yellow. On the bright brands (orange, amber, lime, green, emerald, teal, cyan, sky, pink) white is under 4.5:1, an accepted exception (Diki, 13 December 2026), as Apple's filled buttons do; with more contrast it passes.",
+      "$description": "Alias. Text on `accent`: white, and yellow-950 on yellow. On the bright brands (orange, amber, lime, green, emerald, teal, cyan, sky, pink) white is under 4.5:1, an accepted exception, as Apple's filled buttons do; with more contrast it passes.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--fg-on-accent"
@@ -306,7 +306,7 @@
     "warning": {
       "$type": "color",
       "$value": "{color.amber-500}",
-      "$description": "Alias. The warning fill: the same values as the amber system color, so a status fill and an amber Badge or chart series match. White text on it is under 4.5:1, an accepted exception (Diki, 13 December 2026).",
+      "$description": "Alias. The warning fill: the same values as the amber system color, so a status fill and an amber Badge or chart series match. White text on it is under 4.5:1, an accepted exception.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--warning"
@@ -316,7 +316,7 @@
     "info": {
       "$type": "color",
       "$value": "{color.sky-500}",
-      "$description": "Alias. The info fill: the same values as the sky system color, so a status fill and a sky Badge or chart series match. White text on it is under 4.5:1 (2.77:1), an accepted exception (Diki, 13 December 2026).",
+      "$description": "Alias. The info fill: the same values as the sky system color, so a status fill and a sky Badge or chart series match. White text on it is under 4.5:1 (2.77:1), an accepted exception.",
       "$extensions": {
         "com.serupa": {
           "cssVar": "--info"

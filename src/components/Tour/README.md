@@ -44,10 +44,10 @@ The element the step points at gets a 2px primary ring (`[data-tour-target]`), s
 ## Usage
 
 - Keep it short: three to five steps, a title and a sentence or two each. Say what the part does for them, not what it is.
-- Start it from something they press, or once on a first visit, and remember (onFinish, onOpenChange) that they've seen it.
+- Start it from something they press, or once on a first visit, and remember (`onFinish`, `onOpenChange`) that they've seen it.
 - A target is a CSS selector, an element or a ref. It's looked up each time its step shows; one that isn't on the page puts the step in the middle of the screen, so a missing part never breaks the tour.
 - The page stays usable while it's open: nothing is dimmed and a press outside doesn't end it, so they can try what a step points at.
-- Placement says where the panel goes ('bottom' by default); it flips when there's no room.
+- `placement` on a step says where its panel goes (`'bottom'` by default); it flips when there's no room.
 
 ### Do and don't
 

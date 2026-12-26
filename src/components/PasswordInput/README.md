@@ -12,7 +12,8 @@ import { PasswordInput, Field } from '@diki-stwn/serupa-ds';
 // Sign-up: let the password manager suggest one
 <Field label="New password" hint="At least 12 characters"><PasswordInput autoComplete="new-password" /></Field>
 
-<PasswordInput revealed={shown} onRevealedChange={setShown} />
+// Hold "shown" yourself, such as for two fields that open together
+<Field label="Password"><PasswordInput revealed={shown} onRevealedChange={setShown} /></Field>
 ```
 
 ## When to use

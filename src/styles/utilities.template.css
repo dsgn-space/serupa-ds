@@ -3446,37 +3446,28 @@
 .font-stretch-150\% { font-stretch: 150%; }
 .font-stretch-200\% { font-stretch: 200%; }
 .-underline-offset-0 { text-underline-offset: calc(var(--underline-offset-0) * -1); }
-.placeholder-black::placeholder { color: var(--black); }
-.placeholder-border::placeholder { color: var(--border); }
-.placeholder-border-strong::placeholder { color: var(--border-strong); }
+/* placeholder color */
 .placeholder-current::placeholder { color: currentColor; }
-.placeholder-danger::placeholder { color: var(--danger); }
-.placeholder-danger-border::placeholder { color: var(--danger); }
-@each danger- not(text, border) {
-  .placeholder-danger-{k}::placeholder { color: var(--{t}); }
+.placeholder-inherit::placeholder { color: inherit; }
+.placeholder-transparent::placeholder { color: #0000; }
+@each color {
+  .placeholder-{k}::placeholder { color: var(--{t}); }
 }
+/* The names from before 21.0.0, deprecated until 22.0.0: placeholder-text-muted is placeholder-fg-muted now. */
+.placeholder-danger-border::placeholder { color: var(--danger); }
 .placeholder-danger-text::placeholder { color: var(--fg-danger); }
 .placeholder-focus-ring::placeholder { color: var(--srp-focus-ring, var(--fg-accent)); }
-.placeholder-info::placeholder { color: var(--info); }
-.placeholder-info-subtle::placeholder { color: var(--info-subtle); }
-.placeholder-inherit::placeholder { color: inherit; }
 .placeholder-on-danger::placeholder { color: var(--white); }
 .placeholder-on-primary::placeholder { color: var(--fg-on-accent); }
 .placeholder-primary::placeholder { color: var(--accent); }
 .placeholder-primary-subtle::placeholder { color: var(--accent-subtle); }
 .placeholder-secondary::placeholder { color: var(--fill-secondary); }
 .placeholder-secondary-hover::placeholder { color: var(--fill); }
-.placeholder-success::placeholder { color: var(--success); }
-.placeholder-success-subtle::placeholder { color: var(--success-subtle); }
 .placeholder-placeholder::placeholder { color: var(--fg-muted); }
 .placeholder-overlay::placeholder { color: var(--backdrop); }
 .placeholder-text::placeholder { color: var(--fg); }
 .placeholder-text-inverse::placeholder { color: var(--fg-inverse); }
 .placeholder-text-muted::placeholder { color: var(--fg-muted); }
-.placeholder-transparent::placeholder { color: #0000; }
-.placeholder-warning::placeholder { color: var(--warning); }
-.placeholder-warning-subtle::placeholder { color: var(--warning-subtle); }
-.placeholder-white::placeholder { color: var(--white); }
 /* Spacing (negative zero aliases) */
 .-m-0 { margin: var(--spacing-0); }
 .-mx-0 { margin-inline: var(--spacing-0); }

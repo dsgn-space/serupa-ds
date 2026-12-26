@@ -18,7 +18,7 @@ import { VisuallyHidden } from '@diki-stwn/serupa-ds';
 
 - Words that make something clear to screen reader users when sight already makes it clear: "3 unread messages" shown as "3".
 - A heading for a section that's obvious by sight, so screen reader users can jump to it.
-- Your own focusable content that shows when someone presses Tab, with `focusable`. For the page's "Skip to content" link, use [SkipLink](../SkipLink/README.md): it has the words in both languages and moves focus to the main content.
+- Your own focusable content that shows when someone presses Tab, with `focusable`. For the page's "Skip to content" link, use [SkipLink](../SkipLink/README.md): it has the words in every language Serupa ships and moves focus to the main content.
 
 ## When not to use
 
@@ -30,8 +30,7 @@ import { VisuallyHidden } from '@diki-stwn/serupa-ds';
 ## Usage
 
 - Keep it short and put it where it's read in context, such as right after the number it explains.
-- Pick the element with `as`: a heading level that fits the page's outline, or `div` for a skip link.
-- Put a skip link first in the page, pointing at the main content's `id`.
+- Pick the element with `as`: a heading level that fits the page's outline, or `div` around a block.
 
 ### Do and don't
 

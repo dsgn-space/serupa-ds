@@ -98,11 +98,11 @@ While the reader is further up and new messages arrive, a "3 new messages" butto
 ## Behavior
 
 - Opens at the newest message. A message that grows (a streamed reply, a picture that loads) keeps the conversation at the bottom when the reader was there.
-- A long conversation stays quick: messages out of view aren't drawn until they scroll near, so adding one to a thousand takes about a third of the time it did. They stay in the page, so find in page and screen readers reach all of them. Past a few thousand messages, load earlier ones on request with `hasOlder` and `onLoadOlder` rather than rendering the whole history.
+- A long conversation stays quick: messages out of view aren't drawn until they scroll near, so adding one to a thousand doesn't redraw the rest. They stay in the page, so find in page and screen readers reach all of them. Past a few thousand messages, load earlier ones on request with `hasOlder` and `onLoadOlder` rather than rendering the whole history.
 - The jump button scrolls to the newest message and moves focus to the conversation, so the next arrow key reads on from there.
 - When "Load earlier messages" had focus and the load is done, focus moves to the conversation, which stays where the reader was. The button may be gone (nothing more to load) or above the messages that came in.
 - Enter sends, Shift+Enter starts a new line, and Enter that confirms an input method's text (Japanese, Chinese, Korean) doesn't send. A field that's empty or only spaces sends nothing. Uncontrolled, the field empties after sending and keeps focus.
-- While `streaming`, Send becomes Stop; the person can keep typing their next message, and Enter waits until it's done.
+- While `streaming`, Send becomes Stop; the person can keep typing their next message, but Enter doesn't send it until the reply is done.
 - The field grows from one line to `maxRows` (6), then scrolls.
 
 ## Accessibility
@@ -150,7 +150,7 @@ While the reader is further up and new messages arrive, a "3 new messages" butto
 | `own` | `boolean` | `false` | The reader's own message. |
 | `hideAuthor` | `boolean` | `false` | For later messages in a row from the same person. |
 | `status` | `'sending' \| 'failed'` | | An own message on its way, or one that didn't go. |
-| `onRetry` | `() => void` | | Adds Retry to a failed message. |
+| `onRetry` | `() => void` | | Adds "Try again" to a failed message. |
 | `attachments` | `ReactNode` | | Attachment elements under the text. |
 | `streaming` | `boolean` | `false` | The text is still arriving. |
 | `thinking` | `boolean` | `false` | "Thinking…" while an assistant has no words yet; the text replaces it. |

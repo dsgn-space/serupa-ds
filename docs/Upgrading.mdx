@@ -3,7 +3,7 @@ import { UpgradeGuide } from './blocks';
 
 <Meta title="Upgrading" />
 
-{/* also: migration, migrate, breaking changes */}
+{/* also: migration, migrate, breaking changes, upgrade, update, codemod */}
 
 # Upgrading
 
@@ -22,6 +22,8 @@ npx serupa-migrate --list                 # every change it knows, by version
 ```
 
 Commit first, so the change is one diff to review. What it can't decide on its own (a prop passed in an object, a removed token with nothing in its place) it lists at the end as file and line, to change by hand. It reads the text without running anything and leaves `node_modules` and build output alone.
+
+A theme file `serupa-brand` made is quicker to make again than to migrate: run `npx serupa-brand` with the same name and color after the upgrade, and it comes out in the new token names.
 
 ## Before a major
 

@@ -130,13 +130,15 @@ A Button with `href` renders a link (`<a>`) with the button's look, because navi
 - **Router links.** Register your router's link component once, at startup, and every Button with `href` uses it:
 
   ```jsx
-  // Next.js
+  import { configure } from '@diki-stwn/serupa-ds';
+
+  // Next.js: in app/layout.tsx, and again in a file that starts with 'use client'
   import Link from 'next/link';
-  Serupa.configure({ link: Link });
+  configure({ link: Link });
 
   // React Router: its Link takes `to`, so map href to it
   import { Link } from 'react-router-dom';
-  Serupa.configure({ link: React.forwardRef(({ href, ...p }, ref) => <Link ref={ref} to={href} {...p} />) });
+  configure({ link: React.forwardRef(({ href, ...p }, ref) => <Link ref={ref} to={href} {...p} />) });
   ```
 
 - **New tabs.** `target="_blank"` gets `rel="noopener noreferrer"` unless you pass `rel`.
@@ -169,7 +171,7 @@ function SaveForm() {
   }
   return (
     <form onSubmit={onSubmit}>
-      <input name="title" />
+      <Field label="Project name"><Input name="title" /></Field>
       <Button type="submit" loading={saving} startIcon="save">Save changes</Button>
     </form>
   );
@@ -243,7 +245,7 @@ Button's behavior follows web standards; its look comes only from this design sy
 
 Button's own props are `variant` (`primary`), `destructive`, `surface` (`dark` or `light`: white or black over a photo, in every theme), `size` (`md`), `startIcon`, `endIcon`, `loading` (default: on while a `type="submit"` button's `<form action>` is being sent), `loadingLabel` (what screen readers hear when loading starts; default "Loading…", `""` for silence), `disabledReason` (why it's disabled: keeps it focusable and describes it), `successText` (shown with a check and announced after a promise from `onClick` resolves) and `wrap` (a long label takes more lines instead of an ellipsis; default `false`). With `href` it renders a link and takes link attributes (`target`, `rel`, `download`…); without, it's a `<button>` and takes button attributes (`type`, which defaults to `"button"`, `form`, `name`…). Everything else (`onClick`, `disabled`, `aria-label`…) passes straight through, and `id` goes to the `<button>` or `<a>` itself. That includes the native popover and invoker attributes, typed here because React's types don't list them yet: `popoverTarget` with `popoverTargetAction` (`show`, `hide` or `toggle`) works a `[popover]` element by id, and `commandfor` with `command` (such as `show-modal` for a `<dialog>`) sends it an invoker command.
 
-`buttonClass({ variant, size, destructive, iconOnly, iconPosition, className })` returns the class names, to style any other element as a button. `Serupa.configure({ link })` sets the component that renders link Buttons.
+`buttonClass({ variant, size, destructive, iconOnly, iconPosition, className })` returns the class names, to style any other element as a button. `configure({ link })` sets the component that renders link Buttons.
 
 ## Component tokens
 

@@ -434,7 +434,7 @@ export const REMOVED_21 = {
   'chart-8': ['pink', 'removed: chart series 8 is the system color `--pink` (Chart\'s --chart-series-8), a different shade from chart-8, so check this one'],
 };
 // The utility class families made from every color token (tools/utilities/families.mjs: bg-surface-brand).
-const COLOR_CLASSES = 'text|decoration|bg|border|divide|outline|shadow|ring-offset|ring|accent|caret|scrollbar-thumb|scrollbar-track|fill|stroke';
+const COLOR_CLASSES = 'placeholder|text|decoration|bg|border|divide|outline|shadow|ring-offset|ring|accent|caret|scrollbar-thumb|scrollbar-track|fill|stroke';
 
 export const TOKENS_15 = {
   '--avatar-group-more-hover-bg': '--avatar-group-more-bg-hover',
