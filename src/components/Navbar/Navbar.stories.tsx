@@ -33,10 +33,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** On a phone, the links fold into a menu. */
 export const SmallScreen: Story = { parameters: { docs: { story: { height: '20rem' } }, viewport: { defaultViewport: 'mobile1' } }, render: (args) => <div style={{ maxWidth: 375, minHeight: 280 }}><Navbar {...args} /></div> };
 
+/** Sign in and Sign up in place of the account. */
 export const SignedOut: Story = { args: { actions: <><Button variant="ghost" size="sm">Sign in</Button><Button size="sm">Sign up</Button></> } };
 
+/** Long words and many items, in a narrow space. */
 export const Overflow: Story = {
   parameters: { docs: { story: { height: '20rem' } } },
   args: {
@@ -47,6 +50,7 @@ export const Overflow: Story = {
   render: (args) => <div style={{ maxWidth: 360 }}><Navbar {...args} /></div>,
 };
 
+/** Every size, side by side. */
 export const Sizes: Story = {
   parameters: { docs: { story: { height: '30rem' } } },
   render: (args) => <div className="flex flex-col gap-4">
@@ -73,7 +77,9 @@ const menus = [
   </NavbarMenu>,
   <NavbarLink key="t" href="#m8">Team</NavbarLink>,
 ];
+/** A link can open a menu of pages. */
 export const Menus: Story = { parameters: { docs: { story: { height: '22rem' } } }, args: { children: menus }, render: (args) => <div className="min-h-80"><Navbar {...args} /></div> };
+/** On a phone, those pages show under their heading. */
 export const MenusSmallScreen: Story = { parameters: { docs: { story: { height: '20rem' } } }, name: 'Menus, small screen', args: { children: menus }, render: (args) => <div style={{ maxWidth: 375, minHeight: 280 }}><Navbar {...args} /></div> };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

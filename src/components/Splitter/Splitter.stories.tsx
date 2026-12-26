@@ -15,17 +15,20 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = { render: (args) => <Splitter {...args} style={{ height: 'var(--sizing-full)' }} /> };
+/** One panel above the other. */
 export const Vertical: Story = {
   render: () => <Splitter orientation="vertical" defaultSize={60} separatorLabel="Editor" style={{ height: 'var(--sizing-full)' }}>
     <Pane>Editor</Pane><Pane>Terminal</Pane>
   </Splitter>,
 };
+/** Enter on the handle folds the panel and brings it back. */
 export const Collapsed: Story = {
   render: () => <Splitter collapsible defaultSize={0} separatorLabel="Sidebar" style={{ height: 'var(--sizing-full)' }}>
     <Pane>Sidebar</Pane><Pane>Press Enter on the handle to bring the sidebar back.</Pane>
   </Splitter>,
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => (
     <div className="w-full h-full" style={{ maxWidth: 280 }}>

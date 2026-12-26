@@ -17,9 +17,10 @@ import { buildRegistry, components } from '../build/registry.mjs';
 import { sitePages } from './pages.mjs';
 import { describe, DEFAULT_DESCRIPTION, LANGUAGES } from './head.mjs';
 import { componentProps } from './props.mjs';
+import { colorsOf, exampleCode } from './example-code.mjs';
 import { siteFacts } from './facts.mjs';
 import { writeLocalHealth } from '../health.mjs';
-import { writeHostFiles } from './host.mjs';
+import { guidePages, writeHostFiles } from './host.mjs';
 import { drawPages } from './prerender.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
@@ -36,7 +37,7 @@ writeLocalHealth(ROOT);
 // line written as escapes, so text from a page or a doc comment stays text whatever it holds.
 const js = (value) => JSON.stringify(value).replace(/[<>\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 
-const PAGES = 'virtual:site-pages', PROPS = 'virtual:site-props', FACTS = 'virtual:site-facts';
+const PAGES = 'virtual:site-pages', PROPS = 'virtual:site-props', FACTS = 'virtual:site-facts', CODE = 'virtual:site-code';
 
 // The utility classes the site's pages use, out of the 25,000 utilities.css has (1.8 MB, most of the site's stylesheet):
 // a class is kept when its name is written anywhere the site draws from (the stories, the pages, the guides, the
@@ -97,13 +98,15 @@ function openKeptLanguage(base) {
     + `if(l.indexOf(k)>=0&&l.concat('frame').indexOf(p.split('/')[1])<0&&!/[?&]path=/.test(location.search))location.replace(b+'/'+k+(p==='/'?'':p)+location.search+location.hash)}catch(e){}})()`;
 }
 
-/** The site's own data: its page list, each component's props, and the stories' names for the doc blocks. */
+const storyFiles = () => ['components', 'patterns', 'blocks'].flatMap((g) => fs.readdirSync(path.join(ROOT, 'src', g)).map((n) => `src/${g}/${n}/${n}.stories.tsx`)).filter((f) => fs.existsSync(path.join(ROOT, f)));
+
+/** The site's own data: its page list, each component's props, each example's code, and the stories' names for the doc blocks. */
 function site() {
   /** @type {Promise<Awaited<ReturnType<typeof componentProps>>> | null} */
   let props = null;
   return {
     name: 'serupa-site',
-    resolveId: (id) => (id === PAGES || id === FACTS || id === PROPS || id.startsWith(PROPS + '/') ? '\0' + id : null),
+    resolveId: (id) => (id === PAGES || id === FACTS || id === PROPS || id === CODE || id.startsWith(PROPS + '/') || id.startsWith(CODE + '/') ? '\0' + id : null),
     async load(id) {
       // A page with no guide of its own (a pattern, a block, a foundation) shows on its index card what its <meta>
       // description says, so every card in a grid has its line.
@@ -114,6 +117,16 @@ function site() {
       if (id.startsWith('\0' + PROPS + '/')) {
         props ||= componentProps(components(ROOT), ROOT);
         return `export default ${js((await props)[id.slice(PROPS.length + 2)] ?? [])};`;
+      }
+      // The code of a stories file's examples, fetched when someone opens one's code.
+      if (id === '\0' + CODE) return `export default {${storyFiles().map((f) => `${js(f)}: () => import(${js(`${CODE}/${f.replace(/\.tsx$/, '')}`)})`).join(', ')}};`;
+      if (id.startsWith('\0' + CODE + '/')) {
+        const file = id.slice(CODE.length + 2) + '.tsx';
+        this.addWatchFile(path.join(ROOT, file));
+        props ||= componentProps(components(ROOT), ROOT);
+        const defaults = Object.fromEntries(Object.values(await props).flat().map((d) => [d.name, Object.fromEntries(d.props.filter((p) => p.default != null).map((p) => [p.name, p.default]))]));
+        const found = await exampleCode(file, defaults, ROOT);
+        return `export default ${js(Object.fromEntries(Object.entries(found).map(([name, code]) => [name, { code, colors: colorsOf(code) }])))};`;
       }
       return null;
     },
@@ -138,6 +151,15 @@ function site() {
           + `__siteRegister(${js(rel)}, meta, [${list.join(', ')}]);\n`,
         map: null,
       };
+    },
+    // Each component's guide at its page's address with .md (host.mjs writes them for the built site).
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const page = guidePages(ROOT).find((p) => `${p.path}.md` === decodeURI((req.url ?? '').split('?')[0]));
+        if (!page) return next();
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        res.end(page.markdown(''));
+      });
     },
     // The types changed: read the props again on the next request.
     handleHotUpdate({ file }) { if (/src[\\/]components[\\/].*\.tsx?$/.test(file) && !/\.(stories|test)\.tsx$/.test(file)) props = null; },

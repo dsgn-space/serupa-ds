@@ -64,6 +64,7 @@ export const WithBadges: Story = {
   ),
 };
 // The stress story (G14): five links with long labels; each label cuts with an ellipsis in its own column.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => (
     <>

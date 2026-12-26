@@ -177,6 +177,7 @@ function EditInDialog() {
 export const UnsavedChanges: Story = { render: () => <EditInDialog /> };
 
 // The stress story (G14): long words in the labels, the messages and the summary.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     schema: undefined,

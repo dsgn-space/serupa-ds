@@ -33,18 +33,13 @@ Drawn from the `Invalid` story.
 2. **Field** (`.srp-input__field`): where the search is typed.
 3. **Clear** (`.srp-search-input__clear`): empties the field, as Escape does.
 
-## Usage
+## How to use
 
 - Put it in a `<form role="search">` when it searches the whole site or app.
 - Name it with a visible label or `aria-label`, and use the placeholder for what can be searched ("Search projects").
 - Set `loading` while results are on their way, so people know the search is running.
 
-### Do and don't
-
-- **Do:** Say in the placeholder what can be searched: "Search invoices by number or customer". (`DoSayWhat`)
-- **Don't:** Write only "Search...": people have to guess what they can find. (`DontBareSearch`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -56,13 +51,18 @@ Drawn from the `Invalid` story.
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable |
 | Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor |
 
-## Behavior
+### Behavior
 
 - The × shows only when there's text and the field isn't disabled or read-only. Clicking it clears the field and keeps focus there.
 - Escape clears a field that has text and isn't disabled or read-only, and stops there, so a surrounding Dialog or Popover stays open. On an empty, disabled or read-only field Escape passes through.
 - A form reset empties the field, or puts `defaultValue` back, and the × follows it.
 - The browser's own clear button is hidden, so there's only one ×.
 - A press anywhere else on the box, on the search icon or the side padding, focuses the field with the caret at the end, as Input's box does.
+
+### Do and don't
+
+- **Do:** Say in the placeholder what can be searched: "Search invoices by number or customer". (`DoSayWhat`)
+- **Don't:** Write only "Search...": people have to guess what they can find. (`DontBareSearch`)
 
 ## Accessibility
 

@@ -25,7 +25,15 @@ import { FabMenu } from "@diki-stwn/serupa-ds";
 - More than six actions, or actions with nothing in common: use a [Menu](../Menu/README.md) from a button in the page, or put them in the page itself.
 - On wide screens with room in the header: a [Button](../Button/README.md) or a split button there is easier to find.
 
-## Usage
+## Anatomy
+
+Drawn from the `Open` story.
+
+1. **Button** (`.srp-fab`): opens and closes the menu, and stays in the corner of the screen.
+2. **Menu** (`.srp-fab-menu`): the list of actions, above the button.
+3. **Action** (`.srp-menu__item`): one thing people can create or do, with an icon and a short label.
+
+## How to use
 
 - Give it 3 to 6 `actions`, each with short words that say what it makes or does ("New folder", not "Folder"). The words always show: an icon alone is a guess.
 - `label` names the Fab and the menu ("Create"). Pick an `icon` that says "more than one thing", such as `add`.

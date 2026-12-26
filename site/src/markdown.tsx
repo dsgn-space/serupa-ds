@@ -3,6 +3,7 @@
 import * as React from 'react';
 import MarkdownToJsx from 'markdown-to-jsx';
 import { Heading } from '../../src/components/Heading/Heading';
+import { Kbd } from '../../src/components/Kbd/Kbd';
 import { Link } from '../../src/components/Link/Link';
 import { CodeBlock } from '../../src/components/CodeBlock/CodeBlock';
 import { Divider } from '../../src/components/Divider/Divider';
@@ -47,6 +48,25 @@ const alignOf = (p: { align?: string; style?: React.CSSProperties }) => {
 function Td(p: Props<'td'> & { 'data-label'?: string }) { return <TableCell align={alignOf(p)} role="cell" data-label={p['data-label']}>{p.children}</TableCell>; }
 function Th(p: Props<'th'>) { return <TableHeaderCell align={alignOf(p)} role="columnheader">{p.children}</TableHeaderCell>; }
 
+// A keyboard table's first column draws its keys as keys: "Shift+Tab" is one group, "Enter, Space" two, and what isn't
+// a key ("on the button", "A letter") stays text. The guides write plain words, for GitHub and for an agent.
+const NAMES = 'Escape|Esc|Enter|Return|Space|Tab|Backspace|Delete|Home|End|Page ?Up|Page ?Down|Arrow ?(?:Up|Down|Left|Right)|Shift|Ctrl|Cmd|Alt|Option|Mod|F\\d{1,2}|Up|Down|Left|Right|[↑↓←→]';
+const KEYS = new RegExp(`(?<![\\w+])(?:(?:Shift|Ctrl|Cmd|Alt|Option|Mod)\\+)*(?:${NAMES}|(?<=\\+)[A-Z0-9?/\\\\])(?![\\w+])|⌘[A-Z]`, 'g');
+const ARROWS: Record<string, string> = { '↑': 'up', '↓': 'down', '←': 'left', '→': 'right' };
+function withKeys(node: React.ReactNode): React.ReactNode {
+  if (Array.isArray(node)) return node.map((n: React.ReactNode, i) => <React.Fragment key={i}>{withKeys(n)}</React.Fragment>);
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) return node.type === 'kbd' || node.type === React.Fragment ? withKeys(node.props.children) : node;
+  if (typeof node !== 'string') return node;
+  const out: React.ReactNode[] = [];
+  let at = 0;
+  for (const m of node.matchAll(KEYS)) {
+    const keys = m[0].startsWith('⌘') ? ['cmd', m[0].slice(1)] : m[0].split('+').map((k) => ARROWS[k] ?? k);
+    out.push(node.slice(at, m.index), <Kbd key={m.index} keys={keys} size="sm" />);
+    at = m.index + m[0].length;
+  }
+  return at ? [...out, node.slice(at)] : node;
+}
+
 type El = React.ReactElement<{ children?: React.ReactNode }>;
 const kids = (node: React.ReactNode) => React.Children.toArray(node).filter(React.isValidElement) as El[];
 /** A written table. With three columns or more, on a phone each row stands as a block, its first cell as the row's
@@ -56,9 +76,12 @@ const kids = (node: React.ReactNode) => React.Children.toArray(node).filter(Reac
 function DocTable({ children }: Props<'table'>) {
   const [head, ...rest] = kids(children);
   const names = kids(kids(head?.props.children)[0]?.props.children).map((th) => textOf(th.props.children).trim());
-  const stack = names.length >= 3;
-  const body = stack ? rest.map((section) => React.cloneElement(section, undefined, kids(section.props.children).map((row) =>
-    React.cloneElement(row, undefined, kids(row.props.children).map((cell, i) => React.cloneElement(cell as React.ReactElement<{ 'data-label'?: string }>, { 'data-label': names[i] })))))) : rest;
+  const stack = names.length >= 3, keys = names[0] === 'Key';
+  const body = stack || keys ? rest.map((section) => React.cloneElement(section, undefined, kids(section.props.children).map((row) =>
+    React.cloneElement(row, undefined, kids(row.props.children).map((cell, i) => {
+      const td = cell as React.ReactElement<{ children?: React.ReactNode; 'data-label'?: string }>, label = stack ? { 'data-label': names[i] } : {};
+      return keys && !i ? React.cloneElement(td, label, withKeys(td.props.children)) : React.cloneElement(td, label);
+    }))))) : rest;
   return <Table size="sm" role="table" containerProps={{ className: stack ? 'site-table site-table--stack' : 'site-table' }}>{head}{body}</Table>;
 }
 /* eslint-enable jsx-a11y-x/no-interactive-element-to-noninteractive-role */

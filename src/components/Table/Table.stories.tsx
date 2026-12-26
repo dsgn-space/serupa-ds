@@ -46,8 +46,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** Every other row is shaded, so long rows are easier to follow. */
 export const Striped: Story = { args: { striped: true, size: 'sm' } };
 
+/** A shaded row, for the one that's open beside the table. */
 export const Selected: Story = { render: (args) => <Table {...args}><Rows selected={1} /></Table> };
 
 /** Each row links to the person's page through one real link in its name cell, stretched over the row: click anywhere
@@ -72,6 +74,7 @@ function LinkedRows(args: React.ComponentProps<typeof Table>) {
       </Table>
   );
 }
+/** A press anywhere on the row opens its page. */
 export const RowLinks: Story = { render: (args) => <LinkedRows {...args} /> };
 
 /** layout="fixed": the columns keep the widths the header gives them (Name 40%, Calls 6rem, the rest share), so they
@@ -96,6 +99,7 @@ function FixedRows(args: React.ComponentProps<typeof Table>) {
   );
 }
 
+/** A checkbox in each row, and one in the header for all of them. */
 export const SelectableRows: Story = {
   render: function Render(args) {
     const people = usePeople();
@@ -116,6 +120,7 @@ export const SelectableRows: Story = {
 };
 
 // With rows selected, the bar above the table shows the count, actions for them, and Clear selection.
+/** The bar shows how many rows are picked, and what can be done with them. */
 export const ActionBar: Story = {
   render: function Render(args) {
     const people = usePeople();
@@ -143,6 +148,7 @@ export const ActionBar: Story = {
 
 // One page of a long list: after its "Select all", the bar offers every matching row on every page, and says so
 // once they're all selected. sticky keeps it at the top while the page scrolls.
+/** Offers every matching row, not only the ones on this page. */
 export const SelectAcrossPages: Story = {
   render: function Render(args) {
     const people = usePeople();
@@ -169,6 +175,7 @@ export const SelectAcrossPages: Story = {
   },
 };
 
+/** A press on the header sorts, and the arrow shows which way. */
 export const Sortable: Story = {
   render: function Render(args) {
     const people = usePeople();
@@ -184,6 +191,7 @@ export const Sortable: Story = {
   },
 };
 
+/** The header stays in view while the rows scroll. */
 export const StickyHeader: Story = {
   args: { stickyHeader: true, containerProps: { style: { maxHeight: 200 } } },
   render: (args) => (
@@ -194,6 +202,7 @@ export const StickyHeader: Story = {
   ),
 };
 
+/** Ten thousand rows, with only the ones in view drawn. */
 export const Virtual: Story = {
   args: { stickyHeader: true, containerProps: { style: { maxHeight: 320 } } },
   render: (args) => (
@@ -204,6 +213,7 @@ export const Virtual: Story = {
   ),
 };
 
+/** Wider than its frame, the table scrolls sideways. */
 export const Overflow: Story = {
   render: (args) => (
     <div className="w-full" style={{ maxWidth: 280 }}>
@@ -220,6 +230,7 @@ export const Overflow: Story = {
   ),
 };
 
+/** Start for text, end for numbers. */
 export const Align: Story = {
   render: (args) => <Table {...args}>
     <TableHead><TableRow><TableHeaderCell align="start">Start</TableHeaderCell><TableHeaderCell align="center">Center</TableHeaderCell><TableHeaderCell align="end">End</TableHeaderCell></TableRow></TableHead>
@@ -276,7 +287,9 @@ function ColumnTools(args: React.ComponentProps<typeof Table>) {
     </div>
   );
 }
+/** Columns people can hide and resize, and rows that open for more. */
 export const ColumnToolsStory: Story = { name: 'Column tools', render: (args) => <ColumnTools {...args} /> };
+/** Open details don't change the shading of the rows. */
 export const StripedDetails: Story = { name: 'Striped, with details', args: { striped: true }, render: (args) => <ColumnTools {...args} /> };
 // pinStart and pinEnd: the name and the actions stay put while the columns between them scroll.
 function Pinned(args: React.ComponentProps<typeof Table>) {
@@ -299,6 +312,7 @@ function Pinned(args: React.ComponentProps<typeof Table>) {
     </div>
   );
 }
+/** The name and the actions stay while the columns between them scroll. */
 export const PinnedColumns: Story = { name: 'Pinned columns', render: (args) => <Pinned {...args} /> };
 
 // Loading, empty and failed: the header stays, the placeholder rows are as tall as real ones, and a failure offers Retry.
@@ -326,6 +340,7 @@ function States(args: React.ComponentProps<typeof Table>) {
     </div>
   );
 }
+/** The header stays while rows load, when there are none, and when they fail. */
 export const LoadingAndErrors: Story = { name: 'Loading, empty and failed', render: (args) => <States {...args} /> };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

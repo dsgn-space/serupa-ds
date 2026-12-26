@@ -46,7 +46,7 @@ Drawn from the `Multiple` story.
 5. **Selected item** (`.srp-tree-view__item--selected`): a node chosen now.
 6. **Group** (`.srp-tree-view__group`): the nodes under an open one, set in.
 
-## Usage
+## How to use
 
 - Pass `items`, each with a unique `id` and a `label`. An item with `children` opens and closes, even when its children are an empty array (a folder with nothing in it yet).
 - Closed items' children aren't in the page, so a large tree costs only the items in view.

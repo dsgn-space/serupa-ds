@@ -17,6 +17,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** The color turns to a warning as the storage fills. */
 export const LowIsGood: Story = {
   name: 'Zones: low is good',
   render: () => <div className="flex flex-col gap-4">
@@ -25,6 +26,7 @@ export const LowIsGood: Story = {
     <Meter value={98} low={80} high={95} optimum={0} label="Storage" showValue formatValue={(v) => `${v}%, full`} />
   </div>,
 };
+/** The color turns to a warning as the battery runs down. */
 export const HighIsGood: Story = {
   name: 'Zones: high is good',
   render: () => <div className="flex flex-col gap-4">
@@ -33,7 +35,9 @@ export const HighIsGood: Story = {
     <Meter value={12} low={20} high={60} optimum={100} label="Battery" showValue formatValue={(v) => `${v}%, low`} />
   </div>,
 };
+/** `formatValue` says the value in your own words. */
 export const CustomValue: Story = { args: { value: 7.2, max: 10, formatValue: (v: number, _min: number, max: number) => `${v} of ${max} GB` } };
+/** Every size, side by side. */
 export const Sizes: Story = {
   render: () => <div className="flex flex-col gap-4">
     <Meter size="sm" value={30} aria-label="Small" />
@@ -42,6 +46,7 @@ export const Sizes: Story = {
   </div>,
 };
 
+/** Text that's longer than there's room for. */
 export const LongLabel: Story = {
   args: { label: 'Storage used by photos, videos and shared documents' },
   decorators: [(Story) => <div style={{ width: 200 }}><Story /></div>],

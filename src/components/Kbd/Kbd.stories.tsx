@@ -13,7 +13,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** One key. */
 export const Single: Story = { args: { keys: undefined, children: 'Esc' } };
+/** In a sentence, the keys follow the person's platform. */
 export const InText: Story = { render: () => <p className="m-0">Press <Kbd>/</Kbd> to search, or <Kbd keys={['mod', 'shift', 'P']} /> for commands.</p> };
 /** size="sm" inside a control: 16px quiet keys with no +, so they don't crowd the button's edges. */
 export const InControl: Story = {
@@ -22,12 +24,14 @@ export const InControl: Story = {
     <Button variant="outline" startIcon="search">Search <Kbd keys={['mod', 'K']} size="sm" /></Button>
   </div>,
 };
+/** Every key with a symbol or a name of its own. */
 export const NamedKeys: Story = {
   render: () => <div className="flex flex-wrap gap-3">
     {['mod', 'ctrl', 'alt', 'shift', 'enter', 'backspace', 'tab', 'esc', 'space', 'up', 'down', 'left', 'right'].map((k) => <Kbd key={k} keys={[k]} />)}
   </div>,
 };
 
+/** Text that's longer than there's room for. */
 export const LongKeys: Story = {
   render: () => (
     <p className="m-0" style={{ width: 200 }}>Press <Kbd keys={['mod', 'shift', 'alt', 'P']} /> to open every command, or <Kbd>Page Down</Kbd> to move on.</p>

@@ -37,7 +37,7 @@ Drawn from the `WithListedShortcuts` story.
 4. **What it does** (`.srp-description-list__term`): the row's action, in words.
 5. **Keys** (`.srp-description-list__details`): the keys to press for it.
 
-## Usage
+## How to use
 
 - Call `useShortcut(keys, handler, { description, group })` in the component the shortcut belongs to. It works while that component is mounted, so a page's shortcuts come and go with the page.
 - Write keys as [Kbd](../Kbd/README.md) takes them, pressed together: `["mod", "K"]`, `["shift", "up"]`, `["?"]`. `mod` is ⌘ on Apple devices and Ctrl elsewhere. One key plus its modifiers: two keys in a row such as `["G", "I"]` aren't supported, so that shortcut isn't set up, and a development warning says so.
@@ -48,12 +48,7 @@ Drawn from the `WithListedShortcuts` story.
 - Keep custom shortcuts for what people do most. Everything a shortcut does must also be reachable with a button or a menu item.
 - Prefer shortcuts with `mod`. A single character key (<kbd>?</kbd>, <kbd>N</kbd>) is quick, but speech input or a stray key can set it off, so [WCAG 2.1.4](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) asks that people can turn it off. The dialog has a **Single-key shortcuts** switch for that whenever one is set up (<kbd>?</kbd> itself, by default): off, every shortcut that is one character key with no mod, ctrl, cmd or alt stops working on every page of the app (kept in `localStorage`), and named keys such as <kbd>F2</kbd> or <kbd>Esc</kbd> keep working. With it off, <kbd>?</kbd> no longer opens the dialog, so keep a help menu item or button that opens it.
 
-### Do and don't
-
-- **Do:** Give each shortcut a `description` and a `group`, so the list has headings to scan by. (`WithListedShortcuts`)
-- **Don't:** Leave shortcuts without a group: they pile up in one long list. (`DontUngrouped`)
-
-## Behavior
+### Behavior
 
 - A shortcut runs when its keys are pressed anywhere on the page, and the browser's default for those keys is prevented.
 - It doesn't run while someone types in a text field (an input, a textarea, a select or an editable area, also inside a web component's shadow root), unless it has `mod`, ctrl or cmd, or `inInputs`. So <kbd>C</kbd> and <kbd>/</kbd> still type.
@@ -62,6 +57,11 @@ Drawn from the `WithListedShortcuts` story.
 - When two set up the same keys, the newest wins. A panel that opens can take a key from the page, and the page gets it back when the panel closes.
 - Symbols such as <kbd>?</kbd> match whatever the keyboard layout needs to type them, so Shift isn't checked. Letters and digits also match by their position, so <kbd>alt</kbd>+<kbd>K</kbd> works on a Mac, where Option changes the character. A letter matches by position only when the key types no Latin letter (Option on a Mac, a Cyrillic or Greek layout), so on AZERTY or Dvorak it goes by the letter typed.
 - The dialog lists each group in the order its first shortcut was set up, with "Show keyboard shortcuts" under General. With one group, it has no heading. The same keys and description are listed once, however many components set them up.
+
+### Do and don't
+
+- **Do:** Give each shortcut a `description` and a `group`, so the list has headings to scan by. (`WithListedShortcuts`)
+- **Don't:** Leave shortcuts without a group: they pile up in one long list. (`DontUngrouped`)
 
 ## Accessibility
 
@@ -76,17 +76,6 @@ Drawn from the `WithListedShortcuts` story.
 | <kbd>?</kbd> | Opens the list (`helpKeys`), unless **Single-key shortcuts** is off. |
 | <kbd>Tab</kbd> | Moves through the dialog: its close button, then the **Single-key shortcuts** switch when one is set up. |
 | <kbd>Escape</kbd> | Closes it, and focus goes back to where it was. |
-
-## useShortcut(keys, handler, options)
-
-| Argument or option | Type | Default | Notes |
-| --- | --- | --- | --- |
-| `keys` | `string \| string[]` | | The keys, pressed together, as Kbd takes them. |
-| `handler` | `(event: KeyboardEvent) => void` | | Runs when they're pressed. |
-| `description` | string | | Lists it in the dialog. |
-| `group` | string | `"General"` | The heading it's listed under. |
-| `enabled` | boolean | `true` | `false` turns it off for now. |
-| `inInputs` | boolean | `false` | Also runs while typing in a text field. |
 
 ## Props
 
@@ -103,6 +92,17 @@ Drawn from the `WithListedShortcuts` story.
 It leaves out `alert`, `closeButton`, `closeLabel`, `closeOnBackdrop`, `description`, `finalFocus`, `footer`, `fullScreen`, `initialFocus`, `size` and `unsaved` of Dialog's props. It takes no `children`.
 
 `className`, `ref` and other `<dialog>` attributes go to the [Dialog](../Dialog/README.md).
+
+### useShortcut(keys, handler, options)
+
+| Argument or option | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `keys` | `string \| string[]` | | The keys, pressed together, as Kbd takes them. |
+| `handler` | `(event: KeyboardEvent) => void` | | Runs when they're pressed. |
+| `description` | string | | Lists it in the dialog. |
+| `group` | string | `"General"` | The heading it's listed under. |
+| `enabled` | boolean | `true` | `false` turns it off for now. |
+| `inInputs` | boolean | `false` | Also runs while typing in a text field. |
 
 ## Component tokens
 

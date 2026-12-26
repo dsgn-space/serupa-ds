@@ -14,8 +14,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** Partly filled, at the large size. */
 export const Filled: Story = { args: { defaultValue: '492', size: 'lg' } };
 
+/** With a label, a hint and an error from Field. */
 export const InAField: Story = {
   args: { 'aria-label': undefined },
   render: (args) => (
@@ -25,13 +27,18 @@ export const InAField: Story = {
   ),
 };
 
+/** The digits are hidden, for a PIN. */
 export const Masked: Story = { args: { 'aria-label': 'PIN', length: 4, mask: true, defaultValue: '27' } };
 
+/** Letters and digits, for an invite code. */
 export const Alphanumeric: Story = { args: { 'aria-label': 'Invite code', type: 'alphanumeric', length: 5, defaultValue: 'K7Q', size: 'sm' } };
 
+/** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true, defaultValue: '1234' } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defaultValue: '1234' } };
 
+/** Long words and many items, in a narrow space. */
 export const Overflow: Story = {
   args: { length: 12, defaultValue: '492817' },
   render: (args) => <div style={{ width: 200 }}><PinInput {...args} /></div>,

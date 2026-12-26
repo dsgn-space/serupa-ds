@@ -32,7 +32,7 @@ Drawn from the `InACard` story.
 1. **Tile** (`.srp-icon-tile`): the tinted square, in the tone's fill.
 2. **Icon** (`.srp-icon-tile__icon`): centered, in the tone's color.
 
-## Usage
+## How to use
 
 - Pick the `tone` for what the row is about, not for decoration: `neutral` (default) for most things, `primary` for your product's own features, and a status (`success`, `warning`, `danger`, `info`) only when the row is about that state, such as a trial ending.
 - `size`: `sm` (32px) beside one line of text, `md` (40px, default) beside a title and a line, `lg` (48px) and `xl` (64px) for an empty state or a feature list.

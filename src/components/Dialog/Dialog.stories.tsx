@@ -31,10 +31,15 @@ function InviteDialog({ initiallyOpen, ...args }: DialogProps & { initiallyOpen:
 
 /** Closed, as a page starts: the trigger, ready to open it. */
 export const Playground: Story = { render: (args: DialogProps) => <InviteDialog {...args} initiallyOpen={false} /> };
+/** `alert` is for a question people must answer. A click outside doesn't close it. */
 export const Confirmation: Story = { args: { alert: true, size: 'sm', title: 'Delete Atlas?', description: 'This removes the project and its files. It can’t be undone.' } };
+/** For one or two fields. */
 export const Small: Story = { args: { size: 'sm', title: 'Rename project', description: undefined } };
+/** For a longer form or a list. */
 export const Large: Story = { args: { size: 'lg', title: 'Share Atlas', description: 'Anyone you invite can view and comment.' } };
+/** Fills the screen, for a task that needs all of it. */
 export const FullScreen: Story = { args: { fullScreen: true, title: 'Edit profile', description: 'Changes show on your public page.' } };
+/** Without the ×, give people a button that closes it. */
 export const NoCloseButton: Story = { args: { closeButton: false, title: 'Invite people' } };
 const TERMS = Array.from({ length: 24 }, (_, i) => <p key={i}>Section {i + 1}. You keep the rights to what you upload. We store it only to show it to the people you share it with, and delete it 30 days after you remove it.</p>);
 /** A body taller than the screen with nothing focusable in it: Tab reaches the body, and the arrow keys scroll it. */

@@ -36,7 +36,7 @@ Drawn from the `WithBadges` story.
 6. **Label** (`.srp-bottom-nav__label`): the destination's name, always shown under its icon.
 7. **Spacer** (`.srp-bottom-nav__spacer`): holds the bar's height at the end of the page, so the bar never covers the last content.
 
-## Usage
+## How to use
 
 - **Links:** BottomNavLink takes an `icon` and a label of one or two short words; `current` marks the current page, and `badge` puts a count on its icon (`badge={<Badge count={4} tone="danger" variant="solid" />}`, or a lone `<Badge dot />` for "something new"). `as` renders your router's link, typed with its props, or set it once with `configure({ link })`.
 - **Widths:** `hideFrom` is the width from which it hides: `'md'` (768px, default), `'sm'` (640px), `'lg'` (1024px) or `false` to keep it at every width. Show the same destinations in the Navbar or Sidebar above that width.

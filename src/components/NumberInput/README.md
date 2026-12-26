@@ -35,7 +35,7 @@ Drawn from the `Controlled` story.
 2. **Steppers** (`.srp-number-input__steppers`): the buttons that lower and raise it by one step.
 3. **Step** (`.srp-number-input__step`): one of them; holding it repeats.
 
-## Usage
+## How to use
 
 - Label it with [Field](../Field/README.md) and put the unit in the label or hint ("Weight (kg)").
 - Set `min`, `max` and `step` to the real limits, so the field keeps values within them.
@@ -43,12 +43,7 @@ Drawn from the `Controlled` story.
 - For money, set `currency` to its ISO 4217 code. The symbol goes where the locale writes it, and the value keeps the currency's decimals however coarse `step` is, so `12.5` stays $12.50. A `value` or `defaultValue` with more decimals than that is taken as shown: `19.995` shows as $20.00, and the form gets 20. With `formatOptions`, it's the same for the decimals they show. A controlled parent that keeps 19.995 isn't told, because nothing was edited.
 - Store money as whole minor units with `minorUnits`: `value`, `defaultValue`, `onValueChange`, `min`, `max` and `step` are then cents (`1999` is $19.99, `step={5}` is five cents), which avoids floating-point sums such as `0.1 + 0.2`. The minor units come from ISO 4217: 2 for most currencies, including IDR, 0 for JPY and KRW, 3 for KWD.
 
-### Do and don't
-
-- **Do:** Put the unit in the label, "Weight (kg)", and set `min`, `max` and `step` to the real limits. (`DoUnitInLabel`)
-- **Don't:** Leave the unit out: people have to guess whether it's kilograms or pounds. (`DontNoUnit`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -59,7 +54,7 @@ Drawn from the `Controlled` story.
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable; − and + are off with a plain cursor |
 | Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; − and + are off too |
 
-## Behavior
+### Behavior
 
 - On blur the text is parsed in the locale's marks, clamped, rounded to the step's decimals and written back in the locale's form. The locale's group mark counts as grouping only when the digits are grouped in threes, so `1.500` is 1500 in `id-ID` and `de-DE`, and `9.5` or `9,5` is 9.5 in any locale. Spaces, a currency symbol or %, a typographic minus and digits in other scripts are accepted. Text that isn't a number goes back to the last number, and screen readers are told (“abc” wasn’t accepted, so the previous value was kept.). Switching to another window or browser tab isn't leaving the field: the text waits until people come back.
 - The value is written in the locale's own digits, as Meter, Pagination and Calendar write numbers: `١٢٥٠٫٥` in `ar-EG`, `۱۲۵۰٫۵` in `fa-IR`. People can type digits in any script, Latin ones too, and the form always gets Latin digits (`1250.5`). Pass `numberingSystem="latn"` to show Latin digits instead.
@@ -70,6 +65,11 @@ Drawn from the `Controlled` story.
 - A typed number outside the limits isn't reported until blur, so a half-typed number never jumps.
 - The buttons are out of the Tab order, since the arrow keys do the same, and are disabled at the limits.
 - Holding − or + repeats: one step on the press, then after 400ms one every 50ms, until the pointer goes up or leaves the button, Escape is pressed, or the limit is reached. A screen reader's click is one step.
+
+### Do and don't
+
+- **Do:** Put the unit in the label, "Weight (kg)", and set `min`, `max` and `step` to the real limits. (`DoUnitInLabel`)
+- **Don't:** Leave the unit out: people have to guess whether it's kilograms or pounds. (`DontNoUnit`)
 
 ## Accessibility
 

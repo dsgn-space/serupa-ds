@@ -28,7 +28,7 @@ Drawn from the `Area` story.
 2. **Line** (`.srp-sparkline__line`): the values, oldest on the left, 2px wide whatever the box's shape.
 3. **Dot** (`.srp-sparkline__dot`): the latest value.
 
-## Usage
+## How to use
 
 - Give `label` the measure and the period ("Revenue, last 12 weeks"): the summary adds the numbers.
 - Show the latest number as text beside it. The sparkline is the shape of the trend, not the place to read a value.

@@ -35,7 +35,7 @@ Drawn from the `CustomValue` story.
 3. **Track** (`.srp-meter__track`): the whole range.
 4. **Fill** (`.srp-meter__fill`): how much of it is used, in the color of its zone (low, medium, high).
 
-## Usage
+## How to use
 
 - Give every meter a `label` that says what it measures ("Storage"), or an `aria-label`.
 - Use `formatValue` when a percentage isn't the clearest words: "7.2 of 10 GB", "Strong".
@@ -43,12 +43,7 @@ Drawn from the `CustomValue` story.
 - Pick `optimum` by what's good. Under `low`: low values are good (storage used, errors). Over `high`: high values are good (battery, a score). In between, or left out: the middle zone is good and both ends are less good (a temperature, a word count).
 - The percentage follows the locale from `SerupaProvider` (or the browser), as Progress does: "72%", "%72" in Turkish, "72 %" in French.
 
-### Do and don't
-
-- **Do:** Say the zone in words as well as color: "92%, almost full". (`DoSayTheZone`)
-- **Don't:** Leave a bare "92%" where only the color warns: people who can't tell the colors apart miss it. (`DontColorOnly`)
-
-## Zones
+### Zones
 
 With `low` and `high` set, the zone (also in `data-state`) is worked out the way browsers do it for `<meter>`:
 
@@ -60,9 +55,14 @@ With `low` and `high` set, the zone (also in `data-state`) is worked out the way
 
 Without `low` and `high` the bar is primary and `data-state` is `none`. `meterState(value, min, max, low, high, optimum)` returns the same zone, for text that goes with it.
 
-## Behavior
+### Behavior
 
 - The value is clamped between `min` and `max`, and the fill moves to a new value over 300ms (at once with `prefers-reduced-motion`).
+
+### Do and don't
+
+- **Do:** Say the zone in words as well as color: "92%, almost full". (`DoSayTheZone`)
+- **Don't:** Leave a bare "92%" where only the color warns: people who can't tell the colors apart miss it. (`DontColorOnly`)
 
 ## Accessibility
 

@@ -31,6 +31,7 @@ const Grid = ({ children }: { children: React.ReactNode }) => <div className="gr
 
 export const Playground: Story = {};
 
+/** The frame can be a border, a shadow or a fill. */
 export const Variants: Story = {
   render: () => <Grid>
     <Card><CardHeader title="Outline" description="A border and a hairline shadow" /></Card>
@@ -39,6 +40,7 @@ export const Variants: Story = {
   </Grid>,
 };
 
+/** Three amounts of space inside the card. */
 export const Padding: Story = {
   render: () => <Grid>
     <Card padding="sm"><CardHeader title="Small" description="12px" /></Card>
@@ -47,6 +49,7 @@ export const Padding: Story = {
   </Grid>,
 };
 
+/** With `href`, the whole card is one link. */
 export const AsLink: Story = {
   name: 'As a link',
   render: () => <ul role="list" className="grid gap-4 list-none m-0 p-0" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}>
@@ -55,6 +58,7 @@ export const AsLink: Story = {
   </ul>,
 };
 
+/** The card is a link, and the buttons inside it still work on their own. */
 export const LinkWithActions: Story = {
   name: 'As a link, with actions',
   render: () => <Card href="#atlas" style={{ maxWidth: 360 }}>
@@ -64,6 +68,7 @@ export const LinkWithActions: Story = {
   </Card>,
 };
 
+/** The footer's buttons at the end, or Back at one side and the rest at the other. */
 export const FooterLayouts: Story = {
   name: 'Footer layouts',
   render: () => <div className="flex flex-col gap-4" style={{ maxWidth: 400 }}>
@@ -72,6 +77,7 @@ export const FooterLayouts: Story = {
   </div>,
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => (
     <Card {...args} style={{ maxWidth: 280 }}>

@@ -31,20 +31,20 @@ Drawn from the `Extended` story. It's a primary [Button](../Button/README.md), s
 2. **Icon** (`.srp-btn__icon`): what the action does, the whole button when it isn't extended.
 3. **Label** (`.srp-btn__label`): the action in words beside the icon, when `extended`. With `extended="auto"` it sits in a `.srp-fab__label` inside, and folds to nothing while the page scrolls down and opens again on the way up.
 
-## Usage
+## How to use
 
 - One per screen, for the action people come to the screen for. Other actions go in the page.
 - Leave room at the end of the content so the FAB never covers the last item.
 - On a phone, an extended FAB covers a lot of a long list. `extended="auto"` folds it to its icon while the page scrolls down and opens it again on the way back up or at the top, so the label is there when people look for the action and out of the way while they read. It's named by its label either way. The width changes at once and the label fades in, or appears at once with reduced motion.
 
+### Placement
+
+- The offset is measured from the safe area. On a phone with a home bar or a notch, and with `viewport-fit=cover` in the viewport meta tag, the button sits above the bar instead of under it.
+
 ### Do and don't
 
 - **Do:** Use one FAB, for the action people come to the screen for. (`DoOneFab`)
 - **Don't:** Put several FABs on one screen: they compete and cover the content. (`DontSeveral`)
-
-## Placement
-
-- The offset is measured from the safe area. On a phone with a home bar or a notch, and with `viewport-fit=cover` in the viewport meta tag, the button sits above the bar instead of under it.
 
 ## Accessibility
 

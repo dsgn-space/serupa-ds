@@ -33,7 +33,7 @@ Drawn from the `Disabled` story.
 1. **Field** (`.srp-input__field`): where the date is typed, in the format shown in the hint.
 2. **Calendar button** (`.srp-date-picker__button`): opens a calendar to choose the date instead.
 
-## Usage
+## How to use
 
 - Always wrap it in [Field](../Field/README.md) with a label, and put the expected format in the `hint` ("mm/dd/yyyy") for people who type.
 - Set `min`, `max` or `isDateDisabled` rather than rejecting a date after it's entered: blocked days show in `fg-tertiary` and struck through in the calendar and a blocked typed date puts back the last good value.
@@ -42,12 +42,7 @@ Drawn from the `Disabled` story.
 - Keep a day from an API or database as the plain `"yyyy-mm-dd"` string and pass it as is: `value="2026-10-24"`, and store `iso` from `onValueChange`. `new Date("2026-10-24")` is UTC midnight, which is 23 October anywhere west of Greenwich; DatePicker warns once in the console when it's given such a Date there.
 - Match the `size` of the other fields in the same form.
 
-### Do and don't
-
-- **Do:** Wrap it in a [Field](../Field/README.md) with a label, and put the format in the `hint` for people who type. (`DoLabelAndFormat`)
-- **Don't:** Show it with no label or format: people can't tell what the date is for or how to type it. (`DontBareField`)
-
-## Date and time
+### Date and time
 
 For "when" (a meeting, a scheduled post, a delivery slot), pair DatePicker with [TimePicker](../TimePicker/README.md) in one `Field group`. It reads as one question with one legend, one hint and one error, and each part keeps its own label for screen readers.
 
@@ -65,7 +60,7 @@ For "when" (a meeting, a scheduled post, a delivery slot), pair DatePicker with 
 - **Store the parts, not a local Date.** Keep the day (`"yyyy-mm-dd"`), the time (`"HH:mm"`) and the zone's IANA name, and let the server turn them into an instant. A `Date` built in the browser takes the browser's zone, which is wrong when the zone was chosen.
 - **Keep the order of the locale's sentences:** date first, then time, then zone. On a narrow screen the parts wrap onto separate lines.
 
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -76,7 +71,7 @@ For "when" (a meeting, a scheduled post, a delivery slot), pair DatePicker with 
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the calendar button is off with a plain cursor, so the calendar doesn't open |
 | Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; the calendar button is off and the calendar doesn't open |
 
-## Behavior
+### Behavior
 
 - With `presets`, a list of shortcuts sits beside the days in the popup, after them in reading order and under them on a narrow screen. Your own take a day or a function that returns one, so "Next Monday" follows today: `presets={[{ label: "Next Monday", value: nextMonday }]}`. A shortcut whose day can't be chosen is disabled.
 - People type in the locale's numeric order (11/22/2025 in en-US, 22.11.2025 in de-DE) or as `2025-11-22` anywhere. Digits alone work too, as typed on a number keypad: `11222025` or `112225` in en-US, `22112025` in de-DE, or `20251122`. A two-digit year is the one within 50 years of today: in 2026, `85` is 1985 and `30` is 2030, so birth dates and deadlines both read right. A date pasted with its month as a word reads too, in the locale or in English, in full or cut short: `12 Mei 2025`, `May 12, 2025`, `12. März 2025`.
@@ -84,6 +79,18 @@ For "when" (a meeting, a scheduled post, a delivery slot), pair DatePicker with 
 - The text is read on blur and on Enter. A date that can't be read, or one that can't be chosen, puts back the last good value. An empty field clears it. Switching to another window or browser tab isn't leaving the field: the text waits until people come back.
 - A press anywhere on the box, on its side padding or past the calendar button, focuses the field with the caret at the end, as the text cursor over the box promises.
 - The calendar opens from the button or Alt+↓ in the field, showing the typed or chosen month with focus on that day. Picking a day or Escape closes it and returns focus to the field. A click outside or Tab past the calendar closes it too, leaving focus where it went. On a touch screen, a finger that starts a scroll outside leaves it open; a tap outside closes it.
+
+### Related
+
+- [Field](../Field/README.md): the label, hint and error around it.
+- [DateRangePicker](../DateRangePicker/README.md): two dates, start and end.
+- [Calendar](../Calendar/README.md): the calendar on its own, always visible.
+- [TimePicker](../TimePicker/README.md) and [TimeZonePicker](../TimeZonePicker/README.md): the time and its zone, for a date and time (see Date and time).
+
+### Do and don't
+
+- **Do:** Wrap it in a [Field](../Field/README.md) with a label, and put the format in the `hint` for people who type. (`DoLabelAndFormat`)
+- **Don't:** Show it with no label or format: people can't tell what the date is for or how to type it. (`DontBareField`)
 
 ## Accessibility
 
@@ -156,10 +163,3 @@ Each is an optional override: set it on the page, a container or one picker. The
 <!-- token-table:end -->
 
 The field itself uses Input's box (the `srp-input` classes and `--input-*` tokens), so it lines up with other fields.
-
-## Related
-
-- [Field](../Field/README.md): the label, hint and error around it.
-- [DateRangePicker](../DateRangePicker/README.md): two dates, start and end.
-- [Calendar](../Calendar/README.md): the calendar on its own, always visible.
-- [TimePicker](../TimePicker/README.md) and [TimeZonePicker](../TimeZonePicker/README.md): the time and its zone, for a date and time (see Date and time).

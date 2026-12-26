@@ -44,7 +44,7 @@ Drawn from the `Pill` story.
 3. **Icon** (`.srp-tabs__icon`): an optional picture beside the tab's name.
 4. **Panel** (`.srp-tabs__panel`): the content of the chosen tab.
 
-## Usage
+## How to use
 
 - Keep tab labels to a word or two. When the tabs don't fit, the row scrolls sideways: the edge with more tabs past it fades out, and the selected tab, or one reached with Tab, is always scrolled into view clear of the fade, but people can still miss the tabs out of view. It scrolls in a CSS grid track or a flex row too, without widening the page.
 - Use `orientation="vertical"` for a settings page or anything with more than about six tabs: a column at the start of the panels, which has room for them all.

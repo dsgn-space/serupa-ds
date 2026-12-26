@@ -44,7 +44,7 @@ Drawn from the `LongLabels` story.
 5. **Connector** (`.srp-stepper__connector`): the line to the next step, filled once this one is done.
 6. **Current step** (`.srp-stepper__step--current`): the stage you're on.
 
-## Usage
+## How to use
 
 - Keep step titles to a word or two, and put any detail in `description`.
 - Mark a step people can skip with `optional: true` rather than writing it in the title; it shows the "Optional" tag.
@@ -52,16 +52,16 @@ Drawn from the `LongLabels` story.
 - Pass `onStepClick` only when going back is safe: it makes completed steps buttons that go back to them.
 - For a form people can fill in any order, add `clickable="all"`: every step but the current one becomes a button, upcoming ones too.
 
-### Do and don't
-
-- **Do:** Title each step in a word or two, with any detail in `description` and `optional: true` for the "Optional" tag. (`DoShortTitles`)
-- **Don't:** Write sentences as step titles, or "(optional)" into one: the steps crowd and wrap. (`DontLongTitles`)
-
-## Behavior
+### Behavior
 
 - Upcoming steps have an outlined circle with their number, in the digits of the locale from `SerupaProvider` (or the browser), as Calendar writes its days: ٣ in Egyptian Arabic. The current step is filled in `accent` with a ring around it. Completed steps are filled with a check, and the line after them turns `accent`. Error steps are filled in danger. Warning steps have a warning-subtle circle, ringed and marked in warning text.
 - Horizontal lines stretch between steps, level with the middle of the circles.
 - When a horizontal Stepper is too narrow for its titles side by side (a phone, or 400% zoom), it keeps the circles and lines and shows one line under them: "Step 2 of 4: Profile". It switches back as soon as the titles fit, and the page never scrolls sideways. With many steps the lines shrink to 4px, and if the circles still don't fit they take the `sm` size, so eight steps fit a 320px screen. For descriptions people need to read on a phone, use `orientation="vertical"`.
+
+### Do and don't
+
+- **Do:** Title each step in a word or two, with any detail in `description` and `optional: true` for the "Optional" tag. (`DoShortTitles`)
+- **Don't:** Write sentences as step titles, or "(optional)" into one: the steps crowd and wrap. (`DontLongTitles`)
 
 ## Accessibility
 
@@ -92,7 +92,7 @@ Drawn from the `LongLabels` story.
 
 It renders a `<nav>`; name it with `aria-label` (default `'Progress'`). `className`, `ref` and other props go to the `<nav>`.
 
-## useSteps(options)
+### useSteps(options)
 
 The state of a form split into steps, to go with Stepper: which step is open, a check before each step forward, and focus moved to each step as it opens.
 

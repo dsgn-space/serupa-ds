@@ -40,7 +40,7 @@ Drawn from the `Collapsed` story.
 4. **More** (`.srp-breadcrumb__more`): opens the pages hidden when the trail is too long.
 5. **Current page** (`.srp-breadcrumb__item--current`): this page, last, not a link.
 
-## Usage
+## How to use
 
 - Go from the top level down to the current page, and make the current page the last item.
 - Label each item with the title people see on that page, so the trail matches where it leads.

@@ -6,22 +6,25 @@ import * as React from 'react';
 import { Badge } from '../../src/components/Badge/Badge';
 import { Button } from '../../src/components/Button/Button';
 import { CodeBlock } from '../../src/components/CodeBlock/CodeBlock';
+import { ContextualHelp } from '../../src/components/ContextualHelp/ContextualHelp';
 import { CopyButton } from '../../src/components/CopyButton/CopyButton';
 import { Heading } from '../../src/components/Heading/Heading';
+import { Field } from '../../src/components/Field/Field';
 import { Loader } from '../../src/components/Loader/Loader';
+import { Select } from '../../src/components/Select/Select';
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '../../src/components/Table/Table';
 import { Tab, TabList, TabPanel, Tabs } from '../../src/components/Tabs/Tabs';
 import { Markdown, elements } from './markdown';
-import since from '../../docs/since.json';
-import { sinceText, type Since } from '../../docs/since';
 import { pages, type ComponentDoc, type Page } from './pages';
 import { href } from './router';
 import { Drawn } from './drawn';
-import { ENGLISH, inLanguage, langProps, useExampleLanguage, type ExampleLanguage } from './language';
-import { LanguageMenu } from './LanguageMenu';
+import { ENGLISH, inLanguage, langProps, languageName, languages, ownName, pageLanguage, pickLanguage, useExampleLanguage, type ExampleLanguage } from './language';
+import { CopyPage } from './CopyPage';
+import { ExampleCodeBlock, codeOf, type Snippet } from './code';
+import translatedByAi from './translated-by-ai.json';
 import { PageWords } from './Shell';
 import { say } from './words';
-import { StoryView, entryOf, parameter, sourceOf, type StoryEntry } from './stories';
+import { StoryView, entryOf, parameter, type StoryEntry } from './stories';
 
 export { Markdown };
 // Storybook's Markdown overrides, which docs/blocks.tsx repeats when it adds its own table: the site's Markdown draws
@@ -30,15 +33,25 @@ export const AnchorMdx = 'a';
 export const CodeOrSourceMdx = 'code';
 export const HeadersMdx: Record<string, string> = {};
 
+export interface GuideProps {
+  /** The component's README.md. */
+  source: string;
+  /** Draws a part of it, with its anatomy diagram and its Do and don't pairs (docs/blocks.tsx GuideText). */
+  Text: React.ComponentType<{ children: string; slugify: Slugify }>;
+  slugify: Slugify;
+}
+type Slugify = (text: string, base: (text: string) => string) => string;
 export interface Docs {
   /** The stories of the page's stories file, as Storybook's context lists them. */
   componentStories: () => StoryEntry[];
   page: Page | null;
   /** The page's component and the ones it exports beside it, with their props. */
   docs: ComponentDoc[];
+  /** How a component's guide is drawn here (Guide.tsx): the docs' own Guide block draws this instead of itself. */
+  guide?: React.ComponentType<GuideProps>;
 }
 export const DocsContext = React.createContext<Docs>({ componentStories: () => [], page: null, docs: [] });
-const useDocs = () => React.useContext(DocsContext);
+export const useDocs = () => React.useContext(DocsContext);
 
 /** In Storybook this names the page and ties it to its stories; the site reads both from the file before it loads. */
 export function Meta(_props: { title?: string; of?: unknown; name?: string }) { return null; }
@@ -49,27 +62,28 @@ const STATUS = {
   deprecated: { tone: 'danger', label: 'Deprecated', title: 'Going in the next major release' },
 } as const;
 
-/** The page's title, with where it sits and, for a component that isn't stable, its status. */
+/** The page's title, with where it sits, the other names it goes by and, for a component that isn't stable, its status. */
 export function Title({ children }: { children?: React.ReactNode }) {
   const { page } = useDocs();
   const status = page && page.status !== 'stable' ? STATUS[page.status] : null;
   return <header className="site-title">
     {page && <p className="site-eyebrow">{[page.section, page.group].filter(Boolean).join(' · ')}</p>}
-    <div className="flex flex-wrap items-center gap-3">
-      <Heading level={1} className="site-h1">{children ?? page?.name}</Heading>
-      {status && <Badge tone={status.tone} title={status.title}>{status.label}</Badge>}
+    <div className="site-title__row">
+      <div className="flex flex-wrap items-center gap-3">
+        <Heading level={1} className="site-h1">{children ?? page?.name}</Heading>
+        {status && <Badge tone={status.tone} title={status.title}>{status.label}</Badge>}
+      </div>
+      {page?.component && <CopyPage page={page} component={page.component} />}
     </div>
-    {page?.component && <SinceLine name={page.component} />}
+    {page?.component && page.also.length > 0 && <p className="site-also">Also called: {page.also.join(', ')}</p>}
     {page && <GetIt page={page} />}
   </header>;
 }
 
 const PACKAGE = '@diki-stwn/serupa-ds';
-/** How to bring in a component, block or pattern, a press away: a component's import line, or the command that writes
- *  a block or pattern into the app, with a prompt that has a coding agent add it the Serupa way (a component's guide
- *  has its own "Copy for AI" further down). Other pages have neither. */
-function getIt(page: Page): { line: string; prompt?: string } | null {
-  if (page.component) return { line: `import { ${page.component} } from '${PACKAGE}';` };
+/** How to bring in a block or pattern, a press away: the command that writes it into the app, with a prompt that has a
+ *  coding agent add it the Serupa way. Other pages have neither. */
+function getIt(page: Page): { line: string; prompt: string } | null {
   const kind = /^src\/(blocks|patterns)\/(\w+)\//.exec(page.file);
   if (!kind?.[2]) return null;
   const name = kind[2], what = kind[1] === 'blocks' ? 'block' : 'pattern';
@@ -88,15 +102,9 @@ function GetIt({ page }: { page: Page }) {
   if (!it) return null;
   return <div className="site-get" data-print="hide">
     <code className="site-get__line">{it.line}</code>
-    <CopyButton value={it.line} variant="ghost" size="sm" iconOnly>{page.component ? 'Copy the import' : 'Copy the command'}</CopyButton>
-    {it.prompt && <CopyButton value={it.prompt} variant="outline" size="sm">Copy for AI</CopyButton>}
+    <CopyButton value={it.line} variant="ghost" size="sm" iconOnly>Copy the command</CopyButton>
+    <CopyButton value={it.prompt} variant="outline" size="sm">Copy for AI</CopyButton>
   </div>;
-}
-
-/** Which release the component came in and last changed its API, and its props new in the latest releases (docs/since.json). */
-function SinceLine({ name }: { name: string }) {
-  const text = sinceText((since as Record<string, Since>)[name]);
-  return text ? <div className="site-since"><Markdown plain>{text}</Markdown></div> : null;
 }
 
 /** What the component is, from its stories' description or the doc comment on its export. */
@@ -221,14 +229,14 @@ function OwnFrame({ entry, language = ENGLISH }: { entry: StoryEntry; language?:
 const heightOf = (entry: StoryEntry) => (parameter(entry, 'docs') as { story?: { height?: string } } | undefined)?.story?.height;
 
 /** One story in its frame: the live example, and its code on request. */
-function Demo({ entry }: { entry: StoryEntry }) {
-  const [code, setCode] = React.useState<string | null>(null);
+export function Demo({ entry, language = pageLanguage() }: { entry: StoryEntry; language?: ExampleLanguage }) {
+  // undefined until it's asked for, null when there is none.
+  const [code, setCode] = React.useState<Snippet | null | undefined>(undefined);
   const [open, setOpen] = React.useState(false);
   const id = React.useId();
-  const language = useExampleLanguage();
   const toggle = () => {
     setOpen((o) => !o);
-    if (code == null) void sourceOf(entry).then(setCode, () => setCode(''));
+    if (!code) void codeOf(entry).then(setCode, () => setCode(null));
   };
   // A whole screen (a pattern, a page shell, a bar fixed to the window) is a page of its own in a frame, as it is in
   // Storybook's canvas: its ids, its fixed parts and its rules on the page (:root:has()) stay inside, so two screens
@@ -239,14 +247,36 @@ function Demo({ entry }: { entry: StoryEntry }) {
       ? <div className="site-demo__stage" data-site-demo=""><OwnFrame entry={entry} language={language} /></div>
       : <Stage entry={entry} className="site-demo__stage" language={language} />}
     <PageWords><div className="site-demo__bar" data-print="hide">
-      <LanguageMenu />
-      <Button variant="ghost" size="sm" startIcon="code" aria-expanded={open} aria-controls={id} onClick={toggle}>{say(open ? 'Hide code' : 'Show code')}</Button>
-      <CopyButton value={() => sourceOf(entry)} variant="ghost" size="sm">{say('Copy code')}<span className="sr-only">: {entry.name}</span></CopyButton>
+      <Button variant="ghost" size="sm" startIcon="code" aria-expanded={open} aria-controls={id} onClick={toggle}>{say(open ? 'Hide code' : 'Show code')}<span className="sr-only">: {entry.name}</span></Button>
     </div></PageWords>
     <div id={id} className="site-demo__code" hidden={!open}>
-      {open && (code == null ? <Loader size="sm" label="Loading the code" /> : <CodeBlock language="tsx" title={`${entry.exportName} in ${entry.file.split('/').pop()}`} code={code} />)}
+      {open && (code === undefined ? <Loader size="sm" label="Loading the code" /> : code ? <ExampleCodeBlock snippet={code} name={entry.name} /> : <p className="site-p">The code couldn’t be loaded. Check your connection, then open it again.</p>)}
     </div>
   </div>;
+}
+
+// An example on the site in another language says its words were translated by a machine, in English and in it.
+const TRANSLATED = 'AI translated this text for the example. It may contain errors.';
+const notes: Record<string, string> = translatedByAi;
+
+/** One example in the language someone picks: the component's own words, dates, numbers and direction. For the
+ *  components a language changes (page.languages, tools/site/pages.mjs). The choice is kept for the next page. */
+export function Languages() {
+  const { componentStories, page } = useDocs();
+  const language = useExampleLanguage();
+  const first = componentStories().find((s) => s.exportName === page?.languages);
+  if (!first) return null;
+  const note = notes[language.id];
+  return <section aria-labelledby="languages-and-rtl">
+    <Heading level={2} id="languages-and-rtl" className="site-h site-h2">Languages and RTL</Heading>
+    <p className="site-p">The component’s own words, dates and numbers follow the language around it, and its layout mirrors in a right-to-left one. The text an app passes in stays as written.</p>
+    <div className="site-language">
+      <Field label="Language"><Select value={language.id} onChange={(e) => pickLanguage(e.target.value)}
+        options={languages().map((l) => ({ value: l, label: l === ENGLISH.id ? 'English' : `${languageName(l)} (${ownName(l)})` }))} /></Field>
+      {note && <ContextualHelp variant="info" label="About this translation"><p>{TRANSLATED}</p><p {...langProps(language)} className="mt-2">{note}</p></ContextualHelp>}
+    </div>
+    <Demo entry={first} language={language} />
+  </section>;
 }
 
 /** A story in its frame: <Canvas of={Stories.Default} />. */
@@ -264,12 +294,12 @@ export function Story({ of }: { of?: unknown }) {
   return parameter(entry, 'siteFrame') === true ? <div className="w-full" data-site-demo=""><OwnFrame entry={entry} /></div> : <Stage entry={entry} />;
 }
 
-/** The first story: the component as it usually looks. On a component's page the guide draws it under its lead
- *  (placed, docs/blocks.tsx Guide), so what the component is comes before it; the .mdx page's own Primary is empty. */
-export function Primary({ placed }: { placed?: boolean }) {
+/** The first story: the component as it usually looks. On a component's page the guide places it, with the examples and
+ *  the props (Guide.tsx), so the .mdx page's own blocks for them are empty. */
+export function Primary() {
   const { componentStories, page } = useDocs();
   const first = componentStories()[0];
-  if (page?.component && !placed) return null;
+  if (page?.component) return null;
   return first ? <Demo entry={first} /> : null;
 }
 
@@ -284,11 +314,13 @@ const lead = (entry: { name: string; description: string }) => {
   return rest.charAt(0).toUpperCase() + rest.slice(1);
 };
 
-/** Every story of the page, each under its name. */
-export function Stories({ title, includePrimary = true }: { title?: string; includePrimary?: boolean }) {
+/** Every story of the page, each under its name. On a component's page, only where the guide places them. */
+export function Stories({ title, includePrimary = true, placed = false }: { title?: string; includePrimary?: boolean; placed?: boolean }) {
+  const { page, componentStories } = useDocs();
   // A Do or a Don't is drawn in the guide's "Do and don't" section, beside its rule: not again among the examples.
-  const all = useDocs().componentStories().filter((entry) => !VERDICT.test(entry.name));
+  const all = componentStories().filter((entry) => !VERDICT.test(entry.name));
   const list = includePrimary ? all : all.slice(1);
+  if (page?.component && !placed || !list.length) return null;
   return <>
     {title ? <Heading level={2} className="site-h site-h2">{title}</Heading> : null}
     {list.map((entry) => <section key={entry.id} className="site-story" aria-labelledby={entry.slug}>
@@ -331,23 +363,14 @@ function PropsTable({ doc }: { doc: ComponentDoc }) {
   </>;
 }
 
-/** True inside a page's Markdown: there <Controls /> draws nothing, and the page draws the API after the guide and the
- * examples, so a reader learns what the component is for and sees it at work before the props reference (as Radix and
- * shadcn order theirs). Storybook keeps its live controls beside the primary story. */
-export const ApiAtEnd = React.createContext(false);
-
 /** The props, read from the TypeScript types: the component's own, and those of the parts it exports beside it. */
-export function Controls() {
+export function Controls({ placed = false }: { placed?: boolean }) {
   const { docs } = useDocs();
-  if (React.useContext(ApiAtEnd) || !docs.length) return null;
-  return <section aria-labelledby="api">
-    <Heading level={2} id="api" className="site-h site-h2">API</Heading>
-    <p className="site-p">Read from the component’s TypeScript types, so it is always what this version takes.</p>
-    {docs.length === 1 ? <PropsTable doc={docs[0]!} /> : <Tabs defaultValue={docs[0]!.name} size="sm">
-      <TabList aria-label="Components">{docs.map((d) => <Tab key={d.name} value={d.name}>{d.name}</Tab>)}</TabList>
-      {docs.map((d) => <TabPanel key={d.name} value={d.name}><PropsTable doc={d} /></TabPanel>)}
-    </Tabs>}
-  </section>;
+  if (!placed || !docs.length) return null;
+  return docs.length === 1 ? <PropsTable doc={docs[0]!} /> : <Tabs defaultValue={docs[0]!.name} size="sm">
+    <TabList aria-label="Components">{docs.map((d) => <Tab key={d.name} value={d.name}>{d.name}</Tab>)}</TabList>
+    {docs.map((d) => <TabPanel key={d.name} value={d.name}><PropsTable doc={d} /></TabPanel>)}
+  </Tabs>;
 }
 
 /** A snippet of code in a page: <Source language="tsx" code="…" />. */

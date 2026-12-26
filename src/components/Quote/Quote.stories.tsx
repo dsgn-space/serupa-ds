@@ -25,6 +25,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** The words, who said them and where. */
 export const Default: Story = {};
 /** With a picture of who said it, as a testimonial. */
 export const WithAvatar: Story = { args: { avatar: <Avatar name="Ada Rahman" size="sm" alt="" /> } };
@@ -44,6 +45,7 @@ export const Paragraphs: Story = {
   },
 };
 // The stress story (G14): long words, long labels, more items than fit; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     children: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung and a quote long enough to wrap several times in a narrow column, because some people have a lot to say.',

@@ -18,7 +18,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** A date that's already set, written the way the person's locale writes it. */
 export const WithValue: Story = { args: { defaultValue: new Date(2025, 10, 22) } };
+/** With a label and a hint. Days before today can't be picked. */
 export const InField: Story = {
   render: function Render() {
     const [due, setDue] = React.useState<Date | null>(null);
@@ -26,6 +28,7 @@ export const InField: Story = {
   },
 };
 // A date far back: type it, or open the calendar and click its heading for the months, then again for the years.
+/** The calendar opens on years as well as months, so a far date takes a few presses. */
 export const DateOfBirth: Story = {
   name: 'Date of birth',
   render: function Render() {
@@ -33,16 +36,22 @@ export const DateOfBirth: Story = {
     return <Field label="Date of birth" hint="mm/dd/yyyy. In the calendar, click the month for the months and years."><DatePicker value={born} onValueChange={setBorn} max={new Date()} /></Field>;
   },
 };
+/** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {
   render: () => <div className="flex flex-col gap-3">
     {(['sm', 'md', 'lg'] as const).map((s) => <DatePicker key={s} size={s} aria-label={s} defaultValue={new Date(2025, 10, 22)} />)}
   </div>,
 };
+/** The field, the names and the first day of the week follow `locale`. */
 export const German: Story = { args: { locale: 'de-DE', defaultValue: new Date(2025, 10, 22), buttonLabel: 'Datum wählen' } };
+/** The red edge goes with an error message from Field. */
 export const Invalid: Story = { args: { invalid: true } };
+/** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true, defaultValue: new Date(2025, 10, 22) } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defaultValue: new Date(2025, 10, 22) } };
 
+/** Text that's longer than there's room for. */
 export const OverflowNarrow: Story = {
   args: { defaultValue: '2026-12-31' },
   decorators: [(Story) => <div style={{ width: 140 }}><Story /></div>],

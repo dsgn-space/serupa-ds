@@ -28,6 +28,7 @@ export const Kinds: Story = {
   </DescriptionList>,
 };
 // The stress story (G14): a long value in a narrow column, revealed, wraps rather than widening it.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = { args: { value: 'GB82WEST12345698765432GB82WEST12345698765432', label: 'Account number', revealable: true }, render: (args) => <div style={{ width: 200 }}><MaskedValue {...args} revealed onRevealedChange={() => {}} /></div> };
 /** Don't: hide it all, so nobody can tell which card it is. */
 export const DontHideAll: Story = { tags: ['!visual'], name: "Don't: hide it all", args: { end: 0 } };

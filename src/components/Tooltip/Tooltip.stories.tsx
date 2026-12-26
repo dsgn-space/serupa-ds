@@ -18,6 +18,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** Point at a button or move the focus to it. */
 export const OnHover: Story = {
   name: 'On hover and focus',
   args: { defaultOpen: undefined },
@@ -28,27 +29,39 @@ export const OnHover: Story = {
   </div>,
 };
 
+/** The tooltip opens below the button, and moves to the other side when there's no room. */
 export const Bottom: Story = { name: 'Placement: bottom', args: { placement: 'bottom' } };
+/** The tooltip opens to the left of the button, and moves to the other side when there's no room. */
 export const Left: Story = { name: 'Placement: left', args: { placement: 'left' } };
+/** The tooltip opens to the right of the button, and moves to the other side when there's no room. */
 export const Right: Story = { name: 'Placement: right', args: { placement: 'right' } };
+/** Below the button, lined up with its start edge. */
 export const BottomStart: Story = { name: 'Placement: bottom-start', args: { placement: 'bottom-start' } };
+/** Above the button, lined up with its end edge. */
 export const TopEnd: Story = { name: 'Placement: top-end', args: { placement: 'top-end' } };
+/** To the right of the button, lined up with its bottom. */
 export const RightEnd: Story = { name: 'Placement: right-end', args: { placement: 'right-end' } };
+/** To the left of the button, lined up with its top. */
 export const LeftStart: Story = { name: 'Placement: left-start', args: { placement: 'left-start' } };
+/** To the left of the button, lined up with its bottom. */
 export const LeftEnd: Story = { name: 'Placement: left-end', args: { placement: 'left-end' } };
+/** Above the button, lined up with its start edge. */
 export const TopStart: Story = {
   name: 'Placement: top-start',
   args: { placement: 'top-start', content: 'Saves a copy to your device', children: <Button variant="secondary" startIcon="download">Download</Button> },
 };
+/** Below the button, lined up with its end edge. */
 export const BottomEnd: Story = {
   name: 'Placement: bottom-end',
   args: { placement: 'bottom-end', content: 'Saves a copy to your device', children: <Button variant="secondary" startIcon="download">Download</Button> },
 };
 
+/** A button with a label can have a hint too, such as its shortcut. */
 export const OnText: Story = {
   name: 'On a text button',
   args: { content: 'Ctrl + S', children: <Button variant="secondary" startIcon="save">Save</Button> },
 };
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   name: 'Long text',
   args: {
@@ -57,6 +70,7 @@ export const LongText: Story = {
   },
   decorators: [(Story) => <div style={{ minHeight: 120 }}><Story /></div>],
 };
+/** Says why an action isn't available. `aria-disabled` keeps the button reachable. */
 export const OnDisabledLooking: Story = {
   name: 'Explaining an unavailable action',
   args: {
@@ -64,6 +78,7 @@ export const OnDisabledLooking: Story = {
     children: <Button variant="outline" destructive aria-disabled="true" startIcon="delete">Delete</Button>,
   },
 };
+/** `disabled` turns the tooltip off and leaves the button as it was. */
 export const Disabled: Story = {
   name: 'Disabled (never shows)',
   args: { disabled: true },

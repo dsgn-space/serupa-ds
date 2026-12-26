@@ -21,17 +21,20 @@ const STATUS = ['neutral', 'primary', 'success', 'warning', 'danger', 'info'] as
 
 export const Playground: Story = {};
 
+/** `subtle` for most badges, `solid` for one that must stand out, and `outline` for busy surfaces. */
 export const Styles: Story = {
   render: () => <div className="flex flex-col gap-3">
     {(['subtle', 'solid', 'outline'] as const).map((v) => <Row key={v}>{STATUS.map((t) => <Badge key={t} variant={v} tone={t}>{t}</Badge>)}</Row>)}
   </div>,
 };
 
+/** Palette tones, for categories such as teams or topics. */
 export const CategoryTones: Story = {
   name: 'Category tones',
   render: () => <Row>{(['red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'] as const).map((t) => <Badge key={t} tone={t}>{t}</Badge>)}</Row>,
 };
 
+/** A dot, a live dot, an icon, a count, and a button that removes the badge. */
 export const Extras: Story = {
   render: () => <Row>
     <Badge tone="success" dot>Online</Badge>
@@ -46,6 +49,7 @@ export const Extras: Story = {
   </Row>,
 };
 
+/** With `onClick` or `href`, a badge becomes a button or a link and reacts to hover. */
 export const Interactive: Story = {
   render: () => <Row>
     <Badge onClick={() => {}}>Filter: Open</Badge>
@@ -55,6 +59,7 @@ export const Interactive: Story = {
   </Row>,
 };
 
+/** Text that's longer than there's room for. */
 export const LongLabel: Story = {
   render: (args) => (
     <div className="flex flex-col items-start gap-2 w-40">

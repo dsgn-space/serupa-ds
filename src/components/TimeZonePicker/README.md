@@ -22,7 +22,14 @@ import { TimeZonePicker } from "@diki-stwn/serupa-ds";
 - To show a time in the reader's own zone: the browser already knows it. Write it with [FormattedDate](../FormattedDate/README.md), and only ask when they want another.
 - A short, fixed list of offices: a [Select](../Select/README.md) with their names says more than a list of cities.
 
-## Usage
+## Anatomy
+
+Drawn from the `Playground` story.
+
+1. **Field** (`.srp-input__field`): where people type a city, a country or an offset.
+2. **Open button** (`.srp-combobox__toggle`): opens the list of time zones.
+
+## How to use
 
 - Put it in a [Field](../Field/README.md) with a label, or give it `aria-label`. It's a [Combobox](../Combobox/README.md), so its other props (`size`, `clearable`, `disabled`, `readOnly`, `name`, `invalid`…) work the same. `readOnly` keeps it focusable and read out with `aria-readonly`, and a form still sends the zone, while typing and presses neither open the list nor change it.
 - The value is an IANA name ("America/New_York"), which `Intl.DateTimeFormat`'s `timeZone`, `Temporal` and most servers take. Store that, not the offset: the offset changes with daylight saving time.

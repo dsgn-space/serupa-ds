@@ -44,7 +44,7 @@ Drawn from the `FullScreen` story.
 5. **Body** (`.srp-dialog__body`): the content; it scrolls when it's taller than the screen.
 6. **Footer** (`.srp-dialog__footer`): the actions, the main one last.
 
-## Usage
+## How to use
 
 - Use a `title` that says what the dialog is for; for a confirmation, ask the question: "Delete Atlas?".
 - Name the buttons in `footer` after what they do ("Delete", "Keep"), not "OK" and "Cancel" alone, and put the main action last.
@@ -64,14 +64,7 @@ Drawn from the `FullScreen` story.
 
 - Keep it outside any `<form>`. The panel renders where it's placed, so inside a form its own form nests in the page's (Enter reloads the page) and Enter in its field submits the page's form. Place it after the form; a field that belongs to the page's form can say so with the `form` attribute. In development it warns (`overlay-in-form`).
 
-### Do and don't
-
-- **Do:** Ask the question in the title, and name the buttons for what they do: "Delete Atlas?", with Keep project and Delete project. (`DoAskTheQuestion`)
-- **Don't:** Ask "Are you sure?" with OK and Cancel: people have to read the rest to learn what OK does. (`DontAreYouSure`)
-- **Do:** Put the main action last in `footer`, where reading ends. (`DoMainActionLast`)
-- **Don't:** Put it first: people pass it on the way to Cancel, and the order differs from every other dialog. (`DontMainActionFirst`)
-
-## Behavior
+### Behavior
 
 - Opening moves focus to the first thing in it that takes focus. To choose another, pass its ref as `initialFocus` (Cancel in a confirmation, so Enter doesn't delete), or put `data-autofocus` on it (React's `autoFocus` runs while the dialog is still hidden, so it can't). Closing moves focus back to where it was. When closing takes that away (a confirmation that deletes the row it was opened from), pass `finalFocus`, such as the next row or the list's heading, so focus doesn't fall to the top of the page.
 - A body taller than the screen takes Tab focus (with a focus ring) when it scrolls, so the arrow keys and Page Down scroll it in every browser, even with nothing focusable inside. It's a region named by the title.
@@ -83,6 +76,13 @@ Drawn from the `FullScreen` story.
 - With `unsaved`, Escape, the ×, the backdrop or the browser closing it first ask "Discard changes?" in a small alert dialog on top, with Keep editing focused. Keep editing (or Escape) goes back to the form as it was; Discard closes both, and only then does `onOpenChange(false)` come, with the reason of the first request. Leaving or reloading the page while it's open asks too (the browser's own `beforeunload` question). Set it from your form's state (`unsaved={name !== saved.name}`), and back to `false` once saved. Your own Cancel button sets `open` itself, so it closes without asking.
 - To keep it open for some other reason, leave `open` true when `onOpenChange(false)` comes. Chromium closes a modal dialog itself on a second Escape with no click in between; the component shows it again, so `open` stays the truth.
 - Under `<React.StrictMode>`, a Dialog that is open on its first render stays the innermost modal, so toasts and announcements still move into it.
+
+### Do and don't
+
+- **Do:** Ask the question in the title, and name the buttons for what they do: "Delete Atlas?", with Keep project and Delete project. (`DoAskTheQuestion`)
+- **Don't:** Ask "Are you sure?" with OK and Cancel: people have to read the rest to learn what OK does. (`DontAreYouSure`)
+- **Do:** Put the main action last in `footer`, where reading ends. (`DoMainActionLast`)
+- **Don't:** Put it first: people pass it on the way to Cancel, and the order differs from every other dialog. (`DontMainActionFirst`)
 
 ## Accessibility
 
@@ -123,7 +123,7 @@ Drawn from the `FullScreen` story.
 
 `children` is the body, which scrolls when it's taller than the screen. `className`, `style`, `ref` and everything else go to the `<dialog>`, which has `data-component="dialog"` and `data-size`.
 
-## useUnsavedChanges(unsaved)
+### useUnsavedChanges(unsaved)
 
 The same "Discard changes?" question, for a form or a page that isn't in a Dialog: a settings page, an editor.
 

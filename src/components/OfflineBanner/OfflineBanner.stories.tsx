@@ -17,13 +17,16 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = { args: { online: false, placement: 'inline', children: "Changes are kept and sent when you're back." } };
 
 // The stories set online={false} so the bar shows; an app leaves it out.
+/** Shows at the edge of the screen while there's no connection. */
 export const Default: Story = {};
 
+/** Say what happens to people's work. */
 export const WithMoreWords: Story = {
   args: { children: "Changes are kept on this device and sent when you're back." },
 };
 
 // Drops and comes back on a button, as it would on the network: "Back online" shows for a moment, then it slides away.
+/** When the connection comes back, it says so and leaves. */
 export const DropAndReturn: Story = {
   tags: ['!visual'],
   args: { online: undefined },
@@ -39,6 +42,7 @@ export const DropAndReturn: Story = {
 };
 
 // The stress story (G14): long words in a narrow column wrap under the first line, the icon stays on it.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { children: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung forms are kept on this device and sent when the connection comes back.' },
   render: (args) => <div style={{ maxWidth: 260 }}><OfflineBanner {...args} /></div>,

@@ -35,6 +35,7 @@ export const Statuses: Story = {
   </div>,
 };
 // The stress story (G14): a long value makes a denser code at the smallest size, and the expired status at sm.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => <div className="flex gap-6 flex-wrap">
     <QRCode {...args} size="sm" value={'otpauth://totp/Serupa:ada.lovelace@example.com?secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP&issuer=Serupa&algorithm=SHA1&digits=6&period=30'} label="Authenticator setup code" />

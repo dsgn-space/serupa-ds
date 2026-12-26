@@ -38,7 +38,7 @@ Drawn from the `Default` story.
 3. **Term** (`.srp-description-list__term`): the `<dt>`, what the value is, in medium weight.
 4. **Details** (`.srp-description-list__details`): the `<dd>`, the value itself.
 
-## Usage
+## How to use
 
 - **Layouts:** `inline` (default) puts the term in a column a third of the list wide, beside its details, and stacks them when the list is under 480px wide (a container query, so a list in a narrow card stacks on a wide screen too). `stacked` always puts the term above. `split` puts the details at the end of the term's row, in tabular figures, and moves them under it when both don't fit: totals, settings, shortcuts.
 - **Dividers:** `dividers` draws a hairline between items, with the item gap above and below each.

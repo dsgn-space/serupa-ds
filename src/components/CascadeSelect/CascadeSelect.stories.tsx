@@ -32,18 +32,22 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** The field shows the whole path to the choice. */
 export const Chosen: Story = { name: 'With a path chosen', args: { defaultValue: ['jabar', 'bandung', 'coblong'] } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: ['jabar', 'bandung', 'coblong'] } };
 
 /** Open, three columns deep, the chosen district checked. */
 export const Open: Story = { args: { defaultValue: ['jabar', 'bandung', 'coblong'], defaultOpen: true } };
 
+/** With a label, a hint and an error from Field. */
 export const InAField: Story = {
   name: 'In a Field',
   args: { 'aria-label': undefined },
   render: (args) => <Field label="Alamat" hint="Provinsi, kabupaten atau kota, lalu kecamatan." error="Pilih kecamatan." required><CascadeSelect {...args} /></Field>,
 };
 
+/** `selectParents` lets people stop at a province or a city, not only at the last level. */
 export const ParentsToo: Story = { name: 'Choosing a parent', args: { selectParents: true, defaultValue: ['jateng'] } };
 
 function fakeLoad(path: CascadeOption[]): Promise<CascadeOption[]> {
@@ -58,6 +62,7 @@ export const Loading: Story = {
   args: { options: [{ value: 'a', label: 'Wilayah A' }, { value: 'b', label: 'Wilayah B' }], loadOptions: fakeLoad },
 };
 
+/** Small, large, invalid and disabled. */
 export const States: Story = {
   render: () => <div className="flex flex-col gap-3">
     <CascadeSelect aria-label="Size small" size="sm" options={regions} defaultValue={['bali', 'denpasar', 'denpasar-selatan']} />
@@ -71,6 +76,7 @@ function Controlled() {
   const [v, setV] = React.useState<string[]>(['jatim', 'surabaya', 'gubeng']);
   return <div className="flex flex-col gap-2"><CascadeSelect aria-label="Wilayah" options={regions} levels={levels} value={v} onValueChange={setV} /><output>{v.join(' / ') || '—'}</output></div>;
 }
+/** You keep the chosen path in state and can set it from outside. */
 export const ControlledValue: Story = { name: 'Controlled', render: () => <Controlled /> };
 
 // The stress story (G14): long words, long labels, more items than fit; the visual baselines show how it copes.
@@ -78,6 +84,7 @@ const long: CascadeOption[] = [
   { value: 'x', label: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung', children: Array.from({ length: 14 }, (_, i) => ({ value: 'x' + i, label: 'A label long enough to wrap twice in a narrow column, number ' + (i + 1) })) },
   ...Array.from({ length: 12 }, (_, i) => ({ value: 'y' + i, label: 'Provinsi ' + (i + 1) })),
 ];
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { options: long, defaultValue: ['x', 'x3'], defaultOpen: true },
   decorators: [(Story) => <div style={{ width: 220 }}><Story /></div>],

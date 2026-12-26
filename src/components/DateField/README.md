@@ -31,7 +31,7 @@ Drawn from the `Playground` story.
 2. **Box** (`.srp-date-field__input`): an [Input](../Input/README.md) sized for two digits, or four for the year, with DD, MM or YYYY in it while it's empty.
 3. **Order and example** (`.srp-date-field__hint`): "Day, month, year. For example, 27 03 2007", in the boxes' order.
 
-## Usage
+## How to use
 
 - Name it with a [Field](../Field/README.md) label ("Date of birth") or `aria-label`. The DateField says its own order and gives an example under the boxes, in the language and order it has, so leave both out of the Field's hint. Use the hint for what else helps, such as where to find the date ("On the back of your card").
 - The boxes take digits only, up to 2, 2 and 4: a letter typed or pasted is dropped, and digits in any script are read as 0–9. A wrong number isn't blocked or changed (a day of 55 stays), so a mistake can be read and fixed. A `/`, `.`, `-` or space after a number moves to the next box, and a whole date pasted into any box ("17/08/1945", "1945-08-17", "17 Agustus 1945") fills all three.

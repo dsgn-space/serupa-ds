@@ -4,14 +4,7 @@
 //   components.ts    export * from each src/components/<Name>/index.ts (src/index.ts re-exports it)
 //   globals.ts       ComponentGlobals: those values by name, for window.Serupa's type on plain pages
 //   components.css   @import of each <Name>.css, in the order of src/styles/cascade.txt, then the rest A to Z
-//   status.ts        each component that isn't stable (alpha, beta or deprecated, from the doc comment on its
-//                    export), for the docs pages
-//   component/<Name>.json  in docs/generated/: each component's test names, grouped as its <Name>.test.tsx groups
-//                    them, and the CHANGELOG.md entries that name it, for the "What the tests check" and "Changes" parts
-//                    of its docs page (docs/blocks.tsx). One file a component, so its page loads its own few KB rather
-//                    than every component's tests and the whole changelog (1 MB together, the site audit of
-//                    16 December 2026)
-//   pages.ts         in docs/generated/ too: each component's docs page id, which every docs page reads to link
+//   pages.ts         in docs/generated/: each component's docs page id, which every docs page reads to link
 //                    component names (docs/blocks.tsx)
 //   facts.ts         in docs/generated/ too: each component's other names, label uses and tokens, and the waiting
 //                    changesets, which only a few docs sections read, so the blocks load it when one is drawn
@@ -27,7 +20,6 @@
 // agents' skill (skills/serupa/SKILL.md) gets the same index as a plain list, at the same times.
 import fs from 'node:fs';
 import path from 'node:path';
-import { changesFor } from '../../docs/changes.ts';
 
 const HERE = import.meta.dirname;
 const ROOT = path.resolve(HERE, '..', '..');
@@ -76,24 +68,6 @@ const write = (file, text) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, text);
 };
-
-// A string literal in a test file: '…', "…" or `…` (a template's ${…} kept as written).
-const STR = "'((?:\\\\.|[^'\\\\])*)'|\"((?:\\\\.|[^\"\\\\])*)\"|`((?:\\\\.|[^`\\\\])*)`";
-/** The names of a component's tests, under the describe() they're in, skipped and todo tests left out. */
-export function testNames(n, root = ROOT) {
-  const file = path.join(root, 'src', 'components', n, `${n}.test.tsx`);
-  if (!fs.existsSync(file)) return [];
-  const src = fs.readFileSync(file, 'utf8');
-  const groups = [];
-  const re = new RegExp(String.raw`(?<![\w.])(describe|test|it)(\.only|\.skip|\.todo|\.each\([^)]*\)|\.concurrent)?\(\s*(?:${STR})`, 'g');
-  for (const m of src.matchAll(re)) {
-    if (m[2] === '.skip' || m[2] === '.todo') continue;
-    const name = (m[3] ?? m[4] ?? m[5]).replace(/\\(.)/g, '$1');
-    if (m[1] === 'describe') groups.push({ group: name, tests: [] });
-    else (groups.at(-1) || groups[groups.push({ group: n, tests: [] }) - 1]).tests.push(name);
-  }
-  return groups.filter((g) => g.tests.length);
-}
 
 /** docs/generated/pages.ts and facts.ts: what the docs blocks need from every component folder at once, read here
  *  rather than by the page. A page that imported each README, story file, stylesheet and token file to draw one link
@@ -178,9 +152,7 @@ import guide from './README.md?raw';
 
 <Guide source={guide} />
 
-## Examples
-
-<Stories title="" includePrimary={false} />
+<Stories title="Examples" includePrimary={false} />
 `;
 
 export function buildRegistry(root = ROOT) {
@@ -212,20 +184,10 @@ export function buildRegistry(root = ROOT) {
     // Indonesian words to every project that never imports idLabels.
     + `export const componentEn: ComponentLabels = /* @__PURE__ */ Object.assign({}, ${worded.map((n) => `${n}.en`).join(', ')});\n`
     + `export const componentId: ComponentLabels = /* @__PURE__ */ Object.assign({}, ${worded.map((n) => `${n}.id`).join(', ')});\n`);
-  // For the docs pages too: what each component's tests check, by their names, and its changes, a file each.
-  const changelog = fs.existsSync(path.join(root, 'CHANGELOG.md')) ? fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8') : '';
-  const each = path.join(root, 'docs', 'generated', 'component');
-  fs.mkdirSync(each, { recursive: true });
-  for (const f of fs.readdirSync(each)) if (!all.includes(f.replace(/\.json$/, ''))) fs.rmSync(path.join(each, f));
-  for (const n of all) write(path.join(each, `${n}.json`), JSON.stringify({ tests: testNames(n, root), changes: changesFor(n, changelog) }) + '\n');
-  fs.rmSync(path.join(root, 'docs', 'generated', 'tested.ts'), { force: true });
-  // For the docs pages (docs/blocks.tsx), not the package: each component that isn't stable, and its status.
-  const unstable = all.map((n) => [n, status(n, root)]).filter(([, st]) => st !== 'stable');
+  // The files older versions of this script wrote for the docs pages.
+  for (const gone of ['tested.ts', 'component', 'status.ts']) fs.rmSync(path.join(root, 'docs', 'generated', gone), { recursive: true, force: true });
   // In docs/generated/, not src/: nothing in the package reads it.
   fs.mkdirSync(path.join(root, 'docs', 'generated'), { recursive: true });
-  write(path.join(root, 'docs', 'generated', 'status.ts'), BANNER
-    + '/** Each component that isn\'t stable, by name: alpha, beta or deprecated, from the doc comment on its export. */\n'
-    + `export const componentStatus: Record<string, 'alpha' | 'beta' | 'deprecated'> = {${unstable.map(([n, st]) => ` ${n}: '${st}'`).join(',')}${unstable.length ? ' ' : ''}};\n`);
   for (const n of all) if (fs.existsSync(path.join(base, n, `${n}.stories.tsx`))) write(path.join(base, n, `${n}.mdx`), docsPage(n));
   const { pages, facts } = docsFacts(root);
   write(path.join(root, 'docs', 'generated', 'pages.ts'), BANNER + pages);

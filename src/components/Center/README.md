@@ -26,7 +26,7 @@ import { Center, Card } from "@diki-stwn/serupa-ds";
 - A column of items with space between them: use [Stack](../Stack/README.md), inside the Center when you need both.
 - A band of a long page with its own background: use [PageSection](../PageSection/README.md) instead.
 
-## Usage
+## How to use
 
 - Pick `maxWidth` from the sizing tokens: `container-sm` (384px) for a sign-in form, `container-md` (448px, the default) for a longer form, `container-2xl` (672px) for a short article.
 - `vertical` makes it at least the screen's height. Use it once, around a page's content, not inside a scrolling page.

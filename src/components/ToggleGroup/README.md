@@ -31,7 +31,15 @@ import { ToggleGroup, ToggleButton } from "@diki-stwn/serupa-ds";
 - One on/off setting: a [ToggleButton](../ToggleButton/README.md) alone, or a [Switch](../Switch/README.md) in a form.
 - Actions that don't stay on (Copy, Paste): a [ButtonGroup](../ButtonGroup/README.md) of Buttons.
 
-## Usage
+## Anatomy
+
+Drawn from the `Playground` story.
+
+1. **Group** (`.srp-toggle-group`): names the set and joins its buttons.
+2. **Chosen button** (`.srp-toggle-button--pressed`): an option that is on, drawn filled.
+3. **Icon** (`.srp-btn__icon`): what the option does. A label can take its place.
+
+## How to use
 
 - Give each ToggleButton a `value`. Children without one, such as a Divider, render as they are.
 - `selectionMode="single"` (the default) turns the others off when one turns on. Pressing the one that's on turns it off, unless `required`.

@@ -33,10 +33,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 // Shortcuts the app doesn't set up itself (the browser's, an editor's) can be listed too.
+/** Shortcuts something else handles, such as a text editor, can be listed too. */
 export const WithListedShortcuts: Story = {
   args: { defaultOpen: true, shortcuts: [{ keys: ['mod', 'B'], description: 'Bold', group: 'Editor' }, { keys: ['mod', 'I'], description: 'Italic', group: 'Editor' }] },
 };
 // The stress story (G14): long descriptions and group names wrap, and the keys stay on one line at the end.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     defaultOpen: true,

@@ -14,21 +14,27 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** `ratio` keeps the picture's room while it loads, so the page doesn't jump. */
 export const Ratios: Story = {
   render: (args) => <div className="flex flex-wrap items-start gap-4">
     {(['auto', 'square', '4:3', 'video'] as const).map((r) => <Image key={r} {...args} ratio={r} alt={'A hillside at dusk, ' + r} frameProps={{ style: { width: 180 } }} />)}
   </div>,
 };
+/** The whole picture shows, with room around it, instead of being cropped. */
 export const Contain: Story = { args: { ratio: 'square', fit: 'contain' } };
+/** A press opens the picture at full size. */
 export const Viewable: Story = { args: { viewable: true } };
+/** `onRemove` adds a button that takes the picture away. */
 export const Removable: Story = {
   render: function Render(args) {
     const [shown, setShown] = React.useState(true);
     return shown ? <Image {...args} alt={args.alt} viewable onRemove={() => setShown(false)} /> : <button type="button" onClick={() => setShown(true)}>Put it back</button>;
   },
 };
+/** When the picture can't load, its alt text shows. */
 export const Fallback: Story = { args: { src: 'data:image/png;base64,broken', ratio: 'square', frameProps: { style: { width: 160 } } } };
 
+/** Long words and many items, in a narrow space. */
 export const Overflow: Story = {
   name: 'Overflow: narrow frame',
   args: { ratio: 'auto', frameProps: { style: { width: 120 } } },

@@ -41,7 +41,7 @@ Drawn from the `Default` story, opened.
 
 The element the step points at gets a 2px primary ring (`[data-tour-target]`), set by the tour and taken off when it moves on.
 
-## Usage
+## How to use
 
 - Keep it short: three to five steps, a title and a sentence or two each. Say what the part does for them, not what it is.
 - Start it from something they press, or once on a first visit, and remember (`onFinish`, `onOpenChange`) that they've seen it.

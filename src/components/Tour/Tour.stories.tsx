@@ -50,17 +50,23 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = { args: { open: true } };
+/** The first step has no Back button. */
 export const Default: Story = { name: 'First step', args: { open: true } };
+/** Back and Next. */
 export const Middle: Story = { name: 'A middle step (Back and Next)', args: { open: true, defaultStep: 1 } };
+/** The last step ends with Done. */
 export const Last: Story = { name: 'Last step (Done)', args: { open: true, defaultStep: 2 } };
 // A welcome with nothing to point at sits in the middle of the screen.
+/** A step with nothing to point at sits in the middle of the screen. */
 export const Centered: Story = {
   name: 'No target: in the middle',
   args: { open: true },
   render: view((p: Parts) => [{ title: 'Welcome to Projects', content: 'A quick look at the three things you\'ll use most. It takes under a minute.' }, ...basic(p)]),
 };
+/** Nothing shows until you open it. */
 export const Closed: Story = { args: { open: false } };
 // The stress story (G14): a long title and text in a narrow screen; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { open: true },
   render: view((p: Parts) => [{ target: p.create, title: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung, a title long enough to wrap twice', content: 'A long explanation that keeps going, so the panel has to wrap its text across several lines and still keep its buttons in reach at the bottom, even on a narrow phone screen.' }]),

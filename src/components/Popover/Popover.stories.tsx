@@ -37,6 +37,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = { args: { open: true } };
 
+/** A short explanation from an icon button. */
 export const Info: Story = {
   render: () => (
     <div className="p-6 min-h-40">
@@ -47,19 +48,31 @@ export const Info: Story = {
   ),
 };
 
+/** The popover opens below the button, and moves to the other side when there's no room. */
 export const Bottom: Story = { name: 'Placement: bottom', args: { open: true, placement: 'bottom' }, decorators: [centered], parameters: { centered: true } };
+/** The popover opens above the button, and moves to the other side when there's no room. */
 export const Top: Story = { name: 'Placement: top', args: { open: true, placement: 'top' }, decorators: [centered], parameters: { centered: true } };
+/** The popover opens to the right of the button, and moves to the other side when there's no room. */
 export const Right: Story = { name: 'Placement: right', args: { open: true, placement: 'right' }, decorators: [centered], parameters: { centered: true } };
+/** The popover opens to the left of the button, and moves to the other side when there's no room. */
 export const Left: Story = { name: 'Placement: left', args: { open: true, placement: 'left' }, decorators: [centered], parameters: { centered: true } };
+/** Below the button, lined up with its end edge. */
 export const BottomEnd: Story = { name: 'Placement: bottom-end', args: { open: true, placement: 'bottom-end' }, decorators: [centered], parameters: { centered: true } };
+/** Above the button, lined up with its start edge. */
 export const TopStart: Story = { name: 'Placement: top-start', args: { open: true, placement: 'top-start' }, decorators: [centered], parameters: { centered: true } };
+/** Above the button, lined up with its end edge. */
 export const TopEnd: Story = { name: 'Placement: top-end', args: { open: true, placement: 'top-end' }, decorators: [centered], parameters: { centered: true } };
+/** To the right of the button, lined up with its bottom. */
 export const RightEnd: Story = { name: 'Placement: right-end', args: { open: true, placement: 'right-end' }, decorators: [centered], parameters: { centered: true } };
+/** To the left of the button, lined up with its top. */
 export const LeftStart: Story = { name: 'Placement: left-start', args: { open: true, placement: 'left-start' }, decorators: [centered], parameters: { centered: true } };
+/** To the left of the button, lined up with its bottom. */
 export const LeftEnd: Story = { name: 'Placement: left-end', args: { open: true, placement: 'left-end' }, decorators: [centered], parameters: { centered: true } };
 
 // sheet: along the foot of the screen, full width (sheet="mobile" does this only under 640px).
+/** On a phone it opens as a sheet from the bottom of the screen. */
 export const Sheet: Story = { args: { open: true, sheet: true, title: 'Share' } };
+/** Without a title, name it with `aria-label`. */
 export const WithoutTitle: Story = {
   name: 'Without a title',
   args: {
@@ -68,6 +81,7 @@ export const WithoutTitle: Story = {
     children: 'You’re billed on the 1st of each month. Changes apply from the next bill.',
   },
 };
+/** A few choices, with buttons that apply or clear them. */
 export const Filters: Story = {
   name: 'With checkboxes and actions',
   args: {
@@ -84,6 +98,7 @@ export const Filters: Story = {
   },
   decorators: [(Story) => <div data-room-for-overlay="" style={{ minHeight: 300 }}><Story /></div>],
 };
+/** Long words and many items, in a narrow space. */
 export const LongContent: Story = {
   name: 'Long content',
   args: {

@@ -1,19 +1,12 @@
 // The story page: why Serupa exists and how it is made (site/content/story.md, the one piece of the site written
-// for it alone), then the principles and the decisions on record, both read from their sources.
+// for it alone), then the principles, read from their page.
 import * as React from 'react';
-import facts from 'virtual:site-facts';
 import story from '../content/story.md?raw';
 import { Button } from '../../src/components/Button/Button';
 import { Heading } from '../../src/components/Heading/Heading';
 import { Principle, PRINCIPLES } from './principles';
 import { Markdown } from './markdown';
 import { Shell } from './Shell';
-
-// A decision's number as the list shows it: "0011" is 11, "0003" is 03.
-const n = (id: string) => id.replace(/^0+/, '').padStart(2, '0');
-const replaced = facts.decisions.filter((d) => d.replacedBy).length;
-// The numbers are hidden from screen readers (the list is read as titles), so the decision that replaced one is named.
-const title = (id: string) => facts.decisions.find((d) => d.id === id)?.title.replace(/`/g, '') ?? id;
 
 export function About() {
   React.useEffect(() => { document.title = 'The story · Serupa'; window.scrollTo(0, 0); }, []);
@@ -31,17 +24,7 @@ export function About() {
       <ol className="site-principles site-principles--two" role="list">
         {PRINCIPLES.map((p, i) => <Principle key={p.name} name={p.name} line={p.line} n={i + 1} />)}
       </ol>
-      <p className="site-more"><Button href="/foundations/design-principles" variant="outline" endIcon="arrow_forward">Each principle, with examples</Button></p>
-
-      <Heading level={2} id="decisions" className="site-h site-h2">Decisions on record</Heading>
-      <p className="site-p">The choices that shape the system are written down with the options that were weighed, so a later change starts from the reasons and not from a guess. There are {facts.decisions.length} so far{replaced ? `, ${replaced} of them since replaced by a later one` : ''}.</p>
-      <ol className="site-decisions" role="list">
-        {facts.decisions.map((d) => <li key={d.id} className="site-decision">
-          <span className="site-decision__n" aria-hidden="true">{n(d.id)}</span>
-          <Markdown plain>{d.title}</Markdown>
-          {d.replacedBy && <span className="site-decision__note">Replaced by <span aria-hidden="true">{n(d.replacedBy)}</span><span className="sr-only">{title(d.replacedBy)}</span></span>}
-        </li>)}
-      </ol>
+      <p className="site-more"><Button href="/foundations/design-principles" variant="outline" endIcon="arrow_forward">The design principles</Button></p>
 
       <Heading level={2} id="next" className="site-h site-h2">See it at work</Heading>
       <p className="site-p">The showcase puts the patterns on a phone, a tablet and a laptop, and the themes page shows one piece of product under every theme.</p>

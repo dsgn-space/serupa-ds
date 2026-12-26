@@ -18,6 +18,11 @@ declare module 'virtual:site-props' {
 }
 
 declare module 'virtual:site-facts' {
-  const facts: { principles: Array<{ name: string; line: string }>; decisions: Array<{ id: string; title: string; replacedBy: string | null }> };
+  const facts: { principles: Array<{ name: string; line: string }> };
   export default facts;
+}
+
+declare module 'virtual:site-code' {
+  const code: Record<string, () => Promise<{ default: import('./code').ExampleCode }>>;
+  export default code;
 }

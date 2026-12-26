@@ -34,7 +34,7 @@ Drawn from the `NothingChosen` story.
 4. **Moves** (`.srp-transfer-list__moves`): Add and Remove, between the lists.
 5. **Empty** (`.srp-transfer-list__empty`): "None", in a list with nothing in it.
 
-## Usage
+## How to use
 
 - `options` is everything there is, each `{ value, label, description?, disabled? }`, in the order Available shows them. A disabled option can't be checked, so it stays in whichever list it's in: use it for one that's always on.
 - `value` and `onValueChange` (controlled) or `defaultValue` hold the chosen values. Add puts the checked ones at the end of Chosen; Remove puts them back in their place in Available.
@@ -42,18 +42,18 @@ Drawn from the `NothingChosen` story.
 - With `name`, each chosen value is a hidden input, so a form submits them in order (`formData.getAll(name)`), and resetting the form puts `defaultValue` back.
 - Set `required` when at least one must be chosen, and say so in the label. Any other count, such as "at least three", is yours to check on submit.
 
-### Do and don't
-
-- **Do:** A list people pick some of and leave the rest, such as the columns a table shows. (`Default`)
-- **Don't:** A handful of options: a [CheckboxGroup](../Checkbox/README.md) shows them at once, with one box each and no moving. (`DontFewOptions`)
-
-## Behavior
+### Behavior
 
 - Each list is a group of checkboxes with an All box first (with two or more in it), named by its title, which counts what's in it: "Available (12)".
 - Add and Remove move the checked ones. Each move is said politely: "Name and Company moved to Chosen."
 - With nothing checked, Add and Remove stay where they are and keep focus, saying why they do nothing ("Check the ones to add first"), so a move never drops focus.
 - Each list scrolls past its height (`--transfer-list-side-max-height`). On a phone the lists stack, with the buttons in a row between them.
 - `disabled`, or a disabled `<fieldset>` around it, turns off every box and both buttons, and submits nothing.
+
+### Do and don't
+
+- **Do:** A list people pick some of and leave the rest, such as the columns a table shows. (`Default`)
+- **Don't:** A handful of options: a [CheckboxGroup](../Checkbox/README.md) shows them at once, with one box each and no moving. (`DontFewOptions`)
 
 ## Accessibility
 

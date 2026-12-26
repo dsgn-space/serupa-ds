@@ -34,7 +34,14 @@ import { ButtonGroup, Button, IconButton, ToggleButton } from '@diki-stwn/serupa
 - [ToggleButtons](../ToggleButton/README.md) that share one value, such as alignment or text styles: use a [ToggleGroup](../ToggleGroup/README.md). Several groups of tools in a row, such as an editor's: put them in a [Toolbar](../Toolbar/README.md), which is one Tab stop with arrow keys between its buttons.
 - Many actions, or ones people rarely use: put them in a [Menu](../Menu/README.md).
 
-## Usage
+## Anatomy
+
+Drawn from the `Playground` story.
+
+1. **Group** (`.srp-button-group`): the box that names the set for screen readers and joins or spaces its buttons.
+2. **Button** (`.srp-btn`): one action. Joined buttons share an edge, and only the outer corners are round.
+
+## How to use
 
 Give the group a `size` and every button in it takes it (a button's own `size` still wins), so a large toolbar is one prop, not one per button. Variant stays on each button: give them all the same one. Two attached primary buttons get an edge between them in their text color (`--button-group-divider`), as a split button has.
 

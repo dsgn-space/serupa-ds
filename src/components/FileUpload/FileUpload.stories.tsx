@@ -12,7 +12,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** One file. A new one takes the place of the last. */
 export const SingleFile: Story = { args: { multiple: false, maxFiles: undefined, accept: 'image/png,image/jpeg', hint: 'PNG or JPG, up to 5 MB' } };
+/** Each file has its size and a button that removes it. */
 export const WithFiles: Story = {
   render: function Render(args) {
     const [files, setFiles] = React.useState<File[]>(() => [new File([new Uint8Array(240_000)], 'site-plan.pdf', { type: 'application/pdf' }), new File([new Uint8Array(1_600_000)], 'cover.jpg', { type: 'image/jpeg' })]);
@@ -21,6 +23,7 @@ export const WithFiles: Story = {
 };
 // Each file's upload, as an app reports it from its own state (here, fixed so the screenshot holds still).
 const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+/** Progress for each file, with a preview for pictures and a retry for one that failed. */
 export const Uploading: Story = {
   render: function Render(args) {
     const [files, setFiles] = React.useState<File[]>(() => [
@@ -32,10 +35,14 @@ export const Uploading: Story = {
     return <FileUpload {...args} files={files} onFilesChange={setFiles} fileStatus={status} onRetry={() => {}} thumbnails />;
   },
 };
+/** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true } };
+/** The red edge goes with an error message from Field. */
 export const Invalid: Story = { args: { invalid: true, required: true, hint: 'Add at least one image or PDF' } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { ...WithFiles, args: { readOnly: true } };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { title: 'Drag your signed contracts, invoices and receipts here', buttonLabel: 'Choose files from this device', hint: 'Images or PDF, up to 5 MB each, and no more than five files at a time' },
   decorators: [(Story) => <div style={{ width: 220 }}><Story /></div>],

@@ -19,16 +19,20 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** Opens in a new tab, and says so. */
 export const External: Story = { args: { href: 'https://example.com', external: true, children: 'the status page' } };
 
+/** The text's own color, for small print. */
 export const Neutral: Story = {
   render: () => <Text size="sm" tone="muted">By signing up you agree to the <Link href="#" tone="neutral">terms</Link> and the <Link href="#" tone="neutral">privacy policy</Link>.</Text>,
 };
 
+/** Without an underline at rest, only for lists of links such as a footer. */
 export const UnderlineOnHover: Story = {
   render: () => <nav aria-label="Footer"><ul className="m-0 flex list-none gap-4 p-0 text-sm">{['Pricing', 'Docs', 'Blog'].map((l) => <li key={l}><Link href="#" underline="hover">{l}</Link></li>)}</ul></nav>,
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => (
     <div style={{ width: 200 }}>

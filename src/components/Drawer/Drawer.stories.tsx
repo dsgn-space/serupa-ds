@@ -64,14 +64,22 @@ function DemoDrawer({ initiallyOpen, ...args }: DrawerProps & { initiallyOpen: b
 
 /** Closed, as a page starts: the trigger, ready to open it. */
 export const Playground: Story = { render: (args: DrawerProps) => <DemoDrawer {...args} initiallyOpen={false} /> };
+/** From the start edge, for navigation. */
 export const Start: Story = { args: { placement: 'start', size: 'sm', title: 'Menu', description: undefined } };
+/** From the bottom of the screen. */
 export const Bottom: Story = { args: { placement: 'bottom', title: 'Share', description: 'Anyone with the link can view.' } };
 // A sheet that stops at 40% and 90% of the screen: pull it up by its handle or header, or press the handle.
+/** `snapPoints` lets people drag the sheet between heights. */
 export const BottomSheet: Story = { args: { placement: 'bottom', title: 'Nearby', description: 'Cafés within a 10-minute walk.', snapPoints: [0.4, 0.9] } };
+/** From the top of the screen. */
 export const Top: Story = { args: { placement: 'top', size: 'sm', title: 'Announcements', description: 'What changed this week.' } };
+/** For a few filters or settings. */
 export const Small: Story = { args: { size: 'sm', title: 'Filters' } };
+/** For details that need more room. */
 export const Large: Story = { args: { size: 'lg', title: 'Project details', description: 'Everything about Atlas in one place.' } };
+/** Without the ×, give people a button that closes it. */
 export const NoCloseButton: Story = { args: { closeButton: false, title: 'Filters' } };
+/** A press outside doesn't close it, so work in progress isn't lost by a slip. */
 export const StaysOpenOnBackdropPress: Story = { name: 'Stays open on a backdrop press', args: { closeOnBackdrop: false, title: 'Unsaved filters', description: 'Apply or reset them to close.' } };
 const NOTES = Array.from({ length: 24 }, (_, i) => <p key={i}>Release {24 - i}. Faster search, a new export menu, and fixes for the calendar in right-to-left pages.</p>);
 /** A body taller than the screen with nothing focusable in it: Tab reaches the body, and the arrow keys scroll it. */
@@ -87,6 +95,7 @@ export const LongText: Story = {
   },
 };
 
+/** Asks before it closes when there are changes that weren't saved. */
 export const UnsavedChanges: Story = {
   name: 'Unsaved changes',
   args: { title: 'Edit project', description: undefined },

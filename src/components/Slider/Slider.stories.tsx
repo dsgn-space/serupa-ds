@@ -15,6 +15,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** Two thumbs, for a lowest and a highest value. */
 export const Range: Story = {
   render: function Render() {
     const [price, setPrice] = React.useState<[number, number]>([40, 120]);
@@ -24,6 +25,7 @@ export const Range: Story = {
   },
 };
 // A price filter: drag for a rough range, or type the exact numbers.
+/** Fields beside the track, for people who know the number. */
 export const WithInputs: Story = {
   render: function Render() {
     const [price, setPrice] = React.useState<[number, number]>([40, 120]);
@@ -32,6 +34,7 @@ export const WithInputs: Story = {
     </Field>;
   },
 };
+/** One thumb and one field. */
 export const SingleWithInput: Story = { args: { 'aria-label': 'Volume', defaultValue: 35, inputs: true } };
 /** origin: a balance from -10 to +10 fills from the middle toward the thumb. */
 export const FromTheMiddle: Story = { name: 'From the middle', args: { 'aria-label': 'Balance', min: -10, max: 10, origin: 0, defaultValue: -4, marks: [{ value: -10, label: 'Left' }, { value: 0, label: 'Center' }, { value: 10, label: 'Right' }] } };
@@ -42,18 +45,26 @@ export const Vertical: Story = {
     <Slider aria-label="Treble" orientation="vertical" min={-10} max={10} origin={0} defaultValue={4} marks={[{ value: -10, label: '-10' }, { value: 0, label: '0' }, { value: 10, label: '+10' }]} />
   </div>,
 };
+/** A thinner track and a smaller thumb. */
 export const Small: Story = { args: { size: 'sm', defaultValue: 30 } };
+/** A bigger thumb, for touch. */
 export const Large: Story = { args: { size: 'lg', defaultValue: 60 } };
+/** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true, defaultValue: 70 } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 40 } };
+/** The red edge goes with an error message from Field. */
 export const Invalid: Story = {
   render: (args) => <Field label="Volume" error="Keep it under 80 for hearing safety"><Slider {...args} defaultValue={90} /></Field>,
 };
+/** Names for the values that matter. */
 export const Marks: Story = {
   args: { 'aria-label': 'Temperature', defaultValue: 21, min: 16, max: 28, marks: [{ value: 16, label: '16°' }, { value: 21, label: 'Comfort' }, { value: 28, label: '28°' }], showValue: true, formatValue: (v: number) => `${v}°` },
 };
+/** A mark for each step. */
 export const EveryStep: Story = { args: { 'aria-label': 'Rating', defaultValue: 3, min: 0, max: 10, marks: true } };
 
+/** Long names wrap and stay apart. */
 export const LongMarks: Story = {
   args: { marks: [{ value: 0, label: 'Completely silent' }, { value: 50, label: 'Halfway there' }, { value: 100, label: 'As loud as it goes' }] },
   decorators: [(Story) => <div className="pb-8" style={{ width: 200 }}><Story /></div>],

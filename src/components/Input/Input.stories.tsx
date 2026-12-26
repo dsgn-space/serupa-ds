@@ -18,6 +18,7 @@ const Col = ({ children }: { children: React.ReactNode }) => <div className="fle
 
 export const Playground: Story = {};
 
+/** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {
   render: () => <Col>
     <Input size="sm" aria-label="Small" placeholder="Small" />
@@ -26,6 +27,7 @@ export const Sizes: Story = {
   </Col>,
 };
 
+/** An icon at the start or the end hints at what to type. */
 export const Icons: Story = {
   render: () => <Col>
     <Input type="email" startIcon="mail" autoComplete="email" aria-label="Email" placeholder="you@example.com" />
@@ -45,6 +47,7 @@ export const PrefixAndSuffix: Story = {
   </Col>,
 };
 
+/** Invalid, read-only and disabled. */
 export const States: Story = {
   render: () => <Col>
     <Input aria-label="Default" defaultValue="Default" />
@@ -54,6 +57,7 @@ export const States: Story = {
   </Col>,
 };
 
+/** How many characters are used, and how many are allowed. */
 export const Count: Story = {
   render: () => <Col>
     <Input showCount maxLength={30} aria-label="Title" defaultValue="Quarterly report" />
@@ -83,6 +87,7 @@ function ActionsDemo() {
       <Input aria-label="Referral code" disabled defaultValue="ANA-2026" actions={<InputAction label="Check" />} />
     </Col>;
 }
+/** Buttons inside the field, such as one that clears it. */
 export const Actions: Story = { render: () => <ActionsDemo /> };
 
 /** A <fieldset disabled> disables the fields inside, and they look disabled too. */
@@ -96,6 +101,7 @@ export const InDisabledFieldset: Story = {
   </fieldset>,
 };
 
+/** Text that's longer than there's room for. */
 export const LongValue: Story = {
   render: (args) => (
     <div className="flex flex-col gap-2" style={{ width: 200 }}>

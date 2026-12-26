@@ -13,6 +13,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** A number, how it changed, and its trend. */
 export const Default: Story = {};
 /** A fall that is bad news: red, and "Down" in words. */
 export const Down: Story = { args: { label: 'Active users', value: '1,204', change: { amount: '4%', direction: 'down' }, trend: [1320, 1290, 1270, 1250, 1230, 1204], trendFormat: undefined } };
@@ -20,8 +21,11 @@ export const Down: Story = { args: { label: 'Active users', value: '1,204', chan
 export const UpIsBad: Story = { args: { label: 'Costs', value: '€12,900', change: { amount: '8%', direction: 'up', good: false }, trend: [10900, 11200, 11800, 12100, 12900] } };
 /** A fall that is good news: refunds going down are green. */
 export const DownIsGood: Story = { args: { label: 'Refunds', value: '23', change: { amount: '31%', direction: 'down', good: true }, trend: [41, 38, 35, 30, 23], trendFormat: undefined } };
+/** No change is neither good nor bad. */
 export const Flat: Story = { args: { label: 'Open incidents', value: '3', change: { amount: '0', direction: 'flat' }, trend: undefined } };
+/** Only the number, when there's nothing to compare it with. */
 export const ValueOnly: Story = { args: { label: 'Customers', value: '8,312', change: undefined, period: undefined, trend: undefined } };
+/** Keeps its size while the number comes. */
 export const Loading: Story = { args: { loading: true, loadingLabel: 'Loading revenue' } };
 /** Tiles in a list: each one an li, so a screen reader says how many numbers there are. */
 export const InAList: Story = {
@@ -35,6 +39,7 @@ export const InAList: Story = {
   ),
 };
 // The stress story (G14): a long label and a long value in a narrow column; both wrap inside the card.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = { args: { label: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung claims paid out this quarter', value: '€1,234,567,890.12', change: { amount: '1,234.5%', direction: 'up' }, period: 'compared with the same quarter of the year before' } };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

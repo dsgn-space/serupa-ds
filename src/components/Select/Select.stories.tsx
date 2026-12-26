@@ -17,6 +17,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** Options under headings. */
 export const Groups: Story = {
   args: {
     placeholder: 'Choose a plan',
@@ -25,9 +26,12 @@ export const Groups: Story = {
   },
 };
 
+/** An icon at the start hints at what to choose. */
 export const WithIcon: Story = { name: 'With an icon', args: { startIcon: 'public' } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'Indonesia' } };
 
+/** Small, large, invalid and disabled. */
 export const States: Story = {
   render: () => <div className="flex flex-col gap-3">
     <Select aria-label="Size small" size="sm" options={['Small']} />
@@ -37,6 +41,7 @@ export const States: Story = {
   </div>,
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongOptions: Story = {
   args: { options: ['The Democratic Republic of São Tomé and Príncipe', 'Saint Vincent and the Grenadines', 'Donaudampfschifffahrtsgesellschaftskapitänskajüte'], defaultValue: 'The Democratic Republic of São Tomé and Príncipe' },
   decorators: [(Story) => <div style={{ width: 200 }}><Story /></div>],

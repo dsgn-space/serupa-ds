@@ -44,7 +44,7 @@ Drawn from the `Default` story.
 5. **Icon** (`.srp-command-palette__icon`): an optional picture of the command.
 6. **Shortcut** (`.srp-command-palette__keys`): the keys that run it from anywhere, when it has them.
 
-## Usage
+## How to use
 
 - Write each `label` as the action or page in a few words, starting with the word people would type ("New project", not "Create a new project").
 - Add `keywords` for the other words people use ("preferences" for Settings, "dark mode" for Switch theme). They find the command but aren't shown.
@@ -56,18 +56,18 @@ Drawn from the `Default` story.
 - Keep `commands` the same array between renders (state, a constant or `useMemo`). While searching it lists the best 50 matches (`limit`).
 - To search a server (records, documents, people), set `filter={false}` and pass what it finds as `commands`. `onQueryChange` gets what's typed, so wait for a pause in typing, fetch, and set `loading` until the answer comes. The palette lists the commands as given and still marks what was typed in them. It shows a loading row and holds back "No matching commands" until `loading` ends. Keep the commands people need without a search (pages, actions) in the list you pass when nothing is typed.
 
-### Do and don't
-
-- **Do:** Write each `label` as the action in a few words, starting with the word people would type ("New project"). (`DoActionFirst`)
-- **Don't:** Write wordy labels ("Click here to create a brand new project"): they're slow to type toward and to scan. (`DontWordyLabels`)
-
-## Behavior
+### Behavior
 
 - Each opening starts with an empty field (unless you hold it with `query`) and the first command active.
 - Matching ignores case and accents. A label that is exactly what's typed comes first, then one that starts with it, then one with a word that does, then one that has it inside, then a keyword match. Among labels that match alike the shorter comes first ("tab" lists Tabs before Table); other ties keep the order given. What matched is marked in each label.
 - The list grows to 320px, then scrolls, keeping the active row in view.
 - Escape or a click on the backdrop closes it with nothing chosen.
 - While `loading`, a row with a ring and "Loading…" (`loadingText`, `labels.loading`) sits under what's listed, the list says `aria-busy`, and the number of matches is said once the answer is in.
+
+### Do and don't
+
+- **Do:** Write each `label` as the action in a few words, starting with the word people would type ("New project"). (`DoActionFirst`)
+- **Don't:** Write wordy labels ("Click here to create a brand new project"): they're slow to type toward and to scan. (`DontWordyLabels`)
 
 ## Accessibility
 

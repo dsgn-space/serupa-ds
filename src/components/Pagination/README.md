@@ -45,7 +45,7 @@ Drawn from the `PageSize` story.
 5. **Gap** (`.srp-pagination__ellipsis`): stands for the pages not shown.
 6. **Page size** (`.srp-pagination__page-size`): how many items a page holds.
 
-## Usage
+## How to use
 
 - Put it under the list or table it pages through.
 - When pages have URLs, pass `getHref` so every page is a link; clicks still call `onPageChange`. They go through your router's link set with `configure({ link })`, or `linkAs`.

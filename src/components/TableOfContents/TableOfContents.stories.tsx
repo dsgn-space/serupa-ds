@@ -50,9 +50,11 @@ export const FromHeadings: Story = {
   },
 };
 
+/** Without a title, name it with `aria-label`. */
 export const NoTitle: Story = { name: 'Without a title', args: { title: null, 'aria-label': 'Sections' }, decorators: narrow };
 
 // The stress story (G14): long words, long labels, more items than fit; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { items: [...items, { id: 'toc-long', label: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung and a label long enough to wrap twice in a narrow column', level: 3 }] },
   decorators: [(Story) => <div style={{ width: 200 }}><Story /></div>],

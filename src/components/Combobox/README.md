@@ -47,47 +47,23 @@ Drawn from the `Multiple` story.
 3. **Toggle** (`.srp-combobox__toggle`): opens and closes the list.
 4. **Clear** (`.srp-combobox__clear`): removes every chosen value.
 
-## Usage
+## How to use
 
 - Label it with [Field](../Field/README.md), a `<label htmlFor>` or `aria-label`; the placeholder isn't a label.
-- Add a `description` when options look alike, such as people with the same name (their email).
-- Set `clearable` when no selection is a valid answer, so people can clear it in one click.
-- Group options under headings with `{ label, options }`, as Select's `optgroup`: each group is a `role="group"` named after its heading, typing hides a heading once none of its options match, and `disabled` on a group turns off every option in it.
-- With `onCreate`, people can add an option that isn't listed. While the typed text isn't an option's label (in any case, with or without accents), the list ends with 'Add “text”' (the `createOption` label). It's highlighted when nothing else matches, so Enter adds the text. Picking it calls `onCreate(text)` with the text trimmed. Add the option to `options` and return its value to pick it; with `multiple`, it becomes a tag. Return nothing to leave the pick to you. Leaving the field never adds anything. Added values are new, so give the options as `string[]` (or write `Combobox<string>`), not as a fixed set of values. With `loadOptions`, the row waits for the answer, since the answer may already have the option.
-- With `freeText`, the typed text is the value (`string | null`), as it's typed, and the options only suggest. Picking a suggestion puts its label in the field. Escape and leaving the field keep what's typed. Typing highlights no suggestion (one only when it is exactly what's typed), so Enter keeps the text and sends the form; Down highlights the first. Add `inlineComplete` to fill in the rest of the first suggestion that starts with the text, selected, so typing on replaces it and Delete or Backspace removes it.
-- A search box that remembers: with `freeText` and `filter={false}`, pass the recent searches as one group ("Recent searches") while the field is empty, and suggestions as another while people type, so a click or Down shows what they looked for last. Keep the list short (about five), newest first, and put a "Clear recent searches" button beside the field: others may use the same device. The `SearchWithRecent` story shows it.
-- With `limit`, the list shows at most that many matches, and "+25 more, keep typing" (the `moreResults` label) under them while more match. When typing stops, the full count is said with it ("30 results. +25 more, keep typing"). Use it when the first few matches are enough, such as recent searches.
-- Write an `emptyText` that says what to try next, and match the `size` to the fields beside it.
-- Long lists are fine: the options are in the page only while the list is open, each label is prepared for matching once per `options` array, and moving the highlight redraws two rows. Only the rows in view are drawn, plus a few either side, as in a [List](../List/README.md) with `ListVirtualItems`: scrolling and the arrow and Page keys reach every match, each row's `aria-posinset` and `aria-setsize` count every match, and the highlighted option is always drawn, so screen readers can follow it. Keep `options` the same array between renders (state, a constant or `useMemo`), so that work isn't redone. For tens of thousands of options, load the matches as people type with `loadOptions`.
-- With `loadOptions`, Combobox runs the requests: it waits for typing to pause (`debounce`, 250ms), passes an `AbortSignal` that aborts when newer text is typed (hand it to `fetch`), drops any answer that isn't for the latest text, and shows the loading row while it waits and "Couldn’t load options. Type to try again." (the `loadFailed` label) when the promise rejects. Opening the list loads what `""` finds. The picked option keeps its label when later answers leave it out. Enter or leaving the field before the answer for the typed text arrives doesn't lose it: the request goes at once, and the answer decides as a list that was already there would (an exact label is picked; after Enter, else the first match or the add row). Filter on the server: `filter` is ignored. To run the requests yourself instead, use `filter={false}`, `onInputValueChange` and `loading`.
+- Add a `description` when options look alike, such as people with the same name (their email), and group long lists under headings with `{ label, options }`.
+- Set `clearable` when no selection is a valid answer.
+- Write an `emptyText` that says what to try next.
+- With `multiple`, each picked option is a tag before the text. Backspace in the empty field removes the last one, and pasting a list ("Design, Research") picks every option it names.
+- With `onCreate`, people can add an option that isn't listed. Add it to `options` and return its value to pick it. Give the options as `string[]`, since added values are new.
+- With `freeText`, the typed text is the value and the options only suggest. Use it for a search box, with recent searches as the options while the field is empty.
+- With `loadOptions`, Combobox runs the requests: it waits for typing to pause, drops late answers, and says when a request fails. Pass its `AbortSignal` to `fetch`, and filter on the server.
+- Use `limit` when the first few matches are enough. Long lists are fine without it, because only the rows in view are drawn, but keep `options` the same array between renders (state, a constant or `useMemo`).
+- Leaving the field puts back the picked label, unless the typed text is exactly one option's label, which picks it. Leaving it empty clears the selection.
 
 ### Do and don't
 
 - **Do:** Give it a visible label with [Field](../Field/README.md), which stays in view after something is picked. (`DoVisibleLabel`)
 - **Don't:** Use the placeholder as the only label: it disappears as soon as people pick or type. (`DontPlaceholderLabel`)
-
-## States
-
-| State | Look |
-| --- | --- |
-| Rest | `fill-quaternary` background, 1px `border`, the arrow in `fg-tertiary` |
-| Hover | the edge darkens to `border-strong`; an invalid field keeps its `danger` edge; the arrow under the pointer takes a `fill-secondary` fill, `fill` while pressed |
-| Focus | Like Input: the border and a 1px ring hugging it in `fg-accent` (2px in all), and a visible outline in forced-colors mode |
-| Invalid | `danger` border, and a `danger` focus ring |
-| Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the arrow is off with a plain cursor, and the list doesn't open |
-| Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; the list doesn't open |
-
-## Behavior
-
-- Opening with a click, the chevron or an arrow shows every option; typing narrows them and highlights the first match.
-- A press anywhere on the box, on the left icon, the side padding or a tag, focuses the field with the caret at the end, as the text cursor over the box promises (the chevron and × keep their own presses).
-- Leaving the field closes the list and puts back the picked label. Leaving it empty clears the selection. Switching to another window or browser tab isn't leaving the field: the text waits until people come back.
-- With `multiple`, each picked option is a tag before the text, in the order it was picked, with a remove button. Picking an option toggles it and keeps the list open on it, and the text empties so the next search starts from every option. Backspace in the empty field removes the last tag. Leaving the field empties the text and picks nothing. The box grows a row at a time as tags wrap.
-- With `multiple`, pasting a list ("Design, Research", or a column copied from a spreadsheet: commas, semicolons, tabs and new lines all split it) picks every option it names, by label or value, any case and with or without accents. It's said once ("Design, Research added"), and what matched nothing stays in the field to search for or correct. A paste with no separator, or that matches nothing, is pasted as text.
-- As the list narrows, the typed text is marked in each option's label (with Highlight), matched the way the filter matches: "lod" marks "Łód" in "Łódź". Not with a `filter` function or `loadOptions`, which may match on something else.
-- Text that is exactly one option's label ("brazil" for Brazil: any case, with or without accents) picks that option when focus leaves the field (Tab or a click elsewhere), as Enter would.
-- The list opens under the field in the top layer, at least as wide as the field and up to 240px tall, and flips above when there's no room. With no room above or below either, it takes the roomier side and gets shorter, scrolling inside.
-- It fades and grows in from the edge facing the field, and fades and shrinks back out a little faster on close, inert while it goes, as Menu, Popover and DatePicker do. Closed mid-way, it turns back from where it is. Under reduced motion it only fades. From the keyboard there is no motion: opened by typing or an arrow the list is there at once, and Escape takes it away at once.
 
 ## Accessibility
 

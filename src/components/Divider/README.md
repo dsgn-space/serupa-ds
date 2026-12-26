@@ -34,7 +34,7 @@ Drawn from the `LongLabel` story.
 1. **Line** (`.srp-divider`): separates two groups of content.
 2. **Label** (`.srp-divider__label`): optional words in the line that name the group after it.
 
-## Usage
+## How to use
 
 - It has no margins: put it in a [Stack](../Stack/README.md) or give the space around it with the layout.
 - Keep a label to a word or two, such as "or".

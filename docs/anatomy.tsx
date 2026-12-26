@@ -85,9 +85,9 @@ export function AnatomyDiagram({ parts, story, opened }: Anatomy) {
         // again, as the picture has its copy. Left open, it stayed over the docs page (nightly, 21 Dec).
         if (copied.has(o)) { shut(o); continue; }
         if (!o.childElementCount) continue;
-        // A picture still loading is copied blank (Lightbox's stage hides it until it says it's loaded): wait for it,
+        // A picture or an icon still loading is copied blank (Lightbox's stage hides it until it says it's loaded): wait for it,
         // as its arrival changes the markup and measures again.
-        if ([...o.querySelectorAll('img')].some((i) => !i.complete) || o.querySelector('[data-state="loading"]')) continue;
+        if ([...o.querySelectorAll('img')].some((i) => !i.complete) || o.querySelector('[data-state="loading"], [data-icon]:empty')) continue;
         copied.add(o);
         // One copy a panel: a component may draw its panel anew as it opens (Tour's), which left two copies side by side.
         const dup = [...box.children].some((x) => x.className === o.className && x.textContent === o.textContent);

@@ -40,16 +40,19 @@ function IconsAndAvatars() {
     <TagGroup label="Labels" items={[{ id: 'bug', label: 'Bug', icon: 'bug_report' }, { id: 'docs', label: 'Docs', icon: 'description' }, { id: 'urgent', label: 'Urgent', icon: 'priority_high' }]} selectionMode="multiple" defaultSelected={['docs']} />
   </div>;
 }
+/** An icon or a person's picture before each name. */
 export const WithIconsAndAvatars: Story = {
   name: 'With icons and avatars',
   render: () => <IconsAndAvatars />,
 };
+/** Past `max`, a button shows the rest. */
 export const Limited: Story = { args: { label: 'Skills', items: skills, max: 3 } };
 /** Nothing yet: the empty text. */
 export const Empty: Story = { args: { label: 'Labels', items: [], emptyText: 'No labels yet' } };
 /** A tag that can't be removed (it was added by a rule) among ones that can. */
 export const WithDisabled: Story = { name: 'With disabled', render: () => <Removable initial={[{ id: 'auto', label: 'Auto-assigned', disabled: true }, ...labels.slice(0, 3)]} /> };
 // The stress story (G14): long words, long labels, more items than fit; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: () => <div className="max-w-xs"><Removable initial={[
     { id: 'a', label: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung' },
