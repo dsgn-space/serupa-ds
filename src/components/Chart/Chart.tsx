@@ -273,9 +273,11 @@ function ChartRender({ ref, series: givenSeries, ...props }: ChartProps & React.
   const ticks = niceTicks(lo, hi, Math.max(2, Math.floor((height - PAD_TOP - AXIS) / 48)));
   const t0 = ticks[0] ?? lo, tN = ticks[ticks.length - 1] ?? hi;
   const tickText = ticks.map(fmt);
-  // The labels' column takes at most two fifths of the width, so the plot keeps the rest on a narrow screen; a label
-  // longer than that is cut short with an ellipsis (its cells, and the table, still say it whole).
-  const start = Math.min(Math.ceil(Math.max(0, ...(heat ? series.map((sr) => sr.name) : tickText).map((t) => t.length)) * CHAR) + 10, Math.max(10 + CHAR, Math.floor(width * 0.4)));
+  // A heatmap's row names take at most two fifths of the width, so its cells keep the rest on a narrow screen; a name
+  // longer than that is cut short with an ellipsis (its cells, and the table, still say it whole). The value axis's
+  // amounts are always whole: one cut short would read as another amount.
+  const widest = Math.ceil(Math.max(0, ...(heat ? series.map((sr) => sr.name) : tickText).map((t) => t.length)) * CHAR) + 10;
+  const start = heat ? Math.min(widest, Math.max(10 + CHAR, Math.floor(width * 0.4))) : widest;
   const fits = Math.max(1, Math.floor((start - 10) / CHAR));
   const fit = (t: string) => { const ch = Array.from(t); return ch.length > fits ? ch.slice(0, Math.max(1, fits - 1)).join('') + '…' : t; };
   const pw = Math.max(1, width - start - PAD_END), ph = Math.max(1, height - PAD_TOP - AXIS);
@@ -558,7 +560,7 @@ function ChartRender({ ref, series: givenSeries, ...props }: ChartProps & React.
                 {ticks.map((t, k) => (
                   <g key={k}>
                     <line className={t === 0 && t0 < 0 ? 'srp-chart__zero' : 'srp-chart__gridline'} x1={lineX[0]} x2={lineX[1]} y1={at(yAt(t))} y2={at(yAt(t))} />
-                    <text className="srp-chart__label" x={flip(start - 6)} y={at(yAt(t))} dy="0.32em" textAnchor={rtl ? 'start' : 'end'}>{fit(tickText[k] ?? '')}</text>
+                    <text className="srp-chart__label" x={flip(start - 6)} y={at(yAt(t))} dy="0.32em" textAnchor={rtl ? 'start' : 'end'}>{tickText[k]}</text>
                   </g>
                 ))}
               </g>

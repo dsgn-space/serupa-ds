@@ -84,7 +84,7 @@ const demo: BoardColumn[] = [
 ];
 
 /** "1 task" or "3 tasks": English's rule, since the words are English; an app translating them uses its own. */
-export const countTasks = (n: number, locale = 'en-US'): string => (n === 1 ? '1 task' : `${formatNumber(n, locale)} tasks`);
+export const countTasks = (n: number, locale = 'en-US'): string => `${formatNumber(n, locale)} ${n === 1 ? 'task' : 'tasks'}`;
 
 /** The columns with a moved card back where it came from, wherever it is now. */
 export function putBack(columns: readonly BoardColumn[], move: KanbanMove<BoardTask>): BoardColumn[] {

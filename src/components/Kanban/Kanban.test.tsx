@@ -522,6 +522,22 @@ describe('Kanban: the 19 December audit', () => {
     expect(names()).toEqual(before);
   });
 
+  test('a board disabled while a finger carries a card: let go over another column, nothing moves', async () => {
+    const moves: KanbanMove<T>[] = [];
+    const ui = (off: boolean) => <div style={{ width: '1000px' }}><Kanban aria-label="Sprint" disabled={off} dragFrom="item" columns={START()} getKey={(x) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={(_, m) => moves.push(m)} /></div>;
+    const screen = await render(ui(false));
+    const before = names();
+    const a = handle('Alpha').element().nextElementSibling!, r = a.getBoundingClientRect(), b = document.querySelectorAll('ul[role=list]')[1]!.getBoundingClientRect();
+    const at = (type: string, x: number, y: number) => (type === 'pointerdown' ? a : window).dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, isPrimary: true, button: 0, pointerId: 41, pointerType: 'touch', clientX: x, clientY: y }));
+    at('pointerdown', r.x + 30, r.y + 5);
+    await expect.poll(() => a.closest('li')!.hasAttribute('data-dragging')).toBe(true);   // held: picked up
+    await screen.rerender(ui(true));
+    at('pointermove', b.x + 40, b.y + 8);
+    at('pointerup', b.x + 40, b.y + 8);
+    expect([moves.length, names()]).toEqual([0, before]);
+    expect([a.closest('li')!.hasAttribute('data-lifted'), a.closest('li')!.style.transform]).toEqual([false, '']);   // back in its column
+  });
+
   test('clicking another card\'s handle while one is moved by keyboard drops it where it stands', async () => {
     const moves: KanbanMove<T>[] = [];
     await render(<Board moves={moves} />);

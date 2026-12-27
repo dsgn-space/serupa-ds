@@ -131,5 +131,11 @@ export function useHandleDrag() {
       frame = requestAnimationFrame(tick);
     }
   };
-  return { pointerRef, draggedRef, begin, hold, keepStill };
+  /** Ends a press, a drag or a finger's hold now, with nothing dropped: the list was disabled under it. */
+  const cancel = React.useCallback(() => {
+    if (letGo.current) letGo.current();
+    if (stop.current) stop.current();
+    draggedRef.current = false;
+  }, []);
+  return { pointerRef, draggedRef, begin, hold, keepStill, cancel };
 }

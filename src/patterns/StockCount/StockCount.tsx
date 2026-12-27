@@ -174,7 +174,7 @@ export function StockCount({ items: initial = demo, place = 'Main Street shop', 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p role="status" id="sc-progress" className="m-0">
                 {loading ? 'Loading the stock…' : !items.length ? 'No products to count yet.'
-                  : `Counted ${num(progress.counted)} of ${num(items.length)} products. ${progress.differ === 1 ? '1 differs' : `${num(progress.differ)} differ`} from the record.`}
+                  : `Counted ${num(progress.counted)} of ${num(items.length)} products. ${num(progress.differ)} ${progress.differ === 1 ? 'differs' : 'differ'} from the record.`}
               </p>
               <Toolbar aria-label="Count view" size="sm">
                 <ToggleGroup aria-label="Row size" selectionMode="single" required size="sm" value={[density]} onValueChange={(v) => { if (v[0]) setDensity(v[0] as Density); }}>
@@ -200,7 +200,7 @@ export function StockCount({ items: initial = demo, place = 'Main Street shop', 
           </>)}
         </Stack>
       </Container>
-      <Dialog alert initialFocus={keep} open={clearing} onOpenChange={setClearing} title="Clear all counts?" description={`${progress.counted === 1 ? 'The 1 count typed so far goes' : `The ${num(progress.counted)} counts typed so far go`}, and every product is to count again.`}
+      <Dialog alert initialFocus={keep} open={clearing} onOpenChange={setClearing} title="Clear all counts?" description={`The ${num(progress.counted)} ${progress.counted === 1 ? 'count typed so far goes' : 'counts typed so far go'}, and every product is to count again.`}
         footer={<>
           <Button ref={keep} variant="outline" onClick={() => setClearing(false)}>Keep them</Button>
           <Button destructive onClick={() => { setItems((now) => now.map((it) => ({ ...it, counted: null }))); setResult(null); setClearing(false); }}>Clear counts</Button>

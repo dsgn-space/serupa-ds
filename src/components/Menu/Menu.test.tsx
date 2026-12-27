@@ -822,6 +822,19 @@ describe('ContextMenu', () => {
     expect([lift(), openMenu() !== undefined]).toEqual([true, true]);
   });
 
+  test('after a long press opened it, a right-click with a mouse opens it again', async () => {
+    await render(<ContextMenu aria-label="File actions" target={<div id="area" style={{ width: '300px', height: '200px' }}>Report.pdf</div>}><MenuItem>Open</MenuItem></ContextMenu>);
+    const r = rect(el('area')), x = r.left + 50, y = r.top + 60;
+    const point = (type: string) => el('area').dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, pointerType: 'touch', isPrimary: true, pointerId: 5, clientX: x, clientY: y }));
+    point('pointerdown');
+    await expect.poll(() => focus()).toBe('Open');
+    point('pointerup');
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => openMenu()).toBe(undefined);
+    await userEvent.click(el('area'), { button: 'right' });
+    await expect.poll(() => focus()).toBe('Open');
+  });
+
   test('held on a target inside another\'s, only the inner menu opens, and its app hears of one contextmenu', async () => {
     const seen: string[] = [];
     await render(<ContextMenu aria-label="Outer" target={<div style={{ padding: '40px' }}><ContextMenu aria-label="Inner" target={<div id="inner" onContextMenu={() => seen.push('inner')}>Row</div>}><MenuItem>Row action</MenuItem></ContextMenu></div>}><MenuItem>Table action</MenuItem></ContextMenu>);

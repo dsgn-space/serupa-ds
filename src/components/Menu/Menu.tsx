@@ -292,7 +292,8 @@ function ContextMenuRender({ ref, ...props }: ContextMenuProps & React.RefAttrib
   const hold = React.useRef<Hold | null>(null);
   React.useEffect(() => () => { if (hold.current) hold.current.stop(); }, []);
   const holdDown = (e: React.PointerEvent<HTMLElement>) => {
-    if (hold.current) hold.current.stop();
+    // The last hold ends with the next press, whatever presses: a mouse's right-click after a long press opens the menu.
+    if (hold.current) { hold.current.stop(); hold.current = null; }
     if (e.pointerType !== 'touch' || !e.isPrimary || e.defaultPrevented || props.disabled) return;
     const on = e.nativeEvent.composedPath()[0] as Element, x = e.clientX, y = e.clientY;
     if (on.closest('input, select, textarea, [contenteditable]')) return;

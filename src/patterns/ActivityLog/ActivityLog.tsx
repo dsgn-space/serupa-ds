@@ -98,7 +98,7 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
   const filtered = !!query.trim() || kind !== 'all';
   // A new search or filter starts from the first page again.
   const refine = (f: () => void) => { f(); setShownCount(pageSize); };
-  const count = loading ? 'Loading activity' : found.length === 1 ? '1 event' : `${formatNumber(found.length, locale)} events`;
+  const count = loading ? 'Loading activity' : `${formatNumber(found.length, locale)} ${found.length === 1 ? 'event' : 'events'}`;
 
   return (
     <div className="min-h-screen bg-bg text-fg">

@@ -192,7 +192,7 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
             {sent ? (
               <section aria-labelledby="report-sent" className="flex flex-col items-start gap-3">
                 <h2 id="report-sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Sent for approval</h2>
-                <p className="m-0">{sent.length === 1 ? '1 expense' : `${formatNumber(sent.length, locale)} expenses`}, {money(sent.reduce((s, e) => s + e.amount, 0))} in all. Once your manager approves it, it’s paid with your next salary; we’ll email you either way.</p>
+                <p className="m-0">{`${formatNumber(sent.length, locale)} ${sent.length === 1 ? 'expense' : 'expenses'}`}, {money(sent.reduce((s, e) => s + e.amount, 0))} in all. Once your manager approves it, it’s paid with your next salary; we’ll email you either way.</p>
                 <Link href="#reports">Back to your reports</Link>
               </section>
             ) : (

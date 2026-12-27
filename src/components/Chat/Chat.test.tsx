@@ -875,4 +875,19 @@ describe('Chat: Load earlier messages, pressed twice', () => {
     twice();
     expect(onLoadOlder).toHaveBeenCalledTimes(2);
   });
+
+  test('without loadingOlder, a load that brought nothing can be asked for again', async () => {
+    const onLoadOlder = vi.fn();   // offline: nothing comes, and the app shows no loading
+    await render(
+      <SerupaProvider locale="en-US">
+        <Chat aria-label="Messages" hasOlder onLoadOlder={onLoadOlder}>
+          <ChatMessage key="1" author="Ana">Hello</ChatMessage>
+        </Chat>
+      </SerupaProvider>,
+    );
+    await userEvent.click(page.getByRole('button', { name: 'Load earlier messages' }));
+    expect(onLoadOlder).toHaveBeenCalledTimes(1);
+    await userEvent.click(page.getByRole('button', { name: 'Load earlier messages' }));
+    expect(onLoadOlder).toHaveBeenCalledTimes(2);
+  });
 });

@@ -67,6 +67,8 @@ const demo: NotificationItem[] = [
 type Filter = 'all' | 'unread';
 
 /** The notifications page: a skip link, a Navbar with the bell, then main with the inbox. */
+const ROW = 72;   // a notification's height in px, about: for the rows not drawn yet
+
 export function Notifications({ items = demo, onMarkRead, onMarkAllRead, settingsHref = '#settings-notifications', loading = false, loadFailed = false, onRetry, online }: NotificationsProps) {
   const locale = useLocale();
   // Marked read here, on top of what the items say, so items that arrive later (after loading) keep their own.
@@ -75,16 +77,29 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
   const [open, setOpen] = React.useState(false);
   const heading = React.useRef<HTMLHeadingElement>(null);
   const focusTo = React.useRef<string | null>(null);
+  const list = React.useRef<HTMLUListElement>(null);
   const all = items.map((n) => ({ ...n, read: !!n.read || read.has(n.id) }));
   const unread = all.filter((n) => !n.read).length;
   const shown = filter === 'unread' ? all.filter((n) => !n.read) : all;
 
+  // The next unread row can be far out of view, and so not drawn (ListVirtualItems draws only the rows in view): the
+  // list scrolls to where it should be, a frame at a time, until its button is there to take focus. If it never
+  // comes, the heading takes focus, never the page.
+  const reach = (id: string, at: number, tries: number) => {
+    const button = document.getElementById(`read-${id}`), box = list.current;
+    if (button) { button.focus(); return; }
+    const drawn = box ? [...box.querySelectorAll<HTMLElement>(':scope > li[data-index]')] : [];
+    if (!box || at < 0 || !drawn.length || !tries) { heading.current?.focus(); return; }
+    const near = Number(drawn[0]!.dataset.index) > at ? drawn[0]! : drawn[drawn.length - 1]!;
+    box.scrollTop += near.getBoundingClientRect().top - box.getBoundingClientRect().top + (at - Number(near.dataset.index)) * ROW;
+    requestAnimationFrame(() => reach(id, at, tries - 1));
+  };
   // every render: a focus asked for by a handler (focusTo) moves once the render it caused is on screen.
   React.useEffect(() => {
     const to = focusTo.current;
     focusTo.current = null;
     if (to === 'heading') heading.current?.focus();
-    else if (to) document.getElementById(`read-${to}`)?.focus();
+    else if (to) reach(to, shown.findIndex((n) => n.id === to), 10);
   });
 
   // onPage: pressed on the page, whose button goes away with it; the drawer keeps focus itself.
@@ -143,8 +158,8 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
           ) : shown.length ? (
             // ListVirtualItems: a year of notifications draws only the rows in view, in a box that scrolls by keyboard,
             // and each row still says where it is ("5 of 1,200").
-            <List variant="card" divided aria-label={filter === 'unread' ? 'Unread notifications' : 'All notifications'}>
-            <ListVirtualItems count={shown.length} itemKey={(i) => shown[i]!.id} estimatedItemHeight={72}
+            <List ref={list} variant="card" divided aria-label={filter === 'unread' ? 'Unread notifications' : 'All notifications'}>
+            <ListVirtualItems count={shown.length} itemKey={(i) => shown[i]!.id} estimatedItemHeight={ROW}
               renderItem={(i) => { const n = shown[i]!; return (
                 <ListItem
                   // The drawer's unread dot before the title (and room for it on read ones, so the titles line up); the

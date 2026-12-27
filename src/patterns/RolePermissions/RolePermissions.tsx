@@ -190,11 +190,11 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
           <div className="flex flex-col items-start gap-3 pt-4">
             {failed ? <Alert tone="danger">Couldn’t save the roles. Try again; your changes are still here.</Alert> : null}
             <p className="m-0 text-sm text-fg-secondary" id="roles-changes" ref={changesLine} tabIndex={-1}>
-              {changes ? `${changes === 1 ? '1 change' : `${formatNumber(changes, locale)} changes`} not saved yet.` : 'Everything is saved.'}
+              {changes ? `${formatNumber(changes, locale)} ${changes === 1 ? 'change' : 'changes'} not saved yet.` : 'Everything is saved.'}
             </p>
             {changes ? (
               <div className="flex flex-wrap gap-2">
-                <Button ref={saveButton} loading={busy} onClick={save}>{changes === 1 ? 'Save 1 change' : `Save ${formatNumber(changes, locale)} changes`}</Button>
+                <Button ref={saveButton} loading={busy} onClick={save}>{`Save ${formatNumber(changes, locale)} ${changes === 1 ? 'change' : 'changes'}`}</Button>
                 <Button variant="outline" onClick={() => { setDraft(savedNow); setAlso(''); setFailed(false); changesLine.current?.focus(); announce('Changes discarded'); }}>Discard changes</Button>
               </div>
             ) : null}

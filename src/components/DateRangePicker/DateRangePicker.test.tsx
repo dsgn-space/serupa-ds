@@ -535,3 +535,39 @@ test('in the popup, the line above what is selected runs edge to edge', async ()
   const line = document.querySelector('[role=dialog] p[aria-live]')!, popup = line.closest<HTMLElement>('[popover]')!;
   await expect.poll(() => { const a = line.getBoundingClientRect(), b = popup.getBoundingClientRect(); return Math.max(Math.abs(a.left - b.left), Math.abs(a.right - b.right)); }).toBeLessThanOrEqual(1);   // the popup's own border
 });
+
+describe('DateRangePicker: shortcuts on a phone', () => {
+  test('the shortcuts show above the month, so Shift+Tab from a day goes up the popup to them, past the month arrows', async () => {
+    try {
+      await page.viewport(390, 800);
+      await render(<><DateRangePicker data-testid="hp" aria-label="Report" locale="en-US" presets /><input aria-label="Next field" /></>);
+      await userEvent.click(btn('hp'));
+      await expect.poll(() => document.activeElement?.hasAttribute('data-date')).toBe(true);
+      const group = page.getByRole('group', { name: 'Shortcuts' }).element();
+      expect(group.getBoundingClientRect().bottom).toBeLessThanOrEqual(page.getByRole('grid').element().getBoundingClientRect().top);
+      // Each Shift+Tab goes to something at the same height or higher up, until a shortcut has focus.
+      let top = (document.activeElement as HTMLElement).getBoundingClientRect().top;
+      for (let i = 0; i < 4 && !group.contains(document.activeElement); i++) {
+        await userEvent.tab({ shift: true });
+        const now = (document.activeElement as HTMLElement).getBoundingClientRect().top;
+        expect(now).toBeLessThanOrEqual(top);
+        top = now;
+      }
+      expect(group.contains(document.activeElement)).toBe(true);
+      expect(isOpen('hp')).toBe(true);
+    } finally { await page.viewport(900, 700); }
+  });
+});
+
+test('in the popup, turning a tablet upright with focus in the second month keeps focus in the popup', async () => {
+  try {
+    await page.viewport(900, 700);
+    await render(<DateRangePicker data-testid="hr" aria-label="Report" locale="en-US" defaultValue={{ start: '2026-11-03', end: null }} />);
+    await userEvent.click(btn('hr'));
+    pop('hr').querySelectorAll('[role=grid]')[1]!.querySelector<HTMLElement>('[data-date="2026-12-10"]')!.focus();
+    await page.viewport(600, 800);
+    await expect.poll(() => pop('hr').querySelectorAll('[role=grid]').length).toBe(1);
+    await expect.poll(focused).toBe('2026-12-10');
+    expect(isOpen('hr')).toBe(true);
+  } finally { await page.viewport(900, 700); }
+});

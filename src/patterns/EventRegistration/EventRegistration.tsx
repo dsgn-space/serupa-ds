@@ -93,12 +93,12 @@ export function placesWords(left: number, locale?: string): string {
 }
 
 /** What's wrong with the registration, by field, in the order of the form, or {} when it can be sent. */
-export function registrationProblems(r: Registration, left: number): Problems {
+export function registrationProblems(r: Registration, left: number, locale?: string): Problems {
   const out: Problems = {};
   if (!r.waitlist) {
     if (!r.ticket) out.ticket = 'Choose a ticket.';
     const most = Math.min(MOST, left);
-    if (!Number.isInteger(r.count) || r.count < 1 || r.count > most) out.count = most === 1 ? 'Choose 1 ticket.' : `Choose from 1 to ${most} tickets.`;
+    if (!Number.isInteger(r.count) || r.count < 1 || r.count > most) out.count = most === 1 ? `Choose ${formatNumber(1, locale)} ticket.` : `Choose from ${formatNumber(1, locale)} to ${formatNumber(most, locale)} tickets.`;
   }
   if (!r.name.trim()) out.name = 'Enter your name, as it should be on the guest list.';
   if (!r.email.trim()) out.email = 'Enter your email address, for the tickets.';
@@ -141,7 +141,7 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
     setFailed(false);
     // The waiting list is whether it's full now: the event can fill up, or a place come free, while the form is open.
     const now: Registration = { ...r, waitlist: full };
-    const found = registrationProblems(now, left);
+    const found = registrationProblems(now, left, locale);
     setProblems(found);
     setTries((t) => t + 1);
     if (Object.keys(found).length) return;
@@ -185,7 +185,7 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
                 <h2 id="registered" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">{done.waitlist ? 'You’re on the waiting list' : 'You’re going'}</h2>
                 {done.waitlist
                   ? <p className="m-0">We’ll email {done.email} as soon as a place comes free, and hold it for you for 24 hours.</p>
-                  : <p className="m-0">{done.count === 1 ? `1 ${ticket!.label} ticket` : `${formatNumber(done.count, locale)} ${ticket!.label} tickets`}, {money(ticket!.price * done.count)} in all. The tickets are on their way to {done.email}; show them on your phone at the door.</p>}
+                  : <p className="m-0">{`${formatNumber(done.count, locale)} ${ticket!.label} ${done.count === 1 ? 'ticket' : 'tickets'}`}, {money(ticket!.price * done.count)} in all. The tickets are on their way to {done.email}; show them on your phone at the door.</p>}
                 {done.waitlist ? null : <Link href={`data:text/calendar;charset=utf-8,${encodeURIComponent(icsFor(event))}`} download="event.ics">Add to your calendar</Link>}
               </section>
             ) : (

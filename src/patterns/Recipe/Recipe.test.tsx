@@ -77,4 +77,22 @@ describe('Patterns/Recipe', () => {
     expect(norm(document.querySelector('main')!.textContent)).toContain('0 of 1 step done.');
     await screen.unmount();
   });
+
+  test('another recipe in the same place starts with none of its steps done', async () => {
+    const a: RecipeData = { title: 'Toast', about: 'Bread, toasted.', image: '', imageAlt: '', serves: 2, prep: 1, cook: 2, ingredients: [{ id: 'b', amount: 2, unit: 'slices', name: 'bread' }], steps: ['Slice', 'Toast', 'Butter'] };
+    const b: RecipeData = { ...a, title: 'Tea', serves: 1, ingredients: [{ id: 't', amount: 1, unit: 'bag', name: 'tea' }], steps: ['Boil', 'Steep'] };
+    const screen = await render(<SerupaProvider locale="en-US"><Recipe recipe={a} /></SerupaProvider>);
+    for (const s of a.steps) await screen.getByRole('checkbox', { name: s }).click();
+    await expect.element(screen.getByText('Every step done. Enjoy!')).toBeVisible();
+    await screen.rerender(<SerupaProvider locale="en-US"><Recipe recipe={b} /></SerupaProvider>);
+    await expect.element(screen.getByText('0 of 2 steps done.')).toBeVisible();
+    expect([screen.getByRole('checkbox', { name: 'Boil' }).element().matches(':checked'), screen.getByRole('spinbutton', { name: 'Servings' }).element().getAttribute('aria-valuenow')]).toEqual([false, '1']);
+  });
+
+  test('on a page with its own digits, one person and the servings hint are in them too', async () => {
+    const one: RecipeData = { title: 'Toast', about: 'Bread, toasted.', image: '', imageAlt: '', prep: 1, cook: 2, serves: 1, ingredients: [], steps: ['Toast the bread.'] };
+    const screen = await render(<SerupaProvider locale="ar-EG"><Recipe recipe={one} /></SerupaProvider>);
+    await expect.element(screen.getByText('From ١ to ٢٤.')).toBeVisible();
+    expect(document.body.textContent).not.toMatch(/[0-9]/);
+  });
 });

@@ -212,7 +212,7 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
                       <p className="m-0 text-sm text-fg-secondary">Days with no free times are struck through.</p>
                       <Calendar ref={calendar} className="self-start" aria-labelledby="day" value={picked} onValueChange={pickDay} min={today}
                         defaultMonth={day(first ?? today)} isDateDisabled={closed} />
-                      {picked ? <p id="free-times" className="m-0" role="status">{freeCount === 1 ? '1 time free' : `${formatNumber(freeCount, locale)} times free`} on {dayName(picked)}.</p> : null}
+                      {picked ? <p id="free-times" className="m-0" role="status">{`${formatNumber(freeCount, locale)} ${freeCount === 1 ? 'time free' : 'times free'}`} on {dayName(picked)}.</p> : null}
                     </section>
                     {picked ? (
                       <Field label={`Times on ${dayName(picked)}`} group required>

@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { Messages, lastLine, unreadWords, type Conversation } from './Messages';
+import { announcerIdle } from '../../internal/announce';
 
 const active = () => document.activeElement as HTMLElement;
 const said = () => [...document.querySelectorAll('[data-srp-announcer], [data-srp-announcer-assertive]')].map((e) => e.textContent).join(' ');
@@ -149,6 +150,20 @@ describe('Messages (bug hunt, 19 December)', () => {
     retry.click();
     await expect.poll(() => onSend.mock.calls.length).toBeGreaterThanOrEqual(2);
     expect(onSend).toHaveBeenCalledTimes(2);
+  });
+
+  test('a send that fails after the person has left the screen says nothing', async () => {
+    await page.viewport(1000, 800);
+    let fail = (): void => {};
+    const onSend = vi.fn(() => new Promise<void>((_, no) => { fail = () => no(new Error('offline')); }));
+    const screen = await render(<Messages conversations={talks()} defaultOpen="budi" onSend={onSend} />);
+    await userEvent.type(screen.getByRole('textbox', { name: 'Message to Budi Santoso' }), 'Hello{Enter}');
+    await expect.poll(() => onSend.mock.calls.length).toBe(1);
+    await screen.unmount();
+    fail();
+    await new Promise((next) => setTimeout(next, 0));   // the failed send's answer runs to its end
+    await expect.poll(announcerIdle).toBe(true);
+    expect(said()).not.toContain('wasn’t sent');
   });
 });
 

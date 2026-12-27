@@ -326,3 +326,17 @@ test('a thin line stands between the days and what is selected, with the same sp
   const s = css(document.querySelector('[data-component="range-calendar"] > p[aria-live]'));
   expect([s.borderTopWidth, s.borderTopStyle, s.borderTopColor, s.marginTop === s.paddingTop]).toEqual(['1px', 'solid', color('var(--border-subtle)'), true]);
 });
+
+test('turning a tablet upright with focus on a day of the second month keeps focus on that day, in its month', async () => {
+  try {
+    await page.viewport(900, 700);
+    await render(<Stay months={2} />);
+    const second = page.getByRole('grid', { name: 'December 2026' }).element().querySelector<HTMLElement>('[data-date="2026-12-10"]')!;
+    second.focus();
+    expect(document.activeElement).toBe(second);
+    await page.viewport(600, 800);
+    await expect.poll(() => page.getByRole('grid').elements().length).toBe(1);
+    await expect.poll(() => (document.activeElement as HTMLElement).dataset.date).toBe('2026-12-10');
+    await expect.element(page.getByRole('grid', { name: 'December 2026' })).toBeVisible();
+  } finally { await page.viewport(900, 700); }
+});

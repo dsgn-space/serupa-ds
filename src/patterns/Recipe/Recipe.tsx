@@ -73,14 +73,17 @@ export function Recipe({ recipe = demo }: RecipeProps) {
   const [serves, setServes] = React.useState<number | null>(recipe.serves);
   const [got, setGot] = React.useState<string[]>([]);
   const [done, setDone] = React.useState<number[]>([]);
+  // Another recipe in the same place (a router that changes only `recipe`) starts afresh: nothing got, no step done.
+  const [was, setWas] = React.useState(recipe.title);
+  if (was !== recipe.title) { setWas(recipe.title); setServes(recipe.serves); setGot([]); setDone([]); }
   const people = serves && serves > 0 ? serves : recipe.serves;
   const amountOf = (i: Ingredient) => (i.amount === null ? '' : `${num(scaleAmount(i.amount, recipe.serves, people))}${i.unit ? ` ${i.unit}` : ''} `);
-  const peopleWords = people === 1 ? '1 person' : `${num(people)} people`;
-  const said = React.useRef(people);
+  const peopleWords = `${num(people)} ${people === 1 ? 'person' : 'people'}`;
+  const said = React.useRef({ people, title: recipe.title });
   React.useEffect(() => {
-    if (said.current !== people) announce(`Amounts now for ${peopleWords}.`);
-    said.current = people;
-  }, [people, peopleWords]);
+    if (said.current.title === recipe.title && said.current.people !== people) announce(`Amounts now for ${peopleWords}.`);
+    said.current = { people, title: recipe.title };
+  }, [people, peopleWords, recipe.title]);
 
   return (
     <div className="min-h-screen bg-bg text-fg">
@@ -102,7 +105,7 @@ export function Recipe({ recipe = demo }: RecipeProps) {
             <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
               <section aria-labelledby="recipe-ingredients" className="flex flex-col gap-4">
                 <h2 id="recipe-ingredients" className="m-0 text-lg font-semibold">Ingredients</h2>
-                <Field label="Servings" hint="From 1 to 24." id="recipe-serves">
+                <Field label="Servings" hint={`From ${num(1)} to ${num(24)}.`} id="recipe-serves">
                   <NumberInput min={1} max={24} value={serves} onValueChange={setServes} className="max-w-32" />
                 </Field>
                 <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0">

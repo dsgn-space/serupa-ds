@@ -603,14 +603,14 @@ describe('Calendar presets (RU11)', () => {
     expect(heading!.textContent).toContain('dom.');
     expect(heading!.getBoundingClientRect().height).toBeLessThanOrEqual(day.getBoundingClientRect().height + 0.5);
   });
-  test('on a phone the header is as wide as the days, the shortcuts wrap under them, and nothing runs past a padded box', async () => {
+  test('on a phone the header is as wide as the days, the shortcuts wrap above them, and nothing runs past a padded box', async () => {
     await page.viewport(375, 700);
     try {
       await render(<div id="pad" style={{ padding: 24, border: '1px solid' }}><Calendar id="ph" locale="en-US" weekNumbers defaultMonth={new Date(2025, 5, 1)} presets={['Start of term', 'Mid-term break', 'End of term'].map((label, i) => ({ label, value: '2025-06-1' + i }))} /></div>);
       const wide = (sel: string) => Math.round(document.querySelector('#ph ' + sel)!.getBoundingClientRect().width);
       expect([wide('.srp-calendar__header'), wide('[role=group]')]).toEqual([wide('[role=grid]'), wide('[role=grid]')]);
       expect(wide('[role=grid]')).toBeLessThanOrEqual(document.getElementById('pad')!.clientWidth - 48);
-      expect(document.querySelector('#ph [role=group]')!.getBoundingClientRect().top).toBeGreaterThanOrEqual(document.querySelector('#ph [role=grid]')!.getBoundingClientRect().bottom);
+      expect(document.querySelector('#ph [role=group]')!.getBoundingClientRect().bottom).toBeLessThanOrEqual(page.getByRole('button', { name: 'Previous month' }).element().getBoundingClientRect().top);
       const last = document.querySelectorAll('#ph [data-date]')[6]!.getBoundingClientRect().right;
       expect(last).toBeLessThanOrEqual(document.querySelector('#ph [role=grid]')!.getBoundingClientRect().right + 0.5);
     } finally { await page.viewport(900, 700); }

@@ -2,7 +2,7 @@
 import { dateFormat } from '../../internal/intl';
 import * as React from 'react';
 import { RangePickContext } from './pickContext';
-import { cn, domId, omit, useMergedRef } from '../../internal/cn';
+import { cn, domId, omit, useMergedRef, useIsoLayoutEffect } from '../../internal/cn';
 import { useAutoFocus } from '../../internal/focus';
 import { compare, isoDate, sameDay, toDay } from '../../internal/dates';
 import { calendarOf, type CalendarSystem } from '../../internal/calendars';
@@ -104,6 +104,22 @@ function RangeCalendarRender({ ref, ...props }: RangeCalendarProps & React.RefAt
   // on a narrow screen until this has the answer.
   const wide = useBreakpoint('sm', { serverValue: true });
   const two = props.months === 2 && wide;
+  // A screen turned narrow (a tablet turned upright, a window made smaller) takes the second month away, and the
+  // focus with it: the day that had focus gets it back, in the one month then shown, instead of the page. focused is
+  // that day until focus goes somewhere else; a day hidden under it (the CSS hides the second month first) keeps it.
+  const focused = React.useRef<string | null>(null), regain = React.useRef<string | null>(null);
+  useIsoLayoutEffect(() => {
+    const a = document.activeElement;
+    if (!two && focused.current && (!a || a === document.body)) regain.current = focused.current;
+  }, [two]);
+  useIsoLayoutEffect(() => {
+    const iso = regain.current, day = iso ? toDay(iso) : null;
+    if (!iso || !day || !root.current) return;
+    if (!system.same(day, base)) { showMonth(day); return; }
+    regain.current = null;
+    const b = root.current.querySelector<HTMLElement>(`[data-date="${iso}"]`);
+    if (b) b.focus();
+  }, [two, base]);
   // In a Field, its label names the group: a <label for> can't name a group, so it's aria-labelledby, as RadioGroup's.
   const fieldLabel = React.useContext(FieldContext)?.labelId;
   const labelledBy = rest['aria-labelledby'] ?? (rest['aria-label'] ? undefined : fieldLabel);
@@ -171,7 +187,11 @@ function RangeCalendarRender({ ref, ...props }: RangeCalendarProps & React.RefAt
       <div className="srp-range-calendar__months" role="presentation" id={monthsId} data-month={isoDate(base)}
         onKeyDown={(e) => { if (e.key === 'Escape' && anchor && !inPicker) { e.preventDefault(); e.stopPropagation(); setAnchor(null); setHover(null); } }}
         onMouseLeave={() => { if (open) setHover(null); }}
-        onBlur={(e) => { if (open && !e.currentTarget.contains(e.relatedTarget)) setHover(null); }}>
+        onFocus={(e) => { focused.current = e.target.dataset.date || null; }}
+        onBlur={(e) => {
+          if (e.target.checkVisibility()) focused.current = null;
+          if (open && !e.currentTarget.contains(e.relatedTarget)) setHover(null);
+        }}>
         {cal(base, true)}{two ? cal(system.add(base, 1), false) : null}
       </div>
       <p className="srp-range-calendar__status" aria-live="polite">{status}</p>

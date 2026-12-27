@@ -167,4 +167,13 @@ describe('Patterns/Notifications', () => {
     await userEvent.keyboard('{End}');
     await expect.poll(() => [...list.querySelectorAll('li[data-index]')].some((li) => li.getAttribute('aria-posinset') === '1200')).toBe(true);
   });
+
+  test('in a long list, Mark as read moves focus to the next unread notification even when it is far below, not to the page', async () => {
+    const items = Array.from({ length: 200 }, (_, i) => ({ id: `y${i}`, title: `Invoice ${i + 1} was paid`, time: Date.now() - 60_000 * (i + 1), read: i !== 0 && i !== 150 }));
+    const screen = await render(<Notifications items={items} />);
+    await screen.getByRole('button', { name: 'Mark as read: Invoice 1 was paid' }).click();
+    await expect.poll(() => active().getAttribute('aria-label') ?? active().tagName).toBe('Mark as read: Invoice 151 was paid');
+    const box = screen.getByRole('list', { name: 'All notifications' }).element().getBoundingClientRect();
+    await expect.poll(() => { const r = active().getBoundingClientRect(); return r.top >= box.top - 1 && r.bottom <= box.bottom + 1; }).toBe(true);   // and in view
+  });
 });
