@@ -117,7 +117,7 @@ export function Recipe({ recipe = demo }: RecipeProps) {
               </section>
               <section aria-labelledby="recipe-steps" className="flex flex-col gap-4 md:col-span-2">
                 <h2 id="recipe-steps" className="m-0 text-lg font-semibold">Method</h2>
-                <p className="m-0 text-fg-secondary">{done.length === recipe.steps.length ? 'Every step done. Enjoy!' : `${num(done.length)} of ${num(recipe.steps.length)} steps done.`}</p>
+                <p className="m-0 text-fg-secondary">{done.length === recipe.steps.length ? 'Every step done. Enjoy!' : `${num(done.length)} of ${num(recipe.steps.length)} ${recipe.steps.length === 1 ? 'step' : 'steps'} done.`}</p>
                 <ol role="list" className="m-0 flex list-none flex-col gap-4 p-0">
                   {recipe.steps.map((s, n) => (
                     <li key={n}>

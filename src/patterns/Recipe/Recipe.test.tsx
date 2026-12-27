@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { Recipe, scaleAmount } from './Recipe';
+import { Recipe, scaleAmount, type RecipeData } from './Recipe';
 import { SerupaProvider } from '../../internal/provider';
 import { formatDuration } from '../../components/Duration/Duration';
 
@@ -69,5 +69,12 @@ describe('Patterns/Recipe', () => {
     expect(scaleAmount(1.2, 4, 4)).toBe(1.2);
     expect(scaleAmount(0.1, 2, 2)).toBe(0.1);
     expect(scaleAmount(1.2, 4, 8)).toBe(2.5);
+  });
+
+  test('a recipe of one step counts it as one step', async () => {
+    const one: RecipeData = { title: 'Toast', about: 'Bread, toasted.', image: '', imageAlt: '', prep: 1, cook: 2, serves: 1, ingredients: [{ id: 'b', amount: 1, unit: '', name: 'slice of bread' }], steps: ['Toast the bread.'] };
+    const screen = await render(<Recipe recipe={one} />);
+    expect(norm(document.querySelector('main')!.textContent)).toContain('0 of 1 step done.');
+    await screen.unmount();
   });
 });

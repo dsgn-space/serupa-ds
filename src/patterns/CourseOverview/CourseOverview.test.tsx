@@ -80,4 +80,10 @@ describe('Patterns/Course overview', () => {
     expect(latin(document.querySelector('main')!.textContent)).not.toContain('of 1 lessons');
     await screen.unmount();
   });
+
+  test('a course of one lesson says one lesson', async () => {
+    const screen = await render(<CourseOverview modules={[mods[1]!]} />);
+    expect(latin(document.querySelector('main')!.textContent)).toContain('1 lesson ·');
+    await screen.unmount();
+  });
 });
