@@ -10,7 +10,7 @@ Serupa is a React 19 component library with design tokens, a light and a dark th
 ## Install and load
 
 ```sh
-npm install github:dsgn-space/serupa-ds#v21.1.0
+npm install github:dsgn-space/serupa-ds#v21.2.0
 ```
 
 Pin a release tag, never `#main`. Then load the CSS once, in this order, before any of your own CSS:
@@ -128,7 +128,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **RelativeTime**: Says how long ago, or how far ahead, a moment is, in the reader's language: "3 minutes ago", "yesterday", "in 2 hours". Also called: time ago, relative date.
 - **ShowMore** (beta): Long text cut after a few lines, with a "Show more" button at the end of the last line that shows the rest. Also called: read more, expandable text, collapse.
 - **SortableList**: A list people put in their own order: tasks by priority, steps in a flow, columns in a table. Also called: reorderable list, drag and drop list.
-- **Table**: A data table built on native table markup: a header row, body rows and an optional footer, in a bordered frame that scrolls sideways when the table is too wide. Also called: data table.
+- **Table**: A data table built on native table markup: a header row, body rows and an optional footer, in a bordered frame that scrolls sideways when the table is too wide. Also called: data table, sortable table, sorting.
 - **TagGroup** (beta): Short labels people remove or pick: the labels on a ticket, the recipients of a message, the skills on a profile. Also called: chip group, tag list.
 - **Watermark** (beta): Repeats the viewer's name, or a word such as "Draft", faintly across a document preview or a whole screen, so a screenshot, a photo of the screen or a printout shows where it came from. Also called: security stamp, draft stamp, screen watermark.
 
@@ -139,7 +139,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **EventCalendar** (beta): A month of events: meetings, deadlines, bookings. Also called: scheduler, agenda.
 - **Sparkline** (beta): A small trend line that sits in a sentence, a table cell or a stat card, with a dot on the latest value. Also called: microchart, trend line, inline chart.
 - **StatTile** (beta): One key number on a card, for the top of a dashboard: what it is, the number, how it changed since the period before (in words, with an arrow), and an optional trend line. Also called: KPI card, stat card, metric tile, scorecard.
-- **StatusTracker** (beta): A strip of bars, one a day, for uptime or a job's history: up, degraded, down or no data, told apart by shape as well as color. Also called: uptime bar, uptime tracker, status page bar.
+- **StatusTracker** (beta): A strip of bars, one a day, for uptime or a job's history: up, degraded, down or no data. Also called: uptime bar, uptime tracker, status page bar.
 - **Timeline**: An ordered list of events, each with a marker on a line that joins them, a title, a time and optional content. Also called: activity feed, history.
 
 ### Feedback
@@ -153,7 +153,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **Meter**: Shows a measurement within a known range: storage used, a plan's seats, a password's strength, a battery level. Also called: gauge.
 - **OfflineBanner** (beta): Says when the connection drops and when it comes back, on screen and to screen readers. Also called: connection banner, offline indicator.
 - **Progress**: Shows how far along a task is when you can tell: an upload, a setup, a quota. Also called: progress bar.
-- **SaveStatus**: A small line that says whether autosaved changes are safe: "Saving…", "Saved 2 minutes ago", or "Couldn't save" with a Try again button. Also called: autosave indicator, sync status.
+- **SaveStatus**: A small line that says whether autosaved changes are safe: "Saving…", "Saved 2 minutes ago", or "Couldn't save" with a Try again button. Also called: autosave indicator, sync status, save bar, saved indicator.
 - **Skeleton** (beta): Gray placeholder shapes where content is loading, so the layout is already in place and nothing jumps when the content arrives. Also called: placeholder, shimmer, loading placeholder.
 - **Toast**: A short message that confirms something happened ("Changes saved", "Moved to trash") without getting in the way. Also called: snackbar, notification.
 
@@ -164,7 +164,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **Checkbox**: A native checkbox with its label, for turning one option on or off, or picking any number from a list. Also called: check box, tick box.
 - **ColorPicker**: Picks a color from a set of swatches, or any color by its hex code or with the browser's own picker. Also called: color input, swatch picker.
 - **Combobox**: A text field with a list of options that narrows as you type: pick a country, an assignee, a project. Also called: autocomplete, autosuggest, typeahead, multi select, tag picker.
-- **DateField** (beta): A date people know or copy from a document, such as a date of birth or a passport's expiry, typed as day, month and year in three boxes, in the locale's order, with a line under them that says the order and gives an example. Also called: date input, segmented date input.
+- **DateField** (beta): A date people know or copy from a document, such as a date of birth or a passport's expiry, typed as day, month and year in three boxes, in the locale's order. Also called: date input, segmented date input.
 - **DatePicker**: A date field: people type a date, or pick one from a calendar that opens under the field. Also called: date chooser, calendar input.
 - **DateRangePicker**: Two date fields for the start and end of a range (a stay, a report period, a filter), with a popup of two months to pick both. Also called: range picker, date range input.
 - **ErrorSummary**: After a form fails to submit, a box at the top of the form that says what's wrong, with each error a link to its field. Also called: error list, form error summary.
