@@ -13,6 +13,7 @@ import { DescriptionList, DescriptionItem } from '../../components/DescriptionLi
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { announce } from '../../internal/announce';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
@@ -151,7 +152,12 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
   const time = daySlots.some((s) => s.free && s.time === chosenTime) ? chosenTime : null;
   const dayName = (d: string) => new Intl.DateTimeFormat(locale, { weekday: 'long', month: 'long', day: 'numeric', calendar: 'gregory', numberingSystem: 'latn' }).format(day(d));
 
-  const pickDay = (_: Date, { iso: d }: { iso: string }) => { setPicked(d); setTime(null); setPickProblem(null); setFailed(false); };
+  const freeWords = (n: number, d: string) => `${formatNumber(n, locale)} ${n === 1 ? 'time free' : 'times free'} on ${dayName(d)}.`;
+  // Said on every pick through the announcer: a status line drawn only once a day is picked isn't said by every reader.
+  const pickDay = (_: Date, { iso: d }: { iso: string }) => {
+    setPicked(d); setTime(null); setPickProblem(null); setFailed(false);
+    announce(freeWords((slots[d] ?? []).filter((s) => s.free).length, d));
+  };
   const edit = (patch: Partial<typeof details>) => {
     setDetails((now) => ({ ...now, ...patch }));
     setFailed(false);
@@ -212,7 +218,7 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
                       <p className="m-0 text-sm text-fg-secondary">Days with no free times are struck through.</p>
                       <Calendar ref={calendar} className="self-start" aria-labelledby="day" value={picked} onValueChange={pickDay} min={today}
                         defaultMonth={day(first ?? today)} isDateDisabled={closed} />
-                      {picked ? <p id="free-times" className="m-0" role="status">{`${formatNumber(freeCount, locale)} ${freeCount === 1 ? 'time free' : 'times free'}`} on {dayName(picked)}.</p> : null}
+                      {picked ? <p id="free-times" className="m-0">{freeWords(freeCount, picked)}</p> : null}
                     </section>
                     {picked ? (
                       <Field label={`Times on ${dayName(picked)}`} group required>
