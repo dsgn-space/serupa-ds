@@ -27,8 +27,11 @@ describe('Patterns/Leave request', () => {
     // A Friday and Saturday weekend.
     expect(workingDays('2025-03-27', '2025-03-30', { weekend: [5, 6] })).toEqual(['2025-03-27', '2025-03-30']);
     expect(leaveProblem(null, 'annual', 0, 7)).toBe('Choose the first and the last day you’ll be away.');
-    expect(leaveProblem({ start: 'a', end: 'b' }, 'annual', 9, 7)).toBe('That’s 9 working days, and you have 7 left. Choose fewer days, or ask for unpaid leave.');
+    expect(leaveProblem({ start: 'a', end: 'b' }, 'annual', 9, 7, 'en-US')).toBe('That’s 9 working days, and you have 7 left. Choose fewer days, or ask for unpaid leave.');
     expect(leaveProblem({ start: 'a', end: 'b' }, 'unpaid', 9, 7)).toBeNull();
+    // One day over none left is one working day, and the counts are in the page's digits.
+    expect(leaveProblem({ start: 'a', end: 'b' }, 'annual', 1, 0, 'en-US')).toBe('That’s 1 working day, and you have 0 left. Choose fewer days, or ask for unpaid leave.');
+    expect(leaveProblem({ start: 'a', end: 'b' }, 'annual', 9, 7, 'ar-EG')).toBe('That’s ٩ working days, and you have ٧ left. Choose fewer days, or ask for unpaid leave.');
     expect(leaveProblem({ start: 'a', end: 'b' }, 'annual', 7, 7)).toBeNull();
   });
 

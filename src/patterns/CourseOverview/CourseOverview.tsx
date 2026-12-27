@@ -114,7 +114,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
           <div className="flex flex-col gap-6 pt-6">
             <p className="m-0 flex flex-wrap items-center gap-2 text-fg-secondary">
               <Avatar name={teacher} alt="" size="sm" />
-              <span>With {teacher} · {num(p.total)} lessons · {total} in all</span>
+              <span>With {teacher} · {num(p.total)} {p.total === 1 ? 'lesson' : 'lessons'} · {total} in all</span>
             </p>
             <Card className="flex flex-col gap-4">
               <Progress label="Course progress" value={p.done} max={p.total} showValue tone={p.next ? 'primary' : 'success'}

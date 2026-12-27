@@ -34,7 +34,7 @@ describe('Patterns/Dashboard', () => {
     expect(stats.textContent).toMatch(/Up 12%/);
     expect(stats.textContent).toMatch(/Down 3%/);
     await expect.element(screen.getByRole('meter', { name: 'Storage' })).toHaveAttribute('aria-valuetext', expect.stringMatching(/of .*GB, almost full$/));
-    await expect.element(screen.getByRole('progressbar', { name: 'Launch checklist' })).toHaveAttribute('aria-valuetext', '3 of 5 done');
+    await expect.poll(() => latin(screen.getByRole('progressbar', { name: 'Launch checklist' }).element().getAttribute('aria-valuetext') ?? '')).toBe('3 of 5 done');
     // Under the amber zone, the meter says only the amounts.
     await render(<Dashboard data={{ ...empty, projects: [{ name: 'A', href: '#a', status: 'Active', updated: '2026-11-06' }], storage: { used: 2, limit: 10 } }} />);
     const meters = screen.getByRole('meter', { name: 'Storage' }).elements();
@@ -195,6 +195,11 @@ describe('Dashboard on a phone', () => {
       await page.viewport(900, 700);
       await expect.poll(() => create.checkVisibility()).toBe(false);
     } finally { await page.viewport(900, 700); }
+  });
+  test('the goal counts in the page\'s digits', async () => {
+    const screen = await render(<SerupaProvider locale="ar-EG"><Dashboard /></SerupaProvider>);
+    await expect.poll(() => document.querySelector('main')!.textContent).toContain('٣ of ٥ done');
+    await screen.unmount();
   });
 });
 
