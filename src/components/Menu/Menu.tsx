@@ -135,7 +135,10 @@ function MenuRender({ ref, ...props }: MenuProps & React.RefAttributes<HTMLDivEl
     const list = items();
     const target = focusOn.current === 'last' ? list[list.length - 1] : list[0];
     focusOn.current = null;
-    moveFocus(target || menu);
+    // A frame later, once the browser has the open menu in its accessibility tree: VoiceOver kept its cursor on the
+    // button when focus moved in the same task the menu opened in (Screen readers, 3 of 4 nights to 27 Dec).
+    const frame = requestAnimationFrame(() => { if (menu.isConnected && !menu.hidden) moveFocus(target || menu); });
+    return () => cancelAnimationFrame(frame);
   }, [open]);
 
   const keys = (e: React.KeyboardEvent<HTMLDivElement>) => menuKeys(menuRef, typed, close)(e);
