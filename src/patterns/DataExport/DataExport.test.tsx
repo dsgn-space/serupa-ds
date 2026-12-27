@@ -3,6 +3,8 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { DataExport, exportSize, sizeWords } from './DataExport';
+// What the shared announcer has been given to say.
+const said = () => [...document.querySelectorAll('[data-srp-announcer]')].map((e) => e.textContent).join(' ');
 
 const active = () => document.activeElement as HTMLElement;
 const norm = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/٫/g, '.').replace(/٬/g, ',');
@@ -64,6 +66,7 @@ describe('Patterns/Download your data', () => {
     await expect.poll(() => active().id).toBe('export-list');
     expect(onRequest).toHaveBeenCalledWith({ parts: ['profile', 'projects', 'files'], format: 'csv' });
     expect(document.getElementById('export-asked')!.textContent).toContain('We’re preparing your data.');
+    await expect.poll(said).toContain('We’re preparing your data.');
     const first = document.querySelector('main section li')!;
     expect(norm(first.textContent)).toContain('Preparing');
     expect(norm(first.textContent)).toContain('Profile and settings, Projects, Files. CSV');

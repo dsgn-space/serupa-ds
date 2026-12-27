@@ -12,8 +12,7 @@
   - button "Zoom in" [disabled]
 
 # Failed
-- group "Profile photo":
-  - status: The picture couldn’t be loaded.
+- group "Profile photo": The picture couldn’t be loaded.
 
 # Playground
 - group "Profile photo":

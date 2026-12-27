@@ -13,6 +13,7 @@ import { useServerStyles } from '../../internal/serverStyles';
 import * as icons from '../../material/builtin';
 import { Icon } from '../Icon/Icon';
 import { warnOnce } from '../../internal/warn';
+import { announce } from '../../internal/announce';
 import { IconButton } from '../IconButton/IconButton';
 import { Slider } from '../Slider/Slider';
 import { en as words } from './labels';
@@ -282,8 +283,8 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
           tabIndex={live ? 0 : undefined} role={live ? 'application' : undefined} aria-label={live ? L.cropArea : undefined} aria-describedby={live ? base + '-how' : undefined}
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}>
           <img ref={imgRef} key={props.src} className="srp-image-cropper__img" src={props.src} alt="" draggable={false} crossOrigin={props.crossOrigin}
-            style={imgStyle} onLoad={(e) => loaded(e.currentTarget)} onError={() => { read.current = gen; setFailed(true); }} />
-          {failed ? <span className="srp-image-cropper__fallback" role="status"><Icon icon={icons.BrokenImage} />{L.cropFailed}</span> : null}
+            style={imgStyle} onLoad={(e) => loaded(e.currentTarget)} onError={() => { read.current = gen; setFailed(true); announce(L.cropFailed); }} />
+          {failed ? <span className="srp-image-cropper__fallback"><Icon icon={icons.BrokenImage} />{L.cropFailed}</span> : null}
           <span className="srp-image-cropper__mask" aria-hidden="true" />
           <span className="srp-image-cropper__grid" aria-hidden="true" />
         </div>
