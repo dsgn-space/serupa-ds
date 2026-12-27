@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../src/components/RangeCalendar/pickContext.ts"],
+  "sourcesContent": ["'use client';\nimport * as React from 'react';\n\n/** What DateRangePicker asks of the RangeCalendar in its popup: the start is its value the moment it's picked (so its\n *  start field shows it), and Escape closes the popup rather than dropping the start. In a file of its own, so the\n *  picker can provide it without loading the calendar, which it loads only when the popup first opens (ADR-0027). */\nexport const RangePickContext = /* @__PURE__ */ React.createContext<{ onStart: (start: Date) => void } | null>(null);\n"],
+  "mappings": ";;;AACA,YAAY,WAAW;AAKhB,IAAM,mBAAmC,gBAAM,oBAAyD,IAAI;",
+  "names": []
+}
