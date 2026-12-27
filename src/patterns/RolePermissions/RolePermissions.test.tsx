@@ -3,6 +3,8 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { RolePermissions, applyGrant, countChanges, type Grants, type Permission } from './RolePermissions';
+// The page's digits as Latin ones, so the words read the same in every language the tests run in.
+const latin = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966));
 
 const active = () => document.activeElement as HTMLElement;
 const norm = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660));
@@ -60,7 +62,7 @@ describe('Patterns/Roles and permissions', () => {
     const onSave = vi.fn<(g: Grants) => void>();
     const screen = await render(<RolePermissions onSave={onSave} />);
     await screen.getByRole('checkbox', { name: 'Member: Invite people' }).click();
-    await screen.getByRole('button', { name: 'Save 1 change' }).click();
+    await screen.getByRole('button', { name: /^Save [1١] change$/ }).click();
     await expect.poll(() => document.getElementById('roles-changes')!.textContent).toBe('Everything is saved.');
     expect(onSave.mock.calls[0]![0].member).toEqual(['view', 'comment', 'edit', 'invite']);
     await screen.getByRole('checkbox', { name: 'Admin: Edit projects' }).click();
@@ -73,7 +75,7 @@ describe('Patterns/Roles and permissions', () => {
   test('changes that can’t be saved say so and stay', async () => {
     const screen = await render(<RolePermissions onSave={() => Promise.reject(new Error('offline'))} />);
     await screen.getByRole('checkbox', { name: 'Guest: Comment' }).click();
-    await screen.getByRole('button', { name: 'Save 1 change' }).click();
+    await screen.getByRole('button', { name: /^Save [1١] change$/ }).click();
     await expect.element(screen.getByText('Couldn’t save the roles.', { exact: false })).toBeVisible();
     await expect.element(screen.getByRole('checkbox', { name: 'Guest: Comment' })).toBeChecked();
     expect(norm(document.getElementById('roles-changes')!.textContent)).toBe('1 change not saved yet.');
@@ -117,7 +119,7 @@ describe('Patterns/Roles and permissions on a phone', () => {
   test('after Save or Discard, focus stays on the page, on the line that says what is saved', async () => {
     const screen = await render(<RolePermissions onSave={() => Promise.resolve()} />);
     await screen.getByRole('checkbox', { name: 'Guest: Comment' }).click();
-    await screen.getByRole('button', { name: 'Save 1 change' }).click();
+    await screen.getByRole('button', { name: /^Save [1١] change$/ }).click();
     await expect.poll(() => document.activeElement?.id).toBe('roles-changes');
     await screen.getByRole('checkbox', { name: 'Guest: Comment' }).click();
     await screen.getByRole('button', { name: 'Discard changes' }).click();
@@ -131,7 +133,7 @@ describe('RolePermissions: a second press before the first send settles sends no
     const onSave = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
     const screen = await render(<RolePermissions onSave={onSave} />);
     await screen.getByRole('checkbox', { name: 'Member: Invite people' }).click();
-    twice(screen.getByRole('button', { name: 'Save 1 change' }));
+    twice(screen.getByRole('button', { name: /^Save [1١] change$/ }));
     await expect.poll(() => onSave.mock.calls.length).toBe(1);
     await new Promise((r) => setTimeout(r, 50));
     expect(onSave).toHaveBeenCalledTimes(1);
@@ -145,7 +147,7 @@ test('clicking Discard while Save is in flight does not re-create unsaved change
   const onSave = vi.fn(() => new Promise<void>((r) => { finish = r; }).then(() => { settled = true; }));
   const screen = await render(<RolePermissions onSave={onSave} />);
   await screen.getByRole('checkbox', { name: 'Member: Invite people' }).click();
-  await screen.getByRole('button', { name: 'Save 1 change' }).click();
+  await screen.getByRole('button', { name: /^Save [1١] change$/ }).click();
   await expect.poll(() => onSave.mock.calls.length).toBe(1);
   await screen.getByRole('button', { name: 'Discard changes' }).click();
   await expect.poll(() => document.getElementById('roles-changes')!.textContent).toBe('Everything is saved.');
@@ -163,13 +165,13 @@ test('editing another permission while Save is in flight does not steal focus wh
   const onSave = vi.fn(() => new Promise<void>((r) => { finish = r; }));
   const screen = await render(<RolePermissions onSave={onSave} />);
   await screen.getByRole('checkbox', { name: 'Member: Invite people' }).click();
-  await screen.getByRole('button', { name: 'Save 1 change' }).click();
+  await screen.getByRole('button', { name: /^Save [1١] change$/ }).click();
   await expect.poll(() => onSave.mock.calls.length).toBe(1);
   const other = screen.getByRole('checkbox', { name: 'Guest: Manage billing' });
   await other.click();
   expect(active()).toBe(other.element());
   finish();
-  await expect.poll(() => document.getElementById('roles-changes')!.textContent).toContain('1 change not saved yet');
+  await expect.poll(() => latin(document.getElementById('roles-changes')!.textContent)).toContain('1 change not saved yet');
   expect(active()).toBe(other.element());
 });
 

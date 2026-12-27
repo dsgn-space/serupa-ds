@@ -3,6 +3,8 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { StockCount, applyCounts, countProgress, parseCount, type StockItem } from './StockCount';
+// The page's digits as Latin ones, so the words read the same in every language the tests run in.
+const latin = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966));
 
 const active = () => document.activeElement as HTMLElement;
 const norm = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[‎‏؜]/g, '');
@@ -132,7 +134,7 @@ describe('StockCount: a second press before the first send settles sends nothing
     const screen = await render(<StockCount items={[item('a', 3, 2), item('b', 1, null)]} />);
     await screen.getByRole('menuitem', { name: 'Edit' }).click();
     await screen.getByRole('menuitem', { name: 'Clear all counts…' }).click();
-    await expect.poll(() => screen.getByRole('alertdialog').element().textContent).toContain('The 1 count typed so far goes, and every product');
+    await expect.poll(() => latin(screen.getByRole('alertdialog').element().textContent)).toContain('The 1 count typed so far goes, and every product');
     await screen.unmount();
   });
 });

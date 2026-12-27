@@ -3,6 +3,8 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { Reviews, pickReviews, starSplit, type Review } from './Reviews';
+// The page's digits as Latin ones, so the words read the same in every language the tests run in.
+const latin = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966));
 
 const active = () => document.activeElement as HTMLElement;
 const norm = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/٫/g, '.');
@@ -69,7 +71,7 @@ describe('Patterns/Reviews', () => {
     expect(document.body.textContent).toContain('No one has marked this helpful yet');
     expect(norm(document.body.textContent)).toContain('Showing 1 of 1 review');
     await userEvent.click(document.querySelector<HTMLElement>('article button')!);
-    expect(document.body.textContent).toContain('1 person found this helpful');
+    expect(latin(document.body.textContent)).toContain('1 person found this helpful');
   });
 
   test('while loading, one placeholder; a failed load says so, with Try again', async () => {

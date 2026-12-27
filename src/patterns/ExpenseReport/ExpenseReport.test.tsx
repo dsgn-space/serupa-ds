@@ -3,6 +3,8 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { commands, page, userEvent } from 'vitest/browser';
 import { ExpenseReport, expenseProblems, missingReceipts, type Expense } from './ExpenseReport';
+// The page's digits as Latin ones, so the words read the same in every language the tests run in.
+const latin = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966));
 
 const active = () => document.activeElement as HTMLElement;
 const alertText = () => [...document.querySelectorAll('[role="alert"]')].map((e) => e.textContent).join(' ');
@@ -187,6 +189,6 @@ describe('ExpenseReport (bug hunt r4)', () => {
     done();
     await expect.poll(() => active().textContent).toBe('Sent for approval');
     const sent = (onSubmit.mock.calls[0]![0] as Expense[]).length;
-    expect(document.querySelector('section[aria-labelledby="report-sent"] p')?.textContent).toMatch(new RegExp(`^${sent} expense`));
+    expect(latin(document.querySelector('section[aria-labelledby="report-sent"] p')?.textContent)).toMatch(new RegExp(`^${sent} expense`));
   });
 });
