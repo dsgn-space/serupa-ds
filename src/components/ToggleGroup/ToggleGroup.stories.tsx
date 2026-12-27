@@ -62,14 +62,14 @@ export const LongLabels: Story = {
   render: (args) => <div className="w-60"><ToggleGroup {...args} /></div>,
 };
 
-/** Variants: outline (default) where the group stands alone, ghost inside a toolbar that already has an edge. */
+/** Outline (default) where the group stands alone, ghost inside a toolbar that already has an edge. */
 export const Variants: Story = {
   render: (args) => <div className="flex flex-col gap-3 items-start">
     {(['outline', 'ghost'] as const).map((v) => <ToggleGroup key={v} {...args} variant={v} aria-label={`Text alignment, ${v}`} />)}
   </div>,
 };
 
-/** Vertical: stacked, for a side panel; the arrow keys move up and down. */
+/** Stacked, for a side panel; the arrow keys move up and down. */
 export const Vertical: Story = { args: { orientation: 'vertical' } };
 
 /** Every size, side by side. */

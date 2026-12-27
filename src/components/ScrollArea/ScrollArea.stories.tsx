@@ -21,7 +21,7 @@ export const Vertical: Story = {};
 /** With fade: the edge with more past it fades out, so it reads as more to see. */
 export const Faded: Story = { args: { fade: true } };
 
-/** Horizontal: a row of chips that runs past its box. */
+/** A row of chips that runs past its box. */
 export const Horizontal: Story = {
   args: {
     orientation: 'horizontal', fade: true, 'aria-label': 'Teams', style: { maxWidth: 320 },

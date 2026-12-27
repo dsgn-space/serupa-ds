@@ -19,7 +19,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Sizes: sm for dense settings, md by default, lg for a touch-first form. */
+/** `sm` for dense settings, `md` by default, `lg` for a touch-first form. */
 export const Sizes: Story = {
   render: (args) => <div className="flex gap-8 flex-wrap">
     {(['sm', 'md', 'lg'] as const).map((s) => <RadioGroup key={s} {...args} aria-label={'Plan, ' + s} size={s}>
@@ -29,7 +29,7 @@ export const Sizes: Story = {
   </div>,
 };
 
-/** Cards: each radio a bordered card, for a few choices that each need a sentence or a price. */
+/** Each radio a bordered card, for a few choices that each need a sentence or a price. */
 export const Cards: Story = {
   args: { 'aria-label': 'Delivery', variant: 'card', orientation: 'horizontal', defaultValue: 'standard' },
   render: (args) => <RadioGroup {...args}>
@@ -47,7 +47,7 @@ export const Invalid: Story = { args: { invalid: true, defaultValue: undefined }
 /** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true } };
 /** The value can be read and copied, but not changed. */
-export const ReadOnly: Story = { args: { readOnly: true } };
+export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true } };
 
 /** You keep the value in state, and can change it from outside. */
 export const Controlled: Story = {

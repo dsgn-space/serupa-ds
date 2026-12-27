@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Sizes: sm beside a chart's title, md by default, lg as a page's main switch. */
+/** `sm` beside a chart's title, `md` by default, `lg` as a page's main switch. */
 export const Sizes: Story = {
   render: (args) => <div className="grid gap-4 justify-items-start">
     {(['sm', 'md', 'lg'] as const).map((s) => <SegmentedControl key={s} {...args} aria-label={'Period, ' + s} size={s} />)}
@@ -30,7 +30,7 @@ export const FullWidth: Story = { args: { fullWidth: true }, decorators: [(Story
 /** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true } };
 /** The value can be read and copied, but not changed. */
-export const ReadOnly: Story = { args: { readOnly: true } };
+export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true } };
 /** The red edge goes with an error message from Field. */
 export const Invalid: Story = { render: (args) => <Field label="Period" required error="Choose the period to report on"><SegmentedControl {...args} /></Field> };
 /** Text that's longer than there's room for. */

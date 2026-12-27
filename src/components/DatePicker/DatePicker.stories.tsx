@@ -22,6 +22,7 @@ export const Playground: Story = {};
 export const WithValue: Story = { args: { defaultValue: new Date(2025, 10, 22) } };
 /** With a label and a hint. Days before today can't be picked. */
 export const InField: Story = {
+  name: 'In a field',
   render: function Render() {
     const [due, setDue] = React.useState<Date | null>(null);
     return <Field label="Due date" hint="mm/dd/yyyy, from today on"><DatePicker value={due} onValueChange={setDue} min={new Date()} /></Field>;
@@ -53,11 +54,12 @@ export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defa
 
 /** Text that's longer than there's room for. */
 export const OverflowNarrow: Story = {
+  name: 'Overflow',
   args: { defaultValue: '2026-12-31' },
   decorators: [(Story) => <div style={{ width: 140 }}><Story /></div>],
 };
 
-/** Date and time: DatePicker, TimePicker and TimeZonePicker in one Field group, checked together, with one error. */
+/** DatePicker, TimePicker and TimeZonePicker in one Field group, checked together, with one error. */
 export const DateAndTime: Story = {
   name: 'Date and time',
   parameters: { wide: true },

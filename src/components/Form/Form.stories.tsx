@@ -48,8 +48,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Sign-up checked against one Zod schema: each field when it's left, then again as it changes; everything on submit,
- *  with a summary at the top that takes focus. The submit button is loading while onSubmit runs. */
+/**
+ * Sign-up checked against one Zod schema: each field when it's left, then again as it changes; everything on submit,
+ * with a summary at the top that takes focus. The submit button is loading while `onSubmit` runs.
+ */
 export const Playground: Story = {};
 
 /** The form as it starts: nothing said until people have answered. */
@@ -91,7 +93,7 @@ function AddressFields() {
     <div><Button type="submit">Save address</Button></div>
   </>;
 }
-/** A field that depends on another: Province shows once the country is Indonesia (useFormValue). */
+/** A field that depends on another: Province shows once the country is Indonesia (`useFormValue`). */
 export const DependentFields: Story = { args: { schema: Address, defaultValues: { country: 'ID' }, children: <AddressFields /> } };
 
 const People = z.object({
@@ -123,6 +125,7 @@ const Business = z.object({
 });
 /** Steps with a progress bar: Next checks only the step's own fields; the last step submits everything. */
 export const MultiStep: Story = {
+  name: 'Several steps',
   args: {
     schema: Business,
     children: <FormSteps submitLabel="Open the account">
@@ -172,8 +175,10 @@ function EditInDialog() {
     </Dialog>
   </>;
 }
-/** Unsaved changes: warnUnsaved asks before the page is closed or reloaded while there are changes, and the Dialog
- *  takes onUnsavedChanges as its unsaved prop, so closing it asks "Discard changes?" first. */
+/**
+ * `warnUnsaved` asks before the page is closed or reloaded while there are changes, and the Dialog takes
+ * `onUnsavedChanges` as its unsaved prop, so closing it asks "Discard changes?" first.
+ */
 export const UnsavedChanges: Story = { render: () => <EditInDialog /> };
 
 // The stress story (G14): long words in the labels, the messages and the summary.

@@ -36,7 +36,7 @@ export const Default: Story = { render: () => <Board headingLevel={2} /> };
 // Narrower than the board: it scrolls sideways in its own box.
 /** Narrower than its columns, the board scrolls sideways. */
 export const Narrow: Story = { render: () => <Board width={420} /> };
-/** dragFrom="handle", the default: only the handle drags, so the words on a card can be selected. */
+/** `dragFrom="handle"`, the default: only the handle drags, so the words on a card can be selected. */
 export const DragFromHandle: Story = { name: 'Drag from the handle', render: () => <Board dragFrom="handle" /> };
 /** The cards can't be moved. */
 export const Disabled: Story = { render: () => <Board disabled /> };

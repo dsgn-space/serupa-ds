@@ -17,7 +17,7 @@ export const Playground: Story = {};
 export const Default: Story = {};
 /** A fall that is bad news: red, and "Down" in words. */
 export const Down: Story = { args: { label: 'Active users', value: '1,204', change: { amount: '4%', direction: 'down' }, trend: [1320, 1290, 1270, 1250, 1230, 1204], trendFormat: undefined } };
-/** A rise that is bad news: costs going up are red, with good={false}. */
+/** A rise that is bad news: costs going up are red, with `good={false}`. */
 export const UpIsBad: Story = { args: { label: 'Costs', value: '€12,900', change: { amount: '8%', direction: 'up', good: false }, trend: [10900, 11200, 11800, 12100, 12900] } };
 /** A fall that is good news: refunds going down are green. */
 export const DownIsGood: Story = { args: { label: 'Refunds', value: '23', change: { amount: '31%', direction: 'down', good: true }, trend: [41, 38, 35, 30, 23], trendFormat: undefined } };

@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Sizes: sm in a table's toolbar, md by default, lg as a page's main search. */
+/** `sm` in a table's toolbar, `md` by default, `lg` as a page's main search. */
 export const Sizes: Story = {
   render: (args) => <div className="grid gap-4">
     {(['sm', 'md', 'lg'] as const).map((s) => <SearchInput key={s} {...args} aria-label={'Search projects, ' + s} size={s} />)}

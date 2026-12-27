@@ -32,7 +32,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Sizes: the toolbar sets its controls' size, so sm, md and lg line up with the fields around it. Name the toolbar and each control that is only an icon. */
+/**
+ * The toolbar sets its controls' size, so `sm`, `md` and `lg` line up with the fields around it. Name the toolbar
+ * and each control that is only an icon.
+ */
 export const Sizes: Story = {
   render: (args) => <div className="grid gap-4 justify-items-start">
     {(['sm', 'md', 'lg'] as const).map((s) => <Toolbar key={s} {...args} aria-label={'Text formatting, ' + s} size={s}>{Formatting()}</Toolbar>)}

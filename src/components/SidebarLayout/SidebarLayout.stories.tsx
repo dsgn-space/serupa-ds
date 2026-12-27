@@ -19,19 +19,22 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** The default: the narrow column first, 256px, beside the wide one, 24px apart, both as tall as the taller. */
+/** The narrow column first, 256px, beside the wide one, 24px apart, both as tall as the taller. */
 export const Default: Story = {};
 
-/** sidebarPlacement="end": the narrow column after the wide one, in the HTML and on screen: a summary beside a form. */
+/** `sidebarPlacement="end"`: the narrow column after the wide one, in the HTML and on screen: a summary beside a form. */
 export const SideAtEnd: Story = { name: 'Side at the end', args: { sidebarPlacement: 'end', sidebar: <Box>Order summary</Box>, children: <Box tall>The form people fill in</Box> } };
 
-/** align="start": each column its own height, so a short side doesn't stretch down beside a long page. */
+/** `align="start"`: each column its own height, so a short side doesn't stretch down beside a long page. */
 export const AlignStart: Story = { name: 'Align start', args: { align: 'start' } };
 
-/** sidebarWidth and contentMin: a 320px side (container-xs), stacking once the content would be under 60% of the whole. */
+/**
+ * `sidebarWidth` and `contentMin`: a 320px side (container-xs), stacking once the content would be under 60% of the
+ * whole.
+ */
 export const WiderSide: Story = { name: 'Wider side', args: { sidebarWidth: 'container-xs', contentMin: 60, gap: 4 } };
 
-/** Stacked: in a space too narrow for both (here 400px), the narrow column takes the full width above the wide one. */
+/** In a space too narrow for both (here 400px), the narrow column takes the full width above the wide one. */
 export const Stacked: Story = { render: (args) => <div style={{ maxWidth: 400 }}><SidebarLayout {...args} /></div> };
 
 /** Filters beside results, made of Cards: a list page that needs no CSS of its own. */
@@ -54,7 +57,7 @@ export const FiltersAndResults: Story = {
   ),
 };
 
-/** The stress story: long words in both columns wrap inside them, and the narrow column never pushes the wide one off the page. */
+/** Long words in both columns wrap inside them, and the narrow column never pushes the wide one off the page. */
 export const LongText: Story = {
   args: {
     sidebar: <Box><span className="wrap-anywhere">Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung, a filter label long enough to wrap</span></Box>,

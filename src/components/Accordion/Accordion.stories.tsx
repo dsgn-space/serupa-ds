@@ -37,7 +37,7 @@ export const WithDisabled: Story = {
   args: { children: [...items, <AccordionItem key="gift" value="gift" title="Gift wrapping (coming soon)" disabled>Not yet available.</AccordionItem>] },
 };
 
-/** selectionMode="multiple" with showExpandAll: one button opens every item, then closes them all. */
+/** `selectionMode="multiple"` with `showExpandAll`: one button opens every item, then closes them all. */
 export const ExpandAll: Story = { args: { selectionMode: 'multiple', showExpandAll: true, defaultValue: [] } };
 
 /** Long words and many items, in a narrow space. */

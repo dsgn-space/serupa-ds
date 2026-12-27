@@ -25,17 +25,17 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 /** Closed: the Fab alone, its name in a Tooltip on hover and keyboard focus. */
 export const Default: Story = {};
-/** Open: the actions above it, each with its words, lined up with its end. */
+/** The actions show above the button, each with its words, lined up with its end. */
 export const Open: Story = { args: { open: true } };
-/** Extended: the Fab shows its label too. */
+/** The Fab shows its label too. */
 export const Extended: Story = { args: { extended: true, open: true } };
-/** Sizes: md (56px) by default, sm (40px) where a full Fab would cover too much of a small screen. */
+/** `md` (56px) by default, `sm` (40px) where a full Fab would cover too much of a small screen. */
 export const Sizes: Story = {
   render: (args) => <div className="flex gap-4 items-end">
     {(['md', 'sm'] as const).map((z) => <FabMenu key={z} {...args} size={z} label={'Create, ' + z} />)}
   </div>,
 };
-/** Loading: the Fab shows its spinner and can't open until it's done, as a Fab does. */
+/** The Fab shows its spinner and can't open until it's done, as a Fab does. */
 export const Loading: Story = { args: { loading: true } };
 /** With an action that can't be picked now, and one that deletes. */
 export const States: Story = {

@@ -31,7 +31,7 @@ export const Collapsed: Story = {
   },
 };
 
-/** collapse="menu": "…" opens a menu of the hidden pages, and the trail stays on one line. */
+/** `collapse="menu"`: "…" opens a menu of the hidden pages, and the trail stays on one line. */
 export const CollapsedMenu: Story = {
   args: {
     maxItems: 3,

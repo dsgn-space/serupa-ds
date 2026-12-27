@@ -22,7 +22,7 @@ export const WorkingHours: Story = {
   },
 };
 /** A 24-hour clock, whatever the locale. */
-export const TwentyFourHour: Story = { args: { hour12: false, defaultValue: '14:30' } };
+export const TwentyFourHour: Story = { name: '24-hour', args: { hour12: false, defaultValue: '14:30' } };
 /** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {
   render: () => <div className="flex flex-col gap-3">
@@ -38,6 +38,7 @@ export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defa
 
 /** Text that's longer than there's room for. */
 export const OverflowNarrow: Story = {
+  name: 'Overflow',
   args: { defaultValue: '23:30' },
   decorators: [(Story) => <div style={{ width: 120 }}><Story /></div>],
 };

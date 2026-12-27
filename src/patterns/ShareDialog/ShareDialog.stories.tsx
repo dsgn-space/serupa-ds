@@ -28,5 +28,5 @@ export const AnyoneWithTheLink: Story = { args: { defaultOpen: true, linkAccess:
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */
 export const Offline: Story = { args: { online: false } };
 
-/** Adding people fails: what was typed stays, and it says so. At rest it looks like Open, so it has no screenshot. */
+/** Adding people fails: what was typed stays, and it says so. */
 export const ShareFails: Story = { tags: ['!visual'], args: { defaultOpen: true, onInvite: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };

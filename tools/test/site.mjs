@@ -387,11 +387,12 @@ await inParallel(opened, workers, async (p, w) => {
     return `${d.closest('section, [id]')?.querySelector('h2, h3')?.textContent || 'an example'} (${e.tagName.toLowerCase()}${[...e.classList].slice(0, 2).map((c) => `.${c}`).join('')}, ${past}px out)`;
   }).filter(Boolean));
   // A written table of three columns or more stands each row as a block on a phone, each cell after the first under
-  // its column's name: squeezed into 320px instead, it broke words a letter a line (site.css, markdown.tsx).
-  const squeezed = await w.page.evaluate(() => [...document.querySelectorAll('#article .site-table:not(.site-table--props) table')]
+  // its column's name: squeezed into 320px instead, it broke words a letter a line (site.css, markdown.tsx). A props
+  // table does too, or what each prop does stands past the edge; that cell, its last, needs no name.
+  const squeezed = await w.page.evaluate(() => [...document.querySelectorAll('#article .site-table table')]
     .filter((t) => !t.closest('[data-site-demo]') && t.querySelectorAll('thead th').length >= 3)
     .filter((t) => [...t.querySelectorAll('tbody tr')].some((tr) => getComputedStyle(tr).display !== 'block'
-      || [...tr.children].slice(1).some((td) => td.textContent.trim() && !td.getAttribute('data-label'))))
+      || [...tr.children].slice(1, t.closest('.site-table--props') ? -1 : undefined).some((td) => td.textContent.trim() && !td.getAttribute('data-label'))))
     .map((t) => [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim()).join(' | ')));
   const cramped = await w.page.evaluate(SQUEEZED);
   // A row's name in a written table's first column keeps its words whole at 320px: broken anywhere, the column shrank
@@ -420,6 +421,10 @@ await inParallel(opened, workers, async (p, w) => {
   // Storybook's own links have been pointed at the site's pages by now; one that is left has no page here.
   const lost = seen.links.filter((h) => h.startsWith('?path=') || (h.startsWith('/') && !known.has(h.split('#')[0].replace(/\/$/, '') || '/')));
   t(`${p.path}: every link to another page of the site leads to one`, !lost.length, `no page for ${lost.slice(0, 8).join(', ')}`);
+  // A link to a file of the repository on GitHub names one that is there (a guide linked as ../Menu/README.md led to none).
+  const REPO = /^https:\/\/github\.com\/dsgn-space\/serupa-ds\/(?:blob|tree)\/main\/([^#?]+)/;
+  const gone = seen.links.filter((h) => REPO.test(h) && !fs.existsSync(path.join(PROJECT, decodeURIComponent(/** @type {RegExpExecArray} */ (REPO.exec(h))[1]))));
+  t(`${p.path}: every link to a file of the repository names one it has`, !gone.length, `no file for ${gone.join(', ')}`);
   t(`${p.path}: every link to a part of the page finds it`, !seen.noTarget.length, `nothing on the page has the id of ${seen.noTarget.slice(0, 8).join(', ')}`);
   if (p.stories && /<(Primary|Stories|Canvas)\b/.test(read(p.file))) t(`${p.path} shows its stories`, seen.demos > 0, 'the page has no example in a frame');
   if (p.component && read(p.file).includes('<Controls')) t(`${p.path} shows its props`, seen.api, 'the page has no API table');
@@ -594,7 +599,8 @@ t('/health: the numbers are drawn with the page', !/Loading the health numbers/.
     // Tools and formats people know by name, and another form of a page's own name.
     ['npm', 'Getting started'], ['upgrade', 'Upgrading'], ['zod', 'Build a form'], ['react hook form', 'Forms'], ['playwright', 'Testing your app'], ['tailwind', 'Utility classes'], ['css variables', 'Token explorer'], ['figma', 'Versioning'], ['theme switcher', 'Themes'], ['credit card', 'Checkout'],
     // Gemini's site reviews, 25 December: a task said as words, and the theme settings by name.
-    ['sorting table', 'Table'], ['save bar', 'SaveStatus'], ['density', 'Themes'], ['theming', 'Themes']]) {
+    ['sorting table', 'Table'], ['save bar', 'SaveStatus'], ['density', 'Themes'], ['theming', 'Themes'],
+    ['release notes', 'Changelog'], ['side menu', 'Sidebar'], ['palette', 'Colors']]) {
     await w.page.keyboard.press('ControlOrMeta+A'); await w.page.keyboard.type(query); await w.page.waitForTimeout(150);
     const found = await w.page.evaluate(() => [...document.querySelectorAll('[role="option"]')].map((o) => o.firstChild?.textContent?.trim() || o.textContent.trim()));
     if (!found.some((f) => f.startsWith(page))) missed.push(`"${query}" lists ${found.slice(0, 3).join(', ') || 'nothing'}, not ${page}`);

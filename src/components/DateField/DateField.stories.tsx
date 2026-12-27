@@ -30,6 +30,7 @@ export const MonthNames: Story = {
 
 /** In a Field: its label names the three boxes as a group, and its hint takes the place of the DateField's own. */
 export const InField: Story = {
+  name: 'In a field',
   render: () => (
     <Field label="Date of birth" hint="As it's written on your birth certificate">
       <DateField name="dob" autoComplete="bday" order="dmy" />
@@ -70,11 +71,15 @@ function CheckedDemo() {
     </form>
   );
 }
-/** Controlled, with the error worded from onValueChange's problem once the form is sent, and only the wrong boxes marked. */
+/**
+ * Controlled, with the error worded from `onValueChange`'s problem once the form is sent, and only the wrong boxes
+ * marked.
+ */
 export const Checked: Story = { render: () => <CheckedDemo /> };
 
 /** The locale sets the order: month, day, year in en-US. */
 export const UnitedStates: Story = {
+  name: 'United States',
   render: () => (
     <SerupaProvider locale="en-US">
       <Field label="Date of birth"><DateField defaultValue="2007-03-27" /></Field>
@@ -105,7 +110,7 @@ export const Sizes: Story = {
 /** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true, defaultValue: '1990-05-01' } };
 /** The value can be read and copied, but not changed. */
-export const ReadOnly: Story = { args: { readOnly: true, defaultValue: '1990-05-01' } };
+export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defaultValue: '1990-05-01' } };
 
 // The stress story (G14): a long label and hint, and a column too narrow for the three boxes in a row.
 /** Long words and many items, in a narrow space. */
