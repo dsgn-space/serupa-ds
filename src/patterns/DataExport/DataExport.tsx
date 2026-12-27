@@ -113,6 +113,8 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
   const errors: ErrorSummaryItem[] = problem ? [{ field: 'export-parts', message: problem }] : [];
   const labelOf = (id: string) => parts.find((p) => p.id === id)?.label ?? id;
 
+  const alive = React.useRef(false);
+  React.useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const request = (e: React.FormEvent) => {
     e.preventDefault();
     setFailed(false);
@@ -128,8 +130,9 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
       const on = today ?? new Date().toISOString().slice(0, 10);
       setList((now) => [{ id: `new-${now.length}`, asked: on, parts: chosen, format, bytes: total, state: 'preparing' }, ...now]);
       setAsked((n) => n + 1);
-      // Said through the announcer each time: the line below is drawn with its words on the first request only.
-      announce(PREPARING);
+      // Said through the announcer each time: the line below is drawn with its words on the first request only. An
+      // answer that comes once the page has gone says nothing.
+      if (alive.current) announce(PREPARING);
     }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (asked) listHeading.current?.focus(); }, [asked]);
