@@ -12,6 +12,7 @@ import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { announce } from '../../internal/announce';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
@@ -88,6 +89,8 @@ export function sizeWords(bytes: number, locale?: string) {
   return formatNumber(n, locale, { style: 'unit', unit: units[i], unitDisplay: 'short', maximumFractionDigits: n < 10 && i ? 1 : 0 });
 }
 
+const PREPARING = 'We’re preparing your data. We’ll email you when it’s ready to download.';
+
 /** The page: a skip link, a header, then main with the h1, the choices, and the exports asked for before. */
 export function DataExport({ parts = demoParts, exports = demoExports, today, onRequest, loading = false, loadFailed = false, onRetry, online }: DataExportProps) {
   const locale = useLocale();
@@ -110,6 +113,8 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
   const errors: ErrorSummaryItem[] = problem ? [{ field: 'export-parts', message: problem }] : [];
   const labelOf = (id: string) => parts.find((p) => p.id === id)?.label ?? id;
 
+  const alive = React.useRef(false);
+  React.useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const request = (e: React.FormEvent) => {
     e.preventDefault();
     setFailed(false);
@@ -125,6 +130,9 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
       const on = today ?? new Date().toISOString().slice(0, 10);
       setList((now) => [{ id: `new-${now.length}`, asked: on, parts: chosen, format, bytes: total, state: 'preparing' }, ...now]);
       setAsked((n) => n + 1);
+      // Said through the announcer each time: the line below is drawn with its words on the first request only. An
+      // answer that comes once the page has gone says nothing.
+      if (alive.current) announce(PREPARING);
     }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (asked) listHeading.current?.focus(); }, [asked]);
@@ -169,7 +177,7 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
           </form>
           <section aria-labelledby="export-list" className="flex flex-col gap-4 pt-6">
             <h2 id="export-list" ref={listHeading} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Your exports</h2>
-            {asked ? <p role="status" id="export-asked" className="m-0">We’re preparing your data. We’ll email you when it’s ready to download.</p> : null}
+            {asked ? <p id="export-asked" className="m-0">{PREPARING}</p> : null}
             {list.length ? (
               <ul role="list" className="m-0 flex list-none flex-col gap-3 p-0">
                 {list.map((x) => (

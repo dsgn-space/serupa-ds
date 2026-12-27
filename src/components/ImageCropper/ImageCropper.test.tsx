@@ -6,6 +6,10 @@ import { THEMES, contrast, css, drag } from '../../../tools/test/vitest/helpers'
 import { Field } from '../Field/Field';
 import { SerupaProvider } from '../../internal/provider';
 import { ImageCropper, cropImage, type CropArea } from './ImageCropper';
+// The frame's own words, apart from the announcer's copy.
+const shown = () => page.getByText('The picture couldn’t be loaded.').elements().filter((e) => !e.closest('[data-srp-announcer]'));
+// What the shared announcer has been given to say.
+const said = () => [...document.querySelectorAll('[data-srp-announcer]')].map((e) => e.textContent).join(' ');
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
 // A 900 × 600 picture (3:2), and a 300 × 900 one (1:3).
@@ -230,7 +234,9 @@ describe('ImageCropper', () => {
 
   test('a picture that can\'t be loaded says so in the frame; moving is off and the zoom row goes', async () => {
     await render(<ImageCropper aria-label="Photo" src="data:image/png;base64,broken" />);
-    await expect.element(page.getByText('The picture couldn’t be loaded.')).toBeVisible();
+    await expect.poll(() => shown().length).toBe(1);
+    // Said, too: a status region drawn with its words already in it isn't read by every screen reader.
+    await expect.poll(said).toContain('The picture couldn’t be loaded.');
     await expect.element(page.getByRole('slider', { name: 'Zoom' })).not.toBeInTheDocument();
     expect([frame().tabIndex, frame().getAttribute('role'), frame().dataset.state]).toEqual([-1, null, 'error']);
   });
@@ -333,10 +339,11 @@ describe('ImageCropper: the 18 December audit', () => {
     await expect.element(page.getByRole('button', { name: 'Zoom in' })).toBeDisabled();
   });
 
-  test('a picture that can\'t be loaded is said in a status, so a screen reader hears it', async () => {
+  test('a picture that can\'t be loaded is said through the announcer, so a screen reader hears it', async () => {
     await render(<ImageCropper aria-label="Photo" src="data:image/png;base64,broken" />);
-    await expect.element(page.getByText('The picture couldn’t be loaded.')).toBeVisible();
-    expect(page.getByText('The picture couldn’t be loaded.').element().closest('[role=status]')).not.toBeNull();
+    await expect.poll(said).toContain('The picture couldn’t be loaded.');
+    // Said once: the words in the frame aren't a second live region.
+    expect(shown()[0]!.closest('[role=status], [aria-live]')).toBeNull();
   });
 });
 

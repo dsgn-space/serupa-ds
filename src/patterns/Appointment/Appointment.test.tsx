@@ -3,6 +3,8 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { Appointment, detailProblems, freeDays, slotWords, timeWords, type AppointmentSlot } from './Appointment';
+// What the shared announcer has been given to say.
+const said = () => [...document.querySelectorAll('[data-srp-announcer]')].map((e) => e.textContent).join(' ');
 
 const active = () => document.activeElement as HTMLElement;
 const day = (d: string) => document.querySelector<HTMLElement>(`button[data-date="${d}"]`)!;
@@ -45,6 +47,8 @@ describe('Patterns/Appointment', () => {
     const screen = await render(page());
     await userEvent.click(day('2025-03-04'));
     await expect.poll(() => document.getElementById('free-times')?.textContent).toMatch(/times free on/);
+    // Said through the announcer, on the first pick as on every other.
+    await expect.poll(said).toMatch(/times free on/);
     expect([radio('09:00').disabled, radio('09:30').disabled, radio('10:00').disabled]).toEqual([false, true, false]);
     expect(radio('09:30').getAttribute('aria-label')).toMatch(/, taken$/);
     expect(screen.getByRole('group', { name: /^Times on/ }).elements()).toHaveLength(1);
