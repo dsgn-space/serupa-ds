@@ -152,7 +152,7 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
   const time = daySlots.some((s) => s.free && s.time === chosenTime) ? chosenTime : null;
   const dayName = (d: string) => new Intl.DateTimeFormat(locale, { weekday: 'long', month: 'long', day: 'numeric', calendar: 'gregory', numberingSystem: 'latn' }).format(day(d));
 
-  const freeWords = (n: number, d: string) => `${n === 1 ? '1 time free' : `${formatNumber(n, locale)} times free`} on ${dayName(d)}.`;
+  const freeWords = (n: number, d: string) => `${formatNumber(n, locale)} ${n === 1 ? 'time free' : 'times free'} on ${dayName(d)}.`;
   // Said on every pick through the announcer: a status line drawn only once a day is picked isn't said by every reader.
   const pickDay = (_: Date, { iso: d }: { iso: string }) => {
     setPicked(d); setTime(null); setPickProblem(null); setFailed(false);

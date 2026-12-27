@@ -115,7 +115,7 @@ describe('Blocks/AI chat', () => {
   });
 });
 
-// A press the app answers later (its new messages come after a fetch) is still one press: two before the answer ask once.
+// Two presses in one go, before the app can answer the first, are one press.
 describe('Blocks/AI chat: a double press asks once', () => {
   test('a suggestion, Stop and Regenerate each call the app once for two quick presses, and again once it has answered', async () => {
     const onSend = vi.fn(), onStop = vi.fn(), onRegenerate = vi.fn();
@@ -133,6 +133,18 @@ describe('Blocks/AI chat: a double press asks once', () => {
     // The app answered: a new reply. Regenerate asks again.
     await screen.rerender(<AIChat messages={[done[0]!, { id: 'a2', role: 'assistant', text: 'Hi there.' }]} onSend={onSend} onRegenerate={onRegenerate} />);
     twice('Regenerate');
+    expect(onRegenerate).toHaveBeenCalledTimes(2);
+  });
+
+  test('a Try again the app could not start (still offline) can be pressed again', async () => {
+    const msgs: AIChatMessage[] = [
+      { id: 'q', role: 'user', text: 'Summarise my week' },
+      { id: 'r', role: 'assistant', text: '', error: 'You’re offline.' },
+    ];
+    const onRegenerate = vi.fn();   // the app keeps the reply as it is
+    await render(<AIChat messages={msgs} onSend={() => {}} onRegenerate={onRegenerate} />);
+    await userEvent.click(page.getByRole('button', { name: 'Try again' }));
+    await userEvent.click(page.getByRole('button', { name: 'Try again' }));
     expect(onRegenerate).toHaveBeenCalledTimes(2);
   });
 });

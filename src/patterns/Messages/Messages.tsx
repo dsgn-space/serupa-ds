@@ -131,6 +131,9 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
   const focus = React.useRef<string | null>(null);
   const made = React.useRef(0);
   const sending = React.useRef(new Set<string>());   // the messages on their way
+  // A send that answers after the screen has gone says nothing: what it would speak of isn't there.
+  const alive = React.useRef(true);
+  React.useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
 
   // every render: a focus asked for by a handler moves once the render it caused is on screen.
   React.useEffect(() => {
@@ -157,8 +160,8 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
     sending.current.add(mid);
     patch(cid, mid, { status: 'sending' });
     void Promise.resolve().then(() => onSend?.(cid, text)).finally(() => { sending.current.delete(mid); }).then(
-      () => patch(cid, mid, { status: undefined }),
-      () => { patch(cid, mid, { status: 'failed' }); announce('Your message wasn’t sent. Try again.', { assertive: true }); },
+      () => { if (alive.current) patch(cid, mid, { status: undefined }); },
+      () => { if (!alive.current) return; patch(cid, mid, { status: 'failed' }); announce('Your message wasn’t sent. Try again.', { assertive: true }); },
     );
   };
   const send = (text: string) => {

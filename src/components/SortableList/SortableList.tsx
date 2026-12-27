@@ -61,7 +61,7 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
   const hintId = domId('srp-sl', React.useId()) + '-hint';
   const list = React.useRef<HTMLUListElement | null>(null);
   const handles = React.useRef(new Map<string | number, HTMLButtonElement>());
-  const { pointerRef, draggedRef, begin, hold, keepStill } = useHandleDrag();
+  const { pointerRef, draggedRef, begin, hold, keepStill, cancel } = useHandleDrag();
   const row = props.orientation === 'horizontal';
   // Where a box starts and how long it is along the axis.
   const lead = (b: DOMRect) => row ? b.left : b.top, span = (b: DOMRect) => row ? b.width : b.height;
@@ -141,7 +141,10 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
 
   // Pointer: press a handle (or, with dragFrom="item", the row) and move more than a few pixels to drag; the row follows
   // the pointer.
-  const latest = useLatest({ items, getKey, finish });
+  // A list disabled while a row is carried, or while a finger rests on one, ends the drag: nothing is dropped. A hold
+  // picks its row up later, so it reads the latest disabled.
+  const latest = useLatest({ items, getKey, finish, disabled: props.disabled });
+  React.useEffect(() => { if (props.disabled) cancel(); }, [props.disabled, cancel]);
   const onPointerDown = (key: string | number) => (e: { pointerId: number; pointerType?: string; button: number; clientX: number; clientY: number }, item: HTMLElement, byHandle: boolean, held?: boolean) => {
     draggedRef.current = false;
     if (byHandle && drag && !drag.pointer && e.button === 0 && !props.disabled) {
@@ -152,7 +155,7 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
     // A press works while a row is picked up from the keyboard too: dragging that row's handle carries it on with the
     // pointer, dragging another row drops the picked-up one where it stands and drags that one, and a press that doesn't
     // move still drops it there (onClick).
-    if (props.disabled || e.button !== 0) return;
+    if (latest.current.disabled || e.button !== 0) return;
     // In a right-to-left row the first item is on the right, so "before" is further right.
     const flip = rtl();
     const placeAt = (p: HandlePointer): Drag | undefined => {

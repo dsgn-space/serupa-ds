@@ -131,7 +131,7 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
       setPicked((was) => was.filter((n) => shown.has(n)));
     }
   };
-  const count = (n: number) => (n === 1 ? '1 project' : `${formatNumber(n, locale)} projects`);
+  const count = (n: number) => `${formatNumber(n, locale)} ${n === 1 ? 'project' : 'projects'}`;
   const archive = () => {
     const names = picked;
     setArchived((was) => new Set([...was, ...names]));

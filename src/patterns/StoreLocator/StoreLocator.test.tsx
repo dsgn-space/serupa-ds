@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { StoreLocator, distanceKm, matchStores, openState, type Store } from './StoreLocator';
 import { hydrateAfterServer } from '../../../tools/test/vitest/helpers';
+import { SerupaProvider } from '../../internal/provider';
 
 const active = () => document.activeElement as HTMLElement;
 const names = () => [...document.querySelectorAll('main li h2')].map((h) => h.textContent);
@@ -121,5 +122,11 @@ describe('Patterns/Store locator', () => {
     found({ lat: 53.8, lng: -1.55 });
     await new Promise((r) => setTimeout(r, 30));
     expect((box as HTMLInputElement).value).toBe('Leeds');
+  });
+
+  test('one shop found is counted in the page’s digits, as two or three are', async () => {
+    const screen = await render(<SerupaProvider locale="ar-EG"><StoreLocator stores={stores} now={wed(12)} /></SerupaProvider>);
+    await screen.getByRole('searchbox').fill('Bandung');
+    await expect.poll(() => document.getElementById('store-count')?.textContent).toBe('١ shop');
   });
 });

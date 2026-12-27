@@ -341,4 +341,18 @@ describe('Alert: × pressed twice', () => {
     b.click();
     expect(onDismiss).toHaveBeenCalledTimes(1);
   });
+
+  test('an Alert that stays and shows the next notice, with the same onDismiss, is dismissed again by its ×', async () => {
+    const notices = ['Maintenance tonight', 'New billing page', 'Survey'];
+    function App() {
+      const [i, setI] = React.useState(0);
+      const next = React.useCallback(() => setI((n) => n + 1), []);
+      return i < notices.length ? <Alert title={notices[i]} dismissLabel="Dismiss" onDismiss={next}>Read more in the changelog.</Alert> : <p>All read</p>;
+    }
+    await render(<App />);
+    await userEvent.click(page.getByRole('button', { name: 'Dismiss' }));
+    await expect.element(page.getByText('New billing page')).toBeVisible();
+    await userEvent.click(page.getByRole('button', { name: 'Dismiss' }));
+    await expect.element(page.getByText('Survey')).toBeVisible();
+  });
 });

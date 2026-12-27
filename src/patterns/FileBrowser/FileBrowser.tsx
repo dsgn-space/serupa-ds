@@ -114,7 +114,7 @@ const findFolder = (list: readonly BrowserFolder[], id: string): BrowserFolder |
 const ICON: Record<FileKind, string> = { folder: 'folder', image: 'image', pdf: 'picture_as_pdf', doc: 'description', sheet: 'table_chart', other: 'draft' };
 
 /** "1 file" or "3 files": English's rule, since the words are English; an app translating them uses its own. */
-export const countFiles = (n: number, locale = 'en-US'): string => (n === 1 ? '1 file' : `${formatNumber(n, locale)} files`);
+export const countFiles = (n: number, locale = 'en-US'): string => `${formatNumber(n, locale)} ${n === 1 ? 'file' : 'files'}`;
 
 /** What's wrong with a new name, or null: empty, or one another file here already has (whatever its case). */
 export function nameProblem(name: string, id: string, files: readonly BrowserFile[]): string | null {

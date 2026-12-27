@@ -477,3 +477,25 @@ describe('DatePicker: another calendar system (RX9)', () => {
     });
   });
 });
+
+describe('DatePicker: shortcuts on a phone', () => {
+  test('the shortcuts show above the days, so Shift+Tab from a day goes up the popup to them, past the month arrows', async () => {
+    try {
+      await page.viewport(390, 800);
+      await render(<><DatePicker aria-label="Due" locale="en-US" presets /><input aria-label="Next field" /></>);
+      await userEvent.click(page.getByRole('button', { name: 'Choose a date' }));
+      await expect.poll(() => document.activeElement?.hasAttribute('data-date')).toBe(true);
+      const group = page.getByRole('group', { name: 'Shortcuts' }).element();
+      expect(group.getBoundingClientRect().bottom).toBeLessThanOrEqual(page.getByRole('grid').element().getBoundingClientRect().top);
+      // Each Shift+Tab goes to something at the same height or higher up, until a shortcut has focus.
+      let top = (document.activeElement as HTMLElement).getBoundingClientRect().top;
+      for (let i = 0; i < 4 && !group.contains(document.activeElement); i++) {
+        await userEvent.tab({ shift: true });
+        const now = (document.activeElement as HTMLElement).getBoundingClientRect().top;
+        expect(now).toBeLessThanOrEqual(top);
+        top = now;
+      }
+      expect(group.contains(document.activeElement)).toBe(true);
+    } finally { await page.viewport(900, 700); }
+  });
+});

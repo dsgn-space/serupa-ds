@@ -4,6 +4,8 @@ import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { SerupaProvider } from '../../internal/provider';
 import { EventRegistration, icsFor, placesWords, registrationProblems, type EventDetails, type Registration } from './EventRegistration';
+// The page's digits as Latin ones, so the words read the same in every language the tests run in.
+const latin = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966));
 
 const active = () => document.activeElement as HTMLElement;
 const alertText = () => [...document.querySelectorAll('[role="alert"]')].map((e) => e.textContent).join(' ');
@@ -21,8 +23,8 @@ describe('Patterns/Event registration', () => {
     expect([placesWords(13, 'en-US'), placesWords(1, 'en-US'), placesWords(0, 'en-US')]).toEqual(['13 places left', '1 place left', 'Full']);
     expect(registrationProblems(good, 13)).toEqual({});
     expect(Object.keys(registrationProblems({ ...good, ticket: '', count: 0, name: '', email: '' }, 13))).toEqual(['ticket', 'count', 'name', 'email']);
-    expect(registrationProblems({ ...good, count: 3 }, 2).count).toBe('Choose from 1 to 2 tickets.');
-    expect(registrationProblems({ ...good, count: 5 }, 13).count).toBe('Choose from 1 to 4 tickets.');
+    expect(latin(registrationProblems({ ...good, count: 3 }, 2).count)).toBe('Choose from 1 to 2 tickets.');
+    expect(latin(registrationProblems({ ...good, count: 5 }, 13).count)).toBe('Choose from 1 to 4 tickets.');
     expect(registrationProblems({ ...good, email: 'ana' }, 13).email).toBe('Enter an email address like name@example.com.');
     expect(registrationProblems({ ...good, ticket: '', count: 0, waitlist: true }, 0)).toEqual({});
     const ics = icsFor({ ...event, place: 'Room 1; Floor 5, Jakarta' });
@@ -128,8 +130,8 @@ describe('EventRegistration: Gemini, 24 December, AUD-003', () => {
   });
 
   test('with one place left, the count asks for one ticket', () => {
-    expect(registrationProblems({ ...good, count: 2 }, 1).count).toBe('Choose 1 ticket.');
-    expect(registrationProblems({ ...good, count: 9 }, 4).count).toBe('Choose from 1 to 4 tickets.');
+    expect(latin(registrationProblems({ ...good, count: 2 }, 1).count)).toBe('Choose 1 ticket.');
+    expect(latin(registrationProblems({ ...good, count: 9 }, 4).count)).toBe('Choose from 1 to 4 tickets.');
   });
 });
 

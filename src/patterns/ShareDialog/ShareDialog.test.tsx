@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { ShareDialog, shareProblem, sharedWith } from './ShareDialog';
 import { SerupaProvider } from '../../internal/provider';
+// The page's digits as Latin ones, so the words read the same in every language the tests run in.
 const latin = (t: string | null | undefined) => (t ?? '').replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660));
 // A name with its digits in Latin or Arabic-Indic, for a role query that runs in every locale.
 const digits = (s: string) => new RegExp(`^${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\d/g, (d) => `[${d}${String.fromCharCode(0x660 + Number(d))}]`)}$`);
@@ -71,7 +72,7 @@ describe('Patterns/Share dialog', () => {
     await screen.getByRole('button', { name: 'Remove Chen Wei' }).click();
     await screen.getByRole('button', { name: 'Done' }).click();
     expect(onRemove.mock.calls).toEqual([['u3']]);
-    await expect.element(screen.getByText('Shared with 1 person · Only people added can open')).toBeVisible();
+    await expect.element(screen.getByText(digits('Shared with 1 person · Only people added can open'))).toBeVisible();
   });
 
   test('someone removed and then invited again keeps access: closing doesn\'t remove them, and they are listed once, with the new access', async () => {

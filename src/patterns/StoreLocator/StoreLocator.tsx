@@ -156,7 +156,7 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
               <Switch checked={openOnly} onCheckedChange={setOpenOnly}>Open now only</Switch>
             </div>
             <p id="store-count" role="status" className="m-0 text-sm text-fg-secondary">
-              {shown.length === 1 ? '1 shop' : `${formatNumber(shown.length, locale)} shops`}{here && shown.length ? ', nearest first' : ''}
+              {`${formatNumber(shown.length, locale)} ${shown.length === 1 ? 'shop' : 'shops'}`}{here && shown.length ? ', nearest first' : ''}
             </p>
             {shown.length ? (
               <ul role="list" className="m-0 flex list-none flex-col gap-4 p-0">

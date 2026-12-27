@@ -60,7 +60,7 @@ const demoExtras: Extra[] = [
 export function estimate(plan: Plan, seats: number, extras: Extra[], yearly: boolean, yearlyOff: number, locale = 'en-US', digits = 2) {
   const unit = 10 ** digits;
   const n = Math.min(plan.maxSeats, Math.max(plan.minSeats, Math.round(seats) || plan.minSeats));
-  const lines = [{ id: plan.id, name: `${plan.name}, ${n === 1 ? '1 person' : `${formatNumber(n, locale)} people`}`, amount: plan.perSeat * n },
+  const lines = [{ id: plan.id, name: `${plan.name}, ${formatNumber(n, locale)} ${n === 1 ? 'person' : 'people'}`, amount: plan.perSeat * n },
     ...extras.map((e) => ({ id: e.id, name: e.name, amount: e.perSeat ? e.price * n : e.price }))];
   const subtotal = lines.reduce((a, l) => a + l.amount, 0);
   const off = yearly ? Math.round(subtotal * yearlyOff * unit) / unit : 0;

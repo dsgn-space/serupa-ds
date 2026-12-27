@@ -137,7 +137,7 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
   const where = invoiceState(inv, today);
   const name = `Invoice ${inv.number}`;
   const sentence = where.state === 'paid' ? `Paid on ${date(inv.paid)}.`
-    : where.state === 'overdue' ? `Overdue by ${where.days === 1 ? '1 day' : `${formatNumber(where.days, locale)} days`}. It was due on ${date(inv.due)}.`
+    : where.state === 'overdue' ? `Overdue by ${formatNumber(where.days, locale)} ${where.days === 1 ? 'day' : 'days'}. It was due on ${date(inv.due)}.`
     : `Due on ${date(inv.due)}${where.days === 0 ? ', today' : ''}.`;
 
   const pay = () => {

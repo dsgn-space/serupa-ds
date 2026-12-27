@@ -530,7 +530,7 @@ describe('Chart: the 18 December audit, run 3', () => {
   });
 });
 
-describe('Chart: a long row name on a narrow screen', () => {
+describe('Chart: long labels on a narrow screen', () => {
   test('at 320px, a heatmap row named in 40 letters keeps most of the width for its cells and cuts the name short', async () => {
     await page.viewport(320, 700);
     try {
@@ -540,6 +540,21 @@ describe('Chart: a long row name on a narrow screen', () => {
       const label = [...plot.querySelectorAll('text')].find((t) => t.textContent.startsWith('VeryLong'))!;
       expect(label.getBoundingClientRect().left).toBeGreaterThanOrEqual(svg.left - 1);
       expect(label.textContent).toMatch(/…$/);
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+    } finally {
+      await page.viewport(800, 600);
+    }
+  });
+
+  test('at 320px, a bar chart in rupiah says each amount on its value axis whole', async () => {
+    await page.viewport(320, 700);
+    try {
+      const rp = (v: number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(v);
+      await render(<Chart type="bar" title="Revenue" categories={['Jan', 'Feb', 'Mar']} formatValue={rp} series={[{ name: 'Revenue', values: [1_200_000_000, 1_500_000_000, 1_900_000_000] }]} />);
+      const ticks = () => [...document.querySelectorAll('figure svg text')].map((t) => t.textContent || '').filter((t) => t.startsWith('Rp'));
+      await expect.poll(() => ticks().length).toBeGreaterThan(1);
+      expect(ticks().filter((t) => t.endsWith('…'))).toEqual([]);
+      expect(ticks()).toContain(rp(1_000_000_000));
       expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
     } finally {
       await page.viewport(800, 600);

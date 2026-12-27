@@ -237,3 +237,8 @@ test('HUNT3: archiving every row a search found, from the keyboard, leaves focus
   await expect.element(screen.getByRole('heading', { level: 2, name: `No projects match “${first}”` })).toBeVisible();
   expect(active()).not.toBe(document.body);
 });
+
+test('on a page with its own digits, one project is counted in them too', async () => {
+  await render(<SerupaProvider locale="ar-EG"><ListSearch projects={[{ name: 'X', status: 'Active', owner: 'Ana', updated: '2026-11-06' }]} /></SerupaProvider>);
+  await expect.poll(() => document.querySelector('main [role="status"]')?.textContent).toBe('١ project');
+});

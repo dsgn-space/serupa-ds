@@ -95,7 +95,7 @@ export function shareProblem(emails: readonly string[], taken: readonly string[]
 
 /** How many people it's shared with, in words: the owner doesn't count. */
 export function sharedWith(count: number, locale = 'en-US'): string {
-  return count === 0 ? 'Not shared' : count === 1 ? 'Shared with 1 person' : `Shared with ${formatNumber(count, locale)} people`;
+  return count === 0 ? 'Not shared' : `Shared with ${formatNumber(count, locale)} ${count === 1 ? 'person' : 'people'}`;
 }
 
 /** A document page with Share in its header, and the dialog it opens: add people, change or remove access, and the link. */

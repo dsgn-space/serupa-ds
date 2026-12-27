@@ -90,8 +90,8 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
   const { average, counts } = starSplit(reviews);
   const list = pickReviews(reviews, Number(stars), sort);
   const visible = list.slice(0, shown);
-  const reviewsWords = (n: number) => (n === 1 ? '1 review' : `${num(n)} reviews`);
-  const helpfulWords = (n: number) => (!n ? 'No one has marked this helpful yet' : n === 1 ? '1 person found this helpful' : `${num(n)} people found this helpful`);
+  const reviewsWords = (n: number) => `${num(n)} ${n === 1 ? 'review' : 'reviews'}`;
+  const helpfulWords = (n: number) => (!n ? 'No one has marked this helpful yet' : `${num(n)} ${n === 1 ? 'person found this helpful' : 'people found this helpful'}`);
 
   const more = () => { firstAdded.current = list[shown]?.id ?? null; setShown((s) => s + pageSize); };
   React.useEffect(() => {
@@ -124,7 +124,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
               <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0">
                 {counts.map((c) => (
                   <li key={c.stars}>
-                    <Meter label={c.stars === 1 ? '1 star' : `${num(c.stars)} stars`} showValue size="sm" value={c.count} max={Math.max(1, reviews.length)}
+                    <Meter label={`${num(c.stars)} ${c.stars === 1 ? 'star' : 'stars'}`} showValue size="sm" value={c.count} max={Math.max(1, reviews.length)}
                       formatValue={(v) => `${reviewsWords(v)}, ${formatNumber(reviews.length ? v / reviews.length : 0, locale, { style: 'percent' })}`} />
                   </li>
                 ))}
@@ -136,7 +136,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
               <div className="flex flex-wrap items-end gap-3">
                 <Field label="Show">
                   <Select value={stars} onChange={(e) => { setStars(e.target.value); setShown(pageSize); }}
-                    options={[{ value: '0', label: 'All stars' }, ...[5, 4, 3, 2, 1].map((s) => ({ value: String(s), label: s === 1 ? '1 star only' : `${num(s)} stars only` }))]} />
+                    options={[{ value: '0', label: 'All stars' }, ...[5, 4, 3, 2, 1].map((s) => ({ value: String(s), label: `${num(s)} ${s === 1 ? 'star only' : 'stars only'}` }))]} />
                 </Field>
                 <Field label="Sort by">
                   <Select value={sort} onChange={(e) => { setSort(e.target.value as Sort); setShown(pageSize); }}

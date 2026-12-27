@@ -17,7 +17,8 @@ export function useAlive(): React.RefObject<boolean> {
 }
 
 /** Takes each press once: `take(key)` is true the first time, and false for the same key until `until` changes (the
- *  app's answer: the list without the row, the loading flag, a new onDismiss). */
+ *  app's answer: the list without the row, the loading flag, a new onDismiss) or the press's task is over, so a later
+ *  press the app left as it was (a load that failed, the same onDismiss for the next notice) asks again. */
 export function usePressOnce(until: unknown): { take: (key?: string) => boolean } {
   const taken = React.useRef<Set<string>>(new Set());
   React.useEffect(function () { taken.current.clear(); }, [until]);
@@ -25,6 +26,7 @@ export function usePressOnce(until: unknown): { take: (key?: string) => boolean 
     take(key = '') {
       if (taken.current.has(key)) return false;
       taken.current.add(key);
+      setTimeout(() => { taken.current.delete(key); }, 0);
       return true;
     },
   }));

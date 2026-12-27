@@ -144,7 +144,7 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
                   <>
                     {between ? (
                       <TableRow>
-                        <TableCell colSpan={4} className="text-center text-sm text-fg-secondary">{between === 1 ? '1 more person' : `${num(between)} more people`} between</TableCell>
+                        <TableCell colSpan={4} className="text-center text-sm text-fg-secondary">{`${num(between)} ${between === 1 ? 'more person' : 'more people'}`} between</TableCell>
                       </TableRow>
                     ) : null}
                     {row(apart)}

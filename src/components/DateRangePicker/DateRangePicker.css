@@ -21,9 +21,10 @@
 .srp-date-range-picker__field { font-variant-numeric: tabular-nums; }
 @supports (field-sizing: content) { .srp-date-range-picker__field { field-sizing: content; width: auto; min-width: var(--spacing-4); } }
 .srp-date-range-picker__actions { margin-inline-start: auto; }
-/* With presets, the shortcuts sit before the months, and under them on a narrow screen (RU11). */
+/* With presets, the shortcuts sit before the months: at their start, and above them on a narrow screen, so what's on
+   screen goes in the order of focus and reading (RU11). */
 .srp-date-range-picker__body { display: flex; align-items: flex-start; gap: var(--spacing-4); }
-@media (max-width: 639.98px) { .srp-date-range-picker__body { flex-direction: column-reverse; } }
+@media (max-width: 639.98px) { .srp-date-range-picker__body { flex-direction: column; } }
 /* The months and the status line are RangeCalendar's; this picker's own tokens still set their gap and color. */
 .srp-date-range-picker__calendar { --range-calendar-months-gap: var(--date-range-picker-months-gap, var(--spacing-6)); --range-calendar-status-color: var(--date-range-picker-status-color, var(--fg-secondary)); }
 /* The line over the status reaches the popup's edges, or the shortcuts' divider, and the text has 8px above and

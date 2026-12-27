@@ -111,13 +111,13 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the changes loaded before you went offline.</OfflineBanner>
-          <PageHeader title="What’s new" description={loading || loadFailed ? undefined : !changes.length ? 'Nothing has changed yet. New changes show here first.' : unseen ? `${unseen === 1 ? '1 change' : `${formatNumber(unseen, locale)} changes`} since your last visit, marked below.` : 'You’ve seen every change. New ones show here first.'} />
+          <PageHeader title="What’s new" description={loading || loadFailed ? undefined : !changes.length ? 'Nothing has changed yet. New changes show here first.' : unseen ? `${formatNumber(unseen, locale)} ${unseen === 1 ? 'change' : 'changes'} since your last visit, marked below.` : 'You’ve seen every change. New ones show here first.'} />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load what’s new" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading what’s new" /></Card> : !changes.length ? null : (<>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-6">
             <SegmentedControl aria-label="Show" value={kind} onValueChange={(v) => { setKind(v); setExtra(0); }}
               options={[{ value: 'all', label: 'All' }, { value: 'new', label: 'New' }, { value: 'improved', label: 'Improved' }, { value: 'fixed', label: 'Fixed' }]} />
-            <p role="status" id="changes-count" className="m-0 text-sm text-fg-secondary">{count === 1 ? 'Showing 1 change' : `Showing ${formatNumber(count, locale)} changes`}</p>
+            <p role="status" id="changes-count" className="m-0 text-sm text-fg-secondary">{`Showing ${formatNumber(count, locale)} ${count === 1 ? 'change' : 'changes'}`}</p>
           </div>
           <div className="flex flex-col gap-8 pt-6">
             {visible.map((g) => (

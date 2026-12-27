@@ -98,4 +98,16 @@ describe('Patterns/Product compare: a second press (Audit 5)', () => {
     expect([onAddToCart.mock.calls.length, onRemove.mock.calls.length]).toEqual([1, 1]);
     expect(screen.getByRole('button', { name: 'Add to cart: Calm 300' }).element().getAttribute('aria-busy')).toBe('true');
   });
+
+  test('a product removed, then back in the list the app loads again, can be removed again', async () => {
+    const onRemove = vi.fn();
+    const screen = await render(<ProductCompare products={products} features={features} onRemove={onRemove} />);
+    const name = products[0]!.name;
+    await screen.getByRole('button', { name: `Remove: ${name}` }).click();
+    await screen.rerender(<ProductCompare products={products} features={features} onRemove={onRemove} loading />);
+    await screen.rerender(<ProductCompare products={products} features={features} onRemove={onRemove} />);
+    await screen.getByRole('button', { name: `Remove: ${name}` }).click();
+    await expect.poll(() => onRemove.mock.calls.length).toBe(2);
+    await expect.element(screen.getByRole('button', { name: `Remove: ${name}` })).not.toBeInTheDocument();
+  });
 });

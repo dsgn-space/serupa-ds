@@ -208,6 +208,29 @@ describe('SortableList', () => {
     expect([moves, window.dispatchEvent(new MouseEvent('contextmenu', { cancelable: true }))]).toEqual([[], true]);
   });
 
+  test('a list disabled while a finger carries a row: let go further down, the order stays', async () => {
+    const moves: Array<{ from: number; to: number }> = [];
+    const screen = await render(<List moves={moves} dragFrom="item" />);
+    const text = handle('Apollo').closest('li')!.querySelector('span[data-index]')!, b = text.getBoundingClientRect();
+    const at = (type: string, dy = 0) => (type === 'pointerdown' ? text : window).dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, isPrimary: true, button: 0, pointerId: 41, pointerType: 'touch', clientX: b.x + 4, clientY: b.y + 4 + dy }));
+    at('pointerdown');
+    await expect.poll(() => text.closest('li')!.hasAttribute('data-dragging')).toBe(true);   // held: picked up
+    await screen.rerender(<List moves={moves} dragFrom="item" disabled />);
+    at('pointermove', 120); at('pointerup', 120);
+    expect([moves, names()]).toEqual([[], ['Apollo', 'Gemini', 'Mercury', 'Artemis']]);
+  });
+
+  test('a list disabled during a mouse drag by the handle: let go further down, the order stays', async () => {
+    const moves: Array<{ from: number; to: number }> = [];
+    const screen = await render(<List moves={moves} />);
+    const h = handle('Apollo'), b = h.getBoundingClientRect();
+    const at = (type: string, dy = 0) => (type === 'pointerdown' ? h : window).dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, isPrimary: true, button: 0, pointerId: 1, pointerType: 'mouse', clientX: b.x + 4, clientY: b.y + 4 + dy }));
+    at('pointerdown'); at('pointermove', 20);
+    await screen.rerender(<List moves={moves} disabled />);
+    at('pointermove', 120); at('pointerup', 120);
+    expect([moves, names()]).toEqual([[], ['Apollo', 'Gemini', 'Mercury', 'Artemis']]);
+  });
+
   test('dragFrom="item": a button, a link or a field in a row keeps its press; the click a drag ends in presses nothing', async () => {
     const pressed: string[] = [], moves: number[] = [];
     function Rows() {

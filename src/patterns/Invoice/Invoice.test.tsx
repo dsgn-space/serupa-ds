@@ -3,6 +3,8 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { commands, page, userEvent } from 'vitest/browser';
 import { Invoice, invoiceState, invoiceTotals, type InvoiceInfo } from './Invoice';
+// The page's digits as Latin ones, so the words read the same in every language the tests run in.
+const latin = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x966));
 
 const active = () => document.activeElement as HTMLElement;
 const toasted = (text: string) => [...document.querySelectorAll('li')].some((e) => e.textContent?.includes(text) && e.querySelector('button[aria-label="Dismiss"]'));
@@ -61,7 +63,7 @@ describe('Patterns/Invoice', () => {
     expect(document.getElementById('standing')?.textContent).toMatch(/Overdue$/);
     expect(document.body.textContent).toMatch(/Overdue by \S+ days\. It was due on /);
     await screen.rerender(<Invoice key="one" invoice={inv()} today="2025-04-01" />);
-    expect(document.body.textContent).toContain('Overdue by 1 day.');
+    expect(latin(document.body.textContent)).toContain('Overdue by 1 day.');
     await screen.rerender(<Invoice key="today" invoice={inv()} today="2025-03-31" />);
     expect(document.body.textContent).toContain(', today.');
     await screen.rerender(<Invoice key="paid" invoice={inv({ paid: '2025-03-10' })} today="2025-04-05" />);

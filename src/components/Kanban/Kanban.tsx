@@ -133,7 +133,7 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   const [drag, setDrag] = React.useState<Drag | null>(null);
   const current = useLatest(drag);
   const board = React.useRef<HTMLDivElement | null>(null);
-  const { pointerRef, draggedRef, begin, hold, keepStill } = useHandleDrag();
+  const { pointerRef, draggedRef, begin, hold, keepStill, cancel } = useHandleDrag();
   const handles = React.useRef(new Map<string | number, HTMLButtonElement>());
   const level = [2, 3, 4, 5, 6].indexOf(props.headingLevel as number) < 0 ? 3 : (props.headingLevel as number);
   const H = ('h' + level) as 'h3';
@@ -245,10 +245,13 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   // Pointer: press a handle (or, with dragFrom="item", the card) and move a few pixels to drag; the card follows the pointer over the columns.
   // The card's size when it was pressed: the floating card keeps it, and the slot holding its place takes it.
   const liftSize = React.useRef({ width: 0, height: 0 });
-  const latest = useLatest({ columns, find, finish });
+  // A board disabled while a card is carried, or while a finger rests on one, ends the drag: nothing is dropped. A
+  // hold picks its card up later, so it reads the latest disabled.
+  const latest = useLatest({ columns, find, finish, disabled: props.disabled });
+  React.useEffect(() => { if (props.disabled) cancel(); }, [props.disabled, cancel]);
   const onPointerDown = (key: string | number, e: { pointerId: number; pointerType?: string; button: number; clientX: number; clientY: number }, row: HTMLElement, held?: boolean) => {
     draggedRef.current = false;
-    if (props.disabled || e.button !== 0) return;
+    if (latest.current.disabled || e.button !== 0) return;
     const box = row.getBoundingClientRect();
     liftSize.current = { width: box.width, height: box.height };
     if (board.current) board.current.style.setProperty('--srp-kanban-slot', box.height + 'px');

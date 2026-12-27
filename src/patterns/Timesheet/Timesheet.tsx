@@ -116,7 +116,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
   const left = projects.filter((p) => !ids.includes(p.id));
   const totals = weekTotals(hours);
   const num = (n: number) => formatNumber(n, locale, { maximumFractionDigits: 2 });
-  const hoursWords = (n: number) => (n === 1 ? '1 hour' : `${num(n)} hours`);
+  const hoursWords = (n: number) => `${num(n)} ${n === 1 ? 'hour' : 'hours'}`;
   const firstCell = (i: number) => (ids[0] ? `ts-${ids[0]}-${i}` : 'ts-add');
   const errors: ErrorSummaryItem[] = Object.entries(problems).map(([k, message]) => ({ field: k === 'empty' ? firstCell(0) : firstCell(Number(k.slice(4))), message }));
   const weekWords = hoursWords(totals.week);
@@ -185,7 +185,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
           {sent ? (
             <section aria-labelledby="ts-sent" className="flex flex-col items-start gap-3 pt-6">
               <h2 id="ts-sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Sent to {approver} for approval</h2>
-              <p className="m-0">{hoursWords(weekTotals(sent).week)} on {Object.keys(sent).length === 1 ? '1 project' : `${num(Object.keys(sent).length)} projects`}. We’ll email you once it’s approved, or if anything needs a change.</p>
+              <p className="m-0">{hoursWords(weekTotals(sent).week)} on {`${num(Object.keys(sent).length)} ${Object.keys(sent).length === 1 ? 'project' : 'projects'}`}. We’ll email you once it’s approved, or if anything needs a change.</p>
               <Link href="#timesheets">Back to your timesheets</Link>
             </section>
           ) : (

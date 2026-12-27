@@ -120,7 +120,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
     <DescriptionList className="text-sm">
       <DescriptionItem term="Kind">{KIND[r.kind]}</DescriptionItem>
       {r.amount !== undefined ? <DescriptionItem term="Amount">{money(r.amount)}</DescriptionItem> : null}
-      {r.days !== undefined ? <DescriptionItem term="Days">{r.days === 1 ? '1 working day' : `${formatNumber(r.days, locale)} working days`}</DescriptionItem> : null}
+      {r.days !== undefined ? <DescriptionItem term="Days">{`${formatNumber(r.days, locale)} ${r.days === 1 ? 'working day' : 'working days'}`}</DescriptionItem> : null}
       <DescriptionItem term="Asked">{day(r.asked)}</DescriptionItem>
       {r.note ? <DescriptionItem term="Note">{r.note}</DescriptionItem> : null}
     </DescriptionList>
@@ -136,7 +136,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
       <Container as="main" size="md" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the requests loaded before you went offline. Approving or declining needs a connection.</OfflineBanner>
-          <PageHeader title="Approvals" description={loading || loadFailed ? undefined : waiting.length ? `${waiting.length === 1 ? '1 request is' : `${formatNumber(waiting.length, locale)} requests are`} waiting on you.` : 'Nothing is waiting on you.'} />
+          <PageHeader title="Approvals" description={loading || loadFailed ? undefined : waiting.length ? `${formatNumber(waiting.length, locale)} ${waiting.length === 1 ? 'request is' : 'requests are'} waiting on you.` : 'Nothing is waiting on you.'} />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your requests" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading requests" /></Card> : (<>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-6">

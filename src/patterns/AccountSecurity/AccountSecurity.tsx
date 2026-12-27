@@ -222,7 +222,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
   const signOutOthers = () => {
     setGone((g) => new Set([...g, ...others.map((d) => d.id)]));   // the ones signed out one by one stay out
     onSignOutOthers?.();
-    toast({ title: others.length === 1 ? 'Signed out of 1 other device' : `Signed out of ${formatNumber(others.length, locale)} other devices` });
+    toast({ title: `Signed out of ${formatNumber(others.length, locale)} ${others.length === 1 ? 'other device' : 'other devices'}` });
     requestAnimationFrame(() => devicesHeading.current?.focus());
   };
 

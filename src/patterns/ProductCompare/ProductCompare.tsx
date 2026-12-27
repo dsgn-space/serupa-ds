@@ -113,8 +113,9 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
   const rows = showDiff ? differingFeatures(list, features) : features;
 
   // Each product is removed once and added once at a time: a second press before the page draws again does nothing,
-  // and Add to cart shows it's busy while the cart answers.
+  // and Add to cart shows it's busy while the cart answers. A product the app brings back can be removed again.
   const removed = React.useRef(new Set<string>()), asked = React.useRef(new Set<string>());
+  React.useEffect(() => { removed.current.clear(); }, [list]);
   const [adding, setAdding] = React.useState<ReadonlySet<string>>(new Set());
   const remove = (p: CompareProduct) => {
     if (removed.current.has(p.id)) return;
@@ -151,7 +152,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
           <section aria-labelledby="compare-table" className="flex flex-col gap-4 pt-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 id="compare-table" ref={heading} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">
-                {list.length === 1 ? '1 product' : `${formatNumber(list.length, locale)} products`}
+                {`${formatNumber(list.length, locale)} ${list.length === 1 ? 'product' : 'products'}`}
               </h2>
               {list.length > 1 ? <Switch checked={onlyDiff} onCheckedChange={setOnlyDiff}>Only what differs</Switch> : null}
             </div>

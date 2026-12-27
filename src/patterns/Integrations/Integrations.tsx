@@ -185,7 +185,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
             <Field label="Search integrations" className="max-w-md">
               <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} clearLabel="Clear the search" />
             </Field>
-            <p role="status" className="m-0 text-sm text-fg-secondary">{found.length === 1 ? '1 app' : `${formatNumber(found.length, locale)} apps`}</p>
+            <p role="status" className="m-0 text-sm text-fg-secondary">{`${formatNumber(found.length, locale)} ${found.length === 1 ? 'app' : 'apps'}`}</p>
             {found.length ? <>
               {list('Connected', connected, 'None of these are connected.')}
               {list('Available', available, 'Every one of these is connected.')}

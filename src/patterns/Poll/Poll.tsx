@@ -94,7 +94,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
   const results = React.useRef<HTMLHeadingElement>(null);
   const { total, rows } = pollResults(options, counts);
   const closeDay = formatDate(closes, locale, { options: { day: 'numeric', month: 'long' } });
-  const votesWords = (n: number) => (n === 1 ? '1 vote' : `${formatNumber(n, locale)} votes`);
+  const votesWords = (n: number) => `${formatNumber(n, locale)} ${n === 1 ? 'vote' : 'votes'}`;
 
   // One vote at a time: a second press before the first answers sends nothing. Keep my vote drops the one sent:
   // when it answers, it changes nothing (round).
