@@ -22,6 +22,7 @@ import { EmptyState } from '../components/EmptyState/EmptyState';
 import { EventCalendar } from '../components/EventCalendar/EventCalendar';
 import { Field } from '../components/Field/Field';
 import { FileUpload } from '../components/FileUpload/FileUpload';
+import { ImageCropper } from '../components/ImageCropper/ImageCropper';
 import { InlineEdit } from '../components/InlineEdit/InlineEdit';
 import { Input } from '../components/Input/Input';
 import { Lightbox } from '../components/Lightbox/Lightbox';
@@ -106,6 +107,9 @@ const SITES: Record<string, Site> = {
   'Field: a new error message': {
     ui: (s) => <Field label="Email" error={s ? 'Enter an email address with an @' : 'Enter an email address'}><Input /></Field>,
     act: (next) => next(), says: /Enter an email address with an @/ },
+  'ImageCropper: the picture fails to load': {
+    ui: (s) => (s ? <ImageCropper aria-label="Photo" src="data:image/png;base64,broken" /> : <span />),
+    act: (next) => next(), says: /The picture couldn’t be loaded/ },
   'OfflineBanner: the connection drops': {
     ui: (s) => <OfflineBanner online={s !== 1} />,
     act: (next) => next(), says: /You’re offline/ },
