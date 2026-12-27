@@ -758,3 +758,19 @@ describe('FileUpload: each file\'s upload and thumbnails (N9)', () => {
     expect(low).toEqual([]);
   });
 });
+
+describe('FileUpload: Remove pressed twice', () => {
+  test('two quick presses of one Remove call onFilesChange once', async () => {
+    const onFilesChange = vi.fn();
+    const file = new File(['%PDF-1.4'], 'invoice.pdf', { type: 'application/pdf' });
+    function Harness() {
+      const [files, setFiles] = React.useState<File[]>([file]);
+      return <SerupaProvider locale="en-US"><FileUpload files={files} onFilesChange={(next) => { onFilesChange(next); setFiles(next); }} /></SerupaProvider>;
+    }
+    const screen = await render(<Harness />);
+    const b = screen.getByRole('button', { name: 'Remove invoice.pdf' }).element() as HTMLButtonElement;
+    b.click();
+    b.click();
+    expect(onFilesChange).toHaveBeenCalledTimes(1);
+  });
+});

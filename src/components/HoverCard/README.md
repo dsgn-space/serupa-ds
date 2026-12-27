@@ -24,7 +24,14 @@ import { HoverCard, Link, Avatar } from "@diki-stwn/serupa-ds";
 - Something people open on purpose to act on (a form, filters, settings): use [Popover](../Popover/README.md), which opens on a press.
 - Anything that only exists in the card. A touch screen has no hover, so a tap on the link goes straight to its page. Only a long press opens the card there, and only where the browser has interest invokers. Everything in the card must also be on the page the link opens.
 
-## Usage
+## Anatomy
+
+Drawn from the `Open` story.
+
+1. **Link** (`.srp-link`): what people point at or focus. It still goes where it goes.
+2. **Card** (`.srp-hover-card`): the preview, beside the link.
+
+## How to use
 
 - The trigger is one element that takes focus, usually a link. The card adds nothing to its name: it's a preview, not part of the link.
 - Keep the card short: a name, a picture, a line or two and a link or two. It's 320px wide and grows taller, scrolling inside itself past the screen's height.
@@ -66,6 +73,8 @@ import { HoverCard, Link, Avatar } from "@diki-stwn/serupa-ds";
 | `onOpenChange` | `(open, { reason }) => void` | | `reason`: `'hover'`, `'focus'`, `'blur'`, `'escape'` or `'outside'`. |
 | `disabled` | `boolean` | `false` | Never opens. |
 | `id` | `string` | generated | The card's id. |
+
+It leaves out `content` of the `<div>` it renders.
 
 `className`, `style`, `ref` and other props go to the card: a `<span>` laid out as a block, typed as the `<div>` it acts as.
 

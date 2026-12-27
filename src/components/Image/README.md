@@ -32,7 +32,7 @@ Drawn from the `Removable` story.
 2. **View** (`.srp-image__view`): opens it full size.
 3. **Remove** (`.srp-image__remove`): takes it away, when it can be removed.
 
-## Usage
+## How to use
 
 - Write `alt` to say what the picture shows. Use `""` only for a picture that's there for decoration.
 - Use `fit="contain"` when the whole picture must show, such as a receipt or a document.
@@ -42,12 +42,7 @@ Drawn from the `Removable` story.
 - Use `darkSrc` for a version drawn for a dark page (a chart, a diagram, a logo on dark), and `dim` to darken a photo a shade on a dark page so a bright one doesn't glare.
 - Ask for confirmation yourself before `onRemove` removes something for good.
 
-### Do and don't
-
-- **Do:** Write alt text that says what the picture shows, or `alt=""` when it is only decoration. (`DoDescribe`)
-- **Don't:** Use the file name as alt text: screen readers read "IMG_2041.jpg" out, which tells nobody anything. (`DontFileName`)
-
-## Behavior
+### Behavior
 
 - It loads lazily (`loading="lazy"`) and decodes off the main thread (`decoding="async"`) by default. For the main picture at the top of a page, pass `priority`: it loads at once with `fetchpriority="high"`, so it shows sooner (Largest Contentful Paint).
 - With `ratio="auto"`, pass the picture's `width` and `height`: the frame takes their shape before the picture arrives (at most as wide as its container), so the page doesn't jump when it loads. Without them, the frame has no height until then, and Image warns in the console once. With a fixed ratio and no size of its own (no `className` or `style` on the picture, no width on the frame), the frame takes its container's full width, so it has its shape while loading and keeps it if the picture fails. Give it a width (`frameProps={{ style: { width: 240 } }}` or a utility class) for a smaller one.
@@ -60,6 +55,11 @@ Drawn from the `Removable` story.
 - The viewer is a large Dialog titled with the alt text: Escape, the × or a click on the backdrop close it, and focus goes back to the picture. Its picture has the frame's placeholder while it loads (in the shape `width` and `height` give, or the thumbnail's) and the frame's fallback if it fails. Since the title already names it, the picture itself has `alt=""`, so it isn't read twice.
 - The remove button only calls `onRemove`; ask for confirmation yourself if removing can't be undone.
 - Once a removed picture is gone, focus moves to the next picture's remove button in the same list, else the one before, so it isn't lost (as with Badge's tags). A handler that moves focus itself is left alone.
+
+### Do and don't
+
+- **Do:** Write alt text that says what the picture shows, or `alt=""` when it is only decoration. (`DoDescribe`)
+- **Don't:** Use the file name as alt text: screen readers read "IMG_2041.jpg" out, which tells nobody anything. (`DontFileName`)
 
 ## Accessibility
 

@@ -43,7 +43,7 @@ Drawn from the `Horizontal` story.
 4. **Hint** (`.srp-field__hint`): help on what to enter, linked to the control for screen readers.
 5. **Error** (`.srp-field__error`): what's wrong and how to fix it, with an icon, linked to the control too. It takes the hint's place while there is one. A warning (`.srp-field__warning`) or "checking…" (`.srp-field__checking`) sits in the same place.
 
-## Usage
+## How to use
 
 - Keep labels short and specific ("Work email", not "Please enter your email address"). Put format help in the hint, never only in the placeholder.
 - Show errors after someone leaves the field or submits, not on every keystroke, and on submit move focus to the first field with an error.
@@ -56,13 +56,6 @@ Drawn from the `Horizontal` story.
 - Use `warning` for advice that doesn't stop the form: "A project with this name was archived last year", "This date is a public holiday". The control stays valid and the form sends. If the answer can't be sent, it's an `error`.
 - Use `checking` while an answer is checked on the server (a username, an address, a coupon), with words that say what: "Checking the name…". Set it once the check takes longer than a moment, and replace it with an `error`, a `warning` or nothing when the answer comes. Field shows one message at a time: an error, then "checking…", then a warning.
 - Don't confirm a right answer field by field. People expect it to be right; a green tick on each field is noise.
-
-### Do and don't
-
-- **Do:** Put format help in the hint, where it stays in view while people type. (`DoHintForFormat`)
-- **Don't:** Put it only in the placeholder: it goes at the first keystroke, and its pale text is hard to read. (`DontPlaceholderFormat`)
-
-An error takes the hint's place, so write it to say again what the hint asked for ("Enter an email address like name@example.com"), as `WithError` does.
 
 ### Errors from the server
 
@@ -81,6 +74,13 @@ When the server answers a submit with errors by field name, wrap the form in `Fo
 ### Layout
 
 Label, control and hint stack with 6px between them (`--field-gap`): the hint sits under the box, and an error takes its place there. With `orientation="horizontal"`, the label takes a 192px column (`--field-label-width`) 16px from the control (`--field-column-gap`). Its text sits on the control's first line (baselines aligned), and the hint or error goes under the control. Once the control column would be narrower than 256px (`--field-control-min-width`), it wraps under the label, so the field is stacked again. The label is `text-sm` in `font-medium`; the hint and the message are a size smaller, `text-xs`. The message's 14px icon sits centered on its first line. A group's legend lays out exactly like a label.
+
+### Do and don't
+
+- **Do:** Put format help in the hint, where it stays in view while people type. (`DoHintForFormat`)
+- **Don't:** Put it only in the placeholder: it goes at the first keystroke, and its pale text is hard to read. (`DontPlaceholderFormat`)
+
+An error takes the hint's place, so write it to say again what the hint asked for ("Enter an email address like name@example.com"), as `WithError` does.
 
 ## Accessibility
 

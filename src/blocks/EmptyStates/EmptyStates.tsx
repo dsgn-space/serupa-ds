@@ -26,7 +26,7 @@ export interface EmptyFirstRunProps {
   learnHref?: string | undefined;
   /** The guide link's words. Default: "How it works". */
   learnLabel?: string | undefined;
-  headingLevel?: 2 | 3 | 4 | undefined;
+  headingLevel?: 2 | 3 | 4 | 5 | undefined;
   /** 'md' (default) on a page, or 'sm' inside a card, a table or a panel, as EmptyState's own size. */
   size?: 'sm' | 'md' | undefined;
 }
@@ -51,7 +51,7 @@ export interface EmptyNoResultsProps {
   onSuggestion?: ((suggestion: string) => void) | undefined;
   /** Adds Clear filters, the usual way out. */
   onClearFilters?: (() => void) | undefined;
-  headingLevel?: 2 | 3 | 4 | undefined;
+  headingLevel?: 2 | 3 | 4 | 5 | undefined;
   /** 'md' (default) on a page, or 'sm' inside a card, a table or a panel, as EmptyState's own size. */
   size?: 'sm' | 'md' | undefined;
 }
@@ -82,7 +82,7 @@ export interface EmptyNoAccessProps {
   backHref?: string | undefined;
   /** Default: "Go back". */
   backLabel?: string | undefined;
-  headingLevel?: 2 | 3 | 4 | undefined;
+  headingLevel?: 2 | 3 | 4 | 5 | undefined;
   /** 'md' (default) on a page, or 'sm' inside a card, a table or a panel, as EmptyState's own size. */
   size?: 'sm' | 'md' | undefined;
 }
@@ -95,17 +95,21 @@ export function EmptyNoAccess({ title = 'You don’t have access', description, 
   // Request access, so it can be pressed again (GR136). Nothing is said as sent unless onRequest resolved.
   const [sent, setSent] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
-  const request = onRequest ? async () => {
-    if (sent) return;
+  // An answer that comes once the page has gone says nothing.
+  const alive = React.useRef(true);
+  React.useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  const request = async () => {
+    if (sent || !onRequest) return;
     setFailed(false);
-    try { await onRequest(); } catch { setFailed(true); announce(requestFailedLabel); return; }
+    try { await onRequest(); } catch { if (alive.current) { setFailed(true); announce(requestFailedLabel); } return; }
+    if (!alive.current) return;
     setSent(true);
     announce(requestedLabel);
-  } : undefined;
+  };
   return (
     <EmptyState icon="lock" title={title} headingLevel={headingLevel} size={size}
       description={failed ? <>{description}<br /><span className="text-fg-danger">{requestFailedLabel}</span></> : description}
-      actions={<>{request ? <Button onClick={request} aria-disabled={sent || undefined}>{sent ? requestedLabel : requestLabel}</Button> : null}{backHref ? <Link href={backHref}>{backLabel}</Link> : null}</>} />
+      actions={<>{onRequest ? <Button onClick={request} aria-disabled={sent || undefined}>{sent ? requestedLabel : requestLabel}</Button> : null}{backHref ? <Link href={backHref}>{backLabel}</Link> : null}</>} />
   );
 }
 
@@ -114,15 +118,16 @@ export interface EmptyLoadFailedProps {
   title?: string | undefined;
   /** What happened and what to do. Default: "Check your connection, then try again." */
   description?: string | undefined;
-  /** Loads again. Return a promise: the button shows it's working until it settles. */
-  onRetry: () => Promise<unknown> | void;
+  /** Loads again. Return a promise: the button shows it's working until it settles. Without it there's no Try again
+   *  button, rather than one that does nothing. */
+  onRetry?: (() => Promise<unknown> | void) | undefined;
   /** Default: "Try again". */
   retryLabel?: string | undefined;
   /** A code to give support, shown under the description: "Reference: 7F3A-91". */
   reference?: string | undefined;
   /** The words before the code. Default: "Reference". */
   referenceLabel?: string | undefined;
-  headingLevel?: 2 | 3 | 4 | undefined;
+  headingLevel?: 2 | 3 | 4 | 5 | undefined;
   /** 'md' (default) on a page, or 'sm' inside a card, a table or a panel, as EmptyState's own size. */
   size?: 'sm' | 'md' | undefined;
 }
@@ -135,7 +140,12 @@ export function EmptyLoadFailed({ title = 'Couldn’t load this', description = 
   React.useLayoutEffect(() => () => {
     const b = retry.current;
     if (!b || b !== document.activeElement) return;
-    const h = b.closest('main')?.querySelector<HTMLElement>('h1');
+    // Outside a <main> with an h1 (a dialog, a panel, a card of a dashboard), the heading of the section it's in, or
+    // that section itself: not its own heading, which goes with it.
+    const own = b.closest('[data-component="empty-state"]');
+    const box = b.closest<HTMLElement>('section, [role="region"], dialog, [role="dialog"], article, aside');
+    const named = box?.getAttribute('aria-labelledby')?.split(' ').map((id) => document.getElementById(id)).find((x) => x && !own?.contains(x));
+    const h = b.closest('main')?.querySelector<HTMLElement>('h1') ?? named ?? [...(box?.querySelectorAll<HTMLElement>('h1, h2, h3, h4, h5, h6') ?? [])].find((x) => !own?.contains(x)) ?? box;
     if (!h) return;
     if (!h.hasAttribute('tabindex')) { h.tabIndex = -1; h.style.outline = 'none'; }
     h.focus();
@@ -143,6 +153,6 @@ export function EmptyLoadFailed({ title = 'Couldn’t load this', description = 
   return (
     <EmptyState icon="cloud_off" announce title={title} headingLevel={headingLevel} size={size}
       description={reference ? <>{description}<br />{referenceLabel}: <span className="font-mono">{reference}</span></> : description}
-      actions={<Button ref={retry} onClick={onRetry}>{retryLabel}</Button>} />
+      actions={onRetry ? <Button ref={retry} onClick={() => onRetry()}>{retryLabel}</Button> : undefined} />
   );
 }

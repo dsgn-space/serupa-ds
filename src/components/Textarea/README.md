@@ -46,19 +46,14 @@ Drawn from the `Actions` story.
 2. **Count** (`.srp-textarea__count`): how many characters are used of the limit, announced as it nears. Under the box at its end; in a Field, on the row of the hint or error; with `actions`, at the start of their row.
 3. **Actions** (`.srp-textarea__actions`): an optional row of buttons under the text, inside the box.
 
-## Usage
+## How to use
 
 - Size `rows` to the answer you expect, so people see how much to write: 2 or 3 for a short note, 5 or more for a description.
 - Use `autoResize` where the page has room to grow, such as a comment box; give it a `maxRows` so a long text doesn't push the page's buttons out of view.
 - Put a form's own buttons in `actions` only when they act on this text, such as Attach or Send. Use `size="sm"` buttons in a `md` Textarea, so the row stays low. The buttons go at the end of the row. To start a toolbar (bold, italic, a mention), give it `className="me-auto"`. They come after the field in the Tab order and are disabled with it. With `showCount`, the count starts the row.
 - Show a count only when there's a limit people need to plan around, and match the textarea's size to the inputs in the same form.
 
-### Do and don't
-
-- **Do:** Size `rows` to the answer you expect: 5 or more for a description. (`DoSizeRows`)
-- **Don't:** Give a long answer one row: it reads as a one-line answer, and people write less. (`DontOneRow`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -69,6 +64,11 @@ Drawn from the `Actions` story.
 | Read-only | `fill-secondary` background, no hover change, no resize handle; still focusable and selectable |
 | Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor, no resize handle |
 | Printed | Grows to all of its text, `rows` lines at least, so nothing is cut off at the visible lines (where the browser has `field-sizing: content`) |
+
+### Do and don't
+
+- **Do:** Size `rows` to the answer you expect: 5 or more for a description. (`DoSizeRows`)
+- **Don't:** Give a long answer one row: it reads as a one-line answer, and people write less. (`DontOneRow`)
 
 ## Accessibility
 
@@ -103,6 +103,8 @@ Drawn from the `Actions` story.
 | `invalid` | boolean | `false` | A danger border and focus ring, and `aria-invalid` |
 | `actions` | ReactNode | | A row under the text, inside the box: buttons such as Attach or Send, at the end. With `showCount`, the count starts the row. A disabled Textarea disables them too |
 | `showCount` | boolean | `false` | A character count under the box, at its end (in a Field, on the row of the hint or error), in characters as people see them (an emoji is one): "32 / 280" with `maxLength`, "32" without. It turns from `fg-secondary` to `fg` once `maxLength` is reached. The numbers are in the locale's digits, as Calendar's days are: "٣٢ / ٢٨٠" in Egyptian Arabic |
+
+It takes no `children`.
 
 Everything else (`value`, `defaultValue`, `onChange`, `placeholder`, `disabled`, `readOnly`, `required`, `name`, `id`, `aria-*`) and `ref` go to the `<textarea>`. `className` and `style` go to the box, so `className="w-96"` sets its width (full width by default). The box has `data-component="textarea"` and `data-size`. Inside a `<fieldset disabled>` the box takes the disabled look too, as the native field is disabled with it.
 

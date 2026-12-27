@@ -30,7 +30,9 @@ function IconTileRender({ ref, ...props }: IconTileProps & React.RefAttributes<H
   const rest = omit(props, { icon: 1, tone: 1, size: 1, shape: 1, label: 1, className: 1, children: 1 });
   const tone = oneOf(TONES, props.tone, 'neutral');
   const size = oneOf(SIZES, props.size, 'md');
-  const named = props.label ? { role: 'img', 'aria-label': props.label } : { 'aria-hidden': true as const };
+  // Named by label, or by an aria-label or aria-labelledby of its own (as Icon is): an image then, else decorative.
+  const label = props.label?.trim();
+  const named = label ? { role: 'img', 'aria-label': label } : props['aria-label']?.trim() || props['aria-labelledby']?.trim() ? { role: 'img' } : { 'aria-hidden': true as const };
   return (
     <span {...named} {...rest} ref={ref} data-component="icon-tile"
       className={cn('srp-icon-tile', 'srp-icon-tile--' + tone, 'srp-icon-tile--' + size, props.shape === 'circle' && 'srp-icon-tile--circle', props.className)}>

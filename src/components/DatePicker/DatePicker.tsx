@@ -91,7 +91,6 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
   const [focusIn, setFocusIn] = React.useState(false);
   // Each open draws the calendar anew: one opened again while the last is still fading out then takes focus too.
   const [opens, setOpens] = React.useState(0);
-  const [rejected, setRejected] = React.useState('');   // what was said about typed text put back, shown under the field
   const openByHand = () => { calendarPart.whenReady(() => { setFocusIn(true); setOpens((n) => n + 1); setOpen(true, 'trigger'); }); };
   const id = domId('srp-dp', React.useId());
   const field = React.useRef<HTMLInputElement | null>(null);
@@ -105,7 +104,7 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
   useFormReset(field, () => {
     if (controlled) return;
     const d = toDay(props.defaultValue);
-    setSeenAt(d ? d.getTime() : null); setOwn(d); setText(d ? formatDate(d, locale) : ''); setRejected(''); setOpen(false, 'api');
+    setSeenAt(d ? d.getTime() : null); setOwn(d); setText(d ? formatDate(d, locale) : ''); setOpen(false, 'api');
   });
   // A new value from outside, or a new locale (the browser's, once a server-rendered page hydrates), rewrites the text.
   if ((value ? value.getTime() : null) !== seenAt || locale !== seenLocale) {
@@ -125,7 +124,7 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
     if (text.trim() === '') return commit(null);
     const d = parseDate(text, locale);
     if (d && allowed(d)) return commit(d);
-    reject(text, d ? 'unavailable' : 'unreadable', onInvalidInput, sds.labels.inputNotAccepted, setRejected);
+    reject(text, d ? 'unavailable' : 'unreadable', onInvalidInput, sds.labels.inputNotAccepted);
     commit(value);
   };
   const close = (focusField: boolean, reason: OpenChangeReason) => { setOpen(false, reason); setFocusIn(false); if (focusField && field.current) field.current.focus(); };
@@ -146,8 +145,8 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
     <span ref={box} className={cn('srp-input', 'srp-input--size-' + size, 'srp-date-picker', invalid && 'srp-input--invalid', disabled && 'srp-input--disabled', readOnly && !disabled && 'srp-input--readonly', className)} data-invalid={invalid ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly && !disabled ? '' : undefined} style={style} data-component="date-picker" data-state={open ? 'open' : 'closed'} data-size={size} onMouseDown={(e) => pressFocuses(field)(e)} onPointerEnter={calendarPart.warm} onFocus={calendarPart.warm}>
       <input {...rest} ref={mergedRef}
         lang={rest.lang ?? lang} type="text" inputMode="numeric" autoComplete={rest.autoComplete || 'off'} className="srp-input__field" value={text} disabled={disabled} readOnly={readOnly}
-        placeholder={placeholder != null ? placeholder : datePattern(locale)} aria-invalid={invalid || undefined} aria-describedby={cn(rest['aria-describedby'], id + '-format', rejected && id + '-rejected')}
-        onChange={(e) => { setText(e.target.value); setRejected(''); }}
+        placeholder={placeholder != null ? placeholder : datePattern(locale)} aria-invalid={invalid || undefined} aria-describedby={cn(rest['aria-describedby'], id + '-format')}
+        onChange={(e) => setText(e.target.value)}
         onBlur={(e) => { if (!windowBlur(e)) read(); if (onBlur) onBlur(e); }}
         onKeyDown={(e) => {
           if (onKeyDown) onKeyDown(e);
@@ -168,8 +167,6 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
           onValueChange={(d) => { commit(d); close(true, 'select'); }} /> : null}
       </div>
     </span>
-      {/* Why typed text was put back (GR232): until the text changes; said out loud already, and read with the field. */}
-      {rejected && <span id={id + '-rejected'} className="srp-input-rejected">{rejected}</span>}
     </>
   );
 }

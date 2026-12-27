@@ -176,7 +176,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
           <OfflineBanner online={online} placement="inline">These are the apps loaded before you went offline. Connecting or disconnecting needs a connection.</OfflineBanner>
           <PageHeader title="Integrations" description="Connect the other apps your team uses. Only admins can connect or disconnect them." />
 
-          {loadFailed ? <EmptyLoadFailed title="Couldn’t load your integrations" onRetry={() => onRetry?.()} headingLevel={2} /> : loading ? (
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load your integrations" onRetry={onRetry} headingLevel={2} /> : loading ? (
             <ul role="list" aria-busy="true" className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">
               {/* One name for all of them: the first card is named, the others are only pictures. */}
               {[0, 1, 2, 3].map((i) => <li key={i}><Card><Skeleton shape="text" lines={3} label={i === 0 ? 'Loading integrations' : ''} /></Card></li>)}

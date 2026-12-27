@@ -95,3 +95,27 @@ describe('Blocks/Page header', () => {
     expect([document.querySelectorAll('h1').length, document.querySelectorAll('nav, button, a').length]).toEqual([1, 0]);
   });
 });
+
+describe('PageHeader: Gemini, 26 December', () => {
+  // At 320px (WCAG 1.4.10), with the page's own margin off, and the root font doubled for 200% zoom: how wide the
+  // page is, and how far left anything starts.
+  const narrow = async (ui: React.ReactNode, zoom = false) => {
+    await page.viewport(320, 700);
+    const root = document.documentElement, was = [document.body.style.margin, root.style.fontSize] as const;
+    document.body.style.margin = '0';
+    if (zoom) root.style.fontSize = '200%';
+    try {
+      const screen = await render(ui);
+      await new Promise((r) => requestAnimationFrame(r));
+      const left = Math.min(0, ...[...screen.container.querySelectorAll('*')].map((e) => Math.round(e.getBoundingClientRect().left)));
+      const width = root.scrollWidth;
+      await screen.unmount();
+      return { width, left };
+    } finally { document.body.style.margin = was[0]; root.style.fontSize = was[1]; await page.viewport(900, 700); }
+  };
+
+  test('AUD-002: a long primary action wraps or shortens at 320px instead of widening the page', async () => {
+    const ui = <PageHeader title="Projects" description="Manage workspace projects." primary={{ label: 'Create a brand new quarterly initiative now', onSelect: () => {} }} secondary={[{ label: 'Share', onSelect: () => {} }]} />;
+    expect((await narrow(ui)).width).toBe(320);
+  });
+});

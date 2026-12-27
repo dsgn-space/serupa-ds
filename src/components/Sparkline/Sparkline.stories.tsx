@@ -13,11 +13,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** A trend at a glance, with its words for screen readers. */
 export const Default: Story = {};
+/** With the area under the line filled. */
 export const Area: Story = { args: { area: true } };
+/** `format` writes the values as money for screen readers. */
 export const Currency: Story = { args: { data: [1200, 1350, 990, 1610, 1480], label: 'Revenue, last 5 days', format: { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 } } };
+/** Values that don't change draw a level line. */
 export const Flat: Story = { args: { data: [5, 5, 5, 5], label: 'Open incidents' } };
+/** One value draws a dot. */
 export const OneValue: Story = { args: { data: [7], label: 'Deploys today' } };
+/** The same `min` and `max` in every row, so the lines can be compared. */
 export const SharedScale: Story = {
   render: () => (
     <table>
@@ -28,10 +34,12 @@ export const SharedScale: Story = {
     </table>
   ),
 };
+/** Inside a sentence. */
 export const InText: Story = {
   render: (args) => <p>Sign-ups are up 50% <Sparkline {...args} /> since the spring campaign.</p>,
 };
 // The stress story (G14): 365 values and a long label. The line stays one stroke wide and inside its box.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = { args: { data: Array.from({ length: 365 }, (_, i) => Math.round(50 + 30 * Math.sin(i / 9) + ((i * 37) % 11))), label: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung claims, every day of the year, for a label long enough to wrap twice' } };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

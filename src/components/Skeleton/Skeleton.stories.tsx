@@ -18,7 +18,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** A profile loading: an avatar beside its name, then a paragraph and a picture. */
+/** A profile loading: an avatar beside its name, then a paragraph and a picture. Set `aria-busy` on the area that's loading. */
 export const Profile: Story = {
   render: () => <div className="flex items-start gap-4" style={{ maxWidth: 420 }}>
     <Skeleton shape="circle" size="lg" delay={0} label="" />
@@ -29,6 +29,7 @@ export const Profile: Story = {
   </div>,
 };
 
+/** Lines, circles and boxes, to match what's coming. */
 export const Shapes: Story = {
   render: () => <div className="flex flex-col gap-4" style={{ maxWidth: 360 }}>
     {(['sm', 'md', 'lg'] as const).map((s) => <div key={s} className="flex items-center gap-3"><Skeleton shape="circle" size={s} delay={0} label="" /><Skeleton size={s} lines={2} delay={0} label="" /></div>)}
@@ -42,6 +43,7 @@ export const Inverse: Story = {
 };
 
 // The stress story (G14): many lines in a narrow column.
+/** Long words and many items, in a narrow space. */
 export const Overflow: Story = { args: { lines: 20 }, render: (args) => <div style={{ width: 120 }}><Skeleton {...args} /></div> };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

@@ -171,7 +171,8 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
   const move = (e: React.FormEvent) => {
     e.preventDefault();
     const ids = moving ?? [];
-    if (!target) { setMoveError('Choose a folder.'); return; }
+    // As Rename does with its field: focus goes to what needs fixing, the tree's item in the Tab order.
+    if (!target) { setMoveError('Choose a folder.'); document.querySelector<HTMLElement>('#move-folders [role="treeitem"][tabindex="0"]')?.focus(); return; }
     const to = findFolder(folders, target)?.name ?? '';
     const what = said(ids);
     setMoveFailed(false);
@@ -230,7 +231,7 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
             description={loading || loadFailed ? undefined : countFiles(files.length, locale)} />
 
           <div className="flex flex-col gap-3 pt-6">
-            {loadFailed ? <EmptyLoadFailed title="Couldn’t load the files" onRetry={() => onRetry?.()} headingLevel={2} />
+            {loadFailed ? <EmptyLoadFailed title="Couldn’t load the files" onRetry={onRetry} headingLevel={2} />
               : !loading && !files.length ? (
                 <EmptyState icon="folder_open" title="This folder is empty" headingLevel={2} description="Upload files to keep them here, or move some in from another folder."
                   actions={<Button startIcon="upload" onClick={() => onUpload?.()}>Upload files</Button>} />
@@ -267,7 +268,7 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
               {moveFailed ? <Alert tone="danger">Couldn’t move {moving ? said(moving) : ''}. Try again.</Alert> : null}
               <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
               <Field group label="Folder" error={moveError ?? undefined} required>
-                <TreeView aria-label="Folders" items={toItems(folders)} selectionMode="single" value={target ? [target] : []}
+                <TreeView id="move-folders" aria-label="Folders" items={toItems(folders)} selectionMode="single" value={target ? [target] : []}
                   onValueChange={(v) => { setTarget(v[0] ?? ''); setMoveError(null); }} />
               </Field>
               <div className="flex flex-wrap gap-2">

@@ -98,3 +98,11 @@ describe('rendered again by its parent', () => {
     expect(tone(el('x'), 'ink').getAttribute('d')).not.toBe(d);
   });
 });
+
+describe('Illustration: Gemini, 26 December', () => {
+  test('AUD-001: named by its own aria-label or aria-labelledby, it is an image, not hidden; a blank label stays decorative', async () => {
+    await render(<><Illustration id="i-al" name="empty" aria-label="Empty box" /><span id="i-name">Empty box</span><Illustration id="i-by" name="empty" aria-labelledby="i-name" /><Illustration id="i-blank" name="empty" label="  " /></>);
+    const look = (id: string) => [el(id).getAttribute('role'), el(id).hasAttribute('aria-hidden')];
+    expect([look('i-al'), look('i-by'), look('i-blank')]).toEqual([['img', false], ['img', false], [null, true]]);
+  });
+});

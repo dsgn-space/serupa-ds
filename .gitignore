@@ -1,6 +1,7 @@
 node_modules
 dist/
 .test-tmp/
+.example-code/
 .test-tmp-*/
 .bench/
 .bench-test-*/

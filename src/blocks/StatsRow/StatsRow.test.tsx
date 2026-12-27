@@ -3,6 +3,8 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { StatsRow, type Stat } from './StatsRow';
+import { SerupaProvider } from '../../internal/provider';
+import { Link } from '../../components/Link/Link';
 
 const STATS: Stat[] = [
   { label: 'Revenue', value: '€48,200', change: { amount: '12%', direction: 'up' }, trend: [1, 2, 3] },
@@ -86,5 +88,11 @@ describe('Blocks/Stats row', () => {
     expect(screen.getByRole('list').elements()).toHaveLength(0);
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  // Site review 1804 SITE-001: the guide says to link a card to its report by wrapping the value in a Link.
+  test('a value can be a Link to its full report', async () => {
+    const screen = await render(<SerupaProvider locale="en-US"><StatsRow title="This month" stats={[{ label: 'Revenue', value: <Link href="/reports/revenue">€48,200</Link> }]} /></SerupaProvider>);
+    await expect.element(screen.getByRole('link', { name: '€48,200' })).toHaveAttribute('href', '/reports/revenue');
   });
 });

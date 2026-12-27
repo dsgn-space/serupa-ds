@@ -40,7 +40,7 @@ function KeyboardShortcutsRender({ ref, ...props }: KeyboardShortcutsProps & Rea
   const open = props.open != null ? props.open : own;
   const { onOpenChange } = props;
   const change = (next: boolean, details: OpenChangeDetails) => {
-    setOwn(next);
+    if (props.open == null) setOwn(next);   // held by the app, it asks; its own state doesn't follow, or it would open once let go
     if (onOpenChange) onOpenChange(next, details);
   };
   const help = props.helpKeys === false ? null : props.helpKeys && props.helpKeys.length ? props.helpKeys : ['?'];

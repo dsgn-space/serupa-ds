@@ -92,6 +92,13 @@ const Boundary = /* @__PURE__ */ (() => class Boundary extends React.Component<B
       const active = deepActive();
       if ((!active || active === document.body) && this.box.current) this.box.current.focus();
     }
+    // Try again, and the content broke again in the same render: the fallback is back, drawn anew, and focus fell to
+    // <body> with the one that went. It goes on the fallback, as after the first crash.
+    if (this.state.failed && was.failed && this.was) {
+      this.was = null;
+      const active = deepActive();
+      if ((!active || active === document.body) && this.box.current) this.box.current.focus();
+    }
     // Cleared from inside the fallback (Try again, a custom fallback's reset(), or resetKeys while focus was in it):
     // the fallback went with focus in it, which fell to <body>. Put it on the recovered content (FL1).
     if (!this.state.failed && was.failed && this.was) {

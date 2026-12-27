@@ -15,6 +15,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 // The same 75 minutes in each display.
+/** Short, long and narrow words for the same length of time. */
 export const Displays: Story = {
   render: () => (
     <dl className="grid gap-x-4 gap-y-1 m-0" style={{ gridTemplateColumns: 'auto 1fr' }}>
@@ -27,6 +28,7 @@ export const Displays: Story = {
 };
 
 // Media lengths as a clock, in a column: tabular digits keep them lined up.
+/** As a clock, for a video's length or a timer. */
 export const Digital: Story = {
   render: () => (
     <ul role="list" className="list-none p-0 m-0 grid gap-1 justify-items-end w-max">
@@ -36,11 +38,15 @@ export const Digital: Story = {
 };
 
 // A timesheet's week: hours keep counting past a day.
+/** Hours keep counting past a day, for a timesheet. */
 export const LargestHour: Story = { args: { value: 2310, unit: 'minute', largest: 'hour', display: 'long' } };
+/** `unit` says what the number counts. */
 export const Milliseconds: Story = { args: { value: 93_500, unit: 'millisecond' } };
+/** Zero still has its unit. */
 export const Zero: Story = { args: { value: 0, unit: 'minute' } };
 
 // Each display in Indonesian and Egyptian Arabic (its own digits).
+/** The words and digits follow the locale, here Indonesian and Egyptian Arabic. */
 export const Locales: Story = {
   render: () => (
     <div className="grid gap-2">
@@ -51,4 +57,5 @@ export const Locales: Story = {
 };
 
 // The stress story (G14): days to seconds in long words in a narrow column; it wraps only between units.
+/** Long words wrap in a narrow column. */
 export const LongWordsNarrow: Story = { args: { value: 2 * 86400 + 3 * 3600 + 4 * 60 + 5, display: 'long' }, render: (args) => <p className="m-0" style={{ inlineSize: 140 }}>Ran for <Duration {...args} /></p> };

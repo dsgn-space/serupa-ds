@@ -29,7 +29,7 @@ Drawn from the `Search` story.
 3. **Touches** (`.srp-illustration__yellow`): the small bright details, in yellow, red and green.
 4. **Shadow** (`.srp-illustration__shadow`): the checkerboard on the floor.
 
-## Usage
+## How to use
 
 - Pick the picture that matches the title: `empty` for nothing yet, `search` for no results, `error` for a failure, `offline` for no connection, `no-access` for a missing permission, `success` for done.
 - One per view. `md` (160px) suits a page, `sm` (80px) a side panel or a dialog, `lg` (240px) a full error page. The drawing is 80 dots wide, so another width stays sharp when it's a multiple of 80px.

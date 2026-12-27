@@ -213,7 +213,7 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the conversations loaded before you went offline. Sending needs a connection.</OfflineBanner>
           <PageHeader title="Messages" />
           <div className="pt-6">
-            {loadFailed ? <EmptyLoadFailed title="Couldn’t load your messages" onRetry={() => onRetry?.()} headingLevel={2} />
+            {loadFailed ? <EmptyLoadFailed title="Couldn’t load your messages" onRetry={onRetry} headingLevel={2} />
               : loading ? <Skeleton shape="text" lines={6} label="Loading conversations" />
               : !list.length ? <EmptyState icon="chat" title="No messages yet" headingLevel={2} description="When someone writes to you, the conversation shows here." />
               : wide ? <div className="grid grid-cols-3 gap-6">{rows}{thread ?? (

@@ -5,6 +5,8 @@ import { page, userEvent } from 'vitest/browser';
 import { css, settled } from '../../../tools/test/vitest/helpers';
 import { Fab } from './Fab';
 import { OfflineBanner } from '../OfflineBanner/OfflineBanner';
+import { BottomNav, BottomNavLink } from '../BottomNav/BottomNav';
+import { SerupaProvider } from '../../internal/provider';
 import { toast, Toaster } from '../Toast/Toast';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
@@ -246,5 +248,30 @@ describe('Fab: Gemini, 25 December, AUD-002', () => {
     try {
       await expect.poll(() => [size('g-sm'), size('g-md')], { timeout: 3000 }).toEqual([[40, 40], [56, 56]]);
     } finally { window.scrollTo(0, 0); }
+  });
+});
+
+describe('Fab: over a BottomNav', () => {
+  test('at 320px, a bottom-end FAB above a BottomNav keeps room for both, so a link scrolled into view at the bottom is clear of it', async () => {
+    await page.viewport(320, 480);
+    try {
+      const links = []; for (let i = 0; i < 40; i++) links.push(<a key={i} href={'#o' + i} id={'o' + i} style={{ display: 'block', padding: '10px' }}>Order {i + 1}</a>);
+      await render(<SerupaProvider locale="en-US">
+        <div>{links}</div>
+        <Fab id="navfab" icon="add" label="Create" />
+        <BottomNav aria-label="Main">
+          <BottomNavLink href="#home" icon="home" current>Home</BottomNavLink>
+          <BottomNavLink href="#tasks" icon="check">Tasks</BottomNavLink>
+        </BottomNav>
+      </SerupaProvider>);
+      const fab = el('navfab').getBoundingClientRect();
+      expect(parseFloat(css(document.documentElement).scrollPaddingBottom)).toBeGreaterThanOrEqual(window.innerHeight - fab.top);
+      const link = el('o29');
+      link.focus();
+      link.scrollIntoView({ block: 'end' });
+      expect(link.getBoundingClientRect().bottom).toBeLessThanOrEqual(fab.top);
+    } finally {
+      await page.viewport(800, 600);
+    }
   });
 });

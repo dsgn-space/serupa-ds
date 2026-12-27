@@ -33,7 +33,7 @@ Drawn from the `Playground` story.
 1. **Band** (`.srp-page-section`): the full-width `<section>`, with its tone, its spacing above and below, and its divider.
 2. **Inner box** (`.srp-page-section__inner`): the Container inside the band, which keeps the content to `size` and lays it out with `gap`.
 
-## Usage
+## How to use
 
 - Alternate `tone="plain"` and `tone="muted"` down a long page, so each band reads as its own. Add `divider` between two plain bands.
 - Use `spacing="lg"` for the hero, `md` (the default) for the bands below it, and `sm` for a short one, such as a row of logos.

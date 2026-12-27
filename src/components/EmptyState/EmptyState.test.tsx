@@ -53,7 +53,7 @@ describe('EmptyState', () => {
   test('an <h3> title (text-base, semibold), a <p> description (text-sm, at most 384px), then the actions, stacked 16px apart', async () => {
     await render(<Projects />);
     const t = part('edef', 'title')!, d = part('edef', 'description')!;
-    expect([t.tagName, css(t).fontSize, css(t).fontWeight, d.tagName, css(d).fontSize, css(part('edef', 'text')).maxWidth]).toEqual(['H3', '16px', '600', 'P', '14px', '384px']);
+    expect([t.tagName, css(t).fontSize, css(t).fontWeight, d.tagName, css(d).fontSize, css(part('edef', 'text')).maxWidth]).toEqual(['H3', '16px', '600', 'P', '14px', 'min(100%, 384px)']);   // never wider than its box, either
     expect(part('edef', 'actions')!.querySelectorAll('button').length).toBe(2);
     const top = ['icon', 'title', 'description', 'actions'].map((n) => rect(part('edef', n)!).top);
     expect(top[0]! < top[1]! && top[1]! < top[2]! && top[2]! < top[3]!).toBe(true);
@@ -203,5 +203,20 @@ describe('EmptyState: Gemini, 25 December (the kind of SaveStatus BUG-017)', () 
     await render(<><EmptyState id="g-e" title="Nothing here" description="" /><EmptyState id="g-f" title="Nothing here" description={false} /><EmptyState id="g-g" title="Nothing here" /></>);
     const count = (id: string) => el(id).querySelectorAll('*').length;
     expect([count('g-e'), count('g-f')]).toEqual([count('g-g'), count('g-g')]);
+  });
+});
+
+describe('EmptyState: the same suggestion twice', () => {
+  test('is offered once, with no warning from React', async () => {
+    const errors: unknown[] = [];
+    const was = console.error;
+    console.error = (...args: unknown[]) => { errors.push(args[0]); };
+    try {
+      const screen = await render(<SerupaProvider locale="en-US"><EmptyState title="No results for “mras”" suggestions={['mars', 'mars']} onSuggestion={() => {}} /></SerupaProvider>);
+      expect(screen.getByRole('button', { name: 'mars' }).elements()).toHaveLength(1);
+      expect(errors.filter((e) => String(e).includes('same key'))).toEqual([]);
+    } finally {
+      console.error = was;
+    }
   });
 });

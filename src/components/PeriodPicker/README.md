@@ -38,7 +38,7 @@ Drawn from the `Months` story.
 3. **Header** (`.srp-period-picker__header`): the year, or the twelve years shown, between the arrows to the page before and after.
 4. **Period** (`.srp-period-picker__period`): one month, quarter or year in the grid. The chosen one is filled with `accent`, the current one is `fg-accent` text in semibold, and ones outside `min` and `max` are faded and struck through.
 
-## Usage
+## How to use
 
 - Pick the `unit` the data is kept in. People can't choose half a quarter, so don't offer months when the report only exists by quarter.
 - Set `min` and `max` to the periods that have data: no period before the account was opened, none in the future for a statement.
@@ -46,12 +46,7 @@ Drawn from the `Months` story.
 - Months are named in the locale ("November 2026", "Dezember 2025", "Agustus 2025") and years in its digits. A quarter's short name comes from the labels: "Q4" in English, "K4" in Indonesian.
 - Years page twelve at a time, from a year that divides by 12 (2016 to 2027, 2028 to 2039), so the same year is always in the same place.
 
-### Do and don't
-
-- **Do:** Keep it to the periods that have data: a statement from the month the account opened to this one. (`DoBoundToData`)
-- **Don't:** Offer every month: people pick a month with no statement, or one still to come, and get an empty page. (`DontOpenEnded`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -64,12 +59,17 @@ Drawn from the `Months` story.
 | Read-only | `fill-secondary` background; it doesn't open |
 | Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; it doesn't open |
 
+### Do and don't
+
+- **Do:** Keep it to the periods that have data: a statement from the month the account opened to this one. (`DoBoundToData`)
+- **Don't:** Offer every month: people pick a month with no statement, or one still to come, and get an empty page. (`DontOpenEnded`)
+
 ## Accessibility
 
 - **Role and name:** the button is a `combobox` with `aria-haspopup="dialog"` and `aria-expanded`, named by a Field, a `<label>` or `aria-label`, and it reads the chosen period in words. The popup is a `dialog`; its grid is named by the year over it, which is announced when it changes. Each period is a button named in full ("February 2025", "Q1 2025"), the chosen one's cell is `aria-selected`, the current one is `aria-current="date"`, and ones outside `min` and `max` are `aria-disabled`.
 - **Long values:** a period or placeholder that doesn't fit (a long month name in a narrow field) ends in an ellipsis and shows whole on hover and on the button's keyboard focus ([TruncatedText](../TruncatedText/README.md)); the button reads all of it.
 - **Keyboard:** see the table. Focus moves into the grid when it opens, onto the chosen period (else the current one), and back to the button when it closes. In right-to-left text the left and right arrows swap.
-- **Contrast:** text and placeholder keep 4.5:1 on `fill-quaternary`, the icon 3:1; periods and the year 4.5:1 on the popup, the chosen one on `accent` and the current one in `fg-accent`, in every theme (`PeriodPicker.test.tsx`). The resting border is soft on purpose (`border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
+- **Contrast:** text keeps 4.5:1 on `fill-quaternary`, and the placeholder (`fg-tertiary`, a step back from a value as in Input) and the icon 3:1; periods and the year 4.5:1 on the popup, the chosen one on `accent` and the current one in `fg-accent`, in every theme (`PeriodPicker.test.tsx`). The resting border is soft on purpose (`border`: about 1.5:1 in light, 1.4:1 to 1.9:1 in dark), under the 3:1 WCAG 1.4.11 asks of a control's edge: a deliberate design exception. The label above the field, its fill in dark, the stronger border on hover and the 3:1 focus ring mark it, and more contrast (`data-contrast="more"` or the system setting) brings back a 3:1+ border.
 - **What's still yours:** a name for it (Field, `<label>` or `aria-label`), and the error text when a required period is missing.
 
 ### Keyboard
@@ -107,6 +107,8 @@ Keys stop at `min` and `max`.
 | `disabled` | boolean | `false` | It can't open, and the form doesn't get its value |
 | `readOnly` | boolean | `false` | Shows the period but can't open: focusable and read out (`aria-readonly`), and the form still gets its value, unlike `disabled` |
 
+It leaves out `onChange` and `type` of the `<button>` it renders. A change comes through `onValueChange` instead. It takes no `children`.
+
 `ref`, `id`, `aria-*` and other props go to the `<button>`; `className` and `style` go to the wrapper (`data-component="period-picker"`, `data-state`, `data-unit`), full width by default.
 
 ## Component tokens
@@ -130,8 +132,8 @@ Each is an optional override: set it on the page, a container or one PeriodPicke
 | `--period-picker-focus-ring` | `fg-accent` | The focus ring, on the button and on a period. |
 | `--period-picker-panel-bg` | `bg-raised` | The popup's background. |
 | `--period-picker-panel-border` | `separator` | The popup's outline. |
-| `--period-picker-period-bg-hover` | `fill-secondary` | A period under the pointer, as in Calendar: a step lighter than the panel in dark, before pressed. |
-| `--period-picker-period-bg-pressed` | `fill` | A period while pressed. |
+| `--period-picker-period-bg-hover` | `fill-secondary` | A period under the pointer, as in Calendar: a step lighter than the panel in dark. |
+| `--period-picker-period-bg-pressed` | `fill-secondary` | Removed in 22.0.0: a held period keeps its fill. While it lasts, a color set here still shows under a press. |
 | `--period-picker-current` | `fg-accent` | This month, quarter or year (4.5:1 on panel-bg). |
 | `--period-picker-bg-selected` | `accent` | The chosen period's fill. |
 | `--period-picker-text-selected` | `fg-on-accent` | The chosen period's text (4.5:1 on selected-bg). |

@@ -27,7 +27,7 @@ import { Icon, Button, IconButton } from '@diki-stwn/serupa-ds';
 - A photo, a screenshot or any other picture: use [Image](../Image/README.md) instead.
 - A person's or team's picture: use [Avatar](../Avatar/README.md) instead.
 
-## Usage
+## How to use
 
 Find icons in the Material Symbols catalog (Rounded style) at fonts.google.com/icons. Names are lowercase with underscores (`arrow_forward`, `more_vert`); the import for a name is the same words in PascalCase (`ArrowForward`, `MoreVert`; a name starting with a digit gets `Icon` in front: `Icon10k`).
 

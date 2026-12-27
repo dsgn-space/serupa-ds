@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, report, done } from './lib.mjs';
 
-const REQUIRED = ['When to use', 'When not to use', 'Usage', 'Accessibility', 'Props', 'Component tokens'];
+const REQUIRED = ['When to use', 'When not to use', 'How to use', 'Accessibility', 'Props', 'Component tokens'];
 const DIR = path.join(PROJECT, 'src', 'components');
 const COMPONENTS = new Set(fs.readdirSync(DIR).map((n) => n.toLowerCase()));
 const R = [];
@@ -49,12 +49,28 @@ for (const name of fs.readdirSync(DIR).sort()) {
   t(`${name}: the guide says what the keyboard does`, ok, why);
   // A keys table sits under its own "### Keyboard" heading, where readers and the page's contents find it, not inside a bullet.
   if (table) t(`${name}: the keys table sits under "### Keyboard"`, /^### Keyboard\b[\s\S]*^\| Key \|/m.test(a11y), 'put "### Keyboard" over the | Key | Does | table, after the Accessibility bullets, and take the table out of the list');
+  // ...and nowhere else: a "### Keyboard" or a keys table under Props (Timeline's was) is missed by a reader looking
+  // under Accessibility, where every other guide has it (Gemini's site review, 25 December).
+  const outside = md.replace(/^## Accessibility\s*$[\s\S]*?(?=^## )/m, '').replace(/^```[\s\S]*?^```/gm, '');
+  t(`${name}: "### Keyboard" and the keys table are only under Accessibility`, !/^### Keyboard\b|^\s*\| Key \|/m.test(outside), 'move them under ## Accessibility, after its bullets');
+  // A table ends at a blank line: a sentence right under its last row is read as one more row of one cell
+  // (FormattedNumber's note under Props was, Gemini's site review, 25 December).
+  const glued = md.replace(/^```[\s\S]*?^```/gm, '').split('\n').map((l, i, a) => (/^\|/.test(l) && a[i + 1] && /^[^|\s<]/.test(a[i + 1]) ? a[i + 1] : null)).filter(Boolean);
+  t(`${name}: every table ends with a blank line`, !glued.length, `put a blank line before: ${glued.map((l) => l.slice(0, 60)).join(' | ')}`);
+  // Every component's page has the same sections, so people find the same thing in the same place. What a picture shows
+  // (variants, sizes, states, motion) is said beside its example, whose note is the comment above the story.
+  const extra = [...md.matchAll(/^## (.+?)\s*$/gm)].map((m) => m[1]).filter((h) => !REQUIRED.includes(h) && h !== 'Anatomy');
+  t(`${name}: only the sections every guide has`, !extra.length, `${extra.join(', ')}: make it a "### " part of How to use, or a note on its example`);
+  const storySource = fs.readFileSync(path.join(DIR, name, `${name}.stories.tsx`), 'utf8');
+  const exported = [...storySource.matchAll(/^export const (\w+)[^\n]*/gm)];
+  const bare = exported.filter((m, i) => i > 0 && !/^(Do|Dont)[A-Z]/.test(m[1]) && !/'!autodocs'/.test(storySource.slice(m.index, exported[i + 1]?.index)) && !/\*\/\s*$/.test(storySource.slice(0, m.index))).map((m) => m[1]);
+  t(`${name}: each example has a note`, !bare.length, `${bare.join(', ')}: say what it shows in a /** comment */ above it`);
   // Do and don't (docs/doDont.tsx): each Do followed by its Don't, and every story they name exported from the stories file.
   const dd = (md.split(/^### Do and don't\s*$/m)[1] || '').split(/^##+ /m)[0];
   if (dd) {
-    // It closes Usage: the rules of thumb sit beside the other advice on when and how to use it, in every guide alike.
+    // It closes "How to use": the rules of thumb sit beside the other advice on when and how to use it, in every guide alike.
     const under = [...md.split(/^### Do and don't\s*$/m)[0].matchAll(/^## (.+?)\s*$/gm)].pop()?.[1];
-    t(`${name}: Do and don't sits under Usage`, under === 'Usage', `it's under "${under}": move "### Do and don't" to the end of "## Usage"`);
+    t(`${name}: Do and don't sits under How to use`, under === 'How to use', `it's under "${under}": move "### Do and don't" to the end of "## How to use"`);
     const items = [...dd.matchAll(/^- \*\*(Do|Don't):\*\* .+? \(`(\w+)`\)\s*$/gm)].map((m) => ({ kind: m[1], story: m[2] }));
     const bullets = (dd.match(/^- /gm) || []).length;
     const paired = items.length > 0 && items.length === bullets && items.length % 2 === 0 && items.every((it, i) => it.kind === (i % 2 ? "Don't" : 'Do'));

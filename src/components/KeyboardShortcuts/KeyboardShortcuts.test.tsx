@@ -280,3 +280,17 @@ describe('useShortcut: Gemini, 25 December, AUD-001', () => {
     expect(log).toEqual(['button', 'n', 'link', 'space']);
   });
 });
+
+describe('KeyboardShortcuts: held shut by the app', () => {
+  test('? asks to open without opening, and the list stays shut when the app lets go of open', async () => {
+    const onOpenChange = vi.fn();
+    const list = (open: boolean | undefined) => <SerupaProvider locale="en-US"><KeyboardShortcuts open={open} onOpenChange={onOpenChange} shortcuts={[{ keys: ['mod', 'K'], description: 'Search' }]} /></SerupaProvider>;
+    const screen = await render(list(false));
+    await userEvent.keyboard('?');
+    expect(onOpenChange).toHaveBeenCalledWith(true, { reason: 'trigger' });
+    const shown = () => [...document.querySelectorAll('dialog')].filter((d) => d.open).length;
+    expect(shown()).toBe(0);
+    await screen.rerender(list(undefined));
+    expect(shown()).toBe(0);
+  });
+});

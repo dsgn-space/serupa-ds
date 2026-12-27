@@ -45,7 +45,7 @@ Drawn from the `PageSize` story.
 5. **Gap** (`.srp-pagination__ellipsis`): stands for the pages not shown.
 6. **Page size** (`.srp-pagination__page-size`): how many items a page holds.
 
-## Usage
+## How to use
 
 - Put it under the list or table it pages through.
 - When pages have URLs, pass `getHref` so every page is a link; clicks still call `onPageChange`. They go through your router's link set with `configure({ link })`, or `linkAs`.
@@ -103,6 +103,8 @@ An arrow that takes you to the first or last page turns disabled, so focus moves
 | `pageSizeOptions` | number[] | none | The page sizes to offer in an "Items per page" select after the summary. Needs `pageSize` |
 | `onPageSizeChange` | (pageSize, details: { page }) => void | none | Called with the size picked, and details: `page` is the page that keeps the first item shown in view |
 | `jump` | boolean | `false` | A "Go to page" number field after the pages, for long lists: Enter goes to the page typed (one out of range goes to the nearest end), and the page is said, since focus stays in the field. With `getHref` and no `onPageChange`, it follows that page's link. Not shown for one page |
+
+It leaves out `onChange` of the element it renders. A change comes through `onPageChange` instead.
 
 `className`, `style`, `ref` and everything else go to the `<nav>`, which has `data-component="pagination"`.
 

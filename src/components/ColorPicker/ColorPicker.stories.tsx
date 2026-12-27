@@ -25,6 +25,7 @@ export const Sizes: Story = {
     {(['sm', 'md', 'lg'] as const).map((s) => <ColorPicker key={s} {...args} aria-label={'Label color, ' + s} size={s} />)}
   </div>,
 };
+/** Warns when text in the picked color would be hard to read. */
 export const ContrastCheck: Story = {
   name: 'Contrast check',
   render: function Render() {
@@ -38,20 +39,25 @@ export const ContrastCheck: Story = {
     </div>;
   },
 };
+/** Only the colors you offer, with no field for others. */
 export const SwatchesOnly: Story = { name: 'Swatches only', args: { custom: false, size: 'sm' } };
 /** 44px swatches and a large hex field, beside large fields and buttons or on a touch screen. */
 export const Large: Story = { args: { size: 'lg' } };
 
+/** Text that's longer than there's room for. */
 export const LongLabels: Story = {
   args: { swatches: [{ value: '#1d4ed8', label: 'Deep ocean blue for headings' }, { value: '#047857', label: 'Forest green for success' }, { value: '#b91c1c', label: 'Signal red for errors' }] },
   render: (args) => <div className="w-40"><ColorPicker {...args} /></div>,
 };
 
+/** The red edge goes with an error message from Field. */
 export const Invalid: Story = {
   args: { 'aria-label': undefined, defaultValue: undefined },
   render: (args) => <Field label="Label color" error="Choose a color for the label." required><ColorPicker {...args} /></Field>,
 };
+/** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { args: { readOnly: true } };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

@@ -33,6 +33,8 @@ export const quickArrival = 250;
 /** Holding a NumberInput step button: the wait before it repeats, then the time between steps. */
 export const holdDelay = 400;
 export const holdRepeat = 50;
+/** A finger held still this long on a ContextMenu's target opens the menu, as long as the system's own long press. */
+export const holdTime = 500;
 /** After a Splitter drag ends, the click the browser sends after it is swallowed for this long. */
 export const clickAfterDrag = 500;
 /** Toast: the same message again within this long counts as a repeat, not a new toast. */

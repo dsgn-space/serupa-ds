@@ -42,7 +42,7 @@ Drawn from the `Open` story.
 2. **Menu name** (`.srp-menubar__item`): opens its menu; pressed while it's open.
 3. **Menu** (`.srp-menu`): the menu it opens, a [Menu](../Menu/README.md).
 
-## Usage
+## How to use
 
 - Name the bar (`aria-label`, "Editor"), so screen readers say which menu bar it is.
 - Keep to the names people know, in the usual order: File, Edit, View, then your own, then Help. Use one word each where you can.

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { color, fillOf, press, settled, tinted } from '../../tools/test/vitest/helpers';
+import { color, fillOf, placeholderColor, press, settled, tinted } from '../../tools/test/vitest/helpers';
 import { BottomNav, BottomNavLink } from '../components/BottomNav/BottomNav';
 import { Calendar } from '../components/Calendar/Calendar';
 import { CascadeSelect } from '../components/CascadeSelect/CascadeSelect';
@@ -34,7 +34,7 @@ const CHOSEN: Record<string, { ui: React.ReactElement; at: string; on?: string; 
   List: { ui: <List aria-label="People"><ListItem href="#a" title="Ada" selected /></List>, at: '.srp-list__item' },
   Table: { ui: <Table aria-label="People"><TableBody><TableRow href="#a" selected><TableCell>Ada</TableCell></TableRow></TableBody></Table>, at: 'tbody tr' },
   TagGroup: { ui: <TagGroup aria-label="Topics" items={[{ id: 'a', label: 'Design' }]} selectionMode="multiple" defaultSelected={['a']} />, at: '.srp-tag-group__tag' },
-  'Calendar preset': { ui: <Calendar aria-label="Day" presets defaultValue={new Date()} />, at: '.srp-calendar__preset[aria-pressed="true"]' },
+  'Calendar preset': { ui: <Calendar aria-label="Day" presets defaultValue={new Date()} />, at: '.srp-calendar__preset[aria-pressed="true"]', held: 2 },   // a held shortcut keeps the fill it has
   'Checkbox card': { ui: <CheckboxGroup name="c" variant="card" aria-label="Extras" defaultValue={['a']}><Checkbox value="a">Wrap</Checkbox></CheckboxGroup>, at: '.srp-checkbox--card' },
   'Radio card': { ui: <RadioGroup name="r" variant="card" aria-label="Plan" defaultValue="a"><Radio value="a">Basic</Radio></RadioGroup>, at: '.srp-radio--card' },
   ToggleButton: { ui: <ToggleButton defaultPressed>Bold</ToggleButton>, at: '.srp-toggle-button', held: 2 },   // no held fill: it turns off at once
@@ -87,15 +87,15 @@ test('every placeholder is fg-tertiary, in an input or a button that opens a lis
     <InlineEdit label="Title" placeholder="Add a title" />
     <CommandPalette defaultOpen commands={[{ id: 'a', label: 'Open' }]} />
   </>);
-  const text = (s: string, pseudo?: string) => getComputedStyle(q(s), pseudo).color;
+  const text = (s: string) => getComputedStyle(q(s)).color;
   const seen = {
-    Input: text('.srp-input input, input.srp-input__field', '::placeholder'),
-    DateField: text('.srp-date-field input', '::placeholder'),
+    Input: placeholderColor(q('.srp-input input, input.srp-input__field')),
+    DateField: placeholderColor(q('.srp-date-field input')),
     Select: text('.srp-select__field'),
     CascadeSelect: text('.srp-cascade-select__value'),
     PeriodPicker: text('.srp-period-picker__value'),
     InlineEdit: text('.srp-inline-edit__text--placeholder'),
-    CommandPalette: text('.srp-command-palette__field', '::placeholder'),
+    CommandPalette: placeholderColor(q('.srp-command-palette__field')),
   };
   const tertiary = color('var(--fg-tertiary)');
   expect(seen).toEqual(Object.fromEntries(Object.keys(seen).map((k) => [k, tertiary])));

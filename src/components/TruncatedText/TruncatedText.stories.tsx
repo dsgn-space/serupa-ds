@@ -59,6 +59,7 @@ export const Placement: Story = {
 };
 
 // The stress story (G14): one long word, in a narrow column.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { lines: 2, children: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung and a label long enough to wrap twice in a narrow column' },
   decorators: [(Story) => box(160, <Story />)],

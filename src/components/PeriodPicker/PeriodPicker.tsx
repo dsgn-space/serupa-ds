@@ -108,7 +108,7 @@ function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttr
   const sized = useControlSize(props.size);
   const size = (sized === 'sm' || sized === 'lg' ? sized : 'md');
   const invalid = isInvalid(props.invalid, props['aria-invalid']);
-  const disabled = !!props.disabled, readOnly = !!props.readOnly && !disabled;
+  const disabled = !!props.disabled, readOnly = !disabled && (!!props.readOnly || props['aria-readonly'] === true || props['aria-readonly'] === 'true');
   const [chosen, setOwn, controlled] = useControllable<string | number | null>(props.value, periodIndex(props.defaultValue, unit), 'PeriodPicker', 'value');
   const value = controlled ? periodIndex(chosen as string | null, unit) : (chosen as number | null);
   // Year 0000 is the first a value can be written as (four digits), so the grid stops there with no min (or an earlier one).
@@ -118,7 +118,7 @@ function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttr
 
   const hydrated = React.useSyncExternalStore(never, yes, no);
   const now = new Date(), current = now.getFullYear() * PER[unit] + Math.floor(now.getMonth() / (12 / PER[unit]));
-  const [open, setOpenState] = useOpenState(props.open, props.defaultOpen, props.onOpenChange, 'PeriodPicker', !!props.disabled || !!props.readOnly);
+  const [open, setOpenState] = useOpenState(props.open, props.defaultOpen, props.onOpenChange, 'PeriodPicker', disabled || readOnly);
   // The period in focus, kept within min..max when they change while the popup is open.
   const [held, setFocus] = React.useState<number>(() => clamp(value ?? current));
   // The chosen period and the one in focus are numbers in the unit: when the unit changes, they're turned into it,

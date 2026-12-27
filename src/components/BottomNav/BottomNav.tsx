@@ -65,7 +65,7 @@ function BottomNavLinkBaseRender({ ref, ...props }: BottomNavLinkProps & React.R
   const rest = omit(props, { current: 1, as: 1, className: 1, icon: 1, children: 1, badge: 1 });
   // The badge sits in the icon's pill, which is hidden from screen readers with the icon. aria-describedby reads a
   // copy of it after the link, outside anything hidden, so the Badge's own hiding holds: "120", not "99+ 120".
-  const badgeId = React.useId(), badge = props.badge != null && props.badge !== false;
+  const badgeId = React.useId(), badge = props.badge != null && props.badge !== false && props.badge !== '';   // "" is no badge, as elsewhere
   if (badge) rest['aria-describedby'] = cn(rest['aria-describedby'], badgeId);
   const Tag = props.as || config.link;
   return <><Tag {...rest} ref={ref} aria-current={props.current ? 'page' : undefined}

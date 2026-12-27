@@ -109,7 +109,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is your progress as it was when the page loaded. Lessons need a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Your courses', href: '#courses' }, { label: title }]} title={title} description={description} />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the course" onRetry={() => onRetry?.()} headingLevel={2} /></div>
+          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the course" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the course" /></Card> : (<>
           <div className="flex flex-col gap-6 pt-6">
             <p className="m-0 flex flex-wrap items-center gap-2 text-fg-secondary">

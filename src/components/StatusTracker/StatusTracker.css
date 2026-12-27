@@ -1,8 +1,9 @@
 /* ---------------------------------------------------------------
    StatusTracker: a row of bars, one a day, filling the width (each at least 2px, 2px apart), 32px tall, 2px corners.
-   Up is a solid success bar; degraded a warning bar striped across; down a danger bar half as tall, sitting on the
-   base line; no data a light fill. While a day is shown, by pointer or keyboard, the other bars fade; a day with no
-   data darkens instead (lightens in dark mode). The focused bar takes a 1px ring. Under it a caption line (the day in words, or nothing), the summary, and a legend with the same four shapes.
+   Every bar is a plain fill as tall as the strip: success for up, warning for degraded, danger for down, a light fill
+   for no data. Where color can't tell them apart (forced colors) or more contrast is asked for, degraded is striped
+   and down half as tall, sitting on the base line. While a day is shown, by pointer or keyboard, the other bars fade; a day with no
+   data darkens instead (lightens in dark mode). The focused bar takes a 1px ring. Under it a caption line (the day in words, or nothing), the summary, and a legend with the same four bars.
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-status-tracker { --srp-st-h: var(--status-tracker-height, var(--spacing-8)); display: flex; flex-direction: column; gap: var(--spacing-1); min-inline-size: var(--spacing-0); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--status-tracker-text, var(--fg)); }
@@ -10,18 +11,14 @@
    thinner than elsewhere and tight against the bar, since the bars stand only 2px apart: 1px, and 2px with more contrast. */
 .srp-status-tracker__days { --srp-st-ring: calc(var(--focus-ring-width) - var(--border-width-1)); display: flex; align-items: flex-end; gap: var(--status-tracker-gap, var(--spacing-0\.5)); block-size: calc(var(--srp-st-h) + var(--srp-st-ring) + var(--srp-st-ring)); margin: var(--spacing-0); padding: var(--srp-st-ring); list-style: none; overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; scrollbar-width: thin; }
 .srp-status-tracker__day, .srp-status-tracker__swatch { box-sizing: border-box; border-radius: var(--status-tracker-radius, var(--rounded-xs)); background: var(--srp-st-fill); }
-.srp-status-tracker__day { flex: auto; min-inline-size: var(--spacing-0\.5); block-size: var(--sizing-full); cursor: default; outline: none; transition: opacity var(--motion-hover) var(--ease-move), background-color var(--motion-hover) var(--ease-move); }
+.srp-status-tracker__day { flex: auto; min-inline-size: var(--spacing-0\.5); block-size: var(--sizing-full); cursor: default; outline: none; }   /* no transition: the fade keeps up with a pointer run along the strip */
 .srp-status-tracker__day:focus-visible { position: relative; z-index: var(--z-10); outline: var(--srp-st-ring) solid var(--status-tracker-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
 /* The day shown in the caption stands out by the rest fading, not by an edge of its own. One with no data is too light
    to stand out that way, so it steps up its own fill and the others stay as they are. */
 .srp-status-tracker__days[data-fade] > .srp-status-tracker__day:not([data-shown]) { opacity: var(--status-tracker-fade, 0.3); }
-@media (prefers-reduced-motion: reduce) { .srp-status-tracker__day { transition: none; } }
 .srp-status-tracker [data-state="up"] { --srp-st-fill: var(--status-tracker-up, var(--success)); }
-.srp-status-tracker [data-state="degraded"] { --srp-st-fill: repeating-linear-gradient(135deg, var(--status-tracker-degraded, var(--warning)) 0 var(--spacing-1), transparent var(--spacing-1) var(--spacing-1\.5)); }
-.srp-status-tracker__day[data-state="degraded"], .srp-status-tracker__key[data-state="degraded"] .srp-status-tracker__swatch { border: var(--border-width-1) solid var(--status-tracker-degraded, var(--warning)); }
+.srp-status-tracker [data-state="degraded"] { --srp-st-fill: var(--status-tracker-degraded, var(--warning)); }
 .srp-status-tracker [data-state="down"] { --srp-st-fill: var(--status-tracker-down, var(--danger)); }
-/* Half the strip's height, whatever --status-tracker-height is: the shape that says "down". */
-.srp-status-tracker__day[data-state="down"] { block-size: var(--sizing-1-2); }
 .srp-status-tracker [data-state="none"] { --srp-st-fill: var(--status-tracker-none, var(--fill)); }   /* a fill, as Switch's track: an outline vanished on a thin bar */
 .srp-status-tracker__day[data-state="none"][data-shown] { --srp-st-fill: var(--status-tracker-none-shown, var(--fg-tertiary)); }
 .srp-status-tracker__caption { min-block-size: var(--text-sm--line-height); overflow-wrap: anywhere; color: var(--status-tracker-text, var(--fg)); }
@@ -29,7 +26,13 @@
 .srp-status-tracker__legend { display: flex; flex-wrap: wrap; gap: var(--spacing-1) var(--spacing-4); margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; color: var(--status-tracker-muted, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
 .srp-status-tracker__key { display: inline-flex; align-items: center; gap: var(--spacing-1\.5); }
 .srp-status-tracker__swatch { inline-size: var(--spacing-2); block-size: var(--spacing-3); }
-.srp-status-tracker__key[data-state="down"] .srp-status-tracker__swatch { block-size: var(--spacing-1\.5); align-self: flex-end; margin-block-end: var(--spacing-0\.5); }
+/* More contrast, or the system's own colors: a shape for each state as well. */
+@media (prefers-contrast: more), (forced-colors: active) {
+  .srp-status-tracker__day[data-state="down"] { block-size: var(--sizing-1-2); }
+  .srp-status-tracker__key[data-state="down"] .srp-status-tracker__swatch { block-size: var(--spacing-1\.5); align-self: flex-end; margin-block-end: var(--spacing-0\.5); }
+  .srp-status-tracker [data-state="degraded"] { --srp-st-fill: repeating-linear-gradient(135deg, var(--status-tracker-degraded, var(--warning)) 0 var(--spacing-1), transparent var(--spacing-1) var(--spacing-1\.5)); }
+  .srp-status-tracker__day[data-state="degraded"], .srp-status-tracker__key[data-state="degraded"] .srp-status-tracker__swatch { border: var(--border-width-1) solid var(--status-tracker-degraded, var(--warning)); }
+}
 @media (forced-colors: active) {
   .srp-status-tracker__day, .srp-status-tracker__swatch { forced-color-adjust: none; border: var(--border-width-1) solid CanvasText; }
   .srp-status-tracker [data-state="up"], .srp-status-tracker [data-state="down"] { --srp-st-fill: CanvasText; }

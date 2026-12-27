@@ -38,7 +38,7 @@ Drawn from the `Large` story.
 4. **Author** (`.srp-quote__author`): who said it.
 5. **Source** (`.srp-quote__source`): their role and company, or where it's from.
 
-## Usage
+## How to use
 
 - Quote people word for word. Cut with "…" rather than rewording, and get their permission to show their name and picture.
 - Keep testimonials short: two or three sentences read; a paragraph gets skipped.

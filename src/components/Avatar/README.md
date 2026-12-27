@@ -35,7 +35,7 @@ Drawn from the `Status` story.
 2. **Picture** (`.srp-avatar__img`): the person's photo; initials or an icon take its place when there is none.
 3. **Status** (`.srp-avatar__status`): the presence dot: online, busy, away or offline, also given in words to screen readers.
 
-## Usage
+## How to use
 
 - Pass `name` even when there's a `src`: it gives the accessible name, and the initials if the picture fails to load.
 - Next to the written name, pass `alt=""` so screen readers don't read it twice.

@@ -19,6 +19,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** A tone for done, nearly full, and at its limit. */
 export const Tones: Story = {
   render: () => <div className="flex flex-col gap-4">
     <Progress value={45} label="Uploading" showValue />
@@ -27,6 +28,7 @@ export const Tones: Story = {
     <Progress tone="danger" value={100} label="Quota reached" showValue />
   </div>,
 };
+/** A ring, for a small place. */
 export const Circle: Story = {
   render: () => <div className="flex items-center gap-4">
     <Progress variant="circle" size="sm" value={30} aria-label="Storage used" />
@@ -35,6 +37,7 @@ export const Circle: Story = {
     <Progress variant="circle" aria-label="Loading" />
   </div>,
 };
+/** Without a value, the bar moves until the work is done. */
 export const Indeterminate: Story = { args: { value: undefined, label: 'Preparing your export', showValue: false } };
 /** announceComplete says "Upload: complete" when the value reaches max; press Start to watch it fill. */
 export const AnnounceComplete: Story = {
@@ -57,6 +60,7 @@ export const AnnounceComplete: Story = {
   },
 };
 
+/** Text that's longer than there's room for. */
 export const LongLabel: Story = {
   args: { label: 'Uploading quarterly-report-Donaudampfschifffahrtsgesellschaftskapitänskajüte-final-v2.pdf' },
   decorators: [(Story) => <div style={{ width: 200 }}><Story /></div>],

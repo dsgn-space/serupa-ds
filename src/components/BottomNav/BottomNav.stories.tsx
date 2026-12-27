@@ -42,7 +42,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** Four destinations, Inbox current. */
+/** Four destinations, Inbox current. Set `current` on the link for the page that's showing. */
 export const Default: Story = {};
 /** A bottom Toaster sits above the bar, not under it. */
 export const WithToast: Story = {
@@ -64,6 +64,7 @@ export const WithBadges: Story = {
   ),
 };
 // The stress story (G14): five links with long labels; each label cuts with an ellipsis in its own column.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => (
     <>

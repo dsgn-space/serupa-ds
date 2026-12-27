@@ -30,7 +30,7 @@ import { Grid, Card } from '@diki-stwn/serupa-ds';
 - Data in rows and columns that people compare: use [Table](../Table/README.md) instead.
 - Setting the page's width and side padding: use [Container](../Container/README.md) instead.
 
-## Usage
+## How to use
 
 - Prefer `columns="auto"` with a `minColumnWidth` that suits the content, so the grid fits any screen. A fixed number of columns stays the same on a phone.
 - To cap the columns ("never more than three"), give `columns` a number and a `minColumnWidth`: the grid shows that many on a wide screen and fewer as they would get narrower than `minColumnWidth`, with no breakpoints.

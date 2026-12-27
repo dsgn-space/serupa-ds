@@ -16,7 +16,7 @@ import { IconTile } from "@diki-stwn/serupa-ds";
 ## When to use
 
 - At the start of a Card's header, a settings row or a feature list, beside the title that says what it is.
-- At the top of an EmptyState, as a quieter mark than an Illustration.
+- At the top of an [EmptyState](../EmptyState/README.md), as a quieter mark than an Illustration.
 
 ## When not to use
 
@@ -32,7 +32,7 @@ Drawn from the `InACard` story.
 1. **Tile** (`.srp-icon-tile`): the tinted square, in the tone's fill.
 2. **Icon** (`.srp-icon-tile__icon`): centered, in the tone's color.
 
-## Usage
+## How to use
 
 - Pick the `tone` for what the row is about, not for decoration: `neutral` (default) for most things, `primary` for your product's own features, and a status (`success`, `warning`, `danger`, `info`) only when the row is about that state, such as a trial ending.
 - `size`: `sm` (32px) beside one line of text, `md` (40px, default) beside a title and a line, `lg` (48px) and `xl` (64px) for an empty state or a feature list.
@@ -86,9 +86,3 @@ Each is an optional override: set it on the page, a container or one tile. The l
 | `--icon-tile-radius-sm` | `radius-control` | The corners at size sm (6px). |
 | `--icon-tile-radius-xl` | `radius-container` | The corners at size xl (12px). |
 <!-- token-table:end -->
-
-## Related
-
-- [Avatar](../Avatar/README.md): a person's picture or initials.
-- [Icon](../Icon/README.md): the icon on its own.
-- [EmptyState](../EmptyState/README.md): often starts with an IconTile.

@@ -183,3 +183,30 @@ describe('AuthCard: Gemini, 24 December, AUD-002', () => {
     expect(document.querySelector('section [role="status"]')?.textContent || '').toBe('');
   });
 });
+
+describe('AuthCard: a double press checks once, and an answer after it has gone does nothing', () => {
+  test('two quick presses of Sign in call check once, and two of Verify call verify once', async () => {
+    let answerCheck!: (ok: boolean) => void;
+    const check = vi.fn(() => new Promise<boolean>((done) => { answerCheck = done; }));
+    const verify = vi.fn(() => new Promise<boolean>(() => {}));
+    await render(<AuthCard defaultEmail="ada@example.com" defaultPassword="secret" check={check} verify={verify} forgotHref="#" />);
+    const twice = (name: string) => { const b = page.getByRole('button', { name }).element() as HTMLButtonElement; b.click(); b.click(); };
+    twice('Sign in');
+    expect(check).toHaveBeenCalledTimes(1);
+    answerCheck(true);
+    await userEvent.fill(page.getByRole('textbox', { name: 'Code' }), '123456');
+    twice('Verify');
+    expect(verify).toHaveBeenCalledTimes(1);
+  });
+
+  test('a card gone before check answers neither signs in nor says anything', async () => {
+    let answerCheck!: (ok: boolean) => void;
+    const onSignedIn = vi.fn();
+    const screen = await render(<AuthCard defaultEmail="ada@example.com" defaultPassword="secret" check={() => new Promise<boolean>((done) => { answerCheck = done; })} onSignedIn={onSignedIn} forgotHref="#" />);
+    await userEvent.click(page.getByRole('button', { name: 'Sign in' }));
+    await screen.unmount();
+    answerCheck(true);
+    await new Promise((done) => setTimeout(done, 50));
+    expect(onSignedIn).not.toHaveBeenCalled();
+  });
+});

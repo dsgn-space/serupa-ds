@@ -20,21 +20,28 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** Three equal columns. */
 export const ThreeColumns: Story = { args: { columns: 3, gap: 6 } };
 
 // A number of columns per screen width: one on a phone, two from 640px, four from 1024px.
+/** One column on a phone, two on a tablet and four on a desktop. */
 export const PerScreenWidth: Story = { args: { columns: { base: 1, sm: 2, lg: 4 }, gap: { base: 2, md: 4 }, children: cells(8) } };
 
+/** As many columns as fit, each at least 10rem wide. */
 export const AutoFit: Story = { args: { minColumnWidth: '10rem', gap: 2, children: cells(9) } };
 
+/** As many columns as fit, and never more than three. */
 export const UpToThree: Story = { args: { columns: 3, minColumnWidth: '12rem', gap: 4 } };
 
+/** The items stretch to fill the row when there are few. */
 export const Fill: Story = { args: { fill: true, minColumnWidth: '12rem', gap: 4, children: cells(2) } };
 
+/** A real list, so screen readers say how many items it has. */
 export const AsList: Story = {
   render: () => <Grid as="ul" columns={2}>{['Invoices', 'Receipts', 'Contracts', 'Reports'].map((t) => <li key={t}><Box>{t}</Box></li>)}</Grid>,
 };
 
+/** Long words and many items, in a narrow space. */
 export const Overflow: Story = {
   args: { columns: 3, gap: 2, children: [<Box key="a" wrap>Donaudampfschifffahrtsgesellschaftskapitänskajüte</Box>, <Box key="b">A cell with a long sentence that wraps</Box>, <Box key="c">Short</Box>] },
   render: (args) => <div className="w-60"><Grid {...args} /></div>,

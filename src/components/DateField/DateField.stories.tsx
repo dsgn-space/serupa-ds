@@ -14,7 +14,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A date of birth, the date it's for: the Field's label names the three boxes, and the line under them says their order. Type a
+/** A date of birth, the date it's for: the Field's label names the three boxes, and its hint says their order. Type a
  *  day over 31 or a month over 12 and leave the boxes to see what it says. */
 export const Playground: Story = {
   args: { 'aria-label': undefined, order: 'dmy', autoComplete: 'bday', max: '2026-11-14' },
@@ -28,7 +28,7 @@ export const MonthNames: Story = {
 };
 
 
-/** In a Field: its label names the three boxes as a group, and its hint shows under the line with the order. */
+/** In a Field: its label names the three boxes as a group, and its hint takes the place of the DateField's own. */
 export const InField: Story = {
   render: () => (
     <Field label="Date of birth" hint="As it's written on your birth certificate">
@@ -91,6 +91,7 @@ export const Indonesian: Story = {
   ),
 };
 
+/** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {
   render: () => (
     <div className="grid gap-4">
@@ -101,10 +102,13 @@ export const Sizes: Story = {
   ),
 };
 
+/** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true, defaultValue: '1990-05-01' } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: '1990-05-01' } };
 
 // The stress story (G14): a long label and hint, and a column too narrow for the three boxes in a row.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: () => (
     <div style={{ maxWidth: 200 }}>
@@ -118,5 +122,5 @@ export const LongText: Story = {
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
 /** Do: the hint says where to find the date. */
 export const DoWhereHint: Story = { name: 'Do: say where to find the date', render: () => <Field label="Passport expiry date" hint="On the photo page, under your nationality"><DateField order="dmy" /></Field> };
-/** Don't: the order and an example in the hint, which the DateField already says. */
-export const DontRepeatExample: Story = { tags: ['!visual'], name: "Don't: repeat the example", render: () => <Field label="Date of birth" hint="Day, month, year. For example, 27 03 2007"><DateField order="dmy" /></Field> };
+/** Don't: a hint that says the label again, in the place of the order and example. */
+export const DontRepeatLabel: Story = { tags: ['!visual'], name: "Don't: say the label again", render: () => <Field label="Date of birth" hint="Enter your date of birth"><DateField order="dmy" /></Field> };

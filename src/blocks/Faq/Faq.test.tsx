@@ -122,3 +122,69 @@ describe('Blocks/FAQ', () => {
     expect(document.querySelector('section p[role="status"]')?.textContent).toMatch(/^[٠-٩]+ of [٠-٩]+ questions?$/);
   });
 });
+
+describe('Faq: Gemini, 26 December', () => {
+  // At 320px (WCAG 1.4.10), with the page's own margin off, and the root font doubled for 200% zoom: how wide the
+  // page is, and how far left anything starts.
+  const narrow = async (ui: React.ReactNode, zoom = false) => {
+    await page.viewport(320, 700);
+    const root = document.documentElement, was = [document.body.style.margin, root.style.fontSize] as const;
+    document.body.style.margin = '0';
+    if (zoom) root.style.fontSize = '200%';
+    try {
+      const screen = await render(ui);
+      await new Promise((r) => requestAnimationFrame(r));
+      const left = Math.min(0, ...[...screen.container.querySelectorAll('*')].map((e) => Math.round(e.getBoundingClientRect().left)));
+      const width = root.scrollWidth;
+      await screen.unmount();
+      return { width, left };
+    } finally { document.body.style.margin = was[0]; root.style.fontSize = was[1]; await page.viewport(900, 700); }
+  };
+
+  test('AUD-007: a long unbroken word in the contact slot wraps inside 320px', async () => {
+    const groups: FaqGroup[] = [{ id: 'billing', title: 'Billing', questions: [{ id: 'yearly', question: 'Can I pay yearly?', answer: 'Yes.' }] }];
+    expect((await narrow(<SerupaProvider locale="en-US"><Faq groups={groups} contact={<p>{'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'}</p>} /></SerupaProvider>)).width).toBe(320);
+  });
+
+  // Site review 1752 SITE-004: without contact there is no "Still stuck?" to ask, so the no-match text doesn't send people there.
+  test('nothing matches and there is no contact: the text says to try other words, not to ask', async () => {
+    await render(<SerupaProvider locale="en-US"><Faq groups={groups} defaultQuery="shipping" /></SerupaProvider>);
+    await expect.element(page.getByText('No questions match “shipping”. Try other words.')).toBeVisible();
+    expect(page.getByRole('region', { name: 'Still stuck?' }).elements()).toHaveLength(0);
+  });
+});
+
+describe('Faq: no questions, a search it opens on, and searching many', () => {
+  test('with no questions there is no "No questions match “”"', async () => {
+    const screen = await render(<SerupaProvider locale="en-US"><Faq groups={[]} /></SerupaProvider>);
+    expect(screen.container.textContent).not.toMatch(/No questions match/);
+  });
+
+  test('a page that opens on a search shows the search, even with six questions or fewer, so it can be cleared', async () => {
+    const few: FaqGroup[] = [{ id: 'g', questions: [
+      { id: 'ship', question: 'How long does shipping take?', answer: 'Three to five days.' },
+      { id: 'pay', question: 'Which cards do you take?', answer: 'Visa and Mastercard.' },
+      { id: 'return', question: 'Can I return an order?', answer: 'Within 30 days.' },
+    ] }];
+    await render(<SerupaProvider locale="en-US"><Faq groups={few} defaultQuery="cards" /></SerupaProvider>);
+    const box = page.getByRole('searchbox');
+    await expect.element(box).toHaveValue('cards');
+    expect(page.getByRole('button', { name: /shipping/ }).elements()).toHaveLength(0);
+    await userEvent.clear(box);
+    await expect.element(page.getByRole('button', { name: /shipping/ })).toBeVisible();
+  });
+
+  test('searching 50 questions folds each one once, not a letter at a time', async () => {
+    const many: FaqGroup[] = [{ id: 'g1', title: 'General', questions: Array.from({ length: 50 }, (_, i) => ({ id: `q-${i}`, question: `How do I configure workspace setting number ${i}?`, answer: `Open Settings and update workspace toggle number ${i}.` })) }];
+    await render(<SerupaProvider locale="en-US"><Faq groups={many} searchable /></SerupaProvider>);
+    const was = String.prototype.normalize;
+    let calls = 0;
+    String.prototype.normalize = function (this: string, form?: string) { if (form === 'NFKD') calls++; return was.call(this, form); };
+    try {
+      await userEvent.fill(page.getByRole('searchbox'), 'zzqxj');
+      expect(calls).toBeLessThanOrEqual(200);
+    } finally {
+      String.prototype.normalize = was;
+    }
+  });
+});

@@ -27,7 +27,7 @@ import { VisuallyHidden } from '@diki-stwn/serupa-ds';
 - A "Skip to content" link: use [SkipLink](../SkipLink/README.md), which also moves focus to the main content.
 - Hiding something from everyone, screen readers included: use the `hidden` attribute or `display: none` instead.
 
-## Usage
+## How to use
 
 - Keep it short and put it where it's read in context, such as right after the number it explains.
 - Pick the element with `as`: a heading level that fits the page's outline, or `div` around a block.

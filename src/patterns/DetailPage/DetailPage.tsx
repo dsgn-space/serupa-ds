@@ -158,7 +158,7 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
             <>
               <Link href="#projects">Back to projects</Link>
               <Heading level={1} className="sr-only">Project</Heading>
-              {loadFailed ? <EmptyLoadFailed title="Couldn’t load this project" onRetry={() => onRetry?.()} headingLevel={2} />
+              {loadFailed ? <EmptyLoadFailed title="Couldn’t load this project" onRetry={onRetry} headingLevel={2} />
                 : <Card><Skeleton shape="text" lines={4} label="Loading project" /></Card>}
             </>
           ) : deleted ? (

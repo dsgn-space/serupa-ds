@@ -46,7 +46,7 @@ Drawn from the `Multiple` story.
 5. **Selected item** (`.srp-tree-view__item--selected`): a node chosen now.
 6. **Group** (`.srp-tree-view__group`): the nodes under an open one, set in.
 
-## Usage
+## How to use
 
 - Pass `items`, each with a unique `id` and a `label`. An item with `children` opens and closes, even when its children are an empty array (a folder with nothing in it yet).
 - Closed items' children aren't in the page, so a large tree costs only the items in view.
@@ -117,6 +117,8 @@ The [WAI-ARIA tree pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/).
 | `onExpandedChange` | `(expanded: string[]) => void` | | Called when an item opens or closes. |
 | `invalid` | boolean | `false` | Sets `aria-invalid` on the tree. A Field with an `error` sets it for you. |
 | `aria-label` | string | | What the tree holds ("Files"). |
+
+It leaves out `onChange` of the `<ul>` it renders. A change comes through `onValueChange` instead.
 
 `className`, `style`, `ref` and other props go to the `<ul role="tree">`, which has `data-component="tree-view"`.
 

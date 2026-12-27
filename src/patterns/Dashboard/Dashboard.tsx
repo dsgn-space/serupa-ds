@@ -156,7 +156,7 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
 
           {loadFailed ? (
             <Card>
-              <EmptyLoadFailed title="Couldn’t load your dashboard" onRetry={() => onRetry?.()} headingLevel={2} />
+              <EmptyLoadFailed title="Couldn’t load your dashboard" onRetry={onRetry} headingLevel={2} />
             </Card>
           ) : firstRun ? (
             <Card>
@@ -227,7 +227,7 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
                 <Card>
                   <section aria-labelledby="dash-activity" className="flex flex-col gap-4">
                     <Heading level={2} size="lg" id="dash-activity">Activity</Heading>
-                    <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load the activity" description="The rest of the dashboard is up to date." onRetry={() => onRetry?.()} />
+                    <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load the activity" description="The rest of the dashboard is up to date." onRetry={onRetry} />
                   </section>
                 </Card>
               ) : <Card>

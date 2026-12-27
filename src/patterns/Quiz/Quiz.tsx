@@ -130,7 +130,7 @@ export function Quiz({ title = 'Accessible forms: check what you learned', quest
           <OfflineBanner online={online} placement="inline" className="mb-6">Your answers stay here. Checking them needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Accessible forms', href: '#course' }, { label: 'Quiz' }]} title={title}
             description={loading || loadFailed ? undefined : `${n(questions.length)} ${questions.length === 1 ? 'question' : 'questions'}, no time limit. Get ${n(pass)} right to pass; you can try as many times as you like. Questions marked * need an answer.`} />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the quiz" onRetry={() => onRetry?.()} headingLevel={2} /></div>
+          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the quiz" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the quiz" /></Card> : (
           <div className="flex flex-col gap-6 pt-6">
             {checked ? (

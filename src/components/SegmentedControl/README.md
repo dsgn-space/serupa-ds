@@ -41,7 +41,7 @@ Drawn from the `WithIcons` story.
 
 Once the script runs, the raised surface under the selected item is the **indicator** (`.srp-segmented__indicator`), its own element that slides to the new choice and that the `--segmented-control-indicator*` tokens style. Before that, in the page's first paint from the server, the selected item draws the surface itself, so style the surface through those tokens rather than on `.srp-segmented__item--selected`.
 
-## Usage
+## How to use
 
 - Keep labels to one or two words, so the segments stay short and even. Use nouns for what each one shows ("List", "Board"), not verbs.
 - Use words in every segment or icons in every segment, not a mix: segments with words beside icon-only ones look unequal and read unevenly.
@@ -94,6 +94,8 @@ Your `onKeyDown` runs before the control's own keys, so `e.preventDefault()` in 
 | `readOnly` | `boolean` | `false` | Focusable and read out, but the selection doesn't change; the value is still submitted. |
 | `name` | `string` | | Sends the value with a form, in a hidden input. |
 | `form` | `string` | | The id of a form it sits outside of: its hidden input submits, and resets, with that form. |
+
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onValueChange` instead.
 
 Name it with `aria-label` or `aria-labelledby`. `className`, `ref` and other props go to the root `<div>`. Its `focus()` and `autoFocus` move focus to the selected segment, or else the first one that isn't disabled, so a form library that focuses the first invalid field after a failed submit lands on it.
 

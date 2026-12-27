@@ -25,9 +25,8 @@ export function Themes() {
   return <Shell>
     <div className="site-index">
       <header className="site-title">
-        <p className="site-eyebrow">{say('Theming')}</p>
         <Heading level={1} className="site-h1">{say('Every theme, side by side')}</Heading>
-        <p className="site-lead">{say('The same components and the same markup in every panel. Only the brand color differs. Each theme meets WCAG 2.2 AA on its own, but for one accepted exception: the white label on a filled button in the bright brands (orange, amber, lime, green, emerald, teal, cyan, sky and pink) is under 4.5:1.')} <Link href="/foundations/contrast-matrix">{say('See every contrast ratio')}</Link></p>
+        <p className="site-p">{say('The same components and the same markup in every panel. Only the brand color differs. Each theme meets WCAG 2.2 AA on its own, but for one accepted exception: the white label on a filled button in the bright brands (orange, amber, lime, green, emerald, teal, cyan, sky and pink) is under 4.5:1.')} <Link href="/foundations/contrast-matrix">{say('See every contrast ratio')}</Link></p>
       </header>
       <div className="site-themes__axes">
         {SHARED.map((a) => <Field key={a.key} label={say(a.label)}>

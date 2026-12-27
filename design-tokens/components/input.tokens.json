@@ -205,7 +205,8 @@
       "rejected-color": {
         "$type": "color",
         "$value": "{color.fg-secondary}",
-        "$description": "The line under a DatePicker, DateRangePicker, TimePicker or NumberInput saying why typed text was put back.",
+        "$description": "The line that said why typed text was put back. Nothing draws it now.",
+        "$deprecated": "Removed in 22.0.0: a DatePicker, DateRangePicker, TimePicker or NumberInput puts the value back without a line under it.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--input-rejected-color"

@@ -17,8 +17,9 @@ const EnUS = ({ children }: { children: React.ReactNode }) => <SerupaProvider lo
 const dialog = () => document.querySelector('dialog') as HTMLDialogElement;
 const title = () => document.getElementById(dialog().getAttribute('aria-labelledby') || '')?.textContent;
 const described = () => document.getElementById(dialog().getAttribute('aria-describedby') || '')?.textContent;
-const prev = () => page.getByRole('button', { name: 'Previous image' });
-const next = () => page.getByRole('button', { name: 'Next image' });
+// The arrow that leads nowhere is hidden, so it's found by asking for hidden ones too.
+const prev = () => page.getByRole('button', { name: 'Previous image', includeHidden: true });
+const next = () => page.getByRole('button', { name: 'Next image', includeHidden: true });
 const said = (text: string) => expect.poll(() => document.querySelector('[data-srp-announcer]')?.textContent || '', { timeout: 3000 }).toContain(text);
 
 function Gallery(p: Partial<React.ComponentProps<typeof Lightbox>>) {
@@ -87,6 +88,18 @@ describe('Lightbox', () => {
     await userEvent.keyboard('{Enter}{Enter}');
     expect(title()).toBe('A red square');
     await expect.element(next()).toHaveFocus();
+  });
+
+  test('at either end the arrow that leads nowhere is gone, and the count stays where it was', async () => {
+    await render(<Gallery />, { wrapper: EnUS });
+    await userEvent.click(page.getByRole('button', { name: 'Open A red square' }));
+    const dir = (name: string) => css(page.getByRole('button', { name, includeHidden: true }).element()).visibility, x = () => Math.round(page.getByText(/^\d of \d$/).last().element().getBoundingClientRect().x);
+    const at = x();
+    expect([dir('Previous image'), dir('Next image')]).toEqual(['hidden', 'visible']);
+    await userEvent.keyboard('{ArrowRight}');
+    await expect.poll(() => [dir('Previous image'), dir('Next image'), x()]).toEqual(['visible', 'visible', at]);
+    await userEvent.keyboard('{End}');
+    await expect.poll(() => [dir('Previous image'), dir('Next image'), x()]).toEqual(['visible', 'hidden', at]);
   });
 
   test('loop goes from the last picture to the first, and back', async () => {
@@ -181,6 +194,17 @@ describe('Lightbox', () => {
     });
     await page.viewport(1000, 700);
     await screen.unmount();
+  });
+
+  test('at 200% text on a phone the picture and both arrows still fit the dialog', async () => {
+    await page.viewport(390, 844);
+    document.documentElement.style.fontSize = '200%';
+    try {
+      await render(<Lightbox items={PHOTOS} defaultOpen defaultIndex={1} />, { wrapper: EnUS });
+      const end = (role: 'button' | 'figure', name?: string) => page.getByRole(role, name ? { name } : {}).element().getBoundingClientRect().right;
+      // The close button stands at the dialog's inner edge.
+      await expect.poll(() => [end('button', 'Next image') <= end('button', 'Close') + 1, end('figure') <= end('button', 'Close') + 1]).toEqual([true, true]);
+    } finally { document.documentElement.style.fontSize = ''; await page.viewport(1000, 700); }
   });
 
   test('on a phone the arrows stay under the finger from one picture to the next, whatever their shapes', async () => {

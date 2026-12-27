@@ -44,7 +44,7 @@ function Gallery(args: React.ComponentProps<typeof Lightbox>) {
     </>
   );
 }
-/** A gallery: each thumbnail opens the Lightbox at its picture, and closing it puts focus back on that thumbnail. */
+/** A gallery: each thumbnail opens the Lightbox at its picture, and closing it puts focus back on that thumbnail. Give each picture alt text that says what it shows. */
 export const FromAGallery: Story = { name: 'From a gallery', args: { defaultOpen: false }, render: (args) => <Gallery {...args} /> };
 /** loop: after the last picture comes the first, so neither arrow is ever off. */
 export const Loop: Story = { args: { loop: true, defaultIndex: 3 } };
@@ -55,6 +55,7 @@ export const Tall: Story = { args: { defaultIndex: 2 } };
 /** A picture that fails to load: a broken-image icon on the stage, and the arrows still move on. */
 export const Failed: Story = { args: { items: [{ src: 'data:image/png;base64,broken', alt: 'A receipt from March', caption: 'Couldn’t load this picture.' }, ...photos] } };
 // The stress story (G14): long words, long labels, more items than fit; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { items: [{ ...photos[0]!, alt: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung and a title long enough to wrap twice', caption: 'A caption long enough to wrap onto a second and a third line in a narrow dialog, with Donaudampfschifffahrtsgesellschaftskapitän in it' }, ...photos] },
 };

@@ -37,7 +37,7 @@ Drawn from the `Default` story.
 3. **Change** (`.srp-stat-tile__change`): a [Badge](../Badge/README.md) that says "Up 12%" with an arrow, green or red by whether that is good news, and the period beside it.
 4. **Trend** (`.srp-stat-tile__trend`): a [Sparkline](../Sparkline/README.md) across the tile.
 
-## Usage
+## How to use
 
 - Format `value` and `change.amount` yourself, as the rest of the page shows numbers: a currency, a percent, a unit.
 - Say whether a change is good news with `change.good`. By default a rise is green and a fall red; a rise in costs or a fall in refunds turns that round.

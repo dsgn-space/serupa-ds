@@ -165,10 +165,9 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
   const live = React.useRef(shown);
   const setText = (t: string) => { live.current = t; setShownText(t); };
   const typing = React.useRef(false);
-  const [rejected, setRejected] = React.useState('');   // what was said about typed text put back, shown under the field
   // A new value from outside replaces the text that was put back, so what was said about it goes too.
   const [seen, setSeen] = React.useState(value);
-  if (value !== seen) { setSeen(value); if (rejected) setRejected(''); }
+  if (value !== seen) setSeen(value);
   // A new value, locale or format from outside rewrites the field, unless people are typing in it. After a step, a
   // blur or Enter it's rewritten from the value too (synced), so a controlled field whose parent kept its value, or
   // changed it, shows that value and not what was typed.
@@ -184,7 +183,6 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
   const [, rerender] = React.useState(0);
   useFormReset(name ? raw : el, () => {
     typing.current = false;
-    setRejected('');
     const v = controlled ? value : asShown(major(props.defaultValue));
     if (!controlled) setOwnValue(v);
     setText(show(v));
@@ -228,7 +226,6 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
     put(fit(origin + to * step));
   };
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setRejected('');
     setText(e.target.value); typing.current = true;
     const n = parse(e.target.value);   // a number out of range waits for blur, which clamps it
     if (n === null || (n !== undefined && (min === undefined || n >= min) && (max === undefined || n <= max))) commit(n);
@@ -244,7 +241,7 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
     const v = n == null ? null : fit(n === undefined ? (value ?? 0) : n);
     const out = n === undefined ? value : v;
     put(out);
-    if (n === undefined) reject(text, 'unreadable', onInvalidInput, sds.labels.inputNotAccepted, setRejected);
+    if (n === undefined) reject(text, 'unreadable', onInvalidInput, sds.labels.inputNotAccepted);
     else if (n != null && outside(n) && onInvalidInput) onInvalidInput(text.trim(), 'range');
     if (rest.onBlur) rest.onBlur(e);
   };
@@ -265,7 +262,7 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
       const n = finished(text);
       if (n != null) { put(fit(n)); if (outside(n) && onInvalidInput) onInvalidInput(text.trim(), 'range'); return; }
       // Text that isn't a number is put back, as on blur, and the form isn't sent with the old value under it.
-      if (n === undefined) { put(value); reject(text, 'unreadable', onInvalidInput, sds.labels.inputNotAccepted, setRejected); e.preventDefault(); }
+      if (n === undefined) { put(value); reject(text, 'unreadable', onInvalidInput, sds.labels.inputNotAccepted); e.preventDefault(); }
       return;
     }
     else return;
@@ -324,7 +321,7 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
         lang={rest.lang ?? lang} type="text" inputMode={rest.inputMode || (places > 0 || (min !== undefined && min < 0) || min === undefined ? 'decimal' : 'numeric')}
         role="spinbutton" aria-valuenow={now ?? undefined} aria-valuetext={formatOptions && now != null ? show(now) : undefined} aria-valuemin={min} aria-valuemax={max}
         autoComplete={rest.autoComplete || 'off'} className="srp-input__field" value={text}
-        aria-describedby={cn(rest['aria-describedby'], affix.ids, rejected && niId + '-rejected') || undefined}
+        aria-describedby={cn(rest['aria-describedby'], affix.ids) || undefined}
         onChange={onChange} onBlur={onBlur} onKeyDown={onKeyDown} onFocus={rest.onFocus} />
       {affix.suffix}
       {name ? <input type="hidden" ref={raw} name={name} form={rest.form} disabled={rest.disabled} value={value == null ? '' : String(out(value))} /> : null}
@@ -341,8 +338,6 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
         </span>
       ) : null}
     </span>
-      {/* Why typed text was put back (GR232): until the text changes; said out loud already, and read with the field. */}
-      {rejected && <span id={niId + '-rejected'} className="srp-input-rejected">{rejected}</span>}
     </>
   );
 }

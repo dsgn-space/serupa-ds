@@ -105,7 +105,7 @@ export function Article({ title = 'Projects now open on what’s due this week',
                 <Heading level={1} size="3xl" id="article-title" className="text-balance">{title}</Heading>
                 {summary ? <p className="m-0 text-lg text-fg-secondary">{summary}</p> : null}
                 <div className="flex items-center gap-3">
-                  <Avatar name={author.name} src={author.avatar} />
+                  <Avatar name={author.name} src={author.avatar} alt="" />
                   <div className="flex flex-col text-sm">
                     <span className="font-medium">{author.href ? (
                       <HoverCard trigger={<Link href={author.href}>{author.name}</Link>}>

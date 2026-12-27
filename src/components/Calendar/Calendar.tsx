@@ -59,7 +59,7 @@ export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   previousLabel?: string | undefined;
   /** The next month button's name. Default: "Next month". */
   nextLabel?: string | undefined;
-  /** Shortcuts in a list beside the days, after them in reading order: true for "Today", "Tomorrow" and "In a week",
+  /** Shortcuts in a list at the start of the days, before them in reading order: true for "Today", "Tomorrow" and "In a week",
       or your own. Picking one picks its day and shows its month. One whose day can't be picked is disabled. */
   presets?: boolean | DatePreset[] | undefined;
   /** The month title's heading level, 2 (default) to 6, to fit the page's outline where the calendar sits inline. */
@@ -350,6 +350,7 @@ function CalendarRender({ ref, ...props }: CalendarProps & React.RefAttributes<H
   };
   return (
     <div {...rest} ref={ref} className={cn('srp-calendar', presets && 'srp-calendar--presets', props.weekNumbers && 'srp-calendar--weeks', props.pairedNav && 'srp-calendar--paired-' + props.pairedNav, props.className)} data-component="calendar">
+      {presets ? <PresetList label={sds.labels.presets} items={presets} allowed={(d) => !disabled(d)} current={{ start: value, end: null }} onPick={(it) => { if (it.start) pick(it.start); }} /> : null}
       <div className="srp-calendar__header">
         {view === 'days' ? <IconButton icon={icons.ChevronLeft} className="srp-calendar__nav srp-calendar__nav--prev" label={props.previousLabel || sds.labels.previousMonth} size="sm" variant="ghost" hideTitle
           disabled={!!min && compare(addDays(month, -1), min) < 0} onClick={(e) => { handover(e.currentTarget, otherNav(nextNav, 'next')); showMonth(cal.add(month, -1)); }} ref={prevNav} />
@@ -379,7 +380,6 @@ function CalendarRender({ ref, ...props }: CalendarProps & React.RefAttributes<H
             locale={locale} cal={cal} isDateDisabled={props.isDateDisabled} isDateSelected={props.isDateSelected} dayLabel={props.dayLabel} dayClassName={props.dayClassName} hideOutside={!!props.hideOutside} hover={!!props.onDayHover} on={on} week={props.weekNumbers ? sds.labels.week : null} />
         </tbody>
       </table>
-      {presets ? <PresetList label={sds.labels.presets} items={presets} allowed={(d) => !disabled(d)} current={{ start: value, end: null }} onPick={(it) => { if (it.start) pick(it.start); }} /> : null}
     </div>
   );
 }

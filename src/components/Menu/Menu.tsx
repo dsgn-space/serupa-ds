@@ -15,7 +15,7 @@ import { named } from '../../internal/component';
 import { isComposing } from '../../internal/ime';
 import * as icons from '../../material/builtin';
 import type { OpenChangeDetails, OpenChangeReason } from '../../internal/openChange';
-import { submenuIntent } from '../../internal/timing';
+import { holdTime, submenuIntent } from '../../internal/timing';
 import { activeIn } from '../../internal/root';
 import { shortcutShown, useApple } from '../../internal/keys';
 import { isRtl } from '../../internal/position';
@@ -231,6 +231,9 @@ export interface ContextMenuProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   /** Styles on the menu panel. */
   style?: React.CSSProperties | undefined;
 }
+// A finger held for the menu may drift this far, in px: further, it's scrolling.
+const holdSlop = 10;
+type Hold = { stop: () => void; sent: boolean };
 const OWN_CONTEXT = { target: 1, children: 1, 'aria-label': 1, open: 1, onOpenChange: 1, disabled: 1, className: 1, style: 1, onKeyDown: 1 } as const;
 
 function ContextMenuRender({ ref, ...props }: ContextMenuProps & React.RefAttributes<HTMLDivElement>) {
@@ -283,6 +286,33 @@ function ContextMenuRender({ ref, ...props }: ContextMenuProps & React.RefAttrib
   const onMenuKey = (e: React.KeyboardEvent<HTMLDivElement>) => { if (props.onKeyDown) props.onKeyDown(e); if (!e.defaultPrevented) keys(e); };
   const panelRef = useMergedRef(ref, undefined, menuRef);
 
+  // A long press on an iPhone or iPad: Safari sends no contextmenu for one, as Chrome on Android does. A finger held
+  // still for holdTime sends the target one, which then opens the menu as any other does (an inner ContextMenu's or the
+  // app's own preventDefault stops it there too). A field keeps the press: it's how text is chosen in it.
+  const hold = React.useRef<Hold | null>(null);
+  React.useEffect(() => () => { if (hold.current) hold.current.stop(); }, []);
+  const holdDown = (e: React.PointerEvent<HTMLElement>) => {
+    if (hold.current) hold.current.stop();
+    if (e.pointerType !== 'touch' || !e.isPrimary || e.defaultPrevented || props.disabled) return;
+    const on = e.nativeEvent.composedPath()[0] as Element, x = e.clientX, y = e.clientY;
+    if (on.closest('input, select, textarea, [contenteditable]')) return;
+    const moved = (m: PointerEvent) => { if (Math.hypot(m.clientX - x, m.clientY - y) > holdSlop) stop(); };
+    const timer = window.setTimeout(() => {
+      press.sent = true;
+      on.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y }));
+    }, holdTime);
+    const stop = () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('pointermove', moved, true);
+      document.removeEventListener('pointerup', stop, true);
+      document.removeEventListener('pointercancel', stop, true);
+    };
+    const press: Hold = hold.current = { stop: stop, sent: false };
+    document.addEventListener('pointermove', moved, true);
+    document.addEventListener('pointerup', stop, true);
+    document.addEventListener('pointercancel', stop, true);   // the page began to scroll
+  };
+
   const child = oneElement<TriggerProps>(props.target, 'ContextMenu', 'target');
   useTriggerRef(targetRef, 'ContextMenu');
   const cp = child.props;
@@ -293,7 +323,16 @@ function ContextMenuRender({ ref, ...props }: ContextMenuProps & React.RefAttrib
   // React Compiler skips ContextMenu for the ref handed to cloneElement.
   const target = React.cloneElement(child, {
     ref: mergedRef2,
+    className: cn('srp-menu-target', cp.className),
+    onPointerDown: (e: React.PointerEvent<HTMLElement>) => { if (cp.onPointerDown) cp.onPointerDown(e); holdDown(e); },
+    // Lifting the finger that opened the menu isn't a tap on what it was held on.
+    onTouchEnd: (e: React.TouchEvent<HTMLElement>) => { if (cp.onTouchEnd) cp.onTouchEnd(e); if (hold.current && hold.current.sent && e.cancelable) e.preventDefault(); },
     onContextMenu: (e: React.MouseEvent<HTMLElement>) => {
+      const press = hold.current;
+      if (press && e.isTrusted) {
+        press.stop();   // the browser sends its own
+        if (press.sent) { e.preventDefault(); return; }
+      } else if (press && !press.sent) press.stop();   // an inner ContextMenu's was first
       if (cp.onContextMenu) cp.onContextMenu(e);
       if (e.defaultPrevented || props.disabled) return;
       e.preventDefault();
@@ -319,8 +358,8 @@ function ContextMenuRender({ ref, ...props }: ContextMenuProps & React.RefAttrib
   );
 }
 
-/* ContextMenu: a Menu opened from an area instead of a button, at the pointer on a right-click (or a long press,
-   which browsers turn into contextmenu) or at the focused element on Shift+F10 or the Menu key. Its items, keys,
+/* ContextMenu: a Menu opened from an area instead of a button, at the pointer on a right-click (or a long press)
+   or at the focused element on Shift+F10 or the Menu key. Its items, keys,
    top layer and closing are Menu's; when it closes after a choice or Escape, focus goes back to where it was. */
 /** A Menu that opens at the pointer on a right-click, or at the focused element on Shift+F10 or the Menu key. */
 export const ContextMenu = /* @__PURE__ */ named('ContextMenu', ContextMenuRender);

@@ -24,7 +24,7 @@ import { TruncatedText } from "@diki-stwn/serupa-ds";
 - A preview whose full text is a link away, with nothing to show on hover: [Text](../Text/README.md) with `lines`.
 - The label of a Button, a tab or a menu item: put a [Tooltip](../Tooltip/README.md) on the control, which already shows a cut label in full.
 
-## Usage
+## How to use
 
 - It is a block as wide as its container, so the container decides where it cuts: a grid column, a table cell with a width, a flex item (it can shrink below its text's width).
 - A grid column or flex item that holds it must be allowed to shrink below the text's width, or the whole text widens it: a `minmax(0, 1fr)` column, or `min-width: 0` on the flex item (`min-w-0`).

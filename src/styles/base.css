@@ -96,6 +96,10 @@
   outline-offset: var(--focus-ring-offset);
 }
 
+/* Given focus without a ring where focus() can't say so (Chrome 129: lastInput.ts), until the next key. Important
+   in this early layer wins over every component's ring, and the one drawn round what holds it (a slider's thumb). */
+:where([data-srp-quiet]:focus-visible, :has(> [data-srp-quiet]:focus-visible)) { outline-style: none !important; }
+
 /* Hidden means hidden, even on elements that set their own display. */
 :where([hidden]:not([hidden="until-found"])) { display: none !important; }
 /* hidden="until-found" (a kept Tab panel, a closed Accordion item) is hidden by content-visibility, as Chrome's and

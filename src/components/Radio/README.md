@@ -35,14 +35,14 @@ import { Radio, RadioGroup, Field } from '@diki-stwn/serupa-ds';
 
 ## Anatomy
 
-Drawn from the `Disabled` story.
+Drawn from the `Playground` story.
 
 1. **Circle** (`.srp-radio__control`): the ring that shows chosen or not, over the native radio button.
 2. **Dot** (`.srp-radio__dot`): fills the ring when it's chosen.
 3. **Label** (`.srp-radio__text`): what choosing it means; clicking it chooses it too.
 4. **Description** (`.srp-radio__description`): optional detail under the label.
 
-## Usage
+## How to use
 
 - Pick a default when one is safe, so the group never starts empty; leave it empty when the choice has to be deliberate.
 - Stack options; use a row only for short labels that fit on one line.
@@ -57,14 +57,7 @@ Drawn from the `Disabled` story.
 </Field>
 ```
 
-### Do and don't
-
-- **Do:** Cards when each option needs a line to choose by: a delivery time, a price, what a plan includes. (`DoCardsWithDetails`)
-- **Don't:** Cards for options that explain themselves, such as sizes: the borders add bulk and nothing to choose by, so a plain row reads faster. (`DontCardsForShortOptions`)
-- **Do:** Radios for two to about five options, all in view at once. (`DoFewOptions`)
-- **Don't:** A long column of radios, such as every province: people scroll and scan a list a Select or Combobox would search. (`DontLongList`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -77,6 +70,13 @@ Drawn from the `Disabled` story.
 | Read-only | Looks as it is, with a default cursor and no hover or press change |
 | Disabled | Neutral colors at full opacity: a `border` circle with a `fg-tertiary` dot when chosen, and a `fg-tertiary` label; `not-allowed` cursor; also inside a disabled fieldset (`Field group disabled`) |
 | Card | A `bg-raised` card with a 1px `border` edge and 16px padding, the label in `font-medium`; `border-strong` under the pointer; checked, an `accent-subtle` fill and a `fg-accent` border; disabled, a `border-subtle` border, with a `fill-secondary` fill when checked (the dot shows it too); the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
+
+### Do and don't
+
+- **Do:** Cards when each option needs a line to choose by: a delivery time, a price, what a plan includes. (`DoCardsWithDetails`)
+- **Don't:** Cards for options that explain themselves, such as sizes: the borders add bulk and nothing to choose by, so a plain row reads faster. (`DontCardsForShortOptions`)
+- **Do:** Radios for two to about five options, all in view at once. (`DoFewOptions`)
+- **Don't:** A long column of radios, such as every province: people scroll and scan a list a Select or Combobox would search. (`DontLongList`)
 
 ## Accessibility
 
@@ -114,6 +114,8 @@ Drawn from the `Disabled` story.
 | `disabled` | boolean | `false` | Disables every radio (and sets `aria-disabled` on the group) |
 | `required` | boolean | `false` | `aria-required` on the group, `required` on each radio |
 | `readOnly` | boolean | `false` | Focusable and read out (`aria-readonly` on the group), and the form still sends the choice, unlike `disabled`; arrows, Space and clicks don't change it, and `onValueChange` doesn't run |
+
+It leaves out `type` of the `<input>` it renders.
 
 Other props (`aria-label`, `aria-labelledby`, `className`…) and `ref` go to the `<div role="radiogroup">`, which has `data-component="radio-group"` and `data-orientation`.
 

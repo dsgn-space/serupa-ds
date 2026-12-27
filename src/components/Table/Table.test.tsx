@@ -991,6 +991,21 @@ describe('Table column tools (RU10)', () => {
       <TableBody><TableRow><TableCell id="first">Ada</TableCell><TableCell>a</TableCell><TableCell>b</TableCell><TableCell id="last">Edit</TableCell></TableRow></TableBody>
     </Table></div>;
   }
+  test('both pinned on a phone 320px wide, or a wider one with large text, the last column scrolls with the rest, so the ones between can be read', async () => {
+    const was = [innerWidth, innerHeight] as const;
+    await page.viewport(320, 640);
+    try {
+      await render(<div style={{ width: 280 }}><Table caption="Keys" layout="fixed" pinStart pinEnd style={{ width: 600 }}><TableHead><TableRow><TableHeaderCell>Name</TableHeaderCell><TableHeaderCell>Key</TableHeaderCell><TableHeaderCell>Action</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableCell>Bot</TableCell><TableCell>First key</TableCell><TableCell>Revoke</TableCell></TableRow></TableBody></Table></div>);
+      const frame = page.getByRole('cell', { name: 'Bot' }).element().closest<HTMLElement>('[data-component="table"]')!;
+      const last = () => page.getByRole('cell', { name: 'Revoke' }).element().getBoundingClientRect().right <= frame.getBoundingClientRect().right + 1;
+      expect(last()).toBe(false);
+      await page.viewport(390, 640);
+      expect(last()).toBe(true);
+      document.documentElement.style.fontSize = '200%';
+      expect(last()).toBe(false);
+    } finally { document.documentElement.style.fontSize = ''; await page.viewport(...was); }
+  });
+
   test('pinStart and pinEnd keep the first and last columns in view while the rest scroll sideways', async () => {
     const s = await render(<Wide />);
     const frame = el('tw').parentElement as HTMLElement;   // the scrolling frame around the <table>

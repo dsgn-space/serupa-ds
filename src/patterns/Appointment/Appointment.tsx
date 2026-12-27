@@ -193,7 +193,7 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
             description={`${formatNumber(service.minutes, locale)} minutes with ${service.with}`} />
 
           <div className="pt-6">
-            {loadFailed ? <EmptyLoadFailed title="Couldn’t load the times" onRetry={() => onRetry?.()} headingLevel={2} />
+            {loadFailed ? <EmptyLoadFailed title="Couldn’t load the times" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading times" /></Card>
               : !first && !booked ? <EmptyState icon="event_busy" title="No free times" headingLevel={2}
                   description={`${service.with} has no free times in the weeks ahead. New times open every Monday.`} />

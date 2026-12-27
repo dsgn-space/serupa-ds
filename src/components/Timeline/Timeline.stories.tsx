@@ -47,6 +47,7 @@ export const HorizontalStacked: Story = {
 /** From 768px up, events take turns on either side of a centered line. */
 export const Alternate: Story = { args: { align: 'alternate' } };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     children: <>

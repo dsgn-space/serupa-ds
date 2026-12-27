@@ -37,7 +37,7 @@ Drawn from the `Open` story.
 1. **Field** (`.srp-textarea`): a [Textarea](../Textarea/README.md), with every prop it takes.
 2. **List** (`.srp-mention-input__popup`): the people who match, under the line the caret is on. Each option shows an [Avatar](../Avatar/README.md), the name and its `description` line.
 
-## Usage
+## How to use
 
 - Say how it works under the field ("Type @ to mention someone."), in the Field's hint or the placeholder. Nothing else shows that "@" does something.
 - The text stays plain: a mention is "@" and the label, as people see it. Use `mentionsIn(text, options)` when the text is sent, to find who to notify: at each "@" it takes the longest whole name written there, so "@Ayu Lestari" is Ayu Lestari and not also an "Ayu". Labels should be unique, such as a full name, so a mention points to one person.

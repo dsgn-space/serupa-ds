@@ -17,6 +17,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** The same variants as Button. */
 export const Variants: Story = {
   render: () => <div className="flex gap-3 items-center">
     <IconButton icon="add" label="Add" variant="primary" />
@@ -28,6 +29,7 @@ export const Variants: Story = {
   </div>,
 };
 
+/** Three sizes, square or round. */
 export const SizesAndShapes: Story = {
   name: 'Sizes and shapes',
   render: () => <div className="flex gap-3 items-center">
@@ -40,6 +42,7 @@ export const SizesAndShapes: Story = {
   </div>,
 };
 
+/** Disabled and loading. */
 export const States: Story = {
   render: () => <div className="flex gap-3 items-center">
     <IconButton icon="edit" label="Edit" variant="secondary" />
@@ -51,6 +54,7 @@ export const States: Story = {
   </div>,
 };
 
+/** With `href`, it's a real link. */
 export const AsALink: Story = {
   name: 'As a link',
   render: () => <div className="flex gap-3 items-center">
@@ -59,6 +63,7 @@ export const AsALink: Story = {
   </div>,
 };
 
+/** Text that's longer than there's room for. */
 export const LongLabel: Story = {
   args: { label: 'Open the menu with every action for this project, including archive and delete' },
 };

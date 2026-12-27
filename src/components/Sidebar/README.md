@@ -50,7 +50,7 @@ Drawn from the `Playground` story.
 7. **Nested links** (`.srp-sidebar__list--nested`): the pages under a link, shown when it's open.
 8. **Footer** (`.srp-sidebar__footer`): the account or settings, at the bottom.
 
-## Usage
+## How to use
 
 It takes its parent's height and scrolls its items when they don't fit, so give the parent a height (a full-height flex row, as above).
 

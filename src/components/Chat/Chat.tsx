@@ -21,6 +21,7 @@ import * as icons from '../../material/builtin';
 import { en as ownWords } from './labels';
 import { useControllable } from '../../internal/controllable';
 import { useFormReset } from '../../internal/useFormReset';
+import { usePressOnce } from '../../internal/once';
 
 const words = /* @__PURE__ */ Object.assign({}, ownWords);
 
@@ -88,6 +89,8 @@ function ChatRender({ ref, ...props }: ChatProps & React.RefAttributes<HTMLDivEl
   // A load the reader asked for with "Load earlier messages": the first key when they pressed it.
   const asked = React.useRef<string | null>(null);
   const askedLoaded = React.useRef(false);   // loadingOlder has been on since the press
+  // A second press before the app shows it's loading, or before the older messages come, asks for nothing more.
+  const olderPress = usePressOnce(`${first} ${!!props.loadingOlder}`);
   const older = React.useRef<HTMLDivElement | null>(null);
   // When that load is done (earlier messages came in, or there are none left): if focus was on the button, it goes to
   // the conversation, which stays in view where the reader was. The button may be gone (no more to load), which would
@@ -145,7 +148,7 @@ function ChatRender({ ref, ...props }: ChatProps & React.RefAttributes<HTMLDivEl
       <div ref={scroller} className="srp-chat__log" role="log" {...SCROLL_STOP} aria-label={props['aria-label']} aria-labelledby={props['aria-labelledby']} onScroll={onScroll}>
         {props.hasOlder ? (
           <div className="srp-chat__older" ref={older}>
-            <Button variant="ghost" size="sm" loading={!!props.loadingOlder} onClick={() => { if (!props.loadingOlder && props.onLoadOlder) { asked.current = first; props.onLoadOlder(); } }}>
+            <Button variant="ghost" size="sm" loading={!!props.loadingOlder} onClick={() => { if (!props.loadingOlder && props.onLoadOlder && olderPress.take()) { asked.current = first; props.onLoadOlder(); } }}>
               {props.loadingOlder ? L.chatLoadingOlder : L.chatLoadOlder}
             </Button>
           </div>

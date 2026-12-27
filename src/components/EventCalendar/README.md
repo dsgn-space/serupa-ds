@@ -37,7 +37,7 @@ Drawn from the `Month` story.
 5. **Event** (`.srp-event-calendar__event`): a button with the event's time and title, and a bar of its tone at its start.
 6. **More** (`.srp-event-calendar__more`): "+N more", which opens the rest of the day's events.
 
-## Usage
+## How to use
 
 - Pass the events of the shown month (more is fine: the rest aren't drawn, and the days of the months before and after show only their dates). Use `onMonthChange` to load each month as people move.
 - `start` and `end` take a Date or an ISO string. A plain `"2025-03-12"` is that whole day, wherever the browser is. An event that runs over several days shows on each of them.
@@ -101,6 +101,8 @@ Drawn from the `Month` story.
 | `headingLevel` | `2`–`6` | `2` | The title's level. The agenda's days are one below. |
 | `onSlotSelect` | `(slot: { start, end, allDay }) => void` | | An empty time chosen for a new event: a press on a day's empty space, a drag down its hours, or Enter or Space on a day. A whole day has its midnight at both ends, as an all-day event does. |
 | `onEventMove` | `(event, change: { start, end, allDay }) => void` | | An event dragged, its end dragged, or moved with Shift and an arrow key. Given, events can move. Update `events` with the new times. |
+
+It leaves out `defaultValue` and `onChange` of the `<div>` it renders. A change comes through `onMonthChange` instead. It takes no `children`.
 
 `id`, `className`, `ref` and other props go to the outer `<div>`.
 

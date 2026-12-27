@@ -5,9 +5,6 @@
    .srp-input__field (the native <input>), .srp-input__count, .srp-input__icon--end. Every value goes through --input-* tokens.
    --------------------------------------------------------------- */
 @layer srp.components {
-/* Under DatePicker, DateRangePicker, TimePicker or NumberInput when typed text was put back (GR232): why, in the
-   hint's color and size, until the text changes. A block of its own after the field's box. */
-.srp-input-rejected { display: block; margin-block-start: var(--spacing-1); color: var(--input-rejected-color, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); overflow-wrap: anywhere; }
 .srp-input {
   --srp-input-h: var(--input-height-md, var(--control-height-md));
   --srp-input-px: var(--input-padding-x-md, var(--spacing-3));

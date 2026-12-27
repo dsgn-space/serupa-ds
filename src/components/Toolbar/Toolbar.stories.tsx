@@ -32,13 +32,14 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Sizes: the toolbar sets its controls' size, so sm, md and lg line up with the fields around it. */
+/** Sizes: the toolbar sets its controls' size, so sm, md and lg line up with the fields around it. Name the toolbar and each control that is only an icon. */
 export const Sizes: Story = {
   render: (args) => <div className="grid gap-4 justify-items-start">
     {(['sm', 'md', 'lg'] as const).map((s) => <Toolbar key={s} {...args} aria-label={'Text formatting, ' + s} size={s}>{Formatting()}</Toolbar>)}
   </div>,
 };
 
+/** Tools down the side of a canvas. */
 export const Vertical: Story = {
   args: { orientation: 'vertical', 'aria-label': 'Drawing tools', children: [
     <ToggleButton key="s" icon="arrow_selector_tool" aria-label="Select" defaultPressed />,
@@ -49,6 +50,7 @@ export const Vertical: Story = {
   ] },
 };
 
+/** Buttons for what's selected. */
 export const Actions: Story = {
   args: { 'aria-label': 'Selected files', children: [
     <Button key="d" variant="outline" startIcon="download">Download</Button>,
@@ -57,11 +59,13 @@ export const Actions: Story = {
   ] },
 };
 
+/** Long words and many items, in a narrow space. */
 export const Overflow: Story = {
   render: (args) => <div style={{ width: 200 }}><Toolbar {...args} /></div>,
 };
 
 // overflow: the row doesn't wrap; what has no room (lowest data-priority, then last) moves into More at the end.
+/** What doesn't fit moves into a menu at the end. Give the controls that must stay the highest `data-priority`. */
 export const MoreMenu: Story = {
   args: { overflow: true, 'aria-label': 'Text formatting', children: [
     <ButtonGroup key="f" aria-label="Style" data-priority={2}>

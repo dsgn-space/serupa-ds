@@ -30,7 +30,7 @@ Drawn from the `Default` story.
 1. **Main button** (`.srp-btn`): runs the main action (`onClick`) and shows its label.
 2. **Menu button** (`.srp-split-button__menu`): the arrow, named by `menuLabel`, which opens the menu.
 
-## Usage
+## How to use
 
 - Label the main button with the action itself ("Publish"), and the menu with what it holds ("More publish options").
 - Put the variations in the menu, not unrelated actions, and keep it short: three to five items.

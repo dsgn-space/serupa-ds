@@ -35,7 +35,7 @@ Drawn from the `Playground` story.
 5. **Selected day** (`.srp-calendar__day--selected`): the chosen date.
 6. **Day of another month** (`.srp-calendar__day--outside`): days before and after the month, to fill the weeks.
 
-## Usage
+## How to use
 
 - Put a heading or a line of text near it saying what the day is for ("Pick a delivery day"): the grid is named by its month title only.
 - Block days with `min`, `max` and `isDateDisabled` so people see them before they pick, rather than refusing a day afterwards.
@@ -44,20 +44,20 @@ Drawn from the `Playground` story.
 - Set `calendar` where people date things in another calendar: `"persian"` in Iran and Afghanistan, `"islamic-umalqura"` for Hijri dates in Saudi Arabia, `"buddhist"` in Thailand, `"japanese"` for era years. The grid then shows that calendar's months, with their own first and last days, and the title, the day names and the month and year grids follow it. Values stay `Date`s, and digits stay Latin. A locale's own calendar (`th`, `fa`, or a `-u-ca-` extension) isn't followed on its own: name it here.
 - The weekday headers use the locale's short names, or its one-letter names where the short name is the full word or two words (Arabic, Persian, Hebrew, Vietnamese), so they fit their 32px columns. Screen readers always hear the full name.
 
-### Do and don't
-
-- **Do:** Put a heading or a line of text near it that says what the day is for ("Pick a delivery day"). (`DoSayWhatFor`)
-- **Don't:** Show it on its own: the grid is named by its month only, so nobody knows what the day is for. (`DontUnexplained`)
-
-## Behavior
+### Behavior
 
 - Always six weeks tall, so the layout doesn't jump between months. Days of the months before and after are muted and can be picked.
 - Today is in `fg-accent` (its month and year in the pickers too), with `aria-current="date"`, in the same weight as the other days. The selected day is filled in `accent`. The weeks are 4px apart (`--calendar-row-gap`).
 - In a range (RangeCalendar, DateRangePicker), the days between the ends are one square band per week, and each end is rounded only on its outer side, where it joins the band.
-- With `presets`, a group of shortcut buttons named "Shortcuts" follows the days: beside them, or under them below 640px, where they wrap to the days' width. They look like outline toggles, and the one the value matches is pressed (`aria-pressed`): brand text and edge on the brand tint. They stay shortcuts, so pressing it again keeps the date, and one whose day can't be picked is disabled.
+- With `presets`, a group of shortcut buttons named "Shortcuts" comes before the days: at their start, or under them below 640px, where they wrap to the days' width. They look like outline toggles, and the one the value matches is pressed (`aria-pressed`): brand text and edge on the brand tint. They stay shortcuts, so pressing it again keeps the date, and one whose day can't be picked is disabled.
 - The heading ("March 2025") is a button: it opens the year's months, three by four, and their heading ("2025") opens twelve years. Pick a year for its months, and a month for its days: a date of birth in 1990 is four clicks from today. The previous and next buttons turn a year, or twelve years, there. Focus keeps its day of the month (the 17th in August to the 17th in the month picked). The months and years keep the days' size, so the calendar doesn't jump. Not in DateRangePicker's two months side by side, which turn together.
 - Today follows the clock: a calendar left open past midnight moves today to the new day without needing a re-render.
 - Today is the visitor's day, not the server's. A server-rendered page marks it once it hydrates, since the server's date can differ (a UTC server and a visitor in Jakarta before 7am). Until then, the Tab stop is on the value or on the month's first day. With no value and no `defaultMonth`, the month shown at first is today's on each side. Around a month's turn that differs between the server and the visitor: the page hydrates on the month the server drew (the title carries it as `data-month`), and the visitor's month shows right after, with no mismatch; `onMonthChange` is called with it. A controlled `month` is left as it is.
+
+### Do and don't
+
+- **Do:** Put a heading or a line of text near it that says what the day is for ("Pick a delivery day"). (`DoSayWhatFor`)
+- **Don't:** Show it on its own: the grid is named by its month only, so nobody knows what the day is for. (`DontUnexplained`)
 
 ## Accessibility
 
@@ -95,7 +95,7 @@ A month arrow that reaches the month holding `min` or `max` turns disabled, so f
 | `month` / `defaultMonth` | `Date` | the selected day's month, or today's | The month shown: any day in it. |
 | `onMonthChange` | `(month: Date) => void` | | Called with the first of the newly shown month. |
 | `min`, `max` | `Date \| string` | | Days outside can't be picked, and the month buttons stop there. A Date or `"yyyy-mm-dd"`. |
-| `presets` | `boolean \| DatePreset[]` | | Shortcuts in a list after the days: `true` for Today, Tomorrow and In a week, or your own `{ label, value }`. Picking one picks its day and shows its month. |
+| `presets` | `boolean \| DatePreset[]` | | Shortcuts in a list beside the days, at the start: `true` for Today, Tomorrow and In a week, or your own `{ label, value }`. Picking one picks its day and shows its month. |
 | `isDateDisabled` | `(date: Date) => boolean` | | Days to refuse, such as weekends or holidays. |
 | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `2` | The month title's heading level, to fit the page's outline where the calendar sits inline (under an `h2`, say 3). |
 | `locale` | `string` | the nearest `SerupaProvider`'s, else the browser's (en-US until a server-rendered page hydrates) | Month and weekday names, and the first day of the week. When it differs from the provider's, the month title and the grid carry `lang`, so screen readers read the names in that language; the nav buttons keep the page's. |
@@ -104,6 +104,8 @@ A month arrow that reaches the month holding `min` or `max` turns disabled, so f
 | `weekNumbers` | boolean | `false` | A narrow column of ISO 8601 week numbers before the days (the week holding each row's Thursday), for planning by week. Each number is its row's header, read as "Week 12" with the days; the days take its width off their share of a narrow screen. |
 | `autoFocus` | `boolean` | `false` | Focus the selected day (or today) when it appears. |
 | `previousLabel`, `nextLabel` | `string` | `"Previous month"`, `"Next month"` | The month buttons' names. |
+
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onValueChange` instead.
 
 `className`, `ref` and other props go to the outer `<div>`.
 
@@ -130,7 +132,7 @@ Each is an optional override: set it on the page, a container or one calendar. T
 | `--calendar-outside-color` | `fg-tertiary` | Days of the months before and after: 3:1 or more on surface, below 4.5:1 on purpose, so the month shown stands out. |
 | `--calendar-outside-color-hover` | `fg` | A day of the months before and after, under the pointer: full text, so it keeps 4.5:1 on the hover fill. |
 | `--calendar-day-bg-hover` | `fill-secondary` | A day or preset under the pointer, as Pagination's pages. |
-| `--calendar-day-bg-pressed` | `fill` | A day while it's pressed, one step past hover. |
+| `--calendar-day-bg-pressed` | `fill-secondary` | Removed in 22.0.0: a held day, month, heading or shortcut keeps its fill. While it lasts, a color set here still shows under a press. |
 | `--calendar-today-color` | `fg-accent` | Today's number (4.5:1 on surface). |
 | `--calendar-today-color-hover` | `fg` | Today's number under the pointer: full text, as fg-accent drops under 4.5:1 on the hover fill in dark. |
 | `--calendar-bg-selected` | `accent` | The selected day. |

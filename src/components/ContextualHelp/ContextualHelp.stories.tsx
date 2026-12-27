@@ -27,7 +27,7 @@ export const Playground: Story = {};
 export const Default: Story = { args: { defaultOpen: true } };
 /** variant="info": extra facts about a value. */
 export const Info: Story = { args: { variant: 'info', title: undefined, label: 'About the exchange rate', children: 'Rates update every hour from Bank Indonesia. The amount you pay is fixed when you confirm.', defaultOpen: true } };
-/** Beside a field's label, with a link to more. */
+/** Beside a field's label, with a link to more. Put nothing essential only in the panel. */
 export const InAField: Story = {
   render: () => (
     <div className="max-w-xs">
@@ -38,6 +38,7 @@ export const InAField: Story = {
   ),
 };
 // The stress story (G14): a long title and text in the narrow panel; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     defaultOpen: true,

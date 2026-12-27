@@ -41,7 +41,7 @@ Drawn from the `Playground` story.
 4. **Chevron** (`.srp-accordion__icon`): turns to show whether the section is open.
 5. **Panel** (`.srp-accordion__panel`): the section's content, shown when it's open.
 
-## Usage
+## How to use
 
 - Write titles that say what's inside, so people can pick one without opening the others.
 - Keep the default, `selectionMode="multiple"`, so people can have two sections open to compare them. Use `"single"` where only one should show at a time.
@@ -87,6 +87,8 @@ Drawn from the `Playground` story.
 | `variant` | `'plain'` \| `'card'` | `'plain'` | Lines between items, or a bordered, rounded frame |
 | `headingLevel` | `2`–`6` | `3` | The titles' heading level, to fit the page outline |
 | `showExpandAll` | boolean | `false` | With `multiple`: an Expand all / Collapse all button above the items |
+
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onValueChange` instead.
 
 `className`, `style`, `ref` and everything else go to the wrapper, which has `data-component="accordion"`.
 

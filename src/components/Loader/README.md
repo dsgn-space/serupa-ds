@@ -39,7 +39,7 @@ Drawn from the `Playground` story.
 2. **Track** (`.srp-loader__track`): the spinner's faint full circle.
 3. **Arc** (`.srp-loader__arc`): the part that turns; it stops under reduced motion and pulses instead.
 
-## Usage
+## How to use
 
 - Use a [Skeleton](../Skeleton/README.md) when you know the shape of what's loading, such as a list, a card or a profile; use the ring when you don't.
 - Show one ring per loading area, not one per row.
@@ -91,24 +91,24 @@ On a dark scrim, overlay, photo or video, which stay dark in every theme, use `t
 
 Don't use it on `bg-inverse`, which turns light in dark themes; there, leave the tone as `neutral` and it takes `fg-inverse` from its parent.
 
-### Do and don't
+### Behavior
 
-- **Do:** Show one ring for the area that's loading, with a specific label. (`DoOnePerArea`)
-- **Don't:** Put a ring on every row: the page spins in many places at once. (`DontOnePerRow`)
-
-## Behavior
-
-### Show-after delay
+#### Show-after delay
 
 By default a loader waits 300ms before it appears. Most requests finish sooner, so people never see a loader flash on and off. While it waits it keeps its space (nothing jumps when it appears), shows nothing, and isn't announced. If the content arrives first and you remove the loader, it never shows at all. Use `delay={0}` where the wait is certain to be long, or when the loader replaces something the person just clicked.
 
-### Minimum time
+#### Minimum time
 
 Once it shows, a loader stays at least 500ms. Without that, work ending at 320ms would show a spinner for 20ms, cut off in the middle of its fade-in, which reads as a glitch. For the minimum to work, keep the Loader mounted and pass `loading={false}` when the work ends, rather than removing it. It then stays until the 500ms are up, and renders nothing after that. If the work ends within the delay, it never shows.
 
 ```tsx
 <Loader loading={isFetching} />
 ```
+
+### Do and don't
+
+- **Do:** Show one ring for the area that's loading, with a specific label. (`DoOnePerArea`)
+- **Don't:** Put a ring on every row: the page spins in many places at once. (`DontOnePerRow`)
 
 ## Accessibility
 

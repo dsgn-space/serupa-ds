@@ -38,12 +38,18 @@ export const Cards: Story = {
     <Radio value="pickup" description="Collect from the Bandung store today" disabled>Pick up</Radio>
   </RadioGroup>,
 };
+/** The error turns every card's edge red. */
 export const CardsInvalid: Story = { args: { variant: 'card', invalid: true, defaultValue: undefined } };
+/** Short choices in a row. They wrap when there's no room. */
 export const Horizontal: Story = { args: { orientation: 'horizontal' } };
+/** The red edge goes with an error message from Field. */
 export const Invalid: Story = { args: { invalid: true, defaultValue: undefined } };
+/** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { args: { readOnly: true } };
 
+/** You keep the value in state, and can change it from outside. */
 export const Controlled: Story = {
   render: function ControlledDemo() {
     const [value, setValue] = React.useState<string>('email');
@@ -56,6 +62,7 @@ export const Controlled: Story = {
   },
 };
 
+/** Text that's longer than there's room for. */
 export const LongLabels: Story = {
   render: (args) => (
     <div className="w-60">

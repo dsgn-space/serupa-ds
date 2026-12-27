@@ -76,7 +76,7 @@ function main() {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   process.chdir(root);
   // From the doc comments themselves, as the build reads them: docs/generated/ is build output, and the Daily release's
-  // job checks out the source alone (14 Nov: "ENOENT … docs/generated/status.ts" on its first night).
+  // job checks out the source alone (14 Nov: "ENOENT …" on its first night).
   const betas = components(root).filter((n) => status(n, root) === 'beta');
   // Releases oldest first, so the first that holds a component is the one that shipped it.
   const tags = git('tag', '--list', 'v*', '--sort=v:refname').split('\n').filter((t) => /^v\d+\.\d+\.\d+$/.test(t));

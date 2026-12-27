@@ -14,6 +14,9 @@ export interface FieldControl {
   required?: boolean;
   invalid?: boolean;
   disabled?: boolean;
+  /** The Field shows a hint, or "checking…" in its place, so a control with a default hint of its own (DateField's order
+   *  and example) leaves it out: one hint under a control. */
+  hinted?: boolean;
   /** For a control made of several boxes, which knows best what's wrong and when to say it (DateField): the Field shows
    *  the message as its error, in the hint's place, until it's "". An error the app gives wins. */
   say?: (message: string) => void;

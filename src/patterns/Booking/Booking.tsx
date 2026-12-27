@@ -185,7 +185,7 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
             description={loading || loadFailed ? undefined : <>{place.where} · {money(place.price)} a night · Sleeps {formatNumber(place.maxGuests, locale)}</>} />
 
           <div className="pt-6">
-            {loadFailed ? <EmptyLoadFailed title="Couldn’t load the place" onRetry={() => onRetry?.()} headingLevel={2} />
+            {loadFailed ? <EmptyLoadFailed title="Couldn’t load the place" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading place" /></Card>
               : booked ? (
                 <section aria-labelledby="booked" className="flex flex-col items-start gap-3">

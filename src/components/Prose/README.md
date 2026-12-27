@@ -19,7 +19,7 @@ import { Prose } from "@diki-stwn/serupa-ds";
 - Around your app's own screens and components: they space themselves with Stack and the spacing utilities, and Prose would add space between them.
 - For one line or paragraph of text: use [Text](../Text/README.md), and [Heading](../Heading/README.md) for a heading.
 
-## Usage
+## How to use
 
 - Sanitize HTML from users or a CMS before you pass it to `dangerouslySetInnerHTML` (through your Trusted Types policy, if the page has one), or render the Markdown to elements: Prose only styles what's inside it.
 - Each block is spaced from the one before it, with more space before a heading and none before the first block, so nothing needs a margin of its own. Lists, quotes, details, cells and definitions are spaced the same way inside.
@@ -59,7 +59,7 @@ Each is an optional override: set it on the page, a container or one Prose. The 
 | --- | --- | --- |
 | `--prose-text` | `fg` | The body text (4.5:1 on the page). |
 | `--prose-heading` | `fg` | Headings. |
-| `--prose-link-visited` | `fg-accent` | A visited link: a shade apart from primary, 4.5:1 on the page in every theme. |
+| `--prose-link-visited` | `fg-accent` | A visited link: the link color unless you set it, 4.5:1 on the page in every theme. |
 | `--prose-marker` | `fg-secondary` | List bullets and numbers. |
 | `--prose-quote-text` | `fg-secondary` | A blockquote's text. |
 | `--prose-quote-border` | `border` | The bar at a blockquote's start. |

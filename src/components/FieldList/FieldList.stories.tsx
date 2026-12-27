@@ -49,6 +49,7 @@ export const Reorderable: Story = { args: { reorderable: true, defaultValue: [{ 
 export const Disabled: Story = { args: { disabled: true } };
 
 // The stress story (G14): a long legend and long values, in a narrow column, where the fields wrap.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { label: 'Telefonnummern für Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung und alle Rückfragen', defaultValue: [{ kind: 'work', number: '+49 30 1234 5678 9012 3456 7890 1234' }] },
   decorators: [(Story) => <div style={{ maxWidth: 280 }}><Story /></div>],

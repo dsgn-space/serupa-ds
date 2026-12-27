@@ -58,8 +58,14 @@ describe('PhoneInput', () => {
       await settled();
       ran = []; held = [];
       await userEvent.click(document.getElementById('mo-out')!);
-      await expect.poll(moves).toEqual(['opacity', 'scale']);
-      expect([pop().hidden, held.every((n) => n > 0)]).toEqual([true, true]);
+      // It fades out in the top layer only where overlay can be held there (Chromium); elsewhere it closes at once.
+      if (CSS.supports('overlay', 'auto')) {
+        await expect.poll(moves).toEqual(['opacity', 'scale']);
+        expect([pop().hidden, held.every((n) => n > 0)]).toEqual([true, true]);
+      } else {
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        expect([pop().hidden, moves()]).toEqual([true, []]);
+      }
       await settled();
       await expect.poll(() => pop().querySelectorAll('[role=option]').length).toBe(0);
       ran = [];

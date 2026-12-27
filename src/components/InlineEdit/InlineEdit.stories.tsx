@@ -12,11 +12,13 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** Every size, side by side. */
 export const Sizes: Story = {
   render: () => <div className="grid gap-2 max-w-sm">
     {(['sm', 'md', 'lg'] as const).map((s) => <InlineEdit key={s} size={s} label={`Name (${s})`} defaultValue={`A ${s} title`} />)}
   </div>,
 };
+/** Empty, read-only and disabled. */
 export const States: Story = {
   render: () => <div className="grid gap-2 max-w-sm">
     <InlineEdit label="Description" placeholder="Add a description" />
@@ -24,6 +26,7 @@ export const States: Story = {
     <InlineEdit label="Workspace" defaultValue="Serupa" disabled />
   </div>,
 };
+/** `validate` returns what's wrong, and the field stays open until it's fixed. */
 export const WithValidation: Story = {
   name: 'With validation',
   render: function Render() {
@@ -36,6 +39,7 @@ export const WithValidation: Story = {
   },
 };
 // validate returning a Promise, as a check on the server would: "apollo" is taken.
+/** `validate` can wait for your server. */
 export const WithServerCheck: Story = {
   name: 'With a server check',
   render: () => <div className="max-w-sm">
@@ -44,6 +48,7 @@ export const WithServerCheck: Story = {
   </div>,
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { defaultValue: 'Apollo launch plan for the third quarter, every region and team, Donaudampfschifffahrtsgesellschaftskapitänskajüte' },
   render: (args) => <div style={{ width: 220 }}><InlineEdit {...args} /></div>,

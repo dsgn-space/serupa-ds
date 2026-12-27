@@ -29,7 +29,7 @@ Drawn from the `Expanded` story.
 1. **Text** (`.srp-show-more__text`): the long text, cut after `lines` lines with an ellipsis while closed.
 2. **Toggle** (`.srp-show-more__toggle`): the link-style button at the end of the last line, in the text's own size and weight, "Show more" or "Show less"; there only when the text is cut, or open.
 
-## Usage
+## How to use
 
 - Pick `lines` for the shortest useful preview: 2 or 3 in a dense list, 4 to 6 for a description on its own page.
 - The button only appears when the text is cut, and its check runs again when the width changes, so a short comment shows as it is and a phone shows the button where a wide screen may not.

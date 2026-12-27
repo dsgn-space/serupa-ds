@@ -55,7 +55,8 @@ function wordScore(typed: string, word: string): number {
 // As CommandPalette scores the whole query: 5 the label, 4 its start, 3 a word in it, 2 inside it, 1.5 a keyword (a
 // page's other names, which say what it is about), 1 its summary (which only mentions it).
 function whole(c: Command, q: string): number {
-  const label = fold(c.label);
+  // "empty state" is the name of EmptyState as much as "emptystate" is: a component's name, said as words.
+  const label = fold(q.includes(' ') ? c.label.replace(/([a-z])([A-Z])/g, '$1 $2') : c.label);
   if (label === q) return 5;
   if (label.startsWith(q)) return 4;
   const at = label.indexOf(q);

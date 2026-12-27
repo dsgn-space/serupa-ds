@@ -25,7 +25,7 @@ formatDuration(5400, "id", { display: "long" })   // "1 jam, 30 menit", for a ti
 - How long ago or until a date ("3 days ago", "in 2 hours"): use [RelativeTime](../RelativeTime/README.md).
 - A time of day or a date: use [FormattedDate](../FormattedDate/README.md).
 
-## Usage
+## How to use
 
 - Give `value` and its `unit` (`'second'` by default; `'millisecond'`, `'minute'`, `'hour'` or `'day'`). It's rounded to `smallest`, which defaults to that unit (minutes for hours and days, so 1.5 hours is "1 hr, 30 min"), so minutes never grow seconds.
 - `display`: `'short'` (default, "1 hr, 30 min"), `'long'` ("1 hour, 30 minutes"), `'narrow'` ("1h 30m"), or `'digital'` ("1:30:00", for media and stopwatches). A clock under an hour starts at the minutes ("0:45", "12:04"); `largest="hour"` keeps the hours ("0:00:45") so a column of clocks has the same parts.
@@ -57,6 +57,8 @@ formatDuration(5400, "id", { display: "long" })   // "1 jam, 30 menit", for a ti
 | `smallest` | `'second' \| 'minute' \| 'hour' \| 'day'` | the unit given (`'minute'` for hours and days) | The finest unit shown; the rest is rounded to it. |
 | `largest` | `'second' \| 'minute' \| 'hour' \| 'day'` | `'day'` (`'hour'` with `'digital'`, left out under an hour) | The biggest unit shown; more of it keeps counting. |
 | `locale` | `string` | the provider's, else the browser's | When it differs from the provider's, the element carries `lang`. |
+
+It leaves out `dateTime` of the `<time>` it renders. It takes no `children`.
 
 Every other prop, `className` and `ref` go to the `<time>`, which has `data-component="duration"`, and `srp-duration--digital` for a clock.
 

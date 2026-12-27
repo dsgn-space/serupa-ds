@@ -117,9 +117,11 @@ describe('JobApplication (bug hunt, 19 December)', () => {
     const screen = await render(<JobApplication onApply={vi.fn()} />);
     await fill(screen);
     await screen.getByRole('button', { name: 'Add a link' }).click();
+    await expect.element(screen.getByRole('textbox', { name: 'Web address' })).toHaveFocus();   // the new row takes focus before anything is typed
     await userEvent.keyboard('not-a-url');
     await screen.getByRole('button', { name: 'Send application' }).click();
-    await expect.poll(() => document.querySelector('[data-component="error-summary"] a')?.getAttribute('href')).toBe('#job-link-0');
+    await expect.poll(() => active().textContent).toMatch(/^There is \S+ problem/);   // the summary is up, as in the links test above
+    await expect.element(screen.getByRole('link', { name: /^Enter link 1 as a full address/ })).toHaveAttribute('href', '#job-link-0');
     await screen.getByRole('button', { name: 'Remove Link 1' }).click();
     await expect.poll(() => document.querySelector('[data-component="error-summary"] a')?.getAttribute('href') ?? null).not.toBe('#job-link--1');
   });

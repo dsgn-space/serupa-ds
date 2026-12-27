@@ -34,7 +34,7 @@ Drawn from the `Statuses` story.
 5. **Message** (`.srp-qr-code__message`): "Code expired" or "Scanned".
 6. **Check** (`.srp-qr-code__icon`): beside "Scanned".
 
-## Usage
+## How to use
 
 - Keep the value short. A short URL makes a code with big modules that scans fast, even at `sm`.
 - `label` says what it is for, with the thing it opens: "QR code to pay order 1042". It is the image's accessible name.
@@ -68,6 +68,8 @@ Drawn from the `Statuses` story.
 | `status` | `'active' \| 'loading' \| 'expired' \| 'scanned'` | `'active'` | A message over the faded code |
 | `onRefresh` | () => void | | With `status="expired"`: the "Get a new code" button calls it |
 | `id` | string | none | Goes to the root `<div>`. |
+
+It takes no `children`.
 
 `className`, `ref` and other props go to the `<div>`. A value too long for any code draws an empty square and warns in development. `encodeQR(value, level?)` gives the modules as rows of booleans, for drawing the code yourself (on a canvas, in a PDF).
 

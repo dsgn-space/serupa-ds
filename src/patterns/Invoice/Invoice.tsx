@@ -167,7 +167,7 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
           <PageHeader breadcrumb={[{ label: 'Invoices', href: '#invoices' }, { label: inv.number }]} title={name} headingRef={heading} />
 
           <div className="flex flex-col gap-8 pt-6">
-            {loadFailed ? <EmptyLoadFailed title="Couldn’t load the invoice" onRetry={() => onRetry?.()} headingLevel={2} />
+            {loadFailed ? <EmptyLoadFailed title="Couldn’t load the invoice" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading invoice" /></Card> : <>
                 <section aria-labelledby="standing" className="flex flex-col items-start gap-3">
                   <h2 id="standing" className="m-0 flex flex-wrap items-center gap-3 text-2xl font-semibold">

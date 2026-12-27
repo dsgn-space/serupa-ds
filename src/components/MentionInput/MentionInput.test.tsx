@@ -493,3 +493,41 @@ describe('MentionInput: the 18 December bug hunt, run 2', () => {
     expect(isOpen()).toBe(false);
   });
 });
+
+describe('MentionInput: typing after @ with many names', () => {
+  const people: MentionOption[] = Array.from({ length: 100 }, (_, i) => ({ id: `u-${i}`, label: `Employee Person Name ${i}` }));
+
+  test('a keystroke folds the typed text once, not every letter of every name', async () => {
+    await render(<MentionInput aria-label="Comment" options={people} defaultValue="@" />);
+    await page.getByRole('textbox', { name: 'Comment' }).click();
+    await userEvent.keyboard('{End}');
+    const was = String.prototype.normalize;
+    let calls = 0;
+    String.prototype.normalize = function (this: string, form?: string) { if (form === 'NFKD') calls++; return was.call(this, form); };
+    try {
+      await userEvent.keyboard('z');
+      expect(calls).toBeLessThanOrEqual(20);
+    } finally {
+      String.prototype.normalize = was;
+    }
+  });
+
+  test('the list stays where the @ is without laying out a copy of the field again for each letter', async () => {
+    await render(<MentionInput aria-label="Comment" options={people} />);
+    await page.getByRole('textbox', { name: 'Comment' }).click();
+    await userEvent.keyboard('@');
+    const append = document.body.appendChild;
+    let copies = 0;
+    document.body.appendChild = function <T extends Node>(this: HTMLElement, node: T): T {
+      if (node instanceof HTMLDivElement && node.style.left === '-9999px') copies++;
+      return append.call(this, node) as T;
+    };
+    try {
+      await userEvent.keyboard('Emp');
+      expect(copies).toBe(0);
+      await expect.element(page.getByRole('option', { name: 'Employee Person Name 0' })).toBeVisible();
+    } finally {
+      document.body.appendChild = append;
+    }
+  });
+});

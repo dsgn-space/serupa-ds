@@ -34,7 +34,7 @@ import { Menu, ContextMenu, MenuItem, MenuGroup, MenuSeparator, MenuSub, Button,
 </ContextMenu>
 ```
 
-`ContextMenu` is the same menu opened from an area instead of a button: at the pointer on a right-click (or a long press on touch), or at the focused element on Shift+F10 or the Menu key.
+`ContextMenu` is the same menu opened from an area instead of a button: at the pointer on a right-click (or a long press on touch, on iPhone too), or at the focused element on Shift+F10 or the Menu key.
 
 ## When to use
 
@@ -63,20 +63,17 @@ Drawn from the `BottomEnd` story, opened.
 6. **Separator** (`.srp-menu__separator`): a line between groups.
 7. **Destructive item** (`.srp-menu__item--destructive`): an action that deletes or can't be undone, in the danger color and words that say so.
 
-## Usage
+## How to use
 
-- The trigger is one element that passes its ref and props on to a DOM element: a Button, IconButton or link, or your own component written with `React.forwardRef` (or the `ref` prop in React 19) that spreads what it gets. A text, several elements or a Fragment throws an error that names the component, and a trigger that drops its ref warns once in the console ("Serupa: Menu's trigger doesn't forward its ref to an element.").
 - Start each label with a verb ("Edit", "Duplicate", "Delete") and keep it short.
 - Put the most used actions first, and destructive ones last, after a `MenuSeparator` or in their own `MenuGroup`.
-- Keep `disabled` items in place rather than hiding them, so people learn the action exists. A `ContextMenu` is the exception: it's a shortcut to what can be done to that thing now, so leave out what can't.
-- Put nothing only in a `ContextMenu`. A right-click or long press is hidden until someone tries it, so each of its actions is also on the page, in a toolbar, a row's menu or the item's own page.
-- For a setting people turn on and off, use one `MenuCheckboxItem` ("Show grid", checked or not) rather than a pair such as "Show grid" and "Hide grid", which leaves people unsure which state they're in.
-- Use a `MenuSub` for a set of related choices that would make the menu long ("Share", "Move to"). Keep it to one level where you can: each level is one more step for keyboard and screen reader users, and harder to reach with a pointer. Never put the only way to do something two levels down.
-- Give a `ContextMenu` target `tabIndex={0}` (or use a focusable element), so keyboard users can reach it and press Shift+F10, and say in its hint or a Tooltip that it has one. Leave the browser's own menu where people expect it, such as on text they edit or links: `disabled` does that.
-- For settings, use `MenuCheckboxItem` (on or off, such as "Show grid") or a `MenuRadioGroup` of `MenuRadioItem`s (one of a set, such as a sort order). Put them in their own `MenuGroup` or `MenuRadioGroup`, to keep settings apart from actions. The menu's items unmount once it has closed, so you hold the state: `checked` with `onCheckedChange`, and `value` with `onValueChange`.
-- Labels line up by themselves. When some of a menu's items have an `icon` (or a check), the items without one keep that space, so every label and group heading starts in one column. Each submenu works this out for its own items. Give icons to all of a menu's items or to none where you can; a few icons among plain items draw the eye to those few.
-- `shortcut` only shows a hint: wire the shortcut yourself, and show only shortcuts that work. Give it as keys, `['mod', 'K']`, and it follows the platform as [Kbd](../Kbd/README.md) does: "⌘K" on a Mac and "Ctrl+K" elsewhere, with modifiers in each platform's order ("⇧⌘K", "Ctrl+Shift+K") (a SerupaProvider's `platform` decides from the server render). Text (`"Ctrl+Shift+P"`) shows as written, for a shortcut that is the same everywhere.
-- Don't take keys the browser keeps: ⌘N, ⌘T and ⌘W can't be caught at all, and ⌘D, ⌘R and ⌘O already bookmark, reload and open a file. Add Shift or Alt, as the stories do (see [KeyboardShortcuts](../KeyboardShortcuts/README.md)).
+- Keep `disabled` items in place rather than hiding them, so people learn the action exists. In a `ContextMenu`, leave out what can't be done now.
+- Put nothing only in a `ContextMenu`. A right-click or long press is hidden until someone tries it, so each of its actions is also on the page. Give its target `tabIndex={0}`, so keyboard users can press Shift+F10 on it.
+- For settings, use a `MenuCheckboxItem` ("Show grid", checked or not) or a `MenuRadioGroup`, in a group of their own. You hold the state, because the items unmount when the menu closes.
+- Use a `MenuSub` for a set of related choices that would make the menu long ("Share", "Move to"). Keep it to one level where you can, and never put the only way to do something two levels down.
+- Give icons to all of a menu's items or to none. Labels line up either way.
+- `shortcut` only shows a hint: wire the shortcut yourself. Give it as keys, `['mod', 'K']`, and it follows the platform as [Kbd](../Kbd/README.md) does. Don't take keys the browser keeps, such as ⌘N, ⌘T and ⌘W (see [KeyboardShortcuts](../KeyboardShortcuts/README.md)).
+- The trigger is one element that passes its ref and props on to a DOM element: a Button, IconButton or link, or your own component that spreads what it gets.
 
 ### Do and don't
 
@@ -124,6 +121,8 @@ A mouse opens the menu as the button is pressed, so it can be dragged onto an it
 | `defaultOpen` | boolean | `false` | Open at first, without controlling it |
 | `aria-label` | string | | The menu's name. Without it, the button's text names it |
 | `className`, `style`, other HTML attributes and a ref | | | Go on the menu panel: `data-testid`, an `id`, other `aria-*` and a ref reach it, as on Radix's and React Aria's menu content. Its `onKeyDown` runs before the menu's keys and can call `preventDefault()` to stop them |
+
+It leaves out `defaultValue` and `onChange` of MenuGroup's props; `role` of the `<div>` it renders. A change comes through `onValueChange` instead.
 
 The menu panel's id is made for you unless you pass one, and the trigger's `aria-controls` points at it while it's open. An id on the trigger stays on the trigger.
 

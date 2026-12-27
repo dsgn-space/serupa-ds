@@ -27,10 +27,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** dragFrom="item": the mouse can take a row anywhere, as well as by its handle, which keyboards, screen readers and touch use. */
+/** dragFrom="item": a row can be taken anywhere on it (a finger holds it for a moment first), as well as by its handle, which keyboards and screen readers use. `getKey` must return a stable id, not the index. */
 export const DragFromItem: Story = { name: 'Drag from the item', render: () => <Tasks dragFrom="item" /> };
+/** The items can't be moved. */
 export const Disabled: Story = { render: () => <Tasks disabled /> };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: () => (
     <div style={{ width: 220 }}>

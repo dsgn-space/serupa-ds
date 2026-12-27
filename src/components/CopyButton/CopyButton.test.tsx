@@ -282,3 +282,29 @@ describe('CopyButton: Gemini, 24 December, AUD-001', () => {
     await expect.poll(name, { timeout: 3000 }).toBe('Copy API key');
   });
 });
+
+describe('CopyButton: gone before its text comes', () => {
+  test('the text is still copied, but nothing is said for a button no longer on the page', async () => {
+    let give!: (text: string) => void;
+    const onCopy = vi.fn();
+    const screen = await render(<CopyButton id="later" copiedLabel="Token copied" onCopy={onCopy} value={() => new Promise<string>((done) => { give = done; })}>Copy token</CopyButton>);
+    await userEvent.click(el('later'));
+    await screen.unmount();
+    give('secret-123');
+    await expect.poll(() => onCopy.mock.calls.length).toBe(1);
+    await expect.poll(announcerIdle).toBe(true);
+    expect(said() || '').not.toContain('Token copied');
+  });
+
+  test('a copy the browser refuses once the button has gone says nothing either', async () => {
+    let refuse!: (why: Error) => void;
+    const onCopyError = vi.fn();
+    const screen = await render(<CopyButton id="refused" onCopyError={onCopyError} value={() => new Promise<string>((_, no) => { refuse = no; })}>Copy token</CopyButton>);
+    await userEvent.click(el('refused'));
+    await screen.unmount();
+    refuse(new Error('denied'));
+    await expect.poll(() => onCopyError.mock.calls.length).toBe(1);
+    await expect.poll(announcerIdle).toBe(true);
+    expect(shout() || '').toBe('');
+  });
+});

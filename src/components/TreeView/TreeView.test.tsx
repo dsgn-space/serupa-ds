@@ -615,3 +615,16 @@ describe('TreeView (bug hunt, 24 December)', () => {
     });
   });
 });
+
+describe('TreeView: Gemini, 26 December', () => {
+  test('AUD-001: Ctrl and Meta keys are the browser\'s (Meta+ArrowLeft, Ctrl+Home, Ctrl+End, Ctrl+ArrowDown), and Ctrl+A still picks every item', async () => {
+    await render(<TreeView aria-label="Fruit" items={TREE} defaultExpanded={['a']} selectionMode="multiple" />);
+    const node = item('a');
+    node.focus();
+    const keys: [string, 'ctrlKey' | 'metaKey'][] = [['ArrowLeft', 'metaKey'], ['Home', 'ctrlKey'], ['End', 'ctrlKey'], ['ArrowDown', 'ctrlKey'], [' ', 'metaKey']];
+    const prevented = keys.map(([key, m]) => { const ev = new KeyboardEvent('keydown', { key, [m]: true, bubbles: true, cancelable: true }); node.dispatchEvent(ev); return ev.defaultPrevented; });
+    expect([prevented, document.activeElement === node]).toEqual([[false, false, false, false, false], true]);
+    await userEvent.keyboard('{Control>}a{/Control}');
+    expect(items().filter((i) => i.getAttribute('aria-selected') === 'true').length).toBeGreaterThan(1);
+  });
+});

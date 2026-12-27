@@ -19,8 +19,9 @@
 .srp-description-list__details { min-width: var(--spacing-0); margin: var(--spacing-0); overflow-wrap: anywhere; color: var(--description-list-details, var(--fg)); }
 /* Only inline measures the list. A container's content says nothing about its width, so in a box that takes its
    content's width (centered in a grid, a floating panel) the list would be 0 wide and break a letter a line: it asks
-   for 192px there instead, enough for a term over its details. stacked and split are as wide as their words. */
-.srp-description-list--inline { container: srp-description-list / inline-size; contain-intrinsic-inline-size: var(--spacing-48); }
+   for 192px there instead, enough for a term over its details, but never more than the window (12rem is 384px at
+   200% zoom, wider than a 320px phone). stacked and split are as wide as their words. */
+.srp-description-list--inline { container: srp-description-list / inline-size; contain-intrinsic-inline-size: min(var(--spacing-48), var(--sizing-screen-w)); }
 @container srp-description-list (inline-size >= 480px) {
   .srp-description-list--inline > .srp-description-list__item { grid-template-columns: var(--sizing-1-3) minmax(0, 1fr); column-gap: var(--description-list-column-gap, var(--spacing-6)); }
 }

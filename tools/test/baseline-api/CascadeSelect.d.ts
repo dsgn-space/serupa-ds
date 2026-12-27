@@ -35,7 +35,7 @@ interface CascadeSelectProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
     open?: boolean | undefined;
     defaultOpen?: boolean | undefined;
     onOpenChange?: ((open: boolean, details: {
-        reason: "escape" | "outside" | "reset" | "select" | "trigger";
+        reason: "blur" | "escape" | "outside" | "reset" | "select" | "trigger";
     }) => void) | undefined;
 }
 declare const CascadeSelect: React.FC<CascadeSelectProps & React.RefAttributes<HTMLButtonElement>>;

@@ -17,6 +17,7 @@
    shared border twice, which came out twice as dark. */
 .srp-data-grid__header, .srp-data-grid__cell {
   padding: var(--data-grid-padding-y, var(--space-item)) var(--data-grid-padding-x, var(--spacing-3)); text-align: start; white-space: nowrap;
+  touch-action: manipulation;   /* a double tap edits the cell, rather than zoom the page in Safari */
   border: var(--spacing-0) solid var(--data-grid-line, var(--border-subtle)); border-inline-end-width: var(--data-grid-border-width, var(--border-width-1)); border-block-end-width: var(--data-grid-border-width, var(--border-width-1));
 }
 .srp-data-grid--sm :is(.srp-data-grid__header, .srp-data-grid__cell) { padding-block: var(--data-grid-padding-y-sm, var(--spacing-1)); }

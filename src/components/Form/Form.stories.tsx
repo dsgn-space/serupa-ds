@@ -60,7 +60,7 @@ export const SubmitFailed: Story = {
   args: { errors: { name: 'Enter your full name', email: 'Enter an email address like name@example.com', terms: 'Agree to the terms to create an account' } },
 };
 
-/** The server turned the values down: its message for the whole form in an alert, and its errors on their fields. */
+/** The server turned the values down: its message for the whole form in an alert, and its errors on their fields. Set `autoComplete` on fields about the person, so the browser can fill them. */
 export const ServerErrors: Story = {
   args: { defaultValues: { name: 'Ani Wijaya', email: 'ani@example.com' }, errors: { email: 'That email already has an account. Sign in instead' }, message: 'Nothing was sent. Check the problems below.' },
 };
@@ -177,6 +177,7 @@ function EditInDialog() {
 export const UnsavedChanges: Story = { render: () => <EditInDialog /> };
 
 // The stress story (G14): long words in the labels, the messages and the summary.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     schema: undefined,

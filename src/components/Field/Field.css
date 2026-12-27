@@ -7,11 +7,11 @@
 .srp-field { display: flex; flex-direction: column; gap: var(--field-gap, var(--spacing-1\.5)); min-width: var(--spacing-0); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--field-text, var(--fg)); }
 .srp-field--group { margin: var(--spacing-0); padding: var(--spacing-0); border: 0; }
 .srp-field__label { display: block; padding: var(--spacing-0); color: var(--field-label-color, var(--fg)); font-weight: var(--field-label-weight, var(--font-medium)); overflow-wrap: anywhere; }
-.srp-field--group > .srp-field__label { float: inline-start; width: var(--sizing-full); }   /* a floated legend lays out like the label of a single field */
+.srp-field--group > .srp-field__label { width: var(--sizing-full); }
 /* A group's label sits a step further from its first box than a field's from its control: the boxes stand 12px or more
-   apart, so 6px under the label read cramped. */
-.srp-field--group > .srp-field__label { margin-block-end: var(--field-group-label-gap, var(--spacing-1\.5)); }
-.srp-field--group > .srp-field__label + * { clear: both; }
+   apart, so 6px under the label read cramped. The legend stays the fieldset's own, outside the column, in every browser
+   (WebKit keeps a floated one there too), so all of the space is its margin: the gap and the step. */
+.srp-field--group > .srp-field__label { margin-block-end: calc(var(--field-gap, var(--spacing-1\.5)) + var(--field-group-label-gap, var(--spacing-1\.5))); }
 .srp-field__required { margin-inline-start: var(--spacing-0\.5); color: var(--field-required-color, var(--fg-danger)); }
 .srp-field__optional { unicode-bidi: isolate; margin-inline-start: var(--spacing-1); color: var(--field-hint-color, var(--fg-secondary)); font-weight: var(--font-normal); }
 .srp-field__hint { color: var(--field-hint-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); overflow-wrap: anywhere; }

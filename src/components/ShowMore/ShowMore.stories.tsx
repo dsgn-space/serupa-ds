@@ -23,6 +23,7 @@ export const Paragraphs: Story = {
   args: { lines: 2, children: <><p>Our Toraja beans are grown at 1,400 m on smallholder farms around Rantepao, picked by hand and washed the same day.</p><p>We roast them medium on Mondays and ship within two days, so they reach you at their best.</p></> },
 };
 // The stress story (G14): long words and a long label; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = { args: { children: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung ' + REVIEW } };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

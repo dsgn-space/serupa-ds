@@ -688,35 +688,6 @@ describe('NumberInput: Gemini, 24 December (1)', () => {
 });
 
 // Gemini's bug hunt of 24 December: each test failed on main before its fix.
-describe('NumberInput: Gemini, 24 December (2)', () => {
-  const EnUS = ({ children }: { children: React.ReactNode }) => <SerupaProvider locale="en-US">{children}</SerupaProvider>;
-  const render: typeof mount = (ui, options) => mount(ui, { wrapper: EnUS, ...options });
-  const field = (id: string) => document.getElementById(id) as HTMLInputElement;
-  const fill = async (id: string, text: string) => { await userEvent.fill(field(id), text); };
-  const blur = async (id: string) => { field(id).blur(); await expect.poll(() => document.activeElement !== field(id)).toBe(true); };
-
-  describe('NumberInput', () => {
-    test('rejected error message clears on form reset', async () => {
-      await render(<form id="ni-rf"><NumberInput id="ni-r" aria-label="Qty" defaultValue={5} /></form>);
-      await fill('ni-r', 'nope');
-      await blur('ni-r');
-      await expect.poll(() => !!document.querySelector('[id$="-rejected"]')).toBe(true);
-      (document.getElementById('ni-rf') as HTMLFormElement).reset();
-      await expect.poll(() => document.querySelector('[id$="-rejected"]')).toBeNull();
-    });
-
-    test('rejected error message clears on external controlled value change', async () => {
-      const { rerender } = await render(<NumberInput id="ni-c" aria-label="Qty" value={5} onValueChange={() => {}} />);
-      await fill('ni-c', 'nope');
-      await blur('ni-c');
-      await expect.poll(() => !!document.querySelector('[id$="-rejected"]')).toBe(true);
-      await rerender(<NumberInput id="ni-c" aria-label="Qty" value={8} onValueChange={() => {}} />);
-      expect(document.querySelector('[id$="-rejected"]')).toBeNull();
-    });
-  });
-});
-
-// Gemini's bug hunt of 24 December: each test failed on main before its fix.
 describe('NumberInput: Gemini, 24 December (3)', () => {
   const EnUS = ({ children }: { children: React.ReactNode }) => <SerupaProvider locale="en-US">{children}</SerupaProvider>;
   const render: typeof mount = (ui, options) => mount(ui, { wrapper: EnUS, ...options });

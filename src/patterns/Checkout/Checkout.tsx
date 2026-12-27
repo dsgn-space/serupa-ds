@@ -260,6 +260,9 @@ export function Checkout({
   // A promo code checked while the order was placed comes back too late to change it. A new order (another way to
   // pay, once the time to pay ran out) takes codes again.
   const done = React.useRef(false);
+  // An answer that comes once the person has left checkout says nothing: what it speaks of isn't on the page.
+  const alive = React.useRef(true);
+  React.useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const place = async () => {
     if (ordering.current) return;
     ordering.current = true;
@@ -267,12 +270,14 @@ export function Checkout({
     setFailed(false);
     try {
       const got = await (onPlaceOrder ?? demoPlace)({ details: d, lines, total, promo });
+      if (!alive.current) return;
       setPay({ ...demoInstructions(method), ...(got && typeof got === 'object' ? got : {}) });
       setTimeUp(false);
       done.current = true;
       go('placed');
       announce(later(method) ? 'Order placed. Pay to finish it: the instructions are on the page.' : 'Order placed');
     } catch {
+      if (!alive.current) return;
       setFailed(true);
       announce('Your order wasn’t placed. Nothing was charged. Try again.');
     } finally { ordering.current = false; setBusy(false); }
@@ -471,6 +476,8 @@ function PromoCode({ applied, locked, onApply, onRemove }: {
   const opener = React.useRef<HTMLButtonElement | null>(null);
   React.useEffect(() => { if (open && !applied) field.current?.focus(); }, [open, applied]);
   const asking = React.useRef(false);   // one check at a time
+  const alive = React.useRef(true);   // an answer after checkout has gone says nothing
+  React.useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   // A code that applies takes focus to its Remove button: the form it was typed in is gone.
   const remove = React.useRef<HTMLButtonElement | null>(null), toRemove = React.useRef(false);
   React.useEffect(() => { if (applied && toRemove.current) { toRemove.current = false; remove.current?.focus(); } }, [applied]);
@@ -484,10 +491,12 @@ function PromoCode({ applied, locked, onApply, onRemove }: {
     setError('');
     toRemove.current = true;   // before the answer: the summary may draw the code first
     onApply(c).then((p) => {
+      if (!alive.current) return;
       setCode('');
       setOpen(false);
       announce(`Promo code ${p.code} applied${p.label ? `: ${p.label}` : ''}. The total is updated.`);
     }, (err: unknown) => {
+      if (!alive.current) return;
       toRemove.current = false;
       const why = err instanceof Error && err.message ? err.message : 'This code isn’t valid';
       setError(why);

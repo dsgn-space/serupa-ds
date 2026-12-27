@@ -164,24 +164,3 @@ export function HealthReleases({ health }: { health?: Health }) {
     </TableRow>)}</TableBody>
   </Table>;
 }
-
-const sizeText = (measured: number | null | undefined, budget: number | null | undefined) =>
-  measured != null ? `${kib(measured)}${budget != null ? ` (budget ${budget} KiB)` : ''}` : budget != null ? `at most ${budget} KiB` : null;
-
-/** A component's size and render budgets, under its guide: what CI holds it to, and its measured size when the file
- *  is a nightly run's. Nothing until the health file has loaded, or for a name it doesn't list. */
-export function ComponentBudgets({ name }: { name: string }) {
-  const health = useHealth();
-  const c = health?.components.find((x) => x.name === name);
-  if (!c) return null;
-  const js = sizeText(c.size.measured?.alone, c.size.budget?.alone), css = sizeText(c.size.measured?.css, c.size.budget?.css);
-  const r = c.render;
-  return <section className="sb-tested" aria-labelledby={`budgets-${name}`}>
-    <h2 id={`budgets-${name}`}>Size and speed</h2>
-    <p>
-      {js && <>Imported alone, {name} adds {js} of JavaScript, gzipped{css ? <>, and its CSS {css}</> : null}. </>}
-      {r && <>Each of its stories mounts in under {r.mount} ms{r.mountMost > r.mount ? <> (its heaviest are allowed up to {r.mountMost} ms)</> : null} and renders again, with nothing changed, in under {r.update} ms, in React's development build. </>}
-      A pull request that takes it over any of these fails CI.
-    </p>
-  </section>;
-}

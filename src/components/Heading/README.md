@@ -23,7 +23,7 @@ import { Heading } from '@diki-stwn/serupa-ds';
 - A card's title: use `title` on [Card](../Card/README.md)'s `CardHeader`, with `headingLevel`.
 - A heading only screen reader users need, for a section that's clear by sight: use [VisuallyHidden](../VisuallyHidden/README.md) with `as="h2"` (or the level that fits).
 
-## Usage
+## How to use
 
 - Set `level` from the page's outline, then change the look with `size` if the default doesn't fit.
 - It has no margins: space it with the layout, such as a [Stack](../Stack/README.md).

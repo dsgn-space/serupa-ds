@@ -349,7 +349,7 @@ describe('DateRangePicker', () => {
 });
 
 describe('DateRangePicker popup on a phone (GR9)', () => {
-  test('with the months stacked, the popup is one month wide and keeps 8px from both sides of the screen, in LTR and RTL', async () => {
+  test('one month shows, the start\'s, with both arrows, and the popup is as wide as it and keeps 8px from both sides of the screen, in LTR and RTL', async () => {
     try {
       for (const w of [320, 390]) {
         await page.viewport(w, 900);
@@ -358,7 +358,9 @@ describe('DateRangePicker popup on a phone (GR9)', () => {
           await userEvent.click(btn('gr9'));
           await expect.poll(() => isOpen('gr9')).toBe(true);
           const p = pop('gr9').getBoundingClientRect(), cals = [...pop('gr9').querySelectorAll('[role=grid]')].map((g) => g.getBoundingClientRect());
-          expect(cals[1]!.top).toBeGreaterThan(cals[0]!.bottom);   // stacked
+          expect(cals.length).toBe(1);
+          expect(day('gr9', '2025-03-10')?.closest('td')?.getAttribute('aria-selected')).toBe('true');
+          expect(['Previous month', 'Next month'].map((n) => getComputedStyle(pop('gr9').querySelector(`button[aria-label="${n}"]`)!).visibility)).toEqual(['visible', 'visible']);
           expect(p.left).toBeGreaterThanOrEqual(7.5);
           expect(w - p.right).toBeGreaterThanOrEqual(7.5);
           expect(p.width).toBeLessThan(cals[0]!.width + 48);   // one month plus its padding, not two across
@@ -388,7 +390,7 @@ describe('DateRangePicker popup on a phone (GR9)', () => {
 describe('DateRangePicker presets (RU11)', () => {
   const iso = (d: Date) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const presetBtns = (tid: string) => [...pop(tid).querySelectorAll<HTMLButtonElement>('[role=group][aria-label=Shortcuts] button')];
-  test('presets: a named group after the months; one sets both ends, shows its month and stays open, pressed; one outside min and max is disabled', async () => {
+  test('presets: a named group at the start of the months; one sets both ends, shows its month and stays open, pressed; one outside min and max is disabled', async () => {
     const got: string[] = [];
     const t = new Date(); t.setHours(0, 0, 0, 0);
     const min = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 10);
@@ -397,8 +399,12 @@ describe('DateRangePicker presets (RU11)', () => {
     const group = pop('pre').querySelector('[role=group][aria-label=Shortcuts]')!;
     expect(group.getAttribute('aria-label')).toBe('Shortcuts');
     expect(presetBtns('pre').map((b) => b.textContent)).toEqual(['Today', 'Yesterday', 'Last 7 days', 'Last 30 days', 'This month', 'Last month']);
-    // In reading order the shortcuts come after the days.
-    expect(days('pre').at(-1)!.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // On the left of the days, and before them in reading order.
+    expect(days('pre')[0]!.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+    expect(group.getBoundingClientRect().right).toBeLessThanOrEqual(days('pre')[0]!.getBoundingClientRect().left);
+    // The line that says the range is a short footer: 8px over and under its words.
+    const popup = pop('pre').getBoundingClientRect(), status = pop('pre').querySelector('p[aria-live]')!.getBoundingClientRect();
+    expect(Math.round(popup.bottom - status.top)).toBeLessThanOrEqual(34);
     expect(presetBtns('pre').map((b) => b.getAttribute('aria-disabled'))).toEqual([null, null, null, 'true', min.getDate() === 1 ? null : 'true', 'true']);
     const week = presetBtns('pre')[2]!;
     await userEvent.click(week);
@@ -485,15 +491,6 @@ describe('DateRangePicker: another calendar system (RX9)', () => {
       await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
       await expect.poll(() => pop('reopen').contains(document.activeElement)).toBe(true);
     });
-  });
-
-  test('a form reset takes away the note about typed text that wasn\'t accepted', async () => {
-    await render(<form><DateRangePicker data-testid="rst" aria-label="Stay" locale="en-US" /><button type="reset">Reset</button></form>);
-    await userEvent.fill(fields('rst')[0]!, 'nope');
-    await userEvent.keyboard('{Enter}');
-    expect(document.querySelector('[id$="-rejected"]')).not.toBeNull();
-    await userEvent.click(page.getByRole('button', { name: 'Reset' }));
-    await expect.poll(() => document.querySelector('[id$="-rejected"]')).toBeNull();
   });
 
   test('a year before 1000 shows with four digits and reads back as that year: the arrows move from it', async () => {

@@ -344,3 +344,12 @@ test('collapsible with min={0}: a pane the left arrow collapsed comes back with 
   await userEvent.keyboard('{ArrowRight}');
   expect([first('s').hidden, now('s')]).toEqual([false, 5]);
 });
+
+describe('Splitter: Gemini, 26 December', () => {
+  test('AUD-003: a key something before it already handled (preventDefault) doesn\'t move the handle', async () => {
+    await render(<div onKeyDownCapture={(e) => { if (e.key === 'ArrowRight') e.preventDefault(); }}><Two defaultSize={50} /></div>);
+    handle('s').focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(now('s')).toBe(50);
+  });
+});

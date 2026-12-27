@@ -21,7 +21,9 @@ export const Sizes: Story = {
     {(['sm', 'md', 'lg'] as const).map((s) => <NumberInput key={s} {...args} aria-label={'Quantity, ' + s} size={s} />)}
   </div>,
 };
+/** Each step adds 0.25. */
 export const Decimals: Story = { args: { 'aria-label': 'Price', defaultValue: 9.5, step: 0.25, max: undefined, startIcon: 'attach_money' } };
+/** Money, written and typed the way each locale does it. */
 export const Locales: Story = {
   render: () => <div className="grid gap-3">
     <Field label="Harga (id-ID, rupiah)"><NumberInput locale="id-ID" defaultValue={1500000} step={500} min={0} formatOptions={{ style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }} /></Field>
@@ -29,6 +31,7 @@ export const Locales: Story = {
     <Field label="Rate (en-US, percent)"><NumberInput locale="en-US" defaultValue={0.15} min={0} max={1} formatOptions={{ style: 'percent' }} /></Field>
   </div>,
 };
+/** You keep the value in state, and can change it from outside. */
 export const Controlled: Story = {
   render: function Render() {
     const [guests, setGuests] = React.useState<number | null>(2);
@@ -37,6 +40,7 @@ export const Controlled: Story = {
     </Field>;
   },
 };
+/** The value is kept in cents, so no money is lost to rounding. */
 export const Currency: Story = {
   render: function Render() {
     const [cents, setCents] = React.useState<number | null>(1999);
@@ -49,12 +53,14 @@ export const Currency: Story = {
   },
 };
 
+/** Text that's longer than there's room for. */
 export const LongValue: Story = {
   args: { defaultValue: 123456789012, max: undefined },
   decorators: [(Story) => <div style={{ width: 140 }}><Story /></div>],
 };
 
 // Invalid shows through its Field's error; disabled and read-only both turn the steppers off.
+/** Invalid, disabled and read-only. */
 export const States: Story = {
   render: () => <div className="max-w-xs grid gap-3">
     <Field label="Invalid" error="Order at most 99."><NumberInput defaultValue={120} min={0} max={99} /></Field>

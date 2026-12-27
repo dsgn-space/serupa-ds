@@ -23,6 +23,7 @@ export const Sizes: Story = {
     {(['sm', 'md', 'lg'] as const).map((s) => <Textarea key={s} {...args} aria-label={'Message, ' + s} size={s} />)}
   </div>,
 };
+/** Grows as people type, up to `maxRows`. */
 export const AutoResize: Story = { name: 'Auto-resize', args: { autoResize: true, maxRows: 6, placeholder: 'Grows as you type, up to 6 lines' } };
 /** A comment box: Attach and Send in a row under the text, inside the box, with the count at its start. */
 export const Actions: Story = {
@@ -41,6 +42,7 @@ export const CountInField: Story = {
   </div>,
 };
 
+/** Invalid, read-only and disabled. */
 export const States: Story = {
   render: () => <div className="flex flex-col gap-3">
     <Textarea aria-label="Invalid" invalid defaultValue="Too short" />
@@ -49,6 +51,7 @@ export const States: Story = {
   </div>,
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => (
     <div style={{ width: 220 }}>

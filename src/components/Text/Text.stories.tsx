@@ -19,18 +19,22 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** Every size of the type scale. */
 export const Sizes: Story = {
   render: () => <div className="flex flex-col gap-2">{(['xs', 'sm', 'base', 'lg', 'xl'] as const).map((s) => <Text key={s} size={s}>text-{s}: The quick brown fox</Text>)}</div>,
 };
 
+/** Muted for text that matters less, and danger for errors. */
 export const Tones: Story = {
   render: () => <div className="flex flex-col gap-2">{(['neutral', 'muted', 'primary', 'danger'] as const).map((t) => <Text key={t} tone={t}>{t}: The quick brown fox</Text>)}</div>,
 };
 
+/** From normal to bold. */
 export const Weights: Story = {
   render: () => <div className="flex flex-col gap-2">{(['normal', 'medium', 'semibold', 'bold'] as const).map((w) => <Text key={w} weight={w}>{w}: The quick brown fox</Text>)}</div>,
 };
 
+/** One line that ends in an ellipsis. */
 export const Truncate: Story = {
   render: () => <div style={{ width: 200 }}><Text truncate>quarterly-report-final-version-2.pdf</Text></div>,
 };
@@ -40,6 +44,7 @@ export const Lines: Story = {
   render: () => <div className="max-w-xs"><Text lines={3}>Arrived two days early and well packed. The coffee is fresher than what I buy at the market: bright, a little fruity, and not bitter even as a strong espresso. I've ordered it three times now and it has been the same every time, which matters more to me than anything else. The 250 g bag lasts about two weeks.</Text></div>,
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => (
     <div style={{ width: 200 }}>

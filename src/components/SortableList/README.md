@@ -37,27 +37,27 @@ Drawn from the `Horizontal` story.
 2. **Handle** (`.srp-sortable-list__handle`): drag it, or press Space and use the arrow keys, to move the item.
 3. **Content** (`.srp-sortable-list__content`): what the item shows.
 
-## Usage
+## How to use
 
 - Name the list with `aria-label` (or `aria-labelledby`), and give each item a short name with `getLabel`. The name goes on its handle ("Reorder Write the brief") and in every announcement.
 - `getKey` must return a stable id, not the index, so focus and any state inside a row follow it as it moves.
 - Save the new order in `onReorder`. It's called once, on drop, and only when the position changed; it gets the new array and `{ from, to }` (from 0). If saving can fail, put the old order back and say so.
-- Rows that are only read: set `dragFrom="item"`, so the mouse can take a row anywhere. Leave the default, `"handle"`, where people select or copy a row's text.
+- Rows that are only read: set `dragFrom="item"`, so people can take a row anywhere. Leave the default, `"handle"`, where people select or copy a row's text.
 - Keep buttons, links and fields inside rows either way: they never start a drag.
+
+### Behavior
+
+- Pointer: press the handle and move more than 4px; the row follows the pointer and the others move out of its way. Letting go drops it. A press without moving picks the row up, as Space does; a press on another row's handle then drops it in that row's place, and a press on its own handle drops it where it is (WCAG 2.5.7: no drag needed). Picked up from the keyboard, it can still be dragged: dragging its handle carries it on with the pointer, and dragging another row's handle drops it where it stands and drags that row instead. Held near the top or bottom edge of the list's scrolling container (or of the window), it scrolls that way, faster nearer the edge, so a row can be moved past the screen.
+- `dragFrom="item"` lets people drag a row from anywhere on it, except its buttons, links and fields, as well as by the handle. A finger holds the row for a moment until it lifts, then drags; a swipe scrolls the page as usual. A click or a tap changes nothing.
+- Keyboard: Space or Enter on a handle picks the row up. The arrow keys move it one place, Home and End to either end. Space or Enter drops it, and so does leaving it, with Tab or a click elsewhere: it stays where it stands. Escape puts it back where it was. Focus stays on its handle throughout.
+- Nothing is reported until the drop, so a canceled move leaves your data alone.
+- `disabled` shows the rows without handles.
+- `orientation="horizontal"` lays the items out in a row (a board's columns, a set of tabs) that scrolls sideways inside itself when it doesn't fit: a drag moves sideways and scrolls at the left and right edges, and Left and Right follow the reading direction, so in right-to-left ArrowLeft moves an item later. Up and Down still move it earlier and later.
 
 ### Do and don't
 
 - **Do:** Give each item a short name with `getLabel`: it goes on its handle ("Reorder Write the brief") and in every announcement. (`DoShortNames`)
 - **Don't:** Name items in sentences: every handle and announcement repeats them in full. (`DontLongNames`)
-
-## Behavior
-
-- Pointer: press the handle and move more than 4px; the row follows the pointer and the others move out of its way. Letting go drops it. A press without moving picks the row up, as Space does; a press on another row's handle then drops it in that row's place, and a press on its own handle drops it where it is (WCAG 2.5.7: no drag needed). Picked up from the keyboard, it can still be dragged: dragging its handle carries it on with the pointer, and dragging another row's handle drops it where it stands and drags that row instead. Held near the top or bottom edge of the list's scrolling container (or of the window), it scrolls that way, faster nearer the edge, so a row can be moved past the screen.
-- `dragFrom="item"` lets the mouse drag a row from anywhere on it, except its buttons, links and fields, as well as by the handle. A click still changes nothing. Touch keeps to the handle, so a finger on a row scrolls the page.
-- Keyboard: Space or Enter on a handle picks the row up. The arrow keys move it one place, Home and End to either end. Space or Enter drops it, and so does leaving it, with Tab or a click elsewhere: it stays where it stands. Escape puts it back where it was. Focus stays on its handle throughout.
-- Nothing is reported until the drop, so a canceled move leaves your data alone.
-- `disabled` shows the rows without handles.
-- `orientation="horizontal"` lays the items out in a row (a board's columns, a set of tabs) that scrolls sideways inside itself when it doesn't fit: a drag moves sideways and scrolls at the left and right edges, and Left and Right follow the reading direction, so in right-to-left ArrowLeft moves an item later. Up and Down still move it earlier and later.
 
 ## Accessibility
 
@@ -89,8 +89,10 @@ Drawn from the `Horizontal` story.
 | `onReorder` | `(items: T[], move: { from, to }) => void` | | On drop, when the position changed. |
 | `disabled` | `boolean` | `false` | No handles. |
 | `reorderLabel` | `string` | `'Reorder'` | The word before the item's name on its handle. |
-| `dragFrom` | `'handle' \| 'item'` | `'handle'` | What the mouse drags by: the handle, or anywhere on the row too. Touch keeps to the handle. |
+| `dragFrom` | `'handle' \| 'item'` | `'handle'` | What a row is dragged by: the handle, or anywhere on the row too (a finger holds it for a moment first). |
 | `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | A column or a row. |
+
+It leaves out `onChange` of the `<ul>` it renders. It takes no `children`.
 
 Every other prop, `className` and `ref` go to the `<ul>`, which has `data-component="sortable-list"`. `autoFocus` focuses the first handle. A row has `data-state="dragging"` while it moves.
 

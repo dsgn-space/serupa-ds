@@ -285,10 +285,10 @@ describe('PeriodPicker', () => {
     expect(bs[0]!.getAttribute('lang')).toBe('de-DE');
   });
 
-  test('contrast in every theme: text and placeholder 4.5:1 on the field, icon 3:1, the soft border 1.3:1; periods and the title 4.5:1 on the popup, the chosen one on primary, this one in primary', () => {
+  test('contrast in every theme: text 4.5:1 on the field, the placeholder (fg-tertiary, as Input\'s) and the icon 3:1, the soft border 1.3:1; periods and the title 4.5:1 on the popup, the chosen one on primary, this one in primary', () => {
     expect(lowContrast([
       ['text', 'var(--fg)', 'var(--fill-quaternary)', 4.5],
-      ['placeholder', 'var(--fg-secondary)', 'var(--fill-quaternary)', 4.5],
+      ['placeholder', 'var(--fg-tertiary)', 'var(--fill-quaternary)', 3],
       ['icon', 'var(--fg-tertiary)', 'var(--fill-quaternary)', 3],
       ['border, soft by design: under 3:1 on purpose, held to 1.3:1 (README, Accessibility)', 'var(--border)', 'var(--bg-raised)', 1.3],
       ['period', 'var(--fg)', 'var(--bg-raised)', 4.5],
@@ -422,5 +422,15 @@ describe('PeriodPicker (hunt s4)', () => {
     await render(<PeriodPicker aria-label="Report month" locale="fa-IR" defaultValue="2026-01" />);
     // 2026-01 is January 2026 (ژانویهٔ ۲۰۲۶), not Dey 1404 of the Persian calendar.
     expect(button().textContent).toBe(new Intl.DateTimeFormat('fa-IR', { month: 'long', year: 'numeric', calendar: 'gregory' }).format(new Date(2026, 0, 1)));
+  });
+});
+
+describe('PeriodPicker: Gemini, 26 December', () => {
+  test('AUD-002: aria-readonly="true" keeps aria-readonly on the button and it doesn\'t open', async () => {
+    await render(<EnUS><PeriodPicker aria-label="Billing month" aria-readonly="true" /></EnUS>);
+    expect(button().getAttribute('aria-readonly')).toBe('true');
+    await userEvent.click(button());
+    await userEvent.keyboard('{ArrowDown}');
+    expect(button().getAttribute('aria-expanded')).toBe('false');
   });
 });

@@ -24,7 +24,8 @@ afterEach(() => { document.removeEventListener('mouseup', likeSafari, true); });
 
 const button = (name: string) => page.getByRole('button', { name, exact: true });
 const now = () => document.activeElement as HTMLElement;
-const ringed = () => now().matches(':focus-visible');
+// The ring the styles draw: where focus() has no focusVisible option (Chrome 129), what got focus quietly is marked.
+const ringed = () => now().matches(':focus-visible:not([data-srp-quiet])');
 
 function Boxes() {
   const [open, setOpen] = React.useState(false);

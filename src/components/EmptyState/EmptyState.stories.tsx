@@ -21,6 +21,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** A search that found nothing says what was searched, and how to start again. */
 export const NoResults: Story = {
   render: () => (
     <Card style={{ maxWidth: 480 }}>
@@ -29,6 +30,7 @@ export const NoResults: Story = {
   ),
 };
 
+/** Offers other searches when the words may be misspelled. */
 export const NoResultsWithSuggestions: Story = {
   name: 'No results, with suggestions',
   render: () => (
@@ -39,20 +41,25 @@ export const NoResultsWithSuggestions: Story = {
   ),
 };
 
+/** A dashed frame, for a place that takes files or new items. */
 export const Dashed: Story = { args: { variant: 'dashed', icon: 'upload', title: 'Drop files here', description: 'PNG, JPG or PDF, up to 10 MB.', actions: <Button variant="outline">Choose files</Button> } };
 
+/** For a card or a panel. */
 export const Small: Story = { args: { size: 'sm' } };
 
+/** Without an icon or a button, when there's nothing to do. */
 export const TextOnly: Story = {
   name: 'Text only',
   args: { icon: undefined, actions: undefined, title: 'Nothing here', description: 'Items you archive show up here.' },
 };
 
+/** A small dashed frame, for one missing picture or file. */
 export const DashedSmall: Story = {
   name: 'Dashed, small',
   args: { variant: 'dashed', size: 'sm', icon: 'add_photo_alternate', title: 'Add a cover image', description: undefined, actions: <Button variant="outline" size="sm">Upload</Button> },
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => (
     <div className="w-full" style={{ maxWidth: 280 }}>

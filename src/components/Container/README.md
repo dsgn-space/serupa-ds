@@ -24,7 +24,7 @@ import { Container } from '@diki-stwn/serupa-ds';
 - Laying items out in columns: use [Grid](../Grid/README.md) instead.
 - A bordered or shaded box around content: use [Card](../Card/README.md) instead.
 
-## Usage
+## How to use
 
 - Give the header, main content and footer Containers of the same `size`, so their edges line up.
 - Use `size="prose"` for reading, and a wider size for pages of cards or tables.

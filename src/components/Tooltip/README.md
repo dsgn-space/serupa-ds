@@ -33,7 +33,14 @@ import { Tooltip, Icon, IconButton, Button } from '@diki-stwn/serupa-ds';
 - Anything people need to do the task: put it in the page instead, such as the `hint` of a [Field](../Field/README.md). Touch screens have no hover.
 - Error or status messages: use the error in [Field](../Field/README.md) or an [Alert](../Alert/README.md) instead.
 
-## Usage
+## Anatomy
+
+Drawn from the `Bottom` story.
+
+1. **Trigger** (`.srp-icon-btn`): the control the tooltip describes.
+2. **Tooltip** (`.srp-tooltip`): the hint, on hover and on keyboard focus.
+
+## How to use
 
 - The trigger is one element that passes its ref and props on to a DOM element: a Button, IconButton or link, or your own component written with `React.forwardRef` (or the `ref` prop in React 19) that spreads what it gets. A text, several elements or a Fragment throws an error that names the component, and a trigger that drops its ref warns once in the console ("Serupa: Tooltip's trigger doesn't forward its ref to an element.").
 - Keep `content` to a short line of text, a few words where you can.

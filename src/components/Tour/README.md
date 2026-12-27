@@ -41,7 +41,7 @@ Drawn from the `Default` story, opened.
 
 The element the step points at gets a 2px primary ring (`[data-tour-target]`), set by the tour and taken off when it moves on.
 
-## Usage
+## How to use
 
 - Keep it short: three to five steps, a title and a sentence or two each. Say what the part does for them, not what it is.
 - Start it from something they press, or once on a first visit, and remember (`onFinish`, `onOpenChange`) that they've seen it.
@@ -82,6 +82,8 @@ The element the step points at gets a 2px primary ring (`[data-tour-target]`), s
 | `onStepChange` | `(step) => void` | | Called with the new step on Back or Next. |
 | `onFinish` | `() => void` | | Called when Done is pressed on the last step, before it closes. |
 | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `2` | The heading level of each title. |
+
+It leaves out `content`, `role` and `title` of the `<div>` it renders. It takes no `children`.
 
 `className`, `id`, `ref` and other props go to the panel's `<div>` (its title and text take ids made from `id`). The words (Back, Next, Done, Step 2 of 4, Close) come from `<SerupaProvider labels>`.
 

@@ -38,7 +38,7 @@ Drawn from the `Playground` story.
 2. **Thirds** (`.srp-image-cropper__grid`): thin lines in thirds while the picture is dragged.
 3. **Zoom row** (`.srp-image-cropper__zoom`): Zoom out, a small [Slider](../Slider/README.md) named "Zoom", Zoom in.
 
-## Usage
+## How to use
 
 - Name it: a [Field](../Field/README.md) label ("Profile photo") or `aria-label`.
 - Match `aspect` and `shape` to where the picture goes: `shape="circle"` for an avatar, `aspect={16 / 9}` for a cover. A round crop is still a square picture; the avatar draws the circle.
@@ -86,6 +86,8 @@ Tab reaches the frame, then the zoom row; the slider takes its usual keys.
 | `crossOrigin` | `'' \| 'anonymous' \| 'use-credentials'` | | For another site's picture, so `cropImage` can read it. |
 | `disabled` | `boolean` | | Turns moving and zooming off. |
 | `id` | `string` | | Goes to the root `<div role="group">`; inside a Field, the Field's label names it through this id. |
+
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onCropChange` instead.
 
 `className`, `ref` and other props go to the root `<div>`.
 

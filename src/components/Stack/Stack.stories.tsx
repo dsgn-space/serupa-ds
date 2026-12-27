@@ -22,6 +22,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** Side by side, here with two buttons at the end. */
 export const Row: Story = {
   render: () => (
     <Stack direction="row" gap={2} justify="end">
@@ -33,22 +34,27 @@ export const Row: Story = {
 
 // One value per screen width: the fields stack on a phone and sit side by side from 768px, with more space on a
 // wide screen. Drawn by media queries, so the server's HTML is already laid out.
+/** Stacked on a phone and side by side from 768px. */
 export const PerScreenWidth: Story = {
   render: () => <Stack direction={{ base: 'column', md: 'row' }} gap={{ base: 2, lg: 6 }}><Box>One</Box><Box>Two</Box><Box>Three</Box></Stack>,
 };
 
+/** `gap` takes the steps of the spacing scale. */
 export const Gaps: Story = {
   render: () => <Stack gap={6}>{([1, 2, 4, 8] as const).map((g) => <Stack key={g} direction="row" gap={g}><Box>gap={g}</Box><Box>B</Box><Box>C</Box></Stack>)}</Stack>,
 };
 
+/** Items move onto a new line when there's no room. */
 export const Wrap: Story = {
   render: () => <div style={{ maxWidth: 260 }}><Stack direction="row" gap={2} wrap>{['Design', 'Research', 'Engineering', 'Marketing', 'Sales'].map((t) => <Box key={t}>{t}</Box>)}</Stack></div>,
 };
 
+/** A real list, so screen readers say how many items it has. */
 export const AsList: Story = {
   render: () => <Stack as="ul" gap={2}>{['Invoices', 'Receipts', 'Contracts'].map((t) => <li key={t}><Box>{t}</Box></li>)}</Stack>,
 };
 
+/** How items of different heights line up. */
 export const Align: Story = {
   render: () => <Stack gap={4}>{(['start', 'center', 'end', 'baseline', 'stretch'] as const).map((a) => (
     <Stack key={a} direction="row" gap={2} align={a} className="min-h-16 rounded-md border border-separator p-2">
@@ -57,6 +63,7 @@ export const Align: Story = {
   ))}</Stack>,
 };
 
+/** Long words and many items, in a narrow space. */
 export const Overflow: Story = {
   args: { direction: 'row', wrap: true, gap: 2, children: [<Box key="1" wrap>Donaudampfschifffahrtsgesellschaftskapitänskajüte</Box>, <Box key="2">A box with a long label</Box>, <Box key="3">Three</Box>, <Box key="4">Four</Box>] },
   render: (args) => <div className="w-60"><Stack {...args} /></div>,

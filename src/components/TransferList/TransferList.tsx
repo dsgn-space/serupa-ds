@@ -2,7 +2,7 @@
 import { listFormat } from '../../internal/intl';
 import * as React from 'react';
 import { useControllable } from '../../internal/controllable';
-import { useMergedRef, cn, domId, omit } from '../../internal/cn';
+import { useMergedRef, cn, domId, isInvalid, omit } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { useLocale, useSettings } from '../../internal/provider';
 import { displayNumber } from '../../internal/numbers';
@@ -71,7 +71,7 @@ function TransferListRender({ ref, ...given }: TransferListProps & React.RefAttr
   const props = useFieldControl(given);   // a surrounding Field's id, hint, required, invalid and disabled
   const fieldLabel = React.useContext(FieldContext)?.labelId;   // a Field's <label for> can't name a group, so it's aria-labelledby
   // A Field's required (aria-required) isn't kept: role="group" can't carry it. Its own required checks the count.
-  const rest = omit(props, { options: 1, value: 1, defaultValue: 1, onValueChange: 1, name: 1, form: 1, disabled: 1, readOnly: 1, invalid: 1, required: 1, 'aria-required': 1, 'aria-errormessage': 1, availableLabel: 1, chosenLabel: 1, className: 1, autoFocus: 1 } as const);
+  const rest = omit(props, { options: 1, value: 1, defaultValue: 1, onValueChange: 1, name: 1, form: 1, disabled: 1, readOnly: 1, invalid: 1, required: 1, 'aria-required': 1, 'aria-errormessage': 1, 'aria-invalid': 1, availableLabel: 1, chosenLabel: 1, className: 1, autoFocus: 1 } as const);
   const { options, value: valueIn, defaultValue, onValueChange, name, form, disabled, invalid, availableLabel, chosenLabel, className, autoFocus } = props;
   const nameRef = useNameCheck('TransferList', NAME_HOW.group);
   const sds = useSettings(words), locale = useLocale();
@@ -90,7 +90,7 @@ function TransferListRender({ ref, ...given }: TransferListProps & React.RefAttr
   const inDisabledFieldset = useFieldsetDisabled(root);
   const off = !!disabled || inDisabledFieldset;
   const readOnly = !!props.readOnly && !off, required = !!props.required;
-  const marked = !!invalid || missing;
+  const marked = isInvalid(invalid, props['aria-invalid']) || missing;
 
   const isChosen = new Set(chosen);
   const left = options.filter((o) => !isChosen.has(o.value));

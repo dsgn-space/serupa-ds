@@ -21,6 +21,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** A tone for each kind of subject. */
 export const Tones: Story = {
   render: (args) => <div className="flex flex-wrap gap-3">
     <IconTile {...args} tone="neutral" icon={icons.Description} />
@@ -32,6 +33,7 @@ export const Tones: Story = {
   </div>,
 };
 
+/** Every size, side by side. */
 export const Sizes: Story = {
   render: (args) => <div className="flex flex-wrap items-end gap-3">
     {(['sm', 'md', 'lg', 'xl'] as const).map((s) => <IconTile key={s} {...args} size={s} />)}
@@ -40,6 +42,7 @@ export const Sizes: Story = {
 };
 
 // The usual place: at the start of a card's header or a settings row, beside the title that says what it is.
+/** Beside a title, to tell a few subjects apart. */
 export const InACard: Story = {
   name: 'In a card',
   render: (args) => <div className="flex flex-col gap-3" style={{ maxWidth: 420 }}>
@@ -58,6 +61,7 @@ export const InACard: Story = {
   </div>,
 };
 // Stress: a long unbroken title and text in a narrow card. The tile keeps its size and doesn't shrink as the text wraps.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => (
     <Card style={{ maxWidth: 280 }}>

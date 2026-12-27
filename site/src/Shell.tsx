@@ -1,5 +1,5 @@
 // The frame every page sits in: a skip link, the top bar (sections, search, theme), the section's pages beside the
-// content, and the footer. All of it is Serupa's own components.
+// content, and the footer under the content. All of it is Serupa's own components.
 import * as React from 'react';
 import { Button } from '../../src/components/Button/Button';
 import { CommandPalette, type Command } from '../../src/components/CommandPalette/CommandPalette';
@@ -135,7 +135,7 @@ export function Shell({ children, aside, english = false }: { children: React.Re
       brand={<a href={href('/')} className="site-brand" aria-label={say('Serupa, home')}><svg className="site-brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 2h2v2h-2zM5 2h2v2h-2zM17 2h2v2h-2zM20 2h2v2h-2zM2 5h2v2h-2zM5 5h2v2h-2zM8 5h2v2h-2zM14 5h2v2h-2zM17 5h2v2h-2zM20 5h2v2h-2zM5 8h2v2h-2zM8 8h2v2h-2zM14 8h2v2h-2zM17 8h2v2h-2zM11 11h2v2h-2zM5 14h2v2h-2zM8 14h2v2h-2zM14 14h2v2h-2zM17 14h2v2h-2zM2 17h2v2h-2zM5 17h2v2h-2zM8 17h2v2h-2zM14 17h2v2h-2zM17 17h2v2h-2zM20 17h2v2h-2zM2 20h2v2h-2zM5 20h2v2h-2zM17 20h2v2h-2zM20 20h2v2h-2z" /></svg>Serupa</a>}
       // Search and the theme switches are for the screen: a printed page leaves them out.
       actions={<div className="contents" data-print="hide">
-        <Button className="site-search" variant="outline" size="sm" startIcon="search" onClick={() => setSearch(true)}>{say('Search')} <Kbd keys={['mod', 'K']} size="sm" /></Button>
+        <Button className="site-search" variant="outline" startIcon="search" onClick={() => setSearch(true)}>{say('Search')} <Kbd keys={['mod', 'K']} size="sm" /></Button>
         <IconButton className="site-search-compact" icon="search" label={say('Search')} variant="ghost" onClick={() => setSearch(true)} />
         <SiteLanguageMenu path={path} />
         <ThemeControls />
@@ -159,15 +159,15 @@ export function Shell({ children, aside, english = false }: { children: React.Re
           : english ? children : <PageWords>{children}</PageWords>}
       </main>
       {aside && <aside className="site-aside" aria-label={foreign ? 'On this page' : say('On this page')} lang={foreign ? 'en' : undefined} data-print="hide">{aside}</aside>}
+      <PageWords><footer className="site-footer">
+        <p>{say('Serupa {version}, designed and built by Diki.', { version: __VERSION__ })}</p>
+        <p className="flex flex-wrap gap-4">
+          <Link href="/about" tone="neutral" underline="hover">{say('The story')}</Link>
+          <Link href="/changelog" tone="neutral" underline="hover">{say('Changelog')}</Link>
+          <Link href="/accessibility-statement" tone="neutral" underline="hover">{say('Accessibility')}</Link>
+          <Link href="/versioning-and-tools" tone="neutral" underline="hover">{say('Versioning')}</Link>
+        </p>
+      </footer></PageWords>
     </div>
-    <PageWords><footer className="site-footer">
-      <p>{say('Serupa {version}, designed and built by Diki.', { version: __VERSION__ })}</p>
-      <p className="flex flex-wrap gap-4">
-        <Link href="/about" tone="neutral" underline="hover">{say('The story')}</Link>
-        <Link href="/changelog" tone="neutral" underline="hover">{say('Changelog')}</Link>
-        <Link href="/accessibility-statement" tone="neutral" underline="hover">{say('Accessibility')}</Link>
-        <Link href="/versioning-and-tools" tone="neutral" underline="hover">{say('Versioning')}</Link>
-      </p>
-    </footer></PageWords>
   </div>;
 }

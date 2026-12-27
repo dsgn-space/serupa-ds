@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { THEMES, color, contrast, css, press, flexAlign } from '../../../tools/test/vitest/helpers';
 import { Badge } from '../Badge/Badge';
 import { Button } from '../Button/Button';
@@ -463,5 +463,29 @@ describe('Card with a link and onClick (bug hunt C22)', () => {
     await render(<Card href="#p" id="frag">{pinned && <><CardHeader title="Roadmap" /><CardBody>Q3 plans</CardBody></>}</Card>);
     const as = [...document.getElementById('frag')!.querySelectorAll('a')];
     expect(as.map((a) => [a.closest('h3') != null, a.textContent])).toEqual([[true, 'Roadmap']]);
+  });
+});
+
+describe('Card: Gemini, 26 December', () => {
+  // At 320px (WCAG 1.4.10), with the page's own margin off, and the root font doubled for 200% zoom: how wide the
+  // page is, and how far left anything starts.
+  const narrow = async (ui: React.ReactNode, zoom = false) => {
+    await page.viewport(320, 700);
+    const root = document.documentElement, was = [document.body.style.margin, root.style.fontSize] as const;
+    document.body.style.margin = '0';
+    if (zoom) root.style.fontSize = '200%';
+    try {
+      const screen = await render(ui);
+      await new Promise((r) => requestAnimationFrame(r));
+      const left = Math.min(0, ...[...screen.container.querySelectorAll('*')].map((e) => Math.round(e.getBoundingClientRect().left)));
+      const width = root.scrollWidth;
+      await screen.unmount();
+      return { width, left };
+    } finally { document.body.style.margin = was[0]; root.style.fontSize = was[1]; await page.viewport(900, 700); }
+  };
+
+  test('AUD-001: a long action in the header stays in the card at 320px, at 100% and 200%', async () => {
+    const ui = <Card><CardHeader title="Card title" description="Short description" action={<Button>Download complete annual report PDF</Button>} /><CardBody>Body text.</CardBody></Card>;
+    expect([(await narrow(ui)).width, (await narrow(ui, true)).width]).toEqual([320, 320]);
   });
 });

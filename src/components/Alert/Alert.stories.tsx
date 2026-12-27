@@ -16,6 +16,7 @@ const Col = ({ children }: { children: React.ReactNode }) => <div className="fle
 
 export const Playground: Story = {};
 
+/** One tone for each kind of message. Each has its own icon, so color isn't the only sign. */
 export const Tones: Story = {
   render: () => <Col>
     <Alert>A new version is available.</Alert>
@@ -26,6 +27,7 @@ export const Tones: Story = {
   </Col>,
 };
 
+/** A title says what happened, and the buttons say what people can do about it. */
 export const WithActions: Story = {
   name: 'With a title and actions',
   render: () => <Col>
@@ -33,6 +35,7 @@ export const WithActions: Story = {
   </Col>,
 };
 
+/** `onDismiss` adds a close button. You hide the alert. */
 export const Dismissible: Story = {
   render: function Render() {
     const [show, setShow] = React.useState(true);
@@ -40,6 +43,7 @@ export const Dismissible: Story = {
   },
 };
 
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   render: (args) => (
     <div className="w-full" style={{ maxWidth: 280 }}>

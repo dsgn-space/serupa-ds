@@ -15,7 +15,7 @@
       "degraded": {
         "$type": "color",
         "$value": "{color.warning}",
-        "$description": "A degraded day's stripes and outline (3:1).",
+        "$description": "A degraded day (3:1).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--status-tracker-degraded"

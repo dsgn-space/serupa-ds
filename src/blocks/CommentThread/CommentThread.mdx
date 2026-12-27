@@ -5,7 +5,7 @@ import * as Stories from './CommentThread.stories';
 
 # Comment thread
 
-Comments with who wrote them and when, a reply box with a character count, and Edit and Delete for your own comments, with Undo. It's built from Avatar, RelativeTime, Field, Textarea, Button and Toast.
+Comments with who wrote them and when, a reply box with a character count, and Edit and Delete for your own comments, with Undo. It's built from Avatar, RelativeTime, Field, Textarea (MentionInput when people can be mentioned), Button and Toast.
 
 <Canvas of={Stories.Default} />
 
@@ -29,6 +29,7 @@ Comments with who wrote them and when, a reply box with a character count, and E
 - **Delete has Undo instead of a confirmation.** The comment leaves the list at once, and focus moves to the next comment (or the one before, or the heading), so it isn't lost. A toast offers Undo, which brings the comment back and focuses it. `onDelete` only runs once the toast has gone without Undo. The toast's time stops while it's hovered or focused, and F8 reaches it.
 - **Loading says so once** (4.1.3). With `loading`, skeleton comments stand in for the list, which says it's busy; only the first is named ("Loading comments"), so a screen reader hears it once. The reply box is there from the start.
 - **A load that fails says so** (3.3.1). Set `loadFailed` and pass `onRetry`: "Couldn’t load the comments" with Try again stands in for the list and the reply box, since a reply to comments no one can see would be a guess.
+- **Mentions, when you pass `people`.** The reply and edit boxes become MentionInputs: typing @ lists who can be mentioned, and the hint says so in words ("Type @ to mention someone", 3.3.2). A mention in a comment shows in bold, so it doesn't rest on color alone (1.4.1). `onReply` and `onEdit` get `{ mentions }`, the people the text mentions, in order, for you to notify.
 - **Another language**: every word is in `labels`, with English defaults. `replyHint` is a function of the limit.
 
 <Canvas of={Stories.Empty} />
@@ -45,4 +46,4 @@ Comments with who wrote them and when, a reply box with a character count, and E
 
 ## Copying it
 
-Copy `CommentThread.tsx` and `CommentThread.test.tsx`, and change the imports to `@diki-stwn/serupa-ds`.
+`npx serupa-add CommentThread` writes it with `EmptyStates.tsx`, the block its failed-to-load state comes from. By hand, copy `CommentThread.tsx`, `CommentThread.test.tsx` and `src/blocks/EmptyStates/EmptyStates.tsx`, and change the imports to `@diki-stwn/serupa-ds`.

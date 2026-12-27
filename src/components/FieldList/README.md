@@ -39,17 +39,15 @@ import { FieldList, Field, Input } from "@diki-stwn/serupa-ds";
 
 ## Anatomy
 
-Drawn from the `Errors` story.
+Drawn from the `Playground` story.
 
 1. **Legend** (`.srp-field-list__label`): the list's name.
 2. **Row** (`.srp-field-list__row`): one item, a group named by `itemLabel`.
 3. **Fields** (`.srp-field-list__fields`): the row's fields, side by side, wrapping in a narrow column.
 4. **Remove** (`.srp-field-list__remove`): takes the row away; hidden at `min`.
-5. **Field error** (`.srp-field__error`): what's wrong with one field, under it.
-6. **List error** (`.srp-field-list__error`): what's wrong with the list as a whole, under the legend.
-7. **Add** (`.srp-field-list__add`): adds a row at the end; at `max`, the limit shows beside it.
+5. **Add** (`.srp-field-list__add`): adds a row at the end; at `max`, the limit shows beside it.
 
-## Usage
+## How to use
 
 - Name the rows by what they are, with their place: `itemLabel={(i) => "Phone " + (i + 1)}`. Screen readers hear it as the row's name, and it's in each Remove button ("Remove Phone 2") and in what's announced ("Phone 3 added").
 - Say what Add adds: "Add phone", not "Add" or "Add more".
@@ -103,6 +101,8 @@ Drawn from the `Errors` story.
 | `errors` | `(ReactNode \| Record<string, ReactNode>)[]` | none | An error for each row, by place: `{ number: "…" }` names the field it's about, words alone are about the whole row |
 | `reorderable` | boolean | `false` | A handle on each row puts the rows in order ([SortableList](../SortableList/README.md)) |
 | `disabled` | boolean | `false` | Disables every field, Remove and Add |
+
+It leaves out `onChange` of the `<fieldset>` it renders. A change comes through `onValueChange` instead.
 
 `className`, `ref` and other props go to the `<fieldset>`, which has `data-component="field-list"`.
 

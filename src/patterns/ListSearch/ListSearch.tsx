@@ -186,7 +186,7 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
             bulkActions={<><Button size="sm" variant="outline" onClick={exportRows}>Export</Button><Button size="sm" variant="outline" onClick={archive}>Archive</Button></>}
           >
             {loadFailed ? (
-              <EmptyLoadFailed title="Couldn’t load projects" onRetry={() => onRetry?.()} headingLevel={2} />
+              <EmptyLoadFailed title="Couldn’t load projects" onRetry={onRetry} headingLevel={2} />
             ) : loading ? (
               // The header stays, so the columns don't move when the rows arrive; the placeholder rows are decorative.
               <Table caption="Projects" hideCaption loading>

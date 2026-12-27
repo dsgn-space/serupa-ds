@@ -44,7 +44,7 @@ Drawn from the `MoreMenu` story.
 1. **Toolbar** (`.srp-toolbar`): the row (or column) of controls, on its own surface, with one Tab stop.
 2. **More** (`.srp-toolbar__more`): with `overflow`, the button at the end of the row that opens the controls with no room; it shows only while one is hidden.
 
-## Usage
+## How to use
 
 - Put any controls inside, at any depth: Buttons, IconButtons, ToggleButtons, ButtonGroups, a Menu's trigger, a Select or an Input. Set `size` on the toolbar and every button in it takes it, in its ButtonGroups too (a button's own `size` still wins); give a Select or an Input in it the same `size` yourself.
 - Use a vertical [Divider](../Divider/README.md) between groups in a row, or a horizontal one in a column. It takes the row's height.

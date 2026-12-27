@@ -45,7 +45,7 @@ Drawn from the `Open` story.
 6. **Time** (`.srp-notification-center__time`): when it happened.
 7. **Unread** (`.srp-notification-center__dot`): marks one not read yet, also in words for screen readers.
 
-## Usage
+## How to use
 
 - Call `useToastHistory()` once, in the layout that renders the `<Toaster>`, and pass its `items` to the NotificationCenter. It keeps up to `limit` (50) toasts shown while it's mounted.
 - Or pass your own `items` (from a server, say): `{ id, title, description?, tone?, time?, read? }`, newest first. Keep `read` in your state and set it in `onMarkRead` and `onMarkAllRead`.
@@ -53,12 +53,7 @@ Drawn from the `Open` story.
 - Give `onMarkRead`, `onMarkAllRead` and `onClear` for the buttons you want; without a handler, its button isn't shown.
 - Give `settingsHref` when your app has notification settings, so people can turn off what they don't want from where they meet too many.
 
-### Do and don't
-
-- **Do:** Write titles that say what happened ("Payment failed", "Invoice sent"). (`Open`)
-- **Don't:** Write titles like "Update": people have to open each one to learn what it's about. (`DontVagueTitles`)
-
-## Behavior
+### Behavior
 
 - It's a [Drawer](../Drawer/README.md) from the end edge (the right in a left-to-right page): it opens and closes like one, and takes its `placement`, `size` and `modal` props.
 - Each notification shows its tone icon, title, description and time ("5 min. ago", in [RelativeTime](../RelativeTime/README.md)). Unread ones have a dot at the end and a semibold title.
@@ -67,11 +62,16 @@ Drawn from the `Open` story.
 - `useToastHistory` records a toast when it's shown, unread. A toast replaced by its id (`toast.promise`'s "Saving…" then "Saved") stays one entry with the newer words. A repeat ("×3" in the Toaster) moves it back to the top, unread again.
 - With no notifications, it says "No notifications yet" (`emptyText`).
 
+### Do and don't
+
+- **Do:** Write titles that say what happened ("Payment failed", "Invoice sent"). (`Open`)
+- **Don't:** Write titles like "Update": people have to open each one to learn what it's about. (`DontVagueTitles`)
+
 ## Accessibility
 
 - The drawer is named by its title, "Notifications". The list is a `<ul>`, so screen readers hear how many there are.
 - An unread one's title starts with "Unread:", for screen readers; the dot is hidden from them. Tone icons are hidden too, so put the meaning in the title.
-- **Contrast:** descriptions and times read 4.5:1, and the unread dot 3:1, on the drawer in every theme (`NotificationCenter.test.tsx`). In forced colors (Windows high contrast) the dot is drawn in CanvasText, so it doesn't vanish into the Canvas background.
+- **Contrast:** descriptions and times read 4.5:1, and the unread dot 3:1, on the drawer in every theme but Yellow Light, whose dot is 1.9:1 by its token plan (`NotificationCenter.test.tsx`). An unread one also has a bolder title and says so in words for screen readers, so nothing rests on the dot alone. In forced colors (Windows high contrast) the dot is drawn in CanvasText, so it doesn't vanish into the Canvas background.
 - **What's still yours:** name the button that opens it with the unread count, and say what each notification is about in its title, not only its tone.
 
 ### Keyboard
@@ -81,16 +81,6 @@ Drawn from the `Open` story.
 | <kbd>Tab</kbd> | Moves through the drawer: the ×, each "Mark as read", then the footer's settings link and buttons. |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Chooses the focused button. |
 | <kbd>Escape</kbd> | Closes it, and focus goes back to where it was. |
-
-## useToastHistory(options)
-
-| Option or field | Type | Default | Notes |
-| --- | --- | --- | --- |
-| `limit` | number | `50` | The most kept; older ones drop off. |
-| `items` | `NotificationItem[]` | | Returned: the toasts shown since it mounted, newest first. |
-| `unread` | number | | Returned: how many are unread. |
-| `markRead` | `(id?) => void` | | Returned: marks one read, or every one with no id. |
-| `clear` | `() => void` | | Returned: empties the list. |
 
 ## Props
 
@@ -104,12 +94,22 @@ Drawn from the `Open` story.
 | `onClear` | `() => void` | | Shows "Clear all" in the footer while the list has any. It can't be undone, so it asks first in the footer ("Clear every notification? This can’t be undone."), with focus on "Keep them"; the destructive "Clear all" beside it calls `onClear`. When the button chosen goes away, focus moves to the other one or to the empty line. |
 | `emptyText` | ReactNode | `"No notifications yet"` | What shows with none. |
 | `settingsHref` | string | | Where people choose which notifications they get. The footer then starts with a "Notification settings" link to it, so someone who gets too many can turn some off from the drawer. |
-| `description`, `footer`, `unsaved` | never | | Not taken: the list is the content, the footer holds its buttons, and there is nothing to edit. |
+| `children`, `description`, `footer`, `unsaved` | never | | Not taken: the list is the content, the footer holds its buttons, and there is nothing to edit. |
 | `open` | boolean | | Controlled: whether it's open. |
 | `defaultOpen` | boolean | `false` | Uncontrolled: open at first. |
 | `onOpenChange` | `(open, details) => void` | | Called when people ask to close it. |
 
 `placement`, `size`, `modal`, `className`, `ref` and other `<dialog>` attributes go to the [Drawer](../Drawer/README.md).
+
+### useToastHistory(options)
+
+| Option or field | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `limit` | number | `50` | The most kept; older ones drop off. |
+| `items` | `NotificationItem[]` | | Returned: the toasts shown since it mounted, newest first. |
+| `unread` | number | | Returned: how many are unread. |
+| `markRead` | `(id?) => void` | | Returned: marks one read, or every one with no id. |
+| `clear` | `() => void` | | Returned: empties the list. |
 
 ## Component tokens
 

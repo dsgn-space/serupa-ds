@@ -122,7 +122,7 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
           <OfflineBanner online={online} placement="inline" className="mb-6">These scores are from when the page loaded. They update when you’re back.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Challenges', href: '#challenges' }, { label: 'Leaderboard' }]} title="Leaderboard"
             description={loading || loadFailed || !players.length ? undefined : mine ? `You’re ${placeWords(mine).toLowerCase()} of ${num(players.length)} ${long}, with ${num(mine.points[period])} ${mine.points[period] === 1 ? 'point' : 'points'}.` : `${num(players.length)} ${players.length === 1 ? 'person' : 'people'} taking part.`} />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the leaderboard" onRetry={() => onRetry?.()} headingLevel={2} /></div>
+          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the leaderboard" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the leaderboard" /></Card>
             : !players.length ? <div className="pt-6"><EmptyState icon="leaderboard" title="No scores yet" headingLevel={2}
                 description="Every step you log earns points. The first people to log theirs show here." /></div> : (<>

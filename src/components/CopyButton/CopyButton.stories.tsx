@@ -13,7 +13,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+/** Only the icon, with its label for screen readers and in the tooltip. */
 export const IconOnly: Story = { args: { iconOnly: true, children: 'Copy the API key', variant: 'ghost' } };
+/** Beside a read-only field, at the same height. */
 export const WithAField: Story = {
   name: 'Next to a field',
   render: () => <div className="flex flex-wrap gap-2 items-center max-w-sm">
@@ -25,6 +27,7 @@ export const WithAField: Story = {
 /** When the browser refuses (here, on purpose): press it to see the error icon and "Couldn’t copy" for two seconds. */
 export const Failed: Story = { name: 'When copying fails', args: { value: () => Promise.reject(new Error('Refused')), children: 'Copy link', size: 'md' } };
 
+/** Text that's longer than there's room for. */
 export const LongLabel: Story = {
   render: (args) => (
     <div style={{ width: 200 }}>

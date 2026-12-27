@@ -51,7 +51,7 @@ Drawn from the `FooterLayouts` story.
 4. **Body** (`.srp-card__body`): the card's content.
 5. **Footer** (`.srp-card__footer`): actions or details at the end.
 
-## Usage
+## How to use
 
 - Use `outline` for most cards, `elevated` for content over the page, and `filled` for a panel inside another surface.
 - Give a linked card a `CardHeader` with a `title`: the title is the link and names it ("Atlas"), so screen reader users don't hear the whole card read out as one link.
@@ -59,12 +59,7 @@ Drawn from the `FooterLayouts` story.
 - Use `as="li"` for linked cards in a list.
 - For full-bleed media, set `padding="none"` and pad the parts yourself.
 
-### Do and don't
-
-- **Do:** Give a linked card a `CardHeader` with a `title`, so the title names the link ("Atlas"). (`DoTitleNamesLink`)
-- **Don't:** Leave a linked card without a title: screen readers read all of its text as the link's name. (`DontUntitledLink`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -73,6 +68,15 @@ Drawn from the `FooterLayouts` story.
 | Focus (a linked card) | From the keyboard: a 2px `fg-accent` outline, 2px outside the card |
 
 The hover border fades in 150ms (`motion-hover`, `ease-move`), at once with `prefers-reduced-motion`.
+
+### Related
+
+- [Grid](../Grid/README.md): lays out a set of cards in columns that fit the screen.
+
+### Do and don't
+
+- **Do:** Give a linked card a `CardHeader` with a `title`, so the title names the link ("Atlas"). (`DoTitleNamesLink`)
+- **Don't:** Leave a linked card without a title: screen readers read all of its text as the link's name. (`DontUntitledLink`)
 
 ## Accessibility
 
@@ -178,7 +182,3 @@ Each is an optional override: set it on the page, a container or one card. The l
 | `--card-press-scale` | `scale-100` | Size of a card with `href` while it's held down. 100%: off by default, since a press shows as the held wash (layer-pressed). Set it, e.g. to `var(--scale-97)`, to add a shrink. |
 | `--card-layer-pressed` | `0.1` | How strong the wash of the text color is on a card with `href` while it's held down (10%). |
 <!-- token-table:end -->
-
-## Related
-
-- [Grid](../Grid/README.md): lays out a set of cards in columns that fit the screen.

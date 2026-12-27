@@ -59,9 +59,11 @@
 .srp-kanban__handle { transition: background-color var(--motion-hover) var(--ease-move), color var(--motion-hover) var(--ease-move); }
 @media (prefers-reduced-motion: reduce) { .srp-kanban__handle { transition: none; } }
 .srp-kanban__handle[aria-pressed="true"] { background: var(--kanban-handle-active, var(--accent-subtle)); color: var(--kanban-text, var(--fg)); }
-/* dragFrom="item": the whole card can be taken by the mouse. The closed hand is only for a card the pointer carries: one
+/* dragFrom="item": the whole card can be taken. The closed hand is only for a card the pointer carries: one
    picked up with a click or the keyboard isn't in anyone's hand. */
 .srp-kanban[data-drag-from="item"] .srp-kanban__card { cursor: var(--cursor-grab); }
+/* A finger held on it picks it up, rather than selecting its words or opening the phone's menu for a link or picture. */
+@media (pointer: coarse) { .srp-kanban[data-drag-from="item"] .srp-kanban__card { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } }
 .srp-kanban[data-carrying], .srp-kanban[data-carrying] :is(.srp-kanban__card, .srp-kanban__handle) { cursor: var(--cursor-grabbing); }
 .srp-kanban__menu { flex: none; }
 .srp-kanban__loading > .srp-skeleton { flex: auto; }

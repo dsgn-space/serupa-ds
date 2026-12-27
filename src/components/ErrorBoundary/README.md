@@ -37,7 +37,15 @@ import { ErrorBoundary } from "@diki-stwn/serupa-ds";
 - For errors in event handlers, timers or promises: React doesn't send those to boundaries. Catch them in the handler.
 - Around the whole app only: a single top-level boundary takes the whole page down for one widget. Use several, close to what can fail.
 
-## Usage
+## Anatomy
+
+Drawn from the `Playground` story.
+
+1. **Box** (`.srp-error-boundary`): takes the place of what failed, and the focus if it was inside.
+2. **Message** (`.srp-alert__content`): what failed, and what people can do about it.
+3. **Try again** (`.srp-btn`): draws the content again.
+
+## How to use
 
 - Pass `onError` to log or report the error; the boundary itself doesn't send it anywhere.
 - Say what failed and what still works in `title` and `description` when you know ("Couldn't load the chart"), instead of the general default.

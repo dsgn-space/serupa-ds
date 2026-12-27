@@ -153,7 +153,7 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
           <OfflineBanner online={online} placement="inline" className="mb-6">These prices are from when the page loaded. Moving items to your bag needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Saved items' }]} title="Saved items"
             description="Kept for later. We’ll show here when a price drops or few are left." />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your saved items" onRetry={() => onRetry?.()} headingLevel={2} /></div>
+          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your saved items" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading saved items" /></Card> : (<>
           <section aria-labelledby="saved-list" className="flex flex-col gap-4 pt-6">
             <div className="flex flex-wrap items-end justify-between gap-3">

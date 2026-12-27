@@ -35,7 +35,7 @@ Drawn from the `Playground` story.
 3. **Box** (`.srp-signature-pad__box`): an outlined surface with a line near its foot; the strokes, or the typed name, sit on the line.
 4. **Actions** (`.srp-signature-pad__actions`): Undo (the last stroke) and Clear (every stroke), while drawing.
 
-## Usage
+## How to use
 
 - Name it: a [Field](../Field/README.md) label ("Sign to accept the terms") or `aria-label`. In a Field, its hint and error describe it.
 - Keep Type: it's how people who can't draw with a pointer sign (WCAG 2.5.7 Dragging movements, 2.1.1 Keyboard), and some people prefer it. Treat a typed name as a signature as much as a drawing.
@@ -73,6 +73,8 @@ Drawn from the `Playground` story.
 | `readOnly` | `boolean` | `false` | Shows a signature already given: nothing draws, the method switch and a typed name are read-only but still focusable, Undo, Clear and the how-to text are left out, and the form still sends it, unlike `disabled`. |
 | `invalid` | `boolean` | `false` | A danger outline, and `aria-invalid` on the method switch and the typed name (a group can't carry it). Field sets it from its error. |
 | `required` | `boolean` | `false` | A signature must be given: the form isn't sent without one (the pad is marked invalid and its method switch takes focus), and the typed name is `aria-required`. |
+
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onValueChange` instead.
 
 `SignatureValue` is `{ method: "draw" | "type"; svg: string; name: string }`. `signatureToPng(svg, scale = 2)` resolves to a PNG `Blob` drawn in the browser (null on the server). `className`, `ref` and other props go to the group's `<div>`; `ref.current.focus()` and `autoFocus` focus the method switch.
 

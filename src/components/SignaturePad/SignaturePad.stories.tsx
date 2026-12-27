@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** In a Field: its label names the group, and its hint and error describe it. */
+/** In a Field: its label names the group, and its hint and error describe it. With `required`, the form isn't sent without a signature. */
 export const InField: Story = {
   render: () => (
     <Field label="Sign to accept the terms" hint="Draw or type your name." error="Draw or type your name to sign before you continue." required>
@@ -25,8 +25,10 @@ export const InField: Story = {
 
 /** Starting on Type: the typed full name is the signature. */
 export const Typed: Story = { args: { defaultMethod: 'type' } };
+/** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: { method: 'type', name: 'Dewi Lestari', svg: '' } } };
 
+/** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true } };
 
 function WithValueDemo() {
@@ -42,6 +44,7 @@ function WithValueDemo() {
 export const WithValue: Story = { render: () => <WithValueDemo /> };
 
 // The stress story (G14): a long name in the typing field, and a narrow column.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { defaultMethod: 'type', 'aria-label': 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung signature' },
   decorators: [(Story) => <div style={{ maxWidth: 280 }}><Story /></div>],

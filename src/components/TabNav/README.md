@@ -39,7 +39,7 @@ Drawn from the `Default` story.
 2. **Link** (`.srp-tabs__tab`): goes to its page; the current one has the line (or fill) under it.
 3. **Icon** (`.srp-tabs__icon`): an optional picture beside the link's name.
 
-## Usage
+## How to use
 
 - Mark exactly one link `current`: the page people are on. Where a sub-page has pages of its own (Settings, then Billing), keep its link current on them too.
 - Keep labels to a word or two, as with Tabs. When the links don't fit, the row scrolls sideways, the edge with more links fades out, and the current one is scrolled into view.

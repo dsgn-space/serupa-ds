@@ -14,8 +14,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** On from the start. */
 export const Pressed: Story = { args: { defaultPressed: true } };
 
+/** Several in a [ButtonGroup](../ButtonGroup/README.md), each on or off by itself. */
 export const Toolbar: Story = {
   render: () => (
     <ButtonGroup aria-label="Text formatting">
@@ -26,6 +28,7 @@ export const Toolbar: Story = {
   ),
 };
 
+/** No frame until it's hovered or on, for a quiet toolbar. */
 export const Ghost: Story = {
   render: () => (
     <div className="flex gap-1">
@@ -36,6 +39,7 @@ export const Ghost: Story = {
   ),
 };
 
+/** You keep the value in state, and can change it from outside. */
 export const Controlled: Story = {
   render: function Render() {
     const [muted, setMuted] = React.useState(false);
@@ -43,11 +47,13 @@ export const Controlled: Story = {
   },
 };
 
+/** Text that's longer than there's room for. */
 export const LongLabel: Story = {
   args: { children: 'Show the alignment grid on every page' },
   render: (args) => <div style={{ width: 180 }}><ToggleButton {...args} /></div>,
 };
 
+/** Every size, side by side. */
 export const Sizes: Story = {
   render: (args) => <div className="flex flex-wrap gap-3 items-center">
     {(['sm', 'md', 'lg'] as const).map((size) => <ToggleButton key={size} {...args} size={size}>Show grid, {size}</ToggleButton>)}

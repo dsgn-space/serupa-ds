@@ -8,7 +8,7 @@ import { Heading } from '../../src/components/Heading/Heading';
 import { SegmentedControl } from '../../src/components/SegmentedControl/SegmentedControl';
 import { Select } from '../../src/components/Select/Select';
 import { languages, pickLanguage, useExampleLanguage } from './language';
-import { besideName, pickerName } from './LanguageMenu';
+import { besideName, pickerName } from './languageNames';
 import { pages } from './pages';
 import { englishProps, say } from './words';
 import { DEVICES, Screen } from './Screen';
@@ -42,9 +42,8 @@ export function Showcase() {
   return <Shell>
     <div className="site-index">
       <header className="site-title">
-        <p className="site-eyebrow">{say('Showcase')}</p>
         <Heading level={1} className="site-h1">{say('Whole screens, built from the system')}</Heading>
-        <p className="site-lead">{say('{count} patterns, each a working screen made only of Serupa’s components. Pick one, choose a state, and change the width to see it reflow.', { count: SCREENS.length })}</p>
+        <p className="site-p">{say('{count} patterns, each a working screen made only of Serupa’s components. Pick one, choose a state, and change the width to see it reflow.', { count: SCREENS.length })}</p>
       </header>
       <div className="site-showcase__bar">
         <Field label={say('Screen')}><Select value={page.path} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPath(e.target.value)} options={SCREENS.map((p) => ({ value: p.path, label: p.name }))} /></Field>

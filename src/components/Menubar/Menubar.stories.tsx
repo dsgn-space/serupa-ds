@@ -63,6 +63,7 @@ export const Disabled: Story = {
   ),
 };
 // The stress story (G14): long words, long labels, more items than fit; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = { render: () => <Editor long /> };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

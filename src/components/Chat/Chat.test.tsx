@@ -854,3 +854,25 @@ describe('hunt s2', () => {
     expect(document.getElementById('iso')!.textContent).toBe('Jan 5, 2026');
   });
 });
+
+describe('Chat: Load earlier messages, pressed twice', () => {
+  test('two quick presses before the app shows it is loading ask once; once the load ends, a press asks again', async () => {
+    const onLoadOlder = vi.fn();
+    const view = (loading: boolean) => (
+      <SerupaProvider locale="en-US">
+        <Chat aria-label="Messages" hasOlder loadingOlder={loading} onLoadOlder={onLoadOlder}>
+          <ChatMessage key="1" author="Ana">Hello</ChatMessage>
+        </Chat>
+      </SerupaProvider>
+    );
+    const screen = await render(view(false));
+    const twice = () => { const b = page.getByRole('button', { name: 'Load earlier messages' }).element() as HTMLButtonElement; b.click(); b.click(); };
+    twice();
+    expect(onLoadOlder).toHaveBeenCalledTimes(1);
+    // The load ran and failed: nothing new came, and the button is free again.
+    await screen.rerender(view(true));
+    await screen.rerender(view(false));
+    twice();
+    expect(onLoadOlder).toHaveBeenCalledTimes(2);
+  });
+});

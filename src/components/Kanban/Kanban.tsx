@@ -47,8 +47,8 @@ export interface KanbanProps<T> extends Omit<React.HTMLAttributes<HTMLDivElement
   renderCard: (item: T, state: { column: string; index: number; dragging: boolean }) => React.ReactNode;
   /** Called with the new columns when a card is dropped somewhere new, and the move. */
   onMove: (columns: KanbanColumn<T>[], move: KanbanMove<T>) => void;
-  /** What the mouse can drag a card by: "handle" (default), or "item", anywhere on the card as well as its handle, except its
-   *  links, buttons and fields. Touch keeps to the handle either way, so a finger on the card still scrolls the page. */
+  /** What a card can be dragged by: "handle" (default), or "item", anywhere on the card as well as its handle, except its
+   *  links, buttons and fields. A finger holds the card for a moment first, so a swipe on it still scrolls the page. */
   dragFrom?: 'handle' | 'item' | undefined;
   /** The column headings' level. Default: 3. */
   headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined;
@@ -133,7 +133,7 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   const [drag, setDrag] = React.useState<Drag | null>(null);
   const current = useLatest(drag);
   const board = React.useRef<HTMLDivElement | null>(null);
-  const { pointerRef, draggedRef, begin } = useHandleDrag();
+  const { pointerRef, draggedRef, begin, hold, keepStill } = useHandleDrag();
   const handles = React.useRef(new Map<string | number, HTMLButtonElement>());
   const level = [2, 3, 4, 5, 6].indexOf(props.headingLevel as number) < 0 ? 3 : (props.headingLevel as number);
   const H = ('h' + level) as 'h3';
@@ -246,7 +246,7 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   // The card's size when it was pressed: the floating card keeps it, and the slot holding its place takes it.
   const liftSize = React.useRef({ width: 0, height: 0 });
   const latest = useLatest({ columns, find, finish });
-  const onPointerDown = (key: string | number, e: { pointerId: number; button: number; clientX: number; clientY: number }, row: HTMLElement) => {
+  const onPointerDown = (key: string | number, e: { pointerId: number; pointerType?: string; button: number; clientX: number; clientY: number }, row: HTMLElement, held?: boolean) => {
     draggedRef.current = false;
     if (props.disabled || e.button !== 0) return;
     const box = row.getBoundingClientRect();
@@ -297,7 +297,7 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
         return scrolled;
       },
       end: (p, cancel) => { const d = placeAt(p) || current.current; if (d && d.pointer) latest.current.finish(d, !cancel); },
-    });
+    }, held);
   };
   // The dragged card sits under the pointer, wherever the board has placed it: after each render that moves it, and
   // on each pointer move or scroll that doesn't (those leave the board's state alone).
@@ -319,15 +319,17 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   const followRef = useLatest(follow);
   // Picked up from the keyboard, the card can be dragged from anywhere on it, not only by its handle (by touch too:
   // its CSS takes touch-action then). Focus stays on the handle, so the card isn't dropped first. With dragFrom="item",
-  // the mouse can take any card so.
+  // the mouse can take any card so, and a finger held on it (one that moves first scrolls the board).
   const press = useLatest((e: PointerEvent | MouseEvent) => {
     const d = current.current, li = e.target instanceof Element && !onControl(e.target) ? e.target.closest<HTMLElement>('li[data-key]') : null;
     if (!li || li.closest('.srp-kanban') !== board.current || e.defaultPrevented) return;
     if (d && !d.pointer && li.dataset.key === String(d.key)) {
       if (e.type === 'mousedown') e.preventDefault();
       else onPointerDown(d.key, e as PointerEvent, li);
-    } else if (props.dragFrom === 'item' && e.type === 'pointerdown' && (e as PointerEvent).pointerType === 'mouse') {
-      for (const col of columns) for (const it of col.items) if (String(getKey(it)) === li.dataset.key) { onPointerDown(getKey(it), e as PointerEvent, li); return; }
+    } else if (props.dragFrom === 'item' && e.type === 'pointerdown' && !props.disabled) {
+      const it = columns.flatMap((col) => col.items).find((x) => String(getKey(x)) === li.dataset.key), p = e as PointerEvent;
+      if (it === undefined) return;
+      if (p.pointerType === 'mouse') onPointerDown(getKey(it), p, li); else hold(p, (at) => onPointerDown(getKey(it), at, li, true));
     }
   });
   React.useEffect(() => {
@@ -335,8 +337,9 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     if (!b) return;
     const on = (e: PointerEvent | MouseEvent) => press.current(e);
     b.addEventListener('pointerdown', on); b.addEventListener('mousedown', on);
-    return () => { b.removeEventListener('pointerdown', on); b.removeEventListener('mousedown', on); };
-  }, [press]);
+    if (props.dragFrom === 'item') b.addEventListener('touchmove', keepStill, { passive: false });
+    return () => { b.removeEventListener('pointerdown', on); b.removeEventListener('mousedown', on); b.removeEventListener('touchmove', keepStill); };
+  }, [press, keepStill, props.dragFrom]);
   // every render: a render moves the cards; outside a drag it only clears a transform left behind.
   useIsoLayoutEffect(() => { follow(); });
 

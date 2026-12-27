@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, forcedColors, iconPoints, press, disabledLook, tabTo } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, forcedColors, iconPoints, press, disabledLook, settled, tabTo } from '../../../tools/test/vitest/helpers';
 import { Calendar, type CalendarProps } from './Calendar';
 
 const q = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector(sel) as T;
@@ -250,10 +250,20 @@ describe('Calendar', () => {
     await expect.poll(() => look('tok-old')).not.toContain('rgb(1, 2, 3)');
   });
 
-  test('pressed: a day held down fills with pressed, one step past hover', async () => {
-    await render(<Cal />);
-    const d = cal('[data-date="2025-03-12"]');
-    await press(d, () => expect.poll(() => css(d).backgroundColor).toBe(color('var(--fill)')));
+  test('held down, a day, the heading, a month and a shortcut keep the fill they have under the pointer', async () => {
+    await render(<Calendar data-testid="cal" locale="en-US" defaultValue={new Date(2025, 2, 10)} weekStartsOn={0} presets={[{ label: 'First', value: new Date(2025, 2, 1) }, { label: 'Tenth', value: new Date(2025, 2, 10) }]} />);
+    const same = async (b: HTMLElement) => {
+      await userEvent.hover(b);
+      await settled(b);
+      const look = () => css(b).backgroundColor + css(b).backgroundImage, before = look();
+      await press(b, async () => { await settled(b); expect(look(), b.textContent).toBe(before); });
+    };
+    for (const name of ['First', 'Tenth']) await same(page.getByRole('button', { name, exact: true }).element() as HTMLElement);
+    await same(cal('[data-date="2025-03-12"]'));
+    await same(cal('.srp-calendar__heading'));
+    const may = page.getByRole('button', { name: /^May/ });
+    await expect.element(may).toBeVisible();
+    await same(may.element() as HTMLElement);
   });
 
   test('a month arrow that reaches min or max hands focus to the other arrow, rather than drop it to the page (FJ1)', async () => {
@@ -545,13 +555,16 @@ describe('server-rendered on another day than the visitor\'s', () => {
 
 describe('Calendar presets (RU11)', () => {
   const iso = (d: Date) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  test('presets={true}: Today, Tomorrow and In a week after the days; one picks its day and shows its month; one past max is disabled', async () => {
+  test('presets={true}: Today, Tomorrow and In a week at the start of the days; one picks its day and shows its month; one past max is disabled', async () => {
     const got: string[] = [];
     const t = new Date(); t.setHours(0, 0, 0, 0);
     const max = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 3);
     await render(<Calendar id="cp" locale="en-US" presets max={max} onValueChange={(_d, { iso: s }) => got.push(s)} />);
     const group = page.getByRole('group', { name: 'Shortcuts' });
     await expect.element(group).toBeInTheDocument();
+    const days = document.querySelector('#cp [role=grid]')!;
+    expect(group.element().getBoundingClientRect().right).toBeLessThanOrEqual(days.getBoundingClientRect().left);
+    expect(days.compareDocumentPosition(group.element()) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
     const btns = [...group.element().querySelectorAll('button')];
     expect(btns.map((b) => [b.textContent, b.getAttribute('aria-disabled')])).toEqual([['Today', null], ['Tomorrow', null], ['In a week', 'true']]);
     await userEvent.click(btns[1]!);
@@ -597,6 +610,7 @@ describe('Calendar presets (RU11)', () => {
       const wide = (sel: string) => Math.round(document.querySelector('#ph ' + sel)!.getBoundingClientRect().width);
       expect([wide('.srp-calendar__header'), wide('[role=group]')]).toEqual([wide('[role=grid]'), wide('[role=grid]')]);
       expect(wide('[role=grid]')).toBeLessThanOrEqual(document.getElementById('pad')!.clientWidth - 48);
+      expect(document.querySelector('#ph [role=group]')!.getBoundingClientRect().top).toBeGreaterThanOrEqual(document.querySelector('#ph [role=grid]')!.getBoundingClientRect().bottom);
       const last = document.querySelectorAll('#ph [data-date]')[6]!.getBoundingClientRect().right;
       expect(last).toBeLessThanOrEqual(document.querySelector('#ph [role=grid]')!.getBoundingClientRect().right + 0.5);
     } finally { await page.viewport(900, 700); }
@@ -731,4 +745,21 @@ test('the presets\' divider is as tall as the calendar, and a focus ring stands 
   const gap = document.createElement('div'); gap.style.width = 'var(--focus-ring-offset)'; document.body.appendChild(gap);
   expect([css(day).outlineStyle, css(day).outlineOffset]).toEqual(['solid', css(gap).width]);
   gap.remove();
+});
+
+describe('Calendar: Gemini, 26 December', () => {
+  test('BUG-005: right to left at 320px, its hidden title doesn\'t scroll the page sideways', async () => {
+    await page.viewport(320, 700);
+    const was = [document.body.style.padding, document.body.style.margin];
+    document.body.style.padding = '0';
+    document.body.style.margin = '0';
+    try {
+      const { SerupaProvider } = await import('../../internal/provider');
+      await render(<div dir="rtl"><SerupaProvider locale="ar-EG"><Calendar defaultValue={new Date(2026, 11, 15)} /></SerupaProvider></div>);
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+    } finally {
+      [document.body.style.padding, document.body.style.margin] = was as [string, string];
+      await page.viewport(900, 700);
+    }
+  });
 });

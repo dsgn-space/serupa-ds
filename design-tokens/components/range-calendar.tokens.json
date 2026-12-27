@@ -27,7 +27,7 @@
       "months-gap": {
         "$type": "dimension",
         "$value": "{spacing.spacing-6}",
-        "$description": "The space between two months side by side, or stacked.",
+        "$description": "The space between two months side by side.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--range-calendar-months-gap"

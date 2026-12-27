@@ -1,10 +1,12 @@
 // A docs page: the .mdx file Storybook shows, drawn with the site's blocks and elements, with the page's sections
 // listed beside it and the pages before and after it under it.
 import * as React from 'react';
+import { Button } from '../../src/components/Button/Button';
 import { ErrorBoundary } from '../../src/components/ErrorBoundary/ErrorBoundary';
 import { Loader } from '../../src/components/Loader/Loader';
 import { TableOfContents } from '../../src/components/TableOfContents/TableOfContents';
-import { ApiAtEnd, Controls, DocsContext, PageHeading, type Docs } from './blocks';
+import { DocsContext, PageHeading, type Docs } from './blocks';
+import { Guide } from './Guide';
 import { takingOver } from './drawn';
 import { elements } from './markdown';
 import { loadPage, loadProps, pagesOf, sectionOf, titleOf, type ComponentDoc, type Page } from './pages';
@@ -15,8 +17,8 @@ import { say } from './words';
 
 export type Loaded = { page: Page; Content: React.ComponentType<{ components?: Record<string, React.ElementType> }>; docs: ComponentDoc[] };
 
-// The page's sections: its h2 and h3, without the headings inside a story or the docs' long lists (the tests, the changes).
-const HEADINGS = ['h2', 'h3'].map((h) => `${h}[id]:not([data-site-demo] *, .sb-tested h3, .sb-changes h3, .sb-anatomy *, .sb-dodont *, .sb-unstyled *)`).join(', ');
+// The page's sections: its h2 and h3, without the headings inside a story or the docs' pictures.
+const HEADINGS = ['h2', 'h3'].map((h) => `${h}[id]:not([data-site-demo] *, .sb-anatomy *, .sb-dodont *, .sb-unstyled *)`).join(', ');
 
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
 
@@ -49,9 +51,9 @@ function PrevNext({ page }: { page: Page }) {
   const i = list.findIndex((p) => p.path === page.path);
   const prev = list[i - 1], next = list[i + 1];
   if (!prev && !next) return null;
-  return <nav className="site-prevnext" aria-label={say('More pages')}>
-    {prev ? <a className="site-prevnext__link" href={href(prev.path)}><span className="site-prevnext__dir">{say('Previous')}</span><span className="site-prevnext__name">{prev.name}</span></a> : <span />}
-    {next ? <a className="site-prevnext__link site-prevnext__link--next" href={href(next.path)}><span className="site-prevnext__dir">{say('Next')}</span><span className="site-prevnext__name">{next.name}</span></a> : <span />}
+  return <nav className="site-prevnext" aria-label={say('More pages')} data-print="hide">
+    {prev && <Button variant="outline" size="sm" href={prev.path} startIcon="arrow_back"><span className="sr-only">{say('Previous')}: </span>{prev.name}</Button>}
+    {next && <Button className="site-prevnext__next" variant="outline" size="sm" href={next.path} endIcon="arrow_forward"><span className="sr-only">{say('Next')}: </span>{next.name}</Button>}
   </nav>;
 }
 
@@ -93,8 +95,8 @@ export function Doc({ page, initial = null }: { page: Page; initial?: Loaded | n
     nameHeadings(el);
     setNamed((n) => n + 1);
     pointLinks(el);
-    // Some sections arrive after the page (the changes and the tests load their data when drawn): they get ids, and the
-    // section list reads the headings again.
+    // Some sections arrive after the page (one that loads its data when drawn): they get ids, and the section list
+    // reads the headings again.
     let count = el.querySelectorAll(HEADINGS).length;
     const links = new MutationObserver(() => {
       pointLinks(el);
@@ -109,14 +111,13 @@ export function Doc({ page, initial = null }: { page: Page; initial?: Loaded | n
     if (hash) document.getElementById(hash)?.scrollIntoView(); else if (!drawnAhead.current) window.scrollTo(0, 0);
     return () => { links.disconnect(); keep.disconnect(); };
   }, [ready, page]);
-  const docs = React.useMemo<Docs>(() => ({ componentStories: () => storiesOf(shown?.page.stories), page: shown?.page ?? null, docs: shown?.docs ?? [] }), [shown]);
+  const docs = React.useMemo<Docs>(() => ({ componentStories: () => storiesOf(shown?.page.stories), page: shown?.page ?? null, docs: shown?.docs ?? [], guide: Guide }), [shown]);
   if (failed) throw failed;
   return <Shell english aside={shown && <TableOfContents key={`${shown.page.path}:${named}`} variant="rail" container="#article" headings={HEADINGS} />}>
     {!shown ? <div className="site-loading"><Loader size="lg" label={say('Loading {page}', { page: page.name })} /></div> : <DocsContext.Provider value={docs}>
       <article id="article" ref={article} className="site-doc" aria-busy={!ready || undefined} key={shown.page.path}>
         <ErrorBoundary className="site-broken" title="This page couldn’t be shown" resetKeys={[shown.page.path]}>
-          <ApiAtEnd.Provider value><shown.Content components={{ ...elements, h1: PageHeading }} /></ApiAtEnd.Provider>
-          <Controls />
+          <shown.Content components={{ ...elements, h1: PageHeading }} />
         </ErrorBoundary>
       </article>
       <PageWords><PrevNext page={shown.page} /></PageWords>

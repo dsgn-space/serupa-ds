@@ -44,7 +44,7 @@ Drawn from the `Pill` story.
 3. **Icon** (`.srp-tabs__icon`): an optional picture beside the tab's name.
 4. **Panel** (`.srp-tabs__panel`): the content of the chosen tab.
 
-## Usage
+## How to use
 
 - Keep tab labels to a word or two. When the tabs don't fit, the row scrolls sideways: the edge with more tabs past it fades out, and the selected tab, or one reached with Tab, is always scrolled into view clear of the fade, but people can still miss the tabs out of view. It scrolls in a CSS grid track or a flex row too, without widening the page.
 - Use `orientation="vertical"` for a settings page or anything with more than about six tabs: a column at the start of the panels, which has room for them all.
@@ -96,6 +96,8 @@ Drawn from the `Pill` story.
 | `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | 32px, 36px or 44px tabs; `lg` has 16px text, to sit beside large fields and buttons and give a touch-sized target |
 | `activation` | `'auto'` \| `'manual'` | `'auto'` | Whether arrow keys also select, or only move (then Enter or Space selects). Use manual when a panel is slow to show |
 | `orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | A row over the panels, or a column beside them (`aria-orientation`, ↑ ↓). The line variant's line moves to the column's end side |
+
+It leaves out `onChange` of the `<div>` it renders. A change comes through `onValueChange` instead.
 
 ### TabList, Tab and TabPanel
 

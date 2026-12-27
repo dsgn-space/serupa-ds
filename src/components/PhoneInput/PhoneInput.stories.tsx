@@ -16,6 +16,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** With a label and a hint. The country starts at Indonesia. */
 export const InAField: Story = {
   render: () => <div className="max-w-xs"><Field label="Mobile number" hint="We'll text you a code"><PhoneInput defaultCountry="ID" name="phone" /></Field></div>,
 };
@@ -31,8 +32,10 @@ export const Controlled: Story = {
   },
 };
 
+/** Only the countries you serve. */
 export const SomeCountries: Story = { args: { countries: ['ID', 'SG', 'MY', 'TH', 'VN', 'PH'], defaultValue: '+6591234567' } };
 
+/** Invalid, disabled and read-only. */
 export const States: Story = {
   render: () => <div className="max-w-xs grid gap-3">
     <Field label="Invalid" error="Enter the whole number."><PhoneInput defaultValue="+62812" /></Field>
@@ -60,6 +63,7 @@ export const OwnRows: Story = {
   args: { countries: ['ID', 'MY', { code: 'SG', dial: '65', trunk: '', pattern: '## ## ## ##', min: 8, max: 8 }], defaultValue: '+6591234567' },
 };
 
+/** Text that's longer than there's room for. */
 export const LongValue: Story = {
   args: { defaultValue: '+62 812 3456 7890 1234' },
   render: (args) => <div style={{ width: 200 }}><PhoneInput {...args} /></div>,

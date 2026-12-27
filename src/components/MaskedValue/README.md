@@ -32,7 +32,7 @@ Drawn from the `Revealable` story.
 1. **Show button** (`.srp-masked-value__toggle`): with `revealable`, an IconButton before the value that shows and hides it. It comes first so it stays put as the value appears.
 2. **Value** (`.srp-masked-value__text`): the kept characters after four bullets, or the whole value once shown. Hidden from screen readers while masked.
 
-## Usage
+## How to use
 
 - Keep the least that lets the owner recognize it: the last four of a card or an id, the last three or four of a phone, the first letter of an email, a key's prefix. The Data formats page lists them.
 - The bullets are always four, whatever the length, so they don't give away how long the value is. Asking to keep more than half keeps nothing.
@@ -65,6 +65,8 @@ Drawn from the `Revealable` story.
 | `defaultRevealed` | boolean | `false` | Whether the whole value shows at first (uncontrolled), with `revealable` |
 | `onRevealedChange` | (revealed) => void | | Called when Show is pressed, or the value hides because the page was left |
 | `id` | string | none | Goes to the root `<span>`. |
+
+It takes no `children`.
 
 `className`, `ref` and other props go to the `<span>`. `maskValue(value, start?, end?)` gives the masked text outside React, counting characters as people see them.
 

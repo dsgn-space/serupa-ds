@@ -41,6 +41,7 @@ export const Both: Story = {
 export const Fits: Story = { args: { children: lines(2) } };
 
 // The stress story (G14): long words in a narrow box.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { style: { maxHeight: 120, maxWidth: 200 }, children: <p className="m-0" style={{ overflowWrap: 'anywhere' }}>Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung and a sentence long enough to wrap many times in a narrow column, so the box scrolls down.</p> },
 };

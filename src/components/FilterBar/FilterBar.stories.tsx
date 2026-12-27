@@ -21,13 +21,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** With no filters, only the button that adds one shows. */
 export const Empty: Story = { name: 'No filters yet', args: { defaultValue: {}, resultsCount: 132 } };
 
+/** Every kind of filter: choices, a person, dates, on or off, and text. */
 export const Every: Story = {
   name: 'Every kind of filter',
   args: { defaultValue: { status: ['closed'], owner: 'Citra', due: { start: '2026-11-02', end: null }, archived: true, q: 'login' }, resultsCount: 1 },
 };
 
+/** Room for your own controls at the end, such as a sort. */
 export const WithActions: Story = {
   name: 'With a sort',
   args: { actions: <Select aria-label="Sort" size="sm" options={['Newest', 'Oldest', 'Due date']} style={{ width: 140 }} /> },
@@ -38,9 +41,11 @@ function Live() {
   const rows = 132 - Object.keys(value).length * 37;
   return <div className="flex flex-col gap-2"><FilterBar fields={fields} value={value} onValueChange={setValue} resultsCount={Math.max(0, rows)} /><code>{JSON.stringify(value)}</code></div>;
 }
+/** You keep the value in state, and can change it from outside. */
 export const Controlled: Story = { render: () => <Live /> };
 
 // The stress story (G14): long words, long labels, more chips than fit; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     fields: [...fields, { id: 'long', label: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung', type: 'select', multiple: true, options: ['A label long enough to wrap twice in a narrow column', 'Another one'] }],

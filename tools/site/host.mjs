@@ -7,6 +7,8 @@
 // - 404.html, which the host sends with a 404 for an address the site has no page for: the site's own "no page here";
 // - frame/<story>.html for each story the site shows in a frame of its own (a pattern's screens, a whole-screen
 //   example on a docs page), drawn ahead of time too;
+// - each component's guide as Markdown at its page's address with .md (/components/button.md), for "Copy page"'s menu
+//   and an agent that reads the page;
 // - _headers: hashed assets cached for a year, and the security headers, the Content-Security-Policy with the hash of
 //   each inline script (theme.js, which sets the theme before the first paint);
 // - sitemap.xml and robots.txt. The sitemap, the canonical addresses and the preview image need the site's own
@@ -14,9 +16,21 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { guideText } from '../../site/src/guideText.ts';
 import { LANGUAGES, siteRoutes } from './head.mjs';
+import { sitePages } from './pages.mjs';
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** The component pages, with their guide as the Markdown the site serves. */
+export function guidePages(root) {
+  const { version } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  return sitePages(root).filter((p) => p.component).map((p) => ({
+    path: p.path,
+    /** @param {string} site where the site is, for the links in it */
+    markdown: (site) => guideText(p.component, fs.readFileSync(path.join(root, path.dirname(p.file), 'README.md'), 'utf8'), version, site),
+  }));
+}
 
 /** The Content-Security-Policy for a page whose only inline scripts are these. */
 export function contentSecurityPolicy(inlineScripts) {
@@ -39,6 +53,11 @@ export function contentSecurityPolicy(inlineScripts) {
   ].join('; ');
 }
 
+/** A script that adds the module at src once the page has drawn its first frame (requestAnimationFrame runs just
+ *  before that frame, and the timeout after it), or at the page's load event if that comes first: a page that draws
+ *  no frames, in a tab opened behind this one or a frame out of view, gets no animation frames until it shows. */
+export const afterDraw = (src) => `(function(){var d=0;function go(){if(d)return;d=1;var s=document.createElement('script');s.type='module';s.crossOrigin='';s.src=${JSON.stringify(src).replace(/[<>&\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'))};document.head.appendChild(s)}requestAnimationFrame(function(){setTimeout(go)});addEventListener('load',go)})()`;
+
 /** The inline scripts of a page: what a CSP hash has to cover. */
 export const inlineScripts = (html) => [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 
@@ -52,7 +71,13 @@ export async function writeHostFiles(outDir, { base = '/', siteUrl = '', root, d
   const url = siteUrl.replace(/\/+$/, '');
   const at = (p) => base.replace(/\/$/, '') + p;
   const absolute = (p) => url + at(p);
-  const index = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  // The page's script waits for the page to draw. Asked for at once, its 300 KB took the phone's slow line from the
+  // stylesheet and the font, and nothing showed until all three were in: 2.5 to 3.5 s on a slowed phone (Gemini's site
+  // review, 25 December). The page is drawn already (prerender.mjs), so it shows first, and the script comes next.
+  const built = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  const entry = /<script type="module" crossorigin src="([^"]+)"><\/script>/.exec(built);
+  if (!entry) throw new Error('index.html has no <script type="module" crossorigin src="…"> for host.mjs to start after the page has drawn');
+  const index = built.replace(entry[0], () => `<script>${afterDraw(entry[1])}</script>`);
 
   // The text's font, asked for before the stylesheet that names it: without it, text drawn first in the fallback font
   // took other lines and the page jumped as the font came.
@@ -103,6 +128,7 @@ export async function writeHostFiles(outDir, { base = '/', siteUrl = '', root, d
     fs.mkdirSync(path.join(outDir, 'frame'), { recursive: true });
     fs.writeFileSync(path.join(outDir, p.slice(1) + '.html'), page('Example · Serupa', 'One example from the Serupa docs, on a page of its own.', '', { noindex: true, body }));
   }
+  if (root) for (const p of guidePages(root)) fs.writeFileSync(path.join(outDir, p.path.slice(1) + '.md'), p.markdown(url + base.replace(/\/$/, '')));
   // No rewrite for them: Pages follows a _redirects rule even where a file matches, so one would hide these files.
   fs.rmSync(path.join(outDir, '_redirects'), { force: true });
   fs.writeFileSync(path.join(outDir, '_headers'), [
@@ -113,6 +139,10 @@ export async function writeHostFiles(outDir, { base = '/', siteUrl = '', root, d
     '  X-Content-Type-Options: nosniff',
     '  Referrer-Policy: strict-origin-when-cross-origin',
     `${at('/frame/*')}`,
+    '  X-Robots-Tag: noindex',
+    // Shown as text in every browser: some download a file called text/markdown. The page itself is what a search finds.
+    `${at('/components/*.md')}`,
+    '  Content-Type: text/plain; charset=utf-8',
     '  X-Robots-Tag: noindex',
     '',
   ].join('\n'));

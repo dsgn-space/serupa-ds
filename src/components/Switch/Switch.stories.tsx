@@ -16,12 +16,15 @@ type Story = StoryObj<typeof meta>;
 const Col = ({ children }: { children: React.ReactNode }) => <div className="flex flex-col gap-3">{children}</div>;
 
 export const Playground: Story = {};
+/** A second line under the label, read out with it. */
 export const WithDescription: Story = { name: 'With a description', args: { children: 'Auto-update', description: 'Install updates overnight', defaultChecked: true } };
 
+/** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {
   render: () => <Col><Switch size="sm">Small</Switch><Switch defaultChecked>Medium</Switch><Switch size="lg">Large</Switch></Col>,
 };
 
+/** On, invalid, read-only and disabled. */
 export const States: Story = {
   render: () => <Col>
     <Switch defaultChecked>On</Switch>
@@ -33,6 +36,7 @@ export const States: Story = {
   </Col>,
 };
 
+/** `loading` while the setting is saved. */
 export const Pending: Story = {
   render: function Render() {
     const [on, setOn] = React.useState(false), [saving, setSaving] = React.useState(false);
@@ -46,6 +50,7 @@ export const WithIcon: Story = {
   render: () => <Col><Switch icon defaultChecked>Dark mode</Switch><Switch icon>Reduce motion</Switch><Switch icon size="lg" defaultChecked>Large</Switch></Col>,
 };
 
+/** Text that's longer than there's room for. */
 export const LongLabel: Story = {
   render: (args) => (
     <div className="w-60">

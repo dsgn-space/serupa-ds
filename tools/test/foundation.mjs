@@ -104,6 +104,7 @@ const inTheme = (name, theme) => {
   }
   return name;
 };
+const goingPressed = (name, tok) => name.endsWith('-pressed') && !!tok.$deprecated;
 const STATE_THEMES = Object.keys(colorOf.get('fg') || {});
 const sameAs = [];
 for (const [cssVar, [rel, v]] of COMP) {
@@ -111,6 +112,8 @@ for (const [cssVar, [rel, v]] of COMP) {
   if (!m || typeof v.$value !== 'string' || !v.$value.startsWith('{color.')) continue;
   // A state laid over the item as a layer (its description says so) adds to the color under it, so it may name the same token.
   if (/^The layer laid over/.test(v.$description ?? '')) continue;
+  // A pressed color on its way out: a held part keeps the fill it has, and the token only shows where it's set.
+  if (goingPressed(cssVar, v)) continue;
   const before = (m[2] === 'pressed' && COMP.has(`${m[1]}-hover`) ? `${m[1]}-hover` : m[1]);
   const b = COMP.get(before);
   if (!b || typeof b[1].$value !== 'string' || !b[1].$value.startsWith('{color.')) continue;
@@ -162,6 +165,8 @@ for (const [n, [, tok]] of COMP) {
   // from another token, such as a hover color from a background that was set (Button, 176).
   // A renamed token's old name, deprecated, stands there too until it's removed (var(--new, var(--old, default))).
   const unwrap = (v) => { const m = /^var\(--([\w-]+),\s*([\s\S]*)\)$/.exec(v.trim()); return m && (m[1].startsWith('srp-') || HOOKS.has(m[1]) || COMP.get(m[1])?.[1].$deprecated) ? m[2] : v; };
+  // What stands behind a pressed color on its way out is the fill the part already has, not a default of its own.
+  if (goingPressed(n, tok)) continue;
   for (const fb of uses) if (fb == null || norm(unwrap(fb)) !== norm(d)) wrong.push(`${n}: CSS default ${String(fb).trim().slice(0, 50)} ≠ ${d}`);
 }
 if (COMP.size) {

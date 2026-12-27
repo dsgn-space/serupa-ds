@@ -32,19 +32,14 @@ Drawn from the `CapsLockOn` story.
 1. **Field** (`.srp-input__field`): where the password is typed, hidden as dots.
 2. **Show password** (`.srp-password-input__toggle`): shows and hides what was typed.
 
-## Usage
+## How to use
 
 - Label it with [Field](../Field/README.md), and put the password rules in the hint ("At least 12 characters"), not only in an error.
 - Set `autoComplete="new-password"` when people create a password, so password managers suggest one; the default suits sign-in.
 - Match the `size` to the other fields in the form.
 - A press anywhere on the box other than the reveal button, such as on the icon or the side padding, focuses the field with the caret at the end, as Input's box does.
 
-### Do and don't
-
-- **Do:** Put the password rules in the hint, so people see them before they type. (`InAField`)
-- **Don't:** Show the rules only in an error: people learn them by failing. (`DontRulesOnlyInError`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -55,6 +50,11 @@ Drawn from the `CapsLockOn` story.
 | Invalid | `danger` border, and a `danger` focus ring |
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the eye still shows and hides the password |
 | Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; the eye is off |
+
+### Do and don't
+
+- **Do:** Put the password rules in the hint, so people see them before they type. (`InAField`)
+- **Don't:** Show the rules only in an error: people learn them by failing. (`DontRulesOnlyInError`)
 
 ## Accessibility
 

@@ -41,6 +41,21 @@ t('a file of its own stays next to it', r.local.join() === 'payment' && r.code.i
 const side = rewrite(`import './x.css';\nimport { useLocale } from '../../internal/provider';`);
 t('an import after a side-effect import is rewritten on its own', side.code.includes(`import { useLocale } from '@diki-stwn/serupa-ds';`) && !side.missing.length, side.missing.join());
 
+// A page's "Copying it" section, for copying by hand, names every other file the copy needs: the blocks it builds on,
+// and what it imports that the package doesn't export. A site review found five blocks that left out EmptyStates.
+const unnamed = [];
+for (const kind of ['blocks', 'patterns']) for (const name of folders(kind)) {
+  const mdx = path.join(PROJECT, 'src', kind, name, `${name}.mdx`);
+  const section = fs.existsSync(mdx) && (/^## Copying it\s*$([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(fs.readFileSync(mdx, 'utf8')) || [])[1];
+  if (!section) continue;
+  const offered = data.templates.find((x) => x.name === name);
+  const needs = offered ? Object.keys(plan(data.templates, [name]).files).filter((f) => f !== `${name}.tsx` && f.endsWith('.tsx')).map((f) => f.replace(/\.tsx$/, ''))
+    : left.find((l) => l.name === name).why.map((w) => w.replace(/^\w+: (\w+).*/, '$1'));
+  const missing = needs.filter((n) => !section.includes(n));
+  if (missing.length) unnamed.push(`${name}: ${missing.join(', ')}`);
+}
+t('every "Copying it" section names the other files and exports the copy needs', !unnamed.length, unnamed.join(' | '));
+
 // Every template offered compiles against the built package, its blocks with it.
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'serupa-add-'));
 try {

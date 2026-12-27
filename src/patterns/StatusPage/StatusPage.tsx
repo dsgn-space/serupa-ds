@@ -148,7 +148,7 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is the status from when the page loaded. It may have changed.</OfflineBanner>
           <PageHeader title="Acme status" description="How our services are doing now and over the last 90 days." />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the status" onRetry={() => onRetry?.()} headingLevel={2} /></div>
+          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the status" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the status" /></Card> : (<>
           <div className="flex flex-col gap-8 pt-6">
             <Alert tone={STATE[overall].tone} title={TITLE[overall]}>

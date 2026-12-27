@@ -9,6 +9,7 @@ import { useSettings } from '../../internal/provider';
 import * as icons from '../../material/builtin';
 import type { IconData } from '../../material/types';
 import { rootOf } from '../../internal/root';
+import { usePressOnce } from '../../internal/once';
 
 export type AlertTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
 
@@ -28,8 +29,8 @@ export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
 }
 
 /* Alert: a message about the page or a task, in a tinted box with an icon. tone info (default), success, warning,
-   danger or neutral. role is "alert" for warning and danger (read at once when it appears) and "status" for the
-   others; pass role to change it. className and every other prop go to the box. */
+   danger or neutral. role is "alert" for danger (read at once when it appears) and "status" for the others, warning
+   too; pass role to change it. className and every other prop go to the box. */
 const OWN = { tone: 1, title: 1, icon: 1, actions: 1, onDismiss: 1, dismissLabel: 1, className: 1, children: 1 } as const;
 const TONES: readonly AlertTone[] = ['info', 'success', 'warning', 'danger', 'neutral'];
 const ICONS: Record<AlertTone, IconData> = { info: icons.Info, success: icons.CheckCircle, warning: icons.Warning, danger: icons.Error, neutral: icons.Info };
@@ -55,6 +56,8 @@ function dismissAndRefocus(e: React.MouseEvent<HTMLElement>, onDismiss: () => vo
 
 function AlertRender({ ref, ...props }: AlertProps & React.RefAttributes<HTMLDivElement>) {
   const sds = useSettings();
+  // Two quick presses of × before the app has drawn the page without the alert dismiss it once.
+  const press = usePressOnce(props.onDismiss);
   const rest = omit(props, OWN);
   const tone = oneOf(TONES, props.tone, 'info');
   const has = (n: React.ReactNode) => n != null && n !== false && n !== '';
@@ -69,7 +72,7 @@ function AlertRender({ ref, ...props }: AlertProps & React.RefAttributes<HTMLDiv
         {has(props.children) ? <div className="srp-alert__message">{props.children}</div> : null}
         {has(props.actions) ? <div className="srp-alert__actions">{props.actions}</div> : null}
       </div>
-      {props.onDismiss ? <ButtonBase className="srp-alert__dismiss" variant="ghost" size="sm" icon={icons.Close} aria-label={props.dismissLabel || sds.labels.dismiss} onClick={(e) => dismissAndRefocus(e, props.onDismiss!)} /> : null}
+      {props.onDismiss ? <ButtonBase className="srp-alert__dismiss" variant="ghost" size="sm" icon={icons.Close} aria-label={props.dismissLabel || sds.labels.dismiss} onClick={(e) => { if (press.take()) dismissAndRefocus(e, props.onDismiss!); }} /> : null}
     </div>
   );
 }

@@ -214,7 +214,7 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
           <PageHeader title="API keys" description="Keys let your scripts and tools use this workspace. Keep each one secret, like a password."
             primary={loadFailed ? undefined : { label: 'Create key', onSelect: () => openCreate(true) }} />
 
-          {loadFailed ? <EmptyLoadFailed title="Couldn’t load your API keys" onRetry={() => onRetry?.()} headingLevel={2} /> : (
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load your API keys" onRetry={onRetry} headingLevel={2} /> : (
             <Card className="flex flex-col gap-4">
               <Heading level={2} size="lg" ref={listHeading} tabIndex={-1} className="outline-none">
                 {loading ? 'Keys' : `Keys (${formatNumber(shown.length, locale)})`}

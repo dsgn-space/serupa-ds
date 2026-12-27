@@ -29,12 +29,12 @@ import { Divider, Stack } from '@diki-stwn/serupa-ds';
 
 ## Anatomy
 
-Drawn from the `LongLabel` story.
+Drawn from the `WithLabel` story.
 
 1. **Line** (`.srp-divider`): separates two groups of content.
 2. **Label** (`.srp-divider__label`): optional words in the line that name the group after it.
 
-## Usage
+## How to use
 
 - It has no margins: put it in a [Stack](../Stack/README.md) or give the space around it with the layout.
 - Keep a label to a word or two, such as "or".
@@ -63,6 +63,8 @@ Drawn from the `LongLabel` story.
 | `label` | node | none | Text in the middle of a horizontal line. A vertical divider has no label |
 | `decorative` | boolean | `false` | Leaves it out of the accessibility tree |
 | `surface` | `'dark'` \| `'light'` | none | Over a photo or a colored panel: a white line and label for dark media, black for light |
+
+It takes no `children`.
 
 Without a label, a horizontal divider is an `<hr>`; otherwise a `<div>`. It has no margins: space it with the layout around it. `className`, `style`, `ref` and everything else go to the element, which has `data-component="divider"`.
 

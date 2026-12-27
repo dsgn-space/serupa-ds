@@ -111,7 +111,7 @@
 .site-glyphs__row { display: flex; gap: 0.4rem; background: none; }
 .site-glyphs__row > span { display: grid; place-items: center; inline-size: 2.3rem; block-size: 2.3rem; border-radius: var(--radius-control); background: var(--bg); color: var(--fg); font-size: var(--text-xl); transition: border-radius 0.25s; }
 
-/* ── Localization ──────────────────────────────────────────────────────────────────────────────────────────── */
+/* ── Language ──────────────────────────────────────────────────────────────────────────────────────────────── */
 .site-box--language .site-box__field { flex: 1 0 auto; block-size: auto; padding-block: var(--spacing-6); }
 .site-box--language .site-box__text { flex: none; }
 .site-world { display: grid; justify-items: center; }

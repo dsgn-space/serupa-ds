@@ -146,7 +146,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
           <OfflineBanner online={online} placement="inline" className="mb-6">These prices are from when the page loaded. Adding to your bag needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Headphones', href: '#shop' }, { label: 'Compare' }]} title="Compare headphones"
             description="Up to four side by side. Add more from any product page." />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the products" onRetry={() => onRetry?.()} headingLevel={2} /></div>
+          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the products" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the products" /></Card> : (
           <section aria-labelledby="compare-table" className="flex flex-col gap-4 pt-6">
             <div className="flex flex-wrap items-center justify-between gap-3">

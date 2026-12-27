@@ -149,7 +149,7 @@ export function ProductCard({ product: p, currency, onAddToCart, headingLevel = 
 /** Products in a grid that fits the screen: one column on a phone, up to four on a wide screen. */
 export function ProductGrid({ products, loading = false, loadingCount = 4, loadFailed = false, onRetry, ...card }: ProductGridProps) {
   const l = { ...english, ...card.labels };
-  if (loadFailed) return <EmptyLoadFailed title={l.loadFailed} onRetry={() => onRetry?.()} headingLevel={card.headingLevel ?? 3} />;
+  if (loadFailed) return <EmptyLoadFailed title={l.loadFailed} onRetry={onRetry} headingLevel={card.headingLevel ?? 3} />;
   return (
     <ul role="list" aria-busy={loading || undefined} className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {loading

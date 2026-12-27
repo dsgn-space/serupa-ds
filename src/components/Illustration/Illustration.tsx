@@ -22,10 +22,11 @@ export interface IllustrationProps extends Omit<React.SVGAttributes<SVGSVGElemen
 
 function IllustrationRender({ ref, ...props }: IllustrationProps & React.RefAttributes<SVGSVGElement>) {
   const rest = omit(props, { className: 1, name: 1, size: 1, label: 1 });
-  const label = props.label;
+  // Named by label, or by an aria-label or aria-labelledby of its own (as Icon is): an image then, else decorative.
+  const label = props.label?.trim();
   const name = oneOf(NAMES, props.name, 'empty');
   const size = oneOf(['sm', 'md', 'lg'] as const, props.size, 'md');
-  const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true };
+  const a11y = label ? { role: 'img', 'aria-label': label } : props['aria-label']?.trim() || props['aria-labelledby']?.trim() ? { role: 'img' } : { 'aria-hidden': true };
   return (
     <svg viewBox="0 0 80 60" width="1em" height="0.75em" focusable="false" {...a11y} {...rest} ref={ref} className={cn('srp-illustration', size !== 'md' && 'srp-illustration--' + size, props.className)} data-component="illustration" data-name={name}>
       <Dots rows={PICTURES[name]} />

@@ -25,7 +25,7 @@ const narrow = [(Story: React.ComponentType) => <div className="max-w-60"><Story
 
 export const Playground: Story = { decorators: narrow };
 
-/** Read from the headings of an article beside it, as a page's side column would. */
+/** Read from the headings of an article beside it, as a page's side column would. On a phone, put it at the top of the page or in an Accordion. */
 export const FromHeadings: Story = {
   name: 'From the page\'s headings',
   args: { items: undefined },
@@ -50,9 +50,11 @@ export const FromHeadings: Story = {
   },
 };
 
+/** Without a title, name it with `aria-label`. */
 export const NoTitle: Story = { name: 'Without a title', args: { title: null, 'aria-label': 'Sections' }, decorators: narrow };
 
 // The stress story (G14): long words, long labels, more items than fit; the visual baselines show how it copes.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { items: [...items, { id: 'toc-long', label: 'Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung and a label long enough to wrap twice in a narrow column', level: 3 }] },
   decorators: [(Story) => <div style={{ width: 200 }}><Story /></div>],

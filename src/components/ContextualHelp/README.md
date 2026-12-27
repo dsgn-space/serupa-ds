@@ -31,7 +31,7 @@ Drawn from the `Default` story.
 1. **Button** (`.srp-contextual-help__button`): a small round "?" (or "i" with variant info) beside the term it explains.
 2. **Panel** (`.srp-contextual-help`): the non-modal dialog the button opens, with an optional title, text and links.
 
-## Usage
+## How to use
 
 - **Variants:** `help` (default) shows a "?" for how something works; `info` shows an "i" in the info color for facts about a value.
 - **Name:** the button is "Help" or "Information" by default (`labels.contextualHelp`, `labels.contextualInfo`). When a page has more than one, give each a `label` that names its topic ("Help: tax ID").
@@ -64,6 +64,8 @@ Drawn from the `Default` story.
 | `label` | `string` | "Help" / "Information" | The button's name |
 | `placement` | Popover placement | `'bottom-start'` | Where the panel goes; it flips when there's no room |
 | `open`, `defaultOpen`, `onOpenChange` | | | Controlled or uncontrolled, as in [Popover](../Popover/README.md) |
+
+It leaves out `role` of the `<div>` it renders.
 
 `className`, `style`, `ref` and other props go to the panel.
 

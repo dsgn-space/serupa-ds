@@ -41,10 +41,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** Only the icons. Each link keeps its name. */
 export const Collapsed: Story = {
   args: { collapsed: true, header: <strong className="block text-center text-base text-fg">A</strong>, footer: <Me nameShown={false} /> },
 };
 
+/** A button folds the sidebar and opens it again. */
 export const Toggle: Story = {
   render: function Render(args) {
     const [collapsed, setCollapsed] = React.useState(false);
@@ -56,6 +58,7 @@ export const Toggle: Story = {
   },
 };
 
+/** Text that's longer than there's room for. */
 export const LongLabels: Story = {
   args: {
     children: [

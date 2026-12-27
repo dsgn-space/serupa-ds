@@ -164,7 +164,7 @@ export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, 
             primary={{ label: 'Take a quick tour', onSelect: () => setTouring(true) }} />
           <Tour open={touring} onOpenChange={setTouring} steps={TOUR} />
 
-          {loadFailed ? <EmptyLoadFailed title="Couldn’t load your setup checklist" onRetry={() => onRetry?.()} headingLevel={2} />
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load your setup checklist" onRetry={onRetry} headingLevel={2} />
             : loading ? <Card><Skeleton shape="text" lines={6} label="Loading your setup checklist" /></Card> : (
           <section aria-labelledby="setup-title" className="flex flex-col gap-4">
             {state.hidden ? (

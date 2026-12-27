@@ -319,7 +319,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
               <p className="m-0 text-sm text-fg-secondary">If you don’t know a device, sign it out and change your password.</p>
             </div>
             <div className="flex min-w-0 flex-col gap-3 md:col-span-2">
-              {loadFailed ? <EmptyLoadFailed title="Couldn’t load where you’re signed in" onRetry={() => onRetry?.()} headingLevel={3} /> : loading ? (
+              {loadFailed ? <EmptyLoadFailed title="Couldn’t load where you’re signed in" onRetry={onRetry} headingLevel={3} /> : loading ? (
                 // One name for all of them: the first row is named, the others are only pictures.
                 <ul role="list" aria-busy="true" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                   {[0, 1, 2].map((i) => <li key={i} className="py-3"><Skeleton shape="text" size="sm" lines={2} label={i === 0 ? 'Loading where you’re signed in' : ''} /></li>)}

@@ -340,3 +340,12 @@ describe('Loader', () => {
     }
   });
 });
+
+describe('Loader: Gemini, 26 December', () => {
+  test('AUD-002: an aria-label of its own is its name; label="" with aria-labelledby is still a named progress bar; a label of spaces is decorative', async () => {
+    await render(<><Loader id="l-al" delay={0} aria-label="Saving changes" /><span id="l-head">Saving</span><Loader id="l-by" delay={0} label="" aria-labelledby="l-head" /><Loader id="l-ws" delay={0} label="   " /></>);
+    await expect.poll(() => el('l-al').getAttribute('role')).toBe('progressbar');
+    const look = (id: string) => [el(id).getAttribute('role'), el(id).getAttribute('aria-label'), el(id).hasAttribute('aria-hidden')];
+    expect([look('l-al'), look('l-by'), look('l-ws')]).toEqual([['progressbar', 'Saving changes', false], ['progressbar', null, false], [null, null, true]]);
+  });
+});

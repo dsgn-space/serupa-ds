@@ -215,7 +215,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
   // The name isn't known while it loads or after a failed load, so the h1 says only what the page is.
   const body = loadFailed ? <>
     <h1 className="sr-only">Product</h1>
-    <EmptyLoadFailed title="Couldn’t load the product" onRetry={() => onRetry?.()} headingLevel={2} />
+    <EmptyLoadFailed title="Couldn’t load the product" onRetry={onRetry} headingLevel={2} />
   </> : loading ? (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2" aria-busy="true">
       <h1 className="sr-only">Product</h1>

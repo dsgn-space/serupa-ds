@@ -12,14 +12,13 @@ Docs, story, test and pattern work that is worth doing but belongs to no other t
   Claim:
 - [ ] **The contrast matrix's lead, and the pages with a description too short.** From the docs site audit of 16 December 2026. [ContrastMatrix.mdx](../../docs/foundations/ContrastMatrix.mdx) says a pair below what it needs "fails the build before it reaches this page", right above 18 that are below 4.5:1: white text on the nine bright brands' fill is an accepted exception held to 1.9:1 (`BRIGHT_WHITE` in `tools/tokens/contrast-pairs.mjs`, Diki, 13 December 2026), so say so there. Then give a description of 50 to 160 characters (`{/* description: … */}` in the page's .mdx, or `<!-- description: … -->` in a component's README.md) to the pages `node tools/site/head.mjs` shows under 50 (EmptyStates, Pricing and StatsRow blocks; EventCalendar, Form, Heading, Radio and Switch), and one to `docs/Introduction.mdx`, which shares the front page's.
   Claim:
-- [ ] **Do and don't in the same place on every component page,** from the site review of 24 December 2026 (SITE-012). Dialog, Field, Menu, Tabs, Checkbox, Radio and Badge have `### Do and don't` under `## Usage`; Table, Textarea and Combobox under `## Behavior` or after `## States`. Move those three under `## Usage`.
   Claim:
 
 ## 2. Stories
 
 - [ ] **CascadeSelect's Do and Don't open panels overlap** (audit of 18 December 2026, AUD-013). On its docs page `Open` and `DontGenericLevels` keep `defaultOpen`, so two 682px panels open into 490px Do and Don't cards and Don't's covers Do's third column. Show the point closed (or open with fewer levels that fit the card) so each stays inside its own card; the Anatomy diagram's stacked columns are fixed in `.storybook/docs.css` already. Run `node tools/test/storybook.mjs` (320px reflow) before pushing.
   Claim:
-- [ ] **Stories for the thinnest pages:** KeyboardShortcuts (4 stories), Prose (4), Divider, Skeleton, SkipLink and VisuallyHidden (5 each). Compare each guide's States, Behavior and Usage sections with its stories, and add one for every state or case the guide names that no story shows. Run `node tools/test/storybook.mjs` (320px reflow) before pushing.
+- [ ] **Stories for the thinnest pages:** KeyboardShortcuts (4 stories), Prose (4), Divider, Skeleton, SkipLink and VisuallyHidden (5 each). Compare each guide's How to use section with its stories, and add one for every state or case the guide names that no story shows. Run `node tools/test/storybook.mjs` (320px reflow) before pushing.
   Claim:
 - [ ] **Worst-case content in the next six:** ContextualHelp, Menubar, OfflineBanner, RelativeTime, Sidebar, SortableList. Each story with people or names reads them from `.storybook/content.ts` (`usePeople()`, `useNames()`), so the Content menu's Worst case, Empty and One item reach it ([Worst-case review](../../CONTRIBUTING.md#worst-case-review)).
   Claim:
@@ -57,6 +56,14 @@ Make what's already here better; build nothing new. Each pull request takes 4 to
 
 - **Guide upkeep, 8 to 10 guides a pull request** in alphabetical order, starting where the last one stopped (write where in this line). Every link points at a component or page that exists, every example uses props the component still has, each "When not to use" bullet names its alternative, and one thing is called by one name across guides.
   Last stopped at:
+
+## Known and by design
+
+Things a review keeps finding that are meant to be as they are. Leave them out of a report.
+
+- **Headings inside an Anatomy diagram are in the page's outline.** The diagram draws the real component, its headings too (NotificationCenter, Tour, PageSection and others), so a reader sees what it renders. Check heading order on a docs page without what's inside `.sb-anatomy` (site reviews of 25 December 2026).
+- **Where `id` sits in a Props table.** A first row, a last row or a sentence under the table all do: the guide check (`tools/test/guides.mjs`) asks only that the Props section says where `id` goes (site reviews of 25 December 2026).
+- **Placeholder text is `fg-tertiary`, at 3:1 or more, in every field.** A step back from a typed value, as Diki decided on 26 December 2026: don't report a placeholder under 4.5:1, or a guide that says 3:1 for it.
 
 ## Found elsewhere
 

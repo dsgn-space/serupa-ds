@@ -20,8 +20,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** A slash between the pages instead of the arrow. */
 export const Slash: Story = { args: { separator: 'slash' } };
 
+/** Past `maxItems`, the middle pages fold into "…", which opens them. */
 export const Collapsed: Story = {
   args: {
     maxItems: 3,
@@ -38,6 +40,7 @@ export const CollapsedMenu: Story = {
   },
 };
 
+/** Text that's longer than there's room for. */
 export const LongLabels: Story = {
   name: 'Long labels',
   args: {
@@ -50,6 +53,7 @@ export const LongLabels: Story = {
   decorators: [(Story) => <div className="max-w-sm"><Story /></div>],
 };
 
+/** A parent and the page people are on. */
 export const TwoLevels: Story = {
   name: 'Two levels',
   args: { children: [<BreadcrumbItem key="p" href="#">Projects</BreadcrumbItem>, <BreadcrumbItem key="w">Website redesign</BreadcrumbItem>] },

@@ -14,6 +14,7 @@ type Story = StoryObj<typeof meta>;
 
 const row = { display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-6)' } as const;
 export const Playground: Story = {};
+/** Decimal, compact, percent, currency and units. */
 export const Formats: Story = {
   render: () => <dl className="grid gap-1 m-0 max-w-xs">
     {([
@@ -27,6 +28,7 @@ export const Formats: Story = {
     ] as const).map(([k, v]) => <div key={k} style={row}><dt>{k}</dt><dd className="m-0">{v}</dd></div>)}
   </dl>,
 };
+/** The same number in six locales. */
 export const Locales: Story = {
   render: () => <ul className="grid gap-1 m-0 ps-5">
     {['en-US', 'id-ID', 'de-DE', 'fr-FR', 'ar-EG', 'hi-IN'].map((l) => <li key={l} style={row}><span>{l}</span><FormattedNumber value={1234567.89} locale={l} /></li>)}
@@ -49,6 +51,7 @@ export const Animated: Story = {
   },
 };
 
+/** Text that's longer than there's room for. */
 export const LongValue: Story = {
   render: () => (
     <p className="m-0" style={{ width: 120 }}>

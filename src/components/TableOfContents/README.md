@@ -44,7 +44,7 @@ With `variant="rail"` (the `Rail` story), two more parts:
 - **Rail** (`.srp-toc__rail`): a dash (`.srp-toc__dash`) per section, 12px long and 4px shorter a level, the current one in `fg-accent`.
 - **Panel** (`.srp-toc__panel`): the title and the links, over the page from the rail's top end corner, 256px wide at most.
 
-## Usage
+## How to use
 
 - Keep it to two levels (the default `h2, h3`): deeper lists are hard to scan.
 - Give the headings `scroll-margin-top` the height of any sticky header, and set `offset` to about the same plus a little, so a section counts as reached when its heading clears the header.
@@ -52,15 +52,15 @@ With `variant="rail"` (the `Rail` story), two more parts:
 - On a phone, put it at the top of the page or in an [Accordion](../Accordion/README.md), not beside the text.
 - The rail is for a column beside the text with little room, such as a docs page's end edge. Give it room to its start side: its panel opens over the page from its top end corner. Where people need the titles in view to choose (a long settings page), use the list.
 
+### Behavior
+
+- The list marks the section being read as the page scrolls. A click scrolls to the heading (smoothly unless motion is reduced), puts its id in the address and moves focus to it.
+- The rail shows its panel while the pointer is over it or the panel, while focus is on one of its links, or after a tap (touch or pen) until a tap elsewhere or a link. The panel fades and grows in and out; from the keyboard it's there at once; under reduced motion it only fades. Escape hides it until the pointer and focus leave. The panel is at most the window's height less `--table-of-contents-panel-gap` (64px), and a longer list scrolls inside it, so every link stays in reach on a page of many headings.
+
 ### Do and don't
 
 - **Do:** Keep it to two levels (the default `h2, h3`). (`DoTwoLevels`)
 - **Don't:** Go three or four levels deep: the list becomes hard to scan. (`DontDeepLevels`)
-
-## Behavior
-
-- The list marks the section being read as the page scrolls. A click scrolls to the heading (smoothly unless motion is reduced), puts its id in the address and moves focus to it.
-- The rail shows its panel while the pointer is over it or the panel, while focus is on one of its links, or after a tap (touch or pen) until a tap elsewhere or a link. The panel fades and grows in and out; from the keyboard it's there at once; under reduced motion it only fades. Escape hides it until the pointer and focus leave. The panel is at most the window's height less `--table-of-contents-panel-gap` (64px), and a longer list scrolls inside it, so every link stays in reach on a page of many headings.
 
 ## Accessibility
 

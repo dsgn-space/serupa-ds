@@ -12,7 +12,6 @@
   - heading "A hillside at dusk" [level=2]
   - button "Close"
   - figure "Bromo, before sunrise"
-  - button "Previous image" [disabled]
   - text: 1 of 4
   - button "Next image"
 
@@ -21,7 +20,6 @@
   - heading "IMG_final.jpg" [level=2]
   - button "Close"
   - figure "Bromo, before sunrise"
-  - button "Previous image" [disabled]
   - text: 1 of 4
   - button "Next image"
 
@@ -30,7 +28,6 @@
   - heading "A receipt from March" [level=2]
   - button "Close"
   - figure "Couldn’t load this picture."
-  - button "Previous image" [disabled]
   - text: 1 of 5
   - button "Next image"
 
@@ -54,7 +51,6 @@
   - heading "Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung and a title long enough to wrap twice" [level=2]
   - button "Close"
   - figure "A caption long enough to wrap onto a second and a third line in a narrow dialog, with Donaudampfschifffahrtsgesellschaftskapitän in it"
-  - button "Previous image" [disabled]
   - text: 1 of 5
   - button "Next image"
 
@@ -72,7 +68,6 @@
   - heading "A hillside at dusk" [level=2]
   - button "Close"
   - figure "Bromo, before sunrise"
-  - button "Previous image" [disabled]
   - text: 1 of 4
   - button "Next image"
 

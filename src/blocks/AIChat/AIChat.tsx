@@ -84,18 +84,24 @@ export function AIChat({ messages, suggestions = [], onSend, onStop, onRegenerat
   // Stop turns into Send, and a reply asked for again replaces the one its button was in: focus would drop to the
   // page, so it goes to the box.
   const toBox = () => { const f = field(); if (f) f.focus(); };
+  // A second press before the app has answered the first (a new message, the reply stopped or started again) asks
+  // for nothing more.
+  const pressed = React.useRef(new Set<string>()), answer = `${messages.length} ${last ? last.id : ''} ${streaming}`;
+  React.useEffect(() => { pressed.current.clear(); }, [answer]);
+  const take = (what: string) => { if (pressed.current.has(what)) return false; pressed.current.add(what); return true; };
   const suggest = (text: string) => {
+    if (!take('send')) return;
     onSend(text);
     toBox();   // the suggestions go with the first message: focus waits in the box for the next one
   };
   const stop = () => {
-    if (!onStop) return;
+    if (!onStop || !take('stop')) return;
     onStop();
     announce(l.stoppedSaid);
     toBox();
   };
   const again = () => {
-    if (!onRegenerate) return;
+    if (!onRegenerate || !take('again')) return;
     onRegenerate();
     toBox();
   };

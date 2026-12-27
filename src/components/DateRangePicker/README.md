@@ -27,26 +27,21 @@ const [stay, setStay] = React.useState<DateRange>({ start: null, end: null });
 
 ## Anatomy
 
-Drawn from the `Disabled` story.
+Drawn from the `WithValue` story.
 
 1. **Start date** (`.srp-date-range-picker__field`): the first day, typed or chosen.
 2. **Dash** (`.srp-date-range-picker__dash`): between the two dates.
 3. **Calendar button** (`.srp-date-range-picker__button`): opens two months to choose both days.
 
-## Usage
+## How to use
 
 - Wrap it in [Field](../Field/README.md) with one label for the range, and put the expected format in the `hint`. Field's `id` goes to the start field.
 - Set `startLabel` and `endLabel` to fit the task ("Check-in", "Check-out") so each field has a clear name.
 - Use `min`, `max` and `isDateDisabled` to block days rather than rejecting a range afterwards. Blocked days can't be an end but can sit inside a range, so check for them yourself if a range must not cross them.
-- In narrow places, such as a side panel, set `months={1}`. Two months stack below 640px anyway, and the popup is then one month wide, 8px clear of both sides of the screen.
+- In narrow places, such as a side panel, set `months={1}`. A screen under 640px shows one month anyway, the start's first, with arrows to turn it.
 - In a plain form, use `startName` and `endName`: each end is sent as `yyyy-mm-dd`.
 
-### Do and don't
-
-- **Do:** Wrap it in a [Field](../Field/README.md) with one label and the format in the `hint`, and name the ends for the task ("Check-in", "Check-out"). (`DoNameEnds`)
-- **Don't:** Show a bare range: people can't tell what the dates are for or how to type them. (`DontBareRange`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -57,12 +52,17 @@ Drawn from the `Disabled` story.
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the calendar button is off with a plain cursor, so the calendar doesn't open |
 | Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; the calendar button is off and the calendar doesn't open |
 
-## Behavior
+### Behavior
 
-- With `presets`, a list of shortcuts sits beside the months in the popup (under them on a narrow screen). Picking one sets both ends and shows the range in the months, and the popup stays open so people can see what they got or change an end. The one the range matches is pressed. "Last 7 days" and "Last 30 days" end today; "This month" and "Last month" run from the first day to the last. Your own take a range or a function that returns one: `{ label: "This quarter", value: () => quarterOf(new Date()) }`. A shortcut with an end that can't be chosen is disabled.
+- With `presets`, a list of shortcuts sits at the start of the months in the popup (under them on a narrow screen). Picking one sets both ends and shows the range in the months, and the popup stays open so people can see what they got or change an end. The one the range matches is pressed. "Last 7 days" and "Last 30 days" end today; "This month" and "Last month" run from the first day to the last. Your own take a range or a function that returns one: `{ label: "This quarter", value: () => quarterOf(new Date()) }`. A shortcut with an end that can't be chosen is disabled.
 - In the popup, the first pick is the start and the second the end; a day before the start moves the start instead. Pointing at days previews the range. The popup closes once both ends are set, on Escape, on a click outside and when Tab moves focus past it. A finger that starts a scroll outside leaves it open.
 - Opening it with only a start asks for the end.
 - Each field reads typed text on blur and Enter, like DatePicker. Text that can't be used puts back the last good day, and a typed start after the end clears the end. Switching to another window or browser tab isn't leaving the field: the text waits until people come back.
+
+### Do and don't
+
+- **Do:** Wrap it in a [Field](../Field/README.md) with one label and the format in the `hint`, and name the ends for the task ("Check-in", "Check-out"). (`DoNameEnds`)
+- **Don't:** Show a bare range: people can't tell what the dates are for or how to type them. (`DontBareRange`)
 
 ## Accessibility
 
@@ -89,10 +89,10 @@ Drawn from the `Disabled` story.
 | --- | --- | --- | --- |
 | `value` / `defaultValue` | `{ start: Date \| string \| null; end: Date \| string \| null }` | | The range, controlled or not. Each end a Date or a plain `"yyyy-mm-dd"` string for that local day (`new Date("2026-10-24")` is UTC midnight, the day before west of Greenwich, and gets a console warning there). |
 | `onValueChange` | `(range: DateRange, details: { iso: { start, end } }) => void` | | Called whenever either end changes, so also after the first pick (with `end: null`). `details.iso` is the same range as `"yyyy-mm-dd"` strings, to store or pass back as `value`. |
-| `onInvalidInput` | `(text, reason) => void` | | Called when text typed in either field is put back: `"unreadable"` (not a date) or `"unavailable"` (outside `min`..`max`, disabled, or an end before the start). Screen readers also hear that it wasn't accepted (`inputNotAccepted`). The same words show under the field (`.srp-input-rejected`, read with it) until the text changes. |
+| `onInvalidInput` | `(text, reason) => void` | | Called when text typed in either field is put back: `"unreadable"` (not a date) or `"unavailable"` (outside `min`..`max`, disabled, or an end before the start). Screen readers also hear that it wasn't accepted (`inputNotAccepted`). Nothing shows on screen: the last value comes back. |
 | `min`, `max` | `Date \| string` | | Days outside can't be either end. A Date or `"yyyy-mm-dd"`. |
 | `isDateDisabled` | `(date: Date) => boolean` | | Days that can't be an end. They can sit inside a range. |
-| `months` | `1 \| 2` | `2` | Months side by side in the popup (stacked below 640px). |
+| `months` | `1 \| 2` | `2` | Months side by side in the popup (one below 640px). |
 | `locale`, `weekStartsOn`, `weekNumbers` | | the browser's | As in DatePicker. The calendars and both fields carry `lang` when it differs from the provider's. |
 | `calendar` | as Calendar's | `'gregory'` | The calendar system the popup's months follow, as in DatePicker. The typed dates stay Gregorian. |
 | `size`, `invalid`, `disabled`, `readOnly` | | | Like Input. |
@@ -106,6 +106,8 @@ Drawn from the `Disabled` story.
 | `open` | `boolean` | | Whether the calendar popup shows (controlled), with `onOpenChange`. Opened this way, focus stays where it is. |
 | `defaultOpen` | `boolean` | `false` | Shows the popup at first, without moving focus into it. |
 | `onOpenChange` | `(open, { reason }) => void` | | Called when the popup asks to open or close, and why. |
+
+It leaves out `onChange` of the `<span>` it renders. A change comes through `onValueChange` instead.
 
 `className`, `ref`, `aria-label` and other props go to the box (`role="group"`); `aria-describedby` and `aria-required` (which Field passes) go to both fields. Its `focus()` and `autoFocus` move focus to the start field, so a form library that focuses the first invalid field after a failed submit lands on it.
 

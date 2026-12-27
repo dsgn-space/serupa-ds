@@ -111,15 +111,3 @@ export async function loadStories(file: string): Promise<StoryEntry[]> {
   if (load) await fromSite(load);
   return storiesOf(file);
 }
-
-const sources = import.meta.glob<string>(['../../src/**/*.stories.tsx'], { query: '?raw', import: 'default' });
-/** A story's code as its file has it: fetched when someone asks to see it. */
-export async function sourceOf(entry: StoryEntry): Promise<string> {
-  const load = sources[`../../${entry.file}`];
-  const text = load ? await fromSite(load) : '';
-  const at = new RegExp(`^export const ${entry.exportName}\\b`, 'm').exec(text);
-  if (!at) return '';
-  const rest = text.slice(at.index);
-  const end = rest.slice(1).search(/^(?:export |\/\*\*|\/\/ |const |function |type |interface )/m);
-  return (end < 0 ? rest : rest.slice(0, end + 1)).trimEnd();
-}

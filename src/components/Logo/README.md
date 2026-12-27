@@ -30,7 +30,7 @@ Drawn from the `Default` story.
 1. **Picture** (`.srp-logo__picture`): with a dark version or a mark, a `<picture>` that offers them to the browser ahead of the full logo. It takes no room of its own.
 2. **Logo** (`.srp-logo`): the `<img>`, at the size's height, named by `alt`.
 
-## Usage
+## How to use
 
 - Give it the full logo (`src`) drawn for a light background, and, where it can be shown on dark, `darkSrc`. A theme with no dark version shows `src` as is, so pick one that reads on both if you have only one.
 - `markSrc` (and `markDarkSrc`) is the small square symbol. `variant="mark"` always shows it; `variant="auto"` shows it below `collapseBelow` (768px by default, where Navbar folds its links) and the full logo from there up.
@@ -61,6 +61,8 @@ Drawn from the `Default` story.
 | `variant` | `'full' \| 'mark' \| 'auto'` | `'full'` | `auto` shows the mark below `collapseBelow`. Without `markSrc`, always the full logo. |
 | `collapseBelow` | `'sm' \| 'md' \| 'lg'` | `'md'` | With `auto`: below 640, 768 or 1024px the mark shows. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | The height: 24, 32 or 40px. |
+
+It takes no `children`.
 
 `className`, `id`, `ref` and other props (`width`, `height`, `loading`, `fetchPriority`) go to the `<img>`.
 

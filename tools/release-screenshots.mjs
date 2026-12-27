@@ -74,13 +74,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const gh = (...a) => execFileSync('gh', a, { encoding: 'utf8' });
   const body = JSON.parse(gh('release', 'view', tag, '--repo', repo, '--json', 'body')).body;
   if (body.includes('### On screen')) { console.log(`${tag}'s notes have their pictures already.`); process.exit(0); }
+  // The pictures go above the package's SHA-256 line, which stays the notes' last.
+  const at = body.lastIndexOf('\n**');
+  const next = at >= 0 ? `${body.slice(0, at).trimEnd()}\n\n${md}\n${body.slice(at + 1)}` : `${body.trimEnd()}\n\n${md}\n`;
+  // GitHub refuses notes over 125,000 characters, and a refused edit would fail the release after it is out.
+  if (next.length > 125000) { console.log(`${tag}'s notes would be ${next.length} characters with the pictures, over GitHub's 125,000: left without them.`); process.exit(0); }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'shots-'));
   const files = assets(changes, dir).map(([name, from]) => { const to = path.join(tmp, name); fs.copyFileSync(from, to); return to; });
   gh('release', 'upload', tag, ...files, '--repo', repo, '--clobber');
   const notes = path.join(tmp, 'notes.md');
-  // The pictures go above the package's SHA-256 line, which stays the notes' last.
-  const at = body.lastIndexOf('\n**');
-  fs.writeFileSync(notes, at >= 0 ? `${body.slice(0, at).trimEnd()}\n\n${md}\n${body.slice(at + 1)}` : `${body.trimEnd()}\n\n${md}\n`);
+  fs.writeFileSync(notes, next);
   gh('release', 'edit', tag, '--repo', repo, '--notes-file', notes);
   console.log(`Added ${files.length} pictures to ${tag}'s notes.`);
 }

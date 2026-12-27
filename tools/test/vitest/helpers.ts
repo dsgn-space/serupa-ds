@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect } from 'vitest';
 import type { ReactElement } from 'react';
-import { commands, userEvent } from 'vitest/browser';
+import { cdp, commands, userEvent } from 'vitest/browser';
 import { TOUCH } from './touch';
 
 declare module 'vitest/browser' {
@@ -87,6 +87,33 @@ export function contrast(fg: string, bg: string, under = 'var(--bg-raised)'): nu
 
 const opaque = (c: string) => !/^(transparent|rgba\(.*,\s*0\))$/.test(c);
 
+
+/**
+ * The color a field's placeholder is drawn in. Chrome 129 doesn't read ::placeholder in getComputedStyle and gives
+ * back the field's own color, though it draws the rule. Then the last ::placeholder rule the field matches is read,
+ * its color resolved on a probe beside the field, so the custom properties it reads are the field's.
+ */
+export function placeholderColor(el: Element): string {
+  const read = getComputedStyle(el, '::placeholder').color;
+  if (read !== getComputedStyle(el).color) return read;
+  let value = '';
+  const walk = (rules: CSSRuleList) => {
+    for (const r of Array.from(rules)) {
+      if (r instanceof CSSMediaRule && !matchMedia(r.conditionText).matches) continue;
+      if (r instanceof CSSSupportsRule && !CSS.supports(r.conditionText)) continue;
+      if (r instanceof CSSStyleRule && r.style.color && r.selectorText.split(',').some((p) => p.trim().endsWith('::placeholder') && el.matches(p.trim().slice(0, -'::placeholder'.length) || '*'))) value = r.style.color;
+      if ('cssRules' in r) walk((r as CSSGroupingRule).cssRules);
+    }
+  };
+  for (const sheet of Array.from(document.styleSheets)) walk(sheet.cssRules);
+  if (!value) return read;
+  const probe = document.createElement('span');
+  probe.style.color = value;
+  el.parentElement!.append(probe);
+  const c = getComputedStyle(probe).color;
+  probe.remove();
+  return c;
+}
 
 /**
  * What marks an element's fill off from the page: the edge it draws round the fill (the first box-shadow or the
@@ -364,3 +391,17 @@ export const planFill = (low: string[]): string[] => low.filter((x) => !/^yellow
  * any other entry still fails.
  */
 export const planBright = (low: string[]): string[] => low.filter((x) => !/ 2\.(15|77)$/.test(x));
+
+/** A real finger on the page (Chromium only, through its devtools protocol): down at `from`, held for `hold` ms, moved to
+ *  `to` in steps, then let go. The browser scrolls, cancels the pointer and sends touch events as on a phone, which a
+ *  dispatched PointerEvent doesn't. */
+export async function finger(from: { x: number; y: number }, to: { x: number; y: number }, hold = 0): Promise<void> {
+  const session = cdp() as unknown as { send: (method: string, params: object) => Promise<unknown> };
+  const frame = window.frameElement?.getBoundingClientRect(), wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const at = (type: string, i: number) => session.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: (frame?.x ?? 0) + from.x + (to.x - from.x) * i / 8, y: (frame?.y ?? 0) + from.y + (to.y - from.y) * i / 8 }] });
+  await at('touchStart', 0);
+  await wait(hold);
+  for (let i = 1; i <= 8; i++) { await at('touchMove', i); await wait(20); }
+  await at('touchEnd', 8);
+  await wait(50);
+}

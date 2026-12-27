@@ -22,18 +22,27 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 // Dark themes show the dark version: switch the theme in the toolbar.
+/** The whole logo, in the version for the theme. */
 export const Default: Story = { name: 'Full logo' };
+/** Only the symbol. */
 export const Mark: Story = { name: 'Small mark', args: { variant: 'mark' } };
 // The mark below 768px, the full logo from there up: narrow the window to see it change.
+/** The symbol on a narrow screen and the whole logo on a wide one. */
 export const Auto: Story = { name: 'Mark on a narrow screen (auto)', args: { variant: 'auto' } };
+/** The change comes at 640px. */
 export const AutoSm: Story = { name: 'Auto, below 640px', args: { variant: 'auto', collapseBelow: 'sm' } };
+/** The change comes at 1024px. */
 export const AutoLg: Story = { name: 'Auto, below 1024px', args: { variant: 'auto', collapseBelow: 'lg' } };
+/** Every size, side by side. */
 export const Sizes: Story = {
   render: (args) => <div className="flex flex-wrap gap-6 items-center"><Logo {...args} alt={args.alt} size="sm" /><Logo {...args} alt={args.alt} size="md" /><Logo {...args} alt={args.alt} size="lg" /></div>,
 };
 // In a link home, the link takes the name and the picture is left out of the accessibility tree.
+/** The link has the name, so the logo's alt text is empty. */
 export const InALink: Story = { name: 'In a link home', render: (args) => <a href="#home" aria-label="Acme home"><Logo {...args} alt="" /></a> };
 // The light version only: a dark theme shows it as is.
+/** Without a version for dark themes, the light one shows. */
 export const LightOnly: Story = { name: 'No dark version', args: { darkSrc: undefined, markDarkSrc: undefined } };
 // The stress story (G14): a wide logo in a narrow box shrinks to fit, keeping its shape.
+/** Long words and many items, in a narrow space. */
 export const Overflow: Story = { name: 'Wider than its box', render: (args) => <div className="w-20 border border-dashed border-current"><Logo {...args} alt={args.alt} size="lg" /></div> };

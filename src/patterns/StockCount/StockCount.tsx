@@ -158,7 +158,7 @@ export function StockCount({ items: initial = demo, place = 'Main Street shop', 
           <OfflineBanner online={online} placement="inline">Keep counting: every count stays here. Saving them needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'All counts', href: '#counts' }, { label: place }]} title={`Stock count: ${place}`}
             description="Type each count in Counted. Arrows move between cells, Enter edits one, and you can paste a column from a spreadsheet." />
-          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the stock" onRetry={() => onRetry?.()} headingLevel={2} /> : (<>
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the stock" onRetry={onRetry} headingLevel={2} /> : (<>
             <Menubar aria-label="Stock count" className="self-start">
               <MenubarMenu label="File">
                 <MenuItem icon="download" onSelect={() => onDownload?.(items)}>Download as CSV</MenuItem>

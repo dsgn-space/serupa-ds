@@ -30,10 +30,12 @@ test('Arabic says "copy code" with the word it uses for code elsewhere (شيفر
 });
 
 test('Arabic writes zero in the digits its other numbers use', () => {
-  expect(ar.labels.avatarMore(0, '0')).toBe('و0 آخرين');
-  expect(ar.labels.chatThoughtFor(0)).toBe('مدة التفكير: 0 ثوانٍ');
-  expect(ar.labels.statusSummary('99%', 0, 0)).toContain('0 أيام');
-  expect(ar.labels.tableSelected(0, '0')).toBe('0 محدد');
+  // The engine's own digits for 'ar': Latin in current ICU, Arabic-Indic in older ones (Playwright's WebKit).
+  const zero = new Intl.NumberFormat('ar').format(0);
+  expect(ar.labels.avatarMore(0, '0')).toBe(`و${zero} آخرين`);
+  expect(ar.labels.chatThoughtFor(0)).toBe(`مدة التفكير: ${zero} ثوانٍ`);
+  expect(ar.labels.statusSummary('99%', 0, 0)).toContain(`${zero} أيام`);
+  expect(ar.labels.tableSelected(0, '0')).toBe(`${zero} محدد`);
 });
 
 test('Arabic separates the Kanban announcements with the Arabic comma (،), as the reorder ones do', () => {

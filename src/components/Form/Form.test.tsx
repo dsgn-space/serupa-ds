@@ -702,7 +702,7 @@ describe('Form (bug hunt, 19 December)', () => {
     await userEvent.click(el('rst'));
     await expect.poll(() => el('nm').value).toBe('Init');
     await tick();
-    await userEvent.type(el('nm'), ' Again');
+    await userEvent.type(el('nm'), '{End} Again');   // the caret where a person's click or Tab puts it: Chrome 129 keeps it at 0 after the reset
     await expect.poll(() => window.localStorage.getItem('serupa-form-draft:rst-again')).toContain('Init Again');
   });
 

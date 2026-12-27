@@ -24,7 +24,7 @@ export const Default: Story = {};
 /** tone="muted" with a divider: a band set apart from the one above. */
 export const Muted: Story = { args: { tone: 'muted', divider: true } };
 
-/** spacing="lg", align="center", size="md": a hero, its heading, lead and buttons centered. */
+/** spacing="lg", align="center", size="md": a hero, its heading, lead and buttons centered. It holds the page's one h1; the bands below start at h2. */
 export const Hero: Story = {
   parameters: { docs: { story: { height: '24rem' } } },
   args: {

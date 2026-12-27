@@ -27,24 +27,19 @@ const [start, setStart] = React.useState<string | null>("09:00");
 
 ## Anatomy
 
-Drawn from the `Disabled` story.
+Drawn from the `TwentyFourHour` story.
 
 1. **Field** (`.srp-input__field`): where the time is typed.
 2. **Clock button** (`.srp-time-picker__button`): opens a list of times to choose from instead.
 
-## Usage
+## How to use
 
 - Wrap it in [Field](../Field/README.md) with a label that says which time it is ("Start time", "Remind me at").
 - Set `step` to the slots people usually pick, and `min` and `max` to the hours that are allowed.
 - Leave `hour12` and `locale` unset in most products so times follow the visitor's settings.
 - Use `name` in a plain form: it sends `"HH:mm"`, whatever the display format.
 
-### Do and don't
-
-- **Do:** Wrap it in a [Field](../Field/README.md) with a label that says which time it is ("Start time"). (`DoSayWhichTime`)
-- **Don't:** Label it just "Time": people can't tell whether it's the start, the end or a reminder. (`DontJustTime`)
-
-## States
+### States
 
 | State | Look |
 | --- | --- |
@@ -55,13 +50,18 @@ Drawn from the `Disabled` story.
 | Read-only | `fill-secondary` background, no hover change; still focusable and selectable; the clock button is off with a plain cursor, so the list of times doesn't open |
 | Disabled | `fill-secondary` background, `border` edge and `fg-tertiary` at full opacity, `not-allowed` cursor; the clock button is off and the list of times doesn't open |
 
-## Behavior
+### Behavior
 
 - People type `2:30 pm`, `2:30p`, `2pm`, `14:30`, `1430` or `9`. Without AM or PM, 13–23 are afternoon and 0–11 morning. The locale's own form is read too, as the field writes it: `오후 2:05` in Korean, `٢:٠٥ م` in Egyptian Arabic, `۱۴:۰۵` in Persian, with digits in any script. The text is read on blur and Enter; text that isn't a time, or a time outside `min`–`max`, puts back the last good value. Switching to another window or browser tab isn't leaving the field: the text waits until people come back.
 - The list opens on ↓ or ↑ in the field, or the clock button, with the chosen time (or the one nearest the typed text) highlighted and near the top.
 - A press anywhere on the box, on its start padding or past the clock button, focuses the field with the caret at the end, as the text cursor over the box promises.
 - In the list: ↑ ↓ move one time, PageUp and PageDown four, Ctrl+Home and Ctrl+End to the ends, Enter picks, Escape closes, Tab closes and moves on. Typing while the list is open moves the highlight to the nearest time, and Enter then keeps what was typed. Focus stays in the field throughout, the clock button included.
 - The list fades and grows in from the edge facing the field, and fades and shrinks back out a little faster on close, inert while it goes, as Menu, Popover and DatePicker do. Closed mid-way, it turns back from where it is. Under reduced motion it only fades. From the keyboard there is no motion: opened by an arrow the list is there at once, and Escape takes it away at once.
+
+### Do and don't
+
+- **Do:** Wrap it in a [Field](../Field/README.md) with a label that says which time it is ("Start time"). (`DoSayWhichTime`)
+- **Don't:** Label it just "Time": people can't tell whether it's the start, the end or a reminder. (`DontJustTime`)
 
 ## Accessibility
 
@@ -89,7 +89,7 @@ Drawn from the `Disabled` story.
 | `id` | string | none | Goes to the native `<input>` (not the wrapper), so a `<label htmlFor>` or a Field can point at it. |
 | `value` / `defaultValue` | `string \| null` | | The time as `"HH:mm"` (24-hour), controlled or not. The same format as `<input type="time">`; seconds (`"14:05:00"`, as a database's time column gives) are read and dropped. |
 | `onValueChange` | `(value: string \| null) => void` | | Called with `"HH:mm"`, or `null` when the field is cleared. |
-| `onInvalidInput` | `(text, reason) => void` | | Called when typed text is put back: `"unreadable"` (not a time) or `"unavailable"` (outside `min`..`max`). Screen readers also hear that it wasn't accepted (`inputNotAccepted`). The same words show under the field (`.srp-input-rejected`, read with it) until the text changes. |
+| `onInvalidInput` | `(text, reason) => void` | | Called when typed text is put back: `"unreadable"` (not a time) or `"unavailable"` (outside `min`..`max`). Screen readers also hear that it wasn't accepted (`inputNotAccepted`). Nothing shows on screen: the last value comes back. |
 | `min`, `max` | `string` | `"00:00"`, `"23:59"` | The earliest and latest times, typed or picked. |
 | `step` | `number` | `30` | **Minutes** between the times in the list, counted from `min` (or midnight). A step that rounds to less than 1 is 30. Typed times don't have to fall on a step. `<input type="time">` counts its `step` in seconds, so a native `step={900}` (15 minutes) becomes `step={15}` here; `step={900}` would list a time every 15 hours. |
 | `locale` | `string` | the nearest `SerupaProvider`'s, else the browser's (en-US until a server-rendered page hydrates) | How times are written. When it differs from the provider's, the field and the options carry `lang`, so screen readers read them in that language. |
@@ -101,6 +101,8 @@ Drawn from the `Disabled` story.
 | `open` | `boolean` | | Whether the list of times shows (controlled), with `onOpenChange`. |
 | `defaultOpen` | `boolean` | `false` | Shows the list at first. Focus stays in the field either way. |
 | `onOpenChange` | `(open, { reason }) => void` | | Called when the list asks to open or close, and why. |
+
+It leaves out `onChange` of the `<input>` it renders. A change comes through `onValueChange` instead. It takes no `children`.
 
 `disabled`, `readOnly`, `id`, `aria-*`, `onBlur`, `onKeyDown` and `ref` go to the text field; `className` and `style` to the box.
 

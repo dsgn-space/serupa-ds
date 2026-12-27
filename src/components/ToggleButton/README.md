@@ -26,11 +26,18 @@ import { ToggleButton, ButtonGroup } from '@diki-stwn/serupa-ds';
 - For one choice out of several (Day, Week, Month), use a [SegmentedControl](../SegmentedControl/README.md) or [radios](../Radio/README.md) instead: a set of toggles can all be on at once.
 - A labeled on/off setting in a form or a settings list: use [Switch](../Switch/README.md).
 - An action that doesn't stay on, such as Save: use [Button](../Button/README.md).
+- To give a set of toggles one value, with one on at a time (alignment) or any number (text styles), use a [ToggleGroup](../ToggleGroup/README.md).
 
-## Usage
+## Anatomy
+
+Drawn from the `Playground` story.
+
+1. **Button** (`.srp-toggle-button`): the part people press. It stays filled while it is on.
+2. **Icon** (`.srp-btn__icon`): what it turns on or off.
+
+## How to use
 
 - Group related toggles that each keep their own state (mute, captions) in a [ButtonGroup](../ButtonGroup/README.md) with an `aria-label` that says what they're for ("Playback"), and put several groups of tools in a [Toolbar](../Toolbar/README.md).
-- To give a set of toggles one value, with one on at a time (alignment) or any number (text styles), use a [ToggleGroup](../ToggleGroup/README.md).
 - Use `variant="ghost"` in toolbars and the default `outline` elsewhere.
 - Give the toggles in one group the same `size`.
 

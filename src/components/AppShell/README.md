@@ -5,7 +5,7 @@ The frame around an app's pages: a skip link, the header, the sidebar, main, the
 **Also called:** app layout, page shell, application frame.
 
 ```tsx
-import { AppShell, Navbar, Sidebar, SidebarItem } from "@diki-stwn/serupa-ds";
+import { AppShell, Heading, Navbar, Sidebar } from "@diki-stwn/serupa-ds";
 
 <AppShell
   header={<Navbar sticky brand="Acme">…</Navbar>}
@@ -26,7 +26,7 @@ import { AppShell, Navbar, Sidebar, SidebarItem } from "@diki-stwn/serupa-ds";
 ## When not to use
 
 - A sign-in, sign-up or error page with no navigation: use [Center](../Center/README.md) as main instead.
-- A marketing page of full-width bands: use a [Navbar](../Navbar/README.md), [PageSections](../PageSection/README.md) and a Footer instead.
+- A marketing page of full-width bands: use a [Navbar](../Navbar/README.md), [PageSection](../PageSection/README.md) bands and a Footer instead.
 - Two columns inside a page, such as filters beside results: use [SidebarLayout](../SidebarLayout/README.md) inside main.
 
 ## Anatomy
@@ -39,7 +39,7 @@ Drawn from the `WithBottomNav` story.
 4. **Footer** (`.srp-app-shell__footer`): the footer landmark below main.
 5. **Bottom navigation** (`.srp-app-shell__bottom`): the last thing in the page, holding a BottomNav for phones.
 
-## Usage
+## How to use
 
 - Pass a sticky [Navbar](../Navbar/README.md) as `header`: the sidebar then sticks below it and is the screen's height less the bar, with its own scroll. With a header that doesn't stick, the sidebar runs down beside main and the footer.
 - Pass a [Sidebar](../Sidebar/README.md) as `sidebar`. It's gone below `sidebarFrom` (640px by default), so put its links in the Navbar's menu or a [BottomNav](../BottomNav/README.md) for phones, with `hideFrom` set to the same width.

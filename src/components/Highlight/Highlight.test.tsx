@@ -86,3 +86,19 @@ describe('Highlight', () => {
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
   });
 });
+
+describe('highlightRanges: a long text with no match', () => {
+  test('is read once, not a letter at a time', () => {
+    const text = 'The quick brown fox jumps over the lazy dog. '.repeat(23).slice(0, 1000);
+    const was = String.prototype.normalize;
+    let calls = 0;
+    String.prototype.normalize = function (this: string, form?: string) { if (form === 'NFKD') calls++; return was.call(this, form); };
+    try {
+      expect(highlightRanges(text, 'zzqxj')).toEqual([]);
+      expect(calls).toBeLessThanOrEqual(10);
+    } finally {
+      String.prototype.normalize = was;
+    }
+    expect(highlightRanges(text, 'LAZY')[0]).toEqual([35, 39]);
+  });
+});
