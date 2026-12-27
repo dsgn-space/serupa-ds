@@ -24,7 +24,7 @@ export const Playground: Story = {};
 /** With no filters, only the button that adds one shows. */
 export const Empty: Story = { name: 'No filters yet', args: { defaultValue: {}, resultsCount: 132 } };
 
-/** Every kind of filter: choices, a person, dates, on or off, and text. */
+/** Filters can hold choices, a person, dates, on or off, and text. */
 export const Every: Story = {
   name: 'Every kind of filter',
   args: { defaultValue: { status: ['closed'], owner: 'Citra', due: { start: '2026-11-02', end: null }, archived: true, q: 'login' }, resultsCount: 1 },

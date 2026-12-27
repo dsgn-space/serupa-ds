@@ -34,7 +34,7 @@ export const DontOpenEnded: Story = { tags: ['!visual'], name: "Don't: every mon
 /** A month that's already set. */
 export const Chosen: Story = { name: 'With a period chosen', args: { defaultValue: '2025-03' } };
 /** The value can be read and copied, but not changed. */
-export const ReadOnly: Story = { args: { readOnly: true, defaultValue: '2025-03' } };
+export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defaultValue: '2025-03' } };
 /** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true, defaultValue: '2025-03' } };
 /** Use the size of the controls beside it. The large one suits touch screens. */
@@ -43,7 +43,7 @@ export const Sizes: Story = {
 };
 /** With a label, a hint and an error from Field. */
 export const InAField: Story = {
-  name: 'In a Field',
+  name: 'In a field',
   args: { 'aria-label': undefined },
   render: (args) => <Field label="Billing month" hint="The invoice covers the whole month." error="Choose a month." required><PeriodPicker {...args} /></Field>,
 };

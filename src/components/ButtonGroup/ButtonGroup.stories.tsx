@@ -19,7 +19,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Sizes: sm for a dense toolbar or table row, md by default, lg beside large fields. */
+/** `sm` for a dense toolbar or table row, `md` by default, `lg` beside large fields. */
 export const Sizes: Story = {
   render: (args) => <div className="grid gap-4 justify-items-start">
     {(['sm', 'md', 'lg'] as const).map((s) => <ButtonGroup key={s} aria-label={'Clipboard, ' + s} size={s}>{args.children}</ButtonGroup>)}

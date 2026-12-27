@@ -35,14 +35,14 @@ export const Playground: Story = {};
 /** The field shows the whole path to the choice. */
 export const Chosen: Story = { name: 'With a path chosen', args: { defaultValue: ['jabar', 'bandung', 'coblong'] } };
 /** The value can be read and copied, but not changed. */
-export const ReadOnly: Story = { args: { readOnly: true, defaultValue: ['jabar', 'bandung', 'coblong'] } };
+export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defaultValue: ['jabar', 'bandung', 'coblong'] } };
 
 /** Open, three columns deep, the chosen district checked. */
 export const Open: Story = { args: { defaultValue: ['jabar', 'bandung', 'coblong'], defaultOpen: true } };
 
 /** With a label, a hint and an error from Field. */
 export const InAField: Story = {
-  name: 'In a Field',
+  name: 'In a field',
   args: { 'aria-label': undefined },
   render: (args) => <Field label="Alamat" hint="Provinsi, kabupaten atau kota, lalu kecamatan." error="Pilih kecamatan." required><CascadeSelect {...args} /></Field>,
 };
@@ -56,7 +56,10 @@ function fakeLoad(path: CascadeOption[]): Promise<CascadeOption[]> {
     ? [1, 2, 3].map((n) => ({ value: last.value + '-' + n, label: last.label + ' ' + n, isLeaf: path.length === 2 }))
     : []), 600));
 }
-/** Children load when a choice is opened (loadOptions), with "Loading…" meanwhile. Set `isLeaf` on options with nothing under them, so they don't ask for more. */
+/**
+ * Children load when a choice is opened (`loadOptions`), with "Loading…" meanwhile. Set `isLeaf` on options with
+ * nothing under them, so they don't ask for more.
+ */
 export const Loading: Story = {
   name: 'Loading children',
   args: { options: [{ value: 'a', label: 'Wilayah A' }, { value: 'b', label: 'Wilayah B' }], loadOptions: fakeLoad },

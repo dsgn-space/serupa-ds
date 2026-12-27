@@ -19,7 +19,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Sizes: sm in a toolbar, md by default, lg as a form's main choice. */
+/** `sm` in a toolbar, `md` by default, `lg` as a form's main choice. */
 export const Sizes: Story = {
   render: (args) => <div className="grid gap-4 justify-items-start">
     {(['sm', 'md', 'lg'] as const).map((s) => <ColorPicker key={s} {...args} aria-label={'Label color, ' + s} size={s} />)}
@@ -58,7 +58,7 @@ export const Invalid: Story = {
 /** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true } };
 /** The value can be read and copied, but not changed. */
-export const ReadOnly: Story = { args: { readOnly: true } };
+export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true } };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
 /** Do: `contrastWith` when people pick freely, so they see the ratio against where the color goes. */

@@ -35,7 +35,7 @@ type Story = StoryObj<typeof meta>;
 /** The viewer's name and email over a payslip preview. Select the text: the mark is never picked up. */
 export const Playground: Story = {};
 
-/** The Content menu's people: a long name, a single name, a missing email. If people need to know the page is marked, say so in words too. */
+/** The viewer's name and email, whether the name is long or a single word, or there is no email. If people need to know the page is marked, say so in words too. */
 export const Viewer: Story = {
   render: function Render(args) {
     const [person] = usePeople();
@@ -46,7 +46,7 @@ export const Viewer: Story = {
 /** One word on a contract draft, with more room between the marks. */
 export const Draft: Story = { args: { text: 'Draft', gap: 'lg' } };
 
-/** rotate: level text, and a steeper angle. */
+/** `rotate`: level text, and a steeper angle. */
 export const Rotation: Story = {
   render: (args) => (
     <div className="grid gap-6">
@@ -56,13 +56,13 @@ export const Rotation: Story = {
   ),
 };
 
-/** fullPage: over the whole window, such as a support agent's shared screen. Scroll: it stays put. */
+/** `fullPage`: over the whole window, such as a support agent's shared screen. Scroll: it stays put. */
 export const FullPage: Story = { args: { text: ['Support · Dana Putri', 'Shared screen'], fullPage: true }, parameters: { layout: 'fullscreen' } };
 
 /** Arabic and Chinese marks read the right way round. */
 export const OtherScripts: Story = { args: { text: ['سري للغاية', '机密文件'] } };
 
-/** The stress story (G14): a long unbroken word and a long second line. The marks spread out to fit them. */
+/** A long unbroken word and a long second line. The marks spread out to fit them. */
 export const LongText: Story = { args: { text: ['Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung', 'a second line long enough to make the mark wide'] } };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

@@ -29,7 +29,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** In a Field with an error: the tree is marked invalid (aria-invalid) and the message describes it. */
+/** The tree is marked invalid (`aria-invalid`) and the message describes it. */
 export const InAFieldWithAnError: Story = {
   render: (args) => <Field group label="Folder" error="Choose a folder." required><TreeView {...args} defaultValue={[]} /></Field>,
 };
@@ -39,7 +39,10 @@ export const Multiple: Story = {
   args: { selectionMode: 'multiple', defaultExpanded: ['src', 'components', 'docs'], defaultValue: ['button', 'index', 'intro'] },
 };
 
-/** cascade: a checkbox on each item. Checking a folder checks everything in it, and a folder with some of its files checked shows a dash. */
+/**
+ * `cascade`: a checkbox on each item. Checking a folder checks everything in it, and a folder with some of its files
+ * checked shows a dash.
+ */
 export const Cascade: Story = {
   args: { selectionMode: 'multiple', cascade: true, defaultExpanded: ['src', 'components', 'docs'], defaultValue: ['components', 'intro'] },
 };

@@ -67,6 +67,7 @@ export const Locales: Story = {
 // The stress story (G14): the longest style, a date and time, in a narrow column; it wraps like the sentence around it.
 /** A long date wraps in a narrow column. */
 export const LongTextNarrow: Story = {
+  name: 'Long text',
   args: { value: '2026-09-30T14:45:00Z', dateStyle: 'full', timeStyle: 'full', timeZone: 'America/Argentina/Buenos_Aires' },
   render: (args) => <p className="w-40 m-0">Starts <FormattedDate {...args} /></p>,
 };

@@ -21,7 +21,7 @@ export const Errors: Story = { args: { failed: 'empty' } };
 /** An email and password that don't match an account: one error, on the password, that doesn't say which was wrong. */
 export const WrongPassword: Story = { args: { failed: 'wrong' } };
 
-/** The second step: a 6-digit code, which a phone can fill in from the message (autocomplete="one-time-code"). */
+/** The second step: a 6-digit code, which a phone can fill in from the message (`autocomplete="one-time-code"`). */
 export const Code: Story = { args: { start: 'code' } };
 
 /** Signed in. */

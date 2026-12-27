@@ -20,7 +20,7 @@ export const Playground: Story = {};
 /** Text that fits is plain text: no tab stop, nothing on hover. */
 export const Fits: Story = { args: { children: 'report.pdf' } };
 
-/** lines: up to six lines before the cut. */
+/** `lines`: up to six lines before the cut. */
 export const Lines: Story = { args: { lines: 2, children: 'Checked against the March statement, with the two refunds from the supplier added back and the duplicate invoice taken out.' } };
 
 const FILES = ['quarterly-report-final-version-2-reviewed-by-finance.pdf', 'logo.svg', 'invoice-2026-11-acme-industries-southeast-asia.xlsx'];
@@ -34,7 +34,7 @@ export const FileList: Story = {
 };
 
 const REPORTS = ['quarterly-report-final-version-2025.pdf', 'quarterly-report-final-version-2026.pdf', 'logo.svg'];
-/** mode="middle": names told apart by their ends keep them in view, so the two reports still look different. */
+/** `mode="middle"`: names told apart by their ends keep them in view, so the two reports still look different. */
 export const Middle: Story = {
   render: (args) => (
     <ul role="list" className="m-0 p-0 list-none grid grid-cols-1 gap-2">
@@ -48,7 +48,7 @@ export const InLink: Story = {
   render: (args) => <Link href="#file" style={{ display: 'block' }}><TruncatedText {...args} /></Link>,
 };
 
-/** placement: where the whole text shows. It flips when there's no room. */
+/** `placement`: where the whole text shows. It flips when there's no room. */
 export const Placement: Story = {
   argTypes: { placement: { control: 'select', options: ['top', 'bottom', 'left', 'right', 'top-start', 'top-end', 'bottom-start', 'bottom-end', 'left-start', 'left-end', 'right-start', 'right-end'] } },
   render: (args) => (

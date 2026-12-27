@@ -14,11 +14,11 @@ type Story = StoryObj<typeof meta>;
 /** Accents and case don't matter: "lodz" marks "Łódź". */
 export const Playground: Story = {};
 
-/** words: every word of the query on its own. */
+/** `words`: every word of the query on its own. */
 export const Words: Story = { args: { children: 'New York, United States', query: 'york new', words: true } };
 
 const CITIES = ['São Paulo', 'Straße des 17. Juni, Berlin', 'Đà Nẵng', 'Zürich', 'Ørsted, Copenhagen', 'Tokyo'];
-/** Search results: type to mark what matches. */
+/** Type to mark what matches. */
 export const SearchResults: Story = {
   render: function Render() {
     const [q, setQ] = React.useState('sa');

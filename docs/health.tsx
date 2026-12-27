@@ -85,7 +85,7 @@ export function HealthSummary({ health }: { health?: Health }) {
       {t.a11y && <DescriptionItem term="Accessibility (axe, WCAG 2.2 AA)">{`${t.a11y.passed} of ${t.a11y.stories} stories pass in the six themes with pictures and with more contrast; ${t.a11y.docsPassed} of ${t.a11y.docs} docs page checks pass`}</DescriptionItem>}
       <DescriptionItem term="Conformance report">{h.conformance.standard}, reviewed for {h.conformance.reviewed.version}: {conf['Supports'] ?? 0} supported, {conf['Partially Supports'] ?? 0} partly, {conf['Not Applicable'] ?? 0} the app's alone</DescriptionItem>
       <DescriptionItem term="Role and name baselines">{t.ariaBaselines} of {t.components} components</DescriptionItem>
-      <DescriptionItem term="React Compiler">{whole} of {t.components} compile whole; {t.compilerSkipped.length} have a function it skips</DescriptionItem>
+      <DescriptionItem term="React Compiler">{whole} of {t.components} compile whole; {t.compilerSkipped.length} {t.compilerSkipped.length === 1 ? 'has' : 'have'} a function it skips</DescriptionItem>
       {t.starter != null && <DescriptionItem term="Starter page">{`${kib(t.starter)} gzipped: a sign-in form's tokens, base styles, CSS and components`}</DescriptionItem>}
     </DescriptionList>
     {t.coverage && <div style={{ display: 'grid', gap: 'var(--spacing-3)', marginBlockStart: 'var(--spacing-6)', maxInlineSize: 'var(--container-md)' }}>

@@ -36,9 +36,9 @@ export const WithInputs: Story = {
 };
 /** One thumb and one field. */
 export const SingleWithInput: Story = { args: { 'aria-label': 'Volume', defaultValue: 35, inputs: true } };
-/** origin: a balance from -10 to +10 fills from the middle toward the thumb. */
+/** `origin`: a balance from -10 to +10 fills from the middle toward the thumb. */
 export const FromTheMiddle: Story = { name: 'From the middle', args: { 'aria-label': 'Balance', min: -10, max: 10, origin: 0, defaultValue: -4, marks: [{ value: -10, label: 'Left' }, { value: 0, label: 'Center' }, { value: 10, label: 'Right' }] } };
-/** orientation="vertical": min at the bottom, for a level or volume control in a narrow column. */
+/** `orientation="vertical"`: min at the bottom, for a level or volume control in a narrow column. */
 export const Vertical: Story = {
   render: () => <div className="flex gap-12">
     <Slider aria-label="Volume" orientation="vertical" defaultValue={60} />
@@ -52,7 +52,7 @@ export const Large: Story = { args: { size: 'lg', defaultValue: 60 } };
 /** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true, defaultValue: 70 } };
 /** The value can be read and copied, but not changed. */
-export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 40 } };
+export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defaultValue: 40 } };
 /** The red edge goes with an error message from Field. */
 export const Invalid: Story = {
   render: (args) => <Field label="Volume" error="Keep it under 80 for hearing safety"><Slider {...args} defaultValue={90} /></Field>,

@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Sizes: sm for a table cell or a dense form, md by default, lg for a touch-first form. */
+/** `sm` for a table cell or a dense form, `md` by default, `lg` for a touch-first form. */
 export const Sizes: Story = {
   render: (args) => <div className="grid gap-4">
     {(['sm', 'md', 'lg'] as const).map((s) => <NumberInput key={s} {...args} aria-label={'Quantity, ' + s} size={s} />)}

@@ -53,4 +53,4 @@ export const ProfilePhoto: Story = { render: (args) => <ProfilePhotoDemo {...arg
 // The stress story (G14): a strip twelve times wider than tall, in a narrow column; the frame stays square and the
 // picture still covers it, and the zoom row fits.
 /** A very wide picture in a narrow column still fills the frame. */
-export const StressNarrowStrip: Story = { args: { src: STRIP, shape: 'rect', 'aria-label': 'Banner' }, render: (args) => <div style={{ inlineSize: 180 }}><ImageCropper {...args} /></div> };
+export const StressNarrowStrip: Story = { name: 'In a narrow column', args: { src: STRIP, shape: 'rect', 'aria-label': 'Banner' }, render: (args) => <div style={{ inlineSize: 180 }}><ImageCropper {...args} /></div> };

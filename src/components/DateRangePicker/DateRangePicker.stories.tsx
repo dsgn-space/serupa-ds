@@ -17,6 +17,7 @@ export const Playground: Story = {};
 export const WithValue: Story = { args: { defaultValue: { start: new Date(2025, 2, 10), end: new Date(2025, 2, 14) } } };
 /** With a label and a hint. Days before today can't be picked. A day that can't be picked can still sit inside a range, so check for it yourself when it mustn't. */
 export const InField: Story = {
+  name: 'In a field',
   render: function Render() {
     const [stay, setStay] = React.useState<DateRange>({ start: null, end: null });
     return <Field label="Stay" hint="mm/dd/yyyy, from today on"><DateRangePicker value={stay} onValueChange={setStay} min={new Date()} /></Field>;
@@ -39,6 +40,7 @@ export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defa
 
 /** Text that's longer than there's room for. */
 export const OverflowNarrow: Story = {
+  name: 'Overflow',
   args: { defaultValue: { start: new Date(2025, 11, 24), end: new Date(2026, 0, 6) } },
   render: (args) => <div style={{ width: 200 }}><DateRangePicker {...args} /></div>,
 };

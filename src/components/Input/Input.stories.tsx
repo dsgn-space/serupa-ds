@@ -66,7 +66,7 @@ export const Count: Story = {
   </Col>,
 };
 
-/** mask: a card number, a date and an IBAN; type only the digits and letters. */
+/** `mask`: a card number, a date and an IBAN; type only the digits and letters. */
 export const Masked: Story = {
   render: () => <Col>
     <Input mask="9999 9999 9999 9999" autoComplete="cc-number" aria-label="Card number" defaultValue="4242424242424242" />
@@ -90,7 +90,7 @@ function ActionsDemo() {
 /** Buttons inside the field, such as one that clears it. */
 export const Actions: Story = { render: () => <ActionsDemo /> };
 
-/** A <fieldset disabled> disables the fields inside, and they look disabled too. */
+/** A `<fieldset disabled>` disables the fields inside, and they look disabled too. */
 export const InDisabledFieldset: Story = {
   name: 'In a disabled fieldset',
   render: () => <fieldset disabled className="border-0 m-0 p-0">

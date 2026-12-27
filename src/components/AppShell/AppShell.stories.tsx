@@ -38,10 +38,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** The default: a skip link, the Navbar, the Sidebar beside main from 640px, and the footer, on the plain page for content people read or fill in. */
+/**
+ * A skip link, the Navbar, the Sidebar beside main from 640px, and the footer, on the plain page for content people
+ * read or fill in.
+ */
 export const Default: Story = { args: { mainId: 'shell-default' } };
 
-/** background="muted": a dashboard built from Cards, so each Card's edge stands off the page. The bars around it stay plain. */
+/**
+ * `background="muted"`: a dashboard built from Cards, so each Card's edge stands off the page. The bars around it
+ * stay plain.
+ */
 export const MutedForCards: Story = {
   name: 'Muted, for Cards',
   args: {
@@ -71,10 +77,14 @@ export const WithBottomNav: Story = {
   },
 };
 
-/** No sidebar and padded={false}: a header, a full-width main for content that brings its own padding, and the footer. Whatever the layout, give the page one h1 in main, and move focus after a route change with `announcePage()`. */
+/**
+ * No sidebar and `padded={false}`: a header, a full-width main for content that brings its own padding, and the
+ * footer. Whatever the layout, give the page one h1 in main, and move focus after a route change with
+ * `announcePage()`.
+ */
 export const NoSidebar: Story = { name: 'No sidebar', args: { sidebar: undefined, padded: false, mainId: 'shell-nosidebar', children: <div className="bg-bg-sunken p-6">{content}</div> } };
 
-/** The stress story: a long page title and a long footer wrap inside main and the footer, and the Sidebar stays put beside them. */
+/** A long page title and a long footer wrap inside main and the footer, and the Sidebar stays put beside them. */
 export const LongText: Story = {
   args: {
     mainId: 'shell-long',

@@ -20,12 +20,28 @@ export const docgenOptions = {
     // Props typed only as undefined (href on the <button> form of Button) exist to rule a combination out, and
     // @internal ones (Calendar's plumbing for DateRangePicker) aren't in the package's public types. React's own DOM
     // attributes stay out: every component takes them, and they'd bury its own props.
-    return prop.type.name !== 'undefined' && !('internal' in (prop.tags ?? {})) && (!prop.parent || !/node_modules/.test(prop.parent.fileName));
+    // A ref goes to every component's element too: only the generic ones (Kanban, DataGrid) write it in their own type.
+    return prop.name !== 'ref' && prop.type.name !== 'undefined' && !('internal' in (prop.tags ?? {})) && (!prop.parent || !/node_modules/.test(prop.parent.fileName));
   },
 };
 
-/** A prop's type as the table shows it: the union's values for an enum, else the type's own text. */
-const typeText = (t) => (t.name === 'enum' && Array.isArray(t.value) ? t.value.map((v) => v.value).join(' | ') : t.raw || t.name);
+/** Whether brackets hold the whole text, "((text: string) => void)", not only its start and its end, "(A) | (B)". */
+function wrapped(text) {
+  if (!text.startsWith('(') || !text.endsWith(')')) return false;
+  let depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '(') depth++;
+    else if (text[i] === ')' && --depth === 0) return i === text.length - 1;
+  }
+  return false;
+}
+
+/** A prop's type as the table shows it: the union's values for an enum, else the type's own text, without the brackets
+ *  TypeScript writes around an optional function and the DOM event it adds to React's own (MouseEvent<…, MouseEvent>). */
+export function typeText(t) {
+  const text = (t.name === 'enum' && Array.isArray(t.value) ? t.value.map((v) => v.value).join(' | ') : t.raw || t.name).replace(/\b(\w+Event)<(\w+), \1>/g, '$1<$2>');
+  return wrapped(text) ? text.slice(1, -1) : text;
+}
 
 /**
  * Each component's props, by folder name: the components its <Name>.tsx exports, the one the folder is named for

@@ -18,13 +18,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** The default: the page's background, 48px above and below (64px from 768px), the content 1280px at most. */
+/** The page's background, 48px above and below (64px from 768px), the content 1280px at most. */
 export const Default: Story = {};
 
-/** tone="muted" with a divider: a band set apart from the one above. */
+/** `tone="muted"` with a divider: a band set apart from the one above. */
 export const Muted: Story = { args: { tone: 'muted', divider: true } };
 
-/** spacing="lg", align="center", size="md": a hero, its heading, lead and buttons centered. It holds the page's one h1; the bands below start at h2. */
+/**
+ * `spacing="lg"`, `align="center"`, `size="md"`: a hero, its heading, lead and buttons centered. It holds the page's
+ * one h1; the bands below start at h2.
+ */
 export const Hero: Story = {
   parameters: { docs: { story: { height: '24rem' } } },
   args: {
@@ -51,10 +54,10 @@ export const Features: Story = {
   },
 };
 
-/** spacing="sm": a short band, such as a row of logos or a note. */
+/** `spacing="sm"`: a short band, such as a row of logos or a note. */
 export const Small: Story = { args: { spacing: 'sm', divider: true } };
 
-/** The stress story: a long word in the heading and the text wraps inside the content's width. */
+/** A long word in the heading and the text wraps inside the content's width. */
 export const LongText: Story = {
   args: { children: <><Heading level={2} id="ps-title" className="wrap-anywhere">Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung</Heading><p className="m-0 max-w-prose wrap-anywhere">Rechtsschutzversicherungsgesellschaften and a sentence long enough to wrap two or three times in a narrow window.</p></> },
 };

@@ -119,14 +119,14 @@ export const Loading: Story = {
   },
 };
 
-/** disabledReason: a disabled button that stays focusable and says why, here with a Tooltip showing the same words. */
+/** `disabledReason`: a disabled button that stays focusable and says why, here with a Tooltip showing the same words. */
 export const DisabledWithReason: Story = {
   render: (args) => (
     <Tooltip content="Enter your name first"><Button {...args} disabled disabledReason="Enter your name first">Save</Button></Tooltip>
   ),
 };
 
-/** An onClick that returns a promise: loading until it settles, then the successText with a check for 2 seconds. */
+/** An `onClick` that returns a promise: loading until it settles, then the `successText` with a check for 2 seconds. */
 export const AsyncSuccess: Story = {
   render: (args) => <Button {...args} successText="Saved" onClick={() => new Promise((ok) => setTimeout(ok, 1200))}>Save changes</Button>,
 };

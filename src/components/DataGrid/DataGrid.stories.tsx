@@ -52,17 +52,17 @@ function Long() {
   const [rows, setRows] = React.useState(MANY);
   return <DataGrid aria-label="Stock" stickyHeader containerProps={{ style: { maxHeight: 320 } }} columns={COLUMNS} rows={rows} onRowsChange={(_, { changes }) => setRows((r) => apply(r, changes))} />;
 }
-/** A long grid in a frame 320px tall, with stickyHeader: the column names stay in view while you edit far down it. */
+/** A long grid in a frame 320px tall, with `stickyHeader`: the column names stay in view while you edit far down it. */
 export const StickyHeader: Story = { render: () => <Long /> };
 
 /** Shorter rows and smaller text, for dense data. */
 export const Small: Story = { render: () => <Editable size="sm" /> };
 
-/** Large: 16px text and rows at least 44px tall, for touch screens and a grid that is the page's main task. */
+/** 16px text and rows at least 44px tall, for touch screens and a grid that is the page's main task. */
 export const Large: Story = { render: () => <Editable size="lg" /> };
 
-/** Read only: no onRowsChange, so cells move, select and copy, but don't edit. */
-export const ReadOnly: Story = {};
+/** No `onRowsChange`, so cells move, select and copy, but don't edit. */
+export const ReadOnly: Story = { name: 'Read-only' };
 
 function States() {
   const [state, setState] = React.useState<'loading' | 'loaded' | 'empty' | 'failed'>('loading');

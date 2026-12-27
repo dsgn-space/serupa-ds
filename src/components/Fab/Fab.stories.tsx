@@ -31,7 +31,7 @@ export const Kinds: Story = {
 export const Small: Story = { args: { size: 'sm' } };
 /** The label shows beside the icon, when the icon alone isn't clear. */
 export const Extended: Story = { args: { icon: 'edit', label: 'Compose', extended: true } };
-/** extended="auto": scroll the page down and it folds to its icon; scroll back up and the label returns. */
+/** `extended="auto"`: scroll the page down and it folds to its icon; scroll back up and the label returns. */
 export const ExtendedAuto: Story = {
   name: 'Extended, shrinks on scroll',
   args: { icon: 'edit', label: 'Compose', extended: 'auto' },

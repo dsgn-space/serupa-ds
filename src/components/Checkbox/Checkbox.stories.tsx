@@ -89,7 +89,7 @@ export const GroupHorizontal: Story = {
   </Field>,
 };
 
-/** Cards: each box a bordered card, for a few choices that each need a sentence or a price. */
+/** Each box a bordered card, for a few choices that each need a sentence or a price. */
 export const Cards: Story = {
   render: () => <Field group label="Add-ons">
     <CheckboxGroup name="addons" variant="card" orientation="horizontal" defaultValue={['wrap']}>

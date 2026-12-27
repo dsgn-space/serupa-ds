@@ -62,7 +62,7 @@ function OpenMention({ args, docs }: { args: React.ComponentProps<typeof Mention
   }
   return <div ref={box}><MentionInput {...args} defaultValue="Thanks @" /></div>;
 }
-/** Open: the mention list shown at the caret as `@` is typed. */
+/** The mention list shown at the caret as `@` is typed. */
 export const Open: Story = {
   render: (args, ctx) => <OpenMention args={args} docs={ctx.viewMode === 'docs'} />,
   // The page draws the list still, so its code is written here: the list opens by itself once someone types @.
@@ -91,7 +91,7 @@ function Comment(args: React.ComponentProps<typeof MentionInput>) {
   );
 }
 /** In a Field, with the people it will notify said under it. You notify the people `mentionsIn` returns. */
-export const InAField: Story = { name: 'In a Field', render: (args) => <Comment {...args} /> };
+export const InAField: Story = { name: 'In a field', render: (args) => <Comment {...args} /> };
 /** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {
   render: (args) => <div className="grid gap-3">
@@ -101,7 +101,7 @@ export const Sizes: Story = {
 /** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true, defaultValue: 'Sent to @Dimas Pratama' } };
 /** The value can be read and copied, but not changed. */
-export const ReadOnly: Story = { name: 'Read only', args: { readOnly: true, defaultValue: 'Sent to @Dimas Pratama' } };
+export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defaultValue: 'Sent to @Dimas Pratama' } };
 /** The red edge goes with an error message from Field. */
 export const Invalid: Story = { args: { invalid: true, defaultValue: '@' } };
 // The stress story (G14): long words, long labels, more items than fit; the visual baselines show how it copes.

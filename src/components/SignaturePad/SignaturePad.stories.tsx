@@ -16,6 +16,7 @@ export const Playground: Story = {};
 
 /** In a Field: its label names the group, and its hint and error describe it. With `required`, the form isn't sent without a signature. */
 export const InField: Story = {
+  name: 'In a field',
   render: () => (
     <Field label="Sign to accept the terms" hint="Draw or type your name." error="Draw or type your name to sign before you continue." required>
       <SignaturePad name="signature" />
@@ -26,7 +27,7 @@ export const InField: Story = {
 /** Starting on Type: the typed full name is the signature. */
 export const Typed: Story = { args: { defaultMethod: 'type' } };
 /** The value can be read and copied, but not changed. */
-export const ReadOnly: Story = { args: { readOnly: true, defaultValue: { method: 'type', name: 'Dewi Lestari', svg: '' } } };
+export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defaultValue: { method: 'type', name: 'Dewi Lestari', svg: '' } } };
 
 /** It can't be used or focused, and its value isn't sent with the form. */
 export const Disabled: Story = { args: { disabled: true } };
@@ -40,7 +41,7 @@ function WithValueDemo() {
     </div>
   );
 }
-/** onValueChange gives the method, the SVG and the typed name; signatureToPng makes a PNG of the SVG. */
+/** `onValueChange` gives the method, the SVG and the typed name; `signatureToPng` makes a PNG of the SVG. */
 export const WithValue: Story = { render: () => <WithValueDemo /> };
 
 // The stress story (G14): a long name in the typing field, and a narrow column.

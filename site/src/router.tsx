@@ -66,7 +66,9 @@ export function resolve(to: string): string {
   // Only a file's name (README.md, LICENSE) or a folder's (docs/rfcs/): an example's own relative link stays as it is.
   const file = /^(?![/#?]|[a-z][a-z0-9+.-]*:)(?:\.{1,2}\/)*((?:[\w.-]+\/)*(?:[\w-]+\.[a-z]+|[A-Z][A-Z_]+|[\w.-]+\/))(#.*)?$/.exec(to);
   if (file) {
-    const page = file[1]!.endsWith('.mdx') ? pageForFile(file[1]!) : undefined;
+    // Another component's guide (../SplitButton/README.md, in a guide or an example's note) is its page here.
+    const guide = /^(?:src\/components\/)?(\w+)\/README\.md$/.exec(file[1]!)?.[1];
+    const page = guide ? pageForFile(`src/components/${guide}/${guide}.mdx`) : file[1]!.endsWith('.mdx') ? pageForFile(file[1]!) : undefined;
     return page ? page.path + (file[2] ?? '') : REPO + file[1]! + (file[2] ?? '');
   }
   // A docs link may name a section of its page (#props): it leads to the same section of the site's page.
