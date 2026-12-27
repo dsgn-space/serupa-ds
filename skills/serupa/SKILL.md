@@ -10,7 +10,7 @@ Serupa is a React 19 component library with design tokens, a light and a dark th
 ## Install and load
 
 ```sh
-npm install github:dsgn-space/serupa-ds#v21.2.0
+npm install github:dsgn-space/serupa-ds#v21.2.1
 ```
 
 Pin a release tag, never `#main`. Then load the CSS once, in this order, before any of your own CSS:
@@ -222,7 +222,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **LoadMore**: The end of a list that loads in pages: "Showing 20 of 134" over a Load more button, or infinite scroll, and an announcement of what each load added. Also called: load more button, more results button.
 - **Navbar**: The bar across the top of an app: the brand on the left, the main page links, and actions on the right (search, a user menu, sign in). Also called: header, top bar, app bar, hamburger menu.
 - **Pagination**: Moves through pages of results: previous and next arrows around the page numbers, with … where pages are skipped. Also called: pager.
-- **Sidebar**: A vertical nav for an app's pages: an optional header (a logo, a workspace switcher), sections of items with icons, badges and nested groups, and a footer pinned to the bottom (settings, the signed-in user). Also called: side navigation, side nav, navigation rail.
+- **Sidebar**: A vertical nav for an app's pages: an optional header (a logo, a workspace switcher), sections of items with icons, badges and nested groups, and a footer pinned to the bottom (settings, the signed-in user). Also called: side navigation, side nav, side menu, navigation rail.
 - **SkipLink**: The "Skip to content" link that keyboard and screen reader users need first on every page (WCAG 2.4.1 Bypass Blocks). Also called: skip to content link.
 - **Stepper**: Shows where people are in a task split into steps, such as sign-up, checkout or setup. Also called: progress indicator, steps, wizard steps, progress tracker.
 - **TabNav** (beta): Moves between the sub-pages of one thing, such as a project's Overview, Activity and Settings, when each has its own URL. Also called: navigation tabs, tab links.
