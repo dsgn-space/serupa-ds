@@ -30,5 +30,5 @@ export const Ended: Story = { args: { invite: { ...invite, expires: '2026-01-10T
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */
 export const Offline: Story = { args: { online: false } };
 
-/** Join fails: it says nothing has changed, and Join can be pressed again. At rest it looks like Default, so it has no screenshot. */
+/** Join fails: it says nothing has changed, and Join can be pressed again. */
 export const JoinFails: Story = { tags: ['!visual'], args: { onJoin: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };

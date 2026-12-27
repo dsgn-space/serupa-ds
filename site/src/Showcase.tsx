@@ -11,6 +11,7 @@ import { languages, pickLanguage, useExampleLanguage } from './language';
 import { besideName, pickerName } from './languageNames';
 import { pages } from './pages';
 import { englishProps, say } from './words';
+import { Markdown } from './markdown';
 import { DEVICES, Screen } from './Screen';
 import { Shell } from './Shell';
 import { loadStories, type StoryEntry } from './stories';
@@ -55,7 +56,7 @@ export function Showcase() {
         <div className="site-showcase__about">
           <div {...englishProps()}>
             <Heading level={2} id="showcase-screen" className="site-showcase__name">{page.name}{state && states.length > 1 ? <span className="site-showcase__state">, {state.name.toLowerCase()}</span> : null}</Heading>
-            <p className="site-showcase__summary">{state?.description || page.summary}</p>
+            <div className="site-showcase__summary"><Markdown plain>{state?.description || page.summary}</Markdown></div>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" startIcon="arrow_back" onClick={() => step(-1)}>{say('Previous')}</Button>

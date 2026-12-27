@@ -19,7 +19,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Sizes: sm for a stepper inside a Card or Dialog, md on a page. */
+/** `sm` for a stepper inside a Card or Dialog, `md` on a page. */
 export const Sizes: Story = {
   render: (args) => <div className="grid gap-8">
     <Stepper {...args} size="sm" />
@@ -45,8 +45,9 @@ export const Vertical: Story = { args: { orientation: 'vertical', current: 2 } }
 export const WithError: Story = { args: { current: 2, steps: [{ title: 'Upload' }, { title: 'Check', status: 'error', description: '3 rows need fixing' }, { title: 'Import' }] } };
 /** A step that needs a look, but doesn't stop people. */
 export const WithWarning: Story = { args: { current: 2, steps: [{ title: 'Details' }, { title: 'Photos', status: 'warning', description: 'Add at least one' }, { title: 'Publish' }] } };
-/** A form people can fill in any order: clickable="all" makes every step but the current one a button. */
+/** A form people can fill in any order: `clickable="all"` makes every step but the current one a button. */
 export const NonLinear: Story = {
+  name: 'In any order',
   render: function Render() {
     const [step, setStep] = React.useState(1);
     return <Stepper steps={STEPS} current={step} onStepClick={setStep} clickable="all" />;

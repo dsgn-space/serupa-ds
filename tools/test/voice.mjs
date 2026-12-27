@@ -75,6 +75,27 @@ for (const m of fs.readFileSync(path.join(PROJECT, 'CHANGELOG.md'), 'utf8').matc
 t('pending changesets, the changelog and the pattern code name no work-queue id ("(GR95)", "(41)")', !ids.length,
   `${ids.join('; ')}: say what changed for the reader; the id belongs in the pull request`);
 
+// An example's note: the doc comment above its story, which its page shows under the example's name. It's for someone
+// building with the component, so the checks' own words stay in a plain comment (//), and a prop is written as code.
+const INSIDE = /\bstress story\b|\bscreenshots?\b|\bbaselines?\b|\bleft out of the pictures\b|\b(?:GR|G)\d+\b/i;
+const PROP = /(?<![\w./-])(?:[a-z][\w-]*=(?:"[^"]*"|\{[^}]*\})|[a-z]+[A-Z]\w*)/g;
+const NAMES = new Set(['iPhone', 'iPad']);
+const uncoded = (/** @type {string} */ s) => (s.replace(/`[^`]*`/g, '').replace(/\]\([^)]*\)/g, ']').match(PROP) ?? []).filter((w) => !NAMES.has(w));
+const inside = [], plain = [];
+let notes = 0;
+for (const f of walk(path.join(PROJECT, 'src'), (f) => /\.stories\.tsx$/.test(f))) {
+  for (const [, comment, name] of fs.readFileSync(f, 'utf8').matchAll(/\/\*\*((?:(?!\*\/)[\s\S])*)\*\/\s*\nexport const (\w+)\b/g)) {
+    const note = comment.replace(/\n\s*\*/g, ' ').replace(/\s+/g, ' ').trim();
+    notes++;
+    const word = /^(?:Do|Dont)[A-Z]/.test(name) ? null : INSIDE.exec(note);
+    if (word) inside.push(`${rel(f)} ${name} "${word[0]}"`);
+    for (const w of uncoded(note)) plain.push(`${rel(f)} ${name} ${w}`);
+  }
+}
+t(`the examples' notes (${notes}) say nothing of the checks behind them (a stress story, a screenshot)`, !inside.length && notes > 500,
+  notes <= 500 ? `only ${notes} notes found: the stories changed shape` : `${inside.join('; ')}: say what the example shows; a note for the team goes in a // comment`);
+t('the examples\' notes write a prop as code (`loadOptions`, `size="sm"`)', !plain.length, `${plain.join('; ')}: put it between backticks`);
+
 // The strings a labels.ts says: what's inside its quotes, outside comments.
 const labelFiles = [...walk(path.join(PROJECT, 'src', 'components'), (f) => /(^|[\\/])labels\.ts$/.test(f)), path.join(PROJECT, 'src', 'internal', 'labels.ts')].filter((f) => fs.existsSync(f));
 const said = [], toneHits = [];
@@ -112,6 +133,8 @@ t('the spelling check catches "colour", "centred", "behaviour" and "organisation
 const queued = (s) => new RegExp(QUEUE_ID.source).test(s);
 t('the id check catches "(GR95)", "(PT12)", "(FU1, GR151)" and "(41)", and leaves "(WCAG 2.2)", "(320 px)" and "(1.4.10)" alone',
   ['Fix the bar (GR95).', 'Checkout (PT12):', 'lists (FU1, GR151).', 'the toast (41).'].every(queued) && !['AA (WCAG 2.2).', 'wraps (320 px).', 'reflow (1.4.10).', 'in 2026 (2026)'].some(queued));
+t('the note check catches a bare prop and leaves code, a link and "iPhone" alone',
+  ['With showCode on', 'variant="info" adds facts', 'padded={false} here'].every((s) => uncoded(s).length) && !['`showCode` on', '[Menu](../Menu/README.md#onOpen)', 'On an iPhone', 'At 12px, md:'].some((s) => uncoded(s).length));
 const toned = (s) => tone(s).length > 0 || shortStop(s);
 t('the label check catches "!", "please", "sorry", "mohon", "...", and "Save."; it leaves sentences and names alone',
   ['Saved!', 'Please try again', 'Sorry, that failed', 'Mohon tunggu', 'Loading...', 'Save.', 'Next page.'].every(toned)

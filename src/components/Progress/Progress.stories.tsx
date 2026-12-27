@@ -39,7 +39,7 @@ export const Circle: Story = {
 };
 /** Without a value, the bar moves until the work is done. */
 export const Indeterminate: Story = { args: { value: undefined, label: 'Preparing your export', showValue: false } };
-/** announceComplete says "Upload: complete" when the value reaches max; press Start to watch it fill. */
+/** `announceComplete` says "Upload: complete" when the value reaches max; press Start to watch it fill. */
 export const AnnounceComplete: Story = {
   name: 'Announce complete',
   render: function Render() {

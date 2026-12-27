@@ -2,7 +2,7 @@
 
 A vertical nav for an app's pages: an optional header (a logo, a workspace switcher), sections of items with icons, badges and nested groups, and a footer pinned to the bottom (settings, the signed-in user). `collapsed` narrows it to a 64px icon rail.
 
-**Also called:** side navigation, side nav, navigation rail.
+**Also called:** side navigation, side nav, side menu, navigation rail.
 
 ```jsx
 import { Sidebar, SidebarSection, SidebarItem, Badge } from '@diki-stwn/serupa-ds';

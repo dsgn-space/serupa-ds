@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** Sizes: sm for a dense form, md by default, lg for a touch-first sign-in. */
+/** `sm` for a dense form, `md` by default, `lg` for a touch-first sign-in. */
 export const Sizes: Story = {
   render: (args) => <div className="grid gap-4 max-w-xs">
     {(['sm', 'md', 'lg'] as const).map((s) => <PasswordInput key={s} {...args} aria-label={'Password, ' + s} size={s} />)}

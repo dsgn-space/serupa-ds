@@ -21,7 +21,7 @@ export const InAField: Story = {
   render: () => <div className="max-w-xs"><Field label="Mobile number" hint="We'll text you a code"><PhoneInput defaultCountry="ID" name="phone" /></Field></div>,
 };
 
-/** onValueChange reports E.164; formatPhone writes it back out for reading. */
+/** `onValueChange` reports E.164; `formatPhone` writes it back out for reading. */
 export const Controlled: Story = {
   render: function Render() {
     const [value, setValue] = React.useState('+6281234567890');

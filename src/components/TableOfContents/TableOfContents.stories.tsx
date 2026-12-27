@@ -60,7 +60,7 @@ export const LongText: Story = {
   decorators: [(Story) => <div style={{ width: 200 }}><Story /></div>],
 };
 
-/** The rail: a dash per section beside the text; point at it, Tab into it or tap it for the full list. */
+/** A dash per section beside the text; point at it, Tab into it or tap it for the full list. */
 export const Rail: Story = {
   args: { variant: 'rail' },
   decorators: [(Story) => <div className="flex justify-end" style={{ minHeight: 280, paddingInlineStart: 'min(280px, 40%)' }}><Story /></div>],

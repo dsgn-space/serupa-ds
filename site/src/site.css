@@ -113,8 +113,8 @@ ol.site-list { list-style: decimal; }
 /* In a table, code is plain mono text: a chip around each wrapped line of a long type reads as several values. */
 .site-table .site-code { padding: 0; border: 0; background: none; }
 .site-table--props td:first-child { white-space: nowrap; }
-/* A props table keeps its columns readable and scrolls in its frame on a phone, rather than breaking a type letter by letter. */
-.site-table--props table { min-inline-size: 40rem; }
+/* A props table keeps its columns readable, and scrolls in its frame where they don't fit; on a phone each prop is a block. */
+@media (min-width: 40rem) { .site-table--props table { min-inline-size: 40rem; } }
 .site-table--props .site-code { overflow-wrap: break-word; }
 .site-more { margin-block-start: var(--spacing-3); }
 /* The docs' own blocks (a token table, the theme playground, a diagram) keep a step of space from the text above. */
@@ -148,7 +148,7 @@ ol.site-list { list-style: decimal; }
   :is(.site-table--stack, .sb-doc-table--stack) td :is(.site-code, code) { overflow-wrap: anywhere; }
   :is(.site-table--stack, .sb-doc-table--stack) tr > :first-child { font-weight: var(--font-semibold) !important; }
   :is(.site-table--stack, .sb-doc-table--stack) tr > * + td { margin-block-start: var(--spacing-1); }
-  :is(.site-table--stack, .sb-doc-table--stack) tr > * + td::before { content: attr(data-label) ": " / ""; color: var(--fg-secondary); font-weight: var(--font-medium); }
+  :is(.site-table--stack, .sb-doc-table--stack) tr > * + td[data-label]::before { content: attr(data-label) ": " / ""; color: var(--fg-secondary); font-weight: var(--font-medium); }
   :is(.site-table--stack, .sb-doc-table--stack) td:empty { display: none; }
 }
 

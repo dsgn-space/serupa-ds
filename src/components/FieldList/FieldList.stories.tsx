@@ -30,10 +30,10 @@ export const Playground: Story = {};
 /** One row at min: its Remove is gone, so the list never has fewer rows than it needs. */
 export const AtMin: Story = { name: 'At min', args: { defaultValue: [blank()] } };
 
-/** At max: Add stays in the Tab order and says why it does nothing, and the limit shows beside it. */
+/** Add stays in the Tab order and says why it does nothing, and the limit shows beside it. */
 export const AtMax: Story = { name: 'At max', args: { max: 2 } };
 
-/** Errors: one under the field it's about, and one for the whole list under its legend. */
+/** One under the field it's about, and one for the whole list under its legend. */
 export const Errors: Story = { args: { errors: [undefined, { number: 'Enter a number with its area code' }], error: 'Add a mobile number we can text' } };
 
 /** An error about a whole row, not one of its fields: under the row, with the fields that use `error` marked. */
@@ -42,10 +42,10 @@ export const RowError: Story = { name: 'An error about a row', args: { defaultVa
 /** With a hint under the legend, and no rows yet (min 0). */
 export const Empty: Story = { args: { min: 0, defaultValue: [], hint: 'We call the first one first.' } };
 
-/** reorderable: a handle on each row puts the rows in people's own order. */
+/** `reorderable`: a handle on each row puts the rows in people's own order. */
 export const Reorderable: Story = { args: { reorderable: true, defaultValue: [{ kind: 'mobile', number: '0812 3456 7890' }, { kind: 'work', number: '021 555 0199' }, { kind: 'home', number: '022 420 1188' }] } };
 
-/** disabled: every field, Remove and Add. */
+/** `disabled` turns off every field, Remove and Add. */
 export const Disabled: Story = { args: { disabled: true } };
 
 // The stress story (G14): a long legend and long values, in a narrow column, where the fields wrap.

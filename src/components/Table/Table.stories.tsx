@@ -77,8 +77,10 @@ function LinkedRows(args: React.ComponentProps<typeof Table>) {
 /** A press anywhere on the row opens its page. */
 export const RowLinks: Story = { render: (args) => <LinkedRows {...args} /> };
 
-/** layout="fixed": the columns keep the widths the header gives them (Name 40%, Calls 6rem, the rest share), so they
- *  don't jump when the rows change; long text wraps in its cell. Under 20rem the table scrolls in its frame. */
+/**
+ * `layout="fixed"`: the columns keep the widths the header gives them (Name 40%, Calls 6rem, the rest share), so
+ * they don't jump when the rows change; long text wraps in its cell. Under 20rem the table scrolls in its frame.
+ */
 export const FixedLayout: Story = {
   args: { layout: 'fixed' },
   render: (args) => <FixedRows {...args} />,

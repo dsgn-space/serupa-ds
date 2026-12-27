@@ -37,7 +37,10 @@ export const Shapes: Story = {
   </div>,
 };
 
-/** Inverse: white bones on media or a scrim that stays dark in every theme (a photo, a video), not on surface-inverse, which turns light in dark mode. */
+/**
+ * White bones on media or a scrim that stays dark in every theme (a photo, a video), not on surface-inverse, which
+ * turns light in dark mode.
+ */
 export const Inverse: Story = {
   render: () => <div className="p-4 rounded-md" style={{ background: 'var(--zinc-950)', maxWidth: 360 }}><Skeleton tone="inverse" lines={2} delay={0} label="" /></div>,
 };

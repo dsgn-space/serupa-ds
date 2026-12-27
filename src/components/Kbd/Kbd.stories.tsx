@@ -17,7 +17,7 @@ export const Playground: Story = {};
 export const Single: Story = { args: { keys: undefined, children: 'Esc' } };
 /** In a sentence, the keys follow the person's platform. Kbd only shows the keys: you handle the shortcut. */
 export const InText: Story = { render: () => <p className="m-0">Press <Kbd>/</Kbd> to search, or <Kbd keys={['mod', 'shift', 'P']} /> for commands.</p> };
-/** size="sm" inside a control: 16px quiet keys with no +, so they don't crowd the button's edges. */
+/** `size="sm"` inside a control: 16px quiet keys with no +, so they don't crowd the button's edges. */
 export const InControl: Story = {
   render: () => <div className="flex gap-3 items-center">
     <Button variant="outline" size="sm" startIcon="search">Find <Kbd keys={['mod', 'K']} size="sm" /></Button>

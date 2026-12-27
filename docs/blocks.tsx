@@ -248,14 +248,15 @@ const SHADES = /^([a-z]+)-(50|100|200|300|400|500|600|700|800|900|950)$/;
 export function Palette() {
   const fam: Record<string, Token[]> = {};
   for (const t of T.color.tokens) { const m = SHADES.exec(t.name); if (m && (typeof t.value === 'string' || Object.keys(t.value).length === 1)) (fam[m[1]] ||= []).push(t); }
-  return <Wide label="Palette"><div data-token-sheet="palette" style={{ display: 'grid', gap: 8 }}>
+  return <div data-token-sheet="palette" style={{ display: 'grid', gap: 8 }}>
     {/* The family's name on the swatches' line, and a hairline inside each swatch, so 50 on a light page and 950 on a
-        dark one still show their edge (as an image's outline does). */}
-    {Object.entries(fam).map(([f, list]) => <div key={f} style={{ display: 'grid', gridTemplateColumns: '80px repeat(11, 1fr)', gap: 4, alignItems: 'start', fontSize: 12 }}>
-      <strong style={{ lineHeight: '36px' }}>{f}</strong>
-      {list.map((t) => <div key={t.name} title={`--${t.name}: ${val(t.value)}`}><div style={{ height: 36, borderRadius: 6, background: `var(--${t.name})`, boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent)' }} /><div>{t.name.split('-')[1]}</div><code style={{ fontSize: 10 }}>{val(t.value)}</code></div>)}
+        dark one still show their edge (as an image's outline does). On a phone the name stands above its shades, which
+        take two lines: in one line the dark half was past the edge, with nothing to say there was more. */}
+    {Object.entries(fam).map(([f, list]) => <div key={f} style={{ display: 'flex', flexWrap: 'wrap', columnGap: 4, fontSize: 12 }}>
+      <strong style={{ flex: '0 0 80px', lineHeight: '36px' }}>{f}</strong>
+      <div style={{ flex: '1 1 20rem', minWidth: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(44px, 1fr))', gap: 4 }}>{list.map((t) => <div key={t.name} title={`--${t.name}: ${val(t.value)}`}><div style={{ height: 36, borderRadius: 6, background: `var(--${t.name})`, boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent)' }} /><div>{t.name.split('-')[1]}</div><code style={{ fontSize: 10 }}>{val(t.value)}</code></div>)}</div>
     </div>)}
-  </div></Wide>;
+  </div>;
 }
 
 /** The alias colors: a live swatch in the theme picked in the toolbar, and the palette color in every theme. */
@@ -277,7 +278,7 @@ export function Aliases() {
 export function ChartColors() {
   // The series: the system color each of Chart's --chart-series-1 to -8 points at, in order.
   const series = Object.entries(chartTokens.chart.color).filter(([k]) => k.startsWith('series-')).map(([, v]) => v.$value.replace(/^\{color\.|\}$/g, ''));
-  const swatch = (key: string, label: string, fill: string) => <div key={key} title={label} style={{ flex: 1, minWidth: 0 }}>
+  const swatch = (key: string, label: string, fill: string, title = label) => <div key={key} title={title} style={{ flex: 1, minWidth: 0 }}>
     <div style={{ height: 40, background: fill }} />
     <code style={{ display: 'block', fontSize: 10, color: 'var(--fg-secondary)', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</code>
   </div>;
@@ -286,7 +287,7 @@ export function ChartColors() {
   return <div data-token-sheet="chart-colors" style={{ display: 'grid', gap: 16 }}>
     <div><strong>Series</strong>{row(series.map((n, i) => swatch(n, `${i + 1} ${n}`, `var(--${n})`)), true)}</div>
     <div><strong>Sequential</strong>{row([20, 40, 60, 80, 100].map((p) => shade('blue', p)), false)}</div>
-    <div><strong>Diverging</strong>{row([...[100, 60, 40].map((p) => shade('orange', p)), swatch('middle', 'fill-secondary', 'var(--fill-secondary)'), ...[40, 60, 100].map((p) => shade('blue', p))], false)}</div>
+    <div><strong>Diverging</strong>{row([...[100, 60, 40].map((p) => shade('orange', p)), swatch('middle', 'neutral', 'var(--fill-secondary)', 'fill-secondary'), ...[40, 60, 100].map((p) => shade('blue', p))], false)}</div>
   </div>;
 }
 

@@ -22,10 +22,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-/** The default: at most 448px (container-md) wide, in the middle, with 16px of side padding outside that width. */
+/** At most 448px (container-md) wide, in the middle, with 16px of side padding outside that width. */
 export const Default: Story = {};
 
-/** maxWidth takes a sizing token name or a CSS length: here container-sm (384px), container-md (448px) and container-2xl (672px). */
+/**
+ * `maxWidth` takes a sizing token name or a CSS length: here container-sm (384px), container-md (448px) and
+ * container-2xl (672px).
+ */
 export const MaxWidths: Story = {
   name: 'Max widths',
   parameters: { docs: { story: { height: '12rem' } } },
@@ -36,7 +39,7 @@ export const MaxWidths: Story = {
   ),
 };
 
-/** vertical: a sign-in card in the middle of the screen, from top to bottom as well as side to side. */
+/** `vertical`: a sign-in card in the middle of the screen, from top to bottom as well as side to side. */
 export const Vertical: Story = {
   parameters: { docs: { story: { height: '32rem' } } },
   render: () => (
@@ -53,7 +56,10 @@ export const Vertical: Story = {
   ),
 };
 
-/** intrinsic and centerText: each child at its own width, centered, with its lines of text centered too, as an error page or an empty screen. */
+/**
+ * `intrinsic` and `centerText`: each child at its own width, centered, with its lines of text centered too, as an
+ * error page or an empty screen.
+ */
 export const Intrinsic: Story = {
   parameters: { docs: { story: { height: '16rem' } } },
   render: () => (
@@ -67,10 +73,10 @@ export const Intrinsic: Story = {
   ),
 };
 
-/** padded={false}: no side padding, for content inside something that already has it. */
+/** `padded={false}`: no side padding, for content inside something that already has it. */
 export const NotPadded: Story = { name: 'No side padding', args: { padded: false } };
 
-/** The stress story: a long word and a long line wrap inside the maximum width, never pushing the page sideways. */
+/** A long word and a long line wrap inside the maximum width, never pushing the page sideways. */
 export const LongText: Story = {
   args: { children: <Box><span className="wrap-anywhere">Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung and a line long enough to wrap two or three times inside the 448px column.</span></Box> },
 };

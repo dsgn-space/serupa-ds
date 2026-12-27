@@ -40,7 +40,7 @@ export const Disabled: Story = { args: { disabled: true } };
 /** The red edge goes with an error message from Field. */
 export const Invalid: Story = { args: { invalid: true, required: true, hint: 'Add at least one image or PDF' } };
 /** The value can be read and copied, but not changed. */
-export const ReadOnly: Story = { ...WithFiles, args: { readOnly: true } };
+export const ReadOnly: Story = { name: 'Read-only', ...WithFiles, args: { readOnly: true } };
 
 /** Long words and many items, in a narrow space. */
 export const LongText: Story = {

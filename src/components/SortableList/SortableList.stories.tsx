@@ -27,7 +27,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** dragFrom="item": a row can be taken anywhere on it (a finger holds it for a moment first), as well as by its handle, which keyboards and screen readers use. `getKey` must return a stable id, not the index. */
+/**
+ * `dragFrom="item"`: a row can be taken anywhere on it (a finger holds it for a moment first), as well as by its
+ * handle, which keyboards and screen readers use. `getKey` must return a stable id, not the index.
+ */
 export const DragFromItem: Story = { name: 'Drag from the item', render: () => <Tasks dragFrom="item" /> };
 /** The items can't be moved. */
 export const Disabled: Story = { render: () => <Tasks disabled /> };
@@ -42,7 +45,7 @@ export const LongText: Story = {
 };
 
 const COLUMNS = [{ id: 'todo', title: 'To do' }, { id: 'doing', title: 'Doing' }, { id: 'review', title: 'Review' }, { id: 'done', title: 'Done' }];
-/** orientation="horizontal": the items run in a row, such as a board's columns or a set of tabs. */
+/** `orientation="horizontal"`: the items run in a row, such as a board's columns or a set of tabs. */
 export const Horizontal: Story = {
   render: function Render() {
     const [items, setItems] = React.useState(COLUMNS);

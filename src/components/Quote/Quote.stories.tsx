@@ -33,7 +33,7 @@ export const WithAvatar: Story = { args: { avatar: <Avatar name="Ada Rahman" siz
 export const Large: Story = { args: { size: 'lg', avatar: <Avatar name="Ada Rahman" size="md" alt="" /> } };
 /** Only the words: the source is said in the text around it. */
 export const WordsOnly: Story = { args: { author: undefined, source: undefined } };
-/** Several paragraphs, passed as <p> elements. */
+/** Several paragraphs, passed as `<p>` elements. */
 export const Paragraphs: Story = {
   args: {
     children: (

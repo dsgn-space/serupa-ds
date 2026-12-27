@@ -29,7 +29,7 @@ export const Groups: Story = {
 /** An icon at the start hints at what to choose. */
 export const WithIcon: Story = { name: 'With an icon', args: { startIcon: 'public' } };
 /** The value can be read and copied, but not changed. */
-export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'Indonesia' } };
+export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true, defaultValue: 'Indonesia' } };
 
 /** Small, large, invalid and disabled. */
 export const States: Story = {

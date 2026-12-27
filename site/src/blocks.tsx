@@ -347,32 +347,41 @@ export function Stories({ title, includePrimary = true, placed = false }: { titl
 
 // A long table starts with its first rows; the rest are a press away, so the guide under it isn't a screen further down.
 const FIRST = 8;
+// The types' own comments name another prop as plain words ("Use with onValueChange"), for an editor's tooltip: here it
+// is code. Only names no sentence has as a word (onValueChange, not open), and not inside code already.
+const CODE = /(`[^`]*`)/;
+const asCode = (text: string, names: ReadonlySet<string>) => text.split(CODE).map((part, i) => (i % 2 ? part
+  : part.replace(/(?<![\w.-])[a-z]+[A-Z]\w*(?![\w(=-])/g, (word) => (names.has(word) ? `\`${word}\`` : word)))).join('');
 function PropsTable({ doc }: { doc: ComponentDoc }) {
+  const names = React.useMemo(() => new Set(doc.props.map((p) => p.name)), [doc]);
   const [all, setAll] = React.useState(doc.props.length <= FIRST + 2);
   const defaults = doc.props.some((p) => p.default != null);
   const rows = all ? doc.props : doc.props.slice(0, FIRST);
   return <>
-    <Table size="sm" caption={`${doc.name} props`} hideCaption containerProps={{ className: 'site-table site-table--props' }}>
-      <TableHead>
-        <TableRow>
-          <TableHeaderCell>Prop</TableHeaderCell>
-          <TableHeaderCell>Type</TableHeaderCell>
-          {defaults && <TableHeaderCell>Default</TableHeaderCell>}
-          <TableHeaderCell>What it does</TableHeaderCell>
+    {/* On a phone each prop stands as a block (site.css), and the roles keep it a table to a screen reader. */}
+    {/* eslint-disable jsx-a11y-x/no-interactive-element-to-noninteractive-role -- as in markdown.tsx's DocTable */}
+    <Table size="sm" caption={`${doc.name} props`} hideCaption role="table" containerProps={{ className: 'site-table site-table--stack site-table--props' }}>
+      <TableHead role="rowgroup">
+        <TableRow role="row">
+          <TableHeaderCell role="columnheader">Prop</TableHeaderCell>
+          <TableHeaderCell role="columnheader">Type</TableHeaderCell>
+          {defaults && <TableHeaderCell role="columnheader">Default</TableHeaderCell>}
+          <TableHeaderCell role="columnheader">What it does</TableHeaderCell>
         </TableRow>
       </TableHead>
-      <TableBody>
-        {rows.map((p) => <TableRow key={p.name}>
-          <TableCell><code className="site-code site-code--name">{p.name}</code>{p.required && <span className="site-required"> required</span>}</TableCell>
-          <TableCell><code className="site-code">{p.type}</code></TableCell>
-          {defaults && <TableCell>{p.default != null ? <code className="site-code">{p.default}</code> : null}</TableCell>}
-          <TableCell>
+      <TableBody role="rowgroup">
+        {rows.map((p) => <TableRow key={p.name} role="row">
+          <TableCell role="cell"><code className="site-code site-code--name">{p.name}</code>{p.required && <span className="site-required"> required</span>}</TableCell>
+          <TableCell role="cell" data-label="Type"><code className="site-code">{p.type}</code></TableCell>
+          {defaults && <TableCell role="cell" data-label="Default">{p.default != null ? <code className="site-code">{p.default}</code> : null}</TableCell>}
+          <TableCell role="cell">
             {p.deprecated != null && <Badge tone="danger" className="me-2">Deprecated</Badge>}
-            {p.deprecated || p.description ? <Markdown plain>{[p.deprecated, p.description].filter(Boolean).join(' ')}</Markdown> : null}
+            {p.deprecated || p.description ? <Markdown plain>{asCode([p.deprecated, p.description].filter(Boolean).join(' '), names)}</Markdown> : null}
           </TableCell>
         </TableRow>)}
       </TableBody>
     </Table>
+    {/* eslint-enable jsx-a11y-x/no-interactive-element-to-noninteractive-role */}
     {!all && <div className="site-more"><Button variant="outline" size="sm" endIcon="expand_more" onClick={() => setAll(true)}>Show all {doc.props.length} props</Button></div>}
   </>;
 }
