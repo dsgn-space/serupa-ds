@@ -65,7 +65,7 @@ jobs:
         group: [components, checks, visual, storybook]
     runs-on: ${{ fromJSON(needs.runner.outputs.x86) }}
     container:
-      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       options: --cpus 4
     # The visual group ran 90 minutes and was stopped on the rebuilt burst VM (20 Nov); components took 85.
     timeout-minutes: 120
@@ -130,7 +130,7 @@ jobs:
         locale: [ar-EG, id-ID, th, ja]
     runs-on: ${{ fromJSON(needs.runner.outputs.x86) }}
     container:
-      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       options: --cpus 4
     timeout-minutes: 90
     steps:
@@ -167,7 +167,7 @@ jobs:
         shard: [1, 2, 3, 4, 5, 6]
     runs-on: ${{ fromJSON(needs.runner.outputs.x86) }}
     container:
-      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       options: --cpus 4
     timeout-minutes: 120
     steps:
@@ -205,7 +205,7 @@ jobs:
     needs: runner
     runs-on: ${{ fromJSON(needs.runner.outputs.x86) }}
     container:
-      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       options: --cpus 4
     timeout-minutes: 45
     steps:
@@ -266,7 +266,7 @@ jobs:
     name: size trend
     runs-on: ${{ fromJSON(vars.SERUPA_RUNNER || '"ubuntu-24.04"') }}
     container:
-      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       options: --cpus 4
     timeout-minutes: 20
     steps:
@@ -313,7 +313,7 @@ jobs:
   sbom:
     runs-on: ubuntu-24.04
     container:
-      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
