@@ -112,7 +112,7 @@ describe('Prose', () => {
     ];
     await render(<><div id="out">{parts}</div><Prose id="in"><p>First</p>{parts}</Prose></>);
     const PROPS = ['display', 'margin-top', 'padding-inline-start', 'list-style-type', 'font-family', 'font-size', 'block-size', 'max-inline-size'];
-    const look = (root: Element) => [...root.querySelectorAll('*')].filter((e) => ![root, null].includes(e.closest('[class^="srp-"]'))).map((e) => `${e.tagName} ${PROPS.map((p) => (p === 'margin-top' && e.parentElement === root ? '' : css(e as HTMLElement).getPropertyValue(p))).join(' ')}`);   // a root's own margin is the flow's
+    const look = (root: Element) => [...root.querySelectorAll('*')].filter((e) => ![root, null].includes(e.closest('[class^="srp-"]'))).map((e) => `${e.tagName} ${PROPS.map((p) => (p === 'margin-top' && e.parentElement === root ? '' : css(e).getPropertyValue(p))).join(' ')}`);   // a root's own margin is the flow's
     expect(look(el('in'))).toEqual(look(el('out')));
     expect(parseFloat(css(el('in').children[1] as HTMLElement).marginTop)).toBe(16);   // still spaced from the paragraph before it
   });

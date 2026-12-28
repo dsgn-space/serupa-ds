@@ -138,7 +138,7 @@ const BUNDLERS = {
   async webpack(groups) {
     const files = entries(groups);
     const compilation = await new Promise((resolve, reject) => webpack({
-      mode: 'production', context: PROJECT, entry: Object.fromEntries(files.map((f, i) => [`e${i}`, f])), output: { path: path.join(DIR, 'out'), library: { type: 'module' } }, experiments: { outputModule: true },
+      mode: 'production', context: PROJECT, entry: Object.fromEntries(files.map((f, i) => [`e${i}`, f])), output: { path: path.join(DIR, 'out'), module: true, library: { type: 'module' } },
       externalsType: 'module', externals: { react: 'react', 'react-dom': 'react-dom' }, optimization: { minimize: false }, devtool: false,
     }, (err, stats) => err || stats.hasErrors() ? reject(err || new Error(stats.toString('errors-only'))) : resolve(stats.compilation)));
     // The entry's own chunks (the icon set is a chunk of its own, loaded on demand). Webpack joins the modules it

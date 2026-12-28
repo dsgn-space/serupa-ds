@@ -20,7 +20,7 @@ const misordered = (node: Node, at: string, out: string[]) => {
 
 describe('Token order', () => {
   test('every numbered scale in the token source runs small to large', () => {
-    expect(misordered(source as Node, '', [])).toEqual([]);
+    expect(misordered(source, '', [])).toEqual([]);
   });
 
   test('the check finds a scale out of order', () => {

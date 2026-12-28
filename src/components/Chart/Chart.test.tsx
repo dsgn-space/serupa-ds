@@ -116,7 +116,7 @@ describe('Chart', () => {
     const bars = (id: string) => <Chart id={id} type="bar" title="B" categories={CATS} series={TWO} />;
     await render(<div data-theme="blue-dark" id="dark-page">{bars('c-page')}<Card>{bars('c-card')}</Card></div>);
     const gap = (id: string) => css(el(id).querySelector('g[role="group"] > [role="img"]')).stroke;
-    expect([gap('c-page'), gap('c-card')]).toEqual([css(el('dark-page')).backgroundColor, css(el('c-card').closest('[data-component=card]') as HTMLElement).backgroundColor]);
+    expect([gap('c-page'), gap('c-card')]).toEqual([css(el('dark-page')).backgroundColor, css(el('c-card').closest('[data-component=card]')).backgroundColor]);
     expect(gap('c-page')).not.toBe(gap('c-card'));
   });
 
