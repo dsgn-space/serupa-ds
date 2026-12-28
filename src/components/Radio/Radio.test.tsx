@@ -294,7 +294,7 @@ describe('Radio', () => {
       <Radio value="a">Gift wrap</Radio>
       <Radio value="b">Greeting card</Radio>
     </RadioGroup>);
-    const [a, b] = page.getByRole('radio').elements().map((i) => css(i.closest('label') as HTMLElement));
+    const [a, b] = page.getByRole('radio').elements().map((i) => css(i.closest('label')));
     expect([a!.backgroundColor, a!.borderTopColor, b!.borderTopColor]).toEqual([color('var(--fill-secondary)'), color('var(--border)'), color('var(--border-subtle)')]);
   });
 

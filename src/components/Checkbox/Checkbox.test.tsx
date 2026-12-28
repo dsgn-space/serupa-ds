@@ -403,7 +403,7 @@ describe('CheckboxGroup', () => {
       <Checkbox value="a">Gift wrap</Checkbox>
       <Checkbox value="b">Greeting card</Checkbox>
     </CheckboxGroup>);
-    const [a, b] = page.getByRole('checkbox').elements().map((i) => css(i.closest('label') as HTMLElement));
+    const [a, b] = page.getByRole('checkbox').elements().map((i) => css(i.closest('label')));
     expect([a!.backgroundColor, a!.borderTopColor, b!.borderTopColor]).toEqual([color('var(--fill-secondary)'), color('var(--border)'), color('var(--border-subtle)')]);
   });
 

@@ -593,7 +593,7 @@ describe('Badge', () => {
   test('dark: the indicator dot\'s ring is the fill behind it, the page\'s or a Card\'s, not a lighter halo on the page (BUG-R1)', async () => {
     await render(<div data-theme="blue-dark" id="dark-page"><Badge id="ind-page" dot tone="danger" /><Card><Badge id="ind-card" dot tone="danger" /></Card></div>);
     const ring = (id: string) => css(el(id)).boxShadow.match(/rgba?\([^)]*\)/)![0];
-    expect([ring('ind-page'), ring('ind-card')]).toEqual([css(el('dark-page')).backgroundColor, css(el('ind-card').closest('[data-component=card]') as HTMLElement).backgroundColor]);
+    expect([ring('ind-page'), ring('ind-card')]).toEqual([css(el('dark-page')).backgroundColor, css(el('ind-card').closest('[data-component=card]')).backgroundColor]);
     expect(ring('ind-page')).not.toBe(ring('ind-card'));
   });
 
