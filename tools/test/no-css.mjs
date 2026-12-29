@@ -27,19 +27,25 @@ const p = await b.newPage();
 const look = () => {
   const all = [...document.body.querySelectorAll('*')];
   const shows = new Map();
+  // Text past a line-clamp (ShowMore's closed text) is cut on purpose, in a box that shows, not hidden like a closed
+  // panel. Chromium keeps its lines under overflow: hidden; WebKit lays them out no more, so a paragraph there has no
+  // box and no innerText. It counts as shown where its clamped box shows, by its textContent.
+  const clampOf = (e) => { for (let a = e.parentElement; a; a = a.parentElement) { const c = getComputedStyle(a).webkitLineClamp; if (c && c !== 'none') return a; } return null; };
   const drawn = (e) => {
     if (shows.has(e)) return shows.get(e);
-    const s = getComputedStyle(e);
+    const s = getComputedStyle(e), clamp = clampOf(e);
     // display: contents has no box of its own: it shows when what's in it does.
-    const v = s.display === 'contents' ? [...e.children].some(drawn) : e.getClientRects().length > 0 && s.visibility !== 'hidden';
+    const v = clamp && s.display !== 'none' && s.visibility !== 'hidden' ? drawn(clamp)
+      : s.display === 'contents' ? [...e.children].some(drawn) : e.getClientRects().length > 0 && s.visibility !== 'hidden';
     shows.set(e, v);
     return v;
   };
+  const text = (e) => (clampOf(e) ? e.textContent : /** @type {HTMLElement} */ (e).innerText) || '';
   return {
     // innerText, not textContent: text inside a hidden element (a closed panel's content) isn't shown. A <select>
     // shows its picked option, which innerText leaves out in WebKit once the select has appearance: none, so it's
     // read from the select (drawn) itself: the same text in every engine, with the stylesheet or without.
-    shown: all.map((e) => drawn(e) && (!!(/** @type {HTMLElement} */ (e).innerText || '').trim()
+    shown: all.map((e) => drawn(e) && (!!text(e).trim()
       || [...(e.matches('select') ? [e] : []), ...e.querySelectorAll('select')].some((s) => drawn(s) && !!(/** @type {HTMLSelectElement} */ (s).selectedOptions[0]?.text || '').trim()))),
     parent: all.map((e) => all.indexOf(/** @type {Element} */ (e.parentElement))),
     cls: all.map((e) => (e.getAttribute('class') || e.tagName.toLowerCase()).split(' ')[0]),

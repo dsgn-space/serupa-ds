@@ -405,3 +405,19 @@ export async function finger(from: { x: number; y: number }, to: { x: number; y:
   await at('touchEnd', 8);
   await wait(50);
 }
+
+/** Runs fn where scrollHeight leaves out the lines past a line-clamp, as WebKit's does (Playwright 1.66.1's build): an
+ *  element cut with line-clamp reports its scrollHeight as the height it shows. */
+export async function withClampLeftOut<T>(fn: () => Promise<T>): Promise<T> {
+  const own = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollHeight')!;
+  Object.defineProperty(Element.prototype, 'scrollHeight', {
+    configurable: true,
+    get(this: Element) {
+      // display: block in its own style ends a clamp, in every engine.
+      const s = getComputedStyle(this), clamp = s.webkitLineClamp || s.getPropertyValue('line-clamp');
+      const ended = (this as HTMLElement).style?.getPropertyValue('display') === 'block';
+      return clamp && clamp !== 'none' && !ended ? this.clientHeight : (own.get!.call(this) as number);
+    },
+  });
+  try { return await fn(); } finally { Object.defineProperty(Element.prototype, 'scrollHeight', own); }
+}

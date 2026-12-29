@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { commands, page, userEvent } from 'vitest/browser';
-import { css } from '../../../tools/test/vitest/helpers';
+import { css, withClampLeftOut } from '../../../tools/test/vitest/helpers';
 import { idLabels } from '../../internal/labels';
 import { SerupaProvider } from '../../internal/provider';
 import { ShowMore } from './ShowMore';
@@ -81,6 +81,14 @@ describe('ShowMore', () => {
     expect(Math.round(t.getBoundingClientRect().height)).toBe(40);
   });
 
+  // WebKit (27 December): its scrollHeight leaves out the lines past the clamp, so cut text read as fitting and had no button.
+  test('where scrollHeight leaves out the lines past the clamp, cut text still gets its Show more button, and text that fits still has none', () => withClampLeftOut(async () => {
+    await render(<><Narrow><ShowMore id="w" lines={2}>{LONG}</ShowMore></Narrow><Narrow><ShowMore id="wf" lines={2}>Fresh coffee.</ShowMore></Narrow></>);
+    expect(text('w').scrollHeight).toBe(text('w').clientHeight);   // the stand-in is on
+    await expect.element(page.getByRole('button', { name: 'Show more' })).toHaveAttribute('aria-expanded', 'false');
+    expect([el('wf').querySelector('button'), text('w').style.getPropertyValue('line-clamp'), text('w').style.getPropertyValue('-webkit-line-clamp'), text('w').style.getPropertyValue('display')]).toEqual([null, '', '', '']);   // the clamp put back
+  }));
+
   test('short text that fits has no button; one that stops fitting when its box narrows gets it', async () => {
     function Box({ width }: { width: number }) { return <div style={{ width, fontSize: '14px', lineHeight: '20px' }}><ShowMore id="b" lines={2}>Fresh coffee, packed well and sent the same day.</ShowMore></div>; }
     const { rerender } = await render(<Box width={600} />);
@@ -130,7 +138,7 @@ describe('ShowMore', () => {
     await render(<SerupaProvider labels={idLabels}><Narrow><ShowMore id="d" defaultExpanded>{LONG}</ShowMore><ShowMore id="e">{LONG}</ShowMore></Narrow></SerupaProvider>);
     await expect.element(page.getByRole('button', { name: 'Tampilkan lebih sedikit' })).toBeInTheDocument();
     await expect.element(page.getByRole('button', { name: 'Tampilkan lebih banyak' })).toBeInTheDocument();
-    expect(css(text('e')).webkitLineClamp).toBe('3');
+    expect(css(text('e')).webkitLineClamp || css(text('e')).getPropertyValue('line-clamp')).toMatch(/^3( ellipsis)?$/);   // WebKit (December 2026) reads the clamp as line-clamp only, "3 ellipsis"
   });
 });
 

@@ -548,6 +548,21 @@ describe('Kanban: the 19 December audit', () => {
     expect(moves.map((m) => m.to)).toEqual([{ column: 'doing', index: 0 }]);
     await userEvent.keyboard('{Escape}');
   });
+
+  // WebKit (27 December): the click on the other handle came after the blur had dropped the card and before that drop
+  // was drawn, so it dropped it again, and onMove heard the same move twice.
+  test('a click that lands after focus left a card moved by keyboard, before the drop is drawn, doesn\'t drop it again', async () => {
+    const moves: KanbanMove<T>[] = [];
+    await render(<Board moves={moves} />);
+    handle('Alpha').element().focus();
+    await userEvent.keyboard(' {ArrowRight}');
+    const bravo = handle('Bravo').element() as HTMLElement;
+    bravo.focus();   // the blur drops it a frame later; this frame's next callback clicks before React draws that
+    await new Promise<void>((r) => requestAnimationFrame(() => { bravo.click(); r(); }));
+    await expect.poll(names).toEqual(['To do: bc', 'Doing: ad', 'Done: ']);
+    expect(moves.map((m) => m.to)).toEqual([{ column: 'doing', index: 0 }]);
+    await userEvent.keyboard('{Escape}');
+  });
 });
 
 describe('Kanban: the docs site review', () => {

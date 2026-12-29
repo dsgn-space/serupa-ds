@@ -776,6 +776,8 @@ describe('TableVirtualBody (51)', () => {
     expect([rows.length, rows[0]!.getAttribute('aria-rowindex'), rows[4999]!.getAttribute('aria-rowindex'), rows.at(-1)!.textContent, body.querySelectorAll(':scope > tr[aria-hidden]').length])
       .toEqual([5001, '2', '5001', `Showing ${(5000).toLocaleString()} of ${(10000).toLocaleString()}`, 0]);   // numbers in the browser's language
     window.dispatchEvent(new Event('afterprint'));
+    // Back to the window once React has drawn it: taking 5,000 rows out came after four frames in WebKit on the CI runner.
+    await expect.poll(() => drawn().length, { timeout: 20_000 }).toBeGreaterThan(0);
     await frames(); await frames();
     expect([drawn().length < 40, drawn()[0]!.getAttribute('aria-rowindex'), Math.abs(f.scrollTop - at) < 1]).toEqual([true, first, true]);
   }, 40_000);   // 5,000 rows drawn and laid out at once: WebKit on the CI runner took more than the default 15 s.
