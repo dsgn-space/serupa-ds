@@ -138,7 +138,7 @@ describe('ShowMore', () => {
     await render(<SerupaProvider labels={idLabels}><Narrow><ShowMore id="d" defaultExpanded>{LONG}</ShowMore><ShowMore id="e">{LONG}</ShowMore></Narrow></SerupaProvider>);
     await expect.element(page.getByRole('button', { name: 'Tampilkan lebih sedikit' })).toBeInTheDocument();
     await expect.element(page.getByRole('button', { name: 'Tampilkan lebih banyak' })).toBeInTheDocument();
-    expect(css(text('e')).webkitLineClamp || css(text('e')).getPropertyValue('line-clamp')).toBe('3');   // WebKit (December 2026) reads the clamp as line-clamp only
+    expect(css(text('e')).webkitLineClamp || css(text('e')).getPropertyValue('line-clamp')).toMatch(/^3( ellipsis)?$/);   // WebKit (December 2026) reads the clamp as line-clamp only, "3 ellipsis"
   });
 });
 
