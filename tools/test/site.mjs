@@ -12,7 +12,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { PROJECT, PAGES, FOLDERS, browser, done, fail, inParallel, onlyComponents, openUrl, sitePageKey, read, report, tokens } from './lib.mjs';
+import { ENGINE, PROJECT, PAGES, FOLDERS, browser, done, fail, inParallel, onlyComponents, openUrl, sitePageKey, read, report, tokens } from './lib.mjs';
 import { sitePages, storyIdPart } from '../site/pages.mjs';
 import { LANGUAGES, siteRoutes, siteSections } from '../site/head.mjs';
 import { componentProps } from '../site/props.mjs';
@@ -537,7 +537,8 @@ await inParallel(opened, workers, async (p, w) => {
   await p.locator('.site-side a', { hasText: /^Card$/ }).focus();
   await p.keyboard.press('Enter');
   at.push(['a link to Card', await focused('Card')]);
-  await p.keyboard.press('Control+k');
+  // The search opens with ⌘K where the browser says it's on an Apple device, as Playwright's WebKit does, and Ctrl+K elsewhere.
+  await p.keyboard.press((await p.evaluate(() => /Mac|iPhone|iPad|iPod/.test(navigator.platform + navigator.userAgent))) ? 'Meta+k' : 'Control+k');
   await p.getByRole('combobox', { name: /search/i }).fill('checkbox');
   await p.getByRole('option', { name: /^Checkbox/ }).first().waitFor();
   await p.keyboard.press('Enter');
@@ -689,7 +690,15 @@ t('/health: the numbers are drawn with the page', !/Loading the health numbers/.
 // "Show code" gives the example's own code, colored, to copy as it stands (tools/site/example-code.mjs; example-code.mjs
 // type-checks every one). "Copy page" copies the guide as Markdown, which has an address of its own for an assistant to read.
 {
-  const context = await b.newContext({ viewport: { width: 1280, height: 800 }, permissions: ['clipboard-read', 'clipboard-write'] });
+  // Only Chromium takes clipboard permissions (Firefox refuses the context: "Unknown permission: clipboard-read"), so
+  // in the other engines the page's clipboard is a stand-in that keeps what it copies, and the checks read that back.
+  const real = ENGINE === 'chromium';
+  const context = await b.newContext({ viewport: { width: 1280, height: 800 }, ...(real ? { permissions: ['clipboard-read', 'clipboard-write'] } : {}) });
+  if (!real) await context.addInitScript(() => {
+    let kept = '';
+    const clip = { writeText: async (t) => { kept = String(t); }, readText: async () => kept, write: async (items) => { kept = await (await items[0].getType('text/plain')).text(); } };
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, get: () => clip });
+  });
   const page = await context.newPage();
   await openUrl(page, base + '/components/togglebutton'); await ready(page, true);
   const demo = page.locator('#pressed ~ .site-demo, :has(> #pressed) .site-demo').first();
