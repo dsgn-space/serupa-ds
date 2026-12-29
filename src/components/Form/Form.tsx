@@ -477,11 +477,13 @@ function FormRender<S extends StandardSchemaV1 | undefined = undefined>({ ref, s
   // once for all the Fields that mount together, so the summary links them.
   const ids = React.useRef(new Map<string, string>());
   const [placed, setPlaced] = React.useState(0);
-  const place = (name: string, id: string) => {
+  // The same function on every render: each Field's effect depends on it, and a new one each time took the Field out
+  // and put it back, which drew the form again, without end where the compiler doesn't memoize it (the docs site).
+  const place = React.useCallback((name: string, id: string) => {
     const k = pathKey(name), m = ids.current;
     if (m.get(k) !== id) { m.set(k, id); setPlaced((n) => n + 1); }
     return () => { if (m.get(k) === id) { m.delete(k); setPlaced((n) => n + 1); } };
-  };
+  }, []);
   // The messages showing, in the order of their fields on the page.
   const list = () => {
     const el = form.current, all = { ...st.server, ...st.shown };
