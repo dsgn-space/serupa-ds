@@ -838,6 +838,20 @@ describe('Combobox multiple (DF1)', () => {
     await expect.poll(() => tags('m')).toEqual(['Brazil']);
   });
 
+  // Firefox and WebKit: the list had been measured one row tall (France alone), and a pick that empties the text drew
+  // rows for that height until the next frame's resize report: 6 of 7 (27 December).
+  test('a pick that empties the search text draws every option in that same render, not a frame later', async () => {
+    await render(<Combobox id="mx" aria-label="Countries" multiple options={COUNTRIES} />);
+    el('mx').focus();
+    await userEvent.keyboard('{ArrowDown}fr');
+    await expect.poll(() => st('mx').opts).toEqual(['France']);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));   // measured at its one row
+    // Enter sent here, and read once React has rendered it (in a microtask): no frame between, so no resize report.
+    el('mx').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    for (let i = 0; i < 5; i++) await Promise.resolve();
+    expect([tags('mx'), st('mx').text, st('mx').opts.length]).toEqual([['France'], '', COUNTRIES.length]);
+  });
+
   test('controlled; each pick and removal is read out ("Argentina added", "Argentina removed"; Indonesian "ditambahkan", "dihapus"); × clears every tag; leaving the field empties the search text', async () => {
     const said: string[] = [];
     const seen = new MutationObserver(() => { const t = document.querySelector('[data-srp-announcer]')?.textContent; if (t) said.push(t); });

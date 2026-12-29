@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { THEMES, contrast, css, splitWords } from '../../../tools/test/vitest/helpers';
 import { Text, type TextSize, type TextTone, type TextWeight } from './Text';
+import { clampedOver } from '../../internal/clamped';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
 const SIZES: TextSize[] = ['xs', 'sm', 'base', 'lg', 'xl'];
@@ -61,7 +62,7 @@ describe('Text', () => {
     const two = el('two'), lh = parseFloat(css(two).lineHeight);
     expect(Math.round(two.getBoundingClientRect().height)).toBe(Math.round(lh * 2));
     expect(el('all').getBoundingClientRect().height).toBeGreaterThan(lh * 4);
-    expect(two.scrollHeight).toBeGreaterThan(two.clientHeight);
+    expect(clampedOver(two)).toBe(true);   // the text runs past the cut (WebKit's scrollHeight leaves those lines out)
     expect(two.textContent).toBe(long);
     expect([two.hasAttribute('style'), Math.round(el('many').getBoundingClientRect().height)]).toEqual([false, Math.round(lh * 6)]);
     expect(css(el('both')).whiteSpace).toBe('nowrap');

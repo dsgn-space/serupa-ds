@@ -3,6 +3,7 @@ import * as React from 'react';
 import { cn, domId, omit, useIsoLayoutEffect } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { onFontsLoaded } from '../../internal/fontsLoaded';
+import { clampedOver } from '../../internal/clamped';
 import { isRtl } from '../../internal/position';
 import { useSettings } from '../../internal/provider';
 import { Button } from '../Button/Button';
@@ -103,7 +104,7 @@ function ShowMoreRender({ ref, ...props }: ShowMoreProps & React.RefAttributes<H
       if (window.matchMedia?.('print').matches) return;
       if (open) { n.classList.add('srp-show-more__text--cut'); n.setAttribute('data-lines', String(lines)); }
       n.removeAttribute('data-room');
-      const over = n.scrollHeight > n.clientHeight + 1;
+      const over = clampedOver(n, 1);
       if (open) { n.classList.remove('srp-show-more__text--cut'); n.removeAttribute('data-lines'); }
       setCut(over);
       if (button.current) place(n, button.current, !open);

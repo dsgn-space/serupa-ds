@@ -3,6 +3,7 @@ import * as React from 'react';
 import { cn, useIsoLayoutEffect, useLatest, useMergedRef } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { onFontsLoaded } from '../../internal/fontsLoaded';
+import { clampedOver } from '../../internal/clamped';
 import { graphemes } from '../../internal/graphemes';
 import { middleCutAt } from '../../internal/middleCut';
 import type { Placement } from '../../internal/position';
@@ -43,8 +44,8 @@ function TruncatedTextRender({ ref, ...props }: TruncatedTextProps & React.RefAt
     if (!e) return;
     const measure = () => {
       // One line: the text's own width against the box's, in fractions of a pixel (scrollWidth rounds, and says a
-      // line that fits to the half pixel is cut). Several lines: the lines past the clamp still count in scrollHeight.
-      let over = e.scrollHeight > e.clientHeight;
+      // line that fits to the half pixel is cut). Several lines: the text read without the clamp is taller.
+      let over = clamp ? clampedOver(e) : e.scrollHeight > e.clientHeight;
       if (!over && !clamp) {
         const r = document.createRange();
         r.selectNodeContents(e);

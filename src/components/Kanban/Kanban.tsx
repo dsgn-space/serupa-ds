@@ -173,7 +173,12 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     if (at.column !== to.column || at.index !== index)
       props.onMove(moveCard(columns, at, { column: to.column, index }), { item, from: { column: from.id, index: at.index }, to: { column: col.id, index } });
   };
+  // The move finish last ended: a blur's drop a frame later and a click before that drop is drawn both hold the same
+  // move, and the second does nothing (WebKit heard it dropped twice).
+  const ended = React.useRef<Drag | null>(null);
   const finish = (d: Drag, drop: boolean) => {
+    if (ended.current === d) return;
+    ended.current = d;
     setDrag(null);
     const at = find(d.key), col = at && columns[at.column], item = at && col?.items[at.index];
     if (!at || !col || item === undefined) return;

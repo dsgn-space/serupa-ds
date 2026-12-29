@@ -229,6 +229,10 @@ export function useVirtual(options: VirtualOptions): VirtualRange {
     L.offsets = offsets;
     L.top = top;
     if (!el) return undefined;
+    // The scroller's height as drawn now, before the paint: a list that grew (a search text emptied) drew only the
+    // rows that filled its old height until the resize report a frame later, and in Firefox and WebKit a read
+    // between saw 6 of 7 options.
+    if (view && Math.abs(el.clientHeight - view.height) >= 0.5) { const h = el.clientHeight; setView((w) => (w ? { ...w, height: h } : w)); }
     const o = options.origin ? options.origin() : 0;
     L.origin = o > 0 ? o : 0;
     // Below CAP the scroll position is the rows' top: when measuring moved the view's row, scroll by as much. Only

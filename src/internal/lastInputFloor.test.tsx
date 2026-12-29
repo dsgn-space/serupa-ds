@@ -11,14 +11,25 @@ import { Splitter } from '../components/Splitter/Splitter';
 
 // Chrome 129, the oldest Chrome supported, has no focusVisible in focus()'s options: it never reads it and draws the
 // ring after focus moved by script. Here focus() is made to drop the option the same way, before anything asks for it.
+// What decides the ring then is the engine's own rule for focus by script. Chromium's draws it after a key; Firefox's
+// and WebKit's don't, as no version of theirs that this package supports lacks the option. So in every engine the
+// stand-in follows Chrome 129's rule after a key, and asks for the ring itself while the last input was a key.
 const own = HTMLElement.prototype.focus;
+let keyed = false;
+const onKey = () => { keyed = true; }, onPointer = () => { keyed = false; };
 beforeAll(() => {
+  window.addEventListener('keydown', onKey, true);
+  window.addEventListener('pointerdown', onPointer, true);
   HTMLElement.prototype.focus = function focus(this: HTMLElement, o?: FocusOptions) {
     const kept = o && Object.fromEntries(Object.keys(o).filter((k) => k !== 'focusVisible').map((k) => [k, o[k as keyof FocusOptions]]));
-    own.call(this, kept);
+    own.call(this, keyed ? { ...kept, focusVisible: true } : kept);
   };
 });
-afterAll(() => { HTMLElement.prototype.focus = own; });
+afterAll(() => {
+  HTMLElement.prototype.focus = own;
+  window.removeEventListener('keydown', onKey, true);
+  window.removeEventListener('pointerdown', onPointer, true);
+});
 
 const button = (name: string) => page.getByRole('button', { name, exact: true });
 const now = () => document.activeElement as HTMLElement;

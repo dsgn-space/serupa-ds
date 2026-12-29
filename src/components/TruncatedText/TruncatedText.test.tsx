@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, contrast, css } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, css, withClampLeftOut } from '../../../tools/test/vitest/helpers';
 import { TruncatedText } from './TruncatedText';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
@@ -184,6 +184,14 @@ describe('TruncatedText', () => {
     // The start sits on the right, so the end drawn after it is on the left.
     expect([Math.abs(start.right - box.right) < 0.5, start.left - box.left > 20]).toEqual([true, true]);
   });
+
+  // WebKit (27 December): its scrollHeight leaves out the lines past the clamp, so text cut at its lines read as uncut.
+  test('where scrollHeight leaves out the lines past the clamp, text cut at its lines is still cut, and text that fits them is not', () => withClampLeftOut(async () => {
+    await render(narrow(<><TruncatedText id="wk" lines={2}>{'Checked against the March statement, with the two refunds from the supplier added back. '.repeat(2)}</TruncatedText><TruncatedText id="wf" lines={2}>Short</TruncatedText></>));
+    expect(el('wk').scrollHeight).toBe(el('wk').clientHeight);   // the stand-in is on
+    await expect.poll(() => el('wk').getAttribute('tabindex')).toBe('0');
+    expect([el('wk').hasAttribute('data-truncated'), el('wf').hasAttribute('tabindex'), el('wk').style.getPropertyValue('line-clamp'), el('wk').style.getPropertyValue('-webkit-line-clamp')]).toEqual([true, false, '', '']);   // the clamp put back
+  }));
 
   test('with lines, mode="middle" cuts at the end', async () => {
     await render(narrow(<TruncatedText id="ml" mode="middle" lines={2}>{LONG + ' ' + LONG}</TruncatedText>));
