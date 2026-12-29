@@ -6,11 +6,16 @@
 export function clampedOver(el: HTMLElement, slack = 0): boolean {
   const shown = el.clientHeight;
   if (el.scrollHeight > shown + slack) return true;
-  const had = el.getAttribute('style');
-  el.style.setProperty('-webkit-line-clamp', 'none', 'important');
-  el.style.setProperty('line-clamp', 'none', 'important');
+  // Unclamped through the style object, never the style attribute, which a strict Content-Security-Policy refuses.
+  // display: block ends the clamp in every engine; line-clamp: none alone doesn't in Chrome 129, which reads only a
+  // number there.
+  const st = el.style, had = el.hasAttribute('style');
+  const keep = ['display', '-webkit-line-clamp', 'line-clamp'].map((p) => [p, st.getPropertyValue(p), st.getPropertyPriority(p)] as const);
+  st.setProperty('display', 'block', 'important');
+  st.setProperty('-webkit-line-clamp', 'none', 'important');
+  st.setProperty('line-clamp', 'none', 'important');
   const full = el.scrollHeight;
-  if (had === null) el.removeAttribute('style');
-  else el.setAttribute('style', had);
+  for (const [p, v, prio] of keep) { if (v) st.setProperty(p, v, prio); else st.removeProperty(p); }
+  if (!had && !st.length) el.removeAttribute('style');
   return full > shown + slack;
 }

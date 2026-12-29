@@ -413,8 +413,10 @@ export async function withClampLeftOut<T>(fn: () => Promise<T>): Promise<T> {
   Object.defineProperty(Element.prototype, 'scrollHeight', {
     configurable: true,
     get(this: Element) {
+      // display: block in its own style ends a clamp, in every engine.
       const s = getComputedStyle(this), clamp = s.webkitLineClamp || s.getPropertyValue('line-clamp');
-      return clamp && clamp !== 'none' ? this.clientHeight : (own.get!.call(this) as number);
+      const ended = (this as HTMLElement).style?.getPropertyValue('display') === 'block';
+      return clamp && clamp !== 'none' && !ended ? this.clientHeight : (own.get!.call(this) as number);
     },
   });
   try { return await fn(); } finally { Object.defineProperty(Element.prototype, 'scrollHeight', own); }

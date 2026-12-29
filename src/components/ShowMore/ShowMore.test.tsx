@@ -86,7 +86,7 @@ describe('ShowMore', () => {
     await render(<><Narrow><ShowMore id="w" lines={2}>{LONG}</ShowMore></Narrow><Narrow><ShowMore id="wf" lines={2}>Fresh coffee.</ShowMore></Narrow></>);
     expect(text('w').scrollHeight).toBe(text('w').clientHeight);   // the stand-in is on
     await expect.element(page.getByRole('button', { name: 'Show more' })).toHaveAttribute('aria-expanded', 'false');
-    expect([el('wf').querySelector('button'), text('w').style.getPropertyValue('line-clamp'), text('w').style.getPropertyValue('-webkit-line-clamp')]).toEqual([null, '', '']);   // the clamp put back
+    expect([el('wf').querySelector('button'), text('w').style.getPropertyValue('line-clamp'), text('w').style.getPropertyValue('-webkit-line-clamp'), text('w').style.getPropertyValue('display')]).toEqual([null, '', '', '']);   // the clamp put back
   }));
 
   test('short text that fits has no button; one that stops fitting when its box narrows gets it', async () => {
@@ -138,7 +138,7 @@ describe('ShowMore', () => {
     await render(<SerupaProvider labels={idLabels}><Narrow><ShowMore id="d" defaultExpanded>{LONG}</ShowMore><ShowMore id="e">{LONG}</ShowMore></Narrow></SerupaProvider>);
     await expect.element(page.getByRole('button', { name: 'Tampilkan lebih sedikit' })).toBeInTheDocument();
     await expect.element(page.getByRole('button', { name: 'Tampilkan lebih banyak' })).toBeInTheDocument();
-    expect(css(text('e')).webkitLineClamp).toBe('3');
+    expect(css(text('e')).webkitLineClamp || css(text('e')).getPropertyValue('line-clamp')).toBe('3');   // WebKit (December 2026) reads the clamp as line-clamp only
   });
 });
 
